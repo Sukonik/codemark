@@ -1,4 +1,4 @@
-# CLAUDE.md — working on CODEMARK
+# CLAUDE.md: working on CODEMARK
 
 CODEMARK is a browser RPG (Phaser 3, plain ES modules, no build step) that
 deploys to GitHub Pages from `main` via `.github/workflows/pages.yml`.
