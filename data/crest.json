@@ -1,0 +1,31 @@
+{
+ "shapes": ["heater", "round", "kite", "banner"],
+ "divisions": ["plain", "per-pale", "per-fess", "per-bend", "quarterly"],
+ "tinctures": [
+  {"id": "gules",  "name": "Crimson", "hex": "#b3262d"},
+  {"id": "azure",  "name": "Blue",    "hex": "#2453a6"},
+  {"id": "vert",   "name": "Green",   "hex": "#2e7d4a"},
+  {"id": "purpure","name": "Purple",  "hex": "#6b3b8f"},
+  {"id": "sable",  "name": "Black",   "hex": "#1d1d22"},
+  {"id": "or",     "name": "Gold",    "hex": "#d9a933"},
+  {"id": "argent", "name": "Silver",  "hex": "#e9e7e1"}
+ ],
+ "charges": [
+  {"id": "hammer", "name": "Hammer"},
+  {"id": "star",   "name": "Star"},
+  {"id": "wave",   "name": "Wave"},
+  {"id": "tree",   "name": "Tree"},
+  {"id": "flame",  "name": "Flame"},
+  {"id": "key",    "name": "Key"},
+  {"id": "crown",  "name": "Crown"},
+  {"id": "eye",    "name": "Eye"}
+ ],
+ "deeds": [
+  {"id": "landholder", "name": "Landholder",        "mark": "tower",   "when": {"type": "owns",  "id": "brewery"},            "text": "You hold land in Emberwell."},
+  {"id": "brewer",     "name": "Master of the Vat", "mark": "tankard", "when": {"type": "sold",  "item": "ale", "count": 10}, "text": "Ten ales sold under your name."},
+  {"id": "woodsman",   "name": "Woodsman",          "mark": "axe",     "when": {"type": "skill", "skill": "woodcutting", "level": 5}, "text": "The forest knows your axe."},
+  {"id": "delver",     "name": "Delver",            "mark": "pick",    "when": {"type": "skill", "skill": "mining", "level": 5},      "text": "Copper answers your pick."},
+  {"id": "slayer",     "name": "Slime Bane",        "mark": "sword",   "when": {"type": "kills", "enemy": "slime", "count": 10}, "text": "Ten slimes fallen."},
+  {"id": "awakened",   "name": "Awakened Mark",     "mark": "spark",   "when": {"type": "quest", "id": "mark_remembers"},  "text": "The world remembers your mark."}
+ ]
+}

@@ -1,0 +1,108 @@
+"""Builds data/world.json for the CODEMARK slice.
+
+The map is plain text rows so it stays readable in Git diffs.
+Legend:
+  .  grass        ,  dark grass     :  road        P  plaza stone
+  ~  water        =  bridge         s  tilled soil
+  T  tree (woodcutting)   R  rock (mining)   W  wheat (farming)
+Buildings, NPCs, spawns and points of interest live in their own lists,
+so the game draws them on top of the terrain.
+
+Run:  python3 tools/build_world.py
+"""
+import json, random, pathlib
+
+W, H = 64, 44
+random.seed(7)
+g = [["." for _ in range(W)] for _ in range(H)]
+
+def rect(x0, y0, x1, y1, ch):
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            if 0 <= x < W and 0 <= y < H:
+                g[y][x] = ch
+
+# dark grass patches in the wilds
+for _ in range(60):
+    x, y = random.randrange(37, W), random.randrange(H)
+    rect(x, y, x + random.randint(1, 3), y + random.randint(0, 2), ",")
+
+# river with bridge
+for y in range(H):
+    wob = 1 if (y // 5) % 2 else 0
+    rect(33 + wob, y, 35 + wob, y, "~")
+rect(33, 20, 36, 22, "=")
+
+# roads
+rect(8, 21, 60, 21, ":")
+rect(18, 4, 18, 21, ":")
+rect(18, 21, 18, 34, ":")
+rect(14, 18, 22, 24, "P")
+
+# wheat fields north of town
+rect(7, 4, 15, 9, "s")
+rect(21, 4, 29, 9, "s")
+for y in range(5, 9):
+    for x in list(range(8, 15)) + list(range(22, 29)):
+        g[y][x] = "W"
+
+# border forest
+for y in range(H):
+    for x in range(W):
+        edge = min(x, y, W - 1 - x, H - 1 - y)
+        if edge < 2 and g[y][x] in ".,":
+            g[y][x] = "T"
+
+# western grove and southern woods
+for _ in range(70):
+    x, y = random.randrange(2, 6), random.randrange(10, 40)
+    if g[y][x] == ".": g[y][x] = "T"
+for _ in range(80):
+    x, y = random.randrange(3, 31), random.randrange(35, 42)
+    if g[y][x] == "." and abs(x - 18) > 1: g[y][x] = "T"
+
+# scattered wild trees
+for _ in range(60):
+    x, y = random.randrange(38, 61), random.randrange(3, 41)
+    if g[y][x] in ".," and abs(y - 21) > 2 and not (54 <= x <= 61 and 17 <= y <= 25):
+        g[y][x] = "T"
+
+# copper rocks: two outcrops
+for (cx, cy, n) in [(45, 34, 16), (48, 7, 14)]:
+    for _ in range(n):
+        x, y = cx + random.randint(-4, 4), cy + random.randint(-3, 3)
+        if g[y][x] in ".,": g[y][x] = "R"
+
+# clear the shrine yard
+rect(54, 17, 61, 25, ".")
+rect(55, 21, 60, 21, ":")
+
+buildings = [
+    {"id": "tavern",  "name": "The Gilded Flagon", "kind": "tavern",  "x": 8,  "y": 13, "w": 5, "h": 4, "roof": "#7a2e2a", "door": [10, 17]},
+    {"id": "store",   "name": "Mara's Goods",      "kind": "store",   "x": 24, "y": 13, "w": 5, "h": 4, "roof": "#2f5d6b", "door": [26, 17]},
+    {"id": "brewery", "name": "Old Brewery",       "kind": "brewery", "x": 8,  "y": 25, "w": 5, "h": 4, "roof": "#5b4a2f", "door": [10, 29]},
+    {"id": "home",    "name": "Your Hall",         "kind": "home",    "x": 24, "y": 25, "w": 4, "h": 3, "roof": "#3e4a35", "door": [25, 28]},
+]
+for b in buildings:  # keep footprints clear of resources
+    rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
+
+world = {
+    "name": "Emberwell Vale",
+    "region": "Frontier",
+    "tile": 32,
+    "width": W,
+    "height": H,
+    "spawn": [18, 21],
+    "rows": ["".join(r) for r in g],
+    "buildings": buildings,
+    "pois": [
+        {"id": "shrine", "name": "Shrine of the First Mark", "x": 58, "y": 20, "w": 2, "h": 2},
+    ],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28]],
+    "spawns": [
+        {"enemy": "slime", "rect": [40, 11, 58, 31], "max": 7},
+    ],
+}
+out = pathlib.Path(__file__).resolve().parent.parent / "data" / "world.json"
+out.write_text(json.dumps(world, indent=1))
+print("wrote", out)

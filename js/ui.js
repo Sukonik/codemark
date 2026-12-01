@@ -1,0 +1,357 @@
+// DOM interface: title, crest creator, HUD, dialog, and sheet panels.
+// The Phaser scene only draws the world; anything with text lives here.
+import * as G from './state.js';
+import { crestSVG, ICONS } from './crest.js';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = (k, cls = '') => `<svg viewBox="0 0 100 100" class="${cls}" aria-hidden="true">${ICONS[k] || ''}</svg>`;
+const fill = t => String(t).replace(/\{house\}/g, G.S?.house || '').replace(/\{charge\}/g, (chargeName() || '').toLowerCase());
+const chargeName = () => G.D?.crest.charges.find(c => c.id === G.S?.crest.charge)?.name;
+
+export const UI = {
+  joy: { x: 0, y: 0 },
+  onAction: null,
+  handlers: {},
+  busy() { return !$('dialog').hidden || !$('sheet').hidden; },
+};
+
+// ---------- title ----------
+export function showTitle(save, h) {
+  UI.handlers = { ...UI.handlers, ...h };
+  $('title').hidden = false; $('creator').hidden = true; $('hud').hidden = true;
+  const demo = { shape: 'heater', division: 'per-bend', c1: '#b3262d', c2: '#1d1d22', charge: 'star', marks: [] };
+  $('titleCrest').innerHTML = crestSVG(save ? save.crest : demo, { size: 128 });
+  $('titleButtons').innerHTML =
+    (save ? `<button class="primary" id="tContinue">Continue House ${esc(save.house)}</button>` : '') +
+    `<button class="${save ? 'ghost' : 'primary'}" id="tNew">Found a new house</button>` +
+    `<button class="ghost" id="tImport">Load a packet file</button>` +
+    `<p class="note">Single-player slice. Your save stays in this browser, and you can export it as a packet file any time.</p>`;
+  if (save) $('tContinue').onclick = () => h.onContinue(save);
+  $('tNew').onclick = () => { if (!save || confirmInline($('tNew'), 'Start over? Tap again.')) showCreator(h.onNew); };
+  $('tImport').onclick = () => $('importFile').click();
+  $('importFile').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { h.onContinue(G.fromPacket(await f.text())); } catch (err) { $('tImport').textContent = err.message; }
+  };
+}
+function confirmInline(btn, msg) {
+  if (btn.dataset.armed) return true;
+  btn.dataset.armed = 1; btn.textContent = msg; return false;
+}
+
+// ---------- crest creator ----------
+export function showCreator(onDone) {
+  const C = G.D.crest;
+  $('title').hidden = true; $('creator').hidden = false;
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const crest = { shape: 'heater', division: 'per-pale', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
+  const chips = (el, arr, key) => {
+    $(el).innerHTML = arr.map(v => `<button type="button" data-v="${v}" aria-pressed="${crest[key] === v}">${v.replace('-', ' ')}</button>`).join('');
+    $(el).onclick = e => { const b = e.target.closest('button'); if (b) { crest[key] = b.dataset.v; render(); } };
+  };
+  const swatch = (el, key) => {
+    $(el).innerHTML = C.tinctures.map(t => `<button type="button" data-v="${t.hex}" title="${t.name}" aria-label="${t.name}" style="background:${t.hex}" aria-pressed="${crest[key] === t.hex}"></button>`).join('');
+    $(el).onclick = e => { const b = e.target.closest('button'); if (b) { crest[key] = b.dataset.v; render(); } };
+  };
+  function render() {
+    chips('optShape', C.shapes, 'shape'); chips('optDivision', C.divisions, 'division');
+    swatch('optC1', 'c1'); swatch('optC2', 'c2');
+    $('optCharge').innerHTML = C.charges.map(c => `<button type="button" data-v="${c.id}" title="${c.name}" aria-label="${c.name}" aria-pressed="${crest.charge === c.id}">${icon(c.id)}</button>`).join('');
+    $('optCharge').onclick = e => { const b = e.target.closest('button'); if (b) { crest.charge = b.dataset.v; render(); } };
+    $('crestPreview').innerHTML = crestSVG(crest, { size: 240, title: 'Your crest' });
+    const t = h => C.tinctures.find(x => x.hex === h)?.name || '';
+    const ch = C.charges.find(c => c.id === crest.charge).name;
+    $('crestBlazon').textContent = crest.division === 'plain'
+      ? `${t(crest.c1)}, a ${ch.toLowerCase()}.`
+      : `${t(crest.c1)} and ${t(crest.c2).toLowerCase()}, ${crest.division.replace('-', ' ')}, a ${ch.toLowerCase()}.`;
+  }
+  $('btnRandom').onclick = () => {
+    crest.shape = pick(C.shapes); crest.division = pick(C.divisions); crest.charge = pick(C.charges).id;
+    crest.c1 = pick(C.tinctures).hex; do { crest.c2 = pick(C.tinctures).hex; } while (crest.c2 === crest.c1);
+    render();
+  };
+  $('creatorForm').onsubmit = e => {
+    e.preventDefault();
+    const house = $('fHouse').value.trim() || 'Nameless', hero = $('fHero').value.trim() || 'Wanderer';
+    $('creator').hidden = true;
+    onDone(house, hero, { ...crest });
+  };
+  render();
+}
+
+// ---------- HUD ----------
+let lumenTimer = 0;
+export function startHud() {
+  $('title').hidden = true; $('creator').hidden = true; $('hud').hidden = false;
+  const touch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+  document.body.classList.toggle('touch', touch);
+  if (!$('keyhint')) {
+    const k = document.createElement('div'); k.id = 'keyhint'; k.className = 'keyhint';
+    k.textContent = 'Move: WASD or arrows · Act: Space or E · Menu: M';
+    $('hud').appendChild(k);
+  }
+  $('btnMenu').onclick = () => openMenu('skills');
+  $('hudCrest').onclick = () => openMenu('crest');
+  $('btnAction').onclick = () => UI.onAction && UI.onAction();
+  $('sheetClose').onclick = closeSheet;
+  $('sheet').onclick = e => { if (e.target.id === 'sheet') closeSheet(); };
+  $('dialog').onclick = () => advanceDialog();
+  setupJoystick();
+  refreshHud();
+}
+export function refreshHud() {
+  const S = G.S; if (!S) return;
+  $('hudCrest').innerHTML = crestSVG(S.crest, { size: 44 });
+  $('hudHouse').textContent = 'House ' + S.house;
+  $('hpBar').style.width = (100 * S.hp / S.maxHp) + '%';
+  $('hpText').textContent = `${Math.ceil(S.hp)} / ${S.maxHp}`;
+  $('hudGold').textContent = S.gold + ' gold';
+  refreshClock();
+  refreshQuest();
+}
+export function refreshClock() { $('hudClock').innerHTML = `<span class="d">Day ${G.S.time.day}</span>${G.clock()}`; }
+export function refreshQuest() {
+  const el = $('questTrack');
+  const active = G.D.quests.quests.find(q => G.S.quests[q.id] && !G.S.quests[q.id].done);
+  if (!active) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = `<b>${esc(active.title)}</b>${esc(active.steps[G.S.quests[active.id].step].text)}`;
+}
+export function setAction(label) {
+  const b = $('btnAction');
+  b.disabled = !label; b.textContent = label || 'Act';
+}
+export function toast(msg, kind = '') {
+  const t = document.createElement('div');
+  t.className = 'toast ' + kind; t.textContent = msg;
+  $('toasts').appendChild(t);
+  while ($('toasts').children.length > 4) $('toasts').firstChild.remove();
+  setTimeout(() => t.remove(), kind.includes('big') ? 4200 : 2400);
+}
+export function lumen(msg, ms = 5200) {
+  const el = $('lumen'); el.querySelector('p').textContent = msg; el.hidden = false;
+  clearTimeout(lumenTimer); lumenTimer = setTimeout(() => { el.hidden = true; }, ms);
+}
+
+function setupJoystick() {
+  const joy = $('joy'), knob = joy.querySelector('.knob');
+  let id = null;
+  const move = e => {
+    const r = joy.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    let dx = e.clientX - cx, dy = e.clientY - cy; const max = r.width / 2 - 10, d = Math.hypot(dx, dy);
+    if (d > max) { dx *= max / d; dy *= max / d; }
+    knob.style.transform = `translate(${dx}px,${dy}px)`;
+    UI.joy.x = dx / max; UI.joy.y = dy / max;
+  };
+  const end = () => { id = null; knob.style.transform = ''; UI.joy.x = UI.joy.y = 0; };
+  joy.onpointerdown = e => { id = e.pointerId; joy.setPointerCapture(id); move(e); };
+  joy.onpointermove = e => { if (e.pointerId === id) move(e); };
+  joy.onpointerup = joy.onpointercancel = end;
+}
+
+// ---------- dialog ----------
+let dlg = null;
+export function dialog(lines, onDone) {
+  dlg = { lines: lines.map(([n, t]) => [fill(n), fill(t)]), i: 0, onDone };
+  $('dialog').hidden = false; showLine();
+}
+function showLine() {
+  const [n, t] = dlg.lines[dlg.i];
+  $('dlgName').textContent = n; $('dlgName').hidden = !n;
+  $('dlgText').textContent = t;
+}
+export function advanceDialog() {
+  if (!dlg) return;
+  dlg.i++;
+  if (dlg.i >= dlg.lines.length) { const d = dlg; dlg = null; $('dialog').hidden = true; d.onDone && d.onDone(); }
+  else showLine();
+}
+
+// ---------- sheets ----------
+let sheet = null;
+function openSheet(title, tabs, active) {
+  sheet = { title, tabs, active: active || tabs[0].id };
+  $('sheet').hidden = false; renderSheet();
+}
+export function closeSheet() { sheet = null; $('sheet').hidden = true; }
+export function renderSheet() {
+  if (!sheet) return;
+  $('sheetTitle').textContent = sheet.title;
+  $('sheetTabs').innerHTML = sheet.tabs.length > 1
+    ? sheet.tabs.map(t => `<button role="tab" data-t="${t.id}" aria-selected="${t.id === sheet.active}">${t.label}</button>`).join('') : '';
+  $('sheetTabs').onclick = e => { const b = e.target.closest('button'); if (b) { sheet.active = b.dataset.t; renderSheet(); } };
+  const tab = sheet.tabs.find(t => t.id === sheet.active);
+  const body = $('sheetBody');
+  body.innerHTML = tab.render();
+  tab.bind && tab.bind(body);
+}
+G.on(type => { if (sheet && ['gold', 'inv', 'xp', 'brewed', 'deed', 'contract'].includes(type)) renderSheet(); if (G.S) refreshHud(); });
+
+// ---------- menu ----------
+export function openMenu(active) {
+  openSheet('House ' + G.S.house, [
+    { id: 'skills', label: 'Skills', render: renderSkills },
+    { id: 'bag', label: 'Bag', render: renderBag },
+    { id: 'quests', label: 'Quests', render: renderQuests },
+    { id: 'crest', label: 'Crest', render: renderCrest },
+    { id: 'save', label: 'Save', render: renderSave, bind: bindSave },
+  ], active);
+}
+function renderSkills() {
+  const by = {};
+  G.D.skills.skills.forEach(s => (by[s.category] ||= []).push(s));
+  return Object.entries(by).map(([cat, list]) => `<h3 class="section">${cat}</h3><ul class="list">` + list.map(s => {
+    const xp = G.S.skills[s.id], l = G.levelOf(xp), a = G.xpFor(l), b = G.xpFor(l + 1);
+    const pct = l >= G.D.skills.maxLevel ? 100 : Math.round(100 * (xp - a) / (b - a));
+    return `<li class="row"><span class="lvl">${l}</span><span class="grow"><b>${s.name}</b><small>${s.blurb} · ${xp} xp</small>
+      <div class="meter"><i style="width:${pct}%;background:${s.color}"></i></div></span></li>`;
+  }).join('') + '</ul>').join('') + `<p style="margin-top:14px">No classes. Every skill grows by doing it.</p>`;
+}
+function renderBag() {
+  const rows = Object.entries(G.S.inv).map(([id, n]) => {
+    const it = G.item(id);
+    return `<li class="row"><span class="dot" style="background:${it.color}"></span><span class="grow"><b>${esc(it.name)}</b><small>${it.quest ? 'Quest item' : 'Worth ' + G.priceFor(id) + ' gold each'}</small></span><span class="num">× ${n}</span></li>`;
+  }).join('');
+  return rows ? `<ul class="list">${rows}</ul>` : `<p class="empty">Nothing yet. Chop a tree or harvest some wheat.</p>`;
+}
+function renderQuests() {
+  const rows = G.D.quests.quests.filter(q => G.S.quests[q.id]).map(q => {
+    const st = G.S.quests[q.id];
+    return `<li class="row"><span class="grow"><b>${esc(q.title)}</b><small>${st.done ? 'Complete' : esc(q.steps[st.step].text)}</small></span></li>`;
+  }).join('');
+  return rows ? `<ul class="list">${rows}</ul>` : `<p class="empty">No quests yet. The world will offer them when you've made a name for yourself.</p>`;
+}
+function renderCrest() {
+  const S = G.S, deeds = G.D.crest.deeds;
+  return `<div class="crest-page">${crestSVG(S.crest, { size: 120 })}<div><h3>House ${esc(S.house)}</h3>
+    <p>Founded by ${esc(S.hero)}. Your crest gains a mark in its chief for every deed below.</p></div></div>
+    <h3 class="section">Deeds</h3><ul class="list">` + deeds.map(d => {
+      const got = S.deeds.includes(d.id);
+      return `<li class="row mark-row" style="opacity:${got ? 1 : .55}">${icon(d.mark)}<span class="grow"><b>${esc(d.name)}</b><small>${got ? esc(d.text) : hint(d.when)}</small></span><span class="num">${got ? 'Earned' : ''}</span></li>`;
+    }).join('') + '</ul>';
+}
+function hint(w) {
+  switch (w.type) {
+    case 'owns': return 'Own the ' + w.id + '.';
+    case 'sold': return `Sell ${w.count} ${w.item} (${G.S.stats.sold[w.item] || 0} so far).`;
+    case 'skill': return `Reach ${w.skill} level ${w.level}.`;
+    case 'kills': return `Defeat ${w.count} ${w.enemy}s (${G.S.stats.kills[w.enemy] || 0} so far).`;
+    case 'quest': return 'Finish a certain quest.';
+  }
+  return '';
+}
+function renderSave() {
+  return `<div class="packet"><p>Your game autosaves in this browser. A <b>packet</b> is your whole save as one JSON file you keep, so you can move it to another device or a future version of CODEMARK.</p>
+    <div class="btns"><button class="primary" id="pExport">Make packet</button><button class="ghost" id="pCopy">Copy</button><button class="ghost" id="pDownload">Download</button></div>
+    <textarea id="pText" placeholder="Make a packet, or paste one here to load it." spellcheck="false"></textarea>
+    <div class="btns"><button class="ghost" id="pLoad">Load pasted packet</button><button class="ghost" id="pFile">Load packet file</button><button class="ghost" id="pTitle">Title screen</button></div>
+    <p id="pMsg" role="status"></p></div>`;
+}
+function bindSave() {
+  const msg = t => { $('pMsg').textContent = t; };
+  $('pExport').onclick = () => { G.autosave(); $('pText').value = JSON.stringify(G.toPacket(), null, 1); msg('Packet ready. Copy it or download it.'); };
+  $('pCopy').onclick = async () => {
+    if (!$('pText').value) $('pExport').click();
+    try { await navigator.clipboard.writeText($('pText').value); msg('Copied.'); } catch { $('pText').select(); msg('Select the text and copy it.'); }
+  };
+  $('pDownload').onclick = () => {
+    if (!$('pText').value) $('pExport').click();
+    try {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([$('pText').value], { type: 'application/json' }));
+      a.download = `codemark-${G.S.house.toLowerCase().replace(/\W+/g, '-')}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      msg('If nothing downloaded, use Copy instead.');
+    } catch { msg('Downloads are blocked here. Use Copy instead.'); }
+  };
+  $('pLoad').onclick = () => { try { UI.handlers.onLoad(G.fromPacket($('pText').value)); closeSheet(); } catch (e) { msg(e.message); } };
+  $('pFile').onclick = () => { $('importFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { UI.handlers.onLoad(G.fromPacket(await f.text())); closeSheet(); } catch (err) { msg(err.message); } }; $('importFile').click(); };
+  $('pTitle').onclick = () => { G.autosave(); closeSheet(); UI.handlers.onTitle(); };
+}
+
+// ---------- places ----------
+export function openShop(kind) {
+  const cfg = G.D.biz.shops[kind];
+  const b = G.D.world.buildings.find(x => x.id === kind);
+  openSheet(b.name, [{
+    id: 'shop', label: 'Trade',
+    render: () => {
+      const sellRows = cfg.buys.map(id => {
+        const n = G.S.inv[id] || 0, it = G.item(id), p = G.priceFor(id);
+        return `<li class="row"><span class="dot" style="background:${it.color}"></span><span class="grow"><b>${it.name}</b><small>${p} gold each · you have ${n}</small></span>
+          <button data-sell="${id}" data-n="1" ${n ? '' : 'disabled'}>Sell 1</button><button data-sell="${id}" data-n="all" ${n ? '' : 'disabled'}>All</button></li>`;
+      }).join('');
+      const buyRows = cfg.sells.map(o => `<li class="row"><span class="grow"><b>${o.name}</b><small>${o.price} gold</small></span><button data-buy="${o.id}" ${G.S.gold >= o.price ? '' : 'disabled'}>Buy</button></li>`).join('');
+      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><h3 class="section">Sell</h3><ul class="list">${sellRows}</ul><h3 class="section">Buy</h3><ul class="list">${buyRows}</ul>
+        <p style="margin-top:12px">Commerce level ${G.skillLevel('commerce')} adds ${3 * (G.skillLevel('commerce') - 1)}% to what you get.</p>`;
+    },
+    bind: body => body.onclick = e => {
+      const s = e.target.closest('[data-sell]'), bb = e.target.closest('[data-buy]');
+      if (s) { const id = s.dataset.sell, n = s.dataset.n === 'all' ? G.S.inv[id] : 1; const g = G.sell(id, n); if (g) toast(`+${g} gold`, 'gold'); G.checkDeeds(); }
+      if (bb) {
+        const o = cfg.sells.find(x => x.id === bb.dataset.buy);
+        if (G.spend(o.price)) {
+          if (o.give) Object.entries(o.give).forEach(([k, n]) => G.give(k, n));
+          if (o.heal) { G.S.hp = G.S.maxHp; toast('Fully healed', 'good'); }
+          refreshHud(); renderSheet();
+        }
+      }
+    },
+  }]);
+}
+
+export function openBrewery() {
+  const cfg = G.D.biz.brewery;
+  openSheet(cfg.name, [{
+    id: 'b', label: 'Brewery',
+    render: () => {
+      const S = G.S, b = S.biz.brewery;
+      if (!S.owns.brewery) {
+        return `<p>${esc(cfg.seller)} wants ${cfg.cost} gold for the deed. Once it's yours, it turns ${cfg.input.grain} grain into ${cfg.output.ale} ale every in-game hour, even while you're out adventuring.</p>
+          <ul class="list"><li class="row"><span class="grow"><b>Deed to the Old Brewery</b><small>You have ${S.gold} gold</small></span><button id="bBuy" ${S.gold >= cfg.cost ? '' : 'disabled'}>Buy for ${cfg.cost}</button></li></ul>`;
+      }
+      const vats = b.upgrades.includes('vats') ? 2 : 1;
+      const pct = Math.round(100 * b.progress / cfg.minutesPerBatch);
+      const status = b.grain < cfg.input.grain ? 'Idle: needs grain' : b.ale >= cfg.capacity ? 'Idle: cellar full' : `Brewing (${vats} vat${vats > 1 ? 's' : ''})`;
+      return `<ul class="list">
+        <li class="row"><span class="grow"><b>${status}</b><div class="meter"><i style="width:${pct}%;background:#b5823a"></i></div></span></li>
+        <li class="row"><span class="dot" style="background:#d9b54a"></span><span class="grow"><b>Grain in the vats</b><small>You carry ${S.inv.grain || 0}</small></span><span class="num">${b.grain}</span><button id="bDeposit" ${S.inv.grain ? '' : 'disabled'}>Add all</button></li>
+        <li class="row"><span class="dot" style="background:#b5823a"></span><span class="grow"><b>Ale in the cellar</b><small>Holds ${cfg.capacity}</small></span><span class="num">${b.ale}</span><button id="bTake" ${b.ale ? '' : 'disabled'}>Take all</button></li>
+        <li class="row"><span class="grow"><b>Brew by hand</b><small>Uses ${cfg.input.grain} grain you carry, +${cfg.handBrewXp} brewing xp</small></span><button id="bHand" ${(S.inv.grain || 0) >= cfg.input.grain ? '' : 'disabled'}>Brew</button></li>
+        </ul><h3 class="section">Upgrades</h3><ul class="list">` +
+        cfg.upgrades.map(u => {
+          const has = b.upgrades.includes(u.id);
+          return `<li class="row"><span class="grow"><b>${u.name}</b><small>${u.desc}</small></span>${has ? '<span class="num">Owned</span>' : `<button data-up="${u.id}" ${S.gold >= u.cost ? '' : 'disabled'}>${u.cost} gold</button>`}</li>`;
+        }).join('') + '</ul>';
+    },
+    bind: body => body.onclick = e => {
+      const S = G.S, b = S.biz.brewery, id = e.target.closest('button')?.id, up = e.target.closest('[data-up]');
+      if (id === 'bBuy' && G.spend(cfg.cost)) { S.owns.brewery = true; toast('The Old Brewery is yours', 'gold big'); UI.handlers.onOwned?.('brewery'); G.checkDeeds(); }
+      if (id === 'bDeposit') { const n = S.inv.grain || 0; G.take('grain', n); b.grain += n; toast(`${n} grain into the vats`); }
+      if (id === 'bTake') { G.give('ale', b.ale); toast(`Took ${b.ale} ale`); b.ale = 0; }
+      if (id === 'bHand' && G.take('grain', cfg.input.grain)) { G.give('ale', 1); G.addXp('brewing', cfg.handBrewXp); toast('+1 ale', 'good'); }
+      if (up) { const u = cfg.upgrades.find(x => x.id === up.dataset.up); if (G.spend(u.cost)) { b.upgrades.push(u.id); toast(u.name + ' bought', 'gold'); } }
+      renderSheet(); refreshHud();
+    },
+  }]);
+}
+
+export function openHome() {
+  openSheet('Your Hall', [{
+    id: 'h', label: 'Hall',
+    render: () => {
+      const h = G.S.time.min / 60, evening = h >= 18 || h < 5;
+      return `<p>A small hall with a big future. Rest here to heal and pass the time. Your brewery keeps working while you sleep.</p>
+        <ul class="list">
+          <li class="row"><span class="grow"><b>Sleep until morning</b><small>${evening ? 'Heal fully and wake at 6 am' : 'Available after 6 pm'}</small></span><button id="hSleep" ${evening ? '' : 'disabled'}>Sleep</button></li>
+          <li class="row"><span class="grow"><b>Rest an hour</b><small>Heal fully</small></span><button id="hRest">Rest</button></li>
+        </ul>`;
+    },
+    bind: body => body.onclick = e => {
+      const id = e.target.closest('button')?.id;
+      if (id === 'hSleep') { closeSheet(); UI.handlers.onSleep(true); }
+      if (id === 'hRest') { closeSheet(); UI.handlers.onSleep(false); }
+    },
+  }]);
+}
