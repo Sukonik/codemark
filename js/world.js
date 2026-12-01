@@ -139,8 +139,10 @@ export class WorldScene extends Phaser.Scene {
     this.dark = this.add.renderTexture(0, 0, this.scale.width + 64, this.scale.height + 64).setOrigin(0).setDepth(8000);
   }
   onResize() {
-    const w = this.scale.width;
-    this.cameras.main.setZoom(w < 520 ? 1.05 : w < 1000 ? 1.45 : 1.7);
+    const w = this.scale.width, h = this.scale.height;
+    // phones: size the view by the short side so landscape doesn't zoom in too far
+    const side = document.body.classList.contains('mobile') ? Math.min(w, h) : w;
+    this.cameras.main.setZoom(side < 520 ? 1.05 : side < 1000 ? 1.45 : 1.7);
     this.buildDark();
   }
 

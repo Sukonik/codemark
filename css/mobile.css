@@ -1,0 +1,38 @@
+/* Mobile entry (m/index.html) only. Loaded after style.css. Phones in portrait and landscape. */
+html,body{height:100dvh;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+.keyhint{display:none}
+
+/* floating joystick: touch anywhere in the left zone and the stick appears under your thumb */
+.touchzone{position:absolute;left:0;top:30%;bottom:0;width:50%;touch-action:none}
+.joy{display:block;opacity:.55;transition:opacity .15s;width:124px;height:124px}
+.joy.live{opacity:1;transition:none}
+.action{width:92px;height:92px;bottom:calc(30px + var(--sab));right:calc(26px + var(--sar))}
+
+/* keep Lumen's tip clear of the thumbs */
+.lumen{bottom:auto;top:calc(150px + var(--sat));max-width:min(92vw,440px)}
+
+/* tap targets */
+.icon-btn,.clock{height:48px}.icon-btn{width:48px}
+.row button,.chips button,.tabs button{min-height:44px}
+.sheet-card{max-height:min(88dvh,720px)}
+.screen{min-height:100dvh}
+
+/* phone landscape: short and wide */
+@media(orientation:landscape) and (max-height:500px){
+  .hud-left{top:calc(6px + var(--sat))}
+  .hud-right{top:calc(6px + var(--sat))}
+  .quest-track{top:calc(70px + var(--sat));max-width:200px;font-size:13px}
+  .toasts{top:calc(8px + var(--sat))}
+  .lumen{top:auto;bottom:calc(14px + var(--sab));left:50%;max-width:min(46vw,400px)}
+  .joy{bottom:calc(16px + var(--sab));left:calc(36px + var(--sal))}
+  .action{bottom:calc(18px + var(--sab));right:calc(36px + var(--sar));width:84px;height:84px}
+  .touchzone{top:20%}
+  .dialog{width:min(70vw,620px);padding:10px 14px 8px}.dialog p{font-size:16px;min-height:2.4em}
+  .sheet{place-items:center;padding:6px calc(10px + var(--sar)) 6px calc(10px + var(--sal))}
+  .sheet-card{width:min(640px,100%);max-height:calc(100dvh - 12px);border-radius:16px}
+  .sheet-card header{padding:8px 10px 4px 16px}.sheet-card h2{font-size:20px}
+  .sheet-body{padding:4px 16px 12px}
+  .creator{grid-template-columns:170px 1fr;gap:14px}#crestPreview svg{width:130px}
+  .title-crest{width:84px;margin-bottom:8px}.tag{margin:6px 0 14px}
+}

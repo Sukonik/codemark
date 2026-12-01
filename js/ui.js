@@ -84,7 +84,7 @@ export function showCreator(onDone) {
 let lumenTimer = 0;
 export function startHud() {
   $('title').hidden = true; $('creator').hidden = true; $('hud').hidden = false;
-  const touch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+  const touch = document.body.classList.contains('mobile') || matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
   document.body.classList.toggle('touch', touch);
   if (!$('keyhint')) {
     const k = document.createElement('div'); k.id = 'keyhint'; k.className = 'keyhint';
@@ -135,7 +135,7 @@ export function lumen(msg, ms = 5200) {
 }
 
 function setupJoystick() {
-  const joy = $('joy'), knob = joy.querySelector('.knob');
+  const joy = $('joy'), knob = joy.querySelector('.knob'), zone = $('touchzone');
   let id = null;
   const move = e => {
     const r = joy.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
@@ -144,10 +144,28 @@ function setupJoystick() {
     knob.style.transform = `translate(${dx}px,${dy}px)`;
     UI.joy.x = dx / max; UI.joy.y = dy / max;
   };
-  const end = () => { id = null; knob.style.transform = ''; UI.joy.x = UI.joy.y = 0; };
-  joy.onpointerdown = e => { id = e.pointerId; joy.setPointerCapture(id); move(e); };
-  joy.onpointermove = e => { if (e.pointerId === id) move(e); };
-  joy.onpointerup = joy.onpointercancel = end;
+  const end = e => {
+    if (e && e.pointerId !== id) return;
+    id = null; knob.style.transform = ''; UI.joy.x = UI.joy.y = 0;
+    joy.classList.remove('live'); joy.style.left = joy.style.top = joy.style.bottom = '';
+  };
+  const down = (e, floating) => {
+    if (id !== null) return;
+    id = e.pointerId; e.currentTarget.setPointerCapture(id); joy.classList.add('live');
+    if (floating) { // centre the stick where the thumb landed
+      const w = joy.offsetWidth, clamp = (v, max) => Math.max(w / 2 + 6, Math.min(max - w / 2 - 6, v)) - w / 2;
+      joy.style.left = clamp(e.clientX, innerWidth) + 'px';
+      joy.style.top = clamp(e.clientY, innerHeight) + 'px';
+      joy.style.bottom = 'auto';
+    }
+    move(e);
+  };
+  for (const [el, floating] of [[joy, false], [zone, true]]) {
+    if (!el) continue;
+    el.onpointerdown = e => down(e, floating);
+    el.onpointermove = e => { if (e.pointerId === id) move(e); };
+    el.onpointerup = el.onpointercancel = end;
+  }
 }
 
 // ---------- dialog ----------
