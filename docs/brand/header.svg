@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="CODEMARK. Create your identity. Build your legacy. Shape your world.">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22312a"/><stop offset=".7" stop-color="#141d18"/><stop offset="1" stop-color="#0d130f"/></linearGradient>
-    <radialGradient id="halo" cx="0.19" cy="0.48" r="0.32"><stop offset="0" stop-color="#e8c15a" stop-opacity=".28"/><stop offset="1" stop-color="#e8c15a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo" cx="0.19" cy="0.48" r="0.32"><stop offset="0" stop-color="#19b3c8" stop-opacity=".25"/><stop offset="1" stop-color="#19b3c8" stop-opacity="0"/></radialGradient>
     <pattern id="diag" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="28" height="28" fill="none"/><rect width="2" height="28" fill="#ffffff" opacity=".025"/></pattern>
-    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc93"/><stop offset=".55" stop-color="#e8c15a"/><stop offset="1" stop-color="#b88a2c"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f4f1ea"/><stop offset="1" stop-color="#cfe9ee"/></linearGradient>
   </defs>
   <rect width="1280" height="400" rx="24" fill="url(#bg)"/>
   <rect width="1280" height="400" rx="24" fill="url(#diag)"/>
@@ -17,22 +17,22 @@
     <linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
   </defs>
   <g clip-path="url(#s)">
-    <rect width="100" height="120" fill="#d9a933"/>
-    <rect width="50" height="58" fill="#2453a6"/>
-    <rect x="50" y="58" width="50" height="62" fill="#2453a6"/>
-    <g fill="#f1e3bd" stroke="#5a4316" stroke-width="1.6" stroke-linejoin="round">
+    <rect width="100" height="120" fill="#f4f1ea"/>
+    <rect width="50" height="58" fill="#19b3c8"/>
+    <rect x="50" y="58" width="50" height="62" fill="#19b3c8"/>
+    <g fill="#7a1f2b" stroke="#f4f1ea" stroke-width="1.6" stroke-linejoin="round">
       <path d="M29 70 L31 46 L41 57 L50 39 L59 57 L69 46 L71 70 Z"/>
       <rect x="29" y="74" width="42" height="7"/>
     </g>
     <rect width="100" height="120" fill="url(#sh)"/>
   </g>
-  <path d="M10 8 H90 V55 C90 85 70 102 50 114 C30 102 10 85 10 55 Z" fill="none" stroke="#e8c15a" stroke-width="5"/>
-  <path d="M10 8 H90 V55 C90 85 70 102 50 114 C30 102 10 85 10 55 Z" fill="none" stroke="#5a4316" stroke-width="1.2" opacity=".7" transform="translate(50 60) scale(.91) translate(-50 -60)"/>
+  <path d="M10 8 H90 V55 C90 85 70 102 50 114 C30 102 10 85 10 55 Z" fill="none" stroke="#7a1f2b" stroke-width="5.5"/>
+  <path d="M10 8 H90 V55 C90 85 70 102 50 114 C30 102 10 85 10 55 Z" fill="none" stroke="#f4f1ea" stroke-width="1.2" opacity=".9" transform="translate(50 60) scale(.91) translate(-50 -60)"/>
 </g>
-  <text x="440" y="212" font-family="Cinzel, 'Trajan Pro', Georgia, 'Times New Roman', serif" font-weight="800" font-size="104" letter-spacing="6" fill="#3a2a0c" opacity=".7">CODEMARK</text>
+  <text x="440" y="212" font-family="Cinzel, 'Trajan Pro', Georgia, 'Times New Roman', serif" font-weight="800" font-size="104" letter-spacing="6" fill="#7a1f2b" opacity=".95">CODEMARK</text>
   <text x="440" y="206" font-family="Cinzel, 'Trajan Pro', Georgia, 'Times New Roman', serif" font-weight="800" font-size="104" letter-spacing="6" fill="url(#gold)">CODEMARK</text>
-  <rect x="444" y="236" width="120" height="3" rx="1.5" fill="#e8c15a"/>
+  <rect x="444" y="236" width="120" height="3" rx="1.5" fill="#19b3c8"/>
   <text x="444" y="278" font-family="'Alegreya Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#efe6d2">Create your identity. Build your legacy. Shape your world.</text>
   <text x="444" y="318" font-family="'Alegreya Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" letter-spacing="1" fill="#b9ae96">Open-world RPG · Found a house · Earn your marks · Play in your browser</text>
-  <rect x="1" y="1" width="1278" height="398" rx="23" fill="none" stroke="#e8c15a" stroke-opacity=".35" stroke-width="2"/>
+  <rect x="1" y="1" width="1278" height="398" rx="23" fill="none" stroke="#19b3c8" stroke-opacity=".35" stroke-width="2"/>
 </svg>
