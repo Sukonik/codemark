@@ -63,7 +63,7 @@ ul.hl li{margin:3px 0}
   </header>
   <main id="list"><p class="meta">Loading versions…</p></main>
   <p class="how">Moving a house between versions: open Menu › Save in one version, copy the save, then load it from the title screen of the other. Newer versions upgrade old saves. Older versions may not understand newer ones.
-  Source for every release is on <a href="https://github.com/Sukonik/codemark/tags">GitHub</a>.</p>
+  Source for every release is on <a href="https://github.com/Sukonik/codemark">GitHub</a>.</p>
 </div>
 <script>
 {
@@ -84,7 +84,7 @@ ul.hl li{margin:3px 0}
       <div class="actions">
         <a class="btn primary" href="${base}/">Play ${esc(v.version)}</a>
         ${v.mobile ? `<a class="btn ghost" href="${base}/m/">Phone</a>` : ''}
-        <a class="btn ghost" href="https://github.com/Sukonik/codemark/tree/${base}">Source</a>
+        <a class="btn ghost" href="https://github.com/Sukonik/codemark/tree/${encodeURIComponent(v.commit)}">Source</a>
       </div></div>
       <p class="summary">${esc(v.summary)}</p>
       <ul class="hl">${(v.highlights || []).map(h => `<li>${esc(h)}</li>`).join('')}</ul>

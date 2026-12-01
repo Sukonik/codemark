@@ -32,7 +32,8 @@ Live: https://sukonik.github.io/codemark/ · Lore: https://github.com/Sukonik/Ru
   release: bump `js/version.js`, run the save test, run
   `python3 tools/snapshot_version.py <v> --name "<name>"`, fill in
   `versions/versions.json`, add screenshots to `docs/screenshots/<v>/`, add the
-  row to the README versions table, then tag the commit `<v>` and push tags.
+  row to the README versions table (Source = the release commit link), then push.
+  Tags are optional; this environment can't push them, so link commits.
 - **No dependencies beyond `lib/phaser.min.js`.** Keep it static files.
 - **Canon rule (from RubyPlotLab):** lore you write is DRAFT until Nate reviews
   it. Don't present invented lore as canon.

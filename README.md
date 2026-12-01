@@ -31,8 +31,8 @@ your current house.
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
 | **Latest** | | Always the newest build | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
-| **v0.2** Brewery Management | 2026-12-01 | Brewery manager and staff, daily profits, phone controls, saves by link or code, play log | [Play](https://sukonik.github.io/codemark/versions/v0.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.2/m/) | [v0.2](https://github.com/Sukonik/codemark/tree/v0.2) |
-| **v0.1** First Slice | 2026-12-01 | Crest creator, six skills, the Old Brewery, deeds and crest marks, the shrine quest, Lumen | [Play](https://sukonik.github.io/codemark/versions/v0.1/) | | [v0.1](https://github.com/Sukonik/codemark/tree/v0.1) |
+| **v0.2** Brewery Management | 2026-12-01 | Brewery manager and staff, daily profits, phone controls, saves by link or code, play log | [Play](https://sukonik.github.io/codemark/versions/v0.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.2/m/) | [25cb918](https://github.com/Sukonik/codemark/tree/25cb918) |
+| **v0.1** First Slice | 2026-12-01 | Crest creator, six skills, the Old Brewery, deeds and crest marks, the shrine quest, Lumen | [Play](https://sukonik.github.io/codemark/versions/v0.1/) | | [1cbbdb7](https://github.com/Sukonik/codemark/tree/1cbbdb7) |
 
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
@@ -149,7 +149,7 @@ python3 -m http.server 8000   # open http://localhost:8000
 2. Run `node tools/test_saves.mjs` so old saves still load.
 3. Freeze it: `python3 tools/snapshot_version.py v0.3 --name "Smithing"`.
 4. Fill in `versions/versions.json`, add screenshots under `docs/screenshots/v0.3/`, and add a row to the table above.
-5. Commit, tag (`git tag v0.3`) and push with tags. GitHub Pages publishes it.
+5. Commit and push, then put the commit link in the table. GitHub Pages publishes it. Tagging the commit (`git tag v0.3 && git push --tags`) is optional.
 
 ## Roadmap
 

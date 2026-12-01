@@ -4,7 +4,7 @@
    "version": "v0.2",
    "name": "Brewery Management",
    "date": "2026-12-01",
-   "commit": "cea917e",
+   "commit": "25cb918",
    "summary": "The brewery becomes a real business, the game gets proper phone controls, and saves travel between devices.",
    "highlights": [
     "Hire a manager who buys grain, runs the vats and sells at dawn for a 10% cut",
