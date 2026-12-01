@@ -43,6 +43,15 @@ python3 -m http.server 8000   # then open http://localhost:8000
 Check both a desktop width and a 390px phone width before pushing; the game
 has touch controls (joystick + action button).
 
+## Control and UI references
+
+Mobile controls take their cues from **PUBG Mobile** and **NEW STATE Mobile**
+(glass circle buttons with thin white rings, floating left stick, big primary
+action button on the right, contextual buttons that appear when relevant).
+NEW STATE is also the baseline for the later 2D to 3D move. Both have a
+"customize controls" screen (per-button size and opacity, save and load layouts);
+worth copying for CODEMARK later. Reference only: don't copy their art or text.
+
 ## Roadmap (next)
 
 Smithing and cooking, a second business, NPC hiring, a second region,
