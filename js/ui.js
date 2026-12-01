@@ -205,7 +205,7 @@ export function renderSheet() {
   body.innerHTML = tab.render();
   tab.bind && tab.bind(body);
 }
-G.on(type => { if (sheet && ['gold', 'inv', 'xp', 'brewed', 'deed', 'contract'].includes(type)) renderSheet(); if (G.S) refreshHud(); });
+G.on(type => { if (sheet && ['gold', 'inv', 'xp', 'brewed', 'deed', 'contract', 'manager'].includes(type)) renderSheet(); if (G.S) refreshHud(); });
 
 // ---------- menu ----------
 export function openMenu(active) {
@@ -320,6 +320,15 @@ export function openShop(kind) {
   }]);
 }
 
+function manageHtml(S, b, cfg) {
+  const m = cfg.manager, st = cfg.staff, l = b.ledger;
+  let h = '<h3 class="section">Management</h3><ul class="list">';
+  h += `<li class="row"><span class="grow"><b>${m.name}</b><small>${m.desc}</small></span>${b.manager ? '<span class="num">Hired</span>' : `<button id="bManager" ${S.gold >= m.cost ? '' : 'disabled'}>${m.cost} gold</button>`}</li>`;
+  h += `<li class="row"><span class="grow"><b>${st.name} (${b.staff}/${st.max})</b><small>${st.desc}</small></span>${b.staff >= st.max ? '<span class="num">Full</span>' : `<button id="bStaff" ${b.manager && S.gold >= st.cost ? '' : 'disabled'}>${st.cost} gold</button>`}</li>`;
+  if (b.manager) h += `<li class="row"><span class="grow"><b>Daily profits</b><small>${l ? `Day ${l.day}: ${l.made} ale sold for ${l.revenue}, grain ${l.cost}, manager's cut ${l.cut}. You kept ${l.keep} gold.` : 'The first report arrives at dawn.'}</small></span></li>`;
+  return h + '</ul>';
+}
+
 export function openBrewery() {
   const cfg = G.D.biz.brewery;
   openSheet(cfg.name, [{
@@ -342,7 +351,7 @@ export function openBrewery() {
         cfg.upgrades.map(u => {
           const has = b.upgrades.includes(u.id);
           return `<li class="row"><span class="grow"><b>${u.name}</b><small>${u.desc}</small></span>${has ? '<span class="num">Owned</span>' : `<button data-up="${u.id}" ${S.gold >= u.cost ? '' : 'disabled'}>${u.cost} gold</button>`}</li>`;
-        }).join('') + '</ul>';
+        }).join('') + '</ul>' + manageHtml(S, b, cfg);
     },
     bind: body => body.onclick = e => {
       const S = G.S, b = S.biz.brewery, id = e.target.closest('button')?.id, up = e.target.closest('[data-up]');
@@ -350,6 +359,8 @@ export function openBrewery() {
       if (id === 'bDeposit') { const n = S.inv.grain || 0; G.take('grain', n); b.grain += n; toast(`${n} grain into the vats`); }
       if (id === 'bTake') { G.give('ale', b.ale); toast(`Took ${b.ale} ale`); b.ale = 0; }
       if (id === 'bHand' && G.take('grain', cfg.input.grain)) { G.give('ale', 1); G.addXp('brewing', cfg.handBrewXp); toast('+1 ale', 'good'); }
+      if (id === 'bManager' && !b.manager && G.spend(cfg.manager.cost)) { b.manager = true; toast('Your manager takes over the brewery', 'gold big'); }
+      if (id === 'bStaff' && b.manager && b.staff < cfg.staff.max && G.spend(cfg.staff.cost)) { b.staff++; toast(`Staff hired (${b.staff}/${cfg.staff.max})`, 'gold'); }
       if (up) { const u = cfg.upgrades.find(x => x.id === up.dataset.up); if (G.spend(u.cost)) { b.upgrades.push(u.id); toast(u.name + ' bought', 'gold'); } }
       renderSheet(); refreshHud();
     },

@@ -389,6 +389,7 @@ export class WorldScene extends Phaser.Scene {
       lumen(`${info.text} Look at your crest.`);
       this.loadCrest(); refreshHud();
     }
+    if (type === 'manager') toast(info.keep >= 0 ? `Dawn report: you kept ${info.keep} gold from the brewery.` : `Dawn report: the brewery restocked grain for ${-info.keep} gold.`, 'gold big');
     if (type === 'contract') toast(`Dawn: Hilde paid ${info.gold} gold for ${info.ale} ale.`, 'gold big');
     if (type === 'day') { toast(`Day ${S.time.day}`, ''); this.updateOren(); }
   }

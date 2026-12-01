@@ -9,7 +9,12 @@ export let S = null;       // current state
 const listeners = new Set();
 
 export function setData(d) { D = d; }
-export function setState(s) { S = s; emit('load'); }
+export function setState(s) {
+  // defaults for packets saved before these fields existed
+  const b = s.biz && s.biz.brewery;
+  if (b) { b.manager ??= false; b.staff ??= 0; }
+  S = s; emit('load');
+}
 export function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 export function emit(type, info) { for (const fn of listeners) fn(type, info); }
 
@@ -23,7 +28,7 @@ export function newState(house, hero, crest) {
     time: { day: 1, min: 8 * 60 },
     pos: { x: sx * 32 + 16, y: sy * 32 + 16 },
     owns: {},
-    biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [] } },
+    biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null } },
     quests: {},
     stats: { sold: {}, kills: {}, earned: 0 },
     deeds: [],
@@ -112,8 +117,28 @@ export function produce(minutes) {
     emit('brewed');
   }
 }
+// A manager runs the brewery each dawn: sells the cellar at market price, restocks
+// grain for the day, and keeps a cut of the profit. Staff raise the sale price.
+function runManager(b) {
+  const cfg = D.biz.brewery, m = cfg.manager, st = cfg.staff;
+  const staff = Math.min(b.staff || 0, st.max);
+  const made = b.ale, unit = item('ale').value * (1 + st.bonusPct / 100 * staff);
+  const revenue = Math.round(made * unit);
+  b.ale = 0;
+  if (made) S.stats.sold.ale = (S.stats.sold.ale || 0) + made;
+  const vats = b.upgrades.includes('vats') ? 2 : 1, price = item('grain').value;
+  const want = cfg.input.grain * m.batchesPerDay * vats;
+  const buy = Math.min(Math.max(0, want - b.grain), Math.floor((S.gold + revenue) / price));
+  const cost = buy * price; b.grain += buy;
+  const net = revenue - cost, cut = net > 0 ? Math.round(net * m.cutPct / 100) : 0, keep = net - cut;
+  S.gold += keep; S.stats.earned += Math.max(0, revenue - cut);
+  if (!made && !buy) return;
+  b.ledger = { day: S.time.day, made, revenue, cost, cut, keep };
+  emit('manager', b.ledger); emit('gold'); checkDeeds();
+}
 function dawn() {
   const b = S.biz.brewery;
+  if (S.owns.brewery && b.manager) return runManager(b);
   if (S.owns.brewery && b.upgrades.includes('contract') && b.ale > 0) {
     const g = b.ale * 6;
     S.stats.sold.ale = (S.stats.sold.ale || 0) + b.ale;

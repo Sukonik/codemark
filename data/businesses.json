@@ -7,6 +7,16 @@
   "output": {"ale": 1},
   "minutesPerBatch": 60,
   "capacity": 30,
+  "manager": {
+   "cost": 120, "cutPct": 10, "batchesPerDay": 8,
+   "name": "Hire a manager",
+   "desc": "Buys grain, runs the vats and sells the ale every dawn at market price. Takes 10% of the day's profit."
+  },
+  "staff": {
+   "cost": 50, "max": 4, "bonusPct": 10,
+   "name": "Hire staff",
+   "desc": "Each hand raises your sale price by 10%. Needs a manager. Up to 4."
+  },
   "ownerXp": 5,
   "handBrewXp": 20,
   "upgrades": [
