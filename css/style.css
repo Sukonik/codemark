@@ -79,6 +79,7 @@ legend{font-size:14px;color:var(--mute);margin-bottom:6px;font-weight:500}
 @keyframes pop{from{transform:translateY(-6px);opacity:0}}
 .lumen{position:absolute;left:50%;bottom:calc(150px + var(--sab));transform:translateX(-50%);display:flex;gap:10px;align-items:flex-start;max-width:min(88vw,440px);background:#0d1310ee;border:1px solid #f3d98a55;border-radius:14px;padding:10px 14px;pointer-events:none}
 .lumen p{margin:0;font-size:15px}
+.lumen[hidden]{display:none}
 .orb{flex:none;width:14px;height:14px;margin-top:4px;border-radius:50%;background:radial-gradient(circle,#fff8d6,#f3c76a 60%,#f3c76a00);box-shadow:0 0 14px #f3c76a}
 .joy{position:absolute;left:calc(22px + var(--sal));bottom:calc(26px + var(--sab));width:120px;height:120px;border-radius:50%;background:#0d131066;border:2px solid #ffffff22;touch-action:none;display:none}
 .joy .knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#efe6d2cc;box-shadow:0 3px 10px #0008}

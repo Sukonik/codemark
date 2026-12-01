@@ -30,7 +30,7 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (v0.2 plus iPad tuning) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
 | **v0.2** Brewery Management | 2026-12-01 | Brewery manager and staff, daily profits, phone controls, saves by link or code, play log | [Play](https://sukonik.github.io/codemark/versions/v0.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.2/m/) | [25cb918](https://github.com/Sukonik/codemark/tree/25cb918) |
 | **v0.1** First Slice | 2026-12-01 | Crest creator, six skills, the Old Brewery, deeds and crest marks, the shrine quest, Lumen | [Play](https://sukonik.github.io/codemark/versions/v0.1/) | | [1cbbdb7](https://github.com/Sukonik/codemark/tree/1cbbdb7) |
 
@@ -103,7 +103,12 @@ The [versions page](https://sukonik.github.io/codemark/versions/) has the same l
 - **Saves you keep**: autosave in the browser, plus a link, a code or a file you can text or email to yourself. Old saves upgrade when they load.
 
 **Controls.** Desktop: WASD or arrows to move, Space or E to act, M for the menu.
-Phone: floating joystick, a big action button and quick buttons.
+Phones and iPads open the touch version automatically: floating joystick, a big
+action button and quick buttons. On iPad the controls are larger, set in from
+the edges, and the view zooms in so the art stays readable.
+
+**New since v0.2** (in the latest, not yet frozen as a version): iPad layout
+tuning, and the empty Lumen bubble that sat at the top of the screen is gone.
 
 ## Idea: sponsored houses (draft)
 
