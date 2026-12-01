@@ -93,6 +93,7 @@ export function startHud() {
   }
   $('btnMenu').onclick = () => openMenu('skills');
   $('hudCrest').onclick = () => openMenu('crest');
+  document.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => openMenu(b.dataset.tab); });
   $('btnAction').onclick = () => UI.onAction && UI.onAction();
   $('sheetClose').onclick = closeSheet;
   $('sheet').onclick = e => { if (e.target.id === 'sheet') closeSheet(); };
@@ -120,7 +121,7 @@ export function refreshQuest() {
 }
 export function setAction(label) {
   const b = $('btnAction');
-  b.disabled = !label; b.textContent = label || 'Act';
+  b.disabled = !label; (b.querySelector('.lbl') || b).textContent = label || 'Act';
 }
 export function toast(msg, kind = '') {
   const t = document.createElement('div');

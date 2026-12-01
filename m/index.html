@@ -75,8 +75,16 @@
   <div id="toasts" class="toasts" aria-live="polite"></div>
   <div id="lumen" class="lumen" hidden><span class="orb"></span><p></p></div>
   <div id="touchzone" class="touchzone"></div>
-  <div id="joy" class="joy"><div class="knob"></div></div>
-  <button id="btnAction" class="action" disabled>Act</button>
+  <div id="joy" class="joy"><i class="ar n"></i><i class="ar e"></i><i class="ar s"></i><i class="ar w"></i><div class="knob"></div></div>
+  <div class="sidebtns">
+    <button class="rb" data-tab="bag" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 10 0v1h1.5l1 10h-15l1-10H7zm2 0v1h6V9a3 3 0 0 0-6 0z" fill="currentColor"/></svg></button>
+    <button class="rb" data-tab="quests" aria-label="Quests"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zm8 1.5V8h3.5M9 12h7M9 15.5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="rb" data-tab="skills" aria-label="Skills"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+  </div>
+  <button id="btnAction" class="action" disabled aria-label="Action">
+    <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="currentColor"/></svg>
+    <span class="lbl">Act</span>
+  </button>
 </div>
 
 <!-- Dialog -->
