@@ -2,6 +2,7 @@
 // The Phaser scene only draws the world; anything with text lives here.
 import * as G from './state.js';
 import { crestSVG, ICONS } from './crest.js';
+import { VERSION, VERSION_NAME, ARCHIVE, VERSIONS_URL } from './version.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -26,7 +27,8 @@ export function showTitle(save, h) {
     (save ? `<button class="primary" id="tContinue">Continue House ${esc(save.house)}</button>` : '') +
     `<button class="${save ? 'ghost' : 'primary'}" id="tNew">Found a new house</button>` +
     `<button class="ghost" id="tImport">Load a save file</button>` +
-    `<p class="note">Single-player slice. Your save stays in this browser, and you can export it as a packet file any time.</p>`;
+    `<p class="note">Single-player slice. Your save stays in this browser, and you can export it as a packet file any time.</p>` +
+    `<p class="note version-note">${ARCHIVE ? 'Archived ' : ''}${esc(VERSION)} · ${esc(VERSION_NAME)} · <a href="${VERSIONS_URL}">All versions</a></p>`;
   if (save) $('tContinue').onclick = () => h.onContinue(save);
   $('tNew').onclick = () => { if (!save || confirmInline($('tNew'), 'Start over? Tap again.')) showCreator(h.onNew); };
   $('tImport').onclick = () => $('importFile').click();

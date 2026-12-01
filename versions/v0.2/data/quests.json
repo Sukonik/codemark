@@ -1,0 +1,36 @@
+{
+ "quests": [
+  {
+   "id": "mark_remembers",
+   "title": "The Mark Remembers",
+   "giver": "oren",
+   "appearsWhen": [{"type": "anySkill", "level": 3}, {"type": "day", "day": 2}],
+   "hint": "Someone by the tavern keeps staring at your crest.",
+   "steps": [
+    {"text": "Talk to the traveler by the tavern.", "trigger": {"type": "talk", "npc": "oren"},
+     "dialog": [
+      ["Oren", "Hold on. That {charge} on your crest. Where did House {house} get it?"],
+      ["Oren", "There's a shrine past the river, older than the kingdoms. Its stones carry the same {charge}."],
+      ["Oren", "They say the shrine only wakes after dark, and only for the mark it was made for. Go see if it knows you."]
+     ]},
+    {"text": "Visit the shrine east of the river after dark.", "trigger": {"type": "interact", "target": "shrine", "night": true},
+     "wait": [["Oren", "The shrine, east past the bridge. After dark, remember."]],
+     "dialog": [
+      ["Shrine", "The runes light up one by one until they spell out your {charge}."],
+      ["Shrine", "A Codemark is the name the world calls you by. This one has been waiting a long time."],
+      ["", "A sliver of pale stone comes loose in your hand. Lumen hums and burns brighter."]
+     ],
+     "give": {"shard": 1}},
+    {"text": "Bring the shard back to Oren.", "trigger": {"type": "talk", "npc": "oren"},
+     "wait": [["Oren", "Did it wake? Bring me whatever it gave you."]],
+     "dialog": [
+      ["Oren", "It woke. Then the old houses weren't just stories, and yours was one of them."],
+      ["Oren", "Keep the shard close. Others carry marks too, and not all of them will be friendly."],
+      ["Oren", "Take this for the road. I'll be watching where House {house} goes next."]
+     ],
+     "take": {"shard": 1}}
+   ],
+   "reward": {"gold": 40, "familiar": "radiant"}
+  }
+ ]
+}

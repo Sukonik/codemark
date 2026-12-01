@@ -135,3 +135,5 @@ legend{font-size:14px;color:var(--mute);margin-bottom:6px;font-weight:500}
 
 .logrow small{white-space:nowrap}.logrow{min-height:44px}
 .packet .note{margin:6px 0 10px}
+.version-note{margin-top:6px}
+.version-note a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}

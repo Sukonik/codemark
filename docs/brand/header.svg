@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="CODEMARK. Create your identity. Build your legacy. Shape your world.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22312a"/><stop offset=".7" stop-color="#141d18"/><stop offset="1" stop-color="#0d130f"/></linearGradient>
+    <radialGradient id="halo" cx="0.19" cy="0.48" r="0.32"><stop offset="0" stop-color="#e8c15a" stop-opacity=".28"/><stop offset="1" stop-color="#e8c15a" stop-opacity="0"/></radialGradient>
+    <pattern id="diag" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="28" height="28" fill="none"/><rect width="2" height="28" fill="#ffffff" opacity=".025"/></pattern>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc93"/><stop offset=".55" stop-color="#e8c15a"/><stop offset="1" stop-color="#b88a2c"/></linearGradient>
+  </defs>
+  <rect width="1280" height="400" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="400" rx="24" fill="url(#diag)"/>
+  <rect width="1280" height="400" rx="24" fill="url(#halo)"/>
+  <!-- the vale: hills and a treeline -->
+  <path d="M0 330 C140 300 260 318 380 306 C520 292 640 322 780 310 C930 297 1080 318 1280 300 V400 H0 Z" fill="#1a2a20"/>
+  <path d="M0 356 C180 338 330 352 500 344 C700 334 880 356 1080 346 C1160 342 1230 348 1280 344 V400 H0 Z" fill="#132019"/>
+  <g transform="translate(118 62) scale(2.3)">
+  <defs>
+    <clipPath id="s"><path d="M10 8 H90 V55 C90 85 70 102 50 114 C30 102 10 85 10 55 Z"/></clipPath>
+    <linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+  </defs>
+  <g clip-path="url(#s)">
+    <rect width="100" height="120" fill="#b3262d"/>
+    <path d="M0 0 H100 V120 Z" fill="#1d1d22"/>
+    <g transform="translate(19 30) scale(.62)" fill="#e8c15a" stroke="#2a1f12" stroke-width="4" paint-order="stroke">
+      <path d="M12 74 L16 26 L34 50 L50 18 L66 50 L84 26 L88 74 Z M12 80H88V94H12Z"/>
+      <circle cx="16" cy="22" r="6"/><circle cx="50" cy="13" r="7"/><circle cx="84" cy="22" r="6"/>
+    </g>
+    <g transform="translate(19 30) scale(.62)" fill="#b3262d"><circle cx="50" cy="62" r="7"/><circle cx="30" cy="66" r="5"/><circle cx="70" cy="66" r="5"/></g>
+    <rect width="100" height="120" fill="url(#sh)"/>
+  </g>
+  <path d="M10 8 H90 V55 C90 85 70 102 50 114 C30 102 10 85 10 55 Z" fill="none" stroke="#e8c15a" stroke-width="4"/>
+  <path d="M10 8 H90 V55 C90 85 70 102 50 114 C30 102 10 85 10 55 Z" fill="none" stroke="#2a1f12" stroke-width="1.2" opacity=".6" transform="translate(50 60) scale(.93) translate(-50 -60)"/>
+</g>
+  <text x="440" y="212" font-family="Cinzel, 'Trajan Pro', Georgia, 'Times New Roman', serif" font-weight="800" font-size="104" letter-spacing="6" fill="#3a2a0c" opacity=".7">CODEMARK</text>
+  <text x="440" y="206" font-family="Cinzel, 'Trajan Pro', Georgia, 'Times New Roman', serif" font-weight="800" font-size="104" letter-spacing="6" fill="url(#gold)">CODEMARK</text>
+  <rect x="444" y="236" width="120" height="3" rx="1.5" fill="#e8c15a"/>
+  <text x="444" y="278" font-family="'Alegreya Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" fill="#efe6d2">Create your identity. Build your legacy. Shape your world.</text>
+  <text x="444" y="318" font-family="'Alegreya Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" letter-spacing="1" fill="#b9ae96">Open-world RPG · Found a house · Earn your marks · Play in your browser</text>
+  <rect x="1" y="1" width="1278" height="398" rx="23" fill="none" stroke="#e8c15a" stroke-opacity=".35" stroke-width="2"/>
+</svg>

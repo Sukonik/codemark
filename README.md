@@ -1,77 +1,169 @@
-# CODEMARK
+<p align="center">
+  <img src="docs/brand/header.svg" alt="CODEMARK. Create your identity. Build your legacy. Shape your world." width="100%">
+</p>
 
-**Create your identity. Build your legacy. Shape your world.**
+<p align="center">
+  <a href="https://sukonik.github.io/codemark/"><b>▶ Play the latest</b></a> ·
+  <a href="https://sukonik.github.io/codemark/m/">Play on your phone</a> ·
+  <a href="https://sukonik.github.io/codemark/versions/">All versions</a> ·
+  <a href="https://github.com/Sukonik/RubyPlotLab">Lore (RubyPlotLab)</a>
+</p>
 
-▶ **Play:** https://sukonik.github.io/codemark/
+<p align="center">
+  <img src="docs/screenshots/v0.2/brewery-banner.jpg" alt="Your crest flies over the Old Brewery in Emberwell" width="88%">
+</p>
 
-CODEMARK is an open-world RPG where you don't pick a class: you found a house.
-You design your crest (your Codemark) and the world reads it like a signature.
-Old shrines answer to it, strangers recognize it, and it gains marks as you
-do things. You can fight, but you can also farm, brew, trade, and run a
-business that earns while you're out adventuring.
+CODEMARK is an open-world RPG where you don't pick a class. You found a house.
+You design your crest (your Codemark) and the world reads it like a signature:
+old shrines answer to it, strangers recognize it, and it gains marks as you do
+things. You can fight, but you can also farm, brew, trade, and run a business
+that earns while you're out adventuring.
 
-This repo is the **single-player slice**: a playable browser game built to
-scale into the larger RPG and, later, an online world. The lore lives in
-[RubyPlotLab](https://github.com/Sukonik/RubyPlotLab).
+This is the **single-player slice**, a browser game built to grow into a
+bigger RPG and later an online world.
 
-## What's in the slice
+## Versions
+
+Every release stays playable at its own link, so no version is ever erased.
+Each archived version keeps its own save, so trying an old one never touches
+your current house.
+
+| Version | Date | What's new | Play | Phone | Source |
+|---|---|---|---|---|---|
+| **Latest** | | Always the newest build | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.2** Brewery Management | 2026-12-01 | Brewery manager and staff, daily profits, phone controls, saves by link or code, play log | [Play](https://sukonik.github.io/codemark/versions/v0.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.2/m/) | [v0.2](https://github.com/Sukonik/codemark/tree/v0.2) |
+| **v0.1** First Slice | 2026-12-01 | Crest creator, six skills, the Old Brewery, deeds and crest marks, the shrine quest, Lumen | [Play](https://sukonik.github.io/codemark/versions/v0.1/) | | [v0.1](https://github.com/Sukonik/codemark/tree/v0.1) |
+
+The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
+
+## Screenshots
+
+### v0.2 · Brewery Management
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/v0.2/title.jpg" alt="Title screen with House Sukonik's crest"></td>
+    <td><img src="docs/screenshots/v0.2/town.jpg" alt="Emberwell town square"></td>
+    <td><img src="docs/screenshots/v0.2/brewery-management.jpg" alt="Brewery management: manager, staff and daily profits"></td>
+  </tr>
+  <tr>
+    <td align="center">Title</td><td align="center">Emberwell</td><td align="center">Running the brewery</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/v0.2/brewery-vats.jpg" alt="Brewery vats and cellar"></td>
+    <td><img src="docs/screenshots/v0.2/mining.jpg" alt="Mining copper past the river"></td>
+    <td><img src="docs/screenshots/v0.2/combat.jpg" alt="Fighting a slime near the shrine"></td>
+  </tr>
+  <tr>
+    <td align="center">Vats and cellar</td><td align="center">Copper outcrop</td><td align="center">Slimes in the wilds</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/v0.2/mara.jpg" alt="Talking with Mara"></td>
+    <td><img src="docs/screenshots/v0.2/hall.jpg" alt="Resting in your hall"></td>
+    <td><img src="docs/screenshots/v0.2/save-packet.jpg" alt="Save menu with a packet"></td>
+  </tr>
+  <tr>
+    <td align="center">Mara's directions</td><td align="center">Your hall</td><td align="center">Saves you keep</td>
+  </tr>
+</table>
+
+<details>
+<summary><b>v0.1 · First Slice</b></summary>
+<br>
+<table>
+  <tr>
+    <td><img src="docs/screenshots/v0.1/crest-creator.jpg" alt="Crest creator"></td>
+    <td><img src="docs/screenshots/v0.1/town.jpg" alt="Emberwell by day"></td>
+    <td><img src="docs/screenshots/v0.1/night.jpg" alt="Emberwell at night, lit by Lumen and the lamps"></td>
+  </tr>
+  <tr>
+    <td align="center">Found your house</td><td align="center">Emberwell</td><td align="center">Night</td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/v0.1/brewery.jpg" alt="The first brewery panel"></td>
+    <td><img src="docs/screenshots/v0.1/crest-deeds.jpg" alt="Crest and deeds"></td>
+    <td><img src="docs/screenshots/v0.1/wilds.jpg" alt="The wilds"></td>
+  </tr>
+  <tr>
+    <td align="center">The Old Brewery</td><td align="center">Deeds and marks</td><td align="center">The wilds</td>
+  </tr>
+</table>
+</details>
+
+## What's in the latest
 
 - **Crest creator**: shield, division, two colours, a charge. Your hero wears your colours.
-- **Emberwell Vale**: a town, wheat fields, forests, copper outcrops, a river, the wilds, and an old shrine.
+- **Emberwell Vale**: a town, wheat fields, forests, copper outcrops, a river, the wilds and an old shrine.
 - **Six skills, no classes**: Melee, Woodcutting, Mining, Farming, Brewing, Commerce. Each grows by doing it.
-- **The Old Brewery**: buy it, feed it grain, and it brews ale on its own. A tavern contract sells the cellar at dawn. Income only comes from what was actually produced.
+- **The Old Brewery**: buy it and feed it grain, and it brews on its own. Hire a manager to buy grain and sell at dawn, and staff to raise your price. A daily report shows what you actually kept.
 - **Deeds → crest marks**: owning land, selling ale, levelling skills, slaying slimes and finishing quests each add a mark to your crest.
 - **A quest that finds you**: once you've made a name for yourself, a traveler notices your crest and points you to the shrine.
-- **Lumen**: a light familiar that follows you, gives tips, and lights the night.
+- **Lumen**: a light familiar that follows you, gives tips and lights the night.
 - **Day and night**: one in-game day is 12 real minutes. Sleep in your hall to skip to morning.
-- **Packets**: your whole save as one JSON file you keep. Autosaves in the browser too.
+- **Saves you keep**: autosave in the browser, plus a link, a code or a file you can text or email to yourself. Old saves upgrade when they load.
 
-Controls: WASD or arrows to move, Space or E to act, M for the menu. On phones, a joystick and an action button.
+**Controls.** Desktop: WASD or arrows to move, Space or E to act, M for the menu.
+Phone: floating joystick, a big action button and quick buttons.
 
-## Run it
+## Idea: sponsored houses (draft)
 
-It's static files, no build step.
-
-```bash
-python3 -m http.server 8000
-# open http://localhost:8000
-```
-
-To publish on GitHub Pages: Settings → Pages → deploy from the `main` branch root.
+A future mode where real businesses pay to found their house in the game: their
+crest on a building, a storefront players can trade with, or a short questline.
+It fits how CODEMARK is built, because a business is already just data (a
+building, a crest, an NPC, a shop). Ground rules to work out before it ships:
+sponsored places are clearly labeled, they follow the world's art style, and
+they never sell anything for real money inside the game.
 
 ## How it's built
 
+Static files, no build step. Phaser 3 for the world, plain ES modules for everything else.
+
 ```
-index.html          page shell and HUD markup
-css/style.css       all interface styling
-lib/phaser.min.js   Phaser 3 (2D game engine)
-js/main.js          loads data, shows the title, starts the world
-js/state.js         game state and rules: skills, economy, time, deeds, quests, packets
-js/world.js         the Phaser scene: map, movement, gathering, combat, light
-js/ui.js            title, crest creator, HUD, dialog, menus, shops
-js/crest.js         turns crest data into SVG
-js/textures.js      draws all sprites in code (swap for real art later)
-data/*.json         the content: world map, skills, items, businesses, crest parts, deeds, quests, NPCs, familiar tips
-tools/build_world.py  generates data/world.json from a readable layout
+index.html, m/index.html  desktop and phone entry points
+css/                      interface styling (style.css, mobile.css)
+js/main.js                loads data, shows the title, starts the world
+js/state.js               state and rules: skills, economy, time, deeds, quests, saves
+js/world.js               the Phaser scene: map, movement, gathering, combat, light
+js/ui.js                  title, crest creator, HUD, dialog, menus, shops
+js/crest.js               crest data → SVG
+js/textures.js            all sprites drawn in code (swap for real art later)
+js/version.js             which version this build is
+data/*.json               the content: map, skills, items, businesses, crest parts, deeds, quests, NPCs
+versions/                 frozen, playable copy of every release, plus the versions page
+docs/                     logo, header and screenshots
+tools/                    map generator, version snapshot script, old-save test
 ```
 
-**The rule: content lives in `data/`, not in code.** To add an item, a deed,
-an NPC line, a shop offer or a quest, edit JSON. Quests are steps with
-triggers (`talk`, `interact`, `night`), so new ones follow the same shape as
-`mark_remembers`.
+**Content lives in `data/`, not in code.** To add an item, a deed, an NPC
+line, a shop offer or a quest, edit JSON.
 
-## Scaling plan
+Run it locally:
+
+```bash
+python3 -m http.server 8000   # open http://localhost:8000
+```
+
+### Releasing a new version
+
+1. Set the new number and name in `js/version.js`.
+2. Run `node tools/test_saves.mjs` so old saves still load.
+3. Freeze it: `python3 tools/snapshot_version.py v0.3 --name "Smithing"`.
+4. Fill in `versions/versions.json`, add screenshots under `docs/screenshots/v0.3/`, and add a row to the table above.
+5. Commit, tag (`git tag v0.3`) and push with tags. GitHub Pages publishes it.
+
+## Roadmap
 
 1. **More slice**: smithing, cooking, a second business, NPC hiring, a second region.
-2. **Real art**: replace the drawn textures in `js/textures.js` with sprite sheets under the same keys.
-3. **Shared systems repo**: move `state.js`, `crest.js` and the packet format into a library other games can use.
-4. **3D**: when the design is proven, rebuild the client in Godot, keeping the same `data/` files and packet format.
-5. **Online**: add a server (for example Colyseus or Nakama) that validates actions. Packets become the bridge from single-player characters.
+2. **Better story**: more quests built from the RubyPlotLab lore.
+3. **Real art**: sprite sheets in place of the drawn textures.
+4. **Shared systems**: state, crests and saves as a library other games can use.
+5. **3D**: rebuild the client in Godot, keeping the same `data/` files and saves.
+6. **Online**: a server that validates actions, with saves as the bridge from single-player.
 
 ## Canon
 
-Following RubyPlotLab's rule: AI-generated lore and content are **draft** until
-reviewed. Only reviewed material becomes canon.
+Following RubyPlotLab's rule, AI-written lore is **draft** until reviewed. Only
+reviewed material becomes canon.
 
 ## License
 

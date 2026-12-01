@@ -1,0 +1,11 @@
+{
+ "maxLevel": 20,
+ "skills": [
+  {"id": "melee",       "name": "Melee",       "category": "Combat",     "color": "#d0503c", "blurb": "Grows by fighting."},
+  {"id": "woodcutting", "name": "Woodcutting", "category": "Gathering",  "color": "#6f9a45", "blurb": "Chop trees for logs."},
+  {"id": "mining",      "name": "Mining",      "category": "Gathering",  "color": "#c07a3e", "blurb": "Break rocks for copper ore."},
+  {"id": "farming",     "name": "Farming",     "category": "Gathering",  "color": "#d9b54a", "blurb": "Harvest wheat for grain."},
+  {"id": "brewing",     "name": "Brewing",     "category": "Production", "color": "#b5823a", "blurb": "Turn grain into ale."},
+  {"id": "commerce",    "name": "Commerce",    "category": "Social",     "color": "#4f8fb0", "blurb": "Better prices the more you trade."}
+ ]
+}
