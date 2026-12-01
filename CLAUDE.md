@@ -1,0 +1,48 @@
+# CLAUDE.md — working on CODEMARK
+
+CODEMARK is a browser RPG (Phaser 3, plain ES modules, no build step) that
+deploys to GitHub Pages from `main` via `.github/workflows/pages.yml`.
+Live: https://sukonik.github.io/codemark/ · Lore: https://github.com/Sukonik/RubyPlotLab
+
+## Rules
+
+- **Content lives in `data/*.json`, not in code.** New items, deeds, NPC lines,
+  shop offers, quests and businesses go in data first. Only touch `js/` when a
+  new *kind* of thing needs new behavior.
+- **The map is generated.** Edit `tools/build_world.py`, then run
+  `python3 tools/build_world.py` to rewrite `data/world.json`. Don't hand-edit
+  `world.json`.
+- **Saves are Packets.** `js/state.js` holds the whole game state as one plain
+  object. If you add state fields, give them defaults so older packets still
+  load (`kind: "codemark-packet"`, `version: 1`).
+- **No dependencies beyond `lib/phaser.min.js`.** Keep it static files.
+- **Canon rule (from RubyPlotLab):** lore you write is DRAFT until Nate reviews
+  it. Don't present invented lore as canon.
+- **Writing style for player-facing text:** conversational and direct, no em dashes.
+
+## Layout
+
+| File | Job |
+|------|-----|
+| `js/main.js` | Loads data, title screen, starts the world |
+| `js/state.js` | State and rules: skills/xp, economy, time, brewery, deeds, quests, packets |
+| `js/world.js` | Phaser scene: map, movement, gathering, combat, NPCs, light |
+| `js/ui.js` | DOM UI: title, crest creator, HUD, dialog, menus, shops |
+| `js/crest.js` | Crest data → SVG |
+| `js/textures.js` | All sprites drawn in code (swap for real art under the same keys) |
+
+## Run and test
+
+```bash
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+`window.CODEMARK` exposes the state module in the browser console for testing
+(for example `CODEMARK.S.time.min = 22*60` for night, `CODEMARK.give('grain', 20)`).
+Check both a desktop width and a 390px phone width before pushing; the game
+has touch controls (joystick + action button).
+
+## Roadmap (next)
+
+Smithing and cooking, a second business, NPC hiring, a second region,
+real sprite art, then a shared systems library, then Godot 3D and a server.
