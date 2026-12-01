@@ -1,0 +1,72 @@
+{
+ "kind": "codemark-packet",
+ "game": "CODEMARK",
+ "version": 1,
+ "savedAt": "2026-12-01T20:34:03.085Z",
+ "state": {
+  "v": 1,
+  "house": "Liveford",
+  "hero": "Nate",
+  "crest": {
+   "shape": "heater",
+   "division": "per-pale",
+   "c1": "#2453a6",
+   "c2": "#d9a933",
+   "charge": "hammer",
+   "marks": [
+    "tower"
+   ]
+  },
+  "hp": 20,
+  "maxHp": 20,
+  "gold": 250,
+  "inv": {
+   "grain": 7
+  },
+  "skills": {
+   "melee": 120,
+   "woodcutting": 0,
+   "mining": 0,
+   "farming": 0,
+   "brewing": 15,
+   "commerce": 0
+  },
+  "time": {
+   "day": 1,
+   "min": 780
+  },
+  "pos": {
+   "x": 592,
+   "y": 688
+  },
+  "owns": {
+   "brewery": true
+  },
+  "biz": {
+   "brewery": {
+    "grain": 0,
+    "ale": 3,
+    "progress": 0,
+    "upgrades": [
+     "contract"
+    ]
+   }
+  },
+  "quests": {},
+  "stats": {
+   "sold": {},
+   "kills": {},
+   "earned": 0
+  },
+  "deeds": [
+   "landholder"
+  ],
+  "tips": {
+   "start": 1
+  },
+  "familiar": {
+   "name": "Lumen",
+   "form": "orb"
+  }
+ }
+}

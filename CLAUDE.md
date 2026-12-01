@@ -17,7 +17,12 @@ Live: https://sukonik.github.io/codemark/ · Lore: https://github.com/Sukonik/Ru
   add every new state field to `defaults()` in `state.js` (one place; `migrate()`
   fills it into old saves on load, including nested fields). For renames,
   reshaping or value conversions, append a step to `MIGRATIONS` (never edit or
-  reorder existing steps). Test by loading an old packet before pushing.
+  reorder existing steps). **Every update follows the manager-update pattern:**
+  new data in `data/*.json`, new state fields in `defaults()`, old saves load
+  untouched. Before pushing run `node tools/test_saves.mjs`, which loads every real
+  save in `tools/saves/` and plays days on it. When a change alters the save shape,
+  first export a real save from the LIVE version into `tools/saves/<era>.json`
+  (Menu > Save > Download file), then make the change, then run the test.
   Transfers: Menu > Save makes a link (`#cmk=CMK1.<gzip+base64url>`) for SMS/email,
   a copyable code, and a named file (`codemark-<house>-day<N>-<date>.json`, summary
   header first). `S.log` is the play history (`G.logEvent(text)`), shown in the Log tab;
