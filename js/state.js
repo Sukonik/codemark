@@ -9,9 +9,30 @@ export let S = null;       // current state
 const listeners = new Set();
 
 export function setData(d) { D = d; }
-export function setState(s) { S = migrate(s); emit('load'); }
 export function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 export function emit(type, info) { for (const fn of listeners) fn(type, info); }
+export function setState(s) {
+  S = migrate(s);
+  const last = S.log[S.log.length - 1];
+  if (!last || Date.now() - Date.parse(last.at) > 30 * 60000) logEvent('Back in the vale');
+  emit('load');
+}
+
+// ---------- play log ----------
+// One line per notable event: real timestamp (for grouping by date) plus the in-game day.
+export const LOG_MAX = 400;
+export function logEvent(text) {
+  if (!S) return;
+  S.log.push({ at: new Date().toISOString(), day: S.time.day, text });
+  if (S.log.length > LOG_MAX) S.log.splice(1, S.log.length - LOG_MAX); // keep the founding entry
+}
+on((type, i) => {
+  if (!S) return;
+  if (type === 'levelup') logEvent(`${D.skills.skills.find(k => k.id === i.id)?.name || i.id} reached level ${i.level}`);
+  if (type === 'deed') logEvent(`Deed earned: ${i.name}`);
+  if (type === 'manager') logEvent(i.keep >= 0 ? `Brewery dawn report: kept ${i.keep} gold (${i.made} ale sold)` : `Brewery restocked grain for ${-i.keep} gold`);
+  if (type === 'contract') logEvent(`Hilde paid ${i.gold} gold for ${i.ale} ale`);
+});
 
 // Every state field and its default lives here, and only here. Older saves get any
 // missing field filled in on load (see migrate), so adding a field is one line below.
@@ -30,6 +51,8 @@ function defaults() {
     deeds: [],
     tips: {},
     familiar: { name: D.familiar.name, form: 'orb' },
+    created: new Date().toISOString(),
+    log: [],
   };
 }
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
@@ -53,7 +76,9 @@ export function migrate(s) {
 }
 
 export function newState(house, hero, crest) {
-  return { v: 1, rev: MIGRATIONS.length, house, hero, crest: { ...crest, marks: [] }, ...defaults() };
+  const st = { v: 1, rev: MIGRATIONS.length, house, hero, crest: { ...crest, marks: [] }, ...defaults() };
+  st.log.push({ at: st.created, day: 1, text: `House ${house} founded by ${hero}` });
+  return st;
 }
 
 // ---------- skills ----------
@@ -199,12 +224,56 @@ export function questAvailable(q) {
 
 // ---------- Packets: a save file the player holds ----------
 export function toPacket() {
-  return { kind: PACKET_KIND, game: 'CODEMARK', version: 1, savedAt: new Date().toISOString(), state: S };
+  const at = new Date().toISOString();
+  return {
+    kind: PACKET_KIND, game: 'CODEMARK', version: 1,
+    // human-readable header first, so the file explains itself when opened
+    summary: { house: S.house, hero: S.hero, day: S.time.day, gold: S.gold, saved: at, events: S.log.length },
+    note: 'CODEMARK save. Open the game, Menu, Save, then load this file, or paste its text.',
+    savedAt: at, state: S,
+  };
+}
+export function packetName() {
+  const slug = S.house.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'house';
+  return `codemark-${slug}-day${S.time.day}-${new Date().toISOString().slice(0, 10)}.json`;
 }
 export function fromPacket(text) {
   const p = typeof text === 'string' ? JSON.parse(text) : text;
-  if (!p || p.kind !== PACKET_KIND || !p.state || !p.state.crest) throw new Error('That file is not a CODEMARK packet.');
+  if (!p || p.kind !== PACKET_KIND || !p.state || !p.state.crest) throw new Error('That is not a CODEMARK save.');
   return p.state;
+}
+
+// ---------- transfer codes: a save as one line of text, for SMS, email or chat ----------
+const b64 = bytes => { let s = ''; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64 = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function pipe(bytes, stream) {
+  const out = new Response(new Blob([bytes]).stream().pipeThrough(stream));
+  return new Uint8Array(await out.arrayBuffer());
+}
+// The code carries the whole state but only the latest log lines (the file keeps all of it).
+export async function encodeTransfer(keepLog = 10) {
+  const st = { ...S, log: S.log.slice(-keepLog) };
+  const bytes = new TextEncoder().encode(JSON.stringify({ k: PACKET_KIND, s: st }));
+  if (typeof CompressionStream === 'undefined') return 'CMK0.' + b64(bytes);
+  return 'CMK1.' + b64(await pipe(bytes, new CompressionStream('gzip')));
+}
+export async function decodeTransfer(code) {
+  const m = /CMK([01])\.([A-Za-z0-9_-]+)/.exec(code);
+  if (!m) throw new Error('That does not look like a CODEMARK code.');
+  let bytes = unb64(m[2]);
+  if (m[1] === '1') bytes = await pipe(bytes, new DecompressionStream('gzip'));
+  const o = JSON.parse(new TextDecoder().decode(bytes));
+  return fromPacket({ kind: o.k, state: o.s });
+}
+export function transferLink(code) {
+  const base = location.origin + location.pathname.replace(/(m\/)?(index\.html)?$/, '');
+  return `${base}#cmk=${code}`;
+}
+// Accepts a link, a code, a save file's text, or a file's contents.
+export async function parseImport(text) {
+  const t = String(text).trim();
+  if (/CMK[01]\./.test(t)) return decodeTransfer(t);
+  return fromPacket(t);
 }
 export function autosave() {
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(toPacket())); return true; } catch { return false; }

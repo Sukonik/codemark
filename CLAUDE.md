@@ -18,6 +18,10 @@ Live: https://sukonik.github.io/codemark/ · Lore: https://github.com/Sukonik/Ru
   fills it into old saves on load, including nested fields). For renames,
   reshaping or value conversions, append a step to `MIGRATIONS` (never edit or
   reorder existing steps). Test by loading an old packet before pushing.
+  Transfers: Menu > Save makes a link (`#cmk=CMK1.<gzip+base64url>`) for SMS/email,
+  a copyable code, and a named file (`codemark-<house>-day<N>-<date>.json`, summary
+  header first). `S.log` is the play history (`G.logEvent(text)`), shown in the Log tab;
+  the link keeps only the last 10 lines, the file keeps all.
 - **No dependencies beyond `lib/phaser.min.js`.** Keep it static files.
 - **Canon rule (from RubyPlotLab):** lore you write is DRAFT until Nate reviews
   it. Don't present invented lore as canon.

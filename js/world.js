@@ -328,12 +328,12 @@ export class WorldScene extends Phaser.Scene {
 
   orenTalk() {
     const q = G.quest('mark_remembers'), S = G.S, st = S.quests[q.id];
-    if (!st) return dialog(q.steps[0].dialog, () => { S.quests[q.id] = { step: 1, done: false }; toast('New quest: ' + q.title, 'gold big'); refreshQuest(); });
+    if (!st) return dialog(q.steps[0].dialog, () => { S.quests[q.id] = { step: 1, done: false }; G.logEvent('Quest started: ' + q.title); toast('New quest: ' + q.title, 'gold big'); refreshQuest(); });
     if (st.done) return dialog([['Oren', 'Your mark is awake now. Use it well, House {house}.']]);
     if (st.step === 1) return dialog(q.steps[1].wait);
     if (st.step === 2) return dialog(q.steps[2].dialog, () => {
       Object.entries(q.steps[2].take || {}).forEach(([k, v]) => G.take(k, v));
-      S.gold += q.reward.gold; S.familiar.form = q.reward.familiar; st.done = true;
+      S.gold += q.reward.gold; S.familiar.form = q.reward.familiar; st.done = true; G.logEvent('Quest complete: ' + q.title);
       toast(`Quest complete: ${q.title}. +${q.reward.gold} gold`, 'gold big');
       lumen('I feel… brighter. Thank you for taking me there.');
       G.checkDeeds(); refreshQuest(); refreshHud();
@@ -359,7 +359,7 @@ export class WorldScene extends Phaser.Scene {
     const before = S.biz.brewery.ale, gold = S.gold;
     this.cameras.main.fadeOut(350, 0, 0, 0);
     this.cameras.main.once('camerafadeoutcomplete', () => {
-      G.advance(mins); S.hp = S.maxHp; G.autosave();
+      G.advance(mins); S.hp = S.maxHp; G.logEvent(full ? `Slept until morning (day ${S.time.day})` : 'Rested for an hour'); G.autosave();
       refreshHud(); this.cameras.main.fadeIn(500, 0, 0, 0);
       const made = S.biz.brewery.ale - before, earned = S.gold - gold;
       toast(full ? `Day ${S.time.day}. You wake rested.` : 'You rest for an hour.', 'good');

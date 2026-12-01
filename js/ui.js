@@ -25,15 +25,27 @@ export function showTitle(save, h) {
   $('titleButtons').innerHTML =
     (save ? `<button class="primary" id="tContinue">Continue House ${esc(save.house)}</button>` : '') +
     `<button class="${save ? 'ghost' : 'primary'}" id="tNew">Found a new house</button>` +
-    `<button class="ghost" id="tImport">Load a packet file</button>` +
+    `<button class="ghost" id="tImport">Load a save file</button>` +
     `<p class="note">Single-player slice. Your save stays in this browser, and you can export it as a packet file any time.</p>`;
   if (save) $('tContinue').onclick = () => h.onContinue(save);
   $('tNew').onclick = () => { if (!save || confirmInline($('tNew'), 'Start over? Tap again.')) showCreator(h.onNew); };
   $('tImport').onclick = () => $('importFile').click();
   $('importFile').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
-    try { h.onContinue(G.fromPacket(await f.text())); } catch (err) { $('tImport').textContent = err.message; }
+    try { h.onContinue(await G.parseImport(await f.text())); } catch (err) { $('tImport').textContent = err.message; }
   };
+}
+// A save arrived by link or code: offer it first on the title screen.
+export function offerShared(state, h, hasLocal) {
+  const b = document.createElement('button');
+  b.className = 'primary'; b.id = 'tShared';
+  b.textContent = `Load House ${state.house}, Day ${state.time?.day || 1}, from the link`;
+  b.onclick = () => {
+    if (hasLocal && !confirmInline(b, 'This replaces the save on this device. Tap again.')) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    h.onLoad(state);
+  };
+  $('titleButtons').prepend(b);
 }
 function confirmInline(btn, msg) {
   if (btn.dataset.armed) return true;
@@ -214,6 +226,7 @@ export function openMenu(active) {
     { id: 'bag', label: 'Bag', render: renderBag },
     { id: 'quests', label: 'Quests', render: renderQuests },
     { id: 'crest', label: 'Crest', render: renderCrest },
+    { id: 'log', label: 'Log', render: renderLog },
     { id: 'save', label: 'Save', render: renderSave, bind: bindSave },
   ], active);
 }
@@ -260,32 +273,59 @@ function hint(w) {
   }
   return '';
 }
+function renderLog() {
+  const log = G.S.log;
+  if (!log.length) return '<p class="empty">Nothing yet.</p>';
+  const groups = new Map();
+  for (const e of [...log].reverse()) {
+    const d = new Date(e.at), key = d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(`<li class="row logrow"><span class="grow">${esc(e.text)}</span><small>Day ${e.day} · ${d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</small></li>`);
+  }
+  return `<p>Your play history, newest first, grouped by the real date. It travels with your save.</p>` +
+    [...groups].map(([k, rows]) => `<h3 class="section">${k}</h3><ul class="list">${rows.join('')}</ul>`).join('');
+}
+
 function renderSave() {
-  return `<div class="packet"><p>Your game autosaves in this browser. A <b>packet</b> is your whole save as one JSON file you keep, so you can move it to another device or a future version of CODEMARK.</p>
-    <div class="btns"><button class="primary" id="pExport">Make packet</button><button class="ghost" id="pCopy">Copy</button><button class="ghost" id="pDownload">Download</button></div>
-    <textarea id="pText" placeholder="Make a packet, or paste one here to load it." spellcheck="false"></textarea>
-    <div class="btns"><button class="ghost" id="pLoad">Load pasted packet</button><button class="ghost" id="pFile">Load packet file</button><button class="ghost" id="pTitle">Title screen</button></div>
-    <p id="pMsg" role="status"></p></div>`;
+  const S = G.S, when = new Date().toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  return `<div class="packet"><p>Your game autosaves in this browser. To move it to another device, send yourself a link by text or email, open it there, and tap the load button.</p>
+    <ul class="list"><li class="row"><span class="grow"><b>House ${esc(S.house)}</b><small>${esc(S.hero)} · Day ${S.time.day} · ${S.gold} gold · ${S.log.length} log entries · ${esc(when)}</small></span></li></ul>
+    <div class="btns"><button class="primary" id="pSend">Send to my other device</button><button class="ghost" id="pLink">Copy link</button><button class="ghost" id="pCode">Copy code</button><button class="ghost" id="pDownload">Download file</button></div>
+    <p class="note" id="pMsg" role="status">The link holds your whole save plus your latest log lines. The file keeps the full log.</p>
+    <h3 class="section">Load a save</h3>
+    <textarea id="pText" placeholder="Paste a link, a code, or the text of a save file here." spellcheck="false"></textarea>
+    <div class="btns"><button class="ghost" id="pLoad">Load pasted save</button><button class="ghost" id="pFile">Load file</button><button class="ghost" id="pTitle">Title screen</button></div></div>`;
 }
 function bindSave() {
   const msg = t => { $('pMsg').textContent = t; };
-  $('pExport').onclick = () => { G.autosave(); $('pText').value = JSON.stringify(G.toPacket(), null, 1); msg('Packet ready. Copy it or download it.'); };
-  $('pCopy').onclick = async () => {
-    if (!$('pText').value) $('pExport').click();
-    try { await navigator.clipboard.writeText($('pText').value); msg('Copied.'); } catch { $('pText').select(); msg('Select the text and copy it.'); }
+  const link = async () => { G.autosave(); return G.transferLink(await G.encodeTransfer()); };
+  const copy = async (text, ok) => {
+    try { await navigator.clipboard.writeText(text); msg(ok); }
+    catch { $('pText').value = text; $('pText').select(); msg('Copy blocked here. The text is in the box below, select it and copy.'); }
   };
+  $('pSend').onclick = async () => {
+    const url = await link();
+    if (navigator.share) {
+      try { await navigator.share({ title: 'CODEMARK save', text: `CODEMARK: House ${G.S.house}, Day ${G.S.time.day}. Open this link on your other device to load it.`, url }); return; }
+      catch (e) { if (e.name === 'AbortError') return; }
+    }
+    copy(url, 'Link copied. Paste it into a text or email to yourself.');
+  };
+  $('pLink').onclick = async () => copy(await link(), 'Link copied. Paste it into a text or email to yourself.');
+  $('pCode').onclick = async () => { G.autosave(); copy(await G.encodeTransfer(), 'Code copied. Paste it into the load box on the other device.'); };
   $('pDownload').onclick = () => {
-    if (!$('pText').value) $('pExport').click();
+    G.autosave();
     try {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([$('pText').value], { type: 'application/json' }));
-      a.download = `codemark-${G.S.house.toLowerCase().replace(/\W+/g, '-')}.json`;
-      document.body.appendChild(a); a.click(); a.remove();
-      msg('If nothing downloaded, use Copy instead.');
-    } catch { msg('Downloads are blocked here. Use Copy instead.'); }
+      const text = JSON.stringify(G.toPacket(), null, 1), name = G.packetName();
+      const file = new File([text], name, { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      msg(`Saved ${name} (${Math.max(1, Math.round(text.length / 1024))} KB). Files can't go by text message; use the link for that.`);
+    } catch { msg('Downloads are blocked here. Use Copy link instead.'); }
   };
-  $('pLoad').onclick = () => { try { UI.handlers.onLoad(G.fromPacket($('pText').value)); closeSheet(); } catch (e) { msg(e.message); } };
-  $('pFile').onclick = () => { $('importFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { UI.handlers.onLoad(G.fromPacket(await f.text())); closeSheet(); } catch (err) { msg(err.message); } }; $('importFile').click(); };
+  const load = async text => { try { const st = await G.parseImport(text); UI.handlers.onLoad(st); G.logEvent('Save loaded from another device'); closeSheet(); } catch (e) { msg(e.message); } };
+  $('pLoad').onclick = () => load($('pText').value);
+  $('pFile').onclick = () => { $('importFile').onchange = async e => { const f = e.target.files[0]; if (f) load(await f.text()); }; $('importFile').click(); };
   $('pTitle').onclick = () => { G.autosave(); closeSheet(); UI.handlers.onTitle(); };
 }
 
@@ -355,13 +395,13 @@ export function openBrewery() {
     },
     bind: body => body.onclick = e => {
       const S = G.S, b = S.biz.brewery, id = e.target.closest('button')?.id, up = e.target.closest('[data-up]');
-      if (id === 'bBuy' && G.spend(cfg.cost)) { S.owns.brewery = true; toast('The Old Brewery is yours', 'gold big'); UI.handlers.onOwned?.('brewery'); G.checkDeeds(); }
+      if (id === 'bBuy' && G.spend(cfg.cost)) { S.owns.brewery = true; G.logEvent(`Bought the Old Brewery for ${cfg.cost} gold`); toast('The Old Brewery is yours', 'gold big'); UI.handlers.onOwned?.('brewery'); G.checkDeeds(); }
       if (id === 'bDeposit') { const n = S.inv.grain || 0; G.take('grain', n); b.grain += n; toast(`${n} grain into the vats`); }
       if (id === 'bTake') { G.give('ale', b.ale); toast(`Took ${b.ale} ale`); b.ale = 0; }
       if (id === 'bHand' && G.take('grain', cfg.input.grain)) { G.give('ale', 1); G.addXp('brewing', cfg.handBrewXp); toast('+1 ale', 'good'); }
-      if (id === 'bManager' && !b.manager && G.spend(cfg.manager.cost)) { b.manager = true; toast('Your manager takes over the brewery', 'gold big'); }
-      if (id === 'bStaff' && b.manager && b.staff < cfg.staff.max && G.spend(cfg.staff.cost)) { b.staff++; toast(`Staff hired (${b.staff}/${cfg.staff.max})`, 'gold'); }
-      if (up) { const u = cfg.upgrades.find(x => x.id === up.dataset.up); if (G.spend(u.cost)) { b.upgrades.push(u.id); toast(u.name + ' bought', 'gold'); } }
+      if (id === 'bManager' && !b.manager && G.spend(cfg.manager.cost)) { b.manager = true; G.logEvent(`Hired a brewery manager for ${cfg.manager.cost} gold`); toast('Your manager takes over the brewery', 'gold big'); }
+      if (id === 'bStaff' && b.manager && b.staff < cfg.staff.max && G.spend(cfg.staff.cost)) { b.staff++; G.logEvent(`Hired brewery staff (${b.staff}/${cfg.staff.max})`); toast(`Staff hired (${b.staff}/${cfg.staff.max})`, 'gold'); }
+      if (up) { const u = cfg.upgrades.find(x => x.id === up.dataset.up); if (G.spend(u.cost)) { b.upgrades.push(u.id); G.logEvent(`Bought: ${u.name}`); toast(u.name + ' bought', 'gold'); } }
       renderSheet(); refreshHud();
     },
   }]);

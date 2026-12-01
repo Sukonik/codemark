@@ -1,6 +1,6 @@
 // Boot: load the data files, show the title, start the world.
 import * as G from './state.js';
-import { showTitle, startHud, closeSheet, UI } from './ui.js';
+import { showTitle, startHud, closeSheet, offerShared, UI } from './ui.js';
 import { WorldScene } from './world.js';
 
 const FILES = { world: 'world', skills: 'skills', items: 'items', biz: 'businesses', crest: 'crest', quests: 'quests', npcs: 'npcs', familiar: 'familiar' };
@@ -53,6 +53,11 @@ addEventListener('pagehide', () => { if (G.S) G.autosave(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && G.S) G.autosave(); });
 
 loadData()
-  .then(d => { G.setData(d); title(); })
+  .then(async d => {
+    G.setData(d); title();
+    // a save arrived by link: offer to load it
+    const m = /[#&]cmk=([^&]+)/.exec(location.hash);
+    if (m) { try { offerShared(await G.decodeTransfer('CMK' + (m[1].startsWith('CMK') ? m[1].slice(3) : m[1])), handlers, !!G.loadLocal()); } catch (e) { console.warn(e); } }
+  })
   .catch(e => { document.getElementById('titleButtons').innerHTML = `<p class="loading">${String(e.message).replace(/</g, '&lt;')}</p>`; });
 window.CODEMARK = G; window.CODEMARK_GAME = () => game; // debug handles for testing in the console
