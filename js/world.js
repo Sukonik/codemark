@@ -142,7 +142,9 @@ export class WorldScene extends Phaser.Scene {
     const w = this.scale.width, h = this.scale.height;
     // phones: size the view by the short side so landscape doesn't zoom in too far
     const side = document.body.classList.contains('mobile') ? Math.min(w, h) : w;
-    this.cameras.main.setZoom(side < 520 ? 1.05 : side < 1000 ? 1.45 : 1.7);
+    // phones 1.05, tablets scale up smoothly so the art stays readable on a big screen
+    const mobile = document.body.classList.contains('mobile');
+    this.cameras.main.setZoom(mobile ? (side < 520 ? 1.05 : Math.min(1.9, 1.05 + (side - 520) / 380 * 0.85)) : side < 520 ? 1.05 : side < 1000 ? 1.45 : 1.7);
     this.buildDark();
   }
 
