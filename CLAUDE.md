@@ -13,8 +13,11 @@ Live: https://sukonik.github.io/codemark/ · Lore: https://github.com/Sukonik/Ru
   `python3 tools/build_world.py` to rewrite `data/world.json`. Don't hand-edit
   `world.json`.
 - **Saves are Packets.** `js/state.js` holds the whole game state as one plain
-  object. If you add state fields, give them defaults so older packets still
-  load (`kind: "codemark-packet"`, `version: 1`).
+  object (`kind: "codemark-packet"`, `version: 1`). Old saves must keep working:
+  add every new state field to `defaults()` in `state.js` (one place; `migrate()`
+  fills it into old saves on load, including nested fields). For renames,
+  reshaping or value conversions, append a step to `MIGRATIONS` (never edit or
+  reorder existing steps). Test by loading an old packet before pushing.
 - **No dependencies beyond `lib/phaser.min.js`.** Keep it static files.
 - **Canon rule (from RubyPlotLab):** lore you write is DRAFT until Nate reviews
   it. Don't present invented lore as canon.
@@ -24,7 +27,7 @@ Live: https://sukonik.github.io/codemark/ · Lore: https://github.com/Sukonik/Ru
 
 | File | Job |
 |------|-----|
-| `m/index.html` | Mobile entry (`/m/`). Same game, shared `js/`, `data/`, `css/style.css` via `<base href="../">`; adds `css/mobile.css`. Keep its markup in sync with `index.html`. Phones opening `index.html` are redirected here (`?desktop` opts out). |
+| `m/index.html` | Mobile entry (`/m/`). Same game, shared `js/`, `data/`, `css/style.css` via `<base href="../">`; adds `css/mobile.css`. Keep its markup in sync with `index.html`. Phones and tablets (coarse pointer) opening `index.html` are redirected here (`?desktop` opts out). |
 | `js/main.js` | Loads data, title screen, starts the world |
 | `js/state.js` | State and rules: skills/xp, economy, time, brewery, deeds, quests, packets |
 | `js/world.js` | Phaser scene: map, movement, gathering, combat, NPCs, light |

@@ -9,19 +9,15 @@ export let S = null;       // current state
 const listeners = new Set();
 
 export function setData(d) { D = d; }
-export function setState(s) {
-  // defaults for packets saved before these fields existed
-  const b = s.biz && s.biz.brewery;
-  if (b) { b.manager ??= false; b.staff ??= 0; }
-  S = s; emit('load');
-}
+export function setState(s) { S = migrate(s); emit('load'); }
 export function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 export function emit(type, info) { for (const fn of listeners) fn(type, info); }
 
-export function newState(house, hero, crest) {
+// Every state field and its default lives here, and only here. Older saves get any
+// missing field filled in on load (see migrate), so adding a field is one line below.
+function defaults() {
   const [sx, sy] = D.world.spawn;
   return {
-    v: 1, house, hero, crest: { ...crest, marks: [] },
     hp: 20, maxHp: 20, gold: 20,
     inv: {},
     skills: Object.fromEntries(D.skills.skills.map(s => [s.id, 0])),
@@ -35,6 +31,29 @@ export function newState(house, hero, crest) {
     tips: {},
     familiar: { name: D.familiar.name, form: 'orb' },
   };
+}
+const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+function fill(target, def) {
+  for (const k of Object.keys(def)) {
+    if (target[k] === undefined) target[k] = structuredClone(def[k]);
+    else if (isObj(def[k]) && isObj(target[k])) fill(target[k], def[k]);
+  }
+}
+// Steps for changes defaults can't express (renames, reshaping, converting values).
+// Append only, never edit or reorder: entry i upgrades a save from rev i to rev i+1.
+const MIGRATIONS = [
+  // s => { s.owns.brewery = s.owns.oldBrewery; delete s.owns.oldBrewery; },
+];
+export function migrate(s) {
+  fill(s, defaults());
+  if (!s.crest.marks) s.crest.marks = [];
+  for (let r = s.rev || 0; r < MIGRATIONS.length; r++) MIGRATIONS[r](s);
+  s.rev = MIGRATIONS.length;
+  return s;
+}
+
+export function newState(house, hero, crest) {
+  return { v: 1, rev: MIGRATIONS.length, house, hero, crest: { ...crest, marks: [] }, ...defaults() };
 }
 
 // ---------- skills ----------

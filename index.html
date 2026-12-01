@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script>
-// Phones get the mobile entry (same game). Add ?desktop to stay here.
-if (matchMedia('(pointer: coarse) and (max-width: 900px), (pointer: coarse) and (max-height: 500px)').matches && !/[?&]desktop\b/.test(location.search)) location.replace('m/' + location.search + location.hash);
+// Phones and tablets (touch as the main input) get the mobile entry (same game). Add ?desktop to stay here.
+if (matchMedia('(pointer: coarse)').matches && !/[?&]desktop\b/.test(location.search)) location.replace('m/' + location.search + location.hash);
 </script>
 </head>
 <body>
