@@ -2,10 +2,18 @@
  "npcs": [
   {"id": "oren", "name": "Oren the traveler", "x": 12, "y": 19, "cloak": "#4a5a7a", "skin": "#d9a77c", "quest": "mark_remembers"},
   {"id": "georgy", "name": "Georgy", "x": 69, "y": 20, "cloak": "#5a5f4a", "skin": "#d2a07c", "mustache": true, "quest": "georgy_arrives",
-   "lines": ["The road to Saltby is washed out past the camp. Give it time. Eat something."]},
+   "lines": ["The road to Saltby is open now. Follow it east. Eat something first."]},
   {"id": "bram", "name": "Bram", "x": 12, "y": 30, "cloak": "#6d4a2a", "skin": "#c98e65",
    "lines": ["That brewery was my life for forty years. Sixty gold and it's yours.", "Grain in, ale out, time does the rest. Keep the vats fed."]},
   {"id": "mara", "name": "Mara", "x": 23, "y": 18, "cloak": "#2f5d6b", "skin": "#8d5a3b",
-   "lines": ["Trees west and south, copper past the river. Bring me what you find.", "Slimes leave gel behind. Smells awful. Sells fine."]}
+   "lines": ["Trees west and south, copper past the river. Bring me what you find.", "Slimes leave gel behind. Smells awful. Sells fine."]},
+  {"id": "wren", "name": "Wren the harbormaster", "x": 95, "y": 22, "cloak": "#3f6b86", "skin": "#c68e68", "quest": "saltby_welcome",
+   "lines": ["Mind the gulls. They steal from tourists and tax collectors alike."]},
+  {"id": "iven", "name": "Iven", "x": 87, "y": 19, "cloak": "#2f6b5d", "skin": "#a9744f",
+   "lines": ["The market buys sea salt at a fair price. Better than Emberwell pays for grain.", "Cairn's miners come through here for rope and salt."]},
+  {"id": "dot", "name": "Dot", "x": 101, "y": 19, "cloak": "#8a3f6b", "skin": "#d9a77c",
+   "lines": ["Chowder is on. If you smell burnt toast, that is the stove, not a quest."]},
+  {"id": "pell", "name": "Pell the fisher", "x": 102, "y": 23, "cloak": "#5a6f7a", "skin": "#b98560",
+   "lines": ["Fishing is coming along nicely. Well. It is coming. The nets are not ready yet.", "Come back when I have a rod to lend you."]}
  ]
 }

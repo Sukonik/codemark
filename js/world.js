@@ -308,7 +308,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'shrine') return this.touchShrine();
     if (t.kind === 'door') {
       const k = t.ref.kind;
-      if (k === 'store' || k === 'tavern') openShop(k);
+      if (k === 'store' || k === 'tavern' || k === 'shop') openShop(b.id);
       else if (k === 'brewery') openBrewery();
       else if (k === 'home') openHome();
     }

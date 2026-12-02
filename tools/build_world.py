@@ -1,4 +1,4 @@
-"""Builds data/world.json for the CODEMARK slice.
+"""Builds data/world.json for the CODEMARK slice (Emberwell, Wayfarers' Rest, Saltby).
 
 The map is plain text rows so it stays readable in Git diffs.
 Legend:
@@ -114,6 +114,42 @@ camp_tents = [
 for t in camp_tents:
     rect(t["x"], t["y"], t["x"] + t["w"] - 1, t["y"] + t["h"] - 1, ".")
 
+# ---- Saltby Update: the road continues east to the harbor town of Saltby. ----
+# Same rule as before: everything built so far is untouched; this strip is appended
+# with its own seed so existing terrain never shifts.
+EXT2 = 32
+rnd2 = random.Random(13)
+OLD_W = W
+for row in g:
+    row.extend("." * EXT2)
+W += EXT2
+rect(OLD_W - 2, 19, OLD_W - 1, 23, ".")   # open the old right-hand border forest by the road
+for y in range(H):
+    for x in range(OLD_W, W):
+        if min(y, H - 1 - y) < 2:
+            g[y][x] = "T"
+for _ in range(60):                         # inland trees and a few rocks west of the town
+    x, y = rnd2.randrange(OLD_W, 100), rnd2.randrange(3, H - 3)
+    if g[y][x] == "." and abs(y - 21) > 2:
+        g[y][x] = "T" if rnd2.random() < 0.85 else "R"
+rect(104, 2, W - 1, H - 3, "~")           # the sea
+rect(102, 2, 103, H - 3, ".")             # sandy shore
+rect(OLD_W - 3, 21, 101, 21, ":")          # road east
+rect(94, 9, 94, 33, ":")                   # harbor road north to south
+rect(90, 18, 98, 24, "P")                  # market plaza
+rect(103, 21, 109, 21, "=")                # pier into the sea
+rect(84, 9, 102, 33, ".")                  # keep the town clear of trees
+rect(OLD_W - 3, 21, 101, 21, ":")
+rect(94, 9, 94, 33, ":")
+rect(90, 18, 98, 24, "P")
+rect(103, 21, 109, 21, "=")
+buildings += [
+    {"id": "saltby_market", "name": "Saltby Market", "kind": "shop", "x": 86, "y": 14, "w": 5, "h": 4, "roof": "#2f6b5d", "door": [88, 18]},
+    {"id": "saltby_tavern", "name": "The Briny Cup", "kind": "shop", "x": 98, "y": 14, "w": 5, "h": 4, "roof": "#6b3a5d", "door": [100, 18]},
+]
+for b in buildings[-2:]:
+    rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
+
 world = {
     "name": "Emberwell Vale",
     "region": "Frontier",
@@ -131,10 +167,12 @@ world = {
     "places": [
         {"id": "emberwell", "name": "Emberwell", "rect": [6, 3, 31, 33]},
         {"id": "camp", "name": "Wayfarers' Rest", "rect": [64, 15, 77, 27]},
+        {"id": "saltby", "name": "Saltby", "rect": [84, 9, 108, 33]},
     ],
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28]],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [88, 19], [100, 19], [102, 21]],
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 58, 31], "max": 7},
+        {"enemy": "slime", "rect": [80, 26, 92, 38], "max": 3},
     ],
 }
 out = pathlib.Path(__file__).resolve().parent.parent / "data" / "world.json"

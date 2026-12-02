@@ -31,6 +31,18 @@
    "buys": ["logs", "ore", "grain", "gel"],
    "sells": [{"id": "grainsack", "name": "Sack of grain (5)", "price": 12, "give": {"grain": 5}}]
   },
+  "saltby_market": {
+   "keeper": "Iven",
+   "greeting": "Salt, ore, timber, gel. The harbor buys what the hills dig up.",
+   "buys": ["logs", "ore", "grain", "gel", "sea_salt"],
+   "sells": [{"id": "grainsack", "name": "Sack of grain (5)", "price": 14, "give": {"grain": 5}}, {"id": "saltpinch", "name": "Sea salt (3)", "price": 15, "give": {"sea_salt": 3}}]
+  },
+  "saltby_tavern": {
+   "keeper": "Dot",
+   "greeting": "Chowder's hot. Ale's cold. Sailors pay double for both.",
+   "buys": ["ale", "sea_salt"],
+   "sells": [{"id": "chowder", "name": "Fish chowder (full heal)", "price": 8, "heal": 999}]
+  },
   "tavern": {
    "keeper": "Hilde",
    "greeting": "Sit, eat, and if you've got ale to sell, I'm buying.",
