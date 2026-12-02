@@ -3,7 +3,7 @@ import * as G from './state.js';
 import { showTitle, startHud, closeSheet, offerShared, UI } from './ui.js';
 import { WorldScene } from './world.js';
 
-const FILES = { world: 'world', skills: 'skills', items: 'items', biz: 'businesses', crest: 'crest', quests: 'quests', npcs: 'npcs', familiar: 'familiar' };
+const FILES = { world: 'world', skills: 'skills', items: 'items', biz: 'businesses', crest: 'crest', quests: 'quests', npcs: 'npcs', familiar: 'familiar', addons: 'addons' };
 let game = null;
 
 async function loadData() {

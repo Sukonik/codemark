@@ -16,4 +16,6 @@ jobs:
           node-version: '22'
       - run: node tools/test_saves.mjs
       - run: node tools/test_crest_box.mjs
+      - run: node tools/test_addons.mjs
+      - run: node --check js/addons.js
       - run: node --check js/ui.js && node --check js/world.js && node --check js/crest.js

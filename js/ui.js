@@ -216,6 +216,7 @@ export function renderSheet() {
   $('sheetTabs').onclick = e => { const b = e.target.closest('button'); if (b) { sheet.active = b.dataset.t; renderSheet(); } };
   const tab = sheet.tabs.find(t => t.id === sheet.active);
   const body = $('sheetBody');
+  body.onchange = null;
   body.innerHTML = tab.render();
   tab.bind && tab.bind(body);
 }
@@ -230,8 +231,27 @@ export function openMenu(active) {
     { id: 'crest', label: 'Crests', render: renderCrest },
     { id: 'log', label: 'Log', render: renderLog },
     { id: 'save', label: 'Save', render: renderSave, bind: bindSave },
+    { id: 'addons', label: 'AddOns', render: renderAddons, bind: bindAddons },
   ], active);
 }
+function renderAddons() {
+  const cards = (G.D.addons?.addons || []).map(a => {
+    const st = G.getAddonStatus(a.id);
+    return `<div class="addon-card"><div><h3>${String(a.number).padStart(2,'0')} · ${esc(a.name)}</h3><p>${esc(a.description)}</p><small>${esc(st.reason)}${st.requested ? ' · Preference selected' : ''}</small></div><label class="addon-toggle"><input type="checkbox" data-addon="${esc(a.id)}" ${st.requested ? 'checked' : ''}><span>Enable when available</span></label></div>`;
+  }).join('');
+  return `<h3 class="section">Optional world expansions</h3><p>Choose your AddOns for this save. This preview records preferences only; no guilds, quests or rewards activate until their gameplay is implemented.</p>${cards || '<p>No AddOns registered.</p>'}<h3 class="section">Audio preferences</h3><p>Independent of AddOns. Playback will use these preferences when implemented.</p><div class="addon-card"><label class="addon-toggle"><input type="checkbox" data-audio="soundtrack" ${G.S.audio.soundtrack ? 'checked' : ''}><span>Game soundtrack</span></label><label class="addon-toggle"><input type="checkbox" data-audio="performances" ${G.S.audio.performances ? 'checked' : ''}><span>Musical performances</span></label></div><p class="addon-feedback" role="status" aria-live="polite"></p>`;
+}
+function bindAddons(body) {
+  body.onchange = e => {
+    const el = e.target;
+    if (!el.matches('input[data-addon],input[data-audio]')) return;
+    const ok = el.dataset.addon ? G.preferAddon(el.dataset.addon, el.checked) : G.preferAudio(el.dataset.audio, el.checked);
+    renderSheet();
+    const msg = document.querySelector('.addon-feedback');
+    if (msg) msg.textContent = ok ? 'Preference saved.' : 'Local save unavailable; export a save packet to retain the change.';
+  };
+}
+
 function renderSkills() {
   const by = {};
   G.D.skills.skills.forEach(s => (by[s.category] ||= []).push(s));

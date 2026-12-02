@@ -239,6 +239,8 @@ Switching banners does not change ownership, legal titles, reputation, guild mem
 
 ## AddOns: optional world expansions (planned)
 
+**v0.3 foundation:** Menu > AddOns now has a development-branch settings panel with per-save preferences, separate soundtrack/performance controls and a data-driven catalog. Unfinished content stays inactive even when requested. The actual music gameplay and safe region/quest lifecycle remain future work.
+
 CODEMARK AddOns are built-in, optional content packs that activate professions, guilds, NPC schedules, quests and regional features without erasing their underlying lore. Players choose their enabled AddOns per save in Settings > AddOns. Core gameplay and storyline must work with all AddOns disabled. The first pack is proposed as opt-in; soundtrack and audio settings remain independent.
 
 | AddOn | Scope | Status |

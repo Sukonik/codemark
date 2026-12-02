@@ -2,7 +2,7 @@
 
 [Back to README](../../README.md#addons-optional-world-expansions-planned) · [01 Bards & Music](01-bards-and-music.md) · [Registry](registry.json)
 
-**Draft architecture; not installed or playable.** AddOns are first-party, declarative content expansions rather than arbitrary mods. Keep them optional and compatible with the same world, save packets and future 3D client.
+**Development foundation:** the v0.3 branch includes `data/addons.json`, `js/addons.js`, a Menu > AddOns preference panel, additive save fields and regression tests. The design registry below remains draft; no optional gameplay is activated. The eligibility resolver handles dependencies/conflicts but is not a world lifecycle engine. Real pack handlers and safe transition guards are required before a pack ships. AddOns are first-party, declarative content expansions rather than arbitrary mods. Keep them optional and compatible with the same world, save packets and future 3D client.
 
 ## Lifecycle and state
 

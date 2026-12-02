@@ -1,6 +1,8 @@
 // Game state + rules that don't depend on rendering.
 // The whole save is one plain object, which is also the Packet format.
 
+import { normalizeAddons, normalizeAudio, addonStatus, setAddonPreference } from './addons.js';
+
 export const SAVE_KEY = 'codemark.save.v1';
 export const PACKET_KIND = 'codemark-packet';
 
@@ -52,6 +54,8 @@ function defaults() {
     stats: { sold: {}, kills: {}, earned: 0 },
     deeds: [],
     crestBox: { awards: [], legacyMarks: [] },
+    addons: normalizeAddons({}, D.addons || { addons: [] }),
+    audio: normalizeAudio({}),
     tips: {},
     familiar: { name: D.familiar.name, form: 'orb' },
     created: new Date().toISOString(),
@@ -72,6 +76,8 @@ const MIGRATIONS = [
 ];
 export function migrate(s) {
   fill(s, defaults());
+  s.addons = normalizeAddons(s.addons, D.addons || { addons: [] });
+  s.audio = normalizeAudio(s.audio);
   if (!Array.isArray(s.crest.marks)) s.crest.marks = [];
   for (let r = s.rev || 0; r < MIGRATIONS.length; r++) MIGRATIONS[r](s);
   s.rev = MIGRATIONS.length;
@@ -82,6 +88,20 @@ export function newState(house, hero, crest) {
   const st = { v: 1, rev: MIGRATIONS.length, house, hero, crest: { ...crest, marks: [] }, ...defaults() };
   st.log.push({ at: st.created, day: 1, text: `House ${house} founded by ${hero}` });
   return st;
+}
+
+// ---------- optional content preferences ----------
+export function getAddonStatus(id) { return addonStatus(D.addons || { addons: [] }, S?.addons, id); }
+export function preferAddon(id, value) {
+  if (!S || !setAddonPreference(D.addons || { addons: [] }, S.addons, id, value)) return false;
+  emit('addon-settings', { id, value });
+  return autosave();
+}
+export function preferAudio(key, value) {
+  if (!S || !['soundtrack','performances'].includes(key) || typeof value !== 'boolean') return false;
+  S.audio[key] = value;
+  emit('addon-settings', { key, value });
+  return autosave();
 }
 
 // ---------- skills ----------

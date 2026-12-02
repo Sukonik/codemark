@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "addons": [
+    {
+      "id": "bards-and-music",
+      "number": 1,
+      "name": "Bards & Music",
+      "description": "Three musical traditions, instruments, a bard profession and optional quests.",
+      "version": "0.1.0-draft",
+      "defaultEnabled": false,
+      "implemented": false,
+      "dependencies": [],
+      "conflicts": []
+    }
+  ]
+}
