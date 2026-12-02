@@ -2467,15 +2467,16 @@
           "signature": "Double Ledger: finance",
           "hook": "Corrupt treasurer whose books could expose the Order."
         },
-        "setting": "House Ravelle",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Ravelle"
       },
       {
         "name": "Rupert Ravelle",
@@ -2488,15 +2489,16 @@
           "signature": "Debt Gambit: rumor bargaining",
           "hook": "Gambler who trades family secrets to survive."
         },
-        "setting": "House Ravelle",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Ravelle"
       },
       {
         "name": "Silas Dunmore",
@@ -2509,15 +2511,16 @@
           "signature": "Night Patrol: tracking",
           "hook": "Sleepless lord haunted by a hereditary curse."
         },
-        "setting": "House Dunmore",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Dunmore"
       },
       {
         "name": "Ferris Dunmore",
@@ -2530,15 +2533,16 @@
           "signature": "Sleepless Search: curse research",
           "hook": "Heir desperate to cure his family rather than inherit its burden."
         },
-        "setting": "House Dunmore",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Dunmore"
       },
       {
         "name": "Benedict Ashcombe",
@@ -2551,15 +2555,16 @@
           "signature": "Alder Index: crest genealogy",
           "hook": "Honest archivist who can identify the origin of a mark."
         },
-        "setting": "House Ashcombe",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Ashcombe"
       },
       {
         "name": "Owen Ashcombe",
@@ -2572,15 +2577,16 @@
           "signature": "Open Yard: defense training",
           "hook": "Honest mentor who refuses to charge poor squires."
         },
-        "setting": "House Ashcombe",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Ashcombe"
       },
       {
         "name": "Corvin Morrow",
@@ -2593,15 +2599,16 @@
           "signature": "Silent Court: information networks",
           "hook": "Spymaster who values secrets as currency."
         },
-        "setting": "House Morrow",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Morrow"
       },
       {
         "name": "Quentin Morrow",
@@ -2614,15 +2621,16 @@
           "signature": "Distant Eyes: intelligence brokerage",
           "hook": "Restless agent who manages Lyceria's spy network."
         },
-        "setting": "House Morrow",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Morrow"
       },
       {
         "name": "Magnus Caddell",
@@ -2635,15 +2643,16 @@
           "signature": "False Coronation: political maneuvering",
           "hook": "Ambitious claimant with a forged crown waiting in reserve."
         },
-        "setting": "House Caddell",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Caddell"
       },
       {
         "name": "Hal Penhallow",
@@ -2656,15 +2665,16 @@
           "signature": "Flame Stable: riding",
           "hook": "Proud breeder of unusually fearless warhorses."
         },
-        "setting": "House Penhallow",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Penhallow"
       },
       {
         "name": "Tobias Penhallow",
@@ -2677,15 +2687,16 @@
           "signature": "Ashen Circuit: horse racing",
           "hook": "Thrill-seeking rider chasing desert speed records."
         },
-        "setting": "House Penhallow",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Penhallow"
       },
       {
         "name": "Kasim Sareth",
@@ -2698,15 +2709,16 @@
           "signature": "Spice Monopoly: trade",
           "hook": "Influential merchant who finances the BlackBeast Order."
         },
-        "setting": "House Sareth",
-        "kingdom": null,
+        "setting": "Lyceria",
+        "kingdom": "Lyceria",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Sareth"
       },
       {
         "name": "Elias Ilmaren",
@@ -2719,15 +2731,16 @@
           "signature": "Purchased Prestige: patronage",
           "hook": "Academy donor who treats knowledge as a commodity."
         },
-        "setting": "House Ilmaren",
-        "kingdom": null,
+        "setting": "Lyceria",
+        "kingdom": "Lyceria",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Ilmaren"
       },
       {
         "name": "Viktor Kessler",
@@ -2740,15 +2753,16 @@
           "signature": "Mill Network: engineering",
           "hook": "Wealthy mill owner who secretly supports the elite society."
         },
-        "setting": "House Kessler",
-        "kingdom": null,
+        "setting": "Voltgard",
+        "kingdom": "Voltgard",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Kessler"
       },
       {
         "name": "Aren Brannoch",
@@ -2761,15 +2775,16 @@
           "signature": "Fair Forge: smithing",
           "hook": "Honest employer who pays workers generously and rejects bound labor."
         },
-        "setting": "House Brannoch",
-        "kingdom": null,
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Brannoch"
       },
       {
         "name": "Cassian Velaris",
@@ -2782,15 +2797,16 @@
           "signature": "Pearl Exchange: fleet commerce",
           "hook": "Controls pearl supply and pricing throughout Thalassor."
         },
-        "setting": "House Velaris",
-        "kingdom": null,
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Velaris"
       },
       {
         "name": "Rafael Velaris",
@@ -2803,15 +2819,16 @@
           "signature": "Backwater Deals: smuggling contacts",
           "hook": "Charming cousin who moves goods between Saltby and Port Marisol."
         },
-        "setting": "House Velaris",
-        "kingdom": null,
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Velaris"
       },
       {
         "name": "Armand Mirelle",
@@ -2824,15 +2841,16 @@
           "signature": "Venom Market: alchemy",
           "hook": "Trader who profits from both poisons and their antidotes."
         },
-        "setting": "House Mirelle",
-        "kingdom": null,
+        "setting": "Shademere",
+        "kingdom": "Shademere",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Mirelle"
       },
       {
         "name": "Gideon Tolland",
@@ -2845,7 +2863,7 @@
           "signature": "Frontier Charter: land transactions",
           "hook": "Landlord who wants a share of Emberwell's growing economy."
         },
-        "setting": "House Tolland",
+        "setting": "Emberwell",
         "kingdom": null,
         "design_status": "draft",
         "art": {
@@ -2853,7 +2871,8 @@
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Tolland"
       },
       {
         "name": "Septimus Corvane",
@@ -2866,7 +2885,7 @@
           "signature": "Prison Ledger: control of records",
           "hook": "Corrupt prison warden tied to the Order's trafficking."
         },
-        "setting": "House Corvane",
+        "setting": "Severa",
         "kingdom": null,
         "design_status": "draft",
         "art": {
@@ -2874,7 +2893,8 @@
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Corvane"
       }
     ],
     "Ladies": [
@@ -2889,15 +2909,16 @@
           "signature": "Balanced Treasury: commerce",
           "hook": "Competent financial manager covering Edmund's failures."
         },
-        "setting": "House Ravelle",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Ravelle"
       },
       {
         "name": "Celia Ravelle",
@@ -2910,15 +2931,16 @@
           "signature": "Hidden Accounts: evidence discovery",
           "hook": "Wants to escape the family's corruption."
         },
-        "setting": "House Ravelle",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Ravelle"
       },
       {
         "name": "Agnes Dunmore",
@@ -2931,15 +2953,16 @@
           "signature": "Restless Remedy: alchemy",
           "hook": "Determined to cure her husband's sleepless curse."
         },
-        "setting": "House Dunmore",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Dunmore"
       },
       {
         "name": "Imogen Ashcombe",
@@ -2952,15 +2975,16 @@
           "signature": "Crest Genealogy: heraldry",
           "hook": "Honest archivist whose romance route grows through shared discoveries."
         },
-        "setting": "House Ashcombe",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Ashcombe"
       },
       {
         "name": "Bryony Ashcombe",
@@ -2973,15 +2997,16 @@
           "signature": "Lost House Tales: oral history",
           "hook": "Honest collector of forgotten family stories."
         },
-        "setting": "House Ashcombe",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Ashcombe"
       },
       {
         "name": "Seraphine Morrow",
@@ -2994,15 +3019,16 @@
           "signature": "Silken Negotiation: diplomacy",
           "hook": "Dangerously polished diplomat who conceals malice behind charm."
         },
-        "setting": "House Morrow",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Morrow"
       },
       {
         "name": "Beatrix Caddell",
@@ -3015,15 +3041,16 @@
           "signature": "Crown Keeper: guarded information",
           "hook": "Protects her family's forged crown and ambitions."
         },
-        "setting": "House Caddell",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Caddell"
       },
       {
         "name": "Philippa Penhallow",
@@ -3036,15 +3063,16 @@
           "signature": "Gentle Rein: riding and taming",
           "hook": "Immensely patient horse trainer with an iron will."
         },
-        "setting": "House Penhallow",
-        "kingdom": null,
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Penhallow"
       },
       {
         "name": "Yasmin Sareth",
@@ -3057,15 +3085,16 @@
           "signature": "Spice Atlas: commerce",
           "hook": "Runs the family's trade routes with formidable discipline."
         },
-        "setting": "House Sareth",
-        "kingdom": null,
+        "setting": "Lyceria",
+        "kingdom": "Lyceria",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Sareth"
       },
       {
         "name": "Nadira Sareth",
@@ -3078,15 +3107,16 @@
           "signature": "Secret Shelter: rescue contacts",
           "hook": "Quiet accomplice to Princess Nadia's liberation efforts."
         },
-        "setting": "House Sareth",
-        "kingdom": null,
+        "setting": "Lyceria",
+        "kingdom": "Lyceria",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Sareth"
       },
       {
         "name": "Thea Ilmaren",
@@ -3099,15 +3129,16 @@
           "signature": "First Frost: beginner Frost magic",
           "hook": "Embarrassed by her bought degree and determined to earn real skill."
         },
-        "setting": "House Ilmaren",
-        "kingdom": null,
+        "setting": "Lyceria",
+        "kingdom": "Lyceria",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Ilmaren"
       },
       {
         "name": "Helga Kessler",
@@ -3120,15 +3151,16 @@
           "signature": "Elite Salon: introductions",
           "hook": "Hosts society dinners where alliances are quietly forged."
         },
-        "setting": "House Kessler",
-        "kingdom": null,
+        "setting": "Voltgard",
+        "kingdom": "Voltgard",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Kessler"
       },
       {
         "name": "Saskia Kessler",
@@ -3141,15 +3173,16 @@
           "signature": "Rebel Signal: contacts",
           "hook": "Young noble who longs to leave her family's sheltered world."
         },
-        "setting": "House Kessler",
-        "kingdom": null,
+        "setting": "Voltgard",
+        "kingdom": "Voltgard",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Kessler"
       },
       {
         "name": "Moira Brannoch",
@@ -3162,15 +3195,16 @@
           "signature": "Faircut: jewelcrafting",
           "hook": "Honest jeweler who refuses the Order's gold."
         },
-        "setting": "House Brannoch",
-        "kingdom": null,
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Brannoch"
       },
       {
         "name": "Ondine Velaris",
@@ -3183,15 +3217,16 @@
           "signature": "Pearl Resonance: appraisal",
           "hook": "Hears imperfections in pearls that others overlook."
         },
-        "setting": "House Velaris",
-        "kingdom": null,
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Velaris"
       },
       {
         "name": "Valentina Velaris",
@@ -3204,15 +3239,16 @@
           "signature": "Sea Passage: sailing",
           "hook": "Adventure-loving noble with a possible romance route."
         },
-        "setting": "House Velaris",
-        "kingdom": null,
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Velaris"
       },
       {
         "name": "Rosalie Mirelle",
@@ -3225,15 +3261,16 @@
           "signature": "Venom Garden: herbalism",
           "hook": "Botanist cultivating unsettlingly beautiful poisonous flowers."
         },
-        "setting": "House Mirelle",
-        "kingdom": null,
+        "setting": "Shademere",
+        "kingdom": "Shademere",
         "design_status": "draft",
         "art": {
           "portrait_2d": null,
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Mirelle"
       },
       {
         "name": "Fiona Tolland",
@@ -3246,7 +3283,7 @@
           "signature": "Market Lease: property negotiation",
           "hook": "Shrewd owner of the ground beneath Emberwell's market."
         },
-        "setting": "House Tolland",
+        "setting": "Emberwell",
         "kingdom": null,
         "design_status": "draft",
         "art": {
@@ -3254,7 +3291,8 @@
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Tolland"
       },
       {
         "name": "Livia Corvane",
@@ -3267,7 +3305,7 @@
           "signature": "Prison Archive: record access",
           "hook": "Keeper of records that could expose the prison's secrets."
         },
-        "setting": "House Corvane",
+        "setting": "Severa",
         "kingdom": null,
         "design_status": "draft",
         "art": {
@@ -3275,7 +3313,8 @@
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Corvane"
       },
       {
         "name": "Octavia Corvane",
@@ -3288,7 +3327,7 @@
           "signature": "Open Gate: prison reform contacts",
           "hook": "Angry at her family's legacy and eager to dismantle it."
         },
-        "setting": "House Corvane",
+        "setting": "Severa",
         "kingdom": null,
         "design_status": "draft",
         "art": {
@@ -3296,7 +3335,8 @@
           "sprite_2d": null,
           "model_3d": null,
           "snapshot": null
-        }
+        },
+        "affiliation": "House Corvane"
       }
     ],
     "Unique nobles": [
