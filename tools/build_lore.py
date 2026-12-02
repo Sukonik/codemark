@@ -11,10 +11,10 @@ total_people = sum(len(v) for v in people.values())
 out = [
     "# People of CODEMARK",
     "",
-    "[Back to README](../../README.md) · [World bible](world.md)",
+    "[Back to README](../../README.md) · [World bible](world.md) · [Character encyclopedia](characters.html)",
     "",
     "> **Canon status: DRAFT.** Generated from `characters.json` by `tools/build_lore.py`.",
-    "> Edit the JSON, not this page. Nothing here is in the game yet.",
+    "> Edit the JSON, not this page. Only Emberwell is playable so far; new characters remain draft.",
     "",
     "## Totals",
     "",
