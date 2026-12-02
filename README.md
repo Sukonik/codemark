@@ -40,7 +40,7 @@ your current house.
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
 | **Latest** | | Always the newest build (currently v0.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
-| **v0.3** Two Towns Update & Georgy | 2026-12-02 | Georgy and the JumpDrive, Terminal and Flamewheel, Saltby, rebindable hotkeys, Crest Box and AddOn preferences | [Play](https://sukonik.github.io/codemark/versions/v0.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.3/m/) | [RELEASE_COMMIT](https://github.com/Sukonik/codemark/tree/RELEASE_COMMIT) |
+| **v0.3** Two Towns Update & Georgy | 2026-12-02 | Georgy and the JumpDrive, Terminal and Flamewheel, Saltby, rebindable hotkeys, Crest Box and AddOn preferences | [Play](https://sukonik.github.io/codemark/versions/v0.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.3/m/) | [69c6088](https://github.com/Sukonik/codemark/tree/69c6088) |
 | **v0.2** Brewery Management | 2026-12-01 | Brewery manager and staff, daily profits, phone controls, saves by link or code, play log | [Play](https://sukonik.github.io/codemark/versions/v0.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.2/m/) | [25cb918](https://github.com/Sukonik/codemark/tree/25cb918) |
 | **v0.1** First Slice | 2026-12-01 | Crest creator, six skills, the Old Brewery, deeds and crest marks, the shrine quest, Lumen | [Play](https://sukonik.github.io/codemark/versions/v0.1/) | | [1cbbdb7](https://github.com/Sukonik/codemark/tree/1cbbdb7) |
 
