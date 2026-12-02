@@ -1,9 +1,9 @@
 # People of CODEMARK
 
-[Back to README](../../README.md) · [World bible](world.md)
+[Back to README](../../README.md) · [World bible](world.md) · [Character encyclopedia](characters.html)
 
 > **Canon status: DRAFT.** Generated from `characters.json` by `tools/build_lore.py`.
-> Edit the JSON, not this page. Nothing here is in the game yet.
+> Edit the JSON, not this page. Only Emberwell is playable so far; new characters remain draft.
 
 ## Totals
 
@@ -25,8 +25,15 @@
 | Guild leaders | 10 |
 | Unique NPCs | 36 |
 | Combat guild leaders | 12 |
-| **People** | **216** |
-| **Everything** | **250** |
+| Independent vassals and landholders | 12 |
+| Independent merchants and hospitality | 12 |
+| Artisans and builders | 10 |
+| Retirees and elders | 10 |
+| Wanderers and independent adventurers | 10 |
+| Civic specialists and free stewards | 7 |
+| Oriomark terminal instructors | 3 |
+| **People** | **280** |
+| **Everything** | **314** |
 
 ## Noble houses
 
@@ -361,3 +368,116 @@ Twelve guilds, one per weapon. Eight are led by women, four by men.
 | **Brennan Oakes** | The Bulwark, Aquila | Head of the shield guild. | Has never been knocked off his feet. | Shield |
 | **Bolverk Stonefist** | The Thunder Anvil, Hammerdeep | Dwarven head of the hammer guild. | His hammer rings like thunder when it lands. | Hammer |
 | **Nikos Andreou** | The Tidewardens, Thalassor | Head of the trident guild. | Fights waist-deep in the surf. | Trident |
+
+## Independent vassals and landholders (12)
+
+> Proposed additions, not confirmed canon.
+
+| Name | Where | Who they are | What makes them unique | Teaches |
+|---|---|---|---|---|
+| **Elowen Frostvale** | Aldermark | Independent lady and orchard vassal | Funds tenants' roof repairs before paying tribute | · |
+| **Dorian Greyhaven** | Aldermark | Retired border captain and minor lord | Holds a small bridge estate outside the great houses | · |
+| **Sabira al-Najm** | Lyceria | Independent caravan lady | Holds a courtyard estate through a personal royal charter | · |
+| **Elias Sableford** | Emberwell | Freehold mill owner and rural vassal | Disputes House Tolland's claim to his mill | · |
+| **Marceline Vautrin** | Shademere | Lady of a raised causeway estate | Keeps the road open during seasonal floods | · |
+| **Tarek Vossan** | Voltgard | Chartered workshop lord | Refuses society money despite expensive repairs | · |
+| **Ayumi Takahara** | Yuhold | Mountain estate steward with personal title | Operates a refuge for injured climbers | · |
+| **Rolf Emberstone** | Hammerdeep | Dwarven freeholder and tunnel vassal | Maintains a public stairway with his own earnings | · |
+| **Leona Virelli** | Thalassor | Independent coastal lady | Leases dock access to small fishing crews | · |
+| **Bastien Rochefort** | Saltby | Harbor landholder | Has a warehouse deed older than the current dock records | · |
+| **Noura Kesri** | Barren Reach | Oasis steward and independent landholder | Keeps emergency water reserves outside noble control | · |
+| **Ilaria del Mare** | Corvina | Independent pearl-farm lady | Shares harvest profits with divers instead of selling exclusively to House Velaris | · |
+
+## Independent merchants and hospitality (12)
+
+> Proposed additions, not confirmed canon.
+
+| Name | Where | Who they are | What makes them unique | Teaches |
+|---|---|---|---|---|
+| **Anika Wrenford** | Emberwell | Grain merchant | Publishes honest daily grain prices | · |
+| **Silas Bellweather** | Emberwell | Innkeeper | Reserves a room for travelers who cannot pay | · |
+| **Mina Calderon** | Saltby | Fishmonger | Buys small catches at a consistent price | · |
+| **Jarek Tidewell** | Saltby | Independent ship chandler | Repairs old equipment instead of replacing it | · |
+| **Nadia El-Amin** | Lyceria | Textile merchant | Weaves clan motifs without copying protected crests | · |
+| **Hassan Belqir** | Barren Reach | Tea and water merchant | Runs a traveling rest tent | · |
+| **Claudia Renn** | Voltgard | Independent appliance dealer | Refurbishes obsolete magical devices | · |
+| **Marek Holtzen** | Yuhold | Timber and stone broker | Guarantees the origin of every load | · |
+| **Bianca Orsini** | Thalassor | Perfumer and soap merchant | Makes fragrances from coastal herbs | · |
+| **Jules Marceau** | Shademere | Mushroom market vendor | Labels edible varieties with exceptional care | · |
+| **Camila Reyes** | Isla Brisa | Guesthouse proprietor | Runs a tiny inn with a beach garden | · |
+| **Mateo Solano** | Port Marisol | Licensed cargo broker | Insists on legal manifests in a smuggling port | · |
+
+## Artisans and builders (10)
+
+> Proposed additions, not confirmed canon.
+
+| Name | Where | Who they are | What makes them unique | Teaches |
+|---|---|---|---|---|
+| **Iris Fenlock** | Emberwell | Independent potter | Makes brewery vessels with replaceable seals | · |
+| **Dane Mercer** | Cairn | Tool repairer | Restores worn mining picks for apprentices | · |
+| **Sana Osei** | Lyceria | Bookbinder | Repairs damaged spellbooks without reading their secrets | · |
+| **Freya Stahl** | Voltgard | Clockmaker | Builds accurate clocks without magical power | · |
+| **Keiko Han** | Yuhold | Roof carpenter | Designed storm-resistant hall roofs | · |
+| **Dagna Flintvein** | Hammerdeep | Dwarven lens grinder | Creates lenses for miners with poor sight | · |
+| **Nerio Bellacqua** | Thalassor | Mosaic artist | Makes crest mosaics from recycled shell | · |
+| **Adele Roux** | Shademere | Basket weaver and reed builder | Builds floating platforms from renewable reeds | · |
+| **Marisol Vega** | Cayo Coral | Sailmaker | Repairs sails with sea-resistant stitching | · |
+| **Gunnar Slatehand** | Cairn | Independent stone sculptor | Carves memorials for ordinary miners | · |
+
+## Retirees and elders (10)
+
+> Proposed additions, not confirmed canon.
+
+| Name | Where | Who they are | What makes them unique | Teaches |
+|---|---|---|---|---|
+| **Mabel Thornwick** | Emberwell | Retired midwife | Keeps generations of village stories | · |
+| **Ronan Blacktide** | Saltby | Retired coastguard | Teaches weather signs from memory | · |
+| **Esther Flint** | Cairn | Retired mine surveyor | Remembers a sealed copper seam | · |
+| **Adil Rahman** | Lyceria | Retired academy cook | Feeds students who cannot afford meals | · |
+| **Helene Krantz** | Voltgard | Retired engineer | Maintains an obsolete lamp as a tribute to her mentor | · |
+| **Tomasz Ironwood** | Yuhold | Retired mountain courier | Knows a safer winter crossing | · |
+| **Yrsa Flintbraid** | Hammerdeep | Retired dwarven baker | Her oven uses residual forge heat | · |
+| **Alessandra Neri** | Thalassor | Retired naval cartographer | Records the names of lost ships | · |
+| **Emile Bisset** | Shademere | Retired swamp boatman | Can distinguish safe waters from dangerous ones by color | · |
+| **Sonia Batista** | Isla Brisa | Retired musician | Remembers songs from ports on both seas | · |
+
+## Wanderers and independent adventurers (10)
+
+> Proposed additions, not confirmed canon.
+
+| Name | Where | Who they are | What makes them unique | Teaches |
+|---|---|---|---|---|
+| **Rhea Nightingale** | Wandering | Traveling naturalist | Draws creatures rather than hunting them | · |
+| **Malik Stonepath** | Barren Reach | Independent caravan guide | Refuses to leave injured travelers behind | · |
+| **Nessa Windmere** | Aldermark | Independent courier | Carries sealed letters without taking sides | · |
+| **Tobias Reedwalker** | Gloomwild | Independent botanical scout | Marks safe paths with biodegradable tokens | · |
+| **Aiko Sunward** | Yuhold | Traveling illustrator | Sketches forge halls and abandoned buildings | · |
+| **Dante Corallin** | Corvina | Independent freediver | Returns lost keepsakes to families | · |
+| **Edda Northstar** | Aquila | Independent relief sailor | Carries medicine when merchant ships avoid bad weather | · |
+| **Mikhail Dusk** | Port Marisol | Former bounty hunter | Now locates missing people for families | · |
+| **Salma Iqbal** | Lucenta | Traveling astronomer | Charts the sky from the lighthouse terraces | · |
+| **Oona Bramble** | Wandering | Story collector and itinerant performer | Records conflicting accounts of the same events | · |
+
+## Civic specialists and free stewards (7)
+
+> Proposed additions, not confirmed canon.
+
+| Name | Where | Who they are | What makes them unique | Teaches |
+|---|---|---|---|---|
+| **Leif Mossman** | Emberwell | Independent farm steward | Negotiates fair wages before accepting employment | · |
+| **Safiya Darzi** | Lyceria | Free steward and former servant | Helps rescued workers find paid jobs | · |
+| **Elsa Kern** | Voltgard | Public works inspector | Refuses bribes from industrial patrons | · |
+| **Naomi Frost** | Aldermark | Notary and estate mediator | Records small land transfers in plain language | · |
+| **Pavel Deepwell** | Hammerdeep | Dwarven ventilation engineer | Designs mine air systems for public benefit | · |
+| **Lina Verdant** | Shademere | Independent seed librarian | Shares rare seeds with growers who return samples | · |
+| **Tess Navarro** | Severa | Prison family liaison | Carries lawful correspondence to prisoners | · |
+
+## Oriomark terminal instructors (3)
+
+> Proposed additions, not confirmed canon.
+
+| Name | Where | Who they are | What makes them unique | Teaches |
+|---|---|---|---|---|
+| **Serin Aster** | Oriomark | Proposed terminal memory archivist | Reconstructs damaged inscription fragments without claiming to be an Inscriber | · |
+| **Elara Vossmere** | Oriomark | Proposed terminal boundary keeper | Studies the boundary separating Oriomark from the outside | · |
+| **Orin Valehart** | Oriomark | Proposed terminal construct custodian | Ancient construct preserving an incomplete teaching routine | · |
