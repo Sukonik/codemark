@@ -194,9 +194,9 @@ JumpDrive unlocks companion profile, creator designation and fragmented memory. 
 
 | Region | Proposed role |
 |---|---|
-| Town 1: Emberwell | House, brewery, shrine, Lumen, Georgy |
-| Town 2: Saltby | Professions, magic training, trade, new NPCs |
-| Town 3: Cairn | Advanced crafting, equipment and jungle preparation |
+| Town 1: Emberwell (Fire) | House, brewery, shrine, Lumen, Georgy |
+| Town 2: Saltby (Water) | Professions, magic training, trade, new NPCs |
+| Town 3: Cairn (Earth) | Advanced crafting, equipment and jungle preparation |
 | Toxic jungle: the Gloomwild | Environmental challenge and gateway |
 | Kingdom 1: Aldermark | Organized magical civilization |
 | Kingdom 2: Lyceria | Commerce and politics |

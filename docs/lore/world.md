@@ -12,12 +12,13 @@ Saphir is already a legend in parts of the world, and Alex is already hiding.
 
 ## Towns of the Frontier
 
-| # | Town | What it is |
-|---|---|---|
-| 1 | **Emberwell** | Where you start: your hall, the Old Brewery, the Shrine of the First Mark, Lumen. *(Playable now.)* |
-| 2 | **Saltby** | A coastal trading town with docks, fish and smugglers. Boats leave here for the Turquesa Sea. |
-| 3 | **Cairn** | A mining town dug into the hills where the copper comes from. |
-| 4 | **Sheaf** | A farming town of wheat, mills and harvest festivals. |
+Three towns, each tied to one element of Red Magic.
+
+| # | Town | Element | What it is |
+|---|---|---|---|
+| 1 | **Emberwell** | Fire | Where you start: your hall, the Old Brewery, the Shrine of the First Mark, Lumen. Home of the Flamewheel of Emberwell. *(Playable now.)* |
+| 2 | **Saltby** | Water | A coastal trading town with docks, fish and smugglers. Boats leave here for the Turquesa Sea. |
+| 3 | **Cairn** | Earth | A mining town dug into the hills where the copper comes from. |
 
 ## The Wilds
 
@@ -28,7 +29,8 @@ call it **Blightroot Jungle**.
 
 **The Barren Reach.** Glass sand dunes, buried ruins and caravans moving between
 a few oases, with merchants working part of it. Date palms grow at the oases,
-and beastfolk tribes live there too. Also called **the Great Ashen Expanse**.
+and beastfolk tribes live there too. Also called **the Great Ashen Expanse**. It lies between Voltgard and Yuhold,
+so every overland trip between Kingdoms 3 and 4 crosses it.
 
 ## The Seas
 
@@ -46,6 +48,25 @@ of four islands:
 - **Corvina:** a fishing and pearl island that supplies Thalassor.
 - **Severa:** a prison island, with ruins under the prison.
 - **Lucenta:** a lighthouse island with a hidden shrine, maybe a second door to Oriomark.
+
+## Magic by place
+
+Every town has one element of **Red Magic** (combat). Every kingdom has its own
+Red Magic and its own **White Magic** (healing, protection, growth, building).
+Only some kingdoms hide **Black Magic** (forbidden arts), and you have to find it.
+
+| Place | Red Magic | White Magic | Hidden Black Magic |
+|---|---|---|---|
+| Emberwell | Fire | | |
+| Saltby | Water | | |
+| Cairn | Earth | | |
+| Aldermark | Wind | Protection: oath wards for knights | Yes: bloodline curses kept by old noble houses |
+| Lyceria | Frost | Healing, taught at the academies | |
+| Voltgard | Lightning | Wards and purification, their great pride | Yes: the rebel group in the back of the city |
+| Yuhold | Magma | Construction: forge blessings and stonework | |
+| Thalassor | Tide | Enchantment, especially for jewelry | |
+| Shademere | Venom | Growth: the abundant crops at the swamp's edge | Yes: the magic community deep in the swamp |
+| Oriomark | Void | Inscription: writing Codemarks | Yes: Alex's arts |
 
 ## The Seven Kingdoms
 
@@ -104,10 +125,11 @@ from the two friendly mages in the swamps of Shademere. Once inside, three NPCs
 teach you spells through a terminal, and only then can you reach Alex.
 *Alt: Firstmark.*
 
+## Saved for later
+
+- **Sheaf**, a farming town of wheat, mills and harvest festivals. Cut to keep
+  three towns; it could return as a village or in a later edition.
+
 ## Open questions
 
-- **Where the desert sits.** The Edition 1 handoff places the hot desert
-  between Kingdoms 3 and 4 (Voltgard and Yuhold). Keep that, or move it?
-- **Four towns or three.** The handoff plans three towns including Emberwell;
-  this list has four. Sheaf could come later or replace one of the others.
 - **Capital cities.** Each kingdom could name its capital so "this city" reads clearly.
