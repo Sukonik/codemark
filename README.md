@@ -39,7 +39,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.4** Saltby Harbor Update | 2026-12-02 | Six-building Saltby, fishing and cooking, MarkBook, White Magic, Royal UI, saves named by day and time | [Play](https://sukonik.github.io/codemark/versions/v0.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.4/m/) | [RELEASE_COMMIT](https://github.com/Sukonik/codemark/tree/RELEASE_COMMIT) |
 | **v0.3** Two Towns Update & Georgy | 2026-12-02 | Georgy and the JumpDrive, Terminal and Flamewheel, Saltby, rebindable hotkeys, Crest Box and AddOn preferences | [Play](https://sukonik.github.io/codemark/versions/v0.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.3/m/) | [69c6088](https://github.com/Sukonik/codemark/tree/69c6088) |
 | **v0.2** Brewery Management | 2026-12-01 | Brewery manager and staff, daily profits, phone controls, saves by link or code, play log | [Play](https://sukonik.github.io/codemark/versions/v0.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.2/m/) | [25cb918](https://github.com/Sukonik/codemark/tree/25cb918) |
 | **v0.1** First Slice | 2026-12-01 | Crest creator, six skills, the Old Brewery, deeds and crest marks, the shrine quest, Lumen | [Play](https://sukonik.github.io/codemark/versions/v0.1/) | | [1cbbdb7](https://github.com/Sukonik/codemark/tree/1cbbdb7) |
@@ -47,6 +48,26 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.4 · Saltby Harbor Update
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/v0.4/saltby-plaza.jpg" alt="Saltby plaza with its shops and townsfolk"></td>
+    <td><img src="docs/screenshots/v0.4/fishing.jpg" alt="Fishing from the Saltby shore"></td>
+    <td><img src="docs/screenshots/v0.4/kitchen.jpg" alt="Cooking in the Briny Cup kitchen"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/v0.4/markbook.jpg" alt="The MarkBook lists people you have met"></td>
+    <td><img src="docs/screenshots/v0.4/markbook-profile.jpg" alt="A MarkBook profile with affection and gifts"></td>
+    <td><img src="docs/screenshots/v0.4/save-stamp.jpg" alt="The Save tab shows the day and time"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/v0.4/wayfinders-lodge.jpg" alt="Inside the Wayfinders' Lodge"></td>
+    <td><img src="docs/screenshots/v0.4/phone-saltby.jpg" alt="Saltby on a phone"></td>
+    <td></td>
+  </tr>
+</table>
 
 ### v0.3 · Two Towns Update & Georgy
 
@@ -327,7 +348,7 @@ Future concept: **CODEMARK AddOn Studio**, a data-driven authoring tool for Ruby
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1, v0.2 and v0.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

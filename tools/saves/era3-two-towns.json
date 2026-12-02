@@ -1,0 +1,220 @@
+{
+ "kind": "codemark-packet",
+ "game": "CODEMARK",
+ "version": 1,
+ "summary": {
+  "house": "Twotowns",
+  "hero": "Nate",
+  "day": 4,
+  "gold": 350,
+  "saved": "2026-12-02T21:26:02.349Z",
+  "events": 11
+ },
+ "note": "CODEMARK save. Open the game, Menu, Save, then load this file, or paste its text.",
+ "savedAt": "2026-12-02T21:26:02.349Z",
+ "state": {
+  "v": 1,
+  "rev": 1,
+  "house": "Twotowns",
+  "hero": "Nate",
+  "crest": {
+   "shape": "heater",
+   "division": "per-pale",
+   "c1": "#2453a6",
+   "c2": "#d9a933",
+   "charge": "hammer",
+   "marks": [
+    "spark"
+   ]
+  },
+  "hp": 20,
+  "maxHp": 20,
+  "gold": 350,
+  "inv": {
+   "sea_salt": 7,
+   "ale": 4,
+   "jumpdrive": 1,
+   "shashlik": 3
+  },
+  "skills": {
+   "melee": 0,
+   "woodcutting": 0,
+   "mining": 150,
+   "farming": 0,
+   "brewing": 0,
+   "commerce": 0,
+   "smithing": 0,
+   "cooking": 0,
+   "fishing": 0,
+   "construction": 0,
+   "kinship": 0,
+   "romance": 0
+  },
+  "time": {
+   "day": 4,
+   "min": 875
+  },
+  "pos": {
+   "x": 592,
+   "y": 688
+  },
+  "owns": {},
+  "biz": {
+   "brewery": {
+    "grain": 0,
+    "ale": 0,
+    "progress": 0,
+    "upgrades": [],
+    "manager": false,
+    "staff": 0,
+    "ledger": null
+   }
+  },
+  "quests": {
+   "mark_remembers": {
+    "step": 3,
+    "done": true
+   },
+   "georgy_arrives": {
+    "step": 1,
+    "done": true
+   },
+   "saltby_welcome": {
+    "step": 1,
+    "done": true
+   }
+  },
+  "stats": {
+   "sold": {},
+   "kills": {},
+   "earned": 0,
+   "played": 0
+  },
+  "profile": {
+   "originCity": "Chicago",
+   "path": "light",
+   "pathAt": "2026-12-02T21:26:02.349Z",
+   "askAfter": 300
+  },
+  "flags": {
+   "jumpDrive": true,
+   "lumenOrigin": true,
+   "saltbyWelcome": true,
+   "jonSeenSaltby": true
+  },
+  "magic": {
+   "entries": [
+    "red.flamewheel"
+   ],
+   "known": [
+    "red.flamewheel"
+   ],
+   "cooldownUntil": {}
+  },
+  "mana": 100,
+  "discovered": [
+   "saltby"
+  ],
+  "controls": {
+   "keys": {
+    "magic": "KeyQ",
+    "weapon": "KeyX",
+    "build": "KeyC",
+    "followers": "KeyJ",
+    "slotK": "KeyK",
+    "slotL": "KeyL"
+   },
+   "slots": {
+    "slotK": "terminal",
+    "slotL": "bag"
+   }
+  },
+  "deeds": [
+   "awakened"
+  ],
+  "crestBox": {
+   "awards": [
+    "deed:awakened",
+    "mage:flamewheel"
+   ],
+   "legacyMarks": []
+  },
+  "addons": {
+   "preferences": {
+    "bards-and-music": false,
+    "followers-and-household": false
+   },
+   "progress": {}
+  },
+  "audio": {
+   "soundtrack": true,
+   "performances": true
+  },
+  "tips": {
+   "oren": 1,
+   "wren": 1
+  },
+  "familiar": {
+   "name": "Lumen",
+   "form": "orb"
+  },
+  "created": "2026-12-02T21:26:01.189Z",
+  "log": [
+   {
+    "at": "2026-12-02T21:26:01.189Z",
+    "day": 1,
+    "text": "House Twotowns founded by Nate"
+   },
+   {
+    "at": "2026-12-02T21:26:02.345Z",
+    "day": 1,
+    "text": "Mining reached level 3"
+   },
+   {
+    "at": "2026-12-02T21:26:02.347Z",
+    "day": 1,
+    "text": "Quest complete: The Glass Rectangle"
+   },
+   {
+    "at": "2026-12-02T21:26:02.347Z",
+    "day": 1,
+    "text": "Quest started: Salt on the Wind"
+   },
+   {
+    "at": "2026-12-02T21:26:02.347Z",
+    "day": 1,
+    "text": "Deed earned: Awakened Mark"
+   },
+   {
+    "at": "2026-12-02T21:26:02.348Z",
+    "day": 1,
+    "text": "Learned: Flamewheel of Emberwell"
+   },
+   {
+    "at": "2026-12-02T21:26:02.348Z",
+    "day": 1,
+    "text": "Crest earned: Flamewheel Initiate"
+   },
+   {
+    "at": "2026-12-02T21:26:02.348Z",
+    "day": 1,
+    "text": "Quest complete: Salt on the Wind"
+   },
+   {
+    "at": "2026-12-02T21:26:02.348Z",
+    "day": 1,
+    "text": "Discovered Saltby"
+   },
+   {
+    "at": "2026-12-02T21:26:02.349Z",
+    "day": 1,
+    "text": "Chose the Light path"
+   },
+   {
+    "at": "2026-12-02T21:26:02.349Z",
+    "day": 4,
+    "text": "Fixture: arrived in Saltby"
+   }
+  ]
+ }
+}

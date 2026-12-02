@@ -1,6 +1,34 @@
 {
  "versions": [
   {
+   "version": "v0.4",
+   "name": "Saltby Harbor Update",
+   "date": "2026-12-02",
+   "commit": "ff39c88",
+   "summary": "Saltby grows into a full harbor town with six buildings and ten characters, and the game gains fishing, cooking, the MarkBook and a new interface.",
+   "highlights": [
+    "Saltby now has six buildings: market, fish market, tavern with a kitchen, Wayfinders' Lodge, Twin Fangs Hall and Harbor Watch",
+    "Ten characters drawn from the lore registry, with three new quests",
+    "Fishing and Cooking are live skills: get a rod, fish the shore, sell the catch or cook it",
+    "MarkBook: a profile for everyone you meet, an affection meter, gifts and copyable look tags",
+    "White Magic: Mend of the Tide, and the Terminal use command to pick your spell",
+    "CodeMark Royal UI: a faster, more accessible menu system with keyboard tab navigation",
+    "Every save file is named with the in-game day and time plus the real date and time",
+    "Old saves keep working: v0.1, v0.2 and v0.3 saves load with everything intact"
+   ],
+   "screenshots": [
+    "title.jpg",
+    "saltby-plaza.jpg",
+    "fishing.jpg",
+    "kitchen.jpg",
+    "markbook.jpg",
+    "markbook-profile.jpg",
+    "wayfinders-lodge.jpg",
+    "save-stamp.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.3",
    "name": "Two Towns Update & Georgy",
    "date": "2026-12-02",

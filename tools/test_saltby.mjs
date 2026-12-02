@@ -91,6 +91,11 @@ assert.equal(G.stageOf(5), 'Acquaintance'); assert.equal(G.stageOf(45), 'Friend'
 const old = G.newState('Old', 'Hero', crest); delete old.markbook; old.rev = 1; old.quests.mark_remembers = { step: 3, done: true }; old.quests.georgy_arrives = { step: 1, done: true };
 G.setState(old); assert.ok(G.S.markbook.met.oren && G.S.markbook.met.georgy); assert.equal(G.S.flags.markbookUpgrade, true); assert.equal(G.S.rev, 2);
 
+// a real v0.3 save (made by the frozen v0.3 build) upgrades without losing anything
+const v3 = G.fromPacket(readFileSync(new URL('./saves/era3-two-towns.json', import.meta.url), 'utf8'));
+G.setState(v3); assert.equal(G.S.rev, 2); assert.equal(G.S.gold, 350); assert.equal(G.S.controls.keys.magic, 'KeyQ'); assert.ok(G.S.discovered.includes('saltby'));
+assert.ok(G.S.markbook.met.oren && G.S.markbook.met.georgy); assert.equal(G.S.flags.markbookUpgrade, true); assert.equal(G.S.magic.known[0], 'red.flamewheel'); assert.equal(G.S.magic.active, null);
+
 // every save file name carries the in-game day and time plus the real date and time
 S = fresh(); S.time = { day: 1, min: 14 * 60 + 35 };
 assert.equal(G.saveStamp(), 'Day 1 2:35 pm'); assert.match(G.packetName(), /^codemark-test-day1-235pm-\d{4}-\d\d-\d\d-\d{4}\.json$/);

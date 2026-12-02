@@ -1,0 +1,63 @@
+{
+ "brewery": {
+  "name": "Old Brewery",
+  "seller": "Bram, the retired brewer",
+  "cost": 60,
+  "input": {"grain": 2},
+  "output": {"ale": 1},
+  "minutesPerBatch": 60,
+  "capacity": 30,
+  "manager": {
+   "cost": 120, "cutPct": 10, "batchesPerDay": 8,
+   "name": "Hire a manager",
+   "desc": "Buys grain, runs the vats and sells the ale every dawn at market price. Takes 10% of the day's profit."
+  },
+  "staff": {
+   "cost": 50, "max": 4, "bonusPct": 10,
+   "name": "Hire staff",
+   "desc": "Each hand raises your sale price by 10%. Needs a manager. Up to 4."
+  },
+  "ownerXp": 5,
+  "handBrewXp": 20,
+  "upgrades": [
+   {"id": "contract", "name": "Tavern contract", "cost": 40, "desc": "Hilde buys every ale in your cellar at dawn, 6 gold each."},
+   {"id": "vats",     "name": "Second vat",      "cost": 80, "desc": "Two batches brew at the same time."}
+  ]
+ },
+ "shops": {
+  "store": {
+   "keeper": "Mara",
+   "greeting": "Logs, ore, grain, gel. If you dug it up, I'll buy it.",
+   "buys": ["logs", "ore", "grain", "gel"],
+   "sells": [{"id": "grainsack", "name": "Sack of grain (5)", "price": 12, "give": {"grain": 5}}]
+  },
+  "saltby_market": {
+   "keeper": "Jarek",
+   "greeting": "Rope, tar, salt. The harbor buys what the hills dig up.",
+   "buys": ["logs", "ore", "grain", "gel", "sea_salt"],
+   "sells": [{"id": "grainsack", "name": "Sack of grain (5)", "price": 14, "give": {"grain": 5}}, {"id": "saltpinch", "name": "Sea salt (3)", "price": 15, "give": {"sea_salt": 3}}]
+  },
+  "saltby_fish": {
+   "keeper": "Mina",
+   "greeting": "Fresh from the nets. Bring me whatever you pull out of the harbor.",
+   "buys": ["mackerel", "snapper", "old_boot"],
+   "sells": []
+  },
+  "saltby_tavern": {
+   "keeper": "Dot",
+   "greeting": "Chowder's hot. Ale's cold. Bring me fish and salt and I'll cook it properly.",
+   "buys": ["ale", "sea_salt", "grilled_mackerel", "snapper_stew"],
+   "sells": [{"id": "chowder", "name": "Fish chowder (full heal)", "price": 8, "heal": 999}],
+   "kitchen": [
+    {"id": "grilled_mackerel", "name": "Grilled mackerel", "level": 1, "xp": 14, "needs": {"mackerel": 1, "sea_salt": 1}, "makes": {"grilled_mackerel": 1}},
+    {"id": "snapper_stew", "name": "Snapper stew", "level": 3, "xp": 26, "needs": {"snapper": 1, "sea_salt": 1, "grain": 1}, "makes": {"snapper_stew": 1}}
+   ]
+  },
+  "tavern": {
+   "keeper": "Hilde",
+   "greeting": "Sit, eat, and if you've got ale to sell, I'm buying.",
+   "buys": ["ale"],
+   "sells": [{"id": "stew", "name": "Hearty stew (full heal)", "price": 5, "heal": 999}]
+  }
+ }
+}
