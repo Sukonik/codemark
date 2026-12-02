@@ -1,4 +1,4 @@
-// Crest rendering. A crest is plain data: { shape, division, c1, c2, charge, marks[] }.
+// Primary crest rendering: shape, division, colors and charge. Legacy marks are deliberately not drawn.
 // Everything here turns that data into SVG, so the same crest shows in menus,
 // on the HUD and on banners in the world.
 
@@ -55,25 +55,14 @@ export function crestSVG(crest, { size = 100, title = '' } = {}) {
     case 'per-bend': field += `<path d="M0 0 H100 V120 Z" fill="${c2}"/>`; break;
     case 'quarterly': field += `<rect x="50" width="50" height="58" fill="${c2}"/><rect y="58" width="50" height="62" fill="${c2}"/>`; break;
   }
-  const marks = (crest.marks || []).slice(0, 6);
-  const hasChief = marks.length > 0;
-  let chief = '';
-  if (hasChief) {
-    const n = marks.length, step = 76 / n;
-    chief = `<rect y="0" width="100" height="27" fill="#16141a" opacity=".88"/>` +
-      marks.map((m, i) => {
-        const cx = 12 + step * i + step / 2, s = Math.min(15, step - 2);
-        return `<g transform="translate(${(cx - s / 2).toFixed(1)} 6) scale(${(s / 100).toFixed(3)})" color="#e8c15a">${ICONS[m] || ''}</g>`;
-      }).join('');
-  }
   const ink = chargeColor(crest);
-  const cy = hasChief ? 70 : 60, cs = hasChief ? 40 : 48;
+  const cy = 60, cs = 48;
   const charge = `<g transform="translate(${50 - cs / 2} ${cy - cs / 2}) scale(${cs / 100})" color="${ink}" stroke="#00000055" stroke-width="3" paint-order="stroke">${ICONS[crest.charge] || ''}</g>`;
   const h = Math.round(size * 1.2);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" width="${size}" height="${h}" role="img" aria-label="${title || 'Crest'}">` +
     `<defs><clipPath id="${id}"><path d="${shape}"/></clipPath>` +
     `<linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>` +
-    `<g clip-path="url(#${id})">${field}${chief}${charge}<rect width="100" height="120" fill="url(#${id}g)"/></g>` +
+    `<g clip-path="url(#${id})">${field}${charge}<rect width="100" height="120" fill="url(#${id}g)"/></g>` +
     `<path d="${shape}" fill="none" stroke="#e8c15a" stroke-width="4"/>` +
     `<path d="${shape}" fill="none" stroke="#2a1f12" stroke-width="1.2" transform="translate(50 60) scale(.93) translate(-50 -60)" opacity=".6"/>` +
     `</svg>`;

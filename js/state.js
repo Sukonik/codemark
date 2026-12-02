@@ -13,6 +13,7 @@ export function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 export function emit(type, info) { for (const fn of listeners) fn(type, info); }
 export function setState(s) {
   S = migrate(s);
+  syncCrestBox(S);
   const last = S.log[S.log.length - 1];
   if (!last || Date.now() - Date.parse(last.at) > 30 * 60000) logEvent('Back in the vale');
   emit('load');
@@ -30,6 +31,7 @@ on((type, i) => {
   if (!S) return;
   if (type === 'levelup') logEvent(`${D.skills.skills.find(k => k.id === i.id)?.name || i.id} reached level ${i.level}`);
   if (type === 'deed') logEvent(`Deed earned: ${i.name}`);
+  if (type === 'crest-award' && !i.deed) logEvent(`Crest earned: ${i.name}`);
   if (type === 'manager') logEvent(i.keep >= 0 ? `Brewery dawn report: kept ${i.keep} gold (${i.made} ale sold)` : `Brewery restocked grain for ${-i.keep} gold`);
   if (type === 'contract') logEvent(`Hilde paid ${i.gold} gold for ${i.ale} ale`);
 });
@@ -49,6 +51,7 @@ function defaults() {
     quests: {},
     stats: { sold: {}, kills: {}, earned: 0 },
     deeds: [],
+    crestBox: { awards: [], legacyMarks: [] },
     tips: {},
     familiar: { name: D.familiar.name, form: 'orb' },
     created: new Date().toISOString(),
@@ -65,11 +68,11 @@ function fill(target, def) {
 // Steps for changes defaults can't express (renames, reshaping, converting values).
 // Append only, never edit or reorder: entry i upgrades a save from rev i to rev i+1.
 const MIGRATIONS = [
-  // s => { s.owns.brewery = s.owns.oldBrewery; delete s.owns.oldBrewery; },
+  s => { syncCrestBox(s); }, // rev 0 -> 1: recover earned crests
 ];
 export function migrate(s) {
   fill(s, defaults());
-  if (!s.crest.marks) s.crest.marks = [];
+  if (!Array.isArray(s.crest.marks)) s.crest.marks = [];
   for (let r = s.rev || 0; r < MIGRATIONS.length; r++) MIGRATIONS[r](s);
   s.rev = MIGRATIONS.length;
   return s;
@@ -193,6 +196,42 @@ function dawn() {
   }
 }
 
+// ---------- Crest Box: permanent carried collection, separate from inventory ----------
+export const crestAward = id => D.crest.box.awards.find(a => a.id === id);
+function syncCrestBox(s) {
+  if (!isObj(s.crestBox)) s.crestBox = { awards: [], legacyMarks: [] };
+  const box = s.crestBox;
+  box.awards = Array.isArray(box.awards) ? box.awards.filter(x => typeof x === 'string') : [];
+  box.legacyMarks = Array.isArray(box.legacyMarks) ? box.legacyMarks.filter(x => typeof x === 'string') : [];
+  // Deed IDs are authoritative. Keep the deprecated marks array for older readers.
+  for (const a of D.crest.box.awards) {
+    if (a.deed && s.deeds.includes(a.deed)) box.awards.push(a.id);
+  }
+  const represented = new Set(D.crest.box.awards.filter(a => a.deed && s.deeds.includes(a.deed)).map(a => a.icon));
+  for (const mark of s.crest.marks) if (typeof mark === 'string' && !represented.has(mark)) box.legacyMarks.push(mark);
+  // Recover already-qualified skills on import without logging new events.
+  for (const a of D.crest.box.awards) {
+    if (a.when?.type === 'skill' && levelOf(s.skills[a.when.skill] || 0) >= a.when.level) box.awards.push(a.id);
+  }
+  box.awards = [...new Set(box.awards)];
+  box.legacyMarks = [...new Set(box.legacyMarks)];
+}
+// Called by trusted game reward handlers only. Future rewards require a deliberate
+// catalog change and a real quest/permission gate; the UI cannot award them.
+export function grantCrest(id) {
+  const a = crestAward(id);
+  if (!S || !a || a.future || S.crestBox.awards.includes(id)) return false;
+  if (a.deed && !S.deeds.includes(a.deed)) return false;
+  if (a.when && !met(a.when)) return false;
+  S.crestBox.awards.push(id);
+  emit('crest-award', a);
+  return true;
+}
+export function checkSkillCrests() {
+  if (!S) return;
+  for (const a of D.crest.box.awards) if (a.when && met(a.when)) grantCrest(a.id);
+}
+
 // ---------- conditions, deeds, quests ----------
 export function met(c) {
   switch (c.type) {
@@ -211,9 +250,11 @@ export function checkDeeds() {
   for (const d of D.crest.deeds) {
     if (S.deeds.includes(d.id) || !met(d.when)) continue;
     S.deeds.push(d.id);
-    S.crest.marks.push(d.mark);
+    S.crest.marks.push(d.mark); // legacy compatibility; never rendered on the shield
+    grantCrest('deed:' + d.id);
     emit('deed', d);
   }
+  checkSkillCrests();
 }
 export const quest = id => D.quests.quests.find(q => q.id === id);
 export function questAvailable(q) {

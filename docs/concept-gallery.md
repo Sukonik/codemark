@@ -96,6 +96,12 @@ Mainland progression includes the Hot Desert; the two offshore chains contain ex
 
 [View editable SVG source](concepts/crest-legacy.svg)
 
+## Crest Box
+
+![Primary Crest and independent collectible crests UI concept](concepts/crest-box.svg)
+
+[Editable SVG](concepts/crest-box.svg) · [Crest system guide](crest-box-guide.md). Concept only; not an engine screenshot.
+
 ## Flamewheel
 
 ![flamewheel](concepts/flamewheel.svg)

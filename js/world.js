@@ -387,10 +387,11 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S;
     if (type === 'levelup') { const s = G.D.skills.skills.find(x => x.id === info.id); toast(`${s.name} level ${info.level}`, 'gold big'); this.updateOren(); }
     if (type === 'deed') {
-      toast(`Your crest gains a mark: ${info.name}`, 'gold big');
-      lumen(`${info.text} Look at your crest.`);
-      this.loadCrest(); refreshHud();
+      toast(`Crest Box: ${info.name} earned`, 'gold big');
+      lumen(`${info.text} Look in your Crest Box.`);
+      refreshHud();
     }
+    if (type === 'crest-award' && !info.deed) toast(`Crest Box: ${info.name} earned`, 'gold big');
     if (type === 'manager') toast(info.keep >= 0 ? `Dawn report: you kept ${info.keep} gold from the brewery.` : `Dawn report: the brewery restocked grain for ${-info.keep} gold.`, 'gold big');
     if (type === 'contract') toast(`Dawn: Hilde paid ${info.gold} gold for ${info.ale} ale.`, 'gold big');
     if (type === 'day') { toast(`Day ${S.time.day}`, ''); this.updateOren(); }

@@ -1,0 +1,19 @@
+name: Crest Box validation
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [crest-box-v03]
+permissions:
+  contents: read
+jobs:
+  save-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/test_saves.mjs
+      - run: node tools/test_crest_box.mjs
+      - run: node --check js/ui.js && node --check js/world.js && node --check js/crest.js

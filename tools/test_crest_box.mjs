@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import * as G from '../js/state.js';
+import {crestSVG} from '../js/crest.js';
+const rd=f=>JSON.parse(readFileSync(new URL('../data/'+f+'.json',import.meta.url),'utf8'));
+G.setData(Object.fromEntries(Object.entries({world:'world',skills:'skills',items:'items',biz:'businesses',crest:'crest',quests:'quests',npcs:'npcs',familiar:'familiar'}).map(([k,v])=>[k,rd(v)])));
+const c={shape:'heater',division:'per-pale',c1:'#2453a6',c2:'#d9a933',charge:'hammer',marks:[]};
+const clean=s=>s.replace(/cr\d+/g,'cr');
+assert.equal(clean(crestSVG(c)),clean(crestSVG({...c,marks:['tower','tankard','axe','pick','sword','spark','star']})));
+const old=G.newState('Test','Hero',c);old.rev=0;delete old.crestBox;old.deeds=['landholder','brewer','woodsman','delver','slayer','awakened'];old.crest.marks=['tower','tankard','axe','pick','sword','spark','star'];old.skills.farming=G.xpFor(5);G.setState(old);
+assert.equal(G.S.crestBox.awards.length,7);assert.deepEqual(G.S.crestBox.legacyMarks,['star']);assert.equal(G.S.deeds.length,6);
+const before=JSON.stringify(G.S.crestBox);G.setState(G.S);assert.equal(JSON.stringify(G.S.crestBox),before);
+assert.equal(G.grantCrest('deed:landholder'),false);assert.equal(G.grantCrest('mage:flamewheel'),false);assert.equal(G.grantCrest('unknown'),false);
+const packet=JSON.parse(JSON.stringify(G.toPacket()));G.setState(G.fromPacket(packet));assert.equal(JSON.stringify(G.S.crestBox),before);
+const code=await G.encodeTransfer();G.setState(await G.parseImport(code));assert.equal(JSON.stringify(G.S.crestBox),before);
+G.setState(G.newState('New','Hero',c));assert.equal(G.S.crestBox.awards.length,0);
+assert.equal(G.grantCrest('skill:farming-5'),false);G.addXp('farming',G.xpFor(5));assert(G.S.crestBox.awards.includes('skill:farming-5'));G.checkDeeds();assert.equal(G.S.crestBox.awards.filter(x=>x==='skill:farming-5').length,1);
+console.log('Crest Box checks passed: clean shield, legacy deeds, unknown marks, deduplication, future gate and save round-trips.');
