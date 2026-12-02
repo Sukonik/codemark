@@ -53,6 +53,13 @@ export function makeTileset(scene) {
 }
 
 export function makeProps(scene) {
+  for (const [key, board, edge] of [['sign', '#d9d4c4', '#b03a2e'], ['sign_own', '#e8c15a', '#7a5a1c']]) canvas(scene, key, 34, 44, (ctx) => {
+    ellipse(ctx, 17, 40, 9, 3, 'rgba(0,0,0,.25)');
+    ctx.fillStyle = '#5a3b22'; ctx.fillRect(15, 18, 4, 22);
+    ctx.fillStyle = edge; ctx.fillRect(3, 5, 28, 16);
+    ctx.fillStyle = board; ctx.fillRect(5, 7, 24, 12);
+    ctx.fillStyle = edge; ctx.fillRect(8, 10, 18, 2); ctx.fillRect(8, 14, 12, 2);
+  });
   canvas(scene, 'tree', 44, 56, (ctx) => {
     ellipse(ctx, 22, 50, 15, 5, 'rgba(0,0,0,.28)');
     ctx.fillStyle = '#5a3b22'; ctx.fillRect(18, 30, 8, 20);

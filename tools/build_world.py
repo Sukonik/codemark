@@ -117,7 +117,8 @@ for t in camp_tents:
 # ---- Saltby Update: the road continues east to the harbor town of Saltby. ----
 # Same rule as before: everything built so far is untouched; this strip is appended
 # with its own seed so existing terrain never shifts.
-EXT2 = 32
+# Rest & Land Update: Saltby is wider (the sea moved 12 tiles east) so buildings have room.
+EXT2 = 44
 rnd2 = random.Random(13)
 OLD_W = W
 for row in g:
@@ -132,31 +133,28 @@ for _ in range(60):                         # inland trees and a few rocks west 
     x, y = rnd2.randrange(OLD_W, 100), rnd2.randrange(3, H - 3)
     if g[y][x] == "." and abs(y - 21) > 2:
         g[y][x] = "T" if rnd2.random() < 0.85 else "R"
-rect(104, 2, W - 1, H - 3, "~")           # the sea
-rect(102, 2, 103, H - 3, ".")             # sandy shore
-rect(OLD_W - 3, 21, 101, 21, ":")          # road east
+SEA = 118
+rect(SEA, 2, W - 1, H - 3, "~")           # the sea
+rect(SEA - 2, 2, SEA - 1, H - 3, ".")     # sandy shore
+rect(81, 9, SEA - 3, 33, ".")             # keep the town clear of trees
+rect(OLD_W - 3, 21, SEA - 3, 21, ":")      # road east
 rect(94, 9, 94, 33, ":")                   # harbor road north to south
 rect(90, 18, 98, 24, "P")                  # market plaza
-rect(103, 21, 109, 21, "=")                # pier into the sea
-rect(84, 9, 102, 33, ".")                  # keep the town clear of trees
-rect(OLD_W - 3, 21, 101, 21, ":")
-rect(94, 9, 94, 33, ":")
-rect(90, 18, 98, 24, "P")
-rect(103, 21, 109, 21, "=")
+rect(SEA - 1, 21, SEA + 6, 21, "=")        # pier into the sea
 saltby_buildings = [
-    {"id": "saltby_market", "name": "Saltby Market", "kind": "shop", "x": 85, "y": 14, "w": 5, "h": 4, "roof": "#2f6b5d", "door": [87, 18]},
-    {"id": "saltby_fish", "name": "Calderon's Fish Market", "kind": "shop", "x": 90, "y": 14, "w": 4, "h": 4, "roof": "#3f7a86", "door": [91, 18]},
-    {"id": "wayfinders", "name": "The Wayfinders' Lodge", "kind": "guild", "guild": "wayfinders", "x": 95, "y": 14, "w": 4, "h": 4, "roof": "#6b5a2f", "door": [96, 18],
+    {"id": "saltby_market", "name": "Saltby Market", "kind": "shop", "x": 82, "y": 14, "w": 5, "h": 4, "roof": "#2f6b5d", "door": [84, 18]},
+    {"id": "saltby_fish", "name": "Calderon's Fish Market", "kind": "shop", "x": 89, "y": 14, "w": 4, "h": 4, "roof": "#3f7a86", "door": [90, 18]},
+    {"id": "wayfinders", "name": "The Wayfinders' Lodge", "kind": "guild", "guild": "wayfinders", "x": 96, "y": 14, "w": 4, "h": 4, "roof": "#6b5a2f", "door": [97, 18],
      "keeper": "Ines Calloway", "lines": ["The Wayfinders chart roads other people fear. Three roads on the map is enough for a charter.", "Wren used to hold the ledger on that wall. Nobody has moved it."]},
-    {"id": "saltby_tavern", "name": "The Briny Cup", "kind": "shop", "x": 99, "y": 14, "w": 5, "h": 4, "roof": "#6b3a5d", "door": [101, 18]},
-    {"id": "twinfangs", "name": "Twin Fangs Hall", "kind": "guild", "guild": "twinfangs", "x": 86, "y": 25, "w": 5, "h": 4, "roof": "#7a2f3f", "door": [88, 29],
+    {"id": "saltby_tavern", "name": "The Briny Cup", "kind": "shop", "x": 103, "y": 14, "w": 5, "h": 4, "roof": "#6b3a5d", "door": [105, 18]},
+    {"id": "saltby_baths", "name": "Tidewater Baths", "kind": "shop", "x": 111, "y": 14, "w": 4, "h": 3, "roof": "#3f7a7a", "door": [112, 17]},
+    {"id": "twinfangs", "name": "Twin Fangs Hall", "kind": "guild", "guild": "twinfangs", "x": 83, "y": 26, "w": 5, "h": 4, "roof": "#7a2f3f", "door": [85, 30],
      "keeper": "Kaia Marlowe", "lines": ["Dual blades hang on every wall. Kaia sizes up every visitor before saying hello.", "Fast, dirty fighting learned on the docks. Sign the book and mind the floor, it is slippery."]},
-    {"id": "harborwatch", "name": "Harbor Watch", "kind": "hall", "x": 96, "y": 25, "w": 4, "h": 3, "roof": "#3f4a6b", "door": [97, 28],
-     "keeper": "Tamsin Wells", "lines": ["A ledger of boats in and out. One page is dated last week and has a torn corner.", "A guard's cot, a kettle, and a map with the smugglers' routes crossed out in three colors."]},
+    {"id": "harborwatch", "name": "Harbor Watch", "kind": "shop", "x": 98, "y": 26, "w": 4, "h": 3, "roof": "#3f4a6b", "door": [99, 29],
+     "keeper": "Tamsin Wells"},
+    {"id": "rochefort", "name": "Rochefort Warehouse", "kind": "hall", "x": 105, "y": 26, "w": 4, "h": 3, "roof": "#5a4a3a", "door": [106, 29],
+     "keeper": "Bastien Rochefort", "lines": ["My deed for this warehouse is older than the dock records. Nobody has ever made that argument stick.", "I sell lots to people who plan to stay. Look for the signposts, or open your Construction menu inside Saltby.", "No charter needed here. I answer to nobody's guild."]},
 ]
-saltby_buildings.append(
-    {"id": "rochefort", "name": "Rochefort Warehouse", "kind": "hall", "x": 96, "y": 30, "w": 4, "h": 3, "roof": "#5a4a3a", "door": [97, 33],
-     "keeper": "Bastien Rochefort", "lines": ["My deed for this warehouse is older than the dock records. Nobody has ever made that argument stick.", "I sell lots to people who plan to stay. Open your Construction menu inside Saltby and have a look at the shoreline.", "No charter needed here. I answer to nobody's guild."]})
 for b in saltby_buildings:
     rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 buildings += saltby_buildings
@@ -164,6 +162,7 @@ buildings += saltby_buildings
 # ---- Cairn Update: the hills road runs south from Saltby to the mining town of Cairn. ----
 # Rows are appended at the bottom (the map grows taller, never reshaped), with its own seed.
 # New cliff tile 'H' (solid, no resource) walls the hills in so only the road and the town are open.
+# Rest & Land Update: the town bowl is wider (x 70 to 118) so buildings have room.
 EXT3 = 34
 rnd3 = random.Random(17)
 OLD_H = H
@@ -176,7 +175,7 @@ def clear(x0, y0, x1, y1, ch="."):
             g[y][x] = ch
 clear(92, OLD_H - 2, 96, OLD_H + 6, ".")      # open the old southern border forest at the road
 clear(88, OLD_H + 7, 100, OLD_H + 9, ".")
-clear(82, 50, 108, 74, ".")                    # the town bowl
+clear(70, 50, 118, 74, ".")                    # the town bowl
 for y in range(OLD_H + 10, 50):                # the hills road narrows and winds
     off = 2 if (y // 4) % 2 else -1
     clear(93 + off - 1, y, 93 + off + 2, y, ".")
@@ -191,25 +190,27 @@ for _ in range(30):                             # rock outcrops flank the road
     x, y = rnd3.randrange(88, 102), rnd3.randrange(OLD_H + 2, 50)
     if g[y][x] == ".": g[y][x] = "R"
 rect(94, 50, 94, 73, ":")                       # main street
-rect(86, 61, 102, 61, ":")                      # cross street
+rect(70, 61, 118, 61, ":")                      # cross street
 rect(89, 57, 99, 65, "P")                       # town plaza
 cairn_buildings = [
-    {"id": "cairn_stonebound", "name": "The Stonebound", "kind": "guild", "guild": "stonebound", "x": 84, "y": 52, "w": 5, "h": 4, "roof": "#5a5f66", "door": [86, 56],
+    {"id": "cairn_stonebound", "name": "The Stonebound", "kind": "guild", "guild": "stonebound", "x": 72, "y": 52, "w": 5, "h": 4, "roof": "#5a5f66", "door": [74, 56],
      "keeper": "Orrin Slate", "lines": ["Stone, mortar and a ledger of every plot in Cairn. The Stonebound build roads, houses and bridges.", "A scale model of the Emberwell bridge sits on the table. Orrin built the real one."]},
-    {"id": "cairn_yard", "name": "Stonebound Yard", "kind": "shop", "x": 90, "y": 52, "w": 4, "h": 4, "roof": "#7a6a4a", "door": [91, 56]},
-    {"id": "cairn_redaxe", "name": "The Red Axe", "kind": "guild", "guild": "redaxe", "x": 96, "y": 52, "w": 5, "h": 4, "roof": "#8a2f2a", "door": [98, 56],
+    {"id": "cairn_yard", "name": "Stonebound Yard", "kind": "shop", "x": 79, "y": 52, "w": 4, "h": 4, "roof": "#7a6a4a", "door": [80, 56]},
+    {"id": "cairn_inn", "name": "The Deep Seam Inn", "kind": "shop", "x": 85, "y": 52, "w": 5, "h": 4, "roof": "#7a4a2f", "door": [87, 56]},
+    {"id": "cairn_redaxe", "name": "The Red Axe", "kind": "guild", "guild": "redaxe", "x": 97, "y": 52, "w": 5, "h": 4, "roof": "#8a2f2a", "door": [99, 56],
      "keeper": "Tova Grimsdottir", "lines": ["Axes everywhere, from felling axes to a cracked miner's pick with a red handle. Nobody touches the one over the door.", "Tova says it felled a Gloomwild beast with one swing. The scar on the doorframe is the evidence."]},
-    {"id": "cairn_canteen", "name": "Copperpot Canteen", "kind": "shop", "x": 102, "y": 52, "w": 5, "h": 4, "roof": "#b86a2a", "door": [104, 56]},
-    {"id": "cairn_tools", "name": "Second Edge Tools", "kind": "shop", "x": 84, "y": 67, "w": 4, "h": 4, "roof": "#3f5a6b", "door": [85, 71]},
-    {"id": "cairn_hive", "name": "Kettering Hives", "kind": "shop", "x": 89, "y": 67, "w": 4, "h": 4, "roof": "#c9a02a", "door": [90, 71]},
-    {"id": "cairn_shafthouse", "name": "Mine Gate", "kind": "hall", "x": 96, "y": 67, "w": 5, "h": 4, "roof": "#4a4a52", "door": [98, 71],
+    {"id": "cairn_canteen", "name": "Copperpot Canteen", "kind": "shop", "x": 104, "y": 52, "w": 5, "h": 4, "roof": "#b86a2a", "door": [106, 56]},
+    {"id": "cairn_dorm", "name": "Stonebound Dormitory", "kind": "shop", "x": 111, "y": 52, "w": 5, "h": 4, "roof": "#5a5f66", "door": [113, 56]},
+    {"id": "cairn_tools", "name": "Second Edge Tools", "kind": "shop", "x": 76, "y": 67, "w": 4, "h": 4, "roof": "#3f5a6b", "door": [77, 71]},
+    {"id": "cairn_hive", "name": "Kettering Hives", "kind": "shop", "x": 83, "y": 67, "w": 4, "h": 4, "roof": "#c9a02a", "door": [84, 71]},
+    {"id": "cairn_shafthouse", "name": "Mine Gate", "kind": "hall", "x": 97, "y": 67, "w": 5, "h": 4, "roof": "#4a4a52", "door": [99, 71],
      "keeper": "Edric Stone", "lines": ["The lower seams are sealed. Gorran braces the upper tunnels every dawn, and nobody goes below on his word alone.", "A board lists the shifts. One line in Esther Flint's hand says: ask about the old seam."]},
 ]
 for b in cairn_buildings:
     rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 buildings += cairn_buildings
-for _ in range(34):                             # the copper seam: rocks to mine below the town
-    x, y = rnd3.randrange(84, 106), rnd3.randrange(73, 75)
+for _ in range(40):                             # the copper seam: rocks to mine below the town
+    x, y = rnd3.randrange(76, 114), rnd3.randrange(73, 75)
     g[y][x] = "R"
 
 world = {
@@ -229,10 +230,10 @@ world = {
     "places": [
         {"id": "emberwell", "name": "Emberwell", "rect": [6, 3, 31, 33]},
         {"id": "camp", "name": "Wayfarers' Rest", "rect": [64, 15, 77, 27]},
-        {"id": "saltby", "name": "Saltby", "rect": [84, 9, 108, 33]},
-        {"id": "cairn", "name": "Cairn", "rect": [82, 50, 108, 74]},
+        {"id": "saltby", "name": "Saltby", "rect": [81, 9, 117, 33]},
+        {"id": "cairn", "name": "Cairn", "rect": [70, 50, 118, 74]},
     ],
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [87, 19], [101, 19], [102, 21], [91, 19], [96, 19], [88, 30], [97, 29], [92, 34], [94, 51], [90, 56], [98, 56], [104, 56], [91, 57], [98, 57], [92, 70], [99, 70], [86, 70]],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72]],
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 58, 31], "max": 7},
         {"enemy": "slime", "rect": [80, 26, 92, 38], "max": 3},

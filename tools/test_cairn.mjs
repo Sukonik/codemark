@@ -9,12 +9,13 @@ G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest',
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 const fresh = () => { G.setState(G.newState('Test', 'Hero', crest)); return G.S; };
+let S;
 const W = G.D.world, tile = (x, y) => W.rows[y]?.[x];
 const standIn = id => { const [x, y, w, h] = G.plotDef(id).rect; G.S.pos = { x: (x + 1) * 32 + 16, y: (y + 1) * 32 + 16 }; };
 
 // map: the hills road runs from Saltby's south road into Cairn, and the old map did not move
-assert.equal(W.width, 112); assert.ok(W.height > 44); assert.ok(W.rows.every(r => r.length === W.width));
-assert.equal(W.rows[21][18], 'P'); assert.equal(W.buildings.find(b => b.id === 'saltby_market').x, 85);
+assert.equal(W.width, 124); assert.ok(W.height > 44); assert.ok(W.rows.every(r => r.length === W.width));
+assert.equal(W.rows[21][18], 'P'); assert.equal(W.buildings.find(b => b.id === 'store').x, 24); assert.equal(W.buildings.find(b => b.id === 'tavern').x, 8);   // Emberwell did not move; Saltby and Cairn were widened
 const solid = new Set('TRW~H'), seen = new Set(), q = [[W.spawn[0], W.spawn[1]]];
 const blocked = new Set();
 for (const b of W.buildings) for (let y = b.y; y < b.y + b.h; y++) for (let x = b.x; x < b.x + b.w; x++) blocked.add(y * W.width + x);
@@ -38,6 +39,31 @@ for (const p of G.D.land.plots) {
 }
 for (const b of G.D.land.blueprints) for (const st of b.stages) for (const k of Object.keys(st.needs)) assert.ok(G.item(k), 'blueprint item ' + k);
 
+// signposts say what a plot is, who sells it and what it needs
+S = fresh(); const sign = G.plotSign(G.plotDef('ca_terrace'));
+assert.ok(sign[0].includes('Quarry Terrace') && sign[0].includes('Cairn')); assert.ok(sign.join(' ').includes('480 gold') && sign.join(' ').includes('Orrin Slate') && /charter/i.test(sign.join(' ')));
+S.flags.builderCharter = true; assert.ok(G.plotSign(G.plotDef('ca_terrace')).join(' ').includes('Construction (C)'));
+standIn('ca_terrace'); S.gold = 999; G.buyPlot('ca_terrace'); assert.ok(G.plotSign(G.plotDef('ca_terrace')).join(' ').includes('Yours')); S = fresh();
+// signposts sit on open ground and not on buildings
+for (const p of G.D.land.plots) { const sx = p.rect[0], sy = p.rect[1] + p.rect[3]; assert.ok('.,:'.includes(tile(sx, sy)) && !blocked.has(sy * W.width + sx), p.id + ' sign tile is open'); }
+
+// every town has somewhere to rest: Emberwell, Saltby and Cairn each have an inn, plus baths, dorm and cot
+const roomShops = Object.entries(G.D.biz.shops).filter(([, c]) => c.rooms);
+for (const id of ['tavern', 'saltby_tavern', 'cairn_inn']) { const c = G.D.biz.shops[id]; assert.ok(c.rooms.some(r => r.kind === 'night') && c.rooms.some(r => r.kind === 'rest'), id + ' has rest and night rooms'); assert.ok(c.sells.some(o => G.item(Object.keys(o.give || {})[0])?.id === 'ale' || o.heal), id + ' sells a drink or meal'); }
+for (const id of ['cairn_inn', 'saltby_tavern', 'tavern']) assert.ok(G.D.biz.shops[id].sells.some(o => o.give && ['cider', 'salt_lemonade', 'honey_tea'].includes(Object.keys(o.give)[0])), id + ' has a non-alcoholic drink');
+for (const [id, c] of roomShops) { assert.ok(W.buildings.some(b => b.id === id), id + ' is a building'); for (const r of c.rooms) assert.ok(['rest', 'night', 'bath'].includes(r.kind) && r.fee >= 0 && r.fee <= 10, id + ' paltry fee'); }
+assert.ok(G.D.biz.shops.saltby_baths.rooms.some(r => r.kind === 'bath')); assert.ok(G.D.biz.shops.cairn_dorm.rooms[0].freeFor === 'stonebound'); assert.ok(G.D.biz.shops.harborwatch.rooms.every(r => r.free));
+// paying for rooms: fee, evening rule, guild waiver, bath restores mana, free cots cost nothing
+S = fresh(); S.gold = 10; S.time.min = 10 * 60;
+assert.match(G.roomWhy(G.D.biz.shops.tavern.rooms[1]), /Open after 6 pm/); assert.equal(G.lodge('tavern', 'night').ok, false);
+assert.deepEqual([G.lodge('tavern', 'rest').ok, S.gold], [true, 7]);
+S.time.min = 20 * 60; S.gold = 20; const g0 = S.gold; assert.deepEqual([G.lodge('tavern', 'night').full, S.gold], [true, g0 - 8]);
+S.gold = 1; assert.match(G.roomWhy(G.D.biz.shops.tavern.rooms[0]), /Needs 3 gold/); assert.equal(G.lodge('tavern', 'rest').ok, false); assert.equal(S.gold, 1);
+S.mana = 0; S.gold = 9; assert.equal(G.lodge('saltby_baths', 'bath').ok, true); assert.equal(S.mana, 100); assert.equal(S.gold, 5);
+S.gold = 0; assert.equal(G.lodge('harborwatch', 'rest').ok, true); assert.equal(S.gold, 0);
+assert.equal(G.roomFee(G.D.biz.shops.cairn_dorm.rooms[0]), 3); S.guilds.stonebound = { joined: 1 }; assert.equal(G.roomFee(G.D.biz.shops.cairn_dorm.rooms[0]), 0);
+assert.equal(G.lodge('tavern', 'nonsense').ok, false); assert.equal(G.lodge('nowhere', 'rest').ok, false);
+
 // every character has a profile and the court is marked
 for (const n of G.D.npcs.npcs) { assert.ok(n.role && n.where && n.bio && n.tags, n.id + ' profile'); for (const l of n.likes || []) assert.ok(G.item(l), n.id + ' likes real item ' + l); }
 const court = G.D.npcs.npcs.filter(n => n.court); assert.ok(court.length >= 5 && court.every(n => n.rank));
@@ -45,7 +71,7 @@ assert.ok(G.D.npcs.npcs.some(n => n.id === 'idris' && n.visiting));
 assert.equal(G.npcInfo('gideon').where, 'Emberwell');
 
 // quests: Cairn opens after Wren, charters reward once, spell entry is granted
-let S = fresh();
+S = fresh();
 assert.equal(G.questAvailable(G.quest('cairn_charter')), false);
 S.quests.saltby_welcome = { step: 1, done: true };
 for (const id of ['cairn_charter', 'cairn_brace', 'cairn_axe']) assert.equal(G.questAvailable(G.quest(id)), true, id);

@@ -18,7 +18,11 @@
   {"id": "stone", "name": "Cut stone", "value": 5, "color": "#9a9a96"},
   {"id": "plank", "name": "Planks", "value": 4, "color": "#b98a52"},
   {"id": "honey", "name": "Amber honey", "value": 9, "color": "#e0a030", "use": {"heal": 15, "label": "Eat"}},
-  {"id": "miners_stew", "name": "Miner's stew", "value": 10, "color": "#a0603a", "use": {"heal": 30, "label": "Eat"}}
+  {"id": "miners_stew", "name": "Miner's stew", "value": 10, "color": "#a0603a", "use": {"heal": 30, "label": "Eat"}},
+  {"id": "mead", "name": "Honey mead", "value": 9, "color": "#d9a23a", "use": {"heal": 6, "label": "Drink"}},
+  {"id": "honey_tea", "name": "Honey tea", "value": 6, "color": "#c9a060", "use": {"heal": 8, "label": "Drink"}},
+  {"id": "salt_lemonade", "name": "Salted lemonade", "value": 6, "color": "#e8e0a0", "use": {"heal": 7, "label": "Drink"}},
+  {"id": "cider", "name": "Apple cider", "value": 6, "color": "#c97a3a", "use": {"heal": 7, "label": "Drink"}}
  ],
  "fishing": {"rod": "fishing_rod", "xp": 10, "chance": 0.62, "gapMs": 1200, "catch": [{"item": "mackerel", "w": 60}, {"item": "snapper", "w": 22, "minLevel": 3}, {"item": "old_boot", "w": 10}]},
   "resources": {

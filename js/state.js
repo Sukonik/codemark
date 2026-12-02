@@ -375,6 +375,43 @@ export function joinGuild(id) {
   emit('gold'); emit('guild', g); checkDeeds(); autosave(); return true;
 }
 
+// ---------- inns, baths, dorms and cots (Rest & Land Update) ----------
+// Rooms are data: a shop config can carry rooms[] with kind rest, night or bath.
+export const roomsOf = shopId => D.biz.shops[shopId]?.rooms || [];
+export function roomFee(room) { return room.free || (room.freeFor && S.guilds[room.freeFor]) ? 0 : room.fee; }
+export const isEvening = () => { const h = S.time.min / 60; return h >= 18 || h < 5; };
+export function roomWhy(room) {
+  if (room.kind === 'night' && room.after && !isEvening()) return `Open after ${room.after - 12} pm`;
+  if (S.gold < roomFee(room)) return `Needs ${roomFee(room)} gold`;
+  return '';
+}
+// Pays for a room. The scene does the sleeping (fade, time passing, healing) using the returned kind.
+export function lodge(shopId, roomId) {
+  const room = roomsOf(shopId).find(r => r.id === roomId);
+  if (!S || !room || roomWhy(room)) return { ok: false };
+  const fee = roomFee(room); S.gold -= fee;
+  if (room.kind === 'bath') S.mana = D.magic?.mana?.max ?? 100;
+  logEvent(`${room.name}${fee ? ` (${fee} gold)` : ' (free)'}`);
+  emit('gold');
+  return { ok: true, full: room.kind === 'night', fee, room };
+}
+
+// ---------- plot signposts ----------
+export function plotSign(def) {
+  const own = S.land.plots[def.id], bp = own?.bp && blueprint(own.bp);
+  const where = D.world.places.find(p => p.id === def.place)?.name || '';
+  const lines = [`${def.name} · ${where}`];
+  if (own?.done) lines.push(`${bp.name} stands here. It is yours.`);
+  else if (own) lines.push(bp ? `Yours. Building ${bp.name}: stage ${own.stage + 1} of ${bp.stages.length}.` : `Yours. ${own.damaged ? 'Damaged: choose a restoration' : 'Empty: choose a blueprint'} in Construction (C).`);
+  else {
+    lines.push(`For sale: ${def.size} plot, ${def.price} gold. Seller: ${def.seller}.${def.damaged ? ' Damaged, restore only.' : ''}`);
+    lines.push(def.blurb);
+    if (def.requires?.flag && !S.flags[def.requires.flag]) lines.push(def.requires.hint || 'Needs a permit.');
+    else lines.push('Open Construction (C) to buy it.');
+  }
+  return lines;
+}
+
 // ---------- brewery ----------
 export function produce(minutes) {
   if (!S.owns.brewery) return;

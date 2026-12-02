@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.6",
+   "name": "Rest & Land Update",
+   "date": "2026-12-02",
+   "commit": "PENDING",
+   "summary": "Every town now has an inn, plots are marked with signposts, and Saltby and Cairn have more room between their buildings.",
+   "highlights": [
+    "Signposts: every land plot has a sign you can read for its size, price, seller and what it needs",
+    "An inn in every town: Emberwell's Gilded Flagon, Saltby's Briny Cup and the new Deep Seam Inn in Cairn, with rooms and drinks",
+    "Non-alcoholic drinks too: apple cider, salted lemonade and honey tea, plus ale and honey mead",
+    "Tidewater Baths in Saltby, a Stonebound Dormitory in Cairn (free for members) and a free guard's cot at the Harbor Watch",
+    "Saltby and Cairn are wider, with room between buildings",
+    "Old saves keep working, including saves standing where a building now is"
+   ],
+   "screenshots": [
+    "title.jpg",
+    "signpost.jpg",
+    "inn-rooms.jpg",
+    "saltby-wider.jpg",
+    "cairn-wider.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.5",
    "name": "Cairn Builders Update",
    "date": "2026-12-02",
