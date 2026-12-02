@@ -139,6 +139,12 @@ Corvina, Severa, Lucenta).
 | Shademere | A vast swamp, dark in the middle and bright at the edge | Venom | Growth | The deep-swamp community |
 | Oriomark | The hidden kingdom of the first Codemarks, where Alex lives | Void | Inscription | Alex's arts |
 
+**The people.** A draft cast of 187 characters, plus 14 noble houses and 8
+guilds, is in [People of CODEMARK](docs/lore/people.md): 8 kings, 8 queens, 18
+princes, 18 princesses, 20 mages, 20 knights, 20 lords, 20 ladies, 10 unique
+nobles, 10 guild leaders (two chased out of their guilds) and 35 townsfolk and
+wanderers. Each has a home, what makes them unique, and what they can teach.
+
 **Relationships.** Kinship and romance start in Aldermark. Stewardship starts in
 Lyceria: buy a property there and the BlackBeast Order invites you in. Work
 with them for stewards, servants and their Black Magic, or break them and drive
@@ -149,7 +155,7 @@ reaction. Who notices your Black Magic status:
 - **Knights** disapprove a little; a gift or a good deed wins them back.
 - **Mages** are split: the academies are wary, but some scholars trade rare knowledge to study it.
 - **Guilds** mostly don't care, and merchants may even give better deals.
-- **Nobles** warm up. Twelve of the fourteen noble houses are corrupt and shelter the Order. The two honest houses react like knights.
+- **Nobles** warm up. Twelve of the fourteen noble houses are corrupt and shelter the Order. The two honest houses, Ashcombe and Brannoch, react like knights.
 
 ## Idea: sponsored houses (draft)
 

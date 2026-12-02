@@ -1,0 +1,1508 @@
+{
+ "status": "DRAFT",
+ "houses": [
+  {
+   "name": "House Ravelle",
+   "seat": "Aldermark",
+   "crest": "black key on crimson",
+   "corrupt": true,
+   "who": "Keepers of the royal treasury for three hundred years.",
+   "unique": "Their bloodline curse is gold-sickness; they keep a copy of the BlackBeast Order's ledgers."
+  },
+  {
+   "name": "House Dunmore",
+   "seat": "Aldermark",
+   "crest": "grey tower on green",
+   "corrupt": true,
+   "who": "Border lords who hold the old forts on Aldermark's edge.",
+   "unique": "A bloodline curse keeps every Dunmore from sleeping more than an hour a night."
+  },
+  {
+   "name": "House Ashcombe",
+   "seat": "Aldermark",
+   "crest": "white tree on blue",
+   "corrupt": false,
+   "who": "Keepers of the Alder Archive, the record of every crest ever made.",
+   "unique": "One of the two honest houses. They can read the history of any crest, including yours."
+  },
+  {
+   "name": "House Morrow",
+   "seat": "Aldermark",
+   "crest": "silver eye on purple",
+   "corrupt": true,
+   "who": "Aldermark's spymasters.",
+   "unique": "They know every secret at court and sell the ones they don't need."
+  },
+  {
+   "name": "House Caddell",
+   "seat": "Aldermark",
+   "crest": "gold crown on black",
+   "corrupt": true,
+   "who": "Proud lords who claim their blood is older than the royal line.",
+   "unique": "They keep a forged crown in their vault, waiting for the right moment."
+  },
+  {
+   "name": "House Penhallow",
+   "seat": "Aldermark",
+   "crest": "red flame on silver",
+   "corrupt": true,
+   "who": "Horse breeders who supply the knights' cavalry.",
+   "unique": "Their warhorses are bred with a whisper of Black Magic, so they never panic."
+  },
+  {
+   "name": "House Sareth",
+   "seat": "Lyceria",
+   "crest": "gold star on purple",
+   "corrupt": true,
+   "who": "Spice barons of Lyceria's markets.",
+   "unique": "The BlackBeast Order's main patron in Lyceria."
+  },
+  {
+   "name": "House Ilmaren",
+   "seat": "Lyceria",
+   "crest": "blue wave on silver",
+   "corrupt": true,
+   "who": "Rich donors to Lyceria's academies.",
+   "unique": "They buy degrees and seats for their children, and the academies look away."
+  },
+  {
+   "name": "House Kessler",
+   "seat": "Voltgard",
+   "crest": "gold spark on black",
+   "corrupt": true,
+   "who": "Owners of Voltgard's lightning mills.",
+   "unique": "They quietly fund Voltgard's secret wealthy society."
+  },
+  {
+   "name": "House Brannoch",
+   "seat": "Yuhold",
+   "crest": "silver hammer on crimson",
+   "corrupt": false,
+   "who": "Forge-lords of Yuhold's high halls.",
+   "unique": "One of the two honest houses. They refuse bound labor and will help you if you break the Order."
+  },
+  {
+   "name": "House Velaris",
+   "seat": "Thalassor",
+   "crest": "white wave on blue",
+   "corrupt": true,
+   "who": "Masters of Thalassor's pearl fleets.",
+   "unique": "They control which pearls reach the jewelers, and at what price."
+  },
+  {
+   "name": "House Mirelle",
+   "seat": "Shademere",
+   "crest": "green tree on black",
+   "corrupt": true,
+   "who": "The largest landowners in Shademere's swamp.",
+   "unique": "They farm venom in the deep swamp and sell it on both sides of the law."
+  },
+  {
+   "name": "House Tolland",
+   "seat": "Emberwell (Frontier)",
+   "crest": "gold tankard on green",
+   "corrupt": true,
+   "who": "Lords of Emberwell Vale, who hold the Frontier charter.",
+   "unique": "They owned the Old Brewery's land before Bram, and they want a cut of anything that earns in the Vale."
+  },
+  {
+   "name": "House Corvane",
+   "seat": "Severa (Mare Serenum)",
+   "crest": "black sword on gold",
+   "corrupt": true,
+   "who": "Hereditary wardens of the prison island Severa.",
+   "unique": "They quietly sell prisoners to the BlackBeast Order."
+  }
+ ],
+ "guilds": [
+  {
+   "name": "The Lantern Exchange",
+   "base": "Lyceria",
+   "does": "Merchants and traders",
+   "leader": "Saffi Morad",
+   "unique": "Sets prices across the seven kingdoms; their lantern seal opens any market."
+  },
+  {
+   "name": "The Forgewrights",
+   "base": "Yuhold",
+   "does": "Smiths and armorers",
+   "leader": "Brunna Halvek",
+   "unique": "Only guild allowed to trade with the dwarves of Hammerdeep."
+  },
+  {
+   "name": "The Mariners' Compact",
+   "base": "Thalassor",
+   "does": "Sailors, fishers and shipwrights",
+   "leader": "Teodor Vass",
+   "unique": "Runs the sea lanes of the Turquesa Sea and Mare Serenum."
+  },
+  {
+   "name": "The Brewers' Hall",
+   "base": "Emberwell",
+   "does": "Brewers and vintners",
+   "leader": "Gwen Barleycote",
+   "unique": "Every licensed tavern buys through them; your brewery can join."
+  },
+  {
+   "name": "The Stonebound",
+   "base": "Cairn",
+   "does": "Builders, masons and miners",
+   "leader": "Orrin Slate",
+   "unique": "They build roads, bridges and halls, and can build yours."
+  },
+  {
+   "name": "The Wayfinders",
+   "base": "Saltby",
+   "does": "Explorers, mapmakers and guides",
+   "leader": "Ines Calloway",
+   "unique": "They sell maps of places most people have never heard of."
+  },
+  {
+   "name": "The Gilded Circle",
+   "base": "Thalassor",
+   "does": "Jewelers and enchanters",
+   "leader": "Mirella Ondine",
+   "unique": "The only guild that can legally enchant jewelry with White Magic."
+  },
+  {
+   "name": "The Greenhand Guild",
+   "base": "Shademere",
+   "does": "Farmers, herbalists and alchemists",
+   "leader": "Tobin Marsh",
+   "unique": "They grow the swamp's edge crops and trade cures for the Gloomwild's toxins."
+  }
+ ],
+ "people": {
+  "Kings": [
+   {
+    "name": "Aldric Valcrest",
+    "where": "Aldermark",
+    "who": "Old, proud king who enforces crest law.",
+    "unique": "Grants knighthoods and land titles in person.",
+    "teaches": "Knighthood rites"
+   },
+   {
+    "name": "Rasheed Sahrani",
+    "where": "Lyceria",
+    "who": "Lion-folk merchant king descended from the desert tribes.",
+    "unique": "Refuses all trade with Aldermark.",
+    "teaches": "Commerce"
+   },
+   {
+    "name": "Konrad Ehlert",
+    "where": "Voltgard",
+    "who": "Quiet engineer king who admires Jon Saphir.",
+    "unique": "Keeps a relic Jon left behind.",
+    "teaches": "Engineering"
+   },
+   {
+    "name": "Haldor Yun",
+    "where": "Yuhold",
+    "who": "Forge king with burned hands and a booming laugh.",
+    "unique": "Still works his own anvil every morning.",
+    "teaches": "Master smithing"
+   },
+   {
+    "name": "Dorian Thalass",
+    "where": "Thalassor",
+    "who": "Vain king with a crown of black pearls.",
+    "unique": "Lets his queen rule while he sails.",
+    "teaches": "Sailing"
+   },
+   {
+    "name": "Lucien Marais",
+    "where": "Shademere",
+    "who": "Warm king of the bright swamp edge.",
+    "unique": "Hosts a harvest feast open to everyone.",
+    "teaches": "Growth (White Magic)"
+   },
+   {
+    "name": "Aurel Vane",
+    "where": "Oriomark",
+    "who": "Ancient king bound to his throne.",
+    "unique": "The last living Inscriber of the first Codemarks; Alex keeps him alive.",
+    "teaches": "Inscription (endgame)"
+   },
+   {
+    "name": "Borin Deepstone",
+    "where": "Hammerdeep",
+    "who": "King of the dwarves under Yuhold.",
+    "unique": "Has never once seen the sun.",
+    "teaches": "Master mining"
+   }
+  ],
+  "Queens": [
+   {
+    "name": "Elinor Valcrest",
+    "where": "Aldermark",
+    "who": "Runs the court and its marriages.",
+    "unique": "The gateway to kinship and romance arcs in Aldermark.",
+    "teaches": "Diplomacy"
+   },
+   {
+    "name": "Ysolde Sahrani",
+    "where": "Lyceria",
+    "who": "Archmage and head of the academies.",
+    "unique": "The strongest Frost mage alive.",
+    "teaches": "Frost (Red Magic)"
+   },
+   {
+    "name": "Mila Ehlert",
+    "where": "Voltgard",
+    "who": "White Magic purist.",
+    "unique": "Suspects the rebels and wants proof.",
+    "teaches": "Wards (White Magic)"
+   },
+   {
+    "name": "Mei Yun",
+    "where": "Yuhold",
+    "who": "Master builder of Yuhold's great halls.",
+    "unique": "Designed the abandoned sea castle you can buy.",
+    "teaches": "Construction"
+   },
+   {
+    "name": "Nerissa Thalass",
+    "where": "Thalassor",
+    "who": "The real ruler of Thalassor.",
+    "unique": "Wears jewelry enchanted to read lies.",
+    "teaches": "Enchantment (White Magic)"
+   },
+   {
+    "name": "Odile Marais",
+    "where": "Shademere",
+    "who": "Queen from the deep swamp.",
+    "unique": "Keeps a quiet link to the swamp's Black Magic community.",
+    "teaches": "Venom (Red Magic)"
+   },
+   {
+    "name": "Thessaly Vane",
+    "where": "Oriomark",
+    "who": "Vanished queen of the hidden kingdom.",
+    "unique": "Finding out what happened to her is a quest.",
+    "teaches": null
+   },
+   {
+    "name": "Hildra Deepstone",
+    "where": "Hammerdeep",
+    "who": "Keeper of the dwarven tunnels.",
+    "unique": "Knows every passage under the seven kingdoms.",
+    "teaches": "Magma (Red Magic)"
+   }
+  ],
+  "Princes": [
+   {
+    "name": "Cedric Valcrest",
+    "where": "Aldermark",
+    "who": "Heir and tournament champion.",
+    "unique": "Has never lost a duel, and it shows.",
+    "teaches": "Melee"
+   },
+   {
+    "name": "Rowan Valcrest",
+    "where": "Aldermark",
+    "who": "Bard prince who hates court.",
+    "unique": "Has a romance arc.",
+    "teaches": null
+   },
+   {
+    "name": "Garrick Valcrest",
+    "where": "Aldermark",
+    "who": "Sullen middle son.",
+    "unique": "Secretly a member of the BlackBeast Order.",
+    "teaches": "Shadow Tether (if you work with the Order)"
+   },
+   {
+    "name": "Felix Valcrest",
+    "where": "Aldermark",
+    "who": "Scholar of crests.",
+    "unique": "Wants to study yours.",
+    "teaches": "Heraldry"
+   },
+   {
+    "name": "Zahir Sahrani",
+    "where": "Lyceria",
+    "who": "Charming trader prince.",
+    "unique": "Runs his own caravan through the Barren Reach.",
+    "teaches": "Commerce"
+   },
+   {
+    "name": "Idris Sahrani",
+    "where": "Lyceria",
+    "who": "Prince who ran off to Voltgard to tinker.",
+    "unique": "Builds machines his father calls toys.",
+    "teaches": "Engineering"
+   },
+   {
+    "name": "Lukas Ehlert",
+    "where": "Voltgard",
+    "who": "Inventor prince.",
+    "unique": "Building a flying machine.",
+    "teaches": "Engineering"
+   },
+   {
+    "name": "Henrik Ehlert",
+    "where": "Voltgard",
+    "who": "Member of the secret wealthy society.",
+    "unique": "Can give you the codeword invite.",
+    "teaches": null
+   },
+   {
+    "name": "Jin Yun",
+    "where": "Yuhold",
+    "who": "Smith prince.",
+    "unique": "Forges blades for commoners for free.",
+    "teaches": "Smithing"
+   },
+   {
+    "name": "Kael Yun",
+    "where": "Yuhold",
+    "who": "Mountaineer prince.",
+    "unique": "Has climbed every peak in Yuhold.",
+    "teaches": "Survival"
+   },
+   {
+    "name": "Marco Thalass",
+    "where": "Thalassor",
+    "who": "Fleet captain.",
+    "unique": "Commands Thalassor's fastest ship.",
+    "teaches": "Sailing"
+   },
+   {
+    "name": "Leandro Thalass",
+    "where": "Thalassor",
+    "who": "Pearl diver.",
+    "unique": "Can hold his breath for ten minutes.",
+    "teaches": "Fishing and diving"
+   },
+   {
+    "name": "Teo Thalass",
+    "where": "Thalassor",
+    "who": "Gambler prince.",
+    "unique": "Owes money in every port.",
+    "teaches": null
+   },
+   {
+    "name": "Remy Marais",
+    "where": "Shademere",
+    "who": "Herbalist prince.",
+    "unique": "Brews cures for the Gloomwild's toxins.",
+    "teaches": "Alchemy"
+   },
+   {
+    "name": "Bastien Marais",
+    "where": "Shademere",
+    "who": "Wanders the deep swamp.",
+    "unique": "Trusted by the swamp's mages.",
+    "teaches": "Venom (Red Magic)"
+   },
+   {
+    "name": "Caius Vane",
+    "where": "Oriomark",
+    "who": "Raised as Alex's ward.",
+    "unique": "Doesn't know whose side he's on.",
+    "teaches": "Void (Red Magic)"
+   },
+   {
+    "name": "Durik Deepstone",
+    "where": "Hammerdeep",
+    "who": "Miner prince.",
+    "unique": "Can smell ore through stone.",
+    "teaches": "Mining"
+   },
+   {
+    "name": "Torvin Deepstone",
+    "where": "Hammerdeep",
+    "who": "Tunnel guard.",
+    "unique": "Has held the deep gate alone.",
+    "teaches": "Defense"
+   }
+  ],
+  "Princesses": [
+   {
+    "name": "Isolde Valcrest",
+    "where": "Aldermark",
+    "who": "Eldest daughter and the court's diplomat.",
+    "unique": "Has a romance arc.",
+    "teaches": "Diplomacy"
+   },
+   {
+    "name": "Maren Valcrest",
+    "where": "Aldermark",
+    "who": "Falconer.",
+    "unique": "Her falcons carry messages anywhere.",
+    "teaches": "Tracking"
+   },
+   {
+    "name": "Clara Valcrest",
+    "where": "Aldermark",
+    "who": "Healer who runs the royal charity.",
+    "unique": "Treats anyone, noble or not.",
+    "teaches": "Healing (White Magic)"
+   },
+   {
+    "name": "Liesel Valcrest",
+    "where": "Aldermark",
+    "who": "Fencer.",
+    "unique": "Fights under a false name in tournaments.",
+    "teaches": "Dueling"
+   },
+   {
+    "name": "Amira Sahrani",
+    "where": "Lyceria",
+    "who": "Archer of the dunes.",
+    "unique": "Rides with the beastfolk tribes.",
+    "teaches": "Archery"
+   },
+   {
+    "name": "Leyla Sahrani",
+    "where": "Lyceria",
+    "who": "Top student at the academy.",
+    "unique": "Outshines her own teachers.",
+    "teaches": "Frost (Red Magic)"
+   },
+   {
+    "name": "Nadia Sahrani",
+    "where": "Lyceria",
+    "who": "Quiet princess who frees servants at night.",
+    "unique": "Your ally if you break the BlackBeast Order.",
+    "teaches": "Stealth"
+   },
+   {
+    "name": "Greta Ehlert",
+    "where": "Voltgard",
+    "who": "White Magic prodigy.",
+    "unique": "Can ward a whole street.",
+    "teaches": "Wards (White Magic)"
+   },
+   {
+    "name": "Anja Ehlert",
+    "where": "Voltgard",
+    "who": "Sympathizes with the rebels.",
+    "unique": "Can give you the rebels' number code.",
+    "teaches": null
+   },
+   {
+    "name": "Hana Yun",
+    "where": "Yuhold",
+    "who": "Architect.",
+    "unique": "Wants to restore the abandoned sea castle.",
+    "teaches": "Construction"
+   },
+   {
+    "name": "Sora Yun",
+    "where": "Yuhold",
+    "who": "Keeper of the sea-cliff harbor.",
+    "unique": "Knows Mare Serenum's currents.",
+    "teaches": "Fishing"
+   },
+   {
+    "name": "Coralie Thalass",
+    "where": "Thalassor",
+    "who": "Enchantress.",
+    "unique": "Makes jewelry that glows near Black Magic.",
+    "teaches": "Enchantment"
+   },
+   {
+    "name": "Delphine Thalass",
+    "where": "Thalassor",
+    "who": "Naval strategist.",
+    "unique": "Has never lost a sea battle.",
+    "teaches": "Leadership"
+   },
+   {
+    "name": "Celeste Marais",
+    "where": "Shademere",
+    "who": "Runs the swamp's-edge farms.",
+    "unique": "Grows crops that shouldn't grow in a swamp.",
+    "teaches": "Farming"
+   },
+   {
+    "name": "Noemie Marais",
+    "where": "Shademere",
+    "who": "Friend of the two swamp mages.",
+    "unique": "Can point you toward Oriomark.",
+    "teaches": null
+   },
+   {
+    "name": "Lyra Vane",
+    "where": "Oriomark",
+    "who": "Escaped princess of the hidden kingdom.",
+    "unique": "Hides on Lucenta, near the lighthouse shrine.",
+    "teaches": "Inscription basics"
+   },
+   {
+    "name": "Gilda Deepstone",
+    "where": "Hammerdeep",
+    "who": "Gem cutter.",
+    "unique": "Cut the stones in Thalassor's crown.",
+    "teaches": "Jewelcrafting"
+   },
+   {
+    "name": "Ketta Deepstone",
+    "where": "Hammerdeep",
+    "who": "Surface-curious princess.",
+    "unique": "Trades secretly with Yuhold's markets.",
+    "teaches": "Commerce"
+   }
+  ],
+  "Mages": [
+   {
+    "name": "Ignatia Cole",
+    "where": "Emberwell",
+    "who": "Fire mage of the Frontier.",
+    "unique": "Can teach past the Flamewheel's first tier.",
+    "teaches": "Fire (Red Magic)"
+   },
+   {
+    "name": "Pell Marrow",
+    "where": "Saltby",
+    "who": "Harbor water mage.",
+    "unique": "Calms storms for the fishing boats.",
+    "teaches": "Water (Red Magic)"
+   },
+   {
+    "name": "Gorran Flint",
+    "where": "Cairn",
+    "who": "Earth mage of the mines.",
+    "unique": "Shores up tunnels with a touch.",
+    "teaches": "Earth (Red Magic)"
+   },
+   {
+    "name": "Sabine Aure",
+    "where": "Aldermark",
+    "who": "Court wind mage.",
+    "unique": "Carries the king's voice across the city.",
+    "teaches": "Wind (Red Magic)"
+   },
+   {
+    "name": "Theo Lark",
+    "where": "Lyceria",
+    "who": "Academy lecturer.",
+    "unique": "Gives pop quizzes in the middle of fights.",
+    "teaches": "Frost (Red Magic)"
+   },
+   {
+    "name": "Magda Voss",
+    "where": "Voltgard",
+    "who": "Lightning mage of the mills.",
+    "unique": "Powers half of Voltgard by herself.",
+    "teaches": "Lightning (Red Magic)"
+   },
+   {
+    "name": "Oskar Brandt",
+    "where": "Yuhold",
+    "who": "Magma mage of the deep forges.",
+    "unique": "Melts ore without a furnace.",
+    "teaches": "Magma (Red Magic)"
+   },
+   {
+    "name": "Selene Maro",
+    "where": "Thalassor",
+    "who": "Tide mage of the fleet.",
+    "unique": "Can raise a wave to carry a ship.",
+    "teaches": "Tide (Red Magic)"
+   },
+   {
+    "name": "Agathe Bayard",
+    "where": "Shademere",
+    "who": "Venom mage of the deep swamp.",
+    "unique": "Immune to every poison she's met.",
+    "teaches": "Venom (Red Magic)"
+   },
+   {
+    "name": "Nyx Calder",
+    "where": "Oriomark",
+    "who": "Alex's lieutenant.",
+    "unique": "The only mage outside the throne room who knows Void.",
+    "teaches": "Void (Red Magic)"
+   },
+   {
+    "name": "Ansel Gray",
+    "where": "Aldermark",
+    "who": "Monk of the knights' chapel.",
+    "unique": "Lays oath wards on every new knight.",
+    "teaches": "Protection (White Magic)"
+   },
+   {
+    "name": "Farah Nouri",
+    "where": "Lyceria",
+    "who": "Chancellor of healing at the academy.",
+    "unique": "Runs the free clinic by the docks.",
+    "teaches": "Healing (White Magic)"
+   },
+   {
+    "name": "Ilse Werner",
+    "where": "Voltgard",
+    "who": "Ward-keeper of the city walls.",
+    "unique": "Her wards are why Voltgard claims no crime.",
+    "teaches": "Wards (White Magic)"
+   },
+   {
+    "name": "Ruo Lan",
+    "where": "Yuhold",
+    "who": "Builder-mage.",
+    "unique": "Blesses foundations so they never crack.",
+    "teaches": "Construction (White Magic)"
+   },
+   {
+    "name": "Pearl Sandoval",
+    "where": "Thalassor",
+    "who": "Enchanter of the Gilded Circle.",
+    "unique": "Can enchant a ring to hold a spell.",
+    "teaches": "Enchantment (White Magic)"
+   },
+   {
+    "name": "Juniper Hale",
+    "where": "Shademere",
+    "who": "Growth mage of the bright edge.",
+    "unique": "Makes a field ripen overnight.",
+    "teaches": "Growth (White Magic)"
+   },
+   {
+    "name": "Esme Dufresne",
+    "where": "Shademere",
+    "who": "One of the two friendly swamp mages.",
+    "unique": "Holds half of the spell that opens Oriomark.",
+    "teaches": "The Oriomark spell"
+   },
+   {
+    "name": "Auguste Dufresne",
+    "where": "Shademere",
+    "who": "Esme's brother, the other swamp mage.",
+    "unique": "Holds the other half, and won't teach it until Esme agrees.",
+    "teaches": "The Oriomark spell"
+   },
+   {
+    "name": "Varek Sorn",
+    "where": "Lyceria",
+    "who": "Binding master of the BlackBeast Order.",
+    "unique": "Teaches the Order's Black Magic in three tiers.",
+    "teaches": "Shadow Tether, Hollow Command, Black Covenant"
+   },
+   {
+    "name": "Hollis Crane",
+    "where": "Aldermark",
+    "who": "Wandering curse scholar.",
+    "unique": "Studies Black Magic so he can break it.",
+    "teaches": "Curse-breaking"
+   }
+  ],
+  "Knights": [
+   {
+    "name": "Galen Ashford",
+    "where": "Aldermark",
+    "who": "Knight-commander of the Order of the Oath.",
+    "unique": "Decides who can train for knighthood.",
+    "teaches": "The path to knighthood"
+   },
+   {
+    "name": "Rosalind Hart",
+    "where": "Aldermark",
+    "who": "Shield-knight of the Oath.",
+    "unique": "Has never let a charge through her line.",
+    "teaches": "Defense"
+   },
+   {
+    "name": "Callum Reed",
+    "where": "Aldermark",
+    "who": "Lancer.",
+    "unique": "Rides a Penhallow warhorse.",
+    "teaches": "Mounted combat"
+   },
+   {
+    "name": "Odette Laine",
+    "where": "Aldermark",
+    "who": "Duelist.",
+    "unique": "Trains Princess Liesel in secret.",
+    "teaches": "Dueling"
+   },
+   {
+    "name": "Bastian Krol",
+    "where": "Voltgard",
+    "who": "Knight of the Lightguard.",
+    "unique": "Fights with a lightning-charged blade.",
+    "teaches": "Lightning blade"
+   },
+   {
+    "name": "Ingrid Falk",
+    "where": "Voltgard",
+    "who": "Lightguard investigator.",
+    "unique": "Honest, and hunting the rebels.",
+    "teaches": "Investigation"
+   },
+   {
+    "name": "Kofi Mensah",
+    "where": "Lyceria",
+    "who": "Dune Rider captain.",
+    "unique": "Knows every oasis in the Barren Reach.",
+    "teaches": "Spear"
+   },
+   {
+    "name": "Samira Haddad",
+    "where": "Lyceria",
+    "who": "Hawk-folk Dune Rider.",
+    "unique": "Shoots from the saddle at full gallop.",
+    "teaches": "Mounted archery"
+   },
+   {
+    "name": "Ragnar Holt",
+    "where": "Yuhold",
+    "who": "Forge Warden.",
+    "unique": "Swings a greatsword forged by King Haldor.",
+    "teaches": "Greatsword"
+   },
+   {
+    "name": "Yuna Ishikawa",
+    "where": "Yuhold",
+    "who": "Forge Warden.",
+    "unique": "Guards the stair down to Hammerdeep.",
+    "teaches": "Axe and shield"
+   },
+   {
+    "name": "Alonso Reyes",
+    "where": "Thalassor",
+    "who": "Tide Knight.",
+    "unique": "Fights best on a rolling deck.",
+    "teaches": "Naval combat"
+   },
+   {
+    "name": "Marina Costa",
+    "where": "Thalassor",
+    "who": "Tide Knight.",
+    "unique": "Carries a trident from Corvina.",
+    "teaches": "Trident"
+   },
+   {
+    "name": "Jacques Thibodeaux",
+    "where": "Shademere",
+    "who": "Mire Watch knight.",
+    "unique": "Can walk the swamp at night without a light.",
+    "teaches": "Swamp survival"
+   },
+   {
+    "name": "Lisette Boudreau",
+    "where": "Shademere",
+    "who": "Mire Watch knight.",
+    "unique": "Has built up resistance to venom.",
+    "teaches": "Poison resistance"
+   },
+   {
+    "name": "Hugh Barrow",
+    "where": "Emberwell",
+    "who": "Frontier Ranger.",
+    "unique": "The first knight most new players meet.",
+    "teaches": "Melee basics"
+   },
+   {
+    "name": "Tamsin Wells",
+    "where": "Saltby",
+    "who": "Harbor guard.",
+    "unique": "Fights smugglers with two short blades.",
+    "teaches": "Dual blades"
+   },
+   {
+    "name": "Edric Stone",
+    "where": "Cairn",
+    "who": "Mine guard.",
+    "unique": "Fights with a mining hammer.",
+    "teaches": "Hammer"
+   },
+   {
+    "name": "Elodie March",
+    "where": "Lyceria",
+    "who": "Fallen knight who serves the BlackBeast Order.",
+    "unique": "Guards the Order's hall.",
+    "teaches": "Shadow techniques"
+   },
+   {
+    "name": "Darius Kane",
+    "where": "Barren Reach",
+    "who": "Exiled knight.",
+    "unique": "Lives alone in the desert, and knows why he was exiled.",
+    "teaches": "Desert survival"
+   },
+   {
+    "name": "Aurelia Sol",
+    "where": "Aquila (Mare Serenum)",
+    "who": "Commander of the Aquila fortress.",
+    "unique": "Has held the sea lane for twenty years.",
+    "teaches": "Siege defense"
+   }
+  ],
+  "Lords": [
+   {
+    "name": "Edmund Ravelle",
+    "where": "House Ravelle",
+    "who": "Royal treasurer.",
+    "unique": "Corrupt; keeps two sets of books.",
+    "teaches": "Commerce"
+   },
+   {
+    "name": "Rupert Ravelle",
+    "where": "House Ravelle",
+    "who": "Edmund's younger brother.",
+    "unique": "A gambler who sells family secrets to pay debts.",
+    "teaches": null
+   },
+   {
+    "name": "Silas Dunmore",
+    "where": "House Dunmore",
+    "who": "Sleepless border lord.",
+    "unique": "Patrols the border every night.",
+    "teaches": "Tracking"
+   },
+   {
+    "name": "Ferris Dunmore",
+    "where": "House Dunmore",
+    "who": "Silas's heir.",
+    "unique": "Looking for a cure for the family curse.",
+    "teaches": null
+   },
+   {
+    "name": "Benedict Ashcombe",
+    "where": "House Ashcombe",
+    "who": "Head of the Alder Archive.",
+    "unique": "Honest; can trace any crest's history.",
+    "teaches": "Heraldry"
+   },
+   {
+    "name": "Owen Ashcombe",
+    "where": "House Ashcombe",
+    "who": "Knight-trainer.",
+    "unique": "Honest; trains squires for free.",
+    "teaches": "Defense"
+   },
+   {
+    "name": "Corvin Morrow",
+    "where": "House Morrow",
+    "who": "Spymaster.",
+    "unique": "Knows your secrets before you do.",
+    "teaches": "Stealth"
+   },
+   {
+    "name": "Quentin Morrow",
+    "where": "House Morrow",
+    "who": "Corvin's son.",
+    "unique": "Runs the spies in Lyceria.",
+    "teaches": null
+   },
+   {
+    "name": "Magnus Caddell",
+    "where": "House Caddell",
+    "who": "Head of House Caddell.",
+    "unique": "Plotting to put a Caddell on the throne.",
+    "teaches": "Leadership"
+   },
+   {
+    "name": "Hal Penhallow",
+    "where": "House Penhallow",
+    "who": "Horse master.",
+    "unique": "Sells the best warhorses in the seven kingdoms.",
+    "teaches": "Riding"
+   },
+   {
+    "name": "Tobias Penhallow",
+    "where": "House Penhallow",
+    "who": "Hal's brother.",
+    "unique": "Races horses across the Barren Reach.",
+    "teaches": null
+   },
+   {
+    "name": "Kasim Sareth",
+    "where": "House Sareth",
+    "who": "Spice baron.",
+    "unique": "The BlackBeast Order's patron in Lyceria.",
+    "teaches": "Commerce"
+   },
+   {
+    "name": "Elias Ilmaren",
+    "where": "House Ilmaren",
+    "who": "Academy donor.",
+    "unique": "Sells knowledge rather than teaching it.",
+    "teaches": null
+   },
+   {
+    "name": "Viktor Kessler",
+    "where": "House Kessler",
+    "who": "Lightning mill owner.",
+    "unique": "Funds Voltgard's secret society.",
+    "teaches": "Engineering"
+   },
+   {
+    "name": "Aren Brannoch",
+    "where": "House Brannoch",
+    "who": "Forge-lord of Yuhold.",
+    "unique": "Honest; pays his smiths double.",
+    "teaches": "Smithing"
+   },
+   {
+    "name": "Cassian Velaris",
+    "where": "House Velaris",
+    "who": "Pearl fleet master.",
+    "unique": "Decides which pearls reach market.",
+    "teaches": "Sailing"
+   },
+   {
+    "name": "Rafael Velaris",
+    "where": "House Velaris",
+    "who": "Cassian's cousin.",
+    "unique": "Runs smuggling between Port Marisol and Saltby.",
+    "teaches": null
+   },
+   {
+    "name": "Armand Mirelle",
+    "where": "House Mirelle",
+    "who": "Venom trader.",
+    "unique": "Sells antidotes for the venom he sells.",
+    "teaches": "Alchemy"
+   },
+   {
+    "name": "Gideon Tolland",
+    "where": "House Tolland",
+    "who": "Lord of Emberwell Vale.",
+    "unique": "Holds the Frontier charter and sells land deeds.",
+    "teaches": "Land and property"
+   },
+   {
+    "name": "Septimus Corvane",
+    "where": "House Corvane",
+    "who": "Warden of Severa.",
+    "unique": "Sells prisoners to the BlackBeast Order.",
+    "teaches": null
+   }
+  ],
+  "Ladies": [
+   {
+    "name": "Margery Ravelle",
+    "where": "House Ravelle",
+    "who": "Edmund's wife.",
+    "unique": "Runs the treasury when Edmund is drunk.",
+    "teaches": "Commerce"
+   },
+   {
+    "name": "Celia Ravelle",
+    "where": "House Ravelle",
+    "who": "Edmund's daughter.",
+    "unique": "Wants out of her family's dealings.",
+    "teaches": null
+   },
+   {
+    "name": "Agnes Dunmore",
+    "where": "House Dunmore",
+    "who": "Silas's wife.",
+    "unique": "Brews sleeping draughts that never work.",
+    "teaches": "Alchemy"
+   },
+   {
+    "name": "Imogen Ashcombe",
+    "where": "House Ashcombe",
+    "who": "Archivist.",
+    "unique": "Honest; has a romance arc.",
+    "teaches": "Heraldry"
+   },
+   {
+    "name": "Bryony Ashcombe",
+    "where": "House Ashcombe",
+    "who": "Imogen's sister.",
+    "unique": "Honest; collects stories of lost houses.",
+    "teaches": null
+   },
+   {
+    "name": "Seraphine Morrow",
+    "where": "House Morrow",
+    "who": "Diplomat.",
+    "unique": "Smiles while she poisons.",
+    "teaches": "Diplomacy"
+   },
+   {
+    "name": "Beatrix Caddell",
+    "where": "House Caddell",
+    "who": "Magnus's sister.",
+    "unique": "Keeps the forged crown.",
+    "teaches": null
+   },
+   {
+    "name": "Philippa Penhallow",
+    "where": "House Penhallow",
+    "who": "Horse trainer.",
+    "unique": "Can tame any horse in a day.",
+    "teaches": "Riding"
+   },
+   {
+    "name": "Yasmin Sareth",
+    "where": "House Sareth",
+    "who": "Kasim's wife.",
+    "unique": "Runs the spice routes.",
+    "teaches": "Commerce"
+   },
+   {
+    "name": "Nadira Sareth",
+    "where": "House Sareth",
+    "who": "Kasim's daughter.",
+    "unique": "Secretly helps Princess Nadia free servants.",
+    "teaches": null
+   },
+   {
+    "name": "Thea Ilmaren",
+    "where": "House Ilmaren",
+    "who": "Academy graduate.",
+    "unique": "Bought her degree and is trying to earn it.",
+    "teaches": "Frost basics"
+   },
+   {
+    "name": "Helga Kessler",
+    "where": "House Kessler",
+    "who": "Viktor's wife.",
+    "unique": "Hosts the secret society's dinners.",
+    "teaches": null
+   },
+   {
+    "name": "Saskia Kessler",
+    "where": "House Kessler",
+    "who": "Viktor's daughter.",
+    "unique": "Wants to join the rebels.",
+    "teaches": null
+   },
+   {
+    "name": "Moira Brannoch",
+    "where": "House Brannoch",
+    "who": "Aren's wife.",
+    "unique": "Honest; a jeweler who refuses Order gold.",
+    "teaches": "Jewelcrafting"
+   },
+   {
+    "name": "Ondine Velaris",
+    "where": "House Velaris",
+    "who": "Pearl appraiser.",
+    "unique": "Can spot a fake pearl by sound.",
+    "teaches": "Appraisal"
+   },
+   {
+    "name": "Valentina Velaris",
+    "where": "House Velaris",
+    "who": "Cassian's niece.",
+    "unique": "Has a romance arc.",
+    "teaches": "Sailing"
+   },
+   {
+    "name": "Rosalie Mirelle",
+    "where": "House Mirelle",
+    "who": "Armand's sister.",
+    "unique": "Grows venom flowers.",
+    "teaches": "Herbalism"
+   },
+   {
+    "name": "Fiona Tolland",
+    "where": "House Tolland",
+    "who": "Gideon's wife.",
+    "unique": "Owns the land under Emberwell's market.",
+    "teaches": null
+   },
+   {
+    "name": "Livia Corvane",
+    "where": "House Corvane",
+    "who": "Septimus's wife.",
+    "unique": "Keeps the prison's records.",
+    "teaches": null
+   },
+   {
+    "name": "Octavia Corvane",
+    "where": "House Corvane",
+    "who": "Septimus's daughter.",
+    "unique": "Wants to tear the prison down.",
+    "teaches": null
+   }
+  ],
+  "Unique nobles": [
+   {
+    "name": "Pip Tolland",
+    "where": "Saltby",
+    "who": "Baron who gave up his title.",
+    "unique": "Runs a fishing boat and hates his family.",
+    "teaches": "Fishing"
+   },
+   {
+    "name": "Vesna Kray",
+    "where": "Shademere",
+    "who": "Countess rumored to be centuries old.",
+    "unique": "Collects crests of fallen houses.",
+    "teaches": null
+   },
+   {
+    "name": "Ambrose Halden",
+    "where": "Isla Brisa",
+    "who": "Duke whose dukedom sank into the Turquesa Sea.",
+    "unique": "Lives in a beach hut and still wears his coronet.",
+    "teaches": null
+   },
+   {
+    "name": "Lio Fenwick",
+    "where": "Voltgard",
+    "who": "Marquess and inventor.",
+    "unique": "Built Voltgard's first lightning lamp.",
+    "teaches": "Engineering"
+   },
+   {
+    "name": "Ama Owusu",
+    "where": "Barren Reach",
+    "who": "Beastfolk viscountess of the great oasis.",
+    "unique": "Controls the desert's water.",
+    "teaches": "Desert survival"
+   },
+   {
+    "name": "Greer Locke",
+    "where": "Lyceria",
+    "who": "Baroness who bought her title.",
+    "unique": "Paid for it with BlackBeast Order gold.",
+    "teaches": null
+   },
+   {
+    "name": "Matthias Rook",
+    "where": "Aldermark",
+    "who": "Lord in exile.",
+    "unique": "Claims to be the rightful king of Aldermark.",
+    "teaches": "Leadership"
+   },
+   {
+    "name": "Juno Abara",
+    "where": "Port Marisol",
+    "who": "Countess who runs a gambling ship.",
+    "unique": "Never loses, and nobody knows how.",
+    "teaches": "Commerce"
+   },
+   {
+    "name": "Osric Blackwell",
+    "where": "Aldermark",
+    "who": "Blind duke.",
+    "unique": "Sees through crest magic instead of his eyes.",
+    "teaches": "Crest sight"
+   },
+   {
+    "name": "Ermengarde Pike",
+    "where": "Voltgard",
+    "who": "Dowager lady over a hundred years old.",
+    "unique": "Met Jon Saphir when she was young.",
+    "teaches": null
+   }
+  ],
+  "Guild leaders": [
+   {
+    "name": "Saffi Morad",
+    "where": "The Lantern Exchange, Lyceria",
+    "who": "Head of the merchants.",
+    "unique": "Has a price for everything, including you.",
+    "teaches": "Commerce"
+   },
+   {
+    "name": "Brunna Halvek",
+    "where": "The Forgewrights, Yuhold",
+    "who": "Head of the smiths.",
+    "unique": "Half-dwarf; trades with Hammerdeep.",
+    "teaches": "Smithing"
+   },
+   {
+    "name": "Teodor Vass",
+    "where": "The Mariners' Compact, Thalassor",
+    "who": "Head of the mariners.",
+    "unique": "Has sailed both seas end to end.",
+    "teaches": "Sailing"
+   },
+   {
+    "name": "Gwen Barleycote",
+    "where": "The Brewers' Hall, Emberwell",
+    "who": "Head of the brewers.",
+    "unique": "Will make your brewery a guild member if your ale is good enough.",
+    "teaches": "Brewing"
+   },
+   {
+    "name": "Orrin Slate",
+    "where": "The Stonebound, Cairn",
+    "who": "Head of the builders.",
+    "unique": "Built the bridge outside Emberwell.",
+    "teaches": "Construction"
+   },
+   {
+    "name": "Ines Calloway",
+    "where": "The Wayfinders, Saltby",
+    "who": "Head of the explorers.",
+    "unique": "Has mapped the edge of the Gloomwild.",
+    "teaches": "Survival and mapmaking"
+   },
+   {
+    "name": "Mirella Ondine",
+    "where": "The Gilded Circle, Thalassor",
+    "who": "Head of the jewelers.",
+    "unique": "Only she can approve an enchanted jewel.",
+    "teaches": "Enchantment"
+   },
+   {
+    "name": "Tobin Marsh",
+    "where": "The Greenhand Guild, Shademere",
+    "who": "Head of the farmers.",
+    "unique": "Grows a cure for every toxin, eventually.",
+    "teaches": "Farming and herbalism"
+   },
+   {
+    "name": "Cassius Drey",
+    "where": "Lyceria (no guild)",
+    "who": "Former head of the Lantern Exchange.",
+    "unique": "Chased out for refusing to do business with the BlackBeast Order.",
+    "teaches": "Commerce"
+   },
+   {
+    "name": "Wren Halloway",
+    "where": "Saltby (no guild)",
+    "who": "Former head of the Wayfinders.",
+    "unique": "Chased out after an expedition into the Gloomwild came back changed.",
+    "teaches": "Tracking"
+   }
+  ],
+  "Unique NPCs": [
+   {
+    "name": "Tilly Burrows",
+    "where": "Emberwell",
+    "who": "Courier who runs everywhere.",
+    "unique": "Knows every shortcut in the Vale.",
+    "teaches": null
+   },
+   {
+    "name": "Barnaby Tuck",
+    "where": "Emberwell",
+    "who": "Toll keeper at the river bridge.",
+    "unique": "Lets you pass free if you tell him a story.",
+    "teaches": null
+   },
+   {
+    "name": "Corbin Lowe",
+    "where": "Emberwell",
+    "who": "Old storyteller.",
+    "unique": "Knew Oren before Oren started traveling.",
+    "teaches": null
+   },
+   {
+    "name": "Nell Harrow",
+    "where": "Emberwell",
+    "who": "Frontier healer and midwife.",
+    "unique": "Has patched up half the Vale.",
+    "teaches": "First aid"
+   },
+   {
+    "name": "Nils Ottar",
+    "where": "Saltby",
+    "who": "Ferryman.",
+    "unique": "Rows anywhere for the right price.",
+    "teaches": null
+   },
+   {
+    "name": "Hamish Craig",
+    "where": "Saltby",
+    "who": "Fisherman.",
+    "unique": "Talks to the fish, and swears they answer.",
+    "teaches": "Fishing"
+   },
+   {
+    "name": "Mags Copperpot",
+    "where": "Cairn",
+    "who": "Miners' cook.",
+    "unique": "Feeds a hundred miners a day.",
+    "teaches": "Cooking"
+   },
+   {
+    "name": "Bo Kettering",
+    "where": "Cairn",
+    "who": "Beekeeper.",
+    "unique": "His honey cures hangovers.",
+    "teaches": null
+   },
+   {
+    "name": "Ezra Quill",
+    "where": "Wandering",
+    "who": "Mapmaker.",
+    "unique": "Draws maps of places that don't exist yet.",
+    "teaches": "Mapmaking"
+   },
+   {
+    "name": "Sunny Abiola",
+    "where": "Lyceria",
+    "who": "Fortune teller in the market.",
+    "unique": "Right more often than she should be.",
+    "teaches": null
+   },
+   {
+    "name": "Kiran Basu",
+    "where": "Lyceria",
+    "who": "Tea merchant.",
+    "unique": "Trades rumors with his tea.",
+    "teaches": null
+   },
+   {
+    "name": "Pim Sorrel",
+    "where": "Lyceria",
+    "who": "Fox-folk thief.",
+    "unique": "Steals only from the BlackBeast Order.",
+    "teaches": "Stealth"
+   },
+   {
+    "name": "Lark Whitlow",
+    "where": "Lyceria",
+    "who": "Runaway servant from the Order.",
+    "unique": "Starts the quest to break the Order.",
+    "teaches": null
+   },
+   {
+    "name": "Ottilie Fenn",
+    "where": "Lyceria",
+    "who": "Bookseller.",
+    "unique": "Keeps banned books under the counter.",
+    "teaches": null
+   },
+   {
+    "name": "Mira Tal",
+    "where": "Voltgard",
+    "who": "Courier.",
+    "unique": "Carries number codes for the rebels.",
+    "teaches": null
+   },
+   {
+    "name": "Odo Brisk",
+    "where": "Voltgard",
+    "who": "Chef.",
+    "unique": "Cooks with lightning.",
+    "teaches": "Cooking"
+   },
+   {
+    "name": "Caspar Wynn",
+    "where": "Voltgard",
+    "who": "Puppeteer.",
+    "unique": "Spies for whoever pays.",
+    "teaches": null
+   },
+   {
+    "name": "Lin Sato",
+    "where": "Voltgard",
+    "who": "Tattoo artist.",
+    "unique": "Inks Codemarks, and some of them glow.",
+    "teaches": null
+   },
+   {
+    "name": "Rosa Lindqvist",
+    "where": "Barren Reach",
+    "who": "Glassblower.",
+    "unique": "Makes glass from the desert's dunes.",
+    "teaches": "Glassblowing"
+   },
+   {
+    "name": "Zara Okafor",
+    "where": "Barren Reach",
+    "who": "Caravan master.",
+    "unique": "Has crossed the desert forty times.",
+    "teaches": "Desert survival"
+   },
+   {
+    "name": "Yusuf Kaya",
+    "where": "Barren Reach",
+    "who": "Date farmer at an oasis.",
+    "unique": "Grows the sweetest dates in the world.",
+    "teaches": "Farming"
+   },
+   {
+    "name": "Dot Pennywhistle",
+    "where": "Wandering",
+    "who": "Street musician.",
+    "unique": "Her songs hide messages.",
+    "teaches": null
+   },
+   {
+    "name": "Sully Brent",
+    "where": "Wandering",
+    "who": "Bounty hunter.",
+    "unique": "Might be hunting you.",
+    "teaches": null
+   },
+   {
+    "name": "Sable Thorne",
+    "where": "Wandering",
+    "who": "Mysterious woman seen at night.",
+    "unique": "Appears in every town, never in daylight.",
+    "teaches": null
+   },
+   {
+    "name": "Wilhelmina Grout",
+    "where": "Aldermark",
+    "who": "Gravedigger.",
+    "unique": "Knows which nobles are buried with secrets.",
+    "teaches": null
+   },
+   {
+    "name": "Moss Underbough",
+    "where": "The Gloomwild",
+    "who": "Hermit.",
+    "unique": "Has lived in the toxic jungle for decades.",
+    "teaches": "Herbalism"
+   },
+   {
+    "name": "Fen Ashby",
+    "where": "Shademere",
+    "who": "Swamp guide.",
+    "unique": "Knows the way to the Dufresne mages.",
+    "teaches": null
+   },
+   {
+    "name": "Abel Strand",
+    "where": "Lucenta",
+    "who": "Lighthouse keeper.",
+    "unique": "Guards the hidden shrine under the lighthouse.",
+    "teaches": null
+   },
+   {
+    "name": "Rafa Dominguez",
+    "where": "Isla Brisa",
+    "who": "Boatbuilder.",
+    "unique": "Builds the small boats that reach the islands.",
+    "teaches": "Boat building"
+   },
+   {
+    "name": "Esperanza Luz",
+    "where": "Isla Brisa",
+    "who": "Beach shack owner.",
+    "unique": "Serves drinks and gossip.",
+    "teaches": null
+   },
+   {
+    "name": "Inez Montoya",
+    "where": "Cayo Coral",
+    "who": "Diver.",
+    "unique": "Knows where every wreck lies.",
+    "teaches": "Diving"
+   },
+   {
+    "name": "Jory Flynn",
+    "where": "Port Marisol",
+    "who": "Retired pirate.",
+    "unique": "Still has a map he won't share.",
+    "teaches": null
+   },
+   {
+    "name": "Gus Ferro",
+    "where": "Aquila",
+    "who": "Fortress cook.",
+    "unique": "Feeds the garrison, and hears everything.",
+    "teaches": "Cooking"
+   },
+   {
+    "name": "Ida Mbeki",
+    "where": "Severa",
+    "who": "Prison doctor.",
+    "unique": "Helps prisoners escape the Order.",
+    "teaches": "Healing"
+   },
+   {
+    "name": "Petra Vance",
+    "where": "Wandering",
+    "who": "Escaped scribe from Oriomark.",
+    "unique": "Remembers part of the first Codemarks.",
+    "teaches": null
+   }
+  ]
+ }
+}

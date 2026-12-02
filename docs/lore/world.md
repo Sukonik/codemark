@@ -1,6 +1,6 @@
 # The World of CODEMARK
 
-[Back to README](../../README.md) · [Edition 1 handoff](../edition-1-development.md)
+[Back to README](../../README.md) · [People of CODEMARK](people.md) · [Edition 1 handoff](../edition-1-development.md)
 
 > **Canon status: DRAFT.** Names and places below were written by Nate with
 > edits from Claude, and stay draft until Nate marks them canon. Nothing here is
@@ -169,7 +169,7 @@ Different groups pull in different directions:
 | **Knights** | Disapprove a little; their oaths are about protection. A gift fixes it, or a good deed like a rescue |
 | **Mages** | Split. The White Magic academies are mildly wary, but some scholars trade rare knowledge to study your Black Magic |
 | **Guilds** | Mostly don't care. The merchants' guild may even give slightly better deals |
-| **Nobles** | Warm up. There are fourteen noble houses, and twelve of them are corrupt: they hide bloodline curses and shelter the Order, so working with it opens their doors. The **two honest houses** react like knights instead |
+| **Nobles** | Warm up. There are fourteen noble houses, and twelve of them are corrupt: they hide bloodline curses and shelter the Order, so working with it opens their doors. The **two honest houses**, Ashcombe and Brannoch, react like knights instead |
 
 ## Relationships
 
