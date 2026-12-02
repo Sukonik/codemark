@@ -6,7 +6,9 @@
   <a href="https://sukonik.github.io/codemark/"><b>▶ Play the latest</b></a> ·
   <a href="https://sukonik.github.io/codemark/m/">Play on your phone</a> ·
   <a href="https://sukonik.github.io/codemark/versions/">All versions</a> ·
-  <a href="https://github.com/Sukonik/RubyPlotLab">Lore (RubyPlotLab)</a>
+  <a href="https://github.com/Sukonik/RubyPlotLab">Lore (RubyPlotLab)</a> ·
+  <a href="#development-guide"><b>Development Guide</b></a> ·
+  <a href="docs/concept-gallery.md">Concept Gallery</a>
 </p>
 
 <p align="center">
@@ -155,6 +157,18 @@ python3 -m http.server 8000   # open http://localhost:8000
 3. Freeze it: `python3 tools/snapshot_version.py v0.3 --name "Smithing"`.
 4. Fill in `versions/versions.json`, add screenshots under `docs/screenshots/v0.3/`, and add a row to the table above.
 5. Commit and push, then put the commit link in the table. GitHub Pages publishes it. Tagging the commit (`git tag v0.3 && git push --tags`) is optional.
+
+## Development Guide
+
+**Edition 1: The Emberwell Chronicles** is our living design and implementation handoff for Cole and contributors. All 20 sections cover the six editions, Georgy, JumpDrive, Terminal Magic, browser support, portable saves and acceptance criteria. The guide includes developer spoilers and canon-draft proposals and can be edited or expanded as needed.
+
+[**Read the full development guide (20 sections)**](docs/edition-1-development.md) · [**Browse the concept gallery**](docs/concept-gallery.md)
+
+| Editions | JumpDrive | World progression |
+|---|---|---|
+| [![Six editions](docs/concepts/editions.svg)](docs/concept-gallery.md#editions) | [![JumpDrive](docs/concepts/jumpdrive.svg)](docs/concept-gallery.md#jumpdrive) | [![World map](docs/concepts/world-map.svg)](docs/concept-gallery.md#world-map) |
+
+Concept illustrations are proposed designs, not current gameplay screenshots. The existing roadmap below is retained for context; see the development guide for proposed release sequencing.
 
 ## Roadmap
 
