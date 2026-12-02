@@ -181,6 +181,9 @@ Concept illustrations are proposed designs, not current gameplay screenshots. Th
 
 ## Canon
 
+The world so far (towns, wilds, seas and seven kingdoms) is in the [world bible](docs/lore/world.md), as a draft.
+
+
 Following RubyPlotLab's rule, AI-written lore is **draft** until reviewed. Only
 reviewed material becomes canon.
 

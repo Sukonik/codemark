@@ -195,21 +195,21 @@ JumpDrive unlocks companion profile, creator designation and fragmented memory. 
 | Region | Proposed role |
 |---|---|
 | Town 1: Emberwell | House, brewery, shrine, Lumen, Georgy |
-| Town 2 | Professions, magic training, trade, new NPCs |
-| Town 3 | Advanced crafting, equipment and jungle preparation |
-| Toxic Jungle | Environmental challenge and gateway |
-| Kingdom 1 | Organized magical civilization |
-| Kingdom 2 | Commerce and politics |
-| Kingdom 3 | Settlement and territory |
-| Hot Desert | Heat, scarce water, oases and the overland passage between Kingdoms 3 and 4 |
-| Kingdom 4 | Ancient technologies |
-| Kingdom 5 | Advanced magic and geopolitical conflict |
-| Kingdom 6 | Earth-born traveler revelations |
-| Kingdom 7 | Alex's territory; hidden human antagonist |
-| Ocean I | Coastal exploration and a sparsely inhabited chain of exactly three islands |
-| Ocean II | Coastal exploration and a sparsely inhabited chain of exactly four islands |
+| Town 2: Saltby | Professions, magic training, trade, new NPCs |
+| Town 3: Cairn | Advanced crafting, equipment and jungle preparation |
+| Toxic jungle: the Gloomwild | Environmental challenge and gateway |
+| Kingdom 1: Aldermark | Organized magical civilization |
+| Kingdom 2: Lyceria | Commerce and politics |
+| Kingdom 3: Voltgard | Settlement and territory |
+| Hot desert: the Barren Reach | Heat, scarce water, oases and the overland passage between Kingdoms 3 and 4 |
+| Kingdom 4: Yuhold | Ancient technologies |
+| Kingdom 5: Thalassor | Advanced magic and geopolitical conflict |
+| Kingdom 6: Shademere | Earth-born traveler revelations |
+| Kingdom 7: Oriomark | Alex's territory; hidden human antagonist |
+| Ocean I: the Turquesa Sea | Coastal exploration and a sparsely inhabited chain of exactly three islands |
+| Ocean II: Mare Serenum | Coastal exploration and a sparsely inhabited chain of exactly four islands |
 
-Georgy directs the player toward Town 2. Geography and names other than Emberwell are draft. Jungle should support combat and alternative routes such as exploration, alchemy, commerce or White Magic. No mandatory profession. Developer map does not promise immediate playable geography.
+Georgy directs the player toward Town 2. Geography and names other than Emberwell are draft. Draft names and descriptions for every town, wild, sea, island and kingdom are in the [world bible](lore/world.md); its kingdom descriptions supersede the roles in this table where they differ. Jungle should support combat and alternative routes such as exploration, alchemy, commerce or White Magic. No mandatory profession. Developer map does not promise immediate playable geography.
 
 ### Extended world geography
 
@@ -219,8 +219,8 @@ The Hot Desert is a distinct biome between Kingdoms 3 and 4. Proposed mechanics 
 
 Two oceans border the mainland. Each contains a separate sparsely inhabited island chain:
 
-- Ocean I: Island A1, A2 and A3 (three islands).
-- Ocean II: Island B1, B2, B3 and B4 (four islands).
+- Ocean I (the Turquesa Sea): Isla Brisa, Cayo Coral and Port Marisol (three islands).
+- Ocean II (Mare Serenum): Aquila, Corvina, Severa and Lucenta (four islands).
 
 These islands are optional exploration regions with possible small settlements, fishing spots, resources, ruins and secluded land plots; some may be uninhabited. Players can reach nearby tiny islands using small boats built through Construction. Use short designated routes from coastal launch points; open-ocean traversal is not required for the mainland campaign. River crossings and bridge sites can connect optional land routes.
 
