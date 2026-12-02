@@ -144,9 +144,9 @@ optional quest to break them.
 - **Work with them.** No penalty for joining. You unlock the **Stewardship**
   skill, and the Order offers you help for your properties:
   - **Stewards** follow routines on their own (tend crops, restock shops, collect
-    rent). They raise your Black Magic status a little.
+    rent). They add a little Black Magic status.
   - **Servants** are stronger and cheaper, but they only act on your orders, and
-    they raise your Black Magic status a lot.
+    they add more Black Magic status.
 - **Their Black Magic grows with you.** The longer you work with the Order, the
   more of their binding arts they teach you, in three tiers:
   1. **Shadow Tether:** roots an enemy in place for a few seconds.
@@ -158,9 +158,11 @@ optional quest to break them.
   seven kingdoms. Servants you free can come back as stewards you hire
   normally. Breaking the Order ends its teaching.
 
-**Black Magic status** is a number on your Codemark history. Higher status makes
-Light-aligned NPCs warier, which slows kinship and romance with them. Stewards
-add a little, servants add a lot.
+**Black Magic status** is a number on your Codemark history, and the penalty is
+kept low on purpose. Ordinary NPCs don't care. Only high-ranking NPCs, like a
+king, a queen or a princess, notice it, and it only cools their opinion of you a
+little. You can always make up for it with a gift or a trade. Stewards add a
+little status, servants add more.
 
 ## Relationships
 
