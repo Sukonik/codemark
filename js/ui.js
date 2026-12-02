@@ -2,6 +2,7 @@
 // The Phaser scene only draws the world; anything with text lives here.
 import * as G from './state.js';
 import { crestSVG, ICONS } from './crest.js';
+import { runCommand } from './terminal.js';
 import { VERSION, VERSION_NAME, ARCHIVE, VERSIONS_URL } from './version.js';
 
 const $ = id => document.getElementById(id);
@@ -13,6 +14,7 @@ const chargeName = () => G.D?.crest.charges.find(c => c.id === G.S?.crest.charge
 export const UI = {
   joy: { x: 0, y: 0 },
   onAction: null,
+  cast: null,   // set by the world: cast(id) -> lines
   handlers: {},
   busy() { return !$('dialog').hidden || !$('sheet').hidden; },
 };
@@ -89,7 +91,7 @@ export function showCreator(onDone) {
     e.preventDefault();
     const house = $('fHouse').value.trim() || 'Nameless', hero = $('fHero').value.trim() || 'Wanderer';
     $('creator').hidden = true;
-    onDone(house, hero, { ...crest });
+    onDone(house, hero, { ...crest }, $('fOrigin').value);
   };
   render();
 }
@@ -102,13 +104,14 @@ export function startHud() {
   document.body.classList.toggle('touch', touch);
   if (!$('keyhint')) {
     const k = document.createElement('div'); k.id = 'keyhint'; k.className = 'keyhint';
-    k.textContent = 'Move: WASD or arrows · Act: Space or E · Menu: M';
+    k.textContent = 'Move: WASD or arrows · Act: Space or E · Cast: Q · Menu: M';
     $('hud').appendChild(k);
   }
   $('btnMenu').onclick = () => openMenu('skills');
   $('hudCrest').onclick = () => openMenu('crest');
   document.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => openMenu(b.dataset.tab); });
   $('btnAction').onclick = () => UI.onAction && UI.onAction();
+  $('btnCast').onclick = () => UI.onCast && UI.onCast();
   $('sheetClose').onclick = closeSheet;
   $('sheet').onclick = e => { if (e.target.id === 'sheet') closeSheet(); };
   $('dialog').onclick = () => advanceDialog();
@@ -123,7 +126,13 @@ export function refreshHud() {
   $('hpText').textContent = `${Math.ceil(S.hp)} / ${S.maxHp}`;
   $('hudGold').textContent = S.gold + ' gold';
   refreshClock();
+  refreshMana();
   refreshQuest();
+}
+export function refreshMana() {
+  const b = $('btnCast'), S = G.S; if (!b || !S) return;
+  b.hidden = !S.magic.known.length;
+  $('manaTxt').textContent = Math.floor(S.mana);
 }
 export function refreshClock() { $('hudClock').innerHTML = `<span class="d">Day ${G.S.time.day}</span>${G.clock()}`; }
 export function refreshQuest() {
@@ -223,12 +232,91 @@ export function renderSheet() {
 G.on(type => { if (sheet && ['gold', 'inv', 'xp', 'brewed', 'deed', 'crest-award', 'contract', 'manager'].includes(type)) renderSheet(); if (G.S) refreshHud(); });
 
 // ---------- menu ----------
+
+// ---------- JumpDrive menus: Profile, Terminal, Phone, Companions ----------
+function renderProfile() {
+  const S = G.S, p = S.profile, path = p.path ? G.pathInfo(p.path) : null;
+  const days = S.time.day, mins = Math.floor(S.stats.played / 60);
+  return `<div class="crest-page">${crestSVG(S.crest, { size: 120 })}<div><h3>${esc(S.hero)}</h3><p>House ${esc(S.house)}</p></div></div>
+    <h3 class="section">Earth origin</h3>
+    <p>Where you lived before. Optional, can be made up, and gives no bonus.</p>
+    <div class="btns"><input id="pCity" class="textin" maxlength="40" value="${esc(p.originCity)}" placeholder="Somewhere on Earth" autocomplete="off"><button class="ghost" id="pCitySave">Save</button></div>
+    <h3 class="section">Your path</h3>
+    <ul class="list"><li class="row"><span class="grow"><b>${path ? esc(path.name) : 'Undecided'}</b><small>${path ? esc(path.blurb) : 'The question comes after you have played a little. Nothing is locked either way.'}</small></span></li></ul>
+    <h3 class="section">Statistics</h3>
+    <ul class="list"><li class="row"><span class="grow"><b>Day ${days}</b><small>${mins} minutes played · ${S.gold} gold · ${S.deeds.length} deeds</small></span></li></ul>`;
+}
+function bindProfile(body) {
+  body.onclick = e => {
+    if (!e.target.closest('#pCitySave')) return;
+    G.setOriginCity($('pCity').value); toast('Profile updated', 'good'); renderSheet();
+  };
+}
+
+let termLines = null;
+function renderTerminal() {
+  if (!termLines) termLines = ['CODEMARK TERMINAL v0.1', 'USB-C JumpDrive detected.', 'Mana interface: ONLINE', 'Internet connection: UNAVAILABLE', 'Type help.'];
+  const chips = ['help', 'status', 'spells', ...G.S.magic.entries.map(id => (G.S.magic.known.includes(id) ? 'cast ' : 'learn ') + id)];
+  return `<div class="term"><pre id="termOut" aria-live="polite">${esc(termLines.join('\n'))}</pre>
+    <form id="termForm" class="termform" autocomplete="off"><span aria-hidden="true">&gt;</span><input id="termIn" class="textin" maxlength="60" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal command"><button class="primary" type="submit">Run</button></form>
+    <div class="chips" id="termChips">${chips.map(c => `<button type="button" data-cmd="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`;
+}
+function bindTerminal(body) {
+  const out = $('termOut'); out.scrollTop = out.scrollHeight;
+  const run = text => {
+    termLines.push('> ' + text);
+    const r = runCommand(text, { cast: id => UI.cast ? UI.cast(id) : ['Casting needs the world open.'] });
+    if (r.clear) termLines = []; else termLines.push(...r.lines);
+    if (termLines.length > 120) termLines = termLines.slice(-120);
+    renderSheet(); const i = $('termIn'); if (i && !matchMedia('(pointer: coarse)').matches) i.focus();
+  };
+  $('termForm').onsubmit = e => { e.preventDefault(); const t = $('termIn').value.trim(); if (t) run(t); };
+  $('termChips').onclick = e => { const b = e.target.closest('[data-cmd]'); if (b) { $('termIn').value = b.dataset.cmd; if (!/^(learn|cast) /.test(b.dataset.cmd)) run(b.dataset.cmd); } };
+}
+
+function renderPhone() {
+  const S = G.S;
+  return `<p>Your phone woke up with the JumpDrive. There is still no signal.</p><ul class="list">
+    <li class="row"><span class="grow"><b>Camera</b><small>Planned. Photos of the world.</small></span><span class="tag-planned">Planned</span></li>
+    <li class="row"><span class="grow"><b>Journal</b><small>${S.log.length} entries in your play log</small></span><button data-go="log">Open</button></li>
+    <li class="row"><span class="grow"><b>Save sharing</b><small>Send your save to another device by link, code or file</small></span><button data-go="save">Open</button></li>
+    <li class="row"><span class="grow"><b>Messages</b><small>No signal. Nobody to message yet.</small></span></li></ul>`;
+}
+function bindPhone(body) {
+  body.onclick = e => { const b = e.target.closest('[data-go]'); if (b) { sheet.active = b.dataset.go; renderSheet(); } };
+}
+
+function renderCompanions() {
+  const S = G.S, F = G.D.familiar, form = F.forms?.[S.familiar.form];
+  const mems = (F.memories || []).filter(m => S.flags[m.flag]);
+  return `<ul class="list"><li class="row"><span class="orb"></span><span class="grow"><b>${esc(S.familiar.name)}</b><small>${S.flags.lumenOrigin ? 'LUMEN-FAMILIAR v1.0, made by Jonathan "Jon" Saphir' : 'A small light that follows you'}${form?.name ? ' · ' + esc(form.name) : ''}</small></span></li></ul>
+    <h3 class="section">Memories</h3>
+    ${mems.length ? `<ul class="list">${mems.map(m => `<li class="row"><span class="grow"><b>${esc(m.title)}</b><small>${esc(m.text)}</small></span></li>`).join('')}</ul>` : '<p class="empty">Lumen does not remember much yet.</p>'}
+    <h3 class="section">Followers</h3><p>More companions are planned (AddOn 02).</p>`;
+}
+
+// One-time Light/Dark question. Closing the sheet asks again later.
+export function openPathChoice() {
+  const A = G.D.alignment; G.deferPath();
+  openSheet(A.prompt.title, [{
+    id: 'c', label: 'Choice',
+    render: () => `<p>${esc(A.prompt.text)}</p><ul class="list">${A.paths.map(p => `<li class="row"><span class="grow"><b>${esc(p.name)}</b><small>${esc(p.blurb)}</small></span><button data-path="${p.id}">Choose</button></li>`).join('')}</ul><p>${esc(A.prompt.footnote)}</p>`,
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-path]'); if (b && G.choosePath(b.dataset.path)) { closeSheet(); toast(`You walk the ${G.pathInfo(b.dataset.path).name} path`, 'gold big'); } },
+  }]);
+}
+
 export function openMenu(active) {
   openSheet('House ' + G.S.house, [
     { id: 'skills', label: 'Skills', render: renderSkills },
-    { id: 'bag', label: 'Bag', render: renderBag },
+    { id: 'bag', label: 'Bag', render: renderBag, bind: bindBag },
     { id: 'quests', label: 'Quests', render: renderQuests },
     { id: 'crest', label: 'Crests', render: renderCrest },
+    ...(G.hasJumpDrive() ? [
+      { id: 'profile', label: 'Profile', render: renderProfile, bind: bindProfile },
+      { id: 'terminal', label: 'Terminal', render: renderTerminal, bind: bindTerminal },
+      { id: 'phone', label: 'Phone', render: renderPhone, bind: bindPhone },
+      { id: 'companions', label: 'Companions', render: renderCompanions },
+    ] : []),
     { id: 'log', label: 'Log', render: renderLog },
     { id: 'save', label: 'Save', render: renderSave, bind: bindSave },
     { id: 'addons', label: 'AddOns', render: renderAddons, bind: bindAddons },
@@ -252,10 +340,22 @@ function bindAddons(body) {
   };
 }
 
+function bindBag(body) {
+  body.onclick = e => {
+    const b = e.target.closest('[data-use]'); if (!b) return;
+    const it = G.item(b.dataset.use), S = G.S;
+    if (!it?.use || !(S.inv[it.id] > 0)) return;
+    if (it.use.heal && S.hp >= S.maxHp) { toast('You are already at full health.'); return; }
+    G.take(it.id, 1);
+    if (it.use.heal) S.hp = Math.min(S.maxHp, S.hp + it.use.heal);
+    toast(`${it.name}: +${it.use.heal} health`, 'good'); refreshHud(); renderSheet();
+  };
+}
 function renderSkills() {
   const by = {};
   G.D.skills.skills.forEach(s => (by[s.category] ||= []).push(s));
   return Object.entries(by).map(([cat, list]) => `<h3 class="section">${cat}</h3><ul class="list">` + list.map(s => {
+    if (s.planned) return `<li class="row planned"><span class="lvl">·</span><span class="grow"><b>${s.name}</b><small>${esc(s.blurb)}</small></span><span class="tag-planned">Planned</span></li>`;
     const xp = G.S.skills[s.id], l = G.levelOf(xp), a = G.xpFor(l), b = G.xpFor(l + 1);
     const pct = l >= G.D.skills.maxLevel ? 100 : Math.round(100 * (xp - a) / (b - a));
     return `<li class="row"><span class="lvl">${l}</span><span class="grow"><b>${s.name}</b><small>${s.blurb} · ${xp} xp</small>
@@ -265,7 +365,7 @@ function renderSkills() {
 function renderBag() {
   const rows = Object.entries(G.S.inv).map(([id, n]) => {
     const it = G.item(id);
-    return `<li class="row"><span class="dot" style="background:${it.color}"></span><span class="grow"><b>${esc(it.name)}</b><small>${it.quest ? 'Quest item' : 'Worth ' + G.priceFor(id) + ' gold each'}</small></span><span class="num">× ${n}</span></li>`;
+    return `<li class="row"><span class="dot" style="background:${it.color}"></span><span class="grow"><b>${esc(it.name)}</b><small>${it.quest ? 'Quest item' : 'Worth ' + G.priceFor(id) + ' gold each'}</small></span><span class="num">× ${n}</span>${it.use ? `<button data-use="${id}">${esc(it.use.label || 'Use')}</button>` : ''}</li>`;
   }).join('');
   return rows ? `<ul class="list">${rows}</ul>` : `<p class="empty">Nothing yet. Chop a tree or harvest some wheat.</p>`;
 }

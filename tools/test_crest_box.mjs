@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import * as G from '../js/state.js';
 import {crestSVG} from '../js/crest.js';
 const rd=f=>JSON.parse(readFileSync(new URL('../data/'+f+'.json',import.meta.url),'utf8'));
-G.setData(Object.fromEntries(Object.entries({world:'world',skills:'skills',items:'items',biz:'businesses',crest:'crest',quests:'quests',npcs:'npcs',familiar:'familiar',addons:'addons'}).map(([k,v])=>[k,rd(v)])));
+G.setData(Object.fromEntries(Object.entries({world:'world',skills:'skills',items:'items',biz:'businesses',crest:'crest',quests:'quests',npcs:'npcs',familiar:'familiar',magic:'magic',alignment:'alignment',addons:'addons'}).map(([k,v])=>[k,rd(v)])));
 const c={shape:'heater',division:'per-pale',c1:'#2453a6',c2:'#d9a933',charge:'hammer',marks:[]};
 const clean=s=>s.replace(/cr\d+/g,'cr');
 assert.equal(clean(crestSVG(c)),clean(crestSVG({...c,marks:['tower','tankard','axe','pick','sword','spark','star']})));

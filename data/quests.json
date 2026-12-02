@@ -31,6 +31,74 @@
      "take": {"shard": 1}}
    ],
    "reward": {"gold": 40, "familiar": "radiant"}
+  },
+  {
+     "id": "georgy_arrives",
+     "title": "The Glass Rectangle",
+     "giver": "georgy",
+     "kind": "talk",
+     "appearsWhen": [
+        {
+           "type": "quest",
+           "id": "mark_remembers"
+        }
+     ],
+     "hint": "A traveler has made camp east of the shrine, at Wayfarers' Rest.",
+     "steps": [
+        {
+           "text": "Meet the traveler camped east of the shrine.",
+           "dialog": [
+              [
+                 "Georgy",
+                 "Interesting. Another one carrying a little glass rectangle. Let me guess. No signal?"
+              ],
+              [
+                 "Lumen",
+                 "Do I know you? My memory appears to be incomplete."
+              ],
+              [
+                 "Georgy",
+                 "That little light belongs to a man named Jon. Brilliant fellow. Terrible habit of leaving things behind. There is another man, too. Alexander. You'll hear about him eventually."
+              ],
+              [
+                 "Georgy",
+                 "They came here with tools you don't have. But you have something most people in this world don't: you know how to play the game."
+              ],
+              [
+                 "Georgy",
+                 "Here. Attach this to your phone. And take some shashlik. Learning magic on an empty stomach is a terrible idea."
+              ],
+              [
+                 "",
+                 "Georgy gives you a USB-C JumpDrive, three skewers of shashlik and a folded page headed Flamewheel of Emberwell. The drive clicks into your phone and the screen wakes up."
+              ],
+              [
+                 "Georgy",
+                 "The road east leads to Saltby, a harbor town, then Cairn in the hills. Past those is the Gloomwild, a jungle that bites back, and beyond it seven kingdoms. Start with Saltby. The road is washed out for now, so be patient."
+              ]
+           ]
+        }
+     ],
+     "done": [
+        [
+           "Georgy",
+           "Eat something. Then open that terminal of yours and learn the page I gave you."
+        ]
+     ],
+     "reward": {
+        "gold": 0,
+        "give": {
+           "jumpdrive": 1,
+           "shashlik": 3
+        },
+        "flags": {
+           "jumpDrive": true,
+           "lumenOrigin": true
+        },
+        "magicEntries": [
+           "red.flamewheel"
+        ]
+     }
   }
  ]
 }

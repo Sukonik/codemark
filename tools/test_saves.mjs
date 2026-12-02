@@ -7,7 +7,7 @@ import * as G from '../js/state.js';
 
 const rd = f => JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8'));
 const data = {};
-for (const [k, f] of Object.entries({ world: 'world', skills: 'skills', items: 'items', biz: 'businesses', crest: 'crest', quests: 'quests', npcs: 'npcs', familiar: 'familiar', addons: 'addons' })) data[k] = rd(`../data/${f}.json`);
+for (const [k, f] of Object.entries({ world: 'world', skills: 'skills', items: 'items', biz: 'businesses', crest: 'crest', quests: 'quests', npcs: 'npcs', familiar: 'familiar', magic: 'magic', alignment: 'alignment', addons: 'addons' })) data[k] = rd(`../data/${f}.json`);
 G.setData(data);
 globalThis.location = { origin: 'https://example.test', pathname: '/codemark/m/index.html' };
 

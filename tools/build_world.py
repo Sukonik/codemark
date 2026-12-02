@@ -86,6 +86,34 @@ buildings = [
 for b in buildings:  # keep footprints clear of resources
     rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 
+# ---- Emberwell Update: the road continues east to Wayfarers' Rest (a camp). ----
+# The original 64x44 map above is kept exactly as generated; the new area is
+# appended on the right using its own random seed so existing terrain never shifts.
+EXT = 16
+rnd = random.Random(11)
+for row in g:
+    row.extend("." * EXT)
+W += EXT
+rect(62, 19, 63, 23, ".")            # open a gap in the old border hedge
+rect(61, 21, W - 3, 21, ":")         # road keeps going east
+for y in range(H):                    # new border forest on the right, top and bottom
+    for x in range(64, W):
+        if min(x, y, W - 1 - x, H - 1 - y) < 2:
+            g[y][x] = "T"
+for _ in range(34):                   # trees around the camp, clear of the clearing
+    x, y = rnd.randrange(64, W - 2), rnd.randrange(3, H - 3)
+    if g[y][x] == "." and not (64 <= x <= 77 and 15 <= y <= 27):
+        g[y][x] = "T"
+rect(64, 15, 77, 27, ".")
+rect(61, 21, W - 3, 21, ":")
+rect(67, 20, 71, 22, "P")            # stone ring around the fire
+camp_tents = [
+    {"x": 65, "y": 17, "w": 3, "h": 2, "color": "#7a3f2a"},
+    {"x": 72, "y": 17, "w": 3, "h": 2, "color": "#3f5a7a"},
+]
+for t in camp_tents:
+    rect(t["x"], t["y"], t["x"] + t["w"] - 1, t["y"] + t["h"] - 1, ".")
+
 world = {
     "name": "Emberwell Vale",
     "region": "Frontier",
@@ -97,6 +125,12 @@ world = {
     "buildings": buildings,
     "pois": [
         {"id": "shrine", "name": "Shrine of the First Mark", "x": 58, "y": 20, "w": 2, "h": 2},
+    ],
+    "fires": [[69, 22]],
+    "tents": camp_tents,
+    "places": [
+        {"id": "emberwell", "name": "Emberwell", "rect": [6, 3, 31, 33]},
+        {"id": "camp", "name": "Wayfarers' Rest", "rect": [64, 15, 77, 27]},
     ],
     "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28]],
     "spawns": [

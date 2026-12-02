@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [crest-box-v03]
+    branches: [crest-box-v03, 'claude/pr1-emberwell-update']
 permissions:
   contents: read
 jobs:
@@ -17,5 +17,7 @@ jobs:
       - run: node tools/test_saves.mjs
       - run: node tools/test_crest_box.mjs
       - run: node tools/test_addons.mjs
+      - run: node tools/test_emberwell.mjs
+      - run: node --check js/terminal.js && node --check js/state.js
       - run: node --check js/addons.js
       - run: node --check js/ui.js && node --check js/world.js && node --check js/crest.js

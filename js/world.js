@@ -1,8 +1,9 @@
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import * as G from './state.js';
-import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openBrewery, openHome, refreshHud, refreshClock, refreshQuest, closeSheet } from './ui.js';
-import { makeTileset, makeProps, makePerson, makeBuilding, TILE_INDEX, SOLID } from './textures.js';
+import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openBrewery, openHome, openPathChoice, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet } from './ui.js';
+import { makeTileset, makeProps, makePerson, makeBuilding, makeCamp, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
+import { tryCast } from './terminal.js';
 
 const T = 32;
 const MIN_PER_SEC = 2;      // 1 real second = 2 game minutes; a day is 12 real minutes
@@ -18,7 +19,8 @@ export class WorldScene extends Phaser.Scene {
 
     makeTileset(this); makeProps(this);
     makePerson(this, 'hero', { cloak: S.crest.c1, trim: S.crest.c2 === S.crest.c1 ? '#e8c15a' : S.crest.c2 });
-    D.npcs.npcs.forEach(n => makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e' }));
+    D.npcs.npcs.forEach(n => makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }));
+    makeCamp(this, W.tents || []);
     W.buildings.forEach(b => makeBuilding(this, b));
 
     // terrain
@@ -49,6 +51,15 @@ export class WorldScene extends Phaser.Scene {
       this.add.image(x * T + 16, y * T + 30, 'lamp').setOrigin(0.5, 1).setDepth(y * T + 30);
       return this.add.image(x * T + 16, y * T + 6, 'glow').setBlendMode('ADD').setScale(0.6).setDepth(5000).setAlpha(0);
     });
+    (W.tents || []).forEach((t, i) => {
+      for (let j = t.y; j < t.y + t.h; j++) for (let k = t.x; k < t.x + t.w; k++) this.solid[j * this.cols + k] = 1;
+      this.add.image(t.x * T, t.y * T - 6, 'tent_' + i).setOrigin(0).setDepth((t.y + t.h) * T);
+    });
+    this.fires = (W.fires || []).map(([x, y]) => {
+      this.solid[y * this.cols + x] = 1;
+      this.add.image(x * T + 16, y * T + 30, 'campfire').setOrigin(0.5, 1).setDepth(y * T + 30);
+      return { x: x * T + 16, y: y * T + 6, glow: this.add.image(x * T + 16, y * T + 6, 'glow').setBlendMode('ADD').setScale(1.1).setDepth(5000) };
+    });
     const sh = W.pois[0];
     this.shrine = { x: sh.x * T + T, y: sh.y * T + T };
     this.add.image(this.shrine.x, (sh.y + sh.h) * T + 6, 'shrine').setOrigin(0.5, 1).setDepth((sh.y + sh.h) * T);
@@ -78,9 +89,12 @@ export class WorldScene extends Phaser.Scene {
     this.input.keyboard.on('keydown', e => {
       if (e.code === 'Space' || e.code === 'KeyE') { if (!document.getElementById('dialog').hidden) advanceDialog(); else if (!UI.busy()) this.act(); }
       if (e.code === 'KeyM' && !UI.busy()) openMenu('skills');
+      if (e.code === 'KeyQ' && !UI.busy()) this.castFirst();
       if (e.code === 'Escape') closeSheet();
     });
     UI.onAction = () => this.act();
+    UI.onCast = () => { if (!UI.busy()) this.castFirst(); };
+    UI.cast = id => this.castSpell(id).lines;
     UI.handlers.onSleep = full => this.sleep(full);
     UI.handlers.onOwned = id => { this.makeBanner(id); this.loadCrest(); this.tip('owned'); };
 
@@ -88,7 +102,7 @@ export class WorldScene extends Phaser.Scene {
     this.events.once('shutdown', () => { this.off(); this.scale.off('resize', this.onResize, this); });
 
     refreshHud();
-    this.updateOren();
+    this.updateQuestNpcs();
     this.time.delayedCall(600, () => this.tip('start'));
   }
 
@@ -171,6 +185,10 @@ export class WorldScene extends Phaser.Scene {
     if (this.minuteAcc >= 1000) {
       const secs = Math.floor(this.minuteAcc / 1000); this.minuteAcc -= secs * 1000;
       G.advance(secs * MIN_PER_SEC); refreshClock();
+      S.stats.played += secs;
+      const mx = G.D.magic?.mana; if (mx && S.mana < mx.max) { S.mana = Math.min(mx.max, S.mana + mx.regenPerSecond * secs); refreshMana(); }
+      this.checkPlaces();
+      if (G.pathDue() && !this.slimes.some(sl => Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) < 260)) openPathChoice();
       this.regenAcc += secs;
       if (this.regenAcc >= 4 && S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + 1); this.regenAcc = 0; refreshHud(); }
     }
@@ -303,17 +321,24 @@ export class WorldScene extends Phaser.Scene {
   }
 
   attack(sl) {
-    const cfg = G.D.items.enemies.slime, lvl = G.skillLevel('melee');
+    const lvl = G.skillLevel('melee');
     const dmg = 2 + Math.floor(lvl / 3) + (Math.random() < 0.5 ? 1 : 0);
-    sl.hp -= dmg;
-    this.float(sl.x, sl.y - 26, '-' + dmg, '#fff');
     const S = G.S, d = Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) || 1;
-    this.moveBody(sl, (sl.x - S.pos.x) / d * 14, (sl.y - S.pos.y) / d * 14);
-    sl.s.setTint(0xffffff); this.time.delayedCall(90, () => sl.s.clearTint());
     this.player.setFlipX(sl.x < S.pos.x);
     G.addXp('melee', 4);
+    this.hurtSlime(sl, dmg, (sl.x - S.pos.x) / d * 14, (sl.y - S.pos.y) / d * 14);
+  }
+
+  // Shared by melee and spells so kills, drops and xp are counted one way.
+  hurtSlime(sl, dmg, kx = 0, ky = 0) {
+    if (sl.hp <= 0) return;
+    const cfg = G.D.items.enemies.slime, S = G.S;
+    sl.hp -= dmg;
+    this.float(sl.x, sl.y - 26, '-' + dmg, '#fff');
+    if (kx || ky) this.moveBody(sl, kx, ky);
+    sl.s.setTint(0xffffff); this.time.delayedCall(90, () => sl.s.clearTint());
     if (sl.hp <= 0) {
-      this.slimes.splice(this.slimes.indexOf(sl), 1);
+      const i = this.slimes.indexOf(sl); if (i >= 0) this.slimes.splice(i, 1);
       this.tweens.add({ targets: sl.s, alpha: 0, scaleY: 0.2, duration: 220, onComplete: () => sl.s.destroy() });
       S.stats.kills.slime = (S.stats.kills.slime || 0) + 1;
       G.addXp('melee', cfg.xp);
@@ -322,10 +347,54 @@ export class WorldScene extends Phaser.Scene {
     }
   }
 
+  // ---------- magic ----------
+  castFirst() {
+    const id = G.S.magic.known[0];
+    if (!id) { toast('You have not learned a spell yet. Open Terminal.'); return; }
+    const r = this.castSpell(id);
+    if (!r.ok) toast(r.lines[0]);
+  }
+  castSpell(id) {
+    const r = tryCast(id);
+    if (!r.ok) return r;
+    const S = G.S, sp = r.spell;
+    // Flamewheel: a ring of flame that burns every enemy near you
+    const ring = this.add.circle(S.pos.x, S.pos.y - 8, 12, 0xff8a30, 0.35).setStrokeStyle(4, 0xffd36a).setDepth(7000);
+    this.tweens.add({ targets: ring, radius: sp.radius, alpha: 0, duration: 420, onComplete: () => ring.destroy() });
+    let hit = 0;
+    for (const sl of [...this.slimes]) if (Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) <= sp.radius) { this.hurtSlime(sl, sp.damage); hit++; }
+    G.logEvent(`Cast ${sp.name}` + (hit ? ` (hit ${hit})` : ''));
+    refreshMana();
+    return { ...r, lines: [...r.lines, hit ? `Enemies hit: ${hit}` : 'No enemies in range.'] };
+  }
+
+  // ---------- places ----------
+  checkPlaces() {
+    const S = G.S, tx = S.pos.x / T, ty = S.pos.y / T;
+    for (const pl of G.D.world.places || []) {
+      const [x0, y0, x1, y1] = pl.rect;
+      if (tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1 && G.discover(pl.id) && pl.id !== 'emberwell') toast(`Discovered: ${pl.name}`, 'gold big');
+    }
+  }
+
   talk(n) {
-    if (n.quest) return this.orenTalk(n);
+    if (n.quest === 'mark_remembers') return this.orenTalk(n);
+    if (n.quest) return this.questTalk(n);
     n.i = ((n.i ?? -1) + 1) % n.lines.length;
     dialog([[n.name, n.lines[n.i]]], () => { if (n.id === 'bram' && !G.S.owns.brewery) openBrewery(); });
+  }
+
+  // One-conversation quests (kind: "talk"): the dialog plays, then the reward applies once.
+  questTalk(n) {
+    const q = G.quest(n.quest), st = G.S.quests[q.id];
+    if (st?.done) return dialog(q.done || [[n.name, n.lines?.[0] || '...']]);
+    dialog(q.steps[0].dialog, () => {
+      if (!G.completeQuest(q)) return;
+      toast(`Quest complete: ${q.title}`, 'gold big');
+      if (G.S.flags.lumenOrigin) lumen('So I was made by someone named Jon, and left behind. I wonder why I cannot remember it.', 8000);
+      toast('JumpDrive unlocked: Profile, Terminal, Phone, Companions', 'gold big');
+      refreshQuest(); refreshHud();
+    });
   }
 
   orenTalk() {
@@ -370,12 +439,19 @@ export class WorldScene extends Phaser.Scene {
   }
 
   // ---------- world reacting ----------
-  updateOren() {
-    const q = G.quest('mark_remembers'), oren = this.npcs.find(n => n.id === 'oren');
-    const show = !!G.S.quests[q.id] || G.questAvailable(q);
-    if (show && !oren.s.visible) { oren.s.setAlpha(0); this.tweens.add({ targets: oren.s, alpha: 1, duration: 800 }); }
-    oren.s.setVisible(show);
-    if (show && !G.S.quests[q.id]) this.tip('oren', q.hint);
+  // Quest givers appear once their quest is available (Oren, then Georgy).
+  updateQuestNpcs() {
+    for (const n of this.npcs) {
+      if (!n.quest) continue;
+      const q = G.quest(n.quest), S = G.S;
+      const show = !!S.quests[q.id] || G.questAvailable(q);
+      if (show && !n.s.visible) { n.s.setAlpha(0); this.tweens.add({ targets: n.s, alpha: 1, duration: 800 }); }
+      n.s.setVisible(show);
+      if (show && !S.quests[q.id]) {
+        if (q.kind === 'talk') { S.quests[q.id] = { step: 0, done: false }; G.logEvent('Quest started: ' + q.title); refreshQuest(); }
+        this.tip(n.id, q.hint);
+      }
+    }
   }
   checkTips() {
     const S = G.S;
@@ -385,7 +461,7 @@ export class WorldScene extends Phaser.Scene {
   }
   onEvent(type, info) {
     const S = G.S;
-    if (type === 'levelup') { const s = G.D.skills.skills.find(x => x.id === info.id); toast(`${s.name} level ${info.level}`, 'gold big'); this.updateOren(); }
+    if (type === 'levelup') { const s = G.D.skills.skills.find(x => x.id === info.id); toast(`${s.name} level ${info.level}`, 'gold big'); this.updateQuestNpcs(); }
     if (type === 'deed') {
       toast(`Crest Box: ${info.name} earned`, 'gold big');
       lumen(`${info.text} Look in your Crest Box.`);
@@ -394,12 +470,15 @@ export class WorldScene extends Phaser.Scene {
     if (type === 'crest-award' && !info.deed) toast(`Crest Box: ${info.name} earned`, 'gold big');
     if (type === 'manager') toast(info.keep >= 0 ? `Dawn report: you kept ${info.keep} gold from the brewery.` : `Dawn report: the brewery restocked grain for ${-info.keep} gold.`, 'gold big');
     if (type === 'contract') toast(`Dawn: Hilde paid ${info.gold} gold for ${info.ale} ale.`, 'gold big');
-    if (type === 'day') { toast(`Day ${S.time.day}`, ''); this.updateOren(); }
+    if (type === 'quest-done') this.updateQuestNpcs();
+    if (type === 'spell') toast(`Spell learned: ${G.spell(info.id).name}. Cast with Q or the flame button.`, 'gold big');
+    if (type === 'day') { toast(`Day ${S.time.day}`, ''); this.updateQuestNpcs(); }
   }
 
   updateDark() {
     const dk = G.darkness(), cam = this.cameras.main, v = cam.worldView;
     this.lamps.forEach(l => l.setAlpha(dk * 0.9));
+    this.fires.forEach(f => f.glow.setAlpha(0.55 + dk * 0.35 + Math.sin(this.time.now / 120) * 0.05));
     const q = G.S.quests.mark_remembers;
     this.rune.setAlpha(q && !q.done && q.step === 1 ? dk * 0.9 : this.rune.alpha * 0.98);
     this.lumenOrb.setAlpha(0.55 + dk * 0.45);
@@ -411,6 +490,7 @@ export class WorldScene extends Phaser.Scene {
     L(this.lumenOrb.x, this.lumenOrb.y + 20, r);
     L(G.S.pos.x, G.S.pos.y - 10, r * 0.7);
     G.D.world.lamps.forEach(([x, y]) => L(x * T + 16, y * T + 10, 90));
+    this.fires.forEach(f => L(f.x, f.y + 4, 150));
     if (this.rune.alpha > 0.05) L(this.rune.x, this.rune.y, 110 * this.rune.alpha);
   }
 }

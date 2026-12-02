@@ -11,5 +11,8 @@
   "brewery": "You can afford the brewery now. Bram's standing outside it.",
   "lowhp": "You're hurt. Back off, or get stew at the tavern.",
   "owned": "Your brewery runs while you're away. Feed it grain."
- }
+ },
+ "memories": [
+  {"id": "left-behind", "flag": "lumenOrigin", "title": "Left behind", "text": "Georgy says a man named Jon made you and lost you by accident. You do not remember crossing over."}
+ ]
 }

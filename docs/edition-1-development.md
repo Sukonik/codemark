@@ -298,20 +298,20 @@ Proposed slices, not shipped features or deadlines. Implement camera quick acces
 
 ### Release acceptance criteria
 
-- [ ] Existing Emberwell quests remain playable.
-- [ ] v0.1 and v0.2 saves migrate correctly.
-- [ ] Earth city of origin can be entered or edited.
-- [ ] Light/Dark prompt appears once after introductory gameplay.
-- [ ] Georgy appears after the existing introductory quests.
-- [ ] JumpDrive, Shashlik and Flamewheel entry are granted exactly once.
-- [ ] Lumen's connection to Jon is revealed.
-- [ ] Four additional menu buttons unlock correctly.
-- [ ] New skill trees registered; unfinished activities clearly labeled.
-- [ ] Terminal recognizes supported commands without arbitrary JavaScript execution.
-- [ ] Flamewheel works in combat with mana cost and cooldown.
-- [ ] Georgy introduces three towns, Toxic Jungle and seven kingdoms.
+- [x] Existing Emberwell quests remain playable.
+- [x] v0.1 and v0.2 saves migrate correctly.
+- [x] Earth city of origin can be entered or edited.
+- [x] Light/Dark prompt appears once after introductory gameplay.
+- [x] Georgy appears after the existing introductory quests.
+- [x] JumpDrive, Shashlik and Flamewheel entry are granted exactly once.
+- [x] Lumen's connection to Jon is revealed.
+- [x] Four additional menu buttons unlock correctly.
+- [x] New skill trees registered; unfinished activities clearly labeled.
+- [x] Terminal recognizes supported commands without arbitrary JavaScript execution.
+- [x] Flamewheel works in combat with mana cost and cooldown.
+- [x] Georgy introduces three towns, Toxic Jungle and seven kingdoms.
 - [ ] Desktop, iPhone, Android and iPad controls remain responsive.
-- [ ] Save file, code and link round-trip tests pass.
+- [x] Save file, code and link round-trip tests pass.
 - [ ] Historical game versions remain unchanged.
 - [ ] README, release screenshots and version history updated.
 
@@ -347,3 +347,17 @@ References: [Repository](https://github.com/Sukonik/codemark) · [Play](https://
 ## Maintenance
 
 Edit the Markdown directly, update the relevant numbered section and gallery when a design changes, and record material decisions in PR descriptions. Keep implemented status separate from proposed scope; review canon changes before release. Keep section numbers stable. The gallery uses editable local SVG concepts, not actual game screenshots.
+
+### PR sequence (draft PRs, one playable location each)
+
+Each PR is stacked on the previous one, opened as a draft, and tracked by a GitHub issue. This follows the owner's direction of one town or location per PR and takes precedence over the version table above; each PR still lands the version features listed there.
+
+| PR | Update | New playable location |
+|----|--------|-----------------------|
+| 1 | Emberwell Update (v0.3) | Wayfarers' Rest camp: Georgy, JumpDrive, Terminal, Flamewheel |
+| 2 | Saltby | Town 2 |
+| 3 | Cairn | Town 3 |
+| 4 | The Gloomwild | Toxic Jungle |
+| 5 | Aldermark | Kingdom 1 |
+
+Technical notes for PR 1: the world stays one continuous map, extended east (80x44) with its own random seed, so original terrain never shifts and old save positions stay valid. Quest rewards go through `completeQuest` (idempotent, so a reward applies once). The Terminal is an allowlist with a charset check and length cap; it never uses eval or the network. All lore here is canon-draft until Nate reviews it.

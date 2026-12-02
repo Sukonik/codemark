@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import * as G from '../js/state.js';
 import {normalizeAddons, addonStatus, setAddonPreference} from '../js/addons.js';
 const rd=f=>JSON.parse(readFileSync(new URL('../data/'+f+'.json',import.meta.url),'utf8'));
-const data=Object.fromEntries(Object.entries({world:'world',skills:'skills',items:'items',biz:'businesses',crest:'crest',quests:'quests',npcs:'npcs',familiar:'familiar',addons:'addons'}).map(([k,v])=>[k,rd(v)]));
+const data=Object.fromEntries(Object.entries({world:'world',skills:'skills',items:'items',biz:'businesses',crest:'crest',quests:'quests',npcs:'npcs',familiar:'familiar',magic:'magic',alignment:'alignment',addons:'addons'}).map(([k,v])=>[k,rd(v)]));
 G.setData(data);
 globalThis.localStorage={setItem(){},getItem(){return null}};
 const id='bards-and-music';

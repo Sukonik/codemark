@@ -16,6 +16,7 @@ export function emit(type, info) { for (const fn of listeners) fn(type, info); }
 export function setState(s) {
   S = migrate(s);
   syncCrestBox(S);
+  S.magic.cooldownUntil = {};   // cooldowns are per session, never carried between devices
   const last = S.log[S.log.length - 1];
   if (!last || Date.now() - Date.parse(last.at) > 30 * 60000) logEvent('Back in the vale');
   emit('load');
@@ -51,7 +52,12 @@ function defaults() {
     owns: {},
     biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null } },
     quests: {},
-    stats: { sold: {}, kills: {}, earned: 0 },
+    stats: { sold: {}, kills: {}, earned: 0, played: 0 },
+    profile: { originCity: '', path: null, pathAt: null, askAfter: D.alignment?.askAfterSeconds ?? 300 },
+    flags: {},
+    magic: { entries: [], known: [], cooldownUntil: {} },
+    mana: D.magic?.mana?.max ?? 100,
+    discovered: [],
     deeds: [],
     crestBox: { awards: [], legacyMarks: [] },
     addons: normalizeAddons({}, D.addons || { addons: [] }),
@@ -84,10 +90,57 @@ export function migrate(s) {
   return s;
 }
 
-export function newState(house, hero, crest) {
+export function newState(house, hero, crest, city = '') {
   const st = { v: 1, rev: MIGRATIONS.length, house, hero, crest: { ...crest, marks: [] }, ...defaults() };
+  st.profile.originCity = cleanCity(city);
   st.log.push({ at: st.created, day: 1, text: `House ${house} founded by ${hero}` });
   return st;
+}
+
+// ---------- profile, path, quests and magic (Emberwell Update) ----------
+export function cleanCity(t) { return String(t ?? '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40); }
+export function setOriginCity(t) {
+  if (!S) return false;
+  S.profile.originCity = cleanCity(t);
+  logEvent(S.profile.originCity ? `Earth origin set: ${S.profile.originCity}` : 'Earth origin cleared');
+  emit('profile'); return autosave();
+}
+export const pathInfo = id => D.alignment?.paths.find(p => p.id === id);
+export function choosePath(id) {
+  if (!S || S.profile.path || !pathInfo(id)) return false;   // once only
+  S.profile.path = id; S.profile.pathAt = new Date().toISOString();
+  logEvent(`Chose the ${pathInfo(id).name} path`);
+  emit('path', { id }); autosave(); return true;
+}
+// The Light/Dark question comes once, after some active play, at a quiet moment.
+export function pathDue() { return !!S && !S.profile.path && S.stats.played >= S.profile.askAfter; }
+export function deferPath() { S.profile.askAfter = S.stats.played + (D.alignment?.askAgainSeconds ?? 300); }
+export const hasJumpDrive = () => !!S?.flags.jumpDrive;
+
+// Applies a finished quest's reward exactly once (safe to call twice).
+export function completeQuest(q) {
+  const st = S.quests[q.id] ||= { step: 0, done: false };
+  if (st.done) return false;
+  st.done = true; st.step = q.steps.length;
+  const r = q.reward || {};
+  if (r.gold) { S.gold += r.gold; emit('gold'); }
+  for (const [k, n] of Object.entries(r.give || {})) give(k, n);
+  for (const [k, v] of Object.entries(r.flags || {})) S.flags[k] = v;
+  for (const id of r.magicEntries || []) if (!S.magic.entries.includes(id)) S.magic.entries.push(id);
+  logEvent('Quest complete: ' + q.title);
+  emit('quest-done', q); checkDeeds(); autosave();
+  return true;
+}
+export const spell = id => D.magic?.spells.find(s => s.id === id);
+export function learnSpell(id) {
+  if (!S.magic.entries.includes(id)) return 'no-entry';
+  if (S.magic.known.includes(id)) return 'known';
+  S.magic.known.push(id); logEvent(`Learned: ${spell(id).name}`); emit('spell', { id }); autosave(); return 'ok';
+}
+export function discover(id) {
+  const pl = D.world.places?.find(p => p.id === id);
+  if (!pl || S.discovered.includes(id)) return false;
+  S.discovered.push(id); logEvent(`Discovered ${pl.name}`); emit('discover', pl); return true;
 }
 
 // ---------- optional content preferences ----------

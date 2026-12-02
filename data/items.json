@@ -5,7 +5,9 @@
   {"id": "grain", "name": "Grain",         "value": 2, "color": "#d9b54a"},
   {"id": "ale",   "name": "Ale",           "value": 8, "color": "#b5823a"},
   {"id": "gel",   "name": "Slime gel",     "value": 4, "color": "#7cc46a"},
-  {"id": "shard", "name": "Shard of the First Mark", "value": 0, "color": "#9fd4ff", "quest": true}
+  {"id": "shard", "name": "Shard of the First Mark", "value": 0, "color": "#9fd4ff", "quest": true},
+  {"id": "jumpdrive", "name": "USB-C JumpDrive", "value": 0, "color": "#7fd6ff", "quest": true},
+  {"id": "shashlik",  "name": "Georgy's Shashlik", "value": 6, "color": "#c4673a", "use": {"heal": 12, "label": "Eat"}}
  ],
  "resources": {
   "T": {"id": "tree",  "label": "Chop",    "skill": "woodcutting", "item": "logs",  "xp": 12, "respawn": 45, "chance": 0.55},

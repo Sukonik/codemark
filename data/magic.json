@@ -1,0 +1,40 @@
+{
+ "note": "Canon-draft. All three schools stay learnable on either path.",
+ "schools": [
+  {
+   "id": "red",
+   "name": "Red Magic",
+   "domain": "Combat",
+   "color": "#d0503c"
+  },
+  {
+   "id": "white",
+   "name": "White Magic",
+   "domain": "Non-combat aid",
+   "color": "#e8e4d0"
+  },
+  {
+   "id": "black",
+   "name": "Black Magic",
+   "domain": "Forbidden or destructive arts",
+   "color": "#6a4a8a"
+  }
+ ],
+ "spells": [
+  {
+   "id": "red.flamewheel",
+   "school": "red",
+   "tier": 1,
+   "name": "Flamewheel of Emberwell",
+   "mana": 15,
+   "damage": 20,
+   "radius": 72,
+   "cooldown": 8,
+   "blurb": "A ring of flame spins out from you and burns nearby enemies."
+  }
+ ],
+ "mana": {
+  "max": 100,
+  "regenPerSecond": 1
+ }
+}

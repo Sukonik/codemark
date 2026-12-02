@@ -108,7 +108,7 @@ export function makeProps(scene) {
   canvas(scene, 'spark', 8, 8, (ctx) => { circle(ctx, 4, 4, 3, '#fff'); });
 }
 
-export function makePerson(scene, key, { cloak, trim = '#e8c15a', skin = '#d9a77c', hair = '#2b1d14' }) {
+export function makePerson(scene, key, { cloak, trim = '#e8c15a', skin = '#d9a77c', hair = '#2b1d14', stache = false }) {
   canvas(scene, key, 26, 36, (ctx) => {
     ellipse(ctx, 13, 33, 9, 3, 'rgba(0,0,0,.3)');
     ctx.fillStyle = '#2b2622'; ctx.fillRect(8, 24, 4, 9); ctx.fillRect(14, 24, 4, 9);       // legs
@@ -117,6 +117,7 @@ export function makePerson(scene, key, { cloak, trim = '#e8c15a', skin = '#d9a77
     circle(ctx, 13, 9, 6, skin);
     ctx.fillStyle = hair; ctx.beginPath(); ctx.arc(13, 8, 6.4, Math.PI, 0); ctx.fill(); ctx.fillRect(7, 7, 2, 4);
     ctx.fillStyle = '#1b1410'; ctx.fillRect(10, 9, 1.6, 1.6); ctx.fillRect(14.6, 9, 1.6, 1.6);
+    if (stache) { ctx.fillStyle = '#2b1d14'; ctx.fillRect(9, 12, 8, 2); ctx.fillRect(8, 13, 2, 2); ctx.fillRect(16, 13, 2, 2); }
   });
 }
 
@@ -142,4 +143,21 @@ export function makeBuilding(scene, b) {
     ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22);
     ctx.fillStyle = '#e8c15a'; ctx.fillRect(dx + 11, top + h - 12, 2, 2);
   });
+}
+
+// Camp props for Wayfarers' Rest: a campfire and tents (colour per tent).
+export function makeCamp(scene, tents) {
+  canvas(scene, 'campfire', 40, 36, (ctx) => {
+    ellipse(ctx, 20, 30, 15, 5, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = '#6a4a2c'; ctx.fillRect(8, 24, 24, 4); ctx.fillRect(12, 20, 4, 8); ctx.fillRect(24, 20, 4, 8);
+    ctx.fillStyle = '#e8923a'; ctx.beginPath(); ctx.moveTo(20, 4); ctx.lineTo(29, 24); ctx.lineTo(11, 24); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ffd36a'; ctx.beginPath(); ctx.moveTo(20, 11); ctx.lineTo(25, 24); ctx.lineTo(15, 24); ctx.closePath(); ctx.fill();
+  });
+  tents.forEach((t, i) => canvas(scene, 'tent_' + i, t.w * 32, t.h * 32 + 14, (ctx) => {
+    const w = t.w * 32, h = t.h * 32;
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(4, h - 2, w, 10);
+    ctx.fillStyle = t.color; ctx.beginPath(); ctx.moveTo(w / 2, 2); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.moveTo(w / 2, 2); ctx.lineTo(w / 2 + 8, h); ctx.lineTo(w / 2 - 8, h); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(w / 2, 2); ctx.lineTo(0, h); ctx.moveTo(w / 2, 2); ctx.lineTo(w, h); ctx.stroke();
+  }));
 }

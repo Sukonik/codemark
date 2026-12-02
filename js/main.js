@@ -3,7 +3,7 @@ import * as G from './state.js';
 import { showTitle, startHud, closeSheet, offerShared, UI } from './ui.js';
 import { WorldScene } from './world.js';
 
-const FILES = { world: 'world', skills: 'skills', items: 'items', biz: 'businesses', crest: 'crest', quests: 'quests', npcs: 'npcs', familiar: 'familiar', addons: 'addons' };
+const FILES = { world: 'world', skills: 'skills', items: 'items', biz: 'businesses', crest: 'crest', quests: 'quests', npcs: 'npcs', familiar: 'familiar', magic: 'magic', alignment: 'alignment', addons: 'addons' };
 let game = null;
 
 async function loadData() {
@@ -43,7 +43,7 @@ function title() {
 
 const handlers = {
   onContinue: s => start(s),
-  onNew: (house, hero, crest) => start(G.newState(house, hero, crest)),
+  onNew: (house, hero, crest, city) => start(G.newState(house, hero, crest, city)),
   onLoad: s => start(s),
   onTitle: title,
 };
