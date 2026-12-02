@@ -9,6 +9,7 @@
   <a href="https://github.com/Sukonik/RubyPlotLab">Lore (RubyPlotLab)</a> ·
   <a href="#development-guide"><b>Development Guide</b></a> ·
   <a href="docs/concept-gallery.md">Concept Gallery</a> ·
+  <a href="#markbook-characters-and-relationships-v03-proposal"><b>MarkBook</b></a> ·
   <a href="https://sukonik.github.io/codemark/docs/lore/characters.html"><b>Character Encyclopedia</b></a>
 </p>
 
@@ -157,6 +158,44 @@ reaction. Who notices your Black Magic status:
 - **Mages** are split: the academies are wary, but some scholars trade rare knowledge to study it.
 - **Guilds** mostly don't care, and merchants may even give better deals.
 - **Nobles** warm up. Twelve of the fourteen noble houses are corrupt and shelter the Order. The two honest houses, Ashcombe and Brannoch, react like knights.
+
+## MarkBook: characters and relationships (v0.3 proposal)
+
+MarkBook is a permanent personal journal carried in your inventory, accessible through Bag > MarkBook. Unlike the public [Character Encyclopedia](docs/lore/people.md), the book records only unique characters you actually encounter. Georgy introduces its potential and can upgrade it when you receive the JumpDrive. The current 2D world continues unchanged; the book can display detailed, stylized 3D character renders without requiring a 3D game engine.
+
+| Feature | Planned behavior |
+|---|---|
+| Character profiles | Name, portrait, occupation, setting, kingdom, known biography, discovered talents and encounter history |
+| Affection | Visible 0–100% meter; meaningful interactions, quests and gifts can increase or decrease it |
+| Relationships | Acquaintance, friendship, trust, kinship and romance where supported by the character's individual story |
+| Personal portraits | Upload a generated image, an illustration or a snapshot you took; replace or restore the default at any time |
+| Unique looks | Select a discovered outfit or appearance variant, then generate and copy comma-separated visual tags for PixAI or another external image generator |
+| Privacy and saves | Relationship data travels with save packets; custom images stay in local browser storage, with separate image export/import planned |
+| Art progression | Current 2D sprites, independent portrait renders, future actual 3D models and versioned in-engine snapshots |
+
+100% affection is attainable, but does not automatically unlock romance or kinship; eligible characters have their own story requirements and relationship choices. The Primary Crest remains your house identity, the Crest Box records honors, and MarkBook records your connections to people. No automatic third-party image generation or upload is required.
+
+### PixAI portrait and image standards
+
+Use PixAI-compatible portrait presets as the baseline. Exact availability depends on the selected model; these are CODEMARK's recommended target sizes, not guaranteed PixAI model presets.
+
+| Image type | Recommended generation size | Ratio |
+|---|---:|---|
+| Standard portrait | 848 × 1280 px | Approximately 2:3 |
+| High-quality master (preferred) | 1024 × 1536 px | 2:3 |
+| Full-body look | 768 × 1280 px | 3:5 |
+| Avatar | 1024 × 1024 px | 1:1 |
+| Character and setting | 1280 × 720 px | 16:9 |
+
+Accept PNG, JPEG and WebP uploads up to 10 MB; preserve the aspect ratio, fit rather than forcibly crop, and optimize portrait display copies to a maximum 512 × 768 px bounding box. Prefer WebP at 85–90% quality (target 100–250 KB, not a hard guarantee); retain PNG for transparent master artwork. Use 128 × 192 px thumbnail bounds. Keep high-resolution originals separately. Custom art is personal and does not change canonical appearances or relationship progress.
+
+**Example PixAI tags (Mara, market-day look):** `solo character, original fantasy RPG merchant, rust-red headscarf, layered merchant apron, many-pocketed belt, medieval market stall, warm daylight, stylized 3D character render, detailed clothing, portrait composition`
+
+![Existing Mara dialogue snapshot](docs/screenshots/v0.2/mara.jpg)
+
+*Current 2D dialogue snapshot, not a finished MarkBook screen or 3D portrait.* See the [character artwork specification](docs/lore/character-art.md) and [MarkBook development guide](docs/markbook-guide.md).
+
+**Development status:** proposed for v0.3 alongside Georgy and the Crest Box; runtime implementation and original 3D character assets are not yet complete.
 
 ## Idea: sponsored houses (draft)
 
