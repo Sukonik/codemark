@@ -66,9 +66,17 @@ Original, editable SVG recreations of the discussion's diagrams and interface co
 
 ## World Map
 
-![world map](concepts/world-map.svg)
+![World map showing the Hot Desert between Kingdoms 3 and 4, two oceans and separate three- and four-island chains](concepts/world-map.svg)
+
+Mainland progression includes the Hot Desert; the two offshore chains contain exactly three and four sparsely inhabited islands. Ocean and island names and specific routes remain provisional.
 
 [View editable SVG source](concepts/world-map.svg)
+
+## Construction and Exploration
+
+![Construction progression: land plots, new homes, restoration, bridges and small boats](concepts/construction.svg)
+
+[View editable SVG source](concepts/construction.svg) · [Construction mechanics](edition-1-development.md#construction-land-restoration-and-exploration)
 
 ## Packets
 

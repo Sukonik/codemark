@@ -160,13 +160,13 @@ python3 -m http.server 8000   # open http://localhost:8000
 
 ## Development Guide
 
-**Edition 1: The Emberwell Chronicles** is our living design and implementation handoff for Cole and contributors. All 20 sections cover the six editions, Georgy, JumpDrive, Terminal Magic, browser support, portable saves and acceptance criteria. The guide includes developer spoilers and canon-draft proposals and can be edited or expanded as needed.
+**Edition 1: The Emberwell Chronicles** is our living design and implementation handoff for Cole and contributors. All 20 sections cover the six editions, Georgy, JumpDrive, Terminal Magic, land ownership and Construction, the Hot Desert, two oceans and seven offshore islands, browser support, portable saves and acceptance criteria. The guide includes developer spoilers and canon-draft proposals and can be edited or expanded as needed.
 
 [**Read the full development guide (20 sections)**](docs/edition-1-development.md) · [**Browse the concept gallery**](docs/concept-gallery.md)
 
-| Editions | JumpDrive | World progression |
-|---|---|---|
-| [![Six editions](docs/concepts/editions.svg)](docs/concept-gallery.md#editions) | [![JumpDrive](docs/concepts/jumpdrive.svg)](docs/concept-gallery.md#jumpdrive) | [![World map](docs/concepts/world-map.svg)](docs/concept-gallery.md#world-map) |
+| Editions | JumpDrive | World progression | Construction |
+|---|---|---|---|
+| [![Six editions](docs/concepts/editions.svg)](docs/concept-gallery.md#editions) | [![JumpDrive](docs/concepts/jumpdrive.svg)](docs/concept-gallery.md#jumpdrive) | [![World map](docs/concepts/world-map.svg)](docs/concept-gallery.md#world-map) | [![Construction](docs/concepts/construction.svg)](docs/concept-gallery.md#construction-and-exploration) |
 
 Concept illustrations are proposed designs, not current gameplay screenshots. The existing roadmap below is retained for context; see the development guide for proposed release sequencing.
 

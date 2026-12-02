@@ -125,11 +125,30 @@ Existing skills (retain XP): Melee, Woodcutting, Mining, Farming, Brewing, Comme
 | Smithing | Craft weapons, armor and tools |
 | Cooking | Prepare food and recovery items |
 | Fishing | Catch fish and discover aquatic resources |
-| Construction | Build and improve properties |
+| Construction | Acquire land, build and restore structures, bridge small waterways and build small boats |
 | Kinship | Friendships, alliances and meaningful interactions |
 | Romance | Consensual relationships with eligible adult NPCs |
 
 Register all six; implement full loops in later slices. Label unimplemented activities as planned. Avoid gift-spam relationship mechanics. Magic progression has separate Red, White and Black branches. No mandatory class.
+
+### Construction: land, restoration and exploration
+
+Construction is a full progression path, not merely a cosmetic housing skill. Players can purchase varied land plots (small village lots, farmland, riverside parcels, coastal lots and larger estates, subject to availability and ownership rules). They may build a new house or acquire and remedy a damaged house, fort or castle. Larger projects require appropriate skill, materials, funds and permissions.
+
+| Project | Gameplay purpose |
+|---|---|
+| Land acquisition | Choose a plot size, terrain, location and intended use; record ownership |
+| House construction | Build a functional home with storage, rest and future upgrades |
+| House restoration | Repair damaged structures and make them usable again |
+| Fort or castle restoration | Rebuild larger abandoned or damaged holdings in stages |
+| Small bridges | Cross eligible narrow rivers or streams and open new land routes |
+| Small boats | Build a vessel to explore nearby tiny ocean islands and coastal waters |
+
+Proposed progression: acquire plot → inspect site or damage → select blueprint → gather materials → construct or restore in stages → use and upgrade. Bridges and boats are functional exploration tools, not just decorations. Validate buildable tiles, ownership, resource costs and crossing width; do not permit bridges across arbitrary ocean expanses or boats to enter every water tile. Small boats should reach nearby islands via designated navigable coastal routes. Larger vessels and deep-ocean travel can be future expansions.
+
+Keep the first implementation simple for browser play: predefined plots, structure states, recipes, bridge sites and boat routes, with a compact build menu. Store ownership, repairs, constructed bridges, boats and discovered islands in the Save Packet. Progression tiers and balance remain draft.
+
+[Construction concept gallery](concept-gallery.md#construction-and-exploration)
 
 ## 10. Terminal Magic
 
@@ -182,12 +201,30 @@ JumpDrive unlocks companion profile, creator designation and fragmented memory. 
 | Kingdom 1 | Organized magical civilization |
 | Kingdom 2 | Commerce and politics |
 | Kingdom 3 | Settlement and territory |
+| Hot Desert | Heat, scarce water, oases and the overland passage between Kingdoms 3 and 4 |
 | Kingdom 4 | Ancient technologies |
 | Kingdom 5 | Advanced magic and geopolitical conflict |
 | Kingdom 6 | Earth-born traveler revelations |
 | Kingdom 7 | Alex's territory; hidden human antagonist |
+| Ocean I | Coastal exploration and a sparsely inhabited chain of exactly three islands |
+| Ocean II | Coastal exploration and a sparsely inhabited chain of exactly four islands |
 
 Georgy directs the player toward Town 2. Geography and names other than Emberwell are draft. Jungle should support combat and alternative routes such as exploration, alchemy, commerce or White Magic. No mandatory profession. Developer map does not promise immediate playable geography.
+
+### Extended world geography
+
+The mainland progression remains Emberwell → Town 2 → Town 3 → Toxic Jungle → Kingdom 1 → Kingdom 2 → Kingdom 3 → **Hot Desert** → Kingdom 4 → Kingdom 5 → Kingdom 6 → Kingdom 7.
+
+The Hot Desert is a distinct biome between Kingdoms 3 and 4. Proposed mechanics include heat exposure, water supplies, oasis stops, desert trade and alternate traversal strategies. Keep it separate from the Toxic Jungle.
+
+Two oceans border the mainland. Each contains a separate sparsely inhabited island chain:
+
+- Ocean I: Island A1, A2 and A3 (three islands).
+- Ocean II: Island B1, B2, B3 and B4 (four islands).
+
+These islands are optional exploration regions with possible small settlements, fishing spots, resources, ruins and secluded land plots; some may be uninhabited. Players can reach nearby tiny islands using small boats built through Construction. Use short designated routes from coastal launch points; open-ocean traversal is not required for the mainland campaign. River crossings and bridge sites can connect optional land routes.
+
+Ocean labels, island identifiers, coastline layout and individual island features are provisional. The counts and desert placement are established design requirements. See the [updated world map](concept-gallery.md#world-map) and [construction concept](concept-gallery.md#construction-and-exploration).
 
 ## 14. Random encounters with Jon
 
@@ -225,6 +262,8 @@ Illustrative extension; adapt to actual implementation:
 }
 ```
 
+Extend world state with plot ownership, structure condition/build progress, constructed bridge sites, boats and discovered islands when these systems ship. Validate and migrate these fields without resetting older saves.
+
 Future online editions must validate progression server-side; editable offline JSON is not proof of online wealth, rare items or achievements. Identity/cosmetics may be portable subject to online rules. Test round trips, corrupt input, size limits and safe recovery.
 
 ## 17. Shared development architecture
@@ -248,14 +287,14 @@ Keep stable identifiers, separate content and rules, avoid needless rewrites. Ne
 |---|---|---|
 | 0.3 | The JumpDrive Awakening | Georgy, hometown, alignment, Shashlik, JumpDrive, four menus, Flamewheel, Lumen reveal |
 | 0.4 | The Earth Relic | Camera, gallery, profile sharing, improved Packets |
-| 0.5 | The Art of Living | Smithing, Cooking, Fishing, Construction, economy |
+| 0.5 | The Art of Living | Smithing, Cooking, Fishing, Construction foundations: plots, house building/restoration, economy |
 | 0.6 | Bonds and Magic | Kinship, Romance, companions, more Red/White/Black Magic |
 | 0.7 | Beyond Emberwell | Town 2, map, NPCs, Jon encounter |
 | 0.8 | The Frontier | Town 3, gear, jungle preparation |
 | 0.9 | The Toxic Jungle | Hazards, alternative routes, gateway to Kingdom 1 |
 | 1.0 | The Seven Kingdoms | Polished introductory campaign and foundation for kingdom expansion |
 
-Proposed slices, not shipped features or deadlines. Implement camera quick access earlier if practical. Prioritize backward-compatible saves and stable mobile UX in each slice. Kingdom 7 is long-term narrative scope, not a commitment that all kingdoms ship at 1.0.
+Proposed slices, not shipped features or deadlines. Implement camera quick access earlier if practical. Prioritize backward-compatible saves and stable mobile UX in each slice. Kingdom 7 is long-term narrative scope, not a commitment that all kingdoms ship at 1.0. Advanced fort/castle restoration, functional bridges, small boats, the Hot Desert, two oceans and seven islands are later expansion slices; do not force them into v0.3. Test ownership, resource consumption, valid placements, traversal and save persistence when each ships.
 
 ### Release acceptance criteria
 
@@ -294,13 +333,14 @@ Run existing save tests and add targeted regressions for quest rewards, alignmen
 | Encounter Engine | Dynamic opportunities and notifications |
 | Economic Engine | Production chains and business simulations |
 | World Engine | Expandable environments and structured simulations |
+| Construction and Property Engine | Plot ownership, staged restoration, resource allocation and infrastructure simulation |
 | Edition Framework | Multiple products sharing foundations |
 
 AI or users propose actions; deterministic rules validate and execute. Identity grows through earned milestones; economic rewards come from real simulated output; content is data-driven and portable.
 
 ## 20. Direct instructions for Cole
 
-Continue from current main, using a fresh development branch. Build Edition 1 only; no MMORPG infrastructure, sponsorship integration, 3D or gacha implementation yet. Preserve existing gameplay, archives and saves. Implement v0.3 in batches, starting with schema/quest state and existing-save migration, then Georgy and rewards, alignment/profile, menu unlocks and deterministic Flamewheel. Register six new skills and three magic schools; defer incomplete gameplay loops. Keep Lumen and lore connection, Jon as rival, Alex as hidden Kingdom 7 boss. Add browser/mobile regressions and save tests; update docs and screenshots at release. Generated dialogue and narrative extensions are canon-draft until reviewed. Avoid unnecessary rewrites.
+Continue from current main, using a fresh development branch. Build Edition 1 only; no MMORPG infrastructure, sponsorship integration, 3D or gacha implementation yet. Preserve existing gameplay, archives and saves. Implement v0.3 in batches, starting with schema/quest state and existing-save migration, then Georgy and rewards, alignment/profile, menu unlocks and deterministic Flamewheel. Register six new skills and three magic schools; defer incomplete gameplay loops. Keep Lumen and lore connection, Jon as rival, Alex as hidden Kingdom 7 boss. Add browser/mobile regressions and save tests; update docs and screenshots at release. Generated dialogue and narrative extensions are canon-draft until reviewed. Avoid unnecessary rewrites. Preserve the expanded geography (Hot Desert between Kingdoms 3 and 4; two oceans with separate 3- and 4-island chains) and plan Construction as a functional land ownership, restoration, bridge and small-boat system. Implement incrementally after the v0.3 foundation.
 
 References: [Repository](https://github.com/Sukonik/codemark) · [Play](https://sukonik.github.io/codemark/) · [RubyPlotLab](https://sukonik.github.io/RubyPlotLab/plots/vibe-coder/#premise) · [Canon rule](https://github.com/Sukonik/RubyPlotLab/blob/main/CANON.md).
 
