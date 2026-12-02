@@ -143,12 +143,20 @@ rect(OLD_W - 3, 21, 101, 21, ":")
 rect(94, 9, 94, 33, ":")
 rect(90, 18, 98, 24, "P")
 rect(103, 21, 109, 21, "=")
-buildings += [
-    {"id": "saltby_market", "name": "Saltby Market", "kind": "shop", "x": 86, "y": 14, "w": 5, "h": 4, "roof": "#2f6b5d", "door": [88, 18]},
-    {"id": "saltby_tavern", "name": "The Briny Cup", "kind": "shop", "x": 98, "y": 14, "w": 5, "h": 4, "roof": "#6b3a5d", "door": [100, 18]},
+saltby_buildings = [
+    {"id": "saltby_market", "name": "Saltby Market", "kind": "shop", "x": 85, "y": 14, "w": 5, "h": 4, "roof": "#2f6b5d", "door": [87, 18]},
+    {"id": "saltby_fish", "name": "Calderon's Fish Market", "kind": "shop", "x": 90, "y": 14, "w": 4, "h": 4, "roof": "#3f7a86", "door": [91, 18]},
+    {"id": "wayfinders", "name": "The Wayfinders' Lodge", "kind": "hall", "x": 95, "y": 14, "w": 4, "h": 4, "roof": "#6b5a2f", "door": [96, 18],
+     "keeper": "Ines Calloway", "lines": ["The Wayfinders chart roads other people fear. Membership comes later, once the map has more than one road on it.", "Wren used to hold the ledger on that wall. Nobody has moved it."]},
+    {"id": "saltby_tavern", "name": "The Briny Cup", "kind": "shop", "x": 99, "y": 14, "w": 5, "h": 4, "roof": "#6b3a5d", "door": [101, 18]},
+    {"id": "twinfangs", "name": "Twin Fangs Hall", "kind": "hall", "x": 86, "y": 25, "w": 5, "h": 4, "roof": "#7a2f3f", "door": [88, 29],
+     "keeper": "Kaia Marlowe", "lines": ["Dual blades hang on every wall. Nobody here will spar with you yet. Come back when you can hold a blade.", "Guild lessons arrive in a later update."]},
+    {"id": "harborwatch", "name": "Harbor Watch", "kind": "hall", "x": 96, "y": 25, "w": 4, "h": 3, "roof": "#3f4a6b", "door": [97, 28],
+     "keeper": "Tamsin Wells", "lines": ["A ledger of boats in and out. One page is dated last week and has a torn corner.", "A guard's cot, a kettle, and a map with the smugglers' routes crossed out in three colors."]},
 ]
-for b in buildings[-2:]:
+for b in saltby_buildings:
     rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
+buildings += saltby_buildings
 
 world = {
     "name": "Emberwell Vale",
@@ -169,7 +177,7 @@ world = {
         {"id": "camp", "name": "Wayfarers' Rest", "rect": [64, 15, 77, 27]},
         {"id": "saltby", "name": "Saltby", "rect": [84, 9, 108, 33]},
     ],
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [88, 19], [100, 19], [102, 21]],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [87, 19], [101, 19], [102, 21], [91, 19], [96, 19], [88, 30], [97, 29]],
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 58, 31], "max": 7},
         {"enemy": "slime", "rect": [80, 26, 92, 38], "max": 3},

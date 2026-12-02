@@ -182,3 +182,4 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 @media (hover:hover){.tabs button:hover,.chips button:hover,.row button:hover{filter:brightness(1.12)}}
 @media (prefers-reduced-motion:reduce){button,.keycap{transition:none}}
 .termline input:focus-visible{outline:0}
+.stamp{display:block;font-size:12px;font-weight:500;opacity:.8;margin-top:2px}

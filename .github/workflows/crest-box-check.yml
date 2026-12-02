@@ -19,7 +19,7 @@ jobs:
       - run: node tools/test_addons.mjs
       - run: node tools/test_emberwell.mjs
       - run: node tools/test_saltby.mjs
-      - run: node --check js/controls.js
+      - run: node --check js/controls.js && node --check js/royal.js
       - run: node --check js/terminal.js && node --check js/state.js
       - run: node --check js/addons.js
       - run: node --check js/ui.js && node --check js/world.js && node --check js/crest.js

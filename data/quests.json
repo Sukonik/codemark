@@ -4,101 +4,174 @@
    "id": "mark_remembers",
    "title": "The Mark Remembers",
    "giver": "oren",
-   "appearsWhen": [{"type": "anySkill", "level": 3}, {"type": "day", "day": 2}],
+   "appearsWhen": [
+    {
+     "type": "anySkill",
+     "level": 3
+    },
+    {
+     "type": "day",
+     "day": 2
+    }
+   ],
    "hint": "Someone by the tavern keeps staring at your crest.",
    "steps": [
-    {"text": "Talk to the traveler by the tavern.", "trigger": {"type": "talk", "npc": "oren"},
+    {
+     "text": "Talk to the traveler by the tavern.",
+     "trigger": {
+      "type": "talk",
+      "npc": "oren"
+     },
      "dialog": [
-      ["Oren", "Hold on. That {charge} on your crest. Where did House {house} get it?"],
-      ["Oren", "There's a shrine past the river, older than the kingdoms. Its stones carry the same {charge}."],
-      ["Oren", "They say the shrine only wakes after dark, and only for the mark it was made for. Go see if it knows you."]
-     ]},
-    {"text": "Visit the shrine east of the river after dark.", "trigger": {"type": "interact", "target": "shrine", "night": true},
-     "wait": [["Oren", "The shrine, east past the bridge. After dark, remember."]],
-     "dialog": [
-      ["Shrine", "The runes light up one by one until they spell out your {charge}."],
-      ["Shrine", "A Codemark is the name the world calls you by. This one has been waiting a long time."],
-      ["", "A sliver of pale stone comes loose in your hand. Lumen hums and burns brighter."]
+      [
+       "Oren",
+       "Hold on. That {charge} on your crest. Where did House {house} get it?"
+      ],
+      [
+       "Oren",
+       "There's a shrine past the river, older than the kingdoms. Its stones carry the same {charge}."
+      ],
+      [
+       "Oren",
+       "They say the shrine only wakes after dark, and only for the mark it was made for. Go see if it knows you."
+      ]
+     ]
+    },
+    {
+     "text": "Visit the shrine east of the river after dark.",
+     "trigger": {
+      "type": "interact",
+      "target": "shrine",
+      "night": true
+     },
+     "wait": [
+      [
+       "Oren",
+       "The shrine, east past the bridge. After dark, remember."
+      ]
      ],
-     "give": {"shard": 1}},
-    {"text": "Bring the shard back to Oren.", "trigger": {"type": "talk", "npc": "oren"},
-     "wait": [["Oren", "Did it wake? Bring me whatever it gave you."]],
      "dialog": [
-      ["Oren", "It woke. Then the old houses weren't just stories, and yours was one of them."],
-      ["Oren", "Keep the shard close. Others carry marks too, and not all of them will be friendly."],
-      ["Oren", "Take this for the road. I'll be watching where House {house} goes next."]
+      [
+       "Shrine",
+       "The runes light up one by one until they spell out your {charge}."
+      ],
+      [
+       "Shrine",
+       "A Codemark is the name the world calls you by. This one has been waiting a long time."
+      ],
+      [
+       "",
+       "A sliver of pale stone comes loose in your hand. Lumen hums and burns brighter."
+      ]
      ],
-     "take": {"shard": 1}}
+     "give": {
+      "shard": 1
+     }
+    },
+    {
+     "text": "Bring the shard back to Oren.",
+     "trigger": {
+      "type": "talk",
+      "npc": "oren"
+     },
+     "wait": [
+      [
+       "Oren",
+       "Did it wake? Bring me whatever it gave you."
+      ]
+     ],
+     "dialog": [
+      [
+       "Oren",
+       "It woke. Then the old houses weren't just stories, and yours was one of them."
+      ],
+      [
+       "Oren",
+       "Keep the shard close. Others carry marks too, and not all of them will be friendly."
+      ],
+      [
+       "Oren",
+       "Take this for the road. I'll be watching where House {house} goes next."
+      ]
+     ],
+     "take": {
+      "shard": 1
+     }
+    }
    ],
-   "reward": {"gold": 40, "familiar": "radiant"}
+   "reward": {
+    "gold": 40,
+    "familiar": "radiant"
+   }
   },
   {
-     "id": "georgy_arrives",
-     "title": "The Glass Rectangle",
-     "giver": "georgy",
-     "kind": "talk",
-     "appearsWhen": [
-        {
-           "type": "quest",
-           "id": "mark_remembers"
-        }
-     ],
-     "hint": "A traveler has made camp east of the shrine, at Wayfarers' Rest.",
-     "steps": [
-        {
-           "text": "Meet the traveler camped east of the shrine.",
-           "dialog": [
-              [
-                 "Georgy",
-                 "Interesting. Another one carrying a little glass rectangle. Let me guess. No signal?"
-              ],
-              [
-                 "Lumen",
-                 "Do I know you? My memory appears to be incomplete."
-              ],
-              [
-                 "Georgy",
-                 "That little light belongs to a man named Jon. Brilliant fellow. Terrible habit of leaving things behind. There is another man, too. Alexander. You'll hear about him eventually."
-              ],
-              [
-                 "Georgy",
-                 "They came here with tools you don't have. But you have something most people in this world don't: you know how to play the game."
-              ],
-              [
-                 "Georgy",
-                 "Here. Attach this to your phone. And take some shashlik. Learning magic on an empty stomach is a terrible idea."
-              ],
-              [
-                 "",
-                 "Georgy gives you a USB-C JumpDrive, three skewers of shashlik and a folded page headed Flamewheel of Emberwell. The drive clicks into your phone and the screen wakes up."
-              ],
-              [
-                 "Georgy",
-                 "The road east leads to Saltby, a harbor town, then Cairn in the hills. Past those is the Gloomwild, a jungle that bites back, and beyond it seven kingdoms. Start with Saltby. The road is open now, so follow it east."
-              ]
-           ]
-        }
-     ],
-     "done": [
-        [
-           "Georgy",
-           "Eat something. Then open that terminal of yours and learn the page I gave you."
-        ]
-     ],
-     "reward": {
-        "gold": 0,
-        "give": {
-           "jumpdrive": 1,
-           "shashlik": 3
-        },
-        "flags": {
-           "jumpDrive": true,
-           "lumenOrigin": true
-        },
-        "magicEntries": [
-           "red.flamewheel"
-        ]
-     }
+   "id": "georgy_arrives",
+   "title": "The Glass Rectangle",
+   "giver": "georgy",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "mark_remembers"
+    }
+   ],
+   "hint": "A traveler has made camp east of the shrine, at Wayfarers' Rest.",
+   "steps": [
+    {
+     "text": "Meet the traveler camped east of the shrine.",
+     "dialog": [
+      [
+       "Georgy",
+       "Interesting. Another one carrying a little glass rectangle. Let me guess. No signal?"
+      ],
+      [
+       "Lumen",
+       "Do I know you? My memory appears to be incomplete."
+      ],
+      [
+       "Georgy",
+       "That little light belongs to a man named Jon. Brilliant fellow. Terrible habit of leaving things behind. There is another man, too. Alexander. You'll hear about him eventually."
+      ],
+      [
+       "Georgy",
+       "They came here with tools you don't have. But you have something most people in this world don't: you know how to play the game."
+      ],
+      [
+       "Georgy",
+       "Here. Attach this to your phone. And take some shashlik. Learning magic on an empty stomach is a terrible idea."
+      ],
+      [
+       "",
+       "Georgy gives you a USB-C JumpDrive, three skewers of shashlik and a folded page headed Flamewheel of Emberwell. The drive clicks into your phone and the screen wakes up."
+      ],
+      [
+       "Georgy",
+       "The road east leads to Saltby, a harbor town, then Cairn in the hills. Past those is the Gloomwild, a jungle that bites back, and beyond it seven kingdoms. Start with Saltby. The road is open now, so follow it east."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Georgy",
+     "Eat something. Then open that terminal of yours and learn the page I gave you."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "give": {
+     "jumpdrive": 1,
+     "shashlik": 3
+    },
+    "flags": {
+     "jumpDrive": true,
+     "lumenOrigin": true,
+     "markbookUpgrade": true
+    },
+    "magicEntries": [
+     "red.flamewheel"
+    ]
+   }
   },
   {
    "id": "saltby_welcome",
@@ -111,18 +184,18 @@
      "id": "georgy_arrives"
     }
    ],
-   "hint": "The harbormaster in Saltby wants a word.",
+   "hint": "Wren Halloway on the Saltby plaza wants a word.",
    "steps": [
     {
-     "text": "Speak with Wren, the harbormaster of Saltby.",
+     "text": "Speak with Wren Halloway at the Saltby market plaza.",
      "dialog": [
       [
        "Wren",
-       "You came down the east road? Good. It took the crew a month to clear that washout. I'm Wren, harbormaster. Don't mind the gulls."
+       "You came down the east road? Good. It took a crew a month to clear that washout. I'm Wren Halloway. I used to lead the Wayfinders, until an expedition went somewhere it should not have."
       ],
       [
        "Wren",
-       "Last week a man with a glowing rectangle took a room above the Briny Cup. Paid in coins I had never seen. Asked about the hills, then left before dawn. He kept checking his pocket."
+       "Last week a man with a glowing rectangle took a room above the Briny Cup. Paid in coins I had never seen. Asked about the hills and about the jungle, then left before dawn. He kept checking his pocket."
       ],
       [
        "Lumen",
@@ -130,7 +203,7 @@
       ],
       [
        "Wren",
-       "The hills road to Cairn starts south of the harbor, but it is not safe yet. Spend some time here first. Sea salt pays well at the market, and Dot at the Briny Cup pays well for ale."
+       "The hills road to Cairn starts south of the harbor, but it is not safe yet. Spend some time here first. Meet Hamish on the shore, Pell at the water steps, and eat at the Briny Cup. Sea salt pays well at the market."
       ],
       [
        "",
@@ -153,6 +226,100 @@
     "flags": {
      "saltbyWelcome": true,
      "jonSeenSaltby": true
+    }
+   }
+  },
+  {
+   "id": "hamish_rod",
+   "title": "Listening to the Mackerel",
+   "giver": "hamish",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "georgy_arrives"
+    }
+   ],
+   "hint": "Hamish is fishing at the end of Saltby's shore.",
+   "steps": [
+    {
+     "text": "Talk to Hamish Craig on the Saltby shore.",
+     "dialog": [
+      [
+       "Hamish",
+       "Shh. Hear that? The mackerel say the tide is good. Do not argue with the mackerel."
+      ],
+      [
+       "Hamish",
+       "Stand where the land meets the water and use the action button. Pull in what answers. Take my old rod. It listens better than I do."
+      ],
+      [
+       "",
+       "Hamish hands you a fishing rod. Fishing is now open to you. Mina Calderon buys what you catch, and Dot at the Briny Cup will cook it."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Hamish",
+     "The pier has the best water. Try the end of it."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "give": {
+     "fishing_rod": 1
+    },
+    "flags": {
+     "fishingLesson": true
+    }
+   }
+  },
+  {
+   "id": "pell_mend",
+   "title": "The Gentle Wave",
+   "giver": "pell",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "saltby_welcome"
+    }
+   ],
+   "hint": "Pell Marrow is waiting at the Saltby water steps.",
+   "steps": [
+    {
+     "text": "Speak with Pell Marrow near the water steps.",
+     "dialog": [
+      [
+       "Pell",
+       "So you carry a glass rectangle too. Red magic burns things. It has its uses. White magic mends. In a harbor town you want the second kind."
+      ],
+      [
+       "Pell",
+       "Open the terminal and type: learn white.mend. Then type use white.mend to choose it, and cast it with your magic key. Slowly. The tide does not hurry and neither should you."
+      ],
+      [
+       "",
+       "Pell gives you a terminal entry: Mend of the Tide, a White Magic spell."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Pell",
+     "Type use white.mend in the terminal if your spell key still casts Flamewheel."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "magicEntries": [
+     "white.mend"
+    ],
+    "flags": {
+     "whiteMagicEntry": true
     }
    }
   }

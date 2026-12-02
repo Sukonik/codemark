@@ -31,6 +31,16 @@
    "radius": 72,
    "cooldown": 8,
    "blurb": "A ring of flame spins out from you and burns nearby enemies."
+  },
+  {
+   "id": "white.mend",
+   "school": "white",
+   "tier": 1,
+   "name": "Mend of the Tide",
+   "mana": 20,
+   "heal": 12,
+   "cooldown": 6,
+   "blurb": "A cool wave of light that closes small wounds."
   }
  ],
  "mana": {

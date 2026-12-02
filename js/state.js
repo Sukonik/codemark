@@ -55,7 +55,8 @@ function defaults() {
     stats: { sold: {}, kills: {}, earned: 0, played: 0 },
     profile: { originCity: '', path: null, pathAt: null, askAfter: D.alignment?.askAfterSeconds ?? 300 },
     flags: {},
-    magic: { entries: [], known: [], cooldownUntil: {} },
+    magic: { entries: [], known: [], active: null, cooldownUntil: {} },
+    markbook: { met: {} },
     mana: D.magic?.mana?.max ?? 100,
     discovered: [],
     controls: structuredClone(D.controls?.defaults ?? { keys: {}, slots: {} }),
@@ -80,6 +81,12 @@ function fill(target, def) {
 // Append only, never edit or reorder: entry i upgrades a save from rev i to rev i+1.
 const MIGRATIONS = [
   s => { syncCrestBox(s); }, // rev 0 -> 1: recover earned crests
+  s => { // rev 1 -> 2: MarkBook. People you already knew are in the book; Georgy's upgrade follows his quest.
+    const q = s.quests || {}, day = s.time?.day || 1;
+    for (const [id, quest] of [['oren', 'mark_remembers'], ['georgy', 'georgy_arrives']])
+      if (q[quest] && !s.markbook.met[id]) s.markbook.met[id] = { first: day, last: day, affection: 0, today: 0, todayDay: 0 };
+    if (q.georgy_arrives?.done) s.flags.markbookUpgrade = true;
+  },
 ];
 export function migrate(s) {
   fill(s, defaults());
@@ -132,6 +139,68 @@ export function completeQuest(q) {
   emit('quest-done', q); checkDeeds(); autosave();
   return true;
 }
+
+// ---------- MarkBook: the people you meet ----------
+// Stages are labels only. Affection never unlocks romance or kinship by itself.
+export const STAGES = [[100, 'Max affection'], [80, 'Trusted companion'], [60, 'Close friend'], [40, 'Friend'], [20, 'Familiar'], [0, 'Acquaintance']];
+export const stageOf = a => STAGES.find(([min]) => a >= min)[1];
+export const DAILY_CAP = 12;            // most affection one person can give per in-game day, talk and gifts together
+export const npcInfo = id => D.npcs.npcs.find(n => n.id === id);
+function fresh(m, id) {
+  if (m.todayDay !== S.time.day) { m.todayDay = S.time.day; m.today = 0; }
+  return m;
+}
+function bump(m, n) { const g = Math.max(0, Math.min(n, DAILY_CAP - m.today, 100 - m.affection)); m.today += g; m.affection += g; return g; }
+// Talking: the first conversation adds the person to the book; later ones give a small bounded gain.
+export function meet(id) {
+  if (!S || !npcInfo(id)) return { first: false, gain: 0 };
+  let first = false, m = S.markbook.met[id];
+  if (!m) { first = true; m = S.markbook.met[id] = { first: S.time.day, last: S.time.day, affection: 0, today: 0, todayDay: S.time.day }; logEvent(`Met ${npcInfo(id).name}`); }
+  fresh(m, id);
+  const talkedToday = m.talkDay === S.time.day;
+  m.talkDay = S.time.day; m.last = S.time.day;
+  const gain = talkedToday ? 0 : bump(m, 2);
+  emit('markbook', { id }); return { first, gain };
+}
+export function giftable(id) { return Object.keys(S.inv).filter(k => S.inv[k] > 0 && item(k) && !item(k).quest && item(k).value > 0); }
+export function giveGift(npcId, itemId) {
+  const m = S.markbook.met[npcId], n = npcInfo(npcId), it = item(itemId);
+  if (!m || !n || !it || it.quest || !(S.inv[itemId] > 0)) return { ok: false, msg: 'Nothing to give.' };
+  fresh(m, npcId);
+  if (m.today >= DAILY_CAP) return { ok: false, msg: `${n.name} has had enough kindness for one day.` };
+  const liked = (n.likes || []).includes(itemId);
+  take(itemId, 1);
+  const gain = bump(m, liked ? 8 : 2); m.last = S.time.day;
+  logEvent(`Gave ${it.name} to ${n.name}`); emit('markbook', { id: npcId }); autosave();
+  return { ok: true, liked, gain, msg: liked ? `${n.name} loves the ${it.name}. +${gain}` : `${n.name} thanks you for the ${it.name}. +${gain}` };
+}
+
+// ---------- fishing and cooking ----------
+export function rollCatch(level, rnd = Math.random) {
+  const f = D.items.fishing;
+  if (rnd() > Math.min(0.92, f.chance + 0.02 * (level - 1))) return null;
+  const pool = f.catch.filter(c => !c.minLevel || level >= c.minLevel);
+  let r = rnd() * pool.reduce((a, c) => a + c.w, 0);
+  for (const c of pool) { r -= c.w; if (r <= 0) return c.item; }
+  return pool[pool.length - 1].item;
+}
+export function fishOnce(rnd = Math.random) {
+  const f = D.items.fishing;
+  if (!(S.inv[f.rod] > 0)) return { ok: false, msg: 'You need a rod. Hamish on the Saltby shore has one.' };
+  const got = rollCatch(skillLevel('fishing'), rnd);
+  addXp('fishing', got ? f.xp : 3);
+  if (!got) return { ok: true, item: null, msg: 'Nothing bites.' };
+  give(got, 1); return { ok: true, item: got, msg: `Caught: ${item(got).name}` };
+}
+export function cook(recipe) {
+  if (skillLevel('cooking') < recipe.level) return { ok: false, msg: `Needs cooking level ${recipe.level}.` };
+  for (const [k, n] of Object.entries(recipe.needs)) if ((S.inv[k] || 0) < n) return { ok: false, msg: `You need ${n} ${item(k).name}.` };
+  for (const [k, n] of Object.entries(recipe.needs)) take(k, n);
+  for (const [k, n] of Object.entries(recipe.makes)) give(k, n);
+  addXp('cooking', recipe.xp); logEvent(`Cooked ${recipe.name}`);
+  return { ok: true, msg: `Cooked: ${recipe.name}` };
+}
+
 export const spell = id => D.magic?.spells.find(s => s.id === id);
 export function learnSpell(id) {
   if (!S.magic.entries.includes(id)) return 'no-entry';
@@ -205,10 +274,11 @@ export function darkness(min = S.time.min) {
   if (h < 7) return 1 - (h - 4.5) / 2.5;       // dawn
   return 0;
 }
-export function clock() {
-  const h = Math.floor(S.time.min / 60), m = Math.floor(S.time.min % 60);
+export function clockOf(min) {
+  const h = Math.floor(min / 60) % 24, m = Math.floor(min % 60);
   return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
 }
+export const clock = () => clockOf(S.time.min);
 // Advance game minutes; runs business production in the same step so
 // sleeping or long absences pay out exactly what was produced.
 export function advance(minutes) {
@@ -344,14 +414,20 @@ export function toPacket() {
   return {
     kind: PACKET_KIND, game: 'CODEMARK', version: 1,
     // human-readable header first, so the file explains itself when opened
-    summary: { house: S.house, hero: S.hero, day: S.time.day, gold: S.gold, saved: at, events: S.log.length },
+    summary: { house: S.house, hero: S.hero, day: S.time.day, gameTime: saveStamp(), gold: S.gold, saved: at, events: S.log.length },
     note: 'CODEMARK save. Open the game, Menu, Save, then load this file, or paste its text.',
     savedAt: at, state: S,
   };
 }
+// "Day 3 2:35 pm": the in-game moment of a save, shown on buttons, share text and file headers.
+export const saveStamp = (st = S) => `Day ${st.time.day} ${clockOf(st.time.min)}`;
+// Every file name carries the in-game day and time plus the real date and time, so two saves never collide.
 export function packetName() {
   const slug = S.house.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'house';
-  return `codemark-${slug}-day${S.time.day}-${new Date().toISOString().slice(0, 10)}.json`;
+  const h = Math.floor(S.time.min / 60) % 24, m = Math.floor(S.time.min % 60), d = new Date(), p = n => String(n).padStart(2, '0');
+  const game = `${((h + 11) % 12) + 1}${p(m)}${h < 12 ? 'am' : 'pm'}`;
+  const real = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+  return `codemark-${slug}-day${S.time.day}-${game}-${real}.json`;
 }
 export function fromPacket(text) {
   const p = typeof text === 'string' ? JSON.parse(text) : text;

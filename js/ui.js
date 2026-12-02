@@ -5,6 +5,7 @@ import { crestSVG, ICONS } from './crest.js';
 import * as C from './controls.js';
 import { runCommand } from './terminal.js';
 import { VERSION, VERSION_NAME, ARCHIVE, VERSIONS_URL } from './version.js';
+import { initPress, wireTabs, dialogOpen, dialogClose } from './royal.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -27,7 +28,7 @@ export function showTitle(save, h) {
   const demo = { shape: 'heater', division: 'per-bend', c1: '#b3262d', c2: '#1d1d22', charge: 'star', marks: [] };
   $('titleCrest').innerHTML = crestSVG(save ? save.crest : demo, { size: 128 });
   $('titleButtons').innerHTML =
-    (save ? `<button class="primary" id="tContinue">Continue House ${esc(save.house)}</button>` : '') +
+    (save ? `<button class="primary" id="tContinue">Continue House ${esc(save.house)}<small class="stamp">${esc(G.saveStamp(save))}</small></button>` : '') +
     `<button class="${save ? 'ghost' : 'primary'}" id="tNew">Found a new house</button>` +
     `<button class="ghost" id="tImport">Load a save file</button>` +
     `<p class="note">Single-player slice. Your save stays in this browser, and you can export it as a packet file any time.</p>` +
@@ -44,7 +45,7 @@ export function showTitle(save, h) {
 export function offerShared(state, h, hasLocal) {
   const b = document.createElement('button');
   b.className = 'primary'; b.id = 'tShared';
-  b.textContent = `Load House ${state.house}, Day ${state.time?.day || 1}, from the link`;
+  b.textContent = `Load House ${state.house}, ${G.saveStamp(state)}, from the link`;
   b.onclick = () => {
     if (hasLocal && !confirmInline(b, 'This replaces the save on this device. Tap again.')) return;
     history.replaceState(null, '', location.pathname + location.search);
@@ -108,6 +109,7 @@ export function startHud() {
     $('hud').appendChild(k);
   }
   refreshHint();
+  initPress(); $('toasts').setAttribute('role', 'status');
   $('btnMenu').onclick = () => openMenu('skills');
   $('hudCrest').onclick = () => openMenu('crest');
   document.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => openMenu(b.dataset.tab); });
@@ -214,23 +216,33 @@ export function advanceDialog() {
 // ---------- sheets ----------
 let sheet = null;
 function openSheet(title, tabs, active) {
+  const wasOpen = !!sheet;
   sheet = { title, tabs, active: active || tabs[0].id };
   $('sheet').hidden = false; renderSheet();
+  if (!wasOpen) dialogOpen($('sheet'), document.querySelector('.sheet-card'), $('sheetTitle'), $('tab-' + sheet.active) || $('sheetClose'));
 }
-export function closeSheet() { sheet = null; $('sheet').hidden = true; }
+export function closeSheet() { const was = !!sheet; sheet = null; $('sheet').hidden = true; if (was) dialogClose(); }
 export function renderSheet() {
   if (!sheet) return;
+  const body = $('sheetBody'), keep = sheet.shown === sheet.active ? body.scrollTop : 0;   // same tab: keep your place
+  const tabFocus = $('sheetTabs').contains(document.activeElement);
+  // if a button in the body had focus, find it again after the re-render so keyboard users keep their place
+  const ae = document.activeElement, bodyKey = ae && body.contains(ae) && ae !== body ? [...ae.attributes].find(a => a.name.startsWith('data-')) : null;
   $('sheetTitle').textContent = sheet.title;
   $('sheetTabs').innerHTML = sheet.tabs.length > 1
     ? sheet.tabs.map(t => `<button role="tab" data-t="${t.id}" aria-selected="${t.id === sheet.active}">${t.label}</button>`).join('') : '';
-  $('sheetTabs').onclick = e => { const b = e.target.closest('button'); if (b) { sheet.active = b.dataset.t; renderSheet(); } };
+  const activate = (id, focus) => { sheet.active = id; renderSheet(); if (focus) $('tab-' + id)?.focus(); };
+  $('sheetTabs').onclick = e => { const b = e.target.closest('button'); if (b) activate(b.dataset.t); };
+  wireTabs($('sheetTabs'), body, sheet.active, activate);
   const tab = sheet.tabs.find(t => t.id === sheet.active);
-  const body = $('sheetBody');
   body.onchange = null;
   body.innerHTML = tab.render();
   tab.bind && tab.bind(body);
+  body.scrollTop = keep; sheet.shown = sheet.active;
+  if (tabFocus) $('tab-' + sheet.active)?.focus({ preventScroll: true });
+  else if (bodyKey) (body.querySelector(`[${bodyKey.name}="${CSS.escape(bodyKey.value)}"]`) || body).focus({ preventScroll: true });
 }
-G.on(type => { if (sheet && ['gold', 'inv', 'xp', 'brewed', 'deed', 'crest-award', 'contract', 'manager'].includes(type)) renderSheet(); if (G.S) refreshHud(); });
+G.on(type => { if (sheet && !['terminal', 'controls'].includes(sheet.active) && ['gold', 'inv', 'xp', 'brewed', 'deed', 'crest-award', 'contract', 'manager'].includes(type)) renderSheet(); if (G.S) refreshHud(); });
 
 // ---------- menu ----------
 
@@ -355,6 +367,7 @@ export function openMenu(active) {
     { id: 'skills', label: 'Skills', render: renderSkills },
     { id: 'bag', label: 'Bag', render: renderBag, bind: bindBag },
     { id: 'quests', label: 'Quests', render: renderQuests },
+    { id: 'markbook', label: 'MarkBook', render: renderMarkBook, bind: bindMarkBook },
     { id: 'crest', label: 'Crests', render: renderCrest },
     ...(G.hasJumpDrive() ? [
       { id: 'profile', label: 'Profile', render: renderProfile, bind: bindProfile },
@@ -445,6 +458,40 @@ function renderBag() {
   }).join('');
   return rows ? `<ul class="list">${rows}</ul>` : `<p class="empty">Nothing yet. Chop a tree or harvest some wheat.</p>`;
 }
+// ---------- MarkBook: the people you have met ----------
+let mbSel = null;
+const hearts = a => `<div class="meter"><i style="width:${a}%;background:#e5849b"></i></div>`;
+function renderMarkBook() {
+  const S = G.S, ids = Object.keys(S.markbook.met).filter(id => G.npcInfo(id));
+  if (mbSel && S.markbook.met[mbSel]) {
+    const n = G.npcInfo(mbSel), m = S.markbook.met[mbSel], left = Math.max(0, G.DAILY_CAP - (m.todayDay === S.time.day ? m.today : 0));
+    const gifts = G.giftable().map(k => { const it = G.item(k), liked = (n.likes || []).includes(k);
+      return `<li class="row"><span class="dot" style="background:${it.color}"></span><span class="grow"><b>${esc(it.name)}</b><small>You have ${S.inv[k]}${liked ? ' · ' + esc(n.name.split(' ')[0]) + ' likes this' : ''}</small></span><button data-gift="${k}" ${left ? '' : 'disabled'}>Give</button></li>`; }).join('');
+    const look = S.flags.markbookUpgrade
+      ? `<h3 class="section">Look tags</h3><p>Copy these into PixAI or any image generator. Nothing is sent anywhere by the game.</p><textarea id="mbTags" readonly rows="3">${esc(n.tags || '')}</textarea><div class="btns"><button class="ghost" id="mbCopy">Copy tags</button></div><p class="note">Portrait upload is planned.</p>`
+      : `<p class="note">Georgy can upgrade your MarkBook with the JumpDrive. Look tags unlock then.</p>`;
+    return `<button class="ghost" data-back>Back to the book</button><h3 class="section">${esc(n.name)}</h3><p>${esc(n.role)} · ${esc(n.where)}${n.proposed ? ' · new draft character' : ''}</p><p>${esc(n.bio)}</p>
+      <ul class="list"><li class="row"><span class="grow"><b>${G.stageOf(m.affection)}</b><small>Affection ${m.affection}% · met on day ${m.first}, last seen day ${m.last}</small>${hearts(m.affection)}</span></li></ul>
+      <p class="note">Affection from talking and gifts is capped at ${G.DAILY_CAP} per person per day (${left} left today). High affection does not unlock romance or kinship by itself.</p>
+      <h3 class="section">Give a gift</h3><ul class="list">${gifts || '<li class="row"><span class="grow"><small>Nothing in your bag to give.</small></span></li>'}</ul><p class="addon-feedback" id="mbMsg" role="status"></p>${look}`;
+  }
+  const rows = ids.map(id => { const n = G.npcInfo(id), m = S.markbook.met[id];
+    return `<li class="row" data-mb="${id}" role="button" tabindex="0"><span class="grow"><b>${esc(n.name)}</b><small>${esc(n.role)} · ${esc(n.where)} · ${G.stageOf(m.affection)}</small>${hearts(m.affection)}</span><span class="num">${m.affection}%</span></li>`; }).join('');
+  return `<p>People you have actually met. Talk to someone to add them; ${ids.length} so far.</p>${rows ? `<ul class="list">${rows}</ul>` : '<p class="empty">Nobody yet. Talk to the people of Emberwell.</p>'}`;
+}
+function bindMarkBook(body) {
+  body.onclick = async e => {
+    const row = e.target.closest('[data-mb]'), back = e.target.closest('[data-back]'), gift = e.target.closest('[data-gift]');
+    if (row) { mbSel = row.dataset.mb; renderSheet(); }
+    else if (back) { mbSel = null; renderSheet(); }
+    else if (gift) { const r = G.giveGift(mbSel, gift.dataset.gift); renderSheet(); const m = $('mbMsg'); if (m) m.textContent = r.msg; }
+    else if (e.target.id === 'mbCopy') {
+      const t = $('mbTags'); try { await navigator.clipboard.writeText(t.value); e.target.textContent = 'Copied'; } catch { t.select(); e.target.textContent = 'Select and copy'; }
+    }
+  };
+  body.onkeydown = e => { const row = e.target.closest?.('[data-mb]'); if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); mbSel = row.dataset.mb; renderSheet(); } };
+}
+
 function renderQuests() {
   const rows = G.D.quests.quests.filter(q => G.S.quests[q.id]).map(q => {
     const st = G.S.quests[q.id];
@@ -502,7 +549,7 @@ function renderLog() {
 function renderSave() {
   const S = G.S, when = new Date().toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
   return `<div class="packet"><p>Your game autosaves in this browser. To move it to another device, send yourself a link by text or email, open it there, and tap the load button.</p>
-    <ul class="list"><li class="row"><span class="grow"><b>House ${esc(S.house)}</b><small>${esc(S.hero)} · Day ${S.time.day} · ${S.gold} gold · ${S.log.length} log entries · ${esc(when)}</small></span></li></ul>
+    <ul class="list"><li class="row"><span class="grow"><b>House ${esc(S.house)}</b><small>${esc(S.hero)} · ${esc(G.saveStamp())} · ${S.gold} gold · ${S.log.length} log entries · ${esc(when)}</small></span></li></ul>
     <div class="btns"><button class="primary" id="pSend">Send to my other device</button><button class="ghost" id="pLink">Copy link</button><button class="ghost" id="pCode">Copy code</button><button class="ghost" id="pDownload">Download file</button></div>
     <p class="note" id="pMsg" role="status">The link holds your whole save plus your latest log lines. The file keeps the full log.</p>
     <h3 class="section">Load a save</h3>
@@ -519,7 +566,7 @@ function bindSave() {
   $('pSend').onclick = async () => {
     const url = await link();
     if (navigator.share) {
-      try { await navigator.share({ title: 'CODEMARK save', text: `CODEMARK: House ${G.S.house}, Day ${G.S.time.day}. Open this link on your other device to load it.`, url }); return; }
+      try { await navigator.share({ title: 'CODEMARK save', text: `CODEMARK: House ${G.S.house}, ${G.saveStamp()}. Open this link on your other device to load it.`, url }); return; }
       catch (e) { if (e.name === 'AbortError') return; }
     }
     copy(url, 'Link copied. Paste it into a text or email to yourself.');
@@ -555,7 +602,7 @@ export function openShop(kind) {
           <button data-sell="${id}" data-n="1" ${n ? '' : 'disabled'}>Sell 1</button><button data-sell="${id}" data-n="all" ${n ? '' : 'disabled'}>All</button></li>`;
       }).join('');
       const buyRows = cfg.sells.map(o => `<li class="row"><span class="grow"><b>${o.name}</b><small>${o.price} gold</small></span><button data-buy="${o.id}" ${G.S.gold >= o.price ? '' : 'disabled'}>Buy</button></li>`).join('');
-      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><h3 class="section">Sell</h3><ul class="list">${sellRows}</ul><h3 class="section">Buy</h3><ul class="list">${buyRows}</ul>
+      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><h3 class="section">Sell</h3><ul class="list">${sellRows}</ul>${cfg.sells.length ? `<h3 class="section">Buy</h3><ul class="list">${buyRows}</ul>` : ''}
         <p style="margin-top:12px">Commerce level ${G.skillLevel('commerce')} adds ${3 * (G.skillLevel('commerce') - 1)}% to what you get.</p>`;
     },
     bind: body => body.onclick = e => {
@@ -570,7 +617,23 @@ export function openShop(kind) {
         }
       }
     },
-  }]);
+  }, ...(cfg.kitchen ? [kitchenTab(cfg)] : [])]);
+}
+function kitchenTab(cfg) {
+  return {
+    id: 'kitchen', label: 'Kitchen',
+    render: () => {
+      const lvl = G.skillLevel('cooking');
+      const rows = cfg.kitchen.map(r => { const have = Object.entries(r.needs).every(([k, n]) => (G.S.inv[k] || 0) >= n);
+        const needs = Object.entries(r.needs).map(([k, n]) => `${n} ${G.item(k).name} (${G.S.inv[k] || 0})`).join(', ');
+        return `<li class="row"><span class="grow"><b>${esc(r.name)}</b><small>${esc(needs)} · cooking level ${r.level} · heals ${G.item(Object.keys(r.makes)[0]).use.heal}</small></span><button data-cook="${r.id}" ${have && lvl >= r.level ? '' : 'disabled'}>Cook</button></li>`; }).join('');
+      return `<p>${esc(cfg.keeper)}: “Bring me the fish and the salt. I'll show you the fire.”</p><p class="note">Cooking level ${lvl}. Meals heal when you eat them from the Bag, or with your hotkey.</p><ul class="list">${rows}</ul><p class="addon-feedback" id="cookMsg" role="status"></p>`;
+    },
+    bind: body => body.onclick = e => {
+      const b = e.target.closest('[data-cook]'); if (!b) return;
+      const r = G.cook(cfg.kitchen.find(x => x.id === b.dataset.cook)); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet();
+    },
+  };
 }
 
 function manageHtml(S, b, cfg) {

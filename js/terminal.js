@@ -9,11 +9,11 @@ const out = (...lines) => ({ lines });
 
 const COMMANDS = {
   help: () => out('Commands:', '  help          this list', '  status        who and what you are', '  spells        your terminal entries',
-    '  learn <id>    learn an entry you have been given', '  cast <id>     cast a learned spell', '  clear         clear the screen'),
+    '  learn <id>    learn an entry you have been given', '  use <id>      choose the spell your magic key casts', '  cast <id>     cast a learned spell', '  clear         clear the screen'),
   status: () => {
     const S = G.S, p = S.profile;
     return out(`House ${S.house}, ${S.hero}`, `Origin: ${p.originCity || 'unrecorded'}`, `Path: ${p.path ? G.pathInfo(p.path).name : 'undecided'}`,
-      `Mana: ${Math.floor(S.mana)} / ${G.D.magic.mana.max}`, 'JumpDrive: ONLINE', 'Internet connection: UNAVAILABLE');
+      `Mana: ${Math.floor(S.mana)} / ${G.D.magic.mana.max}`, `Active spell: ${G.spell(S.magic.active)?.name || 'first learned'}`, 'JumpDrive: ONLINE', 'Internet connection: UNAVAILABLE');
   },
   spells: () => {
     const S = G.S; if (!S.magic.entries.length) return out('No entries yet.');
@@ -26,6 +26,12 @@ const COMMANDS = {
     if (r === 'no-entry') return out(`You do not hold an entry for ${id}.`);
     if (r === 'known') return out(`Already learned: ${G.spell(id).name}.`);
     return out(`Spell learned: ${G.spell(id).name}.`);
+  },
+  use: args => {
+    const id = args[0]; if (!id) return out('Usage: use <id>');
+    const sp = G.spell(id); if (!sp) return out(`Unknown entry: ${id}`);
+    if (!G.S.magic.known.includes(id)) return out(`You have not learned ${sp.name}.`);
+    G.S.magic.active = id; G.autosave(); return out(`Your magic key now casts ${sp.name}.`);
   },
   cast: (args, ctx) => {
     const id = args[0]; if (!id) return out('Usage: cast <id>');

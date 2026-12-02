@@ -2,7 +2,7 @@
 
 [README](../README.md#markbook-characters-and-relationships-v03-proposal) · [Character encyclopedia](lore/people.md) · [Edition 1 handoff](edition-1-development.md)
 
-**Draft v0.3 feature specification; not a shipped system.**
+**Draft specification. First slice implemented in the Saltby polish update:** Menu > MarkBook lists people you have met (stable IDs, profile, role, home, biography), affection 0 to 100 with stage labels, a daily cap of 12 per person across talking and gifts, gifts from the bag, and look tags unlocked by Georgy's JumpDrive quest (copy only, nothing is sent anywhere). Not yet built: portrait upload, discovered look variants, follower records, kinship and romance. Saves from before MarkBook gain the book on load.
 
 ## Purpose and progression
 

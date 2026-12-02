@@ -19,9 +19,9 @@ assert.equal(S.profile.originCity, 'New York b');
 assert.equal(fresh().profile.originCity, '');
 assert.equal(G.cleanCity('x'.repeat(100)).length, 40);
 
-// six new skills exist, start at 0 xp and are flagged planned
+// six new skills exist and start at 0 xp; Cooking and Fishing went live in Saltby, the rest stay planned
 for (const id of ['smithing', 'cooking', 'fishing', 'construction', 'kinship', 'romance']) {
-  assert.equal(G.D.skills.skills.find(s => s.id === id).planned, true); assert.equal(S.skills[id], 0);
+  assert.equal(!!G.D.skills.skills.find(s => s.id === id).planned, !['cooking', 'fishing'].includes(id)); assert.equal(S.skills[id], 0);
 }
 // three schools, all learnable on either path
 assert.deepEqual(G.D.magic.schools.map(s => s.id), ['red', 'white', 'black']);

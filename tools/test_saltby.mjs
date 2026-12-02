@@ -33,7 +33,13 @@ for (const b of W.buildings.filter(b => b.kind === 'shop' || b.kind === 'store' 
   const s = G.D.biz.shops[b.id]; assert.ok(s, `shop for ${b.id}`);
   for (const id of s.buys) assert.ok(G.item(id), 'sellable item ' + id);
 }
-assert.equal(W.buildings.filter(b => b.kind === 'shop').length, 2);
+assert.equal(W.buildings.filter(b => b.kind === 'shop').length, 3);
+for (const b of W.buildings.filter(b => b.kind === 'hall')) assert.ok(b.keeper && b.lines.length, `hall ${b.id} has a keeper and lines`);
+assert.equal(W.buildings.filter(b => ['shop', 'hall'].includes(b.kind) && b.x >= 84).length, 6, 'six Saltby buildings');
+// no NPC stands within 1.5 tiles of a door (talk would steal the Enter prompt)
+for (const n of G.D.npcs.npcs) for (const b of W.buildings) assert.ok(Math.hypot(n.x - b.door[0], n.y - b.door[1]) > 1.5, `${n.id} too close to ${b.id}`);
+// every NPC has a MarkBook profile
+for (const n of G.D.npcs.npcs) { assert.ok(n.role && n.where && n.bio && n.tags, n.id + ' profile'); for (const l of n.likes || []) assert.ok(G.item(l), n.id + ' likes real item ' + l); }
 
 // Wren's quest only appears once Georgy's is done, rewards once, and old Emberwell content is intact
 let S = fresh(); const wq = G.quest('saltby_welcome');
@@ -41,7 +47,7 @@ assert.equal(G.questAvailable(wq), false);
 S.quests.georgy_arrives = { step: 1, done: true };
 assert.equal(G.questAvailable(wq), true);
 assert.equal(G.completeQuest(wq), true); assert.equal(G.completeQuest(wq), false);
-assert.equal(S.gold, 20 + 30); assert.equal(S.inv.sea_salt, 4); assert.equal(S.flags.jonSeenSaltby, true);
+assert.equal(S.gold, 50); assert.equal(S.inv.sea_salt, 4); assert.equal(S.flags.jonSeenSaltby, true);
 assert.equal(G.sell('sea_salt', 4) > 0, true);
 G.discover('saltby'); G.discover('saltby'); assert.equal(S.discovered.filter(x => x === 'saltby').length, 1);
 assert.ok(G.D.quests.quests.some(x => x.id === 'mark_remembers') && G.D.quests.quests.some(x => x.id === 'georgy_arrives'));
@@ -49,4 +55,44 @@ assert.ok(G.D.quests.quests.some(x => x.id === 'mark_remembers') && G.D.quests.q
 // the original town, camp and shrine are where they were
 assert.equal(W.rows[21][18], 'P'); assert.equal(W.buildings.find(b => b.id === 'store').x, 24);
 assert.deepEqual(W.pois[0], { id: 'shrine', name: 'Shrine of the First Mark', x: 58, y: 20, w: 2, h: 2 });
+
+// Hamish and Pell appear after the right quests, and reward once
+S = fresh(); assert.equal(G.questAvailable(G.quest('hamish_rod')), false);
+S.quests.georgy_arrives = { step: 1, done: true }; assert.equal(G.questAvailable(G.quest('hamish_rod')), true); assert.equal(G.questAvailable(G.quest('pell_mend')), false);
+G.completeQuest(G.quest('hamish_rod')); G.completeQuest(G.quest('hamish_rod')); assert.equal(S.inv.fishing_rod, 1);
+G.completeQuest(G.quest('saltby_welcome')); assert.equal(G.questAvailable(G.quest('pell_mend')), true);
+G.completeQuest(G.quest('pell_mend')); assert.ok(S.magic.entries.includes('white.mend')); assert.equal(G.learnSpell('white.mend'), 'ok');
+
+// fishing: needs the rod, is deterministic with a seeded roll, levels up
+S = fresh(); assert.equal(G.fishOnce().ok, false);
+G.give('fishing_rod'); const seq = [0.1, 0.1, 0.9, 0.9]; let i = 0;
+assert.equal(G.rollCatch(1, () => seq[i++ % 4]), 'mackerel');
+assert.equal(G.rollCatch(1, () => 0.99), null);
+const early = new Set(); for (let k = 0; k < 400; k++) early.add(G.rollCatch(1, Math.random)); assert.ok(!early.has('snapper'), 'no snapper below level 3');
+const xp0 = S.skills.fishing; assert.equal(G.fishOnce(() => 0.1).item, 'mackerel'); assert.ok(S.skills.fishing > xp0); assert.equal(S.inv.mackerel, 1);
+
+// cooking: consumes ingredients, needs level, gives xp
+const kit = G.D.biz.shops.saltby_tavern.kitchen, grill = kit[0], stew = kit[1];
+G.give('sea_salt', 2); assert.equal(G.cook(grill).ok, true); assert.equal(S.inv.grilled_mackerel, 1); assert.equal(S.inv.mackerel || 0, 0); assert.ok(S.skills.cooking > 0);
+assert.equal(G.cook(grill).ok, false, 'out of mackerel'); G.give('snapper'); G.give('grain'); assert.equal(G.cook(stew).ok, false, 'level too low');
+
+// MarkBook: first meeting adds one profile, gains are bounded daily, gifts are capped, 100 is the ceiling
+S = fresh(); let r = G.meet('mina'); assert.equal(r.first, true); assert.equal(r.gain, 2); assert.equal(G.meet('mina').first, false); assert.equal(G.meet('mina').gain, 0, 'repeat talk gives nothing the same day');
+assert.equal(Object.keys(S.markbook.met).length, 1); assert.equal(G.meet('not-a-person').first, false);
+G.give('mackerel', 5); assert.equal(G.giveGift('mina', 'mackerel').liked, true); assert.equal(S.markbook.met.mina.affection, 10);
+assert.equal(G.giveGift('mina', 'mackerel').gain, 2, 'daily cap trims the gain'); assert.equal(G.giveGift('mina', 'mackerel').ok, false, 'cap reached');
+assert.equal(S.markbook.met.mina.affection, 12); G.give('mackerel', 5);
+S.time.day = 2; assert.equal(G.giveGift('mina', 'mackerel').ok, true, 'a new day resets the cap');
+G.give('fishing_rod'); assert.equal(G.giveGift('mina', 'fishing_rod').ok, false, 'quest items cannot be gifted');
+S.markbook.met.mina.affection = 99; S.time.day = 3; G.give('mackerel', 3); G.giveGift('mina', 'mackerel'); assert.equal(S.markbook.met.mina.affection, 100);
+assert.equal(G.stageOf(5), 'Acquaintance'); assert.equal(G.stageOf(45), 'Friend'); assert.equal(G.stageOf(100), 'Max affection');
+
+// MarkBook migration for saves from before it existed
+const old = G.newState('Old', 'Hero', crest); delete old.markbook; old.rev = 1; old.quests.mark_remembers = { step: 3, done: true }; old.quests.georgy_arrives = { step: 1, done: true };
+G.setState(old); assert.ok(G.S.markbook.met.oren && G.S.markbook.met.georgy); assert.equal(G.S.flags.markbookUpgrade, true); assert.equal(G.S.rev, 2);
+
+// every save file name carries the in-game day and time plus the real date and time
+S = fresh(); S.time = { day: 1, min: 14 * 60 + 35 };
+assert.equal(G.saveStamp(), 'Day 1 2:35 pm'); assert.match(G.packetName(), /^codemark-test-day1-235pm-\d{4}-\d\d-\d\d-\d{4}\.json$/);
+const a = G.packetName(); S.time.min = 18 * 60 + 34; assert.notEqual(G.packetName(), a); assert.equal(G.saveStamp(), 'Day 1 6:34 pm'); assert.equal(G.toPacket().summary.gameTime, 'Day 1 6:34 pm');
 console.log('Saltby tests passed.');

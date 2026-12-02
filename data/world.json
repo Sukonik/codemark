@@ -115,28 +115,99 @@
    "id": "saltby_market",
    "name": "Saltby Market",
    "kind": "shop",
-   "x": 86,
+   "x": 85,
    "y": 14,
    "w": 5,
    "h": 4,
    "roof": "#2f6b5d",
    "door": [
-    88,
+    87,
     18
+   ]
+  },
+  {
+   "id": "saltby_fish",
+   "name": "Calderon's Fish Market",
+   "kind": "shop",
+   "x": 90,
+   "y": 14,
+   "w": 4,
+   "h": 4,
+   "roof": "#3f7a86",
+   "door": [
+    91,
+    18
+   ]
+  },
+  {
+   "id": "wayfinders",
+   "name": "The Wayfinders' Lodge",
+   "kind": "hall",
+   "x": 95,
+   "y": 14,
+   "w": 4,
+   "h": 4,
+   "roof": "#6b5a2f",
+   "door": [
+    96,
+    18
+   ],
+   "keeper": "Ines Calloway",
+   "lines": [
+    "The Wayfinders chart roads other people fear. Membership comes later, once the map has more than one road on it.",
+    "Wren used to hold the ledger on that wall. Nobody has moved it."
    ]
   },
   {
    "id": "saltby_tavern",
    "name": "The Briny Cup",
    "kind": "shop",
-   "x": 98,
+   "x": 99,
    "y": 14,
    "w": 5,
    "h": 4,
    "roof": "#6b3a5d",
    "door": [
-    100,
+    101,
     18
+   ]
+  },
+  {
+   "id": "twinfangs",
+   "name": "Twin Fangs Hall",
+   "kind": "hall",
+   "x": 86,
+   "y": 25,
+   "w": 5,
+   "h": 4,
+   "roof": "#7a2f3f",
+   "door": [
+    88,
+    29
+   ],
+   "keeper": "Kaia Marlowe",
+   "lines": [
+    "Dual blades hang on every wall. Nobody here will spar with you yet. Come back when you can hold a blade.",
+    "Guild lessons arrive in a later update."
+   ]
+  },
+  {
+   "id": "harborwatch",
+   "name": "Harbor Watch",
+   "kind": "hall",
+   "x": 96,
+   "y": 25,
+   "w": 4,
+   "h": 3,
+   "roof": "#3f4a6b",
+   "door": [
+    97,
+    28
+   ],
+   "keeper": "Tamsin Wells",
+   "lines": [
+    "A ledger of boats in and out. One page is dated last week and has a torn corner.",
+    "A guard's cot, a kettle, and a map with the smugglers' routes crossed out in three colors."
    ]
   }
  ],
@@ -254,16 +325,32 @@
    23
   ],
   [
-   88,
+   87,
    19
   ],
   [
-   100,
+   101,
    19
   ],
   [
    102,
    21
+  ],
+  [
+   91,
+   19
+  ],
+  [
+   96,
+   19
+  ],
+  [
+   88,
+   30
+  ],
+  [
+   97,
+   29
   ]
  ],
  "spawns": [

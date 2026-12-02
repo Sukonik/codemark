@@ -291,6 +291,10 @@ export class WorldScene extends Phaser.Scene {
         if (r && !r.down) consider({ kind: 'res', ref: r, label: r.cfg.label }, dist(x * T + 16, y * T + 18), 46);
       }
     }
+    if (!best && G.S.inv[G.D.items.fishing.rod] > 0) {   // fishing: stand next to open water with a rod
+      const cx = Math.floor(px / T), cy = Math.floor(py / T), rows = G.D.world.rows;
+      for (let y = cy - 1; y <= cy + 1 && !best; y++) for (let x = cx - 1; x <= cx + 1; x++) if (rows[y]?.[x] === '~') { best = { kind: 'water', label: 'Fish', d: 0 }; break; }
+    }
     this.target = best;
     setAction(best ? best.label : null);
     if (best?.kind === 'res') this.tip(best.ref.cfg.id);
@@ -306,12 +310,23 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'res') return this.gather(t.ref);
     if (t.kind === 'npc') return this.talk(t.ref);
     if (t.kind === 'shrine') return this.touchShrine();
+    if (t.kind === 'water') return this.fish();
     if (t.kind === 'door') {
       const k = t.ref.kind;
       if (k === 'store' || k === 'tavern' || k === 'shop') openShop(t.ref.id);
+      else if (k === 'hall') dialog(t.ref.lines.map(l => [t.ref.keeper, l]));
       else if (k === 'brewery') openBrewery();
       else if (k === 'home') openHome();
     }
+  }
+
+  fish() {
+    this.cooldown = G.D.items.fishing.gapMs;
+    const S = G.S;
+    this.tweens.add({ targets: this.player, y: this.player.y - 4, duration: 90, yoyo: true });
+    const r = G.fishOnce();
+    this.float(S.pos.x, S.pos.y - 44, r.item ? `+1 ${G.item(r.item).name}` : r.msg, r.item ? '#9fd8ee' : '#ccc');
+    refreshHud();
   }
 
   gather(r) {
@@ -362,7 +377,7 @@ export class WorldScene extends Phaser.Scene {
     if (near) this.attack(near.sl); else this.float(S.pos.x, S.pos.y - 40, 'swish', '#ddd');
   }
   castFirst() {
-    const id = G.S.magic.known[0];
+    const id = G.S.magic.known.includes(G.S.magic.active) ? G.S.magic.active : G.S.magic.known[0];
     if (!id) { toast('You have not learned a spell yet. Open Terminal.'); return; }
     const r = this.castSpell(id);
     if (!r.ok) toast(r.lines[0]);
@@ -371,6 +386,14 @@ export class WorldScene extends Phaser.Scene {
     const r = tryCast(id);
     if (!r.ok) return r;
     const S = G.S, sp = r.spell;
+    if (sp.heal) {   // White Magic: a cool wave that closes wounds
+      const before = S.hp; S.hp = Math.min(S.maxHp, S.hp + sp.heal);
+      const wave = this.add.circle(S.pos.x, S.pos.y - 8, 10, 0xbfe6ff, 0.35).setStrokeStyle(3, 0xffffff).setDepth(7000);
+      this.tweens.add({ targets: wave, radius: 46, alpha: 0, duration: 520, onComplete: () => wave.destroy() });
+      this.float(S.pos.x, S.pos.y - 44, `+${S.hp - before}`, '#9fe0ff');
+      G.logEvent(`Cast ${sp.name}`); refreshHud(); refreshMana();
+      return { ...r, lines: [...r.lines, `Health restored: ${S.hp - before}`] };
+    }
     // Flamewheel: a ring of flame that burns every enemy near you
     const ring = this.add.circle(S.pos.x, S.pos.y - 8, 12, 0xff8a30, 0.35).setStrokeStyle(4, 0xffd36a).setDepth(7000);
     this.tweens.add({ targets: ring, radius: sp.radius, alpha: 0, duration: 420, onComplete: () => ring.destroy() });
@@ -391,6 +414,9 @@ export class WorldScene extends Phaser.Scene {
   }
 
   talk(n) {
+    const m = G.meet(n.id);
+    if (m.first) toast(`MarkBook: you met ${n.name}`, 'gold');
+    if (m.gain) this.float(n.s.x, n.s.y - 44, `+${m.gain} ♥`, '#ff9db4');
     if (n.quest === 'mark_remembers') return this.orenTalk(n);
     if (n.quest) return this.questTalk(n);
     n.i = ((n.i ?? -1) + 1) % n.lines.length;

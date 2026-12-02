@@ -34,7 +34,8 @@ Live: https://sukonik.github.io/codemark/ · Lore: https://github.com/Sukonik/Ru
   `versions/versions.json`, add screenshots to `docs/screenshots/<v>/`, add the
   row to the README versions table (Source = the release commit link), then push.
   Tags are optional; this environment can't push them, so link commits.
-- **No dependencies beyond `lib/phaser.min.js`.** Keep it static files.
+- **No dependencies beyond `lib/phaser.min.js`.** Keep it static files. Tailwind, shadcn/ui and Base UI need React or a build step, so CodeMark Royal UI borrows their ideas in plain CSS and JS instead (`docs/royal-ui.md`).
+- **Characters come from `docs/lore/characters.json`.** Use registry names and roles for NPCs; mark any new character `proposed: true` in `data/npcs.json` and list it in the guide.
 - **Canon rule (from RubyPlotLab):** lore you write is DRAFT until Nate reviews
   it. Don't present invented lore as canon.
 - **Writing style for player-facing text:** conversational and direct, no em dashes.
@@ -50,6 +51,9 @@ Live: https://sukonik.github.io/codemark/ · Lore: https://github.com/Sukonik/Ru
 | `js/world.js` | Phaser scene: map, movement, gathering, combat, NPCs, light |
 | `js/ui.js` | DOM UI: title, crest creator, HUD, dialog, menus, shops |
 | `js/crest.js` | Crest data → SVG |
+| `js/controls.js` | Keyboard bindings (Z magic, X weapon, C build, J followers, K/L custom), saved in `S.controls` |
+| `js/terminal.js` | The Terminal: allowlisted commands, no eval, no network |
+| `js/royal.js` + `css/royal.css` | CodeMark Royal UI: tokens, `r-*` components, accessible tabs and dialog (plain CSS and JS; see `docs/royal-ui.md`) |
 | `js/textures.js` | All sprites drawn in code (swap for real art under the same keys) |
 
 ## Run and test

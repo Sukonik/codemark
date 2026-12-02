@@ -8,9 +8,16 @@
   {"id": "shard", "name": "Shard of the First Mark", "value": 0, "color": "#9fd4ff", "quest": true},
   {"id": "jumpdrive", "name": "USB-C JumpDrive", "value": 0, "color": "#7fd6ff", "quest": true},
   {"id": "shashlik",  "name": "Georgy's Shashlik", "value": 6, "color": "#c4673a", "use": {"heal": 12, "label": "Eat"}},
-  {"id": "sea_salt",  "name": "Sea salt", "value": 7, "color": "#e8eef2"}
+  {"id": "sea_salt",  "name": "Sea salt", "value": 7, "color": "#e8eef2"},
+  {"id": "fishing_rod", "name": "Hamish's fishing rod", "value": 0, "color": "#a07a4a", "quest": true},
+  {"id": "mackerel",  "name": "Mackerel", "value": 6, "color": "#6fa3b8"},
+  {"id": "snapper",   "name": "Red snapper", "value": 12, "color": "#d9604a"},
+  {"id": "old_boot",  "name": "Old boot", "value": 1, "color": "#6a5a48"},
+  {"id": "grilled_mackerel", "name": "Grilled mackerel", "value": 12, "color": "#c98a4a", "use": {"heal": 18, "label": "Eat"}},
+  {"id": "snapper_stew", "name": "Snapper stew", "value": 22, "color": "#c4573a", "use": {"heal": 32, "label": "Eat"}}
  ],
- "resources": {
+ "fishing": {"rod": "fishing_rod", "xp": 10, "chance": 0.62, "gapMs": 1200, "catch": [{"item": "mackerel", "w": 60}, {"item": "snapper", "w": 22, "minLevel": 3}, {"item": "old_boot", "w": 10}]},
+  "resources": {
   "T": {"id": "tree",  "label": "Chop",    "skill": "woodcutting", "item": "logs",  "xp": 12, "respawn": 45, "chance": 0.55},
   "R": {"id": "rock",  "label": "Mine",    "skill": "mining",      "item": "ore",   "xp": 16, "respawn": 70, "chance": 0.45},
   "W": {"id": "wheat", "label": "Harvest", "skill": "farming",     "item": "grain", "xp": 8,  "respawn": 30, "chance": 0.8}
