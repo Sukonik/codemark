@@ -355,7 +355,7 @@ Each PR is stacked on the previous one, opened as a draft, and tracked by a GitH
 | PR | Update | New playable location |
 |----|--------|-----------------------|
 | 1 | Emberwell Update (v0.3) | Wayfarers' Rest camp: Georgy, JumpDrive, Terminal, Flamewheel |
-| 2 | Saltby | Town 2 |
+| 2 | Saltby | Town 2: harbor, market, tavern, Wren's quest, first Jon trace |
 | 3 | Cairn | Town 3 |
 | 4 | The Gloomwild | Toxic Jungle |
 | 5 | Aldermark | Kingdom 1 |
