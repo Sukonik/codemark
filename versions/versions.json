@@ -4,7 +4,7 @@
    "version": "v0.6",
    "name": "Rest & Land Update",
    "date": "2026-12-02",
-   "commit": "PENDING",
+   "commit": "5dacc14",
    "summary": "Every town now has an inn, plots are marked with signposts, and Saltby and Cairn have more room between their buildings.",
    "highlights": [
     "Signposts: every land plot has a sign you can read for its size, price, seller and what it needs",
