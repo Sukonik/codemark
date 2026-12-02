@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CODEMARK versions</title>
+<link rel="icon" href="../docs/brand/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a house chronicle; each release is an entry in the book of arms.
+IDEA: a ledger of eras, newest on top, every one still playable.
+PICTURE: each version's own screenshots in a sideways strip.
+COLOUR and TYPE: the game's forest ink, bone and heraldic gold. Cinzel + Alegreya Sans.
+LAYOUT: one column of version cards, play buttons first, gallery under.
+*/
+:root{color-scheme:dark;--bg:#121a16;--panel:#1b2520;--panel2:#24302a;--line:#3a4a40;--ink:#efe6d2;--mute:#b9ae96;--gold:#e8c15a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#2c3b2f 0%,#121a16 55%,#0b0f0d 100%) fixed;color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+h1,h2{font-family:Cinzel,serif;margin:0;line-height:1.05;text-wrap:balance}
+.wrap{max-width:980px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) max(5vw,16px) 64px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+header h1{font-size:clamp(34px,7vw,52px);color:var(--gold);font-weight:800;letter-spacing:.03em}
+header p{margin:8px 0 0;color:var(--mute);max-width:52ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;white-space:nowrap}
+.primary{background:linear-gradient(#c8a046,#a9822e);color:#1c140a;box-shadow:inset 0 1px 0 #f6dc93,0 2px 0 #5c4416}
+.ghost{border:1px solid var(--line);color:var(--ink);background:#ffffff08}
+.ghost:hover{background:#ffffff14}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:22px}
+.card.latest{border-color:#e8c15a88}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.tag{display:inline-block;font-weight:700;font-size:14px;color:#1c140a;background:var(--gold);border-radius:999px;padding:2px 10px;margin-right:8px;vertical-align:3px}
+.tag.old{background:var(--panel2);color:var(--mute);border:1px solid var(--line)}
+.card h2{font-size:clamp(24px,4vw,32px);margin-top:8px}
+.meta{color:var(--mute);font-size:15px;margin-top:4px}
+.summary{margin:12px 0 8px}
+ul.hl{margin:0 0 14px;padding-left:20px;color:var(--ink)}
+ul.hl li{margin:3px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin-top:6px}
+.strip a{flex:0 0 auto;scroll-snap-align:start;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0e1411}
+.strip img{display:block;height:180px;width:auto}
+.strip-nav{display:flex;gap:8px;justify-content:flex-end}
+.strip-nav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#ffffff08;color:var(--ink);font-size:20px;cursor:pointer}
+.strip-nav button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.how{color:var(--mute);font-size:15px;border-top:1px solid var(--line);padding-top:18px}
+.err{color:#ff9d8f}
+@media(max-width:600px){.strip img{height:140px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>CODEMARK versions</h1>
+      <p>Every release stays playable. Pick one to play it exactly as it was. Each version keeps its own save, so trying an old one never touches your current house.</p>
+    </div>
+    <a class="btn primary" href="../">Play the latest</a>
+  </header>
+  <main id="list"><p class="meta">Loading versions…</p></main>
+  <p class="how">Moving a house between versions: open Menu › Save in one version, copy the save, then load it from the title screen of the other. Newer versions upgrade old saves. Older versions may not understand newer ones.
+  Source for every release is on <a href="https://github.com/Sukonik/codemark">GitHub</a>.</p>
+</div>
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const list = document.getElementById('list');
+  const card = (v, i) => {
+    const latest = i === 0;
+    const shots = (v.screenshots || []).map(f => {
+      const src = `../docs/screenshots/${encodeURIComponent(v.version)}/${encodeURIComponent(f)}`;
+      return `<a href="${src}"><img src="${src}" alt="${esc(v.version + ' ' + f.replace(/\.\w+$/, '').replace(/-/g, ' '))}" loading="lazy"></a>`;
+    }).join('');
+    const base = encodeURIComponent(v.version);
+    return `<section class="card${latest ? ' latest' : ''}" id="${esc(v.version.replace(/\./g, '-'))}">
+      <div class="top"><div>
+        <span class="tag${latest ? '' : ' old'}">${latest ? 'Latest' : 'Archived'}</span><span class="meta">${esc(v.date)} · commit ${esc(v.commit)}</span>
+        <h2>${esc(v.version)} · ${esc(v.name)}</h2>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="${base}/">Play ${esc(v.version)}</a>
+        ${v.mobile ? `<a class="btn ghost" href="${base}/m/">Phone</a>` : ''}
+        <a class="btn ghost" href="https://github.com/Sukonik/codemark/tree/${encodeURIComponent(v.commit)}">Source</a>
+      </div></div>
+      <p class="summary">${esc(v.summary)}</p>
+      <ul class="hl">${(v.highlights || []).map(h => `<li>${esc(h)}</li>`).join('')}</ul>
+      ${shots ? `<div class="strip" tabindex="0" aria-label="${esc(v.version)} screenshots">${shots}</div>
+        <div class="strip-nav"><button type="button" data-dir="-1" aria-label="Previous screenshots">‹</button><button type="button" data-dir="1" aria-label="Next screenshots">›</button></div>` : ''}
+    </section>`;
+  };
+  fetch('versions.json').then(r => r.json()).then(d => {
+    list.innerHTML = d.versions.map(card).join('');
+  }).catch(() => { list.innerHTML = '<p class="err">Could not load the version list.</p>'; });
+  list.addEventListener('click', e => {
+    const b = e.target.closest('[data-dir]'); if (!b) return;
+    const strip = b.parentElement.previousElementSibling;
+    strip.scrollBy({ left: strip.clientWidth * 0.8 * Number(b.dataset.dir), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  list.addEventListener('keydown', e => {
+    const s = e.target.closest('.strip'); if (!s) return;
+    if (e.key === 'ArrowRight') s.scrollBy({ left: 240 });
+    if (e.key === 'ArrowLeft') s.scrollBy({ left: -240 });
+  });
+}
+</script>
+</body>
+</html>

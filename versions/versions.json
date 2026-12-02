@@ -1,0 +1,60 @@
+{
+ "versions": [
+  {
+   "version": "v0.2",
+   "name": "Brewery Management",
+   "date": "2026-12-01",
+   "commit": "25cb918",
+   "summary": "The brewery becomes a real business, the game gets proper phone controls, and saves travel between devices.",
+   "highlights": [
+    "Hire a manager who buys grain, runs the vats and sells at dawn for a 10% cut",
+    "Hire up to 4 staff, each raising your sale price by 10%, with a daily profit report",
+    "Mobile version at /m/ with a floating joystick, glass buttons and landscape layout",
+    "Send your save by text or email as a link, a code or a named file",
+    "A dated play log, and old saves upgrade automatically when they load",
+    "Every version is archived and playable from the versions page"
+   ],
+   "screenshots": [
+    "title.jpg",
+    "town.jpg",
+    "brewery-management.jpg",
+    "brewery-vats.jpg",
+    "brewery-banner.jpg",
+    "mining.jpg",
+    "combat.jpg",
+    "bag.jpg",
+    "save-packet.jpg",
+    "mara.jpg",
+    "bram.jpg",
+    "hall.jpg"
+   ],
+   "mobile": true
+  },
+  {
+   "version": "v0.1",
+   "name": "First Slice",
+   "date": "2026-12-01",
+   "commit": "1cbbdb7",
+   "summary": "The first playable CODEMARK: found a house, design your crest and make a living in Emberwell Vale.",
+   "highlights": [
+    "Crest creator with shields, divisions, colours and charges",
+    "Six skills with no classes: Melee, Woodcutting, Mining, Farming, Brewing, Commerce",
+    "The Old Brewery: buy it, feed it grain, earn while you're away",
+    "Deeds that add marks to your crest",
+    "The Mark Remembers quest and Lumen the light familiar",
+    "Day and night, and Packet save files"
+   ],
+   "screenshots": [
+    "title.jpg",
+    "crest-creator.jpg",
+    "town.jpg",
+    "night.jpg",
+    "wilds.jpg",
+    "brewery.jpg",
+    "crest-deeds.jpg",
+    "phone.jpg"
+   ],
+   "mobile": false
+  }
+ ]
+}

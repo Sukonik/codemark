@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" width="200" height="240" role="img" aria-label="CODEMARK crest: a quartered cyan and white shield bearing a maroon crown ">
+  <defs>
+    <clipPath id="s"><path d="M10 8 H90 V55 C90 85 70 102 50 114 C30 102 10 85 10 55 Z"/></clipPath>
+    <linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+  </defs>
+  <g clip-path="url(#s)">
+    <rect width="100" height="120" fill="#f4f1ea"/>
+    <rect width="50" height="58" fill="#19b3c8"/>
+    <rect x="50" y="58" width="50" height="62" fill="#19b3c8"/>
+    <g fill="#7a1f2b" stroke="#f4f1ea" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M29 70 L31 46 L41 57 L50 39 L59 57 L69 46 L71 70 Z"/>
+      <rect x="29" y="74" width="42" height="7"/>
+    </g>
+    <rect width="100" height="120" fill="url(#sh)"/>
+  </g>
+  <path d="M10 8 H90 V55 C90 85 70 102 50 114 C30 102 10 85 10 55 Z" fill="none" stroke="#7a1f2b" stroke-width="5.5"/>
+  <path d="M10 8 H90 V55 C90 85 70 102 50 114 C30 102 10 85 10 55 Z" fill="none" stroke="#f4f1ea" stroke-width="1.2" opacity=".9" transform="translate(50 60) scale(.91) translate(-50 -60)"/>
+</svg>

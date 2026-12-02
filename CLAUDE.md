@@ -27,6 +27,13 @@ Live: https://sukonik.github.io/codemark/ · Lore: https://github.com/Sukonik/Ru
   a copyable code, and a named file (`codemark-<house>-day<N>-<date>.json`, summary
   header first). `S.log` is the play history (`G.logEvent(text)`), shown in the Log tab;
   the link keeps only the last 10 lines, the file keeps all.
+- **Versions are never erased.** `versions/<v>/` holds a frozen, playable copy of
+  every release (own save key, "Archived" badge). Never edit those folders. To
+  release: bump `js/version.js`, run the save test, run
+  `python3 tools/snapshot_version.py <v> --name "<name>"`, fill in
+  `versions/versions.json`, add screenshots to `docs/screenshots/<v>/`, add the
+  row to the README versions table (Source = the release commit link), then push.
+  Tags are optional; this environment can't push them, so link commits.
 - **No dependencies beyond `lib/phaser.min.js`.** Keep it static files.
 - **Canon rule (from RubyPlotLab):** lore you write is DRAFT until Nate reviews
   it. Don't present invented lore as canon.

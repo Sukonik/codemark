@@ -1,0 +1,18 @@
+{
+ "items": [
+  {"id": "logs",  "name": "Logs",          "value": 3, "color": "#8a5a32"},
+  {"id": "ore",   "name": "Copper ore",    "value": 5, "color": "#c07a3e"},
+  {"id": "grain", "name": "Grain",         "value": 2, "color": "#d9b54a"},
+  {"id": "ale",   "name": "Ale",           "value": 8, "color": "#b5823a"},
+  {"id": "gel",   "name": "Slime gel",     "value": 4, "color": "#7cc46a"},
+  {"id": "shard", "name": "Shard of the First Mark", "value": 0, "color": "#9fd4ff", "quest": true}
+ ],
+ "resources": {
+  "T": {"id": "tree",  "label": "Chop",    "skill": "woodcutting", "item": "logs",  "xp": 12, "respawn": 45, "chance": 0.55},
+  "R": {"id": "rock",  "label": "Mine",    "skill": "mining",      "item": "ore",   "xp": 16, "respawn": 70, "chance": 0.45},
+  "W": {"id": "wheat", "label": "Harvest", "skill": "farming",     "item": "grain", "xp": 8,  "respawn": 30, "chance": 0.8}
+ },
+ "enemies": {
+  "slime": {"name": "Slime", "hp": 7, "damage": 2, "speed": 38, "xp": 18, "drop": "gel", "dropChance": 0.7}
+ }
+}
