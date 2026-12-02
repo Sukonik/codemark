@@ -2,91 +2,91 @@
  "name": "Emberwell Vale",
  "region": "Frontier",
  "tile": 32,
- "width": 112,
+ "width": 124,
  "height": 78,
  "spawn": [
   18,
   21
  ],
  "rows": [
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-  "TT...............................~~~.......,,.................TT..............TT........................~~~~~~~~",
-  "TT...............................~~~...T,,,,,....,,....,,,,...TT.......T.T....TT.T.................R....~~~~~~~~",
-  "TT.....sssssssss..:..sssssssss...~~~..,,,,,.....RRT,R..,,,,,,,TT...T..........TT........................~~~~~~~~",
-  "TT.....sWWWWWWWs..:..sWWWWWWWs....~~~..,,,,..T.........,T,,,,,TT............T.TT..T...T......T....T.....~~~~~~~~",
-  "TT.....sWWWWWWWs..:..sWWWWWWWs....~~~.........T...........,,,,TT.T............TT........................~~~~~~~~",
-  "TT.....sWWWWWWWs..:..sWWWWWWWs....~~~.T........R..............TTT.............TT.....T..................~~~~~~~~",
-  "TT.....sWWWWWWWs..:..sWWWWWWWs....~~~.TT......T,,,TRR.,,,.....TT..........T..TTT....R...................~~~~~~~~",
-  "TT.....sssssssss..:..sssssssss....~~~.......RRR,,,,.R.,,,,,...TT......T..T....TT..............:.........~~~~~~~~",
-  "TTTT..............:..............~~~...,,,.....,,,RR,.........TT..............TT..............:.........~~~~~~~~",
-  "TT.T..............:..............~~~...T,,..T,T,,,.,,.........TT..............TT..............:.........~~~~~~~~",
-  "TT..T.............:..............~~~..,,......................TT....T.........TT..............:.........~~~~~~~~",
-  "TT.T..............:..............~~~.....T.T.......T....,,,...TT.......T......TT..............:.........~~~~~~~~",
-  "TT..T.............:..............~~~....,,,,.....T....T.,,,...TT...T...T......TT..............:.........~~~~~~~~",
-  "TT.T..............:...............~~~...,,,T..........TT,,,...TT..............TT..............:.........~~~~~~~~",
-  "TTTTTT............:...............~~~...,,,,...T......T..,,,T.TT..............TT..............:.........~~~~~~~~",
-  "TTT...............:...............~~~.........................TT..............TT..............:.........~~~~~~~~",
-  "TT..T.........PPPPPPPPP...........~~~.........................TT..............TT..........PPPPPPPPP.....~~~~~~~~",
-  "TT............PPPPPPPPP...........~~~.....................................................PPPPPPPPP.....~~~~~~~~",
-  "TT............PPPPPPPPP..........====..............................PPPPP..................PPPPPPPPP.....~~~~~~~~",
-  "TT.TTT..::::::PPPPPPPPP:::::::::::::::::::::::::::::::.::::::::::::PPPPP::::::::::::::::::PPPPPPPPP:::.=======~~",
-  "TT............PPPPPPPPP..........====..............,,,.............PPPPP..................PPPPPPPPP.....~~~~~~~~",
-  "TT.T..........PPPPPPPPP..........~~~.......,,......,,.....................................PPPPPPPPP.....~~~~~~~~",
-  "TT..TT........PPPPPPPPP..........~~~..T....,,T...T.,,.........TT..............TT..........PPPPPPPPP.....~~~~~~~~",
-  "TTTTT.............:...............~~~......,,,T..,T,..........TT..............TT...T..........:.........~~~~~~~~",
-  "TTTTT.............:...............~~~.......,,,..,,,.,,.......TT..............TT...T..........:.........~~~~~~~~",
-  "TT.T..............:...............~~~................,,,,..T..TT..............TT.T............:.........~~~~~~~~",
-  "TT.T..............:...............~~~.....T...........,T,.....TT.........T....TT..............:.........~~~~~~~~",
-  "TT.T.T............:...............~~~.,,,,..........,,,T,,....TT..............TT..............:.........~~~~~~~~",
-  "TT..T.............:..............~~~..,,,T,,.,,,,,..,,,,,,....TT..............TTT.............:.........~~~~~~~~",
-  "TT...T............:..............~~~..,,,R,RRTTT,.............TT.T...T........TT.T............:.........~~~~~~~~",
-  "TTT...............:..............~~~...T.T...,,,RR............TT............TTTT..............:.........~~~~~~~~",
-  "TTT.TT............:..............~~~..................T.......TT..............TT..T...........:.........~~~~~~~~",
-  "TTTT.T............:..............~~~.....,,................T..TT..............TT....T.........:.........~~~~~~~~",
-  "TTTTTT....TT.T......T.....T.T.....~~~.T..,R..T,,,R............TT.......T....T.TT..............:.........~~~~~~~~",
-  "TTTTTT..T.T.........T......TT.....~~~..T,,,R.RRR.R............TT.............TTT..T......T.T..:..T......~~~~~~~~",
-  "TTTT.T.T.T............T.TTT.......~~~..,,R,,...R,R..,,........TT.T............TT..............:.........~~~~~~~~",
-  "TT.TTTTTT.TT.T......T....T...T....~~~..,,,,,..,,,,,.,,........TT......TT......TT..............:....T....~~~~~~~~",
-  "TTT.T.TT.....T....................~~~...,,,,,,..,,,...........TT..............TT........T.....:..R......~~~~~~~~",
-  "TT.T.T....T..T...........T..T....~~~............,,,...........TT.............TTT.......T.....T:.........~~~~~~~~",
-  "TT.TTTTT...T....T...T...T...T....~~~..........,,,,......,,,,..TT..............TT..............:.........~~~~~~~~",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..:..TTTTTTTTTTTTTTT",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..:..TTTTTTTTTTTTTTT",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..:..HHHHHHHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..:..HHHHHHHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.R:..HHHHHHHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..:.RHHHHHHHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHRR:..HHHHHHHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHR.:.RHHHHHHHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............:..............HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............:..............HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............:..............HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............:..............HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............:..............HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............:..............HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............:..............HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......PPPPPPPPPPP.........HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......PPPPPPPPPPP.........HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......PPPPPPPPPPP.........HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......PPPPPPPPPPP.........HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH....:::PPPPPPPPPPP:::......HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......PPPPPPPPPPP.........HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......PPPPPPPPPPP.........HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......PPPPPPPPPPP.........HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......PPPPPPPPPPP.........HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............:..............HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............:..............HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............:..............HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............:..............HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............:..............HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............:..............HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............:..............HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...R...RR.RRR..R.R.RRRRR...HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..RR.R.RRRRRRRR..R.RR..R...HHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH"
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT...............................~~~.......,,.................TT..............TT......................................~~~~~~",
+  "TT...............................~~~...T,,,,,....,,....,,,,...TT.......T.T....TT.T.................R..................~~~~~~",
+  "TT.....sssssssss..:..sssssssss...~~~..,,,,,.....RRT,R..,,,,,,,TT...T..........TT......................................~~~~~~",
+  "TT.....sWWWWWWWs..:..sWWWWWWWs....~~~..,,,,..T.........,T,,,,,TT............T.TT..T...T......T....T...................~~~~~~",
+  "TT.....sWWWWWWWs..:..sWWWWWWWs....~~~.........T...........,,,,TT.T............TT......................................~~~~~~",
+  "TT.....sWWWWWWWs..:..sWWWWWWWs....~~~.T........R..............TTT.............TT.....T................................~~~~~~",
+  "TT.....sWWWWWWWs..:..sWWWWWWWs....~~~.TT......T,,,TRR.,,,.....TT..........T..TTT....R.................................~~~~~~",
+  "TT.....sssssssss..:..sssssssss....~~~.......RRR,,,,.R.,,,,,...TT......T..T....TT..............:.......................~~~~~~",
+  "TTTT..............:..............~~~...,,,.....,,,RR,.........TT..............TT..............:.......................~~~~~~",
+  "TT.T..............:..............~~~...T,,..T,T,,,.,,.........TT..............TT..............:.......................~~~~~~",
+  "TT..T.............:..............~~~..,,......................TT....T.........TT..............:.......................~~~~~~",
+  "TT.T..............:..............~~~.....T.T.......T....,,,...TT.......T......TT..............:.......................~~~~~~",
+  "TT..T.............:..............~~~....,,,,.....T....T.,,,...TT...T...T......TT..............:.......................~~~~~~",
+  "TT.T..............:...............~~~...,,,T..........TT,,,...TT..............TT..............:.......................~~~~~~",
+  "TTTTTT............:...............~~~...,,,,...T......T..,,,T.TT..............TT..............:.......................~~~~~~",
+  "TTT...............:...............~~~.........................TT..............TT..............:.......................~~~~~~",
+  "TT..T.........PPPPPPPPP...........~~~.........................TT..............TT..........PPPPPPPPP...................~~~~~~",
+  "TT............PPPPPPPPP...........~~~.....................................................PPPPPPPPP...................~~~~~~",
+  "TT............PPPPPPPPP..........====..............................PPPPP..................PPPPPPPPP...................~~~~~~",
+  "TT.TTT..::::::PPPPPPPPP:::::::::::::::::::::::::::::::.::::::::::::PPPPP::::::::::::::::::PPPPPPPPP:::::::::::::::::.=======",
+  "TT............PPPPPPPPP..........====..............,,,.............PPPPP..................PPPPPPPPP...................~~~~~~",
+  "TT.T..........PPPPPPPPP..........~~~.......,,......,,.....................................PPPPPPPPP...................~~~~~~",
+  "TT..TT........PPPPPPPPP..........~~~..T....,,T...T.,,.........TT..............TT..........PPPPPPPPP...................~~~~~~",
+  "TTTTT.............:...............~~~......,,,T..,T,..........TT..............TT..............:.......................~~~~~~",
+  "TTTTT.............:...............~~~.......,,,..,,,.,,.......TT..............TT..............:.......................~~~~~~",
+  "TT.T..............:...............~~~................,,,,..T..TT..............TT..............:.......................~~~~~~",
+  "TT.T..............:...............~~~.....T...........,T,.....TT.........T....TT..............:.......................~~~~~~",
+  "TT.T.T............:...............~~~.,,,,..........,,,T,,....TT..............TT..............:.......................~~~~~~",
+  "TT..T.............:..............~~~..,,,T,,.,,,,,..,,,,,,....TT..............TTT.............:.......................~~~~~~",
+  "TT...T............:..............~~~..,,,R,RRTTT,.............TT.T...T........TT..............:.......................~~~~~~",
+  "TTT...............:..............~~~...T.T...,,,RR............TT............TTTT..............:.......................~~~~~~",
+  "TTT.TT............:..............~~~..................T.......TT..............TT..............:.......................~~~~~~",
+  "TTTT.T............:..............~~~.....,,................T..TT..............TT....T.........:.......................~~~~~~",
+  "TTTTTT....TT.T......T.....T.T.....~~~.T..,R..T,,,R............TT.......T....T.TT..............:.......................~~~~~~",
+  "TTTTTT..T.T.........T......TT.....~~~..T,,,R.RRR.R............TT.............TTT..T......T.T..:..T....................~~~~~~",
+  "TTTT.T.T.T............T.TTT.......~~~..,,R,,...R,R..,,........TT.T............TT..............:.......................~~~~~~",
+  "TT.TTTTTT.TT.T......T....T...T....~~~..,,,,,..,,,,,.,,........TT......TT......TT..............:....T..................~~~~~~",
+  "TTT.T.TT.....T....................~~~...,,,,,,..,,,...........TT..............TT........T.....:..R....................~~~~~~",
+  "TT.T.T....T..T...........T..T....~~~............,,,...........TT.............TTT.......T.....T:.......................~~~~~~",
+  "TT.TTTTT...T....T...T...T...T....~~~..........,,,,......,,,,..TT..............TT..............:.......................~~~~~~",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..:..TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..:..TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..:..HHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..:..HHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.R:..HHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..:.RHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHRR:..HHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHR.:.RHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:........................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:........................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:........................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:........................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:........................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:........................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:........................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP...................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP...................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP...................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP...................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH:::::::::::::::::::PPPPPPPPPPP:::::::::::::::::::HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP...................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP...................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP...................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP...................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:........................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:........................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:........................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:........................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:........................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:........................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:........................HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......R.RR..R...RRR..R.R..R....R....R..R.RR.....HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......R.RR.R...R.R.R.RR.RR.R..R....RR.R.R.R.....HHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH"
  ],
  "buildings": [
   {
@@ -149,13 +149,13 @@
    "id": "saltby_market",
    "name": "Saltby Market",
    "kind": "shop",
-   "x": 85,
+   "x": 82,
    "y": 14,
    "w": 5,
    "h": 4,
    "roof": "#2f6b5d",
    "door": [
-    87,
+    84,
     18
    ]
   },
@@ -163,13 +163,13 @@
    "id": "saltby_fish",
    "name": "Calderon's Fish Market",
    "kind": "shop",
-   "x": 90,
+   "x": 89,
    "y": 14,
    "w": 4,
    "h": 4,
    "roof": "#3f7a86",
    "door": [
-    91,
+    90,
     18
    ]
   },
@@ -178,13 +178,13 @@
    "name": "The Wayfinders' Lodge",
    "kind": "guild",
    "guild": "wayfinders",
-   "x": 95,
+   "x": 96,
    "y": 14,
    "w": 4,
    "h": 4,
    "roof": "#6b5a2f",
    "door": [
-    96,
+    97,
     18
    ],
    "keeper": "Ines Calloway",
@@ -197,14 +197,28 @@
    "id": "saltby_tavern",
    "name": "The Briny Cup",
    "kind": "shop",
-   "x": 99,
+   "x": 103,
    "y": 14,
    "w": 5,
    "h": 4,
    "roof": "#6b3a5d",
    "door": [
-    101,
+    105,
     18
+   ]
+  },
+  {
+   "id": "saltby_baths",
+   "name": "Tidewater Baths",
+   "kind": "shop",
+   "x": 111,
+   "y": 14,
+   "w": 4,
+   "h": 3,
+   "roof": "#3f7a7a",
+   "door": [
+    112,
+    17
    ]
   },
   {
@@ -212,14 +226,14 @@
    "name": "Twin Fangs Hall",
    "kind": "guild",
    "guild": "twinfangs",
-   "x": 86,
-   "y": 25,
+   "x": 83,
+   "y": 26,
    "w": 5,
    "h": 4,
    "roof": "#7a2f3f",
    "door": [
-    88,
-    29
+    85,
+    30
    ],
    "keeper": "Kaia Marlowe",
    "lines": [
@@ -230,39 +244,35 @@
   {
    "id": "harborwatch",
    "name": "Harbor Watch",
-   "kind": "hall",
-   "x": 96,
-   "y": 25,
+   "kind": "shop",
+   "x": 98,
+   "y": 26,
    "w": 4,
    "h": 3,
    "roof": "#3f4a6b",
    "door": [
-    97,
-    28
+    99,
+    29
    ],
-   "keeper": "Tamsin Wells",
-   "lines": [
-    "A ledger of boats in and out. One page is dated last week and has a torn corner.",
-    "A guard's cot, a kettle, and a map with the smugglers' routes crossed out in three colors."
-   ]
+   "keeper": "Tamsin Wells"
   },
   {
    "id": "rochefort",
    "name": "Rochefort Warehouse",
    "kind": "hall",
-   "x": 96,
-   "y": 30,
+   "x": 105,
+   "y": 26,
    "w": 4,
    "h": 3,
    "roof": "#5a4a3a",
    "door": [
-    97,
-    33
+    106,
+    29
    ],
    "keeper": "Bastien Rochefort",
    "lines": [
     "My deed for this warehouse is older than the dock records. Nobody has ever made that argument stick.",
-    "I sell lots to people who plan to stay. Open your Construction menu inside Saltby and have a look at the shoreline.",
+    "I sell lots to people who plan to stay. Look for the signposts, or open your Construction menu inside Saltby.",
     "No charter needed here. I answer to nobody's guild."
    ]
   },
@@ -271,13 +281,13 @@
    "name": "The Stonebound",
    "kind": "guild",
    "guild": "stonebound",
-   "x": 84,
+   "x": 72,
    "y": 52,
    "w": 5,
    "h": 4,
    "roof": "#5a5f66",
    "door": [
-    86,
+    74,
     56
    ],
    "keeper": "Orrin Slate",
@@ -290,13 +300,27 @@
    "id": "cairn_yard",
    "name": "Stonebound Yard",
    "kind": "shop",
-   "x": 90,
+   "x": 79,
    "y": 52,
    "w": 4,
    "h": 4,
    "roof": "#7a6a4a",
    "door": [
-    91,
+    80,
+    56
+   ]
+  },
+  {
+   "id": "cairn_inn",
+   "name": "The Deep Seam Inn",
+   "kind": "shop",
+   "x": 85,
+   "y": 52,
+   "w": 5,
+   "h": 4,
+   "roof": "#7a4a2f",
+   "door": [
+    87,
     56
    ]
   },
@@ -305,13 +329,13 @@
    "name": "The Red Axe",
    "kind": "guild",
    "guild": "redaxe",
-   "x": 96,
+   "x": 97,
    "y": 52,
    "w": 5,
    "h": 4,
    "roof": "#8a2f2a",
    "door": [
-    98,
+    99,
     56
    ],
    "keeper": "Tova Grimsdottir",
@@ -324,13 +348,27 @@
    "id": "cairn_canteen",
    "name": "Copperpot Canteen",
    "kind": "shop",
-   "x": 102,
+   "x": 104,
    "y": 52,
    "w": 5,
    "h": 4,
    "roof": "#b86a2a",
    "door": [
-    104,
+    106,
+    56
+   ]
+  },
+  {
+   "id": "cairn_dorm",
+   "name": "Stonebound Dormitory",
+   "kind": "shop",
+   "x": 111,
+   "y": 52,
+   "w": 5,
+   "h": 4,
+   "roof": "#5a5f66",
+   "door": [
+    113,
     56
    ]
   },
@@ -338,13 +376,13 @@
    "id": "cairn_tools",
    "name": "Second Edge Tools",
    "kind": "shop",
-   "x": 84,
+   "x": 76,
    "y": 67,
    "w": 4,
    "h": 4,
    "roof": "#3f5a6b",
    "door": [
-    85,
+    77,
     71
    ]
   },
@@ -352,13 +390,13 @@
    "id": "cairn_hive",
    "name": "Kettering Hives",
    "kind": "shop",
-   "x": 89,
+   "x": 83,
    "y": 67,
    "w": 4,
    "h": 4,
    "roof": "#c9a02a",
    "door": [
-    90,
+    84,
     71
    ]
   },
@@ -366,13 +404,13 @@
    "id": "cairn_shafthouse",
    "name": "Mine Gate",
    "kind": "hall",
-   "x": 96,
+   "x": 97,
    "y": 67,
    "w": 5,
    "h": 4,
    "roof": "#4a4a52",
    "door": [
-    98,
+    99,
     71
    ],
    "keeper": "Edric Stone",
@@ -439,9 +477,9 @@
    "id": "saltby",
    "name": "Saltby",
    "rect": [
-    84,
+    81,
     9,
-    108,
+    117,
     33
    ]
   },
@@ -449,9 +487,9 @@
    "id": "cairn",
    "name": "Cairn",
    "rect": [
-    82,
+    70,
     50,
-    108,
+    118,
     74
    ]
   }
@@ -506,35 +544,43 @@
    23
   ],
   [
-   87,
+   84,
    19
   ],
   [
-   101,
+   90,
    19
-  ],
-  [
-   102,
-   21
-  ],
-  [
-   91,
-   19
-  ],
-  [
-   96,
-   19
-  ],
-  [
-   88,
-   30
   ],
   [
    97,
-   29
+   19
   ],
   [
-   92,
+   105,
+   19
+  ],
+  [
+   112,
+   18
+  ],
+  [
+   85,
+   31
+  ],
+  [
+   99,
+   30
+  ],
+  [
+   106,
+   30
+  ],
+  [
+   114,
+   21
+  ],
+  [
+   94,
    34
   ],
   [
@@ -542,36 +588,48 @@
    51
   ],
   [
-   90,
-   56
-  ],
-  [
-   98,
-   56
-  ],
-  [
-   104,
-   56
-  ],
-  [
-   91,
+   74,
    57
   ],
   [
-   98,
+   80,
    57
   ],
   [
-   92,
-   70
+   87,
+   57
   ],
   [
    99,
-   70
+   57
   ],
   [
-   86,
-   70
+   106,
+   57
+  ],
+  [
+   113,
+   57
+  ],
+  [
+   88,
+   57
+  ],
+  [
+   100,
+   57
+  ],
+  [
+   77,
+   72
+  ],
+  [
+   84,
+   72
+  ],
+  [
+   99,
+   72
   ]
  ],
  "spawns": [

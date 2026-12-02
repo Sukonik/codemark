@@ -44,8 +44,8 @@
       "name": "Shoreline Lot",
       "place": "saltby",
       "rect": [
-        100,
-        29,
+        110,
+        30,
         3,
         4
       ],
@@ -74,7 +74,7 @@
       "name": "Hillside Lot",
       "place": "cairn",
       "rect": [
-        83,
+        72,
         63,
         3,
         3
@@ -93,7 +93,7 @@
       "name": "Quarry Terrace",
       "place": "cairn",
       "rect": [
-        103,
+        108,
         62,
         4,
         3
@@ -112,8 +112,8 @@
       "name": "Old Shaft House",
       "place": "cairn",
       "rect": [
-        102,
-        66,
+        106,
+        67,
         4,
         4
       ],

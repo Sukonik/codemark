@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [crest-box-v03, 'claude/pr1-emberwell-update', 'claude/pr2-saltby', 'claude/saltby-polish', 'claude/pr3-cairn']
+    branches: [crest-box-v03, 'claude/pr1-emberwell-update', 'claude/pr2-saltby', 'claude/saltby-polish', 'claude/pr3-cairn', 'claude/inns-signposts']
 permissions:
   contents: read
 jobs:

@@ -36,6 +36,15 @@ export class WorldScene extends Phaser.Scene {
     W.buildings.forEach(b => block(b.x, b.y, b.w, b.h));
     W.pois.forEach(p => block(p.x, p.y, p.w, p.h));
 
+    // Towns can be re-laid out between versions. If a saved position is now inside a wall, step out to the nearest open tile.
+    this.nudgePlayerOut = () => {
+      const S = G.S, cx = Math.floor(S.pos.x / T), cy = Math.floor(S.pos.y / T), open = (x, y) => x >= 0 && y >= 0 && x < this.cols && y < this.rows && !this.solid[y * this.cols + x];
+      if (open(cx, cy)) return;
+      for (let r = 1; r < 14; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) === r && open(cx + dx, cy + dy)) { S.pos.x = (cx + dx) * T + 16; S.pos.y = (cy + dy) * T + 16; return; }
+      }
+    };
+
     // resources
     this.res = new Map();
     W.rows.forEach((r, y) => [...r].forEach((ch, x) => {
@@ -49,6 +58,7 @@ export class WorldScene extends Phaser.Scene {
     // land plots: stakes, work in progress, finished buildings
     this.plotObjs = []; this.plotDoors = []; this.braceUntil = 0; this.braceReduce = 0.5;
     this.drawPlots();
+    this.nudgePlayerOut();
 
     // buildings, lamps, shrine
     W.buildings.forEach(b => this.add.image(b.x * T - 4, b.y * T - 16, 'bld_' + b.id).setOrigin(0).setDepth((b.y + b.h) * T));
@@ -288,6 +298,7 @@ export class WorldScene extends Phaser.Scene {
     for (const sl of this.slimes) consider({ kind: 'slime', ref: sl, label: 'Attack' }, dist(sl.x, sl.y), 36);
     if (!best) for (const n of this.npcs) if (n.s.visible) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), 42);
     if (!best) for (const b of [...G.D.world.buildings, ...this.plotDoors]) consider({ kind: 'door', ref: b, label: 'Enter' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 38);
+    if (!best) for (const d of G.D.land?.plots || []) consider({ kind: 'sign', ref: d, label: 'Read' }, dist((d.rect[0]) * T + 16, (d.rect[1] + d.rect[3]) * T + 8), 40);
     if (!best) consider({ kind: 'shrine', label: 'Touch' }, dist(this.shrine.x, this.shrine.y + T + 8), 56);
     if (!best) {
       const cx = Math.floor(px / T), cy = Math.floor(py / T);
@@ -315,6 +326,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'res') return this.gather(t.ref);
     if (t.kind === 'npc') return this.talk(t.ref);
     if (t.kind === 'shrine') return this.touchShrine();
+    if (t.kind === 'sign') { const L = G.plotSign(t.ref); return dialog([['Signpost', L[0]], ['', L.slice(1).join(' ')]]); }
     if (t.kind === 'water') return this.fish();
     if (t.kind === 'door') {
       const k = t.ref.kind;
@@ -428,13 +440,13 @@ export class WorldScene extends Phaser.Scene {
     const keep = (o) => { this.plotObjs.push(o); return o; };
     for (const def of defs) {
       const [x, y, w, h] = def.rect, own = S.land?.plots[def.id];
+      keep(this.add.image(x * T + 16, (y + h) * T + 34, own ? 'sign_own' : 'sign').setOrigin(0.5, 1).setDepth((y + h) * T + 34));
       for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.solid[j * this.cols + i] = own?.done ? 1 : 0;
       const g = keep(this.add.graphics().setDepth(y * T + 2));
       if (own?.done) {
         const bp = G.blueprint(own.bp), b = { id: 'plot_' + def.id, x, y, w, h, roof: bp.roof, door: [x + Math.floor(w / 2), y + h] };
         makeBuilding(this, b);
         keep(this.add.image(x * T - 4, y * T - 16, 'bld_' + b.id).setOrigin(0).setDepth((y + h) * T));
-        keep(this.add.text(x * T + w * T / 2, y * T - 20, def.name, { fontSize: '10px', color: '#f3e3a8', fontFamily: 'sans-serif' }).setOrigin(0.5, 1).setDepth(6000));
         this.plotDoors.push({ id: b.id, door: b.door, kind: 'plot', plot: def.id });
         continue;
       }
@@ -447,7 +459,6 @@ export class WorldScene extends Phaser.Scene {
       }
       if (own && own.stage >= 1) { g.fillStyle(0x8d8a80, 1).fillRect(x * T + 8, (y + h - 1) * T + 6, w * T - 16, T - 8); }
       if (own && own.stage >= 2) { g.fillStyle(0x8f6740, 1); for (let i = 0; i <= w; i++) g.fillRect((x + i) * T - 3 + (i === w ? -6 : i === 0 ? 8 : 0), (y + 0.4) * T, 6, (h - 0.6) * T); }
-      keep(this.add.text(x * T + w * T / 2, y * T - 4, owned ? def.name : def.name + ' (for sale)', { fontSize: '10px', color: owned ? '#f3e3a8' : '#dfe6ec', fontFamily: 'sans-serif' }).setOrigin(0.5, 1).setDepth(6000).setAlpha(owned ? 1 : 0.8));
     }
   }
 

@@ -17,6 +17,8 @@ Cairn is the third town: an Earth mining town in the hills south of Saltby, wher
 | Second Edge Tools | Shop | Dane Mercer | Cheaper second-cut stone and reclaimed planks. Sells nothing fancy yet |
 | Kettering Hives | Shop | Bo Kettering | Buy amber honey (heals 15) |
 | Mine Gate | Guard post | Edric Stone | Look inside. A board mentions a sealed seam |
+| The Deep Seam Inn | Inn | Mags Copperpot | Pint of ale, honey mead or honey tea. Rest 2 gold, a cot for the night 6 gold |
+| Stonebound Dormitory | Dorm | Orrin Slate | A bunk for the night. Free for Stonebound members, 3 gold for anyone else |
 
 Saltby grows too: **Rochefort Warehouse** (Bastien Rochefort, landholder), and the Wayfinders' Lodge and Twin Fangs Hall are now joinable guilds.
 
@@ -46,6 +48,7 @@ None of these are new inventions. Nobles and royals show in the MarkBook with th
 
 Land follows the [development guide](edition-1-development.md#construction-land-restoration-and-exploration): predefined plots, structure states, recipes and a compact build menu, with ownership saved in the packet.
 
+- **Signposts:** every plot has a signpost at its front corner. Walk up and press the action button to read the size, price, seller and what it needs. A gold sign means it is yours.
 - Press **C** (or Menu, Land, Open Construction). The Plots tab lists plots in the town you are standing in, and the rest as "Elsewhere". You must be in the town to buy or build.
 - Seven plots: Millrow Lot and Riverside Parcel (Emberwell, Gideon Tolland), Shoreline Lot and Tide Row Lot (Saltby, Bastien Rochefort), Hillside Lot, Quarry Terrace and the damaged Old Shaft House (Cairn, Orrin Slate).
 - **Permits:** Emberwell and Cairn plots need the Stonebound builder's charter, a free reward from Orrin's quest. Saltby plots do not, because Bastien answers to no guild.
@@ -68,6 +71,25 @@ Four guilds are joinable. Each has a fee, a requirement and a perk. All of it li
 
 Joining earns a Crest Box crest. The Guilds tab in the menu lists them all.
 
+## Rest and refreshment (Rest & Land Update)
+
+Every town has an inn, and some have more. Open the **Rooms** tab in the shop. Night rooms open after 6 pm and sleep until 6 am. Fees are small on purpose.
+
+| Town | Where | Rooms | Drinks |
+|---|---|---|---|
+| Emberwell | The Gilded Flagon | Chair 3 gold, bed upstairs 8 gold | Ale, apple cider |
+| Saltby | The Briny Cup | Stool 3 gold, room over the harbor 8 gold | Ale, salted lemonade |
+| Saltby | Tidewater Baths | Hot salt bath 4 gold: heals and restores mana | Salted lemonade |
+| Saltby | Harbor Watch | Guard's cot and night cot, free | Kettle (free) |
+| Cairn | The Deep Seam Inn | Bench 2 gold, cot 6 gold | Ale, honey mead, honey tea |
+| Cairn | Stonebound Dormitory | Bunk, free for members, 3 gold otherwise | n/a |
+
+Room kinds and fees are data (`rooms` in `data/businesses.json`). Non-alcoholic drinks are cider, salted lemonade and honey tea.
+
+## Wider towns
+
+Saltby and Cairn were re-laid out with more room between buildings: the Saltby sea moved 12 tiles east (the map is now 124 wide) and the Cairn bowl opened out from x 70 to 118. Emberwell and the camp are unchanged. If an older save was standing where a building now is, the game steps you out to the nearest open tile on load.
+
 ## Earth Magic
 
 Gorran's entry teaches **Faultline Brace** (Red Magic, Earth): in the Terminal type `learn red.faultline`, then `use red.faultline` and cast. For 20 seconds slime hits do half damage.
@@ -75,6 +97,6 @@ Gorran's entry teaches **Faultline Brace** (Red Magic, Earth): in the Terminal t
 ## For developers
 
 - Data: `data/land.json` (plots, blueprints), `data/guilds.json`, plus new entries in `npcs.json`, `quests.json`, `businesses.json`, `items.json`, `magic.json` and `crest.json`.
-- Map: `tools/build_world.py` appends rows at the bottom (the map is now 112x78) and adds a solid, non-minable hill tile `H`. Nothing that was already on the map moved.
+- Map: `tools/build_world.py` appends rows at the bottom (the map is now 124x78) and adds a solid, non-minable hill tile `H`. Nothing that was already on the map moved.
 - Save fields added: `land: { plots: {} }` and `guilds: {}`, filled by `defaults()` into old saves. `tools/saves/era4-saltby-harbor.json` is a real v0.4 save used to prove it.
 - Tests: `node tools/test_cairn.mjs`.

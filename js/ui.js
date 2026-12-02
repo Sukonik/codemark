@@ -617,8 +617,8 @@ export function openShop(kind) {
           <button data-sell="${id}" data-n="1" ${n ? '' : 'disabled'}>Sell 1</button><button data-sell="${id}" data-n="all" ${n ? '' : 'disabled'}>All</button></li>`;
       }).join('');
       const buyRows = cfg.sells.map(o => `<li class="row"><span class="grow"><b>${o.name}</b><small>${o.price} gold</small></span><button data-buy="${o.id}" ${G.S.gold >= o.price ? '' : 'disabled'}>Buy</button></li>`).join('');
-      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><h3 class="section">Sell</h3><ul class="list">${sellRows}</ul>${cfg.sells.length ? `<h3 class="section">Buy</h3><ul class="list">${buyRows}</ul>` : ''}
-        <p style="margin-top:12px">Commerce level ${G.skillLevel('commerce')} adds ${3 * (G.skillLevel('commerce') - 1)}% to what you get.</p>`;
+      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>${cfg.buys.length ? `<h3 class="section">Sell</h3><ul class="list">${sellRows}</ul>` : ''}${cfg.sells.length ? `<h3 class="section">Buy</h3><ul class="list">${buyRows}</ul>` : ''}
+        ${cfg.buys.length ? `<p style="margin-top:12px">Commerce level ${G.skillLevel('commerce')} adds ${3 * (G.skillLevel('commerce') - 1)}% to what you get.</p>` : ''}`;
     },
     bind: body => body.onclick = e => {
       const s = e.target.closest('[data-sell]'), bb = e.target.closest('[data-buy]');
@@ -632,7 +632,23 @@ export function openShop(kind) {
         }
       }
     },
-  }, ...(cfg.kitchen ? [kitchenTab(cfg)] : [])]);
+  }, ...(cfg.rooms ? [roomsTab(kind, cfg)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+}
+function roomsTab(shopId, cfg) {
+  return {
+    id: 'rooms', label: 'Rooms',
+    render: () => `<p class="note">${cfg.rooms.some(r => r.kind === 'night') ? 'Beds, baths and chairs. Sleeping passes the night and your businesses keep working.' : 'Somewhere to soak and recover.'}</p><ul class="list">${cfg.rooms.map(r => {
+      const fee = G.roomFee(r), why = G.roomWhy(r);
+      return `<li class="row"><span class="grow"><b>${esc(r.name)}</b><small>${esc(r.blurb)}${why && !why.startsWith('Needs') ? `<br><i>${esc(why)}</i>` : ''}</small></span><button data-room="${r.id}" ${why ? 'disabled' : ''}>${fee ? fee + ' gold' : 'Free'}</button></li>`;
+    }).join('')}</ul>`,
+    bind: body => body.onclick = e => {
+      const b = e.target.closest('[data-room]'); if (!b) return;
+      const r = G.lodge(shopId, b.dataset.room);
+      if (!r.ok) return toast('You cannot take that room right now.');
+      refreshHud(); closeSheet(); UI.handlers.onSleep(r.full);
+      if (r.room.kind === 'bath') { refreshMana(); toast('Soaked and steaming. Mana restored.', 'good'); }
+    },
+  };
 }
 function kitchenTab(cfg) {
   return {

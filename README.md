@@ -39,7 +39,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.6** Rest & Land Update | 2026-12-02 | An inn in every town, plot signposts, baths and dorms, wider towns | [Play](https://sukonik.github.io/codemark/versions/v0.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.6/m/) | [5dacc14](https://github.com/Sukonik/codemark/tree/5dacc14) |
 | **v0.5** Cairn Builders Update | 2026-12-02 | Cairn mining town, land plots and Construction, four guilds, nobles and a visiting prince, Earth magic | [Play](https://sukonik.github.io/codemark/versions/v0.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.5/m/) | [d4fe10e](https://github.com/Sukonik/codemark/tree/d4fe10e) |
 | **v0.4** Saltby Harbor Update | 2026-12-02 | Six-building Saltby, fishing and cooking, MarkBook, White Magic, Royal UI, saves named by day and time | [Play](https://sukonik.github.io/codemark/versions/v0.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.4/m/) | [9a4d692](https://github.com/Sukonik/codemark/tree/9a4d692) |
 | **v0.3** Two Towns Update & Georgy | 2026-12-02 | Georgy and the JumpDrive, Terminal and Flamewheel, Saltby, rebindable hotkeys, Crest Box and AddOn preferences | [Play](https://sukonik.github.io/codemark/versions/v0.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.3/m/) | [69c6088](https://github.com/Sukonik/codemark/tree/69c6088) |
@@ -49,6 +50,18 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.6 · Rest & Land Update
+
+Guides: [Cairn guide](docs/cairn-guide.md#rest-and-refreshment-rest--land-update) · [Saltby guide](docs/saltby-guide.md)
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/v0.6/signpost.jpg" alt="Reading a plot signpost in Saltby"></td>
+    <td><img src="docs/screenshots/v0.6/inn-rooms.jpg" alt="Renting a room at the Briny Cup"></td>
+    <td><img src="docs/screenshots/v0.6/saltby-wider.jpg" alt="Saltby with more space between buildings"></td>
+  </tr>
+</table>
 
 ### v0.5 · Cairn Builders Update
 
@@ -371,7 +384,7 @@ Future concept: **CODEMARK AddOn Studio**, a data-driven authoring tool for Ruby
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.6). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

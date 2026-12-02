@@ -12,11 +12,12 @@ Saltby is a coastal trading town of docks, fish and smugglers, the second town o
 |---|---|---|---|
 | Saltby Market | Shop | Jarek Tidewell | Sell logs, ore, grain, gel and sea salt; buy grain and salt |
 | Calderon's Fish Market | Shop | Mina Calderon | Sell mackerel, red snapper and old boots |
-| The Briny Cup | Shop and kitchen | Dot | Eat chowder, sell ale, and cook fish in the Kitchen tab |
+| The Briny Cup | Inn, shop and kitchen | Dot | Eat chowder, drink ale or salted lemonade, rent a room, and cook fish in the Kitchen tab |
 | The Wayfinders' Lodge | Guild hall | Ines Calloway | Joinable guild (see the [Cairn guide](cairn-guide.md#guilds)) |
 | Twin Fangs Hall | Guild hall | Kaia Marlowe | Joinable combat guild (see the [Cairn guide](cairn-guide.md#guilds)) |
 | Rochefort Warehouse | Landholder's office | Bastien Rochefort | Added with Cairn. Sells Saltby plots, no charter needed |
-| Harbor Watch | Guard post | Tamsin Wells | Look inside. Clues about the smugglers |
+| Tidewater Baths | Bathhouse | Pell Marrow | Hot salt bath, 4 gold. Heals and restores mana |
+| Harbor Watch | Guard post | Tamsin Wells | Free guard's cot to rest or sleep on |
 
 Also: the shore and a pier you can fish from.
 

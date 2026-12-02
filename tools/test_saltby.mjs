@@ -12,7 +12,7 @@ const fresh = () => { G.setState(G.newState('Test', 'Hero', crest)); return G.S;
 const W = G.D.world;
 
 // map shape
-assert.equal(W.width, 112); assert.equal(W.rows.length, W.height); assert.ok(W.rows.every(r => r.length === W.width));
+assert.equal(W.width, 124); assert.equal(W.rows.length, W.height); assert.ok(W.rows.every(r => r.length === W.width));
 
 // walking from the spawn to every door and every NPC (trees, rocks, wheat, water and buildings block)
 const blocked = new Set();
@@ -33,9 +33,9 @@ for (const b of W.buildings.filter(b => b.kind === 'shop' || b.kind === 'store' 
   const s = G.D.biz.shops[b.id]; assert.ok(s, `shop for ${b.id}`);
   for (const id of s.buys) assert.ok(G.item(id), 'sellable item ' + id);
 }
-assert.equal(W.buildings.filter(b => b.kind === 'shop' && b.y < 40).length, 3, 'three Saltby shops');
+assert.equal(W.buildings.filter(b => b.kind === 'shop' && b.y < 40).length, 5, 'five Saltby shops (with the baths and the watch)');
 for (const b of W.buildings.filter(b => b.kind === 'hall' || b.kind === 'guild')) assert.ok(b.keeper && b.lines.length, `hall ${b.id} has a keeper and lines`);
-assert.equal(W.buildings.filter(b => ['shop', 'hall', 'guild'].includes(b.kind) && b.x >= 84 && b.y < 40).length, 7, 'seven Saltby buildings (Rochefort Warehouse arrived with Cairn)');
+assert.equal(W.buildings.filter(b => ['shop', 'hall', 'guild'].includes(b.kind) && b.x >= 80 && b.y < 40).length, 8, 'eight Saltby buildings');
 // no NPC stands within 1.5 tiles of a door (talk would steal the Enter prompt)
 for (const n of G.D.npcs.npcs) for (const b of W.buildings) assert.ok(Math.hypot(n.x - b.door[0], n.y - b.door[1]) > 1.5, `${n.id} too close to ${b.id}`);
 // every NPC has a MarkBook profile
