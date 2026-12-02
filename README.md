@@ -10,6 +10,8 @@
   <a href="#development-guide"><b>Development Guide</b></a> ·
   <a href="docs/concept-gallery.md">Concept Gallery</a> ·
   <a href="#markbook-characters-and-relationships-v03-proposal"><b>MarkBook</b></a> ·
+  <a href="#secondary-crest-and-banner-allegiance-planned">Secondary Crest</a> ·
+  <a href="#addons-optional-world-expansions-planned"><b>AddOns</b></a> ·
   <a href="https://sukonik.github.io/codemark/docs/lore/characters.html"><b>Character Encyclopedia</b></a>
 </p>
 
@@ -196,6 +198,44 @@ Accept PNG, JPEG and WebP uploads up to 10 MB; preserve the aspect ratio, fit ra
 *Current 2D dialogue snapshot, not a finished MarkBook screen or 3D portrait.* See the [character artwork specification](docs/lore/character-art.md) and [MarkBook development guide](docs/markbook-guide.md).
 
 **Development status:** proposed for v0.3 alongside Georgy and the Crest Box; runtime implementation and original 3D character assets are not yet complete.
+
+## Secondary Crest and banner allegiance (planned)
+
+A house always retains its original **Primary Crest**. When a player earns the right to bear the crest of a kingdom, noble house, guild, knightly order, or another recognized faction, they may assign it as their **Secondary Crest**. Both shields appear side by side in Profile and Crests. A single global banner selector chooses which one flies over everything the player owns or legitimately rules, including the hall, brewery, farms, shops, estates, castles and future vessels. Only one banner is active at a time; there are no per-property overrides in this design.
+
+| Primary Crest | Secondary Crest |
+|---|---|
+| Permanent, player-created house identity | Optional, authorized affiliation or allegiance |
+| Always available; retained in Profile and save history | Select from eligible faction crests; empty until granted |
+| Default banner on all player properties | May replace the displayed banner globally, not the underlying house identity |
+
+Switching banners does not change ownership, legal titles, reputation, guild membership, quest permissions or the Crest Box. Other people's properties are unaffected. If affiliation or permission ends, revert to the Primary Crest automatically and retain historical recognition. The original shield designer stays unchanged.
+
+[Secondary Crest and banner implementation guide](docs/secondary-crest-guide.md).
+
+## AddOns: optional world expansions (planned)
+
+CODEMARK AddOns are built-in, optional content packs that activate professions, guilds, NPC schedules, quests and regional features without erasing their underlying lore. Players choose their enabled AddOns per save in Settings > AddOns. Core gameplay and storyline must work with all AddOns disabled. The first pack is proposed as opt-in; soundtrack and audio settings remain independent.
+
+| AddOn | Scope | Status |
+|---|---|---|
+| [01 · Bards & Music](docs/addons/01-bards-and-music.md) | Bard skill, three musical guilds, instruments, performances, quests and optional music crests | Draft proposal |
+
+### AddOn 01: Bards & Music
+
+| Guild tradition | Home / reach | Style |
+|---|---|---|
+| Ska Bard Guild | Saltby, Turquesa Sea (Isla Brisa, Cayo Coral, Port Marisol), Thalassor | Ska, reggae, island rhythms, brass and tavern festivals |
+| Power Metal Bard Guild | Aldermark | Power, heavy and glam metal; four knight bards (two women, two men), dramatic musical tournaments |
+| Techno Bard Guild | Voltgard | Techno, house and trance; two women bard mages, enchanted instruments and rhythmic performances |
+
+Players may learn from all three traditions. One active musical specialization at a time grants its own advanced techniques and honors; changing specialization does not erase learned songs or progress. Basic progression runs Apprentice → Performer → Guild Member → Virtuoso → Maestro.
+
+With the AddOn disabled, its halls close, optional NPCs and quests are inactive, and acquired music progress, instruments, crests, MarkBook entries and relationships remain safely stored. Existing core musicians such as Rowan Valcrest, Dot Pennywhistle, Sonia Batista and Oona Bramble remain available when their core regions are playable. A disable request must never strand a player in an optional area or abandon required quests. Game Music is a separate audio setting, so players may enjoy the soundtrack without the profession, or perform with the soundtrack muted.
+
+[AddOn framework and save rules](docs/addons/README.md) · [Bards & Music full design](docs/addons/01-bards-and-music.md) · [Draft AddOn registry](docs/addons/registry.json).
+
+Future concept: **CODEMARK AddOn Studio**, a data-driven authoring tool for RubyPlotLab/CODEMARK contributors. No third-party code installation, live runtime loading or paid expansion system is implied by this proposal.
 
 ## Idea: sponsored houses (draft)
 
