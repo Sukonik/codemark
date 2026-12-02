@@ -273,16 +273,16 @@ Future concept: **CODEMARK AddOn Studio**, a data-driven authoring tool for Ruby
 
 The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 and v0.2 at the time of this plan). The table below is a development roadmap, not a release announcement. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
-| Version | Working title | Proposed scope |
-|---|---|---|
-| v0.3 | The JumpDrive Awakening | Georgy, JumpDrive, Flamewheel, Lumen reveal, Crest Box, MarkBook and secondary heraldry groundwork, AddOn preferences |
-| v0.4 | The Earth Relic | Camera, gallery, profile sharing, portable Packets and MarkBook art controls |
-| v0.5 | The Art of Living | Crafting, collecting, smithing, cooking, fishing, construction and property economy |
-| v0.6 | Bonds and Magic | Kinship, romance, affection, Terminal/magic expansion, first optional follower slice |
-| v0.7 | Beyond Emberwell | Saltby, map transitions, NPCs, Jon encounter |
-| v0.8 | The Frontier | Cairn, gear, frontier progression and jungle preparation |
-| v0.9 | The Toxic Jungle | Gloomwild hazards, alternate routes and kingdom gateway |
-| v1.0 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term |
+| Version | Working title | Proposed scope | Draft PR |
+|---|---|---|---|
+| v0.3 | The JumpDrive Awakening | Georgy, JumpDrive, Flamewheel, Lumen reveal, Crest Box, MarkBook and secondary heraldry groundwork, AddOn preferences | [#1](https://github.com/Sukonik/codemark/pull/1) |
+| v0.4 | The Earth Relic | Camera, gallery, profile sharing, portable Packets and MarkBook art controls | [#3](https://github.com/Sukonik/codemark/pull/3) |
+| v0.5 | The Art of Living | Crafting, collecting, smithing, cooking, fishing, construction and property economy | [#4](https://github.com/Sukonik/codemark/pull/4) |
+| v0.6 | Bonds and Magic | Kinship, romance, affection, Terminal/magic expansion, first optional follower slice | [#5](https://github.com/Sukonik/codemark/pull/5) |
+| v0.7 | Beyond Emberwell | Saltby, map transitions, NPCs, Jon encounter | [#6](https://github.com/Sukonik/codemark/pull/6) |
+| v0.8 | The Frontier | Cairn, gear, frontier progression and jungle preparation | [#7](https://github.com/Sukonik/codemark/pull/7) |
+| v0.9 | The Toxic Jungle | Gloomwild hazards, alternate routes and kingdom gateway | [#8](https://github.com/Sukonik/codemark/pull/8) |
+| v1.0 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |
 
 The full campaign, optional AddOns and post-conflict world consequences can continue beyond v1.0. The version sequence does not promise all seven kingdoms or both completed endings at v1.0.
 

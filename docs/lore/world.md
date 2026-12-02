@@ -8,7 +8,7 @@
 
 Towns, wilds, seas and seven kingdoms. CODEMARK takes place after the Vibe
 Coder story in [RubyPlotLab](https://github.com/Sukonik/RubyPlotLab), so Jon
-Saphir is already a legend in parts of the world, and Alex is already hiding.
+Saphir is already a legend in parts of the world, and Alex is already hiding. The revised draft story allows either Jon or Alex to recruit the player against the other. The player may continue building an independent life before choosing a route; neither is predetermined as the sole final opponent. The post-conflict aftermath of each route remains to be developed.
 
 ## Towns of the Frontier
 
