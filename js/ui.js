@@ -254,25 +254,42 @@ function bindProfile(body) {
   };
 }
 
-let termLines = null;
+let termLines = null, termHist = [], termPos = 0;
+const termBanner = () => ['CODEMARK TERMINAL v0.1', 'USB-C JumpDrive detected.', 'Mana interface: ONLINE', 'Internet connection: UNAVAILABLE', 'Type help.'].map(t => ({ t }));
+const termPrompt = () => (String(G.S.house).toLowerCase().replace(/[^a-z0-9]/g, '') || 'hero') + '@codemark ~ %';
+const termChips = () => ['help', 'status', 'spells', ...G.S.magic.entries.map(id => (G.S.magic.known.includes(id) ? 'cast ' : 'learn ') + id)]
+  .map(c => `<button type="button" data-cmd="${esc(c)}">${esc(c)}</button>`).join('');
+const termHtml = () => termLines.map(l => l.c ? `<div class="cmd"><span class="ps1">${esc(termPrompt())}</span> ${esc(l.t)}</div>` : `<div>${esc(l.t) || '&nbsp;'}</div>`).join('');
 function renderTerminal() {
-  if (!termLines) termLines = ['CODEMARK TERMINAL v0.1', 'USB-C JumpDrive detected.', 'Mana interface: ONLINE', 'Internet connection: UNAVAILABLE', 'Type help.'];
-  const chips = ['help', 'status', 'spells', ...G.S.magic.entries.map(id => (G.S.magic.known.includes(id) ? 'cast ' : 'learn ') + id)];
-  return `<div class="term"><pre id="termOut" aria-live="polite">${esc(termLines.join('\n'))}</pre>
-    <form id="termForm" class="termform" autocomplete="off"><span aria-hidden="true">&gt;</span><input id="termIn" class="textin" maxlength="60" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal command"><button class="primary" type="submit">Run</button></form>
-    <div class="chips" id="termChips">${chips.map(c => `<button type="button" data-cmd="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>`;
+  if (!termLines) termLines = termBanner();
+  return `<div class="term"><div class="term-win">
+    <div class="term-bar"><i class="d r"></i><i class="d y"></i><i class="d g"></i><span>${esc(String(G.S.house).toLowerCase().replace(/[^a-z0-9]/g, '') || 'hero')} - codemark - 80x24</span></div>
+    <div class="term-screen" id="termScreen"><div id="termOut" aria-live="polite">${termHtml()}</div>
+      <form id="termForm" class="termline" autocomplete="off"><span class="ps1">${esc(termPrompt())}</span><input id="termIn" maxlength="60" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal command"></form></div></div>
+    <div class="chips" id="termChips">${termChips()}</div></div>`;
 }
-function bindTerminal(body) {
-  const out = $('termOut'); out.scrollTop = out.scrollHeight;
+// The terminal updates in place (no sheet re-render), so typing and running stay instant.
+function bindTerminal() {
+  const screen = $('termScreen'), out = $('termOut'), inp = $('termIn'), chips = $('termChips');
+  const down = () => { screen.scrollTop = screen.scrollHeight; };
+  const focus = () => { if (!matchMedia('(pointer: coarse)').matches) inp.focus({ preventScroll: true }); };
   const run = text => {
-    termLines.push('> ' + text);
+    termHist.push(text); termHist = termHist.slice(-40); termPos = termHist.length;
+    termLines.push({ t: text, c: 1 });
     const r = runCommand(text, { cast: id => UI.cast ? UI.cast(id) : ['Casting needs the world open.'] });
-    if (r.clear) termLines = []; else termLines.push(...r.lines);
+    if (r.clear) termLines = []; else termLines.push(...r.lines.map(t => ({ t })));
     if (termLines.length > 120) termLines = termLines.slice(-120);
-    renderSheet(); const i = $('termIn'); if (i && !matchMedia('(pointer: coarse)').matches) i.focus();
+    out.innerHTML = termHtml(); chips.innerHTML = termChips(); inp.value = ''; down(); focus();
   };
-  $('termForm').onsubmit = e => { e.preventDefault(); const t = $('termIn').value.trim(); if (t) run(t); };
-  $('termChips').onclick = e => { const b = e.target.closest('[data-cmd]'); if (b) { $('termIn').value = b.dataset.cmd; if (!/^(learn|cast) /.test(b.dataset.cmd)) run(b.dataset.cmd); } };
+  $('termForm').onsubmit = e => { e.preventDefault(); const t = inp.value.trim(); if (t) run(t); };
+  inp.onkeydown = e => {
+    if (e.key === 'ArrowUp' && termHist.length) { e.preventDefault(); termPos = Math.max(0, termPos - 1); inp.value = termHist[termPos]; }
+    if (e.key === 'ArrowDown') { e.preventDefault(); termPos = Math.min(termHist.length, termPos + 1); inp.value = termHist[termPos] || ''; }
+    e.stopPropagation();
+  };
+  screen.onclick = e => { if (!window.getSelection().toString()) inp.focus({ preventScroll: true }); };
+  chips.onclick = e => { const b = e.target.closest('[data-cmd]'); if (!b) return; const c = b.dataset.cmd; if (/^(learn|cast) /.test(c) || true) run(c); };
+  down(); focus();
 }
 
 function renderPhone() {
