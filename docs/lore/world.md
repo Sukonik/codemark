@@ -1,6 +1,6 @@
 # The World of CODEMARK
 
-[Back to README](../../README.md) · [People of CODEMARK](people.md) · [Edition 1 handoff](../edition-1-development.md)
+[Back to README](../../README.md) · [People of CODEMARK](people.md) · [Character encyclopedia](characters.html) · [Edition 1 handoff](../edition-1-development.md)
 
 > **Canon status: DRAFT.** Names and places below were written by Nate with
 > edits from Claude, and stay draft until Nate marks them canon. Nothing here is
