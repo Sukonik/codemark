@@ -139,11 +139,17 @@ Corvina, Severa, Lucenta).
 | Shademere | A vast swamp, dark in the middle and bright at the edge | Venom | Growth | The deep-swamp community |
 | Oriomark | The hidden kingdom of the first Codemarks, where Alex lives | Void | Inscription | Alex's arts |
 
-**The people.** A draft cast of 187 characters, plus 14 noble houses and 8
-guilds, is in [People of CODEMARK](docs/lore/people.md): 8 kings, 8 queens, 18
-princes, 18 princesses, 20 mages, 20 knights, 20 lords, 20 ladies, 10 unique
-nobles, 10 guild leaders (two chased out of their guilds) and 35 townsfolk and
+**The people.** A draft cast of 215 characters, plus 14 noble houses, 8 trade
+guilds and 12 combat guilds, is in [People of CODEMARK](docs/lore/people.md):
+16 story characters (Jon, Alex, Georgy, Lumen, the Emberwell townsfolk and the
+AI companions), 8 kings, 8 queens, 18 princes, 18 princesses, 20 mages, 20
+knights, 20 lords, 20 ladies, 10 unique nobles, 10 trade guild leaders (two
+chased out of their guilds), 12 combat guild leaders and 35 townsfolk and
 wanderers. Each has a home, what makes them unique, and what they can teach.
+
+**Combat guilds.** Twelve guilds, one per weapon: sword, greatsword, dual
+blades, bow, staff, wand, spear, shield, axe, hammer, dagger and trident.
+Eight are led by women and four by men.
 
 **Relationships.** Kinship and romance start in Aldermark. Stewardship starts in
 Lyceria: buy a property there and the BlackBeast Order invites you in. Work

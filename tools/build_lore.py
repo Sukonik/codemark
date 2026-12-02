@@ -21,18 +21,23 @@ out = [
     "| Group | Count |",
     "|---|---|",
     f"| Noble houses | {len(d['houses'])} |",
-    f"| Guilds | {len(d['guilds'])} |",
+    f"| Trade guilds | {len(d['guilds'])} |",
+    f"| Combat guilds | {len(d.get('combat_guilds', []))} |",
 ]
 out += [f"| {k} | {len(v)} |" for k, v in people.items()]
 out += [f"| **People** | **{total_people}** |",
-        f"| **Everything** | **{total_people + len(d['houses']) + len(d['guilds'])}** |", ""]
+        f"| **Everything** | **{total_people + len(d['houses']) + len(d['guilds']) + len(d.get('combat_guilds', []))}** |", ""]
 honest = [h["name"] for h in d["houses"] if not h["corrupt"]]
 out += ["## Noble houses", "",
         f"Fourteen houses. Twelve are corrupt; the two honest houses are {honest[0]} and {honest[1]}.", "",
         "| House | Seat | Crest | Honest? | Who they are | What makes them unique |", "|---|---|---|---|---|---|"]
 out += [f"| **{h['name']}** | {h['seat']} | {h['crest']} | {'Honest' if not h['corrupt'] else 'Corrupt'} | {cell(h['who'])} | {cell(h['unique'])} |" for h in d["houses"]]
-out += ["", "## Guilds", "", "| Guild | Base | Members | Leader | What makes them unique |", "|---|---|---|---|---|"]
+out += ["", "## Trade guilds", "", "| Guild | Base | Members | Leader | What makes them unique |", "|---|---|---|---|---|"]
 out += [f"| **{g['name']}** | {g['base']} | {g['does']} | {g['leader']} | {cell(g['unique'])} |" for g in d["guilds"]]
+if d.get("combat_guilds"):
+    out += ["", "## Combat guilds", "", "Twelve guilds, one per weapon. Eight are led by women, four by men.", "",
+            "| Guild | Weapon | Base | Leader | What makes them unique |", "|---|---|---|---|---|"]
+    out += [f"| **{g['name']}** | {g['weapon']} | {g['base']} | {g['leader']} | {cell(g['unique'])} |" for g in d["combat_guilds"]]
 for k, v in people.items():
     out += ["", f"## {k} ({len(v)})", "", "| Name | Where | Who they are | What makes them unique | Teaches |", "|---|---|---|---|---|"]
     out += [f"| **{p['name']}** | {cell(p['where'])} | {cell(p['who'])} | {cell(p['unique'])} | {cell(p['teaches']) or '·'} |" for p in v]

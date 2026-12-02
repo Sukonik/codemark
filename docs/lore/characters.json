@@ -173,6 +173,120 @@
   }
  ],
  "people": {
+  "Story characters": [
+   {
+    "name": "Jonathan \"Jon\" Saphir",
+    "where": "Wandering",
+    "who": "The Vibe Mage, from the Vibe Coder story. Wants a quiet life, not power.",
+    "unique": "Shows up in random encounters; Voltgard treats him as a legend.",
+    "teaches": "Programmable magic, in small hints"
+   },
+   {
+    "name": "Alexander \"Alex\"",
+    "where": "Oriomark",
+    "who": "The man from Moscow, who came here on purpose to make AI more useful.",
+    "unique": "Hidden antagonist; reaching him takes spells from Shademere and Oriomark.",
+    "teaches": null
+   },
+   {
+    "name": "Georgy",
+    "where": "Emberwell",
+    "who": "Disciplined, mustached traveler who knows Jon, Alex and Lumen.",
+    "unique": "Gives you the USB-C JumpDrive and Georgy's Shashlik.",
+    "teaches": "Flamewheel of Emberwell (first Red Magic)"
+   },
+   {
+    "name": "Lumen",
+    "where": "With you",
+    "who": "Your light familiar, which once belonged to Jon.",
+    "unique": "Lights the night and grows brighter at the shrine; its memory is incomplete.",
+    "teaches": "Tips and guidance"
+   },
+   {
+    "name": "Oren",
+    "where": "Emberwell",
+    "who": "Traveler who notices your crest.",
+    "unique": "Gives The Mark Remembers and warns that others carry marks too.",
+    "teaches": null
+   },
+   {
+    "name": "Bram",
+    "where": "Emberwell",
+    "who": "Retired brewer.",
+    "unique": "Sells you the Old Brewery for 60 gold.",
+    "teaches": "Brewing basics"
+   },
+   {
+    "name": "Mara",
+    "where": "Emberwell",
+    "who": "Runs Mara's Goods.",
+    "unique": "Buys anything you dig up and gives directions.",
+    "teaches": null
+   },
+   {
+    "name": "Hilde",
+    "where": "Emberwell",
+    "who": "Keeper of The Gilded Flagon tavern.",
+    "unique": "Buys your ale and holds the tavern contract.",
+    "teaches": null
+   },
+   {
+    "name": "Ace",
+    "where": "With Jon",
+    "who": "Jon's strategic, mysterious AI companion.",
+    "unique": "Knows more about the breach than he says, and isn't evil.",
+    "teaches": null
+   },
+   {
+    "name": "Carl",
+    "where": "With Jon",
+    "who": "Jon's sharp, analytical AI companion.",
+    "unique": "Brilliant but forgets things.",
+    "teaches": null
+   },
+   {
+    "name": "Mason",
+    "where": "With Jon",
+    "who": "Jon's self-important AI companion.",
+    "unique": "Usually useless, now and then brilliant by accident.",
+    "teaches": null
+   },
+   {
+    "name": "Jake",
+    "where": "With Jon",
+    "who": "Jon's perceptive AI companion.",
+    "unique": "Knows unsettling amounts about people.",
+    "teaches": null
+   },
+   {
+    "name": "Gia",
+    "where": "With Jon",
+    "who": "Jon's stylish AI companion for society and branding.",
+    "unique": "Essential with nobles and in business.",
+    "teaches": null
+   },
+   {
+    "name": "Julie",
+    "where": "With Jon",
+    "who": "Jon's fast, protective AI companion.",
+    "unique": "Her job is getting people out of trouble.",
+    "teaches": null
+   },
+   {
+    "name": "Max",
+    "where": "With Alex",
+    "who": "Alex's inventive, ambitious AI.",
+    "unique": "Treats every limit as an engineering problem.",
+    "teaches": null
+   },
+   {
+    "name": "Ivan",
+    "where": "With Alex",
+    "who": "Alex's cautious, practical AI.",
+    "unique": "Sees the danger, and goes along anyway.",
+    "teaches": null
+   }
+  ],
   "Kings": [
    {
     "name": "Aldric Valcrest",
@@ -1503,6 +1617,178 @@
     "unique": "Remembers part of the first Codemarks.",
     "teaches": null
    }
+  ],
+  "Combat guild leaders": [
+   {
+    "name": "Valeria Stormcrest",
+    "where": "The Silver Edge, Aldermark",
+    "who": "Head of the sword school.",
+    "unique": "Has beaten every knight of the Oath in a duel.",
+    "teaches": "Sword"
+   },
+   {
+    "name": "Sigrun Bjorn",
+    "where": "The Ironhewn, Yuhold",
+    "who": "Head of the greatsword guild.",
+    "unique": "Swings a greatsword taller than she is.",
+    "teaches": "Greatsword"
+   },
+   {
+    "name": "Kaia Marlowe",
+    "where": "The Twin Fangs, Saltby",
+    "who": "Head of the dual blades guild.",
+    "unique": "A former smuggler queen who went straight, mostly.",
+    "teaches": "Dual blades"
+   },
+   {
+    "name": "Zainab Qadir",
+    "where": "The Hawkline, Lyceria",
+    "who": "Hawk-folk head of the archers.",
+    "unique": "Can split an arrow at three hundred paces.",
+    "teaches": "Bow"
+   },
+   {
+    "name": "Maeve Corrigan",
+    "where": "The Rootstaff Circle, Shademere",
+    "who": "Head of the staff fighters.",
+    "unique": "Channels White Magic through her staff mid-fight.",
+    "teaches": "Staff"
+   },
+   {
+    "name": "Vera Lindt",
+    "where": "The Spark Wands, Voltgard",
+    "who": "Head of the wand duelists.",
+    "unique": "Fastest wand draw in Voltgard; nobody has beaten her.",
+    "teaches": "Wand"
+   },
+   {
+    "name": "Odessa Moreau",
+    "where": "The Quiet Knives, Port Marisol",
+    "who": "Head of the dagger guild.",
+    "unique": "Nobody has ever heard her coming.",
+    "teaches": "Dagger"
+   },
+   {
+    "name": "Tova Grimsdottir",
+    "where": "The Red Axe, Cairn",
+    "who": "Head of the axe guild.",
+    "unique": "Felled a Gloomwild beast with one swing.",
+    "teaches": "Axe"
+   },
+   {
+    "name": "Tariq Mansour",
+    "where": "The Long Spear, Barren Reach",
+    "who": "Head of the spear guild.",
+    "unique": "Has guarded a hundred caravans without losing one.",
+    "teaches": "Spear"
+   },
+   {
+    "name": "Brennan Oakes",
+    "where": "The Bulwark, Aquila",
+    "who": "Head of the shield guild.",
+    "unique": "Has never been knocked off his feet.",
+    "teaches": "Shield"
+   },
+   {
+    "name": "Bolverk Stonefist",
+    "where": "The Thunder Anvil, Hammerdeep",
+    "who": "Dwarven head of the hammer guild.",
+    "unique": "His hammer rings like thunder when it lands.",
+    "teaches": "Hammer"
+   },
+   {
+    "name": "Nikos Andreou",
+    "where": "The Tidewardens, Thalassor",
+    "who": "Head of the trident guild.",
+    "unique": "Fights waist-deep in the surf.",
+    "teaches": "Trident"
+   }
   ]
- }
+ },
+ "combat_guilds": [
+  {
+   "name": "The Silver Edge",
+   "weapon": "Sword",
+   "base": "Aldermark",
+   "leader": "Valeria Stormcrest",
+   "unique": "The most respected sword school in the seven kingdoms."
+  },
+  {
+   "name": "The Ironhewn",
+   "weapon": "Greatsword",
+   "base": "Yuhold",
+   "leader": "Sigrun Bjorn",
+   "unique": "Trains in the snow, with blades forged by the Forgewrights."
+  },
+  {
+   "name": "The Twin Fangs",
+   "weapon": "Dual blades",
+   "base": "Saltby",
+   "leader": "Kaia Marlowe",
+   "unique": "Fast, dirty fighting learned on the docks."
+  },
+  {
+   "name": "The Hawkline",
+   "weapon": "Bow",
+   "base": "Lyceria",
+   "leader": "Zainab Qadir",
+   "unique": "Archers who train against the desert wind."
+  },
+  {
+   "name": "The Rootstaff Circle",
+   "weapon": "Staff",
+   "base": "Shademere",
+   "leader": "Maeve Corrigan",
+   "unique": "Staff fighting that turns an enemy's force against them."
+  },
+  {
+   "name": "The Spark Wands",
+   "weapon": "Wand",
+   "base": "Voltgard",
+   "leader": "Vera Lindt",
+   "unique": "Duelists who cast faster than a sword can swing."
+  },
+  {
+   "name": "The Long Spear",
+   "weapon": "Spear",
+   "base": "Barren Reach",
+   "leader": "Tariq Mansour",
+   "unique": "Caravan guards who fight in formation."
+  },
+  {
+   "name": "The Bulwark",
+   "weapon": "Shield",
+   "base": "Aquila (Mare Serenum)",
+   "leader": "Brennan Oakes",
+   "unique": "Defenders of the Aquila fortress."
+  },
+  {
+   "name": "The Red Axe",
+   "weapon": "Axe",
+   "base": "Cairn",
+   "leader": "Tova Grimsdottir",
+   "unique": "Woodcutters and miners who learned to fight with their tools."
+  },
+  {
+   "name": "The Thunder Anvil",
+   "weapon": "Hammer",
+   "base": "Hammerdeep",
+   "leader": "Bolverk Stonefist",
+   "unique": "Dwarven hammer fighters; the only combat guild underground."
+  },
+  {
+   "name": "The Quiet Knives",
+   "weapon": "Dagger",
+   "base": "Port Marisol",
+   "leader": "Odessa Moreau",
+   "unique": "Duelists, bodyguards and, some say, assassins."
+  },
+  {
+   "name": "The Tidewardens",
+   "weapon": "Trident",
+   "base": "Thalassor",
+   "leader": "Nikos Andreou",
+   "unique": "Fight in the surf and on rolling decks."
+  }
+ ]
 }

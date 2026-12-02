@@ -10,7 +10,9 @@
 | Group | Count |
 |---|---|
 | Noble houses | 14 |
-| Guilds | 8 |
+| Trade guilds | 8 |
+| Combat guilds | 12 |
+| Story characters | 16 |
 | Kings | 8 |
 | Queens | 8 |
 | Princes | 18 |
@@ -22,8 +24,9 @@
 | Unique nobles | 10 |
 | Guild leaders | 10 |
 | Unique NPCs | 35 |
-| **People** | **187** |
-| **Everything** | **209** |
+| Combat guild leaders | 12 |
+| **People** | **215** |
+| **Everything** | **249** |
 
 ## Noble houses
 
@@ -46,7 +49,7 @@ Fourteen houses. Twelve are corrupt; the two honest houses are House Ashcombe an
 | **House Tolland** | Emberwell (Frontier) | gold tankard on green | Corrupt | Lords of Emberwell Vale, who hold the Frontier charter. | They owned the Old Brewery's land before Bram, and they want a cut of anything that earns in the Vale. |
 | **House Corvane** | Severa (Mare Serenum) | black sword on gold | Corrupt | Hereditary wardens of the prison island Severa. | They quietly sell prisoners to the BlackBeast Order. |
 
-## Guilds
+## Trade guilds
 
 | Guild | Base | Members | Leader | What makes them unique |
 |---|---|---|---|---|
@@ -58,6 +61,46 @@ Fourteen houses. Twelve are corrupt; the two honest houses are House Ashcombe an
 | **The Wayfinders** | Saltby | Explorers, mapmakers and guides | Ines Calloway | They sell maps of places most people have never heard of. |
 | **The Gilded Circle** | Thalassor | Jewelers and enchanters | Mirella Ondine | The only guild that can legally enchant jewelry with White Magic. |
 | **The Greenhand Guild** | Shademere | Farmers, herbalists and alchemists | Tobin Marsh | They grow the swamp's edge crops and trade cures for the Gloomwild's toxins. |
+
+## Combat guilds
+
+Twelve guilds, one per weapon. Eight are led by women, four by men.
+
+| Guild | Weapon | Base | Leader | What makes them unique |
+|---|---|---|---|---|
+| **The Silver Edge** | Sword | Aldermark | Valeria Stormcrest | The most respected sword school in the seven kingdoms. |
+| **The Ironhewn** | Greatsword | Yuhold | Sigrun Bjorn | Trains in the snow, with blades forged by the Forgewrights. |
+| **The Twin Fangs** | Dual blades | Saltby | Kaia Marlowe | Fast, dirty fighting learned on the docks. |
+| **The Hawkline** | Bow | Lyceria | Zainab Qadir | Archers who train against the desert wind. |
+| **The Rootstaff Circle** | Staff | Shademere | Maeve Corrigan | Staff fighting that turns an enemy's force against them. |
+| **The Spark Wands** | Wand | Voltgard | Vera Lindt | Duelists who cast faster than a sword can swing. |
+| **The Long Spear** | Spear | Barren Reach | Tariq Mansour | Caravan guards who fight in formation. |
+| **The Bulwark** | Shield | Aquila (Mare Serenum) | Brennan Oakes | Defenders of the Aquila fortress. |
+| **The Red Axe** | Axe | Cairn | Tova Grimsdottir | Woodcutters and miners who learned to fight with their tools. |
+| **The Thunder Anvil** | Hammer | Hammerdeep | Bolverk Stonefist | Dwarven hammer fighters; the only combat guild underground. |
+| **The Quiet Knives** | Dagger | Port Marisol | Odessa Moreau | Duelists, bodyguards and, some say, assassins. |
+| **The Tidewardens** | Trident | Thalassor | Nikos Andreou | Fight in the surf and on rolling decks. |
+
+## Story characters (16)
+
+| Name | Where | Who they are | What makes them unique | Teaches |
+|---|---|---|---|---|
+| **Jonathan "Jon" Saphir** | Wandering | The Vibe Mage, from the Vibe Coder story. Wants a quiet life, not power. | Shows up in random encounters; Voltgard treats him as a legend. | Programmable magic, in small hints |
+| **Alexander "Alex"** | Oriomark | The man from Moscow, who came here on purpose to make AI more useful. | Hidden antagonist; reaching him takes spells from Shademere and Oriomark. | · |
+| **Georgy** | Emberwell | Disciplined, mustached traveler who knows Jon, Alex and Lumen. | Gives you the USB-C JumpDrive and Georgy's Shashlik. | Flamewheel of Emberwell (first Red Magic) |
+| **Lumen** | With you | Your light familiar, which once belonged to Jon. | Lights the night and grows brighter at the shrine; its memory is incomplete. | Tips and guidance |
+| **Oren** | Emberwell | Traveler who notices your crest. | Gives The Mark Remembers and warns that others carry marks too. | · |
+| **Bram** | Emberwell | Retired brewer. | Sells you the Old Brewery for 60 gold. | Brewing basics |
+| **Mara** | Emberwell | Runs Mara's Goods. | Buys anything you dig up and gives directions. | · |
+| **Hilde** | Emberwell | Keeper of The Gilded Flagon tavern. | Buys your ale and holds the tavern contract. | · |
+| **Ace** | With Jon | Jon's strategic, mysterious AI companion. | Knows more about the breach than he says, and isn't evil. | · |
+| **Carl** | With Jon | Jon's sharp, analytical AI companion. | Brilliant but forgets things. | · |
+| **Mason** | With Jon | Jon's self-important AI companion. | Usually useless, now and then brilliant by accident. | · |
+| **Jake** | With Jon | Jon's perceptive AI companion. | Knows unsettling amounts about people. | · |
+| **Gia** | With Jon | Jon's stylish AI companion for society and branding. | Essential with nobles and in business. | · |
+| **Julie** | With Jon | Jon's fast, protective AI companion. | Her job is getting people out of trouble. | · |
+| **Max** | With Alex | Alex's inventive, ambitious AI. | Treats every limit as an engineering problem. | · |
+| **Ivan** | With Alex | Alex's cautious, practical AI. | Sees the danger, and goes along anyway. | · |
 
 ## Kings (8)
 
@@ -300,3 +343,20 @@ Fourteen houses. Twelve are corrupt; the two honest houses are House Ashcombe an
 | **Gus Ferro** | Aquila | Fortress cook. | Feeds the garrison, and hears everything. | Cooking |
 | **Ida Mbeki** | Severa | Prison doctor. | Helps prisoners escape the Order. | Healing |
 | **Petra Vance** | Wandering | Escaped scribe from Oriomark. | Remembers part of the first Codemarks. | · |
+
+## Combat guild leaders (12)
+
+| Name | Where | Who they are | What makes them unique | Teaches |
+|---|---|---|---|---|
+| **Valeria Stormcrest** | The Silver Edge, Aldermark | Head of the sword school. | Has beaten every knight of the Oath in a duel. | Sword |
+| **Sigrun Bjorn** | The Ironhewn, Yuhold | Head of the greatsword guild. | Swings a greatsword taller than she is. | Greatsword |
+| **Kaia Marlowe** | The Twin Fangs, Saltby | Head of the dual blades guild. | A former smuggler queen who went straight, mostly. | Dual blades |
+| **Zainab Qadir** | The Hawkline, Lyceria | Hawk-folk head of the archers. | Can split an arrow at three hundred paces. | Bow |
+| **Maeve Corrigan** | The Rootstaff Circle, Shademere | Head of the staff fighters. | Channels White Magic through her staff mid-fight. | Staff |
+| **Vera Lindt** | The Spark Wands, Voltgard | Head of the wand duelists. | Fastest wand draw in Voltgard; nobody has beaten her. | Wand |
+| **Odessa Moreau** | The Quiet Knives, Port Marisol | Head of the dagger guild. | Nobody has ever heard her coming. | Dagger |
+| **Tova Grimsdottir** | The Red Axe, Cairn | Head of the axe guild. | Felled a Gloomwild beast with one swing. | Axe |
+| **Tariq Mansour** | The Long Spear, Barren Reach | Head of the spear guild. | Has guarded a hundred caravans without losing one. | Spear |
+| **Brennan Oakes** | The Bulwark, Aquila | Head of the shield guild. | Has never been knocked off his feet. | Shield |
+| **Bolverk Stonefist** | The Thunder Anvil, Hammerdeep | Dwarven head of the hammer guild. | His hammer rings like thunder when it lands. | Hammer |
+| **Nikos Andreou** | The Tidewardens, Thalassor | Head of the trident guild. | Fights waist-deep in the surf. | Trident |
