@@ -1616,6 +1616,13 @@
     "who": "Escaped scribe from Oriomark.",
     "unique": "Remembers part of the first Codemarks.",
     "teaches": null
+   },
+   {
+    "name": "Isadora Kael",
+    "where": "Lyceria",
+    "who": "Grand Matron of the BlackBeast Order, though few know her face.",
+    "unique": "Signs every invitation letter with the black beast seal.",
+    "teaches": null
    }
   ],
   "Combat guild leaders": [

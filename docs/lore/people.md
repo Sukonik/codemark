@@ -23,10 +23,10 @@
 | Ladies | 20 |
 | Unique nobles | 10 |
 | Guild leaders | 10 |
-| Unique NPCs | 35 |
+| Unique NPCs | 36 |
 | Combat guild leaders | 12 |
-| **People** | **215** |
-| **Everything** | **249** |
+| **People** | **216** |
+| **Everything** | **250** |
 
 ## Noble houses
 
@@ -304,7 +304,7 @@ Twelve guilds, one per weapon. Eight are led by women, four by men.
 | **Cassius Drey** | Lyceria (no guild) | Former head of the Lantern Exchange. | Chased out for refusing to do business with the BlackBeast Order. | Commerce |
 | **Wren Halloway** | Saltby (no guild) | Former head of the Wayfinders. | Chased out after an expedition into the Gloomwild came back changed. | Tracking |
 
-## Unique NPCs (35)
+## Unique NPCs (36)
 
 | Name | Where | Who they are | What makes them unique | Teaches |
 |---|---|---|---|---|
@@ -343,6 +343,7 @@ Twelve guilds, one per weapon. Eight are led by women, four by men.
 | **Gus Ferro** | Aquila | Fortress cook. | Feeds the garrison, and hears everything. | Cooking |
 | **Ida Mbeki** | Severa | Prison doctor. | Helps prisoners escape the Order. | Healing |
 | **Petra Vance** | Wandering | Escaped scribe from Oriomark. | Remembers part of the first Codemarks. | · |
+| **Isadora Kael** | Lyceria | Grand Matron of the BlackBeast Order, though few know her face. | Signs every invitation letter with the black beast seal. | · |
 
 ## Combat guild leaders (12)
 
