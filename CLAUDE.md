@@ -37,6 +37,7 @@ Live: https://sukonik.github.io/codemark/ · Lore: https://github.com/Sukonik/Ru
 | File | Job |
 |------|-----|
 | `m/index.html` | Mobile entry (`/m/`). Same game, shared `js/`, `data/`, `css/style.css` via `<base href="../">`; adds `css/mobile.css`. Keep its markup in sync with `index.html`. Phones and tablets (coarse pointer) opening `index.html` are redirected here (`?desktop` opts out). |
+| `js/zoomguard.js` | Blocks pinch and double-tap zoom on iOS/iPadOS (Safari ignores `user-scalable=no`) and snaps back if a zoom slips through. Loaded by both pages. |
 | `js/main.js` | Loads data, title screen, starts the world |
 | `js/state.js` | State and rules: skills/xp, economy, time, brewery, deeds, quests, packets |
 | `js/world.js` | Phaser scene: map, movement, gathering, combat, NPCs, light |

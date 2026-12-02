@@ -1,6 +1,10 @@
 /* Mobile entry (m/index.html) only. Loaded after style.css. Phones in portrait and landscape. */
 html,body{height:100dvh;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-input,textarea{-webkit-user-select:text;user-select:text}
+/* 16px+ inputs: iOS zooms the page when you focus anything smaller */
+input,textarea,select{-webkit-user-select:text;user-select:text;font-size:16px!important}
+.packet textarea{font-size:16px!important}
+button,.dialog,.sheet,#game{touch-action:manipulation}
+#game{touch-action:none}
 .keyhint{display:none}
 
 /* floating joystick: touch anywhere in the left zone and the stick appears under your thumb */
