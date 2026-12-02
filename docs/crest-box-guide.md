@@ -8,7 +8,7 @@
 
 ## Identity vs accomplishment
 
-Primary Crest is the original player-designed shield (shape, division, two tinctures and charge). It appears on the HUD, title, banners, profile and world. Never add earned marks to its field or border. The carried Crest Box is a permanent collection, available from founding and accessed via Menu > Crests or the HUD crest. It cannot be sold, traded, dropped, consumed or lost on defeat. It occupies no bag space and travels inside the existing save packet.
+Primary Crest is the original player-designed shield (shape, division, two tinctures and charge). It appears on the HUD, title and profile, and is the default banner in the world. A future authorized Secondary Crest can replace the displayed global property banner without replacing the primary identity. See [Secondary Crest and banner allegiance](secondary-crest-guide.md). Never add earned marks to its field or border. The carried Crest Box is a permanent collection, available from founding and accessed via Menu > Crests or the HUD crest. It cannot be sold, traded, dropped, consumed or lost on defeat. It occupies no bag space and travels inside the existing save packet.
 
 ## Categories
 

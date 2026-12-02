@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-not-runtime",
+  "addons": [
+    {
+      "id": "bards-and-music",
+      "number": 1,
+      "name": "Bards & Music",
+      "version": "0.1.0-draft",
+      "defaultEnabled": false,
+      "implemented": false,
+      "dependencies": [],
+      "conflicts": [],
+      "coreRequired": false,
+      "skills": [
+        "bards-and-music:music"
+      ],
+      "guilds": [
+        {
+          "id": "bards-and-music:ska",
+          "name": "Ska Bard Guild",
+          "regions": [
+            "Saltby",
+            "Isla Brisa",
+            "Cayo Coral",
+            "Port Marisol",
+            "Thalassor"
+          ]
+        },
+        {
+          "id": "bards-and-music:power-metal",
+          "name": "Power Metal Bard Guild",
+          "regions": [
+            "Aldermark"
+          ]
+        },
+        {
+          "id": "bards-and-music:techno",
+          "name": "Techno Bard Guild",
+          "regions": [
+            "Voltgard"
+          ]
+        }
+      ],
+      "ownedNpcIds": [
+        "bards-and-music:maribel-riddim",
+        "bards-and-music:kofi-seabright",
+        "bards-and-music:astrid-ironchorus",
+        "bards-and-music:seraphina-steelrose",
+        "bards-and-music:roderic-thunderhelm",
+        "bards-and-music:lucan-nightchord",
+        "bards-and-music:lysette-pulse",
+        "bards-and-music:vesper-arcadia"
+      ],
+      "coreNpcOverlays": [
+        "Rowan Valcrest",
+        "Dot Pennywhistle",
+        "Sonia Batista",
+        "Oona Bramble"
+      ],
+      "disablePolicy": "park-and-preserve",
+      "specialization": "one-active-all-basic-songs",
+      "audioSettingsIndependent": true
+    }
+  ]
+}
