@@ -57,9 +57,9 @@ Proposed next release: **Edition 1 v0.3: The JumpDrive Awakening**.
 |---|---|---|
 | Player | Earth knowledge, smartphone, ingenuity, Lumen | Underdog; potential unknown |
 | Jonathan “Jon” Saphir | S-tier internet access, powerful AI companions, programmable magic | Recurring rival, not automatic mentor |
-| Alexander “Alex” | S-tier internet access, Max and Ivan, advanced magical infrastructure | Secret human antagonist of Kingdom 7, Demon King-like but not a demon |
+| Alexander “Alex” | S-tier internet access, Max and Ivan, advanced magical infrastructure | Hidden Kingdom 7 power and potential rival or recruiter; not a demon |
 
-Jon is associated with improving lives through knowledge; Alex pushes the limits of optimization and control. Neither is a simplistic caricature. Alex's identity remains concealed in player-facing content.
+Jon is associated with improving lives through knowledge; Alex pushes the limits of optimization and control. Neither is a simplistic caricature. Draft updated story: Jon may recruit the player to defeat Alex, or Alex may recruit the player to defeat Jon. The player can remain independent before choosing; the distinctive consequences and open-world aftermath of either route are not yet specified. Preserve Alex's mystery in early player-facing content. Combat, collecting and crafting drive repeatable play; Terminal Magic and MarkBook relationships are major differentiators.
 
 ## 4. First-time character creation
 
@@ -112,7 +112,7 @@ A magical adapter translating Earth digital commands into local magical executio
 | Profile | Earth origin, house, crest, alignment, biography, achievements, statistics |
 | Terminal | Spell entries, commands, permissions, discovered code |
 | Phone | Camera, gallery, notes, journal, save sharing |
-| Companions | Lumen, abilities, memory, relationships, future recruits |
+| Companions | Core Lumen, abilities, memory, relationships; future optional recruits via [AddOn 02](addons/02-followers-and-household.md) |
 
 Keep existing menu buttons. Add four after the JumpDrive quest. Before unlock, provide camera quick access and city entry at creation. Use accessible compact mobile menus. Register new skill branches and magic at this transition. No unearned spells or duplicated rewards.
 
@@ -288,7 +288,7 @@ Keep stable identifiers, separate content and rules, avoid needless rewrites. Ne
 | 0.3 | The JumpDrive Awakening | Georgy, hometown, alignment, Shashlik, JumpDrive, four menus, Flamewheel, Lumen reveal |
 | 0.4 | The Earth Relic | Camera, gallery, profile sharing, improved Packets |
 | 0.5 | The Art of Living | Smithing, Cooking, Fishing, Construction foundations: plots, house building/restoration, economy |
-| 0.6 | Bonds and Magic | Kinship, Romance, companions, more Red/White/Black Magic |
+| 0.6 | Bonds and Magic | Kinship, Romance, more Red/White/Black Magic, first optional follower slice (AddOn 02) |
 | 0.7 | Beyond Emberwell | Town 2, map, NPCs, Jon encounter |
 | 0.8 | The Frontier | Town 3, gear, jungle preparation |
 | 0.9 | The Toxic Jungle | Hazards, alternative routes, gateway to Kingdom 1 |
@@ -340,7 +340,7 @@ AI or users propose actions; deterministic rules validate and execute. Identity 
 
 ## 20. Direct instructions for Cole
 
-Continue from current main, using a fresh development branch. Build Edition 1 only; no MMORPG infrastructure, sponsorship integration, 3D or gacha implementation yet. Preserve existing gameplay, archives and saves. Implement v0.3 in batches, starting with schema/quest state and existing-save migration, then Georgy and rewards, alignment/profile, menu unlocks and deterministic Flamewheel. Register six new skills and three magic schools; defer incomplete gameplay loops. Keep Lumen and lore connection, Jon as rival, Alex as hidden Kingdom 7 boss. Add browser/mobile regressions and save tests; update docs and screenshots at release. Generated dialogue and narrative extensions are canon-draft until reviewed. Avoid unnecessary rewrites. Preserve the expanded geography (Hot Desert between Kingdoms 3 and 4; two oceans with separate 3- and 4-island chains) and plan Construction as a functional land ownership, restoration, bridge and small-boat system. Implement incrementally after the v0.3 foundation.
+Continue from current main, using a fresh development branch. Build Edition 1 only; no MMORPG infrastructure, sponsorship integration, 3D or gacha implementation yet. Preserve existing gameplay, archives and saves. Implement v0.3 in batches, starting with schema/quest state and existing-save migration, then Georgy and rewards, alignment/profile, menu unlocks and deterministic Flamewheel. Register six new skills and three magic schools; defer incomplete gameplay loops. Keep Lumen and lore connection, Jon and Alex as independent powers with potential rival/recruiter routes; do not lock either into a mandatory final boss. Add browser/mobile regressions and save tests; update docs and screenshots at release. Generated dialogue and narrative extensions are canon-draft until reviewed. Avoid unnecessary rewrites. Preserve the expanded geography (Hot Desert between Kingdoms 3 and 4; two oceans with separate 3- and 4-island chains) and plan Construction as a functional land ownership, restoration, bridge and small-boat system. Implement incrementally after the v0.3 foundation.
 
 References: [Repository](https://github.com/Sukonik/codemark) · [Play](https://sukonik.github.io/codemark/) · [RubyPlotLab](https://sukonik.github.io/RubyPlotLab/plots/vibe-coder/#premise) · [Canon rule](https://github.com/Sukonik/RubyPlotLab/blob/main/CANON.md).
 

@@ -14,6 +14,10 @@ Portrait with default/custom indicator; name, role, home setting, kingdom where 
 
 Proposed stages: 0–19 acquaintance, 20–39 familiar, 40–59 friend, 60–79 close friend, 80–99 trusted companion, 100 max affection. These are affinity labels, not automatic romance or marriage. Kinship and romance require character-specific eligibility, explicit mutual choices and story milestones. Start with current Emberwell NPCs; no romance assumptions for existing characters. Prevent repeat-dialogue farming with bounded daily gains; meaningful quests, gifts and choices can modify affinity. Persist known NPCs and progress in the existing portable save schema. Add old-save migration and round-trip regression tests.
 
+## Optional follower and household records
+
+When [AddOn 02](addons/02-followers-and-household.md) is available, display recruitability, invitation/contract status, active party or household assignment, location, equipment and shared history. Affection is separate from loyalty, employment, recruitment, kinship and romance. Preserve these histories if the AddOn is disabled; keep the core journal and Lumen independent. No automatic recruitment at 100% affection.
+
 ## Image generation and storage
 
 PixAI-compatible target dimensions (model-specific availability): 848×1280 standard portrait, **1024×1536 preferred master (2:3)**, 768×1280 full body (3:5), 1024×1024 avatar and 1280×720 environment. Accept PNG/JPEG/WebP up to 10 MB; validate decoding and dimensions, reject unsupported formats, and handle malformed files. Preserve the aspect ratio; fit within 512×768 display bounds and 128×192 thumbnail bounds. Prefer WebP 85–90% quality; target 100–250 KB without promising a fixed size. Keep original masters externally. Preserve transparent PNG when needed. No remote image uploads or API calls. Store optimized custom portraits locally in IndexedDB, scoped by save identity and NPC ID; handle storage quota and errors. Keep binary art outside compact save links and packets; plan a separate optional export/import for images. Reset removes local override. Images must not modify canon or progression.

@@ -61,6 +61,43 @@
       "disablePolicy": "park-and-preserve",
       "specialization": "one-active-all-basic-songs",
       "audioSettingsIndependent": true
+    },
+    {
+      "id": "followers-and-household",
+      "number": 2,
+      "name": "Followers & Household",
+      "version": "0.1.0-draft",
+      "defaultEnabled": false,
+      "implemented": false,
+      "dependencies": [],
+      "conflicts": [],
+      "coreRequired": false,
+      "description": "Recruit up to four optional NPC followers, manage a reserve roster and plan steward and household assignments.",
+      "features": [
+        "party-roster",
+        "companion-orders",
+        "stewards",
+        "servants-and-assistants",
+        "markbook-integration"
+      ],
+      "settings": {
+        "maxActiveFollowers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "default": 2,
+          "status": "planned-not-runtime"
+        }
+      },
+      "excludeFromPartyCap": [
+        "player",
+        "lumen",
+        "core-brewery-staff",
+        "temporary-quest-escorts",
+        "summons"
+      ],
+      "disablePolicy": "safe-recall-park-and-preserve",
+      "firstPlayableTarget": "v0.6"
     }
   ]
 }

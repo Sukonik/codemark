@@ -12,6 +12,8 @@
   <a href="#markbook-characters-and-relationships-v03-proposal"><b>MarkBook</b></a> ·
   <a href="#secondary-crest-and-banner-allegiance-planned">Secondary Crest</a> ·
   <a href="#addons-optional-world-expansions-planned"><b>AddOns</b></a> ·
+  <a href="#addon-02-followers--household">Followers</a> ·
+  <a href="#planned-release-sequence">Roadmap</a> ·
   <a href="https://sukonik.github.io/codemark/docs/lore/characters.html"><b>Character Encyclopedia</b></a>
 </p>
 
@@ -161,6 +163,12 @@ reaction. Who notices your Black Magic status:
 - **Guilds** mostly don't care, and merchants may even give better deals.
 - **Nobles** warm up. Twelve of the fourteen noble houses are corrupt and shelter the Order. The two honest houses, Ashcombe and Brannoch, react like knights.
 
+## Open-world story and player progression (draft)
+
+**Story direction (developer spoilers).** Jonathan Saphir (Jon) and Alexander (Alex) are pursuing their own conflicts while the player builds a life in the world. Later story paths may allow Jon to recruit the player to defeat Alex, or Alex to recruit the player to defeat Jon. Neither outcome is automatically the end of the game. The distinctive design focus is what happens afterward in each route: altered alliances, opportunities, consequences and continued open-world life. Specific endings, political changes and post-conflict content remain to be designed. Preserve the mystery in early player-facing dialogue; the player can remain independent before choosing a route.
+
+The main repeatable gameplay loop is **combat, collecting and crafting**, supported by exploration, trade, property and business management. The Terminal and programmable magic are distinctive progression systems, and MarkBook makes character discovery, relationships, kinship and romance a persistent personal journey. Combat is a major draw, not a mandatory class or profession. Optional AddOns extend these loops without becoming prerequisites for either story route.
+
 ## MarkBook: characters and relationships (v0.3 proposal)
 
 MarkBook is a permanent personal journal carried in your inventory, accessible through Bag > MarkBook. Unlike the public [Character Encyclopedia](docs/lore/people.md), the book records only unique characters you actually encounter. Georgy introduces its potential and can upgrade it when you receive the JumpDrive. The current 2D world continues unchanged; the book can display detailed, stylized 3D character renders without requiring a 3D game engine.
@@ -222,6 +230,7 @@ CODEMARK AddOns are built-in, optional content packs that activate professions, 
 | AddOn | Scope | Status |
 |---|---|---|
 | [01 · Bards & Music](docs/addons/01-bards-and-music.md) | Bard skill, three musical guilds, instruments, performances, quests and optional music crests | Draft proposal |
+| [02 · Followers & Household](docs/addons/02-followers-and-household.md) | Up to four active NPC followers, reserves, recruitment, stewards and servants | Draft proposal |
 
 ### AddOn 01: Bards & Music
 
@@ -235,9 +244,47 @@ Players may learn from all three traditions. One active musical specialization a
 
 With the AddOn disabled, its halls close, optional NPCs and quests are inactive, and acquired music progress, instruments, crests, MarkBook entries and relationships remain safely stored. Existing core musicians such as Rowan Valcrest, Dot Pennywhistle, Sonia Batista and Oona Bramble remain available when their core regions are playable. A disable request must never strand a player in an optional area or abandon required quests. Game Music is a separate audio setting, so players may enjoy the soundtrack without the profession, or perform with the soundtrack muted.
 
+### AddOn 02: Followers & Household
+
+The **Follower System** adds optional adventuring parties and expanded household management to CODEMARK. Recruit eligible unique characters you have met through MarkBook, assign trusted companions to your party, or appoint stewards and servants to properties. It is equally useful for fighters, collectors, crafters, merchants and landowners.
+
+| Component | Proposed rule |
+|---|---|
+| Active followers | Configurable maximum of 1–4 recruited NPCs; recommended default 2 when enabled. The player and core familiar Lumen do not count toward the limit. |
+| Reserve roster | Recruited NPCs not currently following travel independently or wait at an assigned safe home. |
+| Stewards | Manage a specific property, farm, shop or estate according to approved tasks, wages, supplies and capacity. |
+| Servants and assistants | Household helpers, guards, artisans or other staff assigned to particular duties; ordinary hired staff are distinct from BlackBeast-bound servants. |
+| MarkBook | Displays recruitment eligibility, affection, loyalty, contract or relationship status, location, role, equipment and shared history. |
+| Orders | Follow, stay, assist, defend, retreat, return home or dismiss; task availability depends on the NPC's abilities. |
+
+A single NPC cannot be both an active follower and a working steward at the same time. Recruitment depends on their story, willingness and eligibility, not simply a 100% affection score. Family, romance, kinship and employment are independent relationship states. Existing NPC responsibilities remain meaningful; not every king, merchant or guild master is recruitable.
+
+When disabled, the AddOn safely returns optional active party members, suspends expanded assignments and bonuses, and retains recruitment history, equipment, relationships and earned crests. Lumen, core quests and existing brewery management remain functional. No follower is necessary to finish the main storyline. Lowering the cap requires selecting who remains active and safely returning the others to their assigned location.
+
+The optional Household section expands existing Lyceria stewardship and BlackBeast Order lore, with free hiring and a distinct dark-magic story path. Existing workers are not deleted or duplicated when enabling or disabling the AddOn.
+
+[Full Followers & Household design](docs/addons/02-followers-and-household.md) · [MarkBook](docs/markbook-guide.md) · [Secondary Crest](docs/secondary-crest-guide.md).
+
 [AddOn framework and save rules](docs/addons/README.md) · [Bards & Music full design](docs/addons/01-bards-and-music.md) · [Draft AddOn registry](docs/addons/registry.json).
 
 Future concept: **CODEMARK AddOn Studio**, a data-driven authoring tool for RubyPlotLab/CODEMARK contributors. No third-party code installation, live runtime loading or paid expansion system is implied by this proposal.
+
+## Planned release sequence
+
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 and v0.2 at the time of this plan). The table below is a development roadmap, not a release announcement. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+
+| Version | Working title | Proposed scope |
+|---|---|---|
+| v0.3 | The JumpDrive Awakening | Georgy, JumpDrive, Flamewheel, Lumen reveal, Crest Box, MarkBook and secondary heraldry groundwork, AddOn preferences |
+| v0.4 | The Earth Relic | Camera, gallery, profile sharing, portable Packets and MarkBook art controls |
+| v0.5 | The Art of Living | Crafting, collecting, smithing, cooking, fishing, construction and property economy |
+| v0.6 | Bonds and Magic | Kinship, romance, affection, Terminal/magic expansion, first optional follower slice |
+| v0.7 | Beyond Emberwell | Saltby, map transitions, NPCs, Jon encounter |
+| v0.8 | The Frontier | Cairn, gear, frontier progression and jungle preparation |
+| v0.9 | The Toxic Jungle | Gloomwild hazards, alternate routes and kingdom gateway |
+| v1.0 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term |
+
+The full campaign, optional AddOns and post-conflict world consequences can continue beyond v1.0. The version sequence does not promise all seven kingdoms or both completed endings at v1.0.
 
 ## Idea: sponsored houses (draft)
 
