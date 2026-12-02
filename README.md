@@ -142,9 +142,14 @@ Corvina, Severa, Lucenta).
 **Relationships.** Kinship and romance start in Aldermark. Stewardship starts in
 Lyceria: buy a property there and the BlackBeast Order invites you in. Work
 with them for stewards, servants and their Black Magic, or break them and drive
-them into hiding in Aldermark. Working with them carries only a small penalty:
-kings, queens and princesses think a little less of you, and a gift or a trade
-always fixes it.
+them into hiding in Aldermark. Working with them is low-risk, and a gift or a trade always fixes a bad
+reaction. Who notices your Black Magic status:
+
+- **Royalty** cool a little.
+- **Knights** disapprove a little; a gift or a good deed wins them back.
+- **Mages** are split: the academies are wary, but some scholars trade rare knowledge to study it.
+- **Guilds** mostly don't care, and merchants may even give better deals.
+- **Nobles** warm up. Twelve of the fourteen noble houses are corrupt and shelter the Order. The two honest houses react like knights.
 
 ## Idea: sponsored houses (draft)
 

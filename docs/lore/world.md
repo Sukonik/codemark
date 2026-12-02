@@ -158,11 +158,18 @@ optional quest to break them.
   seven kingdoms. Servants you free can come back as stewards you hire
   normally. Breaking the Order ends its teaching.
 
-**Black Magic status** is a number on your Codemark history, and the penalty is
-kept low on purpose. Ordinary NPCs don't care. Only high-ranking NPCs, like a
-king, a queen or a princess, notice it, and it only cools their opinion of you a
-little. You can always make up for it with a gift or a trade. Stewards add a
-little status, servants add more.
+**Black Magic status** is a number on your Codemark history, and every penalty
+is kept low on purpose. Ordinary NPCs don't care, and a gift or a trade always
+makes up for a bad reaction. Stewards add a little status, servants add more.
+Different groups pull in different directions:
+
+| Who | Reaction to Black Magic status |
+|---|---|
+| **Royalty** (kings, queens, princesses) | Cool a little |
+| **Knights** | Disapprove a little; their oaths are about protection. A gift fixes it, or a good deed like a rescue |
+| **Mages** | Split. The White Magic academies are mildly wary, but some scholars trade rare knowledge to study your Black Magic |
+| **Guilds** | Mostly don't care. The merchants' guild may even give slightly better deals |
+| **Nobles** | Warm up. There are fourteen noble houses, and twelve of them are corrupt: they hide bloodline curses and shelter the Order, so working with it opens their doors. The **two honest houses** react like knights instead |
 
 ## Relationships
 
