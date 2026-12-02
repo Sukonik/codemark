@@ -57,6 +57,8 @@ function defaults() {
     flags: {},
     magic: { entries: [], known: [], active: null, cooldownUntil: {} },
     markbook: { met: {} },
+    land: { plots: {} },
+    guilds: {},
     mana: D.magic?.mana?.max ?? 100,
     discovered: [],
     controls: structuredClone(D.controls?.defaults ?? { keys: {}, slots: {} }),
@@ -293,6 +295,86 @@ export function advance(minutes) {
   }
 }
 
+// ---------- land, construction and guilds (Cairn Update) ----------
+// Plots, blueprints and guilds are data (land.json, guilds.json). State only records
+// what you own: S.land.plots[id] = { since, bp, stage, done, damaged } and S.guilds[id] = { joined }.
+export const plotDef = id => (D.land?.plots || []).find(p => p.id === id);
+export const blueprint = id => (D.land?.blueprints || []).find(b => b.id === id);
+export const guildDef = id => (D.guilds?.guilds || []).find(g => g.id === id);
+export const ownedPlot = id => S.land.plots[id];
+export function placeOfTile(tx, ty) {
+  return (D.world.places || []).find(pl => { const [x0, y0, x1, y1] = pl.rect; return tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1; })?.id || null;
+}
+export const placeNow = () => placeOfTile(Math.floor(S.pos.x / 32), Math.floor(S.pos.y / 32));
+export const plotsHere = () => (D.land?.plots || []).filter(p => p.place === placeNow());
+export function guildPerk(name) { return Object.keys(S.guilds).reduce((t, id) => t + (guildDef(id)?.perk?.[name] || 0), 0); }
+export function plotWhy(def) {   // why this plot can't be bought right now, or '' when it can
+  if (S.land.plots[def.id]) return 'Already yours';
+  if (placeNow() !== def.place) return 'Be in ' + (D.world.places.find(p => p.id === def.place)?.name || 'town') + ' to buy this';
+  if (def.requires?.flag && !S.flags[def.requires.flag]) return def.requires.hint || 'Needs a permit';
+  if (S.gold < def.price) return `Needs ${def.price} gold`;
+  return '';
+}
+export function buyPlot(id) {
+  const def = plotDef(id); if (!S || !def || plotWhy(def)) return false;
+  S.gold -= def.price;
+  S.land.plots[id] = { since: S.time.day, bp: null, stage: 0, done: false, damaged: !!def.damaged };
+  logEvent(`Bought ${def.name} for ${def.price} gold`);
+  emit('gold'); emit('land'); checkDeeds(); autosave(); return true;
+}
+export const blueprintsFor = def => (D.land?.blueprints || []).filter(b => !!b.restore === !!def.damaged && b.sizes.includes(def.size));
+export function stageNeeds(bp, stage) {
+  const disc = Math.min(0.5, guildPerk('buildDiscount'));
+  return Object.fromEntries(Object.entries(bp.stages[stage].needs).map(([k, n]) => [k, Math.max(1, Math.ceil(n * (1 - disc)))]));
+}
+export function buildWhy(id) {
+  const p = S.land.plots[id], def = plotDef(id); if (!p || !def) return 'Not your plot';
+  if (p.done) return 'Finished';
+  if (placeNow() !== def.place) return 'Be in the town to work on this plot';
+  const bp = blueprint(p.bp); if (!bp) return 'Choose a blueprint first';
+  if (skillLevel('construction') < bp.level) return `Needs Construction level ${bp.level}`;
+  for (const [k, n] of Object.entries(stageNeeds(bp, p.stage))) if ((S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k}`;
+  return '';
+}
+export function chooseBlueprint(id, bpId) {
+  const p = S.land.plots[id], def = plotDef(id), bp = blueprint(bpId);
+  if (!p || !def || !bp || p.bp || p.done || !blueprintsFor(def).some(b => b.id === bpId)) return false;
+  p.bp = bpId; emit('land'); autosave(); return true;
+}
+export function buildStage(id) {
+  if (!S || buildWhy(id)) return false;
+  const p = S.land.plots[id], def = plotDef(id), bp = blueprint(p.bp), st = bp.stages[p.stage];
+  for (const [k, n] of Object.entries(stageNeeds(bp, p.stage))) take(k, n);
+  addXp('construction', st.xp);
+  advance(st.minutes || 60);
+  p.stage++;
+  if (p.stage >= bp.stages.length) { p.done = true; p.damaged = false; logEvent(`${bp.restore ? 'Restored' : 'Built'}: ${bp.name} on ${def.name}`); }
+  emit('land'); checkDeeds(); autosave(); return true;
+}
+function stallIncome() {
+  let g = 0;
+  for (const [id, p] of Object.entries(S.land.plots)) if (p.done) g += blueprint(p.bp)?.income || 0;
+  if (g > 0) { S.gold += g; S.stats.earned += g; emit('gold'); logEvent(`Your stalls earned ${g} gold overnight`); }
+}
+export function guildWhy(id) {
+  const g = guildDef(id); if (!g) return 'Unknown guild';
+  if (S.guilds[id]) return 'Member';
+  const j = g.join || {};
+  if (j.flag && !S.flags[j.flag]) return j.hint || 'Needs an introduction';
+  for (const [sk, lv] of Object.entries(j.skills || {})) if (skillLevel(sk) < lv) return `Needs ${D.skills.skills.find(x => x.id === sk)?.name || sk} level ${lv}`;
+  for (const pl of j.discovered || []) if (!S.discovered.includes(pl)) return j.hint || 'Explore more of the map first';
+  if (S.gold < (j.gold || 0)) return `Needs ${j.gold} gold`;
+  return '';
+}
+export function joinGuild(id) {
+  const g = guildDef(id); if (!S || !g || guildWhy(id)) return false;
+  S.gold -= g.join?.gold || 0;
+  S.guilds[id] = { joined: S.time.day };
+  logEvent(`Joined ${g.name}`);
+  if (g.crest) grantCrest(g.crest);
+  emit('gold'); emit('guild', g); checkDeeds(); autosave(); return true;
+}
+
 // ---------- brewery ----------
 export function produce(minutes) {
   if (!S.owns.brewery) return;
@@ -328,6 +410,7 @@ function runManager(b) {
   emit('manager', b.ledger); emit('gold'); checkDeeds();
 }
 function dawn() {
+  stallIncome();
   const b = S.biz.brewery;
   if (S.owns.brewery && b.manager) return runManager(b);
   if (S.owns.brewery && b.upgrades.includes('contract') && b.ale > 0) {
@@ -387,6 +470,10 @@ export function met(c) {
     case 'kills': return (S.stats.kills[c.enemy] || 0) >= c.count;
     case 'quest': return !!S.quests[c.id]?.done;
     case 'spell': return S.magic.known.includes(c.id);
+    case 'guild': return !!S.guilds[c.id];
+    case 'plots': return Object.keys(S.land.plots).length >= c.count;
+    case 'built': return Object.values(S.land.plots).some(p => p.done && (!c.id || p.bp === c.id));
+    case 'met': return !!S.markbook.met[c.npc];
   }
   return false;
 }

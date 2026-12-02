@@ -14,12 +14,12 @@ function canvas(scene, key, w, h, draw) {
 function ellipse(ctx, x, y, rx, ry, fill) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); }
 function circle(ctx, x, y, r, fill) { ellipse(ctx, x, y, r, r, fill); }
 
-export const TILE_INDEX = { '.': 0, ',': 1, ':': 2, 'P': 3, '~': 4, '=': 5, 's': 6, 'T': 0, 'R': 1, 'W': 6 };
-export const SOLID = new Set(['~', 'T', 'R']);
+export const TILE_INDEX = { '.': 0, ',': 1, ':': 2, 'P': 3, '~': 4, '=': 5, 's': 6, 'H': 7, 'T': 0, 'R': 1, 'W': 6 };
+export const SOLID = new Set(['~', 'T', 'R', 'H']);
 
 export function makeTileset(scene) {
   const T = 32;
-  canvas(scene, 'tiles', T * 7, T, (ctx) => {
+  canvas(scene, 'tiles', T * 8, T, (ctx) => {
     const r = rng(11);
     const speckle = (ox, base, dots, n) => {
       ctx.fillStyle = base; ctx.fillRect(ox, 0, T, T);
@@ -45,6 +45,10 @@ export function makeTileset(scene) {
     // tilled soil
     ctx.fillStyle = '#6b4c2e'; ctx.fillRect(T * 6, 0, T, T);
     ctx.fillStyle = '#5a3f25'; for (let y = 3; y < T; y += 8) ctx.fillRect(T * 6, y, T, 3);
+    // hill cliff (Cairn): grey rock with ledges, solid and not minable
+    speckle(T * 7, '#6f6c66', ['#7d7a73', '#5f5c57', '#86837b'], 34);
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; [[0, 9, 22, 3], [8, 20, 24, 3]].forEach(([x, y, w, h]) => ctx.fillRect(T * 7 + x, y, w, h));
+    ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(T * 7, 3, 18, 2); ctx.fillRect(T * 7 + 10, 14, 20, 2);
   });
 }
 

@@ -242,7 +242,7 @@ export function renderSheet() {
   if (tabFocus) $('tab-' + sheet.active)?.focus({ preventScroll: true });
   else if (bodyKey) (body.querySelector(`[${bodyKey.name}="${CSS.escape(bodyKey.value)}"]`) || body).focus({ preventScroll: true });
 }
-G.on(type => { if (sheet && !['terminal', 'controls'].includes(sheet.active) && ['gold', 'inv', 'xp', 'brewed', 'deed', 'crest-award', 'contract', 'manager'].includes(type)) renderSheet(); if (G.S) refreshHud(); });
+G.on(type => { if (sheet && !['terminal', 'controls'].includes(sheet.active) && ['gold', 'inv', 'xp', 'brewed', 'deed', 'crest-award', 'contract', 'manager', 'land', 'guild'].includes(type)) renderSheet(); if (G.S) refreshHud(); });
 
 // ---------- menu ----------
 
@@ -354,7 +354,7 @@ export function openTab(id) {
 }
 export function hotkey(r) {
   if (r.id === 'followers') return openTab('companions');
-  if (r.id === 'build') return toast('Construction is planned for a later update.');
+  if (r.id === 'build') return openConstruction();
   if (r.id === 'slotK' || r.id === 'slotL') {
     if (r.target === 'none') return;
     if (r.target === 'eat') { const f = Object.keys(G.S.inv).find(k => G.S.inv[k] > 0 && G.item(k)?.use?.heal); return f ? eatItem(f) : toast('You have nothing to eat.'); }
@@ -369,6 +369,8 @@ export function openMenu(active) {
     { id: 'quests', label: 'Quests', render: renderQuests },
     { id: 'markbook', label: 'MarkBook', render: renderMarkBook, bind: bindMarkBook },
     { id: 'crest', label: 'Crests', render: renderCrest },
+    { id: 'land', label: 'Land', render: renderLand, bind: bindLand },
+    { id: 'guilds', label: 'Guilds', render: renderGuilds },
     ...(G.hasJumpDrive() ? [
       { id: 'profile', label: 'Profile', render: renderProfile, bind: bindProfile },
       { id: 'terminal', label: 'Terminal', render: renderTerminal, bind: bindTerminal },
@@ -380,6 +382,19 @@ export function openMenu(active) {
     { id: 'save', label: 'Save', render: renderSave, bind: bindSave },
     { id: 'addons', label: 'AddOns', render: renderAddons, bind: bindAddons },
   ], active);
+}
+function renderLand() {
+  const S = G.S, mine = Object.keys(S.land.plots).map(G.plotDef).filter(Boolean);
+  const rows = mine.map(def => { const p = S.land.plots[def.id], bp = G.blueprint(p.bp);
+    return `<li class="row"><span class="grow"><b>${esc(def.name)}</b><small>${p.done ? esc(bp.name) + ' finished' : bp ? `${esc(bp.name)}: stage ${p.stage + 1} of ${bp.stages.length}` : p.damaged ? 'Damaged, choose a restoration' : 'Empty plot'} · ${esc(G.D.world.places.find(x => x.id === def.place)?.name || '')}</small></span></li>`; }).join('');
+  return `<p>Construction level ${G.skillLevel('construction')}. Plots are sold in Emberwell, Saltby and Cairn.</p>${mine.length ? `<ul class="list">${rows}</ul>` : '<p class="empty">You own no land yet.</p>'}
+    <div class="btns"><button id="openBuild">Open Construction</button></div>`;
+}
+function bindLand(body) { body.onclick = e => { if (e.target.closest('#openBuild')) openConstruction(); }; }
+function renderGuilds() {
+  const S = G.S, rows = (G.D.guilds?.guilds || []).map(g => { const m = S.guilds[g.id];
+    return `<li class="row"><span class="grow"><b>${esc(g.name)}</b><small>${esc(g.leader)} · ${esc(g.base)} · ${esc(g.perkText)}</small></span>${m ? `<span class="num">Day ${m.joined}</span>` : '<span class="tag-planned">Not joined</span>'}</li>`; }).join('');
+  return `<p>Guilds sign you up at their halls. Walk to the door and press the action button.</p><ul class="list">${rows}</ul>`;
 }
 function renderAddons() {
   const cards = (G.D.addons?.addons || []).map(a => {
@@ -470,7 +485,7 @@ function renderMarkBook() {
     const look = S.flags.markbookUpgrade
       ? `<h3 class="section">Look tags</h3><p>Copy these into PixAI or any image generator. Nothing is sent anywhere by the game.</p><textarea id="mbTags" readonly rows="3">${esc(n.tags || '')}</textarea><div class="btns"><button class="ghost" id="mbCopy">Copy tags</button></div><p class="note">Portrait upload is planned.</p>`
       : `<p class="note">Georgy can upgrade your MarkBook with the JumpDrive. Look tags unlock then.</p>`;
-    return `<button class="ghost" data-back>Back to the book</button><h3 class="section">${esc(n.name)}</h3><p>${esc(n.role)} · ${esc(n.where)}${n.proposed ? ' · new draft character' : ''}</p><p>${esc(n.bio)}</p>
+    return `<button class="ghost" data-back>Back to the book</button><h3 class="section">${esc(n.name)}</h3><p>${esc(n.role)} · ${esc(n.where)}${n.rank ? ' · ' + esc(n.rank) : ''}${n.visiting ? ' · visiting' : ''}${n.proposed ? ' · new draft character' : ''}</p><p>${esc(n.bio)}</p>
       <ul class="list"><li class="row"><span class="grow"><b>${G.stageOf(m.affection)}</b><small>Affection ${m.affection}% · met on day ${m.first}, last seen day ${m.last}</small>${hearts(m.affection)}</span></li></ul>
       <p class="note">Affection from talking and gifts is capped at ${G.DAILY_CAP} per person per day (${left} left today). High affection does not unlock romance or kinship by itself.</p>
       <h3 class="section">Give a gift</h3><ul class="list">${gifts || '<li class="row"><span class="grow"><small>Nothing in your bag to give.</small></span></li>'}</ul><p class="addon-feedback" id="mbMsg" role="status"></p>${look}`;
@@ -683,8 +698,76 @@ export function openBrewery() {
   }]);
 }
 
-export function openHome() {
-  openSheet('Your Hall', [{
+
+// ---------- Construction: land plots, building and restoring (Cairn Update) ----------
+const needsText = (needs) => Object.entries(needs).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)} (${G.S.inv[k] || 0})`).join(', ');
+export function openConstruction(tab) {
+  if (!G.D.land) return;
+  const S = () => G.S, place = () => G.D.world.places.find(p => p.id === G.placeNow());
+  openSheet('Construction', [
+    { id: 'plots', label: 'Plots',
+      render: () => {
+        const here = G.plotsHere(), all = G.D.land.plots.filter(p => !here.includes(p));
+        const row = def => { const own = S().land.plots[def.id], why = G.plotWhy(def);
+          return `<li class="row"><span class="grow"><b>${esc(def.name)}</b><small>${esc(def.size)} plot${def.damaged ? ' · damaged, restore only' : ''} · sold by ${esc(def.seller)}<br>${esc(def.blurb)}${own ? '' : why && why !== `Needs ${def.price} gold` ? `<br><i>${esc(why)}</i>` : ''}</small></span>
+            ${own ? '<span class="num">Yours</span>' : `<button data-buy="${def.id}" ${why ? 'disabled' : ''}>${def.price} gold</button>`}</li>`; };
+        return `<p>${place() ? `You are in ${esc(place().name)}.` : 'You are out in the wilds. Plots are sold in town.'} Walk to a plot's stakes to see it. Construction level ${G.skillLevel('construction')}.</p>
+          ${here.length ? `<h3 class="section">Here</h3><ul class="list">${here.map(row).join('')}</ul>` : '<p class="note">No plots for sale in this spot.</p>'}
+          <h3 class="section">Elsewhere</h3><ul class="list">${all.map(row).join('')}</ul>
+          <p class="note">Builder's charters come from Orrin Slate of the Stonebound in Cairn. Bastien Rochefort in Saltby sells without one.</p>`;
+      },
+      bind: body => body.onclick = e => { const b = e.target.closest('[data-buy]'); if (!b) return;
+        if (G.buyPlot(b.dataset.buy)) { toast('Plot bought. Open the Build tab.', 'good big'); refreshHud(); } else toast(G.plotWhy(G.plotDef(b.dataset.buy)), ''); renderSheet(); } },
+    { id: 'build', label: 'Build',
+      render: () => {
+        const mine = Object.keys(S().land.plots).map(G.plotDef).filter(Boolean);
+        if (!mine.length) return '<p>You own no land yet. Buy a plot on the Plots tab first.</p>';
+        return mine.map(def => { const p = S().land.plots[def.id], bp = G.blueprint(p.bp);
+          let inner;
+          if (p.done) inner = `<p><b>${esc(bp.name)}</b> is finished.${bp.income ? ` It earns ${bp.income} gold every morning.` : ' Walk to its door to rest.'}</p>`;
+          else if (!bp) inner = `<p>Choose a blueprint:</p><ul class="list">${G.blueprintsFor(def).map(b => `<li class="row"><span class="grow"><b>${esc(b.name)}</b><small>${esc(b.blurb)} Level ${b.level} · ${b.stages.length} stages</small></span><button data-bp="${def.id}|${b.id}">Choose</button></li>`).join('') || '<li class="row">Nothing fits this plot yet.</li>'}</ul>`;
+          else { const st = bp.stages[p.stage], why = G.buildWhy(def.id);
+            inner = `<p><b>${esc(bp.name)}</b>: stage ${p.stage + 1} of ${bp.stages.length}, ${esc(st.name)}.</p><p class="note">Needs ${needsText(G.stageNeeds(bp, p.stage))}.${G.guildPerk('buildDiscount') ? ' Stonebound discount applied.' : ''}</p>
+              <div class="btns"><button data-stage="${def.id}" ${why ? 'disabled' : ''}>Build ${esc(st.name)}</button></div>${why ? `<p class="note">${esc(why)}</p>` : ''}`; }
+          return `<h3 class="section">${esc(def.name)}${def.damaged && !p.done ? ' (damaged)' : ''}</h3>${inner}`; }).join('');
+      },
+      bind: body => body.onclick = e => {
+        const c = e.target.closest('[data-bp]'), b = e.target.closest('[data-stage]');
+        if (c) { const [pl, bp] = c.dataset.bp.split('|'); G.chooseBlueprint(pl, bp); renderSheet(); }
+        if (b) { const def = G.plotDef(b.dataset.stage), bp = G.blueprint(G.S.land.plots[def.id].bp); const done = G.buildStage(def.id);
+          if (done) { const p = G.S.land.plots[def.id]; toast(p.done ? `${bp.name} finished` : 'Stage complete', 'good big'); refreshHud(); } renderSheet(); }
+      } },
+    { id: 'planned', label: 'Planned', render: () => `<p>Construction grows over the next updates.</p><ul class="list">${G.D.land.planned.map(x => `<li class="row"><span class="grow"><b>${esc(x)}</b></span><span class="tag-planned">Planned</span></li>`).join('')}</ul>` },
+  ], tab);
+}
+export function openPlotHome(plotId) {
+  const p = G.S.land.plots[plotId], def = G.plotDef(plotId), bp = p && G.blueprint(p.bp);
+  if (!bp) return;
+  if (bp.income) return dialog([[def.name, `A roofed stall with a rented hand. It earns ${bp.income} gold every morning, paid when the day turns.`]]);
+  openHome(def.name);
+}
+
+// ---------- Guilds ----------
+export function openGuild(id, bld) {
+  const g = G.guildDef(id); if (!g) return;
+  openSheet(g.name, [{
+    id: 'g', label: 'Guild',
+    render: () => {
+      const member = G.S.guilds[id], why = G.guildWhy(id), j = g.join || {};
+      const reqs = [j.gold ? `${j.gold} gold dues` : '', ...Object.entries(j.skills || {}).map(([k, v]) => `${G.D.skills.skills.find(x => x.id === k)?.name || k} level ${v}`), j.flag ? (j.hint || 'An introduction') : '', (j.discovered || []).length ? 'Visit ' + j.discovered.map(d => G.D.world.places.find(p => p.id === d)?.name || d).join(', ') : ''].filter(Boolean);
+      return `<p>${esc(g.blurb)}</p>
+        <ul class="list"><li class="row"><span class="grow"><b>${esc(g.leader)}</b><small>Head of the guild · ${esc(g.base)}${g.weapon ? ' · ' + esc(g.weapon) : ''}</small></span></li>
+        <li class="row"><span class="grow"><b>Perk</b><small>${esc(g.perkText)}</small></span></li>
+        <li class="row"><span class="grow"><b>${member ? 'Member' : 'To join'}</b><small>${member ? `Since day ${member.joined}` : esc(reqs.join(' · ') || 'Open to all')}</small></span>${member ? '<span class="num">Joined</span>' : `<button id="gJoin" ${why ? 'disabled' : ''}>Join</button>`}</li></ul>
+        ${!member && why ? `<p class="note">${esc(why)}</p>` : ''}
+        ${(bld?.lines || []).map(l => `<p class="note">${esc(l)}</p>`).join('')}`;
+    },
+    bind: body => body.onclick = e => { if (e.target.closest('#gJoin')) { if (G.joinGuild(id)) { toast(`Welcome to ${g.name}`, 'good big'); refreshHud(); } renderSheet(); } },
+  }]);
+}
+
+export function openHome(name) {
+  openSheet(name || 'Your Hall', [{
     id: 'h', label: 'Hall',
     render: () => {
       const h = G.S.time.min / 60, evening = h >= 18 || h < 5;

@@ -203,7 +203,7 @@
       ],
       [
        "Wren",
-       "The hills road to Cairn starts south of the harbor, but it is not safe yet. Spend some time here first. Meet Hamish on the shore, Pell at the water steps, and eat at the Briny Cup. Sea salt pays well at the market."
+       "Cairn is in the hills south of the harbor. Take the road past the warehouse. The Stonebound keep it passable now, so go when you are ready. Meet Hamish on the shore, Pell at the water steps, and eat at the Briny Cup first. Sea salt pays well at the market."
       ],
       [
        "",
@@ -215,7 +215,7 @@
    "done": [
     [
      "Wren",
-     "Cairn is in the hills to the south. Give the road a little longer."
+     "The hills road to Cairn is open now. Edric Stone's lantern posts mark it. Mind the slimes and watch your footing."
     ]
    ],
    "reward": {
@@ -320,6 +320,241 @@
     ],
     "flags": {
      "whiteMagicEntry": true
+    }
+   }
+  },
+  {
+   "id": "cairn_charter",
+   "title": "A Mason's Charter",
+   "giver": "orrin",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "saltby_welcome"
+    }
+   ],
+   "hint": "Orrin Slate of the Stonebound waits in Cairn's plaza, south of Saltby.",
+   "steps": [
+    {
+     "text": "Speak with Orrin Slate in Cairn.",
+     "dialog": [
+      [
+       "Orrin",
+       "Cairn. Copper comes out of the ground here and roads go back in. I am Orrin Slate. The Stonebound build what holds."
+      ],
+      [
+       "Orrin",
+       "I built the bridge outside Emberwell. People cross it every day and never thank the bridge. That is the best praise a builder gets."
+      ],
+      [
+       "Orrin",
+       "You want land? Every plot in the Vale and in Cairn needs a builder's charter. It means you know a stone from a rock. Here. Sign the ledger."
+      ],
+      [
+       "",
+       "Orrin hands you a Stonebound builder's charter. Open Construction (C) to see plots in Cairn, Emberwell and Saltby. Bastien Rochefort in Saltby sells without one, if you prefer."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Orrin",
+     "Foundation first. Always the foundation. The Yard sells stone and planks."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "give": {
+     "stone": 4,
+     "plank": 2
+    },
+    "flags": {
+     "builderCharter": true
+    }
+   }
+  },
+  {
+   "id": "cairn_brace",
+   "title": "The Faultline Brace",
+   "giver": "gorran",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "saltby_welcome"
+    }
+   ],
+   "hint": "Gorran Flint shores up the upper tunnels in Cairn.",
+   "steps": [
+    {
+     "text": "Speak with Gorran Flint in Cairn.",
+     "dialog": [
+      [
+       "Gorran",
+       "Hm. You carry a glass rectangle. Fine. Earth magic is not for hitting things. It is for stopping tunnels from falling."
+      ],
+      [
+       "Gorran",
+       "Open the terminal. Type: learn red.faultline. Then use red.faultline and cast it. The ground leans in and takes the blow for you."
+      ],
+      [
+       "",
+       "Gorran gives you a terminal entry: Faultline Brace, an Earth spell in Red Magic."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Gorran",
+     "Type use red.faultline if your spell key still casts the flame. Brace before the fight, not during."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "magicEntries": [
+     "red.faultline"
+    ],
+    "flags": {
+     "earthEntry": true
+    }
+   }
+  },
+  {
+   "id": "cairn_axe",
+   "title": "One Swing",
+   "giver": "tova",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "saltby_welcome"
+    }
+   ],
+   "hint": "Tova Grimsdottir of the Red Axe is drilling on the Cairn plaza.",
+   "steps": [
+    {
+     "text": "Speak with Tova Grimsdottir in Cairn.",
+     "dialog": [
+      [
+       "Tova",
+       "Ha! Fresh arms. I am Tova Grimsdottir, head of the Red Axe. We were woodcutters and miners until a Gloomwild beast came down the pass."
+      ],
+      [
+       "Tova",
+       "One swing. That is all it took, and the tool in my hands was a woodcutter's axe. A tool can be a heroic weapon if the hand is honest."
+      ],
+      [
+       "Tova",
+       "Get your melee to level 3, bring ninety gold for the hall dues, and the Red Axe will take you. Trial accepted."
+      ],
+      [
+       "",
+       "Tova marks you for the Red Axe trial. Visit the Red Axe hall when you are ready."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Tova",
+     "Melee three and ninety gold. Then walk into the hall and sign."
+    ]
+   ],
+   "reward": {
+    "gold": 25,
+    "flags": {
+     "redAxeTrial": true
+    }
+   }
+  },
+  {
+   "id": "cairn_seam",
+   "title": "The Sealed Seam",
+   "giver": "esther",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "cairn_charter"
+    }
+   ],
+   "hint": "Esther Flint, a retired mine surveyor, has a map tube and a worried look.",
+   "steps": [
+    {
+     "text": "Speak with Esther Flint in Cairn.",
+     "dialog": [
+      [
+       "Esther",
+       "Forty years surveying and I still count in my sleep. There is a copper seam on my old maps that nobody mines. It was sealed in a hurry."
+      ],
+      [
+       "Esther",
+       "Gorran will not talk about it. Edric will not either. Take this page. It is a copy. Do not show it to the Stonebound before you know why."
+      ],
+      [
+       "",
+       "Esther gives you a copied survey page and 20 gold for your trouble. A later update will follow the seam."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Esther",
+     "Keep the page safe. Some things stay sealed for good reasons, and some for bad ones."
+    ]
+   ],
+   "reward": {
+    "gold": 20,
+    "flags": {
+     "oldSeamLead": true
+    }
+   }
+  },
+  {
+   "id": "gideon_deed",
+   "title": "The Frontier Charter",
+   "giver": "gideon",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "cairn_charter"
+    }
+   ],
+   "hint": "Lord Gideon Tolland, lord of Emberwell Vale, has been asking after the new builder.",
+   "steps": [
+    {
+     "text": "Speak with Gideon Tolland in Emberwell.",
+     "dialog": [
+      [
+       "Gideon",
+       "So you are the builder with the Stonebound ledger. I am Gideon Tolland. House Tolland holds the Frontier charter, and I sign every deed in the Vale."
+      ],
+      [
+       "Gideon",
+       "My wife Fiona owns the land under the market. She would like the lots south of the brewery kept tidy. Millrow and the Riverside Parcel are yours for the listed price."
+      ],
+      [
+       "Gideon",
+       "Build something with a roof. A deed without a roof is just a rumor."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Gideon",
+     "Millrow and Riverside. The deeds are in your Construction menu."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "flags": {
+     "tollandDeeds": true
     }
    }
   }

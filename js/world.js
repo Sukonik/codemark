@@ -1,6 +1,6 @@
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import * as G from './state.js';
-import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openBrewery, openHome, openPathChoice, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey } from './ui.js';
+import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey } from './ui.js';
 import { makeTileset, makeProps, makePerson, makeBuilding, makeCamp, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
@@ -45,6 +45,10 @@ export class WorldScene extends Phaser.Scene {
       const s = this.add.image(x * T + T / 2, y * T + T, key).setOrigin(0.5, cfg.id === 'tree' ? 0.95 : 1).setDepth(y * T + T);
       if (!edge) this.res.set(y * this.cols + x, { x, y, ch, cfg, s, down: 0 });
     }));
+
+    // land plots: stakes, work in progress, finished buildings
+    this.plotObjs = []; this.plotDoors = []; this.braceUntil = 0; this.braceReduce = 0.5;
+    this.drawPlots();
 
     // buildings, lamps, shrine
     W.buildings.forEach(b => this.add.image(b.x * T - 4, b.y * T - 16, 'bld_' + b.id).setOrigin(0).setDepth((b.y + b.h) * T));
@@ -255,10 +259,11 @@ export class WorldScene extends Phaser.Scene {
       sl.s.setPosition(sl.x, sl.y).setScale(1 / squish, squish).setDepth(sl.y);
       if (d < 22 && time - sl.hitAt > 1300) {
         sl.hitAt = time;
-        S.hp = Math.max(0, S.hp - cfg.damage);
+        const dmgIn = this.time.now < (this.braceUntil || 0) ? Math.max(1, Math.round(cfg.damage * (1 - this.braceReduce))) : cfg.damage;
+        S.hp = Math.max(0, S.hp - dmgIn);
         this.cameras.main.shake(120, 0.004);
         this.player.setTint(0xff7766); this.time.delayedCall(140, () => this.player.clearTint());
-        this.float(S.pos.x, S.pos.y - 40, '-' + cfg.damage, '#ff9d8f');
+        this.float(S.pos.x, S.pos.y - 40, '-' + dmgIn, '#ff9d8f');
         refreshHud();
         if (S.hp <= 0) this.faint();
       }
@@ -282,7 +287,7 @@ export class WorldScene extends Phaser.Scene {
     const consider = (t, d, max) => { if (d <= max && (!best || d < best.d)) best = { ...t, d }; };
     for (const sl of this.slimes) consider({ kind: 'slime', ref: sl, label: 'Attack' }, dist(sl.x, sl.y), 36);
     if (!best) for (const n of this.npcs) if (n.s.visible) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), 42);
-    if (!best) for (const b of G.D.world.buildings) consider({ kind: 'door', ref: b, label: 'Enter' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 38);
+    if (!best) for (const b of [...G.D.world.buildings, ...this.plotDoors]) consider({ kind: 'door', ref: b, label: 'Enter' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 38);
     if (!best) consider({ kind: 'shrine', label: 'Touch' }, dist(this.shrine.x, this.shrine.y + T + 8), 56);
     if (!best) {
       const cx = Math.floor(px / T), cy = Math.floor(py / T);
@@ -314,6 +319,8 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'door') {
       const k = t.ref.kind;
       if (k === 'store' || k === 'tavern' || k === 'shop') openShop(t.ref.id);
+      else if (k === 'guild') openGuild(t.ref.guild, t.ref);
+      else if (k === 'plot') openPlotHome(t.ref.plot);
       else if (k === 'hall') dialog(t.ref.lines.map(l => [t.ref.keeper, l]));
       else if (k === 'brewery') openBrewery();
       else if (k === 'home') openHome();
@@ -343,11 +350,12 @@ export class WorldScene extends Phaser.Scene {
 
   attack(sl) {
     const lvl = G.skillLevel('melee');
-    const dmg = 2 + Math.floor(lvl / 3) + (Math.random() < 0.5 ? 1 : 0);
+    const dmg = 2 + Math.floor(lvl / 3) + (Math.random() < 0.5 ? 1 : 0) + G.guildPerk('damage');
     const S = G.S, d = Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) || 1;
     this.player.setFlipX(sl.x < S.pos.x);
     G.addXp('melee', 4);
     this.hurtSlime(sl, dmg, (sl.x - S.pos.x) / d * 14, (sl.y - S.pos.y) / d * 14);
+    if (Math.random() < G.guildPerk('doubleStrike') && sl.hp > 0) { this.float(sl.x + 10, sl.y - 40, 'twin', '#ffd36a'); this.hurtSlime(sl, Math.max(1, dmg - 1)); }
   }
 
   // Shared by melee and spells so kills, drops and xp are counted one way.
@@ -394,6 +402,14 @@ export class WorldScene extends Phaser.Scene {
       G.logEvent(`Cast ${sp.name}`); refreshHud(); refreshMana();
       return { ...r, lines: [...r.lines, `Health restored: ${S.hp - before}`] };
     }
+    if (sp.brace) {   // Earth Magic: the ground leans in and takes the blow
+      this.braceUntil = this.time.now + sp.brace.seconds * 1000; this.braceReduce = sp.brace.reduce;
+      const ring = this.add.circle(S.pos.x, S.pos.y + 6, 10, 0x9a8a6a, 0.4).setStrokeStyle(3, 0xc8b88a).setDepth(7000);
+      this.tweens.add({ targets: ring, radius: 40, alpha: 0, duration: 520, onComplete: () => ring.destroy() });
+      this.float(S.pos.x, S.pos.y - 44, 'braced', '#d6c79a');
+      G.logEvent(`Cast ${sp.name}`); refreshMana();
+      return { ...r, lines: [...r.lines, `Blows land ${Math.round(sp.brace.reduce * 100)}% softer for ${sp.brace.seconds} seconds.`] };
+    }
     // Flamewheel: a ring of flame that burns every enemy near you
     const ring = this.add.circle(S.pos.x, S.pos.y - 8, 12, 0xff8a30, 0.35).setStrokeStyle(4, 0xffd36a).setDepth(7000);
     this.tweens.add({ targets: ring, radius: sp.radius, alpha: 0, duration: 420, onComplete: () => ring.destroy() });
@@ -402,6 +418,37 @@ export class WorldScene extends Phaser.Scene {
     G.logEvent(`Cast ${sp.name}` + (hit ? ` (hit ${hit})` : ''));
     refreshMana();
     return { ...r, lines: [...r.lines, hit ? `Enemies hit: ${hit}` : 'No enemies in range.'] };
+  }
+
+  // ---------- land plots ----------
+  drawPlots() {
+    const S = G.S, defs = G.D.land?.plots || [];
+    for (const o of this.plotObjs) o.destroy();
+    this.plotObjs = []; this.plotDoors = [];
+    const keep = (o) => { this.plotObjs.push(o); return o; };
+    for (const def of defs) {
+      const [x, y, w, h] = def.rect, own = S.land?.plots[def.id];
+      for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.solid[j * this.cols + i] = own?.done ? 1 : 0;
+      const g = keep(this.add.graphics().setDepth(y * T + 2));
+      if (own?.done) {
+        const bp = G.blueprint(own.bp), b = { id: 'plot_' + def.id, x, y, w, h, roof: bp.roof, door: [x + Math.floor(w / 2), y + h] };
+        makeBuilding(this, b);
+        keep(this.add.image(x * T - 4, y * T - 16, 'bld_' + b.id).setOrigin(0).setDepth((y + h) * T));
+        keep(this.add.text(x * T + w * T / 2, y * T - 20, def.name, { fontSize: '10px', color: '#f3e3a8', fontFamily: 'sans-serif' }).setOrigin(0.5, 1).setDepth(6000));
+        this.plotDoors.push({ id: b.id, door: b.door, kind: 'plot', plot: def.id });
+        continue;
+      }
+      const owned = !!own, col = owned ? 0xe8c15a : 0xcfd8e0;
+      g.lineStyle(2, col, owned ? 0.9 : 0.45).strokeRect(x * T + 2, y * T + 2, w * T - 4, h * T - 4);
+      for (const [px, py] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]) g.fillStyle(col, owned ? 1 : 0.7).fillRect(px * T - 3, py * T - 6, 6, 12);
+      if (own?.damaged || (def.damaged && !owned)) {   // collapsed hoist house: rubble and a broken beam
+        g.fillStyle(0x6a665e, 1); [[0.3, 0.4, 24, 14], [1.4, 0.8, 30, 16], [2.1, 1.6, 22, 12]].forEach(([a, b, ww, hh]) => g.fillRect((x + a) * T, (y + b) * T, ww, hh));
+        g.fillStyle(0x6a4a2c, 1).fillRect((x + 0.6) * T, (y + 1.9) * T, 70, 8);
+      }
+      if (own && own.stage >= 1) { g.fillStyle(0x8d8a80, 1).fillRect(x * T + 8, (y + h - 1) * T + 6, w * T - 16, T - 8); }
+      if (own && own.stage >= 2) { g.fillStyle(0x8f6740, 1); for (let i = 0; i <= w; i++) g.fillRect((x + i) * T - 3 + (i === w ? -6 : i === 0 ? 8 : 0), (y + 0.4) * T, 6, (h - 0.6) * T); }
+      keep(this.add.text(x * T + w * T / 2, y * T - 4, owned ? def.name : def.name + ' (for sale)', { fontSize: '10px', color: owned ? '#f3e3a8' : '#dfe6ec', fontFamily: 'sans-serif' }).setOrigin(0.5, 1).setDepth(6000).setAlpha(owned ? 1 : 0.8));
+    }
   }
 
   // ---------- places ----------
@@ -500,6 +547,7 @@ export class WorldScene extends Phaser.Scene {
   }
   onEvent(type, info) {
     const S = G.S;
+    if (type === 'land' || type === 'load') this.drawPlots();
     if (type === 'levelup') { const s = G.D.skills.skills.find(x => x.id === info.id); toast(`${s.name} level ${info.level}`, 'gold big'); this.updateQuestNpcs(); }
     if (type === 'deed') {
       toast(`Crest Box: ${info.name} earned`, 'gold big');
