@@ -101,7 +101,7 @@ A disciplined, practical, mustached traveler loosely inspired by Georgy Zhukov, 
 >
 > Georgy: “Here. Attach this to your phone. And take some shashlik. Learning magic on an empty stomach is a terrible idea.”
 
-Rewards: unique USB-C JumpDrive, first Red Magic terminal entry **Flamewheel of Emberwell**, and **Georgy's Shashlik** food/recovery item. Grant exactly once, including safe handling of full inventory, and persist completion. Georgy sends the player to the next village and explains the three towns, Toxic Jungle and seven kingdoms. Do not reveal Alex as final boss.
+Rewards: unique USB-C JumpDrive, first Red Magic terminal entry **Flamewheel of Emberwell**, and **Georgy's Shashlik** food/recovery item. Grant exactly once, including safe handling of full inventory, and persist completion. In the future Georgy implementation, award the Mage Crest only after the player actually learns Flamewheel; see the Crest Box guide for activation and idempotency. Georgy sends the player to the next village and explains the three towns, Toxic Jungle and seven kingdoms. Do not reveal Alex as final boss.
 
 ## 8. USB-C JumpDrive and expanded menu
 
@@ -114,7 +114,7 @@ A magical adapter translating Earth digital commands into local magical executio
 | Phone | Camera, gallery, notes, journal, save sharing |
 | Companions | Lumen, abilities, memory, relationships, future recruits |
 
-Keep existing menu buttons. Add four after the JumpDrive quest. Before unlock, provide camera quick access and city entry at creation. Use accessible compact mobile menus. Register new skill branches and magic at this transition. No unearned spells or duplicated rewards.
+Keep existing menu buttons. The Crests tab keeps the Primary Crest separate from its permanent Crest Box collection, accessible before Georgy. See the [Crest Box implementation and reward guide](crest-box-guide.md). Add four after the JumpDrive quest. Before unlock, provide camera quick access and city entry at creation. Use accessible compact mobile menus. Register new skill branches and magic at this transition. No unearned spells or duplicated rewards.
 
 ## 9. Expanded skill trees
 

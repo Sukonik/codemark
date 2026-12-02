@@ -219,7 +219,7 @@ export function renderSheet() {
   body.innerHTML = tab.render();
   tab.bind && tab.bind(body);
 }
-G.on(type => { if (sheet && ['gold', 'inv', 'xp', 'brewed', 'deed', 'contract', 'manager'].includes(type)) renderSheet(); if (G.S) refreshHud(); });
+G.on(type => { if (sheet && ['gold', 'inv', 'xp', 'brewed', 'deed', 'crest-award', 'contract', 'manager'].includes(type)) renderSheet(); if (G.S) refreshHud(); });
 
 // ---------- menu ----------
 export function openMenu(active) {
@@ -227,7 +227,7 @@ export function openMenu(active) {
     { id: 'skills', label: 'Skills', render: renderSkills },
     { id: 'bag', label: 'Bag', render: renderBag },
     { id: 'quests', label: 'Quests', render: renderQuests },
-    { id: 'crest', label: 'Crest', render: renderCrest },
+    { id: 'crest', label: 'Crests', render: renderCrest },
     { id: 'log', label: 'Log', render: renderLog },
     { id: 'save', label: 'Save', render: renderSave, bind: bindSave },
   ], active);
@@ -257,13 +257,27 @@ function renderQuests() {
   return rows ? `<ul class="list">${rows}</ul>` : `<p class="empty">No quests yet. The world will offer them when you've made a name for yourself.</p>`;
 }
 function renderCrest() {
-  const S = G.S, deeds = G.D.crest.deeds;
-  return `<div class="crest-page">${crestSVG(S.crest, { size: 120 })}<div><h3>House ${esc(S.house)}</h3>
-    <p>Founded by ${esc(S.hero)}. Your crest gains a mark in its chief for every deed below.</p></div></div>
-    <h3 class="section">Deeds</h3><ul class="list">` + deeds.map(d => {
-      const got = S.deeds.includes(d.id);
-      return `<li class="row mark-row" style="opacity:${got ? 1 : .55}">${icon(d.mark)}<span class="grow"><b>${esc(d.name)}</b><small>${got ? esc(d.text) : hint(d.when)}</small></span><span class="num">${got ? 'Earned' : ''}</span></li>`;
-    }).join('') + '</ul>';
+  const S = G.S, cfg = G.D.crest.box, owned = new Set(S.crestBox.awards);
+  const known = new Set(cfg.awards.map(a => a.id));
+  const count = owned.size + S.crestBox.legacyMarks.length;
+  const badge = (a, got, detail) => `<li class="crest-badge ${got ? 'earned' : 'unearned'}"><span class="crest-badge-icon">${icon(a.icon)}</span><span class="crest-badge-copy"><b>${esc(a.name)}</b><small>${esc(detail)}</small><span class="crest-status">${got ? 'Earned' : a.future ? 'Future' : 'Not earned'}</span></span></li>`;
+  const groups = cfg.categories.map(c => {
+    const list = cfg.awards.filter(a => a.category === c.id);
+    const extras = c.id === 'legacy' ? [
+      ...S.crestBox.legacyMarks.map(mark => ({name: 'Legacy mark: ' + mark, icon: mark, description: 'Preserved from an earlier save.'})),
+      ...[...owned].filter(id => !known.has(id)).map(id => ({name: id, icon: 'star', description: 'Preserved award from an unrecognized catalog.'}))
+    ] : [];
+    if (c.id === 'legacy' && !extras.length) return '';
+    const earned = list.filter(a => owned.has(a.id)).length + extras.length;
+    return `<details class="crest-category" ${earned || c.id === 'skill' ? 'open' : ''}><summary><span>${esc(c.name)}</span><small>${earned} earned</small></summary><p>${esc(c.description)}</p>` +
+      (list.length || extras.length ? '<ul class="crest-badges">' + list.map(a => {
+        const got = owned.has(a.id), deed = G.D.crest.deeds.find(d => d.id === a.deed);
+        return badge(a, got, got || a.future ? a.description : deed ? hint(deed.when) : a.when ? hint(a.when) : a.description);
+      }).join('') + extras.map(a => badge(a, true, a.description)).join('') + '</ul>' : '<p class="crest-empty">No crests available in this category yet.</p>') + '</details>';
+  }).join('');
+  return `<h3 class="section">Primary Crest</h3><div class="crest-page">${crestSVG(S.crest, { size: 120 })}<div><h3>House ${esc(S.house)}</h3><p>Founded by ${esc(S.hero)}. Your house shield stays unchanged as you earn honors.</p></div></div>
+    <div class="crest-box-header"><span class="crest-box-symbol" aria-hidden="true">${icon('key')}</span><div><h3>Crest Box</h3><p>Always carried with you · ${count} earned</p></div></div>
+    <p>Collect crests as you train, explore and build your reputation. Your collection is permanent and travels with your save.</p>${groups}`;
 }
 function hint(w) {
   switch (w.type) {

@@ -9,7 +9,8 @@
   <a href="https://github.com/Sukonik/RubyPlotLab">Lore (RubyPlotLab)</a> ·
   <a href="#development-guide"><b>Development Guide</b></a> ·
   <a href="docs/concept-gallery.md">Concept Gallery</a> ·
-  <a href="https://sukonik.github.io/codemark/docs/lore/characters.html"><b>Character Encyclopedia</b></a>
+  <a href="https://sukonik.github.io/codemark/docs/lore/characters.html"><b>Character Encyclopedia</b></a> ·
+  <a href="docs/crest-box-guide.md"><b>Crest Box Guide</b></a>
 </p>
 
 <p align="center">
@@ -18,8 +19,8 @@
 
 CODEMARK is an open-world RPG where you don't pick a class. You found a house.
 You design your crest (your Codemark) and the world reads it like a signature:
-old shrines answer to it, strangers recognize it, and it gains marks as you do
-things. You can fight, but you can also farm, brew, trade, and run a business
+old shrines answer to it and strangers recognize it. As you do things, you earn
+collectible crests in your carried Crest Box (next update). You can fight, but you can also farm, brew, trade, and run a business
 that earns while you're out adventuring.
 
 This is the **single-player slice**, a browser game built to grow into a
@@ -112,6 +113,29 @@ the edges, and the view zooms in so the art stays readable.
 
 **New since v0.2** (in the latest, not yet frozen as a version): iPad layout
 tuning, and the empty Lumen bubble that sat at the top of the screen is gone.
+
+## Next update: The JumpDrive Awakening (v0.3 in development)
+
+### Crests and the Crest Box
+
+Your **Primary Crest** is your permanent house shield: shape, division, colors and charge remain unchanged. Earned crests belong to your **Crest Box**, an always-carried collection that is not a sellable bag item. The new Crests menu separates Skill, Royal, Guild, Noble, Combat, Mage, Property and Story Crests, plus recovered legacy marks when present.
+
+| Concept | Design |
+|---|---|
+| [Primary Crest and Crest Box](docs/concepts/crest-box.svg) | [![Primary crest and crest box UI concept](docs/concepts/crest-box.svg)](docs/crest-box-guide.md) |
+
+The Crest Box implementation is staged for the next Georgy/JumpDrive update: existing deeds remain intact, current skill achievements can earn crests, and future court/guild/mage rewards require their actual progression systems. No new magic is unlocked simply by collecting a badge. [Read the full crest guide and compatibility rules](docs/crest-box-guide.md).
+
+### Character and setting artwork
+
+| Current 2D game | Concept design |
+|---|---|
+| [![Emberwell town](docs/screenshots/v0.2/town.jpg)](docs/screenshots/v0.2/town.jpg) | [![World map concept](docs/concepts/world-map.svg)](docs/concepts/world-map.svg) |
+| Emberwell gameplay snapshot, v0.2 | World setting concept, not playable geography |
+| [![Mara dialogue](docs/screenshots/v0.2/mara.jpg)](docs/screenshots/v0.2/mara.jpg) | [![Georgy and Lumen concept](docs/concepts/georgy-lumen.svg)](docs/concepts/georgy-lumen.svg) |
+| Existing 2D NPC conversation | Georgy and Lumen symbolic concept |
+
+[Character Encyclopedia](https://sukonik.github.io/codemark/docs/lore/characters.html) · [Character art pipeline](docs/lore/character-art.md) · [Full concept gallery](docs/concept-gallery.md). Future individual portraits, sprite sheets, 3D models and genuine engine snapshots have separate asset slots. Concept illustrations are not gameplay screenshots.
 
 ## The world (draft)
 

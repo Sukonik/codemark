@@ -32,8 +32,11 @@ for (const f of readdirSync(new URL('./saves/', import.meta.url))) {
   ok(Number.isFinite(S.gold) && S.gold >= 0, 'gold sane after days');
   const code = await G.encodeTransfer(), back = await G.parseImport(code);
   ok(back.house === S.house && back.gold === S.gold, 'transfer code round-trips');
+  const expectedAwards = JSON.stringify(S.crestBox);
+  ok(JSON.stringify(back.crestBox) === expectedAwards, 'crest box transfer round-trips');
   const again = G.fromPacket(JSON.parse(JSON.stringify(G.toPacket())));
   G.setState(again); ok(G.S.gold === S.gold, 'file round-trips');
+  ok(JSON.stringify(G.S.crestBox) === expectedAwards, 'crest box file round-trips');
 }
 console.log(fails ? `\n${fails} problem(s)` : '\nAll old saves load and play.');
 process.exit(fails ? 1 : 0);
