@@ -1,6 +1,37 @@
 {
  "versions": [
   {
+   "version": "v0.3",
+   "name": "Two Towns Update & Georgy",
+   "date": "2026-12-02",
+   "commit": "183c7ac",
+   "summary": "Georgy arrives with a JumpDrive, the Terminal and your first spell, and the road east opens to a second town, Saltby.",
+   "highlights": [
+    "Georgy appears at Wayfarers' Rest after the shrine quest and hands you a USB-C JumpDrive, Shashlik and the Flamewheel of Emberwell",
+    "The JumpDrive unlocks Profile, Terminal, Phone and Companions in the menu",
+    "A Mac-style Terminal with a black screen and neon green text: learn and cast spells by typing, with command history",
+    "Flamewheel, your first Red Magic spell, with mana, a cooldown and an area burn",
+    "Saltby, a harbor town with a market, a tavern, four townsfolk and the quest Salt on the Wind",
+    "Hotkeys Z magic, X weapon, C construction, J followers, K and L your choice, all rebindable in Menu > Controls",
+    "Optional Earth city of origin, a Light or Dark choice that locks nothing, and six planned skills",
+    "Old saves keep working: v0.1 and v0.2 saves load with everything intact"
+   ],
+   "screenshots": [
+    "title.jpg",
+    "creator-city.jpg",
+    "wayfarers-rest.jpg",
+    "georgy-dialog.jpg",
+    "light-or-dark.jpg",
+    "terminal.jpg",
+    "flamewheel.jpg",
+    "controls.jpg",
+    "profile.jpg",
+    "saltby.jpg",
+    "saltby-market.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.2",
    "name": "Brewery Management",
    "date": "2026-12-01",

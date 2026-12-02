@@ -482,6 +482,7 @@ function hint(w) {
     case 'skill': return `Reach ${w.skill} level ${w.level}.`;
     case 'kills': return `Defeat ${w.count} ${w.enemy}s (${G.S.stats.kills[w.enemy] || 0} so far).`;
     case 'quest': return 'Finish a certain quest.';
+    case 'spell': return 'Learn the spell in your Terminal.';
   }
   return '';
 }

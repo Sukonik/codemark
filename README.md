@@ -39,13 +39,34 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (v0.2 plus iPad tuning) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.3** Two Towns Update & Georgy | 2026-12-02 | Georgy and the JumpDrive, Terminal and Flamewheel, Saltby, rebindable hotkeys, Crest Box and AddOn preferences | [Play](https://sukonik.github.io/codemark/versions/v0.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.3/m/) | [RELEASE_COMMIT](https://github.com/Sukonik/codemark/tree/RELEASE_COMMIT) |
 | **v0.2** Brewery Management | 2026-12-01 | Brewery manager and staff, daily profits, phone controls, saves by link or code, play log | [Play](https://sukonik.github.io/codemark/versions/v0.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.2/m/) | [25cb918](https://github.com/Sukonik/codemark/tree/25cb918) |
 | **v0.1** First Slice | 2026-12-01 | Crest creator, six skills, the Old Brewery, deeds and crest marks, the shrine quest, Lumen | [Play](https://sukonik.github.io/codemark/versions/v0.1/) | | [1cbbdb7](https://github.com/Sukonik/codemark/tree/1cbbdb7) |
 
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.3 · Two Towns Update & Georgy
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/v0.3/wayfarers-rest.jpg" alt="Wayfarers' Rest camp with Georgy by the fire"></td>
+    <td><img src="docs/screenshots/v0.3/georgy-dialog.jpg" alt="Lumen reacts in Saltby after Wren's quest"></td>
+    <td><img src="docs/screenshots/v0.3/terminal.jpg" alt="The Terminal: black screen, neon green text"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/v0.3/flamewheel.jpg" alt="Casting Flamewheel of Emberwell"></td>
+    <td><img src="docs/screenshots/v0.3/controls.jpg" alt="Rebindable keyboard controls"></td>
+    <td><img src="docs/screenshots/v0.3/saltby.jpg" alt="Saltby market plaza and harbor"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/v0.3/saltby-market.jpg" alt="Saltby Market"></td>
+    <td><img src="docs/screenshots/v0.3/light-or-dark.jpg" alt="The Light or Dark choice"></td>
+    <td><img src="docs/screenshots/v0.3/phone-saltby.jpg" alt="Saltby on a phone"></td>
+  </tr>
+</table>
 
 ### v0.2 · Brewery Management
 
@@ -109,8 +130,8 @@ The [versions page](https://sukonik.github.io/codemark/versions/) has the same l
 - **A quest that finds you**: once you've made a name for yourself, a traveler notices your crest and points you to the shrine.
 - **Lumen**: a light familiar that follows you, gives tips and lights the night.
 - **Day and night**: one in-game day is 12 real minutes. Sleep in your hall to skip to morning.
-- **Emberwell Update (in progress)**: a traveler named Georgy camps at Wayfarers' Rest after the shrine quest and hands you a JumpDrive. It unlocks Profile, Terminal, Phone and Companions, and teaches the Flamewheel spell (Z to cast). Hotkeys: Z magic, X weapon, C construction, J followers, K and L your choice, all rebindable in Menu > Controls. Light or Dark path choice, an optional Earth city of origin, and six planned skills (Smithing, Cooking, Fishing, Construction, Kinship, Romance).
-- **Saltby (in progress)**: follow the east road from Wayfarers' Rest to a harbor town with a market, a tavern, four townsfolk and the quest *Salt on the Wind*. Sea salt is a new trade good.
+- **Two Towns Update & Georgy (v0.3)**: a traveler named Georgy camps at Wayfarers' Rest after the shrine quest and hands you a JumpDrive. It unlocks Profile, Terminal, Phone and Companions, and teaches the Flamewheel spell (Z to cast). Hotkeys: Z magic, X weapon, C construction, J followers, K and L your choice, all rebindable in Menu > Controls. Light or Dark path choice, an optional Earth city of origin, and six planned skills (Smithing, Cooking, Fishing, Construction, Kinship, Romance).
+- **Saltby**: follow the east road from Wayfarers' Rest to a harbor town with a market, a tavern, four townsfolk and the quest *Salt on the Wind*. Sea salt is a new trade good.
 - **Saves you keep**: autosave in the browser, plus a link, a code or a file you can text or email to yourself. Old saves upgrade when they load.
 
 **Controls.** Desktop: WASD or arrows to move, Space or E to act, M for the menu.
@@ -118,10 +139,14 @@ Phones and iPads open the touch version automatically: floating joystick, a big
 action button and quick buttons. On iPad the controls are larger, set in from
 the edges, and the view zooms in so the art stays readable.
 
-**New since v0.2** (in the latest, not yet frozen as a version): iPad layout
-tuning, and the empty Lumen bubble that sat at the top of the screen is gone.
+**Keyboard.** WASD or arrows move, Space or E acts, M opens the menu, Z casts magic,
+X swings your weapon, C is construction (planned), J opens Companions, and K and L
+open any menu you choose. Change any of them in Menu > Controls.
 
-## Next update: The JumpDrive Awakening (v0.3 in development)
+**Old saves.** v0.1 and v0.2 saves load in v0.3 with everything intact; the new
+fields are filled in when you load.
+
+## Included in v0.3: Crests and AddOn groundwork
 
 ### Crests and the Crest Box
 
@@ -297,7 +322,7 @@ Future concept: **CODEMARK AddOn Studio**, a data-driven authoring tool for Ruby
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 and v0.2 at the time of this plan). The table below is a development roadmap, not a release announcement. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1, v0.2 and v0.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

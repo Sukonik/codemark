@@ -1,0 +1,123 @@
+{
+ "kind": "codemark-packet",
+ "game": "CODEMARK",
+ "version": 1,
+ "summary": {
+  "house": "Fixture",
+  "hero": "Nate",
+  "day": 6,
+  "gold": 500,
+  "saved": "2026-12-02T20:51:19.484Z",
+  "events": 6
+ },
+ "note": "CODEMARK save. Open the game, Menu, Save, then load this file, or paste its text.",
+ "savedAt": "2026-12-02T20:51:19.484Z",
+ "state": {
+  "v": 1,
+  "rev": 0,
+  "house": "Fixture",
+  "hero": "Nate",
+  "crest": {
+   "shape": "heater",
+   "division": "per-pale",
+   "c1": "#2453a6",
+   "c2": "#d9a933",
+   "charge": "hammer",
+   "marks": [
+    "tower",
+    "sword"
+   ]
+  },
+  "hp": 20,
+  "maxHp": 20,
+  "gold": 500,
+  "inv": {
+   "grain": 30,
+   "ale": 6,
+   "logs": 9
+  },
+  "skills": {
+   "melee": 0,
+   "woodcutting": 0,
+   "mining": 200,
+   "farming": 0,
+   "brewing": 120,
+   "commerce": 0
+  },
+  "time": {
+   "day": 6,
+   "min": 480
+  },
+  "pos": {
+   "x": 592,
+   "y": 688
+  },
+  "owns": {
+   "brewery": true
+  },
+  "biz": {
+   "brewery": {
+    "grain": 0,
+    "ale": 0,
+    "progress": 0,
+    "upgrades": [],
+    "manager": true,
+    "staff": 2,
+    "ledger": null
+   }
+  },
+  "quests": {},
+  "stats": {
+   "sold": {},
+   "kills": {
+    "slime": 11
+   },
+   "earned": 0
+  },
+  "deeds": [
+   "landholder",
+   "slayer"
+  ],
+  "tips": {
+   "start": 1,
+   "oren": 1
+  },
+  "familiar": {
+   "name": "Lumen",
+   "form": "orb"
+  },
+  "created": "2026-12-02T20:51:18.359Z",
+  "log": [
+   {
+    "at": "2026-12-02T20:51:18.359Z",
+    "day": 1,
+    "text": "House Fixture founded by Nate"
+   },
+   {
+    "at": "2026-12-02T20:51:19.481Z",
+    "day": 1,
+    "text": "Mining reached level 3"
+   },
+   {
+    "at": "2026-12-02T20:51:19.482Z",
+    "day": 1,
+    "text": "Deed earned: Landholder"
+   },
+   {
+    "at": "2026-12-02T20:51:19.483Z",
+    "day": 1,
+    "text": "Brewing reached level 2"
+   },
+   {
+    "at": "2026-12-02T20:51:19.483Z",
+    "day": 6,
+    "text": "Fixture: played a few days"
+   },
+   {
+    "at": "2026-12-02T20:51:19.483Z",
+    "day": 6,
+    "text": "Deed earned: Slime Bane"
+   }
+  ]
+ }
+}

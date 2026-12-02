@@ -136,7 +136,7 @@ export const spell = id => D.magic?.spells.find(s => s.id === id);
 export function learnSpell(id) {
   if (!S.magic.entries.includes(id)) return 'no-entry';
   if (S.magic.known.includes(id)) return 'known';
-  S.magic.known.push(id); logEvent(`Learned: ${spell(id).name}`); emit('spell', { id }); autosave(); return 'ok';
+  S.magic.known.push(id); logEvent(`Learned: ${spell(id).name}`); emit('spell', { id }); checkSkillCrests(); autosave(); return 'ok';
 }
 export function discover(id) {
   const pl = D.world.places?.find(p => p.id === id);
@@ -316,6 +316,7 @@ export function met(c) {
     case 'sold': return (S.stats.sold[c.item] || 0) >= c.count;
     case 'kills': return (S.stats.kills[c.enemy] || 0) >= c.count;
     case 'quest': return !!S.quests[c.id]?.done;
+    case 'spell': return S.magic.known.includes(c.id);
   }
   return false;
 }

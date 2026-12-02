@@ -300,8 +300,11 @@
         "category": "mage",
         "name": "Flamewheel Initiate",
         "icon": "flame",
-        "description": "Future reward for learning the Flamewheel of Emberwell after Georgy's JumpDrive encounter.",
-        "future": true
+        "description": "Learn the Flamewheel of Emberwell from Georgy's page.",
+        "when": {
+          "type": "spell",
+          "id": "red.flamewheel"
+        }
       }
     ]
   }

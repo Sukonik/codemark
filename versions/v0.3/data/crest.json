@@ -1,0 +1,311 @@
+{
+  "shapes": [
+    "heater",
+    "round",
+    "kite",
+    "banner"
+  ],
+  "divisions": [
+    "plain",
+    "per-pale",
+    "per-fess",
+    "per-bend",
+    "quarterly"
+  ],
+  "tinctures": [
+    {
+      "id": "gules",
+      "name": "Crimson",
+      "hex": "#b3262d"
+    },
+    {
+      "id": "azure",
+      "name": "Blue",
+      "hex": "#2453a6"
+    },
+    {
+      "id": "vert",
+      "name": "Green",
+      "hex": "#2e7d4a"
+    },
+    {
+      "id": "purpure",
+      "name": "Purple",
+      "hex": "#6b3b8f"
+    },
+    {
+      "id": "sable",
+      "name": "Black",
+      "hex": "#1d1d22"
+    },
+    {
+      "id": "or",
+      "name": "Gold",
+      "hex": "#d9a933"
+    },
+    {
+      "id": "argent",
+      "name": "Silver",
+      "hex": "#e9e7e1"
+    }
+  ],
+  "charges": [
+    {
+      "id": "hammer",
+      "name": "Hammer"
+    },
+    {
+      "id": "star",
+      "name": "Star"
+    },
+    {
+      "id": "wave",
+      "name": "Wave"
+    },
+    {
+      "id": "tree",
+      "name": "Tree"
+    },
+    {
+      "id": "flame",
+      "name": "Flame"
+    },
+    {
+      "id": "key",
+      "name": "Key"
+    },
+    {
+      "id": "crown",
+      "name": "Crown"
+    },
+    {
+      "id": "eye",
+      "name": "Eye"
+    }
+  ],
+  "deeds": [
+    {
+      "id": "landholder",
+      "name": "Landholder",
+      "mark": "tower",
+      "when": {
+        "type": "owns",
+        "id": "brewery"
+      },
+      "text": "You hold land in Emberwell."
+    },
+    {
+      "id": "brewer",
+      "name": "Master of the Vat",
+      "mark": "tankard",
+      "when": {
+        "type": "sold",
+        "item": "ale",
+        "count": 10
+      },
+      "text": "Ten ales sold under your name."
+    },
+    {
+      "id": "woodsman",
+      "name": "Woodsman",
+      "mark": "axe",
+      "when": {
+        "type": "skill",
+        "skill": "woodcutting",
+        "level": 5
+      },
+      "text": "The forest knows your axe."
+    },
+    {
+      "id": "delver",
+      "name": "Delver",
+      "mark": "pick",
+      "when": {
+        "type": "skill",
+        "skill": "mining",
+        "level": 5
+      },
+      "text": "Copper answers your pick."
+    },
+    {
+      "id": "slayer",
+      "name": "Slime Bane",
+      "mark": "sword",
+      "when": {
+        "type": "kills",
+        "enemy": "slime",
+        "count": 10
+      },
+      "text": "Ten slimes fallen."
+    },
+    {
+      "id": "awakened",
+      "name": "Awakened Mark",
+      "mark": "spark",
+      "when": {
+        "type": "quest",
+        "id": "mark_remembers"
+      },
+      "text": "The world remembers your mark."
+    }
+  ],
+  "box": {
+    "name": "Crest Box",
+    "categories": [
+      {
+        "id": "skill",
+        "name": "Skill Crests",
+        "description": "Recognition of skill and professional mastery."
+      },
+      {
+        "id": "royal",
+        "name": "Royal Crests",
+        "description": "Honors conferred by a royal court."
+      },
+      {
+        "id": "guild",
+        "name": "Guild Crests",
+        "description": "Trade guild membership and distinction."
+      },
+      {
+        "id": "noble",
+        "name": "Noble Crests",
+        "description": "Recognition from nobles or independent titleholders."
+      },
+      {
+        "id": "combat",
+        "name": "Combat Crests",
+        "description": "Combat accomplishments and future weapon guild mastery."
+      },
+      {
+        "id": "mage",
+        "name": "Mage Crests",
+        "description": "Recognition of magical study and future spell mastery."
+      },
+      {
+        "id": "property",
+        "name": "Property Crests",
+        "description": "Land, stewardship and business achievements."
+      },
+      {
+        "id": "story",
+        "name": "Story Crests",
+        "description": "Story milestones and discoveries."
+      },
+      {
+        "id": "legacy",
+        "name": "Legacy Crests",
+        "description": "Unmatched historic marks retained from older saves."
+      }
+    ],
+    "awards": [
+      {
+        "id": "deed:landholder",
+        "category": "property",
+        "name": "Landholder",
+        "icon": "tower",
+        "description": "You hold land in Emberwell.",
+        "deed": "landholder"
+      },
+      {
+        "id": "deed:brewer",
+        "category": "skill",
+        "name": "Master of the Vat",
+        "icon": "tankard",
+        "description": "Ten ales sold under your name.",
+        "deed": "brewer"
+      },
+      {
+        "id": "deed:woodsman",
+        "category": "skill",
+        "name": "Woodsman",
+        "icon": "axe",
+        "description": "The forest knows your axe.",
+        "deed": "woodsman"
+      },
+      {
+        "id": "deed:delver",
+        "category": "skill",
+        "name": "Delver",
+        "icon": "pick",
+        "description": "Copper answers your pick.",
+        "deed": "delver"
+      },
+      {
+        "id": "deed:slayer",
+        "category": "combat",
+        "name": "Slime Bane",
+        "icon": "sword",
+        "description": "Ten slimes fallen.",
+        "deed": "slayer"
+      },
+      {
+        "id": "deed:awakened",
+        "category": "story",
+        "name": "Awakened Mark",
+        "icon": "spark",
+        "description": "The world remembers your mark.",
+        "deed": "awakened"
+      },
+      {
+        "id": "skill:melee-5",
+        "category": "skill",
+        "name": "Melee Adept",
+        "icon": "sword",
+        "description": "Reach level 5 in melee.",
+        "when": {
+          "type": "skill",
+          "skill": "melee",
+          "level": 5
+        }
+      },
+      {
+        "id": "skill:farming-5",
+        "category": "skill",
+        "name": "Harvest Hand",
+        "icon": "tree",
+        "description": "Reach level 5 in farming.",
+        "when": {
+          "type": "skill",
+          "skill": "farming",
+          "level": 5
+        }
+      },
+      {
+        "id": "skill:brewing-5",
+        "category": "skill",
+        "name": "Brewing Adept",
+        "icon": "tankard",
+        "description": "Reach level 5 in brewing.",
+        "when": {
+          "type": "skill",
+          "skill": "brewing",
+          "level": 5
+        }
+      },
+      {
+        "id": "skill:commerce-5",
+        "category": "skill",
+        "name": "Market Adept",
+        "icon": "key",
+        "description": "Reach level 5 in commerce.",
+        "when": {
+          "type": "skill",
+          "skill": "commerce",
+          "level": 5
+        }
+      },
+      {
+        "id": "mage:flamewheel",
+        "category": "mage",
+        "name": "Flamewheel Initiate",
+        "icon": "flame",
+        "description": "Learn the Flamewheel of Emberwell from Georgy's page.",
+        "when": {
+          "type": "spell",
+          "id": "red.flamewheel"
+        }
+      }
+    ]
+  }
+}

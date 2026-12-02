@@ -86,6 +86,12 @@ for (const f of readdirSync(new URL('./saves/', import.meta.url))) {
   assert.equal(G.hasJumpDrive(), false);
 }
 
+// Flamewheel Initiate crest: locked until the spell is actually learned, then earned once
+S = fresh(); assert.equal(S.crestBox.awards.includes('mage:flamewheel'), false);
+S.magic.entries.push('red.flamewheel'); assert.equal(S.crestBox.awards.includes('mage:flamewheel'), false);
+G.learnSpell('red.flamewheel'); assert.equal(S.crestBox.awards.filter(a => a === 'mage:flamewheel').length, 1);
+G.learnSpell('red.flamewheel'); assert.equal(S.crestBox.awards.filter(a => a === 'mage:flamewheel').length, 1);
+
 // custom controls: defaults, rebinding, conflicts, reserved keys, old saves
 G.setState(G.newState('Test', 'Hero', { shape: 'heater', division: 'plain', c1: '#123456', c2: '#abcdef', charge: 'none' }));
 assert.equal(C.resolve('KeyZ').id, 'magic'); assert.equal(C.resolve('KeyX').id, 'weapon'); assert.equal(C.resolve('KeyC').id, 'build');
