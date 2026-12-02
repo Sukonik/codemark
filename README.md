@@ -112,6 +112,38 @@ the edges, and the view zooms in so the art stays readable.
 **New since v0.2** (in the latest, not yet frozen as a version): iPad layout
 tuning, and the empty Lumen bubble that sat at the top of the screen is gone.
 
+## The world (draft)
+
+CODEMARK takes place after the Vibe Coder story in RubyPlotLab. The full
+details are in the [world bible](docs/lore/world.md); everything below is draft
+until reviewed. Only Emberwell is playable so far.
+
+**Three towns, three elements.** Emberwell (Fire), Saltby (Water), Cairn (Earth).
+
+**The wilds.** The Gloomwild, a toxic jungle locals call the Rot. The Barren
+Reach, a glass-dune desert between Voltgard and Yuhold.
+
+**Two seas, seven islands.** The Turquesa Sea off Saltby (Isla Brisa, Cayo
+Coral, Port Marisol) and Mare Serenum between Yuhold and Thalassor (Aquila,
+Corvina, Severa, Lucenta).
+
+**Seven kingdoms.**
+
+| Kingdom | Known for | Red Magic | White Magic | Hidden Black Magic |
+|---|---|---|---|---|
+| Aldermark | The oldest kingdom: knights, crests, kinship and romance | Wind | Protection | Bloodline curses |
+| Lyceria | The Arcanum: academies, trade, skills, the BlackBeast Order | Frost | Healing | Binding arts |
+| Voltgard | Technology and magic, a secret society, Jon Saphir's legend | Lightning | Wards | The rebel group |
+| Yuhold | Mountain forges, with the dwarves of Hammerdeep below | Magma | Construction | |
+| Thalassor | Fleets, pearls and enchanted jewelry | Tide | Enchantment | |
+| Shademere | A vast swamp, dark in the middle and bright at the edge | Venom | Growth | The deep-swamp community |
+| Oriomark | The hidden kingdom of the first Codemarks, where Alex lives | Void | Inscription | Alex's arts |
+
+**Relationships.** Kinship and romance start in Aldermark. Stewardship starts in
+Lyceria: buy a property there and the BlackBeast Order invites you in. Work
+with them for stewards, servants and their Black Magic, or break them and drive
+them into hiding in Aldermark.
+
 ## Idea: sponsored houses (draft)
 
 A future mode where real businesses pay to found their house in the game: their
@@ -180,8 +212,6 @@ Concept illustrations are proposed designs, not current gameplay screenshots. Th
 6. **Online**: a server that validates actions, with saves as the bridge from single-player.
 
 ## Canon
-
-The world so far (towns, wilds, seas and seven kingdoms) is in the [world bible](docs/lore/world.md), as a draft.
 
 
 Following RubyPlotLab's rule, AI-written lore is **draft** until reviewed. Only

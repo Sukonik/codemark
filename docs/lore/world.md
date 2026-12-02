@@ -54,6 +54,7 @@ of four islands:
 Every town has one element of **Red Magic** (combat). Every kingdom has its own
 Red Magic and its own **White Magic** (healing, protection, growth, building).
 Only some kingdoms hide **Black Magic** (forbidden arts), and you have to find it.
+Five of the seven do.
 
 | Place | Red Magic | White Magic | Hidden Black Magic |
 |---|---|---|---|
@@ -61,7 +62,7 @@ Only some kingdoms hide **Black Magic** (forbidden arts), and you have to find i
 | Saltby | Water | | |
 | Cairn | Earth | | |
 | Aldermark | Wind | Protection: oath wards for knights | Yes: bloodline curses kept by old noble houses |
-| Lyceria | Frost | Healing, taught at the academies | |
+| Lyceria | Frost | Healing, taught at the academies | Yes: binding arts of the BlackBeast Order |
 | Voltgard | Lightning | Wards and purification, their great pride | Yes: the rebel group in the back of the city |
 | Yuhold | Magma | Construction: forge blessings and stonework | |
 | Thalassor | Tide | Enchantment, especially for jewelry | |
@@ -84,8 +85,10 @@ and they don't trade with it. The city is amazingly mercantile and rich in goods
 traded from kingdoms as far as Yuhold, with rich trade with Voltgard, Yuhold and
 Thalassor. This kingdom is where you first learn many of your new skills, like
 cooking, smithing, fishing and construction; you master smithing in Yuhold and
-fishing in Thalassor. It also offers NPC rescue quests, and a fort you can
-purchase.
+fishing in Thalassor. It also offers NPC rescue quests. Three properties are for sale:
+**Lamplight Townhouse** (small and cheap), **Saffron Court** (a merchant's house
+with a courtyard and a shopfront) and the **fort**. Owning any of them draws the
+attention of the BlackBeast Order (see below).
 
 ### 3. Voltgard
 New Age style, where modern technology and magic run together. A peaceful city
@@ -124,6 +127,50 @@ points here. Alex lives here. To find Oriomark, you first learn a unique spell
 from the two friendly mages in the swamps of Shademere. Once inside, three NPCs
 teach you spells through a terminal, and only then can you reach Alex.
 *Alt: Firstmark.*
+
+## The BlackBeast Order (Lyceria)
+
+A secret society in Lyceria that deals in servants, bound to their masters with
+Black Magic it developed itself. Its members come from every people in the
+kingdom; the name comes from their emblem, a black beast on a gold seal.
+
+**How you meet them.** You can't find the Order on your own. After you buy any
+property in Lyceria, a letter with the black beast seal arrives at your door the
+next morning, inviting you to their hall behind the spice market.
+
+**Your choice.** At the hall you can work with them, walk away, or later take the
+optional quest to break them.
+
+- **Work with them.** No penalty for joining. You unlock the **Stewardship**
+  skill, and the Order offers you help for your properties:
+  - **Stewards** follow routines on their own (tend crops, restock shops, collect
+    rent). They raise your Black Magic status a little.
+  - **Servants** are stronger and cheaper, but they only act on your orders, and
+    they raise your Black Magic status a lot.
+- **Their Black Magic grows with you.** The longer you work with the Order, the
+  more of their binding arts they teach you, in three tiers:
+  1. **Shadow Tether:** roots an enemy in place for a few seconds.
+  2. **Hollow Command:** an enemy fights for you for a short time.
+  3. **Black Covenant:** binds a defeated foe as a servant.
+- **Break them (optional quest).** Free the bound servants and burn the Order's
+  ledgers. The Order doesn't die: it moves to Aldermark, where old noble houses
+  shelter it, and its business shrinks and gets harder to notice across the
+  seven kingdoms. Servants you free can come back as stewards you hire
+  normally. Breaking the Order ends its teaching.
+
+**Black Magic status** is a number on your Codemark history. Higher status makes
+Light-aligned NPCs warier, which slows kinship and romance with them. Stewards
+add a little, servants add a lot.
+
+## Relationships
+
+Three systems shape how people bind themselves to your house:
+
+| System | Where it starts | What it is |
+|---|---|---|
+| **Kinship** | Aldermark | Family, sworn friends and allies |
+| **Romance** | Aldermark | Courtship arcs with NPCs |
+| **Stewardship** | Lyceria, through the BlackBeast Order | Stewards and servants who run your properties |
 
 ## Saved for later
 
