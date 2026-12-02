@@ -1,9 +1,10 @@
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import * as G from './state.js';
-import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openBrewery, openHome, openPathChoice, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet } from './ui.js';
+import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openBrewery, openHome, openPathChoice, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey } from './ui.js';
 import { makeTileset, makeProps, makePerson, makeBuilding, makeCamp, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
+import * as C from './controls.js';
 
 const T = 32;
 const MIN_PER_SEC = 2;      // 1 real second = 2 game minutes; a day is 12 real minutes
@@ -89,7 +90,12 @@ export class WorldScene extends Phaser.Scene {
     this.input.keyboard.on('keydown', e => {
       if (e.code === 'Space' || e.code === 'KeyE') { if (!document.getElementById('dialog').hidden) advanceDialog(); else if (!UI.busy()) this.act(); }
       if (e.code === 'KeyM' && !UI.busy()) openMenu('skills');
-      if (e.code === 'KeyQ' && !UI.busy()) this.castFirst();
+      if (!UI.busy()) {
+        const r = C.resolve(e.code);
+        if (r?.id === 'magic') this.castFirst();
+        else if (r?.id === 'weapon') this.swing();
+        else if (r) hotkey(r);
+      }
       if (e.code === 'Escape') closeSheet();
     });
     UI.onAction = () => this.act();
@@ -348,6 +354,13 @@ export class WorldScene extends Phaser.Scene {
   }
 
   // ---------- magic ----------
+  // Weapon hotkey: strike the nearest slime in reach.
+  swing() {
+    if (this.cooldown > 0) return;
+    const S = G.S, near = this.slimes.map(sl => ({ sl, d: Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) })).filter(o => o.d <= 52).sort((a, b) => a.d - b.d)[0];
+    this.cooldown = 380;
+    if (near) this.attack(near.sl); else this.float(S.pos.x, S.pos.y - 40, 'swish', '#ddd');
+  }
   castFirst() {
     const id = G.S.magic.known[0];
     if (!id) { toast('You have not learned a spell yet. Open Terminal.'); return; }

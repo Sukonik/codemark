@@ -4,9 +4,10 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import * as G from '../js/state.js';
 import { runCommand, tryCast } from '../js/terminal.js';
+import * as C from '../js/controls.js';
 
 const rd = f => JSON.parse(readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
-G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'addons'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
+G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 const fresh = (city) => { const s = G.newState('Test', 'Hero', crest, city); G.setState(s); return G.S; };
@@ -84,4 +85,18 @@ for (const f of readdirSync(new URL('./saves/', import.meta.url))) {
   assert.equal(G.S.gold, gold); assert.equal(G.S.profile.path, null); assert.deepEqual(G.S.magic.known, []); assert.equal(G.S.mana, 100);
   assert.equal(G.hasJumpDrive(), false);
 }
+
+// custom controls: defaults, rebinding, conflicts, reserved keys, old saves
+G.setState(G.newState('Test', 'Hero', { shape: 'heater', division: 'plain', c1: '#123456', c2: '#abcdef', charge: 'none' }));
+assert.equal(C.resolve('KeyZ').id, 'magic'); assert.equal(C.resolve('KeyX').id, 'weapon'); assert.equal(C.resolve('KeyC').id, 'build');
+assert.equal(C.resolve('KeyJ').id, 'followers'); assert.equal(C.resolve('KeyK').target, 'terminal'); assert.equal(C.resolve('KeyL').target, 'bag');
+assert.equal(C.resolve('KeyA'), null, 'WASD keys never trigger hotkeys'); assert.equal(C.resolve('KeyQ'), null);
+for (const k of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'KeyE', 'KeyM', 'Escape', 'ArrowUp']) assert.equal(C.setKey('magic', k).ok, false, k + ' reserved');
+assert.equal(C.setKey('magic', 'F1').ok, false);
+assert.equal(C.setKey('magic', 'KeyQ').ok, true); assert.equal(C.resolve('KeyQ').id, 'magic'); assert.equal(C.resolve('KeyZ'), null);
+C.setKey('weapon', 'KeyQ'); assert.equal(C.resolve('KeyQ').id, 'weapon'); assert.equal(G.S.controls.keys.magic, '', 'conflict unbinds the old action');
+assert.equal(C.setSlot('slotK', 'eat').ok, true); assert.equal(C.resolve('KeyK').target, 'eat'); assert.equal(C.setSlot('slotK', 'rm -rf').ok, false);
+assert.equal(C.setKey('weapon', 'Backspace').ok, true); assert.equal(G.S.controls.keys.weapon, '');
+C.resetControls(); assert.equal(C.resolve('KeyZ').id, 'magic'); assert.ok(C.hintText().includes('Magic: Z'));
+const rt = G.fromPacket(G.toPacket ? G.toPacket() : JSON.parse(JSON.stringify(G.S))); assert.equal(rt.controls.keys.followers, 'KeyJ');
 console.log('Emberwell Update tests passed.');

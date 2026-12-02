@@ -2,6 +2,7 @@
 // The Phaser scene only draws the world; anything with text lives here.
 import * as G from './state.js';
 import { crestSVG, ICONS } from './crest.js';
+import * as C from './controls.js';
 import { runCommand } from './terminal.js';
 import { VERSION, VERSION_NAME, ARCHIVE, VERSIONS_URL } from './version.js';
 
@@ -104,9 +105,9 @@ export function startHud() {
   document.body.classList.toggle('touch', touch);
   if (!$('keyhint')) {
     const k = document.createElement('div'); k.id = 'keyhint'; k.className = 'keyhint';
-    k.textContent = 'Move: WASD or arrows · Act: Space or E · Cast: Q · Menu: M';
     $('hud').appendChild(k);
   }
+  refreshHint();
   $('btnMenu').onclick = () => openMenu('skills');
   $('hudCrest').onclick = () => openMenu('crest');
   document.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => openMenu(b.dataset.tab); });
@@ -305,6 +306,33 @@ export function openPathChoice() {
   }]);
 }
 
+export function refreshHint() { const k = $('keyhint'); if (k && G.S) k.textContent = C.hintText(); }
+
+// Eat the first food in the bag (shared by the Bag button and the hotkey).
+export function eatItem(id) {
+  const it = G.item(id), S = G.S;
+  if (!it?.use || !(S.inv[it.id] > 0)) return false;
+  if (it.use.heal && S.hp >= S.maxHp) { toast('You are already at full health.'); return false; }
+  G.take(it.id, 1);
+  if (it.use.heal) S.hp = Math.min(S.maxHp, S.hp + it.use.heal);
+  toast(`${it.name}: +${it.use.heal} health`, 'good'); refreshHud(); if (!$('sheet').hidden) renderSheet();
+  return true;
+}
+// Open a menu tab from a hotkey. JumpDrive tabs say so when locked.
+export function openTab(id) {
+  if (['profile', 'terminal', 'phone', 'companions'].includes(id) && !G.hasJumpDrive()) { toast('That needs a JumpDrive. Finish the traveler\'s quest first.'); return; }
+  openMenu(id);
+}
+export function hotkey(r) {
+  if (r.id === 'followers') return openTab('companions');
+  if (r.id === 'build') return toast('Construction is planned for a later update.');
+  if (r.id === 'slotK' || r.id === 'slotL') {
+    if (r.target === 'none') return;
+    if (r.target === 'eat') { const f = Object.keys(G.S.inv).find(k => G.S.inv[k] > 0 && G.item(k)?.use?.heal); return f ? eatItem(f) : toast('You have nothing to eat.'); }
+    return openTab(r.target);
+  }
+}
+
 export function openMenu(active) {
   openSheet('House ' + G.S.house, [
     { id: 'skills', label: 'Skills', render: renderSkills },
@@ -318,6 +346,7 @@ export function openMenu(active) {
       { id: 'companions', label: 'Companions', render: renderCompanions },
     ] : []),
     { id: 'log', label: 'Log', render: renderLog },
+    { id: 'controls', label: 'Controls', render: renderControls, bind: bindControls },
     { id: 'save', label: 'Save', render: renderSave, bind: bindSave },
     { id: 'addons', label: 'AddOns', render: renderAddons, bind: bindAddons },
   ], active);
@@ -340,15 +369,45 @@ function bindAddons(body) {
   };
 }
 
+let rebinding = null, ctlMsg = '';
+function renderControls() {
+  const c = G.S.controls;
+  const rows = C.actions().map(a => {
+    const code = c.keys[a.id];
+    const slot = a.slot ? `<select data-slot="${a.id}" aria-label="${esc(a.label)} action">${C.slotTargets().map(t => `<option value="${t.id}"${(c.slots[a.id] || 'none') === t.id ? ' selected' : ''}>${esc(t.label)}</option>`).join('')}</select>` : '';
+    const note = `<small>${esc(a.hint)}</small>`;
+    return `<li class="row"><span class="grow"><b>${esc(a.label)}</b>${note}${slot}</span><button class="keycap${rebinding === a.id ? ' listening' : ''}" data-rebind="${a.id}">${rebinding === a.id ? 'Press a key' : C.keyLabel(code)}</button></li>`;
+  }).join('');
+  return `<h3 class="section">Keyboard</h3><p>Tap a key button, then press the new key. Backspace clears it. Movement (WASD and arrows), Space, E, M and Esc stay fixed.</p>
+    <ul class="list">${rows}</ul><p class="addon-feedback" role="status" aria-live="polite">${esc(ctlMsg)}</p>
+    <button class="btn" id="ctlReset">Reset to defaults</button>
+    <h3 class="section">Touch</h3><p>Phones and iPads use the on-screen joystick and buttons. Custom touch layouts are planned.</p>`;
+}
+function bindControls(body) {
+  const redo = msg => { ctlMsg = msg || ''; rebinding = null; refreshHint(); renderSheet(); };
+  body.onclick = e => {
+    const b = e.target.closest('[data-rebind]');
+    if (b) { rebinding = b.dataset.rebind; ctlMsg = ''; renderSheet(); return; }
+    if (e.target.id === 'ctlReset') redo(C.resetControls().msg);
+  };
+  body.onchange = e => {
+    if (e.target.dataset.slot) redo(C.setSlot(e.target.dataset.slot, e.target.value).msg);
+  };
+}
+// While a key button is waiting, the next key press becomes the binding.
+document.addEventListener('keydown', e => {
+  if (!rebinding) return;
+  e.preventDefault(); e.stopPropagation();
+  if (e.code === 'Escape') { rebinding = null; ctlMsg = ''; renderSheet(); return; }
+  const r = C.setKey(rebinding, e.code);
+  ctlMsg = r.msg; if (r.ok) rebinding = null;
+  refreshHint(); renderSheet();
+}, true);
+
 function bindBag(body) {
   body.onclick = e => {
     const b = e.target.closest('[data-use]'); if (!b) return;
-    const it = G.item(b.dataset.use), S = G.S;
-    if (!it?.use || !(S.inv[it.id] > 0)) return;
-    if (it.use.heal && S.hp >= S.maxHp) { toast('You are already at full health.'); return; }
-    G.take(it.id, 1);
-    if (it.use.heal) S.hp = Math.min(S.maxHp, S.hp + it.use.heal);
-    toast(`${it.name}: +${it.use.heal} health`, 'good'); refreshHud(); renderSheet();
+    eatItem(b.dataset.use);
   };
 }
 function renderSkills() {

@@ -1,0 +1,102 @@
+{
+  "defaults": {
+    "keys": {
+      "magic": "KeyZ",
+      "weapon": "KeyX",
+      "build": "KeyC",
+      "followers": "KeyJ",
+      "slotK": "KeyK",
+      "slotL": "KeyL"
+    },
+    "slots": {
+      "slotK": "terminal",
+      "slotL": "bag"
+    }
+  },
+  "actions": [
+    {
+      "id": "magic",
+      "label": "Magic",
+      "hint": "Cast your first learned spell"
+    },
+    {
+      "id": "weapon",
+      "label": "Weapon",
+      "hint": "Strike the nearest enemy"
+    },
+    {
+      "id": "build",
+      "label": "Construction",
+      "hint": "Build mode (planned)"
+    },
+    {
+      "id": "followers",
+      "label": "Followers",
+      "hint": "Open Companions"
+    },
+    {
+      "id": "slotK",
+      "label": "Hotkey K",
+      "hint": "Your choice",
+      "slot": true
+    },
+    {
+      "id": "slotL",
+      "label": "Hotkey L",
+      "hint": "Your choice",
+      "slot": true
+    }
+  ],
+  "slotTargets": [
+    {
+      "id": "none",
+      "label": "Nothing"
+    },
+    {
+      "id": "skills",
+      "label": "Skills"
+    },
+    {
+      "id": "bag",
+      "label": "Bag"
+    },
+    {
+      "id": "quests",
+      "label": "Quests"
+    },
+    {
+      "id": "profile",
+      "label": "Profile"
+    },
+    {
+      "id": "terminal",
+      "label": "Terminal"
+    },
+    {
+      "id": "phone",
+      "label": "Phone"
+    },
+    {
+      "id": "log",
+      "label": "Log"
+    },
+    {
+      "id": "eat",
+      "label": "Eat Shashlik"
+    }
+  ],
+  "reserved": [
+    "Space",
+    "KeyE",
+    "KeyM",
+    "KeyW",
+    "KeyA",
+    "KeyS",
+    "KeyD",
+    "Escape",
+    "ArrowUp",
+    "ArrowDown",
+    "ArrowLeft",
+    "ArrowRight"
+  ]
+}

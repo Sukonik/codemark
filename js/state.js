@@ -58,6 +58,7 @@ function defaults() {
     magic: { entries: [], known: [], cooldownUntil: {} },
     mana: D.magic?.mana?.max ?? 100,
     discovered: [],
+    controls: structuredClone(D.controls?.defaults ?? { keys: {}, slots: {} }),
     deeds: [],
     crestBox: { awards: [], legacyMarks: [] },
     addons: normalizeAddons({}, D.addons || { addons: [] }),

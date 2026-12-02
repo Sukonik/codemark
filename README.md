@@ -109,7 +109,7 @@ The [versions page](https://sukonik.github.io/codemark/versions/) has the same l
 - **A quest that finds you**: once you've made a name for yourself, a traveler notices your crest and points you to the shrine.
 - **Lumen**: a light familiar that follows you, gives tips and lights the night.
 - **Day and night**: one in-game day is 12 real minutes. Sleep in your hall to skip to morning.
-- **Emberwell Update (in progress)**: a traveler named Georgy camps at Wayfarers' Rest after the shrine quest and hands you a JumpDrive. It unlocks Profile, Terminal, Phone and Companions, and teaches the Flamewheel spell (Q to cast). Light or Dark path choice, an optional Earth city of origin, and six planned skills (Smithing, Cooking, Fishing, Construction, Kinship, Romance).
+- **Emberwell Update (in progress)**: a traveler named Georgy camps at Wayfarers' Rest after the shrine quest and hands you a JumpDrive. It unlocks Profile, Terminal, Phone and Companions, and teaches the Flamewheel spell (Z to cast). Hotkeys: Z magic, X weapon, C construction, J followers, K and L your choice, all rebindable in Menu > Controls. Light or Dark path choice, an optional Earth city of origin, and six planned skills (Smithing, Cooking, Fishing, Construction, Kinship, Romance).
 - **Saves you keep**: autosave in the browser, plus a link, a code or a file you can text or email to yourself. Old saves upgrade when they load.
 
 **Controls.** Desktop: WASD or arrows to move, Space or E to act, M for the menu.
