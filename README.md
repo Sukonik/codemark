@@ -39,7 +39,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.5** Cairn Builders Update | 2026-12-02 | Cairn mining town, land plots and Construction, four guilds, nobles and a visiting prince, Earth magic | [Play](https://sukonik.github.io/codemark/versions/v0.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.5/m/) | [COMMIT](https://github.com/Sukonik/codemark/tree/COMMIT) |
 | **v0.4** Saltby Harbor Update | 2026-12-02 | Six-building Saltby, fishing and cooking, MarkBook, White Magic, Royal UI, saves named by day and time | [Play](https://sukonik.github.io/codemark/versions/v0.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.4/m/) | [9a4d692](https://github.com/Sukonik/codemark/tree/9a4d692) |
 | **v0.3** Two Towns Update & Georgy | 2026-12-02 | Georgy and the JumpDrive, Terminal and Flamewheel, Saltby, rebindable hotkeys, Crest Box and AddOn preferences | [Play](https://sukonik.github.io/codemark/versions/v0.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.3/m/) | [69c6088](https://github.com/Sukonik/codemark/tree/69c6088) |
 | **v0.2** Brewery Management | 2026-12-01 | Brewery manager and staff, daily profits, phone controls, saves by link or code, play log | [Play](https://sukonik.github.io/codemark/versions/v0.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.2/m/) | [25cb918](https://github.com/Sukonik/codemark/tree/25cb918) |
@@ -48,6 +49,28 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.5 · Cairn Builders Update
+
+Guide: [Cairn guide](docs/cairn-guide.md)
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/v0.5/cairn-plaza.jpg" alt="The Cairn plaza with its guilds and workshops"></td>
+    <td><img src="docs/screenshots/v0.5/hills-road.jpg" alt="The hills road from Saltby to Cairn"></td>
+    <td><img src="docs/screenshots/v0.5/construction-plots.jpg" alt="The Construction menu lists land plots for sale"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/v0.5/construction-build.jpg" alt="Choosing a blueprint and building in stages"></td>
+    <td><img src="docs/screenshots/v0.5/cottage.jpg" alt="A finished cottage on Quarry Terrace"></td>
+    <td><img src="docs/screenshots/v0.5/guild.jpg" alt="The Red Axe guild hall with its perk and dues"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/v0.5/markbook-court.jpg" alt="A MarkBook profile showing a prince's rank"></td>
+    <td><img src="docs/screenshots/v0.5/phone-cairn.jpg" alt="Cairn on a phone"></td>
+    <td></td>
+  </tr>
+</table>
 
 ### v0.4 · Saltby Harbor Update
 
@@ -348,7 +371,7 @@ Future concept: **CODEMARK AddOn Studio**, a data-driven authoring tool for Ruby
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

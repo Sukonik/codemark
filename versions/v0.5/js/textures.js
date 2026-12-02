@@ -1,0 +1,167 @@
+// All art is drawn in code for now, so the prototype needs no asset files.
+// Swap any of these for real sprites later by loading an image under the same key.
+
+function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+
+function canvas(scene, key, w, h, draw) {
+  if (scene.textures.exists(key)) scene.textures.remove(key);
+  const t = scene.textures.createCanvas(key, w, h);
+  const ctx = t.getContext();
+  draw(ctx, w, h);
+  t.refresh();
+  return t;
+}
+function ellipse(ctx, x, y, rx, ry, fill) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); }
+function circle(ctx, x, y, r, fill) { ellipse(ctx, x, y, r, r, fill); }
+
+export const TILE_INDEX = { '.': 0, ',': 1, ':': 2, 'P': 3, '~': 4, '=': 5, 's': 6, 'H': 7, 'T': 0, 'R': 1, 'W': 6 };
+export const SOLID = new Set(['~', 'T', 'R', 'H']);
+
+export function makeTileset(scene) {
+  const T = 32;
+  canvas(scene, 'tiles', T * 8, T, (ctx) => {
+    const r = rng(11);
+    const speckle = (ox, base, dots, n) => {
+      ctx.fillStyle = base; ctx.fillRect(ox, 0, T, T);
+      for (let i = 0; i < n; i++) { ctx.fillStyle = dots[i % dots.length]; ctx.fillRect(ox + r() * T, r() * T, 2, 2 + (r() * 3 | 0)); }
+    };
+    speckle(0, '#5d8f3e', ['#6fa24a', '#507e35', '#78ad52'], 26);           // grass
+    speckle(T, '#4d7d36', ['#5b8d40', '#426e2e', '#3c6529'], 30);           // dark grass
+    speckle(T * 2, '#b08d5a', ['#c09c66', '#9c7a4a', '#a7845a'], 22);       // road
+    // plaza stones
+    ctx.fillStyle = '#8d8a80'; ctx.fillRect(T * 3, 0, T, T);
+    ctx.fillStyle = '#a19e93';
+    [[1, 1, 14, 9], [17, 1, 14, 9], [1, 12, 9, 9], [12, 12, 19, 9], [1, 23, 17, 8], [20, 23, 11, 8]]
+      .forEach(([x, y, w, h]) => ctx.fillRect(T * 3 + x, y, w, h));
+    // water
+    const g = ctx.createLinearGradient(0, 0, 0, T); g.addColorStop(0, '#2f6f9a'); g.addColorStop(1, '#255a80');
+    ctx.fillStyle = g; ctx.fillRect(T * 4, 0, T, T);
+    ctx.strokeStyle = '#6fb0d6'; ctx.lineWidth = 1.5;
+    [[4, 9], [16, 20], [6, 27]].forEach(([x, y]) => { ctx.beginPath(); ctx.moveTo(T * 4 + x, y); ctx.quadraticCurveTo(T * 4 + x + 5, y - 3, T * 4 + x + 10, y); ctx.stroke(); });
+    // bridge
+    ctx.fillStyle = '#7b5532'; ctx.fillRect(T * 5, 0, T, T);
+    ctx.fillStyle = '#8f6740'; for (let i = 0; i < 4; i++) ctx.fillRect(T * 5 + i * 8 + 1, 0, 6, T);
+    ctx.fillStyle = '#4e3520'; ctx.fillRect(T * 5, 0, T, 2); ctx.fillRect(T * 5, T - 2, T, 2);
+    // tilled soil
+    ctx.fillStyle = '#6b4c2e'; ctx.fillRect(T * 6, 0, T, T);
+    ctx.fillStyle = '#5a3f25'; for (let y = 3; y < T; y += 8) ctx.fillRect(T * 6, y, T, 3);
+    // hill cliff (Cairn): grey rock with ledges, solid and not minable
+    speckle(T * 7, '#6f6c66', ['#7d7a73', '#5f5c57', '#86837b'], 34);
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; [[0, 9, 22, 3], [8, 20, 24, 3]].forEach(([x, y, w, h]) => ctx.fillRect(T * 7 + x, y, w, h));
+    ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(T * 7, 3, 18, 2); ctx.fillRect(T * 7 + 10, 14, 20, 2);
+  });
+}
+
+export function makeProps(scene) {
+  canvas(scene, 'tree', 44, 56, (ctx) => {
+    ellipse(ctx, 22, 50, 15, 5, 'rgba(0,0,0,.28)');
+    ctx.fillStyle = '#5a3b22'; ctx.fillRect(18, 30, 8, 20);
+    circle(ctx, 14, 26, 12, '#2f5e2a'); circle(ctx, 30, 26, 12, '#2f5e2a'); circle(ctx, 22, 15, 14, '#376b30');
+    circle(ctx, 18, 12, 7, '#4f8a3c'); circle(ctx, 27, 21, 5, '#4a8338');
+  });
+  canvas(scene, 'stump', 32, 32, (ctx) => {
+    ellipse(ctx, 16, 24, 10, 4, 'rgba(0,0,0,.25)');
+    ctx.fillStyle = '#5a3b22'; ctx.fillRect(10, 14, 12, 10); ellipse(ctx, 16, 14, 6, 3, '#b08a5c');
+  });
+  canvas(scene, 'rock', 34, 32, (ctx) => {
+    ellipse(ctx, 17, 27, 14, 4, 'rgba(0,0,0,.28)');
+    ctx.fillStyle = '#6e6b66'; ctx.beginPath(); ctx.moveTo(4, 26); ctx.lineTo(8, 10); ctx.lineTo(18, 4); ctx.lineTo(29, 10); ctx.lineTo(31, 26); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#8d8a84'; ctx.beginPath(); ctx.moveTo(8, 10); ctx.lineTo(18, 4); ctx.lineTo(22, 14); ctx.lineTo(10, 18); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#d0843f'; [[12, 20], [22, 18], [19, 24], [25, 12]].forEach(([x, y]) => ctx.fillRect(x, y, 3, 3));
+  });
+  canvas(scene, 'rubble', 32, 32, (ctx) => {
+    [[10, 22, 5], [20, 24, 4], [16, 19, 3]].forEach(([x, y, r]) => circle(ctx, x, y, r, '#6e6b66'));
+  });
+  canvas(scene, 'wheat', 32, 32, (ctx) => {
+    for (let i = 0; i < 6; i++) {
+      const x = 4 + i * 5;
+      ctx.strokeStyle = '#a7862f'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x, 30); ctx.lineTo(x + 1, 10); ctx.stroke();
+      ellipse(ctx, x + 1, 9, 2.4, 6, i % 2 ? '#e2bf55' : '#d4ab3c');
+    }
+  });
+  canvas(scene, 'stubble', 32, 32, (ctx) => {
+    ctx.fillStyle = '#a7862f'; for (let i = 0; i < 6; i++) ctx.fillRect(4 + i * 5, 24, 1.5, 6);
+  });
+  canvas(scene, 'slime', 30, 26, (ctx) => {
+    ellipse(ctx, 15, 23, 11, 3, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = '#58b04c'; ctx.beginPath(); ctx.moveTo(3, 22); ctx.quadraticCurveTo(2, 4, 15, 4); ctx.quadraticCurveTo(28, 4, 27, 22); ctx.closePath(); ctx.fill();
+    ellipse(ctx, 10, 10, 4, 3, 'rgba(255,255,255,.45)');
+    circle(ctx, 11, 14, 2.4, '#14240f'); circle(ctx, 19, 14, 2.4, '#14240f');
+  });
+  canvas(scene, 'lamp', 12, 34, (ctx) => {
+    ctx.fillStyle = '#2a2520'; ctx.fillRect(5, 8, 2, 26);
+    ctx.fillStyle = '#f3c76a'; ctx.fillRect(2, 2, 8, 8); ctx.strokeStyle = '#2a2520'; ctx.strokeRect(2, 2, 8, 8);
+  });
+  canvas(scene, 'shrine', 68, 80, (ctx) => {
+    ellipse(ctx, 34, 74, 30, 6, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = '#5f6266'; ctx.fillRect(4, 62, 60, 12);
+    ctx.fillStyle = '#7b7f84'; ctx.fillRect(10, 14, 14, 50); ctx.fillRect(44, 14, 14, 50); ctx.fillRect(6, 6, 56, 12);
+    ctx.fillStyle = '#93979c'; ctx.fillRect(6, 6, 56, 3); ctx.fillRect(10, 14, 3, 50); ctx.fillRect(44, 14, 3, 50);
+    ctx.strokeStyle = '#3a3d41'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(34, 42, 9, 0, Math.PI * 2); ctx.stroke();
+  });
+  canvas(scene, 'light', 256, 256, (ctx) => {
+    const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.55, 'rgba(255,255,255,.75)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256);
+  });
+  canvas(scene, 'glow', 64, 64, (ctx) => {
+    const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(255,248,214,1)'); g.addColorStop(.25, 'rgba(255,226,140,.8)'); g.addColorStop(1, 'rgba(255,200,90,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 64, 64);
+  });
+  canvas(scene, 'spark', 8, 8, (ctx) => { circle(ctx, 4, 4, 3, '#fff'); });
+}
+
+export function makePerson(scene, key, { cloak, trim = '#e8c15a', skin = '#d9a77c', hair = '#2b1d14', stache = false }) {
+  canvas(scene, key, 26, 36, (ctx) => {
+    ellipse(ctx, 13, 33, 9, 3, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = '#2b2622'; ctx.fillRect(8, 24, 4, 9); ctx.fillRect(14, 24, 4, 9);       // legs
+    ctx.fillStyle = cloak; ctx.beginPath(); ctx.moveTo(4, 28); ctx.lineTo(7, 13); ctx.lineTo(19, 13); ctx.lineTo(22, 28); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = trim; ctx.fillRect(7, 17, 12, 2); ctx.fillRect(12, 19, 2, 8);           // trim + clasp line
+    circle(ctx, 13, 9, 6, skin);
+    ctx.fillStyle = hair; ctx.beginPath(); ctx.arc(13, 8, 6.4, Math.PI, 0); ctx.fill(); ctx.fillRect(7, 7, 2, 4);
+    ctx.fillStyle = '#1b1410'; ctx.fillRect(10, 9, 1.6, 1.6); ctx.fillRect(14.6, 9, 1.6, 1.6);
+    if (stache) { ctx.fillStyle = '#2b1d14'; ctx.fillRect(9, 12, 8, 2); ctx.fillRect(8, 13, 2, 2); ctx.fillRect(16, 13, 2, 2); }
+  });
+}
+
+export function makeBuilding(scene, b) {
+  const T = 32, w = b.w * T, h = b.h * T, roofH = Math.round(h * 0.58);
+  canvas(scene, 'bld_' + b.id, w + 8, h + 20, (ctx) => {
+    const ox = 4, top = 16;
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(ox + 6, top + h - 4, w, 10);
+    // walls
+    ctx.fillStyle = '#d8c7a4'; ctx.fillRect(ox, top + roofH - 8, w, h - roofH + 8);
+    ctx.fillStyle = '#6a4a2c';
+    for (let x = 0; x <= w; x += T) ctx.fillRect(ox + Math.min(x, w - 4), top + roofH - 8, 4, h - roofH + 8);
+    ctx.fillRect(ox, top + h - 4, w, 4);
+    // windows
+    ctx.fillStyle = '#3b3a36';
+    for (let x = T / 2; x < w; x += T) if (Math.abs(x - ((b.door[0] - b.x) * T + T / 2)) > 10) ctx.fillRect(ox + x - 6, top + roofH + 6, 12, 10);
+    // roof
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 4, top + roofH); ctx.lineTo(ox + 10, top - 12); ctx.lineTo(ox + w - 10, top - 12); ctx.lineTo(ox + w + 4, top + roofH); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.12)'; for (let y = top - 6; y < top + roofH; y += 8) ctx.fillRect(ox, y, w, 2);
+    ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.fillRect(ox - 4, top + roofH - 4, w + 8, 4);
+    // door
+    const dx = ox + (b.door[0] - b.x) * T + 8;
+    ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22);
+    ctx.fillStyle = '#e8c15a'; ctx.fillRect(dx + 11, top + h - 12, 2, 2);
+  });
+}
+
+// Camp props for Wayfarers' Rest: a campfire and tents (colour per tent).
+export function makeCamp(scene, tents) {
+  canvas(scene, 'campfire', 40, 36, (ctx) => {
+    ellipse(ctx, 20, 30, 15, 5, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = '#6a4a2c'; ctx.fillRect(8, 24, 24, 4); ctx.fillRect(12, 20, 4, 8); ctx.fillRect(24, 20, 4, 8);
+    ctx.fillStyle = '#e8923a'; ctx.beginPath(); ctx.moveTo(20, 4); ctx.lineTo(29, 24); ctx.lineTo(11, 24); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ffd36a'; ctx.beginPath(); ctx.moveTo(20, 11); ctx.lineTo(25, 24); ctx.lineTo(15, 24); ctx.closePath(); ctx.fill();
+  });
+  tents.forEach((t, i) => canvas(scene, 'tent_' + i, t.w * 32, t.h * 32 + 14, (ctx) => {
+    const w = t.w * 32, h = t.h * 32;
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(4, h - 2, w, 10);
+    ctx.fillStyle = t.color; ctx.beginPath(); ctx.moveTo(w / 2, 2); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.moveTo(w / 2, 2); ctx.lineTo(w / 2 + 8, h); ctx.lineTo(w / 2 - 8, h); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(w / 2, 2); ctx.lineTo(0, h); ctx.moveTo(w / 2, 2); ctx.lineTo(w, h); ctx.stroke();
+  }));
+}
