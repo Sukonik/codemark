@@ -101,7 +101,7 @@ A disciplined, practical, mustached traveler loosely inspired by Georgy Zhukov, 
 >
 > Georgy: “Here. Attach this to your phone. And take some shashlik. Learning magic on an empty stomach is a terrible idea.”
 
-Rewards: unique USB-C JumpDrive, first Red Magic terminal entry **Flamewheel of Emberwell**, and **Georgy's Shashlik** food/recovery item. Grant exactly once, including safe handling of full inventory, and persist completion. In the future Georgy implementation, award the Mage Crest only after the player actually learns Flamewheel; see the Crest Box guide for activation and idempotency. Georgy sends the player to the next village and explains the three towns, Toxic Jungle and seven kingdoms. Do not reveal Alex as final boss.
+Rewards: unique USB-C JumpDrive, first Red Magic terminal entry **Flamewheel of Emberwell**, and **Georgy's Shashlik** food/recovery item. Grant exactly once, including safe handling of full inventory, and persist completion. In the future Georgy implementation, award the Mage Crest only after the player actually learns Flamewheel; see the Crest Box guide for activation and idempotency. Georgy sends the player to the next village and explains the three towns, Toxic Jungle and seven kingdoms. Do not reveal Alex's identity, route or potential conflict outcome early.
 
 ## 8. USB-C JumpDrive and expanded menu
 
