@@ -11,6 +11,17 @@
       "implemented": false,
       "dependencies": [],
       "conflicts": []
+    },
+    {
+      "id": "followers-and-household",
+      "number": 2,
+      "name": "Followers & Household",
+      "description": "Recruit up to four optional NPC followers, manage a reserve roster and plan steward and household assignments.",
+      "version": "0.1.0-draft",
+      "defaultEnabled": false,
+      "implemented": false,
+      "dependencies": [],
+      "conflicts": []
     }
   ]
 }
