@@ -1,0 +1,163 @@
+{
+ "kind": "codemark-packet",
+ "game": "CODEMARK",
+ "version": 1,
+ "summary": {
+  "house": "Hillborn",
+  "hero": "Nate",
+  "day": 6,
+  "gameTime": "Day 6 8:02 am",
+  "gold": 640,
+  "saved": "2026-12-02T21:44:38.231Z",
+  "events": 3
+ },
+ "note": "CODEMARK save. Open the game, Menu, Save, then load this file, or paste its text.",
+ "savedAt": "2026-12-02T21:44:38.231Z",
+ "state": {
+  "v": 1,
+  "rev": 2,
+  "house": "Hillborn",
+  "hero": "Nate",
+  "crest": {
+   "shape": "heater",
+   "division": "per-pale",
+   "c1": "#2453a6",
+   "c2": "#d9a933",
+   "charge": "hammer",
+   "marks": []
+  },
+  "hp": 20,
+  "maxHp": 20,
+  "gold": 640,
+  "inv": {
+   "grain": 5,
+   "sea_salt": 4,
+   "logs": 8,
+   "ore": 6
+  },
+  "skills": {
+   "melee": 0,
+   "woodcutting": 0,
+   "mining": 0,
+   "farming": 0,
+   "brewing": 0,
+   "commerce": 0,
+   "smithing": 0,
+   "cooking": 0,
+   "fishing": 0,
+   "construction": 0,
+   "kinship": 0,
+   "romance": 0
+  },
+  "time": {
+   "day": 6,
+   "min": 482
+  },
+  "pos": {
+   "x": 592,
+   "y": 688
+  },
+  "owns": {},
+  "biz": {
+   "brewery": {
+    "grain": 0,
+    "ale": 0,
+    "progress": 0,
+    "upgrades": [],
+    "manager": false,
+    "staff": 0,
+    "ledger": null
+   }
+  },
+  "quests": {
+   "saltby_welcome": {
+    "step": 1,
+    "done": true
+   }
+  },
+  "stats": {
+   "sold": {},
+   "kills": {},
+   "earned": 0,
+   "played": 1
+  },
+  "profile": {
+   "originCity": "",
+   "path": null,
+   "pathAt": null,
+   "askAfter": 300
+  },
+  "flags": {
+   "markbookUpgrade": true
+  },
+  "magic": {
+   "entries": [],
+   "known": [],
+   "active": null,
+   "cooldownUntil": {}
+  },
+  "markbook": {
+   "met": {}
+  },
+  "mana": 100,
+  "discovered": {
+   "0": "emberwell",
+   "saltby": true
+  },
+  "controls": {
+   "keys": {
+    "magic": "KeyZ",
+    "weapon": "KeyX",
+    "build": "KeyC",
+    "followers": "KeyJ",
+    "slotK": "KeyK",
+    "slotL": "KeyL"
+   },
+   "slots": {
+    "slotK": "terminal",
+    "slotL": "bag"
+   }
+  },
+  "deeds": [],
+  "crestBox": {
+   "awards": [],
+   "legacyMarks": []
+  },
+  "addons": {
+   "preferences": {
+    "bards-and-music": false,
+    "followers-and-household": false
+   },
+   "progress": {}
+  },
+  "audio": {
+   "soundtrack": true,
+   "performances": true
+  },
+  "tips": {
+   "start": 1
+  },
+  "familiar": {
+   "name": "Lumen",
+   "form": "orb"
+  },
+  "created": "2026-12-02T21:44:36.193Z",
+  "log": [
+   {
+    "at": "2026-12-02T21:44:36.193Z",
+    "day": 1,
+    "text": "House Hillborn founded by Nate"
+   },
+   {
+    "at": "2026-12-02T21:44:37.925Z",
+    "day": 1,
+    "text": "Discovered Emberwell"
+   },
+   {
+    "at": "2026-12-02T21:44:38.231Z",
+    "day": 6,
+    "text": "Reached Saltby"
+   }
+  ]
+ }
+}

@@ -27,7 +27,7 @@
     {
       "id": "build",
       "label": "Construction",
-      "hint": "Build mode (planned)"
+      "hint": "Plots, building and guilds"
     },
     {
       "id": "followers",

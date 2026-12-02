@@ -305,6 +305,82 @@
           "type": "spell",
           "id": "red.flamewheel"
         }
+      },
+      {
+        "id": "guild:stonebound",
+        "category": "guild",
+        "name": "Stonebound Mason",
+        "icon": "tower",
+        "description": "Join the Stonebound in Cairn.",
+        "when": {
+          "type": "guild",
+          "id": "stonebound"
+        }
+      },
+      {
+        "id": "guild:wayfinders",
+        "category": "guild",
+        "name": "Wayfinder",
+        "icon": "eye",
+        "description": "Join the Wayfinders in Saltby.",
+        "when": {
+          "type": "guild",
+          "id": "wayfinders"
+        }
+      },
+      {
+        "id": "combat:redaxe",
+        "category": "combat",
+        "name": "Red Axe Initiate",
+        "icon": "axe",
+        "description": "Join the Red Axe in Cairn.",
+        "when": {
+          "type": "guild",
+          "id": "redaxe"
+        }
+      },
+      {
+        "id": "combat:twinfangs",
+        "category": "combat",
+        "name": "Twin Fangs Recruit",
+        "icon": "sword",
+        "description": "Join the Twin Fangs in Saltby.",
+        "when": {
+          "type": "guild",
+          "id": "twinfangs"
+        }
+      },
+      {
+        "id": "property:plot",
+        "category": "property",
+        "name": "Plot Owner",
+        "icon": "tower",
+        "description": "Buy your first plot of land.",
+        "when": {
+          "type": "plots",
+          "count": 1
+        }
+      },
+      {
+        "id": "property:builder",
+        "category": "property",
+        "name": "Builder",
+        "icon": "pick",
+        "description": "Finish your first building or restoration.",
+        "when": {
+          "type": "built"
+        }
+      },
+      {
+        "id": "noble:tolland",
+        "category": "noble",
+        "name": "Known to House Tolland",
+        "icon": "crown",
+        "description": "Meet Lord Gideon Tolland of Emberwell Vale.",
+        "when": {
+          "type": "met",
+          "npc": "gideon"
+        }
       }
     ]
   }

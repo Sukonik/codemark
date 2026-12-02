@@ -41,6 +41,19 @@
    "heal": 12,
    "cooldown": 6,
    "blurb": "A cool wave of light that closes small wounds."
+  },
+  {
+     "id": "red.faultline",
+     "school": "red",
+     "tier": 1,
+     "name": "Faultline Brace",
+     "mana": 25,
+     "brace": {
+        "seconds": 20,
+        "reduce": 0.5
+     },
+     "cooldown": 30,
+     "blurb": "Earth magic. The ground shores you up and blows hit half as hard for twenty seconds."
   }
  ],
  "mana": {

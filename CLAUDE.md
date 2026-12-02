@@ -9,6 +9,7 @@ Live: https://sukonik.github.io/codemark/ · Lore: https://github.com/Sukonik/Ru
 - **Content lives in `data/*.json`, not in code.** New items, deeds, NPC lines,
   shop offers, quests and businesses go in data first. Only touch `js/` when a
   new *kind* of thing needs new behavior.
+- **Land and guilds are data too.** Plots and blueprints live in `data/land.json`, guilds in `data/guilds.json`. Ownership and membership are saved in `S.land` and `S.guilds` (filled by `defaults()`).
 - **The map is generated.** Edit `tools/build_world.py`, then run
   `python3 tools/build_world.py` to rewrite `data/world.json`. Don't hand-edit
   `world.json`.
