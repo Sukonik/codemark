@@ -215,6 +215,8 @@ Switching banners does not change ownership, legal titles, reputation, guild mem
 
 ## AddOns: optional world expansions (planned)
 
+**v0.3 development foundation:** [AddOn settings implementation](https://github.com/Sukonik/codemark/tree/crest-box-v03) ([PR #1](https://github.com/Sukonik/codemark/pull/1)) adds Menu > AddOns, per-save expansion preferences and independent soundtrack/performance preferences, a runtime catalog, and regression tests. Unfinished packs can be selected for future availability but do not activate gameplay. The live version remains unchanged.
+
 CODEMARK AddOns are built-in, optional content packs that activate professions, guilds, NPC schedules, quests and regional features without erasing their underlying lore. Players choose their enabled AddOns per save in Settings > AddOns. Core gameplay and storyline must work with all AddOns disabled. The first pack is proposed as opt-in; soundtrack and audio settings remain independent.
 
 | AddOn | Scope | Status |
