@@ -161,6 +161,22 @@ reaction. Who notices your Black Magic status:
 - **Guilds** mostly don't care, and merchants may even give better deals.
 - **Nobles** warm up. Twelve of the fourteen noble houses are corrupt and shelter the Order. The two honest houses, Ashcombe and Brannoch, react like knights.
 
+## Story shape: an open world, two rivals (draft)
+
+CODEMARK is mostly an open world. Alex and Jon are fighting their own battles,
+and you are not locked to either one. You can be recruited to defeat Alex, or
+Alex can recruit you to defeat Jon. What makes it replayable is what happens
+**after**: each side leads to a different world state, so finishing one path
+does not spoil the other. Edition 1 treats this as a long-term arc; the early
+game only plants it (Jon as a recurring rival, Alex hidden).
+
+**Where players are expected to spend their time.** Combat, collecting and
+crafting carry the moment-to-moment game. The Terminal and magic are the big
+draws on top, and the MarkBook and the character relationship system are the
+features players are most likely to keep coming back to.
+
+Everything in this section is canon-draft until reviewed.
+
 ## MarkBook: characters and relationships (v0.3 proposal)
 
 MarkBook is a permanent personal journal carried in your inventory, accessible through Bag > MarkBook. Unlike the public [Character Encyclopedia](docs/lore/people.md), the book records only unique characters you actually encounter. Georgy introduces its potential and can upgrade it when you receive the JumpDrive. The current 2D world continues unchanged; the book can display detailed, stylized 3D character renders without requiring a 3D game engine.
@@ -222,6 +238,7 @@ CODEMARK AddOns are built-in, optional content packs that activate professions, 
 | AddOn | Scope | Status |
 |---|---|---|
 | [01 · Bards & Music](docs/addons/01-bards-and-music.md) | Bard skill, three musical guilds, instruments, performances, quests and optional music crests | Draft proposal |
+| 02 · Followers (idea) | Sets how many companions travel with you, probably 4 at most, with a possible section for stewards and servants | Idea, not yet designed |
 
 ### AddOn 01: Bards & Music
 
