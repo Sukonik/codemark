@@ -500,15 +500,16 @@ The soundtrack and the Bard duets are generated in your browser, so the game nee
 
 ## Ranger weapons (v0.10.4)
 
-Three distance weapons, each aimed for you at the nearest enemy in range. **Bows reach furthest.**
+Three distance weapons, each aimed for you at the nearest enemy in range. **Bows reach furthest.** Wands (Spark Wands guild, reach 150) are ranged too, so they count as a fourth distance weapon: a spark of magic instead of a shot, and a bow still out-reaches them.
 
 | Weapon | Reach | Feel |
 |---|---|---|
 | Bow (Hawkline) | 170 | Steady, the longest reach of any weapon |
 | Slingshot (Hawkline) | 110 | Fast pebbles, a little knockback |
+| Wand (Spark Wands) | 150 | A spark at the nearest enemy; stun-leaning Epic and Super versions |
 | Throwing Axe (Red Axe) | 90 | Heavy, and it spins back for a second, lighter hit |
 
-Both new weapons are sold at the forges like the other starter weapons, and each has Epic and Super versions that turn up in drops and chests. **Six new bows have unique effects:** Emberstring (burn), Twinstring (a second arrow), Skewerbow (pierces to the enemy behind), Sunburst Bow (splash), Stormstring (chain lightning) and Moonlit Recurve (slows the target). The Ricochet Sling, Hailstorm Sling, Cinderhawk and Stormcleaver bring chain, multishot, burn and splash to the other two families. Effects are listed on each weapon in Menu > Gear > Weapons. Names and numbers are draft until Nate reviews them.
+Both new weapons are sold at the forges like the other starter weapons, and each has Epic and Super versions that turn up in drops and chests. **Six new bows have unique effects** (wand effects are a good candidate for a later update): Emberstring (burn), Twinstring (a second arrow), Skewerbow (pierces to the enemy behind), Sunburst Bow (splash), Stormstring (chain lightning) and Moonlit Recurve (slows the target). The Ricochet Sling, Hailstorm Sling, Cinderhawk and Stormcleaver bring chain, multishot, burn and splash to the other two families. Effects are listed on each weapon in Menu > Gear > Weapons. Names and numbers are draft until Nate reviews them.
 
 ## Followers
 
