@@ -490,6 +490,18 @@ The soundtrack and the Bard duets are generated in your browser, so the game nee
 
 **Short version:** send MP3 unless you want a track to loop perfectly, in which case send the WAV (stereo, 44.1 or 48 kHz) and we make the MP3 from it. You never have to deal with OGG. Real audio files are not built yet; a `file` key on a track in `data/music.json` is where they will plug in. The regional sound directions (Emberwell acoustic fantasy, Saltby coastal acoustic, Cairn Nordic folk, Turquesa Sea ska and reggae, Aldermark symphonic power metal, Voltgard trance and house, Oriomark dark ambient) are listed in the game under Menu > Hero > Music, and are draft until Nate reviews them.
 
+## Ranger weapons (v0.10.4)
+
+Three distance weapons, each aimed for you at the nearest enemy in range. **Bows reach furthest.**
+
+| Weapon | Reach | Feel |
+|---|---|---|
+| Bow (Hawkline) | 170 | Steady, the longest reach of any weapon |
+| Slingshot (Hawkline) | 110 | Fast pebbles, a little knockback |
+| Throwing Axe (Red Axe) | 90 | Heavy, and it spins back for a second, lighter hit |
+
+Both new weapons are sold at the forges like the other starter weapons, and each has Epic and Super versions that turn up in drops and chests. **Six new bows have unique effects:** Emberstring (burn), Twinstring (a second arrow), Skewerbow (pierces to the enemy behind), Sunburst Bow (splash), Stormstring (chain lightning) and Moonlit Recurve (slows the target). The Ricochet Sling, Hailstorm Sling, Cinderhawk and Stormcleaver bring chain, multishot, burn and splash to the other two families. Effects are listed on each weapon in Menu > Gear > Weapons. Names and numbers are draft until Nate reviews them.
+
 ## Followers
 
 Followers are optional NPC companions (AddOn 02: Followers & Household, on by default). Menu > People > Followers.

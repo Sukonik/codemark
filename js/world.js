@@ -384,7 +384,11 @@ export class WorldScene extends Phaser.Scene {
       const d = Phaser.Math.Distance.Between(sl.x, sl.y, S.pos.x, S.pos.y);
       if (sp.night && !G.isTrollTime()) sl.leaving = true;                         // dawn: back to the cave
       let vx = 0, vy = 0;
-      const stunned = time < sl.stunUntil, calm = G.nowMin() < (sl.calmUntil || 0);
+      if (sl.burn && time >= sl.burn.next) {                                      // ranger fx: burn ticks
+        sl.burn.next = time + 600; sl.burn.n--; this.float(sl.x, sl.y - 36, '🔥', '#ff9a4a'); this.hurtSlime(sl, sl.burn.dmg); if (sl.burn.n <= 0) sl.burn = null;
+        if (sl.hp <= 0) continue;
+      }
+      const stunned = time < sl.stunUntil, calm = G.nowMin() < (sl.calmUntil || 0), slow = time < (sl.slowUntil || 0) ? 0.4 : 1;
       if (cfg.sea) { if (this.seaMob(sl, i, dt, time, delta, d, stunned, calm)) continue; else continue; }
       if (stunned) { /* frozen */ }
       else if (sl.leaving) {
@@ -404,8 +408,8 @@ export class WorldScene extends Phaser.Scene {
         }
       }
       if (d > 18 && (vx || vy)) {
-        const nx = sl.x + vx * cfg.speed * dt, ny = sl.y + vy * cfg.speed * dt;
-        if (!sp.night && !sp.roam || !G.placeOfTile(Math.floor(nx / T), Math.floor(ny / T))) this.moveBody(sl, vx * cfg.speed * dt, vy * cfg.speed * dt);   // beasts of the road never enter a village
+        const nx = sl.x + vx * cfg.speed * slow * dt, ny = sl.y + vy * cfg.speed * slow * dt;
+        if (!sp.night && !sp.roam || !G.placeOfTile(Math.floor(nx / T), Math.floor(ny / T))) this.moveBody(sl, vx * cfg.speed * slow * dt, vy * cfg.speed * slow * dt);   // beasts of the road never enter a village
       }
       const squish = sl.kind === 'troll' ? 1 : 1 + Math.sin(time / 140 + sl.x) * 0.08;
       sl.s.setPosition(sl.x, sl.y).setScale(1 / squish, squish).setDepth(sl.y);
@@ -663,6 +667,7 @@ export class WorldScene extends Phaser.Scene {
     const k = w.knock || 14;
     this.hurtSlime(sl, dmg, (sl.x - S.pos.x) / d * k, (sl.y - S.pos.y) / d * k);
     this.onHitBuffs(sl, dmg);
+    if (w.fx) this.rangerFx(sl, w, dmg);
     if (Math.random() < G.doubleChance() && sl.hp > 0) { this.float(sl.x + 10, sl.y - 40, 'twin', '#ffd36a'); this.hurtSlime(sl, Math.max(1, dmg - 1)); }
   }
   // Buffs that fire when you land a hit: healing, lifesteal and stunning.
@@ -676,8 +681,41 @@ export class WorldScene extends Phaser.Scene {
   }
   // A short bolt from you to the target, drawn for ranged weapons.
   shot(sl, w) {
-    const S = G.S, c = this.add.circle(S.pos.x, S.pos.y - 14, 4, Phaser.Display.Color.HexStringToColor(w.color || '#ffffff').color).setDepth(7000);
+    const S = G.S;
+    if (w.thrown) {                                                  // a thrown axe spins out
+      const a = this.add.rectangle(S.pos.x, S.pos.y - 14, 10, 6, Phaser.Display.Color.HexStringToColor(w.color || '#c0503c').color).setDepth(7000);
+      this.tweens.add({ targets: a, x: sl.x, y: sl.y - 10, angle: 540, duration: 150, onComplete: () => a.destroy() }); return;
+    }
+    const c = this.add.circle(S.pos.x, S.pos.y - 14, 4, Phaser.Display.Color.HexStringToColor(w.color || '#ffffff').color).setDepth(7000);
     this.tweens.add({ targets: c, x: sl.x, y: sl.y - 10, duration: 110, onComplete: () => c.destroy() });
+  }
+
+  // Ranger effects (v0.10.4): burn, pierce, multishot, chain, splash, slow and return. Each is a small extra hit or status on the target.
+  rangerFx(sl, w, dmg) {
+    const fx = w.fx, S = G.S, near = (o, r) => this.slimes.filter(m => m !== o && m.hp > 0 && Math.hypot(m.x - o.x, m.y - o.y) <= r).sort((a, b) => Math.hypot(a.x - o.x, a.y - o.y) - Math.hypot(b.x - o.x, b.y - o.y));
+    const part = (m, pct, tag) => { if (m.hp <= 0) return; this.float(m.x + 8, m.y - 44, tag, '#ffd36a'); this.hurtSlime(m, Math.max(1, Math.round(dmg * pct))); };
+    if (fx.burn && sl.hp > 0) sl.burn = { n: fx.burn.ticks, dmg: fx.burn.dmg, next: this.time.now + 600 };
+    if (fx.slow && sl.hp > 0) { sl.slowUntil = this.time.now + fx.slow.secs * 1000; this.float(sl.x, sl.y - 52, 'slowed', '#b9c8ff'); }
+    if (fx.multishot) {
+      const others = this.slimes.filter(m => m !== sl && m.hp > 0 && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) <= w.reach).sort((a, b) => Math.hypot(a.x - S.pos.x, a.y - S.pos.y) - Math.hypot(b.x - S.pos.x, b.y - S.pos.y));
+      for (const m of others.slice(0, fx.multishot.n - 1)) { this.shot(m, w); part(m, fx.multishot.pct, 'multi'); }
+    }
+    if (fx.pierce) {                                              // the nearest enemy that is behind the target, as seen from you
+      const dx = sl.x - S.pos.x, dy = sl.y - S.pos.y, L = Math.hypot(dx, dy) || 1;
+      const b = near(sl, 70).find(m => ((m.x - sl.x) * dx + (m.y - sl.y) * dy) / L > 4);
+      if (b) { this.shot(b, w); part(b, fx.pierce.pct, 'pierce'); }
+    }
+    if (fx.chain) {
+      for (const m of near(sl, fx.chain.r).slice(0, fx.chain.n)) {
+        const ln = this.add.line(0, 0, sl.x, sl.y - 10, m.x, m.y - 10, 0x9fe0ff).setOrigin(0).setLineWidth(2).setDepth(7000); this.tweens.add({ targets: ln, alpha: 0, duration: 200, onComplete: () => ln.destroy() });
+        part(m, fx.chain.pct, 'chain');
+      }
+    }
+    if (fx.splash) {
+      const ring = this.add.circle(sl.x, sl.y - 6, 8, 0xffd36a, 0.35).setStrokeStyle(2, 0xffffff).setDepth(7000); this.tweens.add({ targets: ring, radius: fx.splash.r, alpha: 0, duration: 260, onComplete: () => ring.destroy() });
+      for (const m of near(sl, fx.splash.r)) part(m, fx.splash.pct, 'splash');
+    }
+    if (fx.return) this.time.delayedCall(300, () => { if (sl.hp > 0) { this.float(sl.x, sl.y - 44, 'return', '#ffd36a'); this.hurtSlime(sl, Math.max(1, Math.round(dmg * fx.return.pct))); } });
   }
 
   // Shared by melee and spells so kills, drops and xp are counted one way.
