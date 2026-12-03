@@ -1,0 +1,283 @@
+{
+ "note": "Canon-draft. Prices and stats are starting values to balance in play. One tier per weapon. Guilds come from docs/lore/characters.json; leaders of guilds whose towns are not built yet are data-ready (built: false).",
+ "fists": {
+  "id": "fists",
+  "name": "Fists",
+  "damage": 1,
+  "cooldown": 380,
+  "reach": 46
+ },
+ "weapons": [
+  {
+   "id": "sword",
+   "name": "Sword",
+   "guild": "silveredge",
+   "guildName": "The Silver Edge",
+   "type": "Sword",
+   "price": 40,
+   "damage": 4,
+   "cooldown": 380,
+   "reach": 46,
+   "blurb": "Balanced. The safe pick.",
+   "color": "#cfd6dc"
+  },
+  {
+   "id": "greatsword",
+   "name": "Greatsword",
+   "guild": "ironhewn",
+   "guildName": "The Ironhewn",
+   "type": "Greatsword",
+   "price": 70,
+   "damage": 7,
+   "cooldown": 700,
+   "reach": 62,
+   "blurb": "Slow, and it hits everything around you.",
+   "color": "#aab4be",
+   "hitAll": true
+  },
+  {
+   "id": "dual_blades",
+   "name": "Dual blades",
+   "guild": "twinfangs",
+   "guildName": "The Twin Fangs",
+   "type": "Dual blades",
+   "price": 55,
+   "damage": 3,
+   "cooldown": 240,
+   "reach": 46,
+   "blurb": "Fast, with a chance to strike twice.",
+   "color": "#9fe0e0",
+   "double": 0.25
+  },
+  {
+   "id": "bow",
+   "name": "Bow",
+   "guild": "hawkline",
+   "guildName": "The Hawkline",
+   "type": "Bow",
+   "price": 50,
+   "damage": 3,
+   "cooldown": 420,
+   "reach": 150,
+   "blurb": "Shoots the nearest enemy in range. No aiming.",
+   "color": "#b98a52",
+   "ranged": true
+  },
+  {
+   "id": "staff",
+   "name": "Staff",
+   "guild": "rootstaff",
+   "guildName": "The Rootstaff Circle",
+   "type": "Staff",
+   "price": 35,
+   "damage": 3,
+   "cooldown": 380,
+   "reach": 62,
+   "blurb": "Knocks enemies back.",
+   "color": "#8a6a3a",
+   "knock": 36
+  },
+  {
+   "id": "wand",
+   "name": "Wand",
+   "guild": "sparkwands",
+   "guildName": "The Spark Wands",
+   "type": "Wand",
+   "price": 60,
+   "damage": 4,
+   "cooldown": 420,
+   "reach": 150,
+   "blurb": "Sends a spark at the nearest enemy in range.",
+   "color": "#e8c15a",
+   "ranged": true
+  },
+  {
+   "id": "spear",
+   "name": "Spear",
+   "guild": "longspear",
+   "guildName": "The Long Spear",
+   "type": "Spear",
+   "price": 45,
+   "damage": 4,
+   "cooldown": 380,
+   "reach": 90,
+   "blurb": "Hits before they reach you.",
+   "color": "#c9b79a"
+  },
+  {
+   "id": "shield",
+   "name": "Shield",
+   "guild": "bulwark",
+   "guildName": "The Bulwark",
+   "type": "Shield",
+   "price": 40,
+   "damage": 2,
+   "cooldown": 380,
+   "reach": 46,
+   "blurb": "Blocks 40% of the damage you take.",
+   "color": "#7a8aa8",
+   "block": 0.4
+  },
+  {
+   "id": "axe",
+   "name": "Axe",
+   "guild": "redaxe",
+   "guildName": "The Red Axe",
+   "type": "Axe",
+   "price": 45,
+   "damage": 5,
+   "cooldown": 380,
+   "reach": 46,
+   "blurb": "Also chops trees more reliably.",
+   "color": "#c0503c",
+   "gather": {
+    "woodcutting": 0.12
+   }
+  },
+  {
+   "id": "hammer",
+   "name": "Hammer",
+   "guild": "thunderanvil",
+   "guildName": "The Thunder Anvil",
+   "type": "Hammer",
+   "price": 65,
+   "damage": 6,
+   "cooldown": 700,
+   "reach": 46,
+   "blurb": "Big knockback. Also mines better.",
+   "color": "#8a8f98",
+   "knock": 40,
+   "gather": {
+    "mining": 0.12
+   }
+  },
+  {
+   "id": "dagger",
+   "name": "Dagger",
+   "guild": "quietknives",
+   "guildName": "The Quiet Knives",
+   "type": "Dagger",
+   "price": 30,
+   "damage": 3,
+   "cooldown": 200,
+   "reach": 46,
+   "blurb": "Very fast, with a chance of a critical hit.",
+   "color": "#aab0b8",
+   "crit": 0.25
+  },
+  {
+   "id": "trident",
+   "name": "Trident",
+   "guild": "tidewardens",
+   "guildName": "The Tidewardens",
+   "type": "Trident",
+   "price": 55,
+   "damage": 4,
+   "cooldown": 380,
+   "reach": 62,
+   "blurb": "Also fishes better.",
+   "color": "#4f9ab0",
+   "gather": {
+    "fishing": 0.1
+   }
+  }
+ ],
+ "guilds": [
+  {
+   "id": "silveredge",
+   "name": "The Silver Edge",
+   "leader": "Valeria Stormcrest",
+   "base": "Aldermark",
+   "weapon": "sword",
+   "built": false
+  },
+  {
+   "id": "ironhewn",
+   "name": "The Ironhewn",
+   "leader": "Sigrun Bjorn",
+   "base": "Yuhold",
+   "weapon": "greatsword",
+   "built": false
+  },
+  {
+   "id": "twinfangs",
+   "name": "The Twin Fangs",
+   "leader": "Kaia Marlowe",
+   "base": "Saltby",
+   "weapon": "dual_blades",
+   "built": true
+  },
+  {
+   "id": "hawkline",
+   "name": "The Hawkline",
+   "leader": "Zainab Qadir",
+   "base": "Lyceria",
+   "weapon": "bow",
+   "built": false
+  },
+  {
+   "id": "rootstaff",
+   "name": "The Rootstaff Circle",
+   "leader": "Maeve Corrigan",
+   "base": "Shademere",
+   "weapon": "staff",
+   "built": false
+  },
+  {
+   "id": "sparkwands",
+   "name": "The Spark Wands",
+   "leader": "Vera Lindt",
+   "base": "Voltgard",
+   "weapon": "wand",
+   "built": false
+  },
+  {
+   "id": "longspear",
+   "name": "The Long Spear",
+   "leader": "Tariq Mansour",
+   "base": "Barren Reach",
+   "weapon": "spear",
+   "built": false
+  },
+  {
+   "id": "bulwark",
+   "name": "The Bulwark",
+   "leader": "Brennan Oakes",
+   "base": "Aquila (Mare Serenum)",
+   "weapon": "shield",
+   "built": false
+  },
+  {
+   "id": "redaxe",
+   "name": "The Red Axe",
+   "leader": "Tova Grimsdottir",
+   "base": "Cairn",
+   "weapon": "axe",
+   "built": true
+  },
+  {
+   "id": "thunderanvil",
+   "name": "The Thunder Anvil",
+   "leader": "Bolverk Stonefist",
+   "base": "Hammerdeep",
+   "weapon": "hammer",
+   "built": false
+  },
+  {
+   "id": "quietknives",
+   "name": "The Quiet Knives",
+   "leader": "Odessa Moreau",
+   "base": "Port Marisol",
+   "weapon": "dagger",
+   "built": false
+  },
+  {
+   "id": "tidewardens",
+   "name": "The Tidewardens",
+   "leader": "Nikos Andreou",
+   "base": "Thalassor",
+   "weapon": "trident",
+   "built": false
+  }
+ ]
+}

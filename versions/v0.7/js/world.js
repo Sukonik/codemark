@@ -1,0 +1,618 @@
+// The world scene: terrain, props, people, slimes, light, and the action button.
+import * as G from './state.js';
+import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey } from './ui.js';
+import { makeTileset, makeProps, makeWeapon, makePerson, makeBuilding, makeCamp, TILE_INDEX, SOLID } from './textures.js';
+import { crestDataURI } from './crest.js';
+import { tryCast } from './terminal.js';
+import * as C from './controls.js';
+
+const T = 32;
+export const TALK_FIRST = 26, TALK_MET = 42;   // pixels: about 0.8 tile for strangers, 1.3 tiles once met
+const MIN_PER_SEC = 2;      // 1 real second = 2 game minutes; a day is 12 real minutes
+const SPEED = 128;
+
+export class WorldScene extends Phaser.Scene {
+  constructor() { super('world'); }
+
+  create() {
+    const D = G.D, S = G.S, W = D.world;
+    this.cols = W.width; this.rows = W.height;
+    this.cooldown = 0; this.minuteAcc = 0; this.saveAcc = 0; this.regenAcc = 0; this.spawnAcc = 0; this.lowHpAt = -1e9;
+
+    makeTileset(this); makeProps(this);
+    makePerson(this, 'hero', { cloak: S.crest.c1, trim: S.crest.c2 === S.crest.c1 ? '#e8c15a' : S.crest.c2 });
+    D.npcs.npcs.forEach(n => makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }));
+    (D.weapons?.weapons || []).forEach(w => makeWeapon(this, w));
+    makeCamp(this, W.tents || []);
+    W.buildings.forEach(b => makeBuilding(this, b));
+
+    // terrain
+    const data = W.rows.map(r => [...r].map(ch => TILE_INDEX[ch] ?? 0));
+    const map = this.make.tilemap({ data, tileWidth: T, tileHeight: T });
+    map.createLayer(0, map.addTilesetImage('tiles'), 0, 0).setDepth(-10);
+
+    // collision grid
+    this.solid = new Uint8Array(this.cols * this.rows);
+    W.rows.forEach((r, y) => [...r].forEach((ch, x) => { if (SOLID.has(ch)) this.solid[y * this.cols + x] = 1; }));
+    const block = (x, y, w, h) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.solid[j * this.cols + i] = 1; };
+    W.buildings.forEach(b => block(b.x, b.y, b.w, b.h));
+    W.pois.forEach(p => block(p.x, p.y, p.w, p.h));
+
+    // Towns can be re-laid out between versions. If a saved position is now inside a wall, step out to the nearest open tile.
+    this.nudgePlayerOut = () => {
+      const S = G.S, cx = Math.floor(S.pos.x / T), cy = Math.floor(S.pos.y / T), open = (x, y) => x >= 0 && y >= 0 && x < this.cols && y < this.rows && !this.solid[y * this.cols + x];
+      if (open(cx, cy)) return;
+      for (let r = 1; r < 14; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) === r && open(cx + dx, cy + dy)) { S.pos.x = (cx + dx) * T + 16; S.pos.y = (cy + dy) * T + 16; return; }
+      }
+    };
+
+    // resources
+    this.res = new Map();
+    W.rows.forEach((r, y) => [...r].forEach((ch, x) => {
+      const cfg = D.items.resources[ch]; if (!cfg) return;
+      const edge = Math.min(x, y, this.cols - 1 - x, this.rows - 1 - y) < 2;
+      const key = cfg.id === 'tree' ? 'tree' : cfg.id;
+      const s = this.add.image(x * T + T / 2, y * T + T, key).setOrigin(0.5, cfg.id === 'tree' ? 0.95 : 1).setDepth(y * T + T);
+      if (!edge) this.res.set(y * this.cols + x, { x, y, ch, cfg, s, down: 0 });
+    }));
+
+    // land plots: stakes, work in progress, finished buildings
+    this.plotObjs = []; this.plotDoors = []; this.braceUntil = 0; this.braceReduce = 0.5;
+    this.drawPlots();
+    this.nudgePlayerOut();
+
+    // buildings, lamps, shrine
+    W.buildings.forEach(b => this.add.image(b.x * T - 4, b.y * T - 16, 'bld_' + b.id).setOrigin(0).setDepth((b.y + b.h) * T));
+    this.lamps = W.lamps.map(([x, y]) => {
+      this.add.image(x * T + 16, y * T + 30, 'lamp').setOrigin(0.5, 1).setDepth(y * T + 30);
+      return this.add.image(x * T + 16, y * T + 6, 'glow').setBlendMode('ADD').setScale(0.6).setDepth(5000).setAlpha(0);
+    });
+    (W.tents || []).forEach((t, i) => {
+      for (let j = t.y; j < t.y + t.h; j++) for (let k = t.x; k < t.x + t.w; k++) this.solid[j * this.cols + k] = 1;
+      this.add.image(t.x * T, t.y * T - 6, 'tent_' + i).setOrigin(0).setDepth((t.y + t.h) * T);
+    });
+    this.fires = (W.fires || []).map(([x, y]) => {
+      this.solid[y * this.cols + x] = 1;
+      this.add.image(x * T + 16, y * T + 30, 'campfire').setOrigin(0.5, 1).setDepth(y * T + 30);
+      return { x: x * T + 16, y: y * T + 6, glow: this.add.image(x * T + 16, y * T + 6, 'glow').setBlendMode('ADD').setScale(1.1).setDepth(5000) };
+    });
+    const sh = W.pois[0];
+    this.shrine = { x: sh.x * T + T, y: sh.y * T + T };
+    this.add.image(this.shrine.x, (sh.y + sh.h) * T + 6, 'shrine').setOrigin(0.5, 1).setDepth((sh.y + sh.h) * T);
+    this.rune = this.add.image(this.shrine.x, (sh.y + sh.h) * T - 32, 'glow').setTint(0x9fd4ff).setBlendMode('ADD').setScale(0.5).setDepth(5001).setAlpha(0);
+
+    // banners
+    this.banners = {};
+    this.makeBanner('home'); if (S.owns.brewery) this.makeBanner('brewery');
+    this.loadCrest();
+
+    // people
+    this.npcs = D.npcs.npcs.map(n => ({ ...n, s: this.add.image(n.x * T + 16, n.y * T + 28, 'npc_' + n.id).setOrigin(0.5, 0.92) }));
+    for (const n of this.npcs) if (n.weapon && D.weapons?.weapons.some(w => w.id === n.weapon)) n.wpn = this.add.image(n.s.x + 15, n.s.y - 6, 'wpn_' + n.weapon).setOrigin(0.5, 0.9).setAngle(8);
+    for (const n of this.npcs) n.mark = this.add.text(n.s.x, n.s.y - 58, '?', { fontFamily: 'Alegreya Sans', fontSize: '20px', fontStyle: '700', color: '#ffe08a', stroke: '#000', strokeThickness: 4 }).setOrigin(0.5).setDepth(6500).setVisible(false);
+    this.player = this.add.image(S.pos.x, S.pos.y, 'hero').setOrigin(0.5, 0.92);
+    this.lumenOrb = this.add.image(S.pos.x - 18, S.pos.y - 34, 'glow').setBlendMode('ADD').setScale(0.42).setDepth(6000);
+    this.lumenCore = this.add.image(0, 0, 'spark').setDepth(6001);
+    this.slimes = [];
+
+    // camera + darkness
+    this.cameras.main.setBounds(0, 0, this.cols * T, this.rows * T).startFollow(this.player, true, 0.15, 0.15);
+    this.lightImg = this.make.image({ key: 'light', add: false });
+    this.buildDark();
+    this.scale.on('resize', this.onResize, this);
+    this.onResize();
+
+    // input
+    this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,SPACE,M,ESC', false);
+    this.input.keyboard.on('keydown', e => {
+      if (e.code === 'Space' || e.code === 'KeyE') { if (!document.getElementById('dialog').hidden) advanceDialog(); else if (!UI.busy()) this.act(); }
+      if (e.code === 'KeyM' && !UI.busy()) openMenu('skills');
+      if (!UI.busy()) {
+        const r = C.resolve(e.code);
+        if (r?.id === 'magic') this.castFirst();
+        else if (r?.id === 'weapon') this.swing();
+        else if (r) hotkey(r);
+      }
+      if (e.code === 'Escape') closeSheet();
+    });
+    UI.onAction = () => this.act();
+    UI.onCast = () => { if (!UI.busy()) this.castFirst(); };
+    UI.cast = id => this.castSpell(id).lines;
+    UI.handlers.onSleep = full => this.sleep(full);
+    UI.handlers.onOwned = id => { this.makeBanner(id); this.loadCrest(); this.tip('owned'); };
+
+    this.off = G.on((type, info) => this.onEvent(type, info));
+    this.events.once('shutdown', () => { this.off(); this.scale.off('resize', this.onResize, this); });
+
+    refreshHud();
+    this.updateQuestNpcs();
+    this.time.delayedCall(600, () => this.tip('start'));
+  }
+
+  // ---------- helpers ----------
+  isSolid(px, py) {
+    const x = Math.floor(px / T), y = Math.floor(py / T);
+    if (x < 0 || y < 0 || x >= this.cols || y >= this.rows) return true;
+    return this.solid[y * this.cols + x] === 1;
+  }
+  free(x, y, hw = 7, hh = 5) {
+    return !this.isSolid(x - hw, y - hh) && !this.isSolid(x + hw, y - hh) && !this.isSolid(x - hw, y + hh) && !this.isSolid(x + hw, y + hh);
+  }
+  moveBody(o, dx, dy) {
+    if (dx && this.free(o.x + dx, o.y)) o.x += dx;
+    if (dy && this.free(o.x, o.y + dy)) o.y += dy;
+  }
+  tip(id, text) {
+    if (G.S.tips[id]) return;
+    G.S.tips[id] = 1;
+    lumen(text || G.D.familiar.tips[id]);
+  }
+  float(x, y, text, color = '#fff') {
+    const t = this.add.text(x, y, text, { fontFamily: 'Alegreya Sans', fontSize: '15px', fontStyle: '700', color, stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(7000);
+    this.tweens.add({ targets: t, y: y - 26, alpha: 0, duration: 900, onComplete: () => t.destroy() });
+  }
+
+  makeBanner(id) {
+    if (this.banners[id]) return;
+    const b = G.D.world.buildings.find(x => x.id === id);
+    const x = (b.door[0] + 1) * T + 6, y = (b.y + b.h) * T;
+    const pole = this.add.rectangle(x, y, 3, 46, 0x2a2520).setOrigin(0.5, 1).setDepth(y + 1);
+    const flag = this.add.image(x + 1, y - 44, '__WHITE').setOrigin(0.5, 0).setDepth(y + 2).setVisible(false);
+    this.banners[id] = { pole, flag };
+  }
+  loadCrest() {
+    const img = new Image();
+    img.onload = () => {
+      if (!this.sys.isActive()) return;
+      if (this.textures.exists('crest')) this.textures.remove('crest');
+      this.textures.addImage('crest', img);
+      Object.values(this.banners).forEach(b => b.flag.setTexture('crest').setDisplaySize(26, 31).setVisible(true));
+    };
+    img.src = crestDataURI(G.S.crest, 64);
+  }
+
+  buildDark() {
+    if (this.dark) this.dark.destroy();
+    this.dark = this.add.renderTexture(0, 0, this.scale.width + 64, this.scale.height + 64).setOrigin(0).setDepth(8000);
+  }
+  onResize() {
+    const w = this.scale.width, h = this.scale.height;
+    // phones: size the view by the short side so landscape doesn't zoom in too far
+    const side = document.body.classList.contains('mobile') ? Math.min(w, h) : w;
+    // phones 1.05, tablets scale up smoothly so the art stays readable on a big screen
+    const mobile = document.body.classList.contains('mobile');
+    this.cameras.main.setZoom(mobile ? (side < 520 ? 1.05 : Math.min(1.9, 1.05 + (side - 520) / 380 * 0.85)) : side < 520 ? 1.05 : side < 1000 ? 1.45 : 1.7);
+    this.buildDark();
+  }
+
+  // ---------- main loop ----------
+  update(time, delta) {
+    const S = G.S, dt = Math.min(delta, 50) / 1000;
+    this.cooldown = Math.max(0, this.cooldown - delta);
+    if (UI.busy()) { setAction(null); this.syncSprites(time); return; }
+
+    // movement
+    const k = this.keys;
+    let vx = (k.D.isDown || k.RIGHT.isDown ? 1 : 0) - (k.A.isDown || k.LEFT.isDown ? 1 : 0) + UI.joy.x;
+    let vy = (k.S.isDown || k.DOWN.isDown ? 1 : 0) - (k.W.isDown || k.UP.isDown ? 1 : 0) + UI.joy.y;
+    const m = Math.hypot(vx, vy);
+    if (m > 1) { vx /= m; vy /= m; }
+    this.moving = m > 0.15;
+    if (this.moving) {
+      this.moveBody(S.pos, vx * SPEED * dt, vy * SPEED * dt);
+      if (Math.abs(vx) > 0.1) this.player.setFlipX(vx < 0);
+    }
+
+    // time
+    this.minuteAcc += delta;
+    if (this.minuteAcc >= 1000) {
+      const secs = Math.floor(this.minuteAcc / 1000); this.minuteAcc -= secs * 1000;
+      G.advance(secs * MIN_PER_SEC); refreshClock();
+      S.stats.played += secs;
+      const mx = G.D.magic?.mana; if (mx && S.mana < mx.max) { S.mana = Math.min(mx.max, S.mana + mx.regenPerSecond * secs); refreshMana(); }
+      this.checkPlaces();
+      if (G.pathDue() && !this.slimes.some(sl => Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) < 260)) openPathChoice();
+      this.regenAcc += secs;
+      if (this.regenAcc >= 4 && S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + 1); this.regenAcc = 0; refreshHud(); }
+    }
+    this.saveAcc += delta;
+    if (this.saveAcc > 20000) { this.saveAcc = 0; G.autosave(); }
+
+    this.updateResources(time);
+    this.updateSlimes(dt, time, delta);
+    this.updateTarget();
+    this.syncSprites(time);
+    this.updateDark();
+    this.checkTips();
+  }
+
+  syncSprites(time) {
+    const S = G.S, bob = this.moving ? Math.abs(Math.sin(time / 90)) * 2.5 : 0;
+    this.player.setPosition(S.pos.x, S.pos.y - bob).setDepth(S.pos.y);
+    this.npcs.forEach(n => { n.s.setDepth(n.s.y); n.wpn?.setDepth(n.s.y + 1); });
+    const tx = S.pos.x + (this.player.flipX ? 20 : -20), ty = S.pos.y - 40 + Math.sin(time / 380) * 4;
+    this.lumenOrb.x += (tx - this.lumenOrb.x) * 0.08; this.lumenOrb.y += (ty - this.lumenOrb.y) * 0.08;
+    this.lumenCore.setPosition(this.lumenOrb.x, this.lumenOrb.y);
+    this.lumenOrb.setScale(G.S.familiar.form === 'radiant' ? 0.6 : 0.42);
+  }
+
+  updateResources(time) {
+    for (const r of this.res.values()) {
+      if (r.down && time > r.down) {
+        r.down = 0; r.s.setTexture(r.cfg.id).setOrigin(0.5, r.cfg.id === 'tree' ? 0.95 : 1);
+        if (r.ch !== 'W') this.solid[r.y * this.cols + r.x] = 1;
+      }
+    }
+  }
+
+  // ---------- slimes ----------
+  updateSlimes(dt, time, delta) {
+    const sp = G.D.world.spawns[0], cfg = G.D.items.enemies.slime, S = G.S;
+    this.spawnAcc += delta;
+    if (this.slimes.length < sp.max && this.spawnAcc > 6000) {
+      this.spawnAcc = 0;
+      const [x0, y0, x1, y1] = sp.rect;
+      for (let tries = 0; tries < 20; tries++) {
+        const x = (x0 + Math.random() * (x1 - x0)) * T, y = (y0 + Math.random() * (y1 - y0)) * T;
+        if (this.free(x, y, 10, 8) && Phaser.Math.Distance.Between(x, y, S.pos.x, S.pos.y) > 220) {
+          const s = this.add.image(x, y, 'slime').setOrigin(0.5, 0.9).setAlpha(0);
+          this.tweens.add({ targets: s, alpha: 1, duration: 500 });
+          this.slimes.push({ x, y, s, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0 });
+          break;
+        }
+      }
+    }
+    for (const sl of this.slimes) {
+      const d = Phaser.Math.Distance.Between(sl.x, sl.y, S.pos.x, S.pos.y);
+      let vx = 0, vy = 0;
+      if (d < 140 && S.pos.x > 37 * T) { vx = (S.pos.x - sl.x) / d; vy = (S.pos.y - sl.y) / d; }
+      else { sl.turn -= delta; if (sl.turn <= 0) { sl.dir = Math.random() * 6.28; sl.turn = 1500 + Math.random() * 2000; } vx = Math.cos(sl.dir) * 0.4; vy = Math.sin(sl.dir) * 0.4; }
+      if (d > 18) this.moveBody(sl, vx * cfg.speed * dt, vy * cfg.speed * dt);
+      const squish = 1 + Math.sin(time / 140 + sl.x) * 0.08;
+      sl.s.setPosition(sl.x, sl.y).setScale(1 / squish, squish).setDepth(sl.y);
+      if (d < 22 && time - sl.hitAt > 1300) {
+        sl.hitAt = time;
+        let dmgIn = this.time.now < (this.braceUntil || 0) ? Math.max(1, Math.round(cfg.damage * (1 - this.braceReduce))) : cfg.damage;
+        const blk = G.equippedWeapon().block || 0; if (blk) dmgIn = Math.max(1, Math.round(dmgIn * (1 - blk)));
+        S.hp = Math.max(0, S.hp - dmgIn);
+        this.cameras.main.shake(120, 0.004);
+        this.player.setTint(0xff7766); this.time.delayedCall(140, () => this.player.clearTint());
+        this.float(S.pos.x, S.pos.y - 40, '-' + dmgIn, '#ff9d8f');
+        refreshHud();
+        if (S.hp <= 0) this.faint();
+      }
+    }
+  }
+  faint() {
+    const S = G.S, b = G.D.world.buildings.find(x => x.id === 'home');
+    const lost = Math.floor(S.gold * 0.1);
+    S.gold -= lost; S.hp = S.maxHp;
+    S.pos.x = b.door[0] * T + 16; S.pos.y = (b.door[1] + 1) * T + 10;
+    G.advance(120);
+    this.cameras.main.flash(400, 20, 0, 0);
+    toast(`You wake up outside your hall. Lost ${lost} gold.`, 'bad big');
+    refreshHud();
+  }
+
+  // ---------- targeting ----------
+  updateTarget() {
+    const S = G.S, px = S.pos.x, py = S.pos.y, dist = (x, y) => Math.hypot(x - px, y - py);
+    let best = null;
+    const consider = (t, d, max) => { if (d <= max && (!best || d < best.d)) best = { ...t, d }; };
+    for (const sl of this.slimes) consider({ kind: 'slime', ref: sl, label: 'Attack' }, dist(sl.x, sl.y), Math.max(36, G.equippedWeapon().reach - 8));
+    // Strangers must be met up close (TALK_FIRST). Once they are in your MarkBook the normal range applies (TALK_MET).
+    if (!best) for (const n of this.npcs) if (n.s.visible) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), S.markbook.met[n.id] ? TALK_MET : TALK_FIRST);
+    for (const n of this.npcs) {   // a floating "?" over people you have not met, bobbing so it reads on a phone
+      const unmet = n.s.visible && !S.markbook.met[n.id];
+      n.mark.setVisible(unmet).setPosition(n.s.x, n.s.y - 58 + Math.sin(this.time.now / 260) * 2);
+      if (unmet && dist(n.s.x, n.s.y) < 110) this.tip('stranger', 'Someone new. Walk right up to them to say hello.');
+    }
+    if (!best) for (const b of [...G.D.world.buildings, ...this.plotDoors]) consider({ kind: 'door', ref: b, label: 'Enter' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 38);
+    if (!best) for (const d of G.D.land?.plots || []) consider({ kind: 'sign', ref: d, label: 'Read' }, dist((d.rect[0]) * T + 16, (d.rect[1] + d.rect[3]) * T + 8), 40);
+    if (!best) consider({ kind: 'shrine', label: 'Touch' }, dist(this.shrine.x, this.shrine.y + T + 8), 56);
+    if (!best) {
+      const cx = Math.floor(px / T), cy = Math.floor(py / T);
+      for (let y = cy - 1; y <= cy + 1; y++) for (let x = cx - 1; x <= cx + 1; x++) {
+        const r = this.res.get(y * this.cols + x);
+        if (r && !r.down) consider({ kind: 'res', ref: r, label: r.cfg.label }, dist(x * T + 16, y * T + 18), 46);
+      }
+    }
+    if (!best && G.S.inv[G.D.items.fishing.rod] > 0) {   // fishing: stand next to open water with a rod
+      const cx = Math.floor(px / T), cy = Math.floor(py / T), rows = G.D.world.rows;
+      for (let y = cy - 1; y <= cy + 1 && !best; y++) for (let x = cx - 1; x <= cx + 1; x++) if (rows[y]?.[x] === '~') { best = { kind: 'water', label: 'Fish', d: 0 }; break; }
+    }
+    this.target = best;
+    setAction(best ? best.label : null);
+    if (best?.kind === 'res') this.tip(best.ref.cfg.id);
+    if (best?.kind === 'slime') this.tip('slime');
+  }
+
+  // ---------- actions ----------
+  act() {
+    if (UI.busy() || this.cooldown > 0 || !this.target) return;
+    const t = this.target;
+    this.cooldown = 380;
+    if (t.kind === 'slime') { this.cooldown = G.equippedWeapon().cooldown; return this.swing2(t.ref); }
+    if (t.kind === 'res') return this.gather(t.ref);
+    if (t.kind === 'npc') return this.talk(t.ref);
+    if (t.kind === 'shrine') return this.touchShrine();
+    if (t.kind === 'sign') { const L = G.plotSign(t.ref); return dialog([['Signpost', L[0]], ['', L.slice(1).join(' ')]]); }
+    if (t.kind === 'water') return this.fish();
+    if (t.kind === 'door') {
+      const k = t.ref.kind;
+      if (k === 'store' || k === 'tavern' || k === 'shop') openShop(t.ref.id);
+      else if (k === 'blacksmith') openForge(t.ref.id);
+      else if (k === 'guild') openGuild(t.ref.guild, t.ref);
+      else if (k === 'plot') openPlotHome(t.ref.plot);
+      else if (k === 'hall') dialog(t.ref.lines.map(l => [t.ref.keeper, l]));
+      else if (k === 'brewery') openBrewery();
+      else if (k === 'home') openHome();
+    }
+  }
+
+  fish() {
+    this.cooldown = G.D.items.fishing.gapMs;
+    const S = G.S;
+    this.tweens.add({ targets: this.player, y: this.player.y - 4, duration: 90, yoyo: true });
+    const r = G.fishOnce();
+    this.float(S.pos.x, S.pos.y - 44, r.item ? `+1 ${G.item(r.item).name}` : r.msg, r.item ? '#9fd8ee' : '#ccc');
+    refreshHud();
+  }
+
+  gather(r) {
+    const lvl = G.skillLevel(r.cfg.skill);
+    this.tweens.add({ targets: r.s, x: r.s.x + 2, duration: 40, yoyo: true, repeat: 1 });
+    if (Math.random() > Math.min(0.95, r.cfg.chance + 0.03 * (lvl - 1) + G.weaponGather(r.cfg.skill))) { this.float(r.s.x, r.s.y - 30, 'miss', '#ccc'); return; }
+    G.give(r.cfg.item, 1);
+    G.addXp(r.cfg.skill, r.cfg.xp);
+    this.float(r.s.x, r.s.y - 34, `+1 ${G.item(r.cfg.item).name}`, '#f3e3a8');
+    r.down = this.time.now + r.cfg.respawn * 1000;
+    r.s.setTexture({ tree: 'stump', rock: 'rubble', wheat: 'stubble' }[r.cfg.id]).setOrigin(0.5, 1);
+    if (r.ch !== 'W') this.solid[r.y * this.cols + r.x] = 0;
+  }
+
+  attack(sl) {
+    const w = G.equippedWeapon(), S = G.S, d = Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) || 1;
+    const hit = G.weaponDamage(), dmg = hit.dmg;
+    this.player.setFlipX(sl.x < S.pos.x);
+    G.addXp('melee', 4);
+    if (w.ranged) this.shot(sl, w);
+    if (hit.crit) this.float(sl.x, sl.y - 44, 'crit!', '#ffd36a');
+    const k = w.knock || 14;
+    this.hurtSlime(sl, dmg, (sl.x - S.pos.x) / d * k, (sl.y - S.pos.y) / d * k);
+    if (Math.random() < G.doubleChance() && sl.hp > 0) { this.float(sl.x + 10, sl.y - 40, 'twin', '#ffd36a'); this.hurtSlime(sl, Math.max(1, dmg - 1)); }
+  }
+  // A short bolt from you to the target, drawn for ranged weapons.
+  shot(sl, w) {
+    const S = G.S, c = this.add.circle(S.pos.x, S.pos.y - 14, 4, Phaser.Display.Color.HexStringToColor(w.color || '#ffffff').color).setDepth(7000);
+    this.tweens.add({ targets: c, x: sl.x, y: sl.y - 10, duration: 110, onComplete: () => c.destroy() });
+  }
+
+  // Shared by melee and spells so kills, drops and xp are counted one way.
+  hurtSlime(sl, dmg, kx = 0, ky = 0) {
+    if (sl.hp <= 0) return;
+    const cfg = G.D.items.enemies.slime, S = G.S;
+    sl.hp -= dmg;
+    this.float(sl.x, sl.y - 26, '-' + dmg, '#fff');
+    if (kx || ky) this.moveBody(sl, kx, ky);
+    sl.s.setTint(0xffffff); this.time.delayedCall(90, () => sl.s.clearTint());
+    if (sl.hp <= 0) {
+      const i = this.slimes.indexOf(sl); if (i >= 0) this.slimes.splice(i, 1);
+      this.tweens.add({ targets: sl.s, alpha: 0, scaleY: 0.2, duration: 220, onComplete: () => sl.s.destroy() });
+      S.stats.kills.slime = (S.stats.kills.slime || 0) + 1;
+      G.addXp('melee', cfg.xp);
+      if (Math.random() < cfg.dropChance) { G.give(cfg.drop, 1); this.float(sl.x, sl.y - 40, '+1 Slime gel', '#a9e08f'); }
+      G.checkDeeds();
+    }
+  }
+
+  // ---------- magic ----------
+  // Weapon hotkey: strike the nearest slime in reach.
+  // Act button on a slime: swing at the target, or every slime in reach for a greatsword.
+  swing2(sl) { const w = G.equippedWeapon(); if (w.hitAll) { this.cooldown = 0; return this.swing(); } this.attack(sl); }
+  swing() {
+    if (this.cooldown > 0) return;
+    const S = G.S, w = G.equippedWeapon();
+    const inReach = this.slimes.map(sl => ({ sl, d: Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) })).filter(o => o.d <= w.reach).sort((a, b) => a.d - b.d);
+    this.cooldown = w.cooldown;
+    if (!inReach.length) { this.float(S.pos.x, S.pos.y - 40, w.ranged ? 'no target' : 'swish', '#ddd'); return; }
+    if (w.hitAll) inReach.forEach(o => this.attack(o.sl)); else this.attack(inReach[0].sl);
+  }
+  castFirst() {
+    const id = G.S.magic.known.includes(G.S.magic.active) ? G.S.magic.active : G.S.magic.known[0];
+    if (!id) { toast('You have not learned a spell yet. Open Terminal.'); return; }
+    const r = this.castSpell(id);
+    if (!r.ok) toast(r.lines[0]);
+  }
+  castSpell(id) {
+    const r = tryCast(id);
+    if (!r.ok) return r;
+    const S = G.S, sp = r.spell;
+    if (sp.heal) {   // White Magic: a cool wave that closes wounds
+      const before = S.hp; S.hp = Math.min(S.maxHp, S.hp + sp.heal);
+      const wave = this.add.circle(S.pos.x, S.pos.y - 8, 10, 0xbfe6ff, 0.35).setStrokeStyle(3, 0xffffff).setDepth(7000);
+      this.tweens.add({ targets: wave, radius: 46, alpha: 0, duration: 520, onComplete: () => wave.destroy() });
+      this.float(S.pos.x, S.pos.y - 44, `+${S.hp - before}`, '#9fe0ff');
+      G.logEvent(`Cast ${sp.name}`); refreshHud(); refreshMana();
+      return { ...r, lines: [...r.lines, `Health restored: ${S.hp - before}`] };
+    }
+    if (sp.brace) {   // Earth Magic: the ground leans in and takes the blow
+      this.braceUntil = this.time.now + sp.brace.seconds * 1000; this.braceReduce = sp.brace.reduce;
+      const ring = this.add.circle(S.pos.x, S.pos.y + 6, 10, 0x9a8a6a, 0.4).setStrokeStyle(3, 0xc8b88a).setDepth(7000);
+      this.tweens.add({ targets: ring, radius: 40, alpha: 0, duration: 520, onComplete: () => ring.destroy() });
+      this.float(S.pos.x, S.pos.y - 44, 'braced', '#d6c79a');
+      G.logEvent(`Cast ${sp.name}`); refreshMana();
+      return { ...r, lines: [...r.lines, `Blows land ${Math.round(sp.brace.reduce * 100)}% softer for ${sp.brace.seconds} seconds.`] };
+    }
+    // Flamewheel: a ring of flame that burns every enemy near you
+    const ring = this.add.circle(S.pos.x, S.pos.y - 8, 12, 0xff8a30, 0.35).setStrokeStyle(4, 0xffd36a).setDepth(7000);
+    this.tweens.add({ targets: ring, radius: sp.radius, alpha: 0, duration: 420, onComplete: () => ring.destroy() });
+    let hit = 0;
+    for (const sl of [...this.slimes]) if (Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) <= sp.radius) { this.hurtSlime(sl, sp.damage); hit++; }
+    G.logEvent(`Cast ${sp.name}` + (hit ? ` (hit ${hit})` : ''));
+    refreshMana();
+    return { ...r, lines: [...r.lines, hit ? `Enemies hit: ${hit}` : 'No enemies in range.'] };
+  }
+
+  // ---------- land plots ----------
+  drawPlots() {
+    const S = G.S, defs = G.D.land?.plots || [];
+    for (const o of this.plotObjs) o.destroy();
+    this.plotObjs = []; this.plotDoors = [];
+    const keep = (o) => { this.plotObjs.push(o); return o; };
+    for (const def of defs) {
+      const [x, y, w, h] = def.rect, own = S.land?.plots[def.id];
+      keep(this.add.image(x * T + 16, (y + h) * T + 34, own ? 'sign_own' : 'sign').setOrigin(0.5, 1).setDepth((y + h) * T + 34));
+      for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.solid[j * this.cols + i] = own?.done ? 1 : 0;
+      const g = keep(this.add.graphics().setDepth(y * T + 2));
+      if (own?.done) {
+        const bp = G.blueprint(own.bp), b = { id: 'plot_' + def.id, x, y, w, h, roof: bp.roof, door: [x + Math.floor(w / 2), y + h] };
+        makeBuilding(this, b);
+        keep(this.add.image(x * T - 4, y * T - 16, 'bld_' + b.id).setOrigin(0).setDepth((y + h) * T));
+        this.plotDoors.push({ id: b.id, door: b.door, kind: 'plot', plot: def.id });
+        continue;
+      }
+      const owned = !!own, col = owned ? 0xe8c15a : 0xcfd8e0;
+      g.lineStyle(2, col, owned ? 0.9 : 0.45).strokeRect(x * T + 2, y * T + 2, w * T - 4, h * T - 4);
+      for (const [px, py] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]) g.fillStyle(col, owned ? 1 : 0.7).fillRect(px * T - 3, py * T - 6, 6, 12);
+      if (own?.damaged || (def.damaged && !owned)) {   // collapsed hoist house: rubble and a broken beam
+        g.fillStyle(0x6a665e, 1); [[0.3, 0.4, 24, 14], [1.4, 0.8, 30, 16], [2.1, 1.6, 22, 12]].forEach(([a, b, ww, hh]) => g.fillRect((x + a) * T, (y + b) * T, ww, hh));
+        g.fillStyle(0x6a4a2c, 1).fillRect((x + 0.6) * T, (y + 1.9) * T, 70, 8);
+      }
+      if (own && own.stage >= 1) { g.fillStyle(0x8d8a80, 1).fillRect(x * T + 8, (y + h - 1) * T + 6, w * T - 16, T - 8); }
+      if (own && own.stage >= 2) { g.fillStyle(0x8f6740, 1); for (let i = 0; i <= w; i++) g.fillRect((x + i) * T - 3 + (i === w ? -6 : i === 0 ? 8 : 0), (y + 0.4) * T, 6, (h - 0.6) * T); }
+    }
+  }
+
+  // ---------- places ----------
+  checkPlaces() {
+    const S = G.S, tx = S.pos.x / T, ty = S.pos.y / T;
+    for (const pl of G.D.world.places || []) {
+      const [x0, y0, x1, y1] = pl.rect;
+      if (tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1 && G.discover(pl.id) && pl.id !== 'emberwell') toast(`Discovered: ${pl.name}`, 'gold big');
+    }
+  }
+
+  talk(n) {
+    const m = G.meet(n.id);
+    if (m.first) toast(`MarkBook: you met ${n.name}`, 'gold');
+    if (m.gain) this.float(n.s.x, n.s.y - 44, `+${m.gain} ♥`, '#ff9db4');
+    if (n.quest === 'mark_remembers') return this.orenTalk(n);
+    if (n.quest) return this.questTalk(n);
+    n.i = ((n.i ?? -1) + 1) % n.lines.length;
+    dialog([[n.name, n.lines[n.i]]], () => { if (n.id === 'bram' && !G.S.owns.brewery) openBrewery(); });
+  }
+
+  // One-conversation quests (kind: "talk"): the dialog plays, then the reward applies once.
+  questTalk(n) {
+    const q = G.quest(n.quest), st = G.S.quests[q.id];
+    if (st?.done) return dialog(q.done || [[n.name, n.lines?.[0] || '...']]);
+    dialog(q.steps[0].dialog, () => {
+      if (!G.completeQuest(q)) return;
+      toast(`Quest complete: ${q.title}`, 'gold big');
+      if (G.S.flags.lumenOrigin) lumen('So I was made by someone named Jon, and left behind. I wonder why I cannot remember it.', 8000);
+      toast('JumpDrive unlocked: Profile, Terminal, Phone, Companions', 'gold big');
+      refreshQuest(); refreshHud();
+    });
+  }
+
+  orenTalk() {
+    const q = G.quest('mark_remembers'), S = G.S, st = S.quests[q.id];
+    if (!st) return dialog(q.steps[0].dialog, () => { S.quests[q.id] = { step: 1, done: false }; G.logEvent('Quest started: ' + q.title); toast('New quest: ' + q.title, 'gold big'); refreshQuest(); });
+    if (st.done) return dialog([['Oren', 'Your mark is awake now. Use it well, House {house}.']]);
+    if (st.step === 1) return dialog(q.steps[1].wait);
+    if (st.step === 2) return dialog(q.steps[2].dialog, () => {
+      Object.entries(q.steps[2].take || {}).forEach(([k, v]) => G.take(k, v));
+      S.gold += q.reward.gold; S.familiar.form = q.reward.familiar; st.done = true; G.logEvent('Quest complete: ' + q.title);
+      toast(`Quest complete: ${q.title}. +${q.reward.gold} gold`, 'gold big');
+      lumen('I feel… brighter. Thank you for taking me there.');
+      G.checkDeeds(); refreshQuest(); refreshHud();
+    });
+  }
+
+  touchShrine() {
+    const q = G.quest('mark_remembers'), st = G.S.quests[q.id];
+    if (st && !st.done && st.step === 1) {
+      if (!G.isNight()) return dialog([['', 'The runes are cold. Maybe they wake after dark.']]);
+      this.tweens.add({ targets: this.rune, alpha: 1, scale: 1.4, duration: 900, yoyo: true });
+      return dialog(q.steps[1].dialog, () => {
+        Object.entries(q.steps[1].give || {}).forEach(([k, v]) => G.give(k, v));
+        st.step = 2; refreshQuest(); toast('Got: Shard of the First Mark', 'gold');
+      });
+    }
+    dialog([['', st?.done ? 'Among the hundreds of marks on the stones, yours glows faintly.' : 'Old stones carved with hundreds of marks. One of them looks a lot like yours.']]);
+  }
+
+  sleep(full) {
+    const S = G.S;
+    const mins = full ? ((6 * 60 - S.time.min + 1440) % 1440 || 1440) : 60;
+    const before = S.biz.brewery.ale, gold = S.gold;
+    this.cameras.main.fadeOut(350, 0, 0, 0);
+    this.cameras.main.once('camerafadeoutcomplete', () => {
+      G.advance(mins); S.hp = S.maxHp; G.logEvent(full ? `Slept until morning (day ${S.time.day})` : 'Rested for an hour'); G.autosave();
+      refreshHud(); this.cameras.main.fadeIn(500, 0, 0, 0);
+      const made = S.biz.brewery.ale - before, earned = S.gold - gold;
+      toast(full ? `Day ${S.time.day}. You wake rested.` : 'You rest for an hour.', 'good');
+      if (S.owns.brewery && (made > 0 || earned > 0)) toast(earned > 0 ? `Overnight: your brewery earned ${earned} gold.` : `Overnight: ${made} ale brewed.`, 'gold big');
+    });
+  }
+
+  // ---------- world reacting ----------
+  // Quest givers appear once their quest is available (Oren, then Georgy).
+  updateQuestNpcs() {
+    for (const n of this.npcs) {
+      if (!n.quest) continue;
+      const q = G.quest(n.quest), S = G.S;
+      const show = !!S.quests[q.id] || G.questAvailable(q);
+      if (show && !n.s.visible) { n.s.setAlpha(0); this.tweens.add({ targets: n.s, alpha: 1, duration: 800 }); }
+      n.s.setVisible(show);
+      if (show && !S.quests[q.id]) {
+        if (q.kind === 'talk') { S.quests[q.id] = { step: 0, done: false }; G.logEvent('Quest started: ' + q.title); refreshQuest(); }
+        this.tip(n.id, q.hint);
+      }
+    }
+  }
+  checkTips() {
+    const S = G.S;
+    if (G.darkness() > 0.6) this.tip('night');
+    if (!S.owns.brewery && S.gold >= G.D.biz.brewery.cost) this.tip('brewery');
+    if (S.hp < 6 && this.time.now - this.lowHpAt > 20000) { this.lowHpAt = this.time.now; lumen(G.D.familiar.tips.lowhp); }
+  }
+  onEvent(type, info) {
+    const S = G.S;
+    if (type === 'land' || type === 'load') this.drawPlots();
+    if (type === 'levelup') { const s = G.D.skills.skills.find(x => x.id === info.id); toast(`${s.name} level ${info.level}`, 'gold big'); this.updateQuestNpcs(); }
+    if (type === 'deed') {
+      toast(`Crest Box: ${info.name} earned`, 'gold big');
+      lumen(`${info.text} Look in your Crest Box.`);
+      refreshHud();
+    }
+    if (type === 'crest-award' && !info.deed) toast(`Crest Box: ${info.name} earned`, 'gold big');
+    if (type === 'manager') toast(info.keep >= 0 ? `Dawn report: you kept ${info.keep} gold from the brewery.` : `Dawn report: the brewery restocked grain for ${-info.keep} gold.`, 'gold big');
+    if (type === 'contract') toast(`Dawn: Hilde paid ${info.gold} gold for ${info.ale} ale.`, 'gold big');
+    if (type === 'quest-done') this.updateQuestNpcs();
+    if (type === 'spell') toast(`Spell learned: ${G.spell(info.id).name}. Cast with ${C.keyLabel(G.S.controls.keys.magic) || 'the flame button'} or the flame button.`, 'gold big');
+    if (type === 'day') { toast(`Day ${S.time.day}`, ''); this.updateQuestNpcs(); }
+  }
+
+  updateDark() {
+    const dk = G.darkness(), cam = this.cameras.main, v = cam.worldView;
+    this.lamps.forEach(l => l.setAlpha(dk * 0.9));
+    this.fires.forEach(f => f.glow.setAlpha(0.55 + dk * 0.35 + Math.sin(this.time.now / 120) * 0.05));
+    const q = G.S.quests.mark_remembers;
+    this.rune.setAlpha(q && !q.done && q.step === 1 ? dk * 0.9 : this.rune.alpha * 0.98);
+    this.lumenOrb.setAlpha(0.55 + dk * 0.45);
+    if (dk < 0.02) { this.dark.setVisible(false); return; }
+    this.dark.setVisible(true).setPosition(v.x - 32, v.y - 32);
+    this.dark.clear().fill(0x080c1e, 0.8 * dk);
+    const r = G.D.familiar.forms[G.S.familiar.form]?.light || 120;
+    const L = (x, y, rad) => { this.lightImg.setScale(rad * 2 / 256); this.dark.erase(this.lightImg, x - v.x + 32, y - v.y + 32); };
+    L(this.lumenOrb.x, this.lumenOrb.y + 20, r);
+    L(G.S.pos.x, G.S.pos.y - 10, r * 0.7);
+    G.D.world.lamps.forEach(([x, y]) => L(x * T + 16, y * T + 10, 90));
+    this.fires.forEach(f => L(f.x, f.y + 4, 150));
+    if (this.rune.alpha > 0.05) L(this.rune.x, this.rune.y, 110 * this.rune.alpha);
+  }
+}
+

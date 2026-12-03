@@ -1,0 +1,90 @@
+{
+  "note": "Canon-draft. Names, leaders and bases come from docs/lore/characters.json. Perks and fees are placeholders.",
+  "guilds": [
+    {
+      "id": "stonebound",
+      "name": "The Stonebound",
+      "kind": "trade",
+      "leader": "Orrin Slate",
+      "base": "Cairn",
+      "blurb": "Builders, masons and miners. They build roads, houses and bridges.",
+      "join": {
+        "gold": 120,
+        "skills": {
+          "mining": 2
+        },
+        "flag": "builderCharter",
+        "hint": "Talk to Orrin Slate first"
+      },
+      "perk": {
+        "buildDiscount": 0.2
+      },
+      "perkText": "20% off building materials",
+      "crest": "guild:stonebound"
+    },
+    {
+      "id": "redaxe",
+      "name": "The Red Axe",
+      "kind": "combat",
+      "weapon": "Axe",
+      "leader": "Tova Grimsdottir",
+      "base": "Cairn",
+      "blurb": "Woodcutters and miners who learned to fight with their tools.",
+      "join": {
+        "gold": 90,
+        "skills": {
+          "melee": 3
+        },
+        "flag": "redAxeTrial",
+        "hint": "Take Tova's trial first"
+      },
+      "perk": {
+        "damage": 1
+      },
+      "perkText": "+1 damage while you wield an axe",
+      "crest": "combat:redaxe",
+      "weaponId": "axe"
+    },
+    {
+      "id": "twinfangs",
+      "name": "The Twin Fangs",
+      "kind": "combat",
+      "weapon": "Dual blades",
+      "leader": "Kaia Marlowe",
+      "base": "Saltby",
+      "blurb": "Fast, dirty fighting learned on the docks.",
+      "join": {
+        "gold": 80,
+        "skills": {
+          "melee": 2
+        }
+      },
+      "perk": {
+        "doubleStrike": 0.15
+      },
+      "perkText": "15% extra chance to strike twice while you wield dual blades",
+      "crest": "combat:twinfangs",
+      "weaponId": "dual_blades"
+    },
+    {
+      "id": "wayfinders",
+      "name": "The Wayfinders",
+      "kind": "explorers",
+      "leader": "Ines Calloway",
+      "base": "Saltby",
+      "blurb": "They chart roads other people fear.",
+      "join": {
+        "gold": 60,
+        "discovered": [
+          "camp",
+          "saltby",
+          "cairn"
+        ],
+        "hint": "Visit Wayfarers' Rest, Saltby and Cairn first"
+      },
+      "perk": {},
+      "perkText": "Expedition maps arrive in a later update",
+      "crest": "guild:wayfinders"
+    }
+  ]
+}
