@@ -1,0 +1,76 @@
+{
+ "note": "Canon-draft. All three schools stay learnable on either path.",
+ "schools": [
+  {
+   "id": "red",
+   "name": "Red Magic",
+   "domain": "Combat",
+   "color": "#d0503c"
+  },
+  {
+   "id": "white",
+   "name": "White Magic",
+   "domain": "Non-combat aid",
+   "color": "#e8e4d0"
+  },
+  {
+   "id": "black",
+   "name": "Black Magic",
+   "domain": "Forbidden or destructive arts",
+   "color": "#6a4a8a"
+  }
+ ],
+ "spells": [
+  {
+   "id": "red.flamewheel",
+   "school": "red",
+   "tier": 1,
+   "name": "Flamewheel of Emberwell",
+   "mana": 15,
+   "damage": 20,
+   "radius": 72,
+   "cooldown": 8,
+   "blurb": "A ring of flame spins out from you and burns nearby enemies."
+  },
+  {
+   "id": "white.mend",
+   "school": "white",
+   "tier": 1,
+   "name": "Mend of the Tide",
+   "mana": 20,
+   "heal": 12,
+   "cooldown": 6,
+   "blurb": "A cool wave of light that closes small wounds."
+  },
+  {
+   "id": "red.faultline",
+   "school": "red",
+   "tier": 1,
+   "name": "Faultline Brace",
+   "mana": 25,
+   "brace": {
+    "seconds": 20,
+    "reduce": 0.5
+   },
+   "cooldown": 30,
+   "blurb": "Earth magic. The ground shores you up and blows hit half as hard for twenty seconds."
+  },
+  {
+   "id": "white.hush",
+   "school": "white",
+   "tier": 2,
+   "name": "Mermaid's Hush",
+   "mana": 30,
+   "calm": {
+    "minutes": 120,
+    "radius": 230
+   },
+   "cooldown": 20,
+   "blurb": "A low, wavering note a mermaid taught you. Most aggressive monsters settle down for two hours. The Kraken ignores it."
+  }
+ ],
+ "mana": {
+  "max": 100,
+  "regenPerSecond": 1
+ }
+}
