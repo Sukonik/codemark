@@ -1,0 +1,227 @@
+{
+ "kind": "codemark-packet",
+ "game": "CODEMARK",
+ "version": 1,
+ "summary": {
+  "house": "Saphir",
+  "hero": "Rangerfix",
+  "day": 1,
+  "gameTime": "Day 1 8:00 am",
+  "gold": 240,
+  "saved": "2026-12-03T21:46:18.478Z",
+  "events": 1
+ },
+ "note": "CODEMARK save. Open the game, Menu, Save, then load this file, or paste its text.",
+ "savedAt": "2026-12-03T21:46:18.478Z",
+ "state": {
+  "v": 1,
+  "rev": 5,
+  "house": "Saphir",
+  "hero": "Rangerfix",
+  "crest": {
+   "shape": "heater",
+   "division": "per-pale",
+   "c1": "#2453a6",
+   "c2": "#d9a933",
+   "charge": "hammer",
+   "marks": []
+  },
+  "hp": 20,
+  "maxHp": 20,
+  "gold": 240,
+  "inv": {},
+  "skills": {
+   "melee": 0,
+   "woodcutting": 0,
+   "mining": 0,
+   "farming": 0,
+   "brewing": 0,
+   "commerce": 0,
+   "smithing": 0,
+   "cooking": 0,
+   "fishing": 0,
+   "construction": 0,
+   "kinship": 0,
+   "romance": 0,
+   "music": 0
+  },
+  "time": {
+   "day": 1,
+   "min": 480
+  },
+  "pos": {
+   "x": 592,
+   "y": 688
+  },
+  "owns": {},
+  "biz": {
+   "brewery": {
+    "grain": 0,
+    "ale": 0,
+    "progress": 0,
+    "upgrades": [],
+    "manager": false,
+    "staff": 0,
+    "ledger": null
+   }
+  },
+  "quests": {},
+  "stats": {
+   "sold": {},
+   "kills": {
+    "slime": 7
+   },
+   "earned": 0,
+   "played": 0
+  },
+  "profile": {
+   "originCity": "Testville",
+   "path": null,
+   "pathAt": null,
+   "askAfter": 300
+  },
+  "flags": {},
+  "magic": {
+   "entries": [],
+   "known": [],
+   "active": null,
+   "cooldownUntil": {}
+  },
+  "markbook": {
+   "met": {}
+  },
+  "followers": {
+   "cap": 4,
+   "party": [],
+   "waiting": {},
+   "said": {},
+   "settings": {
+    "distance": "snug",
+    "talk": "often"
+   },
+   "bonus": {
+    "day": 0,
+    "percent": 0,
+    "sources": []
+   },
+   "resting": false,
+   "quests": {}
+  },
+  "land": {
+   "plots": {}
+  },
+  "guilds": {},
+  "weapons": [
+   "sword",
+   "bow",
+   "slingshot"
+  ],
+  "equipped": "bow",
+  "favorites": [],
+  "weaponsFound": [],
+  "seenWeapons": [],
+  "dropPity": 0,
+  "chests": {},
+  "enchants": {},
+  "gear": {
+   "armor": null,
+   "jewelry": null
+  },
+  "gearOwned": [],
+  "buffs": {},
+  "prefs": {
+   "ramSaver": false,
+   "batterySaver": false
+  },
+  "mana": 100,
+  "discovered": [],
+  "controls": {
+   "keys": {
+    "magic": "KeyZ",
+    "weapon": "KeyX",
+    "build": "KeyC",
+    "followers": "KeyF",
+    "slotK": "KeyK",
+    "slotL": "KeyI",
+    "wheel": "KeyQ",
+    "enhance": "KeyE",
+    "buffs": "KeyB",
+    "lamp": "KeyL",
+    "music": "KeyM"
+   },
+   "slots": {
+    "slotK": "terminal",
+    "slotL": "bag"
+   }
+  },
+  "deeds": [],
+  "crestBox": {
+   "awards": [],
+   "legacyMarks": []
+  },
+  "addons": {
+   "preferences": {
+    "bards-and-music": true,
+    "followers-and-household": true
+   },
+   "progress": {}
+  },
+  "audio": {
+   "soundtrack": true,
+   "performances": true
+  },
+  "respawn": null,
+  "secrets": {
+   "found": {}
+  },
+  "bards": {
+   "instrument": null,
+   "songs": [],
+   "buff": null,
+   "cool": {},
+   "played": 0,
+   "best": {}
+  },
+  "boat": {
+   "owned": [
+    "rowboat"
+   ],
+   "using": null,
+   "pick": null,
+   "at": null
+  },
+  "sea": {
+   "krakenSeen": 0,
+   "mermaidTalks": 0
+  },
+  "music": {
+   "on": true,
+   "track": "hearth",
+   "auto": true,
+   "volume": 1
+  },
+  "tips": {
+   "start": 1
+  },
+  "familiar": {
+   "name": "Lumen",
+   "form": "orb",
+   "lamp": {
+    "on": true,
+    "mode": "glow",
+    "known": [
+     "glow"
+    ],
+    "style": "soft"
+   }
+  },
+  "created": "2026-12-03T21:46:17.067Z",
+  "log": [
+   {
+    "at": "2026-12-03T21:46:17.067Z",
+    "day": 1,
+    "text": "House Saphir founded by Nate"
+   }
+  ]
+ }
+}

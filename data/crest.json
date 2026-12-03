@@ -381,6 +381,190 @@
           "type": "met",
           "npc": "gideon"
         }
+      },
+      {
+        "id": "weapon:sword",
+        "category": "combat",
+        "name": "Swordhand",
+        "icon": "sword",
+        "description": "Twenty-five foes fallen to the sword.",
+        "when": {
+          "type": "weaponKills",
+          "family": "sword",
+          "count": 25
+        }
+      },
+      {
+        "id": "weapon:greatsword",
+        "category": "combat",
+        "name": "Greatblade",
+        "icon": "greatsword",
+        "description": "Twenty-five foes fallen to the greatsword.",
+        "when": {
+          "type": "weaponKills",
+          "family": "greatsword",
+          "count": 25
+        }
+      },
+      {
+        "id": "weapon:dual_blades",
+        "category": "combat",
+        "name": "Twin Blades",
+        "icon": "blades",
+        "description": "Twenty-five foes fallen to dual blades.",
+        "when": {
+          "type": "weaponKills",
+          "family": "dual_blades",
+          "count": 25
+        }
+      },
+      {
+        "id": "weapon:bow",
+        "category": "combat",
+        "name": "Bowman",
+        "icon": "bow",
+        "description": "Twenty-five foes fallen to the bow.",
+        "when": {
+          "type": "weaponKills",
+          "family": "bow",
+          "count": 25
+        }
+      },
+      {
+        "id": "weapon:staff",
+        "category": "combat",
+        "name": "Staffbearer",
+        "icon": "staff",
+        "description": "Twenty-five foes fallen to the staff.",
+        "when": {
+          "type": "weaponKills",
+          "family": "staff",
+          "count": 25
+        }
+      },
+      {
+        "id": "weapon:wand",
+        "category": "combat",
+        "name": "Sparkcaller",
+        "icon": "wand",
+        "description": "Twenty-five foes fallen to the wand.",
+        "when": {
+          "type": "weaponKills",
+          "family": "wand",
+          "count": 25
+        }
+      },
+      {
+        "id": "weapon:spear",
+        "category": "combat",
+        "name": "Spearhead",
+        "icon": "spear",
+        "description": "Twenty-five foes fallen to the spear.",
+        "when": {
+          "type": "weaponKills",
+          "family": "spear",
+          "count": 25
+        }
+      },
+      {
+        "id": "weapon:shield",
+        "category": "combat",
+        "name": "Shieldwall",
+        "icon": "shield",
+        "description": "Twenty-five foes fallen to the shield.",
+        "when": {
+          "type": "weaponKills",
+          "family": "shield",
+          "count": 25
+        }
+      },
+      {
+        "id": "weapon:axe",
+        "category": "combat",
+        "name": "Axebearer",
+        "icon": "axe",
+        "description": "Twenty-five foes fallen to the axe.",
+        "when": {
+          "type": "weaponKills",
+          "family": "axe",
+          "count": 25
+        }
+      },
+      {
+        "id": "weapon:hammer",
+        "category": "combat",
+        "name": "Hammerfall",
+        "icon": "hammer",
+        "description": "Twenty-five foes fallen to the hammer.",
+        "when": {
+          "type": "weaponKills",
+          "family": "hammer",
+          "count": 25
+        }
+      },
+      {
+        "id": "weapon:dagger",
+        "category": "combat",
+        "name": "Quiet Hand",
+        "icon": "dagger",
+        "description": "Twenty-five foes fallen to the dagger.",
+        "when": {
+          "type": "weaponKills",
+          "family": "dagger",
+          "count": 25
+        }
+      },
+      {
+        "id": "weapon:trident",
+        "category": "combat",
+        "name": "Tidehand",
+        "icon": "trident",
+        "description": "Twenty-five foes fallen to the trident.",
+        "when": {
+          "type": "weaponKills",
+          "family": "trident",
+          "count": 25
+        }
+      },
+      {
+        "id": "weapon:slingshot",
+        "category": "combat",
+        "name": "Stone Slinger",
+        "icon": "slingshot",
+        "description": "Twenty-five foes fallen to the slingshot.",
+        "when": {
+          "type": "weaponKills",
+          "family": "slingshot",
+          "count": 25
+        }
+      },
+      {
+        "id": "weapon:throwing_axe",
+        "category": "combat",
+        "name": "Axe Thrower",
+        "icon": "thrownaxe",
+        "description": "Twenty-five foes fallen to the throwing axe.",
+        "when": {
+          "type": "weaponKills",
+          "family": "throwing_axe",
+          "count": 25
+        }
+      },
+      {
+        "id": "weapon:ranger",
+        "category": "combat",
+        "name": "Ranger",
+        "icon": "bow",
+        "description": "Twenty-five foes each to the bow, the slingshot and the throwing axe.",
+        "when": {
+          "type": "weaponKills",
+          "families": [
+            "bow",
+            "slingshot",
+            "throwing_axe"
+          ],
+          "count": 25
+        }
       }
     ]
   }

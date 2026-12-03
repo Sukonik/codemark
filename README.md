@@ -511,6 +511,12 @@ Three distance weapons, each aimed for you at the nearest enemy in range. **Bows
 
 Both new weapons are sold at the forges like the other starter weapons, and each has Epic and Super versions that turn up in drops and chests. **Six new bows have unique effects** (wand effects are a good candidate for a later update): Emberstring (burn), Twinstring (a second arrow), Skewerbow (pierces to the enemy behind), Sunburst Bow (splash), Stormstring (chain lightning) and Moonlit Recurve (slows the target). The Ricochet Sling, Hailstorm Sling, Cinderhawk and Stormcleaver bring chain, multishot, burn and splash to the other two families. Effects are listed on each weapon in Menu > Gear > Weapons. Names and numbers are draft until Nate reviews them.
 
+## Weapon badges (v0.10.5)
+
+Every weapon family has its own badge in the Crest Box (Menu > Hero > Crests, Combat Crests). Land the finishing blow on **25 foes** with a weapon to earn its badge: Swordhand, Greatblade, Twin Blades, Bowman, Staffbearer, Sparkcaller, Spearhead, Shieldwall, Axebearer, Hammerfall, Quiet Hand, Tidehand, Stone Slinger and Axe Thrower. Win 25 with each of the bow, slingshot and throwing axe for the **Ranger** badge. Kills by followers, spells and fists do not count, and counting starts from v0.10.5 (older saves start at zero). Burn kills count for the weapon that lit the fire.
+
+**Balance (v0.10.5).** The Bow now hits for 4 (it was the weakest shooter), and the return hit on thrown axes is lighter (35%, Stormcleaver 50%).
+
 ## Followers
 
 Followers are optional NPC companions (AddOn 02: Followers & Household, on by default). Menu > People > Followers.

@@ -752,6 +752,7 @@ function hint(w) {
     case 'sold': return `Sell ${w.count} ${w.item} (${G.S.stats.sold[w.item] || 0} so far).`;
     case 'skill': return `Reach ${w.skill} level ${w.level}.`;
     case 'kills': return `Defeat ${w.count} ${w.enemy}s (${G.S.stats.kills[w.enemy] || 0} so far).`;
+    case 'weaponKills': { const wk = G.S.stats.weaponKills || {}; return w.families ? `Defeat ${w.count} foes with each of the bow, slingshot and throwing axe (${w.families.map(f => wk[f] || 0).join(' / ')}).` : `Defeat ${w.count} foes with the ${G.weaponDef(w.family)?.name?.toLowerCase() || w.family} (${wk[w.family] || 0} so far).`; }
     case 'quest': return 'Finish a certain quest.';
     case 'spell': return 'Learn the spell in your Terminal.';
   }

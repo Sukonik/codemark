@@ -660,6 +660,7 @@ export class WorldScene extends Phaser.Scene {
   attack(sl) {
     const w = G.equippedWeapon(), S = G.S, d = Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) || 1;
     const hit = G.weaponDamage(), dmg = hit.dmg;
+    sl.by = w.family;                                              // the kill goes to this weapon's badge
     this.player.setFlipX(sl.x < S.pos.x);
     G.addXp('melee', 4);
     if (w.ranged) this.shot(sl, w);
@@ -693,7 +694,7 @@ export class WorldScene extends Phaser.Scene {
   // Ranger effects (v0.10.4): burn, pierce, multishot, chain, splash, slow and return. Each is a small extra hit or status on the target.
   rangerFx(sl, w, dmg) {
     const fx = w.fx, S = G.S, near = (o, r) => this.slimes.filter(m => m !== o && m.hp > 0 && Math.hypot(m.x - o.x, m.y - o.y) <= r).sort((a, b) => Math.hypot(a.x - o.x, a.y - o.y) - Math.hypot(b.x - o.x, b.y - o.y));
-    const part = (m, pct, tag) => { if (m.hp <= 0) return; this.float(m.x + 8, m.y - 44, tag, '#ffd36a'); this.hurtSlime(m, Math.max(1, Math.round(dmg * pct))); };
+    const part = (m, pct, tag) => { if (m.hp <= 0) return; m.by = w.family; this.float(m.x + 8, m.y - 44, tag, '#ffd36a'); this.hurtSlime(m, Math.max(1, Math.round(dmg * pct))); };
     if (fx.burn && sl.hp > 0) sl.burn = { n: fx.burn.ticks, dmg: fx.burn.dmg, next: this.time.now + 600 };
     if (fx.slow && sl.hp > 0) { sl.slowUntil = this.time.now + fx.slow.secs * 1000; this.float(sl.x, sl.y - 52, 'slowed', '#b9c8ff'); }
     if (fx.multishot) {
@@ -730,6 +731,7 @@ export class WorldScene extends Phaser.Scene {
       const i = this.slimes.indexOf(sl); if (i >= 0) this.slimes.splice(i, 1);
       this.tweens.killTweensOf(sl.s);
       this.tweens.add({ targets: sl.s, alpha: 0, scaleY: 0.2, duration: 220, onComplete: () => sl.s.destroy() });
+      G.countWeaponKill(sl.by);
       const k = S.stats.kills; k[sl.kind] = (k[sl.kind] || 0) + 1; if (cfg.like) k[cfg.like] = (k[cfg.like] || 0) + 1;   // orange slimes count as slimes too
       G.addXp('melee', cfg.xp);
       if (cfg.drop && Math.random() < cfg.dropChance) { G.give(cfg.drop, 1); this.float(sl.x, sl.y - 40, '+1 Slime gel', '#a9e08f'); }
@@ -950,6 +952,7 @@ export class WorldScene extends Phaser.Scene {
     for (const sl of this.slimes) { if (sl.hp <= 0) continue; const d = Math.hypot(sl.x - n.s.x, sl.y - n.s.y); if (d < bd) { bd = d; best = sl; } }
     if (!best) return;
     n.hitAt = time + def.everyMs;
+    best.by = null;                                                // a follower's kill is not yours
     const h = G.followerDamage(n.id); this.hurtSlime(best, h.dmg);
     if (h.crit) this.float(n.s.x, n.s.y - 50, 'crit!', '#ffd36a');
     if (def.twin && best.hp > 0) this.time.delayedCall(120, () => { if (best.hp > 0) this.hurtSlime(best, G.followerDamage(n.id).dmg); });

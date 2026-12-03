@@ -52,7 +52,7 @@ function defaults() {
     owns: {},
     biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null } },
     quests: {},
-    stats: { sold: {}, kills: {}, earned: 0, played: 0 },
+    stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
     profile: { originCity: '', path: null, pathAt: null, askAfter: D.alignment?.askAfterSeconds ?? 300 },
     flags: {},
     magic: { entries: [], known: [], active: null, cooldownUntil: {} },
@@ -575,6 +575,8 @@ export function fxLines(w) {
   return Object.entries(w?.fx || {}).map(([k, p]) => { const i = info[k]; if (!i) return ''; const q = { ...p, pct: Math.round((p.pct ?? 1) * 100) };
     return `${i.name}: ${i.text.replace(/\{(\w+)\}/g, (_, n) => q[n] ?? '')}`; }).filter(Boolean);
 }
+// v0.10.5: kills are counted per weapon family (for the weapon badges in the Crest Box). Pass the family of the weapon that landed the blow.
+export function countWeaponKill(family) { if (!S || !family) return; const wk = (S.stats.weaponKills ||= {}); wk[family] = (wk[family] || 0) + 1; }
 export const weaponGather = skill => equippedWeapon().gather?.[skill] || 0;
 export const doubleChance = () => (equippedWeapon().double || 0) + guildPerk('doubleStrike') + (bondBuff('kaia') && equippedWeapon().family === 'dual_blades' ? 0.05 : 0);
 
@@ -963,6 +965,7 @@ export function met(c) {
     case 'owns': return !!S.owns[c.id];
     case 'sold': return (S.stats.sold[c.item] || 0) >= c.count;
     case 'kills': return (S.stats.kills[c.enemy] || 0) >= c.count;
+    case 'weaponKills': { const wk = S.stats.weaponKills || {}; return (c.families || [c.family]).every(f => (wk[f] || 0) >= c.count); }
     case 'quest': return !!S.quests[c.id]?.done;
     case 'spell': return S.magic.known.includes(c.id);
     case 'guild': return !!S.guilds[c.id];

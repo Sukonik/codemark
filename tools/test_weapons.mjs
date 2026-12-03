@@ -100,3 +100,21 @@ for (const id of ['emberstring', 'twinstring', 'skewerbow', 'sunburst_bow', 'sto
 assert.equal(new Set(['emberstring', 'twinstring', 'skewerbow', 'sunburst_bow', 'stormstring', 'moonlit_recurve'].map(id => Object.keys(rg(id).fx)[0])).size, 6, 'six different bow effects');
 assert.match(G.fxLines(rg('cinderhawk')).join(' '), /Burn.*Return|Return.*Burn/);
 console.log('Ranger weapons ok');
+
+// ---- v0.10.5: balance and weapon badges ----
+const dps = id => { const w = G.weaponDef(id); return w.damage / w.cooldown * 1000; };
+assert.ok(dps('bow') >= 9 && dps('bow') > dps('wand') - 0.5, 'the bow is no longer the weakest shooter');
+assert.ok(dps('throwing_axe') * (1 + G.weaponDef('throwing_axe').fx.return.pct) < dps('axe'), 'a throwing axe with its return hit stays under the axe');
+assert.ok(G.weaponDef('bow').reach > G.weaponDef('wand').reach && G.weaponDef('wand').reach > G.weaponDef('slingshot').reach);
+S = fresh(); assert.deepEqual(S.stats.weaponKills, {}, 'new saves start with no weapon kills');
+const wb = D.crest.box.awards.filter(a => a.id.startsWith('weapon:')); assert.equal(wb.length, 15, 'a badge for each of the 14 weapon families plus the Ranger');
+for (const f of G.weaponsOfTier('ok').map(w => w.id)) assert.ok(D.crest.box.awards.some(a => a.id === 'weapon:' + f), 'badge for ' + f);
+for (let i = 0; i < 24; i++) G.countWeaponKill('bow'); G.checkDeeds(); assert.equal(S.crestBox.awards.includes('weapon:bow'), false, '24 is not enough');
+G.countWeaponKill('bow'); G.checkDeeds(); assert.equal(S.crestBox.awards.includes('weapon:bow'), true, 'the 25th bow kill earns Bowman');
+assert.equal(S.crestBox.awards.includes('weapon:ranger'), false, 'Ranger needs all three');
+for (let i = 0; i < 25; i++) { G.countWeaponKill('slingshot'); G.countWeaponKill('throwing_axe'); } G.checkDeeds();
+assert.ok(S.crestBox.awards.includes('weapon:ranger') && S.crestBox.awards.includes('weapon:slingshot') && S.crestBox.awards.includes('weapon:throwing_axe'));
+G.countWeaponKill(null); G.countWeaponKill(undefined); assert.equal(Object.keys(S.stats.weaponKills).length, 3, 'unattributed kills are ignored');
+// an old save gets the new counter filled in
+const old = JSON.parse(JSON.stringify(G.toPacket().state)); delete old.stats.weaponKills; G.setState(old); assert.deepEqual(G.S.stats.weaponKills, {}, 'old saves load with an empty weaponKills');
+console.log('Ranger balance and weapon badges ok');
