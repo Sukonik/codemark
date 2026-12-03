@@ -222,3 +222,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .quick-menu button:hover,.quick-menu button:focus-visible{background:#ffffff22;outline:0}
 .quick-menu .all{margin-top:4px;border-top:1px solid #ffffff22;border-radius:0 0 10px 10px;color:#ffe38a}
 @media(max-width:640px){#btnSave,#btnPhone,#btnTerm{display:none!important}}
+/* v0.10.3: the Boat button only shows by the water; on phones it sits on its own row under the music pad */
+.icon-btn#btnBoat[hidden]{display:none!important}
+#btnBoat.sailing{background:#1d4e6bcc}
+@media(max-width:640px){#btnBoat{position:absolute;top:calc(100% + 54px);right:0}}

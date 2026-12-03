@@ -497,6 +497,7 @@ Followers are optional NPC companions (AddOn 02: Followers & Household, on by de
 - **Kinship and romance.** Give a silver necklace for kinship (10 to 100 days of bond) and a gold ring for romance (from day 20). Gifts can speed days up but real days are never changed.
 - **Talking.** Each follower has 8 lines of their own from the day they join, 4 more with kinship, and 6 more with romance (18 in all). After 3 days travelling together, a few extra lines unlock (2 for everyone, 1 more for kinship, 1 more for romance). Every line is said once before any repeat.
 - **At sea.** Followers ride in the boat with you.
+- **Follower settings (v0.10.3).** At the top of Menu > People > Followers: **how far behind you** they walk (Snug, Medium or Far) and **how much they talk** (Often, When spoken to, or Not at all). Each follower card has a Talk button for the "spoken to" mode.
 
 ## Settings
 
@@ -508,7 +509,11 @@ Menu > System has three pages (saving has its own group, Menu > Save):
 | **Controls** | Rebind keys and touch layout. Space, Enter, Esc and the movement keys are fixed |
 | **AddOns** | Per-save optional content packs (Bards & Music, Followers & Household) and the separate soundtrack on or off switch |
 
-Saving and sharing (link, code or file) live under Menu > Save. Music has its own page (Menu > Hero > Music) plus the pad beside the clock; Lumen's lamp is on and off with L or the bulb on that pad.
+Saving and sharing (link, code or file) live under Menu > Save. Lumen's lamp has its own page (Menu > Hero > Lamp): on and off, modes, a Soft or Simple light style, and Reset the light. Music has its own page (Menu > Hero > Music) plus the pad beside the clock; Lumen's lamp is on and off with L or the bulb on that pad.
+
+## Boat button
+
+Stand next to open water and a **Boat** button appears in the top bar (on phones it sits on its own row under the music pad, and in the quick menu). It opens the shore menu: Fish, Set sail, and pick which boat you own to use. While you sail it becomes "Land the boat". Building boats still happens at a pier's boatyard.
 
 ## Terminal and Phone
 

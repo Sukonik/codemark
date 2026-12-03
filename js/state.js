@@ -57,7 +57,7 @@ function defaults() {
     flags: {},
     magic: { entries: [], known: [], active: null, cooldownUntil: {} },
     markbook: { met: {} },
-    followers: { cap: 4, party: [], waiting: {}, said: {}, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {} },
+    followers: { cap: 4, party: [], waiting: {}, said: {}, settings: { distance: 'snug', talk: 'often' }, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {} },
     land: { plots: {} },
     guilds: {},
     weapons: [],
@@ -86,7 +86,7 @@ function defaults() {
     sea: { krakenSeen: 0, mermaidTalks: 0 },
     music: { on: true, track: 'hearth', auto: true, volume: 1 },
     tips: {},
-    familiar: { name: D.familiar.name, form: 'orb', lamp: { on: true, mode: 'glow', known: ['glow'] } },
+    familiar: { name: D.familiar.name, form: 'orb', lamp: { on: true, mode: 'glow', known: ['glow'], style: 'soft' } },
     created: new Date().toISOString(),
     log: [],
   };
@@ -1093,6 +1093,20 @@ export function followerPool(id) {          // the lines they may say right now:
   return [...t.join, ...(bond ? t.kinship : []), ...(bond === 'romance' ? t.romance : []),
     ...(L ? [...L.any, ...(bond ? L.kinship : []), ...(bond === 'romance' ? L.romance : [])] : [])];
 }
+// v0.10.3: follower settings (distance and how much they talk) live in S.followers.settings
+export const followerGap = () => (FD().distances || []).find(d => d.id === S.followers.settings?.distance)?.px ?? 30;
+export const followerTalk = () => S.followers.settings?.talk || 'often';
+export function setFollowerSetting(k, v) {
+  const list = k === 'distance' ? FD().distances : k === 'talk' ? FD().talkModes : null;
+  if (!list || !list.some(x => x.id === v)) return false;
+  (S.followers.settings ||= { distance: 'snug', talk: 'often' })[k] = v; dirty(); emit('followers'); autosave(); return true;
+}
+export function followerChat(id) {            // the Talk button: a line when spoken to (not in 'never' mode)
+  if (followerTalk() === 'never' || !partyIds().includes(id)) return '';
+  return followerLine(id);
+}
+export const lampStyle = () => S.familiar.lamp?.style || 'soft';
+export function setLampStyle(v) { if (!['soft', 'simple'].includes(v)) return false; (S.familiar.lamp ||= { on: true, mode: 'glow', known: ['glow'] }).style = v; dirty(); emit('inv'); autosave(); return true; }
 // Next line for a follower: every line once (newest unlocks first), then it reshuffles.
 export function followerLine(id, rnd = Math.random) {
   const pool = followerPool(id); if (!pool.length) return '';

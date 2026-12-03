@@ -164,4 +164,12 @@ S.markbook.met.kaia.travel.actualDays = 3;
 assert.equal(G.followerPool('kaia').length, 8 + 2, 'two extra lines after 3 days together');
 S.markbook.met.kaia.bond.kinship = true; S.markbook.met.kaia.bond.romance = true;
 assert.equal(G.followerPool('kaia').length, 18 + 4, 'extra kinship and romance lines too');
+// v0.10.3: settings
+assert.equal(G.followerGap(), 30, 'default gap'); assert.equal(G.followerTalk(), 'often');
+assert.ok(G.setFollowerSetting('distance', 'far')); assert.equal(G.followerGap(), 64);
+assert.ok(!G.setFollowerSetting('distance', 'nope')); assert.ok(!G.setFollowerSetting('bogus', 'far'));
+assert.ok(G.followerChat('tova'), 'Talk works in often mode');
+G.setFollowerSetting('talk', 'asked'); assert.ok(G.followerChat('tova'), 'Talk works when spoken to');
+G.setFollowerSetting('talk', 'never'); assert.equal(G.followerChat('tova'), '', 'silent in never mode');
+assert.equal(G.lampStyle(), 'soft'); assert.ok(G.setLampStyle('simple')); assert.equal(G.lampStyle(), 'simple'); assert.ok(!G.setLampStyle('x'));
 console.log('Followers, Kinship and Romance tests passed.');
