@@ -54,7 +54,7 @@ The [versions page](https://sukonik.github.io/codemark/versions/) has the same l
 
 ## Screenshots
 
-### v0.10 development: Turquesa Tides (proposed)
+### v0.10 development: Turquesa Tides (proposed subtitle)
 
 [Companion polish and maritime integration plan](docs/plans/v0.10-companion-polish.md): floating music transport, Lumen lighting controls, richer follower dialogue and variable combat damage; sailing, Ska bards, marine encounters, last-slept respawn and Mermaid White Magic are planned integration work. Current shipped version remains v0.9.
 
@@ -444,9 +444,10 @@ The [playable versions page](https://sukonik.github.io/codemark/versions/) recor
 | v0.7 | Arms & Smiths | Wider towns with space between NPCs, close-range first meetings, twelve guild weapons, blacksmiths in every town from Saltby on, combat guild leaders bearing their weapons ([plan](docs/plans/v0.7-arms-and-smiths.md)) | [#21](https://github.com/Sukonik/codemark/pull/21) |
 | v0.8 | Mobs 1 & Weapons 3 | Four weapon tiers with unique buffs, chests, enemy drops, buzzstones and Enhancements, Buffs, the weapon wheel, armor and jewelry, the Troll and Orange Slimes, +10 health per guild, RAM and battery savers, one-job-per-key controls ([guide](docs/mobs-weapons-guide.md), [plan](docs/plans/v0.8-mobs-1-weapons-3.md)) | [#22](https://github.com/Sukonik/codemark/pull/22) |
 | v0.9 | Followers, Companions and Menus | Four followers with kinship and romance, a cleaner two-level menu on CodeMark Royal UI with one-tap Save and Load, the guild Armory, stronger super weapons | [#23](https://github.com/Sukonik/codemark/pull/23) |
-| v1.0 | The Frontier | Cairn, gear, frontier progression and jungle preparation | [#7](https://github.com/Sukonik/codemark/pull/7) |
-| v1.1 | The Toxic Jungle | Gloomwild hazards, alternate routes and kingdom gateway | [#8](https://github.com/Sukonik/codemark/pull/8) |
-| v1.2 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |
+| v0.10 | Secret Treasure, Bards, Music, Islands and Boats | Purple secret boxes (1 to 2 per region) with secret weapons, the Ska Bard Guild and a playable music stage, the Turquesa Sea's three islands, build and sail a small boat | Plan: [v0.10 plan](docs/plans/v0.10-treasure-bards-islands-boats.md) |
+| v0.11 | The Toxic Jungle and Mobs 2 | The Gloomwild, poison and spore hazards, six new mobs and a boss, buzzstone mining, a jungle road and a sea road to the first kingdom's gateway | Plan: [v0.11 plan](docs/plans/v0.11-toxic-jungle-mobs-2.md) |
+| v1.0 | The Frontier | Cairn, gear, frontier progression and polish | [#7](https://github.com/Sukonik/codemark/pull/7) |
+| v1.1 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |
 
 The full campaign, optional AddOns and post-conflict world consequences can continue beyond v1.0. The version sequence does not promise all seven kingdoms or both completed endings at v1.0.
 
