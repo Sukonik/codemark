@@ -19,7 +19,8 @@
    "cooldown": 380,
    "reach": 46,
    "blurb": "Balanced. The safe pick.",
-   "color": "#cfd6dc"
+   "color": "#cfd6dc",
+   "tier": "ok"
   },
   {
    "id": "greatsword",
@@ -33,7 +34,8 @@
    "reach": 62,
    "blurb": "Slow, and it hits everything around you.",
    "color": "#aab4be",
-   "hitAll": true
+   "hitAll": true,
+   "tier": "ok"
   },
   {
    "id": "dual_blades",
@@ -47,7 +49,8 @@
    "reach": 46,
    "blurb": "Fast, with a chance to strike twice.",
    "color": "#9fe0e0",
-   "double": 0.25
+   "double": 0.25,
+   "tier": "ok"
   },
   {
    "id": "bow",
@@ -61,7 +64,8 @@
    "reach": 150,
    "blurb": "Shoots the nearest enemy in range. No aiming.",
    "color": "#b98a52",
-   "ranged": true
+   "ranged": true,
+   "tier": "ok"
   },
   {
    "id": "staff",
@@ -75,7 +79,8 @@
    "reach": 62,
    "blurb": "Knocks enemies back.",
    "color": "#8a6a3a",
-   "knock": 36
+   "knock": 36,
+   "tier": "ok"
   },
   {
    "id": "wand",
@@ -89,7 +94,8 @@
    "reach": 150,
    "blurb": "Sends a spark at the nearest enemy in range.",
    "color": "#e8c15a",
-   "ranged": true
+   "ranged": true,
+   "tier": "ok"
   },
   {
    "id": "spear",
@@ -102,7 +108,8 @@
    "cooldown": 380,
    "reach": 90,
    "blurb": "Hits before they reach you.",
-   "color": "#c9b79a"
+   "color": "#c9b79a",
+   "tier": "ok"
   },
   {
    "id": "shield",
@@ -116,7 +123,8 @@
    "reach": 46,
    "blurb": "Blocks 40% of the damage you take.",
    "color": "#7a8aa8",
-   "block": 0.4
+   "block": 0.4,
+   "tier": "ok"
   },
   {
    "id": "axe",
@@ -132,7 +140,8 @@
    "color": "#c0503c",
    "gather": {
     "woodcutting": 0.12
-   }
+   },
+   "tier": "ok"
   },
   {
    "id": "hammer",
@@ -149,7 +158,8 @@
    "knock": 40,
    "gather": {
     "mining": 0.12
-   }
+   },
+   "tier": "ok"
   },
   {
    "id": "dagger",
@@ -163,7 +173,8 @@
    "reach": 46,
    "blurb": "Very fast, with a chance of a critical hit.",
    "color": "#aab0b8",
-   "crit": 0.25
+   "crit": 0.25,
+   "tier": "ok"
   },
   {
    "id": "trident",
@@ -179,7 +190,260 @@
    "color": "#4f9ab0",
    "gather": {
     "fishing": 0.1
-   }
+   },
+   "tier": "ok"
+  },
+  {
+   "id": "duelists_sword",
+   "name": "Duelist's Sword",
+   "family": "sword",
+   "tier": "epic",
+   "buff": "resist"
+  },
+  {
+   "id": "oathbreaker",
+   "name": "Oathbreaker",
+   "family": "greatsword",
+   "tier": "epic",
+   "buff": "lifesteal"
+  },
+  {
+   "id": "gutter_twins",
+   "name": "Gutter Twins",
+   "family": "dual_blades",
+   "tier": "epic",
+   "buff": "stun"
+  },
+  {
+   "id": "hawkeye_bow",
+   "name": "Hawkeye Bow",
+   "family": "bow",
+   "tier": "epic",
+   "buff": "luck"
+  },
+  {
+   "id": "thornwood_staff",
+   "name": "Thornwood Staff",
+   "family": "staff",
+   "tier": "epic",
+   "buff": "thorns"
+  },
+  {
+   "id": "static_wand",
+   "name": "Static Wand",
+   "family": "wand",
+   "tier": "epic",
+   "buff": "stun"
+  },
+  {
+   "id": "wyrmtooth_spear",
+   "name": "Wyrmtooth Spear",
+   "family": "spear",
+   "tier": "epic",
+   "buff": "lifesteal"
+  },
+  {
+   "id": "bastion_shield",
+   "name": "Bastion Shield",
+   "family": "shield",
+   "tier": "epic",
+   "buff": "resist"
+  },
+  {
+   "id": "ember_axe",
+   "name": "Ember Axe",
+   "family": "axe",
+   "tier": "epic",
+   "buff": "heal"
+  },
+  {
+   "id": "stonefall_hammer",
+   "name": "Stonefall Hammer",
+   "family": "hammer",
+   "tier": "epic",
+   "buff": "thorns"
+  },
+  {
+   "id": "nightshade_dagger",
+   "name": "Nightshade Dagger",
+   "family": "dagger",
+   "tier": "epic",
+   "buff": "luck"
+  },
+  {
+   "id": "brineheart_trident",
+   "name": "Brineheart Trident",
+   "family": "trident",
+   "tier": "epic",
+   "buff": "heal"
+  },
+  {
+   "id": "starfall_sword",
+   "name": "Starfall Sword",
+   "family": "sword",
+   "tier": "super",
+   "buff": "lifesteal"
+  },
+  {
+   "id": "titans_edge",
+   "name": "Titan's Edge",
+   "family": "greatsword",
+   "tier": "super",
+   "buff": "resist"
+  },
+  {
+   "id": "stormtwins",
+   "name": "Stormtwins",
+   "family": "dual_blades",
+   "tier": "super",
+   "buff": "stun"
+  },
+  {
+   "id": "windpiercer",
+   "name": "Windpiercer",
+   "family": "bow",
+   "tier": "super",
+   "buff": "luck"
+  },
+  {
+   "id": "worldroot_staff",
+   "name": "Worldroot Staff",
+   "family": "staff",
+   "tier": "super",
+   "buff": "heal"
+  },
+  {
+   "id": "aurora_wand",
+   "name": "Aurora Wand",
+   "family": "wand",
+   "tier": "super",
+   "buff": "stun"
+  },
+  {
+   "id": "skyreach_spear",
+   "name": "Skyreach Spear",
+   "family": "spear",
+   "tier": "super",
+   "buff": "thorns"
+  },
+  {
+   "id": "aegis_of_dawn",
+   "name": "Aegis of Dawn",
+   "family": "shield",
+   "tier": "super",
+   "buff": "resist"
+  },
+  {
+   "id": "cairnbreaker",
+   "name": "Cairnbreaker",
+   "family": "axe",
+   "tier": "super",
+   "buff": "lifesteal"
+  },
+  {
+   "id": "earthshaker",
+   "name": "Earthshaker",
+   "family": "hammer",
+   "tier": "super",
+   "buff": "stun"
+  },
+  {
+   "id": "whisper",
+   "name": "Whisper",
+   "family": "dagger",
+   "tier": "super",
+   "buff": "luck"
+  },
+  {
+   "id": "tidecaller",
+   "name": "Tidecaller",
+   "family": "trident",
+   "tier": "super",
+   "buff": "heal"
+  },
+  {
+   "id": "silver_edge",
+   "name": "Silver Edge",
+   "family": "sword",
+   "tier": "guild",
+   "buff": "resist"
+  },
+  {
+   "id": "ironhewn_blade",
+   "name": "Ironhewn Greatsword",
+   "family": "greatsword",
+   "tier": "guild",
+   "buff": "lifesteal"
+  },
+  {
+   "id": "cyan_fangs",
+   "name": "Cyan Fangs",
+   "family": "dual_blades",
+   "tier": "guild",
+   "buff": "stun"
+  },
+  {
+   "id": "hawkline_bow",
+   "name": "Hawkline Bow",
+   "family": "bow",
+   "tier": "guild",
+   "buff": "luck"
+  },
+  {
+   "id": "rootstaff",
+   "name": "Rootstaff",
+   "family": "staff",
+   "tier": "guild",
+   "buff": "heal"
+  },
+  {
+   "id": "spark_wand",
+   "name": "Spark Wand",
+   "family": "wand",
+   "tier": "guild",
+   "buff": "stun"
+  },
+  {
+   "id": "long_spear",
+   "name": "Long Spear",
+   "family": "spear",
+   "tier": "guild",
+   "buff": "thorns"
+  },
+  {
+   "id": "bulwark_shield",
+   "name": "Bulwark Shield",
+   "family": "shield",
+   "tier": "guild",
+   "buff": "resist"
+  },
+  {
+   "id": "red_axe",
+   "name": "The Red Axe",
+   "family": "axe",
+   "tier": "guild",
+   "buff": "heal"
+  },
+  {
+   "id": "thunder_anvil",
+   "name": "Thunder Anvil",
+   "family": "hammer",
+   "tier": "guild",
+   "buff": "stun"
+  },
+  {
+   "id": "quiet_knife",
+   "name": "Quiet Knife",
+   "family": "dagger",
+   "tier": "guild",
+   "buff": "luck"
+  },
+  {
+   "id": "tidewarden_trident",
+   "name": "Tidewarden Trident",
+   "family": "trident",
+   "tier": "guild",
+   "buff": "heal"
   }
  ],
  "guilds": [
@@ -279,5 +543,34 @@
    "weapon": "trident",
    "built": false
   }
- ]
+ ],
+ "tiers": {
+  "note": "Power order is ok < epic < super. Guild weapons are about epic strength and tied to their guild. Damage of non-ok versions = ceil(ok damage x mult).",
+  "ok": {
+   "label": "OK",
+   "mult": 1,
+   "color": "#9fa8a4"
+  },
+  "epic": {
+   "label": "Epic",
+   "mult": 1.25,
+   "color": "#b07ae8"
+  },
+  "super": {
+   "label": "Super",
+   "mult": 1.6,
+   "color": "#ffcf4a"
+  },
+  "guild": {
+   "label": "Guild",
+   "mult": 1.25,
+   "color": "#4fd0e0"
+  },
+  "order": [
+   "guild",
+   "super",
+   "epic",
+   "ok"
+  ]
+ }
 }

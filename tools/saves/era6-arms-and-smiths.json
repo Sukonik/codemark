@@ -1,0 +1,187 @@
+{
+ "kind": "codemark-packet",
+ "game": "CODEMARK",
+ "version": 1,
+ "summary": {
+  "house": "Saphir",
+  "hero": "Nate",
+  "day": 9,
+  "gameTime": "Day 9 8:00 am",
+  "gold": 430,
+  "saved": "2026-12-03T15:54:49.597Z",
+  "events": 7
+ },
+ "note": "CODEMARK save. Open the game, Menu, Save, then load this file, or paste its text.",
+ "savedAt": "2026-12-03T15:54:49.597Z",
+ "state": {
+  "v": 1,
+  "rev": 2,
+  "house": "Saphir",
+  "hero": "Nate",
+  "crest": {
+   "shape": "heater",
+   "division": "plain",
+   "c1": "#2453a6",
+   "c2": "#d9a933",
+   "charge": "hammer",
+   "marks": []
+  },
+  "hp": 20,
+  "maxHp": 20,
+  "gold": 430,
+  "inv": {},
+  "skills": {
+   "melee": 300,
+   "woodcutting": 0,
+   "mining": 0,
+   "farming": 0,
+   "brewing": 0,
+   "commerce": 0,
+   "smithing": 0,
+   "cooking": 0,
+   "fishing": 0,
+   "construction": 0,
+   "kinship": 0,
+   "romance": 0
+  },
+  "time": {
+   "day": 9,
+   "min": 480
+  },
+  "pos": {
+   "x": 592,
+   "y": 688
+  },
+  "owns": {},
+  "biz": {
+   "brewery": {
+    "grain": 0,
+    "ale": 0,
+    "progress": 0,
+    "upgrades": [],
+    "manager": false,
+    "staff": 0,
+    "ledger": null
+   }
+  },
+  "quests": {},
+  "stats": {
+   "sold": {},
+   "kills": {},
+   "earned": 0,
+   "played": 0
+  },
+  "profile": {
+   "originCity": "",
+   "path": null,
+   "pathAt": null,
+   "askAfter": 300
+  },
+  "flags": {
+   "redAxeTrial": true
+  },
+  "magic": {
+   "entries": [],
+   "known": [],
+   "active": null,
+   "cooldownUntil": {}
+  },
+  "markbook": {
+   "met": {}
+  },
+  "land": {
+   "plots": {}
+  },
+  "guilds": {
+   "redaxe": {
+    "joined": 1
+   },
+   "twinfangs": {
+    "joined": 1
+   }
+  },
+  "weapons": [
+   "axe",
+   "dual_blades"
+  ],
+  "equipped": "dual_blades",
+  "mana": 100,
+  "discovered": [],
+  "controls": {
+   "keys": {
+    "magic": "KeyZ",
+    "weapon": "KeyX",
+    "build": "KeyC",
+    "followers": "KeyJ",
+    "slotK": "KeyK",
+    "slotL": "KeyL"
+   },
+   "slots": {
+    "slotK": "terminal",
+    "slotL": "bag"
+   }
+  },
+  "deeds": [],
+  "crestBox": {
+   "awards": [
+    "combat:redaxe",
+    "combat:twinfangs"
+   ],
+   "legacyMarks": []
+  },
+  "addons": {
+   "preferences": {
+    "bards-and-music": false,
+    "followers-and-household": false
+   },
+   "progress": {}
+  },
+  "audio": {
+   "soundtrack": true,
+   "performances": true
+  },
+  "tips": {},
+  "familiar": {
+   "name": "Lumen",
+   "form": "orb"
+  },
+  "created": "2026-12-03T15:54:49.589Z",
+  "log": [
+   {
+    "at": "2026-12-03T15:54:49.589Z",
+    "day": 1,
+    "text": "House Saphir founded by Nate"
+   },
+   {
+    "at": "2026-12-03T15:54:49.596Z",
+    "day": 1,
+    "text": "Joined The Red Axe"
+   },
+   {
+    "at": "2026-12-03T15:54:49.596Z",
+    "day": 1,
+    "text": "Crest earned: Red Axe Initiate"
+   },
+   {
+    "at": "2026-12-03T15:54:49.596Z",
+    "day": 1,
+    "text": "Joined The Twin Fangs"
+   },
+   {
+    "at": "2026-12-03T15:54:49.596Z",
+    "day": 1,
+    "text": "Crest earned: Twin Fangs Recruit"
+   },
+   {
+    "at": "2026-12-03T15:54:49.596Z",
+    "day": 1,
+    "text": "Bought a axe for 45 gold"
+   },
+   {
+    "at": "2026-12-03T15:54:49.596Z",
+    "day": 1,
+    "text": "Bought a dual blades for 55 gold"
+   }
+  ]
+ }
+}

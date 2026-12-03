@@ -4,14 +4,14 @@ import fs from 'node:fs';
 import * as G from '../js/state.js';
 
 const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
-G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
+G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 G.setState(G.newState('Test', 'Hero', crest));
 const D = G.D;
 
-const W = D.weapons.weapons, combat = D.guilds.guilds.filter(g => g.kind === 'combat');
-assert.equal(W.length, 12, 'twelve weapons');
+const W = G.weaponsOfTier('ok'), combat = D.guilds.guilds.filter(g => g.kind === 'combat');
+assert.equal(W.length, 12, 'twelve ok weapons');
 assert.equal(new Set(W.map(w => w.guild)).size, 12, 'one weapon per guild');
 assert.equal(new Set(W.map(w => `${w.damage}/${w.cooldown}/${w.reach}`)).size >= 8, true, 'weapons feel different');
 for (const g of combat) assert.ok(W.find(w => w.guild === g.id), 'weapon for built guild ' + g.id);

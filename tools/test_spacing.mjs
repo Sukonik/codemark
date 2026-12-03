@@ -12,4 +12,18 @@ for (const a of npcs) {
   for (const b of npcs) if (a.id < b.id) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= MIN_NPC, `${a.id} is within ${MIN_NPC} tiles of ${b.id}`);
   for (const d of [...doors, ...signs]) assert.ok(Math.hypot(a.x - d.x, a.y - d.y) >= MIN_DOOR, `${a.id} is within ${MIN_DOOR} tiles of ${d.id}`);
 }
+// chests: open grass, two per town, clear of doors, signs, people and buildings
+const inRect = (x, y, r) => x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3];
+for (const c of W.chests) {
+  assert.equal(W.rows[c.y][c.x], '.', `${c.id} is on open grass`);
+  for (const d of [...doors, ...signs]) assert.ok(Math.hypot(c.x - d.x, c.y - d.y) >= 2, `${c.id} is too close to ${d.id}`);
+  for (const n of npcs) assert.ok(Math.hypot(c.x - n.x, c.y - n.y) >= 3, `${c.id} is too close to ${n.id}`);
+  for (const b of W.buildings) assert.ok(!(c.x >= b.x - 1 && c.x <= b.x + b.w && c.y >= b.y - 1 && c.y <= b.y + b.h), `${c.id} is inside ${b.id}`);
+}
+for (const p of ['emberwell', 'saltby', 'cairn']) assert.equal(W.chests.filter(c => inRect(c.x, c.y, W.places.find(q => q.id === p).rect)).length, 2, p + ' has two chests');
+// the troll: its cave and its beat sit on the hills road, outside every village
+const troll = W.spawns.find(s => s.enemy === 'troll'), cave = W.caves.find(c => c.id === troll.cave);
+for (const p of W.places) { const r = p.rect; assert.ok(troll.rect[2] < r[0] || troll.rect[0] > r[2] || troll.rect[3] < r[1] || troll.rect[1] > r[3], `the troll's beat touches ${p.id}`); }
+assert.ok(inRect(cave.mouth[0], cave.mouth[1], troll.rect), 'the cave mouth is on the troll beat'); assert.equal(W.rows[cave.mouth[1]][cave.mouth[0]], '.');
+const orange = W.spawns.find(s => s.enemy === 'orange_slime'); for (const p of W.places) { const r = p.rect; assert.ok(orange.rect[3] + orange.roam < r[1] || orange.rect[1] - orange.roam > r[3] || orange.rect[2] < r[0] || orange.rect[0] > r[2], `orange slimes could reach ${p.id}`); }
 console.log('Spacing tests passed: ' + npcs.length + ' people, none crowded.');

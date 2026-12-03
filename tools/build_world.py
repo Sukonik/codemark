@@ -227,6 +227,12 @@ world = {
     "pois": [
         {"id": "shrine", "name": "Shrine of the First Mark", "x": 58, "y": 20, "w": 2, "h": 2},
     ],
+    "caves": [{"id": "troll_cave", "name": "The Troll's Cave", "x": 90, "y": 45, "w": 2, "h": 2, "mouth": [92, 46]}],
+    "chests": [   # two per town, away from doors, people and plots (tools/test_spacing.mjs checks it)
+        {"id": "ch_emberwell_1", "x": 11, "y": 10}, {"id": "ch_emberwell_2", "x": 22, "y": 28},
+        {"id": "ch_saltby_1", "x": 84, "y": 12}, {"id": "ch_saltby_2", "x": 105, "y": 24},
+        {"id": "ch_cairn_1", "x": 73, "y": 59}, {"id": "ch_cairn_2", "x": 115, "y": 63},
+    ],
     "fires": [[69, 22]],
     "tents": camp_tents,
     "places": [
@@ -238,8 +244,8 @@ world = {
     "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72]],
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 58, 31], "max": 7},
-        {"enemy": "slime", "rect": [80, 26, 92, 38], "max": 3},
-        {"enemy": "slime", "rect": [90, 46, 98, 49], "max": 2},
+        {"enemy": "orange_slime", "rect": [92, 37, 96, 43], "max": 3, "roam": 3},   # the hills road; they sometimes wander further
+        {"enemy": "troll", "rect": [92, 36, 96, 49], "max": 1, "night": True, "cave": "troll_cave"},   # out at sunset and at night, never in a village
     ],
 }
 out = pathlib.Path(__file__).resolve().parent.parent / "data" / "world.json"

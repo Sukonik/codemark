@@ -7,6 +7,7 @@ export const KEYABLE = /^(Key[A-Z]|Digit[0-9])$/;
 
 export function keyLabel(code) { return !code ? 'None' : code.replace(/^Key/, '').replace(/^Digit/, ''); }
 export const actions = () => cfg().actions;
+export const isReserved = code => cfg().reserved.includes(code);
 export const slotTargets = () => cfg().slotTargets;
 
 // Returns { id, target? } for a pressed key, or null.
@@ -38,11 +39,11 @@ export function setSlot(slotId, target) {
 export function resetControls() { G.S.controls = structuredClone(cfg().defaults); return done('Controls reset to defaults.'); }
 function done(msg) { G.logEvent('Controls: ' + msg); G.autosave(); return { ok: true, msg }; }
 
-// "Move: Arrows · Act: Space or E · Magic: Z · ..." for the on-screen hint.
+// "Move: Arrows · Act: Space · Magic: Z · ..." for the on-screen hint.
 export function hintText() {
   const { keys, slots } = G.S.controls;
-  const bits = ['Move: WASD or arrows', 'Act: Space or E'];
+  const bits = ['Move: WASD or arrows', 'Act: Space'];
   for (const a of actions()) if (keys[a.id] && !(a.slot && slots[a.id] === 'none')) bits.push(`${a.slot ? slotTargets().find(t => t.id === slots[a.id]).label : a.label}: ${keyLabel(keys[a.id])}`);
-  bits.push('Menu: M');
+  bits.push('Menu: Esc');
   return bits.join(' · ');
 }

@@ -41,9 +41,9 @@
       "perk": {
         "damage": 1
       },
-      "perkText": "+1 damage while you wield an axe",
+      "perkText": "+1 damage while you wield an axe (the Red Axe heals you as you strike)",
       "crest": "combat:redaxe",
-      "weaponId": "axe"
+      "weaponId": "red_axe"
     },
     {
       "id": "twinfangs",
@@ -62,9 +62,9 @@
       "perk": {
         "doubleStrike": 0.15
       },
-      "perkText": "15% extra chance to strike twice while you wield dual blades",
+      "perkText": "15% extra chance to strike twice while you wield dual blades (Cyan Fangs can stun)",
       "crest": "combat:twinfangs",
-      "weaponId": "dual_blades"
+      "weaponId": "cyan_fangs"
     },
     {
       "id": "wayfinders",

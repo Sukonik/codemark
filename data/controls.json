@@ -6,7 +6,10 @@
       "build": "KeyC",
       "followers": "KeyJ",
       "slotK": "KeyK",
-      "slotL": "KeyL"
+      "slotL": "KeyI",
+      "wheel": "KeyQ",
+      "enhance": "KeyE",
+      "buffs": "KeyB"
     },
     "slots": {
       "slotK": "terminal",
@@ -36,15 +39,30 @@
     },
     {
       "id": "slotK",
-      "label": "Hotkey K",
+      "label": "Hotkey 1",
       "hint": "Your choice",
       "slot": true
     },
     {
       "id": "slotL",
-      "label": "Hotkey L",
+      "label": "Hotkey 2",
       "hint": "Your choice",
       "slot": true
+    },
+    {
+      "id": "wheel",
+      "label": "Weapon wheel",
+      "hint": "Open the weapon wheel and pick a weapon"
+    },
+    {
+      "id": "enhance",
+      "label": "Enhancements",
+      "hint": "Enchant weapons, armor and jewelry"
+    },
+    {
+      "id": "buffs",
+      "label": "Buffs",
+      "hint": "See the buffs on what you wear"
     }
   ],
   "slotTargets": [
@@ -91,13 +109,13 @@
   ],
   "reserved": [
     "Space",
-    "KeyE",
-    "KeyM",
+    "Enter",
+    "NumpadEnter",
+    "Escape",
     "KeyW",
     "KeyA",
     "KeyS",
     "KeyD",
-    "Escape",
     "ArrowUp",
     "ArrowDown",
     "ArrowLeft",

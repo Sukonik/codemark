@@ -10,11 +10,11 @@ export let D = null;       // loaded data
 export let S = null;       // current state
 const listeners = new Set();
 
-export function setData(d) { D = d; }
+export function setData(d) { D = d; dirty(); }
 export function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 export function emit(type, info) { for (const fn of listeners) fn(type, info); }
 export function setState(s) {
-  S = migrate(s);
+  S = migrate(s); dirty(); recalcMaxHp();
   syncCrestBox(S);
   S.magic.cooldownUntil = {};   // cooldowns are per session, never carried between devices
   const last = S.log[S.log.length - 1];
@@ -61,6 +61,16 @@ function defaults() {
     guilds: {},
     weapons: [],
     equipped: null,
+    favorites: [],
+    weaponsFound: [],
+    seenWeapons: [],
+    dropPity: 0,
+    chests: {},
+    enchants: {},
+    gear: { armor: null, jewelry: null },
+    gearOwned: [],
+    buffs: {},
+    prefs: { ramSaver: true, batterySaver: false },
     mana: D.magic?.mana?.max ?? 100,
     discovered: [],
     controls: structuredClone(D.controls?.defaults ?? { keys: {}, slots: {} }),
@@ -90,6 +100,15 @@ const MIGRATIONS = [
     for (const [id, quest] of [['oren', 'mark_remembers'], ['georgy', 'georgy_arrives']])
       if (q[quest] && !s.markbook.met[id]) s.markbook.met[id] = { first: day, last: day, affection: 0, today: 0, todayDay: 0 };
     if (q.georgy_arrives?.done) s.flags.markbookUpgrade = true;
+  },
+  s => { // rev 2 -> 3: keys. The Bag moves from L to I, and no key may do two jobs.
+    const c = s.controls, acts = D.controls?.actions || [], reserved = D.controls?.reserved || [];
+    if (c.slots.slotL === 'bag' && c.keys.slotL === 'KeyL') c.keys.slotL = 'KeyI';
+    const seen = new Set();   // actions earlier in the list keep their key; later duplicates (the new ones) go unbound
+    for (const a of acts) {
+      const k = c.keys[a.id]; if (!k) continue;
+      if (reserved.includes(k) || seen.has(k)) c.keys[a.id] = ''; else seen.add(k);
+    }
   },
 ];
 export function migrate(s) {
@@ -319,34 +338,215 @@ export function guildPerk(name) {
   }, 0);
 }
 
-// ---------- weapons (Arms & Smiths Update) ----------
-// Weapons are data (weapons.json). State keeps S.weapons (owned ids) and S.equipped (one id or null = fists).
-export const weaponDef = id => (D.weapons?.weapons || []).find(w => w.id === id);
+// ---------- weapons, gear, buffs and enchanting (Mobs 1 & Weapons 3) ----------
+// Weapons are data (weapons.json). Twelve families, up to four versions each: ok, epic, super and guild.
+// State keeps S.weapons (owned ids), S.equipped (one id or null = fists) and S.favorites (the wheel).
+// A version's stats come from its family's ok record times the tier multiplier, so they cannot drift.
+const TIERS = () => D.weapons?.tiers || {};
+let wcache = null;   // derived weapon records, rebuilt when data or enchants change
+const dirty = () => { wcache = null; };
+function wlist() {
+  if (wcache) return wcache;
+  const recs = D.weapons?.weapons || [], fam = id => recs.find(w => w.id === id && (w.tier || 'ok') === 'ok');
+  wcache = new Map();
+  for (const r of recs) {
+    const tier = r.tier || 'ok', base = fam(r.family || r.id) || r, mult = TIERS()[tier]?.mult || 1;
+    const def = { ...base, ...r, tier, family: base.id, damage: tier === 'ok' ? base.damage : Math.ceil(base.damage * mult) };
+    if (tier !== 'ok') { delete def.price; def.source = r.source || (tier === 'guild' ? { kind: 'join', ref: base.guild } : tier === 'super' ? { kind: 'chest' } : { kind: 'drop' }); }
+    else def.source = r.source || { kind: 'forge' };
+    wcache.set(def.id, def);
+  }
+  return wcache;
+}
+export const weaponDef = id => wlist().get(id);
+export const weaponsOfTier = tier => [...wlist().values()].filter(w => w.tier === tier);
 export const FISTS = () => D.weapons?.fists || { id: 'fists', name: 'Fists', damage: 1, cooldown: 380, reach: 46 };
-export const equippedWeapon = () => (S.equipped && S.weapons.includes(S.equipped) && weaponDef(S.equipped)) || FISTS();
+export const enchantLevel = id => S.enchants?.[id] || 0;
+const equipCache = { id: undefined, lvl: -1, def: null };
+// The wielded weapon with its enchant bonus applied. Cached so combat code can call it every frame.
+export function equippedWeapon() {
+  const id = S.equipped && S.weapons.includes(S.equipped) ? S.equipped : null, lvl = id ? enchantLevel(id) : 0;
+  if (equipCache.id === id && equipCache.lvl === lvl && equipCache.def && equipCache.data === D) return equipCache.def;
+  const base = (id && weaponDef(id)) || FISTS();
+  equipCache.id = id; equipCache.lvl = lvl; equipCache.data = D;
+  equipCache.def = lvl ? { ...base, damage: base.damage + lvl * (D.enchant?.per?.weapon?.damage || 1) } : base;
+  return equipCache.def;
+}
 export const weaponGather = skill => equippedWeapon().gather?.[skill] || 0;
 export const doubleChance = () => (equippedWeapon().double || 0) + guildPerk('doubleStrike');
+
+// Add a weapon to the kit. A copy you already own turns into a little gold.
+export function giveWeapon(id, how = 'found') {
+  const w = weaponDef(id); if (!w) return { ok: false };
+  if (S.weapons.includes(id)) { const g = Math.max(3, Math.round((w.price || 40) / 4)); S.gold += g; emit('gold'); return { ok: true, dup: true, gold: g, w }; }
+  S.weapons.push(id); if (how !== 'bought' && !S.weaponsFound.includes(id)) S.weaponsFound.push(id);
+  if (!S.equipped) S.equipped = id;
+  logEvent(`Got the ${w.name}`); emit('inv'); autosave();
+  return { ok: true, dup: false, w };
+}
 export function buyWeapon(id) {
   const w = weaponDef(id);
-  if (!w) return { ok: false, msg: 'No such weapon.' };
+  if (!w || !w.price) return { ok: false, msg: 'No such weapon.' };
   if (S.weapons.includes(id)) return { ok: false, msg: 'You already own it.' };
   if (S.gold < w.price) return { ok: false, msg: `Needs ${w.price} gold.` };
-  S.gold -= w.price; S.weapons.push(id);
-  if (!S.equipped) S.equipped = id;
-  logEvent(`Bought a ${w.name.toLowerCase()} for ${w.price} gold`); emit('inv'); autosave();
+  S.gold -= w.price; giveWeapon(id, 'bought');
+  logEvent(`Bought a ${w.name.toLowerCase()} for ${w.price} gold`);
   return { ok: true, msg: `You bought the ${w.name.toLowerCase()}.` };
 }
 export function equipWeapon(id) {
   if (id && !S.weapons.includes(id)) return false;
-  S.equipped = id || null; emit('inv'); autosave(); return true;
+  S.equipped = id || null; if (id) S.seenWeapons = [...new Set([...(S.seenWeapons || []), id])]; dirty(); emit('inv'); autosave(); return true;
 }
-// Melee damage for one hit: weapon base, a little from melee level, a 50% bonus point, the guild perk.
+export function toggleFavorite(id) {
+  if (!S.weapons.includes(id)) return false;
+  const i = S.favorites.indexOf(id); if (i >= 0) S.favorites.splice(i, 1); else S.favorites.push(id);
+  emit('inv'); autosave(); return true;
+}
+// The weapon wheel: favorites first, then what you own, the wielded one always included. Up to 8 slices.
+export function wheelWeapons() {
+  const ids = [...S.favorites.filter(i => S.weapons.includes(i)), ...S.weapons.filter(i => !S.favorites.includes(i))];
+  const out = ids.slice(0, 8); if (S.equipped && S.weapons.includes(S.equipped) && !out.includes(S.equipped)) out[out.length - 1] = S.equipped;
+  return out;
+}
+export const isNewWeapon = id => !(S.seenWeapons || []).includes(id) && S.weapons.includes(id);
+
+// Melee damage for one hit: weapon base (enchants included), a little from melee level, a 50% bonus point, perks and gear.
 export function weaponDamage(rnd = Math.random) {
   const w = equippedWeapon();
-  let d = w.damage + Math.floor(skillLevel('melee') / 3) + (rnd() < 0.5 ? 1 : 0) + guildPerk('damage');
+  let d = w.damage + Math.floor(skillLevel('melee') / 3) + (rnd() < 0.5 ? 1 : 0) + guildPerk('damage') + gearStat('damage');
   let crit = false;
   if (w.crit && rnd() < w.crit) { d *= 2; crit = true; }
   return { dmg: d, crit };
+}
+
+// ----- buffs -----
+const BK = k => D.buffs?.kinds?.[k];
+export function buffValue(b, level = 0) { const k = BK(b.kind); if (!k) return 0; const base = b.base ?? k.base, step = b.step ?? k.step ?? 0, max = b.max ?? k.max ?? Infinity; return Math.min(max, base + step * level); }
+export function buffText(b, level = 0) { const k = BK(b.kind); return k ? k.text.replace('{v}', buffValue(b, level)).replace('{c}', b.chance ?? k.chance ?? 100) : ''; }
+export const buffName = b => BK(b.kind)?.name || b.kind;
+const asBuff = x => typeof x === 'string' ? { kind: x } : x;
+// Every buff active right now: from the weapon, the armor and the jewelry you wear.
+export function activeBuffs() {
+  const out = [], w = equippedWeapon();
+  if (w.buff) { const b = asBuff(w.buff), lv = enchantLevel(w.id); out.push({ from: w.name, ...b, level: lv, v: buffValue(b, lv), name: buffName(b), text: buffText(b, lv) }); }
+  for (const slot of ['armor', 'jewelry']) {
+    const id = S.gear[slot], g = id && gearDef(id), b = id && S.buffs[id]; if (!g || !b) continue;
+    const lv = enchantLevel(id); out.push({ from: g.name, ...b, level: lv, v: buffValue(b, lv), name: buffName(b), text: buffText(b, lv) });
+  }
+  return out;
+}
+export function buffTotal(kind) { let t = 0; for (const b of activeBuffs()) if (b.kind === kind) t += b.v; return t; }
+export const stunChance = () => { const b = activeBuffs().find(x => x.kind === 'stun'); return b ? (b.chance ?? BK('stun').chance ?? 20) / 100 : 0; };
+export const luckBonus = () => buffTotal('luck') / 100;
+export const damageTakenFactor = () => (1 - armorDefense() / 100) * (1 - buffTotal('resist') / 100);
+
+// ----- gear (armor and jewelry) -----
+export const gearDef = id => (D.gear?.gear || []).find(g => g.id === id);
+export function giveGear(id) {
+  const g = gearDef(id); if (!g) return { ok: false };
+  if (S.gearOwned.includes(id)) { const gold = 10; S.gold += gold; emit('gold'); return { ok: true, dup: true, gold, g }; }
+  S.gearOwned.push(id);
+  if (!S.buffs[id]) S.buffs[id] = { kind: (D.buffs?.random || ['resist'])[Math.floor(Math.random() * (D.buffs?.random?.length || 1))] };
+  if (!S.gear[g.slot]) { S.gear[g.slot] = id; recalcMaxHp(); }
+  logEvent(`Got the ${g.name}`); emit('inv'); autosave(); return { ok: true, dup: false, g };
+}
+export function buyGear(id) {
+  const g = gearDef(id); if (!g?.price) return { ok: false, msg: 'Not for sale.' };
+  if (S.gearOwned.includes(id)) return { ok: false, msg: 'You already own it.' };
+  if (S.gold < g.price) return { ok: false, msg: `Needs ${g.price} gold.` };
+  S.gold -= g.price; giveGear(id); return { ok: true, msg: `You bought the ${g.name}.` };
+}
+export function equipGear(id) {
+  const g = id && gearDef(id); if (!g || !S.gearOwned.includes(id)) return false;
+  S.gear[g.slot] = id; recalcMaxHp(); emit('inv'); autosave(); return true;
+}
+export function unequipGear(slot) { S.gear[slot] = null; recalcMaxHp(); emit('inv'); autosave(); }
+export function armorDefense() {
+  const id = S.gear.armor, g = id && gearDef(id); if (!g) return 0;
+  return Math.min(80, (g.defense || 0) + enchantLevel(id) * (D.enchant?.per?.armor?.defense || 3));
+}
+export function gearStat(stat) {
+  const id = S.gear?.jewelry, g = id && gearDef(id); if (!g?.stat?.[stat]) return 0;
+  return g.stat[stat] + enchantLevel(id) * (D.enchant?.per?.jewelry?.stat || 1);
+}
+// Max health is derived, so it can never drift: 20, +10 for every guild joined, plus jewelry.
+export function recalcMaxHp() {
+  const before = S.maxHp, v = 20 + 10 * Object.keys(S.guilds).length + gearStat('maxHp');
+  S.maxHp = v; if (S.hp > v) S.hp = v;
+  return v - before;
+}
+
+// ----- enchanting (Enhancements, E) -----
+// Anything you own can be enchanted: a weapon, a piece of armor or a piece of jewelry.
+export function enchantable() {
+  return [
+    ...S.weapons.map(id => ({ id, kind: 'weapon', def: weaponDef(id) })),
+    ...S.gearOwned.map(id => ({ id, kind: gearDef(id)?.slot, def: gearDef(id) })),
+  ].filter(x => x.def);
+}
+export const enchantCap = def => D.enchant?.cap?.[def.tier || 'ok'] ?? 3;
+export const enchantCost = id => { const c = D.enchant?.cost || [1]; return c[Math.min(enchantLevel(id), c.length - 1)]; };
+export function enchantWhy(id) {
+  const def = weaponDef(id) || gearDef(id); if (!def) return 'Not an item you own';
+  if (enchantLevel(id) >= enchantCap(def)) return 'At the highest level for its tier';
+  const stone = D.enchant?.item || 'buzzstone', n = enchantCost(id);
+  if ((S.inv[stone] || 0) < n) return `Needs ${n} buzzstone${n > 1 ? 's' : ''}`;
+  return '';
+}
+export function enchant(id) {
+  const why = enchantWhy(id); if (why) return { ok: false, msg: why };
+  take(D.enchant?.item || 'buzzstone', enchantCost(id));
+  S.enchants[id] = enchantLevel(id) + 1; dirty(); recalcMaxHp();
+  const def = weaponDef(id) || gearDef(id); logEvent(`Enchanted the ${def.name} to +${S.enchants[id]}`);
+  emit('inv'); autosave(); return { ok: true, msg: `${def.name} is now +${S.enchants[id]}.`, level: S.enchants[id] };
+}
+
+export function setPref(k, v) { if (!(k in S.prefs)) return false; S.prefs[k] = !!v; emit('prefs', { k, v: !!v }); autosave(); return true; }
+
+// ----- chests (2 per town) and enemy drops -----
+export const chestsHere = () => (D.world.chests || []);
+const pick = (list, rnd) => { let r = rnd() * list.reduce((a, c) => a + (c.w ?? 1), 0); for (const c of list) { r -= (c.w ?? 1); if (r <= 0) return c; } return list[list.length - 1]; };
+const between = (n, rnd) => n[0] + Math.floor(rnd() * (n[1] - n[0] + 1));
+// One loot roll, as a plain description: { kind: 'weapon'|'gear'|'item'|'gold', id|n }. Pure, so tests can seed it.
+export function rollLoot(table, rnd = Math.random, extra = 0) {
+  const e = pick(table, rnd);
+  if (e.kind === 'ok' || e.kind === 'epic' || e.kind === 'super') { const l = weaponsOfTier(e.kind); return { kind: 'weapon', tier: e.kind, id: l[Math.floor(rnd() * l.length)].id }; }
+  if (e.kind === 'buzzstone') return { kind: 'item', id: 'buzzstone', n: e.n ? between(e.n, rnd) : 1 };
+  if (e.kind === 'gold') return { kind: 'gold', n: between(e.n || [5, 15], rnd) };
+  if (e.kind === 'gear') { const l = D.gear.gear; return { kind: 'gear', id: l[Math.floor(rnd() * l.length)].id }; }
+  return { kind: 'gold', n: 5 };
+}
+export function claimLoot(l) {
+  if (l.kind === 'weapon') { const r = giveWeapon(l.id); return { ...l, ...r, label: r.dup ? `${weaponDef(l.id).name} again: +${r.gold} gold` : `Found: ${weaponDef(l.id).name}` }; }
+  if (l.kind === 'gear') { const r = giveGear(l.id); return { ...l, ...r, label: r.dup ? `${gearDef(l.id).name} again: +${r.gold} gold` : `Found: ${gearDef(l.id).name}` }; }
+  if (l.kind === 'item') { give(l.id, l.n); return { ...l, label: `+${l.n} ${item(l.id).name}` }; }
+  S.gold += l.n; emit('gold'); return { ...l, label: `+${l.n} gold` };
+}
+export function chestLoot(rnd = Math.random) {
+  const c = D.chests || { superOneIn: 20, table: [] };
+  if (rnd() < 1 / c.superOneIn) { const l = weaponsOfTier('super'); return { kind: 'weapon', tier: 'super', id: l[Math.floor(rnd() * l.length)].id }; }
+  return rollLoot(c.table, rnd);
+}
+export function openChest(id, rnd = Math.random) {
+  if (!D.world.chests?.some(c => c.id === id)) return null;
+  if (S.chests[id]) return { already: true };
+  const loot = chestLoot(rnd); S.chests[id] = { day: S.time.day, loot: loot.kind === 'weapon' ? loot.id : loot.kind };   // stored so a reload never rerolls
+  const res = claimLoot(loot); logEvent(`Opened a chest: ${res.label}`); emit('inv'); autosave(); return res;
+}
+// Buzzstones can be mined where a resource names them as a bonus (the Gloomwilds, once that region exists). Rare.
+export function miningBonus(cfg, rnd = Math.random) {
+  const b = cfg.bonus; if (!b || placeNow() !== b.place) return null;
+  return rnd() < b.chance * (1 + luckBonus()) ? b.item : null;
+}
+export const enemyDef = id => { const e = D.items.enemies[id]; return e?.like ? { ...D.items.enemies[e.like], ...e } : e; };
+// One kill. Most kills drop nothing; every ~10th does (a pity counter ends a dry streak). Returns a loot description or null.
+export function rollKillDrop(enemyId, rnd = Math.random) {
+  const d = enemyDef(enemyId)?.drops; if (!d) return null;
+  S.dropPity = (S.dropPity || 0) + 1;
+  const p = Math.min(1, (1 / d.every) * (1 + luckBonus()));
+  if (!(S.dropPity >= d.every * 2.5 || rnd() < p)) return null;
+  S.dropPity = 0;
+  return rollLoot(d.table, rnd);
 }
 export function plotWhy(def) {   // why this plot can't be bought right now, or '' when it can
   if (S.land.plots[def.id]) return 'Already yours';
@@ -411,6 +611,8 @@ export function joinGuild(id) {
   S.gold -= g.join?.gold || 0;
   S.guilds[id] = { joined: S.time.day };
   logEvent(`Joined ${g.name}`);
+  const gained = recalcMaxHp(); S.hp = Math.min(S.maxHp, S.hp + Math.max(0, gained));   // +10 health for every guild
+  if (g.weaponId) giveWeapon(g.weaponId, 'join');
   if (g.crest) grantCrest(g.crest);
   emit('gold'); emit('guild', g); checkDeeds(); autosave(); return true;
 }
@@ -419,6 +621,7 @@ export function joinGuild(id) {
 // Rooms are data: a shop config can carry rooms[] with kind rest, night or bath.
 export const roomsOf = shopId => D.biz.shops[shopId]?.rooms || [];
 export function roomFee(room) { return room.free || (room.freeFor && S.guilds[room.freeFor]) ? 0 : room.fee; }
+export const isTrollTime = () => { const h = S.time.min / 60; return h >= 18 || h < 6; };
 export const isEvening = () => { const h = S.time.min / 60; return h >= 18 || h < 5; };
 export function roomWhy(room) {
   if (room.kind === 'night' && room.after && !isEvening()) return `Open after ${room.after - 12} pm`;

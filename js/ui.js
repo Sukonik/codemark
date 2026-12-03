@@ -5,6 +5,7 @@ import { crestSVG, ICONS } from './crest.js';
 import * as C from './controls.js';
 import { runCommand } from './terminal.js';
 import { VERSION, VERSION_NAME, ARCHIVE, VERSIONS_URL } from './version.js';
+import { weaponIconURL } from './textures.js';
 import { initPress, wireTabs, dialogOpen, dialogClose } from './royal.js';
 
 const $ = id => document.getElementById(id);
@@ -18,7 +19,7 @@ export const UI = {
   onAction: null,
   cast: null,   // set by the world: cast(id) -> lines
   handlers: {},
-  busy() { return !$('dialog').hidden || !$('sheet').hidden; },
+  busy() { return !$('dialog').hidden || !$('sheet').hidden || !$('wheel').hidden; },
 };
 
 // ---------- title ----------
@@ -115,6 +116,7 @@ export function startHud() {
   document.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => openMenu(b.dataset.tab); });
   $('btnAction').onclick = () => UI.onAction && UI.onAction();
   $('btnCast').onclick = () => UI.onCast && UI.onCast();
+  $('btnWeapon').onclick = () => openWheel();
   $('sheetClose').onclick = closeSheet;
   $('sheet').onclick = e => { if (e.target.id === 'sheet') closeSheet(); };
   $('dialog').onclick = () => advanceDialog();
@@ -128,6 +130,7 @@ export function refreshHud() {
   $('hpBar').style.width = (100 * S.hp / S.maxHp) + '%';
   $('hpText').textContent = `${Math.ceil(S.hp)} / ${S.maxHp}`;
   $('hudGold').textContent = S.gold + ' gold';
+  refreshWeaponIcon();
   refreshClock();
   refreshMana();
   refreshQuest();
@@ -221,7 +224,7 @@ function openSheet(title, tabs, active) {
   $('sheet').hidden = false; renderSheet();
   if (!wasOpen) dialogOpen($('sheet'), document.querySelector('.sheet-card'), $('sheetTitle'), $('tab-' + sheet.active) || $('sheetClose'));
 }
-export function closeSheet() { const was = !!sheet; sheet = null; $('sheet').hidden = true; if (was) dialogClose(); }
+export function closeSheet() { closeWheel(); const was = !!sheet; sheet = null; $('sheet').hidden = true; if (was) dialogClose(); }
 export function renderSheet() {
   if (!sheet) return;
   const body = $('sheetBody'), keep = sheet.shown === sheet.active ? body.scrollTop : 0;   // same tab: keep your place
@@ -355,6 +358,9 @@ export function openTab(id) {
 export function hotkey(r) {
   if (r.id === 'followers') return openTab('companions');
   if (r.id === 'build') return openConstruction();
+  if (r.id === 'wheel') return openWheel();
+  if (r.id === 'enhance') return openEnhance();
+  if (r.id === 'buffs') return openBuffs();
   if (r.id === 'slotK' || r.id === 'slotL') {
     if (r.target === 'none') return;
     if (r.target === 'eat') { const f = Object.keys(G.S.inv).find(k => G.S.inv[k] > 0 && G.item(k)?.use?.heal); return f ? eatItem(f) : toast('You have nothing to eat.'); }
@@ -366,11 +372,13 @@ export function openMenu(active) {
   openSheet('House ' + G.S.house, [
     { id: 'skills', label: 'Skills', render: renderSkills },
     { id: 'bag', label: 'Bag', render: renderBag, bind: bindBag },
+    { id: 'weapons', label: 'Weapons', render: renderWeapons, bind: bindWeapons },
     { id: 'quests', label: 'Quests', render: renderQuests },
     { id: 'markbook', label: 'MarkBook', render: renderMarkBook, bind: bindMarkBook },
     { id: 'crest', label: 'Crests', render: renderCrest },
     { id: 'land', label: 'Land', render: renderLand, bind: bindLand },
     { id: 'guilds', label: 'Guilds', render: renderGuilds },
+    { id: 'settings', label: 'Settings', render: renderSettings, bind: bindSettings },
     ...(G.hasJumpDrive() ? [
       { id: 'profile', label: 'Profile', render: renderProfile, bind: bindProfile },
       { id: 'terminal', label: 'Terminal', render: renderTerminal, bind: bindTerminal },
@@ -439,6 +447,13 @@ function bindControls(body) {
     if (e.target.dataset.slot) redo(C.setSlot(e.target.dataset.slot, e.target.value).msg);
   };
 }
+// A focused HUD button must never react to Space or Enter: those belong to Act. (This was opening the menu at random.)
+document.addEventListener('keydown', e => {
+  if (e.code !== 'Space' && e.code !== 'Enter' && e.code !== 'NumpadEnter') return;
+  const b = e.target.closest?.('button, a, [role="button"]');
+  if (b && !b.closest('#sheet, #dialog, #title, #creator')) { e.preventDefault(); b.blur(); }
+}, true);
+document.addEventListener('pointerup', e => { const b = e.target.closest?.('button'); if (b && !b.closest('#sheet, #dialog, #title, #creator')) setTimeout(() => b.blur(), 0); }, true);
 // While a key button is waiting, the next key press becomes the binding.
 document.addEventListener('keydown', e => {
   if (!rebinding) return;
@@ -655,16 +670,23 @@ export function openForge(id) {
     id: 'forge', label: 'Weapons',
     render: () => {
       const S = G.S;
-      const rows = G.D.weapons.weapons.map(w => {
+      const rows = G.weaponsOfTier('ok').map(w => {
         const own = S.weapons.includes(w.id), on = G.equippedWeapon().id === w.id;
         const btn = on ? '<span class="tag-planned">Wielded</span>' : own ? `<button data-equip="${w.id}">Equip</button>` : `<button data-buyw="${w.id}" ${S.gold >= w.price ? '' : 'disabled'}>${w.price} gold</button>`;
         const joined = S.guilds[w.guild] ? ' · you are a member' : '';
         return `<li class="row"><span class="dot" style="background:${w.color}"></span><span class="grow"><b>${esc(w.name)}</b><small>${esc(w.guildName)}${joined} · ${esc(weaponLine(w))}<br>${esc(w.blurb)}</small></span>${btn}</li>`;
       }).join('');
-      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><ul class="list">${rows}</ul><p class="note">A guild's perk works only while you wield that guild's own weapon. Equip from here or from your Bag.</p>`;
+      const armor = G.D.gear.gear.filter(g => g.price).map(g => {
+        const own = S.gearOwned.includes(g.id), on = S.gear[g.slot] === g.id;
+        const btn = on ? '<span class="tag-planned">Worn</span>' : own ? `<button data-wear="${g.id}">Wear</button>` : `<button data-buyg="${g.id}" ${S.gold >= g.price ? '' : 'disabled'}>${g.price} gold</button>`;
+        return `<li class="row"><span class="dot" style="background:${g.color}"></span><span class="grow"><b>${esc(g.name)}</b><small>Armor · blocks ${g.defense}% of damage</small></span>${btn}</li>`;
+      }).join('');
+      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><h3 class="section">Weapons</h3><ul class="list">${rows}</ul><h3 class="section">Armor</h3><ul class="list">${armor}</ul><p class="note">Better weapons, armor and jewelry are found in chests and dropped by enemies. Spend buzzstones at Enhancements (${C.keyLabel(G.S.controls.keys.enhance)}). A guild's perk works only while you wield that guild's own weapon. Equip from here or from your Bag.</p>`;
     },
     bind: body => body.onclick = e => {
-      const bw = e.target.closest('[data-buyw]'), eq = e.target.closest('[data-equip]');
+      const bw = e.target.closest('[data-buyw]'), eq = e.target.closest('[data-equip]'), bg = e.target.closest('[data-buyg]'), wr = e.target.closest('[data-wear]');
+      if (bg) { const r = G.buyGear(bg.dataset.buyg); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); }
+      if (wr) { G.equipGear(wr.dataset.wear); refreshHud(); renderSheet(); }
       if (bw) { const r = G.buyWeapon(bw.dataset.buyw); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); }
       if (eq) { G.equipWeapon(eq.dataset.equip); renderSheet(); }
     },
@@ -836,3 +858,113 @@ export function openHome(name) {
     },
   }]);
 }
+
+// ---------- weapons, wheel, enhancements, buffs, settings (Mobs 1 & Weapons 3) ----------
+const tierOf = w => G.D.weapons.tiers[w.tier];
+const wIcon = w => `<img class="wicon" alt="" src="${weaponIconURL(w)}">`;
+function weaponStats(w) {
+  const dmg = w.damage + (G.enchantLevel(w.id) * (G.D.enchant?.per?.weapon?.damage || 1));
+  const bits = [`${dmg} damage`, `${(w.cooldown / 1000).toFixed(2).replace(/0$/, '')}s swing`];
+  if (w.ranged) bits.push('ranged'); else if (w.reach >= 62) bits.push('long reach');
+  if (G.enchantLevel(w.id)) bits.push('+' + G.enchantLevel(w.id));
+  return bits.join(' · ');
+}
+export function refreshWeaponIcon() {
+  const b = $('btnWeapon'), img = $('weaponIcon'); if (!b || !G.S) return;
+  const w = G.equippedWeapon(), src = weaponIconURL(w.id === 'fists' ? { ...w, type: 'fists', color: '#d9b38c' } : w);
+  if (img.getAttribute('src') !== src) img.src = src;
+  b.style.setProperty('--tier', (G.D.weapons.tiers[w.tier || 'ok']?.color) || '#9fa8a4');
+  b.title = w.name; b.setAttribute('aria-label', `Weapon wheel. Wielding ${w.name}`);
+}
+function renderWeapons() {
+  const S = G.S, tiers = G.D.weapons.tiers, order = tiers.order, cur = G.equippedWeapon();
+  const k = id => C.keyLabel(S.controls.keys[id]);
+  const head = `<div class="btns"><button data-open="enhance">Enhancements (${k('enhance')})</button><button data-open="buffs" class="ghost">Buffs (${k('buffs')})</button><button data-open="wheel" class="ghost">Weapon wheel (${k('wheel')})</button></div>`;
+  const owned = order.map(t => {
+    const list = S.weapons.map(G.weaponDef).filter(w => w && w.tier === t); if (!list.length) return '';
+    return `<h3 class="section">${esc(tiers[t].label)} weapons</h3><ul class="list">` + list.map(w => `<li class="row" style="--tier:${tiers[t].color}">${wIcon(w)}<span class="grow"><b>${esc(w.name)}</b><span class="tier-chip">${esc(tiers[t].label)}</span>${G.isNewWeapon(w.id) ? '<span class="tier-chip" style="background:#e8c15a">New</span>' : ''}<br><small>${esc(weaponStats(w))}${w.buff ? '<br>' + esc(G.buffName(typeof w.buff === 'string' ? { kind: w.buff } : w.buff) + ': ' + G.buffText(typeof w.buff === 'string' ? { kind: w.buff } : w.buff, G.enchantLevel(w.id))) : ''}</small></span><button class="fav ${S.favorites.includes(w.id) ? 'on' : ''}" data-fav="${w.id}" aria-label="Favorite ${esc(w.name)}">${S.favorites.includes(w.id) ? '★' : '☆'}</button>${cur.id === w.id ? '<span class="tag-planned">Wielded</span>' : `<button data-equip="${w.id}">Equip</button>`}</li>`).join('') + '</ul>';
+  }).join('');
+  const fists = `<ul class="list"><li class="row"><span class="grow"><b>Fists</b><small>${esc(weaponStats(G.FISTS()))}</small></span>${cur.id === 'fists' ? '<span class="tag-planned">Wielded</span>' : '<button data-equip="none">Bare hands</button>'}</li></ul>`;
+  const gear = ['armor', 'jewelry'].map(slot => {
+    const own = S.gearOwned.map(G.gearDef).filter(g => g.slot === slot), on = S.gear[slot];
+    return `<h3 class="section">${slot === 'armor' ? 'Armor' : 'Jewelry'}</h3>` + (own.length ? '<ul class="list">' + own.map(g => { const b = S.buffs[g.id], lv = G.enchantLevel(g.id);
+      return `<li class="row" style="--tier:${tiers[g.tier || 'ok'].color}"><span class="dot" style="background:${g.color}"></span><span class="grow"><b>${esc(g.name)}</b><span class="tier-chip">${esc(tiers[g.tier || 'ok'].label)}</span><br><small>${g.defense ? `blocks ${g.defense + lv * (G.D.enchant.per.armor.defense)}%` : Object.entries(g.stat).map(([s, n]) => `+${n + lv * G.D.enchant.per.jewelry.stat} ${s === 'maxHp' ? 'health' : s}`).join(', ')}${lv ? ` · +${lv}` : ''}${b ? '<br>' + esc(G.buffName(b) + ': ' + G.buffText(b, lv)) : ''}</small></span>${on === g.id ? `<button class="ghost" data-unwear="${slot}">Take off</button>` : `<button data-wear="${g.id}">Wear</button>`}</li>`; }).join('') + '</ul>' : '<p class="note">None yet. Armor is sold at forges; better pieces turn up in chests.</p>');
+  }).join('');
+  const missing = order.map(t => {
+    const list = G.weaponsOfTier(t).filter(w => !S.weapons.includes(w.id)); if (!list.length) return '';
+    const src = w => w.source.kind === 'forge' ? `Sold at forges in Saltby and Cairn for ${w.price} gold` : w.source.kind === 'chest' ? 'Found in scattered chests (about 1 in 20)' : w.source.kind === 'join' ? `Join ${esc(G.D.guilds.guilds.find(g => g.id === w.source.ref)?.name || 'its guild')}` : 'Dropped by slimes and trolls (rare)';
+    return `<details class="find"><summary>${esc(tiers[t].label)} (${list.length} to find)</summary><ul class="list">${list.map(w => `<li class="row">${wIcon(w)}<span class="grow"><b>${esc(w.name)}</b><small>${src(w)}</small></span></li>`).join('')}</ul></details>`;
+  }).join('');
+  return head + owned + fists + gear + `<h3 class="section">Find more weapons</h3>${missing}`;
+}
+function bindWeapons(body) {
+  body.onclick = e => {
+    const el = e.target.closest('[data-equip],[data-fav],[data-wear],[data-unwear],[data-open]'); if (!el) return;
+    if (el.dataset.equip !== undefined) G.equipWeapon(el.dataset.equip === 'none' ? null : el.dataset.equip);
+    else if (el.dataset.fav) G.toggleFavorite(el.dataset.fav);
+    else if (el.dataset.wear) G.equipGear(el.dataset.wear);
+    else if (el.dataset.unwear) G.unequipGear(el.dataset.unwear);
+    else if (el.dataset.open) { closeSheet(); return ({ enhance: openEnhance, buffs: openBuffs, wheel: openWheel })[el.dataset.open](); }
+    refreshHud(); renderSheet();
+  };
+}
+
+export function openEnhance() {
+  openSheet('Enhancements', [{
+    id: 'enh', label: 'Enhancements',
+    render: () => {
+      const S = G.S, stones = S.inv[G.D.enchant.item] || 0, tiers = G.D.weapons.tiers;
+      const rows = G.enchantable().map(({ id, kind, def }) => { const lv = G.enchantLevel(id), cap = G.enchantCap(def), why = G.enchantWhy(id), cost = G.enchantCost(id);
+        const gain = kind === 'weapon' ? `+${G.D.enchant.per.weapon.damage} damage` : kind === 'armor' ? `+${G.D.enchant.per.armor.defense}% blocked` : `+${G.D.enchant.per.jewelry.stat} to its bonus`;
+        return `<li class="row" style="--tier:${tiers[def.tier || 'ok'].color}">${kind === 'weapon' ? wIcon(def) : `<span class="dot" style="background:${def.color}"></span>`}<span class="grow"><b>${esc(def.name)}</b><span class="tier-chip">${esc(tiers[def.tier || 'ok'].label)}</span><br><small>Level ${lv} of ${cap}${lv < cap ? ` · next: ${gain}, ${cost} buzzstone${cost > 1 ? 's' : ''}` : ''}</small></span><button data-ench="${id}" ${why ? 'disabled' : ''}>${lv >= cap ? 'Max' : 'Enchant'}</button></li>`; }).join('');
+      return `<p>Buzzstones: <b>${stones}</b>. They drop from enemies, turn up in chests, and are mined (rarely) in the Gloomwilds.</p>${rows ? `<ul class="list">${rows}</ul>` : '<p class="empty">You own nothing to enchant yet. Buy a weapon at a forge.</p>'}<p class="note">Enchantments make weapons hit harder, armor block more and jewelry stronger, and they strengthen the buffs on the item too.</p>`;
+    },
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-ench]'); if (!b) return; const r = G.enchant(b.dataset.ench); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); },
+  }]);
+}
+export function openBuffs() {
+  openSheet('Buffs', [{
+    id: 'buffs', label: 'Buffs',
+    render: () => {
+      const list = G.activeBuffs();
+      const rows = list.map(b => `<li class="row"><span class="grow"><b>${esc(b.name)}</b><small>${esc(b.text)}<br>From your ${esc(b.from)}${b.level ? ` (+${b.level})` : ''}</small></span></li>`).join('');
+      const armor = G.armorDefense();
+      return `${rows ? `<ul class="list">${rows}</ul>` : '<p class="empty">No buffs right now. Guild, epic and super weapons carry one, and so does most armor and jewelry.</p>'}<ul class="list"><li class="row"><span class="grow"><b>Armor</b><small>Blocks ${armor}% of damage</small></span></li><li class="row"><span class="grow"><b>Health</b><small>${G.S.maxHp} (20, +10 for each of your ${Object.keys(G.S.guilds).length} guild${Object.keys(G.S.guilds).length === 1 ? '' : 's'}${G.gearStat('maxHp') ? `, +${G.gearStat('maxHp')} from jewelry` : ''})</small></span></li></ul><p class="note">Buffs rise as you enchant the item that carries them.</p>`;
+    },
+  }]);
+}
+
+// The weapon wheel: hold the key and release on a slice, or tap it open and pick. Favorites first.
+let wheelSel = -1;
+export function openWheel() {
+  if (!$('wheel').hidden) return closeWheel();
+  if (!$('sheet').hidden || !$('dialog').hidden) return;
+  const ids = G.wheelWeapons(); if (!ids.length) return toast('No weapons yet. Blacksmiths in Saltby and Cairn sell them.');
+  const w = $('wheel'), tiers = G.D.weapons.tiers, cur = G.S.equipped;
+  w.innerHTML = `<div class="wheel-ring">${ids.map((id, i) => { const d = G.weaponDef(id);
+    return `<button class="wheel-slice ${id === cur ? 'cur' : ''} ${G.isNewWeapon(id) ? 'new' : ''}" data-w="${id}" data-i="${i}" style="--a:${Math.round(i * 360 / ids.length)}deg;--tier:${tiers[d.tier].color}" aria-label="${esc(d.name)}">${G.S.favorites.includes(id) ? '<span class="star">★</span>' : ''}<img alt="" src="${weaponIconURL(d)}"></button>`; }).join('')}<div class="wheel-mid" id="wheelMid"></div></div>`;
+  w.hidden = false; wheelSel = Math.max(0, ids.indexOf(cur));
+  const show = i => { wheelSel = i; const d = G.weaponDef(ids[i]); w.querySelectorAll('.wheel-slice').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); $('wheelMid').innerHTML = `<div><b>${esc(d.name)}</b><small>${esc(tiers[d.tier].label)} · ${esc(weaponStats(d))}</small></div>`; };
+  w._ids = ids; w._show = show; show(wheelSel);
+  w._at = Date.now(); w._hover = false;
+  w.onpointerover = e => { const b = e.target.closest('.wheel-slice'); if (b) { w._hover = true; show(+b.dataset.i); } };
+  w.onclick = e => { const b = e.target.closest('.wheel-slice'); if (b) { wheelPick(+b.dataset.i); } else if (e.target === w) closeWheel(); };
+}
+export function closeWheel() { const w = $('wheel'); if (w && !w.hidden) { w.hidden = true; w.innerHTML = ''; } }
+function wheelPick(i) {
+  const w = $('wheel'), id = w._ids?.[i]; closeWheel(); if (!id) return;
+  if (G.equipWeapon(id)) { toast(`Wielding the ${G.weaponDef(id).name}`, 'good'); refreshHud(); }
+}
+export const wheelOpen = () => !$('wheel').hidden;
+export function wheelStep(d) { const w = $('wheel'); if (w.hidden) return; const n = w._ids.length; w._show((wheelSel + d + n) % n); }
+export function wheelConfirm() { if (!$('wheel').hidden) wheelPick(wheelSel); }
+export function wheelRelease() { const w = $('wheel'); if (!w.hidden && w._hover && Date.now() - w._at > 200) wheelPick(wheelSel); }   // hold the key, release over a slice to pick it; a quick tap leaves the wheel open
+
+function renderSettings() {
+  const p = G.S.prefs;
+  return `<h3 class="section">Performance</h3><ul class="list">
+    <li class="row"><span class="grow"><b>RAM saver</b><small>On by default. Smaller drawing size, fewer things updated off screen, and less memory used. Turn it off only on a strong computer.</small></span><label class="switch"><input type="checkbox" data-pref="ramSaver" ${p.ramSaver ? 'checked' : ''}> ${p.ramSaver ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Battery saver</b><small>Off by default. Caps the game at 30 frames per second and turns off the night glow, so phones stay cooler.</small></span><label class="switch"><input type="checkbox" data-pref="batterySaver" ${p.batterySaver ? 'checked' : ''}> ${p.batterySaver ? 'On' : 'Off'}</label></li></ul>
+    <p class="note">These are saved with this device's game. A change applies right away.</p>`;
+}
+function bindSettings(body) { body.onchange = e => { const k = e.target.dataset.pref; if (!k) return; G.setPref(k, e.target.checked); renderSheet(); }; }
