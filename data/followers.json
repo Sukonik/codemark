@@ -1,74 +1,401 @@
 {
- "note": "Followers, Kinship and Romance (v0.9). Lore and numbers are DRAFT until Nate reviews them. Rules live in js/state.js, everything tunable lives here.",
- "addon": "followers-and-household",
- "cap": 4,
- "minutesPerDay": 1440,
- "kinship": {"from": 10, "to": 100, "item": "silver_kin_necklace", "bonus": 10},
- "romance": {"from": 20, "item": "gold_union_ring", "bonus": 20},
- "maxBonus": 20,
- "home": {"id": "home", "name": "Your Hall (Emberwell)", "x": 25, "y": 29},
- "offers": [
-  {"item": "silver_kin_necklace", "name": "Silver Kin Necklace", "price": 40, "blurb": "Seals Kinship. Friendship, for good.", "where": "inns"},
-  {"item": "gold_union_ring", "name": "Gold Union Ring", "price": 100, "blurb": "Seals Romance. Only for someone you mean it with.", "where": ["cairn_inn", "cairn_dorm"]},
-  {"item": "kinship_token", "name": "Friendship Token", "price": 12, "blurb": "Counts as 2 kinship days.", "where": "inns", "kind": "kinship", "days": 2},
-  {"item": "kinship_charm", "name": "Silver Friendship Charm", "price": 18, "blurb": "Counts as 3 kinship days.", "where": "inns", "kind": "kinship", "days": 3},
-  {"item": "romance_letter", "name": "Heartfelt Letter", "price": 25, "blurb": "Counts as 5 romance days.", "where": "inns", "kind": "romance", "days": 5},
-  {"item": "romance_keepsake", "name": "Rose Keepsake", "price": 30, "blurb": "Counts as 6 romance days.", "where": "inns", "kind": "romance", "days": 6}
- ],
- "followers": [
-  {
-   "id": "tova", "role": "combat", "roleLabel": "Axe combat", "guild": "redaxe", "weapon": "axe", "hit": 3, "everyMs": 1300,
-   "join": "Cairn needs its Red Axe out in the world. Lead on.",
-   "advice": [],
-   "buffName": "Red Axe Bond", "buffText": "+1 damage with axes",
-   "quest": {"id": "romance_tova", "title": "The Axe That Held the Line", "cache": "cache_tova", "item": "tova_heirloom", "itemName": "Tova's lost heirloom axe-head",
-    "accept": "My old axe-head, the one that held the line in the mine, went missing years ago. I think it is buried in the rubble past the mine gate. Will you look?",
-    "clue": "Search the rubble south of the Mine Gate in Cairn.",
-    "found": "Under the stones: a red-edged axe-head, still sharp.",
-    "reward": {"gold": 150, "weapon": "crimson_timber"},
-    "cutscene": {"title": "At the Deepfire Forge", "lines": [["Tova", "I stood right here the day the roof came down. Forty miners behind me and one axe in my hands."], ["Tova", "I thought I lost it that day. You gave it back."], ["Tova", "Take Crimson Timber. I had it forged from the old handle and the new head. It is yours, and so am I."]]}}
+  "note": "Followers, Kinship and Romance (v0.9). Lore and numbers are DRAFT until Nate reviews them. Rules live in js/state.js, everything tunable lives here.",
+  "addon": "followers-and-household",
+  "cap": 4,
+  "minutesPerDay": 1440,
+  "kinship": {
+    "from": 10,
+    "to": 100,
+    "item": "silver_kin_necklace",
+    "bonus": 10
   },
-  {
-   "id": "orrin", "role": "advice", "roleLabel": "Construction advice", "guild": "stonebound",
-   "join": "A builder should see what gets built. I'll come along.",
-   "advice": [
-    {"on": "plots", "text": "Good ground here. Check the plot signs, and bring stone and planks."},
-    {"on": "night", "text": "Never frame a roof in the dark. Save the work for morning."}
-   ],
-   "buffName": "Stonebound Bond", "buffText": "Construction materials cost 5% less (discounts capped at 50%)",
-   "quest": {"id": "romance_orrin", "title": "The Bridgewright's Promise", "cache": "cache_orrin", "item": "orrin_instrument", "itemName": "Orrin's measuring rule", "accept": "My first measuring rule, the copper one, I left at the old hillside site when the work stopped. Could you find it?",
-    "clue": "Look on the open ground at the south-west edge of Cairn.",
-    "found": "A copper rule, green with age but true.",
-    "reward": {"gold": 150, "gear": "orrins_copper_rule"},
-    "cutscene": {"title": "On the Stonebound bridge", "lines": [["Orrin", "Every structure is a promise to the people who come after us."], ["Orrin", "I measured this span with that rule. It never lied once."], ["Orrin", "Keep Orrin's Copper Rule. Measure something good with it."]]}}
+  "romance": {
+    "from": 20,
+    "item": "gold_union_ring",
+    "bonus": 20
   },
-  {
-   "id": "ines", "role": "advice", "roleLabel": "Travel advice", "guild": "wayfinders",
-   "join": "A map is only a promise until someone walks it. Let's walk it.",
-   "advice": [
-    {"on": "place", "place": "saltby", "text": "Saltby: harbor winds, good fish, and the Wayfinders' Lodge. Mind the tide at the east dock."},
-    {"on": "place", "place": "cairn", "text": "Cairn is hill country. The road north has a cave on it. Do not walk it at night."},
-    {"on": "place", "place": "camp", "text": "Wayfarers' Rest. Travelers swap news here. Good place to plan a route."},
-    {"on": "night", "text": "Night travel is for people with lamps and bad ideas. We have a lamp."}
-   ],
-   "buffName": "Wayfinder Bond", "buffText": "Route hints: she points you to the nearest unopened chest",
-   "quest": {"id": "romance_ines", "title": "Beyond the Last Map", "cache": "cache_ines", "item": "ines_chart", "itemName": "Ines's expedition chart", "accept": "The chart from my last expedition was left at the harbor overlook, wedged in the old post. I never went back for it.",
-    "clue": "Check the post at Saltby's harbor overlook, north-east of the town.",
-    "found": "A rolled chart, salt-stained, with the route half drawn.",
-    "reward": {"gold": 150, "gear": "wayfinders_compass"},
-    "cutscene": {"title": "At the harbor overlook", "lines": [["Ines", "This is where the expedition set out. I was meant to draw the rest of the map."], ["Ines", "Now we will draw it together."], ["Ines", "Take the Wayfinder's Compass. It always points to somewhere worth going."]]}}
+  "maxBonus": 20,
+  "home": {
+    "id": "home",
+    "name": "Your Hall (Emberwell)",
+    "x": 25,
+    "y": 29
   },
-  {
-   "id": "kaia", "role": "combat", "roleLabel": "Dual-blade combat", "guild": "twinfangs", "weapon": "dual_blades", "hit": 2, "twin": true, "everyMs": 1100,
-   "join": "I was never good at standing still. Let's go.",
-   "advice": [],
-   "buffName": "Twin Fangs Bond", "buffText": "+5% double-strike chance (limit 60%)",
-   "quest": {"id": "romance_kaia", "title": "The Tide's Unfinished Song", "cache": "cache_kaia", "item": "kaia_blade_case", "itemName": "Kaia's old blade case", "accept": "My old crew stashed a pair of blades by the docks before we split. I want them back, with you at my side.",
-    "clue": "Search the dock edge on Saltby's east shore.",
-    "found": "A tarred case, and inside, two curved blades, wrapped in sailcloth.",
-    "reward": {"gold": 150, "weapon": "twin_current"},
-    "cutscene": {"title": "On the Saltby docks", "lines": [["Kaia", "My crew sang a song when we cast off. We never finished it."], ["Kaia", "I left the blades so I would have to come back. I came back."], ["Kaia", "Twin Current is yours. Let's finish the song."]]}}
+  "offers": [
+    {
+      "item": "silver_kin_necklace",
+      "name": "Silver Kin Necklace",
+      "price": 40,
+      "blurb": "Seals Kinship. Friendship, for good.",
+      "where": "inns"
+    },
+    {
+      "item": "gold_union_ring",
+      "name": "Gold Union Ring",
+      "price": 100,
+      "blurb": "Seals Romance. Only for someone you mean it with.",
+      "where": [
+        "cairn_inn",
+        "cairn_dorm"
+      ]
+    },
+    {
+      "item": "kinship_token",
+      "name": "Friendship Token",
+      "price": 12,
+      "blurb": "Counts as 2 kinship days.",
+      "where": "inns",
+      "kind": "kinship",
+      "days": 2
+    },
+    {
+      "item": "kinship_charm",
+      "name": "Silver Friendship Charm",
+      "price": 18,
+      "blurb": "Counts as 3 kinship days.",
+      "where": "inns",
+      "kind": "kinship",
+      "days": 3
+    },
+    {
+      "item": "romance_letter",
+      "name": "Heartfelt Letter",
+      "price": 25,
+      "blurb": "Counts as 5 romance days.",
+      "where": "inns",
+      "kind": "romance",
+      "days": 5
+    },
+    {
+      "item": "romance_keepsake",
+      "name": "Rose Keepsake",
+      "price": 30,
+      "blurb": "Counts as 6 romance days.",
+      "where": "inns",
+      "kind": "romance",
+      "days": 6
+    }
+  ],
+  "followers": [
+    {
+      "id": "tova",
+      "role": "combat",
+      "roleLabel": "Axe combat",
+      "guild": "redaxe",
+      "weapon": "axe",
+      "hit": 3,
+      "everyMs": 1150,
+      "join": "Cairn needs its Red Axe out in the world. Lead on.",
+      "advice": [],
+      "buffName": "Red Axe Bond",
+      "buffText": "+1 damage with axes",
+      "quest": {
+        "id": "romance_tova",
+        "title": "The Axe That Held the Line",
+        "cache": "cache_tova",
+        "item": "tova_heirloom",
+        "itemName": "Tova's lost heirloom axe-head",
+        "accept": "My old axe-head, the one that held the line in the mine, went missing years ago. I think it is buried in the rubble past the mine gate. Will you look?",
+        "clue": "Search the rubble south of the Mine Gate in Cairn.",
+        "found": "Under the stones: a red-edged axe-head, still sharp.",
+        "reward": {
+          "gold": 150,
+          "weapon": "crimson_timber"
+        },
+        "cutscene": {
+          "title": "At the Deepfire Forge",
+          "lines": [
+            [
+              "Tova",
+              "I stood right here the day the roof came down. Forty miners behind me and one axe in my hands."
+            ],
+            [
+              "Tova",
+              "I thought I lost it that day. You gave it back."
+            ],
+            [
+              "Tova",
+              "Take Crimson Timber. I had it forged from the old handle and the new head. It is yours, and so am I."
+            ]
+          ]
+        }
+      },
+      "dialogue": {
+        "party": [
+          "A good axe is like a good joke. Both need a sharp edge.",
+          "If that hill gets any steeper, I'll challenge it to a duel.",
+          "Cairn's stew is a proper meal. A leaf on a plate is not.",
+          "I once split a log so cleanly the carpenter applauded.",
+          "If you hear me humming, that means the road is going well.",
+          "Your stance is improving. Your boots, less so.",
+          "I can carry the axe. You can carry the terrible puns.",
+          "When we reach an inn, I'm buying the first round."
+        ],
+        "kinship": [
+          "You're the sort I'd trust to hold the other end of a rope.",
+          "Some friends are forged. Others are found on muddy roads.",
+          "I saved you the bigger portion of stew. Don't tell the miners.",
+          "If Cairn ever gives you trouble, tell them Tova sent you."
+        ],
+        "romance": [
+          "I can swing an axe all day, but you still make my heart stumble.",
+          "Come sit by the fire. Even a Red Axe needs a quiet evening.",
+          "I polished my axe for our date. That counts as dressing up, yes?",
+          "I like the sound of your footsteps beside mine.",
+          "When the road gets rough, I want to be on it with you.",
+          "I'd build us a home with a hearth big enough for two stubborn people."
+        ]
+      },
+      "damageMin": 3,
+      "damageMax": 6,
+      "critChance": 0.12,
+      "reach": 64
+    },
+    {
+      "id": "orrin",
+      "role": "advice",
+      "roleLabel": "Construction advice",
+      "guild": "stonebound",
+      "join": "A builder should see what gets built. I'll come along.",
+      "advice": [
+        {
+          "on": "plots",
+          "text": "Good ground here. Check the plot signs, and bring stone and planks."
+        },
+        {
+          "on": "night",
+          "text": "Never frame a roof in the dark. Save the work for morning."
+        }
+      ],
+      "buffName": "Stonebound Bond",
+      "buffText": "Construction materials cost 5% less (discounts capped at 50%)",
+      "quest": {
+        "id": "romance_orrin",
+        "title": "The Bridgewright's Promise",
+        "cache": "cache_orrin",
+        "item": "orrin_instrument",
+        "itemName": "Orrin's measuring rule",
+        "accept": "My first measuring rule, the copper one, I left at the old hillside site when the work stopped. Could you find it?",
+        "clue": "Look on the open ground at the south-west edge of Cairn.",
+        "found": "A copper rule, green with age but true.",
+        "reward": {
+          "gold": 150,
+          "gear": "orrins_copper_rule"
+        },
+        "cutscene": {
+          "title": "On the Stonebound bridge",
+          "lines": [
+            [
+              "Orrin",
+              "Every structure is a promise to the people who come after us."
+            ],
+            [
+              "Orrin",
+              "I measured this span with that rule. It never lied once."
+            ],
+            [
+              "Orrin",
+              "Keep Orrin's Copper Rule. Measure something good with it."
+            ]
+          ]
+        }
+      },
+      "dialogue": {
+        "party": [
+          "Measure twice, walk once. The road will thank you.",
+          "That wall is leaning. I am trying very hard not to fix it.",
+          "A bridge is a conversation between two banks.",
+          "I brought a ruler. Naturally.",
+          "No, a pile of rocks is not yet a castle.",
+          "Good foundations make even bad weather tolerable.",
+          "If we stop for tea, I promise not to inspect the table legs.",
+          "I prefer a sturdy chair to a dramatic throne."
+        ],
+        "kinship": [
+          "You keep your word. That's better than a thousand stone blocks.",
+          "I'd gladly help you draw up the plans for your next home.",
+          "A sound friendship has no need for scaffolding.",
+          "I saved a good piece of copper for a project of ours."
+        ],
+        "romance": [
+          "I have no measurements for how much you mean to me.",
+          "I'd put a window in our house just for the morning light.",
+          "Even the finest arch needs a little support. So do I.",
+          "Your laugh is considerably better than the sound of a hammer.",
+          "Stay a while. The work can wait until tomorrow.",
+          "I'd choose you as my partner on any road, any project."
+        ]
+      }
+    },
+    {
+      "id": "ines",
+      "role": "advice",
+      "roleLabel": "Travel advice",
+      "guild": "wayfinders",
+      "join": "A map is only a promise until someone walks it. Let's walk it.",
+      "advice": [
+        {
+          "on": "place",
+          "place": "saltby",
+          "text": "Saltby: harbor winds, good fish, and the Wayfinders' Lodge. Mind the tide at the east dock."
+        },
+        {
+          "on": "place",
+          "place": "cairn",
+          "text": "Cairn is hill country. The road north has a cave on it. Do not walk it at night."
+        },
+        {
+          "on": "place",
+          "place": "camp",
+          "text": "Wayfarers' Rest. Travelers swap news here. Good place to plan a route."
+        },
+        {
+          "on": "night",
+          "text": "Night travel is for people with lamps and bad ideas. We have a lamp."
+        }
+      ],
+      "buffName": "Wayfinder Bond",
+      "buffText": "Route hints: she points you to the nearest unopened chest",
+      "quest": {
+        "id": "romance_ines",
+        "title": "Beyond the Last Map",
+        "cache": "cache_ines",
+        "item": "ines_chart",
+        "itemName": "Ines's expedition chart",
+        "accept": "The chart from my last expedition was left at the harbor overlook, wedged in the old post. I never went back for it.",
+        "clue": "Check the post at Saltby's harbor overlook, north-east of the town.",
+        "found": "A rolled chart, salt-stained, with the route half drawn.",
+        "reward": {
+          "gold": 150,
+          "gear": "wayfinders_compass"
+        },
+        "cutscene": {
+          "title": "At the harbor overlook",
+          "lines": [
+            [
+              "Ines",
+              "This is where the expedition set out. I was meant to draw the rest of the map."
+            ],
+            [
+              "Ines",
+              "Now we will draw it together."
+            ],
+            [
+              "Ines",
+              "Take the Wayfinder's Compass. It always points to somewhere worth going."
+            ]
+          ]
+        }
+      },
+      "dialogue": {
+        "party": [
+          "A map without a coffee stain is a map that hasn't lived.",
+          "North is that way. Unless the compass is being dramatic.",
+          "I marked this route as scenic. Possibly a regrettable decision.",
+          "Always pack snacks. A hungry explorer makes poor discoveries.",
+          "The sea has no signposts. That's half the fun.",
+          "I have three maps of this valley and none agree about that tree.",
+          "If we get lost, we'll call it research.",
+          "The best routes have a good inn at the end."
+        ],
+        "kinship": [
+          "You're a rare thing: someone who actually reads my route notes.",
+          "I'd share my last compass with you. Not my last biscuit.",
+          "We've made some good memories between these landmarks.",
+          "I trust your judgment when the map runs out."
+        ],
+        "romance": [
+          "I could chart every coast and still choose the road beside you.",
+          "I drew a little heart on our map. Purely cartographic, obviously.",
+          "Let's find a quiet overlook and forget the itinerary.",
+          "You're my favorite unexpected discovery.",
+          "I'd gladly get lost with you. Temporarily, of course.",
+          "I want the next chapter of my journal to have you in it."
+        ]
+      }
+    },
+    {
+      "id": "kaia",
+      "role": "combat",
+      "roleLabel": "Dual-blade combat",
+      "guild": "twinfangs",
+      "weapon": "dual_blades",
+      "hit": 2,
+      "twin": true,
+      "everyMs": 850,
+      "join": "I was never good at standing still. Let's go.",
+      "advice": [],
+      "buffName": "Twin Fangs Bond",
+      "buffText": "+5% double-strike chance (limit 60%)",
+      "quest": {
+        "id": "romance_kaia",
+        "title": "The Tide's Unfinished Song",
+        "cache": "cache_kaia",
+        "item": "kaia_blade_case",
+        "itemName": "Kaia's old blade case",
+        "accept": "My old crew stashed a pair of blades by the docks before we split. I want them back, with you at my side.",
+        "clue": "Search the dock edge on Saltby's east shore.",
+        "found": "A tarred case, and inside, two curved blades, wrapped in sailcloth.",
+        "reward": {
+          "gold": 150,
+          "weapon": "twin_current"
+        },
+        "cutscene": {
+          "title": "On the Saltby docks",
+          "lines": [
+            [
+              "Kaia",
+              "My crew sang a song when we cast off. We never finished it."
+            ],
+            [
+              "Kaia",
+              "I left the blades so I would have to come back. I came back."
+            ],
+            [
+              "Kaia",
+              "Twin Current is yours. Let's finish the song."
+            ]
+          ]
+        }
+      },
+      "dialogue": {
+        "party": [
+          "Rule one of the docks: never trust a gull with an honest face.",
+          "These blades are twins. They argue about everything.",
+          "I was a respectable smuggler, thank you very much.",
+          "That knot would embarrass a fisherman.",
+          "If we find a treasure map, I get to say I told you so.",
+          "I dance better than I navigate. And I navigate brilliantly.",
+          "Saltby smells like fish and opportunity.",
+          "I haven't stolen anything today. Remarkable progress."
+        ],
+        "kinship": [
+          "You're welcome on my deck any day.",
+          "I don't hand out trust like fish chowder. You've earned yours.",
+          "I kept a seat by the window for you.",
+          "If someone cheats you at the docks, they'll answer to me."
+        ],
+        "romance": [
+          "You are the one treasure I won't put a price on.",
+          "I'd rather watch the tide with you than count gold alone.",
+          "I used to run from anchors. Turns out I like this one.",
+          "Try not to look so charming while I'm sharpening blades.",
+          "Next dance is mine. No negotiations.",
+          "Whatever waters we cross, I'll choose your company."
+        ]
+      },
+      "damageMin": 2,
+      "damageMax": 4,
+      "critChance": 0.1,
+      "reach": 58,
+      "twinChance": 0.35
+    }
+  ],
+  "dance": {
+    "lines": [
+      "You and {name} share a quick dance.",
+      "{name} laughs and spins you around."
+    ],
+    "ms": 2600
   }
- ],
- "dance": {"lines": ["You and {name} share a quick dance.", "{name} laughs and spins you around."], "ms": 2600}
 }

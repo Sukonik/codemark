@@ -1,0 +1,20 @@
+name: v0.10 focused validation
+on:
+  push:
+    branches: [v0.10-companion-polish]
+  pull_request:
+    branches: [main, claude/v0.10-treasure-bards-islands-boats]
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/test_companion_polish.mjs
+      - run: node tools/test_marine_rules.mjs
+      - run: node --check js/world.js && node --check js/ui.js && node --check js/music.js && node --check js/lumen-light.js
+      - run: node tools/test_saves.mjs

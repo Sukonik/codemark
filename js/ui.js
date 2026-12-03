@@ -1,6 +1,8 @@
 // DOM interface: title, crest creator, HUD, dialog, and sheet panels.
 // The Phaser scene only draws the world; anything with text lives here.
 import * as G from './state.js';
+import {bindMusic,stopMusic} from './music.js';
+import {bindLight} from './lumen-light.js';
 import { crestSVG, ICONS } from './crest.js';
 import * as C from './controls.js';
 import { runCommand } from './terminal.js';
@@ -24,6 +26,7 @@ export const UI = {
 
 // ---------- title ----------
 export function showTitle(save, h) {
+  stopMusic();
   UI.handlers = { ...UI.handlers, ...h };
   $('title').hidden = false; $('creator').hidden = true; $('hud').hidden = true;
   const demo = { shape: 'heater', division: 'per-bend', c1: '#b3262d', c2: '#1d1d22', charge: 'star', marks: [] };
@@ -123,6 +126,7 @@ export function startHud() {
   $('sheet').onclick = e => { if (e.target.id === 'sheet') closeSheet(); };
   $('dialog').onclick = () => advanceDialog();
   setupJoystick();
+  bindMusic(); bindLight();
   refreshHud();
 }
 export function refreshHud() {
@@ -503,7 +507,7 @@ function renderAddons() {
     const st = G.getAddonStatus(a.id);
     return `<div class="addon-card"><div><h3>${String(a.number).padStart(2,'0')} · ${esc(a.name)}</h3><p>${esc(a.description)}</p><small>${esc(st.reason)}${st.requested && !a.implemented ? ' · Preference selected' : ''}</small></div><label class="addon-toggle"><input type="checkbox" data-addon="${esc(a.id)}" ${st.requested ? 'checked' : ''}><span>${a.implemented ? 'On' : 'Enable when available'}</span></label></div>`;
   }).join('');
-  return `<h3 class="section">Optional world expansions</h3><p>Choose your AddOns for this save. This preview records preferences only; no guilds, quests or rewards activate until their gameplay is implemented.</p>${cards || '<p>No AddOns registered.</p>'}<h3 class="section">Audio preferences</h3><p>Independent of AddOns. Playback will use these preferences when implemented.</p><div class="addon-card"><label class="addon-toggle"><input type="checkbox" data-audio="soundtrack" ${G.S.audio.soundtrack ? 'checked' : ''}><span>Game soundtrack</span></label><label class="addon-toggle"><input type="checkbox" data-audio="performances" ${G.S.audio.performances ? 'checked' : ''}><span>Musical performances</span></label></div><p class="addon-feedback" role="status" aria-live="polite"></p>`;
+  return `<h3 class="section">Optional world expansions</h3><p>Choose your AddOns for this save. This preview records preferences only; no guilds, quests or rewards activate until their gameplay is implemented.</p>${cards || '<p>No AddOns registered.</p>'}<h3 class="section">Audio preferences</h3><p>Independent of AddOns. Use the floating music controls to play, pause or change tracks. Performance audio is reserved for bard gameplay.</p><div class="addon-card"><label class="addon-toggle"><input type="checkbox" data-audio="soundtrack" ${G.S.audio.soundtrack ? 'checked' : ''}><span>Game soundtrack</span></label><label class="addon-toggle"><input type="checkbox" data-audio="performances" ${G.S.audio.performances ? 'checked' : ''}><span>Musical performances</span></label></div><p class="addon-feedback" role="status" aria-live="polite"></p>`;
 }
 function bindAddons(body) {
   body.onchange = e => {

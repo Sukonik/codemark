@@ -1,5 +1,7 @@
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import * as G from './state.js';
+import { followerLines, followerDamage, trailTarget } from './companion-polish.js';
+import { lightOn, radius as lumenRadius } from './lumen-light.js';
 import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makePerson, makeBuilding, makeCamp, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
@@ -260,7 +262,7 @@ export class WorldScene extends Phaser.Scene {
 
     this.updateResources(time);
     this.updateSlimes(dt, time, delta);
-    this.updateFollowers(time);
+    this.updateFollowers(time, dt);
     this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.syncSprites(time);
     this.updateDark();
@@ -271,8 +273,8 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S, bob = this.moving ? Math.abs(Math.sin(time / 90)) * 2.5 : 0;
     this.player.setPosition(S.pos.x, S.pos.y - bob).setDepth(S.pos.y);
     const tx = S.pos.x + (this.player.flipX ? 20 : -20), ty = S.pos.y - 40 + Math.sin(time / 380) * 4;
-    this.lumenOrb.x += (tx - this.lumenOrb.x) * 0.08; this.lumenOrb.y += (ty - this.lumenOrb.y) * 0.08;
-    this.lumenCore.setPosition(this.lumenOrb.x, this.lumenOrb.y);
+    this.lumenOrb.setPosition(tx, ty).setVisible(lightOn());
+    this.lumenCore.setPosition(tx, ty);
     this.lumenOrb.setScale(G.S.familiar.form === 'radiant' ? 0.6 : 0.42);
   }
 
@@ -623,6 +625,7 @@ export class WorldScene extends Phaser.Scene {
     if (m.first) toast(`MarkBook: you met ${n.name}`, 'gold');
     if (m.gain) this.float(n.s.x, n.s.y - 44, `+${m.gain} ♥`, '#ff9db4');
     if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
+    if (G.isActive(n.id) || G.waitingAt(n.id)) { const ls=followerLines(G.followerDef(n.id),G.bondKind(n.id)); if(ls.length){n.partyLine=((n.partyLine??-1)+1)%ls.length;return dialog([[n.name,ls[n.partyLine]]]);} }
     if (n.quest === 'mark_remembers') return this.orenTalk(n);
     if (n.quest) return this.questTalk(n);
     n.i = ((n.i ?? -1) + 1) % n.lines.length;
@@ -670,18 +673,21 @@ export class WorldScene extends Phaser.Scene {
   }
 
   // ---------- followers: they trail you, two of them fight, and nobody can die ----------
-  updateFollowers(time) {
+  updateFollowers(time, dt) {
     const S = G.S, tr = this.trail, last = tr[tr.length - 1];
-    if (!last || Math.hypot(S.pos.x - last.x, S.pos.y - last.y) >= 8) { tr.push({ x: S.pos.x, y: S.pos.y }); if (tr.length > 120) tr.shift(); }
+    if(last && Math.hypot(S.pos.x-last.x,S.pos.y-last.y)>260)tr.length=0;
+    if (!tr.length || Math.hypot(S.pos.x - last.x, S.pos.y - last.y) >= 8) { tr.push({ x: S.pos.x, y: S.pos.y }); if (tr.length > 120) tr.shift(); }
     const party = G.partyIds();
     for (const n of this.npcs) {
       const def = G.followerDef(n.id); if (!def) continue;
       const idx = party.indexOf(n.id);
       if (idx >= 0) {
-        n.fstate = 'party';
-        const p = tr[tr.length - 1 - (idx + 1) * 7] || tr[0] || S.pos, px = n.s.x, py = n.s.y - 4;
-        if (Math.hypot(p.x - px, p.y - py) > 260) n.s.setPosition(p.x, p.y + 4);       // far behind (a load or a long sleep): rejoin at once
-        else n.s.setPosition(px + (p.x - px) * 0.18, py + (p.y - py) * 0.18 + 4);
+        const p = trailTarget(tr,idx,S.pos,(x,y)=>this.free(x,y));
+        const fresh = n.fstate !== 'party'; n.fstate = 'party';
+        const dx=p.x-n.s.x,dy=p.y-n.s.y,d=Math.hypot(dx,dy);
+        if (fresh || d>260) n.s.setPosition(p.x,p.y);
+        else if(d>3){const step=Math.min(d,150*dt);this.moveBody(n.s,dx/d*step,dy/d*step);}
+        if(Math.abs(dx)>3)n.s.setFlipX(dx<0);
         n.s.setVisible(true).setDepth(n.s.y);
         if (n.wpn) n.wpn.setPosition(n.s.x + 15, n.s.y - 6).setDepth(n.s.y + 1).setVisible(true);
         if (def.role === 'combat') this.followerFight(n, def, time);
@@ -699,13 +705,12 @@ export class WorldScene extends Phaser.Scene {
   }
   followerFight(n, def, time) {
     if (time < (n.hitAt || 0)) return;
-    let best = null, bd = 90;
+    let best = null, bd = def.reach || 64;
     for (const sl of this.slimes) { if (sl.hp <= 0) continue; const d = Math.hypot(sl.x - n.s.x, sl.y - n.s.y); if (d < bd) { bd = d; best = sl; } }
     if (!best) return;
     n.hitAt = time + def.everyMs;
-    this.hurtSlime(best, def.hit);
-    if (def.twin && best.hp > 0) this.time.delayedCall(120, () => best.hp > 0 && this.hurtSlime(best, def.hit));
-    this.tweens.add({ targets: n.s, y: n.s.y - 4, duration: 80, yoyo: true });
+    this.hurtSlime(best, followerDamage(def));
+    if (def.twin && best.hp > 0 && Math.random() < (def.twinChance || 0)) this.time.delayedCall(120, () => { if (G.isActive(n.id) && best.hp > 0 && this.slimes.includes(best) && Math.hypot(best.x-n.s.x,best.y-n.s.y)<(def.reach||64)) this.hurtSlime(best,followerDamage(def)); });
     if (n.wpn) this.tweens.add({ targets: n.wpn, angle: n.wpn.angle + 50, duration: 90, yoyo: true });
   }
   // Orrin and Ines speak up now and then. One line per trigger, ever.
@@ -775,7 +780,7 @@ export class WorldScene extends Phaser.Scene {
   // Quest givers appear once their quest is available (Oren, then Georgy).
   updateQuestNpcs() {
     for (const n of this.npcs) {
-      if (!n.quest) continue;
+      if (!n.quest || G.isActive(n.id) || G.waitingAt(n.id)) continue;
       const q = G.quest(n.quest), S = G.S;
       const show = !!S.quests[q.id] || G.questAvailable(q);
       if (show && !n.s.visible) { n.s.setAlpha(0); this.tweens.add({ targets: n.s, alpha: 1, duration: 800 }); }
@@ -826,14 +831,13 @@ export class WorldScene extends Phaser.Scene {
     }
     this.darkKey = '';
     this.dark.clear().fill(0x080c1e, 0.8 * dk);
-    const r = G.D.familiar.forms[G.S.familiar.form]?.light || 120;
+    const r = lumenRadius();
     let n = 0;                                                          // all lights are erased in ONE draw call (a pool of light images), and lights off screen are skipped
     const L = (x, y, rad) => {
       if (x + rad < v.x || x - rad > v.right || y + rad < v.y || y - rad > v.bottom || n >= this.lightPool.length) return;
       this.lightPool[n++].setPosition((x - v.x + 32) * k, (y - v.y + 32) * k).setScale(rad * 2 / 256 * k);
     };
-    L(this.lumenOrb.x, this.lumenOrb.y + 20, r);
-    L(G.S.pos.x, G.S.pos.y - 10, r * 0.7);
+    if (lightOn()) L(G.S.pos.x, G.S.pos.y - 18, r);
     for (const [x, y] of G.D.world.lamps) L(x * T + 16, y * T + 10, 90);
     for (const f of this.fires) L(f.x, f.y + 4, 150);
     if (this.rune.alpha > 0.05) L(this.rune.x, this.rune.y, 110 * this.rune.alpha);
