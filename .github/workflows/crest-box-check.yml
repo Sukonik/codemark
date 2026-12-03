@@ -21,6 +21,7 @@ jobs:
       - run: node tools/test_saltby.mjs
       - run: node tools/test_cairn.mjs
       - run: node tools/test_spacing.mjs
+      - run: node tools/test_arms.mjs
       - run: node --check js/controls.js && node --check js/royal.js
       - run: node --check js/terminal.js && node --check js/state.js
       - run: node --check js/addons.js

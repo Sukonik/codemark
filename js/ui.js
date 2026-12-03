@@ -451,6 +451,8 @@ document.addEventListener('keydown', e => {
 
 function bindBag(body) {
   body.onclick = e => {
+    const eq = e.target.closest('[data-equip]');
+    if (eq) { G.equipWeapon(eq.dataset.equip === 'none' ? null : eq.dataset.equip); renderSheet(); return; }
     const b = e.target.closest('[data-use]'); if (!b) return;
     eatItem(b.dataset.use);
   };
@@ -466,12 +468,24 @@ function renderSkills() {
       <div class="meter"><i style="width:${pct}%;background:${s.color}"></i></div></span></li>`;
   }).join('') + '</ul>').join('') + `<p style="margin-top:14px">No classes. Every skill grows by doing it.</p>`;
 }
+function weaponLine(w) {
+  const bits = [`${w.damage} damage`, `${(w.cooldown / 1000).toFixed(2).replace(/0$/, '')}s swing`];
+  if (w.ranged) bits.push('ranged'); else if (w.reach >= 62) bits.push('long reach');
+  return bits.join(' · ');
+}
+function renderArms() {
+  const S = G.S, cur = G.equippedWeapon();
+  const rows = S.weapons.map(id => { const w = G.weaponDef(id); if (!w) return '';
+    return `<li class="row"><span class="dot" style="background:${w.color}"></span><span class="grow"><b>${esc(w.name)}</b><small>${esc(weaponLine(w))} · ${esc(w.blurb)}</small></span>${cur.id === id ? '<span class="tag-planned">Wielded</span>' : `<button data-equip="${id}">Equip</button>`}</li>`; }).join('');
+  const fists = `<li class="row"><span class="dot" style="background:#d9b38c"></span><span class="grow"><b>Fists</b><small>${esc(weaponLine(G.FISTS()))}</small></span>${cur.id === 'fists' ? '<span class="tag-planned">Wielded</span>' : '<button data-equip="none">Bare hands</button>'}</li>`;
+  return `<h3 class="section">Weapons</h3><ul class="list">${rows}${fists}</ul>${S.weapons.length ? '' : '<p class="note">Blacksmiths in Saltby and Cairn sell the weapons of the combat guilds.</p>'}<h3 class="section">Items</h3>`;
+}
 function renderBag() {
   const rows = Object.entries(G.S.inv).map(([id, n]) => {
     const it = G.item(id);
     return `<li class="row"><span class="dot" style="background:${it.color}"></span><span class="grow"><b>${esc(it.name)}</b><small>${it.quest ? 'Quest item' : 'Worth ' + G.priceFor(id) + ' gold each'}</small></span><span class="num">× ${n}</span>${it.use ? `<button data-use="${id}">${esc(it.use.label || 'Use')}</button>` : ''}</li>`;
   }).join('');
-  return rows ? `<ul class="list">${rows}</ul>` : `<p class="empty">Nothing yet. Chop a tree or harvest some wheat.</p>`;
+  return renderArms() + (rows ? `<ul class="list">${rows}</ul>` : `<p class="empty">Nothing yet. Chop a tree or harvest some wheat.</p>`);
 }
 // ---------- MarkBook: the people you have met ----------
 let mbSel = null;
@@ -633,6 +647,28 @@ export function openShop(kind) {
       }
     },
   }, ...(cfg.rooms ? [roomsTab(kind, cfg)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+}
+// A blacksmith: every guild weapon for coin, and a note on which guild it belongs to.
+export function openForge(id) {
+  const cfg = G.D.biz.shops[id], b = G.D.world.buildings.find(x => x.id === id);
+  openSheet(b.name, [{
+    id: 'forge', label: 'Weapons',
+    render: () => {
+      const S = G.S;
+      const rows = G.D.weapons.weapons.map(w => {
+        const own = S.weapons.includes(w.id), on = G.equippedWeapon().id === w.id;
+        const btn = on ? '<span class="tag-planned">Wielded</span>' : own ? `<button data-equip="${w.id}">Equip</button>` : `<button data-buyw="${w.id}" ${S.gold >= w.price ? '' : 'disabled'}>${w.price} gold</button>`;
+        const joined = S.guilds[w.guild] ? ' · you are a member' : '';
+        return `<li class="row"><span class="dot" style="background:${w.color}"></span><span class="grow"><b>${esc(w.name)}</b><small>${esc(w.guildName)}${joined} · ${esc(weaponLine(w))}<br>${esc(w.blurb)}</small></span>${btn}</li>`;
+      }).join('');
+      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><ul class="list">${rows}</ul><p class="note">A guild's perk works only while you wield that guild's own weapon. Equip from here or from your Bag.</p>`;
+    },
+    bind: body => body.onclick = e => {
+      const bw = e.target.closest('[data-buyw]'), eq = e.target.closest('[data-equip]');
+      if (bw) { const r = G.buyWeapon(bw.dataset.buyw); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); }
+      if (eq) { G.equipWeapon(eq.dataset.equip); renderSheet(); }
+    },
+  }]);
 }
 function roomsTab(shopId, cfg) {
   return {

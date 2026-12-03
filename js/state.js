@@ -59,6 +59,8 @@ function defaults() {
     markbook: { met: {} },
     land: { plots: {} },
     guilds: {},
+    weapons: [],
+    equipped: null,
     mana: D.magic?.mana?.max ?? 100,
     discovered: [],
     controls: structuredClone(D.controls?.defaults ?? { keys: {}, slots: {} }),
@@ -178,9 +180,9 @@ export function giveGift(npcId, itemId) {
 }
 
 // ---------- fishing and cooking ----------
-export function rollCatch(level, rnd = Math.random) {
+export function rollCatch(level, rnd = Math.random, bonus = 0) {
   const f = D.items.fishing;
-  if (rnd() > Math.min(0.92, f.chance + 0.02 * (level - 1))) return null;
+  if (rnd() > Math.min(0.95, f.chance + 0.02 * (level - 1) + bonus)) return null;
   const pool = f.catch.filter(c => !c.minLevel || level >= c.minLevel);
   let r = rnd() * pool.reduce((a, c) => a + c.w, 0);
   for (const c of pool) { r -= c.w; if (r <= 0) return c.item; }
@@ -189,7 +191,7 @@ export function rollCatch(level, rnd = Math.random) {
 export function fishOnce(rnd = Math.random) {
   const f = D.items.fishing;
   if (!(S.inv[f.rod] > 0)) return { ok: false, msg: 'You need a rod. Hamish on the Saltby shore has one.' };
-  const got = rollCatch(skillLevel('fishing'), rnd);
+  const got = rollCatch(skillLevel('fishing'), rnd, weaponGather('fishing'));
   addXp('fishing', got ? f.xp : 3);
   if (!got) return { ok: true, item: null, msg: 'Nothing bites.' };
   give(got, 1); return { ok: true, item: got, msg: `Caught: ${item(got).name}` };
@@ -307,7 +309,45 @@ export function placeOfTile(tx, ty) {
 }
 export const placeNow = () => placeOfTile(Math.floor(S.pos.x / 32), Math.floor(S.pos.y / 32));
 export const plotsHere = () => (D.land?.plots || []).filter(p => p.place === placeNow());
-export function guildPerk(name) { return Object.keys(S.guilds).reduce((t, id) => t + (guildDef(id)?.perk?.[name] || 0), 0); }
+// Combat guild perks only work while you wield that guild's own weapon. Trade guild perks always work.
+export function guildPerk(name) {
+  const w = equippedWeapon();
+  return Object.keys(S.guilds).reduce((t, id) => {
+    const g = guildDef(id);
+    if (g?.kind === 'combat' && w.guild !== id) return t;
+    return t + (g?.perk?.[name] || 0);
+  }, 0);
+}
+
+// ---------- weapons (Arms & Smiths Update) ----------
+// Weapons are data (weapons.json). State keeps S.weapons (owned ids) and S.equipped (one id or null = fists).
+export const weaponDef = id => (D.weapons?.weapons || []).find(w => w.id === id);
+export const FISTS = () => D.weapons?.fists || { id: 'fists', name: 'Fists', damage: 1, cooldown: 380, reach: 46 };
+export const equippedWeapon = () => (S.equipped && S.weapons.includes(S.equipped) && weaponDef(S.equipped)) || FISTS();
+export const weaponGather = skill => equippedWeapon().gather?.[skill] || 0;
+export const doubleChance = () => (equippedWeapon().double || 0) + guildPerk('doubleStrike');
+export function buyWeapon(id) {
+  const w = weaponDef(id);
+  if (!w) return { ok: false, msg: 'No such weapon.' };
+  if (S.weapons.includes(id)) return { ok: false, msg: 'You already own it.' };
+  if (S.gold < w.price) return { ok: false, msg: `Needs ${w.price} gold.` };
+  S.gold -= w.price; S.weapons.push(id);
+  if (!S.equipped) S.equipped = id;
+  logEvent(`Bought a ${w.name.toLowerCase()} for ${w.price} gold`); emit('inv'); autosave();
+  return { ok: true, msg: `You bought the ${w.name.toLowerCase()}.` };
+}
+export function equipWeapon(id) {
+  if (id && !S.weapons.includes(id)) return false;
+  S.equipped = id || null; emit('inv'); autosave(); return true;
+}
+// Melee damage for one hit: weapon base, a little from melee level, a 50% bonus point, the guild perk.
+export function weaponDamage(rnd = Math.random) {
+  const w = equippedWeapon();
+  let d = w.damage + Math.floor(skillLevel('melee') / 3) + (rnd() < 0.5 ? 1 : 0) + guildPerk('damage');
+  let crit = false;
+  if (w.crit && rnd() < w.crit) { d *= 2; crit = true; }
+  return { dmg: d, crit };
+}
 export function plotWhy(def) {   // why this plot can't be bought right now, or '' when it can
   if (S.land.plots[def.id]) return 'Already yours';
   if (placeNow() !== def.place) return 'Be in ' + (D.world.places.find(p => p.id === def.place)?.name || 'town') + ' to buy this';

@@ -257,6 +257,20 @@
    "keeper": "Tamsin Wells"
   },
   {
+   "id": "saltby_forge",
+   "name": "Tidewell Forge",
+   "kind": "blacksmith",
+   "x": 90,
+   "y": 26,
+   "w": 4,
+   "h": 3,
+   "roof": "#5a3a2f",
+   "door": [
+    91,
+    29
+   ]
+  },
+  {
    "id": "rochefort",
    "name": "Rochefort Warehouse",
    "kind": "hall",
@@ -397,6 +411,20 @@
    "roof": "#c9a02a",
    "door": [
     84,
+    71
+   ]
+  },
+  {
+   "id": "cairn_forge",
+   "name": "Deepfire Forge",
+   "kind": "blacksmith",
+   "x": 89,
+   "y": 67,
+   "w": 4,
+   "h": 4,
+   "roof": "#5a2f2a",
+   "door": [
+    90,
     71
    ]
   },

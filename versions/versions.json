@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.7",
+   "name": "Arms & Smiths Update",
+   "date": "2026-12-03",
+   "commit": "TBD",
+   "summary": "Twelve guild weapons, blacksmiths in Saltby and Cairn, guild leaders bearing their blades, and towns where nobody stands on top of you.",
+   "highlights": [
+    "Twelve weapons, one per combat guild: sword, greatsword, dual blades, bow, staff, wand, spear, shield, axe, hammer, dagger, trident",
+    "Tidewell Forge in Saltby and Deepfire Forge in Cairn sell every weapon; equip from the forge or your Bag",
+    "Each weapon fights differently: reach, knockback, ranged auto-target, crits, blocking, and axe, hammer and trident help with chopping, mining and fishing",
+    "Guild perks work only while you wield that guild's own weapon",
+    "Kaia Marlowe and Tova Grimsdottir stand outside their halls bearing their weapons",
+    "More space between people, and you only need to walk right up to someone the first time you meet them",
+    "Old saves keep working and start with bare fists"
+   ],
+   "screenshots": [
+    "title.jpg",
+    "forge.jpg",
+    "leader.jpg",
+    "bag.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.6",
    "name": "Rest & Land Update",
    "date": "2026-12-02",
