@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.10.5",
+   "name": "Ranger Balance and Weapon Badges",
+   "date": "2026-12-04",
+   "commit": "7ae6948",
+   "summary": "The Bow hits harder and thrown axes return lighter, and every weapon family now has a Crest Box badge for 25 kills, plus a Ranger badge.",
+   "highlights": [
+    "Bow damage 3 to 4; return hits on throwing axes lighter (35%, Stormcleaver 50%)",
+    "14 weapon badges in the Crest Box (25 kills with each weapon family), plus Ranger for the bow, slingshot and throwing axe",
+    "11 new crest icons for the weapons",
+    "Kills are counted per weapon in a new stats field; old saves load with it empty"
+   ],
+   "screenshots": [
+    "weapon-badges.jpg",
+    "weapon-badges-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.10.4",
    "name": "Ranger Weapon Update",
    "date": "2026-12-04",

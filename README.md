@@ -39,7 +39,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.10.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.10.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.10.5** Ranger Balance and Weapon Badges | 2026-12-04 | Bow and axe balance, a Crest Box badge for each weapon family, Ranger badge | [Play](https://sukonik.github.io/codemark/versions/v0.10.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.5/m/) | [7ae6948](https://github.com/Sukonik/codemark/tree/7ae6948) |
 | **v0.10.4** Ranger Weapon Update | 2026-12-04 | Slingshot and Throwing Axe, longer-reaching bows, six unique-effect bows | [Play](https://sukonik.github.io/codemark/versions/v0.10.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.4/m/) | [d1a64c9](https://github.com/Sukonik/codemark/tree/d1a64c9) |
 | **v0.10.3** Lamp, Follower Settings and Boat Button | 2026-12-04 | Lamp page (Soft or Simple light, Reset), follower distance and talk settings, Boat button by the water | [Play](https://sukonik.github.io/codemark/versions/v0.10.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.3/m/) | [42dce8d](https://github.com/Sukonik/codemark/tree/42dce8d) |
 | **v0.10.2** Phone Quick Menu | 2026-12-04 | Menu button drops a quick list on phones; Save, Phone and Terminal fold into it | [Play](https://sukonik.github.io/codemark/versions/v0.10.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.2/m/) | [e9adf25](https://github.com/Sukonik/codemark/tree/e9adf25) |
@@ -58,6 +59,10 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.10.5 · Ranger Balance and Weapon Badges
+
+<img src="docs/screenshots/v0.10.5/weapon-badges-phone.jpg" alt="Weapon badges in the Crest Box" width="240">
 
 ### v0.10.4 · Ranger Weapon Update
 
@@ -511,6 +516,12 @@ Three distance weapons, each aimed for you at the nearest enemy in range. **Bows
 
 Both new weapons are sold at the forges like the other starter weapons, and each has Epic and Super versions that turn up in drops and chests. **Six new bows have unique effects** (wand effects are a good candidate for a later update): Emberstring (burn), Twinstring (a second arrow), Skewerbow (pierces to the enemy behind), Sunburst Bow (splash), Stormstring (chain lightning) and Moonlit Recurve (slows the target). The Ricochet Sling, Hailstorm Sling, Cinderhawk and Stormcleaver bring chain, multishot, burn and splash to the other two families. Effects are listed on each weapon in Menu > Gear > Weapons. Names and numbers are draft until Nate reviews them.
 
+## Weapon badges (v0.10.5)
+
+Every weapon family has its own badge in the Crest Box (Menu > Hero > Crests, Combat Crests). Land the finishing blow on **25 foes** with a weapon to earn its badge: Swordhand, Greatblade, Twin Blades, Bowman, Staffbearer, Sparkcaller, Spearhead, Shieldwall, Axebearer, Hammerfall, Quiet Hand, Tidehand, Stone Slinger and Axe Thrower. Win 25 with each of the bow, slingshot and throwing axe for the **Ranger** badge. Kills by followers, spells and fists do not count, and counting starts from v0.10.5 (older saves start at zero). Burn kills count for the weapon that lit the fire.
+
+**Balance (v0.10.5).** The Bow now hits for 4 (it was the weakest shooter), and the return hit on thrown axes is lighter (35%, Stormcleaver 50%).
+
 ## Followers
 
 Followers are optional NPC companions (AddOn 02: Followers & Household, on by default). Menu > People > Followers.
@@ -551,7 +562,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.10.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.10.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

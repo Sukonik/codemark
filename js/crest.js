@@ -21,6 +21,17 @@ function starPath(points, outer, inner, cx = 50, cy = 50) {
 
 // Icons live in a 100x100 box and draw with currentColor.
 export const ICONS = {
+  greatsword: '<path d="M50 2 L60 14 V66 H40 V14 Z M22 66H78V76H22Z M44 76H56V92H44Z" fill="currentColor"/>',
+  blades: '<path d="M30 6 L36 14 V62 H24 V14 Z M70 6 L76 14 V62 H64 V14 Z M16 62H44V70H16Z M56 62H84V70H56Z M26 70H34V90H26Z M66 70H74V90H66Z" fill="currentColor"/>',
+  bow: '<path d="M26 8 Q84 50 26 92" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><path d="M26 8 L26 92" stroke="currentColor" stroke-width="3"/><path d="M12 50 H78 M66 40 L80 50 L66 60" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+  staff: '<path d="M50 28 V96" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="20" r="14" fill="currentColor"/>',
+  wand: '<path d="M26 92 L64 40" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M72 8 L77 22 L92 27 L77 32 L72 46 L67 32 L52 27 L67 22Z" fill="currentColor"/>',
+  spear: '<path d="M50 2 L64 28 H36 Z M46 28H54V96H46Z" fill="currentColor"/>',
+  shield: '<path d="M16 12 H84 V50 C84 74 66 88 50 96 C34 88 16 74 16 50 Z" fill="currentColor"/>',
+  dagger: '<path d="M50 4 L60 16 V58 H40 V16 Z M30 58H70V66H30Z M45 66H55V90H45Z" fill="currentColor"/>',
+  trident: '<path d="M50 96 V30 M22 12 V40 Q22 52 50 52 Q78 52 78 40 V12" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 4 L58 22 H42Z" fill="currentColor"/>',
+  slingshot: '<path d="M50 96 V58 M50 58 L24 14 M50 58 L76 14" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><path d="M24 14 Q50 34 76 14" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="26" r="7" fill="currentColor"/>',
+  thrownaxe: '<path d="M20 80 L66 34" stroke="currentColor" stroke-width="9" stroke-linecap="round"/><path d="M52 8 Q92 12 92 48 Q70 44 52 8Z" fill="currentColor"/><path d="M8 40 Q18 36 28 40 M10 52 Q20 48 30 52" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
   hammer: '<path d="M44 40H56V94H44Z M22 16H78V40H22Z" fill="currentColor"/>',
   star: `<path d="${starPath(5, 46, 19)}" fill="currentColor"/>`,
   spark: `<path d="${starPath(4, 46, 12)}" fill="currentColor"/>`,

@@ -59,7 +59,7 @@
    "guildName": "The Hawkline",
    "type": "Bow",
    "price": 50,
-   "damage": 3,
+   "damage": 4,
    "cooldown": 420,
    "reach": 170,
    "blurb": "Shoots the nearest enemy in range. No aiming. The longest reach of any weapon.",
@@ -225,7 +225,7 @@
    "thrown": true,
    "fx": {
     "return": {
-     "pct": 0.5
+     "pct": 0.35
     }
    },
    "tier": "ok"
@@ -714,7 +714,7 @@
    "buff": "heal",
    "fx": {
     "return": {
-     "pct": 0.5
+     "pct": 0.35
     },
     "burn": {
      "ticks": 3,
@@ -732,7 +732,7 @@
    "buff": "lifesteal",
    "fx": {
     "return": {
-     "pct": 0.7
+     "pct": 0.5
     },
     "splash": {
      "r": 44,
