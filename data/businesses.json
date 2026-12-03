@@ -140,6 +140,30 @@
      "name": "Harbor fish pie (full heal)",
      "price": 9,
      "heal": 999
+    },
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
     }
    ],
    "kitchen": [
@@ -225,6 +249,30 @@
      "name": "Hearty breakfast (full heal)",
      "price": 6,
      "heal": 999
+    },
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
     }
    ],
    "rooms": [
@@ -411,6 +459,30 @@
      "name": "Miner's pie (full heal)",
      "price": 10,
      "heal": 999
+    },
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
     }
    ],
    "rooms": [
@@ -435,7 +507,32 @@
    "keeper": "Orrin",
    "greeting": "Bunks for the Stonebound. Members sleep free. Anyone else pays the upkeep.",
    "buys": [],
-   "sells": [],
+   "sells": [
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
+    }
+   ],
    "rooms": [
     {
      "id": "night",
@@ -478,7 +575,32 @@
    "keeper": "Tamsin",
    "greeting": "Cots in the back are free for anyone the Watch does not want to talk to. The kettle is free too.",
    "buys": [],
-   "sells": [],
+   "sells": [
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
+    }
+   ],
    "rooms": [
     {
      "id": "rest",

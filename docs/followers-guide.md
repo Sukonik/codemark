@@ -50,3 +50,7 @@ Super is now 1.8 times the ok weapon, and always at least 2 damage above epic (`
 ## The menu
 
 Six groups (Hero, Gear, World, People, Save, System) with the pages of the open group below. Save and Load is one tap from anywhere: the header button, the phone HUD button, or the Save group. The header shows when you last saved. Esc is still the only key that opens the menu.
+
+## Inn extras
+
+Every inn (the Gilded Flagon, The Briny Cup, Harbor Watch, The Deep Seam Inn and the Stonebound Dormitory) sells construction supplies in bundles of five: logs 25, planks 30, cut stone 35 gold. Three inns also serve a full-heal meal: Hearty breakfast (6), Harbor fish pie (9) and Miner's pie (10).
