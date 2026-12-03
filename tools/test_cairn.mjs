@@ -139,12 +139,12 @@ S = fresh(); assert.equal(S.crestBox.awards.includes('noble:tolland'), false); G
 import { readdirSync } from 'node:fs';
 for (const f of readdirSync(new URL('./saves/', import.meta.url))) {
   const raw = JSON.parse(readFileSync(new URL('./saves/' + f, import.meta.url), 'utf8'));
-  assert.equal(raw.state.land, undefined, f + ' predates land');
+  const hadLand = raw.state.land !== undefined;   // era5 (v0.6) saves already carry land and guilds
   const before = { gold: raw.state.gold, inv: structuredClone(raw.state.inv), quests: structuredClone(raw.state.quests) };
   G.setState(G.fromPacket(raw));
-  assert.deepEqual(G.S.land, { plots: {} }); assert.deepEqual(G.S.guilds, {});
+  if (hadLand) { assert.deepEqual(G.S.land, raw.state.land); assert.deepEqual(G.S.guilds, raw.state.guilds); } else { assert.deepEqual(G.S.land, { plots: {} }); assert.deepEqual(G.S.guilds, {}); }
   assert.equal(G.S.gold, before.gold); assert.deepEqual(G.S.inv, before.inv); assert.deepEqual(G.S.quests, before.quests);
-  const rt = G.fromPacket(JSON.parse(JSON.stringify(G.toPacket()))); G.setState(rt); assert.deepEqual(G.S.land, { plots: {} });
+  const rt = G.fromPacket(JSON.parse(JSON.stringify(G.toPacket()))); G.setState(rt); assert.deepEqual(G.S.land, hadLand ? raw.state.land : { plots: {} });
 }
 // land and guilds survive a save round trip
 S = fresh(); S.gold = 999; S.flags.builderCharter = true; standIn('ca_hillside'); G.buyPlot('ca_hillside'); S.skills.melee = 300; S.flags.redAxeTrial = true; G.joinGuild('redaxe');
