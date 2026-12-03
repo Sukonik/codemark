@@ -1,0 +1,842 @@
+// Game state + rules that don't depend on rendering.
+// The whole save is one plain object, which is also the Packet format.
+
+import { normalizeAddons, normalizeAudio, addonStatus, setAddonPreference } from './addons.js';
+
+export const SAVE_KEY = 'codemark.save.v1@v0.8';
+export const PACKET_KIND = 'codemark-packet';
+
+export let D = null;       // loaded data
+export let S = null;       // current state
+const listeners = new Set();
+
+export function setData(d) { D = d; dirty(); }
+export function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
+export function emit(type, info) { for (const fn of listeners) fn(type, info); }
+export function setState(s) {
+  S = migrate(s); dirty(); recalcMaxHp();
+  syncCrestBox(S);
+  S.magic.cooldownUntil = {};   // cooldowns are per session, never carried between devices
+  const last = S.log[S.log.length - 1];
+  if (!last || Date.now() - Date.parse(last.at) > 30 * 60000) logEvent('Back in the vale');
+  emit('load');
+}
+
+// ---------- play log ----------
+// One line per notable event: real timestamp (for grouping by date) plus the in-game day.
+export const LOG_MAX = 400;
+export function logEvent(text) {
+  if (!S) return;
+  S.log.push({ at: new Date().toISOString(), day: S.time.day, text });
+  if (S.log.length > LOG_MAX) S.log.splice(1, S.log.length - LOG_MAX); // keep the founding entry
+}
+on((type, i) => {
+  if (!S) return;
+  if (type === 'levelup') logEvent(`${D.skills.skills.find(k => k.id === i.id)?.name || i.id} reached level ${i.level}`);
+  if (type === 'deed') logEvent(`Deed earned: ${i.name}`);
+  if (type === 'crest-award' && !i.deed) logEvent(`Crest earned: ${i.name}`);
+  if (type === 'manager') logEvent(i.keep >= 0 ? `Brewery dawn report: kept ${i.keep} gold (${i.made} ale sold)` : `Brewery restocked grain for ${-i.keep} gold`);
+  if (type === 'contract') logEvent(`Hilde paid ${i.gold} gold for ${i.ale} ale`);
+});
+
+// Every state field and its default lives here, and only here. Older saves get any
+// missing field filled in on load (see migrate), so adding a field is one line below.
+function defaults() {
+  const [sx, sy] = D.world.spawn;
+  return {
+    hp: 20, maxHp: 20, gold: 20,
+    inv: {},
+    skills: Object.fromEntries(D.skills.skills.map(s => [s.id, 0])),
+    time: { day: 1, min: 8 * 60 },
+    pos: { x: sx * 32 + 16, y: sy * 32 + 16 },
+    owns: {},
+    biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null } },
+    quests: {},
+    stats: { sold: {}, kills: {}, earned: 0, played: 0 },
+    profile: { originCity: '', path: null, pathAt: null, askAfter: D.alignment?.askAfterSeconds ?? 300 },
+    flags: {},
+    magic: { entries: [], known: [], active: null, cooldownUntil: {} },
+    markbook: { met: {} },
+    land: { plots: {} },
+    guilds: {},
+    weapons: [],
+    equipped: null,
+    favorites: [],
+    weaponsFound: [],
+    seenWeapons: [],
+    dropPity: 0,
+    chests: {},
+    enchants: {},
+    gear: { armor: null, jewelry: null },
+    gearOwned: [],
+    buffs: {},
+    prefs: { ramSaver: true, batterySaver: false },
+    mana: D.magic?.mana?.max ?? 100,
+    discovered: [],
+    controls: structuredClone(D.controls?.defaults ?? { keys: {}, slots: {} }),
+    deeds: [],
+    crestBox: { awards: [], legacyMarks: [] },
+    addons: normalizeAddons({}, D.addons || { addons: [] }),
+    audio: normalizeAudio({}),
+    tips: {},
+    familiar: { name: D.familiar.name, form: 'orb' },
+    created: new Date().toISOString(),
+    log: [],
+  };
+}
+const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+function fill(target, def) {
+  for (const k of Object.keys(def)) {
+    if (target[k] === undefined) target[k] = structuredClone(def[k]);
+    else if (isObj(def[k]) && isObj(target[k])) fill(target[k], def[k]);
+  }
+}
+// Steps for changes defaults can't express (renames, reshaping, converting values).
+// Append only, never edit or reorder: entry i upgrades a save from rev i to rev i+1.
+const MIGRATIONS = [
+  s => { syncCrestBox(s); }, // rev 0 -> 1: recover earned crests
+  s => { // rev 1 -> 2: MarkBook. People you already knew are in the book; Georgy's upgrade follows his quest.
+    const q = s.quests || {}, day = s.time?.day || 1;
+    for (const [id, quest] of [['oren', 'mark_remembers'], ['georgy', 'georgy_arrives']])
+      if (q[quest] && !s.markbook.met[id]) s.markbook.met[id] = { first: day, last: day, affection: 0, today: 0, todayDay: 0 };
+    if (q.georgy_arrives?.done) s.flags.markbookUpgrade = true;
+  },
+  s => { // rev 2 -> 3: keys. The Bag moves from L to I, and no key may do two jobs.
+    const c = s.controls, acts = D.controls?.actions || [], reserved = D.controls?.reserved || [];
+    if (c.slots.slotL === 'bag' && c.keys.slotL === 'KeyL') c.keys.slotL = 'KeyI';
+    const seen = new Set();   // actions earlier in the list keep their key; later duplicates (the new ones) go unbound
+    for (const a of acts) {
+      const k = c.keys[a.id]; if (!k) continue;
+      if (reserved.includes(k) || seen.has(k)) c.keys[a.id] = ''; else seen.add(k);
+    }
+  },
+];
+export function migrate(s) {
+  fill(s, defaults());
+  s.addons = normalizeAddons(s.addons, D.addons || { addons: [] });
+  s.audio = normalizeAudio(s.audio);
+  if (!Array.isArray(s.crest.marks)) s.crest.marks = [];
+  for (let r = s.rev || 0; r < MIGRATIONS.length; r++) MIGRATIONS[r](s);
+  s.rev = MIGRATIONS.length;
+  return s;
+}
+
+export function newState(house, hero, crest, city = '') {
+  const st = { v: 1, rev: MIGRATIONS.length, house, hero, crest: { ...crest, marks: [] }, ...defaults() };
+  st.profile.originCity = cleanCity(city);
+  st.log.push({ at: st.created, day: 1, text: `House ${house} founded by ${hero}` });
+  return st;
+}
+
+// ---------- profile, path, quests and magic (Emberwell Update) ----------
+export function cleanCity(t) { return String(t ?? '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40); }
+export function setOriginCity(t) {
+  if (!S) return false;
+  S.profile.originCity = cleanCity(t);
+  logEvent(S.profile.originCity ? `Earth origin set: ${S.profile.originCity}` : 'Earth origin cleared');
+  emit('profile'); return autosave();
+}
+export const pathInfo = id => D.alignment?.paths.find(p => p.id === id);
+export function choosePath(id) {
+  if (!S || S.profile.path || !pathInfo(id)) return false;   // once only
+  S.profile.path = id; S.profile.pathAt = new Date().toISOString();
+  logEvent(`Chose the ${pathInfo(id).name} path`);
+  emit('path', { id }); autosave(); return true;
+}
+// The Light/Dark question comes once, after some active play, at a quiet moment.
+export function pathDue() { return !!S && !S.profile.path && S.stats.played >= S.profile.askAfter; }
+export function deferPath() { S.profile.askAfter = S.stats.played + (D.alignment?.askAgainSeconds ?? 300); }
+export const hasJumpDrive = () => !!S?.flags.jumpDrive;
+
+// Applies a finished quest's reward exactly once (safe to call twice).
+export function completeQuest(q) {
+  const st = S.quests[q.id] ||= { step: 0, done: false };
+  if (st.done) return false;
+  st.done = true; st.step = q.steps.length;
+  const r = q.reward || {};
+  if (r.gold) { S.gold += r.gold; emit('gold'); }
+  for (const [k, n] of Object.entries(r.give || {})) give(k, n);
+  for (const [k, v] of Object.entries(r.flags || {})) S.flags[k] = v;
+  for (const id of r.magicEntries || []) if (!S.magic.entries.includes(id)) S.magic.entries.push(id);
+  logEvent('Quest complete: ' + q.title);
+  emit('quest-done', q); checkDeeds(); autosave();
+  return true;
+}
+
+// ---------- MarkBook: the people you meet ----------
+// Stages are labels only. Affection never unlocks romance or kinship by itself.
+export const STAGES = [[100, 'Max affection'], [80, 'Trusted companion'], [60, 'Close friend'], [40, 'Friend'], [20, 'Familiar'], [0, 'Acquaintance']];
+export const stageOf = a => STAGES.find(([min]) => a >= min)[1];
+export const DAILY_CAP = 12;            // most affection one person can give per in-game day, talk and gifts together
+export const npcInfo = id => D.npcs.npcs.find(n => n.id === id);
+function fresh(m, id) {
+  if (m.todayDay !== S.time.day) { m.todayDay = S.time.day; m.today = 0; }
+  return m;
+}
+function bump(m, n) { const g = Math.max(0, Math.min(n, DAILY_CAP - m.today, 100 - m.affection)); m.today += g; m.affection += g; return g; }
+// Talking: the first conversation adds the person to the book; later ones give a small bounded gain.
+export function meet(id) {
+  if (!S || !npcInfo(id)) return { first: false, gain: 0 };
+  let first = false, m = S.markbook.met[id];
+  if (!m) { first = true; m = S.markbook.met[id] = { first: S.time.day, last: S.time.day, affection: 0, today: 0, todayDay: S.time.day }; logEvent(`Met ${npcInfo(id).name}`); }
+  fresh(m, id);
+  const talkedToday = m.talkDay === S.time.day;
+  m.talkDay = S.time.day; m.last = S.time.day;
+  const gain = talkedToday ? 0 : bump(m, 2);
+  emit('markbook', { id }); return { first, gain };
+}
+export function giftable(id) { return Object.keys(S.inv).filter(k => S.inv[k] > 0 && item(k) && !item(k).quest && item(k).value > 0); }
+export function giveGift(npcId, itemId) {
+  const m = S.markbook.met[npcId], n = npcInfo(npcId), it = item(itemId);
+  if (!m || !n || !it || it.quest || !(S.inv[itemId] > 0)) return { ok: false, msg: 'Nothing to give.' };
+  fresh(m, npcId);
+  if (m.today >= DAILY_CAP) return { ok: false, msg: `${n.name} has had enough kindness for one day.` };
+  const liked = (n.likes || []).includes(itemId);
+  take(itemId, 1);
+  const gain = bump(m, liked ? 8 : 2); m.last = S.time.day;
+  logEvent(`Gave ${it.name} to ${n.name}`); emit('markbook', { id: npcId }); autosave();
+  return { ok: true, liked, gain, msg: liked ? `${n.name} loves the ${it.name}. +${gain}` : `${n.name} thanks you for the ${it.name}. +${gain}` };
+}
+
+// ---------- fishing and cooking ----------
+export function rollCatch(level, rnd = Math.random, bonus = 0) {
+  const f = D.items.fishing;
+  if (rnd() > Math.min(0.95, f.chance + 0.02 * (level - 1) + bonus)) return null;
+  const pool = f.catch.filter(c => !c.minLevel || level >= c.minLevel);
+  let r = rnd() * pool.reduce((a, c) => a + c.w, 0);
+  for (const c of pool) { r -= c.w; if (r <= 0) return c.item; }
+  return pool[pool.length - 1].item;
+}
+export function fishOnce(rnd = Math.random) {
+  const f = D.items.fishing;
+  if (!(S.inv[f.rod] > 0)) return { ok: false, msg: 'You need a rod. Hamish on the Saltby shore has one.' };
+  const got = rollCatch(skillLevel('fishing'), rnd, weaponGather('fishing'));
+  addXp('fishing', got ? f.xp : 3);
+  if (!got) return { ok: true, item: null, msg: 'Nothing bites.' };
+  give(got, 1); return { ok: true, item: got, msg: `Caught: ${item(got).name}` };
+}
+export function cook(recipe) {
+  if (skillLevel('cooking') < recipe.level) return { ok: false, msg: `Needs cooking level ${recipe.level}.` };
+  for (const [k, n] of Object.entries(recipe.needs)) if ((S.inv[k] || 0) < n) return { ok: false, msg: `You need ${n} ${item(k).name}.` };
+  for (const [k, n] of Object.entries(recipe.needs)) take(k, n);
+  for (const [k, n] of Object.entries(recipe.makes)) give(k, n);
+  addXp('cooking', recipe.xp); logEvent(`Cooked ${recipe.name}`);
+  return { ok: true, msg: `Cooked: ${recipe.name}` };
+}
+
+export const spell = id => D.magic?.spells.find(s => s.id === id);
+export function learnSpell(id) {
+  if (!S.magic.entries.includes(id)) return 'no-entry';
+  if (S.magic.known.includes(id)) return 'known';
+  S.magic.known.push(id); logEvent(`Learned: ${spell(id).name}`); emit('spell', { id }); checkSkillCrests(); autosave(); return 'ok';
+}
+export function discover(id) {
+  const pl = D.world.places?.find(p => p.id === id);
+  if (!pl || S.discovered.includes(id)) return false;
+  S.discovered.push(id); logEvent(`Discovered ${pl.name}`); emit('discover', pl); return true;
+}
+
+// ---------- optional content preferences ----------
+export function getAddonStatus(id) { return addonStatus(D.addons || { addons: [] }, S?.addons, id); }
+export function preferAddon(id, value) {
+  if (!S || !setAddonPreference(D.addons || { addons: [] }, S.addons, id, value)) return false;
+  emit('addon-settings', { id, value });
+  return autosave();
+}
+export function preferAudio(key, value) {
+  if (!S || !['soundtrack','performances'].includes(key) || typeof value !== 'boolean') return false;
+  S.audio[key] = value;
+  emit('addon-settings', { key, value });
+  return autosave();
+}
+
+// ---------- skills ----------
+export function xpFor(level) { return Math.floor(40 * Math.pow(level - 1, 1.7)); }
+export function levelOf(xp) {
+  const max = D.skills.maxLevel; let l = 1;
+  while (l < max && xp >= xpFor(l + 1)) l++;
+  return l;
+}
+export function skillLevel(id) { return levelOf(S.skills[id] || 0); }
+export function addXp(id, amt) {
+  const before = skillLevel(id);
+  S.skills[id] = (S.skills[id] || 0) + amt;
+  const after = skillLevel(id);
+  emit('xp', { id, amt });
+  if (after > before) emit('levelup', { id, level: after });
+  checkDeeds();
+}
+
+// ---------- inventory & money ----------
+export const item = id => D.items.items.find(i => i.id === id);
+export function give(id, n = 1) { S.inv[id] = (S.inv[id] || 0) + n; emit('inv'); }
+export function take(id, n = 1) {
+  if ((S.inv[id] || 0) < n) return false;
+  S.inv[id] -= n; if (!S.inv[id]) delete S.inv[id]; emit('inv'); return true;
+}
+export function spend(g) { if (S.gold < g) return false; S.gold -= g; emit('gold'); return true; }
+export function priceFor(id) {
+  const bonus = 1 + 0.03 * (skillLevel('commerce') - 1);
+  return Math.max(1, Math.round(item(id).value * bonus));
+}
+export function sell(id, n) {
+  n = Math.min(n, S.inv[id] || 0); if (!n) return 0;
+  const g = priceFor(id) * n;
+  take(id, n); S.gold += g;
+  S.stats.sold[id] = (S.stats.sold[id] || 0) + n; S.stats.earned += g;
+  emit('gold'); addXp('commerce', g * 2);
+  return g;
+}
+
+// ---------- time ----------
+export function isNight(min = S.time.min) { return min >= 20 * 60 || min < 5 * 60; }
+export function darkness(min = S.time.min) {
+  const h = min / 60;
+  if (h >= 21 || h < 4.5) return 1;
+  if (h >= 18.5) return (h - 18.5) / 2.5;     // dusk
+  if (h < 7) return 1 - (h - 4.5) / 2.5;       // dawn
+  return 0;
+}
+export function clockOf(min) {
+  const h = Math.floor(min / 60) % 24, m = Math.floor(min % 60);
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+}
+export const clock = () => clockOf(S.time.min);
+// Advance game minutes; runs business production in the same step so
+// sleeping or long absences pay out exactly what was produced.
+export function advance(minutes) {
+  while (minutes > 0) {
+    const step = Math.min(minutes, 5);
+    minutes -= step;
+    const before = S.time.min;
+    S.time.min += step;
+    if (S.time.min >= 1440) { S.time.min -= 1440; S.time.day++; emit('day'); }
+    if (before < 360 && S.time.min >= 360) dawn();
+    produce(step);
+  }
+}
+
+// ---------- land, construction and guilds (Cairn Update) ----------
+// Plots, blueprints and guilds are data (land.json, guilds.json). State only records
+// what you own: S.land.plots[id] = { since, bp, stage, done, damaged } and S.guilds[id] = { joined }.
+export const plotDef = id => (D.land?.plots || []).find(p => p.id === id);
+export const blueprint = id => (D.land?.blueprints || []).find(b => b.id === id);
+export const guildDef = id => (D.guilds?.guilds || []).find(g => g.id === id);
+export const ownedPlot = id => S.land.plots[id];
+export function placeOfTile(tx, ty) {
+  return (D.world.places || []).find(pl => { const [x0, y0, x1, y1] = pl.rect; return tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1; })?.id || null;
+}
+export const placeNow = () => placeOfTile(Math.floor(S.pos.x / 32), Math.floor(S.pos.y / 32));
+export const plotsHere = () => (D.land?.plots || []).filter(p => p.place === placeNow());
+// Combat guild perks only work while you wield that guild's own weapon. Trade guild perks always work.
+export function guildPerk(name) {
+  const w = equippedWeapon();
+  return Object.keys(S.guilds).reduce((t, id) => {
+    const g = guildDef(id);
+    if (g?.kind === 'combat' && w.guild !== id) return t;
+    return t + (g?.perk?.[name] || 0);
+  }, 0);
+}
+
+// ---------- weapons, gear, buffs and enchanting (Mobs 1 & Weapons 3) ----------
+// Weapons are data (weapons.json). Twelve families, up to four versions each: ok, epic, super and guild.
+// State keeps S.weapons (owned ids), S.equipped (one id or null = fists) and S.favorites (the wheel).
+// A version's stats come from its family's ok record times the tier multiplier, so they cannot drift.
+const TIERS = () => D.weapons?.tiers || {};
+let wcache = null;   // derived weapon records, rebuilt when data or enchants change
+const dirty = () => { wcache = null; };
+function wlist() {
+  if (wcache) return wcache;
+  const recs = D.weapons?.weapons || [], fam = id => recs.find(w => w.id === id && (w.tier || 'ok') === 'ok');
+  wcache = new Map();
+  for (const r of recs) {
+    const tier = r.tier || 'ok', base = fam(r.family || r.id) || r, mult = TIERS()[tier]?.mult || 1;
+    const def = { ...base, ...r, tier, family: base.id, damage: tier === 'ok' ? base.damage : Math.ceil(base.damage * mult) };
+    if (tier !== 'ok') { delete def.price; def.source = r.source || (tier === 'guild' ? { kind: 'join', ref: base.guild } : tier === 'super' ? { kind: 'chest' } : { kind: 'drop' }); }
+    else def.source = r.source || { kind: 'forge' };
+    wcache.set(def.id, def);
+  }
+  return wcache;
+}
+export const weaponDef = id => wlist().get(id);
+export const weaponsOfTier = tier => [...wlist().values()].filter(w => w.tier === tier);
+export const FISTS = () => D.weapons?.fists || { id: 'fists', name: 'Fists', damage: 1, cooldown: 380, reach: 46 };
+export const enchantLevel = id => S.enchants?.[id] || 0;
+const equipCache = { id: undefined, lvl: -1, def: null };
+// The wielded weapon with its enchant bonus applied. Cached so combat code can call it every frame.
+export function equippedWeapon() {
+  const id = S.equipped && S.weapons.includes(S.equipped) ? S.equipped : null, lvl = id ? enchantLevel(id) : 0;
+  if (equipCache.id === id && equipCache.lvl === lvl && equipCache.def && equipCache.data === D) return equipCache.def;
+  const base = (id && weaponDef(id)) || FISTS();
+  equipCache.id = id; equipCache.lvl = lvl; equipCache.data = D;
+  equipCache.def = lvl ? { ...base, damage: base.damage + lvl * (D.enchant?.per?.weapon?.damage || 1) } : base;
+  return equipCache.def;
+}
+export const weaponGather = skill => equippedWeapon().gather?.[skill] || 0;
+export const doubleChance = () => (equippedWeapon().double || 0) + guildPerk('doubleStrike');
+
+// Add a weapon to the kit. A copy you already own turns into a little gold.
+export function giveWeapon(id, how = 'found') {
+  const w = weaponDef(id); if (!w) return { ok: false };
+  if (S.weapons.includes(id)) { const g = Math.max(3, Math.round((w.price || 40) / 4)); S.gold += g; emit('gold'); return { ok: true, dup: true, gold: g, w }; }
+  S.weapons.push(id); if (how !== 'bought' && !S.weaponsFound.includes(id)) S.weaponsFound.push(id);
+  if (!S.equipped) S.equipped = id;
+  logEvent(`Got the ${w.name}`); emit('inv'); autosave();
+  return { ok: true, dup: false, w };
+}
+export function buyWeapon(id) {
+  const w = weaponDef(id);
+  if (!w || !w.price) return { ok: false, msg: 'No such weapon.' };
+  if (S.weapons.includes(id)) return { ok: false, msg: 'You already own it.' };
+  if (S.gold < w.price) return { ok: false, msg: `Needs ${w.price} gold.` };
+  S.gold -= w.price; giveWeapon(id, 'bought');
+  logEvent(`Bought a ${w.name.toLowerCase()} for ${w.price} gold`);
+  return { ok: true, msg: `You bought the ${w.name.toLowerCase()}.` };
+}
+export function equipWeapon(id) {
+  if (id && !S.weapons.includes(id)) return false;
+  S.equipped = id || null; if (id) S.seenWeapons = [...new Set([...(S.seenWeapons || []), id])]; dirty(); emit('inv'); autosave(); return true;
+}
+export function toggleFavorite(id) {
+  if (!S.weapons.includes(id)) return false;
+  const i = S.favorites.indexOf(id); if (i >= 0) S.favorites.splice(i, 1); else S.favorites.push(id);
+  emit('inv'); autosave(); return true;
+}
+// The weapon wheel: favorites first, then what you own, the wielded one always included. Up to 8 slices.
+export function wheelWeapons() {
+  const ids = [...S.favorites.filter(i => S.weapons.includes(i)), ...S.weapons.filter(i => !S.favorites.includes(i))];
+  const out = ids.slice(0, 8); if (S.equipped && S.weapons.includes(S.equipped) && !out.includes(S.equipped)) out[out.length - 1] = S.equipped;
+  return out;
+}
+export const isNewWeapon = id => !(S.seenWeapons || []).includes(id) && S.weapons.includes(id);
+
+// Melee damage for one hit: weapon base (enchants included), a little from melee level, a 50% bonus point, perks and gear.
+export function weaponDamage(rnd = Math.random) {
+  const w = equippedWeapon();
+  let d = w.damage + Math.floor(skillLevel('melee') / 3) + (rnd() < 0.5 ? 1 : 0) + guildPerk('damage') + gearStat('damage');
+  let crit = false;
+  if (w.crit && rnd() < w.crit) { d *= 2; crit = true; }
+  return { dmg: d, crit };
+}
+
+// ----- buffs -----
+const BK = k => D.buffs?.kinds?.[k];
+export function buffValue(b, level = 0) { const k = BK(b.kind); if (!k) return 0; const base = b.base ?? k.base, step = b.step ?? k.step ?? 0, max = b.max ?? k.max ?? Infinity; return Math.min(max, base + step * level); }
+export function buffText(b, level = 0) { const k = BK(b.kind); return k ? k.text.replace('{v}', buffValue(b, level)).replace('{c}', b.chance ?? k.chance ?? 100) : ''; }
+export const buffName = b => BK(b.kind)?.name || b.kind;
+const asBuff = x => typeof x === 'string' ? { kind: x } : x;
+// Every buff active right now: from the weapon, the armor and the jewelry you wear.
+export function activeBuffs() {
+  const out = [], w = equippedWeapon();
+  if (w.buff) { const b = asBuff(w.buff), lv = enchantLevel(w.id); out.push({ from: w.name, ...b, level: lv, v: buffValue(b, lv), name: buffName(b), text: buffText(b, lv) }); }
+  for (const slot of ['armor', 'jewelry']) {
+    const id = S.gear[slot], g = id && gearDef(id), b = id && S.buffs[id]; if (!g || !b) continue;
+    const lv = enchantLevel(id); out.push({ from: g.name, ...b, level: lv, v: buffValue(b, lv), name: buffName(b), text: buffText(b, lv) });
+  }
+  return out;
+}
+export function buffTotal(kind) { let t = 0; for (const b of activeBuffs()) if (b.kind === kind) t += b.v; return t; }
+export const stunChance = () => { const b = activeBuffs().find(x => x.kind === 'stun'); return b ? (b.chance ?? BK('stun').chance ?? 20) / 100 : 0; };
+export const luckBonus = () => buffTotal('luck') / 100;
+export const damageTakenFactor = () => (1 - armorDefense() / 100) * (1 - buffTotal('resist') / 100);
+
+// ----- gear (armor and jewelry) -----
+export const gearDef = id => (D.gear?.gear || []).find(g => g.id === id);
+export function giveGear(id) {
+  const g = gearDef(id); if (!g) return { ok: false };
+  if (S.gearOwned.includes(id)) { const gold = 10; S.gold += gold; emit('gold'); return { ok: true, dup: true, gold, g }; }
+  S.gearOwned.push(id);
+  if (!S.buffs[id]) S.buffs[id] = { kind: (D.buffs?.random || ['resist'])[Math.floor(Math.random() * (D.buffs?.random?.length || 1))] };
+  if (!S.gear[g.slot]) { S.gear[g.slot] = id; recalcMaxHp(); }
+  logEvent(`Got the ${g.name}`); emit('inv'); autosave(); return { ok: true, dup: false, g };
+}
+export function buyGear(id) {
+  const g = gearDef(id); if (!g?.price) return { ok: false, msg: 'Not for sale.' };
+  if (S.gearOwned.includes(id)) return { ok: false, msg: 'You already own it.' };
+  if (S.gold < g.price) return { ok: false, msg: `Needs ${g.price} gold.` };
+  S.gold -= g.price; giveGear(id); return { ok: true, msg: `You bought the ${g.name}.` };
+}
+export function equipGear(id) {
+  const g = id && gearDef(id); if (!g || !S.gearOwned.includes(id)) return false;
+  S.gear[g.slot] = id; recalcMaxHp(); emit('inv'); autosave(); return true;
+}
+export function unequipGear(slot) { S.gear[slot] = null; recalcMaxHp(); emit('inv'); autosave(); }
+export function armorDefense() {
+  const id = S.gear.armor, g = id && gearDef(id); if (!g) return 0;
+  return Math.min(80, (g.defense || 0) + enchantLevel(id) * (D.enchant?.per?.armor?.defense || 3));
+}
+export function gearStat(stat) {
+  const id = S.gear?.jewelry, g = id && gearDef(id); if (!g?.stat?.[stat]) return 0;
+  return g.stat[stat] + enchantLevel(id) * (D.enchant?.per?.jewelry?.stat || 1);
+}
+// Max health is derived, so it can never drift: 20, +10 for every guild joined, plus jewelry.
+export function recalcMaxHp() {
+  const before = S.maxHp, v = 20 + 10 * Object.keys(S.guilds).length + gearStat('maxHp');
+  S.maxHp = v; if (S.hp > v) S.hp = v;
+  return v - before;
+}
+
+// ----- enchanting (Enhancements, E) -----
+// Anything you own can be enchanted: a weapon, a piece of armor or a piece of jewelry.
+export function enchantable() {
+  return [
+    ...S.weapons.map(id => ({ id, kind: 'weapon', def: weaponDef(id) })),
+    ...S.gearOwned.map(id => ({ id, kind: gearDef(id)?.slot, def: gearDef(id) })),
+  ].filter(x => x.def);
+}
+export const enchantCap = def => D.enchant?.cap?.[def.tier || 'ok'] ?? 3;
+export const enchantCost = id => { const c = D.enchant?.cost || [1]; return c[Math.min(enchantLevel(id), c.length - 1)]; };
+export function enchantWhy(id) {
+  const def = weaponDef(id) || gearDef(id); if (!def) return 'Not an item you own';
+  if (enchantLevel(id) >= enchantCap(def)) return 'At the highest level for its tier';
+  const stone = D.enchant?.item || 'buzzstone', n = enchantCost(id);
+  if ((S.inv[stone] || 0) < n) return `Needs ${n} buzzstone${n > 1 ? 's' : ''}`;
+  return '';
+}
+export function enchant(id) {
+  const why = enchantWhy(id); if (why) return { ok: false, msg: why };
+  take(D.enchant?.item || 'buzzstone', enchantCost(id));
+  S.enchants[id] = enchantLevel(id) + 1; dirty(); recalcMaxHp();
+  const def = weaponDef(id) || gearDef(id); logEvent(`Enchanted the ${def.name} to +${S.enchants[id]}`);
+  emit('inv'); autosave(); return { ok: true, msg: `${def.name} is now +${S.enchants[id]}.`, level: S.enchants[id] };
+}
+
+export function setPref(k, v) { if (!(k in S.prefs)) return false; S.prefs[k] = !!v; emit('prefs', { k, v: !!v }); autosave(); return true; }
+
+// ----- chests (2 per town) and enemy drops -----
+export const chestsHere = () => (D.world.chests || []);
+const pick = (list, rnd) => { let r = rnd() * list.reduce((a, c) => a + (c.w ?? 1), 0); for (const c of list) { r -= (c.w ?? 1); if (r <= 0) return c; } return list[list.length - 1]; };
+const between = (n, rnd) => n[0] + Math.floor(rnd() * (n[1] - n[0] + 1));
+// One loot roll, as a plain description: { kind: 'weapon'|'gear'|'item'|'gold', id|n }. Pure, so tests can seed it.
+export function rollLoot(table, rnd = Math.random, extra = 0) {
+  const e = pick(table, rnd);
+  if (e.kind === 'ok' || e.kind === 'epic' || e.kind === 'super') { const l = weaponsOfTier(e.kind); return { kind: 'weapon', tier: e.kind, id: l[Math.floor(rnd() * l.length)].id }; }
+  if (e.kind === 'buzzstone') return { kind: 'item', id: 'buzzstone', n: e.n ? between(e.n, rnd) : 1 };
+  if (e.kind === 'gold') return { kind: 'gold', n: between(e.n || [5, 15], rnd) };
+  if (e.kind === 'gear') { const l = D.gear.gear; return { kind: 'gear', id: l[Math.floor(rnd() * l.length)].id }; }
+  return { kind: 'gold', n: 5 };
+}
+export function claimLoot(l) {
+  if (l.kind === 'weapon') { const r = giveWeapon(l.id); return { ...l, ...r, label: r.dup ? `${weaponDef(l.id).name} again: +${r.gold} gold` : `Found: ${weaponDef(l.id).name}` }; }
+  if (l.kind === 'gear') { const r = giveGear(l.id); return { ...l, ...r, label: r.dup ? `${gearDef(l.id).name} again: +${r.gold} gold` : `Found: ${gearDef(l.id).name}` }; }
+  if (l.kind === 'item') { give(l.id, l.n); return { ...l, label: `+${l.n} ${item(l.id).name}` }; }
+  S.gold += l.n; emit('gold'); return { ...l, label: `+${l.n} gold` };
+}
+export function chestLoot(rnd = Math.random) {
+  const c = D.chests || { superOneIn: 20, table: [] };
+  if (rnd() < 1 / c.superOneIn) { const l = weaponsOfTier('super'); return { kind: 'weapon', tier: 'super', id: l[Math.floor(rnd() * l.length)].id }; }
+  return rollLoot(c.table, rnd);
+}
+export function openChest(id, rnd = Math.random) {
+  if (!D.world.chests?.some(c => c.id === id)) return null;
+  if (S.chests[id]) return { already: true };
+  const loot = chestLoot(rnd); S.chests[id] = { day: S.time.day, loot: loot.kind === 'weapon' ? loot.id : loot.kind };   // stored so a reload never rerolls
+  const res = claimLoot(loot); logEvent(`Opened a chest: ${res.label}`); emit('inv'); autosave(); return res;
+}
+// Buzzstones can be mined where a resource names them as a bonus (the Gloomwilds, once that region exists). Rare.
+export function miningBonus(cfg, rnd = Math.random) {
+  const b = cfg.bonus; if (!b || placeNow() !== b.place) return null;
+  return rnd() < b.chance * (1 + luckBonus()) ? b.item : null;
+}
+export const enemyDef = id => { const e = D.items.enemies[id]; return e?.like ? { ...D.items.enemies[e.like], ...e } : e; };
+// One kill. Most kills drop nothing; every ~10th does (a pity counter ends a dry streak). Returns a loot description or null.
+export function rollKillDrop(enemyId, rnd = Math.random) {
+  const d = enemyDef(enemyId)?.drops; if (!d) return null;
+  S.dropPity = (S.dropPity || 0) + 1;
+  const p = Math.min(1, (1 / d.every) * (1 + luckBonus()));
+  if (!(S.dropPity >= d.every * 2.5 || rnd() < p)) return null;
+  S.dropPity = 0;
+  return rollLoot(d.table, rnd);
+}
+export function plotWhy(def) {   // why this plot can't be bought right now, or '' when it can
+  if (S.land.plots[def.id]) return 'Already yours';
+  if (placeNow() !== def.place) return 'Be in ' + (D.world.places.find(p => p.id === def.place)?.name || 'town') + ' to buy this';
+  if (def.requires?.flag && !S.flags[def.requires.flag]) return def.requires.hint || 'Needs a permit';
+  if (S.gold < def.price) return `Needs ${def.price} gold`;
+  return '';
+}
+export function buyPlot(id) {
+  const def = plotDef(id); if (!S || !def || plotWhy(def)) return false;
+  S.gold -= def.price;
+  S.land.plots[id] = { since: S.time.day, bp: null, stage: 0, done: false, damaged: !!def.damaged };
+  logEvent(`Bought ${def.name} for ${def.price} gold`);
+  emit('gold'); emit('land'); checkDeeds(); autosave(); return true;
+}
+export const blueprintsFor = def => (D.land?.blueprints || []).filter(b => !!b.restore === !!def.damaged && b.sizes.includes(def.size));
+export function stageNeeds(bp, stage) {
+  const disc = Math.min(0.5, guildPerk('buildDiscount'));
+  return Object.fromEntries(Object.entries(bp.stages[stage].needs).map(([k, n]) => [k, Math.max(1, Math.ceil(n * (1 - disc)))]));
+}
+export function buildWhy(id) {
+  const p = S.land.plots[id], def = plotDef(id); if (!p || !def) return 'Not your plot';
+  if (p.done) return 'Finished';
+  if (placeNow() !== def.place) return 'Be in the town to work on this plot';
+  const bp = blueprint(p.bp); if (!bp) return 'Choose a blueprint first';
+  if (skillLevel('construction') < bp.level) return `Needs Construction level ${bp.level}`;
+  for (const [k, n] of Object.entries(stageNeeds(bp, p.stage))) if ((S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k}`;
+  return '';
+}
+export function chooseBlueprint(id, bpId) {
+  const p = S.land.plots[id], def = plotDef(id), bp = blueprint(bpId);
+  if (!p || !def || !bp || p.bp || p.done || !blueprintsFor(def).some(b => b.id === bpId)) return false;
+  p.bp = bpId; emit('land'); autosave(); return true;
+}
+export function buildStage(id) {
+  if (!S || buildWhy(id)) return false;
+  const p = S.land.plots[id], def = plotDef(id), bp = blueprint(p.bp), st = bp.stages[p.stage];
+  for (const [k, n] of Object.entries(stageNeeds(bp, p.stage))) take(k, n);
+  addXp('construction', st.xp);
+  advance(st.minutes || 60);
+  p.stage++;
+  if (p.stage >= bp.stages.length) { p.done = true; p.damaged = false; logEvent(`${bp.restore ? 'Restored' : 'Built'}: ${bp.name} on ${def.name}`); }
+  emit('land'); checkDeeds(); autosave(); return true;
+}
+function stallIncome() {
+  let g = 0;
+  for (const [id, p] of Object.entries(S.land.plots)) if (p.done) g += blueprint(p.bp)?.income || 0;
+  if (g > 0) { S.gold += g; S.stats.earned += g; emit('gold'); logEvent(`Your stalls earned ${g} gold overnight`); }
+}
+export function guildWhy(id) {
+  const g = guildDef(id); if (!g) return 'Unknown guild';
+  if (S.guilds[id]) return 'Member';
+  const j = g.join || {};
+  if (j.flag && !S.flags[j.flag]) return j.hint || 'Needs an introduction';
+  for (const [sk, lv] of Object.entries(j.skills || {})) if (skillLevel(sk) < lv) return `Needs ${D.skills.skills.find(x => x.id === sk)?.name || sk} level ${lv}`;
+  for (const pl of j.discovered || []) if (!S.discovered.includes(pl)) return j.hint || 'Explore more of the map first';
+  if (S.gold < (j.gold || 0)) return `Needs ${j.gold} gold`;
+  return '';
+}
+export function joinGuild(id) {
+  const g = guildDef(id); if (!S || !g || guildWhy(id)) return false;
+  S.gold -= g.join?.gold || 0;
+  S.guilds[id] = { joined: S.time.day };
+  logEvent(`Joined ${g.name}`);
+  const gained = recalcMaxHp(); S.hp = Math.min(S.maxHp, S.hp + Math.max(0, gained));   // +10 health for every guild
+  if (g.weaponId) giveWeapon(g.weaponId, 'join');
+  if (g.crest) grantCrest(g.crest);
+  emit('gold'); emit('guild', g); checkDeeds(); autosave(); return true;
+}
+
+// ---------- inns, baths, dorms and cots (Rest & Land Update) ----------
+// Rooms are data: a shop config can carry rooms[] with kind rest, night or bath.
+export const roomsOf = shopId => D.biz.shops[shopId]?.rooms || [];
+export function roomFee(room) { return room.free || (room.freeFor && S.guilds[room.freeFor]) ? 0 : room.fee; }
+export const isTrollTime = () => { const h = S.time.min / 60; return h >= 18 || h < 6; };
+export const isEvening = () => { const h = S.time.min / 60; return h >= 18 || h < 5; };
+export function roomWhy(room) {
+  if (room.kind === 'night' && room.after && !isEvening()) return `Open after ${room.after - 12} pm`;
+  if (S.gold < roomFee(room)) return `Needs ${roomFee(room)} gold`;
+  return '';
+}
+// Pays for a room. The scene does the sleeping (fade, time passing, healing) using the returned kind.
+export function lodge(shopId, roomId) {
+  const room = roomsOf(shopId).find(r => r.id === roomId);
+  if (!S || !room || roomWhy(room)) return { ok: false };
+  const fee = roomFee(room); S.gold -= fee;
+  if (room.kind === 'bath') S.mana = D.magic?.mana?.max ?? 100;
+  logEvent(`${room.name}${fee ? ` (${fee} gold)` : ' (free)'}`);
+  emit('gold');
+  return { ok: true, full: room.kind === 'night', fee, room };
+}
+
+// ---------- plot signposts ----------
+export function plotSign(def) {
+  const own = S.land.plots[def.id], bp = own?.bp && blueprint(own.bp);
+  const where = D.world.places.find(p => p.id === def.place)?.name || '';
+  const lines = [`${def.name} · ${where}`];
+  if (own?.done) lines.push(`${bp.name} stands here. It is yours.`);
+  else if (own) lines.push(bp ? `Yours. Building ${bp.name}: stage ${own.stage + 1} of ${bp.stages.length}.` : `Yours. ${own.damaged ? 'Damaged: choose a restoration' : 'Empty: choose a blueprint'} in Construction (C).`);
+  else {
+    lines.push(`For sale: ${def.size} plot, ${def.price} gold. Seller: ${def.seller}.${def.damaged ? ' Damaged, restore only.' : ''}`);
+    lines.push(def.blurb);
+    if (def.requires?.flag && !S.flags[def.requires.flag]) lines.push(def.requires.hint || 'Needs a permit.');
+    else lines.push('Open Construction (C) to buy it.');
+  }
+  return lines;
+}
+
+// ---------- brewery ----------
+export function produce(minutes) {
+  if (!S.owns.brewery) return;
+  const b = S.biz.brewery, cfg = D.biz.brewery;
+  const vats = b.upgrades.includes('vats') ? 2 : 1;
+  const need = cfg.input.grain;
+  if (b.grain < need || b.ale >= cfg.capacity) { b.progress = 0; return; }
+  b.progress += minutes * vats;
+  while (b.progress >= cfg.minutesPerBatch && b.grain >= need && b.ale < cfg.capacity) {
+    b.progress -= cfg.minutesPerBatch;
+    b.grain -= need; b.ale += cfg.output.ale;
+    addXp('brewing', cfg.ownerXp);
+    emit('brewed');
+  }
+}
+// A manager runs the brewery each dawn: sells the cellar at market price, restocks
+// grain for the day, and keeps a cut of the profit. Staff raise the sale price.
+function runManager(b) {
+  const cfg = D.biz.brewery, m = cfg.manager, st = cfg.staff;
+  const staff = Math.min(b.staff || 0, st.max);
+  const made = b.ale, unit = item('ale').value * (1 + st.bonusPct / 100 * staff);
+  const revenue = Math.round(made * unit);
+  b.ale = 0;
+  if (made) S.stats.sold.ale = (S.stats.sold.ale || 0) + made;
+  const vats = b.upgrades.includes('vats') ? 2 : 1, price = item('grain').value;
+  const want = cfg.input.grain * m.batchesPerDay * vats;
+  const buy = Math.min(Math.max(0, want - b.grain), Math.floor((S.gold + revenue) / price));
+  const cost = buy * price; b.grain += buy;
+  const net = revenue - cost, cut = net > 0 ? Math.round(net * m.cutPct / 100) : 0, keep = net - cut;
+  S.gold += keep; S.stats.earned += Math.max(0, revenue - cut);
+  if (!made && !buy) return;
+  b.ledger = { day: S.time.day, made, revenue, cost, cut, keep };
+  emit('manager', b.ledger); emit('gold'); checkDeeds();
+}
+function dawn() {
+  stallIncome();
+  const b = S.biz.brewery;
+  if (S.owns.brewery && b.manager) return runManager(b);
+  if (S.owns.brewery && b.upgrades.includes('contract') && b.ale > 0) {
+    const g = b.ale * 6;
+    S.stats.sold.ale = (S.stats.sold.ale || 0) + b.ale;
+    S.stats.earned += g; S.gold += g;
+    emit('contract', { ale: b.ale, gold: g });
+    b.ale = 0;
+    emit('gold'); checkDeeds();
+  }
+}
+
+// ---------- Crest Box: permanent carried collection, separate from inventory ----------
+export const crestAward = id => D.crest.box.awards.find(a => a.id === id);
+function syncCrestBox(s) {
+  if (!isObj(s.crestBox)) s.crestBox = { awards: [], legacyMarks: [] };
+  const box = s.crestBox;
+  box.awards = Array.isArray(box.awards) ? box.awards.filter(x => typeof x === 'string') : [];
+  box.legacyMarks = Array.isArray(box.legacyMarks) ? box.legacyMarks.filter(x => typeof x === 'string') : [];
+  // Deed IDs are authoritative. Keep the deprecated marks array for older readers.
+  for (const a of D.crest.box.awards) {
+    if (a.deed && s.deeds.includes(a.deed)) box.awards.push(a.id);
+  }
+  const represented = new Set(D.crest.box.awards.filter(a => a.deed && s.deeds.includes(a.deed)).map(a => a.icon));
+  for (const mark of s.crest.marks) if (typeof mark === 'string' && !represented.has(mark)) box.legacyMarks.push(mark);
+  // Recover already-qualified skills on import without logging new events.
+  for (const a of D.crest.box.awards) {
+    if (a.when?.type === 'skill' && levelOf(s.skills[a.when.skill] || 0) >= a.when.level) box.awards.push(a.id);
+  }
+  box.awards = [...new Set(box.awards)];
+  box.legacyMarks = [...new Set(box.legacyMarks)];
+}
+// Called by trusted game reward handlers only. Future rewards require a deliberate
+// catalog change and a real quest/permission gate; the UI cannot award them.
+export function grantCrest(id) {
+  const a = crestAward(id);
+  if (!S || !a || a.future || S.crestBox.awards.includes(id)) return false;
+  if (a.deed && !S.deeds.includes(a.deed)) return false;
+  if (a.when && !met(a.when)) return false;
+  S.crestBox.awards.push(id);
+  emit('crest-award', a);
+  return true;
+}
+export function checkSkillCrests() {
+  if (!S) return;
+  for (const a of D.crest.box.awards) if (a.when && met(a.when)) grantCrest(a.id);
+}
+
+// ---------- conditions, deeds, quests ----------
+export function met(c) {
+  switch (c.type) {
+    case 'anySkill': return Object.keys(S.skills).some(k => skillLevel(k) >= c.level);
+    case 'skill': return skillLevel(c.skill) >= c.level;
+    case 'day': return S.time.day >= c.day;
+    case 'owns': return !!S.owns[c.id];
+    case 'sold': return (S.stats.sold[c.item] || 0) >= c.count;
+    case 'kills': return (S.stats.kills[c.enemy] || 0) >= c.count;
+    case 'quest': return !!S.quests[c.id]?.done;
+    case 'spell': return S.magic.known.includes(c.id);
+    case 'guild': return !!S.guilds[c.id];
+    case 'plots': return Object.keys(S.land.plots).length >= c.count;
+    case 'built': return Object.values(S.land.plots).some(p => p.done && (!c.id || p.bp === c.id));
+    case 'met': return !!S.markbook.met[c.npc];
+  }
+  return false;
+}
+export function checkDeeds() {
+  if (!S) return;
+  for (const d of D.crest.deeds) {
+    if (S.deeds.includes(d.id) || !met(d.when)) continue;
+    S.deeds.push(d.id);
+    S.crest.marks.push(d.mark); // legacy compatibility; never rendered on the shield
+    grantCrest('deed:' + d.id);
+    emit('deed', d);
+  }
+  checkSkillCrests();
+}
+export const quest = id => D.quests.quests.find(q => q.id === id);
+export function questAvailable(q) {
+  const st = S.quests[q.id];
+  if (st) return !st.done;
+  return q.appearsWhen.some(met);
+}
+
+// ---------- Packets: a save file the player holds ----------
+export function toPacket() {
+  const at = new Date().toISOString();
+  return {
+    kind: PACKET_KIND, game: 'CODEMARK', version: 1,
+    // human-readable header first, so the file explains itself when opened
+    summary: { house: S.house, hero: S.hero, day: S.time.day, gameTime: saveStamp(), gold: S.gold, saved: at, events: S.log.length },
+    note: 'CODEMARK save. Open the game, Menu, Save, then load this file, or paste its text.',
+    savedAt: at, state: S,
+  };
+}
+// "Day 3 2:35 pm": the in-game moment of a save, shown on buttons, share text and file headers.
+export const saveStamp = (st = S) => `Day ${st.time.day} ${clockOf(st.time.min)}`;
+// Every file name carries the in-game day and time plus the real date and time, so two saves never collide.
+export function packetName() {
+  const slug = S.house.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'house';
+  const h = Math.floor(S.time.min / 60) % 24, m = Math.floor(S.time.min % 60), d = new Date(), p = n => String(n).padStart(2, '0');
+  const game = `${((h + 11) % 12) + 1}${p(m)}${h < 12 ? 'am' : 'pm'}`;
+  const real = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+  return `codemark-${slug}-day${S.time.day}-${game}-${real}.json`;
+}
+export function fromPacket(text) {
+  const p = typeof text === 'string' ? JSON.parse(text) : text;
+  if (!p || p.kind !== PACKET_KIND || !p.state || !p.state.crest) throw new Error('That is not a CODEMARK save.');
+  return p.state;
+}
+
+// ---------- transfer codes: a save as one line of text, for SMS, email or chat ----------
+const b64 = bytes => { let s = ''; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64 = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function pipe(bytes, stream) {
+  const out = new Response(new Blob([bytes]).stream().pipeThrough(stream));
+  return new Uint8Array(await out.arrayBuffer());
+}
+// The code carries the whole state but only the latest log lines (the file keeps all of it).
+export async function encodeTransfer(keepLog = 10) {
+  const st = { ...S, log: S.log.slice(-keepLog) };
+  const bytes = new TextEncoder().encode(JSON.stringify({ k: PACKET_KIND, s: st }));
+  if (typeof CompressionStream === 'undefined') return 'CMK0.' + b64(bytes);
+  return 'CMK1.' + b64(await pipe(bytes, new CompressionStream('gzip')));
+}
+export async function decodeTransfer(code) {
+  const m = /CMK([01])\.([A-Za-z0-9_-]+)/.exec(code);
+  if (!m) throw new Error('That does not look like a CODEMARK code.');
+  let bytes = unb64(m[2]);
+  if (m[1] === '1') bytes = await pipe(bytes, new DecompressionStream('gzip'));
+  const o = JSON.parse(new TextDecoder().decode(bytes));
+  return fromPacket({ kind: o.k, state: o.s });
+}
+export function transferLink(code) {
+  const base = location.origin + location.pathname.replace(/(m\/)?(index\.html)?$/, '');
+  return `${base}#cmk=${code}`;
+}
+// Accepts a link, a code, a save file's text, or a file's contents.
+export async function parseImport(text) {
+  const t = String(text).trim();
+  if (/CMK[01]\./.test(t)) return decodeTransfer(t);
+  return fromPacket(t);
+}
+export function autosave() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(toPacket())); return true; } catch { return false; }
+}
+export function loadLocal() {
+  try { const t = localStorage.getItem(SAVE_KEY); return t ? fromPacket(t) : null; } catch { return null; }
+}
