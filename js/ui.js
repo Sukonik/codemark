@@ -112,6 +112,8 @@ export function startHud() {
   refreshHint();
   initPress(); $('toasts').setAttribute('role', 'status');
   $('btnMenu').onclick = () => openMenu('skills');
+  $('btnSave').onclick = () => openMenu('save');
+  $('sheetSave').onclick = () => openMenu('save');
   $('hudCrest').onclick = () => openMenu('crest');
   document.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => openMenu(b.dataset.tab); });
   $('btnAction').onclick = () => UI.onAction && UI.onAction();
@@ -218,9 +220,9 @@ export function advanceDialog() {
 
 // ---------- sheets ----------
 let sheet = null;
-function openSheet(title, tabs, active) {
+function openSheet(title, tabs, active, groups) {
   const wasOpen = !!sheet;
-  sheet = { title, tabs, active: active || tabs[0].id };
+  sheet = { title, tabs, active: active || tabs[0].id, groups: groups || null, last: {} };
   $('sheet').hidden = false; renderSheet();
   if (!wasOpen) dialogOpen($('sheet'), document.querySelector('.sheet-card'), $('sheetTitle'), $('tab-' + sheet.active) || $('sheetClose'));
 }
@@ -228,13 +230,27 @@ export function closeSheet() { closeWheel(); const was = !!sheet; sheet = null; 
 export function renderSheet() {
   if (!sheet) return;
   const body = $('sheetBody'), keep = sheet.shown === sheet.active ? body.scrollTop : 0;   // same tab: keep your place
-  const tabFocus = $('sheetTabs').contains(document.activeElement);
+  const tabFocus = $('sheetTabs').contains(document.activeElement), groupFocus = $('sheetGroups').contains(document.activeElement) ? document.activeElement.dataset.t : '';
   // if a button in the body had focus, find it again after the re-render so keyboard users keep their place
   const ae = document.activeElement, bodyKey = ae && body.contains(ae) && ae !== body ? [...ae.attributes].find(a => a.name.startsWith('data-')) : null;
   $('sheetTitle').textContent = sheet.title;
-  $('sheetTabs').innerHTML = sheet.tabs.length > 1
-    ? sheet.tabs.map(t => `<button role="tab" data-t="${t.id}" aria-selected="${t.id === sheet.active}">${t.label}</button>`).join('') : '';
+  // The main menu has two levels: a few groups, then the pages inside the open group. Nothing scrolls sideways.
+  const grp = sheet.groups && sheet.groups.find(g => g.pages.includes(sheet.active));
+  const vis = grp ? sheet.tabs.filter(t => grp.pages.includes(t.id)) : sheet.tabs;
+  $('sheetSave').hidden = $('sheetSaved').hidden = !sheet.groups;
+  if (sheet.groups) $('sheetSaved').textContent = G.savedAgo();
+  $('sheetGroups').hidden = !sheet.groups;
+  $('sheetTabs').classList.toggle('wrap', !!sheet.groups);
   const activate = (id, focus) => { sheet.active = id; renderSheet(); if (focus) $('tab-' + id)?.focus(); };
+  if (sheet.groups) {
+    const gs = sheet.groups.filter(g => g.pages.some(p => sheet.tabs.some(t => t.id === p)));
+    $('sheetGroups').innerHTML = gs.map(g => `<button role="tab" data-t="g:${g.id}" aria-selected="${g === grp}">${g.label}</button>`).join('');
+    $('sheetGroups').onclick = e => { const b = e.target.closest('button'); if (b) pickGroup(b.dataset.t); };
+    const pickGroup = (gid, focus) => { const g = gs.find(x => 'g:' + x.id === gid); if (!g) return; if (grp) sheet.last[grp.id] = sheet.active; const ids = g.pages.filter(p => sheet.tabs.some(t => t.id === p)); activate(sheet.last[g.id] && ids.includes(sheet.last[g.id]) ? sheet.last[g.id] : ids[0], false); if (focus) $('tab-' + gid)?.focus(); };
+    wireTabs($('sheetGroups'), body, 'g:' + (grp ? grp.id : ''), pickGroup);
+  }
+  $('sheetTabs').innerHTML = vis.length > 1
+    ? vis.map(t => `<button role="tab" data-t="${t.id}" aria-selected="${t.id === sheet.active}">${t.tab || t.label}</button>`).join('') : '';
   $('sheetTabs').onclick = e => { const b = e.target.closest('button'); if (b) activate(b.dataset.t); };
   wireTabs($('sheetTabs'), body, sheet.active, activate);
   const tab = sheet.tabs.find(t => t.id === sheet.active);
@@ -242,10 +258,11 @@ export function renderSheet() {
   body.innerHTML = tab.render();
   tab.bind && tab.bind(body);
   body.scrollTop = keep; sheet.shown = sheet.active;
-  if (tabFocus) $('tab-' + sheet.active)?.focus({ preventScroll: true });
+  if (groupFocus) $('tab-g:' + (grp ? grp.id : ''))?.focus({ preventScroll: true });
+  else if (tabFocus) $('tab-' + sheet.active)?.focus({ preventScroll: true });
   else if (bodyKey) (body.querySelector(`[${bodyKey.name}="${CSS.escape(bodyKey.value)}"]`) || body).focus({ preventScroll: true });
 }
-G.on(type => { if (sheet && !['terminal', 'controls'].includes(sheet.active) && ['gold', 'inv', 'xp', 'brewed', 'deed', 'crest-award', 'contract', 'manager', 'land', 'guild'].includes(type)) renderSheet(); if (G.S) refreshHud(); });
+G.on(type => { if (sheet && !['terminal', 'controls'].includes(sheet.active) && ['gold', 'inv', 'xp', 'brewed', 'deed', 'crest-award', 'contract', 'manager', 'land', 'guild', 'followers'].includes(type)) renderSheet(); if (G.S) refreshHud(); });
 
 // ---------- menu ----------
 
@@ -319,13 +336,77 @@ function bindPhone(body) {
   body.onclick = e => { const b = e.target.closest('[data-go]'); if (b) { sheet.active = b.dataset.go; renderSheet(); } };
 }
 
+// ---------- Followers (F): up to four, one at a time, three commands ----------
+function renderFollowers() {
+  const S = G.S, F = G.D.followers, party = G.partyIds(), dests = G.destinations();
+  const cards = F.followers.map(def => {
+    const n = G.npcInfo(def.id), m = S.markbook.met[def.id], act = party.includes(def.id), wait = G.waitingAt(def.id);
+    const d = G.relDays(def.id), kind = G.bondKind(def.id), why = G.recruitWhy(def.id), st = G.questState(def.id);
+    const where = act ? 'Traveling with you' : wait ? 'Waiting at ' + (dests.find(x => x.id === wait)?.name || 'home') : m ? `At home in ${n.where}` : `In ${n.where}, not met yet`;
+    const badge = kind === 'romance' ? '<span class="r-badge love">Romance</span>' : kind === 'kinship' ? '<span class="r-badge kin">Kinship</span>' : '';
+    let h = `<li class="r-card fcard" data-f="${def.id}"><div class="fhead"><span class="fport" style="--c:${n.cloak};--s:${n.skin}">${esc(n.name[0])}</span><span class="grow"><b>${esc(n.name)}</b> ${badge}<small>${esc(def.roleLabel)} · ${esc(G.guildDef(def.guild).name)}<br>${esc(where)}${m ? ` · affection ${m.affection}%` : ''}</small></span></div>`;
+    if (!m) return h + '</li>';
+    const bonus = kind === 'romance' ? F.romance.bonus : kind === 'kinship' ? F.kinship.bonus : 0;
+    h += `<p class="fmeta">Days together: <b>${d.actual}</b> · kinship ${d.kin}/${F.kinship.from} · romance ${d.rom}/${F.romance.from}${bonus ? ` · morning XP +${bonus}%` : ''}</p>`;
+    h += '<div class="btns">';
+    h += act ? `<button class="ghost" disabled>In your party</button>` : `<button class="primary" data-a="join" data-id="${def.id}" ${why ? 'disabled' : ''}>Join Party</button>`;
+    h += `<select class="r-input" data-dest="${def.id}" aria-label="Property for ${esc(n.name)}" ${act ? '' : 'disabled'}>${dests.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button class="ghost" data-a="send" data-id="${def.id}" ${act ? '' : 'disabled'}>Send to Property</button>`;
+    h += `<button class="ghost" data-a="dance" data-id="${def.id}" ${act ? '' : 'disabled'}>Dance</button><button class="ghost" data-a="book" data-id="${def.id}">MarkBook</button></div>`;
+    if (!act && why && !wait) h += `<p class="note">${esc(why)}</p>`;
+    // sealing and gifts (they must be with you)
+    if (act) {
+      const kw = G.offerWhy(def.id, 'kinship'), rw = G.offerWhy(def.id, 'romance'), rows = [];
+      if (!kind) rows.push(`<button class="ghost" data-a="kin" data-id="${def.id}" ${kw ? 'disabled' : ''}>Offer necklace</button>`);
+      if (kind !== 'romance') rows.push(`<button class="ghost" data-a="rom" data-id="${def.id}" ${rw ? 'disabled' : ''}>Offer ring</button>`);
+      for (const o of F.offers.filter(o => o.days && (S.inv[o.item] > 0))) rows.push(`<button class="ghost" data-a="gift" data-id="${def.id}" data-item="${o.item}" ${G.acceleratorWhy(def.id, o.item) ? 'disabled' : ''}>Give ${esc(o.name)} (${S.inv[o.item]})</button>`);
+      if (rows.length) h += `<div class="btns">${rows.join('')}</div>`;
+      const hint = !kind ? kw : kind === 'kinship' ? rw : '';
+      if (hint) h += `<p class="note">${esc(hint)}</p>`;
+    }
+    if (kind === 'romance') {
+      h += `<p class="note"><b>${esc(def.buffName)}:</b> ${esc(def.buffText)}</p>`;
+      if (def.id === 'ines') h += `<div class="btns"><button class="ghost" data-a="route" data-id="ines" ${act ? '' : 'disabled'}>Ask Ines for a route hint</button></div>`;
+      const q = def.quest;
+      if (st) {
+        h += `<div class="fquest"><b>${esc(q.title)}</b>`;
+        if (st.step === 0) h += `<small>${esc(q.accept)}</small><div class="btns"><button class="primary" data-a="qaccept" data-id="${def.id}">Accept the quest</button></div>`;
+        else if (st.step === 1) h += `<small>${esc(q.clue)}</small>`;
+        else if (st.step === 2) h += `<small>You have ${esc(q.itemName)}.</small><div class="btns"><button class="primary" data-a="qdone" data-id="${def.id}" ${act ? '' : 'disabled'}>Hand it over</button></div>${act ? '' : '<small>They must be with you.</small>'}`;
+        else h += `<small>Done. 150 gold and a keepsake, with thanks.</small><div class="btns"><button class="ghost" data-a="qscene" data-id="${def.id}">Replay the scene</button></div>`;
+        h += '</div>';
+      }
+    }
+    return h + '</li>';
+  }).join('');
+  return `<p><b>Followers ${party.length}/${G.followerCap()}</b>. Join them one at a time. Only Tova and Kaia fight; Orrin and Ines advise. Nobody here can die. Press F any time.</p>
+    <p class="note">${esc(G.S.followers.bonus?.percent && G.bonusPercent() ? `Today's morning bonus: +${G.bonusPercent()}% XP.` : 'Sleep at an inn or your Hall with a bonded follower for a morning XP bonus (up to 20%).')}</p>
+    <ul class="list fcards">${cards}</ul>`;
+}
+function bindFollowers(body) {
+  body.onclick = e => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    const id = b.dataset.id, a = b.dataset.a, name = G.npcInfo(id).name.split(' ')[0];
+    if (a === 'join') { if (G.joinParty(id)) toast(G.followerDef(id).join, 'good'); }
+    else if (a === 'send') { const dest = body.querySelector(`[data-dest="${id}"]`).value; G.sendToProperty(id, dest); toast(`${name} will wait outside. Join Party when you are back.`); }
+    else if (a === 'dance') { const why = UI.handlers.onDance(id); if (why) toast(why); else closeSheet(); }
+    else if (a === 'book') return openMenu('markbook');
+    else if (a === 'kin' || a === 'rom') { const r = G.offerBond(id, a === 'kin' ? 'kinship' : 'romance'); toast(r.msg, r.ok ? 'gold big' : ''); }
+    else if (a === 'gift') { const r = G.giveAccelerator(id, b.dataset.item); toast(r.msg, r.ok ? 'good' : ''); }
+    else if (a === 'route') toast(`Ines: ${G.nearestChestHint(Math.floor(G.S.pos.x / 32), Math.floor(G.S.pos.y / 32))}`, 'good big');
+    else if (a === 'qaccept') { G.acceptRomanceQuest(id); toast('Quest started. Check the glowing spot.', 'good'); }
+    else if (a === 'qdone') { const q = G.completeRomanceQuest(id); if (q) { refreshHud(); closeSheet(); UI.handlers.onCutscene(q.cutscene); toast(`Quest complete: ${q.title}`, 'gold big'); return; } }
+    else if (a === 'qscene') { UI.handlers.onCutscene(G.romanceQuest(id).cutscene); return; }
+    refreshHud(); renderSheet();
+  };
+}
+
 function renderCompanions() {
   const S = G.S, F = G.D.familiar, form = F.forms?.[S.familiar.form];
   const mems = (F.memories || []).filter(m => S.flags[m.flag]);
   return `<ul class="list"><li class="row"><span class="orb"></span><span class="grow"><b>${esc(S.familiar.name)}</b><small>${S.flags.lumenOrigin ? 'LUMEN-FAMILIAR v1.0, made by Jonathan "Jon" Saphir' : 'A small light that follows you'}${form?.name ? ' · ' + esc(form.name) : ''}</small></span></li></ul>
     <h3 class="section">Memories</h3>
     ${mems.length ? `<ul class="list">${mems.map(m => `<li class="row"><span class="grow"><b>${esc(m.title)}</b><small>${esc(m.text)}</small></span></li>`).join('')}</ul>` : '<p class="empty">Lumen does not remember much yet.</p>'}
-    <h3 class="section">Followers</h3><p>More companions are planned (AddOn 02).</p>`;
+    <h3 class="section">Followers</h3><p>Tova, Orrin, Ines and Kaia can travel with you. Press F, or open People > Followers.</p>`;
 }
 
 // One-time Light/Dark question. Closing the sheet asks again later.
@@ -352,11 +433,11 @@ export function eatItem(id) {
 }
 // Open a menu tab from a hotkey. JumpDrive tabs say so when locked.
 export function openTab(id) {
-  if (['profile', 'terminal', 'phone', 'companions'].includes(id) && !G.hasJumpDrive()) { toast('That needs a JumpDrive. Finish the traveler\'s quest first.'); return; }
+  if (JUMPDRIVE_PAGES.includes(id) && !G.hasJumpDrive()) { toast('That needs a JumpDrive. Finish the traveler\'s quest first.'); return; }
   openMenu(id);
 }
 export function hotkey(r) {
-  if (r.id === 'followers') return openTab('companions');
+  if (r.id === 'followers') return G.followersOn() ? openMenu('followers') : toast('Followers is switched off in Menu > System > AddOns.');
   if (r.id === 'build') return openConstruction();
   if (r.id === 'wheel') return openWheel();
   if (r.id === 'enhance') return openEnhance();
@@ -368,28 +449,41 @@ export function hotkey(r) {
   }
 }
 
+// The main menu. Groups first, then the pages in each group (CodeMark Royal UI two-level tabs).
+// Adding a page is one line here; hotkeys and openTab read this same list.
+const MENU = [
+  { id: 'hero', label: 'Hero', pages: ['skills', 'crest', 'profile'] },
+  { id: 'gear', label: 'Gear', pages: ['bag', 'weapons', 'enh', 'buffs'] },
+  { id: 'world', label: 'World', pages: ['quests', 'land', 'guilds', 'log'] },
+  { id: 'people', label: 'People', pages: ['followers', 'companions', 'markbook', 'phone'] },
+  { id: 'save', label: 'Save', pages: ['save'] },
+  { id: 'system', label: 'System', pages: ['settings', 'controls', 'addons', 'terminal'] },
+];
+const JUMPDRIVE_PAGES = ['profile', 'terminal', 'phone', 'companions'];
 export function openMenu(active) {
-  openSheet('House ' + G.S.house, [
+  const jd = G.hasJumpDrive();
+  const pages = [
     { id: 'skills', label: 'Skills', render: renderSkills },
+    { id: 'crest', label: 'Crests', render: renderCrest },
+    { id: 'profile', label: 'Profile', render: renderProfile, bind: bindProfile, on: jd },
     { id: 'bag', label: 'Bag', render: renderBag, bind: bindBag },
     { id: 'weapons', label: 'Weapons', render: renderWeapons, bind: bindWeapons },
+    enhTab(), buffsTab(),
     { id: 'quests', label: 'Quests', render: renderQuests },
-    { id: 'markbook', label: 'MarkBook', render: renderMarkBook, bind: bindMarkBook },
-    { id: 'crest', label: 'Crests', render: renderCrest },
     { id: 'land', label: 'Land', render: renderLand, bind: bindLand },
     { id: 'guilds', label: 'Guilds', render: renderGuilds },
-    { id: 'settings', label: 'Settings', render: renderSettings, bind: bindSettings },
-    ...(G.hasJumpDrive() ? [
-      { id: 'profile', label: 'Profile', render: renderProfile, bind: bindProfile },
-      { id: 'terminal', label: 'Terminal', render: renderTerminal, bind: bindTerminal },
-      { id: 'phone', label: 'Phone', render: renderPhone, bind: bindPhone },
-      { id: 'companions', label: 'Companions', render: renderCompanions },
-    ] : []),
     { id: 'log', label: 'Log', render: renderLog },
+    { id: 'followers', label: 'Followers', render: renderFollowers, bind: bindFollowers, on: G.followersOn() },
+    { id: 'companions', label: 'Companions', render: renderCompanions, on: jd },
+    { id: 'markbook', label: 'MarkBook', render: renderMarkBook, bind: bindMarkBook },
+    { id: 'phone', label: 'Phone', render: renderPhone, bind: bindPhone, on: jd },
+    { id: 'save', label: 'Save and Load', render: renderSave, bind: bindSave },
+    { id: 'settings', label: 'Settings', render: renderSettings, bind: bindSettings },
     { id: 'controls', label: 'Controls', render: renderControls, bind: bindControls },
-    { id: 'save', label: 'Save', render: renderSave, bind: bindSave },
     { id: 'addons', label: 'AddOns', render: renderAddons, bind: bindAddons },
-  ], active);
+    { id: 'terminal', label: 'Terminal', render: renderTerminal, bind: bindTerminal, on: jd },
+  ].filter(p => p.on !== false);
+  openSheet('House ' + G.S.house, pages, pages.some(p => p.id === active) ? active : 'skills', MENU);
 }
 function renderLand() {
   const S = G.S, mine = Object.keys(S.land.plots).map(G.plotDef).filter(Boolean);
@@ -407,7 +501,7 @@ function renderGuilds() {
 function renderAddons() {
   const cards = (G.D.addons?.addons || []).map(a => {
     const st = G.getAddonStatus(a.id);
-    return `<div class="addon-card"><div><h3>${String(a.number).padStart(2,'0')} · ${esc(a.name)}</h3><p>${esc(a.description)}</p><small>${esc(st.reason)}${st.requested ? ' · Preference selected' : ''}</small></div><label class="addon-toggle"><input type="checkbox" data-addon="${esc(a.id)}" ${st.requested ? 'checked' : ''}><span>Enable when available</span></label></div>`;
+    return `<div class="addon-card"><div><h3>${String(a.number).padStart(2,'0')} · ${esc(a.name)}</h3><p>${esc(a.description)}</p><small>${esc(st.reason)}${st.requested && !a.implemented ? ' · Preference selected' : ''}</small></div><label class="addon-toggle"><input type="checkbox" data-addon="${esc(a.id)}" ${st.requested ? 'checked' : ''}><span>${a.implemented ? 'On' : 'Enable when available'}</span></label></div>`;
   }).join('');
   return `<h3 class="section">Optional world expansions</h3><p>Choose your AddOns for this save. This preview records preferences only; no guilds, quests or rewards activate until their gameplay is implemented.</p>${cards || '<p>No AddOns registered.</p>'}<h3 class="section">Audio preferences</h3><p>Independent of AddOns. Playback will use these preferences when implemented.</p><div class="addon-card"><label class="addon-toggle"><input type="checkbox" data-audio="soundtrack" ${G.S.audio.soundtrack ? 'checked' : ''}><span>Game soundtrack</span></label><label class="addon-toggle"><input type="checkbox" data-audio="performances" ${G.S.audio.performances ? 'checked' : ''}><span>Musical performances</span></label></div><p class="addon-feedback" role="status" aria-live="polite"></p>`;
 }
@@ -541,6 +635,9 @@ function renderQuests() {
     const st = G.S.quests[q.id];
     return `<li class="row"><span class="grow"><b>${esc(q.title)}</b><small>${st.done ? 'Complete' : esc(q.steps[st.step].text)}</small></span></li>`;
   }).join('');
+  const love = G.D.followers.followers.filter(f => G.S.followers.quests[f.quest.id]).map(f => { const st = G.S.followers.quests[f.quest.id], q = f.quest;
+    return `<li class="row"><span class="grow"><b>${esc(q.title)}</b><small>${st.done ? 'Complete' : st.step === 0 ? esc(G.npcInfo(f.id).name) + ' has something to ask. Open Followers (F).' : st.step === 1 ? esc(q.clue) : 'Take ' + esc(q.itemName) + ' back to ' + esc(G.npcInfo(f.id).name.split(' ')[0]) + '.'}</small></span></li>`; }).join('');
+  if (love) return `<ul class="list">${rows}${love}</ul>`;
   return rows ? `<ul class="list">${rows}</ul>` : `<p class="empty">No quests yet. The world will offer them when you've made a name for yourself.</p>`;
 }
 function renderCrest() {
@@ -591,14 +688,18 @@ function renderLog() {
 }
 
 function renderSave() {
-  const S = G.S, when = new Date().toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-  return `<div class="packet"><p>Your game autosaves in this browser. To move it to another device, send yourself a link by text or email, open it there, and tap the load button.</p>
-    <ul class="list"><li class="row"><span class="grow"><b>House ${esc(S.house)}</b><small>${esc(S.hero)} · ${esc(G.saveStamp())} · ${S.gold} gold · ${S.log.length} log entries · ${esc(when)}</small></span></li></ul>
-    <div class="btns"><button class="primary" id="pSend">Send to my other device</button><button class="ghost" id="pLink">Copy link</button><button class="ghost" id="pCode">Copy code</button><button class="ghost" id="pDownload">Download file</button></div>
-    <p class="note" id="pMsg" role="status">The link holds your whole save plus your latest log lines. The file keeps the full log.</p>
-    <h3 class="section">Load a save</h3>
+  const S = G.S;
+  return `<div class="packet">
+    <div class="r-card savecard"><b>House ${esc(S.house)}</b><small>${esc(S.hero)} · ${esc(G.saveStamp())} · ${S.gold} gold · ${S.log.length} log entries</small>
+      <div class="btns"><button class="primary" id="pNow">Save now</button><button class="ghost" id="pDownload">Download file</button><button class="ghost" id="pSend">Send to my other device</button></div>
+      <p class="note" id="pMsg" role="status">${esc(G.savedAgo())}. The game also saves on its own every 20 seconds.</p></div>
+    <h3 class="section">Load</h3>
+    <div class="btns"><button class="primary" id="pFile">Load file</button><button class="ghost" id="pLoad">Load pasted save</button></div>
     <textarea id="pText" placeholder="Paste a link, a code, or the text of a save file here." spellcheck="false"></textarea>
-    <div class="btns"><button class="ghost" id="pLoad">Load pasted save</button><button class="ghost" id="pFile">Load file</button><button class="ghost" id="pTitle">Title screen</button></div></div>`;
+    <details class="find"><summary>More ways to move your save</summary>
+      <div class="btns"><button class="ghost" id="pLink">Copy link</button><button class="ghost" id="pCode">Copy code</button><button class="ghost" id="pTitle">Title screen</button></div>
+      <p class="note">Your game autosaves in this browser. To move it to another device, send yourself a link by text or email, open it there, and tap Load. The link holds your whole save plus your latest log lines. The file keeps the full log.</p></details>
+  </div>`;
 }
 function bindSave() {
   const msg = t => { $('pMsg').textContent = t; };
@@ -607,6 +708,7 @@ function bindSave() {
     try { await navigator.clipboard.writeText(text); msg(ok); }
     catch { $('pText').value = text; $('pText').select(); msg('Copy blocked here. The text is in the box below, select it and copy.'); }
   };
+  $('pNow').onclick = () => { const ok = G.autosave(); msg(ok ? 'Saved just now. Your game is safe in this browser.' : 'This browser blocked saving. Use Download file.'); if (ok) { toast('Game saved', 'good'); $('sheetSaved').textContent = G.savedAgo(); } };
   $('pSend').onclick = async () => {
     const url = await link();
     if (navigator.share) {
@@ -645,12 +747,14 @@ export function openShop(kind) {
         return `<li class="row"><span class="dot" style="background:${it.color}"></span><span class="grow"><b>${it.name}</b><small>${p} gold each · you have ${n}</small></span>
           <button data-sell="${id}" data-n="1" ${n ? '' : 'disabled'}>Sell 1</button><button data-sell="${id}" data-n="all" ${n ? '' : 'disabled'}>All</button></li>`;
       }).join('');
+      const rel = G.innOffers(kind).map(o => `<li class="row"><span class="grow"><b>${o.name}</b><small>${o.price} gold · ${o.blurb}</small></span><button data-offer="${o.item}" ${G.S.gold >= o.price ? '' : 'disabled'}>Buy</button></li>`).join('');
       const buyRows = cfg.sells.map(o => `<li class="row"><span class="grow"><b>${o.name}</b><small>${o.price} gold</small></span><button data-buy="${o.id}" ${G.S.gold >= o.price ? '' : 'disabled'}>Buy</button></li>`).join('');
-      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>${cfg.buys.length ? `<h3 class="section">Sell</h3><ul class="list">${sellRows}</ul>` : ''}${cfg.sells.length ? `<h3 class="section">Buy</h3><ul class="list">${buyRows}</ul>` : ''}
+      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>${cfg.buys.length ? `<h3 class="section">Sell</h3><ul class="list">${sellRows}</ul>` : ''}${rel ? `<h3 class="section">Gifts for your companions</h3><ul class="list">${rel}</ul>` : ''}${cfg.sells.length ? `<h3 class="section">Buy</h3><ul class="list">${buyRows}</ul>` : ''}
         ${cfg.buys.length ? `<p style="margin-top:12px">Commerce level ${G.skillLevel('commerce')} adds ${3 * (G.skillLevel('commerce') - 1)}% to what you get.</p>` : ''}`;
     },
     bind: body => body.onclick = e => {
-      const s = e.target.closest('[data-sell]'), bb = e.target.closest('[data-buy]');
+      const s = e.target.closest('[data-sell]'), bb = e.target.closest('[data-buy]'), of = e.target.closest('[data-offer]');
+      if (of && G.buyOffer(kind, of.dataset.offer)) { toast(`Bought ${G.item(of.dataset.offer).name}`, 'good'); refreshHud(); renderSheet(); }
       if (s) { const id = s.dataset.sell, n = s.dataset.n === 'all' ? G.S.inv[id] : 1; const g = G.sell(id, n); if (g) toast(`+${g} gold`, 'gold'); G.checkDeeds(); }
       if (bb) {
         const o = cfg.sells.find(x => x.id === bb.dataset.buy);
@@ -837,7 +941,17 @@ export function openGuild(id, bld) {
         ${(bld?.lines || []).map(l => `<p class="note">${esc(l)}</p>`).join('')}`;
     },
     bind: body => body.onclick = e => { if (e.target.closest('#gJoin')) { if (G.joinGuild(id)) { toast(`Welcome to ${g.name}`, 'good big'); refreshHud(); } renderSheet(); } },
-  }]);
+  }, ...(g.weaponId ? [{
+    id: 'armory', label: 'Armory',
+    render: () => {
+      const w = G.weaponDef(g.weaponId), own = G.S.weapons.includes(g.weaponId), why = G.armoryWhy(id);
+      return `<p>${esc(own ? 'The ' + w.name + ' hangs in your kit. Equip it with Q.' : G.S.guilds[id] ? g.armoryLine || 'The guild weapon is yours to take.' : 'Members get the guild weapon. Join the guild to claim it.')}</p>
+        <ul class="list"><li class="row" style="--tier:${G.D.weapons.tiers.guild.color}">${wIcon(w)}<span class="grow"><b>${esc(w.name)}</b><span class="tier-chip">Guild</span><small>${esc(w.type)} · ${w.damage} damage<br>${esc(G.buffName(G.asBuff(w.buff)))}: ${esc(G.buffText(G.asBuff(w.buff)))}</small></span>
+        ${own ? '<span class="num">Owned</span>' : `<button class="primary" id="gTake" ${why ? 'disabled' : ''}>Take it</button>`}</li></ul>
+        ${why && !own ? `<p class="note">${esc(why)}</p>` : ''}`;
+    },
+    bind: body => body.onclick = e => { if (e.target.closest('#gTake')) { const r = G.takeGuildWeapon(id); if (r.ok) { toast(`You take the ${r.w.name}`, 'gold big'); refreshHud(); refreshWeaponIcon(); } renderSheet(); } },
+  }] : [])]);
 }
 
 export function openHome(name) {
@@ -891,8 +1005,8 @@ function renderWeapons() {
       return `<li class="row" style="--tier:${tiers[g.tier || 'ok'].color}"><span class="dot" style="background:${g.color}"></span><span class="grow"><b>${esc(g.name)}</b><span class="tier-chip">${esc(tiers[g.tier || 'ok'].label)}</span><br><small>${g.defense ? `blocks ${g.defense + lv * (G.D.enchant.per.armor.defense)}%` : Object.entries(g.stat).map(([s, n]) => `+${n + lv * G.D.enchant.per.jewelry.stat} ${s === 'maxHp' ? 'health' : s}`).join(', ')}${lv ? ` · +${lv}` : ''}${b ? '<br>' + esc(G.buffName(b) + ': ' + G.buffText(b, lv)) : ''}</small></span>${on === g.id ? `<button class="ghost" data-unwear="${slot}">Take off</button>` : `<button data-wear="${g.id}">Wear</button>`}</li>`; }).join('') + '</ul>' : '<p class="note">None yet. Armor is sold at forges; better pieces turn up in chests.</p>');
   }).join('');
   const missing = order.map(t => {
-    const list = G.weaponsOfTier(t).filter(w => !S.weapons.includes(w.id)); if (!list.length) return '';
-    const src = w => w.source.kind === 'forge' ? `Sold at forges in Saltby and Cairn for ${w.price} gold` : w.source.kind === 'chest' ? 'Found in scattered chests (about 1 in 20)' : w.source.kind === 'join' ? `Join ${esc(G.D.guilds.guilds.find(g => g.id === w.source.ref)?.name || 'its guild')}` : 'Dropped by slimes and trolls (rare)';
+    const list = G.weaponsOfTier(t, true).filter(w => !S.weapons.includes(w.id)); if (!list.length) return '';
+    const src = w => w.source.kind === 'forge' ? `Sold at forges in Saltby and Cairn for ${w.price} gold` : w.source.kind === 'chest' ? 'Found in scattered chests (about 1 in 20)' : w.source.kind === 'quest' ? esc(w.source.hint || 'A romance quest reward') : w.source.kind === 'join' ? `Join ${esc(G.D.guilds.guilds.find(g => g.id === w.source.ref)?.name || 'its guild')}` : 'Dropped by slimes and trolls (rare)';
     return `<details class="find"><summary>${esc(tiers[t].label)} (${list.length} to find)</summary><ul class="list">${list.map(w => `<li class="row">${wIcon(w)}<span class="grow"><b>${esc(w.name)}</b><small>${src(w)}</small></span></li>`).join('')}</ul></details>`;
   }).join('');
   return head + owned + fists + gear + `<h3 class="section">Find more weapons</h3>${missing}`;
@@ -909,9 +1023,10 @@ function bindWeapons(body) {
   };
 }
 
-export function openEnhance() {
-  openSheet('Enhancements', [{
-    id: 'enh', label: 'Enhancements',
+export const openEnhance = () => openMenu('enh');
+export const openBuffs = () => openMenu('buffs');
+const enhTab = () => ({
+    id: 'enh', label: 'Enhancements', tab: 'Enchant',
     render: () => {
       const S = G.S, stones = S.inv[G.D.enchant.item] || 0, tiers = G.D.weapons.tiers;
       const rows = G.enchantable().map(({ id, kind, def }) => { const lv = G.enchantLevel(id), cap = G.enchantCap(def), why = G.enchantWhy(id), cost = G.enchantCost(id);
@@ -920,10 +1035,8 @@ export function openEnhance() {
       return `<p>Buzzstones: <b>${stones}</b>. They drop from enemies, turn up in chests, and are mined (rarely) in the Gloomwilds.</p>${rows ? `<ul class="list">${rows}</ul>` : '<p class="empty">You own nothing to enchant yet. Buy a weapon at a forge.</p>'}<p class="note">Enchantments make weapons hit harder, armor block more and jewelry stronger, and they strengthen the buffs on the item too.</p>`;
     },
     bind: body => body.onclick = e => { const b = e.target.closest('[data-ench]'); if (!b) return; const r = G.enchant(b.dataset.ench); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); },
-  }]);
-}
-export function openBuffs() {
-  openSheet('Buffs', [{
+});
+const buffsTab = () => ({
     id: 'buffs', label: 'Buffs',
     render: () => {
       const list = G.activeBuffs();
@@ -931,8 +1044,7 @@ export function openBuffs() {
       const armor = G.armorDefense();
       return `${rows ? `<ul class="list">${rows}</ul>` : '<p class="empty">No buffs right now. Guild, epic and super weapons carry one, and so does most armor and jewelry.</p>'}<ul class="list"><li class="row"><span class="grow"><b>Armor</b><small>Blocks ${armor}% of damage</small></span></li><li class="row"><span class="grow"><b>Health</b><small>${G.S.maxHp} (20, +10 for each of your ${Object.keys(G.S.guilds).length} guild${Object.keys(G.S.guilds).length === 1 ? '' : 's'}${G.gearStat('maxHp') ? `, +${G.gearStat('maxHp')} from jewelry` : ''})</small></span></li></ul><p class="note">Buffs rise as you enchant the item that carries them.</p>`;
     },
-  }]);
-}
+});
 
 // The weapon wheel: hold the key and release on a slice, or tap it open and pick. Favorites first.
 let wheelSel = -1;
@@ -963,7 +1075,7 @@ export function wheelRelease() { const w = $('wheel'); if (!w.hidden && w._hover
 function renderSettings() {
   const p = G.S.prefs;
   return `<h3 class="section">Performance</h3><ul class="list">
-    <li class="row"><span class="grow"><b>RAM saver</b><small>On by default. Smaller drawing size, fewer things updated off screen, and less memory used. Turn it off only on a strong computer.</small></span><label class="switch"><input type="checkbox" data-pref="ramSaver" ${p.ramSaver ? 'checked' : ''}> ${p.ramSaver ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>RAM saver</b><small>Off by default. Turn it on for a smaller drawing size and less memory use; the picture is a little softer. Good for older phones.</small></span><label class="switch"><input type="checkbox" data-pref="ramSaver" ${p.ramSaver ? 'checked' : ''}> ${p.ramSaver ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Battery saver</b><small>Off by default. Caps the game at 30 frames per second and turns off the night glow, so phones stay cooler.</small></span><label class="switch"><input type="checkbox" data-pref="batterySaver" ${p.batterySaver ? 'checked' : ''}> ${p.batterySaver ? 'On' : 'Off'}</label></li></ul>
     <p class="note">These are saved with this device's game. A change applies right away.</p>`;
 }

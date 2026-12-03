@@ -27,6 +27,10 @@ Use the `r-*` classes for new markup. Older class names are mapped onto the same
 | Progress | `r-progress` | `.meter` |
 | Tabs | roles wired by `wireTabs()` | `.tabs button` |
 
+## Two-level tabs (v0.9)
+
+The main menu has too many pages for one row, so it uses two: six **groups** (`#sheetGroups`, a six-column grid, no scrolling) and the **pages** of the open group (`#sheetTabs`, wraps instead of scrolling). Both rows use `wireTabs()` with roving focus and arrow keys. The list lives in one `MENU` array in `js/ui.js`; a new page is one line. The header carries a **Save / Load** button and a "Saved 2 min ago" line, so saving is one tap from any page.
+
 ## Responsiveness rules
 
 - Buttons show a pressed state on pointer down, not on release (iOS delays `:active`).

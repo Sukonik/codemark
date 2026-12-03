@@ -39,7 +39,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.8) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.9) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.9** Followers, Companions and Menus | 2026-12-03 | Tova, Orrin, Ines and Kaia as followers, kinship and romance, a two-level menu with one-tap Save and Load, the guild Armory | [Play](https://sukonik.github.io/codemark/versions/v0.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.9/m/) | [TBD](https://github.com/Sukonik/codemark/tree/TBD) |
 | **v0.8** Mobs 1 & Weapons 3 | 2026-12-03 | Four weapon tiers, chests, drops, buzzstones, enchanting, the weapon wheel, the Troll, RAM and battery savers | [Play](https://sukonik.github.io/codemark/versions/v0.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.8/m/) | [8f7b887](https://github.com/Sukonik/codemark/tree/8f7b887) |
 | **v0.7** Arms & Smiths Update | 2026-12-03 | Twelve guild weapons, blacksmiths in Saltby and Cairn, guild leaders bearing their weapons, roomier towns | [Play](https://sukonik.github.io/codemark/versions/v0.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.7/m/) | [9794d6c](https://github.com/Sukonik/codemark/tree/9794d6c) |
 | **v0.6** Rest & Land Update | 2026-12-02 | An inn in every town, plot signposts, baths and dorms, wider towns | [Play](https://sukonik.github.io/codemark/versions/v0.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.6/m/) | [5dacc14](https://github.com/Sukonik/codemark/tree/5dacc14) |
@@ -52,6 +53,23 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.9 · Followers, Companions and Menus
+
+Guide: [Followers, Kinship and Romance guide](docs/followers-guide.md)
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/v0.9/followers.jpg" alt="The Followers page"></td>
+    <td><img src="docs/screenshots/v0.9/party.jpg" alt="Followers trailing the player"></td>
+    <td><img src="docs/screenshots/v0.9/phone-menu.jpg" alt="The two-level menu on a phone"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/v0.9/save-load.jpg" alt="Save and Load"></td>
+    <td><img src="docs/screenshots/v0.9/armory.jpg" alt="The guild Armory"></td>
+    <td><img src="docs/screenshots/v0.9/phone-followers.jpg" alt="Followers on a phone"></td>
+  </tr>
+</table>
 
 ### v0.8 · Mobs 1 & Weapons 3
 
@@ -213,7 +231,7 @@ Guide: [Cairn guide](docs/cairn-guide.md)
 - **A quest that finds you**: once you've made a name for yourself, a traveler notices your crest and points you to the shrine.
 - **Lumen**: a light familiar that follows you, gives tips and lights the night.
 - **Day and night**: one in-game day is 12 real minutes. Sleep in your hall to skip to morning.
-- **Two Towns Update & Georgy (v0.3)**: a traveler named Georgy camps at Wayfarers' Rest after the shrine quest and hands you a JumpDrive. It unlocks Profile, Terminal, Phone and Companions, and teaches the Flamewheel spell (Z to cast). Hotkeys: Z magic, X weapon, C construction, J followers, K and L your choice, all rebindable in Menu > Controls. Light or Dark path choice, an optional Earth city of origin, and six planned skills (Smithing, Cooking, Fishing, Construction, Kinship, Romance).
+- **Two Towns Update & Georgy (v0.3)**: a traveler named Georgy camps at Wayfarers' Rest after the shrine quest and hands you a JumpDrive. It unlocks Profile, Terminal, Phone and Companions, and teaches the Flamewheel spell (Z to cast). Hotkeys: Z magic, X weapon, C construction, F followers, K and I your choice, all rebindable in Menu > Controls. Light or Dark path choice, an optional Earth city of origin, and six planned skills (Smithing, Cooking, Fishing, Construction, Kinship, Romance).
 - **Saltby**: follow the east road from Wayfarers' Rest to a harbor town with six buildings (market, fish market, tavern, Wayfinders' Lodge, Twin Fangs Hall, Harbor Watch), ten characters from the lore registry and three quests. See the [Saltby guide](docs/saltby-guide.md).
 - **Fishing and Cooking**: get a rod from Hamish, fish from the shore, sell the catch to Mina or cook it at the Briny Cup.
 - **MarkBook** (Menu > MarkBook): everyone you talk to gets a profile with an affection meter, gifts, and look tags once Georgy upgrades your book.
@@ -229,7 +247,7 @@ the edges, and the view zooms in so the art stays readable.
 
 **Keyboard.** WASD or arrows move, Space acts (Enter as a backup), Esc opens and closes the menu,
 Z casts magic, X swings your weapon, Q opens the weapon wheel, E is Enhancements, B shows your Buffs,
-C is Construction, J opens Companions, I opens the Bag, and K opens any menu you choose.
+C is Construction, F opens Followers, I opens the Bag, and K opens any menu you choose.
 Space, Enter, Esc and the movement keys are fixed; the rest can be changed in Menu > Controls, and no key can do two jobs.
 
 **Old saves.** v0.1 and v0.2 saves load in v0.3 with everything intact; the new
@@ -370,7 +388,7 @@ CODEMARK AddOns are built-in, optional content packs that activate professions, 
 | AddOn | Scope | Status |
 |---|---|---|
 | [01 · Bards & Music](docs/addons/01-bards-and-music.md) | Bard skill, three musical guilds, instruments, performances, quests and optional music crests | Draft proposal |
-| [02 · Followers & Household](docs/addons/02-followers-and-household.md) | Up to four active NPC followers, reserves, recruitment, stewards and servants | Draft proposal |
+| [02 · Followers & Household](docs/addons/02-followers-and-household.md) | Up to four active NPC followers, reserves, recruitment, stewards and servants | First slice shipped in v0.9 (followers, kinship, romance); stewards and servants later |
 
 ### AddOn 01: Bards & Music
 
@@ -411,7 +429,7 @@ Future concept: **CODEMARK AddOn Studio**, a data-driven authoring tool for Ruby
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.8). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.9). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -421,7 +439,7 @@ The [playable versions page](https://sukonik.github.io/codemark/versions/) recor
 | v0.6 | Bonds and Magic | Kinship, romance, affection, Terminal/magic expansion, first optional follower slice | [#5](https://github.com/Sukonik/codemark/pull/5) |
 | v0.7 | Arms & Smiths | Wider towns with space between NPCs, close-range first meetings, twelve guild weapons, blacksmiths in every town from Saltby on, combat guild leaders bearing their weapons ([plan](docs/plans/v0.7-arms-and-smiths.md)) | [#21](https://github.com/Sukonik/codemark/pull/21) |
 | v0.8 | Mobs 1 & Weapons 3 | Four weapon tiers with unique buffs, chests, enemy drops, buzzstones and Enhancements, Buffs, the weapon wheel, armor and jewelry, the Troll and Orange Slimes, +10 health per guild, RAM and battery savers, one-job-per-key controls ([guide](docs/mobs-weapons-guide.md), [plan](docs/plans/v0.8-mobs-1-weapons-3.md)) | [#22](https://github.com/Sukonik/codemark/pull/22) |
-| v0.9 | Followers, Companions and Menus | Guild Armory weapon pickup, stronger super weapons, a cleaner two-level menu on CodeMark Royal UI with one-tap Save and Load, first follower slice | Plan: [v0.9 plan](docs/plans/v0.9-followers-companions-menus.md) |
+| v0.9 | Followers, Companions and Menus | Four followers with kinship and romance, a cleaner two-level menu on CodeMark Royal UI with one-tap Save and Load, the guild Armory, stronger super weapons | [#23](https://github.com/Sukonik/codemark/pull/23) |
 | v1.0 | The Frontier | Cairn, gear, frontier progression and jungle preparation | [#7](https://github.com/Sukonik/codemark/pull/7) |
 | v1.1 | The Toxic Jungle | Gloomwild hazards, alternate routes and kingdom gateway | [#8](https://github.com/Sukonik/codemark/pull/8) |
 | v1.2 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |

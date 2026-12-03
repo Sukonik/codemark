@@ -1,6 +1,35 @@
 {
  "versions": [
   {
+   "version": "v0.9",
+   "name": "Followers, Companions and Menus",
+   "date": "2026-12-03",
+   "commit": "TBD",
+   "summary": "Four followers (Tova, Orrin, Ines and Kaia) with kinship, romance, gifts, a morning XP bonus and four romance quests, a two-level menu with one-tap Save and Load, the guild Armory and stronger super weapons.",
+   "highlights": [
+    "Followers (F): Join Party, Send to Property and Dance, up to four at a time, and nobody can die",
+    "Tova and Kaia fight beside you; Orrin and Ines give advice",
+    "Kinship (Silver Kin Necklace) and Romance (Gold Union Ring), inn gifts and a morning XP bonus capped at 20%",
+    "Four romance quests with unique rewards and cutscenes",
+    "A cleaner two-level menu, with Save and Load one tap away and a saved-time stamp",
+    "Guild Armory tab so members can take their guild weapon",
+    "Super weapons are a bit stronger than epic",
+    "RAM saver is now off by default",
+    "Old saves keep working"
+   ],
+   "screenshots": [
+    "title.jpg",
+    "followers.jpg",
+    "party.jpg",
+    "phone-menu.jpg",
+    "save-load.jpg",
+    "armory.jpg",
+    "phone-followers.jpg",
+    "phone-save.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.8",
    "name": "Mobs 1 & Weapons 3",
    "date": "2026-12-03",

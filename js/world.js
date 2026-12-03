@@ -91,6 +91,9 @@ export class WorldScene extends Phaser.Scene {
       return { ...c, s: this.add.image(c.x * T + 16, c.y * T + 30, S.chests[c.id] ? 'chest_open' : 'chest').setOrigin(0.5, 1).setDepth(c.y * T + 30) };
     });
     this.textures.exists('buzz') || makeBuzz(this);
+    // romance quest search spots: a faint gold glow, only while that quest is looking for it
+    this.caches = (W.caches || []).map(c => ({ ...c, s: this.add.image(c.x * T + 16, c.y * T + 18, 'glow').setTint(0xffd36a).setBlendMode('ADD').setScale(0.35).setDepth(c.y * T + 20).setVisible(false) }));
+    this.trail = [];
 
     // banners
     this.banners = {};
@@ -136,6 +139,8 @@ export class WorldScene extends Phaser.Scene {
     UI.onCast = () => { if (!UI.busy()) this.castFirst(); };
     UI.cast = id => this.castSpell(id).lines;
     UI.handlers.onSleep = full => this.sleep(full);
+    UI.handlers.onDance = id => this.dance(id);
+    UI.handlers.onCutscene = cs => this.cutscene(cs);
     UI.handlers.onOwned = id => { this.makeBanner(id); this.loadCrest(); this.tip('owned'); };
 
     this.off = G.on((type, info) => { if (type === 'prefs') this.applyPrefs(); this.onEvent(type, info); });
@@ -143,7 +148,7 @@ export class WorldScene extends Phaser.Scene {
 
     this.applyPrefs();
     refreshHud();
-    this.updateQuestNpcs();
+    this.updateQuestNpcs(); this.updateCaches(); this.danceUntil = 0;
     this.time.delayedCall(600, () => this.tip('start'));
   }
 
@@ -255,10 +260,11 @@ export class WorldScene extends Phaser.Scene {
 
     this.updateResources(time);
     this.updateSlimes(dt, time, delta);
+    this.updateFollowers(time);
     this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.syncSprites(time);
     this.updateDark();
-    this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; this.checkTips(); }
+    this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; this.checkTips(); this.followerAdvice(); }
   }
 
   syncSprites(time) {
@@ -398,7 +404,9 @@ export class WorldScene extends Phaser.Scene {
     for (const c of this.chests) if (!S.chests[c.id]) consider({ kind: 'chest', ref: c, label: 'Open' }, dist(c.x * T + 16, c.y * T + 16), 46);
     for (const sl of this.slimes) consider({ kind: 'slime', ref: sl, label: 'Attack' }, dist(sl.x, sl.y), Math.max(36, G.equippedWeapon().reach - 8));
     // Strangers must be met up close (TALK_FIRST). Once they are in your MarkBook the normal range applies (TALK_MET).
-    if (!best) for (const n of this.npcs) if (n.s.visible) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), S.markbook.met[n.id] ? TALK_MET : TALK_FIRST);
+    const party = G.partyIds();   // followers trail you, so they never block a door, a sign or a tree
+    if (!best) for (const n of this.npcs) if (n.s.visible && !party.includes(n.id)) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), S.markbook.met[n.id] ? TALK_MET : TALK_FIRST);
+    for (const c of this.caches) if (c.s.visible) consider({ kind: 'cache', ref: c, label: 'Search' }, dist(c.x * T + 16, c.y * T + 16), 46);
     for (const n of this.npcs) if (n.s.visible && !S.markbook.met[n.id] && dist(n.s.x, n.s.y) < 110) this.tip('stranger', 'Someone new. Walk right up to them to say hello.');
     if (!best) for (const b of [...G.D.world.buildings, ...this.plotDoors]) consider({ kind: 'door', ref: b, label: 'Enter' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 38);
     if (!best) for (const d of G.D.land?.plots || []) consider({ kind: 'sign', ref: d, label: 'Read' }, dist((d.rect[0]) * T + 16, (d.rect[1] + d.rect[3]) * T + 8), 40);
@@ -410,6 +418,7 @@ export class WorldScene extends Phaser.Scene {
         if (r && !r.down) consider({ kind: 'res', ref: r, label: r.cfg.label }, dist(x * T + 16, y * T + 18), 46);
       }
     }
+    if (!best) for (const n of this.npcs) if (party.includes(n.id)) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), TALK_MET);
     if (!best && G.S.inv[G.D.items.fishing.rod] > 0) {   // fishing: stand next to open water with a rod
       const cx = Math.floor(px / T), cy = Math.floor(py / T), rows = G.D.world.rows;
       for (let y = cy - 1; y <= cy + 1 && !best; y++) for (let x = cx - 1; x <= cx + 1; x++) if (rows[y]?.[x] === '~') { best = { kind: 'water', label: 'Fish', d: 0 }; break; }
@@ -427,6 +436,7 @@ export class WorldScene extends Phaser.Scene {
     this.cooldown = 380;
     if (t.kind === 'slime') { this.cooldown = G.equippedWeapon().cooldown; return this.swing2(t.ref); }
     if (t.kind === 'chest') return this.openChest(t.ref);
+    if (t.kind === 'cache') return this.searchCache(t.ref);
     if (t.kind === 'res') return this.gather(t.ref);
     if (t.kind === 'npc') return this.talk(t.ref);
     if (t.kind === 'shrine') return this.touchShrine();
@@ -612,6 +622,7 @@ export class WorldScene extends Phaser.Scene {
     const m = G.meet(n.id);
     if (m.first) toast(`MarkBook: you met ${n.name}`, 'gold');
     if (m.gain) this.float(n.s.x, n.s.y - 44, `+${m.gain} ♥`, '#ff9db4');
+    if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
     if (n.quest === 'mark_remembers') return this.orenTalk(n);
     if (n.quest) return this.questTalk(n);
     n.i = ((n.i ?? -1) + 1) % n.lines.length;
@@ -658,13 +669,101 @@ export class WorldScene extends Phaser.Scene {
     dialog([['', st?.done ? 'Among the hundreds of marks on the stones, yours glows faintly.' : 'Old stones carved with hundreds of marks. One of them looks a lot like yours.']]);
   }
 
+  // ---------- followers: they trail you, two of them fight, and nobody can die ----------
+  updateFollowers(time) {
+    const S = G.S, tr = this.trail, last = tr[tr.length - 1];
+    if (!last || Math.hypot(S.pos.x - last.x, S.pos.y - last.y) >= 8) { tr.push({ x: S.pos.x, y: S.pos.y }); if (tr.length > 120) tr.shift(); }
+    const party = G.partyIds();
+    for (const n of this.npcs) {
+      const def = G.followerDef(n.id); if (!def) continue;
+      const idx = party.indexOf(n.id);
+      if (idx >= 0) {
+        n.fstate = 'party';
+        const p = tr[tr.length - 1 - (idx + 1) * 7] || tr[0] || S.pos, px = n.s.x, py = n.s.y - 4;
+        if (Math.hypot(p.x - px, p.y - py) > 260) n.s.setPosition(p.x, p.y + 4);       // far behind (a load or a long sleep): rejoin at once
+        else n.s.setPosition(px + (p.x - px) * 0.18, py + (p.y - py) * 0.18 + 4);
+        n.s.setVisible(true).setDepth(n.s.y);
+        if (n.wpn) n.wpn.setPosition(n.s.x + 15, n.s.y - 6).setDepth(n.s.y + 1).setVisible(true);
+        if (def.role === 'combat') this.followerFight(n, def, time);
+      } else {
+        const wait = G.waitingAt(n.id), want = wait ? 'wait:' + wait : 'home';
+        if (n.fstate !== want) {
+          n.fstate = want; const spot = wait ? G.waitingSpot(n.id) : null;
+          const x = spot ? spot[0] * T + 16 : n.x * T + 16, y = spot ? spot[1] * T + 28 : n.y * T + 28;   // a lost property sends them home
+          n.s.setPosition(x, y).setDepth(y); if (n.wpn) n.wpn.setPosition(x + 15, y - 6).setDepth(y + 1);
+          if (!spot) this.updateQuestNpcs(); else n.s.setVisible(true);
+        }
+        if (n.wpn) n.wpn.setVisible(n.s.visible);
+      }
+    }
+  }
+  followerFight(n, def, time) {
+    if (time < (n.hitAt || 0)) return;
+    let best = null, bd = 90;
+    for (const sl of this.slimes) { if (sl.hp <= 0) continue; const d = Math.hypot(sl.x - n.s.x, sl.y - n.s.y); if (d < bd) { bd = d; best = sl; } }
+    if (!best) return;
+    n.hitAt = time + def.everyMs;
+    this.hurtSlime(best, def.hit);
+    if (def.twin && best.hp > 0) this.time.delayedCall(120, () => best.hp > 0 && this.hurtSlime(best, def.hit));
+    this.tweens.add({ targets: n.s, y: n.s.y - 4, duration: 80, yoyo: true });
+    if (n.wpn) this.tweens.add({ targets: n.wpn, angle: n.wpn.angle + 50, duration: 90, yoyo: true });
+  }
+  // Orrin and Ines speak up now and then. One line per trigger, ever.
+  followerAdvice() {
+    const S = G.S, place = G.placeNow();
+    for (const id of G.partyIds()) {
+      const def = G.followerDef(id);
+      for (const a of def.advice || []) {
+        const key = `adv_${id}_${a.on}_${a.place || ''}`;
+        if (S.tips[key]) continue;
+        const hit = a.on === 'night' ? G.darkness() > 0.6 : a.on === 'plots' ? G.plotsHere().length > 0 : a.on === 'place' ? place === a.place : false;
+        if (hit) { S.tips[key] = 1; toast(`${G.npcInfo(id).name.split(' ')[0]}: ${a.text}`, 'good'); return; }
+      }
+    }
+  }
+  updateCaches() {
+    const S = G.S;
+    for (const c of this.caches || []) {
+      const f = G.D.followers?.followers.find(f => f.quest.cache === c.id), st = f && S.followers.quests[f.quest.id];
+      c.s.setVisible(!!st && st.step === 1);
+    }
+  }
+  searchCache(c) {
+    const q = G.findCache(c.id); if (!q) return;
+    this.float(c.x * T + 16, c.y * T, q.itemName, '#ffd36a');
+    toast(q.found, 'good big'); c.s.setVisible(false); refreshHud();
+  }
+  // Dance: a short shared hop. Safe and quiet only: nothing hostile near, and your partner is close. It earns nothing, so it cannot be farmed.
+  dance(id) {
+    const S = G.S, n = this.npcs.find(x => x.id === id), def = G.followerDef(id);
+    if (!n || !G.isActive(id)) return 'They must be with you to dance.';
+    if (this.slimes.some(sl => sl.hp > 0 && Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) < 220)) return 'Not with something hostile this close.';
+    if (Math.hypot(n.s.x - S.pos.x, n.s.y - S.pos.y) > 150) return 'They are too far away. Wait for them to catch up.';
+    if (this.danceUntil > this.time.now) return 'You are already dancing.';
+    const ms = G.D.followers.dance.ms; this.danceUntil = this.time.now + ms;
+    for (const o of [this.player, n.s]) this.tweens.add({ targets: o, y: o.y - 6, duration: 180, yoyo: true, repeat: Math.floor(ms / 360) - 1 });
+    this.float(S.pos.x, S.pos.y - 52, '♪', '#ffe08a'); this.float(n.s.x, n.s.y - 52, '♪', '#ffb4d0');
+    this.time.delayedCall(ms * 0.5, () => { this.float(S.pos.x + 8, S.pos.y - 60, '♪', '#ffe08a'); this.float(n.s.x - 8, n.s.y - 60, '♪', '#ffb4d0'); });
+    toast(G.D.followers.dance.lines[Math.floor(Math.random() * G.D.followers.dance.lines.length)].replace('{name}', n.name.split(' ')[0]), 'good');
+    return '';
+  }
+  // A cutscene: the screen dims, a title card, the lines, and back. It is only dialog, so it is safe to replay.
+  cutscene(cs) {
+    closeSheet(); const cam = this.cameras.main;
+    cam.fadeOut(500, 0, 0, 0);
+    cam.once('camerafadeoutcomplete', () => {
+      cam.fadeIn(800, 0, 0, 0);
+      dialog([['', cs.title], ...cs.lines.map(([s, tx]) => [s, tx])], () => { for (let i = 0; i < 3; i++) this.time.delayedCall(i * 160, () => this.float(G.S.pos.x + (i - 1) * 16, G.S.pos.y - 50, '♥', '#ff9db4')); });
+    });
+  }
+
   sleep(full) {
     const S = G.S;
     const mins = full ? ((6 * 60 - S.time.min + 1440) % 1440 || 1440) : 60;
     const before = S.biz.brewery.ale, gold = S.gold;
     this.cameras.main.fadeOut(350, 0, 0, 0);
     this.cameras.main.once('camerafadeoutcomplete', () => {
-      G.advance(mins); S.hp = S.maxHp; G.logEvent(full ? `Slept until morning (day ${S.time.day})` : 'Rested for an hour'); G.autosave();
+      G.markResting(full); G.advance(mins); G.markResting(false); S.hp = S.maxHp; G.logEvent(full ? `Slept until morning (day ${S.time.day})` : 'Rested for an hour'); G.autosave();
       refreshHud(); this.cameras.main.fadeIn(500, 0, 0, 0);
       const made = S.biz.brewery.ale - before, earned = S.gold - gold;
       toast(full ? `Day ${S.time.day}. You wake rested.` : 'You rest for an hour.', 'good');
@@ -696,6 +795,7 @@ export class WorldScene extends Phaser.Scene {
   onEvent(type, info) {
     const S = G.S;
     if (type === 'land' || type === 'load') this.drawPlots();
+    if (type === 'followers' || type === 'load') { this.updateCaches(); this.updateQuestNpcs(); }
     if (type === 'levelup') { const s = G.D.skills.skills.find(x => x.id === info.id); toast(`${s.name} level ${info.level}`, 'gold big'); this.updateQuestNpcs(); }
     if (type === 'deed') {
       toast(`Crest Box: ${info.name} earned`, 'gold big');

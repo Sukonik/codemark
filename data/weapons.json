@@ -444,6 +444,32 @@
    "family": "trident",
    "tier": "guild",
    "buff": "heal"
+  },
+  {
+   "id": "crimson_timber",
+   "name": "Crimson Timber",
+   "family": "axe",
+   "tier": "super",
+   "buff": "lifesteal",
+   "color": "#b0302a",
+   "source": {
+    "kind": "quest",
+    "hint": "Tova's romance quest"
+   },
+   "unique": true
+  },
+  {
+   "id": "twin_current",
+   "name": "Twin Current",
+   "family": "dual_blades",
+   "tier": "super",
+   "buff": "luck",
+   "color": "#3aa8c0",
+   "source": {
+    "kind": "quest",
+    "hint": "Kaia's romance quest"
+   },
+   "unique": true
   }
  ],
  "guilds": [
@@ -545,7 +571,8 @@
   }
  ],
  "tiers": {
-  "note": "Power order is ok < epic < super. Guild weapons are about epic strength and tied to their guild. Damage of non-ok versions = ceil(ok damage x mult).",
+  "note": "Power order is ok < epic < super. Guild weapons are about epic strength and tied to their guild. Damage of non-ok versions = ceil(ok damage x mult). A super weapon is always at least minGap above its epic version.",
+  "minGap": 2,
   "ok": {
    "label": "OK",
    "mult": 1,
@@ -558,7 +585,7 @@
   },
   "super": {
    "label": "Super",
-   "mult": 1.6,
+   "mult": 1.8,
    "color": "#ffcf4a"
   },
   "guild": {

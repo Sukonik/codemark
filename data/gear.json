@@ -75,6 +75,36 @@
     "damage": 1
    },
    "color": "#ffcf4a"
+  },
+  {
+   "id": "orrins_copper_rule",
+   "name": "Orrin's Copper Rule",
+   "slot": "jewelry",
+   "tier": "super",
+   "stat": {
+    "maxHp": 8,
+    "damage": 1
+   },
+   "color": "#c0763a",
+   "source": {
+    "kind": "quest",
+    "hint": "Orrin's romance quest"
+   }
+  },
+  {
+   "id": "wayfinders_compass",
+   "name": "Wayfinder's Compass",
+   "slot": "jewelry",
+   "tier": "super",
+   "stat": {
+    "maxHp": 6,
+    "damage": 2
+   },
+   "color": "#7fc4d6",
+   "source": {
+    "kind": "quest",
+    "hint": "Ines's romance quest"
+   }
   }
  ]
 }

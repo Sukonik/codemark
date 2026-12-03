@@ -4,7 +4,7 @@
       "magic": "KeyZ",
       "weapon": "KeyX",
       "build": "KeyC",
-      "followers": "KeyJ",
+      "followers": "KeyF",
       "slotK": "KeyK",
       "slotL": "KeyI",
       "wheel": "KeyQ",
@@ -35,7 +35,7 @@
     {
       "id": "followers",
       "label": "Followers",
-      "hint": "Open Companions"
+      "hint": "Open Followers"
     },
     {
       "id": "slotK",

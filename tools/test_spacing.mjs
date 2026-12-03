@@ -21,6 +21,15 @@ for (const c of W.chests) {
   for (const b of W.buildings) assert.ok(!(c.x >= b.x - 1 && c.x <= b.x + b.w && c.y >= b.y - 1 && c.y <= b.y + b.h), `${c.id} is inside ${b.id}`);
 }
 for (const p of ['emberwell', 'saltby', 'cairn']) assert.equal(W.chests.filter(c => inRect(c.x, c.y, W.places.find(q => q.id === p).rect)).length, 2, p + ' has two chests');
+// romance quest caches: open ground, clear of doors, signs, people, chests and plots, and one per follower
+for (const c of W.caches) {
+  assert.equal(W.rows[c.y][c.x], '.', `${c.id} is on open grass`);
+  for (const d of [...doors, ...signs]) assert.ok(Math.hypot(c.x - d.x, c.y - d.y) >= 2, `${c.id} is too close to ${d.id}`);
+  for (const n of npcs) assert.ok(Math.hypot(c.x - n.x, c.y - n.y) >= 3, `${c.id} is too close to ${n.id}`);
+  for (const k of W.chests) assert.ok(Math.hypot(c.x - k.x, c.y - k.y) >= 3, `${c.id} is too close to ${k.id}`);
+  for (const b of W.buildings) assert.ok(!(c.x >= b.x - 1 && c.x <= b.x + b.w && c.y >= b.y - 1 && c.y <= b.y + b.h), `${c.id} is inside ${b.id}`);
+}
+assert.equal(W.caches.length, 4, 'four quest caches');
 // the troll: its cave and its beat sit on the hills road, outside every village
 const troll = W.spawns.find(s => s.enemy === 'troll'), cave = W.caves.find(c => c.id === troll.cave);
 for (const p of W.places) { const r = p.rect; assert.ok(troll.rect[2] < r[0] || troll.rect[0] > r[2] || troll.rect[3] < r[1] || troll.rect[1] > r[3], `the troll's beat touches ${p.id}`); }
