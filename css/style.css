@@ -215,5 +215,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .mp-name{display:none;font-size:11px;color:var(--mute,#9aa);max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px 0 4px}
 @media(min-width:1000px){.mp-name{display:block}}
 @media(max-width:640px){.music-pad{position:absolute;top:calc(100% + 6px);right:0;height:40px}.mp-btn{width:34px;height:34px}}
-/* v0.10.1: on phones the Phone and Terminal buttons drop to a third row under the music pad, so the clock never covers the house card */
-@media(max-width:640px){#btnPhone,#btnTerm{position:absolute;top:calc(100% + 54px);right:0}#btnPhone{right:54px}}
+/* v0.10.2: on phones Save, Phone and Terminal fold into the Menu button's quick list */
+.quick-menu{position:absolute;z-index:30;top:calc(64px + var(--sat));right:calc(10px + var(--sar));min-width:190px;max-width:calc(100vw - 20px);display:grid;gap:2px;padding:6px;border-radius:14px;background:#0d1310f2;border:1px solid #ffffff2e;box-shadow:0 8px 24px #0009}
+.quick-menu[hidden]{display:none}
+.quick-menu button{min-height:44px;text-align:left;padding:0 14px;border-radius:10px;background:transparent;border:0;color:var(--ink,#f1ede2);font:inherit;font-size:16px}
+.quick-menu button:hover,.quick-menu button:focus-visible{background:#ffffff22;outline:0}
+.quick-menu .all{margin-top:4px;border-top:1px solid #ffffff22;border-radius:0 0 10px 10px;color:#ffe38a}
+@media(max-width:640px){#btnSave,#btnPhone,#btnTerm{display:none!important}}
