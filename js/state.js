@@ -1089,7 +1089,9 @@ export function followerDamage(id, rnd = Math.random) {
 export function followerPool(id) {          // the lines they may say right now: 8 from the start, +4 kinship, +6 romance
   const t = followerDef(id)?.talk; if (!t) return [];
   const bond = bondKind(id);
-  return [...t.join, ...(bond ? t.kinship : []), ...(bond === 'romance' ? t.romance : [])];
+  const L = t.later && relDays(id).actual >= (D.followers.laterAfterDays ?? 3) ? t.later : null;   // a few extra lines once you have travelled together a while
+  return [...t.join, ...(bond ? t.kinship : []), ...(bond === 'romance' ? t.romance : []),
+    ...(L ? [...L.any, ...(bond ? L.kinship : []), ...(bond === 'romance' ? L.romance : [])] : [])];
 }
 // Next line for a follower: every line once (newest unlocks first), then it reshuffles.
 export function followerLine(id, rnd = Math.random) {

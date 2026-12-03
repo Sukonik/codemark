@@ -215,3 +215,5 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .mp-name{display:none;font-size:11px;color:var(--mute,#9aa);max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px 0 4px}
 @media(min-width:1000px){.mp-name{display:block}}
 @media(max-width:640px){.music-pad{position:absolute;top:calc(100% + 6px);right:0;height:40px}.mp-btn{width:34px;height:34px}}
+/* v0.10.1: on phones the Phone and Terminal buttons drop to a third row under the music pad, so the clock never covers the house card */
+@media(max-width:640px){#btnPhone,#btnTerm{position:absolute;top:calc(100% + 54px);right:0}#btnPhone{right:54px}}
