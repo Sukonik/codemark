@@ -392,7 +392,7 @@ The [playable versions page](https://sukonik.github.io/codemark/versions/) recor
 | v0.4 | The Earth Relic | Camera, gallery, profile sharing, portable Packets and MarkBook art controls | [#3](https://github.com/Sukonik/codemark/pull/3) |
 | v0.5 | The Art of Living | Crafting, collecting, smithing, cooking, fishing, construction and property economy | [#4](https://github.com/Sukonik/codemark/pull/4) |
 | v0.6 | Bonds and Magic | Kinship, romance, affection, Terminal/magic expansion, first optional follower slice | [#5](https://github.com/Sukonik/codemark/pull/5) |
-| v0.7 | Arms & Smiths | Wider towns with space between NPCs, close-range first meetings, twelve guild weapons, blacksmiths in every town from Saltby on, combat guild leaders bearing their weapons ([plan](docs/plans/v0.7-arms-and-smiths.md)) | this PR |
+| v0.7 | Arms & Smiths | Wider towns with space between NPCs, close-range first meetings, twelve guild weapons, blacksmiths in every town from Saltby on, combat guild leaders bearing their weapons ([plan](docs/plans/v0.7-arms-and-smiths.md)) | [#21](https://github.com/Sukonik/codemark/pull/21) |
 | v0.8 | The Frontier | Cairn, gear, frontier progression and jungle preparation | [#7](https://github.com/Sukonik/codemark/pull/7) |
 | v0.9 | The Toxic Jungle | Gloomwild hazards, alternate routes and kingdom gateway | [#8](https://github.com/Sukonik/codemark/pull/8) |
 | v1.0 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |
