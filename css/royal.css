@@ -89,3 +89,28 @@ Components are the r-* classes below. The older class names (.primary, .ghost, .
 @media (max-width:600px){@keyframes r-rise{from{opacity:.6;transform:translateY(40px)}to{opacity:1;transform:none}}}
 .sheet-card .btns{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ---------- v0.9: two-level menu, header actions, follower cards ---------- */
+.sheet-card header{gap:10px}
+.sheet-head{flex:1;min-width:0;display:flex;flex-direction:column}
+.sheet-head h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saved-ago{font-size:12px;color:var(--muted-foreground,var(--mute))}
+.tabs.groups{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;overflow:visible;padding-bottom:8px}
+.tabs.groups[hidden]{display:none}
+.tabs.groups button{min-height:42px;padding:.35rem .1rem;font-size:13px;border-radius:12px;text-align:center}
+.tabs.wrap{flex-wrap:wrap;overflow:visible}
+.tabs.wrap button{min-height:38px;padding:.3rem .8rem;font-size:14px}
+@media(max-width:420px){.tabs.groups button{font-size:12px}.tabs.wrap button{padding:.3rem .6rem;font-size:13px}}
+.fcards{display:grid;gap:var(--s3,12px)}
+.fcard{list-style:none;padding:var(--s3,12px);display:block}
+.fhead{display:flex;gap:10px;align-items:center}
+.fhead small{display:block;color:var(--muted-foreground,var(--mute));font-weight:400}
+.fport{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:Cinzel,serif;font-weight:800;color:#fff;background:var(--c);border:3px solid var(--s)}
+.fmeta{margin:8px 0 4px;font-size:13px}
+.fquest{margin-top:8px;padding:8px 10px;border:1px dashed var(--border);border-radius:10px}.fquest small{display:block;color:var(--muted-foreground,var(--mute))}
+.r-badge.love{background:#a8325a;color:#fff}.r-badge.kin{background:#2f6f8a;color:#fff}
+.savecard{padding:var(--s3,12px)}.savecard small{display:block;color:var(--muted-foreground,var(--mute))}
+#btnSave{display:inline-grid}
+.fcard .btns{margin:8px 0;gap:6px}.fcard .btns button,.fcard .btns select{min-height:38px;padding:.25rem .65rem;font-size:14px}
+.fcard .btns select{max-width:100%}
+#sheetSave[hidden],#sheetSaved[hidden],.tabs.groups[hidden]{display:none!important}

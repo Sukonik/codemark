@@ -55,7 +55,7 @@ Two per town (six now), placed by `tools/build_world.py`. A chest is rolled when
 
 ## Performance
 
-- **RAM saver** is on by default: the night overlay is drawn at half size, and per-frame work is trimmed (details below).
+- **RAM saver** is off by default (it was on in v0.8; v0.9 turned it off because it made the picture soft). Turn it on in Settings: the night overlay is drawn at half size, and per-frame work is trimmed (details below).
 - **Battery saver** is a preference (Menu > Settings): 30 frames per second and a flat night shade without light cut-outs.
 - Measured with `tools/perf_smoke.mjs` against the frozen v0.7 build (see the plan for numbers): the night overlay was the lag. It erased every lamp on the map one by one each frame. Now only lights on screen are erased, all in one draw call, which took a software-rendered night from about 2.5 to about 17 frames per second in the test browser. Also: resources you have cut are the only ones checked each frame, floating numbers come from a pool, the Act label updates about 12 times a second, and NPC depth is set once.
 

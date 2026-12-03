@@ -3,7 +3,7 @@ import * as G from './state.js';
 import { showTitle, startHud, closeSheet, offerShared, UI } from './ui.js';
 import { WorldScene } from './world.js';
 
-const FILES = { world: 'world', skills: 'skills', items: 'items', biz: 'businesses', crest: 'crest', quests: 'quests', npcs: 'npcs', familiar: 'familiar', magic: 'magic', alignment: 'alignment', controls: 'controls', addons: 'addons', land: 'land', guilds: 'guilds', weapons: 'weapons', buffs: 'buffs', enchant: 'enchant', gear: 'gear', chests: 'chests' };
+const FILES = { world: 'world', skills: 'skills', items: 'items', biz: 'businesses', crest: 'crest', quests: 'quests', npcs: 'npcs', familiar: 'familiar', magic: 'magic', alignment: 'alignment', controls: 'controls', addons: 'addons', land: 'land', guilds: 'guilds', weapons: 'weapons', buffs: 'buffs', enchant: 'enchant', gear: 'gear', chests: 'chests', followers: 'followers' };
 let game = null;
 
 async function loadData() {
@@ -26,7 +26,7 @@ function start(state) {
       parent: 'game',
       backgroundColor: '#121a16',
       scale: { mode: Phaser.Scale.RESIZE, width: window.innerWidth, height: window.innerHeight },
-      render: { antialias: !(G.S.prefs?.ramSaver ?? true), roundPixels: true, powerPreference: 'default' },   // RAM saver (on by default) turns antialiasing off: this is pixel art
+      render: { antialias: !(G.S.prefs?.ramSaver ?? false), roundPixels: true, powerPreference: 'default' },   // RAM saver (off by default) turns antialiasing off: this is pixel art
       scene: [WorldScene],
     });
   } else {

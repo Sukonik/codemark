@@ -233,6 +233,12 @@ world = {
         {"id": "ch_saltby_1", "x": 84, "y": 12}, {"id": "ch_saltby_2", "x": 105, "y": 24},
         {"id": "ch_cairn_1", "x": 73, "y": 59}, {"id": "ch_cairn_2", "x": 115, "y": 63},
     ],
+    "caches": [   # romance quest search spots; each is far from doors, people, plots and chests (tools/test_spacing.mjs checks it)
+        {"id": "cache_tova", "name": "Mine rubble", "x": 102, "y": 72},
+        {"id": "cache_orrin", "name": "Old hillside site", "x": 72, "y": 71},
+        {"id": "cache_ines", "name": "Harbor overlook post", "x": 116, "y": 12},
+        {"id": "cache_kaia", "name": "East dock edge", "x": 116, "y": 22},
+    ],
     "fires": [[69, 22]],
     "tents": camp_tents,
     "places": [

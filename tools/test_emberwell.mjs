@@ -95,7 +95,7 @@ G.learnSpell('red.flamewheel'); assert.equal(S.crestBox.awards.filter(a => a ===
 // custom controls: defaults, rebinding, conflicts, reserved keys, old saves
 G.setState(G.newState('Test', 'Hero', { shape: 'heater', division: 'plain', c1: '#123456', c2: '#abcdef', charge: 'none' }));
 assert.equal(C.resolve('KeyZ').id, 'magic'); assert.equal(C.resolve('KeyX').id, 'weapon'); assert.equal(C.resolve('KeyC').id, 'build');
-assert.equal(C.resolve('KeyJ').id, 'followers'); assert.equal(C.resolve('KeyK').target, 'terminal'); assert.equal(C.resolve('KeyI').target, 'bag'); assert.equal(C.resolve('KeyL'), null);
+assert.equal(C.resolve('KeyF').id, 'followers'); assert.equal(C.resolve('KeyK').target, 'terminal'); assert.equal(C.resolve('KeyI').target, 'bag'); assert.equal(C.resolve('KeyL'), null);
 assert.equal(C.resolve('KeyA'), null, 'WASD keys never trigger hotkeys'); assert.equal(C.resolve('KeyQ').id, 'wheel');
 for (const k of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'Enter', 'Escape', 'ArrowUp']) assert.equal(C.setKey('magic', k).ok, false, k + ' reserved');
 assert.equal(C.setKey('magic', 'F1').ok, false);
@@ -104,5 +104,5 @@ C.setKey('weapon', 'KeyQ'); assert.equal(C.resolve('KeyQ').id, 'weapon'); assert
 assert.equal(C.setSlot('slotK', 'eat').ok, true); assert.equal(C.resolve('KeyK').target, 'eat'); assert.equal(C.setSlot('slotK', 'rm -rf').ok, false);
 assert.equal(C.setKey('weapon', 'Backspace').ok, true); assert.equal(G.S.controls.keys.weapon, '');
 C.resetControls(); assert.equal(C.resolve('KeyZ').id, 'magic'); assert.ok(C.hintText().includes('Magic: Z'));
-const rt = G.fromPacket(G.toPacket ? G.toPacket() : JSON.parse(JSON.stringify(G.S))); assert.equal(rt.controls.keys.followers, 'KeyJ');
+const rt = G.fromPacket(G.toPacket ? G.toPacket() : JSON.parse(JSON.stringify(G.S))); assert.equal(rt.controls.keys.followers, 'KeyF');
 console.log('Emberwell Update tests passed.');

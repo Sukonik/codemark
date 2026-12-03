@@ -57,6 +57,7 @@ function defaults() {
     flags: {},
     magic: { entries: [], known: [], active: null, cooldownUntil: {} },
     markbook: { met: {} },
+    followers: { cap: 4, party: [], waiting: {}, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {} },
     land: { plots: {} },
     guilds: {},
     weapons: [],
@@ -70,7 +71,7 @@ function defaults() {
     gear: { armor: null, jewelry: null },
     gearOwned: [],
     buffs: {},
-    prefs: { ramSaver: true, batterySaver: false },
+    prefs: { ramSaver: false, batterySaver: false },
     mana: D.magic?.mana?.max ?? 100,
     discovered: [],
     controls: structuredClone(D.controls?.defaults ?? { keys: {}, slots: {} }),
@@ -109,6 +110,11 @@ const MIGRATIONS = [
       const k = c.keys[a.id]; if (!k) continue;
       if (reserved.includes(k) || seen.has(k)) c.keys[a.id] = ''; else seen.add(k);
     }
+  },
+  s => { // rev 3 -> 4: RAM saver is now off by default (it was on in v0.8), and Followers are on by default.
+    s.prefs.ramSaver = false;
+    s.addons.preferences['followers-and-household'] = true;
+    if (s.controls?.keys?.followers === 'KeyJ' && !Object.values(s.controls.keys).includes('KeyF')) s.controls.keys.followers = 'KeyF';
   },
 ];
 export function migrate(s) {
@@ -198,6 +204,176 @@ export function giveGift(npcId, itemId) {
   return { ok: true, liked, gain, msg: liked ? `${n.name} loves the ${it.name}. +${gain}` : `${n.name} thanks you for the ${it.name}. +${gain}` };
 }
 
+
+// ---------- followers, kinship and romance (Followers, Companions and Menus) ----------
+// Data is followers.json. Relationship progress lives with the person in the MarkBook (S.markbook.met[id].travel / .bond);
+// S.followers holds who is with you, who waits where, today's morning bonus and the four romance quests.
+export const FD = () => D.followers || { followers: [], offers: [], cap: 4 };
+export const followerDef = id => FD().followers.find(f => f.id === id);
+export const followersOn = () => !!S && getAddonStatus(FD().addon).eligible;
+export const followerCap = () => Math.max(1, Math.min(4, S.followers.cap || FD().cap || 4));
+export const partyIds = () => followersOn() ? S.followers.party.filter(id => followerDef(id)) : [];
+export const isActive = id => partyIds().includes(id);
+export const waitingAt = id => S.followers.waiting[id] || null;
+export function rel(id) {                    // the relationship record, made when first needed
+  const m = S.markbook.met[id]; if (!m) return null;
+  m.travel = { actualDays: 0, partialMinutes: 0, kinshipGiftDays: 0, romanceGiftDays: 0, lastGiftDay: 0, ...m.travel };
+  m.bond = { kinship: false, romance: false, kinshipDay: null, romanceDay: null, ...m.bond };
+  return m;
+}
+export const bondKind = id => { const b = S.markbook.met[id]?.bond; return b?.romance ? 'romance' : b?.kinship ? 'kinship' : null; };
+export function relDays(id) {                // effective days: real days plus gift days; real days are never changed by gifts
+  const m = rel(id); if (!m) return { actual: 0, kin: 0, rom: 0 };
+  const a = m.travel.actualDays;
+  return { actual: a, kin: Math.min(FD().kinship.to, a + m.travel.kinshipGiftDays), rom: a + m.travel.romanceGiftDays };
+}
+export function recruitWhy(id) {             // why this person cannot join right now, or ''
+  const f = followerDef(id), n = npcInfo(id);
+  if (!followersOn()) return 'Followers is switched off in AddOns';
+  if (!f || !n) return 'Not a follower';
+  if (!S.markbook.met[id]) return 'You have not met them yet';
+  if (n.quest && !S.quests[n.quest]?.done) return `Finish their trial first (${quest(n.quest)?.title || n.quest})`;
+  if (isActive(id)) return 'Already with you';
+  if (partyIds().length >= followerCap()) return `Your party is full (${partyIds().length}/${followerCap()})`;
+  return '';
+}
+export function joinParty(id) {
+  if (recruitWhy(id)) return false;
+  S.followers.party.push(id); delete S.followers.waiting[id]; rel(id);
+  logEvent(`${npcInfo(id).name} joined you`); emit('followers'); autosave(); return true;
+}
+// Destinations for Send to Property: your Hall in Emberwell, and any finished building on your land.
+export function destinations() {
+  const h = FD().home, out = [{ id: h.id, name: h.name, x: h.x, y: h.y }];
+  for (const [pid, p] of Object.entries(S.land.plots)) {
+    const def = plotDef(pid); if (def && p.done) out.push({ id: pid, name: `${def.name} (${blueprint(p.bp)?.name || 'building'})`, x: def.rect[0] + Math.floor(def.rect[2] / 2), y: def.rect[1] + def.rect[3] });
+  }
+  return out;
+}
+export function sendToProperty(id, destId) {
+  if (!isActive(id)) return false;
+  const d = destinations().find(x => x.id === destId) || destinations()[0];
+  S.followers.party = S.followers.party.filter(x => x !== id);
+  S.followers.waiting[id] = d.id;
+  logEvent(`${npcInfo(id).name} went to wait at ${d.name}`); emit('followers'); autosave(); return true;
+}
+export function waitingSpot(id) {            // tile where a waiting follower stands, or null if their property is gone
+  const dest = destinations().find(d => d.id === S.followers.waiting[id]);
+  if (!dest) delete S.followers.waiting[id];
+  return dest ? [dest.x + (partyIdOrder(id) % 3) - 1, dest.y] : null;
+}
+const partyIdOrder = id => FD().followers.findIndex(f => f.id === id);
+// Time together: one point per full day (1,440 minutes) traveling with you. Waiting at a property does not count.
+function followerTime(step) {
+  if (!followersOn()) return;
+  for (const id of S.followers.party) {
+    const m = rel(id); if (!m) continue;
+    m.travel.partialMinutes += step;
+    while (m.travel.partialMinutes >= FD().minutesPerDay) { m.travel.partialMinutes -= FD().minutesPerDay; m.travel.actualDays++; }
+  }
+}
+export function offerWhy(id, kind) {         // why the necklace or ring cannot be offered now
+  const f = FD(), m = rel(id), d = relDays(id);
+  if (!isActive(id)) return 'They must be with you';
+  if (kind === 'kinship') {
+    if (m.bond.romance || m.bond.kinship) return 'Already sealed';
+    if (d.kin < f.kinship.from) return `Kinship opens at ${f.kinship.from} days together (${d.kin} so far)`;
+    if (!(S.inv[f.kinship.item] > 0)) return 'You need a Silver Kin Necklace (any inn)';
+    return '';
+  }
+  if (m.bond.romance) return 'Already sealed';
+  if (d.rom < f.romance.from) return `Romance opens at ${f.romance.from} days together (${d.rom} so far)`;
+  if (!(S.inv[f.romance.item] > 0)) return 'You need a Gold Union Ring (Cairn onward)';
+  return '';
+}
+export function offerBond(id, kind) {
+  if (offerWhy(id, kind)) return { ok: false, msg: offerWhy(id, kind) };
+  const f = FD(), m = rel(id), n = npcInfo(id), def = followerDef(id);
+  take(kind === 'kinship' ? f.kinship.item : f.romance.item, 1);
+  if (kind === 'kinship') { m.bond.kinship = true; m.bond.kinshipDay = S.time.day; logEvent(`Kinship sealed with ${n.name}`); }
+  else {
+    m.bond.romance = true; m.bond.romanceDay = S.time.day; m.affection = 100;   // the ring is the one ceremony that lifts affection to the top
+    S.followers.quests[def.quest.id] = S.followers.quests[def.quest.id] || { step: 0, done: false, claimed: false };
+    logEvent(`Romance sealed with ${n.name}`);
+  }
+  emit('followers'); checkDeeds(); autosave();
+  return { ok: true, msg: kind === 'kinship' ? `${n.name} wears the necklace. You are kin.` : `${n.name} takes the ring. ${def.buffName}: ${def.buffText}.` };
+}
+export function acceleratorWhy(id, itemId) {
+  const o = FD().offers.find(x => x.item === itemId && x.days), m = rel(id);
+  if (!o || !(S.inv[itemId] > 0)) return 'You do not have one';
+  if (!isActive(id)) return 'They must be with you';
+  if (m.travel.lastGiftDay === S.time.day) return 'One gift like this per person per day';
+  if (o.kind === 'kinship' && (m.bond.kinship || m.bond.romance)) return 'Kinship is already sealed';
+  if (o.kind === 'kinship' && relDays(id).kin >= FD().kinship.to) return `Already at ${FD().kinship.to} kinship days`;
+  if (o.kind === 'romance' && m.bond.romance) return 'Romance is already sealed';
+  return '';
+}
+export function giveAccelerator(id, itemId) {
+  const why = acceleratorWhy(id, itemId); if (why) return { ok: false, msg: why };
+  const o = FD().offers.find(x => x.item === itemId), m = rel(id);
+  take(itemId, 1);
+  if (o.kind === 'kinship') m.travel.kinshipGiftDays = Math.min(m.travel.kinshipGiftDays + o.days, FD().kinship.to);
+  else m.travel.romanceGiftDays += o.days;
+  m.travel.lastGiftDay = S.time.day; logEvent(`Gave ${item(itemId).name} to ${npcInfo(id).name}`);
+  emit('followers'); autosave(); return { ok: true, msg: `${npcInfo(id).name} smiles. +${o.days} ${o.kind} days.` };
+}
+// What each inn sells for relationships. Rings only from Cairn on.
+export function innOffers(shopId) {
+  const sh = D.biz.shops[shopId]; if (!followersOn() || !sh?.rooms?.some(r => r.kind === 'night')) return [];
+  return FD().offers.filter(o => o.where === 'inns' || (Array.isArray(o.where) && o.where.includes(shopId)));
+}
+export function buyOffer(shopId, itemId) {
+  const o = innOffers(shopId).find(x => x.item === itemId); if (!o || !spend(o.price)) return false;
+  give(itemId, 1); logEvent(`Bought ${o.name}`); return true;
+}
+// The morning bonus: slept together at an inn or home, then 10% per Kinship and 20% per Romance, never more than 20%.
+export function morningBonusFor(ids) {
+  const f = FD(); let p = 0;
+  for (const id of ids) p += bondKind(id) === 'romance' ? f.romance.bonus : bondKind(id) === 'kinship' ? f.kinship.bonus : 0;
+  return Math.min(f.maxBonus, p);
+}
+function followerDawn() {
+  const fb = S.followers, ids = fb.resting ? partyIds().filter(id => bondKind(id)) : [];
+  const p = morningBonusFor(ids);
+  fb.bonus = { day: S.time.day, percent: p, sources: p ? ids : [] }; fb.resting = false;
+  if (p) { logEvent(`Morning bonus: +${p}% XP today`); emit('followers'); }
+}
+export function bonusPercent() { const b = S.followers?.bonus; return b && b.day === S.time.day && followersOn() ? b.percent : 0; }
+export function markResting(on) { if (S?.followers) S.followers.resting = !!on; }
+// Permanent romance buffs, one per character. They only apply while that person is romanced.
+export const bondBuff = id => bondKind(id) === 'romance' && followersOn();
+export function nearestChestHint(tx, ty) {
+  const c = (D.world.chests || []).filter(c => !S.chests[c.id]).sort((a, b) => Math.hypot(a.x - tx, a.y - ty) - Math.hypot(b.x - tx, b.y - ty))[0];
+  if (!c) return 'Every chest I know of is open.';
+  const pl = placeOfTile(c.x, c.y), dx = c.x - tx, dy = c.y - ty, dir = (Math.abs(dy) > Math.abs(dx) ? (dy < 0 ? 'north' : 'south') : (dx < 0 ? 'west' : 'east'));
+  return `An unopened chest lies ${dir} of here${pl ? ', in ' + D.world.places.find(p => p.id === pl).name : ''}, about ${Math.round(Math.hypot(dx, dy))} tiles away.`;
+}
+// Romance quests: unlocked by the ring, accepted, found at a cache on the map, handed over, rewarded once.
+export const romanceQuest = id => followerDef(id)?.quest;
+export const questState = id => S.followers.quests[romanceQuest(id)?.id];
+export function acceptRomanceQuest(id) {
+  const q = romanceQuest(id), st = questState(id); if (!q || !st || st.step !== 0) return false;
+  st.step = 1; logEvent('Quest started: ' + q.title); emit('followers'); autosave(); return true;
+}
+export function findCache(cacheId) {          // called when the player searches a cache in the world
+  for (const f of FD().followers) {
+    const q = f.quest, st = S.followers.quests[q.id];
+    if (q.cache === cacheId && st?.step === 1) { give(q.item, 1); st.step = 2; logEvent(`Found ${q.itemName}`); emit('followers'); autosave(); return q; }
+  }
+  return null;
+}
+export function completeRomanceQuest(id) {
+  const q = romanceQuest(id), st = questState(id);
+  if (!q || !st || st.step !== 2 || st.claimed || !(S.inv[q.item] > 0)) return null;
+  take(q.item, 1); st.step = 3; st.done = true; st.claimed = true;       // the reward is claimed exactly once
+  S.gold += q.reward.gold; emit('gold');
+  if (q.reward.weapon) giveWeapon(q.reward.weapon, 'quest');
+  if (q.reward.gear) giveGear(q.reward.gear);
+  logEvent('Quest complete: ' + q.title); emit('followers'); checkDeeds(); autosave();
+  return q;
+}
+
 // ---------- fishing and cooking ----------
 export function rollCatch(level, rnd = Math.random, bonus = 0) {
   const f = D.items.fishing;
@@ -259,6 +435,7 @@ export function levelOf(xp) {
 }
 export function skillLevel(id) { return levelOf(S.skills[id] || 0); }
 export function addXp(id, amt) {
+  const bp = bonusPercent(); if (bp > 0 && amt > 0) amt = Math.max(amt + 1, Math.round(amt * (1 + bp / 100)));   // the morning bonus
   const before = skillLevel(id);
   S.skills[id] = (S.skills[id] || 0) + amt;
   const after = skillLevel(id);
@@ -313,6 +490,7 @@ export function advance(minutes) {
     if (S.time.min >= 1440) { S.time.min -= 1440; S.time.day++; emit('day'); }
     if (before < 360 && S.time.min >= 360) dawn();
     produce(step);
+    followerTime(step);
   }
 }
 
@@ -352,6 +530,7 @@ function wlist() {
   for (const r of recs) {
     const tier = r.tier || 'ok', base = fam(r.family || r.id) || r, mult = TIERS()[tier]?.mult || 1;
     const def = { ...base, ...r, tier, family: base.id, damage: tier === 'ok' ? base.damage : Math.ceil(base.damage * mult) };
+    if (tier === 'super') { const epicD = Math.ceil(base.damage * (TIERS().epic?.mult || 1)); def.damage = Math.max(def.damage, epicD + (TIERS().minGap || 0)); }
     if (tier !== 'ok') { delete def.price; def.source = r.source || (tier === 'guild' ? { kind: 'join', ref: base.guild } : tier === 'super' ? { kind: 'chest' } : { kind: 'drop' }); }
     else def.source = r.source || { kind: 'forge' };
     wcache.set(def.id, def);
@@ -359,7 +538,8 @@ function wlist() {
   return wcache;
 }
 export const weaponDef = id => wlist().get(id);
-export const weaponsOfTier = tier => [...wlist().values()].filter(w => w.tier === tier);
+// Unique weapons (quest rewards) are left out of chest and drop pools unless asked for.
+export const weaponsOfTier = (tier, withUnique = false) => [...wlist().values()].filter(w => w.tier === tier && (withUnique || !w.unique));
 export const FISTS = () => D.weapons?.fists || { id: 'fists', name: 'Fists', damage: 1, cooldown: 380, reach: 46 };
 export const enchantLevel = id => S.enchants?.[id] || 0;
 const equipCache = { id: undefined, lvl: -1, def: null };
@@ -373,7 +553,7 @@ export function equippedWeapon() {
   return equipCache.def;
 }
 export const weaponGather = skill => equippedWeapon().gather?.[skill] || 0;
-export const doubleChance = () => (equippedWeapon().double || 0) + guildPerk('doubleStrike');
+export const doubleChance = () => (equippedWeapon().double || 0) + guildPerk('doubleStrike') + (bondBuff('kaia') && equippedWeapon().family === 'dual_blades' ? 0.05 : 0);
 
 // Add a weapon to the kit. A copy you already own turns into a little gold.
 export function giveWeapon(id, how = 'found') {
@@ -413,7 +593,7 @@ export const isNewWeapon = id => !(S.seenWeapons || []).includes(id) && S.weapon
 // Melee damage for one hit: weapon base (enchants included), a little from melee level, a 50% bonus point, perks and gear.
 export function weaponDamage(rnd = Math.random) {
   const w = equippedWeapon();
-  let d = w.damage + Math.floor(skillLevel('melee') / 3) + (rnd() < 0.5 ? 1 : 0) + guildPerk('damage') + gearStat('damage');
+  let d = w.damage + Math.floor(skillLevel('melee') / 3) + (rnd() < 0.5 ? 1 : 0) + guildPerk('damage') + gearStat('damage') + (bondBuff('tova') && w.family === 'axe' ? 1 : 0);
   let crit = false;
   if (w.crit && rnd() < w.crit) { d *= 2; crit = true; }
   return { dmg: d, crit };
@@ -424,7 +604,7 @@ const BK = k => D.buffs?.kinds?.[k];
 export function buffValue(b, level = 0) { const k = BK(b.kind); if (!k) return 0; const base = b.base ?? k.base, step = b.step ?? k.step ?? 0, max = b.max ?? k.max ?? Infinity; return Math.min(max, base + step * level); }
 export function buffText(b, level = 0) { const k = BK(b.kind); return k ? k.text.replace('{v}', buffValue(b, level)).replace('{c}', b.chance ?? k.chance ?? 100) : ''; }
 export const buffName = b => BK(b.kind)?.name || b.kind;
-const asBuff = x => typeof x === 'string' ? { kind: x } : x;
+export const asBuff = x => typeof x === 'string' ? { kind: x } : x;
 // Every buff active right now: from the weapon, the armor and the jewelry you wear.
 export function activeBuffs() {
   const out = [], w = equippedWeapon();
@@ -564,7 +744,7 @@ export function buyPlot(id) {
 }
 export const blueprintsFor = def => (D.land?.blueprints || []).filter(b => !!b.restore === !!def.damaged && b.sizes.includes(def.size));
 export function stageNeeds(bp, stage) {
-  const disc = Math.min(0.5, guildPerk('buildDiscount'));
+  const disc = Math.min(0.5, guildPerk('buildDiscount') + (bondBuff('orrin') ? 0.05 : 0));
   return Object.fromEntries(Object.entries(bp.stages[stage].needs).map(([k, n]) => [k, Math.max(1, Math.ceil(n * (1 - disc)))]));
 }
 export function buildWhy(id) {
@@ -615,6 +795,17 @@ export function joinGuild(id) {
   if (g.weaponId) giveWeapon(g.weaponId, 'join');
   if (g.crest) grantCrest(g.crest);
   emit('gold'); emit('guild', g); checkDeeds(); autosave(); return true;
+}
+// The Armory: a member who never received the guild weapon (joined before v0.8, or lost the gold) can take it here, once.
+export function armoryWhy(id) {
+  const g = guildDef(id); if (!g?.weaponId) return 'This guild keeps no weapon';
+  if (!S.guilds[id]) return 'Members only';
+  if (S.weapons.includes(g.weaponId)) return 'You already carry it';
+  return '';
+}
+export function takeGuildWeapon(id) {
+  if (armoryWhy(id)) return { ok: false };
+  const g = guildDef(id); return giveWeapon(g.weaponId, 'join');
 }
 
 // ---------- inns, baths, dorms and cots (Rest & Land Update) ----------
@@ -690,6 +881,7 @@ function runManager(b) {
   emit('manager', b.ledger); emit('gold'); checkDeeds();
 }
 function dawn() {
+  followerDawn();
   stallIncome();
   const b = S.biz.brewery;
   if (S.owns.brewery && b.manager) return runManager(b);
@@ -834,8 +1026,15 @@ export async function parseImport(text) {
   if (/CMK[01]\./.test(t)) return decodeTransfer(t);
   return fromPacket(t);
 }
+let savedAt = 0;
 export function autosave() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(toPacket())); return true; } catch { return false; }
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(toPacket())); savedAt = Date.now(); return true; } catch { return false; }
+}
+// "Saved just now", "Saved 2 min ago": shown in the menu header so you never wonder.
+export function savedAgo() {
+  if (!savedAt) return 'Autosave is on';
+  const m = Math.floor((Date.now() - savedAt) / 60000);
+  return m < 1 ? 'Saved just now' : m === 1 ? 'Saved 1 min ago' : `Saved ${m} min ago`;
 }
 export function loadLocal() {
   try { const t = localStorage.getItem(SAVE_KEY); return t ? fromPacket(t) : null; } catch { return null; }

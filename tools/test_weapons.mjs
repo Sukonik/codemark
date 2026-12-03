@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import * as G from '../js/state.js';
 
 const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
-G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
+G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 const fresh = () => { G.setState(G.newState('T', 'H', crest)); return G.S; };
@@ -82,7 +82,7 @@ const troll = G.enemyDef('troll'), sl = G.enemyDef('slime'); assert.equal(troll.
 S = fresh(); S.weapons.push('sword', 'axe', 'bow'); G.toggleFavorite('bow'); assert.deepEqual(G.wheelWeapons().slice(0, 1), ['bow']); assert.equal(G.toggleFavorite('trident'), false);
 S.weapons.push(...fams.slice(3)); S.equipped = fams[11]; G.equipWeapon(fams[11]); assert.ok(G.wheelWeapons().length <= 8 && G.wheelWeapons().includes(fams[11]), 'the wielded weapon is always on the wheel');
 // ---- savers and mining ----
-S = fresh(); assert.deepEqual(S.prefs, { ramSaver: true, batterySaver: false }, 'RAM saver on, battery saver off by default');
+S = fresh(); assert.deepEqual(S.prefs, { ramSaver: false, batterySaver: false }, 'RAM saver and battery saver are both off by default');
 assert.equal(G.setPref('batterySaver', true), true); assert.equal(S.prefs.batterySaver, true); assert.equal(G.setPref('nonsense', true), false);
 const rock = D.items.resources.R; assert.equal(rock.bonus.item, 'buzzstone'); assert.equal(G.miningBonus(rock, () => 0), null, 'no buzzstones outside the Gloomwilds');
 D.world.places.push({ id: 'gloomwilds', rect: [0, 0, 3, 3] }); S.pos = { x: 40, y: 40 }; assert.equal(G.miningBonus(rock, () => 0), 'buzzstone'); assert.equal(G.miningBonus(rock, () => 0.99), null); D.world.places.pop();

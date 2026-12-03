@@ -70,6 +70,7 @@
   </div>
   <div class="hud-right">
     <div id="hudClock" class="clock"></div>
+    <button id="btnSave" class="icon-btn" aria-label="Save and Load"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 4h11l3 3v13H5z M8 4v5h7V4 M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
     <button id="btnMenu" class="icon-btn" aria-label="Menu">
       <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     </button>
@@ -106,11 +107,13 @@
 <div id="sheet" class="sheet" hidden>
   <div class="sheet-card">
     <header>
-      <h2 id="sheetTitle"></h2>
+      <div class="sheet-head"><h2 id="sheetTitle"></h2><span id="sheetSaved" class="saved-ago" hidden></span></div>
+      <button id="sheetSave" class="r-btn r-btn--secondary r-btn--sm" hidden>Save / Load</button>
       <button id="sheetClose" class="icon-btn" aria-label="Close">
         <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
     </header>
+    <nav id="sheetGroups" class="tabs groups" hidden></nav>
     <nav id="sheetTabs" class="tabs"></nav>
     <div id="sheetBody" class="sheet-body"></div>
   </div>
