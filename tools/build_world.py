@@ -152,6 +152,7 @@ saltby_buildings = [
      "keeper": "Kaia Marlowe", "lines": ["Dual blades hang on every wall. Kaia sizes up every visitor before saying hello.", "Fast, dirty fighting learned on the docks. Sign the book and mind the floor, it is slippery."]},
     {"id": "harborwatch", "name": "Harbor Watch", "kind": "shop", "x": 98, "y": 26, "w": 4, "h": 3, "roof": "#3f4a6b", "door": [99, 29],
      "keeper": "Tamsin Wells"},
+    {"id": "saltby_forge", "name": "Tidewell Forge", "kind": "blacksmith", "x": 90, "y": 26, "w": 4, "h": 3, "roof": "#5a3a2f", "door": [91, 29]},
     {"id": "rochefort", "name": "Rochefort Warehouse", "kind": "hall", "x": 105, "y": 26, "w": 4, "h": 3, "roof": "#5a4a3a", "door": [106, 29],
      "keeper": "Bastien Rochefort", "lines": ["My deed for this warehouse is older than the dock records. Nobody has ever made that argument stick.", "I sell lots to people who plan to stay. Look for the signposts, or open your Construction menu inside Saltby.", "No charter needed here. I answer to nobody's guild."]},
 ]
@@ -203,6 +204,7 @@ cairn_buildings = [
     {"id": "cairn_dorm", "name": "Stonebound Dormitory", "kind": "shop", "x": 111, "y": 52, "w": 5, "h": 4, "roof": "#5a5f66", "door": [113, 56]},
     {"id": "cairn_tools", "name": "Second Edge Tools", "kind": "shop", "x": 76, "y": 67, "w": 4, "h": 4, "roof": "#3f5a6b", "door": [77, 71]},
     {"id": "cairn_hive", "name": "Kettering Hives", "kind": "shop", "x": 83, "y": 67, "w": 4, "h": 4, "roof": "#c9a02a", "door": [84, 71]},
+    {"id": "cairn_forge", "name": "Deepfire Forge", "kind": "blacksmith", "x": 89, "y": 67, "w": 4, "h": 4, "roof": "#5a2f2a", "door": [90, 71]},
     {"id": "cairn_shafthouse", "name": "Mine Gate", "kind": "hall", "x": 97, "y": 67, "w": 5, "h": 4, "roof": "#4a4a52", "door": [99, 71],
      "keeper": "Edric Stone", "lines": ["The lower seams are sealed. Gorran braces the upper tunnels every dawn, and nobody goes below on his word alone.", "A board lists the shifts. One line in Esther Flint's hand says: ask about the old seam."]},
 ]

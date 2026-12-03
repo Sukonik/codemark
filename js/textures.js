@@ -132,6 +132,24 @@ export function makePerson(scene, key, { cloak, trim = '#e8c15a', skin = '#d9a77
   });
 }
 
+// Weapon sprites: small, drawn in code, one per weapon id (see data/weapons.json). Used for guild leaders.
+export function makeWeapon(scene, w) {
+  const col = w.color || '#ccc', wood = '#7a5a34';
+  canvas(scene, 'wpn_' + w.id, 20, 28, (ctx) => {
+    const line = (x1, y1, x2, y2, c, lw) => { ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+    const t = w.type.toLowerCase();
+    if (t === 'dual blades') { line(6, 25, 6, 5, col, 2); line(14, 25, 14, 5, col, 2); line(3, 21, 9, 21, wood, 2); line(11, 21, 17, 21, wood, 2); }
+    else if (t === 'bow') { ctx.strokeStyle = wood; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(4, 14, 11, -1.2, 1.2); ctx.stroke(); line(10, 4, 10, 24, '#ddd', 1); }
+    else if (t === 'axe') { line(10, 26, 10, 4, wood, 3); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(10, 4); ctx.lineTo(18, 7); ctx.lineTo(18, 14); ctx.lineTo(10, 12); ctx.fill(); }
+    else if (t === 'hammer') { line(10, 26, 10, 6, wood, 3); ctx.fillStyle = col; ctx.fillRect(4, 2, 12, 7); }
+    else if (t === 'staff' || t === 'wand') { line(10, 26, 10, 6, wood, t === 'wand' ? 2 : 3); circle(ctx, 10, 5, t === 'wand' ? 3 : 4, col); }
+    else if (t === 'spear' || t === 'trident') { line(10, 27, 10, 4, wood, 2); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(13, 8); ctx.lineTo(7, 8); ctx.fill(); if (t === 'trident') { line(5, 3, 5, 9, col, 2); line(15, 3, 15, 9, col, 2); line(5, 9, 15, 9, col, 2); } }
+    else if (t === 'shield') { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(3, 5); ctx.lineTo(17, 5); ctx.lineTo(17, 15); ctx.lineTo(10, 25); ctx.lineTo(3, 15); ctx.fill(); line(10, 6, 10, 22, '#e8c15a', 2); }
+    else if (t === 'dagger') { line(10, 24, 10, 10, col, 3); line(6, 24, 14, 24, wood, 2); }
+    else { line(10, 25, 10, 3, col, 3); line(5, 20, 15, 20, wood, 3); }          // sword, greatsword
+  });
+}
+
 export function makeBuilding(scene, b) {
   const T = 32, w = b.w * T, h = b.h * T, roofH = Math.round(h * 0.58);
   canvas(scene, 'bld_' + b.id, w + 8, h + 20, (ctx) => {

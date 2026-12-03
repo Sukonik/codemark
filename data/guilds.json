@@ -41,8 +41,9 @@
       "perk": {
         "damage": 1
       },
-      "perkText": "+1 damage with your weapon",
-      "crest": "combat:redaxe"
+      "perkText": "+1 damage while you wield an axe",
+      "crest": "combat:redaxe",
+      "weaponId": "axe"
     },
     {
       "id": "twinfangs",
@@ -61,8 +62,9 @@
       "perk": {
         "doubleStrike": 0.15
       },
-      "perkText": "15% chance to strike twice",
-      "crest": "combat:twinfangs"
+      "perkText": "15% extra chance to strike twice while you wield dual blades",
+      "crest": "combat:twinfangs",
+      "weaponId": "dual_blades"
     },
     {
       "id": "wayfinders",

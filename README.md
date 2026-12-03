@@ -39,7 +39,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.7) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.7** Arms & Smiths Update | 2026-12-03 | Twelve guild weapons, blacksmiths in Saltby and Cairn, guild leaders bearing their weapons, roomier towns | [Play](https://sukonik.github.io/codemark/versions/v0.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.7/m/) | [9794d6c](https://github.com/Sukonik/codemark/tree/9794d6c) |
 | **v0.6** Rest & Land Update | 2026-12-02 | An inn in every town, plot signposts, baths and dorms, wider towns | [Play](https://sukonik.github.io/codemark/versions/v0.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.6/m/) | [5dacc14](https://github.com/Sukonik/codemark/tree/5dacc14) |
 | **v0.5** Cairn Builders Update | 2026-12-02 | Cairn mining town, land plots and Construction, four guilds, nobles and a visiting prince, Earth magic | [Play](https://sukonik.github.io/codemark/versions/v0.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.5/m/) | [d4fe10e](https://github.com/Sukonik/codemark/tree/d4fe10e) |
 | **v0.4** Saltby Harbor Update | 2026-12-02 | Six-building Saltby, fishing and cooking, MarkBook, White Magic, Royal UI, saves named by day and time | [Play](https://sukonik.github.io/codemark/versions/v0.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.4/m/) | [9a4d692](https://github.com/Sukonik/codemark/tree/9a4d692) |
@@ -50,6 +51,18 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.7 · Arms & Smiths Update
+
+Guide: [Arms guide](docs/arms-guide.md)
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/v0.7/forge.jpg" alt="The Tidewell Forge weapon list"></td>
+    <td><img src="docs/screenshots/v0.7/leader.jpg" alt="Kaia Marlowe holding her dual blades in Saltby"></td>
+    <td><img src="docs/screenshots/v0.7/bag.jpg" alt="Weapons in the Bag"></td>
+  </tr>
+</table>
 
 ### v0.6 · Rest & Land Update
 
@@ -384,7 +397,7 @@ Future concept: **CODEMARK AddOn Studio**, a data-driven authoring tool for Ruby
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.6). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.7). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -392,7 +405,7 @@ The [playable versions page](https://sukonik.github.io/codemark/versions/) recor
 | v0.4 | The Earth Relic | Camera, gallery, profile sharing, portable Packets and MarkBook art controls | [#3](https://github.com/Sukonik/codemark/pull/3) |
 | v0.5 | The Art of Living | Crafting, collecting, smithing, cooking, fishing, construction and property economy | [#4](https://github.com/Sukonik/codemark/pull/4) |
 | v0.6 | Bonds and Magic | Kinship, romance, affection, Terminal/magic expansion, first optional follower slice | [#5](https://github.com/Sukonik/codemark/pull/5) |
-| v0.7 | Beyond Emberwell | Saltby, map transitions, NPCs, Jon encounter | [#6](https://github.com/Sukonik/codemark/pull/6) |
+| v0.7 | Arms & Smiths | Wider towns with space between NPCs, close-range first meetings, twelve guild weapons, blacksmiths in every town from Saltby on, combat guild leaders bearing their weapons ([plan](docs/plans/v0.7-arms-and-smiths.md)) | [#21](https://github.com/Sukonik/codemark/pull/21) |
 | v0.8 | The Frontier | Cairn, gear, frontier progression and jungle preparation | [#7](https://github.com/Sukonik/codemark/pull/7) |
 | v0.9 | The Toxic Jungle | Gloomwild hazards, alternate routes and kingdom gateway | [#8](https://github.com/Sukonik/codemark/pull/8) |
 | v1.0 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |

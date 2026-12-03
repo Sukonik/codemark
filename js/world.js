@@ -1,12 +1,13 @@
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import * as G from './state.js';
-import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey } from './ui.js';
-import { makeTileset, makeProps, makePerson, makeBuilding, makeCamp, TILE_INDEX, SOLID } from './textures.js';
+import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey } from './ui.js';
+import { makeTileset, makeProps, makeWeapon, makePerson, makeBuilding, makeCamp, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
 import * as C from './controls.js';
 
 const T = 32;
+export const TALK_FIRST = 26, TALK_MET = 42;   // pixels: about 0.8 tile for strangers, 1.3 tiles once met
 const MIN_PER_SEC = 2;      // 1 real second = 2 game minutes; a day is 12 real minutes
 const SPEED = 128;
 
@@ -21,6 +22,7 @@ export class WorldScene extends Phaser.Scene {
     makeTileset(this); makeProps(this);
     makePerson(this, 'hero', { cloak: S.crest.c1, trim: S.crest.c2 === S.crest.c1 ? '#e8c15a' : S.crest.c2 });
     D.npcs.npcs.forEach(n => makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }));
+    (D.weapons?.weapons || []).forEach(w => makeWeapon(this, w));
     makeCamp(this, W.tents || []);
     W.buildings.forEach(b => makeBuilding(this, b));
 
@@ -87,6 +89,7 @@ export class WorldScene extends Phaser.Scene {
 
     // people
     this.npcs = D.npcs.npcs.map(n => ({ ...n, s: this.add.image(n.x * T + 16, n.y * T + 28, 'npc_' + n.id).setOrigin(0.5, 0.92) }));
+    for (const n of this.npcs) if (n.weapon && D.weapons?.weapons.some(w => w.id === n.weapon)) n.wpn = this.add.image(n.s.x + 15, n.s.y - 6, 'wpn_' + n.weapon).setOrigin(0.5, 0.9).setAngle(8);
     this.player = this.add.image(S.pos.x, S.pos.y, 'hero').setOrigin(0.5, 0.92);
     this.lumenOrb = this.add.image(S.pos.x - 18, S.pos.y - 34, 'glow').setBlendMode('ADD').setScale(0.42).setDepth(6000);
     this.lumenCore = this.add.image(0, 0, 'spark').setDepth(6001);
@@ -226,7 +229,7 @@ export class WorldScene extends Phaser.Scene {
   syncSprites(time) {
     const S = G.S, bob = this.moving ? Math.abs(Math.sin(time / 90)) * 2.5 : 0;
     this.player.setPosition(S.pos.x, S.pos.y - bob).setDepth(S.pos.y);
-    this.npcs.forEach(n => n.s.setDepth(n.s.y));
+    this.npcs.forEach(n => { n.s.setDepth(n.s.y); n.wpn?.setDepth(n.s.y + 1); });
     const tx = S.pos.x + (this.player.flipX ? 20 : -20), ty = S.pos.y - 40 + Math.sin(time / 380) * 4;
     this.lumenOrb.x += (tx - this.lumenOrb.x) * 0.08; this.lumenOrb.y += (ty - this.lumenOrb.y) * 0.08;
     this.lumenCore.setPosition(this.lumenOrb.x, this.lumenOrb.y);
@@ -269,7 +272,8 @@ export class WorldScene extends Phaser.Scene {
       sl.s.setPosition(sl.x, sl.y).setScale(1 / squish, squish).setDepth(sl.y);
       if (d < 22 && time - sl.hitAt > 1300) {
         sl.hitAt = time;
-        const dmgIn = this.time.now < (this.braceUntil || 0) ? Math.max(1, Math.round(cfg.damage * (1 - this.braceReduce))) : cfg.damage;
+        let dmgIn = this.time.now < (this.braceUntil || 0) ? Math.max(1, Math.round(cfg.damage * (1 - this.braceReduce))) : cfg.damage;
+        const blk = G.equippedWeapon().block || 0; if (blk) dmgIn = Math.max(1, Math.round(dmgIn * (1 - blk)));
         S.hp = Math.max(0, S.hp - dmgIn);
         this.cameras.main.shake(120, 0.004);
         this.player.setTint(0xff7766); this.time.delayedCall(140, () => this.player.clearTint());
@@ -295,8 +299,10 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S, px = S.pos.x, py = S.pos.y, dist = (x, y) => Math.hypot(x - px, y - py);
     let best = null;
     const consider = (t, d, max) => { if (d <= max && (!best || d < best.d)) best = { ...t, d }; };
-    for (const sl of this.slimes) consider({ kind: 'slime', ref: sl, label: 'Attack' }, dist(sl.x, sl.y), 36);
-    if (!best) for (const n of this.npcs) if (n.s.visible) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), 42);
+    for (const sl of this.slimes) consider({ kind: 'slime', ref: sl, label: 'Attack' }, dist(sl.x, sl.y), Math.max(36, G.equippedWeapon().reach - 8));
+    // Strangers must be met up close (TALK_FIRST). Once they are in your MarkBook the normal range applies (TALK_MET).
+    if (!best) for (const n of this.npcs) if (n.s.visible) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), S.markbook.met[n.id] ? TALK_MET : TALK_FIRST);
+    for (const n of this.npcs) if (n.s.visible && !S.markbook.met[n.id] && dist(n.s.x, n.s.y) < 110) this.tip('stranger', 'Someone new. Walk right up to them to say hello.');
     if (!best) for (const b of [...G.D.world.buildings, ...this.plotDoors]) consider({ kind: 'door', ref: b, label: 'Enter' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 38);
     if (!best) for (const d of G.D.land?.plots || []) consider({ kind: 'sign', ref: d, label: 'Read' }, dist((d.rect[0]) * T + 16, (d.rect[1] + d.rect[3]) * T + 8), 40);
     if (!best) consider({ kind: 'shrine', label: 'Touch' }, dist(this.shrine.x, this.shrine.y + T + 8), 56);
@@ -322,7 +328,7 @@ export class WorldScene extends Phaser.Scene {
     if (UI.busy() || this.cooldown > 0 || !this.target) return;
     const t = this.target;
     this.cooldown = 380;
-    if (t.kind === 'slime') return this.attack(t.ref);
+    if (t.kind === 'slime') { this.cooldown = G.equippedWeapon().cooldown; return this.swing2(t.ref); }
     if (t.kind === 'res') return this.gather(t.ref);
     if (t.kind === 'npc') return this.talk(t.ref);
     if (t.kind === 'shrine') return this.touchShrine();
@@ -331,6 +337,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'door') {
       const k = t.ref.kind;
       if (k === 'store' || k === 'tavern' || k === 'shop') openShop(t.ref.id);
+      else if (k === 'blacksmith') openForge(t.ref.id);
       else if (k === 'guild') openGuild(t.ref.guild, t.ref);
       else if (k === 'plot') openPlotHome(t.ref.plot);
       else if (k === 'hall') dialog(t.ref.lines.map(l => [t.ref.keeper, l]));
@@ -351,7 +358,7 @@ export class WorldScene extends Phaser.Scene {
   gather(r) {
     const lvl = G.skillLevel(r.cfg.skill);
     this.tweens.add({ targets: r.s, x: r.s.x + 2, duration: 40, yoyo: true, repeat: 1 });
-    if (Math.random() > Math.min(0.95, r.cfg.chance + 0.03 * (lvl - 1))) { this.float(r.s.x, r.s.y - 30, 'miss', '#ccc'); return; }
+    if (Math.random() > Math.min(0.95, r.cfg.chance + 0.03 * (lvl - 1) + G.weaponGather(r.cfg.skill))) { this.float(r.s.x, r.s.y - 30, 'miss', '#ccc'); return; }
     G.give(r.cfg.item, 1);
     G.addXp(r.cfg.skill, r.cfg.xp);
     this.float(r.s.x, r.s.y - 34, `+1 ${G.item(r.cfg.item).name}`, '#f3e3a8');
@@ -361,13 +368,20 @@ export class WorldScene extends Phaser.Scene {
   }
 
   attack(sl) {
-    const lvl = G.skillLevel('melee');
-    const dmg = 2 + Math.floor(lvl / 3) + (Math.random() < 0.5 ? 1 : 0) + G.guildPerk('damage');
-    const S = G.S, d = Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) || 1;
+    const w = G.equippedWeapon(), S = G.S, d = Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) || 1;
+    const hit = G.weaponDamage(), dmg = hit.dmg;
     this.player.setFlipX(sl.x < S.pos.x);
     G.addXp('melee', 4);
-    this.hurtSlime(sl, dmg, (sl.x - S.pos.x) / d * 14, (sl.y - S.pos.y) / d * 14);
-    if (Math.random() < G.guildPerk('doubleStrike') && sl.hp > 0) { this.float(sl.x + 10, sl.y - 40, 'twin', '#ffd36a'); this.hurtSlime(sl, Math.max(1, dmg - 1)); }
+    if (w.ranged) this.shot(sl, w);
+    if (hit.crit) this.float(sl.x, sl.y - 44, 'crit!', '#ffd36a');
+    const k = w.knock || 14;
+    this.hurtSlime(sl, dmg, (sl.x - S.pos.x) / d * k, (sl.y - S.pos.y) / d * k);
+    if (Math.random() < G.doubleChance() && sl.hp > 0) { this.float(sl.x + 10, sl.y - 40, 'twin', '#ffd36a'); this.hurtSlime(sl, Math.max(1, dmg - 1)); }
+  }
+  // A short bolt from you to the target, drawn for ranged weapons.
+  shot(sl, w) {
+    const S = G.S, c = this.add.circle(S.pos.x, S.pos.y - 14, 4, Phaser.Display.Color.HexStringToColor(w.color || '#ffffff').color).setDepth(7000);
+    this.tweens.add({ targets: c, x: sl.x, y: sl.y - 10, duration: 110, onComplete: () => c.destroy() });
   }
 
   // Shared by melee and spells so kills, drops and xp are counted one way.
@@ -390,11 +404,15 @@ export class WorldScene extends Phaser.Scene {
 
   // ---------- magic ----------
   // Weapon hotkey: strike the nearest slime in reach.
+  // Act button on a slime: swing at the target, or every slime in reach for a greatsword.
+  swing2(sl) { const w = G.equippedWeapon(); if (w.hitAll) { this.cooldown = 0; return this.swing(); } this.attack(sl); }
   swing() {
     if (this.cooldown > 0) return;
-    const S = G.S, near = this.slimes.map(sl => ({ sl, d: Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) })).filter(o => o.d <= 52).sort((a, b) => a.d - b.d)[0];
-    this.cooldown = 380;
-    if (near) this.attack(near.sl); else this.float(S.pos.x, S.pos.y - 40, 'swish', '#ddd');
+    const S = G.S, w = G.equippedWeapon();
+    const inReach = this.slimes.map(sl => ({ sl, d: Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) })).filter(o => o.d <= w.reach).sort((a, b) => a.d - b.d);
+    this.cooldown = w.cooldown;
+    if (!inReach.length) { this.float(S.pos.x, S.pos.y - 40, w.ranged ? 'no target' : 'swish', '#ddd'); return; }
+    if (w.hitAll) inReach.forEach(o => this.attack(o.sl)); else this.attack(inReach[0].sl);
   }
   castFirst() {
     const id = G.S.magic.known.includes(G.S.magic.active) ? G.S.magic.active : G.S.magic.known[0];

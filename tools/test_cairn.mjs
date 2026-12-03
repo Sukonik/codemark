@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import * as G from '../js/state.js';
 
 const rd = f => JSON.parse(readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
-G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
+G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 const fresh = () => { G.setState(G.newState('Test', 'Hero', crest)); return G.S; };
@@ -123,6 +123,7 @@ S = fresh(); S.gold = 1000;
 assert.match(G.guildWhy('redaxe'), /Tova/); S.flags.redAxeTrial = true; assert.match(G.guildWhy('redaxe'), /Melee level 3/);
 S.skills.melee = 300; assert.equal(G.guildWhy('redaxe'), ''); assert.equal(G.guildPerk('damage'), 0);
 assert.equal(G.joinGuild('redaxe'), true); assert.equal(G.joinGuild('redaxe'), false); assert.equal(S.gold, 910);
+assert.equal(G.guildPerk('damage'), 0, 'combat perks need the guild weapon'); S.weapons.push('axe'); G.equipWeapon('axe');
 assert.equal(G.guildPerk('damage'), 1); assert.ok(S.crestBox.awards.includes('combat:redaxe'));
 assert.match(G.guildWhy('wayfinders'), /Visit/); for (const p of ['camp', 'saltby', 'cairn']) G.discover(p); assert.equal(G.guildWhy('wayfinders'), ''); assert.equal(G.joinGuild('wayfinders'), true);
 S.flags.builderCharter = true; S.skills.mining = 200; assert.equal(G.joinGuild('stonebound'), true);
@@ -139,15 +140,16 @@ S = fresh(); assert.equal(S.crestBox.awards.includes('noble:tolland'), false); G
 import { readdirSync } from 'node:fs';
 for (const f of readdirSync(new URL('./saves/', import.meta.url))) {
   const raw = JSON.parse(readFileSync(new URL('./saves/' + f, import.meta.url), 'utf8'));
-  assert.equal(raw.state.land, undefined, f + ' predates land');
+  const hadLand = raw.state.land !== undefined;   // era5 (v0.6) saves already carry land and guilds
   const before = { gold: raw.state.gold, inv: structuredClone(raw.state.inv), quests: structuredClone(raw.state.quests) };
   G.setState(G.fromPacket(raw));
-  assert.deepEqual(G.S.land, { plots: {} }); assert.deepEqual(G.S.guilds, {});
+  if (hadLand) { assert.deepEqual(G.S.land, raw.state.land); assert.deepEqual(G.S.guilds, raw.state.guilds); } else { assert.deepEqual(G.S.land, { plots: {} }); assert.deepEqual(G.S.guilds, {}); }
   assert.equal(G.S.gold, before.gold); assert.deepEqual(G.S.inv, before.inv); assert.deepEqual(G.S.quests, before.quests);
-  const rt = G.fromPacket(JSON.parse(JSON.stringify(G.toPacket()))); G.setState(rt); assert.deepEqual(G.S.land, { plots: {} });
+  const rt = G.fromPacket(JSON.parse(JSON.stringify(G.toPacket()))); G.setState(rt); assert.deepEqual(G.S.land, hadLand ? raw.state.land : { plots: {} });
 }
 // land and guilds survive a save round trip
 S = fresh(); S.gold = 999; S.flags.builderCharter = true; standIn('ca_hillside'); G.buyPlot('ca_hillside'); S.skills.melee = 300; S.flags.redAxeTrial = true; G.joinGuild('redaxe');
+S.weapons.push('axe'); G.equipWeapon('axe');
 const back = G.fromPacket(JSON.parse(JSON.stringify(G.toPacket()))); G.setState(back);
 assert.equal(G.S.land.plots.ca_hillside.since, 1); assert.equal(G.S.guilds.redaxe.joined, 1); assert.equal(G.guildPerk('damage'), 1);
 console.log('Cairn tests passed.');
