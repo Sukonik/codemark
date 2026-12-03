@@ -39,7 +39,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.10) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.10.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.10.1** Terminal and Phone Buttons | 2026-12-04 | Terminal and Phone buttons beside Save, JumpDrive menu group, extra follower lines, regional sounds, README guides for Bards music files, Followers and Settings | [Play](https://sukonik.github.io/codemark/versions/v0.10.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.1/m/) | [f7a73bc](https://github.com/Sukonik/codemark/tree/f7a73bc) |
 | **v0.10** Secret Treasure, Bards, Music, Islands and Boats | 2026-12-04 | Music pad and generated soundtrack, Lumen's lamp, chattier followers, boats, three islands, four sea monsters, the Ska Bard Guild, seven purple secret boxes | [Play](https://sukonik.github.io/codemark/versions/v0.10/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10/m/) | [3cd760c](https://github.com/Sukonik/codemark/tree/3cd760c) |
 | **v0.9** Followers, Companions and Menus | 2026-12-03 | Tova, Orrin, Ines and Kaia as followers, kinship and romance, a two-level menu with one-tap Save and Load, the guild Armory | [Play](https://sukonik.github.io/codemark/versions/v0.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.9/m/) | [5ca1419](https://github.com/Sukonik/codemark/tree/5ca1419) |
 | **v0.8** Mobs 1 & Weapons 3 | 2026-12-03 | Four weapon tiers, chests, drops, buzzstones, enchanting, the weapon wheel, the Troll, RAM and battery savers | [Play](https://sukonik.github.io/codemark/versions/v0.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.8/m/) | [8f7b887](https://github.com/Sukonik/codemark/tree/8f7b887) |
@@ -54,6 +55,19 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.10.1 · Terminal and Phone Buttons
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/v0.10.1/phone-buttons.jpg" alt="Phone and Terminal buttons on their own row under the music pad"></td>
+    <td><img src="docs/screenshots/v0.10.1/phone-app.jpg" alt="The Phone, with a Terminal app"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/v0.10.1/terminal.jpg" alt="The Terminal in the JumpDrive group"></td>
+    <td><img src="docs/screenshots/v0.10.1/music-regions.jpg" alt="Regional sounds on the Music page"></td>
+  </tr>
+</table>
 
 ### v0.10 · Secret Treasure, Bards, Music, Islands and Boats
 
@@ -450,9 +464,54 @@ The optional Household section expands existing Lyceria stewardship and BlackBea
 
 Future concept: **CODEMARK AddOn Studio**, a data-driven authoring tool for RubyPlotLab/CODEMARK contributors. No third-party code installation, live runtime loading or paid expansion system is implied by this proposal.
 
+## Bards: music files (WAV, MP3 and OGG)
+
+The soundtrack and the Bard duets are generated in your browser, so the game needs no audio files to run. If you ever want to give CODEMARK recorded music (for example a Ska Bard Guild track), this is how the three formats compare.
+
+| Format | What it is | Use it for | Notes |
+|---|---|---|---|
+| **MP3** | Compressed, plays on every phone, tablet and browser | **Our default.** Send MP3 at 192 to 320 kbps, or ship it at about 128 to 160 kbps | Works everywhere, including older iPhones and iPads. Adds a tiny gap at the start and end, so loops need to be trimmed on a beat |
+| **WAV** | Uncompressed, lossless, very large | The original recording, and the best choice for **seamless loops** | Too big to ship in a web game. We convert it to MP3 before it goes in the game |
+| **OGG (Vorbis)** | An open compressed format, a bit better sound than MP3 at the same size | An optional extra for desktop players | Loops cleanly with no gap, but some older Apple devices cannot play it, so it would always sit beside an MP3, never replace it |
+
+**Short version:** send MP3 unless you want a track to loop perfectly, in which case send the WAV (stereo, 44.1 or 48 kHz) and we make the MP3 from it. You never have to deal with OGG. Real audio files are not built yet; a `file` key on a track in `data/music.json` is where they will plug in. The regional sound directions (Emberwell acoustic fantasy, Saltby coastal acoustic, Cairn Nordic folk, Turquesa Sea ska and reggae, Aldermark symphonic power metal, Voltgard trance and house, Oriomark dark ambient) are listed in the game under Menu > Hero > Music, and are draft until Nate reviews them.
+
+## Followers
+
+Followers are optional NPC companions (AddOn 02: Followers & Household, on by default). Menu > People > Followers.
+
+| Follower | Role | Bond perk |
+|---|---|---|
+| Tova Grimsdottir | Axe fighter | Red Axe Bond: +1 damage with axes |
+| Kaia Marlowe | Dual-blade fighter, strikes twice | Twin Fangs Bond: +5% double-strike chance |
+| Orrin Slate | Construction advice | Stonebound Bond: building materials cost 5% less |
+| Ines Calloway | Travel advice | Wayfinder Bond: points you to the nearest unopened chest |
+
+- **Joining.** Meet them and press Join Party when the card says they are ready (it tells you why if not). Up to four can follow you. Send to Property parks one at a home or business.
+- **They never die.** Fighters hit for a random range with crits (flat 2 damage is gone), and bonds add a little.
+- **Kinship and romance.** Give a silver necklace for kinship (10 to 100 days of bond) and a gold ring for romance (from day 20). Gifts can speed days up but real days are never changed.
+- **Talking.** Each follower has 8 lines of their own from the day they join, 4 more with kinship, and 6 more with romance (18 in all). After 3 days travelling together, a few extra lines unlock (2 for everyone, 1 more for kinship, 1 more for romance). Every line is said once before any repeat.
+- **At sea.** Followers ride in the boat with you.
+
+## Settings
+
+Menu > System has three pages (saving has its own group, Menu > Save):
+
+| Page | What it does |
+|---|---|
+| **Settings** | Performance switches saved per device: **RAM saver** (smaller, softer picture, less memory) and **Battery saver** (30 frames per second, no night glow) |
+| **Controls** | Rebind keys and touch layout. Space, Enter, Esc and the movement keys are fixed |
+| **AddOns** | Per-save optional content packs (Bards & Music, Followers & Household) and the separate soundtrack on or off switch |
+
+Saving and sharing (link, code or file) live under Menu > Save. Music has its own page (Menu > Hero > Music) plus the pad beside the clock; Lumen's lamp is on and off with L or the bulb on that pad.
+
+## Terminal and Phone
+
+Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to Save: **Terminal** and **Phone**. The Phone also has a Terminal app, so you can reach it from either place. On a phone-sized screen the two buttons sit on their own row under the music pad. Both live in Menu > JumpDrive, and K can open the Terminal if you bound it in Controls. Terminal commands are still an allowlist with no network and no `eval`.
+
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.10). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.10.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -463,7 +522,7 @@ The [playable versions page](https://sukonik.github.io/codemark/versions/) recor
 | v0.7 | Arms & Smiths | Wider towns with space between NPCs, close-range first meetings, twelve guild weapons, blacksmiths in every town from Saltby on, combat guild leaders bearing their weapons ([plan](docs/plans/v0.7-arms-and-smiths.md)) | [#21](https://github.com/Sukonik/codemark/pull/21) |
 | v0.8 | Mobs 1 & Weapons 3 | Four weapon tiers with unique buffs, chests, enemy drops, buzzstones and Enhancements, Buffs, the weapon wheel, armor and jewelry, the Troll and Orange Slimes, +10 health per guild, RAM and battery savers, one-job-per-key controls ([guide](docs/mobs-weapons-guide.md), [plan](docs/plans/v0.8-mobs-1-weapons-3.md)) | [#22](https://github.com/Sukonik/codemark/pull/22) |
 | v0.9 | Followers, Companions and Menus | Four followers with kinship and romance, a cleaner two-level menu on CodeMark Royal UI with one-tap Save and Load, the guild Armory, stronger super weapons | [#23](https://github.com/Sukonik/codemark/pull/23) |
-| v0.10 | Secret Treasure, Bards, Music, Islands and Boats | Purple secret boxes (1 to 2 per region) with secret weapons, the Ska Bard Guild and a playable music stage, the Turquesa Sea's three islands, build and sail a small boat | Built: [v0.10 guide](docs/v0.10-guide.md), [plan](docs/plans/v0.10-treasure-bards-islands-boats.md)(docs/plans/v0.10-treasure-bards-islands-boats.md) |
+| v0.10 | Secret Treasure, Bards, Music, Islands and Boats | Purple secret boxes (1 to 2 per region) with secret weapons, the Ska Bard Guild and a playable music stage, the Turquesa Sea's three islands, build and sail a small boat | Built: [v0.10 guide](docs/v0.10-guide.md), [plan](docs/plans/v0.10-treasure-bards-islands-boats.md) |
 | v0.11 | The Toxic Jungle and Mobs 2 | The Gloomwild, poison and spore hazards, six new mobs and a boss, buzzstone mining, a jungle road and a sea road to the first kingdom's gateway | Plan: [v0.11 plan](docs/plans/v0.11-toxic-jungle-mobs-2.md) |
 | v1.0 | The Frontier | Cairn, gear, frontier progression and polish | [#7](https://github.com/Sukonik/codemark/pull/7) |
 | v1.1 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |

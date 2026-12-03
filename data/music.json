@@ -23,5 +23,15 @@
    "prog": [0, 0, 1, 1, 5, 5, 4, 0],
    "melody": ["0 . . . . . 1 . . . 0 . . . . .", "-1 . . . . . 0 . . . . . . . . .", "2 . . . . . 1 . . . 0 . . . . .", "-1 . . . . . . . . . . . . . . ."]}
  ],
- "modes": {"major": [0,2,4,5,7,9,11], "minor": [0,2,3,5,7,8,10], "dorian": [0,2,3,5,7,9,10], "mixolydian": [0,2,4,5,7,9,10]}
+ "modes": {"major": [0,2,4,5,7,9,11], "minor": [0,2,3,5,7,8,10], "dorian": [0,2,3,5,7,9,10], "mixolydian": [0,2,4,5,7,9,10]},
+  "regionsNote": "Regional sound directions (draft, from Ari's concepts). Recorded tracks can replace the generated ones later.",
+  "regions": [
+    {"id": "emberwell", "name": "Emberwell", "style": "Acoustic fantasy, peaceful medieval music", "status": "playing"},
+    {"id": "saltby", "name": "Saltby", "style": "Coastal acoustic, tropical rhythms", "status": "playing"},
+    {"id": "cairn", "name": "Cairn", "style": "Nordic folk, deep percussion", "status": "playing"},
+    {"id": "turquesa", "name": "Turquesa Sea", "style": "Ska, reggae, Caribbean island music", "status": "playing"},
+    {"id": "aldermark", "name": "Aldermark", "style": "Symphonic power metal", "status": "planned"},
+    {"id": "voltgard", "name": "Voltgard", "style": "Trance, house, techno", "status": "planned"},
+    {"id": "oriomark", "name": "Oriomark", "style": "Atmospheric electronic, dark ambient", "status": "planned"}
+  ]
 }

@@ -114,6 +114,8 @@ export function startHud() {
   initPress(); $('toasts').setAttribute('role', 'status');
   $('btnMenu').onclick = () => openMenu('skills');
   $('btnSave').onclick = () => openMenu('save');
+  $('btnTerm').onclick = () => openMenu('terminal');
+  $('btnPhone').onclick = () => openMenu('phone');
   $('sheetSave').onclick = () => openMenu('save');
   $('hudCrest').onclick = () => openMenu('crest');
   document.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => openMenu(b.dataset.tab); });
@@ -133,6 +135,7 @@ export function refreshHud() {
   $('hpBar').style.width = (100 * S.hp / S.maxHp) + '%';
   $('hpText').textContent = `${Math.ceil(S.hp)} / ${S.maxHp}`;
   $('hudGold').textContent = S.gold + ' gold';
+  $('btnTerm').hidden = $('btnPhone').hidden = !G.hasJumpDrive();   // the JumpDrive wakes both
   refreshWeaponIcon();
   refreshClock();
   refreshMana();
@@ -343,6 +346,7 @@ function bindTerminal() {
 function renderPhone() {
   const S = G.S;
   return `<p>Your phone woke up with the JumpDrive. There is still no signal.</p><ul class="list">
+    <li class="row"><span class="grow"><b>Terminal</b><small>Spells and commands. It is also the button next to Save at the top.</small></span><button data-go="terminal" class="primary">Open</button></li>
     <li class="row"><span class="grow"><b>Camera</b><small>Planned. Photos of the world.</small></span><span class="tag-planned">Planned</span></li>
     <li class="row"><span class="grow"><b>Journal</b><small>${S.log.length} entries in your play log</small></span><button data-go="log">Open</button></li>
     <li class="row"><span class="grow"><b>Save sharing</b><small>Send your save to another device by link, code or file</small></span><button data-go="save">Open</button></li>
@@ -485,9 +489,10 @@ const MENU = [
   { id: 'hero', label: 'Hero', pages: ['skills', 'crest', 'profile', 'music'] },
   { id: 'gear', label: 'Gear', pages: ['bag', 'weapons', 'enh', 'buffs'] },
   { id: 'world', label: 'World', pages: ['quests', 'land', 'guilds', 'log'] },
-  { id: 'people', label: 'People', pages: ['followers', 'companions', 'markbook', 'phone'] },
+  { id: 'people', label: 'People', pages: ['followers', 'companions', 'markbook'] },
+  { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
   { id: 'save', label: 'Save', pages: ['save'] },
-  { id: 'system', label: 'System', pages: ['settings', 'controls', 'addons', 'terminal'] },
+  { id: 'system', label: 'System', pages: ['settings', 'controls', 'addons'] },
 ];
 const JUMPDRIVE_PAGES = ['profile', 'terminal', 'phone', 'companions'];
 export function openMenu(active) {
@@ -1131,6 +1136,7 @@ function renderMusic() {
     <p><label><input type="checkbox" data-mu="auto" ${m.auto ? 'checked' : ''}> Follow the scene (town, road, night, sea)</label></p>
     <p><label>Volume <input type="range" min="0" max="100" value="${Math.round((m.volume ?? 1) * 100)}" data-mu="vol"></label></p>
     <h3 class="section">Tracks</h3><ul class="list">${tracks.map(x => `<li class="row"><span class="grow"><b>${esc(x.name)}${x.id === t.id ? ' (now)' : ''}</b><small>${esc(x.mood)}</small></span><button data-mu="pick" data-id="${x.id}">Play</button></li>`).join('')}</ul>
+    <h3 class="section">Regional sounds</h3><ul class="list">${(G.D.music.regions || []).map(r => `<li class="row"><span class="grow"><b>${esc(r.name)}</b><small>${esc(r.style)}</small></span><span class="${r.status === 'playing' ? 'r-badge' : 'tag-planned'}">${r.status === 'playing' ? 'Playing' : 'Planned'}</span></li>`).join('')}</ul>
     <p class="note">The soundtrack is made in your browser, so it costs no download. Turn it off any time in System > AddOns. Press ${esc(C.keyLabel(S.controls.keys.music) || 'the pad')} to pause.</p>${bardsHtml}`;
 }
 function bindMusic(body) {

@@ -144,7 +144,19 @@
      "You make the hard parts lighter. Also you carry the snacks. Both count as love in Cairn.",
      "If the roof ever comes down again, I will hold it up with one hand and hold your hand with the other. I have practiced.",
      "I have chopped a thousand things and never once wanted to stop for a sunset. Look at that. Ruined me completely."
-    ]
+    ],
+    "later": {
+     "any": [
+      "Three days together and nobody has tried to rob us. I am almost insulted.",
+      "I counted the stars last night. I got to eleven and then I got hungry."
+     ],
+     "kinship": [
+      "You sit closer to the fire than the others do. I notice. I approve."
+     ],
+     "romance": [
+      "I polished my axe for our date. That counts as dressing up, yes?"
+     ]
+    }
    }
   },
   {
@@ -220,7 +232,19 @@
      "When the world feels uneven, you are my level. Please do not take that as an insult. It is my highest praise.",
      "I would build you a house with a tall window, a warm hearth, and a door that never sticks. Yes, the door is the romantic part.",
      "Mortar sets in a day. This has set in a lot longer. I think it is permanent. I would like it to be."
-    ]
+    ],
+    "later": {
+     "any": [
+      "That wall is leaning. I am trying very hard not to fix it.",
+      "I measured the road while we walked. It is eleven paces shorter than the signpost claims."
+     ],
+     "kinship": [
+      "You listen when I talk about joints and beams. Nobody does that. Thank you."
+     ],
+     "romance": [
+      "I drew a plan for a cottage with a window facing the sunrise. It is not for anyone in particular. It is for you."
+     ]
+    }
    }
   },
   {
@@ -307,7 +331,19 @@
      "I would follow you off the edge of the map. Politely, and with a rope. I am romantic, not reckless.",
      "I packed two cups on this trip. I told myself it was for guests. It is not for guests.",
      "Wherever the road ends, I would like to arrive with you. Or a bit before, so I can set up the tent. Then you."
-    ]
+    ],
+    "later": {
+     "any": [
+      "A map is just a very polite opinion about the ground.",
+      "I wrote 'we are definitely not lost' in the margin. In pencil, to be safe."
+     ],
+     "kinship": [
+      "I'd share my last compass with you. Not my last biscuit."
+     ],
+     "romance": [
+      "I pressed a flower into my field journal today. The caption says 'you, probably'."
+     ]
+    }
    }
   },
   {
@@ -378,7 +414,19 @@
      "If you ever wonder whether I am coming back, I will. Every time. I will even bring snacks for the trip back.",
      "Twin Fangs say two blades are better than one. I say two people are better than any blade. Do not tell the guild.",
      "I would write you a love song, but I only know one chord. It is a bad chord. It is also the one I mean."
-    ]
+    ],
+    "later": {
+     "any": [
+      "I haven't stolen anything today. Remarkable progress.",
+      "Someone asked me to define 'borrowing' and I charged them a coin for the lesson."
+     ],
+     "kinship": [
+      "If the whole crew sinks, I am swimming to you first. Do not make it weird."
+     ],
+     "romance": [
+      "I practiced a speech for you in the mirror. The mirror was moved. I did not rehearse that part."
+     ]
+    }
    }
   }
  ],
@@ -401,5 +449,6 @@
  "banterEveryMs": [
   60000,
   110000
- ]
+ ],
+ "laterAfterDays": 3
 }

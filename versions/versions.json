@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.10.1",
+   "name": "Terminal and Phone Buttons",
+   "date": "2026-12-04",
+   "commit": "f7a73bc",
+   "summary": "Terminal and Phone get their own buttons next to Save, a JumpDrive menu group, extra follower lines, regional sound directions on the Music page, and new README sections for Bards music files, Followers and Settings.",
+   "highlights": [
+    "Terminal and Phone buttons beside Save (phones put them on a third row), and a Terminal app inside the Phone",
+    "New JumpDrive menu group; the Terminal is no longer under System",
+    "Four more follower lines each after 3 days together (2 for all, 1 kinship, 1 romance)",
+    "Music page lists the regional sound directions (Ari's concepts, draft)",
+    "README: Bards music files (WAV, MP3, OGG), Followers, Settings, Terminal and Phone"
+   ],
+   "screenshots": [
+    "phone-buttons.jpg",
+    "phone-app.jpg",
+    "terminal.jpg",
+    "music-regions.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.10",
    "name": "Secret Treasure, Bards, Music, Islands and Boats",
    "date": "2026-12-04",

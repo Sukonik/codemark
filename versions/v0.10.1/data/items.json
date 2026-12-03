@@ -1,0 +1,489 @@
+{
+ "items": [
+  {
+   "id": "logs",
+   "name": "Logs",
+   "value": 3,
+   "color": "#8a5a32"
+  },
+  {
+   "id": "ore",
+   "name": "Copper ore",
+   "value": 5,
+   "color": "#c07a3e"
+  },
+  {
+   "id": "grain",
+   "name": "Grain",
+   "value": 2,
+   "color": "#d9b54a"
+  },
+  {
+   "id": "ale",
+   "name": "Ale",
+   "value": 8,
+   "color": "#b5823a"
+  },
+  {
+   "id": "gel",
+   "name": "Slime gel",
+   "value": 4,
+   "color": "#7cc46a"
+  },
+  {
+   "id": "buzzstone",
+   "name": "Buzzstone",
+   "value": 15,
+   "color": "#e8c01a",
+   "blurb": "Black and yellow. Spent at Enhancements (E) to enchant weapons, armor and jewelry."
+  },
+  {
+   "id": "silver_kin_necklace",
+   "name": "Silver Kin Necklace",
+   "value": 0,
+   "color": "#cfd6dc",
+   "quest": true,
+   "blurb": "Seals Kinship with a follower who has traveled with you 10 days. Offer it from F."
+  },
+  {
+   "id": "gold_union_ring",
+   "name": "Gold Union Ring",
+   "value": 0,
+   "color": "#ffcf4a",
+   "quest": true,
+   "blurb": "Seals Romance with a follower who has traveled with you 20 days. Offer it from F."
+  },
+  {
+   "id": "kinship_token",
+   "name": "Friendship Token",
+   "value": 0,
+   "color": "#8ac49a",
+   "quest": true,
+   "blurb": "Counts as 2 kinship days. One gift per follower per day."
+  },
+  {
+   "id": "kinship_charm",
+   "name": "Silver Friendship Charm",
+   "value": 0,
+   "color": "#a8c8e8",
+   "quest": true,
+   "blurb": "Counts as 3 kinship days. One gift per follower per day."
+  },
+  {
+   "id": "romance_letter",
+   "name": "Heartfelt Letter",
+   "value": 0,
+   "color": "#e8c8d8",
+   "quest": true,
+   "blurb": "Counts as 5 romance days. One gift per follower per day."
+  },
+  {
+   "id": "romance_keepsake",
+   "name": "Rose Keepsake",
+   "value": 0,
+   "color": "#d86a7a",
+   "quest": true,
+   "blurb": "Counts as 6 romance days. One gift per follower per day."
+  },
+  {
+   "id": "tova_heirloom",
+   "name": "Tova's lost heirloom axe-head",
+   "value": 0,
+   "color": "#b04a3a",
+   "quest": true,
+   "blurb": "Bring it back to Tova."
+  },
+  {
+   "id": "orrin_instrument",
+   "name": "Orrin's measuring rule",
+   "value": 0,
+   "color": "#c0763a",
+   "quest": true,
+   "blurb": "Bring it back to Orrin."
+  },
+  {
+   "id": "ines_chart",
+   "name": "Ines's expedition chart",
+   "value": 0,
+   "color": "#e8d8a8",
+   "quest": true,
+   "blurb": "Bring it back to Ines."
+  },
+  {
+   "id": "kaia_blade_case",
+   "name": "Kaia's old blade case",
+   "value": 0,
+   "color": "#4a6a7a",
+   "quest": true,
+   "blurb": "Bring it back to Kaia."
+  },
+  {
+   "id": "shard",
+   "name": "Shard of the First Mark",
+   "value": 0,
+   "color": "#9fd4ff",
+   "quest": true
+  },
+  {
+   "id": "jumpdrive",
+   "name": "USB-C JumpDrive",
+   "value": 0,
+   "color": "#7fd6ff",
+   "quest": true
+  },
+  {
+   "id": "shashlik",
+   "name": "Georgy's Shashlik",
+   "value": 6,
+   "color": "#c4673a",
+   "use": {
+    "heal": 12,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "sea_salt",
+   "name": "Sea salt",
+   "value": 7,
+   "color": "#e8eef2"
+  },
+  {
+   "id": "fishing_rod",
+   "name": "Hamish's fishing rod",
+   "value": 0,
+   "color": "#a07a4a",
+   "quest": true
+  },
+  {
+   "id": "mackerel",
+   "name": "Mackerel",
+   "value": 6,
+   "color": "#6fa3b8"
+  },
+  {
+   "id": "snapper",
+   "name": "Red snapper",
+   "value": 12,
+   "color": "#d9604a"
+  },
+  {
+   "id": "old_boot",
+   "name": "Old boot",
+   "value": 1,
+   "color": "#6a5a48"
+  },
+  {
+   "id": "grilled_mackerel",
+   "name": "Grilled mackerel",
+   "value": 12,
+   "color": "#c98a4a",
+   "use": {
+    "heal": 18,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "snapper_stew",
+   "name": "Snapper stew",
+   "value": 22,
+   "color": "#c4573a",
+   "use": {
+    "heal": 32,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "stone",
+   "name": "Cut stone",
+   "value": 5,
+   "color": "#9a9a96"
+  },
+  {
+   "id": "plank",
+   "name": "Planks",
+   "value": 4,
+   "color": "#b98a52"
+  },
+  {
+   "id": "honey",
+   "name": "Amber honey",
+   "value": 9,
+   "color": "#e0a030",
+   "use": {
+    "heal": 15,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "miners_stew",
+   "name": "Miner's stew",
+   "value": 10,
+   "color": "#a0603a",
+   "use": {
+    "heal": 30,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "mead",
+   "name": "Honey mead",
+   "value": 9,
+   "color": "#d9a23a",
+   "use": {
+    "heal": 6,
+    "label": "Drink"
+   }
+  },
+  {
+   "id": "honey_tea",
+   "name": "Honey tea",
+   "value": 6,
+   "color": "#c9a060",
+   "use": {
+    "heal": 8,
+    "label": "Drink"
+   }
+  },
+  {
+   "id": "salt_lemonade",
+   "name": "Salted lemonade",
+   "value": 6,
+   "color": "#e8e0a0",
+   "use": {
+    "heal": 7,
+    "label": "Drink"
+   }
+  },
+  {
+   "id": "cider",
+   "name": "Apple cider",
+   "value": 6,
+   "color": "#c97a3a",
+   "use": {
+    "heal": 7,
+    "label": "Drink"
+   }
+  },
+  {
+   "id": "ska_horn",
+   "name": "Ska Horn",
+   "value": 45,
+   "instrument": true,
+   "blurb": "Bright and brassy. Easy to hear, easy to love."
+  },
+  {
+   "id": "skank_guitar",
+   "name": "Skank Guitar",
+   "value": 70,
+   "instrument": true,
+   "blurb": "Chops the off-beat clean. A wider groove window."
+  },
+  {
+   "id": "washboard",
+   "name": "Washboard",
+   "value": 30,
+   "instrument": true,
+   "blurb": "Cheap, loud and a little silly. The tips are in coins and pity."
+  },
+  {
+   "id": "upright_bass",
+   "name": "Upright Bass",
+   "value": 110,
+   "instrument": true,
+   "blurb": "Heavy to carry, lovely to hear. The widest groove window."
+  }
+ ],
+ "fishing": {
+  "rod": "fishing_rod",
+  "xp": 10,
+  "chance": 0.62,
+  "gapMs": 1200,
+  "catch": [
+   {
+    "item": "mackerel",
+    "w": 60
+   },
+   {
+    "item": "snapper",
+    "w": 22,
+    "minLevel": 3
+   },
+   {
+    "item": "old_boot",
+    "w": 10
+   }
+  ]
+ },
+ "resources": {
+  "T": {
+   "id": "tree",
+   "label": "Chop",
+   "skill": "woodcutting",
+   "item": "logs",
+   "xp": 12,
+   "respawn": 45,
+   "chance": 0.55
+  },
+  "R": {
+   "id": "rock",
+   "label": "Mine",
+   "skill": "mining",
+   "item": "ore",
+   "xp": 16,
+   "respawn": 70,
+   "chance": 0.45,
+   "bonus": {
+    "place": "gloomwilds",
+    "item": "buzzstone",
+    "chance": 0.04
+   }
+  },
+  "W": {
+   "id": "wheat",
+   "label": "Harvest",
+   "skill": "farming",
+   "item": "grain",
+   "xp": 8,
+   "respawn": 30,
+   "chance": 0.8
+  }
+ },
+ "enemies": {
+  "slime": {
+   "name": "Slime",
+   "hp": 7,
+   "damage": 2,
+   "speed": 38,
+   "xp": 18,
+   "drop": "gel",
+   "dropChance": 0.7,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 40
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "orange_slime": {
+   "like": "slime",
+   "name": "Orange slime",
+   "sprite": "slime_orange"
+  },
+  "troll": {
+   "name": "Troll",
+   "hp": 35,
+   "damage": 10,
+   "speed": 38,
+   "xp": 90,
+   "hitMs": 1600,
+   "aggro": 130,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 50
+     },
+     {
+      "kind": "ok",
+      "w": 30
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   }
+  },
+  "foamy": {
+   "like": "slime",
+   "name": "Foamy",
+   "sprite": "foamy",
+   "sea": true
+  },
+  "sea_serpent": {
+   "like": "troll",
+   "name": "Sea Serpent",
+   "sprite": "serpent",
+   "sea": true,
+   "hitMs": 1500,
+   "aggro": 170,
+   "hours": [
+    18,
+    6
+   ],
+   "hidesByDay": true
+  },
+  "mermaid": {
+   "name": "Mermaid",
+   "sprite": "mermaid",
+   "sea": true,
+   "hp": 14,
+   "damage": 5,
+   "speed": 34,
+   "xp": 40,
+   "aggro": 0,
+   "neutral": true,
+   "cause": "mermaid",
+   "hitMs": 1200,
+   "talk": true,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 60
+     },
+     {
+      "kind": "epic",
+      "w": 40
+     }
+    ]
+   }
+  },
+  "kraken": {
+   "name": "Giant Kraken",
+   "sprite": "kraken",
+   "sea": true,
+   "hp": 70,
+   "damage": 20,
+   "speed": 34,
+   "xp": 400,
+   "hitMs": 1900,
+   "aggro": 200,
+   "reach": 64,
+   "hours": [
+    15,
+    6
+   ],
+   "calmFrom": 18,
+   "provokes": true,
+   "resistsCalm": true,
+   "big": true,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "super",
+      "w": 60
+     },
+     {
+      "kind": "epic",
+      "w": 40
+     }
+    ]
+   }
+  }
+ }
+}
