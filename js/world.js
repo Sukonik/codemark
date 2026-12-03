@@ -1,6 +1,6 @@
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import * as G from './state.js';
-import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openDock, openBard, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
+import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makePerson, makeBuilding, makeCamp, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
@@ -157,6 +157,8 @@ export class WorldScene extends Phaser.Scene {
     UI.handlers.onSleep = full => this.sleep(full);
     UI.handlers.onDock = dock => openDock(dock, { fish: () => { this.fishUntil = this.time.now + 90000; this.fish(); }, sail: d => this.startSail(d) });
     UI.handlers.onDance = id => this.dance(id);
+    UI.handlers.onBoat = () => this.boatButton();
+    UI.handlers.onResetLight = () => { this.buildDark(); this.darkKey = ''; if (this.lampGlow) this.lampGlow.setVisible(false); this.lumenOrb.setPosition(G.S.pos.x - 18, G.S.pos.y - 34); };
     UI.handlers.onCutscene = cs => this.cutscene(cs);
     UI.handlers.onOwned = id => { this.makeBanner(id); this.loadCrest(); this.tip('owned'); };
 
@@ -212,6 +214,23 @@ export class WorldScene extends Phaser.Scene {
       const d = Math.hypot(x - cx, y - cy) - (G.D.world.rows[y][x] === '=' ? 0.6 : 0); if (d < bd) { bd = d; best = [x, y]; }
     }
     return best;
+  }
+  // v0.10.3: a Boat button shows when you stand by open water (or are sailing). Returns the water tile to launch from, or null.
+  shoreLaunch() {
+    if (this.sailing) return null;
+    const cx = Math.floor(G.S.pos.x / T), cy = Math.floor(G.S.pos.y / T); let best = null, bd = 99;
+    for (let y = cy - 3; y <= cy + 3; y++) for (let x = cx - 3; x <= cx + 3; x++) {
+      if (x < 0 || y < 0 || x >= this.cols || y >= this.rows || !this.water[y * this.cols + x]) continue;
+      if (!this.freeWater(x * T + 16, y * T + 16)) continue;
+      const d = Math.hypot(x - cx, y - cy); if (d < bd) { bd = d; best = [x, y]; }
+    }
+    return bd <= 2.3 ? best : null;
+  }
+  updateBoatButton() { showBoatButton(this.sailing || !!this.shoreLaunch(), this.sailing); }
+  boatButton() {
+    if (this.sailing) return this.land();
+    const l = this.shoreLaunch(); if (!l) return toast('Stand next to the water to launch a boat.');
+    openDock({ id: 'shore', name: 'The Shore', launch: l, shore: true }, { fish: () => { this.fishUntil = this.time.now + 90000; this.fish(); }, sail: d => this.startSail(d) });
   }
   land() { const sp = this.landSpot(); if (!sp) { toast('No beach or dock close enough. Sail up to the shore.'); return; } G.S.pos.x = sp[0] * T + 16; G.S.pos.y = sp[1] * T + 16; this.landBoat(); this.trail.length = 0; this.cooldown = 600; }
   tip(id, text) {
@@ -307,7 +326,7 @@ export class WorldScene extends Phaser.Scene {
     this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.syncSprites(time);
     this.updateDark();
-    this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; this.checkTips(); this.followerAdvice(); }
+    this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; this.checkTips(); this.followerAdvice(); this.updateBoatButton(); }
   }
 
   syncSprites(time) {
@@ -862,7 +881,7 @@ export class WorldScene extends Phaser.Scene {
         }
         if (n.fx === undefined || n.fstate0 !== 'party') { n.fx = n.s.x; n.fy = n.s.y; }
         n.fstate0 = 'party';
-        const p = this.trailAt((idx + 1) * 30), dx = p.x - n.fx, dy = p.y + 4 - n.fy, d = Math.hypot(dx, dy);
+        const p = this.trailAt((idx + 1) * G.followerGap()), dx = p.x - n.fx, dy = p.y + 4 - n.fy, d = Math.hypot(dx, dy);
         if (d > 300) { n.fx = p.x; n.fy = p.y + 4; }                            // far behind (a load or a long sleep): rejoin at once
         else if (d > 5) {                                                       // a deadband and a speed cap, so they glide instead of jittering
           const m = Math.min(d, Math.min(SPEED * 1.15, d * 7) * dt);
@@ -903,7 +922,7 @@ export class WorldScene extends Phaser.Scene {
   followerBanter(n, def, time) {
     const [lo, hi] = G.D.followers.banterEveryMs || [60000, 110000];
     if (!n.nextBanter) n.nextBanter = time + lo + Math.random() * (hi - lo);
-    if (time < n.nextBanter || G.S.flags.noBanter) return;
+    if (time < n.nextBanter || G.S.flags.noBanter || G.followerTalk() !== 'often') return;
     n.nextBanter = time + lo + Math.random() * (hi - lo);
     const line = G.followerLine(n.id); if (!line) return;
     const t = this.add.text(n.s.x, n.s.y - 58, line, { fontFamily: 'Alegreya Sans, sans-serif', fontSize: '13px', fontStyle: '700', color: '#fff', backgroundColor: '#0d1310e6', padding: { x: 7, y: 4 }, wordWrap: { width: 200 }, align: 'center' }).setOrigin(0.5, 1).setDepth(9000);
@@ -912,6 +931,7 @@ export class WorldScene extends Phaser.Scene {
   }
   // Orrin and Ines speak up now and then. One line per trigger, ever.
   followerAdvice() {
+    if (G.followerTalk() !== 'often') return;
     const S = G.S, place = G.placeNow();
     for (const id of G.partyIds()) {
       const def = G.followerDef(id);
@@ -1020,16 +1040,24 @@ export class WorldScene extends Phaser.Scene {
     this.rune.setAlpha(q && !q.done && q.step === 1 ? dk * 0.9 : this.rune.alpha * 0.98);
     const lampOn = G.lampLight() > 0;
     this.lumenOrb.setAlpha(lampOn ? 0.55 + dk * 0.45 : 0.18); this.lumenCore.setAlpha(lampOn ? 1 : 0.35);
-    if (dk < 0.02) { this.dark.setVisible(false); this.darkKey = ''; return; }
+    if (dk < 0.02) { this.dark.setVisible(false); this.darkKey = ''; if (this.lampGlow) this.lampGlow.setVisible(false); return; }
     const k = this.darkScale;                                          // the overlay is drawn at 1/2 size to save memory when the RAM saver is on
     this.dark.setVisible(true).setPosition(v.x - 32, v.y - 32);
-    if (pf.batterySaver) {                                             // battery saver: one flat shade, no light cut-outs, redrawn only when the darkness changes
+    if (pf.batterySaver) {                                             // battery saver:
+      if (this.lampGlow) this.lampGlow.setVisible(false);                   // one flat shade, no light cut-outs, redrawn only when the darkness changes
       const key = dk.toFixed(2); if (key !== this.darkKey) { this.darkKey = key; this.dark.clear().fill(0x080c1e, 0.55 * dk); }
       return;
     }
+    const r = G.lampLight();
+    if (G.lampStyle() === 'simple') {                                  // plain style: a flat shade and one soft glow on you, no cut-outs (the steadiest option)
+      const key = dk.toFixed(2); if (key !== this.darkKey) { this.darkKey = key; this.dark.clear().fill(0x080c1e, 0.6 * dk); }
+      const g = this.lampGlow ||= this.add.image(0, 0, 'light').setBlendMode('ADD').setTint(0xffd98a).setDepth(8001);
+      g.setVisible(r > 0).setPosition(G.S.pos.x, G.S.pos.y - 14).setScale(r * 2 / 256).setAlpha(0.55 * dk);
+      return;
+    }
+    if (this.lampGlow) this.lampGlow.setVisible(false);
     this.darkKey = '';
     this.dark.clear().fill(0x080c1e, 0.8 * dk);
-    const r = G.lampLight();
     let n = 0;                                                          // all lights are erased in ONE draw call (a pool of light images), and lights off screen are skipped
     const L = (x, y, rad) => {
       if (x + rad < v.x || x - rad > v.right || y + rad < v.y || y - rad > v.bottom || n >= this.lightPool.length) return;

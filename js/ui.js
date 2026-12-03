@@ -118,6 +118,7 @@ export function startHud() {
   $('btnSave').onclick = () => openMenu('save');
   $('btnTerm').onclick = () => openMenu('terminal');
   $('btnPhone').onclick = () => openMenu('phone');
+  $('btnBoat').onclick = () => UI.handlers.onBoat && UI.handlers.onBoat();
   $('sheetSave').onclick = () => openMenu('save');
   $('hudCrest').onclick = () => openMenu('crest');
   document.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => openMenu(b.dataset.tab); });
@@ -287,10 +288,17 @@ G.on(type => { if (sheet && !['terminal', 'controls'].includes(sheet.active) && 
 
 // ---------- menu ----------
 
+// The Boat button: only while you stand by water (or sail). On phones it also joins the quick menu.
+let boatBtn = { on: false, sailing: false };
+export function showBoatButton(on, sailing) {
+  if (boatBtn.on === on && boatBtn.sailing === sailing) return;
+  boatBtn = { on, sailing }; const b = $('btnBoat'); if (!b) return;
+  b.hidden = !on; b.setAttribute('aria-label', sailing ? 'Land the boat' : 'Boat'); b.classList.toggle('sailing', !!sailing);
+}
 // Phone quick menu: the Menu button drops a short list of the places you use most (the full menu is the last row).
 const quickItems = () => {
   const jd = G.hasJumpDrive();
-  return [['bag', 'Bag'], ['skills', 'Skills'], ['quests', 'Quests'], G.followersOn() && ['followers', 'Followers'], ['music', 'Music'],
+  return [boatBtn.on && ['boat', boatBtn.sailing ? 'Land the boat' : 'Boat'], ['bag', 'Bag'], ['skills', 'Skills'], ['quests', 'Quests'], G.followersOn() && ['followers', 'Followers'], ['music', 'Music'], ['lamp', 'Lamp'],
     jd && ['phone', 'Phone'], jd && ['terminal', 'Terminal'], ['save', 'Save and Load'], ['settings', 'Settings']].filter(Boolean);
 };
 function closeQuick() { const q = $('quickMenu'); q.hidden = true; $('btnMenu').setAttribute('aria-expanded', 'false'); }
@@ -298,7 +306,7 @@ function toggleQuick() {
   const q = $('quickMenu');
   if (!q.hidden) return closeQuick();
   q.innerHTML = quickItems().map(([id, t]) => `<button role="menuitem" data-q="${id}">${t}</button>`).join('') + '<button role="menuitem" data-q="all" class="all">All menus</button>';
-  q.onclick = e => { const b = e.target.closest('[data-q]'); if (!b) return; closeQuick(); openMenu(b.dataset.q === 'all' ? 'skills' : b.dataset.q); };
+  q.onclick = e => { const b = e.target.closest('[data-q]'); if (!b) return; closeQuick(); if (b.dataset.q === 'boat') return UI.handlers.onBoat && UI.handlers.onBoat(); openMenu(b.dataset.q === 'all' ? 'skills' : b.dataset.q); };
   q.hidden = false; $('btnMenu').setAttribute('aria-expanded', 'true'); q.querySelector('button')?.focus();
 }
 // ---------- JumpDrive menus: Profile, Terminal, Phone, Companions ----------
@@ -387,7 +395,7 @@ function renderFollowers() {
     h += '<div class="btns">';
     h += act ? `<button class="ghost" disabled>In your party</button>` : `<button class="primary" data-a="join" data-id="${def.id}" ${why ? 'disabled' : ''}>Join Party</button>`;
     h += `<select class="r-input" data-dest="${def.id}" aria-label="Property for ${esc(n.name)}" ${act ? '' : 'disabled'}>${dests.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button class="ghost" data-a="send" data-id="${def.id}" ${act ? '' : 'disabled'}>Send to Property</button>`;
-    h += `<button class="ghost" data-a="dance" data-id="${def.id}" ${act ? '' : 'disabled'}>Dance</button><button class="ghost" data-a="book" data-id="${def.id}">MarkBook</button></div>`;
+    h += `<button class="ghost" data-a="talk" data-id="${def.id}" ${act && G.followerTalk() !== 'never' ? '' : 'disabled'}>Talk</button><button class="ghost" data-a="dance" data-id="${def.id}" ${act ? '' : 'disabled'}>Dance</button><button class="ghost" data-a="book" data-id="${def.id}">MarkBook</button></div>`;
     if (!act && why && !wait) h += `<p class="note">${esc(why)}</p>`;
     // sealing and gifts (they must be with you)
     if (act) {
@@ -414,17 +422,22 @@ function renderFollowers() {
     }
     return h + '</li>';
   }).join('');
+  const st = S.followers.settings || {}, opt = (list, cur, k) => list.map(o => `<button class="${o.id === cur ? 'primary' : 'ghost'}" data-fs="${k}" data-v="${o.id}" aria-pressed="${o.id === cur}">${esc(o.name)}</button>`).join('');
+  const settings = `<h3 class="section">Follower settings</h3><div class="r-card fcard"><b>How far behind you</b><div class="btns">${opt(F.distances, st.distance, 'distance')}</div><small>${esc((F.distances.find(d => d.id === st.distance) || {}).text || '')}</small>
+    <p><b>How much they talk</b></p><div class="btns">${opt(F.talkModes, st.talk, 'talk')}</div><small>${esc((F.talkModes.find(d => d.id === st.talk) || {}).text || '')}</small></div>`;
   return `<p><b>Followers ${party.length}/${G.followerCap()}</b>. Join them one at a time. Only Tova and Kaia fight; Orrin and Ines advise. Nobody here can die. Press F any time.</p>
     <p class="note">${esc(G.S.followers.bonus?.percent && G.bonusPercent() ? `Today's morning bonus: +${G.bonusPercent()}% XP.` : 'Sleep at an inn or your Hall with a bonded follower for a morning XP bonus (up to 20%).')}</p>
-    <ul class="list fcards">${cards}</ul>`;
+    ${settings}<h3 class="section">Your followers</h3><ul class="list fcards">${cards}</ul>`;
 }
 function bindFollowers(body) {
   body.onclick = e => {
+    const fs = e.target.closest('[data-fs]'); if (fs) { G.setFollowerSetting(fs.dataset.fs, fs.dataset.v); renderSheet(); return; }
     const b = e.target.closest('[data-a]'); if (!b) return;
     const id = b.dataset.id, a = b.dataset.a, name = G.npcInfo(id).name.split(' ')[0];
     if (a === 'join') { if (G.joinParty(id)) toast(G.followerDef(id).join, 'good'); }
     else if (a === 'send') { const dest = body.querySelector(`[data-dest="${id}"]`).value; G.sendToProperty(id, dest); toast(`${name} will wait outside. Join Party when you are back.`); }
     else if (a === 'dance') { const why = UI.handlers.onDance(id); if (why) toast(why); else closeSheet(); }
+    else if (a === 'talk') { const l = G.followerChat(id); toast(l ? `${name}: ${l}` : `${name} has nothing to say.`, ''); return; }
     else if (a === 'book') return openMenu('markbook');
     else if (a === 'kin' || a === 'rom') { const r = G.offerBond(id, a === 'kin' ? 'kinship' : 'romance'); toast(r.msg, r.ok ? 'gold big' : ''); }
     else if (a === 'gift') { const r = G.giveAccelerator(id, b.dataset.item); toast(r.msg, r.ok ? 'good' : ''); }
@@ -442,7 +455,7 @@ function renderCompanions() {
   return `<ul class="list"><li class="row"><span class="orb"></span><span class="grow"><b>${esc(S.familiar.name)}</b><small>${S.flags.lumenOrigin ? 'LUMEN-FAMILIAR v1.0, made by Jonathan "Jon" Saphir' : 'A small light that follows you'}${form?.name ? ' · ' + esc(form.name) : ''}</small></span></li></ul>
     <h3 class="section">Memories</h3>
     ${mems.length ? `<ul class="list">${mems.map(m => `<li class="row"><span class="grow"><b>${esc(m.title)}</b><small>${esc(m.text)}</small></span></li>`).join('')}</ul>` : '<p class="empty">Lumen does not remember much yet.</p>'}
-    <h3 class="section">Lamp</h3>${lampHtml()}
+    <h3 class="section">Lamp</h3><p>Lumen's lamp has its own page now: Menu > Hero > Lamp.</p><p><button data-lamp="page" class="ghost">Open Lamp</button></p>
     <h3 class="section">Followers</h3><p>Tova, Orrin, Ines and Kaia can travel with you. Press F, or open People > Followers.</p>`;
 }
 function lampHtml() {
@@ -451,8 +464,23 @@ function lampHtml() {
     <ul class="list">${G.lampModes().map(m => { const known = l.known.includes(m.id), cur = l.mode === m.id;
       return `<li class="row"><span class="grow"><b>${esc(m.name)}${cur ? ' (active)' : ''}</b><small>${known ? `Radius ${m.light}` : 'Lumen learns this in ' + esc(G.D.world.places.find(p => p.id === m.unlock)?.name || 'a town')}</small></span>${known && !cur ? `<button data-lamp="${m.id}">Use</button>` : ''}</li>`; }).join('')}</ul>`;
 }
+function renderLamp() {
+  const style = G.lampStyle();
+  return lampHtml() + `<h3 class="section">Light style</h3><ul class="list">
+    <li class="row"><span class="grow"><b>Soft${style === 'soft' ? ' (active)' : ''}</b><small>The full night light: it cuts a bright circle out of the dark, and the lanterns and campfires glow too.</small></span><button data-lstyle="soft" ${style === 'soft' ? 'disabled' : ''}>Use</button></li>
+    <li class="row"><span class="grow"><b>Simple${style === 'simple' ? ' (active)' : ''}</b><small>A flat shade with one warm glow on you. Steadier if the light ever flickers, jumps or looks cut off.</small></span><button data-lstyle="simple" ${style === 'simple' ? 'disabled' : ''}>Use</button></li></ul>
+    <p><button data-lamp="reset" class="ghost">Reset the light</button></p><p class="note">If the light ever sticks or drifts, Reset puts Lumen back beside you and redraws the night. Tell us what you saw so we can fix it for good.</p>`;
+}
+function bindLamp(body) {
+  body.onclick = e => { const b = e.target.closest('[data-lamp],[data-lstyle]'); if (!b) return;
+    if (b.dataset.lstyle) G.setLampStyle(b.dataset.lstyle);
+    else if (b.dataset.lamp === 'reset') { UI.handlers.onResetLight && UI.handlers.onResetLight(); toast('Lumen is back beside you', 'good'); }
+    else if (b.dataset.lamp === 'toggle') G.lampToggle(); else { G.S.familiar.lamp.mode = b.dataset.lamp; G.S.familiar.lamp.on = true; G.emit('inv'); G.autosave(); }
+    refreshMusicPad(); renderSheet(); };
+}
 function bindCompanions(body) {
   body.onclick = e => { const b = e.target.closest('[data-lamp]'); if (!b) return;
+    if (b.dataset.lamp === 'page') return openMenu('lamp');
     if (b.dataset.lamp === 'toggle') G.lampToggle(); else { G.S.familiar.lamp.mode = b.dataset.lamp; G.S.familiar.lamp.on = true; G.emit('inv'); G.autosave(); }
     refreshMusicPad(); renderSheet(); };
 }
@@ -502,7 +530,7 @@ export function hotkey(r) {
 // The main menu. Groups first, then the pages in each group (CodeMark Royal UI two-level tabs).
 // Adding a page is one line here; hotkeys and openTab read this same list.
 const MENU = [
-  { id: 'hero', label: 'Hero', pages: ['skills', 'crest', 'profile', 'music'] },
+  { id: 'hero', label: 'Hero', pages: ['skills', 'crest', 'profile', 'music', 'lamp'] },
   { id: 'gear', label: 'Gear', pages: ['bag', 'weapons', 'enh', 'buffs'] },
   { id: 'world', label: 'World', pages: ['quests', 'land', 'guilds', 'log'] },
   { id: 'people', label: 'People', pages: ['followers', 'companions', 'markbook'] },
@@ -527,6 +555,7 @@ export function openMenu(active) {
     { id: 'followers', label: 'Followers', render: renderFollowers, bind: bindFollowers, on: G.followersOn() },
     { id: 'companions', label: 'Companions', render: renderCompanions, bind: bindCompanions, on: jd },
     { id: 'music', label: 'Music', render: renderMusic, bind: bindMusic },
+    { id: 'lamp', label: 'Lamp', render: renderLamp, bind: bindLamp },
     { id: 'markbook', label: 'MarkBook', render: renderMarkBook, bind: bindMarkBook },
     { id: 'phone', label: 'Phone', render: renderPhone, bind: bindPhone, on: jd },
     { id: 'save', label: 'Save and Load', render: renderSave, bind: bindSave },
@@ -1168,7 +1197,7 @@ function bindMusic(body) {
 // The pier: fish, sail, or open the boatyard.
 export function openDock(dock, api) {
   const rod = G.S.inv[G.D.items.fishing.rod] > 0;
-  openSheet(dock.name, [{
+  const tabs = [{
     id: 'pier', label: 'Pier',
     render: () => `<p>${esc(G.D.boats.sailHint)}</p><ul class="list">
       <li class="row"><span class="grow"><b>Fish</b><small>${rod ? 'Cast from the pier. Keep pressing the action button.' : 'You need a fishing rod from Calderon\'s Fish Market.'}</small></span><button data-d="fish" ${rod ? '' : 'disabled'}>Fish</button></li>
@@ -1183,7 +1212,13 @@ export function openDock(dock, api) {
     bind: body => body.onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return;
       if (b.dataset.b === 'build' && G.buildBoat(b.dataset.id)) toast(`Built the ${G.boatDef(b.dataset.id).name}`, 'gold big'); else if (b.dataset.b === 'use') G.chooseBoat(b.dataset.id);
       renderSheet(); },
-  }]);
+  }];
+  if (dock.shore) {   // from the shore: Sail, fish, and pick which boat you own to use. Building is done at a pier's boatyard.
+    tabs.length = 1; const base = tabs[0];
+    tabs[0] = { ...base, id: 'pier', label: 'Boat', render: () => base.render() + `<h3 class="section">Your boats</h3><ul class="list">${G.boatDefs().filter(bt => G.S.boat.owned.includes(bt.id)).map(bt => `<li class="row"><span class="grow"><b>${esc(bt.name)}${G.activeBoat().id === bt.id ? ' (in use)' : ''}</b><small>${esc(bt.blurb)}</small></span>${G.activeBoat().id === bt.id ? '' : `<button data-b="use" data-id="${bt.id}">Use</button>`}</li>`).join('')}</ul><p class="note">To build a bigger boat, visit the boatyard on a pier.</p>`,
+      bind: body => body.onclick = e => { const u = e.target.closest('[data-b]'); if (u) { G.chooseBoat(u.dataset.id); return renderSheet(); } const b = e.target.closest('[data-d]'); if (!b) return; closeSheet(); if (b.dataset.d === 'fish') api.fish(); else api.sail(dock); } };
+  }
+  openSheet(dock.name, tabs, 'pier');
 }
 // A bard: chat (their own lines, traits and Kraken fear) and the duet.
 export function openBard(id) {

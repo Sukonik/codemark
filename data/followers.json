@@ -450,5 +450,42 @@
   60000,
   110000
  ],
- "laterAfterDays": 3
+ "laterAfterDays": 3,
+ "distances": [
+  {
+   "id": "snug",
+   "name": "Snug",
+   "px": 30,
+   "text": "Close behind you (the way it has been)."
+  },
+  {
+   "id": "medium",
+   "name": "Medium",
+   "px": 46,
+   "text": "A little more breathing room."
+  },
+  {
+   "id": "far",
+   "name": "Far",
+   "px": 64,
+   "text": "Well back, out of your way."
+  }
+ ],
+ "talkModes": [
+  {
+   "id": "often",
+   "name": "Often",
+   "text": "They chatter now and then, and Orrin and Ines give tips."
+  },
+  {
+   "id": "asked",
+   "name": "When spoken to",
+   "text": "Quiet until you press Talk on their card."
+  },
+  {
+   "id": "never",
+   "name": "Not at all",
+   "text": "Silent. No chatter, no tips, no Talk button."
+  }
+ ]
 }

@@ -39,7 +39,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.10.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.10.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.10.3** Lamp, Follower Settings and Boat Button | 2026-12-04 | Lamp page (Soft or Simple light, Reset), follower distance and talk settings, Boat button by the water | [Play](https://sukonik.github.io/codemark/versions/v0.10.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.3/m/) | [42dce8d](https://github.com/Sukonik/codemark/tree/42dce8d) |
 | **v0.10.2** Phone Quick Menu | 2026-12-04 | Menu button drops a quick list on phones; Save, Phone and Terminal fold into it | [Play](https://sukonik.github.io/codemark/versions/v0.10.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.2/m/) | [e9adf25](https://github.com/Sukonik/codemark/tree/e9adf25) |
 | **v0.10.1** Terminal and Phone Buttons | 2026-12-04 | Terminal and Phone buttons beside Save, JumpDrive menu group, extra follower lines, regional sounds, README guides for Bards music files, Followers and Settings | [Play](https://sukonik.github.io/codemark/versions/v0.10.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.1/m/) | [f7a73bc](https://github.com/Sukonik/codemark/tree/f7a73bc) |
 | **v0.10** Secret Treasure, Bards, Music, Islands and Boats | 2026-12-04 | Music pad and generated soundtrack, Lumen's lamp, chattier followers, boats, three islands, four sea monsters, the Ska Bard Guild, seven purple secret boxes | [Play](https://sukonik.github.io/codemark/versions/v0.10/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10/m/) | [3cd760c](https://github.com/Sukonik/codemark/tree/3cd760c) |
@@ -56,6 +57,14 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.10.3 · Lamp, Follower Settings and Boat Button
+
+<table><tr>
+<td><img src="docs/screenshots/v0.10.3/boat-button.jpg" alt="The Boat button by the water" width="240"></td>
+<td><img src="docs/screenshots/v0.10.3/lamp-page.jpg" alt="The Lamp page" width="320"></td>
+<td><img src="docs/screenshots/v0.10.3/follower-settings.jpg" alt="Follower settings" width="320"></td>
+</tr></table>
 
 ### v0.10.2 · Phone Quick Menu
 
@@ -497,6 +506,7 @@ Followers are optional NPC companions (AddOn 02: Followers & Household, on by de
 - **Kinship and romance.** Give a silver necklace for kinship (10 to 100 days of bond) and a gold ring for romance (from day 20). Gifts can speed days up but real days are never changed.
 - **Talking.** Each follower has 8 lines of their own from the day they join, 4 more with kinship, and 6 more with romance (18 in all). After 3 days travelling together, a few extra lines unlock (2 for everyone, 1 more for kinship, 1 more for romance). Every line is said once before any repeat.
 - **At sea.** Followers ride in the boat with you.
+- **Follower settings (v0.10.3).** At the top of Menu > People > Followers: **how far behind you** they walk (Snug, Medium or Far) and **how much they talk** (Often, When spoken to, or Not at all). Each follower card has a Talk button for the "spoken to" mode.
 
 ## Settings
 
@@ -508,7 +518,11 @@ Menu > System has three pages (saving has its own group, Menu > Save):
 | **Controls** | Rebind keys and touch layout. Space, Enter, Esc and the movement keys are fixed |
 | **AddOns** | Per-save optional content packs (Bards & Music, Followers & Household) and the separate soundtrack on or off switch |
 
-Saving and sharing (link, code or file) live under Menu > Save. Music has its own page (Menu > Hero > Music) plus the pad beside the clock; Lumen's lamp is on and off with L or the bulb on that pad.
+Saving and sharing (link, code or file) live under Menu > Save. Lumen's lamp has its own page (Menu > Hero > Lamp): on and off, modes, a Soft or Simple light style, and Reset the light. Music has its own page (Menu > Hero > Music) plus the pad beside the clock; Lumen's lamp is on and off with L or the bulb on that pad.
+
+## Boat button
+
+Stand next to open water and a **Boat** button appears in the top bar (on phones it sits on its own row under the music pad, and in the quick menu). It opens the shore menu: Fish, Set sail, and pick which boat you own to use. While you sail it becomes "Land the boat". Building boats still happens at a pier's boatyard.
 
 ## Terminal and Phone
 
@@ -516,7 +530,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.10.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.10.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
