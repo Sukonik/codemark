@@ -54,6 +54,10 @@ The [versions page](https://sukonik.github.io/codemark/versions/) has the same l
 
 ## Screenshots
 
+### v0.10 development: Turquesa Tides (proposed)
+
+[Companion polish and maritime integration plan](docs/plans/v0.10-companion-polish.md): floating music transport, Lumen lighting controls, richer follower dialogue and variable combat damage; sailing, Ska bards, marine encounters, last-slept respawn and Mermaid White Magic are planned integration work. Current shipped version remains v0.9.
+
 ### v0.9 · Followers, Companions and Menus
 
 Guide: [Followers, Kinship and Romance guide](docs/followers-guide.md)

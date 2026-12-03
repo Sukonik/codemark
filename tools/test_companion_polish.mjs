@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {followerLines,followerDamage,lightRadius,trailTarget} from '../js/companion-polish.js';
+const read=f=>JSON.parse(readFileSync(new URL('../data/'+f+'.json',import.meta.url)));
+for(const f of read('followers').followers){assert.equal(followerLines(f,null).length,8);assert.equal(followerLines(f,'kinship').length,12);assert.equal(followerLines(f,'romance').length,18);assert.equal(new Set(followerLines(f,'romance')).size,18);if(f.role==='combat'){assert.ok(followerDamage(f,()=>.5)>=f.damageMin);assert.ok(followerDamage(f,()=>.999)<=f.damageMax);assert.equal(followerDamage(f,()=>0),f.damageMin*2);}}
+const c=read('familiar');assert.equal(lightRadius({form:'orb'},[],c),120);assert.equal(lightRadius({form:'radiant'},['cairn'],c),225);
+const p={x:100,y:100};const a=Array.from({length:4},(_,i)=>trailTarget([],i,p,()=>true));assert.equal(new Set(a.map(x=>x.x+','+x.y)).size,4);assert.deepEqual(trailTarget([],0,p,()=>false),p);console.log('Companion dialogue, damage, lighting and formation checks passed');
