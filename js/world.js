@@ -1,10 +1,11 @@
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import * as G from './state.js';
-import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
-import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makePerson, makeBuilding, makeCamp, TILE_INDEX, SOLID } from './textures.js';
+import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openDock, openBard, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
+import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makePerson, makeBuilding, makeCamp, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
 import * as C from './controls.js';
+import * as Music from './music.js';
 
 const T = 32;
 export const TALK_FIRST = 26, TALK_MET = 42;   // pixels: about 0.8 tile for strangers, 1.3 tiles once met
@@ -41,6 +42,7 @@ export class WorldScene extends Phaser.Scene {
 
     // Towns can be re-laid out between versions. If a saved position is now inside a wall, step out to the nearest open tile.
     this.nudgePlayerOut = () => {
+      if (G.S.boat?.using) return;
       const S = G.S, cx = Math.floor(S.pos.x / T), cy = Math.floor(S.pos.y / T), open = (x, y) => x >= 0 && y >= 0 && x < this.cols && y < this.rows && !this.solid[y * this.cols + x];
       if (open(cx, cy)) return;
       for (let r = 1; r < 14; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
@@ -84,16 +86,30 @@ export class WorldScene extends Phaser.Scene {
     this.rune = this.add.image(this.shrine.x, (sh.y + sh.h) * T - 32, 'glow').setTint(0x9fd4ff).setBlendMode('ADD').setScale(0.5).setDepth(5001).setAlpha(0);
 
     // caves and chests
-    (W.caves || []).forEach(c => { makeCave(this); this.add.image(c.x * T, c.y * T, 'cave').setOrigin(0).setDepth((c.y + c.h) * T - 2); });
-    makeChest(this); makeTroll(this);
+    if (W.caves?.length) makeCave(this);
+    (W.caves || []).forEach(c => { this.add.image(c.x * T, c.y * T, 'cave').setOrigin(0).setDepth((c.y + c.h) * T - 2); });
+    makeChest(this); makeTroll(this); makeSea(this);
     this.chests = (W.chests || []).map(c => {
       this.solid[c.y * this.cols + c.x] = 1;
       return { ...c, s: this.add.image(c.x * T + 16, c.y * T + 30, S.chests[c.id] ? 'chest_open' : 'chest').setOrigin(0.5, 1).setDepth(c.y * T + 30) };
     });
+    // the sea (v0.10): a water mask for boats and sea monsters, the sunken ship, your boat, and the secret purple boxes
+    this.water = new Uint8Array(this.cols * this.rows);
+    W.rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch === '~') this.water[y * this.cols + x] = 1; }));
+    for (const po of W.pois) if (po.water) {
+      for (let j = po.y; j < po.y + po.h; j++) for (let i = po.x; i < po.x + po.w; i++) this.water[j * this.cols + i] = 0;
+      this.add.image(po.x * T, po.y * T - 8, 'wreck').setOrigin(0).setDepth((po.y + po.h) * T);
+    }
+    this.boatImg = this.add.image(0, 0, 'boat_rowboat').setOrigin(0.5, 0.7).setVisible(false);
+    this.secrets = G.secretBoxes().map(b => {
+      this.solid[b.y * this.cols + b.x] = 1;
+      return { ...b, s: this.add.image(b.x * T + 16, b.y * T + 30, G.secretFound(b.id) ? 'secret_box_open' : 'secret_box').setOrigin(0.5, 1).setDepth(b.y * T + 30) };
+    });
+    this.pulse = this.add.image(0, 0, 'glow').setTint(0xb37ae8).setBlendMode('ADD').setScale(0.5).setDepth(6002).setAlpha(0);
     this.textures.exists('buzz') || makeBuzz(this);
     // romance quest search spots: a faint gold glow, only while that quest is looking for it
     this.caches = (W.caches || []).map(c => ({ ...c, s: this.add.image(c.x * T + 16, c.y * T + 18, 'glow').setTint(0xffd36a).setBlendMode('ADD').setScale(0.35).setDepth(c.y * T + 20).setVisible(false) }));
-    this.trail = [];
+    this.trail = []; this.bubbles = [];
 
     // banners
     this.banners = {};
@@ -139,6 +155,7 @@ export class WorldScene extends Phaser.Scene {
     UI.onCast = () => { if (!UI.busy()) this.castFirst(); };
     UI.cast = id => this.castSpell(id).lines;
     UI.handlers.onSleep = full => this.sleep(full);
+    UI.handlers.onDock = dock => openDock(dock, { fish: () => { this.fishUntil = this.time.now + 90000; this.fish(); }, sail: d => this.startSail(d) });
     UI.handlers.onDance = id => this.dance(id);
     UI.handlers.onCutscene = cs => this.cutscene(cs);
     UI.handlers.onOwned = id => { this.makeBanner(id); this.loadCrest(); this.tip('owned'); };
@@ -147,6 +164,7 @@ export class WorldScene extends Phaser.Scene {
     this.events.once('shutdown', () => { this.off(); this.scale.off('resize', this.onResize, this); });
 
     this.applyPrefs();
+    if (this.sailing) this.showBoat();
     refreshHud();
     this.updateQuestNpcs(); this.updateCaches(); this.danceUntil = 0;
     this.time.delayedCall(600, () => this.tip('start'));
@@ -168,10 +186,34 @@ export class WorldScene extends Phaser.Scene {
   free(x, y, hw = 7, hh = 5) {
     return !this.isSolid(x - hw, y - hh) && !this.isSolid(x + hw, y - hh) && !this.isSolid(x - hw, y + hh) && !this.isSolid(x + hw, y + hh);
   }
-  moveBody(o, dx, dy) {
-    if (dx && this.free(o.x + dx, o.y)) o.x += dx;
-    if (dy && this.free(o.x, o.y + dy)) o.y += dy;
+  freeWater(x, y, hw = 7, hh = 5) {
+    const w = (px, py) => { const tx = Math.floor(px / T), ty = Math.floor(py / T); return tx >= 0 && ty >= 0 && tx < this.cols && ty < this.rows && this.water[ty * this.cols + tx] === 1; };
+    return w(x - hw, y - hh) && w(x + hw, y - hh) && w(x - hw, y + hh) && w(x + hw, y + hh);
   }
+  get sailing() { return !!G.S?.boat?.using; }
+  moveBody(o, dx, dy) {
+    const sea = o.sea || (o === G.S.pos && this.sailing), ok = (x, y) => sea ? this.freeWater(x, y, o.sea ? 10 : 7, o.sea ? 8 : 5) : this.free(x, y);
+    if (dx && ok(o.x + dx, o.y)) o.x += dx;
+    if (dy && ok(o.x, o.y + dy)) o.y += dy;
+  }
+  // ---------- boats ----------
+  showBoat() { const b = G.activeBoat(); this.boatImg.setTexture('boat_' + b.id).setVisible(true); }
+  startSail(dock) {
+    const S = G.S, b = G.activeBoat(); S.boat.using = b.id; S.boat.at = dock.id;
+    S.pos.x = dock.launch[0] * T + 16; S.pos.y = dock.launch[1] * T + 16;
+    this.showBoat(); this.trail.length = 0; G.logEvent(`Set sail from ${dock.name}`);
+    toast(`You set sail in the ${b.name}. Press the action button next to a beach or dock to land.`, 'good big'); this.cameras.main.flash(200, 120, 180, 220);
+  }
+  landBoat(silent = false) { G.S.boat.using = null; this.boatImg.setVisible(false); if (!silent) toast('You step ashore. The boat is back in your bag.', 'good'); }
+  landSpot() {                                                  // a free land tile next to you, docks first
+    const S = G.S, cx = Math.floor(S.pos.x / T), cy = Math.floor(S.pos.y / T); let best = null, bd = 99;
+    for (let y = cy - 2; y <= cy + 2; y++) for (let x = cx - 2; x <= cx + 2; x++) {
+      if (x < 0 || y < 0 || x >= this.cols || y >= this.rows || this.solid[y * this.cols + x] || this.water[y * this.cols + x]) continue;
+      const d = Math.hypot(x - cx, y - cy) - (G.D.world.rows[y][x] === '=' ? 0.6 : 0); if (d < bd) { bd = d; best = [x, y]; }
+    }
+    return best;
+  }
+  land() { const sp = this.landSpot(); if (!sp) { toast('No beach or dock close enough. Sail up to the shore.'); return; } G.S.pos.x = sp[0] * T + 16; G.S.pos.y = sp[1] * T + 16; this.landBoat(); this.trail.length = 0; this.cooldown = 600; }
   tip(id, text) {
     if (G.S.tips[id]) return;
     G.S.tips[id] = 1;
@@ -239,7 +281,8 @@ export class WorldScene extends Phaser.Scene {
     if (m > 1) { vx /= m; vy /= m; }
     this.moving = m > 0.15;
     if (this.moving) {
-      this.moveBody(S.pos, vx * SPEED * dt, vy * SPEED * dt);
+      const spd = SPEED * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1);
+      this.moveBody(S.pos, vx * spd * dt, vy * spd * dt);
       if (Math.abs(vx) > 0.1) this.player.setFlipX(vx < 0);
     }
 
@@ -253,7 +296,7 @@ export class WorldScene extends Phaser.Scene {
       this.checkPlaces();
       if (G.pathDue() && !this.slimes.some(sl => Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) < 260)) openPathChoice();
       this.regenAcc += secs;
-      if (this.regenAcc >= 4 && S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + 1); this.regenAcc = 0; refreshHud(); }
+      if (this.regenAcc >= 4 / (1 + G.songBuff('regen') / 100) && S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + 1); this.regenAcc = 0; refreshHud(); }
     }
     this.saveAcc += delta;
     if (this.saveAcc > 20000) { this.saveAcc = 0; G.autosave(); }
@@ -270,8 +313,14 @@ export class WorldScene extends Phaser.Scene {
   syncSprites(time) {
     const S = G.S, bob = this.moving ? Math.abs(Math.sin(time / 90)) * 2.5 : 0;
     this.player.setPosition(S.pos.x, S.pos.y - bob).setDepth(S.pos.y);
-    const tx = S.pos.x + (this.player.flipX ? 20 : -20), ty = S.pos.y - 40 + Math.sin(time / 380) * 4;
-    this.lumenOrb.x += (tx - this.lumenOrb.x) * 0.08; this.lumenOrb.y += (ty - this.lumenOrb.y) * 0.08;
+    const tx = S.pos.x + (this.player.flipX ? 13 : -13), ty = S.pos.y - 36 + Math.sin(time / 380) * 3;   // hovers close at the shoulder
+    const k = 0.3; this.lumenOrb.x += (tx - this.lumenOrb.x) * k; this.lumenOrb.y += (ty - this.lumenOrb.y) * k;
+    if (Math.hypot(this.lumenOrb.x - tx, this.lumenOrb.y - ty) > 40) { this.lumenOrb.x = tx; this.lumenOrb.y = ty; }
+    if (this.bubbles) for (const bb of this.bubbles) bb.t.setPosition(bb.n.s.x, bb.n.s.y - 58);
+    if (this.sailing) { const rock = Math.sin(time / 420) * 1.5; this.boatImg.setPosition(S.pos.x, S.pos.y + 8 + rock).setDepth(S.pos.y - 1); this.player.y -= 4 - rock * 0.3; }
+    const ns = G.nearestSecret(S.pos.x, S.pos.y, 170);                  // Lumen pulses purple when a secret box is close (stronger the nearer it is)
+    if (ns) this.pulse.setPosition(this.lumenOrb.x, this.lumenOrb.y).setAlpha((1 - ns.d / 170) * (0.45 + 0.35 * Math.sin(time / (140 + ns.d)))).setScale(0.35 + 0.25 * (1 - ns.d / 170));
+    else this.pulse.setAlpha(0);
     this.lumenCore.setPosition(this.lumenOrb.x, this.lumenOrb.y);
     this.lumenOrb.setScale(G.S.familiar.form === 'radiant' ? 0.6 : 0.42);
   }
@@ -289,6 +338,7 @@ export class WorldScene extends Phaser.Scene {
   // ---------- mobs: slimes, orange slimes and the troll ----------
   // this.slimes holds every enemy ({ kind, cfg, ... }). Spawn rules are data in world.json (spawns[]).
   trySpawn(sp) {
+    if (sp.sea) return this.trySeaSpawn(sp);
     const S = G.S, cfg = G.enemyDef(sp.enemy), cave = sp.cave && G.D.world.caves?.find(c => c.id === sp.cave);
     if (sp.night && !G.isTrollTime()) return;                                // the troll only comes out at sunset and at night
     let n = 0; for (const m of this.slimes) if (m.kind === sp.enemy && !m.leaving) n++;
@@ -315,7 +365,8 @@ export class WorldScene extends Phaser.Scene {
       const d = Phaser.Math.Distance.Between(sl.x, sl.y, S.pos.x, S.pos.y);
       if (sp.night && !G.isTrollTime()) sl.leaving = true;                         // dawn: back to the cave
       let vx = 0, vy = 0;
-      const stunned = time < sl.stunUntil;
+      const stunned = time < sl.stunUntil, calm = G.nowMin() < (sl.calmUntil || 0);
+      if (cfg.sea) { if (this.seaMob(sl, i, dt, time, delta, d, stunned, calm)) continue; else continue; }
       if (stunned) { /* frozen */ }
       else if (sl.leaving) {
         const cave = G.D.world.caves.find(c => c.id === sp.cave), cx = cave.mouth[0] * T + 16, cy = cave.mouth[1] * T + 16, dc = Math.hypot(cx - sl.x, cy - sl.y);
@@ -325,7 +376,7 @@ export class WorldScene extends Phaser.Scene {
         const aggro = cfg.aggro || 140, can = sl.kind === 'slime' ? S.pos.x > 37 * T : true;
         const [x0, y0, x1, y1] = sp.rect, roam = sp.roam || 0;
         const out = sl.x < (x0 - roam) * T || sl.x > (x1 + roam + 1) * T || sl.y < (y0 - roam) * T || sl.y > (y1 + roam + 1) * T;
-        if (d < aggro && can && !out) { vx = (S.pos.x - sl.x) / d; vy = (S.pos.y - sl.y) / d; }
+        if (!calm && d < aggro && can && !out) { vx = (S.pos.x - sl.x) / d; vy = (S.pos.y - sl.y) / d; }
         else if (out) { const mx = (x0 + x1 + 1) * T / 2, my = (y0 + y1 + 1) * T / 2, dm = Math.hypot(mx - sl.x, my - sl.y) || 1; vx = (mx - sl.x) / dm * 0.6; vy = (my - sl.y) / dm * 0.6; }
         else {
           sl.turn -= delta;
@@ -340,24 +391,85 @@ export class WorldScene extends Phaser.Scene {
       const squish = sl.kind === 'troll' ? 1 : 1 + Math.sin(time / 140 + sl.x) * 0.08;
       sl.s.setPosition(sl.x, sl.y).setScale(1 / squish, squish).setDepth(sl.y);
       if (stunned) sl.s.setTint(0x8fb4ff); else if (sl.s.isTinted) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); }
-      if (!stunned && !sl.leaving && d < (sl.kind === 'troll' ? 30 : 22) && time - sl.hitAt > (cfg.hitMs || 1300)) {
-        sl.hitAt = time;
-        let dmgIn = cfg.damage * G.damageTakenFactor();
-        if (this.time.now < (this.braceUntil || 0)) dmgIn *= 1 - this.braceReduce;
-        const blk = G.equippedWeapon().block || 0; if (blk) dmgIn *= 1 - blk;
-        dmgIn = Math.max(1, Math.round(dmgIn));
-        S.hp = Math.max(0, S.hp - dmgIn);
-        this.cameras.main.shake(120, 0.004);
-        this.player.setTint(0xff7766); this.time.delayedCall(140, () => this.player.clearTint());
-        this.float(S.pos.x, S.pos.y - 40, '-' + dmgIn, '#ff9d8f');
-        const th = G.buffTotal('thorns'); if (th) this.hurtSlime(sl, Math.max(1, Math.round(dmgIn * th / 100)));
-        refreshHud();
-        if (S.hp <= 0) { this.faint(); }
-      }
+      if (!stunned && !sl.leaving && !calm && d < (sl.kind === 'troll' ? 30 : 22) && time - sl.hitAt > (cfg.hitMs || 1300)) { sl.hitAt = time; this.hitPlayer(sl, cfg); }
     }
     this.updateDrop(time);
   }
+  // One monster hit on you: bracing, blocking, your boat's hull and thorns all apply. A knockout wakes you where you last slept.
+  hitPlayer(sl, cfg) {
+    const S = G.S;
+    let dmgIn = cfg.damage * G.damageTakenFactor();
+    if (this.time.now < (this.braceUntil || 0)) dmgIn *= 1 - this.braceReduce;
+    const blk = G.equippedWeapon().block || 0; if (blk) dmgIn *= 1 - blk;
+    if (this.sailing) dmgIn *= 1 - G.activeBoat().reduce;
+    dmgIn = Math.max(1, Math.round(dmgIn));
+    S.hp = Math.max(0, S.hp - dmgIn);
+    this.cameras.main.shake(120, 0.004);
+    this.player.setTint(0xff7766); this.time.delayedCall(140, () => this.player.clearTint());
+    this.float(S.pos.x, S.pos.y - 40, '-' + dmgIn, '#ff9d8f');
+    const th = G.buffTotal('thorns'); if (th) this.hurtSlime(sl, Math.max(1, Math.round(dmgIn * th / 100)));
+    refreshHud();
+    if (S.hp <= 0) { this.faint(cfg.cause); }
+  }
   removeMob(sl, i = this.slimes.indexOf(sl)) { if (i >= 0) this.slimes.splice(i, 1); this.tweens.killTweensOf(sl.s); sl.s.destroy(); }
+
+  // ---------- the sea: foamies, the sea serpent, mermaids and the Giant Kraken ----------
+  trySeaSpawn(sp) {
+    const S = G.S, cfg = G.enemyDef(sp.enemy), h = G.hourNow(), W = G.D.world;
+    if (cfg.hours && !G.inHours(h, cfg.hours)) return;                        // the serpent hunts after 6 pm; the Kraken is gone until 3 pm
+    let n = 0; for (const m of this.slimes) if (m.kind === sp.enemy) n++;
+    if (n >= sp.max) return;
+    const [x0, y0, x1, y1] = sp.rect, ship = sp.ship && W.sea[sp.ship], cave = sp.cave && W.sea?.[sp.cave];
+    for (let tries = 0; tries < 24; tries++) {
+      let x, y;
+      if (cave) { x = cave.mouth[0] * T + 16; y = cave.mouth[1] * T + 16; }
+      else if (ship) { x = (ship.center[0] + (Math.random() - 0.5) * 12) * T; y = (ship.center[1] + (Math.random() - 0.5) * 10) * T; }
+      else if (sp.enemy === 'foamy') { const a = Math.random() * 6.28, r = 240 + Math.random() * 280; x = S.pos.x + Math.cos(a) * r; y = S.pos.y + Math.sin(a) * r; }
+      else { x = (x0 + Math.random() * (x1 - x0)) * T; y = (y0 + Math.random() * (y1 - y0)) * T; }
+      if (x < x0 * T || x > (x1 + 1) * T || y < y0 * T || y > (y1 + 1) * T) continue;
+      const far = Math.hypot(x - S.pos.x, y - S.pos.y);
+      if (far > (sp.enemy === 'foamy' ? 700 : 900) || far < (cave ? 90 : 150)) continue;
+      if (!this.freeWater(x, y, 14, 12)) continue;
+      const s = this.add.image(x, y, cfg.sprite).setOrigin(0.5, cfg.big ? 0.8 : 0.85).setAlpha(0);
+      this.tweens.add({ targets: s, alpha: 1, duration: 900 });
+      this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, sea: true, calmUntil: 0, provoked: false });
+      break;
+    }
+  }
+  // Returns true when handled. Sea monsters stay on water, and each keeps to its own hours and temper.
+  seaMob(sl, i, dt, time, delta, d, stunned, calm) {
+    const S = G.S, cfg = sl.cfg, sp = sl.sp, h = G.hourNow();
+    if (cfg.hours && !G.inHours(h, cfg.hours) && !sl.provoked) { this.removeMob(sl, i); return true; }
+    if (d > (cfg.big ? 1400 : 1000)) { this.removeMob(sl, i); return true; }
+    if (cfg.big && d < 520 && !S.sea.krakenSeen) { S.sea.krakenSeen = 1; lumen('That is the Giant Kraken. It hunts from 3 pm to 6 pm and goes quiet after, but never hit it unless you mean it. Bards fear it.', 8000); G.logEvent('Saw the Giant Kraken'); }
+    const kraken = cfg.calmFrom && G.inHours(h, [cfg.calmFrom, 6]) && !sl.provoked;     // the Kraken settles down after 6 pm unless provoked
+    const hostile = !stunned && !calm && !kraken && (cfg.neutral ? sl.provoked : true);
+    let vx = 0, vy = 0, k = 1;
+    const aggro = Math.max(cfg.aggro || 0, sl.provoked ? 260 : 0);
+    if (stunned) { /* frozen */ }
+    else if (hostile && d < aggro && d > 14) { vx = (S.pos.x - sl.x) / d; vy = (S.pos.y - sl.y) / d; }
+    else {
+      const [x0, y0, x1, y1] = sp.rect, out = sl.x < x0 * T || sl.x > (x1 + 1) * T || sl.y < y0 * T || sl.y > (y1 + 1) * T;
+      sl.turn -= delta;
+      if (out) { const mx = (x0 + x1 + 1) * T / 2, my = (y0 + y1 + 1) * T / 2, dm = Math.hypot(mx - sl.x, my - sl.y) || 1; vx = (mx - sl.x) / dm; vy = (my - sl.y) / dm; }
+      else { if (sl.turn <= 0) { sl.dir = Math.random() * 6.28; sl.turn = 1500 + Math.random() * 2500; } vx = Math.cos(sl.dir) * 0.5; vy = Math.sin(sl.dir) * 0.5; }
+      if (kraken || calm) k = 0.35;                                                     // calm: it drifts and barely moves
+    }
+    if (vx || vy) { const before = sl.x + sl.y; this.moveBody(sl, vx * cfg.speed * k * dt, vy * cfg.speed * k * dt); if (sl.x + sl.y === before) sl.dir += 1.7; }
+    const bob = Math.sin(time / 300 + sl.x) * 2;
+    sl.s.setPosition(sl.x, sl.y + bob).setDepth(sl.y);
+    if (vx) sl.s.setFlipX(vx < 0);
+    if (stunned) sl.s.setTint(0x8fb4ff); else if (calm) sl.s.setTint(0xbfe6ff); else if (sl.s.isTinted && !sl.provoked) sl.s.clearTint();
+    const reach = cfg.reach || (cfg.sprite === 'serpent' ? 38 : 26);
+    if (hostile && d < reach && time - sl.hitAt > (cfg.hitMs || 1300)) {
+      sl.hitAt = time;
+      if (cfg.big) {                                                                    // tentacles: a long, visible reach
+        for (let t = 1; t <= 3; t++) { const tx = sl.x + (S.pos.x - sl.x) * t / 3, ty = sl.y + (S.pos.y - sl.y) * t / 3, c = this.add.image(tx, ty, 'tentacle').setDepth(S.pos.y + 5).setAlpha(0.9); this.tweens.add({ targets: c, alpha: 0, scale: 1.6, duration: 380, onComplete: () => c.destroy() }); }
+      }
+      this.hitPlayer(sl, cfg);
+    }
+    return true;
+  }
 
   // ---------- drops on the ground (one at a time, fading after a few minutes) ----------
   spawnDrop(loot, x, y) {
@@ -385,15 +497,26 @@ export class WorldScene extends Phaser.Scene {
       refreshHud();
     }
   }
-  faint() {
-    const S = G.S, b = G.D.world.buildings.find(x => x.id === 'home');
-    const lost = Math.floor(S.gold * 0.1);
+  // Where you wake after being knocked out: the last place you slept (inn, bath house or your Hall), else your Hall.
+  faint(cause) {
+    const S = G.S, home = G.D.world.buildings.find(x => x.id === 'home'), rs = S.respawn;
+    const pct = cause === 'mermaid' ? 0.3 : 0.1, lost = Math.floor(S.gold * pct);
     S.gold -= lost; S.hp = S.maxHp;
-    S.pos.x = b.door[0] * T + 16; S.pos.y = (b.door[1] + 1) * T + 10;
+    if (this.sailing) this.landBoat(true);
+    const x = rs ? rs.x : home.door[0], y = rs ? rs.y : home.door[1] + 1;
+    S.pos.x = x * T + 16; S.pos.y = y * T + 10;
+    if (cause === 'mermaid') G.logEvent(`A mermaid took ${lost} gold`);
     G.advance(120);
     this.cameras.main.flash(400, 20, 0, 0);
-    toast(`You wake up outside your hall. Lost ${lost} gold.`, 'bad big');
+    const where = rs ? rs.name : 'your hall';
+    toast(cause === 'mermaid' ? `A mermaid took ${lost} gold. You wake at ${where}.` : `You wake at ${where}. Lost ${lost} gold.`, 'bad big');
     refreshHud();
+  }
+  // Remember the nearest building door when you sleep, so a knockout sends you back there.
+  markSleepSpot() {
+    const S = G.S; let best = null, bd = 1e9;
+    for (const b of G.D.world.buildings) { if (b.id !== 'home' && !G.D.biz.shops[b.id]?.rooms) continue; const d = Math.hypot(b.door[0] * T - S.pos.x, (b.door[1]) * T - S.pos.y); if (d < bd) { bd = d; best = b; } }
+    if (best && bd < 12 * T) S.respawn = { id: best.id, name: best.name || best.id, x: best.door[0], y: best.door[1] + 1 };
   }
 
   // ---------- targeting ----------
@@ -402,7 +525,12 @@ export class WorldScene extends Phaser.Scene {
     let best = null;
     const consider = (t, d, max) => { if (d <= max && (!best || d < best.d)) best = { ...t, d }; };
     for (const c of this.chests) if (!S.chests[c.id]) consider({ kind: 'chest', ref: c, label: 'Open' }, dist(c.x * T + 16, c.y * T + 16), 46);
-    for (const sl of this.slimes) consider({ kind: 'slime', ref: sl, label: 'Attack' }, dist(sl.x, sl.y), Math.max(36, G.equippedWeapon().reach - 8));
+    for (const sl of this.slimes) {
+      if (sl.cfg.talk && !sl.provoked) consider({ kind: 'mermaid', ref: sl, label: 'Talk' }, dist(sl.x, sl.y), 70);
+      else consider({ kind: 'slime', ref: sl, label: 'Attack' }, dist(sl.x, sl.y), Math.max(36, G.equippedWeapon().reach - 8));
+    }
+    for (const b of this.secrets) if (!G.secretFound(b.id)) consider({ kind: 'secret', ref: b, label: 'Open' }, dist(b.x * T + 16, b.y * T + 16), 46);
+    if (this.sailing) { if (!best && this.landSpot()) best = { kind: 'land', label: 'Land', d: 0 }; }
     // Strangers must be met up close (TALK_FIRST). Once they are in your MarkBook the normal range applies (TALK_MET).
     const party = G.partyIds();   // followers trail you, so they never block a door, a sign or a tree
     if (!best) for (const n of this.npcs) if (n.s.visible && !party.includes(n.id)) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), S.markbook.met[n.id] ? TALK_MET : TALK_FIRST);
@@ -419,6 +547,8 @@ export class WorldScene extends Phaser.Scene {
       }
     }
     if (!best) for (const n of this.npcs) if (party.includes(n.id)) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), TALK_MET);
+    const dock = !this.sailing && G.nearDock(px, py);
+    if (!best && dock && !(this.fishUntil > this.time.now)) best = { kind: 'dock', ref: dock, label: 'Pier', d: 0 };
     if (!best && G.S.inv[G.D.items.fishing.rod] > 0) {   // fishing: stand next to open water with a rod
       const cx = Math.floor(px / T), cy = Math.floor(py / T), rows = G.D.world.rows;
       for (let y = cy - 1; y <= cy + 1 && !best; y++) for (let x = cx - 1; x <= cx + 1; x++) if (rows[y]?.[x] === '~') { best = { kind: 'water', label: 'Fish', d: 0 }; break; }
@@ -442,6 +572,10 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'shrine') return this.touchShrine();
     if (t.kind === 'sign') { const L = G.plotSign(t.ref); return dialog([['Signpost', L[0]], ['', L.slice(1).join(' ')]]); }
     if (t.kind === 'water') return this.fish();
+    if (t.kind === 'dock') return UI.handlers.onDock && UI.handlers.onDock(t.ref);
+    if (t.kind === 'land') return this.land();
+    if (t.kind === 'secret') return this.openSecretBox(t.ref);
+    if (t.kind === 'mermaid') return this.mermaidTalk(t.ref);
     if (t.kind === 'door') {
       const k = t.ref.kind;
       if (k === 'store' || k === 'tavern' || k === 'shop') openShop(t.ref.id);
@@ -454,6 +588,22 @@ export class WorldScene extends Phaser.Scene {
     }
   }
 
+  openSecretBox(b) {
+    const r = G.openSecret(b.id); if (!r) return;
+    b.s.setTexture('secret_box_open'); this.cameras.main.flash(250, 180, 120, 255);
+    this.float(b.x * T + 16, b.y * T - 8, r.label, '#d8c0ff');
+    toast(`A secret purple box! ${r.label}`, 'gold big');
+    if (r.weapon) { lumen(`That was the ${r.weapon.name}. A unique one. Press Q to open your weapon wheel.`, 7000); }
+    refreshHud();
+  }
+  mermaidTalk(sl) {
+    const S = G.S, L = G.D.sea?.mermaid;
+    S.sea.mermaidTalks++; sl.s.setTint(0xbfe6ff); this.time.delayedCall(400, () => sl.s.active && sl.s.clearTint());
+    const lines = [];
+    if (G.learnMermaidSong()) { lines.push(...L.teach.map(l => ['Mermaid', l])); G.logEvent("A mermaid taught you Mermaid's Hush"); }
+    else lines.push(['Mermaid', L.chat[(S.sea.mermaidTalks - 1) % L.chat.length]]);
+    dialog(lines, () => { if (G.S.flags.mermaidSong && !G.S.tips.hush) { G.S.tips.hush = 1; lumen("That's White Magic! Cast it with Z or pick it in the Terminal. Most aggressive things settle down for two hours. The Kraken will not listen.", 8000); } });
+  }
   openChest(c) {
     const r = G.openChest(c.id); if (!r || r.already) return;
     c.s.setTexture('chest_open'); this.float(c.x * T + 16, c.y * T - 4, r.label, r.tier === 'super' ? '#ffcf4a' : '#ffe08a');
@@ -515,8 +665,8 @@ export class WorldScene extends Phaser.Scene {
   hurtSlime(sl, dmg, kx = 0, ky = 0) {
     if (sl.hp <= 0) return;
     const cfg = sl.cfg, S = G.S;
-    sl.hp -= dmg;
-    this.float(sl.x, sl.y - (sl.kind === 'troll' ? 44 : 26), '-' + dmg, '#fff');
+    sl.hp -= dmg; if (sl.cfg.neutral || sl.cfg.provokes) { sl.provoked = true; if (sl.cfg.neutral && !G.S.tips.mermaidWarn) { G.S.tips.mermaidWarn = 1; lumen('Mermaids are peaceful until you hit them. If one knocks you out, it keeps part of your gold.', 7000); } }
+    this.float(sl.x, sl.y - (sl.kind === 'troll' ? 44 : sl.cfg.big ? 70 : 26), '-' + dmg, '#fff');
     if (kx || ky) this.moveBody(sl, kx, ky);
     sl.s.setTint(0xffffff); this.time.delayedCall(90, () => { if (sl.s.active) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); } });
     if (sl.hp <= 0) {
@@ -560,6 +710,15 @@ export class WorldScene extends Phaser.Scene {
       this.float(S.pos.x, S.pos.y - 44, `+${S.hp - before}`, '#9fe0ff');
       G.logEvent(`Cast ${sp.name}`); refreshHud(); refreshMana();
       return { ...r, lines: [...r.lines, `Health restored: ${S.hp - before}`] };
+    }
+    if (sp.calm) {    // White Magic: a low note that settles most aggressive monsters for two game hours
+      let n = 0; const until = G.nowMin() + sp.calm.minutes;
+      for (const sl of this.slimes) if (!sl.cfg.resistsCalm && !sl.cfg.neutral && Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) <= sp.calm.radius) { sl.calmUntil = until; sl.s.setTint(0xbfe6ff); this.float(sl.x, sl.y - 36, 'calm', '#bfe6ff'); n++; }
+      const wave = this.add.circle(S.pos.x, S.pos.y - 8, 10, 0xbfe6ff, 0.25).setStrokeStyle(3, 0xe8f6ff).setDepth(7000);
+      this.tweens.add({ targets: wave, radius: sp.calm.radius, alpha: 0, duration: 800, onComplete: () => wave.destroy() });
+      G.logEvent(`Cast ${sp.name}` + (n ? ` (calmed ${n})` : '')); refreshMana();
+      const kr = this.slimes.some(sl => sl.cfg.resistsCalm && Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) <= sp.calm.radius);
+      return { ...r, lines: [...r.lines, n ? `Monsters calmed for two hours: ${n}` : 'Nothing close enough to calm.', ...(kr ? ['The Kraken does not listen.'] : [])] };
     }
     if (sp.brace) {   // Earth Magic: the ground leans in and takes the blow
       this.braceUntil = this.time.now + sp.brace.seconds * 1000; this.braceReduce = sp.brace.reduce;
@@ -616,6 +775,9 @@ export class WorldScene extends Phaser.Scene {
       const [x0, y0, x1, y1] = pl.rect;
       if (tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1 && G.discover(pl.id) && pl.id !== 'emberwell') toast(`Discovered: ${pl.name}`, 'gold big');
     }
+    const hr = G.S.time.min / 60;
+    Music.follow({ place: G.placeNow(), night: hr >= 20 || hr < 5, sea: !!this.sailing, deep: !!this.sailing && this.nearKraken });
+    const fresh = G.lampLearn(); for (const m of fresh) { toast(`Lumen learned: ${m.name}`, 'gold big'); lumen(m.learn, 7000); }
   }
 
   talk(n) {
@@ -623,6 +785,8 @@ export class WorldScene extends Phaser.Scene {
     if (m.first) toast(`MarkBook: you met ${n.name}`, 'gold');
     if (m.gain) this.float(n.s.x, n.s.y - 44, `+${m.gain} ♥`, '#ff9db4');
     if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
+    if (G.bardDef(n.id) && G.bardsOn() && !G.partyIds().includes(n.id)) return openBard(n.id);
+    if (G.partyIds().includes(n.id)) { const l = G.followerLine(n.id); if (l) return dialog([[n.name, l]]); }
     if (n.quest === 'mark_remembers') return this.orenTalk(n);
     if (n.quest) return this.questTalk(n);
     n.i = ((n.i ?? -1) + 1) % n.lines.length;
@@ -670,22 +834,48 @@ export class WorldScene extends Phaser.Scene {
   }
 
   // ---------- followers: they trail you, two of them fight, and nobody can die ----------
+  // The point on your trail that is `dist` pixels of walking behind you.
+  trailAt(dist) {
+    const tr = this.trail; let rem = dist;
+    for (let i = tr.length - 1; i > 0; i--) {
+      const a = tr[i], b = tr[i - 1], seg = Math.hypot(a.x - b.x, a.y - b.y);
+      if (rem <= seg) { const f = seg ? rem / seg : 0; return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f }; }
+      rem -= seg;
+    }
+    return tr[0] || { x: G.S.pos.x, y: G.S.pos.y };
+  }
   updateFollowers(time) {
-    const S = G.S, tr = this.trail, last = tr[tr.length - 1];
-    if (!last || Math.hypot(S.pos.x - last.x, S.pos.y - last.y) >= 8) { tr.push({ x: S.pos.x, y: S.pos.y }); if (tr.length > 120) tr.shift(); }
+    const S = G.S, tr = this.trail, last = tr[tr.length - 1], dt = Math.min(0.05, (time - (this.lastFt || time)) / 1000); this.lastFt = time;
+    if (!last || Math.hypot(S.pos.x - last.x, S.pos.y - last.y) >= 5) { tr.push({ x: S.pos.x, y: S.pos.y }); if (tr.length > 160) tr.shift(); }
     const party = G.partyIds();
     for (const n of this.npcs) {
       const def = G.followerDef(n.id); if (!def) continue;
       const idx = party.indexOf(n.id);
       if (idx >= 0) {
         n.fstate = 'party';
-        const p = tr[tr.length - 1 - (idx + 1) * 7] || tr[0] || S.pos, px = n.s.x, py = n.s.y - 4;
-        if (Math.hypot(p.x - px, p.y - py) > 260) n.s.setPosition(p.x, p.y + 4);       // far behind (a load or a long sleep): rejoin at once
-        else n.s.setPosition(px + (p.x - px) * 0.18, py + (p.y - py) * 0.18 + 4);
-        n.s.setVisible(true).setDepth(n.s.y);
-        if (n.wpn) n.wpn.setPosition(n.s.x + 15, n.s.y - 6).setDepth(n.s.y + 1).setVisible(true);
+        if (this.sailing) {                                                      // they ride along in the boat
+          n.fx = S.pos.x + (idx - 1) * 12; n.fy = S.pos.y + 2 + (idx % 2) * 3; n.walking = 0;
+          n.s.setPosition(n.fx, n.fy - 10 + Math.sin(time / 420 + idx) * 1.5).setDepth(S.pos.y + 1 + idx).setVisible(true);
+          if (n.wpn) n.wpn.setPosition(n.s.x + 15, n.s.y - 6).setDepth(n.s.y + 1).setVisible(true);
+          if (def.role === 'combat') this.followerFight(n, def, time);
+          continue;
+        }
+        if (n.fx === undefined || n.fstate0 !== 'party') { n.fx = n.s.x; n.fy = n.s.y; }
+        n.fstate0 = 'party';
+        const p = this.trailAt((idx + 1) * 30), dx = p.x - n.fx, dy = p.y + 4 - n.fy, d = Math.hypot(dx, dy);
+        if (d > 300) { n.fx = p.x; n.fy = p.y + 4; }                            // far behind (a load or a long sleep): rejoin at once
+        else if (d > 5) {                                                       // a deadband and a speed cap, so they glide instead of jittering
+          const m = Math.min(d, Math.min(SPEED * 1.15, d * 7) * dt);
+          n.fx += dx / d * m; n.fy += dy / d * m; n.walking = time;
+          if (Math.abs(dx) > 2) n.s.setFlipX(dx < 0);
+        }
+        const bob = n.walking && time - n.walking < 120 ? Math.abs(Math.sin(time / 90)) * 2 : 0;
+        n.s.setPosition(n.fx, n.fy - bob).setDepth(n.fy).setVisible(true);
+        if (n.wpn) n.wpn.setPosition(n.s.x + (n.s.flipX ? -15 : 15), n.s.y - 6).setDepth(n.s.y + 1).setVisible(true).setFlipX(n.s.flipX);
         if (def.role === 'combat') this.followerFight(n, def, time);
+        this.followerBanter(n, def, time);
       } else {
+        n.fstate0 = '';
         const wait = G.waitingAt(n.id), want = wait ? 'wait:' + wait : 'home';
         if (n.fstate !== want) {
           n.fstate = want; const spot = wait ? G.waitingSpot(n.id) : null;
@@ -703,10 +893,22 @@ export class WorldScene extends Phaser.Scene {
     for (const sl of this.slimes) { if (sl.hp <= 0) continue; const d = Math.hypot(sl.x - n.s.x, sl.y - n.s.y); if (d < bd) { bd = d; best = sl; } }
     if (!best) return;
     n.hitAt = time + def.everyMs;
-    this.hurtSlime(best, def.hit);
-    if (def.twin && best.hp > 0) this.time.delayedCall(120, () => best.hp > 0 && this.hurtSlime(best, def.hit));
+    const h = G.followerDamage(n.id); this.hurtSlime(best, h.dmg);
+    if (h.crit) this.float(n.s.x, n.s.y - 50, 'crit!', '#ffd36a');
+    if (def.twin && best.hp > 0) this.time.delayedCall(120, () => { if (best.hp > 0) this.hurtSlime(best, G.followerDamage(n.id).dmg); });
     this.tweens.add({ targets: n.s, y: n.s.y - 4, duration: 80, yoyo: true });
     if (n.wpn) this.tweens.add({ targets: n.wpn, angle: n.wpn.angle + 50, duration: 90, yoyo: true });
+  }
+  // Followers chatter now and then with lines of their own (8 from the start, 4 more with kinship, 6 more with romance).
+  followerBanter(n, def, time) {
+    const [lo, hi] = G.D.followers.banterEveryMs || [60000, 110000];
+    if (!n.nextBanter) n.nextBanter = time + lo + Math.random() * (hi - lo);
+    if (time < n.nextBanter || G.S.flags.noBanter) return;
+    n.nextBanter = time + lo + Math.random() * (hi - lo);
+    const line = G.followerLine(n.id); if (!line) return;
+    const t = this.add.text(n.s.x, n.s.y - 58, line, { fontFamily: 'Alegreya Sans, sans-serif', fontSize: '13px', fontStyle: '700', color: '#fff', backgroundColor: '#0d1310e6', padding: { x: 7, y: 4 }, wordWrap: { width: 200 }, align: 'center' }).setOrigin(0.5, 1).setDepth(9000);
+    (this.bubbles ||= []).push({ t, n });
+    this.tweens.add({ targets: t, alpha: { from: 1, to: 0 }, delay: 3600, duration: 900, onComplete: () => { t.destroy(); this.bubbles = this.bubbles.filter(x => x.t !== t); } });
   }
   // Orrin and Ines speak up now and then. One line per trigger, ever.
   followerAdvice() {
@@ -758,7 +960,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   sleep(full) {
-    const S = G.S;
+    const S = G.S; if (full) this.markSleepSpot();
     const mins = full ? ((6 * 60 - S.time.min + 1440) % 1440 || 1440) : 60;
     const before = S.biz.brewery.ale, gold = S.gold;
     this.cameras.main.fadeOut(350, 0, 0, 0);
@@ -816,7 +1018,8 @@ export class WorldScene extends Phaser.Scene {
     this.fires.forEach(f => f.glow.setAlpha(0.55 + dk * 0.35 + Math.sin(this.time.now / 120) * 0.05));
     const q = G.S.quests.mark_remembers;
     this.rune.setAlpha(q && !q.done && q.step === 1 ? dk * 0.9 : this.rune.alpha * 0.98);
-    this.lumenOrb.setAlpha(0.55 + dk * 0.45);
+    const lampOn = G.lampLight() > 0;
+    this.lumenOrb.setAlpha(lampOn ? 0.55 + dk * 0.45 : 0.18); this.lumenCore.setAlpha(lampOn ? 1 : 0.35);
     if (dk < 0.02) { this.dark.setVisible(false); this.darkKey = ''; return; }
     const k = this.darkScale;                                          // the overlay is drawn at 1/2 size to save memory when the RAM saver is on
     this.dark.setVisible(true).setPosition(v.x - 32, v.y - 32);
@@ -826,14 +1029,14 @@ export class WorldScene extends Phaser.Scene {
     }
     this.darkKey = '';
     this.dark.clear().fill(0x080c1e, 0.8 * dk);
-    const r = G.D.familiar.forms[G.S.familiar.form]?.light || 120;
+    const r = G.lampLight();
     let n = 0;                                                          // all lights are erased in ONE draw call (a pool of light images), and lights off screen are skipped
     const L = (x, y, rad) => {
       if (x + rad < v.x || x - rad > v.right || y + rad < v.y || y - rad > v.bottom || n >= this.lightPool.length) return;
       this.lightPool[n++].setPosition((x - v.x + 32) * k, (y - v.y + 32) * k).setScale(rad * 2 / 256 * k);
     };
-    L(this.lumenOrb.x, this.lumenOrb.y + 20, r);
-    L(G.S.pos.x, G.S.pos.y - 10, r * 0.7);
+    if (r > 0) L(G.S.pos.x, G.S.pos.y - 14, r);                          // the lamp lights YOU, so it never drifts off to the side
+    L(G.S.pos.x, G.S.pos.y - 10, 46);                                    // always a tiny glow of your own
     for (const [x, y] of G.D.world.lamps) L(x * T + 16, y * T + 10, 90);
     for (const f of this.fires) L(f.x, f.y + 4, 150);
     if (this.rune.alpha > 0.05) L(this.rune.x, this.rune.y, 110 * this.rune.alpha);

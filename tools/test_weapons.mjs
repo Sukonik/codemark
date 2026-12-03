@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import * as G from '../js/state.js';
 
 const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
-G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
+G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 const fresh = () => { G.setState(G.newState('T', 'H', crest)); return G.S; };
@@ -58,7 +58,7 @@ G.giveGear('silver_ring'); assert.equal(S.maxHp, 30, 'ring +10 health'); G.unequ
 
 // ---- chests: 2 per town, rolled once, 1 in 20 is a super weapon ----
 const W = D.world, perPlace = {}; for (const c of W.chests) { const p = W.places.find(p => c.x >= p.rect[0] && c.x <= p.rect[2] && c.y >= p.rect[1] && c.y <= p.rect[3])?.id; perPlace[p] = (perPlace[p] || 0) + 1; }
-assert.deepEqual(perPlace, { emberwell: 2, saltby: 2, cairn: 2 }, 'two chests per town');
+assert.deepEqual(perPlace, { emberwell: 2, saltby: 2, cairn: 2, isla_brisa: 4, cayo_coral: 4, port_marisol: 4 }, 'two chests per town, four per island');
 S = fresh(); const rnd = seeded(7), id = W.chests[0].id; const first = G.openChest(id, rnd); assert.ok(first.label); assert.equal(G.openChest(id, rnd).already, true); assert.ok(S.chests[id]);
 G.setState(JSON.parse(JSON.stringify(S))); assert.equal(G.openChest(id).already, true, 'a reload does not reroll');
 let supers = 0, N = 20000; const r2 = seeded(42); for (let i = 0; i < N; i++) if (G.chestLoot(r2).tier === 'super') supers++;

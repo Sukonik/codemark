@@ -95,7 +95,7 @@ G.learnSpell('red.flamewheel'); assert.equal(S.crestBox.awards.filter(a => a ===
 // custom controls: defaults, rebinding, conflicts, reserved keys, old saves
 G.setState(G.newState('Test', 'Hero', { shape: 'heater', division: 'plain', c1: '#123456', c2: '#abcdef', charge: 'none' }));
 assert.equal(C.resolve('KeyZ').id, 'magic'); assert.equal(C.resolve('KeyX').id, 'weapon'); assert.equal(C.resolve('KeyC').id, 'build');
-assert.equal(C.resolve('KeyF').id, 'followers'); assert.equal(C.resolve('KeyK').target, 'terminal'); assert.equal(C.resolve('KeyI').target, 'bag'); assert.equal(C.resolve('KeyL'), null);
+assert.equal(C.resolve('KeyF').id, 'followers'); assert.equal(C.resolve('KeyK').target, 'terminal'); assert.equal(C.resolve('KeyI').target, 'bag'); assert.equal(C.resolve('KeyL').id, 'lamp'); assert.equal(C.resolve('KeyM').id, 'music');
 assert.equal(C.resolve('KeyA'), null, 'WASD keys never trigger hotkeys'); assert.equal(C.resolve('KeyQ').id, 'wheel');
 for (const k of ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'Enter', 'Escape', 'ArrowUp']) assert.equal(C.setKey('magic', k).ok, false, k + ' reserved');
 assert.equal(C.setKey('magic', 'F1').ok, false);

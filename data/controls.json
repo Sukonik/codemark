@@ -1,124 +1,136 @@
 {
-  "defaults": {
-    "keys": {
-      "magic": "KeyZ",
-      "weapon": "KeyX",
-      "build": "KeyC",
-      "followers": "KeyF",
-      "slotK": "KeyK",
-      "slotL": "KeyI",
-      "wheel": "KeyQ",
-      "enhance": "KeyE",
-      "buffs": "KeyB"
-    },
-    "slots": {
-      "slotK": "terminal",
-      "slotL": "bag"
-    }
+ "defaults": {
+  "keys": {
+   "magic": "KeyZ",
+   "weapon": "KeyX",
+   "build": "KeyC",
+   "followers": "KeyF",
+   "slotK": "KeyK",
+   "slotL": "KeyI",
+   "wheel": "KeyQ",
+   "enhance": "KeyE",
+   "buffs": "KeyB",
+   "lamp": "KeyL",
+   "music": "KeyM"
   },
-  "actions": [
-    {
-      "id": "magic",
-      "label": "Magic",
-      "hint": "Cast your first learned spell"
-    },
-    {
-      "id": "weapon",
-      "label": "Weapon",
-      "hint": "Strike the nearest enemy"
-    },
-    {
-      "id": "build",
-      "label": "Construction",
-      "hint": "Plots, building and guilds"
-    },
-    {
-      "id": "followers",
-      "label": "Followers",
-      "hint": "Open Followers"
-    },
-    {
-      "id": "slotK",
-      "label": "Hotkey 1",
-      "hint": "Your choice",
-      "slot": true
-    },
-    {
-      "id": "slotL",
-      "label": "Hotkey 2",
-      "hint": "Your choice",
-      "slot": true
-    },
-    {
-      "id": "wheel",
-      "label": "Weapon wheel",
-      "hint": "Open the weapon wheel and pick a weapon"
-    },
-    {
-      "id": "enhance",
-      "label": "Enhancements",
-      "hint": "Enchant weapons, armor and jewelry"
-    },
-    {
-      "id": "buffs",
-      "label": "Buffs",
-      "hint": "See the buffs on what you wear"
-    }
-  ],
-  "slotTargets": [
-    {
-      "id": "none",
-      "label": "Nothing"
-    },
-    {
-      "id": "skills",
-      "label": "Skills"
-    },
-    {
-      "id": "bag",
-      "label": "Bag"
-    },
-    {
-      "id": "quests",
-      "label": "Quests"
-    },
-    {
-      "id": "markbook",
-      "label": "MarkBook"
-    },
-    {
-      "id": "profile",
-      "label": "Profile"
-    },
-    {
-      "id": "terminal",
-      "label": "Terminal"
-    },
-    {
-      "id": "phone",
-      "label": "Phone"
-    },
-    {
-      "id": "log",
-      "label": "Log"
-    },
-    {
-      "id": "eat",
-      "label": "Eat Shashlik"
-    }
-  ],
-  "reserved": [
-    "Space",
-    "Enter",
-    "NumpadEnter",
-    "Escape",
-    "KeyW",
-    "KeyA",
-    "KeyS",
-    "KeyD",
-    "ArrowUp",
-    "ArrowDown",
-    "ArrowLeft",
-    "ArrowRight"
-  ]
+  "slots": {
+   "slotK": "terminal",
+   "slotL": "bag"
+  }
+ },
+ "actions": [
+  {
+   "id": "magic",
+   "label": "Magic",
+   "hint": "Cast your first learned spell"
+  },
+  {
+   "id": "weapon",
+   "label": "Weapon",
+   "hint": "Strike the nearest enemy"
+  },
+  {
+   "id": "build",
+   "label": "Construction",
+   "hint": "Plots, building and guilds"
+  },
+  {
+   "id": "followers",
+   "label": "Followers",
+   "hint": "Open Followers"
+  },
+  {
+   "id": "lamp",
+   "label": "Lumen's lamp",
+   "hint": "Switch Lumen's light on or off"
+  },
+  {
+   "id": "music",
+   "label": "Music",
+   "hint": "Pause or play the music"
+  },
+  {
+   "id": "slotK",
+   "label": "Hotkey 1",
+   "hint": "Your choice",
+   "slot": true
+  },
+  {
+   "id": "slotL",
+   "label": "Hotkey 2",
+   "hint": "Your choice",
+   "slot": true
+  },
+  {
+   "id": "wheel",
+   "label": "Weapon wheel",
+   "hint": "Open the weapon wheel and pick a weapon"
+  },
+  {
+   "id": "enhance",
+   "label": "Enhancements",
+   "hint": "Enchant weapons, armor and jewelry"
+  },
+  {
+   "id": "buffs",
+   "label": "Buffs",
+   "hint": "See the buffs on what you wear"
+  }
+ ],
+ "slotTargets": [
+  {
+   "id": "none",
+   "label": "Nothing"
+  },
+  {
+   "id": "skills",
+   "label": "Skills"
+  },
+  {
+   "id": "bag",
+   "label": "Bag"
+  },
+  {
+   "id": "quests",
+   "label": "Quests"
+  },
+  {
+   "id": "markbook",
+   "label": "MarkBook"
+  },
+  {
+   "id": "profile",
+   "label": "Profile"
+  },
+  {
+   "id": "terminal",
+   "label": "Terminal"
+  },
+  {
+   "id": "phone",
+   "label": "Phone"
+  },
+  {
+   "id": "log",
+   "label": "Log"
+  },
+  {
+   "id": "eat",
+   "label": "Eat Shashlik"
+  }
+ ],
+ "reserved": [
+  "Space",
+  "Enter",
+  "NumpadEnter",
+  "Escape",
+  "KeyW",
+  "KeyA",
+  "KeyS",
+  "KeyD",
+  "ArrowUp",
+  "ArrowDown",
+  "ArrowLeft",
+  "ArrowRight"
+ ]
 }

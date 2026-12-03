@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import * as G from '../js/state.js';
 
 const rd = f => JSON.parse(readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
-G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
+G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 const fresh = () => { G.setState(G.newState('Test', 'Hero', crest)); return G.S; };
@@ -14,15 +14,15 @@ const W = G.D.world, tile = (x, y) => W.rows[y]?.[x];
 const standIn = id => { const [x, y, w, h] = G.plotDef(id).rect; G.S.pos = { x: (x + 1) * 32 + 16, y: (y + 1) * 32 + 16 }; };
 
 // map: the hills road runs from Saltby's south road into Cairn, and the old map did not move
-assert.equal(W.width, 124); assert.ok(W.height > 44); assert.ok(W.rows.every(r => r.length === W.width));
+assert.equal(W.width, 200); assert.ok(W.height > 44); assert.ok(W.rows.every(r => r.length === W.width));
 assert.equal(W.rows[21][18], 'P'); assert.equal(W.buildings.find(b => b.id === 'store').x, 24); assert.equal(W.buildings.find(b => b.id === 'tavern').x, 8);   // Emberwell did not move; Saltby and Cairn were widened
 const solid = new Set('TRW~H'), seen = new Set(), q = [[W.spawn[0], W.spawn[1]]];
 const blocked = new Set();
 for (const b of W.buildings) for (let y = b.y; y < b.y + b.h; y++) for (let x = b.x; x < b.x + b.w; x++) blocked.add(y * W.width + x);
 while (q.length) { const [x, y] = q.pop(), k = y * W.width + x; if (x < 0 || y < 0 || x >= W.width || y >= W.height || seen.has(k) || solid.has(tile(x, y)) || blocked.has(k)) continue; seen.add(k); q.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]); }
 const cairn = W.places.find(p => p.id === 'cairn'); assert.ok(cairn);
-for (const b of W.buildings.filter(b => b.y >= 50)) assert.ok(seen.has(b.door[1] * W.width + b.door[0]), `${b.id} reachable on foot from the spawn`);
-for (const n of G.D.npcs.npcs) assert.ok(seen.has(n.y * W.width + n.x), `${n.id} reachable`);
+for (const b of W.buildings.filter(b => b.y >= 50 && b.x < 124)) assert.ok(seen.has(b.door[1] * W.width + b.door[0]), `${b.id} reachable on foot from the spawn`);
+for (const n of G.D.npcs.npcs.filter(n => n.x < 124)) assert.ok(seen.has(n.y * W.width + n.x), `${n.id} reachable`);
 for (const n of G.D.npcs.npcs) for (const b of W.buildings) assert.ok(Math.hypot(n.x - b.door[0], n.y - b.door[1]) > 1.5, `${n.id} too close to ${b.id}`);
 for (const b of W.buildings.filter(b => b.kind === 'guild')) assert.ok(G.guildDef(b.guild), `guild ${b.guild} defined for ${b.id}`);
 for (const b of W.buildings.filter(b => b.y >= 50 && b.kind === 'shop')) assert.ok(G.D.biz.shops[b.id], 'shop config for ' + b.id);

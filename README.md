@@ -39,7 +39,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.9) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.10) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.10** Secret Treasure, Bards, Music, Islands and Boats | 2026-12-04 | Music pad and generated soundtrack, Lumen's lamp, chattier followers, boats, three islands, four sea monsters, the Ska Bard Guild, seven purple secret boxes | [Play](https://sukonik.github.io/codemark/versions/v0.10/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10/m/) | [3cd760c](https://github.com/Sukonik/codemark/tree/3cd760c) |
 | **v0.9** Followers, Companions and Menus | 2026-12-03 | Tova, Orrin, Ines and Kaia as followers, kinship and romance, a two-level menu with one-tap Save and Load, the guild Armory | [Play](https://sukonik.github.io/codemark/versions/v0.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.9/m/) | [5ca1419](https://github.com/Sukonik/codemark/tree/5ca1419) |
 | **v0.8** Mobs 1 & Weapons 3 | 2026-12-03 | Four weapon tiers, chests, drops, buzzstones, enchanting, the weapon wheel, the Troll, RAM and battery savers | [Play](https://sukonik.github.io/codemark/versions/v0.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.8/m/) | [8f7b887](https://github.com/Sukonik/codemark/tree/8f7b887) |
 | **v0.7** Arms & Smiths Update | 2026-12-03 | Twelve guild weapons, blacksmiths in Saltby and Cairn, guild leaders bearing their weapons, roomier towns | [Play](https://sukonik.github.io/codemark/versions/v0.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.7/m/) | [9794d6c](https://github.com/Sukonik/codemark/tree/9794d6c) |
@@ -53,6 +54,28 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.10 · Secret Treasure, Bards, Music, Islands and Boats
+
+Guide: [v0.10 guide](docs/v0.10-guide.md)
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/v0.10/pier.jpg" alt="The Saltby Pier: Fish, Sail or the Boatyard"></td>
+    <td><img src="docs/screenshots/v0.10/sea-kraken.jpg" alt="Sailing past the sunken ship with the Giant Kraken"></td>
+    <td><img src="docs/screenshots/v0.10/port-marisol.jpg" alt="Port Marisol"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/v0.10/duet.jpg" alt="A duet with a bard"></td>
+    <td><img src="docs/screenshots/v0.10/music-page.jpg" alt="The Music page"></td>
+    <td><img src="docs/screenshots/v0.10/secret-box.jpg" alt="A purple secret box"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/v0.10/followers-chatter.jpg" alt="A follower chatting as they walk"></td>
+    <td><img src="docs/screenshots/v0.10/phone-sea.jpg" alt="Sailing on a phone, with the music pad"></td>
+    <td><img src="docs/screenshots/v0.10/phone-music.jpg" alt="The Music page on a phone"></td>
+  </tr>
+</table>
 
 ### v0.9 · Followers, Companions and Menus
 
@@ -429,7 +452,7 @@ Future concept: **CODEMARK AddOn Studio**, a data-driven authoring tool for Ruby
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.9). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.10). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -440,9 +463,10 @@ The [playable versions page](https://sukonik.github.io/codemark/versions/) recor
 | v0.7 | Arms & Smiths | Wider towns with space between NPCs, close-range first meetings, twelve guild weapons, blacksmiths in every town from Saltby on, combat guild leaders bearing their weapons ([plan](docs/plans/v0.7-arms-and-smiths.md)) | [#21](https://github.com/Sukonik/codemark/pull/21) |
 | v0.8 | Mobs 1 & Weapons 3 | Four weapon tiers with unique buffs, chests, enemy drops, buzzstones and Enhancements, Buffs, the weapon wheel, armor and jewelry, the Troll and Orange Slimes, +10 health per guild, RAM and battery savers, one-job-per-key controls ([guide](docs/mobs-weapons-guide.md), [plan](docs/plans/v0.8-mobs-1-weapons-3.md)) | [#22](https://github.com/Sukonik/codemark/pull/22) |
 | v0.9 | Followers, Companions and Menus | Four followers with kinship and romance, a cleaner two-level menu on CodeMark Royal UI with one-tap Save and Load, the guild Armory, stronger super weapons | [#23](https://github.com/Sukonik/codemark/pull/23) |
-| v1.0 | The Frontier | Cairn, gear, frontier progression and jungle preparation | [#7](https://github.com/Sukonik/codemark/pull/7) |
-| v1.1 | The Toxic Jungle | Gloomwild hazards, alternate routes and kingdom gateway | [#8](https://github.com/Sukonik/codemark/pull/8) |
-| v1.2 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |
+| v0.10 | Secret Treasure, Bards, Music, Islands and Boats | Purple secret boxes (1 to 2 per region) with secret weapons, the Ska Bard Guild and a playable music stage, the Turquesa Sea's three islands, build and sail a small boat | Built: [v0.10 guide](docs/v0.10-guide.md), [plan](docs/plans/v0.10-treasure-bards-islands-boats.md)(docs/plans/v0.10-treasure-bards-islands-boats.md) |
+| v0.11 | The Toxic Jungle and Mobs 2 | The Gloomwild, poison and spore hazards, six new mobs and a boss, buzzstone mining, a jungle road and a sea road to the first kingdom's gateway | Plan: [v0.11 plan](docs/plans/v0.11-toxic-jungle-mobs-2.md) |
+| v1.0 | The Frontier | Cairn, gear, frontier progression and polish | [#7](https://github.com/Sukonik/codemark/pull/7) |
+| v1.1 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |
 
 The full campaign, optional AddOns and post-conflict world consequences can continue beyond v1.0. The version sequence does not promise all seven kingdoms or both completed endings at v1.0.
 

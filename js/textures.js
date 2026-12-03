@@ -14,12 +14,12 @@ function canvas(scene, key, w, h, draw) {
 function ellipse(ctx, x, y, rx, ry, fill) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); }
 function circle(ctx, x, y, r, fill) { ellipse(ctx, x, y, r, r, fill); }
 
-export const TILE_INDEX = { '.': 0, ',': 1, ':': 2, 'P': 3, '~': 4, '=': 5, 's': 6, 'H': 7, 'T': 0, 'R': 1, 'W': 6 };
+export const TILE_INDEX = { '.': 0, ',': 1, ':': 2, 'P': 3, '~': 4, '=': 5, 's': 6, 'H': 7, 'n': 8, 'T': 0, 'R': 1, 'W': 6 };
 export const SOLID = new Set(['~', 'T', 'R', 'H']);
 
 export function makeTileset(scene) {
   const T = 32;
-  canvas(scene, 'tiles', T * 8, T, (ctx) => {
+  canvas(scene, 'tiles', T * 9, T, (ctx) => {
     const r = rng(11);
     const speckle = (ox, base, dots, n) => {
       ctx.fillStyle = base; ctx.fillRect(ox, 0, T, T);
@@ -49,6 +49,7 @@ export function makeTileset(scene) {
     speckle(T * 7, '#6f6c66', ['#7d7a73', '#5f5c57', '#86837b'], 34);
     ctx.fillStyle = 'rgba(0,0,0,.18)'; [[0, 9, 22, 3], [8, 20, 24, 3]].forEach(([x, y, w, h]) => ctx.fillRect(T * 7 + x, y, w, h));
     ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(T * 7, 3, 18, 2); ctx.fillRect(T * 7 + 10, 14, 20, 2);
+    speckle(T * 8, '#d9c89a', ['#e6d8ae', '#c9b684', '#efe3bf'], 24);                                   // sand (v0.10 islands)
   });
 }
 
@@ -232,4 +233,61 @@ export function makeCamp(scene, tents) {
     ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.moveTo(w / 2, 2); ctx.lineTo(w / 2 + 8, h); ctx.lineTo(w / 2 - 8, h); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(w / 2, 2); ctx.lineTo(0, h); ctx.moveTo(w / 2, 2); ctx.lineTo(w, h); ctx.stroke();
   }));
+}
+
+// ---- v0.10 sea art: boats, the four sea monsters, the purple treasure box and the sunken ship. Swap for real sprites under the same keys. ----
+export function makeSea(scene) {
+  canvas(scene, 'foamy', 30, 26, ctx => {                                          // a white slime, same shape as the green one
+    ellipse(ctx, 15, 23, 11, 3, 'rgba(0,0,0,.25)');
+    ctx.fillStyle = '#eaf4f7'; ctx.beginPath(); ctx.moveTo(3, 22); ctx.quadraticCurveTo(2, 4, 15, 4); ctx.quadraticCurveTo(28, 4, 27, 22); ctx.closePath(); ctx.fill();
+    for (const [x, y, r] of [[8, 5, 3], [15, 3, 3.5], [22, 5, 3]]) circle(ctx, x, y, r, '#ffffff');                // foam crest
+    ellipse(ctx, 10, 10, 4, 3, 'rgba(255,255,255,.8)');
+    circle(ctx, 11, 14, 2.4, '#1c2c33'); circle(ctx, 19, 14, 2.4, '#1c2c33');
+  });
+  canvas(scene, 'serpent', 64, 52, ctx => {
+    ellipse(ctx, 32, 48, 26, 4, 'rgba(0,0,0,.3)');
+    ctx.strokeStyle = '#2f6a5a'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(6, 44); ctx.bezierCurveTo(16, 20, 26, 50, 34, 30); ctx.bezierCurveTo(40, 14, 50, 30, 52, 16); ctx.stroke();
+    ctx.strokeStyle = '#4a9a80'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(6, 42); ctx.bezierCurveTo(16, 18, 26, 48, 34, 28); ctx.stroke();
+    circle(ctx, 54, 13, 8, '#2f6a5a'); ctx.fillStyle = '#ffcf4a'; ctx.fillRect(55, 9, 3, 3); ctx.fillStyle = '#d9402a'; ctx.fillRect(58, 16, 6, 2);
+    ctx.fillStyle = '#3e8a74'; for (const x of [18, 30, 44]) { ctx.beginPath(); ctx.moveTo(x, 24); ctx.lineTo(x + 4, 14); ctx.lineTo(x + 8, 24); ctx.fill(); }
+  });
+  canvas(scene, 'mermaid', 30, 40, ctx => {
+    ellipse(ctx, 15, 37, 10, 3, 'rgba(0,0,0,.2)');
+    ctx.fillStyle = '#3aa0a8'; ctx.beginPath(); ctx.moveTo(10, 22); ctx.lineTo(20, 22); ctx.lineTo(19, 33); ctx.lineTo(26, 38); ctx.lineTo(15, 36); ctx.lineTo(4, 38); ctx.lineTo(11, 33); ctx.closePath(); ctx.fill();   // tail
+    ctx.fillStyle = '#e8c0a0'; ctx.fillRect(10, 12, 10, 11);
+    circle(ctx, 15, 9, 6, '#f0cfae'); ctx.fillStyle = '#c4406a'; ctx.beginPath(); ctx.arc(15, 7, 7, Math.PI, 0); ctx.fill(); ctx.fillRect(7, 7, 3, 14); ctx.fillRect(20, 7, 3, 14);
+    ctx.fillStyle = '#2d1a22'; ctx.fillRect(12, 10, 2, 2); ctx.fillRect(17, 10, 2, 2);
+  });
+  canvas(scene, 'kraken', 96, 84, ctx => {
+    ellipse(ctx, 48, 78, 40, 5, 'rgba(0,0,0,.35)');
+    ctx.strokeStyle = '#7a2f5a'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+    for (const [x0, x1, c] of [[16, 4, 60], [30, 22, 74], [66, 76, 74], [80, 92, 60]]) { ctx.beginPath(); ctx.moveTo(x0 + 8, 54); ctx.quadraticCurveTo(x0 - 6, c, x1, 78); ctx.stroke(); }
+    ctx.fillStyle = '#9a3f74'; ctx.beginPath(); ctx.moveTo(14, 54); ctx.quadraticCurveTo(10, 4, 48, 4); ctx.quadraticCurveTo(86, 4, 82, 54); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.beginPath(); ctx.ellipse(34, 20, 12, 7, -0.4, 0, 6.3); ctx.fill();
+    circle(ctx, 34, 36, 7, '#f6e9b0'); circle(ctx, 62, 36, 7, '#f6e9b0'); circle(ctx, 35, 37, 3.4, '#1a0c14'); circle(ctx, 61, 37, 3.4, '#1a0c14');
+  });
+  canvas(scene, 'tentacle', 22, 22, ctx => { circle(ctx, 11, 11, 9, '#7a2f5a'); circle(ctx, 8, 8, 3, '#c46a9a'); });
+  for (const [key, hull, trim] of [['boat_rowboat', '#8a5a30', '#c49a5a'], ['boat_skiff', '#3f6a8a', '#e8e0c8'], ['boat_sloop', '#a8323a', '#f0e6c0']]) canvas(scene, key, 44, 34, ctx => {
+    ellipse(ctx, 22, 28, 18, 4, 'rgba(0,0,0,.25)');
+    ctx.fillStyle = hull; ctx.beginPath(); ctx.moveTo(2, 18); ctx.lineTo(42, 18); ctx.lineTo(36, 29); ctx.lineTo(8, 29); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = trim; ctx.fillRect(2, 16, 40, 3);
+    if (key !== 'boat_rowboat') { ctx.fillStyle = '#4a3220'; ctx.fillRect(21, 2, 2, 16); ctx.fillStyle = trim; ctx.beginPath(); ctx.moveTo(23, 3); ctx.lineTo(37, 15); ctx.lineTo(23, 15); ctx.closePath(); ctx.fill(); }
+  });
+  canvas(scene, 'secret_box', 28, 26, ctx => {                                      // the purple plastic box: lid, latch and a little shine
+    ellipse(ctx, 14, 23, 11, 3, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = '#6a2fa8'; ctx.fillRect(3, 9, 22, 13); ctx.fillStyle = '#8a4fd0'; ctx.fillRect(3, 6, 22, 5);
+    ctx.fillStyle = '#4a1f7a'; ctx.fillRect(3, 20, 22, 2); ctx.fillStyle = '#d8c0ff'; ctx.fillRect(12, 10, 4, 5); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(5, 7, 8, 2);
+  });
+  canvas(scene, 'secret_box_open', 28, 26, ctx => {
+    ellipse(ctx, 14, 23, 11, 3, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = '#6a2fa8'; ctx.fillRect(3, 11, 22, 11); ctx.fillStyle = '#8a4fd0'; ctx.fillRect(3, 2, 22, 4); ctx.fillStyle = '#1b1020'; ctx.fillRect(5, 11, 18, 3);
+  });
+  canvas(scene, 'wreck', 192, 96, ctx => {                                          // a broken hull, a snapped mast and tangled sails
+    ellipse(ctx, 96, 82, 84, 8, 'rgba(0,0,0,.28)');
+    ctx.fillStyle = '#4a3a2a'; ctx.beginPath(); ctx.moveTo(10, 50); ctx.lineTo(182, 40); ctx.lineTo(160, 80); ctx.lineTo(30, 84); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#6a5238'; for (let x = 24; x < 170; x += 14) ctx.fillRect(x, 46 - (x > 100 ? 2 : 0), 6, 32);
+    ctx.fillStyle = '#2e2218'; ctx.fillRect(86, 4, 6, 50); ctx.fillStyle = '#cfc8b0'; ctx.beginPath(); ctx.moveTo(92, 8); ctx.lineTo(128, 26); ctx.lineTo(92, 40); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(47,111,154,.45)'; ctx.beginPath(); ctx.ellipse(96, 84, 90, 10, 0, 0, 6.3); ctx.fill();   // waterline
+  });
+  canvas(scene, 'dock_glow', 8, 8, ctx => circle(ctx, 4, 4, 3, '#ffe38a'));
 }

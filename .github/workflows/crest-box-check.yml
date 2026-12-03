@@ -24,8 +24,9 @@ jobs:
       - run: node tools/test_arms.mjs
       - run: node tools/test_weapons.mjs
       - run: node tools/test_keys.mjs
+      - run: node tools/test_sea.mjs
       - run: node tools/test_followers.mjs
       - run: node --check js/controls.js && node --check js/royal.js
       - run: node --check js/terminal.js && node --check js/state.js
-      - run: node --check js/addons.js
+      - run: node --check js/addons.js && node --check js/music.js
       - run: node --check js/ui.js && node --check js/world.js && node --check js/crest.js

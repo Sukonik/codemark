@@ -5,7 +5,7 @@ import * as G from '../js/state.js';
 import * as C from '../js/controls.js';
 
 const rd = f => JSON.parse(readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
-G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
+G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 
 const cfg = G.D.controls, FIXED = ['Space', 'Enter', 'NumpadEnter', 'Escape', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
@@ -21,7 +21,7 @@ for (const a of cfg.actions) assert.ok(a.id in cfg.defaults.keys, 'default key f
 G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] }));
 for (const k of ['Space', 'Enter', 'Escape', 'KeyW']) assert.equal(C.setKey('magic', k).ok, false, k + ' refused');
 assert.equal(C.setKey('magic', 'KeyQ').ok, true); assert.equal(G.S.controls.keys.wheel, '', 'wheel lost Q to magic'); noDupes(G.S.controls.keys, 'after rebind');
-assert.equal(C.resolve('Space'), null); assert.equal(C.resolve('KeyM'), null); assert.match(C.hintText(), /Act: Space/); assert.match(C.hintText(), /Menu: Esc/); assert.doesNotMatch(C.hintText(), /Act: Space or E/);
+assert.equal(C.resolve('Space'), null); assert.equal(C.resolve('KeyU'), null); assert.match(C.hintText(), /Act: Space/); assert.match(C.hintText(), /Menu: Esc/); assert.doesNotMatch(C.hintText(), /Act: Space or E/);
 
 // every old save loads with no duplicate or fixed keys, and the Bag is on I
 for (const f of readdirSync(new URL('./saves/', import.meta.url)).filter(f => f.endsWith('.json'))) {

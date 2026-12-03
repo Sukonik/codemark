@@ -57,7 +57,7 @@ function defaults() {
     flags: {},
     magic: { entries: [], known: [], active: null, cooldownUntil: {} },
     markbook: { met: {} },
-    followers: { cap: 4, party: [], waiting: {}, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {} },
+    followers: { cap: 4, party: [], waiting: {}, said: {}, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {} },
     land: { plots: {} },
     guilds: {},
     weapons: [],
@@ -79,8 +79,14 @@ function defaults() {
     crestBox: { awards: [], legacyMarks: [] },
     addons: normalizeAddons({}, D.addons || { addons: [] }),
     audio: normalizeAudio({}),
+    respawn: null,
+    secrets: { found: {} },
+    bards: { instrument: null, songs: [], buff: null, cool: {}, played: 0, best: {} },
+    boat: { owned: ['rowboat'], using: null, pick: null, at: null },
+    sea: { krakenSeen: 0, mermaidTalks: 0 },
+    music: { on: true, track: 'hearth', auto: true, volume: 1 },
     tips: {},
-    familiar: { name: D.familiar.name, form: 'orb' },
+    familiar: { name: D.familiar.name, form: 'orb', lamp: { on: true, mode: 'glow', known: ['glow'] } },
     created: new Date().toISOString(),
     log: [],
   };
@@ -115,6 +121,14 @@ const MIGRATIONS = [
     s.prefs.ramSaver = false;
     s.addons.preferences['followers-and-household'] = true;
     if (s.controls?.keys?.followers === 'KeyJ' && !Object.values(s.controls.keys).includes('KeyF')) s.controls.keys.followers = 'KeyF';
+  },
+  s => { // rev 4 -> 5 (v0.10): new Lamp and Music keys. Older bindings keep their key; a new action that clashes goes unbound.
+    const c = s.controls, seen = new Set();
+    for (const a of (D.controls?.actions || [])) {
+      const k = c.keys[a.id]; if (!k) continue;
+      if (seen.has(k)) c.keys[a.id] = ''; else seen.add(k);
+    }
+    s.addons.preferences['bards-and-music'] = true;       // Bards (Ska first) are on by default in v0.10
   },
 ];
 export function migrate(s) {
@@ -436,6 +450,8 @@ export function levelOf(xp) {
 export function skillLevel(id) { return levelOf(S.skills[id] || 0); }
 export function addXp(id, amt) {
   const bp = bonusPercent(); if (bp > 0 && amt > 0) amt = Math.max(amt + 1, Math.round(amt * (1 + bp / 100)));   // the morning bonus
+  if (id === 'music') amt = Math.round(amt * (1 + guildPerk('musicXp')));
+  const sx = songBuff('xp'); if (sx && amt > 0) amt = Math.max(amt + 1, Math.round(amt * (1 + sx / 100)));
   const before = skillLevel(id);
   S.skills[id] = (S.skills[id] || 0) + amt;
   const after = skillLevel(id);
@@ -593,7 +609,7 @@ export const isNewWeapon = id => !(S.seenWeapons || []).includes(id) && S.weapon
 // Melee damage for one hit: weapon base (enchants included), a little from melee level, a 50% bonus point, perks and gear.
 export function weaponDamage(rnd = Math.random) {
   const w = equippedWeapon();
-  let d = w.damage + Math.floor(skillLevel('melee') / 3) + (rnd() < 0.5 ? 1 : 0) + guildPerk('damage') + gearStat('damage') + (bondBuff('tova') && w.family === 'axe' ? 1 : 0);
+  let d = w.damage + Math.floor(skillLevel('melee') / 3) + (rnd() < 0.5 ? 1 : 0) + guildPerk('damage') + gearStat('damage') + songBuff('damage') + (bondBuff('tova') && w.family === 'axe' ? 1 : 0);
   let crit = false;
   if (w.crit && rnd() < w.crit) { d *= 2; crit = true; }
   return { dmg: d, crit };
@@ -1038,4 +1054,147 @@ export function savedAgo() {
 }
 export function loadLocal() {
   try { const t = localStorage.getItem(SAVE_KEY); return t ? fromPacket(t) : null; } catch { return null; }
+}
+
+// ---- Lumen's lamp (v0.10): an on/off LED with modes he learns in towns 1, 2 and 3 (or later, on a return trip) ----
+export const lampModes = () => D.familiar.lamp?.modes || [];
+export function lampLearn() {                                           // call after arriving anywhere; returns newly learned modes
+  const f = S.familiar; f.lamp = f.lamp || { on: true, mode: 'glow', known: ['glow'] };
+  const fresh = lampModes().filter(m => !f.lamp.known.includes(m.id) && (!m.unlock || (S.discovered || []).includes(m.unlock)));
+  for (const m of fresh) f.lamp.known.push(m.id);
+  if (fresh.length) { dirty(); emit('inv'); }
+  return fresh;
+}
+export function lampLight() {
+  const f = S.familiar, lamp = f.lamp; if (lamp && lamp.on === false) return 0;
+  const m = lampModes().find(x => x.id === lamp?.mode);
+  return (m ? m.light : (D.familiar.forms[f.form]?.light || 120)) * (f.form === 'radiant' ? 1.25 : 1);
+}
+export function lampToggle() { const l = S.familiar.lamp; l.on = !l.on; dirty(); emit('inv'); autosave(); return l.on; }
+export function lampCycle() {
+  const l = S.familiar.lamp, k = l.known, i = k.indexOf(l.mode); l.mode = k[(i + 1) % k.length]; l.on = true; dirty(); emit('inv'); autosave();
+  return lampModes().find(m => m.id === l.mode);
+}
+
+// ---- v0.10 follower fixes: varied damage and their own talk ----
+export function followerDamage(id, rnd = Math.random) {
+  const def = followerDef(id), cfg = FD().damage || {}, w = (D.weapons?.weapons || []).find(x => x.id === def?.weapon);
+  let base = (def?.hit || 2) + Math.round((w?.damage || 0) * (cfg.weaponScale ?? 0.5));
+  const bond = bondKind(id); if (bond) base += cfg.kinshipBonus ?? 1; if (bond === 'romance') base += cfg.romanceBonus ?? 1;
+  const sp = cfg.spread ?? 0.4, f = 1 - sp + rnd() * sp * 2;
+  let dmg = Math.max(1, Math.round(base * f)), crit = false;
+  if (rnd() < (cfg.crit ?? 0.12)) { dmg = Math.round(dmg * (cfg.critMult ?? 2)); crit = true; }
+  return { dmg, crit };
+}
+export function followerPool(id) {          // the lines they may say right now: 8 from the start, +4 kinship, +6 romance
+  const t = followerDef(id)?.talk; if (!t) return [];
+  const bond = bondKind(id);
+  return [...t.join, ...(bond ? t.kinship : []), ...(bond === 'romance' ? t.romance : [])];
+}
+// Next line for a follower: every line once (newest unlocks first), then it reshuffles.
+export function followerLine(id, rnd = Math.random) {
+  const pool = followerPool(id); if (!pool.length) return '';
+  const st = (S.followers.said ||= {}), seen = (st[id] ||= []);
+  let fresh = pool.filter(l => !seen.includes(l));
+  if (!fresh.length) { st[id] = []; fresh = pool; }
+  const line = fresh[Math.floor(rnd() * fresh.length)]; st[id].push(line); return line;
+}
+
+// ---- v0.10: boats, calm, sea time ----
+export const nowMin = () => (S.time.day - 1) * 1440 + S.time.min;
+export const boatDefs = () => D.boats?.boats || [];
+export const boatDef = id => boatDefs().find(b => b.id === id);
+export const hourNow = () => S.time.min / 60;
+export const inHours = (h, [from, to]) => from <= to ? h >= from && h < to : h >= from || h < to;
+export function boatWhy(id) {                // why this boat cannot be built right now, or ''
+  const b = boatDef(id); if (!b || !b.needs) return 'Not for sale';
+  if (S.boat.owned.includes(id)) return 'You own this one';
+  if (b.requires?.boat && !S.boat.owned.includes(b.requires.boat)) return `Build the ${boatDef(b.requires.boat).name} first`;
+  for (const [k, n] of Object.entries(b.needs)) if ((S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k} (you have ${S.inv[k] || 0})`;
+  return '';
+}
+export function buildBoat(id) {
+  if (boatWhy(id)) return false; const b = boatDef(id);
+  for (const [k, n] of Object.entries(b.needs)) take(k, n);
+  S.boat.owned.push(id); logEvent(`Built the ${b.name}`); emit('inv'); autosave(); return true;
+}
+export const bestBoat = () => S.boat.owned.map(boatDef).filter(Boolean).sort((a, b) => b.speed - a.speed)[0];
+export function chooseBoat(id) { if (S.boat.owned.includes(id)) { S.boat.pick = id; emit('inv'); autosave(); } }
+export const activeBoat = () => boatDef(S.boat.using || S.boat.pick || D.boats?.default) || boatDefs()[0];
+export const nearDock = (px, py, pad = 1.2) => (D.world.docks || []).find(d => { const [x0, y0, x1, y1] = d.rect, tx = px / 32, ty = py / 32; return tx >= x0 - pad && tx <= x1 + 1 + pad && ty >= y0 - pad && ty <= y1 + 1 + pad; });
+export function learnMermaidSong() {
+  if (S.magic.known.includes('white.hush')) return false;
+  if (!S.magic.entries.includes('white.hush')) S.magic.entries.push('white.hush');
+  const r = learnSpell('white.hush'); if (r === 'ok') { S.flags.mermaidSong = true; return true; } return false;
+}
+
+// ---- v0.10 Bards: Music skill, duets, instruments and songs ----
+export const bardsOn = () => getAddonStatus('bards-and-music').eligible;
+export const BD = () => D.bards;
+export const bardDef = id => D.bards?.bards.find(b => b.id === id);
+export const instrumentDef = id => D.bards?.instruments.find(i => i.id === id);
+export function songBuff(kind) {              // the active song's strength for this kind, or 0
+  const b = S.bards?.buff; if (!b || nowMin() >= b.until) return 0;
+  const song = D.bards.songs.find(x => x.id === b.id); if (!song || song.buff.kind !== kind) return 0;
+  return song.buff.pct ?? song.buff.flat ?? 0;
+}
+export const songBuffLeft = () => { const b = S.bards.buff; return b && nowMin() < b.until ? { song: D.bards.songs.find(x => x.id === b.id), minutes: b.until - nowMin() } : null; };
+export function playSong(id) {
+  const song = D.bards.songs.find(x => x.id === id); if (!song || !S.bards.songs.includes(id)) return false;
+  S.bards.buff = { id, until: nowMin() + song.minutes }; logEvent(`Played ${song.name}`); emit('inv'); autosave(); return true;
+}
+export function buyInstrument(id) {
+  const ins = instrumentDef(id); if (!ins) return 'Unknown instrument';
+  if (!S.guilds.ska_bards) return 'Join the Ska Bard Guild first';
+  if (skillLevel('music') < ins.level) return `Needs Music level ${ins.level}`;
+  if (S.inv[id] > 0) return 'You own this one';
+  if (S.gold < ins.price) return `Needs ${ins.price} gold`;
+  S.gold -= ins.price; give(id, 1); if (!S.bards.instrument) S.bards.instrument = id; logEvent(`Bought a ${ins.name}`); emit('gold'); autosave(); return '';
+}
+export function equipInstrument(id) { if (S.inv[id] > 0 && instrumentDef(id)) { S.bards.instrument = id; emit('inv'); autosave(); return true; } return false; }
+// What a duet looks like for this bard and your instrument: the beat speed and how forgiving the groove window is.
+export function duetSetup(bardId) {
+  const b = bardDef(bardId), ins = instrumentDef(S.bards.instrument), P = D.bards.perform;
+  return { bpm: b.bpm, beats: P.beats, windowMs: Math.round(P.baseWindowMs * b.window + (ins?.window || 0) + skillLevel('music') * 3), tip: b.tip * (ins?.tip || 0.8), instrument: ins };
+}
+export const bardReady = id => (S.bards.cool[id] || 0) <= nowMin();
+export function finishDuet(bardId, perfect, good, total) {
+  const P = D.bards.perform, cfg = duetSetup(bardId), pts = perfect * 2 + good, max = total * 2, score = max ? pts / max : 0;
+  const tips = Math.round(pts * P.tipPerPoint * cfg.tip * (1 + skillLevel('music') * 0.08));
+  S.gold += tips; S.stats.earned += tips;
+  addXp('music', perfect * P.xpPerPerfect + good * P.xpPerGood);
+  S.bards.played++; S.bards.best[bardId] = Math.max(S.bards.best[bardId] || 0, Math.round(score * 100));
+  S.bards.cool[bardId] = nowMin() + P.cooldownMinutes;
+  const m = meet(bardId); let learned = null;
+  if (score >= P.songThreshold) {
+    learned = D.bards.songs.find(x => !S.bards.songs.includes(x.id) && x.level <= skillLevel('music')) || null;
+    if (learned) S.bards.songs.push(learned.id);
+  }
+  logEvent(`Played a duet with ${npcInfo(bardId)?.name || bardId} (${Math.round(score * 100)}%, ${tips} gold)`);
+  emit('gold'); checkDeeds(); autosave();
+  return { score, tips, learned, gain: m.gain };
+}
+
+// ---- v0.10 secret treasure: purple boxes ----
+export const secretBoxes = () => D.treasure?.boxes || [];
+export const secretFound = id => !!S.secrets.found[id];
+export function openSecret(id) {
+  const b = secretBoxes().find(x => x.id === id); if (!b || secretFound(id)) return null;
+  S.secrets.found[id] = { day: S.time.day };
+  const r = b.reward, parts = [];
+  if (r.gold) { S.gold += r.gold; S.stats.earned += r.gold; parts.push(`${r.gold} gold`); }
+  for (const [k, n] of Object.entries(r.items || {})) { give(k, n); parts.push(`${n} ${item(k)?.name || k}`); }
+  let weapon = null;
+  if (r.weapon) { const g = giveWeapon(r.weapon); weapon = weaponDef(r.weapon); parts.unshift(g.dup ? `${weapon.name} (again)` : weapon.name); }
+  logEvent(`Found a secret purple box: ${parts.join(', ')}`); emit('inv'); emit('gold'); checkDeeds(); autosave();
+  return { box: b, weapon, label: parts.join(', ') };
+}
+export const secretCount = () => ({ found: Object.keys(S.secrets.found).length, total: secretBoxes().length });
+export function secretRumors() {            // rumors the inns tell: boxes you have not found yet, one at a time, and a count
+  return secretBoxes().filter(b => !secretFound(b.id)).map(b => ({ id: b.id, place: b.place, text: b.rumor }));
+}
+export function nearestSecret(px, py, maxPx = 160) {
+  let best = null, bd = maxPx;
+  for (const b of secretBoxes()) { if (secretFound(b.id)) continue; const d = Math.hypot(b.x * 32 + 16 - px, b.y * 32 + 16 - py); if (d < bd) { bd = d; best = b; } }
+  return best ? { box: best, d: bd } : null;
 }

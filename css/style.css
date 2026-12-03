@@ -204,3 +204,14 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .wicon{width:20px;height:28px;object-fit:contain;image-rendering:pixelated;flex:none;margin-right:8px}
 .fav{background:none;border:0;font-size:20px;color:#6f7b73;padding:0 6px;min-width:36px}
 .fav.on{color:#ffd36a}
+
+/* v0.10 music pad: a floating glass pad beside the clock (prev, play/pause, next, Lumen's lamp) */
+.hud-right{position:absolute}
+.music-pad{position:relative;display:flex;gap:2px;align-items:center;height:44px;padding:0 6px;border-radius:12px;background:#0d1310d9;border:1px solid #ffffff1a}
+.mp-btn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:transparent;border:0;color:var(--text,#f1ede2);cursor:pointer;padding:0}
+.mp-btn:hover,.mp-btn:focus-visible{background:#ffffff22}
+.mp-btn.off{opacity:.45}
+.mp-btn#mpLamp.on{color:#ffe38a;filter:drop-shadow(0 0 4px #ffd45a)}
+.mp-name{display:none;font-size:11px;color:var(--mute,#9aa);max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px 0 4px}
+@media(min-width:1000px){.mp-name{display:block}}
+@media(max-width:640px){.music-pad{position:absolute;top:calc(100% + 6px);right:0;height:40px}.mp-btn{width:34px;height:34px}}

@@ -1,6 +1,13 @@
 {
  "name": "Lumen",
- "forms": {"orb": {"light": 120}, "radiant": {"light": 190}},
+ "forms": {
+  "orb": {
+   "light": 120
+  },
+  "radiant": {
+   "light": 190
+  }
+ },
  "tips": {
   "start": "I'm Lumen. I'll light the way and point things out. Press the action button near anything to use it.",
   "tree": "Trees give logs. Mara buys them.",
@@ -13,6 +20,44 @@
   "owned": "Your brewery runs while you're away. Feed it grain."
  },
  "memories": [
-  {"id": "left-behind", "flag": "lumenOrigin", "title": "Left behind", "text": "Georgy says a man named Jon made you and lost you by accident. You do not remember crossing over."}
- ]
+  {
+   "id": "left-behind",
+   "flag": "lumenOrigin",
+   "title": "Left behind",
+   "text": "Georgy says a man named Jon made you and lost you by accident. You do not remember crossing over."
+  }
+ ],
+ "lamp": {
+  "intro": "Lumen can be your lantern. Press L to switch him on or off, and Tab-cycle modes in Companions.",
+  "modes": [
+   {
+    "id": "glow",
+    "name": "Glow",
+    "light": 120,
+    "unlock": null,
+    "learn": "I start out as a plain glow. It's all I remember."
+   },
+   {
+    "id": "lantern",
+    "name": "Lantern",
+    "light": 165,
+    "unlock": "emberwell",
+    "learn": "Emberwell taught me something! A steady lantern, wider than my old glow."
+   },
+   {
+    "id": "beam",
+    "name": "Harbor Beam",
+    "light": 215,
+    "unlock": "saltby",
+    "learn": "The harbor lights gave me ideas. I can throw a long, bright beam now."
+   },
+   {
+    "id": "flood",
+    "name": "Floodlight",
+    "light": 270,
+    "unlock": "cairn",
+    "learn": "The miners showed me their big lamps. Floodlight mode! Try not to blind anyone."
+   }
+  ]
+ }
 }

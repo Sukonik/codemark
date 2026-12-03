@@ -1,6 +1,38 @@
 {
  "versions": [
   {
+   "version": "v0.10",
+   "name": "Secret Treasure, Bards, Music, Islands and Boats",
+   "date": "2026-12-04",
+   "commit": "3cd760c",
+   "summary": "A generated soundtrack with a floating music pad, a better Lumen lamp, chattier and smoother followers, boats, three islands, four sea monsters, the Ska Bard Guild with a duet game, and seven purple secret boxes.",
+   "highlights": [
+    "Music pad (previous, pause, next, Lumen's lamp) beside the clock, with 7 generated tracks and no audio files",
+    "Lumen's lamp sits on you, switches on and off (L), and learns Lantern, Harbor Beam and Floodlight in towns 1, 2 and 3",
+    "Followers glide instead of drifting and each has 18 lines of their own (8, plus 4 for kinship, plus 6 for romance); attacks vary and crit",
+    "Sail from the Saltby Pier: a Little Rowboat in every bag, a Skiff and a Sloop to build",
+    "Three islands (Isla Brisa, Cayo Coral, Port Marisol) with 12 chests",
+    "Foamies, a Sea Serpent after 6 pm, peaceful Mermaids and the Giant Kraken near the sunken ship",
+    "Talk to a mermaid to learn Mermaid's Hush, a two hour calm (the Kraken ignores it)",
+    "Ska Bard Guild, six very different bards, a Music skill, instruments, songs and a duet game",
+    "Seven purple plastic secret boxes with six unique weapons, found by rumors and Lumen's purple pulse",
+    "A knockout now wakes you at the last place you slept",
+    "Old saves keep working"
+   ],
+   "screenshots": [
+    "pier.jpg",
+    "sea-kraken.jpg",
+    "port-marisol.jpg",
+    "duet.jpg",
+    "music-page.jpg",
+    "secret-box.jpg",
+    "followers-chatter.jpg",
+    "phone-sea.jpg",
+    "phone-music.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.9",
    "name": "Followers, Companions and Menus",
    "date": "2026-12-03",

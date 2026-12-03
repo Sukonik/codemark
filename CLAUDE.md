@@ -52,8 +52,9 @@ Live: https://sukonik.github.io/codemark/ · Lore: https://github.com/Sukonik/Ru
 | `js/world.js` | Phaser scene: map, movement, gathering, combat, NPCs, light |
 | `js/ui.js` | DOM UI: title, crest creator, HUD, dialog, menus, shops |
 | `js/crest.js` | Crest data → SVG |
-| `js/controls.js` | Keyboard bindings (Z magic, X weapon, C build, F followers, K/I custom), saved in `S.controls` |
+| `js/controls.js` | Keyboard bindings (Z magic, X weapon, C build, F followers, L Lumen's lamp, M music, K/I custom), saved in `S.controls` |
 | `js/terminal.js` | The Terminal: allowlisted commands, no eval, no network |
+| `js/music.js` | Generated soundtrack (WebAudio, tracks from `data/music.json`), the floating music pad, scene-following tracks |
 | `js/royal.js` + `css/royal.css` | CodeMark Royal UI: tokens, `r-*` components, accessible tabs and dialog (plain CSS and JS; see `docs/royal-ui.md`) |
 | `js/textures.js` | All sprites drawn in code (swap for real art under the same keys) |
 

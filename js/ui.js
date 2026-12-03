@@ -6,6 +6,7 @@ import * as C from './controls.js';
 import { runCommand } from './terminal.js';
 import { VERSION, VERSION_NAME, ARCHIVE, VERSIONS_URL } from './version.js';
 import { weaponIconURL } from './textures.js';
+import * as Music from './music.js';
 import { initPress, wireTabs, dialogOpen, dialogClose } from './royal.js';
 
 const $ = id => document.getElementById(id);
@@ -122,7 +123,7 @@ export function startHud() {
   $('sheetClose').onclick = closeSheet;
   $('sheet').onclick = e => { if (e.target.id === 'sheet') closeSheet(); };
   $('dialog').onclick = () => advanceDialog();
-  setupJoystick();
+  setupJoystick(); wireMusicPad(); Music.arm();
   refreshHud();
 }
 export function refreshHud() {
@@ -141,6 +142,21 @@ export function refreshMana() {
   const b = $('btnCast'), S = G.S; if (!b || !S) return;
   b.hidden = !S.magic.known.length;
   $('manaTxt').textContent = Math.floor(S.mana);
+}
+export function refreshMusicPad() {
+  if (!G.S) return; const m = G.S.music, on = m.on && G.S.audio.soundtrack !== false, l = G.S.familiar.lamp, t = Music.current();
+  const pl = $('mpPlay'); if (!pl) return;
+  pl.innerHTML = on ? '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.500l13 7.500-13 7.500z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+  pl.classList.toggle('off', !on); $('mpLamp').classList.toggle('on', l?.on !== false);
+  $('mpName').textContent = t ? t.name : ''; $('musicPad').title = t ? `Now playing: ${t.name} (${t.mood})` : '';
+}
+export function wireMusicPad() {
+  const q = id => $(id); if (!q('mpPlay')) return;
+  q('mpPlay').onclick = () => Music.toggle(); q('mpNext').onclick = () => Music.next(); q('mpPrev').onclick = () => Music.prev();
+  q('mpLamp').onclick = () => { const on = G.lampToggle(); toast(on ? 'Lumen: light on' : 'Lumen: light off'); refreshMusicPad(); };
+  for (const b of document.querySelectorAll('.mp-btn')) b.addEventListener('pointerdown', e => e.stopPropagation());
+  G.on(t => { if (t === 'music' || t === 'inv' || t === 'load' || t === 'addon-settings') refreshMusicPad(); });
+  refreshMusicPad();
 }
 export function refreshClock() { $('hudClock').innerHTML = `<span class="d">Day ${G.S.time.day}</span>${G.clock()}`; }
 export function refreshQuest() {
@@ -406,7 +422,19 @@ function renderCompanions() {
   return `<ul class="list"><li class="row"><span class="orb"></span><span class="grow"><b>${esc(S.familiar.name)}</b><small>${S.flags.lumenOrigin ? 'LUMEN-FAMILIAR v1.0, made by Jonathan "Jon" Saphir' : 'A small light that follows you'}${form?.name ? ' · ' + esc(form.name) : ''}</small></span></li></ul>
     <h3 class="section">Memories</h3>
     ${mems.length ? `<ul class="list">${mems.map(m => `<li class="row"><span class="grow"><b>${esc(m.title)}</b><small>${esc(m.text)}</small></span></li>`).join('')}</ul>` : '<p class="empty">Lumen does not remember much yet.</p>'}
+    <h3 class="section">Lamp</h3>${lampHtml()}
     <h3 class="section">Followers</h3><p>Tova, Orrin, Ines and Kaia can travel with you. Press F, or open People > Followers.</p>`;
+}
+function lampHtml() {
+  const l = G.S.familiar.lamp, key = C.keyLabel(G.S.controls.keys.lamp) || 'unbound';
+  return `<p>${esc(G.D.familiar.lamp.intro.replace('Press L', 'Press ' + key))}</p><p><button data-lamp="toggle" class="primary">${l.on ? 'Light on (tap to switch off)' : 'Light off (tap to switch on)'}</button></p>
+    <ul class="list">${G.lampModes().map(m => { const known = l.known.includes(m.id), cur = l.mode === m.id;
+      return `<li class="row"><span class="grow"><b>${esc(m.name)}${cur ? ' (active)' : ''}</b><small>${known ? `Radius ${m.light}` : 'Lumen learns this in ' + esc(G.D.world.places.find(p => p.id === m.unlock)?.name || 'a town')}</small></span>${known && !cur ? `<button data-lamp="${m.id}">Use</button>` : ''}</li>`; }).join('')}</ul>`;
+}
+function bindCompanions(body) {
+  body.onclick = e => { const b = e.target.closest('[data-lamp]'); if (!b) return;
+    if (b.dataset.lamp === 'toggle') G.lampToggle(); else { G.S.familiar.lamp.mode = b.dataset.lamp; G.S.familiar.lamp.on = true; G.emit('inv'); G.autosave(); }
+    refreshMusicPad(); renderSheet(); };
 }
 
 // One-time Light/Dark question. Closing the sheet asks again later.
@@ -438,6 +466,8 @@ export function openTab(id) {
 }
 export function hotkey(r) {
   if (r.id === 'followers') return G.followersOn() ? openMenu('followers') : toast('Followers is switched off in Menu > System > AddOns.');
+  if (r.id === 'lamp') { const on = G.lampToggle(); return toast(on ? 'Lumen: light on' : 'Lumen: light off'); }
+  if (r.id === 'music') return Music.toggle();
   if (r.id === 'build') return openConstruction();
   if (r.id === 'wheel') return openWheel();
   if (r.id === 'enhance') return openEnhance();
@@ -452,7 +482,7 @@ export function hotkey(r) {
 // The main menu. Groups first, then the pages in each group (CodeMark Royal UI two-level tabs).
 // Adding a page is one line here; hotkeys and openTab read this same list.
 const MENU = [
-  { id: 'hero', label: 'Hero', pages: ['skills', 'crest', 'profile'] },
+  { id: 'hero', label: 'Hero', pages: ['skills', 'crest', 'profile', 'music'] },
   { id: 'gear', label: 'Gear', pages: ['bag', 'weapons', 'enh', 'buffs'] },
   { id: 'world', label: 'World', pages: ['quests', 'land', 'guilds', 'log'] },
   { id: 'people', label: 'People', pages: ['followers', 'companions', 'markbook', 'phone'] },
@@ -474,7 +504,8 @@ export function openMenu(active) {
     { id: 'guilds', label: 'Guilds', render: renderGuilds },
     { id: 'log', label: 'Log', render: renderLog },
     { id: 'followers', label: 'Followers', render: renderFollowers, bind: bindFollowers, on: G.followersOn() },
-    { id: 'companions', label: 'Companions', render: renderCompanions, on: jd },
+    { id: 'companions', label: 'Companions', render: renderCompanions, bind: bindCompanions, on: jd },
+    { id: 'music', label: 'Music', render: renderMusic, bind: bindMusic },
     { id: 'markbook', label: 'MarkBook', render: renderMarkBook, bind: bindMarkBook },
     { id: 'phone', label: 'Phone', render: renderPhone, bind: bindPhone, on: jd },
     { id: 'save', label: 'Save and Load', render: renderSave, bind: bindSave },
@@ -637,8 +668,10 @@ function renderQuests() {
   }).join('');
   const love = G.D.followers.followers.filter(f => G.S.followers.quests[f.quest.id]).map(f => { const st = G.S.followers.quests[f.quest.id], q = f.quest;
     return `<li class="row"><span class="grow"><b>${esc(q.title)}</b><small>${st.done ? 'Complete' : st.step === 0 ? esc(G.npcInfo(f.id).name) + ' has something to ask. Open Followers (F).' : st.step === 1 ? esc(q.clue) : 'Take ' + esc(q.itemName) + ' back to ' + esc(G.npcInfo(f.id).name.split(' ')[0]) + '.'}</small></span></li>`; }).join('');
-  if (love) return `<ul class="list">${rows}${love}</ul>`;
-  return rows ? `<ul class="list">${rows}</ul>` : `<p class="empty">No quests yet. The world will offer them when you've made a name for yourself.</p>`;
+  const sc = G.secretCount(), found = G.secretBoxes().filter(b => G.secretFound(b.id));
+  const treasure = `<h3 class="section">Secret treasure</h3><p>Purple plastic boxes are hidden in every large region. None are on any map. Lumen glows purple when you are close. Inns pass along rumors. Found: ${sc.found} of ${sc.total}.</p>${found.length ? `<ul class="list">${found.map(b => `<li class="row"><span class="grow"><b>${esc(G.D.world.places.find(p => p.id === b.place)?.name || b.place)}</b><small>Found on day ${G.S.secrets.found[b.id].day}</small></span></li>`).join('')}</ul>` : ''}`;
+  if (love) return `<ul class="list">${rows}${love}</ul>${treasure}`;
+  return (rows ? `<ul class="list">${rows}</ul>` : `<p class="empty">No quests yet. The world will offer them when you've made a name for yourself.</p>`) + treasure;
 }
 function renderCrest() {
   const S = G.S, cfg = G.D.crest.box, owned = new Set(S.crestBox.awards);
@@ -765,7 +798,7 @@ export function openShop(kind) {
         }
       }
     },
-  }, ...(cfg.rooms ? [roomsTab(kind, cfg)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab()] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
 }
 // A blacksmith: every guild weapon for coin, and a note on which guild it belongs to.
 export function openForge(id) {
@@ -941,7 +974,7 @@ export function openGuild(id, bld) {
         ${(bld?.lines || []).map(l => `<p class="note">${esc(l)}</p>`).join('')}`;
     },
     bind: body => body.onclick = e => { if (e.target.closest('#gJoin')) { if (G.joinGuild(id)) { toast(`Welcome to ${g.name}`, 'good big'); refreshHud(); } renderSheet(); } },
-  }, ...(g.weaponId ? [{
+  }, ...(g.stage ? [stageTab()] : []), ...(g.weaponId ? [{
     id: 'armory', label: 'Armory',
     render: () => {
       const w = G.weaponDef(g.weaponId), own = G.S.weapons.includes(g.weaponId), why = G.armoryWhy(id);
@@ -1080,3 +1113,117 @@ function renderSettings() {
     <p class="note">These are saved with this device's game. A change applies right away.</p>`;
 }
 function bindSettings(body) { body.onchange = e => { const k = e.target.dataset.pref; if (!k) return; G.setPref(k, e.target.checked); renderSheet(); }; }
+
+// ---------- v0.10: Music page, rumors, the pier, bards and the duet ----------
+function rumorsTab() {
+  return { id: 'rumors', label: 'Rumors', render: () => {
+    const open = G.secretRumors(), day = G.S.time.day, pick = open.length ? [open[day % open.length], open[(day + 3) % open.length]].filter((r, i, a) => a.findIndex(x => x.id === r.id) === i) : [];
+    return `<p>Overheard at the bar. Nobody agrees on the details.</p>${pick.length ? `<ul class="list">${pick.map(r => `<li class="row"><span class="grow"><small>${esc(r.text)}</small></span></li>`).join('')}</ul>` : '<p class="empty">No rumors left. You have found every purple box, or the gossip has dried up.</p>'}<p class="note">Different rumors on different days. Found ${G.secretCount().found} of ${G.secretCount().total}.</p>`;
+  } };
+}
+function renderMusic() {
+  const S = G.S, m = S.music, t = Music.current(), tracks = G.D.music.tracks, B = S.bards, on = m.on && S.audio.soundtrack !== false;
+  const bardsHtml = G.bardsOn() ? `<h3 class="section">Bards</h3><p>Music level ${G.skillLevel('music')}. Play duets with bards on the islands. The Ska Bard Guild in Port Marisol sells instruments.</p>
+    <ul class="list">${G.D.bards.instruments.filter(i => S.inv[i.id] > 0).map(i => `<li class="row"><span class="grow"><b>${esc(i.name)}${B.instrument === i.id ? ' (in hand)' : ''}</b><small>${esc(i.blurb)}</small></span>${B.instrument === i.id ? '' : `<button data-inst="${i.id}">Use</button>`}</li>`).join('') || '<li class="row"><small>No instrument yet. You can still hum along.</small></li>'}</ul>
+    <h3 class="section">Songs</h3>${B.songs.length ? `<ul class="list">${B.songs.map(id => { const so = G.D.bards.songs.find(x => x.id === id), act = G.songBuffLeft(); return `<li class="row"><span class="grow"><b>${esc(so.name)}</b><small>${esc(so.text)}${act && act.song.id === id ? ` · ${act.minutes} min left` : ''}</small></span><button data-song="${id}">Play</button></li>`; }).join('')}</ul>` : '<p class="empty">Play a good duet (70% or better) to learn songs.</p>'}` : '';
+  return `<ul class="list"><li class="row"><span class="grow"><b>${esc(t.name)}</b><small>${esc(t.mood)} · ${on ? 'playing' : 'paused'}</small></span>
+      <button data-mu="prev" aria-label="Previous track">Prev</button><button data-mu="toggle" class="primary">${on ? 'Pause' : 'Play'}</button><button data-mu="next" aria-label="Next track">Next</button></li></ul>
+    <p><label><input type="checkbox" data-mu="auto" ${m.auto ? 'checked' : ''}> Follow the scene (town, road, night, sea)</label></p>
+    <p><label>Volume <input type="range" min="0" max="100" value="${Math.round((m.volume ?? 1) * 100)}" data-mu="vol"></label></p>
+    <h3 class="section">Tracks</h3><ul class="list">${tracks.map(x => `<li class="row"><span class="grow"><b>${esc(x.name)}${x.id === t.id ? ' (now)' : ''}</b><small>${esc(x.mood)}</small></span><button data-mu="pick" data-id="${x.id}">Play</button></li>`).join('')}</ul>
+    <p class="note">The soundtrack is made in your browser, so it costs no download. Turn it off any time in System > AddOns. Press ${esc(C.keyLabel(S.controls.keys.music) || 'the pad')} to pause.</p>${bardsHtml}`;
+}
+function bindMusic(body) {
+  body.onclick = e => {
+    const b = e.target.closest('[data-mu],[data-inst],[data-song]'); if (!b || b.dataset.mu === 'vol') return;
+    if (b.dataset.inst) G.equipInstrument(b.dataset.inst);
+    else if (b.dataset.song) { if (G.playSong(b.dataset.song)) toast(`Playing ${G.D.bards.songs.find(x => x.id === b.dataset.song).name}`, 'good'); }
+    else { const a = b.dataset.mu; if (a === 'prev') Music.prev(); else if (a === 'next') Music.next(); else if (a === 'toggle') Music.toggle(); else if (a === 'pick') Music.pick(b.dataset.id); else if (a === 'auto') Music.setAuto(b.checked); }
+    refreshMusicPad(); if (b.dataset.mu !== 'auto') renderSheet();
+  };
+  body.oninput = e => { const r = e.target.closest('[data-mu="vol"]'); if (r) Music.setVolume(r.value / 100); };
+}
+// The pier: fish, sail, or open the boatyard.
+export function openDock(dock, api) {
+  const rod = G.S.inv[G.D.items.fishing.rod] > 0;
+  openSheet(dock.name, [{
+    id: 'pier', label: 'Pier',
+    render: () => `<p>${esc(G.D.boats.sailHint)}</p><ul class="list">
+      <li class="row"><span class="grow"><b>Fish</b><small>${rod ? 'Cast from the pier. Keep pressing the action button.' : 'You need a fishing rod from Calderon\'s Fish Market.'}</small></span><button data-d="fish" ${rod ? '' : 'disabled'}>Fish</button></li>
+      <li class="row"><span class="grow"><b>Sail</b><small>${esc(G.activeBoat().name)}: speed x${G.activeBoat().speed}${G.activeBoat().reduce ? `, soaks up ${Math.round(G.activeBoat().reduce * 100)}% of monster hits` : ''}</small></span><button data-d="sail" class="primary">Set sail</button></li></ul>
+      <p class="note">Beware the sea: Foamies by day, a Sea Serpent after 6 pm, the Giant Kraken from 3 pm near the sunken ship. Mermaids are peaceful unless you strike them.</p>`,
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; closeSheet(); if (b.dataset.d === 'fish') api.fish(); else api.sail(dock); },
+  }, {
+    id: 'yard', label: 'Boatyard',
+    render: () => `<p>Nils Ottar and a few dockhands will build you a bigger boat from materials.</p><ul class="list">${G.boatDefs().map(bt => { const why = G.boatWhy(bt.id), own = G.S.boat.owned.includes(bt.id), use = G.activeBoat().id === bt.id;
+      return `<li class="row"><span class="grow"><b>${esc(bt.name)}${use ? ' (in use)' : ''}</b><small>${esc(bt.blurb)}${bt.needs ? '<br>Needs ' + Object.entries(bt.needs).map(([k, n]) => `${n} ${G.item(k).name}`).join(', ') : ''}${!own && why ? '<br>' + esc(why) : ''}</small></span>
+        ${own ? (use ? '' : `<button data-b="use" data-id="${bt.id}">Use</button>`) : `<button data-b="build" data-id="${bt.id}" ${why ? 'disabled' : ''}>Build</button>`}</li>`; }).join('')}</ul>`,
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return;
+      if (b.dataset.b === 'build' && G.buildBoat(b.dataset.id)) toast(`Built the ${G.boatDef(b.dataset.id).name}`, 'gold big'); else if (b.dataset.b === 'use') G.chooseBoat(b.dataset.id);
+      renderSheet(); },
+  }]);
+}
+// A bard: chat (their own lines, traits and Kraken fear) and the duet.
+export function openBard(id) {
+  const bd = G.bardDef(id), n = G.npcInfo(id), talk = G.D.bards.talk[id]; let li = 0;
+  openSheet(n.name, [{
+    id: 'chat', label: 'Chat',
+    render: () => { const night = G.hourNow() >= 15 || G.hourNow() < 6;
+      return `<p><b>${esc(n.role)}</b> · ${esc(n.where)}</p><p>“${esc(talk.lines[li % talk.lines.length])}”</p>${night && G.S.sea.krakenSeen ? `<p class="note">“${esc(talk.fear)}”</p>` : ''}
+        <ul class="list"><li class="row"><span class="grow"><b>Style</b><small>${esc(bd.tempo)} tempo (${bd.bpm} bpm) · plays ${esc(bd.instrument)} · ${esc(bd.mood)}</small></span></li>
+        <li class="row"><span class="grow"><b>Nerve</b><small>${'●'.repeat(bd.courage)}${'○'.repeat(5 - bd.courage)} around the Kraken</small></span></li>
+        <li class="row"><span class="grow"><b>Quirk</b><small>${esc(bd.quirk)}</small></span></li></ul><p><button data-c="next">Say something else</button></p>`; },
+    bind: body => body.onclick = e => { if (e.target.closest('[data-c]')) { li++; renderSheet(); } },
+  }, ...(G.bardsOn() ? [{
+    id: 'duet', label: 'Duet',
+    render: () => { const su = G.duetSetup(id), ready = G.bardReady(id), best = G.S.bards.best[id];
+      return `<p>Play off-beat with ${esc(n.name.split(' ')[0])}. Tap Skank (or Space) when the needle crosses a marker.</p><ul class="list">
+        <li class="row"><span class="grow"><b>Tempo</b><small>${su.bpm} bpm · groove window ${su.windowMs} ms</small></span></li>
+        <li class="row"><span class="grow"><b>Instrument</b><small>${su.instrument ? esc(su.instrument.name) : 'None. You hum along (smaller tips).'}</small></span></li>
+        ${best ? `<li class="row"><span class="grow"><b>Best score</b><small>${best}%</small></span></li>` : ''}</ul>
+        <div id="duetArea"><p><button class="primary" id="duetGo" ${ready ? '' : 'disabled'}>${ready ? 'Start duet' : 'They need a break (come back later)'}</button></p></div>`; },
+    bind: body => { body.onclick = e => { if (e.target.closest('#duetGo')) startDuet(id, body.querySelector('#duetArea')); }; },
+  }] : [])]);
+}
+let duet = null;
+function startDuet(id, area) {
+  const su = G.duetSetup(id), beat = 60000 / su.bpm, N = su.beats, dur = N * beat, lead = 1200;
+  const marks = Array.from({ length: N }, (_, i) => ({ t: lead + i * beat + beat / 2, hit: null }));
+  area.innerHTML = `<div class="duet-lane" style="position:relative;height:46px;background:#0d1310;border:1px solid #ffffff22;border-radius:10px;overflow:hidden;margin:8px 0">
+    ${marks.map((m, i) => `<i data-m="${i}" style="position:absolute;top:8px;left:${(m.t / (lead + dur)) * 100}%;width:14px;height:30px;margin-left:-7px;border-radius:7px;background:#ffd36a;opacity:.85"></i>`).join('')}
+    <b id="duetNeedle" style="position:absolute;top:0;bottom:0;left:0;width:3px;background:#fff"></b></div>
+    <p><button class="primary" id="duetHit" style="width:100%;padding:16px;font-size:1.1em">Skank!</button></p><p id="duetMsg" class="note">Get ready...</p>`;
+  const t0 = performance.now(); let done = false, perfect = 0, good = 0;
+  const hit = () => {
+    if (done) return; const now = performance.now() - t0; Music.blip(660, 0.05);
+    let best = null, bd = 1e9; for (const m of marks) if (m.hit === null && Math.abs(m.t - now) < bd) { bd = Math.abs(m.t - now); best = m; }
+    if (!best || bd > su.windowMs * 1.6) { $('duetMsg').textContent = 'Off the groove'; return; }
+    best.hit = bd <= su.windowMs * 0.4 ? 'perfect' : bd <= su.windowMs ? 'good' : 'miss';
+    const el = area.querySelector(`[data-m="${marks.indexOf(best)}"]`); if (el) el.style.background = best.hit === 'perfect' ? '#7be07b' : best.hit === 'good' ? '#9fd8ee' : '#e0574a';
+    if (best.hit === 'perfect') perfect++; else if (best.hit === 'good') good++;
+    $('duetMsg').textContent = best.hit === 'perfect' ? 'Perfect!' : best.hit === 'good' ? 'Good' : 'Late';
+  };
+  const key = e => { if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); e.stopPropagation(); if (e.type === 'keydown' && !e.repeat) hit(); } };
+  const tick = () => {
+    if (done) return; const now = performance.now() - t0;
+    const nd = $('duetNeedle'); if (!nd) { stop(); return; }
+    nd.style.left = Math.min(100, now / (lead + dur) * 100) + '%';
+    if (now >= lead + dur + su.windowMs) { finish(); return; }
+    duet.raf = requestAnimationFrame(tick);
+  };
+  const stop = () => { done = true; cancelAnimationFrame(duet?.raf); document.removeEventListener('keydown', key, true); document.removeEventListener('keyup', key, true); };
+  const finish = () => {
+    stop(); const r = G.finishDuet(id, perfect, good, N); refreshHud();
+    area.innerHTML = `<h3 class="section">${Math.round(r.score * 100)}%</h3><p>${perfect} perfect, ${good} good, ${N - perfect - good} missed. Tips: ${r.tips} gold.${r.gain ? ` +${r.gain} ♥` : ''}</p>${r.learned ? `<p class="note">${esc(G.npcInfo(id).name.split(' ')[0])} taught you a song: <b>${esc(r.learned.name)}</b>. Play it from Hero > Music.</p>` : ''}<p><button id="duetDone">Done</button></p>`;
+    area.querySelector('#duetDone').onclick = () => renderSheet();
+  };
+  area.querySelector('#duetHit').onpointerdown = e => { e.preventDefault(); hit(); };
+  document.addEventListener('keydown', key, true); document.addEventListener('keyup', key, true);
+  duet = { raf: requestAnimationFrame(tick) };
+}
+// The Ska Bard Guild's Stage tab: instruments for sale.
+function stageTab() {
+  return { id: 'stage', label: 'Instruments', render: () => `<p>Maribel keeps the instruments on the back wall. Members only.</p><ul class="list">${G.D.bards.instruments.map(i => { const own = G.S.inv[i.id] > 0, why = own ? '' : G.S.guilds.ska_bards ? (G.skillLevel('music') < i.level ? `Music level ${i.level}` : G.S.gold < i.price ? `${i.price} gold` : '') : 'Members only';
+      return `<li class="row"><span class="grow"><b>${esc(i.name)}</b><small>${esc(i.blurb)} · ${i.price} gold${i.level > 1 ? ` · Music ${i.level}` : ''}</small></span>${own ? '<span class="num">Owned</span>' : `<button data-ins="${i.id}" ${why ? 'disabled' : ''}>${why ? esc(why) : 'Buy'}</button>`}</li>`; }).join('')}</ul>`,
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-ins]'); if (b) { const w = G.buyInstrument(b.dataset.ins); if (w) toast(w); else { toast('Bought ' + G.instrumentDef(b.dataset.ins).name, 'good'); refreshHud(); } renderSheet(); } } };
+}
