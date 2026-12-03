@@ -1,0 +1,71 @@
+{
+ "note": "Buff kinds. value = min(max, base + step x enchant level). Weapons and gear point at a kind; numbers can be overridden per item.",
+ "kinds": {
+  "heal": {
+   "name": "Mending",
+   "text": "Heals {v} health on each hit",
+   "base": 1,
+   "step": 1,
+   "max": 10,
+   "unit": "hp"
+  },
+  "stun": {
+   "name": "Stunning",
+   "text": "{c}% chance on a hit to stun enemies for {v} seconds",
+   "base": 5,
+   "step": 1,
+   "max": 10,
+   "chance": 20,
+   "unit": "s"
+  },
+  "resist": {
+   "name": "Hardy",
+   "text": "Take {v}% less damage",
+   "base": 5,
+   "step": 2,
+   "max": 40,
+   "unit": "%"
+  },
+  "poisonResist": {
+   "name": "Antidote",
+   "text": "Take {v}% less poison damage (poison arrives in a later update)",
+   "base": 10,
+   "step": 5,
+   "max": 80,
+   "unit": "%"
+  },
+  "lifesteal": {
+   "name": "Leech",
+   "text": "Heal {v}% of the damage you deal",
+   "base": 10,
+   "step": 3,
+   "max": 40,
+   "unit": "%"
+  },
+  "thorns": {
+   "name": "Thorns",
+   "text": "Reflect {v}% of the damage you take",
+   "base": 20,
+   "step": 5,
+   "max": 60,
+   "unit": "%"
+  },
+  "luck": {
+   "name": "Lucky",
+   "text": "{v}% better odds on drops",
+   "base": 10,
+   "step": 4,
+   "max": 50,
+   "unit": "%"
+  }
+ },
+ "random": [
+  "resist",
+  "heal",
+  "poisonResist",
+  "stun",
+  "lifesteal",
+  "thorns",
+  "luck"
+ ]
+}

@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.10.3",
+   "name": "Lamp, Follower Settings and Boat Button",
+   "date": "2026-12-04",
+   "commit": "42dce8d",
+   "summary": "Lumen's lamp gets its own page with a steadier Simple style and a Reset button, followers get distance and talk settings, and a Boat button appears when you stand by the water.",
+   "highlights": [
+    "Menu > Hero > Lamp: on and off, modes, Soft or Simple light style, Reset the light",
+    "Follower settings: Snug, Medium or Far behind you; talk Often, When spoken to, or Not at all; a Talk button on each card",
+    "Boat button appears next to open water (and becomes Land the boat while sailing); shore menu to sail, fish or switch boats"
+   ],
+   "screenshots": [
+    "boat-button.jpg",
+    "lamp-page.jpg",
+    "follower-settings.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.10.2",
    "name": "Phone Quick Menu",
    "date": "2026-12-04",
