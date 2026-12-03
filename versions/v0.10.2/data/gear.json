@@ -1,0 +1,110 @@
+{
+ "note": "Armor and jewelry. defense is a percent of damage blocked. stat is what a jewelry piece adds. Buffs are rolled when you first get the piece.",
+ "gear": [
+  {
+   "id": "padded_vest",
+   "name": "Padded Vest",
+   "slot": "armor",
+   "tier": "ok",
+   "defense": 10,
+   "price": 30,
+   "color": "#8a6a46"
+  },
+  {
+   "id": "hide_jerkin",
+   "name": "Hide Jerkin",
+   "slot": "armor",
+   "tier": "ok",
+   "defense": 15,
+   "price": 60,
+   "color": "#7a5a3a"
+  },
+  {
+   "id": "rangers_coat",
+   "name": "Ranger's Coat",
+   "slot": "armor",
+   "tier": "epic",
+   "defense": 25,
+   "color": "#3f6a4a"
+  },
+  {
+   "id": "cairn_plate",
+   "name": "Cairn Plate",
+   "slot": "armor",
+   "tier": "super",
+   "defense": 40,
+   "color": "#aab4be"
+  },
+  {
+   "id": "copper_ring",
+   "name": "Copper Ring",
+   "slot": "jewelry",
+   "tier": "ok",
+   "stat": {
+    "maxHp": 5
+   },
+   "color": "#c0763a"
+  },
+  {
+   "id": "silver_ring",
+   "name": "Silver Ring",
+   "slot": "jewelry",
+   "tier": "epic",
+   "stat": {
+    "maxHp": 10
+   },
+   "color": "#cfd6dc"
+  },
+  {
+   "id": "fang_amulet",
+   "name": "Fang Amulet",
+   "slot": "jewelry",
+   "tier": "epic",
+   "stat": {
+    "damage": 1
+   },
+   "color": "#e8e0c8"
+  },
+  {
+   "id": "sunstone_pendant",
+   "name": "Sunstone Pendant",
+   "slot": "jewelry",
+   "tier": "super",
+   "stat": {
+    "maxHp": 10,
+    "damage": 1
+   },
+   "color": "#ffcf4a"
+  },
+  {
+   "id": "orrins_copper_rule",
+   "name": "Orrin's Copper Rule",
+   "slot": "jewelry",
+   "tier": "super",
+   "stat": {
+    "maxHp": 8,
+    "damage": 1
+   },
+   "color": "#c0763a",
+   "source": {
+    "kind": "quest",
+    "hint": "Orrin's romance quest"
+   }
+  },
+  {
+   "id": "wayfinders_compass",
+   "name": "Wayfinder's Compass",
+   "slot": "jewelry",
+   "tier": "super",
+   "stat": {
+    "maxHp": 6,
+    "damage": 2
+   },
+   "color": "#7fc4d6",
+   "source": {
+    "kind": "quest",
+    "hint": "Ines's romance quest"
+   }
+  }
+ ]
+}

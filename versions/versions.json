@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "v0.10.2",
+   "name": "Phone Quick Menu",
+   "date": "2026-12-04",
+   "commit": "e9adf25",
+   "summary": "On phones the Menu button drops a quick list (Bag, Skills, Quests, Followers, Music, Phone, Terminal, Save, Settings, All menus), and Save, Phone and Terminal fold into it so the top bar stays clear.",
+   "highlights": [
+    "Menu button opens a quick dropdown on screens 640px wide or less",
+    "Save, Phone and Terminal buttons fold into the list on phones; desktop and iPad keep the buttons",
+    "Closes on a tap outside, Esc, or picking an item"
+   ],
+   "screenshots": [
+    "quick-menu.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.10.1",
    "name": "Terminal and Phone Buttons",
    "date": "2026-12-04",

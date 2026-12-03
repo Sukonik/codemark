@@ -39,7 +39,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.10.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.10.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.10.2** Phone Quick Menu | 2026-12-04 | Menu button drops a quick list on phones; Save, Phone and Terminal fold into it | [Play](https://sukonik.github.io/codemark/versions/v0.10.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.2/m/) | [e9adf25](https://github.com/Sukonik/codemark/tree/e9adf25) |
 | **v0.10.1** Terminal and Phone Buttons | 2026-12-04 | Terminal and Phone buttons beside Save, JumpDrive menu group, extra follower lines, regional sounds, README guides for Bards music files, Followers and Settings | [Play](https://sukonik.github.io/codemark/versions/v0.10.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.1/m/) | [f7a73bc](https://github.com/Sukonik/codemark/tree/f7a73bc) |
 | **v0.10** Secret Treasure, Bards, Music, Islands and Boats | 2026-12-04 | Music pad and generated soundtrack, Lumen's lamp, chattier followers, boats, three islands, four sea monsters, the Ska Bard Guild, seven purple secret boxes | [Play](https://sukonik.github.io/codemark/versions/v0.10/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10/m/) | [3cd760c](https://github.com/Sukonik/codemark/tree/3cd760c) |
 | **v0.9** Followers, Companions and Menus | 2026-12-03 | Tova, Orrin, Ines and Kaia as followers, kinship and romance, a two-level menu with one-tap Save and Load, the guild Armory | [Play](https://sukonik.github.io/codemark/versions/v0.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.9/m/) | [5ca1419](https://github.com/Sukonik/codemark/tree/5ca1419) |
@@ -55,6 +56,10 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.10.2 · Phone Quick Menu
+
+<img src="docs/screenshots/v0.10.2/quick-menu.jpg" alt="The phone quick menu" width="260">
 
 ### v0.10.1 · Terminal and Phone Buttons
 
@@ -507,11 +512,11 @@ Saving and sharing (link, code or file) live under Menu > Save. Music has its ow
 
 ## Terminal and Phone
 
-Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to Save: **Terminal** and **Phone**. The Phone also has a Terminal app, so you can reach it from either place. On a phone-sized screen the two buttons sit on their own row under the music pad. Both live in Menu > JumpDrive, and K can open the Terminal if you bound it in Controls. Terminal commands are still an allowlist with no network and no `eval`.
+Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to Save: **Terminal** and **Phone**. The Phone also has a Terminal app, so you can reach it from either place. On a phone-sized screen (640px or less) Save, Phone and Terminal fold into the Menu button's quick list instead, and the full menu is its last row. Both live in Menu > JumpDrive, and K can open the Terminal if you bound it in Controls. Terminal commands are still an allowlist with no network and no `eval`.
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.10.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.10.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

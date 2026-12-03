@@ -112,7 +112,9 @@ export function startHud() {
   }
   refreshHint();
   initPress(); $('toasts').setAttribute('role', 'status');
-  $('btnMenu').onclick = () => openMenu('skills');
+  $('btnMenu').onclick = () => { if (matchMedia('(max-width:640px)').matches) toggleQuick(); else openMenu('skills'); };
+  document.addEventListener('pointerdown', e => { if (!$('quickMenu').hidden && !e.target.closest('#quickMenu,#btnMenu')) closeQuick(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('quickMenu').hidden) { closeQuick(); $('btnMenu').focus(); } });
   $('btnSave').onclick = () => openMenu('save');
   $('btnTerm').onclick = () => openMenu('terminal');
   $('btnPhone').onclick = () => openMenu('phone');
@@ -285,6 +287,20 @@ G.on(type => { if (sheet && !['terminal', 'controls'].includes(sheet.active) && 
 
 // ---------- menu ----------
 
+// Phone quick menu: the Menu button drops a short list of the places you use most (the full menu is the last row).
+const quickItems = () => {
+  const jd = G.hasJumpDrive();
+  return [['bag', 'Bag'], ['skills', 'Skills'], ['quests', 'Quests'], G.followersOn() && ['followers', 'Followers'], ['music', 'Music'],
+    jd && ['phone', 'Phone'], jd && ['terminal', 'Terminal'], ['save', 'Save and Load'], ['settings', 'Settings']].filter(Boolean);
+};
+function closeQuick() { const q = $('quickMenu'); q.hidden = true; $('btnMenu').setAttribute('aria-expanded', 'false'); }
+function toggleQuick() {
+  const q = $('quickMenu');
+  if (!q.hidden) return closeQuick();
+  q.innerHTML = quickItems().map(([id, t]) => `<button role="menuitem" data-q="${id}">${t}</button>`).join('') + '<button role="menuitem" data-q="all" class="all">All menus</button>';
+  q.onclick = e => { const b = e.target.closest('[data-q]'); if (!b) return; closeQuick(); openMenu(b.dataset.q === 'all' ? 'skills' : b.dataset.q); };
+  q.hidden = false; $('btnMenu').setAttribute('aria-expanded', 'true'); q.querySelector('button')?.focus();
+}
 // ---------- JumpDrive menus: Profile, Terminal, Phone, Companions ----------
 function renderProfile() {
   const S = G.S, p = S.profile, path = p.path ? G.pathInfo(p.path) : null;

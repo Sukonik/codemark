@@ -1,0 +1,1251 @@
+// DOM interface: title, crest creator, HUD, dialog, and sheet panels.
+// The Phaser scene only draws the world; anything with text lives here.
+import * as G from './state.js';
+import { crestSVG, ICONS } from './crest.js';
+import * as C from './controls.js';
+import { runCommand } from './terminal.js';
+import { VERSION, VERSION_NAME, ARCHIVE, VERSIONS_URL } from './version.js';
+import { weaponIconURL } from './textures.js';
+import * as Music from './music.js';
+import { initPress, wireTabs, dialogOpen, dialogClose } from './royal.js';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = (k, cls = '') => `<svg viewBox="0 0 100 100" class="${cls}" aria-hidden="true">${ICONS[k] || ''}</svg>`;
+const fill = t => String(t).replace(/\{house\}/g, G.S?.house || '').replace(/\{charge\}/g, (chargeName() || '').toLowerCase());
+const chargeName = () => G.D?.crest.charges.find(c => c.id === G.S?.crest.charge)?.name;
+
+export const UI = {
+  joy: { x: 0, y: 0 },
+  onAction: null,
+  cast: null,   // set by the world: cast(id) -> lines
+  handlers: {},
+  busy() { return !$('dialog').hidden || !$('sheet').hidden || !$('wheel').hidden; },
+};
+
+// ---------- title ----------
+export function showTitle(save, h) {
+  UI.handlers = { ...UI.handlers, ...h };
+  $('title').hidden = false; $('creator').hidden = true; $('hud').hidden = true;
+  const demo = { shape: 'heater', division: 'per-bend', c1: '#b3262d', c2: '#1d1d22', charge: 'star', marks: [] };
+  $('titleCrest').innerHTML = crestSVG(save ? save.crest : demo, { size: 128 });
+  $('titleButtons').innerHTML =
+    (save ? `<button class="primary" id="tContinue">Continue House ${esc(save.house)}<small class="stamp">${esc(G.saveStamp(save))}</small></button>` : '') +
+    `<button class="${save ? 'ghost' : 'primary'}" id="tNew">Found a new house</button>` +
+    `<button class="ghost" id="tImport">Load a save file</button>` +
+    `<p class="note">Single-player slice. Your save stays in this browser, and you can export it as a packet file any time.</p>` +
+    `<p class="note version-note">${ARCHIVE ? 'Archived ' : ''}${esc(VERSION)} · ${esc(VERSION_NAME)} · <a href="${VERSIONS_URL}">All versions</a></p>`;
+  if (save) $('tContinue').onclick = () => h.onContinue(save);
+  $('tNew').onclick = () => { if (!save || confirmInline($('tNew'), 'Start over? Tap again.')) showCreator(h.onNew); };
+  $('tImport').onclick = () => $('importFile').click();
+  $('importFile').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { h.onContinue(await G.parseImport(await f.text())); } catch (err) { $('tImport').textContent = err.message; }
+  };
+}
+// A save arrived by link or code: offer it first on the title screen.
+export function offerShared(state, h, hasLocal) {
+  const b = document.createElement('button');
+  b.className = 'primary'; b.id = 'tShared';
+  b.textContent = `Load House ${state.house}, ${G.saveStamp(state)}, from the link`;
+  b.onclick = () => {
+    if (hasLocal && !confirmInline(b, 'This replaces the save on this device. Tap again.')) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    h.onLoad(state);
+  };
+  $('titleButtons').prepend(b);
+}
+function confirmInline(btn, msg) {
+  if (btn.dataset.armed) return true;
+  btn.dataset.armed = 1; btn.textContent = msg; return false;
+}
+
+// ---------- crest creator ----------
+export function showCreator(onDone) {
+  const C = G.D.crest;
+  $('title').hidden = true; $('creator').hidden = false;
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const crest = { shape: 'heater', division: 'per-pale', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
+  const chips = (el, arr, key) => {
+    $(el).innerHTML = arr.map(v => `<button type="button" data-v="${v}" aria-pressed="${crest[key] === v}">${v.replace('-', ' ')}</button>`).join('');
+    $(el).onclick = e => { const b = e.target.closest('button'); if (b) { crest[key] = b.dataset.v; render(); } };
+  };
+  const swatch = (el, key) => {
+    $(el).innerHTML = C.tinctures.map(t => `<button type="button" data-v="${t.hex}" title="${t.name}" aria-label="${t.name}" style="background:${t.hex}" aria-pressed="${crest[key] === t.hex}"></button>`).join('');
+    $(el).onclick = e => { const b = e.target.closest('button'); if (b) { crest[key] = b.dataset.v; render(); } };
+  };
+  function render() {
+    chips('optShape', C.shapes, 'shape'); chips('optDivision', C.divisions, 'division');
+    swatch('optC1', 'c1'); swatch('optC2', 'c2');
+    $('optCharge').innerHTML = C.charges.map(c => `<button type="button" data-v="${c.id}" title="${c.name}" aria-label="${c.name}" aria-pressed="${crest.charge === c.id}">${icon(c.id)}</button>`).join('');
+    $('optCharge').onclick = e => { const b = e.target.closest('button'); if (b) { crest.charge = b.dataset.v; render(); } };
+    $('crestPreview').innerHTML = crestSVG(crest, { size: 240, title: 'Your crest' });
+    const t = h => C.tinctures.find(x => x.hex === h)?.name || '';
+    const ch = C.charges.find(c => c.id === crest.charge).name;
+    $('crestBlazon').textContent = crest.division === 'plain'
+      ? `${t(crest.c1)}, a ${ch.toLowerCase()}.`
+      : `${t(crest.c1)} and ${t(crest.c2).toLowerCase()}, ${crest.division.replace('-', ' ')}, a ${ch.toLowerCase()}.`;
+  }
+  $('btnRandom').onclick = () => {
+    crest.shape = pick(C.shapes); crest.division = pick(C.divisions); crest.charge = pick(C.charges).id;
+    crest.c1 = pick(C.tinctures).hex; do { crest.c2 = pick(C.tinctures).hex; } while (crest.c2 === crest.c1);
+    render();
+  };
+  $('creatorForm').onsubmit = e => {
+    e.preventDefault();
+    const house = $('fHouse').value.trim() || 'Nameless', hero = $('fHero').value.trim() || 'Wanderer';
+    $('creator').hidden = true;
+    onDone(house, hero, { ...crest }, $('fOrigin').value);
+  };
+  render();
+}
+
+// ---------- HUD ----------
+let lumenTimer = 0;
+export function startHud() {
+  $('title').hidden = true; $('creator').hidden = true; $('hud').hidden = false;
+  const touch = document.body.classList.contains('mobile') || matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+  document.body.classList.toggle('touch', touch);
+  if (!$('keyhint')) {
+    const k = document.createElement('div'); k.id = 'keyhint'; k.className = 'keyhint';
+    $('hud').appendChild(k);
+  }
+  refreshHint();
+  initPress(); $('toasts').setAttribute('role', 'status');
+  $('btnMenu').onclick = () => { if (matchMedia('(max-width:640px)').matches) toggleQuick(); else openMenu('skills'); };
+  document.addEventListener('pointerdown', e => { if (!$('quickMenu').hidden && !e.target.closest('#quickMenu,#btnMenu')) closeQuick(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('quickMenu').hidden) { closeQuick(); $('btnMenu').focus(); } });
+  $('btnSave').onclick = () => openMenu('save');
+  $('btnTerm').onclick = () => openMenu('terminal');
+  $('btnPhone').onclick = () => openMenu('phone');
+  $('sheetSave').onclick = () => openMenu('save');
+  $('hudCrest').onclick = () => openMenu('crest');
+  document.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => openMenu(b.dataset.tab); });
+  $('btnAction').onclick = () => UI.onAction && UI.onAction();
+  $('btnCast').onclick = () => UI.onCast && UI.onCast();
+  $('btnWeapon').onclick = () => openWheel();
+  $('sheetClose').onclick = closeSheet;
+  $('sheet').onclick = e => { if (e.target.id === 'sheet') closeSheet(); };
+  $('dialog').onclick = () => advanceDialog();
+  setupJoystick(); wireMusicPad(); Music.arm();
+  refreshHud();
+}
+export function refreshHud() {
+  const S = G.S; if (!S) return;
+  $('hudCrest').innerHTML = crestSVG(S.crest, { size: 44 });
+  $('hudHouse').textContent = 'House ' + S.house;
+  $('hpBar').style.width = (100 * S.hp / S.maxHp) + '%';
+  $('hpText').textContent = `${Math.ceil(S.hp)} / ${S.maxHp}`;
+  $('hudGold').textContent = S.gold + ' gold';
+  $('btnTerm').hidden = $('btnPhone').hidden = !G.hasJumpDrive();   // the JumpDrive wakes both
+  refreshWeaponIcon();
+  refreshClock();
+  refreshMana();
+  refreshQuest();
+}
+export function refreshMana() {
+  const b = $('btnCast'), S = G.S; if (!b || !S) return;
+  b.hidden = !S.magic.known.length;
+  $('manaTxt').textContent = Math.floor(S.mana);
+}
+export function refreshMusicPad() {
+  if (!G.S) return; const m = G.S.music, on = m.on && G.S.audio.soundtrack !== false, l = G.S.familiar.lamp, t = Music.current();
+  const pl = $('mpPlay'); if (!pl) return;
+  pl.innerHTML = on ? '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.500l13 7.500-13 7.500z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+  pl.classList.toggle('off', !on); $('mpLamp').classList.toggle('on', l?.on !== false);
+  $('mpName').textContent = t ? t.name : ''; $('musicPad').title = t ? `Now playing: ${t.name} (${t.mood})` : '';
+}
+export function wireMusicPad() {
+  const q = id => $(id); if (!q('mpPlay')) return;
+  q('mpPlay').onclick = () => Music.toggle(); q('mpNext').onclick = () => Music.next(); q('mpPrev').onclick = () => Music.prev();
+  q('mpLamp').onclick = () => { const on = G.lampToggle(); toast(on ? 'Lumen: light on' : 'Lumen: light off'); refreshMusicPad(); };
+  for (const b of document.querySelectorAll('.mp-btn')) b.addEventListener('pointerdown', e => e.stopPropagation());
+  G.on(t => { if (t === 'music' || t === 'inv' || t === 'load' || t === 'addon-settings') refreshMusicPad(); });
+  refreshMusicPad();
+}
+export function refreshClock() { $('hudClock').innerHTML = `<span class="d">Day ${G.S.time.day}</span>${G.clock()}`; }
+export function refreshQuest() {
+  const el = $('questTrack');
+  const active = G.D.quests.quests.find(q => G.S.quests[q.id] && !G.S.quests[q.id].done);
+  if (!active) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = `<b>${esc(active.title)}</b>${esc(active.steps[G.S.quests[active.id].step].text)}`;
+}
+export function setAction(label) {
+  const b = $('btnAction');
+  b.disabled = !label; (b.querySelector('.lbl') || b).textContent = label || 'Act';
+}
+export function toast(msg, kind = '') {
+  const t = document.createElement('div');
+  t.className = 'toast ' + kind; t.textContent = msg;
+  $('toasts').appendChild(t);
+  while ($('toasts').children.length > 4) $('toasts').firstChild.remove();
+  setTimeout(() => t.remove(), kind.includes('big') ? 4200 : 2400);
+}
+export function lumen(msg, ms = 5200) {
+  const el = $('lumen'); el.querySelector('p').textContent = msg; el.hidden = false;
+  clearTimeout(lumenTimer); lumenTimer = setTimeout(() => { el.hidden = true; }, ms);
+}
+
+function setupJoystick() {
+  const joy = $('joy'), knob = joy.querySelector('.knob'), zone = $('touchzone');
+  let id = null;
+  const move = e => {
+    const r = joy.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    let dx = e.clientX - cx, dy = e.clientY - cy; const max = r.width / 2 - 10, d = Math.hypot(dx, dy);
+    if (d > max) { dx *= max / d; dy *= max / d; }
+    knob.style.transform = `translate(${dx}px,${dy}px)`;
+    UI.joy.x = dx / max; UI.joy.y = dy / max;
+  };
+  const end = e => {
+    if (e && e.pointerId !== id) return;
+    id = null; knob.style.transform = ''; UI.joy.x = UI.joy.y = 0;
+    joy.classList.remove('live'); joy.style.left = joy.style.top = joy.style.bottom = '';
+  };
+  const down = (e, floating) => {
+    if (id !== null) return;
+    id = e.pointerId; e.currentTarget.setPointerCapture(id); joy.classList.add('live');
+    if (floating) { // centre the stick where the thumb landed
+      const w = joy.offsetWidth, clamp = (v, max) => Math.max(w / 2 + 6, Math.min(max - w / 2 - 6, v)) - w / 2;
+      joy.style.left = clamp(e.clientX, innerWidth) + 'px';
+      joy.style.top = clamp(e.clientY, innerHeight) + 'px';
+      joy.style.bottom = 'auto';
+    }
+    move(e);
+  };
+  for (const [el, floating] of [[joy, false], [zone, true]]) {
+    if (!el) continue;
+    el.onpointerdown = e => down(e, floating);
+    el.onpointermove = e => { if (e.pointerId === id) move(e); };
+    el.onpointerup = el.onpointercancel = end;
+  }
+}
+
+// ---------- dialog ----------
+let dlg = null;
+export function dialog(lines, onDone) {
+  dlg = { lines: lines.map(([n, t]) => [fill(n), fill(t)]), i: 0, onDone };
+  $('dialog').hidden = false; showLine();
+}
+function showLine() {
+  const [n, t] = dlg.lines[dlg.i];
+  $('dlgName').textContent = n; $('dlgName').hidden = !n;
+  $('dlgText').textContent = t;
+}
+export function advanceDialog() {
+  if (!dlg) return;
+  dlg.i++;
+  if (dlg.i >= dlg.lines.length) { const d = dlg; dlg = null; $('dialog').hidden = true; d.onDone && d.onDone(); }
+  else showLine();
+}
+
+// ---------- sheets ----------
+let sheet = null;
+function openSheet(title, tabs, active, groups) {
+  const wasOpen = !!sheet;
+  sheet = { title, tabs, active: active || tabs[0].id, groups: groups || null, last: {} };
+  $('sheet').hidden = false; renderSheet();
+  if (!wasOpen) dialogOpen($('sheet'), document.querySelector('.sheet-card'), $('sheetTitle'), $('tab-' + sheet.active) || $('sheetClose'));
+}
+export function closeSheet() { closeWheel(); const was = !!sheet; sheet = null; $('sheet').hidden = true; if (was) dialogClose(); }
+export function renderSheet() {
+  if (!sheet) return;
+  const body = $('sheetBody'), keep = sheet.shown === sheet.active ? body.scrollTop : 0;   // same tab: keep your place
+  const tabFocus = $('sheetTabs').contains(document.activeElement), groupFocus = $('sheetGroups').contains(document.activeElement) ? document.activeElement.dataset.t : '';
+  // if a button in the body had focus, find it again after the re-render so keyboard users keep their place
+  const ae = document.activeElement, bodyKey = ae && body.contains(ae) && ae !== body ? [...ae.attributes].find(a => a.name.startsWith('data-')) : null;
+  $('sheetTitle').textContent = sheet.title;
+  // The main menu has two levels: a few groups, then the pages inside the open group. Nothing scrolls sideways.
+  const grp = sheet.groups && sheet.groups.find(g => g.pages.includes(sheet.active));
+  const vis = grp ? sheet.tabs.filter(t => grp.pages.includes(t.id)) : sheet.tabs;
+  $('sheetSave').hidden = $('sheetSaved').hidden = !sheet.groups;
+  if (sheet.groups) $('sheetSaved').textContent = G.savedAgo();
+  $('sheetGroups').hidden = !sheet.groups;
+  $('sheetTabs').classList.toggle('wrap', !!sheet.groups);
+  const activate = (id, focus) => { sheet.active = id; renderSheet(); if (focus) $('tab-' + id)?.focus(); };
+  if (sheet.groups) {
+    const gs = sheet.groups.filter(g => g.pages.some(p => sheet.tabs.some(t => t.id === p)));
+    $('sheetGroups').innerHTML = gs.map(g => `<button role="tab" data-t="g:${g.id}" aria-selected="${g === grp}">${g.label}</button>`).join('');
+    $('sheetGroups').onclick = e => { const b = e.target.closest('button'); if (b) pickGroup(b.dataset.t); };
+    const pickGroup = (gid, focus) => { const g = gs.find(x => 'g:' + x.id === gid); if (!g) return; if (grp) sheet.last[grp.id] = sheet.active; const ids = g.pages.filter(p => sheet.tabs.some(t => t.id === p)); activate(sheet.last[g.id] && ids.includes(sheet.last[g.id]) ? sheet.last[g.id] : ids[0], false); if (focus) $('tab-' + gid)?.focus(); };
+    wireTabs($('sheetGroups'), body, 'g:' + (grp ? grp.id : ''), pickGroup);
+  }
+  $('sheetTabs').innerHTML = vis.length > 1
+    ? vis.map(t => `<button role="tab" data-t="${t.id}" aria-selected="${t.id === sheet.active}">${t.tab || t.label}</button>`).join('') : '';
+  $('sheetTabs').onclick = e => { const b = e.target.closest('button'); if (b) activate(b.dataset.t); };
+  wireTabs($('sheetTabs'), body, sheet.active, activate);
+  const tab = sheet.tabs.find(t => t.id === sheet.active);
+  body.onchange = null;
+  body.innerHTML = tab.render();
+  tab.bind && tab.bind(body);
+  body.scrollTop = keep; sheet.shown = sheet.active;
+  if (groupFocus) $('tab-g:' + (grp ? grp.id : ''))?.focus({ preventScroll: true });
+  else if (tabFocus) $('tab-' + sheet.active)?.focus({ preventScroll: true });
+  else if (bodyKey) (body.querySelector(`[${bodyKey.name}="${CSS.escape(bodyKey.value)}"]`) || body).focus({ preventScroll: true });
+}
+G.on(type => { if (sheet && !['terminal', 'controls'].includes(sheet.active) && ['gold', 'inv', 'xp', 'brewed', 'deed', 'crest-award', 'contract', 'manager', 'land', 'guild', 'followers'].includes(type)) renderSheet(); if (G.S) refreshHud(); });
+
+// ---------- menu ----------
+
+// Phone quick menu: the Menu button drops a short list of the places you use most (the full menu is the last row).
+const quickItems = () => {
+  const jd = G.hasJumpDrive();
+  return [['bag', 'Bag'], ['skills', 'Skills'], ['quests', 'Quests'], G.followersOn() && ['followers', 'Followers'], ['music', 'Music'],
+    jd && ['phone', 'Phone'], jd && ['terminal', 'Terminal'], ['save', 'Save and Load'], ['settings', 'Settings']].filter(Boolean);
+};
+function closeQuick() { const q = $('quickMenu'); q.hidden = true; $('btnMenu').setAttribute('aria-expanded', 'false'); }
+function toggleQuick() {
+  const q = $('quickMenu');
+  if (!q.hidden) return closeQuick();
+  q.innerHTML = quickItems().map(([id, t]) => `<button role="menuitem" data-q="${id}">${t}</button>`).join('') + '<button role="menuitem" data-q="all" class="all">All menus</button>';
+  q.onclick = e => { const b = e.target.closest('[data-q]'); if (!b) return; closeQuick(); openMenu(b.dataset.q === 'all' ? 'skills' : b.dataset.q); };
+  q.hidden = false; $('btnMenu').setAttribute('aria-expanded', 'true'); q.querySelector('button')?.focus();
+}
+// ---------- JumpDrive menus: Profile, Terminal, Phone, Companions ----------
+function renderProfile() {
+  const S = G.S, p = S.profile, path = p.path ? G.pathInfo(p.path) : null;
+  const days = S.time.day, mins = Math.floor(S.stats.played / 60);
+  return `<div class="crest-page">${crestSVG(S.crest, { size: 120 })}<div><h3>${esc(S.hero)}</h3><p>House ${esc(S.house)}</p></div></div>
+    <h3 class="section">Earth origin</h3>
+    <p>Where you lived before. Optional, can be made up, and gives no bonus.</p>
+    <div class="btns"><input id="pCity" class="textin" maxlength="40" value="${esc(p.originCity)}" placeholder="Somewhere on Earth" autocomplete="off"><button class="ghost" id="pCitySave">Save</button></div>
+    <h3 class="section">Your path</h3>
+    <ul class="list"><li class="row"><span class="grow"><b>${path ? esc(path.name) : 'Undecided'}</b><small>${path ? esc(path.blurb) : 'The question comes after you have played a little. Nothing is locked either way.'}</small></span></li></ul>
+    <h3 class="section">Statistics</h3>
+    <ul class="list"><li class="row"><span class="grow"><b>Day ${days}</b><small>${mins} minutes played · ${S.gold} gold · ${S.deeds.length} deeds</small></span></li></ul>`;
+}
+function bindProfile(body) {
+  body.onclick = e => {
+    if (!e.target.closest('#pCitySave')) return;
+    G.setOriginCity($('pCity').value); toast('Profile updated', 'good'); renderSheet();
+  };
+}
+
+let termLines = null, termHist = [], termPos = 0;
+const termBanner = () => ['CODEMARK TERMINAL v0.1', 'USB-C JumpDrive detected.', 'Mana interface: ONLINE', 'Internet connection: UNAVAILABLE', 'Type help.'].map(t => ({ t }));
+const termPrompt = () => (String(G.S.house).toLowerCase().replace(/[^a-z0-9]/g, '') || 'hero') + '@codemark ~ %';
+const termChips = () => ['help', 'status', 'spells', ...G.S.magic.entries.map(id => (G.S.magic.known.includes(id) ? 'cast ' : 'learn ') + id)]
+  .map(c => `<button type="button" data-cmd="${esc(c)}">${esc(c)}</button>`).join('');
+const termHtml = () => termLines.map(l => l.c ? `<div class="cmd"><span class="ps1">${esc(termPrompt())}</span> ${esc(l.t)}</div>` : `<div>${esc(l.t) || '&nbsp;'}</div>`).join('');
+function renderTerminal() {
+  if (!termLines) termLines = termBanner();
+  return `<div class="term"><div class="term-win">
+    <div class="term-bar"><i class="d r"></i><i class="d y"></i><i class="d g"></i><span>${esc(String(G.S.house).toLowerCase().replace(/[^a-z0-9]/g, '') || 'hero')} - codemark - 80x24</span></div>
+    <div class="term-screen" id="termScreen"><div id="termOut" aria-live="polite">${termHtml()}</div>
+      <form id="termForm" class="termline" autocomplete="off"><span class="ps1">${esc(termPrompt())}</span><input id="termIn" maxlength="60" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal command"></form></div></div>
+    <div class="chips" id="termChips">${termChips()}</div></div>`;
+}
+// The terminal updates in place (no sheet re-render), so typing and running stay instant.
+function bindTerminal() {
+  const screen = $('termScreen'), out = $('termOut'), inp = $('termIn'), chips = $('termChips');
+  const down = () => { screen.scrollTop = screen.scrollHeight; };
+  const focus = () => { if (!matchMedia('(pointer: coarse)').matches) inp.focus({ preventScroll: true }); };
+  const run = text => {
+    termHist.push(text); termHist = termHist.slice(-40); termPos = termHist.length;
+    termLines.push({ t: text, c: 1 });
+    const r = runCommand(text, { cast: id => UI.cast ? UI.cast(id) : ['Casting needs the world open.'] });
+    if (r.clear) termLines = []; else termLines.push(...r.lines.map(t => ({ t })));
+    if (termLines.length > 120) termLines = termLines.slice(-120);
+    out.innerHTML = termHtml(); chips.innerHTML = termChips(); inp.value = ''; down(); focus();
+  };
+  $('termForm').onsubmit = e => { e.preventDefault(); const t = inp.value.trim(); if (t) run(t); };
+  inp.onkeydown = e => {
+    if (e.key === 'ArrowUp' && termHist.length) { e.preventDefault(); termPos = Math.max(0, termPos - 1); inp.value = termHist[termPos]; }
+    if (e.key === 'ArrowDown') { e.preventDefault(); termPos = Math.min(termHist.length, termPos + 1); inp.value = termHist[termPos] || ''; }
+    e.stopPropagation();
+  };
+  screen.onclick = e => { if (!window.getSelection().toString()) inp.focus({ preventScroll: true }); };
+  chips.onclick = e => { const b = e.target.closest('[data-cmd]'); if (!b) return; const c = b.dataset.cmd; if (/^(learn|cast) /.test(c) || true) run(c); };
+  down(); focus();
+}
+
+function renderPhone() {
+  const S = G.S;
+  return `<p>Your phone woke up with the JumpDrive. There is still no signal.</p><ul class="list">
+    <li class="row"><span class="grow"><b>Terminal</b><small>Spells and commands. It is also the button next to Save at the top.</small></span><button data-go="terminal" class="primary">Open</button></li>
+    <li class="row"><span class="grow"><b>Camera</b><small>Planned. Photos of the world.</small></span><span class="tag-planned">Planned</span></li>
+    <li class="row"><span class="grow"><b>Journal</b><small>${S.log.length} entries in your play log</small></span><button data-go="log">Open</button></li>
+    <li class="row"><span class="grow"><b>Save sharing</b><small>Send your save to another device by link, code or file</small></span><button data-go="save">Open</button></li>
+    <li class="row"><span class="grow"><b>Messages</b><small>No signal. Nobody to message yet.</small></span></li></ul>`;
+}
+function bindPhone(body) {
+  body.onclick = e => { const b = e.target.closest('[data-go]'); if (b) { sheet.active = b.dataset.go; renderSheet(); } };
+}
+
+// ---------- Followers (F): up to four, one at a time, three commands ----------
+function renderFollowers() {
+  const S = G.S, F = G.D.followers, party = G.partyIds(), dests = G.destinations();
+  const cards = F.followers.map(def => {
+    const n = G.npcInfo(def.id), m = S.markbook.met[def.id], act = party.includes(def.id), wait = G.waitingAt(def.id);
+    const d = G.relDays(def.id), kind = G.bondKind(def.id), why = G.recruitWhy(def.id), st = G.questState(def.id);
+    const where = act ? 'Traveling with you' : wait ? 'Waiting at ' + (dests.find(x => x.id === wait)?.name || 'home') : m ? `At home in ${n.where}` : `In ${n.where}, not met yet`;
+    const badge = kind === 'romance' ? '<span class="r-badge love">Romance</span>' : kind === 'kinship' ? '<span class="r-badge kin">Kinship</span>' : '';
+    let h = `<li class="r-card fcard" data-f="${def.id}"><div class="fhead"><span class="fport" style="--c:${n.cloak};--s:${n.skin}">${esc(n.name[0])}</span><span class="grow"><b>${esc(n.name)}</b> ${badge}<small>${esc(def.roleLabel)} · ${esc(G.guildDef(def.guild).name)}<br>${esc(where)}${m ? ` · affection ${m.affection}%` : ''}</small></span></div>`;
+    if (!m) return h + '</li>';
+    const bonus = kind === 'romance' ? F.romance.bonus : kind === 'kinship' ? F.kinship.bonus : 0;
+    h += `<p class="fmeta">Days together: <b>${d.actual}</b> · kinship ${d.kin}/${F.kinship.from} · romance ${d.rom}/${F.romance.from}${bonus ? ` · morning XP +${bonus}%` : ''}</p>`;
+    h += '<div class="btns">';
+    h += act ? `<button class="ghost" disabled>In your party</button>` : `<button class="primary" data-a="join" data-id="${def.id}" ${why ? 'disabled' : ''}>Join Party</button>`;
+    h += `<select class="r-input" data-dest="${def.id}" aria-label="Property for ${esc(n.name)}" ${act ? '' : 'disabled'}>${dests.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button class="ghost" data-a="send" data-id="${def.id}" ${act ? '' : 'disabled'}>Send to Property</button>`;
+    h += `<button class="ghost" data-a="dance" data-id="${def.id}" ${act ? '' : 'disabled'}>Dance</button><button class="ghost" data-a="book" data-id="${def.id}">MarkBook</button></div>`;
+    if (!act && why && !wait) h += `<p class="note">${esc(why)}</p>`;
+    // sealing and gifts (they must be with you)
+    if (act) {
+      const kw = G.offerWhy(def.id, 'kinship'), rw = G.offerWhy(def.id, 'romance'), rows = [];
+      if (!kind) rows.push(`<button class="ghost" data-a="kin" data-id="${def.id}" ${kw ? 'disabled' : ''}>Offer necklace</button>`);
+      if (kind !== 'romance') rows.push(`<button class="ghost" data-a="rom" data-id="${def.id}" ${rw ? 'disabled' : ''}>Offer ring</button>`);
+      for (const o of F.offers.filter(o => o.days && (S.inv[o.item] > 0))) rows.push(`<button class="ghost" data-a="gift" data-id="${def.id}" data-item="${o.item}" ${G.acceleratorWhy(def.id, o.item) ? 'disabled' : ''}>Give ${esc(o.name)} (${S.inv[o.item]})</button>`);
+      if (rows.length) h += `<div class="btns">${rows.join('')}</div>`;
+      const hint = !kind ? kw : kind === 'kinship' ? rw : '';
+      if (hint) h += `<p class="note">${esc(hint)}</p>`;
+    }
+    if (kind === 'romance') {
+      h += `<p class="note"><b>${esc(def.buffName)}:</b> ${esc(def.buffText)}</p>`;
+      if (def.id === 'ines') h += `<div class="btns"><button class="ghost" data-a="route" data-id="ines" ${act ? '' : 'disabled'}>Ask Ines for a route hint</button></div>`;
+      const q = def.quest;
+      if (st) {
+        h += `<div class="fquest"><b>${esc(q.title)}</b>`;
+        if (st.step === 0) h += `<small>${esc(q.accept)}</small><div class="btns"><button class="primary" data-a="qaccept" data-id="${def.id}">Accept the quest</button></div>`;
+        else if (st.step === 1) h += `<small>${esc(q.clue)}</small>`;
+        else if (st.step === 2) h += `<small>You have ${esc(q.itemName)}.</small><div class="btns"><button class="primary" data-a="qdone" data-id="${def.id}" ${act ? '' : 'disabled'}>Hand it over</button></div>${act ? '' : '<small>They must be with you.</small>'}`;
+        else h += `<small>Done. 150 gold and a keepsake, with thanks.</small><div class="btns"><button class="ghost" data-a="qscene" data-id="${def.id}">Replay the scene</button></div>`;
+        h += '</div>';
+      }
+    }
+    return h + '</li>';
+  }).join('');
+  return `<p><b>Followers ${party.length}/${G.followerCap()}</b>. Join them one at a time. Only Tova and Kaia fight; Orrin and Ines advise. Nobody here can die. Press F any time.</p>
+    <p class="note">${esc(G.S.followers.bonus?.percent && G.bonusPercent() ? `Today's morning bonus: +${G.bonusPercent()}% XP.` : 'Sleep at an inn or your Hall with a bonded follower for a morning XP bonus (up to 20%).')}</p>
+    <ul class="list fcards">${cards}</ul>`;
+}
+function bindFollowers(body) {
+  body.onclick = e => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    const id = b.dataset.id, a = b.dataset.a, name = G.npcInfo(id).name.split(' ')[0];
+    if (a === 'join') { if (G.joinParty(id)) toast(G.followerDef(id).join, 'good'); }
+    else if (a === 'send') { const dest = body.querySelector(`[data-dest="${id}"]`).value; G.sendToProperty(id, dest); toast(`${name} will wait outside. Join Party when you are back.`); }
+    else if (a === 'dance') { const why = UI.handlers.onDance(id); if (why) toast(why); else closeSheet(); }
+    else if (a === 'book') return openMenu('markbook');
+    else if (a === 'kin' || a === 'rom') { const r = G.offerBond(id, a === 'kin' ? 'kinship' : 'romance'); toast(r.msg, r.ok ? 'gold big' : ''); }
+    else if (a === 'gift') { const r = G.giveAccelerator(id, b.dataset.item); toast(r.msg, r.ok ? 'good' : ''); }
+    else if (a === 'route') toast(`Ines: ${G.nearestChestHint(Math.floor(G.S.pos.x / 32), Math.floor(G.S.pos.y / 32))}`, 'good big');
+    else if (a === 'qaccept') { G.acceptRomanceQuest(id); toast('Quest started. Check the glowing spot.', 'good'); }
+    else if (a === 'qdone') { const q = G.completeRomanceQuest(id); if (q) { refreshHud(); closeSheet(); UI.handlers.onCutscene(q.cutscene); toast(`Quest complete: ${q.title}`, 'gold big'); return; } }
+    else if (a === 'qscene') { UI.handlers.onCutscene(G.romanceQuest(id).cutscene); return; }
+    refreshHud(); renderSheet();
+  };
+}
+
+function renderCompanions() {
+  const S = G.S, F = G.D.familiar, form = F.forms?.[S.familiar.form];
+  const mems = (F.memories || []).filter(m => S.flags[m.flag]);
+  return `<ul class="list"><li class="row"><span class="orb"></span><span class="grow"><b>${esc(S.familiar.name)}</b><small>${S.flags.lumenOrigin ? 'LUMEN-FAMILIAR v1.0, made by Jonathan "Jon" Saphir' : 'A small light that follows you'}${form?.name ? ' · ' + esc(form.name) : ''}</small></span></li></ul>
+    <h3 class="section">Memories</h3>
+    ${mems.length ? `<ul class="list">${mems.map(m => `<li class="row"><span class="grow"><b>${esc(m.title)}</b><small>${esc(m.text)}</small></span></li>`).join('')}</ul>` : '<p class="empty">Lumen does not remember much yet.</p>'}
+    <h3 class="section">Lamp</h3>${lampHtml()}
+    <h3 class="section">Followers</h3><p>Tova, Orrin, Ines and Kaia can travel with you. Press F, or open People > Followers.</p>`;
+}
+function lampHtml() {
+  const l = G.S.familiar.lamp, key = C.keyLabel(G.S.controls.keys.lamp) || 'unbound';
+  return `<p>${esc(G.D.familiar.lamp.intro.replace('Press L', 'Press ' + key))}</p><p><button data-lamp="toggle" class="primary">${l.on ? 'Light on (tap to switch off)' : 'Light off (tap to switch on)'}</button></p>
+    <ul class="list">${G.lampModes().map(m => { const known = l.known.includes(m.id), cur = l.mode === m.id;
+      return `<li class="row"><span class="grow"><b>${esc(m.name)}${cur ? ' (active)' : ''}</b><small>${known ? `Radius ${m.light}` : 'Lumen learns this in ' + esc(G.D.world.places.find(p => p.id === m.unlock)?.name || 'a town')}</small></span>${known && !cur ? `<button data-lamp="${m.id}">Use</button>` : ''}</li>`; }).join('')}</ul>`;
+}
+function bindCompanions(body) {
+  body.onclick = e => { const b = e.target.closest('[data-lamp]'); if (!b) return;
+    if (b.dataset.lamp === 'toggle') G.lampToggle(); else { G.S.familiar.lamp.mode = b.dataset.lamp; G.S.familiar.lamp.on = true; G.emit('inv'); G.autosave(); }
+    refreshMusicPad(); renderSheet(); };
+}
+
+// One-time Light/Dark question. Closing the sheet asks again later.
+export function openPathChoice() {
+  const A = G.D.alignment; G.deferPath();
+  openSheet(A.prompt.title, [{
+    id: 'c', label: 'Choice',
+    render: () => `<p>${esc(A.prompt.text)}</p><ul class="list">${A.paths.map(p => `<li class="row"><span class="grow"><b>${esc(p.name)}</b><small>${esc(p.blurb)}</small></span><button data-path="${p.id}">Choose</button></li>`).join('')}</ul><p>${esc(A.prompt.footnote)}</p>`,
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-path]'); if (b && G.choosePath(b.dataset.path)) { closeSheet(); toast(`You walk the ${G.pathInfo(b.dataset.path).name} path`, 'gold big'); } },
+  }]);
+}
+
+export function refreshHint() { const k = $('keyhint'); if (k && G.S) k.textContent = C.hintText(); }
+
+// Eat the first food in the bag (shared by the Bag button and the hotkey).
+export function eatItem(id) {
+  const it = G.item(id), S = G.S;
+  if (!it?.use || !(S.inv[it.id] > 0)) return false;
+  if (it.use.heal && S.hp >= S.maxHp) { toast('You are already at full health.'); return false; }
+  G.take(it.id, 1);
+  if (it.use.heal) S.hp = Math.min(S.maxHp, S.hp + it.use.heal);
+  toast(`${it.name}: +${it.use.heal} health`, 'good'); refreshHud(); if (!$('sheet').hidden) renderSheet();
+  return true;
+}
+// Open a menu tab from a hotkey. JumpDrive tabs say so when locked.
+export function openTab(id) {
+  if (JUMPDRIVE_PAGES.includes(id) && !G.hasJumpDrive()) { toast('That needs a JumpDrive. Finish the traveler\'s quest first.'); return; }
+  openMenu(id);
+}
+export function hotkey(r) {
+  if (r.id === 'followers') return G.followersOn() ? openMenu('followers') : toast('Followers is switched off in Menu > System > AddOns.');
+  if (r.id === 'lamp') { const on = G.lampToggle(); return toast(on ? 'Lumen: light on' : 'Lumen: light off'); }
+  if (r.id === 'music') return Music.toggle();
+  if (r.id === 'build') return openConstruction();
+  if (r.id === 'wheel') return openWheel();
+  if (r.id === 'enhance') return openEnhance();
+  if (r.id === 'buffs') return openBuffs();
+  if (r.id === 'slotK' || r.id === 'slotL') {
+    if (r.target === 'none') return;
+    if (r.target === 'eat') { const f = Object.keys(G.S.inv).find(k => G.S.inv[k] > 0 && G.item(k)?.use?.heal); return f ? eatItem(f) : toast('You have nothing to eat.'); }
+    return openTab(r.target);
+  }
+}
+
+// The main menu. Groups first, then the pages in each group (CodeMark Royal UI two-level tabs).
+// Adding a page is one line here; hotkeys and openTab read this same list.
+const MENU = [
+  { id: 'hero', label: 'Hero', pages: ['skills', 'crest', 'profile', 'music'] },
+  { id: 'gear', label: 'Gear', pages: ['bag', 'weapons', 'enh', 'buffs'] },
+  { id: 'world', label: 'World', pages: ['quests', 'land', 'guilds', 'log'] },
+  { id: 'people', label: 'People', pages: ['followers', 'companions', 'markbook'] },
+  { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
+  { id: 'save', label: 'Save', pages: ['save'] },
+  { id: 'system', label: 'System', pages: ['settings', 'controls', 'addons'] },
+];
+const JUMPDRIVE_PAGES = ['profile', 'terminal', 'phone', 'companions'];
+export function openMenu(active) {
+  const jd = G.hasJumpDrive();
+  const pages = [
+    { id: 'skills', label: 'Skills', render: renderSkills },
+    { id: 'crest', label: 'Crests', render: renderCrest },
+    { id: 'profile', label: 'Profile', render: renderProfile, bind: bindProfile, on: jd },
+    { id: 'bag', label: 'Bag', render: renderBag, bind: bindBag },
+    { id: 'weapons', label: 'Weapons', render: renderWeapons, bind: bindWeapons },
+    enhTab(), buffsTab(),
+    { id: 'quests', label: 'Quests', render: renderQuests },
+    { id: 'land', label: 'Land', render: renderLand, bind: bindLand },
+    { id: 'guilds', label: 'Guilds', render: renderGuilds },
+    { id: 'log', label: 'Log', render: renderLog },
+    { id: 'followers', label: 'Followers', render: renderFollowers, bind: bindFollowers, on: G.followersOn() },
+    { id: 'companions', label: 'Companions', render: renderCompanions, bind: bindCompanions, on: jd },
+    { id: 'music', label: 'Music', render: renderMusic, bind: bindMusic },
+    { id: 'markbook', label: 'MarkBook', render: renderMarkBook, bind: bindMarkBook },
+    { id: 'phone', label: 'Phone', render: renderPhone, bind: bindPhone, on: jd },
+    { id: 'save', label: 'Save and Load', render: renderSave, bind: bindSave },
+    { id: 'settings', label: 'Settings', render: renderSettings, bind: bindSettings },
+    { id: 'controls', label: 'Controls', render: renderControls, bind: bindControls },
+    { id: 'addons', label: 'AddOns', render: renderAddons, bind: bindAddons },
+    { id: 'terminal', label: 'Terminal', render: renderTerminal, bind: bindTerminal, on: jd },
+  ].filter(p => p.on !== false);
+  openSheet('House ' + G.S.house, pages, pages.some(p => p.id === active) ? active : 'skills', MENU);
+}
+function renderLand() {
+  const S = G.S, mine = Object.keys(S.land.plots).map(G.plotDef).filter(Boolean);
+  const rows = mine.map(def => { const p = S.land.plots[def.id], bp = G.blueprint(p.bp);
+    return `<li class="row"><span class="grow"><b>${esc(def.name)}</b><small>${p.done ? esc(bp.name) + ' finished' : bp ? `${esc(bp.name)}: stage ${p.stage + 1} of ${bp.stages.length}` : p.damaged ? 'Damaged, choose a restoration' : 'Empty plot'} · ${esc(G.D.world.places.find(x => x.id === def.place)?.name || '')}</small></span></li>`; }).join('');
+  return `<p>Construction level ${G.skillLevel('construction')}. Plots are sold in Emberwell, Saltby and Cairn.</p>${mine.length ? `<ul class="list">${rows}</ul>` : '<p class="empty">You own no land yet.</p>'}
+    <div class="btns"><button id="openBuild">Open Construction</button></div>`;
+}
+function bindLand(body) { body.onclick = e => { if (e.target.closest('#openBuild')) openConstruction(); }; }
+function renderGuilds() {
+  const S = G.S, rows = (G.D.guilds?.guilds || []).map(g => { const m = S.guilds[g.id];
+    return `<li class="row"><span class="grow"><b>${esc(g.name)}</b><small>${esc(g.leader)} · ${esc(g.base)} · ${esc(g.perkText)}</small></span>${m ? `<span class="num">Day ${m.joined}</span>` : '<span class="tag-planned">Not joined</span>'}</li>`; }).join('');
+  return `<p>Guilds sign you up at their halls. Walk to the door and press the action button.</p><ul class="list">${rows}</ul>`;
+}
+function renderAddons() {
+  const cards = (G.D.addons?.addons || []).map(a => {
+    const st = G.getAddonStatus(a.id);
+    return `<div class="addon-card"><div><h3>${String(a.number).padStart(2,'0')} · ${esc(a.name)}</h3><p>${esc(a.description)}</p><small>${esc(st.reason)}${st.requested && !a.implemented ? ' · Preference selected' : ''}</small></div><label class="addon-toggle"><input type="checkbox" data-addon="${esc(a.id)}" ${st.requested ? 'checked' : ''}><span>${a.implemented ? 'On' : 'Enable when available'}</span></label></div>`;
+  }).join('');
+  return `<h3 class="section">Optional world expansions</h3><p>Choose your AddOns for this save. This preview records preferences only; no guilds, quests or rewards activate until their gameplay is implemented.</p>${cards || '<p>No AddOns registered.</p>'}<h3 class="section">Audio preferences</h3><p>Independent of AddOns. Playback will use these preferences when implemented.</p><div class="addon-card"><label class="addon-toggle"><input type="checkbox" data-audio="soundtrack" ${G.S.audio.soundtrack ? 'checked' : ''}><span>Game soundtrack</span></label><label class="addon-toggle"><input type="checkbox" data-audio="performances" ${G.S.audio.performances ? 'checked' : ''}><span>Musical performances</span></label></div><p class="addon-feedback" role="status" aria-live="polite"></p>`;
+}
+function bindAddons(body) {
+  body.onchange = e => {
+    const el = e.target;
+    if (!el.matches('input[data-addon],input[data-audio]')) return;
+    const ok = el.dataset.addon ? G.preferAddon(el.dataset.addon, el.checked) : G.preferAudio(el.dataset.audio, el.checked);
+    renderSheet();
+    const msg = document.querySelector('.addon-feedback');
+    if (msg) msg.textContent = ok ? 'Preference saved.' : 'Local save unavailable; export a save packet to retain the change.';
+  };
+}
+
+let rebinding = null, ctlMsg = '';
+function renderControls() {
+  const c = G.S.controls;
+  const rows = C.actions().map(a => {
+    const code = c.keys[a.id];
+    const slot = a.slot ? `<select data-slot="${a.id}" aria-label="${esc(a.label)} action">${C.slotTargets().map(t => `<option value="${t.id}"${(c.slots[a.id] || 'none') === t.id ? ' selected' : ''}>${esc(t.label)}</option>`).join('')}</select>` : '';
+    const note = `<small>${esc(a.hint)}</small>`;
+    return `<li class="row"><span class="grow"><b>${esc(a.label)}</b>${note}${slot}</span><button class="keycap${rebinding === a.id ? ' listening' : ''}" data-rebind="${a.id}">${rebinding === a.id ? 'Press a key' : C.keyLabel(code)}</button></li>`;
+  }).join('');
+  return `<h3 class="section">Keyboard</h3><p>Tap a key button, then press the new key. Backspace clears it. Movement (WASD and arrows), Space, E, M and Esc stay fixed.</p>
+    <ul class="list">${rows}</ul><p class="addon-feedback" role="status" aria-live="polite">${esc(ctlMsg)}</p>
+    <button class="btn" id="ctlReset">Reset to defaults</button>
+    <h3 class="section">Touch</h3><p>Phones and iPads use the on-screen joystick and buttons. Custom touch layouts are planned.</p>`;
+}
+function bindControls(body) {
+  const redo = msg => { ctlMsg = msg || ''; rebinding = null; refreshHint(); renderSheet(); };
+  body.onclick = e => {
+    const b = e.target.closest('[data-rebind]');
+    if (b) { rebinding = b.dataset.rebind; ctlMsg = ''; renderSheet(); return; }
+    if (e.target.id === 'ctlReset') redo(C.resetControls().msg);
+  };
+  body.onchange = e => {
+    if (e.target.dataset.slot) redo(C.setSlot(e.target.dataset.slot, e.target.value).msg);
+  };
+}
+// A focused HUD button must never react to Space or Enter: those belong to Act. (This was opening the menu at random.)
+document.addEventListener('keydown', e => {
+  if (e.code !== 'Space' && e.code !== 'Enter' && e.code !== 'NumpadEnter') return;
+  const b = e.target.closest?.('button, a, [role="button"]');
+  if (b && !b.closest('#sheet, #dialog, #title, #creator')) { e.preventDefault(); b.blur(); }
+}, true);
+document.addEventListener('pointerup', e => { const b = e.target.closest?.('button'); if (b && !b.closest('#sheet, #dialog, #title, #creator')) setTimeout(() => b.blur(), 0); }, true);
+// While a key button is waiting, the next key press becomes the binding.
+document.addEventListener('keydown', e => {
+  if (!rebinding) return;
+  e.preventDefault(); e.stopPropagation();
+  if (e.code === 'Escape') { rebinding = null; ctlMsg = ''; renderSheet(); return; }
+  const r = C.setKey(rebinding, e.code);
+  ctlMsg = r.msg; if (r.ok) rebinding = null;
+  refreshHint(); renderSheet();
+}, true);
+
+function bindBag(body) {
+  body.onclick = e => {
+    const eq = e.target.closest('[data-equip]');
+    if (eq) { G.equipWeapon(eq.dataset.equip === 'none' ? null : eq.dataset.equip); renderSheet(); return; }
+    const b = e.target.closest('[data-use]'); if (!b) return;
+    eatItem(b.dataset.use);
+  };
+}
+function renderSkills() {
+  const by = {};
+  G.D.skills.skills.forEach(s => (by[s.category] ||= []).push(s));
+  return Object.entries(by).map(([cat, list]) => `<h3 class="section">${cat}</h3><ul class="list">` + list.map(s => {
+    if (s.planned) return `<li class="row planned"><span class="lvl">·</span><span class="grow"><b>${s.name}</b><small>${esc(s.blurb)}</small></span><span class="tag-planned">Planned</span></li>`;
+    const xp = G.S.skills[s.id], l = G.levelOf(xp), a = G.xpFor(l), b = G.xpFor(l + 1);
+    const pct = l >= G.D.skills.maxLevel ? 100 : Math.round(100 * (xp - a) / (b - a));
+    return `<li class="row"><span class="lvl">${l}</span><span class="grow"><b>${s.name}</b><small>${s.blurb} · ${xp} xp</small>
+      <div class="meter"><i style="width:${pct}%;background:${s.color}"></i></div></span></li>`;
+  }).join('') + '</ul>').join('') + `<p style="margin-top:14px">No classes. Every skill grows by doing it.</p>`;
+}
+function weaponLine(w) {
+  const bits = [`${w.damage} damage`, `${(w.cooldown / 1000).toFixed(2).replace(/0$/, '')}s swing`];
+  if (w.ranged) bits.push('ranged'); else if (w.reach >= 62) bits.push('long reach');
+  return bits.join(' · ');
+}
+function renderArms() {
+  const S = G.S, cur = G.equippedWeapon();
+  const rows = S.weapons.map(id => { const w = G.weaponDef(id); if (!w) return '';
+    return `<li class="row"><span class="dot" style="background:${w.color}"></span><span class="grow"><b>${esc(w.name)}</b><small>${esc(weaponLine(w))} · ${esc(w.blurb)}</small></span>${cur.id === id ? '<span class="tag-planned">Wielded</span>' : `<button data-equip="${id}">Equip</button>`}</li>`; }).join('');
+  const fists = `<li class="row"><span class="dot" style="background:#d9b38c"></span><span class="grow"><b>Fists</b><small>${esc(weaponLine(G.FISTS()))}</small></span>${cur.id === 'fists' ? '<span class="tag-planned">Wielded</span>' : '<button data-equip="none">Bare hands</button>'}</li>`;
+  return `<h3 class="section">Weapons</h3><ul class="list">${rows}${fists}</ul>${S.weapons.length ? '' : '<p class="note">Blacksmiths in Saltby and Cairn sell the weapons of the combat guilds.</p>'}<h3 class="section">Items</h3>`;
+}
+function renderBag() {
+  const rows = Object.entries(G.S.inv).map(([id, n]) => {
+    const it = G.item(id);
+    return `<li class="row"><span class="dot" style="background:${it.color}"></span><span class="grow"><b>${esc(it.name)}</b><small>${it.quest ? 'Quest item' : 'Worth ' + G.priceFor(id) + ' gold each'}</small></span><span class="num">× ${n}</span>${it.use ? `<button data-use="${id}">${esc(it.use.label || 'Use')}</button>` : ''}</li>`;
+  }).join('');
+  return renderArms() + (rows ? `<ul class="list">${rows}</ul>` : `<p class="empty">Nothing yet. Chop a tree or harvest some wheat.</p>`);
+}
+// ---------- MarkBook: the people you have met ----------
+let mbSel = null;
+const hearts = a => `<div class="meter"><i style="width:${a}%;background:#e5849b"></i></div>`;
+function renderMarkBook() {
+  const S = G.S, ids = Object.keys(S.markbook.met).filter(id => G.npcInfo(id));
+  if (mbSel && S.markbook.met[mbSel]) {
+    const n = G.npcInfo(mbSel), m = S.markbook.met[mbSel], left = Math.max(0, G.DAILY_CAP - (m.todayDay === S.time.day ? m.today : 0));
+    const gifts = G.giftable().map(k => { const it = G.item(k), liked = (n.likes || []).includes(k);
+      return `<li class="row"><span class="dot" style="background:${it.color}"></span><span class="grow"><b>${esc(it.name)}</b><small>You have ${S.inv[k]}${liked ? ' · ' + esc(n.name.split(' ')[0]) + ' likes this' : ''}</small></span><button data-gift="${k}" ${left ? '' : 'disabled'}>Give</button></li>`; }).join('');
+    const look = S.flags.markbookUpgrade
+      ? `<h3 class="section">Look tags</h3><p>Copy these into PixAI or any image generator. Nothing is sent anywhere by the game.</p><textarea id="mbTags" readonly rows="3">${esc(n.tags || '')}</textarea><div class="btns"><button class="ghost" id="mbCopy">Copy tags</button></div><p class="note">Portrait upload is planned.</p>`
+      : `<p class="note">Georgy can upgrade your MarkBook with the JumpDrive. Look tags unlock then.</p>`;
+    return `<button class="ghost" data-back>Back to the book</button><h3 class="section">${esc(n.name)}</h3><p>${esc(n.role)} · ${esc(n.where)}${n.rank ? ' · ' + esc(n.rank) : ''}${n.visiting ? ' · visiting' : ''}${n.proposed ? ' · new draft character' : ''}</p><p>${esc(n.bio)}</p>
+      <ul class="list"><li class="row"><span class="grow"><b>${G.stageOf(m.affection)}</b><small>Affection ${m.affection}% · met on day ${m.first}, last seen day ${m.last}</small>${hearts(m.affection)}</span></li></ul>
+      <p class="note">Affection from talking and gifts is capped at ${G.DAILY_CAP} per person per day (${left} left today). High affection does not unlock romance or kinship by itself.</p>
+      <h3 class="section">Give a gift</h3><ul class="list">${gifts || '<li class="row"><span class="grow"><small>Nothing in your bag to give.</small></span></li>'}</ul><p class="addon-feedback" id="mbMsg" role="status"></p>${look}`;
+  }
+  const rows = ids.map(id => { const n = G.npcInfo(id), m = S.markbook.met[id];
+    return `<li class="row" data-mb="${id}" role="button" tabindex="0"><span class="grow"><b>${esc(n.name)}</b><small>${esc(n.role)} · ${esc(n.where)} · ${G.stageOf(m.affection)}</small>${hearts(m.affection)}</span><span class="num">${m.affection}%</span></li>`; }).join('');
+  return `<p>People you have actually met. Talk to someone to add them; ${ids.length} so far.</p>${rows ? `<ul class="list">${rows}</ul>` : '<p class="empty">Nobody yet. Talk to the people of Emberwell.</p>'}`;
+}
+function bindMarkBook(body) {
+  body.onclick = async e => {
+    const row = e.target.closest('[data-mb]'), back = e.target.closest('[data-back]'), gift = e.target.closest('[data-gift]');
+    if (row) { mbSel = row.dataset.mb; renderSheet(); }
+    else if (back) { mbSel = null; renderSheet(); }
+    else if (gift) { const r = G.giveGift(mbSel, gift.dataset.gift); renderSheet(); const m = $('mbMsg'); if (m) m.textContent = r.msg; }
+    else if (e.target.id === 'mbCopy') {
+      const t = $('mbTags'); try { await navigator.clipboard.writeText(t.value); e.target.textContent = 'Copied'; } catch { t.select(); e.target.textContent = 'Select and copy'; }
+    }
+  };
+  body.onkeydown = e => { const row = e.target.closest?.('[data-mb]'); if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); mbSel = row.dataset.mb; renderSheet(); } };
+}
+
+function renderQuests() {
+  const rows = G.D.quests.quests.filter(q => G.S.quests[q.id]).map(q => {
+    const st = G.S.quests[q.id];
+    return `<li class="row"><span class="grow"><b>${esc(q.title)}</b><small>${st.done ? 'Complete' : esc(q.steps[st.step].text)}</small></span></li>`;
+  }).join('');
+  const love = G.D.followers.followers.filter(f => G.S.followers.quests[f.quest.id]).map(f => { const st = G.S.followers.quests[f.quest.id], q = f.quest;
+    return `<li class="row"><span class="grow"><b>${esc(q.title)}</b><small>${st.done ? 'Complete' : st.step === 0 ? esc(G.npcInfo(f.id).name) + ' has something to ask. Open Followers (F).' : st.step === 1 ? esc(q.clue) : 'Take ' + esc(q.itemName) + ' back to ' + esc(G.npcInfo(f.id).name.split(' ')[0]) + '.'}</small></span></li>`; }).join('');
+  const sc = G.secretCount(), found = G.secretBoxes().filter(b => G.secretFound(b.id));
+  const treasure = `<h3 class="section">Secret treasure</h3><p>Purple plastic boxes are hidden in every large region. None are on any map. Lumen glows purple when you are close. Inns pass along rumors. Found: ${sc.found} of ${sc.total}.</p>${found.length ? `<ul class="list">${found.map(b => `<li class="row"><span class="grow"><b>${esc(G.D.world.places.find(p => p.id === b.place)?.name || b.place)}</b><small>Found on day ${G.S.secrets.found[b.id].day}</small></span></li>`).join('')}</ul>` : ''}`;
+  if (love) return `<ul class="list">${rows}${love}</ul>${treasure}`;
+  return (rows ? `<ul class="list">${rows}</ul>` : `<p class="empty">No quests yet. The world will offer them when you've made a name for yourself.</p>`) + treasure;
+}
+function renderCrest() {
+  const S = G.S, cfg = G.D.crest.box, owned = new Set(S.crestBox.awards);
+  const known = new Set(cfg.awards.map(a => a.id));
+  const count = owned.size + S.crestBox.legacyMarks.length;
+  const badge = (a, got, detail) => `<li class="crest-badge ${got ? 'earned' : 'unearned'}"><span class="crest-badge-icon">${icon(a.icon)}</span><span class="crest-badge-copy"><b>${esc(a.name)}</b><small>${esc(detail)}</small><span class="crest-status">${got ? 'Earned' : a.future ? 'Future' : 'Not earned'}</span></span></li>`;
+  const groups = cfg.categories.map(c => {
+    const list = cfg.awards.filter(a => a.category === c.id);
+    const extras = c.id === 'legacy' ? [
+      ...S.crestBox.legacyMarks.map(mark => ({name: 'Legacy mark: ' + mark, icon: mark, description: 'Preserved from an earlier save.'})),
+      ...[...owned].filter(id => !known.has(id)).map(id => ({name: id, icon: 'star', description: 'Preserved award from an unrecognized catalog.'}))
+    ] : [];
+    if (c.id === 'legacy' && !extras.length) return '';
+    const earned = list.filter(a => owned.has(a.id)).length + extras.length;
+    return `<details class="crest-category" ${earned || c.id === 'skill' ? 'open' : ''}><summary><span>${esc(c.name)}</span><small>${earned} earned</small></summary><p>${esc(c.description)}</p>` +
+      (list.length || extras.length ? '<ul class="crest-badges">' + list.map(a => {
+        const got = owned.has(a.id), deed = G.D.crest.deeds.find(d => d.id === a.deed);
+        return badge(a, got, got || a.future ? a.description : deed ? hint(deed.when) : a.when ? hint(a.when) : a.description);
+      }).join('') + extras.map(a => badge(a, true, a.description)).join('') + '</ul>' : '<p class="crest-empty">No crests available in this category yet.</p>') + '</details>';
+  }).join('');
+  return `<h3 class="section">Primary Crest</h3><div class="crest-page">${crestSVG(S.crest, { size: 120 })}<div><h3>House ${esc(S.house)}</h3><p>Founded by ${esc(S.hero)}. Your house shield stays unchanged as you earn honors.</p></div></div>
+    <div class="crest-box-header"><span class="crest-box-symbol" aria-hidden="true">${icon('key')}</span><div><h3>Crest Box</h3><p>Always carried with you · ${count} earned</p></div></div>
+    <p>Collect crests as you train, explore and build your reputation. Your collection is permanent and travels with your save.</p>${groups}`;
+}
+function hint(w) {
+  switch (w.type) {
+    case 'owns': return 'Own the ' + w.id + '.';
+    case 'sold': return `Sell ${w.count} ${w.item} (${G.S.stats.sold[w.item] || 0} so far).`;
+    case 'skill': return `Reach ${w.skill} level ${w.level}.`;
+    case 'kills': return `Defeat ${w.count} ${w.enemy}s (${G.S.stats.kills[w.enemy] || 0} so far).`;
+    case 'quest': return 'Finish a certain quest.';
+    case 'spell': return 'Learn the spell in your Terminal.';
+  }
+  return '';
+}
+function renderLog() {
+  const log = G.S.log;
+  if (!log.length) return '<p class="empty">Nothing yet.</p>';
+  const groups = new Map();
+  for (const e of [...log].reverse()) {
+    const d = new Date(e.at), key = d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(`<li class="row logrow"><span class="grow">${esc(e.text)}</span><small>Day ${e.day} · ${d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</small></li>`);
+  }
+  return `<p>Your play history, newest first, grouped by the real date. It travels with your save.</p>` +
+    [...groups].map(([k, rows]) => `<h3 class="section">${k}</h3><ul class="list">${rows.join('')}</ul>`).join('');
+}
+
+function renderSave() {
+  const S = G.S;
+  return `<div class="packet">
+    <div class="r-card savecard"><b>House ${esc(S.house)}</b><small>${esc(S.hero)} · ${esc(G.saveStamp())} · ${S.gold} gold · ${S.log.length} log entries</small>
+      <div class="btns"><button class="primary" id="pNow">Save now</button><button class="ghost" id="pDownload">Download file</button><button class="ghost" id="pSend">Send to my other device</button></div>
+      <p class="note" id="pMsg" role="status">${esc(G.savedAgo())}. The game also saves on its own every 20 seconds.</p></div>
+    <h3 class="section">Load</h3>
+    <div class="btns"><button class="primary" id="pFile">Load file</button><button class="ghost" id="pLoad">Load pasted save</button></div>
+    <textarea id="pText" placeholder="Paste a link, a code, or the text of a save file here." spellcheck="false"></textarea>
+    <details class="find"><summary>More ways to move your save</summary>
+      <div class="btns"><button class="ghost" id="pLink">Copy link</button><button class="ghost" id="pCode">Copy code</button><button class="ghost" id="pTitle">Title screen</button></div>
+      <p class="note">Your game autosaves in this browser. To move it to another device, send yourself a link by text or email, open it there, and tap Load. The link holds your whole save plus your latest log lines. The file keeps the full log.</p></details>
+  </div>`;
+}
+function bindSave() {
+  const msg = t => { $('pMsg').textContent = t; };
+  const link = async () => { G.autosave(); return G.transferLink(await G.encodeTransfer()); };
+  const copy = async (text, ok) => {
+    try { await navigator.clipboard.writeText(text); msg(ok); }
+    catch { $('pText').value = text; $('pText').select(); msg('Copy blocked here. The text is in the box below, select it and copy.'); }
+  };
+  $('pNow').onclick = () => { const ok = G.autosave(); msg(ok ? 'Saved just now. Your game is safe in this browser.' : 'This browser blocked saving. Use Download file.'); if (ok) { toast('Game saved', 'good'); $('sheetSaved').textContent = G.savedAgo(); } };
+  $('pSend').onclick = async () => {
+    const url = await link();
+    if (navigator.share) {
+      try { await navigator.share({ title: 'CODEMARK save', text: `CODEMARK: House ${G.S.house}, ${G.saveStamp()}. Open this link on your other device to load it.`, url }); return; }
+      catch (e) { if (e.name === 'AbortError') return; }
+    }
+    copy(url, 'Link copied. Paste it into a text or email to yourself.');
+  };
+  $('pLink').onclick = async () => copy(await link(), 'Link copied. Paste it into a text or email to yourself.');
+  $('pCode').onclick = async () => { G.autosave(); copy(await G.encodeTransfer(), 'Code copied. Paste it into the load box on the other device.'); };
+  $('pDownload').onclick = () => {
+    G.autosave();
+    try {
+      const text = JSON.stringify(G.toPacket(), null, 1), name = G.packetName();
+      const file = new File([text], name, { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      msg(`Saved ${name} (${Math.max(1, Math.round(text.length / 1024))} KB). Files can't go by text message; use the link for that.`);
+    } catch { msg('Downloads are blocked here. Use Copy link instead.'); }
+  };
+  const load = async text => { try { const st = await G.parseImport(text); UI.handlers.onLoad(st); G.logEvent('Save loaded from another device'); closeSheet(); } catch (e) { msg(e.message); } };
+  $('pLoad').onclick = () => load($('pText').value);
+  $('pFile').onclick = () => { $('importFile').onchange = async e => { const f = e.target.files[0]; if (f) load(await f.text()); }; $('importFile').click(); };
+  $('pTitle').onclick = () => { G.autosave(); closeSheet(); UI.handlers.onTitle(); };
+}
+
+// ---------- places ----------
+export function openShop(kind) {
+  const cfg = G.D.biz.shops[kind];
+  const b = G.D.world.buildings.find(x => x.id === kind);
+  openSheet(b.name, [{
+    id: 'shop', label: 'Trade',
+    render: () => {
+      const sellRows = cfg.buys.map(id => {
+        const n = G.S.inv[id] || 0, it = G.item(id), p = G.priceFor(id);
+        return `<li class="row"><span class="dot" style="background:${it.color}"></span><span class="grow"><b>${it.name}</b><small>${p} gold each · you have ${n}</small></span>
+          <button data-sell="${id}" data-n="1" ${n ? '' : 'disabled'}>Sell 1</button><button data-sell="${id}" data-n="all" ${n ? '' : 'disabled'}>All</button></li>`;
+      }).join('');
+      const rel = G.innOffers(kind).map(o => `<li class="row"><span class="grow"><b>${o.name}</b><small>${o.price} gold · ${o.blurb}</small></span><button data-offer="${o.item}" ${G.S.gold >= o.price ? '' : 'disabled'}>Buy</button></li>`).join('');
+      const buyRows = cfg.sells.map(o => `<li class="row"><span class="grow"><b>${o.name}</b><small>${o.price} gold</small></span><button data-buy="${o.id}" ${G.S.gold >= o.price ? '' : 'disabled'}>Buy</button></li>`).join('');
+      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>${cfg.buys.length ? `<h3 class="section">Sell</h3><ul class="list">${sellRows}</ul>` : ''}${rel ? `<h3 class="section">Gifts for your companions</h3><ul class="list">${rel}</ul>` : ''}${cfg.sells.length ? `<h3 class="section">Buy</h3><ul class="list">${buyRows}</ul>` : ''}
+        ${cfg.buys.length ? `<p style="margin-top:12px">Commerce level ${G.skillLevel('commerce')} adds ${3 * (G.skillLevel('commerce') - 1)}% to what you get.</p>` : ''}`;
+    },
+    bind: body => body.onclick = e => {
+      const s = e.target.closest('[data-sell]'), bb = e.target.closest('[data-buy]'), of = e.target.closest('[data-offer]');
+      if (of && G.buyOffer(kind, of.dataset.offer)) { toast(`Bought ${G.item(of.dataset.offer).name}`, 'good'); refreshHud(); renderSheet(); }
+      if (s) { const id = s.dataset.sell, n = s.dataset.n === 'all' ? G.S.inv[id] : 1; const g = G.sell(id, n); if (g) toast(`+${g} gold`, 'gold'); G.checkDeeds(); }
+      if (bb) {
+        const o = cfg.sells.find(x => x.id === bb.dataset.buy);
+        if (G.spend(o.price)) {
+          if (o.give) Object.entries(o.give).forEach(([k, n]) => G.give(k, n));
+          if (o.heal) { G.S.hp = G.S.maxHp; toast('Fully healed', 'good'); }
+          refreshHud(); renderSheet();
+        }
+      }
+    },
+  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab()] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+}
+// A blacksmith: every guild weapon for coin, and a note on which guild it belongs to.
+export function openForge(id) {
+  const cfg = G.D.biz.shops[id], b = G.D.world.buildings.find(x => x.id === id);
+  openSheet(b.name, [{
+    id: 'forge', label: 'Weapons',
+    render: () => {
+      const S = G.S;
+      const rows = G.weaponsOfTier('ok').map(w => {
+        const own = S.weapons.includes(w.id), on = G.equippedWeapon().id === w.id;
+        const btn = on ? '<span class="tag-planned">Wielded</span>' : own ? `<button data-equip="${w.id}">Equip</button>` : `<button data-buyw="${w.id}" ${S.gold >= w.price ? '' : 'disabled'}>${w.price} gold</button>`;
+        const joined = S.guilds[w.guild] ? ' · you are a member' : '';
+        return `<li class="row"><span class="dot" style="background:${w.color}"></span><span class="grow"><b>${esc(w.name)}</b><small>${esc(w.guildName)}${joined} · ${esc(weaponLine(w))}<br>${esc(w.blurb)}</small></span>${btn}</li>`;
+      }).join('');
+      const armor = G.D.gear.gear.filter(g => g.price).map(g => {
+        const own = S.gearOwned.includes(g.id), on = S.gear[g.slot] === g.id;
+        const btn = on ? '<span class="tag-planned">Worn</span>' : own ? `<button data-wear="${g.id}">Wear</button>` : `<button data-buyg="${g.id}" ${S.gold >= g.price ? '' : 'disabled'}>${g.price} gold</button>`;
+        return `<li class="row"><span class="dot" style="background:${g.color}"></span><span class="grow"><b>${esc(g.name)}</b><small>Armor · blocks ${g.defense}% of damage</small></span>${btn}</li>`;
+      }).join('');
+      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><h3 class="section">Weapons</h3><ul class="list">${rows}</ul><h3 class="section">Armor</h3><ul class="list">${armor}</ul><p class="note">Better weapons, armor and jewelry are found in chests and dropped by enemies. Spend buzzstones at Enhancements (${C.keyLabel(G.S.controls.keys.enhance)}). A guild's perk works only while you wield that guild's own weapon. Equip from here or from your Bag.</p>`;
+    },
+    bind: body => body.onclick = e => {
+      const bw = e.target.closest('[data-buyw]'), eq = e.target.closest('[data-equip]'), bg = e.target.closest('[data-buyg]'), wr = e.target.closest('[data-wear]');
+      if (bg) { const r = G.buyGear(bg.dataset.buyg); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); }
+      if (wr) { G.equipGear(wr.dataset.wear); refreshHud(); renderSheet(); }
+      if (bw) { const r = G.buyWeapon(bw.dataset.buyw); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); }
+      if (eq) { G.equipWeapon(eq.dataset.equip); renderSheet(); }
+    },
+  }]);
+}
+function roomsTab(shopId, cfg) {
+  return {
+    id: 'rooms', label: 'Rooms',
+    render: () => `<p class="note">${cfg.rooms.some(r => r.kind === 'night') ? 'Beds, baths and chairs. Sleeping passes the night and your businesses keep working.' : 'Somewhere to soak and recover.'}</p><ul class="list">${cfg.rooms.map(r => {
+      const fee = G.roomFee(r), why = G.roomWhy(r);
+      return `<li class="row"><span class="grow"><b>${esc(r.name)}</b><small>${esc(r.blurb)}${why && !why.startsWith('Needs') ? `<br><i>${esc(why)}</i>` : ''}</small></span><button data-room="${r.id}" ${why ? 'disabled' : ''}>${fee ? fee + ' gold' : 'Free'}</button></li>`;
+    }).join('')}</ul>`,
+    bind: body => body.onclick = e => {
+      const b = e.target.closest('[data-room]'); if (!b) return;
+      const r = G.lodge(shopId, b.dataset.room);
+      if (!r.ok) return toast('You cannot take that room right now.');
+      refreshHud(); closeSheet(); UI.handlers.onSleep(r.full);
+      if (r.room.kind === 'bath') { refreshMana(); toast('Soaked and steaming. Mana restored.', 'good'); }
+    },
+  };
+}
+function kitchenTab(cfg) {
+  return {
+    id: 'kitchen', label: 'Kitchen',
+    render: () => {
+      const lvl = G.skillLevel('cooking');
+      const rows = cfg.kitchen.map(r => { const have = Object.entries(r.needs).every(([k, n]) => (G.S.inv[k] || 0) >= n);
+        const needs = Object.entries(r.needs).map(([k, n]) => `${n} ${G.item(k).name} (${G.S.inv[k] || 0})`).join(', ');
+        return `<li class="row"><span class="grow"><b>${esc(r.name)}</b><small>${esc(needs)} · cooking level ${r.level} · heals ${G.item(Object.keys(r.makes)[0]).use.heal}</small></span><button data-cook="${r.id}" ${have && lvl >= r.level ? '' : 'disabled'}>Cook</button></li>`; }).join('');
+      return `<p>${esc(cfg.keeper)}: “Bring me the fish and the salt. I'll show you the fire.”</p><p class="note">Cooking level ${lvl}. Meals heal when you eat them from the Bag, or with your hotkey.</p><ul class="list">${rows}</ul><p class="addon-feedback" id="cookMsg" role="status"></p>`;
+    },
+    bind: body => body.onclick = e => {
+      const b = e.target.closest('[data-cook]'); if (!b) return;
+      const r = G.cook(cfg.kitchen.find(x => x.id === b.dataset.cook)); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet();
+    },
+  };
+}
+
+function manageHtml(S, b, cfg) {
+  const m = cfg.manager, st = cfg.staff, l = b.ledger;
+  let h = '<h3 class="section">Management</h3><ul class="list">';
+  h += `<li class="row"><span class="grow"><b>${m.name}</b><small>${m.desc}</small></span>${b.manager ? '<span class="num">Hired</span>' : `<button id="bManager" ${S.gold >= m.cost ? '' : 'disabled'}>${m.cost} gold</button>`}</li>`;
+  h += `<li class="row"><span class="grow"><b>${st.name} (${b.staff}/${st.max})</b><small>${st.desc}</small></span>${b.staff >= st.max ? '<span class="num">Full</span>' : `<button id="bStaff" ${b.manager && S.gold >= st.cost ? '' : 'disabled'}>${st.cost} gold</button>`}</li>`;
+  if (b.manager) h += `<li class="row"><span class="grow"><b>Daily profits</b><small>${l ? `Day ${l.day}: ${l.made} ale sold for ${l.revenue}, grain ${l.cost}, manager's cut ${l.cut}. You kept ${l.keep} gold.` : 'The first report arrives at dawn.'}</small></span></li>`;
+  return h + '</ul>';
+}
+
+export function openBrewery() {
+  const cfg = G.D.biz.brewery;
+  openSheet(cfg.name, [{
+    id: 'b', label: 'Brewery',
+    render: () => {
+      const S = G.S, b = S.biz.brewery;
+      if (!S.owns.brewery) {
+        return `<p>${esc(cfg.seller)} wants ${cfg.cost} gold for the deed. Once it's yours, it turns ${cfg.input.grain} grain into ${cfg.output.ale} ale every in-game hour, even while you're out adventuring.</p>
+          <ul class="list"><li class="row"><span class="grow"><b>Deed to the Old Brewery</b><small>You have ${S.gold} gold</small></span><button id="bBuy" ${S.gold >= cfg.cost ? '' : 'disabled'}>Buy for ${cfg.cost}</button></li></ul>`;
+      }
+      const vats = b.upgrades.includes('vats') ? 2 : 1;
+      const pct = Math.round(100 * b.progress / cfg.minutesPerBatch);
+      const status = b.grain < cfg.input.grain ? 'Idle: needs grain' : b.ale >= cfg.capacity ? 'Idle: cellar full' : `Brewing (${vats} vat${vats > 1 ? 's' : ''})`;
+      return `<ul class="list">
+        <li class="row"><span class="grow"><b>${status}</b><div class="meter"><i style="width:${pct}%;background:#b5823a"></i></div></span></li>
+        <li class="row"><span class="dot" style="background:#d9b54a"></span><span class="grow"><b>Grain in the vats</b><small>You carry ${S.inv.grain || 0}</small></span><span class="num">${b.grain}</span><button id="bDeposit" ${S.inv.grain ? '' : 'disabled'}>Add all</button></li>
+        <li class="row"><span class="dot" style="background:#b5823a"></span><span class="grow"><b>Ale in the cellar</b><small>Holds ${cfg.capacity}</small></span><span class="num">${b.ale}</span><button id="bTake" ${b.ale ? '' : 'disabled'}>Take all</button></li>
+        <li class="row"><span class="grow"><b>Brew by hand</b><small>Uses ${cfg.input.grain} grain you carry, +${cfg.handBrewXp} brewing xp</small></span><button id="bHand" ${(S.inv.grain || 0) >= cfg.input.grain ? '' : 'disabled'}>Brew</button></li>
+        </ul><h3 class="section">Upgrades</h3><ul class="list">` +
+        cfg.upgrades.map(u => {
+          const has = b.upgrades.includes(u.id);
+          return `<li class="row"><span class="grow"><b>${u.name}</b><small>${u.desc}</small></span>${has ? '<span class="num">Owned</span>' : `<button data-up="${u.id}" ${S.gold >= u.cost ? '' : 'disabled'}>${u.cost} gold</button>`}</li>`;
+        }).join('') + '</ul>' + manageHtml(S, b, cfg);
+    },
+    bind: body => body.onclick = e => {
+      const S = G.S, b = S.biz.brewery, id = e.target.closest('button')?.id, up = e.target.closest('[data-up]');
+      if (id === 'bBuy' && G.spend(cfg.cost)) { S.owns.brewery = true; G.logEvent(`Bought the Old Brewery for ${cfg.cost} gold`); toast('The Old Brewery is yours', 'gold big'); UI.handlers.onOwned?.('brewery'); G.checkDeeds(); }
+      if (id === 'bDeposit') { const n = S.inv.grain || 0; G.take('grain', n); b.grain += n; toast(`${n} grain into the vats`); }
+      if (id === 'bTake') { G.give('ale', b.ale); toast(`Took ${b.ale} ale`); b.ale = 0; }
+      if (id === 'bHand' && G.take('grain', cfg.input.grain)) { G.give('ale', 1); G.addXp('brewing', cfg.handBrewXp); toast('+1 ale', 'good'); }
+      if (id === 'bManager' && !b.manager && G.spend(cfg.manager.cost)) { b.manager = true; G.logEvent(`Hired a brewery manager for ${cfg.manager.cost} gold`); toast('Your manager takes over the brewery', 'gold big'); }
+      if (id === 'bStaff' && b.manager && b.staff < cfg.staff.max && G.spend(cfg.staff.cost)) { b.staff++; G.logEvent(`Hired brewery staff (${b.staff}/${cfg.staff.max})`); toast(`Staff hired (${b.staff}/${cfg.staff.max})`, 'gold'); }
+      if (up) { const u = cfg.upgrades.find(x => x.id === up.dataset.up); if (G.spend(u.cost)) { b.upgrades.push(u.id); G.logEvent(`Bought: ${u.name}`); toast(u.name + ' bought', 'gold'); } }
+      renderSheet(); refreshHud();
+    },
+  }]);
+}
+
+
+// ---------- Construction: land plots, building and restoring (Cairn Update) ----------
+const needsText = (needs) => Object.entries(needs).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)} (${G.S.inv[k] || 0})`).join(', ');
+export function openConstruction(tab) {
+  if (!G.D.land) return;
+  const S = () => G.S, place = () => G.D.world.places.find(p => p.id === G.placeNow());
+  openSheet('Construction', [
+    { id: 'plots', label: 'Plots',
+      render: () => {
+        const here = G.plotsHere(), all = G.D.land.plots.filter(p => !here.includes(p));
+        const row = def => { const own = S().land.plots[def.id], why = G.plotWhy(def);
+          return `<li class="row"><span class="grow"><b>${esc(def.name)}</b><small>${esc(def.size)} plot${def.damaged ? ' · damaged, restore only' : ''} · sold by ${esc(def.seller)}<br>${esc(def.blurb)}${own ? '' : why && why !== `Needs ${def.price} gold` ? `<br><i>${esc(why)}</i>` : ''}</small></span>
+            ${own ? '<span class="num">Yours</span>' : `<button data-buy="${def.id}" ${why ? 'disabled' : ''}>${def.price} gold</button>`}</li>`; };
+        return `<p>${place() ? `You are in ${esc(place().name)}.` : 'You are out in the wilds. Plots are sold in town.'} Walk to a plot's stakes to see it. Construction level ${G.skillLevel('construction')}.</p>
+          ${here.length ? `<h3 class="section">Here</h3><ul class="list">${here.map(row).join('')}</ul>` : '<p class="note">No plots for sale in this spot.</p>'}
+          <h3 class="section">Elsewhere</h3><ul class="list">${all.map(row).join('')}</ul>
+          <p class="note">Builder's charters come from Orrin Slate of the Stonebound in Cairn. Bastien Rochefort in Saltby sells without one.</p>`;
+      },
+      bind: body => body.onclick = e => { const b = e.target.closest('[data-buy]'); if (!b) return;
+        if (G.buyPlot(b.dataset.buy)) { toast('Plot bought. Open the Build tab.', 'good big'); refreshHud(); } else toast(G.plotWhy(G.plotDef(b.dataset.buy)), ''); renderSheet(); } },
+    { id: 'build', label: 'Build',
+      render: () => {
+        const mine = Object.keys(S().land.plots).map(G.plotDef).filter(Boolean);
+        if (!mine.length) return '<p>You own no land yet. Buy a plot on the Plots tab first.</p>';
+        return mine.map(def => { const p = S().land.plots[def.id], bp = G.blueprint(p.bp);
+          let inner;
+          if (p.done) inner = `<p><b>${esc(bp.name)}</b> is finished.${bp.income ? ` It earns ${bp.income} gold every morning.` : ' Walk to its door to rest.'}</p>`;
+          else if (!bp) inner = `<p>Choose a blueprint:</p><ul class="list">${G.blueprintsFor(def).map(b => `<li class="row"><span class="grow"><b>${esc(b.name)}</b><small>${esc(b.blurb)} Level ${b.level} · ${b.stages.length} stages</small></span><button data-bp="${def.id}|${b.id}">Choose</button></li>`).join('') || '<li class="row">Nothing fits this plot yet.</li>'}</ul>`;
+          else { const st = bp.stages[p.stage], why = G.buildWhy(def.id);
+            inner = `<p><b>${esc(bp.name)}</b>: stage ${p.stage + 1} of ${bp.stages.length}, ${esc(st.name)}.</p><p class="note">Needs ${needsText(G.stageNeeds(bp, p.stage))}.${G.guildPerk('buildDiscount') ? ' Stonebound discount applied.' : ''}</p>
+              <div class="btns"><button data-stage="${def.id}" ${why ? 'disabled' : ''}>Build ${esc(st.name)}</button></div>${why ? `<p class="note">${esc(why)}</p>` : ''}`; }
+          return `<h3 class="section">${esc(def.name)}${def.damaged && !p.done ? ' (damaged)' : ''}</h3>${inner}`; }).join('');
+      },
+      bind: body => body.onclick = e => {
+        const c = e.target.closest('[data-bp]'), b = e.target.closest('[data-stage]');
+        if (c) { const [pl, bp] = c.dataset.bp.split('|'); G.chooseBlueprint(pl, bp); renderSheet(); }
+        if (b) { const def = G.plotDef(b.dataset.stage), bp = G.blueprint(G.S.land.plots[def.id].bp); const done = G.buildStage(def.id);
+          if (done) { const p = G.S.land.plots[def.id]; toast(p.done ? `${bp.name} finished` : 'Stage complete', 'good big'); refreshHud(); } renderSheet(); }
+      } },
+    { id: 'planned', label: 'Planned', render: () => `<p>Construction grows over the next updates.</p><ul class="list">${G.D.land.planned.map(x => `<li class="row"><span class="grow"><b>${esc(x)}</b></span><span class="tag-planned">Planned</span></li>`).join('')}</ul>` },
+  ], tab);
+}
+export function openPlotHome(plotId) {
+  const p = G.S.land.plots[plotId], def = G.plotDef(plotId), bp = p && G.blueprint(p.bp);
+  if (!bp) return;
+  if (bp.income) return dialog([[def.name, `A roofed stall with a rented hand. It earns ${bp.income} gold every morning, paid when the day turns.`]]);
+  openHome(def.name);
+}
+
+// ---------- Guilds ----------
+export function openGuild(id, bld) {
+  const g = G.guildDef(id); if (!g) return;
+  openSheet(g.name, [{
+    id: 'g', label: 'Guild',
+    render: () => {
+      const member = G.S.guilds[id], why = G.guildWhy(id), j = g.join || {};
+      const reqs = [j.gold ? `${j.gold} gold dues` : '', ...Object.entries(j.skills || {}).map(([k, v]) => `${G.D.skills.skills.find(x => x.id === k)?.name || k} level ${v}`), j.flag ? (j.hint || 'An introduction') : '', (j.discovered || []).length ? 'Visit ' + j.discovered.map(d => G.D.world.places.find(p => p.id === d)?.name || d).join(', ') : ''].filter(Boolean);
+      return `<p>${esc(g.blurb)}</p>
+        <ul class="list"><li class="row"><span class="grow"><b>${esc(g.leader)}</b><small>Head of the guild · ${esc(g.base)}${g.weapon ? ' · ' + esc(g.weapon) : ''}</small></span></li>
+        <li class="row"><span class="grow"><b>Perk</b><small>${esc(g.perkText)}</small></span></li>
+        <li class="row"><span class="grow"><b>${member ? 'Member' : 'To join'}</b><small>${member ? `Since day ${member.joined}` : esc(reqs.join(' · ') || 'Open to all')}</small></span>${member ? '<span class="num">Joined</span>' : `<button id="gJoin" ${why ? 'disabled' : ''}>Join</button>`}</li></ul>
+        ${!member && why ? `<p class="note">${esc(why)}</p>` : ''}
+        ${(bld?.lines || []).map(l => `<p class="note">${esc(l)}</p>`).join('')}`;
+    },
+    bind: body => body.onclick = e => { if (e.target.closest('#gJoin')) { if (G.joinGuild(id)) { toast(`Welcome to ${g.name}`, 'good big'); refreshHud(); } renderSheet(); } },
+  }, ...(g.stage ? [stageTab()] : []), ...(g.weaponId ? [{
+    id: 'armory', label: 'Armory',
+    render: () => {
+      const w = G.weaponDef(g.weaponId), own = G.S.weapons.includes(g.weaponId), why = G.armoryWhy(id);
+      return `<p>${esc(own ? 'The ' + w.name + ' hangs in your kit. Equip it with Q.' : G.S.guilds[id] ? g.armoryLine || 'The guild weapon is yours to take.' : 'Members get the guild weapon. Join the guild to claim it.')}</p>
+        <ul class="list"><li class="row" style="--tier:${G.D.weapons.tiers.guild.color}">${wIcon(w)}<span class="grow"><b>${esc(w.name)}</b><span class="tier-chip">Guild</span><small>${esc(w.type)} · ${w.damage} damage<br>${esc(G.buffName(G.asBuff(w.buff)))}: ${esc(G.buffText(G.asBuff(w.buff)))}</small></span>
+        ${own ? '<span class="num">Owned</span>' : `<button class="primary" id="gTake" ${why ? 'disabled' : ''}>Take it</button>`}</li></ul>
+        ${why && !own ? `<p class="note">${esc(why)}</p>` : ''}`;
+    },
+    bind: body => body.onclick = e => { if (e.target.closest('#gTake')) { const r = G.takeGuildWeapon(id); if (r.ok) { toast(`You take the ${r.w.name}`, 'gold big'); refreshHud(); refreshWeaponIcon(); } renderSheet(); } },
+  }] : [])]);
+}
+
+export function openHome(name) {
+  openSheet(name || 'Your Hall', [{
+    id: 'h', label: 'Hall',
+    render: () => {
+      const h = G.S.time.min / 60, evening = h >= 18 || h < 5;
+      return `<p>A small hall with a big future. Rest here to heal and pass the time. Your brewery keeps working while you sleep.</p>
+        <ul class="list">
+          <li class="row"><span class="grow"><b>Sleep until morning</b><small>${evening ? 'Heal fully and wake at 6 am' : 'Available after 6 pm'}</small></span><button id="hSleep" ${evening ? '' : 'disabled'}>Sleep</button></li>
+          <li class="row"><span class="grow"><b>Rest an hour</b><small>Heal fully</small></span><button id="hRest">Rest</button></li>
+        </ul>`;
+    },
+    bind: body => body.onclick = e => {
+      const id = e.target.closest('button')?.id;
+      if (id === 'hSleep') { closeSheet(); UI.handlers.onSleep(true); }
+      if (id === 'hRest') { closeSheet(); UI.handlers.onSleep(false); }
+    },
+  }]);
+}
+
+// ---------- weapons, wheel, enhancements, buffs, settings (Mobs 1 & Weapons 3) ----------
+const tierOf = w => G.D.weapons.tiers[w.tier];
+const wIcon = w => `<img class="wicon" alt="" src="${weaponIconURL(w)}">`;
+function weaponStats(w) {
+  const dmg = w.damage + (G.enchantLevel(w.id) * (G.D.enchant?.per?.weapon?.damage || 1));
+  const bits = [`${dmg} damage`, `${(w.cooldown / 1000).toFixed(2).replace(/0$/, '')}s swing`];
+  if (w.ranged) bits.push('ranged'); else if (w.reach >= 62) bits.push('long reach');
+  if (G.enchantLevel(w.id)) bits.push('+' + G.enchantLevel(w.id));
+  return bits.join(' · ');
+}
+export function refreshWeaponIcon() {
+  const b = $('btnWeapon'), img = $('weaponIcon'); if (!b || !G.S) return;
+  const w = G.equippedWeapon(), src = weaponIconURL(w.id === 'fists' ? { ...w, type: 'fists', color: '#d9b38c' } : w);
+  if (img.getAttribute('src') !== src) img.src = src;
+  b.style.setProperty('--tier', (G.D.weapons.tiers[w.tier || 'ok']?.color) || '#9fa8a4');
+  b.title = w.name; b.setAttribute('aria-label', `Weapon wheel. Wielding ${w.name}`);
+}
+function renderWeapons() {
+  const S = G.S, tiers = G.D.weapons.tiers, order = tiers.order, cur = G.equippedWeapon();
+  const k = id => C.keyLabel(S.controls.keys[id]);
+  const head = `<div class="btns"><button data-open="enhance">Enhancements (${k('enhance')})</button><button data-open="buffs" class="ghost">Buffs (${k('buffs')})</button><button data-open="wheel" class="ghost">Weapon wheel (${k('wheel')})</button></div>`;
+  const owned = order.map(t => {
+    const list = S.weapons.map(G.weaponDef).filter(w => w && w.tier === t); if (!list.length) return '';
+    return `<h3 class="section">${esc(tiers[t].label)} weapons</h3><ul class="list">` + list.map(w => `<li class="row" style="--tier:${tiers[t].color}">${wIcon(w)}<span class="grow"><b>${esc(w.name)}</b><span class="tier-chip">${esc(tiers[t].label)}</span>${G.isNewWeapon(w.id) ? '<span class="tier-chip" style="background:#e8c15a">New</span>' : ''}<br><small>${esc(weaponStats(w))}${w.buff ? '<br>' + esc(G.buffName(typeof w.buff === 'string' ? { kind: w.buff } : w.buff) + ': ' + G.buffText(typeof w.buff === 'string' ? { kind: w.buff } : w.buff, G.enchantLevel(w.id))) : ''}</small></span><button class="fav ${S.favorites.includes(w.id) ? 'on' : ''}" data-fav="${w.id}" aria-label="Favorite ${esc(w.name)}">${S.favorites.includes(w.id) ? '★' : '☆'}</button>${cur.id === w.id ? '<span class="tag-planned">Wielded</span>' : `<button data-equip="${w.id}">Equip</button>`}</li>`).join('') + '</ul>';
+  }).join('');
+  const fists = `<ul class="list"><li class="row"><span class="grow"><b>Fists</b><small>${esc(weaponStats(G.FISTS()))}</small></span>${cur.id === 'fists' ? '<span class="tag-planned">Wielded</span>' : '<button data-equip="none">Bare hands</button>'}</li></ul>`;
+  const gear = ['armor', 'jewelry'].map(slot => {
+    const own = S.gearOwned.map(G.gearDef).filter(g => g.slot === slot), on = S.gear[slot];
+    return `<h3 class="section">${slot === 'armor' ? 'Armor' : 'Jewelry'}</h3>` + (own.length ? '<ul class="list">' + own.map(g => { const b = S.buffs[g.id], lv = G.enchantLevel(g.id);
+      return `<li class="row" style="--tier:${tiers[g.tier || 'ok'].color}"><span class="dot" style="background:${g.color}"></span><span class="grow"><b>${esc(g.name)}</b><span class="tier-chip">${esc(tiers[g.tier || 'ok'].label)}</span><br><small>${g.defense ? `blocks ${g.defense + lv * (G.D.enchant.per.armor.defense)}%` : Object.entries(g.stat).map(([s, n]) => `+${n + lv * G.D.enchant.per.jewelry.stat} ${s === 'maxHp' ? 'health' : s}`).join(', ')}${lv ? ` · +${lv}` : ''}${b ? '<br>' + esc(G.buffName(b) + ': ' + G.buffText(b, lv)) : ''}</small></span>${on === g.id ? `<button class="ghost" data-unwear="${slot}">Take off</button>` : `<button data-wear="${g.id}">Wear</button>`}</li>`; }).join('') + '</ul>' : '<p class="note">None yet. Armor is sold at forges; better pieces turn up in chests.</p>');
+  }).join('');
+  const missing = order.map(t => {
+    const list = G.weaponsOfTier(t, true).filter(w => !S.weapons.includes(w.id)); if (!list.length) return '';
+    const src = w => w.source.kind === 'forge' ? `Sold at forges in Saltby and Cairn for ${w.price} gold` : w.source.kind === 'chest' ? 'Found in scattered chests (about 1 in 20)' : w.source.kind === 'quest' ? esc(w.source.hint || 'A romance quest reward') : w.source.kind === 'join' ? `Join ${esc(G.D.guilds.guilds.find(g => g.id === w.source.ref)?.name || 'its guild')}` : 'Dropped by slimes and trolls (rare)';
+    return `<details class="find"><summary>${esc(tiers[t].label)} (${list.length} to find)</summary><ul class="list">${list.map(w => `<li class="row">${wIcon(w)}<span class="grow"><b>${esc(w.name)}</b><small>${src(w)}</small></span></li>`).join('')}</ul></details>`;
+  }).join('');
+  return head + owned + fists + gear + `<h3 class="section">Find more weapons</h3>${missing}`;
+}
+function bindWeapons(body) {
+  body.onclick = e => {
+    const el = e.target.closest('[data-equip],[data-fav],[data-wear],[data-unwear],[data-open]'); if (!el) return;
+    if (el.dataset.equip !== undefined) G.equipWeapon(el.dataset.equip === 'none' ? null : el.dataset.equip);
+    else if (el.dataset.fav) G.toggleFavorite(el.dataset.fav);
+    else if (el.dataset.wear) G.equipGear(el.dataset.wear);
+    else if (el.dataset.unwear) G.unequipGear(el.dataset.unwear);
+    else if (el.dataset.open) { closeSheet(); return ({ enhance: openEnhance, buffs: openBuffs, wheel: openWheel })[el.dataset.open](); }
+    refreshHud(); renderSheet();
+  };
+}
+
+export const openEnhance = () => openMenu('enh');
+export const openBuffs = () => openMenu('buffs');
+const enhTab = () => ({
+    id: 'enh', label: 'Enhancements', tab: 'Enchant',
+    render: () => {
+      const S = G.S, stones = S.inv[G.D.enchant.item] || 0, tiers = G.D.weapons.tiers;
+      const rows = G.enchantable().map(({ id, kind, def }) => { const lv = G.enchantLevel(id), cap = G.enchantCap(def), why = G.enchantWhy(id), cost = G.enchantCost(id);
+        const gain = kind === 'weapon' ? `+${G.D.enchant.per.weapon.damage} damage` : kind === 'armor' ? `+${G.D.enchant.per.armor.defense}% blocked` : `+${G.D.enchant.per.jewelry.stat} to its bonus`;
+        return `<li class="row" style="--tier:${tiers[def.tier || 'ok'].color}">${kind === 'weapon' ? wIcon(def) : `<span class="dot" style="background:${def.color}"></span>`}<span class="grow"><b>${esc(def.name)}</b><span class="tier-chip">${esc(tiers[def.tier || 'ok'].label)}</span><br><small>Level ${lv} of ${cap}${lv < cap ? ` · next: ${gain}, ${cost} buzzstone${cost > 1 ? 's' : ''}` : ''}</small></span><button data-ench="${id}" ${why ? 'disabled' : ''}>${lv >= cap ? 'Max' : 'Enchant'}</button></li>`; }).join('');
+      return `<p>Buzzstones: <b>${stones}</b>. They drop from enemies, turn up in chests, and are mined (rarely) in the Gloomwilds.</p>${rows ? `<ul class="list">${rows}</ul>` : '<p class="empty">You own nothing to enchant yet. Buy a weapon at a forge.</p>'}<p class="note">Enchantments make weapons hit harder, armor block more and jewelry stronger, and they strengthen the buffs on the item too.</p>`;
+    },
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-ench]'); if (!b) return; const r = G.enchant(b.dataset.ench); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); },
+});
+const buffsTab = () => ({
+    id: 'buffs', label: 'Buffs',
+    render: () => {
+      const list = G.activeBuffs();
+      const rows = list.map(b => `<li class="row"><span class="grow"><b>${esc(b.name)}</b><small>${esc(b.text)}<br>From your ${esc(b.from)}${b.level ? ` (+${b.level})` : ''}</small></span></li>`).join('');
+      const armor = G.armorDefense();
+      return `${rows ? `<ul class="list">${rows}</ul>` : '<p class="empty">No buffs right now. Guild, epic and super weapons carry one, and so does most armor and jewelry.</p>'}<ul class="list"><li class="row"><span class="grow"><b>Armor</b><small>Blocks ${armor}% of damage</small></span></li><li class="row"><span class="grow"><b>Health</b><small>${G.S.maxHp} (20, +10 for each of your ${Object.keys(G.S.guilds).length} guild${Object.keys(G.S.guilds).length === 1 ? '' : 's'}${G.gearStat('maxHp') ? `, +${G.gearStat('maxHp')} from jewelry` : ''})</small></span></li></ul><p class="note">Buffs rise as you enchant the item that carries them.</p>`;
+    },
+});
+
+// The weapon wheel: hold the key and release on a slice, or tap it open and pick. Favorites first.
+let wheelSel = -1;
+export function openWheel() {
+  if (!$('wheel').hidden) return closeWheel();
+  if (!$('sheet').hidden || !$('dialog').hidden) return;
+  const ids = G.wheelWeapons(); if (!ids.length) return toast('No weapons yet. Blacksmiths in Saltby and Cairn sell them.');
+  const w = $('wheel'), tiers = G.D.weapons.tiers, cur = G.S.equipped;
+  w.innerHTML = `<div class="wheel-ring">${ids.map((id, i) => { const d = G.weaponDef(id);
+    return `<button class="wheel-slice ${id === cur ? 'cur' : ''} ${G.isNewWeapon(id) ? 'new' : ''}" data-w="${id}" data-i="${i}" style="--a:${Math.round(i * 360 / ids.length)}deg;--tier:${tiers[d.tier].color}" aria-label="${esc(d.name)}">${G.S.favorites.includes(id) ? '<span class="star">★</span>' : ''}<img alt="" src="${weaponIconURL(d)}"></button>`; }).join('')}<div class="wheel-mid" id="wheelMid"></div></div>`;
+  w.hidden = false; wheelSel = Math.max(0, ids.indexOf(cur));
+  const show = i => { wheelSel = i; const d = G.weaponDef(ids[i]); w.querySelectorAll('.wheel-slice').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); $('wheelMid').innerHTML = `<div><b>${esc(d.name)}</b><small>${esc(tiers[d.tier].label)} · ${esc(weaponStats(d))}</small></div>`; };
+  w._ids = ids; w._show = show; show(wheelSel);
+  w._at = Date.now(); w._hover = false;
+  w.onpointerover = e => { const b = e.target.closest('.wheel-slice'); if (b) { w._hover = true; show(+b.dataset.i); } };
+  w.onclick = e => { const b = e.target.closest('.wheel-slice'); if (b) { wheelPick(+b.dataset.i); } else if (e.target === w) closeWheel(); };
+}
+export function closeWheel() { const w = $('wheel'); if (w && !w.hidden) { w.hidden = true; w.innerHTML = ''; } }
+function wheelPick(i) {
+  const w = $('wheel'), id = w._ids?.[i]; closeWheel(); if (!id) return;
+  if (G.equipWeapon(id)) { toast(`Wielding the ${G.weaponDef(id).name}`, 'good'); refreshHud(); }
+}
+export const wheelOpen = () => !$('wheel').hidden;
+export function wheelStep(d) { const w = $('wheel'); if (w.hidden) return; const n = w._ids.length; w._show((wheelSel + d + n) % n); }
+export function wheelConfirm() { if (!$('wheel').hidden) wheelPick(wheelSel); }
+export function wheelRelease() { const w = $('wheel'); if (!w.hidden && w._hover && Date.now() - w._at > 200) wheelPick(wheelSel); }   // hold the key, release over a slice to pick it; a quick tap leaves the wheel open
+
+function renderSettings() {
+  const p = G.S.prefs;
+  return `<h3 class="section">Performance</h3><ul class="list">
+    <li class="row"><span class="grow"><b>RAM saver</b><small>Off by default. Turn it on for a smaller drawing size and less memory use; the picture is a little softer. Good for older phones.</small></span><label class="switch"><input type="checkbox" data-pref="ramSaver" ${p.ramSaver ? 'checked' : ''}> ${p.ramSaver ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Battery saver</b><small>Off by default. Caps the game at 30 frames per second and turns off the night glow, so phones stay cooler.</small></span><label class="switch"><input type="checkbox" data-pref="batterySaver" ${p.batterySaver ? 'checked' : ''}> ${p.batterySaver ? 'On' : 'Off'}</label></li></ul>
+    <p class="note">These are saved with this device's game. A change applies right away.</p>`;
+}
+function bindSettings(body) { body.onchange = e => { const k = e.target.dataset.pref; if (!k) return; G.setPref(k, e.target.checked); renderSheet(); }; }
+
+// ---------- v0.10: Music page, rumors, the pier, bards and the duet ----------
+function rumorsTab() {
+  return { id: 'rumors', label: 'Rumors', render: () => {
+    const open = G.secretRumors(), day = G.S.time.day, pick = open.length ? [open[day % open.length], open[(day + 3) % open.length]].filter((r, i, a) => a.findIndex(x => x.id === r.id) === i) : [];
+    return `<p>Overheard at the bar. Nobody agrees on the details.</p>${pick.length ? `<ul class="list">${pick.map(r => `<li class="row"><span class="grow"><small>${esc(r.text)}</small></span></li>`).join('')}</ul>` : '<p class="empty">No rumors left. You have found every purple box, or the gossip has dried up.</p>'}<p class="note">Different rumors on different days. Found ${G.secretCount().found} of ${G.secretCount().total}.</p>`;
+  } };
+}
+function renderMusic() {
+  const S = G.S, m = S.music, t = Music.current(), tracks = G.D.music.tracks, B = S.bards, on = m.on && S.audio.soundtrack !== false;
+  const bardsHtml = G.bardsOn() ? `<h3 class="section">Bards</h3><p>Music level ${G.skillLevel('music')}. Play duets with bards on the islands. The Ska Bard Guild in Port Marisol sells instruments.</p>
+    <ul class="list">${G.D.bards.instruments.filter(i => S.inv[i.id] > 0).map(i => `<li class="row"><span class="grow"><b>${esc(i.name)}${B.instrument === i.id ? ' (in hand)' : ''}</b><small>${esc(i.blurb)}</small></span>${B.instrument === i.id ? '' : `<button data-inst="${i.id}">Use</button>`}</li>`).join('') || '<li class="row"><small>No instrument yet. You can still hum along.</small></li>'}</ul>
+    <h3 class="section">Songs</h3>${B.songs.length ? `<ul class="list">${B.songs.map(id => { const so = G.D.bards.songs.find(x => x.id === id), act = G.songBuffLeft(); return `<li class="row"><span class="grow"><b>${esc(so.name)}</b><small>${esc(so.text)}${act && act.song.id === id ? ` · ${act.minutes} min left` : ''}</small></span><button data-song="${id}">Play</button></li>`; }).join('')}</ul>` : '<p class="empty">Play a good duet (70% or better) to learn songs.</p>'}` : '';
+  return `<ul class="list"><li class="row"><span class="grow"><b>${esc(t.name)}</b><small>${esc(t.mood)} · ${on ? 'playing' : 'paused'}</small></span>
+      <button data-mu="prev" aria-label="Previous track">Prev</button><button data-mu="toggle" class="primary">${on ? 'Pause' : 'Play'}</button><button data-mu="next" aria-label="Next track">Next</button></li></ul>
+    <p><label><input type="checkbox" data-mu="auto" ${m.auto ? 'checked' : ''}> Follow the scene (town, road, night, sea)</label></p>
+    <p><label>Volume <input type="range" min="0" max="100" value="${Math.round((m.volume ?? 1) * 100)}" data-mu="vol"></label></p>
+    <h3 class="section">Tracks</h3><ul class="list">${tracks.map(x => `<li class="row"><span class="grow"><b>${esc(x.name)}${x.id === t.id ? ' (now)' : ''}</b><small>${esc(x.mood)}</small></span><button data-mu="pick" data-id="${x.id}">Play</button></li>`).join('')}</ul>
+    <h3 class="section">Regional sounds</h3><ul class="list">${(G.D.music.regions || []).map(r => `<li class="row"><span class="grow"><b>${esc(r.name)}</b><small>${esc(r.style)}</small></span><span class="${r.status === 'playing' ? 'r-badge' : 'tag-planned'}">${r.status === 'playing' ? 'Playing' : 'Planned'}</span></li>`).join('')}</ul>
+    <p class="note">The soundtrack is made in your browser, so it costs no download. Turn it off any time in System > AddOns. Press ${esc(C.keyLabel(S.controls.keys.music) || 'the pad')} to pause.</p>${bardsHtml}`;
+}
+function bindMusic(body) {
+  body.onclick = e => {
+    const b = e.target.closest('[data-mu],[data-inst],[data-song]'); if (!b || b.dataset.mu === 'vol') return;
+    if (b.dataset.inst) G.equipInstrument(b.dataset.inst);
+    else if (b.dataset.song) { if (G.playSong(b.dataset.song)) toast(`Playing ${G.D.bards.songs.find(x => x.id === b.dataset.song).name}`, 'good'); }
+    else { const a = b.dataset.mu; if (a === 'prev') Music.prev(); else if (a === 'next') Music.next(); else if (a === 'toggle') Music.toggle(); else if (a === 'pick') Music.pick(b.dataset.id); else if (a === 'auto') Music.setAuto(b.checked); }
+    refreshMusicPad(); if (b.dataset.mu !== 'auto') renderSheet();
+  };
+  body.oninput = e => { const r = e.target.closest('[data-mu="vol"]'); if (r) Music.setVolume(r.value / 100); };
+}
+// The pier: fish, sail, or open the boatyard.
+export function openDock(dock, api) {
+  const rod = G.S.inv[G.D.items.fishing.rod] > 0;
+  openSheet(dock.name, [{
+    id: 'pier', label: 'Pier',
+    render: () => `<p>${esc(G.D.boats.sailHint)}</p><ul class="list">
+      <li class="row"><span class="grow"><b>Fish</b><small>${rod ? 'Cast from the pier. Keep pressing the action button.' : 'You need a fishing rod from Calderon\'s Fish Market.'}</small></span><button data-d="fish" ${rod ? '' : 'disabled'}>Fish</button></li>
+      <li class="row"><span class="grow"><b>Sail</b><small>${esc(G.activeBoat().name)}: speed x${G.activeBoat().speed}${G.activeBoat().reduce ? `, soaks up ${Math.round(G.activeBoat().reduce * 100)}% of monster hits` : ''}</small></span><button data-d="sail" class="primary">Set sail</button></li></ul>
+      <p class="note">Beware the sea: Foamies by day, a Sea Serpent after 6 pm, the Giant Kraken from 3 pm near the sunken ship. Mermaids are peaceful unless you strike them.</p>`,
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; closeSheet(); if (b.dataset.d === 'fish') api.fish(); else api.sail(dock); },
+  }, {
+    id: 'yard', label: 'Boatyard',
+    render: () => `<p>Nils Ottar and a few dockhands will build you a bigger boat from materials.</p><ul class="list">${G.boatDefs().map(bt => { const why = G.boatWhy(bt.id), own = G.S.boat.owned.includes(bt.id), use = G.activeBoat().id === bt.id;
+      return `<li class="row"><span class="grow"><b>${esc(bt.name)}${use ? ' (in use)' : ''}</b><small>${esc(bt.blurb)}${bt.needs ? '<br>Needs ' + Object.entries(bt.needs).map(([k, n]) => `${n} ${G.item(k).name}`).join(', ') : ''}${!own && why ? '<br>' + esc(why) : ''}</small></span>
+        ${own ? (use ? '' : `<button data-b="use" data-id="${bt.id}">Use</button>`) : `<button data-b="build" data-id="${bt.id}" ${why ? 'disabled' : ''}>Build</button>`}</li>`; }).join('')}</ul>`,
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return;
+      if (b.dataset.b === 'build' && G.buildBoat(b.dataset.id)) toast(`Built the ${G.boatDef(b.dataset.id).name}`, 'gold big'); else if (b.dataset.b === 'use') G.chooseBoat(b.dataset.id);
+      renderSheet(); },
+  }]);
+}
+// A bard: chat (their own lines, traits and Kraken fear) and the duet.
+export function openBard(id) {
+  const bd = G.bardDef(id), n = G.npcInfo(id), talk = G.D.bards.talk[id]; let li = 0;
+  openSheet(n.name, [{
+    id: 'chat', label: 'Chat',
+    render: () => { const night = G.hourNow() >= 15 || G.hourNow() < 6;
+      return `<p><b>${esc(n.role)}</b> · ${esc(n.where)}</p><p>“${esc(talk.lines[li % talk.lines.length])}”</p>${night && G.S.sea.krakenSeen ? `<p class="note">“${esc(talk.fear)}”</p>` : ''}
+        <ul class="list"><li class="row"><span class="grow"><b>Style</b><small>${esc(bd.tempo)} tempo (${bd.bpm} bpm) · plays ${esc(bd.instrument)} · ${esc(bd.mood)}</small></span></li>
+        <li class="row"><span class="grow"><b>Nerve</b><small>${'●'.repeat(bd.courage)}${'○'.repeat(5 - bd.courage)} around the Kraken</small></span></li>
+        <li class="row"><span class="grow"><b>Quirk</b><small>${esc(bd.quirk)}</small></span></li></ul><p><button data-c="next">Say something else</button></p>`; },
+    bind: body => body.onclick = e => { if (e.target.closest('[data-c]')) { li++; renderSheet(); } },
+  }, ...(G.bardsOn() ? [{
+    id: 'duet', label: 'Duet',
+    render: () => { const su = G.duetSetup(id), ready = G.bardReady(id), best = G.S.bards.best[id];
+      return `<p>Play off-beat with ${esc(n.name.split(' ')[0])}. Tap Skank (or Space) when the needle crosses a marker.</p><ul class="list">
+        <li class="row"><span class="grow"><b>Tempo</b><small>${su.bpm} bpm · groove window ${su.windowMs} ms</small></span></li>
+        <li class="row"><span class="grow"><b>Instrument</b><small>${su.instrument ? esc(su.instrument.name) : 'None. You hum along (smaller tips).'}</small></span></li>
+        ${best ? `<li class="row"><span class="grow"><b>Best score</b><small>${best}%</small></span></li>` : ''}</ul>
+        <div id="duetArea"><p><button class="primary" id="duetGo" ${ready ? '' : 'disabled'}>${ready ? 'Start duet' : 'They need a break (come back later)'}</button></p></div>`; },
+    bind: body => { body.onclick = e => { if (e.target.closest('#duetGo')) startDuet(id, body.querySelector('#duetArea')); }; },
+  }] : [])]);
+}
+let duet = null;
+function startDuet(id, area) {
+  const su = G.duetSetup(id), beat = 60000 / su.bpm, N = su.beats, dur = N * beat, lead = 1200;
+  const marks = Array.from({ length: N }, (_, i) => ({ t: lead + i * beat + beat / 2, hit: null }));
+  area.innerHTML = `<div class="duet-lane" style="position:relative;height:46px;background:#0d1310;border:1px solid #ffffff22;border-radius:10px;overflow:hidden;margin:8px 0">
+    ${marks.map((m, i) => `<i data-m="${i}" style="position:absolute;top:8px;left:${(m.t / (lead + dur)) * 100}%;width:14px;height:30px;margin-left:-7px;border-radius:7px;background:#ffd36a;opacity:.85"></i>`).join('')}
+    <b id="duetNeedle" style="position:absolute;top:0;bottom:0;left:0;width:3px;background:#fff"></b></div>
+    <p><button class="primary" id="duetHit" style="width:100%;padding:16px;font-size:1.1em">Skank!</button></p><p id="duetMsg" class="note">Get ready...</p>`;
+  const t0 = performance.now(); let done = false, perfect = 0, good = 0;
+  const hit = () => {
+    if (done) return; const now = performance.now() - t0; Music.blip(660, 0.05);
+    let best = null, bd = 1e9; for (const m of marks) if (m.hit === null && Math.abs(m.t - now) < bd) { bd = Math.abs(m.t - now); best = m; }
+    if (!best || bd > su.windowMs * 1.6) { $('duetMsg').textContent = 'Off the groove'; return; }
+    best.hit = bd <= su.windowMs * 0.4 ? 'perfect' : bd <= su.windowMs ? 'good' : 'miss';
+    const el = area.querySelector(`[data-m="${marks.indexOf(best)}"]`); if (el) el.style.background = best.hit === 'perfect' ? '#7be07b' : best.hit === 'good' ? '#9fd8ee' : '#e0574a';
+    if (best.hit === 'perfect') perfect++; else if (best.hit === 'good') good++;
+    $('duetMsg').textContent = best.hit === 'perfect' ? 'Perfect!' : best.hit === 'good' ? 'Good' : 'Late';
+  };
+  const key = e => { if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); e.stopPropagation(); if (e.type === 'keydown' && !e.repeat) hit(); } };
+  const tick = () => {
+    if (done) return; const now = performance.now() - t0;
+    const nd = $('duetNeedle'); if (!nd) { stop(); return; }
+    nd.style.left = Math.min(100, now / (lead + dur) * 100) + '%';
+    if (now >= lead + dur + su.windowMs) { finish(); return; }
+    duet.raf = requestAnimationFrame(tick);
+  };
+  const stop = () => { done = true; cancelAnimationFrame(duet?.raf); document.removeEventListener('keydown', key, true); document.removeEventListener('keyup', key, true); };
+  const finish = () => {
+    stop(); const r = G.finishDuet(id, perfect, good, N); refreshHud();
+    area.innerHTML = `<h3 class="section">${Math.round(r.score * 100)}%</h3><p>${perfect} perfect, ${good} good, ${N - perfect - good} missed. Tips: ${r.tips} gold.${r.gain ? ` +${r.gain} ♥` : ''}</p>${r.learned ? `<p class="note">${esc(G.npcInfo(id).name.split(' ')[0])} taught you a song: <b>${esc(r.learned.name)}</b>. Play it from Hero > Music.</p>` : ''}<p><button id="duetDone">Done</button></p>`;
+    area.querySelector('#duetDone').onclick = () => renderSheet();
+  };
+  area.querySelector('#duetHit').onpointerdown = e => { e.preventDefault(); hit(); };
+  document.addEventListener('keydown', key, true); document.addEventListener('keyup', key, true);
+  duet = { raf: requestAnimationFrame(tick) };
+}
+// The Ska Bard Guild's Stage tab: instruments for sale.
+function stageTab() {
+  return { id: 'stage', label: 'Instruments', render: () => `<p>Maribel keeps the instruments on the back wall. Members only.</p><ul class="list">${G.D.bards.instruments.map(i => { const own = G.S.inv[i.id] > 0, why = own ? '' : G.S.guilds.ska_bards ? (G.skillLevel('music') < i.level ? `Music level ${i.level}` : G.S.gold < i.price ? `${i.price} gold` : '') : 'Members only';
+      return `<li class="row"><span class="grow"><b>${esc(i.name)}</b><small>${esc(i.blurb)} · ${i.price} gold${i.level > 1 ? ` · Music ${i.level}` : ''}</small></span>${own ? '<span class="num">Owned</span>' : `<button data-ins="${i.id}" ${why ? 'disabled' : ''}>${why ? esc(why) : 'Buy'}</button>`}</li>`; }).join('')}</ul>`,
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-ins]'); if (b) { const w = G.buyInstrument(b.dataset.ins); if (w) toast(w); else { toast('Bought ' + G.instrumentDef(b.dataset.ins).name, 'good'); refreshHud(); } renderSheet(); } } };
+}
