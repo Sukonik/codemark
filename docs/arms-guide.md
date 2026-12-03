@@ -37,7 +37,7 @@ Kaia Marlowe (dual blades, Saltby) and Tova Grimsdottir (axe, Cairn) stand outsi
 
 ## Space and first meetings
 
-No person stands within 3 tiles of another or 2 tiles of a door (`node tools/test_spacing.mjs`). You must be about 0.8 tile away to greet someone for the first time, 1.3 tiles after that. Strangers show a "?".
+No person stands within 3 tiles of another or 2 tiles of a door (`node tools/test_spacing.mjs`). You must be about 0.8 tile away to greet someone for the first time, 1.3 tiles after that. A one-time tip explains it.
 
 ## Developer notes
 

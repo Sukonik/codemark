@@ -90,7 +90,6 @@ export class WorldScene extends Phaser.Scene {
     // people
     this.npcs = D.npcs.npcs.map(n => ({ ...n, s: this.add.image(n.x * T + 16, n.y * T + 28, 'npc_' + n.id).setOrigin(0.5, 0.92) }));
     for (const n of this.npcs) if (n.weapon && D.weapons?.weapons.some(w => w.id === n.weapon)) n.wpn = this.add.image(n.s.x + 15, n.s.y - 6, 'wpn_' + n.weapon).setOrigin(0.5, 0.9).setAngle(8);
-    for (const n of this.npcs) n.mark = this.add.text(n.s.x, n.s.y - 58, '?', { fontFamily: 'Alegreya Sans', fontSize: '20px', fontStyle: '700', color: '#ffe08a', stroke: '#000', strokeThickness: 4 }).setOrigin(0.5).setDepth(6500).setVisible(false);
     this.player = this.add.image(S.pos.x, S.pos.y, 'hero').setOrigin(0.5, 0.92);
     this.lumenOrb = this.add.image(S.pos.x - 18, S.pos.y - 34, 'glow').setBlendMode('ADD').setScale(0.42).setDepth(6000);
     this.lumenCore = this.add.image(0, 0, 'spark').setDepth(6001);
@@ -303,11 +302,7 @@ export class WorldScene extends Phaser.Scene {
     for (const sl of this.slimes) consider({ kind: 'slime', ref: sl, label: 'Attack' }, dist(sl.x, sl.y), Math.max(36, G.equippedWeapon().reach - 8));
     // Strangers must be met up close (TALK_FIRST). Once they are in your MarkBook the normal range applies (TALK_MET).
     if (!best) for (const n of this.npcs) if (n.s.visible) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), S.markbook.met[n.id] ? TALK_MET : TALK_FIRST);
-    for (const n of this.npcs) {   // a floating "?" over people you have not met, bobbing so it reads on a phone
-      const unmet = n.s.visible && !S.markbook.met[n.id];
-      n.mark.setVisible(unmet).setPosition(n.s.x, n.s.y - 58 + Math.sin(this.time.now / 260) * 2);
-      if (unmet && dist(n.s.x, n.s.y) < 110) this.tip('stranger', 'Someone new. Walk right up to them to say hello.');
-    }
+    for (const n of this.npcs) if (n.s.visible && !S.markbook.met[n.id] && dist(n.s.x, n.s.y) < 110) this.tip('stranger', 'Someone new. Walk right up to them to say hello.');
     if (!best) for (const b of [...G.D.world.buildings, ...this.plotDoors]) consider({ kind: 'door', ref: b, label: 'Enter' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 38);
     if (!best) for (const d of G.D.land?.plots || []) consider({ kind: 'sign', ref: d, label: 'Read' }, dist((d.rect[0]) * T + 16, (d.rect[1] + d.rect[3]) * T + 8), 40);
     if (!best) consider({ kind: 'shrine', label: 'Touch' }, dist(this.shrine.x, this.shrine.y + T + 8), 56);
