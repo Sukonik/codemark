@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.10.4",
+   "name": "Ranger Weapon Update",
+   "date": "2026-12-04",
+   "commit": "d1a64c9",
+   "summary": "Three distance weapons (Bow, Slingshot, Throwing Axe), with bows reaching furthest, and six new bows with unique effects.",
+   "highlights": [
+    "New Slingshot (reach 110) and Throwing Axe (reach 90, spins back for a second hit); the Bow now reaches 170",
+    "Six unique bows: Emberstring (burn), Twinstring (second arrow), Skewerbow (pierce), Sunburst Bow (splash), Stormstring (chain), Moonlit Recurve (slow)",
+    "Epic and Super sling and axe versions: Ricochet Sling, Hailstorm Sling, Cinderhawk, Stormcleaver",
+    "Weapon effects are listed on each weapon card"
+   ],
+   "screenshots": [
+    "weapons-page.jpg",
+    "weapons-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.10.3",
    "name": "Lamp, Follower Settings and Boat Button",
    "date": "2026-12-04",

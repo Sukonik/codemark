@@ -660,7 +660,7 @@ function renderSkills() {
 }
 function weaponLine(w) {
   const bits = [`${w.damage} damage`, `${(w.cooldown / 1000).toFixed(2).replace(/0$/, '')}s swing`];
-  if (w.ranged) bits.push('ranged'); else if (w.reach >= 62) bits.push('long reach');
+  if (w.ranged) bits.push(`ranged (reach ${w.reach})`); else if (w.reach >= 62) bits.push('long reach');
   return bits.join(' · ');
 }
 function renderArms() {
@@ -1064,7 +1064,7 @@ function weaponStats(w) {
   const bits = [`${dmg} damage`, `${(w.cooldown / 1000).toFixed(2).replace(/0$/, '')}s swing`];
   if (w.ranged) bits.push('ranged'); else if (w.reach >= 62) bits.push('long reach');
   if (G.enchantLevel(w.id)) bits.push('+' + G.enchantLevel(w.id));
-  return bits.join(' · ');
+  return bits.join(' · ') + G.fxLines(w).map(l => ' · ' + l).join('');
 }
 export function refreshWeaponIcon() {
   const b = $('btnWeapon'), img = $('weaponIcon'); if (!b || !G.S) return;

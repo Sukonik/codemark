@@ -61,8 +61,8 @@
    "price": 50,
    "damage": 3,
    "cooldown": 420,
-   "reach": 150,
-   "blurb": "Shoots the nearest enemy in range. No aiming.",
+   "reach": 170,
+   "blurb": "Shoots the nearest enemy in range. No aiming. The longest reach of any weapon.",
    "color": "#b98a52",
    "ranged": true,
    "tier": "ok"
@@ -190,6 +190,43 @@
    "color": "#4f9ab0",
    "gather": {
     "fishing": 0.1
+   },
+   "tier": "ok"
+  },
+  {
+   "id": "slingshot",
+   "name": "Slingshot",
+   "guild": "hawkline",
+   "guildName": "The Hawkline",
+   "type": "Slingshot",
+   "price": 40,
+   "damage": 3,
+   "cooldown": 300,
+   "reach": 110,
+   "blurb": "Quick pebbles at the nearest enemy. Faster than a bow, shorter reach.",
+   "color": "#9b7b4a",
+   "ranged": true,
+   "knock": 22,
+   "tier": "ok"
+  },
+  {
+   "id": "throwing_axe",
+   "name": "Throwing Axe",
+   "guild": "redaxe",
+   "guildName": "The Red Axe",
+   "type": "Throwing Axe",
+   "price": 55,
+   "damage": 6,
+   "cooldown": 640,
+   "reach": 90,
+   "blurb": "A heavy throw that spins back for a second, lighter hit. The shortest ranged reach.",
+   "color": "#c0503c",
+   "ranged": true,
+   "thrown": true,
+   "fx": {
+    "return": {
+     "pct": 0.5
+    }
    },
    "tier": "ok"
   },
@@ -548,6 +585,162 @@
     "hint": "A purple box in Port Marisol"
    },
    "unique": true
+  },
+  {
+   "id": "emberstring",
+   "name": "Emberstring",
+   "family": "bow",
+   "tier": "epic",
+   "buff": "heal",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "blurb": "Arrows that smoulder: the target burns for three ticks.",
+   "color": "#e0702c"
+  },
+  {
+   "id": "twinstring",
+   "name": "Twinstring",
+   "family": "bow",
+   "tier": "epic",
+   "buff": "luck",
+   "fx": {
+    "multishot": {
+     "n": 2,
+     "pct": 0.6
+    }
+   },
+   "blurb": "Looses a second arrow at the next enemy in range.",
+   "color": "#d9b44a"
+  },
+  {
+   "id": "skewerbow",
+   "name": "Skewerbow",
+   "family": "bow",
+   "tier": "epic",
+   "buff": "resist",
+   "fx": {
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "blurb": "Arrows pass through and hit the enemy behind the first.",
+   "color": "#8fb08a"
+  },
+  {
+   "id": "sunburst_bow",
+   "name": "Sunburst Bow",
+   "family": "bow",
+   "tier": "super",
+   "buff": "thorns",
+   "fx": {
+    "splash": {
+     "r": 46,
+     "pct": 0.6
+    }
+   },
+   "blurb": "Arrows burst on impact and hurt everything close to the target.",
+   "color": "#ffcf4a"
+  },
+  {
+   "id": "stormstring",
+   "name": "Stormstring",
+   "family": "bow",
+   "tier": "super",
+   "buff": "stun",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 96,
+     "pct": 0.6
+    }
+   },
+   "blurb": "Lightning arcs from the target to the next enemy.",
+   "color": "#7ad0ff"
+  },
+  {
+   "id": "moonlit_recurve",
+   "name": "Moonlit Recurve",
+   "family": "bow",
+   "tier": "super",
+   "buff": "luck",
+   "fx": {
+    "slow": {
+     "secs": 3
+    }
+   },
+   "blurb": "Silver light chills the target and slows it for three seconds.",
+   "color": "#b9c8ff"
+  },
+  {
+   "id": "ricochet_sling",
+   "name": "Ricochet Sling",
+   "family": "slingshot",
+   "tier": "epic",
+   "buff": "luck",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 80,
+     "pct": 0.6
+    }
+   },
+   "blurb": "Pebbles bounce to a second enemy.",
+   "color": "#b79b6a"
+  },
+  {
+   "id": "hailstorm_sling",
+   "name": "Hailstorm Sling",
+   "family": "slingshot",
+   "tier": "super",
+   "buff": "stun",
+   "fx": {
+    "multishot": {
+     "n": 3,
+     "pct": 0.5
+    }
+   },
+   "blurb": "A spray of stones at up to three enemies.",
+   "color": "#cfd8e8"
+  },
+  {
+   "id": "cinderhawk",
+   "name": "Cinderhawk",
+   "family": "throwing_axe",
+   "tier": "epic",
+   "buff": "heal",
+   "fx": {
+    "return": {
+     "pct": 0.5
+    },
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "blurb": "A thrown axe that comes back, and the target keeps burning.",
+   "color": "#e0502c"
+  },
+  {
+   "id": "stormcleaver",
+   "name": "Stormcleaver",
+   "family": "throwing_axe",
+   "tier": "super",
+   "buff": "lifesteal",
+   "fx": {
+    "return": {
+     "pct": 0.7
+    },
+    "splash": {
+     "r": 44,
+     "pct": 0.6
+    }
+   },
+   "blurb": "Spins out and back, and the blow rings through the crowd.",
+   "color": "#6fc0ff"
   }
  ],
  "guilds": [
@@ -677,5 +870,35 @@
    "epic",
    "ok"
   ]
+ },
+ "fxInfo": {
+  "burn": {
+   "name": "Burn",
+   "text": "Sets the target alight: {ticks} ticks of {dmg} damage."
+  },
+  "pierce": {
+   "name": "Pierce",
+   "text": "Hits the enemy behind the target for {pct}% damage."
+  },
+  "multishot": {
+   "name": "Multishot",
+   "text": "Hits up to {n} enemies in range ({pct}% damage on the extra ones)."
+  },
+  "chain": {
+   "name": "Chain",
+   "text": "Jumps to another enemy nearby for {pct}% damage."
+  },
+  "splash": {
+   "name": "Splash",
+   "text": "Hurts everything close to the target for {pct}% damage."
+  },
+  "slow": {
+   "name": "Slow",
+   "text": "Slows the target for {secs} seconds."
+  },
+  "return": {
+   "name": "Return",
+   "text": "Comes back for a second hit of {pct}% damage."
+  }
  }
 }

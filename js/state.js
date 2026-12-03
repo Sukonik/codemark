@@ -568,6 +568,13 @@ export function equippedWeapon() {
   equipCache.def = lvl ? { ...base, damage: base.damage + lvl * (D.enchant?.per?.weapon?.damage || 1) } : base;
   return equipCache.def;
 }
+// v0.10.4: ranger effects. A weapon's fx is a map like { burn: { ticks: 3, dmg: 1 } }; the text comes from weapons.json fxInfo.
+export const weaponFx = w => w?.fx || null;
+export function fxLines(w) {
+  const info = D.weapons?.fxInfo || {};
+  return Object.entries(w?.fx || {}).map(([k, p]) => { const i = info[k]; if (!i) return ''; const q = { ...p, pct: Math.round((p.pct ?? 1) * 100) };
+    return `${i.name}: ${i.text.replace(/\{(\w+)\}/g, (_, n) => q[n] ?? '')}`; }).filter(Boolean);
+}
 export const weaponGather = skill => equippedWeapon().gather?.[skill] || 0;
 export const doubleChance = () => (equippedWeapon().double || 0) + guildPerk('doubleStrike') + (bondBuff('kaia') && equippedWeapon().family === 'dual_blades' ? 0.05 : 0);
 

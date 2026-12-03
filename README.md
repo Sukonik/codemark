@@ -39,7 +39,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.10.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.10.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.10.4** Ranger Weapon Update | 2026-12-04 | Slingshot and Throwing Axe, longer-reaching bows, six unique-effect bows | [Play](https://sukonik.github.io/codemark/versions/v0.10.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.4/m/) | [d1a64c9](https://github.com/Sukonik/codemark/tree/d1a64c9) |
 | **v0.10.3** Lamp, Follower Settings and Boat Button | 2026-12-04 | Lamp page (Soft or Simple light, Reset), follower distance and talk settings, Boat button by the water | [Play](https://sukonik.github.io/codemark/versions/v0.10.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.3/m/) | [42dce8d](https://github.com/Sukonik/codemark/tree/42dce8d) |
 | **v0.10.2** Phone Quick Menu | 2026-12-04 | Menu button drops a quick list on phones; Save, Phone and Terminal fold into it | [Play](https://sukonik.github.io/codemark/versions/v0.10.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.2/m/) | [e9adf25](https://github.com/Sukonik/codemark/tree/e9adf25) |
 | **v0.10.1** Terminal and Phone Buttons | 2026-12-04 | Terminal and Phone buttons beside Save, JumpDrive menu group, extra follower lines, regional sounds, README guides for Bards music files, Followers and Settings | [Play](https://sukonik.github.io/codemark/versions/v0.10.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.1/m/) | [f7a73bc](https://github.com/Sukonik/codemark/tree/f7a73bc) |
@@ -57,6 +58,13 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.10.4 · Ranger Weapon Update
+
+<table><tr>
+<td><img src="docs/screenshots/v0.10.4/weapons-page.jpg" alt="Ranger weapons in the Weapons page" width="420"></td>
+<td><img src="docs/screenshots/v0.10.4/weapons-phone.jpg" alt="A unique-effect bow on a phone" width="220"></td>
+</tr></table>
 
 ### v0.10.3 · Lamp, Follower Settings and Boat Button
 
@@ -490,6 +498,19 @@ The soundtrack and the Bard duets are generated in your browser, so the game nee
 
 **Short version:** send MP3 unless you want a track to loop perfectly, in which case send the WAV (stereo, 44.1 or 48 kHz) and we make the MP3 from it. You never have to deal with OGG. Real audio files are not built yet; a `file` key on a track in `data/music.json` is where they will plug in. The regional sound directions (Emberwell acoustic fantasy, Saltby coastal acoustic, Cairn Nordic folk, Turquesa Sea ska and reggae, Aldermark symphonic power metal, Voltgard trance and house, Oriomark dark ambient) are listed in the game under Menu > Hero > Music, and are draft until Nate reviews them.
 
+## Ranger weapons (v0.10.4)
+
+Three distance weapons, each aimed for you at the nearest enemy in range. **Bows reach furthest.** Wands (Spark Wands guild, reach 150) are ranged too, so they count as a fourth distance weapon: a spark of magic instead of a shot, and a bow still out-reaches them.
+
+| Weapon | Reach | Feel |
+|---|---|---|
+| Bow (Hawkline) | 170 | Steady, the longest reach of any weapon |
+| Slingshot (Hawkline) | 110 | Fast pebbles, a little knockback |
+| Wand (Spark Wands) | 150 | A spark at the nearest enemy; stun-leaning Epic and Super versions |
+| Throwing Axe (Red Axe) | 90 | Heavy, and it spins back for a second, lighter hit |
+
+Both new weapons are sold at the forges like the other starter weapons, and each has Epic and Super versions that turn up in drops and chests. **Six new bows have unique effects** (wand effects are a good candidate for a later update): Emberstring (burn), Twinstring (a second arrow), Skewerbow (pierces to the enemy behind), Sunburst Bow (splash), Stormstring (chain lightning) and Moonlit Recurve (slows the target). The Ricochet Sling, Hailstorm Sling, Cinderhawk and Stormcleaver bring chain, multishot, burn and splash to the other two families. Effects are listed on each weapon in Menu > Gear > Weapons. Names and numbers are draft until Nate reviews them.
+
 ## Followers
 
 Followers are optional NPC companions (AddOn 02: Followers & Household, on by default). Menu > People > Followers.
@@ -530,7 +551,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.10.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.10.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

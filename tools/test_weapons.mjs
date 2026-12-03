@@ -14,9 +14,11 @@ const seeded = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294
 
 // ---- tiers: ok < epic < super, one version of each family per tier ----
 const fams = G.weaponsOfTier('ok').map(w => w.id);
-assert.equal(fams.length, 12);
-for (const t of ['epic', 'super', 'guild']) { const l = G.weaponsOfTier(t); assert.equal(l.length, 12, t + ' has a version of every family'); assert.deepEqual(l.map(w => w.family).sort(), [...fams].sort(), t + ' covers every family'); }
-for (const f of fams) { const [ok, ep, su, gu] = ['ok', 'epic', 'super', 'guild'].map(t => G.weaponsOfTier(t).find(w => w.family === f)); assert.ok(ok.damage < ep.damage && ep.damage < su.damage, f + ' damage rises ok < epic < super'); assert.ok(gu.damage >= ep.damage && gu.damage < su.damage, f + ' guild is about epic'); assert.ok(ep.buff && su.buff && gu.buff, f + ' unique buffs'); assert.equal(ok.buff, undefined); assert.equal(ep.guild, ok.guild); assert.equal(ep.price, undefined, 'only ok weapons are sold'); }
+assert.equal(fams.length, 14, 'twelve families plus the slingshot and throwing axe (v0.10.4)');
+const guildFams = fams.filter(f => f !== 'slingshot' && f !== 'throwing_axe');
+assert.deepEqual(G.weaponsOfTier('guild').map(w => w.family).sort(), [...guildFams].sort(), 'guild weapons cover the twelve guild families');
+for (const t of ['epic', 'super']) { const l = G.weaponsOfTier(t); assert.deepEqual([...new Set(l.map(w => w.family))].sort(), [...fams].sort(), t + ' covers every family'); }
+for (const f of fams) { const [ok, ep, su, gu] = ['ok', 'epic', 'super', 'guild'].map(t => G.weaponsOfTier(t).find(w => w.family === f)); assert.ok(ok.damage < ep.damage && ep.damage < su.damage, f + ' damage rises ok < epic < super'); if (gu) assert.ok(gu.damage >= ep.damage && gu.damage < su.damage, f + ' guild is about epic'); assert.ok(ep.buff && su.buff && (gu ? gu.buff : true), f + ' unique buffs'); assert.equal(ok.buff, undefined); assert.equal(ep.guild, ok.guild); for (const w of G.weaponsOfTier('epic').concat(G.weaponsOfTier('super')).filter(w => w.family === f)) assert.equal(w.guild, ok.guild); assert.equal(ep.price, undefined, 'only ok weapons are sold'); }
 assert.equal(G.weaponDef('red_axe').source.kind, 'join'); assert.equal(G.weaponDef('starfall_sword').source.kind, 'chest'); assert.equal(G.weaponDef('ember_axe').source.kind, 'drop');
 for (const w of D.weapons.weapons) assert.ok(D.buffs.kinds[typeof w.buff === 'string' ? w.buff : w.buff?.kind] || !w.buff, 'known buff on ' + w.id);
 
@@ -87,3 +89,14 @@ assert.equal(G.setPref('batterySaver', true), true); assert.equal(S.prefs.batter
 const rock = D.items.resources.R; assert.equal(rock.bonus.item, 'buzzstone'); assert.equal(G.miningBonus(rock, () => 0), null, 'no buzzstones outside the Gloomwilds');
 D.world.places.push({ id: 'gloomwilds', rect: [0, 0, 3, 3] }); S.pos = { x: 40, y: 40 }; assert.equal(G.miningBonus(rock, () => 0), 'buzzstone'); assert.equal(G.miningBonus(rock, () => 0.99), null); D.world.places.pop();
 console.log('Weapons tests passed.');
+
+// ---- v0.10.4 Ranger Weapon Update: three distance families, bows reach furthest, fx are known and have text ----
+const rg = id => G.weaponDef(id);
+assert.ok(rg('bow').reach > rg('wand').reach && rg('bow').reach > rg('slingshot').reach && rg('slingshot').reach > rg('throwing_axe').reach, 'bow > sling > throwing axe');
+for (const id of ['bow', 'slingshot', 'throwing_axe']) assert.equal(rg(id).ranged, true);
+const bows = [...G.weaponsOfTier('ok'), ...G.weaponsOfTier('epic'), ...G.weaponsOfTier('super')].filter(w => w.family === 'bow'); assert.ok(bows.length >= 7, 'at least seven bows');
+for (const w of D.weapons.weapons) for (const k of Object.keys(w.fx || {})) assert.ok(D.weapons.fxInfo[k], 'known fx ' + k + ' on ' + w.id);
+for (const id of ['emberstring', 'twinstring', 'skewerbow', 'sunburst_bow', 'stormstring', 'moonlit_recurve']) { assert.equal(rg(id).family, 'bow'); assert.ok(G.fxLines(rg(id)).length >= 1, id + ' has effect text'); }
+assert.equal(new Set(['emberstring', 'twinstring', 'skewerbow', 'sunburst_bow', 'stormstring', 'moonlit_recurve'].map(id => Object.keys(rg(id).fx)[0])).size, 6, 'six different bow effects');
+assert.match(G.fxLines(rg('cinderhawk')).join(' '), /Burn.*Return|Return.*Burn/);
+console.log('Ranger weapons ok');

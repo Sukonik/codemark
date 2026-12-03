@@ -142,6 +142,8 @@ function drawWeapon(ctx, w) {
   if (t === 'fists') { circle(ctx, 7, 16, 5, col); circle(ctx, 14, 12, 5, col); }
   else if (t === 'dual blades') { line(6, 25, 6, 5, col, 2); line(14, 25, 14, 5, col, 2); line(3, 21, 9, 21, wood, 2); line(11, 21, 17, 21, wood, 2); }
   else if (t === 'bow') { ctx.strokeStyle = wood; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(4, 14, 11, -1.2, 1.2); ctx.stroke(); line(10, 4, 10, 24, '#ddd', 1); }
+  else if (t === 'slingshot') { line(10, 26, 10, 14, wood, 3); line(10, 14, 4, 4, wood, 2); line(10, 14, 16, 4, wood, 2); line(4, 4, 16, 4, '#d9c9a0', 1); circle(ctx, 10, 5, 2.5, col); }
+  else if (t === 'throwing axe') { line(10, 26, 10, 12, wood, 2); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(10, 4); ctx.lineTo(17, 8); ctx.lineTo(10, 14); ctx.lineTo(5, 9); ctx.fill(); }
   else if (t === 'axe') { line(10, 26, 10, 4, wood, 3); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(10, 4); ctx.lineTo(18, 7); ctx.lineTo(18, 14); ctx.lineTo(10, 12); ctx.fill(); }
   else if (t === 'hammer') { line(10, 26, 10, 6, wood, 3); ctx.fillStyle = col; ctx.fillRect(4, 2, 12, 7); }
   else if (t === 'staff' || t === 'wand') { line(10, 26, 10, 6, wood, t === 'wand' ? 2 : 3); circle(ctx, 10, 5, t === 'wand' ? 3 : 4, col); }
