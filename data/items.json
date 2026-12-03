@@ -5,6 +5,7 @@
   {"id": "grain", "name": "Grain",         "value": 2, "color": "#d9b54a"},
   {"id": "ale",   "name": "Ale",           "value": 8, "color": "#b5823a"},
   {"id": "gel",   "name": "Slime gel",     "value": 4, "color": "#7cc46a"},
+  {"id": "buzzstone", "name": "Buzzstone", "value": 15, "color": "#e8c01a", "blurb": "Black and yellow. Spent at Enhancements (E) to enchant weapons, armor and jewelry."},
   {"id": "shard", "name": "Shard of the First Mark", "value": 0, "color": "#9fd4ff", "quest": true},
   {"id": "jumpdrive", "name": "USB-C JumpDrive", "value": 0, "color": "#7fd6ff", "quest": true},
   {"id": "shashlik",  "name": "Georgy's Shashlik", "value": 6, "color": "#c4673a", "use": {"heal": 12, "label": "Eat"}},
@@ -27,10 +28,12 @@
  "fishing": {"rod": "fishing_rod", "xp": 10, "chance": 0.62, "gapMs": 1200, "catch": [{"item": "mackerel", "w": 60}, {"item": "snapper", "w": 22, "minLevel": 3}, {"item": "old_boot", "w": 10}]},
   "resources": {
   "T": {"id": "tree",  "label": "Chop",    "skill": "woodcutting", "item": "logs",  "xp": 12, "respawn": 45, "chance": 0.55},
-  "R": {"id": "rock",  "label": "Mine",    "skill": "mining",      "item": "ore",   "xp": 16, "respawn": 70, "chance": 0.45},
+  "R": {"id": "rock",  "label": "Mine",    "skill": "mining",      "item": "ore",   "xp": 16, "respawn": 70, "chance": 0.45, "bonus": {"place": "gloomwilds", "item": "buzzstone", "chance": 0.04}},
   "W": {"id": "wheat", "label": "Harvest", "skill": "farming",     "item": "grain", "xp": 8,  "respawn": 30, "chance": 0.8}
  },
  "enemies": {
-  "slime": {"name": "Slime", "hp": 7, "damage": 2, "speed": 38, "xp": 18, "drop": "gel", "dropChance": 0.7}
+  "slime": {"name": "Slime", "hp": 7, "damage": 2, "speed": 38, "xp": 18, "drop": "gel", "dropChance": 0.7, "drops": {"every": 10, "table": [{"kind": "buzzstone", "w": 40}, {"kind": "ok", "w": 55}, {"kind": "epic", "w": 5}]}},
+  "orange_slime": {"like": "slime", "name": "Orange slime", "sprite": "slime_orange"},
+  "troll": {"name": "Troll", "hp": 35, "damage": 10, "speed": 38, "xp": 90, "hitMs": 1600, "aggro": 130, "drops": {"every": 1, "table": [{"kind": "buzzstone", "w": 50}, {"kind": "ok", "w": 30}, {"kind": "epic", "w": 20}]}}
  }
 }

@@ -1,13 +1,14 @@
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import * as G from './state.js';
-import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey } from './ui.js';
-import { makeTileset, makeProps, makeWeapon, makePerson, makeBuilding, makeCamp, TILE_INDEX, SOLID } from './textures.js';
+import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
+import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makePerson, makeBuilding, makeCamp, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
 import * as C from './controls.js';
 
 const T = 32;
 export const TALK_FIRST = 26, TALK_MET = 42;   // pixels: about 0.8 tile for strangers, 1.3 tiles once met
+const DROP_MS = 3 * 60 * 1000;   // a drop fades after three minutes (to test)
 const MIN_PER_SEC = 2;      // 1 real second = 2 game minutes; a day is 12 real minutes
 const SPEED = 128;
 
@@ -22,7 +23,7 @@ export class WorldScene extends Phaser.Scene {
     makeTileset(this); makeProps(this);
     makePerson(this, 'hero', { cloak: S.crest.c1, trim: S.crest.c2 === S.crest.c1 ? '#e8c15a' : S.crest.c2 });
     D.npcs.npcs.forEach(n => makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }));
-    (D.weapons?.weapons || []).forEach(w => makeWeapon(this, w));
+    G.weaponsOfTier('ok').forEach(w => makeWeapon(this, w));
     makeCamp(this, W.tents || []);
     W.buildings.forEach(b => makeBuilding(this, b));
 
@@ -48,7 +49,7 @@ export class WorldScene extends Phaser.Scene {
     };
 
     // resources
-    this.res = new Map();
+    this.res = new Map(); this.cut = new Set();
     W.rows.forEach((r, y) => [...r].forEach((ch, x) => {
       const cfg = D.items.resources[ch]; if (!cfg) return;
       const edge = Math.min(x, y, this.cols - 1 - x, this.rows - 1 - y) < 2;
@@ -82,14 +83,24 @@ export class WorldScene extends Phaser.Scene {
     this.add.image(this.shrine.x, (sh.y + sh.h) * T + 6, 'shrine').setOrigin(0.5, 1).setDepth((sh.y + sh.h) * T);
     this.rune = this.add.image(this.shrine.x, (sh.y + sh.h) * T - 32, 'glow').setTint(0x9fd4ff).setBlendMode('ADD').setScale(0.5).setDepth(5001).setAlpha(0);
 
+    // caves and chests
+    (W.caves || []).forEach(c => { makeCave(this); this.add.image(c.x * T, c.y * T, 'cave').setOrigin(0).setDepth((c.y + c.h) * T - 2); });
+    makeChest(this); makeTroll(this);
+    this.chests = (W.chests || []).map(c => {
+      this.solid[c.y * this.cols + c.x] = 1;
+      return { ...c, s: this.add.image(c.x * T + 16, c.y * T + 30, S.chests[c.id] ? 'chest_open' : 'chest').setOrigin(0.5, 1).setDepth(c.y * T + 30) };
+    });
+    this.textures.exists('buzz') || makeBuzz(this);
+
     // banners
     this.banners = {};
     this.makeBanner('home'); if (S.owns.brewery) this.makeBanner('brewery');
     this.loadCrest();
 
-    // people
+    // people (they stand still, so their depth is set once)
     this.npcs = D.npcs.npcs.map(n => ({ ...n, s: this.add.image(n.x * T + 16, n.y * T + 28, 'npc_' + n.id).setOrigin(0.5, 0.92) }));
-    for (const n of this.npcs) if (n.weapon && D.weapons?.weapons.some(w => w.id === n.weapon)) n.wpn = this.add.image(n.s.x + 15, n.s.y - 6, 'wpn_' + n.weapon).setOrigin(0.5, 0.9).setAngle(8);
+    for (const n of this.npcs) { n.s.setDepth(n.s.y); }
+    for (const n of this.npcs) if (n.weapon && D.weapons?.weapons.some(w => w.id === n.weapon)) n.wpn = this.add.image(n.s.x + 15, n.s.y - 6, 'wpn_' + n.weapon).setOrigin(0.5, 0.9).setAngle(8).setDepth(n.s.y + 1);
     this.player = this.add.image(S.pos.x, S.pos.y, 'hero').setOrigin(0.5, 0.92);
     this.lumenOrb = this.add.image(S.pos.x - 18, S.pos.y - 34, 'glow').setBlendMode('ADD').setScale(0.42).setDepth(6000);
     this.lumenCore = this.add.image(0, 0, 'spark').setDepth(6001);
@@ -97,36 +108,50 @@ export class WorldScene extends Phaser.Scene {
 
     // camera + darkness
     this.cameras.main.setBounds(0, 0, this.cols * T, this.rows * T).startFollow(this.player, true, 0.15, 0.15);
-    this.lightImg = this.make.image({ key: 'light', add: false });
+    this.lightPool = Array.from({ length: 28 }, () => this.make.image({ key: 'light', add: false })); this.lightList = [];
     this.buildDark();
     this.scale.on('resize', this.onResize, this);
     this.onResize();
 
     // input
-    this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,E,SPACE,M,ESC', false);
+    this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,SPACE,ENTER,ESC', false);
     this.input.keyboard.on('keydown', e => {
-      if (e.code === 'Space' || e.code === 'KeyE') { if (!document.getElementById('dialog').hidden) advanceDialog(); else if (!UI.busy()) this.act(); }
-      if (e.code === 'KeyM' && !UI.busy()) openMenu('skills');
+      if (wheelOpen()) {   // the weapon wheel: arrows pick, Space or Enter confirms, Esc or the wheel key closes
+        if (e.code === 'ArrowLeft' || e.code === 'ArrowUp') wheelStep(-1);
+        else if (e.code === 'ArrowRight' || e.code === 'ArrowDown') wheelStep(1);
+        else if (e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter') wheelConfirm();
+        else if (e.code === 'Escape' || (!e.repeat && C.resolve(e.code)?.id === 'wheel')) closeSheet();
+        return;
+      }
+      if (e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter') { if (!document.getElementById('dialog').hidden) advanceDialog(); else if (!UI.busy()) this.act(); }
       if (!UI.busy()) {
         const r = C.resolve(e.code);
-        if (r?.id === 'magic') this.castFirst();
-        else if (r?.id === 'weapon') this.swing();
-        else if (r) hotkey(r);
+        if (r?.id === 'weapon') this.swing();                       // hold X to keep swinging
+        else if (r && !e.repeat) { if (r.id === 'magic') this.castFirst(); else hotkey(r); }
       }
-      if (e.code === 'Escape') closeSheet();
+      if (e.code === 'Escape') { if (UI.busy()) closeSheet(); else openMenu('skills'); }   // Esc is the only key for the main menu
     });
+    this.input.keyboard.on('keyup', e => { if (C.resolve(e.code)?.id === 'wheel') wheelRelease(); });
     UI.onAction = () => this.act();
     UI.onCast = () => { if (!UI.busy()) this.castFirst(); };
     UI.cast = id => this.castSpell(id).lines;
     UI.handlers.onSleep = full => this.sleep(full);
     UI.handlers.onOwned = id => { this.makeBanner(id); this.loadCrest(); this.tip('owned'); };
 
-    this.off = G.on((type, info) => this.onEvent(type, info));
+    this.off = G.on((type, info) => { if (type === 'prefs') this.applyPrefs(); this.onEvent(type, info); });
     this.events.once('shutdown', () => { this.off(); this.scale.off('resize', this.onResize, this); });
 
+    this.applyPrefs();
     refreshHud();
     this.updateQuestNpcs();
     this.time.delayedCall(600, () => this.tip('start'));
+  }
+
+  // RAM saver and battery saver (Settings). The battery saver caps the game at 30 frames per second.
+  applyPrefs() {
+    const pf = G.S.prefs; this.game.loop.targetFps = pf.batterySaver ? 30 : 60;
+    if (this.darkScale !== (pf.ramSaver ? 0.5 : 1)) this.buildDark();
+    this.darkKey = '';
   }
 
   // ---------- helpers ----------
@@ -147,9 +172,18 @@ export class WorldScene extends Phaser.Scene {
     G.S.tips[id] = 1;
     lumen(text || G.D.familiar.tips[id]);
   }
+  // Floating numbers come from a small pool, so a long fight makes no garbage. At most 14 are alive at once.
   float(x, y, text, color = '#fff') {
-    const t = this.add.text(x, y, text, { fontFamily: 'Alegreya Sans', fontSize: '15px', fontStyle: '700', color, stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(7000);
-    this.tweens.add({ targets: t, y: y - 26, alpha: 0, duration: 900, onComplete: () => t.destroy() });
+    const pool = this.floatPool || (this.floatPool = []);
+    let t = pool.find(o => !o.active);
+    if (!t) {
+      if (pool.length >= 14) return;
+      t = this.add.text(0, 0, '', { fontFamily: 'Alegreya Sans', fontSize: '15px', fontStyle: '700', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(7000);
+      pool.push(t);
+    }
+    this.tweens.killTweensOf(t);
+    t.setActive(true).setVisible(true).setText(text).setColor(color).setPosition(x, y).setAlpha(1);
+    this.tweens.add({ targets: t, y: y - 26, alpha: 0, duration: 900, onComplete: () => t.setActive(false).setVisible(false) });
   }
 
   makeBanner(id) {
@@ -173,7 +207,8 @@ export class WorldScene extends Phaser.Scene {
 
   buildDark() {
     if (this.dark) this.dark.destroy();
-    this.dark = this.add.renderTexture(0, 0, this.scale.width + 64, this.scale.height + 64).setOrigin(0).setDepth(8000);
+    const k = this.darkScale = G.S.prefs.ramSaver ? 0.5 : 1;
+    this.dark = this.add.renderTexture(0, 0, Math.ceil((this.scale.width + 64) * k), Math.ceil((this.scale.height + 64) * k)).setOrigin(0).setScale(1 / k).setDepth(8000);
   }
   onResize() {
     const w = this.scale.width, h = this.scale.height;
@@ -220,16 +255,15 @@ export class WorldScene extends Phaser.Scene {
 
     this.updateResources(time);
     this.updateSlimes(dt, time, delta);
-    this.updateTarget();
+    this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.syncSprites(time);
     this.updateDark();
-    this.checkTips();
+    this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; this.checkTips(); }
   }
 
   syncSprites(time) {
     const S = G.S, bob = this.moving ? Math.abs(Math.sin(time / 90)) * 2.5 : 0;
     this.player.setPosition(S.pos.x, S.pos.y - bob).setDepth(S.pos.y);
-    this.npcs.forEach(n => { n.s.setDepth(n.s.y); n.wpn?.setDepth(n.s.y + 1); });
     const tx = S.pos.x + (this.player.flipX ? 20 : -20), ty = S.pos.y - 40 + Math.sin(time / 380) * 4;
     this.lumenOrb.x += (tx - this.lumenOrb.x) * 0.08; this.lumenOrb.y += (ty - this.lumenOrb.y) * 0.08;
     this.lumenCore.setPosition(this.lumenOrb.x, this.lumenOrb.y);
@@ -237,50 +271,112 @@ export class WorldScene extends Phaser.Scene {
   }
 
   updateResources(time) {
-    for (const r of this.res.values()) {
-      if (r.down && time > r.down) {
-        r.down = 0; r.s.setTexture(r.cfg.id).setOrigin(0.5, r.cfg.id === 'tree' ? 0.95 : 1);
+    if (!this.cut.size) return;                           // only the resources you have cut are checked, not every tree on the map
+    for (const r of this.cut) {
+      if (time > r.down) {
+        r.down = 0; this.cut.delete(r); r.s.setTexture(r.cfg.id).setOrigin(0.5, r.cfg.id === 'tree' ? 0.95 : 1);
         if (r.ch !== 'W') this.solid[r.y * this.cols + r.x] = 1;
       }
     }
   }
 
-  // ---------- slimes ----------
-  updateSlimes(dt, time, delta) {
-    const sp = G.D.world.spawns[0], cfg = G.D.items.enemies.slime, S = G.S;
-    this.spawnAcc += delta;
-    if (this.slimes.length < sp.max && this.spawnAcc > 6000) {
-      this.spawnAcc = 0;
-      const [x0, y0, x1, y1] = sp.rect;
-      for (let tries = 0; tries < 20; tries++) {
-        const x = (x0 + Math.random() * (x1 - x0)) * T, y = (y0 + Math.random() * (y1 - y0)) * T;
-        if (this.free(x, y, 10, 8) && Phaser.Math.Distance.Between(x, y, S.pos.x, S.pos.y) > 220) {
-          const s = this.add.image(x, y, 'slime').setOrigin(0.5, 0.9).setAlpha(0);
-          this.tweens.add({ targets: s, alpha: 1, duration: 500 });
-          this.slimes.push({ x, y, s, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0 });
-          break;
-        }
+  // ---------- mobs: slimes, orange slimes and the troll ----------
+  // this.slimes holds every enemy ({ kind, cfg, ... }). Spawn rules are data in world.json (spawns[]).
+  trySpawn(sp) {
+    const S = G.S, cfg = G.enemyDef(sp.enemy), cave = sp.cave && G.D.world.caves?.find(c => c.id === sp.cave);
+    if (sp.night && !G.isTrollTime()) return;                                // the troll only comes out at sunset and at night
+    let n = 0; for (const m of this.slimes) if (m.kind === sp.enemy && !m.leaving) n++;
+    if (n >= sp.max) return;
+    const [x0, y0, x1, y1] = sp.rect;
+    for (let tries = 0; tries < 20; tries++) {
+      const x = cave ? cave.mouth[0] * T + 16 : (x0 + Math.random() * (x1 - x0)) * T, y = cave ? cave.mouth[1] * T + 16 : (y0 + Math.random() * (y1 - y0)) * T;
+      const far = Phaser.Math.Distance.Between(x, y, S.pos.x, S.pos.y);
+      if (this.free(x, y, 10, 8) && far > (cave ? 60 : sp.enemy === 'slime' ? 220 : 120) && !G.placeOfTile(Math.floor(x / T), Math.floor(y / T))) {
+        const key = cfg.sprite || (sp.enemy === 'troll' ? 'troll' : 'slime');
+        const s = this.add.image(x, y, key).setOrigin(0.5, 0.9).setAlpha(0);
+        this.tweens.add({ targets: s, alpha: 1, duration: 500 });
+        this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0 });
+        break;
       }
     }
-    for (const sl of this.slimes) {
+  }
+  updateSlimes(dt, time, delta) {
+    const S = G.S;
+    this.spawnAcc += delta;
+    if (this.spawnAcc > 6000) { this.spawnAcc = 0; for (const sp of G.D.world.spawns) this.trySpawn(sp); }
+    for (let i = this.slimes.length - 1; i >= 0; i--) {
+      const sl = this.slimes[i], cfg = sl.cfg, sp = sl.sp;
       const d = Phaser.Math.Distance.Between(sl.x, sl.y, S.pos.x, S.pos.y);
+      if (sp.night && !G.isTrollTime()) sl.leaving = true;                         // dawn: back to the cave
       let vx = 0, vy = 0;
-      if (d < 140 && S.pos.x > 37 * T) { vx = (S.pos.x - sl.x) / d; vy = (S.pos.y - sl.y) / d; }
-      else { sl.turn -= delta; if (sl.turn <= 0) { sl.dir = Math.random() * 6.28; sl.turn = 1500 + Math.random() * 2000; } vx = Math.cos(sl.dir) * 0.4; vy = Math.sin(sl.dir) * 0.4; }
-      if (d > 18) this.moveBody(sl, vx * cfg.speed * dt, vy * cfg.speed * dt);
-      const squish = 1 + Math.sin(time / 140 + sl.x) * 0.08;
+      const stunned = time < sl.stunUntil;
+      if (stunned) { /* frozen */ }
+      else if (sl.leaving) {
+        const cave = G.D.world.caves.find(c => c.id === sp.cave), cx = cave.mouth[0] * T + 16, cy = cave.mouth[1] * T + 16, dc = Math.hypot(cx - sl.x, cy - sl.y);
+        if (dc < 20 || d > 420) { this.removeMob(sl, i); continue; }
+        vx = (cx - sl.x) / dc; vy = (cy - sl.y) / dc;
+      } else {
+        const aggro = cfg.aggro || 140, can = sl.kind === 'slime' ? S.pos.x > 37 * T : true;
+        const [x0, y0, x1, y1] = sp.rect, roam = sp.roam || 0;
+        const out = sl.x < (x0 - roam) * T || sl.x > (x1 + roam + 1) * T || sl.y < (y0 - roam) * T || sl.y > (y1 + roam + 1) * T;
+        if (d < aggro && can && !out) { vx = (S.pos.x - sl.x) / d; vy = (S.pos.y - sl.y) / d; }
+        else if (out) { const mx = (x0 + x1 + 1) * T / 2, my = (y0 + y1 + 1) * T / 2, dm = Math.hypot(mx - sl.x, my - sl.y) || 1; vx = (mx - sl.x) / dm * 0.6; vy = (my - sl.y) / dm * 0.6; }
+        else {
+          sl.turn -= delta;
+          if (sl.turn <= 0) { sl.dir = Math.random() * 6.28; sl.turn = 1500 + Math.random() * 2000; if (roam && Math.random() < 0.18) sl.turn *= 3; }   // now and then a long walk
+          vx = Math.cos(sl.dir) * 0.4; vy = Math.sin(sl.dir) * 0.4;
+        }
+      }
+      if (d > 18 && (vx || vy)) {
+        const nx = sl.x + vx * cfg.speed * dt, ny = sl.y + vy * cfg.speed * dt;
+        if (!sp.night && !sp.roam || !G.placeOfTile(Math.floor(nx / T), Math.floor(ny / T))) this.moveBody(sl, vx * cfg.speed * dt, vy * cfg.speed * dt);   // beasts of the road never enter a village
+      }
+      const squish = sl.kind === 'troll' ? 1 : 1 + Math.sin(time / 140 + sl.x) * 0.08;
       sl.s.setPosition(sl.x, sl.y).setScale(1 / squish, squish).setDepth(sl.y);
-      if (d < 22 && time - sl.hitAt > 1300) {
+      if (stunned) sl.s.setTint(0x8fb4ff); else if (sl.s.isTinted) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); }
+      if (!stunned && !sl.leaving && d < (sl.kind === 'troll' ? 30 : 22) && time - sl.hitAt > (cfg.hitMs || 1300)) {
         sl.hitAt = time;
-        let dmgIn = this.time.now < (this.braceUntil || 0) ? Math.max(1, Math.round(cfg.damage * (1 - this.braceReduce))) : cfg.damage;
-        const blk = G.equippedWeapon().block || 0; if (blk) dmgIn = Math.max(1, Math.round(dmgIn * (1 - blk)));
+        let dmgIn = cfg.damage * G.damageTakenFactor();
+        if (this.time.now < (this.braceUntil || 0)) dmgIn *= 1 - this.braceReduce;
+        const blk = G.equippedWeapon().block || 0; if (blk) dmgIn *= 1 - blk;
+        dmgIn = Math.max(1, Math.round(dmgIn));
         S.hp = Math.max(0, S.hp - dmgIn);
         this.cameras.main.shake(120, 0.004);
         this.player.setTint(0xff7766); this.time.delayedCall(140, () => this.player.clearTint());
         this.float(S.pos.x, S.pos.y - 40, '-' + dmgIn, '#ff9d8f');
+        const th = G.buffTotal('thorns'); if (th) this.hurtSlime(sl, Math.max(1, Math.round(dmgIn * th / 100)));
         refreshHud();
-        if (S.hp <= 0) this.faint();
+        if (S.hp <= 0) { this.faint(); }
       }
+    }
+    this.updateDrop(time);
+  }
+  removeMob(sl, i = this.slimes.indexOf(sl)) { if (i >= 0) this.slimes.splice(i, 1); this.tweens.killTweensOf(sl.s); sl.s.destroy(); }
+
+  // ---------- drops on the ground (one at a time, fading after a few minutes) ----------
+  spawnDrop(loot, x, y) {
+    if (this.drop) this.clearDrop();                                           // cap of one: a new drop replaces the old
+    const w = loot.kind === 'weapon' ? G.weaponDef(loot.id) : null, tier = w ? G.D.weapons.tiers[w.tier] : null;
+    const colorHex = tier ? Phaser.Display.Color.HexStringToColor(tier.color).color : 0xe8c01a;
+    const glow = this.add.image(x, y - 8, 'glow').setTint(colorHex).setBlendMode('ADD').setScale(0.7).setDepth(y + 1);
+    const s = w ? this.add.image(x, y - 6, 'wpn_' + w.family).setDepth(y + 2).setAngle(-20) : this.add.image(x, y - 6, 'buzz').setDepth(y + 2);
+    this.drop = { loot, x, y, s, glow, born: this.time.now };
+    this.tweens.add({ targets: s, y: y - 14, duration: 600, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  }
+  clearDrop() { if (!this.drop) return; this.tweens.killTweensOf(this.drop.s); this.drop.s.destroy(); this.drop.glow.destroy(); this.drop = null; }
+  updateDrop(time) {
+    const dr = this.drop; if (!dr) return;
+    const age = this.time.now - dr.born, S = G.S, life = DROP_MS;
+    if (age > life) return this.clearDrop();
+    const fade = age > life - 15000 ? 0.4 + 0.6 * Math.abs(Math.sin(age / 220)) : 1;     // blinks for the last 15 seconds
+    dr.s.setAlpha(fade); dr.glow.setAlpha(fade * 0.8);
+    const d = Math.hypot(dr.x - S.pos.x, dr.y - S.pos.y);
+    if (d < 70 && d > 18) { dr.x += (S.pos.x - dr.x) * 0.12; dr.y += (S.pos.y - dr.y) * 0.12; dr.glow.setPosition(dr.x, dr.y - 8); }
+    if (d <= 18) {
+      const r = G.claimLoot(dr.loot); this.clearDrop();
+      toast(r.label, 'good'); this.float(S.pos.x, S.pos.y - 48, r.label, '#ffe08a');
+      if (r.kind === 'weapon' && !r.dup) this.tip('newWeapon', 'New weapon! Press Q to open your weapon wheel and equip it.');
+      refreshHud();
     }
   }
   faint() {
@@ -299,6 +395,7 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S, px = S.pos.x, py = S.pos.y, dist = (x, y) => Math.hypot(x - px, y - py);
     let best = null;
     const consider = (t, d, max) => { if (d <= max && (!best || d < best.d)) best = { ...t, d }; };
+    for (const c of this.chests) if (!S.chests[c.id]) consider({ kind: 'chest', ref: c, label: 'Open' }, dist(c.x * T + 16, c.y * T + 16), 46);
     for (const sl of this.slimes) consider({ kind: 'slime', ref: sl, label: 'Attack' }, dist(sl.x, sl.y), Math.max(36, G.equippedWeapon().reach - 8));
     // Strangers must be met up close (TALK_FIRST). Once they are in your MarkBook the normal range applies (TALK_MET).
     if (!best) for (const n of this.npcs) if (n.s.visible) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), S.markbook.met[n.id] ? TALK_MET : TALK_FIRST);
@@ -329,6 +426,7 @@ export class WorldScene extends Phaser.Scene {
     const t = this.target;
     this.cooldown = 380;
     if (t.kind === 'slime') { this.cooldown = G.equippedWeapon().cooldown; return this.swing2(t.ref); }
+    if (t.kind === 'chest') return this.openChest(t.ref);
     if (t.kind === 'res') return this.gather(t.ref);
     if (t.kind === 'npc') return this.talk(t.ref);
     if (t.kind === 'shrine') return this.touchShrine();
@@ -344,6 +442,14 @@ export class WorldScene extends Phaser.Scene {
       else if (k === 'brewery') openBrewery();
       else if (k === 'home') openHome();
     }
+  }
+
+  openChest(c) {
+    const r = G.openChest(c.id); if (!r || r.already) return;
+    c.s.setTexture('chest_open'); this.float(c.x * T + 16, c.y * T - 4, r.label, r.tier === 'super' ? '#ffcf4a' : '#ffe08a');
+    toast(r.tier === 'super' ? `A super weapon! ${r.label}` : r.label, r.tier === 'super' ? 'good big' : 'good');
+    if (r.kind === 'weapon' && !r.dup) this.tip('newWeapon', 'New weapon! Press Q to open your weapon wheel and equip it.');
+    refreshHud();
   }
 
   fish() {
@@ -362,7 +468,8 @@ export class WorldScene extends Phaser.Scene {
     G.give(r.cfg.item, 1);
     G.addXp(r.cfg.skill, r.cfg.xp);
     this.float(r.s.x, r.s.y - 34, `+1 ${G.item(r.cfg.item).name}`, '#f3e3a8');
-    r.down = this.time.now + r.cfg.respawn * 1000;
+    const bonus = G.miningBonus(r.cfg); if (bonus) { G.give(bonus, 1); this.float(r.s.x, r.s.y - 52, `+1 ${G.item(bonus).name}`, '#e8c01a'); }
+    r.down = this.time.now + r.cfg.respawn * 1000; this.cut.add(r);
     r.s.setTexture({ tree: 'stump', rock: 'rubble', wheat: 'stubble' }[r.cfg.id]).setOrigin(0.5, 1);
     if (r.ch !== 'W') this.solid[r.y * this.cols + r.x] = 0;
   }
@@ -376,7 +483,17 @@ export class WorldScene extends Phaser.Scene {
     if (hit.crit) this.float(sl.x, sl.y - 44, 'crit!', '#ffd36a');
     const k = w.knock || 14;
     this.hurtSlime(sl, dmg, (sl.x - S.pos.x) / d * k, (sl.y - S.pos.y) / d * k);
+    this.onHitBuffs(sl, dmg);
     if (Math.random() < G.doubleChance() && sl.hp > 0) { this.float(sl.x + 10, sl.y - 40, 'twin', '#ffd36a'); this.hurtSlime(sl, Math.max(1, dmg - 1)); }
+  }
+  // Buffs that fire when you land a hit: healing, lifesteal and stunning.
+  onHitBuffs(sl, dmg) {
+    const S = G.S, heal = G.buffTotal('heal') + Math.floor(dmg * G.buffTotal('lifesteal') / 100);
+    if (heal > 0 && S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + heal); this.float(S.pos.x, S.pos.y - 44, '+' + heal, '#8fe8a0'); refreshHud(); }
+    if (sl.hp > 0 && Math.random() < G.stunChance()) {
+      const secs = G.activeBuffs().find(b => b.kind === 'stun').v;
+      sl.stunUntil = this.time.now + secs * 1000; this.float(sl.x, sl.y - 50, 'stunned', '#8fb4ff');
+    }
   }
   // A short bolt from you to the target, drawn for ranged weapons.
   shot(sl, w) {
@@ -387,17 +504,19 @@ export class WorldScene extends Phaser.Scene {
   // Shared by melee and spells so kills, drops and xp are counted one way.
   hurtSlime(sl, dmg, kx = 0, ky = 0) {
     if (sl.hp <= 0) return;
-    const cfg = G.D.items.enemies.slime, S = G.S;
+    const cfg = sl.cfg, S = G.S;
     sl.hp -= dmg;
-    this.float(sl.x, sl.y - 26, '-' + dmg, '#fff');
+    this.float(sl.x, sl.y - (sl.kind === 'troll' ? 44 : 26), '-' + dmg, '#fff');
     if (kx || ky) this.moveBody(sl, kx, ky);
-    sl.s.setTint(0xffffff); this.time.delayedCall(90, () => sl.s.clearTint());
+    sl.s.setTint(0xffffff); this.time.delayedCall(90, () => { if (sl.s.active) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); } });
     if (sl.hp <= 0) {
       const i = this.slimes.indexOf(sl); if (i >= 0) this.slimes.splice(i, 1);
+      this.tweens.killTweensOf(sl.s);
       this.tweens.add({ targets: sl.s, alpha: 0, scaleY: 0.2, duration: 220, onComplete: () => sl.s.destroy() });
-      S.stats.kills.slime = (S.stats.kills.slime || 0) + 1;
+      const k = S.stats.kills; k[sl.kind] = (k[sl.kind] || 0) + 1; if (cfg.like) k[cfg.like] = (k[cfg.like] || 0) + 1;   // orange slimes count as slimes too
       G.addXp('melee', cfg.xp);
-      if (Math.random() < cfg.dropChance) { G.give(cfg.drop, 1); this.float(sl.x, sl.y - 40, '+1 Slime gel', '#a9e08f'); }
+      if (cfg.drop && Math.random() < cfg.dropChance) { G.give(cfg.drop, 1); this.float(sl.x, sl.y - 40, '+1 Slime gel', '#a9e08f'); }
+      const loot = G.rollKillDrop(sl.kind); if (loot) this.spawnDrop(loot, sl.x, sl.y);
       G.checkDeeds();
     }
   }
@@ -592,22 +711,33 @@ export class WorldScene extends Phaser.Scene {
   }
 
   updateDark() {
-    const dk = G.darkness(), cam = this.cameras.main, v = cam.worldView;
+    const dk = G.darkness(), cam = this.cameras.main, v = cam.worldView, pf = G.S.prefs;
     this.lamps.forEach(l => l.setAlpha(dk * 0.9));
     this.fires.forEach(f => f.glow.setAlpha(0.55 + dk * 0.35 + Math.sin(this.time.now / 120) * 0.05));
     const q = G.S.quests.mark_remembers;
     this.rune.setAlpha(q && !q.done && q.step === 1 ? dk * 0.9 : this.rune.alpha * 0.98);
     this.lumenOrb.setAlpha(0.55 + dk * 0.45);
-    if (dk < 0.02) { this.dark.setVisible(false); return; }
+    if (dk < 0.02) { this.dark.setVisible(false); this.darkKey = ''; return; }
+    const k = this.darkScale;                                          // the overlay is drawn at 1/2 size to save memory when the RAM saver is on
     this.dark.setVisible(true).setPosition(v.x - 32, v.y - 32);
+    if (pf.batterySaver) {                                             // battery saver: one flat shade, no light cut-outs, redrawn only when the darkness changes
+      const key = dk.toFixed(2); if (key !== this.darkKey) { this.darkKey = key; this.dark.clear().fill(0x080c1e, 0.55 * dk); }
+      return;
+    }
+    this.darkKey = '';
     this.dark.clear().fill(0x080c1e, 0.8 * dk);
     const r = G.D.familiar.forms[G.S.familiar.form]?.light || 120;
-    const L = (x, y, rad) => { this.lightImg.setScale(rad * 2 / 256); this.dark.erase(this.lightImg, x - v.x + 32, y - v.y + 32); };
+    let n = 0;                                                          // all lights are erased in ONE draw call (a pool of light images), and lights off screen are skipped
+    const L = (x, y, rad) => {
+      if (x + rad < v.x || x - rad > v.right || y + rad < v.y || y - rad > v.bottom || n >= this.lightPool.length) return;
+      this.lightPool[n++].setPosition((x - v.x + 32) * k, (y - v.y + 32) * k).setScale(rad * 2 / 256 * k);
+    };
     L(this.lumenOrb.x, this.lumenOrb.y + 20, r);
     L(G.S.pos.x, G.S.pos.y - 10, r * 0.7);
-    G.D.world.lamps.forEach(([x, y]) => L(x * T + 16, y * T + 10, 90));
-    this.fires.forEach(f => L(f.x, f.y + 4, 150));
+    for (const [x, y] of G.D.world.lamps) L(x * T + 16, y * T + 10, 90);
+    for (const f of this.fires) L(f.x, f.y + 4, 150);
     if (this.rune.alpha > 0.05) L(this.rune.x, this.rune.y, 110 * this.rune.alpha);
+    this.lightList.length = n; for (let i = 0; i < n; i++) this.lightList[i] = this.lightPool[i];
+    if (n) this.dark.erase(this.lightList, 0, 0);
   }
 }
-

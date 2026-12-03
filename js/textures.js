@@ -89,9 +89,9 @@ export function makeProps(scene) {
   canvas(scene, 'stubble', 32, 32, (ctx) => {
     ctx.fillStyle = '#a7862f'; for (let i = 0; i < 6; i++) ctx.fillRect(4 + i * 5, 24, 1.5, 6);
   });
-  canvas(scene, 'slime', 30, 26, (ctx) => {
+  for (const [key, body] of [['slime', '#58b04c'], ['slime_orange', '#f08a2c']]) canvas(scene, key, 30, 26, (ctx) => {
     ellipse(ctx, 15, 23, 11, 3, 'rgba(0,0,0,.3)');
-    ctx.fillStyle = '#58b04c'; ctx.beginPath(); ctx.moveTo(3, 22); ctx.quadraticCurveTo(2, 4, 15, 4); ctx.quadraticCurveTo(28, 4, 27, 22); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = body; ctx.beginPath(); ctx.moveTo(3, 22); ctx.quadraticCurveTo(2, 4, 15, 4); ctx.quadraticCurveTo(28, 4, 27, 22); ctx.closePath(); ctx.fill();
     ellipse(ctx, 10, 10, 4, 3, 'rgba(255,255,255,.45)');
     circle(ctx, 11, 14, 2.4, '#14240f'); circle(ctx, 19, 14, 2.4, '#14240f');
   });
@@ -132,21 +132,64 @@ export function makePerson(scene, key, { cloak, trim = '#e8c15a', skin = '#d9a77
   });
 }
 
-// Weapon sprites: small, drawn in code, one per weapon id (see data/weapons.json). Used for guild leaders.
-export function makeWeapon(scene, w) {
+// Weapon sprites: small, drawn in code, one per weapon family (see data/weapons.json). The same drawing feeds the
+// Phaser texture (leaders, ground drops) and the DOM icons (HUD, wheel, menus), so each shape exists once.
+function drawWeapon(ctx, w) {
   const col = w.color || '#ccc', wood = '#7a5a34';
-  canvas(scene, 'wpn_' + w.id, 20, 28, (ctx) => {
-    const line = (x1, y1, x2, y2, c, lw) => { ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
-    const t = w.type.toLowerCase();
-    if (t === 'dual blades') { line(6, 25, 6, 5, col, 2); line(14, 25, 14, 5, col, 2); line(3, 21, 9, 21, wood, 2); line(11, 21, 17, 21, wood, 2); }
-    else if (t === 'bow') { ctx.strokeStyle = wood; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(4, 14, 11, -1.2, 1.2); ctx.stroke(); line(10, 4, 10, 24, '#ddd', 1); }
-    else if (t === 'axe') { line(10, 26, 10, 4, wood, 3); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(10, 4); ctx.lineTo(18, 7); ctx.lineTo(18, 14); ctx.lineTo(10, 12); ctx.fill(); }
-    else if (t === 'hammer') { line(10, 26, 10, 6, wood, 3); ctx.fillStyle = col; ctx.fillRect(4, 2, 12, 7); }
-    else if (t === 'staff' || t === 'wand') { line(10, 26, 10, 6, wood, t === 'wand' ? 2 : 3); circle(ctx, 10, 5, t === 'wand' ? 3 : 4, col); }
-    else if (t === 'spear' || t === 'trident') { line(10, 27, 10, 4, wood, 2); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(13, 8); ctx.lineTo(7, 8); ctx.fill(); if (t === 'trident') { line(5, 3, 5, 9, col, 2); line(15, 3, 15, 9, col, 2); line(5, 9, 15, 9, col, 2); } }
-    else if (t === 'shield') { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(3, 5); ctx.lineTo(17, 5); ctx.lineTo(17, 15); ctx.lineTo(10, 25); ctx.lineTo(3, 15); ctx.fill(); line(10, 6, 10, 22, '#e8c15a', 2); }
-    else if (t === 'dagger') { line(10, 24, 10, 10, col, 3); line(6, 24, 14, 24, wood, 2); }
-    else { line(10, 25, 10, 3, col, 3); line(5, 20, 15, 20, wood, 3); }          // sword, greatsword
+  const line = (x1, y1, x2, y2, c, lw) => { ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+  const t = w.type.toLowerCase();
+  if (t === 'fists') { circle(ctx, 7, 16, 5, col); circle(ctx, 14, 12, 5, col); }
+  else if (t === 'dual blades') { line(6, 25, 6, 5, col, 2); line(14, 25, 14, 5, col, 2); line(3, 21, 9, 21, wood, 2); line(11, 21, 17, 21, wood, 2); }
+  else if (t === 'bow') { ctx.strokeStyle = wood; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(4, 14, 11, -1.2, 1.2); ctx.stroke(); line(10, 4, 10, 24, '#ddd', 1); }
+  else if (t === 'axe') { line(10, 26, 10, 4, wood, 3); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(10, 4); ctx.lineTo(18, 7); ctx.lineTo(18, 14); ctx.lineTo(10, 12); ctx.fill(); }
+  else if (t === 'hammer') { line(10, 26, 10, 6, wood, 3); ctx.fillStyle = col; ctx.fillRect(4, 2, 12, 7); }
+  else if (t === 'staff' || t === 'wand') { line(10, 26, 10, 6, wood, t === 'wand' ? 2 : 3); circle(ctx, 10, 5, t === 'wand' ? 3 : 4, col); }
+  else if (t === 'spear' || t === 'trident') { line(10, 27, 10, 4, wood, 2); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(13, 8); ctx.lineTo(7, 8); ctx.fill(); if (t === 'trident') { line(5, 3, 5, 9, col, 2); line(15, 3, 15, 9, col, 2); line(5, 9, 15, 9, col, 2); } }
+  else if (t === 'shield') { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(3, 5); ctx.lineTo(17, 5); ctx.lineTo(17, 15); ctx.lineTo(10, 25); ctx.lineTo(3, 15); ctx.fill(); line(10, 6, 10, 22, '#e8c15a', 2); }
+  else if (t === 'dagger') { line(10, 24, 10, 10, col, 3); line(6, 24, 14, 24, wood, 2); }
+  else { line(10, 25, 10, 3, col, 3); line(5, 20, 15, 20, wood, 3); }          // sword, greatsword
+}
+export function makeWeapon(scene, w) { canvas(scene, 'wpn_' + w.id, 20, 28, ctx => drawWeapon(ctx, w)); }
+// DOM icon for the HUD, the wheel and the menus. Drawn once per family and kept as a small data URL.
+const iconCache = new Map();
+export function weaponIconURL(w) {
+  const key = w.family || w.id; if (iconCache.has(key)) return iconCache.get(key);
+  let url = '';
+  try { const c = document.createElement('canvas'); c.width = 20; c.height = 28; drawWeapon(c.getContext('2d'), w); url = c.toDataURL(); } catch { /* no canvas: the icon stays blank */ }
+  iconCache.set(key, url); return url;
+}
+
+// A treasure chest (closed and open), the troll's cave mouth and the troll. All drawn once, on first use.
+export function makeChest(scene) {
+  const draw = open => ctx => {
+    ellipse(ctx, 14, 25, 12, 3, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = '#6b4424'; ctx.fillRect(3, 12, 22, 12);
+    ctx.fillStyle = '#8a5a30'; ctx.fillRect(3, open ? 4 : 8, 22, open ? 5 : 6);
+    ctx.fillStyle = '#e8c15a'; ctx.fillRect(3, 14, 22, 2); ctx.fillRect(12, 13, 4, 5);
+    if (open) { ctx.fillStyle = '#1b1410'; ctx.fillRect(5, 10, 18, 3); }
+  };
+  canvas(scene, 'chest', 28, 28, draw(false)); canvas(scene, 'chest_open', 28, 28, draw(true));
+}
+export function makeBuzz(scene) {   // a buzzstone: black and yellow
+  canvas(scene, 'buzz', 14, 14, ctx => { ctx.fillStyle = '#16120a'; ctx.beginPath(); ctx.moveTo(7, 0); ctx.lineTo(13, 7); ctx.lineTo(7, 13); ctx.lineTo(1, 7); ctx.fill(); ctx.fillStyle = '#e8c01a'; ctx.beginPath(); ctx.moveTo(7, 3); ctx.lineTo(10, 7); ctx.lineTo(7, 10); ctx.lineTo(4, 7); ctx.fill(); });
+}
+export function makeCave(scene) {
+  canvas(scene, 'cave', 64, 64, ctx => {
+    ctx.fillStyle = '#4a4a52'; ctx.beginPath(); ctx.moveTo(0, 64); ctx.lineTo(4, 22); ctx.quadraticCurveTo(32, -8, 60, 22); ctx.lineTo(64, 64); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#15110f'; ctx.beginPath(); ctx.moveTo(14, 64); ctx.lineTo(16, 34); ctx.quadraticCurveTo(32, 14, 48, 34); ctx.lineTo(50, 64); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#5d5d66'; for (const [x, y] of [[8, 30], [52, 28], [22, 14], [42, 14]]) circle(ctx, x, y, 4, '#5d5d66');
+  });
+}
+export function makeTroll(scene) {
+  canvas(scene, 'troll', 44, 56, ctx => {
+    ellipse(ctx, 22, 53, 17, 4, 'rgba(0,0,0,.35)');
+    ctx.fillStyle = '#3d3a2e'; ctx.fillRect(11, 38, 8, 14); ctx.fillRect(25, 38, 8, 14);               // legs
+    ctx.fillStyle = '#5f7a4e'; ctx.beginPath(); ctx.moveTo(5, 42); ctx.lineTo(8, 16); ctx.lineTo(36, 16); ctx.lineTo(39, 42); ctx.closePath(); ctx.fill();   // body
+    ctx.fillStyle = '#4a6240'; ctx.fillRect(2, 20, 7, 20); ctx.fillRect(35, 20, 7, 20);                 // arms
+    ctx.fillStyle = '#6b4a2e'; ctx.fillRect(10, 30, 24, 6);                                             // belt
+    circle(ctx, 22, 11, 9, '#6b8a58');                                                                  // head
+    ctx.fillStyle = '#e8e0c8'; ctx.fillRect(15, 17, 3, 5); ctx.fillRect(26, 17, 3, 5);                  // tusks
+    ctx.fillStyle = '#ffcf4a'; ctx.fillRect(16, 9, 3, 3); ctx.fillRect(25, 9, 3, 3);                    // eyes
   });
 }
 

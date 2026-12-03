@@ -1,6 +1,34 @@
 {
  "versions": [
   {
+   "version": "v0.8",
+   "name": "Mobs 1 & Weapons 3",
+   "date": "2026-12-03",
+   "commit": "8f7b887",
+   "summary": "Four weapon tiers with unique buffs, chests and enemy drops, buzzstone enchanting, the weapon wheel, armor and jewelry, the Troll and Orange Slimes, and a much lighter night.",
+   "highlights": [
+    "Weapon tiers ok, epic, super and guild, each with unique buffs; the Weapons menu lists them with where to find the rest",
+    "Q weapon wheel with favorites and a weapon icon on the HUD",
+    "Joining a guild gives its unique weapon and +10 maximum health",
+    "Chests in every town (about 1 in 20 holds a super weapon) and enemy weapon drops",
+    "Buzzstones and Enhancements (E) for weapons, armor and jewelry; Buffs on B",
+    "The Troll walks the Cairn road at night, plus Orange Slimes on the path",
+    "RAM saver on by default and a Battery saver preference; the night is about 7 times lighter to draw",
+    "No key does two jobs: Esc is the only menu key and Space is always Act (Enter as a backup)",
+    "Old saves keep working"
+   ],
+   "screenshots": [
+    "title.jpg",
+    "wheel.jpg",
+    "phone-weapons.jpg",
+    "phone-enhance.jpg",
+    "troll.jpg",
+    "chest.jpg",
+    "phone-buffs.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.7",
    "name": "Arms & Smiths Update",
    "date": "2026-12-03",

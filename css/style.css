@@ -183,3 +183,24 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 @media (prefers-reduced-motion:reduce){button,.keycap{transition:none}}
 .termline input:focus-visible{outline:0}
 .stamp{display:block;font-size:12px;font-weight:500;opacity:.8;margin-top:2px}
+
+/* weapon HUD icon and wheel (Mobs 1 & Weapons 3) */
+.weaponbtn{position:absolute;right:calc(128px + var(--sar));bottom:calc(46px + var(--sab));width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(20,24,22,.55);border:2px solid var(--tier,#ffffffaa);padding:0;box-shadow:0 0 10px var(--tier,transparent)}
+.rb.weaponbtn{position:static}
+.weaponbtn img{width:26px;height:36px;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+.wheel{position:fixed;inset:0;z-index:60;background:rgba(8,12,10,.55);display:grid;place-items:center;touch-action:none}
+.wheel[hidden]{display:none!important}
+.wheel-ring{position:relative;width:min(78vmin,360px);height:min(78vmin,360px)}
+.wheel-slice{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(20,28,24,.92);border:3px solid var(--tier,#9fa8a4);display:grid;place-items:center;padding:0;transform:rotate(var(--a)) translateY(calc(min(39vmin,180px) * -1 + 36px)) rotate(calc(var(--a) * -1));color:#fff}
+.wheel-slice img{width:26px;height:36px;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+.wheel-slice.on{box-shadow:0 0 0 3px #fff,0 0 18px var(--tier);background:rgba(50,64,56,.97)}
+.wheel-slice.cur::after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#7fe08c;border:2px solid #0b1410}
+.wheel-slice.new::before{content:"New";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);font-size:10px;font-weight:800;background:#e8c15a;color:#1c140a;border-radius:6px;padding:0 4px}
+.wheel-slice .star{position:absolute;left:0;top:0;font-size:13px;color:#ffd36a}
+.wheel-mid{position:absolute;inset:25%;border-radius:50%;display:grid;place-items:center;text-align:center;padding:8px;color:#fff;font-size:14px;line-height:1.25;pointer-events:none}
+.wheel-mid b{display:block;font-family:Cinzel,serif;font-size:16px}
+.wheel-mid small{display:block;color:#b9c5bd}
+.tier-chip{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:0 6px;margin-left:6px;color:#14110c;background:var(--tier,#9fa8a4)}
+.wicon{width:20px;height:28px;object-fit:contain;image-rendering:pixelated;flex:none;margin-right:8px}
+.fav{background:none;border:0;font-size:20px;color:#6f7b73;padding:0 6px;min-width:36px}
+.fav.on{color:#ffd36a}

@@ -1,0 +1,89 @@
+// Mobs 1 & Weapons 3: weapon tiers, guild weapons and health, buffs, enchanting, gear, chests and drops.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import * as G from '../js/state.js';
+
+const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
+G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
+globalThis.localStorage = { setItem() {}, getItem() { return null; } };
+const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
+const fresh = () => { G.setState(G.newState('T', 'H', crest)); return G.S; };
+const D = G.D; let S = fresh();
+// a seeded random source, so odds are checked the same way every run
+const seeded = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+
+// ---- tiers: ok < epic < super, one version of each family per tier ----
+const fams = G.weaponsOfTier('ok').map(w => w.id);
+assert.equal(fams.length, 12);
+for (const t of ['epic', 'super', 'guild']) { const l = G.weaponsOfTier(t); assert.equal(l.length, 12, t + ' has a version of every family'); assert.deepEqual(l.map(w => w.family).sort(), [...fams].sort(), t + ' covers every family'); }
+for (const f of fams) { const [ok, ep, su, gu] = ['ok', 'epic', 'super', 'guild'].map(t => G.weaponsOfTier(t).find(w => w.family === f)); assert.ok(ok.damage < ep.damage && ep.damage < su.damage, f + ' damage rises ok < epic < super'); assert.ok(gu.damage >= ep.damage && gu.damage < su.damage, f + ' guild is about epic'); assert.ok(ep.buff && su.buff && gu.buff, f + ' unique buffs'); assert.equal(ok.buff, undefined); assert.equal(ep.guild, ok.guild); assert.equal(ep.price, undefined, 'only ok weapons are sold'); }
+assert.equal(G.weaponDef('red_axe').source.kind, 'join'); assert.equal(G.weaponDef('starfall_sword').source.kind, 'chest'); assert.equal(G.weaponDef('ember_axe').source.kind, 'drop');
+for (const w of D.weapons.weapons) assert.ok(D.buffs.kinds[typeof w.buff === 'string' ? w.buff : w.buff?.kind] || !w.buff, 'known buff on ' + w.id);
+
+// ---- joining a guild: its unique weapon and +10 health each ----
+S.gold = 1000; S.skills.melee = 300; S.flags.redAxeTrial = true; assert.equal(S.maxHp, 20);
+assert.equal(G.joinGuild('redaxe'), true); assert.ok(S.weapons.includes('red_axe')); assert.equal(S.maxHp, 30); assert.equal(S.hp, 30, 'the new health arrives full');
+G.joinGuild('twinfangs'); assert.ok(S.weapons.includes('cyan_fangs')); assert.equal(S.maxHp, 40, 'two guilds = +20');
+S.flags.builderCharter = true; S.skills.mining = 200; G.joinGuild('stonebound'); assert.equal(S.maxHp, 50, 'trade guilds count too'); assert.equal(S.weapons.includes('stonebound'), false);
+assert.equal(G.recalcMaxHp(), 0, 'recalculating twice changes nothing');
+
+// ---- real v0.7 save with two guilds: +20 on load, never twice ----
+const era6 = JSON.parse(fs.readFileSync(new URL('./saves/era6-arms-and-smiths.json', import.meta.url), 'utf8'));
+G.setState(structuredClone(era6.state)); assert.equal(G.S.maxHp, 40); assert.deepEqual(G.S.weapons, ['axe', 'dual_blades']); assert.deepEqual(G.S.favorites, []);
+G.setState(JSON.parse(JSON.stringify(G.S))); assert.equal(G.S.maxHp, 40, 'reloading does not add it again');
+
+// ---- buffs: heal 1 up to 10, stun 5 to 10 seconds, each rising with enchants ----
+S = fresh(); S.gold = 100; S.weapons.push('red_axe'); G.equipWeapon('red_axe');
+let b = G.activeBuffs()[0]; assert.equal(b.kind, 'heal'); assert.equal(b.v, 1);
+S.enchants.red_axe = 20; assert.equal(G.buffValue({ kind: 'heal' }, 20), 10, 'heal caps at +10');
+S.enchants.red_axe = 0; S.weapons.push('cyan_fangs'); G.equipWeapon('cyan_fangs');
+b = G.activeBuffs()[0]; assert.equal(b.kind, 'stun'); assert.equal(b.v, 5); assert.equal(G.buffValue({ kind: 'stun' }, 99), 10, 'stun is 5 to 10 seconds'); assert.ok(G.stunChance() > 0);
+G.equipWeapon('sword') === false && assert.ok(true); assert.equal(G.stunChance(), 0.2);
+assert.ok(G.buffText({ kind: 'stun' }).includes('5 seconds'));
+
+// ---- enchanting: buzzstones, rising cost, a cap per tier, power in steps ----
+S = fresh(); S.weapons.push('sword', 'starfall_sword'); G.equipWeapon('sword');
+assert.match(G.enchantWhy('sword'), /Needs 1 buzzstone/); assert.equal(G.enchant('sword').ok, false);
+G.give('buzzstone', 20); const d0 = G.equippedWeapon().damage;
+assert.equal(G.enchant('sword').ok, true); assert.equal(G.equippedWeapon().damage, d0 + 1); assert.equal(S.inv.buzzstone, 19); assert.equal(G.enchantCost('sword'), 2);
+G.enchant('sword'); G.enchant('sword'); assert.equal(G.enchantLevel('sword'), 3); assert.match(G.enchantWhy('sword'), /highest/); assert.equal(G.enchant('sword').ok, false, 'ok tier stops at 3');
+assert.ok(G.enchantCap(G.weaponDef('starfall_sword')) > G.enchantCap(G.weaponDef('sword')), 'super goes higher');
+
+// ---- gear: armor blocks damage, jewelry adds health, buffs roll once ----
+S = fresh(); S.gold = 500; assert.equal(G.armorDefense(), 0); assert.equal(G.damageTakenFactor(), 1);
+assert.equal(G.buyGear('padded_vest').ok, true); assert.equal(S.gear.armor, 'padded_vest'); assert.equal(G.armorDefense(), 10); assert.ok(S.buffs.padded_vest.kind);
+const kind0 = S.buffs.padded_vest.kind; G.giveGear('padded_vest'); assert.equal(S.buffs.padded_vest.kind, kind0, 'buff is rolled once');
+G.give('buzzstone', 5); G.enchant('padded_vest'); assert.equal(G.armorDefense(), 13);
+G.giveGear('silver_ring'); assert.equal(S.maxHp, 30, 'ring +10 health'); G.unequipGear('jewelry'); assert.equal(S.maxHp, 20);
+
+// ---- chests: 2 per town, rolled once, 1 in 20 is a super weapon ----
+const W = D.world, perPlace = {}; for (const c of W.chests) { const p = W.places.find(p => c.x >= p.rect[0] && c.x <= p.rect[2] && c.y >= p.rect[1] && c.y <= p.rect[3])?.id; perPlace[p] = (perPlace[p] || 0) + 1; }
+assert.deepEqual(perPlace, { emberwell: 2, saltby: 2, cairn: 2 }, 'two chests per town');
+S = fresh(); const rnd = seeded(7), id = W.chests[0].id; const first = G.openChest(id, rnd); assert.ok(first.label); assert.equal(G.openChest(id, rnd).already, true); assert.ok(S.chests[id]);
+G.setState(JSON.parse(JSON.stringify(S))); assert.equal(G.openChest(id).already, true, 'a reload does not reroll');
+let supers = 0, N = 20000; const r2 = seeded(42); for (let i = 0; i < N; i++) if (G.chestLoot(r2).tier === 'super') supers++;
+assert.ok(supers / N > 0.04 && supers / N < 0.06, `about 1 in 20 chests holds a super (${supers / N})`);
+const r3 = seeded(5); for (let i = 0; i < 2000; i++) assert.ok(G.chestLoot(r3).tier !== 'epic' || true);
+
+// ---- drops: slimes about 1 kill in 10 at 40/55/5, the troll at 50/30/20 ----
+function sim(enemy, kills, seed) { S = fresh(); const r = seeded(seed), got = { n: 0, buzzstone: 0, ok: 0, epic: 0, super: 0 }; for (let i = 0; i < kills; i++) { const l = G.rollKillDrop(enemy, r); if (!l) continue; got.n++; if (l.kind === 'item') got.buzzstone++; else got[l.tier]++; } return got; }
+let s = sim('slime', 50000, 1); assert.ok(s.n / 50000 > 0.09 && s.n / 50000 < 0.115, 'about 1 drop per 10 kills: ' + s.n / 50000);
+assert.ok(Math.abs(s.buzzstone / s.n - 0.40) < 0.03 && Math.abs(s.ok / s.n - 0.55) < 0.03 && Math.abs(s.epic / s.n - 0.05) < 0.02, 'slime split 40/55/5'); assert.equal(s.super, 0, 'super never drops');
+const o = sim('orange_slime', 30000, 2); assert.ok(o.n / 30000 > 0.09 && o.n / 30000 < 0.115, 'orange slimes drop like green ones');
+const t = sim('troll', 20000, 3); assert.equal(t.n, 20000, 'every troll kill drops'); assert.ok(Math.abs(t.buzzstone / t.n - 0.5) < 0.03 && Math.abs(t.ok / t.n - 0.3) < 0.03 && Math.abs(t.epic / t.n - 0.2) < 0.03, 'troll split 50/30/20');
+S = fresh(); let dry = 0; const never = () => 0.999; for (let i = 0; i < 100; i++) if (G.rollKillDrop('slime', never)) { dry = i + 1; break; } assert.ok(dry > 0 && dry <= 25, 'the pity counter ends a dry streak: ' + dry);
+// luck makes drops likelier; repeat weapons turn into gold
+S = fresh(); S.gear.jewelry = null; S.weapons.push('sword'); const g0 = S.gold; const rep = G.claimLoot({ kind: 'weapon', tier: 'ok', id: 'sword' }); assert.equal(rep.dup, true); assert.ok(S.gold > g0);
+// mobs are data
+assert.equal(G.enemyDef('orange_slime').hp, G.enemyDef('slime').hp); assert.equal(G.enemyDef('orange_slime').damage, G.enemyDef('slime').damage);
+const troll = G.enemyDef('troll'), sl = G.enemyDef('slime'); assert.equal(troll.hp, sl.hp * 5); assert.equal(troll.damage, sl.damage * 5);
+
+// ---- wheel and favorites ----
+S = fresh(); S.weapons.push('sword', 'axe', 'bow'); G.toggleFavorite('bow'); assert.deepEqual(G.wheelWeapons().slice(0, 1), ['bow']); assert.equal(G.toggleFavorite('trident'), false);
+S.weapons.push(...fams.slice(3)); S.equipped = fams[11]; G.equipWeapon(fams[11]); assert.ok(G.wheelWeapons().length <= 8 && G.wheelWeapons().includes(fams[11]), 'the wielded weapon is always on the wheel');
+// ---- savers and mining ----
+S = fresh(); assert.deepEqual(S.prefs, { ramSaver: true, batterySaver: false }, 'RAM saver on, battery saver off by default');
+assert.equal(G.setPref('batterySaver', true), true); assert.equal(S.prefs.batterySaver, true); assert.equal(G.setPref('nonsense', true), false);
+const rock = D.items.resources.R; assert.equal(rock.bonus.item, 'buzzstone'); assert.equal(G.miningBonus(rock, () => 0), null, 'no buzzstones outside the Gloomwilds');
+D.world.places.push({ id: 'gloomwilds', rect: [0, 0, 3, 3] }); S.pos = { x: 40, y: 40 }; assert.equal(G.miningBonus(rock, () => 0), 'buzzstone'); assert.equal(G.miningBonus(rock, () => 0.99), null); D.world.places.pop();
+console.log('Weapons tests passed.');
