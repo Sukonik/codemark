@@ -78,6 +78,10 @@ NEW STATE is also the baseline for the later 2D to 3D move. Both have a
 "customize controls" screen (per-button size and opacity, save and load layouts);
 worth copying for CODEMARK later. Reference only: don't copy their art or text.
 
+## CodeMark Daily Build
+
+A scheduled job (daily 5:40 pm Eastern) builds ONE planned slice per run for any new region, kingdom or land (v0.11 Gloomwild, v0.12 Kingdom 1, and so on). Each place gets a plan doc in `docs/plans/` and a README roadmap row; the job picks the next unbuilt slice in version order and releases it by the manager-update pattern. Details and rules: `docs/daily-build.md`.
+
 ## Roadmap (next)
 
 Smithing and cooking, a second business, NPC hiring, a second region,
