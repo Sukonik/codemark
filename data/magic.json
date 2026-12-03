@@ -43,17 +43,30 @@
    "blurb": "A cool wave of light that closes small wounds."
   },
   {
-     "id": "red.faultline",
-     "school": "red",
-     "tier": 1,
-     "name": "Faultline Brace",
-     "mana": 25,
-     "brace": {
-        "seconds": 20,
-        "reduce": 0.5
-     },
-     "cooldown": 30,
-     "blurb": "Earth magic. The ground shores you up and blows hit half as hard for twenty seconds."
+   "id": "red.faultline",
+   "school": "red",
+   "tier": 1,
+   "name": "Faultline Brace",
+   "mana": 25,
+   "brace": {
+    "seconds": 20,
+    "reduce": 0.5
+   },
+   "cooldown": 30,
+   "blurb": "Earth magic. The ground shores you up and blows hit half as hard for twenty seconds."
+  },
+  {
+   "id": "white.hush",
+   "school": "white",
+   "tier": 2,
+   "name": "Mermaid's Hush",
+   "mana": 30,
+   "calm": {
+    "minutes": 120,
+    "radius": 230
+   },
+   "cooldown": 20,
+   "blurb": "A low, wavering note a mermaid taught you. Most aggressive monsters settle down for two hours. The Kraken ignores it."
   }
  ],
  "mana": {

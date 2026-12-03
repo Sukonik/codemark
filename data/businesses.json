@@ -620,6 +620,103 @@
      "blurb": "Sleep until 6 am. Free. Open after 6 pm."
     }
    ]
+  },
+  "marisol_inn": {
+   "keeper": "Pearl",
+   "greeting": "Rooms by the water, stew by the stove. The mermaids sometimes hum along. Do not tip them.",
+   "buys": [
+    "ale",
+    "sea_salt",
+    "grilled_mackerel",
+    "snapper_stew",
+    "salt_lemonade",
+    "cider"
+   ],
+   "sells": [
+    {
+     "id": "stew",
+     "name": "Harbor stew (full heal)",
+     "price": 9,
+     "heal": 999
+    },
+    {
+     "id": "lemonade",
+     "name": "Salted lemonade (no booze)",
+     "price": 4,
+     "give": {
+      "salt_lemonade": 1
+     }
+    },
+    {
+     "id": "pint",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    },
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
+    }
+   ],
+   "kitchen": [
+    {
+     "id": "grilled_mackerel",
+     "name": "Grilled mackerel",
+     "level": 1,
+     "xp": 14,
+     "needs": {
+      "mackerel": 1,
+      "sea_salt": 1
+     },
+     "makes": {
+      "grilled_mackerel": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A hammock by the window",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room over the water",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "marisol_forge": {
+   "forge": true,
+   "keeper": "Jarek's cousin Ottoline",
+   "greeting": "Saltglass blades, tempered in the tide. Bring coin and a story."
   }
  }
 }

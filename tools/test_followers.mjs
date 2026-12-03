@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import * as G from '../js/state.js';
 
 const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
-G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
+G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 const fresh = () => { G.setState(G.newState('T', 'H', crest)); const S = G.S; S.gold = 1000; for (const id of ['tova', 'orrin', 'ines', 'kaia']) G.meet(id); S.quests.cairn_axe = { done: true }; S.quests.cairn_charter = { done: true }; return S; };
@@ -141,10 +141,22 @@ for (const w of G.weaponsOfTier('ok')) { const ep = G.weaponsOfTier('epic').find
 
 // ---- old saves ----
 S = fresh(); const old = G.toPacket(); const st = JSON.parse(JSON.stringify(old.state || old)); delete st.followers; st.rev = 3; st.prefs.ramSaver = true; st.addons.preferences['followers-and-household'] = false; st.controls.keys.followers = 'KeyJ';
-G.setState(G.migrate ? G.migrate(st) : st); S = G.S; assert.equal(S.prefs.ramSaver, false, 'migration turns RAM saver off once'); assert.equal(S.addons.preferences['followers-and-household'], true); assert.equal(S.controls.keys.followers, 'KeyF'); assert.deepEqual(S.followers.party, []); assert.equal(S.rev, 4);
+G.setState(G.migrate ? G.migrate(st) : st); S = G.S; assert.equal(S.prefs.ramSaver, false, 'migration turns RAM saver off once'); assert.equal(S.addons.preferences['followers-and-household'], true); assert.equal(S.controls.keys.followers, 'KeyF'); assert.deepEqual(S.followers.party, []); assert.equal(S.rev, 5);
 // the real v0.8 save (guilds joined before the weapons were given, RAM saver on)
 const e7 = G.fromPacket(JSON.parse(fs.readFileSync(new URL('./saves/era7-mobs-and-weapons.json', import.meta.url), 'utf8'))); G.setState(e7); S = G.S;
 assert.equal(S.prefs.ramSaver, false); assert.equal(S.maxHp, 40, 'health from two guilds kept'); assert.deepEqual(S.followers.party, []); assert.equal(G.followersOn(), true);
 assert.equal(G.armoryWhy('redaxe'), ''); assert.equal(G.armoryWhy('twinfangs'), ''); assert.ok(G.takeGuildWeapon('redaxe').ok && G.takeGuildWeapon('twinfangs').ok); assert.equal(S.maxHp, 40, 'taking weapons changes no health');
 assert.ok(G.joinParty('tova')); G.advance(day); assert.equal(G.relDays('tova').actual, 1);
+
+// ---- v0.10: their own lines (8 + 4 kinship + 6 romance), varied damage ----
+S = fresh();
+for (const f of F.followers) { assert.equal(f.talk.join.length, 8, f.id + ' 8 join lines'); assert.equal(f.talk.kinship.length, 4); assert.equal(f.talk.romance.length, 6); for (const l of Object.values(f.talk).flat()) assert.doesNotMatch(l, /[\u2013\u2014]/, 'no dashes: ' + l); }
+for (const id of ['tova', 'orrin', 'ines', 'kaia']) G.joinParty(id);
+assert.equal(G.followerPool('tova').length, 8);
+S.markbook.met.tova.bond.kinship = true; assert.equal(G.followerPool('tova').length, 12);
+S.markbook.met.tova.bond.romance = true; assert.equal(G.followerPool('tova').length, 18);
+const seen = new Set(); for (let i = 0; i < 18; i++) seen.add(G.followerLine('tova')); assert.equal(seen.size, 18, 'every line is said once before repeating');
+const hits = new Set(); let crits = 0; for (let i = 0; i < 400; i++) { const h = G.followerDamage('kaia'); hits.add(h.dmg); if (h.crit) crits++; }
+assert.ok(hits.size >= 4, 'damage varies'); assert.ok(crits > 5 && crits < 120, 'some crits');
+assert.ok(G.followerDamage('tova', () => 0.5).dmg >= 3);
 console.log('Followers, Kinship and Romance tests passed.');

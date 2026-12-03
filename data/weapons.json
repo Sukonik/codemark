@@ -470,6 +470,84 @@
     "hint": "Kaia's romance quest"
    },
    "unique": true
+  },
+  {
+   "id": "rumor_knife",
+   "name": "Rumor Knife",
+   "family": "dagger",
+   "tier": "super",
+   "buff": "luck",
+   "color": "#b37ae8",
+   "source": {
+    "kind": "secret",
+    "hint": "A purple box in Emberwell"
+   },
+   "unique": true
+  },
+  {
+   "id": "tidebreaker",
+   "name": "Tidebreaker",
+   "family": "trident",
+   "tier": "super",
+   "buff": "stun",
+   "color": "#3aa8c0",
+   "source": {
+    "kind": "secret",
+    "hint": "A purple box in Saltby"
+   },
+   "unique": true
+  },
+  {
+   "id": "lanterns_pick",
+   "name": "Lantern Pick",
+   "family": "hammer",
+   "tier": "super",
+   "buff": "resist",
+   "color": "#e8c15a",
+   "source": {
+    "kind": "secret",
+    "hint": "A purple box in Cairn"
+   },
+   "unique": true
+  },
+  {
+   "id": "driftwood_staff",
+   "name": "Driftwood Staff",
+   "family": "staff",
+   "tier": "super",
+   "buff": "heal",
+   "color": "#c9a46a",
+   "source": {
+    "kind": "secret",
+    "hint": "A purple box on Isla Brisa"
+   },
+   "unique": true
+  },
+  {
+   "id": "coral_edge",
+   "name": "Coral Edge",
+   "family": "sword",
+   "tier": "super",
+   "buff": "thorns",
+   "color": "#e8707a",
+   "source": {
+    "kind": "secret",
+    "hint": "A purple box on Cayo Coral"
+   },
+   "unique": true
+  },
+  {
+   "id": "marisols_guard",
+   "name": "Marisol's Guard",
+   "family": "shield",
+   "tier": "super",
+   "buff": "resist",
+   "color": "#4fd0e0",
+   "source": {
+    "kind": "secret",
+    "hint": "A purple box in Port Marisol"
+   },
+   "unique": true
   }
  ],
  "guilds": [

@@ -87,6 +87,25 @@
    "perk": {},
    "perkText": "Expedition maps arrive in a later update",
    "crest": "guild:wayfinders"
+  },
+  {
+   "id": "ska_bards",
+   "name": "The Ska Bard Guild",
+   "kind": "bards",
+   "leader": "Maribel Riddim",
+   "base": "Port Marisol",
+   "blurb": "Horns, guitars and washboards. The guild teaches the off-beat, sells instruments, and sends bards to play for tips.",
+   "join": {
+    "gold": 80,
+    "skills": {},
+    "hint": "Open to anyone who can keep a beat"
+   },
+   "perk": {
+    "musicXp": 0.25
+   },
+   "perkText": "25% more Music XP",
+   "crest": "guild:ska_bards",
+   "stage": true
   }
  ]
 }

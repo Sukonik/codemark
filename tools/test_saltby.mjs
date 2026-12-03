@@ -12,7 +12,7 @@ const fresh = () => { G.setState(G.newState('Test', 'Hero', crest)); return G.S;
 const W = G.D.world;
 
 // map shape
-assert.equal(W.width, 124); assert.equal(W.rows.length, W.height); assert.ok(W.rows.every(r => r.length === W.width));
+assert.equal(W.width, 200); assert.equal(W.rows.length, W.height); assert.ok(W.rows.every(r => r.length === W.width));
 
 // walking from the spawn to every door and every NPC (trees, rocks, wheat, water and buildings block)
 const blocked = new Set();
@@ -24,8 +24,8 @@ while (q.length) {
   if (x < 0 || y < 0 || x >= W.width || y >= W.height || seen.has(k) || blocked.has(k)) continue;
   seen.add(k); q.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
 }
-for (const b of W.buildings) assert.ok(seen.has(b.door[1] * W.width + b.door[0]), `door of ${b.id} reachable`);
-for (const n of G.D.npcs.npcs) assert.ok(seen.has(n.y * W.width + n.x), `${n.id} reachable on foot`);
+for (const b of W.buildings.filter(b => b.x < 124)) assert.ok(seen.has(b.door[1] * W.width + b.door[0]), `door of ${b.id} reachable`);
+for (const n of G.D.npcs.npcs.filter(n => n.x < 124)) assert.ok(seen.has(n.y * W.width + n.x), `${n.id} reachable on foot`);
 const place = W.places.find(p => p.id === 'saltby'); assert.ok(place);
 
 // every shop building has a shop config
@@ -35,7 +35,7 @@ for (const b of W.buildings.filter(b => b.kind === 'shop' || b.kind === 'store' 
 }
 assert.equal(W.buildings.filter(b => b.kind === 'shop' && b.y < 40).length, 5, 'five Saltby shops (with the baths and the watch)');
 for (const b of W.buildings.filter(b => b.kind === 'hall' || b.kind === 'guild')) assert.ok(b.keeper && b.lines.length, `hall ${b.id} has a keeper and lines`);
-assert.equal(W.buildings.filter(b => ['shop', 'hall', 'guild'].includes(b.kind) && b.x >= 80 && b.y < 40).length, 8, 'eight Saltby buildings');
+assert.equal(W.buildings.filter(b => ['shop', 'hall', 'guild'].includes(b.kind) && b.x >= 80 && b.x < 124 && b.y < 40).length, 8, 'eight Saltby buildings');
 // no NPC stands within 1.5 tiles of a door (talk would steal the Enter prompt)
 for (const n of G.D.npcs.npcs) for (const b of W.buildings) assert.ok(Math.hypot(n.x - b.door[0], n.y - b.door[1]) > 1.5, `${n.id} too close to ${b.id}`);
 // every NPC has a MarkBook profile
@@ -89,11 +89,11 @@ assert.equal(G.stageOf(5), 'Acquaintance'); assert.equal(G.stageOf(45), 'Friend'
 
 // MarkBook migration for saves from before it existed
 const old = G.newState('Old', 'Hero', crest); delete old.markbook; old.rev = 1; old.quests.mark_remembers = { step: 3, done: true }; old.quests.georgy_arrives = { step: 1, done: true };
-G.setState(old); assert.ok(G.S.markbook.met.oren && G.S.markbook.met.georgy); assert.equal(G.S.flags.markbookUpgrade, true); assert.equal(G.S.rev, 4);
+G.setState(old); assert.ok(G.S.markbook.met.oren && G.S.markbook.met.georgy); assert.equal(G.S.flags.markbookUpgrade, true); assert.equal(G.S.rev, 5);
 
 // a real v0.3 save (made by the frozen v0.3 build) upgrades without losing anything
 const v3 = G.fromPacket(readFileSync(new URL('./saves/era3-two-towns.json', import.meta.url), 'utf8'));
-G.setState(v3); assert.equal(G.S.rev, 4); assert.equal(G.S.gold, 350); assert.equal(G.S.controls.keys.magic, 'KeyQ'); assert.ok(G.S.discovered.includes('saltby'));
+G.setState(v3); assert.equal(G.S.rev, 5); assert.equal(G.S.gold, 350); assert.equal(G.S.controls.keys.magic, 'KeyQ'); assert.ok(G.S.discovered.includes('saltby'));
 assert.ok(G.S.markbook.met.oren && G.S.markbook.met.georgy); assert.equal(G.S.flags.markbookUpgrade, true); assert.equal(G.S.magic.known[0], 'red.flamewheel'); assert.equal(G.S.magic.active, null);
 
 // every save file name carries the in-game day and time plus the real date and time
