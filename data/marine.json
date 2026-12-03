@@ -1,0 +1,104 @@
+{
+  "status": "draft-integration-rules-not-spawned",
+  "boat": {
+    "starter": {
+      "id": "starter_boat",
+      "name": "Saltby Skiff",
+      "price": 0
+    },
+    "upgrades": [
+      {
+        "id": "cutter",
+        "name": "Turquesa Cutter",
+        "materials": {
+          "logs": 16,
+          "plank": 12,
+          "stone": 4
+        },
+        "speedFactor": 1.25
+      },
+      {
+        "id": "reef_runner",
+        "name": "Reef Runner",
+        "materials": {
+          "logs": 24,
+          "plank": 18,
+          "stone": 6
+        },
+        "speedFactor": 1.4
+      }
+    ]
+  },
+  "mobs": [
+    {
+      "id": "foamy",
+      "name": "Foamies",
+      "base": "slime",
+      "hp": 7,
+      "damage": 2,
+      "speed": 38,
+      "xp": 18,
+      "reach": 22,
+      "window": "always",
+      "temperament": "hostile",
+      "killable": true,
+      "calmable": true
+    },
+    {
+      "id": "sea_serpent",
+      "name": "Sea Serpent",
+      "base": "troll",
+      "hp": 35,
+      "damage": 10,
+      "speed": 38,
+      "xp": 90,
+      "reach": 30,
+      "window": "night",
+      "temperament": "hostile",
+      "killable": true,
+      "calmable": true,
+      "habitat": "sea_cave"
+    },
+    {
+      "id": "mermaid",
+      "name": "Mermaid",
+      "window": "always",
+      "temperament": "neutral",
+      "killable": false,
+      "calmable": false,
+      "defeatGoldPct": 15,
+      "habitat": "reef"
+    },
+    {
+      "id": "giant_kraken",
+      "name": "Giant Kraken",
+      "hp": 70,
+      "damage": 20,
+      "speed": 30,
+      "calmSpeed": 8,
+      "xp": 180,
+      "reach": 40,
+      "window": "kraken",
+      "temperament": "timed",
+      "killable": true,
+      "calmable": false,
+      "habitat": "sunken_ship",
+      "max": 1
+    }
+  ],
+  "spell": {
+    "id": "white.calmwaters",
+    "name": "Calm Waters",
+    "mana": 25,
+    "cooldown": 30,
+    "durationMinutes": 120,
+    "radius": 140
+  },
+  "defeat": {
+    "goldPct": 10,
+    "mermaidGoldPct": 15,
+    "advanceMinutes": 120,
+    "checkpoint": "last_completed_overnight_sleep",
+    "fallback": "home"
+  }
+}
