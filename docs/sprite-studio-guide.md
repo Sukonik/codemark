@@ -49,3 +49,8 @@ Cole: use Copy Phaser Code for exact versioned recipe. For named NPCs, map varia
 3. For LPC generated assets retain selected layer attribution/license files. Do not copy GPL/share-alike material into original studio without an explicit compatibility review.
 4. Normalize PNG sheets to known frame dimensions, anchor, alpha, palette and timing. Keep source image, prompt, tool revision, credits and motion JSON in approved art intake. The studio currently exports procedural recipes only; external-sheet ingestion is a planned adapter, not implemented here.
 5. Verify actual browser rendering at 26x36/42x42 actor scale, inspect animation and orientation, run saves test, preserve immutable releases. No external tools or dependencies installed by this release.
+
+
+## v4 Royal Bestiary (planned)
+
+The owner is reviewing v3. Next candidate release focuses on differentiated monster families, mini mobs, elite variants and bosses, with a lightweight seeded renderer and optional reviewed external artwork pipeline. See [Part 4 of the Design Resource Library](design-resource-library.md#part-4--monster-mob-and-boss-generation-studio-v4-candidates) for all six new references, licensing gates and proposed acceptance criteria. SpriteCook's Codex plugin is an external authoring option requiring separate installation/authentication; do not install it into GitHub Pages or expose credentials. ZzSprite and zfedoran are mini-generation references; Dragonboon/Godot are morphology and PNG export references. Preserve v1-v3 and current game behavior. V4 is a proposal, not implemented or deployed.

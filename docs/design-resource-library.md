@@ -165,6 +165,30 @@ Start with isolated test scenes and asset previews, not wholesale replacement. C
 
 Use LPC for modular authoring ideas and licensed optional exports, Dotomata for reproducible pixel sprites, and Sprite Forge for higher-fidelity motion experiments. Neither AI pipeline is installed in the live browser studio. Review third-party code and pin a revision before running. Do not publish provider credentials. Keep original v1/v2 art engines unchanged.
 
-## Part 4 and onward
+## Part 4 | Monster, mob and boss generation (Studio v4 candidates)
+
+Owner-supplied December 4, 2026. Planned for v4 while the owner reviews v3. These are references and evaluation candidates, not approved dependencies or a released v4.
+
+| Resource | Potential use | Licensing / requirements |
+|---|---|---|
+| **[SpriteCook](https://github.com/SpriteCook)** | Asset ecosystem for higher-quality original creature concepts, coherent sprites, animations and regional packs. Cross-reference the free asset collection in Part 2. | Verify each repository and asset license; hosted generation terms and quotas separately. |
+| **[SpriteCook Codex plugin](https://github.com/SpriteCook/codex-plugin)** | Priority authoring experiment for Codex: generate and refine monster/boss assets using the hosted SpriteCook MCP and bundled skills. | MIT plugin metadata; requires separate Codex installation and SpriteCook OAuth. Hosted service access, pricing and output rights not verified. Review installation scripts before executing; never publish credentials. |
+| [ZzSprite](https://github.com/KilledByAPixel/ZzSprite) | Seeded symmetric miniature sprites, shape/color mutation, limited palettes, PNG sheet export. Useful for tiny dungeon critters, insects, familiars, humorous minis and icons. [Live demo](https://killedbyapixel.github.io/ZzSprite/). | MIT repository metadata; evaluate independently, no runtime installation yet. |
+| [Pixel Sprite Generator](https://github.com/zfedoran/pixel-sprite-generator) | Mask-based JavaScript procedural minis; adapt seed/mask concepts for lightweight silhouettes, swarms and icon variants. | MIT repository metadata; inspect chosen revision. |
+| **[Pixel Sprite Monster Generator](https://github.com/Dragonboon/pixel-sprite-monster-generator)** | Strong morphology reference: biped, quadruped, insectoid, slime, winged, golem and spirit families; seeded proportions, moods, palettes, silhouette repair and batch generation. PNG and reproducible metadata export. | MIT repository metadata; upstream README describes Godot 4.7. Use isolated authoring/export or independently implement compatible concepts for Phaser; do not add Godot to browser runtime. |
+| [Godot Asset Library entry 3535](https://godotengine.org/asset-library/asset/3535) | Related Godot port of deep-fold's pixel sprite generator; useful to compare releases and prototype exports. | Listing states MIT, version 1.0.2 for Godot 4.4, March 4, 2025. Verify exact source revision and compatibility; do not assume identical to the current repository. |
+
+### Proposed v4: Royal Bestiary
+
+- Preserve all v1-v3 renderer semantics, saved recipes, especially the eight successful v2 slime designs, and existing NPC/mob IDs. Keep v3 as latest until a separate v4 is approved and verified.
+- Organize by creature family first, then normal mobs, elite variants, bosses and minis. Suggested families: slimes, trolls, monkeys/apes, wolves, dragons, golems, spiders/insects, bats, spirits and marine creatures. Distinguish anatomy, silhouette, size, color and signature features; not just recolors.
+- Add optional anatomy controls (horns, wings, tail, limbs, armor, eye shape, elemental effects) where meaningful, with deterministic recipes, palette controls, preview at actual in-game scale, names, saved generations and copyable Phaser code. Keep minibestiary separate from detailed heroes/bosses.
+- Explore three authoring paths: native lightweight seeded generation, external AI-assisted approved master art (SpriteCook/Dotomata/Agent Sprite Forge), and reviewed external PNG sheets. Start with original art and a narrow comparison: one troll, monkey, wolf, dragon and a mini; one large boss (Kraken). External import is a proposed adapter, not implemented.
+- Use stable foot/pivot anchors, transparent frames, explicit frame dimensions and action timing. Prioritize idle, walk, attack, hurt and optional boss telegraph; actual gameplay hitboxes, AI, rarity and stats stay in game data. Avoid duplicate baked weapons/effects. Maintain browser and mobile performance, reuse cached textures, no remote API required during play.
+- Keep provenance (source URL, pinned revision, prompt/seed, chosen assets, credits/license, export manifest) and review redistribution/commercial rights before any commit. Validate frames, bounds, transparency, animation continuity, actual browser display, Phaser registration and save compatibility. No live game changes or third-party asset binaries in this intake.
+
+[See the Studio guide](sprite-studio-guide.md#v4-royal-bestiary-planned).
+
+## Part 5 and onward
 
 Reserved for additional links and evaluation notes. Keep the collection in this same index.
