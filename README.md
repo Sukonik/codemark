@@ -9,6 +9,7 @@
   <a href="https://github.com/Sukonik/RubyPlotLab">Lore (RubyPlotLab)</a> ·
   <a href="#development-guide"><b>Development Guide</b></a> ·
   <a href="docs/concept-gallery.md">Concept Gallery</a> ·
+  <a href="#design--development-resource-library"><b>Design Resources</b></a> ·
   <a href="#markbook-characters-and-relationships-v03-proposal"><b>MarkBook</b></a> ·
   <a href="#secondary-crest-and-banner-allegiance-planned">Secondary Crest</a> ·
   <a href="#addons-optional-world-expansions-planned"><b>AddOns</b></a> ·
@@ -654,6 +655,14 @@ python3 -m http.server 8000   # open http://localhost:8000
 3. Freeze it: `python3 tools/snapshot_version.py v0.3 --name "Smithing"`.
 4. Fill in `versions/versions.json`, add screenshots under `docs/screenshots/v0.3/`, and add a row to the table above.
 5. Commit and push, then put the commit link in the table. GitHub Pages publishes it. Tagging the commit (`git tag v0.3 && git push --tags`) is optional.
+
+## Design & Development Resource Library
+
+[**Browse the resource library (Part 1)**](docs/design-resource-library.md) · [UI and HUD](docs/design-resource-library.md#ui-ux-and-game-engine) · [Lighting and Lumen](docs/design-resource-library.md#lighting-shadows-and-lumen)
+
+A living collection of free/open-source libraries, asset directories, paid design references and experiments for optional refinement releases such as v0.11.1, v0.11.2, v0.11.3, and future v0.12.1 to v0.12.3. Review UI, UX, characters, mobs, animation, lighting, environments and performance in increments when useful, without displacing existing content milestones. Preserve the flatter, readable Royal UI and Phaser-based architecture.
+
+Part 1 includes HUD/menu inspiration, Phaser, medieval asset directories and raycasting/visibility techniques. **PIXI Lights and Shadows** is a priority evaluation reference; **Illuminated** is another owner favorite for Lumen's LED-like light. Resources are not approved dependencies or assets: verify compatibility, licensing and performance before adoption. More links will be added to the same library.
 
 ## Development Guide
 
