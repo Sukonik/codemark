@@ -36,6 +36,7 @@ on((type, i) => {
   if (type === 'deed') logEvent(`Deed earned: ${i.name}`);
   if (type === 'crest-award' && !i.deed) logEvent(`Crest earned: ${i.name}`);
   if (type === 'manager') logEvent(i.keep >= 0 ? `Brewery dawn report: kept ${i.keep} gold (${i.made} ale sold)` : `Brewery restocked grain for ${-i.keep} gold`);
+  if (type === 'invest') logEvent(`Dawn: your investments paid ${i.gold} gold`);
   if (type === 'contract') logEvent(`Hilde paid ${i.gold} gold for ${i.ale} ale`);
 });
 
@@ -68,7 +69,9 @@ function defaults() {
     dropPity: 0,
     chests: {},
     enchants: {},
-    gear: { armor: null, jewelry: null },
+    gear: { armor: null, jewelry: null, mask: null },
+    status: { poison: 0 },
+    invest: {},
     gearOwned: [],
     buffs: {},
     prefs: { ramSaver: false, batterySaver: false },
@@ -248,6 +251,7 @@ export function recruitWhy(id) {             // why this person cannot join righ
   if (!S.markbook.met[id]) return 'You have not met them yet';
   if (n.quest && !S.quests[n.quest]?.done) return `Finish their trial first (${quest(n.quest)?.title || n.quest})`;
   if (isActive(id)) return 'Already with you';
+  if (f.exclusive) { const other = partyIds().find(o => o !== id && followerDef(o)?.exclusive === f.exclusive); if (other) return `${n.name} does not travel with ${npcInfo(other).name}. Ask ${npcInfo(other).name} to wait at home first`; }
   if (partyIds().length >= followerCap()) return `Your party is full (${partyIds().length}/${followerCap()})`;
   return '';
 }
@@ -307,7 +311,7 @@ export function offerBond(id, kind) {
   if (kind === 'kinship') { m.bond.kinship = true; m.bond.kinshipDay = S.time.day; logEvent(`Kinship sealed with ${n.name}`); }
   else {
     m.bond.romance = true; m.bond.romanceDay = S.time.day; m.affection = 100;   // the ring is the one ceremony that lifts affection to the top
-    S.followers.quests[def.quest.id] = S.followers.quests[def.quest.id] || { step: 0, done: false, claimed: false };
+    if (def.quest) S.followers.quests[def.quest.id] = S.followers.quests[def.quest.id] || { step: 0, done: false, claimed: false };
     logEvent(`Romance sealed with ${n.name}`);
   }
   emit('followers'); checkDeeds(); autosave();
@@ -372,8 +376,8 @@ export function acceptRomanceQuest(id) {
 }
 export function findCache(cacheId) {          // called when the player searches a cache in the world
   for (const f of FD().followers) {
-    const q = f.quest, st = S.followers.quests[q.id];
-    if (q.cache === cacheId && st?.step === 1) { give(q.item, 1); st.step = 2; logEvent(`Found ${q.itemName}`); emit('followers'); autosave(); return q; }
+    const q = f.quest, st = q && S.followers.quests[q.id];
+    if (q && q.cache === cacheId && st?.step === 1) { give(q.item, 1); st.step = 2; logEvent(`Found ${q.itemName}`); emit('followers'); autosave(); return q; }
   }
   return null;
 }
@@ -520,6 +524,8 @@ export const ownedPlot = id => S.land.plots[id];
 export function placeOfTile(tx, ty) {
   return (D.world.places || []).find(pl => { const [x0, y0, x1, y1] = pl.rect; return tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1; })?.id || null;
 }
+// A town or camp (where monsters never go). Wild places, like the Gloomwild, are named regions where they do.
+export function townOfTile(tx, ty) { const p = (D.world.places || []).find(pl => { const [x0, y0, x1, y1] = pl.rect; return tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1; }); return p && !p.wild ? p.id : null; }
 export const placeNow = () => placeOfTile(Math.floor(S.pos.x / 32), Math.floor(S.pos.y / 32));
 export const plotsHere = () => (D.land?.plots || []).filter(p => p.place === placeNow());
 // Combat guild perks only work while you wield that guild's own weapon. Trade guild perks always work.
@@ -634,7 +640,7 @@ export const asBuff = x => typeof x === 'string' ? { kind: x } : x;
 export function activeBuffs() {
   const out = [], w = equippedWeapon();
   if (w.buff) { const b = asBuff(w.buff), lv = enchantLevel(w.id); out.push({ from: w.name, ...b, level: lv, v: buffValue(b, lv), name: buffName(b), text: buffText(b, lv) }); }
-  for (const slot of ['armor', 'jewelry']) {
+  for (const slot of ['armor', 'jewelry', 'mask']) {
     const id = S.gear[slot], g = id && gearDef(id), b = id && S.buffs[id]; if (!g || !b) continue;
     const lv = enchantLevel(id); out.push({ from: g.name, ...b, level: lv, v: buffValue(b, lv), name: buffName(b), text: buffText(b, lv) });
   }
@@ -720,6 +726,26 @@ export function rollLoot(table, rnd = Math.random, extra = 0) {
   if (e.kind === 'gold') return { kind: 'gold', n: between(e.n || [5, 15], rnd) };
   if (e.kind === 'gear') { const l = D.gear.gear; return { kind: 'gear', id: l[Math.floor(rnd() * l.length)].id }; }
   return { kind: 'gold', n: 5 };
+}
+// ---------- v0.11 the Gloomwild: poison, the Filter Mask, shrines and food thieves ----------
+export const hasFilter = () => { const id = S.gear?.mask, g = id && gearDef(id); return !!g?.stat?.filter; };
+const POISON_CAP = 9;
+// Poison is a count of ticks left. Each tick costs 1 health but never the last point, and the Antidote buff skips some ticks.
+export function addPoison(n) { S.status.poison = Math.min(POISON_CAP, (S.status.poison || 0) + Math.max(1, Math.round(n * (1 - Math.min(0.8, buffTotal('poisonResist') / 100))))); }
+export function poisonTick(rnd = Math.random) {
+  if (!(S.status.poison > 0)) return 0;
+  S.status.poison--;
+  if (rnd() < Math.min(0.8, buffTotal('poisonResist') / 100)) return 0;
+  const dmg = Math.min(1, S.hp - 1); if (dmg > 0) S.hp -= dmg; return dmg;
+}
+export const curePoison = () => { const had = S.status.poison > 0; S.status.poison = 0; return had; };
+// A black bear that wins takes every bite of food you carry (anything you can eat to heal).
+export function loseFood() { let n = 0; for (const id of Object.keys(S.inv)) if (item(id)?.use?.heal) { n += S.inv[id]; delete S.inv[id]; } if (n) { logEvent(`A black bear ate ${n} of your food`); emit('inv'); } return n; }
+export const markShrines = () => D.world.markShrines || [];
+export function learnShrine(id) {
+  const sh = markShrines().find(x => x.id === id); if (!sh) return 'none';
+  if (!S.magic.entries.includes(sh.spell)) S.magic.entries.push(sh.spell);
+  const r = learnSpell(sh.spell); if (r === 'ok') S.magic.active ||= sh.spell; return r;
 }
 export function claimLoot(l) {
   if (l.kind === 'weapon') { const r = giveWeapon(l.id); return { ...l, ...r, label: r.dup ? `${weaponDef(l.id).name} again: +${r.gold} gold` : `Found: ${weaponDef(l.id).name}` }; }
@@ -905,9 +931,32 @@ function runManager(b) {
   b.ledger = { day: S.time.day, made, revenue, cost, cut, keep };
   emit('manager', b.ledger); emit('gold'); checkDeeds();
 }
+// ---- v0.11: back a friend's business and get paid every dawn (data/businesses.json investments) ----
+export const investments = () => D.biz?.investments || [];
+export const investmentFor = npcId => investments().find(i => i.npc === npcId);
+export const invested = id => !!S.invest?.[id];
+export function investWhy(id) {
+  const i = investments().find(x => x.id === id); if (!i) return 'Not an investment';
+  if (invested(id)) return 'Already backing them';
+  if (S.gold < i.cost) return `You need ${i.cost} gold (you have ${S.gold})`;
+  return '';
+}
+export function invest(id) {
+  const why = investWhy(id); if (why) return { ok: false, msg: why };
+  const i = investments().find(x => x.id === id);
+  S.gold -= i.cost; S.invest[id] = { since: S.time.day };
+  logEvent(`Backed ${i.name} for ${i.cost} gold (${i.daily} gold a day)`); emit('gold'); autosave();
+  return { ok: true, msg: `You back ${i.name}. ${i.daily} gold arrives every dawn.` };
+}
+function investIncome() {
+  let g = 0; for (const i of investments()) if (S.invest?.[i.id]) g += i.daily;
+  if (!g) return;
+  S.gold += g; S.stats.earned += g; emit('invest', { gold: g }); emit('gold');
+}
 function dawn() {
   followerDawn();
   stallIncome();
+  investIncome();
   const b = S.biz.brewery;
   if (S.owns.brewery && b.manager) return runManager(b);
   if (S.owns.brewery && b.upgrades.includes('contract') && b.ale > 0) {
@@ -968,6 +1017,7 @@ export function met(c) {
     case 'weaponKills': { const wk = S.stats.weaponKills || {}; return (c.families || [c.family]).every(f => (wk[f] || 0) >= c.count); }
     case 'quest': return !!S.quests[c.id]?.done;
     case 'spell': return S.magic.known.includes(c.id);
+    case 'allSpells': return (c.ids || []).every(id => S.magic.known.includes(id));
     case 'guild': return !!S.guilds[c.id];
     case 'plots': return Object.keys(S.land.plots).length >= c.count;
     case 'built': return Object.values(S.land.plots).some(p => p.done && (!c.id || p.bp === c.id));

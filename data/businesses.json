@@ -717,6 +717,124 @@
    "forge": true,
    "keeper": "Jarek's cousin Ottoline",
    "greeting": "Saltglass blades, tempered in the tide. Bring coin and a story."
+  },
+  "gloom_outpost": {
+   "keeper": "Dr. Brightwater",
+   "greeting": "Welcome to the Outpost. Mind the specimens, wipe your boots, and do not feed the pixy. We are studying how the Gloomwild works, and so far the answer is 'angrily'.",
+   "buys": [
+    "gel",
+    "ore",
+    "logs"
+   ],
+   "sells": [
+    {
+     "id": "o_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "o_stew",
+     "name": "Field stew (full heal)",
+     "price": 9,
+     "heal": 999
+    },
+    {
+     "id": "o_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A hammock under the awning",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "The hammock loft, torches lit",
+     "kind": "night",
+     "fee": 5,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "gloom_hut": {
+   "keeper": "Fern",
+   "greeting": "Hey, friend. Sit. Soak. The spring's warm, the hammock's free of bugs, mostly, and nobody here is in a hurry. That is the whole business model.",
+   "buys": [
+    "honey",
+    "logs"
+   ],
+   "sells": [
+    {
+     "id": "f_tea",
+     "name": "Leaf tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "f_salve",
+     "name": "Green salve (full heal)",
+     "price": 10,
+     "heal": 999
+    },
+    {
+     "id": "f_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "bath",
+     "name": "The spring pool",
+     "kind": "bath",
+     "fee": 6,
+     "blurb": "A long soak. Restores your mana."
+    },
+    {
+     "id": "night",
+     "name": "A hammock by the torches",
+     "kind": "night",
+     "fee": 4,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
   }
- }
+ },
+ "investments": [
+  {
+   "id": "fern_garden",
+   "npc": "fern",
+   "name": "Fern's Leaf Garden",
+   "cost": 240,
+   "daily": 8,
+   "blurb": "Medical plants, grown deep in the Gloomwild. Back him with 240 gold and he sends you 8 gold every morning.",
+   "pitch": [
+    "Okay, so, I grow leaf that closes wounds and calms bellyaches. People pay. The trouble is, I need a second trellis and a rain barrel and some very patient dirt.",
+    "Back me with 240 gold and I will send you 8 gold every single morning. Not a loan. A friendship with a dividend."
+   ],
+   "thanks": [
+    "Whoa. Okay. You are officially my favourite person this week. The trellis is going up tomorrow.",
+    "Look for the coins at dawn. If a coin is ever late, it is because a monkey stole it, and I will personally apologise to you."
+   ],
+   "later": "The garden is doing great. Eight coins a day, like we said. Tell the leaf I said hi."
+  }
+ ]
 }

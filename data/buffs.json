@@ -28,7 +28,7 @@
   },
   "poisonResist": {
    "name": "Antidote",
-   "text": "Take {v}% less poison damage (poison arrives in a later update)",
+   "text": "Take {v}% less poison damage",
    "base": 10,
    "step": 5,
    "max": 80,

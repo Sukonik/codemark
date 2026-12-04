@@ -741,6 +741,32 @@
    },
    "blurb": "Spins out and back, and the blow rings through the crowd.",
    "color": "#6fc0ff"
+  },
+  {
+   "id": "rotbane_bow",
+   "name": "Rotbane Bow",
+   "family": "bow",
+   "tier": "super",
+   "buff": "poisonResist",
+   "color": "#7fbf5a",
+   "source": {
+    "kind": "secret",
+    "hint": "A purple box in the Gloomwild"
+   },
+   "unique": true
+  },
+  {
+   "id": "moss_halberd",
+   "name": "Mossglass Spear",
+   "family": "spear",
+   "tier": "super",
+   "buff": "luck",
+   "color": "#5fa08a",
+   "source": {
+    "kind": "secret",
+    "hint": "A purple box in the Gloomwild"
+   },
+   "unique": true
   }
  ],
  "guilds": [

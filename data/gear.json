@@ -105,6 +105,18 @@
     "kind": "quest",
     "hint": "Ines's romance quest"
    }
+  },
+  {
+   "id": "filter_mask",
+   "name": "Filter Mask",
+   "slot": "mask",
+   "tier": "ok",
+   "price": 120,
+   "stat": {
+    "filter": 1
+   },
+   "color": "#6a8a5a",
+   "note": "Filters the spore air of the Gloomwild, so the haze no longer poisons you."
   }
  ]
 }

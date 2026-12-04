@@ -39,7 +39,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.10.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.11) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.11** The Gloomwild | 2026-12-04 | A vast toxic jungle: 18 mobs, poison and the Filter Mask, 4 combat mark shrines, two inn huts, four new characters | [Play](https://sukonik.github.io/codemark/versions/v0.11/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11/m/) | COMMIT |
 | **v0.10.5** Ranger Balance and Weapon Badges | 2026-12-04 | Bow and axe balance, a Crest Box badge for each weapon family, Ranger badge | [Play](https://sukonik.github.io/codemark/versions/v0.10.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.5/m/) | [7ae6948](https://github.com/Sukonik/codemark/tree/7ae6948) |
 | **v0.10.4** Ranger Weapon Update | 2026-12-04 | Slingshot and Throwing Axe, longer-reaching bows, six unique-effect bows | [Play](https://sukonik.github.io/codemark/versions/v0.10.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.4/m/) | [d1a64c9](https://github.com/Sukonik/codemark/tree/d1a64c9) |
 | **v0.10.3** Lamp, Follower Settings and Boat Button | 2026-12-04 | Lamp page (Soft or Simple light, Reset), follower distance and talk settings, Boat button by the water | [Play](https://sukonik.github.io/codemark/versions/v0.10.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.3/m/) | [42dce8d](https://github.com/Sukonik/codemark/tree/42dce8d) |
@@ -59,6 +60,16 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.11 · The Gloomwild
+
+<table><tr>
+<td><img src="docs/screenshots/v0.11/jungle-spore.jpg" alt="The spore haze in the Deep Rot" width="420"></td>
+<td><img src="docs/screenshots/v0.11/research-outpost.jpg" alt="The Research Outpost at night" width="420"></td>
+</tr><tr>
+<td><img src="docs/screenshots/v0.11/mark-spells.jpg" alt="The new mark spells" width="420"></td>
+<td><img src="docs/screenshots/v0.11/jungle-phone.jpg" alt="The jungle on a phone" width="220"></td>
+</tr></table>
 
 ### v0.10.5 · Ranger Balance and Weapon Badges
 
@@ -516,6 +527,24 @@ Three distance weapons, each aimed for you at the nearest enemy in range. **Bows
 
 Both new weapons are sold at the forges like the other starter weapons, and each has Epic and Super versions that turn up in drops and chests. **Six new bows have unique effects** (wand effects are a good candidate for a later update): Emberstring (burn), Twinstring (a second arrow), Skewerbow (pierces to the enemy behind), Sunburst Bow (splash), Stormstring (chain lightning) and Moonlit Recurve (slows the target). The Ricochet Sling, Hailstorm Sling, Cinderhawk and Stormcleaver bring chain, multishot, burn and splash to the other two families. Effects are listed on each weapon in Menu > Gear > Weapons. Names and numbers are draft until Nate reviews them.
 
+## The Gloomwild (v0.11)
+
+All names, numbers and characters in this section are **DRAFT** until Nate reviews them.
+
+**Getting there.** Walk south out of Cairn through the Mine Gate road. The jungle is about 127 by 64 tiles, far bigger than any town. The **Edge** (north half) is mild; the **Deep Rot** (dark floor) has spore haze. Roads and camps are clear air and safe.
+
+**Poison.** Breathing the Deep Rot slowly poisons you (a skull shows by your health). Poison ticks but never kills; it clears at a camp, a hut, a town, or when you faint. A **Filter Mask** (Mask slot in the Gear sheet, sold at forges, also found in chests) stops it. Calla can cure it too.
+
+**Mobs.** Common: Spore Slime, Horned Beetle, Creepy Moth, Goober Goblin, Jungle Dog, Evil Pixy, Green Monkey, Spider Monkey. Epic wanderers (Deep Rot): Velociraptor, Saber Cat, Thornback Boar, Mire Crocodile. Super mobs leave their caves at set hours: Dire Wolf (howls cut your damage), Grand Spider (webs you; fire frees you), Black Bear (if it beats you it takes your food), Jungle Centaur (fast), Mossback Ogre (stomps), Canopy Wyvern.
+
+**Mark shrines (combat spells).** Frost: Ice Shot. Tide: Water Barrier. Storm: Thunder Clap. Steel: Steel Claw (a timed bonus on your weapon, best against super mobs). Learn all four for a Crest Box award.
+
+**Plants.** Jungle trees, vines and brush all give logs. Buzzstone rocks sit in the Edge and the Deep Rot. 8 chests and 2 purple boxes are hidden here.
+
+**The huts (inns).** *The Research Outpost* near the Edge and *Fern's Hut* deep in the jungle by the Gate road: hammocks, torches, rest and sleep, and at Fern's an outdoor spring pool that restores mana.
+
+**New characters (proposed, DRAFT).** Dr. Ignatius Brightwater (field scientist), **Calla Ferreira** (medical researcher; follower medic who heals and clears poison), **Odessa Lowell** (animal and mob researcher; follower slingshot scout), **Fern Delacroix** (herbalist). Only one of Calla and Odessa can travel with you at a time. Fern asks you to back his Leaf Garden: **240 gold, then 8 gold every dawn**. He also points the way to the Gate road toward Kingdom 1 (the gate itself comes in v0.11.2).
+
 ## Weapon badges (v0.10.5)
 
 Every weapon family has its own badge in the Crest Box (Menu > Hero > Crests, Combat Crests). Land the finishing blow on **25 foes** with a weapon to earn its badge: Swordhand, Greatblade, Twin Blades, Bowman, Staffbearer, Sparkcaller, Spearhead, Shieldwall, Axebearer, Hammerfall, Quiet Hand, Tidehand, Stone Slinger and Axe Thrower. Win 25 with each of the bow, slingshot and throwing axe for the **Ranger** badge. Kills by followers, spells and fists do not count, and counting starts from v0.10.5 (older saves start at zero). Burn kills count for the weapon that lit the fire.
@@ -562,7 +591,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.10.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.11). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

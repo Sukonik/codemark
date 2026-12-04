@@ -269,6 +269,104 @@ SEA_CHESTS = [   # four per island, away from doors, people and plots
 for c in SEA_CHESTS: rect(c["x"], c["y"], c["x"], c["y"], ".")
 rect(139, 56, 141, 56, "=")
 
+# ---- v0.11 The Gloomwild: the Rot, south of Cairn, through the Mine Gate road ----
+# Rows are appended at the bottom (the map grows taller, never reshaped), with its own seed.
+# New tiles: j jungle floor, k dark Deep Rot floor, J jungle tree, V vine wall, B canopy bush. All three plants drop logs.
+import math
+EXT5 = 70
+rnd5 = random.Random(29)
+OLD_H5 = H
+for _ in range(EXT5):
+    g.append(["H"] * W)
+H += EXT5
+GX0, GY0, GX1, GY1 = 34, 80, 160, 143          # the jungle bowl
+EDGE_END = 100                                    # rows above are the Edge, below the Deep Rot
+rect(GX0, GY0, GX1, GY1, "j")
+clear(92, 75, 96, 79, ".")                       # open the Cairn cliffs where the road leaves town
+road = set()
+for y in range(74, EDGE_END + 1):
+    road.update([(94, y), (95, y)])
+for y in range(EDGE_END + 1, 141):                # the Gate road winds south through the Deep Rot
+    cx = 94 + int(round(6 * math.sin(y / 7.0)))
+    road.update([(cx, y), (cx + 1, y)])
+camps = [("gloom_edge_camp", "Edge Camp", [88, 82, 100, 89], (94, 86)), ("gloom_deep_camp", "Deep Camp", [88, 116, 100, 123], (94, 119))]
+shrines5 = [
+    {"id": "ms_frost", "name": "Frost Mark Shrine", "x": 52, "y": 108, "spell": "red.iceshot", "tint": "#9fd8ff"},
+    {"id": "ms_tide", "name": "Tide Mark Shrine", "x": 136, "y": 108, "spell": "red.waterbarrier", "tint": "#5fc8c0"},
+    {"id": "ms_storm", "name": "Storm Mark Shrine", "x": 52, "y": 134, "spell": "red.thunderclap", "tint": "#ffe46a"},
+    {"id": "ms_steel", "name": "Steel Mark Shrine", "x": 140, "y": 134, "spell": "red.steelclaw", "tint": "#c9d2da"},
+]
+caves5 = [   # [id, name, x, y, mouth]  caves sit in the cliff wall; the mouth is the open floor tile in front
+    ("fang_den", "The Fang Den", 32, 98, (34, 99)),
+    ("bear_hollow", "Bear Hollow", 161, 98, (160, 99)),
+    ("canopy_crag", "Canopy Crag", 66, 78, (67, 80)),
+    ("glade_gate", "Glade Gate", 32, 124, (34, 125)),
+    ("mossback_rock", "Mossback Rock", 161, 126, (160, 127)),
+    ("silk_hollow", "Silk Hollow", 92, 144, (93, 143)),
+]
+GLOOM_CHESTS = [
+    {"id": "ch_gloom_1", "x": 60, "y": 86}, {"id": "ch_gloom_2", "x": 128, "y": 90}, {"id": "ch_gloom_3", "x": 76, "y": 106}, {"id": "ch_gloom_4", "x": 114, "y": 104},
+    {"id": "ch_gloom_5", "x": 58, "y": 122}, {"id": "ch_gloom_6", "x": 130, "y": 122}, {"id": "ch_gloom_7", "x": 74, "y": 138}, {"id": "ch_gloom_8", "x": 116, "y": 138},
+]
+GLOOM_BOXES = [(40, 86), (154, 137)]
+gloom_huts = [   # two simple huts (hammock, outdoor spring) with torches. yard = the safe clearing around each.
+    {"id": "gloom_outpost", "name": "The Research Outpost", "kind": "shop", "x": 104, "y": 90, "w": 5, "h": 4, "roof": "#5c6b3a", "door": [106, 94], "yard": [101, 87, 111, 97]},
+    {"id": "gloom_hut", "name": "Fern's Hut", "kind": "shop", "x": 101, "y": 128, "w": 5, "h": 4, "roof": "#3f6b55", "door": [103, 132], "yard": [98, 125, 108, 135]},
+]
+HUT_LAMPS = [[104, 95], [108, 95], [101, 133], [105, 133], [99, 131]]
+HUT_FIRES = [[110, 93], [107, 134]]
+keep = set()                                       # tiles that must stay open: spots, camps, trails
+def keep_rect(x0, y0, x1, y1):
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1): keep.add((x, y))
+for c in camps: keep_rect(*c[2])
+for hb in gloom_huts: keep_rect(*hb["yard"])
+for c in GLOOM_CHESTS: keep_rect(c["x"] - 1, c["y"] - 1, c["x"] + 1, c["y"] + 1)
+for (bx, by) in GLOOM_BOXES: keep_rect(bx - 1, by - 1, bx + 1, by + 1)
+for sh in shrines5: keep_rect(sh["x"] - 2, sh["y"] - 2, sh["x"] + 3, sh["y"] + 3)
+for (_i, _n, cx, cy, m) in caves5: keep_rect(m[0] - 1, m[1] - 1, m[0] + 1, m[1] + 1)
+def trail(a, b):                                   # a 2 wide, slightly bent path so nothing is walled in
+    (x0, y0), (x1, y1) = a, b
+    x, y = x0, y0
+    while (x, y) != (x1, y1):
+        if abs(x1 - x) > abs(y1 - y) or (abs(x1 - x) == abs(y1 - y) and rnd5.random() < 0.5): x += 1 if x1 > x else -1
+        else: y += 1 if y1 > y else -1
+        for dx in (0, 1):
+            for dy in (0, 1): keep.add((x + dx, y + dy))
+hubs = [(94, 98), (94, 112), (94, 128)]
+trail((104, 96), (96, 96)); trail((103, 134), (97, 134))   # the huts open onto the Gate road
+for c in GLOOM_CHESTS: trail((c["x"], c["y"]), min(hubs, key=lambda h: abs(h[0] - c["x"]) + abs(h[1] - c["y"])))
+for (bx, by) in GLOOM_BOXES: trail((bx, by), min(hubs, key=lambda h: abs(h[0] - bx) + abs(h[1] - by)))
+for sh in shrines5: trail((sh["x"] + 1, sh["y"] + 3), min(hubs, key=lambda h: abs(h[0] - sh["x"]) + abs(h[1] - sh["y"])))
+for (_i, _n, cx, cy, m) in caves5: trail(m, min(hubs + [(94, 84)], key=lambda h: abs(h[0] - m[0]) + abs(h[1] - m[1])))
+for y in range(GY0, GY1 + 1):                     # plants and dark floor
+    for x in range(GX0, GX1 + 1):
+        if (x, y) in keep or (x, y) in road: continue
+        deep = y > EDGE_END
+        r = rnd5.random()
+        # plants are real sprites (each one is a draw), so the density is kept modest; the Deep Rot gets its gloom from a darker floor tile (k) instead
+        if r < (0.17 if deep else 0.11): g[y][x] = "J"
+        elif r < (0.20 if deep else 0.13): g[y][x] = "V"
+        elif r < (0.26 if deep else 0.18): g[y][x] = "B"
+        elif r < 0.42: g[y][x] = "k" if deep else ","
+        elif deep: g[y][x] = "k"
+for (x, y) in road: g[y][x] = ":"
+for hb in gloom_huts:
+    x0, y0, x1, y1 = hb["yard"]; rect(x0, y0, x1, y1, "j")
+    rect(hb["x"], hb["y"], hb["x"] + hb["w"] - 1, hb["y"] + hb["h"] - 1, ".")
+buildings += [{k: v for k, v in hb.items() if k != "yard"} for hb in gloom_huts]
+for c in camps:
+    x0, y0, x1, y1 = c[2]; rect(x0, y0, x1, y1, "j"); rect(x0 + 5, y0 + 2, x0 + 7, y0 + 4, "P")
+    camp_tents.append({"x": x0 + 1, "y": y0 + 1, "w": 3, "h": 2, "color": "#3f5a43"}); camp_tents.append({"x": x1 - 3, "y": y0 + 1, "w": 3, "h": 2, "color": "#5a3f2a"})
+for (_i, _n, cx, cy, m) in caves5: rect(m[0], m[1], m[0], m[1], "j")
+for (cx, cy, n) in [(62, 104, 8), (118, 130, 8), (96, 108, 6)]:   # buzzstone seams (the Gloomwilds mining bonus)
+    for _ in range(n):
+        x, y = cx + rnd5.randint(-3, 3), cy + rnd5.randint(-2, 2)
+        if (x, y) not in keep and (x, y) not in road and g[y][x] in "j,kJVB": g[y][x] = "R"
+for c in GLOOM_CHESTS: rect(c["x"], c["y"], c["x"], c["y"], "j")
+for (bx, by) in GLOOM_BOXES: rect(bx, by, bx, by, "j")
+for sh in shrines5: rect(sh["x"], sh["y"], sh["x"] + 1, sh["y"] + 1, "j")
+
 world = {
     "name": "Emberwell Vale",
     "region": "Frontier",
@@ -282,12 +380,16 @@ world = {
         {"id": "shrine", "name": "Shrine of the First Mark", "x": 58, "y": 20, "w": 2, "h": 2},
         {"id": "sunken_ship", "name": "The Sunken Ship", "x": 181, "y": 58, "w": 6, "h": 3, "water": True},
     ],
-    "caves": [{"id": "serpent_cave", "name": "The Sea Cave", "x": 188, "y": 8, "w": 2, "h": 2, "mouth": [189, 11]}, {"id": "troll_cave", "name": "The Troll's Cave", "x": 90, "y": 45, "w": 2, "h": 2, "mouth": [92, 46]}],
+    "markShrines": shrines5,
+    "spore": [[GX0, EDGE_END + 1, GX1, GY1]],      # toxic air: slow poison unless you wear a Filter Mask (roads and camps are clear)
+    "caves": [{"id": "serpent_cave", "name": "The Sea Cave", "x": 188, "y": 8, "w": 2, "h": 2, "mouth": [189, 11]}, {"id": "troll_cave", "name": "The Troll's Cave", "x": 90, "y": 45, "w": 2, "h": 2, "mouth": [92, 46]},
+              *[{"id": i, "name": n, "x": x, "y": y, "w": 2, "h": 2, "mouth": list(m)} for (i, n, x, y, m) in caves5]],
     "chests": [   # two per town, away from doors, people and plots (tools/test_spacing.mjs checks it)
         {"id": "ch_emberwell_1", "x": 11, "y": 10}, {"id": "ch_emberwell_2", "x": 22, "y": 28},
         {"id": "ch_saltby_1", "x": 84, "y": 12}, {"id": "ch_saltby_2", "x": 105, "y": 24},
         {"id": "ch_cairn_1", "x": 73, "y": 59}, {"id": "ch_cairn_2", "x": 115, "y": 63},
         *SEA_CHESTS,
+        *GLOOM_CHESTS,
     ],
     "caches": [   # romance quest search spots; each is far from doors, people, plots and chests (tools/test_spacing.mjs checks it)
         {"id": "cache_tova", "name": "Mine rubble", "x": 102, "y": 72},
@@ -295,7 +397,7 @@ world = {
         {"id": "cache_ines", "name": "Harbor overlook post", "x": 116, "y": 12},
         {"id": "cache_kaia", "name": "East dock edge", "x": 116, "y": 22},
     ],
-    "fires": [[69, 22]],
+    "fires": [[69, 22], [94, 87], [94, 120], *HUT_FIRES],
     "tents": camp_tents,
     "places": [
         {"id": "emberwell", "name": "Emberwell", "rect": [6, 3, 31, 33]},
@@ -305,6 +407,11 @@ world = {
         {"id": "isla_brisa", "name": "Isla Brisa", "rect": [139, 5, 161, 19]},
         {"id": "cayo_coral", "name": "Cayo Coral", "rect": [166, 22, 186, 34]},
         {"id": "port_marisol", "name": "Port Marisol", "rect": [137, 46, 167, 66]},
+        {"id": "gloom_edge_camp", "name": "Edge Camp", "rect": camps[0][2]},       # camps first: placeOfTile returns the first match
+        {"id": "gloom_deep_camp", "name": "Deep Camp", "rect": camps[1][2]},
+        {"id": "gloom_outpost_yard", "name": "The Research Outpost", "rect": gloom_huts[0]["yard"]},
+        {"id": "gloom_hut_yard", "name": "Fern's Hut", "rect": gloom_huts[1]["yard"]},
+        {"id": "gloomwilds", "name": "The Gloomwild", "rect": [GX0, GY0, GX1, GY1], "wild": True},   # wild: monsters may roam here
     ],
     "docks": [   # where you can board or land a boat. launch is the open-water tile you set out from.
         {"id": "saltby_pier", "name": "Saltby Pier", "rect": [117, 21, 131, 21], "launch": [133, 21]},
@@ -315,7 +422,7 @@ world = {
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72]],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS],
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 58, 31], "max": 7},
         {"enemy": "orange_slime", "rect": [92, 37, 96, 43], "max": 3, "roam": 3},   # the hills road; they sometimes wander further
@@ -325,6 +432,17 @@ world = {
         {"enemy": "sea_serpent", "rect": [175, 4, 198, 24], "max": 1, "sea": True, "night": True, "dusk": 18, "cave": "serpent_cave"},
         {"enemy": "mermaid", "rect": [162, 34, 190, 46], "max": 3, "sea": True},
         {"enemy": "kraken", "rect": [172, 50, 196, 70], "max": 1, "sea": True, "kraken": True, "ship": "sunken_ship"},   # out at sunset and at night, never in a village
+        # the Gloomwild (v0.11). near: mobs only spawn within that many pixels of you and are dropped when you leave, so the Rot stays cheap.
+        # common mobs live all over; epic mobs wander the Deep Rot; super mobs come out of their caves at set hours and stay away for a while after a fight.
+        *[{"enemy": e, "rect": r, "max": n, "near": 640} for (e, r, n) in [
+            ("spore_slime", [GX0, GY0, GX1, GY1], 5), ("horned_beetle", [GX0, GY0, GX1, EDGE_END], 3), ("creepy_moth", [GX0, GY0, GX1, GY1], 3),
+            ("goober_goblin", [GX0, EDGE_END + 1, GX1, GY1], 3), ("green_monkey", [GX0, GY0, GX1, GY1], 3), ("spider_monkey", [GX0, EDGE_END + 1, GX1, GY1], 3), ("jungle_dog", [GX0, GY0, GX1, GY1], 4), ("evil_pixy", [GX0, EDGE_END + 1, GX1, GY1], 2)]],
+        *[{"enemy": e, "rect": [GX0, EDGE_END + 1, GX1, GY1], "max": n, "roam": 14, "near": 700, "respawnMin": 60} for (e, n) in
+            [("velociraptor", 2), ("saber_cat", 2), ("thornback_boar", 2), ("mire_crocodile", 1)]],
+        *[{"enemy": e, "rect": [max(GX0, m[0] - 16), max(GY0, m[1] - 16), min(GX1, m[0] + 16), min(GY1, m[1] + 16)], "max": 1, "roam": 6, "cave": cv, "hours": hrs, "respawnMin": 300}
+          for (e, cv, hrs) in [("dire_wolf", "fang_den", [18, 6]), ("grand_spider", "silk_hollow", [20, 5]), ("black_bear", "bear_hollow", [4, 11]),
+                               ("jungle_centaur", "glade_gate", [10, 17]), ("mossback_ogre", "mossback_rock", [12, 19]), ("canopy_wyvern", "canopy_crag", [15, 21])]
+          for m in [next(c[4] for c in caves5 if c[0] == cv)]],
     ],
 }
 out = pathlib.Path(__file__).resolve().parent.parent / "data" / "world.json"

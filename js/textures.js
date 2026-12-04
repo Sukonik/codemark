@@ -14,12 +14,12 @@ function canvas(scene, key, w, h, draw) {
 function ellipse(ctx, x, y, rx, ry, fill) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); }
 function circle(ctx, x, y, r, fill) { ellipse(ctx, x, y, r, r, fill); }
 
-export const TILE_INDEX = { '.': 0, ',': 1, ':': 2, 'P': 3, '~': 4, '=': 5, 's': 6, 'H': 7, 'n': 8, 'T': 0, 'R': 1, 'W': 6 };
-export const SOLID = new Set(['~', 'T', 'R', 'H']);
+export const TILE_INDEX = { '.': 0, ',': 1, ':': 2, 'P': 3, '~': 4, '=': 5, 's': 6, 'H': 7, 'n': 8, 'j': 9, 'k': 10, 'T': 0, 'R': 1, 'W': 6, 'J': 9, 'V': 9, 'B': 9 };   // j: jungle floor (v0.11); J, V, B stand on it
+export const SOLID = new Set(['~', 'T', 'R', 'H', 'J', 'V']);
 
 export function makeTileset(scene) {
   const T = 32;
-  canvas(scene, 'tiles', T * 9, T, (ctx) => {
+  canvas(scene, 'tiles', T * 11, T, (ctx) => {
     const r = rng(11);
     const speckle = (ox, base, dots, n) => {
       ctx.fillStyle = base; ctx.fillRect(ox, 0, T, T);
@@ -50,6 +50,8 @@ export function makeTileset(scene) {
     ctx.fillStyle = 'rgba(0,0,0,.18)'; [[0, 9, 22, 3], [8, 20, 24, 3]].forEach(([x, y, w, h]) => ctx.fillRect(T * 7 + x, y, w, h));
     ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(T * 7, 3, 18, 2); ctx.fillRect(T * 7 + 10, 14, 20, 2);
     speckle(T * 8, '#d9c89a', ['#e6d8ae', '#c9b684', '#efe3bf'], 24);                                   // sand (v0.10 islands)
+    speckle(T * 9, '#3d5f2c', ['#46702f', '#324f24', '#58803a', '#2c4a2a'], 34);                          // jungle floor (v0.11)
+    speckle(T * 10, '#2e5026', ['#3d6a2c', '#243e1f', '#6a9a34', '#7ab83a', '#4a3a5a'], 44);                          // dark Deep Rot floor (v0.11)
   });
 }
 
@@ -292,4 +294,69 @@ export function makeSea(scene) {
     ctx.fillStyle = 'rgba(47,111,154,.45)'; ctx.beginPath(); ctx.ellipse(96, 84, 90, 10, 0, 0, 6.3); ctx.fill();   // waterline
   });
   canvas(scene, 'dock_glow', 8, 8, ctx => circle(ctx, 4, 4, 3, '#ffe38a'));
+}
+
+// ---------- v0.11 The Gloomwild: jungle plants, mark shrines and the beasts ----------
+export const PLANT_FRAMES = { jtree: [0, 0, 54, 66], vine: [54, 0, 34, 48], bush: [88, 0, 36, 28] };   // one shared texture, so a screen full of jungle plants batches into few draw calls
+export function makeJungle(scene) {
+  canvas(scene, 'jplants', 124, 66, (ctx) => {
+    ctx.save(); ctx.translate(0, 0);                                   // a broad, dark canopy tree wrapped in vines
+    ellipse(ctx, 27, 60, 18, 5, 'rgba(0,0,0,.32)');
+    ctx.fillStyle = '#4a3320'; ctx.fillRect(22, 34, 10, 26);
+    circle(ctx, 14, 30, 14, '#1f4a2a'); circle(ctx, 40, 30, 14, '#1f4a2a'); circle(ctx, 27, 18, 17, '#265a31');
+    circle(ctx, 20, 14, 8, '#3a7a40'); circle(ctx, 34, 24, 6, '#356e3a');
+    ctx.strokeStyle = '#4d9a3a'; ctx.lineWidth = 2; for (const x of [12, 27, 42]) { ctx.beginPath(); ctx.moveTo(x, 28); ctx.quadraticCurveTo(x + 4, 42, x - 2, 54); ctx.stroke(); }
+    ctx.restore(); ctx.save(); ctx.translate(54, 0);                    // a hanging curtain of vines
+    ellipse(ctx, 17, 44, 12, 3, 'rgba(0,0,0,.25)');
+    ctx.strokeStyle = '#3f8a3a'; ctx.lineWidth = 3;
+    for (const [x, h] of [[7, 36], [14, 44], [21, 40], [28, 34]]) { ctx.beginPath(); ctx.moveTo(x, 2); ctx.quadraticCurveTo(x + 5, h / 2, x - 1, h); ctx.stroke(); ellipse(ctx, x - 1, h, 3, 2, '#5cb04a'); }
+    ctx.fillStyle = '#6a4a2a'; ctx.fillRect(2, 0, 30, 4);
+    ctx.restore(); ctx.save(); ctx.translate(88, 0);                    // canopy brush
+    ellipse(ctx, 18, 24, 15, 4, 'rgba(0,0,0,.25)');
+    circle(ctx, 10, 17, 9, '#2f6a35'); circle(ctx, 26, 17, 9, '#2f6a35'); circle(ctx, 18, 11, 10, '#3f8a43');
+    [[8, 12], [20, 7], [27, 14], [15, 16]].forEach(([x, y]) => circle(ctx, x, y, 2, '#d85a7a'));
+    ctx.restore();
+  });
+  const tex = scene.textures.get('jplants'); for (const [k, [x, y, w, h]] of Object.entries(PLANT_FRAMES)) if (!tex.has(k)) tex.add(k, 0, x, y, w, h);
+  canvas(scene, 'web', 56, 56, (ctx) => {                                     // the Grand Spider's web, drawn over you
+    ctx.strokeStyle = 'rgba(245,245,255,.9)'; ctx.lineWidth = 1.5;
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; ctx.beginPath(); ctx.moveTo(28, 28); ctx.lineTo(28 + Math.cos(a) * 26, 28 + Math.sin(a) * 26); ctx.stroke(); }
+    for (const r of [8, 15, 22]) { ctx.beginPath(); for (let i = 0; i <= 8; i++) { const a = i * Math.PI / 4, rr = r * (i % 2 ? 0.9 : 1); ctx[i ? 'lineTo' : 'moveTo'](28 + Math.cos(a) * rr, 28 + Math.sin(a) * rr); } ctx.stroke(); }
+  });
+}
+// One generator draws every jungle beast from a few parts. kind picks the silhouette, c is the body colour, a the accent.
+const BEASTS = {
+  spore_slime: ['blob', '#8a5fc4', '#c9f08a', 30, 26], horned_beetle: ['beetle', '#3a4a6a', '#d9c48a', 34, 26], creepy_moth: ['moth', '#b8a4c9', '#5a3a6a', 32, 28],
+  goober_goblin: ['goblin', '#7ab04a', '#c0763a', 30, 36], jungle_dog: ['dog', '#8a6a3a', '#d9c48a', 38, 28], evil_pixy: ['pixy', '#e86ab0', '#9fe8ff', 24, 30],
+  green_monkey: ['monkey', '#4aa04a', '#e8d9a0', 34, 40], spider_monkey: ['monkey', '#5a3a2a', '#c0302a', 38, 44],
+  velociraptor: ['raptor', '#4a8a4a', '#e8c04a', 52, 44], saber_cat: ['cat', '#c8903a', '#f4eadb', 54, 38], thornback_boar: ['boar', '#6a4a3a', '#e8e0c8', 54, 38], mire_crocodile: ['croc', '#4a6a3a', '#d9d29a', 62, 30],
+  dire_wolf: ['dog', '#4a4f5a', '#c8d2e0', 66, 50], grand_spider: ['spider', '#2a2a32', '#c0302a', 68, 46], black_bear: ['bear', '#2a2420', '#c0a070', 66, 58],
+  jungle_centaur: ['centaur', '#8a5a2a', '#d9b27a', 64, 66], mossback_ogre: ['ogre', '#5a7a4a', '#8a6a3a', 62, 70], canopy_wyvern: ['wyvern', '#2f7a6a', '#e8c04a', 72, 56],
+};
+export const BEAST_KEYS = Object.keys(BEASTS);
+export function makeBeasts(scene) {
+  for (const [key, [kind, c, a, w, h]] of Object.entries(BEASTS)) canvas(scene, key, w, h, (ctx) => {
+    const cx = w / 2, by = h - 6, line = (x0, y0, x1, y1, col, lw) => { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); };
+    const eyes = (x, y, col = '#fff', r = 2) => { circle(ctx, x - 4, y, r, col); circle(ctx, x + 4, y, r, col); ctx.fillStyle = '#111'; ctx.fillRect(x - 4.5, y - 0.5, 2, 2); ctx.fillRect(x + 3.5, y - 0.5, 2, 2); };
+    ellipse(ctx, cx, h - 4, w * 0.36, 4, 'rgba(0,0,0,.3)');
+    if (kind === 'blob') { ellipse(ctx, cx, by - 8, 13, 11, c); ellipse(ctx, cx - 4, by - 12, 5, 3, 'rgba(255,255,255,.3)'); [[-6, -4], [5, -10], [8, -3]].forEach(([x, y]) => circle(ctx, cx + x, by + y, 2.2, a)); eyes(cx, by - 9); }
+    else if (kind === 'beetle') { ellipse(ctx, cx, by - 8, 14, 9, c); line(cx, by - 16, cx, by, '#1d2638', 2); [-9, 0, 9].forEach(x => { line(cx + x, by - 2, cx + x - 3, by + 3, '#222', 2); }); circle(ctx, cx + 11, by - 9, 5, '#222'); line(cx + 12, by - 13, cx + 17, by - 22, a, 3); line(cx + 14, by - 12, cx + 21, by - 17, a, 3); }
+    else if (kind === 'moth') { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(cx, by - 12); ctx.lineTo(cx - 15, by - 24); ctx.lineTo(cx - 12, by - 4); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(cx, by - 12); ctx.lineTo(cx + 15, by - 24); ctx.lineTo(cx + 12, by - 4); ctx.closePath(); ctx.fill(); circle(ctx, cx - 8, by - 15, 3, a); circle(ctx, cx + 8, by - 15, 3, a); ellipse(ctx, cx, by - 9, 3, 8, '#3a2a44'); eyes(cx, by - 14, '#f4ff8a', 1.6); }
+    else if (kind === 'goblin') { ellipse(ctx, cx, by - 10, 8, 10, c); circle(ctx, cx, by - 25, 8, c); ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(cx - 8, by - 26); ctx.lineTo(cx - 17, by - 30); ctx.lineTo(cx - 8, by - 21); ctx.fill(); ctx.beginPath(); ctx.moveTo(cx + 8, by - 26); ctx.lineTo(cx + 17, by - 30); ctx.lineTo(cx + 8, by - 21); ctx.fill(); eyes(cx, by - 26, '#ffeb6a'); ctx.fillStyle = a; ctx.fillRect(cx - 7, by - 10, 14, 4); line(cx - 5, by - 1, cx - 6, by + 4, '#3a5a2a', 3); line(cx + 5, by - 1, cx + 6, by + 4, '#3a5a2a', 3); }
+    else if (kind === 'monkey') { line(cx - 8, by - 12, cx - 20, by - 26, c, 3); line(cx - 20, by - 26, cx - 14, by - 34, c, 3); ellipse(ctx, cx, by - 14, 9, 11, c); ellipse(ctx, cx + 1, by - 12, 5, 7, a); circle(ctx, cx, by - 30, 8, c); circle(ctx, cx - 8, by - 31, 3.5, c); circle(ctx, cx + 8, by - 31, 3.5, c); ellipse(ctx, cx, by - 28, 5, 4, a); eyes(cx, by - 32, '#fff', 1.7); line(cx - 8, by - 20, cx - 14, by - 8, c, 3); line(cx + 8, by - 20, cx + 14, by - 8, c, 3); [-4, 4].forEach(x => line(cx + x, by - 4, cx + x, by + 2, c, 4)); }
+    else if (kind === 'dog') { ellipse(ctx, cx - 2, by - 12, w * 0.3, h * 0.2, c); circle(ctx, cx + w * 0.3, by - 17, h * 0.15, c); ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(cx + w * 0.3 - 4, by - 17 - h * 0.15); ctx.lineTo(cx + w * 0.3, by - 17 - h * 0.3); ctx.lineTo(cx + w * 0.3 + 4, by - 17 - h * 0.15); ctx.fill(); line(cx - w * 0.3, by - 14, cx - w * 0.42, by - 22, c, 4); [-0.2, -0.05, 0.12, 0.24].forEach(f => line(cx + w * f, by - 6, cx + w * f, by + 2, c, 4)); ctx.fillStyle = a; ctx.fillRect(cx + w * 0.3 + 3, by - 15, 5, 3); circle(ctx, cx + w * 0.3 + 1, by - 19, 1.6, '#ffdd55'); }
+    else if (kind === 'pixy') { ctx.fillStyle = 'rgba(159,232,255,.7)'; ctx.beginPath(); ctx.ellipse(cx - 8, by - 18, 8, 5, -0.6, 0, 7); ctx.ellipse(cx + 8, by - 18, 8, 5, 0.6, 0, 7); ctx.fill(); ellipse(ctx, cx, by - 10, 4, 7, c); circle(ctx, cx, by - 19, 5, '#f4d9c4'); eyes(cx, by - 19, '#fff', 1.4); ctx.fillStyle = '#7a2a9a'; ctx.beginPath(); ctx.moveTo(cx - 4, by - 22); ctx.lineTo(cx, by - 31); ctx.lineTo(cx + 4, by - 22); ctx.fill(); circle(ctx, cx + 9, by - 6, 2.5, a); }
+    else if (kind === 'raptor') { ellipse(ctx, cx - 4, by - 18, 15, 10, c); line(cx - 16, by - 16, cx - 28, by - 8, c, 6); line(cx + 8, by - 22, cx + 16, by - 34, c, 7); ellipse(ctx, cx + 20, by - 36, 8, 5, c); ctx.fillStyle = '#fff'; [0, 3, 6].forEach(i => ctx.fillRect(cx + 17 + i, by - 33, 2, 3)); circle(ctx, cx + 22, by - 38, 1.8, a); [-6, 6].forEach(x => { line(cx + x, by - 10, cx + x - 2, by + 2, c, 5); line(cx + x - 2, by + 2, cx + x + 4, by + 3, a, 2); }); line(cx - 14, by - 22, cx - 12, by - 10, a, 3); }
+    else if (kind === 'cat') { ellipse(ctx, cx - 2, by - 14, 20, 10, c); circle(ctx, cx + 20, by - 20, 8, c); ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(cx + 14, by - 26); ctx.lineTo(cx + 15, by - 33); ctx.lineTo(cx + 20, by - 27); ctx.fill(); ctx.beginPath(); ctx.moveTo(cx + 22, by - 27); ctx.lineTo(cx + 27, by - 33); ctx.lineTo(cx + 28, by - 25); ctx.fill(); ctx.fillStyle = a; ctx.fillRect(cx + 22, by - 17, 2, 8); ctx.fillRect(cx + 26, by - 17, 2, 8); circle(ctx, cx + 22, by - 22, 1.6, '#ffe46a'); line(cx - 20, by - 18, cx - 28, by - 28, c, 4); [-12, -2, 8, 16].forEach(x => line(cx + x, by - 8, cx + x, by + 2, c, 5)); ctx.fillStyle = '#7a4a1a'; [[-8, -18], [0, -20], [8, -17]].forEach(([x, y]) => ctx.fillRect(cx + x, by + y, 3, 6)); }
+    else if (kind === 'boar') { ellipse(ctx, cx - 2, by - 14, 20, 12, c); circle(ctx, cx + 20, by - 14, 9, c); ctx.fillStyle = a; ctx.beginPath(); ctx.moveTo(cx + 24, by - 10); ctx.lineTo(cx + 32, by - 14); ctx.lineTo(cx + 25, by - 14); ctx.fill(); circle(ctx, cx + 22, by - 17, 1.6, '#fff'); ctx.fillStyle = '#3a2a22'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(cx - 14 + i * 5, by - 24); ctx.lineTo(cx - 12 + i * 5, by - 31); ctx.lineTo(cx - 9 + i * 5, by - 24); ctx.fill(); } [-12, -2, 10, 18].forEach(x => line(cx + x, by - 6, cx + x, by + 2, '#3a2a22', 5)); }
+    else if (kind === 'croc') { ellipse(ctx, cx, by - 8, 26, 8, c); ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(cx + 22, by - 14); ctx.lineTo(cx + 36, by - 10); ctx.lineTo(cx + 22, by - 4); ctx.fill(); ctx.fillStyle = '#fff'; for (let i = 0; i < 5; i++) ctx.fillRect(cx + 24 + i * 3, by - 10, 2, 3); line(cx - 24, by - 8, cx - 36, by - 4, c, 6); circle(ctx, cx + 18, by - 16, 2.4, '#ffdd55'); ctx.fillStyle = a; for (let i = 0; i < 7; i++) ctx.fillRect(cx - 18 + i * 6, by - 17, 3, 4); [-12, 8].forEach(x => line(cx + x, by - 3, cx + x - 3, by + 3, c, 5)); }
+    else if (kind === 'spider') { ellipse(ctx, cx, by - 18, 15, 12, c); circle(ctx, cx + 14, by - 20, 7, c); ellipse(ctx, cx - 4, by - 20, 5, 5, a); [-1, 1].forEach(sd => [0, 1, 2, 3].forEach(i => { const x0 = cx + 4 - i * 6, ky = by - 26 + i * 3; line(x0, by - 16, x0 + sd * 2, ky, '#15151a', 3); line(x0 + sd * 2, ky, x0 + sd * 8, by + 4, '#15151a', 3); })); [0, 1, 2, 3].forEach(i => circle(ctx, cx + 16 + (i % 2) * 3, by - 24 + Math.floor(i / 2) * 4, 1.6, a)); }
+    else if (kind === 'bear') { ellipse(ctx, cx, by - 22, 22, 18, c); circle(ctx, cx + 12, by - 38, 12, c); circle(ctx, cx + 4, by - 48, 4.5, c); circle(ctx, cx + 20, by - 48, 4.5, c); ellipse(ctx, cx + 18, by - 35, 6, 4.5, a); circle(ctx, cx + 20, by - 37, 2, '#111'); circle(ctx, cx + 11, by - 41, 1.8, '#ffdd55'); [-12, 12].forEach(x => { ellipse(ctx, cx + x, by - 5, 7, 8, c); ctx.fillStyle = '#e8e0d0'; for (const i of [0, 1, 2]) ctx.fillRect(cx + x - 4 + i * 3, by + 2, 2, 3); }); }
+    else if (kind === 'centaur') { ellipse(ctx, cx - 6, by - 20, 22, 11, c); [-18, -8, 6, 14].forEach(x => line(cx + x, by - 12, cx + x - 1, by + 2, '#5a3a1a', 4)); line(cx - 26, by - 22, cx - 34, by - 12, '#2a1a0a', 4); ellipse(ctx, cx + 12, by - 40, 6, 12, '#e0b890'); circle(ctx, cx + 12, by - 56, 7, '#e0b890'); ctx.fillStyle = '#3a2a1a'; ctx.beginPath(); ctx.arc(cx + 12, by - 58, 7.5, Math.PI, 0); ctx.fill(); line(cx + 20, by - 44, cx + 28, by - 60, a, 3); ctx.fillStyle = '#c9d2da'; ctx.beginPath(); ctx.moveTo(cx + 26, by - 62); ctx.lineTo(cx + 29, by - 70); ctx.lineTo(cx + 31, by - 60); ctx.fill(); }
+    else if (kind === 'ogre') { ellipse(ctx, cx, by - 26, 22, 24, c); circle(ctx, cx + 2, by - 56, 11, c); ctx.fillStyle = '#e8e0c8'; ctx.beginPath(); ctx.moveTo(cx - 3, by - 49); ctx.lineTo(cx - 1, by - 43); ctx.lineTo(cx + 1, by - 49); ctx.fill(); ctx.beginPath(); ctx.moveTo(cx + 4, by - 49); ctx.lineTo(cx + 6, by - 43); ctx.lineTo(cx + 8, by - 49); ctx.fill(); eyes(cx + 2, by - 58, '#ffdd55', 2); ['#4d9a3a', '#3f8a3a'].forEach((col, i) => ellipse(ctx, cx - 10 + i * 18, by - 38, 8, 5, col)); line(cx - 22, by - 40, cx - 28, by - 14, c, 8); line(cx + 22, by - 40, cx + 30, by - 20, c, 8); line(cx + 30, by - 20, cx + 32, by - 60, a, 5); [-8, 9].forEach(x => line(cx + x, by - 8, cx + x, by + 2, c, 9)); }
+    else if (kind === 'wyvern') { ellipse(ctx, cx, by - 22, 16, 9, c); ctx.fillStyle = '#245f52'; ctx.beginPath(); ctx.moveTo(cx - 4, by - 26); ctx.lineTo(cx - 30, by - 50); ctx.lineTo(cx - 16, by - 22); ctx.fill(); ctx.beginPath(); ctx.moveTo(cx + 4, by - 26); ctx.lineTo(cx + 30, by - 50); ctx.lineTo(cx + 16, by - 22); ctx.fill(); line(cx + 12, by - 26, cx + 22, by - 36, c, 6); circle(ctx, cx + 25, by - 38, 6, c); ctx.fillStyle = a; ctx.beginPath(); ctx.moveTo(cx + 30, by - 38); ctx.lineTo(cx + 38, by - 36); ctx.lineTo(cx + 30, by - 34); ctx.fill(); line(cx - 14, by - 22, cx - 32, by - 12, c, 4); ctx.fillStyle = '#c0302a'; ctx.beginPath(); ctx.moveTo(cx - 32, by - 14); ctx.lineTo(cx - 38, by - 10); ctx.lineTo(cx - 32, by - 8); ctx.fill(); circle(ctx, cx + 26, by - 40, 1.6, '#ffdd55'); [-4, 6].forEach(x => line(cx + x, by - 14, cx + x, by - 6, a, 3)); }
+  });
+}
+export function makeMarkShrine(scene) {
+  canvas(scene, 'mark_glow', 40, 40, (ctx) => { const g = ctx.createRadialGradient(20, 20, 2, 20, 20, 19); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 40, 40); });
 }

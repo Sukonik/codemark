@@ -565,6 +565,66 @@
           ],
           "count": 25
         }
+      },
+      {
+        "id": "spell:red.iceshot",
+        "category": "mage",
+        "name": "Frost Marked",
+        "icon": "star",
+        "description": "Learned Ice Shot at the Frost Mark Shrine.",
+        "when": {
+          "type": "spell",
+          "id": "red.iceshot"
+        }
+      },
+      {
+        "id": "spell:red.waterbarrier",
+        "category": "mage",
+        "name": "Tide Marked",
+        "icon": "star",
+        "description": "Learned Water Barrier at the Tide Mark Shrine.",
+        "when": {
+          "type": "spell",
+          "id": "red.waterbarrier"
+        }
+      },
+      {
+        "id": "spell:red.thunderclap",
+        "category": "mage",
+        "name": "Storm Marked",
+        "icon": "star",
+        "description": "Learned Thunder Clap at the Storm Mark Shrine.",
+        "when": {
+          "type": "spell",
+          "id": "red.thunderclap"
+        }
+      },
+      {
+        "id": "spell:red.steelclaw",
+        "category": "mage",
+        "name": "Steel Marked",
+        "icon": "star",
+        "description": "Learned Steel Claw at the Steel Mark Shrine.",
+        "when": {
+          "type": "spell",
+          "id": "red.steelclaw"
+        }
+      },
+      {
+        "id": "spell:all_marks",
+        "category": "mage",
+        "name": "Four Marks",
+        "icon": "star",
+        "description": "Learned all four Gloomwild spells.",
+        "when": {
+          "type": "allSpells",
+          "ids": [
+            "red.iceshot",
+            "red.waterbarrier",
+            "red.thunderclap",
+            "red.steelclaw"
+          ]
+        }
       }
     ]
   }
