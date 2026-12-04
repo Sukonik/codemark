@@ -41,7 +41,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.12.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.12.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.12.4** Kinship and Romance | 2026-12-04 | Your hero (Sunblade male or female, no sword, customizable in Profile) and Lumen's human form on Sprite Studio v6, plus the Valcrest court's first kinship and courtship arcs | [Play](https://sukonik.github.io/codemark/versions/v0.12.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.4/m/) | [4222bc7](https://github.com/Sukonik/codemark/tree/4222bc7) |
 | **v0.12.3** Knights & PaperCraft People | 2026-12-04 | The Order of the Oath and the Silver Edge, knighthood by drill, duel and oath ward, and all 63 people redrawn paper-cut with Sprite Studio v6 (men more masculine, women more feminine) | [Play](https://sukonik.github.io/codemark/versions/v0.12.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.3/m/) | [9c1c246](https://github.com/Sukonik/codemark/tree/9c1c246) |
 | **v0.12.2** The Capital | 2026-12-04 | Kingsreach, the royal city: walls, market, inn, smith and the Valcrest Keep. King Aldric receives those the Marches trust, and four plots of land are for sale | [Play](https://sukonik.github.io/codemark/versions/v0.12.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.2/m/) | [8cb6f1b](https://github.com/Sukonik/codemark/tree/8cb6f1b) |
 | **v0.12.1** Crest Law and the Alder Archive | 2026-12-04 | The Alder Archive reads your crest's history, a letter and a lost-house errand earn standing in Aldermark, and Sprite Studio v6 is archived | [Play](https://sukonik.github.io/codemark/versions/v0.12.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.1/m/) | [8fc5923](https://github.com/Sukonik/codemark/tree/8fc5923) |
@@ -71,6 +72,14 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.12.4 · Kinship and Romance
+
+<table><tr>
+<td><img src="docs/screenshots/v0.12.4/hero-female-lumen-desktop.jpg" alt="Female hero with Lumen in human form and the orb above" width="520"></td>
+<td><img src="docs/screenshots/v0.12.4/profile-phone.jpg" alt="Appearance in Profile" width="160"></td>
+<td><img src="docs/screenshots/v0.12.4/companions-phone.jpg" alt="Lumen's form switch" width="160"></td>
+</tr></table>
 
 ### v0.12.3 · Knights & PaperCraft People
 
@@ -622,6 +631,16 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Kinship and Romance (v0.12.4)
+
+All names, numbers and lore are DRAFT until Nate reviews them.
+
+- **Your hero.** Menu > Hero > Profile has an **Appearance** section. Pick **Male** (default) or **Female**, then hair style, hair color, skin, build and headwear. Both are Sprite Studio v6 Sunblade bases with **no sword in hand**, and your crest colors become your armor. Saved in `S.look`.
+- **Lumen.** Lumen stays a glowing orb that switches on and off with the lamp. In **Companions** a **Human form** switch lets Lumen walk beside you as a v6 person, with the orb floating above and still giving the light. Saved in `S.familiar.human`.
+- **The court.** Four proposed Valcrest characters stand in Kingsreach (DRAFT, not in the lore registry): **Rowan** and **Isolde** (courtship), **Maren** and **Clara** (kinship). **Imogen Ashcombe** at the Alder Archive can be courted after you deliver her letter. Talk, bring a liked gift, and once affection is high enough (and, for the Valcrests, you have met the king and have 20 standing) they bond with you. Only one courtship at a time. Kinship and romance skill xp come with each bond. Stage fields added: `minAffection`, `bond`, `affection`, `xp`.
+- **Saves.** New fields `look` and `familiar.human`, filled into old saves on load. Fixture: `tools/saves/era14-v0123-knights.json`.
+- **Not done:** the other v6 races (none needed yet, Lyceria's beastfolk do not trade with Aldermark), the frontier towns' sprite pass beyond what v0.12.3 did, followers and mobs on v6 (v0.12.5). Rings and necklaces are still bought at inns for followers.
+
 ## Knights & PaperCraft People (v0.12.3)
 
 All names, numbers and lore are DRAFT until Nate reviews them.
@@ -640,7 +659,7 @@ All names, numbers and lore are DRAFT until Nate reviews them. **Kingsreach** is
 - **King Aldric Valcrest** gives an audience once you have **10 standing** (+5 more). Before that he tells you to help the Archive and the Marches first. Elinor and Cedric Valcrest are in the square (registry people, for later arcs). Tobias Rennick, Gwen Hartley and Corin Vale are proposed (DRAFT, not in the registry).
 - **Land for sale.** Four plots use the existing land system: Westgate Parcel (650), Orchard Row Lot (420), Fountain Court Parcel (720) need 10 standing; the Rookery Lot (480) needs 20. Read the signposts and buy in Construction (C).
 - **Saves.** No new save field. Old saves load untouched.
-- **Next.** v0.12.3 (Knighthood, and Sprite Studio v6 sprites for Aldermark's people), v0.12.4 and v0.12.5 are planned in the plan doc.
+- **Next.** v0.12.4 and v0.12.5 are planned in the plan doc.
 - **Not done:** knighthood and titles, kinship and romance, houses and curses.
 
 ## Crest Law and the Alder Archive (v0.12.1)
@@ -736,7 +755,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -815,7 +834,7 @@ Generate original anime-inspired heroes and creatures, preview animations, save 
 
 [**Browse the resource library (Parts 1–5)**](docs/design-resource-library.md) · [UI and HUD](docs/design-resource-library.md#ui-ux-and-game-engine) · [Lighting and Lumen](docs/design-resource-library.md#lighting-shadows-and-lumen) · [Characters, assets and maps](docs/design-resource-library.md#part-2--characters-sprites-inventory-and-world-generation) · [Sprite generation](docs/design-resource-library.md#part-3--sprite-generation-category-and-production-pipeline) · [v4 monster and boss resources](docs/design-resource-library.md#part-4--monster-mob-and-boss-generation-studio-v4-candidates)
 
-A living collection of free/open-source libraries, asset directories, paid design references and experiments for optional refinement releases such as v0.11.1, v0.11.2, v0.11.3, and future v0.12.1 to v0.12.3. Review UI, UX, characters, mobs, animation, lighting, environments and performance in increments when useful, without displacing existing content milestones. Preserve the flatter, readable Royal UI and Phaser-based architecture.
+A living collection of free/open-source libraries, asset directories, paid design references and experiments for optional refinement releases such as v0.11.1, v0.11.2, v0.11.3, and future v0.12.1 to v0.12.4. Review UI, UX, characters, mobs, animation, lighting, environments and performance in increments when useful, without displacing existing content milestones. Preserve the flatter, readable Royal UI and Phaser-based architecture.
 
 Part 1 includes HUD/menu inspiration, Phaser, medieval asset directories and raycasting/visibility techniques. **PIXI Lights and Shadows** is a priority evaluation reference; **Illuminated** is another owner favorite for Lumen's LED-like light. Resources are not approved dependencies or assets: verify compatibility, licensing and performance before adoption. Part 2 catalogs character generators, sprites, procedural maps, dungeons, cities, biomes, equipment and regional art. Priority references include Tiny Swords (supplied pack inventoried; redistribution restricted), Anokolisa Pixel Crawler, SpriteCook and Three.js Procedural Dungeon. The OpenGameArt catalog is flagged for dedicated future parsing. More links will be added to the same library.
 

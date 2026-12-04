@@ -1,7 +1,7 @@
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import * as G from './state.js';
 import { registerSprite } from '../sprite-studio/generator.js';
-import { registerPeople } from './v6people.js';
+import { registerPeople, registerActor } from './v6people.js';
 import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makePerson, makeBuilding, makeCamp, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
@@ -144,7 +144,10 @@ export class WorldScene extends Phaser.Scene {
     });
     for (const n of this.npcs) { n.s.setDepth(n.s.y); }
     for (const n of this.npcs) if (n.weapon && D.weapons?.weapons.some(w => w.id === n.weapon)) n.wpn = this.add.image(n.s.x + 15, n.s.y - 6, 'wpn_' + n.weapon).setOrigin(0.5, 0.9).setAngle(8).setDepth(n.s.y + 1);
-    this.player = this.add.image(S.pos.x, S.pos.y, 'hero').setOrigin(0.5, 0.92);
+    this.heroGen = 0; this.heroKey = this.buildHero();                                   // v0.12.4: the hero is a v6 paper-cut person too (the old sprite is the fallback)
+    this.player = this.heroKey ? this.add.sprite(S.pos.x, S.pos.y, this.heroKey, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(D.sprites.size || 42, D.sprites.size || 42) : this.add.image(S.pos.x, S.pos.y, 'hero').setOrigin(0.5, 0.92);
+    if (this.heroKey) this.player.play(this.heroKey + ':idle');
+    this.lumenH = null; this.syncLumen();
     this.lumenOrb = this.add.image(S.pos.x - 18, S.pos.y - 34, 'glow').setBlendMode('ADD').setScale(0.42).setDepth(6000);
     this.lumenCore = this.add.image(0, 0, 'spark').setDepth(6001);
     this.slimes = [];
@@ -328,6 +331,7 @@ export class WorldScene extends Phaser.Scene {
       if (this.time.now >= this.webUntil) this.moveBody(S.pos, vx * spd * dt, vy * spd * dt);        // stuck in a web: you cannot walk
       if (Math.abs(vx) > 0.1) this.player.setFlipX(vx < 0);
     }
+    if (this.heroKey && this.player.anims) { const want = this.moving ? 'walk' : 'idle', cur = this.player.anims.currentAnim?.key; if (cur !== this.heroKey + ':' + want) this.player.play(this.heroKey + ':' + want, true); }
 
     // time
     this.minuteAcc += delta;
@@ -354,10 +358,32 @@ export class WorldScene extends Phaser.Scene {
     this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; this.checkTips(); this.followerAdvice(); this.updateBoatButton(); }
   }
 
+  buildHero() {                                                           // (re)draw the hero from G.heroRecipe(); returns a texture key, or null to keep the old sprite
+    const r = G.heroRecipe(); if (!r) return null;
+    return registerActor(this, 'v6_hero_' + (++this.heroGen), r, G.D.sprites.px || 96);
+  }
+  applyLook() {
+    const k = this.buildHero(); if (!k || !this.player.anims) return;
+    const old = this.heroKey; this.heroKey = k; this.player.setTexture(k, 'idle_0'); this.player.play(k + ':idle');
+    if (old && this.textures.exists(old)) { for (const a of ['idle', 'walk']) this.anims.remove(old + ':' + a); this.textures.remove(old); }
+  }
+  syncLumen() {                                                           // Lumen's human form (companion menu switch): a paper-cut person beside you; the orb still gives the light
+    const on = !!G.S.familiar.human && !!G.D.sprites?.lumen;
+    if (on && !this.lumenH) {
+      const k = registerActor(this, 'v6_lumen', G.D.sprites.lumen, G.D.sprites.px || 96);
+      if (k) { this.lumenH = this.add.sprite(G.S.pos.x - 28, G.S.pos.y, k, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(36, 36); this.lumenH.play(k + ':idle'); }
+    } else if (!on && this.lumenH) { this.lumenH.destroy(); this.lumenH = null; }
+  }
   syncSprites(time) {
     const S = G.S, bob = this.moving ? Math.abs(Math.sin(time / 90)) * 2.5 : 0;
     this.player.setPosition(S.pos.x, S.pos.y - bob).setDepth(S.pos.y);
-    const tx = S.pos.x + (this.player.flipX ? 13 : -13), ty = S.pos.y - 36 + Math.sin(time / 380) * 3;   // hovers close at the shoulder
+    let tx = S.pos.x + (this.player.flipX ? 13 : -13), ty = S.pos.y - 36 + Math.sin(time / 380) * 3;   // hovers close at the shoulder
+    if (this.lumenH) {                                                   // human form: walks beside you, with the glow above their head
+      const hx = S.pos.x + (this.player.flipX ? 30 : -30), L = this.lumenH; L.x += (hx - L.x) * 0.12; L.y += (S.pos.y + 3 - L.y) * 0.12;
+      if (Math.hypot(L.x - hx, L.y - S.pos.y) > 120) { L.x = hx; L.y = S.pos.y + 3; }
+      const mv = Math.hypot(hx - L.x, S.pos.y + 3 - L.y) > 6, kk = L.texture.key + ':' + (mv ? 'walk' : 'idle'); if (L.anims.currentAnim?.key !== kk) L.play(kk, true);
+      L.setFlipX(hx - L.x < -1 ? true : hx - L.x > 1 ? false : L.flipX).setDepth(L.y); tx = L.x; ty = L.y - 42 + Math.sin(time / 380) * 2;
+    }
     const k = 0.3; this.lumenOrb.x += (tx - this.lumenOrb.x) * k; this.lumenOrb.y += (ty - this.lumenOrb.y) * k;
     if (Math.hypot(this.lumenOrb.x - tx, this.lumenOrb.y - ty) > 40) { this.lumenOrb.x = tx; this.lumenOrb.y = ty; }
     if (this.bubbles) for (const bb of this.bubbles) bb.t.setPosition(bb.n.s.x, bb.n.s.y - 58);
@@ -1091,7 +1117,7 @@ export class WorldScene extends Phaser.Scene {
     if (G.bardDef(n.id) && G.bardsOn() && !G.partyIds().includes(n.id)) return openBard(n.id);
     if (G.partyIds().includes(n.id)) { const l = G.followerLine(n.id); if (l) return dialog([[n.name, l]]); }
     const stage = G.npcStage(n);
-    if (stage) return dialog(G.stageLines(stage).map(l => [n.name, l]), () => { G.applyStage(stage); if (stage.toast) toast(stage.toast, 'gold big'); refreshHud(); });
+    if (stage) return dialog(G.stageLines(stage).map(l => [n.name, l]), () => { G.applyStage(stage, n); if (stage.toast) toast(stage.toast, 'gold big'); refreshHud(); });
     if (n.quest === 'mark_remembers') return this.orenTalk(n);
     if (n.quest) return this.questTalk(n);
     const inv = G.investmentFor(n.id);
@@ -1337,6 +1363,8 @@ export class WorldScene extends Phaser.Scene {
     if (type === 'invest') toast(`Dawn: your investments paid ${info.gold} gold.`, 'gold big');
     if (type === 'contract') toast(`Dawn: Hilde paid ${info.gold} gold for ${info.ale} ale.`, 'gold big');
     if (type === 'quest-done') this.updateQuestNpcs();
+    if (type === 'look') this.applyLook();
+    if (type === 'lumenform') this.syncLumen();
     if (type === 'spell') toast(`Spell learned: ${G.spell(info.id).name}. Cast with ${C.keyLabel(G.S.controls.keys.magic) || 'the flame button'} or the flame button.`, 'gold big');
     if (type === 'day') { toast(`Day ${S.time.day}`, ''); this.updateQuestNpcs(); }
   }

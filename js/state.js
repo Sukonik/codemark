@@ -74,6 +74,7 @@ function defaults() {
     invest: {},
     bestiary: {},
     gate: { tollUntil: 0, motherDown: 0, motherDrop: false },
+    look: { gender: 'male', hairstyle: '', hair: '', skin: '', body: '', headwear: '' },   // v0.12.4: how your hero looks (blank means the default for that gender)
     kingdom: { standing: 0 },            // v0.12.1: your standing in Aldermark (one number for now)
     gearOwned: [],
     buffs: {},
@@ -92,7 +93,7 @@ function defaults() {
     sea: { krakenSeen: 0, mermaidTalks: 0 },
     music: { on: true, track: 'hearth', auto: true, volume: 1 },
     tips: {},
-    familiar: { name: D.familiar.name, form: 'orb', lamp: { on: true, mode: 'glow', known: ['glow'], style: 'soft' } },
+    familiar: { name: D.familiar.name, form: 'orb', human: false, lamp: { on: true, mode: 'glow', known: ['glow'], style: 'soft' } },
     created: new Date().toISOString(),
     log: [],
   };
@@ -1066,7 +1067,7 @@ export function checkDeeds() {
   checkSkillCrests();
 }
 // v0.12: a person (or a hall keeper) can say different things as flags change. The first stage whose 'if' flags are all set, 'unless' flags are all clear and 'has' items are in the bag wins.
-export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => (S.inv[k] || 0) >= v) && (st.minStanding || 0) <= (S.kingdom?.standing || 0) && (st.minKills || 0) <= totalKills() && Object.entries(st.minSkill || {}).every(([k, v]) => skillLevel(k) >= v));
+export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => (S.inv[k] || 0) >= v) && (st.minStanding || 0) <= (S.kingdom?.standing || 0) && (st.minKills || 0) <= totalKills() && (!st.minAffection || (S.markbook.met[n.id]?.affection || 0) >= st.minAffection) && Object.entries(st.minSkill || {}).every(([k, v]) => skillLevel(k) >= v));
 export const totalKills = () => Object.values(S.stats.kills || {}).reduce((a, b) => a + b, 0);
 export const fillName = t => String(t).replace(/\{house\}/g, S.house || '').replace(/\{charge\}/g, 'crest');
 // v0.12.1: the Alder Archive reads your crest's history out of data/archive.json
@@ -1078,7 +1079,10 @@ export function crestStory() {
 export const stageLines = st => [...st.lines, ...(st.history ? crestStory() : [])];
 export const standing = () => S.kingdom?.standing || 0;
 export const standingTitle = () => S.flags?.knighted ? 'Knight of the Oath' : (D.archive?.titles || []).find(([min]) => standing() >= min)?.[1] || 'Stranger to Aldermark';
-export function applyStage(st) {
+export function applyStage(st, n) {
+  if (n && st.bond) { const m = rel(n.id); if (m) { m.bond[st.bond] = true; m.bond[st.bond + 'Day'] = S.time.day; } }
+  if (n && st.affection) { const m = S.markbook.met[n.id]; if (m) m.affection = Math.min(100, m.affection + st.affection); }
+  for (const [k, v] of Object.entries(st.xp || {})) addXp(k, v);
   for (const f of st.set || []) S.flags[f] = true;
   for (const [k, n] of Object.entries(st.take || {})) take(k, n);
   if (st.gold) { S.gold += st.gold; emit('gold'); }
@@ -1087,6 +1091,22 @@ export function applyStage(st) {
   if (st.log) logEvent(fillName(st.log));
   checkDeeds(); autosave();
 }
+// v0.12.4: your hero's look. data/sprites.json holds the two Sunblade bases; S.look holds your small changes. The crest colours become the armour colours.
+export const lookData = () => D.sprites?.look || {};
+export function heroRecipe() {
+  const base = D.sprites?.hero?.[S.look?.gender === 'female' ? 'female' : 'male']; if (!base) return null;
+  const r = JSON.parse(JSON.stringify(base)), L = S.look || {};
+  for (const k of ['hairstyle', 'hair', 'skin', 'body', 'headwear']) if (L[k]) r[k] = L[k];
+  r.primary = S.crest.c1 || r.primary; r.accent = S.crest.c2 && S.crest.c2 !== S.crest.c1 ? S.crest.c2 : r.accent; r.name = S.hero || 'Hero'; r.prop = 'none';   // the main character carries no weapon sprite
+  return r;
+}
+export function setLook(k, v) {
+  S.look ||= { gender: 'male', hairstyle: '', hair: '', skin: '', body: '', headwear: '' };
+  if (k === 'gender') { if (!['male', 'female'].includes(v)) return false; S.look.gender = v; S.look.hairstyle = ''; S.look.body = ''; S.look.headwear = ''; }
+  else if (['hairstyle', 'hair', 'skin', 'body', 'headwear'].includes(k)) S.look[k] = v; else return false;
+  emit('look'); autosave(); return true;
+}
+export function setLumenHuman(on) { S.familiar.human = !!on; emit('lumenform'); autosave(); return S.familiar.human; }
 export const quest = id => D.quests.quests.find(q => q.id === id);
 export function questAvailable(q) {
   const st = S.quests[q.id];

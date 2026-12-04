@@ -15,7 +15,7 @@ GENDER = {  # DRAFT: chosen from names and roles so every person reads as clearl
  "sunny":"female","tobias":"male","lupe":"female","quill":"male","dasha":"female","brightwater":"male","calla":"female","odessa":"female","fern":"female",
  "voss":"female","hob":"male","wren_ashdown":"female","pim":"male","naomi":"female","isaura":"female","odo":"male","ysolde":"female","dorian":"male",
  "nessa":"female","benedict":"male","imogen":"female","bryony":"female","aldric":"male","elinor":"female","cedric":"male","rennick":"male","hartley":"female",
- "corin":"male","galen":"male","rosalind":"female","ansel":"male","valeria":"female","odette":"female"}
+ "corin":"male","rowan":"male","isolde":"female","maren":"female","clara":"female","galen":"male","rosalind":"female","ansel":"male","valeria":"female","odette":"female"}
 MALE_HAIR = ["swept", "spiky", "buzz", "waves", "bob"]; FEMALE_HAIR = ["long", "ponytail", "braid", "waves", "bob"]
 # people with no roster recipe get a hand-made one: (body, hairstyle, headwear, outfit, prop, face, hair colour)
 HAND = {
@@ -71,6 +71,23 @@ for nid, n in npcs.items():
         r["face"] = "soft" if r["face"] == "angular" and nid not in ("isaura", "ysolde", "hartley", "wren_ashdown", "dasha") else r["face"]
     r["preset"]["canvas_size"] = "48x48"
     out[nid] = r
+
+# the player: Sunblade (male and female), no weapon in hand. The crest colours become the armour colours at runtime.
+HERO_BASE = {"version": 6, "category": "male", "variant": "sunblade", "name": "Sunblade", "species": "human", "expression": "calm", "prop": "none", "asymmetry": "cross-body strap",
+             "accent": "#e2c18e", "skin": "#c98e69", "hair": "#453743", "border": True, "age": 19, "age_group": "Late teen", "age_inferred": True, "kingdom": "Independent", "shade": "#334b53",
+             "primary": "#68766b",
+             "preset": {"preset_name": "base_combatant_independent_male_sunblade", "canvas_size": "48x48", "perspective": "Top-Down 3/4", "head_to_body_ratio": "1:4", "outline_style": "Pure Black",
+                        "palette_max_colors": 18, "shading_technique": "Cel-Shaded", "primary_silhouette_hook": "Sunblade", "animation_frames": {"idle": 4, "walk": 6, "action": 5},
+                        "release_scope": "base", "evolves_from": None, "has_inferred_details": True}}
+hero = {
+    "male": dict(HERO_BASE, seed=48360476, gender="male", body="broad", hairstyle="bob", headwear="glasses", face="angular", outfit="armor", pose="grounded", flow="ribbon"),
+    "female": dict(HERO_BASE, seed=1300451301, gender="female", body="tall", hairstyle="ponytail", headwear="none", face="soft", expression="fierce", outfit="coat", pose="forward lean", flow="sash"),
+}
+look = {"hairstyles": {"male": ["bob", "swept", "spiky", "buzz", "waves"], "female": ["ponytail", "long", "braid", "bob", "waves"]},
+        "headwear": ["none", "glasses", "circlet", "hat"], "bodies": {"male": ["broad", "athletic", "tall"], "female": ["tall", "athletic", "lean"]},
+        "hair": ["#453743", "#2a2a2e", "#6a4a2a", "#a8742e", "#c9a64a", "#8a3a2a", "#d8d3cb"],
+        "skin": ["#f1c9a5", "#e5b18b", "#c98e69", "#a8714f", "#7a4e35", "#573826"]}
+lumen = json.loads(json.dumps(roster["Lumen"])); lumen["name"] = "Lumen"; lumen["gender"] = "neutral"
 json.dump({"_note": "DRAFT. Sprite Studio v6 recipes for every person in the game (v0.12.3 PaperCraft People). Built by tools/build_v6_people.py from the v6 roster; edit the script, not this file.",
-           "px": 96, "size": 42, "people": out, "source": src}, open(root / "data/sprites.json", "w"), indent=1, ensure_ascii=False)
+           "px": 96, "size": 42, "hero": hero, "look": look, "lumen": lumen, "people": out, "source": src}, open(root / "data/sprites.json", "w"), indent=1, ensure_ascii=False)
 print("wrote data/sprites.json:", len(out), "people;", sum(1 for v in src.values() if v == "roster"), "from the roster")

@@ -1265,6 +1265,37 @@
    "stages": [
     {
      "if": [
+      "letterDelivered"
+     ],
+     "unless": [
+      "romanced",
+      "imogenRomance"
+     ],
+     "minAffection": 50,
+     "has": {
+      "honey_tea": 1
+     },
+     "take": {
+      "honey_tea": 1
+     },
+     "set": [
+      "romanced",
+      "imogenRomance"
+     ],
+     "bond": "romance",
+     "xp": {
+      "romance": 60
+     },
+     "toast": "You and Imogen are courting. Romance bond made.",
+     "log": "House {house} and Imogen Ashcombe began courting (DRAFT story)",
+     "lines": [
+      "Honey tea, in the Archive, where it is strictly forbidden near the shelves. Of course you did.",
+      "I keep a drawer of letters I never sent. I would like to write you one that I do.",
+      "Courting, then. Quietly. Between the shelves."
+     ]
+    },
+    {
+     "if": [
       "letterTaken"
      ],
      "unless": [
@@ -1845,6 +1876,360 @@
     "ale"
    ],
    "tags": "solo character, original fantasy RPG duelist, thin sword, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "rowan",
+   "name": "Rowan Valcrest",
+   "x": 110,
+   "y": 262,
+   "cloak": "#6a7a9a",
+   "skin": "#e0b99a",
+   "lines": [
+    "The Valcrest name is a weight. I carry it as lightly as I can."
+   ],
+   "stages": [
+    {
+     "unless": [
+      "rowanMet"
+     ],
+     "set": [
+      "rowanMet"
+     ],
+     "affection": 6,
+     "log": "Met Rowan Valcrest in Kingsreach",
+     "lines": [
+      "New to the capital? Most people are, for a while.",
+      "Come by again once you know your way around. I would like that."
+     ]
+    },
+    {
+     "if": [
+      "rowanMet",
+      "kingMet"
+     ],
+     "unless": [
+      "romanced",
+      "rowanKin"
+     ],
+     "minAffection": 40,
+     "minStanding": 20,
+     "has": {
+      "ale": 1
+     },
+     "take": {
+      "ale": 1
+     },
+     "set": [
+      "romanced",
+      "rowanRomance"
+     ],
+     "bond": "romance",
+     "xp": {
+      "romance": 60
+     },
+     "toast": "You and Rowan Valcrest are courting. Romance bond made.",
+     "log": "House {house} and Rowan Valcrest began courting (DRAFT story)",
+     "lines": [
+      "You remembered what I like. Nobody does that.",
+      "I would like to walk the walls with you at dusk. Every dusk, if you will have it.",
+      "Let us call this what it is. We are courting. Slowly, and properly."
+     ]
+    },
+    {
+     "if": [
+      "rowanRomance"
+     ],
+     "lines": [
+      "The walls are quiet at dusk. Walk with me when you can.",
+      "I am glad it was you."
+     ]
+    },
+    {
+     "if": [
+      "rowanMet"
+     ],
+     "unless": [
+      "rowanRomance"
+     ],
+     "lines": [
+      "A friendship grows on small things. Ale is a good start, if you are asking.",
+      "Kingsreach is better with people who come back."
+     ]
+    }
+   ],
+   "role": "Royal knight",
+   "where": "Kingsreach",
+   "bio": "Knight of the Crown and the king's nephew. Courtable by any hero. DRAFT character, not yet reviewed.",
+   "likes": [
+    "ale",
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG knight, short hair, steady eyes, light plate, stylized 3D character render, portrait composition",
+   "proposed": true
+  },
+  {
+   "id": "isolde",
+   "name": "Isolde Valcrest",
+   "x": 84,
+   "y": 262,
+   "cloak": "#9a6a8a",
+   "skin": "#e5b18b",
+   "lines": [
+    "Treaties are only promises with better handwriting."
+   ],
+   "stages": [
+    {
+     "unless": [
+      "isoldeMet"
+     ],
+     "set": [
+      "isoldeMet"
+     ],
+     "affection": 6,
+     "log": "Met Isolde Valcrest in Kingsreach",
+     "lines": [
+      "New to the capital? Most people are, for a while.",
+      "Come by again once you know your way around. I would like that."
+     ]
+    },
+    {
+     "if": [
+      "isoldeMet",
+      "kingMet"
+     ],
+     "unless": [
+      "romanced",
+      "isoldeKin"
+     ],
+     "minAffection": 40,
+     "minStanding": 20,
+     "has": {
+      "honey_tea": 1
+     },
+     "take": {
+      "honey_tea": 1
+     },
+     "set": [
+      "romanced",
+      "isoldeRomance"
+     ],
+     "bond": "romance",
+     "xp": {
+      "romance": 60
+     },
+     "toast": "You and Isolde Valcrest are courting. Romance bond made.",
+     "log": "House {house} and Isolde Valcrest began courting (DRAFT story)",
+     "lines": [
+      "You remembered what I like. Nobody does that.",
+      "I would like to walk the walls with you at dusk. Every dusk, if you will have it.",
+      "Let us call this what it is. We are courting. Slowly, and properly."
+     ]
+    },
+    {
+     "if": [
+      "isoldeRomance"
+     ],
+     "lines": [
+      "The walls are quiet at dusk. Walk with me when you can.",
+      "I am glad it was you."
+     ]
+    },
+    {
+     "if": [
+      "isoldeMet"
+     ],
+     "unless": [
+      "isoldeRomance"
+     ],
+     "lines": [
+      "A friendship grows on small things. Honey Tea is a good start, if you are asking.",
+      "Kingsreach is better with people who come back."
+     ]
+    }
+   ],
+   "role": "Royal envoy",
+   "where": "Kingsreach",
+   "bio": "The king's niece, a writer of treaties. Courtable by any hero. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG envoy, braided hair, plum coat, stylized 3D character render, portrait composition",
+   "proposed": true
+  },
+  {
+   "id": "maren",
+   "name": "Maren Valcrest",
+   "x": 132,
+   "y": 262,
+   "cloak": "#7a8a5a",
+   "skin": "#c98e69",
+   "lines": [
+    "Every coin in this market has a name on it. Mine is usually Maren."
+   ],
+   "stages": [
+    {
+     "unless": [
+      "marenMet"
+     ],
+     "set": [
+      "marenMet"
+     ],
+     "affection": 6,
+     "log": "Met Maren Valcrest in Kingsreach",
+     "lines": [
+      "Oh, a traveller. Sit a moment, the market can wait.",
+      "You look like you could use a friend in the capital."
+     ]
+    },
+    {
+     "if": [
+      "marenMet",
+      "kingMet"
+     ],
+     "unless": [
+      "marenKin"
+     ],
+     "minAffection": 30,
+     "has": {
+      "honey_tea": 1
+     },
+     "take": {
+      "honey_tea": 1
+     },
+     "set": [
+      "marenKin"
+     ],
+     "bond": "kinship",
+     "xp": {
+      "kinship": 50
+     },
+     "toast": "Maren Valcrest counts you as kin. Kinship bond made.",
+     "log": "House {house} and Maren Valcrest became kin (DRAFT story)",
+     "lines": [
+      "That is kind of you. Truly.",
+      "Family is not only blood. I have decided you are mine, if you are willing.",
+      "Kinship, then. Come to my table any time."
+     ]
+    },
+    {
+     "if": [
+      "marenKin"
+     ],
+     "lines": [
+      "There is always a seat for you. Always.",
+      "Tell me about the road. I will tell you what the market is saying."
+     ]
+    },
+    {
+     "if": [
+      "marenMet"
+     ],
+     "unless": [
+      "marenKin"
+     ],
+     "lines": [
+      "Kindness first, kin after. That is how my mother put it.",
+      "Bring me something I like and we will see."
+     ]
+    }
+   ],
+   "role": "Market steward",
+   "where": "Kingsreach",
+   "bio": "Steward of the Royal Market's ledgers. Offers kinship, not romance. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea",
+    "grain"
+   ],
+   "tags": "solo character, original fantasy RPG steward, tidy bun, green apron, stylized 3D character render, portrait composition",
+   "proposed": true
+  },
+  {
+   "id": "clara",
+   "name": "Clara Valcrest",
+   "x": 90,
+   "y": 272,
+   "cloak": "#8a7a4a",
+   "skin": "#f1c9a5",
+   "lines": [
+    "Roses want patience. So do kings."
+   ],
+   "stages": [
+    {
+     "unless": [
+      "claraMet"
+     ],
+     "set": [
+      "claraMet"
+     ],
+     "affection": 6,
+     "log": "Met Clara Valcrest in Kingsreach",
+     "lines": [
+      "Oh, a traveller. Sit a moment, the market can wait.",
+      "You look like you could use a friend in the capital."
+     ]
+    },
+    {
+     "if": [
+      "claraMet",
+      "kingMet"
+     ],
+     "unless": [
+      "claraKin"
+     ],
+     "minAffection": 30,
+     "has": {
+      "honey": 1
+     },
+     "take": {
+      "honey": 1
+     },
+     "set": [
+      "claraKin"
+     ],
+     "bond": "kinship",
+     "xp": {
+      "kinship": 50
+     },
+     "toast": "Clara Valcrest counts you as kin. Kinship bond made.",
+     "log": "House {house} and Clara Valcrest became kin (DRAFT story)",
+     "lines": [
+      "That is kind of you. Truly.",
+      "Family is not only blood. I have decided you are mine, if you are willing.",
+      "Kinship, then. Come to my table any time."
+     ]
+    },
+    {
+     "if": [
+      "claraKin"
+     ],
+     "lines": [
+      "There is always a seat for you. Always.",
+      "Tell me about the road. I will tell you what the market is saying."
+     ]
+    },
+    {
+     "if": [
+      "claraMet"
+     ],
+     "unless": [
+      "claraKin"
+     ],
+     "lines": [
+      "Kindness first, kin after. That is how my mother put it.",
+      "Bring me something I like and we will see."
+     ]
+    }
+   ],
+   "role": "Palace gardener",
+   "where": "Kingsreach",
+   "bio": "Tends the royal gardens; the kindest Valcrest. Offers kinship, not romance. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey",
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG gardener, straw hat, earth-stained apron, stylized 3D character render, portrait composition",
+   "proposed": true
   }
  ]
 }
