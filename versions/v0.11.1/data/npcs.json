@@ -1,0 +1,820 @@
+{
+ "npcs": [
+  {
+   "id": "oren",
+   "name": "Oren the traveler",
+   "x": 12,
+   "y": 19,
+   "cloak": "#4a5a7a",
+   "skin": "#d9a77c",
+   "quest": "mark_remembers",
+   "role": "Traveler",
+   "where": "Emberwell",
+   "bio": "A quiet traveler who notices your legacy before anyone else.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG traveler, weathered blue cloak, quiet expression, village square, warm daylight, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "georgy",
+   "name": "Georgy",
+   "x": 69,
+   "y": 20,
+   "cloak": "#5a5f4a",
+   "skin": "#d2a07c",
+   "mustache": true,
+   "quest": "georgy_arrives",
+   "lines": [
+    "The road to Saltby is open now. Follow it east. Eat something first."
+   ],
+   "role": "Disciplined traveler",
+   "where": "Wayfarers' Rest",
+   "bio": "Knows Jon, Alex and Lumen. Rewards preparation, and has strong opinions about breakfast.",
+   "likes": [
+    "sea_salt",
+    "grilled_mackerel"
+   ],
+   "tags": "solo character, original fantasy RPG mentor, thick mustache, olive travel coat, campfire, stylized 3D character render, detailed clothing, portrait composition"
+  },
+  {
+   "id": "bram",
+   "name": "Bram",
+   "x": 12,
+   "y": 30,
+   "cloak": "#6d4a2a",
+   "skin": "#c98e65",
+   "lines": [
+    "That brewery was my life for forty years. Sixty gold and it's yours.",
+    "Grain in, ale out, time does the rest. Keep the vats fed."
+   ],
+   "role": "Retired brewer",
+   "where": "Emberwell",
+   "bio": "Wants his old brewery to flourish under a new owner.",
+   "likes": [
+    "ale",
+    "grain"
+   ],
+   "tags": "solo character, original fantasy RPG retired brewer, brown apron, flour-dusted hands, brewery doorway, warm daylight, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "mara",
+   "name": "Mara",
+   "x": 23,
+   "y": 18,
+   "cloak": "#2f5d6b",
+   "skin": "#8d5a3b",
+   "lines": [
+    "Trees west and south, copper past the river. Bring me what you find.",
+    "Slimes leave gel behind. Smells awful. Sells fine."
+   ],
+   "role": "Merchant",
+   "where": "Emberwell",
+   "bio": "A practical merchant who tracks what your household actually needs.",
+   "likes": [
+    "ore",
+    "logs"
+   ],
+   "tags": "solo character, original fantasy RPG merchant, rust-red headscarf, layered merchant apron, many-pocketed belt, medieval market stall, warm daylight, stylized 3D character render, detailed clothing, portrait composition"
+  },
+  {
+   "id": "wren",
+   "name": "Wren Halloway",
+   "x": 95,
+   "y": 22,
+   "cloak": "#3f6b86",
+   "skin": "#c68e68",
+   "quest": "saltby_welcome",
+   "lines": [
+    "Mind the gulls. They steal from tourists and tax collectors alike."
+   ],
+   "role": "Former Wayfinders leader",
+   "where": "Saltby",
+   "bio": "Once led the Wayfinders. Haunted by an expedition into the Gloomwild that nobody will discuss.",
+   "likes": [
+    "sea_salt",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG explorer, faded blue coat, weathered map case, harbor plaza, overcast light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "jarek",
+   "name": "Jarek Tidewell",
+   "x": 84,
+   "y": 20,
+   "cloak": "#2f6b5d",
+   "skin": "#a9744f",
+   "lines": [
+    "Rope, tar, salt. If it floats or keeps things from rotting, I sell it.",
+    "Cairn's miners come through here for rope and salt."
+   ],
+   "role": "Ship chandler",
+   "where": "Saltby",
+   "bio": "Runs Saltby Market and sources nautical supplies for anyone who asks politely.",
+   "likes": [
+    "ore",
+    "sea_salt"
+   ],
+   "tags": "solo character, original fantasy RPG ship chandler, teal apron, coiled rope, harbor market, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "mina",
+   "name": "Mina Calderon",
+   "x": 90,
+   "y": 22,
+   "cloak": "#3f7a86",
+   "skin": "#b57a55",
+   "lines": [
+    "Mackerel in the morning, snapper when the tide is kind. Bring me what you catch.",
+    "Taverns pay well for fresh fish. I pay better."
+   ],
+   "role": "Fishmonger",
+   "where": "Saltby",
+   "bio": "Arranges deliveries of the day's catch to every tavern on the coast.",
+   "likes": [
+    "mackerel",
+    "snapper"
+   ],
+   "tags": "solo character, original fantasy RPG fishmonger, striped apron, rolled sleeves, fish market stall, morning light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "dot",
+   "name": "Dot",
+   "x": 102,
+   "y": 20,
+   "cloak": "#8a3f6b",
+   "skin": "#d9a77c",
+   "lines": [
+    "Chowder is on. If you smell burnt toast, that is the stove, not a quest.",
+    "Bring me fish and salt and I will cook it properly."
+   ],
+   "role": "Tavern keeper",
+   "where": "Saltby",
+   "bio": "Keeps The Briny Cup and its kitchen. A new draft character, not yet in the lore registry.",
+   "likes": [
+    "mackerel",
+    "sea_salt",
+    "ale"
+   ],
+   "proposed": true,
+   "tags": "solo character, original fantasy RPG tavern cook, plum dress, kitchen towel, seaside tavern, warm lamplight, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "hamish",
+   "name": "Hamish Craig",
+   "x": 116,
+   "y": 19,
+   "cloak": "#5a6f7a",
+   "skin": "#b98560",
+   "quest": "hamish_rod",
+   "lines": [
+    "The mackerel say the tide is good. Do not argue with the mackerel."
+   ],
+   "role": "Fisherman",
+   "where": "Saltby",
+   "bio": "An eccentric angler who insists his catches answer him.",
+   "likes": [
+    "mackerel",
+    "snapper"
+   ],
+   "tags": "solo character, original fantasy RPG fisherman, grey oilskin, battered hat, fishing rod, pier at dawn, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "pell",
+   "name": "Pell Marrow",
+   "x": 113,
+   "y": 23,
+   "cloak": "#4a7aa8",
+   "skin": "#caa07c",
+   "quest": "pell_mend",
+   "lines": [
+    "The fleet comes home when I tell the water to behave. Mostly."
+   ],
+   "role": "Harbor water mage",
+   "where": "Saltby",
+   "bio": "An unhurried mage who protects the fishing fleet.",
+   "likes": [
+    "sea_salt",
+    "shashlik"
+   ],
+   "tags": "solo character, original fantasy RPG water mage, pale blue robes, wave-patterned sash, harbor steps, soft sea light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "ines",
+   "name": "Ines Calloway",
+   "x": 99,
+   "y": 23,
+   "cloak": "#6b5a2f",
+   "skin": "#c59470",
+   "lines": [
+    "The Wayfinders chart roads other people fear. We take members who plan for the trip."
+   ],
+   "role": "Head of the Wayfinders",
+   "where": "Saltby",
+   "bio": "A resourceful explorer who sets strict standards for every expedition.",
+   "likes": [
+    "sea_salt",
+    "grilled_mackerel"
+   ],
+   "tags": "solo character, original fantasy RPG expedition leader, brown leather coat, rolled maps, lodge doorway, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "kaia",
+   "name": "Kaia Marlowe",
+   "x": 84,
+   "y": 32,
+   "weapon": "dual_blades",
+   "cloak": "#7a2f3f",
+   "skin": "#b6805c",
+   "lines": [
+    "Twin Fangs do not teach forms. We teach improvisation and loyalty. Come back with a blade. Jarek at the Tidewell Forge sells the blades."
+   ],
+   "role": "Head of the Twin Fangs",
+   "where": "Saltby",
+   "bio": "A former smuggler queen who now leads the dual blades guild.",
+   "likes": [
+    "ale",
+    "shashlik"
+   ],
+   "tags": "solo character, original fantasy RPG dual blade master, crimson coat, twin daggers, harbor alley, dusk light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "tamsin",
+   "name": "Tamsin Wells",
+   "x": 86,
+   "y": 24,
+   "cloak": "#3f4a6b",
+   "skin": "#d0a07c",
+   "lines": [
+    "Welcome to Saltby. Keep off the crates after dark. Smugglers hate witnesses.",
+    "I know every route they use. That is not the same as catching them."
+   ],
+   "role": "Harbor guard",
+   "where": "Saltby",
+   "bio": "A fast-talking guard who knows the smugglers' routines.",
+   "likes": [
+    "grilled_mackerel",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG harbor guard, navy tabard, short spear, quick grin, town gate, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "nils",
+   "name": "Nils Ottar",
+   "x": 115,
+   "y": 28,
+   "cloak": "#5a5a4a",
+   "skin": "#c28b66",
+   "lines": [
+    "Boat to almost anywhere, for a fee. Not today though. The rope is wet.",
+    "Ask me again once the sea charts are done."
+   ],
+   "role": "Ferryman",
+   "where": "Saltby",
+   "bio": "A businesslike boatman who will row almost anywhere for a fee.",
+   "likes": [
+    "ale",
+    "sea_salt"
+   ],
+   "tags": "solo character, original fantasy RPG ferryman, patched coat, oar over shoulder, wooden jetty, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "gideon",
+   "name": "Gideon Tolland",
+   "x": 20,
+   "y": 23,
+   "cloak": "#6a2f3a",
+   "skin": "#d2a07c",
+   "quest": "gideon_deed",
+   "rank": "Lord of Emberwell Vale",
+   "court": true,
+   "lines": [
+    "House Tolland holds the Frontier charter. A deed with my signature outranks a deed with a rumor."
+   ],
+   "role": "Lord of Emberwell Vale",
+   "where": "Emberwell",
+   "bio": "Holds the Frontier charter and signs every land deed in the Vale. His wife Fiona owns the land under the market.",
+   "likes": [
+    "ale",
+    "grain"
+   ],
+   "tags": "solo character, original fantasy RPG frontier lord, wine-red coat, charter seal on a cord, village square, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "bastien",
+   "name": "Bastien Rochefort",
+   "x": 107,
+   "y": 31,
+   "cloak": "#2f3f66",
+   "skin": "#c98e65",
+   "rank": "Independent landholder",
+   "court": true,
+   "lines": [
+    "Lots by the water, no charter, no questions. I only ask that you build something that floats in a flood."
+   ],
+   "role": "Harbor landholder",
+   "where": "Saltby",
+   "bio": "Holds a warehouse deed older than the current dock records. Sells lots to people who plan to stay.",
+   "likes": [
+    "sea_salt",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG harbor landholder, navy cape, russet beard, wax-sealed scroll, warehouse door, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "pip",
+   "name": "Pip Tolland",
+   "x": 116,
+   "y": 25,
+   "cloak": "#4a6a7a",
+   "skin": "#d9a77c",
+   "rank": "Baron (renounced)",
+   "court": true,
+   "lines": [
+    "Don't call me baron. The ring is on a cord because I couldn't throw it in the sea. I tried twice.",
+    "My family wants me back in the manor. The boat wants me back at dawn. I pick the boat."
+   ],
+   "role": "Former baron, fisher",
+   "where": "Saltby",
+   "bio": "Gave up his title to run a fishing boat. Does not get along with his family, House Tolland.",
+   "likes": [
+    "grilled_mackerel",
+    "sea_salt"
+   ],
+   "tags": "solo character, original fantasy RPG former baron turned fisher, salt-stained sailor sweater, old ring on a cord, fishing boat, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "ronan",
+   "name": "Ronan Blacktide",
+   "x": 92,
+   "y": 31,
+   "cloak": "#3f4f6a",
+   "skin": "#c2926c",
+   "lines": [
+    "Gulls low means weather inbound. Gulls high means gulls. That's all forty years taught me.",
+    "Red sky at night, fine. Red sky at morning, find a roof."
+   ],
+   "role": "Retired coastguard",
+   "where": "Saltby",
+   "bio": "Teaches weather signs from memory. Hear safe sailing advice from him.",
+   "likes": [
+    "ale",
+    "shashlik"
+   ],
+   "tags": "solo character, original fantasy RPG retired coastguard, faded naval coat, silver beard, barometer, harbor road, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "rafael",
+   "name": "Rafael Velaris",
+   "x": 114,
+   "y": 31,
+   "cloak": "#1f2a4a",
+   "skin": "#c9946a",
+   "rank": "Lord of House Velaris",
+   "court": true,
+   "lines": [
+    "I move a little pepper between Port Marisol and here. Entirely legal pepper.",
+    "If anyone from the Harbor Watch asks, I was admiring the tide."
+   ],
+   "role": "Smuggler lord",
+   "where": "Saltby",
+   "bio": "Cassian Velaris's cousin. Runs smuggling between Port Marisol and Saltby. Charming about it.",
+   "likes": [
+    "sea_salt",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG smuggler lord, midnight sailor coat, pearl ear stud, hidden pockets, shoreline at dusk, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "gorran",
+   "name": "Gorran Flint",
+   "x": 89,
+   "y": 60,
+   "cloak": "#6a6f72",
+   "skin": "#c4906a",
+   "quest": "cairn_brace",
+   "lines": [
+    "Quiet is good. Quiet means the beams are holding."
+   ],
+   "role": "Earth mage of the mines",
+   "where": "Cairn",
+   "bio": "Shores up tunnels with a touch. His best spells prevent disasters.",
+   "likes": [
+    "ore",
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG earth mage, stone-grey hood, copper gauntlets, angular staff, mine mouth, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "orrin",
+   "name": "Orrin Slate",
+   "x": 92,
+   "y": 59,
+   "cloak": "#5a5f66",
+   "skin": "#cf9c74",
+   "quest": "cairn_charter",
+   "lines": [
+    "Measure twice, set once, and thank the bridge."
+   ],
+   "role": "Head of the Stonebound",
+   "where": "Cairn",
+   "bio": "Built the bridge outside Emberwell. Practical builder who understands roads, houses and bridges.",
+   "likes": [
+    "stone",
+    "plank"
+   ],
+   "tags": "solo character, original fantasy RPG guild builder, grey mason vest, copper measuring tools, stone ring, town plaza, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "tova",
+   "name": "Tova Grimsdottir",
+   "x": 99,
+   "y": 58,
+   "weapon": "axe",
+   "cloak": "#8a3a2a",
+   "skin": "#d9a98a",
+   "quest": "cairn_axe",
+   "lines": [
+    "Swing from the hips and shout from the belly! Dane at the Deepfire Forge sells a proper axe."
+   ],
+   "role": "Head of the Red Axe",
+   "where": "Cairn",
+   "bio": "Felled a Gloomwild beast with one swing. Believes a tool can be a heroic weapon.",
+   "likes": [
+    "ale",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG axe guild leader, copper-red braid, charcoal miner armor, red-edged axe, plaza, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "edric",
+   "name": "Edric Stone",
+   "x": 95,
+   "y": 68,
+   "cloak": "#8a5a2a",
+   "skin": "#c28b66",
+   "lines": [
+    "Hammer's for the rock, lantern's for the dark. I only use the first on slimes.",
+    "Lower seams stay sealed. Don't ask me why. I don't know why, and that bothers me."
+   ],
+   "role": "Mine guard",
+   "where": "Cairn",
+   "bio": "Practical guard who repurposes mining equipment. Fights with a mining hammer.",
+   "likes": [
+    "honey",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG mine guard, copper miner's armor, squared hammer, lantern, mine gate, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "mags",
+   "name": "Mags Copperpot",
+   "x": 96,
+   "y": 63,
+   "cloak": "#b86a2a",
+   "skin": "#d2a07c",
+   "lines": [
+    "A hundred miners and one ladle. Sit down, eat, don't talk about the weather."
+   ],
+   "role": "Miners' cook",
+   "where": "Cairn",
+   "bio": "Feeds a hundred miners a day. Gruff, generous, never idle.",
+   "likes": [
+    "grain",
+    "sea_salt"
+   ],
+   "tags": "solo character, original fantasy RPG miners' cook, copper cooking apron, red kerchief, huge ladle, canteen steam, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "bo",
+   "name": "Bo Kettering",
+   "x": 92,
+   "y": 64,
+   "cloak": "#c9a02a",
+   "skin": "#d9b08a",
+   "lines": [
+    "The bees like the copper dust. Don't ask me why. Don't ask the bees either.",
+    "My honey cures hangovers. Don't tell Mags. She'd put it in the stew."
+   ],
+   "role": "Beekeeper",
+   "where": "Cairn",
+   "bio": "Gentle beekeeper. His amber honey is a local favorite.",
+   "likes": [
+    "grain",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG beekeeper, honey-yellow suit, mesh veil, bee-shaped pin, hives on a hillside, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "dane",
+   "name": "Dane Mercer",
+   "x": 88,
+   "y": 64,
+   "cloak": "#3a4a6a",
+   "skin": "#c4906a",
+   "lines": [
+    "Don't replace a pick that can be mended. That's how you end up buying forty picks."
+   ],
+   "role": "Tool repairer",
+   "where": "Cairn",
+   "bio": "Restores worn mining picks for apprentices at a fair price.",
+   "likes": [
+    "ore",
+    "logs"
+   ],
+   "tags": "solo character, original fantasy RPG tool repairer, copper goggles, soot-blue vest, leather roll, workshop bench, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "gunnar",
+   "name": "Gunnar Slatehand",
+   "x": 99,
+   "y": 64,
+   "cloak": "#6a6a62",
+   "skin": "#caa07c",
+   "lines": [
+    "Every name on the wall was somebody's shift partner. I only carve what I'm told."
+   ],
+   "role": "Stone sculptor",
+   "where": "Cairn",
+   "bio": "Independent sculptor who carves memorials for ordinary miners.",
+   "likes": [
+    "stone",
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG stone sculptor, grey wool cap, ochre vest, stone mallet, memorial wall, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "esther",
+   "name": "Esther Flint",
+   "x": 85,
+   "y": 63,
+   "cloak": "#5a4a6a",
+   "skin": "#d6b08c",
+   "quest": "cairn_seam",
+   "lines": [
+    "Everything I know is in the tube. I just can't read it the way I used to."
+   ],
+   "role": "Retired mine surveyor",
+   "where": "Cairn",
+   "bio": "Remembers a sealed copper seam. Gorran Flint's relative, though neither will say how close.",
+   "likes": [
+    "honey",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG retired mine surveyor, grey braid, copper spectacles, map tube, plaza bench, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "idris",
+   "name": "Idris Sahrani",
+   "x": 102,
+   "y": 64,
+   "cloak": "#2f4a7a",
+   "skin": "#c28b66",
+   "rank": "Prince of Lyceria",
+   "court": true,
+   "visiting": true,
+   "lines": [
+    "Copper conducts better than gold, if you can believe my father. He can't.",
+    "I came for the ore and stayed for Mags's stew. The Stonebound let me tinker in a corner of the Yard."
+   ],
+   "role": "Prince, tinkerer",
+   "where": "Cairn",
+   "bio": "A Lyceria prince who ran off to Voltgard to tinker. Visiting Cairn for copper; his father calls his machines toys. Placement in Cairn is canon-draft.",
+   "likes": [
+    "ore",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG tinkerer prince, oil-stained vest, brass goggles, blue scarf, workshop corner, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "maribel",
+   "name": "Maribel Riddim",
+   "x": 153,
+   "y": 57,
+   "cloak": "#c9402a",
+   "skin": "#c58a62",
+   "lines": [
+    "Ska is the sound of everybody being allowed to be late, together.",
+    "Clap on the upbeat, friend. The downbeat is for people who already know where they are going.",
+    "The guild has one rule: if the floor is not shaking, play it again.",
+    "I learned the horn from a gull. Do not tell my mother. She taught me the horn."
+   ],
+   "role": "Head of the Ska Bard Guild",
+   "where": "Port Marisol",
+   "bio": "A warm, patient horn player who runs Riddim Hall. A new draft character, not yet in the lore registry.",
+   "likes": [
+    "mead",
+    "honey_tea"
+   ],
+   "proposed": true,
+   "tags": "solo character, original fantasy RPG bard, head of the ska bard guild, island setting, warm light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "sunny",
+   "name": "Sunny Pellegrin",
+   "x": 149,
+   "y": 14,
+   "cloak": "#d9a933",
+   "skin": "#d8a47c",
+   "lines": [
+    "Welcome to the bandstand! The acoustics are the sea. It never complains.",
+    "Three chords and a bright mood, that is all a song needs. I add the third chord on Thursdays.",
+    "I once played to a pod of dolphins. They requested a ballad. Tough crowd.",
+    "If a tune gets stuck in your head, hum it to a gull. They take it away. Something about taxes."
+   ],
+   "role": "Bard",
+   "where": "Isla Brisa",
+   "bio": "A bright, fast ukulele player who treats every gull as a fan. A new draft character.",
+   "likes": [
+    "salt_lemonade",
+    "mackerel"
+   ],
+   "proposed": true,
+   "tags": "solo character, original fantasy RPG bard, bard, island setting, warm light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "tobias",
+   "name": "Tobias Brine",
+   "x": 174,
+   "y": 30,
+   "cloak": "#5a6a5a",
+   "skin": "#c08e68",
+   "lines": [
+    "Quiet night. Good. That means the sea is thinking.",
+    "I play the accordion for the fish. They never clap, but they never leave either.",
+    "Sing low, sail slow, and never whistle near the cave. That is a song and a warning.",
+    "Come back after dark if you want the good songs. The bad ones I play in daylight."
+   ],
+   "role": "Hermit bard",
+   "where": "Cayo Coral",
+   "bio": "A gruff accordion player who only plays after dark. A new draft character.",
+   "likes": [
+    "snapper_stew",
+    "ale"
+   ],
+   "proposed": true,
+   "tags": "solo character, original fantasy RPG bard, hermit bard, island setting, warm light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "lupe",
+   "name": "Lupe Mareo",
+   "x": 148,
+   "y": 58,
+   "cloak": "#8a3f6b",
+   "skin": "#c9946e",
+   "lines": [
+    "Darling, you carry yourself like a person who owes me a dance.",
+    "Washboards are the finest instruments ever invented. You can do laundry between verses.",
+    "I never play the same song twice. I play the same song every time, with different hats.",
+    "Tip the bard, tip the bard. Not me, I do not need it. Tip the bard, yes, me."
+   ],
+   "role": "Washboard bard",
+   "where": "Port Marisol",
+   "bio": "A flirty, swingy washboard player with the best hats on the islands. A new draft character.",
+   "likes": [
+    "cider",
+    "grilled_mackerel"
+   ],
+   "proposed": true,
+   "tags": "solo character, original fantasy RPG bard, washboard bard, island setting, warm light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "quill",
+   "name": "Quill Anders",
+   "x": 155,
+   "y": 13,
+   "cloak": "#4a6a7a",
+   "skin": "#e0b894",
+   "lines": [
+    "Oh! Hello. Sorry. I will be quiet. I mean, I will play. Sorry.",
+    "The flute has a nice shy voice. It says what I cannot. Mostly 'ahem.'",
+    "Please do not clap too loud. The gulls will think it is a storm.",
+    "I practice in the lagoon. The mermaids hum along. They are very polite about my mistakes."
+   ],
+   "role": "Shy bard",
+   "where": "Isla Brisa",
+   "bio": "A nervous flute player who apologizes before every song. A new draft character.",
+   "likes": [
+    "honey",
+    "honey_tea"
+   ],
+   "proposed": true,
+   "tags": "solo character, original fantasy RPG bard, shy bard, island setting, warm light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "dasha",
+   "name": "Dasha Vell",
+   "x": 142,
+   "y": 57,
+   "cloak": "#6a2f3a",
+   "skin": "#b8825e",
+   "lines": [
+    "BOOM. That was my hello. Do you want the long hello?",
+    "If you hear a drum from the other side of the sea, that was me, and I meant it.",
+    "I named my loudest drum Kraken. When I play it, the real one gets nervous. Probably.",
+    "Rhythm is just bravery with a count. Count with me. One. Two. THREE!"
+   ],
+   "role": "Drummer bard",
+   "where": "Port Marisol",
+   "bio": "A thundering, fearless drummer. A new draft character.",
+   "likes": [
+    "ale",
+    "miners_stew"
+   ],
+   "proposed": true,
+   "tags": "solo character, original fantasy RPG bard, drummer bard, island setting, warm light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "brightwater",
+   "name": "Dr. Ignatius Brightwater",
+   "x": 103,
+   "y": 96,
+   "cloak": "#e4e0cf",
+   "skin": "#d9b08a",
+   "mustache": true,
+   "proposed": true,
+   "lines": [
+    "Welcome to the Outpost. We study the Gloomwild, and so far our only finding is that it is angry.",
+    "The spore haze thins on the roads and in the camps. A Filter Mask thins it everywhere else. I have measured. Twice.",
+    "Calla keeps people alive and Odessa keeps the monsters honest. I keep the notes. Mostly I keep losing the notes.",
+    "Rule one of fieldwork: never feed the pixy. Rule two: see rule one.",
+    "If you want to travel with one of my researchers, ask her. I will complain, but quietly, and for a short time.",
+    "The jungle gets worse the deeper you go. The Deep Rot is the part with the dark floor. I do not recommend it. I go every Tuesday."
+   ],
+   "role": "Field scientist",
+   "where": "The Gloomwild",
+   "bio": "Runs the Research Outpost, a hammock hut on the edge of the Gloomwild. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG field scientist, round spectacles, cream coat with many pockets, jungle research hut, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "calla",
+   "name": "Calla Ferreira",
+   "x": 101,
+   "y": 92,
+   "cloak": "#4f8f7a",
+   "skin": "#c58a64",
+   "proposed": true,
+   "lines": [
+    "I am the medical researcher here. Spore sickness, mostly. Also bites. Also, once, a very confused pixy.",
+    "If you are hurt, I can walk with you. The doctor will survive a few days without me. The notes will not."
+   ],
+   "role": "Medical researcher",
+   "where": "The Gloomwild",
+   "bio": "Studies spore sickness and jungle remedies. Can travel with you as a medic. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea",
+    "grilled_mackerel"
+   ],
+   "tags": "solo character, original fantasy RPG field medic, green satchel of herbs, braided dark hair, calm smile, jungle hut, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "odessa",
+   "name": "Odessa Lowell",
+   "x": 109,
+   "y": 96,
+   "cloak": "#8a6a3a",
+   "skin": "#e0b894",
+   "proposed": true,
+   "lines": [
+    "Animal and mob research. I sketch them, I time them, and I try very hard not to become the sample.",
+    "Every beast out there has a tell. The wolf's howl, the spider's web, the bear's, well, the bear's bear. I can show you if you bring me along."
+   ],
+   "role": "Animal and mob researcher",
+   "where": "The Gloomwild",
+   "bio": "Studies the beasts of the Gloomwild from a safe distance, mostly. Can travel with you as a slingshot scout. DRAFT character, not yet reviewed.",
+   "likes": [
+    "ale",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG beast researcher, leather field vest, sketchbook, slingshot, short copper hair, jungle hut, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "fern",
+   "name": "Fern Delacroix",
+   "x": 99,
+   "y": 128,
+   "cloak": "#5f8a4a",
+   "skin": "#b9805a",
+   "proposed": true,
+   "lines": [
+    "Hey, friend. Sit. The spring is warm and nobody here is in a hurry.",
+    "I grow leaf that closes wounds. Deep in the Rot, close to the Gate road. Best soil in the world, worst neighbours.",
+    "The Gate road? Keep walking south along the winding stone. Past my hut, past the dark floor, and it climbs to a big gate. That is the way to Kingdom 1.",
+    "You can only reach the road by staying on it. Do not stray into the dark floor without a mask, friend. It will not be gentle.",
+    "Heard the monkeys stole a researcher's hat last week. I did not see anything. I was asleep. In the hammock."
+   ],
+   "role": "Herbalist",
+   "where": "The Gloomwild",
+   "bio": "Grows medical plants deep in the Gloomwild, close to the road toward Kingdom 1. Takes investors. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG herbalist, relaxed posture, straw hat, vine-wrapped sleeves, hammock hut with torches, stylized 3D character render, portrait composition"
+  }
+ ]
+}

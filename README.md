@@ -40,7 +40,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.11) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.11.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.11.1** Royal Field Sprites | 2026-12-04 | The 18 Gloomwild beasts redrawn with outlines, rim light and a proper monkey and centaur; mobs hop and lean as they move | [Play](https://sukonik.github.io/codemark/versions/v0.11.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.1/m/) | [2e87432](https://github.com/Sukonik/codemark/tree/2e87432) |
 | **v0.11** The Gloomwild | 2026-12-04 | A vast toxic jungle: 18 mobs, poison and the Filter Mask, 4 combat mark shrines, two inn huts, four new characters | [Play](https://sukonik.github.io/codemark/versions/v0.11/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11/m/) | [17e600b](https://github.com/Sukonik/codemark/tree/17e600b) |
 | **v0.10.5** Ranger Balance and Weapon Badges | 2026-12-04 | Bow and axe balance, a Crest Box badge for each weapon family, Ranger badge | [Play](https://sukonik.github.io/codemark/versions/v0.10.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.5/m/) | [7ae6948](https://github.com/Sukonik/codemark/tree/7ae6948) |
 | **v0.10.4** Ranger Weapon Update | 2026-12-04 | Slingshot and Throwing Axe, longer-reaching bows, six unique-effect bows | [Play](https://sukonik.github.io/codemark/versions/v0.10.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.4/m/) | [d1a64c9](https://github.com/Sukonik/codemark/tree/d1a64c9) |
@@ -61,6 +62,10 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.11.1 · Royal Field Sprites
+
+<img src="docs/screenshots/v0.11.1/beasts.jpg" alt="The 18 redrawn Gloomwild beasts" width="640">
 
 ### v0.11 · The Gloomwild
 
@@ -592,7 +597,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.11). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.11.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -604,7 +609,7 @@ The [playable versions page](https://sukonik.github.io/codemark/versions/) recor
 | v0.8 | Mobs 1 & Weapons 3 | Four weapon tiers with unique buffs, chests, enemy drops, buzzstones and Enhancements, Buffs, the weapon wheel, armor and jewelry, the Troll and Orange Slimes, +10 health per guild, RAM and battery savers, one-job-per-key controls ([guide](docs/mobs-weapons-guide.md), [plan](docs/plans/v0.8-mobs-1-weapons-3.md)) | [#22](https://github.com/Sukonik/codemark/pull/22) |
 | v0.9 | Followers, Companions and Menus | Four followers with kinship and romance, a cleaner two-level menu on CodeMark Royal UI with one-tap Save and Load, the guild Armory, stronger super weapons | [#23](https://github.com/Sukonik/codemark/pull/23) |
 | v0.10 | Secret Treasure, Bards, Music, Islands and Boats | Purple secret boxes (1 to 2 per region) with secret weapons, the Ska Bard Guild and a playable music stage, the Turquesa Sea's three islands, build and sail a small boat | Built: [v0.10 guide](docs/v0.10-guide.md), [plan](docs/plans/v0.10-treasure-bards-islands-boats.md) |
-| v0.11, v0.11.1, v0.11.2 | The Gloomwild: the Toxic Jungle and Mobs 2 (one slice per release) | The Gloomwild, poison and spore hazards, six new mobs and a boss, buzzstone mining, a jungle road and a sea road to the first kingdom's gateway | Plan: [v0.11 plan](docs/plans/v0.11-toxic-jungle-mobs-2.md) |
+| v0.11, v0.11.1 (sprites), v0.11.2, v0.11.3 | The Gloomwild: the Toxic Jungle and Mobs 2 (one slice per release) | The Gloomwild, poison and spore hazards, six new mobs and a boss, buzzstone mining, a jungle road and a sea road to the first kingdom's gateway | Plan: [v0.11 plan](docs/plans/v0.11-toxic-jungle-mobs-2.md) |
 | v1.0 | The Frontier | Cairn, gear, frontier progression and polish | [#7](https://github.com/Sukonik/codemark/pull/7) |
 | v1.1 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |
 
