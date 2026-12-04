@@ -41,7 +41,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.11.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.11.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.11.2** Mobs 2 | 2026-12-04 | Tiers on every mob, Vine Lurker, Rot Hound packs, Mire Archer, Bog Troll, knocked-out followers and the Bestiary | [Play](https://sukonik.github.io/codemark/versions/v0.11.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.2/m/) | [ec55d52](https://github.com/Sukonik/codemark/tree/ec55d52) |
 | **v0.11.1** Royal Field Sprites | 2026-12-04 | The 18 Gloomwild beasts redrawn with outlines, rim light and a proper monkey and centaur; mobs hop and lean as they move | [Play](https://sukonik.github.io/codemark/versions/v0.11.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.1/m/) | [2e87432](https://github.com/Sukonik/codemark/tree/2e87432) |
 | **v0.11** The Gloomwild | 2026-12-04 | A vast toxic jungle: 18 mobs, poison and the Filter Mask, 4 combat mark shrines, two inn huts, four new characters | [Play](https://sukonik.github.io/codemark/versions/v0.11/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11/m/) | [17e600b](https://github.com/Sukonik/codemark/tree/17e600b) |
 | **v0.10.5** Ranger Balance and Weapon Badges | 2026-12-04 | Bow and axe balance, a Crest Box badge for each weapon family, Ranger badge | [Play](https://sukonik.github.io/codemark/versions/v0.10.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.10.5/m/) | [7ae6948](https://github.com/Sukonik/codemark/tree/7ae6948) |
@@ -63,6 +64,13 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.11.2 · Mobs 2
+
+<table><tr>
+<td><img src="docs/screenshots/v0.11.2/beasts.jpg" alt="All 22 jungle mobs" width="520"></td>
+<td><img src="docs/screenshots/v0.11.2/bestiary-phone.jpg" alt="The Bestiary" width="220"></td>
+</tr></table>
 
 ### v0.11.1 · Royal Field Sprites
 
@@ -552,6 +560,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 **New characters (proposed, DRAFT).** Dr. Ignatius Brightwater (field scientist), **Calla Ferreira** (medical researcher; follower medic who heals and clears poison), **Odessa Lowell** (animal and mob researcher; follower slingshot scout), **Fern Delacroix** (herbalist). Only one of Calla and Odessa can travel with you at a time. Fern asks you to back his Leaf Garden: **240 gold, then 8 gold every dawn**. He also points the way to the Gate road toward Kingdom 1 (the gate itself comes in v0.11.2).
 
+## Mobs 2 (v0.11.2)
+
+All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
 ## Weapon badges (v0.10.5)
 
 Every weapon family has its own badge in the Crest Box (Menu > Hero > Crests, Combat Crests). Land the finishing blow on **25 foes** with a weapon to earn its badge: Swordhand, Greatblade, Twin Blades, Bowman, Staffbearer, Sparkcaller, Spearhead, Shieldwall, Axebearer, Hammerfall, Quiet Hand, Tidehand, Stone Slinger and Axe Thrower. Win 25 with each of the bow, slingshot and throwing axe for the **Ranger** badge. Kills by followers, spells and fists do not count, and counting starts from v0.10.5 (older saves start at zero). Burn kills count for the weapon that lit the fire.
@@ -598,7 +610,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.11.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.11.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

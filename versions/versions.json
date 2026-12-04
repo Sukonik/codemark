@@ -1,6 +1,34 @@
 {
  "versions": [
   {
+   "version": "v0.11.2",
+   "name": "Mobs 2",
+   "date": "2026-12-04",
+   "commit": "ec55d52",
+   "summary": "Every mob gets a tier, four new strong jungle mobs arrive, followers can be knocked out, and a Bestiary records what you have met.",
+   "highlights": [
+    "Tiers on every mob: weak, common, strong, boss-class",
+    "Vine Lurker (ambush and root), Rot Hound (packs), Mire Archer (dodgeable spit, capped projectiles), Bog Troll (regenerates)",
+    "Jungle hits can knock out fighting or medic followers; they never die and rise at camps, huts and towns",
+    "Menu > World > Bestiary lists what you have seen and beaten",
+    "Old saves load with an empty Bestiary"
+   ],
+   "screenshots": [
+    "beasts.jpg",
+    "bestiary-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
+   "version": "v0.11.2",
+   "name": "Mobs 2",
+   "date": "2026-12-04",
+   "commit": "ec55d52",
+   "summary": "",
+   "highlights": [],
+   "screenshots": []
+  },
+  {
    "version": "v0.11.1",
    "name": "Royal Field Sprites",
    "date": "2026-12-04",

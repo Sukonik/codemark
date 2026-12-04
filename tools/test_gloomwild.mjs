@@ -16,7 +16,7 @@ const mobs = Object.entries(E).filter(([, e]) => e.jungle);
 
 // ---- the mobs: 8 common, 4 epic wanderers, 6 supers that keep to caves and hours ----
 const tier = t => mobs.filter(([, e]) => e.tier === t).map(([id]) => id);
-assert.equal(tier('common').length, 8, 'eight common mobs'); assert.equal(tier('epic').length, 4, 'four epic mobs'); assert.equal(tier('super').length, 6, 'six super mobs');
+assert.equal(tier('common').length, 8, 'eight common mobs'); assert.equal(tier('epic').length, 8, 'eight epic mobs (4 wanderers and 4 from Mobs 2)'); assert.equal(tier('super').length, 6, 'six super mobs');
 for (const id of ['horned_beetle', 'creepy_moth', 'goober_goblin', 'jungle_dog', 'evil_pixy', 'velociraptor', 'saber_cat', 'dire_wolf', 'grand_spider', 'black_bear', 'jungle_centaur']) assert.ok(E[id], 'asked-for mob ' + id);
 for (const [id, e] of mobs) { assert.ok(e.sprite === id && e.hp > 0 && e.damage > 0 && e.speed > 0 && e.drops?.table?.length, id + ' is complete'); assert.ok(!/—/.test(JSON.stringify(e)), 'no em dashes'); }
 const avg = t => tier(t).reduce((a, id) => a + E[id].hp, 0) / tier(t).length;
@@ -25,7 +25,7 @@ for (const id of tier('super')) assert.ok(E[id].damage <= 10 && E[id].hitMs >= 8
 assert.ok(E.dire_wolf.howl && E.grand_spider.web && E.black_bear.cause === 'bear' && E.jungle_centaur.speed > 80 && E.jungle_centaur.hitMs < 1000, 'super skills');
 assert.ok(E.spore_slime.poison && E.evil_pixy.drain && E.goober_goblin.pilfer, 'common skills');
 assert.ok(E.mossback_ogre.stomp.warn >= 600, 'the stomp is always telegraphed');
-for (const e of Object.values(E)) assert.ok(!e.tier || ['common', 'epic', 'super'].includes(e.tier));
+for (const e of Object.values(E)) assert.ok(!e.tier || ['weak', 'common', 'epic', 'super'].includes(e.tier));
 // drops get better with tier
 const sup = id => E[id].drops.table.find(t => t.kind === 'super')?.w || 0;
 assert.equal(sup('spore_slime'), 0); assert.ok(sup('velociraptor') > 0 && sup('dire_wolf') > sup('velociraptor'));
@@ -119,4 +119,4 @@ const old = JSON.parse(JSON.stringify(G.toPacket())); const st = old.state; dele
 G.setState(G.migrate ? G.migrate(st) : st); S = G.S; assert.equal(S.status.poison, 0); assert.ok('mask' in S.gear, 'old saves gain the mask slot'); assert.deepEqual(S.invest, {});
 const sav = JSON.parse(fs.readFileSync(new URL('./saves/era11-v0105-badges.json', import.meta.url), 'utf8')); G.setState(G.fromPacket(sav)); S = G.S;
 assert.equal(S.status.poison, 0); assert.ok(S.magic.known.length >= 0); assert.deepEqual(S.invest, {}, 'old saves gain invest');
-console.log('Gloomwild tests passed: 8 common, 4 epic, 6 super mobs, 4 mark shrines, poison and the mask, 8 chests and 2 purple boxes.');
+console.log('Gloomwild tests passed: 8 common, 8 epic, 6 super mobs, 4 mark shrines, poison and the mask, 8 chests and 2 purple boxes.');

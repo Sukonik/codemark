@@ -1578,6 +1578,58 @@
    "respawnMin": 60
   },
   {
+   "enemy": "vine_lurker",
+   "rect": [
+    34,
+    101,
+    160,
+    143
+   ],
+   "max": 3,
+   "roam": 14,
+   "near": 700,
+   "respawnMin": 60
+  },
+  {
+   "enemy": "rot_hound",
+   "rect": [
+    34,
+    101,
+    160,
+    143
+   ],
+   "max": 4,
+   "roam": 14,
+   "near": 700,
+   "respawnMin": 60
+  },
+  {
+   "enemy": "mire_archer",
+   "rect": [
+    34,
+    101,
+    160,
+    143
+   ],
+   "max": 2,
+   "roam": 14,
+   "near": 700,
+   "respawnMin": 60
+  },
+  {
+   "enemy": "bog_troll",
+   "rect": [
+    34,
+    101,
+    160,
+    143
+   ],
+   "max": 1,
+   "roam": 14,
+   "near": 700,
+   "respawnMin": 60
+  },
+  {
    "enemy": "dire_wolf",
    "rect": [
     34,
