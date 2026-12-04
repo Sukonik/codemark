@@ -35,3 +35,8 @@ Every hook is unique and combines three specific anchors: head/hair/crown + tors
 4. Preserve previous Studio versions, live NPC identifiers and gameplay. No automatic in-game art replacement or third-party asset redistribution. Export full JSON array and a separate manifest with revision, parity, inferred fields and unresolved canon decisions. Reject incomplete batches rather than labeling them complete.
 
 V5 is planned independently of v4, which remains a creature authoring tool.
+
+
+## Implementation revision
+
+Owner replaced pixel direction with smooth cutout illustration and merged planned v3.2/v4.1 into v5. See the Studio guide. Roster presets and provisional audit have been generated; visual review, canon release confirmation, true directional rigs and premium hand-authored assets remain pending. Logical resolution and color budgets are preserved as design metadata; actual PNGs are 6x antialiased art.

@@ -189,6 +189,29 @@ Owner-supplied December 4, 2026. Planned for v4 while the owner reviews v3. Thes
 
 [See the Studio guide](sprite-studio-guide.md#v4-royal-bestiary-planned).
 
-## Part 5 and onward
+## Part 5 | Smooth 2D cutouts, storybook scenes and puppet rigs (Studio v5)
+
+Owner-directed pivot away from native low-resolution pixel art toward smooth illustrated cutouts and collectible visual identities. v5 combines the intended v3.2 character and v4.1 creature refinements with the NPC roster foundry. Keep the current Phaser game 2D; no engine migration is necessary.
+
+| Resource | Evaluation purpose | Repository license metadata / caveat |
+|---|---|---|
+| [Paper Cut](https://github.com/LLCOOLT/paper-cut) | Paper-style scene and turn architecture reference | MIT; reverse-engineered game reference only, no game code/assets imported |
+| [PaperMario2](https://github.com/NWPlayer123/PaperMario2) | Scene graph and battle staging research | MIT; decompilation, separate original IP rights |
+| [Paper Mario ReCut Deprecated](https://github.com/SMCGames/Paper-Mario-ReCut-Deprecated) | Historical recompilation architecture research | MIT; project name marks deprecated; not an approved runtime |
+| [Paper Mario GitHub topic](https://github.com/topics/paper-mario) | Discovery directory | Individual project terms vary |
+| [Papercraft](https://github.com/xikhar/papercraft) | Handcrafted pop-up scene and interface concepts | MIT |
+| [twopoint5d](https://github.com/spearwolf/twopoint5d) | Three.js depth and sprite placement concepts | NOASSERTION; inspect license text before reuse |
+| [bevy_sprite3d](https://github.com/FraserLee/bevy_sprite3d) | Lit sprites in 3D for future engine research | MIT; Rust/Bevy |
+| [draw-billboard](https://github.com/mikolalysenko/draw-billboard) | Minimal billboard rendering concepts | MIT |
+| [UnitySpriteShaders](https://github.com/traggett/UnitySpriteShaders) | Sprite material and lighting research | MIT; Unity |
+| **[open-bone](https://github.com/UXCentury/open-bone)** | Priority future articulated puppet/rig editor evaluation | MIT |
+| **[rigby2d](https://github.com/jaisurya-dev-art/rigby2d)** | Layered PSD, auto-rig, IK and animation export evaluation | Apache-2.0 metadata; inspect runtime/asset terms |
+| **[cutan](https://github.com/reeleehq/cutan)** | Expression swaps, cutout animation and lip-sync concepts | MIT |
+| [drei](https://github.com/pmndrs/drei) | Billboard and 2.5D stage reference for future experiments | MIT |
+| [react-three-fiber](https://github.com/pmndrs/react-three-fiber) | Optional future React/Three.js stage | MIT |
+
+Repository metadata inspected December 4, 2026. MIT on port/decompilation code does not grant rights to Nintendo characters, art, sounds, names or other original game content. Use broad principles only; no code or assets copied from those projects. Do not assume CSS transforms have zero overhead: benchmark and keep Phaser as the live renderer. Studio preview uses CSS perspective and Y-axis flip; sprite exports use Canvas vector paths, independent limbs and a tinted alpha-mask border. Stage graphics are not baked into exported sprites. Keep world collision and save semantics separate.
+
+## Part 6 and onward
 
 Reserved for additional links and evaluation notes. Keep the collection in this same index.

@@ -72,3 +72,16 @@ Cole can use Copy Phaser Code, import the recipe, or use PNG + manifest. Test na
 ## v5 Royal Roster Foundry (planned)
 
 [Bulk NPC ingestion and release architecture specification](plans/sprite-studio-v5-roster-foundry.md). Canonical registry currently has 284 people records. Separate batch parity, release mapping, tier budgets, anti-clone hooks and exact JSON schema validation from the interactive editors. No bulk roster has been generated or approved yet.
+
+
+## v5 Royal Storybook Studio (unified v3.2 + v4.1 + roster foundry)
+
+[Open v5](https://sukonik.github.io/codemark/sprite-studio/versions/v5/) · [All editions](https://sukonik.github.io/codemark/sprite-studio/versions/)
+
+Owner feedback: v3.1/v4 pixel output was too coarse. V5 uses original smooth Canvas Path2D illustration, articulated paper-doll limbs and a warm-white optional alpha-mask die-cut border. CSS diorama preview and spring-turn control are separate from the Phaser runtime. Character shapes, warm skin shading, hair sheen, eyes, coats and role props are drawn at six times the logical canvas dimensions (192/288/384 for the roster); antialiasing is intentional. Logical color budgets, outline styles, perspectives and ratios in roster presets describe design targets, not strict native-pixel quantization or a complete directional rig. No external rig runtime or franchise assets. Creature art uses original v4 family geometry re-rendered smoothly, with a dedicated curved slime renderer. Some presets share anatomy, and more bespoke art is still needed for premium named characters.
+
+Roster: 284 canonical source people records, 21 categories, 284 distinct preset names and hooks. Source row order preserved; exact twelve-key JSON array is stored in [roster-presets.json](../sprite-studio/versions/v5/roster-presets.json). [Full recipes](../sprite-studio/versions/v5/roster.json) and [audit](../sprite-studio/versions/v5/roster-audit.json) are separate. Allocation heuristic maps draft expansion to provisional exp1 and other drafts to provisional base. No canon release assignment or returning form inferred as fact; evolves_from is null where no explicit link exists. All inferred appearance choices flagged. Tier/role/gender/species and faction assignment are draft visual mappings. User may customize a local recipe; batch export stays the unmodified ingested array. Audit before treating the collection as final. Collectible cards and saved collection are studio authoring features, not live game mechanics.
+
+Exports: PNG transparent sheet or single frame, exact preset JSON, full v5 recipe, manifest and Phaser code. Actual sheet frame size = logical canvas × 6, with idle/walk/action rows and transparent unused cells. Use linear texture filtering, visual scale and independent collision. Preview flip is not an exported facing animation. Keep v1-v4 archived and live NPC/mob rendering unchanged. V5 saves are local, separately versioned. Prior saved recipes remain accessible in their original Studio editions.
+
+Future: evaluate open-bone/rigby2d/cutan for true layered SVG or rigged animation, expression sets, directional poses, external asset intake and authored unique portraits. No external libraries installed by this release. See Part 5 of the resource library.

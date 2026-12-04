@@ -15,10 +15,10 @@ const hairShapes={
 export function drawHuman(c,r,a,f,count){
  const {p,e}=pen(c),base=r.primary,t=r.accent,h=r.hair,k=r.skin,s=mix(base,'#25303d',.34),hi=mix(base,'#fff3dc',.25),hs=mix(h,'#e0c6ae',.22),ss=mix(k,'#ad5e59',.29);
  const phase=f*2*Math.PI/count,step=a==='walk'?Math.sin(phase)*6:0,hit=a==='action'?Math.sin(Math.PI*f/Math.max(1,count-1))*12:0,bob=a==='idle'?Math.sin(phase)*1.1:-Math.abs(step)*.19,flow=Math.sin(phase)*3+hit*.5;
- const ratio=Number(r.preset.head_to_body_ratio.split(':')[1])||4,head=ratio===3?1.03:ratio===4?.90:ratio===5?.80:ratio===6?.72:.66;
- const body=r.body,wide=body==='broad'?6:body==='athletic'?3:body==='lean'?-2:0,tall=body==='tall'?4:0,lean=r.pose==='forward lean'?5:r.pose==='graceful'?3:1.4;
+ const ratio=Number(r.preset.head_to_body_ratio.split(':')[1])||4,head=ratio===2?1.13:ratio===3?1.03:ratio===4?.90:ratio===5?.80:ratio===6?.72:.66;
+ const body=r.body,wide=body==='broad'?6:body==='athletic'?3:body==='lean'?-2:body==='hunched'?3:0,tall=body==='tall'?4:body==='hunched'?-4:0,lean=r.pose==='forward lean'?5:r.pose==='graceful'?3:r.pose==='grounded'?0:r.pose==='watchful'?-2:1.4;
  const female=r.gender==='female',dwarf=r.species==='dwarf',waist=female?12:15,hip=female?19:17,shoulder=20+wide;
- const headY=30-tall+(dwarf?7:0),neckY=headY+18*head,torsoTop=neckY+3,waistY=78,foot=115,sw=step*.8;
+ const headY=Math.max(r.headwear==='crown'?38*head+5:r.headwear==='hat'||r.hairstyle==='spiky'?33*head+4:27*head+4,30-tall+(dwarf?7:0)),neckY=headY+18*head,torsoTop=neckY+3,waistY=78,foot=115,sw=step*.8;
  c.save();c.translate(64,bob);c.scale(dwarf?1.05:1,dwarf?.93:1);
  // Articulated flat back layers and secondary motion.
  const long=['long','braid','ponytail','waves'].includes(r.hairstyle);
@@ -42,7 +42,7 @@ export function drawHuman(c,r,a,f,count){
  p('M-'+(waist+2)+' 76 Q0 79 '+(waist+2)+' 76 L'+(waist+2)+' 82 Q0 85 -'+(waist+2)+' 82Z',INK);p('M-4 77 H4 V83 H-4Z',GOLD);if(r.flow==='sash'||(!long&&r.flow==='ribbon'))p('M9 81 Q20 82 '+(24+flow)+' 94 L'+(18+flow)+' 103 9 94Z',t);
  // Head is independently articulated, with expressive facial swaps.
  p('M-5 '+(neckY-6)+' H5 V'+(neckY+5)+' H-5Z',ss);
- c.save();c.translate(lean*.35,headY);c.rotate((r.pose==='watchful'?-.045:.035)+Math.sin(phase)*.012);c.scale(head,head);
+ c.save();c.translate(lean*.35,headY);c.rotate((r.pose==='watchful'?-.045:r.pose==='forward lean'?.08:.035)+Math.sin(phase)*.012);c.scale(head,head);
  if(r.species==='elf'){p('M-15 -2 L-29 -10 -21 7 -15 8Z',k);p('M15 -2 L29 -10 21 7 15 8Z',k);}
  else{e(-18,0,5,7,k);e(18,0,5,7,k);}
  if(r.species==='lion'){for(let i=0;i<10;i++){const a=i*Math.PI/5;e(Math.cos(a)*19,Math.sin(a)*19,9,9,h);}}
@@ -50,7 +50,7 @@ export function drawHuman(c,r,a,f,count){
  const jaw=r.face==='soft'?'M-18 -13 Q0 -24 18 -13 L19 1 Q18 15 3 21 Q-12 21 -18 8Z':r.face==='mature'?'M-18 -13 Q0 -23 18 -13 L19 8 11 21 -11 21 -19 8Z':'M-18 -13 Q0 -24 18 -13 L19 3 12 15 2 22 -12 15 -19 4Z';
  p(jaw,k);p('M11 -13 Q21 -7 18 5 Q14 15 2 21 L8 10 10 -1Z',ss,null);p('M-15 -9 Q-12 -15 -4 -14',null,mix(k,'#fff4e6',.4),2.5);
  if(r.hairstyle==='ponytail')p('M16 -15 Q34 -17 30 0 L'+(31+flow)+' 27 23 23 19 8Z',h);
- p(hairShapes[r.hairstyle]||hairShapes.swept,h);p('M-15 -17 Q-5 -25 9 -20 L5 -16 Q-7 -19 -13 -12Z',hs,null);
+ p(hairShapes[r.hairstyle]||hairShapes.swept,h);p('M-15 -17 Q-5 -25 9 -20 L5 -16 Q-7 -19 -13 -12Z',hs,null);if(r.seed%3===0)p('M8 -21 Q17 -17 18 -10',null,hs,1.6);
  if(r.hairstyle==='braid')for(let i=0;i<5;i++){e(20+flow*i/8,10+i*5,4.4,4.1,h);p('M'+(17+flow*i/8)+' '+(9+i*5)+' l4 2',null,hs,1.4);}
  if(r.hairstyle==='waves')for(let i=0;i<3;i++){e(-20,4+i*6,5,5,h);e(20+flow*.3,4+i*6,5,5,h);}
  const fierce=r.expression==='fierce',smile=r.expression==='smile';
