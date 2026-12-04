@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.12.1",
+   "name": "Crest Law and the Alder Archive",
+   "date": "2026-12-04",
+   "commit": "8fc5923",
+   "summary": "The Alder Archive reads your crest's history, and errands in the Marches earn standing in Aldermark.",
+   "highlights": [
+    "Benedict Ashcombe reads the history of your crest",
+    "Standing in Aldermark, with titles, in the Profile page",
+    "A sealed letter and a lost-house errand; a new crest deed",
+    "Old saves start at zero standing"
+   ],
+   "screenshots": [
+    "archive.jpg",
+    "archive-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.12",
    "name": "The Gate Opens",
    "date": "2026-12-04",

@@ -41,7 +41,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.12) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.12.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.12.1** Crest Law and the Alder Archive | 2026-12-04 | The Alder Archive reads your crest's history, a letter and a lost-house errand earn standing in Aldermark, and Sprite Studio v6 is archived | [Play](https://sukonik.github.io/codemark/versions/v0.12.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.1/m/) | [8fc5923](https://github.com/Sukonik/codemark/tree/8fc5923) |
 | **v0.12** The Gate Opens | 2026-12-04 | Kingdom 1 begins: register your crest at the Aldermark Gate, walk the Marches and reach Fort Dunmore (inn, forge, wardhouse, five residents) | [Play](https://sukonik.github.io/codemark/versions/v0.12/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12/m/) | [423074a](https://github.com/Sukonik/codemark/tree/423074a) |
 | **v0.11.5** Sharp Sprites and Clear Genders | 2026-12-04 | Sprite Studio v5: the game-scale preview is now crisp, and male and female characters are easy to tell apart | [Play](https://sukonik.github.io/codemark/versions/v0.11.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.5/m/) | [751bf99](https://github.com/Sukonik/codemark/tree/751bf99) |
 | **v0.11.4** The Rot Mother and the Gate | 2026-12-04 | The Rot Mother (optional boss, one guaranteed super weapon), the Gate road and the Aldermark Gateway, the sea road with a gold toll, Rot-weave coat, spore charm, spore ward, the Rot Lullaby | [Play](https://sukonik.github.io/codemark/versions/v0.11.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.4/m/) | [2f88931](https://github.com/Sukonik/codemark/tree/2f88931) |
@@ -68,6 +69,13 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.12.1 · Crest Law and the Alder Archive
+
+<table><tr>
+<td><img src="docs/screenshots/v0.12.1/archive.jpg" alt="Benedict Ashcombe reads your crest" width="420"></td>
+<td><img src="docs/screenshots/v0.12.1/archive-phone.jpg" alt="The Archive on a phone" width="220"></td>
+</tr></table>
 
 ### v0.12 · The Gate Opens
 
@@ -597,6 +605,18 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Crest Law and the Alder Archive (v0.12.1)
+
+All names, numbers and lore are DRAFT until Nate reviews them.
+
+- **The Alder Archive** stands on the cross road west of Fort Dunmore. **Benedict Ashcombe**, head of the Archive (House Ashcombe, one of the two honest houses), reads you the history of your own crest: an intro, a paragraph for your charge, a line for your shield's division and a closing. The texts live in `data/archive.json`. Ask again any time.
+- **Standing in Aldermark** is a single number (new save field `kingdom.standing`, old saves start at 0). It shows under Menu > Hero > Profile with a title: Stranger to Aldermark, On the rolls (5), Known in the Marches (10), Trusted by Ashcombe (20).
+- **Errands that earn it.** Read your crest (+5 and 20 gold). Nessa Windmere at Fort Dunmore gives you a sealed letter for **Imogen Ashcombe** at the Archive (+5 and 25 gold). **Dorian Greyhaven** tells you about the lost Greywells, and **Bryony Ashcombe** wants a honey tea and the story (the tea is used up). Then Benedict trusts you (+10 and 40 gold).
+- **A new crest deed:** Friend of the Archive, at 20 standing.
+- **People.** All registry: Benedict, Imogen and Bryony Ashcombe, plus Nessa and Dorian from v0.12.
+- **Sprite Studio v6** (Cole's generator, with more races) is now part of the archive. It is not wired into the game yet.
+- **Not done:** the capital, knighthood, kinship and romance, houses and curses (later v0.12.x).
+
 ## Kingdom 1: The Gate Opens (v0.12)
 
 All names, numbers and lore are DRAFT until Nate reviews them. Plan: [docs/plans/v0.12-kingdom-1-aldermark.md](docs/plans/v0.12-kingdom-1-aldermark.md).
@@ -678,7 +698,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

@@ -74,6 +74,7 @@ function defaults() {
     invest: {},
     bestiary: {},
     gate: { tollUntil: 0, motherDown: 0, motherDrop: false },
+    kingdom: { standing: 0 },            // v0.12.1: your standing in Aldermark (one number for now)
     gearOwned: [],
     buffs: {},
     prefs: { ramSaver: false, batterySaver: false },
@@ -1046,6 +1047,8 @@ export function met(c) {
     case 'plots': return Object.keys(S.land.plots).length >= c.count;
     case 'built': return Object.values(S.land.plots).some(p => p.done && (!c.id || p.bp === c.id));
     case 'met': return !!S.markbook.met[c.npc];
+    case 'standing': return (S.kingdom?.standing || 0) >= c.min;
+    case 'flag': return !!S.flags[c.id];
   }
   return false;
 }
@@ -1060,14 +1063,25 @@ export function checkDeeds() {
   }
   checkSkillCrests();
 }
-// v0.12: a person (or a hall keeper) can say different things as flags change. The first stage whose 'if' flags are all set and whose 'unless' flags are all clear wins.
-export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]));
+// v0.12: a person (or a hall keeper) can say different things as flags change. The first stage whose 'if' flags are all set, 'unless' flags are all clear and 'has' items are in the bag wins.
+export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => (S.inv[k] || 0) >= v));
 export const fillName = t => String(t).replace(/\{house\}/g, S.house || '').replace(/\{charge\}/g, 'crest');
+// v0.12.1: the Alder Archive reads your crest's history out of data/archive.json
+export function crestStory() {
+  const A = D.archive; if (!A) return [];
+  const f = t => String(t).replace(/\{house\}/g, S.house || '');
+  return [f(A.intro), A.charges[S.crest.charge], A.divisions[S.crest.division || S.crest.shape] || A.divisions.plain, f(A.closing)].filter(Boolean).map(String);
+}
+export const stageLines = st => [...st.lines, ...(st.history ? crestStory() : [])];
+export const standing = () => S.kingdom?.standing || 0;
+export const standingTitle = () => (D.archive?.titles || []).find(([min]) => standing() >= min)?.[1] || 'Stranger to Aldermark';
 export function applyStage(st) {
   for (const f of st.set || []) S.flags[f] = true;
+  for (const [k, n] of Object.entries(st.take || {})) take(k, n);
   if (st.gold) { S.gold += st.gold; emit('gold'); }
+  if (st.standing) { S.kingdom ||= { standing: 0 }; S.kingdom.standing = Math.min(100, S.kingdom.standing + st.standing); }
   if (st.log) logEvent(fillName(st.log));
-  autosave();
+  checkDeeds(); autosave();
 }
 export const quest = id => D.quests.quests.find(q => q.id === id);
 export function questAvailable(q) {

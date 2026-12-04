@@ -1091,7 +1091,38 @@
    "likes": [
     "honey_tea"
    ],
-   "tags": "solo character, original fantasy RPG retired captain, grey beard, plain green coat, stylized 3D character render, portrait composition"
+   "tags": "solo character, original fantasy RPG retired captain, grey beard, plain green coat, stylized 3D character render, portrait composition",
+   "stages": [
+    {
+     "if": [
+      "letterDelivered"
+     ],
+     "unless": [
+      "storyAsked"
+     ],
+     "set": [
+      "storyAsked"
+     ],
+     "toast": "Bryony wants honey tea and a story.",
+     "log": "Dorian Greyhaven told House {house} about a lost house",
+     "lines": [
+      "You are helping the Archive? Then you will want to meet Bryony Ashcombe. She collects stories of lost houses.",
+      "I know one. A bridge house, the Greywells, who vanished the winter the river froze. Ask Bryony, she will want it.",
+      "She is partial to honey tea. A pot of it will get you a long conversation."
+     ]
+    },
+    {
+     "if": [
+      "storyAsked"
+     ],
+     "unless": [
+      "storyTold"
+     ],
+     "lines": [
+      "Bryony Ashcombe, by the Archive. Bring her a honey tea and tell her about the Greywells."
+     ]
+    }
+   ]
   },
   {
    "id": "nessa",
@@ -1111,7 +1142,225 @@
    "likes": [
     "honey_tea"
    ],
-   "tags": "solo character, original fantasy RPG courier, satchel, windswept coat, stylized 3D character render, portrait composition"
+   "tags": "solo character, original fantasy RPG courier, satchel, windswept coat, stylized 3D character render, portrait composition",
+   "stages": [
+    {
+     "if": [
+      "archiveRead"
+     ],
+     "unless": [
+      "letterTaken"
+     ],
+     "set": [
+      "letterTaken"
+     ],
+     "toast": "Got a sealed letter for the Archive.",
+     "log": "Nessa Windmere gave House {house} a sealed letter for the Alder Archive",
+     "lines": [
+      "Oh good, you have been to the Archive. I have a sealed letter for Imogen Ashcombe, and my feet hurt.",
+      "Take it west along the cross road. I do not read them. Much. She is the archivist, you cannot miss her."
+     ]
+    },
+    {
+     "if": [
+      "letterTaken"
+     ],
+     "unless": [
+      "letterDelivered"
+     ],
+     "lines": [
+      "The letter is for Imogen at the Alder Archive, west along the cross road. Nobody else, please."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "benedict",
+   "name": "Benedict Ashcombe",
+   "x": 70,
+   "y": 207,
+   "cloak": "#6a7aa0",
+   "skin": "#d8b090",
+   "lines": [
+    "The Archive keeps every crest ever made. Ask me again whenever you like."
+   ],
+   "stages": [
+    {
+     "unless": [
+      "archiveRead"
+     ],
+     "set": [
+      "archiveRead"
+     ],
+     "gold": 20,
+     "standing": 5,
+     "history": true,
+     "toast": "Archive read: +5 standing",
+     "log": "The Alder Archive read the history of House {house}",
+     "lines": [
+      "Welcome to the Alder Archive. I am Benedict Ashcombe, head of the Archive and, I am told, the only man in Aldermark who enjoys paperwork.",
+      "House {house}. Yes, you registered at the gate, and the rolls have already been copied here. Let me read you what they say."
+     ]
+    },
+    {
+     "if": [
+      "archiveRead"
+     ],
+     "unless": [
+      "storyTold"
+     ],
+     "lines": [
+      "I can read your crest again whenever you like. If you want work, Nessa Windmere at Fort Dunmore has a letter for my sister Imogen, and Bryony is collecting stories.",
+      "Do those, and I will think of you kindly. The Archive thinks kindly of very few."
+     ]
+    },
+    {
+     "if": [
+      "storyTold"
+     ],
+     "unless": [
+      "archiveDone"
+     ],
+     "set": [
+      "archiveDone"
+     ],
+     "gold": 40,
+     "standing": 10,
+     "toast": "Trusted by Ashcombe: +10 standing, +40 gold",
+     "log": "House {house} earned the trust of House Ashcombe",
+     "lines": [
+      "A letter delivered and a lost house recovered. Imogen and Bryony have both told me. That is the whole job, and you did it without being asked twice.",
+      "House Ashcombe trusts your name. That is a small thing in the capital, but it is an old thing, and it does not wear out.",
+      "Take this for your trouble. The capital will open to you later; that road is still to be continued."
+     ]
+    },
+    {
+     "if": [
+      "archiveDone"
+     ],
+     "history": true,
+     "lines": [
+      "You are always welcome here. Let me read the rolls to you again."
+     ]
+    }
+   ],
+   "role": "Head of the Alder Archive",
+   "where": "The Alder Archive",
+   "bio": "Honest; can trace any crest's history. Registry person.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG archivist, white tree on blue tabard, spectacles, ledger, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "imogen",
+   "name": "Imogen Ashcombe",
+   "x": 63,
+   "y": 207,
+   "cloak": "#7a8ab0",
+   "skin": "#e0b99a",
+   "lines": [
+    "I file things. It is more exciting than it sounds, mostly because of the letters."
+   ],
+   "stages": [
+    {
+     "if": [
+      "letterTaken"
+     ],
+     "unless": [
+      "letterDelivered"
+     ],
+     "set": [
+      "letterDelivered"
+     ],
+     "gold": 25,
+     "standing": 5,
+     "toast": "Letter delivered: +5 standing, +25 gold",
+     "log": "House {house} delivered a sealed letter to the Alder Archive",
+     "lines": [
+      "A sealed letter from Nessa. You carried it all the way here without opening it? You will go far in Aldermark.",
+      "Here is a purse for the walk. And a tip: Dorian Greyhaven, at the fort, has a story the Archive has been missing."
+     ]
+    },
+    {
+     "if": [
+      "letterDelivered"
+     ],
+     "lines": [
+      "Thank you again for the letter. The Archive is a very quiet place, and a delivered letter is the loudest thing that happens all week."
+     ]
+    }
+   ],
+   "role": "Archivist",
+   "where": "The Alder Archive",
+   "bio": "Honest; has a romance arc later. Registry person.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG archivist, young, ink-stained cuffs, braid, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "bryony",
+   "name": "Bryony Ashcombe",
+   "x": 74,
+   "y": 208,
+   "cloak": "#6a8a8a",
+   "skin": "#d8b090",
+   "lines": [
+    "I collect stories of lost houses. They are the best ones, because nobody is left to argue."
+   ],
+   "stages": [
+    {
+     "if": [
+      "storyAsked"
+     ],
+     "unless": [
+      "storyTold"
+     ],
+     "has": {
+      "honey_tea": 1
+     },
+     "take": {
+      "honey_tea": 1
+     },
+     "set": [
+      "storyTold"
+     ],
+     "toast": "Told the story of the Greywells.",
+     "log": "House {house} told Bryony Ashcombe about the lost Greywells",
+     "lines": [
+      "Honey tea? Oh, you have no idea how much I wanted one. Sit. Tell me about the Greywells.",
+      "A bridge house that vanished the winter the river froze. And Dorian told you? He never tells me anything. I will write it all down.",
+      "Take that back to my cousin Benedict. He will understand what it is worth."
+     ]
+    },
+    {
+     "if": [
+      "storyAsked"
+     ],
+     "unless": [
+      "storyTold"
+     ],
+     "lines": [
+      "Dorian says you have a story about a lost house. I would love to hear it. Bring me a honey tea first, and then I have all afternoon."
+     ]
+    },
+    {
+     "if": [
+      "storyTold"
+     ],
+     "lines": [
+      "The Greywells, in my book now. Every lost house I find makes the rolls a little more honest."
+     ]
+    }
+   ],
+   "role": "Story-collector",
+   "where": "The Alder Archive",
+   "bio": "Imogen's sister, collects stories of lost houses. Registry person.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG story collector, shawl, satchel of notebooks, stylized 3D character render, portrait composition"
   }
  ]
 }
