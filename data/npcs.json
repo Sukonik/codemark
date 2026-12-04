@@ -1186,6 +1186,33 @@
    ],
    "stages": [
     {
+     "if": [
+      "archiveRead",
+      "kingMet"
+     ],
+     "unless": [
+      "ashcombeDone"
+     ],
+     "minStanding": 10,
+     "has": {
+      "logs": 2
+     },
+     "take": {
+      "logs": 2
+     },
+     "set": [
+      "ashcombeDone"
+     ],
+     "gold": 60,
+     "standing": 5,
+     "toast": "Paper for the Archive delivered. +60 gold, +5 standing",
+     "log": "House {house} brought logs for the Alder Archive's paper",
+     "lines": [
+      "Two good logs. The press upstairs will turn them into paper by the week's end, and the rolls will not run out.",
+      "House Ashcombe is honest about two things: records and gratitude. You have earned both."
+     ]
+    },
+    {
      "unless": [
       "archiveRead"
      ],
@@ -1885,9 +1912,59 @@
    "cloak": "#6a7a9a",
    "skin": "#e0b99a",
    "lines": [
-    "The Valcrest name is a weight. I carry it as lightly as I can."
+    "I left the court for the road and the road keeps sending me back. Something to do with the family name."
    ],
    "stages": [
+    {
+     "if": [
+      "rowanMet",
+      "kingMet"
+     ],
+     "unless": [
+      "tourneyRound1"
+     ],
+     "guild": "power_metal_bards",
+     "minBest": {
+      "dagny": 60
+     },
+     "set": [
+      "tourneyRound1"
+     ],
+     "gold": 40,
+     "toast": "Tournament round one passed. +40 gold",
+     "log": "House {house} passed round one of the Silver Lute Tournament",
+     "lines": [
+      "Dagny told me you hold a beat like you mean it. Round one is yours.",
+      "Round two is a real duet with her, at 80 percent or better. Nobody has managed it with a straight face."
+     ]
+    },
+    {
+     "if": [
+      "tourneyRound1"
+     ],
+     "unless": [
+      "tourneyWon"
+     ],
+     "guild": "power_metal_bards",
+     "minBest": {
+      "dagny": 80
+     },
+     "set": [
+      "tourneyWon"
+     ],
+     "gold": 250,
+     "standing": 10,
+     "xp": {
+      "music": 120
+     },
+     "toast": "You won the Silver Lute Tournament! +250 gold, +10 standing",
+     "log": "House {house} won the Silver Lute Tournament in Kingsreach",
+     "lines": [
+      "I was there. I heard it. The floor of the guild hall moved.",
+      "The Silver Lute is yours, and so is the purse. My family will pretend it is beneath them, and then ask you to play at the next feast.",
+      "Take this, and tell no one I smiled."
+     ]
+    },
     {
      "unless": [
       "rowanMet"
@@ -1953,19 +2030,19 @@
      ],
      "lines": [
       "A friendship grows on small things. Ale is a good start, if you are asking.",
-      "Kingsreach is better with people who come back."
+      "Kingsreach is better with people who come back.",
+      "If you join the Power Metal Bard Guild and play Dagny a duet, I run a small tournament out of it. Sixty percent for round one, eighty for the Silver Lute."
      ]
     }
    ],
-   "role": "Royal knight",
+   "role": "Bard prince",
    "where": "Kingsreach",
-   "bio": "Knight of the Crown and the king's nephew. Courtable by any hero. DRAFT character, not yet reviewed.",
+   "bio": "Bard prince who hates court. Has a romance arc (registry).",
    "likes": [
     "ale",
     "honey_tea"
    ],
-   "tags": "solo character, original fantasy RPG knight, short hair, steady eyes, light plate, stylized 3D character render, portrait composition",
-   "proposed": true
+   "tags": "solo character, original fantasy RPG bard prince, plum travel coat, black curls, silver lute, stylized 3D character render, portrait composition"
   },
   {
    "id": "isolde",
@@ -2047,15 +2124,14 @@
      ]
     }
    ],
-   "role": "Royal envoy",
+   "role": "Court diplomat",
    "where": "Kingsreach",
-   "bio": "The king's niece, a writer of treaties. Courtable by any hero. DRAFT character, not yet reviewed.",
+   "bio": "Eldest daughter and the court's diplomat. Has a romance arc (registry).",
    "likes": [
     "honey_tea",
     "ale"
    ],
-   "tags": "solo character, original fantasy RPG envoy, braided hair, plum coat, stylized 3D character render, portrait composition",
-   "proposed": true
+   "tags": "solo character, original fantasy RPG princess diplomat, royal blue gown-coat, silver braid, signet gloves, stylized 3D character render, portrait composition"
   },
   {
    "id": "maren",
@@ -2065,7 +2141,7 @@
    "cloak": "#7a8a5a",
    "skin": "#c98e69",
    "lines": [
-    "Every coin in this market has a name on it. Mine is usually Maren."
+    "My falcons have never lost a letter. Humans lose them all the time."
    ],
    "stages": [
     {
@@ -2134,15 +2210,14 @@
      ]
     }
    ],
-   "role": "Market steward",
+   "role": "Falconer",
    "where": "Kingsreach",
-   "bio": "Steward of the Royal Market's ledgers. Offers kinship, not romance. DRAFT character, not yet reviewed.",
+   "bio": "Falconer. Her falcons carry messages anywhere (registry).",
    "likes": [
     "honey_tea",
     "grain"
    ],
-   "tags": "solo character, original fantasy RPG steward, tidy bun, green apron, stylized 3D character render, portrait composition",
-   "proposed": true
+   "tags": "solo character, original fantasy RPG falconer princess, forest-green riding coat, leather falcon glove, feather clasp, stylized 3D character render, portrait composition"
   },
   {
    "id": "clara",
@@ -2152,7 +2227,7 @@
    "cloak": "#8a7a4a",
    "skin": "#f1c9a5",
    "lines": [
-    "Roses want patience. So do kings."
+    "Everyone who comes through my door is a patient first and a stranger second."
    ],
    "stages": [
     {
@@ -2221,14 +2296,544 @@
      ]
     }
    ],
-   "role": "Palace gardener",
+   "role": "Royal healer",
    "where": "Kingsreach",
-   "bio": "Tends the royal gardens; the kindest Valcrest. Offers kinship, not romance. DRAFT character, not yet reviewed.",
+   "bio": "Healer who runs the royal charity. Treats anyone, noble or not (registry).",
    "likes": [
     "honey",
     "honey_tea"
    ],
-   "tags": "solo character, original fantasy RPG gardener, straw hat, earth-stained apron, stylized 3D character render, portrait composition",
+   "tags": "solo character, original fantasy RPG healer princess, cream healer robes, pale pink ribbon, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "hollis",
+   "name": "Hollis Crane",
+   "x": 90,
+   "y": 256,
+   "cloak": "#7a7a82",
+   "skin": "#d8b090",
+   "lines": [
+    "Every curse has a door somewhere. Most people only ever find the wall."
+   ],
+   "stages": [
+    {
+     "if": [
+      "ravelleAsked"
+     ],
+     "unless": [
+      "ravelleRite"
+     ],
+     "has": {
+      "sea_salt": 2,
+      "gel": 2
+     },
+     "take": {
+      "sea_salt": 2,
+      "gel": 2
+     },
+     "set": [
+      "ravelleRite"
+     ],
+     "toast": "Hollis worked the rite for House Ravelle",
+     "log": "Hollis Crane worked a rite against the Ravelle gold-sickness",
+     "lines": [
+      "Salt to draw it out, gel to hold it. Gold-sickness is only hunger that learned to count.",
+      "There. The rite is done. Take word back to Celia. Her father will feel the difference by morning."
+     ]
+    },
+    {
+     "if": [
+      "dunmoreAsked"
+     ],
+     "unless": [
+      "dunmoreRite"
+     ],
+     "has": {
+      "honey_tea": 2,
+      "honey": 2
+     },
+     "take": {
+      "honey_tea": 2,
+      "honey": 2
+     },
+     "set": [
+      "dunmoreRite"
+     ],
+     "toast": "Hollis worked the rite for House Dunmore",
+     "log": "Hollis Crane worked a rite against the Dunmore sleeplessness",
+     "lines": [
+      "Honey and tea. Not magic at all, to look at. The magic is in who pours it, and that is me.",
+      "The rite is done. A Dunmore can sleep through a night again. Tell Ferris, and tell him to start with a short one."
+     ]
+    },
+    {
+     "if": [
+      "ravelleAsked"
+     ],
+     "unless": [
+      "ravelleRite"
+     ],
+     "lines": [
+      "For the Ravelle curse I need two sea salt and two gel, in my hands. Salt draws it out and gel holds it still."
+     ]
+    },
+    {
+     "if": [
+      "dunmoreAsked"
+     ],
+     "unless": [
+      "dunmoreRite"
+     ],
+     "lines": [
+      "For the Dunmore curse I need two honey tea and two honey, in my hands. I will not say why. It would spoil it."
+     ]
+    },
+    {
+     "unless": [
+      "hollisMet"
+     ],
+     "set": [
+      "hollisMet"
+     ],
+     "lines": [
+      "Hollis Crane. I study Black Magic so that someone can break it. Houses keep calling it a family trait. I call it a debt.",
+      "If a house asks you for help with its curse, send them my way with the ingredients. I do the rite. You do the carrying."
+     ]
+    }
+   ],
+   "role": "Wandering curse scholar",
+   "where": "Kingsreach",
+   "bio": "Studies Black Magic so he can break it. Breaks the bloodline curses (registry).",
+   "likes": [
+    "honey_tea",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG wandering curse scholar, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "ferris",
+   "name": "Ferris Dunmore",
+   "x": 132,
+   "y": 252,
+   "cloak": "#7ea08a",
+   "skin": "#e0b99a",
+   "lines": [
+    "I count the hours I do not sleep. It is a good way to stay awake."
+   ],
+   "stages": [
+    {
+     "if": [
+      "dunmoreRite"
+     ],
+     "unless": [
+      "dunmoreDone"
+     ],
+     "set": [
+      "dunmoreDone",
+      "dunmoreCurseBroken"
+     ],
+     "gold": 120,
+     "standing": 6,
+     "xp": {
+      "kinship": 30
+     },
+     "toast": "The Dunmore curse is broken. +120 gold, +6 standing",
+     "log": "House {house} helped break the Dunmore sleeplessness",
+     "lines": [
+      "I slept. Six hours. I woke up and thought someone had stolen the night.",
+      "The curse is broken, for me and for every Dunmore after. House {house} has a friend at every border fort now.",
+      "Take this. It is not payment. It is a Dunmore finally being able to say thank you awake."
+     ]
+    },
+    {
+     "if": [
+      "dunmoreAsked"
+     ],
+     "unless": [
+      "dunmoreDone"
+     ],
+     "lines": [
+      "Hollis Crane is here in Kingsreach, near the market. Bring him what he asks for and he will do the rest."
+     ]
+    },
+    {
+     "unless": [
+      "dunmoreAsked"
+     ],
+     "minStanding": 10,
+     "set": [
+      "dunmoreAsked"
+     ],
+     "toast": "Find Hollis Crane in Kingsreach",
+     "log": "Ferris Dunmore asked House {house} to help end the Dunmore curse",
+     "lines": [
+      "Every Dunmore sleeps an hour a night, and has since the first fort was built. I am looking for a cure, and I think I have found a man who can do it.",
+      "Hollis Crane, the curse scholar. He is in Kingsreach. Speak to him for me, and do what he asks."
+     ]
+    },
+    {
+     "if": [
+      "dunmoreDone"
+     ],
+     "lines": [
+      "The border is quiet when you can sleep through it. Strange, how much I missed."
+     ]
+    },
+    {
+     "lines": [
+      "I am sorry. I am not good company. Come back when Aldermark knows your name a little better."
+     ]
+    }
+   ],
+   "role": "Dunmore heir",
+   "where": "Kingsreach",
+   "bio": "Silas's heir. Looking for a cure for the family curse (registry).",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG dunmore heir, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "agnes",
+   "name": "Agnes Dunmore",
+   "x": 136,
+   "y": 257,
+   "cloak": "#8a9a8a",
+   "skin": "#e0b99a",
+   "lines": [
+    "My draughts have never worked. I keep brewing them. Hope is mostly stubbornness."
+   ],
+   "stages": [
+    {
+     "if": [
+      "dunmoreDone"
+     ],
+     "lines": [
+      "My draught works now. I almost cried into the pot, which would have ruined it."
+     ]
+    }
+   ],
+   "role": "Alchemist",
+   "where": "Kingsreach",
+   "bio": "Silas's wife. Brews sleeping draughts that never work (registry).",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG alchemist, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "edmund",
+   "name": "Edmund Ravelle",
+   "x": 128,
+   "y": 262,
+   "cloak": "#8a2a3a",
+   "skin": "#e0b99a",
+   "lines": [
+    "The treasury balances. Eventually. In one of the books."
+   ],
+   "stages": [
+    {
+     "if": [
+      "ravelleDone"
+     ],
+     "lines": [
+      "I counted my coins today and stopped at a hundred. First time in thirty years. Do not tell Margery."
+     ]
+    },
+    {
+     "if": [
+      "ravelleRite"
+     ],
+     "lines": [
+      "I feel odd. Light. The gold is still there, but I am not hearing it anymore."
+     ]
+    }
+   ],
+   "role": "Royal treasurer",
+   "where": "Kingsreach",
+   "bio": "Keeps two sets of books (registry).",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG royal treasurer, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "celia",
+   "name": "Celia Ravelle",
+   "x": 90,
+   "y": 266,
+   "cloak": "#b0707a",
+   "skin": "#f1c9a5",
+   "lines": [
+    "My family counts everything. I would like to be counted among the things worth keeping."
+   ],
+   "stages": [
+    {
+     "if": [
+      "ravelleRite"
+     ],
+     "unless": [
+      "ravelleDone"
+     ],
+     "set": [
+      "ravelleDone",
+      "ravelleCurseBroken"
+     ],
+     "gold": 150,
+     "standing": 6,
+     "xp": {
+      "kinship": 30
+     },
+     "toast": "The Ravelle curse is broken. +150 gold, +6 standing",
+     "log": "House {house} helped break the Ravelle gold-sickness",
+     "lines": [
+      "My father put down the ledger and asked me what I wanted for supper. That is how I know it worked.",
+      "The Ravelles keep their treasury and lose the sickness. I cannot thank you enough, so I will pay you instead, as a Ravelle would.",
+      "House {house} has a friend in the treasury now, and the treasury has never had one."
+     ]
+    },
+    {
+     "if": [
+      "ravelleAsked"
+     ],
+     "unless": [
+      "ravelleDone"
+     ],
+     "lines": [
+      "Hollis Crane can break it. Two sea salt and two gel, in his hands. Please. Quickly, before my father signs something."
+     ]
+    },
+    {
+     "unless": [
+      "ravelleAsked"
+     ],
+     "minStanding": 10,
+     "set": [
+      "ravelleAsked"
+     ],
+     "toast": "Find Hollis Crane in Kingsreach",
+     "log": "Celia Ravelle asked House {house} to help end the Ravelle curse",
+     "lines": [
+      "Every Ravelle gets sick with gold. You start by liking it, then you count it, then you cannot stop hearing it. My father is far gone.",
+      "Hollis Crane is a curse scholar in Kingsreach. He will want sea salt and gel. I would fetch them myself, but my family watches me."
+     ]
+    },
+    {
+     "if": [
+      "ravelleDone"
+     ],
+     "lines": [
+      "I am staying a Ravelle. But a different kind."
+     ]
+    },
+    {
+     "lines": [
+      "I would ask for your help, but Aldermark has not heard of you yet. Come back when it has."
+     ]
+    }
+   ],
+   "role": "Ravelle daughter",
+   "where": "Kingsreach",
+   "bio": "Edmund's daughter. Wants out of her family's dealings (registry).",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG ravelle daughter, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "corvin",
+   "name": "Corvin Morrow",
+   "x": 82,
+   "y": 256,
+   "cloak": "#4a2a5a",
+   "skin": "#c98e69",
+   "lines": [
+    "I know what you had for breakfast. I am only telling you so you know it is not a threat. Mostly."
+   ],
+   "stages": [
+    {
+     "if": [
+      "morrowAsked"
+     ],
+     "unless": [
+      "morrowDone"
+     ],
+     "lines": [
+      "The note is for Beatrix Caddell. Do not read it. I will know."
+     ]
+    },
+    {
+     "if": [
+      "morrowDone"
+     ],
+     "lines": [
+      "Beatrix wrote back, you know. In a code I invented. She is better at this than I am. I am delighted and slightly afraid."
+     ]
+    },
+    {
+     "unless": [
+      "morrowAsked"
+     ],
+     "minStanding": 10,
+     "set": [
+      "morrowAsked"
+     ],
+     "toast": "Carry the note to Beatrix Caddell",
+     "log": "Corvin Morrow handed House {house} a coded note for the Caddells",
+     "lines": [
+      "You are the new house everyone is talking about. Good. Be useful to me.",
+      "Take this note to Beatrix Caddell. It is a small kindness between two houses who dislike each other. Do not read it."
+     ]
+    },
+    {
+     "lines": [
+      "I could tell you a few things, but you have not yet done anything I can sell."
+     ]
+    }
+   ],
+   "role": "Spymaster",
+   "where": "Kingsreach",
+   "bio": "Knows your secrets before you do (registry).",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG spymaster, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "beatrix",
+   "name": "Beatrix Caddell",
+   "x": 146,
+   "y": 256,
+   "cloak": "#2a2a32",
+   "skin": "#e5b18b",
+   "lines": [
+    "The vault has one very ordinary crown in it. That is all I will say."
+   ],
+   "stages": [
+    {
+     "if": [
+      "morrowAsked"
+     ],
+     "unless": [
+      "morrowDone"
+     ],
+     "set": [
+      "morrowDone"
+     ],
+     "gold": 60,
+     "standing": 4,
+     "toast": "The note is delivered. +60 gold, +4 standing",
+     "log": "House {house} carried Corvin Morrow's note to Beatrix Caddell",
+     "lines": [
+      "Corvin and his little notes. Let me see. Yes. Yes, this will do.",
+      "You carried that across Kingsreach without opening it. That is more than the last three messengers did. Here, for the trouble."
+     ]
+    },
+    {
+     "if": [
+      "morrowDone"
+     ],
+     "lines": [
+      "House Caddell remembers a courier who does not read other people's letters."
+     ]
+    }
+   ],
+   "role": "Keeper of the vault",
+   "where": "Kingsreach",
+   "bio": "Magnus's sister. Keeps the forged crown (registry).",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG keeper of the vault, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "hal",
+   "name": "Hal Penhallow",
+   "x": 118,
+   "y": 252,
+   "cloak": "#aab0b8",
+   "skin": "#d8b090",
+   "lines": [
+    "A good horse forgives a bad rider. Most people do not."
+   ],
+   "stages": [
+    {
+     "if": [
+      "kingMet"
+     ],
+     "unless": [
+      "penhallowDone"
+     ],
+     "has": {
+      "grain": 5
+     },
+     "take": {
+      "grain": 5
+     },
+     "set": [
+      "penhallowDone"
+     ],
+     "gold": 70,
+     "standing": 5,
+     "toast": "Feed delivered to the Penhallow stables. +70 gold, +5 standing",
+     "log": "House {house} brought feed to the Penhallow stables",
+     "lines": [
+      "Five sacks of grain. Clean, dry, and not mixed with sawdust. You have done this before.",
+      "The knights' horses eat well tonight. House Penhallow is in your debt, which for us means a fair price on any horse, if you ever want one."
+     ]
+    },
+    {
+     "if": [
+      "kingMet"
+     ],
+     "unless": [
+      "penhallowDone"
+     ],
+     "lines": [
+      "The stables are short on grain this week. Five sacks of it and I will make it worth your while."
+     ]
+    },
+    {
+     "if": [
+      "penhallowDone"
+     ],
+     "lines": [
+      "The grain was good. The horses say so. They are honest critics."
+     ]
+    },
+    {
+     "lines": [
+      "Come back when the king knows who you are. A stable sells to people it can trust."
+     ]
+    }
+   ],
+   "role": "Horse master",
+   "where": "Kingsreach",
+   "bio": "Sells the best warhorses in the seven kingdoms (registry).",
+   "likes": [
+    "ale",
+    "grain"
+   ],
+   "tags": "solo character, original fantasy RPG horse master, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "dagny",
+   "name": "Dagny Ironvoice",
+   "x": 86,
+   "y": 251,
+   "cloak": "#3a2a4a",
+   "skin": "#d8b090",
+   "lines": [
+    "Ska waits for the beat. Power metal kicks the door in and brings the beat with it."
+   ],
+   "stages": [],
+   "role": "Power Metal bard guildmaster",
+   "where": "Kingsreach",
+   "bio": "Heads the Power Metal Bard Guild in Kingsreach. PROPOSED character, DRAFT.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG power metal bard guildmaster, stylized 3D character render, portrait composition",
    "proposed": true
   }
  ]

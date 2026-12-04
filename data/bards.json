@@ -195,6 +195,21 @@
     "ale",
     "miners_stew"
    ]
+  },
+  {
+   "id": "dagny",
+   "tempo": "driving",
+   "bpm": 168,
+   "window": 0.8,
+   "tip": 1.5,
+   "courage": 5,
+   "instrument": "flying-V guitar",
+   "mood": "fierce",
+   "quirk": "Introduces every song as a final warning.",
+   "likes": [
+    "ale"
+   ],
+   "always": true
   }
  ],
  "talk": {
@@ -251,6 +266,15 @@
     "Rhythm is just bravery with a count. Count with me. One. Two. THREE!"
    ],
    "fear": "Nobody here fears the Kraken as much as they say. They fear the silence it leaves after. That is the part I drum against."
+  },
+  "dagny": {
+   "lines": [
+    "Power metal is just ska that stopped waiting for permission.",
+    "The guild hall is soundproofed. We did not do it for the neighbours.",
+    "A duet with me counts for the tournament. Do not bring a flute.",
+    "Rowan Valcrest runs the Silver Lute. He pretends he hates it."
+   ],
+   "fear": "The Kraken? We wrote it a song. It did not tip."
   }
  }
 }

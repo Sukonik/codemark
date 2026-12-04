@@ -1067,7 +1067,7 @@ export function checkDeeds() {
   checkSkillCrests();
 }
 // v0.12: a person (or a hall keeper) can say different things as flags change. The first stage whose 'if' flags are all set, 'unless' flags are all clear and 'has' items are in the bag wins.
-export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => (S.inv[k] || 0) >= v) && (st.minStanding || 0) <= (S.kingdom?.standing || 0) && (st.minKills || 0) <= totalKills() && (!st.minAffection || (S.markbook.met[n.id]?.affection || 0) >= st.minAffection) && Object.entries(st.minSkill || {}).every(([k, v]) => skillLevel(k) >= v));
+export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => (S.inv[k] || 0) >= v) && (st.minStanding || 0) <= (S.kingdom?.standing || 0) && (st.minKills || 0) <= totalKills() && (!st.guild || !!S.guilds[st.guild]) && Object.entries(st.minBest || {}).every(([k, v]) => (S.bards?.best?.[k] || 0) >= v) && (!st.minAffection || (S.markbook.met[n.id]?.affection || 0) >= st.minAffection) && Object.entries(st.minSkill || {}).every(([k, v]) => skillLevel(k) >= v));
 export const totalKills = () => Object.values(S.stats.kills || {}).reduce((a, b) => a + b, 0);
 export const fillName = t => String(t).replace(/\{house\}/g, S.house || '').replace(/\{charge\}/g, 'crest');
 // v0.12.1: the Alder Archive reads your crest's history out of data/archive.json
@@ -1105,6 +1105,14 @@ export function setLook(k, v) {
   if (k === 'gender') { if (!['male', 'female'].includes(v)) return false; S.look.gender = v; S.look.hairstyle = ''; S.look.body = ''; S.look.headwear = ''; }
   else if (['hairstyle', 'hair', 'skin', 'body', 'headwear'].includes(k)) S.look[k] = v; else return false;
   emit('look'); autosave(); return true;
+}
+// v0.12.5: houses and curses. Pure reads of flags; nothing new is saved.
+export function houseStatus() {
+  return (D.houses?.houses || []).map(h => {
+    const q = h.quest;
+    const c = h.curse && { name: h.curse.name, text: h.curse.text, state: S.flags[h.curse.brokenFlag] ? 'broken' : S.flags[h.curse.rite] ? 'rite' : 'active' };
+    return { id: h.id, name: h.name, crest: h.crest, honest: !!h.honest, who: h.who, quest: { title: q.title, hint: q.hint, state: S.flags[q.doneFlag] ? 'done' : S.flags[q.startFlag] && q.startFlag !== 'kingMet' ? 'active' : 'unseen' }, curse: c };
+  });
 }
 export function setLumenHuman(on) { S.familiar.human = !!on; emit('lumenform'); autosave(); return S.familiar.human; }
 export const quest = id => D.quests.quests.find(q => q.id === id);

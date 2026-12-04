@@ -69,6 +69,7 @@ S = fresh(); assert.equal(S.music.on, true); assert.equal(S.music.auto, true);
 
 // ---- bards ----
 S = fresh(); assert.equal(G.bardsOn(), true, 'Bards are on by default');
+D.bards.bards = D.bards.bards.filter(b => !b.always);   // v0.12.5 adds Dagny in Kingsreach; this test is about the islands' six
 const bardIds = D.bards.bards.map(b => b.id); assert.equal(bardIds.length, 6);
 const traits = new Set(D.bards.bards.map(b => b.tempo)); assert.equal(traits.size, 6, 'every bard has a different tempo');
 assert.ok(Math.max(...D.bards.bards.map(b => b.bpm)) - Math.min(...D.bards.bards.map(b => b.bpm)) >= 50, 'wide spread of tempos');

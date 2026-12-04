@@ -1,6 +1,28 @@
 {
   "versions": [
     {
+      "version": "v0.12.5",
+      "name": "Houses, Curses and v6 Mobs",
+      "date": "2026-12-04",
+      "commit": "2513286",
+      "summary": "The six noble houses each ask a favour, two bloodline curses can be broken with Hollis Crane, the Power Metal Bard Guild runs the Silver Lute Tournament, and every mob is a Sprite Studio v6 creature.",
+      "highlights": [
+        "Houses page (World menu): Ravelle, Dunmore, Ashcombe, Morrow, Caddell and Penhallow, one favour each",
+        "Break the Dunmore sleeplessness and the Ravelle gold-sickness with Hollis Crane",
+        "The Power Metal Bard Guild, Dagny Ironvoice, and the Silver Lute Tournament run by Rowan Valcrest",
+        "29 mobs and both bosses redrawn as v6 creatures with idle, walk and attack",
+        "Valcrest roles corrected to the lore registry",
+        "No new save field"
+      ],
+      "screenshots": [
+        "mobs-lineup.jpg",
+        "mob-wild-desktop.jpg",
+        "houses-phone.jpg",
+        "thunderhall-desktop.jpg"
+      ],
+      "mobile": true
+    },
+    {
       "version": "v0.12.4",
       "name": "Kinship and Romance",
       "date": "2026-12-04",

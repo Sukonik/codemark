@@ -310,6 +310,15 @@ function toggleQuick() {
   q.hidden = false; $('btnMenu').setAttribute('aria-expanded', 'true'); q.querySelector('button')?.focus();
 }
 // ---------- JumpDrive menus: Profile, Terminal, Phone, Companions ----------
+// v0.12.5: the six noble houses, read from flags the people's stages set (data/houses.json).
+function renderHouses() {
+  const hs = G.houseStatus();
+  if (!hs.length) return '<p class="empty">No houses known yet.</p>';
+  const done = hs.filter(h => h.quest.state === 'done').length;
+  return `<p>The old houses of Aldermark. Each has one favour to ask. ${done} of ${hs.length} done.</p><ul class="list">${hs.map(h => `<li class="row"><span class="grow"><b>${esc(h.name)}${h.honest ? ' (honest)' : ''}</b><small>${esc(h.crest)} · ${esc(h.who)}</small><br>
+    <small>${esc(h.quest.title)}: ${h.quest.state === 'done' ? 'done' : h.quest.state === 'active' ? 'in progress' : 'not started'}${h.quest.state === 'done' ? '' : ' · ' + esc(h.quest.hint)}</small>
+    ${h.curse ? `<br><small>Curse, ${esc(h.curse.name)}: ${h.curse.state === 'broken' ? 'broken' : h.curse.state === 'rite' ? 'rite worked, tell the family' : h.quest.state === 'unseen' ? 'unknown' : 'active'}</small>` : ''}</span></li>`).join('')}</ul>`;
+}
 function appearanceHtml() {
   const L = G.S.look || {}, ld = G.lookData(), g = L.gender === 'female' ? 'female' : 'male', cur = G.heroRecipe() || {};
   if (!ld.hairstyles) return '';
@@ -569,7 +578,7 @@ export function hotkey(r) {
 const MENU = [
   { id: 'hero', label: 'Hero', pages: ['skills', 'crest', 'profile', 'music', 'lamp'] },
   { id: 'gear', label: 'Gear', pages: ['bag', 'weapons', 'enh', 'buffs'] },
-  { id: 'world', label: 'World', pages: ['quests', 'land', 'guilds', 'bestiary', 'log'] },
+  { id: 'world', label: 'World', pages: ['quests', 'land', 'guilds', 'houses', 'bestiary', 'log'] },
   { id: 'people', label: 'People', pages: ['followers', 'companions', 'markbook'] },
   { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
   { id: 'save', label: 'Save', pages: ['save'] },
@@ -588,6 +597,7 @@ export function openMenu(active) {
     { id: 'quests', label: 'Quests', render: renderQuests },
     { id: 'land', label: 'Land', render: renderLand, bind: bindLand },
     { id: 'guilds', label: 'Guilds', render: renderGuilds },
+    { id: 'houses', label: 'Houses', render: renderHouses },
     { id: 'bestiary', label: 'Bestiary', render: renderBestiary },
     { id: 'log', label: 'Log', render: renderLog },
     { id: 'followers', label: 'Followers', render: renderFollowers, bind: bindFollowers, on: G.followersOn() },
@@ -1270,7 +1280,7 @@ export function openBard(id) {
         <li class="row"><span class="grow"><b>Nerve</b><small>${'●'.repeat(bd.courage)}${'○'.repeat(5 - bd.courage)} around the Kraken</small></span></li>
         <li class="row"><span class="grow"><b>Quirk</b><small>${esc(bd.quirk)}</small></span></li></ul><p><button data-c="next">Say something else</button></p>`; },
     bind: body => body.onclick = e => { if (e.target.closest('[data-c]')) { li++; renderSheet(); } },
-  }, ...(G.bardsOn() ? [{
+  }, ...(G.bardsOn() || bd.always ? [{
     id: 'duet', label: 'Duet',
     render: () => { const su = G.duetSetup(id), ready = G.bardReady(id), best = G.S.bards.best[id];
       return `<p>Play off-beat with ${esc(n.name.split(' ')[0])}. Tap Skank (or Space) when the needle crosses a marker.</p><ul class="list">
