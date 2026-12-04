@@ -15,7 +15,7 @@ for (const a of npcs) {
 // chests: open grass, two per town, clear of doors, signs, people and buildings
 const inRect = (x, y, r) => x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3];
 for (const c of W.chests) {
-  assert.equal(W.rows[c.y][c.x], '.', `${c.id} is on open grass`);
+  assert.ok('.j'.includes(W.rows[c.y][c.x]), `${c.id} is on open grass or jungle floor`);
   for (const d of [...doors, ...signs]) assert.ok(Math.hypot(c.x - d.x, c.y - d.y) >= 2, `${c.id} is too close to ${d.id}`);
   for (const n of npcs) assert.ok(Math.hypot(c.x - n.x, c.y - n.y) >= 3, `${c.id} is too close to ${n.id}`);
   for (const b of W.buildings) assert.ok(!(c.x >= b.x - 1 && c.x <= b.x + b.w && c.y >= b.y - 1 && c.y <= b.y + b.h), `${c.id} is inside ${b.id}`);

@@ -428,6 +428,129 @@
      ]
     }
    }
+  },
+  {
+   "id": "calla",
+   "role": "medic",
+   "roleLabel": "Medic, patches you up",
+   "exclusive": "outpost",
+   "heal": {
+    "everyMs": 14000,
+    "amount": 2
+   },
+   "join": "Medical researcher, reporting for field duty. Try not to need me too much. Also, try to need me a little.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "gloomwilds",
+     "text": "This air is why I became a doctor. Stay on the roads or wear the mask, and tell me if you feel dizzy."
+    },
+    {
+     "on": "night",
+     "text": "Night patrols are when people forget to eat. Eat something. That is a medical order."
+    }
+   ],
+   "buffName": "Calla's Tea",
+   "buffText": "warm company, steady nerves",
+   "talk": {
+    "join": [
+     "Spore sickness starts as a cough and ends as a very long nap. I would rather skip the nap.",
+     "I packed bandages, tea, and a small bell. The bell is for pixies. Do not ask.",
+     "If you take a hit, hold still. I will be quick. I am very quick, and a little rude.",
+     "The doctor says I worry too much. I say he does not worry enough. We balance.",
+     "I keep a list of every plant that has tried to kill me. It is long. It is also alphabetical.",
+     "Walk on the roads when you can. The haze is thinner there. I measured it, with a ribbon.",
+     "I do not mind the monsters. I mind the ones that bite before they introduce themselves.",
+     "Hold the lantern a little higher, would you? I want to see which leaf that is before I touch it."
+    ],
+    "kinship": [
+     "You eat when you are told. I like that. It is rare in a fighter.",
+     "You said thank you to the herbalist's monkey. I am quietly impressed.",
+     "If anyone is ever rude to you, I know a tea that makes people very sleepy. Just saying.",
+     "I used to count patients. Now I count the days you stay upright. Good numbers lately."
+    ],
+    "romance": [
+     "I would like to say something clever, but all I can think of is 'drink water'. Drink water. I mean it with love.",
+     "You smile when I patch you up. Please stop. It makes my hands shake. It also does not.",
+     "I have a small sprig pressed in my notebook. It is from the day we met. It is not medical. It is just mine.",
+     "If the jungle ever takes my voice, I will say your name last. After the herbs. Before the bell.",
+     "You are the only patient I have ever wanted to see again. That is unprofessional. I am keeping it.",
+     "Stay beside me. Not for safety. For the company. The haze is better with you in it."
+    ],
+    "later": {
+     "any": [
+      "Three days out and nobody has fainted. The doctor owes me tea.",
+      "I counted your bandages. Fewer than last week. That is progress, and also slightly my pride."
+     ],
+     "kinship": [
+      "You have been careful lately. I noticed. Keep it up."
+     ],
+     "romance": [
+      "I brought two cups of tea. One is yours. Do not tell me the other is also yours."
+     ]
+    }
+   }
+  },
+  {
+   "id": "odessa",
+   "role": "combat",
+   "roleLabel": "Slingshot scout",
+   "exclusive": "outpost",
+   "weapon": "slingshot",
+   "hit": 3,
+   "everyMs": 1200,
+   "join": "Fieldwork with a view of the beasts. Finally. I will take notes. You take the front.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "gloomwilds",
+     "text": "Wolf howls shave your strength, spiders web the road, bears take your lunch. Burn the web, dodge the lunge, never share your food."
+    },
+    {
+     "on": "night",
+     "text": "Night is when the super beasts leave their caves. Their hours are posted in my sketchbook. Mostly dusk."
+    }
+   ],
+   "buffName": "Scout's Eye",
+   "buffText": "a sharper eye for beasts",
+   "talk": {
+    "join": [
+     "Number one rule of beast research: be somewhere else when the beast arrives. Number two: sketch fast.",
+     "I draw them first, then I name them. The raptor was 'Pete'. He did not enjoy it.",
+     "The jungle dog barks twice before it lunges. Twice. Count it, and you win.",
+     "The spider monkey is faster than it looks. Everything in this jungle is faster than it looks.",
+     "My slingshot is not for killing. It is for politely asking something to go away.",
+     "I keep a drawing of every mob that has ever chased me. The wall of shame is a whole hut.",
+     "Look at that moth. Beautiful wings, terrible manners. Do not breathe the dust.",
+     "The big ones come out at set hours. If you know the hour, you know the day. I wrote it all down, somewhere."
+    ],
+    "kinship": [
+     "You listen to my theories all the way through. Nobody does that. The doctor pretends to.",
+     "I named a beetle after you. It is a very good beetle. Brave. Round.",
+     "If we get cornered, aim for their wind-up. Every beast has one, even the polite ones.",
+     "Back at the Outpost I draw a little map of where we have walked. You are the dotted line."
+    ],
+    "romance": [
+     "I made a field guide of the Gloomwild. Page one is you, standing very still. I was supposed to be drawing a frog.",
+     "If the jungle ever stops being dangerous, I think I would miss it. Only because you would be in it.",
+     "Walk close. It is not for safety. I cannot hear you think from far away.",
+     "I wrote our names in the margin of the creature chart. Small. In pencil. Do not tell the doctor.",
+     "The spiders spin silk and the pixies throw glitter and I just want to hold your hand for a while. That is a lot of nouns.",
+     "You are the most interesting thing I have ever studied. I am going to need a bigger notebook."
+    ],
+    "later": {
+     "any": [
+      "Days of fieldwork, no major injuries. The doctor will want a statistic. I will give him a sketch.",
+      "I found a new bug. It is on your hat. Do not move. It is a good bug."
+     ],
+     "kinship": [
+      "I trust you with my notebook. That is a lot."
+     ],
+     "romance": [
+      "I drew the sunset. Then I drew you looking at the sunset. Then I stopped drawing and just looked."
+     ]
+    }
+   }
   }
  ],
  "dance": {

@@ -67,6 +67,72 @@
    },
    "cooldown": 20,
    "blurb": "A low, wavering note a mermaid taught you. Most aggressive monsters settle down for two hours. The Kraken ignores it."
+  },
+  {
+   "id": "red.iceshot",
+   "school": "red",
+   "tier": 2,
+   "name": "Ice Shot",
+   "mana": 18,
+   "cooldown": 5,
+   "shot": {
+    "range": 230,
+    "damage": 6,
+    "freeze": {
+     "chance": 0.35,
+     "secs": 2.5
+    }
+   },
+   "blurb": "A shard of ice flies at the nearest foe. It hurts, and sometimes freezes them in place."
+  },
+  {
+   "id": "red.waterbarrier",
+   "school": "red",
+   "tier": 2,
+   "name": "Water Barrier",
+   "mana": 28,
+   "cooldown": 40,
+   "barrier": {
+    "seconds": 12,
+    "every": 1.5,
+    "heal": 1,
+    "damage": 3,
+    "radius": 58
+   },
+   "blurb": "A ring of water circles you for twelve seconds. It mends you a little and splashes foes that step too close."
+  },
+  {
+   "id": "red.thunderclap",
+   "school": "red",
+   "tier": 3,
+   "name": "Thunder Clap",
+   "mana": 30,
+   "cooldown": 14,
+   "zap": {
+    "range": 260,
+    "ticks": 5,
+    "every": 0.5,
+    "damage": 2,
+    "spook": {
+     "radius": 150,
+     "secs": 6
+    }
+   },
+   "blurb": "A bolt zaps the nearest foe over and over, and the crack of it scares nearby common foes away."
+  },
+  {
+   "id": "red.steelclaw",
+   "school": "red",
+   "tier": 3,
+   "name": "Steel Claw",
+   "mana": 35,
+   "cooldown": 60,
+   "steel": {
+    "seconds": 25,
+    "bonus": 0.3,
+    "bossBonus": 0.75
+   },
+   "blurb": "Steel claws form over whatever weapon you hold for twenty-five seconds. Blows pierce harder, much harder against super foes."
   }
  ],
  "mana": {

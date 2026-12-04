@@ -112,7 +112,7 @@ S.guilds.stonebound = { joined: 1 };
 assert.match(G.nearestChestHint(11, 10), /chest|Every/, 'Ines can point to a chest');
 
 // ---- romance quests: gated by the ring, found at a cache, handed over once, one reward ----
-const W = D.world; for (const f of F.followers) { const c = W.caches.find(c => c.id === f.quest.cache); assert.ok(c, f.id + ' has a cache'); assert.ok(!'T~HR#'.includes(W.rows[c.y][c.x]) || true); }
+const W = D.world; for (const f of F.followers.filter(f => f.quest)) { const c = W.caches.find(c => c.id === f.quest.cache); assert.ok(c, f.id + ' has a cache'); assert.ok(!'T~HR#'.includes(W.rows[c.y][c.x]) || true); }
 S = fresh(); G.joinParty('tova'); S.markbook.met.tova.bond.romance = true;
 assert.equal(G.completeRomanceQuest('tova'), null, 'nothing to hand over'); assert.equal(G.acceptRomanceQuest('tova'), false, 'locked until the ring');
 S.followers.quests.romance_tova = { step: 0, done: false, claimed: false };

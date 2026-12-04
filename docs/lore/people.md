@@ -32,8 +32,9 @@
 | Wanderers and independent adventurers | 10 |
 | Civic specialists and free stewards | 7 |
 | Oriomark terminal instructors | 3 |
-| **People** | **280** |
-| **Everything** | **314** |
+| Gloomwild (proposed, v0.11) | 4 |
+| **People** | **284** |
+| **Everything** | **318** |
 
 ## Noble houses
 
@@ -371,8 +372,6 @@ Twelve guilds, one per weapon. Eight are led by women, four by men.
 
 ## Independent vassals and landholders (12)
 
-> Proposed additions, not confirmed canon.
-
 | Name | Where | Who they are | What makes them unique | Teaches |
 |---|---|---|---|---|
 | **Elowen Frostvale** | Aldermark | Independent lady and orchard vassal | Funds tenants' roof repairs before paying tribute | · |
@@ -389,8 +388,6 @@ Twelve guilds, one per weapon. Eight are led by women, four by men.
 | **Ilaria del Mare** | Corvina | Independent pearl-farm lady | Shares harvest profits with divers instead of selling exclusively to House Velaris | · |
 
 ## Independent merchants and hospitality (12)
-
-> Proposed additions, not confirmed canon.
 
 | Name | Where | Who they are | What makes them unique | Teaches |
 |---|---|---|---|---|
@@ -409,8 +406,6 @@ Twelve guilds, one per weapon. Eight are led by women, four by men.
 
 ## Artisans and builders (10)
 
-> Proposed additions, not confirmed canon.
-
 | Name | Where | Who they are | What makes them unique | Teaches |
 |---|---|---|---|---|
 | **Iris Fenlock** | Emberwell | Independent potter | Makes brewery vessels with replaceable seals | · |
@@ -425,8 +420,6 @@ Twelve guilds, one per weapon. Eight are led by women, four by men.
 | **Gunnar Slatehand** | Cairn | Independent stone sculptor | Carves memorials for ordinary miners | · |
 
 ## Retirees and elders (10)
-
-> Proposed additions, not confirmed canon.
 
 | Name | Where | Who they are | What makes them unique | Teaches |
 |---|---|---|---|---|
@@ -443,8 +436,6 @@ Twelve guilds, one per weapon. Eight are led by women, four by men.
 
 ## Wanderers and independent adventurers (10)
 
-> Proposed additions, not confirmed canon.
-
 | Name | Where | Who they are | What makes them unique | Teaches |
 |---|---|---|---|---|
 | **Rhea Nightingale** | Wandering | Traveling naturalist | Draws creatures rather than hunting them | · |
@@ -460,8 +451,6 @@ Twelve guilds, one per weapon. Eight are led by women, four by men.
 
 ## Civic specialists and free stewards (7)
 
-> Proposed additions, not confirmed canon.
-
 | Name | Where | Who they are | What makes them unique | Teaches |
 |---|---|---|---|---|
 | **Leif Mossman** | Emberwell | Independent farm steward | Negotiates fair wages before accepting employment | · |
@@ -474,10 +463,17 @@ Twelve guilds, one per weapon. Eight are led by women, four by men.
 
 ## Oriomark terminal instructors (3)
 
-> Proposed additions, not confirmed canon.
-
 | Name | Where | Who they are | What makes them unique | Teaches |
 |---|---|---|---|---|
 | **Serin Aster** | Oriomark | Proposed terminal memory archivist | Reconstructs damaged inscription fragments without claiming to be an Inscriber | · |
 | **Elara Vossmere** | Oriomark | Proposed terminal boundary keeper | Studies the boundary separating Oriomark from the outside | · |
 | **Orin Valehart** | Oriomark | Proposed terminal construct custodian | Ancient construct preserving an incomplete teaching routine | · |
+
+## Gloomwild (proposed, v0.11) (4)
+
+| Name | Where | Who they are | What makes them unique | Teaches |
+|---|---|---|---|---|
+| **Dr. Ignatius Brightwater** | The Gloomwild | Proposed field scientist who runs the Research Outpost | Measures the spore haze and keeps losing his notes | · |
+| **Calla Ferreira** | The Gloomwild | Proposed medical researcher at the Research Outpost | Studies spore sickness; can travel as a medic who heals and clears poison | · |
+| **Odessa Lowell** | The Gloomwild | Proposed animal and mob researcher at the Research Outpost | Knows every beast's tell; can travel as a slingshot scout | · |
+| **Fern Delacroix** | The Gloomwild | Proposed herbalist who grows medical plants deep in the Gloomwild | Takes investors for his Leaf Garden and knows the road to Kingdom 1 | · |

@@ -723,6 +723,98 @@
    ],
    "proposed": true,
    "tags": "solo character, original fantasy RPG bard, drummer bard, island setting, warm light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "brightwater",
+   "name": "Dr. Ignatius Brightwater",
+   "x": 103,
+   "y": 96,
+   "cloak": "#e4e0cf",
+   "skin": "#d9b08a",
+   "mustache": true,
+   "proposed": true,
+   "lines": [
+    "Welcome to the Outpost. We study the Gloomwild, and so far our only finding is that it is angry.",
+    "The spore haze thins on the roads and in the camps. A Filter Mask thins it everywhere else. I have measured. Twice.",
+    "Calla keeps people alive and Odessa keeps the monsters honest. I keep the notes. Mostly I keep losing the notes.",
+    "Rule one of fieldwork: never feed the pixy. Rule two: see rule one.",
+    "If you want to travel with one of my researchers, ask her. I will complain, but quietly, and for a short time.",
+    "The jungle gets worse the deeper you go. The Deep Rot is the part with the dark floor. I do not recommend it. I go every Tuesday."
+   ],
+   "role": "Field scientist",
+   "where": "The Gloomwild",
+   "bio": "Runs the Research Outpost, a hammock hut on the edge of the Gloomwild. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG field scientist, round spectacles, cream coat with many pockets, jungle research hut, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "calla",
+   "name": "Calla Ferreira",
+   "x": 101,
+   "y": 92,
+   "cloak": "#4f8f7a",
+   "skin": "#c58a64",
+   "proposed": true,
+   "lines": [
+    "I am the medical researcher here. Spore sickness, mostly. Also bites. Also, once, a very confused pixy.",
+    "If you are hurt, I can walk with you. The doctor will survive a few days without me. The notes will not."
+   ],
+   "role": "Medical researcher",
+   "where": "The Gloomwild",
+   "bio": "Studies spore sickness and jungle remedies. Can travel with you as a medic. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea",
+    "grilled_mackerel"
+   ],
+   "tags": "solo character, original fantasy RPG field medic, green satchel of herbs, braided dark hair, calm smile, jungle hut, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "odessa",
+   "name": "Odessa Lowell",
+   "x": 109,
+   "y": 96,
+   "cloak": "#8a6a3a",
+   "skin": "#e0b894",
+   "proposed": true,
+   "lines": [
+    "Animal and mob research. I sketch them, I time them, and I try very hard not to become the sample.",
+    "Every beast out there has a tell. The wolf's howl, the spider's web, the bear's, well, the bear's bear. I can show you if you bring me along."
+   ],
+   "role": "Animal and mob researcher",
+   "where": "The Gloomwild",
+   "bio": "Studies the beasts of the Gloomwild from a safe distance, mostly. Can travel with you as a slingshot scout. DRAFT character, not yet reviewed.",
+   "likes": [
+    "ale",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG beast researcher, leather field vest, sketchbook, slingshot, short copper hair, jungle hut, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "fern",
+   "name": "Fern Delacroix",
+   "x": 99,
+   "y": 128,
+   "cloak": "#5f8a4a",
+   "skin": "#b9805a",
+   "proposed": true,
+   "lines": [
+    "Hey, friend. Sit. The spring is warm and nobody here is in a hurry.",
+    "I grow leaf that closes wounds. Deep in the Rot, close to the Gate road. Best soil in the world, worst neighbours.",
+    "The Gate road? Keep walking south along the winding stone. Past my hut, past the dark floor, and it climbs to a big gate. That is the way to Kingdom 1.",
+    "You can only reach the road by staying on it. Do not stray into the dark floor without a mask, friend. It will not be gentle.",
+    "Heard the monkeys stole a researcher's hat last week. I did not see anything. I was asleep. In the hammock."
+   ],
+   "role": "Herbalist",
+   "where": "The Gloomwild",
+   "bio": "Grows medical plants deep in the Gloomwild, close to the road toward Kingdom 1. Takes investors. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG herbalist, relaxed posture, straw hat, vine-wrapped sleeves, hammock hut with torches, stylized 3D character render, portrait composition"
   }
  ]
 }

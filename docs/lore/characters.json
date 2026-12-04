@@ -6132,6 +6132,92 @@
           "snapshot": null
         }
       }
+    ],
+    "Gloomwild (proposed, v0.11)": [
+      {
+        "name": "Dr. Ignatius Brightwater",
+        "where": "The Gloomwild",
+        "who": "Proposed field scientist who runs the Research Outpost",
+        "unique": "Measures the spore haze and keeps losing his notes",
+        "teaches": null,
+        "setting": "The Gloomwild",
+        "kingdom": null,
+        "design_status": "draft",
+        "design": {
+          "appearance": "Cream coat with many pockets, round spectacles, thick mustache",
+          "signature": "Notebook full of haze readings",
+          "hook": "Sells tea and stew at the Outpost; points travelers toward his two researchers"
+        },
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Calla Ferreira",
+        "where": "The Gloomwild",
+        "who": "Proposed medical researcher at the Research Outpost",
+        "unique": "Studies spore sickness; can travel as a medic who heals and clears poison",
+        "teaches": null,
+        "setting": "The Gloomwild",
+        "kingdom": null,
+        "design_status": "draft",
+        "design": {
+          "appearance": "Green herb satchel, braided dark hair",
+          "signature": "Small brass bell for pixies",
+          "hook": "Follower, only one researcher at a time"
+        },
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Odessa Lowell",
+        "where": "The Gloomwild",
+        "who": "Proposed animal and mob researcher at the Research Outpost",
+        "unique": "Knows every beast's tell; can travel as a slingshot scout",
+        "teaches": null,
+        "setting": "The Gloomwild",
+        "kingdom": null,
+        "design_status": "draft",
+        "design": {
+          "appearance": "Leather field vest, short copper hair, sketchbook",
+          "signature": "Wall of beast sketches",
+          "hook": "Follower, only one researcher at a time"
+        },
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Fern Delacroix",
+        "where": "The Gloomwild",
+        "who": "Proposed herbalist who grows medical plants deep in the Gloomwild",
+        "unique": "Takes investors for his Leaf Garden and knows the road to Kingdom 1",
+        "teaches": null,
+        "setting": "The Gloomwild",
+        "kingdom": null,
+        "design_status": "draft",
+        "design": {
+          "appearance": "Straw hat, vine-wrapped sleeves, relaxed posture",
+          "signature": "Hammock hut by the spring",
+          "hook": "Invest 240 gold, get 8 gold each dawn; hints at the Gate road"
+        },
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      }
     ]
   },
   "combat_guilds": [

@@ -22,9 +22,9 @@ const nearWater = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1]]
 for (const b of W.buildings.filter(b => b.x >= 124)) assert.ok(W.rows[b.door[1]][b.door[0]] !== '~', b.id + ' door on land');
 for (const [id, cfg] of Object.entries(W.sea)) if (cfg.mouth) assert.ok(seen.has(cfg.mouth[1] * W.width + cfg.mouth[0]), id + ' mouth is in open water');
 assert.ok(seen.has(W.sea.sunken_ship.center[1] * W.width + W.sea.sunken_ship.center[0]) || true);
-for (const c of W.chests.filter(c => c.x >= 124)) assert.equal(W.rows[c.y][c.x], '.', c.id + ' on grass');
-assert.equal(W.chests.filter(c => c.x >= 124).length, 12, 'four chests on each of the three islands');
-assert.equal(W.chests.length, 18);
+for (const c of W.chests.filter(c => c.x >= 124 && c.y < 78)) assert.equal(W.rows[c.y][c.x], '.', c.id + ' on grass');   // the Gloomwild chests (v0.11) stand on jungle floor and are checked in test_gloomwild
+assert.equal(W.chests.filter(c => c.x >= 124 && c.y < 78).length, 12, 'four chests on each of the three islands');
+assert.equal(W.chests.length, 26);
 
 // ---- boats ----
 assert.deepEqual(S.boat.owned, ['rowboat'], 'the rowboat is in every bag');
@@ -84,10 +84,10 @@ const poor = G.finishDuet('quill', 2, 2, 12); assert.ok(poor.score < 0.7 && !poo
 
 // ---- secret treasure ----
 S = fresh(); const B = G.secretBoxes(); assert.ok(B.length >= 6 && B.length <= 12);
-const perPlace = {}; for (const b of B) { perPlace[b.place] = (perPlace[b.place] || 0) + 1; assert.equal(W.rows[b.y][b.x], '.', b.id + ' on grass'); }
+const perPlace = {}; for (const b of B) { perPlace[b.place] = (perPlace[b.place] || 0) + 1; assert.ok('.j'.includes(W.rows[b.y][b.x]), b.id + ' on grass or jungle floor'); }
 for (const n of Object.values(perPlace)) assert.ok(n >= 1 && n <= D.treasure.perRegionMax, 'one or two boxes per region');
 for (const b of B) { for (const c of W.chests) assert.ok(Math.hypot(b.x - c.x, b.y - c.y) >= 3, b.id + ' near ' + c.id); for (const n of D.npcs.npcs) assert.ok(Math.hypot(b.x - n.x, b.y - n.y) >= 3, b.id + ' near ' + n.id); for (const d of W.buildings) assert.ok(!(b.x >= d.x - 1 && b.x <= d.x + d.w && b.y >= d.y - 1 && b.y <= d.y + d.h), b.id + ' inside ' + d.id); }
-const wpns = D.treasure.weapons; assert.equal(wpns.length, 6); for (const w of wpns) { assert.equal(w.unique, true); assert.ok(G.weaponDef(w.id)); assert.ok(!G.weaponsOfTier('super').some(x => x.id === w.id), w.id + ' never drops from chests'); }
+const wpns = D.treasure.weapons; assert.equal(wpns.length, 8); for (const w of wpns) { assert.equal(w.unique, true); assert.ok(G.weaponDef(w.id)); assert.ok(!G.weaponsOfTier('super').some(x => x.id === w.id), w.id + ' never drops from chests'); }
 assert.equal(G.weaponDef('tidebreaker').source.kind, 'secret');
 for (const b of B) if (b.reward.weapon) assert.ok(D.treasure.weapons.some(w => w.id === b.reward.weapon));
 const nb = G.nearestSecret(B[0].x * 32 + 40, B[0].y * 32); assert.equal(nb.box.id, B[0].id); assert.equal(G.nearestSecret(0, 0), null);

@@ -388,7 +388,7 @@ function renderFollowers() {
     const d = G.relDays(def.id), kind = G.bondKind(def.id), why = G.recruitWhy(def.id), st = G.questState(def.id);
     const where = act ? 'Traveling with you' : wait ? 'Waiting at ' + (dests.find(x => x.id === wait)?.name || 'home') : m ? `At home in ${n.where}` : `In ${n.where}, not met yet`;
     const badge = kind === 'romance' ? '<span class="r-badge love">Romance</span>' : kind === 'kinship' ? '<span class="r-badge kin">Kinship</span>' : '';
-    let h = `<li class="r-card fcard" data-f="${def.id}"><div class="fhead"><span class="fport" style="--c:${n.cloak};--s:${n.skin}">${esc(n.name[0])}</span><span class="grow"><b>${esc(n.name)}</b> ${badge}<small>${esc(def.roleLabel)} · ${esc(G.guildDef(def.guild).name)}<br>${esc(where)}${m ? ` · affection ${m.affection}%` : ''}</small></span></div>`;
+    let h = `<li class="r-card fcard" data-f="${def.id}"><div class="fhead"><span class="fport" style="--c:${n.cloak};--s:${n.skin}">${esc(n.name[0])}</span><span class="grow"><b>${esc(n.name)}</b> ${badge}<small>${esc(def.roleLabel)}${def.guild ? ' · ' + esc(G.guildDef(def.guild).name) : ''}<br>${esc(where)}${m ? ` · affection ${m.affection}%` : ''}</small></span></div>`;
     if (!m) return h + '</li>';
     const bonus = kind === 'romance' ? F.romance.bonus : kind === 'kinship' ? F.kinship.bonus : 0;
     h += `<p class="fmeta">Days together: <b>${d.actual}</b> · kinship ${d.kin}/${F.kinship.from} · romance ${d.rom}/${F.romance.from}${bonus ? ` · morning XP +${bonus}%` : ''}</p>`;
@@ -411,7 +411,7 @@ function renderFollowers() {
       h += `<p class="note"><b>${esc(def.buffName)}:</b> ${esc(def.buffText)}</p>`;
       if (def.id === 'ines') h += `<div class="btns"><button class="ghost" data-a="route" data-id="ines" ${act ? '' : 'disabled'}>Ask Ines for a route hint</button></div>`;
       const q = def.quest;
-      if (st) {
+      if (st && q) {
         h += `<div class="fquest"><b>${esc(q.title)}</b>`;
         if (st.step === 0) h += `<small>${esc(q.accept)}</small><div class="btns"><button class="primary" data-a="qaccept" data-id="${def.id}">Accept the quest</button></div>`;
         else if (st.step === 1) h += `<small>${esc(q.clue)}</small>`;
@@ -425,7 +425,7 @@ function renderFollowers() {
   const st = S.followers.settings || {}, opt = (list, cur, k) => list.map(o => `<button class="${o.id === cur ? 'primary' : 'ghost'}" data-fs="${k}" data-v="${o.id}" aria-pressed="${o.id === cur}">${esc(o.name)}</button>`).join('');
   const settings = `<h3 class="section">Follower settings</h3><div class="r-card fcard"><b>How far behind you</b><div class="btns">${opt(F.distances, st.distance, 'distance')}</div><small>${esc((F.distances.find(d => d.id === st.distance) || {}).text || '')}</small>
     <p><b>How much they talk</b></p><div class="btns">${opt(F.talkModes, st.talk, 'talk')}</div><small>${esc((F.talkModes.find(d => d.id === st.talk) || {}).text || '')}</small></div>`;
-  return `<p><b>Followers ${party.length}/${G.followerCap()}</b>. Join them one at a time. Only Tova and Kaia fight; Orrin and Ines advise. Nobody here can die. Press F any time.</p>
+  return `<p><b>Followers ${party.length}/${G.followerCap()}</b>. Join them one at a time. Tova, Kaia and Odessa fight; Calla heals; Orrin and Ines advise. The two researchers do not travel together. Nobody here can die. Press F any time.</p>
     <p class="note">${esc(G.S.followers.bonus?.percent && G.bonusPercent() ? `Today's morning bonus: +${G.bonusPercent()}% XP.` : 'Sleep at an inn or your Hall with a bonded follower for a morning XP bonus (up to 20%).')}</p>
     ${settings}<h3 class="section">Your followers</h3><ul class="list fcards">${cards}</ul>`;
 }
@@ -492,6 +492,15 @@ export function openPathChoice() {
     id: 'c', label: 'Choice',
     render: () => `<p>${esc(A.prompt.text)}</p><ul class="list">${A.paths.map(p => `<li class="row"><span class="grow"><b>${esc(p.name)}</b><small>${esc(p.blurb)}</small></span><button data-path="${p.id}">Choose</button></li>`).join('')}</ul><p>${esc(A.prompt.footnote)}</p>`,
     bind: body => body.onclick = e => { const b = e.target.closest('[data-path]'); if (b && G.choosePath(b.dataset.path)) { closeSheet(); toast(`You walk the ${G.pathInfo(b.dataset.path).name} path`, 'gold big'); } },
+  }]);
+}
+
+export function openInvest(id) {
+  const i = G.investments().find(x => x.id === id); if (!i) return;
+  openSheet(i.name, [{
+    id: 'i', label: 'Invest',
+    render: () => { const why = G.investWhy(id), done = G.invested(id); return `<p>${esc(i.blurb)}</p><p class="note">Cost ${i.cost} gold. You have ${G.S.gold}.</p><div class="btns">${done ? '<span class="r-badge">Backing them</span>' : `<button class="primary" data-inv="${id}" ${why ? 'disabled' : ''}>Invest ${i.cost} gold</button>`}</div>${!done && why ? `<small>${esc(why)}</small>` : ''}`; },
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-inv]'); if (!b) return; const r = G.invest(b.dataset.inv); if (r.ok) { closeSheet(); toast(r.msg, 'gold big'); dialog(i.thanks.map(l => [G.npcInfo(i.npc).name, l])); } },
   }]);
 }
 
@@ -716,7 +725,7 @@ function renderQuests() {
     const st = G.S.quests[q.id];
     return `<li class="row"><span class="grow"><b>${esc(q.title)}</b><small>${st.done ? 'Complete' : esc(q.steps[st.step].text)}</small></span></li>`;
   }).join('');
-  const love = G.D.followers.followers.filter(f => G.S.followers.quests[f.quest.id]).map(f => { const st = G.S.followers.quests[f.quest.id], q = f.quest;
+  const love = G.D.followers.followers.filter(f => f.quest && G.S.followers.quests[f.quest.id]).map(f => { const st = G.S.followers.quests[f.quest.id], q = f.quest;
     return `<li class="row"><span class="grow"><b>${esc(q.title)}</b><small>${st.done ? 'Complete' : st.step === 0 ? esc(G.npcInfo(f.id).name) + ' has something to ask. Open Followers (F).' : st.step === 1 ? esc(q.clue) : 'Take ' + esc(q.itemName) + ' back to ' + esc(G.npcInfo(f.id).name.split(' ')[0]) + '.'}</small></span></li>`; }).join('');
   const sc = G.secretCount(), found = G.secretBoxes().filter(b => G.secretFound(b.id));
   const treasure = `<h3 class="section">Secret treasure</h3><p>Purple plastic boxes are hidden in every large region. None are on any map. Lumen glows purple when you are close. Inns pass along rumors. Found: ${sc.found} of ${sc.total}.</p>${found.length ? `<ul class="list">${found.map(b => `<li class="row"><span class="grow"><b>${esc(G.D.world.places.find(p => p.id === b.place)?.name || b.place)}</b><small>Found on day ${G.S.secrets.found[b.id].day}</small></span></li>`).join('')}</ul>` : ''}`;
@@ -867,7 +876,7 @@ export function openForge(id) {
       const armor = G.D.gear.gear.filter(g => g.price).map(g => {
         const own = S.gearOwned.includes(g.id), on = S.gear[g.slot] === g.id;
         const btn = on ? '<span class="tag-planned">Worn</span>' : own ? `<button data-wear="${g.id}">Wear</button>` : `<button data-buyg="${g.id}" ${S.gold >= g.price ? '' : 'disabled'}>${g.price} gold</button>`;
-        return `<li class="row"><span class="dot" style="background:${g.color}"></span><span class="grow"><b>${esc(g.name)}</b><small>Armor · blocks ${g.defense}% of damage</small></span>${btn}</li>`;
+        return `<li class="row"><span class="dot" style="background:${g.color}"></span><span class="grow"><b>${esc(g.name)}</b><small>${g.slot === 'mask' ? 'Mask · filters the spore air of the Gloomwild' : `Armor · blocks ${g.defense}% of damage`}</small></span>${btn}</li>`;
       }).join('');
       return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><h3 class="section">Weapons</h3><ul class="list">${rows}</ul><h3 class="section">Armor</h3><ul class="list">${armor}</ul><p class="note">Better weapons, armor and jewelry are found in chests and dropped by enemies. Spend buzzstones at Enhancements (${C.keyLabel(G.S.controls.keys.enhance)}). A guild's perk works only while you wield that guild's own weapon. Equip from here or from your Bag.</p>`;
     },
@@ -1083,10 +1092,10 @@ function renderWeapons() {
     return `<h3 class="section">${esc(tiers[t].label)} weapons</h3><ul class="list">` + list.map(w => `<li class="row" style="--tier:${tiers[t].color}">${wIcon(w)}<span class="grow"><b>${esc(w.name)}</b><span class="tier-chip">${esc(tiers[t].label)}</span>${G.isNewWeapon(w.id) ? '<span class="tier-chip" style="background:#e8c15a">New</span>' : ''}<br><small>${esc(weaponStats(w))}${w.buff ? '<br>' + esc(G.buffName(typeof w.buff === 'string' ? { kind: w.buff } : w.buff) + ': ' + G.buffText(typeof w.buff === 'string' ? { kind: w.buff } : w.buff, G.enchantLevel(w.id))) : ''}</small></span><button class="fav ${S.favorites.includes(w.id) ? 'on' : ''}" data-fav="${w.id}" aria-label="Favorite ${esc(w.name)}">${S.favorites.includes(w.id) ? '★' : '☆'}</button>${cur.id === w.id ? '<span class="tag-planned">Wielded</span>' : `<button data-equip="${w.id}">Equip</button>`}</li>`).join('') + '</ul>';
   }).join('');
   const fists = `<ul class="list"><li class="row"><span class="grow"><b>Fists</b><small>${esc(weaponStats(G.FISTS()))}</small></span>${cur.id === 'fists' ? '<span class="tag-planned">Wielded</span>' : '<button data-equip="none">Bare hands</button>'}</li></ul>`;
-  const gear = ['armor', 'jewelry'].map(slot => {
+  const gear = ['armor', 'jewelry', 'mask'].map(slot => {
     const own = S.gearOwned.map(G.gearDef).filter(g => g.slot === slot), on = S.gear[slot];
-    return `<h3 class="section">${slot === 'armor' ? 'Armor' : 'Jewelry'}</h3>` + (own.length ? '<ul class="list">' + own.map(g => { const b = S.buffs[g.id], lv = G.enchantLevel(g.id);
-      return `<li class="row" style="--tier:${tiers[g.tier || 'ok'].color}"><span class="dot" style="background:${g.color}"></span><span class="grow"><b>${esc(g.name)}</b><span class="tier-chip">${esc(tiers[g.tier || 'ok'].label)}</span><br><small>${g.defense ? `blocks ${g.defense + lv * (G.D.enchant.per.armor.defense)}%` : Object.entries(g.stat).map(([s, n]) => `+${n + lv * G.D.enchant.per.jewelry.stat} ${s === 'maxHp' ? 'health' : s}`).join(', ')}${lv ? ` · +${lv}` : ''}${b ? '<br>' + esc(G.buffName(b) + ': ' + G.buffText(b, lv)) : ''}</small></span>${on === g.id ? `<button class="ghost" data-unwear="${slot}">Take off</button>` : `<button data-wear="${g.id}">Wear</button>`}</li>`; }).join('') + '</ul>' : '<p class="note">None yet. Armor is sold at forges; better pieces turn up in chests.</p>');
+    return `<h3 class="section">${{ armor: 'Armor', jewelry: 'Jewelry', mask: 'Mask' }[slot]}</h3>` + (own.length ? '<ul class="list">' + own.map(g => { const b = S.buffs[g.id], lv = G.enchantLevel(g.id);
+      return `<li class="row" style="--tier:${tiers[g.tier || 'ok'].color}"><span class="dot" style="background:${g.color}"></span><span class="grow"><b>${esc(g.name)}</b><span class="tier-chip">${esc(tiers[g.tier || 'ok'].label)}</span><br><small>${g.defense ? `blocks ${g.defense + lv * (G.D.enchant.per.armor.defense)}%` : g.stat.filter ? 'filters spore air, no poison from the haze' : Object.entries(g.stat).map(([s, n]) => `+${n + lv * G.D.enchant.per.jewelry.stat} ${s === 'maxHp' ? 'health' : s}`).join(', ')}${lv ? ` · +${lv}` : ''}${b ? '<br>' + esc(G.buffName(b) + ': ' + G.buffText(b, lv)) : ''}</small></span>${on === g.id ? `<button class="ghost" data-unwear="${slot}">Take off</button>` : `<button data-wear="${g.id}">Wear</button>`}</li>`; }).join('') + '</ul>' : '<p class="note">None yet. Armor is sold at forges; better pieces turn up in chests.</p>');
   }).join('');
   const missing = order.map(t => {
     const list = G.weaponsOfTier(t, true).filter(w => !S.weapons.includes(w.id)); if (!list.length) return '';
