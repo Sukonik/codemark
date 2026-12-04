@@ -725,6 +725,8 @@ python3 -m http.server 8000   # open http://localhost:8000
 
 ## Sprite Studio
 
+**[v6 Royal Anime Storybook](https://sukonik.github.io/codemark/sprite-studio/versions/v6/)** preserves the v5 roster and adds refined smooth anime cutouts, life stages, species filters, collectible PNG cards and a separate draft collection for Eldertree, Runestone, Tigrin, Houndwatch and Maskwood. [Developer guide](docs/sprite-studio-guide.md#v6-royal-anime-storybook).
+
 **[v5 Royal Storybook Studio](https://sukonik.github.io/codemark/sprite-studio/versions/v5/)** unifies the intended v3.2 and v4.1 visual refinements with the 284-NPC roster. Smooth 2D cutouts, optional cardstock borders, collectible cards, high-resolution exports and exact roster preset JSON. [Part 5: Storybook references](docs/design-resource-library.md#part-5--smooth-2d-cutouts-storybook-scenes-and-puppet-rigs-studio-v5).
 
 [**Open CODEMARK Sprite Studio**](https://sukonik.github.io/codemark/sprite-studio/) · [Studio versions](https://sukonik.github.io/codemark/sprite-studio/versions/) · [Developer guide](docs/sprite-studio-guide.md)
