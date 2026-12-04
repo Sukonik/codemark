@@ -1,9 +1,9 @@
-import {colors,seeded,mix} from './pixel-core.js';
+import {colors,seeded,mix} from '../v3.1/pixel-core.js';
 export function creature(s,r,a,f,count){const {P,E,R,L}=s,C=colors(r),p=r.primary,t=r.accent,d=C.shadow,hi=C.light,v=r.variant,fam=r.category,rand=seeded(r.seed),phase=2*Math.PI*f/count,walk=a==='walk'?Math.sin(phase)*3:0,hit=a==='action'?Math.sin(Math.PI*f/Math.max(1,count-1))*5:0,bob=Math.round(Math.sin(phase)),boss=r.rank==='boss',elite=r.rank==='elite'||boss,mini=r.rank==='mini',wide=r.build==='massive'?1.16:r.build==='lean'?.86:1,head=+r.preset.head_to_body_ratio.split(':')[1],view=r.preset.perspective,profile=view==='Side-Scroller'||view==='Isometric',eyes=r.eyes,element=r.element;
 const Q=(x,y,w,h,col)=>E(32+(x-32)*wide,y,w*wide,h,col),B=(pts,col)=>P(pts.map(([x,y])=>[32+(x-32)*wide,y]),col);
 function eye(x,y){Q(x,y,eyes==='cute'?3.6:2.5,eyes==='cute'?4.2:2.4,C.eye);if(eyes!=='glowing')Q(x-1,y-1,1.2,1.2,C.white);else Q(x,y,1.6,1.6,t);}
 function spike(x,y,h,col){B([[x-3,y],[x,y-h],[x+3,y]],col);}
-function wings(){B([[25,33],[10,24-bob],[4,8-bob],[17,13],[23,8],[29,23]],d);B([[39,33],[54,24-bob],[60,8-bob],[47,13],[41,8],[35,23]],d);B([[9,15],[17,19],[23,14],[25,25]],t);B([[55,15],[47,19],[41,14],[39,25]],t);}
+function wings(){if(r.wings==='feathered'){for(const side of [-1,1])for(let i=0;i<5;i++)B([[32+side*6,32],[32+side*(12+i*3),11+i*3-bob],[32+side*(16+i*2),18+i*3-bob],[32+side*9,34]],i%2?t:hi);return;}B([[25,33],[10,24-bob],[4,8-bob],[17,13],[23,8],[29,23]],d);B([[39,33],[54,24-bob],[60,8-bob],[47,13],[41,8],[35,23]],d);B([[9,15],[17,19],[23,14],[25,25]],t);B([[55,15],[47,19],[41,14],[39,25]],t);}
 function armor(y){for(let i=0;i<3;i++)B([[22+i*8,y],[26+i*8,y-4],[30+i*8,y],[26+i*8,y+5]],i%2?C.metal:C.metalShadow);}
 if(fam==='slimes'){const squash=walk*.9;Q(32,43,22,14+squash,p);Q(32,34-squash,16,18,p);Q(25,26-squash,9,5,hi);Q(32,50,17,5,d);eye(24,41);eye(40,41);L(28,48,36,48,d,1);if(v==='foam')for(let i=0;i<5;i++)Q(16+i*8,24+i%2*5,4,4,t);if(v==='royal')B([[18,20],[16,9],[25,14],[32,5],[39,14],[48,9],[46,20]],C.gold);}
 else if(fam==='trolls'||fam==='golems'){const go=fam==='golems';B([[17,39],[29,40],[27+walk,57],[13+walk,57],[15,48]],d);B([[35,40],[47,39],[51-walk,57],[37-walk,57]],d);
@@ -30,6 +30,10 @@ if(element==='fire'){for(let i=0;i<(boss?3:1);i++)B([[27+i*7,14],[23+i*7,6],[29+
 if(element==='frost')for(let i=0;i<3;i++)B([[17+i*15,19],[20+i*15,7],[23+i*15,19]],t);
 if(element==='lightning')for(let i=0;i<2;i++)B([[12+i*36,9],[20+i*36,9],[15+i*36,18],[20+i*36,18],[12+i*36,28],[14+i*36,18],[9+i*36,18]],t);
 if(element==='poison')for(let i=0;i<4;i++)Q(14+i*12,35+i%2*8,2.8,2.8,t);
+if(element==='water')for(let i=0;i<3;i++)Q(15+i*16,13+i%2*6,2,3,t);
+if(element==='earth')for(let i=0;i<3;i++)B([[12+i*17,15],[15+i*17,8],[20+i*17,16]],C.metalShadow);
+if(element==='wind')for(let i=0;i<2;i++)L(10+i*32,13,18+i*32,9,t,1.5);
+if(element==='light')for(let i=0;i<3;i++)Q(15+i*16,10+i%2*5,2,2,C.white);
 if(element==='void')for(let i=0;i<3;i++)Q(12+i*20,11+i%2*8,2,2,t);
 if(boss){B([[22,9],[32,3],[42,9],[37,12],[27,12]],C.gold);R(30,6,4,3,t);}
 if(a==='action'&&hit>2&&r.power>35){B([[48,25],[55,16],[57,26],[61,29],[54,33],[50,42],[48,32]],t);}
