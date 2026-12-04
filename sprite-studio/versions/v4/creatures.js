@@ -36,5 +36,5 @@ if(element==='wind')for(let i=0;i<2;i++)L(10+i*32,13,18+i*32,9,t,1.5);
 if(element==='light')for(let i=0;i<3;i++)Q(15+i*16,10+i%2*5,2,2,C.white);
 if(element==='void')for(let i=0;i<3;i++)Q(12+i*20,11+i%2*8,2,2,t);
 if(boss){B([[22,9],[32,3],[42,9],[37,12],[27,12]],C.gold);R(30,6,4,3,t);}
-if(a==='action'&&hit>2&&r.power>35){B([[48,25],[55,16],[57,26],[61,29],[54,33],[50,42],[48,32]],t);}
+if(r.detail>72&&fam!=='minis'&&s.px.n>=32){for(let i=0;i<3;i++){const x=24+i*6+Math.round(rand()*2),y=35+Math.round(rand()*4);R(x,y,1.3,1.3,hi);}}if(a==='action'&&hit>2&&r.power>35){B([[48,25],[55,16],[57,26],[61,29],[54,33],[50,42],[48,32]],t);}
 }

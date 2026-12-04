@@ -167,7 +167,7 @@ Use LPC for modular authoring ideas and licensed optional exports, Dotomata for 
 
 ## Part 4 | Monster, mob and boss generation (Studio v4 candidates)
 
-Owner-supplied December 4, 2026. Planned for v4 while the owner reviews v3. These are references and evaluation candidates, not approved dependencies or a released v4.
+Owner-supplied December 4, 2026. Planned for v4 while the owner reviews v3. These are references and evaluation candidates, not approved dependencies. The v4 native renderer is described in the Studio guide; external tools remain optional.
 
 | Resource | Potential use | Licensing / requirements |
 |---|---|---|

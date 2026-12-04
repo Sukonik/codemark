@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {PRESETS,EXAMPLES,normalizeRecipe,normalizePreset,layout,raster,frameSet,manifest,integrationCode,makeSheet,registerSprite,changeLayer,validRecipe} from '../sprite-studio/versions/v3.1/engine.js';
+import * as legacy from '../sprite-studio/versions/v3/engine.js';
+const keys=['preset_name','canvas_size','perspective','head_to_body_ratio','outline_style','palette_max_colors','shading_technique','primary_silhouette_hook','animation_frames'];
+for(const p of PRESETS){assert.deepEqual(Object.keys(normalizePreset(p)),keys);assert.deepEqual(Object.keys(p.animation_frames),['idle','walk','action']);}
+const hero=EXAMPLES.find(r=>r.category==='npc'&&r.variant==='tova'),m=EXAMPLES.find(r=>r.category==='dragons');
+let total=0;for(const r of EXAMPLES){assert.ok(validRecipe(r));const l=layout(r),set=frameSet(r);assert.ok(set.palette.length<=r.preset.palette_max_colors);assert.ok(set.palette.length>=1);let seen=0;for(const a of l.actions){assert.equal(set.frames[a].length,l.counts[a]);for(const px of set.frames[a]){assert.equal(px.a.length,l.size**2);assert.ok(px.a.filter(Boolean).length>5,r.name);for(let i=0;i<l.size;i++)assert.ok(!px.a[i]&&!px.a[(l.size-1)*l.size+i]&&!px.a[i*l.size]&&!px.a[i*l.size+l.size-1],r.name);assert.ok(px.a.every(c=>c===null||set.palette.includes(c)));seen++;}}assert.equal(seen,Object.values(l.counts).reduce((a,b)=>a+b,0));total+=seen;assert.equal(manifest(r).frameWidth,l.size);assert.match(integrationCode(r),/registerSprite/);}
+for(const size of ['16x16','24x24','32x32','48x48','64x64'])for(const cap of [4,12,32]){const r=normalizeRecipe({...hero,preset:{...hero.preset,canvas_size:size,palette_max_colors:cap}});const p=frameSet(r);assert.ok(p.palette.length<=cap);assert.equal(p.frames.idle[0].n,parseInt(size));assert.deepEqual(raster(r).a,raster(r).a);}
+for(const [k,a,b] of [['hairstyle','spiky','braid'],['body','slender','broad'],['outfit','shinobi','plate armor'],['equipment','none','axe'],['accessory','cape','scarf'],['face','angular','soft']])assert.notDeepEqual(raster(changeLayer(hero,k,a)).a,raster(changeLayer(hero,k,b)).a,k);
+for(const [k,a,b] of [['wings','bat','feathered'],['horns','none','large'],['build','lean','massive'],['element','fire','frost'],['armor','none','plated']])assert.notDeepEqual(raster(changeLayer(m,k,a)).a,raster(changeLayer(m,k,b)).a,k);
+assert.equal(changeLayer(m,'rank','mini').preset.canvas_size,'16x16');
+const before=legacy.EXAMPLES.find(r=>r.category==='slimes');assert.deepEqual(normalizeRecipe(before),legacy.normalizeRecipe(before));
+function factory(){const calls=[];return {width:0,height:0,getContext:()=>({clearRect(){},fillRect(){},drawImage(...a){calls.push(a)},calls})};}
+const sheet=makeSheet(hero,factory);assert.equal(sheet.width,layout(hero).size*layout(hero).frames);assert.equal(sheet.height,layout(hero).size*3);assert.equal(sheet.getContext().calls.length,Object.values(layout(hero).counts).reduce((a,b)=>a+b,0));
+const code=integrationCode(hero);assert.match(code,/versions\/v3\.1\/engine\.js/);assert.match(integrationCode(m),/versions\/v4\/engine\.js/);
+console.log('Native pixel tests: '+EXAMPLES.length+' presets, '+total+' animation frames; palette, transparent margins, morphology and old recipes validated.');
