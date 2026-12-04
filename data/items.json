@@ -1329,6 +1329,59 @@
      }
     ]
    }
+  },
+  "jellyspark_slime": {
+   "name": "Jellyspark Slime",
+   "tier": "epic",
+   "like": "slime",
+   "hp": 20,
+   "damage": 6,
+   "speed": 46,
+   "xp": 95,
+   "aggro": 160,
+   "hitMs": 1100,
+   "dropChance": 0.5,
+   "thunder": true,
+   "drain": 3,
+   "studio": {
+    "key": "studio_slime_71_jellyspark_slime",
+    "size": 42,
+    "recipe": {
+     "version": 1,
+     "name": "Jellyspark Slime",
+     "family": "slime",
+     "palette": "ember",
+     "seed": 71,
+     "primary": "#e36935",
+     "accent": "#f9fd30",
+     "shade": "#793c36",
+     "skin": "#f9ddc3",
+     "hair": "#101323",
+     "power": 88,
+     "detail": 96
+    }
+   },
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 15
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "buzzstone",
+      "w": 10
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
   }
  },
  "enemyTiers": {

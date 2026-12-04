@@ -1,5 +1,6 @@
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import * as G from './state.js';
+import { registerSprite } from '../sprite-studio/generator.js';
 import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makePerson, makeBuilding, makeCamp, makeJungle, makeBeasts, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
@@ -394,9 +395,11 @@ export class WorldScene extends Phaser.Scene {
       if (cfg.jungle && far > 1100) continue;
       if (this.free(x, y, 10, 8) && far > (cave ? 60 : sp.enemy === 'slime' ? 220 : 120) && !G.townOfTile(Math.floor(x / T), Math.floor(y / T))) {
         const key = cfg.sprite || (sp.enemy === 'troll' ? 'troll' : 'slime');
-        const s = this.add.image(x, y, key).setOrigin(0.5, 0.9).setAlpha(0);
+        let s, base = 1;
+        if (cfg.studio) { registerSprite(this, cfg.studio.key, cfg.studio.recipe); base = (cfg.studio.size || 42) / 96; s = this.add.sprite(x, y, cfg.studio.key, 'idle_0').setOrigin(0.5, 0.9).setScale(base).setAlpha(0); s.play(cfg.studio.key + ':idle'); }   // Sprite Studio art: animated, same collision and combat rules
+        else s = this.add.image(x, y, key).setOrigin(0.5, 0.9).setAlpha(0);
         this.tweens.add({ targets: s, alpha: 1, duration: 500 });
-        this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, hidden: !!cfg.ambush, packSide: Math.random() < 0.5 ? 1 : -1 });
+        this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, base, hidden: !!cfg.ambush, packSide: Math.random() < 0.5 ? 1 : -1 });
         if (cfg.ambush) s.setAlpha(0.5);
         if (cfg.pack) for (let k = 0; k < 2 && n + 1 + k < sp.max; k++) {                              // hounds arrive in packs of three
           const px = x + (k ? 26 : -26), py = y + 10; if (!this.free(px, py, 10, 8)) continue;
@@ -414,7 +417,7 @@ export class WorldScene extends Phaser.Scene {
     for (let i = this.slimes.length - 1; i >= 0; i--) {
       const sl = this.slimes[i], cfg = sl.cfg, sp = sl.sp;
       const d = Phaser.Math.Distance.Between(sl.x, sl.y, S.pos.x, S.pos.y);
-      if (cfg.jungle && d > 1100) { this.removeMob(sl, i); continue; }                 // far behind you: gone, so the Rot stays cheap
+      if ((cfg.jungle || sp.near) && d > 1100) { this.removeMob(sl, i); continue; }                 // far behind you: gone, so the Rot stays cheap
       if (sp.night ? !G.isTrollTime() : (sp.hours && !G.inHours(G.hourNow(), sp.hours))) sl.leaving = true;   // out of hours: back to the cave
       let vx = 0, vy = 0;
       if (sl.burn && time >= sl.burn.next) {                                      // ranger fx: burn ticks
@@ -465,7 +468,9 @@ export class WorldScene extends Phaser.Scene {
       }
       const squish = sl.kind === 'troll' || cfg.jungle ? 1 : 1 + Math.sin(time / 140 + sl.x) * 0.08;
       const gait = cfg.jungle && (vx || vy) && !sl.windUntil ? Math.abs(Math.sin(time / (cfg.big ? 190 : 120) + sl.x)) : 0;   // a hop when moving, a lean when charging
-      sl.s.setPosition(sl.x, sl.y - gait * (cfg.big ? 2 : 3)).setScale(1 / squish, squish).setDepth(sl.y).setAngle(cfg.jungle ? (time < (sl.windUntil || 0) ? -6 : gait * 2 * Math.sign(vx || 1)) : 0);
+      const b = sl.base || 1;
+      if (cfg.studio) { const want = (vx || vy) && d > 18 && !stunned ? 'walk' : 'idle'; if (sl.anim !== want && time > (sl.atkUntil || 0)) { sl.anim = want; sl.s.play(cfg.studio.key + ':' + want, true); } }
+      sl.s.setPosition(sl.x, sl.y - gait * (cfg.big ? 2 : 3)).setScale(b / squish, b * squish).setDepth(sl.y).setAngle(cfg.jungle ? (time < (sl.windUntil || 0) ? -6 : gait * 2 * Math.sign(vx || 1)) : 0);
       if (sl.dir !== undefined && vx) sl.s.setFlipX(vx < 0 && !!cfg.jungle);
       if (stunned) sl.s.setTint(0x8fb4ff); else if (time < (sl.windUntil || 0)) sl.s.setTint(0xffe9a0); else if (time < (sl.spookUntil || 0)) sl.s.setTint(0xfff0a0); else if (sl.s.isTinted) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); }
       if (!stunned && !sl.leaving && !calm && time >= (sl.spookUntil || 0) && d < (cfg.big ? 40 : sl.kind === 'troll' ? 30 : 22) && time - sl.hitAt > (cfg.hitMs || 1300)) { sl.hitAt = time; this.hitPlayer(sl, cfg); }
@@ -486,6 +491,8 @@ export class WorldScene extends Phaser.Scene {
     this.float(S.pos.x, S.pos.y - 40, '-' + dmgIn, '#ff9d8f');
     const th = G.buffTotal('thorns'); if (th) this.hurtSlime(sl, Math.max(1, Math.round(dmgIn * th / 100)));
     if (cfg.poison) { G.addPoison(cfg.poison); this.float(S.pos.x + 12, S.pos.y - 52, 'poisoned', '#9fe86a'); if (!S.tips.poisonWarn) { S.tips.poisonWarn = 1; lumen('Poison eats a little health every couple of seconds, but never the last point. A camp fire or any town clears it, and the Antidote buff softens it.', 8000); } }
+    if (cfg.thunder) { this.float(S.pos.x + 14, S.pos.y - 60, '⚡ shock', '#ffe46a'); this.cameras.main.flash(90, 255, 232, 120); }
+    if (cfg.studio && sl.s.anims) { sl.anim = 'attack'; sl.atkUntil = this.time.now + 420; sl.s.play(cfg.studio.key + ':attack', true); }
     if (cfg.drain) { const m = Math.min(S.mana, cfg.drain); if (m > 0) { S.mana -= m; refreshMana(); this.float(S.pos.x - 12, S.pos.y - 52, `-${m} mana`, '#c9a0ff'); } }
     if (cfg.pilfer) { const n = Math.min(S.gold, cfg.pilfer[0] + Math.floor(Math.random() * (cfg.pilfer[1] - cfg.pilfer[0] + 1))); if (n > 0) { S.gold -= n; sl.pilfered = (sl.pilfered || 0) + n; this.float(S.pos.x, S.pos.y - 58, `-${n} gold`, '#ffd36a'); G.S.stats && refreshHud(); } }
     refreshHud();

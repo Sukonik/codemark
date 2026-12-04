@@ -1377,6 +1377,19 @@
    "roam": 3
   },
   {
+   "enemy": "jellyspark_slime",
+   "rect": [
+    0,
+    0,
+    117,
+    143
+   ],
+   "max": 2,
+   "near": 640,
+   "roam": 4,
+   "respawnMin": 30
+  },
+  {
    "enemy": "troll",
    "rect": [
     92,
