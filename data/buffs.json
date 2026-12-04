@@ -65,6 +65,14 @@
    "step": 5,
    "max": 80,
    "unit": "%"
+  },
+  "oathWard": {
+   "name": "Oath ward",
+   "text": "Take {v}% less damage from every foe, the ward of a knight of the Oath",
+   "base": 15,
+   "step": 5,
+   "max": 40,
+   "unit": "%"
   }
  },
  "random": [

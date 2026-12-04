@@ -927,6 +927,44 @@
    ]
   },
   {
+   "id": "oath_hall",
+   "name": "The Oathhall",
+   "kind": "hall",
+   "x": 66,
+   "y": 268,
+   "w": 8,
+   "h": 4,
+   "roof": "#4a5a8a",
+   "door": [
+    69,
+    272
+   ],
+   "keeper": "Galen Ashford",
+   "lines": [
+    "The Order of the Oath trains knights who are trusted by Aldermark. Speak with Galen Ashford outside.",
+    "Three trials: the drill, the duel and the oath ward. Then the king knights you himself."
+   ]
+  },
+  {
+   "id": "silver_edge",
+   "name": "The Silver Edge",
+   "kind": "hall",
+   "x": 136,
+   "y": 270,
+   "w": 8,
+   "h": 4,
+   "roof": "#8a909a",
+   "door": [
+    139,
+    274
+   ],
+   "keeper": "Valeria Stormcrest",
+   "lines": [
+    "The most respected sword school in the seven kingdoms. Duelists train here, and one of them will test you.",
+    "Odette Laine takes the duels. Valeria Stormcrest has never lost one."
+   ]
+  },
+  {
    "id": "valcrest_keep",
    "name": "The Valcrest Keep",
    "kind": "hall",
@@ -1870,6 +1908,22 @@
   [
    101,
    190
+  ],
+  [
+   68,
+   273
+  ],
+  [
+   71,
+   273
+  ],
+  [
+   138,
+   275
+  ],
+  [
+   141,
+   275
   ],
   [
    108,

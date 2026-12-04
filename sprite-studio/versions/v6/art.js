@@ -30,7 +30,7 @@ export function drawPerson(c,r,a,f,n){
  const {p,e}=pen(c),base=r.primary,t=r.accent,k=r.skin,age=maturity(r.species,r.age),old=age>=4,elder=age===5,fe=r.gender==='female',ma=r.gender==='male',dwarf=r.species==='dwarf',elf=r.species==='elf',beast=!['human','elf','dwarf','spirit'].includes(r.species),cat=['catfolk','tigerfolk','lion'].includes(r.species),dog=['dogfolk','wolffolk'].includes(r.species),mask=['raccoonfolk','tanukifolk'].includes(r.species),bird=r.species==='avian';
  const h=old?mix(r.hair,'#d8d3cb',elder?.68:.38):r.hair,hs=mix(h,'#e9d4bb',.28),s=mix(base,'#263042',.38),hi=mix(base,'#fff0d4',.27),ks=mix(k,'#b56158',.25),fur=cat?(r.species==='tigerfolk'?'#ca8548':r.hair):mask?'#927e70':bird?'#b8a18a':dog?r.hair:'#b49b7d',cream=mix(fur,'#fff1d8',.65);
  const phase=2*Math.PI*f/n,step=a==='walk'?Math.sin(phase)*.16:0,hit=a==='action'?Math.sin(Math.PI*f/Math.max(1,n-1))*.56:0,bob=a==='idle'?Math.sin(phase)*.7:0,flow=Math.sin(phase)*2+hit*5,ratio=Number(r.preset.head_to_body_ratio.split(':')[1])||4,hsz=ratio<=3?1.03:ratio===4?.94:ratio===5?.86:ratio===6?.80:.75;
- const wide=(r.body==='broad'?4:r.body==='athletic'?2:r.body==='lean'?-2:0)+(ma?2:0)+(dwarf?4:0),shoulder=17+wide,waist=fe?10:13,hip=fe?16:14,hy=31+(dwarf?9:0)+(elder?3:0),neck=hy+14*hsz,top=neck+2,wy=79,foot=143,lean=r.pose==='forward lean'?4:r.pose==='watchful'?-2:fe?2.3:1.0;
+ const wide=(r.body==='broad'?4:r.body==='athletic'?2:r.body==='lean'?-2:0)+(ma?4:fe?-3:0)+(dwarf?4:0),shoulder=17+wide,waist=fe?9:14,hip=fe?19:13,hy=31+(dwarf?9:0)+(elder?3:0),neck=hy+14*hsz,top=neck+2,wy=79,foot=143,lean=r.pose==='forward lean'?4:r.pose==='watchful'?-2:fe?2.3:1.0;
  c.save();c.translate(80,bob);if(dwarf){c.translate(0,143*.12);c.scale(1.04,.88);} // Scale about grounded foot.
  const long=['long','braid','ponytail','waves'].includes(r.hairstyle);
  // Tails originate inside the hip silhouette, never in space.
@@ -39,10 +39,11 @@ export function drawPerson(c,r,a,f,n){
  if(r.flow==='cape'||r.outfit==='robe'||r.flow==='coat hem')p('M-15 '+top+' Q-25 71 '+(-24+flow)+' 124 L-8 119 3 127 '+(25+flow)+' 119 Q19 68 15 '+top+'Z',s);
  // Back leg / front leg. Each rotates from hip and overlaps the boot.
  for(const side of [-1,1]){c.save();c.translate(side*hip*.47+lean,wy+5);c.rotate(side*(step+.025)+(elder?.05:0));p('M-7 -5 H7 L8 25 5 43 -6 43 -8 24Z',side===1?base:s);p('M-7 37 H6 L7 49 Q15 51 12 56 H-9 Q-12 54 -8 47Z',I);p('M-6 41 H5',null,M,1.4);c.restore();}
+ if(fe&&!beast&&['tunic','apron','leather','coat'].includes(r.outfit)){p('M-'+(waist+1)+' 74 Q'+(-hip-6)+' 92 '+(-hip-9)+' 112 Q0 119 '+(hip+9+flow*.3)+' 112 Q'+(hip+6)+' 92 '+(waist+1)+' 74Z',base);p('M'+(-hip-9)+' 108 Q0 115 '+(hip+9+flow*.3)+' 108',null,t,2);}
  // Back arm connected to shoulder.
  c.save();c.translate(-shoulder+2,top+4);c.rotate(-.12-step);p('M-6 -4 Q-10 0 -10 10 L-8 25 Q-3 30 3 25 L5 9 5 -3Z',s);e(-3,27,4.6,5,beast?fur:k);c.restore();
  // Neck under collar; head overlaps neck.
- p('M-5 '+(neck-6)+' H5 V'+(neck+6)+' H-5Z',beast?fur:ks);
+ {const nk=ma?7:fe?4:5;p('M-'+nk+' '+(neck-6)+' H'+nk+' V'+(neck+6)+' H-'+nk+'Z',beast?fur:ks);}
  // Torso tapered according to presentation, curved waist and coat hem.
  p('M-'+shoulder+' '+(top+2)+' Q-13 '+(top-3)+' -6 '+top+' L6 '+top+' Q13 '+(top-3)+' '+shoulder+' '+(top+2)+' L'+(waist+lean)+' 73 Q'+(hip+lean)+' 84 '+(hip+lean)+' 99 Q2 103 '+(-hip+lean)+' 99 Q'+(-hip+lean)+' 87 '+(-waist+lean)+' 73Z',base);
  p('M'+(shoulder-3)+' '+(top+5)+' L'+(waist+lean)+' 73 '+(hip+lean)+' 99 4 101 3 74 Q9 61 7 '+(top+8)+'Z',s,null);
@@ -76,12 +77,13 @@ export function drawPerson(c,r,a,f,n){
  if(r.hairstyle==='braid')for(let j=0;j<5;j++){e(17+flow*j/7,7+j*4.8,3.8,4.2,h);p('M'+(14+flow*j/7)+' '+(6+j*4.8)+' l4 2',null,hs,1.2);}
  if(r.hairstyle==='waves')for(let j=0;j<3;j++)e(17,5+j*5,4.2,4.2,h);
  p('M0 3 L-1 7 2 8',null,ks,1.25);
- p(r.expression==='smile'?'M-4 13 Q0 16 4 12':'M-4 13 Q0 12 4 13',null,'#92524e',1.35);
- if(dwarf&&ma||ma&&(r.face==='mature'||age>=4)){p('M-11 10 Q-4 7 0 10 Q4 7 11 10 L8 14 0 12 -8 14Z',h);p(dwarf?'M-13 13 Q0 16 13 13 Q15 25 0 33 Q-15 25 -13 13Z':'M-10 16 Q0 20 10 16 L5 23 -5 23Z',h);if(dwarf)p('M-3 22 L0 29 3 22',null,hs,1.5);}
+ p(r.expression==='smile'?'M-4 13 Q0 16 4 12':'M-4 13 Q0 12 4 13',null,fe?'#c4485f':'#92524e',fe?2.4:1.35);
+ if(dwarf&&ma||ma&&(r.face==='mature'||age>=4)){p('M-11 10 Q-4 7 0 10 Q4 7 11 10 L8 14 0 12 -8 14Z',h);p(dwarf?'M-13 13 Q0 16 13 13 Q15 25 0 33 Q-15 25 -13 13Z':'M-10 16 Q0 20 10 16 L5 23 -5 23Z',h);if(dwarf)p('M-3 22 L0 29 3 22',null,hs,1.5);}else if(ma&&!beast&&age>=2)p('M-15 6 Q-13 20 0 22 Q13 20 15 6 Q10 16 0 16 Q-10 16 -15 6Z',mix(h,I,.3),null);
  if(age>=3){for(const side of [-1,1])p('M'+(side*12)+' 3 l'+(side*3)+' 2 M'+(side*11)+' 8 l'+(side*2)+' 2',null,ks,1.15);}if(old)p('M-7 -9 Q0 -11 7 -9 M-6 -12 Q0 -14 6 -12',null,ks,1);
  }
  // Anime eyes: independent upper lash, colored iris, catchlight. No detached decals.
- for(const x of [-7.5,7.5]){const ew=fe?5.3:ma?4.6:5,eh=age===0?4.3:elder?2.7:3.5,up=r.expression==='fierce'?(x<0?1:-1):0;p('M'+(x-ew)+' 0 Q'+x+' '+(-eh-up)+' '+(x+ew)+' 0 Q'+x+' '+(eh+1)+' '+(x-ew)+' 0Z','#fff9ed',I,1.25);e(x+.7,.7,2.2,Math.max(1.8,eh*.8),mix(t,'#28364a',.42),I,.85);e(x+.7,1.1,1,1.8,I,null);e(x-.1,-.4,.8,.8,'#fff',null);p('M'+(x-ew)+' 0 Q'+x+' '+(-eh-up)+' '+(x+ew)+' 0',null,I,fe?1.9:1.45);p('M'+(x-ew+1)+' -5 L'+(x+ew-1)+' '+(r.expression==='fierce'?(x<0?-3:-7):-5),null,beast?I:h,1.5);}
+ for(const x of [-7.5,7.5]){const ew=fe?5.3:ma?4.6:5,eh=age===0?4.3:elder?2.7:3.5,up=r.expression==='fierce'?(x<0?1:-1):0;p('M'+(x-ew)+' 0 Q'+x+' '+(-eh-up)+' '+(x+ew)+' 0 Q'+x+' '+(eh+1)+' '+(x-ew)+' 0Z','#fff9ed',I,1.25);e(x+.7,.7,2.2,Math.max(1.8,eh*.8),mix(t,'#28364a',.42),I,.85);e(x+.7,1.1,1,1.8,I,null);e(x-.1,-.4,.8,.8,'#fff',null);p('M'+(x-ew)+' 0 Q'+x+' '+(-eh-up)+' '+(x+ew)+' 0',null,I,fe?1.9:1.45);p('M'+(x-ew+1)+' -5 L'+(x+ew-1)+' '+(r.expression==='fierce'?(x<0?-3:-7):-5),null,beast?I:h,ma?2.7:fe?1.1:1.5);}
+ if(!beast&&fe)for(const x of [-7.5,7.5])p('M'+(x+(x<0?-5.3:5.3))+' 0 l'+(x<0?-3.5:3.5)+' -3.2',null,I,1.6);
  if(!beast&&fe&&age<4){p('M-13 7 l3 1 M10 8 l3 -1',null,mix(k,'#d4747a',.45),1.2);}
  if(r.headwear==='crown')p('M-15 -19 L-18 -29 -7 -24 0 -33 8 -24 18 -29 15 -19Z',G);
  if(r.headwear==='circlet')p('M-15 -10 Q0 -15 15 -10 L3 -11 0 -7 -3 -11Z',G);

@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.12.3",
+   "name": "Knights & PaperCraft People",
+   "date": "2026-12-04",
+   "commit": "9c1c246",
+   "summary": "Knighthood through the Order of the Oath and the Silver Edge, and all 63 people redrawn paper-cut with Sprite Studio v6.",
+   "highlights": [
+    "Order of the Oath: drill, duel and oath ward, then King Aldric knights you",
+    "Oathkeeper Blade and the Oath ward buff, a Royal crest",
+    "All 63 people use Sprite Studio v6 recipes, with the old sprite as a fallback",
+    "Men more masculine, women more feminine",
+    "No new save field"
+   ],
+   "screenshots": [
+    "people-lineup.jpg",
+    "kingsreach-people.jpg",
+    "kingsreach-people-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.12.2",
    "name": "The Capital",
    "date": "2026-12-04",
