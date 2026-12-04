@@ -388,12 +388,44 @@ gate_buildings = [
     {"id": "gateway_inn", "name": "The Last Lantern", "kind": "shop", "x": 86, "y": 156, "w": 5, "h": 4, "roof": "#8a5a2f", "door": [88, 160]},
     {"id": "gateway_forge", "name": "Gatehouse Armory", "kind": "blacksmith", "x": 104, "y": 156, "w": 4, "h": 4, "roof": "#4a4f5a", "door": [105, 160]},
     {"id": "aldermark_gate", "name": "The Aldermark Gate", "kind": "hall", "x": 92, "y": 171, "w": 16, "h": 4, "roof": "#6a6f7a", "door": [100, 175],
-     "keeper": "Captain Marguerite Voss", "lines": ["Beyond this gate lies Aldermark, the first kingdom. The gate is closed for now. To be continued.", "The road went quiet the day the Rot Mother woke. Whoever calms her will be the first through when it opens."]},
+     "keeper": "Captain Marguerite Voss", "lines": ["Beyond this gate lies Aldermark, the first kingdom. The gate is closed for now. To be continued.", "The road went quiet the day the Rot Mother woke. Whoever calms her will be the first through when it opens."], "openFlag": "aldermarkOpen", "openLines": ["The gate stands open. Go through, and mind the king's road: it runs south to Fort Dunmore.", "House {house} is on the rolls now. In Aldermark, that is worth more than a sword."]},
 ]
 for b in gate_buildings: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 buildings += gate_buildings
 GATE_LAMPS = [[88, 161], [93, 160], [106, 161], [96, 166], [104, 166], [99, 154], [101, 154], [97, 174], [103, 174]]
 GATE_FIRES = [[100, 158]]
+
+
+# ---- v0.12 The Gate Opens: the Marches, a settled border country beyond the Aldermark Gate, and Fort Dunmore ----
+EXT12 = 44
+for _ in range(EXT12):
+    g.append(["H"] * W)
+H += EXT12                                        # the map is now 224 rows tall
+MARCH = [58, 178, 150, 222]                       # the Marches: calm, settled, mostly open farmland
+rect(MARCH[0], MARCH[1], MARCH[2], MARCH[3], ".")
+rect(84, 177, 112, 177, ".")                      # the gate yard (the gate barrier sits on this row)
+rect(99, 175, 100, 205, ":")                      # the king's road runs south from the gate to Fort Dunmore
+rect(60, 204, 148, 205, ":")                      # and a cross road runs east and west past the fort
+FORT = [78, 196, 122, 220]                        # Fort Dunmore, the border fort town
+rect(FORT[0], FORT[1], FORT[2], FORT[3], ".")
+rect(90, 198, 110, 214, "P")                      # fort square
+rect(99, 175, 100, 214, ":")
+mrng = random.Random(12)                          # a separate generator, so nothing earlier in the map moves
+for _ in range(260):                              # a scatter of trees and some rocks, away from roads and the fort
+    x, y = mrng.randint(MARCH[0] + 1, MARCH[2] - 1), mrng.randint(MARCH[1] + 6, MARCH[3] - 1)
+    if FORT[0] - 2 <= x <= FORT[2] + 2 and FORT[1] - 2 <= y <= FORT[3] + 2: continue
+    if 97 <= x <= 102 or 203 <= y <= 206: continue
+    g[y][x] = "T" if mrng.random() < 0.8 else "R"
+march_buildings = [
+    {"id": "dunmore_inn", "name": "The Sleepless Hearth", "kind": "shop", "x": 82, "y": 200, "w": 5, "h": 4, "roof": "#7a4a2a", "door": [84, 204]},
+    {"id": "dunmore_forge", "name": "Dunmore Forge", "kind": "blacksmith", "x": 112, "y": 200, "w": 4, "h": 4, "roof": "#4a4f5a", "door": [113, 204]},
+    {"id": "dunmore_ward", "name": "The Dunmore Wardhouse", "kind": "hall", "x": 92, "y": 215, "w": 16, "h": 4, "roof": "#5a5f6a", "door": [100, 219],
+     "keeper": "Warden Isaura Dunmore", "lines": ["Fort Dunmore holds the border for the king. Welcome to Aldermark.", "My family does not sleep more than an hour a night, so the fort has never once been caught off guard. We do not recommend it.", "The road south goes to the capital. It is not finished yet, so that part is to be continued."]},
+]
+for b in march_buildings: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
+buildings += march_buildings
+MARCH_LAMPS = [[88, 205], [93, 202], [106, 202], [96, 210], [104, 210], [99, 198], [101, 198], [97, 214], [103, 214], [99, 180], [101, 190]]
+MARCH_FIRES = [[100, 206]]
 
 world = {
     "name": "Emberwell Vale",
@@ -409,6 +441,7 @@ world = {
         {"id": "sunken_ship", "name": "The Sunken Ship", "x": 181, "y": 58, "w": 6, "h": 3, "water": True},
     ],
     "markShrines": shrines5,
+    "gates": [{"id": "aldermark_gate", "name": "The Aldermark Gate", "rect": [84, 177, 112, 177], "back": [100, 176], "flag": "aldermarkOpen", "msg": "The gate is shut. Speak with Captain Voss at the gate."}],   # v0.12: closed until your crest is registered
     "tolls": [{"id": "gate_river", "name": "The Gate Toll", "rect": [174, 80, 177, 80], "gold": 15, "minutes": 240}],   # the sea road to the gateway costs a small toll
     "spore": [[GX0, EDGE_END + 1, GX1, GY1]],      # toxic air: slow poison unless you wear a Filter Mask (roads and camps are clear)
     "caves": [{"id": "serpent_cave", "name": "The Sea Cave", "x": 188, "y": 8, "w": 2, "h": 2, "mouth": [189, 11]}, {"id": "troll_cave", "name": "The Troll's Cave", "x": 90, "y": 45, "w": 2, "h": 2, "mouth": [92, 46]},
@@ -426,7 +459,7 @@ world = {
         {"id": "cache_ines", "name": "Harbor overlook post", "x": 116, "y": 12},
         {"id": "cache_kaia", "name": "East dock edge", "x": 116, "y": 22},
     ],
-    "fires": [[69, 22], [94, 87], [94, 120], *HUT_FIRES, *GATE_FIRES],
+    "fires": [[69, 22], [94, 87], [94, 120], *HUT_FIRES, *GATE_FIRES, *MARCH_FIRES],
     "tents": camp_tents,
     "places": [
         {"id": "emberwell", "name": "Emberwell", "rect": [6, 3, 31, 33]},
@@ -441,6 +474,8 @@ world = {
         {"id": "gloom_outpost_yard", "name": "The Research Outpost", "rect": gloom_huts[0]["yard"]},
         {"id": "gloom_hut_yard", "name": "Fern's Hut", "rect": gloom_huts[1]["yard"]},
         {"id": "gateway", "name": "Aldermark Gateway", "rect": GATE},
+        {"id": "fort_dunmore", "name": "Fort Dunmore", "rect": FORT},
+        {"id": "marches", "name": "The Marches", "rect": MARCH},
         {"id": "gloomwilds", "name": "The Gloomwild", "rect": [GX0, GY0, GX1, GY1], "wild": True},   # wild: monsters may roam here
     ],
     "docks": [   # where you can board or land a boat. launch is the open-water tile you set out from.
@@ -453,12 +488,13 @@ world = {
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS],
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 58, 31], "max": 7},
         {"enemy": "orange_slime", "rect": [92, 37, 96, 43], "max": 3, "roam": 3},
         {"enemy": "rot_mother", "rect": ARENA, "max": 1, "roam": 2, "respawnMin": 720},   # the optional region boss, in her hollow in the Deep Rot
         {"enemy": "jellyspark_slime", "rect": [0, 0, 117, 143], "max": 2, "near": 640, "roam": 4, "respawnMin": 30},   # v0.11.3: an electric epic slime that turns up almost anywhere on land (never in a town)   # the hills road; they sometimes wander further
+        {"enemy": "slime", "rect": [62, 182, 146, 195], "max": 4, "near": 640, "roam": 3},   # v0.12: the Marches are calm, only a few weak slimes in the farm fields
         {"enemy": "troll", "rect": [92, 36, 96, 49], "max": 1, "night": True, "cave": "troll_cave"},
         # the sea (v0.10): spawns happen on water only, and only while you are sailing nearby
         {"enemy": "foamy", "rect": [125, 3, 198, 74], "max": 6, "sea": True},

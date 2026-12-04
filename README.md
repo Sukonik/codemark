@@ -41,7 +41,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.11.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.12) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.12** The Gate Opens | 2026-12-04 | Kingdom 1 begins: register your crest at the Aldermark Gate, walk the Marches and reach Fort Dunmore (inn, forge, wardhouse, five residents) | [Play](https://sukonik.github.io/codemark/versions/v0.12/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12/m/) | [423074a](https://github.com/Sukonik/codemark/tree/423074a) |
 | **v0.11.5** Sharp Sprites and Clear Genders | 2026-12-04 | Sprite Studio v5: the game-scale preview is now crisp, and male and female characters are easy to tell apart | [Play](https://sukonik.github.io/codemark/versions/v0.11.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.5/m/) | [751bf99](https://github.com/Sukonik/codemark/tree/751bf99) |
 | **v0.11.4** The Rot Mother and the Gate | 2026-12-04 | The Rot Mother (optional boss, one guaranteed super weapon), the Gate road and the Aldermark Gateway, the sea road with a gold toll, Rot-weave coat, spore charm, spore ward, the Rot Lullaby | [Play](https://sukonik.github.io/codemark/versions/v0.11.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.4/m/) | [2f88931](https://github.com/Sukonik/codemark/tree/2f88931) |
 | **v0.11.3** Jellyspark and Studio Sprites | 2026-12-04 | The first Sprite Studio sprite in the game: the electric Jellyspark Slime, an epic slime found almost anywhere | [Play](https://sukonik.github.io/codemark/versions/v0.11.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.3/m/) | [9300868](https://github.com/Sukonik/codemark/tree/9300868) |
@@ -67,6 +68,13 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.12 · The Gate Opens
+
+<table><tr>
+<td><img src="docs/screenshots/v0.12/fort-dunmore.jpg" alt="Fort Dunmore" width="420"></td>
+<td><img src="docs/screenshots/v0.12/marches-phone.jpg" alt="The Marches on a phone" width="220"></td>
+</tr></table>
 
 ### v0.11.5 · Sharp Sprites and Clear Genders
 
@@ -589,6 +597,17 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Kingdom 1: The Gate Opens (v0.12)
+
+All names, numbers and lore are DRAFT until Nate reviews them. Plan: [docs/plans/v0.12-kingdom-1-aldermark.md](docs/plans/v0.12-kingdom-1-aldermark.md).
+
+- **Crest law.** The Aldermark Gate stays shut until your house is registered. Talk to Captain Voss, then Naomi Frost (the notary on the gateway plaza) who files your crest, then Captain Voss again. The gate opens and you get a 25 gold travel purse. A shut gate turns you back with a short message.
+- **The Marches.** A calm, settled border country south of the gate: the king's road, a cross road, farm fields with trees and rocks, and only a few weak slimes.
+- **Fort Dunmore.** A border fort town with The Sleepless Hearth (inn: food, rest, night room, bath), Dunmore Forge (a smith that sells the priced gear) and the Dunmore Wardhouse, where Warden Isaura Dunmore says the road to the capital is still to be continued.
+- **People.** Registry: Naomi Frost, Dorian Greyhaven, Nessa Windmere. Proposed (DRAFT, not in the registry): Warden Isaura Dunmore, Odo Brightwick, Ysolde Cray.
+- **Saves.** No new save field: the gate uses the existing `flags` (`crestAsked`, `crestFiled`, `aldermarkOpen`), so every old save loads untouched. People and halls can now say different things as flags change (`stages`, `openLines` in data).
+- **Map.** Grows to 224 rows. Not done yet: the capital, the Alder Archive, knighthood, kinship and romance, houses and curses (later v0.12.x slices).
+
 ## Sprite Studio v5 polish (v0.11.5)
 
 - **Game scale is sharp.** The "at game scale" preview now draws at 4x resolution and shrinks the sprite in steps, so it no longer looks blurry.
@@ -659,7 +678,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.11.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -672,6 +691,7 @@ The [playable versions page](https://sukonik.github.io/codemark/versions/) recor
 | v0.9 | Followers, Companions and Menus | Four followers with kinship and romance, a cleaner two-level menu on CodeMark Royal UI with one-tap Save and Load, the guild Armory, stronger super weapons | [#23](https://github.com/Sukonik/codemark/pull/23) |
 | v0.10 | Secret Treasure, Bards, Music, Islands and Boats | Purple secret boxes (1 to 2 per region) with secret weapons, the Ska Bard Guild and a playable music stage, the Turquesa Sea's three islands, build and sail a small boat | Built: [v0.10 guide](docs/v0.10-guide.md), [plan](docs/plans/v0.10-treasure-bards-islands-boats.md) |
 | v0.11, v0.11.1 (sprites), v0.11.2, v0.11.3 (Studio sprites), v0.11.4 | The Gloomwild: the Toxic Jungle and Mobs 2 (one slice per release) | The Gloomwild, poison and spore hazards, six new mobs and a boss, buzzstone mining, a jungle road and a sea road to the first kingdom's gateway | Plan: [v0.11 plan](docs/plans/v0.11-toxic-jungle-mobs-2.md) |
+| v0.12 to v0.12.5 | Kingdom 1: Aldermark (one slice per release) | The gate opens (crest registration), the Marches and Fort Dunmore, the Alder Archive and crest law, the capital and land, knighthood, kinship and romance, houses and curses | Plan: [v0.12 plan](docs/plans/v0.12-kingdom-1-aldermark.md) |
 | v1.0 | The Frontier | Cairn, gear, frontier progression and polish | [#7](https://github.com/Sukonik/codemark/pull/7) |
 | v1.1 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |
 

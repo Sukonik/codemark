@@ -1,0 +1,943 @@
+{
+ "note": "Canon-draft. Prices and stats are starting values to balance in play. One tier per weapon. Guilds come from docs/lore/characters.json; leaders of guilds whose towns are not built yet are data-ready (built: false).",
+ "fists": {
+  "id": "fists",
+  "name": "Fists",
+  "damage": 1,
+  "cooldown": 380,
+  "reach": 46
+ },
+ "weapons": [
+  {
+   "id": "sword",
+   "name": "Sword",
+   "guild": "silveredge",
+   "guildName": "The Silver Edge",
+   "type": "Sword",
+   "price": 40,
+   "damage": 4,
+   "cooldown": 380,
+   "reach": 46,
+   "blurb": "Balanced. The safe pick.",
+   "color": "#cfd6dc",
+   "tier": "ok"
+  },
+  {
+   "id": "greatsword",
+   "name": "Greatsword",
+   "guild": "ironhewn",
+   "guildName": "The Ironhewn",
+   "type": "Greatsword",
+   "price": 70,
+   "damage": 7,
+   "cooldown": 700,
+   "reach": 62,
+   "blurb": "Slow, and it hits everything around you.",
+   "color": "#aab4be",
+   "hitAll": true,
+   "tier": "ok"
+  },
+  {
+   "id": "dual_blades",
+   "name": "Dual blades",
+   "guild": "twinfangs",
+   "guildName": "The Twin Fangs",
+   "type": "Dual blades",
+   "price": 55,
+   "damage": 3,
+   "cooldown": 240,
+   "reach": 46,
+   "blurb": "Fast, with a chance to strike twice.",
+   "color": "#9fe0e0",
+   "double": 0.25,
+   "tier": "ok"
+  },
+  {
+   "id": "bow",
+   "name": "Bow",
+   "guild": "hawkline",
+   "guildName": "The Hawkline",
+   "type": "Bow",
+   "price": 50,
+   "damage": 4,
+   "cooldown": 420,
+   "reach": 170,
+   "blurb": "Shoots the nearest enemy in range. No aiming. The longest reach of any weapon.",
+   "color": "#b98a52",
+   "ranged": true,
+   "tier": "ok"
+  },
+  {
+   "id": "staff",
+   "name": "Staff",
+   "guild": "rootstaff",
+   "guildName": "The Rootstaff Circle",
+   "type": "Staff",
+   "price": 35,
+   "damage": 3,
+   "cooldown": 380,
+   "reach": 62,
+   "blurb": "Knocks enemies back.",
+   "color": "#8a6a3a",
+   "knock": 36,
+   "tier": "ok"
+  },
+  {
+   "id": "wand",
+   "name": "Wand",
+   "guild": "sparkwands",
+   "guildName": "The Spark Wands",
+   "type": "Wand",
+   "price": 60,
+   "damage": 4,
+   "cooldown": 420,
+   "reach": 150,
+   "blurb": "Sends a spark at the nearest enemy in range.",
+   "color": "#e8c15a",
+   "ranged": true,
+   "tier": "ok"
+  },
+  {
+   "id": "spear",
+   "name": "Spear",
+   "guild": "longspear",
+   "guildName": "The Long Spear",
+   "type": "Spear",
+   "price": 45,
+   "damage": 4,
+   "cooldown": 380,
+   "reach": 90,
+   "blurb": "Hits before they reach you.",
+   "color": "#c9b79a",
+   "tier": "ok"
+  },
+  {
+   "id": "shield",
+   "name": "Shield",
+   "guild": "bulwark",
+   "guildName": "The Bulwark",
+   "type": "Shield",
+   "price": 40,
+   "damage": 2,
+   "cooldown": 380,
+   "reach": 46,
+   "blurb": "Blocks 40% of the damage you take.",
+   "color": "#7a8aa8",
+   "block": 0.4,
+   "tier": "ok"
+  },
+  {
+   "id": "axe",
+   "name": "Axe",
+   "guild": "redaxe",
+   "guildName": "The Red Axe",
+   "type": "Axe",
+   "price": 45,
+   "damage": 5,
+   "cooldown": 380,
+   "reach": 46,
+   "blurb": "Also chops trees more reliably.",
+   "color": "#c0503c",
+   "gather": {
+    "woodcutting": 0.12
+   },
+   "tier": "ok"
+  },
+  {
+   "id": "hammer",
+   "name": "Hammer",
+   "guild": "thunderanvil",
+   "guildName": "The Thunder Anvil",
+   "type": "Hammer",
+   "price": 65,
+   "damage": 6,
+   "cooldown": 700,
+   "reach": 46,
+   "blurb": "Big knockback. Also mines better.",
+   "color": "#8a8f98",
+   "knock": 40,
+   "gather": {
+    "mining": 0.12
+   },
+   "tier": "ok"
+  },
+  {
+   "id": "dagger",
+   "name": "Dagger",
+   "guild": "quietknives",
+   "guildName": "The Quiet Knives",
+   "type": "Dagger",
+   "price": 30,
+   "damage": 3,
+   "cooldown": 200,
+   "reach": 46,
+   "blurb": "Very fast, with a chance of a critical hit.",
+   "color": "#aab0b8",
+   "crit": 0.25,
+   "tier": "ok"
+  },
+  {
+   "id": "trident",
+   "name": "Trident",
+   "guild": "tidewardens",
+   "guildName": "The Tidewardens",
+   "type": "Trident",
+   "price": 55,
+   "damage": 4,
+   "cooldown": 380,
+   "reach": 62,
+   "blurb": "Also fishes better.",
+   "color": "#4f9ab0",
+   "gather": {
+    "fishing": 0.1
+   },
+   "tier": "ok"
+  },
+  {
+   "id": "slingshot",
+   "name": "Slingshot",
+   "guild": "hawkline",
+   "guildName": "The Hawkline",
+   "type": "Slingshot",
+   "price": 40,
+   "damage": 3,
+   "cooldown": 300,
+   "reach": 110,
+   "blurb": "Quick pebbles at the nearest enemy. Faster than a bow, shorter reach.",
+   "color": "#9b7b4a",
+   "ranged": true,
+   "knock": 22,
+   "tier": "ok"
+  },
+  {
+   "id": "throwing_axe",
+   "name": "Throwing Axe",
+   "guild": "redaxe",
+   "guildName": "The Red Axe",
+   "type": "Throwing Axe",
+   "price": 55,
+   "damage": 6,
+   "cooldown": 640,
+   "reach": 90,
+   "blurb": "A heavy throw that spins back for a second, lighter hit. The shortest ranged reach.",
+   "color": "#c0503c",
+   "ranged": true,
+   "thrown": true,
+   "fx": {
+    "return": {
+     "pct": 0.35
+    }
+   },
+   "tier": "ok"
+  },
+  {
+   "id": "duelists_sword",
+   "name": "Duelist's Sword",
+   "family": "sword",
+   "tier": "epic",
+   "buff": "resist"
+  },
+  {
+   "id": "oathbreaker",
+   "name": "Oathbreaker",
+   "family": "greatsword",
+   "tier": "epic",
+   "buff": "lifesteal"
+  },
+  {
+   "id": "gutter_twins",
+   "name": "Gutter Twins",
+   "family": "dual_blades",
+   "tier": "epic",
+   "buff": "stun"
+  },
+  {
+   "id": "hawkeye_bow",
+   "name": "Hawkeye Bow",
+   "family": "bow",
+   "tier": "epic",
+   "buff": "luck"
+  },
+  {
+   "id": "thornwood_staff",
+   "name": "Thornwood Staff",
+   "family": "staff",
+   "tier": "epic",
+   "buff": "thorns"
+  },
+  {
+   "id": "static_wand",
+   "name": "Static Wand",
+   "family": "wand",
+   "tier": "epic",
+   "buff": "stun"
+  },
+  {
+   "id": "wyrmtooth_spear",
+   "name": "Wyrmtooth Spear",
+   "family": "spear",
+   "tier": "epic",
+   "buff": "lifesteal"
+  },
+  {
+   "id": "bastion_shield",
+   "name": "Bastion Shield",
+   "family": "shield",
+   "tier": "epic",
+   "buff": "resist"
+  },
+  {
+   "id": "ember_axe",
+   "name": "Ember Axe",
+   "family": "axe",
+   "tier": "epic",
+   "buff": "heal"
+  },
+  {
+   "id": "stonefall_hammer",
+   "name": "Stonefall Hammer",
+   "family": "hammer",
+   "tier": "epic",
+   "buff": "thorns"
+  },
+  {
+   "id": "nightshade_dagger",
+   "name": "Nightshade Dagger",
+   "family": "dagger",
+   "tier": "epic",
+   "buff": "luck"
+  },
+  {
+   "id": "brineheart_trident",
+   "name": "Brineheart Trident",
+   "family": "trident",
+   "tier": "epic",
+   "buff": "heal"
+  },
+  {
+   "id": "starfall_sword",
+   "name": "Starfall Sword",
+   "family": "sword",
+   "tier": "super",
+   "buff": "lifesteal"
+  },
+  {
+   "id": "titans_edge",
+   "name": "Titan's Edge",
+   "family": "greatsword",
+   "tier": "super",
+   "buff": "resist"
+  },
+  {
+   "id": "stormtwins",
+   "name": "Stormtwins",
+   "family": "dual_blades",
+   "tier": "super",
+   "buff": "stun"
+  },
+  {
+   "id": "windpiercer",
+   "name": "Windpiercer",
+   "family": "bow",
+   "tier": "super",
+   "buff": "luck"
+  },
+  {
+   "id": "worldroot_staff",
+   "name": "Worldroot Staff",
+   "family": "staff",
+   "tier": "super",
+   "buff": "heal"
+  },
+  {
+   "id": "aurora_wand",
+   "name": "Aurora Wand",
+   "family": "wand",
+   "tier": "super",
+   "buff": "stun"
+  },
+  {
+   "id": "skyreach_spear",
+   "name": "Skyreach Spear",
+   "family": "spear",
+   "tier": "super",
+   "buff": "thorns"
+  },
+  {
+   "id": "aegis_of_dawn",
+   "name": "Aegis of Dawn",
+   "family": "shield",
+   "tier": "super",
+   "buff": "resist"
+  },
+  {
+   "id": "cairnbreaker",
+   "name": "Cairnbreaker",
+   "family": "axe",
+   "tier": "super",
+   "buff": "lifesteal"
+  },
+  {
+   "id": "earthshaker",
+   "name": "Earthshaker",
+   "family": "hammer",
+   "tier": "super",
+   "buff": "stun"
+  },
+  {
+   "id": "whisper",
+   "name": "Whisper",
+   "family": "dagger",
+   "tier": "super",
+   "buff": "luck"
+  },
+  {
+   "id": "tidecaller",
+   "name": "Tidecaller",
+   "family": "trident",
+   "tier": "super",
+   "buff": "heal"
+  },
+  {
+   "id": "silver_edge",
+   "name": "Silver Edge",
+   "family": "sword",
+   "tier": "guild",
+   "buff": "resist"
+  },
+  {
+   "id": "ironhewn_blade",
+   "name": "Ironhewn Greatsword",
+   "family": "greatsword",
+   "tier": "guild",
+   "buff": "lifesteal"
+  },
+  {
+   "id": "cyan_fangs",
+   "name": "Cyan Fangs",
+   "family": "dual_blades",
+   "tier": "guild",
+   "buff": "stun"
+  },
+  {
+   "id": "hawkline_bow",
+   "name": "Hawkline Bow",
+   "family": "bow",
+   "tier": "guild",
+   "buff": "luck"
+  },
+  {
+   "id": "rootstaff",
+   "name": "Rootstaff",
+   "family": "staff",
+   "tier": "guild",
+   "buff": "heal"
+  },
+  {
+   "id": "spark_wand",
+   "name": "Spark Wand",
+   "family": "wand",
+   "tier": "guild",
+   "buff": "stun"
+  },
+  {
+   "id": "long_spear",
+   "name": "Long Spear",
+   "family": "spear",
+   "tier": "guild",
+   "buff": "thorns"
+  },
+  {
+   "id": "bulwark_shield",
+   "name": "Bulwark Shield",
+   "family": "shield",
+   "tier": "guild",
+   "buff": "resist"
+  },
+  {
+   "id": "red_axe",
+   "name": "The Red Axe",
+   "family": "axe",
+   "tier": "guild",
+   "buff": "heal"
+  },
+  {
+   "id": "thunder_anvil",
+   "name": "Thunder Anvil",
+   "family": "hammer",
+   "tier": "guild",
+   "buff": "stun"
+  },
+  {
+   "id": "quiet_knife",
+   "name": "Quiet Knife",
+   "family": "dagger",
+   "tier": "guild",
+   "buff": "luck"
+  },
+  {
+   "id": "tidewarden_trident",
+   "name": "Tidewarden Trident",
+   "family": "trident",
+   "tier": "guild",
+   "buff": "heal"
+  },
+  {
+   "id": "crimson_timber",
+   "name": "Crimson Timber",
+   "family": "axe",
+   "tier": "super",
+   "buff": "lifesteal",
+   "color": "#b0302a",
+   "source": {
+    "kind": "quest",
+    "hint": "Tova's romance quest"
+   },
+   "unique": true
+  },
+  {
+   "id": "twin_current",
+   "name": "Twin Current",
+   "family": "dual_blades",
+   "tier": "super",
+   "buff": "luck",
+   "color": "#3aa8c0",
+   "source": {
+    "kind": "quest",
+    "hint": "Kaia's romance quest"
+   },
+   "unique": true
+  },
+  {
+   "id": "rumor_knife",
+   "name": "Rumor Knife",
+   "family": "dagger",
+   "tier": "super",
+   "buff": "luck",
+   "color": "#b37ae8",
+   "source": {
+    "kind": "secret",
+    "hint": "A purple box in Emberwell"
+   },
+   "unique": true
+  },
+  {
+   "id": "tidebreaker",
+   "name": "Tidebreaker",
+   "family": "trident",
+   "tier": "super",
+   "buff": "stun",
+   "color": "#3aa8c0",
+   "source": {
+    "kind": "secret",
+    "hint": "A purple box in Saltby"
+   },
+   "unique": true
+  },
+  {
+   "id": "lanterns_pick",
+   "name": "Lantern Pick",
+   "family": "hammer",
+   "tier": "super",
+   "buff": "resist",
+   "color": "#e8c15a",
+   "source": {
+    "kind": "secret",
+    "hint": "A purple box in Cairn"
+   },
+   "unique": true
+  },
+  {
+   "id": "driftwood_staff",
+   "name": "Driftwood Staff",
+   "family": "staff",
+   "tier": "super",
+   "buff": "heal",
+   "color": "#c9a46a",
+   "source": {
+    "kind": "secret",
+    "hint": "A purple box on Isla Brisa"
+   },
+   "unique": true
+  },
+  {
+   "id": "coral_edge",
+   "name": "Coral Edge",
+   "family": "sword",
+   "tier": "super",
+   "buff": "thorns",
+   "color": "#e8707a",
+   "source": {
+    "kind": "secret",
+    "hint": "A purple box on Cayo Coral"
+   },
+   "unique": true
+  },
+  {
+   "id": "marisols_guard",
+   "name": "Marisol's Guard",
+   "family": "shield",
+   "tier": "super",
+   "buff": "resist",
+   "color": "#4fd0e0",
+   "source": {
+    "kind": "secret",
+    "hint": "A purple box in Port Marisol"
+   },
+   "unique": true
+  },
+  {
+   "id": "emberstring",
+   "name": "Emberstring",
+   "family": "bow",
+   "tier": "epic",
+   "buff": "heal",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "blurb": "Arrows that smoulder: the target burns for three ticks.",
+   "color": "#e0702c"
+  },
+  {
+   "id": "twinstring",
+   "name": "Twinstring",
+   "family": "bow",
+   "tier": "epic",
+   "buff": "luck",
+   "fx": {
+    "multishot": {
+     "n": 2,
+     "pct": 0.6
+    }
+   },
+   "blurb": "Looses a second arrow at the next enemy in range.",
+   "color": "#d9b44a"
+  },
+  {
+   "id": "skewerbow",
+   "name": "Skewerbow",
+   "family": "bow",
+   "tier": "epic",
+   "buff": "resist",
+   "fx": {
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "blurb": "Arrows pass through and hit the enemy behind the first.",
+   "color": "#8fb08a"
+  },
+  {
+   "id": "sunburst_bow",
+   "name": "Sunburst Bow",
+   "family": "bow",
+   "tier": "super",
+   "buff": "thorns",
+   "fx": {
+    "splash": {
+     "r": 46,
+     "pct": 0.6
+    }
+   },
+   "blurb": "Arrows burst on impact and hurt everything close to the target.",
+   "color": "#ffcf4a"
+  },
+  {
+   "id": "stormstring",
+   "name": "Stormstring",
+   "family": "bow",
+   "tier": "super",
+   "buff": "stun",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 96,
+     "pct": 0.6
+    }
+   },
+   "blurb": "Lightning arcs from the target to the next enemy.",
+   "color": "#7ad0ff"
+  },
+  {
+   "id": "moonlit_recurve",
+   "name": "Moonlit Recurve",
+   "family": "bow",
+   "tier": "super",
+   "buff": "luck",
+   "fx": {
+    "slow": {
+     "secs": 3
+    }
+   },
+   "blurb": "Silver light chills the target and slows it for three seconds.",
+   "color": "#b9c8ff"
+  },
+  {
+   "id": "ricochet_sling",
+   "name": "Ricochet Sling",
+   "family": "slingshot",
+   "tier": "epic",
+   "buff": "luck",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 80,
+     "pct": 0.6
+    }
+   },
+   "blurb": "Pebbles bounce to a second enemy.",
+   "color": "#b79b6a"
+  },
+  {
+   "id": "hailstorm_sling",
+   "name": "Hailstorm Sling",
+   "family": "slingshot",
+   "tier": "super",
+   "buff": "stun",
+   "fx": {
+    "multishot": {
+     "n": 3,
+     "pct": 0.5
+    }
+   },
+   "blurb": "A spray of stones at up to three enemies.",
+   "color": "#cfd8e8"
+  },
+  {
+   "id": "cinderhawk",
+   "name": "Cinderhawk",
+   "family": "throwing_axe",
+   "tier": "epic",
+   "buff": "heal",
+   "fx": {
+    "return": {
+     "pct": 0.35
+    },
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "blurb": "A thrown axe that comes back, and the target keeps burning.",
+   "color": "#e0502c"
+  },
+  {
+   "id": "stormcleaver",
+   "name": "Stormcleaver",
+   "family": "throwing_axe",
+   "tier": "super",
+   "buff": "lifesteal",
+   "fx": {
+    "return": {
+     "pct": 0.5
+    },
+    "splash": {
+     "r": 44,
+     "pct": 0.6
+    }
+   },
+   "blurb": "Spins out and back, and the blow rings through the crowd.",
+   "color": "#6fc0ff"
+  },
+  {
+   "id": "rotbane_bow",
+   "name": "Rotbane Bow",
+   "family": "bow",
+   "tier": "super",
+   "buff": "poisonResist",
+   "color": "#7fbf5a",
+   "source": {
+    "kind": "secret",
+    "hint": "A purple box in the Gloomwild"
+   },
+   "unique": true
+  },
+  {
+   "id": "moss_halberd",
+   "name": "Mossglass Spear",
+   "family": "spear",
+   "tier": "super",
+   "buff": "luck",
+   "color": "#5fa08a",
+   "source": {
+    "kind": "secret",
+    "hint": "A purple box in the Gloomwild"
+   },
+   "unique": true
+  },
+  {
+   "id": "heartroot_staff",
+   "name": "Heartroot Staff",
+   "family": "staff",
+   "tier": "super",
+   "buff": "sporeWard",
+   "color": "#7fbf5a",
+   "source": {
+    "kind": "drop",
+    "hint": "The Rot Mother, the first time she falls"
+   },
+   "unique": true
+  }
+ ],
+ "guilds": [
+  {
+   "id": "silveredge",
+   "name": "The Silver Edge",
+   "leader": "Valeria Stormcrest",
+   "base": "Aldermark",
+   "weapon": "sword",
+   "built": false
+  },
+  {
+   "id": "ironhewn",
+   "name": "The Ironhewn",
+   "leader": "Sigrun Bjorn",
+   "base": "Yuhold",
+   "weapon": "greatsword",
+   "built": false
+  },
+  {
+   "id": "twinfangs",
+   "name": "The Twin Fangs",
+   "leader": "Kaia Marlowe",
+   "base": "Saltby",
+   "weapon": "dual_blades",
+   "built": true
+  },
+  {
+   "id": "hawkline",
+   "name": "The Hawkline",
+   "leader": "Zainab Qadir",
+   "base": "Lyceria",
+   "weapon": "bow",
+   "built": false
+  },
+  {
+   "id": "rootstaff",
+   "name": "The Rootstaff Circle",
+   "leader": "Maeve Corrigan",
+   "base": "Shademere",
+   "weapon": "staff",
+   "built": false
+  },
+  {
+   "id": "sparkwands",
+   "name": "The Spark Wands",
+   "leader": "Vera Lindt",
+   "base": "Voltgard",
+   "weapon": "wand",
+   "built": false
+  },
+  {
+   "id": "longspear",
+   "name": "The Long Spear",
+   "leader": "Tariq Mansour",
+   "base": "Barren Reach",
+   "weapon": "spear",
+   "built": false
+  },
+  {
+   "id": "bulwark",
+   "name": "The Bulwark",
+   "leader": "Brennan Oakes",
+   "base": "Aquila (Mare Serenum)",
+   "weapon": "shield",
+   "built": false
+  },
+  {
+   "id": "redaxe",
+   "name": "The Red Axe",
+   "leader": "Tova Grimsdottir",
+   "base": "Cairn",
+   "weapon": "axe",
+   "built": true
+  },
+  {
+   "id": "thunderanvil",
+   "name": "The Thunder Anvil",
+   "leader": "Bolverk Stonefist",
+   "base": "Hammerdeep",
+   "weapon": "hammer",
+   "built": false
+  },
+  {
+   "id": "quietknives",
+   "name": "The Quiet Knives",
+   "leader": "Odessa Moreau",
+   "base": "Port Marisol",
+   "weapon": "dagger",
+   "built": false
+  },
+  {
+   "id": "tidewardens",
+   "name": "The Tidewardens",
+   "leader": "Nikos Andreou",
+   "base": "Thalassor",
+   "weapon": "trident",
+   "built": false
+  }
+ ],
+ "tiers": {
+  "note": "Power order is ok < epic < super. Guild weapons are about epic strength and tied to their guild. Damage of non-ok versions = ceil(ok damage x mult). A super weapon is always at least minGap above its epic version.",
+  "minGap": 2,
+  "ok": {
+   "label": "OK",
+   "mult": 1,
+   "color": "#9fa8a4"
+  },
+  "epic": {
+   "label": "Epic",
+   "mult": 1.25,
+   "color": "#b07ae8"
+  },
+  "super": {
+   "label": "Super",
+   "mult": 1.8,
+   "color": "#ffcf4a"
+  },
+  "guild": {
+   "label": "Guild",
+   "mult": 1.25,
+   "color": "#4fd0e0"
+  },
+  "order": [
+   "guild",
+   "super",
+   "epic",
+   "ok"
+  ]
+ },
+ "fxInfo": {
+  "burn": {
+   "name": "Burn",
+   "text": "Sets the target alight: {ticks} ticks of {dmg} damage."
+  },
+  "pierce": {
+   "name": "Pierce",
+   "text": "Hits the enemy behind the target for {pct}% damage."
+  },
+  "multishot": {
+   "name": "Multishot",
+   "text": "Hits up to {n} enemies in range ({pct}% damage on the extra ones)."
+  },
+  "chain": {
+   "name": "Chain",
+   "text": "Jumps to another enemy nearby for {pct}% damage."
+  },
+  "splash": {
+   "name": "Splash",
+   "text": "Hurts everything close to the target for {pct}% damage."
+  },
+  "slow": {
+   "name": "Slow",
+   "text": "Slows the target for {secs} seconds."
+  },
+  "return": {
+   "name": "Return",
+   "text": "Comes back for a second hit of {pct}% damage."
+  }
+ }
+}

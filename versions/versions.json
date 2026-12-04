@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.12",
+   "name": "The Gate Opens",
+   "date": "2026-12-04",
+   "commit": "423074a",
+   "summary": "Kingdom 1 begins: register your crest, pass the Aldermark Gate and reach Fort Dunmore in the Marches.",
+   "highlights": [
+    "Crest law: Captain Voss and Naomi Frost open the gate once your house is on the rolls",
+    "The Marches: a calm border country with the king's road",
+    "Fort Dunmore: inn, forge, wardhouse and five residents",
+    "Data-driven NPC stages and gate barriers; no new save field"
+   ],
+   "screenshots": [
+    "fort-dunmore.jpg",
+    "marches-phone.jpg",
+    "marches.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.11.5",
    "name": "Sharp Sprites and Clear Genders",
    "date": "2026-12-04",
