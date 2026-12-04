@@ -1,6 +1,33 @@
 {
  "versions": [
   {
+   "version": "v0.11.3",
+   "name": "Jellyspark and Studio Sprites",
+   "date": "2026-12-04",
+   "commit": "9300868",
+   "summary": "The first Sprite Studio sprite in the game: the electric Jellyspark Slime, an epic slime found almost anywhere on land.",
+   "highlights": [
+    "Jellyspark Slime: epic, three times a slime's damage, a little faster, shocks and drains mana",
+    "Animated idle, walk and attack from Sprite Studio, driven by a recipe in data",
+    "Spawns near you across the land, never in towns or over the sea",
+    "sprite-studio/ is part of every frozen version from now on"
+   ],
+   "screenshots": [
+    "jellyspark.jpg",
+    "jellyspark-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
+   "version": "v0.11.3",
+   "name": "Jellyspark and Studio Sprites",
+   "date": "2026-12-04",
+   "commit": "9300868",
+   "summary": "",
+   "highlights": [],
+   "screenshots": []
+  },
+  {
    "version": "v0.11.2",
    "name": "Mobs 2",
    "date": "2026-12-04",
