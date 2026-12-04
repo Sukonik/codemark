@@ -1,6 +1,33 @@
 {
  "versions": [
   {
+   "version": "v0.11.1",
+   "name": "Royal Field Sprites",
+   "date": "2026-12-04",
+   "commit": "2e87432",
+   "summary": "The 18 Gloomwild beasts get a cleaner look: outlines, rim light, a muted jungle palette, a proper monkey and centaur, and a hop and lean as they move.",
+   "highlights": [
+    "Dark outline, rim light and underside shading on every jungle beast (same sizes and keys)",
+    "Green Monkey and Spider Monkey redrawn as real monkeys; the Jungle Centaur has a clear rider",
+    "Palette follows the Royal Field Art direction: restrained colors, yellow-green hazard cues",
+    "Mobs hop while moving, lean into a charge, and flash white when hit",
+    "No gameplay, data or save changes"
+   ],
+   "screenshots": [
+    "beasts.jpg"
+   ],
+   "mobile": true
+  },
+  {
+   "version": "v0.11.1",
+   "name": "Royal Field Sprites",
+   "date": "2026-12-04",
+   "commit": "2e87432",
+   "summary": "",
+   "highlights": [],
+   "screenshots": []
+  },
+  {
    "version": "v0.11",
    "name": "The Gloomwild",
    "date": "2026-12-04",
