@@ -83,6 +83,17 @@
    "text": "+1 weapon damage for two hours"
   },
   {
+   "id": "rot_lullaby",
+   "name": "Rot Lullaby",
+   "level": 6,
+   "minutes": 120,
+   "buff": {
+    "kind": "calmJungle",
+    "pct": 1
+   },
+   "text": "Common jungle mobs leave you alone for two hours"
+  },
+  {
    "id": "kraken_calypso",
    "name": "Kraken Calypso",
    "level": 7,

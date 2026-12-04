@@ -41,7 +41,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.11.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.11.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.11.4** The Rot Mother and the Gate | 2026-12-04 | The Rot Mother (optional boss, one guaranteed super weapon), the Gate road and the Aldermark Gateway, the sea road with a gold toll, Rot-weave coat, spore charm, spore ward, the Rot Lullaby | [Play](https://sukonik.github.io/codemark/versions/v0.11.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.4/m/) | [COMMIT](https://github.com/Sukonik/codemark/tree/COMMIT) |
 | **v0.11.3** Jellyspark and Studio Sprites | 2026-12-04 | The first Sprite Studio sprite in the game: the electric Jellyspark Slime, an epic slime found almost anywhere | [Play](https://sukonik.github.io/codemark/versions/v0.11.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.3/m/) | [9300868](https://github.com/Sukonik/codemark/tree/9300868) |
 | **v0.11.2** Mobs 2 | 2026-12-04 | Tiers on every mob, Vine Lurker, Rot Hound packs, Mire Archer, Bog Troll, knocked-out followers and the Bestiary | [Play](https://sukonik.github.io/codemark/versions/v0.11.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.2/m/) | [ec55d52](https://github.com/Sukonik/codemark/tree/ec55d52) |
 | **v0.11.1** Royal Field Sprites | 2026-12-04 | The 18 Gloomwild beasts redrawn with outlines, rim light and a proper monkey and centaur; mobs hop and lean as they move | [Play](https://sukonik.github.io/codemark/versions/v0.11.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.1/m/) | [2e87432](https://github.com/Sukonik/codemark/tree/2e87432) |
@@ -65,6 +66,14 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.11.4 · The Rot Mother and the Gate
+
+<table><tr>
+<td><img src="docs/screenshots/v0.11.4/rot-mother.jpg" alt="The Rot Mother in her hollow" width="420"></td>
+<td><img src="docs/screenshots/v0.11.4/gateway.jpg" alt="The Aldermark Gateway" width="420"></td>
+<td><img src="docs/screenshots/v0.11.4/gateway-phone.jpg" alt="The gateway on a phone" width="220"></td>
+</tr></table>
 
 ### v0.11.3 · Jellyspark and Studio Sprites
 
@@ -572,6 +581,20 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## The Rot Mother and the Gate (v0.11.4)
+
+All names, numbers and lore here are DRAFT until Nate reviews them.
+
+- **The Rot Mother** is an optional boss in a hollow deep in the Gloomwild (west side, around tile 70,130). She is a super-tier mob with a health bar at the top of the screen. She stomps (warned by a ring), bursts spores that poison (green ring, then poison), and calls up to three spore slimes. She hits hard but never in one blow. **The first time she falls she always drops the Heartroot Staff** (a super staff with the Spore Ward buff). After that she drops normal loot, and she comes back after a long rest.
+- **The Gate road** is a path south from the Gloomwild's far edge to the **Aldermark Gateway**: a safe plaza with **The Last Lantern** (inn: food, rest, a bath), the **Gatehouse Armory** (forge, sells the Rot-weave coat and Spore charm) and **The Aldermark Gate** itself. Captain Marguerite Voss says the way beyond is closed for now. The gate is a clear "to be continued".
+- **The sea road** is a river cut south from the sea past Port Marisol. Sail it and you pass **The Gate Toll** (15 gold, good for a day). Short on gold and the keeper turns the boat back. The gateway has its own dock.
+- **New gear:** Rot-weave coat (armor), Spore charm (jewelry), Heartroot Staff, and the **Spore Ward** buff (less poison damage and less spore-air poison).
+- **The Rot Lullaby** (Music level 6) is a Ska song that calms small jungle mobs while you play it.
+- **Ines** now points to the nearest camp when you ask her for the route in the Gloomwild.
+- **Saves:** new `gate` record (toll window, boss falls, drop given). Old saves load with it empty.
+- **Art direction:** the Rot Mother is drawn in the new **paper-cut** style (flat layered shapes, pale rim, soft drop shadow, no pixel outline). The project is moving away from pixel art; older beasts will move over in later slices.
+- **Not done:** sea mobs, a camp trader or bed, anything beyond the gate (Kingdom 1 stays closed).
+
 ## Jellyspark Slime and Studio sprites (v0.11.3)
 
 The **Jellyspark Slime** (DRAFT) is an epic, electric slime made with Sprite Studio. It turns up almost anywhere on land (never in towns), moves a little faster than a normal slime, hits for three times as much (6), shocks you and drains a little mana. It is the first mob drawn by the Studio: its recipe lives in `data/items.json` under `studio`, and the game plays its idle, walk and attack animations. See the [Sprite Studio guide](docs/sprite-studio-guide.md) to make more.
@@ -622,7 +645,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.11.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.11.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

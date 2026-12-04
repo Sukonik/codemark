@@ -117,6 +117,28 @@
    },
    "color": "#6a8a5a",
    "note": "Filters the spore air of the Gloomwild, so the haze no longer poisons you."
+  },
+  {
+   "id": "rot_weave_coat",
+   "name": "Rot-weave Coat",
+   "slot": "armor",
+   "tier": "ok",
+   "defense": 20,
+   "price": 180,
+   "color": "#5f7a4a",
+   "note": "Woven from jungle fibre. Sold at the Gatehouse Armory."
+  },
+  {
+   "id": "spore_charm",
+   "name": "Spore Charm",
+   "slot": "jewelry",
+   "tier": "ok",
+   "stat": {
+    "maxHp": 4
+   },
+   "price": 140,
+   "color": "#9fd05a",
+   "note": "A small charm against the Rot. Sold at the Gatehouse Armory."
   }
  ]
 }

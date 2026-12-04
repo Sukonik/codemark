@@ -816,6 +816,68 @@
      "blurb": "Sleep until 6 am. Open after 6 pm."
     }
    ]
+  },
+  "gateway_inn": {
+   "keeper": "Hob Tallowick",
+   "greeting": "Welcome to the Last Lantern. Everyone who made it through the Rot gets the first bowl free of questions.",
+   "buys": [
+    "honey",
+    "logs",
+    "gel"
+   ],
+   "sells": [
+    {
+     "id": "gi_stew",
+     "name": "Road stew (full heal)",
+     "price": 9,
+     "heal": 999
+    },
+    {
+     "id": "gi_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "gi_ale",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot by the window",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room with a lantern",
+     "kind": "night",
+     "fee": 8,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    },
+    {
+     "id": "bath",
+     "name": "The gatehouse bath",
+     "kind": "bath",
+     "fee": 8,
+     "blurb": "A long soak. Restores your mana."
+    }
+   ]
+  },
+  "gateway_forge": {
+   "forge": true,
+   "keeper": "Wren Ashdown",
+   "greeting": "Rot-weave, spore charms and good steel. Everything here has survived the jungle, which is more than the last shipment did."
   }
  },
  "investments": [

@@ -441,7 +441,7 @@ function bindFollowers(body) {
     else if (a === 'book') return openMenu('markbook');
     else if (a === 'kin' || a === 'rom') { const r = G.offerBond(id, a === 'kin' ? 'kinship' : 'romance'); toast(r.msg, r.ok ? 'gold big' : ''); }
     else if (a === 'gift') { const r = G.giveAccelerator(id, b.dataset.item); toast(r.msg, r.ok ? 'good' : ''); }
-    else if (a === 'route') toast(`Ines: ${G.nearestChestHint(Math.floor(G.S.pos.x / 32), Math.floor(G.S.pos.y / 32))}`, 'good big');
+    else if (a === 'route') { const tx = Math.floor(G.S.pos.x / 32), ty = Math.floor(G.S.pos.y / 32); toast(`Ines: ${G.placeNow() && /gloom/.test(G.placeNow()) ? G.campHint(tx, ty) : G.nearestChestHint(tx, ty)}`, 'good big'); }
     else if (a === 'qaccept') { G.acceptRomanceQuest(id); toast('Quest started. Check the glowing spot.', 'good'); }
     else if (a === 'qdone') { const q = G.completeRomanceQuest(id); if (q) { refreshHud(); closeSheet(); UI.handlers.onCutscene(q.cutscene); toast(`Quest complete: ${q.title}`, 'gold big'); return; } }
     else if (a === 'qscene') { UI.handlers.onCutscene(G.romanceQuest(id).cutscene); return; }

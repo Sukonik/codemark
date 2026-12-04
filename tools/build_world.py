@@ -309,6 +309,7 @@ GLOOM_CHESTS = [
     {"id": "ch_gloom_5", "x": 58, "y": 122}, {"id": "ch_gloom_6", "x": 130, "y": 122}, {"id": "ch_gloom_7", "x": 74, "y": 138}, {"id": "ch_gloom_8", "x": 116, "y": 138},
 ]
 GLOOM_BOXES = [(40, 86), (154, 137)]
+ARENA = [62, 124, 78, 136]                          # the Rot Mother's hollow, a cleared dark clearing in the Deep Rot
 gloom_huts = [   # two simple huts (hammock, outdoor spring) with torches. yard = the safe clearing around each.
     {"id": "gloom_outpost", "name": "The Research Outpost", "kind": "shop", "x": 104, "y": 90, "w": 5, "h": 4, "roof": "#5c6b3a", "door": [106, 94], "yard": [101, 87, 111, 97]},
     {"id": "gloom_hut", "name": "Fern's Hut", "kind": "shop", "x": 101, "y": 128, "w": 5, "h": 4, "roof": "#3f6b55", "door": [103, 132], "yard": [98, 125, 108, 135]},
@@ -320,6 +321,7 @@ def keep_rect(x0, y0, x1, y1):
     for y in range(y0, y1 + 1):
         for x in range(x0, x1 + 1): keep.add((x, y))
 for c in camps: keep_rect(*c[2])
+keep_rect(*ARENA)
 for hb in gloom_huts: keep_rect(*hb["yard"])
 for c in GLOOM_CHESTS: keep_rect(c["x"] - 1, c["y"] - 1, c["x"] + 1, c["y"] + 1)
 for (bx, by) in GLOOM_BOXES: keep_rect(bx - 1, by - 1, bx + 1, by + 1)
@@ -334,7 +336,7 @@ def trail(a, b):                                   # a 2 wide, slightly bent pat
         for dx in (0, 1):
             for dy in (0, 1): keep.add((x + dx, y + dy))
 hubs = [(94, 98), (94, 112), (94, 128)]
-trail((104, 96), (96, 96)); trail((103, 134), (97, 134))   # the huts open onto the Gate road
+trail((104, 96), (96, 96)); trail((103, 134), (97, 134)); trail((79, 130), (94, 128))   # the huts open onto the Gate road
 for c in GLOOM_CHESTS: trail((c["x"], c["y"]), min(hubs, key=lambda h: abs(h[0] - c["x"]) + abs(h[1] - c["y"])))
 for (bx, by) in GLOOM_BOXES: trail((bx, by), min(hubs, key=lambda h: abs(h[0] - bx) + abs(h[1] - by)))
 for sh in shrines5: trail((sh["x"] + 1, sh["y"] + 3), min(hubs, key=lambda h: abs(h[0] - sh["x"]) + abs(h[1] - sh["y"])))
@@ -351,6 +353,7 @@ for y in range(GY0, GY1 + 1):                     # plants and dark floor
         elif r < 0.42: g[y][x] = "k" if deep else ","
         elif deep: g[y][x] = "k"
 for (x, y) in road: g[y][x] = ":"
+rect(*ARENA, "k")
 for hb in gloom_huts:
     x0, y0, x1, y1 = hb["yard"]; rect(x0, y0, x1, y1, "j")
     rect(hb["x"], hb["y"], hb["x"] + hb["w"] - 1, hb["y"] + hb["h"] - 1, ".")
@@ -367,6 +370,31 @@ for c in GLOOM_CHESTS: rect(c["x"], c["y"], c["x"], c["y"], "j")
 for (bx, by) in GLOOM_BOXES: rect(bx, by, bx, by, "j")
 for sh in shrines5: rect(sh["x"], sh["y"], sh["x"] + 1, sh["y"] + 1, "j")
 
+
+# ---- v0.11.4 The Gate and the sea road: the Gate road leaves the Rot and ends at the Aldermark Gateway; a river from the sea runs to its dock ----
+EXT6 = 32
+for _ in range(EXT6):
+    g.append(["H"] * W)
+H += EXT6
+GATE = [84, 150, 112, 177]                        # the gateway: a safe, walled town where the Gate road ends
+rect(174, 75, 177, 166, "~")                      # the Gate river, cut through the jungle's eastern cliffs (the sea road)
+rect(113, 164, 177, 166, "~")
+rect(GATE[0], GATE[1], GATE[2], GATE[3], ".")
+rect(99, 141, 100, 153, ":")                      # the Gate road comes out of the Rot and into the gateway
+rect(90, 154, 106, 170, "P")                      # plaza
+rect(100, 154, 100, 170, ":")
+rect(109, 165, 112, 165, "=")                     # the gateway dock
+gate_buildings = [
+    {"id": "gateway_inn", "name": "The Last Lantern", "kind": "shop", "x": 86, "y": 156, "w": 5, "h": 4, "roof": "#8a5a2f", "door": [88, 160]},
+    {"id": "gateway_forge", "name": "Gatehouse Armory", "kind": "blacksmith", "x": 104, "y": 156, "w": 4, "h": 4, "roof": "#4a4f5a", "door": [105, 160]},
+    {"id": "aldermark_gate", "name": "The Aldermark Gate", "kind": "hall", "x": 92, "y": 171, "w": 16, "h": 4, "roof": "#6a6f7a", "door": [100, 175],
+     "keeper": "Captain Marguerite Voss", "lines": ["Beyond this gate lies Aldermark, the first kingdom. The gate is closed for now. To be continued.", "The road went quiet the day the Rot Mother woke. Whoever calms her will be the first through when it opens."]},
+]
+for b in gate_buildings: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
+buildings += gate_buildings
+GATE_LAMPS = [[88, 161], [93, 160], [106, 161], [96, 166], [104, 166], [99, 154], [101, 154], [97, 174], [103, 174]]
+GATE_FIRES = [[100, 158]]
+
 world = {
     "name": "Emberwell Vale",
     "region": "Frontier",
@@ -381,6 +409,7 @@ world = {
         {"id": "sunken_ship", "name": "The Sunken Ship", "x": 181, "y": 58, "w": 6, "h": 3, "water": True},
     ],
     "markShrines": shrines5,
+    "tolls": [{"id": "gate_river", "name": "The Gate Toll", "rect": [174, 80, 177, 80], "gold": 15, "minutes": 240}],   # the sea road to the gateway costs a small toll
     "spore": [[GX0, EDGE_END + 1, GX1, GY1]],      # toxic air: slow poison unless you wear a Filter Mask (roads and camps are clear)
     "caves": [{"id": "serpent_cave", "name": "The Sea Cave", "x": 188, "y": 8, "w": 2, "h": 2, "mouth": [189, 11]}, {"id": "troll_cave", "name": "The Troll's Cave", "x": 90, "y": 45, "w": 2, "h": 2, "mouth": [92, 46]},
               *[{"id": i, "name": n, "x": x, "y": y, "w": 2, "h": 2, "mouth": list(m)} for (i, n, x, y, m) in caves5]],
@@ -397,7 +426,7 @@ world = {
         {"id": "cache_ines", "name": "Harbor overlook post", "x": 116, "y": 12},
         {"id": "cache_kaia", "name": "East dock edge", "x": 116, "y": 22},
     ],
-    "fires": [[69, 22], [94, 87], [94, 120], *HUT_FIRES],
+    "fires": [[69, 22], [94, 87], [94, 120], *HUT_FIRES, *GATE_FIRES],
     "tents": camp_tents,
     "places": [
         {"id": "emberwell", "name": "Emberwell", "rect": [6, 3, 31, 33]},
@@ -411,21 +440,24 @@ world = {
         {"id": "gloom_deep_camp", "name": "Deep Camp", "rect": camps[1][2]},
         {"id": "gloom_outpost_yard", "name": "The Research Outpost", "rect": gloom_huts[0]["yard"]},
         {"id": "gloom_hut_yard", "name": "Fern's Hut", "rect": gloom_huts[1]["yard"]},
+        {"id": "gateway", "name": "Aldermark Gateway", "rect": GATE},
         {"id": "gloomwilds", "name": "The Gloomwild", "rect": [GX0, GY0, GX1, GY1], "wild": True},   # wild: monsters may roam here
     ],
     "docks": [   # where you can board or land a boat. launch is the open-water tile you set out from.
         {"id": "saltby_pier", "name": "Saltby Pier", "rect": [117, 21, 131, 21], "launch": [133, 21]},
         {"id": "marisol_dock", "name": "Port Marisol Dock", "rect": [134, 56, 140, 56], "launch": [133, 56]},
+        {"id": "gateway_dock", "name": "Gateway Dock", "rect": [109, 165, 112, 165], "launch": [113, 165]},
     ],
     "sea": {
         "serpent_cave": {"x": 188, "y": 8, "w": 2, "h": 2, "mouth": [189, 11]},
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS],
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 58, 31], "max": 7},
         {"enemy": "orange_slime", "rect": [92, 37, 96, 43], "max": 3, "roam": 3},
+        {"enemy": "rot_mother", "rect": ARENA, "max": 1, "roam": 2, "respawnMin": 720},   # the optional region boss, in her hollow in the Deep Rot
         {"enemy": "jellyspark_slime", "rect": [0, 0, 117, 143], "max": 2, "near": 640, "roam": 4, "respawnMin": 30},   # v0.11.3: an electric epic slime that turns up almost anywhere on land (never in a town)   # the hills road; they sometimes wander further
         {"enemy": "troll", "rect": [92, 36, 96, 49], "max": 1, "night": True, "cave": "troll_cave"},
         # the sea (v0.10): spawns happen on water only, and only while you are sailing nearby

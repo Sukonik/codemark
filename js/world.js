@@ -2,7 +2,7 @@
 import * as G from './state.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
-import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makePerson, makeBuilding, makeCamp, makeJungle, makeBeasts, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
+import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makePerson, makeBuilding, makeCamp, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
 import * as C from './controls.js';
@@ -22,7 +22,7 @@ export class WorldScene extends Phaser.Scene {
     this.cols = W.width; this.rows = W.height;
     this.cooldown = 0; this.minuteAcc = 0; this.saveAcc = 0; this.regenAcc = 0; this.spawnAcc = 0; this.lowHpAt = -1e9;
 
-    makeTileset(this); makeProps(this); makeJungle(this); makeBeasts(this); makeMarkShrine(this);
+    makeTileset(this); makeProps(this); makeJungle(this); makeBeasts(this); makePaperBoss(this); makeMarkShrine(this);
     makePerson(this, 'hero', { cloak: S.crest.c1, trim: S.crest.c2 === S.crest.c1 ? '#e8c15a' : S.crest.c2 });
     D.npcs.npcs.forEach(n => makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }));
     G.weaponsOfTier('ok').forEach(w => makeWeapon(this, w));
@@ -338,7 +338,7 @@ export class WorldScene extends Phaser.Scene {
 
     this.updateResources(time);
     this.updateSlimes(dt, time, delta);
-    this.updateBarrier(time); this.updateGlobs(dt, time);
+    this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
     this.updateFollowers(time);
     this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.syncSprites(time);
@@ -353,6 +353,7 @@ export class WorldScene extends Phaser.Scene {
     const k = 0.3; this.lumenOrb.x += (tx - this.lumenOrb.x) * k; this.lumenOrb.y += (ty - this.lumenOrb.y) * k;
     if (Math.hypot(this.lumenOrb.x - tx, this.lumenOrb.y - ty) > 40) { this.lumenOrb.x = tx; this.lumenOrb.y = ty; }
     if (this.bubbles) for (const bb of this.bubbles) bb.t.setPosition(bb.n.s.x, bb.n.s.y - 58);
+    if (this.sailing) this.checkToll();
     if (this.sailing) { const rock = Math.sin(time / 420) * 1.5; this.boatImg.setPosition(S.pos.x, S.pos.y + 8 + rock).setDepth(S.pos.y - 1); this.player.y -= 4 - rock * 0.3; }
     const ns = G.nearestSecret(S.pos.x, S.pos.y, 170);                  // Lumen pulses purple when a secret box is close (stronger the nearer it is)
     if (ns) this.pulse.setPosition(this.lumenOrb.x, this.lumenOrb.y).setAlpha((1 - ns.d / 170) * (0.45 + 0.35 * Math.sin(time / (140 + ns.d)))).setScale(0.35 + 0.25 * (1 - ns.d / 170));
@@ -397,7 +398,7 @@ export class WorldScene extends Phaser.Scene {
         const key = cfg.sprite || (sp.enemy === 'troll' ? 'troll' : 'slime');
         let s, base = 1;
         if (cfg.studio) { registerSprite(this, cfg.studio.key, cfg.studio.recipe); base = (cfg.studio.size || 42) / 96; s = this.add.sprite(x, y, cfg.studio.key, 'idle_0').setOrigin(0.5, 0.9).setScale(base).setAlpha(0); s.play(cfg.studio.key + ':idle'); }   // Sprite Studio art: animated, same collision and combat rules
-        else s = this.add.image(x, y, key).setOrigin(0.5, 0.9).setAlpha(0);
+        else { base = cfg.scale || 1; s = this.add.image(x, y, key).setOrigin(0.5, 0.9).setScale(base).setAlpha(0); }
         this.tweens.add({ targets: s, alpha: 1, duration: 500 });
         this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, base, hidden: !!cfg.ambush, packSide: Math.random() < 0.5 ? 1 : -1 });
         if (cfg.ambush) s.setAlpha(0.5);
@@ -424,7 +425,7 @@ export class WorldScene extends Phaser.Scene {
         sl.burn.next = time + 600; sl.burn.n--; this.float(sl.x, sl.y - 36, '🔥', '#ff9a4a'); this.hurtSlime(sl, sl.burn.dmg); if (sl.burn.n <= 0) sl.burn = null;
         if (sl.hp <= 0) continue;
       }
-      const stunned = time < sl.stunUntil, calm = G.nowMin() < (sl.calmUntil || 0), slow = time < (sl.slowUntil || 0) ? 0.4 : 1;
+      const stunned = time < sl.stunUntil, calm = G.nowMin() < (sl.calmUntil || 0) || (cfg.jungle && cfg.tier === 'common' && G.songBuff('calmJungle') > 0), slow = time < (sl.slowUntil || 0) ? 0.4 : 1;
       if (cfg.sea) { if (this.seaMob(sl, i, dt, time, delta, d, stunned, calm)) continue; else continue; }
       if (sl.shock && time >= sl.shock.next) { sl.shock.next = time + sl.shock.every; sl.shock.n--; this.float(sl.x, sl.y - 36, '⚡', '#ffe46a'); this.hurtSlime(sl, sl.shock.dmg); if (sl.shock.n <= 0) sl.shock = null; if (sl.hp <= 0) continue; }
       if (cfg.regen && sl.hp < cfg.hp && time - (sl.hurtAt || 0) > cfg.regen.idleMs && time > (sl.regenAt || 0)) { sl.regenAt = time + cfg.regen.every; sl.hp = Math.min(cfg.hp, sl.hp + cfg.regen.amount); this.float(sl.x, sl.y - 70, `+${cfg.regen.amount}`, '#8fe05a'); }
@@ -811,7 +812,10 @@ export class WorldScene extends Phaser.Scene {
       const k = S.stats.kills; k[sl.kind] = (k[sl.kind] || 0) + 1; if (cfg.like) k[cfg.like] = (k[cfg.like] || 0) + 1;   // orange slimes count as slimes too
       G.addXp('melee', cfg.xp);
       if (cfg.drop && Math.random() < cfg.dropChance) { G.give(cfg.drop, 1); this.float(sl.x, sl.y - 40, '+1 Slime gel', '#a9e08f'); }
-      const loot = G.rollKillDrop(sl.kind); if (loot) this.spawnDrop(loot, sl.x, sl.y);
+      if (cfg.guaranteed) {
+        if (G.motherFalls()) { this.spawnDrop({ kind: 'weapon', tier: 'super', id: cfg.guaranteed.weapon }, sl.x, sl.y); toast('The Rot Mother falls. A super weapon!', 'good big'); lumen('The Rot Mother is down. Take what she left. The Gate road is calmer now, and Captain Voss will want to hear about it.', 9000); }
+        else { const l2 = G.rollKillDrop(sl.kind); if (l2) this.spawnDrop(l2, sl.x, sl.y); toast('The Rot Mother falls again. She will return in time.', 'good'); }
+      } else { const loot = G.rollKillDrop(sl.kind); if (loot) this.spawnDrop(loot, sl.x, sl.y); }
       G.checkDeeds();
     }
   }
@@ -945,6 +949,23 @@ export class WorldScene extends Phaser.Scene {
         }
       } });
     }
+    if (cfg.burst && d < cfg.burst.radius + 160 && time > (sl.burstAt || 0)) {                         // a spore burst: a green ring warns first, then poisons whoever stays inside
+      sl.burstAt = time + cfg.burst.every; this.float(sl.x, sl.y - 100, 'SPORE BURST', '#c9f08a');
+      const ring = this.add.circle(sl.x, sl.y - 4, cfg.burst.radius, 0x9be04a, 0.16).setStrokeStyle(3, 0x9be04a).setDepth(7000);
+      this.time.delayedCall(cfg.burst.warn, () => {
+        ring.destroy(); if (sl.hp <= 0) return; this.cameras.main.shake(160, 0.004);
+        if (Math.hypot(G.S.pos.x - sl.x, G.S.pos.y - sl.y) <= cfg.burst.radius) this.hitPlayer(sl, { ...cfg, damage: 3, poison: cfg.burst.poison, lunge: null });
+      });
+    }
+    if (cfg.summon && d < 420 && time > (sl.summonAt || 0)) {                                         // she calls spore slimes, never more than a few at once
+      sl.summonAt = time + cfg.summon.every; const kids = this.slimes.filter(m => m.summoner === sl && m.hp > 0).length;
+      for (let k = kids; k < cfg.summon.max && k < kids + 2; k++) {
+        const kc = G.enemyDef(cfg.summon.kind), a = Math.random() * 6.28, kx = sl.x + Math.cos(a) * 60, ky = sl.y + Math.sin(a) * 40; if (!this.free(kx, ky, 10, 8)) continue;
+        const ks = this.add.image(kx, ky, kc.sprite).setOrigin(0.5, 0.9);
+        this.slimes.push({ kind: cfg.summon.kind, cfg: kc, sp: { ...sl.sp, near: 0, max: 99, roam: 8, hours: null }, x: kx, y: ky, s: ks, hp: kc.hp, hitAt: 0, dir: 0, turn: 0, stunUntil: 0, tint: 0, base: 1, summoner: sl, packSide: 1 });
+      }
+      this.float(sl.x, sl.y - 100, 'the Rot answers', '#c9f08a');
+    }
     if (cfg.stomp && d < cfg.stomp.radius + 70 && time > (sl.stompAt || 0)) {
       sl.stompAt = time + cfg.stomp.every; this.float(sl.x, sl.y - 84, 'STOMP!', '#ff9a7a');
       const ring = this.add.circle(sl.x, sl.y - 4, cfg.stomp.radius, 0xff6a4a, 0.14).setStrokeStyle(3, 0xff6a4a).setDepth(7000);
@@ -964,6 +985,21 @@ export class WorldScene extends Phaser.Scene {
     }
     if (S.status.poison > 0 && G.townOfTile(tx, ty)) { G.curePoison(); toast('The fire and clean air clear your poison.', 'good'); }
     if (S.status.poison > 0 && ++this.poisonAcc >= 2) { this.poisonAcc = 0; const d = G.poisonTick(); this.float(S.pos.x, S.pos.y - 44, d ? '-1' : 'resisted', '#8fe05a'); refreshHud(); }
+  }
+  checkToll() {                                                           // the river toll: pay, or the boat is turned back north
+    const S = G.S, t = G.tollAt(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)); if (!t || this.time.now < (this.tollAt || 0)) return;
+    this.tollAt = this.time.now + 1500;
+    const r = G.payToll(t);
+    if (r.ok) { if (r.paid) { toast(r.msg, 'gold big'); refreshHud(); } return; }
+    S.pos.y = (t.rect[1] - 3) * T + 16; this.trail.length = 0; toast(r.msg + ' The keeper turns you back.', 'bad big');
+  }
+  bossBar(time) {                                                         // a simple health bar for the Rot Mother while you are near her
+    const S = G.S, b = this.slimes.find(m => m.cfg.boss && m.hp > 0 && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) < 520);
+    if (!b) { if (this.bossG) { this.bossG.setVisible(false); this.bossT.setVisible(false); } return; }
+    if (!this.bossG) { this.bossG = this.add.graphics().setScrollFactor(0).setDepth(9000); this.bossT = this.add.text(0, 0, '', { fontFamily: 'Alegreya Sans, sans-serif', fontSize: '14px', fontStyle: '700', color: '#f4efe0' }).setScrollFactor(0).setDepth(9001).setOrigin(0.5, 0); }
+    const w = Math.min(320, this.scale.width - 40), x = (this.scale.width - w) / 2, y = 84;
+    this.bossG.setVisible(true).clear().fillStyle(0x0d1310, 0.8).fillRoundedRect(x - 3, y - 3, w + 6, 16, 6).fillStyle(0x8fb04a, 1).fillRoundedRect(x, y, w * Math.max(0, b.hp / b.cfg.hp), 10, 4);
+    this.bossT.setVisible(true).setText(b.cfg.name).setPosition(this.scale.width / 2, y + 14);
   }
   updateGlobs(dt, time) {
     const gl = this.globs; if (!gl || !gl.length) return; const S = G.S;

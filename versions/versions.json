@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.11.4",
+   "name": "The Rot Mother and the Gate",
+   "date": "2026-12-04",
+   "commit": "COMMIT",
+   "summary": "An optional boss in the Gloomwild, the Gate road and the Aldermark Gateway, and a toll river by boat. The way past the gate is still closed.",
+   "highlights": [
+    "The Rot Mother: stomp, spore burst, spore slimes, a health bar, and one guaranteed Heartroot Staff",
+    "The Aldermark Gateway: inn, armory, gate hall and four residents, reachable by foot or by boat",
+    "The Gate Toll: 15 gold for a day on the river road",
+    "Rot-weave coat, Spore charm, Spore Ward buff, the Rot Lullaby song",
+    "The Rot Mother is the first paper-cut sprite",
+    "Old saves load with a fresh gate record"
+   ],
+   "screenshots": [
+    "rot-mother.jpg",
+    "gateway.jpg",
+    "gateway-phone.jpg",
+    "river-toll.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.11.3",
    "name": "Jellyspark and Studio Sprites",
    "date": "2026-12-04",
@@ -17,15 +39,6 @@
     "jellyspark-phone.jpg"
    ],
    "mobile": true
-  },
-  {
-   "version": "v0.11.3",
-   "name": "Jellyspark and Studio Sprites",
-   "date": "2026-12-04",
-   "commit": "9300868",
-   "summary": "",
-   "highlights": [],
-   "screenshots": []
   },
   {
    "version": "v0.11.2",
