@@ -658,11 +658,11 @@ python3 -m http.server 8000   # open http://localhost:8000
 
 ## Design & Development Resource Library
 
-[**Browse the resource library (Part 1)**](docs/design-resource-library.md) · [UI and HUD](docs/design-resource-library.md#ui-ux-and-game-engine) · [Lighting and Lumen](docs/design-resource-library.md#lighting-shadows-and-lumen)
+[**Browse the resource library (Parts 1–2)**](docs/design-resource-library.md) · [UI and HUD](docs/design-resource-library.md#ui-ux-and-game-engine) · [Lighting and Lumen](docs/design-resource-library.md#lighting-shadows-and-lumen) · [Characters, assets and maps](docs/design-resource-library.md#part-2--characters-sprites-inventory-and-world-generation)
 
 A living collection of free/open-source libraries, asset directories, paid design references and experiments for optional refinement releases such as v0.11.1, v0.11.2, v0.11.3, and future v0.12.1 to v0.12.3. Review UI, UX, characters, mobs, animation, lighting, environments and performance in increments when useful, without displacing existing content milestones. Preserve the flatter, readable Royal UI and Phaser-based architecture.
 
-Part 1 includes HUD/menu inspiration, Phaser, medieval asset directories and raycasting/visibility techniques. **PIXI Lights and Shadows** is a priority evaluation reference; **Illuminated** is another owner favorite for Lumen's LED-like light. Resources are not approved dependencies or assets: verify compatibility, licensing and performance before adoption. More links will be added to the same library.
+Part 1 includes HUD/menu inspiration, Phaser, medieval asset directories and raycasting/visibility techniques. **PIXI Lights and Shadows** is a priority evaluation reference; **Illuminated** is another owner favorite for Lumen's LED-like light. Resources are not approved dependencies or assets: verify compatibility, licensing and performance before adoption. Part 2 catalogs character generators, sprites, procedural maps, dungeons, cities, biomes, equipment and regional art. Priority references include Tiny Swords (supplied pack inventoried; redistribution restricted), Anokolisa Pixel Crawler, SpriteCook and Three.js Procedural Dungeon. The OpenGameArt catalog is flagged for dedicated future parsing. More links will be added to the same library.
 
 ## Development Guide
 

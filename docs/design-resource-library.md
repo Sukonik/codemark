@@ -65,6 +65,93 @@ Evaluate stronger central light, smooth controlled falloff, wall occlusion, stab
 4. Prototype one candidate at a time; compare against the current game on desktop, phone and tablet. Test keyboard/touch, contrast, focus, reduced motion, camera, lighting and performance. Preserve saves, archives, controls, world rules and accessibility.
 5. Approve only a demonstrable improvement. Record decision, attribution, pinned version, test results and rollback path in the relevant release PR. Leave unused ideas in the library.
 
-## Part 2 and onward
+## Part 2 | Characters, sprites, inventory and world generation
 
-Reserved for the next owner-supplied links. Expand categories for characters, mobs, sprites, animation, terrain, buildings, water, weapons, icons, magic effects, music/audio, mobile UX, optimization and future 3D. Keep this one index as the permanent reference, deduplicate links and defer ranking until the collection is assembled.
+Collected December 4, 2026. Owner-supplied candidates, not approved dependencies. 31 new distinct URLs plus the existing itch.io medieval directory. GitHub license labels are preliminary metadata; storefront licenses remain unverified unless explicitly noted.
+
+### Character systems and inventory
+
+| Resource | Possible use | License / review |
+|---|---|---|
+| [Fantasy Character Generator](https://github.com/sahil-me/fantasy-character-generator) | Character attributes, portraits and procedural backstories; offline authoring for MarkBook and future NPCs, not replacement of authored canon. | Apache-2.0 metadata; React/TS/Tailwind reference |
+| [Character Generation API](https://github.com/ITsPorky/Character-Generation-API) | Node.js random RPG character stats, art and descriptions; investigate offline data export, not mandatory runtime network access. | Unconfirmed |
+| [RPG Inventory](https://github.com/mojotron/rpg-inventory) | Bag/Armory slots, equipment interaction, inventory UX. | Unconfirmed; JS practice project |
+| [MinifHumans](https://lyaseek.itch.io/minifhumans) | Human NPC sprite variations and quick prototyping. | Verify download terms |
+| [MinifAnimals](https://lyaseek.itch.io/miniffanimals) | Wildlife, livestock, creature variants. | Verify download terms |
+| [Kenney 1-Bit Pack](https://kenney-assets.itch.io/1-bit-pack) | Lower priority; humorous optional retro mode, tiny icons or prototypes. | Verify exact pack license |
+
+### Priority sprite and asset packs
+
+| Resource | Possible use | License / review |
+|---|---|---|
+| **[Tiny Swords (Pixel Frog)](https://pixelfrog-assets.itch.io/tiny-swords)** | **Owner favorite, supplied ZIP inspected.** Human animation, buildings, faction colors, terrain, resources, effects and selective UI art. See intake below. | Current free pack permits personal/commercial projects and modification, but prohibits asset redistribution/repackaging/resale; separate older CC0 download exists. |
+| **[Anokolisa Pixel Crawler free top-down 16x16 pack](https://anokolisa.itch.io/free-pixel-art-asset-pack-topdown-tileset-rpg-16x16-sprites)** | **Owner favorite, close to desired aesthetic.** Dungeon/forest art, heroes, enemies, weapons and workstations; official page describes 500+ sprites. | Free download; linked terms require review before integration |
+| **[SpriteCook free game assets](https://github.com/SpriteCook/spritecook-free-game-assets)** | **Owner priority.** Reusable art and examples; consider consistent art prototypes. | CC0-1.0 repository metadata; confirm individual assets |
+| [SpriteCook tiny pixel art](https://github.com/SpriteCook/spritecook-free-game-assets/tree/master/examples/tiny-pixel-art) | Tiny sprites and coherent color palettes. | Same repository; check files |
+| [SpriteCook pixel art characters](https://github.com/SpriteCook/spritecook-free-game-assets/tree/master/examples/pixel-art-characters) | Character appearance variations and sprite references. | Same repository; check files |
+| [Kenney Tiny Dungeon](https://kenney-assets.itch.io/tiny-dungeon) | Compact dungeon prototypes, props and humorous small sprites. | Verify exact pack license |
+| [DungeonTileset II](https://0x72.itch.io/dungeontileset-ii) | Dungeon rooms, monsters, animated characters and props. | Verify exact pack license |
+| [Dusk Fantasy Icons](https://dusk-games.itch.io/dusk-fantasy-icons) | Bag, gear, spell, skill and quest icons; preserve readability. | Verify download terms |
+| [Free Pixel Weapons](https://timberwolfgames.itch.io/freepixelsweapons) | Weapon families, Armory artwork and drop icons. | Verify download terms |
+
+### Maps, dungeons, biomes and kingdoms
+
+| Resource | Possible use | License / review |
+|---|---|---|
+| [Azgaar Fantasy Map Generator](https://github.com/Azgaar/Fantasy-Map-Generator) | High-level kingdom geography, political borders, settlements and world planning; export selected data into the authored world. | Metadata NOASSERTION; inspect license |
+| [Watabou Dungeon Generator](https://watabou.github.io/dungeon.html) | Dungeon layouts, cave rooms and encounter planning. | Verify tool and generated-output terms |
+| [Fantasy Map Generator](https://github.com/Vikhyatvarun/fantasy-map-generator) | Seed-based fantasy maps and variations. | Unconfirmed |
+| [Dungeon Generator](https://github.com/domasx2/dungeon-generator) | Procedural JS dungeon layouts, room connectivity and corridors. | Unconfirmed |
+| **[Three.js Procedural Dungeon](https://github.com/majidmanzarpour/threejs-procedural-dungeon)** | **Owner standout.** Seeded layouts, graph-based rooms, multiple visual themes and lighting inspiration. Use graph/layout concepts in 2D and retain as future 3D reference. | MIT metadata; Three.js reference, no live renderer change |
+| [Procedural Island](https://github.com/Evelios/procedural-island) | Voronoi island generation, coastal shapes and future island chains. | MIT metadata |
+| [Worldmap Generator](https://github.com/saveryanov/worldmap-generator) | 2D world map and material-defined biome variations. | MIT metadata |
+| [Gen Biome](https://github.com/neki-dev/gen-biome) | Distinct biome regions, transition prototypes and environmental variation. | MIT metadata |
+| [CityGenerator](https://github.com/GoldenQubicle/CityGenerator) | Kingdom street networks and city blocks; concept studies for Aldermark and future capitals. | GPL-3.0 metadata; review obligations before code reuse |
+
+### Regional environment and construction
+
+| Resource | Possible use | License / review |
+|---|---|---|
+| [Free Dark Swamp Top-Down Vector Tileset](https://free-game-assets.itch.io/free-dark-swamp-top-down-vector-tileset) | Gloomwild toxic jungle or Shademere swamp kingdom. Evaluate vector-to-pixel style consistency. | Verify terms |
+| [Free Bridges Top-Down Pixel Art Asset Pack](https://free-game-assets.itch.io/free-bridges-top-down-pixel-art-asset-pack) | Construction bridges, crossing upgrades and map obstacles. | Verify terms |
+| [Medieval Pixel Art Asset Free](https://blackspirestudio.itch.io/medieval-pixel-art-asset-free) | Town and kingdom scenery, medieval buildings and props. | Verify terms |
+| [Fantasy Tileset: Snow Adventures](https://ventilatore.itch.io/the-fantasy-tileset-snow-adventures) | Snowy regions, alpine paths, future cold-weather environments. | Verify terms |
+| [Free Pixel Art Lantern Pack](https://karsiori.itch.io/free-pixel-art-lantern-pack) | Home and inn lanterns, street lamps and light-source art to pair with Part 1 lighting techniques. | Verify terms |
+
+### Asset discovery and catalog research
+
+| Resource | Possible use | Status |
+|---|---|---|
+| [OpenGameArt CC0 Resources](https://opengameart.org/content/cc0-resources) | Starting point for reusable public-domain art; confirm the license on each individual entry. | Discovery collection |
+| **[OpenGameArt advanced 2D art search](https://opengameart.org/art-search-advanced?keys=&field_art_type_tid%5B%5D=9&sort_by=count&sort_order=DESC)** | **Owner requested a dedicated future parsing pass.** Very broad catalog; collect metadata, categories, preview/source URLs and per-item license before selecting assets. | Research backlog; direct page access failed during intake, not parsed |
+| [itch.io free 2D medieval assets](https://itch.io/game-assets/free/tag-2d/tag-medieval) | Already indexed in Part 1; cross-reference for browsing. | Individual licenses vary |
+
+### Tiny Swords: supplied archive intake for Cole
+
+Source: [Pixel Frog official download page](https://pixelfrog-assets.itch.io/tiny-swords). Supplied filename `Tiny Swords (Free Pack).zip`, size 3,551,908 bytes; SHA-256 `764a511f6cd5d0b844d93dc02cf39f9ea3f5f3b9b0f19afbba2dfab6bd2a0464`. Inspected locally without executing or extracting files. After excluding macOS sidecars and .DS_Store: 428 content files (410 PNG, 18 Aseprite).
+
+| Folder | Files including editable sources | Candidate use |
+|---|---:|---|
+| Units | 230 | Warrior, lancer, archer, monk, pawn in blue/red/black/purple/yellow variants |
+| Terrain | 72 | Tiles, resource art, decorations |
+| Buildings | 40 | Houses, castles, towers and other structures |
+| UI Elements | 77 | Selected inventory and HUD art, without replacing flat Royal UI |
+| Particle FX | 9 | Dust, fire, explosion, water splash |
+
+Publisher specifies 64x64 terrain grid and 10 fps animation timing. Example sheets observed: warrior idle 1536x192, archer idle 1152x192, water splash 1728x192. Inspect each animation's frame dimensions, direction and origin before use. Map rendering and collisions must remain independent of visual sprite dimensions. Keep NPCs non-killable; use existing follower and combat rules, not imported combat logic.
+
+**Licensing gate:** The official page currently permits personal and commercial projects and modification, with optional credit, but prohibits redistribution, resale and repackaging of the assets. The attached ZIP contains no standalone license text. Do not commit the raw pack, Aseprite masters, or modified source assets to a public repository or publicly downloadable archive. Because CODEMARK is open-source and hosted on GitHub Pages, verify permitted distribution of game-integrated assets with the author before adoption; the separately offered older CC0 version may be a better fit. This attached pack is not established as CC0. Cole should obtain it from the official source or the owner's local copy. No ZIP or asset binaries are uploaded in this documentation update.
+
+### OpenGameArt research backlog
+
+- [ ] Parse the advanced search in manageable batches when accessible, respecting site policies and rate limits. Record title, author, original URL, license(s), attribution, resolution, animation, intended category and review status.
+- [ ] Filter and deduplicate by source URL; separate CC0, attribution, copyleft and uncertain assets; do not bulk redistribute or assume all results are compatible.
+- [ ] Build a shortlist for characters/mobs, dungeon tiles, terrain, weapons, lighting and UI; preserve the raw metadata index as a research artifact rather than pulling every asset into the game.
+
+### Cole's evaluation approach
+
+Start with isolated test scenes and asset previews, not wholesale replacement. Compare the selected art to current CODEMARK sprites, camera scale, collision footprints, animation cadence and UI readability. Keep generated maps deterministic and export approved maps into the existing map pipeline; do not overwrite the canonical seven kingdoms, towns or island chains. Existing characters, MarkBook profiles, mobs, guilds, saves and frozen versions retain their IDs and semantics. Use incremental refinement windows selectively; all candidates remain optional until approved.
+
+## Part 3 and onward
+
+Reserved for additional links and evaluation notes. Keep the collection in this same index.
