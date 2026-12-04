@@ -690,7 +690,7 @@ python3 -m http.server 8000   # open http://localhost:8000
 
 [**Open CODEMARK Sprite Studio**](https://sukonik.github.io/codemark/sprite-studio/) · [Studio versions](https://sukonik.github.io/codemark/sprite-studio/versions/) · [Developer guide](docs/sprite-studio-guide.md)
 
-Generate original anime-inspired heroes and creatures, preview animations, save named recipes and copy reproducible Phaser code. **v2 Royal Asset Workshop** expands to 122 designs across 15 collections including slimes, NPCs, weapons, lighting, structures, buildings, nature, biome/water tiles, containers, magic and items. v1 remains available in the Studio version archive. Standalone visual authoring tool; no game save or archived release changes.
+Generate original anime-inspired heroes and creatures, preview animations, save named recipes and copy reproducible Phaser code. **v3 Sprite Generation Category** adds layered character customization, 10 NPC presets and dedicated mob families while preserving v2 Royal Asset Workshop (122 designs across 15 collections) including slimes, NPCs, weapons, lighting, structures, buildings, nature, biome/water tiles, containers, magic and items. v1 and v2 remain available in the Studio version archive. Standalone visual authoring tool; no game save or archived release changes.
 
 ## Design & Development Resource Library
 

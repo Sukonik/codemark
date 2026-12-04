@@ -32,3 +32,20 @@ node tools/test_sprite_studio.mjs checks recipe normalization, deterministic dra
 V2 exports 96px frames: 4x3 actor sheets, 4x1 lighting/water/effect loops, 1x1 static items/tiles/structures; single-frame PNGs available. Recipe version 2 preserves original category/variant/colors/seed. Copy Phaser code uses version-specific engine path and named frames; scale 32px for tiles, 42px for actors, 64px for props as starting values, adjust anchors/collision separately. Current game uses legacy generator.js unchanged; v2 does not replace it. V1's storage remains separate; v2 copies legacy named recipes on first visit and accepts v1 or v2 import. No cloud sync; export JSON to share. Each future Studio version should have a permanent version directory and updated version navigation; never change past renderer semantics. The root points to the latest Studio version. No frozen game releases edited.
 
 Automated mock-Canvas tests validate all v2 design frames, layout, code export and legacy equivalence. Browser visual QA and actual Phaser integration remain separate gates.
+
+
+## v3 Sprite Generation Category: Character & Creature Workshop
+
+[Latest](https://sukonik.github.io/codemark/sprite-studio/) · [v3](https://sukonik.github.io/codemark/sprite-studio/versions/v3/) · [v2 archived asset workshop](https://sukonik.github.io/codemark/sprite-studio/versions/v2/)
+
+Original layered character authoring: three bodies, seven hairstyles, five outfits, eight equipment options, six accessories, four expressions and three face shapes. Independent colors, named presets and recipe export. Ten candidate NPC designs use real game IDs: tova, kaia, ines, orrin, maribel, georgy, pell, gorran, jarek and wren. These are draft visual concepts, not changes to lore or runtime. Separate categories for trolls, monkeys/apes, wolves, dragons, golems, serpents/sea monsters, spiders, bats and spirits. All eight v2 slime recipes and remaining v2 non-human assets render via the same versioned engine, unchanged. V1/V2 imports remain supported. V3 copies prior local libraries on first visit; export JSON to transfer across devices.
+
+Cole: use Copy Phaser Code for exact versioned recipe. For named NPCs, map variant to existing NPC ID and preserve original movement, collision, weapons, data, quest, dialogue and relationships. Avoid baking equipment twice; select none if the live NPC weapon overlay will be used. Start with four followers in a test scene. Original art remains procedural front-facing prototype, not an LPC-quality full directional sheet. Do not replace game sprites until approved.
+
+### External production pilot
+
+1. Select one approved NPC (Tova) and one creature (Foamy or wolf). Use current art as reference only. Review tool code/licenses, pin revision and use an isolated working directory.
+2. Dotomata: see upstream README for uvx dotomata --help and init; use Codex CLI only with approved image-generation access. Define unit.json, approve still, build rig/motions, verify before export. Upstream documents Claude Code plugin and CLI. Agent Sprite Forge: review upstream quickstart and available image/video routes; approve one master before processing motions. Costs/quotas and provider requirements are not assumed free.
+3. For LPC generated assets retain selected layer attribution/license files. Do not copy GPL/share-alike material into original studio without an explicit compatibility review.
+4. Normalize PNG sheets to known frame dimensions, anchor, alpha, palette and timing. Keep source image, prompt, tool revision, credits and motion JSON in approved art intake. The studio currently exports procedural recipes only; external-sheet ingestion is a planned adapter, not implemented here.
+5. Verify actual browser rendering at 26x36/42x42 actor scale, inspect animation and orientation, run saves test, preserve immutable releases. No external tools or dependencies installed by this release.

@@ -152,6 +152,19 @@ Publisher specifies 64x64 terrain grid and 10 fps animation timing. Example shee
 
 Start with isolated test scenes and asset previews, not wholesale replacement. Compare the selected art to current CODEMARK sprites, camera scale, collision footprints, animation cadence and UI readability. Keep generated maps deterministic and export approved maps into the existing map pipeline; do not overwrite the canonical seven kingdoms, towns or island chains. Existing characters, MarkBook profiles, mobs, guilds, saves and frozen versions retain their IDs and semantics. Use incremental refinement windows selectively; all candidates remain optional until approved.
 
-## Part 3 and onward
+## Part 3 | Sprite Generation Category and production pipeline
+
+| Resource | Use | Licensing / requirements |
+|---|---|---|
+| [Universal LPC Character Generator](https://github.com/liberatedpixelcup/Universal-LPC-Spritesheet-Character-Generator) | Primary reference for layered character editing, directional sheets and reusable equipment. [Live tool](https://liberatedpixelcup.github.io/Universal-LPC-Spritesheet-Character-Generator/). | GPL-3.0 repository metadata; each sprite layer has its own license and author credits (CC0, CC-BY, CC-BY-SA, OGA-BY or GPL among supported options). Export attribution and verify selected layers. |
+| [pflat LPC Character Generator](https://pflat.itch.io/lpc-character-generator) | Editor UX and character customization reference. | Storefront terms not independently verified; reference only. |
+| [ElizaWy LPC Revised](https://github.com/ElizaWy/LPC) | Coherent 32px three-quarter world, larger detailed characters. | README describes CC-BY-3.0 or OGA-BY-3.0; retain directory credit.txt and verify each asset. |
+| [makrohn Universal LPC spritesheet](https://github.com/makrohn/Universal-LPC-spritesheet) | Historical layered source art and GIMP workflow. | README describes dual GPL-3.0 / CC-BY-SA-3.0 art. |
+| **[Dotomata](https://github.com/zeikar/dotomata)** | Priority external production pilot: approved still, real pixel grid, reusable rig, deterministic motions, palette/anchor checks and motion JSON. | MIT tool metadata. uv/Python 3.12 and authenticated Codex CLI image generation required for generation; conversion/build/verify can work offline. |
+| **[Agent Sprite Forge](https://github.com/0x0funky/agent-sprite-forge)** | Priority external production pilot: approved master still, animation clips, registration, loop timing and pixel-grid processing. | MIT tool metadata. Image/video provider access and quota vary; check local CLI route, output rights and current instructions. |
+
+Use LPC for modular authoring ideas and licensed optional exports, Dotomata for reproducible pixel sprites, and Sprite Forge for higher-fidelity motion experiments. Neither AI pipeline is installed in the live browser studio. Review third-party code and pin a revision before running. Do not publish provider credentials. Keep original v1/v2 art engines unchanged.
+
+## Part 4 and onward
 
 Reserved for additional links and evaluation notes. Keep the collection in this same index.

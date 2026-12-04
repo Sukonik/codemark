@@ -1,9 +1,9 @@
 name: Sprite Studio checks
 on:
   push:
-    paths: ['sprite-studio/**', 'tools/test_sprite_studio.mjs', 'tools/test_sprite_studio_v2.mjs', '.github/workflows/sprite-studio.yml']
+    paths: ['sprite-studio/**', 'tools/test_sprite_studio.mjs', 'tools/test_sprite_studio_v2.mjs', 'tools/test_sprite_studio_v3.mjs', '.github/workflows/sprite-studio.yml']
   pull_request:
-    paths: ['sprite-studio/**', 'tools/test_sprite_studio.mjs', 'tools/test_sprite_studio_v2.mjs']
+    paths: ['sprite-studio/**', 'tools/test_sprite_studio.mjs', 'tools/test_sprite_studio_v2.mjs', 'tools/test_sprite_studio_v3.mjs']
 permissions:
   contents: read
 jobs:
@@ -14,4 +14,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check sprite-studio/versions/v2/studio.js && node --check sprite-studio/versions/v2/art.js && node tools/test_sprite_studio.mjs && node tools/test_sprite_studio_v2.mjs
+      - run: node --check sprite-studio/versions/v2/studio.js && node --check sprite-studio/versions/v2/art.js && node tools/test_sprite_studio.mjs && node tools/test_sprite_studio_v2.mjs && node --check sprite-studio/versions/v3/studio.js && node tools/test_sprite_studio_v3.mjs
