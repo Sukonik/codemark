@@ -1,0 +1,1056 @@
+{
+ "brewery": {
+  "name": "Old Brewery",
+  "seller": "Bram, the retired brewer",
+  "cost": 60,
+  "input": {
+   "grain": 2
+  },
+  "output": {
+   "ale": 1
+  },
+  "minutesPerBatch": 60,
+  "capacity": 30,
+  "manager": {
+   "cost": 120,
+   "cutPct": 10,
+   "batchesPerDay": 8,
+   "name": "Hire a manager",
+   "desc": "Buys grain, runs the vats and sells the ale every dawn at market price. Takes 10% of the day's profit."
+  },
+  "staff": {
+   "cost": 50,
+   "max": 4,
+   "bonusPct": 10,
+   "name": "Hire staff",
+   "desc": "Each hand raises your sale price by 10%. Needs a manager. Up to 4."
+  },
+  "ownerXp": 5,
+  "handBrewXp": 20,
+  "upgrades": [
+   {
+    "id": "contract",
+    "name": "Tavern contract",
+    "cost": 40,
+    "desc": "Hilde buys every ale in your cellar at dawn, 6 gold each."
+   },
+   {
+    "id": "vats",
+    "name": "Second vat",
+    "cost": 80,
+    "desc": "Two batches brew at the same time."
+   }
+  ]
+ },
+ "shops": {
+  "store": {
+   "keeper": "Mara",
+   "greeting": "Logs, ore, grain, gel. If you dug it up, I'll buy it.",
+   "buys": [
+    "logs",
+    "ore",
+    "grain",
+    "gel"
+   ],
+   "sells": [
+    {
+     "id": "grainsack",
+     "name": "Sack of grain (5)",
+     "price": 12,
+     "give": {
+      "grain": 5
+     }
+    }
+   ]
+  },
+  "saltby_market": {
+   "keeper": "Jarek",
+   "greeting": "Rope, tar, salt. The harbor buys what the hills dig up.",
+   "buys": [
+    "logs",
+    "ore",
+    "grain",
+    "gel",
+    "sea_salt"
+   ],
+   "sells": [
+    {
+     "id": "grainsack",
+     "name": "Sack of grain (5)",
+     "price": 14,
+     "give": {
+      "grain": 5
+     }
+    },
+    {
+     "id": "saltpinch",
+     "name": "Sea salt (3)",
+     "price": 15,
+     "give": {
+      "sea_salt": 3
+     }
+    }
+   ]
+  },
+  "saltby_fish": {
+   "keeper": "Mina",
+   "greeting": "Fresh from the nets. Bring me whatever you pull out of the harbor.",
+   "buys": [
+    "mackerel",
+    "snapper",
+    "old_boot"
+   ],
+   "sells": []
+  },
+  "saltby_tavern": {
+   "keeper": "Dot",
+   "greeting": "Chowder's hot. Ale's cold. Bring me fish and salt and I'll cook it properly.",
+   "buys": [
+    "ale",
+    "sea_salt",
+    "grilled_mackerel",
+    "snapper_stew",
+    "salt_lemonade"
+   ],
+   "sells": [
+    {
+     "id": "chowder",
+     "name": "Fish chowder (full heal)",
+     "price": 8,
+     "heal": 999
+    },
+    {
+     "id": "lemonade",
+     "name": "Salted lemonade (no booze)",
+     "price": 4,
+     "give": {
+      "salt_lemonade": 1
+     }
+    },
+    {
+     "id": "pint",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    },
+    {
+     "id": "fishpie",
+     "name": "Harbor fish pie (full heal)",
+     "price": 9,
+     "heal": 999
+    },
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
+    }
+   ],
+   "kitchen": [
+    {
+     "id": "grilled_mackerel",
+     "name": "Grilled mackerel",
+     "level": 1,
+     "xp": 14,
+     "needs": {
+      "mackerel": 1,
+      "sea_salt": 1
+     },
+     "makes": {
+      "grilled_mackerel": 1
+     }
+    },
+    {
+     "id": "snapper_stew",
+     "name": "Snapper stew",
+     "level": 3,
+     "xp": 26,
+     "needs": {
+      "snapper": 1,
+      "sea_salt": 1,
+      "grain": 1
+     },
+     "makes": {
+      "snapper_stew": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A stool by the window",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room over the harbor",
+     "kind": "night",
+     "fee": 8,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "tavern": {
+   "keeper": "Hilde",
+   "greeting": "Sit, eat, and if you've got ale to sell, I'm buying.",
+   "buys": [
+    "ale",
+    "cider",
+    "mead"
+   ],
+   "sells": [
+    {
+     "id": "stew",
+     "name": "Hearty stew (full heal)",
+     "price": 5,
+     "heal": 999
+    },
+    {
+     "id": "pint",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    },
+    {
+     "id": "cider1",
+     "name": "Apple cider (no booze)",
+     "price": 3,
+     "give": {
+      "cider": 1
+     }
+    },
+    {
+     "id": "breakfast",
+     "name": "Hearty breakfast (full heal)",
+     "price": 6,
+     "heal": 999
+    },
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A chair by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A bed upstairs",
+     "kind": "night",
+     "fee": 8,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "cairn_yard": {
+   "keeper": "Orrin",
+   "greeting": "Stone and planks by the piece. The Yard is the Stonebound's, and the Stonebound pays its debts.",
+   "buys": [
+    "logs",
+    "ore",
+    "stone",
+    "plank"
+   ],
+   "sells": [
+    {
+     "id": "stone4",
+     "name": "Cut stone (4)",
+     "price": 26,
+     "give": {
+      "stone": 4
+     }
+    },
+    {
+     "id": "plank4",
+     "name": "Planks (4)",
+     "price": 22,
+     "give": {
+      "plank": 4
+     }
+    }
+   ]
+  },
+  "saltby_forge": {
+   "forge": true,
+   "keeper": "Jarek",
+   "greeting": "Every guild in the realm hangs its name on a blade. I make the blades. Bring coin."
+  },
+  "cairn_forge": {
+   "forge": true,
+   "keeper": "Dane",
+   "greeting": "Cairn steel takes a mean edge. Pick something and I will have it ready before you finish asking."
+  },
+  "cairn_tools": {
+   "keeper": "Dane",
+   "greeting": "Bring me a pick that can be mended. I'll tell you what a new one would have cost.",
+   "buys": [
+    "ore",
+    "logs",
+    "gel",
+    "stone"
+   ],
+   "sells": [
+    {
+     "id": "stone8",
+     "name": "Cut stone (8, second cut)",
+     "price": 44,
+     "give": {
+      "stone": 8
+     }
+    },
+    {
+     "id": "plank8",
+     "name": "Planks (8, reclaimed)",
+     "price": 38,
+     "give": {
+      "plank": 8
+     }
+    }
+   ]
+  },
+  "cairn_hive": {
+   "keeper": "Bo",
+   "greeting": "Mind the bees. They mind you back.",
+   "buys": [
+    "grain",
+    "honey",
+    "ale"
+   ],
+   "sells": [
+    {
+     "id": "honey1",
+     "name": "Amber honey",
+     "price": 12,
+     "give": {
+      "honey": 1
+     }
+    },
+    {
+     "id": "honey4",
+     "name": "Amber honey (4)",
+     "price": 42,
+     "give": {
+      "honey": 4
+     }
+    }
+   ]
+  },
+  "cairn_canteen": {
+   "keeper": "Mags",
+   "greeting": "Sit. Eat. Pay on the way out.",
+   "buys": [
+    "honey",
+    "miners_stew",
+    "grilled_mackerel",
+    "snapper_stew",
+    "shashlik"
+   ],
+   "sells": [
+    {
+     "id": "feast",
+     "name": "Miner's feast (full heal)",
+     "price": 10,
+     "heal": 999
+    }
+   ],
+   "kitchen": [
+    {
+     "id": "miners_stew",
+     "name": "Miner's stew (batch of 2)",
+     "level": 2,
+     "xp": 24,
+     "needs": {
+      "grain": 2,
+      "sea_salt": 1
+     },
+     "makes": {
+      "miners_stew": 2
+     }
+    }
+   ]
+  },
+  "cairn_inn": {
+   "keeper": "Mags",
+   "greeting": "Rooms and drink for a hundred miners, and one more won't hurt. Miners pay less, but I won't ask who is a miner.",
+   "buys": [
+    "ale",
+    "mead",
+    "honey_tea",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "pint",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    },
+    {
+     "id": "mead1",
+     "name": "Honey mead",
+     "price": 6,
+     "give": {
+      "mead": 1
+     }
+    },
+    {
+     "id": "tea1",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "minerpie",
+     "name": "Miner's pie (full heal)",
+     "price": 10,
+     "heal": 999
+    },
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A bench by the stove",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A cot in the back",
+     "kind": "night",
+     "fee": 6,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "cairn_dorm": {
+   "keeper": "Orrin",
+   "greeting": "Bunks for the Stonebound. Members sleep free. Anyone else pays the upkeep.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "night",
+     "name": "A bunk in the dormitory",
+     "kind": "night",
+     "fee": 3,
+     "freeFor": "stonebound",
+     "after": 18,
+     "blurb": "Sleep until 6 am. Free for Stonebound members, 3 gold for anyone else."
+    }
+   ]
+  },
+  "saltby_baths": {
+   "keeper": "Pell",
+   "greeting": "The water is as warm as I can ask it to be. Salt scrub is extra, and by that I mean mandatory.",
+   "buys": [
+    "sea_salt"
+   ],
+   "sells": [
+    {
+     "id": "lemonade",
+     "name": "Salted lemonade (no booze)",
+     "price": 4,
+     "give": {
+      "salt_lemonade": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "bath",
+     "name": "A hot salt bath",
+     "kind": "bath",
+     "fee": 4,
+     "blurb": "Soak for an hour. Heals fully and restores your mana."
+    }
+   ]
+  },
+  "harborwatch": {
+   "keeper": "Tamsin",
+   "greeting": "Cots in the back are free for anyone the Watch does not want to talk to. The kettle is free too.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A guard's cot",
+     "kind": "rest",
+     "fee": 0,
+     "free": true,
+     "blurb": "Rest an hour and heal fully. Free."
+    },
+    {
+     "id": "night",
+     "name": "The night cot",
+     "kind": "night",
+     "fee": 0,
+     "free": true,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Free. Open after 6 pm."
+    }
+   ]
+  },
+  "marisol_inn": {
+   "keeper": "Pearl",
+   "greeting": "Rooms by the water, stew by the stove. The mermaids sometimes hum along. Do not tip them.",
+   "buys": [
+    "ale",
+    "sea_salt",
+    "grilled_mackerel",
+    "snapper_stew",
+    "salt_lemonade",
+    "cider"
+   ],
+   "sells": [
+    {
+     "id": "stew",
+     "name": "Harbor stew (full heal)",
+     "price": 9,
+     "heal": 999
+    },
+    {
+     "id": "lemonade",
+     "name": "Salted lemonade (no booze)",
+     "price": 4,
+     "give": {
+      "salt_lemonade": 1
+     }
+    },
+    {
+     "id": "pint",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    },
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
+    }
+   ],
+   "kitchen": [
+    {
+     "id": "grilled_mackerel",
+     "name": "Grilled mackerel",
+     "level": 1,
+     "xp": 14,
+     "needs": {
+      "mackerel": 1,
+      "sea_salt": 1
+     },
+     "makes": {
+      "grilled_mackerel": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A hammock by the window",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room over the water",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "marisol_forge": {
+   "forge": true,
+   "keeper": "Jarek's cousin Ottoline",
+   "greeting": "Saltglass blades, tempered in the tide. Bring coin and a story."
+  },
+  "gloom_outpost": {
+   "keeper": "Dr. Brightwater",
+   "greeting": "Welcome to the Outpost. Mind the specimens, wipe your boots, and do not feed the pixy. We are studying how the Gloomwild works, and so far the answer is 'angrily'.",
+   "buys": [
+    "gel",
+    "ore",
+    "logs"
+   ],
+   "sells": [
+    {
+     "id": "o_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "o_stew",
+     "name": "Field stew (full heal)",
+     "price": 9,
+     "heal": 999
+    },
+    {
+     "id": "o_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A hammock under the awning",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "The hammock loft, torches lit",
+     "kind": "night",
+     "fee": 5,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "gloom_hut": {
+   "keeper": "Fern",
+   "greeting": "Hey, friend. Sit. Soak. The spring's warm, the hammock's free of bugs, mostly, and nobody here is in a hurry. That is the whole business model.",
+   "buys": [
+    "honey",
+    "logs"
+   ],
+   "sells": [
+    {
+     "id": "f_tea",
+     "name": "Leaf tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "f_salve",
+     "name": "Green salve (full heal)",
+     "price": 10,
+     "heal": 999
+    },
+    {
+     "id": "f_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "bath",
+     "name": "The spring pool",
+     "kind": "bath",
+     "fee": 6,
+     "blurb": "A long soak. Restores your mana."
+    },
+    {
+     "id": "night",
+     "name": "A hammock by the torches",
+     "kind": "night",
+     "fee": 4,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "gateway_inn": {
+   "keeper": "Hob Tallowick",
+   "greeting": "Welcome to the Last Lantern. Everyone who made it through the Rot gets the first bowl free of questions.",
+   "buys": [
+    "honey",
+    "logs",
+    "gel"
+   ],
+   "sells": [
+    {
+     "id": "gi_stew",
+     "name": "Road stew (full heal)",
+     "price": 9,
+     "heal": 999
+    },
+    {
+     "id": "gi_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "gi_ale",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot by the window",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room with a lantern",
+     "kind": "night",
+     "fee": 8,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    },
+    {
+     "id": "bath",
+     "name": "The gatehouse bath",
+     "kind": "bath",
+     "fee": 8,
+     "blurb": "A long soak. Restores your mana."
+    }
+   ]
+  },
+  "gateway_forge": {
+   "forge": true,
+   "keeper": "Wren Ashdown",
+   "greeting": "Rot-weave, spore charms and good steel. Everything here has survived the jungle, which is more than the last shipment did."
+  },
+  "dunmore_inn": {
+   "keeper": "Odo Brightwick",
+   "greeting": "Welcome to the Sleepless Hearth. We are open at every hour.",
+   "buys": [
+    "honey",
+    "logs",
+    "gel"
+   ],
+   "sells": [
+    {
+     "id": "di_stew",
+     "name": "Warden's stew (full heal)",
+     "price": 10,
+     "heal": 999
+    },
+    {
+     "id": "di_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "di_ale",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot by the hearth",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A quiet room",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    },
+    {
+     "id": "bath",
+     "name": "The fort bath",
+     "kind": "bath",
+     "fee": 8,
+     "blurb": "A long soak. Restores your mana."
+    }
+   ]
+  },
+  "dunmore_forge": {
+   "forge": true,
+   "keeper": "Ysolde Cray",
+   "greeting": "Fort steel for people who never sleep. Everything here is oiled, sharp and ready for a long watch."
+  },
+  "kingsreach_inn": {
+   "keeper": "Tobias Rennick",
+   "greeting": "Welcome to the Crowned Stag. Sit anywhere that is not reserved for a Caddell.",
+   "buys": [
+    "honey",
+    "logs",
+    "gel"
+   ],
+   "sells": [
+    {
+     "id": "ki_stew",
+     "name": "Stag stew (full heal)",
+     "price": 12,
+     "heal": 999
+    },
+    {
+     "id": "ki_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "ki_ale",
+     "name": "Pint of ale",
+     "price": 5,
+     "give": {
+      "ale": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A chair by the fire",
+     "kind": "rest",
+     "fee": 4,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room with a view",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    },
+    {
+     "id": "bath",
+     "name": "The royal bath",
+     "kind": "bath",
+     "fee": 10,
+     "blurb": "A long soak. Restores your mana."
+    }
+   ]
+  },
+  "kingsreach_forge": {
+   "forge": true,
+   "keeper": "Gwen Hartley",
+   "greeting": "Oathbound steel for people who swore something. Coats, charms and good blades, priced fairly."
+  },
+  "kingsreach_market": {
+   "keeper": "Corin Vale",
+   "greeting": "The Royal Market buys what Aldermark needs: honey, logs, grain and gel. Prices are the crown's, not mine.",
+   "buys": [
+    "honey",
+    "logs",
+    "grain",
+    "gel",
+    "ore",
+    "sea_salt"
+   ],
+   "sells": [
+    {
+     "id": "km_grain",
+     "name": "Sack of grain (5)",
+     "price": 13,
+     "give": {
+      "grain": 5
+     }
+    },
+    {
+     "id": "km_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    }
+   ]
+  }
+ },
+ "investments": [
+  {
+   "id": "fern_garden",
+   "npc": "fern",
+   "name": "Fern's Leaf Garden",
+   "cost": 240,
+   "daily": 8,
+   "blurb": "Medical plants, grown deep in the Gloomwild. Back him with 240 gold and he sends you 8 gold every morning.",
+   "pitch": [
+    "Okay, so, I grow leaf that closes wounds and calms bellyaches. People pay. The trouble is, I need a second trellis and a rain barrel and some very patient dirt.",
+    "Back me with 240 gold and I will send you 8 gold every single morning. Not a loan. A friendship with a dividend."
+   ],
+   "thanks": [
+    "Whoa. Okay. You are officially my favourite person this week. The trellis is going up tomorrow.",
+    "Look for the coins at dawn. If a coin is ever late, it is because a monkey stole it, and I will personally apologise to you."
+   ],
+   "later": "The garden is doing great. Eight coins a day, like we said. Tell the leaf I said hi."
+  }
+ ]
+}
