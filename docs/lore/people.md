@@ -33,9 +33,8 @@
 | Civic specialists and free stewards | 7 |
 | Oriomark terminal instructors | 3 |
 | Gloomwild (proposed, v0.11) | 4 |
-| Aldermark Gateway (proposed, v0.11.4) | 4 |
-| **People** | **288** |
-| **Everything** | **322** |
+| **People** | **284** |
+| **Everything** | **318** |
 
 ## Noble houses
 
@@ -478,12 +477,3 @@ Twelve guilds, one per weapon. Eight are led by women, four by men.
 | **Calla Ferreira** | The Gloomwild | Proposed medical researcher at the Research Outpost | Studies spore sickness; can travel as a medic who heals and clears poison | · |
 | **Odessa Lowell** | The Gloomwild | Proposed animal and mob researcher at the Research Outpost | Knows every beast's tell; can travel as a slingshot scout | · |
 | **Fern Delacroix** | The Gloomwild | Proposed herbalist who grows medical plants deep in the Gloomwild | Takes investors for his Leaf Garden and knows the road to Kingdom 1 | · |
-
-## Aldermark Gateway (proposed, v0.11.4) (4)
-
-| Name | Where | Who they are | What makes them unique | Teaches |
-|---|---|---|---|---|
-| **Captain Marguerite Voss** | Aldermark Gateway | Proposed gate captain who holds the gateway | Waits for Aldermark's gate to open | · |
-| **Hob Tallowick** | Aldermark Gateway | Proposed innkeeper of the Last Lantern | Keeps a lantern lit for people still in the Rot | · |
-| **Wren Ashdown** | Aldermark Gateway | Proposed armorer of the Gatehouse Armory | Sells Rot-weave coats, spore charms and steel | · |
-| **Pim Harrow** | Aldermark Gateway | Proposed retired toll keeper | Knows the river road and the 15 gold toll | · |

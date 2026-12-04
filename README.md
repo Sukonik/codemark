@@ -591,6 +591,7 @@ All names, numbers and lore here are DRAFT until Nate reviews them.
 - **New gear:** Rot-weave coat (armor), Spore charm (jewelry), Heartroot Staff, and the **Spore Ward** buff (less poison damage and less spore-air poison).
 - **The Rot Lullaby** (Music level 6) is a Ska song that calms small jungle mobs while you play it.
 - **Ines** now points to the nearest camp when you ask her for the route in the Gloomwild.
+- **Proposed residents (DRAFT, not in the lore registry yet):** Captain Marguerite Voss (gate keeper), Hob Tallowick (The Last Lantern), Wren Ashdown (Gatehouse Armory) and Pim Harrow (a gateway local).
 - **Saves:** new `gate` record (toll window, boss falls, drop given). Old saves load with it empty.
 - **Art direction:** the Rot Mother is drawn in the new **paper-cut** style (flat layered shapes, pale rim, soft drop shadow, no pixel outline). The project is moving away from pixel art; older beasts will move over in later slices.
 - **Not done:** sea mobs, a camp trader or bed, anything beyond the gate (Kingdom 1 stays closed).
