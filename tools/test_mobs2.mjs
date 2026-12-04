@@ -37,4 +37,12 @@ const K = D.followers.jungleKnock; assert.ok(K.chance > 0 && K.chance < 0.5 && K
 assert.ok(D.followers.followers.find(f => f.id === 'orrin').advice.some(a => a.place === 'gloomwilds') && D.followers.followers.find(f => f.id === 'ines').advice.some(a => a.place === 'gloomwilds'), 'jungle advice');
 // old saves gain the Bestiary
 const sv = JSON.parse(JSON.stringify(G.toPacket())); delete sv.state.bestiary; sv.state.rev = 5; G.setState(G.migrate ? G.migrate(sv.state) : sv.state); assert.deepEqual(G.S.bestiary, {});
+// v0.11.3: the Jellyspark Slime (Sprite Studio art)
+import { normalizeRecipe, FRAME, registerSprite } from '../sprite-studio/generator.js';
+const J = G.enemyDef('jellyspark_slime'), sl = G.enemyDef('slime');
+assert.equal(J.tier, 'epic'); assert.equal(J.damage, sl.damage * 3, 'three times a slime\'s damage'); assert.ok(J.speed > sl.speed && J.speed < sl.speed * 1.5, 'a little faster than a slime'); assert.ok(J.thunder && J.drop === 'gel');
+assert.equal(normalizeRecipe(J.studio.recipe).family, 'slime'); assert.equal(J.studio.recipe.seed, 71); assert.ok(J.studio.key.startsWith('studio_slime_71'));
+const js = W.spawns.find(s => s.enemy === 'jellyspark_slime'); assert.ok(js && js.near && js.rect[2] - js.rect[0] > 100, 'found almost anywhere on land'); assert.ok(js.rect[2] < 118, 'never over the sea');
+assert.ok(FRAME === 96 && typeof registerSprite === 'function');
+assert.ok(G.mobTraits(J).includes('crackles with thunder'));
 console.log('Mobs 2 tests passed: tiers on every mob, 4 new mobs, Bestiary, knock-outs and old saves.');

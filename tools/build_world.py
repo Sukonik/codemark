@@ -425,7 +425,8 @@ world = {
     "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS],
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 58, 31], "max": 7},
-        {"enemy": "orange_slime", "rect": [92, 37, 96, 43], "max": 3, "roam": 3},   # the hills road; they sometimes wander further
+        {"enemy": "orange_slime", "rect": [92, 37, 96, 43], "max": 3, "roam": 3},
+        {"enemy": "jellyspark_slime", "rect": [0, 0, 117, 143], "max": 2, "near": 640, "roam": 4, "respawnMin": 30},   # v0.11.3: an electric epic slime that turns up almost anywhere on land (never in a town)   # the hills road; they sometimes wander further
         {"enemy": "troll", "rect": [92, 36, 96, 49], "max": 1, "night": True, "cave": "troll_cave"},
         # the sea (v0.10): spawns happen on water only, and only while you are sailing nearby
         {"enemy": "foamy", "rect": [125, 3, 198, 74], "max": 6, "sea": True},

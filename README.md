@@ -41,7 +41,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.11.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.11.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.11.3** Jellyspark and Studio Sprites | 2026-12-04 | The first Sprite Studio sprite in the game: the electric Jellyspark Slime, an epic slime found almost anywhere | [Play](https://sukonik.github.io/codemark/versions/v0.11.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.3/m/) | COMMIT |
 | **v0.11.2** Mobs 2 | 2026-12-04 | Tiers on every mob, Vine Lurker, Rot Hound packs, Mire Archer, Bog Troll, knocked-out followers and the Bestiary | [Play](https://sukonik.github.io/codemark/versions/v0.11.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.2/m/) | [ec55d52](https://github.com/Sukonik/codemark/tree/ec55d52) |
 | **v0.11.1** Royal Field Sprites | 2026-12-04 | The 18 Gloomwild beasts redrawn with outlines, rim light and a proper monkey and centaur; mobs hop and lean as they move | [Play](https://sukonik.github.io/codemark/versions/v0.11.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.1/m/) | [2e87432](https://github.com/Sukonik/codemark/tree/2e87432) |
 | **v0.11** The Gloomwild | 2026-12-04 | A vast toxic jungle: 18 mobs, poison and the Filter Mask, 4 combat mark shrines, two inn huts, four new characters | [Play](https://sukonik.github.io/codemark/versions/v0.11/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11/m/) | [17e600b](https://github.com/Sukonik/codemark/tree/17e600b) |
@@ -64,6 +65,13 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.11.3 · Jellyspark and Studio Sprites
+
+<table><tr>
+<td><img src="docs/screenshots/v0.11.3/jellyspark.jpg" alt="The Jellyspark Slime attacks" width="420"></td>
+<td><img src="docs/screenshots/v0.11.3/jellyspark-phone.jpg" alt="Jellyspark on a phone" width="220"></td>
+</tr></table>
 
 ### v0.11.2 · Mobs 2
 
@@ -564,6 +572,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Jellyspark Slime and Studio sprites (v0.11.3)
+
+The **Jellyspark Slime** (DRAFT) is an epic, electric slime made with Sprite Studio. It turns up almost anywhere on land (never in towns), moves a little faster than a normal slime, hits for three times as much (6), shocks you and drains a little mana. It is the first mob drawn by the Studio: its recipe lives in `data/items.json` under `studio`, and the game plays its idle, walk and attack animations. See the [Sprite Studio guide](docs/sprite-studio-guide.md) to make more.
+
 ## Weapon badges (v0.10.5)
 
 Every weapon family has its own badge in the Crest Box (Menu > Hero > Crests, Combat Crests). Land the finishing blow on **25 foes** with a weapon to earn its badge: Swordhand, Greatblade, Twin Blades, Bowman, Staffbearer, Sparkcaller, Spearhead, Shieldwall, Axebearer, Hammerfall, Quiet Hand, Tidehand, Stone Slinger and Axe Thrower. Win 25 with each of the bow, slingshot and throwing axe for the **Ranger** badge. Kills by followers, spells and fists do not count, and counting starts from v0.10.5 (older saves start at zero). Burn kills count for the weapon that lit the fire.
@@ -610,7 +622,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.11.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.11.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -622,7 +634,7 @@ The [playable versions page](https://sukonik.github.io/codemark/versions/) recor
 | v0.8 | Mobs 1 & Weapons 3 | Four weapon tiers with unique buffs, chests, enemy drops, buzzstones and Enhancements, Buffs, the weapon wheel, armor and jewelry, the Troll and Orange Slimes, +10 health per guild, RAM and battery savers, one-job-per-key controls ([guide](docs/mobs-weapons-guide.md), [plan](docs/plans/v0.8-mobs-1-weapons-3.md)) | [#22](https://github.com/Sukonik/codemark/pull/22) |
 | v0.9 | Followers, Companions and Menus | Four followers with kinship and romance, a cleaner two-level menu on CodeMark Royal UI with one-tap Save and Load, the guild Armory, stronger super weapons | [#23](https://github.com/Sukonik/codemark/pull/23) |
 | v0.10 | Secret Treasure, Bards, Music, Islands and Boats | Purple secret boxes (1 to 2 per region) with secret weapons, the Ska Bard Guild and a playable music stage, the Turquesa Sea's three islands, build and sail a small boat | Built: [v0.10 guide](docs/v0.10-guide.md), [plan](docs/plans/v0.10-treasure-bards-islands-boats.md) |
-| v0.11, v0.11.1 (sprites), v0.11.2, v0.11.3 | The Gloomwild: the Toxic Jungle and Mobs 2 (one slice per release) | The Gloomwild, poison and spore hazards, six new mobs and a boss, buzzstone mining, a jungle road and a sea road to the first kingdom's gateway | Plan: [v0.11 plan](docs/plans/v0.11-toxic-jungle-mobs-2.md) |
+| v0.11, v0.11.1 (sprites), v0.11.2, v0.11.3 (Studio sprites), v0.11.4 | The Gloomwild: the Toxic Jungle and Mobs 2 (one slice per release) | The Gloomwild, poison and spore hazards, six new mobs and a boss, buzzstone mining, a jungle road and a sea road to the first kingdom's gateway | Plan: [v0.11 plan](docs/plans/v0.11-toxic-jungle-mobs-2.md) |
 | v1.0 | The Frontier | Cairn, gear, frontier progression and polish | [#7](https://github.com/Sukonik/codemark/pull/7) |
 | v1.1 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |
 

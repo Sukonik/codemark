@@ -19,7 +19,7 @@ It also adds a stub entry to versions/versions.json for you to fill in.
 import argparse, datetime, json, pathlib, re, shutil, subprocess, sys, tarfile, io
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-GAME_PATHS = ["index.html", "m", "css", "js", "data", "lib"]
+GAME_PATHS = ["index.html", "m", "css", "js", "data", "lib", "sprite-studio"]
 
 def sh(*a):
     return subprocess.run(a, cwd=ROOT, check=True, capture_output=True).stdout

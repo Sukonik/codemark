@@ -937,7 +937,7 @@ function runManager(b) {
 export function noteMob(id, field) { const b = (S.bestiary ||= {}); const r = (b[id] ||= { seen: false, kills: 0 }); if (field === 'kills') { r.kills++; r.seen = true; } else r.seen = true; }
 export const enemyTierLabel = t => D.items.enemyTiers?.[t] || 'Common';
 export function mobTraits(e) {
-  const t = []; if (e.poison) t.push('poisons'); if (e.lunge) t.push('lunges'); if (e.erratic) t.push('darts about'); if (e.pilfer) t.push('steals gold'); if (e.drain) t.push('drains mana');
+  const t = []; if (e.poison) t.push('poisons'); if (e.lunge) t.push('lunges'); if (e.erratic) t.push('darts about'); if (e.pilfer) t.push('steals gold'); if (e.drain) t.push('drains mana'); if (e.thunder) t.push('crackles with thunder');
   if (e.howl) t.push('howls'); if (e.web) t.push('webs you'); if (e.cause === 'bear') t.push('takes your food'); if (e.stomp) t.push('stomps'); if (e.ambush) t.push('ambushes and roots'); if (e.pack) t.push('hunts in packs');
   if (e.spit) t.push('spits globs'); if (e.regen) t.push('regenerates'); if (e.neutral) t.push('peaceful until hit'); if (e.hours) t.push('out at set hours'); return t;
 }
