@@ -438,7 +438,7 @@ world = {
             ("spore_slime", [GX0, GY0, GX1, GY1], 5), ("horned_beetle", [GX0, GY0, GX1, EDGE_END], 3), ("creepy_moth", [GX0, GY0, GX1, GY1], 3),
             ("goober_goblin", [GX0, EDGE_END + 1, GX1, GY1], 3), ("green_monkey", [GX0, GY0, GX1, GY1], 3), ("spider_monkey", [GX0, EDGE_END + 1, GX1, GY1], 3), ("jungle_dog", [GX0, GY0, GX1, GY1], 4), ("evil_pixy", [GX0, EDGE_END + 1, GX1, GY1], 2)]],
         *[{"enemy": e, "rect": [GX0, EDGE_END + 1, GX1, GY1], "max": n, "roam": 14, "near": 700, "respawnMin": 60} for (e, n) in
-            [("velociraptor", 2), ("saber_cat", 2), ("thornback_boar", 2), ("mire_crocodile", 1)]],
+            [("velociraptor", 2), ("saber_cat", 2), ("thornback_boar", 2), ("mire_crocodile", 1), ("vine_lurker", 3), ("rot_hound", 4), ("mire_archer", 2), ("bog_troll", 1)]],
         *[{"enemy": e, "rect": [max(GX0, m[0] - 16), max(GY0, m[1] - 16), min(GX1, m[0] + 16), min(GY1, m[1] + 16)], "max": 1, "roam": 6, "cave": cv, "hours": hrs, "respawnMin": 300}
           for (e, cv, hrs) in [("dire_wolf", "fang_den", [18, 6]), ("grand_spider", "silk_hollow", [20, 5]), ("black_bear", "bear_hollow", [4, 11]),
                                ("jungle_centaur", "glade_gate", [10, 17]), ("mossback_ogre", "mossback_rock", [12, 19]), ("canopy_wyvern", "canopy_crag", [15, 21])]

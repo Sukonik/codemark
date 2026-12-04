@@ -328,6 +328,7 @@ export function makeJungle(scene) {
 const BEASTS = {
   spore_slime: ['blob', '#8f74b8', '#d4e58a', 30, 26], horned_beetle: ['beetle', '#3a4a6a', '#d9c48a', 34, 26], creepy_moth: ['moth', '#b8a4c9', '#5a3a6a', 32, 28],
   goober_goblin: ['goblin', '#a6b84e', '#c0763a', 30, 36], jungle_dog: ['dog', '#8a6a3a', '#d9c48a', 38, 28], evil_pixy: ['pixy', '#c8709c', '#a8dce8', 24, 30],
+  vine_lurker: ['lurker', '#4f7a3a', '#c9d96a', 44, 40], rot_hound: ['dog', '#6a4a52', '#b8985a', 40, 30], mire_archer: ['archer', '#6d7a46', '#e0c86a', 46, 40], bog_troll: ['ogre', '#5f6e52', '#7a5a3a', 64, 68],
   green_monkey: ['monkey', '#93b04a', '#eadfae', 34, 40], spider_monkey: ['monkey', '#6b4a36', '#b8805a', 38, 44],
   velociraptor: ['raptor', '#86994a', '#e0b84a', 52, 44], saber_cat: ['cat', '#c8903a', '#f4eadb', 54, 38], thornback_boar: ['boar', '#6a4a3a', '#e8e0c8', 54, 38], mire_crocodile: ['croc', '#6d7a46', '#d9d29a', 62, 30],
   dire_wolf: ['dog', '#4a4f5a', '#c8d2e0', 66, 50], grand_spider: ['spider', '#2a2a32', '#c0302a', 68, 46], black_bear: ['bear', '#2a2420', '#c0a070', 66, 58],
@@ -364,6 +365,17 @@ export function makeBeasts(scene) {
       ellipse(ctx, cx, by - 15, 8.5, 10 + L / 2, c); ellipse(ctx, cx, by - 13, 5, 7, a);
       circle(ctx, cx - 10, by - 31 - L / 2, 4.4, c); circle(ctx, cx + 10, by - 31 - L / 2, 4.4, c); circle(ctx, cx - 10, by - 31 - L / 2, 2.2, a); circle(ctx, cx + 10, by - 31 - L / 2, 2.2, a);
       circle(ctx, cx, by - 28 - L / 2, 8.4, c); ellipse(ctx, cx, by - 26 - L / 2, 6, 5.2, a); eyes(cx, by - 30 - L / 2, '#fff', 1.7); ctx.fillStyle = '#2a1a12'; ctx.fillRect(cx - 1.2, by - 25 - L / 2, 2.4, 1.6);
+    }
+    else if (kind === 'lurker') {   // a mound of vines with a hungry mouth; it sits still until you step close
+      ellipse(ctx, cx, by - 6, 18, 8, '#3a5a2a');
+      [[-14, -26, -8], [14, -28, 8], [0, -34, 0], [-20, -14, -14], [20, -14, 14]].forEach(([x, y, k]) => { ctx.strokeStyle = c; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx + x * 0.4, by - 8); ctx.quadraticCurveTo(cx + x + k, by + y * 0.5, cx + x, by + y); ctx.stroke(); circle(ctx, cx + x, by + y, 2.4, a); });
+      ellipse(ctx, cx, by - 16, 11, 9, '#2a3a22'); ellipse(ctx, cx, by - 14, 8, 5.5, '#7a2a3a'); ctx.fillStyle = '#f4efe0'; for (let t = -3; t <= 3; t++) { ctx.beginPath(); ctx.moveTo(cx + t * 2.4 - 1, by - 19); ctx.lineTo(cx + t * 2.4, by - 15); ctx.lineTo(cx + t * 2.4 + 1, by - 19); ctx.fill(); }
+      circle(ctx, cx - 6, by - 23, 2, '#e8f06a'); circle(ctx, cx + 6, by - 23, 2, '#e8f06a');
+    }
+    else if (kind === 'archer') {   // a bog lizard with a swollen throat sac, for spitting
+      ellipse(ctx, cx - 2, by - 12, 14, 9, c); line(cx - 14, by - 10, cx - 24, by - 4, c, 5); [-8, 6].forEach(x => { line(cx + x, by - 5, cx + x - 2, by + 2, c, 4); ellipse(ctx, cx + x - 2, by + 3, 4, 1.8, c); });
+      circle(ctx, cx + 14, by - 20, 7, c); ellipse(ctx, cx + 20, by - 18, 6, 4, c); circle(ctx, cx + 12, by - 26, 2.6, '#f4efe0'); circle(ctx, cx + 17, by - 25, 2.6, '#f4efe0'); circle(ctx, cx + 12, by - 26, 1.2, '#111'); circle(ctx, cx + 17, by - 25, 1.2, '#111');
+      circle(ctx, cx + 12, by - 11, 6.5, a); circle(ctx, cx + 10, by - 13, 2, 'rgba(255,255,255,.5)'); ctx.fillStyle = '#3a4a2a'; for (let t = 0; t < 4; t++) ctx.fillRect(cx - 12 + t * 5, by - 21, 2, 3);
     }
     else if (kind === 'dog') { ellipse(ctx, cx - 2, by - 12, w * 0.3, h * 0.2, c); circle(ctx, cx + w * 0.3, by - 17, h * 0.15, c); ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(cx + w * 0.3 - 4, by - 17 - h * 0.15); ctx.lineTo(cx + w * 0.3, by - 17 - h * 0.3); ctx.lineTo(cx + w * 0.3 + 4, by - 17 - h * 0.15); ctx.fill(); line(cx - w * 0.3, by - 14, cx - w * 0.42, by - 22, c, 4); [-0.2, -0.05, 0.12, 0.24].forEach(f => line(cx + w * f, by - 6, cx + w * f, by + 2, c, 4)); ctx.fillStyle = a; ctx.fillRect(cx + w * 0.3 + 3, by - 15, 5, 3); circle(ctx, cx + w * 0.3 + 1, by - 19, 1.6, '#ffdd55'); }
     else if (kind === 'pixy') { ctx.fillStyle = 'rgba(159,232,255,.7)'; ctx.beginPath(); ctx.ellipse(cx - 8, by - 18, 8, 5, -0.6, 0, 7); ctx.ellipse(cx + 8, by - 18, 8, 5, 0.6, 0, 7); ctx.fill(); ellipse(ctx, cx, by - 10, 4, 7, c); circle(ctx, cx, by - 19, 5, '#f4d9c4'); eyes(cx, by - 19, '#fff', 1.4); ctx.fillStyle = '#7a2a9a'; ctx.beginPath(); ctx.moveTo(cx - 4, by - 22); ctx.lineTo(cx, by - 31); ctx.lineTo(cx + 4, by - 22); ctx.fill(); circle(ctx, cx + 9, by - 6, 2.5, a); }

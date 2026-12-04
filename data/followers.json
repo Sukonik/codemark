@@ -173,6 +173,11 @@
     {
      "on": "night",
      "text": "Never frame a roof in the dark. Save the work for morning."
+    },
+    {
+     "on": "place",
+     "place": "gloomwilds",
+     "text": "Vines and jungle trees give plenty of logs. Cut them, but watch the ground. Some of that green is alive."
     }
    ],
    "buffName": "Stonebound Bond",
@@ -272,6 +277,11 @@
     {
      "on": "night",
      "text": "Night travel is for people with lamps and bad ideas. We have a lamp."
+    },
+    {
+     "on": "place",
+     "place": "gloomwilds",
+     "text": "Camps and huts are marked on the road. Rest there when poisoned or hurt. The big gate is far south, along the winding stone."
     }
    ],
    "buffName": "Wayfinder Bond",
@@ -610,5 +620,10 @@
    "name": "Not at all",
    "text": "Silent. No chatter, no tips, no Talk button."
   }
- ]
+ ],
+ "jungleKnock": {
+  "chance": 0.18,
+  "ms": 90000,
+  "note": "Combat followers and medics can be knocked out by jungle mobs. They never die. They get up at a camp, hut or town, or after a while."
+ }
 }

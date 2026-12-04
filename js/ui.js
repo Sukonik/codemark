@@ -495,6 +495,17 @@ export function openPathChoice() {
   }]);
 }
 
+function renderBestiary() {
+  const E = G.D.items.enemies, B = G.S.bestiary || {}, ids = Object.keys(E).filter(k => !E[k].like || true);
+  const seen = ids.filter(k => B[k]?.seen).length;
+  const rows = ids.map(k => {
+    const e = G.enemyDef(k), r = B[k];
+    if (!r?.seen) return `<li class="row"><span class="grow"><b>???</b><small>Not seen yet</small></span></li>`;
+    const tr = G.mobTraits(e);
+    return `<li class="row"><span class="grow"><b>${esc(e.name)}</b> <span class="r-badge">${esc(G.enemyTierLabel(e.tier))}</span><br><small>Health ${e.hp} · hits for ${e.damage} · beaten ${r.kills} time${r.kills === 1 ? '' : 's'}${tr.length ? '<br>' + esc(tr.join(', ')) : ''}${e.jungle ? '<br>Lives in the Gloomwild' : e.sea ? '<br>Lives at sea' : ''}</small></span></li>`;
+  }).join('');
+  return `<p>Everything you have met is written down here. Seen ${seen} of ${ids.length}.</p><ul class="list">${rows}</ul>`;
+}
 export function openInvest(id) {
   const i = G.investments().find(x => x.id === id); if (!i) return;
   openSheet(i.name, [{
@@ -541,7 +552,7 @@ export function hotkey(r) {
 const MENU = [
   { id: 'hero', label: 'Hero', pages: ['skills', 'crest', 'profile', 'music', 'lamp'] },
   { id: 'gear', label: 'Gear', pages: ['bag', 'weapons', 'enh', 'buffs'] },
-  { id: 'world', label: 'World', pages: ['quests', 'land', 'guilds', 'log'] },
+  { id: 'world', label: 'World', pages: ['quests', 'land', 'guilds', 'bestiary', 'log'] },
   { id: 'people', label: 'People', pages: ['followers', 'companions', 'markbook'] },
   { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
   { id: 'save', label: 'Save', pages: ['save'] },
@@ -560,6 +571,7 @@ export function openMenu(active) {
     { id: 'quests', label: 'Quests', render: renderQuests },
     { id: 'land', label: 'Land', render: renderLand, bind: bindLand },
     { id: 'guilds', label: 'Guilds', render: renderGuilds },
+    { id: 'bestiary', label: 'Bestiary', render: renderBestiary },
     { id: 'log', label: 'Log', render: renderLog },
     { id: 'followers', label: 'Followers', render: renderFollowers, bind: bindFollowers, on: G.followersOn() },
     { id: 'companions', label: 'Companions', render: renderCompanions, bind: bindCompanions, on: jd },

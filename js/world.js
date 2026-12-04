@@ -337,7 +337,7 @@ export class WorldScene extends Phaser.Scene {
 
     this.updateResources(time);
     this.updateSlimes(dt, time, delta);
-    this.updateBarrier(time);
+    this.updateBarrier(time); this.updateGlobs(dt, time);
     this.updateFollowers(time);
     this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.syncSprites(time);
@@ -396,7 +396,13 @@ export class WorldScene extends Phaser.Scene {
         const key = cfg.sprite || (sp.enemy === 'troll' ? 'troll' : 'slime');
         const s = this.add.image(x, y, key).setOrigin(0.5, 0.9).setAlpha(0);
         this.tweens.add({ targets: s, alpha: 1, duration: 500 });
-        this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0 });
+        this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, hidden: !!cfg.ambush, packSide: Math.random() < 0.5 ? 1 : -1 });
+        if (cfg.ambush) s.setAlpha(0.5);
+        if (cfg.pack) for (let k = 0; k < 2 && n + 1 + k < sp.max; k++) {                              // hounds arrive in packs of three
+          const px = x + (k ? 26 : -26), py = y + 10; if (!this.free(px, py, 10, 8)) continue;
+          const s2 = this.add.image(px, py, key).setOrigin(0.5, 0.9);
+          this.slimes.push({ kind: sp.enemy, cfg, sp, x: px, y: py, s: s2, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, packSide: k ? -1 : 1 });
+        }
         break;
       }
     }
@@ -418,6 +424,8 @@ export class WorldScene extends Phaser.Scene {
       const stunned = time < sl.stunUntil, calm = G.nowMin() < (sl.calmUntil || 0), slow = time < (sl.slowUntil || 0) ? 0.4 : 1;
       if (cfg.sea) { if (this.seaMob(sl, i, dt, time, delta, d, stunned, calm)) continue; else continue; }
       if (sl.shock && time >= sl.shock.next) { sl.shock.next = time + sl.shock.every; sl.shock.n--; this.float(sl.x, sl.y - 36, '⚡', '#ffe46a'); this.hurtSlime(sl, sl.shock.dmg); if (sl.shock.n <= 0) sl.shock = null; if (sl.hp <= 0) continue; }
+      if (cfg.regen && sl.hp < cfg.hp && time - (sl.hurtAt || 0) > cfg.regen.idleMs && time > (sl.regenAt || 0)) { sl.regenAt = time + cfg.regen.every; sl.hp = Math.min(cfg.hp, sl.hp + cfg.regen.amount); this.float(sl.x, sl.y - 70, `+${cfg.regen.amount}`, '#8fe05a'); }
+      if (d < 280 && !sl.noted) { sl.noted = true; G.noteMob(sl.kind, 'seen'); }
       if (sl.windUntil && time >= sl.windUntil) { sl.windUntil = 0; sl.lungeUntil = time + cfg.lunge.ms; }
       if (!stunned && !sl.leaving && !calm && cfg.jungle) this.mobSkills(sl, cfg, d, time);
       let spd = cfg.speed;
@@ -431,8 +439,18 @@ export class WorldScene extends Phaser.Scene {
         const [x0, y0, x1, y1] = sp.rect, roam = sp.roam || 0;
         const out = sl.x < (x0 - roam) * T || sl.x > (x1 + roam + 1) * T || sl.y < (y0 - roam) * T || sl.y > (y1 + roam + 1) * T;
         if (time < (sl.spookUntil || 0)) { vx = -(S.pos.x - sl.x) / d; vy = -(S.pos.y - sl.y) / d; spd *= 1.25; }          // thunder: spooked foes run
+        else if (sl.hidden) { /* a lurker sits still until you come close */ }
         else if (time < (sl.windUntil || 0)) { /* winding up: stand and flash */ }
         else if (time < (sl.lungeUntil || 0)) { vx = sl.lx; vy = sl.ly; spd *= cfg.lunge.mult; }                     // the dash runs straight along its locked line
+        else if (!calm && d < aggro && can && !out && cfg.spit) {                                         // archers keep their distance and strafe while they spit
+          const tx = (S.pos.x - sl.x) / d, ty = (S.pos.y - sl.y) / d;
+          if (d < cfg.spit.keep) { vx = -tx; vy = -ty; } else if (d > cfg.spit.range * 0.9) { vx = tx; vy = ty; } else { vx = -ty * sl.packSide * 0.5; vy = tx * sl.packSide * 0.5; }
+        }
+        else if (!calm && d < aggro && can && !out && cfg.pack) {                                          // hounds circle, spread apart, then dash in
+          const tx = (S.pos.x - sl.x) / d, ty = (S.pos.y - sl.y) / d, near = d < cfg.pack.keep + 50;
+          vx = tx * (near ? 0.1 : 0.7) - ty * sl.packSide * 0.8; vy = ty * (near ? 0.1 : 0.7) + tx * sl.packSide * 0.8;
+          for (const o of this.slimes) if (o !== sl && o.kind === sl.kind) { const od = Math.hypot(o.x - sl.x, o.y - sl.y); if (od > 0 && od < cfg.pack.spread) { vx += (sl.x - o.x) / od * 1.4; vy += (sl.y - o.y) / od * 1.4; } }
+        }
         else if (!calm && d < aggro && can && !out) { vx = (S.pos.x - sl.x) / d; vy = (S.pos.y - sl.y) / d; if (cfg.erratic) { const a = time / 230 + sl.x * 0.37; vx += Math.cos(a) * cfg.erratic; vy += Math.sin(a * 1.3) * cfg.erratic; } }
         else if (out) { const mx = (x0 + x1 + 1) * T / 2, my = (y0 + y1 + 1) * T / 2, dm = Math.hypot(mx - sl.x, my - sl.y) || 1; vx = (mx - sl.x) / dm * 0.6; vy = (my - sl.y) / dm * 0.6; }
         else {
@@ -471,6 +489,7 @@ export class WorldScene extends Phaser.Scene {
     if (cfg.drain) { const m = Math.min(S.mana, cfg.drain); if (m > 0) { S.mana -= m; refreshMana(); this.float(S.pos.x - 12, S.pos.y - 52, `-${m} mana`, '#c9a0ff'); } }
     if (cfg.pilfer) { const n = Math.min(S.gold, cfg.pilfer[0] + Math.floor(Math.random() * (cfg.pilfer[1] - cfg.pilfer[0] + 1))); if (n > 0) { S.gold -= n; sl.pilfered = (sl.pilfered || 0) + n; this.float(S.pos.x, S.pos.y - 58, `-${n} gold`, '#ffd36a'); G.S.stats && refreshHud(); } }
     refreshHud();
+    if (cfg.jungle) this.followerKnock();
     if (S.hp <= 0) { this.faint(cfg.cause); }
   }
   removeMob(sl, i = this.slimes.indexOf(sl)) { if (i >= 0) this.slimes.splice(i, 1); this.tweens.killTweensOf(sl.s); sl.s.destroy(); }
@@ -771,7 +790,7 @@ export class WorldScene extends Phaser.Scene {
   hurtSlime(sl, dmg, kx = 0, ky = 0) {
     if (sl.hp <= 0) return;
     const cfg = sl.cfg, S = G.S;
-    sl.hp -= dmg; if (sl.cfg.neutral || sl.cfg.provokes) { sl.provoked = true; if (sl.cfg.neutral && !G.S.tips.mermaidWarn) { G.S.tips.mermaidWarn = 1; lumen('Mermaids are peaceful until you hit them. If one knocks you out, it keeps part of your gold.', 7000); } }
+    sl.hurtAt = this.time.now; sl.hp -= dmg; if (sl.cfg.neutral || sl.cfg.provokes) { sl.provoked = true; if (sl.cfg.neutral && !G.S.tips.mermaidWarn) { G.S.tips.mermaidWarn = 1; lumen('Mermaids are peaceful until you hit them. If one knocks you out, it keeps part of your gold.', 7000); } }
     this.float(sl.x, sl.y - (sl.kind === 'troll' ? 44 : sl.cfg.big ? 70 : 26), '-' + dmg, '#fff');
     if (kx || ky) this.moveBody(sl, kx, ky);
     sl.s.setTintFill(0xffffff); this.time.delayedCall(90, () => { if (sl.s.active) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); } });
@@ -779,7 +798,7 @@ export class WorldScene extends Phaser.Scene {
       const i = this.slimes.indexOf(sl); if (i >= 0) this.slimes.splice(i, 1);
       this.tweens.killTweensOf(sl.s);
       this.tweens.add({ targets: sl.s, alpha: 0, scaleY: 0.2, duration: 220, onComplete: () => sl.s.destroy() });
-      G.countWeaponKill(sl.by);
+      G.noteMob(sl.kind, 'kills'); G.countWeaponKill(sl.by);
       if (sl.pilfered) { S.gold += sl.pilfered; this.float(sl.x, sl.y - 58, `+${sl.pilfered} gold back`, '#ffd36a'); }
       if (sl.sp?.respawnMin) sl.sp.coolUntil = G.nowMin() + sl.sp.respawnMin;
       const k = S.stats.kills; k[sl.kind] = (k[sl.kind] || 0) + 1; if (cfg.like) k[cfg.like] = (k[cfg.like] || 0) + 1;   // orange slimes count as slimes too
@@ -885,6 +904,18 @@ export class WorldScene extends Phaser.Scene {
   // Telegraphed skills: every one shows a warning first ('!', a ring, a flash) and none of them kill outright.
   mobSkills(sl, cfg, d, time) {
     const S = G.S;
+    if (cfg.ambush) {                                                                                   // the Vine Lurker wakes when you step close, and sleeps again when you leave
+      if (sl.hidden && d < cfg.ambush.trigger) { sl.hidden = false; sl.s.setAlpha(1); this.float(sl.x, sl.y - 50, 'AMBUSH!', '#ffd36a'); if (!S.tips.lurkerWarn) { S.tips.lurkerWarn = 1; lumen('Some of that green is alive. A Vine Lurker sits still until you walk close, then lunges and roots you. Tug free with the action button.', 7000); } }
+      else if (!sl.hidden && d > cfg.ambush.hideBeyond) { sl.hidden = true; sl.s.setAlpha(0.5); }
+      if (sl.hidden) return;
+    }
+    if (cfg.root && d < 36 && time > (sl.rootAt || 0) && time >= this.webUntil) { sl.rootAt = time + cfg.root.cd; this.webUntil = time + cfg.root.secs * 1000; this.float(S.pos.x, S.pos.y - 52, 'rooted! tug free', '#9fe86a'); }
+    if (cfg.spit && d < cfg.spit.range && time > (sl.spitAt || 0) && (this.globs ||= []).length < 6) {  // a slow glob you can step out of; at most six fly at once
+      sl.spitAt = time + cfg.spit.every; const a = Math.atan2(S.pos.y - 14 - sl.y, S.pos.x - sl.x);
+      const g = this.add.circle(sl.x, sl.y - 22, 5, 0x9be04a).setStrokeStyle(2, 0x3a5a1a).setDepth(7000);
+      this.globs.push({ g, vx: Math.cos(a) * cfg.spit.speed, vy: Math.sin(a) * cfg.spit.speed, until: time + cfg.spit.ttl, cfg, sl });
+      this.float(sl.x, sl.y - 50, 'spit!', '#c9f08a');
+    }
     if (cfg.lunge && d < cfg.lunge.range && d > 30 && time > (sl.lungeAt || 0) && time >= (sl.lungeUntil || 0) && !sl.windUntil) {
       sl.windUntil = time + cfg.lunge.windup; sl.lungeAt = time + cfg.lunge.windup + cfg.lunge.cd; sl.lx = (S.pos.x - sl.x) / d; sl.ly = (S.pos.y - sl.y) / d;
       this.float(sl.x, sl.y - (cfg.big ? 74 : 44), '!', '#ffd36a');
@@ -926,6 +957,16 @@ export class WorldScene extends Phaser.Scene {
     }
     if (S.status.poison > 0 && G.townOfTile(tx, ty)) { G.curePoison(); toast('The fire and clean air clear your poison.', 'good'); }
     if (S.status.poison > 0 && ++this.poisonAcc >= 2) { this.poisonAcc = 0; const d = G.poisonTick(); this.float(S.pos.x, S.pos.y - 44, d ? '-1' : 'resisted', '#8fe05a'); refreshHud(); }
+  }
+  updateGlobs(dt, time) {
+    const gl = this.globs; if (!gl || !gl.length) return; const S = G.S;
+    for (let i = gl.length - 1; i >= 0; i--) {
+      const o = gl[i]; o.g.x += o.vx * dt; o.g.y += o.vy * dt;
+      if (Math.hypot(o.g.x - S.pos.x, o.g.y - (S.pos.y - 14)) < 14) {
+        this.hitPlayer(o.sl, { ...o.cfg, damage: o.cfg.spit.damage, poison: o.cfg.spit.poison, lunge: null }); o.g.destroy(); gl.splice(i, 1); continue;
+      }
+      if (time > o.until || !this.free(o.g.x, o.g.y, 2, 2)) { o.g.destroy(); gl.splice(i, 1); }
+    }
   }
   updateBarrier(time) {
     const b = this.barrier; if (!b) return;
@@ -1078,7 +1119,8 @@ export class WorldScene extends Phaser.Scene {
           if (Math.abs(dx) > 2) n.s.setFlipX(dx < 0);
         }
         const bob = n.walking && time - n.walking < 120 ? Math.abs(Math.sin(time / 90)) * 2 : 0;
-        n.s.setPosition(n.fx, n.fy - bob).setDepth(n.fy).setVisible(true);
+        if (n.downUntil && (time > n.downUntil || G.townOfTile(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)))) { n.downUntil = 0; this.float(n.s.x, n.s.y - 50, 'back on their feet', '#9be39b'); }
+        n.s.setPosition(n.fx, n.fy - bob).setDepth(n.fy).setVisible(true).setAlpha(n.downUntil ? 0.45 : 1);
         if (n.wpn) n.wpn.setPosition(n.s.x + (n.s.flipX ? -15 : 15), n.s.y - 6).setDepth(n.s.y + 1).setVisible(true).setFlipX(n.s.flipX);
         if (def.role === 'combat') this.followerFight(n, def, time);
         if (def.heal) this.followerHeal(n, def, time);
@@ -1096,7 +1138,16 @@ export class WorldScene extends Phaser.Scene {
       }
     }
   }
-  followerHeal(n, def, time) {                                       // a medic patches you up now and then and clears poison
+  followerKnock() {                                                  // jungle hits can knock out a fighter or medic; they never die
+    const K = G.D.followers.jungleKnock || { chance: 0.18, ms: 90000 };
+    if (Math.random() > K.chance) return;
+    const pool = this.npcs.filter(n => G.partyIds().includes(n.id) && ['combat', 'medic'].includes(G.followerDef(n.id)?.role) && !n.downUntil);
+    const n = pool[Math.floor(Math.random() * pool.length)]; if (!n) return;
+    n.downUntil = this.time.now + K.ms; this.float(n.s.x, n.s.y - 50, 'knocked out', '#ffb3a6');
+    if (!G.S.tips.knockWarn) { G.S.tips.knockWarn = 1; lumen(`${n.name.split(' ')[0]} is knocked out. They never die: they get up at a camp, hut or town, or after a while.`, 7000); }
+  }
+  followerHeal(n, def, time) {
+    if (n.downUntil) return;                                       // a medic patches you up now and then and clears poison
     if (time < (n.healAt || 0)) return;
     const S = G.S; if (S.hp >= S.maxHp && !(S.status?.poison > 0)) return;
     n.healAt = time + def.heal.everyMs;
@@ -1104,7 +1155,7 @@ export class WorldScene extends Phaser.Scene {
     if (S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + def.heal.amount); this.float(n.s.x, n.s.y - 50, `+${def.heal.amount} hp`, '#9be39b'); refreshHud(); }
   }
   followerFight(n, def, time) {
-    if (time < (n.hitAt || 0)) return;
+    if (n.downUntil || time < (n.hitAt || 0)) return;
     let best = null, bd = 90;
     for (const sl of this.slimes) { if (sl.hp <= 0) continue; const d = Math.hypot(sl.x - n.s.x, sl.y - n.s.y); if (d < bd) { bd = d; best = sl; } }
     if (!best) return;

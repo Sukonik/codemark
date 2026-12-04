@@ -400,12 +400,14 @@
       "w": 5
      }
     ]
-   }
+   },
+   "tier": "weak"
   },
   "orange_slime": {
    "like": "slime",
    "name": "Orange slime",
-   "sprite": "slime_orange"
+   "sprite": "slime_orange",
+   "tier": "weak"
   },
   "troll": {
    "name": "Troll",
@@ -431,13 +433,15 @@
       "w": 20
      }
     ]
-   }
+   },
+   "tier": "epic"
   },
   "foamy": {
    "like": "slime",
    "name": "Foamy",
    "sprite": "foamy",
-   "sea": true
+   "sea": true,
+   "tier": "weak"
   },
   "sea_serpent": {
    "like": "troll",
@@ -450,7 +454,8 @@
     18,
     6
    ],
-   "hidesByDay": true
+   "hidesByDay": true,
+   "tier": "epic"
   },
   "mermaid": {
    "name": "Mermaid",
@@ -477,7 +482,8 @@
       "w": 40
      }
     ]
-   }
+   },
+   "tier": "weak"
   },
   "kraken": {
    "name": "Giant Kraken",
@@ -510,7 +516,8 @@
       "w": 40
      }
     ]
-   }
+   },
+   "tier": "super"
   },
   "spore_slime": {
    "name": "Spore Slime",
@@ -1141,6 +1148,193 @@
      }
     ]
    }
+  },
+  "vine_lurker": {
+   "name": "Vine Lurker",
+   "sprite": "vine_lurker",
+   "tier": "epic",
+   "hp": 30,
+   "damage": 5,
+   "speed": 40,
+   "xp": 120,
+   "aggro": 0,
+   "hitMs": 1300,
+   "jungle": true,
+   "poison": 1,
+   "ambush": {
+    "trigger": 105,
+    "hideBeyond": 300
+   },
+   "lunge": {
+    "range": 105,
+    "windup": 260,
+    "ms": 380,
+    "mult": 5,
+    "cd": 4000
+   },
+   "root": {
+    "secs": 1.8,
+    "cd": 6000
+   },
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 15
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "buzzstone",
+      "w": 10
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "rot_hound": {
+   "name": "Rot Hound",
+   "sprite": "rot_hound",
+   "tier": "epic",
+   "hp": 16,
+   "damage": 4,
+   "speed": 68,
+   "xp": 70,
+   "aggro": 200,
+   "hitMs": 1000,
+   "jungle": true,
+   "poison": 1,
+   "pack": {
+    "keep": 70,
+    "spread": 30
+   },
+   "lunge": {
+    "range": 120,
+    "windup": 200,
+    "ms": 300,
+    "mult": 2.8,
+    "cd": 2600
+   },
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 15
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "buzzstone",
+      "w": 10
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "mire_archer": {
+   "name": "Mire Archer",
+   "sprite": "mire_archer",
+   "tier": "epic",
+   "hp": 18,
+   "damage": 3,
+   "speed": 42,
+   "xp": 85,
+   "aggro": 280,
+   "hitMs": 1400,
+   "jungle": true,
+   "spit": {
+    "range": 270,
+    "keep": 150,
+    "every": 2600,
+    "speed": 150,
+    "damage": 3,
+    "ttl": 2000,
+    "poison": 2
+   },
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 15
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "buzzstone",
+      "w": 10
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "bog_troll": {
+   "name": "Bog Troll",
+   "sprite": "bog_troll",
+   "tier": "epic",
+   "hp": 60,
+   "damage": 10,
+   "speed": 36,
+   "xp": 220,
+   "aggro": 170,
+   "hitMs": 1700,
+   "jungle": true,
+   "big": true,
+   "regen": {
+    "idleMs": 4000,
+    "every": 1500,
+    "amount": 3
+   },
+   "stomp": {
+    "radius": 70,
+    "every": 9000,
+    "warn": 700,
+    "damage": 8
+   },
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 15
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "buzzstone",
+      "w": 10
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
   }
+ },
+ "enemyTiers": {
+  "weak": "Weak",
+  "common": "Common",
+  "epic": "Strong",
+  "super": "Boss-class"
  }
 }
