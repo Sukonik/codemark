@@ -878,6 +878,68 @@
    "forge": true,
    "keeper": "Wren Ashdown",
    "greeting": "Rot-weave, spore charms and good steel. Everything here has survived the jungle, which is more than the last shipment did."
+  },
+  "dunmore_inn": {
+   "keeper": "Odo Brightwick",
+   "greeting": "Welcome to the Sleepless Hearth. We are open at every hour.",
+   "buys": [
+    "honey",
+    "logs",
+    "gel"
+   ],
+   "sells": [
+    {
+     "id": "di_stew",
+     "name": "Warden's stew (full heal)",
+     "price": 10,
+     "heal": 999
+    },
+    {
+     "id": "di_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "di_ale",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot by the hearth",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A quiet room",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    },
+    {
+     "id": "bath",
+     "name": "The fort bath",
+     "kind": "bath",
+     "fee": 8,
+     "blurb": "A long soak. Restores your mana."
+    }
+   ]
+  },
+  "dunmore_forge": {
+   "forge": true,
+   "keeper": "Ysolde Cray",
+   "greeting": "Fort steel for people who never sleep. Everything here is oiled, sharp and ready for a long watch."
   }
  },
  "investments": [

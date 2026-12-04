@@ -353,7 +353,7 @@ export class WorldScene extends Phaser.Scene {
     const k = 0.3; this.lumenOrb.x += (tx - this.lumenOrb.x) * k; this.lumenOrb.y += (ty - this.lumenOrb.y) * k;
     if (Math.hypot(this.lumenOrb.x - tx, this.lumenOrb.y - ty) > 40) { this.lumenOrb.x = tx; this.lumenOrb.y = ty; }
     if (this.bubbles) for (const bb of this.bubbles) bb.t.setPosition(bb.n.s.x, bb.n.s.y - 58);
-    if (this.sailing) this.checkToll();
+    if (this.sailing) this.checkToll(); else this.checkGate();
     if (this.sailing) { const rock = Math.sin(time / 420) * 1.5; this.boatImg.setPosition(S.pos.x, S.pos.y + 8 + rock).setDepth(S.pos.y - 1); this.player.y -= 4 - rock * 0.3; }
     const ns = G.nearestSecret(S.pos.x, S.pos.y, 170);                  // Lumen pulses purple when a secret box is close (stronger the nearer it is)
     if (ns) this.pulse.setPosition(this.lumenOrb.x, this.lumenOrb.y).setAlpha((1 - ns.d / 170) * (0.45 + 0.35 * Math.sin(time / (140 + ns.d)))).setScale(0.35 + 0.25 * (1 - ns.d / 170));
@@ -677,7 +677,7 @@ export class WorldScene extends Phaser.Scene {
       else if (k === 'blacksmith') openForge(t.ref.id);
       else if (k === 'guild') openGuild(t.ref.guild, t.ref);
       else if (k === 'plot') openPlotHome(t.ref.plot);
-      else if (k === 'hall') dialog(t.ref.lines.map(l => [t.ref.keeper, l]));
+      else if (k === 'hall') dialog((t.ref.openFlag && G.S.flags[t.ref.openFlag] && t.ref.openLines || t.ref.lines).map(l => [t.ref.keeper, l]));
       else if (k === 'brewery') openBrewery();
       else if (k === 'home') openHome();
     }
@@ -986,6 +986,12 @@ export class WorldScene extends Phaser.Scene {
     if (S.status.poison > 0 && G.townOfTile(tx, ty)) { G.curePoison(); toast('The fire and clean air clear your poison.', 'good'); }
     if (S.status.poison > 0 && ++this.poisonAcc >= 2) { this.poisonAcc = 0; const d = G.poisonTick(); this.float(S.pos.x, S.pos.y - 44, d ? '-1' : 'resisted', '#8fe05a'); refreshHud(); }
   }
+  checkGate() {                                                           // v0.12: a closed gate turns you back until its flag is set
+    const S = G.S, tx = Math.floor(S.pos.x / T), ty = Math.floor(S.pos.y / T);
+    const gt = (G.D.world.gates || []).find(g => !S.flags[g.flag] && tx >= g.rect[0] && tx <= g.rect[2] && ty >= g.rect[1] && ty <= g.rect[3]);
+    if (!gt || this.time.now < (this.gateAt || 0)) return;
+    this.gateAt = this.time.now + 1500; S.pos.x = gt.back[0] * T + 16; S.pos.y = gt.back[1] * T + 16; this.trail.length = 0; toast(gt.msg, 'bad big');
+  }
   checkToll() {                                                           // the river toll: pay, or the boat is turned back north
     const S = G.S, t = G.tollAt(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)); if (!t || this.time.now < (this.tollAt || 0)) return;
     this.tollAt = this.time.now + 1500;
@@ -1076,6 +1082,8 @@ export class WorldScene extends Phaser.Scene {
     if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
     if (G.bardDef(n.id) && G.bardsOn() && !G.partyIds().includes(n.id)) return openBard(n.id);
     if (G.partyIds().includes(n.id)) { const l = G.followerLine(n.id); if (l) return dialog([[n.name, l]]); }
+    const stage = G.npcStage(n);
+    if (stage) return dialog(stage.lines.map(l => [n.name, l]), () => { G.applyStage(stage); if (stage.toast) toast(stage.toast, 'gold big'); refreshHud(); });
     if (n.quest === 'mark_remembers') return this.orenTalk(n);
     if (n.quest) return this.questTalk(n);
     const inv = G.investmentFor(n.id);

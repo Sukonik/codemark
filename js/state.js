@@ -1060,6 +1060,15 @@ export function checkDeeds() {
   }
   checkSkillCrests();
 }
+// v0.12: a person (or a hall keeper) can say different things as flags change. The first stage whose 'if' flags are all set and whose 'unless' flags are all clear wins.
+export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]));
+export const fillName = t => String(t).replace(/\{house\}/g, S.house || '').replace(/\{charge\}/g, 'crest');
+export function applyStage(st) {
+  for (const f of st.set || []) S.flags[f] = true;
+  if (st.gold) { S.gold += st.gold; emit('gold'); }
+  if (st.log) logEvent(fillName(st.log));
+  autosave();
+}
 export const quest = id => D.quests.quests.find(q => q.id === id);
 export function questAvailable(q) {
   const st = S.quests[q.id];

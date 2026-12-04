@@ -836,7 +836,63 @@
     "ale",
     "miners_stew"
    ],
-   "tags": "solo character, original fantasy RPG gate captain, grey plate with a blue cloak, weathered face, stone gateway, stylized 3D character render, portrait composition"
+   "tags": "solo character, original fantasy RPG gate captain, grey plate with a blue cloak, weathered face, stone gateway, stylized 3D character render, portrait composition",
+   "stages": [
+    {
+     "unless": [
+      "crestAsked"
+     ],
+     "set": [
+      "crestAsked"
+     ],
+     "toast": "Find Naomi Frost, the notary.",
+     "log": "Captain Voss asked you to register your crest",
+     "lines": [
+      "Aldermark is the kingdom where crests began, and the king enforces crest law himself. Nobody walks through that gate with an unregistered house.",
+      "It costs nothing. Naomi Frost keeps the rolls here on the plaza. Show her your crest, then come back to me.",
+      "The Rot Mother is another matter entirely. She is optional, and so is everything else I would like to tell you."
+     ]
+    },
+    {
+     "if": [
+      "crestAsked"
+     ],
+     "unless": [
+      "crestFiled"
+     ],
+     "lines": [
+      "Naomi Frost, the notary. She is on the plaza near the lantern posts. Your crest has to be on her rolls before I can open the gate."
+     ]
+    },
+    {
+     "if": [
+      "crestFiled"
+     ],
+     "unless": [
+      "aldermarkOpen"
+     ],
+     "set": [
+      "aldermarkOpen"
+     ],
+     "gold": 25,
+     "toast": "The gate is open! +25 gold",
+     "log": "The Aldermark Gate opened for House {house}",
+     "lines": [
+      "Naomi sent word. House {house} is on the rolls, with that {charge} on the shield. Good.",
+      "Here is a travel purse from the gate fund, twenty five gold, so you do not arrive as a beggar.",
+      "The gate is open. The king's road runs south to Fort Dunmore, and from there to the rest of Aldermark. Walk it well."
+     ]
+    },
+    {
+     "if": [
+      "aldermarkOpen"
+     ],
+     "lines": [
+      "The gate is open to you now. Fort Dunmore is a short walk south, and Warden Isaura will not let you go hungry.",
+      "Come back if you ever need a captain's advice. I give it slowly, and for free."
+     ]
+    }
+   ]
   },
   {
    "id": "hob",
@@ -903,6 +959,159 @@
     "honey_tea"
    ],
    "tags": "solo character, original fantasy RPG retired toll keeper, grey beard, patched coat, coin purse, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "naomi",
+   "name": "Naomi Frost",
+   "x": 102,
+   "y": 162,
+   "cloak": "#6a7a8a",
+   "skin": "#e0b99a",
+   "lines": [
+    "I record small land transfers in plain language. Ask me again when the Captain sends you."
+   ],
+   "stages": [
+    {
+     "if": [
+      "crestAsked"
+     ],
+     "unless": [
+      "crestFiled"
+     ],
+     "set": [
+      "crestFiled"
+     ],
+     "toast": "Crest filed. Back to Captain Voss.",
+     "log": "Naomi Frost filed House {house} on the Aldermark rolls",
+     "lines": [
+      "So you are House {house}. Let me see the shield. A {charge}, drawn clearly. That will be easy to read in a record.",
+      "There. Your house is on the rolls, in plain words and in ink. Nobody can say you did not register.",
+      "Take that to Captain Voss. She has been waiting to open that gate for a long time."
+     ]
+    },
+    {
+     "if": [
+      "crestFiled"
+     ],
+     "lines": [
+      "Your entry is safe. If you ever buy land in Aldermark, I will be the one who writes it down."
+     ]
+    }
+   ],
+   "role": "Notary and estate mediator",
+   "where": "Aldermark Gateway",
+   "bio": "Posted at the gateway to file travellers' crests on the Aldermark rolls (v0.12). Registry person.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG notary, ink-stained fingers, grey wool coat, ledger under arm, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "isaura",
+   "name": "Warden Isaura Dunmore",
+   "x": 96,
+   "y": 212,
+   "cloak": "#5a6a58",
+   "skin": "#d8b090",
+   "proposed": true,
+   "lines": [
+    "Fort Dunmore has not been surprised in two hundred years. We do not sleep long enough to be surprised.",
+    "The Dunmore curse keeps us awake. The fort is very well maintained.",
+    "Go on, look around. The inn keeps a bed for anyone who does sleep."
+   ],
+   "role": "Border warden",
+   "where": "Fort Dunmore",
+   "bio": "Warden of Fort Dunmore for House Dunmore, who sleep little. DRAFT character, not yet reviewed.",
+   "likes": [
+    "ale",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG border warden, grey tower on green tabard, tired eyes, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "odo",
+   "name": "Odo Brightwick",
+   "x": 86,
+   "y": 207,
+   "cloak": "#8a6a3f",
+   "skin": "#dcb48c",
+   "mustache": true,
+   "proposed": true,
+   "lines": [
+    "The Sleepless Hearth is open at every hour. The wardens made sure of it.",
+    "Half my guests are Dunmores who cannot sleep and the other half are travellers who cannot stop talking about it.",
+    "Stew is hot, the beds are soft, and the lanterns do not go out."
+   ],
+   "role": "Innkeeper",
+   "where": "Fort Dunmore",
+   "bio": "Keeps the Sleepless Hearth at Fort Dunmore. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG innkeeper, warm, apron, lantern, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "ysolde",
+   "name": "Ysolde Cray",
+   "x": 114,
+   "y": 207,
+   "cloak": "#4a4a55",
+   "skin": "#c58a64",
+   "proposed": true,
+   "lines": [
+    "Fort steel, honest iron. The wardens carry it for two hundred years if you oil it.",
+    "I forge for people who never sleep, so I never get a quiet hour either.",
+    "Bring me coin and I will make you a coat that turns an arrow."
+   ],
+   "role": "Blacksmith",
+   "where": "Fort Dunmore",
+   "bio": "Smith at Dunmore Forge. DRAFT character, not yet reviewed.",
+   "likes": [
+    "ale",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG blacksmith, soot, leather apron, strong arms, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "dorian",
+   "name": "Dorian Greyhaven",
+   "x": 94,
+   "y": 203,
+   "cloak": "#6a6f5a",
+   "skin": "#d5ad8a",
+   "lines": [
+    "I held the border for thirty years, and now I hold a small bridge estate and a better view of it.",
+    "The great houses squabble. The border folk just want the roads kept open.",
+    "If you register a crest, you have already done the hard part. The rest is just manners."
+   ],
+   "role": "Retired border captain and minor lord",
+   "where": "Fort Dunmore",
+   "bio": "Holds a small bridge estate outside the great houses. Registry person.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG retired captain, grey beard, plain green coat, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "nessa",
+   "name": "Nessa Windmere",
+   "x": 105,
+   "y": 200,
+   "cloak": "#6a5a8a",
+   "skin": "#e0b99a",
+   "lines": [
+    "I carry sealed letters and I do not take sides. That is the whole business.",
+    "Roads are quiet this season. Letters are not.",
+    "If you ever need a message carried, ask. I do not read them. Much."
+   ],
+   "role": "Independent courier",
+   "where": "Fort Dunmore",
+   "bio": "Carries sealed letters across Aldermark without taking sides. Registry person.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG courier, satchel, windswept coat, stylized 3D character render, portrait composition"
   }
  ]
 }
