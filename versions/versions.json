@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.11.5",
+   "name": "Sharp Sprites and Clear Genders",
+   "date": "2026-12-04",
+   "commit": "COMMIT",
+   "summary": "Sprite Studio v5 polish: a crisp game-scale preview and clearly different male and female characters.",
+   "highlights": [
+    "Game-scale preview renders at 4x and downsamples in steps, so it is sharp",
+    "Male: broader shoulders, square jaw, heavy brows, stubble",
+    "Female: narrower shoulders, wider hips, skirt, lashes, colored lips"
+   ],
+   "screenshots": [
+    "genders.jpg",
+    "game-scale.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.11.4",
    "name": "The Rot Mother and the Gate",
    "date": "2026-12-04",
