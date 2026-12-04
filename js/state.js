@@ -786,6 +786,7 @@ export function plotWhy(def) {   // why this plot can't be bought right now, or 
   if (S.land.plots[def.id]) return 'Already yours';
   if (placeNow() !== def.place) return 'Be in ' + (D.world.places.find(p => p.id === def.place)?.name || 'town') + ' to buy this';
   if (def.requires?.flag && !S.flags[def.requires.flag]) return def.requires.hint || 'Needs a permit';
+  if (def.requires?.standing && standing() < def.requires.standing) return def.requires.hint || `Needs ${def.requires.standing} standing in Aldermark`;
   if (S.gold < def.price) return `Needs ${def.price} gold`;
   return '';
 }
@@ -895,6 +896,7 @@ export function plotSign(def) {
     lines.push(`For sale: ${def.size} plot, ${def.price} gold. Seller: ${def.seller}.${def.damaged ? ' Damaged, restore only.' : ''}`);
     lines.push(def.blurb);
     if (def.requires?.flag && !S.flags[def.requires.flag]) lines.push(def.requires.hint || 'Needs a permit.');
+    else if (def.requires?.standing && standing() < def.requires.standing) lines.push(def.requires.hint || `Needs ${def.requires.standing} standing in Aldermark.`);
     else lines.push('Open Construction (C) to buy it.');
   }
   return lines;
@@ -1064,7 +1066,7 @@ export function checkDeeds() {
   checkSkillCrests();
 }
 // v0.12: a person (or a hall keeper) can say different things as flags change. The first stage whose 'if' flags are all set, 'unless' flags are all clear and 'has' items are in the bag wins.
-export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => (S.inv[k] || 0) >= v));
+export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => (S.inv[k] || 0) >= v) && (st.minStanding || 0) <= (S.kingdom?.standing || 0));
 export const fillName = t => String(t).replace(/\{house\}/g, S.house || '').replace(/\{charge\}/g, 'crest');
 // v0.12.1: the Alder Archive reads your crest's history out of data/archive.json
 export function crestStory() {

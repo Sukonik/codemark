@@ -1361,6 +1361,166 @@
     "honey_tea"
    ],
    "tags": "solo character, original fantasy RPG story collector, shawl, satchel of notebooks, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "aldric",
+   "name": "King Aldric Valcrest",
+   "x": 104,
+   "y": 268,
+   "cloak": "#6a4a8a",
+   "skin": "#d5ad8a",
+   "mustache": true,
+   "lines": [
+    "The Marches speak well of very few. Come back when they speak well of you."
+   ],
+   "stages": [
+    {
+     "minStanding": 10,
+     "unless": [
+      "kingMet"
+     ],
+     "set": [
+      "kingMet"
+     ],
+     "standing": 5,
+     "toast": "Audience granted: +5 standing",
+     "log": "King Aldric Valcrest received House {house} in Kingsreach",
+     "lines": [
+      "So you are House {house}. Captain Voss sent word, the Archive sent word, and the Marches sent more word than I have heard about anyone since my own coronation.",
+      "I enforce crest law myself. A crest is a promise, and an honest one is worth more than a castle. Yours is on the rolls, and I have read what is written there.",
+      "Kingsreach is open to you. The market is fair, the inn is good, and plots of land are for sale to those the Marches trust. Titles and knighthood come later, in my own time, and in person."
+     ]
+    },
+    {
+     "unless": [
+      "kingMet"
+     ],
+     "lines": [
+      "The king receives those the Marches speak well of. Help the Archive and the people of Fort Dunmore, then come back."
+     ]
+    },
+    {
+     "if": [
+      "kingMet"
+     ],
+     "lines": [
+      "Walk well in Aldermark, House {house}. Knighthood is a long road, and the Order of the Oath will tell you when it begins.",
+      "If you want land, ask at the market. Land is the oldest crest of all."
+     ]
+    }
+   ],
+   "role": "King of Aldermark",
+   "where": "Kingsreach",
+   "bio": "Old, proud king who enforces crest law; grants knighthoods and land titles in person. Registry person.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG old proud king, grey beard, purple and gold robe, simple crown, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "elinor",
+   "name": "Elinor Valcrest",
+   "x": 114,
+   "y": 268,
+   "cloak": "#8a5a8a",
+   "skin": "#e0b99a",
+   "lines": [
+    "I run the court and its marriages, which is another way of saying I run its gossip.",
+    "Walk the square. Be seen. The court notices those who are seen and cannot decide whether to like it.",
+    "Come back later. There are doors in this city that open to people who stay."
+   ],
+   "role": "Runs the court and its marriages",
+   "where": "Kingsreach",
+   "bio": "Gateway to kinship and romance arcs in Aldermark (later). Registry person.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG court lady, elegant gown, sharp eyes, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "cedric",
+   "name": "Cedric Valcrest",
+   "x": 118,
+   "y": 258,
+   "cloak": "#7a4a5a",
+   "skin": "#d8b090",
+   "lines": [
+    "I have never lost a duel, and I will tell you so within a minute of meeting you. It is a character flaw.",
+    "The Silver Edge trains the best swords in the seven kingdoms. I trained there. I won there. Obviously.",
+    "If you are going to be knighted, learn to lose gracefully first. I never have, so I cannot teach it."
+   ],
+   "role": "Heir and tournament champion",
+   "where": "Kingsreach",
+   "bio": "Has never lost a duel, and it shows. Registry person.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG heir knight, polished armor, confident, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "rennick",
+   "name": "Tobias Rennick",
+   "x": 99,
+   "y": 247,
+   "cloak": "#8a4a3a",
+   "skin": "#dcb48c",
+   "proposed": true,
+   "lines": [
+    "The Crowned Stag has fed three kings and one very large dog. The dog was easier.",
+    "Hot stew, soft beds, and nobody asks where you came from. That is the whole business model.",
+    "If a noble tips well, they are not a Morrow. The Morrows tip with information."
+   ],
+   "role": "Innkeeper",
+   "where": "Kingsreach",
+   "bio": "Keeps the Crowned Stag in Kingsreach. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG innkeeper, big, laughing, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "hartley",
+   "name": "Gwen Hartley",
+   "x": 124,
+   "y": 247,
+   "cloak": "#4a4a5a",
+   "skin": "#c58a64",
+   "proposed": true,
+   "lines": [
+    "Oathbound steel. Every blade here is made for someone who swore something.",
+    "I do not make ceremonial swords. I make swords that survive ceremonies, which is harder.",
+    "Armor for the knights, a good coat for travellers. Both are priced fairly."
+   ],
+   "role": "Blacksmith",
+   "where": "Kingsreach",
+   "bio": "Smith at the Oathbound Smithy. DRAFT character, not yet reviewed.",
+   "likes": [
+    "ale",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG blacksmith, strong, scarred forearms, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "corin",
+   "name": "Corin Vale",
+   "x": 101,
+   "y": 259,
+   "cloak": "#6a7a4a",
+   "skin": "#dcb48c",
+   "proposed": true,
+   "lines": [
+    "The Royal Market buys honey, logs, grain, gel and good stories. Mostly honey.",
+    "Prices are posted by the crown. I do not set them, and I will happily blame the king if you complain.",
+    "Land? That is a different counter. Ask at the signposts around the square."
+   ],
+   "role": "Market keeper",
+   "where": "Kingsreach",
+   "bio": "Runs the Royal Market. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG market keeper, striped apron, scales, stylized 3D character render, portrait composition"
   }
  ]
 }

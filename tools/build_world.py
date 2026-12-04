@@ -423,12 +423,39 @@ march_buildings = [
     {"id": "alder_archive", "name": "The Alder Archive", "kind": "hall", "x": 64, "y": 198, "w": 8, "h": 4, "roof": "#4a5a7a", "door": [67, 202],
      "keeper": "The Alder Archive", "lines": ["A plaque by the door: Every crest ever made is kept within. House Ashcombe, honest keepers. Speak with Benedict Ashcombe outside.", "Your house is entered on the rolls here, in plain ink."]},
     {"id": "dunmore_ward", "name": "The Dunmore Wardhouse", "kind": "hall", "x": 92, "y": 215, "w": 16, "h": 4, "roof": "#5a5f6a", "door": [100, 219],
-     "keeper": "Warden Isaura Dunmore", "lines": ["Fort Dunmore holds the border for the king. Welcome to Aldermark.", "My family does not sleep more than an hour a night, so the fort has never once been caught off guard. We do not recommend it.", "The road south goes to the capital. It is not finished yet, so that part is to be continued."]},
+     "keeper": "Warden Isaura Dunmore", "lines": ["Fort Dunmore holds the border for the king. Welcome to Aldermark.", "My family does not sleep more than an hour a night, so the fort has never once been caught off guard. We do not recommend it.", "The king's road south leads to Kingsreach, the capital. The road is open, and the king receives those the Marches speak well of."]},
 ]
 for b in march_buildings: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 buildings += march_buildings
 MARCH_LAMPS = [[66, 203], [68, 203], [64, 206], [72, 206], [88, 205], [93, 202], [106, 202], [96, 210], [104, 210], [99, 198], [101, 198], [97, 214], [103, 214], [99, 180], [101, 190]]
 MARCH_FIRES = [[100, 206]]
+
+
+# ---- v0.12.2 The Capital: Kingsreach (DRAFT name), a walled royal city south of Fort Dunmore, and the road to it ----
+EXT13 = 58
+for _ in range(EXT13):
+    g.append(["H"] * W)
+H += EXT13                                        # the map is now 282 rows tall
+rect(58, 223, 150, 229, ".")                      # the Marches run on south, toward the city
+CAP = [64, 230, 154, 279]                         # Kingsreach, inside its walls
+rect(CAP[0], CAP[1], CAP[2], CAP[3], ".")
+rect(CAP[0], CAP[1], CAP[2], CAP[1], "H")         # the north wall, with a gate gap at x108 to x111
+rect(108, CAP[1], 111, CAP[1], ".")
+rect(109, 206, 110, 229, ":")                     # the Kingsreach road, east of the Wardhouse
+rect(109, 230, 110, 236, ":")                     # the city gate avenue
+rect(92, 236, 126, 278, "P")                      # the market square
+rect(109, 230, 110, 236, ":")
+cap_buildings = [
+    {"id": "kingsreach_inn", "name": "The Crowned Stag", "kind": "shop", "x": 96, "y": 240, "w": 5, "h": 4, "roof": "#7a3a2a", "door": [98, 244]},
+    {"id": "kingsreach_forge", "name": "Oathbound Smithy", "kind": "blacksmith", "x": 122, "y": 240, "w": 4, "h": 4, "roof": "#4a4f5a", "door": [123, 244]},
+    {"id": "kingsreach_market", "name": "The Royal Market", "kind": "shop", "x": 96, "y": 252, "w": 6, "h": 4, "roof": "#8a6a2f", "door": [99, 256]},
+    {"id": "valcrest_keep", "name": "The Valcrest Keep", "kind": "hall", "x": 99, "y": 271, "w": 22, "h": 5, "roof": "#5a4a7a", "door": [109, 276],
+     "keeper": "King Aldric Valcrest", "lines": ["The king receives those the Marches speak well of. Speak with him in the square when your name is known.", "The Valcrest banner hangs over every door in Kingsreach. Below it, the people go about their day."]},
+]
+for b in cap_buildings: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
+buildings += cap_buildings
+CAP_LAMPS = [[108, 232], [111, 232], [108, 238], [111, 238], [97, 246], [124, 246], [100, 258], [104, 262], [114, 262], [98, 270], [121, 270], [109, 268], [92, 252], [126, 252]]
+CAP_FIRES = [[109, 250]]
 
 world = {
     "name": "Emberwell Vale",
@@ -462,7 +489,7 @@ world = {
         {"id": "cache_ines", "name": "Harbor overlook post", "x": 116, "y": 12},
         {"id": "cache_kaia", "name": "East dock edge", "x": 116, "y": 22},
     ],
-    "fires": [[69, 22], [94, 87], [94, 120], *HUT_FIRES, *GATE_FIRES, *MARCH_FIRES],
+    "fires": [[69, 22], [94, 87], [94, 120], *HUT_FIRES, *GATE_FIRES, *MARCH_FIRES, *CAP_FIRES],
     "tents": camp_tents,
     "places": [
         {"id": "emberwell", "name": "Emberwell", "rect": [6, 3, 31, 33]},
@@ -478,6 +505,7 @@ world = {
         {"id": "gloom_hut_yard", "name": "Fern's Hut", "rect": gloom_huts[1]["yard"]},
         {"id": "gateway", "name": "Aldermark Gateway", "rect": GATE},
         {"id": "alder_archive", "name": "The Alder Archive", "rect": [60, 196, 76, 210]},
+        {"id": "kingsreach", "name": "Kingsreach", "rect": CAP},
         {"id": "fort_dunmore", "name": "Fort Dunmore", "rect": FORT},
         {"id": "marches", "name": "The Marches", "rect": MARCH},
         {"id": "gloomwilds", "name": "The Gloomwild", "rect": [GX0, GY0, GX1, GY1], "wild": True},   # wild: monsters may roam here
@@ -492,7 +520,7 @@ world = {
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS],
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 58, 31], "max": 7},
         {"enemy": "orange_slime", "rect": [92, 37, 96, 43], "max": 3, "roam": 3},
