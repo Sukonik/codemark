@@ -449,12 +449,16 @@ cap_buildings = [
     {"id": "kingsreach_inn", "name": "The Crowned Stag", "kind": "shop", "x": 96, "y": 240, "w": 5, "h": 4, "roof": "#7a3a2a", "door": [98, 244]},
     {"id": "kingsreach_forge", "name": "Oathbound Smithy", "kind": "blacksmith", "x": 122, "y": 240, "w": 4, "h": 4, "roof": "#4a4f5a", "door": [123, 244]},
     {"id": "kingsreach_market", "name": "The Royal Market", "kind": "shop", "x": 96, "y": 252, "w": 6, "h": 4, "roof": "#8a6a2f", "door": [99, 256]},
+    {"id": "oath_hall", "name": "The Oathhall", "kind": "hall", "x": 66, "y": 268, "w": 8, "h": 4, "roof": "#4a5a8a", "door": [69, 272],
+     "keeper": "Galen Ashford", "lines": ["The Order of the Oath trains knights who are trusted by Aldermark. Speak with Galen Ashford outside.", "Three trials: the drill, the duel and the oath ward. Then the king knights you himself."]},
+    {"id": "silver_edge", "name": "The Silver Edge", "kind": "hall", "x": 136, "y": 270, "w": 8, "h": 4, "roof": "#8a909a", "door": [139, 274],
+     "keeper": "Valeria Stormcrest", "lines": ["The most respected sword school in the seven kingdoms. Duelists train here, and one of them will test you.", "Odette Laine takes the duels. Valeria Stormcrest has never lost one."]},
     {"id": "valcrest_keep", "name": "The Valcrest Keep", "kind": "hall", "x": 99, "y": 271, "w": 22, "h": 5, "roof": "#5a4a7a", "door": [109, 276],
      "keeper": "King Aldric Valcrest", "lines": ["The king receives those the Marches speak well of. Speak with him in the square when your name is known.", "The Valcrest banner hangs over every door in Kingsreach. Below it, the people go about their day."]},
 ]
 for b in cap_buildings: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 buildings += cap_buildings
-CAP_LAMPS = [[108, 232], [111, 232], [108, 238], [111, 238], [97, 246], [124, 246], [100, 258], [104, 262], [114, 262], [98, 270], [121, 270], [109, 268], [92, 252], [126, 252]]
+CAP_LAMPS = [[68, 273], [71, 273], [138, 275], [141, 275], [108, 232], [111, 232], [108, 238], [111, 238], [97, 246], [124, 246], [100, 258], [104, 262], [114, 262], [98, 270], [121, 270], [109, 268], [92, 252], [126, 252]]
 CAP_FIRES = [[109, 250]]
 
 world = {

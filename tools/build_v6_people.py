@@ -1,0 +1,76 @@
+"""Builds data/sprites.json: the Sprite Studio v6 recipes the game uses for its people (v0.12.3 'PaperCraft People').
+
+Registry people copy their recipe from sprite-studio/versions/v6/roster.json (by name). Proposed people get a small
+recipe made here. Everything is DRAFT until Nate reviews it. Run: python3 tools/build_v6_people.py
+"""
+import json, zlib, pathlib
+root = pathlib.Path(__file__).resolve().parent.parent
+roster = {x["name"]: x["recipe"] for x in json.load(open(root / "sprite-studio/versions/v6/roster.json"))}
+npcs = {n["id"]: n for n in json.load(open(root / "data/npcs.json"))["npcs"]}
+
+GENDER = {  # DRAFT: chosen from names and roles so every person reads as clearly masculine or feminine at game scale
+ "oren":"male","georgy":"male","bram":"male","mara":"female","wren":"female","jarek":"male","mina":"female","dot":"female","hamish":"male","pell":"female",
+ "ines":"female","kaia":"female","tamsin":"female","nils":"male","gideon":"male","bastien":"male","pip":"male","ronan":"male","rafael":"male","gorran":"male",
+ "orrin":"male","tova":"female","edric":"male","mags":"female","bo":"male","dane":"male","gunnar":"male","esther":"female","idris":"male","maribel":"female",
+ "sunny":"female","tobias":"male","lupe":"female","quill":"male","dasha":"female","brightwater":"male","calla":"female","odessa":"female","fern":"female",
+ "voss":"female","hob":"male","wren_ashdown":"female","pim":"male","naomi":"female","isaura":"female","odo":"male","ysolde":"female","dorian":"male",
+ "nessa":"female","benedict":"male","imogen":"female","bryony":"female","aldric":"male","elinor":"female","cedric":"male","rennick":"male","hartley":"female",
+ "corin":"male","galen":"male","rosalind":"female","ansel":"male","valeria":"female","odette":"female"}
+MALE_HAIR = ["swept", "spiky", "buzz", "waves", "bob"]; FEMALE_HAIR = ["long", "ponytail", "braid", "waves", "bob"]
+# people with no roster recipe get a hand-made one: (body, hairstyle, headwear, outfit, prop, face, hair colour)
+HAND = {
+    "oren": ("athletic", "swept", "none", "coat", "satchel", "mature", "#4a3a2a"),
+    "dot": ("athletic", "ponytail", "none", "apron", "tankard", "soft", "#7a4a2a"),
+    "maribel": ("athletic", "waves", "circlet", "coat", "lute", "soft", "#2a2a3a"),
+    "sunny": ("lean", "ponytail", "none", "tunic", "lute", "soft", "#c08a3a"),
+    "tobias": ("hunched", "swept", "hat", "coat", "lute", "mature", "#8a8a8a"),
+    "lupe": ("athletic", "braid", "none", "tunic", "lute", "soft", "#3a2a22"),
+    "quill": ("lean", "swept", "none", "tunic", "scroll", "soft", "#5a4a3a"),
+    "dasha": ("athletic", "bob", "none", "leather", "lute", "angular", "#2a2a2a"),
+    "voss": ("athletic", "braid", "none", "armor", "sword", "mature", "#6b6b72"),
+    "hob": ("broad", "buzz", "none", "apron", "tankard", "mature", "#5a4632"),
+    "wren_ashdown": ("athletic", "ponytail", "none", "apron", "hammer", "angular", "#3a2a22"),
+    "pim": ("lean", "spiky", "none", "tunic", "satchel", "soft", "#8a5a2a"),
+    "isaura": ("tall", "bob", "none", "armor", "spear", "mature", "#2e2e36"),
+    "odo": ("broad", "swept", "none", "apron", "tankard", "mature", "#6a4a2a"),
+    "ysolde": ("athletic", "braid", "none", "apron", "hammer", "angular", "#2a2a2e"),
+    "rennick": ("broad", "waves", "none", "apron", "tankard", "mature", "#7a4a2a"),
+    "hartley": ("athletic", "ponytail", "none", "apron", "hammer", "angular", "#4a3a2a"),
+    "corin": ("lean", "swept", "hat", "apron", "basket", "soft", "#6a5a3a"),
+}
+def find_roster(n):
+    nm = n["name"]
+    if nm in roster: return roster[nm]
+    parts = [p for p in nm.replace("Dr.", "").replace("King", "").replace("Captain", "").replace("Warden", "").split() if p]
+    for k, v in roster.items():
+        kp = k.replace('"', "").split()
+        if parts and parts[0] == kp[0] and (len(parts) == 1 or parts[-1] == kp[-1]): return v
+        if len(parts) == 1 and parts[0] in kp: return v
+    return None
+template = roster["Naomi Frost"]
+out, src = {}, {}
+for nid, n in npcs.items():
+    g = GENDER[nid]; base = find_roster(n)
+    if nid in HAND or base is None:
+        body, hair, head, outfit, prop, face, haircol = HAND[nid]
+        r = json.loads(json.dumps(template)); r.update({"seed": zlib.crc32(nid.encode()), "species": "human", "body": body, "hairstyle": hair, "headwear": head, "outfit": outfit,
+            "prop": prop, "face": face, "expression": "calm", "hair": haircol, "kingdom": r.get("kingdom", "Independent"), "age": 38, "age_group": "Working adult"})
+        r["preset"]["preset_name"] = "game_" + nid; src[nid] = "hand"
+    else:
+        r = json.loads(json.dumps(base)); src[nid] = "roster"
+    r["name"] = n["name"]; r["gender"] = g; r["primary"] = n.get("cloak", r["primary"]); r["skin"] = n.get("skin", r["skin"])
+    # readable presentation: men broad and strong-jawed, women slim-waisted and soft-faced, with matching hair
+    if g == "male":
+        if r["body"] in ("lean", "hunched") and r.get("age", 30) < 60 and nid not in ("tobias", "quill", "pim", "corin"): r["body"] = "athletic"
+        if r["hairstyle"] in ("long", "ponytail", "braid"): r["hairstyle"] = "swept"
+        if r["face"] == "soft" and r["species"] != "avian": r["face"] = "angular"
+        if r["headwear"] == "circlet": r["headwear"] = "none"
+    else:
+        if r["body"] in ("broad", "hunched"): r["body"] = "athletic"
+        if r["hairstyle"] in ("buzz", "spiky", "swept"): r["hairstyle"] = "long" if r["body"] != "athletic" else "ponytail"
+        r["face"] = "soft" if r["face"] == "angular" and nid not in ("isaura", "ysolde", "hartley", "wren_ashdown", "dasha") else r["face"]
+    r["preset"]["canvas_size"] = "48x48"
+    out[nid] = r
+json.dump({"_note": "DRAFT. Sprite Studio v6 recipes for every person in the game (v0.12.3 PaperCraft People). Built by tools/build_v6_people.py from the v6 roster; edit the script, not this file.",
+           "px": 96, "size": 42, "people": out, "source": src}, open(root / "data/sprites.json", "w"), indent=1, ensure_ascii=False)
+print("wrote data/sprites.json:", len(out), "people;", sum(1 for v in src.values() if v == "roster"), "from the roster")

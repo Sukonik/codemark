@@ -41,7 +41,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.12.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.12.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.12.3** Knights & PaperCraft People | 2026-12-04 | The Order of the Oath and the Silver Edge, knighthood by drill, duel and oath ward, and all 63 people redrawn paper-cut with Sprite Studio v6 (men more masculine, women more feminine) | [Play](https://sukonik.github.io/codemark/versions/v0.12.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.3/m/) | [COMMIT](https://github.com/Sukonik/codemark/tree/COMMIT) |
 | **v0.12.2** The Capital | 2026-12-04 | Kingsreach, the royal city: walls, market, inn, smith and the Valcrest Keep. King Aldric receives those the Marches trust, and four plots of land are for sale | [Play](https://sukonik.github.io/codemark/versions/v0.12.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.2/m/) | [8cb6f1b](https://github.com/Sukonik/codemark/tree/8cb6f1b) |
 | **v0.12.1** Crest Law and the Alder Archive | 2026-12-04 | The Alder Archive reads your crest's history, a letter and a lost-house errand earn standing in Aldermark, and Sprite Studio v6 is archived | [Play](https://sukonik.github.io/codemark/versions/v0.12.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.1/m/) | [8fc5923](https://github.com/Sukonik/codemark/tree/8fc5923) |
 | **v0.12** The Gate Opens | 2026-12-04 | Kingdom 1 begins: register your crest at the Aldermark Gate, walk the Marches and reach Fort Dunmore (inn, forge, wardhouse, five residents) | [Play](https://sukonik.github.io/codemark/versions/v0.12/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12/m/) | [423074a](https://github.com/Sukonik/codemark/tree/423074a) |
@@ -70,6 +71,14 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.12.3 · Knights & PaperCraft People
+
+<table><tr>
+<td><img src="docs/screenshots/v0.12.3/people-lineup.jpg" alt="Men and women in the v6 paper-cut style" width="520"></td>
+<td><img src="docs/screenshots/v0.12.3/kingsreach-people.jpg" alt="King Aldric in the Kingsreach square" width="320"></td>
+<td><img src="docs/screenshots/v0.12.3/kingsreach-people-phone.jpg" alt="On a phone" width="160"></td>
+</tr></table>
 
 ### v0.12.2 · The Capital
 
@@ -613,6 +622,15 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Knights & PaperCraft People (v0.12.3)
+
+All names, numbers and lore are DRAFT until Nate reviews them.
+
+- **Knighthood.** Galen Ashford, knight-commander of the **Order of the Oath**, trains only those Aldermark trusts (**20 standing**). Three trials: **Rosalind Hart's drill** (beat 15 foes), **Odette Laine's duel** at the **Silver Edge** (melee skill 3), and **Ansel Gray's oath ward**. Then **King Aldric knights you** in the square: 100 gold, +10 standing, the **Oathkeeper Blade** (an epic sword with the new **Oath ward** buff: less damage from every foe), the title Knight of the Oath and a Royal crest in the Crest Box. The Oathhall and the Silver Edge stand in Kingsreach, with Valeria Stormcrest (head of the Silver Edge).
+- **PaperCraft People.** All **63 people** are now drawn by **Sprite Studio v6** (`data/sprites.json`, built by `tools/build_v6_people.py` from the v6 roster, with hand-made recipes for people the roster does not have). Each person is rendered once at a small size as an idle loop, and the old sprite is the fallback. The v6 art itself got a masculine and feminine pass: men have broader shoulders, thicker necks, heavy brows and stubble or beards; women have narrower shoulders, a slim waist, wider hips, lashes, colored lips and a skirt on everyday outfits. Every person has an explicit male or female look and matching hair.
+- **Saves.** No new save field. Old saves load untouched.
+- **Not done:** your hero keeps the old sprite for now. Followers use the same people sprites. Mobs and the Rot Mother move to v6 in v0.12.5; the other races are coming with v0.12.4.
+
 ## The Capital (v0.12.2)
 
 All names, numbers and lore are DRAFT until Nate reviews them. **Kingsreach** is the lore's alternate name for Aldermark's capital and is used here as a placeholder.
@@ -718,7 +736,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

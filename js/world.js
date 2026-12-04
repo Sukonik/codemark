@@ -1,6 +1,7 @@
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import * as G from './state.js';
 import { registerSprite } from '../sprite-studio/generator.js';
+import { registerPeople } from './v6people.js';
 import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makePerson, makeBuilding, makeCamp, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
@@ -24,6 +25,7 @@ export class WorldScene extends Phaser.Scene {
 
     makeTileset(this); makeProps(this); makeJungle(this); makeBeasts(this); makePaperBoss(this); makeMarkShrine(this);
     makePerson(this, 'hero', { cloak: S.crest.c1, trim: S.crest.c2 === S.crest.c1 ? '#e8c15a' : S.crest.c2 });
+    this.v6 = registerPeople(this, D.sprites);          // v0.12.3: paper-cut people from Sprite Studio v6, with the old sprite as the fallback
     D.npcs.npcs.forEach(n => makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }));
     G.weaponsOfTier('ok').forEach(w => makeWeapon(this, w));
     makeCamp(this, W.tents || []);
@@ -133,7 +135,13 @@ export class WorldScene extends Phaser.Scene {
     this.loadCrest();
 
     // people (they stand still, so their depth is set once)
-    this.npcs = D.npcs.npcs.map(n => ({ ...n, s: this.add.image(n.x * T + 16, n.y * T + 28, 'npc_' + n.id).setOrigin(0.5, 0.92) }));
+    this.npcs = D.npcs.npcs.map(n => {
+      const k = this.v6[n.id];
+      if (!k) return { ...n, s: this.add.image(n.x * T + 16, n.y * T + 28, 'npc_' + n.id).setOrigin(0.5, 0.92) };
+      const sp = this.add.sprite(n.x * T + 16, n.y * T + 30, k, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(D.sprites.size || 52, D.sprites.size || 52);
+      sp.play({ key: k + ':idle', startFrame: Math.floor(Math.random() * 3) });
+      return { ...n, s: sp };
+    });
     for (const n of this.npcs) { n.s.setDepth(n.s.y); }
     for (const n of this.npcs) if (n.weapon && D.weapons?.weapons.some(w => w.id === n.weapon)) n.wpn = this.add.image(n.s.x + 15, n.s.y - 6, 'wpn_' + n.weapon).setOrigin(0.5, 0.9).setAngle(8).setDepth(n.s.y + 1);
     this.player = this.add.image(S.pos.x, S.pos.y, 'hero').setOrigin(0.5, 0.92);

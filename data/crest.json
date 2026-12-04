@@ -157,6 +157,16 @@
     "min": 20
    },
    "text": "House Ashcombe trusts your name in the Alder Archive."
+  },
+  {
+   "id": "knighted",
+   "name": "Knight of the Oath",
+   "mark": "tower",
+   "when": {
+    "type": "flag",
+    "id": "knighted"
+   },
+   "text": "King Aldric knighted your house in Kingsreach."
   }
  ],
  "box": {
@@ -635,6 +645,14 @@
       "red.steelclaw"
      ]
     }
+   },
+   {
+    "id": "deed:knighted",
+    "category": "royal",
+    "name": "Knight of the Oath",
+    "icon": "tower",
+    "description": "Knighted by King Aldric Valcrest after the drill, the duel and the oath ward.",
+    "deed": "knighted"
    }
   ]
  }

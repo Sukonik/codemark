@@ -780,6 +780,19 @@
     "hint": "The Rot Mother, the first time she falls"
    },
    "unique": true
+  },
+  {
+   "id": "oathkeeper_blade",
+   "name": "Oathkeeper Blade",
+   "family": "sword",
+   "tier": "epic",
+   "buff": "oathWard",
+   "color": "#b8c4e0",
+   "source": {
+    "kind": "quest",
+    "hint": "Given by King Aldric when you are knighted"
+   },
+   "unique": true
   }
  ],
  "guilds": [

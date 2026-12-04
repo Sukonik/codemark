@@ -1375,6 +1375,27 @@
    ],
    "stages": [
     {
+     "if": [
+      "oathWarded"
+     ],
+     "unless": [
+      "knighted"
+     ],
+     "set": [
+      "knighted"
+     ],
+     "gold": 100,
+     "standing": 10,
+     "weapon": "oathkeeper_blade",
+     "toast": "Knighted! Knight of the Oath",
+     "log": "King Aldric knighted House {house} as a Knight of the Oath",
+     "lines": [
+      "The Order says you have stood the drill, won against Odette Laine and taken the oath ward. I have not seen a House do that in one season.",
+      "Kneel. By the oath of the Order and the law of the crest, I name House {house} a Knight of the Oath.",
+      "Take this blade. It is not made to be admired. It is made to keep the people behind you standing. Rise, and walk well in Aldermark."
+     ]
+    },
+    {
      "minStanding": 10,
      "unless": [
       "kingMet"
@@ -1521,6 +1542,309 @@
     "honey_tea"
    ],
    "tags": "solo character, original fantasy RPG market keeper, striped apron, scales, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "galen",
+   "name": "Galen Ashford",
+   "x": 72,
+   "y": 276,
+   "cloak": "#5a6a8a",
+   "skin": "#d5ad8a",
+   "lines": [
+    "The Order of the Oath does not hurry. It waits, and it watches who comes back."
+   ],
+   "stages": [
+    {
+     "minStanding": 20,
+     "unless": [
+      "oathAsked"
+     ],
+     "set": [
+      "oathAsked"
+     ],
+     "toast": "The Oath: see Rosalind, then Odette.",
+     "log": "Galen Ashford opened the Order of the Oath's training to House {house}",
+     "lines": [
+      "I am Galen Ashford, knight-commander of the Order of the Oath. I decide who may train, and I have heard your name from the Archive, the fort and the king's own table.",
+      "The Oath asks three things. First, Rosalind Hart will drill you: fifteen foes beaten, and you stand your ground. Second, Odette Laine of the Silver Edge will duel you: you need melee skill 3.",
+      "Third, Ansel Gray will lay the oath ward on you. After that, the king knights you himself."
+     ]
+    },
+    {
+     "unless": [
+      "oathAsked"
+     ],
+     "lines": [
+      "The Order trains only those Aldermark trusts. Come back with twenty standing, and not a day before."
+     ]
+    },
+    {
+     "if": [
+      "oathAsked"
+     ],
+     "unless": [
+      "drillDone"
+     ],
+     "lines": [
+      "Rosalind Hart runs the drill. Fifteen foes beaten, then go and see her."
+     ]
+    },
+    {
+     "if": [
+      "drillDone"
+     ],
+     "unless": [
+      "duelDone"
+     ],
+     "lines": [
+      "The drill is done. Now Odette Laine at the Silver Edge. You need melee skill 3 to stand against her."
+     ]
+    },
+    {
+     "if": [
+      "duelDone"
+     ],
+     "unless": [
+      "oathWarded"
+     ],
+     "lines": [
+      "Both trials are done. Go to Ansel Gray, who lays the oath ward."
+     ]
+    },
+    {
+     "if": [
+      "oathWarded"
+     ],
+     "unless": [
+      "knighted"
+     ],
+     "lines": [
+      "The ward is on you. Go to the king, in the square. He knights you himself."
+     ]
+    },
+    {
+     "if": [
+      "knighted"
+     ],
+     "lines": [
+      "A knight of the Oath. Wear it well, and do not hurry. The Order does not."
+     ]
+    }
+   ],
+   "role": "Knight-commander of the Order of the Oath",
+   "where": "Kingsreach",
+   "bio": "Decides who can train for knighthood. Registry person.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG knight-commander, grey plate, blue tabard, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "rosalind",
+   "name": "Rosalind Hart",
+   "x": 68,
+   "y": 264,
+   "cloak": "#6a7a9a",
+   "skin": "#c58a64",
+   "lines": [
+    "I have never let a charge through my line. Do not be the first."
+   ],
+   "stages": [
+    {
+     "if": [
+      "oathAsked"
+     ],
+     "unless": [
+      "drillDone"
+     ],
+     "minKills": 15,
+     "set": [
+      "drillDone"
+     ],
+     "toast": "The drill is done.",
+     "log": "House {house} passed Rosalind Hart's drill",
+     "lines": [
+      "Fifteen foes beaten. Good. Stand with your feet apart and your shield forward, and let them come to you.",
+      "That is the whole drill. Most people spend a year learning it, and you did it between two sunrises. Go and tell Galen."
+     ]
+    },
+    {
+     "if": [
+      "oathAsked"
+     ],
+     "unless": [
+      "drillDone"
+     ],
+     "lines": [
+      "Beat fifteen foes, any foes, then come back. Slimes count. Everything counts."
+     ]
+    },
+    {
+     "if": [
+      "drillDone"
+     ],
+     "lines": [
+      "Shield forward. Feet apart. Let them come to you. That is all of it."
+     ]
+    }
+   ],
+   "role": "Shield-knight of the Oath",
+   "where": "Kingsreach",
+   "bio": "Has never let a charge through her line. Registry person.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG shield-knight, heavy shield, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "ansel",
+   "name": "Ansel Gray",
+   "x": 76,
+   "y": 270,
+   "cloak": "#8a8aa0",
+   "skin": "#dcb48c",
+   "lines": [
+    "I lay oath wards on every new knight. It is a small thing, and it has saved a great many lives."
+   ],
+   "stages": [
+    {
+     "if": [
+      "duelDone"
+     ],
+     "unless": [
+      "oathWarded"
+     ],
+     "set": [
+      "oathWarded"
+     ],
+     "toast": "The oath ward is laid.",
+     "log": "Ansel Gray laid the oath ward on House {house}",
+     "lines": [
+      "Kneel, or do not, as you prefer. The ward does not mind.",
+      "A ward is a promise the air agrees to keep. I say the words, you say that you will protect those behind you, and the wind remembers.",
+      "It is done. Go to the king. He will want to see you before the light fades."
+     ]
+    },
+    {
+     "unless": [
+      "duelDone"
+     ],
+     "lines": [
+      "The ward comes last. First the drill and the duel. Galen will tell you more."
+     ]
+    },
+    {
+     "if": [
+      "oathWarded"
+     ],
+     "lines": [
+      "The ward holds. It always does, if you keep the promise."
+     ]
+    }
+   ],
+   "role": "Monk of the knights' chapel",
+   "where": "Kingsreach",
+   "bio": "Lays oath wards on every new knight. Registry person.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG chapel monk, grey robe, staff, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "valeria",
+   "name": "Valeria Stormcrest",
+   "x": 143,
+   "y": 276,
+   "cloak": "#9aa0aa",
+   "skin": "#d8b090",
+   "lines": [
+    "The Silver Edge is the most respected sword school in the seven kingdoms. I have beaten every knight of the Oath in a duel. They know. They have not forgiven it."
+   ],
+   "stages": [
+    {
+     "if": [
+      "knighted"
+     ],
+     "lines": [
+      "A knight of the Oath, and a student of the Silver Edge at heart. The sword remembers who holds it."
+     ]
+    }
+   ],
+   "role": "Head of the Silver Edge",
+   "where": "Kingsreach",
+   "bio": "Has beaten every knight of the Oath in a duel. Registry person.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG sword-school head, white coat, rapier, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "odette",
+   "name": "Odette Laine",
+   "x": 147,
+   "y": 270,
+   "cloak": "#7a8aa0",
+   "skin": "#e0b99a",
+   "lines": [
+    "I duel for the Silver Edge. I also train a certain princess in secret, which you did not hear from me."
+   ],
+   "stages": [
+    {
+     "if": [
+      "drillDone"
+     ],
+     "unless": [
+      "duelDone"
+     ],
+     "minSkill": {
+      "melee": 3
+     },
+     "set": [
+      "duelDone"
+     ],
+     "toast": "The duel is won.",
+     "log": "House {house} won a duel against Odette Laine",
+     "lines": [
+      "So you are the one Rosalind sent. En garde, and I will not go easy.",
+      "Hm. Your guard is crude and your footwork is worse, but you keep coming forward. That is the whole art, if I am honest.",
+      "You have my word that you stood against me. Go to Ansel Gray for the oath ward."
+     ]
+    },
+    {
+     "if": [
+      "drillDone"
+     ],
+     "unless": [
+      "duelDone"
+     ],
+     "lines": [
+      "Come back with melee skill 3. I do not duel beginners, and I do not enjoy it when they cry."
+     ]
+    },
+    {
+     "unless": [
+      "drillDone"
+     ],
+     "lines": [
+      "The duel comes after the drill. Rosalind Hart first, then me."
+     ]
+    },
+    {
+     "if": [
+      "duelDone"
+     ],
+     "lines": [
+      "You stood against me. That is rarer than you think."
+     ]
+    }
+   ],
+   "role": "Duelist of the Silver Edge",
+   "where": "Kingsreach",
+   "bio": "Trains Princess Liesel in secret. Registry person.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG duelist, thin sword, stylized 3D character render, portrait composition"
   }
  ]
 }
