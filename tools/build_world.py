@@ -453,6 +453,8 @@ cap_buildings = [
      "keeper": "Galen Ashford", "lines": ["The Order of the Oath trains knights who are trusted by Aldermark. Speak with Galen Ashford outside.", "Three trials: the drill, the duel and the oath ward. Then the king knights you himself."]},
     {"id": "silver_edge", "name": "The Silver Edge", "kind": "hall", "x": 136, "y": 270, "w": 8, "h": 4, "roof": "#8a909a", "door": [139, 274],
      "keeper": "Valeria Stormcrest", "lines": ["The most respected sword school in the seven kingdoms. Duelists train here, and one of them will test you.", "Odette Laine takes the duels. Valeria Stormcrest has never lost one."]},
+    {"id": "power_hall", "name": "The Thunderhall", "kind": "guild", "guild": "power_metal_bards", "x": 84, "y": 244, "w": 6, "h": 4, "roof": "#4a2a5a", "door": [86, 248],
+     "keeper": "Dagny Ironvoice", "lines": ["The Power Metal Bard Guild plays here. Join, then play Dagny a duet. Rowan Valcrest runs the Silver Lute Tournament from it."]},
     {"id": "valcrest_keep", "name": "The Valcrest Keep", "kind": "hall", "x": 99, "y": 271, "w": 22, "h": 5, "roof": "#5a4a7a", "door": [109, 276],
      "keeper": "King Aldric Valcrest", "lines": ["The king receives those the Marches speak well of. Speak with him in the square when your name is known.", "The Valcrest banner hangs over every door in Kingsreach. Below it, the people go about their day."]},
 ]

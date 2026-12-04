@@ -39,7 +39,7 @@ export function registerPeople(scene, data) {
 export function registerActor(scene, key, recipe, px = 96, actions = ['idle', 'walk']) {
   try {
     const r = normalizeRecipe(recipe), counts = layout(r).counts;
-    if (scene.textures.exists(key)) { for (const a of actions) if (scene.anims.exists(key + ':' + a)) scene.anims.remove(key + ':' + a); scene.textures.remove(key); }
+    if (scene.textures.exists(key)) { for (const a of [...actions, 'attack']) if (scene.anims.exists(key + ':' + a)) scene.anims.remove(key + ':' + a); scene.textures.remove(key); }
     const cols = Math.max(...actions.map(a => counts[a])), sheet = document.createElement('canvas'); sheet.width = cols * px; sheet.height = actions.length * px;
     const sc = sheet.getContext('2d');
     actions.forEach((a, row) => { for (let i = 0; i < counts[a]; i++) sc.drawImage(shrink(frame(r, a, i), px), i * px, row * px); });
@@ -48,6 +48,12 @@ export function registerActor(scene, key, recipe, px = 96, actions = ['idle', 'w
       for (let i = 0; i < counts[a]; i++) t.add(a + '_' + i, 0, i * px, row * px, px, px);
       scene.anims.create({ key: key + ':' + a, frames: Array.from({ length: counts[a] }, (_, i) => ({ key, frame: a + '_' + i })), frameRate: a === 'walk' ? 10 : 3, repeat: -1 });
     });
+    if (actions.includes('action')) scene.anims.create({ key: key + ':attack', frames: Array.from({ length: counts.action }, (_, i) => ({ key, frame: 'action_' + i })), frameRate: 14, repeat: 0 });
     return key;
   } catch (e) { console.warn('v6 actor failed', key, e); return null; }
+}
+// v0.12.5: one creature per enemy id, drawn once, the first time it spawns (idle, walk, attack). Returns the texture key or null.
+export function registerMob(scene, enemyId, spec) {
+  const key = 'v6m_' + enemyId; if (scene.textures.exists(key)) return key;
+  return registerActor(scene, key, spec.recipe, spec.px || 96, ['idle', 'walk', 'action']);
 }

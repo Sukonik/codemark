@@ -965,6 +965,25 @@
    ]
   },
   {
+   "id": "power_hall",
+   "name": "The Thunderhall",
+   "kind": "guild",
+   "guild": "power_metal_bards",
+   "x": 84,
+   "y": 244,
+   "w": 6,
+   "h": 4,
+   "roof": "#4a2a5a",
+   "door": [
+    86,
+    248
+   ],
+   "keeper": "Dagny Ironvoice",
+   "lines": [
+    "The Power Metal Bard Guild plays here. Join, then play Dagny a duet. Rowan Valcrest runs the Silver Lute Tournament from it."
+   ]
+  },
+  {
    "id": "valcrest_keep",
    "name": "The Valcrest Keep",
    "kind": "hall",

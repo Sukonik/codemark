@@ -15,7 +15,7 @@ GENDER = {  # DRAFT: chosen from names and roles so every person reads as clearl
  "sunny":"female","tobias":"male","lupe":"female","quill":"male","dasha":"female","brightwater":"male","calla":"female","odessa":"female","fern":"female",
  "voss":"female","hob":"male","wren_ashdown":"female","pim":"male","naomi":"female","isaura":"female","odo":"male","ysolde":"female","dorian":"male",
  "nessa":"female","benedict":"male","imogen":"female","bryony":"female","aldric":"male","elinor":"female","cedric":"male","rennick":"male","hartley":"female",
- "corin":"male","rowan":"male","isolde":"female","maren":"female","clara":"female","galen":"male","rosalind":"female","ansel":"male","valeria":"female","odette":"female"}
+ "corin":"male","rowan":"male","isolde":"female","maren":"female","clara":"female","hollis":"male","ferris":"male","agnes":"female","edmund":"male","celia":"female","corvin":"male","beatrix":"female","hal":"male","dagny":"female","galen":"male","rosalind":"female","ansel":"male","valeria":"female","odette":"female"}
 MALE_HAIR = ["swept", "spiky", "buzz", "waves", "bob"]; FEMALE_HAIR = ["long", "ponytail", "braid", "waves", "bob"]
 # people with no roster recipe get a hand-made one: (body, hairstyle, headwear, outfit, prop, face, hair colour)
 HAND = {
@@ -36,6 +36,7 @@ HAND = {
     "ysolde": ("athletic", "braid", "none", "apron", "hammer", "angular", "#2a2a2e"),
     "rennick": ("broad", "waves", "none", "apron", "tankard", "mature", "#7a4a2a"),
     "hartley": ("athletic", "ponytail", "none", "apron", "hammer", "angular", "#4a3a2a"),
+    "dagny": ("athletic", "long", "none", "leather", "lute", "angular", "#3a2a4a"),
     "corin": ("lean", "swept", "hat", "apron", "basket", "soft", "#6a5a3a"),
 }
 def find_roster(n):
@@ -88,6 +89,20 @@ look = {"hairstyles": {"male": ["bob", "swept", "spiky", "buzz", "waves"], "fema
         "hair": ["#453743", "#2a2a2e", "#6a4a2a", "#a8742e", "#c9a64a", "#8a3a2a", "#d8d3cb"],
         "skin": ["#f1c9a5", "#e5b18b", "#c98e69", "#a8714f", "#7a4e35", "#573826"]}
 lumen = json.loads(json.dumps(roster["Lumen"])); lumen["name"] = "Lumen"; lumen["gender"] = "neutral"
+# v0.12.5: mobs on v6. enemy id -> (v6 creature name, size on the map). Enemies not listed keep their old sprite (mermaid, mire archer).
+import subprocess
+creatures = {c["name"]: c for c in json.loads(subprocess.check_output(["node", "--input-type=module", "-e",
+    "import {CREATURES} from './sprite-studio/versions/v6/engine.js'; console.log(JSON.stringify(CREATURES))"], cwd=root))}
+MOBS = {"slime": ("Green Slime", 34), "orange_slime": ("Ember Slime", 36), "foamy": ("Foamy", 34), "jellyspark_slime": ("Jellyspark", 38), "spore_slime": ("Gloom Slime", 36),
+        "troll": ("Cave Troll", 56), "bog_troll": ("Forest Troll", 56), "mossback_ogre": ("Stone Golem", 64), "canopy_wyvern": ("Emerald Drake", 60), "creepy_moth": ("Moon Moth", 34),
+        "dire_wolf": ("Shadow Wolf", 48), "rot_hound": ("Gray Wolf", 42), "jungle_dog": ("Amber Fox", 38), "evil_pixy": ("Little Imp", 30), "goober_goblin": ("Micro Monster", 32),
+        "grand_spider": ("Gloom Spider", 52), "vine_lurker": ("Forest Spider", 44), "green_monkey": ("Capuchin Scout", 38), "spider_monkey": ("Spider Monkey", 40),
+        "jungle_centaur": ("Silverback", 60), "horned_beetle": ("Horn Beetle", 40), "black_bear": ("Snow Lynx", 52), "saber_cat": ("Sabre Cat", 50), "thornback_boar": ("Wild Boar", 46),
+        "velociraptor": ("Cinder Drake", 52), "mire_crocodile": ("Venom Serpent", 54), "sea_serpent": ("Sea Serpent", 64), "kraken": ("Giant Kraken", 120), "rot_mother": ("Moss Golem", 110)}
+mobs = {}
+for eid, (cname, size) in MOBS.items():
+    r = json.loads(json.dumps(creatures[cname])); r["name"] = cname
+    mobs[eid] = {"recipe": r, "size": size, "px": 128 if size >= 100 else 96}
 json.dump({"_note": "DRAFT. Sprite Studio v6 recipes for every person in the game (v0.12.3 PaperCraft People). Built by tools/build_v6_people.py from the v6 roster; edit the script, not this file.",
-           "px": 96, "size": 42, "hero": hero, "look": look, "lumen": lumen, "people": out, "source": src}, open(root / "data/sprites.json", "w"), indent=1, ensure_ascii=False)
+           "px": 96, "size": 42, "hero": hero, "look": look, "lumen": lumen, "people": out, "mobs": mobs, "source": src}, open(root / "data/sprites.json", "w"), indent=1, ensure_ascii=False)
 print("wrote data/sprites.json:", len(out), "people;", sum(1 for v in src.values() if v == "roster"), "from the roster")

@@ -6,6 +6,7 @@
   <a href="https://sukonik.github.io/codemark/"><b>▶ Play the latest</b></a> ·
   <a href="https://sukonik.github.io/codemark/m/">Play on your phone</a> ·
   <a href="https://sukonik.github.io/codemark/versions/">All versions</a> ·
+  <a href="#whats-new-in-the-latest-build"><b>What's new</b></a> ·
   <a href="https://github.com/Sukonik/RubyPlotLab">Lore (RubyPlotLab)</a> ·
   <a href="#development-guide"><b>Development Guide</b></a> ·
   <a href="docs/concept-gallery.md">Concept Gallery</a> ·
@@ -33,6 +34,10 @@ that earns while you're out adventuring.
 This is the **single-player slice**, a browser game built to grow into a
 bigger RPG and later an online world.
 
+## What's new in the latest build
+
+**v0.12.5 Houses, Curses and v6 Mobs** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.5/) · [guide](#houses-curses-and-v6-mobs-v0125) · [plan](docs/plans/v0.12-kingdom-1-aldermark.md)). Help the six houses of Aldermark, break two bloodline curses, win the Silver Lute, and meet mobs drawn in the new paper-cut style. Hard refresh if you still see an older build. Earlier: [v0.12.4 Kinship and Romance](#kinship-and-romance-v0124).
+
 ## Versions
 
 Every release stays playable at its own link, so no version is ever erased.
@@ -41,7 +46,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.12.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.12.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.12.5** Houses, Curses and v6 Mobs | 2026-12-04 | Six noble houses with one favour each, two breakable bloodline curses, the Power Metal Bard Guild and Silver Lute Tournament, and every mob redrawn as a Sprite Studio v6 creature | [Play](https://sukonik.github.io/codemark/versions/v0.12.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.5/m/) | [COMMIT](https://github.com/Sukonik/codemark/tree/COMMIT) |
 | **v0.12.4** Kinship and Romance | 2026-12-04 | Your hero (Sunblade male or female, no sword, customizable in Profile) and Lumen's human form on Sprite Studio v6, plus the Valcrest court's first kinship and courtship arcs | [Play](https://sukonik.github.io/codemark/versions/v0.12.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.4/m/) | [4222bc7](https://github.com/Sukonik/codemark/tree/4222bc7) |
 | **v0.12.3** Knights & PaperCraft People | 2026-12-04 | The Order of the Oath and the Silver Edge, knighthood by drill, duel and oath ward, and all 63 people redrawn paper-cut with Sprite Studio v6 (men more masculine, women more feminine) | [Play](https://sukonik.github.io/codemark/versions/v0.12.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.3/m/) | [9c1c246](https://github.com/Sukonik/codemark/tree/9c1c246) |
 | **v0.12.2** The Capital | 2026-12-04 | Kingsreach, the royal city: walls, market, inn, smith and the Valcrest Keep. King Aldric receives those the Marches trust, and four plots of land are for sale | [Play](https://sukonik.github.io/codemark/versions/v0.12.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.2/m/) | [8cb6f1b](https://github.com/Sukonik/codemark/tree/8cb6f1b) |
@@ -72,6 +78,14 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.12.5 · Houses, Curses and v6 Mobs
+
+<table><tr>
+<td><img src="docs/screenshots/v0.12.5/mobs-lineup.jpg" alt="Every mob as a v6 creature" width="520"></td>
+<td><img src="docs/screenshots/v0.12.5/houses-phone.jpg" alt="The Houses page" width="160"></td>
+<td><img src="docs/screenshots/v0.12.5/thunderhall-desktop.jpg" alt="The Thunderhall in Kingsreach" width="320"></td>
+</tr></table>
 
 ### v0.12.4 · Kinship and Romance
 
@@ -631,6 +645,20 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Houses, Curses and v6 Mobs (v0.12.5)
+
+All names, numbers and lore are DRAFT until Nate reviews them.
+
+- **The six houses.** Menu > World > **Houses** lists Ravelle, Dunmore, Ashcombe, Morrow, Caddell and Penhallow (from `data/houses.json`, status read from story flags). Each has one favour, asked by a registry person in Kingsreach (or the Alder Archive for Ashcombe). Most need **10 standing** and the king's audience first.
+- **Curses.** **Hollis Crane**, the curse scholar, breaks two bloodline curses. For **Dunmore** (sleeplessness) talk to Ferris, bring Hollis 2 honey tea and 2 honey, then return to Ferris. For **Ravelle** (gold-sickness) talk to Celia, bring Hollis 2 sea salt and 2 gel, then return to Celia. Rewards are gold, standing and kinship xp.
+- **Other favours.** Corvin Morrow's coded note goes to Beatrix Caddell (also finishes the Caddell entry), Hal Penhallow wants 5 grain, Benedict Ashcombe wants 2 logs.
+- **Power Metal Bard Guild.** The **Thunderhall** in Kingsreach, led by **Dagny Ironvoice** (a proposed, DRAFT character). Join with 100 gold and Music level 1 for 25% more Music XP. Dagny can be played in a duet anywhere in Aldermark. **Rowan Valcrest** runs the **Silver Lute Tournament**: duet score 60 percent for round one, 80 percent for the Silver Lute, with a purse and standing.
+- **v6 mobs.** 29 enemies and both bosses (the Kraken and the Rot Mother) are Sprite Studio v6 creatures in `data/sprites.json` (built by `tools/build_v6_people.py`), drawn the first time each spawns, with idle, walk and attack. The mermaid and the mire archer keep their old sprites. Combat rules are unchanged.
+- **Registry fix.** Rowan, Isolde, Maren and Clara Valcrest are registry people. v0.12.4 gave them invented roles; their roles and bios now follow the lore (bard prince, court diplomat, falconer, royal healer).
+- **Stage fields added:** `guild` (member of a guild) and `minBest` (best duet score).
+- **Saves.** No new save field. Old saves load untouched.
+- **Not done:** the old pixel mob textures are still in `js/textures.js` as the fallback; followers still use the people sprites.
+
 ## Kinship and Romance (v0.12.4)
 
 All names, numbers and lore are DRAFT until Nate reviews them.
@@ -755,7 +783,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -834,7 +862,7 @@ Generate original anime-inspired heroes and creatures, preview animations, save 
 
 [**Browse the resource library (Parts 1–5)**](docs/design-resource-library.md) · [UI and HUD](docs/design-resource-library.md#ui-ux-and-game-engine) · [Lighting and Lumen](docs/design-resource-library.md#lighting-shadows-and-lumen) · [Characters, assets and maps](docs/design-resource-library.md#part-2--characters-sprites-inventory-and-world-generation) · [Sprite generation](docs/design-resource-library.md#part-3--sprite-generation-category-and-production-pipeline) · [v4 monster and boss resources](docs/design-resource-library.md#part-4--monster-mob-and-boss-generation-studio-v4-candidates)
 
-A living collection of free/open-source libraries, asset directories, paid design references and experiments for optional refinement releases such as v0.11.1, v0.11.2, v0.11.3, and future v0.12.1 to v0.12.4. Review UI, UX, characters, mobs, animation, lighting, environments and performance in increments when useful, without displacing existing content milestones. Preserve the flatter, readable Royal UI and Phaser-based architecture.
+A living collection of free/open-source libraries, asset directories, paid design references and experiments for optional refinement releases such as v0.11.1, v0.11.2, v0.11.3, and future v0.12.1 to v0.12.5. Review UI, UX, characters, mobs, animation, lighting, environments and performance in increments when useful, without displacing existing content milestones. Preserve the flatter, readable Royal UI and Phaser-based architecture.
 
 Part 1 includes HUD/menu inspiration, Phaser, medieval asset directories and raycasting/visibility techniques. **PIXI Lights and Shadows** is a priority evaluation reference; **Illuminated** is another owner favorite for Lumen's LED-like light. Resources are not approved dependencies or assets: verify compatibility, licensing and performance before adoption. Part 2 catalogs character generators, sprites, procedural maps, dungeons, cities, biomes, equipment and regional art. Priority references include Tiny Swords (supplied pack inventoried; redistribution restricted), Anokolisa Pixel Crawler, SpriteCook and Three.js Procedural Dungeon. The OpenGameArt catalog is flagged for dedicated future parsing. More links will be added to the same library.
 

@@ -1,7 +1,7 @@
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import * as G from './state.js';
 import { registerSprite } from '../sprite-studio/generator.js';
-import { registerPeople, registerActor } from './v6people.js';
+import { registerPeople, registerActor, registerMob } from './v6people.js';
 import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makePerson, makeBuilding, makeCamp, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
@@ -362,6 +362,12 @@ export class WorldScene extends Phaser.Scene {
     const r = G.heroRecipe(); if (!r) return null;
     return registerActor(this, 'v6_hero_' + (++this.heroGen), r, G.D.sprites.px || 96);
   }
+  mobSprite(kind, x, y, fallbackKey, originY) {                            // v0.12.5: a v6 creature if the enemy has one, else the old sprite
+    const spec = G.D.sprites?.mobs?.[kind]; this.mobKeys ||= {};
+    const k = spec && (kind in this.mobKeys ? this.mobKeys[kind] : (this.mobKeys[kind] = registerMob(this, kind, spec)));
+    if (k) { const s = this.add.sprite(x, y, k, 'idle_0').setOrigin(0.5, originY); s.play(k + ':idle'); return { s, v6: k, base: spec.size / (spec.px || 96) }; }
+    return { s: this.add.image(x, y, fallbackKey).setOrigin(0.5, originY), v6: null, base: 1 };
+  }
   applyLook() {
     const k = this.buildHero(); if (!k || !this.player.anims) return;
     const old = this.heroKey; this.heroKey = k; this.player.setTexture(k, 'idle_0'); this.player.play(k + ':idle');
@@ -430,16 +436,17 @@ export class WorldScene extends Phaser.Scene {
       if (cfg.jungle && far > 1100) continue;
       if (this.free(x, y, 10, 8) && far > (cave ? 60 : sp.enemy === 'slime' ? 220 : 120) && !G.townOfTile(Math.floor(x / T), Math.floor(y / T))) {
         const key = cfg.sprite || (sp.enemy === 'troll' ? 'troll' : 'slime');
-        let s, base = 1;
-        if (cfg.studio) { registerSprite(this, cfg.studio.key, cfg.studio.recipe); base = (cfg.studio.size || 42) / 96; s = this.add.sprite(x, y, cfg.studio.key, 'idle_0').setOrigin(0.5, 0.9).setScale(base).setAlpha(0); s.play(cfg.studio.key + ':idle'); }   // Sprite Studio art: animated, same collision and combat rules
-        else { base = cfg.scale || 1; s = this.add.image(x, y, key).setOrigin(0.5, 0.9).setScale(base).setAlpha(0); }
+        let s, base = 1, v6 = null;
+        const mv = this.mobSprite(sp.enemy, x, y, key, 0.9); if (mv.v6) { s = mv.s.setAlpha(0); base = mv.base; v6 = mv.v6; s.setScale(base); }
+        else if (cfg.studio) { mv.s.destroy(); registerSprite(this, cfg.studio.key, cfg.studio.recipe); base = (cfg.studio.size || 42) / 96; s = this.add.sprite(x, y, cfg.studio.key, 'idle_0').setOrigin(0.5, 0.9).setScale(base).setAlpha(0); s.play(cfg.studio.key + ':idle'); }   // Sprite Studio art: animated, same collision and combat rules
+        else { mv.s.destroy(); base = cfg.scale || 1; s = this.add.image(x, y, key).setOrigin(0.5, 0.9).setScale(base).setAlpha(0); }
         this.tweens.add({ targets: s, alpha: 1, duration: 500 });
-        this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, base, hidden: !!cfg.ambush, packSide: Math.random() < 0.5 ? 1 : -1 });
+        this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, v6, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, base, hidden: !!cfg.ambush, packSide: Math.random() < 0.5 ? 1 : -1 });
         if (cfg.ambush) s.setAlpha(0.5);
         if (cfg.pack) for (let k = 0; k < 2 && n + 1 + k < sp.max; k++) {                              // hounds arrive in packs of three
           const px = x + (k ? 26 : -26), py = y + 10; if (!this.free(px, py, 10, 8)) continue;
-          const s2 = this.add.image(px, py, key).setOrigin(0.5, 0.9);
-          this.slimes.push({ kind: sp.enemy, cfg, sp, x: px, y: py, s: s2, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, packSide: k ? -1 : 1 });
+          const m2 = this.mobSprite(sp.enemy, px, py, key, 0.9), s2 = m2.s;
+          this.slimes.push({ kind: sp.enemy, cfg, sp, x: px, y: py, s: s2, v6: m2.v6, base: m2.v6 ? m2.base : undefined, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, packSide: k ? -1 : 1 });
         }
         break;
       }
@@ -504,7 +511,8 @@ export class WorldScene extends Phaser.Scene {
       const squish = sl.kind === 'troll' || cfg.jungle ? 1 : 1 + Math.sin(time / 140 + sl.x) * 0.08;
       const gait = cfg.jungle && (vx || vy) && !sl.windUntil ? Math.abs(Math.sin(time / (cfg.big ? 190 : 120) + sl.x)) : 0;   // a hop when moving, a lean when charging
       const b = sl.base || 1;
-      if (cfg.studio) { const want = (vx || vy) && d > 18 && !stunned ? 'walk' : 'idle'; if (sl.anim !== want && time > (sl.atkUntil || 0)) { sl.anim = want; sl.s.play(cfg.studio.key + ':' + want, true); } }
+      const ak = sl.v6 || (cfg.studio && cfg.studio.key);
+      if (ak) { const want = (vx || vy) && d > 18 && !stunned ? 'walk' : 'idle'; if (sl.anim !== want && time > (sl.atkUntil || 0)) { sl.anim = want; sl.s.play(ak + ':' + want, true); } if (sl.v6 && Math.abs(vx) > 1) sl.s.setFlipX(vx < 0); }
       sl.s.setPosition(sl.x, sl.y - gait * (cfg.big ? 2 : 3)).setScale(b / squish, b * squish).setDepth(sl.y).setAngle(cfg.jungle ? (time < (sl.windUntil || 0) ? -6 : gait * 2 * Math.sign(vx || 1)) : 0);
       if (sl.dir !== undefined && vx) sl.s.setFlipX(vx < 0 && !!cfg.jungle);
       if (stunned) sl.s.setTint(0x8fb4ff); else if (time < (sl.windUntil || 0)) sl.s.setTint(0xffe9a0); else if (time < (sl.spookUntil || 0)) sl.s.setTint(0xfff0a0); else if (sl.s.isTinted) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); }
@@ -527,7 +535,7 @@ export class WorldScene extends Phaser.Scene {
     const th = G.buffTotal('thorns'); if (th) this.hurtSlime(sl, Math.max(1, Math.round(dmgIn * th / 100)));
     if (cfg.poison) { G.addPoison(cfg.poison); this.float(S.pos.x + 12, S.pos.y - 52, 'poisoned', '#9fe86a'); if (!S.tips.poisonWarn) { S.tips.poisonWarn = 1; lumen('Poison eats a little health every couple of seconds, but never the last point. A camp fire or any town clears it, and the Antidote buff softens it.', 8000); } }
     if (cfg.thunder) { this.float(S.pos.x + 14, S.pos.y - 60, '⚡ shock', '#ffe46a'); this.cameras.main.flash(90, 255, 232, 120); }
-    if (cfg.studio && sl.s.anims) { sl.anim = 'attack'; sl.atkUntil = this.time.now + 420; sl.s.play(cfg.studio.key + ':attack', true); }
+    if ((sl.v6 || cfg.studio) && sl.s.anims) { sl.anim = 'attack'; sl.atkUntil = this.time.now + 420; sl.s.play((sl.v6 || cfg.studio.key) + ':attack', true); }
     if (cfg.drain) { const m = Math.min(S.mana, cfg.drain); if (m > 0) { S.mana -= m; refreshMana(); this.float(S.pos.x - 12, S.pos.y - 52, `-${m} mana`, '#c9a0ff'); } }
     if (cfg.pilfer) { const n = Math.min(S.gold, cfg.pilfer[0] + Math.floor(Math.random() * (cfg.pilfer[1] - cfg.pilfer[0] + 1))); if (n > 0) { S.gold -= n; sl.pilfered = (sl.pilfered || 0) + n; this.float(S.pos.x, S.pos.y - 58, `-${n} gold`, '#ffd36a'); G.S.stats && refreshHud(); } }
     refreshHud();
@@ -553,9 +561,9 @@ export class WorldScene extends Phaser.Scene {
       const far = Math.hypot(x - S.pos.x, y - S.pos.y);
       if (far > (sp.enemy === 'foamy' ? 700 : 900) || far < (cave ? 90 : 150)) continue;
       if (!this.freeWater(x, y, 14, 12)) continue;
-      const s = this.add.image(x, y, cfg.sprite).setOrigin(0.5, cfg.big ? 0.8 : 0.85).setAlpha(0);
+      const sm = this.mobSprite(sp.enemy, x, y, cfg.sprite, cfg.big ? 0.8 : 0.85), s = sm.s.setAlpha(0); if (sm.v6) s.setScale(sm.base);
       this.tweens.add({ targets: s, alpha: 1, duration: 900 });
-      this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, sea: true, calmUntil: 0, provoked: false });
+      this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, v6: sm.v6, base: sm.v6 ? sm.base : undefined, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, sea: true, calmUntil: 0, provoked: false });
       break;
     }
   }
@@ -995,8 +1003,8 @@ export class WorldScene extends Phaser.Scene {
       sl.summonAt = time + cfg.summon.every; const kids = this.slimes.filter(m => m.summoner === sl && m.hp > 0).length;
       for (let k = kids; k < cfg.summon.max && k < kids + 2; k++) {
         const kc = G.enemyDef(cfg.summon.kind), a = Math.random() * 6.28, kx = sl.x + Math.cos(a) * 60, ky = sl.y + Math.sin(a) * 40; if (!this.free(kx, ky, 10, 8)) continue;
-        const ks = this.add.image(kx, ky, kc.sprite).setOrigin(0.5, 0.9);
-        this.slimes.push({ kind: cfg.summon.kind, cfg: kc, sp: { ...sl.sp, near: 0, max: 99, roam: 8, hours: null }, x: kx, y: ky, s: ks, hp: kc.hp, hitAt: 0, dir: 0, turn: 0, stunUntil: 0, tint: 0, base: 1, summoner: sl, packSide: 1 });
+        const km = this.mobSprite(cfg.summon.kind, kx, ky, kc.sprite, 0.9), ks = km.s;
+        this.slimes.push({ kind: cfg.summon.kind, cfg: kc, sp: { ...sl.sp, near: 0, max: 99, roam: 8, hours: null }, x: kx, y: ky, s: ks, v6: km.v6, hp: kc.hp, hitAt: 0, dir: 0, turn: 0, stunUntil: 0, tint: 0, base: km.v6 ? km.base : 1, summoner: sl, packSide: 1 });
       }
       this.float(sl.x, sl.y - 100, 'the Rot answers', '#c9f08a');
     }
@@ -1114,7 +1122,7 @@ export class WorldScene extends Phaser.Scene {
     if (m.first) toast(`MarkBook: you met ${n.name}`, 'gold');
     if (m.gain) this.float(n.s.x, n.s.y - 44, `+${m.gain} ♥`, '#ff9db4');
     if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
-    if (G.bardDef(n.id) && G.bardsOn() && !G.partyIds().includes(n.id)) return openBard(n.id);
+    if (G.bardDef(n.id) && (G.bardsOn() || G.bardDef(n.id).always) && !G.partyIds().includes(n.id)) return openBard(n.id);
     if (G.partyIds().includes(n.id)) { const l = G.followerLine(n.id); if (l) return dialog([[n.name, l]]); }
     const stage = G.npcStage(n);
     if (stage) return dialog(G.stageLines(stage).map(l => [n.name, l]), () => { G.applyStage(stage, n); if (stage.toast) toast(stage.toast, 'gold big'); refreshHud(); });

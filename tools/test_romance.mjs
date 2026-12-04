@@ -27,7 +27,7 @@ const old = JSON.parse(fs.readFileSync(new URL('./saves/era14-v0123-knights.json
 G.setState(G.fromPacket(old)); assert.equal(G.S.look.gender, 'male'); assert.equal(G.S.familiar.human, false);
 // ---- the new people ----
 fresh(); const P = D.sprites.people;
-for (const id of ['rowan', 'isolde', 'maren', 'clara']) { const n = npc(id); assert.ok(n && n.proposed && n.where === 'Kingsreach' && P[id], id); assert.ok(n.name.endsWith('Valcrest')); for (const l of n.likes) assert.ok(D.items.items.find(i => i.id === l), id + ' likes ' + l); }
+for (const id of ['rowan', 'isolde', 'maren', 'clara']) { const n = npc(id); assert.ok(n && !n.proposed && n.where === 'Kingsreach' && P[id], id); assert.ok(n.name.endsWith('Valcrest')); for (const l of n.likes) assert.ok(D.items.items.find(i => i.id === l), id + ' likes ' + l); }
 assert.equal(P.rowan.gender, 'male'); assert.equal(P.isolde.gender, 'female');
 // ---- courtship ----
 const meet = id => { G.S.markbook.met[id] ||= { first: 1, last: 1, affection: 0, today: 0, todayDay: 1 }; };
