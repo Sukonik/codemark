@@ -21,3 +21,14 @@ See the Design Resource Library for SpriteCook, Pixel Crawler, Tiny Swords and U
 ## Validation
 
 node tools/test_sprite_studio.mjs checks recipe normalization, deterministic drawing commands, all 72 example frames and sheet layout with a mock Canvas. Test actual Canvas rendering, PNG, clipboard, save/reload, import/export, mobile layout and Phaser registration in browser before production integration. Keep frozen releases untouched.
+
+
+## v2 Royal Asset Workshop (December 2026)
+
+[Latest](https://sukonik.github.io/codemark/sprite-studio/) · [v2](https://sukonik.github.io/codemark/sprite-studio/versions/v2/) · [v1 archive](https://sukonik.github.io/codemark/sprite-studio/versions/v1/) · [Studio version history](https://sukonik.github.io/codemark/sprite-studio/versions/)
+
+122 original v2 designs across 15 categories, plus six legacy examples. The gallery filters and searches templates; Load opens a recipe in the editor. More detailed layered 2D characters, elemental slime silhouettes, props and buildings borrow design principles from the resource library (Pixel Crawler, Tiny Swords, SpriteCook, DungeonTileset II, Timberwolf weapons, lantern and swamp references), not their actual assets. No third-party art, AI API or new game dependency. All artwork remains procedural candidate art. Some variants share geometry; full directional sprites, production-quality animation and seamless/autotile sets are future work.
+
+V2 exports 96px frames: 4x3 actor sheets, 4x1 lighting/water/effect loops, 1x1 static items/tiles/structures; single-frame PNGs available. Recipe version 2 preserves original category/variant/colors/seed. Copy Phaser code uses version-specific engine path and named frames; scale 32px for tiles, 42px for actors, 64px for props as starting values, adjust anchors/collision separately. Current game uses legacy generator.js unchanged; v2 does not replace it. V1's storage remains separate; v2 copies legacy named recipes on first visit and accepts v1 or v2 import. No cloud sync; export JSON to share. Each future Studio version should have a permanent version directory and updated version navigation; never change past renderer semantics. The root points to the latest Studio version. No frozen game releases edited.
+
+Automated mock-Canvas tests validate all v2 design frames, layout, code export and legacy equivalence. Browser visual QA and actual Phaser integration remain separate gates.
