@@ -1083,7 +1083,7 @@ export class WorldScene extends Phaser.Scene {
     if (G.bardDef(n.id) && G.bardsOn() && !G.partyIds().includes(n.id)) return openBard(n.id);
     if (G.partyIds().includes(n.id)) { const l = G.followerLine(n.id); if (l) return dialog([[n.name, l]]); }
     const stage = G.npcStage(n);
-    if (stage) return dialog(stage.lines.map(l => [n.name, l]), () => { G.applyStage(stage); if (stage.toast) toast(stage.toast, 'gold big'); refreshHud(); });
+    if (stage) return dialog(G.stageLines(stage).map(l => [n.name, l]), () => { G.applyStage(stage); if (stage.toast) toast(stage.toast, 'gold big'); refreshHud(); });
     if (n.quest === 'mark_remembers') return this.orenTalk(n);
     if (n.quest) return this.questTalk(n);
     const inv = G.investmentFor(n.id);

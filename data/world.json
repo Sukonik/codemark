@@ -207,12 +207,12 @@
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..........T..............................::........................R........T................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...........R.............................::..........................T.......................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH....T............T.......................::................................................T.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........TT...T..................PPPPPPPPP::PPPPPPPPPP........................T...............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH................................PPPPPPPPP::PPPPPPPPPP........................T...............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH................................PPPPPPPPP::PPPPPPPPPP........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............T................PPPPPPPPP::PPPPPPPPPP..............T............T....T.......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..........T....T................PPPPPPPPP::PPPPPPPPPP.....................T...........T......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............T................PPPPPPPPP::PPPPPPPPPP.....................T...........T......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..T.............................PPPPPPPPP::PPPPPPPPPP............................TT....R.....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH................................PPPPPPPPP::PPPPPPPPPP........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........:......................PPPPPPPPP::PPPPPPPPPP........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::::::::::::::::::............PPPPPPPPP::PPPPPPPPPP............::::::::::::::::::::::::::..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::::::::::::::::::............PPPPPPPPP::PPPPPPPPPP............::::::::::::::::::::::::::..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH................................PPPPPPPPP::PPPPPPPPPP........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
@@ -788,6 +788,25 @@
    ]
   },
   {
+   "id": "alder_archive",
+   "name": "The Alder Archive",
+   "kind": "hall",
+   "x": 64,
+   "y": 198,
+   "w": 8,
+   "h": 4,
+   "roof": "#4a5a7a",
+   "door": [
+    67,
+    202
+   ],
+   "keeper": "The Alder Archive",
+   "lines": [
+    "A plaque by the door: Every crest ever made is kept within. House Ashcombe, honest keepers. Speak with Benedict Ashcombe outside.",
+    "Your house is entered on the rolls here, in plain ink."
+   ]
+  },
+  {
    "id": "dunmore_ward",
    "name": "The Dunmore Wardhouse",
    "kind": "hall",
@@ -1353,6 +1372,16 @@
    ]
   },
   {
+   "id": "alder_archive",
+   "name": "The Alder Archive",
+   "rect": [
+    60,
+    196,
+    76,
+    210
+   ]
+  },
+  {
    "id": "fort_dunmore",
    "name": "Fort Dunmore",
    "rect": [
@@ -1648,6 +1677,22 @@
   [
    103,
    174
+  ],
+  [
+   66,
+   203
+  ],
+  [
+   68,
+   203
+  ],
+  [
+   64,
+   206
+  ],
+  [
+   72,
+   206
   ],
   [
    88,

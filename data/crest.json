@@ -1,631 +1,641 @@
 {
-  "shapes": [
-    "heater",
-    "round",
-    "kite",
-    "banner"
-  ],
-  "divisions": [
-    "plain",
-    "per-pale",
-    "per-fess",
-    "per-bend",
-    "quarterly"
-  ],
-  "tinctures": [
-    {
-      "id": "gules",
-      "name": "Crimson",
-      "hex": "#b3262d"
-    },
-    {
-      "id": "azure",
-      "name": "Blue",
-      "hex": "#2453a6"
-    },
-    {
-      "id": "vert",
-      "name": "Green",
-      "hex": "#2e7d4a"
-    },
-    {
-      "id": "purpure",
-      "name": "Purple",
-      "hex": "#6b3b8f"
-    },
-    {
-      "id": "sable",
-      "name": "Black",
-      "hex": "#1d1d22"
-    },
-    {
-      "id": "or",
-      "name": "Gold",
-      "hex": "#d9a933"
-    },
-    {
-      "id": "argent",
-      "name": "Silver",
-      "hex": "#e9e7e1"
-    }
-  ],
-  "charges": [
-    {
-      "id": "hammer",
-      "name": "Hammer"
-    },
-    {
-      "id": "star",
-      "name": "Star"
-    },
-    {
-      "id": "wave",
-      "name": "Wave"
-    },
-    {
-      "id": "tree",
-      "name": "Tree"
-    },
-    {
-      "id": "flame",
-      "name": "Flame"
-    },
-    {
-      "id": "key",
-      "name": "Key"
-    },
-    {
-      "id": "crown",
-      "name": "Crown"
-    },
-    {
-      "id": "eye",
-      "name": "Eye"
-    }
-  ],
-  "deeds": [
-    {
-      "id": "landholder",
-      "name": "Landholder",
-      "mark": "tower",
-      "when": {
-        "type": "owns",
-        "id": "brewery"
-      },
-      "text": "You hold land in Emberwell."
-    },
-    {
-      "id": "brewer",
-      "name": "Master of the Vat",
-      "mark": "tankard",
-      "when": {
-        "type": "sold",
-        "item": "ale",
-        "count": 10
-      },
-      "text": "Ten ales sold under your name."
-    },
-    {
-      "id": "woodsman",
-      "name": "Woodsman",
-      "mark": "axe",
-      "when": {
-        "type": "skill",
-        "skill": "woodcutting",
-        "level": 5
-      },
-      "text": "The forest knows your axe."
-    },
-    {
-      "id": "delver",
-      "name": "Delver",
-      "mark": "pick",
-      "when": {
-        "type": "skill",
-        "skill": "mining",
-        "level": 5
-      },
-      "text": "Copper answers your pick."
-    },
-    {
-      "id": "slayer",
-      "name": "Slime Bane",
-      "mark": "sword",
-      "when": {
-        "type": "kills",
-        "enemy": "slime",
-        "count": 10
-      },
-      "text": "Ten slimes fallen."
-    },
-    {
-      "id": "awakened",
-      "name": "Awakened Mark",
-      "mark": "spark",
-      "when": {
-        "type": "quest",
-        "id": "mark_remembers"
-      },
-      "text": "The world remembers your mark."
-    }
-  ],
-  "box": {
-    "name": "Crest Box",
-    "categories": [
-      {
-        "id": "skill",
-        "name": "Skill Crests",
-        "description": "Recognition of skill and professional mastery."
-      },
-      {
-        "id": "royal",
-        "name": "Royal Crests",
-        "description": "Honors conferred by a royal court."
-      },
-      {
-        "id": "guild",
-        "name": "Guild Crests",
-        "description": "Trade guild membership and distinction."
-      },
-      {
-        "id": "noble",
-        "name": "Noble Crests",
-        "description": "Recognition from nobles or independent titleholders."
-      },
-      {
-        "id": "combat",
-        "name": "Combat Crests",
-        "description": "Combat accomplishments and future weapon guild mastery."
-      },
-      {
-        "id": "mage",
-        "name": "Mage Crests",
-        "description": "Recognition of magical study and future spell mastery."
-      },
-      {
-        "id": "property",
-        "name": "Property Crests",
-        "description": "Land, stewardship and business achievements."
-      },
-      {
-        "id": "story",
-        "name": "Story Crests",
-        "description": "Story milestones and discoveries."
-      },
-      {
-        "id": "legacy",
-        "name": "Legacy Crests",
-        "description": "Unmatched historic marks retained from older saves."
-      }
-    ],
-    "awards": [
-      {
-        "id": "deed:landholder",
-        "category": "property",
-        "name": "Landholder",
-        "icon": "tower",
-        "description": "You hold land in Emberwell.",
-        "deed": "landholder"
-      },
-      {
-        "id": "deed:brewer",
-        "category": "skill",
-        "name": "Master of the Vat",
-        "icon": "tankard",
-        "description": "Ten ales sold under your name.",
-        "deed": "brewer"
-      },
-      {
-        "id": "deed:woodsman",
-        "category": "skill",
-        "name": "Woodsman",
-        "icon": "axe",
-        "description": "The forest knows your axe.",
-        "deed": "woodsman"
-      },
-      {
-        "id": "deed:delver",
-        "category": "skill",
-        "name": "Delver",
-        "icon": "pick",
-        "description": "Copper answers your pick.",
-        "deed": "delver"
-      },
-      {
-        "id": "deed:slayer",
-        "category": "combat",
-        "name": "Slime Bane",
-        "icon": "sword",
-        "description": "Ten slimes fallen.",
-        "deed": "slayer"
-      },
-      {
-        "id": "deed:awakened",
-        "category": "story",
-        "name": "Awakened Mark",
-        "icon": "spark",
-        "description": "The world remembers your mark.",
-        "deed": "awakened"
-      },
-      {
-        "id": "skill:melee-5",
-        "category": "skill",
-        "name": "Melee Adept",
-        "icon": "sword",
-        "description": "Reach level 5 in melee.",
-        "when": {
-          "type": "skill",
-          "skill": "melee",
-          "level": 5
-        }
-      },
-      {
-        "id": "skill:farming-5",
-        "category": "skill",
-        "name": "Harvest Hand",
-        "icon": "tree",
-        "description": "Reach level 5 in farming.",
-        "when": {
-          "type": "skill",
-          "skill": "farming",
-          "level": 5
-        }
-      },
-      {
-        "id": "skill:brewing-5",
-        "category": "skill",
-        "name": "Brewing Adept",
-        "icon": "tankard",
-        "description": "Reach level 5 in brewing.",
-        "when": {
-          "type": "skill",
-          "skill": "brewing",
-          "level": 5
-        }
-      },
-      {
-        "id": "skill:commerce-5",
-        "category": "skill",
-        "name": "Market Adept",
-        "icon": "key",
-        "description": "Reach level 5 in commerce.",
-        "when": {
-          "type": "skill",
-          "skill": "commerce",
-          "level": 5
-        }
-      },
-      {
-        "id": "mage:flamewheel",
-        "category": "mage",
-        "name": "Flamewheel Initiate",
-        "icon": "flame",
-        "description": "Learn the Flamewheel of Emberwell from Georgy's page.",
-        "when": {
-          "type": "spell",
-          "id": "red.flamewheel"
-        }
-      },
-      {
-        "id": "guild:stonebound",
-        "category": "guild",
-        "name": "Stonebound Mason",
-        "icon": "tower",
-        "description": "Join the Stonebound in Cairn.",
-        "when": {
-          "type": "guild",
-          "id": "stonebound"
-        }
-      },
-      {
-        "id": "guild:wayfinders",
-        "category": "guild",
-        "name": "Wayfinder",
-        "icon": "eye",
-        "description": "Join the Wayfinders in Saltby.",
-        "when": {
-          "type": "guild",
-          "id": "wayfinders"
-        }
-      },
-      {
-        "id": "combat:redaxe",
-        "category": "combat",
-        "name": "Red Axe Initiate",
-        "icon": "axe",
-        "description": "Join the Red Axe in Cairn.",
-        "when": {
-          "type": "guild",
-          "id": "redaxe"
-        }
-      },
-      {
-        "id": "combat:twinfangs",
-        "category": "combat",
-        "name": "Twin Fangs Recruit",
-        "icon": "sword",
-        "description": "Join the Twin Fangs in Saltby.",
-        "when": {
-          "type": "guild",
-          "id": "twinfangs"
-        }
-      },
-      {
-        "id": "property:plot",
-        "category": "property",
-        "name": "Plot Owner",
-        "icon": "tower",
-        "description": "Buy your first plot of land.",
-        "when": {
-          "type": "plots",
-          "count": 1
-        }
-      },
-      {
-        "id": "property:builder",
-        "category": "property",
-        "name": "Builder",
-        "icon": "pick",
-        "description": "Finish your first building or restoration.",
-        "when": {
-          "type": "built"
-        }
-      },
-      {
-        "id": "noble:tolland",
-        "category": "noble",
-        "name": "Known to House Tolland",
-        "icon": "crown",
-        "description": "Meet Lord Gideon Tolland of Emberwell Vale.",
-        "when": {
-          "type": "met",
-          "npc": "gideon"
-        }
-      },
-      {
-        "id": "weapon:sword",
-        "category": "combat",
-        "name": "Swordhand",
-        "icon": "sword",
-        "description": "Twenty-five foes fallen to the sword.",
-        "when": {
-          "type": "weaponKills",
-          "family": "sword",
-          "count": 25
-        }
-      },
-      {
-        "id": "weapon:greatsword",
-        "category": "combat",
-        "name": "Greatblade",
-        "icon": "greatsword",
-        "description": "Twenty-five foes fallen to the greatsword.",
-        "when": {
-          "type": "weaponKills",
-          "family": "greatsword",
-          "count": 25
-        }
-      },
-      {
-        "id": "weapon:dual_blades",
-        "category": "combat",
-        "name": "Twin Blades",
-        "icon": "blades",
-        "description": "Twenty-five foes fallen to dual blades.",
-        "when": {
-          "type": "weaponKills",
-          "family": "dual_blades",
-          "count": 25
-        }
-      },
-      {
-        "id": "weapon:bow",
-        "category": "combat",
-        "name": "Bowman",
-        "icon": "bow",
-        "description": "Twenty-five foes fallen to the bow.",
-        "when": {
-          "type": "weaponKills",
-          "family": "bow",
-          "count": 25
-        }
-      },
-      {
-        "id": "weapon:staff",
-        "category": "combat",
-        "name": "Staffbearer",
-        "icon": "staff",
-        "description": "Twenty-five foes fallen to the staff.",
-        "when": {
-          "type": "weaponKills",
-          "family": "staff",
-          "count": 25
-        }
-      },
-      {
-        "id": "weapon:wand",
-        "category": "combat",
-        "name": "Sparkcaller",
-        "icon": "wand",
-        "description": "Twenty-five foes fallen to the wand.",
-        "when": {
-          "type": "weaponKills",
-          "family": "wand",
-          "count": 25
-        }
-      },
-      {
-        "id": "weapon:spear",
-        "category": "combat",
-        "name": "Spearhead",
-        "icon": "spear",
-        "description": "Twenty-five foes fallen to the spear.",
-        "when": {
-          "type": "weaponKills",
-          "family": "spear",
-          "count": 25
-        }
-      },
-      {
-        "id": "weapon:shield",
-        "category": "combat",
-        "name": "Shieldwall",
-        "icon": "shield",
-        "description": "Twenty-five foes fallen to the shield.",
-        "when": {
-          "type": "weaponKills",
-          "family": "shield",
-          "count": 25
-        }
-      },
-      {
-        "id": "weapon:axe",
-        "category": "combat",
-        "name": "Axebearer",
-        "icon": "axe",
-        "description": "Twenty-five foes fallen to the axe.",
-        "when": {
-          "type": "weaponKills",
-          "family": "axe",
-          "count": 25
-        }
-      },
-      {
-        "id": "weapon:hammer",
-        "category": "combat",
-        "name": "Hammerfall",
-        "icon": "hammer",
-        "description": "Twenty-five foes fallen to the hammer.",
-        "when": {
-          "type": "weaponKills",
-          "family": "hammer",
-          "count": 25
-        }
-      },
-      {
-        "id": "weapon:dagger",
-        "category": "combat",
-        "name": "Quiet Hand",
-        "icon": "dagger",
-        "description": "Twenty-five foes fallen to the dagger.",
-        "when": {
-          "type": "weaponKills",
-          "family": "dagger",
-          "count": 25
-        }
-      },
-      {
-        "id": "weapon:trident",
-        "category": "combat",
-        "name": "Tidehand",
-        "icon": "trident",
-        "description": "Twenty-five foes fallen to the trident.",
-        "when": {
-          "type": "weaponKills",
-          "family": "trident",
-          "count": 25
-        }
-      },
-      {
-        "id": "weapon:slingshot",
-        "category": "combat",
-        "name": "Stone Slinger",
-        "icon": "slingshot",
-        "description": "Twenty-five foes fallen to the slingshot.",
-        "when": {
-          "type": "weaponKills",
-          "family": "slingshot",
-          "count": 25
-        }
-      },
-      {
-        "id": "weapon:throwing_axe",
-        "category": "combat",
-        "name": "Axe Thrower",
-        "icon": "thrownaxe",
-        "description": "Twenty-five foes fallen to the throwing axe.",
-        "when": {
-          "type": "weaponKills",
-          "family": "throwing_axe",
-          "count": 25
-        }
-      },
-      {
-        "id": "weapon:ranger",
-        "category": "combat",
-        "name": "Ranger",
-        "icon": "bow",
-        "description": "Twenty-five foes each to the bow, the slingshot and the throwing axe.",
-        "when": {
-          "type": "weaponKills",
-          "families": [
-            "bow",
-            "slingshot",
-            "throwing_axe"
-          ],
-          "count": 25
-        }
-      },
-      {
-        "id": "spell:red.iceshot",
-        "category": "mage",
-        "name": "Frost Marked",
-        "icon": "star",
-        "description": "Learned Ice Shot at the Frost Mark Shrine.",
-        "when": {
-          "type": "spell",
-          "id": "red.iceshot"
-        }
-      },
-      {
-        "id": "spell:red.waterbarrier",
-        "category": "mage",
-        "name": "Tide Marked",
-        "icon": "star",
-        "description": "Learned Water Barrier at the Tide Mark Shrine.",
-        "when": {
-          "type": "spell",
-          "id": "red.waterbarrier"
-        }
-      },
-      {
-        "id": "spell:red.thunderclap",
-        "category": "mage",
-        "name": "Storm Marked",
-        "icon": "star",
-        "description": "Learned Thunder Clap at the Storm Mark Shrine.",
-        "when": {
-          "type": "spell",
-          "id": "red.thunderclap"
-        }
-      },
-      {
-        "id": "spell:red.steelclaw",
-        "category": "mage",
-        "name": "Steel Marked",
-        "icon": "star",
-        "description": "Learned Steel Claw at the Steel Mark Shrine.",
-        "when": {
-          "type": "spell",
-          "id": "red.steelclaw"
-        }
-      },
-      {
-        "id": "spell:all_marks",
-        "category": "mage",
-        "name": "Four Marks",
-        "icon": "star",
-        "description": "Learned all four Gloomwild spells.",
-        "when": {
-          "type": "allSpells",
-          "ids": [
-            "red.iceshot",
-            "red.waterbarrier",
-            "red.thunderclap",
-            "red.steelclaw"
-          ]
-        }
-      }
-    ]
+ "shapes": [
+  "heater",
+  "round",
+  "kite",
+  "banner"
+ ],
+ "divisions": [
+  "plain",
+  "per-pale",
+  "per-fess",
+  "per-bend",
+  "quarterly"
+ ],
+ "tinctures": [
+  {
+   "id": "gules",
+   "name": "Crimson",
+   "hex": "#b3262d"
+  },
+  {
+   "id": "azure",
+   "name": "Blue",
+   "hex": "#2453a6"
+  },
+  {
+   "id": "vert",
+   "name": "Green",
+   "hex": "#2e7d4a"
+  },
+  {
+   "id": "purpure",
+   "name": "Purple",
+   "hex": "#6b3b8f"
+  },
+  {
+   "id": "sable",
+   "name": "Black",
+   "hex": "#1d1d22"
+  },
+  {
+   "id": "or",
+   "name": "Gold",
+   "hex": "#d9a933"
+  },
+  {
+   "id": "argent",
+   "name": "Silver",
+   "hex": "#e9e7e1"
   }
+ ],
+ "charges": [
+  {
+   "id": "hammer",
+   "name": "Hammer"
+  },
+  {
+   "id": "star",
+   "name": "Star"
+  },
+  {
+   "id": "wave",
+   "name": "Wave"
+  },
+  {
+   "id": "tree",
+   "name": "Tree"
+  },
+  {
+   "id": "flame",
+   "name": "Flame"
+  },
+  {
+   "id": "key",
+   "name": "Key"
+  },
+  {
+   "id": "crown",
+   "name": "Crown"
+  },
+  {
+   "id": "eye",
+   "name": "Eye"
+  }
+ ],
+ "deeds": [
+  {
+   "id": "landholder",
+   "name": "Landholder",
+   "mark": "tower",
+   "when": {
+    "type": "owns",
+    "id": "brewery"
+   },
+   "text": "You hold land in Emberwell."
+  },
+  {
+   "id": "brewer",
+   "name": "Master of the Vat",
+   "mark": "tankard",
+   "when": {
+    "type": "sold",
+    "item": "ale",
+    "count": 10
+   },
+   "text": "Ten ales sold under your name."
+  },
+  {
+   "id": "woodsman",
+   "name": "Woodsman",
+   "mark": "axe",
+   "when": {
+    "type": "skill",
+    "skill": "woodcutting",
+    "level": 5
+   },
+   "text": "The forest knows your axe."
+  },
+  {
+   "id": "delver",
+   "name": "Delver",
+   "mark": "pick",
+   "when": {
+    "type": "skill",
+    "skill": "mining",
+    "level": 5
+   },
+   "text": "Copper answers your pick."
+  },
+  {
+   "id": "slayer",
+   "name": "Slime Bane",
+   "mark": "sword",
+   "when": {
+    "type": "kills",
+    "enemy": "slime",
+    "count": 10
+   },
+   "text": "Ten slimes fallen."
+  },
+  {
+   "id": "awakened",
+   "name": "Awakened Mark",
+   "mark": "spark",
+   "when": {
+    "type": "quest",
+    "id": "mark_remembers"
+   },
+   "text": "The world remembers your mark."
+  },
+  {
+   "id": "archive_friend",
+   "name": "Friend of the Archive",
+   "mark": "tower",
+   "when": {
+    "type": "standing",
+    "min": 20
+   },
+   "text": "House Ashcombe trusts your name in the Alder Archive."
+  }
+ ],
+ "box": {
+  "name": "Crest Box",
+  "categories": [
+   {
+    "id": "skill",
+    "name": "Skill Crests",
+    "description": "Recognition of skill and professional mastery."
+   },
+   {
+    "id": "royal",
+    "name": "Royal Crests",
+    "description": "Honors conferred by a royal court."
+   },
+   {
+    "id": "guild",
+    "name": "Guild Crests",
+    "description": "Trade guild membership and distinction."
+   },
+   {
+    "id": "noble",
+    "name": "Noble Crests",
+    "description": "Recognition from nobles or independent titleholders."
+   },
+   {
+    "id": "combat",
+    "name": "Combat Crests",
+    "description": "Combat accomplishments and future weapon guild mastery."
+   },
+   {
+    "id": "mage",
+    "name": "Mage Crests",
+    "description": "Recognition of magical study and future spell mastery."
+   },
+   {
+    "id": "property",
+    "name": "Property Crests",
+    "description": "Land, stewardship and business achievements."
+   },
+   {
+    "id": "story",
+    "name": "Story Crests",
+    "description": "Story milestones and discoveries."
+   },
+   {
+    "id": "legacy",
+    "name": "Legacy Crests",
+    "description": "Unmatched historic marks retained from older saves."
+   }
+  ],
+  "awards": [
+   {
+    "id": "deed:landholder",
+    "category": "property",
+    "name": "Landholder",
+    "icon": "tower",
+    "description": "You hold land in Emberwell.",
+    "deed": "landholder"
+   },
+   {
+    "id": "deed:brewer",
+    "category": "skill",
+    "name": "Master of the Vat",
+    "icon": "tankard",
+    "description": "Ten ales sold under your name.",
+    "deed": "brewer"
+   },
+   {
+    "id": "deed:woodsman",
+    "category": "skill",
+    "name": "Woodsman",
+    "icon": "axe",
+    "description": "The forest knows your axe.",
+    "deed": "woodsman"
+   },
+   {
+    "id": "deed:delver",
+    "category": "skill",
+    "name": "Delver",
+    "icon": "pick",
+    "description": "Copper answers your pick.",
+    "deed": "delver"
+   },
+   {
+    "id": "deed:slayer",
+    "category": "combat",
+    "name": "Slime Bane",
+    "icon": "sword",
+    "description": "Ten slimes fallen.",
+    "deed": "slayer"
+   },
+   {
+    "id": "deed:awakened",
+    "category": "story",
+    "name": "Awakened Mark",
+    "icon": "spark",
+    "description": "The world remembers your mark.",
+    "deed": "awakened"
+   },
+   {
+    "id": "skill:melee-5",
+    "category": "skill",
+    "name": "Melee Adept",
+    "icon": "sword",
+    "description": "Reach level 5 in melee.",
+    "when": {
+     "type": "skill",
+     "skill": "melee",
+     "level": 5
+    }
+   },
+   {
+    "id": "skill:farming-5",
+    "category": "skill",
+    "name": "Harvest Hand",
+    "icon": "tree",
+    "description": "Reach level 5 in farming.",
+    "when": {
+     "type": "skill",
+     "skill": "farming",
+     "level": 5
+    }
+   },
+   {
+    "id": "skill:brewing-5",
+    "category": "skill",
+    "name": "Brewing Adept",
+    "icon": "tankard",
+    "description": "Reach level 5 in brewing.",
+    "when": {
+     "type": "skill",
+     "skill": "brewing",
+     "level": 5
+    }
+   },
+   {
+    "id": "skill:commerce-5",
+    "category": "skill",
+    "name": "Market Adept",
+    "icon": "key",
+    "description": "Reach level 5 in commerce.",
+    "when": {
+     "type": "skill",
+     "skill": "commerce",
+     "level": 5
+    }
+   },
+   {
+    "id": "mage:flamewheel",
+    "category": "mage",
+    "name": "Flamewheel Initiate",
+    "icon": "flame",
+    "description": "Learn the Flamewheel of Emberwell from Georgy's page.",
+    "when": {
+     "type": "spell",
+     "id": "red.flamewheel"
+    }
+   },
+   {
+    "id": "guild:stonebound",
+    "category": "guild",
+    "name": "Stonebound Mason",
+    "icon": "tower",
+    "description": "Join the Stonebound in Cairn.",
+    "when": {
+     "type": "guild",
+     "id": "stonebound"
+    }
+   },
+   {
+    "id": "guild:wayfinders",
+    "category": "guild",
+    "name": "Wayfinder",
+    "icon": "eye",
+    "description": "Join the Wayfinders in Saltby.",
+    "when": {
+     "type": "guild",
+     "id": "wayfinders"
+    }
+   },
+   {
+    "id": "combat:redaxe",
+    "category": "combat",
+    "name": "Red Axe Initiate",
+    "icon": "axe",
+    "description": "Join the Red Axe in Cairn.",
+    "when": {
+     "type": "guild",
+     "id": "redaxe"
+    }
+   },
+   {
+    "id": "combat:twinfangs",
+    "category": "combat",
+    "name": "Twin Fangs Recruit",
+    "icon": "sword",
+    "description": "Join the Twin Fangs in Saltby.",
+    "when": {
+     "type": "guild",
+     "id": "twinfangs"
+    }
+   },
+   {
+    "id": "property:plot",
+    "category": "property",
+    "name": "Plot Owner",
+    "icon": "tower",
+    "description": "Buy your first plot of land.",
+    "when": {
+     "type": "plots",
+     "count": 1
+    }
+   },
+   {
+    "id": "property:builder",
+    "category": "property",
+    "name": "Builder",
+    "icon": "pick",
+    "description": "Finish your first building or restoration.",
+    "when": {
+     "type": "built"
+    }
+   },
+   {
+    "id": "noble:tolland",
+    "category": "noble",
+    "name": "Known to House Tolland",
+    "icon": "crown",
+    "description": "Meet Lord Gideon Tolland of Emberwell Vale.",
+    "when": {
+     "type": "met",
+     "npc": "gideon"
+    }
+   },
+   {
+    "id": "weapon:sword",
+    "category": "combat",
+    "name": "Swordhand",
+    "icon": "sword",
+    "description": "Twenty-five foes fallen to the sword.",
+    "when": {
+     "type": "weaponKills",
+     "family": "sword",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:greatsword",
+    "category": "combat",
+    "name": "Greatblade",
+    "icon": "greatsword",
+    "description": "Twenty-five foes fallen to the greatsword.",
+    "when": {
+     "type": "weaponKills",
+     "family": "greatsword",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:dual_blades",
+    "category": "combat",
+    "name": "Twin Blades",
+    "icon": "blades",
+    "description": "Twenty-five foes fallen to dual blades.",
+    "when": {
+     "type": "weaponKills",
+     "family": "dual_blades",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:bow",
+    "category": "combat",
+    "name": "Bowman",
+    "icon": "bow",
+    "description": "Twenty-five foes fallen to the bow.",
+    "when": {
+     "type": "weaponKills",
+     "family": "bow",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:staff",
+    "category": "combat",
+    "name": "Staffbearer",
+    "icon": "staff",
+    "description": "Twenty-five foes fallen to the staff.",
+    "when": {
+     "type": "weaponKills",
+     "family": "staff",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:wand",
+    "category": "combat",
+    "name": "Sparkcaller",
+    "icon": "wand",
+    "description": "Twenty-five foes fallen to the wand.",
+    "when": {
+     "type": "weaponKills",
+     "family": "wand",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:spear",
+    "category": "combat",
+    "name": "Spearhead",
+    "icon": "spear",
+    "description": "Twenty-five foes fallen to the spear.",
+    "when": {
+     "type": "weaponKills",
+     "family": "spear",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:shield",
+    "category": "combat",
+    "name": "Shieldwall",
+    "icon": "shield",
+    "description": "Twenty-five foes fallen to the shield.",
+    "when": {
+     "type": "weaponKills",
+     "family": "shield",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:axe",
+    "category": "combat",
+    "name": "Axebearer",
+    "icon": "axe",
+    "description": "Twenty-five foes fallen to the axe.",
+    "when": {
+     "type": "weaponKills",
+     "family": "axe",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:hammer",
+    "category": "combat",
+    "name": "Hammerfall",
+    "icon": "hammer",
+    "description": "Twenty-five foes fallen to the hammer.",
+    "when": {
+     "type": "weaponKills",
+     "family": "hammer",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:dagger",
+    "category": "combat",
+    "name": "Quiet Hand",
+    "icon": "dagger",
+    "description": "Twenty-five foes fallen to the dagger.",
+    "when": {
+     "type": "weaponKills",
+     "family": "dagger",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:trident",
+    "category": "combat",
+    "name": "Tidehand",
+    "icon": "trident",
+    "description": "Twenty-five foes fallen to the trident.",
+    "when": {
+     "type": "weaponKills",
+     "family": "trident",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:slingshot",
+    "category": "combat",
+    "name": "Stone Slinger",
+    "icon": "slingshot",
+    "description": "Twenty-five foes fallen to the slingshot.",
+    "when": {
+     "type": "weaponKills",
+     "family": "slingshot",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:throwing_axe",
+    "category": "combat",
+    "name": "Axe Thrower",
+    "icon": "thrownaxe",
+    "description": "Twenty-five foes fallen to the throwing axe.",
+    "when": {
+     "type": "weaponKills",
+     "family": "throwing_axe",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:ranger",
+    "category": "combat",
+    "name": "Ranger",
+    "icon": "bow",
+    "description": "Twenty-five foes each to the bow, the slingshot and the throwing axe.",
+    "when": {
+     "type": "weaponKills",
+     "families": [
+      "bow",
+      "slingshot",
+      "throwing_axe"
+     ],
+     "count": 25
+    }
+   },
+   {
+    "id": "spell:red.iceshot",
+    "category": "mage",
+    "name": "Frost Marked",
+    "icon": "star",
+    "description": "Learned Ice Shot at the Frost Mark Shrine.",
+    "when": {
+     "type": "spell",
+     "id": "red.iceshot"
+    }
+   },
+   {
+    "id": "spell:red.waterbarrier",
+    "category": "mage",
+    "name": "Tide Marked",
+    "icon": "star",
+    "description": "Learned Water Barrier at the Tide Mark Shrine.",
+    "when": {
+     "type": "spell",
+     "id": "red.waterbarrier"
+    }
+   },
+   {
+    "id": "spell:red.thunderclap",
+    "category": "mage",
+    "name": "Storm Marked",
+    "icon": "star",
+    "description": "Learned Thunder Clap at the Storm Mark Shrine.",
+    "when": {
+     "type": "spell",
+     "id": "red.thunderclap"
+    }
+   },
+   {
+    "id": "spell:red.steelclaw",
+    "category": "mage",
+    "name": "Steel Marked",
+    "icon": "star",
+    "description": "Learned Steel Claw at the Steel Mark Shrine.",
+    "when": {
+     "type": "spell",
+     "id": "red.steelclaw"
+    }
+   },
+   {
+    "id": "spell:all_marks",
+    "category": "mage",
+    "name": "Four Marks",
+    "icon": "star",
+    "description": "Learned all four Gloomwild spells.",
+    "when": {
+     "type": "allSpells",
+     "ids": [
+      "red.iceshot",
+      "red.waterbarrier",
+      "red.thunderclap",
+      "red.steelclaw"
+     ]
+    }
+   }
+  ]
+ }
 }

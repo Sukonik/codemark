@@ -319,6 +319,8 @@ function renderProfile() {
     <div class="btns"><input id="pCity" class="textin" maxlength="40" value="${esc(p.originCity)}" placeholder="Somewhere on Earth" autocomplete="off"><button class="ghost" id="pCitySave">Save</button></div>
     <h3 class="section">Your path</h3>
     <ul class="list"><li class="row"><span class="grow"><b>${path ? esc(path.name) : 'Undecided'}</b><small>${path ? esc(path.blurb) : 'The question comes after you have played a little. Nothing is locked either way.'}</small></span></li></ul>
+    <h3 class="section">Standing in Aldermark</h3>
+    <ul class="list"><li class="row"><span class="grow"><b>${esc(G.standingTitle())}</b><small>${G.standing()} standing. Earn it by helping the people of the Marches and the Alder Archive.</small></span></li></ul>
     <h3 class="section">Statistics</h3>
     <ul class="list"><li class="row"><span class="grow"><b>Day ${days}</b><small>${mins} minutes played · ${S.gold} gold · ${S.deeds.length} deeds</small></span></li></ul>`;
 }

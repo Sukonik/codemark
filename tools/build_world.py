@@ -405,7 +405,8 @@ MARCH = [58, 178, 150, 222]                       # the Marches: calm, settled, 
 rect(MARCH[0], MARCH[1], MARCH[2], MARCH[3], ".")
 rect(84, 177, 112, 177, ".")                      # the gate yard (the gate barrier sits on this row)
 rect(99, 175, 100, 205, ":")                      # the king's road runs south from the gate to Fort Dunmore
-rect(60, 204, 148, 205, ":")                      # and a cross road runs east and west past the fort
+rect(60, 204, 148, 205, ":")
+rect(67, 203, 67, 203, ":")                      # the Archive path                      # and a cross road runs east and west past the fort
 FORT = [78, 196, 122, 220]                        # Fort Dunmore, the border fort town
 rect(FORT[0], FORT[1], FORT[2], FORT[3], ".")
 rect(90, 198, 110, 214, "P")                      # fort square
@@ -419,12 +420,14 @@ for _ in range(260):                              # a scatter of trees and some 
 march_buildings = [
     {"id": "dunmore_inn", "name": "The Sleepless Hearth", "kind": "shop", "x": 82, "y": 200, "w": 5, "h": 4, "roof": "#7a4a2a", "door": [84, 204]},
     {"id": "dunmore_forge", "name": "Dunmore Forge", "kind": "blacksmith", "x": 112, "y": 200, "w": 4, "h": 4, "roof": "#4a4f5a", "door": [113, 204]},
+    {"id": "alder_archive", "name": "The Alder Archive", "kind": "hall", "x": 64, "y": 198, "w": 8, "h": 4, "roof": "#4a5a7a", "door": [67, 202],
+     "keeper": "The Alder Archive", "lines": ["A plaque by the door: Every crest ever made is kept within. House Ashcombe, honest keepers. Speak with Benedict Ashcombe outside.", "Your house is entered on the rolls here, in plain ink."]},
     {"id": "dunmore_ward", "name": "The Dunmore Wardhouse", "kind": "hall", "x": 92, "y": 215, "w": 16, "h": 4, "roof": "#5a5f6a", "door": [100, 219],
      "keeper": "Warden Isaura Dunmore", "lines": ["Fort Dunmore holds the border for the king. Welcome to Aldermark.", "My family does not sleep more than an hour a night, so the fort has never once been caught off guard. We do not recommend it.", "The road south goes to the capital. It is not finished yet, so that part is to be continued."]},
 ]
 for b in march_buildings: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 buildings += march_buildings
-MARCH_LAMPS = [[88, 205], [93, 202], [106, 202], [96, 210], [104, 210], [99, 198], [101, 198], [97, 214], [103, 214], [99, 180], [101, 190]]
+MARCH_LAMPS = [[66, 203], [68, 203], [64, 206], [72, 206], [88, 205], [93, 202], [106, 202], [96, 210], [104, 210], [99, 198], [101, 198], [97, 214], [103, 214], [99, 180], [101, 190]]
 MARCH_FIRES = [[100, 206]]
 
 world = {
@@ -474,6 +477,7 @@ world = {
         {"id": "gloom_outpost_yard", "name": "The Research Outpost", "rect": gloom_huts[0]["yard"]},
         {"id": "gloom_hut_yard", "name": "Fern's Hut", "rect": gloom_huts[1]["yard"]},
         {"id": "gateway", "name": "Aldermark Gateway", "rect": GATE},
+        {"id": "alder_archive", "name": "The Alder Archive", "rect": [60, 196, 76, 210]},
         {"id": "fort_dunmore", "name": "Fort Dunmore", "rect": FORT},
         {"id": "marches", "name": "The Marches", "rect": MARCH},
         {"id": "gloomwilds", "name": "The Gloomwild", "rect": [GX0, GY0, GX1, GY1], "wild": True},   # wild: monsters may roam here
