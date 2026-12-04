@@ -17,7 +17,7 @@ export function drawHuman(c,r,a,f,count){
  const phase=f*2*Math.PI/count,step=a==='walk'?Math.sin(phase)*6:0,hit=a==='action'?Math.sin(Math.PI*f/Math.max(1,count-1))*12:0,bob=a==='idle'?Math.sin(phase)*1.1:-Math.abs(step)*.19,flow=Math.sin(phase)*3+hit*.5;
  const ratio=Number(r.preset.head_to_body_ratio.split(':')[1])||4,head=ratio===2?1.13:ratio===3?1.03:ratio===4?.90:ratio===5?.80:ratio===6?.72:.66;
  const body=r.body,wide=body==='broad'?6:body==='athletic'?3:body==='lean'?-2:body==='hunched'?3:0,tall=body==='tall'?4:body==='hunched'?-4:0,lean=r.pose==='forward lean'?5:r.pose==='graceful'?3:r.pose==='grounded'?0:r.pose==='watchful'?-2:1.4;
- const female=r.gender==='female',dwarf=r.species==='dwarf',waist=female?12:15,hip=female?19:17,shoulder=20+wide;
+ const female=r.gender==='female',male=r.gender==='male',dwarf=r.species==='dwarf',waist=female?10:male?16:14,hip=female?22:male?15:17,shoulder=20+wide+(male?3:female?-3:0);
  const headY=Math.max(r.headwear==='crown'?38*head+5:r.headwear==='hat'||r.hairstyle==='spiky'?33*head+4:27*head+4,30-tall+(dwarf?7:0)),neckY=headY+18*head,torsoTop=neckY+3,waistY=78,foot=115,sw=step*.8;
  c.save();c.translate(64,bob);c.scale(dwarf?1.05:1,dwarf?.93:1);
  // Articulated flat back layers and secondary motion.
@@ -28,6 +28,7 @@ export function drawHuman(c,r,a,f,count){
  // Grounded weight shift, independently hinged legs.
  function leg(side){const x=side*(hip*.48),dx=side===1?sw:-sw; c.save();c.translate(x,waistY+7);c.rotate((side===1?1:-1)*step*.015+(side===1?.04:-.04));p('M-8 -2 L8 -2 8 23 4 29 -7 28 -9 14Z',side===1?base:s);p('M-8 21 L7 21 8 29 Q14 30 13 35 L-9 35 Q-12 33 -9 28Z',INK);p('M-7 24 L6 24',null,METAL,1.6);c.restore();}
  leg(-1);leg(1);
+ if(female&&!['armor','robe'].includes(r.outfit)){const fl=hip+8;p('M-'+(waist+1)+' 74 L'+(waist+1)+' 74 Q'+(fl+3)+' 92 '+(fl+flow*.4)+' 103 Q0 108 -'+fl+' 103 Q-'+(fl+3)+' 92 -'+(waist+1)+' 74Z',t);p('M-'+fl+' 100 Q0 106 '+fl+' 100',null,GOLD,1.6);}
  const top=torsoTop;
  // Rear arm.
  c.save();c.translate(-shoulder,top+7);c.rotate(-.12-step*.014);p('M-6 -5 Q-14 -3 -13 9 L-10 24 Q-6 29 1 25 L5 10 5 -2Z',s);e(-5,26,5,5,k);c.restore();
@@ -47,17 +48,17 @@ export function drawHuman(c,r,a,f,count){
  else{e(-18,0,5,7,k);e(18,0,5,7,k);}
  if(r.species==='lion'){for(let i=0;i<10;i++){const a=i*Math.PI/5;e(Math.cos(a)*19,Math.sin(a)*19,9,9,h);}}
  if(r.species==='avian'){p('M-18 -15 Q0 -29 18 -15 L23 0 10 20 -10 20 -23 0Z',k);}
- const jaw=r.face==='soft'?'M-18 -13 Q0 -24 18 -13 L19 1 Q18 15 3 21 Q-12 21 -18 8Z':r.face==='mature'?'M-18 -13 Q0 -23 18 -13 L19 8 11 21 -11 21 -19 8Z':'M-18 -13 Q0 -24 18 -13 L19 3 12 15 2 22 -12 15 -19 4Z';
+ const jaw=male?'M-19 -13 Q0 -23 19 -13 L20 6 13 22 -13 22 -20 6Z':female?'M-17 -13 Q0 -24 17 -13 L17 3 Q15 14 3 21 Q-12 21 -17 6Z':r.face==='soft'?'M-18 -13 Q0 -24 18 -13 L19 1 Q18 15 3 21 Q-12 21 -18 8Z':r.face==='mature'?'M-18 -13 Q0 -23 18 -13 L19 8 11 21 -11 21 -19 8Z':'M-18 -13 Q0 -24 18 -13 L19 3 12 15 2 22 -12 15 -19 4Z';
  p(jaw,k);p('M11 -13 Q21 -7 18 5 Q14 15 2 21 L8 10 10 -1Z',ss,null);p('M-15 -9 Q-12 -15 -4 -14',null,mix(k,'#fff4e6',.4),2.5);
  if(r.hairstyle==='ponytail')p('M16 -15 Q34 -17 30 0 L'+(31+flow)+' 27 23 23 19 8Z',h);
  p(hairShapes[r.hairstyle]||hairShapes.swept,h);p('M-15 -17 Q-5 -25 9 -20 L5 -16 Q-7 -19 -13 -12Z',hs,null);if(r.seed%3===0)p('M8 -21 Q17 -17 18 -10',null,hs,1.6);
  if(r.hairstyle==='braid')for(let i=0;i<5;i++){e(20+flow*i/8,10+i*5,4.4,4.1,h);p('M'+(17+flow*i/8)+' '+(9+i*5)+' l4 2',null,hs,1.4);}
  if(r.hairstyle==='waves')for(let i=0;i<3;i++){e(-20,4+i*6,5,5,h);e(20+flow*.3,4+i*6,5,5,h);}
  const fierce=r.expression==='fierce',smile=r.expression==='smile';
- function eye(x){p('M'+(x-5)+' 0 Q'+x+' -5 '+(x+5)+' 0 Q'+x+' 6 '+(x-5)+' 0Z','#fff8eb',INK,1.45);e(x+1,1,2.3,3.3,mix(t,'#263039',.45),INK,1);e(x,.0,1.05,1.05,'#fff',null);p('M'+(x-5)+' -5 L'+(x+5)+' '+(fierce?(x<0?-2:-7):-5),null,h,2);}
+ function eye(x){p('M'+(x-5)+' 0 Q'+x+' -5 '+(x+5)+' 0 Q'+x+' 6 '+(x-5)+' 0Z','#fff8eb',INK,1.45);e(x+1,1,2.3,3.3,mix(t,'#263039',.45),INK,1);e(x,.0,1.05,1.05,'#fff',null);p('M'+(x-5)+' -5 L'+(x+5)+' '+(fierce?(x<0?-2:-7):-5),null,h,male?3.4:female?1.4:2);if(female){p('M'+(x-5)+' 0 L'+(x-8)+' -3 M'+(x+5)+' 0 L'+(x+8)+' -3',null,INK,1.3);}}
  eye(-8);eye(8);p('M0 3 L-1 7 2 8',null,ss,1.3);
  if(r.species==='lion'){e(0,9,7,4,mix(k,'#fff0ce',.25));e(0,7,2.8,1.8,INK,null);}if(r.species==='avian')p('M-4 4 L7 9 -4 12Z',GOLD);
- p(smile?'M-4 13 Q0 17 5 12':'M-4 14 Q0 13 5 13',null,'#8d4f49',1.5);
+ p(smile?'M-4 13 Q0 17 5 12':'M-4 14 Q0 13 5 13',null,female?'#c2455c':'#8d4f49',female?2.6:1.5);if(male&&r.species!=='lion'){p('M-14 6 Q-12 20 0 22 Q12 20 14 6 Q9 16 0 16 Q-9 16 -14 6Z',mix(h,'#25303d',.35),null);}
  if(r.face==='mature'){p('M-10 11 Q-5 8 0 12 Q5 8 10 11 L8 15 0 13 -8 15Z',h);p('M-10 17 Q0 26 10 17',h);}
  if(r.headwear==='crown'){p('M-17 -20 L-20 -34 -9 -27 0 -38 10 -27 20 -34 17 -20Z',GOLD);e(0,-27,3,4,t);}
  if(r.headwear==='circlet'){p('M-17 -10 Q0 -17 17 -10',null,GOLD,3);p('M0 -16 L4 -11 0 -7 -4 -11Z',t);}

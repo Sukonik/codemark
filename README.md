@@ -41,7 +41,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.11.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.11.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.11.5** Sharp Sprites and Clear Genders | 2026-12-04 | Sprite Studio v5: the game-scale preview is now crisp, and male and female characters are easy to tell apart | [Play](https://sukonik.github.io/codemark/versions/v0.11.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.5/m/) | [751bf99](https://github.com/Sukonik/codemark/tree/751bf99) |
 | **v0.11.4** The Rot Mother and the Gate | 2026-12-04 | The Rot Mother (optional boss, one guaranteed super weapon), the Gate road and the Aldermark Gateway, the sea road with a gold toll, Rot-weave coat, spore charm, spore ward, the Rot Lullaby | [Play](https://sukonik.github.io/codemark/versions/v0.11.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.4/m/) | [2f88931](https://github.com/Sukonik/codemark/tree/2f88931) |
 | **v0.11.3** Jellyspark and Studio Sprites | 2026-12-04 | The first Sprite Studio sprite in the game: the electric Jellyspark Slime, an epic slime found almost anywhere | [Play](https://sukonik.github.io/codemark/versions/v0.11.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.3/m/) | [9300868](https://github.com/Sukonik/codemark/tree/9300868) |
 | **v0.11.2** Mobs 2 | 2026-12-04 | Tiers on every mob, Vine Lurker, Rot Hound packs, Mire Archer, Bog Troll, knocked-out followers and the Bestiary | [Play](https://sukonik.github.io/codemark/versions/v0.11.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.2/m/) | [ec55d52](https://github.com/Sukonik/codemark/tree/ec55d52) |
@@ -66,6 +67,13 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.11.5 · Sharp Sprites and Clear Genders
+
+<table><tr>
+<td><img src="docs/screenshots/v0.11.5/genders.jpg" alt="Neutral, male and female sprites" width="420"></td>
+<td><img src="docs/screenshots/v0.11.5/game-scale.jpg" alt="The sharp game-scale preview" width="320"></td>
+</tr></table>
 
 ### v0.11.4 · The Rot Mother and the Gate
 
@@ -581,6 +589,11 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Sprite Studio v5 polish (v0.11.5)
+
+- **Game scale is sharp.** The "at game scale" preview now draws at 4x resolution and shrinks the sprite in steps, so it no longer looks blurry.
+- **Male and female are easy to tell apart** in the Studio (DRAFT look): male has broader shoulders, a square jaw, heavy brows and a stubble beard; female has narrower shoulders, wider hips, a skirt on everyday outfits, lashes and colored lips. Neutral stays in between. The game's own people are not redrawn yet.
+
 ## The Rot Mother and the Gate (v0.11.4)
 
 All names, numbers and lore here are DRAFT until Nate reviews them.
@@ -646,7 +659,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.11.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.11.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
