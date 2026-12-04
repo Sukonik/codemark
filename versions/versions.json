@@ -1,6 +1,38 @@
 {
  "versions": [
   {
+   "version": "v0.11",
+   "name": "The Gloomwild",
+   "date": "2026-12-04",
+   "commit": "17e600b",
+   "summary": "A vast toxic jungle south of Cairn with 18 new mobs, poison and the Filter Mask, four combat mark shrines, two inn huts and four new (proposed) characters.",
+   "highlights": [
+    "The Gloomwild: about 127 by 64 tiles, an Edge and a Deep Rot with spore haze, camps and winding roads",
+    "8 common, 4 epic wandering and 6 super mobs (cave and time-of-day), each with its own skill",
+    "Poison, the Filter Mask and food-stealing bears",
+    "Four mark shrines teach Ice Shot, Water Barrier, Thunder Clap and Steel Claw",
+    "Jungle trees, vines and brush give logs; 8 chests and 2 purple boxes",
+    "Research Outpost and Fern's Hut with hammocks, a spring pool and torches",
+    "Calla and Odessa can travel with you, one at a time; Fern's Leaf Garden pays 8 gold a day"
+   ],
+   "screenshots": [
+    "jungle-spore.jpg",
+    "research-outpost.jpg",
+    "mark-spells.jpg",
+    "jungle-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
+   "version": "v0.11",
+   "name": "The Gloomwild",
+   "date": "2026-12-04",
+   "commit": "17e600b",
+   "summary": "",
+   "highlights": [],
+   "screenshots": []
+  },
+  {
    "version": "v0.10.5",
    "name": "Ranger Balance and Weapon Badges",
    "date": "2026-12-04",
