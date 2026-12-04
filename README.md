@@ -10,6 +10,7 @@
   <a href="#development-guide"><b>Development Guide</b></a> ·
   <a href="docs/concept-gallery.md">Concept Gallery</a> ·
   <a href="#design--development-resource-library"><b>Design Resources</b></a> ·
+  <a href="https://sukonik.github.io/codemark/sprite-studio/"><b>Sprite Studio</b></a> ·
   <a href="#markbook-characters-and-relationships-v03-proposal"><b>MarkBook</b></a> ·
   <a href="#secondary-crest-and-banner-allegiance-planned">Secondary Crest</a> ·
   <a href="#addons-optional-world-expansions-planned"><b>AddOns</b></a> ·
@@ -660,6 +661,12 @@ python3 -m http.server 8000   # open http://localhost:8000
 3. Freeze it: `python3 tools/snapshot_version.py v0.3 --name "Smithing"`.
 4. Fill in `versions/versions.json`, add screenshots under `docs/screenshots/v0.3/`, and add a row to the table above.
 5. Commit and push, then put the commit link in the table. GitHub Pages publishes it. Tagging the commit (`git tag v0.3 && git push --tags`) is optional.
+
+## Sprite Studio
+
+[**Open CODEMARK Sprite Studio**](https://sukonik.github.io/codemark/sprite-studio/) · [Developer guide](docs/sprite-studio-guide.md)
+
+Generate original anime-inspired heroes and creatures, preview animations, save named recipes and copy reproducible Phaser code. Standalone visual authoring tool; no game save or archived release changes.
 
 ## Design & Development Resource Library
 

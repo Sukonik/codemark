@@ -1,0 +1,17 @@
+name: Sprite Studio checks
+on:
+  push:
+    paths: ['sprite-studio/**', 'tools/test_sprite_studio.mjs', '.github/workflows/sprite-studio.yml']
+  pull_request:
+    paths: ['sprite-studio/**', 'tools/test_sprite_studio.mjs']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check sprite-studio/studio.js && node tools/test_sprite_studio.mjs
