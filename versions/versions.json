@@ -1,592 +1,612 @@
 {
- "versions": [
-  {
-   "version": "v0.12.3",
-   "name": "Knights & PaperCraft People",
-   "date": "2026-12-04",
-   "commit": "9c1c246",
-   "summary": "Knighthood through the Order of the Oath and the Silver Edge, and all 63 people redrawn paper-cut with Sprite Studio v6.",
-   "highlights": [
-    "Order of the Oath: drill, duel and oath ward, then King Aldric knights you",
-    "Oathkeeper Blade and the Oath ward buff, a Royal crest",
-    "All 63 people use Sprite Studio v6 recipes, with the old sprite as a fallback",
-    "Men more masculine, women more feminine",
-    "No new save field"
-   ],
-   "screenshots": [
-    "people-lineup.jpg",
-    "kingsreach-people.jpg",
-    "kingsreach-people-phone.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.12.2",
-   "name": "The Capital",
-   "date": "2026-12-04",
-   "commit": "8cb6f1b",
-   "summary": "Kingsreach, the walled capital: inn, smith, market, the Valcrest Keep, King Aldric and four plots for sale.",
-   "highlights": [
-    "The king's road from Fort Dunmore to Kingsreach",
-    "King Aldric gives an audience at 10 standing",
-    "Four land plots, gated by standing",
-    "No new save field"
-   ],
-   "screenshots": [
-    "kingsreach.jpg",
-    "kingsreach-phone.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.12.1",
-   "name": "Crest Law and the Alder Archive",
-   "date": "2026-12-04",
-   "commit": "8fc5923",
-   "summary": "The Alder Archive reads your crest's history, and errands in the Marches earn standing in Aldermark.",
-   "highlights": [
-    "Benedict Ashcombe reads the history of your crest",
-    "Standing in Aldermark, with titles, in the Profile page",
-    "A sealed letter and a lost-house errand; a new crest deed",
-    "Old saves start at zero standing"
-   ],
-   "screenshots": [
-    "archive.jpg",
-    "archive-phone.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.12",
-   "name": "The Gate Opens",
-   "date": "2026-12-04",
-   "commit": "423074a",
-   "summary": "Kingdom 1 begins: register your crest, pass the Aldermark Gate and reach Fort Dunmore in the Marches.",
-   "highlights": [
-    "Crest law: Captain Voss and Naomi Frost open the gate once your house is on the rolls",
-    "The Marches: a calm border country with the king's road",
-    "Fort Dunmore: inn, forge, wardhouse and five residents",
-    "Data-driven NPC stages and gate barriers; no new save field"
-   ],
-   "screenshots": [
-    "fort-dunmore.jpg",
-    "marches-phone.jpg",
-    "marches.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.11.5",
-   "name": "Sharp Sprites and Clear Genders",
-   "date": "2026-12-04",
-   "commit": "751bf99",
-   "summary": "Sprite Studio v5 polish: a crisp game-scale preview and clearly different male and female characters.",
-   "highlights": [
-    "Game-scale preview renders at 4x and downsamples in steps, so it is sharp",
-    "Male: broader shoulders, square jaw, heavy brows, stubble",
-    "Female: narrower shoulders, wider hips, skirt, lashes, colored lips"
-   ],
-   "screenshots": [
-    "genders.jpg",
-    "game-scale.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.11.4",
-   "name": "The Rot Mother and the Gate",
-   "date": "2026-12-04",
-   "commit": "2f88931",
-   "summary": "An optional boss in the Gloomwild, the Gate road and the Aldermark Gateway, and a toll river by boat. The way past the gate is still closed.",
-   "highlights": [
-    "The Rot Mother: stomp, spore burst, spore slimes, a health bar, and one guaranteed Heartroot Staff",
-    "The Aldermark Gateway: inn, armory, gate hall and four residents, reachable by foot or by boat",
-    "The Gate Toll: 15 gold for a day on the river road",
-    "Rot-weave coat, Spore charm, Spore Ward buff, the Rot Lullaby song",
-    "The Rot Mother is the first paper-cut sprite",
-    "Old saves load with a fresh gate record"
-   ],
-   "screenshots": [
-    "rot-mother.jpg",
-    "gateway.jpg",
-    "gateway-phone.jpg",
-    "river-toll.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.11.3",
-   "name": "Jellyspark and Studio Sprites",
-   "date": "2026-12-04",
-   "commit": "9300868",
-   "summary": "The first Sprite Studio sprite in the game: the electric Jellyspark Slime, an epic slime found almost anywhere on land.",
-   "highlights": [
-    "Jellyspark Slime: epic, three times a slime's damage, a little faster, shocks and drains mana",
-    "Animated idle, walk and attack from Sprite Studio, driven by a recipe in data",
-    "Spawns near you across the land, never in towns or over the sea",
-    "sprite-studio/ is part of every frozen version from now on"
-   ],
-   "screenshots": [
-    "jellyspark.jpg",
-    "jellyspark-phone.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.11.2",
-   "name": "Mobs 2",
-   "date": "2026-12-04",
-   "commit": "ec55d52",
-   "summary": "Every mob gets a tier, four new strong jungle mobs arrive, followers can be knocked out, and a Bestiary records what you have met.",
-   "highlights": [
-    "Tiers on every mob: weak, common, strong, boss-class",
-    "Vine Lurker (ambush and root), Rot Hound (packs), Mire Archer (dodgeable spit, capped projectiles), Bog Troll (regenerates)",
-    "Jungle hits can knock out fighting or medic followers; they never die and rise at camps, huts and towns",
-    "Menu > World > Bestiary lists what you have seen and beaten",
-    "Old saves load with an empty Bestiary"
-   ],
-   "screenshots": [
-    "beasts.jpg",
-    "bestiary-phone.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.11.2",
-   "name": "Mobs 2",
-   "date": "2026-12-04",
-   "commit": "ec55d52",
-   "summary": "",
-   "highlights": [],
-   "screenshots": []
-  },
-  {
-   "version": "v0.11.1",
-   "name": "Royal Field Sprites",
-   "date": "2026-12-04",
-   "commit": "2e87432",
-   "summary": "The 18 Gloomwild beasts get a cleaner look: outlines, rim light, a muted jungle palette, a proper monkey and centaur, and a hop and lean as they move.",
-   "highlights": [
-    "Dark outline, rim light and underside shading on every jungle beast (same sizes and keys)",
-    "Green Monkey and Spider Monkey redrawn as real monkeys; the Jungle Centaur has a clear rider",
-    "Palette follows the Royal Field Art direction: restrained colors, yellow-green hazard cues",
-    "Mobs hop while moving, lean into a charge, and flash white when hit",
-    "No gameplay, data or save changes"
-   ],
-   "screenshots": [
-    "beasts.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.11.1",
-   "name": "Royal Field Sprites",
-   "date": "2026-12-04",
-   "commit": "2e87432",
-   "summary": "",
-   "highlights": [],
-   "screenshots": []
-  },
-  {
-   "version": "v0.11",
-   "name": "The Gloomwild",
-   "date": "2026-12-04",
-   "commit": "17e600b",
-   "summary": "A vast toxic jungle south of Cairn with 18 new mobs, poison and the Filter Mask, four combat mark shrines, two inn huts and four new (proposed) characters.",
-   "highlights": [
-    "The Gloomwild: about 127 by 64 tiles, an Edge and a Deep Rot with spore haze, camps and winding roads",
-    "8 common, 4 epic wandering and 6 super mobs (cave and time-of-day), each with its own skill",
-    "Poison, the Filter Mask and food-stealing bears",
-    "Four mark shrines teach Ice Shot, Water Barrier, Thunder Clap and Steel Claw",
-    "Jungle trees, vines and brush give logs; 8 chests and 2 purple boxes",
-    "Research Outpost and Fern's Hut with hammocks, a spring pool and torches",
-    "Calla and Odessa can travel with you, one at a time; Fern's Leaf Garden pays 8 gold a day"
-   ],
-   "screenshots": [
-    "jungle-spore.jpg",
-    "research-outpost.jpg",
-    "mark-spells.jpg",
-    "jungle-phone.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.11",
-   "name": "The Gloomwild",
-   "date": "2026-12-04",
-   "commit": "17e600b",
-   "summary": "",
-   "highlights": [],
-   "screenshots": []
-  },
-  {
-   "version": "v0.10.5",
-   "name": "Ranger Balance and Weapon Badges",
-   "date": "2026-12-04",
-   "commit": "7ae6948",
-   "summary": "The Bow hits harder and thrown axes return lighter, and every weapon family now has a Crest Box badge for 25 kills, plus a Ranger badge.",
-   "highlights": [
-    "Bow damage 3 to 4; return hits on throwing axes lighter (35%, Stormcleaver 50%)",
-    "14 weapon badges in the Crest Box (25 kills with each weapon family), plus Ranger for the bow, slingshot and throwing axe",
-    "11 new crest icons for the weapons",
-    "Kills are counted per weapon in a new stats field; old saves load with it empty"
-   ],
-   "screenshots": [
-    "weapon-badges.jpg",
-    "weapon-badges-phone.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.10.4",
-   "name": "Ranger Weapon Update",
-   "date": "2026-12-04",
-   "commit": "d1a64c9",
-   "summary": "Three distance weapons (Bow, Slingshot, Throwing Axe), with bows reaching furthest, and six new bows with unique effects.",
-   "highlights": [
-    "New Slingshot (reach 110) and Throwing Axe (reach 90, spins back for a second hit); the Bow now reaches 170",
-    "Six unique bows: Emberstring (burn), Twinstring (second arrow), Skewerbow (pierce), Sunburst Bow (splash), Stormstring (chain), Moonlit Recurve (slow)",
-    "Epic and Super sling and axe versions: Ricochet Sling, Hailstorm Sling, Cinderhawk, Stormcleaver",
-    "Weapon effects are listed on each weapon card"
-   ],
-   "screenshots": [
-    "weapons-page.jpg",
-    "weapons-phone.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.10.3",
-   "name": "Lamp, Follower Settings and Boat Button",
-   "date": "2026-12-04",
-   "commit": "42dce8d",
-   "summary": "Lumen's lamp gets its own page with a steadier Simple style and a Reset button, followers get distance and talk settings, and a Boat button appears when you stand by the water.",
-   "highlights": [
-    "Menu > Hero > Lamp: on and off, modes, Soft or Simple light style, Reset the light",
-    "Follower settings: Snug, Medium or Far behind you; talk Often, When spoken to, or Not at all; a Talk button on each card",
-    "Boat button appears next to open water (and becomes Land the boat while sailing); shore menu to sail, fish or switch boats"
-   ],
-   "screenshots": [
-    "boat-button.jpg",
-    "lamp-page.jpg",
-    "follower-settings.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.10.2",
-   "name": "Phone Quick Menu",
-   "date": "2026-12-04",
-   "commit": "e9adf25",
-   "summary": "On phones the Menu button drops a quick list (Bag, Skills, Quests, Followers, Music, Phone, Terminal, Save, Settings, All menus), and Save, Phone and Terminal fold into it so the top bar stays clear.",
-   "highlights": [
-    "Menu button opens a quick dropdown on screens 640px wide or less",
-    "Save, Phone and Terminal buttons fold into the list on phones; desktop and iPad keep the buttons",
-    "Closes on a tap outside, Esc, or picking an item"
-   ],
-   "screenshots": [
-    "quick-menu.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.10.1",
-   "name": "Terminal and Phone Buttons",
-   "date": "2026-12-04",
-   "commit": "f7a73bc",
-   "summary": "Terminal and Phone get their own buttons next to Save, a JumpDrive menu group, extra follower lines, regional sound directions on the Music page, and new README sections for Bards music files, Followers and Settings.",
-   "highlights": [
-    "Terminal and Phone buttons beside Save (phones put them on a third row), and a Terminal app inside the Phone",
-    "New JumpDrive menu group; the Terminal is no longer under System",
-    "Four more follower lines each after 3 days together (2 for all, 1 kinship, 1 romance)",
-    "Music page lists the regional sound directions (Ari's concepts, draft)",
-    "README: Bards music files (WAV, MP3, OGG), Followers, Settings, Terminal and Phone"
-   ],
-   "screenshots": [
-    "phone-buttons.jpg",
-    "phone-app.jpg",
-    "terminal.jpg",
-    "music-regions.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.10",
-   "name": "Secret Treasure, Bards, Music, Islands and Boats",
-   "date": "2026-12-04",
-   "commit": "3cd760c",
-   "summary": "A generated soundtrack with a floating music pad, a better Lumen lamp, chattier and smoother followers, boats, three islands, four sea monsters, the Ska Bard Guild with a duet game, and seven purple secret boxes.",
-   "highlights": [
-    "Music pad (previous, pause, next, Lumen's lamp) beside the clock, with 7 generated tracks and no audio files",
-    "Lumen's lamp sits on you, switches on and off (L), and learns Lantern, Harbor Beam and Floodlight in towns 1, 2 and 3",
-    "Followers glide instead of drifting and each has 18 lines of their own (8, plus 4 for kinship, plus 6 for romance); attacks vary and crit",
-    "Sail from the Saltby Pier: a Little Rowboat in every bag, a Skiff and a Sloop to build",
-    "Three islands (Isla Brisa, Cayo Coral, Port Marisol) with 12 chests",
-    "Foamies, a Sea Serpent after 6 pm, peaceful Mermaids and the Giant Kraken near the sunken ship",
-    "Talk to a mermaid to learn Mermaid's Hush, a two hour calm (the Kraken ignores it)",
-    "Ska Bard Guild, six very different bards, a Music skill, instruments, songs and a duet game",
-    "Seven purple plastic secret boxes with six unique weapons, found by rumors and Lumen's purple pulse",
-    "A knockout now wakes you at the last place you slept",
-    "Old saves keep working"
-   ],
-   "screenshots": [
-    "pier.jpg",
-    "sea-kraken.jpg",
-    "port-marisol.jpg",
-    "duet.jpg",
-    "music-page.jpg",
-    "secret-box.jpg",
-    "followers-chatter.jpg",
-    "phone-sea.jpg",
-    "phone-music.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.9",
-   "name": "Followers, Companions and Menus",
-   "date": "2026-12-03",
-   "commit": "5ca1419",
-   "summary": "Four followers (Tova, Orrin, Ines and Kaia) with kinship, romance, gifts, a morning XP bonus and four romance quests, a two-level menu with one-tap Save and Load, the guild Armory and stronger super weapons.",
-   "highlights": [
-    "Followers (F): Join Party, Send to Property and Dance, up to four at a time, and nobody can die",
-    "Tova and Kaia fight beside you; Orrin and Ines give advice",
-    "Kinship (Silver Kin Necklace) and Romance (Gold Union Ring), inn gifts and a morning XP bonus capped at 20%",
-    "Four romance quests with unique rewards and cutscenes",
-    "A cleaner two-level menu, with Save and Load one tap away and a saved-time stamp",
-    "Guild Armory tab so members can take their guild weapon",
-    "Super weapons are a bit stronger than epic",
-    "RAM saver is now off by default",
-    "Old saves keep working"
-   ],
-   "screenshots": [
-    "title.jpg",
-    "followers.jpg",
-    "party.jpg",
-    "phone-menu.jpg",
-    "save-load.jpg",
-    "armory.jpg",
-    "phone-followers.jpg",
-    "phone-save.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.8",
-   "name": "Mobs 1 & Weapons 3",
-   "date": "2026-12-03",
-   "commit": "8f7b887",
-   "summary": "Four weapon tiers with unique buffs, chests and enemy drops, buzzstone enchanting, the weapon wheel, armor and jewelry, the Troll and Orange Slimes, and a much lighter night.",
-   "highlights": [
-    "Weapon tiers ok, epic, super and guild, each with unique buffs; the Weapons menu lists them with where to find the rest",
-    "Q weapon wheel with favorites and a weapon icon on the HUD",
-    "Joining a guild gives its unique weapon and +10 maximum health",
-    "Chests in every town (about 1 in 20 holds a super weapon) and enemy weapon drops",
-    "Buzzstones and Enhancements (E) for weapons, armor and jewelry; Buffs on B",
-    "The Troll walks the Cairn road at night, plus Orange Slimes on the path",
-    "RAM saver on by default and a Battery saver preference; the night is about 7 times lighter to draw",
-    "No key does two jobs: Esc is the only menu key and Space is always Act (Enter as a backup)",
-    "Old saves keep working"
-   ],
-   "screenshots": [
-    "title.jpg",
-    "wheel.jpg",
-    "phone-weapons.jpg",
-    "phone-enhance.jpg",
-    "troll.jpg",
-    "chest.jpg",
-    "phone-buffs.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.7",
-   "name": "Arms & Smiths Update",
-   "date": "2026-12-03",
-   "commit": "9794d6c",
-   "summary": "Twelve guild weapons, blacksmiths in Saltby and Cairn, guild leaders bearing their blades, and towns where nobody stands on top of you.",
-   "highlights": [
-    "Twelve weapons, one per combat guild: sword, greatsword, dual blades, bow, staff, wand, spear, shield, axe, hammer, dagger, trident",
-    "Tidewell Forge in Saltby and Deepfire Forge in Cairn sell every weapon; equip from the forge or your Bag",
-    "Each weapon fights differently: reach, knockback, ranged auto-target, crits, blocking, and axe, hammer and trident help with chopping, mining and fishing",
-    "Guild perks work only while you wield that guild's own weapon",
-    "Kaia Marlowe and Tova Grimsdottir stand outside their halls bearing their weapons",
-    "More space between people, and you only need to walk right up to someone the first time you meet them",
-    "Old saves keep working and start with bare fists"
-   ],
-   "screenshots": [
-    "title.jpg",
-    "forge.jpg",
-    "leader.jpg",
-    "bag.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.6",
-   "name": "Rest & Land Update",
-   "date": "2026-12-02",
-   "commit": "5dacc14",
-   "summary": "Every town now has an inn, plots are marked with signposts, and Saltby and Cairn have more room between their buildings.",
-   "highlights": [
-    "Signposts: every land plot has a sign you can read for its size, price, seller and what it needs",
-    "An inn in every town: Emberwell's Gilded Flagon, Saltby's Briny Cup and the new Deep Seam Inn in Cairn, with rooms and drinks",
-    "Non-alcoholic drinks too: apple cider, salted lemonade and honey tea, plus ale and honey mead",
-    "Tidewater Baths in Saltby, a Stonebound Dormitory in Cairn (free for members) and a free guard's cot at the Harbor Watch",
-    "Saltby and Cairn are wider, with room between buildings",
-    "Old saves keep working, including saves standing where a building now is"
-   ],
-   "screenshots": [
-    "title.jpg",
-    "signpost.jpg",
-    "inn-rooms.jpg",
-    "saltby-wider.jpg",
-    "cairn-wider.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.5",
-   "name": "Cairn Builders Update",
-   "date": "2026-12-02",
-   "commit": "d4fe10e",
-   "summary": "Cairn, the mining town in the hills south of Saltby, arrives with land plots, a first Construction slice, four joinable guilds, and the nobles and royals of the registry.",
-   "highlights": [
-    "Cairn: a hills road south from Saltby leads to a seven-building Earth mining town",
-    "Land: seven plots in Emberwell, Saltby and Cairn, sold by Gideon Tolland, Bastien Rochefort and Orrin Slate",
-    "Construction is live: buy a plot, choose a blueprint, build in stages, or restore the Old Shaft House",
-    "Four guilds: the Stonebound, the Red Axe, the Twin Fangs and the Wayfinders, each with a perk and a crest",
-    "Fifteen more characters from the lore registry, including a baron, lords and a visiting prince, shown with their rank in the MarkBook",
-    "Faultline Brace, an Earth spell from Gorran Flint, and Miner's stew from Mags Copperpot",
-    "Saltby grows: Rochefort Warehouse, and its guild halls now take members",
-    "Old saves keep working: v0.1 to v0.4 saves load with everything intact"
-   ],
-   "screenshots": [
-    "title.jpg",
-    "cairn-plaza.jpg",
-    "hills-road.jpg",
-    "construction-plots.jpg",
-    "construction-build.jpg",
-    "cottage.jpg",
-    "guild.jpg",
-    "markbook-court.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.4",
-   "name": "Saltby Harbor Update",
-   "date": "2026-12-02",
-   "commit": "9a4d692",
-   "summary": "Saltby grows into a full harbor town with six buildings and ten characters, and the game gains fishing, cooking, the MarkBook and a new interface.",
-   "highlights": [
-    "Saltby now has six buildings: market, fish market, tavern with a kitchen, Wayfinders' Lodge, Twin Fangs Hall and Harbor Watch",
-    "Ten characters drawn from the lore registry, with three new quests",
-    "Fishing and Cooking are live skills: get a rod, fish the shore, sell the catch or cook it",
-    "MarkBook: a profile for everyone you meet, an affection meter, gifts and copyable look tags",
-    "White Magic: Mend of the Tide, and the Terminal use command to pick your spell",
-    "CodeMark Royal UI: a faster, more accessible menu system with keyboard tab navigation",
-    "Every save file is named with the in-game day and time plus the real date and time",
-    "Old saves keep working: v0.1, v0.2 and v0.3 saves load with everything intact"
-   ],
-   "screenshots": [
-    "title.jpg",
-    "saltby-plaza.jpg",
-    "fishing.jpg",
-    "kitchen.jpg",
-    "markbook.jpg",
-    "markbook-profile.jpg",
-    "wayfinders-lodge.jpg",
-    "save-stamp.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.3",
-   "name": "Two Towns Update & Georgy",
-   "date": "2026-12-02",
-   "commit": "69c6088",
-   "summary": "Georgy arrives with a JumpDrive, the Terminal and your first spell, and the road east opens to a second town, Saltby.",
-   "highlights": [
-    "Georgy appears at Wayfarers' Rest after the shrine quest and hands you a USB-C JumpDrive, Shashlik and the Flamewheel of Emberwell",
-    "The JumpDrive unlocks Profile, Terminal, Phone and Companions in the menu",
-    "A Mac-style Terminal with a black screen and neon green text: learn and cast spells by typing, with command history",
-    "Flamewheel, your first Red Magic spell, with mana, a cooldown and an area burn",
-    "Saltby, a harbor town with a market, a tavern, four townsfolk and the quest Salt on the Wind",
-    "Hotkeys Z magic, X weapon, C construction, J followers, K and L your choice, all rebindable in Menu > Controls",
-    "Optional Earth city of origin, a Light or Dark choice that locks nothing, and six planned skills",
-    "Old saves keep working: v0.1 and v0.2 saves load with everything intact"
-   ],
-   "screenshots": [
-    "title.jpg",
-    "creator-city.jpg",
-    "wayfarers-rest.jpg",
-    "georgy-dialog.jpg",
-    "light-or-dark.jpg",
-    "terminal.jpg",
-    "flamewheel.jpg",
-    "controls.jpg",
-    "profile.jpg",
-    "saltby.jpg",
-    "saltby-market.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.2",
-   "name": "Brewery Management",
-   "date": "2026-12-01",
-   "commit": "25cb918",
-   "summary": "The brewery becomes a real business, the game gets proper phone controls, and saves travel between devices.",
-   "highlights": [
-    "Hire a manager who buys grain, runs the vats and sells at dawn for a 10% cut",
-    "Hire up to 4 staff, each raising your sale price by 10%, with a daily profit report",
-    "Mobile version at /m/ with a floating joystick, glass buttons and landscape layout",
-    "Send your save by text or email as a link, a code or a named file",
-    "A dated play log, and old saves upgrade automatically when they load",
-    "Every version is archived and playable from the versions page"
-   ],
-   "screenshots": [
-    "title.jpg",
-    "town.jpg",
-    "brewery-management.jpg",
-    "brewery-vats.jpg",
-    "brewery-banner.jpg",
-    "mining.jpg",
-    "combat.jpg",
-    "bag.jpg",
-    "save-packet.jpg",
-    "mara.jpg",
-    "bram.jpg",
-    "hall.jpg"
-   ],
-   "mobile": true
-  },
-  {
-   "version": "v0.1",
-   "name": "First Slice",
-   "date": "2026-12-01",
-   "commit": "1cbbdb7",
-   "summary": "The first playable CODEMARK: found a house, design your crest and make a living in Emberwell Vale.",
-   "highlights": [
-    "Crest creator with shields, divisions, colours and charges",
-    "Six skills with no classes: Melee, Woodcutting, Mining, Farming, Brewing, Commerce",
-    "The Old Brewery: buy it, feed it grain, earn while you're away",
-    "Deeds that add marks to your crest",
-    "The Mark Remembers quest and Lumen the light familiar",
-    "Day and night, and Packet save files"
-   ],
-   "screenshots": [
-    "title.jpg",
-    "crest-creator.jpg",
-    "town.jpg",
-    "night.jpg",
-    "wilds.jpg",
-    "brewery.jpg",
-    "crest-deeds.jpg",
-    "phone.jpg"
-   ],
-   "mobile": false
-  }
- ]
+  "versions": [
+    {
+      "version": "v0.12.4",
+      "name": "Kinship and Romance",
+      "date": "2026-12-04",
+      "commit": "COMMIT",
+      "summary": "Your hero and Lumen on Sprite Studio v6, and the Valcrest court's first kinship and courtship arcs.",
+      "highlights": [
+        "Hero is a Sunblade base, male by default or female, no sword, with hair, skin, build and headwear choices in Profile",
+        "Lumen stays a glowing orb that switches on and off, with a human form switch in Companions",
+        "Rowan, Isolde, Maren and Clara Valcrest, and Imogen Ashcombe: gifts, affection, kinship and romance bonds",
+        "New save fields: look and familiar.human, filled in for old saves"
+      ],
+      "screenshots": [
+        "hero-female-lumen-desktop.jpg",
+        "hero-male-phone.jpg",
+        "profile-phone.jpg",
+        "companions-phone.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.12.3",
+      "name": "Knights & PaperCraft People",
+      "date": "2026-12-04",
+      "commit": "9c1c246",
+      "summary": "Knighthood through the Order of the Oath and the Silver Edge, and all 63 people redrawn paper-cut with Sprite Studio v6.",
+      "highlights": [
+        "Order of the Oath: drill, duel and oath ward, then King Aldric knights you",
+        "Oathkeeper Blade and the Oath ward buff, a Royal crest",
+        "All 63 people use Sprite Studio v6 recipes, with the old sprite as a fallback",
+        "Men more masculine, women more feminine",
+        "No new save field"
+      ],
+      "screenshots": [
+        "people-lineup.jpg",
+        "kingsreach-people.jpg",
+        "kingsreach-people-phone.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.12.2",
+      "name": "The Capital",
+      "date": "2026-12-04",
+      "commit": "8cb6f1b",
+      "summary": "Kingsreach, the walled capital: inn, smith, market, the Valcrest Keep, King Aldric and four plots for sale.",
+      "highlights": [
+        "The king's road from Fort Dunmore to Kingsreach",
+        "King Aldric gives an audience at 10 standing",
+        "Four land plots, gated by standing",
+        "No new save field"
+      ],
+      "screenshots": [
+        "kingsreach.jpg",
+        "kingsreach-phone.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.12.1",
+      "name": "Crest Law and the Alder Archive",
+      "date": "2026-12-04",
+      "commit": "8fc5923",
+      "summary": "The Alder Archive reads your crest's history, and errands in the Marches earn standing in Aldermark.",
+      "highlights": [
+        "Benedict Ashcombe reads the history of your crest",
+        "Standing in Aldermark, with titles, in the Profile page",
+        "A sealed letter and a lost-house errand; a new crest deed",
+        "Old saves start at zero standing"
+      ],
+      "screenshots": [
+        "archive.jpg",
+        "archive-phone.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.12",
+      "name": "The Gate Opens",
+      "date": "2026-12-04",
+      "commit": "423074a",
+      "summary": "Kingdom 1 begins: register your crest, pass the Aldermark Gate and reach Fort Dunmore in the Marches.",
+      "highlights": [
+        "Crest law: Captain Voss and Naomi Frost open the gate once your house is on the rolls",
+        "The Marches: a calm border country with the king's road",
+        "Fort Dunmore: inn, forge, wardhouse and five residents",
+        "Data-driven NPC stages and gate barriers; no new save field"
+      ],
+      "screenshots": [
+        "fort-dunmore.jpg",
+        "marches-phone.jpg",
+        "marches.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.11.5",
+      "name": "Sharp Sprites and Clear Genders",
+      "date": "2026-12-04",
+      "commit": "751bf99",
+      "summary": "Sprite Studio v5 polish: a crisp game-scale preview and clearly different male and female characters.",
+      "highlights": [
+        "Game-scale preview renders at 4x and downsamples in steps, so it is sharp",
+        "Male: broader shoulders, square jaw, heavy brows, stubble",
+        "Female: narrower shoulders, wider hips, skirt, lashes, colored lips"
+      ],
+      "screenshots": [
+        "genders.jpg",
+        "game-scale.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.11.4",
+      "name": "The Rot Mother and the Gate",
+      "date": "2026-12-04",
+      "commit": "2f88931",
+      "summary": "An optional boss in the Gloomwild, the Gate road and the Aldermark Gateway, and a toll river by boat. The way past the gate is still closed.",
+      "highlights": [
+        "The Rot Mother: stomp, spore burst, spore slimes, a health bar, and one guaranteed Heartroot Staff",
+        "The Aldermark Gateway: inn, armory, gate hall and four residents, reachable by foot or by boat",
+        "The Gate Toll: 15 gold for a day on the river road",
+        "Rot-weave coat, Spore charm, Spore Ward buff, the Rot Lullaby song",
+        "The Rot Mother is the first paper-cut sprite",
+        "Old saves load with a fresh gate record"
+      ],
+      "screenshots": [
+        "rot-mother.jpg",
+        "gateway.jpg",
+        "gateway-phone.jpg",
+        "river-toll.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.11.3",
+      "name": "Jellyspark and Studio Sprites",
+      "date": "2026-12-04",
+      "commit": "9300868",
+      "summary": "The first Sprite Studio sprite in the game: the electric Jellyspark Slime, an epic slime found almost anywhere on land.",
+      "highlights": [
+        "Jellyspark Slime: epic, three times a slime's damage, a little faster, shocks and drains mana",
+        "Animated idle, walk and attack from Sprite Studio, driven by a recipe in data",
+        "Spawns near you across the land, never in towns or over the sea",
+        "sprite-studio/ is part of every frozen version from now on"
+      ],
+      "screenshots": [
+        "jellyspark.jpg",
+        "jellyspark-phone.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.11.2",
+      "name": "Mobs 2",
+      "date": "2026-12-04",
+      "commit": "ec55d52",
+      "summary": "Every mob gets a tier, four new strong jungle mobs arrive, followers can be knocked out, and a Bestiary records what you have met.",
+      "highlights": [
+        "Tiers on every mob: weak, common, strong, boss-class",
+        "Vine Lurker (ambush and root), Rot Hound (packs), Mire Archer (dodgeable spit, capped projectiles), Bog Troll (regenerates)",
+        "Jungle hits can knock out fighting or medic followers; they never die and rise at camps, huts and towns",
+        "Menu > World > Bestiary lists what you have seen and beaten",
+        "Old saves load with an empty Bestiary"
+      ],
+      "screenshots": [
+        "beasts.jpg",
+        "bestiary-phone.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.11.2",
+      "name": "Mobs 2",
+      "date": "2026-12-04",
+      "commit": "ec55d52",
+      "summary": "",
+      "highlights": [],
+      "screenshots": []
+    },
+    {
+      "version": "v0.11.1",
+      "name": "Royal Field Sprites",
+      "date": "2026-12-04",
+      "commit": "2e87432",
+      "summary": "The 18 Gloomwild beasts get a cleaner look: outlines, rim light, a muted jungle palette, a proper monkey and centaur, and a hop and lean as they move.",
+      "highlights": [
+        "Dark outline, rim light and underside shading on every jungle beast (same sizes and keys)",
+        "Green Monkey and Spider Monkey redrawn as real monkeys; the Jungle Centaur has a clear rider",
+        "Palette follows the Royal Field Art direction: restrained colors, yellow-green hazard cues",
+        "Mobs hop while moving, lean into a charge, and flash white when hit",
+        "No gameplay, data or save changes"
+      ],
+      "screenshots": [
+        "beasts.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.11.1",
+      "name": "Royal Field Sprites",
+      "date": "2026-12-04",
+      "commit": "2e87432",
+      "summary": "",
+      "highlights": [],
+      "screenshots": []
+    },
+    {
+      "version": "v0.11",
+      "name": "The Gloomwild",
+      "date": "2026-12-04",
+      "commit": "17e600b",
+      "summary": "A vast toxic jungle south of Cairn with 18 new mobs, poison and the Filter Mask, four combat mark shrines, two inn huts and four new (proposed) characters.",
+      "highlights": [
+        "The Gloomwild: about 127 by 64 tiles, an Edge and a Deep Rot with spore haze, camps and winding roads",
+        "8 common, 4 epic wandering and 6 super mobs (cave and time-of-day), each with its own skill",
+        "Poison, the Filter Mask and food-stealing bears",
+        "Four mark shrines teach Ice Shot, Water Barrier, Thunder Clap and Steel Claw",
+        "Jungle trees, vines and brush give logs; 8 chests and 2 purple boxes",
+        "Research Outpost and Fern's Hut with hammocks, a spring pool and torches",
+        "Calla and Odessa can travel with you, one at a time; Fern's Leaf Garden pays 8 gold a day"
+      ],
+      "screenshots": [
+        "jungle-spore.jpg",
+        "research-outpost.jpg",
+        "mark-spells.jpg",
+        "jungle-phone.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.11",
+      "name": "The Gloomwild",
+      "date": "2026-12-04",
+      "commit": "17e600b",
+      "summary": "",
+      "highlights": [],
+      "screenshots": []
+    },
+    {
+      "version": "v0.10.5",
+      "name": "Ranger Balance and Weapon Badges",
+      "date": "2026-12-04",
+      "commit": "7ae6948",
+      "summary": "The Bow hits harder and thrown axes return lighter, and every weapon family now has a Crest Box badge for 25 kills, plus a Ranger badge.",
+      "highlights": [
+        "Bow damage 3 to 4; return hits on throwing axes lighter (35%, Stormcleaver 50%)",
+        "14 weapon badges in the Crest Box (25 kills with each weapon family), plus Ranger for the bow, slingshot and throwing axe",
+        "11 new crest icons for the weapons",
+        "Kills are counted per weapon in a new stats field; old saves load with it empty"
+      ],
+      "screenshots": [
+        "weapon-badges.jpg",
+        "weapon-badges-phone.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.10.4",
+      "name": "Ranger Weapon Update",
+      "date": "2026-12-04",
+      "commit": "d1a64c9",
+      "summary": "Three distance weapons (Bow, Slingshot, Throwing Axe), with bows reaching furthest, and six new bows with unique effects.",
+      "highlights": [
+        "New Slingshot (reach 110) and Throwing Axe (reach 90, spins back for a second hit); the Bow now reaches 170",
+        "Six unique bows: Emberstring (burn), Twinstring (second arrow), Skewerbow (pierce), Sunburst Bow (splash), Stormstring (chain), Moonlit Recurve (slow)",
+        "Epic and Super sling and axe versions: Ricochet Sling, Hailstorm Sling, Cinderhawk, Stormcleaver",
+        "Weapon effects are listed on each weapon card"
+      ],
+      "screenshots": [
+        "weapons-page.jpg",
+        "weapons-phone.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.10.3",
+      "name": "Lamp, Follower Settings and Boat Button",
+      "date": "2026-12-04",
+      "commit": "42dce8d",
+      "summary": "Lumen's lamp gets its own page with a steadier Simple style and a Reset button, followers get distance and talk settings, and a Boat button appears when you stand by the water.",
+      "highlights": [
+        "Menu > Hero > Lamp: on and off, modes, Soft or Simple light style, Reset the light",
+        "Follower settings: Snug, Medium or Far behind you; talk Often, When spoken to, or Not at all; a Talk button on each card",
+        "Boat button appears next to open water (and becomes Land the boat while sailing); shore menu to sail, fish or switch boats"
+      ],
+      "screenshots": [
+        "boat-button.jpg",
+        "lamp-page.jpg",
+        "follower-settings.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.10.2",
+      "name": "Phone Quick Menu",
+      "date": "2026-12-04",
+      "commit": "e9adf25",
+      "summary": "On phones the Menu button drops a quick list (Bag, Skills, Quests, Followers, Music, Phone, Terminal, Save, Settings, All menus), and Save, Phone and Terminal fold into it so the top bar stays clear.",
+      "highlights": [
+        "Menu button opens a quick dropdown on screens 640px wide or less",
+        "Save, Phone and Terminal buttons fold into the list on phones; desktop and iPad keep the buttons",
+        "Closes on a tap outside, Esc, or picking an item"
+      ],
+      "screenshots": [
+        "quick-menu.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.10.1",
+      "name": "Terminal and Phone Buttons",
+      "date": "2026-12-04",
+      "commit": "f7a73bc",
+      "summary": "Terminal and Phone get their own buttons next to Save, a JumpDrive menu group, extra follower lines, regional sound directions on the Music page, and new README sections for Bards music files, Followers and Settings.",
+      "highlights": [
+        "Terminal and Phone buttons beside Save (phones put them on a third row), and a Terminal app inside the Phone",
+        "New JumpDrive menu group; the Terminal is no longer under System",
+        "Four more follower lines each after 3 days together (2 for all, 1 kinship, 1 romance)",
+        "Music page lists the regional sound directions (Ari's concepts, draft)",
+        "README: Bards music files (WAV, MP3, OGG), Followers, Settings, Terminal and Phone"
+      ],
+      "screenshots": [
+        "phone-buttons.jpg",
+        "phone-app.jpg",
+        "terminal.jpg",
+        "music-regions.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.10",
+      "name": "Secret Treasure, Bards, Music, Islands and Boats",
+      "date": "2026-12-04",
+      "commit": "3cd760c",
+      "summary": "A generated soundtrack with a floating music pad, a better Lumen lamp, chattier and smoother followers, boats, three islands, four sea monsters, the Ska Bard Guild with a duet game, and seven purple secret boxes.",
+      "highlights": [
+        "Music pad (previous, pause, next, Lumen's lamp) beside the clock, with 7 generated tracks and no audio files",
+        "Lumen's lamp sits on you, switches on and off (L), and learns Lantern, Harbor Beam and Floodlight in towns 1, 2 and 3",
+        "Followers glide instead of drifting and each has 18 lines of their own (8, plus 4 for kinship, plus 6 for romance); attacks vary and crit",
+        "Sail from the Saltby Pier: a Little Rowboat in every bag, a Skiff and a Sloop to build",
+        "Three islands (Isla Brisa, Cayo Coral, Port Marisol) with 12 chests",
+        "Foamies, a Sea Serpent after 6 pm, peaceful Mermaids and the Giant Kraken near the sunken ship",
+        "Talk to a mermaid to learn Mermaid's Hush, a two hour calm (the Kraken ignores it)",
+        "Ska Bard Guild, six very different bards, a Music skill, instruments, songs and a duet game",
+        "Seven purple plastic secret boxes with six unique weapons, found by rumors and Lumen's purple pulse",
+        "A knockout now wakes you at the last place you slept",
+        "Old saves keep working"
+      ],
+      "screenshots": [
+        "pier.jpg",
+        "sea-kraken.jpg",
+        "port-marisol.jpg",
+        "duet.jpg",
+        "music-page.jpg",
+        "secret-box.jpg",
+        "followers-chatter.jpg",
+        "phone-sea.jpg",
+        "phone-music.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.9",
+      "name": "Followers, Companions and Menus",
+      "date": "2026-12-03",
+      "commit": "5ca1419",
+      "summary": "Four followers (Tova, Orrin, Ines and Kaia) with kinship, romance, gifts, a morning XP bonus and four romance quests, a two-level menu with one-tap Save and Load, the guild Armory and stronger super weapons.",
+      "highlights": [
+        "Followers (F): Join Party, Send to Property and Dance, up to four at a time, and nobody can die",
+        "Tova and Kaia fight beside you; Orrin and Ines give advice",
+        "Kinship (Silver Kin Necklace) and Romance (Gold Union Ring), inn gifts and a morning XP bonus capped at 20%",
+        "Four romance quests with unique rewards and cutscenes",
+        "A cleaner two-level menu, with Save and Load one tap away and a saved-time stamp",
+        "Guild Armory tab so members can take their guild weapon",
+        "Super weapons are a bit stronger than epic",
+        "RAM saver is now off by default",
+        "Old saves keep working"
+      ],
+      "screenshots": [
+        "title.jpg",
+        "followers.jpg",
+        "party.jpg",
+        "phone-menu.jpg",
+        "save-load.jpg",
+        "armory.jpg",
+        "phone-followers.jpg",
+        "phone-save.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.8",
+      "name": "Mobs 1 & Weapons 3",
+      "date": "2026-12-03",
+      "commit": "8f7b887",
+      "summary": "Four weapon tiers with unique buffs, chests and enemy drops, buzzstone enchanting, the weapon wheel, armor and jewelry, the Troll and Orange Slimes, and a much lighter night.",
+      "highlights": [
+        "Weapon tiers ok, epic, super and guild, each with unique buffs; the Weapons menu lists them with where to find the rest",
+        "Q weapon wheel with favorites and a weapon icon on the HUD",
+        "Joining a guild gives its unique weapon and +10 maximum health",
+        "Chests in every town (about 1 in 20 holds a super weapon) and enemy weapon drops",
+        "Buzzstones and Enhancements (E) for weapons, armor and jewelry; Buffs on B",
+        "The Troll walks the Cairn road at night, plus Orange Slimes on the path",
+        "RAM saver on by default and a Battery saver preference; the night is about 7 times lighter to draw",
+        "No key does two jobs: Esc is the only menu key and Space is always Act (Enter as a backup)",
+        "Old saves keep working"
+      ],
+      "screenshots": [
+        "title.jpg",
+        "wheel.jpg",
+        "phone-weapons.jpg",
+        "phone-enhance.jpg",
+        "troll.jpg",
+        "chest.jpg",
+        "phone-buffs.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.7",
+      "name": "Arms & Smiths Update",
+      "date": "2026-12-03",
+      "commit": "9794d6c",
+      "summary": "Twelve guild weapons, blacksmiths in Saltby and Cairn, guild leaders bearing their blades, and towns where nobody stands on top of you.",
+      "highlights": [
+        "Twelve weapons, one per combat guild: sword, greatsword, dual blades, bow, staff, wand, spear, shield, axe, hammer, dagger, trident",
+        "Tidewell Forge in Saltby and Deepfire Forge in Cairn sell every weapon; equip from the forge or your Bag",
+        "Each weapon fights differently: reach, knockback, ranged auto-target, crits, blocking, and axe, hammer and trident help with chopping, mining and fishing",
+        "Guild perks work only while you wield that guild's own weapon",
+        "Kaia Marlowe and Tova Grimsdottir stand outside their halls bearing their weapons",
+        "More space between people, and you only need to walk right up to someone the first time you meet them",
+        "Old saves keep working and start with bare fists"
+      ],
+      "screenshots": [
+        "title.jpg",
+        "forge.jpg",
+        "leader.jpg",
+        "bag.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.6",
+      "name": "Rest & Land Update",
+      "date": "2026-12-02",
+      "commit": "5dacc14",
+      "summary": "Every town now has an inn, plots are marked with signposts, and Saltby and Cairn have more room between their buildings.",
+      "highlights": [
+        "Signposts: every land plot has a sign you can read for its size, price, seller and what it needs",
+        "An inn in every town: Emberwell's Gilded Flagon, Saltby's Briny Cup and the new Deep Seam Inn in Cairn, with rooms and drinks",
+        "Non-alcoholic drinks too: apple cider, salted lemonade and honey tea, plus ale and honey mead",
+        "Tidewater Baths in Saltby, a Stonebound Dormitory in Cairn (free for members) and a free guard's cot at the Harbor Watch",
+        "Saltby and Cairn are wider, with room between buildings",
+        "Old saves keep working, including saves standing where a building now is"
+      ],
+      "screenshots": [
+        "title.jpg",
+        "signpost.jpg",
+        "inn-rooms.jpg",
+        "saltby-wider.jpg",
+        "cairn-wider.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.5",
+      "name": "Cairn Builders Update",
+      "date": "2026-12-02",
+      "commit": "d4fe10e",
+      "summary": "Cairn, the mining town in the hills south of Saltby, arrives with land plots, a first Construction slice, four joinable guilds, and the nobles and royals of the registry.",
+      "highlights": [
+        "Cairn: a hills road south from Saltby leads to a seven-building Earth mining town",
+        "Land: seven plots in Emberwell, Saltby and Cairn, sold by Gideon Tolland, Bastien Rochefort and Orrin Slate",
+        "Construction is live: buy a plot, choose a blueprint, build in stages, or restore the Old Shaft House",
+        "Four guilds: the Stonebound, the Red Axe, the Twin Fangs and the Wayfinders, each with a perk and a crest",
+        "Fifteen more characters from the lore registry, including a baron, lords and a visiting prince, shown with their rank in the MarkBook",
+        "Faultline Brace, an Earth spell from Gorran Flint, and Miner's stew from Mags Copperpot",
+        "Saltby grows: Rochefort Warehouse, and its guild halls now take members",
+        "Old saves keep working: v0.1 to v0.4 saves load with everything intact"
+      ],
+      "screenshots": [
+        "title.jpg",
+        "cairn-plaza.jpg",
+        "hills-road.jpg",
+        "construction-plots.jpg",
+        "construction-build.jpg",
+        "cottage.jpg",
+        "guild.jpg",
+        "markbook-court.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.4",
+      "name": "Saltby Harbor Update",
+      "date": "2026-12-02",
+      "commit": "9a4d692",
+      "summary": "Saltby grows into a full harbor town with six buildings and ten characters, and the game gains fishing, cooking, the MarkBook and a new interface.",
+      "highlights": [
+        "Saltby now has six buildings: market, fish market, tavern with a kitchen, Wayfinders' Lodge, Twin Fangs Hall and Harbor Watch",
+        "Ten characters drawn from the lore registry, with three new quests",
+        "Fishing and Cooking are live skills: get a rod, fish the shore, sell the catch or cook it",
+        "MarkBook: a profile for everyone you meet, an affection meter, gifts and copyable look tags",
+        "White Magic: Mend of the Tide, and the Terminal use command to pick your spell",
+        "CodeMark Royal UI: a faster, more accessible menu system with keyboard tab navigation",
+        "Every save file is named with the in-game day and time plus the real date and time",
+        "Old saves keep working: v0.1, v0.2 and v0.3 saves load with everything intact"
+      ],
+      "screenshots": [
+        "title.jpg",
+        "saltby-plaza.jpg",
+        "fishing.jpg",
+        "kitchen.jpg",
+        "markbook.jpg",
+        "markbook-profile.jpg",
+        "wayfinders-lodge.jpg",
+        "save-stamp.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.3",
+      "name": "Two Towns Update & Georgy",
+      "date": "2026-12-02",
+      "commit": "69c6088",
+      "summary": "Georgy arrives with a JumpDrive, the Terminal and your first spell, and the road east opens to a second town, Saltby.",
+      "highlights": [
+        "Georgy appears at Wayfarers' Rest after the shrine quest and hands you a USB-C JumpDrive, Shashlik and the Flamewheel of Emberwell",
+        "The JumpDrive unlocks Profile, Terminal, Phone and Companions in the menu",
+        "A Mac-style Terminal with a black screen and neon green text: learn and cast spells by typing, with command history",
+        "Flamewheel, your first Red Magic spell, with mana, a cooldown and an area burn",
+        "Saltby, a harbor town with a market, a tavern, four townsfolk and the quest Salt on the Wind",
+        "Hotkeys Z magic, X weapon, C construction, J followers, K and L your choice, all rebindable in Menu > Controls",
+        "Optional Earth city of origin, a Light or Dark choice that locks nothing, and six planned skills",
+        "Old saves keep working: v0.1 and v0.2 saves load with everything intact"
+      ],
+      "screenshots": [
+        "title.jpg",
+        "creator-city.jpg",
+        "wayfarers-rest.jpg",
+        "georgy-dialog.jpg",
+        "light-or-dark.jpg",
+        "terminal.jpg",
+        "flamewheel.jpg",
+        "controls.jpg",
+        "profile.jpg",
+        "saltby.jpg",
+        "saltby-market.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.2",
+      "name": "Brewery Management",
+      "date": "2026-12-01",
+      "commit": "25cb918",
+      "summary": "The brewery becomes a real business, the game gets proper phone controls, and saves travel between devices.",
+      "highlights": [
+        "Hire a manager who buys grain, runs the vats and sells at dawn for a 10% cut",
+        "Hire up to 4 staff, each raising your sale price by 10%, with a daily profit report",
+        "Mobile version at /m/ with a floating joystick, glass buttons and landscape layout",
+        "Send your save by text or email as a link, a code or a named file",
+        "A dated play log, and old saves upgrade automatically when they load",
+        "Every version is archived and playable from the versions page"
+      ],
+      "screenshots": [
+        "title.jpg",
+        "town.jpg",
+        "brewery-management.jpg",
+        "brewery-vats.jpg",
+        "brewery-banner.jpg",
+        "mining.jpg",
+        "combat.jpg",
+        "bag.jpg",
+        "save-packet.jpg",
+        "mara.jpg",
+        "bram.jpg",
+        "hall.jpg"
+      ],
+      "mobile": true
+    },
+    {
+      "version": "v0.1",
+      "name": "First Slice",
+      "date": "2026-12-01",
+      "commit": "1cbbdb7",
+      "summary": "The first playable CODEMARK: found a house, design your crest and make a living in Emberwell Vale.",
+      "highlights": [
+        "Crest creator with shields, divisions, colours and charges",
+        "Six skills with no classes: Melee, Woodcutting, Mining, Farming, Brewing, Commerce",
+        "The Old Brewery: buy it, feed it grain, earn while you're away",
+        "Deeds that add marks to your crest",
+        "The Mark Remembers quest and Lumen the light familiar",
+        "Day and night, and Packet save files"
+      ],
+      "screenshots": [
+        "title.jpg",
+        "crest-creator.jpg",
+        "town.jpg",
+        "night.jpg",
+        "wilds.jpg",
+        "brewery.jpg",
+        "crest-deeds.jpg",
+        "phone.jpg"
+      ],
+      "mobile": false
+    }
+  ]
 }

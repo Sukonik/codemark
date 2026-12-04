@@ -310,10 +310,21 @@ function toggleQuick() {
   q.hidden = false; $('btnMenu').setAttribute('aria-expanded', 'true'); q.querySelector('button')?.focus();
 }
 // ---------- JumpDrive menus: Profile, Terminal, Phone, Companions ----------
+function appearanceHtml() {
+  const L = G.S.look || {}, ld = G.lookData(), g = L.gender === 'female' ? 'female' : 'male', cur = G.heroRecipe() || {};
+  if (!ld.hairstyles) return '';
+  const chips = (k, list) => `<div class="chips">${list.map(v => `<button data-look="${k}" data-v="${v}" aria-pressed="${(L[k] || cur[k]) === v}">${v}</button>`).join('')}</div>`;
+  const sw = (k, list) => `<div class="swatches">${list.map(v => `<button data-look="${k}" data-v="${v}" style="background:${v}" aria-label="${k} ${v}" aria-pressed="${(L[k] || cur[k]) === v}"></button>`).join('')}</div>`;
+  return `<h3 class="section">Appearance</h3><p>Your look on the map. The default is a Sunblade base with no sword in hand, and your crest colours become your armour.</p>
+    <div class="chips">${['male', 'female'].map(v => `<button data-look="gender" data-v="${v}" aria-pressed="${g === v}">${v}</button>`).join('')}</div>
+    <p><b>Hair style</b></p>${chips('hairstyle', ld.hairstyles[g])}<p><b>Hair color</b></p>${sw('hair', ld.hair)}
+    <p><b>Skin</b></p>${sw('skin', ld.skin)}<p><b>Build</b></p>${chips('body', ld.bodies[g])}<p><b>Headwear</b></p>${chips('headwear', ld.headwear)}`;
+}
 function renderProfile() {
   const S = G.S, p = S.profile, path = p.path ? G.pathInfo(p.path) : null;
   const days = S.time.day, mins = Math.floor(S.stats.played / 60);
   return `<div class="crest-page">${crestSVG(S.crest, { size: 120 })}<div><h3>${esc(S.hero)}</h3><p>House ${esc(S.house)}</p></div></div>
+    ${appearanceHtml()}
     <h3 class="section">Earth origin</h3>
     <p>Where you lived before. Optional, can be made up, and gives no bonus.</p>
     <div class="btns"><input id="pCity" class="textin" maxlength="40" value="${esc(p.originCity)}" placeholder="Somewhere on Earth" autocomplete="off"><button class="ghost" id="pCitySave">Save</button></div>
@@ -326,6 +337,7 @@ function renderProfile() {
 }
 function bindProfile(body) {
   body.onclick = e => {
+    const lk = e.target.closest('[data-look]'); if (lk) { G.setLook(lk.dataset.look, lk.dataset.v); return renderSheet(); }
     if (!e.target.closest('#pCitySave')) return;
     G.setOriginCity($('pCity').value); toast('Profile updated', 'good'); renderSheet();
   };
@@ -457,6 +469,8 @@ function renderCompanions() {
   return `<ul class="list"><li class="row"><span class="orb"></span><span class="grow"><b>${esc(S.familiar.name)}</b><small>${S.flags.lumenOrigin ? 'LUMEN-FAMILIAR v1.0, made by Jonathan "Jon" Saphir' : 'A small light that follows you'}${form?.name ? ' · ' + esc(form.name) : ''}</small></span></li></ul>
     <h3 class="section">Memories</h3>
     ${mems.length ? `<ul class="list">${mems.map(m => `<li class="row"><span class="grow"><b>${esc(m.title)}</b><small>${esc(m.text)}</small></span></li>`).join('')}</ul>` : '<p class="empty">Lumen does not remember much yet.</p>'}
+    <h3 class="section">Form</h3><p>Lumen is a glowing orb. If you like, they can walk beside you in human form. The orb still gives the light and still switches on and off with the lamp.</p>
+    <p><button data-lamp="human" class="ghost" aria-pressed="${!!S.familiar.human}">${S.familiar.human ? 'Human form: on (tap for orb only)' : 'Human form: off (tap to turn on)'}</button></p>
     <h3 class="section">Lamp</h3><p>Lumen's lamp has its own page now: Menu > Hero > Lamp.</p><p><button data-lamp="page" class="ghost">Open Lamp</button></p>
     <h3 class="section">Followers</h3><p>Tova, Orrin, Ines and Kaia can travel with you. Press F, or open People > Followers.</p>`;
 }
@@ -483,6 +497,7 @@ function bindLamp(body) {
 function bindCompanions(body) {
   body.onclick = e => { const b = e.target.closest('[data-lamp]'); if (!b) return;
     if (b.dataset.lamp === 'page') return openMenu('lamp');
+    if (b.dataset.lamp === 'human') { G.setLumenHuman(!G.S.familiar.human); return renderSheet(); }
     if (b.dataset.lamp === 'toggle') G.lampToggle(); else { G.S.familiar.lamp.mode = b.dataset.lamp; G.S.familiar.lamp.on = true; G.emit('inv'); G.autosave(); }
     refreshMusicPad(); renderSheet(); };
 }
