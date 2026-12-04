@@ -15,7 +15,7 @@ const D = G.D, W = D.world, E = D.items.enemies;
 const mobs = Object.entries(E).filter(([, e]) => e.jungle);
 
 // ---- the mobs: 8 common, 4 epic wanderers, 6 supers that keep to caves and hours ----
-const tier = t => mobs.filter(([, e]) => e.tier === t).map(([id]) => id);
+const tier = t => mobs.filter(([, e]) => e.tier === t && !e.boss).map(([id]) => id);
 assert.equal(tier('common').length, 8, 'eight common mobs'); assert.equal(tier('epic').length, 8, 'eight epic mobs (4 wanderers and 4 from Mobs 2)'); assert.equal(tier('super').length, 6, 'six super mobs');
 for (const id of ['horned_beetle', 'creepy_moth', 'goober_goblin', 'jungle_dog', 'evil_pixy', 'velociraptor', 'saber_cat', 'dire_wolf', 'grand_spider', 'black_bear', 'jungle_centaur']) assert.ok(E[id], 'asked-for mob ' + id);
 for (const [id, e] of mobs) { assert.ok(e.sprite === id && e.hp > 0 && e.damage > 0 && e.speed > 0 && e.drops?.table?.length, id + ' is complete'); assert.ok(!/—/.test(JSON.stringify(e)), 'no em dashes'); }
@@ -38,13 +38,13 @@ for (const id of tier('super')) { const s = sp(id)[0], cave = W.caves.find(c => 
 assert.equal(new Set(tier('super').map(id => sp(id)[0].hours.join('-'))).size, 6, 'six different hour windows');
 assert.ok(G.inHours(20, E.dire_wolf && sp('dire_wolf')[0].hours) && !G.inHours(12, sp('dire_wolf')[0].hours), 'the wolf hunts at night only');
 for (const id of tier('epic')) assert.ok(sp(id)[0].roam >= 10, id + ' wanders');
-for (const [id] of mobs) for (const s of sp(id)) { const [x0, y0, x1, y1] = s.rect; assert.ok(x0 >= 0 && y0 >= 78 && x1 < W.width && y1 < W.height, id + ' rect is in the jungle map'); if (!s.cave) assert.ok(s.near, id + ' spawns near the player'); }
+for (const [id] of mobs) for (const s of sp(id)) { const [x0, y0, x1, y1] = s.rect; assert.ok(x0 >= 0 && y0 >= 78 && x1 < W.width && y1 < W.height, id + ' rect is in the jungle map'); if (!s.cave && !E[id].boss) assert.ok(s.near, id + ' spawns near the player'); }
 assert.equal(G.townOfTile(60, 100), null, 'monsters may roam the Gloomwild'); assert.equal(G.placeOfTile(60, 100), 'gloomwilds');
 assert.ok(G.townOfTile(94, 86) === 'gloom_edge_camp' && G.townOfTile(94, 119) === 'gloom_deep_camp', 'camps are safe');
 assert.ok(G.townOfTile(20, 20), 'towns stay safe');
 
 // ---- the map: everything can be reached, and the plants drop wood ----
-assert.equal(W.height, 148); assert.ok(W.rows.every(r => r.length === W.width));
+assert.equal(W.height, 180); assert.ok(W.rows.every(r => r.length === W.width));
 const R = D.items.resources;
 for (const ch of 'JVB') { assert.equal(R[ch].item, 'logs'); assert.equal(R[ch].skill, 'woodcutting'); assert.equal(R[ch].label.includes('—'), false); }
 assert.ok(SOLID.has('J') && SOLID.has('V') && !SOLID.has('B'), 'trees and vines block, brush does not');

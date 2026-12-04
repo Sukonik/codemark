@@ -73,6 +73,7 @@ function defaults() {
     status: { poison: 0 },
     invest: {},
     bestiary: {},
+    gate: { tollUntil: 0, motherDown: 0, motherDrop: false },
     gearOwned: [],
     buffs: {},
     prefs: { ramSaver: false, batterySaver: false },
@@ -732,7 +733,7 @@ export function rollLoot(table, rnd = Math.random, extra = 0) {
 export const hasFilter = () => { const id = S.gear?.mask, g = id && gearDef(id); return !!g?.stat?.filter; };
 const POISON_CAP = 9;
 // Poison is a count of ticks left. Each tick costs 1 health but never the last point, and the Antidote buff skips some ticks.
-export function addPoison(n) { S.status.poison = Math.min(POISON_CAP, (S.status.poison || 0) + Math.max(1, Math.round(n * (1 - Math.min(0.8, buffTotal('poisonResist') / 100))))); }
+export function addPoison(n) { S.status.poison = Math.min(POISON_CAP, (S.status.poison || 0) + Math.max(1, Math.round(n * (1 - Math.min(0.8, (buffTotal('poisonResist') + buffTotal('sporeWard')) / 100))))); }
 export function poisonTick(rnd = Math.random) {
   if (!(S.status.poison > 0)) return 0;
   S.status.poison--;
@@ -933,6 +934,20 @@ function runManager(b) {
   emit('manager', b.ledger); emit('gold'); checkDeeds();
 }
 // ---- v0.11: back a friend's business and get paid every dawn (data/businesses.json investments) ----
+// ---- v0.11.4: the river toll on the sea road to the gateway, and the Rot Mother's one guaranteed drop ----
+export const tollAt = (tx, ty) => (D.world.tolls || []).find(t => tx >= t.rect[0] && tx <= t.rect[2] && ty >= t.rect[1] && ty <= t.rect[3]);
+export function payToll(t) {
+  if (nowMin() < S.gate.tollUntil) return { ok: true, paid: false, msg: '' };
+  if (S.gold < t.gold) return { ok: false, paid: false, msg: `${t.name}: ${t.gold} gold, good for ${Math.round(t.minutes / 60)} hours. You have ${S.gold}.` };
+  S.gold -= t.gold; S.gate.tollUntil = nowMin() + t.minutes; logEvent(`Paid ${t.gold} gold at ${t.name}`); emit('gold');
+  return { ok: true, paid: true, msg: `${t.name}: ${t.gold} gold paid, good for ${Math.round(t.minutes / 60)} hours.` };
+}
+export function motherFalls() { S.gate.motherDown++; const first = !S.gate.motherDrop; S.gate.motherDrop = true; logEvent('The Rot Mother has fallen'); return first; }
+export function campHint(tx, ty) {      // Ines points to the nearest camp, hut or town when you are in the jungle
+  const spots = D.world.places.filter(p => /camp|yard|gateway/.test(p.id)).map(p => ({ p, x: (p.rect[0] + p.rect[2]) / 2, y: (p.rect[1] + p.rect[3]) / 2 })).sort((a, b) => Math.hypot(a.x - tx, a.y - ty) - Math.hypot(b.x - tx, b.y - ty));
+  const c = spots[0]; if (!c) return ''; const dx = c.x - tx, dy = c.y - ty;
+  return `The nearest safe place is ${c.p.name}, ${Math.round(Math.hypot(dx, dy))} tiles ${Math.abs(dy) > Math.abs(dx) ? (dy < 0 ? 'north' : 'south') : (dx < 0 ? 'west' : 'east')}. Camps and huts clear poison.`;
+}
 // ---- v0.11.2: the Bestiary remembers what you have seen and beaten ----
 export function noteMob(id, field) { const b = (S.bestiary ||= {}); const r = (b[id] ||= { seen: false, kills: 0 }); if (field === 'kills') { r.kills++; r.seen = true; } else r.seen = true; }
 export const enemyTierLabel = t => D.items.enemyTiers?.[t] || 'Common';

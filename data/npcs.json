@@ -815,6 +815,94 @@
     "ale"
    ],
    "tags": "solo character, original fantasy RPG herbalist, relaxed posture, straw hat, vine-wrapped sleeves, hammock hut with torches, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "voss",
+   "name": "Captain Marguerite Voss",
+   "x": 98,
+   "y": 166,
+   "cloak": "#4a5a7a",
+   "skin": "#c58a64",
+   "proposed": true,
+   "lines": [
+    "The gate is shut until the kingdom beyond says otherwise. To be continued, as the scribes put it.",
+    "Anyone who reaches this gateway by the Gate road or the river earns a seat at my fire. Few do it twice.",
+    "The Rot Mother sits in her hollow deep in the jungle. Nobody makes her leave. Some people make her sleep."
+   ],
+   "role": "Gate captain",
+   "where": "Aldermark Gateway",
+   "bio": "Holds the gateway while Aldermark's gate stays closed. DRAFT character, not yet reviewed.",
+   "likes": [
+    "ale",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG gate captain, grey plate with a blue cloak, weathered face, stone gateway, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "hob",
+   "name": "Hob Tallowick",
+   "x": 89,
+   "y": 163,
+   "cloak": "#8a5a2f",
+   "skin": "#d9b08a",
+   "mustache": true,
+   "proposed": true,
+   "lines": [
+    "The Last Lantern never closes. It just gets quieter.",
+    "Soup is free if you can tell me the name of one jungle plant that did not try to bite you. I have not paid out in a year.",
+    "I keep a lantern lit in the window for the people still in the Rot. Some nights it even helps."
+   ],
+   "role": "Innkeeper",
+   "where": "Aldermark Gateway",
+   "bio": "Keeps the Last Lantern inn at the gateway. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG innkeeper, round and warm, apron over a brown tunic, lantern, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "wren_ashdown",
+   "name": "Wren Ashdown",
+   "x": 106,
+   "y": 163,
+   "cloak": "#6a7a8a",
+   "skin": "#e0b894",
+   "proposed": true,
+   "lines": [
+    "Rot-weave holds up against the spores, but nothing holds up against Fern's hammock. I have tested both.",
+    "A Filter Mask, a Spore Charm and a coat. That is the whole kit. The rest is nerve.",
+    "Bring me the best jungle fibre you find and I will tell you what it is worth. Probably more than you think."
+   ],
+   "role": "Armorer",
+   "where": "Aldermark Gateway",
+   "bio": "Runs the Gatehouse Armory. DRAFT character, not yet reviewed.",
+   "likes": [
+    "ale",
+    "grilled_mackerel"
+   ],
+   "tags": "solo character, original fantasy RPG armorer, short braided hair, leather apron, sewing awl, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "pim",
+   "name": "Pim Harrow",
+   "x": 94,
+   "y": 168,
+   "cloak": "#7a6a4a",
+   "skin": "#c9996e",
+   "proposed": true,
+   "lines": [
+    "Fifteen gold at the river toll, good for four hours. I know, I used to collect it. Now I just complain about it.",
+    "The river runs from the sea to this very dock. Slower than the road, safer than the Rot. I picked it myself.",
+    "Tip for sailors: the toll booth is the line of lamps where the cliffs open. Pay up or turn back, that is the whole rule."
+   ],
+   "role": "Retired toll keeper",
+   "where": "Aldermark Gateway",
+   "bio": "Used to collect the river toll and now only complains about it. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG retired toll keeper, grey beard, patched coat, coin purse, stylized 3D character render, portrait composition"
   }
  ]
 }

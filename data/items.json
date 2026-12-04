@@ -1382,6 +1382,58 @@
      }
     ]
    }
+  },
+  "rot_mother": {
+   "name": "The Rot Mother",
+   "sprite": "rot_mother",
+   "scale": 0.5,
+   "tier": "super",
+   "boss": true,
+   "hp": 190,
+   "damage": 9,
+   "speed": 26,
+   "xp": 900,
+   "aggro": 320,
+   "hitMs": 1800,
+   "jungle": true,
+   "big": true,
+   "stomp": {
+    "radius": 90,
+    "every": 9000,
+    "warn": 800,
+    "damage": 9
+   },
+   "burst": {
+    "radius": 130,
+    "every": 12000,
+    "warn": 1100,
+    "poison": 3
+   },
+   "summon": {
+    "kind": "spore_slime",
+    "every": 14000,
+    "max": 3
+   },
+   "guaranteed": {
+    "weapon": "heartroot_staff"
+   },
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 45
+     },
+     {
+      "kind": "super",
+      "w": 35
+     },
+     {
+      "kind": "buzzstone",
+      "w": 20
+     }
+    ]
+   }
   }
  },
  "enemyTiers": {

@@ -394,3 +394,28 @@ export function makeBeasts(scene) {
 export function makeMarkShrine(scene) {
   canvas(scene, 'mark_glow', 40, 40, (ctx) => { const g = ctx.createRadialGradient(20, 20, 2, 20, 20, 19); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 40, 40); });
 }
+
+// ---- Paper-cut art (the new direction): flat layered shapes, smooth edges, a pale paper rim and a soft drop shadow under every layer. No pixel outline pass. ----
+function cutShape(ctx, path, fill, lift = 1) {
+  ctx.save(); ctx.translate(2.5 * lift, 4 * lift); ctx.fillStyle = 'rgba(12,24,14,.30)'; ctx.beginPath(); path(ctx); ctx.fill(); ctx.restore();
+  ctx.beginPath(); path(ctx); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,252,232,.5)'; ctx.stroke();
+}
+export function makePaperBoss(scene) {   // The Rot Mother, drawn at 2x and shown at half size (scale 0.5 in data) so the edges stay smooth
+  canvas(scene, 'rot_mother', 180, 170, (ctx, w, h) => {
+    const cx = 90, by = 156; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ellipse(ctx, cx, by + 2, 62, 8, 'rgba(10,20,12,.35)');
+    [[-60, -22, '#2f4a2a'], [60, -22, '#2f4a2a'], [-44, -6, '#3a5a30'], [44, -6, '#3a5a30'], [-24, 2, '#3a5a30'], [24, 2, '#3a5a30']].forEach(([x, k, col]) => cutShape(ctx, g => { g.moveTo(cx + x * 0.35, by - 24); g.bezierCurveTo(cx + x * 0.8, by - 10 + k, cx + x * 1.1, by + k, cx + x * 1.15, by + 4); g.bezierCurveTo(cx + x * 0.9, by + 6, cx + x * 0.7, by - 2 + k, cx + x * 0.2, by - 6); g.closePath(); }, col));   // root tendrils
+    cutShape(ctx, g => { g.moveTo(cx - 40, by - 4); g.bezierCurveTo(cx - 50, by - 60, cx - 30, by - 96, cx, by - 98); g.bezierCurveTo(cx + 30, by - 96, cx + 50, by - 60, cx + 40, by - 4); g.closePath(); }, '#587a3c', 1.2);       // body
+    cutShape(ctx, g => { g.ellipse(cx, by - 42, 22, 30, 0, 0, Math.PI * 2); }, '#9bb35a', 0.6);                                                                                                            // pale belly
+    [[-12, -52], [8, -36], [-4, -26], [14, -56]].forEach(([x, y]) => { ctx.fillStyle = 'rgba(70,90,40,.55)'; ctx.beginPath(); ctx.arc(cx + x, by + y, 4, 0, 7); ctx.fill(); });
+    [[-1, '#486a34'], [1, '#486a34']].forEach(([sd, col]) => cutShape(ctx, g => { g.moveTo(cx + sd * 34, by - 78); g.bezierCurveTo(cx + sd * 66, by - 74, cx + sd * 78, by - 46, cx + sd * 70, by - 24); g.lineTo(cx + sd * 60, by - 26); g.bezierCurveTo(cx + sd * 66, by - 48, cx + sd * 56, by - 62, cx + sd * 32, by - 62); g.closePath(); }, col, 0.9));   // arms
+    [[-1], [1]].forEach(([sd]) => [0, 1, 2].forEach(i => cutShape(ctx, g => { g.ellipse(cx + sd * (66 + i * 5), by - 20 + i * 5, 5, 11, sd * (0.5 - i * 0.5), 0, 7); }, '#8fb04a', 0.5)));   // leaf hands
+    cutShape(ctx, g => { g.ellipse(cx, by - 92, 26, 22, 0, 0, 7); }, '#6a8a44', 1);                                                                                                                    // head
+    cutShape(ctx, g => { g.moveTo(cx - 62, by - 100); for (let i = 0; i <= 6; i++) g.quadraticCurveTo(cx - 62 + i * 20.7 - 10, by - 140 - (i % 2) * 6, cx - 62 + i * 20.7, by - 100); g.lineTo(cx + 62, by - 96); g.lineTo(cx - 62, by - 96); g.closePath(); }, '#7a4a7a', 1.3);    // mushroom crown
+    [[-38, -112, 7], [-10, -120, 9], [20, -114, 6], [44, -108, 7], [4, -106, 5]].forEach(([x, y, r]) => { ctx.fillStyle = '#e8dcc0'; ctx.beginPath(); ctx.arc(cx + x, by + y, r, 0, 7); ctx.fill(); });
+    [-1, 1].forEach(sd => { cutShape(ctx, g => g.ellipse(cx + sd * 11, by - 92, 7.5, 8.5, 0, 0, 7), '#f2e46a', 0.3); ctx.fillStyle = '#2a3a1a'; ctx.beginPath(); ctx.ellipse(cx + sd * 11, by - 91, 2.6, 5, 0, 0, 7); ctx.fill(); });                       // eyes
+    cutShape(ctx, g => { g.moveTo(cx - 14, by - 78); g.lineTo(cx - 8, by - 70); g.lineTo(cx - 3, by - 78); g.lineTo(cx + 3, by - 70); g.lineTo(cx + 8, by - 78); g.lineTo(cx + 14, by - 70); g.lineTo(cx + 12, by - 64); g.lineTo(cx - 12, by - 64); g.closePath(); }, '#3a2438', 0.4);   // mouth
+    [[-10, -74], [-2, -74], [6, -74]].forEach(([x, y]) => { ctx.fillStyle = '#f4efe0'; ctx.beginPath(); ctx.moveTo(cx + x, by + y); ctx.lineTo(cx + x + 3, by + y + 6); ctx.lineTo(cx + x + 6, by + y); ctx.fill(); });
+    [[-70, -120, 3], [74, -132, 2.5], [-84, -70, 2.5], [86, -84, 3], [-52, -150, 2], [60, -146, 2]].forEach(([x, y, r]) => { ctx.fillStyle = 'rgba(230,246,120,.85)'; ctx.beginPath(); ctx.arc(cx + x, by + y, r, 0, 7); ctx.fill(); });      // drifting spores
+  });
+}

@@ -1,0 +1,142 @@
+{
+ "note": "Canon-draft. All three schools stay learnable on either path.",
+ "schools": [
+  {
+   "id": "red",
+   "name": "Red Magic",
+   "domain": "Combat",
+   "color": "#d0503c"
+  },
+  {
+   "id": "white",
+   "name": "White Magic",
+   "domain": "Non-combat aid",
+   "color": "#e8e4d0"
+  },
+  {
+   "id": "black",
+   "name": "Black Magic",
+   "domain": "Forbidden or destructive arts",
+   "color": "#6a4a8a"
+  }
+ ],
+ "spells": [
+  {
+   "id": "red.flamewheel",
+   "school": "red",
+   "tier": 1,
+   "name": "Flamewheel of Emberwell",
+   "mana": 15,
+   "damage": 20,
+   "radius": 72,
+   "cooldown": 8,
+   "blurb": "A ring of flame spins out from you and burns nearby enemies."
+  },
+  {
+   "id": "white.mend",
+   "school": "white",
+   "tier": 1,
+   "name": "Mend of the Tide",
+   "mana": 20,
+   "heal": 12,
+   "cooldown": 6,
+   "blurb": "A cool wave of light that closes small wounds."
+  },
+  {
+   "id": "red.faultline",
+   "school": "red",
+   "tier": 1,
+   "name": "Faultline Brace",
+   "mana": 25,
+   "brace": {
+    "seconds": 20,
+    "reduce": 0.5
+   },
+   "cooldown": 30,
+   "blurb": "Earth magic. The ground shores you up and blows hit half as hard for twenty seconds."
+  },
+  {
+   "id": "white.hush",
+   "school": "white",
+   "tier": 2,
+   "name": "Mermaid's Hush",
+   "mana": 30,
+   "calm": {
+    "minutes": 120,
+    "radius": 230
+   },
+   "cooldown": 20,
+   "blurb": "A low, wavering note a mermaid taught you. Most aggressive monsters settle down for two hours. The Kraken ignores it."
+  },
+  {
+   "id": "red.iceshot",
+   "school": "red",
+   "tier": 2,
+   "name": "Ice Shot",
+   "mana": 18,
+   "cooldown": 5,
+   "shot": {
+    "range": 230,
+    "damage": 6,
+    "freeze": {
+     "chance": 0.35,
+     "secs": 2.5
+    }
+   },
+   "blurb": "A shard of ice flies at the nearest foe. It hurts, and sometimes freezes them in place."
+  },
+  {
+   "id": "red.waterbarrier",
+   "school": "red",
+   "tier": 2,
+   "name": "Water Barrier",
+   "mana": 28,
+   "cooldown": 40,
+   "barrier": {
+    "seconds": 12,
+    "every": 1.5,
+    "heal": 1,
+    "damage": 3,
+    "radius": 58
+   },
+   "blurb": "A ring of water circles you for twelve seconds. It mends you a little and splashes foes that step too close."
+  },
+  {
+   "id": "red.thunderclap",
+   "school": "red",
+   "tier": 3,
+   "name": "Thunder Clap",
+   "mana": 30,
+   "cooldown": 14,
+   "zap": {
+    "range": 260,
+    "ticks": 5,
+    "every": 0.5,
+    "damage": 2,
+    "spook": {
+     "radius": 150,
+     "secs": 6
+    }
+   },
+   "blurb": "A bolt zaps the nearest foe over and over, and the crack of it scares nearby common foes away."
+  },
+  {
+   "id": "red.steelclaw",
+   "school": "red",
+   "tier": 3,
+   "name": "Steel Claw",
+   "mana": 35,
+   "cooldown": 60,
+   "steel": {
+    "seconds": 25,
+    "bonus": 0.3,
+    "bossBonus": 0.75
+   },
+   "blurb": "Steel claws form over whatever weapon you hold for twenty-five seconds. Blows pierce harder, much harder against super foes."
+  }
+ ],
+ "mana": {
+  "max": 100,
+  "regenPerSecond": 1
+ }
+}

@@ -767,6 +767,19 @@
     "hint": "A purple box in the Gloomwild"
    },
    "unique": true
+  },
+  {
+   "id": "heartroot_staff",
+   "name": "Heartroot Staff",
+   "family": "staff",
+   "tier": "super",
+   "buff": "sporeWard",
+   "color": "#7fbf5a",
+   "source": {
+    "kind": "drop",
+    "hint": "The Rot Mother, the first time she falls"
+   },
+   "unique": true
   }
  ],
  "guilds": [
