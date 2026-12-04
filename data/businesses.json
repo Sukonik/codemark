@@ -940,6 +940,98 @@
    "forge": true,
    "keeper": "Ysolde Cray",
    "greeting": "Fort steel for people who never sleep. Everything here is oiled, sharp and ready for a long watch."
+  },
+  "kingsreach_inn": {
+   "keeper": "Tobias Rennick",
+   "greeting": "Welcome to the Crowned Stag. Sit anywhere that is not reserved for a Caddell.",
+   "buys": [
+    "honey",
+    "logs",
+    "gel"
+   ],
+   "sells": [
+    {
+     "id": "ki_stew",
+     "name": "Stag stew (full heal)",
+     "price": 12,
+     "heal": 999
+    },
+    {
+     "id": "ki_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "ki_ale",
+     "name": "Pint of ale",
+     "price": 5,
+     "give": {
+      "ale": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A chair by the fire",
+     "kind": "rest",
+     "fee": 4,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room with a view",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    },
+    {
+     "id": "bath",
+     "name": "The royal bath",
+     "kind": "bath",
+     "fee": 10,
+     "blurb": "A long soak. Restores your mana."
+    }
+   ]
+  },
+  "kingsreach_forge": {
+   "forge": true,
+   "keeper": "Gwen Hartley",
+   "greeting": "Oathbound steel for people who swore something. Coats, charms and good blades, priced fairly."
+  },
+  "kingsreach_market": {
+   "keeper": "Corin Vale",
+   "greeting": "The Royal Market buys what Aldermark needs: honey, logs, grain and gel. Prices are the crown's, not mine.",
+   "buys": [
+    "honey",
+    "logs",
+    "grain",
+    "gel",
+    "ore",
+    "sea_salt"
+   ],
+   "sells": [
+    {
+     "id": "km_grain",
+     "name": "Sack of grain (5)",
+     "price": 13,
+     "give": {
+      "grain": 5
+     }
+    },
+    {
+     "id": "km_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    }
+   ]
   }
  },
  "investments": [

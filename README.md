@@ -41,7 +41,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.12.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.12.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.12.2** The Capital | 2026-12-04 | Kingsreach, the royal city: walls, market, inn, smith and the Valcrest Keep. King Aldric receives those the Marches trust, and four plots of land are for sale | [Play](https://sukonik.github.io/codemark/versions/v0.12.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.2/m/) | [COMMIT](https://github.com/Sukonik/codemark/tree/COMMIT) |
 | **v0.12.1** Crest Law and the Alder Archive | 2026-12-04 | The Alder Archive reads your crest's history, a letter and a lost-house errand earn standing in Aldermark, and Sprite Studio v6 is archived | [Play](https://sukonik.github.io/codemark/versions/v0.12.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.1/m/) | [8fc5923](https://github.com/Sukonik/codemark/tree/8fc5923) |
 | **v0.12** The Gate Opens | 2026-12-04 | Kingdom 1 begins: register your crest at the Aldermark Gate, walk the Marches and reach Fort Dunmore (inn, forge, wardhouse, five residents) | [Play](https://sukonik.github.io/codemark/versions/v0.12/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12/m/) | [423074a](https://github.com/Sukonik/codemark/tree/423074a) |
 | **v0.11.5** Sharp Sprites and Clear Genders | 2026-12-04 | Sprite Studio v5: the game-scale preview is now crisp, and male and female characters are easy to tell apart | [Play](https://sukonik.github.io/codemark/versions/v0.11.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.11.5/m/) | [751bf99](https://github.com/Sukonik/codemark/tree/751bf99) |
@@ -69,6 +70,13 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.12.2 · The Capital
+
+<table><tr>
+<td><img src="docs/screenshots/v0.12.2/kingsreach.jpg" alt="A plot staked out in Kingsreach" width="420"></td>
+<td><img src="docs/screenshots/v0.12.2/kingsreach-phone.jpg" alt="The Kingsreach square on a phone" width="220"></td>
+</tr></table>
 
 ### v0.12.1 · Crest Law and the Alder Archive
 
@@ -605,6 +613,18 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## The Capital (v0.12.2)
+
+All names, numbers and lore are DRAFT until Nate reviews them. **Kingsreach** is the lore's alternate name for Aldermark's capital and is used here as a placeholder.
+
+- **The road.** The king's road runs south from Fort Dunmore (east of the Wardhouse) to the walled city of **Kingsreach**. The Wardhouse now points the way.
+- **The city.** A market square with **The Crowned Stag** (inn), **Oathbound Smithy** (a forge selling the priced gear), **The Royal Market** (buys honey, logs, grain, gel, ore and salt) and the **Valcrest Keep**.
+- **King Aldric Valcrest** gives an audience once you have **10 standing** (+5 more). Before that he tells you to help the Archive and the Marches first. Elinor and Cedric Valcrest are in the square (registry people, for later arcs). Tobias Rennick, Gwen Hartley and Corin Vale are proposed (DRAFT, not in the registry).
+- **Land for sale.** Four plots use the existing land system: Westgate Parcel (650), Orchard Row Lot (420), Fountain Court Parcel (720) need 10 standing; the Rookery Lot (480) needs 20. Read the signposts and buy in Construction (C).
+- **Saves.** No new save field. Old saves load untouched.
+- **Next.** v0.12.3 (Knighthood, and Sprite Studio v6 sprites for Aldermark's people), v0.12.4 and v0.12.5 are planned in the plan doc.
+- **Not done:** knighthood and titles, kinship and romance, houses and curses.
+
 ## Crest Law and the Alder Archive (v0.12.1)
 
 All names, numbers and lore are DRAFT until Nate reviews them.
@@ -698,7 +718,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

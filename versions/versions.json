@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.12.2",
+   "name": "The Capital",
+   "date": "2026-12-04",
+   "commit": "COMMIT",
+   "summary": "Kingsreach, the walled capital: inn, smith, market, the Valcrest Keep, King Aldric and four plots for sale.",
+   "highlights": [
+    "The king's road from Fort Dunmore to Kingsreach",
+    "King Aldric gives an audience at 10 standing",
+    "Four land plots, gated by standing",
+    "No new save field"
+   ],
+   "screenshots": [
+    "kingsreach.jpg",
+    "kingsreach-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.12.1",
    "name": "Crest Law and the Alder Archive",
    "date": "2026-12-04",
