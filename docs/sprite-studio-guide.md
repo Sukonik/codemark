@@ -67,3 +67,8 @@ Character rules: weight shift, taller silhouettes, warm skin shadows, hair frami
 Exact preset object contains only preset_name, canvas_size, perspective, head_to_body_ratio, outline_style, palette_max_colors, shading_technique, primary_silhouette_hook, animation_frames (idle, walk, action). The full recipe includes colors, layers, seed and version; preset alone is not sufficient to reproduce an individual. Each sheet uses idle/walk/action rows, width = max frame count × canvas_size; unused cells transparent. Manifest lists actual frame counts, dimensions, origin and frame rates. New engine exposes registerSprite(scene,key,recipe); use action animation for attack visual. Do not mix legacy attack row with action row. Frame dimensions vary; preserve game hitboxes and visual scale, and avoid duplicate baked weapons.
 
 Cole can use Copy Phaser Code, import the recipe, or use PNG + manifest. Test named NPCs before changing game art. Preserve NPC and mob identifiers, combat stats, save compatibility and frozen game archives. For higher-end external art, keep SpriteCook/Dotomata/Agent Sprite Forge as independently reviewed offline production paths; no OAuth or API keys in the browser. External sheet intake is not implemented in these releases.
+
+
+## v5 Royal Roster Foundry (planned)
+
+[Bulk NPC ingestion and release architecture specification](plans/sprite-studio-v5-roster-foundry.md). Canonical registry currently has 284 people records. Separate batch parity, release mapping, tier budgets, anti-clone hooks and exact JSON schema validation from the interactive editors. No bulk roster has been generated or approved yet.
