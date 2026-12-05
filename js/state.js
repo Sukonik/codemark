@@ -60,7 +60,7 @@ function defaults() {
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
     profile: { originCity: '', path: null, pathAt: null, askAfter: D.alignment?.askAfterSeconds ?? 300 },
     flags: {},
-    magic: { entries: [], known: [], active: null, cooldownUntil: {} },
+    magic: { entries: [], known: [], active: null, cooldownUntil: {}, slots: [null, null, null, null] },   // v0.12.8: four quick-cast slots
     markbook: { met: {} },
     followers: { cap: 4, packs: {}, party: [], waiting: {}, said: {}, settings: { distance: 'snug', talk: 'often' }, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {} },
     land: { plots: {} },
@@ -147,6 +147,10 @@ const MIGRATIONS = [
   s => { // rev N -> N+1 (v0.12.7): rings and other new slots. A ring worn in the old 'jewelry' slot moves to ring 1; everything else stays put.
     const id = s.gear?.jewelry, def = id && D.gear?.gear?.find(g => g.id === id);
     if (def && def.slot && def.slot !== 'jewelry') { s.gear.jewelry = null; const at = def.slot === 'ring' ? 'ring1' : def.slot; if (!s.gear[at]) s.gear[at] = id; }
+  },
+  s => { // rev N -> N+1 (v0.12.8): spells you already know fill the four quick slots in the order you learned them
+    const sl = Array.isArray(s.magic.slots) ? s.magic.slots : (s.magic.slots = [null, null, null, null]);
+    for (const id of s.magic.known || []) if (!sl.includes(id)) { const i = sl.indexOf(null); if (i >= 0) sl[i] = id; }
   },
 ];
 export function migrate(s) {
@@ -437,8 +441,17 @@ export const spell = id => D.magic?.spells.find(s => s.id === id);
 export function learnSpell(id) {
   if (!S.magic.entries.includes(id)) return 'no-entry';
   if (S.magic.known.includes(id)) return 'known';
-  S.magic.known.push(id); logEvent(`Learned: ${spell(id).name}`); emit('spell', { id }); checkSkillCrests(); autosave(); return 'ok';
+  S.magic.known.push(id); { const i = S.magic.slots.indexOf(null); if (i >= 0) S.magic.slots[i] = id; }   // a new spell takes the first free quick slot
+  logEvent(`Learned: ${spell(id).name}`); emit('spell', { id }); checkSkillCrests(); autosave(); return 'ok';
 }
+export const SLOT_COUNT = 4;
+export function setSpellSlot(i, id) {   // equip a learned spell in quick slot i (a spell sits in one slot only); id null clears it
+  if (i < 0 || i >= SLOT_COUNT) return false;
+  if (id && !S.magic.known.includes(id)) return false;
+  const sl = S.magic.slots; if (id) for (let k = 0; k < sl.length; k++) if (sl[k] === id) sl[k] = null;
+  sl[i] = id || null; emit('spell', { id }); autosave(); return true;
+}
+export const spellSlots = () => S.magic.slots.map(id => (id && S.magic.known.includes(id) ? spell(id) : null));
 export function discover(id) {
   const pl = D.world.places?.find(p => p.id === id);
   if (!pl || S.discovered.includes(id)) return false;

@@ -133,3 +133,6 @@ button,.dialog,.sheet,#game{touch-action:manipulation}
 
 .quick-icons{top:calc(78px + var(--sat))}
 @media(min-width:700px){.quick-icons{top:calc(112px + var(--sat));left:calc(20px + var(--sal));gap:12px}.quick-icons .qi{width:52px;height:52px}}
+
+.spellbar{right:auto;left:calc(12px + var(--sal));bottom:calc(250px + var(--sab));flex-direction:column-reverse}
+@media(max-width:480px){.sb{width:46px;height:46px}.spellbar{gap:6px}}

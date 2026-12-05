@@ -36,7 +36,11 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
-**v0.12.7 Design Skills and Drops** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.7/) · [guide](#design-skills-and-drops-v0127) · [plan](docs/plans/v0.12.7-design-drops.md)) 2026-12-05. Paper-cut finish on sprites, items, trees and water; gardens and a rideable horse; a full gear screen; tech drops; and followers that carry their weapons instead of floating them.
+**v0.12.8 Magic Quick Slots** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.8/) · [guide](#magic-quick-slots-v0128)) 2026-12-05. The unicorn icon now equips and casts your spells, and equipped spells get touch buttons on screen.
+
+<p align="center"><img src="docs/screenshots/v0.12.8/magic-desktop.jpg" alt="The Magic page with four quick slots" width="45%"> <img src="docs/screenshots/v0.12.8/spellbar-phone.jpg" alt="Spell buttons on a phone" width="22%"> <img src="docs/screenshots/v0.12.8/spellbar-desktop.jpg" alt="Spell buttons on desktop" width="28%"></p>
+
+**Previous: v0.12.7 Design Skills and Drops** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.7/) · [guide](#design-skills-and-drops-v0127) · [plan](docs/plans/v0.12.7-design-drops.md)) 2026-12-05. Paper-cut finish on sprites, items, trees and water; gardens and a rideable horse; a full gear screen; tech drops; and followers that carry their weapons instead of floating them.
 
 <p align="center"><img src="docs/screenshots/v0.12.7/item-concepts.jpg" alt="Paper-cut item concepts: fruit, vegetables, meat, hides and fur" width="92%"></p>
 <p align="center"><img src="docs/screenshots/v0.12.7/ride-ranch.jpg" alt="Riding a horse at Hartfield Ranch" width="45%"> <img src="docs/screenshots/v0.12.7/world-paper.jpg" alt="Paper trees and water in Emberwell" width="45%"></p>
@@ -55,7 +59,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.12.7) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.12.8) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.12.8** Magic Quick Slots | 2026-12-05 | Equip learned spells to four quick slots, touch spell buttons, keys 1 to 4. | [Play](https://sukonik.github.io/codemark/versions/v0.12.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.8/m/) | [source](https://github.com/Sukonik/codemark/commit/COMMIT) |
 | **v0.12.7** Design Skills and Drops | 2026-12-05 | Paper finish on sprites, items, trees and water. Gardens, a rideable horse, a full gear screen, tech drops, follower packs. | [Play](https://sukonik.github.io/codemark/versions/v0.12.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.7/m/) | [source](https://github.com/Sukonik/codemark/commit/9c1b3cc) |
 | **v0.12.6** Paper Design: Mobs and Animals | 2026-12-05 | Every mob has its own paper-cut design, and 13 farm and wild animals live in a new ranch, fields and woods; tend them and hunt the wild ones | [Play](https://sukonik.github.io/codemark/versions/v0.12.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.6/m/) | [2c9c2af](https://github.com/Sukonik/codemark/tree/2c9c2af) |
 | **v0.12.5** Houses, Curses and v6 Mobs | 2026-12-04 | Six noble houses with one favour each, two breakable bloodline curses, the Power Metal Bard Guild and Silver Lute Tournament, and every mob redrawn as a Sprite Studio v6 creature | [Play](https://sukonik.github.io/codemark/versions/v0.12.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.5/m/) | [2513286](https://github.com/Sukonik/codemark/tree/2513286) |
@@ -672,6 +677,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Magic Quick Slots (v0.12.8)
+
+DRAFT balance. Open the **unicorn** icon (Menu > Magic). The page lists every spell you have found by school. On a learned spell press **1 to 4** to equip it in that quick slot (press again to unequip), **Z** to make it your Z spell, or **Cast** to use it now. Equipped spells appear as round buttons on the game screen (right side on desktop, left side on phones) with the mana cost and a dark fill that drains as the cooldown runs. Keys **1 to 4** cast the slots on a keyboard. A newly learned spell takes the first free slot. Save field: `magic.slots` (old saves fill it from known spells). Fixture: `tools/saves/era17-v0127-design.json`.
+
 ## Design Skills and Drops (v0.12.7)
 
 All names, numbers and lore are DRAFT until Nate reviews them. This build folds the planned v0.12.6.1, v0.12.6.2 and v0.12.6.3 slices into one release. Plan: [docs/plans/v0.12.7-design-drops.md](docs/plans/v0.12.7-design-drops.md). The project skill `codemark-papercut` (in `.claude/skills/`) holds the paper-cut drawing rules.
@@ -838,7 +847,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.7). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.8). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

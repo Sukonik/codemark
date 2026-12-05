@@ -128,6 +128,8 @@ export function startHud() {
   $('btnWeapon').onclick = () => openWheel();
   document.querySelectorAll('[data-qi]').forEach(b => { b.onclick = () => openMenu(b.dataset.qi); });   // v0.12.7: backpack, weapons, magic
   $('btnRide').onclick = () => UI.onRide && UI.onRide();
+  if (!window.__spellTimer) window.__spellTimer = setInterval(() => { if (G.S && !$('hud').hidden) refreshSpellBar(); }, 300);
+  G.on(t => { if (t === 'spell' || t === 'load') refreshSpellBar(); });
   $('sheetClose').onclick = closeSheet;
   $('sheet').onclick = e => { if (e.target.id === 'sheet') closeSheet(); };
   $('dialog').onclick = () => advanceDialog();
@@ -148,7 +150,22 @@ export function refreshHud() {
   refreshMana();
   refreshQuest();
 }
+// v0.12.8: quick spell buttons. Tap to cast; the dark fill shows the cooldown and the small number is the mana cost.
+export function refreshSpellBar() {
+  const bar = $('spellBar'), S = G.S; if (!bar || !S) return;
+  const sp = G.spellSlots(), any = sp.some(Boolean); bar.hidden = !any; if (!any) { bar.innerHTML = ''; bar.dataset.sig = ''; return; }
+  const sc = Object.fromEntries(G.D.magic.schools.map(s => [s.id, s.color])), now = Date.now(), sig = sp.map(x => x ? x.id : '-').join(',');
+  if (bar.dataset.sig !== sig) {
+    bar.dataset.sig = sig;
+    bar.innerHTML = sp.map((x, i) => x ? `<button class="sb" data-slot="${i}" style="--c:${sc[x.school] || '#fff'}" aria-label="Cast ${esc(x.name)} (key ${i + 1})" title="${esc(x.name)} (${i + 1})"><b>${esc(x.name.split(' ').filter(w => !/^(of|the|a)$/i.test(w)).map(w => w[0]).slice(0, 2).join('').toUpperCase())}</b><small>${x.mana}</small><i class="cd"></i></button>` : '').join('');
+    bar.onclick = e => { const b = e.target.closest('[data-slot]'); if (b && UI.onCastSlot) UI.onCastSlot(+b.dataset.slot); };
+    bar.onpointerdown = e => e.stopPropagation();
+  }
+  bar.querySelectorAll('.sb').forEach(b => { const x = sp[+b.dataset.slot], left = Math.max(0, (S.magic.cooldownUntil[x.id] || 0) - now), pct = left ? Math.min(100, 100 * left / (x.cooldown * 1000)) : 0;
+    b.querySelector('.cd').style.height = pct + '%'; b.classList.toggle('low', S.mana < x.mana); });
+}
 export function refreshMana() {
+  refreshSpellBar();
   const b = $('btnCast'), S = G.S; if (!b || !S) return;
   b.hidden = !S.magic.known.length;
   $('manaTxt').textContent = Math.floor(S.mana);
@@ -782,21 +799,25 @@ function bindEquip(body) {
 }
 // ----- Magic: the unicorn -----
 function renderMagic() {
-  const S = G.S, M = G.D.magic, known = S.magic.known, ent = S.magic.entries;
+  const S = G.S, M = G.D.magic, known = S.magic.known, ent = S.magic.entries, sc = Object.fromEntries(M.schools.map(x => [x.id, x.color]));
   if (!ent.length) return `<p class="empty">You have not found any magic yet. Learn your first spell in the Terminal, at a shrine, or from a piece of old tech.</p>`;
-  const act = known.includes(S.magic.active) ? S.magic.active : known[0];
-  return `<p>Mana <b>${Math.floor(S.mana)}</b> of ${M.mana.max}. Your active spell is the one the cast button and ${C.keyLabel(S.controls.keys.magic)} use.</p>` +
-    M.schools.map(sc => { const list = M.spells.filter(sp => sp.school === sc.id && ent.includes(sp.id)); if (!list.length) return '';
-      return `<h3 class="section">${esc(sc.name)}</h3>` + list.map(sp => { const k = known.includes(sp.id);
-        return `<div class="spellcard"><span class="orbdot" style="background:${sc.color}"></span><span class="grow"><b>${esc(sp.name)}</b>${act === sp.id ? ' <span class="tag-planned">Active</span>' : ''}<br><small>${esc(sp.blurb || '')}<br>${sp.mana} mana · ${sp.cooldown}s cooldown${k ? '' : ' · not learned yet'}</small></span>${k ? `<span class="btns"><button class="ghost" data-sp="active" data-id="${sp.id}">Set active</button><button data-sp="cast" data-id="${sp.id}">Cast</button></span>` : `<button data-sp="learn" data-id="${sp.id}">Learn</button>`}</div>`; }).join(''); }).join('');
+  const act = known.includes(S.magic.active) ? S.magic.active : known[0], slots = G.spellSlots();
+  const bar = `<h3 class="section">Quick slots</h3><p class="note">Spells in these slots get touch buttons on the screen and keys 1 to 4. On any learned spell, press a slot number to equip it.</p><div class="slotbar">${slots.map((x, i) => `<div class="qslot ${x ? 'full' : ''}" style="--c:${x ? sc[x.school] : '#555'}"><span class="n">${i + 1}</span><span class="grow">${x ? `<b>${esc(x.name)}</b><br><small>${x.mana} mana</small>` : '<small>Empty</small>'}</span>${x ? `<button class="ghost" data-sp="clear" data-i="${i}" aria-label="Clear slot ${i + 1}">×</button>` : ''}</div>`).join('')}</div>`;
+  return `<p>Mana <b>${Math.floor(S.mana)}</b> of ${M.mana.max}. ${C.keyLabel(S.controls.keys.magic)} casts your Z spell.</p>` + bar +
+    M.schools.map(s => { const list = M.spells.filter(sp => sp.school === s.id && ent.includes(sp.id)); if (!list.length) return '';
+      return `<h3 class="section">${esc(s.name)}</h3>` + list.map(sp => { const k = known.includes(sp.id), at = S.magic.slots.indexOf(sp.id);
+        return `<div class="spellcard"><span class="orbdot" style="background:${s.color}"></span><span class="grow"><b>${esc(sp.name)}</b>${at >= 0 ? ` <span class="tag-planned">Slot ${at + 1}</span>` : ''}${act === sp.id ? ' <span class="tag-planned">Z</span>' : ''}<br><small>${esc(sp.blurb || '')}<br>${sp.mana} mana · ${sp.cooldown}s cooldown${k ? '' : ' · not learned yet'}</small></span>
+          ${k ? `<span class="btns"><span class="eqrow" role="group" aria-label="Equip ${esc(sp.name)}">${[0, 1, 2, 3].map(i => `<button class="${at === i ? 'primary' : 'ghost'}" data-sp="slot" data-i="${i}" data-id="${sp.id}" aria-pressed="${at === i}">${i + 1}</button>`).join('')}</span><button class="ghost" data-sp="active" data-id="${sp.id}">Z</button><button data-sp="cast" data-id="${sp.id}">Cast</button></span>` : `<button data-sp="learn" data-id="${sp.id}">Learn</button>`}</div>`; }).join(''); }).join('');
 }
 function bindMagic(body) {
   body.onclick = e => {
-    const b = e.target.closest('[data-sp]'); if (!b) return; const id = b.dataset.id;
-    if (b.dataset.sp === 'active') { G.S.magic.active = id; toast(`${G.spell(id).name} is your active spell.`, 'good'); }
+    const b = e.target.closest('[data-sp]'); if (!b) return; const id = b.dataset.id, i = +b.dataset.i;
+    if (b.dataset.sp === 'active') { G.S.magic.active = id; toast(`${G.spell(id).name} is your Z spell.`, 'good'); }
+    else if (b.dataset.sp === 'slot') { const at = G.S.magic.slots.indexOf(id); G.setSpellSlot(i, at === i ? null : id); }
+    else if (b.dataset.sp === 'clear') G.setSpellSlot(i, null);
     else if (b.dataset.sp === 'learn') { const r = G.learnSpell(id); toast(r === 'ok' ? `Learned ${G.spell(id).name}.` : 'You cannot learn that yet.', r === 'ok' ? 'good' : ''); }
     else if (b.dataset.sp === 'cast') { closeSheet(); const lines = UI.cast ? UI.cast(id) : ['Not in the world right now.']; toast(lines[0] || '', ''); return; }
-    refreshHud(); renderSheet();
+    refreshHud(); refreshSpellBar(); renderSheet();
   };
 }
 // ----- Farm: garden beds on your land -----
