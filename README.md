@@ -36,7 +36,7 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
-**v0.12.9 Magic Wheel** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.9/) · [guide](#magic-wheel-v0129)) 2026-12-05. Hold **U** for a wheel of every spell you have learned, with a white, red, black or tech dot per school. Keys 1 to 4 and the wheel key are rebindable, and the on-screen spell buttons are now optional.
+**v0.12.9 Magic Wheel** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.9/) · [guide](#magic-wheel-v0129)) 2026-12-05. Hold **U** for a wheel of every spell you have learned, with a white, red, black or tech dot per school. Keys 1 to 4 and the wheel key are rebindable, the on-screen spell buttons are now optional, and the cast button shows your spell: red fire, white sparkle, black diamond, or its own icon for ice, water, thunder, steel, healing and tech.
 
 <p align="center"><img src="docs/screenshots/v0.12.9/magic-wheel.jpg" alt="The magic wheel" width="45%"> <img src="docs/screenshots/v0.12.9/controls.jpg" alt="Rebindable spell keys in Controls" width="28%"> <img src="docs/screenshots/v0.12.9/clean-hud.jpg" alt="A clean screen" width="22%"></p>
 
@@ -682,7 +682,7 @@ All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slim
 
 ## Magic Wheel (v0.12.9)
 
-DRAFT. Hold **U** to open the magic wheel (it works like the weapon wheel on Q): lean or press left and right to pick a spell, release to make it your **Z** spell. Every spell you have learned gets an icon, and the ring colour and dot show its school: white, red, black or tech. Spells you put in a quick slot are your **favorites**: they get a ★ and sit first on the wheel. **Keys 1 to 4** and the wheel key are listed in Menu > System > Controls and can be rebound; a new binding never takes a key you already use. The on-screen spell buttons are **off by default** (Settings > Spell buttons); a single small wheel button stays on screen for touch play. Save field: `prefs.spellButtons`, plus the new key actions filled into `controls.keys`. Fixture: `tools/saves/era17-v0127-design.json`.
+DRAFT. Hold **U** to open the magic wheel (it works like the weapon wheel on Q): lean or press left and right to pick a spell, release to make it your **Z** spell. Every spell you have learned gets an icon, and the ring colour and dot show its school: white, red, black or tech. Spells you put in a quick slot are your **favorites**: they get a ★ and sit first on the wheel. **Keys 1 to 4** and the wheel key are listed in Menu > System > Controls and can be rebound; a new binding never takes a key you already use. The on-screen spell buttons are **off by default** (Settings > Spell buttons); a single small wheel button stays on screen for touch play. The round **cast button** (**Z** on a keyboard) casts your current spell and shows its icon: red fire by default, a white sparkle, a black diamond, or its own icon for ice, water, thunder, steel, healing and tech. It pulses when you cast, drains as the spell cools, dims when you lack mana, and shows the spell you just used for a moment. Hold it to open the wheel. Save field: `prefs.spellButtons`, plus the new key actions filled into `controls.keys`. Fixture: `tools/saves/era17-v0127-design.json`.
 
 ## Magic Quick Slots (v0.12.8)
 

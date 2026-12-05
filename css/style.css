@@ -267,3 +267,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .wheel-slice .spellimg{width:34px;height:34px;image-rendering:auto}
 .wheel-slice .dot{position:absolute;left:50%;bottom:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid #0b1410}
 .sb.wheelb{border-color:#ffffffaa;color:#fff}
+
+/* v0.12.9: the cast button follows your Z spell, pulses on a cast and drains as it cools */
+.castbtn{color:var(--ic,#ffb36a);overflow:hidden}
+.castbtn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--cd,0%);background:rgba(0,0,0,.5);pointer-events:none}
+.castbtn svg,.castbtn span{position:relative;z-index:1}
+.castbtn.low{opacity:.6}
+.castbtn.pulse{animation:castpulse .6s ease-out}
+@keyframes castpulse{0%{box-shadow:0 0 0 0 var(--ic,#ffb36a);transform:scale(1)}30%{transform:scale(1.14)}100%{box-shadow:0 0 0 16px transparent;transform:scale(1)}}

@@ -124,11 +124,14 @@ export function startHud() {
   $('hudCrest').onclick = () => openMenu('crest');
   document.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => openMenu(b.dataset.tab); });
   $('btnAction').onclick = () => UI.onAction && UI.onAction();
-  $('btnCast').onclick = () => UI.onCast && UI.onCast();
+  { const cb = $('btnCast'); let hold = null, held = false;
+    cb.onpointerdown = () => { held = false; hold = setTimeout(() => { held = true; openSpellWheel(); }, 450); };
+    cb.onpointerup = cb.onpointerleave = cb.onpointercancel = () => clearTimeout(hold);
+    cb.onclick = () => { if (held) { held = false; return; } UI.onCast && UI.onCast(); }; }
   $('btnWeapon').onclick = () => openWheel();
   document.querySelectorAll('[data-qi]').forEach(b => { b.onclick = () => openMenu(b.dataset.qi); });   // v0.12.7: backpack, weapons, magic
   $('btnRide').onclick = () => UI.onRide && UI.onRide();
-  if (!window.__spellTimer) window.__spellTimer = setInterval(() => { if (G.S && !$('hud').hidden) refreshSpellBar(); }, 300);
+  if (!window.__spellTimer) window.__spellTimer = setInterval(() => { if (G.S && !$('hud').hidden) { refreshSpellBar(); refreshCastBtn(); } }, 300);
   G.on(t => { if (t === 'spell' || t === 'load') refreshSpellBar(); });
   $('sheetClose').onclick = closeSheet;
   $('sheet').onclick = e => { if (e.target.id === 'sheet') closeSheet(); };
@@ -169,6 +172,41 @@ export function refreshMana() {
   const b = $('btnCast'), S = G.S; if (!b || !S) return;
   b.hidden = !S.magic.known.length;
   $('manaTxt').textContent = Math.floor(S.mana);
+  refreshCastBtn();
+}
+// v0.12.9: the cast button shows your Z spell. Red magic is fire (the default), white is a light sparkle, black is a diamond;
+// a few spells get their own icon. For a moment after any cast it shows the spell you used, pulses, and fills dark while it cools down.
+const CAST_ICONS = {
+  fire: ['#ffb36a', '<path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z" fill="currentColor"/>'],
+  spark: ['#fff6cf', '<path d="M12 2l2.200 7.800L22 12l-7.800 2.200L12 22l-2.200-7.800L2 12l7.800-2.200z" fill="currentColor"/><circle cx="19" cy="5" r="1.600" fill="currentColor"/>'],
+  diamond: ['#b48be0', '<path d="M12 2l8 10-8 10-8-10z" fill="#1c1228" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><path d="M12 6l4 6-4 6-4-6z" fill="currentColor" opacity=".55"/>'],
+  ice: ['#bfe9ff', '<path d="M12 2v20M3.300 7l17.400 10M3.300 17L20.700 7" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/>'],
+  water: ['#6ab8ff', '<path d="M12 2c4 5 7 8.500 7 12a7 7 0 0 1-14 0c0-3.500 3-7 7-12z" fill="currentColor"/>'],
+  bolt: ['#ffe46a', '<path d="M14 2L5 13.500h6L9 22l10-12.500h-6z" fill="currentColor"/>'],
+  steel: ['#cfd6de', '<path d="M12 2l3 3v10l-3 3-3-3V5z M9 18h6v2H9z" fill="currentColor"/>'],
+  heal: ['#8be08b', '<path d="M9.500 3h5v6.500H21v5h-6.500V21h-5v-6.500H3v-5h6.500z" fill="currentColor"/>'],
+  tech: ['#6ad0e8', '<rect x="5" y="5" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M9 9h6v6H9zM2 9h3M2 15h3M19 9h3M19 15h3" stroke="currentColor" stroke-width="2"/>'],
+};
+function castIconKind(sp) {
+  if (!sp) return 'fire';
+  if (sp.heal) return 'heal'; if (sp.id === 'red.iceshot') return 'ice'; if (sp.barrier) return 'water'; if (sp.zap) return 'bolt'; if (sp.steel) return 'steel';
+  return { white: 'spark', black: 'diamond', tech: 'tech' }[sp.school] || 'fire';
+}
+const castSeen = {}; let castFlash = { id: null, until: 0 };
+function refreshCastBtn() {
+  const b = $('btnCast'), S = G.S; if (!b || !S || b.hidden) return;
+  const now = Date.now(), cu = S.magic.cooldownUntil;
+  for (const id of Object.keys(cu)) { if ((cu[id] || 0) > (castSeen[id] || 0) && cu[id] > now) { if (castSeen[id] !== undefined) { castFlash = { id, until: now + 1300 }; b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); } } castSeen[id] = cu[id] || 0; }
+  const act = G.spell(S.magic.known.includes(S.magic.active) ? S.magic.active : S.magic.known[0]), shown = castFlash.until > now ? G.spell(castFlash.id) : act;
+  const kind = castIconKind(shown), sig = kind + (shown ? shown.id : '');
+  if (b.dataset.sig !== sig) {
+    b.dataset.sig = sig; const [col, svg] = CAST_ICONS[kind]; b.style.setProperty('--ic', col);
+    b.querySelector('svg').outerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${svg}</svg>`;
+    b.setAttribute('aria-label', `Cast ${shown ? shown.name : 'spell'} (hold for the magic wheel)`);
+  }
+  const x = act, left = x ? Math.max(0, (cu[x.id] || 0) - now) : 0;
+  b.style.setProperty('--cd', (left && x ? Math.min(100, 100 * left / (x.cooldown * 1000)) : 0) + '%');
+  b.classList.toggle('low', !!x && S.mana < x.mana);
 }
 export function refreshMusicPad() {
   if (!G.S) return; const m = G.S.music, on = m.on && G.S.audio.soundtrack !== false, l = G.S.familiar.lamp, t = Music.current();

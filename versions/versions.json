@@ -10,12 +10,14 @@
     "Hold U for the magic wheel: every learned spell has an icon, ★ marks your quick-slot favorites, and a dot shows white, red, black or tech magic",
     "Keys 1 to 4 and the wheel key are rebindable in Menu > System > Controls",
     "Spell buttons on screen are off by default (Settings > Spell buttons); a single small wheel button remains",
-    "Old saves load untouched; new key bindings never steal a key you already use"
+    "Old saves load untouched; new key bindings never steal a key you already use",
+    "The cast button follows your spell: fire, sparkle or diamond by school, with its own icons for ice, water, thunder, steel, healing and tech, a cast pulse and a cooldown fill"
    ],
    "screenshots": [
     "magic-wheel.jpg",
     "controls.jpg",
-    "clean-hud.jpg"
+    "clean-hud.jpg",
+    "cast-button.jpg"
    ],
    "mobile": true
   },

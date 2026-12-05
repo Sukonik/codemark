@@ -140,7 +140,7 @@ export class WorldScene extends Phaser.Scene {
       const k = this.v6[n.id];
       if (!k) return { ...n, s: this.add.image(n.x * T + 16, n.y * T + 28, 'npc_' + n.id).setOrigin(0.5, 0.92) };
       const sp = this.add.sprite(n.x * T + 16, n.y * T + 30, k, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(D.sprites.size || 52, D.sprites.size || 52);
-      sp.play({ key: k + ':idle', startFrame: Math.floor(Math.random() * 3) });
+      { const an = this.anims.get(k + ':idle'), nf = an ? an.frames.length : 1; sp.play({ key: k + ':idle', startFrame: Math.floor(Math.random() * Math.min(3, nf)) }); }
       return { ...n, s: sp };
     });
     for (const n of this.npcs) { n.s.setDepth(n.s.y); }
