@@ -4,7 +4,7 @@
    "version": "v0.12.9",
    "name": "Magic Wheel",
    "date": "2026-12-05",
-   "commit": "COMMIT",
+   "commit": "8db037f",
    "summary": "A magic wheel on U with a colour dot per school, rebindable spell keys 1 to 4, and a clean screen: spell buttons are now optional.",
    "highlights": [
     "Hold U for the magic wheel: every learned spell has an icon, ★ marks your quick-slot favorites, and a dot shows white, red, black or tech magic",
