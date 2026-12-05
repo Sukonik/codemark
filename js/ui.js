@@ -124,11 +124,14 @@ export function startHud() {
   $('hudCrest').onclick = () => openMenu('crest');
   document.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => openMenu(b.dataset.tab); });
   $('btnAction').onclick = () => UI.onAction && UI.onAction();
-  $('btnCast').onclick = () => UI.onCast && UI.onCast();
+  { const cb = $('btnCast'); let hold = null, held = false;
+    cb.onpointerdown = () => { held = false; hold = setTimeout(() => { held = true; openSpellWheel(); }, 450); };
+    cb.onpointerup = cb.onpointerleave = cb.onpointercancel = () => clearTimeout(hold);
+    cb.onclick = () => { if (held) { held = false; return; } UI.onCast && UI.onCast(); }; }
   $('btnWeapon').onclick = () => openWheel();
   document.querySelectorAll('[data-qi]').forEach(b => { b.onclick = () => openMenu(b.dataset.qi); });   // v0.12.7: backpack, weapons, magic
   $('btnRide').onclick = () => UI.onRide && UI.onRide();
-  if (!window.__spellTimer) window.__spellTimer = setInterval(() => { if (G.S && !$('hud').hidden) refreshSpellBar(); }, 300);
+  if (!window.__spellTimer) window.__spellTimer = setInterval(() => { if (G.S && !$('hud').hidden) { refreshSpellBar(); refreshCastBtn(); } }, 300);
   G.on(t => { if (t === 'spell' || t === 'load') refreshSpellBar(); });
   $('sheetClose').onclick = closeSheet;
   $('sheet').onclick = e => { if (e.target.id === 'sheet') closeSheet(); };
@@ -153,15 +156,15 @@ export function refreshHud() {
 // v0.12.8: quick spell buttons. Tap to cast; the dark fill shows the cooldown and the small number is the mana cost.
 export function refreshSpellBar() {
   const bar = $('spellBar'), S = G.S; if (!bar || !S) return;
-  const sp = G.spellSlots(), any = sp.some(Boolean); bar.hidden = !any; if (!any) { bar.innerHTML = ''; bar.dataset.sig = ''; return; }
-  const sc = Object.fromEntries(G.D.magic.schools.map(s => [s.id, s.color])), now = Date.now(), sig = sp.map(x => x ? x.id : '-').join(',');
+  const sp = G.spellSlots(), any = S.magic.known.length > 0; bar.hidden = !any; if (!any) { bar.innerHTML = ''; bar.dataset.sig = ''; return; }
+  const sc = Object.fromEntries(G.D.magic.schools.map(s => [s.id, s.color])), now = Date.now(), btns = !!S.prefs.spellButtons, sig = (btns ? sp.map(x => x ? x.id : '-').join(',') : 'wheel') + G.D.controls.actions.length;
   if (bar.dataset.sig !== sig) {
     bar.dataset.sig = sig;
-    bar.innerHTML = sp.map((x, i) => x ? `<button class="sb" data-slot="${i}" style="--c:${sc[x.school] || '#fff'}" aria-label="Cast ${esc(x.name)} (key ${i + 1})" title="${esc(x.name)} (${i + 1})"><b>${esc(x.name.split(' ').filter(w => !/^(of|the|a)$/i.test(w)).map(w => w[0]).slice(0, 2).join('').toUpperCase())}</b><small>${x.mana}</small><i class="cd"></i></button>` : '').join('');
-    bar.onclick = e => { const b = e.target.closest('[data-slot]'); if (b && UI.onCastSlot) UI.onCastSlot(+b.dataset.slot); };
+    bar.innerHTML = (btns ? sp : []).map((x, i) => x ? `<button class="sb" data-slot="${i}" style="--c:${sc[x.school] || '#fff'}" aria-label="Cast ${esc(x.name)} (key ${i + 1})" title="${esc(x.name)} (${i + 1})"><b>${esc(x.name.split(' ').filter(w => !/^(of|the|a)$/i.test(w)).map(w => w[0]).slice(0, 2).join('').toUpperCase())}</b><small>${x.mana}</small><i class="cd"></i></button>` : '').join('') + `<button class="sb wheelb" data-wheel aria-label="Magic wheel (${esc(C.keyLabel(S.controls.keys.spellwheel) || 'U')})" title="Magic wheel"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.200" fill="currentColor"/><path d="M12 3.500v4M12 16.500v4M3.500 12h4M16.500 12h4" stroke="currentColor" stroke-width="2"/></svg></button>`;
+    bar.onclick = e => { if (e.target.closest('[data-wheel]')) return openSpellWheel(); const b = e.target.closest('[data-slot]'); if (b && UI.onCastSlot) UI.onCastSlot(+b.dataset.slot); };
     bar.onpointerdown = e => e.stopPropagation();
   }
-  bar.querySelectorAll('.sb').forEach(b => { const x = sp[+b.dataset.slot], left = Math.max(0, (S.magic.cooldownUntil[x.id] || 0) - now), pct = left ? Math.min(100, 100 * left / (x.cooldown * 1000)) : 0;
+  if (S.prefs.spellButtons) bar.querySelectorAll('.sb[data-slot]').forEach(b => { const x = sp[+b.dataset.slot], left = Math.max(0, (S.magic.cooldownUntil[x.id] || 0) - now), pct = left ? Math.min(100, 100 * left / (x.cooldown * 1000)) : 0;
     b.querySelector('.cd').style.height = pct + '%'; b.classList.toggle('low', S.mana < x.mana); });
 }
 export function refreshMana() {
@@ -169,6 +172,41 @@ export function refreshMana() {
   const b = $('btnCast'), S = G.S; if (!b || !S) return;
   b.hidden = !S.magic.known.length;
   $('manaTxt').textContent = Math.floor(S.mana);
+  refreshCastBtn();
+}
+// v0.12.9: the cast button shows your Z spell. Red magic is fire (the default), white is a light sparkle, black is a diamond;
+// a few spells get their own icon. For a moment after any cast it shows the spell you used, pulses, and fills dark while it cools down.
+const CAST_ICONS = {
+  fire: ['#ffb36a', '<path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z" fill="currentColor"/>'],
+  spark: ['#fff6cf', '<path d="M12 2l2.200 7.800L22 12l-7.800 2.200L12 22l-2.200-7.800L2 12l7.800-2.200z" fill="currentColor"/><circle cx="19" cy="5" r="1.600" fill="currentColor"/>'],
+  diamond: ['#b48be0', '<path d="M12 2l8 10-8 10-8-10z" fill="#1c1228" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><path d="M12 6l4 6-4 6-4-6z" fill="currentColor" opacity=".55"/>'],
+  ice: ['#bfe9ff', '<path d="M12 2v20M3.300 7l17.400 10M3.300 17L20.700 7" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/>'],
+  water: ['#6ab8ff', '<path d="M12 2c4 5 7 8.500 7 12a7 7 0 0 1-14 0c0-3.500 3-7 7-12z" fill="currentColor"/>'],
+  bolt: ['#ffe46a', '<path d="M14 2L5 13.500h6L9 22l10-12.500h-6z" fill="currentColor"/>'],
+  steel: ['#cfd6de', '<path d="M12 2l3 3v10l-3 3-3-3V5z M9 18h6v2H9z" fill="currentColor"/>'],
+  heal: ['#8be08b', '<path d="M9.500 3h5v6.500H21v5h-6.500V21h-5v-6.500H3v-5h6.500z" fill="currentColor"/>'],
+  tech: ['#6ad0e8', '<rect x="5" y="5" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M9 9h6v6H9zM2 9h3M2 15h3M19 9h3M19 15h3" stroke="currentColor" stroke-width="2"/>'],
+};
+function castIconKind(sp) {
+  if (!sp) return 'fire';
+  if (sp.heal) return 'heal'; if (sp.id === 'red.iceshot') return 'ice'; if (sp.barrier) return 'water'; if (sp.zap) return 'bolt'; if (sp.steel) return 'steel';
+  return { white: 'spark', black: 'diamond', tech: 'tech' }[sp.school] || 'fire';
+}
+const castSeen = {}; let castFlash = { id: null, until: 0 };
+function refreshCastBtn() {
+  const b = $('btnCast'), S = G.S; if (!b || !S || b.hidden) return;
+  const now = Date.now(), cu = S.magic.cooldownUntil;
+  for (const id of Object.keys(cu)) { if ((cu[id] || 0) > (castSeen[id] || 0) && cu[id] > now) { if (castSeen[id] !== undefined) { castFlash = { id, until: now + 1300 }; b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); } } castSeen[id] = cu[id] || 0; }
+  const act = G.spell(S.magic.known.includes(S.magic.active) ? S.magic.active : S.magic.known[0]), shown = castFlash.until > now ? G.spell(castFlash.id) : act;
+  const kind = castIconKind(shown), sig = kind + (shown ? shown.id : '');
+  if (b.dataset.sig !== sig) {
+    b.dataset.sig = sig; const [col, svg] = CAST_ICONS[kind]; b.style.setProperty('--ic', col);
+    b.querySelector('svg').outerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${svg}</svg>`;
+    b.setAttribute('aria-label', `Cast ${shown ? shown.name : 'spell'} (hold for the magic wheel)`);
+  }
+  const x = act, left = x ? Math.max(0, (cu[x.id] || 0) - now) : 0;
+  b.style.setProperty('--cd', (left && x ? Math.min(100, 100 * left / (x.cooldown * 1000)) : 0) + '%');
+  b.classList.toggle('low', !!x && S.mana < x.mana);
 }
 export function refreshMusicPad() {
   if (!G.S) return; const m = G.S.music, on = m.on && G.S.audio.soundtrack !== false, l = G.S.familiar.lamp, t = Music.current();
@@ -600,6 +638,8 @@ export function hotkey(r) {
   if (r.id === 'music') return Music.toggle();
   if (r.id === 'build') return openConstruction();
   if (r.id === 'wheel') return openWheel();
+  if (r.id === 'spellwheel') return openSpellWheel();
+  if (/^spell[1-4]$/.test(r.id)) return UI.onCastSlot && UI.onCastSlot(+r.id.slice(5) - 1);
   if (r.id === 'ride') return UI.onRide && UI.onRide();
   if (r.id === 'enhance') return openEnhance();
   if (r.id === 'buffs') return openBuffs();
@@ -802,11 +842,11 @@ function renderMagic() {
   const S = G.S, M = G.D.magic, known = S.magic.known, ent = S.magic.entries, sc = Object.fromEntries(M.schools.map(x => [x.id, x.color]));
   if (!ent.length) return `<p class="empty">You have not found any magic yet. Learn your first spell in the Terminal, at a shrine, or from a piece of old tech.</p>`;
   const act = known.includes(S.magic.active) ? S.magic.active : known[0], slots = G.spellSlots();
-  const bar = `<h3 class="section">Quick slots</h3><p class="note">Spells in these slots get touch buttons on the screen and keys 1 to 4. On any learned spell, press a slot number to equip it.</p><div class="slotbar">${slots.map((x, i) => `<div class="qslot ${x ? 'full' : ''}" style="--c:${x ? sc[x.school] : '#555'}"><span class="n">${i + 1}</span><span class="grow">${x ? `<b>${esc(x.name)}</b><br><small>${x.mana} mana</small>` : '<small>Empty</small>'}</span>${x ? `<button class="ghost" data-sp="clear" data-i="${i}" aria-label="Clear slot ${i + 1}">×</button>` : ''}</div>`).join('')}</div>`;
+  const bar = `<h3 class="section">Quick slots</h3><p class="note">Slotted spells are your favorites (★): they get touch buttons, keys (1 to 4 by default, rebindable in Controls) and sit first on the magic wheel (hold ${C.keyLabel(S.controls.keys.spellwheel) || 'U'}). On any learned spell, press a slot number to equip it.</p><div class="slotbar">${slots.map((x, i) => `<div class="qslot ${x ? 'full' : ''}" style="--c:${x ? sc[x.school] : '#555'}"><span class="n">${i + 1}</span><span class="grow">${x ? `<b>${esc(x.name)}</b><br><small>${x.mana} mana</small>` : '<small>Empty</small>'}</span>${x ? `<button class="ghost" data-sp="clear" data-i="${i}" aria-label="Clear slot ${i + 1}">×</button>` : ''}</div>`).join('')}</div>`;
   return `<p>Mana <b>${Math.floor(S.mana)}</b> of ${M.mana.max}. ${C.keyLabel(S.controls.keys.magic)} casts your Z spell.</p>` + bar +
     M.schools.map(s => { const list = M.spells.filter(sp => sp.school === s.id && ent.includes(sp.id)); if (!list.length) return '';
       return `<h3 class="section">${esc(s.name)}</h3>` + list.map(sp => { const k = known.includes(sp.id), at = S.magic.slots.indexOf(sp.id);
-        return `<div class="spellcard"><span class="orbdot" style="background:${s.color}"></span><span class="grow"><b>${esc(sp.name)}</b>${at >= 0 ? ` <span class="tag-planned">Slot ${at + 1}</span>` : ''}${act === sp.id ? ' <span class="tag-planned">Z</span>' : ''}<br><small>${esc(sp.blurb || '')}<br>${sp.mana} mana · ${sp.cooldown}s cooldown${k ? '' : ' · not learned yet'}</small></span>
+        return `<div class="spellcard"><span class="orbdot" style="background:${s.color}"></span><span class="grow"><b>${esc(sp.name)}</b>${at >= 0 ? ` <span class="tag-planned">★ Slot ${at + 1}</span>` : ''}${act === sp.id ? ' <span class="tag-planned">Z</span>' : ''}<br><small>${esc(sp.blurb || '')}<br>${sp.mana} mana · ${sp.cooldown}s cooldown${k ? '' : ' · not learned yet'}</small></span>
           ${k ? `<span class="btns"><span class="eqrow" role="group" aria-label="Equip ${esc(sp.name)}">${[0, 1, 2, 3].map(i => `<button class="${at === i ? 'primary' : 'ghost'}" data-sp="slot" data-i="${i}" data-id="${sp.id}" aria-pressed="${at === i}">${i + 1}</button>`).join('')}</span><button class="ghost" data-sp="active" data-id="${sp.id}">Z</button><button data-sp="cast" data-id="${sp.id}">Cast</button></span>` : `<button data-sp="learn" data-id="${sp.id}">Learn</button>`}</div>`; }).join(''); }).join('');
 }
 function bindMagic(body) {
@@ -1316,7 +1356,7 @@ export function openWheel() {
   const w = $('wheel'), tiers = G.D.weapons.tiers, cur = G.S.equipped;
   w.innerHTML = `<div class="wheel-ring">${ids.map((id, i) => { const d = G.weaponDef(id);
     return `<button class="wheel-slice ${id === cur ? 'cur' : ''} ${G.isNewWeapon(id) ? 'new' : ''}" data-w="${id}" data-i="${i}" style="--a:${Math.round(i * 360 / ids.length)}deg;--tier:${tiers[d.tier].color}" aria-label="${esc(d.name)}">${G.S.favorites.includes(id) ? '<span class="star">★</span>' : ''}<img alt="" src="${weaponIconURL(d)}"></button>`; }).join('')}<div class="wheel-mid" id="wheelMid"></div></div>`;
-  w.hidden = false; wheelSel = Math.max(0, ids.indexOf(cur));
+  w.hidden = false; w._kind = 'weapon'; wheelSel = Math.max(0, ids.indexOf(cur));
   const show = i => { wheelSel = i; const d = G.weaponDef(ids[i]); w.querySelectorAll('.wheel-slice').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); $('wheelMid').innerHTML = `<div><b>${esc(d.name)}</b><small>${esc(tiers[d.tier].label)} · ${esc(weaponStats(d))}</small></div>`; };
   w._ids = ids; w._show = show; show(wheelSel);
   w._at = Date.now(); w._hover = false;
@@ -1325,18 +1365,52 @@ export function openWheel() {
 }
 export function closeWheel() { const w = $('wheel'); if (w && !w.hidden) { w.hidden = true; w.innerHTML = ''; } }
 function wheelPick(i) {
-  const w = $('wheel'), id = w._ids?.[i]; closeWheel(); if (!id) return;
+  const w = $('wheel'), id = w._ids?.[i], kind = w._kind; closeWheel(); if (!id) return;
+  if (kind === 'magic') { G.S.magic.active = id; toast(`${G.spell(id).name} is your Z spell.`, 'good'); refreshSpellBar(); return; }
   if (G.equipWeapon(id)) { toast(`Wielding the ${G.weaponDef(id).name}`, 'good'); refreshHud(); }
 }
 export const wheelOpen = () => !$('wheel').hidden;
 export function wheelStep(d) { const w = $('wheel'); if (w.hidden) return; const n = w._ids.length; w._show((wheelSel + d + n) % n); }
 export function wheelConfirm() { if (!$('wheel').hidden) wheelPick(wheelSel); }
 export function wheelRelease() { const w = $('wheel'); if (!w.hidden && w._hover && Date.now() - w._at > 200) wheelPick(wheelSel); }   // hold the key, release over a slice to pick it; a quick tap leaves the wheel open
+// v0.12.9: the magic wheel (U). Same wheel as the weapons: hold, slide, release. A slice sets your Z spell.
+const SCHOOL_MARK = { red: 'Red', white: 'White', black: 'Black', tech: 'Tech' };
+const spellIconCache = {};
+export function spellIconURL(sp) {
+  const key = sp.id; if (spellIconCache[key]) return spellIconCache[key];
+  const sc = G.D.magic.schools.find(s => s.id === sp.school)?.color || '#fff', c = document.createElement('canvas'); c.width = c.height = 64;
+  const x = c.getContext('2d'); x.translate(32, 32); x.fillStyle = sc; x.strokeStyle = sc; x.lineWidth = 5; x.lineCap = x.lineJoin = 'round';
+  x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 3; x.shadowOffsetY = 2;
+  const kind = sp.heal ? 'heal' : sp.shot || sp.zap ? 'bolt' : sp.brace || sp.barrier || sp.steel ? 'shield' : sp.calm ? 'wave' : sp.radius ? 'burst' : sp.school === 'black' ? 'moon' : 'star';
+  if (kind === 'heal') { x.fillRect(-5, -20, 10, 40); x.fillRect(-20, -5, 40, 10); }
+  else if (kind === 'bolt') { x.beginPath(); x.moveTo(6, -24); x.lineTo(-12, 4); x.lineTo(0, 4); x.lineTo(-6, 24); x.lineTo(14, -6); x.lineTo(2, -6); x.closePath(); x.fill(); }
+  else if (kind === 'shield') { x.beginPath(); x.moveTo(0, -22); x.lineTo(19, -14); x.quadraticCurveTo(19, 12, 0, 24); x.quadraticCurveTo(-19, 12, -19, -14); x.closePath(); x.fill(); }
+  else if (kind === 'wave') { x.beginPath(); x.moveTo(-22, 0); x.quadraticCurveTo(-11, -16, 0, 0); x.quadraticCurveTo(11, 16, 22, 0); x.stroke(); x.beginPath(); x.moveTo(-22, 12); x.quadraticCurveTo(-11, -4, 0, 12); x.quadraticCurveTo(11, 28, 22, 12); x.stroke(); }
+  else if (kind === 'burst') { for (let k = 0; k < 8; k++) { x.save(); x.rotate(k * Math.PI / 4); x.beginPath(); x.moveTo(0, -10); x.lineTo(0, -23); x.stroke(); x.restore(); } x.beginPath(); x.arc(0, 0, 8, 0, 6.3); x.fill(); }
+  else if (kind === 'moon') { x.beginPath(); x.arc(0, 0, 20, 0.5, 5.8); x.arc(8, -3, 15, 5.4, 0.9, true); x.closePath(); x.fill(); }
+  else { x.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 9 : 22, a = k * Math.PI / 5 - Math.PI / 2; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.fill(); }
+  return spellIconCache[key] = c.toDataURL();
+}
+export function openSpellWheel() {
+  if (!$('wheel').hidden) return closeWheel();
+  if (!$('sheet').hidden || !$('dialog').hidden) return;
+  const ids = G.wheelSpells(); if (!ids.length) return toast('No spells yet. Learn one in the Terminal or at a shrine.');
+  const w = $('wheel'), M = G.D.magic, cur = G.S.magic.known.includes(G.S.magic.active) ? G.S.magic.active : G.S.magic.known[0];
+  w.innerHTML = `<div class="wheel-ring">${ids.map((id, i) => { const d = G.spell(id), sc = M.schools.find(s => s.id === d.school), at = G.S.magic.slots.indexOf(id);
+    return `<button class="wheel-slice ${id === cur ? 'cur' : ''}" data-w="${id}" data-i="${i}" style="--a:${Math.round(i * 360 / ids.length)}deg;--tier:${sc.color}" aria-label="${esc(d.name)} (${esc(sc.name)})">${at >= 0 ? '<span class="star">★</span>' : ''}<img class="spellimg" alt="" src="${spellIconURL(d)}"><i class="dot" style="background:${sc.color}"></i></button>`; }).join('')}<div class="wheel-mid" id="wheelMid"></div></div>`;
+  w.hidden = false; w._kind = 'magic';
+  const show = i => { wheelSel = i; const d = G.spell(ids[i]), sc = M.schools.find(s => s.id === d.school); w.querySelectorAll('.wheel-slice').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); $('wheelMid').innerHTML = `<div><b>${esc(d.name)}</b><small>${esc(sc.name)} · ${d.mana} mana · ${d.cooldown}s</small></div>`; };
+  wheelSel = Math.max(0, ids.indexOf(cur)); w._ids = ids; w._show = show; show(wheelSel);
+  w._at = Date.now(); w._hover = false;
+  w.onpointerover = e => { const b = e.target.closest('.wheel-slice'); if (b) { w._hover = true; show(+b.dataset.i); } };
+  w.onclick = e => { const b = e.target.closest('.wheel-slice'); if (b) wheelPick(+b.dataset.i); else if (e.target === w) closeWheel(); };
+}
 
 function renderSettings() {
   const p = G.S.prefs;
   return `<h3 class="section">Performance</h3><ul class="list">
     <li class="row"><span class="grow"><b>RAM saver</b><small>Off by default. Turn it on for a smaller drawing size and less memory use; the picture is a little softer. Good for older phones.</small></span><label class="switch"><input type="checkbox" data-pref="ramSaver" ${p.ramSaver ? 'checked' : ''}> ${p.ramSaver ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Spell buttons</b><small>Off by default. Shows your quick-slot spells as buttons on screen. The magic wheel (U) and keys 1 to 4 always work.</small></span><label class="switch"><input type="checkbox" data-pref="spellButtons" ${p.spellButtons ? 'checked' : ''}> ${p.spellButtons ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Battery saver</b><small>Off by default. Caps the game at 30 frames per second and turns off the night glow, so phones stay cooler.</small></span><label class="switch"><input type="checkbox" data-pref="batterySaver" ${p.batterySaver ? 'checked' : ''}> ${p.batterySaver ? 'On' : 'Off'}</label></li></ul>
     <p class="note">These are saved with this device's game. A change applies right away.</p>`;
 }

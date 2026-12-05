@@ -36,11 +36,13 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
-**v0.12.8 Magic Quick Slots** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.8/) · [guide](#magic-quick-slots-v0128)) 2026-12-05. The unicorn icon now equips and casts your spells, and equipped spells get touch buttons on screen.
+**v0.12.9 Magic Wheel** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.9/) · [guide](#magic-wheel-v0129)) 2026-12-05. Hold **U** for a wheel of every spell you have learned, with a white, red, black or tech dot per school. Keys 1 to 4 and the wheel key are rebindable, the on-screen spell buttons are now optional, and the cast button shows your spell: red fire, white sparkle, black diamond, or its own icon for ice, water, thunder, steel, healing and tech.
 
-<p align="center"><img src="docs/screenshots/v0.12.8/magic-desktop.jpg" alt="The Magic page with four quick slots" width="45%"> <img src="docs/screenshots/v0.12.8/spellbar-phone.jpg" alt="Spell buttons on a phone" width="22%"> <img src="docs/screenshots/v0.12.8/spellbar-desktop.jpg" alt="Spell buttons on desktop" width="28%"></p>
+<p align="center"><img src="docs/screenshots/v0.12.9/magic-wheel.jpg" alt="The magic wheel" width="45%"> <img src="docs/screenshots/v0.12.9/controls.jpg" alt="Rebindable spell keys in Controls" width="28%"> <img src="docs/screenshots/v0.12.9/clean-hud.jpg" alt="A clean screen" width="22%"></p>
 
-**Previous: v0.12.7 Design Skills and Drops** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.7/) · [guide](#design-skills-and-drops-v0127) · [plan](docs/plans/v0.12.7-design-drops.md)) 2026-12-05. Paper-cut finish on sprites, items, trees and water; gardens and a rideable horse; a full gear screen; tech drops; and followers that carry their weapons instead of floating them.
+**Previous: v0.12.8 Magic Quick Slots** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.8/) · [guide](#magic-quick-slots-v0128)) 2026-12-05. The unicorn icon now equips and casts your spells, and equipped spells get touch buttons on screen.
+
+**Earlier: v0.12.7 Design Skills and Drops** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.7/) · [guide](#design-skills-and-drops-v0127) · [plan](docs/plans/v0.12.7-design-drops.md)) 2026-12-05. Paper-cut finish on sprites, items, trees and water; gardens and a rideable horse; a full gear screen; tech drops; and followers that carry their weapons instead of floating them.
 
 <p align="center"><img src="docs/screenshots/v0.12.7/item-concepts.jpg" alt="Paper-cut item concepts: fruit, vegetables, meat, hides and fur" width="92%"></p>
 <p align="center"><img src="docs/screenshots/v0.12.7/ride-ranch.jpg" alt="Riding a horse at Hartfield Ranch" width="45%"> <img src="docs/screenshots/v0.12.7/world-paper.jpg" alt="Paper trees and water in Emberwell" width="45%"></p>
@@ -59,7 +61,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.12.8) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.12.9) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.12.9** Magic Wheel | 2026-12-05 | Magic wheel on U with school dots, rebindable spell keys, optional spell buttons. | [Play](https://sukonik.github.io/codemark/versions/v0.12.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.9/m/) | [source](https://github.com/Sukonik/codemark/commit/8db037f) |
 | **v0.12.8** Magic Quick Slots | 2026-12-05 | Equip learned spells to four quick slots, touch spell buttons, keys 1 to 4. | [Play](https://sukonik.github.io/codemark/versions/v0.12.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.8/m/) | [source](https://github.com/Sukonik/codemark/commit/ffef641) |
 | **v0.12.7** Design Skills and Drops | 2026-12-05 | Paper finish on sprites, items, trees and water. Gardens, a rideable horse, a full gear screen, tech drops, follower packs. | [Play](https://sukonik.github.io/codemark/versions/v0.12.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.7/m/) | [source](https://github.com/Sukonik/codemark/commit/9c1b3cc) |
 | **v0.12.6** Paper Design: Mobs and Animals | 2026-12-05 | Every mob has its own paper-cut design, and 13 farm and wild animals live in a new ranch, fields and woods; tend them and hunt the wild ones | [Play](https://sukonik.github.io/codemark/versions/v0.12.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.6/m/) | [2c9c2af](https://github.com/Sukonik/codemark/tree/2c9c2af) |
@@ -677,6 +680,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Magic Wheel (v0.12.9)
+
+DRAFT. Hold **U** to open the magic wheel (it works like the weapon wheel on Q): lean or press left and right to pick a spell, release to make it your **Z** spell. Every spell you have learned gets an icon, and the ring colour and dot show its school: white, red, black or tech. Spells you put in a quick slot are your **favorites**: they get a ★ and sit first on the wheel. **Keys 1 to 4** and the wheel key are listed in Menu > System > Controls and can be rebound; a new binding never takes a key you already use. The on-screen spell buttons are **off by default** (Settings > Spell buttons); a single small wheel button stays on screen for touch play. The round **cast button** (**Z** on a keyboard) casts your current spell and shows its icon: red fire by default, a white sparkle, a black diamond, or its own icon for ice, water, thunder, steel, healing and tech. It pulses when you cast, drains as the spell cools, dims when you lack mana, and shows the spell you just used for a moment. Hold it to open the wheel. Save field: `prefs.spellButtons`, plus the new key actions filled into `controls.keys`. Fixture: `tools/saves/era17-v0127-design.json`.
+
 ## Magic Quick Slots (v0.12.8)
 
 DRAFT balance. Open the **unicorn** icon (Menu > Magic). The page lists every spell you have found by school. On a learned spell press **1 to 4** to equip it in that quick slot (press again to unequip), **Z** to make it your Z spell, or **Cast** to use it now. Equipped spells appear as round buttons on the game screen (right side on desktop, left side on phones) with the mana cost and a dark fill that drains as the cooldown runs. Keys **1 to 4** cast the slots on a keyboard. A newly learned spell takes the first free slot. Save field: `magic.slots` (old saves fill it from known spells). Fixture: `tools/saves/era17-v0127-design.json`.
@@ -847,7 +854,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.8). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.9). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

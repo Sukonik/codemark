@@ -12,7 +12,12 @@
    "buffs": "KeyB",
    "lamp": "KeyL",
    "music": "KeyM",
-   "ride": "KeyR"
+   "ride": "KeyR",
+   "spellwheel": "KeyU",
+   "spell1": "Digit1",
+   "spell2": "Digit2",
+   "spell3": "Digit3",
+   "spell4": "Digit4"
   },
   "slots": {
    "slotK": "terminal",
@@ -81,6 +86,31 @@
    "id": "ride",
    "label": "Ride",
    "hint": "Get on or off your horse"
+  },
+  {
+   "id": "spellwheel",
+   "label": "Magic wheel",
+   "hint": "Hold to open the wheel of spells you have learned, release on one to make it your Z spell"
+  },
+  {
+   "id": "spell1",
+   "label": "Spell slot 1",
+   "hint": "Cast the spell in quick slot 1"
+  },
+  {
+   "id": "spell2",
+   "label": "Spell slot 2",
+   "hint": "Cast the spell in quick slot 2"
+  },
+  {
+   "id": "spell3",
+   "label": "Spell slot 3",
+   "hint": "Cast the spell in quick slot 3"
+  },
+  {
+   "id": "spell4",
+   "label": "Spell slot 4",
+   "hint": "Cast the spell in quick slot 4"
   }
  ],
  "slotTargets": [

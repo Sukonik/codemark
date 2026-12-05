@@ -140,7 +140,7 @@ export class WorldScene extends Phaser.Scene {
       const k = this.v6[n.id];
       if (!k) return { ...n, s: this.add.image(n.x * T + 16, n.y * T + 28, 'npc_' + n.id).setOrigin(0.5, 0.92) };
       const sp = this.add.sprite(n.x * T + 16, n.y * T + 30, k, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(D.sprites.size || 52, D.sprites.size || 52);
-      sp.play({ key: k + ':idle', startFrame: Math.floor(Math.random() * 3) });
+      { const an = this.anims.get(k + ':idle'), nf = an ? an.frames.length : 1; sp.play({ key: k + ':idle', startFrame: Math.floor(Math.random() * Math.min(3, nf)) }); }
       return { ...n, s: sp };
     });
     for (const n of this.npcs) { n.s.setDepth(n.s.y); }
@@ -168,19 +168,18 @@ export class WorldScene extends Phaser.Scene {
         if (e.code === 'ArrowLeft' || e.code === 'ArrowUp') wheelStep(-1);
         else if (e.code === 'ArrowRight' || e.code === 'ArrowDown') wheelStep(1);
         else if (e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter') wheelConfirm();
-        else if (e.code === 'Escape' || (!e.repeat && C.resolve(e.code)?.id === 'wheel')) closeSheet();
+        else if (e.code === 'Escape' || (!e.repeat && ['wheel', 'spellwheel'].includes(C.resolve(e.code)?.id))) closeSheet();
         return;
       }
       if (e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter') { if (!document.getElementById('dialog').hidden) advanceDialog(); else if (!UI.busy()) this.act(); }
       if (!UI.busy()) {
         const r = C.resolve(e.code);
-        if (!r && !e.repeat && /^Digit[1-4]$/.test(e.code)) this.castSlot(+e.code.slice(5) - 1);
         if (r?.id === 'weapon') this.swing();                       // hold X to keep swinging
         else if (r && !e.repeat) { if (r.id === 'magic') this.castFirst(); else hotkey(r); }
       }
       if (e.code === 'Escape') { if (UI.busy()) closeSheet(); else openMenu('skills'); }   // Esc is the only key for the main menu
     });
-    this.input.keyboard.on('keyup', e => { if (C.resolve(e.code)?.id === 'wheel') wheelRelease(); });
+    this.input.keyboard.on('keyup', e => { if (['wheel', 'spellwheel'].includes(C.resolve(e.code)?.id)) wheelRelease(); });
     UI.onAction = () => this.act();
     UI.onCast = () => { if (!UI.busy()) this.castFirst(); };
     UI.onCastSlot = i => { if (!UI.busy()) this.castSlot(i); };

@@ -85,7 +85,7 @@ function defaults() {
     kingdom: { standing: 0 },            // v0.12.1: your standing in Aldermark (one number for now)
     gearOwned: [],
     buffs: {},
-    prefs: { ramSaver: false, batterySaver: false },
+    prefs: { ramSaver: false, batterySaver: false, spellButtons: false },
     mana: D.magic?.mana?.max ?? 100,
     discovered: [],
     controls: structuredClone(D.controls?.defaults ?? { keys: {}, slots: {} }),
@@ -151,6 +151,10 @@ const MIGRATIONS = [
   s => { // rev N -> N+1 (v0.12.8): spells you already know fill the four quick slots in the order you learned them
     const sl = Array.isArray(s.magic.slots) ? s.magic.slots : (s.magic.slots = [null, null, null, null]);
     for (const id of s.magic.known || []) if (!sl.includes(id)) { const i = sl.indexOf(null); if (i >= 0) sl[i] = id; }
+  },
+  s => { // rev N -> N+1 (v0.12.9): new key actions (magic wheel U, spell slots 1 to 4). A new action never steals a key an older action already uses.
+    const c = s.controls, taken = new Set(Object.entries(c.keys).filter(([id]) => !/^spell(wheel|[1-4])$/.test(id)).map(([, k]) => k).filter(Boolean));
+    for (const id of ['spellwheel', 'spell1', 'spell2', 'spell3', 'spell4']) { const k = c.keys[id]; if (k && taken.has(k)) c.keys[id] = ''; else if (k) taken.add(k); }
   },
 ];
 export function migrate(s) {
@@ -450,6 +454,12 @@ export function setSpellSlot(i, id) {   // equip a learned spell in quick slot i
   if (id && !S.magic.known.includes(id)) return false;
   const sl = S.magic.slots; if (id) for (let k = 0; k < sl.length; k++) if (sl[k] === id) sl[k] = null;
   sl[i] = id || null; emit('spell', { id }); autosave(); return true;
+}
+export function wheelSpells() {   // starred (quick-slot) spells first, then the rest, up to eight, always keeping your Z spell
+  const known = S.magic.known, fav = S.magic.slots.filter(id => id && known.includes(id));
+  const out = [...fav, ...known.filter(id => !fav.includes(id))].slice(0, 8);
+  const z = known.includes(S.magic.active) ? S.magic.active : known[0]; if (z && !out.includes(z)) out[out.length - 1] = z;
+  return out;
 }
 export const spellSlots = () => S.magic.slots.map(id => (id && S.magic.known.includes(id) ? spell(id) : null));
 export function discover(id) {
