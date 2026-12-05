@@ -4,7 +4,7 @@
    "version": "v0.12.10",
    "name": "Clean Cast",
    "date": "2026-12-05",
-   "commit": "COMMIT",
+   "commit": "ae70d96",
    "summary": "The cast button only casts. Spell selection stays on the U wheel, so no control does two jobs.",
    "highlights": [
     "The round cast button (Z) casts your current spell and nothing else; holding it no longer opens the wheel",
