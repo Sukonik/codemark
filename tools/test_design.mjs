@@ -60,3 +60,4 @@ for (const f of ['../index.html', '../m/index.html']) { const html = fs.readFile
 // no em dashes in new player-facing data
 for (const f of ['crops', 'gear', 'magic', 'animals']) assert.ok(!/—/.test(JSON.stringify(rd(f))), f + ' has no em dash');
 console.log('design, farm, horse, packs and gear ok');
+{ const v = await import('../js/version.js'); assert.match(v.VERSION, /^v\d+\.\d+/, 'js/version.js exports a version'); assert.ok(v.VERSION_NAME, 'and a name'); }
