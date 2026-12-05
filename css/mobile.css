@@ -122,7 +122,7 @@ button,.dialog,.sheet,#game{touch-action:manipulation}
   .creator-preview{position:static;padding-top:0}
   #crestPreview svg{width:200px}
 }
-.rb.castbtn{position:relative;color:var(--ic,#ffb36a);width:56px;height:56px}
+.rb.castbtn{position:relative;right:auto;bottom:auto;color:var(--ic,#ffb36a);width:56px;height:56px}
 .rb.castbtn[hidden]{display:none!important}
 .rb.castbtn span{font-size:11px;font-weight:700;color:#fff;margin-top:-3px}
 @media(min-width:700px) and (min-height:600px){.rb.castbtn{width:64px;height:64px}}
@@ -136,3 +136,6 @@ button,.dialog,.sheet,#game{touch-action:manipulation}
 
 .spellbar{right:auto;left:calc(12px + var(--sal));bottom:calc(250px + var(--sab));flex-direction:column-reverse}
 @media(max-width:480px){.sb{width:46px;height:46px}.spellbar{gap:6px}}
+
+/* v0.12.11: clean touch screen. Each button has one job: move, act, weapon, cast, spell wheel, menu. Bag, Quests and Skills live in the menu and the top-left icons. */
+.sidebtns .rb[data-tab]{display:none}

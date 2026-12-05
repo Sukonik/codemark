@@ -275,3 +275,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .castbtn.low{opacity:.6}
 .castbtn.pulse{animation:castpulse .6s ease-out}
 @keyframes castpulse{0%{box-shadow:0 0 0 0 var(--ic,#ffb36a);transform:scale(1)}30%{transform:scale(1.14)}100%{box-shadow:0 0 0 16px transparent;transform:scale(1)}}
+
+/* v0.12.11: screen-size scale. js/uiscale.js sets --ui; 1 on phones, tablets and laptops, bigger on 21 inch, 27 inch and TV screens. */
+html[data-ui="desktop"],html[data-ui="large"],html[data-ui="tv"]{font-size:calc(16px * var(--ui,1))}
+html[data-ui="desktop"] #hud,html[data-ui="large"] #hud,html[data-ui="tv"] #hud{inset:auto;top:0;left:0;width:calc(100vw / var(--ui,1));height:calc(100vh / var(--ui,1));zoom:var(--ui,1)}

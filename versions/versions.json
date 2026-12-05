@@ -1,6 +1,38 @@
 {
  "versions": [
   {
+   "version": "v0.12.11",
+   "name": "Clean Touch",
+   "date": "2026-12-05",
+   "commit": "COMMIT",
+   "summary": "A cleaner touch screen and controls that size to the display, from iPhone to iPad to laptop to 4K TV.",
+   "highlights": [
+    "Phone and iPad: each button has one job (move, act, weapon, cast, spell wheel, menu); the duplicate Bag, Quests and Skills buttons are gone from the touch screen",
+    "Fixed the cast button jumping to the top of the screen on phones and iPads",
+    "New screen-size scale: laptops stay as they are, 21 inch, 27 inch and TV screens grow the HUD and text up to 3x",
+    "Add ?ui=2 to the address to try a scale",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-hud.jpg",
+    "ipad-hud.jpg",
+    "laptop-1280.jpg",
+    "desktop-1080.jpg",
+    "large-1440.jpg",
+    "tv-4k.jpg"
+   ],
+   "mobile": true
+  },
+  {
+   "version": "v0.12.11",
+   "name": "Clean Touch",
+   "date": "2026-12-05",
+   "commit": "8bc9dea",
+   "summary": "",
+   "highlights": [],
+   "screenshots": []
+  },
+  {
    "version": "v0.12.9",
    "name": "Magic Wheel",
    "date": "2026-12-05",
