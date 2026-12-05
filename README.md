@@ -36,11 +36,15 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
-**v0.12.11 Magic, New UI, Responsive and 4K Scale Updates** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.11/) · [guide](#new-ui-and-4k-scale-v01211)) 2026-12-05. A clean touch screen where every button has one job, and controls that size to the display, from iPhone to iPad to laptop to 4K TV.
+**v0.13 Hearth and Anvil** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.13/) · [guide](#hearth-and-anvil-v013) · [plan](docs/plans/v0.13-crafts-and-trade.md)) 2026-12-05. Cook your farm crops and game at hearths and forge iron at anvils: new meals, trade goods and armor.
+
+<p align="center"><img src="docs/screenshots/v0.13/hearth-phone.jpg" alt="The hearth on a phone" width="22%"> <img src="docs/screenshots/v0.13/anvil-phone.jpg" alt="The anvil on a phone" width="22%"> <img src="docs/screenshots/v0.13/anvil-desktop.jpg" alt="The anvil on desktop" width="40%"></p>
+
+**Previous: v0.12.11 Magic, New UI, Responsive and 4K Scale Updates** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.11/) · [guide](#new-ui-and-4k-scale-v01211)) 2026-12-05. A clean touch screen where every button has one job, and controls that size to the display, from iPhone to iPad to laptop to 4K TV.
 
 <p align="center"><img src="docs/screenshots/v0.12.11/phone.jpg" alt="A clean phone screen" width="20%"> <img src="docs/screenshots/v0.12.11/ipad.jpg" alt="iPad" width="30%"> <img src="docs/screenshots/v0.12.11/tv-4k.jpg" alt="4K screen" width="40%"></p>
 
-**Previous: v0.12.10 Clean Cast** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.10/)) 2026-12-05. The cast button only casts. Choosing a spell is the job of the U wheel, so no control does two things.
+**Earlier: v0.12.10 Clean Cast** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.10/)) 2026-12-05. The cast button only casts. Choosing a spell is the job of the U wheel, so no control does two things.
 
 <p align="center"><img src="docs/screenshots/v0.12.9/cast-button.jpg" alt="The cast button" width="22%"></p>
 
@@ -69,7 +73,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.12.11) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.13) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.13** Hearth and Anvil | 2026-12-05 | Hearth and Anvil tabs, smithing live, new meals and forged armor, markets buy the goods. | [Play](https://sukonik.github.io/codemark/versions/v0.13/) | [Phone](https://sukonik.github.io/codemark/versions/v0.13/m/) | [source](https://github.com/Sukonik/codemark/commit/COMMIT) |
 | **v0.12.11** Magic, New UI, Responsive and 4K Scale Updates | 2026-12-05 | One job per touch button; white glass HUD; scales for laptop, 21 and 27 inch, and 4K TV screens. | [Play](https://sukonik.github.io/codemark/versions/v0.12.11/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.11/m/) | [source](https://github.com/Sukonik/codemark/commit/1355e84) |
 | **v0.12.10** Clean Cast | 2026-12-05 | Cast button only casts; spell choice stays on the U wheel. | [Play](https://sukonik.github.io/codemark/versions/v0.12.10/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.10/m/) | [source](https://github.com/Sukonik/codemark/commit/ae70d96) |
 | **v0.12.9** Magic Wheel | 2026-12-05 | Magic wheel on U with school dots, rebindable spell keys, optional spell buttons. | [Play](https://sukonik.github.io/codemark/versions/v0.12.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.9/m/) | [source](https://github.com/Sukonik/codemark/commit/8db037f) |
@@ -690,6 +695,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Hearth and Anvil (v0.13)
+
+DRAFT balance. Open any inn, tavern or canteen and tap the **Hearth** tab; open any forge and tap **Anvil**. Each recipe shows what it makes, what you need (with how many you carry) and the skill level. **Cooking** turns farm crops, game, eggs and milk into meals that heal more than plain food (bread, garden soup, buttered potatoes, fruit plate, berry jam, bean chili, stir fry, rabbit stew, apple tart, pumpkin soup, kiwi tart, roast venison). **Smithing** is now live: smelt 2 ore and 1 log into an iron bar, then make nails, hinges, horseshoes and iron pots to sell, and forge a helm, gauntlets, greaves, pauldrons and a breastplate (once each) that go into the gear screen. Markets and inns buy the goods. Recipes live in `data/recipes.json`. Save field: `crafts.made`. Fixture: `tools/saves/era18-v01211-live.json` (exported from the live v0.12.11). Next: a second business, servants and stewards, thanes and followers (see the [plan](docs/plans/v0.13-crafts-and-trade.md)).
+
 ## New UI and 4K Scale (v0.12.11)
 
 DRAFT. On phones and iPads the right side holds only the weapon and cast buttons plus Act; the move stick is on the left and the menu on top. Bag, Quests and Skills are in the menu and the top-left icons. HUD buttons are white glass with their own icon shape, and each sits in its own section (house and quick icons top left, music top middle, clock and menu top right, move and spell wheel bottom left, weapon, cast and Act bottom right). The cast button only casts; the small wheel button (or **U**) picks a spell. **Screen sizes:** `js/uiscale.js` sets `data-ui`: *phone* and *tablet* (touch, fixed layouts), *laptop* (under 900 px tall, such as a 2015 MacBook Pro), *desktop* (21 inch, 1080p), *large* (27 inch, 1440p) and *tv* (4K and up). Desktop, large and tv scale the HUD and text from 1.1x to 3x. Add `?ui=2` to force a scale. No save changes.
@@ -868,7 +877,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.11). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.13). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -883,8 +892,8 @@ The [playable versions page](https://sukonik.github.io/codemark/versions/) recor
 | v0.11, v0.11.1 (sprites), v0.11.2, v0.11.3 (Studio sprites), v0.11.4 | The Gloomwild: the Toxic Jungle and Mobs 2 (one slice per release) | The Gloomwild, poison and spore hazards, six new mobs and a boss, buzzstone mining, a jungle road and a sea road to the first kingdom's gateway | Plan: [v0.11 plan](docs/plans/v0.11-toxic-jungle-mobs-2.md) |
 | v0.12 to v0.12.5 | Kingdom 1: Aldermark (one slice per release) | The gate opens (crest registration), the Marches and Fort Dunmore, the Alder Archive and crest law, the capital and land, knighthood, kinship and romance, houses and curses | Plan: [v0.12 plan](docs/plans/v0.12-kingdom-1-aldermark.md) |
 | v0.12.6 to v0.12.7 | Paper Design Update: mobs, animals, people, farms and agriculture, horses and followers (v0.12.6 and v0.12.7 BUILT; v0.12.6.1 to v0.12.6.3 were folded into v0.12.7) | New v6 designs for stand-in mobs, farm and wild animals, ranch and farmland zones, a crop system, rideable and followable horses, more followers | Plan: [v0.12.6 plan](docs/plans/v0.12.6-paper-design.md) |
-| v0.13 to v0.13.2 | Crafts and Trade (one slice per release, PLAN, scope unconfirmed) | Cooking at a hearth, smithing at an anvil, a second business, hired hands | Plan: [v0.13 plan](docs/plans/v0.13-crafts-and-trade.md) |
-| v0.14 to v0.14.2 | A second region (PLAN, region not yet chosen) | Travel, locals and quests, region mobs and drops | Plan: [v0.14 plan](docs/plans/v0.14-second-region.md) |
+| v0.13 to v0.13.3 | Hearth and Anvil, and the trade economy (v0.13 BUILT; later slices PLAN) | Cooking at a hearth, smithing at an anvil, then a second business, servants and stewards, thanes and followers | Plan: [v0.13 plan](docs/plans/v0.13-crafts-and-trade.md) |
+| v0.14 to v0.14.3 | Kingdom 2: Lyceria and the Orchard Road (PLAN) | A peaceful orchard and vineyard road, then the mercantile Arcanum | Plan: [v0.14 plan](docs/plans/v0.14-second-region.md) |
 | v1.0 | The Frontier | Cairn, gear, frontier progression and polish | [#7](https://github.com/Sukonik/codemark/pull/7) |
 | v1.1 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |
 

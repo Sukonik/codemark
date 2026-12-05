@@ -48,15 +48,14 @@
    "name": "Smithing",
    "category": "Production",
    "color": "#9aa3ad",
-   "blurb": "Craft weapons, armor and tools. Planned.",
-   "planned": true
+   "blurb": "Smelt ore into bars at an anvil and forge tools, goods and armor."
   },
   {
    "id": "cooking",
    "name": "Cooking",
    "category": "Production",
    "color": "#c4673a",
-   "blurb": "Cook fish and grain into meals that heal."
+   "blurb": "Cook crops, meat and fish at a hearth into meals that heal."
   },
   {
    "id": "fishing",

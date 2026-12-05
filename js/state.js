@@ -86,6 +86,7 @@ function defaults() {
     gearOwned: [],
     buffs: {},
     prefs: { ramSaver: false, batterySaver: false, spellButtons: false },
+    crafts: { made: {} },
     mana: D.magic?.mana?.max ?? 100,
     discovered: [],
     controls: structuredClone(D.controls?.defaults ?? { keys: {}, slots: {} }),
@@ -439,6 +440,24 @@ export function cook(recipe) {
   for (const [k, n] of Object.entries(recipe.makes)) give(k, n);
   addXp('cooking', recipe.xp); logEvent(`Cooked ${recipe.name}`);
   return { ok: true, msg: `Cooked: ${recipe.name}` };
+}
+
+// ---------- v0.13 Hearth and Anvil: stations and recipes (data/recipes.json) ----------
+export const stationsAt = shopId => Object.entries(D.recipes?.stations || {}).filter(([, st]) => st.shops.includes(shopId)).map(([id, st]) => ({ id, ...st }));
+export const recipesFor = station => (D.recipes?.recipes || []).filter(r => r.station === station);
+export function craft(recipeId, shopId) {
+  const r = (D.recipes?.recipes || []).find(x => x.id === recipeId); if (!r) return { ok: false, msg: 'Unknown recipe.' };
+  const st = D.recipes.stations[r.station];
+  if (!st.shops.includes(shopId)) return { ok: false, msg: `You need ${st.name === 'Anvil' ? 'an' : 'a'} ${st.name.toLowerCase()} for that.` };
+  if (skillLevel(st.skill) < r.level) return { ok: false, msg: `Needs ${st.skill} level ${r.level}.` };
+  for (const [k, n] of Object.entries(r.needs)) if ((S.inv[k] || 0) < n) return { ok: false, msg: `You need ${n} ${item(k).name}.` };
+  if (r.gear && S.gearOwned.includes(r.gear)) return { ok: false, msg: `You already forged the ${gearDef(r.gear).name}.` };
+  for (const [k, n] of Object.entries(r.needs)) take(k, n);
+  for (const [k, n] of Object.entries(r.makes || {})) give(k, n);
+  if (r.gear) giveGear(r.gear);
+  S.crafts.made[r.id] = (S.crafts.made[r.id] || 0) + 1;
+  addXp(st.skill, r.xp); logEvent(`${st.skill === 'smithing' ? 'Forged' : 'Cooked'} ${r.name}`); emit('inv'); autosave();
+  return { ok: true, msg: `${st.skill === 'smithing' ? 'Forged' : 'Cooked'}: ${r.name}` };
 }
 
 export const spell = id => D.magic?.spells.find(s => s.id === id);
