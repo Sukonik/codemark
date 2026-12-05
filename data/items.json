@@ -4,38 +4,50 @@
    "id": "logs",
    "name": "Logs",
    "value": 3,
-   "color": "#8a5a32"
+   "color": "#8a5a32",
+   "icon": "log",
+   "cat": "material"
   },
   {
    "id": "ore",
    "name": "Copper ore",
    "value": 5,
-   "color": "#c07a3e"
+   "color": "#c07a3e",
+   "icon": "ore",
+   "cat": "material"
   },
   {
    "id": "grain",
    "name": "Grain",
    "value": 2,
-   "color": "#d9b54a"
+   "color": "#d9b54a",
+   "icon": "ear",
+   "cat": "grain"
   },
   {
    "id": "ale",
    "name": "Ale",
    "value": 8,
-   "color": "#b5823a"
+   "color": "#b5823a",
+   "icon": "mug",
+   "cat": "drink"
   },
   {
    "id": "gel",
    "name": "Slime gel",
    "value": 4,
-   "color": "#7cc46a"
+   "color": "#7cc46a",
+   "icon": "blob",
+   "cat": "material"
   },
   {
    "id": "buzzstone",
    "name": "Buzzstone",
    "value": 15,
    "color": "#e8c01a",
-   "blurb": "Black and yellow. Spent at Enhancements (E) to enchant weapons, armor and jewelry."
+   "blurb": "Black and yellow. Spent at Enhancements (E) to enchant weapons, armor and jewelry.",
+   "icon": "gem",
+   "cat": "material"
   },
   {
    "id": "silver_kin_necklace",
@@ -122,14 +134,18 @@
    "name": "Shard of the First Mark",
    "value": 0,
    "color": "#9fd4ff",
-   "quest": true
+   "quest": true,
+   "icon": "gem",
+   "cat": "material"
   },
   {
    "id": "jumpdrive",
    "name": "USB-C JumpDrive",
    "value": 0,
    "color": "#7fd6ff",
-   "quest": true
+   "quest": true,
+   "icon": "usb",
+   "cat": "tech"
   },
   {
    "id": "shashlik",
@@ -139,38 +155,50 @@
    "use": {
     "heal": 12,
     "label": "Eat"
-   }
+   },
+   "icon": "skewer",
+   "cat": "food"
   },
   {
    "id": "sea_salt",
    "name": "Sea salt",
    "value": 7,
-   "color": "#e8eef2"
+   "color": "#e8eef2",
+   "icon": "pile",
+   "cat": "material"
   },
   {
    "id": "fishing_rod",
    "name": "Hamish's fishing rod",
    "value": 0,
    "color": "#a07a4a",
-   "quest": true
+   "quest": true,
+   "icon": "rod",
+   "cat": "tool"
   },
   {
    "id": "mackerel",
    "name": "Mackerel",
    "value": 6,
-   "color": "#6fa3b8"
+   "color": "#6fa3b8",
+   "icon": "fish",
+   "cat": "fish"
   },
   {
    "id": "snapper",
    "name": "Red snapper",
    "value": 12,
-   "color": "#d9604a"
+   "color": "#d9604a",
+   "icon": "fish",
+   "cat": "fish"
   },
   {
    "id": "old_boot",
    "name": "Old boot",
    "value": 1,
-   "color": "#6a5a48"
+   "color": "#6a5a48",
+   "icon": "boot",
+   "cat": "other"
   },
   {
    "id": "grilled_mackerel",
@@ -180,7 +208,9 @@
    "use": {
     "heal": 18,
     "label": "Eat"
-   }
+   },
+   "icon": "fish",
+   "cat": "food"
   },
   {
    "id": "snapper_stew",
@@ -190,19 +220,25 @@
    "use": {
     "heal": 32,
     "label": "Eat"
-   }
+   },
+   "icon": "bowl",
+   "cat": "food"
   },
   {
    "id": "stone",
    "name": "Cut stone",
    "value": 5,
-   "color": "#9a9a96"
+   "color": "#9a9a96",
+   "icon": "rock",
+   "cat": "material"
   },
   {
    "id": "plank",
    "name": "Planks",
    "value": 4,
-   "color": "#b98a52"
+   "color": "#b98a52",
+   "icon": "plank",
+   "cat": "material"
   },
   {
    "id": "honey",
@@ -212,7 +248,9 @@
    "use": {
     "heal": 15,
     "label": "Eat"
-   }
+   },
+   "icon": "jar",
+   "cat": "food"
   },
   {
    "id": "miners_stew",
@@ -222,7 +260,9 @@
    "use": {
     "heal": 30,
     "label": "Eat"
-   }
+   },
+   "icon": "bowl",
+   "cat": "food"
   },
   {
    "id": "mead",
@@ -232,7 +272,9 @@
    "use": {
     "heal": 6,
     "label": "Drink"
-   }
+   },
+   "icon": "mug",
+   "cat": "drink"
   },
   {
    "id": "honey_tea",
@@ -242,7 +284,9 @@
    "use": {
     "heal": 8,
     "label": "Drink"
-   }
+   },
+   "icon": "mug",
+   "cat": "drink"
   },
   {
    "id": "salt_lemonade",
@@ -252,7 +296,9 @@
    "use": {
     "heal": 7,
     "label": "Drink"
-   }
+   },
+   "icon": "mug",
+   "cat": "drink"
   },
   {
    "id": "cider",
@@ -262,7 +308,9 @@
    "use": {
     "heal": 7,
     "label": "Drink"
-   }
+   },
+   "icon": "mug",
+   "cat": "drink"
   },
   {
    "id": "ska_horn",
@@ -297,56 +345,128 @@
    "name": "Raw Meat",
    "value": 6,
    "color": "#c05a5a",
-   "blurb": "Fresh game or farm meat. Sold at the Royal Market."
+   "blurb": "Fresh game or farm meat. Sold at the Royal Market.",
+   "icon": "steak",
+   "cat": "meat"
   },
   {
    "id": "hide",
    "name": "Hide",
    "value": 8,
    "color": "#a07a4a",
-   "blurb": "A tanned-ready hide from a hunt."
+   "blurb": "A tanned-ready hide from a hunt.",
+   "icon": "pelt",
+   "cat": "hide"
   },
   {
    "id": "fur",
    "name": "Pelt",
    "value": 12,
    "color": "#8a5a3a",
-   "blurb": "A soft pelt from a fox, mink or skunk."
+   "blurb": "A soft pelt from a fox, mink or skunk.",
+   "icon": "pelt",
+   "cat": "hide"
   },
   {
    "id": "egg",
    "name": "Egg",
    "value": 3,
    "color": "#f0e6d2",
-   "blurb": "Collected from hens and ducks on your land."
+   "blurb": "Collected from hens and ducks on your land.",
+   "icon": "egg",
+   "cat": "animal"
   },
   {
    "id": "milk",
    "name": "Milk",
    "value": 5,
    "color": "#f4f4ee",
-   "blurb": "Fresh milk from your cows and goats."
+   "blurb": "Fresh milk from your cows and goats.",
+   "icon": "bottle",
+   "cat": "animal"
   },
   {
    "id": "wool",
    "name": "Wool",
    "value": 5,
    "color": "#ece6da",
-   "blurb": "Fleece from your sheep."
+   "blurb": "Fleece from your sheep.",
+   "icon": "wool",
+   "cat": "animal"
   },
   {
    "id": "feather",
    "name": "Feather",
    "value": 2,
    "color": "#d8c8a8",
-   "blurb": "A bright feather from a rooster."
+   "blurb": "A bright feather from a rooster.",
+   "icon": "feather",
+   "cat": "animal"
   },
   {
    "id": "truffle",
    "name": "Truffle",
    "value": 14,
    "color": "#5a4a3a",
-   "blurb": "Your pig sniffed this out. A rare treat."
+   "blurb": "Your pig sniffed this out. A rare treat.",
+   "icon": "nut",
+   "cat": "food"
+  },
+  {
+   "id": "venison",
+   "name": "Venison",
+   "value": 9,
+   "color": "#a8483a",
+   "icon": "steak",
+   "cat": "meat"
+  },
+  {
+   "id": "rabbit_meat",
+   "name": "Rabbit meat",
+   "value": 5,
+   "color": "#d0806a",
+   "icon": "drumstick",
+   "cat": "meat"
+  },
+  {
+   "id": "rabbit_pelt",
+   "name": "Rabbit pelt",
+   "value": 5,
+   "color": "#d8d0c4",
+   "icon": "pelt",
+   "cat": "hide"
+  },
+  {
+   "id": "mink_pelt",
+   "name": "Mink pelt",
+   "value": 12,
+   "color": "#4a3326",
+   "icon": "pelt",
+   "cat": "hide"
+  },
+  {
+   "id": "fox_pelt",
+   "name": "Fox pelt",
+   "value": 11,
+   "color": "#c8641e",
+   "icon": "pelt",
+   "cat": "hide"
+  },
+  {
+   "id": "skunk_pelt",
+   "name": "Skunk pelt",
+   "value": 6,
+   "color": "#2a2a30",
+   "icon": "pelt",
+   "cat": "hide"
+  },
+  {
+   "id": "antler",
+   "name": "Antlers",
+   "value": 8,
+   "color": "#c9b48a",
+   "icon": "antler",
+   "cat": "hide"
   }
  ],
  "fishing": {

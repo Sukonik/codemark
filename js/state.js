@@ -10,7 +10,11 @@ export let D = null;       // loaded data
 export let S = null;       // current state
 const listeners = new Set();
 
-export function setData(d) { D = d; dirty(); }
+export function setData(d) {
+  D = d;
+  for (const c of D.crops?.crops || []) if (!D.items.items.some(i => i.id === c.id)) D.items.items.push({ id: c.id, name: c.name, value: c.value, color: c.color, icon: c.icon, cat: c.group, ...(c.heal ? { use: { heal: c.heal, label: 'Eat' } } : {}) });   // v0.12.7: every crop is also an item
+  dirty();
+}
 export function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 export function emit(type, info) { for (const fn of listeners) fn(type, info); }
 export function setState(s) {
@@ -58,7 +62,7 @@ function defaults() {
     flags: {},
     magic: { entries: [], known: [], active: null, cooldownUntil: {} },
     markbook: { met: {} },
-    followers: { cap: 4, party: [], waiting: {}, said: {}, settings: { distance: 'snug', talk: 'often' }, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {} },
+    followers: { cap: 4, packs: {}, party: [], waiting: {}, said: {}, settings: { distance: 'snug', talk: 'often' }, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {} },
     land: { plots: {} },
     guilds: {},
     weapons: [],
@@ -69,12 +73,14 @@ function defaults() {
     dropPity: 0,
     chests: {},
     enchants: {},
-    gear: { armor: null, jewelry: null, mask: null },
+    gear: { armor: null, jewelry: null, mask: null, head: null, crown: null, eyes: null, neck: null, shoulders: null, arms: null, cape: null, hands: null, ring1: null, ring2: null, ring3: null, ring4: null, ring5: null, feet: null, wrist: null, ward: null, tech: null },   // v0.12.7: a full equipment screen
     status: { poison: 0 },
     invest: {},
     bestiary: {},
     gate: { tollUntil: 0, motherDown: 0, motherDrop: false },
     animals: { tended: {} },
+    farm: { beds: {} },                  // v0.12.7: garden beds on your land, by plot
+    mounts: { horse: null, riding: false },   // v0.12.7: your horse (name, bond, fed) and whether you are riding
     look: { gender: 'male', hairstyle: '', hair: '', skin: '', body: '', headwear: '' },   // v0.12.4: how your hero looks (blank means the default for that gender)
     kingdom: { standing: 0 },            // v0.12.1: your standing in Aldermark (one number for now)
     gearOwned: [],
@@ -137,6 +143,10 @@ const MIGRATIONS = [
       if (seen.has(k)) c.keys[a.id] = ''; else seen.add(k);
     }
     s.addons.preferences['bards-and-music'] = true;       // Bards (Ska first) are on by default in v0.10
+  },
+  s => { // rev N -> N+1 (v0.12.7): rings and other new slots. A ring worn in the old 'jewelry' slot moves to ring 1; everything else stays put.
+    const id = s.gear?.jewelry, def = id && D.gear?.gear?.find(g => g.id === id);
+    if (def && def.slot && def.slot !== 'jewelry') { s.gear.jewelry = null; const at = def.slot === 'ring' ? 'ring1' : def.slot; if (!s.gear[at]) s.gear[at] = id; }
   },
 ];
 export function migrate(s) {
@@ -645,7 +655,7 @@ export const asBuff = x => typeof x === 'string' ? { kind: x } : x;
 export function activeBuffs() {
   const out = [], w = equippedWeapon();
   if (w.buff) { const b = asBuff(w.buff), lv = enchantLevel(w.id); out.push({ from: w.name, ...b, level: lv, v: buffValue(b, lv), name: buffName(b), text: buffText(b, lv) }); }
-  for (const slot of ['armor', 'jewelry', 'mask']) {
+  for (const slot of Object.keys(S.gear)) {
     const id = S.gear[slot], g = id && gearDef(id), b = id && S.buffs[id]; if (!g || !b) continue;
     const lv = enchantLevel(id); out.push({ from: g.name, ...b, level: lv, v: buffValue(b, lv), name: buffName(b), text: buffText(b, lv) });
   }
@@ -658,12 +668,22 @@ export const damageTakenFactor = () => (1 - armorDefense() / 100) * (1 - (buffTo
 
 // ----- gear (armor and jewelry) -----
 export const gearDef = id => (D.gear?.gear || []).find(g => g.id === id);
+export const gearSlots = () => D.gear?.slots || [];
+export const ringSlots = () => gearSlots().filter(x => x.ring).map(x => x.id);
+// Where a piece goes: its own slot, or for a ring the first free ring slot (ring 1 when all five are full).
+export function slotFor(g, into) {
+  if (g.slot !== 'ring') return g.slot;
+  const rs = ringSlots(); if (into && rs.includes(into)) return into;
+  return rs.find(r => !S.gear[r]) || rs[0];
+}
+export const wornIds = () => Object.values(S.gear || {}).filter(Boolean);
 export function giveGear(id) {
   const g = gearDef(id); if (!g) return { ok: false };
   if (S.gearOwned.includes(id)) { const gold = 10; S.gold += gold; emit('gold'); return { ok: true, dup: true, gold, g }; }
   S.gearOwned.push(id);
   if (!S.buffs[id]) S.buffs[id] = { kind: (D.buffs?.random || ['resist'])[Math.floor(Math.random() * (D.buffs?.random?.length || 1))] };
-  if (!S.gear[g.slot]) { S.gear[g.slot] = id; recalcMaxHp(); }
+  const at = slotFor(g); if (!S.gear[at]) { S.gear[at] = id; recalcMaxHp(); }
+  for (const sp of g.spells || []) { if (!S.magic.entries.includes(sp)) S.magic.entries.push(sp); if (learnSpell(sp) === 'ok') { S.magic.active ||= sp; logEvent(`The ${g.name} taught you ${spell(sp)?.name}`); } }
   logEvent(`Got the ${g.name}`); emit('inv'); autosave(); return { ok: true, dup: false, g };
 }
 export function buyGear(id) {
@@ -672,18 +692,20 @@ export function buyGear(id) {
   if (S.gold < g.price) return { ok: false, msg: `Needs ${g.price} gold.` };
   S.gold -= g.price; giveGear(id); return { ok: true, msg: `You bought the ${g.name}.` };
 }
-export function equipGear(id) {
+export function equipGear(id, into) {
   const g = id && gearDef(id); if (!g || !S.gearOwned.includes(id)) return false;
-  S.gear[g.slot] = id; recalcMaxHp(); emit('inv'); autosave(); return true;
+  for (const k of Object.keys(S.gear)) if (S.gear[k] === id) S.gear[k] = null;   // a piece is worn once
+  S.gear[slotFor(g, into)] = id; recalcMaxHp(); emit('inv'); autosave(); return true;
 }
 export function unequipGear(slot) { S.gear[slot] = null; recalcMaxHp(); emit('inv'); autosave(); }
+// Armor adds up across everything worn that has a defense number; jewelry stats add up the same way.
 export function armorDefense() {
-  const id = S.gear.armor, g = id && gearDef(id); if (!g) return 0;
-  return Math.min(80, (g.defense || 0) + enchantLevel(id) * (D.enchant?.per?.armor?.defense || 3));
+  let t = 0; for (const id of wornIds()) { const g = gearDef(id); if (g?.defense) t += g.defense + enchantLevel(id) * (D.enchant?.per?.armor?.defense || 3); }
+  return Math.min(80, t);
 }
 export function gearStat(stat) {
-  const id = S.gear?.jewelry, g = id && gearDef(id); if (!g?.stat?.[stat]) return 0;
-  return g.stat[stat] + enchantLevel(id) * (D.enchant?.per?.jewelry?.stat || 1);
+  let t = 0; for (const id of wornIds()) { const g = gearDef(id); if (g?.stat?.[stat]) t += g.stat[stat] + enchantLevel(id) * (D.enchant?.per?.jewelry?.stat || 1); }
+  return t;
 }
 // Max health is derived, so it can never drift: 20, +10 for every guild joined, plus jewelry.
 export function recalcMaxHp() {
@@ -697,7 +719,7 @@ export function recalcMaxHp() {
 export function enchantable() {
   return [
     ...S.weapons.map(id => ({ id, kind: 'weapon', def: weaponDef(id) })),
-    ...S.gearOwned.map(id => ({ id, kind: gearDef(id)?.slot, def: gearDef(id) })),
+    ...S.gearOwned.map(id => ({ id, kind: gearDef(id)?.defense ? 'armor' : 'jewelry', def: gearDef(id) })),
   ].filter(x => x.def);
 }
 export const enchantCap = def => D.enchant?.cap?.[def.tier || 'ok'] ?? 3;
@@ -733,7 +755,7 @@ export function rollLoot(table, rnd = Math.random, extra = 0) {
   return { kind: 'gold', n: 5 };
 }
 // ---------- v0.11 the Gloomwild: poison, the Filter Mask, shrines and food thieves ----------
-export const hasFilter = () => { const id = S.gear?.mask, g = id && gearDef(id); return !!g?.stat?.filter; };
+export const hasFilter = () => wornIds().some(id => gearDef(id)?.stat?.filter);
 const POISON_CAP = 9;
 // Poison is a count of ticks left. Each tick costs 1 health but never the last point, and the Antidote buff skips some ticks.
 export function addPoison(n) { S.status.poison = Math.min(POISON_CAP, (S.status.poison || 0) + Math.max(1, Math.round(n * (1 - Math.min(0.8, (buffTotal('poisonResist') + buffTotal('sporeWard')) / 100))))); }
@@ -779,6 +801,8 @@ export const enemyDef = id => { const e = D.items.enemies[id]; return e?.like ? 
 export function rollKillDrop(enemyId, rnd = Math.random) {
   const d = enemyDef(enemyId)?.drops; if (!d) return null;
   S.dropPity = (S.dropPity || 0) + 1;
+  const tech = D.gear?.techDrop || 0;   // v0.12.7: a rare piece of old tech (1%), on top of the usual drop
+  if (tech && rnd() < tech * (1 + luckBonus())) { const l = (D.gear.gear || []).filter(g => g.tech); if (l.length) return { kind: 'gear', id: l[Math.floor(rnd() * l.length)].id, tech: true }; }
   const p = Math.min(1, (1 / d.every) * (1 + luckBonus()));
   if (!(S.dropPity >= d.every * 2.5 || rnd() < p)) return null;
   S.dropPity = 0;
@@ -1378,3 +1402,94 @@ export function nearestSecret(px, py, maxPx = 160) {
   for (const b of secretBoxes()) { if (secretFound(b.id)) continue; const d = Math.hypot(b.x * 32 + 16 - px, b.y * 32 + 16 - py); if (d < bd) { bd = d; best = b; } }
   return best ? { box: best, d: bd } : null;
 }
+
+// ---------- v0.12.7: follower packs, garden beds and your horse ----------
+// A follower keeps its weapon sheathed in a pack (nothing floats beside them). The pack holds a little cash and basic items.
+const hash = t => { let h = 7; for (const ch of String(t)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+export function packOf(id) {
+  const def = followerDef(id); if (!def) return null;
+  let p = S.followers.packs[id];
+  if (!p) { const K = FD().pack || {}, [lo, hi] = K.gold || [5, 40]; p = S.followers.packs[id] = { gold: lo + hash(id) % (hi - lo + 1), items: { ...((K.items || {})[def.role] || {}) } }; }
+  return p;
+}
+export const packWeapon = id => { const w = followerDef(id)?.weapon && weaponDef(followerDef(id).weapon); return w || null; };
+export function packGive(id, what, n = 1) {   // you give gold ('gold') or an item to a follower
+  const p = packOf(id); if (!p || n < 1) return { ok: false, msg: 'Nobody to give it to.' };
+  if (what === 'gold') { if (S.gold < n) return { ok: false, msg: 'Not enough gold.' }; S.gold -= n; p.gold += n; emit('gold'); autosave(); return { ok: true, msg: `Gave ${n} gold.` }; }
+  if (!take(what, n)) return { ok: false, msg: 'You do not have that.' };
+  p.items[what] = (p.items[what] || 0) + n; autosave(); return { ok: true, msg: `Gave ${n} ${item(what).name}.` };
+}
+export function packTake(id, what, n = 1) {   // you take it back
+  const p = packOf(id); if (!p || n < 1) return { ok: false, msg: 'Nothing there.' };
+  if (what === 'gold') { if (p.gold < n) return { ok: false, msg: 'They do not have that much.' }; p.gold -= n; S.gold += n; emit('gold'); autosave(); return { ok: true, msg: `Took ${n} gold.` }; }
+  if ((p.items[what] || 0) < n) return { ok: false, msg: 'They do not have that.' };
+  p.items[what] -= n; if (!p.items[what]) delete p.items[what]; give(what, n); autosave(); return { ok: true, msg: `Took ${n} ${item(what).name}.` };
+}
+export const packBuyPrice = it => Math.max(1, Math.ceil(item(it).value * ((FD().pack || {}).buyMarkup || 1.2)));
+export const packSellPrice = it => Math.max(1, Math.floor(item(it).value * ((FD().pack || {}).sellRate || 0.8)));
+export function packBuy(id, it) {            // you buy one from them
+  const p = packOf(id), price = packBuyPrice(it);
+  if (!p || (p.items[it] || 0) < 1) return { ok: false, msg: 'They do not have that.' };
+  if (S.gold < price) return { ok: false, msg: `Needs ${price} gold.` };
+  S.gold -= price; p.gold += price; p.items[it]--; if (!p.items[it]) delete p.items[it]; give(it, 1); emit('gold'); autosave(); return { ok: true, msg: `Bought 1 ${item(it).name} for ${price}.` };
+}
+export function packSell(id, it) {           // you sell one to them, from their cash
+  const p = packOf(id), price = packSellPrice(it);
+  if (!p || !(S.inv[it] > 0)) return { ok: false, msg: 'You do not have that.' };
+  if (item(it).quest) return { ok: false, msg: 'Quest items are not for sale.' };
+  if (p.gold < price) return { ok: false, msg: 'They cannot afford it.' };
+  take(it, 1); p.gold -= price; S.gold += price; p.items[it] = (p.items[it] || 0) + 1; emit('gold'); autosave(); return { ok: true, msg: `Sold 1 ${item(it).name} for ${price}.` };
+}
+
+// ----- garden beds (Farm tab): plant on land you own, harvest when ready -----
+export const cropDef = id => (D.crops?.crops || []).find(c => c.id === id);
+export function beds() {
+  const n = D.crops?.bedsPerPlot || 6, out = [];
+  for (const plot of Object.keys(S.land.plots)) { const row = (S.farm.beds[plot] ||= []); while (row.length < n) row.push(null); row.length = Math.max(row.length, n); row.forEach((b, i) => out.push({ plot, i, bed: b })); }
+  return out;
+}
+export const bedReady = b => !!b && S.time.day - b.day >= cropDef(b.crop).days;
+export const bedDaysLeft = b => b ? Math.max(0, cropDef(b.crop).days - (S.time.day - b.day)) : 0;
+export function plant(plot, i, id) {
+  beds();   // make sure every owned plot has its beds
+  const c = cropDef(id), row = S.farm.beds[plot];
+  if (!c || !S.land.plots[plot] || !row || i < 0 || i >= row.length) return { ok: false, msg: 'No bed there.' };
+  if (row[i]) return { ok: false, msg: 'Something is growing there already.' };
+  if (!spend(c.seed)) return { ok: false, msg: `Seeds for ${c.name.toLowerCase()} cost ${c.seed} gold.` };
+  row[i] = { crop: id, day: S.time.day }; addXp('farming', 1); autosave(); emit('farm'); return { ok: true, msg: `Planted ${c.name.toLowerCase()}.` };
+}
+export function harvest(plot, i) {
+  const row = S.farm.beds[plot], b = row?.[i]; if (!b) return { ok: false, msg: 'Nothing planted.' };
+  const c = cropDef(b.crop); if (!bedReady(b)) return { ok: false, msg: `${c.name} needs ${bedDaysLeft(b)} more day${bedDaysLeft(b) === 1 ? '' : 's'}.` };
+  const n = c.yield[0] + Math.floor(Math.random() * (c.yield[1] - c.yield[0] + 1));
+  give(c.id, n); addXp('farming', 2 + Math.round(c.days / 3));
+  if (c.regrow) b.day = S.time.day - c.days + c.regrow; else row[i] = null;     // fruit comes back; the rest is cleared
+  S.stats.harvested = (S.stats.harvested || 0) + n; logEvent(`Harvested ${n} ${c.name.toLowerCase()}`); autosave(); emit('farm'); return { ok: true, n, id: c.id, msg: `+${n} ${c.name}` };
+}
+export function harvestAll() { let got = {}; for (const { plot, i, bed } of beds()) if (bedReady(bed)) { const r = harvest(plot, i); if (r.ok) got[r.id] = (got[r.id] || 0) + r.n; } return got; }
+
+// ----- your horse -----
+export const horse = () => S.mounts.horse;
+export const horseCfg = () => D.animals?.horse || {};
+const cleanName = t => String(t ?? '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
+export function adoptHorse(name) {
+  if (S.mounts.horse) return { ok: false, msg: 'You already have a horse.' };
+  if (!ownsLand()) return { ok: false, msg: 'Own a plot of land first, so the horse has a home.' };
+  const cost = horseCfg().adoptCost || 150; if (!spend(cost)) return { ok: false, msg: `A horse costs ${cost} gold.` };
+  const names = horseCfg().names || ['Biscuit'];
+  S.mounts.horse = { name: cleanName(name) || names[hash(S.house) % names.length], bond: 0, fed: { day: 0, n: 0 } };
+  logEvent(`Adopted a horse named ${S.mounts.horse.name}`); emit('horse'); autosave(); return { ok: true, msg: `${S.mounts.horse.name} is yours.` };
+}
+export function renameHorse(name) { const h = S.mounts.horse, n = cleanName(name); if (!h || !n) return false; h.name = n; emit('horse'); autosave(); return true; }
+export const horseKin = () => !!S.mounts.horse && S.mounts.horse.bond >= (horseCfg().kinBond || 50);
+export function feedHorse(id) {
+  const h = S.mounts.horse; if (!h) return { ok: false, msg: 'You have no horse.' };
+  if (!(horseCfg().likes || []).includes(id)) return { ok: false, msg: `${h.name} does not care for that. Try carrots or oats.` };
+  if (h.fed.day !== S.time.day) h.fed = { day: S.time.day, n: 0 };
+  if (h.fed.n >= (horseCfg().feedPerDay || 3)) return { ok: false, msg: `${h.name} is full for today.` };
+  if (!take(id, 1)) return { ok: false, msg: 'You have none.' };
+  h.fed.n++; h.bond = Math.min(100, h.bond + (horseCfg().feedBond || 10)); logEvent(`Fed ${h.name} ${item(id).name.toLowerCase()}`); emit('horse'); autosave();
+  return { ok: true, msg: horseKin() && h.bond - (horseCfg().feedBond || 10) < (horseCfg().kinBond || 50) ? `${h.name} is kin now. They will follow you.` : `${h.name} munches happily.` };
+}
+export function setRiding(on) { if (!S.mounts.horse) return false; S.mounts.riding = !!on; emit('horse'); return S.mounts.riding; }
+export const rideFactor = () => (S.mounts?.horse && S.mounts.riding ? (horseCfg().rideSpeed || 2) : 1);

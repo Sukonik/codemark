@@ -50,7 +50,11 @@
     "item": null,
     "n": 0,
     "verb": "Pet"
-   }
+   },
+   "likes": [
+    "carrot",
+    "oats"
+   ]
   },
   "hen": {
    "name": "Hen",
@@ -90,12 +94,17 @@
    "hp": 8,
    "drops": [
     {
-     "item": "raw_meat",
+     "item": "venison",
      "n": 2
     },
     {
      "item": "hide",
      "n": 1
+    },
+    {
+     "item": "antler",
+     "n": 1,
+     "chance": 0.25
     }
    ]
   },
@@ -107,13 +116,13 @@
    "hp": 2,
    "drops": [
     {
-     "item": "raw_meat",
+     "item": "rabbit_meat",
      "n": 1
     },
     {
-     "item": "fur",
+     "item": "rabbit_pelt",
      "n": 1,
-     "chance": 0.4
+     "chance": 0.5
     }
    ]
   },
@@ -125,7 +134,7 @@
    "hp": 3,
    "drops": [
     {
-     "item": "fur",
+     "item": "mink_pelt",
      "n": 1
     }
    ]
@@ -138,7 +147,7 @@
    "hp": 3,
    "drops": [
     {
-     "item": "fur",
+     "item": "skunk_pelt",
      "n": 1,
      "chance": 0.6
     }
@@ -153,7 +162,7 @@
    "hp": 5,
    "drops": [
     {
-     "item": "fur",
+     "item": "fox_pelt",
      "n": 1
     },
     {
@@ -165,5 +174,23 @@
   }
  },
  "tendCooldownDays": 1,
- "landNeeded": true
+ "landNeeded": true,
+ "horse": {
+  "adoptCost": 150,
+  "names": [
+   "Biscuit",
+   "Juniper",
+   "Ash",
+   "Clover"
+  ],
+  "likes": [
+   "carrot",
+   "oats"
+  ],
+  "kinBond": 50,
+  "feedBond": 10,
+  "feedPerDay": 3,
+  "rideSpeed": 2,
+  "note": "DRAFT. You adopt a horse at the ranch once you own land. A kin horse (bond 50 or more) follows you when you are on foot."
+ }
 }

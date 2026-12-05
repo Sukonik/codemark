@@ -36,8 +36,9 @@ export function makeTileset(scene) {
     // water
     const g = ctx.createLinearGradient(0, 0, 0, T); g.addColorStop(0, '#2f6f9a'); g.addColorStop(1, '#255a80');
     ctx.fillStyle = g; ctx.fillRect(T * 4, 0, T, T);
-    ctx.strokeStyle = '#6fb0d6'; ctx.lineWidth = 1.5;
-    [[4, 9], [16, 20], [6, 27]].forEach(([x, y]) => { ctx.beginPath(); ctx.moveTo(T * 4 + x, y); ctx.quadraticCurveTo(T * 4 + x + 5, y - 3, T * 4 + x + 10, y); ctx.stroke(); });
+    // v0.12.7 paper water: layered wave sheets, each a lighter strip with a soft shadow beneath it
+    [[0, 8, '#2a6590'], [10, 7, '#3a7aa6'], [20, 7, '#4a8fba']].forEach(([y, h, col]) => { ctx.save(); ctx.beginPath(); ctx.rect(T * 4, 0, T, T); ctx.clip(); ctx.shadowColor = 'rgba(8,30,50,.45)'; ctx.shadowBlur = 2; ctx.shadowOffsetY = 1.5; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(T * 4, y + 4); for (let x = 0; x <= T; x += 8) ctx.quadraticCurveTo(T * 4 + x + 4, y, T * 4 + x + 8, y + 4); ctx.lineTo(T * 4 + T, y + h + 12); ctx.lineTo(T * 4, y + h + 12); ctx.closePath(); ctx.fill(); ctx.restore(); });
+    ctx.fillStyle = 'rgba(255,255,255,.08)'; for (let i = 0; i < 26; i++) ctx.fillRect(T * 4 + (i * 13 % 30), (i * 19 % 30), 1, 1);
     // bridge
     ctx.fillStyle = '#7b5532'; ctx.fillRect(T * 5, 0, T, T);
     ctx.fillStyle = '#8f6740'; for (let i = 0; i < 4; i++) ctx.fillRect(T * 5 + i * 8 + 1, 0, 6, T);
@@ -64,10 +65,14 @@ export function makeProps(scene) {
     ctx.fillStyle = edge; ctx.fillRect(8, 10, 18, 2); ctx.fillRect(8, 14, 12, 2);
   });
   canvas(scene, 'tree', 44, 56, (ctx) => {
+    // v0.12.7 paper-cut tree: a trunk sheet, then three canopy sheets stacked back to front, each with its own cast shadow
     ellipse(ctx, 22, 50, 15, 5, 'rgba(0,0,0,.28)');
-    ctx.fillStyle = '#5a3b22'; ctx.fillRect(18, 30, 8, 20);
-    circle(ctx, 14, 26, 12, '#2f5e2a'); circle(ctx, 30, 26, 12, '#2f5e2a'); circle(ctx, 22, 15, 14, '#376b30');
-    circle(ctx, 18, 12, 7, '#4f8a3c'); circle(ctx, 27, 21, 5, '#4a8338');
+    const sheet = (draw, col, edge) => { ctx.save(); ctx.shadowColor = 'rgba(10,20,6,.45)'; ctx.shadowBlur = 2; ctx.shadowOffsetX = 1; ctx.shadowOffsetY = 2; ctx.fillStyle = edge; draw(1, 1); ctx.restore(); ctx.fillStyle = col; draw(0, 0); };
+    sheet((dx, dy) => ctx.fillRect(18 + dx, 30 + dy, 8, 20), '#6a4528', '#3c2616');
+    sheet((dx, dy) => { for (const [x, y, r] of [[14, 27, 12], [30, 27, 12]]) { ctx.beginPath(); ctx.arc(x + dx, y + dy, r, 0, 6.3); ctx.fill(); } }, '#2f5e2a', '#1f4020');
+    sheet((dx, dy) => { ctx.beginPath(); ctx.arc(22 + dx, 17 + dy, 14, 0, 6.3); ctx.fill(); }, '#3b7433', '#285226');
+    sheet((dx, dy) => { ctx.beginPath(); ctx.arc(19 + dx, 12 + dy, 8, 0, 6.3); ctx.fill(); }, '#58963f', '#3b7433');
+    ctx.fillStyle = 'rgba(255,255,255,.07)'; for (let i = 0; i < 40; i++) ctx.fillRect(8 + (i * 37 % 28), 5 + (i * 53 % 30), 1, 1);
   });
   canvas(scene, 'stump', 32, 32, (ctx) => {
     ellipse(ctx, 16, 24, 10, 4, 'rgba(0,0,0,.25)');

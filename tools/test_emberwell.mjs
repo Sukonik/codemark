@@ -7,7 +7,7 @@ import { runCommand, tryCast } from '../js/terminal.js';
 import * as C from '../js/controls.js';
 
 const rd = f => JSON.parse(readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
-G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
+G.setData(Object.fromEntries(['world', 'skills', 'items', 'crops', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 const fresh = (city) => { const s = G.newState('Test', 'Hero', crest, city); G.setState(s); return G.S; };
@@ -24,7 +24,7 @@ for (const id of ['smithing', 'cooking', 'fishing', 'construction', 'kinship', '
   assert.equal(!!G.D.skills.skills.find(s => s.id === id).planned, !['cooking', 'fishing', 'construction'].includes(id)); assert.equal(S.skills[id], 0);
 }
 // three schools, all learnable on either path
-assert.deepEqual(G.D.magic.schools.map(s => s.id), ['red', 'white', 'black']);
+assert.deepEqual(G.D.magic.schools.map(s => s.id), ['red', 'white', 'black', 'tech']);
 
 // Light/Dark: not due early, due after play, chosen once, persists, locks nothing
 S = fresh(); assert.equal(G.pathDue(), false);

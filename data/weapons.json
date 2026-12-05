@@ -921,7 +921,11 @@
    "super",
    "epic",
    "ok"
-  ]
+  ],
+  "tech": {
+   "label": "Tech",
+   "color": "#6ad0e8"
+  }
  },
  "fxInfo": {
   "burn": {

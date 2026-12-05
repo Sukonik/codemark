@@ -23,7 +23,7 @@ button,.dialog,.sheet,#game{touch-action:manipulation}
 @media(orientation:landscape) and (max-height:500px){
   .hud-left{top:calc(6px + var(--sat))}
   .hud-right{top:calc(6px + var(--sat))}
-  .quest-track{top:calc(70px + var(--sat));max-width:200px;font-size:13px}
+  .quest-track{top:calc(130px + var(--sat));max-width:200px;font-size:13px}
   .toasts{top:calc(8px + var(--sat))}
   .lumen{top:calc(64px + var(--sat));max-width:min(38vw,380px)}
   .touchzone{top:20%}
@@ -95,7 +95,7 @@ button,.dialog,.sheet,#game{touch-action:manipulation}
   .hud-right{top:calc(16px + var(--sat));right:calc(20px + var(--sar));gap:12px}
   .icon-btn{width:56px;height:56px}.icon-btn svg{width:26px;height:26px}
   .clock{height:56px;padding:0 16px;font-size:17px;border-radius:28px}.clock .d{font-size:13px}
-  .quest-track{top:calc(134px + var(--sat));left:calc(20px + var(--sal));max-width:320px;font-size:16px;padding:8px 14px}
+  .quest-track{top:calc(190px + var(--sat));left:calc(20px + var(--sal));max-width:320px;font-size:16px;padding:8px 14px}
   .quest-track b{font-size:15px}
   .toasts{top:calc(24px + var(--sat));width:min(70vw,560px)}
   .toast{font-size:17px;padding:8px 18px}.toast.big{font-size:19px}
@@ -130,3 +130,6 @@ button,.dialog,.sheet,#game{touch-action:manipulation}
 /* v0.10 music pad on phones: second row under the clock and buttons, glass like the controls */
 .music-pad{background:var(--glass);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border-radius:24px}
 @media(max-width:640px){.music-pad{top:calc(100% + 8px);height:44px}.mp-btn{width:38px;height:38px}}
+
+.quick-icons{top:calc(78px + var(--sat))}
+@media(min-width:700px){.quick-icons{top:calc(112px + var(--sat));left:calc(20px + var(--sal));gap:12px}.quick-icons .qi{width:52px;height:52px}}

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import * as G from '../js/state.js';
 
 const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
-G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
+G.setData(Object.fromEntries(['world', 'skills', 'items', 'crops', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 const fresh = () => { G.setState(G.newState('T', 'H', crest)); const S = G.S; S.gold = 1000; for (const id of ['tova', 'orrin', 'ines', 'kaia']) G.meet(id); S.quests.cairn_axe = { done: true }; S.quests.cairn_charter = { done: true }; return S; };
@@ -141,7 +141,7 @@ for (const w of G.weaponsOfTier('ok')) { const ep = G.weaponsOfTier('epic').find
 
 // ---- old saves ----
 S = fresh(); const old = G.toPacket(); const st = JSON.parse(JSON.stringify(old.state || old)); delete st.followers; st.rev = 3; st.prefs.ramSaver = true; st.addons.preferences['followers-and-household'] = false; st.controls.keys.followers = 'KeyJ';
-G.setState(G.migrate ? G.migrate(st) : st); S = G.S; assert.equal(S.prefs.ramSaver, false, 'migration turns RAM saver off once'); assert.equal(S.addons.preferences['followers-and-household'], true); assert.equal(S.controls.keys.followers, 'KeyF'); assert.deepEqual(S.followers.party, []); assert.equal(S.rev, 5);
+G.setState(G.migrate ? G.migrate(st) : st); S = G.S; assert.equal(S.prefs.ramSaver, false, 'migration turns RAM saver off once'); assert.equal(S.addons.preferences['followers-and-household'], true); assert.equal(S.controls.keys.followers, 'KeyF'); assert.deepEqual(S.followers.party, []); assert.equal(S.rev, 6);
 // the real v0.8 save (guilds joined before the weapons were given, RAM saver on)
 const e7 = G.fromPacket(JSON.parse(fs.readFileSync(new URL('./saves/era7-mobs-and-weapons.json', import.meta.url), 'utf8'))); G.setState(e7); S = G.S;
 assert.equal(S.prefs.ramSaver, false); assert.equal(S.maxHp, 40, 'health from two guilds kept'); assert.deepEqual(S.followers.party, []); assert.equal(G.followersOn(), true);
