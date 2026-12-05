@@ -36,11 +36,15 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
-**v0.12.9 Magic Wheel** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.9/) · [guide](#magic-wheel-v0129)) 2026-12-05. Hold **U** for a wheel of every spell you have learned, with a white, red, black or tech dot per school. Keys 1 to 4 and the wheel key are rebindable, the on-screen spell buttons are now optional, and the cast button shows your spell: red fire, white sparkle, black diamond, or its own icon for ice, water, thunder, steel, healing and tech.
+**v0.12.10 Clean Cast** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.10/)) 2026-12-05. The cast button only casts. Choosing a spell is the job of the U wheel, so no control does two things.
+
+<p align="center"><img src="docs/screenshots/v0.12.9/cast-button.jpg" alt="The cast button" width="22%"></p>
+
+**Previous: v0.12.9 Magic Wheel** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.9/) · [guide](#magic-wheel-v0129)) 2026-12-05. Hold **U** for a wheel of every spell you have learned, with a white, red, black or tech dot per school. Keys 1 to 4 and the wheel key are rebindable, the on-screen spell buttons are now optional, and the cast button shows your spell: red fire, white sparkle, black diamond, or its own icon for ice, water, thunder, steel, healing and tech.
 
 <p align="center"><img src="docs/screenshots/v0.12.9/magic-wheel.jpg" alt="The magic wheel" width="45%"> <img src="docs/screenshots/v0.12.9/controls.jpg" alt="Rebindable spell keys in Controls" width="28%"> <img src="docs/screenshots/v0.12.9/clean-hud.jpg" alt="A clean screen" width="22%"></p>
 
-**Previous: v0.12.8 Magic Quick Slots** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.8/) · [guide](#magic-quick-slots-v0128)) 2026-12-05. The unicorn icon now equips and casts your spells, and equipped spells get touch buttons on screen.
+**Earlier: v0.12.8 Magic Quick Slots** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.8/) · [guide](#magic-quick-slots-v0128)) 2026-12-05. The unicorn icon now equips and casts your spells, and equipped spells get touch buttons on screen.
 
 **Earlier: v0.12.7 Design Skills and Drops** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.7/) · [guide](#design-skills-and-drops-v0127) · [plan](docs/plans/v0.12.7-design-drops.md)) 2026-12-05. Paper-cut finish on sprites, items, trees and water; gardens and a rideable horse; a full gear screen; tech drops; and followers that carry their weapons instead of floating them.
 
@@ -61,7 +65,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.12.9) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.12.10) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.12.10** Clean Cast | 2026-12-05 | Cast button only casts; spell choice stays on the U wheel. | [Play](https://sukonik.github.io/codemark/versions/v0.12.10/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.10/m/) | [source](https://github.com/Sukonik/codemark/commit/ae70d96) |
 | **v0.12.9** Magic Wheel | 2026-12-05 | Magic wheel on U with school dots, rebindable spell keys, optional spell buttons. | [Play](https://sukonik.github.io/codemark/versions/v0.12.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.9/m/) | [source](https://github.com/Sukonik/codemark/commit/8db037f) |
 | **v0.12.8** Magic Quick Slots | 2026-12-05 | Equip learned spells to four quick slots, touch spell buttons, keys 1 to 4. | [Play](https://sukonik.github.io/codemark/versions/v0.12.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.8/m/) | [source](https://github.com/Sukonik/codemark/commit/ffef641) |
 | **v0.12.7** Design Skills and Drops | 2026-12-05 | Paper finish on sprites, items, trees and water. Gardens, a rideable horse, a full gear screen, tech drops, follower packs. | [Play](https://sukonik.github.io/codemark/versions/v0.12.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.7/m/) | [source](https://github.com/Sukonik/codemark/commit/9c1b3cc) |
@@ -682,7 +687,7 @@ All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slim
 
 ## Magic Wheel (v0.12.9)
 
-DRAFT. Hold **U** to open the magic wheel (it works like the weapon wheel on Q): lean or press left and right to pick a spell, release to make it your **Z** spell. Every spell you have learned gets an icon, and the ring colour and dot show its school: white, red, black or tech. Spells you put in a quick slot are your **favorites**: they get a ★ and sit first on the wheel. **Keys 1 to 4** and the wheel key are listed in Menu > System > Controls and can be rebound; a new binding never takes a key you already use. The on-screen spell buttons are **off by default** (Settings > Spell buttons); a single small wheel button stays on screen for touch play. The round **cast button** (**Z** on a keyboard) casts your current spell and shows its icon: red fire by default, a white sparkle, a black diamond, or its own icon for ice, water, thunder, steel, healing and tech. It pulses when you cast, drains as the spell cools, dims when you lack mana, and shows the spell you just used for a moment. Hold it to open the wheel. Save field: `prefs.spellButtons`, plus the new key actions filled into `controls.keys`. Fixture: `tools/saves/era17-v0127-design.json`.
+DRAFT. Hold **U** to open the magic wheel (it works like the weapon wheel on Q): lean or press left and right to pick a spell, release to make it your **Z** spell. Every spell you have learned gets an icon, and the ring colour and dot show its school: white, red, black or tech. Spells you put in a quick slot are your **favorites**: they get a ★ and sit first on the wheel. **Keys 1 to 4** and the wheel key are listed in Menu > System > Controls and can be rebound; a new binding never takes a key you already use. The on-screen spell buttons are **off by default** (Settings > Spell buttons); a single small wheel button stays on screen for touch play. The round **cast button** (**Z** on a keyboard) casts your current spell and shows its icon: red fire by default, a white sparkle, a black diamond, or its own icon for ice, water, thunder, steel, healing and tech. It pulses when you cast, drains as the spell cools, dims when you lack mana, and shows the spell you just used for a moment. Save field: `prefs.spellButtons`, plus the new key actions filled into `controls.keys`. Fixture: `tools/saves/era17-v0127-design.json`.
 
 ## Magic Quick Slots (v0.12.8)
 
@@ -854,7 +859,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.9). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.10). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
