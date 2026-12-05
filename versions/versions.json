@@ -4,7 +4,7 @@
    "version": "v0.12.7",
    "name": "Design Skills and Drops",
    "date": "2026-12-05",
-   "commit": "COMMIT",
+   "commit": "9c1b3cc",
    "summary": "Paper-cut finish on every sprite, plus paper items, trees and water. Crops and gardens, a rideable horse, a full gear screen with five rings, tech drops that teach spells, and followers carry their weapons in a pack instead of floating them.",
    "highlights": [
     "Backpack, Sword and Unicorn quick icons at the top left open a sorted Backpack (Items and Gear), Weapons, and Magic",
