@@ -1,6 +1,27 @@
 {
   "versions": [
     {
+      "version": "v0.12.6",
+      "name": "Paper Design: Mobs and Animals",
+      "date": "2026-12-05",
+      "commit": "COMMIT",
+      "summary": "Every mob now has its own paper-cut design, and 13 farm and wild animals live in a new ranch, fields and woods in the Marches. Tend your animals, hunt the wild ones.",
+      "highlights": [
+        "Twelve new creature designs replace the stand-ins: black bear, centaur, crocodile, raptor, goblin, pixy, ogre, vine lurker, Rot Mother, rot hound, jungle dog and the mermaid, plus a v6 Mire Archer",
+        "Farm animals: sheep, cows, pigs, goats, horses, hens, roosters and ducks. Wild animals: deer, rabbits, minks, skunks and foxes",
+        "Hartfield Ranch, Ashcombe Fields and the Wardwood: calm zones with almost no hostile mobs",
+        "Tend farm animals once a day on your own land for wool, milk, eggs, feathers and truffles. Hunt wild animals for meat, hide and pelts",
+        "New save field: animals (filled in for old saves)"
+      ],
+      "screenshots": [
+        "bestiary.jpg",
+        "ranch-desktop.jpg",
+        "fields-desktop.jpg",
+        "wardwood-desktop.jpg"
+      ],
+      "mobile": true
+    },
+    {
       "version": "v0.12.5",
       "name": "Houses, Curses and v6 Mobs",
       "date": "2026-12-04",

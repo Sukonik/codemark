@@ -291,6 +291,62 @@
    "value": 110,
    "instrument": true,
    "blurb": "Heavy to carry, lovely to hear. The widest groove window."
+  },
+  {
+   "id": "raw_meat",
+   "name": "Raw Meat",
+   "value": 6,
+   "color": "#c05a5a",
+   "blurb": "Fresh game or farm meat. Sold at the Royal Market."
+  },
+  {
+   "id": "hide",
+   "name": "Hide",
+   "value": 8,
+   "color": "#a07a4a",
+   "blurb": "A tanned-ready hide from a hunt."
+  },
+  {
+   "id": "fur",
+   "name": "Pelt",
+   "value": 12,
+   "color": "#8a5a3a",
+   "blurb": "A soft pelt from a fox, mink or skunk."
+  },
+  {
+   "id": "egg",
+   "name": "Egg",
+   "value": 3,
+   "color": "#f0e6d2",
+   "blurb": "Collected from hens and ducks on your land."
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "value": 5,
+   "color": "#f4f4ee",
+   "blurb": "Fresh milk from your cows and goats."
+  },
+  {
+   "id": "wool",
+   "name": "Wool",
+   "value": 5,
+   "color": "#ece6da",
+   "blurb": "Fleece from your sheep."
+  },
+  {
+   "id": "feather",
+   "name": "Feather",
+   "value": 2,
+   "color": "#d8c8a8",
+   "blurb": "A bright feather from a rooster."
+  },
+  {
+   "id": "truffle",
+   "name": "Truffle",
+   "value": 14,
+   "color": "#5a4a3a",
+   "blurb": "Your pig sniffed this out. A rare treat."
   }
  ],
  "fishing": {

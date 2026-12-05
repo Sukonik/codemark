@@ -1,5 +1,6 @@
 // Original high-resolution, flat cel anime cutouts; all physical elements share body attachment points.
 import {maturity} from './lore.js';
+import {drawFauna} from './fauna.js';
 const I='#252c3a',G='#e1b96d',M='#b7cad8',W='#855d48';
 const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
 function pen(c,ink=I){const p=(d,fill,edge=ink,w=1.7)=>{const s=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(s);}if(edge){c.strokeStyle=edge;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.stroke(s);}};const e=(x,y,rx,ry,fill,edge=ink,w=1.7)=>{c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}if(edge){c.strokeStyle=edge;c.lineWidth=w;c.stroke();}};return {p,e};}
@@ -133,6 +134,7 @@ export function drawBeast(c,r,a,f,n){
  else{p('M-56 119 Q-39 88 -18 106 Q0 127 16 101 Q32 83 18 60 Q5 35 25 26 Q46 23 48 47 Q61 86 32 114 Q6 143 -17 122 Q-39 102 -56 126Z',b);p('M-45 118 Q-25 98 -12 115 Q10 132 28 108',null,t,5);e(29,44,22,17,b);e(34,51,14,7,t);e(36,42,4,4,I);e(35,41,1.2,1.2,'#fff',null);}
  }else if(fam==='spiders'||fam==='insects'){
  for(let j=0;j<8;j++){const side=j<4?-1:1,i=j%4;c.save();c.scale(side,1);p('M12 '+(83+i*6)+' L'+(29+i*4)+' '+(69+i*7)+' '+(51+i*2)+' '+(105-i*5+walk)+' '+(47+i*2)+' '+(109-i*5+walk)+' '+(27+i*4)+' '+(78+i*7)+' 14 '+(91+i*6)+'Z',d);c.restore();}e(0,100,25,30,b);e(0,68,19,17,d);eyes(0,65,4);e(-8,91,7,10,h,null);if(v==='beetle'||v==='scarab')spike(0,58,22);if(v==='moth'){for(const side of [-1,1]){c.save();c.scale(side,1);p('M12 88 Q28 31 55 52 Q68 83 39 102 L15 107Z',t);c.restore();}}
+ }else if(fam==='fauna'){drawFauna({c,p,e,b,t,d,h,I,mix,walk,bob,attack,v,f});
  }else if(fam==='spirits'){p('M0 24 Q32 50 39 86 Q38 110 0 136 Q-38 111 -39 86 Q-32 50 0 24Z',b);e(0,80,24,29,t);eyes(0,80,5);}
  else{p('M-34 109 Q-42 77 -20 65 L-12 43 0 60 12 43 20 65 Q42 77 34 109 Q20 129 0 128 Q-20 129 -34 109Z',b);e(-12,78,11,6,h,null);eyes(0,99,6);}
  // Optional accessories overlap the upper silhouette rather than hovering.

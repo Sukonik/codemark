@@ -1,7 +1,7 @@
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import * as G from './state.js';
 import { registerSprite } from '../sprite-studio/generator.js';
-import { registerPeople, registerActor, registerMob } from './v6people.js';
+import { registerPeople, registerActor, registerMob, registerAnimal } from './v6people.js';
 import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makePerson, makeBuilding, makeCamp, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
@@ -151,6 +151,7 @@ export class WorldScene extends Phaser.Scene {
     this.lumenOrb = this.add.image(S.pos.x - 18, S.pos.y - 34, 'glow').setBlendMode('ADD').setScale(0.42).setDepth(6000);
     this.lumenCore = this.add.image(0, 0, 'spark').setDepth(6001);
     this.slimes = [];
+    this.fauna = []; this.buildFauna();                                    // v0.12.6: paper-cut farm and wild animals in the ranch, fields and woods
 
     // camera + darkness
     this.cameras.main.setBounds(0, 0, this.cols * T, this.rows * T).startFollow(this.player, true, 0.15, 0.15);
@@ -349,7 +350,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.saveAcc > 20000) { this.saveAcc = 0; G.autosave(); }
 
     this.updateResources(time);
-    this.updateSlimes(dt, time, delta);
+    this.updateSlimes(dt, time, delta); this.updateFauna(time, delta);
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
     this.updateFollowers(time);
     this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
@@ -362,10 +363,62 @@ export class WorldScene extends Phaser.Scene {
     const r = G.heroRecipe(); if (!r) return null;
     return registerActor(this, 'v6_hero_' + (++this.heroGen), r, G.D.sprites.px || 96);
   }
+  buildFauna() {
+    const A = G.D.sprites?.animals, Z = G.D.world.fauna; if (!A || !Z) return;
+    this.faunaKeys ||= {}; const count = {};
+    for (const z of Z) {
+      const spec = A[z.animal], def = G.animalDef(z.animal); if (!spec || !def) continue;
+      const k = this.faunaKeys[z.animal] ??= registerAnimal(this, z.animal, spec); if (!k) continue;
+      const rng = (() => { let a = 7919 * (z.rect[0] + z.rect[1]) + z.animal.length * 131; return () => (a = (a * 1664525 + 1013904223) >>> 0) / 4294967296; })();
+      for (let i = 0; i < z.max; i++) {
+        let x, y, ok = false;
+        for (let tries = 0; tries < 30 && !ok; tries++) { x = (z.rect[0] + rng() * (z.rect[2] - z.rect[0] + 1)) * T; y = (z.rect[1] + rng() * (z.rect[3] - z.rect[1] + 1)) * T; ok = this.free(x, y, 8, 6); }
+        if (!ok) continue;
+        const n = count[z.zone + z.animal] = (count[z.zone + z.animal] || 0) + 1, s = this.add.sprite(x, y, k, 'idle_0').setOrigin(0.5, 0.9).setScale(spec.size / spec.px); s.play(k + ':idle');
+        this.fauna.push({ uid: z.zone + ':' + z.animal + ':' + n, kind: z.animal, def, zone: z, spec, key: k, x, y, s, hp: def.hp || 1, dir: rng() * 6.28, turn: 0, pause: 0, flee: 0 });
+      }
+    }
+  }
+  updateFauna(time, delta) {
+    if (!this.fauna?.length) return;
+    const S = G.S, dt = Math.min(delta, 50) / 1000, vis = this.cameras.main.worldView;
+    for (const a of this.fauna) {
+      const near = a.x > vis.x - 80 && a.x < vis.right + 80 && a.y > vis.y - 80 && a.y < vis.bottom + 80; a.s.setVisible(near); if (!near) continue;
+      const d = Math.hypot(a.x - S.pos.x, a.y - S.pos.y); let vx = 0, vy = 0, sp = a.def.speed;
+      if (a.def.kind === 'wild' && d < (a.def.flee || 80)) { const an = Math.atan2(a.y - S.pos.y, a.x - S.pos.x); vx = Math.cos(an); vy = Math.sin(an); sp *= 2.4; }
+      else if (time < a.pause) { /* standing */ }
+      else { if (time > a.turn) { a.turn = time + 1200 + Math.random() * 2600; if (Math.random() < 0.4) { a.pause = time + 800 + Math.random() * 2400; } a.dir = Math.random() * 6.28; }
+        if (time >= a.pause) { vx = Math.cos(a.dir); vy = Math.sin(a.dir); } }
+      const r = a.zone.rect, px = a.x + vx * sp * dt, py = a.y + vy * sp * dt, inside = (x, y) => x > (r[0] - 3) * T && x < (r[2] + 4) * T && y > (r[1] - 3) * T && y < (r[3] + 4) * T;
+      if (vx || vy) { if (inside(px, py) && this.free(px, a.y, 8, 6) && !this.nearFlank(px, a.y)) a.x = px; else a.dir += 2.2; if (inside(a.x, py) && this.free(a.x, py, 8, 6) && !this.nearFlank(a.x, py)) a.y = py; else a.dir += 1.1; }
+      const mv = !!(vx || vy), want = a.key + ':' + (mv ? 'walk' : 'idle'); if (a.s.anims.currentAnim?.key !== want) a.s.play(want, true);
+      if (Math.abs(vx) > 0.05 && a.spec.face) a.s.setFlipX(vx * a.spec.face < 0);
+      a.s.setPosition(a.x, a.y).setDepth(a.y);
+    }
+  }
+  nearFlank(x, y) { return Math.hypot(x - G.S.pos.x, y - G.S.pos.y) < 14; }   // animals do not walk through you
+  useFauna(a) {
+    const S = G.S;
+    if (a.def.kind === 'farm') {
+      const why = G.tendWhy(a.uid, a.kind);
+      if (why) { this.float(a.x, a.y - 40, why, '#ddd'); return; }
+      const r = G.tendAnimal(a.uid, a.kind);
+      this.float(a.x, a.y - 40, r?.item ? `+${r.n} ${G.item(r.item).name}` : a.def.tend.verb === 'Pet' ? '♥' : 'nothing today', r?.item ? '#a9e08f' : '#ff9db4'); refreshHud(); return;
+    }
+    const w = G.equippedWeapon(), hit = G.weaponDamage(); this.cooldown = w.cooldown; this.player.setFlipX(a.x < S.pos.x);
+    a.hp -= hit.dmg; this.float(a.x, a.y - 30, '-' + hit.dmg, '#fff'); a.s.setTintFill(0xffffff); this.time.delayedCall(90, () => a.s.active && a.s.clearTint());
+    if (a.hp <= 0) {
+      const i = this.fauna.indexOf(a); if (i >= 0) this.fauna.splice(i, 1);
+      this.tweens.add({ targets: a.s, alpha: 0, scaleY: 0.2, duration: 240, onComplete: () => a.s.destroy() });
+      const drops = G.huntDrops(a.kind); this.float(a.x, a.y - 44, drops.map(d => `+${d.n} ${G.item(d.item).name}`).join(', ') || 'nothing', '#ffe08a');
+      if (a.def.stink) { this.float(S.pos.x, S.pos.y - 52, 'phew', '#9fe86a'); }
+      refreshHud();
+    }
+  }
   mobSprite(kind, x, y, fallbackKey, originY) {                            // v0.12.5: a v6 creature if the enemy has one, else the old sprite
     const spec = G.D.sprites?.mobs?.[kind]; this.mobKeys ||= {};
     const k = spec && (kind in this.mobKeys ? this.mobKeys[kind] : (this.mobKeys[kind] = registerMob(this, kind, spec)));
-    if (k) { const s = this.add.sprite(x, y, k, 'idle_0').setOrigin(0.5, originY); s.play(k + ':idle'); return { s, v6: k, base: spec.size / (spec.px || 96) }; }
+    if (k) { const s = this.add.sprite(x, y, k, 'idle_0').setOrigin(0.5, originY); s.play(k + ':idle'); return { s, v6: k, base: spec.size / (spec.px || 96), face: spec.face || 0 }; }
     return { s: this.add.image(x, y, fallbackKey).setOrigin(0.5, originY), v6: null, base: 1 };
   }
   applyLook() {
@@ -436,17 +489,17 @@ export class WorldScene extends Phaser.Scene {
       if (cfg.jungle && far > 1100) continue;
       if (this.free(x, y, 10, 8) && far > (cave ? 60 : sp.enemy === 'slime' ? 220 : 120) && !G.townOfTile(Math.floor(x / T), Math.floor(y / T))) {
         const key = cfg.sprite || (sp.enemy === 'troll' ? 'troll' : 'slime');
-        let s, base = 1, v6 = null;
-        const mv = this.mobSprite(sp.enemy, x, y, key, 0.9); if (mv.v6) { s = mv.s.setAlpha(0); base = mv.base; v6 = mv.v6; s.setScale(base); }
+        let s, base = 1, v6 = null, face = 0;
+        const mv = this.mobSprite(sp.enemy, x, y, key, 0.9); if (mv.v6) { s = mv.s.setAlpha(0); base = mv.base; v6 = mv.v6; face = mv.face; s.setScale(base); }
         else if (cfg.studio) { mv.s.destroy(); registerSprite(this, cfg.studio.key, cfg.studio.recipe); base = (cfg.studio.size || 42) / 96; s = this.add.sprite(x, y, cfg.studio.key, 'idle_0').setOrigin(0.5, 0.9).setScale(base).setAlpha(0); s.play(cfg.studio.key + ':idle'); }   // Sprite Studio art: animated, same collision and combat rules
         else { mv.s.destroy(); base = cfg.scale || 1; s = this.add.image(x, y, key).setOrigin(0.5, 0.9).setScale(base).setAlpha(0); }
         this.tweens.add({ targets: s, alpha: 1, duration: 500 });
-        this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, v6, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, base, hidden: !!cfg.ambush, packSide: Math.random() < 0.5 ? 1 : -1 });
+        this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, v6, face, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, base, hidden: !!cfg.ambush, packSide: Math.random() < 0.5 ? 1 : -1 });
         if (cfg.ambush) s.setAlpha(0.5);
         if (cfg.pack) for (let k = 0; k < 2 && n + 1 + k < sp.max; k++) {                              // hounds arrive in packs of three
           const px = x + (k ? 26 : -26), py = y + 10; if (!this.free(px, py, 10, 8)) continue;
           const m2 = this.mobSprite(sp.enemy, px, py, key, 0.9), s2 = m2.s;
-          this.slimes.push({ kind: sp.enemy, cfg, sp, x: px, y: py, s: s2, v6: m2.v6, base: m2.v6 ? m2.base : undefined, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, packSide: k ? -1 : 1 });
+          this.slimes.push({ kind: sp.enemy, cfg, sp, x: px, y: py, s: s2, v6: m2.v6, face: m2.face, base: m2.v6 ? m2.base : undefined, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, packSide: k ? -1 : 1 });
         }
         break;
       }
@@ -512,7 +565,7 @@ export class WorldScene extends Phaser.Scene {
       const gait = cfg.jungle && (vx || vy) && !sl.windUntil ? Math.abs(Math.sin(time / (cfg.big ? 190 : 120) + sl.x)) : 0;   // a hop when moving, a lean when charging
       const b = sl.base || 1;
       const ak = sl.v6 || (cfg.studio && cfg.studio.key);
-      if (ak) { const want = (vx || vy) && d > 18 && !stunned ? 'walk' : 'idle'; if (sl.anim !== want && time > (sl.atkUntil || 0)) { sl.anim = want; sl.s.play(ak + ':' + want, true); } if (sl.v6 && Math.abs(vx) > 1) sl.s.setFlipX(vx < 0); }
+      if (ak) { const want = (vx || vy) && d > 18 && !stunned ? 'walk' : 'idle'; if (sl.anim !== want && time > (sl.atkUntil || 0)) { sl.anim = want; sl.s.play(ak + ':' + want, true); } if (sl.v6 && sl.face && Math.abs(vx) > 1) sl.s.setFlipX(vx * sl.face < 0); }
       sl.s.setPosition(sl.x, sl.y - gait * (cfg.big ? 2 : 3)).setScale(b / squish, b * squish).setDepth(sl.y).setAngle(cfg.jungle ? (time < (sl.windUntil || 0) ? -6 : gait * 2 * Math.sign(vx || 1)) : 0);
       if (sl.dir !== undefined && vx) sl.s.setFlipX(vx < 0 && !!cfg.jungle);
       if (stunned) sl.s.setTint(0x8fb4ff); else if (time < (sl.windUntil || 0)) sl.s.setTint(0xffe9a0); else if (time < (sl.spookUntil || 0)) sl.s.setTint(0xfff0a0); else if (sl.s.isTinted) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); }
@@ -563,7 +616,7 @@ export class WorldScene extends Phaser.Scene {
       if (!this.freeWater(x, y, 14, 12)) continue;
       const sm = this.mobSprite(sp.enemy, x, y, cfg.sprite, cfg.big ? 0.8 : 0.85), s = sm.s.setAlpha(0); if (sm.v6) s.setScale(sm.base);
       this.tweens.add({ targets: s, alpha: 1, duration: 900 });
-      this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, v6: sm.v6, base: sm.v6 ? sm.base : undefined, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, sea: true, calmUntil: 0, provoked: false });
+      this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, v6: sm.v6, face: sm.face, base: sm.v6 ? sm.base : undefined, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, sea: true, calmUntil: 0, provoked: false });
       break;
     }
   }
@@ -662,6 +715,7 @@ export class WorldScene extends Phaser.Scene {
       if (sl.cfg.talk && !sl.provoked) consider({ kind: 'mermaid', ref: sl, label: 'Talk' }, dist(sl.x, sl.y), 70);
       else consider({ kind: 'slime', ref: sl, label: 'Attack' }, dist(sl.x, sl.y), Math.max(36, G.equippedWeapon().reach - 8));
     }
+    for (const a of this.fauna) consider({ kind: 'fauna', ref: a, label: a.def.kind === 'wild' ? 'Hunt' : (a.def.tend?.verb || 'Pet') }, dist(a.x, a.y), a.def.kind === 'wild' ? Math.max(34, G.equippedWeapon().reach - 8) : 40);
     for (const b of this.secrets) if (!G.secretFound(b.id)) consider({ kind: 'secret', ref: b, label: 'Open' }, dist(b.x * T + 16, b.y * T + 16), 46);
     if (this.sailing) { if (!best && this.landSpot()) best = { kind: 'land', label: 'Land', d: 0 }; }
     // Strangers must be met up close (TALK_FIRST). Once they are in your MarkBook the normal range applies (TALK_MET).
@@ -701,6 +755,7 @@ export class WorldScene extends Phaser.Scene {
     const t = this.target;
     this.cooldown = 380;
     if (t.kind === 'slime') { this.cooldown = G.equippedWeapon().cooldown; return this.swing2(t.ref); }
+    if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);
     if (t.kind === 'cache') return this.searchCache(t.ref);
     if (t.kind === 'res') return this.gather(t.ref);
@@ -1004,7 +1059,7 @@ export class WorldScene extends Phaser.Scene {
       for (let k = kids; k < cfg.summon.max && k < kids + 2; k++) {
         const kc = G.enemyDef(cfg.summon.kind), a = Math.random() * 6.28, kx = sl.x + Math.cos(a) * 60, ky = sl.y + Math.sin(a) * 40; if (!this.free(kx, ky, 10, 8)) continue;
         const km = this.mobSprite(cfg.summon.kind, kx, ky, kc.sprite, 0.9), ks = km.s;
-        this.slimes.push({ kind: cfg.summon.kind, cfg: kc, sp: { ...sl.sp, near: 0, max: 99, roam: 8, hours: null }, x: kx, y: ky, s: ks, v6: km.v6, hp: kc.hp, hitAt: 0, dir: 0, turn: 0, stunUntil: 0, tint: 0, base: km.v6 ? km.base : 1, summoner: sl, packSide: 1 });
+        this.slimes.push({ kind: cfg.summon.kind, cfg: kc, sp: { ...sl.sp, near: 0, max: 99, roam: 8, hours: null }, x: kx, y: ky, s: ks, v6: km.v6, face: km.face, hp: kc.hp, hitAt: 0, dir: 0, turn: 0, stunUntil: 0, tint: 0, base: km.v6 ? km.base : 1, summoner: sl, packSide: 1 });
       }
       this.float(sl.x, sl.y - 100, 'the Rot answers', '#c9f08a');
     }

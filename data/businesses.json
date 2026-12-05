@@ -1012,7 +1012,15 @@
     "grain",
     "gel",
     "ore",
-    "sea_salt"
+    "sea_salt",
+    "raw_meat",
+    "hide",
+    "fur",
+    "egg",
+    "milk",
+    "wool",
+    "feather",
+    "truffle"
    ],
    "sells": [
     {
