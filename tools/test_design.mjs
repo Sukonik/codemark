@@ -69,3 +69,12 @@ console.log('design, farm, horse, packs and gear ok');
   assert.equal(G.setSpellSlot(0, 'red.iceshot'), false, 'only learned spells'); assert.equal(G.setSpellSlot(9, 'white.mend'), false);
   const old = structuredClone(S2); old.magic.slots = undefined; delete old.magic.slots; old.rev = 6; const m = G.migrate(old); assert.equal(m.magic.slots.filter(Boolean).length, 3, 'old saves fill slots from known spells'); }
 for (const f of ['../index.html', '../m/index.html']) assert.ok(fs.readFileSync(new URL(f, import.meta.url), 'utf8').includes('id="spellBar"'), 'spell bar markup in ' + f);
+// ---- v0.12.9: rebindable spell keys and the magic wheel ----
+{ const ids = D.controls.actions.map(a => a.id); for (const id of ['spellwheel', 'spell1', 'spell2', 'spell3', 'spell4']) assert.ok(ids.includes(id), id);
+  assert.equal(D.controls.defaults.keys.spellwheel, 'KeyU'); assert.equal(D.controls.defaults.keys.spell1, 'Digit1');
+  G.setState(G.newState('T', 'H', crest)); const S3 = G.S; assert.equal(S3.controls.keys.spellwheel, 'KeyU');
+  const old = structuredClone(S3); delete old.controls.keys.spellwheel; delete old.controls.keys.spell1; old.controls.keys.build = 'KeyU'; old.rev = 7; const m = G.migrate(old);
+  assert.equal(m.controls.keys.spellwheel, '', 'a new action never steals a key'); assert.equal(m.controls.keys.build, 'KeyU'); assert.equal(m.controls.keys.spell1, 'Digit1');
+  S3.magic.entries.push('red.flamewheel', 'white.mend', 'red.iceshot', 'tech.patch'); for (const i of ['red.flamewheel', 'white.mend', 'red.iceshot', 'tech.patch']) G.learnSpell(i);
+  G.setSpellSlot(0, null); G.setSpellSlot(3, null); G.setSpellSlot(1, 'tech.patch'); S3.magic.active = 'red.iceshot';
+  const w = G.wheelSpells(); assert.equal(w[0], 'tech.patch'); assert.equal(w[1], 'red.iceshot', 'starred spells come first'); assert.equal(w.length, 4); assert.ok(w.includes('red.iceshot')); }

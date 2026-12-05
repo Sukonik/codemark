@@ -21,7 +21,7 @@ for (const a of cfg.actions) assert.ok(a.id in cfg.defaults.keys, 'default key f
 G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] }));
 for (const k of ['Space', 'Enter', 'Escape', 'KeyW']) assert.equal(C.setKey('magic', k).ok, false, k + ' refused');
 assert.equal(C.setKey('magic', 'KeyQ').ok, true); assert.equal(G.S.controls.keys.wheel, '', 'wheel lost Q to magic'); noDupes(G.S.controls.keys, 'after rebind');
-assert.equal(C.resolve('Space'), null); assert.equal(C.resolve('KeyU'), null); assert.match(C.hintText(), /Act: Space/); assert.match(C.hintText(), /Menu: Esc/); assert.doesNotMatch(C.hintText(), /Act: Space or E/);
+assert.equal(C.resolve('Space'), null); assert.equal(C.resolve('KeyJ'), null); assert.match(C.hintText(), /Act: Space/); assert.match(C.hintText(), /Menu: Esc/); assert.doesNotMatch(C.hintText(), /Act: Space or E/);
 
 // every old save loads with no duplicate or fixed keys, and the Bag is on I
 for (const f of readdirSync(new URL('./saves/', import.meta.url)).filter(f => f.endsWith('.json'))) {

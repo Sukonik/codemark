@@ -262,3 +262,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .qslot.full{border:1px solid var(--c)}.qslot .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#111;font-weight:800;font-size:13px;flex:none}
 .eqrow{display:inline-flex;gap:4px}.eqrow button{min-width:34px;padding:6px 0}
 .spellcard{flex-wrap:wrap}.spellcard .btns{width:100%;margin-top:4px}
+
+/* v0.12.9: magic wheel slices carry a school dot (red, white, black, tech) */
+.wheel-slice .spellimg{width:34px;height:34px;image-rendering:auto}
+.wheel-slice .dot{position:absolute;left:50%;bottom:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid #0b1410}
+.sb.wheelb{border-color:#ffffffaa;color:#fff}
