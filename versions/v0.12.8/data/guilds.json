@@ -1,0 +1,132 @@
+{
+ "note": "Canon-draft. Names, leaders and bases come from docs/lore/characters.json. Perks and fees are placeholders.",
+ "guilds": [
+  {
+   "id": "stonebound",
+   "name": "The Stonebound",
+   "kind": "trade",
+   "leader": "Orrin Slate",
+   "base": "Cairn",
+   "blurb": "Builders, masons and miners. They build roads, houses and bridges.",
+   "join": {
+    "gold": 120,
+    "skills": {
+     "mining": 2
+    },
+    "flag": "builderCharter",
+    "hint": "Talk to Orrin Slate first"
+   },
+   "perk": {
+    "buildDiscount": 0.2
+   },
+   "perkText": "20% off building materials",
+   "crest": "guild:stonebound"
+  },
+  {
+   "id": "redaxe",
+   "name": "The Red Axe",
+   "kind": "combat",
+   "weapon": "Axe",
+   "leader": "Tova Grimsdottir",
+   "base": "Cairn",
+   "blurb": "Woodcutters and miners who learned to fight with their tools.",
+   "join": {
+    "gold": 90,
+    "skills": {
+     "melee": 3
+    },
+    "flag": "redAxeTrial",
+    "hint": "Take Tova's trial first"
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield an axe (the Red Axe heals you as you strike)",
+   "crest": "combat:redaxe",
+   "weaponId": "red_axe",
+   "armoryLine": "Tova lifts the Red Axe off its pegs. \"Every member carries one. Yours has been waiting.\""
+  },
+  {
+   "id": "twinfangs",
+   "name": "The Twin Fangs",
+   "kind": "combat",
+   "weapon": "Dual blades",
+   "leader": "Kaia Marlowe",
+   "base": "Saltby",
+   "blurb": "Fast, dirty fighting learned on the docks.",
+   "join": {
+    "gold": 80,
+    "skills": {
+     "melee": 2
+    }
+   },
+   "perk": {
+    "doubleStrike": 0.15
+   },
+   "perkText": "15% extra chance to strike twice while you wield dual blades (Cyan Fangs can stun)",
+   "crest": "combat:twinfangs",
+   "weaponId": "cyan_fangs",
+   "armoryLine": "Kaia flips the Cyan Fangs across the counter, handle first. \"Don't drop them. They're faster than you.\""
+  },
+  {
+   "id": "wayfinders",
+   "name": "The Wayfinders",
+   "kind": "explorers",
+   "leader": "Ines Calloway",
+   "base": "Saltby",
+   "blurb": "They chart roads other people fear.",
+   "join": {
+    "gold": 60,
+    "discovered": [
+     "camp",
+     "saltby",
+     "cairn"
+    ],
+    "hint": "Visit Wayfarers' Rest, Saltby and Cairn first"
+   },
+   "perk": {},
+   "perkText": "Expedition maps arrive in a later update",
+   "crest": "guild:wayfinders"
+  },
+  {
+   "id": "ska_bards",
+   "name": "The Ska Bard Guild",
+   "kind": "bards",
+   "leader": "Maribel Riddim",
+   "base": "Port Marisol",
+   "blurb": "Horns, guitars and washboards. The guild teaches the off-beat, sells instruments, and sends bards to play for tips.",
+   "join": {
+    "gold": 80,
+    "skills": {},
+    "hint": "Open to anyone who can keep a beat"
+   },
+   "perk": {
+    "musicXp": 0.25
+   },
+   "perkText": "25% more Music XP",
+   "crest": "guild:ska_bards",
+   "stage": true
+  },
+  {
+   "id": "power_metal_bards",
+   "name": "The Power Metal Bard Guild",
+   "kind": "bards",
+   "leader": "Dagny Ironvoice",
+   "base": "Kingsreach",
+   "blurb": "Fast, loud and proud. The guild plays at the royal feasts and runs the Silver Lute Tournament with Rowan Valcrest. DRAFT guild.",
+   "join": {
+    "gold": 100,
+    "skills": {
+     "music": 1
+    },
+    "hint": "Needs a little Music skill and 100 gold"
+   },
+   "perk": {
+    "musicXp": 0.25
+   },
+   "perkText": "25% more Music XP",
+   "crest": "guild:power_metal_bards",
+   "stage": false
+  }
+ ]
+}
