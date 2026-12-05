@@ -36,11 +36,15 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
-**v0.12.10 Clean Cast** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.10/)) 2026-12-05. The cast button only casts. Choosing a spell is the job of the U wheel, so no control does two things.
+**v0.12.11 Magic, New UI, Responsive and 4K Scale Updates** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.11/) · [guide](#new-ui-and-4k-scale-v01211)) 2026-12-05. A clean touch screen where every button has one job, and controls that size to the display, from iPhone to iPad to laptop to 4K TV.
+
+<p align="center"><img src="docs/screenshots/v0.12.11/phone.jpg" alt="A clean phone screen" width="20%"> <img src="docs/screenshots/v0.12.11/ipad.jpg" alt="iPad" width="30%"> <img src="docs/screenshots/v0.12.11/tv-4k.jpg" alt="4K screen" width="40%"></p>
+
+**Previous: v0.12.10 Clean Cast** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.10/)) 2026-12-05. The cast button only casts. Choosing a spell is the job of the U wheel, so no control does two things.
 
 <p align="center"><img src="docs/screenshots/v0.12.9/cast-button.jpg" alt="The cast button" width="22%"></p>
 
-**Previous: v0.12.9 Magic Wheel** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.9/) · [guide](#magic-wheel-v0129)) 2026-12-05. Hold **U** for a wheel of every spell you have learned, with a white, red, black or tech dot per school. Keys 1 to 4 and the wheel key are rebindable, the on-screen spell buttons are now optional, and the cast button shows your spell: red fire, white sparkle, black diamond, or its own icon for ice, water, thunder, steel, healing and tech.
+**Earlier: v0.12.9 Magic Wheel** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.9/) · [guide](#magic-wheel-v0129)) 2026-12-05. Hold **U** for a wheel of every spell you have learned, with a white, red, black or tech dot per school. Keys 1 to 4 and the wheel key are rebindable, the on-screen spell buttons are now optional, and the cast button shows your spell: red fire, white sparkle, black diamond, or its own icon for ice, water, thunder, steel, healing and tech.
 
 <p align="center"><img src="docs/screenshots/v0.12.9/magic-wheel.jpg" alt="The magic wheel" width="45%"> <img src="docs/screenshots/v0.12.9/controls.jpg" alt="Rebindable spell keys in Controls" width="28%"> <img src="docs/screenshots/v0.12.9/clean-hud.jpg" alt="A clean screen" width="22%"></p>
 
@@ -65,7 +69,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.12.10) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.12.11) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.12.11** Magic, New UI, Responsive and 4K Scale Updates | 2026-12-05 | One job per touch button; white glass HUD; scales for laptop, 21 and 27 inch, and 4K TV screens. | [Play](https://sukonik.github.io/codemark/versions/v0.12.11/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.11/m/) | [source](https://github.com/Sukonik/codemark/commit/COMMIT) |
 | **v0.12.10** Clean Cast | 2026-12-05 | Cast button only casts; spell choice stays on the U wheel. | [Play](https://sukonik.github.io/codemark/versions/v0.12.10/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.10/m/) | [source](https://github.com/Sukonik/codemark/commit/ae70d96) |
 | **v0.12.9** Magic Wheel | 2026-12-05 | Magic wheel on U with school dots, rebindable spell keys, optional spell buttons. | [Play](https://sukonik.github.io/codemark/versions/v0.12.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.9/m/) | [source](https://github.com/Sukonik/codemark/commit/8db037f) |
 | **v0.12.8** Magic Quick Slots | 2026-12-05 | Equip learned spells to four quick slots, touch spell buttons, keys 1 to 4. | [Play](https://sukonik.github.io/codemark/versions/v0.12.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.8/m/) | [source](https://github.com/Sukonik/codemark/commit/ffef641) |
@@ -685,6 +690,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## New UI and 4K Scale (v0.12.11)
+
+DRAFT. On phones and iPads the right side holds only the weapon and cast buttons plus Act; the move stick is on the left and the menu on top. Bag, Quests and Skills are in the menu and the top-left icons. HUD buttons are white glass with their own icon shape, and each sits in its own section (house and quick icons top left, music top middle, clock and menu top right, move and spell wheel bottom left, weapon, cast and Act bottom right). The cast button only casts; the small wheel button (or **U**) picks a spell. **Screen sizes:** `js/uiscale.js` sets `data-ui`: *phone* and *tablet* (touch, fixed layouts), *laptop* (under 900 px tall, such as a 2015 MacBook Pro), *desktop* (21 inch, 1080p), *large* (27 inch, 1440p) and *tv* (4K and up). Desktop, large and tv scale the HUD and text from 1.1x to 3x. Add `?ui=2` to force a scale. No save changes.
+
 ## Magic Wheel (v0.12.9)
 
 DRAFT. Hold **U** to open the magic wheel (it works like the weapon wheel on Q): lean or press left and right to pick a spell, release to make it your **Z** spell. Every spell you have learned gets an icon, and the ring colour and dot show its school: white, red, black or tech. Spells you put in a quick slot are your **favorites**: they get a ★ and sit first on the wheel. **Keys 1 to 4** and the wheel key are listed in Menu > System > Controls and can be rebound; a new binding never takes a key you already use. The on-screen spell buttons are **off by default** (Settings > Spell buttons); a single small wheel button stays on screen for touch play. The round **cast button** (**Z** on a keyboard) casts your current spell and shows its icon: red fire by default, a white sparkle, a black diamond, or its own icon for ice, water, thunder, steel, healing and tech. It pulses when you cast, drains as the spell cools, dims when you lack mana, and shows the spell you just used for a moment. Save field: `prefs.spellButtons`, plus the new key actions filled into `controls.keys`. Fixture: `tools/saves/era17-v0127-design.json`.
@@ -859,7 +868,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.10). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.11). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

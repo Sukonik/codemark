@@ -4,10 +4,25 @@
    "version": "v0.12.11",
    "name": "Magic, New UI, Responsive and 4K Scale Updates",
    "date": "2026-12-05",
-   "commit": "4f8ebf4",
-   "summary": "",
-   "highlights": [],
-   "screenshots": []
+   "commit": "COMMIT",
+   "summary": "The magic update lands with a clean new touch UI that sizes to the display, from iPhone to iPad to laptop to 4K TV.",
+   "highlights": [
+    "Magic: a U wheel with school dots, favorite spells starred, rebindable spell keys, and a cast button that only casts and shows your spell",
+    "New UI: phones and iPads keep one job per button (move, act, weapon, cast, spell wheel, menu); white glass buttons with unique icons, each in its own screen section, no overlaps",
+    "Responsive: layouts checked on iPhone SE, iPhone, iPad, laptop, 21 inch and 27 inch screens",
+    "4K scale: desktop, large and TV screens grow the HUD and text up to 3x; add ?ui=2 to try a scale",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone.jpg",
+    "phone-se.jpg",
+    "ipad.jpg",
+    "laptop-1280.jpg",
+    "desktop-1080.jpg",
+    "large-1440.jpg",
+    "tv-4k.jpg"
+   ],
+   "mobile": true
   },
   {
    "version": "v0.12.10",
@@ -24,15 +39,6 @@
     "cast-button.jpg"
    ],
    "mobile": true
-  },
-  {
-   "version": "v0.12.10",
-   "name": "Clean Cast",
-   "date": "2026-12-05",
-   "commit": "8bc9dea",
-   "summary": "",
-   "highlights": [],
-   "screenshots": []
   },
   {
    "version": "v0.12.9",
@@ -311,15 +317,6 @@
    "mobile": true
   },
   {
-   "version": "v0.11.2",
-   "name": "Mobs 2",
-   "date": "2026-12-04",
-   "commit": "ec55d52",
-   "summary": "",
-   "highlights": [],
-   "screenshots": []
-  },
-  {
    "version": "v0.11.1",
    "name": "Royal Field Sprites",
    "date": "2026-12-04",
@@ -336,15 +333,6 @@
     "beasts.jpg"
    ],
    "mobile": true
-  },
-  {
-   "version": "v0.11.1",
-   "name": "Royal Field Sprites",
-   "date": "2026-12-04",
-   "commit": "2e87432",
-   "summary": "",
-   "highlights": [],
-   "screenshots": []
   },
   {
    "version": "v0.11",
@@ -368,15 +356,6 @@
     "jungle-phone.jpg"
    ],
    "mobile": true
-  },
-  {
-   "version": "v0.11",
-   "name": "The Gloomwild",
-   "date": "2026-12-04",
-   "commit": "17e600b",
-   "summary": "",
-   "highlights": [],
-   "screenshots": []
   },
   {
    "version": "v0.10.5",
