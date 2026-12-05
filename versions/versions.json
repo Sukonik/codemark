@@ -1,6 +1,15 @@
 {
  "versions": [
   {
+   "version": "v0.12.11",
+   "name": "Magic, New UI, Responsive and 4K Scale Updates",
+   "date": "2026-12-05",
+   "commit": "4f8ebf4",
+   "summary": "",
+   "highlights": [],
+   "screenshots": []
+  },
+  {
    "version": "v0.12.10",
    "name": "Clean Cast",
    "date": "2026-12-05",

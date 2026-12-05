@@ -122,7 +122,7 @@ button,.dialog,.sheet,#game{touch-action:manipulation}
   .creator-preview{position:static;padding-top:0}
   #crestPreview svg{width:200px}
 }
-.rb.castbtn{position:relative;color:var(--ic,#ffb36a);width:56px;height:56px}
+.rb.castbtn{position:relative;right:auto;bottom:auto;color:#fff;border-color:var(--ic,rgba(255,255,255,.55));width:56px;height:56px}
 .rb.castbtn[hidden]{display:none!important}
 .rb.castbtn span{font-size:11px;font-weight:700;color:#fff;margin-top:-3px}
 @media(min-width:700px) and (min-height:600px){.rb.castbtn{width:64px;height:64px}}
@@ -131,8 +131,12 @@ button,.dialog,.sheet,#game{touch-action:manipulation}
 .music-pad{background:var(--glass);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border-radius:24px}
 @media(max-width:640px){.music-pad{top:calc(100% + 8px);height:44px}.mp-btn{width:38px;height:38px}}
 
-.quick-icons{top:calc(78px + var(--sat))}
-@media(min-width:700px){.quick-icons{top:calc(112px + var(--sat));left:calc(20px + var(--sal));gap:12px}.quick-icons .qi{width:52px;height:52px}}
+.quick-icons{top:calc(100px + var(--sat))}
+@media(min-width:700px){.quick-icons{top:calc(132px + var(--sat));left:calc(20px + var(--sal));gap:12px}.quick-icons .qi{width:52px;height:52px}}
 
 .spellbar{right:auto;left:calc(12px + var(--sal));bottom:calc(250px + var(--sab));flex-direction:column-reverse}
 @media(max-width:480px){.sb{width:46px;height:46px}.spellbar{gap:6px}}
+
+/* v0.12.11: clean touch screen. Each button has one job: move, act, weapon, cast, spell wheel, menu. Bag, Quests and Skills live in the menu and the top-left icons. */
+.sidebtns .rb[data-tab]{display:none}
+@media(max-width:400px){#mpPrev,#mpNext{display:none}}
