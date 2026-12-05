@@ -4,7 +4,7 @@
    "version": "v0.12.11",
    "name": "Clean Touch",
    "date": "2026-12-05",
-   "commit": "COMMIT",
+   "commit": "81d514b",
    "summary": "A cleaner touch screen and controls that size to the display, from iPhone to iPad to laptop to 4K TV.",
    "highlights": [
     "Phone and iPad: each button has one job (move, act, weapon, cast, spell wheel, menu); the duplicate Bag, Quests and Skills buttons are gone from the touch screen",
