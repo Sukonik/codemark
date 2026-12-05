@@ -57,3 +57,8 @@ export function registerMob(scene, enemyId, spec) {
   const key = 'v6m_' + enemyId; if (scene.textures.exists(key)) return key;
   return registerActor(scene, key, spec.recipe, spec.px || 96, ['idle', 'walk', 'action']);
 }
+// v0.12.6: farm and wild animals, drawn the first time a zone needs them (idle and walk).
+export function registerAnimal(scene, id, spec) {
+  const key = 'v6a_' + id; if (scene.textures.exists(key)) return key;
+  return registerActor(scene, key, spec.recipe, spec.px || 96, ['idle', 'walk']);
+}

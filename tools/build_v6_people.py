@@ -28,13 +28,13 @@ HAND = {
     "quill": ("lean", "swept", "none", "tunic", "scroll", "soft", "#5a4a3a"),
     "dasha": ("athletic", "bob", "none", "leather", "lute", "angular", "#2a2a2a"),
     "voss": ("athletic", "braid", "none", "armor", "sword", "mature", "#6b6b72"),
-    "hob": ("broad", "buzz", "none", "apron", "tankard", "mature", "#5a4632"),
+    "hob": ("broad", "buzz", "none", "leather", "tankard", "mature", "#5a4632"),
     "wren_ashdown": ("athletic", "ponytail", "none", "apron", "hammer", "angular", "#3a2a22"),
     "pim": ("lean", "spiky", "none", "tunic", "satchel", "soft", "#8a5a2a"),
     "isaura": ("tall", "bob", "none", "armor", "spear", "mature", "#2e2e36"),
-    "odo": ("broad", "swept", "none", "apron", "tankard", "mature", "#6a4a2a"),
+    "odo": ("broad", "swept", "hat", "apron", "tankard", "mature", "#6a4a2a"),
     "ysolde": ("athletic", "braid", "none", "apron", "hammer", "angular", "#2a2a2e"),
-    "rennick": ("broad", "waves", "none", "apron", "tankard", "mature", "#7a4a2a"),
+    "rennick": ("broad", "spiky", "none", "apron", "tankard", "mature", "#7a4a2a"),
     "hartley": ("athletic", "ponytail", "none", "apron", "hammer", "angular", "#4a3a2a"),
     "dagny": ("athletic", "long", "none", "leather", "lute", "angular", "#3a2a4a"),
     "corin": ("lean", "swept", "hat", "apron", "basket", "soft", "#6a5a3a"),
@@ -99,10 +99,35 @@ MOBS = {"slime": ("Green Slime", 34), "orange_slime": ("Ember Slime", 36), "foam
         "grand_spider": ("Gloom Spider", 52), "vine_lurker": ("Forest Spider", 44), "green_monkey": ("Capuchin Scout", 38), "spider_monkey": ("Spider Monkey", 40),
         "jungle_centaur": ("Silverback", 60), "horned_beetle": ("Horn Beetle", 40), "black_bear": ("Snow Lynx", 52), "saber_cat": ("Sabre Cat", 50), "thornback_boar": ("Wild Boar", 46),
         "velociraptor": ("Cinder Drake", 52), "mire_crocodile": ("Venom Serpent", 54), "sea_serpent": ("Sea Serpent", 64), "kraken": ("Giant Kraken", 120), "rot_mother": ("Moss Golem", 110)}
+# v0.12.6: new paper-cut designs (sprite-studio/versions/v6/fauna.js) replace the stand-ins, and the farm and wild animals.
+def fauna_recipe(vid, name, primary, accent, seed):
+    r = json.loads(json.dumps(creatures["Gray Wolf"]))
+    r.update({"category": "fauna", "variant": vid, "name": name, "primary": primary, "accent": accent, "seed": seed, "palette": "fauna"})
+    r["preset"]["preset_name"] = "base_combatant_fauna_" + vid
+    return r
+NEW = {  # enemy id -> (variant, name, primary, accent, size)
+    "black_bear": ("black_bear", "Black Bear", "#4a3f44", "#c8a878", 54), "jungle_centaur": ("centaur", "Jungle Centaur", "#8a5a3a", "#2d2320", 64),
+    "mire_crocodile": ("crocodile", "Mire Crocodile", "#5a7a3a", "#e8dcc0", 66), "velociraptor": ("raptor", "Velociraptor", "#6a8a4a", "#c9a03a", 54),
+    "goober_goblin": ("goblin", "Goober Goblin", "#6c9a4a", "#7a5a3a", 36), "evil_pixy": ("pixy", "Evil Pixy", "#7a5ac8", "#ffe46a", 34),
+    "mossback_ogre": ("ogre", "Mossback Ogre", "#7a8a4a", "#5a6a3a", 70), "vine_lurker": ("vine", "Vine Lurker", "#5aa04a", "#c94a6a", 50),
+    "rot_mother": ("rot_mother", "The Rot Mother", "#6a7a3a", "#d8c84a", 110), "rot_hound": ("rot_hound", "Rot Hound", "#7a8a78", "#9ad050", 44),
+    "jungle_dog": ("dog", "Jungle Dog", "#b08a5a", "#6a4a2e", 40), "mermaid": ("mermaid", "Mermaid", "#2a8a9a", "#e8c0a0", 48)}
+FACE = {"wolves": -1, "beasts": -1, "marine": 1}                         # which way the old creature art looks (-1 left, 1 right, 0 front)
 mobs = {}
 for eid, (cname, size) in MOBS.items():
+    if eid in NEW: continue
     r = json.loads(json.dumps(creatures[cname])); r["name"] = cname
-    mobs[eid] = {"recipe": r, "size": size, "px": 128 if size >= 100 else 96}
+    mobs[eid] = {"recipe": r, "size": size, "px": 128 if size >= 100 else 96, "face": 0 if cname in ("Giant Kraken",) else FACE.get(r["category"], 0)}
+for eid, (vid, nm, pr, ac, size) in NEW.items():
+    mobs[eid] = {"recipe": fauna_recipe(vid, nm, pr, ac, zlib.crc32(eid.encode())), "size": size, "px": 128 if size >= 100 else 96, "face": 0 if vid in ("ogre", "goblin", "pixy", "vine", "rot_mother", "mermaid") else -1}
+archer = json.loads(json.dumps(out["hob"])); archer.update({"name": "Mire Archer", "seed": zlib.crc32(b"mire_archer"), "gender": "male", "body": "lean", "hairstyle": "swept", "headwear": "hat", "outfit": "leather", "prop": "bow", "face": "angular", "primary": "#4a6a3a", "accent": "#9a8a5a", "hair": "#2a2a2e", "skin": "#c98e69"})
+mobs["mire_archer"] = {"recipe": archer, "size": 44, "px": 96, "face": 0}
+animals = {}
+ANIMALS = [("sheep", "Sheep", "#f4efe4", "#3b3537", 40), ("cow", "Cow", "#f6f1e8", "#2f2d30", 52), ("pig", "Pig", "#f0a8b0", "#b86a74", 36), ("goat", "Goat", "#e8dcc8", "#cdbf9e", 42),
+           ("horse", "Horse", "#8a5a3a", "#2d2320", 62), ("hen", "Hen", "#f0e6d2", "#b8502a", 30), ("rooster", "Rooster", "#b8502a", "#2d6a4a", 30), ("duck", "Duck", "#f2ede0", "#c9b896", 30),
+           ("deer", "Deer", "#b88a5a", "#8a6a4a", 50), ("rabbit", "Rabbit", "#b8a58a", "#8a7a64", 30), ("mink", "Mink", "#4a3328", "#fff4e6", 32), ("skunk", "Skunk", "#2a2a2e", "#fff4e6", 32), ("fox", "Fox", "#d9742a", "#fff4e6", 40)]
+for aid, nm, pr, ac, size in ANIMALS:
+    animals[aid] = {"recipe": fauna_recipe(aid, nm, pr, ac, zlib.crc32(aid.encode())), "size": size, "px": 96, "face": -1}
 json.dump({"_note": "DRAFT. Sprite Studio v6 recipes for every person in the game (v0.12.3 PaperCraft People). Built by tools/build_v6_people.py from the v6 roster; edit the script, not this file.",
-           "px": 96, "size": 42, "hero": hero, "look": look, "lumen": lumen, "people": out, "mobs": mobs, "source": src}, open(root / "data/sprites.json", "w"), indent=1, ensure_ascii=False)
+           "px": 96, "size": 42, "hero": hero, "look": look, "lumen": lumen, "people": out, "mobs": mobs, "animals": animals, "source": src}, open(root / "data/sprites.json", "w"), indent=1, ensure_ascii=False)
 print("wrote data/sprites.json:", len(out), "people;", sum(1 for v in src.values() if v == "roster"), "from the roster")

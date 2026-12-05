@@ -431,6 +431,36 @@ MARCH_LAMPS = [[66, 203], [68, 203], [64, 206], [72, 206], [88, 205], [93, 202],
 MARCH_FIRES = [[100, 206]]
 
 
+
+# ---- v0.12.6 Paper Design: a ranch, farm fields and two woods in the calm Marches, home to the paper-cut animals ----
+frng = random.Random(126)
+for x in range(62, 147):                          # clear the scatter trees from the ranch and fields
+    for y in range(180, 197):
+        if g[y][x] in "TR" and not (97 <= x <= 102): g[y][x] = "."
+WOODS = [[58, 207, 76, 221], [124, 207, 149, 221]]
+for (x0, y0, x1, y1) in WOODS:
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            if g[y][x] == "." and frng.random() < 0.34: g[y][x] = "T"
+ranch_buildings = [
+    {"id": "hartfield_barn", "name": "Hartfield Ranch", "kind": "hall", "x": 63, "y": 181, "w": 6, "h": 4, "roof": "#8a4a3a", "door": [65, 185],
+     "keeper": "Ranch hand", "lines": ["Hartfield Ranch keeps sheep, cows, horses and goats. Walk up to one on your own land and tend it once a day.", "Own a plot first. The Royal Market in Kingsreach buys wool, milk and the rest."]},
+    {"id": "ashcombe_farmhouse", "name": "Ashcombe Fields", "kind": "hall", "x": 106, "y": 181, "w": 5, "h": 4, "roof": "#7a6a3a", "door": [108, 185],
+     "keeper": "Farmhand", "lines": ["Hens, roosters, ducks and pigs live in the Ashcombe Fields. Eggs, feathers and the odd truffle, if you own land and come by daily.", "The woods to the south are the Wardwood. Deer, rabbits, foxes, minks and skunks live there, and you may hunt them."]},
+]
+for b in ranch_buildings: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
+buildings += ranch_buildings
+FAUNA = [   # animals wander inside these rects (tiles). Farm animals are tended; wild ones can be hunted.
+    {"zone": "hartfield", "animal": "sheep", "rect": [64, 188, 94, 196], "max": 5}, {"zone": "hartfield", "animal": "cow", "rect": [64, 188, 94, 196], "max": 4},
+    {"zone": "hartfield", "animal": "horse", "rect": [64, 188, 94, 196], "max": 2}, {"zone": "hartfield", "animal": "goat", "rect": [64, 188, 94, 196], "max": 3},
+    {"zone": "ashcombe", "animal": "hen", "rect": [108, 188, 146, 196], "max": 6}, {"zone": "ashcombe", "animal": "rooster", "rect": [108, 188, 146, 196], "max": 2},
+    {"zone": "ashcombe", "animal": "duck", "rect": [108, 188, 146, 196], "max": 4}, {"zone": "ashcombe", "animal": "pig", "rect": [108, 188, 146, 196], "max": 4},
+    {"zone": "wardwood_w", "animal": "deer", "rect": [58, 207, 76, 221], "max": 3}, {"zone": "wardwood_w", "animal": "rabbit", "rect": [58, 207, 76, 221], "max": 5},
+    {"zone": "wardwood_w", "animal": "fox", "rect": [58, 207, 76, 221], "max": 2}, {"zone": "wardwood_w", "animal": "mink", "rect": [58, 207, 76, 221], "max": 2},
+    {"zone": "wardwood_e", "animal": "deer", "rect": [124, 207, 149, 221], "max": 3}, {"zone": "wardwood_e", "animal": "rabbit", "rect": [124, 207, 149, 221], "max": 5},
+    {"zone": "wardwood_e", "animal": "skunk", "rect": [124, 207, 149, 221], "max": 3}, {"zone": "wardwood_e", "animal": "fox", "rect": [124, 207, 149, 221], "max": 2},
+]
+
 # ---- v0.12.2 The Capital: Kingsreach (DRAFT name), a walled royal city south of Fort Dunmore, and the road to it ----
 EXT13 = 58
 for _ in range(EXT13):
@@ -513,6 +543,10 @@ world = {
         {"id": "alder_archive", "name": "The Alder Archive", "rect": [60, 196, 76, 210]},
         {"id": "kingsreach", "name": "Kingsreach", "rect": CAP},
         {"id": "fort_dunmore", "name": "Fort Dunmore", "rect": FORT},
+        {"id": "hartfield_ranch", "name": "Hartfield Ranch", "rect": [62, 180, 95, 197]},
+        {"id": "ashcombe_fields", "name": "Ashcombe Fields", "rect": [104, 180, 147, 197]},
+        {"id": "wardwood_west", "name": "The Wardwood", "rect": WOODS[0]},
+        {"id": "wardwood_east", "name": "The Wardwood", "rect": WOODS[1]},
         {"id": "marches", "name": "The Marches", "rect": MARCH},
         {"id": "gloomwilds", "name": "The Gloomwild", "rect": [GX0, GY0, GX1, GY1], "wild": True},   # wild: monsters may roam here
     ],
@@ -527,12 +561,13 @@ world = {
         "lagoon": [162, 34, 190, 46],
     },
     "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS],
+    "fauna": FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 58, 31], "max": 7},
         {"enemy": "orange_slime", "rect": [92, 37, 96, 43], "max": 3, "roam": 3},
         {"enemy": "rot_mother", "rect": ARENA, "max": 1, "roam": 2, "respawnMin": 720},   # the optional region boss, in her hollow in the Deep Rot
         {"enemy": "jellyspark_slime", "rect": [0, 0, 117, 143], "max": 2, "near": 640, "roam": 4, "respawnMin": 30},   # v0.11.3: an electric epic slime that turns up almost anywhere on land (never in a town)   # the hills road; they sometimes wander further
-        {"enemy": "slime", "rect": [62, 182, 146, 195], "max": 4, "near": 640, "roam": 3},   # v0.12: the Marches are calm, only a few weak slimes in the farm fields
+        {"enemy": "slime", "rect": [124, 207, 149, 221], "max": 2, "near": 640, "roam": 3},   # v0.12.6: the ranch and fields are mob-free now; two weak slimes stay in the east Wardwood
         {"enemy": "troll", "rect": [92, 36, 96, 49], "max": 1, "night": True, "cave": "troll_cave"},
         # the sea (v0.10): spawns happen on water only, and only while you are sailing nearby
         {"enemy": "foamy", "rect": [125, 3, 198, 74], "max": 6, "sea": True},

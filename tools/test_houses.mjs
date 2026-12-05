@@ -7,7 +7,7 @@ import { SOLID } from '../js/textures.js';
 import { normalizeRecipe } from '../sprite-studio/versions/v6/engine.js';
 
 const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
-G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'archive', 'sprites', 'houses', 'bards'].map(k => [k === 'businesses' ? 'biz' : k, rd(k)])));
+G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'archive', 'sprites', 'houses', 'bards', 'animals'].map(k => [k === 'businesses' ? 'biz' : k, rd(k)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'star', marks: [] };
 let S; const fresh = () => { G.setState(G.newState('Test', 'Hero', crest)); S = G.S; return S; };
@@ -51,7 +51,7 @@ assert.ok(G.S.flags.tourneyWon && G.S.gold > 500);
 const du = G.duetSetup('dagny'); assert.ok(du.bpm >= 160 && du.windowMs > 0);
 // ---- v6 mobs ----
 const enemies = new Set(W.spawns.map(s => s.enemy)); const M = D.sprites.mobs;
-for (const id of enemies) { if (['mermaid', 'mire_archer'].includes(id)) { assert.ok(!M[id], id + ' keeps its old sprite'); continue; } assert.ok(M[id], id + ' has a v6 creature'); const r = normalizeRecipe(M[id].recipe); assert.ok(r.version === 6 && r.preset.animation_frames.idle >= 1 && r.preset.animation_frames.walk >= 1 && r.preset.animation_frames.action >= 1, id); assert.ok(M[id].size >= 28 && M[id].size <= 130 && [96, 128].includes(M[id].px)); }
+for (const id of enemies) { assert.ok(M[id], id + ' has a v6 creature'); const r = normalizeRecipe(M[id].recipe); assert.ok(r.version === 6 && r.preset.animation_frames.idle >= 1 && r.preset.animation_frames.walk >= 1 && r.preset.animation_frames.action >= 1, id); assert.ok(M[id].size >= 28 && M[id].size <= 130 && [96, 128].includes(M[id].px)); }
 assert.ok(M.kraken.size >= 100 && M.rot_mother.size >= 100, 'bosses are big');
 assert.ok(!JSON.stringify([D.npcs, D.houses, D.guilds, D.bards]).includes('—'), 'no em dashes');
 console.log('House tests passed.');

@@ -74,6 +74,7 @@ function defaults() {
     invest: {},
     bestiary: {},
     gate: { tollUntil: 0, motherDown: 0, motherDrop: false },
+    animals: { tended: {} },
     look: { gender: 'male', hairstyle: '', hair: '', skin: '', body: '', headwear: '' },   // v0.12.4: how your hero looks (blank means the default for that gender)
     kingdom: { standing: 0 },            // v0.12.1: your standing in Aldermark (one number for now)
     gearOwned: [],
@@ -1113,6 +1114,30 @@ export function houseStatus() {
     const c = h.curse && { name: h.curse.name, text: h.curse.text, state: S.flags[h.curse.brokenFlag] ? 'broken' : S.flags[h.curse.rite] ? 'rite' : 'active' };
     return { id: h.id, name: h.name, crest: h.crest, honest: !!h.honest, who: h.who, quest: { title: q.title, hint: q.hint, state: S.flags[q.doneFlag] ? 'done' : S.flags[q.startFlag] && q.startFlag !== 'kingMet' ? 'active' : 'unseen' }, curse: c };
   });
+}
+// v0.12.6 animals: farm animals are tended once a day on your own land; wild ones can be hunted. Data in data/animals.json.
+export const animalDef = id => D.animals?.animals?.[id];
+export const ownsLand = () => Object.keys(S.land?.plots || {}).length > 0;
+export function tendWhy(uid, species) {
+  const a = animalDef(species); if (!a || a.kind !== 'farm') return 'Not a farm animal';
+  if (D.animals.landNeeded && !ownsLand()) return 'Own a plot of land first';
+  if ((S.animals.tended[uid] || 0) >= S.time.day) return 'Already tended today';
+  return '';
+}
+export function tendAnimal(uid, species) {
+  if (tendWhy(uid, species)) return null;
+  const a = animalDef(species), t = a.tend; S.animals.tended[uid] = S.time.day;
+  addXp('farming', 3);
+  let got = null;
+  if (t.item && (t.chance === undefined || Math.random() < t.chance)) { give(t.item, t.n); got = { item: t.item, n: t.n }; logEvent(`Tended a ${a.name.toLowerCase()}: +${t.n} ${item(t.item)?.name || t.item}`); }
+  emit('inv'); checkDeeds(); autosave(); return got || { item: null, n: 0 };
+}
+export function huntDrops(species) {
+  const a = animalDef(species), out = [];
+  for (const dr of a?.drops || []) if (dr.chance === undefined || Math.random() < dr.chance) { give(dr.item, dr.n); out.push({ item: dr.item, n: dr.n }); }
+  S.stats.kills[species] = (S.stats.kills[species] || 0) + 1; addXp('melee', 2);
+  if (out.length) logEvent(`Hunted a ${a.name.toLowerCase()}`);
+  emit('inv'); checkDeeds(); autosave(); return out;
 }
 export function setLumenHuman(on) { S.familiar.human = !!on; emit('lumenform'); autosave(); return S.familiar.human; }
 export const quest = id => D.quests.quests.find(q => q.id === id);

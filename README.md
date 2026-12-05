@@ -36,7 +36,10 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
-**v0.12.5 Houses, Curses and v6 Mobs** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.5/) · [guide](#houses-curses-and-v6-mobs-v0125) · [plan](docs/plans/v0.12-kingdom-1-aldermark.md)). Help the six houses of Aldermark, break two bloodline curses, win the Silver Lute, and meet mobs drawn in the new paper-cut style. Hard refresh if you still see an older build. Earlier: [v0.12.4 Kinship and Romance](#kinship-and-romance-v0124).
+**v0.12.6 Paper Design: Mobs and Animals** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.6/) · [guide](#paper-design-mobs-and-animals-v0126) · [plan](docs/plans/v0.12.6-paper-design.md)). Every mob has its own paper-cut design, and sheep, cows, deer, foxes and more now live in the Marches. Hard refresh if you still see an older build. Next: v0.12.6.1 Farms and Agriculture, then v0.12.6.2 Horses and Followers. Earlier: [v0.12.5](#houses-curses-and-v6-mobs-v0125), [v0.12.4](#kinship-and-romance-v0124).
+
+<p align="center"><img src="docs/screenshots/v0.12.6/bestiary.jpg" alt="The paper-cut bestiary: farm animals, wild animals and every new mob design" width="92%"></p>
+<p align="center"><img src="docs/screenshots/v0.12.6/ranch-desktop.jpg" alt="Cows, goats and a horse at Hartfield Ranch" width="45%"> <img src="docs/screenshots/v0.12.6/wardwood-desktop.jpg" alt="Deer, rabbits and a mink in the Wardwood" width="45%"></p>
 
 ## Versions
 
@@ -46,7 +49,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.12.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.12.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.12.6** Paper Design: Mobs and Animals | 2026-12-05 | Every mob has its own paper-cut design, and 13 farm and wild animals live in a new ranch, fields and woods; tend them and hunt the wild ones | [Play](https://sukonik.github.io/codemark/versions/v0.12.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.6/m/) | [2c9c2af](https://github.com/Sukonik/codemark/tree/2c9c2af) |
 | **v0.12.5** Houses, Curses and v6 Mobs | 2026-12-04 | Six noble houses with one favour each, two breakable bloodline curses, the Power Metal Bard Guild and Silver Lute Tournament, and every mob redrawn as a Sprite Studio v6 creature | [Play](https://sukonik.github.io/codemark/versions/v0.12.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.5/m/) | [2513286](https://github.com/Sukonik/codemark/tree/2513286) |
 | **v0.12.4** Kinship and Romance | 2026-12-04 | Your hero (Sunblade male or female, no sword, customizable in Profile) and Lumen's human form on Sprite Studio v6, plus the Valcrest court's first kinship and courtship arcs | [Play](https://sukonik.github.io/codemark/versions/v0.12.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.4/m/) | [4222bc7](https://github.com/Sukonik/codemark/tree/4222bc7) |
 | **v0.12.3** Knights & PaperCraft People | 2026-12-04 | The Order of the Oath and the Silver Edge, knighthood by drill, duel and oath ward, and all 63 people redrawn paper-cut with Sprite Studio v6 (men more masculine, women more feminine) | [Play](https://sukonik.github.io/codemark/versions/v0.12.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.3/m/) | [9c1c246](https://github.com/Sukonik/codemark/tree/9c1c246) |
@@ -78,6 +82,14 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.12.6 · Paper Design: Mobs and Animals
+
+<table><tr>
+<td><img src="docs/screenshots/v0.12.6/bestiary.jpg" alt="The paper-cut bestiary" width="520"></td>
+<td><img src="docs/screenshots/v0.12.6/ranch-desktop.jpg" alt="Hartfield Ranch" width="240"></td>
+<td><img src="docs/screenshots/v0.12.6/wardwood-desktop.jpg" alt="The Wardwood" width="240"></td>
+</tr></table>
 
 ### v0.12.5 · Houses, Curses and v6 Mobs
 
@@ -645,6 +657,18 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Paper Design: Mobs and Animals (v0.12.6)
+
+All names, numbers and lore are DRAFT until Nate reviews them. This is the first of three slices in the [v0.12.6 plan](docs/plans/v0.12.6-paper-design.md).
+
+- **The sweep.** The 11 mobs that used a stand-in creature (and the mermaid) have their own paper-cut designs now, drawn in code in `sprite-studio/versions/v6/fauna.js`: black bear, jungle centaur, mire crocodile, velociraptor, goober goblin, evil pixy, mossback ogre, vine lurker, rot hound, jungle dog and the Rot Mother. The Mire Archer is a v6 person with a bow. Creatures now turn to face the way they move. Combat rules are unchanged.
+- **Animals.** Farm animals: sheep, cows, pigs, goats, horses, hens, roosters and ducks. Wild animals: deer, rabbits, minks, skunks and foxes. Data in `data/animals.json`; art in `data/sprites.json` (built by `tools/build_v6_people.py`).
+- **New places in the Marches.** **Hartfield Ranch** (sheep, cows, goats, horses), **Ashcombe Fields** (hens, roosters, ducks, pigs) and the two **Wardwood** forests (deer, rabbits, minks, skunks, foxes). The ranch and fields have no hostile mobs; the east Wardwood keeps two weak slimes.
+- **Tending.** Walk up to a farm animal and press Act. On **your own land** you can tend each animal once a day: wool, milk, eggs, feathers or an occasional truffle, plus a little Farming xp. Own a plot first (Menu > World > Land).
+- **Hunting.** Wild animals flee when you get close. Hit them with your equipped weapon for meat, hide and pelts. The **Royal Market** in Kingsreach buys all of these.
+- **Saves.** One new field, `animals` (when you last tended each animal), filled into old saves on load. Fixture: `tools/saves/era15-v0125-houses.json`.
+- **Still coming.** v0.12.6.1 Farms and Agriculture (crops, grain, vegetables, fruit) and v0.12.6.2 Horses and Followers (riding, a named horse as a kin follower, more followers). Horses are tendable now but cannot be ridden yet.
+
 ## Houses, Curses and v6 Mobs (v0.12.5)
 
 All names, numbers and lore are DRAFT until Nate reviews them.
@@ -783,7 +807,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.6). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -797,7 +821,7 @@ The [playable versions page](https://sukonik.github.io/codemark/versions/) recor
 | v0.10 | Secret Treasure, Bards, Music, Islands and Boats | Purple secret boxes (1 to 2 per region) with secret weapons, the Ska Bard Guild and a playable music stage, the Turquesa Sea's three islands, build and sail a small boat | Built: [v0.10 guide](docs/v0.10-guide.md), [plan](docs/plans/v0.10-treasure-bards-islands-boats.md) |
 | v0.11, v0.11.1 (sprites), v0.11.2, v0.11.3 (Studio sprites), v0.11.4 | The Gloomwild: the Toxic Jungle and Mobs 2 (one slice per release) | The Gloomwild, poison and spore hazards, six new mobs and a boss, buzzstone mining, a jungle road and a sea road to the first kingdom's gateway | Plan: [v0.11 plan](docs/plans/v0.11-toxic-jungle-mobs-2.md) |
 | v0.12 to v0.12.5 | Kingdom 1: Aldermark (one slice per release) | The gate opens (crest registration), the Marches and Fort Dunmore, the Alder Archive and crest law, the capital and land, knighthood, kinship and romance, houses and curses | Plan: [v0.12 plan](docs/plans/v0.12-kingdom-1-aldermark.md) |
-| v0.12.6 to v0.12.6.2 | Paper Design Update: mobs, animals, people, farms and agriculture, horses and followers (planned, three slices) | New v6 designs for stand-in mobs, farm and wild animals, ranch and farmland zones, a crop system, rideable and followable horses, more followers | Plan: [v0.12.6 plan](docs/plans/v0.12.6-paper-design.md) |
+| v0.12.6 to v0.12.6.2 | Paper Design Update: mobs, animals, people, farms and agriculture, horses and followers (v0.12.6 built, then v0.12.6.1 and v0.12.6.2 planned) | New v6 designs for stand-in mobs, farm and wild animals, ranch and farmland zones, a crop system, rideable and followable horses, more followers | Plan: [v0.12.6 plan](docs/plans/v0.12.6-paper-design.md) |
 | v1.0 | The Frontier | Cairn, gear, frontier progression and polish | [#7](https://github.com/Sukonik/codemark/pull/7) |
 | v1.1 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |
 
@@ -863,7 +887,7 @@ Generate original anime-inspired heroes and creatures, preview animations, save 
 
 [**Browse the resource library (Parts 1–5)**](docs/design-resource-library.md) · [UI and HUD](docs/design-resource-library.md#ui-ux-and-game-engine) · [Lighting and Lumen](docs/design-resource-library.md#lighting-shadows-and-lumen) · [Characters, assets and maps](docs/design-resource-library.md#part-2--characters-sprites-inventory-and-world-generation) · [Sprite generation](docs/design-resource-library.md#part-3--sprite-generation-category-and-production-pipeline) · [v4 monster and boss resources](docs/design-resource-library.md#part-4--monster-mob-and-boss-generation-studio-v4-candidates)
 
-A living collection of free/open-source libraries, asset directories, paid design references and experiments for optional refinement releases such as v0.11.1, v0.11.2, v0.11.3, and future v0.12.1 to v0.12.5. Review UI, UX, characters, mobs, animation, lighting, environments and performance in increments when useful, without displacing existing content milestones. Preserve the flatter, readable Royal UI and Phaser-based architecture.
+A living collection of free/open-source libraries, asset directories, paid design references and experiments for optional refinement releases such as v0.11.1, v0.11.2, v0.11.3, and future v0.12.1 to v0.12.6. Review UI, UX, characters, mobs, animation, lighting, environments and performance in increments when useful, without displacing existing content milestones. Preserve the flatter, readable Royal UI and Phaser-based architecture.
 
 Part 1 includes HUD/menu inspiration, Phaser, medieval asset directories and raycasting/visibility techniques. **PIXI Lights and Shadows** is a priority evaluation reference; **Illuminated** is another owner favorite for Lumen's LED-like light. Resources are not approved dependencies or assets: verify compatibility, licensing and performance before adoption. Part 2 catalogs character generators, sprites, procedural maps, dungeons, cities, biomes, equipment and regional art. Priority references include Tiny Swords (supplied pack inventoried; redistribution restricted), Anokolisa Pixel Crawler, SpriteCook and Three.js Procedural Dungeon. The OpenGameArt catalog is flagged for dedicated future parsing. More links will be added to the same library.
 

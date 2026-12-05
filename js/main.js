@@ -3,7 +3,7 @@ import * as G from './state.js';
 import { showTitle, startHud, closeSheet, offerShared, UI } from './ui.js';
 import { WorldScene } from './world.js';
 
-const FILES = { world: 'world', skills: 'skills', items: 'items', biz: 'businesses', crest: 'crest', quests: 'quests', npcs: 'npcs', familiar: 'familiar', magic: 'magic', alignment: 'alignment', controls: 'controls', addons: 'addons', land: 'land', guilds: 'guilds', weapons: 'weapons', buffs: 'buffs', archive: 'archive', houses: 'houses', sprites: 'sprites', enchant: 'enchant', gear: 'gear', chests: 'chests', followers: 'followers', music: 'music', boats: 'boats', bards: 'bards', treasure: 'treasure', sea: 'sea' };
+const FILES = { world: 'world', skills: 'skills', items: 'items', biz: 'businesses', crest: 'crest', quests: 'quests', npcs: 'npcs', familiar: 'familiar', magic: 'magic', alignment: 'alignment', controls: 'controls', addons: 'addons', land: 'land', guilds: 'guilds', weapons: 'weapons', buffs: 'buffs', archive: 'archive', houses: 'houses', animals: 'animals', sprites: 'sprites', enchant: 'enchant', gear: 'gear', chests: 'chests', followers: 'followers', music: 'music', boats: 'boats', bards: 'bards', treasure: 'treasure', sea: 'sea' };
 let game = null;
 
 async function loadData() {
