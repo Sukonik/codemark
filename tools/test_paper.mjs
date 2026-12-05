@@ -7,7 +7,7 @@ import { SOLID } from '../js/textures.js';
 import { normalizeRecipe, isHuman } from '../sprite-studio/versions/v6/engine.js';
 
 const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
-G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'archive', 'sprites', 'houses', 'bards', 'animals'].map(k => [k === 'businesses' ? 'biz' : k, rd(k)])));
+G.setData(Object.fromEntries(['world', 'skills', 'items', 'crops', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'archive', 'sprites', 'houses', 'bards', 'animals'].map(k => [k === 'businesses' ? 'biz' : k, rd(k)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'star', marks: [] };
 const fresh = () => { G.setState(G.newState('Test', 'Hero', crest)); return G.S; };
@@ -43,7 +43,7 @@ assert.equal(G.tendWhy(uid, 'hen'), 'Own a plot of land first'); G.S.land.plots.
 assert.equal(G.tendWhy(uid, 'hen'), ''); const r = G.tendAnimal(uid, 'hen'); assert.equal(r.item, 'egg'); assert.equal(G.S.inv.egg, 1); assert.equal(G.tendWhy(uid, 'hen'), 'Already tended today');
 G.S.time.day = 4; assert.equal(G.tendWhy(uid, 'hen'), ''); assert.equal(G.tendWhy('x', 'deer'), 'Not a farm animal');
 G.tendAnimal('hartfield:cow:1', 'cow'); assert.equal(G.S.inv.milk, 2);
-const drops = G.huntDrops('deer'); assert.ok(G.S.inv.raw_meat >= 2 && G.S.inv.hide >= 1 && drops.length === 2); assert.equal(G.S.stats.kills.deer, 1);
+const drops = G.huntDrops('deer'); assert.ok(G.S.inv.venison >= 2 && G.S.inv.hide >= 1 && drops.length >= 2); assert.equal(G.S.stats.kills.deer, 1);
 assert.ok(D.biz.shops.kingsreach_market.buys.includes('wool') && D.biz.shops.kingsreach_market.buys.includes('fur'), 'the Royal Market buys animal goods');
 // ---- old saves gain animals ----
 const old = JSON.parse(fs.readFileSync(new URL('./saves/era14-v0123-knights.json', import.meta.url), 'utf8')); G.setState(G.fromPacket(old)); assert.deepEqual(G.S.animals, { tended: {} });

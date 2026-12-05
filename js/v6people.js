@@ -9,8 +9,13 @@ function shrink(src, px) {                                  // halve in steps, s
     const h = document.createElement('canvas'); h.width = h.height = Math.round(cur.width / 2);
     const c = h.getContext('2d'); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(cur, 0, 0, h.width, h.height); cur = h;
   }
+  const t = document.createElement('canvas'); t.width = t.height = px;
+  const tc = t.getContext('2d'); tc.imageSmoothingEnabled = true; tc.imageSmoothingQuality = 'high'; tc.drawImage(cur, 0, 0, px, px);
+  // v0.12.7 paper finish: a little seeded grain on the sheets, then one soft cast shadow (light from the upper left), the same for every frame so nothing shimmers
+  tc.globalCompositeOperation = 'source-atop'; let sd = 12345; const rnd = () => (sd = (sd * 1664525 + 1013904223) >>> 0) / 4294967296;
+  for (let i = 0; i < px * px / 40; i++) { tc.fillStyle = rnd() < 0.5 ? 'rgba(255,255,255,.07)' : 'rgba(0,0,0,.06)'; tc.fillRect(rnd() * px, rnd() * px, 1, 1); }
   const o = document.createElement('canvas'); o.width = o.height = px;
-  const c = o.getContext('2d'); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(cur, 0, 0, px, px);
+  const c = o.getContext('2d'); c.shadowColor = 'rgba(20,12,4,.34)'; c.shadowBlur = px / 40; c.shadowOffsetX = px / 90; c.shadowOffsetY = px / 60; c.drawImage(t, 0, 0);
   return o;
 }
 

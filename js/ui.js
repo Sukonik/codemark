@@ -6,6 +6,7 @@ import * as C from './controls.js';
 import { runCommand } from './terminal.js';
 import { VERSION, VERSION_NAME, ARCHIVE, VERSIONS_URL } from './version.js';
 import { weaponIconURL } from './textures.js';
+import { itemIcon } from './itemart.js';
 import * as Music from './music.js';
 import { initPress, wireTabs, dialogOpen, dialogClose } from './royal.js';
 
@@ -125,6 +126,8 @@ export function startHud() {
   $('btnAction').onclick = () => UI.onAction && UI.onAction();
   $('btnCast').onclick = () => UI.onCast && UI.onCast();
   $('btnWeapon').onclick = () => openWheel();
+  document.querySelectorAll('[data-qi]').forEach(b => { b.onclick = () => openMenu(b.dataset.qi); });   // v0.12.7: backpack, weapons, magic
+  $('btnRide').onclick = () => UI.onRide && UI.onRide();
   $('sheetClose').onclick = closeSheet;
   $('sheet').onclick = e => { if (e.target.id === 'sheet') closeSheet(); };
   $('dialog').onclick = () => advanceDialog();
@@ -140,6 +143,7 @@ export function refreshHud() {
   $('hudGold').textContent = S.gold + ' gold';
   $('btnTerm').hidden = $('btnPhone').hidden = !G.hasJumpDrive();   // the JumpDrive wakes both
   refreshWeaponIcon();
+  { const r = $('btnRide'); if (r) { r.hidden = !G.horse(); r.classList.toggle('on', !!G.S.mounts?.riding); r.setAttribute('aria-pressed', !!G.S.mounts?.riding); } }
   refreshClock();
   refreshMana();
   refreshQuest();
@@ -404,7 +408,17 @@ function bindPhone(body) {
 }
 
 // ---------- Followers (F): up to four, one at a time, three commands ----------
+let packSel = null;
+function renderPack(id) {
+  const S = G.S, p = G.packOf(id), n = G.npcInfo(id), w = G.packWeapon(id), first = n.name.split(' ')[0];
+  const theirs = Object.entries(p.items).map(([k, c]) => { const it = G.item(k); return `<li class="row">${ico(it)}<span class="grow"><b>${esc(it.name)}</b><small>× ${c} · yours for ${G.packBuyPrice(k)} gold</small></span><button class="ghost" data-a="ptake" data-id="${id}" data-item="${k}">Take</button><button data-a="pbuy" data-id="${id}" data-item="${k}">Buy</button></li>`; }).join('');
+  const mine = Object.entries(S.inv).filter(([k, c]) => c > 0 && G.item(k) && !G.item(k).quest).map(([k, c]) => { const it = G.item(k); return `<li class="row">${ico(it)}<span class="grow"><b>${esc(it.name)}</b><small>× ${c} · they pay ${G.packSellPrice(k)}</small></span><button class="ghost" data-a="pgive" data-id="${id}" data-item="${k}">Give</button><button data-a="psell" data-id="${id}" data-item="${k}">Sell</button></li>`; }).join('');
+  return `<button class="ghost" data-a="pback" data-id="${id}">Back to followers</button><h3 class="section">${esc(n.name)}'s pack</h3><p>${w ? `Carries a ${esc(w.name)}, sheathed in the pack. It does not show on screen; ${esc(first)} draws it when a fight starts.` : 'Carries no weapon.'}</p>
+    <p><b>${p.gold} gold</b> in the pack. You have ${S.gold}. <button class="ghost" data-a="pgold" data-id="${id}" data-n="10">Give 10</button><button class="ghost" data-a="pgold" data-id="${id}" data-n="-10">Take 10</button></p>
+    <h3 class="section">In the pack</h3><ul class="list">${theirs || '<li class="row"><small>Nothing but the weapon.</small></li>'}</ul><h3 class="section">From your backpack</h3><ul class="list">${mine || '<li class="row"><small>Your backpack is empty.</small></li>'}</ul>`;
+}
 function renderFollowers() {
+  if (packSel && G.partyIds().includes(packSel)) return renderPack(packSel); packSel = null;
   const S = G.S, F = G.D.followers, party = G.partyIds(), dests = G.destinations();
   const cards = F.followers.map(def => {
     const n = G.npcInfo(def.id), m = S.markbook.met[def.id], act = party.includes(def.id), wait = G.waitingAt(def.id);
@@ -418,7 +432,7 @@ function renderFollowers() {
     h += '<div class="btns">';
     h += act ? `<button class="ghost" disabled>In your party</button>` : `<button class="primary" data-a="join" data-id="${def.id}" ${why ? 'disabled' : ''}>Join Party</button>`;
     h += `<select class="r-input" data-dest="${def.id}" aria-label="Property for ${esc(n.name)}" ${act ? '' : 'disabled'}>${dests.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button class="ghost" data-a="send" data-id="${def.id}" ${act ? '' : 'disabled'}>Send to Property</button>`;
-    h += `<button class="ghost" data-a="talk" data-id="${def.id}" ${act && G.followerTalk() !== 'never' ? '' : 'disabled'}>Talk</button><button class="ghost" data-a="dance" data-id="${def.id}" ${act ? '' : 'disabled'}>Dance</button><button class="ghost" data-a="book" data-id="${def.id}">MarkBook</button></div>`;
+    h += `<button class="ghost" data-a="talk" data-id="${def.id}" ${act && G.followerTalk() !== 'never' ? '' : 'disabled'}>Talk</button><button class="ghost" data-a="dance" data-id="${def.id}" ${act ? '' : 'disabled'}>Dance</button><button class="ghost" data-a="pack" data-id="${def.id}" ${act ? '' : 'disabled'}>Pack and trade</button><button class="ghost" data-a="book" data-id="${def.id}">MarkBook</button></div>`;
     if (!act && why && !wait) h += `<p class="note">${esc(why)}</p>`;
     // sealing and gifts (they must be with you)
     if (act) {
@@ -457,6 +471,11 @@ function bindFollowers(body) {
     const fs = e.target.closest('[data-fs]'); if (fs) { G.setFollowerSetting(fs.dataset.fs, fs.dataset.v); renderSheet(); return; }
     const b = e.target.closest('[data-a]'); if (!b) return;
     const id = b.dataset.id, a = b.dataset.a, name = G.npcInfo(id).name.split(' ')[0];
+    if (a === 'pack') { packSel = id; renderSheet(); return; }
+    if (a === 'pback') { packSel = null; renderSheet(); return; }
+    if (a === 'pgold' || a === 'ptake' || a === 'pgive' || a === 'pbuy' || a === 'psell') { const it = b.dataset.item, nn = +b.dataset.n || 0;
+      const r = a === 'pgold' ? (nn > 0 ? G.packGive(id, 'gold', nn) : G.packTake(id, 'gold', -nn)) : a === 'ptake' ? G.packTake(id, it) : a === 'pgive' ? G.packGive(id, it) : a === 'pbuy' ? G.packBuy(id, it) : G.packSell(id, it);
+      toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); return; }
     if (a === 'join') { if (G.joinParty(id)) toast(G.followerDef(id).join, 'good'); }
     else if (a === 'send') { const dest = body.querySelector(`[data-dest="${id}"]`).value; G.sendToProperty(id, dest); toast(`${name} will wait outside. Join Party when you are back.`); }
     else if (a === 'dance') { const why = UI.handlers.onDance(id); if (why) toast(why); else closeSheet(); }
@@ -564,6 +583,7 @@ export function hotkey(r) {
   if (r.id === 'music') return Music.toggle();
   if (r.id === 'build') return openConstruction();
   if (r.id === 'wheel') return openWheel();
+  if (r.id === 'ride') return UI.onRide && UI.onRide();
   if (r.id === 'enhance') return openEnhance();
   if (r.id === 'buffs') return openBuffs();
   if (r.id === 'slotK' || r.id === 'slotL') {
@@ -577,9 +597,11 @@ export function hotkey(r) {
 // Adding a page is one line here; hotkeys and openTab read this same list.
 const MENU = [
   { id: 'hero', label: 'Hero', pages: ['skills', 'crest', 'profile', 'music', 'lamp'] },
-  { id: 'gear', label: 'Gear', pages: ['bag', 'weapons', 'enh', 'buffs'] },
-  { id: 'world', label: 'World', pages: ['quests', 'land', 'guilds', 'houses', 'bestiary', 'log'] },
-  { id: 'people', label: 'People', pages: ['followers', 'companions', 'markbook'] },
+  { id: 'gear', label: 'Backpack', pages: ['bag', 'equip'] },
+  { id: 'arms', label: 'Weapons', pages: ['weapons', 'enh', 'buffs'] },
+  { id: 'spells', label: 'Magic', pages: ['magic'] },
+  { id: 'world', label: 'World', pages: ['quests', 'land', 'farm', 'guilds', 'houses', 'bestiary', 'log'] },
+  { id: 'people', label: 'People', pages: ['followers', 'horse', 'companions', 'markbook'] },
   { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
   { id: 'save', label: 'Save', pages: ['save'] },
   { id: 'system', label: 'System', pages: ['settings', 'controls', 'addons'] },
@@ -591,16 +613,20 @@ export function openMenu(active) {
     { id: 'skills', label: 'Skills', render: renderSkills },
     { id: 'crest', label: 'Crests', render: renderCrest },
     { id: 'profile', label: 'Profile', render: renderProfile, bind: bindProfile, on: jd },
-    { id: 'bag', label: 'Bag', render: renderBag, bind: bindBag },
+    { id: 'bag', label: 'Items', render: renderBag, bind: bindBag },
+    { id: 'equip', label: 'Gear', render: renderEquip, bind: bindEquip },
     { id: 'weapons', label: 'Weapons', render: renderWeapons, bind: bindWeapons },
+    { id: 'magic', label: 'Spells', render: renderMagic, bind: bindMagic },
     enhTab(), buffsTab(),
     { id: 'quests', label: 'Quests', render: renderQuests },
     { id: 'land', label: 'Land', render: renderLand, bind: bindLand },
+    { id: 'farm', label: 'Farm', render: renderFarm, bind: bindFarm, on: G.ownsLand() },
     { id: 'guilds', label: 'Guilds', render: renderGuilds },
     { id: 'houses', label: 'Houses', render: renderHouses },
     { id: 'bestiary', label: 'Bestiary', render: renderBestiary },
     { id: 'log', label: 'Log', render: renderLog },
     { id: 'followers', label: 'Followers', render: renderFollowers, bind: bindFollowers, on: G.followersOn() },
+    { id: 'horse', label: 'Horse', render: renderHorse, bind: bindHorse, on: !!G.horse() },
     { id: 'companions', label: 'Companions', render: renderCompanions, bind: bindCompanions, on: jd },
     { id: 'music', label: 'Music', render: renderMusic, bind: bindMusic },
     { id: 'lamp', label: 'Lamp', render: renderLamp, bind: bindLamp },
@@ -687,14 +713,6 @@ document.addEventListener('keydown', e => {
   refreshHint(); renderSheet();
 }, true);
 
-function bindBag(body) {
-  body.onclick = e => {
-    const eq = e.target.closest('[data-equip]');
-    if (eq) { G.equipWeapon(eq.dataset.equip === 'none' ? null : eq.dataset.equip); renderSheet(); return; }
-    const b = e.target.closest('[data-use]'); if (!b) return;
-    eatItem(b.dataset.use);
-  };
-}
 function renderSkills() {
   const by = {};
   G.D.skills.skills.forEach(s => (by[s.category] ||= []).push(s));
@@ -711,19 +729,114 @@ function weaponLine(w) {
   if (w.ranged) bits.push(`ranged (reach ${w.reach})`); else if (w.reach >= 62) bits.push('long reach');
   return bits.join(' · ');
 }
-function renderArms() {
-  const S = G.S, cur = G.equippedWeapon();
-  const rows = S.weapons.map(id => { const w = G.weaponDef(id); if (!w) return '';
-    return `<li class="row"><span class="dot" style="background:${w.color}"></span><span class="grow"><b>${esc(w.name)}</b><small>${esc(weaponLine(w))} · ${esc(w.blurb)}</small></span>${cur.id === id ? '<span class="tag-planned">Wielded</span>' : `<button data-equip="${id}">Equip</button>`}</li>`; }).join('');
-  const fists = `<li class="row"><span class="dot" style="background:#d9b38c"></span><span class="grow"><b>Fists</b><small>${esc(weaponLine(G.FISTS()))}</small></span>${cur.id === 'fists' ? '<span class="tag-planned">Wielded</span>' : '<button data-equip="none">Bare hands</button>'}</li>`;
-  return `<h3 class="section">Weapons</h3><ul class="list">${rows}${fists}</ul>${S.weapons.length ? '' : '<p class="note">Blacksmiths in Saltby and Cairn sell the weapons of the combat guilds.</p>'}<h3 class="section">Items</h3>`;
-}
+const CATS = [['food', 'Food and drink'], ['fruit', 'Fruit'], ['veg', 'Vegetables'], ['grain', 'Grain'], ['meat', 'Meat'], ['hide', 'Hides and fur'], ['fish', 'Fish'], ['animal', 'Farm goods'], ['material', 'Materials'], ['tool', 'Tools'], ['tech', 'Tech'], ['quest', 'Quest items'], ['other', 'Other']];
+const catOf = it => it.quest ? 'quest' : (it.cat === 'drink' ? 'food' : it.cat) || (it.use ? 'food' : 'material');
+const ico = it => `<img class="ico" alt="" src="${itemIcon(it)}">`;
 function renderBag() {
-  const rows = Object.entries(G.S.inv).map(([id, n]) => {
-    const it = G.item(id);
-    return `<li class="row"><span class="dot" style="background:${it.color}"></span><span class="grow"><b>${esc(it.name)}</b><small>${it.quest ? 'Quest item' : 'Worth ' + G.priceFor(id) + ' gold each'}</small></span><span class="num">× ${n}</span>${it.use ? `<button data-use="${id}">${esc(it.use.label || 'Use')}</button>` : ''}</li>`;
+  const S = G.S, by = {};
+  for (const [id, n] of Object.entries(S.inv)) { const it = G.item(id); if (!it || n < 1) continue; (by[catOf(it)] ||= []).push([it, n]); }
+  const open = S.prefs.bagOpen ?? null;
+  const html = CATS.filter(([c]) => by[c]).map(([c, label]) => {
+    const list = by[c].sort((a, b) => a[0].name.localeCompare(b[0].name)), total = list.reduce((t, [, n]) => t + n, 0);
+    return `<details class="cat" data-cat="${c}" ${open === null || open === c ? 'open' : ''}><summary>${label}<small>${list.length} kind${list.length === 1 ? '' : 's'} · ${total}</small></summary><ul class="list">${list.map(([it, n]) =>
+      `<li class="row">${ico(it)}<span class="grow"><b>${esc(it.name)}</b><small>${it.quest ? 'Quest item' : 'Worth ' + G.priceFor(it.id) + ' gold each'}${it.use?.heal ? ` · heals ${it.use.heal}` : ''}</small></span><span class="num">× ${n}</span>${it.use ? `<button data-use="${it.id}">${esc(it.use.label || 'Use')}</button>` : ''}</li>`).join('')}</ul></details>`;
   }).join('');
-  return renderArms() + (rows ? `<ul class="list">${rows}</ul>` : `<p class="empty">Nothing yet. Chop a tree or harvest some wheat.</p>`);
+  const k = id => C.keyLabel(S.controls.keys[id]);
+  return `<p class="note">Your backpack, sorted. Worn gear is on the Gear tab. Weapons have their own icon (the sword) and magic has the unicorn.</p>` + (html || `<p class="empty">Nothing yet. Chop a tree, harvest some wheat or plant a garden.</p>`);
+}
+function bindBag(body) {
+  body.onclick = e => {
+    const b = e.target.closest('[data-use]'); if (!b) return;
+    eatItem(b.dataset.use);
+  };
+}
+// ----- Gear: what you wear, by body part -----
+let eqOpen = null;
+const TIERS = () => G.D.weapons.tiers;
+function gearLine(g) {
+  const out = [];
+  if (g.defense) out.push(`blocks ${g.defense + G.enchantLevel(g.id) * (G.D.enchant?.per?.armor?.defense || 3)}%`);
+  for (const [k, v] of Object.entries(g.stat || {})) out.push(k === 'maxHp' ? `+${v} health` : k === 'damage' ? `+${v} damage` : k === 'filter' ? 'filters spore air' : `${k} ${v}`);
+  for (const sp of g.spells || []) out.push('teaches ' + (G.spell(sp)?.name || sp));
+  return out.join(' · ') || 'no bonus';
+}
+function renderEquip() {
+  const S = G.S, slots = G.gearSlots(), groups = [...new Set(slots.map(x => x.group))];
+  const own = G.D.gear.gear.filter(g => S.gearOwned.includes(g.id)).length, all = G.D.gear.gear.length;
+  const html = groups.map(gr => `<div class="slotgroup"><h4>${esc(gr)}</h4>` + slots.filter(x => x.group === gr).map(sl => {
+    const id = S.gear[sl.id], g = id && G.gearDef(id), t = g && TIERS()[g.tier || 'ok'];
+    const cands = S.gearOwned.map(G.gearDef).filter(c => c && (c.slot === sl.id || (c.slot === 'ring' && sl.ring)));
+    const pick = eqOpen === sl.id ? `<div class="pickrow">${cands.map(c => `<button class="${S.gear[sl.id] === c.id ? 'primary' : 'ghost'}" data-wear="${c.id}" data-into="${sl.id}">${esc(c.name)}</button>`).join('') || '<small>You do not own anything for this slot yet.</small>'}${g ? `<button class="ghost" data-unwear="${sl.id}">Take off</button>` : ''}</div>` : '';
+    return `<div class="slot ${g ? 'full' : ''}" ${g ? `style="--tier:${t.color}"` : ''}><span class="sl">${esc(sl.label)}</span><span class="grow">${g ? `<span class="dot" style="background:${g.color}"></span> <b>${esc(g.name)}</b>${g.tech ? ' <span class="tier-chip">Tech</span>' : ''}<br><small>${esc(gearLine(g))}</small>` : '<small>Empty</small>'}</span><button class="ghost" data-slot="${sl.id}" aria-expanded="${eqOpen === sl.id}">${cands.length ? 'Change' : 'View'}</button></div>${pick}`;
+  }).join('') + '</div>').join('');
+  return `<p>You own ${own} of ${all} pieces. Armor adds up across everything you wear (up to 80% blocked). Blacksmiths sell some; chests and kills drop the rest. Tech pieces are a 1% drop from kills.</p>${html}`;
+}
+function bindEquip(body) {
+  body.onclick = e => {
+    const el = e.target.closest('[data-slot],[data-wear],[data-unwear]'); if (!el) return;
+    if (el.dataset.slot) eqOpen = eqOpen === el.dataset.slot ? null : el.dataset.slot;
+    else if (el.dataset.wear) G.equipGear(el.dataset.wear, el.dataset.into);
+    else if (el.dataset.unwear) G.unequipGear(el.dataset.unwear);
+    refreshHud(); renderSheet();
+  };
+}
+// ----- Magic: the unicorn -----
+function renderMagic() {
+  const S = G.S, M = G.D.magic, known = S.magic.known, ent = S.magic.entries;
+  if (!ent.length) return `<p class="empty">You have not found any magic yet. Learn your first spell in the Terminal, at a shrine, or from a piece of old tech.</p>`;
+  const act = known.includes(S.magic.active) ? S.magic.active : known[0];
+  return `<p>Mana <b>${Math.floor(S.mana)}</b> of ${M.mana.max}. Your active spell is the one the cast button and ${C.keyLabel(S.controls.keys.magic)} use.</p>` +
+    M.schools.map(sc => { const list = M.spells.filter(sp => sp.school === sc.id && ent.includes(sp.id)); if (!list.length) return '';
+      return `<h3 class="section">${esc(sc.name)}</h3>` + list.map(sp => { const k = known.includes(sp.id);
+        return `<div class="spellcard"><span class="orbdot" style="background:${sc.color}"></span><span class="grow"><b>${esc(sp.name)}</b>${act === sp.id ? ' <span class="tag-planned">Active</span>' : ''}<br><small>${esc(sp.blurb || '')}<br>${sp.mana} mana · ${sp.cooldown}s cooldown${k ? '' : ' · not learned yet'}</small></span>${k ? `<span class="btns"><button class="ghost" data-sp="active" data-id="${sp.id}">Set active</button><button data-sp="cast" data-id="${sp.id}">Cast</button></span>` : `<button data-sp="learn" data-id="${sp.id}">Learn</button>`}</div>`; }).join(''); }).join('');
+}
+function bindMagic(body) {
+  body.onclick = e => {
+    const b = e.target.closest('[data-sp]'); if (!b) return; const id = b.dataset.id;
+    if (b.dataset.sp === 'active') { G.S.magic.active = id; toast(`${G.spell(id).name} is your active spell.`, 'good'); }
+    else if (b.dataset.sp === 'learn') { const r = G.learnSpell(id); toast(r === 'ok' ? `Learned ${G.spell(id).name}.` : 'You cannot learn that yet.', r === 'ok' ? 'good' : ''); }
+    else if (b.dataset.sp === 'cast') { closeSheet(); const lines = UI.cast ? UI.cast(id) : ['Not in the world right now.']; toast(lines[0] || '', ''); return; }
+    refreshHud(); renderSheet();
+  };
+}
+// ----- Farm: garden beds on your land -----
+function renderFarm() {
+  const S = G.S, C0 = G.D.crops, rows = G.beds(); if (!rows.length) return '<p class="empty">Buy a plot of land first.</p>';
+  const opts = C0.groups.map(g => `<optgroup label="${esc(g.label)}">${C0.crops.filter(c => c.group === g.id).map(c => `<option value="${c.id}">${esc(c.name)} · ${c.seed}g · ${c.days}d${c.regrow ? ' · regrows' : ''}</option>`).join('')}</optgroup>`).join('');
+  const byPlot = {}; rows.forEach(r => (byPlot[r.plot] ||= []).push(r));
+  const ready = rows.filter(r => G.bedReady(r.bed)).length;
+  return `<p>Farming level ${G.skillLevel('farming')}. Seeds cost gold and grow by the day. Fruit keeps giving after the first harvest.</p><div class="btns"><button class="primary" data-f="all" ${ready ? '' : 'disabled'}>Harvest all ready (${ready})</button></div>` +
+    Object.entries(byPlot).map(([plot, list]) => `<h3 class="section">${esc(G.plotDef(plot)?.name || plot)}</h3><ul class="list">${list.map(({ i, bed }) => {
+      if (!bed) return `<li class="row"><span class="grow"><b>Bed ${i + 1}</b><small>Empty</small></span><select class="r-input" data-sel="${plot}:${i}" aria-label="Crop for bed ${i + 1}">${opts}</select><button data-f="plant" data-plot="${plot}" data-i="${i}">Plant</button></li>`;
+      const c = G.cropDef(bed.crop), ok = G.bedReady(bed), left = G.bedDaysLeft(bed), pct = Math.round(100 * (1 - left / c.days));
+      return `<li class="row">${ico(G.item(c.id))}<span class="grow"><b>${esc(c.name)}</b><small>${ok ? 'Ready to harvest' : `${left} day${left === 1 ? '' : 's'} to go`}</small><div class="meter"><i style="width:${pct}%;background:#7fbf5a"></i></div></span>${ok ? `<button class="primary" data-f="harvest" data-plot="${plot}" data-i="${i}">Harvest</button>` : ''}</li>`; }).join('')}</ul>`).join('');
+}
+function bindFarm(body) {
+  body.onclick = e => {
+    const b = e.target.closest('[data-f]'); if (!b) return; let r;
+    if (b.dataset.f === 'plant') { const sel = body.querySelector(`[data-sel="${b.dataset.plot}:${b.dataset.i}"]`); r = G.plant(b.dataset.plot, +b.dataset.i, sel.value); }
+    else if (b.dataset.f === 'harvest') r = G.harvest(b.dataset.plot, +b.dataset.i);
+    else { const got = G.harvestAll(), t = Object.entries(got).map(([k, n]) => `${n} ${G.item(k).name}`).join(', '); r = { ok: !!t, msg: t ? 'Harvested ' + t : 'Nothing is ready.' }; }
+    toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet();
+  };
+}
+// ----- Horse -----
+function renderHorse() {
+  const S = G.S, h = G.horse(), cfg = G.horseCfg(); if (!h) return '<p class="empty">You have no horse. Own some land, then press the action button next to a horse at Hartfield Ranch.</p>';
+  const food = (cfg.likes || []).map(id => `<button class="ghost" data-h="feed" data-id="${id}" ${S.inv[id] > 0 ? '' : 'disabled'}>Feed ${esc(G.item(id)?.name || id)} (${S.inv[id] || 0})</button>`).join('');
+  return `<h3 class="section">${esc(h.name)}</h3><p>${G.horseKin() ? `${esc(h.name)} is kin. They follow you when you are on foot.` : `Feed ${esc(h.name)} carrots or oats to grow closer. At bond ${cfg.kinBond} they become kin and follow you.`}</p>
+    <div class="meter"><i style="width:${h.bond}%;background:#e5849b"></i></div><small>Bond ${h.bond}/100 · fed ${h.fed.day === S.time.day ? h.fed.n : 0}/${cfg.feedPerDay} today</small>
+    <div class="btns"><button class="primary" data-h="ride">${S.mounts.riding ? 'Get off' : 'Ride'} (${C.keyLabel(S.controls.keys.ride) || 'R'})</button>${food}</div><p class="note">Riding is ${cfg.rideSpeed}x your walking speed. You cannot ride on a boat.</p>
+    <form class="r-card" data-hform><label>Name <input class="r-input" id="hName" maxlength="16" value="${esc(h.name)}"></label> <button class="ghost" type="submit">Rename</button></form>`;
+}
+function bindHorse(body) {
+  body.onclick = e => {
+    const b = e.target.closest('[data-h]'); if (!b) return;
+    if (b.dataset.h === 'feed') { const r = G.feedHorse(b.dataset.id); toast(r.msg, r.ok ? 'good' : ''); }
+    else if (b.dataset.h === 'ride') { UI.onRide && UI.onRide(); }
+    refreshHud(); renderSheet();
+  };
+  body.onsubmit = e => { e.preventDefault(); if (G.renameHorse($('hName').value)) toast('Renamed.', 'good'); renderSheet(); };
 }
 // ---------- MarkBook: the people you have met ----------
 let mbSel = null;
@@ -1131,17 +1244,12 @@ function renderWeapons() {
     return `<h3 class="section">${esc(tiers[t].label)} weapons</h3><ul class="list">` + list.map(w => `<li class="row" style="--tier:${tiers[t].color}">${wIcon(w)}<span class="grow"><b>${esc(w.name)}</b><span class="tier-chip">${esc(tiers[t].label)}</span>${G.isNewWeapon(w.id) ? '<span class="tier-chip" style="background:#e8c15a">New</span>' : ''}<br><small>${esc(weaponStats(w))}${w.buff ? '<br>' + esc(G.buffName(typeof w.buff === 'string' ? { kind: w.buff } : w.buff) + ': ' + G.buffText(typeof w.buff === 'string' ? { kind: w.buff } : w.buff, G.enchantLevel(w.id))) : ''}</small></span><button class="fav ${S.favorites.includes(w.id) ? 'on' : ''}" data-fav="${w.id}" aria-label="Favorite ${esc(w.name)}">${S.favorites.includes(w.id) ? '★' : '☆'}</button>${cur.id === w.id ? '<span class="tag-planned">Wielded</span>' : `<button data-equip="${w.id}">Equip</button>`}</li>`).join('') + '</ul>';
   }).join('');
   const fists = `<ul class="list"><li class="row"><span class="grow"><b>Fists</b><small>${esc(weaponStats(G.FISTS()))}</small></span>${cur.id === 'fists' ? '<span class="tag-planned">Wielded</span>' : '<button data-equip="none">Bare hands</button>'}</li></ul>`;
-  const gear = ['armor', 'jewelry', 'mask'].map(slot => {
-    const own = S.gearOwned.map(G.gearDef).filter(g => g.slot === slot), on = S.gear[slot];
-    return `<h3 class="section">${{ armor: 'Armor', jewelry: 'Jewelry', mask: 'Mask' }[slot]}</h3>` + (own.length ? '<ul class="list">' + own.map(g => { const b = S.buffs[g.id], lv = G.enchantLevel(g.id);
-      return `<li class="row" style="--tier:${tiers[g.tier || 'ok'].color}"><span class="dot" style="background:${g.color}"></span><span class="grow"><b>${esc(g.name)}</b><span class="tier-chip">${esc(tiers[g.tier || 'ok'].label)}</span><br><small>${g.defense ? `blocks ${g.defense + lv * (G.D.enchant.per.armor.defense)}%` : g.stat.filter ? 'filters spore air, no poison from the haze' : Object.entries(g.stat).map(([s, n]) => `+${n + lv * G.D.enchant.per.jewelry.stat} ${s === 'maxHp' ? 'health' : s}`).join(', ')}${lv ? ` · +${lv}` : ''}${b ? '<br>' + esc(G.buffName(b) + ': ' + G.buffText(b, lv)) : ''}</small></span>${on === g.id ? `<button class="ghost" data-unwear="${slot}">Take off</button>` : `<button data-wear="${g.id}">Wear</button>`}</li>`; }).join('') + '</ul>' : '<p class="note">None yet. Armor is sold at forges; better pieces turn up in chests.</p>');
-  }).join('');
   const missing = order.map(t => {
     const list = G.weaponsOfTier(t, true).filter(w => !S.weapons.includes(w.id)); if (!list.length) return '';
     const src = w => w.source.kind === 'forge' ? `Sold at forges in Saltby and Cairn for ${w.price} gold` : w.source.kind === 'chest' ? 'Found in scattered chests (about 1 in 20)' : w.source.kind === 'quest' ? esc(w.source.hint || 'A romance quest reward') : w.source.kind === 'join' ? `Join ${esc(G.D.guilds.guilds.find(g => g.id === w.source.ref)?.name || 'its guild')}` : 'Dropped by slimes and trolls (rare)';
     return `<details class="find"><summary>${esc(tiers[t].label)} (${list.length} to find)</summary><ul class="list">${list.map(w => `<li class="row">${wIcon(w)}<span class="grow"><b>${esc(w.name)}</b><small>${src(w)}</small></span></li>`).join('')}</ul></details>`;
   }).join('');
-  return head + owned + fists + gear + `<h3 class="section">Find more weapons</h3>${missing}`;
+  return head + owned + fists + `<p class="note">What you wear is on the Backpack's Gear tab.</p><h3 class="section">Find more weapons</h3>${missing}`;
 }
 function bindWeapons(body) {
   body.onclick = e => {

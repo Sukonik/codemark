@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import * as G from '../js/state.js';
 
 const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
-G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
+G.setData(Object.fromEntries(['world', 'skills', 'items', 'crops', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 const fresh = () => { G.setState(G.newState('T', 'H', crest)); return G.S; };
@@ -56,7 +56,7 @@ S = fresh(); S.gold = 500; assert.equal(G.armorDefense(), 0); assert.equal(G.dam
 assert.equal(G.buyGear('padded_vest').ok, true); assert.equal(S.gear.armor, 'padded_vest'); assert.equal(G.armorDefense(), 10); assert.ok(S.buffs.padded_vest.kind);
 const kind0 = S.buffs.padded_vest.kind; G.giveGear('padded_vest'); assert.equal(S.buffs.padded_vest.kind, kind0, 'buff is rolled once');
 G.give('buzzstone', 5); G.enchant('padded_vest'); assert.equal(G.armorDefense(), 13);
-G.giveGear('silver_ring'); assert.equal(S.maxHp, 30, 'ring +10 health'); G.unequipGear('jewelry'); assert.equal(S.maxHp, 20);
+G.giveGear('silver_ring'); assert.equal(S.maxHp, 30, 'ring +10 health'); G.unequipGear('ring1'); assert.equal(S.maxHp, 20);
 
 // ---- chests: 2 per town, rolled once, 1 in 20 is a super weapon ----
 const W = D.world, perPlace = {}; for (const c of W.chests) { const p = W.places.find(p => c.x >= p.rect[0] && c.x <= p.rect[2] && c.y >= p.rect[1] && c.y <= p.rect[3])?.id; perPlace[p] = (perPlace[p] || 0) + 1; }
@@ -68,7 +68,7 @@ assert.ok(supers / N > 0.04 && supers / N < 0.06, `about 1 in 20 chests holds a 
 const r3 = seeded(5); for (let i = 0; i < 2000; i++) assert.ok(G.chestLoot(r3).tier !== 'epic' || true);
 
 // ---- drops: slimes about 1 kill in 10 at 40/55/5, the troll at 50/30/20 ----
-function sim(enemy, kills, seed) { S = fresh(); const r = seeded(seed), got = { n: 0, buzzstone: 0, ok: 0, epic: 0, super: 0 }; for (let i = 0; i < kills; i++) { const l = G.rollKillDrop(enemy, r); if (!l) continue; got.n++; if (l.kind === 'item') got.buzzstone++; else got[l.tier]++; } return got; }
+function sim(enemy, kills, seed) { S = fresh(); G.D.gear.techDrop = 0; const r = seeded(seed), got = { n: 0, buzzstone: 0, ok: 0, epic: 0, super: 0 }; for (let i = 0; i < kills; i++) { const l = G.rollKillDrop(enemy, r); if (!l) continue; got.n++; if (l.kind === 'item') got.buzzstone++; else got[l.tier]++; } return got; }
 let s = sim('slime', 50000, 1); assert.ok(s.n / 50000 > 0.09 && s.n / 50000 < 0.115, 'about 1 drop per 10 kills: ' + s.n / 50000);
 assert.ok(Math.abs(s.buzzstone / s.n - 0.40) < 0.03 && Math.abs(s.ok / s.n - 0.55) < 0.03 && Math.abs(s.epic / s.n - 0.05) < 0.02, 'slime split 40/55/5'); assert.equal(s.super, 0, 'super never drops');
 const o = sim('orange_slime', 30000, 2); assert.ok(o.n / 30000 > 0.09 && o.n / 30000 < 0.115, 'orange slimes drop like green ones');
@@ -118,3 +118,21 @@ G.countWeaponKill(null); G.countWeaponKill(undefined); assert.equal(Object.keys(
 // an old save gets the new counter filled in
 const old = JSON.parse(JSON.stringify(G.toPacket().state)); delete old.stats.weaponKills; G.setState(old); assert.deepEqual(G.S.stats.weaponKills, {}, 'old saves load with an empty weaponKills');
 console.log('Ranger balance and weapon badges ok');
+
+// ---- v0.12.7: tech pickups (1%), the full equipment screen, rings, spells from tech ----
+G.D.gear.techDrop = 0.01;
+{ S = fresh(); const r = seeded(11); let t = 0; const N = 40000; for (let i = 0; i < N; i++) { const l = G.rollKillDrop('slime', r); if (l?.tech) { t++; assert.equal(l.kind, 'gear'); assert.ok(G.gearDef(l.id).tech); } }
+  assert.ok(t / N > 0.007 && t / N < 0.013, 'tech drops about 1% of kills: ' + t / N); }
+S = fresh();
+for (const id of ['copper_ring', 'silver_ring', 'bone_ring', 'jade_ring', 'pearl_ring']) G.giveGear(id);
+assert.deepEqual(['ring1', 'ring2', 'ring3', 'ring4', 'ring5'].map(k => !!S.gear[k]), [true, true, true, true, true], 'five rings, one per slot');
+G.giveGear('garnet_ring'); assert.equal(Object.values(S.gear).filter(id => id === 'garnet_ring').length, 0, 'a sixth ring is owned but not auto-worn');
+G.equipGear('garnet_ring', 'ring3'); assert.equal(S.gear.ring3, 'garnet_ring');
+G.giveGear('iron_helm'); G.giveGear('sturdy_boots'); G.giveGear('iron_gauntlets'); G.giveGear('travelers_cape'); G.giveGear('quilted_vest');
+assert.equal(S.gear.head, 'iron_helm'); assert.equal(S.gear.feet, 'sturdy_boots'); assert.equal(G.armorDefense(), 8 + 3 + 6 + 2 + 12, 'defense adds up across slots');
+G.giveGear('usb_c_20'); assert.ok(S.magic.known.includes('tech.patch'), 'a USB drive teaches its spell'); assert.equal(S.gear.tech, 'usb_c_20');
+G.giveGear('laser_pointer'); assert.ok(S.magic.known.includes('tech.laser'));
+for (const g of D.gear.gear) { assert.ok(D.gear.slots.some(sl => sl.id === g.slot) || g.slot === 'ring', 'known slot for ' + g.id); for (const sp of g.spells || []) assert.ok(G.spell(sp), 'spell exists ' + sp); }
+// an old save with a ring in the jewelry slot moves it to ring 1
+{ const old = G.fromPacket ? null : null; const st = structuredClone(S); for (const k of Object.keys(st.gear)) st.gear[k] = null; st.gear.jewelry = 'copper_ring'; st.rev = 0; const m = G.migrate(st); assert.equal(m.gear.ring1, 'copper_ring'); assert.equal(m.gear.jewelry, null); assert.ok('ring5' in m.gear && 'tech' in m.gear && m.farm && m.mounts && m.followers.packs, 'new fields filled'); }
+console.log('tech, rings and slots ok');

@@ -5,7 +5,7 @@ import * as G from '../js/state.js';
 import * as M from '../js/music.js';
 
 const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
-G.setData(Object.fromEntries(['world', 'skills', 'items', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
+G.setData(Object.fromEntries(['world', 'skills', 'items', 'crops', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 const fresh = () => { G.setState(G.newState('T', 'H', crest)); return G.S; };
@@ -99,6 +99,6 @@ const kind = G.weaponDef('rumor_knife'); assert.ok(S.weapons.includes('rumor_kni
 // ---- saves: new fields on an old save; the respawn default ----
 const old = JSON.parse(JSON.stringify(G.toPacket())); const st = old.state || old; for (const k of ['boat', 'sea', 'music', 'respawn', 'secrets', 'bards']) delete st[k]; delete st.familiar.lamp; st.rev = 4;
 G.setState(G.migrate ? G.migrate(st) : st); S = G.S;
-assert.deepEqual(S.boat.owned, ['rowboat']); assert.equal(S.respawn, null); assert.equal(S.music.on, true); assert.deepEqual(S.secrets.found, {}); assert.equal(S.familiar.lamp.on, true); assert.equal(S.rev, 5);
+assert.deepEqual(S.boat.owned, ['rowboat']); assert.equal(S.respawn, null); assert.equal(S.music.on, true); assert.deepEqual(S.secrets.found, {}); assert.equal(S.familiar.lamp.on, true); assert.equal(S.rev, 6);
 
 console.log('Sea, boats, bards, music, lamp and treasure tests passed.');

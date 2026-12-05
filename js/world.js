@@ -14,6 +14,7 @@ export const TALK_FIRST = 26, TALK_MET = 42;   // pixels: about 0.8 tile for str
 const DROP_MS = 3 * 60 * 1000;   // a drop fades after three minutes (to test)
 const MIN_PER_SEC = 2;      // 1 real second = 2 game minutes; a day is 12 real minutes
 const SPEED = 128;
+const S0 = () => G.S;
 
 export class WorldScene extends Phaser.Scene {
   constructor() { super('world'); }
@@ -143,7 +144,7 @@ export class WorldScene extends Phaser.Scene {
       return { ...n, s: sp };
     });
     for (const n of this.npcs) { n.s.setDepth(n.s.y); }
-    for (const n of this.npcs) if (n.weapon && D.weapons?.weapons.some(w => w.id === n.weapon)) n.wpn = this.add.image(n.s.x + 15, n.s.y - 6, 'wpn_' + n.weapon).setOrigin(0.5, 0.9).setAngle(8).setDepth(n.s.y + 1);
+    // v0.12.7: weapons stay sheathed. Nothing floats beside people any more; a follower's weapon lives in their pack (Followers > Pack and trade).
     this.heroGen = 0; this.heroKey = this.buildHero();                                   // v0.12.4: the hero is a v6 paper-cut person too (the old sprite is the fallback)
     this.player = this.heroKey ? this.add.sprite(S.pos.x, S.pos.y, this.heroKey, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(D.sprites.size || 42, D.sprites.size || 42) : this.add.image(S.pos.x, S.pos.y, 'hero').setOrigin(0.5, 0.92);
     if (this.heroKey) this.player.play(this.heroKey + ':idle');
@@ -182,6 +183,7 @@ export class WorldScene extends Phaser.Scene {
     UI.onAction = () => this.act();
     UI.onCast = () => { if (!UI.busy()) this.castFirst(); };
     UI.cast = id => this.castSpell(id).lines;
+    UI.onRide = () => this.toggleRide();
     UI.handlers.onSleep = full => this.sleep(full);
     UI.handlers.onDock = dock => openDock(dock, { fish: () => { this.fishUntil = this.time.now + 90000; this.fish(); }, sail: d => this.startSail(d) });
     UI.handlers.onDance = id => this.dance(id);
@@ -328,7 +330,7 @@ export class WorldScene extends Phaser.Scene {
     if (m > 1) { vx /= m; vy /= m; }
     this.moving = m > 0.15;
     if (this.moving) {
-      const spd = SPEED * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1);
+      const spd = SPEED * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.sailing ? 1 : G.rideFactor());
       if (this.time.now >= this.webUntil) this.moveBody(S.pos, vx * spd * dt, vy * spd * dt);        // stuck in a web: you cannot walk
       if (Math.abs(vx) > 0.1) this.player.setFlipX(vx < 0);
     }
@@ -352,7 +354,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateResources(time);
     this.updateSlimes(dt, time, delta); this.updateFauna(time, delta);
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
-    this.updateFollowers(time);
+    this.updateFollowers(time); this.updateHorse(time);
     this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.syncSprites(time);
     this.updateDark();
@@ -399,6 +401,11 @@ export class WorldScene extends Phaser.Scene {
   nearFlank(x, y) { return Math.hypot(x - G.S.pos.x, y - G.S.pos.y) < 14; }   // animals do not walk through you
   useFauna(a) {
     const S = G.S;
+    if (a.def.kind === 'farm' && a.kind === 'horse' && !G.horse() && G.ownsLand()) {            // v0.12.7: adopt a horse (press twice to confirm)
+      const cost = G.horseCfg().adoptCost || 150;
+      if (this.adoptArm === a.uid && this.time.now < this.adoptUntil) { const r = G.adoptHorse(''); this.adoptArm = null; toast(r.msg, r.ok ? 'gold big' : ''); refreshHud(); return; }
+      this.adoptArm = a.uid; this.adoptUntil = this.time.now + 5000; this.float(a.x, a.y - 44, `Adopt for ${cost} gold? Press again`, '#ffe08a'); return;
+    }
     if (a.def.kind === 'farm') {
       const why = G.tendWhy(a.uid, a.kind);
       if (why) { this.float(a.x, a.y - 40, why, '#ddd'); return; }
@@ -435,7 +442,8 @@ export class WorldScene extends Phaser.Scene {
   }
   syncSprites(time) {
     const S = G.S, bob = this.moving ? Math.abs(Math.sin(time / 90)) * 2.5 : 0;
-    this.player.setPosition(S.pos.x, S.pos.y - bob).setDepth(S.pos.y);
+    const riding = !!(S.mounts.riding && S.mounts.horse && !this.sailing);
+    this.player.setPosition(S.pos.x, S.pos.y - bob - (riding ? 13 : 0)).setDepth(S.pos.y + (riding ? 1 : 0));
     let tx = S.pos.x + (this.player.flipX ? 13 : -13), ty = S.pos.y - 36 + Math.sin(time / 380) * 3;   // hovers close at the shoulder
     if (this.lumenH) {                                                   // human form: walks beside you, with the glow above their head
       const hx = S.pos.x + (this.player.flipX ? 30 : -30), L = this.lumenH; L.x += (hx - L.x) * 0.12; L.y += (S.pos.y + 3 - L.y) * 0.12;
@@ -1232,6 +1240,37 @@ export class WorldScene extends Phaser.Scene {
 
   // ---------- followers: they trail you, two of them fight, and nobody can die ----------
   // The point on your trail that is `dist` pixels of walking behind you.
+  // v0.12.7: your horse. Ride it for double speed; a kin horse trails you when you are on foot.
+  horseSprite() {
+    const A = G.D.sprites?.animals?.horse; if (!A) return null;
+    if (!this.horseS) {
+      this.faunaKeys ||= {}; const k = this.faunaKeys.horse ??= registerAnimal(this, 'horse', A); if (!k) return null;
+      this.horseS = this.add.sprite(S0().pos.x, S0().pos.y, k, 'idle_0').setOrigin(0.5, 0.9).setScale(A.size / A.px); this.horseS.play(k + ':idle'); this.horseS.hk = k; this.horseS.setVisible(false);
+    }
+    return this.horseS;
+  }
+  toggleRide() {
+    const S = G.S;
+    if (!G.horse()) return toast('You have no horse yet. Adopt one at Hartfield Ranch.');
+    if (this.sailing) return toast('You cannot ride on a boat.');
+    const on = G.setRiding(!S.mounts.riding); if (on) { const h = this.horseSprite(); if (h) h.setPosition(S.pos.x, S.pos.y); }
+    toast(on ? `You mount ${G.horse().name}. Double speed.` : `You step down from ${G.horse().name}.`, 'good'); refreshHud();
+  }
+  updateHorse(time) {
+    const S = G.S, h = G.horse(); if (!h) { if (this.horseS) this.horseS.setVisible(false); return; }
+    const sp = this.horseSprite(); if (!sp) return;
+    const riding = S.mounts.riding && !this.sailing, kin = G.horseKin();
+    if (riding) { sp.setPosition(S.pos.x, S.pos.y).setDepth(S.pos.y).setVisible(true); this.horseFace(sp, this.moving); }
+    else if (kin && !this.sailing) {
+      const p = this.trailAt((G.partyIds().length + 1.4) * G.followerGap()), dx = p.x - sp.x, dy = p.y + 6 - sp.y, d = Math.hypot(dx, dy), dt = Math.min(0.05, (time - (this.lastHt || time)) / 1000); this.lastHt = time;
+      const m = d > 5 ? Math.min(d, Math.min(128 * 2.1, d * 7) * dt) : 0; if (d > 400) sp.setPosition(S.pos.x, S.pos.y); else if (m) sp.setPosition(sp.x + dx / d * m, sp.y + dy / d * m);
+      sp.setDepth(sp.y).setVisible(true); if (m) sp.setFlipX(dx * -1 < 0); this.horseFace(sp, !!m);
+    } else sp.setVisible(false);
+  }
+  horseFace(sp, moving) {
+    const k = sp.hk + ':' + (moving ? 'walk' : 'idle'); if (sp.anims?.currentAnim?.key !== k) sp.play(k, true);
+    if (sp.visible && this.moving) { const vx = (this.keys.D.isDown || this.keys.RIGHT.isDown ? 1 : 0) - (this.keys.A.isDown || this.keys.LEFT.isDown ? 1 : 0) + UI.joy.x; if (Math.abs(vx) > 0.1) sp.setFlipX(vx > 0); }
+  }
   trailAt(dist) {
     const tr = this.trail; let rem = dist;
     for (let i = tr.length - 1; i > 0; i--) {
@@ -1313,7 +1352,7 @@ export class WorldScene extends Phaser.Scene {
     if (h.crit) this.float(n.s.x, n.s.y - 50, 'crit!', '#ffd36a');
     if (def.twin && best.hp > 0) this.time.delayedCall(120, () => { if (best.hp > 0) this.hurtSlime(best, G.followerDamage(n.id).dmg); });
     this.tweens.add({ targets: n.s, y: n.s.y - 4, duration: 80, yoyo: true });
-    if (n.wpn) this.tweens.add({ targets: n.wpn, angle: n.wpn.angle + 50, duration: 90, yoyo: true });
+    this.tweens.add({ targets: n.s, angle: n.s.flipX ? -9 : 9, duration: 90, yoyo: true });   // a quick lunge instead of a floating blade
   }
   // Followers chatter now and then with lines of their own (8 from the start, 4 more with kinship, 6 more with romance).
   followerBanter(n, def, time) {

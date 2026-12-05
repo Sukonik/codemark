@@ -36,7 +36,13 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
-**v0.12.6 Paper Design: Mobs and Animals** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.6/) · [guide](#paper-design-mobs-and-animals-v0126) · [plan](docs/plans/v0.12.6-paper-design.md)). Every mob has its own paper-cut design, and sheep, cows, deer, foxes and more now live in the Marches. Hard refresh if you still see an older build. Next: v0.12.6.1 Farms and Agriculture, then v0.12.6.2 Horses and Followers. Earlier: [v0.12.5](#houses-curses-and-v6-mobs-v0125), [v0.12.4](#kinship-and-romance-v0124).
+**v0.12.7 Design Skills and Drops** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.7/) · [guide](#design-skills-and-drops-v0127) · [plan](docs/plans/v0.12.7-design-drops.md)) 2026-12-05. Paper-cut finish on sprites, items, trees and water; gardens and a rideable horse; a full gear screen; tech drops; and followers that carry their weapons instead of floating them.
+
+<p align="center"><img src="docs/screenshots/v0.12.7/item-concepts.jpg" alt="Paper-cut item concepts: fruit, vegetables, meat, hides and fur" width="92%"></p>
+<p align="center"><img src="docs/screenshots/v0.12.7/ride-ranch.jpg" alt="Riding a horse at Hartfield Ranch" width="45%"> <img src="docs/screenshots/v0.12.7/world-paper.jpg" alt="Paper trees and water in Emberwell" width="45%"></p>
+<p align="center"><img src="docs/screenshots/v0.12.7/backpack-gear.jpg" alt="The gear screen" width="30%"> <img src="docs/screenshots/v0.12.7/farm.jpg" alt="Garden beds" width="30%"> <img src="docs/screenshots/v0.12.7/follower-pack.jpg" alt="A follower's pack" width="30%"></p>
+
+**Previous: v0.12.6 Paper Design: Mobs and Animals** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.6/) · [guide](#paper-design-mobs-and-animals-v0126) · [plan](docs/plans/v0.12.6-paper-design.md)). Every mob has its own paper-cut design, and sheep, cows, deer, foxes and more now live in the Marches. Hard refresh if you still see an older build. Next: v0.12.6.1 Farms and Agriculture, then v0.12.6.2 Horses and Followers. Earlier: [v0.12.5](#houses-curses-and-v6-mobs-v0125), [v0.12.4](#kinship-and-romance-v0124).
 
 <p align="center"><img src="docs/screenshots/v0.12.6/bestiary.jpg" alt="The paper-cut bestiary: farm animals, wild animals and every new mob design" width="92%"></p>
 <p align="center"><img src="docs/screenshots/v0.12.6/ranch-desktop.jpg" alt="Cows, goats and a horse at Hartfield Ranch" width="45%"> <img src="docs/screenshots/v0.12.6/wardwood-desktop.jpg" alt="Deer, rabbits and a mink in the Wardwood" width="45%"></p>
@@ -49,7 +55,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.12.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.12.7) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.12.7** Design Skills and Drops | 2026-12-05 | Paper finish on sprites, items, trees and water. Gardens, a rideable horse, a full gear screen, tech drops, follower packs. | [Play](https://sukonik.github.io/codemark/versions/v0.12.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.7/m/) | [source](https://github.com/Sukonik/codemark/commit/COMMIT) |
 | **v0.12.6** Paper Design: Mobs and Animals | 2026-12-05 | Every mob has its own paper-cut design, and 13 farm and wild animals live in a new ranch, fields and woods; tend them and hunt the wild ones | [Play](https://sukonik.github.io/codemark/versions/v0.12.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.6/m/) | [2c9c2af](https://github.com/Sukonik/codemark/tree/2c9c2af) |
 | **v0.12.5** Houses, Curses and v6 Mobs | 2026-12-04 | Six noble houses with one favour each, two breakable bloodline curses, the Power Metal Bard Guild and Silver Lute Tournament, and every mob redrawn as a Sprite Studio v6 creature | [Play](https://sukonik.github.io/codemark/versions/v0.12.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.5/m/) | [2513286](https://github.com/Sukonik/codemark/tree/2513286) |
 | **v0.12.4** Kinship and Romance | 2026-12-04 | Your hero (Sunblade male or female, no sword, customizable in Profile) and Lumen's human form on Sprite Studio v6, plus the Valcrest court's first kinship and courtship arcs | [Play](https://sukonik.github.io/codemark/versions/v0.12.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.4/m/) | [4222bc7](https://github.com/Sukonik/codemark/tree/4222bc7) |
@@ -82,6 +89,14 @@ your current house.
 The [versions page](https://sukonik.github.io/codemark/versions/) has the same list with screenshots for each release.
 
 ## Screenshots
+
+### v0.12.7 · Design Skills and Drops
+
+<table><tr>
+<td><img src="docs/screenshots/v0.12.7/item-concepts.jpg" alt="Item concepts" width="520"></td>
+<td><img src="docs/screenshots/v0.12.7/ride-ranch.jpg" alt="Riding" width="240"></td>
+<td><img src="docs/screenshots/v0.12.7/backpack-gear.jpg" alt="Gear screen" width="240"></td>
+</tr></table>
 
 ### v0.12.6 · Paper Design: Mobs and Animals
 
@@ -657,6 +672,22 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Design Skills and Drops (v0.12.7)
+
+All names, numbers and lore are DRAFT until Nate reviews them. This build folds the planned v0.12.6.1, v0.12.6.2 and v0.12.6.3 slices into one release. Plan: [docs/plans/v0.12.7-design-drops.md](docs/plans/v0.12.7-design-drops.md). The project skill `codemark-papercut` (in `.claude/skills/`) holds the paper-cut drawing rules.
+
+- **Quick icons.** Top left, under your house panel: a backpack, a sword and a unicorn (plus a horse when you own one). They open the Backpack, Weapons and Magic pages of the menu. The old hotkeys still work.
+- **Backpack.** *Items* is sorted into Food, Fruit, Vegetables, Grain, Meat, Hides and fur, Fish, Farm goods, Materials, Tools, Tech and Quest items, each with a paper-cut icon. *Gear* lists every slot by body part: hat, crown, mask, visor or spectacles, neck, armor, pauldrons, armlets, cape, gloves, **five rings**, boots, watch or arm band, charm, special protection (you choose) and tech. Armor adds up across everything worn (up to 80%).
+- **Weapons** is its own page now (Weapons, Enhance, Buffs). **Magic** lists your spells by school with Set active and Cast.
+- **Tech pickups.** About 1% of kills drop a piece of old tech: visor, data spectacles, smartwatch, modern watch, laser pointer, or a USB-C drive (2.0, 3.0, 3.2, 4.0). The laser pointer and drives teach **Tech Magic** spells (Laser Pin, Hot Patch, Firewall, Ping Pulse, Overclock Surge). Flavor says someone careless left them behind, maybe Jon or Alex (DRAFT).
+- **Gardens.** Menu > World > Farm (once you own land): six beds per plot. Plant any of 53 crops (wheat, bulgur, oats, spinach, arugula, radishes, potatoes, tomatoes, Kirby cucumbers, onions, garlic, cabbage, beets, carrots, lettuce, kale, corn, pumpkin, eggplant, pinto beans, snap peas, black beans; apples, plums, peaches, pears, avocados, limes, lemons, grapes, strawberries, raspberries, blueberries, clementines, mandarins, navel oranges, red and white grapefruit, pineapple, mango, papaya, coconut, rambutan, passionfruit, kiwi, five bananas, tamarind, lulo, jackfruit). Seeds cost gold; crops grow by the day; fruit regrows. The Royal Market buys it all.
+- **Horse.** At Hartfield Ranch, with land, press Act twice next to a horse to adopt it (150 gold). Name it, feed it carrots or oats (3 a day), and ride with R or the horse icon at **2x speed**. At bond 50 it is kin and follows you on foot.
+- **Meat and fur.** Venison, rabbit meat, rabbit, mink, fox and skunk pelts, and antlers now drop from hunting.
+- **Followers.** The floating weapons are gone. A follower keeps their weapon sheathed in a **pack** with a little cash and basic items; Followers > Pack and trade lets you give, take, buy and sell.
+- **Paper finish.** Every person, mob and animal gets a soft cast shadow and seeded paper grain. Trees and water are layered paper sheets.
+- **Saves.** New fields: `farm`, `mounts`, `followers.packs` and ten new `gear` slots. A ring worn in the old jewelry slot moves to ring 1. Fixture: `tools/saves/era16-v0126-paper.json`.
+- **Not yet.** Crops do not show in the world (garden beds are a menu); the horse cannot swim or board boats; the sprite-studio people pass is still light.
+
 ## Paper Design: Mobs and Animals (v0.12.6)
 
 All names, numbers and lore are DRAFT until Nate reviews them. This is the first of three slices in the [v0.12.6 plan](docs/plans/v0.12.6-paper-design.md).
@@ -807,7 +838,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.6). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.12.7). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -821,7 +852,7 @@ The [playable versions page](https://sukonik.github.io/codemark/versions/) recor
 | v0.10 | Secret Treasure, Bards, Music, Islands and Boats | Purple secret boxes (1 to 2 per region) with secret weapons, the Ska Bard Guild and a playable music stage, the Turquesa Sea's three islands, build and sail a small boat | Built: [v0.10 guide](docs/v0.10-guide.md), [plan](docs/plans/v0.10-treasure-bards-islands-boats.md) |
 | v0.11, v0.11.1 (sprites), v0.11.2, v0.11.3 (Studio sprites), v0.11.4 | The Gloomwild: the Toxic Jungle and Mobs 2 (one slice per release) | The Gloomwild, poison and spore hazards, six new mobs and a boss, buzzstone mining, a jungle road and a sea road to the first kingdom's gateway | Plan: [v0.11 plan](docs/plans/v0.11-toxic-jungle-mobs-2.md) |
 | v0.12 to v0.12.5 | Kingdom 1: Aldermark (one slice per release) | The gate opens (crest registration), the Marches and Fort Dunmore, the Alder Archive and crest law, the capital and land, knighthood, kinship and romance, houses and curses | Plan: [v0.12 plan](docs/plans/v0.12-kingdom-1-aldermark.md) |
-| v0.12.6 to v0.12.6.2 | Paper Design Update: mobs, animals, people, farms and agriculture, horses and followers (v0.12.6 built, then v0.12.6.1 and v0.12.6.2 planned) | New v6 designs for stand-in mobs, farm and wild animals, ranch and farmland zones, a crop system, rideable and followable horses, more followers | Plan: [v0.12.6 plan](docs/plans/v0.12.6-paper-design.md) |
+| v0.12.6 to v0.12.7 | Paper Design Update: mobs, animals, people, farms and agriculture, horses and followers (v0.12.6 and v0.12.7 BUILT; v0.12.6.1 to v0.12.6.3 were folded into v0.12.7) | New v6 designs for stand-in mobs, farm and wild animals, ranch and farmland zones, a crop system, rideable and followable horses, more followers | Plan: [v0.12.6 plan](docs/plans/v0.12.6-paper-design.md) |
 | v1.0 | The Frontier | Cairn, gear, frontier progression and polish | [#7](https://github.com/Sukonik/codemark/pull/7) |
 | v1.1 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |
 

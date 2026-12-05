@@ -70,7 +70,7 @@ legend{font-size:14px;color:var(--mute);margin-bottom:6px;font-weight:500}
 .gold::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff2b8,#d9a933 55%,#8c6418);margin-right:6px;vertical-align:-1px}
 .hud-right{position:absolute;top:calc(10px + var(--sat));right:calc(10px + var(--sar));display:flex;gap:8px;align-items:center}
 .clock{background:#0d1310d9;border:1px solid #ffffff1a;border-radius:12px;padding:0 12px;height:44px;display:grid;place-items:center;font-weight:700;font-size:14px;white-space:nowrap}
-.quest-track{position:absolute;top:calc(84px + var(--sat));left:calc(10px + var(--sal));max-width:240px;background:#0d1310cc;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:6px 10px;font-size:14px}
+.quest-track{position:absolute;top:calc(144px + var(--sat));left:calc(10px + var(--sal));max-width:240px;background:#0d1310cc;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:6px 10px;font-size:14px}
 .quest-track b{display:block;font-family:Cinzel,serif;color:var(--gold);font-size:13px}
 .toasts{position:absolute;top:calc(64px + var(--sat));left:50%;transform:translateX(-50%);display:grid;gap:6px;justify-items:center;pointer-events:none;width:min(92vw,420px)}
 .toast{background:#0d1310ee;border:1px solid #ffffff22;border-radius:999px;padding:6px 14px;font-weight:500;font-size:14px;animation:pop .25s ease-out;text-align:center}
@@ -226,3 +226,26 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .icon-btn#btnBoat[hidden]{display:none!important}
 #btnBoat.sailing{background:#1d4e6bcc}
 @media(max-width:640px){#btnBoat{position:absolute;top:calc(100% + 54px);right:0}}
+
+/* v0.12.7: quick access icons (backpack, weapons, magic, ride), item icons, equipment screen */
+.quick-icons{position:absolute;top:calc(92px + var(--sat));left:calc(10px + var(--sal));display:flex;gap:8px}
+.quick-icons .qi{width:42px;height:42px;background:#0d1310d9;box-shadow:0 2px 0 #0008}
+.quick-icons .qi:active{transform:translateY(1px)}
+.quick-icons .qi[hidden]{display:none!important}
+.quick-icons .qi.on{background:#3a5a2ccc;border-color:var(--gold)}
+.ico{flex:none;width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 1px 1px #0006)}
+.cat{margin:6px 0;border:1px solid #ffffff14;border-radius:10px;background:#0d131066}
+.cat>summary{cursor:pointer;padding:8px 10px;font-family:Cinzel,serif;font-weight:700;color:var(--gold);list-style:none}
+.cat>summary::-webkit-details-marker{display:none}
+.cat>summary small{color:var(--mute);font-family:inherit;font-weight:400;margin-left:6px}
+.cat .list{margin:0 6px 6px}
+.slotgroup{margin:10px 0}
+.slotgroup h4{margin:0 0 4px;font-family:Cinzel,serif;font-size:13px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.slot{display:flex;gap:10px;align-items:center;padding:6px 8px;border:1px dashed #ffffff22;border-radius:10px;margin-bottom:4px;background:#0d131055}
+.slot.full{border-style:solid;border-color:#d9b94a66}
+.slot .sl{font-size:12px;color:var(--mute);min-width:96px}
+.slot .grow{min-width:0}
+.pickrow{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.pack{display:grid;gap:6px}
+.spellcard{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid #ffffff14;border-radius:10px;margin-bottom:6px}
+.spellcard .orbdot{width:14px;height:14px;border-radius:50%;margin-top:3px;flex:none}

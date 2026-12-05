@@ -625,5 +625,26 @@
   "chance": 0.18,
   "ms": 90000,
   "note": "Combat followers and medics can be knocked out by jungle mobs. They never die. They get up at a camp, hut or town, or after a while."
+ },
+ "pack": {
+  "note": "v0.12.7. Followers keep their weapon sheathed in a pack (nothing floats beside them). The pack also holds a little cash and basic items, and you can trade with it.",
+  "gold": [
+   5,
+   40
+  ],
+  "items": {
+   "combat": {
+    "shashlik": 1
+   },
+   "medic": {
+    "honey": 1,
+    "honey_tea": 1
+   },
+   "advice": {
+    "honey_tea": 1
+   }
+  },
+  "buyMarkup": 1.2,
+  "sellRate": 0.8
  }
 }

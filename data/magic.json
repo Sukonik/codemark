@@ -18,6 +18,12 @@
    "name": "Black Magic",
    "domain": "Forbidden or destructive arts",
    "color": "#6a4a8a"
+  },
+  {
+   "id": "tech",
+   "name": "Tech Magic",
+   "domain": "Old hardware that acts like spells",
+   "color": "#6ad0e8"
   }
  ],
  "spells": [
@@ -133,6 +139,74 @@
     "bossBonus": 0.75
    },
    "blurb": "Steel claws form over whatever weapon you hold for twenty-five seconds. Blows pierce harder, much harder against super foes."
+  },
+  {
+   "id": "tech.patch",
+   "school": "tech",
+   "tier": 3,
+   "name": "Hot Patch",
+   "mana": 22,
+   "heal": 18,
+   "cooldown": 8,
+   "blurb": "A quick fix for what hurts. Comes with a 2.0 drive."
+  },
+  {
+   "id": "tech.laser",
+   "school": "tech",
+   "tier": 3,
+   "name": "Laser Pin",
+   "mana": 14,
+   "cooldown": 4,
+   "shot": {
+    "range": 260,
+    "damage": 7,
+    "freeze": {
+     "chance": 0,
+     "secs": 0
+    }
+   },
+   "blurb": "A thin red dot that burns a foe in range."
+  },
+  {
+   "id": "tech.firewall",
+   "school": "tech",
+   "tier": 3,
+   "name": "Firewall",
+   "mana": 26,
+   "brace": {
+    "seconds": 25,
+    "reduce": 0.5
+   },
+   "cooldown": 30,
+   "blurb": "Blows hit half as hard for twenty-five seconds."
+  },
+  {
+   "id": "tech.pulse",
+   "school": "tech",
+   "tier": 3,
+   "name": "Ping Pulse",
+   "mana": 24,
+   "damage": 16,
+   "radius": 96,
+   "cooldown": 9,
+   "blurb": "A ring of noise that hurts every foe nearby."
+  },
+  {
+   "id": "tech.surge",
+   "school": "tech",
+   "tier": 3,
+   "name": "Overclock Surge",
+   "mana": 34,
+   "cooldown": 7,
+   "shot": {
+    "range": 300,
+    "damage": 16,
+    "freeze": {
+     "chance": 0,
+     "secs": 0
+    }
+   },
+   "blurb": "A heavy bolt from the fastest drive. Hits hard from far away."
   }
  ],
  "mana": {

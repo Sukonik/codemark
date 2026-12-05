@@ -11,7 +11,8 @@
    "enhance": "KeyE",
    "buffs": "KeyB",
    "lamp": "KeyL",
-   "music": "KeyM"
+   "music": "KeyM",
+   "ride": "KeyR"
   },
   "slots": {
    "slotK": "terminal",
@@ -75,6 +76,11 @@
    "id": "buffs",
    "label": "Buffs",
    "hint": "See the buffs on what you wear"
+  },
+  {
+   "id": "ride",
+   "label": "Ride",
+   "hint": "Get on or off your horse"
   }
  ],
  "slotTargets": [
