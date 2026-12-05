@@ -124,10 +124,7 @@ export function startHud() {
   $('hudCrest').onclick = () => openMenu('crest');
   document.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => openMenu(b.dataset.tab); });
   $('btnAction').onclick = () => UI.onAction && UI.onAction();
-  { const cb = $('btnCast'); let hold = null, held = false;
-    cb.onpointerdown = () => { held = false; hold = setTimeout(() => { held = true; openSpellWheel(); }, 450); };
-    cb.onpointerup = cb.onpointerleave = cb.onpointercancel = () => clearTimeout(hold);
-    cb.onclick = () => { if (held) { held = false; return; } UI.onCast && UI.onCast(); }; }
+  $('btnCast').onclick = () => UI.onCast && UI.onCast();
   $('btnWeapon').onclick = () => openWheel();
   document.querySelectorAll('[data-qi]').forEach(b => { b.onclick = () => openMenu(b.dataset.qi); });   // v0.12.7: backpack, weapons, magic
   $('btnRide').onclick = () => UI.onRide && UI.onRide();
@@ -202,7 +199,7 @@ function refreshCastBtn() {
   if (b.dataset.sig !== sig) {
     b.dataset.sig = sig; const [col, svg] = CAST_ICONS[kind]; b.style.setProperty('--ic', col);
     b.querySelector('svg').outerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${svg}</svg>`;
-    b.setAttribute('aria-label', `Cast ${shown ? shown.name : 'spell'} (hold for the magic wheel)`);
+    b.setAttribute('aria-label', `Cast ${shown ? shown.name : 'spell'}`);
   }
   const x = act, left = x ? Math.max(0, (cu[x.id] || 0) - now) : 0;
   b.style.setProperty('--cd', (left && x ? Math.min(100, 100 * left / (x.cooldown * 1000)) : 0) + '%');
