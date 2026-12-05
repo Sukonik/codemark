@@ -174,6 +174,7 @@ export class WorldScene extends Phaser.Scene {
       if (e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter') { if (!document.getElementById('dialog').hidden) advanceDialog(); else if (!UI.busy()) this.act(); }
       if (!UI.busy()) {
         const r = C.resolve(e.code);
+        if (!r && !e.repeat && /^Digit[1-4]$/.test(e.code)) this.castSlot(+e.code.slice(5) - 1);
         if (r?.id === 'weapon') this.swing();                       // hold X to keep swinging
         else if (r && !e.repeat) { if (r.id === 'magic') this.castFirst(); else hotkey(r); }
       }
@@ -182,6 +183,7 @@ export class WorldScene extends Phaser.Scene {
     this.input.keyboard.on('keyup', e => { if (C.resolve(e.code)?.id === 'wheel') wheelRelease(); });
     UI.onAction = () => this.act();
     UI.onCast = () => { if (!UI.busy()) this.castFirst(); };
+    UI.onCastSlot = i => { if (!UI.busy()) this.castSlot(i); };
     UI.cast = id => this.castSpell(id).lines;
     UI.onRide = () => this.toggleRide();
     UI.handlers.onSleep = full => this.sleep(full);
@@ -936,6 +938,10 @@ export class WorldScene extends Phaser.Scene {
     this.cooldown = w.cooldown;
     if (!inReach.length) { this.float(S.pos.x, S.pos.y - 40, w.ranged ? 'no target' : 'swish', '#ddd'); return; }
     if (w.hitAll) inReach.forEach(o => this.attack(o.sl)); else this.attack(inReach[0].sl);
+  }
+  castSlot(i) {   // v0.12.8: the quick spell buttons and keys 1 to 4
+    const id = G.S.magic.slots[i]; if (!id || !G.S.magic.known.includes(id)) return;
+    const r = this.castSpell(id); if (!r.ok) toast(r.lines[0]); refreshMana();
   }
   castFirst() {
     const id = G.S.magic.known.includes(G.S.magic.active) ? G.S.magic.active : G.S.magic.known[0];

@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.12.8",
+   "name": "Magic Quick Slots",
+   "date": "2026-12-05",
+   "commit": "ffef641",
+   "summary": "The unicorn icon now equips and casts your spells: four quick slots, on-screen spell buttons with cooldowns, and keys 1 to 4.",
+   "highlights": [
+    "Magic page: equip any learned spell into one of four quick slots, set your Z spell, or cast from the page",
+    "Touch buttons for equipped spells on the game screen (right side on desktop, left on phones) with a cooldown fill and the mana cost",
+    "Keys 1 to 4 cast the slots; a newly learned spell takes the first free slot",
+    "New save field magic.slots; old saves fill it from the spells they already know"
+   ],
+   "screenshots": [
+    "spellbar-phone.jpg",
+    "magic-desktop.jpg",
+    "spellbar-desktop.jpg"
+   ]
+  },
+  {
    "version": "v0.12.7",
    "name": "Design Skills and Drops",
    "date": "2026-12-05",

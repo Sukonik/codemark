@@ -61,3 +61,11 @@ for (const f of ['../index.html', '../m/index.html']) { const html = fs.readFile
 for (const f of ['crops', 'gear', 'magic', 'animals']) assert.ok(!/—/.test(JSON.stringify(rd(f))), f + ' has no em dash');
 console.log('design, farm, horse, packs and gear ok');
 { const v = await import('../js/version.js'); assert.match(v.VERSION, /^v\d+\.\d+/, 'js/version.js exports a version'); assert.ok(v.VERSION_NAME, 'and a name'); }
+// ---- v0.12.8: quick spell slots ----
+{ G.setState(G.newState('T', 'H', crest)); const S2 = G.S; S2.magic.entries.push('red.flamewheel', 'white.mend', 'tech.patch');
+  assert.equal(G.learnSpell('red.flamewheel'), 'ok'); assert.equal(S2.magic.slots[0], 'red.flamewheel', 'a new spell takes the first free slot');
+  G.learnSpell('white.mend'); G.learnSpell('tech.patch'); assert.deepEqual(S2.magic.slots, ['red.flamewheel', 'white.mend', 'tech.patch', null]);
+  assert.equal(G.setSpellSlot(3, 'red.flamewheel'), true); assert.deepEqual(S2.magic.slots, [null, 'white.mend', 'tech.patch', 'red.flamewheel'], 'a spell sits in one slot');
+  assert.equal(G.setSpellSlot(0, 'red.iceshot'), false, 'only learned spells'); assert.equal(G.setSpellSlot(9, 'white.mend'), false);
+  const old = structuredClone(S2); old.magic.slots = undefined; delete old.magic.slots; old.rev = 6; const m = G.migrate(old); assert.equal(m.magic.slots.filter(Boolean).length, 3, 'old saves fill slots from known spells'); }
+for (const f of ['../index.html', '../m/index.html']) assert.ok(fs.readFileSync(new URL(f, import.meta.url), 'utf8').includes('id="spellBar"'), 'spell bar markup in ' + f);

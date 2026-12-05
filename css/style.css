@@ -249,3 +249,16 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .pack{display:grid;gap:6px}
 .spellcard{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid #ffffff14;border-radius:10px;margin-bottom:6px}
 .spellcard .orbdot{width:14px;height:14px;border-radius:50%;margin-top:3px;flex:none}
+
+/* v0.12.8: quick spell buttons and slot bar */
+.spellbar{position:absolute;right:calc(26px + var(--sar));bottom:calc(222px + var(--sab));display:flex;flex-direction:column;gap:8px;align-items:center}
+.spellbar[hidden]{display:none!important}
+.sb{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;align-content:center;background:rgba(20,24,22,.6);border:2px solid var(--c,#fff);color:#fff;overflow:hidden;padding:0;font-family:Cinzel,serif}
+.sb b{font-size:15px;line-height:1}.sb small{font-size:10px;opacity:.85}
+.sb .cd{position:absolute;left:0;right:0;bottom:0;height:0;background:#000a;pointer-events:none}
+.sb.low{opacity:.55}.sb:active{transform:scale(.94)}
+.slotbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-bottom:8px}
+.qslot{display:flex;gap:8px;align-items:center;padding:6px 8px;border:1px dashed #ffffff22;border-radius:10px}
+.qslot.full{border:1px solid var(--c)}.qslot .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#111;font-weight:800;font-size:13px;flex:none}
+.eqrow{display:inline-flex;gap:4px}.eqrow button{min-width:34px;padding:6px 0}
+.spellcard{flex-wrap:wrap}.spellcard .btns{width:100%;margin-top:4px}
