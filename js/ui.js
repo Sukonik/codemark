@@ -1068,7 +1068,7 @@ export function openShop(kind) {
         }
       }
     },
-  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab()] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab()] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st))], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
 }
 // A blacksmith: every guild weapon for coin, and a note on which guild it belongs to.
 export function openForge(id) {
@@ -1097,7 +1097,7 @@ export function openForge(id) {
       if (bw) { const r = G.buyWeapon(bw.dataset.buyw); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); }
       if (eq) { G.equipWeapon(eq.dataset.equip); renderSheet(); }
     },
-  }]);
+  }, ...G.stationsAt(id).map(st => craftTab(id, st))]);
 }
 function roomsTab(shopId, cfg) {
   return {
@@ -1112,6 +1112,25 @@ function roomsTab(shopId, cfg) {
       if (!r.ok) return toast('You cannot take that room right now.');
       refreshHud(); closeSheet(); UI.handlers.onSleep(r.full);
       if (r.room.kind === 'bath') { refreshMana(); toast('Soaked and steaming. Mana restored.', 'good'); }
+    },
+  };
+}
+// v0.13: the hearth and anvil. Recipes live in data/recipes.json; this page lists what you can make here.
+function craftTab(shopId, st) {
+  return {
+    id: 'craft-' + st.id, label: st.name,
+    render: () => {
+      const lvl = G.skillLevel(st.skill), rows = G.recipesFor(st.id).map(r => {
+        const needs = Object.entries(r.needs).map(([k, n]) => `${n} ${G.item(k).name} (${G.S.inv[k] || 0})`).join(', ');
+        const made = r.gear ? G.gearDef(r.gear).name + ' (armor)' : Object.entries(r.makes).map(([k, n]) => `${n > 1 ? n + ' ' : ''}${G.item(k).name}${G.item(k).use?.heal ? ' heals ' + G.item(k).use.heal : ''}`).join(', ');
+        const have = Object.entries(r.needs).every(([k, n]) => (G.S.inv[k] || 0) >= n), owned = r.gear && G.S.gearOwned.includes(r.gear), ok = have && lvl >= r.level && !owned;
+        return `<li class="row"><span class="grow"><b>${esc(r.name)}</b><small>Makes ${esc(made)}<br>${esc(needs)} · ${esc(st.skill)} level ${r.level}</small></span><button data-craft="${r.id}" ${ok ? '' : 'disabled'}>${owned ? 'Owned' : lvl < r.level ? 'Lv ' + r.level : 'Make'}</button></li>`;
+      }).join('');
+      return `<p class="note">${esc(st.blurb)} ${esc(st.skill[0].toUpperCase() + st.skill.slice(1))} level ${lvl}. Crops, meat and fish from your gardens and hunts all cook here; iron comes from mined ore.</p><ul class="list">${rows}</ul>`;
+    },
+    bind: body => body.onclick = e => {
+      const b = e.target.closest('[data-craft]'); if (!b) return;
+      const r = G.craft(b.dataset.craft, shopId); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet();
     },
   };
 }

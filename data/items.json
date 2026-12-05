@@ -467,6 +467,190 @@
    "color": "#c9b48a",
    "icon": "antler",
    "cat": "hide"
+  },
+  {
+   "id": "bread",
+   "name": "Farmhouse bread",
+   "value": 8,
+   "color": "#c99a5a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 14,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "veggie_soup",
+   "name": "Garden soup",
+   "value": 10,
+   "color": "#9ab85a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 20,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "potato_mash",
+   "name": "Buttered potatoes",
+   "value": 9,
+   "color": "#e4cf8a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 18,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "roast_venison",
+   "name": "Roast venison",
+   "value": 18,
+   "color": "#8a4a32",
+   "icon": "steak",
+   "cat": "food",
+   "use": {
+    "heal": 30,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "rabbit_stew",
+   "name": "Rabbit stew",
+   "value": 16,
+   "color": "#b07a4a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 26,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "apple_tart",
+   "name": "Apple tart",
+   "value": 14,
+   "color": "#d0884a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 22,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "berry_jam",
+   "name": "Berry jam",
+   "value": 12,
+   "color": "#a0305a",
+   "icon": "jar",
+   "cat": "food",
+   "use": {
+    "heal": 16,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "bean_chili",
+   "name": "Bean chili",
+   "value": 13,
+   "color": "#a0522d",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 24,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "pumpkin_soup",
+   "name": "Pumpkin soup",
+   "value": 14,
+   "color": "#e08a2a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 24,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "stir_fry",
+   "name": "Garden stir fry",
+   "value": 15,
+   "color": "#7aa84a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 26,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "fruit_plate",
+   "name": "Fruit plate",
+   "value": 11,
+   "color": "#e8708a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 18,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "kiwi_tart",
+   "name": "Kiwi tart",
+   "value": 15,
+   "color": "#8aba3a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 24,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "iron_bar",
+   "name": "Iron bar",
+   "value": 8,
+   "color": "#8a949c",
+   "icon": "pile",
+   "cat": "material"
+  },
+  {
+   "id": "nails",
+   "name": "Nails",
+   "value": 5,
+   "color": "#6a7078",
+   "icon": "pile",
+   "cat": "material"
+  },
+  {
+   "id": "horseshoe",
+   "name": "Horseshoe",
+   "value": 14,
+   "color": "#7a828a",
+   "icon": "rock",
+   "cat": "trade"
+  },
+  {
+   "id": "iron_pot",
+   "name": "Iron pot",
+   "value": 22,
+   "color": "#4a4e52",
+   "icon": "bowl",
+   "cat": "trade"
+  },
+  {
+   "id": "hinges",
+   "name": "Door hinges",
+   "value": 11,
+   "color": "#707880",
+   "icon": "rock",
+   "cat": "trade"
   }
  ],
  "fishing": {

@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.13",
+   "name": "Hearth and Anvil",
+   "date": "2026-12-05",
+   "commit": "75c98f3",
+   "summary": "Cooking at hearths and smithing at anvils: twelve new meals from your farms and hunts, iron bars, trade goods and forged armor.",
+   "highlights": [
+    "Hearth tab at inns, taverns and canteens; Anvil tab at every forge",
+    "Smithing is live: smelt ore into iron bars, then nails, hinges, horseshoes, iron pots and five pieces of forged armor",
+    "Twelve new meals from crops, game, eggs and milk; better food heals more",
+    "Markets and inns buy the new goods",
+    "Recipes live in data/recipes.json",
+    "Old saves load untouched (new crafts field)"
+   ],
+   "screenshots": [
+    "hearth-phone.jpg",
+    "anvil-phone.jpg",
+    "hearth-desktop.jpg",
+    "anvil-desktop.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.12.11",
    "name": "Magic, New UI, Responsive and 4K Scale Updates",
    "date": "2026-12-05",

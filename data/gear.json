@@ -602,6 +602,56 @@
    "spells": [
     "tech.surge"
    ]
+  },
+  {
+   "id": "forged_helm",
+   "name": "Forged Helm",
+   "slot": "head",
+   "tier": "ok",
+   "defense": 12,
+   "price": 60,
+   "color": "#8a949c",
+   "crafted": true
+  },
+  {
+   "id": "forged_pauldrons",
+   "name": "Forged Pauldrons",
+   "slot": "shoulders",
+   "tier": "ok",
+   "defense": 10,
+   "price": 55,
+   "color": "#8a949c",
+   "crafted": true
+  },
+  {
+   "id": "forged_gauntlets",
+   "name": "Forged Gauntlets",
+   "slot": "hands",
+   "tier": "ok",
+   "defense": 8,
+   "price": 45,
+   "color": "#8a949c",
+   "crafted": true
+  },
+  {
+   "id": "forged_greaves",
+   "name": "Forged Greaves",
+   "slot": "feet",
+   "tier": "ok",
+   "defense": 9,
+   "price": 50,
+   "color": "#8a949c",
+   "crafted": true
+  },
+  {
+   "id": "forged_breastplate",
+   "name": "Forged Breastplate",
+   "slot": "armor",
+   "tier": "ok",
+   "defense": 20,
+   "price": 110,
+   "color": "#8a949c",
+   "crafted": true
   }
  ],
  "slots": [

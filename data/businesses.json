@@ -71,7 +71,24 @@
     "ore",
     "grain",
     "gel",
-    "sea_salt"
+    "sea_salt",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart",
+    "iron_bar",
+    "nails",
+    "horseshoe",
+    "iron_pot",
+    "hinges"
    ],
    "sells": [
     {
@@ -110,7 +127,19 @@
     "sea_salt",
     "grilled_mackerel",
     "snapper_stew",
-    "salt_lemonade"
+    "salt_lemonade",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
    ],
    "sells": [
     {
@@ -219,7 +248,19 @@
    "buys": [
     "ale",
     "cider",
-    "mead"
+    "mead",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
    ],
    "sells": [
     {
@@ -394,7 +435,19 @@
     "miners_stew",
     "grilled_mackerel",
     "snapper_stew",
-    "shashlik"
+    "shashlik",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
    ],
    "sells": [
     {
@@ -427,7 +480,19 @@
     "ale",
     "mead",
     "honey_tea",
-    "honey"
+    "honey",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
    ],
    "sells": [
     {
@@ -630,7 +695,19 @@
     "grilled_mackerel",
     "snapper_stew",
     "salt_lemonade",
-    "cider"
+    "cider",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
    ],
    "sells": [
     {
@@ -823,7 +900,19 @@
    "buys": [
     "honey",
     "logs",
-    "gel"
+    "gel",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
    ],
    "sells": [
     {
@@ -885,7 +974,19 @@
    "buys": [
     "honey",
     "logs",
-    "gel"
+    "gel",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
    ],
    "sells": [
     {
@@ -947,7 +1048,19 @@
    "buys": [
     "honey",
     "logs",
-    "gel"
+    "gel",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
    ],
    "sells": [
     {
@@ -1079,7 +1192,24 @@
     "banana_royal_orange",
     "tamarind",
     "lulo",
-    "jackfruit"
+    "jackfruit",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart",
+    "iron_bar",
+    "nails",
+    "horseshoe",
+    "iron_pot",
+    "hinges"
    ],
    "sells": [
     {
