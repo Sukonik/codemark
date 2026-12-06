@@ -31,8 +31,8 @@ for (const id of R.boards) assert.ok(D.biz.shops[id], id + ' is a shop');
 assert.ok(D.staff.tasks.length >= 4 && D.staff.tasks[0].id === 'rest');
 
 // ---- offers and the job ----
-assert.deepEqual(G.rescueOffers('inn').map(r => r.id), ['millers_apprentice']); assert.deepEqual(G.rescueOffers('board').map(r => r.id), ['inkwell_scribe']);
-assert.deepEqual(G.rescueOffers('noble', 'cedric').map(r => r.id), ['thessaly_ravelle']); assert.deepEqual(G.rescueOffers('noble', 'hal'), []);
+assert.deepEqual(G.rescueOffers('inn').map(r => r.id), ['millers_apprentice']); assert.deepEqual(G.rescueOffers('board').map(r => r.id), ['inkwell_scribe', 'greywater_cook']);
+assert.deepEqual(G.rescueOffers('noble', 'cedric').map(r => r.id), ['thessaly_ravelle']); assert.deepEqual(G.rescueOffers('noble', 'hal').map(r => r.id), ['carter_caravan']); assert.deepEqual(G.rescueOffers('noble', 'nobody'), []);
 assert.ok(!G.rescueHostageVisible('millers_apprentice'));
 assert.ok(G.acceptRescue('millers_apprentice') && !G.acceptRescue('millers_apprentice'));
 assert.ok(G.rescueHostageVisible('millers_apprentice')); assert.equal(G.captorsLeft('millers_apprentice'), 3); assert.match(G.rescueWhy('millers_apprentice'), /3 captors/);
@@ -49,17 +49,37 @@ const g1 = S.gold, r2 = G.resolveRescue('thessaly_ravelle', { role: 'return', bo
 assert.ok(r2.ok && S.gold === g1 + 100 + 1200); assert.ok(S.weapons.includes('ravelle_rapier') && S.gearOwned.includes('ravelle_signet')); assert.equal(S.crew.length, 0);
 assert.equal(G.bondKind('thessaly'), 'romance'); assert.equal(S.rescues.thessaly_ravelle.outcome, 'returned');
 S = fresh(); G.acceptRescue('inkwell_scribe'); for (let i = 0; i < 2; i++) G.rescueKill('inkwell_scribe');
-assert.ok(G.resolveRescue('inkwell_scribe', { role: 'steward' }).ok && S.crew[0].kind === 'steward');
+assert.ok(G.resolveRescue('inkwell_scribe', { role: 'role' }).ok && S.crew[0].kind === 'servant' && S.crew[0].trust === 10, 'everyone starts as a free servant');
 S = fresh(); G.acceptRescue('thessaly_ravelle'); S.rescues.thessaly_ravelle.negotiated = true; assert.ok(G.resolveRescue('thessaly_ravelle', { role: 'return' }).ok);
 assert.ok(!G.rescueDef('inkwell_scribe').return, 'only royals are returned for coin');
 
 // ---- servants and their tasks ----
 S = fresh(); S.crew.push({ id: 'c1', cid: 'x', name: 'Pell', kind: 'servant', assigned: null, task: 'rest', day: 1 }, { id: 'c2', cid: 'y', name: 'Ruth', kind: 'steward', assigned: null, day: 1 });
 assert.ok(G.setCrewTask('c1', 'firewood').ok); assert.ok(!G.setCrewTask('c2', 'firewood').ok, 'only servants'); assert.ok(!G.setCrewTask('c1', 'nope').ok);
-assert.ok(!G.setCrewRole('c1', 'thane').ok && !G.setCrewRole('c1', 'follower').ok, 'thane and follower are not open yet'); assert.ok(G.setCrewRole('c1', 'steward').ok); assert.equal(S.crew[0].kind, 'steward'); assert.ok(G.setCrewRole('c1', 'servant').ok);
+assert.ok(!G.setCrewRole('c1', 'thane').ok && !G.setCrewRole('c1', 'follower').ok, 'thane and follower are not open yet'); S.crew[0].trust = 5; assert.match(G.setCrewRole('c1', 'steward').msg, /Trust 30/); S.crew[0].trust = 30; assert.ok(G.setCrewRole('c1', 'steward').ok); assert.equal(S.crew[0].kind, 'steward'); assert.ok(G.setCrewRole('c1', 'servant').ok);
 G.setCrewTask('c1', 'firewood'); S.gold = 100; const logs0 = S.inv.logs || 0; G.advance(1440); assert.ok((S.inv.logs || 0) >= logs0 + 3, 'firewood arrives at dawn');
 G.setCrewTask('c1', 'chores'); const gg = S.gold; G.advance(1440); assert.ok(S.gold >= gg - 8 + 4 - 1, 'chores pay'); 
 
+// ---- v0.15.2: emancipation, Trust and stewards ----
+S = fresh(); const cook = G.rescueDef('greywater_cook'); assert.ok(cook.enslaved && G.rescueMeans('greywater_cook').map(m => m.id).join() === 'buyout,stealth');
+G.acceptRescue('greywater_cook'); assert.match(G.meansWhy('greywater_cook', 'buyout'), /250/); assert.match(G.meansWhy('greywater_cook', 'stealth'), /night/);
+S.time.min = 23 * 60; assert.equal(G.meansWhy('greywater_cook', 'stealth'), ''); assert.ok(G.useMeans('greywater_cook', 'stealth')); assert.equal(G.captorsLeft('greywater_cook'), 0);
+const g0 = S.gold, e0 = { ...S.emancipation }; const rr = G.resolveRescue('greywater_cook', { role: 'role', bond: 'romance' });
+assert.ok(rr.ok && S.emancipation.freed === e0.freed + 1 && S.emancipation.k1 === e0.k1 - 2 && S.emancipation.k2 === e0.k2 + 1, 'freeing lowers the nobles\' opinion and raises Lyceria\'s');
+assert.equal(G.bondKind('nell_garrow'), null, 'no instant bond for the freed'); assert.equal(S.crew[0].kind, 'servant'); assert.equal(S.crew[0].freed, true);
+S = fresh(); G.acceptRescue('carter_caravan'); S.rescues.carter_caravan.negotiated = true; const k2a = S.emancipation.k2; assert.ok(G.resolveRescue('carter_caravan', { role: 'safety' }).ok && S.emancipation.k2 === k2a + 5 && S.emancipation.safe === 1 && S.crew.length === 0, 'send to safety');
+S = fresh(); G.acceptRescue('millers_apprentice'); S.rescues.millers_apprentice.negotiated = true; G.resolveRescue('millers_apprentice', { role: 'safety' }); assert.equal(S.emancipation.k2, 0, 'not enslaved: no standing change');
+// trust: wages and time, gifts and errands
+S = fresh(); G.acceptRescue('inkwell_scribe'); S.rescues.inkwell_scribe.negotiated = true; G.resolveRescue('inkwell_scribe', { role: 'role' }); const sc = S.crew[0]; S.gold = 500;
+assert.equal(G.trustOf(sc), 10); G.advance(1440); assert.equal(G.trustOf(sc), 11); assert.equal(sc.days, 1);
+S.inv.honey = 2; const t1 = G.trustOf(sc); assert.ok(G.giftCrew(sc.id, 'honey').ok && G.trustOf(sc) > t1); assert.ok(!G.giftCrew(sc.id, 'honey').ok, 'one gift a day');
+assert.match(G.errandWhy(sc), /Planks/i); S.inv.plank = 2; const t2 = G.trustOf(sc); assert.ok(G.doErrand(sc.id).ok && G.trustOf(sc) === t2 + 15 && sc.errandDone); assert.ok(!G.doErrand(sc.id).ok);
+assert.match(G.setCrewRole(sc.id, 'steward').msg, /Trust 30/); sc.trust = 40; const k2b = S.emancipation.k2; assert.ok(G.setCrewRole(sc.id, 'steward').ok && S.emancipation.k2 === k2b + 1 && S.emancipation.folk === 1, 'promotion raises standing');
+// a steward builds the next stage of a plot at dawn
+S.land.plots.em_millrow = { since: 1, bp: 'cottage', stage: 0, done: false, damaged: false }; assert.ok(G.assignHome(sc.id, 'em_millrow').ok); assert.ok(!G.assignHome('nope', 'em_millrow').ok);
+S.inv.stone = 20; S.inv.logs = 20; S.inv.plank = 20; G.advance(1440); assert.ok(S.land.plots.em_millrow.stage >= 1, 'a stage was built while you were away');
+for (let i = 0; i < 8; i++) G.advance(1440); assert.equal(S.land.plots.em_millrow.done, true, 'the steward finishes the home');
+
 // ---- old saves ----
-S = fresh(); const pk = G.toPacket(); delete pk.state.rescues; G.setState(G.fromPacket(JSON.stringify(pk))); assert.deepEqual(G.S.rescues, {}, 'old saves fill in');
+S = fresh(); const pk = G.toPacket(); delete pk.state.rescues; G.setState(G.fromPacket(JSON.stringify(pk))); assert.deepEqual(G.S.rescues, {}, 'old saves fill in'); delete pk.state.emancipation; G.setState(G.fromPacket(JSON.stringify(pk))); assert.equal(G.S.emancipation.freed, 0);
 console.log('rescues ok');

@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.15.2",
+   "name": "Freedom and Trust",
+   "date": "2026-12-06",
+   "commit": "ed69555",
+   "summary": "The emancipation pipeline: free the enslaved in Aldermark, then send them to safety or offer a role. Servants earn Trust and rise to steward, and stewards build your homes while you are away.",
+   "highlights": [
+    "Freedom first: people held in bondage on Aldermark estates and caravans can be freed by raid, by buying their bond, or by slipping them out at night. Once freed, the bond is gone for good",
+    "Every freed person gets the same two choices: Send to safety (to Lyceria, raising your name there) or Offer a role (they start as a free, paid servant)",
+    "Trust grows with fair wages, time, gifts and personal errands, and opens the ladder: servant, steward (Trust 30), then follower and thane in the next update",
+    "Stewards tend a plot of yours at dawn and build its next stage from your stores while you are away",
+    "Standing: freeing people lowers your name with pro-slavery nobles in Aldermark and raises it in Lyceria and with townsfolk",
+    "Two new rescues in the Marches and near Kingsreach (the Greywater Cook, the Back-Road Caravan); the same pipeline covers every rescue",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "desktop-freed.jpg",
+    "phone-staff.jpg",
+    "phone-freed.jpg",
+    "desktop-staff.jpg"
+   ]
+  },
+  {
    "version": "v0.15.1",
    "name": "Staff and Rescues",
    "date": "2026-12-06",

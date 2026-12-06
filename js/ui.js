@@ -1546,44 +1546,52 @@ function renderStaff() {
   const S = G.S, K = G.D.staff.kinds, roles = G.staffRoles(), tasks = G.staffTasks(), own = G.ownedVentures(), R = G.RS();
   const rows = S.crew.map(c => {
     const k = K[c.kind], work = c.assigned ? G.ventureDef(c.assigned)?.name : '';
-    return `<li class="row staffcard"><span class="grow"><b>${esc(c.name)}</b>${c.npc ? ' (rescued)' : ''}<br><small>${esc(k.label)} · ${k.wage} gold a day${work ? ' · works at ' + esc(work) : ''}</small>
-      <label class="staffrow">Role <select data-srole="${c.id}">${roles.map(r => `<option value="${r.id}" ${c.kind === r.id ? 'selected' : ''} ${r.open ? '' : 'disabled'}>${esc(r.name)}${r.open ? '' : ' (soon)'}</option>`).join('')}</select></label>
+    return `<li class="row staffcard"><span class="grow"><b>${esc(c.name)}</b>${c.npc ? (c.freed ? ' (freed)' : ' (rescued)') : ''}<br><small>${esc(k.label)} · ${k.wage} gold a day${work ? ' · works at ' + esc(work) : ''}</small>
+      <label class="staffrow">Role <select data-srole="${c.id}">${roles.map(r => `<option value="${r.id}" ${c.kind === r.id ? 'selected' : ''} ${r.open && !G.promoteWhy(c, r.id) ? '' : 'disabled'}>${esc(r.name)}${!r.open ? ' (soon)' : G.promoteWhy(c, r.id) ? ' (' + esc(G.promoteWhy(c, r.id)) + ')' : ''}</option>`).join('')}</select></label>
+      ${c.npc || c.freed ? `<small>Trust ${G.trustOf(c)}/100 · ${c.days || 0} days of service</small>` : ''}
+      ${c.kind === 'steward' && Object.keys(S.land.plots).length ? `<label class="staffrow">Tends <select data-shome="${c.id}"><option value="">Nothing</option>${Object.keys(S.land.plots).map(pid => `<option value="${pid}" ${c.home === pid ? 'selected' : ''}>${esc(G.plotDef(pid)?.name || pid)}</option>`).join('')}</select></label>` : ''}
       ${c.kind === 'servant' ? `<label class="staffrow">Task <select data-stask="${c.id}">${tasks.map(t => `<option value="${t.id}" ${(c.task || 'rest') === t.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>` : ''}
       ${own.length ? `<label class="staffrow">Business <select data-vassign="${c.id}"><option value="">None</option>${own.map(v => `<option value="${v.id}" ${c.assigned === v.id ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></label>` : ''}
-      ${c.kind === 'servant' && c.task && c.task !== 'rest' ? `<small>${esc(G.staffTask(c.task)?.text || '')}</small>` : ''}</span>
+      ${c.kind === 'servant' && c.task && c.task !== 'rest' ? `<small>${esc(G.staffTask(c.task)?.text || '')}</small>` : ''}
+      ${(() => { const gifts = Object.keys(S.inv).filter(k => S.inv[k] > 0 && !G.giftWhy(c, k)); const e = G.errandOf(c); return `${gifts.length ? `<label class="staffrow">Gift <select data-sgift="${c.id}"><option value="">Choose a gift</option>${gifts.slice(0, 12).map(k => `<option value="${k}">${esc(G.item(k).name)}</option>`).join('')}</select></label>` : ''}${e && !c.errandDone ? `<small>${esc(e.text)}</small><button data-serr="${c.id}" ${G.errandWhy(c) ? 'disabled' : ''} title="${esc(G.errandWhy(c))}">${esc(e.name)}</button>` : ''}`; })()}</span>
       <button data-vfire="${c.id}">Let go</button></li>`;
   }).join('');
-  const jobs = Object.entries(S.rescues || {}).filter(([, st]) => st.state === 'active').map(([id, st]) => {
-    const r = G.rescueDef(id), left = G.captorsLeft(id), why = r.diplomacy ? G.negotiateWhy(id) : 'x';
-    return `<li class="row"><span class="grow"><b>${esc(r.title)}</b><small>${esc(r.brief)}<br>${left ? left + ' captor' + (left > 1 ? 's' : '') + ' to deal with' : 'The way is clear. Go and free them.'}${r.diplomacy && left ? '<br>' + esc(r.diplomacy.text) : ''}</small></span>${r.diplomacy && left ? `<button data-neg="${id}" ${why ? 'disabled' : ''} title="${esc(why)}">${esc(r.diplomacy.name)}</button>` : ''}</li>`;
+  const jobs = Object.entries(S.rescues || {}).filter(([, st]) => st.state === 'active').map(([id]) => {
+    const r = G.rescueDef(id), left = G.captorsLeft(id), means = left ? G.rescueMeans(id) : [];
+    return `<li class="row"><span class="grow"><b>${esc(r.title)}</b>${r.enslaved ? ' <small>(held in bondage)</small>' : ''}<small>${esc(r.brief)}<br>${left ? left + ' captor' + (left > 1 ? 's' : '') + ' to deal with' : 'The way is clear. Go and free them.'}${means.map(m => '<br>' + esc(m.text)).join('')}</small></span>${means.map(m => `<button data-neg="${id}" data-means="${m.id}" ${G.meansWhy(id, m.id) ? 'disabled' : ''} title="${esc(G.meansWhy(id, m.id))}">${esc(m.name)}</button>`).join('')}</li>`;
   }).join('');
-  return `<p><b>Staff ${S.crew.length}/${G.D.staff.max}</b> · wages today ${G.crewWages()} gold, paid at dawn. Servants do almost anything you ask. Stewards keep a business for you. Thanes and Followers join in later updates. Hire people at inns, or rescue them.</p>
+  const em = S.emancipation || {}, KG = G.EM().kingdoms || {};
+  const standing = em.freed || em.safe || em.k1 || em.k2 || em.folk ? `<h3 class="section">Emancipation</h3><p>Freed ${em.freed || 0} · sent to safety ${em.safe || 0}. Name with ${esc(KG.k1?.name || 'Aldermark')}'s nobles ${em.k1 || 0} · with ${esc(KG.k2?.name || 'Lyceria')} ${em.k2 || 0} · with townsfolk ${em.folk || 0}.</p>` : '';
+  return `<p><b>Staff ${S.crew.length}/${G.D.staff.max}</b> · wages today ${G.crewWages()} gold, paid at dawn. Servants do almost anything you ask. Stewards keep a business for you. Servants earn Trust (fair wages, time, gifts, errands) and can rise to steward. Hire people at inns, or rescue them.</p>
     ${S.crew.length ? `<ul class="list">${rows}</ul>` : '<p class="empty">Nobody on staff yet. Ask around at an inn, or find a rescue job.</p>'}
     ${jobs ? `<h3 class="section">Rescue jobs</h3><ul class="list">${jobs}</ul>` : ''}
+    ${standing}
     <details><summary>About service in Aldermark (DRAFT)</summary>${R.lore.map(l => `<p>${esc(l)}</p>`).join('')}</details>`;
 }
 function bindStaff(body) {
   body.onchange = e => {
-    const r = e.target.closest('[data-srole]'), t = e.target.closest('[data-stask]'), v = e.target.closest('[data-vassign]');
-    const res = r ? G.setCrewRole(r.dataset.srole, r.value) : t ? G.setCrewTask(t.dataset.stask, t.value) : v ? G.assignCrew(v.dataset.vassign, v.value) : null;
+    const r = e.target.closest('[data-srole]'), t = e.target.closest('[data-stask]'), v = e.target.closest('[data-vassign]'), h = e.target.closest('[data-shome]'), gf = e.target.closest('[data-sgift]');
+    const res = r ? G.setCrewRole(r.dataset.srole, r.value) : t ? G.setCrewTask(t.dataset.stask, t.value) : v ? G.assignCrew(v.dataset.vassign, v.value) : h ? G.assignHome(h.dataset.shome, h.value) : gf && gf.value ? G.giftCrew(gf.dataset.sgift, gf.value) : null;
     if (res && res.msg) toast(res.msg, res.ok ? 'good' : ''); renderSheet();
   };
   body.onclick = e => {
-    const f = e.target.closest('[data-vfire]'), n = e.target.closest('[data-neg]');
+    const f = e.target.closest('[data-vfire]'), n = e.target.closest('[data-neg]'), er = e.target.closest('[data-serr]');
     if (f) { G.dismissCrew(f.dataset.vfire); toast('They head on their way.'); renderSheet(); }
-    if (n && G.negotiate(n.dataset.neg)) { toast('The captors take the coin and go.', 'gold big'); refreshHud(); renderSheet(); }
+    if (n && G.useMeans(n.dataset.neg, n.dataset.means)) { toast('The way is clear. Go and free them.', 'gold big'); refreshHud(); renderSheet(); }
+    if (er) { const r = G.doErrand(er.dataset.serr); toast(r.msg, r.ok ? 'good' : ''); renderSheet(); }
   };
 }
 // The choice after a rescue: what do they become, and do you want the bond at its fullest
 export function openRescue(id) {
-  const r = G.rescueDef(id), n = G.npcInfo(r.hostage), roles = G.staffRoles(); let role = 'servant', bond = '';
+  const r = G.rescueDef(id), n = G.npcInfo(r.hostage), K = G.EM().kingdoms || {}; let role = 'role', bond = '';
   const done = () => { const res = G.resolveRescue(id, { role, bond: bond || null }); closeSheet(); toast(res.msg, res.ok ? 'gold big' : ''); refreshHud(); refreshQuest(); };
-  openSheet(`Freed: ${n.name}`, [{
+  openSheet(`${r.enslaved ? 'Freed' : 'Rescued'}: ${n.name}`, [{
     id: 'c', label: 'Choice',
-    render: () => `<p>${esc(r.brief)} Reward: ${r.reward?.gold || 0} gold. What do you want ${esc(n.name.split(' ')[0])} to become?</p>
-      <ul class="list">${roles.map(x => `<li class="row"><span class="grow"><b>${esc(x.name)}</b><small>${esc(x.text)}</small></span><button data-role="${x.id}" class="${role === x.id ? 'primary' : 'ghost'}" ${x.open ? '' : 'disabled'}>${role === x.id ? 'Chosen' : x.open ? 'Choose' : 'Soon'}</button></li>`).join('')}
+    render: () => `<p>${esc(r.brief)} Reward: ${r.reward?.gold || 0} gold.${r.enslaved ? ' The bond is gone for good: nobody can keep or assign them as enslaved again.' : ''} What now for ${esc(n.name.split(' ')[0])}?</p>
+      <ul class="list"><li class="row"><span class="grow"><b>Offer a role</b><small>They join your household as a free, paid servant. Trust opens the way up: steward, follower, thane.</small></span><button data-role="role" class="${role === 'role' ? 'primary' : 'ghost'}">${role === 'role' ? 'Chosen' : 'Choose'}</button></li>
+      <li class="row"><span class="grow"><b>Send to safety</b><small>${r.enslaved ? `They go to ${esc(K.k2?.name || 'Lyceria')}, and your name rises there.` : 'They go home, safe.'}</small></span><button data-role="safety" class="${role === 'safety' ? 'primary' : 'ghost'}">${role === 'safety' ? 'Chosen' : 'Choose'}</button></li>
       ${r.return ? `<li class="row"><span class="grow"><b>Return to their family</b><small>${esc(r.return.text)}</small></span><button data-role="return" class="${role === 'return' ? 'primary' : 'ghost'}">${role === 'return' ? 'Chosen' : 'Choose'}</button></li>` : ''}</ul>
-      <h3 class="section">Bond (optional)</h3><p><button data-bond="" class="${!bond ? 'primary' : 'ghost'}">Leave it</button> <button data-bond="kinship" class="${bond === 'kinship' ? 'primary' : 'ghost'}">Max out kinship</button> <button data-bond="romance" class="${bond === 'romance' ? 'primary' : 'ghost'}">Max out romance</button></p>
+      ${r.enslaved ? '<p class="note">Kinship and romance come with Trust, in time, never as a reward for a rescue.</p>' : `<h3 class="section">Bond (optional)</h3><p><button data-bond="" class="${!bond ? 'primary' : 'ghost'}">Leave it</button> <button data-bond="kinship" class="${bond === 'kinship' ? 'primary' : 'ghost'}">Max out kinship</button> <button data-bond="romance" class="${bond === 'romance' ? 'primary' : 'ghost'}">Max out romance</button></p>`}
       <p><button data-go="1" class="primary">Done</button></p>`,
     bind: body => body.onclick = e => { const a = e.target.closest('[data-role]'), b = e.target.closest('[data-bond]'), g = e.target.closest('[data-go]');
       if (a) { role = a.dataset.role; renderSheet(); } if (b) { bond = b.dataset.bond; renderSheet(); } if (g) done(); },
