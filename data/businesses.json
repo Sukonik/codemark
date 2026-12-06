@@ -70,6 +70,14 @@
      "give": {
       "grain": 5
      }
+    },
+    {
+     "id": "buy_bread",
+     "name": "Farmhouse bread",
+     "price": 12,
+     "give": {
+      "bread": 1
+     }
     }
    ]
   },
@@ -145,7 +153,24 @@
     "bread",
     "hard_cider"
    ],
-   "sells": []
+   "sells": [
+    {
+     "id": "buy_mackerel",
+     "name": "Mackerel",
+     "price": 8,
+     "give": {
+      "mackerel": 1
+     }
+    },
+    {
+     "id": "buy_smoked_fish",
+     "name": "Smoked fish",
+     "price": 16,
+     "give": {
+      "smoked_fish": 1
+     }
+    }
+   ]
   },
   "saltby_tavern": {
    "keeper": "Dot",
@@ -1249,19 +1274,27 @@
    ],
    "sells": [
     {
-     "id": "km_grain",
-     "name": "Sack of grain (5)",
-     "price": 13,
+     "id": "buy_cheese",
+     "name": "Farm cheese",
+     "price": 20,
      "give": {
-      "grain": 5
+      "cheese": 1
      }
     },
     {
-     "id": "km_tea",
-     "name": "Honey tea (no booze)",
-     "price": 3,
+     "id": "buy_milk",
+     "name": "Milk",
+     "price": 8,
      "give": {
-      "honey_tea": 1
+      "milk": 1
+     }
+    },
+    {
+     "id": "buy_cider",
+     "name": "Apple cider",
+     "price": 9,
+     "give": {
+      "cider": 1
      }
     }
    ]
@@ -1276,7 +1309,32 @@
     "egg",
     "milk"
    ],
-   "sells": []
+   "sells": [
+    {
+     "id": "buy_bread",
+     "name": "Farmhouse bread",
+     "price": 12,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_apple_tart",
+     "name": "Apple tart",
+     "price": 20,
+     "give": {
+      "apple_tart": 1
+     }
+    },
+    {
+     "id": "buy_egg",
+     "name": "Egg",
+     "price": 5,
+     "give": {
+      "egg": 1
+     }
+    }
+   ]
   },
   "glens_smithy": {
    "keeper": "Glen",

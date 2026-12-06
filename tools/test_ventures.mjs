@@ -38,11 +38,13 @@ assert.ok(G.buyVenture('pastry').ok);
 
 // ---- production while time passes ----
 G.give('grain', 9); assert.equal(G.ventureStock('bakery'), 9); assert.equal(S.inv.grain || 0, 0); assert.equal(S.ventures.bakery.stock.grain, 9);
-G.advance(60); assert.equal(S.ventures.bakery.out, 2, 'one batch an hour');
-G.advance(120); assert.equal(S.ventures.bakery.out, 6, 'three batches in all, stock used up'); assert.equal(S.ventures.bakery.stock.grain, 0);
+const dawnPass = () => { S.time.min = 5 * 60 + 58; G.advance(10); };
+G.advance(180); assert.equal(S.ventures.bakery.out, 0, 'nothing bakes by the hour any more; businesses work at dawn');
+dawnPass(); assert.equal(S.ventures.bakery.out, 6, 'at dawn all three batches the stock allows are made'); assert.equal(S.ventures.bakery.stock.grain, 0);
 assert.equal(G.ventureTake('bakery'), 6); assert.equal(S.inv.bread, 6); assert.ok(S.skills.cooking > 0, 'cooking xp');
-G.advance(120); assert.equal(S.ventures.bakery.out, 0, 'idle without grain');
-assert.ok(G.ventureUpgrade('bakery', 'oven')); G.give('grain', 3); G.ventureStock('bakery'); G.advance(30); assert.equal(S.ventures.bakery.out, 2, 'double speed oven');
+dawnPass(); assert.equal(S.ventures.bakery.out, 0, 'idle without grain');
+G.give('grain', 60); G.ventureStock('bakery'); dawnPass(); assert.equal(S.ventures.bakery.out, 16, 'a day makes at most eight batches'); G.ventureTake('bakery'); S.ventures.bakery.stock = {};
+assert.ok(G.ventureUpgrade('bakery', 'oven')); G.give('grain', 60); G.ventureStock('bakery'); dawnPass(); assert.equal(S.ventures.bakery.out, 32, 'the oven doubles the batches a day');
 // by hand
 G.give('grain', 3); assert.ok(G.ventureHand('bakery').ok); assert.equal(G.ventureHand('bakery').ok, false);
 

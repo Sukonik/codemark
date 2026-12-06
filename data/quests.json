@@ -113,6 +113,14 @@
     {
      "type": "quest",
      "id": "mark_remembers"
+    },
+    {
+     "type": "anySkill",
+     "level": 3
+    },
+    {
+     "type": "day",
+     "day": 2
     }
    ],
    "hint": "A traveler has made camp east of the shrine, at Wayfarers' Rest.",
