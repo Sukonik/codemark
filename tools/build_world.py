@@ -511,6 +511,61 @@ buildings += cap_buildings
 CAP_LAMPS = [[68, 273], [71, 273], [138, 275], [141, 275], [108, 232], [111, 232], [108, 238], [111, 238], [97, 246], [124, 246], [100, 258], [104, 262], [114, 262], [98, 270], [121, 270], [109, 268], [92, 252], [126, 252]]
 CAP_FIRES = [[109, 250]]
 
+# ---- v0.18.5 The Orchard Road (DRAFT): the road south from Kingsreach to Applewick (DRAFT name) and, later, Lyceria ----
+# Rows are inserted BEFORE the dungeon blocks, so the dungeons slide down by OR_ROWS (js/state.js MIGRATIONS shifts any save that was standing inside one).
+OR_ROWS = 64
+OR_Y0 = H                                         # first Orchard Road row (280)
+for _ in range(OR_ROWS):
+    g.append(["H"] * W)
+H += OR_ROWS
+orng = random.Random(1805)                        # its own seed, so nothing older moves
+OR = [60, OR_Y0, 148, OR_Y0 + OR_ROWS - 3]         # the open country, x60 to 148, y280 to 341
+rect(OR[0], OR[1], OR[2], OR[3], ".")
+rect(104, 279, 105, OR_Y0, ":")                    # from the Kingsreach plaza through the south wall onto the road
+rect(104, OR[1], 105, OR[3] + 2, ":")             # the Orchard Road itself, straight south to the Lyceria gate
+def grove(x0, y0, x1, y1, ch, sx=2, sy=2):        # rows of fruit trees or vines, with walking lanes between
+    for y in range(y0, y1 + 1, sy):
+        for x in range(x0, x1 + 1, sx): g[y][x] = ch
+grove(62, 284, 86, 298, "A", 2, 2)                # the apple orchard
+grove(62, 322, 86, 336, "Y", 2, 2)                # the pear orchard
+for y in range(284, 299, 3):                      # the vineyard: long rows of vines, a lane between each
+    for x in range(124, 147): g[y][x] = "G"
+for y in range(322, 331, 3):                      # kiwi vines on trellises
+    for x in range(124, 136): g[y][x] = "K"
+rect(124, 332, 146, 340, "W")                     # a big single-crop wheat farm
+rect(62, 302, 86, 318, ",")                       # the ranch pasture (darker grass); animals live here
+APPLE = [86, 296, 123, 324]                        # Applewick, inside the open country
+rect(86, 302, 122, 303, "P"); rect(86, 320, 122, 321, "P")      # the paved strips in front of the shop doors
+rect(104, 302, 105, 321, ":")
+or_buildings = [
+    {"id": "applewick_kennel", "name": "Applewick Kennel", "kind": "shop", "x": 88, "y": 298, "w": 5, "h": 4, "roof": "#8a5a3a", "door": [90, 302]},
+    {"id": "applewick_cattery", "name": "Applewick Cattery", "kind": "shop", "x": 95, "y": 298, "w": 5, "h": 4, "roof": "#9a6a7a", "door": [97, 302]},
+    {"id": "applewick_aviary", "name": "Applewick Aviary", "kind": "shop", "x": 110, "y": 298, "w": 5, "h": 4, "roof": "#5a7a8a", "door": [112, 302]},
+    {"id": "applewick_stables", "name": "Applewick Stables", "kind": "shop", "x": 117, "y": 298, "w": 6, "h": 4, "roof": "#7a4a2a", "door": [119, 302]},
+    {"id": "windfall_inn", "name": "The Windfall Inn", "kind": "shop", "x": 88, "y": 316, "w": 6, "h": 4, "roof": "#7a3a2a", "door": [90, 320]},
+    {"id": "cider_house", "name": "The Cider House", "kind": "hall", "x": 96, "y": 316, "w": 5, "h": 4, "roof": "#a8742f", "door": [98, 320],
+     "keeper": "Tamsin Orchardson", "lines": ["The press runs from the first apple to the last frost. Apples in, cider out.", "Pick apples in the orchard west of the road and bring a basket to the market."]},
+    {"id": "applewick_market", "name": "Applewick Farm Market", "kind": "shop", "x": 110, "y": 316, "w": 6, "h": 4, "roof": "#8a6a2f", "door": [112, 320]},
+]
+for b in or_buildings: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
+buildings += or_buildings
+for _ in range(240):                              # oak and pine woods, kept off the road, the town, the groves and the fields
+    x, y = orng.randint(OR[0] + 1, OR[2] - 1), orng.randint(OR[1] + 2, OR[3] - 1)
+    if 100 <= x <= 109: continue
+    if 84 <= x <= 124 and 294 <= y <= 324: continue
+    if 61 <= x <= 87 and (283 <= y <= 299 or 321 <= y <= 337 or 301 <= y <= 319): continue
+    if 123 <= x <= 147 and (283 <= y <= 299 or 321 <= y <= 341): continue
+    if g[y][x] == ".": g[y][x] = "T"
+OR_LAMPS = [[90, 304], [98, 304], [108, 304], [114, 304], [120, 304], [90, 319], [98, 319], [108, 319], [114, 319], [103, 300], [106, 300], [103, 296], [106, 296], [103, 288], [106, 288], [103, 330], [106, 330]]
+OR_FIRES = [[104, 311]]
+OR_FAUNA = [
+    {"zone": "orchard_ranch", "animal": "cow", "rect": [62, 303, 86, 317], "max": 4}, {"zone": "orchard_ranch", "animal": "horse", "rect": [62, 303, 86, 317], "max": 4},
+    {"zone": "orchard_ranch", "animal": "sheep", "rect": [62, 303, 86, 317], "max": 5}, {"zone": "orchard_ranch", "animal": "goat", "rect": [62, 303, 86, 317], "max": 3},
+    {"zone": "orchard_farm", "animal": "hen", "rect": [100, 322, 123, 330], "max": 4}, {"zone": "orchard_farm", "animal": "pig", "rect": [124, 322, 146, 331], "max": 3},
+    {"zone": "orchard_woods_w", "animal": "deer", "rect": [60, 284, 70, 340], "max": 5}, {"zone": "orchard_woods_w", "animal": "rabbit", "rect": [60, 284, 70, 340], "max": 6},
+    {"zone": "orchard_woods_e", "animal": "deer", "rect": [137, 284, 148, 340], "max": 4}, {"zone": "orchard_woods_e", "animal": "fox", "rect": [137, 284, 148, 340], "max": 3},
+]
+
 # ---------- v0.14.1 dungeons: walk-in torchlit chambers ----------
 # Each dungeon is a block of stone appended below the world (rows after the Kingsreach map). A door on the surface leads in
 # (entrance), a door inside leads out (exit). Geometry lives here; boss rules live in data/bosses.json.
@@ -585,7 +640,8 @@ world = {
         {"id": "sunken_ship", "name": "The Sunken Ship", "x": 181, "y": 58, "w": 6, "h": 3, "water": True},
     ],
     "markShrines": shrines5,
-    "gates": [{"id": "aldermark_gate", "name": "The Aldermark Gate", "rect": [84, 177, 112, 177], "back": [100, 176], "flag": "aldermarkOpen", "msg": "The gate is shut. Speak with Captain Voss at the gate."}],   # v0.12: closed until your crest is registered
+    "gates": [{"id": "aldermark_gate", "name": "The Aldermark Gate", "rect": [84, 177, 112, 177], "back": [100, 176], "flag": "aldermarkOpen", "msg": "The gate is shut. Speak with Captain Voss at the gate."},
+              {"id": "lyceria_gate", "name": "The Lyceria Gate", "rect": [104, OR[3], 105, OR[3]], "back": [104, OR[3] - 2], "flag": "lyceriaOpen", "msg": "Lyceria's gate is closed for now. The Arcanum is coming in a later update."}],   # v0.12: closed until your crest is registered
     "tolls": [{"id": "gate_river", "name": "The Gate Toll", "rect": [174, 80, 177, 80], "gold": 15, "minutes": 240}],   # the sea road to the gateway costs a small toll
     "spore": [[GX0, EDGE_END + 1, GX1, GY1]],      # toxic air: slow poison unless you wear a Filter Mask (roads and camps are clear)
     "dungeons": dungeons,
@@ -604,10 +660,12 @@ world = {
         {"id": "cache_ines", "name": "Harbor overlook post", "x": 116, "y": 12},
         {"id": "cache_kaia", "name": "East dock edge", "x": 116, "y": 22},
     ],
-    "fires": [[69, 22], [94, 87], [94, 120], *HUT_FIRES, *GATE_FIRES, *MARCH_FIRES, *CAP_FIRES],
+    "fires": [[69, 22], [94, 87], [94, 120], *HUT_FIRES, *GATE_FIRES, *MARCH_FIRES, *CAP_FIRES, *OR_FIRES],
     "tents": camp_tents,
     "places": [
         {"id": "emberwell", "name": "Emberwell", "rect": [6, 3, 31, 33]},
+        {"id": "applewick", "name": "Applewick", "rect": [APPLE[0], APPLE[1], APPLE[2], APPLE[3]]},
+        {"id": "orchard_road", "name": "The Orchard Road", "rect": [OR[0], OR[1] - 1, OR[2], OR[3] + 2]},
         {"id": "camp", "name": "Wayfarers' Rest", "rect": [64, 15, 77, 27]},
         {"id": "saltby", "name": "Saltby", "rect": [81, 9, 117, 33]},
         {"id": "cairn", "name": "Cairn", "rect": [70, 50, 118, 74]},
@@ -639,8 +697,8 @@ world = {
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS],
-    "fauna": FAUNA,
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS],
+    "fauna": FAUNA + OR_FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 58, 31], "max": 7},
         {"enemy": "orange_slime", "rect": [92, 37, 96, 43], "max": 3, "roam": 3},

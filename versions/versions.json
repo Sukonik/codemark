@@ -1,6 +1,31 @@
 {
  "versions": [
   {
+   "version": "v0.18.5",
+   "name": "The Orchard Road",
+   "date": "2026-12-06",
+   "commit": "pending",
+   "summary": "A new road south of Aldermark with apple and pear groves, a vineyard, kiwi vines, a wheat farm, a ranch and the town of Applewick, with kennel, cattery, aviary and stables, plus ten horse coats.",
+   "highlights": [
+    "The Orchard Road: apple and pear groves, a vineyard, kiwi vines and a wheat farm you can pick and harvest",
+    "Applewick town: Windfall Inn, cider house, market, and a kennel, cattery, aviary and stables for dogs, cats, eagles and horses",
+    "Ten horse coats (bay, chestnut, black, dapple grey, palomino, white, dun, roan, pinto, appaloosa); buy up to 6 horses, name each and ride any of them from the horse button",
+    "Ten new proposed characters around Applewick (DRAFT)",
+    "Lyceria's gate at the south end stays closed until a later update",
+    "The dungeons slid 64 rows south to make room; old saves are moved automatically"
+   ],
+   "screenshots": [
+    "horses.jpg",
+    "desktop-orchard.jpg",
+    "phone-applewick.jpg",
+    "desktop-applewick.jpg",
+    "desktop-vineyard.jpg",
+    "desktop-stables-row.jpg",
+    "desktop-horse-shop.jpg",
+    "desktop-horse-shop-owned.jpg"
+   ]
+  },
+  {
    "version": "v0.18.4",
    "name": "Cats and Eagles",
    "date": "2026-12-06",

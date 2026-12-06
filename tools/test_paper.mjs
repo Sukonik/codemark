@@ -31,7 +31,7 @@ const blocked = new Set(); for (const b of W.buildings) for (let j = b.y; j < b.
 const open = (x, y) => W.rows[y]?.[x] && !SOLID.has(W.rows[y][x]) && W.rows[y][x] !== '~' && !blocked.has(x + ',' + y);
 const MARCH = W.places.find(p => p.id === 'marches').rect;
 for (const z of W.fauna) {
-  assert.ok(A[z.animal], z.animal); assert.ok(z.rect[0] >= MARCH[0] && z.rect[2] <= MARCH[2] && z.rect[1] >= MARCH[1] && z.rect[3] <= MARCH[3], z.zone + ' is in the Marches');
+  assert.ok(A[z.animal], z.animal); if (/^orchard_/.test(z.zone)) continue; assert.ok(z.rect[0] >= MARCH[0] && z.rect[2] <= MARCH[2] && z.rect[1] >= MARCH[1] && z.rect[3] <= MARCH[3], z.zone + ' is in the Marches');
   let n = 0; for (let y = z.rect[1]; y <= z.rect[3]; y++) for (let x = z.rect[0]; x <= z.rect[2]; x++) if (open(x, y)) n++; assert.ok(n >= z.max * 6, z.zone + ' has room for its ' + z.animal);
   if (z.zone.startsWith('wardwood')) continue;   // the woods may keep a couple of weak slimes
   for (const s of W.spawns) { const [x0, y0, x1, y1] = s.rect; assert.ok(x1 < z.rect[0] || x0 > z.rect[2] || y1 < z.rect[1] || y0 > z.rect[3], z.zone + ' shares ground with ' + s.enemy); }

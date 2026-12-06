@@ -191,6 +191,78 @@
   "feedBond": 10,
   "feedPerDay": 3,
   "rideSpeed": 2,
-  "note": "DRAFT. You adopt a horse at the ranch once you own land. A kin horse (bond 50 or more) follows you when you are on foot."
+  "note": "DRAFT. You adopt a horse at the ranch once you own land. A kin horse (bond 50 or more) follows you when you are on foot.",
+  "coats": [
+   {
+    "id": "bay",
+    "name": "Bay",
+    "primary": "#8a5a3a",
+    "accent": "#2d2320",
+    "price": 150
+   },
+   {
+    "id": "chestnut",
+    "name": "Chestnut",
+    "primary": "#a8532a",
+    "accent": "#6a3418",
+    "price": 170
+   },
+   {
+    "id": "black",
+    "name": "Black",
+    "primary": "#2c2826",
+    "accent": "#14110f",
+    "price": 190
+   },
+   {
+    "id": "grey",
+    "name": "Dapple grey",
+    "primary": "#a2a8ae",
+    "accent": "#6e737a",
+    "price": 200
+   },
+   {
+    "id": "palomino",
+    "name": "Palomino",
+    "primary": "#d9b062",
+    "accent": "#f4ecd8",
+    "price": 220
+   },
+   {
+    "id": "white",
+    "name": "White",
+    "primary": "#f0ebe2",
+    "accent": "#d6cdbf",
+    "price": 240
+   },
+   {
+    "id": "dun",
+    "name": "Dun",
+    "primary": "#b99b6c",
+    "accent": "#46372a",
+    "price": 200
+   },
+   {
+    "id": "roan",
+    "name": "Strawberry roan",
+    "primary": "#a8665c",
+    "accent": "#5a342e",
+    "price": 230
+   },
+   {
+    "id": "pinto",
+    "name": "Pinto",
+    "primary": "#efe7da",
+    "accent": "#5a3a26",
+    "price": 260
+   },
+   {
+    "id": "appaloosa",
+    "name": "Appaloosa",
+    "primary": "#e2d8c6",
+    "accent": "#3a2e26",
+    "price": 280
+   }
+  ]
  }
 }

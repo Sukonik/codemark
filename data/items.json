@@ -951,6 +951,42 @@
    "xp": 6,
    "respawn": 30,
    "chance": 0.8
+  },
+  "A": {
+   "id": "apple_tree",
+   "label": "Pick apples",
+   "skill": "farming",
+   "item": "apple",
+   "xp": 9,
+   "respawn": 40,
+   "chance": 0.85
+  },
+  "Y": {
+   "id": "pear_tree",
+   "label": "Pick pears",
+   "skill": "farming",
+   "item": "pear",
+   "xp": 9,
+   "respawn": 40,
+   "chance": 0.85
+  },
+  "G": {
+   "id": "grapevine",
+   "label": "Pick grapes",
+   "skill": "farming",
+   "item": "grapes",
+   "xp": 10,
+   "respawn": 45,
+   "chance": 0.8
+  },
+  "K": {
+   "id": "kiwi_vine",
+   "label": "Pick kiwi",
+   "skill": "farming",
+   "item": "kiwi",
+   "xp": 12,
+   "respawn": 55,
+   "chance": 0.7
   }
  },
  "enemies": {

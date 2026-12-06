@@ -175,6 +175,9 @@ const MIGRATIONS = [
   s => { // rev 8 -> 9: the night light goes back to the classic v0.1/v0.2 style (the old default 'soft' left a lit patch in the top-left corner)
     if (s.familiar?.lamp && (!s.familiar.lamp.style || s.familiar.lamp.style === 'soft')) s.familiar.lamp.style = 'classic';
   },
+  s => { // rev 9 -> 10 (v0.18.5): the Orchard Road was built where the dungeon blocks used to start, so the dungeons slid 64 rows down; a save standing inside one moves with it
+    if (s.pos && s.pos.y >= 282 * 32) s.pos.y += 64 * 32;
+  },
 ];
 export function migrate(s) {
   fill(s, defaults());
@@ -2017,6 +2020,19 @@ export function stableSwap(i) {   // bring a stabled horse out as the one you ri
   S.castle.horses[i] = S.mounts.horse; if (!S.castle.horses[i]) S.castle.horses.splice(i, 1);
   S.mounts.horse = h; S.mounts.riding = false; emit('horse'); autosave(); return true;
 }
+// v0.18.5: Applewick Stables sells horses in more coats (up to 6 in all); extra horses are boarded in the stable list
+export const horseCoats = () => horseCfg().coats || [];
+export const horseCoat = h => h?.coat || 'bay';
+export const horseSpriteId = h => horseCoat(h) === 'bay' ? 'horse' : 'horse_' + horseCoat(h);
+export function horseBuy(coat) {
+  const c = horseCoats().find(x => x.id === coat); if (!c) return { ok: false, msg: 'No such coat.' };
+  const max = HORSE_CAP(); if (stableHorses().length >= max) return { ok: false, msg: `You can keep ${max} horses. Sell or free a stall first.` };
+  if (!spend(c.price)) return { ok: false, msg: `A ${c.name.toLowerCase()} horse costs ${c.price} gold.` };
+  const names = horseCfg().names || ['Biscuit'], used = stableHorses().map(h => h.name), name = names.find(n => !used.includes(n)) || `${names[0]} ${used.length + 1}`;
+  const h = { name, coat: c.id, bond: 0, fed: { day: 0, n: 0 } };
+  if (!S.mounts.horse) S.mounts.horse = h; else S.castle.horses.push(h);
+  logEvent(`Bought ${name}, a ${c.name.toLowerCase()} horse`); emit('horse'); autosave(); return { ok: true, msg: `${name} is yours.` };
+}
 export const breedDef = id => (CS().dogs?.breeds || []).find(b => b.id === id);
 export const dogOut = () => S.castle?.dog ? breedDef(S.castle.dog) : null;
 // v0.18.0: companion pets: names, wait, camp, call, shared cap
@@ -2095,6 +2111,7 @@ export function eagleSurveyDone() { S.pets.cd.survey = absMin() + PETS().eagle.s
 export function setDungeonPref(v) { S.pets.dungeon = v === 'along' ? 'along' : 'wait'; emit('dogs'); autosave(); }
 export function renameHorseAt(i, name) { const h = stableHorses()[i], n = cleanName(name); if (!h || !n) return false; h.name = n; emit('horse'); autosave(); return true; }
 // the closest building of a kind (for "nearest ranch" and "nearest dog shop")
+export function nearestOf(ids) { const l = ids.map(nearestPlace).filter(Boolean); return l.sort((a, b) => a.tiles - b.tiles)[0] || null; }
 export function nearestPlace(id) {
   const b = (D.world?.buildings || []).find(x => x.id === id); if (!b) return null;
   const dx = (b.x + b.w / 2) - S.pos.x / 32, dy = (b.y + b.h / 2) - S.pos.y / 32, d = Math.round(Math.hypot(dx, dy));
