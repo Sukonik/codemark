@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.17.2",
+   "name": "Dog Breeds Redrawn",
+   "date": "2026-12-06",
+   "commit": "2ce1c71f2b82b3f1b06174a5c18c88997bd754fa",
+   "summary": "Each of the nine dog breeds now has its own design and a collar, so they look like pets rather than wild dogs.",
+   "highlights": [
+    "Akita: stocky, with a big curled tail, small pointed ears and a cream mask",
+    "Brittany: small, white with orange patches and a short tail",
+    "Pointer: lean, with a long muzzle, liver patches and a thin tail",
+    "Collie: sable with a white ruff, feathered coat and a plume tail",
+    "Beagle: tricolour with a dark saddle, long floppy ears and a white-tipped tail",
+    "Labrador: broad head and a thick otter tail; Husky: pricked ears, mask and blue eyes; Dalmatian: spots; Shepherd: black saddle and big ears",
+    "Every dog wears a collar with a tag (art is DRAFT)",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "breeds.jpg",
+    "desktop-lodge-dogs.jpg"
+   ]
+  },
+  {
    "version": "v0.17.1",
    "name": "Dog Shop and Homes",
    "date": "2026-12-06",

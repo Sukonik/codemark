@@ -14,7 +14,7 @@ const shop = D.world.buildings.find(b => b.id === 'dog_shop'); assert.ok(shop &&
 assert.equal(G.placeOfTile(shop.x, shop.y), 'gateway'); for (const b of D.world.buildings) if (b.id !== 'dog_shop') assert.ok(shop.x + shop.w < b.x || b.x + b.w < shop.x || shop.y + shop.h < b.y || b.y + b.h < shop.y, 'dog shop clear of ' + b.id);
 assert.equal(D.world.rows[shop.door[1]][shop.door[0]], '.', 'the door opens onto open ground');
 assert.ok(C.dogs.breeds.length >= 9, 'more breeds'); const cols = new Set();
-for (const b of C.dogs.breeds) { assert.ok(b.price > 0 && b.blurb && b.color); const a = D.sprites.animals[b.id]; assert.ok(a && a.recipe.variant === 'dog', b.id + ' sprite'); cols.add(a.recipe.primary + a.recipe.accent); assert.doesNotMatch(b.blurb, /[–—]/); }
+for (const b of C.dogs.breeds) { assert.ok(b.price > 0 && b.blurb && b.color); const a = D.sprites.animals[b.id]; assert.ok(a && /^dog(_|$)/.test(a.recipe.variant), b.id + ' sprite'); cols.add(a.recipe.primary + a.recipe.accent); assert.doesNotMatch(b.blurb, /[–—]/); }
 assert.equal(cols.size, C.dogs.breeds.length, 'each breed has its own look');
 // six homes besides the mansion
 const homes = D.land.plots.filter(p => p.prebuilt && !/castle|keep|stonecrown|mansion/i.test(p.prebuilt) && C.dogs.homePlaces.includes(p.place)); assert.equal(homes.length, 6, 'six homes besides the mansion and castles');
