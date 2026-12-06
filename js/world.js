@@ -1231,6 +1231,8 @@ export class WorldScene extends Phaser.Scene {
     const m = G.meet(n.id);
     if (m.first) toast(`MarkBook: you met ${n.name}`, 'gold');
     if (m.gain) this.float(n.s.x, n.s.y - 44, `+${m.gain} ♥`, '#ff9db4');
+    const fd = G.followerDef(n.id);
+    if (fd?.guildNudge && fd.guild && !G.S.guilds[fd.guild] && !n.nudged) { n.nudged = true; return dialog([[n.name, fd.guildNudge]]); }   // v0.14.7: they say it themselves
     if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
     if (G.bardDef(n.id) && (G.bardsOn() || G.bardDef(n.id).always) && !G.partyIds().includes(n.id)) return openBard(n.id);
     if (G.partyIds().includes(n.id)) { const l = G.followerLine(n.id); if (l) return dialog([[n.name, l]]); }

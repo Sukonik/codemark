@@ -157,7 +157,8 @@
       "I polished my axe for our date. That counts as dressing up, yes?"
      ]
     }
-   }
+   },
+   "guildNudge": "Join the Red Axe at the hall here in Cairn, and I'll swing at your side. No trial needed, just the dues."
   },
   {
    "id": "orrin",
@@ -250,7 +251,8 @@
       "I drew a plan for a cottage with a window facing the sunrise. It is not for anyone in particular. It is for you."
      ]
     }
-   }
+   },
+   "guildNudge": "Take up the Stonebound ledger and I'll come along. A builder should see what gets built."
   },
   {
    "id": "ines",
@@ -354,7 +356,8 @@
       "I pressed a flower into my field journal today. The caption says 'you, probably'."
      ]
     }
-   }
+   },
+   "guildNudge": "Join the Wayfinders and I'll walk the roads with you. I only travel with members of the guild."
   },
   {
    "id": "kaia",
@@ -437,7 +440,8 @@
       "I practiced a speech for you in the mirror. The mirror was moved. I did not rehearse that part."
      ]
     }
-   }
+   },
+   "guildNudge": "Put your name down with the Twin Fangs and I'm yours. I was never good at standing still anyway."
   },
   {
    "id": "calla",

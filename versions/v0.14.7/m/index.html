@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no, interactive-widget=resizes-content">
+<meta name="theme-color" content="#121a16">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>CODEMARK</title>
+<link rel="icon" href="docs/brand/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/royal.css">
+<link rel="stylesheet" href="css/mobile.css">
+</head>
+<!-- MOBILE ENTRY: same game and shared js/data/css as ../index.html (via <base>). Keep the markup below in sync with it. -->
+<body class="mobile touch">
+<div id="game"></div>
+
+<!-- Title + crest creator -->
+<section id="title" class="screen">
+  <div class="title-card">
+    <div id="titleCrest" class="title-crest"></div>
+    <h1>CODEMARK</h1>
+    <p class="tag">Found a house. Earn your marks.</p>
+    <div id="titleButtons" class="stack-btns">
+      <p class="loading">Loading the vale…</p>
+    </div>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </div>
+</section>
+
+<section id="creator" class="screen" hidden>
+  <div class="creator">
+    <div class="creator-preview">
+      <div id="crestPreview"></div>
+      <p id="crestBlazon" class="blazon"></p>
+    </div>
+    <form id="creatorForm" class="creator-form" autocomplete="off">
+      <h2>Found your house</h2>
+      <label>House name <input id="fHouse" maxlength="18" required value="Saphir"></label>
+      <label>Your name <input id="fHero" maxlength="16" required value="Nate"></label>
+      <label>Earth city of origin <small>(optional, can be made up)</small> <input id="fOrigin" maxlength="40" placeholder="Somewhere on Earth" autocomplete="off"></label>
+      <fieldset><legend>Shield</legend><div id="optShape" class="chips"></div></fieldset>
+      <fieldset><legend>Division</legend><div id="optDivision" class="chips"></div></fieldset>
+      <fieldset><legend>First colour</legend><div id="optC1" class="swatches"></div></fieldset>
+      <fieldset><legend>Second colour</legend><div id="optC2" class="swatches"></div></fieldset>
+      <fieldset><legend>Charge</legend><div id="optCharge" class="charges"></div></fieldset>
+      <div class="row-btns">
+        <button type="button" id="btnRandom" class="ghost">Surprise me</button>
+        <button type="submit" class="primary">Enter Emberwell</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- HUD -->
+<div id="hud" hidden>
+  <div class="hud-left">
+    <button id="hudCrest" class="hud-crest" aria-label="Open crest"></button>
+    <div class="hud-stats">
+      <div id="hudHouse" class="hud-house"></div>
+      <div class="bar"><i id="hpBar"></i><span id="hpText"></span></div>
+      <div id="hudGold" class="gold"></div>
+    </div>
+  </div>
+  <div id="quickIcons" class="quick-icons" role="group" aria-label="Quick access">
+    <button id="qiBag" class="icon-btn qi" data-qi="bag" aria-label="Backpack: items and gear" title="Backpack"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M9 6.500V5a3 3 0 0 1 6 0v1.500 M7 6.500h10a2.500 2.500 0 0 1 2.500 2.500v10.500a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V9A2.500 2.500 0 0 1 7 6.500z M4.500 12.500h15 M9 16.500h6v5H9z" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+    <button id="qiArms" class="icon-btn qi" data-qi="weapons" aria-label="Weapons" title="Weapons"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2.500l2.200 3.200V15h-4.400V5.700z M6.500 15h11 M12 15v4.500 M9.500 21.500h5" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 6v8" stroke="currentColor" stroke-width="1" opacity=".5"/></svg></button>
+    <button id="qiMagic" class="icon-btn qi" data-qi="magic" aria-label="Magic" title="Magic"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M13.200 7L17.800 1.200 16.600 8.600z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/><path d="M4.500 22.500c-.6-6 .8-11 5.200-14.200l-.7-4 3 2.200c1.800-.4 3.400.3 4.600 1.800l2.800 4.200c.9 1.300.5 2.600-.7 3.100-1.200.4-2.400 0-3.400-.6-.9 1.600-1 3.500-1 7.500z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/><path d="M9.200 10.500C7.500 13 6.800 16 7 19.500" fill="none" stroke="#0d1310" stroke-width="1.300" stroke-linecap="round"/><circle cx="14.800" cy="10.800" r="1.100" fill="#0d1310"/></svg></button>
+    <button id="btnRide" class="icon-btn qi" aria-label="Ride your horse" title="Ride" hidden><svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 18l2-6 4-2 3-4 4 1 2 3-2 2 1 6 M8 18v3 M16 17v4 M5 12l-2 1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="hud-right">
+    <div id="musicPad" class="music-pad" role="group" aria-label="Music and lamp">
+      <button id="mpPrev" class="mp-btn" aria-label="Previous track"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 5v14M19 5L9 12l10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <button id="mpPlay" class="mp-btn" aria-label="Pause or play music"></button>
+      <button id="mpNext" class="mp-btn" aria-label="Next track"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <button id="mpLamp" class="mp-btn" aria-label="Lumen's lamp on or off"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span id="mpName" class="mp-name"></span>
+    </div>
+    <div id="hudClock" class="clock"></div>
+    <button id="btnBoat" class="icon-btn" aria-label="Boat" hidden><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 15h18l-2.500 4.500h-13z M12 3v10 M12 4l6 8h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+    <button id="btnPhone" class="icon-btn" aria-label="Phone" hidden><svg viewBox="0 0 24 24" width="22" height="22"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.500 18.500h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button id="btnTerm" class="icon-btn" aria-label="Terminal" hidden><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="4.500" width="18" height="15" rx="2.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10l3 2.500L7 15M12.500 15H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="btnSave" class="icon-btn" aria-label="Save and Load"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 4h11l3 3v13H5z M8 4v5h7V4 M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+    <button id="btnMenu" class="icon-btn" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="quickMenu" class="quick-menu" role="menu" aria-label="Quick menu" hidden></div>
+  <div id="questTrack" class="quest-track" hidden></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="lumen" class="lumen" hidden><span class="orb"></span><p></p></div>
+  <div id="touchzone" class="touchzone"></div>
+  <div id="joy" class="joy"><i class="ar n"></i><i class="ar e"></i><i class="ar s"></i><i class="ar w"></i><div class="knob"></div></div>
+  <div class="sidebtns">
+    <button id="btnCast" class="rb castbtn" hidden aria-label="Cast Flamewheel"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z" fill="currentColor"/></svg><span id="manaTxt"></span></button>
+    <button id="btnWeapon" class="rb weaponbtn" aria-label="Weapon wheel"><img id="weaponIcon" alt=""></button>
+    <button class="rb" data-tab="bag" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 10 0v1h1.5l1 10h-15l1-10H7zm2 0v1h6V9a3 3 0 0 0-6 0z" fill="currentColor"/></svg></button>
+    <button class="rb" data-tab="quests" aria-label="Quests"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zm8 1.5V8h3.5M9 12h7M9 15.5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="rb" data-tab="skills" aria-label="Skills"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div id="spellBar" class="spellbar" role="group" aria-label="Quick spells" hidden></div>
+  <button id="btnAction" class="action" disabled aria-label="Action">
+    <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="currentColor"/></svg>
+    <span class="lbl">Act</span>
+  </button>
+</div>
+
+<!-- Weapon wheel -->
+<div id="wheel" class="wheel" hidden role="dialog" aria-label="Weapon wheel"></div>
+
+<!-- Dialog -->
+<div id="dialog" class="dialog" hidden>
+  <div id="dlgName" class="dlg-name"></div>
+  <p id="dlgText"></p>
+  <div class="dlg-next">Tap to continue</div>
+</div>
+
+<!-- Sheet panels -->
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-card">
+    <header>
+      <div class="sheet-head"><h2 id="sheetTitle"></h2><span id="sheetSaved" class="saved-ago" hidden></span></div>
+      <button id="sheetSave" class="r-btn r-btn--secondary r-btn--sm" hidden>Save / Load</button>
+      <button id="sheetClose" class="icon-btn" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <nav id="sheetGroups" class="tabs groups" hidden></nav>
+    <nav id="sheetTabs" class="tabs"></nav>
+    <div id="sheetBody" class="sheet-body"></div>
+  </div>
+</div>
+
+<script src="js/zoomguard.js"></script>
+<script src="js/uiscale.js"></script>
+<script src="lib/phaser.min.js"></script>
+<script type="module" src="js/main.js"></script>
+<a href="../../" style="position:fixed;z-index:99;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#0d1310e6;color:#e8c15a;border:1px solid #e8c15a66;border-radius:999px;padding:4px 12px;font:600 12px/1.4 system-ui,sans-serif;text-decoration:none;white-space:nowrap">Archived v0.14.7 · Play latest ▸</a>
+</body>
+</html>
