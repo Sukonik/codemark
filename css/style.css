@@ -290,5 +290,5 @@ html[data-ui="desktop"] #hud,html[data-ui="large"] #hud,html[data-ui="tv"] #hud{
 
 .dlg-choices{display:flex;gap:10px;margin-top:10px;justify-content:flex-end}.dlg-choices[hidden]{display:none}
 
-/* v0.18.2: pet buttons use the emoji glyphs (the white silhouette of the dog read as a blob, so they stay in colour) */
-.quick-icons .qi .emo{font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:24px;line-height:1;}
+/* v0.18.3: the four pet buttons use the 🐎 🐕 🐈 🦅 glyphs as white silhouettes; dog, cat and eagle use their own emoji the same way (no redrawn art) */
+.quick-icons .qi .emo{font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:24px;line-height:1;filter:brightness(0) invert(1);opacity:.95}
