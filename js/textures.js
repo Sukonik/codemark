@@ -14,8 +14,8 @@ function canvas(scene, key, w, h, draw) {
 function ellipse(ctx, x, y, rx, ry, fill) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); }
 function circle(ctx, x, y, r, fill) { ellipse(ctx, x, y, r, r, fill); }
 
-export const TILE_INDEX = { '.': 0, ',': 1, ':': 2, 'P': 3, '~': 4, '=': 5, 's': 6, 'H': 7, 'n': 8, 'j': 9, 'k': 10, 'T': 0, 'R': 1, 'W': 6, 'J': 9, 'V': 9, 'B': 9 };   // j: jungle floor (v0.11); J, V, B stand on it
-export const SOLID = new Set(['~', 'T', 'R', 'H', 'J', 'V']);
+export const TILE_INDEX = { '.': 0, ',': 1, ':': 2, 'P': 3, '~': 4, '=': 5, 's': 6, 'H': 7, 'n': 8, 'j': 9, 'k': 10, 'T': 0, 'R': 1, 'W': 6, 'J': 9, 'V': 9, 'B': 9, 'A': 0, 'Y': 0, 'G': 0, 'K': 0 };   // j: jungle floor (v0.11); J, V, B stand on it
+export const SOLID = new Set(['~', 'T', 'R', 'H', 'J', 'V', 'A', 'Y', 'G', 'K']);   // v0.18.5: apple, pear, grape and kiwi plants are solid too
 
 export function makeTileset(scene) {
   const T = 32;
@@ -73,6 +73,23 @@ export function makeProps(scene) {
     sheet((dx, dy) => { ctx.beginPath(); ctx.arc(22 + dx, 17 + dy, 14, 0, 6.3); ctx.fill(); }, '#3b7433', '#285226');
     sheet((dx, dy) => { ctx.beginPath(); ctx.arc(19 + dx, 12 + dy, 8, 0, 6.3); ctx.fill(); }, '#58963f', '#3b7433');
     ctx.fillStyle = 'rgba(255,255,255,.07)'; for (let i = 0; i < 40; i++) ctx.fillRect(8 + (i * 37 % 28), 5 + (i * 53 % 30), 1, 1);
+  });
+  // v0.18.5 the Orchard Road plants (paper-cut): apple and pear trees, a grapevine on a post, a kiwi vine on a trellis
+  const fruitTree = (key, leaf1, leaf2, fruit) => canvas(scene, key, 44, 52, (ctx) => {
+    ellipse(ctx, 22, 47, 14, 4, 'rgba(0,0,0,.28)'); ctx.fillStyle = '#5e3e24'; ctx.fillRect(19, 28, 6, 19);
+    ellipse(ctx, 22, 20, 17, 15, leaf1); ellipse(ctx, 15, 17, 9, 8, leaf2); ellipse(ctx, 29, 24, 9, 7, leaf2);
+    [[12, 18], [24, 12], [30, 22], [20, 26], [14, 26]].forEach(([x, y]) => { ellipse(ctx, x, y, 3, 3, fruit); ellipse(ctx, x - .8, y - 1, .9, .9, 'rgba(255,255,255,.5)'); });
+  });
+  fruitTree('apple_tree', '#2f6a2e', '#4c8a3c', '#d83a3a'); fruitTree('pear_tree', '#3f7a32', '#6a9a3e', '#d8d060');
+  canvas(scene, 'grapevine', 32, 40, (ctx) => {
+    ctx.fillStyle = '#5a3b22'; ctx.fillRect(5, 6, 2, 32); ctx.fillRect(25, 6, 2, 32); ctx.strokeStyle = '#8a6a44'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(6, 10); ctx.lineTo(26, 10); ctx.stroke();
+    ellipse(ctx, 16, 17, 12, 8, '#3f7a32'); ellipse(ctx, 9, 20, 6, 5, '#5a9a3e'); ellipse(ctx, 23, 21, 6, 5, '#5a9a3e');
+    [[10, 27], [16, 29], [22, 27], [13, 32], [19, 33]].forEach(([x, y]) => ellipse(ctx, x, y, 3.2, 3.6, '#5a2a7a'));
+  });
+  canvas(scene, 'kiwi_vine', 32, 40, (ctx) => {
+    ctx.fillStyle = '#6a4a2c'; ctx.fillRect(15, 14, 2, 24); ctx.strokeStyle = '#6a4a2c'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(3, 12); ctx.lineTo(29, 12); ctx.moveTo(5, 22); ctx.lineTo(27, 22); ctx.stroke();
+    ellipse(ctx, 16, 14, 14, 8, '#4a8a36'); ellipse(ctx, 8, 24, 7, 6, '#6aa044'); ellipse(ctx, 24, 24, 7, 6, '#6aa044');
+    [[11, 30], [20, 31], [16, 35]].forEach(([x, y]) => { ellipse(ctx, x, y, 3.6, 2.8, '#8a6a3c'); ellipse(ctx, x, y, 1.6, 1.2, '#9ac03c'); });
   });
   canvas(scene, 'stump', 32, 32, (ctx) => {
     ellipse(ctx, 16, 24, 10, 4, 'rgba(0,0,0,.25)');

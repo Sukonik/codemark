@@ -1119,6 +1119,7 @@ export function openShop(kind) {
   const cfg = G.D.biz.shops[kind];
   if (cfg.dogs) return openDogShop(kind);
   if (cfg.pets) return openPetShop(kind, cfg.pets);
+  if (cfg.horses) return openHorseShop(kind);
   const b = G.D.world.buildings.find(x => x.id === kind);
   openSheet(b.name, [{
     id: 'shop', label: 'Trade',
@@ -1459,6 +1460,24 @@ function dogsTab(forSale, atShop = false) {
 export function openDogShop(kind) {
   const b = G.D.world.buildings.find(x => x.id === kind);
   openSheet(b.name, [dogsTab(() => true, true)]);
+}
+// v0.18.5: Applewick Stables: ten horse coats, up to 6 horses, each with a name
+export function openHorseShop(id) {
+  const b = G.D.world.buildings.find(x => x.id === id), cfg = G.D.biz.shops[id];
+  openSheet(b.name, [{
+    id: 'hs', label: 'Horses',
+    render: () => {
+      const S = G.S, own = G.stableHorses(), nameOf = c => (G.horseCoats().find(x => x.id === c) || {}).name || c;
+      const dot = c => `<span style="display:inline-block;width:.8em;height:.8em;border-radius:50%;background:${esc((G.horseCoats().find(x => x.id === c) || {}).primary || '#8a5a3a')};margin-right:.4em"></span>`;
+      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><p>Horses kept: ${own.length}/${G.HORSE_CAP()}. The one you ride shows in People > Companions; the rest are boarded here and you can ride any of them from the horse button.</p>
+        <h3 class="section">Your horses</h3><ul class="list">${own.map((h, i) => `<li class="row"><span class="grow"><b>${dot(G.horseCoat(h))}${esc(h.name)}</b><small>${esc(nameOf(G.horseCoat(h)))}${i === 0 ? ' · the one you ride' : ''}</small><form data-hn="${i}"><input class="r-input" maxlength="16" value="${esc(h.name)}" aria-label="Name"> <button class="ghost" type="submit">Rename</button></form></span>${i === 0 ? '' : `<button data-ride="${i - 1}">Ride this one</button>`}</li>`).join('') || '<li class="empty">No horses yet.</li>'}</ul>
+        <h3 class="section">For sale</h3><ul class="list">${G.horseCoats().map(c => `<li class="row"><span class="grow"><b>${dot(c.id)}${esc(c.name)}</b></span><button data-hbuy="${c.id}" ${S.gold >= c.price && own.length < G.HORSE_CAP() ? '' : 'disabled'}>${c.price} gold</button></li>`).join('')}</ul><p class="note" id="hsNote"></p>`;
+    },
+    bind: body => {
+      body.onclick = e => { const bt = e.target.closest('[data-hbuy]'), rd = e.target.closest('[data-ride]'); if (bt) { const r = G.horseBuy(bt.dataset.hbuy); renderSheet(); const n = $('hsNote'); if (n) n.textContent = r.msg; refreshHud(); } else if (rd) { G.stableSwap(+rd.dataset.ride); renderSheet(); refreshHud(); } };
+      body.onsubmit = e => { e.preventDefault(); const f = e.target.closest('[data-hn]'); if (f && G.renameHorseAt(+f.dataset.hn, f.querySelector('input').value)) toast('Renamed.', 'good'); renderSheet(); };
+    },
+  }]);
 }
 // v0.18.4: the Cat Shop and the Bird Shop (cats and eagles share the 4-pet limit with dogs)
 export function openPetShop(id, kind) {

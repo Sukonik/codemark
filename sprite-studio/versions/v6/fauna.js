@@ -36,7 +36,8 @@ export function drawFauna(k) {
     p('M-30 84 Q-36 70 -36 58 L-24 56 Q-22 70 -18 84Z', b);
     e(-35, 56, 10, 12, b); p('M-31 47 Q-26 30 -14 26 Q-20 38 -24 50Z', '#cdbf9e'); p('M-38 48 Q-42 34 -50 28 Q-48 42 -44 52Z', '#cdbf9e'); tri(-26, 54, -14, 56, -26, 60, d); tri(-42, 54, -52, 58, -42, 61, d);
     p('M-42 65 Q-44 78 -38 74 Z', '#e8dcc8'); e(-41, 58, 4, 3, '#cbbfa5', null); eye(-38, 54, 2.2);
-  } else if (v === 'horse') {
+  } else if (v === 'horse' || (v && v.startsWith('horse_'))) {
+    const coat = v === 'horse' ? 'bay' : v.slice(6), CR = '#f4efe4';
     legs([-34, -20, 24, 38], 96, 3.6, b, '#2d2a2c');
     p('M46 80 Q64 84 62 110 Q58 124 54 112 Q56 96 44 94Z', t);
     e(4, 86, 42, 21, b);
@@ -44,6 +45,14 @@ export function drawFauna(k) {
     p('M-34 38 Q-46 28 -56 36 Q-62 46 -58 56 Q-48 58 -34 54Z', b); e(-56, 52, 5, 4, mix(b, '#fff', .3), null); eye(-44, 42, 2.4);
     tri(-32, 38, -26, 24, -22, 38, b); p('M-26 34 Q-18 52 -12 74 L-18 76 Q-24 54 -30 38Z', t);
     p('M-24 26 Q-30 34 -22 40Z', t);
+    // v0.18.5 coat markings
+    if (coat === 'chestnut' || coat === 'palomino') p('M-48 36 L-52 54 L-47 55 L-44 38Z', CR, null);
+    if (coat === 'chestnut') [-34, -20, 24, 38].forEach((x, i) => { if (i % 3 === 0) p(`M${x - 3.6} 124 H${x + 3.6} V132 H${x - 3.6}Z`, CR, null); });
+    if (coat === 'grey') for (const [x, y] of [[-8, 80], [6, 90], [20, 82], [32, 92], [-22, 88], [12, 98], [-28, 60], [-36, 46]]) e(x, y, 3.2, 2.6, mix(b, '#fff', .4), null);
+    if (coat === 'dun') { p('M-20 66 Q4 62 40 72', null, '#3a2c20', 2); [-34, -20, 24, 38].forEach(x => p(`M${x - 3.6} 118 H${x + 3.6} V128 H${x - 3.6}Z`, '#3a2c20', null)); }
+    if (coat === 'roan') for (let i = 0; i < 16; i++) e(-30 + (i * 19) % 76, 74 + (i * 7) % 28, 1.3, 1.3, mix(b, '#fff', .55), null);
+    if (coat === 'pinto') { e(-6, 80, 14, 9, t, null); e(26, 92, 11, 8, t, null); p('M-30 80 Q-38 58 -34 40 L-24 38 Q-24 60 -18 74Z', t, null); e(-46, 44, 5, 5, t, null); }
+    if (coat === 'appaloosa') { for (const [x, y] of [[22, 80], [30, 88], [38, 82], [26, 96], [36, 96], [16, 90], [42, 92]]) e(x, y, 2.6, 2.4, t, null); e(30, 86, 12, 11, mix(b, t, .22), null); for (const [x, y] of [[24, 82], [34, 90], [28, 94], [38, 84]]) e(x, y, 2.4, 2.2, t, null); }
   } else if (v === 'deer') {
     legs([-26, -14, 22, 32], 98, 2.4, d, '#3b3033');
     tri(40, 84, 52, 76, 44, 92, '#fff4e6');

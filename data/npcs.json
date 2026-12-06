@@ -3173,6 +3173,219 @@
     "ale"
    ],
    "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "tamsin_orchardson",
+   "name": "Tamsin Orchardson",
+   "x": 99,
+   "y": 322,
+   "cloak": "#a8742f",
+   "skin": "#e0b48a",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Apples in, cider out. That is the whole secret and I will deny I ever said it.",
+    "If you pick apples in the orchard, the market pays well. I take the bruised ones for the press."
+   ],
+   "role": "Cider-maker (DRAFT)",
+   "where": "The Cider House",
+   "bio": "Runs the press at Applewick and thinks every problem can be fixed with a warm mug. DRAFT, proposed character.",
+   "likes": [
+    "apple_tart",
+    "cider"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "dov_halloran",
+   "name": "Dov Halloran",
+   "x": 113,
+   "y": 322,
+   "cloak": "#8a6a2f",
+   "skin": "#c8946a",
+   "mustache": true,
+   "proposed": true,
+   "lines": [
+    "Fresh off the Orchard Road. Pears this week, kiwi if you are lucky.",
+    "I pay fair for fruit. Bring me what you pick and we will both be happy."
+   ],
+   "role": "Farm Market keeper (DRAFT)",
+   "where": "Applewick Farm Market",
+   "bio": "Buys everything the orchard and the farms grow, and sells it back for a little more. DRAFT, proposed character.",
+   "likes": [
+    "pear",
+    "grapes"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "corwin_pike",
+   "name": "Corwin Pike",
+   "x": 120,
+   "y": 304,
+   "cloak": "#7a4a2a",
+   "skin": "#d9a77c",
+   "mustache": true,
+   "proposed": true,
+   "lines": [
+    "A horse picks you, not the other way round. Stand still and see who walks over.",
+    "Ten coats in the stable, and not a bad one in the bunch. Take your time."
+   ],
+   "role": "Horse breeder (DRAFT)",
+   "where": "Applewick Stables",
+   "bio": "Raises horses in ten coats and names every foal himself. DRAFT, proposed character.",
+   "likes": [
+    "carrot",
+    "oats"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "hester_bloom",
+   "name": "Hester Bloom",
+   "x": 91,
+   "y": 304,
+   "cloak": "#8a5a3a",
+   "skin": "#e0b48a",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Every dog here has been walked, fed and told a joke.",
+    "Muddy paws mean a happy dog. Do not let anyone tell you different."
+   ],
+   "role": "Kennel keeper (DRAFT)",
+   "where": "Applewick Kennel",
+   "bio": "Walks the kennel dogs through the orchard every morning, whatever the weather. DRAFT, proposed character.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "juno_marsh",
+   "name": "Juno Marsh",
+   "x": 98,
+   "y": 304,
+   "cloak": "#9a6a7a",
+   "skin": "#c8946a",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "The cats choose, I just open the door.",
+    "Quiet voice, slow blink. That is the whole trick with cats."
+   ],
+   "role": "Cattery keeper (DRAFT)",
+   "where": "Applewick Cattery",
+   "bio": "Keeps the cats that keep the mice out of the cider barrels. DRAFT, proposed character.",
+   "likes": [
+    "fish_chowder"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "falk_ardene",
+   "name": "Falk Ardene",
+   "x": 113,
+   "y": 304,
+   "cloak": "#5a7a8a",
+   "skin": "#d9a77c",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "An eagle does not do tricks. It decides to help, and that is better.",
+    "They catch fish and see farther than any of us. Treat them fair."
+   ],
+   "role": "Falconer (DRAFT)",
+   "where": "Applewick Aviary",
+   "bio": "Trains eagles in the high orchard and wears a very thick glove. DRAFT, proposed character.",
+   "likes": [
+    "smoked_fish"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "rue_tallow",
+   "name": "Rue Tallow",
+   "x": 91,
+   "y": 322,
+   "cloak": "#7a3a2a",
+   "skin": "#e0b48a",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Beds are soft and the cider is cold. Take your pick of both.",
+    "The road south goes to Lyceria. The gate is shut for now, but they say it will open."
+   ],
+   "role": "Innkeeper (DRAFT)",
+   "where": "The Windfall Inn",
+   "bio": "Runs the Windfall Inn and knows every traveler on the road by their boots. DRAFT, proposed character.",
+   "likes": [
+    "apple_tart"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "marit_tallis",
+   "name": "Marit Tallis",
+   "x": 88,
+   "y": 292,
+   "cloak": "#3a5a3a",
+   "skin": "#d9a77c",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Deer in the western wood, foxes in the east. Bring a dog or an eagle and you will eat well.",
+    "Pets help with hunting out here, even the quiet ones."
+   ],
+   "role": "Orchard ranger (DRAFT)",
+   "where": "The Orchard Road",
+   "bio": "Patrols the woods east and west of the road and knows where the deer go. DRAFT, proposed character.",
+   "likes": [
+    "roast_venison"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "ysmay_fenn",
+   "name": "Ysmay Fenn",
+   "x": 121,
+   "y": 294,
+   "cloak": "#5a2a7a",
+   "skin": "#e0b48a",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Grapes on the left, kiwi down the lane. Kiwi grows best near roses, I do not know why.",
+    "Pick a bunch and taste it. If it makes you wince, leave it for next week."
+   ],
+   "role": "Vintner (DRAFT)",
+   "where": "The Vineyard",
+   "bio": "Grows grapes in long rows and kiwi on trellises, and pairs the kiwi with roses on purpose. DRAFT, proposed character.",
+   "likes": [
+    "fruit_plate"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "pip_quill",
+   "name": "Pip Quill",
+   "x": 106,
+   "y": 340,
+   "cloak": "#4a5a7a",
+   "skin": "#c8946a",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "The Arcanum's gate is shut. Not locked, just shut. Nobody will tell me why.",
+    "When it opens, I have forty letters for the academies. Until then, I sit and watch the orchard."
+   ],
+   "role": "Courier for Lyceria (DRAFT)",
+   "where": "The Lyceria Gate",
+   "bio": "Carries letters between Kingsreach and Lyceria, and is stuck at a closed gate. DRAFT, proposed character.",
+   "likes": [
+    "cider"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
   }
  ]
 }

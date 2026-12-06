@@ -1430,6 +1430,263 @@
    "buys": [],
    "sells": [],
    "pets": "eagle"
+  },
+  "windfall_inn": {
+   "keeper": "Rue Tallow (DRAFT)",
+   "greeting": "The Windfall Inn. The beds are soft, the cider is cold and nobody here counts the apples.",
+   "buys": [
+    "honey",
+    "logs",
+    "gel",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
+   ],
+   "sells": [
+    {
+     "id": "wi_cider",
+     "name": "Mug of cider",
+     "price": 4,
+     "give": {
+      "cider": 1
+     }
+    },
+    {
+     "id": "wi_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "wi_stew",
+     "name": "Orchard stew (full heal)",
+     "price": 10,
+     "heal": 999
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot by the hearth",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A quiet room",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    },
+    {
+     "id": "bath",
+     "name": "The cider-barrel bath",
+     "kind": "bath",
+     "fee": 8,
+     "blurb": "A long soak. Restores your mana."
+    }
+   ],
+   "proposed": true
+  },
+  "applewick_market": {
+   "keeper": "Dov Halloran (DRAFT)",
+   "greeting": "Apples, pears, grapes and kiwi, fresh off the Orchard Road. Bring me what you pick and I will pay a fair price.",
+   "buys": [
+    "honey",
+    "logs",
+    "grain",
+    "gel",
+    "ore",
+    "sea_salt",
+    "raw_meat",
+    "hide",
+    "fur",
+    "egg",
+    "milk",
+    "wool",
+    "feather",
+    "truffle",
+    "venison",
+    "rabbit_meat",
+    "rabbit_pelt",
+    "mink_pelt",
+    "fox_pelt",
+    "skunk_pelt",
+    "antler",
+    "oats",
+    "bulgur",
+    "spinach",
+    "arugula",
+    "radish",
+    "potato",
+    "tomato",
+    "kirby",
+    "onion",
+    "garlic",
+    "cabbage",
+    "beet",
+    "carrot",
+    "lettuce",
+    "kale",
+    "corn",
+    "pumpkin",
+    "eggplant",
+    "pinto_beans",
+    "snap_peas",
+    "black_beans",
+    "apple",
+    "plum",
+    "peach",
+    "pear",
+    "avocado",
+    "lime",
+    "lemon",
+    "grapes",
+    "strawberry",
+    "raspberry",
+    "blueberry",
+    "clementine",
+    "mandarin",
+    "navel_orange",
+    "grapefruit_red",
+    "grapefruit_white",
+    "pineapple",
+    "mango",
+    "papaya",
+    "coconut",
+    "rambutan",
+    "passionfruit",
+    "kiwi",
+    "banana_cavendish",
+    "banana_red",
+    "banana_nam_wah",
+    "banana_blue_java",
+    "banana_royal_orange",
+    "tamarind",
+    "lulo",
+    "jackfruit",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart",
+    "iron_bar",
+    "nails",
+    "horseshoe",
+    "iron_pot",
+    "hinges",
+    "wine",
+    "cheese",
+    "smoked_meat",
+    "smoked_fish",
+    "produce_crate",
+    "trade_goods",
+    "cider",
+    "hard_cider"
+   ],
+   "sells": [
+    {
+     "id": "am_apple",
+     "name": "Basket of apples (3)",
+     "price": 9,
+     "give": {
+      "apple": 3
+     }
+    },
+    {
+     "id": "am_pear",
+     "name": "Basket of pears (3)",
+     "price": 9,
+     "give": {
+      "pear": 3
+     }
+    },
+    {
+     "id": "am_grapes",
+     "name": "Bunch of grapes (3)",
+     "price": 12,
+     "give": {
+      "grapes": 3
+     }
+    },
+    {
+     "id": "am_kiwi",
+     "name": "Kiwi (3)",
+     "price": 15,
+     "give": {
+      "kiwi": 3
+     }
+    },
+    {
+     "id": "am_cider",
+     "name": "Jug of cider",
+     "price": 8,
+     "give": {
+      "cider": 1
+     }
+    },
+    {
+     "id": "am_tart",
+     "name": "Apple tart",
+     "price": 14,
+     "give": {
+      "apple_tart": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "applewick_kennel": {
+   "keeper": "Hester Bloom (DRAFT)",
+   "proposed": true,
+   "greeting": "Applewick dogs spend the day in an orchard. They are muddy, happy and ready to work.",
+   "buys": [],
+   "sells": [],
+   "dogs": true
+  },
+  "applewick_cattery": {
+   "keeper": "Juno Marsh (DRAFT)",
+   "proposed": true,
+   "greeting": "Orchard cats keep the mice out of the cider barrels. Pick a good one.",
+   "buys": [],
+   "sells": [],
+   "pets": "cat"
+  },
+  "applewick_aviary": {
+   "keeper": "Falk Ardene (DRAFT)",
+   "proposed": true,
+   "greeting": "The high orchard is eagle country. These ones will fly with you if you treat them fair.",
+   "buys": [],
+   "sells": [],
+   "pets": "eagle"
+  },
+  "applewick_stables": {
+   "keeper": "Bram Pike (DRAFT)",
+   "proposed": true,
+   "greeting": "Every horse here was raised on the ranch down the hill. Pick a coat you like and give it a name.",
+   "buys": [],
+   "sells": [],
+   "horses": true
   }
  },
  "investments": [

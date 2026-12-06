@@ -866,7 +866,7 @@ export class WorldScene extends Phaser.Scene {
     this.float(r.s.x, r.s.y - 34, `+1 ${G.item(r.cfg.item).name}`, '#f3e3a8');
     const bonus = G.miningBonus(r.cfg); if (bonus) { G.give(bonus, 1); this.float(r.s.x, r.s.y - 52, `+1 ${G.item(bonus).name}`, '#e8c01a'); }
     r.down = this.time.now + r.cfg.respawn * 1000; this.cut.add(r);
-    r.s.setTexture({ tree: 'stump', jtree: 'stump', vine: 'stubble', bush: 'stubble', rock: 'rubble', wheat: 'stubble' }[r.cfg.id]).setOrigin(0.5, 1);
+    r.s.setTexture({ tree: 'stump', jtree: 'stump', vine: 'stubble', bush: 'stubble', rock: 'rubble', wheat: 'stubble', apple_tree: 'stump', pear_tree: 'stump', grapevine: 'stubble', kiwi_vine: 'stubble' }[r.cfg.id]).setOrigin(0.5, 1);
     if (r.ch !== 'W') this.solid[r.y * this.cols + r.x] = 0;
   }
 
@@ -1376,24 +1376,26 @@ export class WorldScene extends Phaser.Scene {
   // The point on your trail that is `dist` pixels of walking behind you.
   // v0.12.7: your horse. Ride it for double speed; a kin horse trails you when you are on foot.
   horseSprite() {
-    const A = G.D.sprites?.animals?.horse; if (!A) return null;
+    const cid = G.horseSpriteId(G.horse()), A = G.D.sprites?.animals?.[cid] || G.D.sprites?.animals?.horse; if (!A) return null;
+    if (this.horseS && this.horseS.cid !== cid) { this.horseS.destroy(); this.horseS = null; }          // v0.18.5: another coat
     if (!this.horseS) {
-      this.faunaKeys ||= {}; const k = this.faunaKeys.horse ??= registerAnimal(this, 'horse', A); if (!k) return null;
-      this.horseS = this.add.sprite(S0().pos.x, S0().pos.y, k, 'idle_0').setOrigin(0.5, 0.9).setScale(A.size / A.px); this.horseS.play(k + ':idle'); this.horseS.hk = k; this.horseS.setVisible(false);
+      this.faunaKeys ||= {}; const k = this.faunaKeys[cid] ??= registerAnimal(this, cid, A); if (!k) return null;
+      this.horseS = this.add.sprite(S0().pos.x, S0().pos.y, k, 'idle_0').setOrigin(0.5, 0.9).setScale(A.size / A.px); this.horseS.play(k + ':idle'); this.horseS.hk = k; this.horseS.cid = cid; this.horseS.setVisible(false);
     }
     return this.horseS;
   }
   horseMenu() {                                                         // v0.18.0: the horse button: mount, dismount, or where to find one
     const S = G.S, h = G.horse(); if (this.sailing) return toast('You cannot ride on a boat.');
-    if (!h) { const n = G.nearestPlace('hartfield_barn'); return dialog([['Horse', `You do not have a horse yet. ${n ? `${n.name} keeps them, ${n.tiles} steps ${n.dir === 'right here' ? 'from here' : 'to the ' + n.dir}. ` : ''}Stand by a horse there and press the action button to adopt one.`]]); }
+    if (!h) { const n = G.nearestOf(['hartfield_barn', 'applewick_stables']); return dialog([['Horse', `You do not have a horse yet. ${n ? `${n.name} keeps them, ${n.tiles} steps ${n.dir === 'right here' ? 'from here' : 'to the ' + n.dir}. ` : ''}Stand by a horse there and press the action button to adopt one.`]]); }
     const riding = !!S.mounts.riding, n = G.stableHorses().length;
+    const others = (S.castle.horses || []).map((x, i) => ({ id: 'swap:' + i, label: `Ride ${x.name} instead` }));
     choose(h.name, `${riding ? `You are riding ${h.name}.` : `${h.name} is ready.`} Horses owned: ${n}/${G.HORSE_CAP()}.`, [
-      { id: riding ? 'off' : 'on', label: riding ? 'Dismount' : 'Mount' }, { id: 'card', label: 'Horse settings' }, { id: 'x', label: 'Never mind' }],
-      id => { if (id === 'on' || id === 'off') this.toggleRide(); else if (id === 'card') openMenu('companions'); });
+      { id: riding ? 'off' : 'on', label: riding ? 'Dismount' : 'Mount' }, ...others, { id: 'card', label: 'Horse settings' }, { id: 'x', label: 'Never mind' }],
+      id => { if (id === 'on' || id === 'off') this.toggleRide(); else if (id.startsWith('swap:')) { G.stableSwap(+id.slice(5)); toast(`${G.horse().name} is ready to ride.`, 'good'); refreshHud(); } else if (id === 'card') openMenu('companions'); });
   }
   petMenu(kind) {                                                       // v0.18.4: the dog, cat and eagle buttons: call, wait, camp, house (+ eagle fish and scout)
-    const S = G.S, own = G.petList(kind), noun = kind, shopId = { dog: 'dog_shop', cat: 'cat_shop', eagle: 'bird_shop' }[kind];
-    if (!own.length) { const n = G.nearestPlace(shopId); return dialog([[noun[0].toUpperCase() + noun.slice(1), `You do not have a${kind === 'eagle' ? 'n' : ''} ${noun} yet. ${n ? `The ${n.name} is ${n.tiles} steps ${n.dir === 'right here' ? 'from here' : 'to the ' + n.dir}. ` : ''}${kind === 'dog' ? 'A castle also gives you a free dog. ' : kind === 'cat' ? 'Strays and house cats can be adopted too. ' : ''}`.trim()]]); }
+    const S = G.S, own = G.petList(kind), noun = kind, shopIds = { dog: ['dog_shop', 'applewick_kennel'], cat: ['cat_shop', 'applewick_cattery'], eagle: ['bird_shop', 'applewick_aviary'] }[kind];
+    if (!own.length) { const n = G.nearestOf(shopIds); return dialog([[noun[0].toUpperCase() + noun.slice(1), `You do not have a${kind === 'eagle' ? 'n' : ''} ${noun} yet. ${n ? `The ${n.name} is ${n.tiles} steps ${n.dir === 'right here' ? 'from here' : 'to the ' + n.dir}. ` : ''}${kind === 'dog' ? 'A castle also gives you a free dog. ' : kind === 'cat' ? 'Strays and house cats can be adopted too. ' : ''}`.trim()]]); }
     const cur = G.petOutId(kind), opts = own.filter(id => id !== cur).map(id => ({ id: 'call:' + id, label: `Call ${G.petName(id)} (${G.petState(id)})` })), nm = cur && G.petName(cur);
     if (cur) opts.push({ id: 'wait', label: `${nm}: wait here` }, { id: 'camp', label: `${nm}: back to camp` }, { id: 'house', label: `${nm}: send to a house` });
     if (kind === 'eagle' && cur) opts.push({ id: 'fish', label: `${nm}: catch a fish` }, { id: 'scout', label: `${nm}: scout nearby` });

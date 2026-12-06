@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.18.5 The Orchard Road** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.18.5/) · [guide](#the-orchard-road-v0185)) 2026-12-06. The Orchard Road, Applewick and ten horse coats.
+
 **v0.18.4 Cats and Eagles** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.18.4/) · [guide](#cats-and-eagles-v0184)) 2026-12-06. Cats and eagles, two new shops, and a round-badge Companions menu.
 
 **v0.18.3 White Pet Icons** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.18.3/) · [guide](#white-pet-icons-v0183)) 2026-12-06. Pet buttons are now white silhouettes of the horse and dog icons.
@@ -141,7 +143,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.18.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.18.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.18.5** The Orchard Road | 2026-12-06 | Orchard Road region, Applewick pet and horse shops, fruit plants, 10 horse coats. | [Play](https://sukonik.github.io/codemark/versions/v0.18.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.18.5/m/) | [source](https://github.com/Sukonik/codemark/commit/5c161c0) |
 | **v0.18.4** Cats and Eagles | 2026-12-06 | 12 cat breeds, 7 eagle breeds, Cat and Bird shops, adoption, cat/eagle buttons, Companions badges. | [Play](https://sukonik.github.io/codemark/versions/v0.18.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.18.4/m/) | [source](https://github.com/Sukonik/codemark/commit/25cbc98190e63645ae1d934b900022cc7168e1db) |
 | **v0.18.3** White Pet Icons | 2026-12-06 | White horse and dog icons; cat and eagle button slots ready. | [Play](https://sukonik.github.io/codemark/versions/v0.18.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.18.3/m/) | [source](https://github.com/Sukonik/codemark/commit/7551243933d2d2523e8e92abdd3bfb735e8b4c1) |
 | **v0.18.2** Pet Button Icons | 2026-12-06 | Proper horse and dog icons on the HUD buttons. | [Play](https://sukonik.github.io/codemark/versions/v0.18.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.18.2/m/) | [source](https://github.com/Sukonik/codemark/commit/c15a53ebac2ec828ed447cf95950f95a79cab6e3) |
@@ -794,6 +797,16 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## The Orchard Road (v0.18.5)
+
+Follow the road south from Aldermark to the Orchard Road. Pick apples and pears, harvest grapes and kiwi, and farm the wheat. Applewick has a kennel, a cattery, an aviary and stables, so every companion kind has a shop in town. At the stables you can pick a coat, name your horse and keep up to 6; ride any of them from the horse button. Lyceria's gate at the south end is closed for now.
+
+Proposed characters (DRAFT, not canon): Tamsin Orchardson, Dov Halloran, Corwin Pike, Hester Bloom, Juno Marsh, Falk Ardene, Rue Tallow, Marit Tallis, Ysmay Fenn and Pip Quill. Bram Pike runs the stables (DRAFT). All art is DRAFT.
+
+<p align="center"><img src="docs/screenshots/v0.18.5/horses.jpg" alt="Horse coats" width="60%"></p>
+<p align="center"><img src="docs/screenshots/v0.18.5/desktop-orchard.jpg" alt="Apple grove" width="60%"></p>
+<p align="center"><img src="docs/screenshots/v0.18.5/phone-applewick.jpg" alt="Applewick" width="30%"></p>
+
 ## Cats and Eagles (v0.18.4)
 
 Cats and eagles join the dogs. Buy them at the Cat Shop and the Bird Shop in Aldermark (north of the Gateway inn), or take home a stray. House cats belong to someone: pet them a few times, then ask the owner. Each pet can be named, told to wait, sent to camp or sent to a house, and the cat and eagle buttons (off until you switch them on) call them to you. Eagles fly beside you, catch a fish when you are near water and scout the area. Fighting: dogs join every fight, eagles about 60 percent, cats about 20 percent. You can keep 4 pets in all.
@@ -1156,7 +1169,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.18.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.18.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
