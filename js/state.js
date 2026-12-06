@@ -88,6 +88,7 @@ function defaults() {
     prefs: { ramSaver: false, batterySaver: false, spellButtons: false },
     crafts: { made: {} },
     ventures: {},
+    crew: [],
     mana: D.magic?.mana?.max ?? 100,
     discovered: [],
     controls: structuredClone(D.controls?.defaults ?? { keys: {}, slots: {} }),
@@ -1078,6 +1079,43 @@ export function ventureHire(id, what) {
   else return false;
   logEvent(`Hired ${what === 'manager' ? 'a manager' : 'staff'} at ${v.name}`); emit('ventures'); autosave(); return true;
 }
+// ---- v0.13.2: servants and stewards (data/staff.json) ----
+export const crewOf = ventureId => S.crew.filter(c => c.assigned === ventureId);
+export const stewardOf = ventureId => S.crew.find(c => c.assigned === ventureId && c.kind === 'steward');
+export const handsAt = ventureId => crewOf(ventureId).filter(c => c.kind === 'servant').length;
+export const crewWages = () => S.crew.reduce((a, c) => a + D.staff.kinds[c.kind].wage, 0);
+export function crewCandidates(shopId) {   // three people looking for work at an inn, a fresh set every day
+  const cfg = D.staff; if (!cfg || !cfg.shops.includes(shopId)) return [];
+  let h = 0; for (const ch of shopId) h = (h * 31 + ch.charCodeAt(0)) % 997;
+  const out = [];
+  for (let i = 0; i < cfg.poolSize; i++) {
+    const cid = `${shopId}:${S.time.day}:${i}`; if (S.crew.some(c => c.cid === cid)) continue;
+    out.push({ cid, name: cfg.names[(h + S.time.day * 7 + i * 5) % cfg.names.length], kind: i === cfg.poolSize - 1 ? 'steward' : 'servant' });
+  }
+  return out;
+}
+export function hireCrew(shopId, cid) {
+  const c = crewCandidates(shopId).find(x => x.cid === cid); if (!c) return { ok: false, msg: 'They have found other work.' };
+  if (S.crew.length >= D.staff.max) return { ok: false, msg: `You can keep ${D.staff.max} people on the payroll.` };
+  const k = D.staff.kinds[c.kind]; if (!spend(k.hire)) return { ok: false, msg: `Needs ${k.hire} gold.` };
+  S.crew.push({ id: 'c' + (S.stats.crewHired = (S.stats.crewHired || 0) + 1), cid: c.cid, name: c.name, kind: c.kind, assigned: null, day: S.time.day });
+  logEvent(`Hired ${c.name} (${k.label})`); emit('crew'); autosave(); return { ok: true, msg: `${c.name} joins you as a ${k.label.toLowerCase()}.` };
+}
+export function assignCrew(id, ventureId) {
+  const c = S.crew.find(x => x.id === id); if (!c) return { ok: false, msg: 'Unknown.' };
+  if (!ventureId) { c.assigned = null; emit('crew'); return { ok: true, msg: `${c.name} is free.` }; }
+  const v = ventureDef(ventureId); if (!v || !S.ventures[ventureId]) return { ok: false, msg: 'You do not own that business.' };
+  if (c.kind === 'steward' && stewardOf(ventureId) && stewardOf(ventureId).id !== id) return { ok: false, msg: `${v.name} already has a steward.` };
+  if (c.kind === 'servant' && c.assigned !== ventureId && S.ventures[ventureId].staff + handsAt(ventureId) >= v.staff.max) return { ok: false, msg: `${v.name} has all the hands it can use.` };
+  c.assigned = ventureId; emit('crew'); autosave(); return { ok: true, msg: `${c.name} works at ${v.name}.` };
+}
+export function dismissCrew(id) { const i = S.crew.findIndex(x => x.id === id); if (i < 0) return false; logEvent(`${S.crew[i].name} left your service`); S.crew.splice(i, 1); emit('crew'); autosave(); return true; }
+function payCrew() {   // wages at dawn; anyone you cannot pay quits
+  if (!S.crew.length) return;
+  const quit = [];
+  for (const c of [...S.crew]) { const w = D.staff.kinds[c.kind].wage; if (S.gold >= w) { S.gold -= w; } else { quit.push(c.name); dismissCrew(c.id); } }
+  emit('gold'); if (quit.length) emit('crewquit', { names: quit });
+}
 export function produceVentures(minutes) {
   for (const v of ownedVentures()) {
     const b = S.ventures[v.id], [out] = Object.keys(v.makes), per = v.makes[out];
@@ -1094,8 +1132,8 @@ export function produceVentures(minutes) {
 function ventureDawn() {   // a manager sells the stock at the market price (Commerce and staff raise it), restocks, and keeps a cut
   let keepTotal = 0;
   for (const v of ownedVentures()) {
-    const b = S.ventures[v.id]; if (!b.manager) continue;
-    const [out] = Object.keys(v.makes), made = b.out, staff = Math.min(b.staff, v.staff.max);
+    const b = S.ventures[v.id], stew = stewardOf(v.id); if (!b.manager && !stew) continue;
+    const [out] = Object.keys(v.makes), made = b.out, staff = Math.min(b.staff + handsAt(v.id), v.staff.max), cutPct = b.manager ? v.manager.cutPct : D.staff.stewardCutPct;
     const revenue = Math.round(made * item(out).value * (1 + v.staff.bonusPct / 100 * staff) * commerceBonus());
     b.out = 0; if (made) S.stats.sold[out] = (S.stats.sold[out] || 0) + made;
     const batches = v.manager.batchesPerDay * ventureSpeed(v); let cost = 0, budget = S.gold + revenue;
@@ -1105,7 +1143,7 @@ function ventureDawn() {   // a manager sells the stock at the market price (Com
       if (price > budget) break; budget -= price; cost += price;
       for (const [k, m] of missing) b.stock[k] = (b.stock[k] || 0) + m;
     }
-    const net = revenue - cost, cut = net > 0 ? Math.round(net * v.manager.cutPct / 100) : 0, keep = net - cut;
+    const net = revenue - cost, cut = net > 0 ? Math.round(net * cutPct / 100) : 0, keep = net - cut;
     S.gold += keep; S.stats.earned += Math.max(0, revenue - cut); keepTotal += keep;
     if (made || cost) b.ledger = { day: S.time.day, made, revenue, cost, cut, keep };
   }
@@ -1136,6 +1174,7 @@ function dawn() {
   followerDawn();
   stallIncome();
   investIncome();
+  payCrew();
   ventureDawn();
   const b = S.biz.brewery;
   if (S.owns.brewery && b.manager) return runManager(b);

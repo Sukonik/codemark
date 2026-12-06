@@ -675,7 +675,7 @@ export function openMenu(active) {
     { id: 'quests', label: 'Quests', render: renderQuests },
     { id: 'land', label: 'Land', render: renderLand, bind: bindLand },
     { id: 'farm', label: 'Farm', render: renderFarm, bind: bindFarm, on: G.ownsLand() },
-    { id: 'ventures', label: 'Businesses', render: renderVentures, bind: ventureBind, on: G.ownedVentures().length > 0 },
+    { id: 'ventures', label: 'Businesses', render: renderVentures, bind: ventureBind, on: G.ownedVentures().length > 0 || G.S.crew.length > 0 },
     { id: 'guilds', label: 'Guilds', render: renderGuilds },
     { id: 'houses', label: 'Houses', render: renderHouses },
     { id: 'bestiary', label: 'Bestiary', render: renderBestiary },
@@ -1069,7 +1069,7 @@ export function openShop(kind) {
         }
       }
     },
-  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab()] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab()] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
 }
 // A blacksmith: every guild weapon for coin, and a note on which guild it belongs to.
 export function openForge(id) {
@@ -1130,11 +1130,12 @@ function ventureCard(v) {
     <li class="row"><span class="grow"><b>${esc(G.item(out).name)} ready</b><small>Holds ${v.capacity}</small></span><span class="num">${b.out}</span><button data-vtake="${v.id}" ${b.out ? '' : 'disabled'}>Take</button></li>
     <li class="row"><span class="grow"><b>Stock the shelves</b><small>Puts what you carry (${esc(needs)} per batch) into the business</small></span><button data-vstock="${v.id}" ${carry ? '' : 'disabled'}>Stock</button></li>
     <li class="row"><span class="grow"><b>Make by hand</b><small>One batch from your bag, +${v.handXp} ${esc(v.skill)} xp</small></span><button data-vhand="${v.id}">Make</button></li>${ups}
-    <li class="row"><span class="grow"><b>Hire a manager</b><small>Restocks, sells at dawn and keeps ${v.manager.cutPct}%. Commerce level ${G.skillLevel('commerce')} adds ${3 * (G.skillLevel('commerce') - 1)}% to the sale price.</small></span>${b.manager ? '<span class="num">Hired</span>' : `<button data-vhire="${v.id}|manager" ${S.gold >= v.manager.cost ? '' : 'disabled'}>${v.manager.cost} gold</button>`}</li>
+    ${G.crewOf(v.id).length ? `<li class="row"><span class="grow"><b>On the payroll</b><small>${esc(G.crewOf(v.id).map(c => c.name + (c.kind === 'steward' ? ' (steward)' : '')).join(', '))}</small></span></li>` : ''}<li class="row"><span class="grow"><b>Hire a manager</b><small>Restocks, sells at dawn and keeps ${v.manager.cutPct}%. Commerce level ${G.skillLevel('commerce')} adds ${3 * (G.skillLevel('commerce') - 1)}% to the sale price.</small></span>${b.manager ? '<span class="num">Hired</span>' : `<button data-vhire="${v.id}|manager" ${S.gold >= v.manager.cost ? '' : 'disabled'}>${v.manager.cost} gold</button>`}</li>
     <li class="row"><span class="grow"><b>Staff (${b.staff}/${v.staff.max})</b><small>Each hand raises the sale price ${v.staff.bonusPct}%. Needs a manager.</small></span>${b.staff >= v.staff.max ? '<span class="num">Full</span>' : `<button data-vhire="${v.id}|staff" ${b.manager && S.gold >= v.staff.cost ? '' : 'disabled'}>${v.staff.cost} gold</button>`}</li>
     <li class="row"><span class="grow"><b>Daily report</b><small>${esc(led)}</small></span></li></ul>`;
 }
-function ventureBind(body) {
+function ventureBind(body, shopId) {
+  body.onchange = e => { const s = e.target.closest('[data-vassign]'); if (!s) return; const r = G.assignCrew(s.dataset.vassign, s.value); toast(r.msg, r.ok ? 'good' : ''); renderSheet(); };
   body.onclick = e => {
     const q = a => e.target.closest(`[data-${a}]`)?.dataset[a]; let r;
     if (q('vbuy')) { r = G.buyVenture(q('vbuy')); toast(r.msg, r.ok ? 'gold big' : ''); }
@@ -1142,10 +1143,27 @@ function ventureBind(body) {
     else if (q('vtake')) { const n = G.ventureTake(q('vtake')); if (n) toast(`Took ${n}`, 'good'); }
     else if (q('vhand')) { r = G.ventureHand(q('vhand')); toast(r.msg, r.ok ? 'good' : ''); }
     else if (q('vup')) { const [id, up] = q('vup').split('|'); if (G.ventureUpgrade(id, up)) toast('Upgrade bought', 'gold'); }
+    else if (q('vcrew')) { r = G.hireCrew(shopId, q('vcrew')); toast(r.msg, r.ok ? 'gold big' : ''); }
+    else if (q('vfire')) { G.dismissCrew(q('vfire')); toast('They head on their way.'); }
     else if (q('vhire')) { const [id, w] = q('vhire').split('|'); if (G.ventureHire(id, w)) toast(w === 'manager' ? 'Manager hired' : 'Staff hired', 'good'); }
     else return;
     refreshHud(); renderSheet();
   };
+}
+// v0.13.2: servants and stewards. People you hire at inns; each one works at a business and is paid at dawn.
+function crewRows() {
+  const own = G.ownedVentures(), K = G.D.staff.kinds;
+  return G.S.crew.map(c => `<li class="row"><span class="grow"><b>${esc(c.name)}</b><small>${esc(K[c.kind].label)} · ${K[c.kind].wage} gold a day</small><select data-vassign="${c.id}" aria-label="Where ${esc(c.name)} works"><option value="">Waiting at home</option>${own.map(v => `<option value="${v.id}" ${c.assigned === v.id ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></span><button data-vfire="${c.id}">Let go</button></li>`).join('');
+}
+function crewTab(shopId) {
+  return { id: 'hire', label: 'Hire',
+    render: () => {
+      const K = G.D.staff.kinds, cs = G.crewCandidates(shopId), pay = G.crewWages();
+      return `<p class="note">People looking for work. A servant counts as staff at a business. A steward runs one like a manager but keeps only ${G.D.staff.stewardCutPct}%. Everyone is paid at dawn and leaves if you cannot pay. You pay ${pay} gold a day now (${G.S.crew.length}/${G.D.staff.max} hired).</p>
+        <ul class="list">${cs.length ? cs.map(c => `<li class="row"><span class="grow"><b>${esc(c.name)}</b><small>${esc(K[c.kind].label)} · ${K[c.kind].wage} gold a day<br>${esc(K[c.kind].blurb)}</small></span><button data-vcrew="${c.cid}" ${G.S.gold >= K[c.kind].hire && G.S.crew.length < G.D.staff.max ? '' : 'disabled'}>${K[c.kind].hire} gold</button></li>`).join('') : '<li class="row"><span class="grow"><small>Nobody new today. Check back tomorrow.</small></span></li>'}</ul>
+        ${G.S.crew.length ? `<h3 class="section">Your crew</h3><ul class="list">${crewRows()}</ul>` : ''}`;
+    },
+    bind: body => { ventureBind(body, shopId); } };
 }
 function venturesTab(shopId) {
   return { id: 'ventures', label: 'Businesses',
@@ -1154,7 +1172,7 @@ function venturesTab(shopId) {
 }
 function renderVentures() {
   const own = G.ownedVentures();
-  return own.length ? `<p class="note">Your businesses keep working while you travel. Managers sell and restock at dawn. Deeds are sold at the bakery, the Royal Market, Mara's Goods and the Saltby fish market.</p>${own.map(ventureCard).join('')}` : '<p class="note">You do not own a business yet. Deeds are sold at the bakery in Emberwell, Mara\'s Goods, the Saltby fish market and the Royal Market.</p>';
+  return own.length ? `<p class="note">Your businesses keep working while you travel. Managers sell and restock at dawn. Deeds are sold at the bakery, the Royal Market, Mara's Goods and the Saltby fish market.</p>${own.map(ventureCard).join('')}${G.S.crew.length ? `<h3 class="section">Your crew</h3><ul class="list">${crewRows()}</ul><p class="note">Wages are ${G.crewWages()} gold a day, paid at dawn. Hire people at inns.</p>` : '<p class="note">Inns have people looking for work: servants for your businesses and stewards to run them.</p>'}` : '<p class="note">You do not own a business yet. Deeds are sold at the bakery in Emberwell, Mara\'s Goods, the Saltby fish market and the Royal Market.</p>';
 }
 // v0.13: the hearth and anvil. Recipes live in data/recipes.json; this page lists what you can make here.
 function craftTab(shopId, st) {
