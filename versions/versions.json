@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.15.4",
+   "name": "The Rescue Board",
+   "date": "2026-12-06",
+   "commit": "6cc3bac",
+   "summary": "Open rescue jobs now show in the quest tracker, and two more rescues arrive: a navigator taken by shadow-fighters and a smith bonded to a forge in the Marches.",
+   "highlights": [
+    "Rescue jobs appear under your main quest in the on-screen tracker, with how many captors are left and a nudge when the way is clear",
+    "The Lost Navigator (inn rumor): three shadow-fighters hold Isolde Marr near Saltby; fight them, or pay them off with Commerce 2 and 150 gold (DRAFT)",
+    "The Bonded Smith (quest wall): Brannoch Pike is bonded to a forge in the Marches; buy his bond for 300 gold, slip him out at night, or go in with a sword. The bond is gone for good once he is free (DRAFT)",
+    "Both can rise through the same ladder as everyone else: servant, steward, follower, thane",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-tracker.jpg",
+    "desktop-tracker.jpg"
+   ]
+  },
+  {
    "version": "v0.15.3",
    "name": "Followers and Thanes",
    "date": "2026-12-06",

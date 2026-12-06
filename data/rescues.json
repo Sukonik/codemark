@@ -264,6 +264,95 @@
    "reward": {
     "gold": 70
    }
+  },
+  {
+   "id": "saltby_navigator",
+   "title": "The Lost Navigator",
+   "source": "inn",
+   "type": "commoner",
+   "rumor": "A river navigator who knew every shoal from Saltby to the sea was taken off the shore road by hooded fighters. They have not asked for money, but they might listen to it.",
+   "brief": "Shadow-fighters took Isolde Marr, a river navigator, from the Saltby shore road. Free her.",
+   "hostage": "isolde_marr",
+   "site": [
+    114,
+    38
+   ],
+   "captors": [
+    {
+     "enemy": "ninja",
+     "n": 3
+    }
+   ],
+   "diplomacy": {
+    "name": "Pay them off",
+    "gold": 150,
+    "skill": "commerce",
+    "level": 2,
+    "text": "Pay 150 gold (Commerce 2) and they melt away."
+   },
+   "thanks": [
+    "The shoals will keep. Thank you. I can read a river the way you read a ledger."
+   ],
+   "reward": {
+    "gold": 80
+   },
+   "hostage_adult": true,
+   "errand": {
+    "item": "wool",
+    "n": 2,
+    "text": "Isolde wants two bundles of wool for a warm river cloak.",
+    "name": "Fetch wool"
+   }
+  },
+  {
+   "id": "fort_smith",
+   "title": "The Bonded Smith",
+   "source": "board",
+   "type": "craftsman",
+   "enslaved": true,
+   "rumor": "A smith on an estate in the Marches is bonded to the forge and not allowed to leave it. The overseer will sell the bond for the right price, or look away at night.",
+   "brief": "Brannoch Pike is bonded to a forge on an estate in the Marches. Free him.",
+   "hostage": "brannoch_pike",
+   "site": [
+    128,
+    184
+   ],
+   "captors": [
+    {
+     "enemy": "hireling",
+     "n": 2
+    },
+    {
+     "enemy": "bandit",
+     "n": 1
+    }
+   ],
+   "means": [
+    {
+     "id": "buyout",
+     "name": "Buy his bond",
+     "gold": 300,
+     "text": "Pay the estate 300 gold for his bond and burn it."
+    },
+    {
+     "id": "stealth",
+     "name": "Slip him out at night",
+     "night": true,
+     "text": "Only at night: sneak him past the overseer."
+    }
+   ],
+   "thanks": [
+    "No more bond? Then the next blade I make is my own. Thank you."
+   ],
+   "reward": {
+    "gold": 70
+   },
+   "errand": {
+    "item": "iron_bar",
+    "n": 2,
+    "text": "Brannoch wants two iron bars to lay a forge of his own.",
+    "name": "Fetch iron bars"
+   }
   }
  ],
  "emancipation": {

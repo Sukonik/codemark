@@ -31,7 +31,7 @@ for (const id of R.boards) assert.ok(D.biz.shops[id], id + ' is a shop');
 assert.ok(D.staff.tasks.length >= 4 && D.staff.tasks[0].id === 'rest');
 
 // ---- offers and the job ----
-assert.deepEqual(G.rescueOffers('inn').map(r => r.id), ['millers_apprentice']); assert.deepEqual(G.rescueOffers('board').map(r => r.id), ['inkwell_scribe', 'greywater_cook']);
+assert.deepEqual(G.rescueOffers('inn').map(r => r.id), ['millers_apprentice', 'saltby_navigator']); assert.deepEqual(G.rescueOffers('board').map(r => r.id), ['inkwell_scribe', 'greywater_cook', 'fort_smith']);
 assert.deepEqual(G.rescueOffers('noble', 'cedric').map(r => r.id), ['thessaly_ravelle']); assert.deepEqual(G.rescueOffers('noble', 'hal').map(r => r.id), ['carter_caravan']); assert.deepEqual(G.rescueOffers('noble', 'nobody'), []);
 assert.ok(!G.rescueHostageVisible('millers_apprentice'));
 assert.ok(G.acceptRescue('millers_apprentice') && !G.acceptRescue('millers_apprentice'));
@@ -101,6 +101,12 @@ assert.ok(!S.land.plots.em_millrow.damaged, 'at home the thane guards the plot')
 assert.ok(G.joinParty('nell_garrow'), 'the thane can be called back as a follower');
 assert.ok(G.setCrewRole(fc.id, 'servant').ok && !G.partyIds().includes('nell_garrow') && !G.followerDef('nell_garrow'), 'stepping down leaves the party');
 for (const r of G.D.rescues.roles) assert.equal(r.open, true, r.id + ' open'); for (const t of [G.EM().followerTemplate.join, ...Object.values(G.EM().followerTemplate.talk).flat(2)]) assert.doesNotMatch(String(t), /[–—]/, 'no dashes');
+
+// ---- v0.15.4: more rescues ----
+S = fresh(); S.gold = 1000; G.acceptRescue('saltby_navigator'); assert.equal(G.captorsLeft('saltby_navigator'), 3); assert.match(G.meansWhy('saltby_navigator', 'ransom'), /Commerce/i);
+S.skills.commerce = { xp: 99999 }; if (G.skillLevel('commerce') >= 2) { assert.ok(G.useMeans('saltby_navigator', 'ransom') && G.captorsLeft('saltby_navigator') === 0); const rr4 = G.resolveRescue('saltby_navigator', { role: 'role', bond: 'kinship' }); assert.ok(rr4.ok && G.bondKind('isolde_marr') === 'kinship', 'not enslaved: instant kinship allowed'); }
+S = fresh(); S.gold = 400; G.acceptRescue('fort_smith'); assert.equal(G.captorsLeft('fort_smith'), 3); assert.ok(G.useMeans('fort_smith', 'buyout') && S.gold === 100); const e4 = S.emancipation.k2;
+assert.ok(G.resolveRescue('fort_smith', { role: 'safety' }).ok && S.emancipation.k2 === e4 + 5 && S.emancipation.freed === 1);
 
 // ---- old saves ----
 S = fresh(); const pk = G.toPacket(); delete pk.state.rescues; G.setState(G.fromPacket(JSON.stringify(pk))); assert.deepEqual(G.S.rescues, {}, 'old saves fill in'); delete pk.state.emancipation; G.setState(G.fromPacket(JSON.stringify(pk))); assert.equal(G.S.emancipation.freed, 0);

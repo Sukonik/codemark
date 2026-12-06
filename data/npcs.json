@@ -2964,6 +2964,48 @@
     "honey"
    ],
    "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "isolde_marr",
+   "name": "Isolde Marr",
+   "x": 114,
+   "y": 38,
+   "cloak": "#2a5a6a",
+   "skin": "#c9966f",
+   "mustache": false,
+   "rescue": "saltby_navigator",
+   "proposed": true,
+   "lines": [
+    "The river does not forgive, but it does remember."
+   ],
+   "role": "Navigator (DRAFT)",
+   "where": "Saltby shore road",
+   "bio": "A river navigator taken by shadow-fighters. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "brannoch_pike",
+   "name": "Brannoch Pike",
+   "x": 128,
+   "y": 184,
+   "cloak": "#6a4a3a",
+   "skin": "#b88866",
+   "mustache": false,
+   "rescue": "fort_smith",
+   "proposed": true,
+   "lines": [
+    "Is the forge still warm?"
+   ],
+   "role": "Smith (DRAFT)",
+   "where": "Marches estate",
+   "bio": "A smith held on a noble estate. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
   }
  ]
 }
