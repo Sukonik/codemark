@@ -141,7 +141,7 @@ for (const w of G.weaponsOfTier('ok')) { const ep = G.weaponsOfTier('epic').find
 
 // ---- old saves ----
 S = fresh(); const old = G.toPacket(); const st = JSON.parse(JSON.stringify(old.state || old)); delete st.followers; st.rev = 3; st.prefs.ramSaver = true; st.addons.preferences['followers-and-household'] = false; st.controls.keys.followers = 'KeyJ';
-G.setState(G.migrate ? G.migrate(st) : st); S = G.S; assert.equal(S.prefs.ramSaver, false, 'migration turns RAM saver off once'); assert.equal(S.addons.preferences['followers-and-household'], true); assert.equal(S.controls.keys.followers, 'KeyF'); assert.deepEqual(S.followers.party, []); assert.equal(S.rev, 8);
+G.setState(G.migrate ? G.migrate(st) : st); S = G.S; assert.equal(S.prefs.ramSaver, false, 'migration turns RAM saver off once'); assert.equal(S.addons.preferences['followers-and-household'], true); assert.equal(S.controls.keys.followers, 'KeyF'); assert.deepEqual(S.followers.party, []); assert.equal(S.rev, 9);
 // the real v0.8 save (guilds joined before the weapons were given, RAM saver on)
 const e7 = G.fromPacket(JSON.parse(fs.readFileSync(new URL('./saves/era7-mobs-and-weapons.json', import.meta.url), 'utf8'))); G.setState(e7); S = G.S;
 assert.equal(S.prefs.ramSaver, false); assert.equal(S.maxHp, 40, 'health from two guilds kept'); assert.deepEqual(S.followers.party, []); assert.equal(G.followersOn(), true);
@@ -171,5 +171,5 @@ assert.ok(!G.setFollowerSetting('distance', 'nope')); assert.ok(!G.setFollowerSe
 assert.ok(G.followerChat('tova'), 'Talk works in often mode');
 G.setFollowerSetting('talk', 'asked'); assert.ok(G.followerChat('tova'), 'Talk works when spoken to');
 G.setFollowerSetting('talk', 'never'); assert.equal(G.followerChat('tova'), '', 'silent in never mode');
-assert.equal(G.lampStyle(), 'soft'); assert.ok(G.setLampStyle('simple')); assert.equal(G.lampStyle(), 'simple'); assert.ok(!G.setLampStyle('x'));
+assert.equal(G.lampStyle(), 'classic'); assert.ok(G.setLampStyle('soft')); assert.equal(G.lampStyle(), 'soft'); assert.ok(G.setLampStyle('simple')); assert.equal(G.lampStyle(), 'simple'); assert.ok(!G.setLampStyle('x'));
 console.log('Followers, Kinship and Romance tests passed.');

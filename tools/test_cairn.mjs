@@ -41,8 +41,7 @@ for (const b of G.D.land.blueprints) for (const st of b.stages) for (const k of 
 
 // signposts say what a plot is, who sells it and what it needs
 S = fresh(); const sign = G.plotSign(G.plotDef('ca_terrace'));
-assert.ok(sign[0].includes('Quarry Terrace') && sign[0].includes('Cairn')); assert.ok(sign.join(' ').includes('480 gold') && sign.join(' ').includes('Orrin Slate') && /charter/i.test(sign.join(' ')));
-S.flags.builderCharter = true; assert.ok(G.plotSign(G.plotDef('ca_terrace')).join(' ').includes('Construction (C)'));
+assert.ok(sign[0].includes('Quarry Terrace') && sign[0].includes('Cairn')); assert.ok(sign.join(' ').includes('480 gold') && !/charter/i.test(sign.join(' ')), 'no charter needed to buy');
 standIn('ca_terrace'); S.gold = 999; G.buyPlot('ca_terrace'); assert.ok(G.plotSign(G.plotDef('ca_terrace')).join(' ').includes('Yours')); S = fresh();
 // signposts sit on open ground and not on buildings
 for (const p of G.D.land.plots) { const sx = p.rect[0], sy = p.rect[1] + p.rect[3]; assert.ok('.,:'.includes(tile(sx, sy)) && !blocked.has(sy * W.width + sx), p.id + ' sign tile is open'); }
@@ -75,7 +74,7 @@ S = fresh();
 assert.equal(G.questAvailable(G.quest('cairn_charter')), false);
 S.quests.saltby_welcome = { step: 1, done: true };
 for (const id of ['cairn_charter', 'cairn_brace', 'cairn_axe']) assert.equal(G.questAvailable(G.quest(id)), true, id);
-assert.equal(G.questAvailable(G.quest('gideon_deed')), false);
+assert.equal(G.questAvailable(G.quest('gideon_deed')), true, 'Gideon is open from the start, no charter needed');
 G.completeQuest(G.quest('cairn_charter')); G.completeQuest(G.quest('cairn_charter'));
 assert.equal(S.flags.builderCharter, true); assert.equal(S.inv.stone, 4); assert.equal(S.inv.plank, 2);
 assert.equal(G.questAvailable(G.quest('cairn_seam')), true); assert.equal(G.questAvailable(G.quest('gideon_deed')), true);
@@ -84,14 +83,14 @@ const fb = G.spell('red.faultline'); assert.equal(fb.brace.reduce, 0.5);
 
 // land: buy needs place, charter and gold; Saltby needs no charter; ownership is saved once
 S = fresh(); S.gold = 2000;
-standIn('ca_hillside'); assert.match(G.plotWhy(G.plotDef('ca_hillside')), /charter|Orrin/);
-assert.equal(G.buyPlot('ca_hillside'), false);
-S.flags.builderCharter = true; assert.equal(G.plotWhy(G.plotDef('ca_hillside')), '');
+standIn('ca_hillside');
+assert.equal(G.plotWhy(G.plotDef('ca_hillside')), '');
 standIn('sa_shore'); assert.match(G.plotWhy(G.plotDef('ca_hillside')), /Be in/);
 assert.equal(G.buyPlot('ca_hillside'), false, 'cannot buy from the wrong town');
 assert.equal(G.buyPlot('sa_shore'), true); assert.equal(S.gold, 2000 - 300); assert.equal(G.buyPlot('sa_shore'), false);
 assert.ok(S.crestBox.awards.includes('property:plot'));
-standIn('em_millrow'); S.flags.builderCharter = false; assert.equal(G.buyPlot('em_millrow'), false);
+standIn('em_millrow'); S.flags.builderCharter = false; assert.equal(G.buyPlot('em_millrow'), true, 'Emberwell plots need no charter');
+assert.ok(!G.blueprintsFor(G.plotDef('em_millrow')).some(b => b.id === 'frontier_stall')); S.flags.tollandDeeds = true; assert.ok(G.blueprintsFor(G.plotDef('em_millrow')).some(b => b.id === 'frontier_stall'), 'Gideon adds a blueprint'); S.flags.tollandDeeds = false;
 S.gold = 100; S.flags.builderCharter = true; standIn('ca_hillside'); assert.equal(G.buyPlot('ca_hillside'), false, 'not enough gold');
 
 // construction: blueprint choice, stage costs, skill gate, xp, completion, stall income

@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.13.2.3 Classic Light** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.13.2.3/) · [guide](#classic-light-v01323)) 2026-12-06. The original night light returns, plots need no permission, and Gideon Tolland offers build enhancements.
+
 **v0.13.2.2 Open Roads** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.13.2.2/) · [guide](#open-roads-v01322)) 2026-12-06. Bug fixes: characters never disappear, magic waits for the JumpDrive, shops sell goods again, businesses work daily.
 
 **v0.13.2.1 Screen Match** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.13.2.1/) · [guide](#screen-match-v01321)) 2026-12-06. Settings to match your screen's resolution, re-fit after mirroring, and enter or exit full screen.
@@ -87,7 +89,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.13.2.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.13.2.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.13.2.3** Classic Light | 2026-12-06 | Original night light as default, top-left light glitch fixed, plots need no charter, Gideon's frontier deed. | [Play](https://sukonik.github.io/codemark/versions/v0.13.2.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.13.2.3/m/) | [source](https://github.com/Sukonik/codemark/commit/COMMIT) |
 | **v0.13.2.2** Open Roads | 2026-12-06 | Characters always findable, magic needs the JumpDrive, shops sell goods, daily businesses. | [Play](https://sukonik.github.io/codemark/versions/v0.13.2.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.13.2.2/m/) | [source](https://github.com/Sukonik/codemark/commit/154f7e3) |
 | **v0.13.2.1** Screen Match | 2026-12-06 | Match screen resolution setting, Fit button, full screen on and off. | [Play](https://sukonik.github.io/codemark/versions/v0.13.2.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.13.2.1/m/) | [source](https://github.com/Sukonik/codemark/commit/7b6e1e5) |
 | **v0.13.2** Clean View and Crew | 2026-12-06 | Crisp rendering and camera follow on all screens and mirrors; hire servants and stewards. | [Play](https://sukonik.github.io/codemark/versions/v0.13.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.13.2/m/) | [source](https://github.com/Sukonik/codemark/commit/474e3c5) |
@@ -713,6 +716,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Classic Light (v0.13.2.3)
+
+Menu > Hero > Lamp > Light style: **Classic** is the original v0.1/v0.2 night light and is now the default (Soft and Simple remain). Lumen's modes (Glow, Lantern, Harbor Beam, Floodlight) still set how far it reaches. Land never needs a charter: buy and build any plot whenever you like. Talk to **Gideon Tolland** in Emberwell for his frontier deed: 10% off every build stage and the Frontier Market Stall blueprint. Orrin Slate's charter is now just your name in the Stonebound ledger and opens that guild. Gideon is available from the start.
+
 ## Open Roads (v0.13.2.2)
 
 Every character now stays in the world, whichever road or region you took first (Georgy, Tova, Wren, Pell and the rest); only their quest waits for its turn. Georgy's quest also starts by day 2 or skill level 3, so the **JumpDrive** is always reachable. You can collect spells early, but casting, the cast button, the phone and the Terminal wake with the JumpDrive. The bakery, fish market, Kingsreach market and general store sell goods. **Businesses work once a day at dawn:** stock the shelves, and each dawn the business makes up to its batches a day (the oven doubles them), a manager sells and restocks.
@@ -911,7 +918,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.13.2.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.13.2.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.13.2.3",
+   "name": "Classic Light",
+   "date": "2026-12-06",
+   "commit": "COMMIT",
+   "summary": "The original night light is back (and the top-left glitch is gone), and plots no longer need anyone's permission.",
+   "highlights": [
+    "Light style Classic (the v0.1/v0.2 night light) is the new default; Lamp modes still widen how far it reaches; Soft and Simple stay as options",
+    "Fixed a lit patch in the top-left corner of the screen at night (old saves move to Classic)",
+    "Land plots need no charter: buy and build any time. Gideon Tolland, who sells the Emberwell plots, now offers a frontier deed when you talk to him: 10% off every build stage and the Frontier Market Stall blueprint",
+    "Gideon is available from the start; Orrin's charter is just your name in the Stonebound ledger and opens the guild",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "night-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.13.2.2",
    "name": "Open Roads",
    "date": "2026-12-06",

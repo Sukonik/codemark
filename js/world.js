@@ -156,7 +156,7 @@ export class WorldScene extends Phaser.Scene {
 
     // camera + darkness
     this.cameras.main.setBounds(0, 0, this.cols * T, this.rows * T).startFollow(this.player, true, 0.15, 0.15);
-    this.lightPool = Array.from({ length: 28 }, () => this.make.image({ key: 'light', add: false })); this.lightList = [];
+    this.lightPool = Array.from({ length: 28 }, () => this.make.image({ key: 'light', add: false })); this.lightList = []; this.lightImg = this.make.image({ key: 'light', add: false });
     this.buildDark();
     this.scale.on('resize', this.onResize, this);
     this.onResize();
@@ -463,6 +463,7 @@ export class WorldScene extends Phaser.Scene {
       L.setFlipX(hx - L.x < -1 ? true : hx - L.x > 1 ? false : L.flipX).setDepth(L.y); tx = L.x; ty = L.y - 42 + Math.sin(time / 380) * 2;
     }
     const k = 0.3; this.lumenOrb.x += (tx - this.lumenOrb.x) * k; this.lumenOrb.y += (ty - this.lumenOrb.y) * k;
+    if (!Number.isFinite(tx + ty) || !Number.isFinite(this.lumenOrb.x + this.lumenOrb.y)) { tx = S.pos.x - 13; ty = S.pos.y - 36; this.lumenOrb.x = tx; this.lumenOrb.y = ty; }   // never let the light fall to the map corner
     if (Math.hypot(this.lumenOrb.x - tx, this.lumenOrb.y - ty) > 40) { this.lumenOrb.x = tx; this.lumenOrb.y = ty; }
     if (this.bubbles) for (const bb of this.bubbles) bb.t.setPosition(bb.n.s.x, bb.n.s.y - 58);
     if (this.sailing) this.checkToll(); else this.checkGate();
@@ -1514,6 +1515,16 @@ export class WorldScene extends Phaser.Scene {
     if (this.lampGlow) this.lampGlow.setVisible(false);
     this.darkKey = '';
     this.dark.clear().fill(0x080c1e, 0.8 * dk);
+    const k2 = this.darkScale;
+    if (G.lampStyle() === 'classic') {                                  // v0.13.3: the original v0.1 / v0.2 night light, one soft cut-out per light (the default)
+      const Lc = (x, y, rad) => { if (x + rad < v.x || x - rad > v.right || y + rad < v.y || y - rad > v.bottom) return; this.lightImg.setScale(rad * 2 / 256 * k2); this.dark.erase(this.lightImg, (x - v.x + 32) * k2, (y - v.y + 32) * k2); };
+      if (r > 0) Lc(this.lumenOrb.x, this.lumenOrb.y + 20, r);
+      Lc(G.S.pos.x, G.S.pos.y - 10, r > 0 ? r * 0.7 : 46);
+      for (const [x, y] of G.D.world.lamps) Lc(x * T + 16, y * T + 10, 90);
+      for (const f of this.fires) Lc(f.x, f.y + 4, 150);
+      if (this.rune.alpha > 0.05) Lc(this.rune.x, this.rune.y, 110 * this.rune.alpha);
+      return;
+    }
     let n = 0;                                                          // all lights are erased in ONE draw call (a pool of light images), and lights off screen are skipped
     const L = (x, y, rad) => {
       if (x + rad < v.x || x - rad > v.right || y + rad < v.y || y - rad > v.bottom || n >= this.lightPool.length) return;

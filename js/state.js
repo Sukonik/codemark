@@ -103,7 +103,7 @@ function defaults() {
     sea: { krakenSeen: 0, mermaidTalks: 0 },
     music: { on: true, track: 'hearth', auto: true, volume: 1 },
     tips: {},
-    familiar: { name: D.familiar.name, form: 'orb', human: false, lamp: { on: true, mode: 'glow', known: ['glow'], style: 'soft' } },
+    familiar: { name: D.familiar.name, form: 'orb', human: false, lamp: { on: true, mode: 'glow', known: ['glow'], style: 'classic' } },
     created: new Date().toISOString(),
     log: [],
   };
@@ -158,6 +158,9 @@ const MIGRATIONS = [
   s => { // rev N -> N+1 (v0.12.9): new key actions (magic wheel U, spell slots 1 to 4). A new action never steals a key an older action already uses.
     const c = s.controls, taken = new Set(Object.entries(c.keys).filter(([id]) => !/^spell(wheel|[1-4])$/.test(id)).map(([, k]) => k).filter(Boolean));
     for (const id of ['spellwheel', 'spell1', 'spell2', 'spell3', 'spell4']) { const k = c.keys[id]; if (k && taken.has(k)) c.keys[id] = ''; else if (k) taken.add(k); }
+  },
+  s => { // rev 8 -> 9: the night light goes back to the classic v0.1/v0.2 style (the old default 'soft' left a lit patch in the top-left corner)
+    if (s.familiar?.lamp && (!s.familiar.lamp.style || s.familiar.lamp.style === 'soft')) s.familiar.lamp.style = 'classic';
   },
 ];
 export function migrate(s) {
@@ -869,9 +872,9 @@ export function buyPlot(id) {
   logEvent(`Bought ${def.name} for ${def.price} gold`);
   emit('gold'); emit('land'); checkDeeds(); autosave(); return true;
 }
-export const blueprintsFor = def => (D.land?.blueprints || []).filter(b => !!b.restore === !!def.damaged && b.sizes.includes(def.size));
+export const blueprintsFor = def => (D.land?.blueprints || []).filter(b => !!b.restore === !!def.damaged && b.sizes.includes(def.size) && (!b.frontier || S?.flags.tollandDeeds));   // v0.13.3: speaking with Gideon Tolland unlocks extra blueprints
 export function stageNeeds(bp, stage) {
-  const disc = Math.min(0.5, guildPerk('buildDiscount') + (bondBuff('orrin') ? 0.05 : 0));
+  const disc = Math.min(0.5, guildPerk('buildDiscount') + (bondBuff('orrin') ? 0.05 : 0) + (S.flags.tollandDeeds ? 0.1 : 0));
   return Object.fromEntries(Object.entries(bp.stages[stage].needs).map(([k, n]) => [k, Math.max(1, Math.ceil(n * (1 - disc)))]));
 }
 export function buildWhy(id) {
@@ -1461,8 +1464,8 @@ export function followerChat(id) {            // the Talk button: a line when sp
   if (followerTalk() === 'never' || !partyIds().includes(id)) return '';
   return followerLine(id);
 }
-export const lampStyle = () => S.familiar.lamp?.style || 'soft';
-export function setLampStyle(v) { if (!['soft', 'simple'].includes(v)) return false; (S.familiar.lamp ||= { on: true, mode: 'glow', known: ['glow'] }).style = v; dirty(); emit('inv'); autosave(); return true; }
+export const lampStyle = () => S.familiar.lamp?.style || 'classic';   // v0.13.3: classic is the original v0.1/v0.2 light
+export function setLampStyle(v) { if (!['classic', 'soft', 'simple'].includes(v)) return false; (S.familiar.lamp ||= { on: true, mode: 'glow', known: ['glow'] }).style = v; dirty(); emit('inv'); autosave(); return true; }
 // Next line for a follower: every line once (newest unlocks first), then it reshuffles.
 export function followerLine(id, rnd = Math.random) {
   const pool = followerPool(id); if (!pool.length) return '';
