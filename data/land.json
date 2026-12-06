@@ -1,5 +1,5 @@
 {
- "note": "Canon-draft. Plots, blueprints and prices are balance placeholders. Each plot is sold by a registry character.",
+ "note": "Canon-draft. Plots, blueprints and prices are balance placeholders. Each plot is sold by a registry character. v0.13.3: plots no longer need a charter. Gideon Tolland's frontier deed (talk to him in Emberwell) is an enhancement: 10% off every build stage and the frontier blueprints.",
  "plots": [
   {
    "id": "em_millrow",
@@ -14,10 +14,6 @@
    "size": "small",
    "price": 240,
    "seller": "Gideon Tolland",
-   "requires": {
-    "flag": "builderCharter",
-    "hint": "Needs a Stonebound builder's charter (see Orrin Slate in Cairn)"
-   },
    "blurb": "A plain lot south of the brewery. Lord Tolland holds the Frontier charter and signs the deed."
   },
   {
@@ -33,10 +29,6 @@
    "size": "medium",
    "price": 420,
    "seller": "Gideon Tolland",
-   "requires": {
-    "flag": "builderCharter",
-    "hint": "Needs a Stonebound builder's charter (see Orrin Slate in Cairn)"
-   },
    "blurb": "Flat ground by the river. Lady Fiona owns the land under the market and wants this left tidy."
   },
   {
@@ -82,10 +74,6 @@
    "size": "small",
    "price": 280,
    "seller": "Orrin Slate",
-   "requires": {
-    "flag": "builderCharter",
-    "hint": "Orrin Slate issues the builder's charter. Talk to him first."
-   },
    "blurb": "A shelf of level ground on the west slope."
   },
   {
@@ -101,10 +89,6 @@
    "size": "medium",
    "price": 480,
    "seller": "Orrin Slate",
-   "requires": {
-    "flag": "builderCharter",
-    "hint": "Orrin Slate issues the builder's charter. Talk to him first."
-   },
    "blurb": "A wide terrace cut by old quarrymen, with a view of the whole town."
   },
   {
@@ -121,10 +105,6 @@
    "price": 360,
    "seller": "Orrin Slate",
    "damaged": true,
-   "requires": {
-    "flag": "builderCharter",
-    "hint": "Orrin Slate issues the builder's charter. Talk to him first."
-   },
    "blurb": "A collapsed hoist house on the east side. Cheap, because it is mostly roof on the ground. Restoration, not new building."
   },
   {
@@ -314,6 +294,39 @@
      "minutes": 120
     }
    ]
+  },
+  {
+   "id": "frontier_stall",
+   "name": "Frontier Market Stall",
+   "sizes": [
+    "small",
+    "medium"
+   ],
+   "level": 2,
+   "income": 10,
+   "roof": "#6a6a72",
+   "blurb": "A stone-footed stall built to Lord Tolland's frontier pattern (unlocked when you speak with Gideon Tolland in Emberwell). Earns 10 gold every morning.",
+   "stages": [
+    {
+     "name": "Stone footing",
+     "needs": {
+      "stone": 4,
+      "logs": 2
+     },
+     "xp": 30,
+     "minutes": 90
+    },
+    {
+     "name": "Counter and awning",
+     "needs": {
+      "plank": 5,
+      "stone": 2
+     },
+     "xp": 45,
+     "minutes": 90
+    }
+   ],
+   "frontier": true
   }
  ],
  "planned": [

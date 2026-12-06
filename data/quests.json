@@ -357,11 +357,11 @@
       ],
       [
        "Orrin",
-       "You want land? Every plot in the Vale and in Cairn needs a builder's charter. It means you know a stone from a rock. Here. Sign the ledger."
+       "You want land? Buy it from whoever is selling, no charter needed. The ledger just tells the Stonebound who you are, and opens our guild when you are ready."
       ],
       [
        "",
-       "Orrin hands you a Stonebound builder's charter. Open Construction (C) to see plots in Cairn, Emberwell and Saltby. Bastien Rochefort in Saltby sells without one, if you prefer."
+       "Orrin hands you a Stonebound builder's charter. Open Construction (C) to see your plots. The charter is your name in our ledger and opens the Stonebound guild. Land never needed it."
       ]
      ]
     }
@@ -531,6 +531,10 @@
     {
      "type": "quest",
      "id": "cairn_charter"
+    },
+    {
+     "type": "day",
+     "day": 1
     }
    ],
    "hint": "Lord Gideon Tolland, lord of Emberwell Vale, has been asking after the new builder.",
@@ -540,11 +544,11 @@
      "dialog": [
       [
        "Gideon",
-       "So you are the builder with the Stonebound ledger. I am Gideon Tolland. House Tolland holds the Frontier charter, and I sign every deed in the Vale."
+       "So you are the new builder. I am Gideon Tolland. House Tolland holds the Frontier charter, and I sign every deed in the Vale."
       ],
       [
        "Gideon",
-       "My wife Fiona owns the land under the market. She would like the lots south of the brewery kept tidy. Millrow and the Riverside Parcel are yours for the listed price."
+       "My wife Fiona owns the land under the market. She would like the lots south of the brewery kept tidy. Millrow and the Riverside Parcel are yours for the listed price, with or without my blessing. But take my frontier deed anyway: the Vale's crews will build for ten percent less, and I will show you our stall pattern."
       ],
       [
        "Gideon",

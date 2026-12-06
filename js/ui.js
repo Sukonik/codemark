@@ -564,7 +564,8 @@ function lampHtml() {
 function renderLamp() {
   const style = G.lampStyle();
   return lampHtml() + `<h3 class="section">Light style</h3><ul class="list">
-    <li class="row"><span class="grow"><b>Soft${style === 'soft' ? ' (active)' : ''}</b><small>The full night light: it cuts a bright circle out of the dark, and the lanterns and campfires glow too.</small></span><button data-lstyle="soft" ${style === 'soft' ? 'disabled' : ''}>Use</button></li>
+    <li class="row"><span class="grow"><b>Classic${style === 'classic' ? ' (active)' : ''}</b><small>The original night light from the first versions: Lumen and you cut soft circles out of the dark. The modes above only change how far it reaches.</small></span><button data-lstyle="classic" ${style === 'classic' ? 'disabled' : ''}>Use</button></li>
+    <li class="row"><span class="grow"><b>Soft${style === 'soft' ? ' (active)' : ''}</b><small>A newer, stronger light centred on you, with a bright core.</small></span><button data-lstyle="soft" ${style === 'soft' ? 'disabled' : ''}>Use</button></li>
     <li class="row"><span class="grow"><b>Simple${style === 'simple' ? ' (active)' : ''}</b><small>A flat shade with one warm glow on you. Steadier if the light ever flickers, jumps or looks cut off.</small></span><button data-lstyle="simple" ${style === 'simple' ? 'disabled' : ''}>Use</button></li></ul>
     <p><button data-lamp="reset" class="ghost">Reset the light</button></p><p class="note">If the light ever sticks or drifts, Reset puts Lumen back beside you and redraws the night. Tell us what you saw so we can fix it for good.</p>`;
 }
@@ -1274,7 +1275,7 @@ export function openConstruction(tab) {
         return `<p>${place() ? `You are in ${esc(place().name)}.` : 'You are out in the wilds. Plots are sold in town.'} Walk to a plot's stakes to see it. Construction level ${G.skillLevel('construction')}.</p>
           ${here.length ? `<h3 class="section">Here</h3><ul class="list">${here.map(row).join('')}</ul>` : '<p class="note">No plots for sale in this spot.</p>'}
           <h3 class="section">Elsewhere</h3><ul class="list">${all.map(row).join('')}</ul>
-          <p class="note">Builder's charters come from Orrin Slate of the Stonebound in Cairn. Bastien Rochefort in Saltby sells without one.</p>`;
+          <p class="note">You can buy and build any plot right away. Gideon Tolland in Emberwell can give you his frontier deed: 10% off every build stage and more blueprints.</p>`;
       },
       bind: body => body.onclick = e => { const b = e.target.closest('[data-buy]'); if (!b) return;
         if (G.buyPlot(b.dataset.buy)) { toast('Plot bought. Open the Build tab.', 'good big'); refreshHud(); } else toast(G.plotWhy(G.plotDef(b.dataset.buy)), ''); renderSheet(); } },
