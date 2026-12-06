@@ -84,6 +84,7 @@ function defaults() {
     farm: { beds: {} },                  // v0.12.7: garden beds on your land, by plot
     castle: { stable: false, horses: [], dogs: [], dog: null, dogPending: false },   // v0.16.5: the castle's stable and dogs
     wedding: { spouse: null, day: 0 },
+    fashion: {},   // v0.16.6: the design you chose for each fashion piece
     mounts: { horse: null, riding: false },   // v0.12.7: your horse (name, bond, fed) and whether you are riding
     look: { gender: 'male', hairstyle: '', hair: '', skin: '', body: '', headwear: '' },   // v0.12.4: how your hero looks (blank means the default for that gender)
     kingdom: { standing: 0 },            // v0.12.1: your standing in Aldermark (one number for now)
@@ -553,7 +554,7 @@ export function take(id, n = 1) {
 }
 export function spend(g) { if (S.gold < g) return false; S.gold -= g; emit('gold'); return true; }
 export function priceFor(id) {
-  const bonus = 1 + 0.03 * (skillLevel('commerce') - 1);
+  const bonus = 1 + 0.03 * (skillLevel('commerce') - 1) + fashionBonus();
   return Math.max(1, Math.round(item(id).value * bonus));
 }
 export function sell(id, n) {
@@ -764,9 +765,9 @@ export function buyGear(id) {
 export function equipGear(id, into) {
   const g = id && gearDef(id); if (!g || !S.gearOwned.includes(id)) return false;
   for (const k of Object.keys(S.gear)) if (S.gear[k] === id) S.gear[k] = null;   // a piece is worn once
-  S.gear[slotFor(g, into)] = id; recalcMaxHp(); emit('inv'); autosave(); return true;
+  S.gear[slotFor(g, into)] = id; recalcMaxHp(); emit('inv'); if (g.fashion) emit('look'); autosave(); return true;
 }
-export function unequipGear(slot) { S.gear[slot] = null; recalcMaxHp(); emit('inv'); autosave(); }
+export function unequipGear(slot) { const was = gearDef(S.gear[slot]); S.gear[slot] = null; recalcMaxHp(); emit('inv'); if (was?.fashion) emit('look'); autosave(); }
 // Armor adds up across everything worn that has a defense number; jewelry stats add up the same way.
 export function armorDefense() {
   let t = 0; for (const id of wornIds()) { const g = gearDef(id); if (g?.defense) t += g.defense + enchantLevel(id) * (D.enchant?.per?.armor?.defense || 3); }
@@ -1439,6 +1440,7 @@ function dawn() {
   followerDawn();
   stallIncome();
   lodgeGives();
+  householdGives();
   investIncome();
   payCrew();
   staffDawn();
@@ -1556,7 +1558,9 @@ export function heroRecipe() {
   const base = D.sprites?.hero?.[S.look?.gender === 'female' ? 'female' : 'male']; if (!base) return null;
   const r = JSON.parse(JSON.stringify(base)), L = S.look || {};
   for (const k of ['hairstyle', 'hair', 'skin', 'body', 'headwear']) if (L[k]) r[k] = L[k];
-  r.primary = S.crest.c1 || r.primary; r.accent = S.crest.c2 && S.crest.c2 !== S.crest.c1 ? S.crest.c2 : r.accent; r.name = S.hero || 'Hero'; r.prop = 'none';   // the main character carries no weapon sprite
+  const fc = slot => { const id = S.gear?.[slot], g = id && gearDef(id); return g?.fashion ? fashionColor(id) : null; };   // v0.16.6: worn fashion shows on the hero
+  const fa = fc('armor'), fcape = fc('cape');
+  r.primary = S.crest.c1 || r.primary; r.accent = S.crest.c2 && S.crest.c2 !== S.crest.c1 ? S.crest.c2 : r.accent; r.name = S.hero || 'Hero'; r.prop = 'none'; if (fa) r.primary = fa; else if (fcape) r.accent = fcape;   // the main character carries no weapon sprite
   return r;
 }
 export function setLook(k, v) {
@@ -2029,5 +2033,29 @@ export function marry(id) {
   if (spouse() || bondKind(id) !== 'romance') return false;
   S.wedding = { spouse: id, day: S.time.day };
   if (id === CS().wedding?.spouse) S.flags.duke = true;
+  emit('look');
   logEvent(`Married ${D.npcs.npcs.find(n => n.id === id)?.name || id}`); emit('followers'); autosave(); return true;
+}
+
+// ---------- v0.16.6: the Silver Shop wardrobe and Nissa's wedding ----------
+export const fashionGear = () => (D.gear?.gear || []).filter(g => g.fashion);
+export const fashionColor = id => { const g = gearDef(id), d = g?.designs?.find(x => x.id === (S.fashion || {})[id]) || g?.designs?.[0]; return d?.color || g?.color; };
+export const fashionWorn = () => wornIds().filter(id => gearDef(id)?.fashion).length;
+export const fashionBonus = () => S ? Math.min(6, fashionWorn()) / 100 : 0;
+export const wardrobeOpen = () => !!S.ventures?.silver_shop;
+export function buyFashion(id, design) {
+  const g = gearDef(id); if (!g?.fashion) return { ok: false, msg: 'Not on the rack.' };
+  if (!wardrobeOpen()) return { ok: false, msg: 'Lease the Silver Shop first.' };
+  if (!g.designs.some(d => d.id === design)) design = g.designs[0].id;
+  if (S.gearOwned.includes(id)) return { ok: false, msg: 'You already own it. Change its design instead.' };
+  if (S.gold < g.price) return { ok: false, msg: `Needs ${g.price} gold.` };
+  S.gold -= g.price; (S.fashion ||= {})[id] = design; giveGear(id); emit('gold'); emit('look'); return { ok: true, msg: `You bought the ${g.name} in ${g.designs.find(d => d.id === design).name}.` };
+}
+export function setDesign(id, design) {
+  const g = gearDef(id); if (!g?.fashion || !S.gearOwned.includes(id) || !g.designs.some(d => d.id === design)) return false;
+  (S.fashion ||= {})[id] = design; emit('look'); autosave(); return true;
+}
+export function householdGives() {   // married to Nissa and living in the Silver Mansion
+  const w = D.tidelove?.wedding?.perk; if (!w || spouse() !== D.tidelove.npc || !mansionOwned()) return;
+  S.gold += w.gold; S.stats.earned += w.gold; emit('gold'); logEvent(w.line.replace('{gold}', w.gold));
 }

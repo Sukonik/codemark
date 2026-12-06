@@ -1247,6 +1247,7 @@ export class WorldScene extends Phaser.Scene {
     if (n.rescue && G.rescueState(n.rescue)?.state === 'active') return this.rescueTalk(n);
     const gv = G.RS().rescues.find(r => r.giver === n.id && r.source === 'noble');
     if (gv && !G.rescueState(gv.id)) return dialog(gv.intro.map(l => { const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; }), () => { if (G.acceptRescue(gv.id)) { toast(`Rescue job: ${gv.title}`, 'gold big'); refreshQuest && refreshQuest(); } });
+    if (n.id === G.TL().npc && G.bondKind(n.id) === 'romance' && G.mansionOwned() && !G.spouse() && !n.wedAsked) return this.nissaWedding(n);   // v0.16.6
     if (n.id === G.TL().npc && (G.dreamReady() || G.S.mansion?.stage === 2)) return this.nissaDream(n);   // v0.16.3: once romanced, her dream
     if (n.id === G.CA().npc && G.bondKind(n.id) && this.cassTalk(n)) return;   // v0.16.4: his hunting lodge
     if (n.id === G.TL().npc && !G.partyIds().includes(n.id)) return this.nissaTalk(n);
@@ -1266,6 +1267,13 @@ export class WorldScene extends Phaser.Scene {
     dialog([[n.name, n.lines[n.i]]], () => { if (n.id === 'bram' && !G.S.owns.brewery) openBrewery(); else if (inv) openInvest(inv.id); });
   }
 
+  nissaWedding(n) {                                                       // v0.16.6: she proposes once the mansion is yours
+    const W = G.TL().wedding, name = n.name, L = a => a.map(l => [name, l]); n.wedAsked = true;
+    dialog(L(W.propose), () => choose(name, W.prompt, W.options, id => {
+      if (id === 'no') return dialog(L([W.no]));
+      G.marry(n.id); dialog(L(W.yes), () => { toast(W.toast, 'gold big'); refreshHud(); });
+    }));
+  }
   nissaDream(n) {                                                         // v0.16.3: Nissa's dream, the Silver Mansion (a romance cutscene with choices)
     const M = G.MN(), name = n.name, L = a => a.map(l => [name, l]), S = G.S, p = G.mansionDef();
     const decide = () => choose(name, M.ask, M.options.map(o => ({ id: o.id, label: `${o.label} (${o.id === 'buy' ? p.price + ' gold' : o.text})` })), id => {
