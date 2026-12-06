@@ -7,7 +7,7 @@ const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f + '.json', imp
 G.setData(Object.fromEntries(['world', 'skills', 'items', 'crops', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea'].map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
-const fresh = () => { G.setState(G.newState('T', 'H', crest)); const S = G.S; S.gold = 1000; for (const id of ['tova', 'orrin', 'ines', 'kaia']) G.meet(id); S.quests.cairn_axe = { done: true }; S.quests.cairn_charter = { done: true }; return S; };
+const fresh = () => { G.setState(G.newState('T', 'H', crest)); const S = G.S; S.gold = 1000; for (const id of ['tova', 'orrin', 'ines', 'kaia']) G.meet(id); for (const g of ['redaxe', 'stonebound', 'wayfinders', 'twinfangs']) S.guilds[g] = { joined: 1 }; return S; };   // v0.14.6: guild people follow once you are a member
 const D = G.D; let S = fresh();
 const F = G.FD(), day = 1440;
 
@@ -24,7 +24,9 @@ assert.deepEqual(G.partyIds(), ['tova', 'orrin', 'ines', 'kaia']);
 S.followers.cap = 2; assert.match(G.recruitWhy('tova') || 'x', /Already|full/); S.followers.cap = 4;
 S = fresh(); S.followers.cap = 2; G.joinParty('tova'); G.joinParty('kaia'); assert.equal(G.joinParty('orrin'), false, 'a lower cap is honored'); assert.match(G.recruitWhy('orrin'), /full/);
 S = fresh(); delete S.markbook.met.ines; assert.match(G.recruitWhy('ines'), /not met/);
-S = fresh(); S.quests.cairn_axe = { done: false }; assert.match(G.recruitWhy('tova'), /trial/, 'Tova needs her trial done');
+S = fresh(); delete S.guilds.redaxe; assert.match(G.recruitWhy('tova'), /Join the .* first/, 'guild people need the membership');
+S = fresh(); S.quests.cairn_axe = { done: false }; assert.equal(G.recruitWhy('tova'), '', 'no quest gate'); assert.equal(G.recruitWhy('calla') === '' || /met/.test(G.recruitWhy('calla')), true);
+S = G.newState('T', 'H', crest); G.setState(S); S = G.S; S.gold = 1000; S.skills.melee = 300; assert.equal(G.guildWhy('redaxe'), '', 'no trial needed to join'); G.joinGuild('redaxe'); assert.ok(S.markbook.met.tova, 'joining introduces Tova'); assert.equal(G.recruitWhy('tova'), '');
 S = fresh(); assert.equal(G.recruitWhy('lumen'), 'Not a follower');
 
 // ---- send to property: leaves the party, waits, no relationship days while waiting, rejoin by Join Party ----
@@ -130,7 +132,7 @@ for (const t of ['epic', 'super']) assert.ok(!G.weaponsOfTier(t).some(w => w.uni
 assert.ok(G.weaponsOfTier('super', true).some(w => w.id === 'crimson_timber'));
 
 // ---- the Armory ----
-S = fresh(); assert.match(G.armoryWhy('redaxe'), /Members/); assert.equal(G.armoryWhy('stonebound'), 'This guild keeps no weapon');
+S = fresh(); S.guilds = {}; assert.match(G.armoryWhy('redaxe'), /Members/); assert.equal(G.armoryWhy('stonebound'), 'This guild keeps no weapon');
 S.guilds.redaxe = { joined: 1 }; assert.equal(G.armoryWhy('redaxe'), ''); const t1 = G.takeGuildWeapon('redaxe'); assert.ok(t1.ok && !t1.dup); assert.ok(S.weapons.includes('red_axe'));
 assert.match(G.armoryWhy('redaxe'), /already/); assert.equal(G.takeGuildWeapon('redaxe').ok, false, 'no second copy');
 // an old member (joined before v0.8: no weapon in the kit) gets it from the Armory

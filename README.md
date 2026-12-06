@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.14.6 Open Followers** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.6/) · [guide](#open-followers-v0146)) 2026-12-06. No follower is locked behind a quest: join their guild (or just meet them) and they can follow you.
+
 **v0.14.5 Paper Bosses and Companions** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.5/) · [guide](#paper-bosses-and-companions-v0145)) 2026-12-06. Paper-cut boss art, a smaller Salt-Knight, and a Companions menu for Lumen and the Salt-Knight (DRAFT).
 
 **v0.14.4 The Ash-Golem** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.4/) · [guide](#the-ash-golem-v0144)) 2026-12-06. The Cinder Cavern and the Ash-Golem, with the Cinder-Heart Lantern (DRAFT).
@@ -99,7 +101,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.14.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.14.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.14.6** Open Followers | 2026-12-06 | Followers open to everyone: guild people follow once you join the guild, no trials or quest gates. | [Play](https://sukonik.github.io/codemark/versions/v0.14.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.6/m/) | [source](https://github.com/Sukonik/codemark/commit/83c5ef3) |
 | **v0.14.5** Paper Bosses and Companions | 2026-12-06 | Paper-cut Salt-Knight, Rock-Giant and Ash-Golem; smaller Salt-Knight; Companions menu settings (show or hide, distance, chatter). | [Play](https://sukonik.github.io/codemark/versions/v0.14.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.5/m/) | [source](https://github.com/Sukonik/codemark/commit/1b60820) |
 | **v0.14.4** The Ash-Golem | 2026-12-06 | Cinder Cavern lava and valve puzzle, Ash-Golem (stun it when it inhales), Cinder-Heart Lantern. | [Play](https://sukonik.github.io/codemark/versions/v0.14.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.4/m/) | [source](https://github.com/Sukonik/codemark/commit/21b56ad) |
 | **v0.14.3** The Rock-Giant | 2026-12-06 | Bleak-Stone Barrow, Rock-Giant (crystal eye weak point, ground slam), Earth-Shaker Gauntlets. | [Play](https://sukonik.github.io/codemark/versions/v0.14.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.3/m/) | [source](https://github.com/Sukonik/codemark/commit/aab509b) |
@@ -731,6 +734,12 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Open Followers (v0.14.6)
+
+Followers are never locked behind quests. If a follower belongs to a guild (Tova with the Red Axe, Orrin with the Stonebound, Ines with the Wayfinders, Kaia with the Twin Fangs), buy the guild membership and they become a follower option, and joining the guild introduces them. If they have no guild (Calla, Odessa), meeting them is enough. Special rules for unique followers still apply (for example Calla and Odessa do not travel together). Their quests still arrive through chat and on their follower card, but you never have to finish one to bring them along.
+
+<p align="center"><img src="docs/screenshots/v0.14.6/followers-phone.jpg" alt="Followers menu on a phone" width="22%"></p>
+
 ## Paper Bosses and Companions (v0.14.5)
 
 The three Ultimate bosses now use the paper-cut art style. The **Salt-Knight** is a duelist only a little taller than you. **People > Companions** now has a card for Lumen (and the Salt-Knight once he has pledged): show or hide, follow distance and how much they talk. A hidden Lumen still lights the way. Lumen at "When spoken to" or "Not at all" skips his hints. Next up is v0.15 Staff (see `docs/plans/v0.15-staff.md`).
@@ -963,7 +972,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.14.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.14.6). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
