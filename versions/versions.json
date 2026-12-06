@@ -4,7 +4,7 @@
    "version": "v0.15.4",
    "name": "The Rescue Board",
    "date": "2026-12-06",
-   "commit": "pending",
+   "commit": "6cc3bac",
    "summary": "Open rescue jobs now show in the quest tracker, and two more rescues arrive: a navigator taken by shadow-fighters and a smith bonded to a forge in the Marches.",
    "highlights": [
     "Rescue jobs appear under your main quest in the on-screen tracker, with how many captors are left and a nudge when the way is clear",
