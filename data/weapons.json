@@ -1039,6 +1039,76 @@
    "blurb": "A hunter's yumi, cut from Wardwood ash. Cass made it for the person who gave him a place to hunt.",
    "color": "#7ab07a",
    "shop": null
+  },
+  {
+   "id": "forged_blade",
+   "name": "Forged Blade",
+   "family": "sword",
+   "tier": "epic",
+   "unique": true,
+   "source": {
+    "kind": "forge",
+    "hint": "Forge it at an anvil"
+   },
+   "blurb": "A sword you hammered out yourself. Plain, true and yours.",
+   "color": "#d0d8e0",
+   "shop": null
+  },
+  {
+   "id": "forged_hewer",
+   "name": "Forged Hewer",
+   "family": "axe",
+   "tier": "epic",
+   "unique": true,
+   "source": {
+    "kind": "forge",
+    "hint": "Forge it at an anvil"
+   },
+   "blurb": "A heavy axe from your own anvil.",
+   "color": "#c0c8c0",
+   "shop": null
+  },
+  {
+   "id": "forged_pike",
+   "name": "Forged Pike",
+   "family": "spear",
+   "tier": "epic",
+   "unique": true,
+   "source": {
+    "kind": "forge",
+    "hint": "Forge it at an anvil"
+   },
+   "blurb": "A long, honest pike with a well-seated head.",
+   "color": "#b8c4cc",
+   "shop": null
+  },
+  {
+   "id": "forged_maul",
+   "name": "Forged Maul",
+   "family": "hammer",
+   "tier": "epic",
+   "unique": true,
+   "source": {
+    "kind": "forge",
+    "hint": "Forge it at an anvil"
+   },
+   "blurb": "A maul built for people who like finishing things.",
+   "color": "#aab0b8",
+   "shop": null
+  },
+  {
+   "id": "forged_katana",
+   "name": "Tidelove Steel Katana",
+   "family": "katana",
+   "tier": "epic",
+   "unique": true,
+   "source": {
+    "kind": "forge",
+    "hint": "Forge it at an anvil"
+   },
+   "blurb": "A katana folded the way the Tidelove forge taught you.",
+   "color": "#9ac8e0",
+   "shop": null
   }
  ],
  "guilds": [

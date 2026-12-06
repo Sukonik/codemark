@@ -657,10 +657,11 @@ export function refreshHint() { const k = $('keyhint'); if (k && G.S) k.textCont
 export function eatItem(id) {
   const it = G.item(id), S = G.S;
   if (!it?.use || !(S.inv[it.id] > 0)) return false;
-  if (it.use.heal && S.hp >= S.maxHp) { toast('You are already at full health.'); return false; }
+  if (it.use.heal && !it.use.meal && S.hp >= S.maxHp) { toast('You are already at full health.'); return false; }
   G.take(it.id, 1);
   if (it.use.heal) S.hp = Math.min(S.maxHp, S.hp + it.use.heal);
-  toast(`${it.name}: +${it.use.heal} health`, 'good'); refreshHud(); if (!$('sheet').hidden) renderSheet();
+  const m = it.use.meal && G.startMeal(it.use.meal), bonus = m ? ` · ${G.MEAL_LABEL[m.kind]} (${it.use.meal.minutes} min)` : '';
+  toast(it.use.heal ? `${it.name}: +${it.use.heal} health${bonus}` : `${it.name}${bonus}`, 'good'); refreshHud(); if (!$('sheet').hidden) renderSheet();
   return true;
 }
 // Open a menu tab from a hotkey. JumpDrive tabs say so when locked.
@@ -835,7 +836,7 @@ function renderBag() {
   const html = CATS.filter(([c]) => by[c]).map(([c, label]) => {
     const list = by[c].sort((a, b) => a[0].name.localeCompare(b[0].name)), total = list.reduce((t, [, n]) => t + n, 0);
     return `<details class="cat" data-cat="${c}" ${open === null || open === c ? 'open' : ''}><summary>${label}<small>${list.length} kind${list.length === 1 ? '' : 's'} · ${total}</small></summary><ul class="list">${list.map(([it, n]) =>
-      `<li class="row">${ico(it)}<span class="grow"><b>${esc(it.name)}</b><small>${it.quest ? 'Quest item' : 'Worth ' + G.priceFor(it.id) + ' gold each'}${it.use?.heal ? ` · heals ${it.use.heal}` : ''}</small></span><span class="num">× ${n}</span>${it.use ? `<button data-use="${it.id}">${esc(it.use.label || 'Use')}</button>` : ''}</li>`).join('')}</ul></details>`;
+      `<li class="row">${ico(it)}<span class="grow"><b>${esc(it.name)}</b><small>${it.quest ? 'Quest item' : 'Worth ' + G.priceFor(it.id) + ' gold each'}${it.use?.heal ? ` · heals ${it.use.heal}` : ''}${it.use?.meal ? ` · ${G.MEAL_LABEL[it.use.meal.kind]} (${it.use.meal.minutes} min)` : ''}</small></span><span class="num">× ${n}</span>${it.use ? `<button data-use="${it.id}">${esc(it.use.label || 'Use')}</button>` : ''}</li>`).join('')}</ul></details>`;
   }).join('');
   const k = id => C.keyLabel(S.controls.keys[id]);
   return `<p class="note">Your backpack, sorted. Worn gear is on the Gear tab. Weapons have their own icon (the sword) and magic has the unicorn.</p>` + (html || `<p class="empty">Nothing yet. Chop a tree, harvest some wheat or plant a garden.</p>`);
@@ -1224,11 +1225,11 @@ function craftTab(shopId, st) {
     render: () => {
       const lvl = G.skillLevel(st.skill), rows = G.recipesFor(st.id).map(r => {
         const needs = Object.entries(r.needs).map(([k, n]) => `${n} ${G.item(k).name} (${G.S.inv[k] || 0})`).join(', ');
-        const made = r.gear ? G.gearDef(r.gear).name + ' (armor)' : Object.entries(r.makes).map(([k, n]) => `${n > 1 ? n + ' ' : ''}${G.item(k).name}${G.item(k).use?.heal ? ' heals ' + G.item(k).use.heal : ''}`).join(', ');
-        const have = Object.entries(r.needs).every(([k, n]) => (G.S.inv[k] || 0) >= n), owned = r.gear && G.S.gearOwned.includes(r.gear), ok = have && lvl >= r.level && !owned;
+        const made = r.weapon ? G.weaponDef(r.weapon).name + ' (weapon)' : r.gear ? G.gearDef(r.gear).name + ' (armor)' : Object.entries(r.makes).map(([k, n]) => `${n > 1 ? n + ' ' : ''}${G.item(k).name}${G.item(k).use?.heal ? ' heals ' + G.item(k).use.heal : ''}${G.item(k).use?.meal ? ', ' + G.MEAL_LABEL[G.item(k).use.meal.kind] : ''}`).join(', ');
+        const have = Object.entries(r.needs).every(([k, n]) => (G.S.inv[k] || 0) >= n), owned = (r.gear && G.S.gearOwned.includes(r.gear)) || (r.weapon && G.S.weapons.includes(r.weapon)), ok = have && lvl >= r.level && !owned;
         return `<li class="row"><span class="grow"><b>${esc(r.name)}</b><small>Makes ${esc(made)}<br>${esc(needs)} · ${esc(st.skill)} level ${r.level}</small></span><button data-craft="${r.id}" ${ok ? '' : 'disabled'}>${owned ? 'Owned' : lvl < r.level ? 'Lv ' + r.level : 'Make'}</button></li>`;
       }).join('');
-      return `<p class="note">${esc(st.blurb)} ${esc(st.skill[0].toUpperCase() + st.skill.slice(1))} level ${lvl}. Crops, meat and fish from your gardens and hunts all cook here; iron comes from mined ore.</p><ul class="list">${rows}</ul>`;
+      return `<p class="note">${G.mealLeft() ? 'Active: ' + esc(G.MEAL_LABEL[G.mealNow().kind]) + ' for ' + G.mealLeft() + ' more minutes. ' : ''}${esc(st.blurb)} ${esc(st.skill[0].toUpperCase() + st.skill.slice(1))} level ${lvl}. Crops, meat and fish from your gardens and hunts all cook here; iron comes from mined ore.</p><ul class="list">${rows}</ul>`;
     },
     bind: body => body.onclick = e => {
       const b = e.target.closest('[data-craft]'); if (!b) return;

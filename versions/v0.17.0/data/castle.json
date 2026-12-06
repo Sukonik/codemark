@@ -1,0 +1,74 @@
+{
+ "note": "DRAFT. v0.16.5. Owning a castle gives a Horse Stable (six horses) and a companion dog. Cass will marry you once you own one.",
+ "blueprints": [
+  "hartwall_keep",
+  "stonecrown"
+ ],
+ "stable": {
+  "max": 6,
+  "gift": "A Horse Stable now stands on the castle grounds. It keeps up to six horses."
+ },
+ "dogs": {
+  "hit": 4,
+  "everyMs": 1100,
+  "fetchRange": 260,
+  "huntRange": 170,
+  "kennelCost": 250,
+  "pending": "The castle kennel has a gift for you: a companion dog. Open the castle to choose one.",
+  "prompt": "Choose your companion dog. The others wait at the kennel and can be added later.",
+  "breeds": [
+   {
+    "id": "akita",
+    "name": "Akita",
+    "blurb": "Fawn and cream, thick-furred and steady. Loyal to the bone.",
+    "color": "#d9a066"
+   },
+   {
+    "id": "brittany",
+    "name": "Brittany",
+    "blurb": "White with orange patches, quick and cheerful, never tires of a chase.",
+    "color": "#e07a30"
+   },
+   {
+    "id": "pointer",
+    "name": "Pointer",
+    "blurb": "White with liver-brown patches. A born hunter with a very good nose.",
+    "color": "#7a4a30"
+   }
+  ]
+ },
+ "wedding": {
+  "spouse": "cass_tidelove",
+  "needsCastle": true,
+  "hint": [
+   "I will say it plainly. I want a wedding, and I want it to count. I want to be a Duke.",
+   "Get yourself a castle in Aldermark, a proper one, with a stable for the horses. Then ask me again, and I will say yes before you finish the question."
+  ],
+  "propose": [
+   "You own a castle. A real castle, with a stable. Look at that.",
+   "I have been practising this. Will you marry me, and make me a Duke while you are at it?"
+  ],
+  "prompt": "Marry Cass?",
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes, I will marry you"
+   },
+   {
+    "id": "no",
+    "label": "Not yet"
+   }
+  ],
+  "yes": [
+   "Yes! That is the best word. Gran, did you hear that? I am going to be a Duke!",
+   "The ceremony is in the castle hall. Everyone from the Gateway is invited, and Gran has already brought the cake."
+  ],
+  "no": "Take your time. The castle is not going anywhere. Neither am I.",
+  "toast": "You are married to Cass Tidelove",
+  "title": {
+   "male": "Duke",
+   "female": "Duchess"
+  },
+  "after": "Duke Cass. It has a nice ring. Do not tell the horses."
+ }
+}

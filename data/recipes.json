@@ -334,6 +334,171 @@
    },
    "gear": "forged_breastplate",
    "xp": 80
+  },
+  {
+   "id": "r_garlic_bread",
+   "station": "hearth",
+   "name": "Garlic bread",
+   "level": 4,
+   "needs": {
+    "bread": 1,
+    "garlic": 1
+   },
+   "makes": {
+    "garlic_bread": 1
+   },
+   "xp": 20
+  },
+  {
+   "id": "r_honey_cake",
+   "station": "hearth",
+   "name": "Honey cake",
+   "level": 6,
+   "needs": {
+    "honey": 1,
+    "grain": 2,
+    "egg": 1
+   },
+   "makes": {
+    "honey_cake": 1
+   },
+   "xp": 28
+  },
+  {
+   "id": "r_fish_chowder",
+   "station": "hearth",
+   "name": "Fish chowder",
+   "level": 7,
+   "needs": {
+    "snapper": 1,
+    "potato": 1,
+    "milk": 1
+   },
+   "makes": {
+    "fish_chowder": 1
+   },
+   "xp": 32
+  },
+  {
+   "id": "r_venison_stew",
+   "station": "hearth",
+   "name": "Venison stew",
+   "level": 8,
+   "needs": {
+    "venison": 1,
+    "carrot": 1,
+    "onion": 1,
+    "potato": 1
+   },
+   "makes": {
+    "venison_stew": 1
+   },
+   "xp": 38
+  },
+  {
+   "id": "r_hunters_pie",
+   "station": "hearth",
+   "name": "Hunter's pie",
+   "level": 9,
+   "needs": {
+    "rabbit_meat": 1,
+    "venison": 1,
+    "grain": 2
+   },
+   "makes": {
+    "hunters_pie": 1
+   },
+   "xp": 44
+  },
+  {
+   "id": "r_royal_feast",
+   "station": "hearth",
+   "name": "Royal feast",
+   "level": 12,
+   "needs": {
+    "venison": 2,
+    "apple_tart": 1,
+    "cheese": 1,
+    "bread": 1
+   },
+   "makes": {
+    "royal_feast": 1
+   },
+   "xp": 70
+  },
+  {
+   "id": "r_whetstone",
+   "station": "anvil",
+   "name": "Whetstone",
+   "level": 2,
+   "needs": {
+    "iron_bar": 1
+   },
+   "makes": {
+    "whetstone": 3
+   },
+   "xp": 14
+  },
+  {
+   "id": "r_forged_blade",
+   "station": "anvil",
+   "name": "Forged blade",
+   "level": 6,
+   "needs": {
+    "iron_bar": 3,
+    "hide": 1
+   },
+   "weapon": "forged_blade",
+   "xp": 48
+  },
+  {
+   "id": "r_forged_hewer",
+   "station": "anvil",
+   "name": "Forged hewer",
+   "level": 7,
+   "needs": {
+    "iron_bar": 4,
+    "logs": 2
+   },
+   "weapon": "forged_hewer",
+   "xp": 54
+  },
+  {
+   "id": "r_forged_pike",
+   "station": "anvil",
+   "name": "Forged pike",
+   "level": 8,
+   "needs": {
+    "iron_bar": 4,
+    "hide": 1,
+    "logs": 2
+   },
+   "weapon": "forged_pike",
+   "xp": 60
+  },
+  {
+   "id": "r_forged_maul",
+   "station": "anvil",
+   "name": "Forged maul",
+   "level": 9,
+   "needs": {
+    "iron_bar": 6,
+    "logs": 2
+   },
+   "weapon": "forged_maul",
+   "xp": 66
+  },
+  {
+   "id": "r_forged_katana",
+   "station": "anvil",
+   "name": "Tidelove steel katana",
+   "level": 11,
+   "needs": {
+    "iron_bar": 6,
+    "hide": 2
+   },
+   "weapon": "forged_katana",
+   "xp": 90
   }
  ]
 }
