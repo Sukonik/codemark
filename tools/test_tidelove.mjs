@@ -63,6 +63,35 @@ assert.ok(G.followerDamage('cass_tidelove', () => 0.5).dmg >= 1); assert.equal(G
 assert.equal(G.followerPool('cass_tidelove').length >= 8, true); assert.ok(!(G.weaponsOfTier('epic').some(w => w.id === 'sefas_keepsake')), 'his katana is unique, not a drop');
 S = fresh(); const pk2 = G.toPacket(); delete pk2.state.followers.wield; G.setState(G.fromPacket(JSON.stringify(pk2))); assert.deepEqual(G.S.followers.wield, {}, 'old saves fill in the weapon choice');
 
+// ---- v0.16.3: Nissa's dream, the Silver Mansion and the Silver Shop ----
+S = fresh(); const mp = G.plotDef('al_silver_mansion'), sb = D.world.buildings.find(x => x.id === 'silver_shop');
+assert.ok(mp && mp.price === 4000 && mp.prebuilt && G.blueprint('silver_mansion') && sb && sb.kind === 'shop', 'mansion plot and the vacant shop next door');
+assert.equal(G.placeOfTile(mp.rect[0], mp.rect[1]), mp.place); assert.ok(Math.abs(sb.x - (mp.rect[0] + mp.rect[2])) <= 40 && Math.abs(sb.y - mp.rect[1]) <= 2, 'next door');
+for (let y = mp.rect[1]; y < mp.rect[1] + mp.rect[3]; y++) for (let x = mp.rect[0]; x < mp.rect[0] + mp.rect[2]; x++) assert.equal(D.world.rows[y][x], '.', 'mansion lot is clear');
+for (const t of [...T.mansion.dream, ...T.mansion.buyAfter, ...T.mansion.saveAfter, ...T.mansion.deedAfter, T.mansion.laterAfter, T.mansion.buyShort, T.mansion.fundsLine]) assert.doesNotMatch(t, /[–—]/, 'no dashes');
+const sv = D.ventures.ventures.find(v => v.id === 'silver_shop'); assert.equal(sv.choices.length, 3);
+for (const c of sv.choices) { for (const k of Object.keys(c.needs)) assert.ok(G.item(k)); for (const k of Object.keys(c.makes)) assert.ok(G.item(k) && G.item(k).value > 0); }
+const net = c => (Object.entries(c.makes).reduce((a, [k, n]) => a + n * G.item(k).value, 0) - Object.entries(c.needs).reduce((a, [k, n]) => a + n * G.item(k).value, 0)) * sv.manager.batchesPerDay;
+const brew = D.biz.brewery, brewNet = (G.item(Object.keys(brew.output)[0]).value * Object.values(brew.output)[0] - Object.entries(brew.input).reduce((a, [k, n]) => a + n * G.item(k).value, 0)) * brew.manager.batchesPerDay;
+assert.ok(sv.choices.every(c => net(c) >= 2 * brewNet), 'every choice earns at least double a brewery: ' + sv.choices.map(net) + ' vs ' + brewNet);
+// the dream needs romance
+G.meet('nissa_tidelove'); assert.ok(!G.dreamReady()); G.maxBond('nissa_tidelove', 'romance'); assert.ok(G.dreamReady());
+S.gold = 1000; assert.ok(G.mansionChoose('buy').short && !G.mansionOwned(), 'too little gold: no sale'); G.dreamTold(); assert.equal(S.mansion.stage, 1);
+// save together
+assert.ok(G.mansionChoose('save').ok && S.mansion.stage === 2 && G.mansionFunds() === 200); G.advance(1440); assert.equal(G.mansionFunds(), 215, 'Nissa adds her own each morning');
+const g1 = S.gold; assert.equal(G.mansionGive(500).added, 500); assert.equal(S.gold, g1 - 500); assert.equal(G.mansionFunds(), 715); S.gold = 5000; const rr5 = G.mansionGive(99999); assert.equal(rr5.added, 3285); assert.ok(rr5.done && G.mansionOwned() && S.mansion.stage === 3, 'funds reach the price: bought');
+assert.equal(S.land.plots.al_silver_mansion.done, true); assert.ok(G.blueprint(S.land.plots.al_silver_mansion.bp), 'it comes built'); assert.equal(S.gold, 5000 - 3285);
+// the Silver Shop
+S.gold = 300; assert.ok(G.buyVenture('silver_shop').ok, 'free to lease once the mansion is yours'); assert.equal(G.ventureDef('silver_shop').choice, 'everyday'); assert.ok(G.setVentureChoice('silver_shop', 'cloaks').ok && G.ventureDef('silver_shop').makes.travel_cloak === 1);
+assert.ok(G.ventureHire('silver_shop', 'manager')); S.gold = 500; S.inv.wool = 30; S.inv.hide = 10; G.ventureStock('silver_shop'); const gg3 = S.gold; G.advance(1440); assert.ok(S.gold > gg3, 'the shop earns by itself');
+assert.ok(!G.setVentureChoice('silver_shop', 'nope').ok);
+// without the mansion no shop
+S = fresh(); S.gold = 9000; assert.match(G.buyVenture('silver_shop').msg, /Silver Mansion/);
+// shelter rescued people
+S = fresh(); G.acceptRescue('greywater_cook'); S.rescues.greywater_cook.negotiated = true; let k2x = S.emancipation.k2; const rs = G.resolveRescue('greywater_cook', { role: 'mansion' }); assert.ok(rs.ok && S.mansion.guests === 0, 'without a mansion it becomes safety'); assert.equal(S.emancipation.safe, 1);
+S = fresh(); S.land.plots.al_silver_mansion = { since: 1, bp: 'silver_mansion', stage: 1, done: true }; G.acceptRescue('greywater_cook'); S.rescues.greywater_cook.negotiated = true; assert.ok(G.resolveRescue('greywater_cook', { role: 'mansion' }).ok && S.mansion.guests === 1 && S.rescues.greywater_cook.outcome === 'mansion' && S.crew.length === 0);
+S = fresh(); const pk3 = G.toPacket(); delete pk3.state.mansion; G.setState(G.fromPacket(JSON.stringify(pk3))); assert.deepEqual(G.S.mansion, { stage: 0, path: null, funds: 0, guests: 0 }, 'old saves fill in');
+
 // ---- old saves ----
 S = fresh(); const pk = G.toPacket(); delete pk.state.tidelove; G.setState(G.fromPacket(JSON.stringify(pk))); assert.deepEqual(G.S.tidelove, { promised: false, gifts: [] }, 'old saves fill in');
 console.log('tidelove ok');

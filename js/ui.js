@@ -19,6 +19,7 @@ const chargeName = () => G.D?.crest.charges.find(c => c.id === G.S?.crest.charge
 
 export const UI = {
   openRescue: id => openRescue(id),
+  openMansion: () => openMansion(),
   joy: { x: 0, y: 0 },
   onAction: null,
   cast: null,   // set by the world: cast(id) -> lines
@@ -305,6 +306,15 @@ export function ask(name, text, onYes, onNo, yes = 'Yes', no = 'Not yet') {
   box.hidden = false; box.innerHTML = `<button class="primary" data-y="1">${esc(yes)}</button><button class="ghost" data-y="0">${esc(no)}</button>`;
   d.querySelector('.dlg-next').hidden = true;
   box.onclick = e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); dlg = null; d.hidden = true; box.hidden = true; d.querySelector('.dlg-next').hidden = false; (b.dataset.y === '1' ? onYes : onNo)?.(); };
+}
+// A dialog line with several buttons (Nissa's dream). options: [{ id, label }]; onPick gets the id
+export function choose(name, text, options, onPick) {
+  dlg = { lines: [[fill(name), fill(text)]], i: 0, choice: true };
+  const d = $('dialog'); d.hidden = false; showLine();
+  let box = $('dlgChoices'); if (!box) { box = document.createElement('div'); box.id = 'dlgChoices'; box.className = 'dlg-choices'; d.appendChild(box); }
+  box.hidden = false; box.innerHTML = options.map((o, i) => `<button class="${i === 0 ? 'primary' : 'ghost'}" data-pick="${esc(o.id)}">${esc(o.label)}</button>`).join('');
+  d.querySelector('.dlg-next').hidden = true;
+  box.onclick = e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); dlg = null; d.hidden = true; box.hidden = true; d.querySelector('.dlg-next').hidden = false; onPick(b.dataset.pick); };
 }
 export function advanceDialog() {
   if (!dlg || dlg.choice) return;
@@ -1159,6 +1169,7 @@ function ventureCard(v) {
   const led = b.ledger ? `Day ${b.ledger.day}: sold ${b.ledger.made} for ${b.ledger.revenue}, stock ${b.ledger.cost}, manager's cut ${b.ledger.cut}. You kept ${b.ledger.keep} gold.` : 'The first report arrives at dawn.';
   return `<h3 class="section">${esc(v.name)}</h3><ul class="list">
     <li class="row"><span class="grow"><b>${esc(status)}</b><div class="meter"><i style="width:${pct}%"></i></div><small>Stock: ${esc(stock)}</small></span></li>
+    ${v.choices ? `<li class="row"><span class="grow"><b>Sells</b><small>Choose what the shop makes. Changing it clears the shelves.</small></span><select data-vchoice="${v.id}" aria-label="What the shop sells">${v.choices.map(c => `<option value="${c.id}" ${c.id === v.choice ? 'selected' : ''}>${esc(c.label)}</option>`).join('')}</select></li>` : ''}
     <li class="row"><span class="grow"><b>${esc(G.item(out).name)} ready</b><small>Holds ${v.capacity}</small></span><span class="num">${b.out}</span><button data-vtake="${v.id}" ${b.out ? '' : 'disabled'}>Take</button></li>
     <li class="row"><span class="grow"><b>Stock the shelves</b><small>Puts what you carry (${esc(needs)} per batch) into the business</small></span><button data-vstock="${v.id}" ${carry ? '' : 'disabled'}>Stock</button></li>
     <li class="row"><span class="grow"><b>Make by hand</b><small>One batch from your bag, +${v.handXp} ${esc(v.skill)} xp</small></span><button data-vhand="${v.id}">Make</button></li>${ups}
@@ -1167,7 +1178,7 @@ function ventureCard(v) {
     <li class="row"><span class="grow"><b>Daily report</b><small>${esc(led)}</small></span></li></ul>`;
 }
 function ventureBind(body, shopId) {
-  body.onchange = e => { const s = e.target.closest('[data-vassign]'); if (!s) return; const r = G.assignCrew(s.dataset.vassign, s.value); toast(r.msg, r.ok ? 'good' : ''); renderSheet(); };
+  body.onchange = e => { const ch = e.target.closest('[data-vchoice]'); if (ch) { const r = G.setVentureChoice(ch.dataset.vchoice, ch.value); if (r.msg) toast(r.msg, r.ok ? 'good' : ''); renderSheet(); return; } const s = e.target.closest('[data-vassign]'); if (!s) return; const r = G.assignCrew(s.dataset.vassign, s.value); toast(r.msg, r.ok ? 'good' : ''); renderSheet(); };
   body.onclick = e => {
     const q = a => e.target.closest(`[data-${a}]`)?.dataset[a]; let r;
     if (q('vbuy')) { r = G.buyVenture(q('vbuy')); toast(r.msg, r.ok ? 'gold big' : ''); }
@@ -1602,6 +1613,22 @@ function bindStaff(body) {
     if (er) { const r = G.doErrand(er.dataset.serr); toast(r.msg, r.ok ? 'good' : ''); renderSheet(); }
   };
 }
+// v0.16.3: saving toward the Silver Mansion with Nissa
+export function openMansion() {
+  const p = G.mansionDef(); if (!p) return;
+  openSheet('The Silver Mansion', [{
+    id: 'm', label: 'Savings',
+    render: () => {
+      const m = G.S.mansion, f = G.mansionFunds(), pct = Math.min(100, Math.round(f / p.price * 100));
+      if (G.mansionOwned()) return `<p>The Silver Mansion is yours and Nissa's. Rest and sleep there, shelter the people you free (${m.guests || 0} so far), and open the Silver Shop next door.</p>`;
+      return `<p>${esc(G.MN().fundsLine.replace('{funds}', f).replace('{price}', p.price))} Nissa adds ${G.MN().daily || 15} gold of her own each morning. You have ${G.S.gold} gold.</p><div class="meter"><i style="width:${pct}%"></i></div>
+        <div class="btns">${[100, 500, 1000].map(n => `<button class="ghost" data-give="${n}" ${G.S.gold >= 1 ? '' : 'disabled'}>Add ${n}</button>`).join('')}<button class="primary" data-give="${p.price}" ${G.S.gold >= 1 ? '' : 'disabled'}>Add all you can</button></div>
+        <p class="note">When the savings reach ${p.price} gold, the mansion is bought. You can also add gold in any amount, any day.</p>`;
+    },
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-give]'); if (!b) return; const r = G.mansionGive(+b.dataset.give);
+      if (!r.ok) toast(r.msg, ''); else if (r.done) { toast('The Silver Mansion is yours', 'gold big'); closeSheet(); } else toast(`Added ${r.added} gold`, 'good'); refreshHud(); renderSheet(); },
+  }]);
+}
 // The choice after a rescue: what do they become, and do you want the bond at its fullest
 export function openRescue(id) {
   const r = G.rescueDef(id), n = G.npcInfo(r.hostage), K = G.EM().kingdoms || {}; let role = 'role', bond = '';
@@ -1611,6 +1638,7 @@ export function openRescue(id) {
     render: () => `<p>${esc(r.brief)} Reward: ${r.reward?.gold || 0} gold.${r.enslaved ? ' The bond is gone for good: nobody can keep or assign them as enslaved again.' : ''} What now for ${esc(n.name.split(' ')[0])}?</p>
       <ul class="list"><li class="row"><span class="grow"><b>Offer a role</b><small>They join your household as a free, paid servant. Trust opens the way up: steward, follower, thane.</small></span><button data-role="role" class="${role === 'role' ? 'primary' : 'ghost'}">${role === 'role' ? 'Chosen' : 'Choose'}</button></li>
       <li class="row"><span class="grow"><b>Send to safety</b><small>${r.enslaved ? `They go to ${esc(K.k2?.name || 'Lyceria')}, and your name rises there.` : 'They go home, safe.'}</small></span><button data-role="safety" class="${role === 'safety' ? 'primary' : 'ghost'}">${role === 'safety' ? 'Chosen' : 'Choose'}</button></li>
+      ${G.mansionOwned() && (G.S.mansion.guests || 0) < (G.MN().guestMax || 12) ? `<li class="row"><span class="grow"><b>Shelter at the Silver Mansion</b><small>A bed in your and Nissa's mansion on the king's road (${G.S.mansion.guests || 0} sheltered so far).${r.enslaved ? ' Your name rises in Lyceria too.' : ''}</small></span><button data-role="mansion" class="${role === 'mansion' ? 'primary' : 'ghost'}">${role === 'mansion' ? 'Chosen' : 'Choose'}</button></li>` : ''}
       ${r.return ? `<li class="row"><span class="grow"><b>Return to their family</b><small>${esc(r.return.text)}</small></span><button data-role="return" class="${role === 'return' ? 'primary' : 'ghost'}">${role === 'return' ? 'Chosen' : 'Choose'}</button></li>` : ''}</ul>
       ${r.enslaved ? '<p class="note">Kinship and romance come with Trust, in time, never as a reward for a rescue.</p>' : `<h3 class="section">Bond (optional)</h3><p><button data-bond="" class="${!bond ? 'primary' : 'ghost'}">Leave it</button> <button data-bond="kinship" class="${bond === 'kinship' ? 'primary' : 'ghost'}">Max out kinship</button> <button data-bond="romance" class="${bond === 'romance' ? 'primary' : 'ghost'}">Max out romance</button></p>`}
       <p><button data-go="1" class="primary">Done</button></p>`,

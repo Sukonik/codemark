@@ -182,6 +182,22 @@
     "hint": "Needs 20 standing in Aldermark. Help the Marches and the Alder Archive first."
    },
    "blurb": "A high lot by the east wall, where the rooks nest. For those the Archive trusts."
+  },
+  {
+   "id": "al_silver_mansion",
+   "name": "The Silver Mansion",
+   "place": "ashcombe_fields",
+   "rect": [
+    114,
+    180,
+    7,
+    4
+   ],
+   "size": "estate",
+   "price": 4000,
+   "seller": "Nissa Tidelove",
+   "prebuilt": "silver_mansion",
+   "blurb": "A silver-roofed mansion on the king's road. Rest and sleep here, shelter people you rescue, and open the Silver Shop next door. A dream property, and a lot of gold."
   }
  ],
  "blueprints": [
@@ -327,6 +343,24 @@
     }
    ],
    "frontier": true
+  },
+  {
+   "id": "silver_mansion",
+   "name": "Silver Mansion",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#b8c0cc",
+   "blurb": "A grand house. Rest and sleep here, and shelter people you have rescued.",
+   "stages": [
+    {
+     "name": "Finished house",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
   }
  ],
  "planned": [

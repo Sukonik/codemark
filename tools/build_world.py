@@ -435,6 +435,8 @@ march_buildings = [
     {"id": "dunmore_ward", "name": "The Dunmore Wardhouse", "kind": "hall", "x": 92, "y": 215, "w": 16, "h": 4, "roof": "#5a5f6a", "door": [100, 219],
      "keeper": "Warden Isaura Dunmore", "lines": ["Fort Dunmore holds the border for the king. Welcome to Aldermark.", "My family does not sleep more than an hour a night, so the fort has never once been caught off guard. We do not recommend it.", "The king's road south leads to Kingsreach, the capital. The road is open, and the king receives those the Marches speak well of."]},
 ]
+rect(112, 179, 131, 187, ".")                       # v0.16.3: a cleared lot on the king's road for the Silver Mansion and the vacant Silver Shop
+march_buildings.append({"id": "silver_shop", "name": "Silver Shop", "kind": "shop", "x": 123, "y": 180, "w": 5, "h": 4, "roof": "#9aa4b4", "door": [125, 184]})
 for b in march_buildings: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 buildings += march_buildings
 MARCH_LAMPS = [[66, 203], [68, 203], [64, 206], [72, 206], [88, 205], [93, 202], [106, 202], [96, 210], [104, 210], [99, 198], [101, 198], [97, 214], [103, 214], [99, 180], [101, 190]]
