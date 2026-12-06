@@ -2,10 +2,12 @@
  "_note": "DRAFT. v0.15.1 Rescues. Rumors and walls and nobles hand out rescue jobs. Fight the captors (or talk, when it is allowed), free the hostage, then choose what they become. All names, lore and numbers are proposed (DRAFT), not canon. Hostages are adults.",
  "lore": [
   "In Aldermark a household runs on service. The old houses keep servants (steady hands), stewards (keepers of a place) and thanes (sworn guards of a hearth).",
-  "Service is a paid, signed promise called the Hearth Oath. Nobody can be bought, sold or kept against their will. A servant may walk away at dawn, and the house owes them their wages to that day.",
-  "Taking someone from their hearth by force is called hearth-theft, the worst crime in the kingdom after treason. Bandits do it for ransom. Rival houses do it to hurt each other. Now and then something stranger does it.",
-  "Freed people often have nowhere to go. A kind lord gives them a place, and a place is the start of a Hearth Oath. You choose what they become, and they can say no.",
-  "Royal and noble families pay well to have their own returned. Many a knight was made that way."
+  "Honest service is a paid, signed promise called the Hearth Oath, and a servant may walk away at dawn. That is the law, and most houses keep it.",
+  "Some estates do not. Behind the fine gates of a few noble houses, and in labor camps and caravans on the back roads, people are held in bonds they never signed: the enslaved. The Crown looks away because the estates feed the kingdom. Lyceria, across the sea, does not look away, and it has closed its harbors to Aldermark's goods (the embargo).",
+  "Once you free someone, the bond is gone for good, and nobody can keep or assign them as enslaved again. They can go to safety in Lyceria, or accept a place in your household as a free, paid servant.",
+  "A free servant earns Trust through fair wages, time, small kindnesses and their own errands. Trust opens the way up: steward, follower, and at last thane, a respected holder of a hearth of their own.",
+  "Pro-slavery nobles will not forgive you. In Aldermark a freed follower or thane can travel disguised as a servant. In Lyceria, every person you free or lift up raises your name with the townsfolk.",
+  "Royal and noble families pay well to have their own returned, and many a knight was made that way."
  ],
  "sources": {
   "inn": "Overheard at the bar",
@@ -21,25 +23,25 @@
   {
    "id": "servant",
    "name": "Servant",
-   "text": "Does almost anything you ask. Give them a task in the Staff menu.",
+   "text": "Starts here after being freed and hired. Paid chores and gathering.",
    "open": true
   },
   {
    "id": "steward",
    "name": "Steward",
-   "text": "Runs a business of yours like a manager, and later cares for your homes while you are away.",
+   "text": "Trust 30. Runs a business or tends a plot of yours while you are away.",
    "open": true
   },
   {
    "id": "follower",
    "name": "Follower",
-   "text": "Travels with you. Arrives in a later update for rescued people.",
+   "text": "Trust 60 and 10 days of service. Joins your party.",
    "open": false
   },
   {
    "id": "thane",
    "name": "Thane",
-   "text": "Guards your homes, and can switch with Follower. Arrives in v0.15.3.",
+   "text": "Trust 100, 30 days of service, and a title or land. Guards a hearth and can still act as a Follower.",
    "open": false
   }
  ],
@@ -77,6 +79,13 @@
    ],
    "reward": {
     "gold": 60
+   },
+   "hostage_adult": true,
+   "errand": {
+    "item": "wool",
+    "n": 2,
+    "text": "Wynne would like two bundles of wool to mend a worn coat.",
+    "name": "Fetch wool"
    }
   },
   {
@@ -102,6 +111,13 @@
    ],
    "reward": {
     "gold": 90
+   },
+   "hostage_adult": true,
+   "errand": {
+    "item": "plank",
+    "n": 2,
+    "text": "Corin needs two planks for a writing desk of his own.",
+    "name": "Fetch planks"
    }
   },
   {
@@ -149,7 +165,189 @@
    },
    "reward": {
     "gold": 100
+   },
+   "hostage_adult": true,
+   "errand": {
+    "item": "wine",
+    "n": 1,
+    "text": "Thessaly asks for a bottle of red wine from home.",
+    "name": "Fetch wine"
+   }
+  },
+  {
+   "id": "greywater_cook",
+   "title": "The Greywater Cook",
+   "source": "board",
+   "type": "commoner",
+   "enslaved": true,
+   "rumor": "A cook on the Greywater Estate is held there against her will, and the steward says anyone who asks is trespassing. Somebody could buy her bond, slip her out at night, or go in with a sword.",
+   "brief": "Nell Garrow is held on the Greywater Estate in the Marches. Free her.",
+   "hostage": "nell_garrow",
+   "site": [
+    143,
+    185
+   ],
+   "captors": [
+    {
+     "enemy": "hireling",
+     "n": 2
+    }
+   ],
+   "means": [
+    {
+     "id": "buyout",
+     "name": "Buy her bond",
+     "gold": 250,
+     "text": "Pay the estate 250 gold for her bond and burn it."
+    },
+    {
+     "id": "stealth",
+     "name": "Slip her out at night",
+     "night": true,
+     "text": "Only at night: sneak her past the guards."
+    }
+   ],
+   "thanks": [
+    "I am free? Truly? I was counting the days by the soup. Thank you."
+   ],
+   "errand": {
+    "item": "honey",
+    "n": 2,
+    "text": "Nell misses cooking for people who say thank you. Bring her two jars of honey.",
+    "name": "Fetch honey"
+   },
+   "reward": {
+    "gold": 50
+   }
+  },
+  {
+   "id": "carter_caravan",
+   "title": "The Back-Road Caravan",
+   "source": "noble",
+   "giver": "hal",
+   "type": "commoner",
+   "enslaved": true,
+   "rumor": "",
+   "brief": "Joss Marren was driven off in a labor caravan near Kingsreach. Free him.",
+   "intro": [
+    "Hal Penhallow: A labor caravan came through Kingsreach at dusk, and one of my own carters was in the chain. Joss Marren. He is no one's property.",
+    "Hal Penhallow: The drovers are hired swords and the owner is a man with a title. I cannot be seen to act. You can."
+   ],
+   "hostage": "joss_marren",
+   "site": [
+    71,
+    240
+   ],
+   "captors": [
+    {
+     "enemy": "hireling",
+     "n": 3
+    }
+   ],
+   "means": [
+    {
+     "id": "buyout",
+     "name": "Buy his bond",
+     "gold": 400,
+     "text": "Pay the owner 400 gold for his bond."
+    }
+   ],
+   "thanks": [
+    "My legs forgot how to be free. Give me a minute. Then give me a job."
+   ],
+   "errand": {
+    "item": "horseshoe",
+    "n": 1,
+    "text": "Joss wants a horseshoe, for luck.",
+    "name": "Fetch a horseshoe"
+   },
+   "reward": {
+    "gold": 70
    }
   }
- ]
+ ],
+ "emancipation": {
+  "trust": {
+   "start": 10,
+   "max": 100,
+   "steward": 30,
+   "follower": 60,
+   "thane": 100,
+   "followerDays": 10,
+   "thaneDays": 30,
+   "giftMax": 8,
+   "errandTrust": 15
+  },
+  "standing": {
+   "free": {
+    "k1": -2
+   },
+   "safety": {
+    "k2": 5
+   },
+   "role": {
+    "k2": 1
+   },
+   "promote": {
+    "steward": {
+     "k2": 1,
+     "folk": 1
+    },
+    "follower": {
+     "k2": 2,
+     "folk": 1
+    },
+    "thane": {
+     "k2": 3,
+     "folk": 2
+    }
+   }
+  },
+  "kingdoms": {
+   "k1": {
+    "name": "Aldermark",
+    "places": [
+     "gateway",
+     "alder_archive",
+     "kingsreach",
+     "fort_dunmore",
+     "hartfield_ranch",
+     "ashcombe_fields",
+     "wardwood_west",
+     "wardwood_east",
+     "marches"
+    ]
+   },
+   "k2": {
+    "name": "Lyceria"
+   }
+  },
+  "titleCost": 400,
+  "ladder": [
+   {
+    "id": "servant",
+    "name": "Servant",
+    "text": "Starts here after being freed and hired. Paid chores and gathering.",
+    "open": true
+   },
+   {
+    "id": "steward",
+    "name": "Steward",
+    "text": "Trust 30. Runs a business or tends a plot of yours while you are away.",
+    "open": true
+   },
+   {
+    "id": "follower",
+    "name": "Follower",
+    "text": "Trust 60 and 10 days of service. Joins your party.",
+    "open": false
+   },
+   {
+    "id": "thane",
+    "name": "Thane",
+    "text": "Trust 100, 30 days of service, and a title or land. Guards a hearth and can still act as a Follower.",
+    "open": false
+   }
+  ]
+ }
 }

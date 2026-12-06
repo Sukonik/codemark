@@ -91,6 +91,7 @@ function defaults() {
     crafts: { made: {} },
     ventures: {},
     crew: [],
+    emancipation: { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 },   // v0.15.2: freed people, those sent to safety, and your name with Aldermark's nobles (k1), Lyceria (k2) and townsfolk
     rescues: {},   // v0.15.1: S.rescues[id] = { state: 'active' | 'freed' | 'done', kills, negotiated, outcome, day }
     companions: { lumen: { show: true, distance: 'snug', talk: 'often' }, salt_knight: { show: true, distance: 'snug', talk: 'often' } },   // v0.14.5 Companions menu
     dungeons: { cleared: {}, day: {}, entered: {} },   // v0.14.1: boss dungeons (cleared[bossId] = true, day[bossId] = day it fell)
@@ -1131,20 +1132,73 @@ function payCrew() {   // wages at dawn; anyone you cannot pay quits
 export const staffTasks = () => D.staff?.tasks || [];
 export const staffTask = id => staffTasks().find(t => t.id === id);
 export const staffRoles = () => D.rescues?.roles || [];
+export const EM = () => D.rescues?.emancipation || { trust: {}, standing: {}, kingdoms: {} };
+export const crewOfNpc = npcId => S.crew.find(c => c.npc === npcId);
+export function addStanding(d) { const e = (S.emancipation ||= { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 }); for (const [k, v] of Object.entries(d || {})) e[k] = Math.max(-100, Math.min(100, (e[k] || 0) + v)); }
+export const trustOf = c => c.trust ?? EM().trust?.start ?? 10;
+const addTrust = (c, n) => { c.trust = Math.max(0, Math.min(EM().trust?.max ?? 100, trustOf(c) + n)); };
 export function setCrewTask(id, task) {
   const c = S.crew.find(x => x.id === id); if (!c) return { ok: false, msg: 'Unknown.' };
   if (c.kind !== 'servant') return { ok: false, msg: 'Only servants take household tasks.' };
   if (!staffTask(task)) return { ok: false, msg: 'Unknown task.' };
   c.task = task; if (task !== 'rest') c.assigned = null; emit('crew'); autosave(); return { ok: true, msg: `${c.name}: ${staffTask(task).name}.` };
 }
+export function promoteWhy(c, role) {   // why this person cannot take that role yet, or ''
+  const T = EM().trust || {}, r = staffRoles().find(x => x.id === role); if (!r) return 'Unknown role';
+  if (role === 'servant') return '';
+  if (!r.open) return `${r.name} is not open yet`;
+  if (role === 'steward') return trustOf(c) >= T.steward ? '' : `Needs Trust ${T.steward} (now ${trustOf(c)})`;
+  if (role === 'follower') return trustOf(c) < T.follower ? `Needs Trust ${T.follower} (now ${trustOf(c)})` : (c.days || 0) < T.followerDays ? `Needs ${T.followerDays} days of service (now ${c.days || 0})` : '';
+  if (role === 'thane') return trustOf(c) < T.thane ? `Needs Trust ${T.thane} (now ${trustOf(c)})` : (c.days || 0) < T.thaneDays ? `Needs ${T.thaneDays} days of service (now ${c.days || 0})` : '';
+  return '';
+}
 export function setCrewRole(id, role) {
   const c = S.crew.find(x => x.id === id); if (!c) return { ok: false, msg: 'Unknown.' };
-  const r = staffRoles().find(x => x.id === role); if (!r || !r.open) return { ok: false, msg: r ? `${r.name} is not open yet.` : 'Unknown role.' };
+  const r = staffRoles().find(x => x.id === role); if (!r) return { ok: false, msg: 'Unknown role.' };
   if (c.kind === role) return { ok: true, msg: '' };
-  c.kind = role; c.assigned = null; if (role !== 'servant') c.task = 'rest'; emit('crew'); autosave(); return { ok: true, msg: `${c.name} is now a ${r.name.toLowerCase()}.` };
+  const why = promoteWhy(c, role); if (why) return { ok: false, msg: why };
+  const up = staffRoles().findIndex(x => x.id === role) > staffRoles().findIndex(x => x.id === c.kind);
+  c.kind = role; c.assigned = null; c.home = role === 'steward' ? c.home || null : null; if (role !== 'servant') c.task = 'rest';
+  if (up && c.npc) { const pr = EM().standing?.promote?.[role]; if (pr) addStanding(pr); }
+  emit('crew'); autosave(); return { ok: true, msg: `${c.name} is now a ${r.name.toLowerCase()}.` };
+}
+export function giftWhy(c, itemId) {
+  if (!c.npc && !c.cid) return 'Unknown'; if (!(S.inv[itemId] > 0)) return 'You do not have one'; if (c.giftDay === S.time.day) return 'One gift a day is plenty'; if (!(item(itemId)?.value > 0)) return 'They would rather not'; return '';
+}
+export function giftCrew(id, itemId) {
+  const c = S.crew.find(x => x.id === id); if (!c) return { ok: false, msg: 'Unknown.' }; const why = giftWhy(c, itemId); if (why) return { ok: false, msg: why };
+  take(itemId, 1); c.giftDay = S.time.day; const n = Math.max(2, Math.min(EM().trust?.giftMax || 8, Math.round(item(itemId).value / 3))); addTrust(c, n);
+  emit('crew'); autosave(); return { ok: true, msg: `${c.name} is touched. Trust +${n}.` };
+}
+export function errandOf(c) { return c.npc ? rescueDef(Object.keys(S.rescues).find(k => rescueDef(k)?.hostage === c.npc))?.errand || null : null; }
+export function errandWhy(c) { const e = errandOf(c); if (!e) return 'No errand'; if (c.errandDone) return 'Done'; if ((S.inv[e.item] || 0) < e.n) return `Needs ${e.n} ${item(e.item)?.name || e.item}`; return ''; }
+export function doErrand(id) {
+  const c = S.crew.find(x => x.id === id); if (!c || errandWhy(c)) return { ok: false, msg: c ? errandWhy(c) : 'Unknown.' };
+  const e = errandOf(c); take(e.item, e.n); c.errandDone = true; addTrust(c, EM().trust?.errandTrust || 15); logEvent(`Helped ${c.name} with an errand`);
+  emit('crew'); autosave(); return { ok: true, msg: `${c.name} will not forget it. Trust +${EM().trust?.errandTrust || 15}.` };
+}
+export function assignHome(id, plotId) {   // a steward tends a plot of yours while you are away
+  const c = S.crew.find(x => x.id === id); if (!c || c.kind !== 'steward') return { ok: false, msg: 'Only stewards tend homes.' };
+  if (!plotId) { c.home = null; emit('crew'); autosave(); return { ok: true, msg: `${c.name} is free.` }; }
+  if (!S.land.plots[plotId]) return { ok: false, msg: 'You do not own that plot.' };
+  if (S.crew.some(x => x.id !== id && x.home === plotId)) return { ok: false, msg: 'Another steward already tends it.' };
+  c.home = plotId; c.assigned = null; emit('crew'); autosave(); return { ok: true, msg: `${c.name} tends ${plotDef(plotId)?.name || 'the plot'}.` };
+}
+function stewardTend() {   // at dawn a steward builds the next stage of their plot, from your stores
+  for (const c of S.crew) {
+    if (c.kind !== 'steward' || !c.home) continue;
+    const p = S.land.plots[c.home]; if (!p || p.done || !p.bp) continue;
+    const bp = blueprint(p.bp), needs = stageNeeds(bp, p.stage); if (!bp || !Object.entries(needs).every(([k, n]) => (S.inv[k] || 0) >= n)) continue;
+    for (const [k, n] of Object.entries(needs)) take(k, n);
+    const st = bp.stages[p.stage]; p.stage++; logEvent(`${c.name} finished ${st.name} on ${plotDef(c.home)?.name}`);
+    if (p.stage >= bp.stages.length) { p.done = true; p.damaged = false; logEvent(`${c.name} finished ${bp.name} on ${plotDef(c.home)?.name}`); }
+    emit('land');
+  }
 }
 function staffDawn() {   // servants with a household task bring something back at dawn
   const out = [];
+  for (const c of S.crew) { c.days = (c.days || 0) + 1; addTrust(c, 1); }   // fair pay and time build Trust
+  stewardTend();
   for (const c of S.crew) {
     if (c.kind !== 'servant' || c.assigned || !c.task || c.task === 'rest') continue;
     const t = staffTask(c.task); if (!t) continue;
@@ -1164,15 +1218,19 @@ export function acceptRescue(id) {
   S.rescues[id] = { state: 'active', kills: 0, negotiated: false, day: S.time.day };
   logEvent(`Rescue job: ${r.title}`); emit('rescue'); autosave(); return true;
 }
-export function negotiateWhy(id) {
-  const r = rescueDef(id), st = rescueState(id); if (!r?.diplomacy || st?.state !== 'active' || st.negotiated) return 'No other way';
-  const d = r.diplomacy; if (skillLevel(d.skill) < d.level) return `Needs ${D.skills.skills.find(x => x.id === d.skill)?.name || d.skill} level ${d.level}`;
-  if (S.gold < d.gold) return `Needs ${d.gold} gold`; return '';
+export const rescueMeans = id => { const r = rescueDef(id); return r ? [...(r.diplomacy ? [{ id: 'ransom', ...r.diplomacy }] : []), ...(r.means || [])] : []; };
+export function meansWhy(id, mid) {   // another way past the captors: pay the ransom, buy the bond, or slip them out at night
+  const m = rescueMeans(id).find(x => x.id === mid), st = rescueState(id); if (!m || st?.state !== 'active' || st.negotiated) return 'No other way';
+  if (m.night && !(hourNow() >= 22 || hourNow() < 5)) return 'Only at night (10 pm to 5 am)';
+  if (m.skill && skillLevel(m.skill) < m.level) return `Needs ${D.skills.skills.find(x => x.id === m.skill)?.name || m.skill} level ${m.level}`;
+  if (m.gold && S.gold < m.gold) return `Needs ${m.gold} gold`; return '';
 }
-export function negotiate(id) {
-  if (negotiateWhy(id)) return false; const d = rescueDef(id).diplomacy; S.gold -= d.gold; rescueState(id).negotiated = true;
-  logEvent(`Paid off the captors of ${rescueDef(id).title}`); emit('gold'); emit('rescue'); autosave(); return true;
+export function useMeans(id, mid) {
+  if (meansWhy(id, mid)) return false; const m = rescueMeans(id).find(x => x.id === mid); S.gold -= m.gold || 0; const st = rescueState(id); st.negotiated = true; st.means = mid;
+  logEvent(`${m.name}: ${rescueDef(id).title}`); emit('gold'); emit('rescue'); autosave(); return true;
 }
+export const negotiateWhy = id => meansWhy(id, 'ransom');
+export const negotiate = id => useMeans(id, 'ransom');
 export function rescueKill(id) { const st = rescueState(id); if (st && st.state === 'active') { st.kills = (st.kills || 0) + 1; emit('rescue'); } }
 export const rescueHostageVisible = id => { const st = rescueState(id); return !!st && st.state === 'active'; };
 export function maxBond(id, kind) {   // max out kinship or romance on completion
@@ -1184,23 +1242,26 @@ export function maxBond(id, kind) {   // max out kinship or romance on completio
 }
 // Free the hostage (captors dealt with) and choose: { role: 'servant'|'steward'|'return', bond: 'kinship'|'romance'|null }
 export function rescueWhy(id) { const st = rescueState(id); if (!rescueDef(id)) return 'Unknown rescue'; if (st?.state !== 'active') return 'Not an open job'; if (captorsLeft(id)) return `${captorsLeft(id)} captor${captorsLeft(id) > 1 ? 's' : ''} still stand in the way`; return ''; }
-export function resolveRescue(id, { role = 'servant', bond = null } = {}) {
+export function resolveRescue(id, { role = 'role', bond = null } = {}) {
   if (rescueWhy(id)) return { ok: false, msg: rescueWhy(id) };
-  const r = rescueDef(id), st = rescueState(id), n = npcInfo(r.hostage); meet(r.hostage);
+  const r = rescueDef(id), st = rescueState(id), n = npcInfo(r.hostage), E = EM().standing || {}; meet(r.hostage);
   let msg = '';
   S.gold += r.reward?.gold || 0; S.stats.earned += r.reward?.gold || 0;
+  if (r.enslaved) { (S.emancipation ||= { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 }).freed++; addStanding(E.free); }   // the bond is gone for good
   if (role === 'return' && r.return) {
     S.gold += r.return.gold; S.stats.earned += r.return.gold; const got = [];
     if (r.return.weapon && giveWeapon(r.return.weapon, 'quest')) got.push(weaponDef(r.return.weapon)?.name);
     if (r.return.gear) { giveGear(r.return.gear); got.push(gearDef(r.return.gear)?.name); }
     st.outcome = 'returned'; msg = `${n.name} goes home. ${r.return.gold} gold${got.length ? ' and ' + got.join(', ') : ''}.`;
-  } else {
-    const kind = role === 'steward' ? 'steward' : 'servant';
-    S.crew.push({ id: 'c' + (S.stats.crewHired = (S.stats.crewHired || 0) + 1), cid: 'rescue:' + id, name: n.name, kind, assigned: null, task: 'rest', npc: r.hostage, day: S.time.day });
-    st.outcome = kind; msg = `${n.name} joins you as a ${kind}.`;
+  } else if (role === 'safety') {
+    S.emancipation.safe++; if (r.enslaved) addStanding(E.safety); st.outcome = 'safety';
+    msg = r.enslaved ? `${n.name} is sent to safety in ${EM().kingdoms?.k2?.name || 'Lyceria'}. Your name rises there.` : `${n.name} is sent safely home.`;
+  } else {   // Offer a Role: everyone starts as a free, paid servant and earns Trust from there
+    S.crew.push({ id: 'c' + (S.stats.crewHired = (S.stats.crewHired || 0) + 1), cid: 'rescue:' + id, name: n.name, kind: 'servant', assigned: null, task: 'rest', npc: r.hostage, day: S.time.day, trust: EM().trust?.start ?? 10, days: 0, freed: !!r.enslaved, disguise: true });
+    if (r.enslaved) addStanding(E.role); st.outcome = 'servant'; msg = `${n.name} joins you as a free servant.`;
   }
-  if (bond) maxBond(r.hostage, bond);
-  st.state = 'done'; st.day = S.time.day; logEvent(`Rescued ${n.name}`);
+  if (bond && !r.enslaved) maxBond(r.hostage, bond);
+  st.state = 'done'; st.day = S.time.day; logEvent(`${r.enslaved ? 'Freed' : 'Rescued'} ${n.name}`);
   emit('rescue'); emit('crew'); emit('gold'); checkDeeds(); autosave(); return { ok: true, msg };
 }
 export function produceVentures() {}   // v0.13.3: businesses now work once a day, at dawn (see ventureProduce), not every hour

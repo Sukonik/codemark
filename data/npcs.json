@@ -2815,7 +2815,8 @@
     "ale",
     "grain"
    ],
-   "tags": "solo character, original fantasy RPG horse master, stylized 3D character render, portrait composition"
+   "tags": "solo character, original fantasy RPG horse master, stylized 3D character render, portrait composition",
+   "rescueGiver": "carter_caravan"
   },
   {
    "id": "dagny",
@@ -2917,6 +2918,48 @@
    "role": "Noble of House Ravelle (DRAFT)",
    "where": "Royal road",
    "bio": "A noblewoman taken for ransom. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "nell_garrow",
+   "name": "Nell Garrow",
+   "x": 143,
+   "y": 185,
+   "cloak": "#7a5a4a",
+   "skin": "#d8a888",
+   "mustache": false,
+   "rescue": "greywater_cook",
+   "proposed": true,
+   "lines": [
+    "Is it really over?"
+   ],
+   "role": "Cook (DRAFT)",
+   "where": "Greywater Estate",
+   "bio": "A cook held on a noble estate. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "joss_marren",
+   "name": "Joss Marren",
+   "x": 71,
+   "y": 240,
+   "cloak": "#5a6a4a",
+   "skin": "#c99a74",
+   "mustache": false,
+   "rescue": "carter_caravan",
+   "proposed": true,
+   "lines": [
+    "Is it true?"
+   ],
+   "role": "Carter (DRAFT)",
+   "where": "Back road near Kingsreach",
+   "bio": "A carter taken in a labor caravan. DRAFT, proposed character.",
    "likes": [
     "honey"
    ],

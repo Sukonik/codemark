@@ -24,6 +24,18 @@
    "wage": 6,
    "hire": 80,
    "blurb": "Runs a business for you like a manager, but keeps only 5%."
+  },
+  "follower": {
+   "label": "Follower",
+   "wage": 0,
+   "hire": 0,
+   "blurb": "Travels with you."
+  },
+  "thane": {
+   "label": "Thane",
+   "wage": 10,
+   "hire": 0,
+   "blurb": "Guards a hearth."
   }
  },
  "names": [

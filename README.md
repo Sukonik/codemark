@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.15.2 Freedom and Trust** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.15.2/) · [guide](#freedom-and-trust-v0152)) 2026-12-06. The emancipation pipeline, Trust, and stewards who build while you are away (DRAFT lore).
+
 **v0.15.1 Staff and Rescues** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.15.1/) · [guide](#staff-and-rescues-v0151)) 2026-12-06. Staff menu with servant tasks, and the first rescue jobs (DRAFT lore).
 
 **v0.14.7 Join the Guild** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.7/) · [guide](#join-the-guild-v0147)) 2026-12-06. Guild followers tell you to join their guild first, in their own words (DRAFT).
@@ -105,7 +107,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.15.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.15.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.15.2** Freedom and Trust | 2026-12-06 | Emancipation pipeline (raid, buyout, stealth), Send to safety or Offer a role, Trust, steward promotion and home building, standing. | [Play](https://sukonik.github.io/codemark/versions/v0.15.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.15.2/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.15.1** Staff and Rescues | 2026-12-06 | Staff menu (role and task dropdowns), servant lore, rescue jobs from inns, quest walls and nobles, three rescues. | [Play](https://sukonik.github.io/codemark/versions/v0.15.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.15.1/m/) | [source](https://github.com/Sukonik/codemark/commit/a7753ab) |
 | **v0.14.7** Join the Guild | 2026-12-06 | Tova, Orrin, Ines and Kaia ask you to join their guild before they follow. | [Play](https://sukonik.github.io/codemark/versions/v0.14.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.7/m/) | [source](https://github.com/Sukonik/codemark/commit/98b647f) |
 | **v0.14.6** Open Followers | 2026-12-06 | Followers open to everyone: guild people follow once you join the guild, no trials or quest gates. | [Play](https://sukonik.github.io/codemark/versions/v0.14.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.6/m/) | [source](https://github.com/Sukonik/codemark/commit/83c5ef3) |
@@ -740,6 +743,12 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Freedom and Trust (v0.15.2)
+
+DRAFT lore and balance. Some Aldermark estates and caravans hold people in bondage. Take a rescue job (inn, quest wall or a noble), then free them by **raid** (beat the guards), **buyout** (pay for their bond) or **stealth** (slip them out at night). The moment they are free, the bond is gone for good, and you choose: **Send to safety** (they go to Lyceria and your name rises there) or **Offer a role** (they join as a free, paid servant). In **People > Staff**, give servants **gifts**, help with their **errands** and pay them fairly to build **Trust**. At Trust 30 a servant can be made a **steward**, who tends a plot of yours and builds its next stage at dawn from your stores. Followers and thanes come next (v0.15.3). Kinship and romance with freed people come with Trust over time, never as an instant rescue reward. The numbers under *Emancipation* in the Staff menu track your name with Aldermark's nobles, Lyceria and townsfolk.
+
+<p align="center"><img src="docs/screenshots/v0.15.2/desktop-freed.jpg" alt="Freed: the choice" width="38%"> <img src="docs/screenshots/v0.15.2/phone-staff.jpg" alt="Staff card with Trust" width="22%"></p>
+
 ## Staff and Rescues (v0.15.1)
 
 DRAFT lore and balance. **People > Staff** lists everyone on your payroll. Servants get a Task (firewood, stone, grain or household chores) and bring it back at dawn; you can switch Servant and Steward, and a business dropdown still puts them to work in a shop. Thane and Follower show as Soon. **Rescue jobs** come from inn rumors (Rumors tab), quest walls (Quest wall tab at the Saltby Harbor Watch, Cairn yard and Kingsreach market) and nobles (talk to Prince Cedric). Fight the captors at their site (or pay the ransom when it is offered), talk to the hostage, then choose what they become and whether to max out kinship or romance. A royal, Lady Thessaly Ravelle, can be returned to her family for coin and unique gear. The captor art is a stand-in until the bandit and ninja camps get their own. See `docs/plans/v0.15-staff.md`.
@@ -990,7 +999,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.15.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.15.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
