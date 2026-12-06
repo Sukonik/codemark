@@ -64,7 +64,7 @@ function defaults() {
     flags: {},
     magic: { entries: [], known: [], active: null, cooldownUntil: {}, slots: [null, null, null, null] },   // v0.12.8: four quick-cast slots
     markbook: { met: {} },
-    followers: { cap: 4, packs: {}, party: [], waiting: {}, said: {}, settings: { distance: 'snug', talk: 'often' }, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {} },
+    followers: { cap: 4, packs: {}, party: [], waiting: {}, wield: {}, said: {}, settings: { distance: 'snug', talk: 'often' }, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {} },
     land: { plots: {} },
     guilds: {},
     weapons: [],
@@ -1672,8 +1672,18 @@ export function lampCycle() {
 }
 
 // ---- v0.10 follower fixes: varied damage and their own talk ----
+// v0.16.2: a follower with two weapons (Cass: Yumi and katana) wields the one you choose in the Followers menu
+export function followerWeapon(id) {
+  const def = followerDef(id); if (!def) return null; const list = def.weapons || [def.weapon], cur = S.followers.wield?.[id];
+  return weaponDef(list.includes(cur) ? cur : list[0]) || null;
+}
+export const followerWeapons = id => (followerDef(id)?.weapons || []).map(weaponDef).filter(Boolean);
+export function switchFollowerWeapon(id) {
+  const l = followerDef(id)?.weapons; if (!l || l.length < 2) return null;
+  const cur = followerWeapon(id)?.id, next = l[(l.indexOf(cur) + 1) % l.length]; (S.followers.wield ||= {})[id] = next; emit('followers'); autosave(); return weaponDef(next);
+}
 export function followerDamage(id, rnd = Math.random) {
-  const def = followerDef(id), cfg = FD().damage || {}, w = (D.weapons?.weapons || []).find(x => x.id === def?.weapon);
+  const def = followerDef(id), cfg = FD().damage || {}, w = followerWeapon(id);
   let base = (def?.hit || 2) + Math.round((w?.damage || 0) * (cfg.weaponScale ?? 0.5));
   const bond = bondKind(id); if (bond) base += cfg.kinshipBonus ?? 1; if (bond === 'romance') base += cfg.romanceBonus ?? 1;
   const sp = cfg.spread ?? 0.4, f = 1 - sp + rnd() * sp * 2;
@@ -1832,7 +1842,7 @@ export function packOf(id) {
   if (!p) { const K = FD().pack || {}, [lo, hi] = K.gold || [5, 40]; p = S.followers.packs[id] = { gold: lo + hash(id) % (hi - lo + 1), items: { ...((K.items || {})[def.role] || {}) } }; }
   return p;
 }
-export const packWeapon = id => { const w = followerDef(id)?.weapon && weaponDef(followerDef(id).weapon); return w || null; };
+export const packWeapon = id => followerWeapon(id);
 export function packGive(id, what, n = 1) {   // you give gold ('gold') or an item to a follower
   const p = packOf(id); if (!p || n < 1) return { ok: false, msg: 'Nobody to give it to.' };
   if (what === 'gold') { if (S.gold < n) return { ok: false, msg: 'Not enough gold.' }; S.gold -= n; p.gold += n; emit('gold'); autosave(); return { ok: true, msg: `Gave ${n} gold.` }; }

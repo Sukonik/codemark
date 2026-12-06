@@ -1,0 +1,59 @@
+{
+ "_note": "DRAFT. v0.16.1 Nissa Tidelove. Lore, lines and numbers are proposed, not canon, until Nate reviews them. Nissa is a proposed character.",
+ "npc": "nissa_tidelove",
+ "shop": "tidelove_blades",
+ "follower": "nissa_tidelove",
+ "lore": [
+  "The Tidelove family came to Aldermark from Saltby and now forges katanas and yumi bows in the Gateway. Their blades were first made to fight the shadow-fighters who raid the roads, take people, and sell them into bondage.",
+  "Nissa believes anyone can help the captive, whether they walk in the light or in the dark. What matters is that you do."
+ ],
+ "intro": {
+  "any": [
+   "I am Nissa Tidelove. My family came up from Saltby, and now we make blades in the Gateway: katanas, and the yumi, our longbow.",
+   "My family has fought the shadow-fighters for generations. They take people off the road and sell them into bondage. That is the whole of their trade."
+  ],
+  "light": [
+   "You walk in the light, and that is good. The captive need people like that."
+  ],
+  "dark": [
+   "I hear you walk in the dark. It does not matter to me. A freed person is free whichever hand opened the door."
+  ]
+ },
+ "ask": "Will you promise me you will help free captives and slaves, wherever you find them?",
+ "yes": "Then we are friends. Here, a katana of ours, and some coin for the road. Ask me about the rescues any time, and if you want company on a job, I will fight beside you.",
+ "no": "I understand. The offer stands, and so does the shop.",
+ "gift": {
+  "gold": 150,
+  "weapon": "katana"
+ },
+ "after": [
+  "Ask at the inns for rumors, check the quest walls, and listen to nobles who sound worried. That is where the jobs are.",
+  "You can fight the captors, or sometimes pay or sneak. Freeing someone is only the start: they choose what comes next, and you can help them."
+ ],
+ "tipNone": "No open jobs that I know of. Ask around the inns again later.",
+ "tipAsk": "There is a job I have heard of. Shall I tell you where it is?",
+ "tipPlaces": {
+  "inn": "an inn, from the rumors",
+  "board": "the quest wall in a shop or inn",
+  "noble": "a worried noble"
+ },
+ "milestones": [
+  {
+   "n": 1,
+   "gold": 150,
+   "text": "One person free. Take this, with my thanks."
+  },
+  {
+   "n": 3,
+   "gold": 300,
+   "weapon": "ninjabane",
+   "text": "Three freed. This one is for fighting shadow-fighters. My family made it for someone like you."
+  },
+  {
+   "n": 5,
+   "gold": 500,
+   "text": "Five freed. That is more than most people manage in a lifetime."
+  }
+ ],
+ "shopNote": "Prices run from 100 to 1000 gold, and the best go to people who have earned them."
+}

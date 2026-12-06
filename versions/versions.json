@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.16.2",
+   "name": "The Tidelove Family",
+   "date": "2026-12-06",
+   "commit": "pending",
+   "summary": "Nissa's family lives in the Aldermark Gateway too. Her brother Cass, a joking Yumi archer with a unique katana for close fights, joins you as a follower with a Switch weapon button.",
+   "highlights": [
+    "Cass Tidelove (proposed character, DRAFT): Nissa's younger brother, short blue hair, friendly and joking. He stands outside the shop and helps you whatever you choose; just talk to him and he is a follower option",
+    "He uses a Yumi bow at range and can switch to a unique katana, Sefa's Keepsake, for close fights, from the Switch weapon button on his card in People > Followers",
+    "His grandmother Sefa sits nearby, and Nissa's father Hale, mother Ione and uncle Torin live in the Gateway too (DRAFT)",
+    "Any future follower can carry two weapons the same way (a weapons list in data/followers.json)",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-cass-katana.jpg",
+    "desktop-family.jpg",
+    "desktop-cass.jpg"
+   ]
+  },
+  {
    "version": "v0.16.1",
    "name": "Nissa Tidelove",
    "date": "2026-12-06",

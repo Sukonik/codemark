@@ -49,6 +49,20 @@ assert.equal(G.nextMilestone(), null); const tip = G.nissaTip(); assert.ok(tip &
 G.acceptRescue('millers_apprentice'); S.rescues.millers_apprentice.negotiated = true; G.resolveRescue('millers_apprentice', { role: 'safety' });
 assert.equal(G.rescuesDone(), 1); const mg = G.nextMilestone(); assert.equal(mg.n, 1); const gg = S.gold; assert.ok(G.claimMilestone() && S.gold === gg + 150 && G.nextMilestone() === null, 'each milestone once');
 assert.notEqual(G.nissaTip().id, 'millers_apprentice');
+// ---- v0.16.2: the family and Cass ----
+S = fresh(); const fam = ['cass_tidelove', 'sefa_tidelove', 'hale_tidelove', 'ione_tidelove', 'torin_tidelove'];
+for (const id of fam) { const n = D.npcs.npcs.find(x => x.id === id); assert.ok(n && n.proposed && D.sprites.people[id], id); assert.equal(G.placeOfTile(n.x, n.y), 'gateway', id + ' lives in the Gateway'); n.lines.forEach(l => assert.doesNotMatch(l, /[–—]/)); }
+const cn = D.npcs.npcs.find(x => x.id === 'cass_tidelove'), sn = D.npcs.npcs.find(x => x.id === 'sefa_tidelove'), ni = D.npcs.npcs.find(x => x.id === 'nissa_tidelove');
+assert.ok(Math.hypot(cn.x - b.door[0], cn.y - b.door[1]) <= 5, 'Cass stands outside the shop'); assert.ok(Math.hypot(sn.x - cn.x, sn.y - cn.y) <= 8, 'with Gran nearby');
+assert.equal(D.sprites.people.cass_tidelove.skin, D.sprites.people.nissa_tidelove.skin, 'family skin'); assert.equal(D.sprites.people.cass_tidelove.gender, 'male');
+assert.match(G.recruitWhy('cass_tidelove'), /not met/); G.meet('cass_tidelove'); assert.equal(G.recruitWhy('cass_tidelove'), '', 'talking to him is all it takes; no promise, no quest, no guild');
+assert.ok(G.joinParty('cass_tidelove')); const cdef = G.followerDef('cass_tidelove'); assert.deepEqual(cdef.weapons, ['hunters_yumi', 'sefas_keepsake']);
+assert.equal(G.followerWeapon('cass_tidelove').id, 'hunters_yumi'); assert.ok(G.followerWeapon('cass_tidelove').ranged); const dm = G.followerDamage('cass_tidelove', () => 0.5).dmg;
+assert.equal(G.switchFollowerWeapon('cass_tidelove').id, 'sefas_keepsake'); assert.ok(!G.followerWeapon('cass_tidelove').ranged && G.followerWeapon('cass_tidelove').family === 'katana' && G.weaponDef('sefas_keepsake').unique);
+assert.ok(G.followerDamage('cass_tidelove', () => 0.5).dmg >= 1); assert.equal(G.packWeapon('cass_tidelove').id, 'sefas_keepsake'); assert.equal(G.switchFollowerWeapon('cass_tidelove').id, 'hunters_yumi', 'and back'); assert.equal(G.switchFollowerWeapon('tova'), null, 'one-weapon followers have no toggle');
+assert.equal(G.followerPool('cass_tidelove').length >= 8, true); assert.ok(!(G.weaponsOfTier('epic').some(w => w.id === 'sefas_keepsake')), 'his katana is unique, not a drop');
+S = fresh(); const pk2 = G.toPacket(); delete pk2.state.followers.wield; G.setState(G.fromPacket(JSON.stringify(pk2))); assert.deepEqual(G.S.followers.wield, {}, 'old saves fill in the weapon choice');
+
 // ---- old saves ----
 S = fresh(); const pk = G.toPacket(); delete pk.state.tidelove; G.setState(G.fromPacket(JSON.stringify(pk))); assert.deepEqual(G.S.tidelove, { promised: false, gifts: [] }, 'old saves fill in');
 console.log('tidelove ok');

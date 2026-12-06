@@ -3011,7 +3011,7 @@
    "id": "nissa_tidelove",
    "name": "Nissa Tidelove",
    "x": 96,
-   "y": 162,
+   "y": 163,
    "cloak": "#1f3f78",
    "skin": "#8a5a3c",
    "mustache": false,
@@ -3022,6 +3022,111 @@
    "role": "Young noble, katana-maker's heir (DRAFT)",
    "where": "Aldermark Gateway",
    "bio": "A young noble whose Saltby family now lives in Aldermark and makes katanas and yumi bows. She believes anyone, in light or in dark, can help the captive. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "cass_tidelove",
+   "name": "Cass Tidelove",
+   "x": 99,
+   "y": 160,
+   "cloak": "#2a6aa8",
+   "skin": "#8a5a3c",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Need an archer? I come cheap. Mostly I come late, but cheap.",
+    "Nissa says I should be serious. I said I would think about it. Then I thought about lunch."
+   ],
+   "role": "Yumi archer, Nissa's brother (DRAFT)",
+   "where": "Aldermark Gateway",
+   "bio": "Nissa's younger brother. A cheerful archer who will help anyone, whatever they choose. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "sefa_tidelove",
+   "name": "Sefa Tidelove",
+   "x": 92,
+   "y": 162,
+   "cloak": "#3a4a6a",
+   "skin": "#7a4e34",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Sit, sit. Nobody ever sits. Cass never sits.",
+    "I made my first blade before your grandparents met. It still cuts bread."
+   ],
+   "role": "Grandmother of the Tidelove family (DRAFT)",
+   "where": "Aldermark Gateway",
+   "bio": "The family's grandmother, who sits outside the shop and watches the road. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "hale_tidelove",
+   "name": "Hale Tidelove",
+   "x": 107,
+   "y": 167,
+   "cloak": "#5a3a2a",
+   "skin": "#7e5236",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "A blade is folded a thousand times. Patience is the other half of steel.",
+    "Tell my daughter the prices are fair. She will say they are low. She is right."
+   ],
+   "role": "Master swordsmith, Nissa's father (DRAFT)",
+   "where": "Aldermark Gateway",
+   "bio": "Master of the Tidelove forges. Proud, quiet, exacting. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "ione_tidelove",
+   "name": "Ione Tidelove",
+   "x": 90,
+   "y": 167,
+   "cloak": "#1f5a78",
+   "skin": "#8c5c3e",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Fair prices, honest weight. That is the whole of our business.",
+    "Nissa tells me you help people. Good. Eat something, you look thin."
+   ],
+   "role": "Keeps the family accounts, Nissa's mother (DRAFT)",
+   "where": "Aldermark Gateway",
+   "bio": "Runs the Tidelove ledgers and the house. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "torin_tidelove",
+   "name": "Torin Tidelove",
+   "x": 103,
+   "y": 169,
+   "cloak": "#3a3a4a",
+   "skin": "#80523a",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "I fought ninjas for twenty years. I do not recommend it. I recommend the other people.",
+    "If a shadow moves wrong, do not follow it. Wait. They hate waiting."
+   ],
+   "role": "Veteran, Nissa's uncle (DRAFT)",
+   "where": "Aldermark Gateway",
+   "bio": "Fought shadow-fighters for twenty years. Says little about it. DRAFT, proposed character.",
    "likes": [
     "honey"
    ],
