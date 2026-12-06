@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "v0.18.3",
+   "name": "White Pet Icons",
+   "date": "2026-12-06",
+   "commit": "pending",
+   "summary": "The pet buttons use the horse, dog, cat and eagle icons as white silhouettes on the dark round buttons.",
+   "highlights": [
+    "Horse and dog buttons show white versions of the standard horse and dog icons",
+    "Cat and eagle buttons are ready with the same style; they stay hidden until you turn them on",
+    "No redrawn art: the icons are the standard animal glyphs"
+   ],
+   "screenshots": [
+    "phone-pet-icons.jpg",
+    "desktop-pet-icons.jpg"
+   ]
+  },
+  {
    "version": "v0.18.2",
    "name": "Pet Button Icons",
    "date": "2026-12-06",
