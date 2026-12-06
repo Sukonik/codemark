@@ -4,7 +4,7 @@
    "version": "v0.14.6",
    "name": "Open Followers",
    "date": "2026-12-06",
-   "commit": "pending",
+   "commit": "83c5ef3",
    "summary": "No follower is locked behind a quest any more. Guild people follow once you join their guild; everyone else is simply there to meet and recruit.",
    "highlights": [
     "Followers are no longer locked behind trials or quests: Tova, Orrin, Ines and Kaia become follower options when you join their guild, and Calla and Odessa are open once you have met them",
