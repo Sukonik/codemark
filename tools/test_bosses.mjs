@@ -115,3 +115,16 @@ console.log('bosses ok');
   assert.equal(S2.weapons.filter(w => w === 'tide_cleaver').length, 1, 'cleaver only once');
 }
 console.log('bosses 14.2 ok');
+
+// ---- v0.14.3: the Rock-Giant (live from v0.14.3) ----
+{
+  G.setState(G.newState('T', 'H', crest)); const S3 = G.S;
+  assert.ok(G.bossReady('rock_giant'));
+  const r = G.bossWon('rock_giant');
+  assert.ok(r.loot.some(l => l.id === 'earthshaker_gauntlets') && S3.gearOwned.includes('earthshaker_gauntlets'));
+  assert.ok(!r.pledged && !S3.followers.party.includes('rock_giant'), 'not recruitable');
+  assert.ok(!(D.followers.followers || []).some(f => f.id === 'rock_giant'));
+  assert.equal(G.gearStat('shockwave') >= 0, true);
+  const r2 = G.bossWon('rock_giant'); assert.ok(!r2.loot.some(l => l.id === 'earthshaker_gauntlets'), 'gauntlets only once');
+}
+console.log('bosses 14.3 ok');

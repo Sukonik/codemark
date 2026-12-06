@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.14.3",
+   "name": "The Rock-Giant",
+   "date": "2026-12-06",
+   "commit": "pending",
+   "summary": "The Bleak-Stone Barrow near Cairn, and the Rock-Giant that sleeps in it. Earth-Shaker Gauntlets for whoever brings it down.",
+   "highlights": [
+    "New dungeon: the Bleak-Stone Barrow, with glyph pillars and blade traps (DRAFT layout)",
+    "The Rock-Giant: melee bounces off its legs; a ranged or magic hit on the crystal eye drops it to a knee for a short weak-spot window",
+    "Its ground slam shows a warning ring first; step out of it",
+    "Drop: Earth-Shaker Gauntlets (a shockwave on every third hit). Unique, and the Giant is not a companion",
+    "The Giant respawns after 7 days",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-boss.jpg",
+    "desktop-boss.jpg",
+    "desktop-won.jpg"
+   ]
+  },
+  {
    "version": "v0.14.2",
    "name": "The Salt-Knight",
    "date": "2026-12-06",

@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.14.3 The Rock-Giant** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.3/) · [guide](#the-rock-giant-v0143)) 2026-12-06. The Bleak-Stone Barrow and the Rock-Giant, with the Earth-Shaker Gauntlets (DRAFT).
+
 **v0.14.2 The Salt-Knight** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.2/) · [guide](#the-salt-knight-v0142)) 2026-12-06. The Salt-Knight pledges his blade after the duel, with the Brine-Soaked Cloak, Tide-Cleaver and a new companion (DRAFT).
 
 **v0.14.1 Dungeon Engine** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.1/) · [guide](#dungeon-engine-v0141)) 2026-12-06. Walk-in torchlit dungeons and the first Ultimate Mob, the Salt-Knight (DRAFT).
@@ -93,7 +95,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.14.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.14.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.14.3** The Rock-Giant | 2026-12-06 | Bleak-Stone Barrow, Rock-Giant (crystal eye weak point, ground slam), Earth-Shaker Gauntlets. | [Play](https://sukonik.github.io/codemark/versions/v0.14.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.3/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.14.2** The Salt-Knight | 2026-12-06 | Salt-Knight pledge, Brine-Soaked Cloak, Tide-Cleaver, companion with Light and Dark quips. | [Play](https://sukonik.github.io/codemark/versions/v0.14.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.2/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.14.1** Dungeon Engine | 2026-12-06 | Walk-in torchlit dungeons, boss arena and boss bar, the Salt-Knight fight in The Drowned Quay. | [Play](https://sukonik.github.io/codemark/versions/v0.14.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.13.2.3** Classic Light | 2026-12-06 | Original night light as default, top-left light glitch fixed, plots need no charter, Gideon's frontier deed. | [Play](https://sukonik.github.io/codemark/versions/v0.13.2.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.13.2.3/m/) | [source](https://github.com/Sukonik/codemark/commit/ae81203) |
@@ -722,6 +725,12 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## The Rock-Giant (v0.14.3)
+
+DRAFT lore and balance. The **Bleak-Stone Barrow** (near Cairn) holds the **Rock-Giant**, a boulder colossus with a crystal eye in its chest. Melee bounces off its legs. Hit the eye with an arrow, bolt or spell and it drops to one knee, and then your blade counts. Watch for the warning ring before its ground slam, and for the blade traps in the corridor. Winning drops the **Earth-Shaker Gauntlets** (a shockwave on every third hit). The Giant is not a companion, and it returns after 7 days.
+
+<p align="center"><img src="docs/screenshots/v0.14.3/phone-boss.jpg" alt="The Rock-Giant on a phone" width="22%"> <img src="docs/screenshots/v0.14.3/desktop-boss.jpg" alt="The Rock-Giant on desktop" width="38%"></p>
+
 ## The Salt-Knight (v0.14.2)
 
 DRAFT lore and balance. Beat the **Salt-Knight** in the Drowned Quay (south of Saltby) and he drops to a knee and pledges his blade. He joins your party and waits at the Saltby docks when you leave him behind. You win the **Brine-Soaked Cloak** (less sea damage, a little faster) and the **Tide-Cleaver** greatsword (a shockwave every third swing). His quips change with your Light or Dark path. The fight only pays the pledge and drops the first time.
@@ -936,7 +945,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.14.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.14.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
