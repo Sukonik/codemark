@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.14.4",
+   "name": "The Ash-Golem",
+   "date": "2026-12-06",
+   "commit": "pending",
+   "summary": "The Cinder Cavern, a lava-and-valve puzzle, and the Ash-Golem. The Cinder-Heart Lantern is the prize.",
+   "highlights": [
+    "New dungeon: the Cinder Cavern. Lava blocks the corridor until you turn the valve to cool it for two minutes (DRAFT layout)",
+    "The Ash-Golem: nearly immune until it inhales to breathe fire; a ranged blast (arrow, bolt or spell) into its open jaws stuns it and shows the molten core",
+    "Its fire breath is a cone with a long warning inhale",
+    "Drop: Cinder-Heart Lantern (a bigger light and a burn aura that scorches nearby shadow mobs). Unique, and the Golem is not a companion",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-boss.jpg",
+    "desktop-boss.jpg",
+    "desktop-won.jpg"
+   ]
+  },
+  {
    "version": "v0.14.3",
    "name": "The Rock-Giant",
    "date": "2026-12-06",

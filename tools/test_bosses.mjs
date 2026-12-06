@@ -128,3 +128,14 @@ console.log('bosses 14.2 ok');
   const r2 = G.bossWon('rock_giant'); assert.ok(!r2.loot.some(l => l.id === 'earthshaker_gauntlets'), 'gauntlets only once');
 }
 console.log('bosses 14.3 ok');
+
+// ---- v0.14.4: the Ash-Golem (live from v0.14.4) ----
+{
+  G.setState(G.newState('T', 'H', crest)); const S4 = G.S;
+  assert.ok(G.bossReady('ash_golem'));
+  const r = G.bossWon('ash_golem');
+  assert.ok(r.loot.some(l => l.id === 'cinder_heart_lantern') && S4.gearOwned.includes('cinder_heart_lantern'));
+  assert.ok(!r.pledged && !S4.followers.party.includes('ash_golem'), 'not recruitable');
+  const r2 = G.bossWon('ash_golem'); assert.ok(!r2.loot.some(l => l.id === 'cinder_heart_lantern'), 'lantern only once');
+}
+console.log('bosses 14.4 ok');
