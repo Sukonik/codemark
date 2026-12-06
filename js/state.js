@@ -91,6 +91,7 @@ function defaults() {
     crafts: { made: {} },
     ventures: {},
     crew: [],
+    tidelove: { promised: false, gifts: [] },   // v0.16.1: Nissa Tidelove's promise and the gifts you have had from her
     emancipation: { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 },   // v0.15.2: freed people, those sent to safety, and your name with Aldermark's nobles (k1), Lyceria (k2) and townsfolk
     rescues: {},   // v0.15.1: S.rescues[id] = { state: 'active' | 'freed' | 'done', kills, negotiated, outcome, day }
     companions: { lumen: { show: true, distance: 'snug', talk: 'often' }, salt_knight: { show: true, distance: 'snug', talk: 'often' } },   // v0.14.5 Companions menu
@@ -292,6 +293,7 @@ export function recruitWhy(id) {             // why this person cannot join righ
   if (!f || !n) return 'Not a follower';
   if (!S.markbook.met[id]) return 'You have not met them yet';
   if (f.guild && !S.guilds[f.guild]) return `Join the ${guildDef(f.guild)?.name || 'guild'} first`;   // v0.14.6: guild people follow once you are a member; no trial or quest gate
+  if (f.promise && !S.tidelove?.promised) return 'Promise to help free captives first (talk to her at the Gateway)';   // v0.16.1
   if (isActive(id)) return 'Already with you';
   if (f.exclusive) { const other = partyIds().find(o => o !== id && followerDef(o)?.exclusive === f.exclusive); if (other) return `${n.name} does not travel with ${npcInfo(other).name}. Ask ${npcInfo(other).name} to wait at home first`; }
   if (partyIds().length >= followerCap()) return `Your party is full (${partyIds().length}/${followerCap()})`;
@@ -673,11 +675,12 @@ export function giveWeapon(id, how = 'found') {
 }
 export function buyWeapon(id) {
   const w = weaponDef(id);
-  if (!w || !w.price) return { ok: false, msg: 'No such weapon.' };
+  const price = w?.price ?? w?.shop?.price;
+  if (!w || !price) return { ok: false, msg: 'No such weapon.' };
   if (S.weapons.includes(id)) return { ok: false, msg: 'You already own it.' };
-  if (S.gold < w.price) return { ok: false, msg: `Needs ${w.price} gold.` };
-  S.gold -= w.price; giveWeapon(id, 'bought');
-  logEvent(`Bought a ${w.name.toLowerCase()} for ${w.price} gold`);
+  if (S.gold < price) return { ok: false, msg: `Needs ${price} gold.` };
+  S.gold -= price; giveWeapon(id, 'bought');
+  logEvent(`Bought a ${w.name.toLowerCase()} for ${price} gold`);
   return { ok: true, msg: `You bought the ${w.name.toLowerCase()}.` };
 }
 export function equipWeapon(id) {
@@ -698,11 +701,13 @@ export function wheelWeapons() {
 export const isNewWeapon = id => !(S.seenWeapons || []).includes(id) && S.weapons.includes(id);
 
 // Melee damage for one hit: weapon base (enchants included), a little from melee level, a 50% bonus point, perks and gear.
-export function weaponDamage(rnd = Math.random) {
+export function weaponDamage(rnd = Math.random, opts = {}) {
   const w = equippedWeapon();
   let d = w.damage + Math.floor(skillLevel('melee') / 3) + (rnd() < 0.5 ? 1 : 0) + guildPerk('damage') + gearStat('damage') + songBuff('damage') + (bondBuff('tova') && w.family === 'axe' ? 1 : 0);
   let crit = false;
   if (w.crit && rnd() < w.crit) { d *= 2; crit = true; }
+  if (w.mounted && S.mounts?.horse && S.mounts.riding) d = Math.round(d * w.mounted);     // v0.16.1: the Yumi hits twice as hard from horseback
+  if (w.hunt && opts.hunt) d = Math.round(d * w.hunt);                                      // and better against game
   return { dmg: d, crit };
 }
 
@@ -1239,6 +1244,25 @@ function staffDawn() {   // servants with a household task bring something back 
     for (const [k, n] of Object.entries(t.give || {})) { give(k, n); out.push(`${n} ${item(k)?.name || k}`); }
   }
   if (out.length) { logEvent(`Your servants brought in ${out.join(', ')}`); emit('gold'); emit('inv'); emit('crew'); }
+}
+// ---- v0.16.1: Nissa Tidelove, rescue mentor and katana-maker ----
+export const TL = () => D.tidelove || {};
+export const houseWeapons = shopId => [...wlist().values()].filter(w => w.shop?.id === shopId).sort((a, b) => (a.shop.price - b.shop.price));
+export const rescuesDone = () => Object.values(S.rescues || {}).filter(st => st.state === 'done').length;
+export const promised = () => !!S.tidelove?.promised;
+export function promiseNissa() {   // the Yes: help free captives and slaves, and she gives you a katana and coin
+  if (promised()) return null; const g = TL().gift || {}; meet(TL().npc);
+  (S.tidelove ||= { promised: false, gifts: [] }).promised = true; S.gold += g.gold || 0; S.stats.earned += g.gold || 0;
+  const w = g.weapon ? giveWeapon(g.weapon, 'quest') : null;
+  logEvent('Promised Nissa Tidelove to help free captives'); emit('gold'); emit('followers'); autosave(); return { gold: g.gold || 0, weapon: w?.w?.name || '' };
+}
+export const nextMilestone = () => (TL().milestones || []).find(m => rescuesDone() >= m.n && !(S.tidelove?.gifts || []).includes(m.n)) || null;
+export function claimMilestone() {
+  const m = nextMilestone(); if (!m || !promised()) return null; S.tidelove.gifts.push(m.n); S.gold += m.gold || 0; S.stats.earned += m.gold || 0;
+  const w = m.weapon ? giveWeapon(m.weapon, 'quest') : null; logEvent(`Nissa's thanks: ${m.gold || 0} gold${w?.w ? ' and the ' + w.w.name : ''}`); emit('gold'); autosave(); return { ...m, weaponName: w?.w?.name || '' };
+}
+export function nissaTip() {   // the next job nobody has taken yet, and where she heard of it
+  const r = (D.rescues?.rescues || []).find(x => !S.rescues[x.id]); return r ? { id: r.id, text: r.rumor, where: TL().tipPlaces?.[r.source] || 'around' } : null;
 }
 export const RS = () => D.rescues || { rescues: [], boards: [] };
 export const rescueDef = id => RS().rescues.find(r => r.id === id);

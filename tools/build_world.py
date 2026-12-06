@@ -396,6 +396,7 @@ rect(109, 165, 112, 165, "=")                     # the gateway dock
 gate_buildings = [
     {"id": "gateway_inn", "name": "The Last Lantern", "kind": "shop", "x": 86, "y": 156, "w": 5, "h": 4, "roof": "#8a5a2f", "door": [88, 160]},
     {"id": "gateway_forge", "name": "Gatehouse Armory", "kind": "blacksmith", "x": 104, "y": 156, "w": 4, "h": 4, "roof": "#4a4f5a", "door": [105, 160]},
+    {"id": "tidelove_blades", "name": "Tidelove Blades", "kind": "blacksmith", "x": 94, "y": 156, "w": 4, "h": 4, "roof": "#1f4a7a", "door": [95, 160]},
     {"id": "aldermark_gate", "name": "The Aldermark Gate", "kind": "hall", "x": 92, "y": 171, "w": 16, "h": 4, "roof": "#6a6f7a", "door": [100, 175],
      "keeper": "Captain Marguerite Voss", "lines": ["Beyond this gate lies Aldermark, the first kingdom. The gate is closed for now. To be continued.", "The road went quiet the day the Rot Mother woke. Whoever calms her will be the first through when it opens."], "openFlag": "aldermarkOpen", "openLines": ["The gate stands open. Go through, and mind the king's road: it runs south to Fort Dunmore.", "House {house} is on the rolls now. In Aldermark, that is worth more than a sword."]},
 ]

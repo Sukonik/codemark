@@ -297,8 +297,17 @@ function showLine() {
   $('dlgName').textContent = n; $('dlgName').hidden = !n;
   $('dlgText').textContent = t;
 }
+// v0.16.1: a dialog line with a Yes and a No (Nissa's promise, her tips)
+export function ask(name, text, onYes, onNo, yes = 'Yes', no = 'Not yet') {
+  dlg = { lines: [[fill(name), fill(text)]], i: 0, choice: true };
+  const d = $('dialog'); d.hidden = false; showLine();
+  let box = $('dlgChoices'); if (!box) { box = document.createElement('div'); box.id = 'dlgChoices'; box.className = 'dlg-choices'; d.appendChild(box); }
+  box.hidden = false; box.innerHTML = `<button class="primary" data-y="1">${esc(yes)}</button><button class="ghost" data-y="0">${esc(no)}</button>`;
+  d.querySelector('.dlg-next').hidden = true;
+  box.onclick = e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); dlg = null; d.hidden = true; box.hidden = true; d.querySelector('.dlg-next').hidden = false; (b.dataset.y === '1' ? onYes : onNo)?.(); };
+}
 export function advanceDialog() {
-  if (!dlg) return;
+  if (!dlg || dlg.choice) return;
   dlg.i++;
   if (dlg.i >= dlg.lines.length) { const d = dlg; dlg = null; $('dialog').hidden = true; d.onDone && d.onDone(); }
   else showLine();
@@ -801,6 +810,7 @@ function renderSkills() {
 function weaponLine(w) {
   const bits = [`${w.damage} damage`, `${(w.cooldown / 1000).toFixed(2).replace(/0$/, '')}s swing`];
   if (w.ranged) bits.push(`ranged (reach ${w.reach})`); else if (w.reach >= 62) bits.push('long reach');
+  if (w.mounted) bits.push(`${w.mounted}x power on horseback`); if (w.hunt) bits.push('bonus when hunting'); if (w.double && w.family === 'katana') bits.push(`${Math.round(w.double * 100)}% strikes twice`);
   return bits.join(' · ');
 }
 const CATS = [['food', 'Food and drink'], ['fruit', 'Fruit'], ['veg', 'Vegetables'], ['grain', 'Grain'], ['meat', 'Meat'], ['hide', 'Hides and fur'], ['fish', 'Fish'], ['animal', 'Farm goods'], ['material', 'Materials'], ['tool', 'Tools'], ['tech', 'Tech'], ['quest', 'Quest items'], ['other', 'Other']];
@@ -1097,11 +1107,12 @@ export function openForge(id) {
     id: 'forge', label: 'Weapons',
     render: () => {
       const S = G.S;
-      const rows = G.weaponsOfTier('ok').map(w => {
-        const own = S.weapons.includes(w.id), on = G.equippedWeapon().id === w.id;
-        const btn = on ? '<span class="tag-planned">Wielded</span>' : own ? `<button data-equip="${w.id}">Equip</button>` : `<button data-buyw="${w.id}" ${S.gold >= w.price ? '' : 'disabled'}>${w.price} gold</button>`;
+      const list = cfg.house ? G.houseWeapons(id) : G.weaponsOfTier('ok').filter(w => !w.shop);
+      const rows = list.map(w => {
+        const price = w.price ?? w.shop?.price, own = S.weapons.includes(w.id), on = G.equippedWeapon().id === w.id, tc = cfg.house ? G.D.weapons.tiers[w.tier] : null;
+        const btn = on ? '<span class="tag-planned">Wielded</span>' : own ? `<button data-equip="${w.id}">Equip</button>` : `<button data-buyw="${w.id}" ${S.gold >= price ? '' : 'disabled'}>${price} gold</button>`;
         const joined = S.guilds[w.guild] ? ' · you are a member' : '';
-        return `<li class="row"><span class="dot" style="background:${w.color}"></span><span class="grow"><b>${esc(w.name)}</b><small>${esc(w.guildName)}${joined} · ${esc(weaponLine(w))}<br>${esc(w.blurb)}</small></span>${btn}</li>`;
+        return `<li class="row"><span class="dot" style="background:${w.color}"></span><span class="grow"><b>${esc(w.name)}</b><small>${cfg.house ? `<span style="color:${tc.color}">${esc(tc.label)}</span>` : esc(w.guildName)}${joined} · ${esc(weaponLine(w))}<br>${esc(w.blurb)}</small></span>${btn}</li>`;
       }).join('');
       const armor = G.D.gear.gear.filter(g => g.price && !g.crafted).map(g => {
         const own = S.gearOwned.includes(g.id), on = S.gear[g.slot] === g.id;
@@ -1401,7 +1412,7 @@ function renderWeapons() {
   const fists = `<ul class="list"><li class="row"><span class="grow"><b>Fists</b><small>${esc(weaponStats(G.FISTS()))}</small></span>${cur.id === 'fists' ? '<span class="tag-planned">Wielded</span>' : '<button data-equip="none">Bare hands</button>'}</li></ul>`;
   const missing = order.map(t => {
     const list = G.weaponsOfTier(t, true).filter(w => !S.weapons.includes(w.id)); if (!list.length) return '';
-    const src = w => w.source.kind === 'forge' ? `Sold at forges in Saltby and Cairn for ${w.price} gold` : w.source.kind === 'chest' ? 'Found in scattered chests (about 1 in 20)' : w.source.kind === 'quest' ? esc(w.source.hint || 'A romance quest reward') : w.source.kind === 'join' ? `Join ${esc(G.D.guilds.guilds.find(g => g.id === w.source.ref)?.name || 'its guild')}` : 'Dropped by slimes and trolls (rare)';
+    const src = w => w.source.kind === 'forge' ? `Sold at forges in Saltby and Cairn for ${w.price} gold` : w.source.kind === 'chest' ? 'Found in scattered chests (about 1 in 20)' : w.source.kind === 'shop' ? `Sold at Tidelove Blades in the Aldermark Gateway for ${w.shop?.price} gold` : w.source.kind === 'quest' ? esc(w.source.hint || 'A romance quest reward') : w.source.kind === 'join' ? `Join ${esc(G.D.guilds.guilds.find(g => g.id === w.source.ref)?.name || 'its guild')}` : 'Dropped by slimes and trolls (rare)';
     return `<details class="find"><summary>${esc(tiers[t].label)} (${list.length} to find)</summary><ul class="list">${list.map(w => `<li class="row">${wIcon(w)}<span class="grow"><b>${esc(w.name)}</b><small>${src(w)}</small></span></li>`).join('')}</ul></details>`;
   }).join('');
   return head + owned + fists + `<p class="note">What you wear is on the Backpack's Gear tab.</p><h3 class="section">Find more weapons</h3>${missing}`;

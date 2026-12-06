@@ -3006,6 +3006,26 @@
     "honey"
    ],
    "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "nissa_tidelove",
+   "name": "Nissa Tidelove",
+   "x": 96,
+   "y": 162,
+   "cloak": "#1f3f78",
+   "skin": "#8a5a3c",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Mind the blade. It is sharper than my opinion of slavers."
+   ],
+   "role": "Young noble, katana-maker's heir (DRAFT)",
+   "where": "Aldermark Gateway",
+   "bio": "A young noble whose Saltby family now lives in Aldermark and makes katanas and yumi bows. She believes anyone, in light or in dark, can help the captive. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
   }
  ]
 }

@@ -1362,6 +1362,13 @@
    "proposed": true,
    "focus": "weapons",
    "greeting": "Sam's Weapons. Every guild's blade, honestly priced."
+  },
+  "tidelove_blades": {
+   "keeper": "Nissa Tidelove",
+   "proposed": true,
+   "focus": "weapons",
+   "house": true,
+   "greeting": "Tidelove Blades. Katanas and yumi from my family's forges, every one folded and finished by hand. Prices are fair, for what they are."
   }
  },
  "investments": [

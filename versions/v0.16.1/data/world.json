@@ -1,0 +1,3150 @@
+{
+ "name": "Emberwell Vale",
+ "region": "Frontier",
+ "tile": 32,
+ "width": 200,
+ "height": 354,
+ "spawn": [
+  18,
+  21
+ ],
+ "rows": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT...............................~~~.......,,.................TT..............TT......................................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT...............................~~~...T,,,,,....,,....,,,,...TT.......T.T....TT.T.................R..................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~HHHHHHHHHHHHHH~~",
+  "TT.....sssssssss..:..sssssssss...~~~..,,,,,.....RRT,R..,,,,,,,TT...T..........TT......................................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~HHHHHHHHHHHHHH~~",
+  "TT.....sWWWWWWWs..:..sWWWWWWWs....~~~..,,,,..T.........,T,,,,,TT............T.TT..T...T......T....T...................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~HHHHHHHHHHHHHH~~",
+  "TT.....sWWWWWWWs..:..sWWWWWWWs....~~~.........T...........,,,,TT.T............TT......................................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~HHHHHHHHHHHHHH~~",
+  "TT.....sWWWWWWWs..:..sWWWWWWWs....~~~.T........R..............TTT.............TT.....T................................~~~~~~~~~~~~~~~~~~~~~~~~~~~nnn..n.nnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~HHHHHHHHHHHHHH~~",
+  "TT.....sWWWWWWWs..:..sWWWWWWWs....~~~.TT......T,,,TRR.,,,.....TT..........T..TTT....R.................................~~~~~~~~~~~~~~~~~~~~~~~~~nnT.......,.nnn~~~~~~~~~~~~~~~~~~~~~~~~~~HHHHHHHHHHHHHH~~",
+  "TT.....sssssssss..:..sssssssss....~~~.......RRR,,,,.R.,,,,,...TT......T..T....TT..............:.......................~~~~~~~~~~~~~~~~~~~~~~~~nnn........,...nn~~~~~~~~~~~~~~~~~~~~~~~~~HHHHHHHHHHHHHH~~",
+  "TTTT..............:..............~~~...,,,.....,,,RR,.........TT..............TT..............:.......................~~~~~~~~~~~~~~~~~~~~~~~nnn........,....nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT.T..............:..............~~~...T,,..T,T,,,.,,.........TT..............TT..............:.......................~~~~~~~~~~~~~~~~~~~~~~~nn...,.........,.nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT..T.............:..............~~~..,,......................TT....T.........TT..............:.......................~~~~~~~~~~~~~~~~~~~~~~~nn....,,,...,.T..nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT.T..............:..............~~~.....T.T.......T....,,,...TT.......T......TT..............:.......................~~~~~~~~~~~~~~~~~~~~~~~nn........,..,..Tnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT..T.............:..............~~~....,,,,.....T....T.,,,...TT...T...T......TT..............:.......................~~~~~~~~~~~~~~~~~~~~~~~nn,T,..,.,..,..,nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT.T..............:...............~~~...,,,T..........TT,,,...TT..............TT..............:.......................~~~~~~~~~~~~~~~~~~~~~~~~nn.......,,.T..nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TTTTTT............:...............~~~.....,,...T......T..,,,T.TT..............TT..............:.......................~~~~~~~~~~~~~~~~~~~~~~~~~nnn.T..,..R.nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TTT...............:...............~~~.........................TT..............TT..............:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~nnnnn,..nnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT..T.........PPPPPPPPP...........~~~.........................TT..............TT..........PPPPPPPPP...................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT............PPPPPPPPP...........~~~.....................................................PPPPPPPPP...................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT............PPPPPPPPP..........====..............................PPPPP..................PPPPPPPPP...................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT.TTT..::::::PPPPPPPPP:::::::::::::::::::::::::::::::.::::::::::::PPPPP::::::::::::::::::PPPPPPPPP:::::::::::::::::.===============~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT............PPPPPPPPP..........====..............,,,.............PPPPP..................PPPPPPPPP...................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT.T..........PPPPPPPPP..........~~~.......,,......,,.....................................PPPPPPPPP...................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnn~~~~~~~~~~~~~~~~~~~~",
+  "TT..TT........PPPPPPPPP..........~~~..T....,,T...T.,,.........TT..............T...........PPPPPPPPP...................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nn..T,..,nn~~~~~~~~~~~~~~~~~~",
+  "TTTTT.............:...............~~~......,,,T..,T,..........TT..............T...............:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnn........R,nn~~~~~~~~~~~~~~~~",
+  "TTTTT.............:...............~~~.......,,,..,,,.,,.......TT..............T...............:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nn..,..........nn~~~~~~~~~~~~~~~",
+  "TT.T..............:...............~~~................,,,,..T..TT..............T...............:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nn..........,,.nn~~~~~~~~~~~~~~~",
+  "TT.T..............:...............~~~.....T...........,T,.....TT.........T....T...............:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnT....,.......nn~~~~~~~~~~~~~~~",
+  "TT.T.T............:...............~~~.,,,,..........,,,T,,....TT..............T...............:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nn.............nn~~~~~~~~~~~~~~~",
+  "TT..T.............:..............~~~..,,,T,,.,,,,,..,,,,,,....TT..............T...............:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~n.............nn~~~~~~~~~~~~~~~",
+  "TT...T............:..............~~~..,,,R,RRTTT,.............TT.T...T........T...............:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nn,,......T.n~~~~~~~~~~~~~~~~~",
+  "TTT...............:..............~~~...T.T...,,,RR............TT............TTT...............:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnn....Tnnnnn~~~~~~~~~~~~~~~~~",
+  "TTT.TT............:..............~~~..................T.......TT..............T...............:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnn~~~~~~~~~~~~~~~~~~~~",
+  "TTTT.T............:..............~~~.....,,................T..TT..............T.....T.........:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TTTTTT............................~~~.T..,R..T,,,R............TT.......T....T.T...............:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TTTTTT............................~~~..T,,,R.RRR.R............TT.............TT...T......T.T..:..T....................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TTTT.T.T................TT........~~~..,,R,,...R,R..,,........TT.T............T...............:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT.TTTTTT................T...T....~~~..,,,,,..,,,,,.,,........TT......TT......T...............:....T..................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TTT.T.TT..........................~~~...,,,,,,..,,,...........TT..............T.........T.....:..R....................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT.T.T...................T.......~~~............,,,...........TT.............TT........T.....T:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT.TTTTT...T....T...T...T...T....~~~..........,,,,......,,,,..TT..............TT..............:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..:..TTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..:..TTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..:..HHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..:..HHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.R:..HHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..:.RHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHRR:..HHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHR.:.RHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~nnnnnT.,..,..nnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~nnnnTn.....,,,...n.nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~nn.....R.......,....nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~nnn.....T............,nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~nn....................nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~nn,.....T.............,nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~n.RR..,..,..,,......T...nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~========.,.,..,....,,..T...,T.nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~nnn,...,........,,......nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~n......,T.....,....,,.nnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~nnn...........,.,,,....nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~~nn,T...,..,.,,T......nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH:::::::::::::::::::PPPPPPPPPPP::::::::::::::::::HHHHHH~~~~~~~~~~~~~~~~~nnnnR..,,..,......Tnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~~~nnnn,.....,.,....nnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~~~~nnnnRn...,..n.nnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~n~nnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......R.RR..R...RRR..R.R..R....R....R..R.RR....HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......R.RR.R...R.R.R.RR::R.R..R....RR.R.R.R....HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::.HHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::.HHHHHHHHHHHHHHHHHHHHHHHHHHHTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~TTTTTTTTTTTTTTTTTTTTTT",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::.HHHHHHHHHHHHHHHHHHHHHHHHHHHTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~TTTTTTTTTTTTTTTTTTTTTT",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHj,jjj,,jBjjBJjJjjj,J,,VjjjJ,jJ,jjjjjjjjjjjjjjjjjjjjjjjjjjjj,::,j,,,,jjjjJ,jjj,V,jj,jj,Jjjjj,j,jVj,jjBJ,jjj,,jjjJj,j,,j,jjjj,jj,HHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHjjjjB,jjj,jJJjVj,Bjj,BjVjJjBJjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj::jjjj,JjjjjJjJjJ,jjjBj,,,j,,,,,,B,Vjj,jjjjVjj,,j,,,jjJj,jBB,,jJjjjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH,j,jj,,JJjjj,,jjj,,j,jjjjjjj,,,,jBjjjjjJj,,JjJj,jjjJ,jjjjjjjjjjjjjjJ,,jj,,,,jjj,j,jjj,,jjjjjj,jj,BjJjJjJJjjj,jBjjjjjjJ,Vjjjj,JjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH,,JjB,jV,jjJjjjjjjjjjj,jjjjBjJj,JjjJjjj,j,jjj,jjjj,Jjjjjjjjjjjjjjjj,,jJj,,jj,jBjjjjjjjjj,,,,J,JjJjJ,jjj,JjjJ,,j,,jjjj,,,jJjB,,jHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHjj,jJ,jJ,Jjjj,jJB,,j,Jjj,,j,j,,jJ,,jj,jj,j,j,,,jjjj,jjjjjjjPPPjjjjjBjjj,jjJjj,,jjj,JJjjJ,j,jjJJjjjjj,Bjj,Jjj,jjB,jjjjjjj,j,jjJjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH,j,jjjjjjjjjBj,JJjBjjj,jBjjj,JJJjJjjjjBJjj,jjjjj,,J,jjjjjjjPPPjjjjjjjJjjjjj,jjjj,,JjjJBjjjJ,BjBjj,jjBjjjjjjjj,jjjjj,jJjJj,jBjjVHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHjjj,jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjJ,jjjjjjPPPjjjjjj,JJB,B,jjjJjjJjjjjjj,jJj,jVJj,,,jJ,jjjBjjj,jJ,jjVjVjjjjjjjJHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHjVjj,jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjVjjjjjjjjjjjjjjjjjjjjjjjjB,jJjjjJjjB,JjJjjj,,,,B,,,j,,,jj,jjBj,jJjjjj,jjjjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH,jjV,jJjjjjjjjjjj,,BjjBjjB,jJjj,jJjjjjjjjj,Jj,,JjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjJj,jjB,JjB,jBj,jjjjj,jjBJj,Jjjjjjj,,jJjJ,,jjjJ,jjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH,j,jjJ,jj,j,,jjBJ,jjjjjV,,,jjj,jB,,,,jjjJjjjjjj,jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjBjjVjj,Jjj,jjjjjj,jjjJj,JjjJjjjJBjjB,jj,Vjjjj,jjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH,jVjjBjjj,,Jj,jjjJjjjJ,j,J,jj,JBjjJj,jjj,jj,jJj,jJjjjjj,jBjj::jjJBJjjj.....jjjjjjjjjjjjjjjjjjjjj,jjjjjjjJjjjjjjjVjjjjJ,,jjjJ,,jHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH,,j,Jj,jJJ,,jjjjJ,,j,JjJjj,VjjjjJj,jjjVJjjj,jBjj,,Jjjjjj,jjJ::,jj,jjjj.....jjjjjjjjjjjjjjjjjjjjj,,,,jjjJj,J,,,BJj,jjjjBj,jjjJBjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHJjjJjJ,jjjjjJjjj,BBjJ,,j,j,,,jj,jjj,jjjjj,jjjjj,jjjj,jjjjj,j::,jJjjjjj.....jjjj,,,j,jjjjjjjj,jjVjjjj,Jj,j,J,,,jj,JjjVjjjjjjj,jjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH,j,jJjj,J,jJjVjJ,jJ,,jjj,jjjjjBj,jJjjjjjJjJjJjjJVjJ,jjjjjjjB::jjjjjjjj.....jjj,j,jjjjjjj,jjjJj,,jj,jJ,jjjjjjBJj,BjjJ,jjj,jBjBj,HHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHjjjJjj,jjjjJjjjjjJ,,j,,jj,,JjjJjj,jJjJjJ,,,jjjjjjjjj,Jjjjjjj::jjjjjjjjjjjjjjjjjj,jjjjBjjB,jj,jJjJBjjJj,jj,jj,jj,jjjJ,j,jjj,jjV,HHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHjJjjj,jj,jjJ,,,jVjjj,Bjj,,jjjjJjj,J,jjj,BVj,,Jj,jJjjjJjjjjjj::jjjjJjjjjjjjjjjjjJ,,,JJJ,jjBjjjJjjj,,jJj,J,,,jJjjjjjjjjjJjjjjj,jjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHjjjJJjjB,,jjjjj,jjjBjj,jj,JJBjjjBjJB,jjJj,Bjjjj,jjJ,,jjjjjjj::jjjjjjjjjjjjjjjjjjjjBJj,j,jjJj,Bjj,j,,,,,,jjBj,,jjJj,j,jjjjj,,jjjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHjjj,jJ,Vjjjjjjjjj,,,jjBJjjJjJJjjj,jj,jjjj,Bj,jjj,jjj,j,,Bjjj::jjjjjjjjjjjjjjjjBjBjjBJjjj,jjJj,jjjjjBj,J,jjjjjj,,jjJjjBJJB,jjjJ,HHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHjjj,jj,,jjjjJ,jj,jj,,j,j,,jj,jBjjj,Bj,,jBjj,J,j,jjjJJJjBjjjj::jjjjjJjjjjJBj,j,,jJj,jjjjjj,,,jjj,,,,jBj,jj,,jjjjjjJjJjj,,jB,jjjjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj::jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj::jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHJkJJkkVJJkJJkkkkkkkkkkkkkJkkkkkkkBkkkkkkBkkkJkkkJkkBkkkkkkkkJkjjjj::kkJkkkBkkJBkJBkkkkkJkkkkkkkJkkJkkkkkkkkkkJkBkkkkkVBJkkkJkkkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkJkkkkJJkkkBVkkkkkkkJkBkkkRJkkJkkJkJkkkkJJkkkBkJkkkBJBkkkkkJkkjj::kkkkkkkkkkJkBkkkkJkJBkBkkkkkJkkkkkkkkkkkkkkkkkkkkBkJkJkkkJkJHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkkkkBkkkkkkkJkJkkkVkkkRJkJJkRkBJJJkJBkJkkBkJBkkkkkJkkkkkJBkkkj::kkkkkkkBkBVkjjjJkVkkkkkkVVJkkkkkkkkkkkkkBkkkJkVkkJkkkkkkBBJJHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkJJkkJkkkJkkkkkkJkkkkkkBkJkBkkkkkkkkkkkkkJkJkkkkJkJkkkkkkJBkJkJk::jjjjjjjjjjjjjjjkkkkkVkkkkkkJJkkkkkkkkkkkkkJkkkkJkkkJkkJkJkkkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkkVkkkkkkkJkBkkJJkkkkkkkkRRkkkkkVBkkkkjjjkkkkJkkkkkJJJkBkkkJk::jjjjjjjjjjjjjjjjkkkkkVJJkkkkBkJkkkkkJkkkkkkkkJkkkVkkkJVVkkkkkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkkkkkkVJJJkkkjjjjjjkkkkkkRkkRJJkVJkkVkjjjjjjjjjjjjjjjkkkRJkk::RkkkJJkkJkJkkkJkkkkJkkBkJkkkkkkBJkkjjjjjjJJJkkkkkJkkJkkkJBkBkJHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkJJkBkkkkJkkkkkkjjjjjjJkkJkkkkkkkkkkJJkBkjjjjjjjjjjjjjjjjjkJkk::RJJkJVJkkkkkJkkkkkkkkBkBkkkJJkkkkkJkjjjjjjkkkkkkkkkkkkkkkJVkkBJHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHJkkkJkJkkkkkJBkJjjjjjjkVkkkkkJkkkkJkkJVBVkkkkBJkkkkVkkjjjjkJkR::JRkkkBkkkkkkBkkkkkkBkkJkJkJkkBkkJkkkjjjjjjkkJJBkkkkkkkkJkkkkkkJHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHJkJkkkJkkkBkkkkkjjjjjjkkkBkkkJJkkkkkkkJkJkkkkkkkkkkkJJkJjjjjR::kkJkkkJkJVJJkkkkkkJJkkkkkkkkVJJJkJVBJjjjjjjVkkkkVJkkkkkkJkJkkkJJHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkkkBJJkkJkkkkjjjjjjkkBkkkkBkkkkkkkkkVkkkkkJkBkkBkJVkkjjjj::kkBkkJJkkkJkkkkkkkkkkkkkkBkkkJkJkJBkkkjjjjjjJJkBkkkkkJJkkJkJJkBJkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkJkkkkkkBkVkkkjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj::jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkJkkkkkBVkkkkJkkkkkkkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkkkkJkkkkBkkkkJkkjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj::jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkJBkkkkkkBkkkkkkkkkkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkJkkkJkkkkkJJkkkJkJJkJVkkkJkkkkBkkkkkkkkkkkkkkkJkkkkkJkBk::jjjjkJkkkkkkkkkJJkkkkkkkkkBkJJkkkkkkkBBkkJkkJkJJkkJkkkkkkJkkkkBkkkkJHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkkkkkJkkkkkkJJBBkkkJkkkkkkkkVkVkkBkJkJkkkkkkkkJkkkkkkk::JkJkkBkkkkkkkkkkkkkVkkkkkkkkkkJBkkkkkkkkJJkkkBkJkBkJkBJkkkBkVkkJkJkkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkkkkBkJkBkkJJJkkJkkVkkkkkJkkkBVkkJkkkkkkkJkVkkJJkkkJk::kBkkVkkkBVkkkVVkkkkkkkkkkJkJkkkJkJkkkkkkkkkkkkkkkJkJkkkkkkkVkJJkkJkJkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkkkkkkkJkkJkkkkBkJkkkVkkkkkkkVJkkkBkkkkkJkkVJkVBJJkjjjjjjjjjjjjjkkkJkBkkkkkkkkkkkkkkJJBkkBJkJkJkkkkkJkJJkBkkkkkkkkkkkkkJkkJBHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHJkkkkBkJkJkJJkJkkkkkJkkJkJJJkkkJkBJkkJkkkkkBBkkkkkkkJkjjjjjjjjjjjjjkJJkVkkJkkkkJkkkkJkVJkkkkkkkkkkBkVkBkkkkkkkJJkkBkkkkkkJkkBkJHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkkVkkkkkJJkkkkkJkkkkkVJkJkkkJkkkJkkkkkkkkkkkkkkkJkBjjjjjPPPjjjjjJkkkkkkJkJBkkJkkkkkJkkkkkkkkkkkkJkkBkBkJkkkkkkkkJkkkJBkkkkkkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkkkkkkkBkkJkJkkkkVJBkkkkVkVkkkkkJkkkkkBJkkkkkkkkkVkjjjjjPPPjjjjjkkkBBkkkkkkkkkkkkkkkkkBkkkJkkBkkkkJkkJkkkkkkkkkkkkkkkkkJBkkJHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkBkkkkkkkBVJkkkkkBkVkBkkkkkkkJkkJkJBJkkkkkkkkkkJVkkJjjjjjPPPjjjjjJkBJJkVJJkkkkVkkkJkkJkBkkkkkVJkkJkkkkkJkkkkkBJkJkkkkkJkkkkkJHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkJkkkkkkkkkkkkkkkJkkjjjkkkkkkkkkkkkkkJkkkkJkJkkVkkJjjjjjjjjjjjjjkkkkJkkJkkkkkkkJkkkkkkkkkkkkjjjVkkkkJkJkkJkkkkkkkJJkkkkkkkJkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkJBkkkkkBkkBkJkBkJkkVJJjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkJkkkkBJkkkJkkVkkkJkkBkkkkkJHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkVBkkkJkJkkJkJkkkkkkjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkJkJkkkkBJkkJJkkkJkkJkkkkkkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHjjkkkkkkBJJBkkJkkkkkkkkkkkkJkkkkkkkkkkkkkkkkkkkkJJkJkkj::jkkkkkjjjjBkkkkkkkkBkkkkkkJVkkkkkkkVkkkkkkkJJBkkkkJJBkkkkkkkkkkkkVkkJkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkjjjjjjjjjj::jjjkkjjjjjjjjjjjjjkkkkkkkJBkBBkBVJkkkkJkkkkkkkkJkJkkkJkkkkkkBkBkJJkVkkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkkkkkkkkkkkkkkjjjjjjjjjj::jjjjjjjjjjjjjjjjjjJJJJkkJkkkkkJkkkVkkkkkkkJkkVJkBkkkkkJJkkVkJJkkkkkkjjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkJkkkkkkkJJkBkkkkJJJJkkJJkJkkkkkkkkkkkkkkkkkBJJBkkkkkkk::jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkJJJBkkJkkkJkkkkkkkkJJkJkkkkkkkkkkkkkkkkkkJJkkJkkVkkkJ::jjjjjjjj.....jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHJkJkkkkkBkkkkkVkkkBJJkJkJkVkkkkkkkkkkkkkkkkkkkBkkkkkkkkkkk::jjjjjjj.....jjjBkJVkJJkkRJVkkkkJkkJJkkBkkkkkkkkkkJJBkkBkJkkkkkJkJkkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkJJkkkkkJkJJkkkBkkkkkkJkJkkkkkkkkkkkkkkkkkkkjjjjjjjjjjjj::jjjjjjj.....jjjkkkJJkkkkRkRkJkkkkBkkJkkVkkJJkkkkBkkJkkkkkJBBBkJkkkkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkJkkkkkkJJJJkkkkkkkJkVkkkkkkkkkkkkkkkkkkkkkjjjjjjjjjjjjj::jjjjjj.....jjjkkJkkkkVRkkJRkkkkkkkkkJkkkkkkkJkkJkJkkkkkkkBkkkBkkkJHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHBkkBkkkkkJJJkkkkjjjjjjJBkkkkkkkkkkkkkkkkkkkkkkkkkVkBkkJkjjjj::jjjjjjjjjjjjjkJJkkkRBkJBRBkkkkkkkkkkkkkBJkjjjjjjkkJJkJkBkkkkkkJJkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkkkkkJJkkJkkkjjjjjjJkJkJkkkkkkkkkkkkkkkkkkkkJJkVkkkjjjjkjj::jjjjjjjjjjjjkkkkkkkBVJkkkkkkkkJJkkkJJJkkkjjjjjjJJkkkkJkkkkBkkkJJHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHJBJkkBkkkkkkkkkJjjjjjjkkkkkkkkkkkkkkkkkkkkkkkkkBkkkkkjjjjjkjjk::jjjjjjjjjjjBkJkkJkkkkkkkkkkkkJJVJkkkkkJBjjjjjjkkkkkkJkkJkkJkJVJHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkBkJJkkkkkkkJJJjjjjjjkkJkBJkkkkkkkkkkkkkkkkkkkJkkkVjjjjjJJjjkk:jjjjjjjjjjjkkkkkkJBJBkkkkJkkkBkkkkkkkkkkjjjjjjJBJkVkkkkkJJkkkkkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkkVJkBkkkkkkJjjjjjjkVkkkkkkkkkkkkkkkkkkkkkkkkkkJjjjjkJkkjjJk::kjjjjjJkkkJkkkkkkkJkkkkkkkkkJkVJkJkJJkkjjjjjjkkJkkkkkkjjjkBkJkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkJJkkkkkkJkkJkJjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkjjkVk::kjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjJJJkkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkkVkkkJkVkkBkVkJkjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkkkkBjjkkkk::kjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjkJkJkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkBVBkkBJkkkBkkkkkkBBkJkkkVJkJkkJkkkkkkkjjjjjjjjjjjjjjJkkkkkjjkkkk::kkkjjjjjjjjjjjjjjkkJkkkkkVkkkJJkkBBJkJkJkBkkkkkkkkkBkkkkkkkJHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkkkkkkVJJBBBkJJkkkkJkkkkJBkkkJkkBJkkkkJkJkBkJVkkBkJJkVkkjjkkkk::kkkkVkkkJkkJkBJkJkkkkBkJJJkkkJkkVkJkJkkkJkkkkJkkkkkkkkkJkkJkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkJBJkkkkBJJkVkJkJkkJJkkkkkJkBkJkkkBkkkkkkkkJkkkJkkkkJJkkBkkjjkkkk::kkkkkBkkkkkkkkkBJBkkJkkkkJBJkkkkJkkkkkJkkkkkkkkkkkkBkkkkBkkkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHJBkJBBkkJkkkkkkBJkkkkkJkkkJkJkkkkJBkkJkkkkkkkJJkkVkBJkkkkVjjjkJkk::kkkkkJkkkkBJJkkBkkkJkkkkkkJkkkJkJkkJkkkBJkJJkkkkkkkkkkkkBVkkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHkkkkJkBJkkkkJkkJkJVJkJkkJJkkJkkBkkkVkkkkkkkkkkkkJkkkkJkkkBjjjkkJk::kkkkkJkkBkkkVBkkVkkkkkkJBkkkBkkBkkkkBkkkkkJkJkkJkJkkJkkBkkkkHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............::............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............::............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............::............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............::............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......PPPPPPPPPP:PPPPPP......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......PPPPPPPPPP:PPPPPP......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......PPP....PP:PPP.........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......PPP....PP:PPP.........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......PPP....PP:PPP.........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......PPP....PP:PPP.........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......PPPPPPPPPP:PPPPPP......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......PPPPPPPPPP:PPPPPP......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......PPPPPPPPPP:PPPPPP......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......PPPPPPPPPP:PPPPPP......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......PPPPPPPPPP:PPPPPP......~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......PPPPPPPPPP:PPPPPP..====~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......PPPPPPPPPP:PPPPPP......~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......PPPPPPPPPP:PPPPPP......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......PPPPPPPPPP:PPPPPP......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......PPPPPPPPPP:PPPPPP......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......PPPPPPPPPP:PPPPPP......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............::............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............::............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............::............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................................::..................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................................::..................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................................::..................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................................::..................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................................::..................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................................::..................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................................::..................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.T.......................................::..................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................................::..................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................................::...............................................T..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................................::..................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................................::..................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...T.....................................::..............................................R...HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................................::..................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................................::..................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................................::................................................R.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..T......................................::..................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................................::..................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................................::..................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH....T............T.......................::................................................T.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH................................PPPPPPPPP::PPPPPPPPPP........................T...............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH................................PPPPPPPPP::PPPPPPPPPP........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............T................PPPPPPPPP::PPPPPPPPPP..............T............T....T.......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............T................PPPPPPPPP::PPPPPPPPPP.....................T...........T......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..T.............................PPPPPPPPP::PPPPPPPPPP............................TT....R.....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........:......................PPPPPPPPP::PPPPPPPPPP........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::::::::::::::::::............PPPPPPPPP::PPPPPPPPPP............::::::::::::::::::::::::::..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::::::::::::::::::............PPPPPPPPP::PPPPPPPPPP............::::::::::::::::::::::::::..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH................................PPPPPPPPP::PPPPPPPP::........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..T....TT.T.....................PPPPPPPPP::PPPPPPPP::.............TT...T.T....TTT...T.T.T....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.T.TRTTT..T.T..T................PPPPPPPPP::PPPPPPPP::.............T..T.T..T..T....R.T.TT..T..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHT.T...T..........T..............PPPPPPPPP::PPPPPPPP::.............T..TTT....TT.TT....TT......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..TT.T....T...T.T...............PPPPPPPPP::PPPPPPPP::...............TT......TT....TT...T..T..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......R....T...R................PPPPPPPPP::PPPPPPPP::.............T.TT......T....T..T..TTT...HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......T...T...TTTT.............PPPPPPPPP::PPPPPPPP::...............T.TTT...T.T...TT....TT...HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHT..TT...TT..TTTT................PPPPPPPPP::PPPPPPPP::.............TT..T..T....T.T.TTT....TT..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...T.T..T.TT.TT.TT..............PPPPPPPPP::PPPPPPPP::.............T..TTT....T...TT...T..TTT..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHT..T.TTTT.T.T...T..................................::................T....TTT....T.T......TT.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..T.T.T.T.T.TT.....................................::...............T.TTT....TRTT.T..T.......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHT.T.T..TT.T.TT.....................................::................TT..T..TTT...TT.T..TT...HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT...TTTTT..T.T.TT.................................::................T...TT....TTTT...T..T...HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..T.T..........T..T................................::...............RT..TT......TT.T..TTT....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...TTTTTRT....T....................................::.............TTTT.T...........T...TTTT..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHTT.TT....T.T..T..T.................................::.............T...T.T.TTTTT..T..T.T.T.T..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................................................::........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................................................::........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................................................::........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................................................::........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................................................::........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................................................::........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................................................::........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................................................::........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.::.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............................................::............................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............................................::............................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............................................::............................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............................................::............................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............................................::............................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPP.....PPPPPPPPPPPPPPPPPPPPP....P............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPP.....PPPPPPPPPPPPPPPPPPPPP....P............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPP.....PPPPPPPPPPPPPPPPPPPPP....P............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPP.....PPPPPPPPPPPPPPPPPPPPP....P............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPP......PPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPP......PPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPP......PPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPP......PPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPP......................PPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPP......................PPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPP......................PPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPP......................PPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPP......................PPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...........................................................................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPHPPPPPPPPPPHPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPHPPPPPHPPPPHPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPHHHHHPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPHHHHHPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPHPPPPPPPPPPPPPHPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPHPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPHPPPPPPHPPPPPPHPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPHHHHHPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPHHHHHPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPHPPPPPPPPPHPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPHPPPPPPPPPHPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPHHHHHPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPHHHHHPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH"
+ ],
+ "buildings": [
+  {
+   "id": "tavern",
+   "name": "The Gilded Flagon",
+   "kind": "tavern",
+   "x": 8,
+   "y": 13,
+   "w": 5,
+   "h": 4,
+   "roof": "#7a2e2a",
+   "door": [
+    10,
+    17
+   ]
+  },
+  {
+   "id": "store",
+   "name": "Mara's Goods",
+   "kind": "store",
+   "x": 24,
+   "y": 13,
+   "w": 5,
+   "h": 4,
+   "roof": "#2f5d6b",
+   "door": [
+    26,
+    17
+   ]
+  },
+  {
+   "id": "brewery",
+   "name": "Old Brewery",
+   "kind": "brewery",
+   "x": 8,
+   "y": 25,
+   "w": 5,
+   "h": 4,
+   "roof": "#5b4a2f",
+   "door": [
+    10,
+    29
+   ]
+  },
+  {
+   "id": "home",
+   "name": "Your Hall",
+   "kind": "home",
+   "x": 24,
+   "y": 25,
+   "w": 4,
+   "h": 3,
+   "roof": "#3e4a35",
+   "door": [
+    25,
+    28
+   ]
+  },
+  {
+   "id": "bakery",
+   "name": "The Rising Loaf Bakery",
+   "kind": "shop",
+   "x": 8,
+   "y": 35,
+   "w": 5,
+   "h": 3,
+   "roof": "#a0683a",
+   "door": [
+    10,
+    38
+   ]
+  },
+  {
+   "id": "glens_smithy",
+   "name": "Glen's Smithy",
+   "kind": "shop",
+   "x": 13,
+   "y": 35,
+   "w": 4,
+   "h": 3,
+   "roof": "#5a3a2f",
+   "door": [
+    14,
+    38
+   ]
+  },
+  {
+   "id": "sams_weapons",
+   "name": "Sam's Weapons",
+   "kind": "blacksmith",
+   "x": 20,
+   "y": 35,
+   "w": 4,
+   "h": 3,
+   "roof": "#6a2f2f",
+   "door": [
+    21,
+    38
+   ]
+  },
+  {
+   "id": "igors_armor",
+   "name": "Igor's Armor",
+   "kind": "blacksmith",
+   "x": 26,
+   "y": 35,
+   "w": 4,
+   "h": 3,
+   "roof": "#3f4a5a",
+   "door": [
+    27,
+    38
+   ]
+  },
+  {
+   "id": "saltby_market",
+   "name": "Saltby Market",
+   "kind": "shop",
+   "x": 82,
+   "y": 14,
+   "w": 5,
+   "h": 4,
+   "roof": "#2f6b5d",
+   "door": [
+    84,
+    18
+   ]
+  },
+  {
+   "id": "saltby_fish",
+   "name": "Calderon's Fish Market",
+   "kind": "shop",
+   "x": 89,
+   "y": 14,
+   "w": 4,
+   "h": 4,
+   "roof": "#3f7a86",
+   "door": [
+    90,
+    18
+   ]
+  },
+  {
+   "id": "wayfinders",
+   "name": "The Wayfinders' Lodge",
+   "kind": "guild",
+   "guild": "wayfinders",
+   "x": 96,
+   "y": 14,
+   "w": 4,
+   "h": 4,
+   "roof": "#6b5a2f",
+   "door": [
+    97,
+    18
+   ],
+   "keeper": "Ines Calloway",
+   "lines": [
+    "The Wayfinders chart roads other people fear. Three roads on the map is enough for a charter.",
+    "Wren used to hold the ledger on that wall. Nobody has moved it."
+   ]
+  },
+  {
+   "id": "saltby_tavern",
+   "name": "The Briny Cup",
+   "kind": "shop",
+   "x": 103,
+   "y": 14,
+   "w": 5,
+   "h": 4,
+   "roof": "#6b3a5d",
+   "door": [
+    105,
+    18
+   ]
+  },
+  {
+   "id": "saltby_baths",
+   "name": "Tidewater Baths",
+   "kind": "shop",
+   "x": 111,
+   "y": 14,
+   "w": 4,
+   "h": 3,
+   "roof": "#3f7a7a",
+   "door": [
+    112,
+    17
+   ]
+  },
+  {
+   "id": "twinfangs",
+   "name": "Twin Fangs Hall",
+   "kind": "guild",
+   "guild": "twinfangs",
+   "x": 83,
+   "y": 26,
+   "w": 5,
+   "h": 4,
+   "roof": "#7a2f3f",
+   "door": [
+    85,
+    30
+   ],
+   "keeper": "Kaia Marlowe",
+   "lines": [
+    "Dual blades hang on every wall. Kaia sizes up every visitor before saying hello.",
+    "Fast, dirty fighting learned on the docks. Sign the book and mind the floor, it is slippery."
+   ]
+  },
+  {
+   "id": "harborwatch",
+   "name": "Harbor Watch",
+   "kind": "shop",
+   "x": 98,
+   "y": 26,
+   "w": 4,
+   "h": 3,
+   "roof": "#3f4a6b",
+   "door": [
+    99,
+    29
+   ],
+   "keeper": "Tamsin Wells"
+  },
+  {
+   "id": "saltby_forge",
+   "name": "Tidewell Forge",
+   "kind": "blacksmith",
+   "x": 90,
+   "y": 26,
+   "w": 4,
+   "h": 3,
+   "roof": "#5a3a2f",
+   "door": [
+    91,
+    29
+   ]
+  },
+  {
+   "id": "rochefort",
+   "name": "Rochefort Warehouse",
+   "kind": "hall",
+   "x": 105,
+   "y": 26,
+   "w": 4,
+   "h": 3,
+   "roof": "#5a4a3a",
+   "door": [
+    106,
+    29
+   ],
+   "keeper": "Bastien Rochefort",
+   "lines": [
+    "My deed for this warehouse is older than the dock records. Nobody has ever made that argument stick.",
+    "I sell lots to people who plan to stay. Look for the signposts, or open your Construction menu inside Saltby.",
+    "No charter needed here. I answer to nobody's guild."
+   ]
+  },
+  {
+   "id": "cairn_stonebound",
+   "name": "The Stonebound",
+   "kind": "guild",
+   "guild": "stonebound",
+   "x": 72,
+   "y": 52,
+   "w": 5,
+   "h": 4,
+   "roof": "#5a5f66",
+   "door": [
+    74,
+    56
+   ],
+   "keeper": "Orrin Slate",
+   "lines": [
+    "Stone, mortar and a ledger of every plot in Cairn. The Stonebound build roads, houses and bridges.",
+    "A scale model of the Emberwell bridge sits on the table. Orrin built the real one."
+   ]
+  },
+  {
+   "id": "cairn_yard",
+   "name": "Stonebound Yard",
+   "kind": "shop",
+   "x": 79,
+   "y": 52,
+   "w": 4,
+   "h": 4,
+   "roof": "#7a6a4a",
+   "door": [
+    80,
+    56
+   ]
+  },
+  {
+   "id": "cairn_inn",
+   "name": "The Deep Seam Inn",
+   "kind": "shop",
+   "x": 85,
+   "y": 52,
+   "w": 5,
+   "h": 4,
+   "roof": "#7a4a2f",
+   "door": [
+    87,
+    56
+   ]
+  },
+  {
+   "id": "cairn_redaxe",
+   "name": "The Red Axe",
+   "kind": "guild",
+   "guild": "redaxe",
+   "x": 97,
+   "y": 52,
+   "w": 5,
+   "h": 4,
+   "roof": "#8a2f2a",
+   "door": [
+    99,
+    56
+   ],
+   "keeper": "Tova Grimsdottir",
+   "lines": [
+    "Axes everywhere, from felling axes to a cracked miner's pick with a red handle. Nobody touches the one over the door.",
+    "Tova says it felled a Gloomwild beast with one swing. The scar on the doorframe is the evidence."
+   ]
+  },
+  {
+   "id": "cairn_canteen",
+   "name": "Copperpot Canteen",
+   "kind": "shop",
+   "x": 104,
+   "y": 52,
+   "w": 5,
+   "h": 4,
+   "roof": "#b86a2a",
+   "door": [
+    106,
+    56
+   ]
+  },
+  {
+   "id": "cairn_dorm",
+   "name": "Stonebound Dormitory",
+   "kind": "shop",
+   "x": 111,
+   "y": 52,
+   "w": 5,
+   "h": 4,
+   "roof": "#5a5f66",
+   "door": [
+    113,
+    56
+   ]
+  },
+  {
+   "id": "cairn_tools",
+   "name": "Second Edge Tools",
+   "kind": "shop",
+   "x": 76,
+   "y": 67,
+   "w": 4,
+   "h": 4,
+   "roof": "#3f5a6b",
+   "door": [
+    77,
+    71
+   ]
+  },
+  {
+   "id": "cairn_hive",
+   "name": "Kettering Hives",
+   "kind": "shop",
+   "x": 83,
+   "y": 67,
+   "w": 4,
+   "h": 4,
+   "roof": "#c9a02a",
+   "door": [
+    84,
+    71
+   ]
+  },
+  {
+   "id": "cairn_forge",
+   "name": "Deepfire Forge",
+   "kind": "blacksmith",
+   "x": 89,
+   "y": 67,
+   "w": 4,
+   "h": 4,
+   "roof": "#5a2f2a",
+   "door": [
+    90,
+    71
+   ]
+  },
+  {
+   "id": "cairn_shafthouse",
+   "name": "Mine Gate",
+   "kind": "hall",
+   "x": 97,
+   "y": 67,
+   "w": 5,
+   "h": 4,
+   "roof": "#4a4a52",
+   "door": [
+    99,
+    71
+   ],
+   "keeper": "Edric Stone",
+   "lines": [
+    "The lower seams are sealed. Gorran braces the upper tunnels every dawn, and nobody goes below on his word alone.",
+    "A board lists the shifts. One line in Esther Flint's hand says: ask about the old seam."
+   ]
+  },
+  {
+   "id": "marisol_inn",
+   "name": "The Low Tide Inn",
+   "kind": "shop",
+   "x": 143,
+   "y": 51,
+   "w": 5,
+   "h": 4,
+   "roof": "#2f7a8a",
+   "door": [
+    145,
+    55
+   ]
+  },
+  {
+   "id": "riddim_hall",
+   "name": "Riddim Hall",
+   "kind": "guild",
+   "guild": "ska_bards",
+   "x": 150,
+   "y": 51,
+   "w": 6,
+   "h": 4,
+   "roof": "#c9402a",
+   "door": [
+    152,
+    55
+   ],
+   "keeper": "Maribel Riddim",
+   "lines": [
+    "Horns, guitars and a washboard hang on every wall. The floor is worn smooth from dancing.",
+    "A sign says: Ska is the sound of everybody being allowed to be late, together."
+   ]
+  },
+  {
+   "id": "marisol_forge",
+   "name": "Saltglass Smithy",
+   "kind": "blacksmith",
+   "x": 157,
+   "y": 51,
+   "w": 4,
+   "h": 4,
+   "roof": "#6a3a2f",
+   "door": [
+    158,
+    55
+   ]
+  },
+  {
+   "id": "brisa_stage",
+   "name": "Brisa Bandstand",
+   "kind": "hall",
+   "x": 147,
+   "y": 8,
+   "w": 5,
+   "h": 4,
+   "roof": "#d9a933",
+   "door": [
+    149,
+    12
+   ],
+   "keeper": "Sunny Pellegrin",
+   "lines": [
+    "A little island with a big stage. Coconut shells hang from the rafters as chimes.",
+    "Sunny plays here every morning, and every afternoon when the tide lets her."
+   ]
+  },
+  {
+   "id": "coral_hut",
+   "name": "Tobias's Tide Hut",
+   "kind": "hall",
+   "x": 173,
+   "y": 25,
+   "w": 4,
+   "h": 3,
+   "roof": "#5a6a5a",
+   "door": [
+    174,
+    28
+   ],
+   "keeper": "Tobias Brine",
+   "lines": [
+    "Lobster pots, an old accordion, and a lamp that has not gone out in nine years.",
+    "A note: 'If the sea goes quiet, stay in. The quiet is not for you.'"
+   ]
+  },
+  {
+   "id": "gloom_outpost",
+   "name": "The Research Outpost",
+   "kind": "shop",
+   "x": 104,
+   "y": 90,
+   "w": 5,
+   "h": 4,
+   "roof": "#5c6b3a",
+   "door": [
+    106,
+    94
+   ]
+  },
+  {
+   "id": "gloom_hut",
+   "name": "Fern's Hut",
+   "kind": "shop",
+   "x": 101,
+   "y": 128,
+   "w": 5,
+   "h": 4,
+   "roof": "#3f6b55",
+   "door": [
+    103,
+    132
+   ]
+  },
+  {
+   "id": "gateway_inn",
+   "name": "The Last Lantern",
+   "kind": "shop",
+   "x": 86,
+   "y": 156,
+   "w": 5,
+   "h": 4,
+   "roof": "#8a5a2f",
+   "door": [
+    88,
+    160
+   ]
+  },
+  {
+   "id": "gateway_forge",
+   "name": "Gatehouse Armory",
+   "kind": "blacksmith",
+   "x": 104,
+   "y": 156,
+   "w": 4,
+   "h": 4,
+   "roof": "#4a4f5a",
+   "door": [
+    105,
+    160
+   ]
+  },
+  {
+   "id": "tidelove_blades",
+   "name": "Tidelove Blades",
+   "kind": "blacksmith",
+   "x": 94,
+   "y": 156,
+   "w": 4,
+   "h": 4,
+   "roof": "#1f4a7a",
+   "door": [
+    95,
+    160
+   ]
+  },
+  {
+   "id": "aldermark_gate",
+   "name": "The Aldermark Gate",
+   "kind": "hall",
+   "x": 92,
+   "y": 171,
+   "w": 16,
+   "h": 4,
+   "roof": "#6a6f7a",
+   "door": [
+    100,
+    175
+   ],
+   "keeper": "Captain Marguerite Voss",
+   "lines": [
+    "Beyond this gate lies Aldermark, the first kingdom. The gate is closed for now. To be continued.",
+    "The road went quiet the day the Rot Mother woke. Whoever calms her will be the first through when it opens."
+   ],
+   "openFlag": "aldermarkOpen",
+   "openLines": [
+    "The gate stands open. Go through, and mind the king's road: it runs south to Fort Dunmore.",
+    "House {house} is on the rolls now. In Aldermark, that is worth more than a sword."
+   ]
+  },
+  {
+   "id": "dunmore_inn",
+   "name": "The Sleepless Hearth",
+   "kind": "shop",
+   "x": 82,
+   "y": 200,
+   "w": 5,
+   "h": 4,
+   "roof": "#7a4a2a",
+   "door": [
+    84,
+    204
+   ]
+  },
+  {
+   "id": "dunmore_forge",
+   "name": "Dunmore Forge",
+   "kind": "blacksmith",
+   "x": 112,
+   "y": 200,
+   "w": 4,
+   "h": 4,
+   "roof": "#4a4f5a",
+   "door": [
+    113,
+    204
+   ]
+  },
+  {
+   "id": "alder_archive",
+   "name": "The Alder Archive",
+   "kind": "hall",
+   "x": 64,
+   "y": 198,
+   "w": 8,
+   "h": 4,
+   "roof": "#4a5a7a",
+   "door": [
+    67,
+    202
+   ],
+   "keeper": "The Alder Archive",
+   "lines": [
+    "A plaque by the door: Every crest ever made is kept within. House Ashcombe, honest keepers. Speak with Benedict Ashcombe outside.",
+    "Your house is entered on the rolls here, in plain ink."
+   ]
+  },
+  {
+   "id": "dunmore_ward",
+   "name": "The Dunmore Wardhouse",
+   "kind": "hall",
+   "x": 92,
+   "y": 215,
+   "w": 16,
+   "h": 4,
+   "roof": "#5a5f6a",
+   "door": [
+    100,
+    219
+   ],
+   "keeper": "Warden Isaura Dunmore",
+   "lines": [
+    "Fort Dunmore holds the border for the king. Welcome to Aldermark.",
+    "My family does not sleep more than an hour a night, so the fort has never once been caught off guard. We do not recommend it.",
+    "The king's road south leads to Kingsreach, the capital. The road is open, and the king receives those the Marches speak well of."
+   ]
+  },
+  {
+   "id": "hartfield_barn",
+   "name": "Hartfield Ranch",
+   "kind": "hall",
+   "x": 63,
+   "y": 181,
+   "w": 6,
+   "h": 4,
+   "roof": "#8a4a3a",
+   "door": [
+    65,
+    185
+   ],
+   "keeper": "Ranch hand",
+   "lines": [
+    "Hartfield Ranch keeps sheep, cows, horses and goats. Walk up to one on your own land and tend it once a day.",
+    "Own a plot first. The Royal Market in Kingsreach buys wool, milk and the rest."
+   ]
+  },
+  {
+   "id": "ashcombe_farmhouse",
+   "name": "Ashcombe Fields",
+   "kind": "hall",
+   "x": 106,
+   "y": 181,
+   "w": 5,
+   "h": 4,
+   "roof": "#7a6a3a",
+   "door": [
+    108,
+    185
+   ],
+   "keeper": "Farmhand",
+   "lines": [
+    "Hens, roosters, ducks and pigs live in the Ashcombe Fields. Eggs, feathers and the odd truffle, if you own land and come by daily.",
+    "The woods to the south are the Wardwood. Deer, rabbits, foxes, minks and skunks live there, and you may hunt them."
+   ]
+  },
+  {
+   "id": "kingsreach_inn",
+   "name": "The Crowned Stag",
+   "kind": "shop",
+   "x": 96,
+   "y": 240,
+   "w": 5,
+   "h": 4,
+   "roof": "#7a3a2a",
+   "door": [
+    98,
+    244
+   ]
+  },
+  {
+   "id": "kingsreach_forge",
+   "name": "Oathbound Smithy",
+   "kind": "blacksmith",
+   "x": 122,
+   "y": 240,
+   "w": 4,
+   "h": 4,
+   "roof": "#4a4f5a",
+   "door": [
+    123,
+    244
+   ]
+  },
+  {
+   "id": "kingsreach_market",
+   "name": "The Royal Market",
+   "kind": "shop",
+   "x": 96,
+   "y": 252,
+   "w": 6,
+   "h": 4,
+   "roof": "#8a6a2f",
+   "door": [
+    99,
+    256
+   ]
+  },
+  {
+   "id": "oath_hall",
+   "name": "The Oathhall",
+   "kind": "hall",
+   "x": 66,
+   "y": 268,
+   "w": 8,
+   "h": 4,
+   "roof": "#4a5a8a",
+   "door": [
+    69,
+    272
+   ],
+   "keeper": "Galen Ashford",
+   "lines": [
+    "The Order of the Oath trains knights who are trusted by Aldermark. Speak with Galen Ashford outside.",
+    "Three trials: the drill, the duel and the oath ward. Then the king knights you himself."
+   ]
+  },
+  {
+   "id": "silver_edge",
+   "name": "The Silver Edge",
+   "kind": "hall",
+   "x": 136,
+   "y": 270,
+   "w": 8,
+   "h": 4,
+   "roof": "#8a909a",
+   "door": [
+    139,
+    274
+   ],
+   "keeper": "Valeria Stormcrest",
+   "lines": [
+    "The most respected sword school in the seven kingdoms. Duelists train here, and one of them will test you.",
+    "Odette Laine takes the duels. Valeria Stormcrest has never lost one."
+   ]
+  },
+  {
+   "id": "power_hall",
+   "name": "The Thunderhall",
+   "kind": "guild",
+   "guild": "power_metal_bards",
+   "x": 84,
+   "y": 244,
+   "w": 6,
+   "h": 4,
+   "roof": "#4a2a5a",
+   "door": [
+    86,
+    248
+   ],
+   "keeper": "Dagny Ironvoice",
+   "lines": [
+    "The Power Metal Bard Guild plays here. Join, then play Dagny a duet. Rowan Valcrest runs the Silver Lute Tournament from it."
+   ]
+  },
+  {
+   "id": "valcrest_keep",
+   "name": "The Valcrest Keep",
+   "kind": "hall",
+   "x": 99,
+   "y": 271,
+   "w": 22,
+   "h": 5,
+   "roof": "#5a4a7a",
+   "door": [
+    109,
+    276
+   ],
+   "keeper": "King Aldric Valcrest",
+   "lines": [
+    "The king receives those the Marches speak well of. Speak with him in the square when your name is known.",
+    "The Valcrest banner hangs over every door in Kingsreach. Below it, the people go about their day."
+   ]
+  }
+ ],
+ "pois": [
+  {
+   "id": "shrine",
+   "name": "Shrine of the First Mark",
+   "x": 58,
+   "y": 20,
+   "w": 2,
+   "h": 2
+  },
+  {
+   "id": "sunken_ship",
+   "name": "The Sunken Ship",
+   "x": 181,
+   "y": 58,
+   "w": 6,
+   "h": 3,
+   "water": true
+  }
+ ],
+ "markShrines": [
+  {
+   "id": "ms_frost",
+   "name": "Frost Mark Shrine",
+   "x": 52,
+   "y": 108,
+   "spell": "red.iceshot",
+   "tint": "#9fd8ff"
+  },
+  {
+   "id": "ms_tide",
+   "name": "Tide Mark Shrine",
+   "x": 136,
+   "y": 108,
+   "spell": "red.waterbarrier",
+   "tint": "#5fc8c0"
+  },
+  {
+   "id": "ms_storm",
+   "name": "Storm Mark Shrine",
+   "x": 52,
+   "y": 134,
+   "spell": "red.thunderclap",
+   "tint": "#ffe46a"
+  },
+  {
+   "id": "ms_steel",
+   "name": "Steel Mark Shrine",
+   "x": 140,
+   "y": 134,
+   "spell": "red.steelclaw",
+   "tint": "#c9d2da"
+  }
+ ],
+ "gates": [
+  {
+   "id": "aldermark_gate",
+   "name": "The Aldermark Gate",
+   "rect": [
+    84,
+    177,
+    112,
+    177
+   ],
+   "back": [
+    100,
+    176
+   ],
+   "flag": "aldermarkOpen",
+   "msg": "The gate is shut. Speak with Captain Voss at the gate."
+  }
+ ],
+ "tolls": [
+  {
+   "id": "gate_river",
+   "name": "The Gate Toll",
+   "rect": [
+    174,
+    80,
+    177,
+    80
+   ],
+   "gold": 15,
+   "minutes": 240
+  }
+ ],
+ "spore": [
+  [
+   34,
+   101,
+   160,
+   143
+  ]
+ ],
+ "dungeons": [
+  {
+   "id": "drowned_quay",
+   "name": "The Drowned Quay",
+   "entrance": [
+    85,
+    37
+   ],
+   "enter": [
+    15,
+    303
+   ],
+   "exit": [
+    15,
+    304
+   ],
+   "arena": [
+    19,
+    285,
+    38,
+    295
+   ],
+   "bossAt": [
+    29,
+    289
+   ],
+   "arenaDoor": [
+    26,
+    295
+   ],
+   "origin": [
+    10,
+    284
+   ],
+   "torches": [
+    [
+     13,
+     299
+    ],
+    [
+     18,
+     299
+    ],
+    [
+     13,
+     303
+    ],
+    [
+     18,
+     303
+    ],
+    [
+     22,
+     301
+    ],
+    [
+     26,
+     299
+    ],
+    [
+     26,
+     294
+    ],
+    [
+     20,
+     287
+    ],
+    [
+     37,
+     287
+    ],
+    [
+     20,
+     294
+    ],
+    [
+     37,
+     294
+    ]
+   ],
+   "traps": [],
+   "lava": [],
+   "valve": null,
+   "pillarGlyphs": [],
+   "chest": [
+    36,
+    286
+   ]
+  },
+  {
+   "id": "bleak_stone_barrow",
+   "name": "The Bleak-Stone Barrow",
+   "entrance": [
+    74,
+    39
+   ],
+   "enter": [
+    15,
+    327
+   ],
+   "exit": [
+    15,
+    328
+   ],
+   "arena": [
+    19,
+    309,
+    38,
+    319
+   ],
+   "bossAt": [
+    29,
+    313
+   ],
+   "arenaDoor": [
+    26,
+    319
+   ],
+   "origin": [
+    10,
+    308
+   ],
+   "torches": [
+    [
+     13,
+     323
+    ],
+    [
+     18,
+     323
+    ],
+    [
+     13,
+     327
+    ],
+    [
+     18,
+     327
+    ],
+    [
+     22,
+     325
+    ],
+    [
+     24,
+     320
+    ],
+    [
+     28,
+     320
+    ],
+    [
+     20,
+     311
+    ],
+    [
+     37,
+     311
+    ],
+    [
+     20,
+     318
+    ],
+    [
+     37,
+     318
+    ]
+   ],
+   "traps": [
+    {
+     "kind": "blade",
+     "x": 26,
+     "y": 322,
+     "axis": "x",
+     "range": 1,
+     "ms": 1900,
+     "dmg": 3
+    },
+    {
+     "kind": "blade",
+     "x": 26,
+     "y": 320,
+     "axis": "x",
+     "range": 1,
+     "ms": 1500,
+     "dmg": 3
+    },
+    {
+     "kind": "blade",
+     "x": 26,
+     "y": 317,
+     "axis": "x",
+     "range": 1,
+     "ms": 1700,
+     "dmg": 3
+    }
+   ],
+   "lava": [],
+   "valve": null,
+   "pillarGlyphs": [
+    [
+     22,
+     311
+    ],
+    [
+     22,
+     317
+    ],
+    [
+     36,
+     311
+    ],
+    [
+     36,
+     317
+    ]
+   ],
+   "chest": [
+    36,
+    310
+   ]
+  },
+  {
+   "id": "cinder_cavern",
+   "name": "The Cinder Cavern",
+   "entrance": [
+    40,
+    17
+   ],
+   "enter": [
+    15,
+    351
+   ],
+   "exit": [
+    15,
+    352
+   ],
+   "arena": [
+    19,
+    333,
+    38,
+    343
+   ],
+   "bossAt": [
+    29,
+    337
+   ],
+   "arenaDoor": [
+    26,
+    343
+   ],
+   "origin": [
+    10,
+    332
+   ],
+   "torches": [
+    [
+     13,
+     347
+    ],
+    [
+     18,
+     347
+    ],
+    [
+     13,
+     351
+    ],
+    [
+     18,
+     351
+    ],
+    [
+     22,
+     349
+    ],
+    [
+     24,
+     343
+    ],
+    [
+     28,
+     343
+    ],
+    [
+     20,
+     335
+    ],
+    [
+     37,
+     335
+    ],
+    [
+     20,
+     342
+    ],
+    [
+     37,
+     342
+    ]
+   ],
+   "traps": [],
+   "lava": [
+    [
+     25,
+     344,
+     27,
+     346
+    ],
+    [
+     20,
+     338,
+     22,
+     339
+    ],
+    [
+     36,
+     338,
+     38,
+     339
+    ]
+   ],
+   "valve": [
+    17,
+    348
+   ],
+   "pillarGlyphs": [],
+   "chest": [
+    36,
+    334
+   ]
+  }
+ ],
+ "caves": [
+  {
+   "id": "serpent_cave",
+   "name": "The Sea Cave",
+   "x": 188,
+   "y": 8,
+   "w": 2,
+   "h": 2,
+   "mouth": [
+    189,
+    11
+   ]
+  },
+  {
+   "id": "troll_cave",
+   "name": "The Troll's Cave",
+   "x": 90,
+   "y": 45,
+   "w": 2,
+   "h": 2,
+   "mouth": [
+    92,
+    46
+   ]
+  },
+  {
+   "id": "fang_den",
+   "name": "The Fang Den",
+   "x": 32,
+   "y": 98,
+   "w": 2,
+   "h": 2,
+   "mouth": [
+    34,
+    99
+   ]
+  },
+  {
+   "id": "bear_hollow",
+   "name": "Bear Hollow",
+   "x": 161,
+   "y": 98,
+   "w": 2,
+   "h": 2,
+   "mouth": [
+    160,
+    99
+   ]
+  },
+  {
+   "id": "canopy_crag",
+   "name": "Canopy Crag",
+   "x": 66,
+   "y": 78,
+   "w": 2,
+   "h": 2,
+   "mouth": [
+    67,
+    80
+   ]
+  },
+  {
+   "id": "glade_gate",
+   "name": "Glade Gate",
+   "x": 32,
+   "y": 124,
+   "w": 2,
+   "h": 2,
+   "mouth": [
+    34,
+    125
+   ]
+  },
+  {
+   "id": "mossback_rock",
+   "name": "Mossback Rock",
+   "x": 161,
+   "y": 126,
+   "w": 2,
+   "h": 2,
+   "mouth": [
+    160,
+    127
+   ]
+  },
+  {
+   "id": "silk_hollow",
+   "name": "Silk Hollow",
+   "x": 92,
+   "y": 144,
+   "w": 2,
+   "h": 2,
+   "mouth": [
+    93,
+    143
+   ]
+  }
+ ],
+ "chests": [
+  {
+   "id": "ch_emberwell_1",
+   "x": 11,
+   "y": 10
+  },
+  {
+   "id": "ch_emberwell_2",
+   "x": 22,
+   "y": 28
+  },
+  {
+   "id": "ch_saltby_1",
+   "x": 84,
+   "y": 12
+  },
+  {
+   "id": "ch_saltby_2",
+   "x": 105,
+   "y": 24
+  },
+  {
+   "id": "ch_cairn_1",
+   "x": 73,
+   "y": 59
+  },
+  {
+   "id": "ch_cairn_2",
+   "x": 115,
+   "y": 63
+  },
+  {
+   "id": "ch_brisa_1",
+   "x": 143,
+   "y": 12
+  },
+  {
+   "id": "ch_brisa_2",
+   "x": 156,
+   "y": 10
+  },
+  {
+   "id": "ch_brisa_3",
+   "x": 152,
+   "y": 16
+  },
+  {
+   "id": "ch_brisa_4",
+   "x": 145,
+   "y": 15
+  },
+  {
+   "id": "ch_coral_1",
+   "x": 170,
+   "y": 29
+  },
+  {
+   "id": "ch_coral_2",
+   "x": 182,
+   "y": 27
+  },
+  {
+   "id": "ch_coral_3",
+   "x": 177,
+   "y": 31
+  },
+  {
+   "id": "ch_coral_4",
+   "x": 178,
+   "y": 25
+  },
+  {
+   "id": "ch_marisol_1",
+   "x": 150,
+   "y": 49
+  },
+  {
+   "id": "ch_marisol_2",
+   "x": 145,
+   "y": 60
+  },
+  {
+   "id": "ch_marisol_3",
+   "x": 162,
+   "y": 57
+  },
+  {
+   "id": "ch_marisol_4",
+   "x": 157,
+   "y": 62
+  },
+  {
+   "id": "ch_gloom_1",
+   "x": 60,
+   "y": 86
+  },
+  {
+   "id": "ch_gloom_2",
+   "x": 128,
+   "y": 90
+  },
+  {
+   "id": "ch_gloom_3",
+   "x": 76,
+   "y": 106
+  },
+  {
+   "id": "ch_gloom_4",
+   "x": 114,
+   "y": 104
+  },
+  {
+   "id": "ch_gloom_5",
+   "x": 58,
+   "y": 122
+  },
+  {
+   "id": "ch_gloom_6",
+   "x": 130,
+   "y": 122
+  },
+  {
+   "id": "ch_gloom_7",
+   "x": 74,
+   "y": 138
+  },
+  {
+   "id": "ch_gloom_8",
+   "x": 116,
+   "y": 138
+  }
+ ],
+ "caches": [
+  {
+   "id": "cache_tova",
+   "name": "Mine rubble",
+   "x": 102,
+   "y": 72
+  },
+  {
+   "id": "cache_orrin",
+   "name": "Old hillside site",
+   "x": 72,
+   "y": 71
+  },
+  {
+   "id": "cache_ines",
+   "name": "Harbor overlook post",
+   "x": 116,
+   "y": 12
+  },
+  {
+   "id": "cache_kaia",
+   "name": "East dock edge",
+   "x": 116,
+   "y": 22
+  }
+ ],
+ "fires": [
+  [
+   69,
+   22
+  ],
+  [
+   94,
+   87
+  ],
+  [
+   94,
+   120
+  ],
+  [
+   110,
+   93
+  ],
+  [
+   107,
+   134
+  ],
+  [
+   100,
+   158
+  ],
+  [
+   100,
+   206
+  ],
+  [
+   109,
+   250
+  ]
+ ],
+ "tents": [
+  {
+   "x": 65,
+   "y": 17,
+   "w": 3,
+   "h": 2,
+   "color": "#7a3f2a"
+  },
+  {
+   "x": 72,
+   "y": 17,
+   "w": 3,
+   "h": 2,
+   "color": "#3f5a7a"
+  },
+  {
+   "x": 89,
+   "y": 83,
+   "w": 3,
+   "h": 2,
+   "color": "#3f5a43"
+  },
+  {
+   "x": 97,
+   "y": 83,
+   "w": 3,
+   "h": 2,
+   "color": "#5a3f2a"
+  },
+  {
+   "x": 89,
+   "y": 117,
+   "w": 3,
+   "h": 2,
+   "color": "#3f5a43"
+  },
+  {
+   "x": 97,
+   "y": 117,
+   "w": 3,
+   "h": 2,
+   "color": "#5a3f2a"
+  }
+ ],
+ "places": [
+  {
+   "id": "emberwell",
+   "name": "Emberwell",
+   "rect": [
+    6,
+    3,
+    31,
+    33
+   ]
+  },
+  {
+   "id": "camp",
+   "name": "Wayfarers' Rest",
+   "rect": [
+    64,
+    15,
+    77,
+    27
+   ]
+  },
+  {
+   "id": "saltby",
+   "name": "Saltby",
+   "rect": [
+    81,
+    9,
+    117,
+    33
+   ]
+  },
+  {
+   "id": "cairn",
+   "name": "Cairn",
+   "rect": [
+    70,
+    50,
+    118,
+    74
+   ]
+  },
+  {
+   "id": "isla_brisa",
+   "name": "Isla Brisa",
+   "rect": [
+    139,
+    5,
+    161,
+    19
+   ]
+  },
+  {
+   "id": "cayo_coral",
+   "name": "Cayo Coral",
+   "rect": [
+    166,
+    22,
+    186,
+    34
+   ]
+  },
+  {
+   "id": "port_marisol",
+   "name": "Port Marisol",
+   "rect": [
+    137,
+    46,
+    167,
+    66
+   ]
+  },
+  {
+   "id": "gloom_edge_camp",
+   "name": "Edge Camp",
+   "rect": [
+    88,
+    82,
+    100,
+    89
+   ]
+  },
+  {
+   "id": "gloom_deep_camp",
+   "name": "Deep Camp",
+   "rect": [
+    88,
+    116,
+    100,
+    123
+   ]
+  },
+  {
+   "id": "gloom_outpost_yard",
+   "name": "The Research Outpost",
+   "rect": [
+    101,
+    87,
+    111,
+    97
+   ]
+  },
+  {
+   "id": "gloom_hut_yard",
+   "name": "Fern's Hut",
+   "rect": [
+    98,
+    125,
+    108,
+    135
+   ]
+  },
+  {
+   "id": "gateway",
+   "name": "Aldermark Gateway",
+   "rect": [
+    84,
+    150,
+    112,
+    177
+   ]
+  },
+  {
+   "id": "alder_archive",
+   "name": "The Alder Archive",
+   "rect": [
+    60,
+    196,
+    76,
+    210
+   ]
+  },
+  {
+   "id": "kingsreach",
+   "name": "Kingsreach",
+   "rect": [
+    64,
+    230,
+    154,
+    279
+   ]
+  },
+  {
+   "id": "fort_dunmore",
+   "name": "Fort Dunmore",
+   "rect": [
+    78,
+    196,
+    122,
+    220
+   ]
+  },
+  {
+   "id": "hartfield_ranch",
+   "name": "Hartfield Ranch",
+   "rect": [
+    62,
+    180,
+    95,
+    197
+   ]
+  },
+  {
+   "id": "ashcombe_fields",
+   "name": "Ashcombe Fields",
+   "rect": [
+    104,
+    180,
+    147,
+    197
+   ]
+  },
+  {
+   "id": "wardwood_west",
+   "name": "The Wardwood",
+   "rect": [
+    58,
+    207,
+    76,
+    221
+   ]
+  },
+  {
+   "id": "wardwood_east",
+   "name": "The Wardwood",
+   "rect": [
+    124,
+    207,
+    149,
+    221
+   ]
+  },
+  {
+   "id": "marches",
+   "name": "The Marches",
+   "rect": [
+    58,
+    178,
+    150,
+    222
+   ]
+  },
+  {
+   "id": "gloomwilds",
+   "name": "The Gloomwild",
+   "rect": [
+    34,
+    80,
+    160,
+    143
+   ],
+   "wild": true
+  }
+ ],
+ "docks": [
+  {
+   "id": "saltby_pier",
+   "name": "Saltby Pier",
+   "rect": [
+    117,
+    21,
+    131,
+    21
+   ],
+   "launch": [
+    133,
+    21
+   ]
+  },
+  {
+   "id": "marisol_dock",
+   "name": "Port Marisol Dock",
+   "rect": [
+    134,
+    56,
+    140,
+    56
+   ],
+   "launch": [
+    133,
+    56
+   ]
+  },
+  {
+   "id": "gateway_dock",
+   "name": "Gateway Dock",
+   "rect": [
+    109,
+    165,
+    112,
+    165
+   ],
+   "launch": [
+    113,
+    165
+   ]
+  }
+ ],
+ "sea": {
+  "serpent_cave": {
+   "x": 188,
+   "y": 8,
+   "w": 2,
+   "h": 2,
+   "mouth": [
+    189,
+    11
+   ]
+  },
+  "sunken_ship": {
+   "x": 181,
+   "y": 58,
+   "w": 6,
+   "h": 3,
+   "center": [
+    184,
+    60
+   ]
+  },
+  "lagoon": [
+   162,
+   34,
+   190,
+   46
+  ]
+ },
+ "lamps": [
+  [
+   13,
+   19
+  ],
+  [
+   23,
+   19
+  ],
+  [
+   13,
+   23
+  ],
+  [
+   23,
+   23
+  ],
+  [
+   10,
+   18
+  ],
+  [
+   26,
+   18
+  ],
+  [
+   11,
+   29
+  ],
+  [
+   26,
+   28
+  ],
+  [
+   90,
+   19
+  ],
+  [
+   98,
+   19
+  ],
+  [
+   90,
+   23
+  ],
+  [
+   98,
+   23
+  ],
+  [
+   84,
+   19
+  ],
+  [
+   90,
+   19
+  ],
+  [
+   97,
+   19
+  ],
+  [
+   105,
+   19
+  ],
+  [
+   112,
+   18
+  ],
+  [
+   85,
+   31
+  ],
+  [
+   99,
+   30
+  ],
+  [
+   106,
+   30
+  ],
+  [
+   114,
+   21
+  ],
+  [
+   94,
+   34
+  ],
+  [
+   94,
+   51
+  ],
+  [
+   74,
+   57
+  ],
+  [
+   80,
+   57
+  ],
+  [
+   87,
+   57
+  ],
+  [
+   99,
+   57
+  ],
+  [
+   106,
+   57
+  ],
+  [
+   113,
+   57
+  ],
+  [
+   88,
+   57
+  ],
+  [
+   100,
+   57
+  ],
+  [
+   77,
+   72
+  ],
+  [
+   84,
+   72
+  ],
+  [
+   99,
+   72
+  ],
+  [
+   104,
+   95
+  ],
+  [
+   108,
+   95
+  ],
+  [
+   101,
+   133
+  ],
+  [
+   105,
+   133
+  ],
+  [
+   99,
+   131
+  ],
+  [
+   88,
+   161
+  ],
+  [
+   93,
+   160
+  ],
+  [
+   106,
+   161
+  ],
+  [
+   96,
+   166
+  ],
+  [
+   104,
+   166
+  ],
+  [
+   99,
+   154
+  ],
+  [
+   101,
+   154
+  ],
+  [
+   97,
+   174
+  ],
+  [
+   103,
+   174
+  ],
+  [
+   66,
+   203
+  ],
+  [
+   68,
+   203
+  ],
+  [
+   64,
+   206
+  ],
+  [
+   72,
+   206
+  ],
+  [
+   88,
+   205
+  ],
+  [
+   93,
+   202
+  ],
+  [
+   106,
+   202
+  ],
+  [
+   96,
+   210
+  ],
+  [
+   104,
+   210
+  ],
+  [
+   99,
+   198
+  ],
+  [
+   101,
+   198
+  ],
+  [
+   97,
+   214
+  ],
+  [
+   103,
+   214
+  ],
+  [
+   99,
+   180
+  ],
+  [
+   101,
+   190
+  ],
+  [
+   68,
+   273
+  ],
+  [
+   71,
+   273
+  ],
+  [
+   138,
+   275
+  ],
+  [
+   141,
+   275
+  ],
+  [
+   108,
+   232
+  ],
+  [
+   111,
+   232
+  ],
+  [
+   108,
+   238
+  ],
+  [
+   111,
+   238
+  ],
+  [
+   97,
+   246
+  ],
+  [
+   124,
+   246
+  ],
+  [
+   100,
+   258
+  ],
+  [
+   104,
+   262
+  ],
+  [
+   114,
+   262
+  ],
+  [
+   98,
+   270
+  ],
+  [
+   121,
+   270
+  ],
+  [
+   109,
+   268
+  ],
+  [
+   92,
+   252
+  ],
+  [
+   126,
+   252
+  ]
+ ],
+ "fauna": [
+  {
+   "zone": "hartfield",
+   "animal": "sheep",
+   "rect": [
+    64,
+    188,
+    94,
+    196
+   ],
+   "max": 5
+  },
+  {
+   "zone": "hartfield",
+   "animal": "cow",
+   "rect": [
+    64,
+    188,
+    94,
+    196
+   ],
+   "max": 4
+  },
+  {
+   "zone": "hartfield",
+   "animal": "horse",
+   "rect": [
+    64,
+    188,
+    94,
+    196
+   ],
+   "max": 2
+  },
+  {
+   "zone": "hartfield",
+   "animal": "goat",
+   "rect": [
+    64,
+    188,
+    94,
+    196
+   ],
+   "max": 3
+  },
+  {
+   "zone": "ashcombe",
+   "animal": "hen",
+   "rect": [
+    108,
+    188,
+    146,
+    196
+   ],
+   "max": 6
+  },
+  {
+   "zone": "ashcombe",
+   "animal": "rooster",
+   "rect": [
+    108,
+    188,
+    146,
+    196
+   ],
+   "max": 2
+  },
+  {
+   "zone": "ashcombe",
+   "animal": "duck",
+   "rect": [
+    108,
+    188,
+    146,
+    196
+   ],
+   "max": 4
+  },
+  {
+   "zone": "ashcombe",
+   "animal": "pig",
+   "rect": [
+    108,
+    188,
+    146,
+    196
+   ],
+   "max": 4
+  },
+  {
+   "zone": "wardwood_w",
+   "animal": "deer",
+   "rect": [
+    58,
+    207,
+    76,
+    221
+   ],
+   "max": 3
+  },
+  {
+   "zone": "wardwood_w",
+   "animal": "rabbit",
+   "rect": [
+    58,
+    207,
+    76,
+    221
+   ],
+   "max": 5
+  },
+  {
+   "zone": "wardwood_w",
+   "animal": "fox",
+   "rect": [
+    58,
+    207,
+    76,
+    221
+   ],
+   "max": 2
+  },
+  {
+   "zone": "wardwood_w",
+   "animal": "mink",
+   "rect": [
+    58,
+    207,
+    76,
+    221
+   ],
+   "max": 2
+  },
+  {
+   "zone": "wardwood_e",
+   "animal": "deer",
+   "rect": [
+    124,
+    207,
+    149,
+    221
+   ],
+   "max": 3
+  },
+  {
+   "zone": "wardwood_e",
+   "animal": "rabbit",
+   "rect": [
+    124,
+    207,
+    149,
+    221
+   ],
+   "max": 5
+  },
+  {
+   "zone": "wardwood_e",
+   "animal": "skunk",
+   "rect": [
+    124,
+    207,
+    149,
+    221
+   ],
+   "max": 3
+  },
+  {
+   "zone": "wardwood_e",
+   "animal": "fox",
+   "rect": [
+    124,
+    207,
+    149,
+    221
+   ],
+   "max": 2
+  }
+ ],
+ "spawns": [
+  {
+   "enemy": "slime",
+   "rect": [
+    40,
+    11,
+    58,
+    31
+   ],
+   "max": 7
+  },
+  {
+   "enemy": "orange_slime",
+   "rect": [
+    92,
+    37,
+    96,
+    43
+   ],
+   "max": 3,
+   "roam": 3
+  },
+  {
+   "enemy": "rot_mother",
+   "rect": [
+    62,
+    124,
+    78,
+    136
+   ],
+   "max": 1,
+   "roam": 2,
+   "respawnMin": 720
+  },
+  {
+   "enemy": "jellyspark_slime",
+   "rect": [
+    0,
+    0,
+    117,
+    143
+   ],
+   "max": 2,
+   "near": 640,
+   "roam": 4,
+   "respawnMin": 30
+  },
+  {
+   "enemy": "slime",
+   "rect": [
+    124,
+    207,
+    149,
+    221
+   ],
+   "max": 2,
+   "near": 640,
+   "roam": 3
+  },
+  {
+   "enemy": "troll",
+   "rect": [
+    92,
+    36,
+    96,
+    49
+   ],
+   "max": 1,
+   "night": true,
+   "cave": "troll_cave"
+  },
+  {
+   "enemy": "foamy",
+   "rect": [
+    125,
+    3,
+    198,
+    74
+   ],
+   "max": 6,
+   "sea": true
+  },
+  {
+   "enemy": "sea_serpent",
+   "rect": [
+    175,
+    4,
+    198,
+    24
+   ],
+   "max": 1,
+   "sea": true,
+   "night": true,
+   "dusk": 18,
+   "cave": "serpent_cave"
+  },
+  {
+   "enemy": "mermaid",
+   "rect": [
+    162,
+    34,
+    190,
+    46
+   ],
+   "max": 3,
+   "sea": true
+  },
+  {
+   "enemy": "kraken",
+   "rect": [
+    172,
+    50,
+    196,
+    70
+   ],
+   "max": 1,
+   "sea": true,
+   "kraken": true,
+   "ship": "sunken_ship"
+  },
+  {
+   "enemy": "spore_slime",
+   "rect": [
+    34,
+    80,
+    160,
+    143
+   ],
+   "max": 5,
+   "near": 640
+  },
+  {
+   "enemy": "horned_beetle",
+   "rect": [
+    34,
+    80,
+    160,
+    100
+   ],
+   "max": 3,
+   "near": 640
+  },
+  {
+   "enemy": "creepy_moth",
+   "rect": [
+    34,
+    80,
+    160,
+    143
+   ],
+   "max": 3,
+   "near": 640
+  },
+  {
+   "enemy": "goober_goblin",
+   "rect": [
+    34,
+    101,
+    160,
+    143
+   ],
+   "max": 3,
+   "near": 640
+  },
+  {
+   "enemy": "green_monkey",
+   "rect": [
+    34,
+    80,
+    160,
+    143
+   ],
+   "max": 3,
+   "near": 640
+  },
+  {
+   "enemy": "spider_monkey",
+   "rect": [
+    34,
+    101,
+    160,
+    143
+   ],
+   "max": 3,
+   "near": 640
+  },
+  {
+   "enemy": "jungle_dog",
+   "rect": [
+    34,
+    80,
+    160,
+    143
+   ],
+   "max": 4,
+   "near": 640
+  },
+  {
+   "enemy": "evil_pixy",
+   "rect": [
+    34,
+    101,
+    160,
+    143
+   ],
+   "max": 2,
+   "near": 640
+  },
+  {
+   "enemy": "velociraptor",
+   "rect": [
+    34,
+    101,
+    160,
+    143
+   ],
+   "max": 2,
+   "roam": 14,
+   "near": 700,
+   "respawnMin": 60
+  },
+  {
+   "enemy": "saber_cat",
+   "rect": [
+    34,
+    101,
+    160,
+    143
+   ],
+   "max": 2,
+   "roam": 14,
+   "near": 700,
+   "respawnMin": 60
+  },
+  {
+   "enemy": "thornback_boar",
+   "rect": [
+    34,
+    101,
+    160,
+    143
+   ],
+   "max": 2,
+   "roam": 14,
+   "near": 700,
+   "respawnMin": 60
+  },
+  {
+   "enemy": "mire_crocodile",
+   "rect": [
+    34,
+    101,
+    160,
+    143
+   ],
+   "max": 1,
+   "roam": 14,
+   "near": 700,
+   "respawnMin": 60
+  },
+  {
+   "enemy": "vine_lurker",
+   "rect": [
+    34,
+    101,
+    160,
+    143
+   ],
+   "max": 3,
+   "roam": 14,
+   "near": 700,
+   "respawnMin": 60
+  },
+  {
+   "enemy": "rot_hound",
+   "rect": [
+    34,
+    101,
+    160,
+    143
+   ],
+   "max": 4,
+   "roam": 14,
+   "near": 700,
+   "respawnMin": 60
+  },
+  {
+   "enemy": "mire_archer",
+   "rect": [
+    34,
+    101,
+    160,
+    143
+   ],
+   "max": 2,
+   "roam": 14,
+   "near": 700,
+   "respawnMin": 60
+  },
+  {
+   "enemy": "bog_troll",
+   "rect": [
+    34,
+    101,
+    160,
+    143
+   ],
+   "max": 1,
+   "roam": 14,
+   "near": 700,
+   "respawnMin": 60
+  },
+  {
+   "enemy": "dire_wolf",
+   "rect": [
+    34,
+    83,
+    50,
+    115
+   ],
+   "max": 1,
+   "roam": 6,
+   "cave": "fang_den",
+   "hours": [
+    18,
+    6
+   ],
+   "respawnMin": 300
+  },
+  {
+   "enemy": "grand_spider",
+   "rect": [
+    77,
+    127,
+    109,
+    143
+   ],
+   "max": 1,
+   "roam": 6,
+   "cave": "silk_hollow",
+   "hours": [
+    20,
+    5
+   ],
+   "respawnMin": 300
+  },
+  {
+   "enemy": "black_bear",
+   "rect": [
+    144,
+    83,
+    160,
+    115
+   ],
+   "max": 1,
+   "roam": 6,
+   "cave": "bear_hollow",
+   "hours": [
+    4,
+    11
+   ],
+   "respawnMin": 300
+  },
+  {
+   "enemy": "jungle_centaur",
+   "rect": [
+    34,
+    109,
+    50,
+    141
+   ],
+   "max": 1,
+   "roam": 6,
+   "cave": "glade_gate",
+   "hours": [
+    10,
+    17
+   ],
+   "respawnMin": 300
+  },
+  {
+   "enemy": "mossback_ogre",
+   "rect": [
+    144,
+    111,
+    160,
+    143
+   ],
+   "max": 1,
+   "roam": 6,
+   "cave": "mossback_rock",
+   "hours": [
+    12,
+    19
+   ],
+   "respawnMin": 300
+  },
+  {
+   "enemy": "canopy_wyvern",
+   "rect": [
+    51,
+    80,
+    83,
+    96
+   ],
+   "max": 1,
+   "roam": 6,
+   "cave": "canopy_crag",
+   "hours": [
+    15,
+    21
+   ],
+   "respawnMin": 300
+  }
+ ]
+}

@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.16.1",
+   "name": "Nissa Tidelove",
+   "date": "2026-12-06",
+   "commit": "7d9b737",
+   "summary": "Meet Nissa Tidelove in the Aldermark Gateway: a young noble who teaches you to free captives, gives gifts and coin, and joins you as a katana fighter. Her family's shop sells katanas and the Yumi bow, from 120 to 1000 gold.",
+   "highlights": [
+    "Nissa Tidelove (proposed character, DRAFT) stands by her family's shop in the Aldermark Gateway. She asks you to promise, with a Yes, to help free captives and slaves, light path or dark",
+    "On the promise she gives you a Katana and 150 gold. She then rewards you at 1, 3 and 5 rescues, and tells you where the next rescue job is",
+    "She joins you as a follower who fights with a katana, once you have made the promise",
+    "Tidelove Blades sells a new weapon type, the Katana, in OK, epic and super versions (Saltwind Katana, Ninjabane, Tidelove Blade, Moonwave Katana)",
+    "And the Yumi Bow: a longer-reaching longbow with 2x power on horseback and a bonus when hunting (Hunter's Yumi, Stormfeather Yumi, Hayate Yumi, Crane's Wing Yumi)",
+    "Prices run from 120 to 1000 gold; Katana and Yumi each get a Crest Box badge. Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-shop.jpg",
+    "desktop-promise.jpg",
+    "desktop-shop.jpg",
+    "desktop-gateway.jpg"
+   ]
+  },
+  {
    "version": "v0.15.4",
    "name": "The Rescue Board",
    "date": "2026-12-06",

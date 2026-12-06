@@ -14,8 +14,8 @@ const seeded = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294
 
 // ---- tiers: ok < epic < super, one version of each family per tier ----
 const fams = G.weaponsOfTier('ok').map(w => w.id);
-assert.equal(fams.length, 14, 'twelve families plus the slingshot and throwing axe (v0.10.4)');
-const guildFams = fams.filter(f => f !== 'slingshot' && f !== 'throwing_axe');
+assert.equal(fams.length, 16, 'twelve families plus the slingshot, throwing axe (v0.10.4), katana and yumi (v0.16.1)');
+const guildFams = fams.filter(f => !['slingshot', 'throwing_axe', 'katana', 'yumi'].includes(f));
 assert.deepEqual(G.weaponsOfTier('guild').map(w => w.family).sort(), [...guildFams].sort(), 'guild weapons cover the twelve guild families');
 for (const t of ['epic', 'super']) { const l = G.weaponsOfTier(t); assert.deepEqual([...new Set(l.map(w => w.family))].sort(), [...fams].sort(), t + ' covers every family'); }
 for (const f of fams) { const [ok, ep, su, gu] = ['ok', 'epic', 'super', 'guild'].map(t => G.weaponsOfTier(t).find(w => w.family === f)); assert.ok(ok.damage < ep.damage && ep.damage < su.damage, f + ' damage rises ok < epic < super'); if (gu) assert.ok(gu.damage >= ep.damage && gu.damage < su.damage, f + ' guild is about epic'); assert.ok(ep.buff && su.buff && (gu ? gu.buff : true), f + ' unique buffs'); assert.equal(ok.buff, undefined); assert.equal(ep.guild, ok.guild); for (const w of G.weaponsOfTier('epic').concat(G.weaponsOfTier('super')).filter(w => w.family === f)) assert.equal(w.guild, ok.guild); assert.equal(ep.price, undefined, 'only ok weapons are sold'); }
@@ -107,7 +107,7 @@ assert.ok(dps('bow') >= 9 && dps('bow') > dps('wand') - 0.5, 'the bow is no long
 assert.ok(dps('throwing_axe') * (1 + G.weaponDef('throwing_axe').fx.return.pct) < dps('axe'), 'a throwing axe with its return hit stays under the axe');
 assert.ok(G.weaponDef('bow').reach > G.weaponDef('wand').reach && G.weaponDef('wand').reach > G.weaponDef('slingshot').reach);
 S = fresh(); assert.deepEqual(S.stats.weaponKills, {}, 'new saves start with no weapon kills');
-const wb = D.crest.box.awards.filter(a => a.id.startsWith('weapon:')); assert.equal(wb.length, 15, 'a badge for each of the 14 weapon families plus the Ranger');
+const wb = D.crest.box.awards.filter(a => a.id.startsWith('weapon:')); assert.equal(wb.length, 17, 'a badge for each of the 16 weapon families plus the Ranger');
 for (const f of G.weaponsOfTier('ok').map(w => w.id)) assert.ok(D.crest.box.awards.some(a => a.id === 'weapon:' + f), 'badge for ' + f);
 for (let i = 0; i < 24; i++) G.countWeaponKill('bow'); G.checkDeeds(); assert.equal(S.crestBox.awards.includes('weapon:bow'), false, '24 is not enough');
 G.countWeaponKill('bow'); G.checkDeeds(); assert.equal(S.crestBox.awards.includes('weapon:bow'), true, 'the 25th bow kill earns Bowman');
