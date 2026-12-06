@@ -102,3 +102,16 @@ assert.equal(G.bossReady('salt_knight'), false, 'the Salt-Knight does not return
 // no stale state: old saves without the field load with it filled in
 const old = JSON.parse(JSON.stringify(G.newState('Old', 'H', crest))); delete old.dungeons; G.setState(G.migrate ? G.migrate(old) : old); assert.deepEqual(G.S.dungeons, { cleared: {}, day: {}, entered: {} });
 console.log('bosses ok');
+
+// ---- v0.14.2: the Salt-Knight's pledge (live from v0.14.2) ----
+{
+  G.setState(G.newState('T', 'H', crest)); const S2 = G.S;
+  const r = G.bossWon('salt_knight');
+  assert.ok(r.first && r.pledged, 'first win pledges');
+  assert.equal(S2.flags.saltKnightPledged, true);
+  assert.ok(r.loot.some(l => l.id === 'brine_cloak') && r.loot.some(l => l.id === 'tide_cleaver'), 'cloak and cleaver');
+  assert.ok(S2.gearOwned.includes('brine_cloak') && S2.weapons.includes('tide_cleaver'));
+  const r2 = G.bossWon('salt_knight'); assert.ok(!r2.pledged && !r2.first, 'no second pledge');
+  assert.equal(S2.weapons.filter(w => w === 'tide_cleaver').length, 1, 'cleaver only once');
+}
+console.log('bosses 14.2 ok');

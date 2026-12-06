@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.14.2",
+   "name": "The Salt-Knight",
+   "date": "2026-12-06",
+   "commit": "pending",
+   "summary": "Beat the Salt-Knight and he pledges his blade. Brine-Soaked Cloak, Tide-Cleaver and a new companion.",
+   "highlights": [
+    "After the duel the Salt-Knight kneels and pledges his blade: \"Arise\". He joins your party as a combat companion and shows up at the Saltby docks",
+    "Boss drop: Brine-Soaked Cloak (less sea damage, a little faster)",
+    "Gift: Tide-Cleaver greatsword that sends a shockwave every third swing (unique, only one per hero)",
+    "He has his own Light and Dark quips depending on the path you walk (DRAFT lines)",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-won.jpg",
+    "desktop-won.jpg"
+   ]
+  },
+  {
    "version": "v0.14.1",
    "name": "Dungeon Engine",
    "date": "2026-12-06",
