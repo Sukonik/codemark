@@ -4,7 +4,7 @@
    "version": "v0.16.4",
    "name": "The Hunting Lodge and Castles",
    "date": "2026-12-06",
-   "commit": "pending",
+   "commit": "b9b0a2087ac4dafd10d4b1d233e53b98ad77a745",
    "summary": "Cass Tidelove wants a Hunting Lodge in the Wardwood. Aldermark now has six buildings and two castles you can buy.",
    "highlights": [
     "Once Cass is kin or romance, talk to him: he asks you for a Hunting Lodge near the deer and you choose how to answer (DRAFT)",
@@ -265,7 +265,7 @@
     "After the duel the Salt-Knight kneels and pledges his blade: \"Arise\". He joins your party as a combat companion and shows up at the Saltby docks",
     "Boss drop: Brine-Soaked Cloak (less sea damage, a little faster)",
     "Gift: Tide-Cleaver greatsword that sends a shockwave every third swing (unique, only one per hero)",
-    "He has his own Light and Dark quips depending on the path you walk (DRAFT lines)",
+    "He has his own Light and Dark quips deb9b0a2087ac4dafd10d4b1d233e53b98ad77a745 on the path you walk (DRAFT lines)",
     "Old saves load untouched"
    ],
    "screenshots": [
