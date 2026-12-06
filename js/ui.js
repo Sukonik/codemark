@@ -226,9 +226,14 @@ export function refreshClock() { $('hudClock').innerHTML = `<span class="d">Day 
 export function refreshQuest() {
   const el = $('questTrack');
   const active = G.D.quests.quests.find(q => G.S.quests[q.id] && !G.S.quests[q.id].done);
-  if (!active) { el.hidden = true; return; }
+  // v0.15.4: open rescue jobs show here too
+  const jobs = Object.entries(G.S.rescues || {}).filter(([, st]) => st.state === 'active').map(([id]) => {
+    const r = G.rescueDef(id), left = G.captorsLeft(id);
+    return `<b>${esc(r.title)}</b>${left ? `${left} captor${left > 1 ? 's' : ''} left to deal with` : `The way is clear. Free ${esc(G.npcInfo(r.hostage).name.split(' ')[0])}.`}`;
+  });
+  if (!active && !jobs.length) { el.hidden = true; return; }
   el.hidden = false;
-  el.innerHTML = `<b>${esc(active.title)}</b>${esc(active.steps[G.S.quests[active.id].step].text)}`;
+  el.innerHTML = (active ? `<b>${esc(active.title)}</b>${esc(active.steps[G.S.quests[active.id].step].text)}` : '') + jobs.join('');
 }
 export function setAction(label) {
   const b = $('btnAction');
@@ -343,6 +348,7 @@ export function renderSheet() {
   else if (tabFocus) $('tab-' + sheet.active)?.focus({ preventScroll: true });
   else if (bodyKey) (body.querySelector(`[${bodyKey.name}="${CSS.escape(bodyKey.value)}"]`) || body).focus({ preventScroll: true });
 }
+G.on(t => { if (t === 'rescue' || t === 'load') refreshQuest(); });
 G.on(type => { if (sheet && !['terminal', 'controls'].includes(sheet.active) && ['gold', 'inv', 'xp', 'brewed', 'deed', 'crest-award', 'contract', 'manager', 'land', 'guild', 'followers'].includes(type)) renderSheet(); if (G.S) refreshHud(); });
 
 // ---------- menu ----------

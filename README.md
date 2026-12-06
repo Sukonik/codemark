@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.15.4 The Rescue Board** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.15.4/) · [guide](#the-rescue-board-v0154)) 2026-12-06. Rescue jobs in the quest tracker, plus the Lost Navigator and the Bonded Smith (DRAFT).
+
 **v0.15.3 Followers and Thanes** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.15.3/) · [guide](#followers-and-thanes-v0153)) 2026-12-06. Freed people can become Followers and Thanes; disguise them in Aldermark (DRAFT).
 
 **v0.15.2 Freedom and Trust** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.15.2/) · [guide](#freedom-and-trust-v0152)) 2026-12-06. The emancipation pipeline, Trust, and stewards who build while you are away (DRAFT lore).
@@ -109,7 +111,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.15.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.15.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.15.4** The Rescue Board | 2026-12-06 | Rescue jobs in the quest tracker; the Lost Navigator and the Bonded Smith. | [Play](https://sukonik.github.io/codemark/versions/v0.15.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.15.4/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.15.3** Followers and Thanes | 2026-12-06 | Followers and Thanes from the freed: party members, governed plots, disguises in Aldermark. | [Play](https://sukonik.github.io/codemark/versions/v0.15.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.15.3/m/) | [source](https://github.com/Sukonik/codemark/commit/436ae96) |
 | **v0.15.2** Freedom and Trust | 2026-12-06 | Emancipation pipeline (raid, buyout, stealth), Send to safety or Offer a role, Trust, steward promotion and home building, standing. | [Play](https://sukonik.github.io/codemark/versions/v0.15.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.15.2/m/) | [source](https://github.com/Sukonik/codemark/commit/ed69555) |
 | **v0.15.1** Staff and Rescues | 2026-12-06 | Staff menu (role and task dropdowns), servant lore, rescue jobs from inns, quest walls and nobles, three rescues. | [Play](https://sukonik.github.io/codemark/versions/v0.15.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.15.1/m/) | [source](https://github.com/Sukonik/codemark/commit/a7753ab) |
@@ -746,6 +749,12 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## The Rescue Board (v0.15.4)
+
+Open rescue jobs now sit under your main quest in the tracker, with the number of captors left. Two new jobs: **The Lost Navigator** (ask around an inn) near Saltby, where you can fight the shadow-fighters or pay them off, and **The Bonded Smith** (quest wall) in the Marches, where the bond can be bought, the smith slipped out at night, or the estate raided. Names and lore are DRAFT.
+
+<p align="center"><img src="docs/screenshots/v0.15.4/phone-tracker.jpg" alt="Rescue jobs in the tracker on a phone" width="22%"> <img src="docs/screenshots/v0.15.4/desktop-tracker.jpg" alt="Rescue jobs in the tracker" width="38%"></p>
+
 ## Followers and Thanes (v0.15.3)
 
 Freed and rescued people climb a ladder in **People > Staff**: Servant, Steward (Trust 30), **Follower** (Trust 60 and 10 days) and **Thane** (Trust 100, 30 days, 400 gold for the title). Followers appear in **People > Followers** and fight beside you. A Thane governs a plot of yours: at home they repair it, bring in coin and raise your name with the townsfolk, and you can still take them along as a Follower. Freed people travel as plain servants by default; if you take them openly through Aldermark, the nobles notice and your standing there slips. Lines and numbers are DRAFT.
@@ -1008,7 +1017,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.15.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.15.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

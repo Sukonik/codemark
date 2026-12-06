@@ -1,6 +1,6 @@
 // Which build this is. tools/snapshot_version.py rewrites this file inside
 // each archived copy in versions/<v>/ (ARCHIVE = true, VERSIONS_URL = '../').
-export const VERSION = 'v0.15.3';
-export const VERSION_NAME = 'Followers and Thanes';
+export const VERSION = 'v0.15.4';
+export const VERSION_NAME = 'The Rescue Board';
 export const ARCHIVE = false;
 export const VERSIONS_URL = 'versions/';
