@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.13.2",
+   "name": "Clean View and Crew",
+   "date": "2026-12-06",
+   "commit": "e6c67da",
+   "summary": "A clean, sharp view on every screen (mirroring, rotation, iPhone 12 Pro) and servants and stewards you can hire.",
+   "highlights": [
+    "Game resolution now follows the real screen and pixel ratio, so characters and mobs stay crisp on iPhone and iPad",
+    "Camera re-locks on the player after mirroring, casting, rotating or resizing, with a watchdog for stalled frames",
+    "Hire tab at inns and taverns: servants count as staff, stewards run a business for a 5% cut",
+    "Wages are paid at dawn; unpaid crew quit",
+    "Old saves load untouched (new crew field)"
+   ],
+   "screenshots": [
+    "hire-phone.jpg",
+    "hire-desktop.jpg"
+   ]
+  },
+  {
    "version": "v0.13.1",
    "name": "Second Business",
    "date": "2026-12-06",
@@ -91,7 +109,7 @@
    "commit": "8db037f",
    "summary": "A magic wheel on U with a colour dot per school, rebindable spell keys 1 to 4, and a clean screen: spell buttons are now optional.",
    "highlights": [
-    "Hold U for the magic wheel: every learned spell has an icon, ★ marks your quick-slot favorites, and a dot shows white, red, black or tech magic",
+    "Hold U for the magic wheel: every learned spell has an icon, \u2605 marks your quick-slot favorites, and a dot shows white, red, black or tech magic",
     "Keys 1 to 4 and the wheel key are rebindable in Menu > System > Controls",
     "Spell buttons on screen are off by default (Settings > Spell buttons); a single small wheel button remains",
     "Old saves load untouched; new key bindings never steal a key you already use",

@@ -2,8 +2,9 @@
 import * as G from './state.js';
 import { showTitle, startHud, closeSheet, offerShared, UI } from './ui.js';
 import { WorldScene } from './world.js';
+import * as V from './viewport.js';
 
-const FILES = { world: 'world', skills: 'skills', items: 'items', biz: 'businesses', crest: 'crest', quests: 'quests', npcs: 'npcs', familiar: 'familiar', magic: 'magic', alignment: 'alignment', controls: 'controls', addons: 'addons', land: 'land', guilds: 'guilds', weapons: 'weapons', buffs: 'buffs', archive: 'archive', houses: 'houses', animals: 'animals', crops: 'crops', recipes: 'recipes', ventures: 'ventures', sprites: 'sprites', enchant: 'enchant', gear: 'gear', chests: 'chests', followers: 'followers', music: 'music', boats: 'boats', bards: 'bards', treasure: 'treasure', sea: 'sea' };
+const FILES = { world: 'world', skills: 'skills', items: 'items', biz: 'businesses', crest: 'crest', quests: 'quests', npcs: 'npcs', familiar: 'familiar', magic: 'magic', alignment: 'alignment', controls: 'controls', addons: 'addons', land: 'land', guilds: 'guilds', weapons: 'weapons', buffs: 'buffs', archive: 'archive', houses: 'houses', animals: 'animals', crops: 'crops', recipes: 'recipes', ventures: 'ventures', staff: 'staff', sprites: 'sprites', enchant: 'enchant', gear: 'gear', chests: 'chests', followers: 'followers', music: 'music', boats: 'boats', bards: 'bards', treasure: 'treasure', sea: 'sea' };
 let game = null;
 
 async function loadData() {
@@ -25,10 +26,11 @@ function start(state) {
       type: Phaser.AUTO,
       parent: 'game',
       backgroundColor: '#121a16',
-      scale: { mode: Phaser.Scale.RESIZE, width: window.innerWidth, height: window.innerHeight },
+      scale: { mode: Phaser.Scale.NONE, width: V.measure(G.S.prefs).W, height: V.measure(G.S.prefs).H, zoom: 1 / V.measure(G.S.prefs).dpr },   // v0.13.2: drawn at device resolution, shown at CSS size (js/viewport.js)
       render: { antialias: !(G.S.prefs?.ramSaver ?? false), roundPixels: true, powerPreference: 'default' },   // RAM saver (off by default) turns antialiasing off: this is pixel art
       scene: [WorldScene],
     });
+    V.watch(game, () => G.S?.prefs);
   } else {
     const sc = game.scene.getScene('world');
     if (sc && sc.sys.isActive()) sc.scene.restart(); else game.scene.start('world');

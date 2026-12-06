@@ -305,16 +305,26 @@ export class WorldScene extends Phaser.Scene {
   buildDark() {
     if (this.dark) this.dark.destroy();
     const k = this.darkScale = G.S.prefs.ramSaver ? 0.5 : 1;
-    this.dark = this.add.renderTexture(0, 0, Math.ceil((this.scale.width + 64) * k), Math.ceil((this.scale.height + 64) * k)).setOrigin(0).setScale(1 / k).setDepth(8000);
+    const z = this.cameras.main.zoom || 1;   // the overlay covers the part of the world you can see, so size it in world units
+    this.dark = this.add.renderTexture(0, 0, Math.ceil((this.scale.width / z + 64) * k), Math.ceil((this.scale.height / z + 64) * k)).setOrigin(0).setScale(1 / k).setDepth(8000);
   }
   onResize() {
-    const w = this.scale.width, h = this.scale.height;
+    // The canvas is drawn at CSS size x device pixel ratio (js/viewport.js). Everything below thinks in CSS pixels
+    // and multiplies by the ratio only for the camera zoom, so the view looks the same on every screen, just sharper.
+    const dpr = 1 / (this.scale.zoom || 1), w = this.scale.width / dpr, h = this.scale.height / dpr;
     // phones: size the view by the short side so landscape doesn't zoom in too far
-    const side = document.body.classList.contains('mobile') ? Math.min(w, h) : w;
+    const mobile = document.body.classList.contains('mobile'), side = mobile ? Math.min(w, h) : w;
     // phones 1.05, tablets scale up smoothly so the art stays readable on a big screen
-    const mobile = document.body.classList.contains('mobile');
-    this.cameras.main.setZoom(mobile ? (side < 520 ? 1.05 : Math.min(1.9, 1.05 + (side - 520) / 380 * 0.85)) : side < 520 ? 1.05 : side < 1000 ? 1.45 : 1.7);
-    this.buildDark();
+    this.baseZoom = mobile ? (side < 520 ? 1.05 : Math.min(1.9, 1.05 + (side - 520) / 380 * 0.85)) : side < 520 ? 1.05 : side < 1000 ? 1.45 : 1.7;
+    this.cameras.main.setZoom(this.baseZoom * dpr);
+    this.buildDark(); this.refollow();
+  }
+  // Put the camera back on the player. Called after any screen change, and quietly by the watchdog if the view drifted off.
+  refollow(onlyIfLost) {
+    const cam = this.cameras.main; if (!this.player || !cam) return;
+    if (onlyIfLost) { const v = cam.worldView; if (this.player.x > v.x + 8 && this.player.x < v.right - 8 && this.player.y > v.y + 8 && this.player.y < v.bottom - 8) return; }
+    cam.setBounds(0, 0, this.cols * T, this.rows * T).startFollow(this.player, true, 0.15, 0.15);
+    cam.centerOn(this.player.x, this.player.y);
   }
 
   // ---------- main loop ----------
@@ -1112,10 +1122,11 @@ export class WorldScene extends Phaser.Scene {
   bossBar(time) {                                                         // a simple health bar for the Rot Mother while you are near her
     const S = G.S, b = this.slimes.find(m => m.cfg.boss && m.hp > 0 && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) < 520);
     if (!b) { if (this.bossG) { this.bossG.setVisible(false); this.bossT.setVisible(false); } return; }
-    if (!this.bossG) { this.bossG = this.add.graphics().setScrollFactor(0).setDepth(9000); this.bossT = this.add.text(0, 0, '', { fontFamily: 'Alegreya Sans, sans-serif', fontSize: '14px', fontStyle: '700', color: '#f4efe0' }).setScrollFactor(0).setDepth(9001).setOrigin(0.5, 0); }
-    const w = Math.min(320, this.scale.width - 40), x = (this.scale.width - w) / 2, y = 84;
-    this.bossG.setVisible(true).clear().fillStyle(0x0d1310, 0.8).fillRoundedRect(x - 3, y - 3, w + 6, 16, 6).fillStyle(0x8fb04a, 1).fillRoundedRect(x, y, w * Math.max(0, b.hp / b.cfg.hp), 10, 4);
-    this.bossT.setVisible(true).setText(b.cfg.name).setPosition(this.scale.width / 2, y + 14);
+    if (!this.bossG) { this.bossG = this.add.graphics().setDepth(9000); this.bossT = this.add.text(0, 0, '', { fontFamily: 'Alegreya Sans, sans-serif', fontSize: '14px', fontStyle: '700', color: '#f4efe0' }).setDepth(9001).setOrigin(0.5, 0); }
+    // drawn in world units at the top of the view, so it stays put and stays sharp at any zoom or pixel ratio
+    const cam = this.cameras.main, v = cam.worldView, z = this.baseZoom || 1, w = Math.min(320, v.width * z - 40) / z, x = v.x + (v.width - w) / 2, y = v.y + 84 / z;
+    this.bossG.setVisible(true).clear().fillStyle(0x0d1310, 0.8).fillRoundedRect(x - 3 / z, y - 3 / z, w + 6 / z, 16 / z, 6 / z).fillStyle(0x8fb04a, 1).fillRoundedRect(x, y, w * Math.max(0, b.hp / b.cfg.hp), 10 / z, 4 / z);
+    this.bossT.setVisible(true).setText(b.cfg.name).setScale(1 / z).setResolution(cam.zoom).setPosition(v.x + v.width / 2, y + 14 / z);
   }
   updateGlobs(dt, time) {
     const gl = this.globs; if (!gl || !gl.length) return; const S = G.S;
