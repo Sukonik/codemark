@@ -187,6 +187,9 @@ export class WorldScene extends Phaser.Scene {
     UI.onCastSlot = i => { if (!UI.busy()) this.castSlot(i); };
     UI.cast = id => this.castSpell(id).lines;
     UI.onRide = () => this.toggleRide();
+    UI.onHorse = () => this.horseMenu();
+    UI.onDog = () => this.dogMenu();
+    UI.dogPos = () => { const sp = G.S.castle.dog && this.dogSprite(G.S.castle.dog); return sp ? { x: sp.x, y: sp.y } : { x: G.S.pos.x, y: G.S.pos.y }; };
     UI.handlers.onSleep = full => this.sleep(full);
     UI.handlers.onDock = dock => openDock(dock, { fish: () => { this.fishUntil = this.time.now + 90000; this.fish(); }, sail: d => this.startSail(d) });
     UI.handlers.onDance = id => this.dance(id);
@@ -1377,6 +1380,30 @@ export class WorldScene extends Phaser.Scene {
     }
     return this.horseS;
   }
+  horseMenu() {                                                         // v0.18.0: the horse button: mount, dismount, or where to find one
+    const S = G.S, h = G.horse(); if (this.sailing) return toast('You cannot ride on a boat.');
+    if (!h) { const n = G.nearestPlace('hartfield_barn'); return dialog([['Horse', `You do not have a horse yet. ${n ? `${n.name} keeps them, ${n.tiles} steps ${n.dir === 'right here' ? 'from here' : 'to the ' + n.dir}. ` : ''}Stand by a horse there and press the action button to adopt one.`]]); }
+    const riding = !!S.mounts.riding, n = G.stableHorses().length;
+    choose(h.name, `${riding ? `You are riding ${h.name}.` : `${h.name} is ready.`} Horses owned: ${n}/${G.HORSE_CAP()}.`, [
+      { id: riding ? 'off' : 'on', label: riding ? 'Dismount' : 'Mount' }, { id: 'card', label: 'Horse settings' }, { id: 'x', label: 'Never mind' }],
+      id => { if (id === 'on' || id === 'off') this.toggleRide(); else if (id === 'card') openMenu('companions'); });
+  }
+  dogMenu() {                                                           // v0.18.0: the dog button: call, wait, send to camp or a house
+    const S = G.S, own = S.castle.dogs || [];
+    if (!own.length) { const n = G.nearestPlace('dog_shop'); return dialog([['Dogs', `You do not have a dog yet. ${n ? `The ${n.name} is ${n.tiles} steps ${n.dir === 'right here' ? 'from here' : 'to the ' + n.dir}. ` : ''}A castle also gives you a free dog.`]]); }
+    const cur = S.castle.dog, opts = own.filter(id => id !== cur).map(id => ({ id: 'call:' + id, label: `Call ${G.dogName(id)} (${G.dogState(id)})` }));
+    if (cur) opts.push({ id: 'wait', label: `${G.dogName(cur)}: wait here` }, { id: 'camp', label: `${G.dogName(cur)}: back to camp` }, { id: 'house', label: `${G.dogName(cur)}: send to a house` });
+    opts.push({ id: 'card', label: 'Dog settings' }, { id: 'x', label: 'Never mind' });
+    choose('Dogs', `${cur ? `${G.dogName(cur)} is with you.` : 'No dog is with you.'} Dogs owned: ${own.length}/${G.PET_CAP}. Call a dog and it comes straight to you.`, opts, id => {
+      if (id.startsWith('call:')) { const d = id.slice(5); G.dogCall(d); const sp = this.dogSprite(d); if (sp) sp.setPosition(S.pos.x - 24, S.pos.y + 6); toast(`${G.dogName(d)} comes running.`, 'good'); }
+      else if (id === 'wait') { const sp = this.dogSprite(cur); G.dogWait(sp?.x ?? S.pos.x, sp?.y ?? S.pos.y); toast(`${G.dogName(cur)} will wait here.`, 'good'); }
+      else if (id === 'camp') { G.dogCamp(cur); toast(`${G.dogName(cur)} heads back to camp.`, 'good'); }
+      else if (id === 'house') { const hs = G.homesOwned(); if (!hs.length) return toast('You do not own a house to send a dog to yet.');
+        choose('Which house?', `Where should ${G.dogName(cur)} stay?`, hs.map(p => ({ id: p.id, label: p.name || p.id })).concat([{ id: 'x', label: 'Never mind' }]), pid => { if (pid !== 'x' && G.dogSend(cur, pid)) toast(`${G.dogName(cur)} guards the house.`, 'good'); refreshHud(); }); return; }
+      else if (id === 'card') openMenu('companions');
+      refreshHud();
+    });
+  }
   toggleRide() {
     const S = G.S;
     if (!G.horse()) return toast('You have no horse yet. Adopt one at Hartfield Ranch.');
@@ -1414,9 +1441,14 @@ export class WorldScene extends Phaser.Scene {
       if (sp.anims?.currentAnim?.key !== sp.hk + ':idle') sp.play(sp.hk + ':idle', true);
     }
     for (const [id, sp] of Object.entries(this.dogS || {})) if (!G.dogHome(id)) sp.homed = false;
+    for (const w of G.dogsWaiting()) {                                        // v0.18.0: a dog told to wait stays put until you call
+      const sp = this.dogSprite(w.id); if (!sp) continue;
+      if (Math.hypot(w.x - S.pos.x, w.y - S.pos.y) > 900) { sp.setVisible(false); continue; }
+      sp.setPosition(w.x, w.y).setDepth(w.y).setVisible(true); if (sp.anims?.currentAnim?.key !== sp.hk + ':idle') sp.play(sp.hk + ':idle', true);
+    }
   }
   updateDog(time) {                                                        // follows you, fights slimes, hunts wild animals and fetches drops
-    const S = G.S, b = G.dogOut(); for (const [id, s] of Object.entries(this.dogS || {})) if ((!b || id !== b.id) && !G.dogHome(id)) s.setVisible(false);
+    const S = G.S, b = G.dogOut(); for (const [id, s] of Object.entries(this.dogS || {})) if ((!b || id !== b.id) && !G.dogHome(id) && !G.dogSpot(id)) s.setVisible(false);
     if (!b || this.sailing) return; const sp = this.dogSprite(b.id); if (!sp) return;
     const cfg = G.CS().dogs, dt = Math.min(0.05, (time - (this.lastDt || time)) / 1000); this.lastDt = time;
     if (!sp.visible) sp.setPosition(S.pos.x - 20, S.pos.y + 6);
@@ -1440,7 +1472,7 @@ export class WorldScene extends Phaser.Scene {
     sp.setDepth(sp.y).setVisible(true); this.horseFace(sp, moved);
     if (d > stop) return;
     if (mode === 'fetch') {
-      const r = G.claimLoot(dr.loot); this.clearDrop(); toast(`${b.name} fetched: ${r.label}`, 'good'); this.float(sp.x, sp.y - 44, r.label, '#ffe08a'); refreshHud();
+      const r = G.claimLoot(dr.loot); this.clearDrop(); toast(`${G.dogName(b.id)} fetched: ${r.label}`, 'good'); this.float(sp.x, sp.y - 44, r.label, '#ffe08a'); refreshHud();
     } else if (tgt && time >= (sp.hitAt || 0)) {
       sp.hitAt = time + cfg.everyMs; this.tweens.add({ targets: sp, y: sp.y - 5, duration: 80, yoyo: true });
       if (mode === 'slime') { tgt.by = null; this.hurtSlime(tgt, cfg.hit); } else {

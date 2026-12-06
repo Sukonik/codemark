@@ -130,7 +130,8 @@ export function startHud() {
   $('btnCast').onclick = () => UI.onCast && UI.onCast();
   $('btnWeapon').onclick = () => openWheel();
   document.querySelectorAll('[data-qi]').forEach(b => { b.onclick = () => openMenu(b.dataset.qi); });   // v0.12.7: backpack, weapons, magic
-  $('btnRide').onclick = () => UI.onRide && UI.onRide();
+  $('btnRide').onclick = () => (UI.onHorse || UI.onRide)();
+  $('btnDog').onclick = () => UI.onDog && UI.onDog();
   if (!window.__spellTimer) window.__spellTimer = setInterval(() => { if (G.S && !$('hud').hidden) { refreshSpellBar(); refreshCastBtn(); } }, 300);
   G.on(t => { if (t === 'spell' || t === 'load') refreshSpellBar(); });
   $('sheetClose').onclick = closeSheet;
@@ -148,7 +149,8 @@ export function refreshHud() {
   $('hudGold').textContent = S.gold + ' gold';
   $('btnTerm').hidden = $('btnPhone').hidden = !G.hasJumpDrive();   // the JumpDrive wakes both
   refreshWeaponIcon();
-  { const r = $('btnRide'); if (r) { r.hidden = !G.horse(); r.classList.toggle('on', !!G.S.mounts?.riding); r.setAttribute('aria-pressed', !!G.S.mounts?.riding); } }
+  { const r = $('btnRide'); if (r) { r.hidden = false; r.classList.toggle('on', !!G.S.mounts?.riding); r.setAttribute('aria-pressed', !!G.S.mounts?.riding); }
+    const d = $('btnDog'); if (d) { d.hidden = false; d.classList.toggle('on', !!G.S.castle?.dog); } }
   refreshClock();
   refreshMana();
   refreshQuest();
@@ -573,7 +575,21 @@ function bindFollowers(body) {
   };
 }
 
-function renderCompanions() {
+function renderCompanions() { return petCards() + (G.hasJumpDrive() ? renderLumenCompanions() : '<p class="note">Lumen and your other light companions appear here once you have a JumpDrive.</p>'); }
+// v0.18.0: horse and dog cards: only the one in use shows, with how many you own
+function petCards() {
+  const S = G.S, h = G.horse(), cfg = G.horseCfg(), did = G.dogActive(), b = did ? G.breedDef(did) : null;
+  const nh = G.stableHorses().length, nd = G.petsOwned(), st = did ? G.dogState(did) : '', pf = S.pets.dungeon;
+  const horse = `<h3 class="section">Horse <small>${nh}/${G.HORSE_CAP()} owned</small></h3>${h ? `<ul class="list"><li class="row"><span class="grow"><b>${esc(h.name)}</b><small>${S.mounts.riding ? 'Riding' : G.horseKin() ? 'Follows you' : 'Needs more bond to follow'} · bond ${h.bond}/100</small></span><button data-pc="ride">${S.mounts.riding ? 'Dismount' : 'Mount'}</button></li></ul>
+      <form class="r-card" data-pc-form="horse"><label>Name <input class="r-input" id="pcHorse" maxlength="16" value="${esc(h.name)}"></label> <button class="ghost" type="submit">Rename</button></form>` : '<p class="empty">No horse yet. Hartfield Ranch has them.</p>'}`;
+  const dog = `<h3 class="section">Dog <small>${nd}/${G.PET_CAP} owned</small></h3>${b ? `<ul class="list"><li class="row"><span class="grow"><b>${esc(G.dogName(did))}</b><small>${esc(b.name)} · ${st}</small></span></li></ul>
+      <p><button class="${st === 'with you' ? 'primary' : 'ghost'}" data-pc="call">Call</button> <button class="ghost" data-pc="wait" ${st === 'with you' ? '' : 'disabled'}>Wait here</button> <button class="ghost" data-pc="camp" ${st === 'at camp' ? 'disabled' : ''}>Send to camp</button></p>
+      <p><b>When you enter a dungeon</b><br><button class="${pf === 'wait' ? 'primary' : 'ghost'}" data-pc="dun" data-v="wait" aria-pressed="${pf === 'wait'}">Wait at the entrance</button> <button class="${pf === 'along' ? 'primary' : 'ghost'}" data-pc="dun" data-v="along" aria-pressed="${pf === 'along'}">Come along</button></p>
+      <form class="r-card" data-pc-form="dog"><label>Name <input class="r-input" id="pcDog" maxlength="16" value="${esc(G.dogName(did))}"></label> <button class="ghost" type="submit">Rename</button></form>
+      <p class="note">Dogs go for every enemy and fetch drops. You can keep ${G.PET_CAP} pets in all, one travelling at a time. The dog button on the screen calls them any time.</p>` : '<p class="empty">No dog yet. The Dog Shop in Aldermark sells them, and a castle gives you one.</p>'}`;
+  return horse + dog;
+}
+function renderLumenCompanions() {
   const S = G.S, F = G.D.familiar, form = F.forms?.[S.familiar.form];
   const mems = (F.memories || []).filter(m => S.flags[m.flag]);
   return `<ul class="list"><li class="row"><span class="orb"></span><span class="grow"><b>${esc(S.familiar.name)}</b><small>${S.flags.lumenOrigin ? 'LUMEN-FAMILIAR v1.0, made by Jonathan "Jon" Saphir' : 'A small light that follows you'}${form?.name ? ' · ' + esc(form.name) : ''}</small></span></li></ul>
@@ -613,7 +629,12 @@ function bindLamp(body) {
     refreshMusicPad(); renderSheet(); };
 }
 function bindCompanions(body) {
-  body.onclick = e => { const cs = e.target.closest('[data-cs]'); if (cs) { G.setCompanion(cs.dataset.id, cs.dataset.cs, cs.dataset.cs === 'show' ? cs.dataset.v === '1' : cs.dataset.v); return renderSheet(); }
+  body.onsubmit = e => { e.preventDefault(); const k = e.target.dataset.pcForm; if (k === 'horse' && G.renameHorse($('pcHorse').value)) toast('Renamed.', 'good'); if (k === 'dog' && G.renameDog(G.dogActive(), $('pcDog').value)) toast('Renamed.', 'good'); renderSheet(); };
+  body.onclick = e => { const pc = e.target.closest('[data-pc]'); if (pc) { const a = pc.dataset.pc, S = G.S;
+      if (a === 'ride') UI.onRide && UI.onRide(); else if (a === 'call') { G.dogCall(G.dogActive()); toast(`${G.dogName(G.dogActive())} comes running.`, 'good'); }
+      else if (a === 'wait') { const p = UI.dogPos ? UI.dogPos() : S.pos; G.dogWait(p.x, p.y); } else if (a === 'camp') G.dogCamp(G.dogActive()); else if (a === 'dun') G.setDungeonPref(pc.dataset.v);
+      refreshHud(); return renderSheet(); }
+ const cs = e.target.closest('[data-cs]'); if (cs) { G.setCompanion(cs.dataset.id, cs.dataset.cs, cs.dataset.cs === 'show' ? cs.dataset.v === '1' : cs.dataset.v); return renderSheet(); }
     const b = e.target.closest('[data-lamp]'); if (!b) return;
     if (b.dataset.lamp === 'page') return openMenu('lamp');
     if (b.dataset.lamp === 'human') { G.setLumenHuman(!G.S.familiar.human); return renderSheet(); }
@@ -700,7 +721,7 @@ const MENU = [
   { id: 'save', label: 'Save', pages: ['save'] },
   { id: 'system', label: 'System', pages: ['settings', 'controls', 'addons'] },
 ];
-const JUMPDRIVE_PAGES = ['profile', 'terminal', 'phone', 'companions'];
+const JUMPDRIVE_PAGES = ['profile', 'terminal', 'phone'];
 export function openMenu(active) {
   const jd = G.hasJumpDrive();
   const pages = [
@@ -723,7 +744,7 @@ export function openMenu(active) {
     { id: 'followers', label: 'Followers', render: renderFollowers, bind: bindFollowers, on: G.followersOn() },
     { id: 'horse', label: 'Horse', render: renderHorse, bind: bindHorse, on: !!G.horse() },
     { id: 'staff', label: 'Staff', render: renderStaff, bind: bindStaff, on: G.S.crew.length > 0 || Object.keys(G.S.rescues || {}).length > 0 },
-    { id: 'companions', label: 'Companions', render: renderCompanions, bind: bindCompanions, on: jd },
+    { id: 'companions', label: 'Companions', render: renderCompanions, bind: bindCompanions, on: true },
     { id: 'music', label: 'Music', render: renderMusic, bind: bindMusic },
     { id: 'lamp', label: 'Lamp', render: renderLamp, bind: bindLamp },
     { id: 'markbook', label: 'MarkBook', render: renderMarkBook, bind: bindMarkBook },
