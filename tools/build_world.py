@@ -83,6 +83,15 @@ buildings = [
     {"id": "brewery", "name": "Old Brewery",       "kind": "brewery", "x": 8,  "y": 25, "w": 5, "h": 4, "roof": "#5b4a2f", "door": [10, 29]},
     {"id": "home",    "name": "Your Hall",         "kind": "home",    "x": 24, "y": 25, "w": 4, "h": 3, "roof": "#3e4a35", "door": [25, 28]},
 ]
+# ---- v0.13.1: the bakery and the named smiths, along the south of Emberwell (kept clear of the brewery door and its path) ----
+buildings += [
+    {"id": "bakery",       "name": "The Rising Loaf Bakery", "kind": "shop",       "x": 8,  "y": 35, "w": 5, "h": 3, "roof": "#a0683a", "door": [10, 38]},
+    {"id": "glens_smithy", "name": "Glen's Smithy",          "kind": "shop",       "x": 13, "y": 35, "w": 4, "h": 3, "roof": "#5a3a2f", "door": [14, 38]},
+    {"id": "sams_weapons", "name": "Sam's Weapons",          "kind": "blacksmith", "x": 20, "y": 35, "w": 4, "h": 3, "roof": "#6a2f2f", "door": [21, 38]},
+    {"id": "igors_armor",  "name": "Igor's Armor",           "kind": "blacksmith", "x": 26, "y": 35, "w": 4, "h": 3, "roof": "#3f4a5a", "door": [27, 38]},
+]
+for _b in buildings[-4:]:
+    rect(_b["door"][0] - 1, _b["door"][1], _b["door"][0] + 1, _b["door"][1] + 2, ".")   # a clear doorstep
 for b in buildings:  # keep footprints clear of resources
     rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 

@@ -36,11 +36,15 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
-**v0.13 Hearth and Anvil** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.13/) · [guide](#hearth-and-anvil-v013) · [plan](docs/plans/v0.13-crafts-and-trade.md)) 2026-12-05. Cook your farm crops and game at hearths and forge iron at anvils: new meals, trade goods and armor.
+**v0.13.1 Second Business** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.13.1/) · [guide](#second-business-v0131) · [plan](docs/plans/v0.13-crafts-and-trade.md)) 2026-12-06. A bakery as your second business, eight more businesses to buy, and three named smiths in Emberwell.
+
+<p align="center"><img src="docs/screenshots/v0.13.1/street-desktop.jpg" alt="The new shops in Emberwell" width="38%"> <img src="docs/screenshots/v0.13.1/bakery-phone.jpg" alt="The bakery on a phone" width="22%"> <img src="docs/screenshots/v0.13.1/igor-phone.jpg" alt="Igor's Armor" width="22%"></p>
+
+**Previous: v0.13 Hearth and Anvil** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.13/) · [guide](#hearth-and-anvil-v013) · [plan](docs/plans/v0.13-crafts-and-trade.md)) 2026-12-05. Cook your farm crops and game at hearths and forge iron at anvils: new meals, trade goods and armor.
 
 <p align="center"><img src="docs/screenshots/v0.13/hearth-phone.jpg" alt="The hearth on a phone" width="22%"> <img src="docs/screenshots/v0.13/anvil-phone.jpg" alt="The anvil on a phone" width="22%"> <img src="docs/screenshots/v0.13/anvil-desktop.jpg" alt="The anvil on desktop" width="40%"></p>
 
-**Previous: v0.12.11 Magic, New UI, Responsive and 4K Scale Updates** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.11/) · [guide](#new-ui-and-4k-scale-v01211)) 2026-12-05. A clean touch screen where every button has one job, and controls that size to the display, from iPhone to iPad to laptop to 4K TV.
+**Earlier: v0.12.11 Magic, New UI, Responsive and 4K Scale Updates** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.12.11/) · [guide](#new-ui-and-4k-scale-v01211)) 2026-12-05. A clean touch screen where every button has one job, and controls that size to the display, from iPhone to iPad to laptop to 4K TV.
 
 <p align="center"><img src="docs/screenshots/v0.12.11/phone.jpg" alt="A clean phone screen" width="20%"> <img src="docs/screenshots/v0.12.11/ipad.jpg" alt="iPad" width="30%"> <img src="docs/screenshots/v0.12.11/tv-4k.jpg" alt="4K screen" width="40%"></p>
 
@@ -73,7 +77,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.13) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.13.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.13.1** Second Business | 2026-12-06 | Bakery plus eight more businesses, a Businesses page, and the named smiths Glen, Igor and Sam. | [Play](https://sukonik.github.io/codemark/versions/v0.13.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.13.1/m/) | [source](https://github.com/Sukonik/codemark/commit/89ad238) |
 | **v0.13** Hearth and Anvil | 2026-12-05 | Hearth and Anvil tabs, smithing live, new meals and forged armor, markets buy the goods. | [Play](https://sukonik.github.io/codemark/versions/v0.13/) | [Phone](https://sukonik.github.io/codemark/versions/v0.13/m/) | [source](https://github.com/Sukonik/codemark/commit/75c98f3) |
 | **v0.12.11** Magic, New UI, Responsive and 4K Scale Updates | 2026-12-05 | One job per touch button; white glass HUD; scales for laptop, 21 and 27 inch, and 4K TV screens. | [Play](https://sukonik.github.io/codemark/versions/v0.12.11/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.11/m/) | [source](https://github.com/Sukonik/codemark/commit/1355e84) |
 | **v0.12.10** Clean Cast | 2026-12-05 | Cast button only casts; spell choice stays on the U wheel. | [Play](https://sukonik.github.io/codemark/versions/v0.12.10/) | [Phone](https://sukonik.github.io/codemark/versions/v0.12.10/m/) | [source](https://github.com/Sukonik/codemark/commit/ae70d96) |
@@ -695,6 +700,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Second Business (v0.13.1)
+
+DRAFT balance and names. **The bakery** (The Rising Loaf Bakery, south Emberwell) sells the deed for 90 gold. Open its **Businesses** tab, buy it, then **Stock** it with grain you carry: every hour it turns 3 grain into 2 loaves of bread, even while you sleep. **Take** the bread or hire a **manager** (restocks and sells at dawn, keeps 10%); **staff** raise the sale price 10% each, and your **Commerce** level adds 3% per level. A **brick oven** doubles the speed. The bakery also sells the **pastry shop** deed (needs the bakery first). Other deeds: the **Royal Market** sells the cider mill, winery, cheese shop, produce market and meats market; **Calderon's Fish Market** in Saltby sells the seafood market; **Mara's Goods** sells the general store. Run all of them from **Menu > World > Businesses** (it appears after your first deed). Everything is data in `data/ventures.json`; the nine businesses share one engine. **Named smiths** in south Emberwell: **Glen's Smithy** (anvil, buys iron goods), **Igor's Armor** (armor and an anvil) and **Sam's Weapons** (every guild blade). Glen, Igor and Sam are `proposed: true` DRAFT characters and the business names are DRAFT. Forged armor is no longer sold at forges. Save field: `ventures`. Fixture: `tools/saves/era19-v013-live.json` (exported from the live v0.13).
+
 ## Hearth and Anvil (v0.13)
 
 DRAFT balance. Open any inn, tavern or canteen and tap the **Hearth** tab; open any forge and tap **Anvil**. Each recipe shows what it makes, what you need (with how many you carry) and the skill level. **Cooking** turns farm crops, game, eggs and milk into meals that heal more than plain food (bread, garden soup, buttered potatoes, fruit plate, berry jam, bean chili, stir fry, rabbit stew, apple tart, pumpkin soup, kiwi tart, roast venison). **Smithing** is now live: smelt 2 ore and 1 log into an iron bar, then make nails, hinges, horseshoes and iron pots to sell, and forge a helm, gauntlets, greaves, pauldrons and a breastplate (once each) that go into the gear screen. Markets and inns buy the goods. Recipes live in `data/recipes.json`. Save field: `crafts.made`. Fixture: `tools/saves/era18-v01211-live.json` (exported from the live v0.12.11). Next: a second business, servants and stewards, thanes and followers (see the [plan](docs/plans/v0.13-crafts-and-trade.md)).
@@ -877,7 +886,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.13). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.13.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

@@ -27,7 +27,7 @@ for (const r of D.recipes.recipes) {
   assert.ok(r.makes || r.gear, r.id + ' makes something');
 }
 for (const [id, st] of Object.entries(D.recipes.stations)) for (const sh of st.shops) assert.ok(D.biz.shops[sh], `${id} station shop exists: ${sh}`);
-for (const sh of D.recipes.stations.anvil.shops) assert.ok(D.biz.shops[sh].forge, 'anvils are in forges: ' + sh);
+for (const sh of D.recipes.stations.anvil.shops) assert.ok(D.biz.shops[sh].forge || D.biz.shops[sh].focus || sh === 'glens_smithy', 'anvils are in forges or smithies: ' + sh);
 assert.ok(!D.skills.skills.find(s => s.id === 'smithing').planned, 'smithing is live');
 assert.deepEqual(S.crafts, { made: {} }, 'crafts state defaults');
 

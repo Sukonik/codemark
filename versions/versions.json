@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.13.1",
+   "name": "Second Business",
+   "date": "2026-12-06",
+   "commit": "89ad238",
+   "summary": "A bakery as your second business, eight more businesses to buy, and three named smiths.",
+   "highlights": [
+    "The Rising Loaf Bakery in Emberwell: buy the deed, stock grain, bake bread hour after hour, even while you sleep",
+    "Eight more businesses: pastry shop, cider mill, winery, cheese shop, produce market, meats market, seafood market and general store, all on one data-driven engine",
+    "Managers restock and sell at dawn; staff and your Commerce level raise the price",
+    "New Menu > World > Businesses page to run them all",
+    "Glen's Smithy (anvil and ironwork), Igor's Armor and Sam's Weapons in Emberwell (keepers are DRAFT names)",
+    "Old saves load untouched (new ventures field)"
+   ],
+   "screenshots": [
+    "street-desktop.jpg",
+    "bakery-phone.jpg",
+    "bakery-desktop.jpg",
+    "igor-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.13",
    "name": "Hearth and Anvil",
    "date": "2026-12-05",
