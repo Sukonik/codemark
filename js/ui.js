@@ -1110,7 +1110,7 @@ export function openShop(kind) {
         }
       }
     },
-  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab()] : []), ...(G.RS().boards.includes(kind) ? [boardTab()] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab()] : []), ...(G.RS().boards.includes(kind) ? [boardTab()] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
 }
 // A blacksmith: every guild weapon for coin, and a note on which guild it belongs to.
 export function openForge(id) {
@@ -1126,7 +1126,7 @@ export function openForge(id) {
         const joined = S.guilds[w.guild] ? ' · you are a member' : '';
         return `<li class="row"><span class="dot" style="background:${w.color}"></span><span class="grow"><b>${esc(w.name)}</b><small>${cfg.house ? `<span style="color:${tc.color}">${esc(tc.label)}</span>` : esc(w.guildName)}${joined} · ${esc(weaponLine(w))}<br>${esc(w.blurb)}</small></span>${btn}</li>`;
       }).join('');
-      const armor = G.D.gear.gear.filter(g => g.price && !g.crafted).map(g => {
+      const armor = G.D.gear.gear.filter(g => g.price && !g.crafted && !g.fashion).map(g => {
         const own = S.gearOwned.includes(g.id), on = S.gear[g.slot] === g.id;
         const btn = on ? '<span class="tag-planned">Worn</span>' : own ? `<button data-wear="${g.id}">Wear</button>` : `<button data-buyg="${g.id}" ${S.gold >= g.price ? '' : 'disabled'}>${g.price} gold</button>`;
         return `<li class="row"><span class="dot" style="background:${g.color}"></span><span class="grow"><b>${esc(g.name)}</b><small>${g.slot === 'mask' ? 'Mask · filters the spore air of the Gloomwild' : `Armor · blocks ${g.defense}% of damage`}</small></span>${btn}</li>`;
@@ -1397,6 +1397,29 @@ const homeTab = (label = 'Hall', blurb = 'A small hall with a big future. Rest h
 });
 export function openHome(name) { openSheet(name || 'Your Hall', [homeTab()]); }
 
+// v0.16.6: the Silver Shop wardrobe: choose a piece and its design, wear it, and it shows on your hero
+function wardrobeTab() {
+  return {
+    id: 'wd', label: 'Wardrobe',
+    render: () => {
+      const S = G.S, open = G.wardrobeOpen();
+      return `<p>${open ? 'Pick a design, buy it, and wear it. What you wear shows on your hero, and each fashion piece worn adds 1 percent to what shops pay you (up to 6 percent). You are wearing ' + G.fashionWorn() + '.' : 'The wardrobe opens once you lease the Silver Shop (Businesses tab).'}</p><ul class="list">${G.fashionGear().map(g => {
+        const own = S.gearOwned.includes(g.id), on = Object.values(S.gear).includes(g.id), cur = (S.fashion || {})[g.id] || g.designs[0].id;
+        const sel = `<select data-fd="${g.id}" aria-label="Design for ${esc(g.name)}">${g.designs.map(d => `<option value="${d.id}" ${d.id === cur ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select>`;
+        const btn = on ? '<span class="tag-planned">Worn</span>' : own ? `<button data-fwear="${g.id}">Wear</button>` : `<button data-fbuy="${g.id}" ${open && S.gold >= g.price ? '' : 'disabled'}>${g.price} gold</button>`;
+        return `<li class="row"><span class="dot" style="background:${G.fashionColor(g.id)}"></span><span class="grow"><b>${esc(g.name)}</b><small>${esc(G.gearSlots().find(x => x.id === g.slot)?.label || g.slot)}${g.defense ? ` · blocks ${g.defense}%` : ''}</small>${sel}</span>${btn}</li>`;
+      }).join('')}</ul>`;
+    },
+    bind: body => {
+      body.onchange = e => { const sel = e.target.closest('[data-fd]'); if (sel) { if (G.S.gearOwned.includes(sel.dataset.fd)) G.setDesign(sel.dataset.fd, sel.value); else { (G.S.fashion ||= {})[sel.dataset.fd] = sel.value; } refreshHud(); renderSheet(); } };
+      body.onclick = e => {
+        const b = e.target.closest('[data-fbuy]'), w = e.target.closest('[data-fwear]');
+        if (b) { const sel = body.querySelector(`[data-fd="${b.dataset.fbuy}"]`); const r = G.buyFashion(b.dataset.fbuy, sel?.value); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); }
+        if (w) { G.equipGear(w.dataset.fwear); refreshHud(); renderSheet(); }
+      };
+    },
+  };
+}
 // v0.16.5: a castle: the hall, the Horse Stable and the dog kennel
 export function openCastle(name) {
   const C = G.CS(), c = () => G.S.castle;

@@ -141,7 +141,7 @@
   ],
   "where": [
    "East Wardwood, south of the Fort Dunmore road. The plot is called Wardwood Hunting Lodge, nine hundred gold, and Benedict Ashcombe signs the deed.",
-    "Come back and tell me when you have it."
+   "Come back and tell me when you have it."
   ],
   "later": "Of course. The deer are not going anywhere. I will keep a count.",
   "remind": "The lodge is in the east Wardwood. Nine hundred gold, Benedict Ashcombe holds the deed. No pressure. Some pressure.",
@@ -152,5 +152,34 @@
   ],
   "after": "The lodge is the best thing anyone has ever done for me. Thank you.",
   "toast": "Cass's gift: the Wardwood Yumi and 400 gold"
+ },
+ "wedding": {
+  "hint": null,
+  "propose": [
+   "The mansion is ours, and every room has a story already. There is one more thing I want to ask.",
+   "I have not stopped smiling since the keys. Will you marry me? I would like to share the whole dream, not just the house."
+  ],
+  "prompt": "Marry Nissa?",
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes, I will marry you"
+   },
+   {
+    "id": "no",
+    "label": "Not yet"
+   }
+  ],
+  "yes": [
+   "Yes. Oh, yes. Gran will cry first, then Cass will make a speech, and then we will all pretend he did not.",
+   "Come to the mansion at sunset. The whole Gateway is invited, and the silver roof will be lit."
+  ],
+  "no": "Of course. The dream is not going anywhere, and neither am I.",
+  "toast": "You are married to Nissa Tidelove",
+  "perk": {
+   "gold": 25,
+   "line": "Nissa's household earned {gold} gold overnight"
+  },
+  "after": "Welcome home. There is always a room for you, and for anyone we free."
  }
 }

@@ -706,6 +706,243 @@
    },
    "unique": true,
    "blurb": "House Ravelle's thanks. Adds 10 health. DRAFT."
+  },
+  {
+   "id": "tailored_coat",
+   "name": "Tailored Coat",
+   "slot": "armor",
+   "tier": "ok",
+   "price": 140,
+   "color": "#b8c0cc",
+   "fashion": true,
+   "designs": [
+    {
+     "id": "silver",
+     "name": "Silver",
+     "color": "#b8c0cc"
+    },
+    {
+     "id": "midnight",
+     "name": "Midnight",
+     "color": "#26324f"
+    },
+    {
+     "id": "emerald",
+     "name": "Emerald",
+     "color": "#2f7a55"
+    }
+   ],
+   "defense": 6
+  },
+  {
+   "id": "silver_gown",
+   "name": "Silver Gown",
+   "slot": "armor",
+   "tier": "ok",
+   "price": 260,
+   "color": "#b8c0cc",
+   "fashion": true,
+   "designs": [
+    {
+     "id": "silver",
+     "name": "Silver",
+     "color": "#b8c0cc"
+    },
+    {
+     "id": "crimson",
+     "name": "Crimson",
+     "color": "#a8323e"
+    },
+    {
+     "id": "plum",
+     "name": "Plum",
+     "color": "#6a3a6a"
+    }
+   ],
+   "defense": 8
+  },
+  {
+   "id": "court_doublet",
+   "name": "Court Doublet",
+   "slot": "armor",
+   "tier": "ok",
+   "price": 300,
+   "color": "#26324f",
+   "fashion": true,
+   "designs": [
+    {
+     "id": "midnight",
+     "name": "Midnight",
+     "color": "#26324f"
+    },
+    {
+     "id": "crimson",
+     "name": "Crimson",
+     "color": "#a8323e"
+    },
+    {
+     "id": "gold",
+     "name": "Gold",
+     "color": "#d9a933"
+    }
+   ],
+   "defense": 8
+  },
+  {
+   "id": "silk_cloak",
+   "name": "Silk Cloak",
+   "slot": "cape",
+   "tier": "ok",
+   "price": 120,
+   "color": "#a8323e",
+   "fashion": true,
+   "designs": [
+    {
+     "id": "crimson",
+     "name": "Crimson",
+     "color": "#a8323e"
+    },
+    {
+     "id": "midnight",
+     "name": "Midnight",
+     "color": "#26324f"
+    },
+    {
+     "id": "emerald",
+     "name": "Emerald",
+     "color": "#2f7a55"
+    }
+   ]
+  },
+  {
+   "id": "embroidered_scarf",
+   "name": "Embroidered Scarf",
+   "slot": "neck",
+   "tier": "ok",
+   "price": 70,
+   "color": "#d9a933",
+   "fashion": true,
+   "designs": [
+    {
+     "id": "gold",
+     "name": "Gold",
+     "color": "#d9a933"
+    },
+    {
+     "id": "crimson",
+     "name": "Crimson",
+     "color": "#a8323e"
+    },
+    {
+     "id": "silver",
+     "name": "Silver",
+     "color": "#b8c0cc"
+    }
+   ]
+  },
+  {
+   "id": "fine_boots",
+   "name": "Fine Boots",
+   "slot": "feet",
+   "tier": "ok",
+   "price": 90,
+   "color": "#26324f",
+   "fashion": true,
+   "designs": [
+    {
+     "id": "midnight",
+     "name": "Midnight",
+     "color": "#26324f"
+    },
+    {
+     "id": "plum",
+     "name": "Plum",
+     "color": "#6a3a6a"
+    },
+    {
+     "id": "silver",
+     "name": "Silver",
+     "color": "#b8c0cc"
+    }
+   ]
+  },
+  {
+   "id": "feathered_cap",
+   "name": "Feathered Cap",
+   "slot": "head",
+   "tier": "ok",
+   "price": 80,
+   "color": "#2f7a55",
+   "fashion": true,
+   "designs": [
+    {
+     "id": "emerald",
+     "name": "Emerald",
+     "color": "#2f7a55"
+    },
+    {
+     "id": "crimson",
+     "name": "Crimson",
+     "color": "#a8323e"
+    },
+    {
+     "id": "midnight",
+     "name": "Midnight",
+     "color": "#26324f"
+    }
+   ]
+  },
+  {
+   "id": "lace_gloves",
+   "name": "Lace Gloves",
+   "slot": "hands",
+   "tier": "ok",
+   "price": 60,
+   "color": "#b8c0cc",
+   "fashion": true,
+   "designs": [
+    {
+     "id": "silver",
+     "name": "Silver",
+     "color": "#b8c0cc"
+    },
+    {
+     "id": "gold",
+     "name": "Gold",
+     "color": "#d9a933"
+    },
+    {
+     "id": "plum",
+     "name": "Plum",
+     "color": "#6a3a6a"
+    }
+   ]
+  },
+  {
+   "id": "silver_brooch",
+   "name": "Silver Brooch",
+   "slot": "jewelry",
+   "tier": "ok",
+   "price": 150,
+   "color": "#b8c0cc",
+   "fashion": true,
+   "designs": [
+    {
+     "id": "silver",
+     "name": "Silver",
+     "color": "#b8c0cc"
+    },
+    {
+     "id": "gold",
+     "name": "Gold",
+     "color": "#d9a933"
+    },
+    {
+     "id": "emerald",
+     "name": "Emerald",
+     "color": "#2f7a55"
+    }
+   ]
   }
  ],
  "slots": [
@@ -815,5 +1052,6 @@
    "group": "Tech"
   }
  ],
- "techDrop": 0.01
+ "techDrop": 0.01,
+ "fashionNote": "v0.16.6. Fashion pieces from the Silver Shop wardrobe. You pick a design (colour) when you buy; each worn piece adds 1 percent to what shops pay you, up to 6 percent."
 }

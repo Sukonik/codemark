@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.16.6",
+   "name": "Wardrobe and Wedding",
+   "date": "2026-12-06",
+   "commit": "d25426d5a54137dbc05853d488f44358b316487c",
+   "summary": "The Silver Shop sells wearable fashion in designs you choose, and Nissa proposes once you romance her and own the Silver Mansion.",
+   "highlights": [
+    "New Wardrobe tab in the Silver Shop once you lease it: nine pieces (coats, gowns, cloaks, boots, caps, gloves, scarves, brooches), each in three designs you choose",
+    "What you wear shows on your hero: worn armor sets your colour and a cape sets the accent",
+    "Each fashion piece worn adds 1 percent to what shops pay you, up to 6 percent",
+    "Nissa proposes when you are in romance and own the Silver Mansion (DRAFT). You can marry one person at a time, and a married Nissa adds 25 gold a morning to the household",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-wardrobe.jpg",
+    "desktop-hero.jpg",
+    "phone-propose.jpg"
+   ]
+  },
+  {
    "version": "v0.16.5",
    "name": "Castle Stable and Dogs",
    "date": "2026-12-06",
