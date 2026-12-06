@@ -4,7 +4,7 @@
    "version": "v0.13.2",
    "name": "Clean View and Crew",
    "date": "2026-12-06",
-   "commit": "e6c67da",
+   "commit": "474e3c5",
    "summary": "A clean, sharp view on every screen (mirroring, rotation, iPhone 12 Pro) and servants and stewards you can hire.",
    "highlights": [
     "Game resolution now follows the real screen and pixel ratio, so characters and mobs stay crisp on iPhone and iPad",
