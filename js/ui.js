@@ -8,6 +8,7 @@ import { VERSION, VERSION_NAME, ARCHIVE, VERSIONS_URL } from './version.js';
 import { weaponIconURL } from './textures.js';
 import { itemIcon } from './itemart.js';
 import * as Music from './music.js';
+import * as V from './viewport.js';
 import { initPress, wireTabs, dialogOpen, dialogClose } from './royal.js';
 
 const $ = id => document.getElementById(id);
@@ -1487,9 +1488,28 @@ function renderSettings() {
     <li class="row"><span class="grow"><b>RAM saver</b><small>Off by default. Turn it on for a smaller drawing size and less memory use; the picture is a little softer. Good for older phones.</small></span><label class="switch"><input type="checkbox" data-pref="ramSaver" ${p.ramSaver ? 'checked' : ''}> ${p.ramSaver ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Spell buttons</b><small>Off by default. Shows your quick-slot spells as buttons on screen. The magic wheel (U) and keys 1 to 4 always work.</small></span><label class="switch"><input type="checkbox" data-pref="spellButtons" ${p.spellButtons ? 'checked' : ''}> ${p.spellButtons ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Battery saver</b><small>Off by default. Caps the game at 30 frames per second and turns off the night glow, so phones stay cooler.</small></span><label class="switch"><input type="checkbox" data-pref="batterySaver" ${p.batterySaver ? 'checked' : ''}> ${p.batterySaver ? 'On' : 'Off'}</label></li></ul>
+    <h3 class="section">Screen</h3><ul class="list">
+    <li class="row"><span class="grow"><b>Match screen resolution</b><small>On by default. Draws the game at your screen's real sharpness and re-matches when the screen changes, like when you mirror with AirPlay or cast. Off draws at standard sharpness.</small></span><label class="switch"><input type="checkbox" data-pref="matchScreen" ${p.matchScreen !== false ? 'checked' : ''}> ${p.matchScreen !== false ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Fit screen now</b><small>${screenStatus()}</small></span><button data-scr="fit">Fit</button></li>
+    <li class="row"><span class="grow"><b>Full screen</b><small>${fsNote()}</small></span><button data-scr="fs" ${V.fullscreenSupported() ? '' : 'disabled'}>${V.isFullscreen() ? 'Exit full screen' : 'Full screen'}</button></li></ul>
     <p class="note">These are saved with this device's game. A change applies right away.</p>`;
 }
-function bindSettings(body) { body.onchange = e => { const k = e.target.dataset.pref; if (!k) return; G.setPref(k, e.target.checked); renderSheet(); }; }
+function screenStatus() {
+  const i = V.info(G.S.prefs);
+  const bits = [`Drawing ${i.W} by ${i.H} for a ${i.w} by ${i.h} view at ${i.dpr}x`];
+  if (i.changedRecently) bits.push('The screen just changed (mirroring or casting is likely), so it re-matched');
+  else if (i.external) bits.push('An extra display is connected');
+  bits.push('Browsers cannot name AirPlay directly, so this watches for the screen changing and re-matches each time');
+  return bits.join('. ') + '.';
+}
+function fsNote() {
+  if (!V.fullscreenSupported()) return V.standalone() ? 'You are already running as a home screen app, which is full screen.' : 'This browser has no full screen for web pages (iPhone Safari). Use Share > Add to Home Screen, then open CODEMARK from the icon for a full screen app.';
+  return V.isFullscreen() ? 'You are in full screen. Tap to leave it (Esc works on a keyboard).' : 'Hides the browser bars so the game fills the screen.';
+}
+function bindSettings(body) {
+  body.onchange = e => { const k = e.target.dataset.pref; if (!k) return; G.setPref(k, e.target.checked); V.refit(); renderSheet(); };
+  body.onclick = e => { const b = e.target.closest('[data-scr]'); if (!b) return; if (b.dataset.scr === 'fit') { V.refit(); renderSheet(); } else V.toggleFullscreen().then(() => setTimeout(renderSheet, 300)); };
+}
 
 // ---------- v0.10: Music page, rumors, the pier, bards and the duet ----------
 function rumorsTab() {

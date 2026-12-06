@@ -36,6 +36,10 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.13.2.1 Screen Match** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.13.2.1/) · [guide](#screen-match-v01321)) 2026-12-06. Settings to match your screen's resolution, re-fit after mirroring, and enter or exit full screen.
+
+<p align="center"><img src="docs/screenshots/v0.13.2.1/screen-phone.jpg" alt="Screen settings on a phone" width="22%"></p>
+
 **v0.13.2 Clean View and Crew** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.13.2/) · [guide](#clean-view-and-crew-v0132) · [plan](docs/plans/v0.13-crafts-and-trade.md)) 2026-12-06. Sharp, centered view on every screen and mirror, plus servants and stewards.
 
 <p align="center"><img src="docs/screenshots/v0.13.2/hire-phone.jpg" alt="Hire tab on a phone" width="22%"> <img src="docs/screenshots/v0.13.2/hire-desktop.jpg" alt="Hire tab on desktop" width="38%"></p>
@@ -81,7 +85,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.13.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.13.2.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.13.2.1** Screen Match | 2026-12-06 | Match screen resolution setting, Fit button, full screen on and off. | [Play](https://sukonik.github.io/codemark/versions/v0.13.2.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.13.2.1/m/) | [source](https://github.com/Sukonik/codemark/commit/COMMIT) |
 | **v0.13.2** Clean View and Crew | 2026-12-06 | Crisp rendering and camera follow on all screens and mirrors; hire servants and stewards. | [Play](https://sukonik.github.io/codemark/versions/v0.13.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.13.2/m/) | [source](https://github.com/Sukonik/codemark/commit/COMMIT) |
 | **v0.13.1** Second Business | 2026-12-06 | Bakery plus eight more businesses, a Businesses page, and the named smiths Glen, Igor and Sam. | [Play](https://sukonik.github.io/codemark/versions/v0.13.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.13.1/m/) | [source](https://github.com/Sukonik/codemark/commit/89ad238) |
 | **v0.13** Hearth and Anvil | 2026-12-05 | Hearth and Anvil tabs, smithing live, new meals and forged armor, markets buy the goods. | [Play](https://sukonik.github.io/codemark/versions/v0.13/) | [Phone](https://sukonik.github.io/codemark/versions/v0.13/m/) | [source](https://github.com/Sukonik/codemark/commit/75c98f3) |
@@ -705,6 +710,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Screen Match (v0.13.2.1)
+
+Menu > System > Settings > **Screen**. **Match screen resolution** (on by default) draws the game at your screen's real sharpness; off draws at standard sharpness. The game watches for the screen changing (size, pixel ratio, orientation or another display), which is what AirPlay mirroring and casting look like to a web page, and re-fits each time. Browsers cannot name AirPlay directly, so this is a best guess. **Fit** re-fits on demand and shows what is being drawn. **Full screen** enters and exits full screen. iPhone Safari has no web full screen: use Share > Add to Home Screen and open CODEMARK from the icon (the game detects that it is running as a home screen app).
+
 ## Clean View and Crew (v0.13.2)
 
 DRAFT balance and names. **View:** the game now renders at your screen's real pixel ratio (capped for 4K), so sprites stay sharp on iPhone and iPad, and it resizes and re-centers on the player after rotating, mirroring or casting to a big screen. If a mirrored view ever freezes, it wakes itself within a couple of seconds. **Crew:** open an inn or tavern and tap **Hire**. A servant (20 gold, 2 a day) counts as staff at a business. A steward (80 gold, 6 a day) runs one like a manager but keeps 5%. Assign them in **Menu > Businesses**. Wages come out at dawn; if you cannot pay, they quit. Up to 8 hired. Worker names are `proposed`.
@@ -895,7 +904,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.13.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.13.2.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

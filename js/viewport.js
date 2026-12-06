@@ -11,7 +11,7 @@ export function measure(prefs) {
   const host = document.getElementById('game'), r = host ? host.getBoundingClientRect() : { width: 0, height: 0 };
   const vv = window.visualViewport;
   const w = Math.max(160, Math.round(r.width || (vv ? vv.width : 0) || innerWidth)), h = Math.max(160, Math.round(r.height || (vv ? vv.height : 0) || innerHeight));
-  let dpr = prefs && prefs.ramSaver ? 1 : Math.min(window.devicePixelRatio || 1, 3);
+  let dpr = prefs && (prefs.ramSaver || prefs.matchScreen === false) ? 1 : Math.min(window.devicePixelRatio || 1, 3);
   dpr = Math.max(1, Math.min(dpr, Math.sqrt(MAX_PIXELS / (w * h))));
   dpr = Math.floor(dpr * 4) / 4;
   return { w, h, dpr, W: Math.round(w * dpr), H: Math.round(h * dpr) };
@@ -57,4 +57,28 @@ export function watch(game, getPrefs) {
     }
     if (slept) go();
   }, 1500);
+}
+
+// ---------- v0.13.3: screen match, mirroring hints and full screen (Settings page) ----------
+// Browsers cannot say "this is AirPlay". What they do tell us is when the screen changes (size, pixel ratio,
+// orientation, another display). We treat any such change as "mirroring or casting likely" and re-match.
+let _game = null, _getPrefs = () => ({}), _sig = null, _changedAt = 0;
+const sigNow = () => `${screen.width}x${screen.height}@${window.devicePixelRatio || 1}/${innerWidth}x${innerHeight}`;
+export function standalone() { return !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)); }
+export function fullscreenSupported() { const e = document.documentElement; return !!(e.requestFullscreen || e.webkitRequestFullscreen); }
+export function isFullscreen() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+export function toggleFullscreen() {
+  const d = document, e = d.documentElement;
+  if (isFullscreen()) return Promise.resolve((d.exitFullscreen || d.webkitExitFullscreen).call(d)).catch(() => {});
+  const f = e.requestFullscreen || e.webkitRequestFullscreen;
+  return f ? Promise.resolve(f.call(e)).catch(() => {}) : Promise.resolve();
+}
+export function refit() { if (_game) sync(_game, _getPrefs()); }
+export function info(prefs) {
+  const m = measure(prefs || _getPrefs()), ext = !!(screen.isExtended), recent = Date.now() - _changedAt < 60000 && _changedAt > 0;
+  return { ...m, screenW: screen.width, screenH: screen.height, ratio: window.devicePixelRatio || 1, external: ext, changedRecently: recent, standalone: standalone(), fullscreen: isFullscreen(), canFullscreen: fullscreenSupported() };
+}
+export function startDetect(game, getPrefs) {
+  _game = game; _getPrefs = getPrefs; _sig = sigNow();
+  setInterval(() => { const s = sigNow(); if (s !== _sig) { _sig = s; _changedAt = Date.now(); refit(); setTimeout(refit, 400); setTimeout(refit, 1200); } }, 1000);
 }

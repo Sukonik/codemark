@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.13.2.1",
+   "name": "Screen Match",
+   "date": "2026-12-06",
+   "commit": "COMMIT",
+   "summary": "Settings for matching your screen's resolution, a Fit button for mirrored screens, and full screen on or off.",
+   "highlights": [
+    "Settings > Screen: Match screen resolution (on by default) draws at the real pixel ratio and re-matches when the screen changes",
+    "Screen change watcher treats a new size, pixel ratio or display as likely AirPlay or casting and re-fits (browsers cannot name AirPlay directly)",
+    "Fit screen now button shows what is being drawn and re-fits on demand",
+    "Full screen button to enter and exit; iPhone Safari has no web full screen, so it points to Add to Home Screen (home screen app is detected)",
+    "Old saves load untouched (new matchScreen preference)"
+   ],
+   "screenshots": [
+    "screen-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.13.2",
    "name": "Clean View and Crew",
    "date": "2026-12-06",
