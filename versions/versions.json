@@ -4,7 +4,7 @@
    "version": "v0.15.1",
    "name": "Staff and Rescues",
    "date": "2026-12-06",
-   "commit": "pending",
+   "commit": "a7753ab",
    "summary": "A Staff menu for servants with a task dropdown, servant lore, and the first rescue jobs: free hostages and choose what they become.",
    "highlights": [
     "People > Staff: every servant and steward on your payroll with Role, Task and Business dropdowns; servants bring back logs, stone, grain or coin at dawn",
