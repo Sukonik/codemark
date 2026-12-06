@@ -1,0 +1,362 @@
+{
+ "_note": "DRAFT. v0.13.1 Second Business and more. Every venture runs on the same rules: you stock the inputs, it makes the output while time passes (even while you sleep), a manager restocks and sells at dawn and keeps a cut, and staff raise the sale price. Add a venture here, not in code. Sellers and shop names are proposed (DRAFT). 'deed' says which shop sells the deed.",
+ "ventures": [
+  {
+   "id": "bakery",
+   "name": "The Rising Loaf Bakery",
+   "skill": "cooking",
+   "seller": "the baker",
+   "deed": {
+    "shop": "bakery",
+    "cost": 90
+   },
+   "needs": {
+    "grain": 3
+   },
+   "makes": {
+    "bread": 2
+   },
+   "minutes": 60,
+   "capacity": 40,
+   "xp": 4,
+   "handXp": 10,
+   "manager": {
+    "cost": 100,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 40,
+    "max": 4,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Brick oven",
+     "cost": 70,
+     "desc": "Two loaves bake at the same time (double the batches a day)."
+    }
+   ],
+   "blurb": "Turns wheat into farmhouse bread, every day, even while you are away."
+  },
+  {
+   "id": "pastry",
+   "name": "Sugar and Flour Pastry Shop",
+   "skill": "cooking",
+   "seller": "the pastry cook",
+   "deed": {
+    "shop": "bakery",
+    "cost": 150,
+    "requires": "bakery"
+   },
+   "needs": {
+    "apple": 2,
+    "grain": 2,
+    "egg": 1
+   },
+   "makes": {
+    "apple_tart": 3
+   },
+   "minutes": 90,
+   "capacity": 30,
+   "xp": 6,
+   "handXp": 14,
+   "manager": {
+    "cost": 140,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 40,
+    "max": 4,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Pastry oven",
+     "cost": 100,
+     "desc": "Two trays bake at once."
+    }
+   ],
+   "blurb": "Apple tarts for the market. Needs a bakery first."
+  },
+  {
+   "id": "cider_mill",
+   "name": "Hollow Oak Cider Mill",
+   "skill": "commerce",
+   "seller": "the miller",
+   "deed": {
+    "shop": "kingsreach_market",
+    "cost": 140
+   },
+   "needs": {
+    "apple": 4
+   },
+   "makes": {
+    "hard_cider": 2
+   },
+   "minutes": 90,
+   "capacity": 40,
+   "xp": 4,
+   "handXp": 10,
+   "manager": {
+    "cost": 120,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 40,
+    "max": 4,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second press",
+     "cost": 90,
+     "desc": "Two presses run at once."
+    }
+   ],
+   "blurb": "Presses your apples into cider."
+  },
+  {
+   "id": "winery",
+   "name": "Stonefield Winery",
+   "skill": "commerce",
+   "seller": "the vintner",
+   "deed": {
+    "shop": "kingsreach_market",
+    "cost": 260
+   },
+   "needs": {
+    "grapes": 4
+   },
+   "makes": {
+    "wine": 2
+   },
+   "minutes": 120,
+   "capacity": 30,
+   "xp": 6,
+   "handXp": 14,
+   "manager": {
+    "cost": 200,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 40,
+    "max": 4,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second cask room",
+     "cost": 160,
+     "desc": "Twice the casks."
+    }
+   ],
+   "blurb": "Grapes into red wine. Slow, but it sells well."
+  },
+  {
+   "id": "cheese_shop",
+   "name": "Blue Hollow Cheese Shop",
+   "skill": "commerce",
+   "seller": "the cheesemonger",
+   "deed": {
+    "shop": "kingsreach_market",
+    "cost": 150
+   },
+   "needs": {
+    "milk": 2
+   },
+   "makes": {
+    "cheese": 1
+   },
+   "minutes": 60,
+   "capacity": 40,
+   "xp": 4,
+   "handXp": 10,
+   "manager": {
+    "cost": 120,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 40,
+    "max": 4,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second wheel press",
+     "cost": 90,
+     "desc": "Twice the cheese."
+    }
+   ],
+   "blurb": "Milk from your dairy becomes cheese."
+  },
+  {
+   "id": "produce_market",
+   "name": "Greenbarrow Produce Market",
+   "skill": "commerce",
+   "seller": "the greengrocer",
+   "deed": {
+    "shop": "kingsreach_market",
+    "cost": 120
+   },
+   "needs": {
+    "carrot": 2,
+    "potato": 2,
+    "onion": 1
+   },
+   "makes": {
+    "produce_crate": 1
+   },
+   "minutes": 45,
+   "capacity": 40,
+   "xp": 3,
+   "handXp": 8,
+   "manager": {
+    "cost": 110,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 40,
+    "max": 4,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second packing table",
+     "cost": 80,
+     "desc": "Twice the crates."
+    }
+   ],
+   "blurb": "Packs your garden vegetables into crates for the city."
+  },
+  {
+   "id": "meats_market",
+   "name": "Redhook Meats Market",
+   "skill": "commerce",
+   "seller": "the butcher",
+   "deed": {
+    "shop": "kingsreach_market",
+    "cost": 130
+   },
+   "needs": {
+    "raw_meat": 2
+   },
+   "makes": {
+    "smoked_meat": 2
+   },
+   "minutes": 60,
+   "capacity": 40,
+   "xp": 4,
+   "handXp": 10,
+   "manager": {
+    "cost": 115,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 40,
+    "max": 4,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second smokehouse",
+     "cost": 85,
+     "desc": "Twice the smoking."
+    }
+   ],
+   "blurb": "Game and farm meat, smoked and sold."
+  },
+  {
+   "id": "seafood_market",
+   "name": "Tidewater Seafood Market",
+   "skill": "commerce",
+   "seller": "the fishmonger",
+   "deed": {
+    "shop": "saltby_fish",
+    "cost": 110
+   },
+   "needs": {
+    "mackerel": 3
+   },
+   "makes": {
+    "smoked_fish": 3
+   },
+   "minutes": 60,
+   "capacity": 40,
+   "xp": 4,
+   "handXp": 10,
+   "manager": {
+    "cost": 110,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 40,
+    "max": 4,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second rack",
+     "cost": 80,
+     "desc": "Twice the smoking."
+    }
+   ],
+   "blurb": "Your catch, smoked and sold."
+  },
+  {
+   "id": "general_store",
+   "name": "Wayside General Store",
+   "skill": "commerce",
+   "seller": "the shopkeeper",
+   "deed": {
+    "shop": "store",
+    "cost": 100
+   },
+   "needs": {
+    "logs": 2,
+    "ore": 1
+   },
+   "makes": {
+    "trade_goods": 2
+   },
+   "minutes": 60,
+   "capacity": 40,
+   "xp": 3,
+   "handXp": 8,
+   "manager": {
+    "cost": 100,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 40,
+    "max": 4,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second workbench",
+     "cost": 75,
+     "desc": "Twice the goods."
+    }
+   ],
+   "blurb": "Bundles logs and ore into trade goods."
+  }
+ ]
+}

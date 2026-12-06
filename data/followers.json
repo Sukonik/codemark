@@ -606,6 +606,65 @@
      "The dark suits you. It suits my armor, too."
     ]
    }
+  },
+  {
+   "id": "nissa_tidelove",
+   "role": "combat",
+   "roleLabel": "Katana combat",
+   "weapon": "saltwind_katana",
+   "hit": 5,
+   "everyMs": 900,
+   "promise": true,
+   "join": "I will walk with you. Let us find the people who need us.",
+   "advice": [],
+   "buffName": "Tidelove Oath",
+   "buffText": "A katana at your side: quick cuts against shadow-fighters",
+   "talk": {
+    "join": [
+     "The blade is only the second best thing my family makes. The first is people who refuse to give up.",
+     "Keep your guard up. Shadow-fighters never fight fair.",
+     "Saltby salt is in my blood. So is stubbornness. Mostly stubbornness.",
+     "I am a noble, yes. I mostly use it to get doors opened for other people.",
+     "If we find a hostage, I take the left. You take whatever comes at the right.",
+     "Every rescue is a small argument with the world. I intend to win a lot of them.",
+     "My mother says a katana is only as good as the one who draws it. She says that about everything.",
+     "I have never lost a person I promised to help. Let us not start."
+    ],
+    "kinship": [
+     "You came when I asked. That is rarer than you think.",
+     "My family would like you. Warning: they will try to sell you a bow.",
+     "Friend, let us make the roads safe.",
+     "If anyone asks, I introduced us on purpose."
+    ],
+    "romance": [
+     "You keep showing up. I had better admit I like it.",
+     "If the world were fair, I would have met you sooner.",
+     "Walk beside me. I will draw for you, always.",
+     "I have a quiet forge at the back of the house. Some evening, I will show you.",
+     "I forged a small blade once, only for someone I trusted. I think I have found them.",
+     "Stay close. The best part of the road is you."
+    ],
+    "later": {
+     "any": [
+      "We have freed a good many roads between us.",
+      "I used to think one blade could not matter. I was wrong."
+     ],
+     "kinship": [
+      "You have made my family proud, and that is not easy."
+     ],
+     "romance": [
+      "Come home with me, when it is quiet."
+     ]
+    },
+    "pathLight": [
+     "You shine. The captive can see it from far off.",
+     "Everyone deserves a hand, and you give it freely. I like that."
+    ],
+    "pathDark": [
+     "The dark is only a hand that is not afraid. Use it well.",
+     "They will say you are not kind. You free people. I know which of those matters."
+    ]
+   }
   }
  ],
  "dance": {

@@ -2,7 +2,7 @@
 import * as G from './state.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, registerActor, registerMob, registerAnimal } from './v6people.js';
-import { UI, setAction, toast, lumen, dialog, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
+import { UI, setAction, toast, lumen, dialog, ask, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makePerson, makeBuilding, makeCamp, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
@@ -425,7 +425,7 @@ export class WorldScene extends Phaser.Scene {
       const r = G.tendAnimal(a.uid, a.kind);
       this.float(a.x, a.y - 40, r?.item ? `+${r.n} ${G.item(r.item).name}` : a.def.tend.verb === 'Pet' ? '♥' : 'nothing today', r?.item ? '#a9e08f' : '#ff9db4'); refreshHud(); return;
     }
-    const w = G.equippedWeapon(), hit = G.weaponDamage(); this.cooldown = w.cooldown; this.player.setFlipX(a.x < S.pos.x);
+    const w = G.equippedWeapon(), hit = G.weaponDamage(Math.random, { hunt: true }); this.cooldown = w.cooldown; this.player.setFlipX(a.x < S.pos.x);
     a.hp -= hit.dmg; this.float(a.x, a.y - 30, '-' + hit.dmg, '#fff'); a.s.setTintFill(0xffffff); this.time.delayedCall(90, () => a.s.active && a.s.clearTint());
     if (a.hp <= 0) {
       const i = this.fauna.indexOf(a); if (i >= 0) this.fauna.splice(i, 1);
@@ -1246,6 +1246,7 @@ export class WorldScene extends Phaser.Scene {
     if (n.rescue && G.rescueState(n.rescue)?.state === 'active') return this.rescueTalk(n);
     const gv = G.RS().rescues.find(r => r.giver === n.id && r.source === 'noble');
     if (gv && !G.rescueState(gv.id)) return dialog(gv.intro.map(l => { const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; }), () => { if (G.acceptRescue(gv.id)) { toast(`Rescue job: ${gv.title}`, 'gold big'); refreshQuest && refreshQuest(); } });
+    if (n.id === G.TL().npc && !G.partyIds().includes(n.id)) return this.nissaTalk(n);
     const fd = G.followerDef(n.id);
     if (fd?.guildNudge && fd.guild && !G.S.guilds[fd.guild] && !n.nudged) { n.nudged = true; return dialog([[n.name, fd.guildNudge]]); }   // v0.14.7: they say it themselves
     if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
@@ -1262,6 +1263,21 @@ export class WorldScene extends Phaser.Scene {
     dialog([[n.name, n.lines[n.i]]], () => { if (n.id === 'bram' && !G.S.owns.brewery) openBrewery(); else if (inv) openInvest(inv.id); });
   }
 
+  nissaTalk(n) {                                                          // v0.16.1: Nissa Tidelove, rescue mentor
+    const T = G.TL(), path = G.S.profile?.path, name = n.name;
+    const L = a => a.map(l => [name, l]);
+    if (!G.promised()) {
+      const intro = [...T.intro.any, ...(path === 'light' ? T.intro.light : path === 'dark' ? T.intro.dark : [])];
+      return dialog(L(intro), () => ask(name, T.ask, () => {
+        const r = G.promiseNissa(); dialog(L([T.yes]), () => { toast(`${r.weapon || 'A gift'} and ${r.gold} gold from Nissa`, 'gold big'); toast('Nissa can now join you (People > Followers)', 'gold'); refreshHud(); });
+      }, () => dialog(L([T.no]))));
+    }
+    const m = G.claimMilestone();
+    if (m) return dialog(L([m.text]), () => { toast(`${m.gold} gold${m.weaponName ? ' and the ' + m.weaponName : ''} from Nissa`, 'gold big'); refreshHud(); });
+    const tip = G.nissaTip();
+    if (!tip) return dialog(L([T.tipNone]));
+    ask(name, `${T.tipAsk}`, () => dialog(L([`${tip.text}`, `You will hear it from ${tip.where}.`])), () => dialog(L(T.after)), 'Tell me', 'Not now');
+  }
   rescueTalk(n) {                                                         // v0.15.1: free the hostage, then choose what they become
     const r = G.rescueDef(n.rescue), why = G.rescueWhy(r.id);
     if (why) return dialog([[n.name, `Behind you! ${why}.`]]);

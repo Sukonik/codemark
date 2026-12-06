@@ -571,6 +571,30 @@
     }
    },
    {
+    "id": "weapon:katana",
+    "category": "combat",
+    "name": "Quick Draw",
+    "icon": "sword",
+    "description": "Twenty-five foes fallen to the katana.",
+    "when": {
+     "type": "weaponKills",
+     "family": "katana",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:yumi",
+    "category": "combat",
+    "name": "Long Archer",
+    "icon": "bow",
+    "description": "Twenty-five foes fallen to the Yumi bow.",
+    "when": {
+     "type": "weaponKills",
+     "family": "yumi",
+     "count": 25
+    }
+   },
+   {
     "id": "weapon:ranger",
     "category": "combat",
     "name": "Ranger",

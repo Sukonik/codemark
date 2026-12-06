@@ -4061,6 +4061,52 @@
    "age_group": "Working adult",
    "age_inferred": true,
    "kingdom": "Emberwell"
+  },
+  "nissa_tidelove": {
+   "version": 6,
+   "category": "npc",
+   "variant": "base_functional_nissa_tidelove",
+   "name": "Nissa Tidelove",
+   "seed": 5512310,
+   "gender": "female",
+   "species": "human",
+   "body": "athletic",
+   "hairstyle": "ponytail",
+   "headwear": "none",
+   "face": "mature",
+   "expression": "confident",
+   "outfit": "gown",
+   "prop": "none",
+   "asymmetry": "cross-body strap",
+   "pose": "forward lean",
+   "flow": "scarf",
+   "primary": "#1f3f78",
+   "accent": "#e8d890",
+   "skin": "#8a5a3c",
+   "hair": "#16286b",
+   "border": true,
+   "preset": {
+    "preset_name": "base_functional_nissa_tidelove",
+    "canvas_size": "48x48",
+    "perspective": "Top-Down 3/4",
+    "head_to_body_ratio": "1:4",
+    "outline_style": "Pure Black",
+    "palette_max_colors": 16,
+    "shading_technique": "Cel-Shaded",
+    "primary_silhouette_hook": "ponytail hair and none + burgundy vest with cross-body strap + forward lean staff and flowing scarf",
+    "animation_frames": {
+     "idle": 4,
+     "walk": 4,
+     "action": 3
+    },
+    "release_scope": "base",
+    "evolves_from": null,
+    "has_inferred_details": true
+   },
+   "age": 23,
+   "age_group": "Working adult",
+   "age_inferred": true,
+   "kingdom": "Emberwell"
   }
  },
  "mobs": {

@@ -821,6 +821,194 @@
    },
    "unique": true,
    "blurb": "A duelist's blade from House Ravelle. DRAFT."
+  },
+  {
+   "id": "katana",
+   "name": "Katana",
+   "type": "Katana",
+   "shop": {
+    "id": "tidelove_blades",
+    "price": 120
+   },
+   "price": 120,
+   "damage": 5,
+   "cooldown": 340,
+   "reach": 50,
+   "blurb": "A folded-steel blade from the Tidelove forges. Clean, quick cuts with a chance to strike twice.",
+   "color": "#dfe6ee",
+   "double": 0.12,
+   "tier": "ok"
+  },
+  {
+   "id": "yumi",
+   "name": "Yumi Bow",
+   "type": "Yumi Bow",
+   "shop": {
+    "id": "tidelove_blades",
+    "price": 160
+   },
+   "price": 160,
+   "damage": 5,
+   "cooldown": 520,
+   "reach": 215,
+   "blurb": "A tall asymmetric longbow. Reaches farther than a bow, hits twice as hard from horseback, and hunts well.",
+   "color": "#9a6a3a",
+   "ranged": true,
+   "mounted": 2,
+   "hunt": 1.5,
+   "tier": "ok"
+  },
+  {
+   "id": "saltwind_katana",
+   "name": "Saltwind Katana",
+   "family": "katana",
+   "tier": "epic",
+   "buff": "luck",
+   "shop": {
+    "id": "tidelove_blades",
+    "price": 320
+   },
+   "source": {
+    "kind": "shop",
+    "ref": "tidelove_blades"
+   },
+   "blurb": "Tempered in Saltby brine. Light in the hand, quick on the draw.",
+   "color": "#9fd0e0"
+  },
+  {
+   "id": "ninjabane",
+   "name": "Ninjabane",
+   "family": "katana",
+   "tier": "epic",
+   "buff": "resist",
+   "shop": {
+    "id": "tidelove_blades",
+    "price": 450
+   },
+   "source": {
+    "kind": "shop",
+    "ref": "tidelove_blades"
+   },
+   "blurb": "Forged by a family that fought shadow-fighters for generations. It finds them.",
+   "color": "#4a5a7a"
+  },
+  {
+   "id": "tidelove_blade",
+   "name": "Tidelove Blade",
+   "family": "katana",
+   "tier": "super",
+   "buff": "lifesteal",
+   "shop": {
+    "id": "tidelove_blades",
+    "price": 800
+   },
+   "source": {
+    "kind": "shop",
+    "ref": "tidelove_blades"
+   },
+   "blurb": "The family blade. It drinks the tide and gives some back.",
+   "color": "#5fb8e8"
+  },
+  {
+   "id": "moonwave_katana",
+   "name": "Moonwave Katana",
+   "family": "katana",
+   "tier": "super",
+   "buff": "heal",
+   "shop": {
+    "id": "tidelove_blades",
+    "price": 1000
+   },
+   "source": {
+    "kind": "shop",
+    "ref": "tidelove_blades"
+   },
+   "blurb": "A premium blade with a moon-water temper line. Sold once a smith decides you are ready.",
+   "color": "#e8f0ff"
+  },
+  {
+   "id": "hunters_yumi",
+   "name": "Hunter's Yumi",
+   "family": "yumi",
+   "tier": "epic",
+   "buff": "luck",
+   "shop": {
+    "id": "tidelove_blades",
+    "price": 350
+   },
+   "source": {
+    "kind": "shop",
+    "ref": "tidelove_blades"
+   },
+   "blurb": "Strung for the hunt. Good on a ridge, better on a horse.",
+   "color": "#8a7a3a"
+  },
+  {
+   "id": "stormfeather_yumi",
+   "name": "Stormfeather Yumi",
+   "family": "yumi",
+   "tier": "epic",
+   "buff": "stun",
+   "fx": {
+    "pierce": {
+     "pct": 0.5
+    }
+   },
+   "shop": {
+    "id": "tidelove_blades",
+    "price": 550
+   },
+   "source": {
+    "kind": "shop",
+    "ref": "tidelove_blades"
+   },
+   "blurb": "Its arrows pass through the first target and strike the one behind.",
+   "color": "#7a9ac0"
+  },
+  {
+   "id": "hayate_yumi",
+   "name": "Hayate Yumi",
+   "family": "yumi",
+   "tier": "super",
+   "buff": "luck",
+   "fx": {
+    "pierce": {
+     "pct": 0.6
+    }
+   },
+   "shop": {
+    "id": "tidelove_blades",
+    "price": 800
+   },
+   "source": {
+    "kind": "shop",
+    "ref": "tidelove_blades"
+   },
+   "blurb": "Fast as a gale. A long, cutting arrow that does not stop.",
+   "color": "#c0d8b0"
+  },
+  {
+   "id": "crane_wing_yumi",
+   "name": "Crane's Wing Yumi",
+   "family": "yumi",
+   "tier": "super",
+   "buff": "stun",
+   "fx": {
+    "multishot": {
+     "n": 3,
+     "pct": 0.5
+    }
+   },
+   "shop": {
+    "id": "tidelove_blades",
+    "price": 1000
+   },
+   "source": {
+    "kind": "shop",
+    "ref": "tidelove_blades"
+   },
+   "blurb": "A premium longbow that looses a fan of arrows, wings spread.",
+   "color": "#f0e8d0"
   }
  ],
  "guilds": [

@@ -148,6 +148,8 @@ function drawWeapon(ctx, w) {
   const t = w.type.toLowerCase();
   if (t === 'fists') { circle(ctx, 7, 16, 5, col); circle(ctx, 14, 12, 5, col); }
   else if (t === 'dual blades') { line(6, 25, 6, 5, col, 2); line(14, 25, 14, 5, col, 2); line(3, 21, 9, 21, wood, 2); line(11, 21, 17, 21, wood, 2); }
+  else if (t === 'katana') { line(10, 26, 10, 7, col, 2.5); line(11, 8, 12, 3, col, 2); line(6, 21, 14, 21, '#2a2a30', 2); line(10, 26, 10, 22, '#2a2a30', 3); }
+  else if (t === 'yumi bow') { ctx.strokeStyle = wood; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(3, 14, 13, -1.3, 1.3); ctx.stroke(); line(9, 2, 9, 26, '#ddd', 1); line(3, 14, 15, 14, col, 1.4); }
   else if (t === 'bow') { ctx.strokeStyle = wood; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(4, 14, 11, -1.2, 1.2); ctx.stroke(); line(10, 4, 10, 24, '#ddd', 1); }
   else if (t === 'slingshot') { line(10, 26, 10, 14, wood, 3); line(10, 14, 4, 4, wood, 2); line(10, 14, 16, 4, wood, 2); line(4, 4, 16, 4, '#d9c9a0', 1); circle(ctx, 10, 5, 2.5, col); }
   else if (t === 'throwing axe') { line(10, 26, 10, 12, wood, 2); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(10, 4); ctx.lineTo(17, 8); ctx.lineTo(10, 14); ctx.lineTo(5, 9); ctx.fill(); }
