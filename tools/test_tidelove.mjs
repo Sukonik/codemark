@@ -92,6 +92,30 @@ S = fresh(); G.acceptRescue('greywater_cook'); S.rescues.greywater_cook.negotiat
 S = fresh(); S.land.plots.al_silver_mansion = { since: 1, bp: 'silver_mansion', stage: 1, done: true }; G.acceptRescue('greywater_cook'); S.rescues.greywater_cook.negotiated = true; assert.ok(G.resolveRescue('greywater_cook', { role: 'mansion' }).ok && S.mansion.guests === 1 && S.rescues.greywater_cook.outcome === 'mansion' && S.crew.length === 0);
 S = fresh(); const pk3 = G.toPacket(); delete pk3.state.mansion; G.setState(G.fromPacket(JSON.stringify(pk3))); assert.deepEqual(G.S.mansion, { stage: 0, path: null, funds: 0, guests: 0 }, 'old saves fill in');
 
+// ---- v0.16.4: Cass's hunting lodge and the Aldermark houses and castles ----
+S = fresh(); const CA = G.CA(); assert.equal(CA.plot, 'al_hunting_lodge'); for (const k of ['ask', 'yes', 'where', 'done']) for (const t of CA[k]) assert.doesNotMatch(t, /[–—]/, 'no dashes');
+assert.ok(G.weaponDef?.(CA.weapon) || [...G.wlist().values()].find(w => w.id === CA.weapon), 'the reward weapon exists');
+const lp = D.land.plots.find(p => p.id === 'al_hunting_lodge'); assert.equal(lp.place, 'wardwood_east'); assert.equal(G.placeOfTile(lp.rect[0], lp.rect[1]), 'wardwood_east');
+assert.equal(G.cassState(), 0); assert.equal(G.cassClaim(), null, 'no lodge, no thanks'); assert.equal(G.cassAsk('yes'), 1); assert.equal(G.cassAsk('later'), 1);
+S.pos = { x: (lp.rect[0] + 1) * 32, y: (lp.rect[1] + 1) * 32 }; S.gold = 2000; assert.ok(G.buyPlot('al_hunting_lodge'), 'buy the lodge'); assert.ok(G.lodgeOwned());
+const g4 = S.gold, cl = G.cassClaim(); assert.ok(cl && S.gold === g4 + 400 && cl.weaponName, 'Cass thanks you: gold and a unique yumi'); assert.equal(G.cassState(), 2); assert.equal(G.cassClaim(), null, 'only once');
+const v0 = S.inv.venison || 0; G.advance(1440); assert.ok((S.inv.venison || 0) >= v0 + 2 && (S.inv.hide || 0) >= 1, 'the lodge stocks venison and hides each morning');
+// six buyable buildings and two castles in Aldermark, all prebuilt, cleared, apart, and sold by real people
+const AL = ['al_hunting_lodge', 'al_gateway_rowhouse', 'al_ashcombe_farmstead', 'al_officers_house', 'kr_townhouse', 'al_silver_mansion'], CS = ['al_hartwall_keep', 'kr_stonecrown'];
+const npcNames = new Set(D.npcs.npcs.map(n => n.name)); const placed = [];
+for (const id of [...AL, ...CS]) {
+  const p = D.land.plots.find(x => x.id === id); assert.ok(p && p.prebuilt && G.blueprint(p.prebuilt), id + ' is a prebuilt plot'); assert.ok(npcNames.has(p.seller), id + ' seller is a real NPC');
+  const [x, y, w, h] = p.rect; assert.equal(G.placeOfTile(x, y), p.place, id + ' place'); assert.equal(G.placeOfTile(x + w - 1, y + h - 1), p.place);
+  for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) assert.equal(D.world.rows[yy][xx], '.', id + ' lot is clear');
+  for (const o of placed) assert.ok(x + w < o[0] || o[0] + o[2] < x || y + h < o[1] || o[1] + o[3] < y, id + ' does not touch ' + o[4]);
+  for (const bd of D.world.buildings) assert.ok(x + w < bd.x || bd.x + bd.w < x || y + h < bd.y || bd.y + bd.h < y || (id === 'al_silver_mansion' && bd.id === 'silver_shop'), id + ' clear of ' + bd.id);
+  for (const n of D.npcs.npcs) assert.ok(!(n.x >= x && n.x < x + w && n.y >= y && n.y < y + h), id + ' covers NPC ' + n.id);
+  placed.push([x, y, w, h, id]);
+}
+assert.equal(AL.length, 6); assert.ok(CS.every(id => D.land.plots.find(p => p.id === id).price >= 12000) && D.land.plots.find(p => p.id === 'kr_stonecrown').price > D.land.plots.find(p => p.id === 'al_hartwall_keep').price);
+S = fresh(); for (const id of CS) { const p = D.land.plots.find(x => x.id === id); S.pos = { x: (p.rect[0] + 1) * 32, y: (p.rect[1] + 1) * 32 }; S.gold = 99999; S.kingdom = { ...(S.kingdom || {}), standing: 99 }; assert.equal(G.plotWhy(p), '', p.id + ' can be bought with the standing and gold'); assert.ok(G.buyPlot(p.id) && S.land.plots[p.id].done, 'it comes finished'); }
+S = fresh(); const pk4 = G.toPacket(); delete pk4.state.tidelove.cass; G.setState(G.fromPacket(JSON.stringify(pk4))); assert.equal(G.cassState(), 0, 'old saves fill in cass');
+
 // ---- old saves ----
-S = fresh(); const pk = G.toPacket(); delete pk.state.tidelove; G.setState(G.fromPacket(JSON.stringify(pk))); assert.deepEqual(G.S.tidelove, { promised: false, gifts: [] }, 'old saves fill in');
+S = fresh(); const pk = G.toPacket(); delete pk.state.tidelove; G.setState(G.fromPacket(JSON.stringify(pk))); assert.deepEqual(G.S.tidelove, { promised: false, gifts: [], cass: 0 }, 'old saves fill in');
 console.log('tidelove ok');

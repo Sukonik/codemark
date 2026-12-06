@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.16.4",
+   "name": "The Hunting Lodge and Castles",
+   "date": "2026-12-06",
+   "commit": "pending",
+   "summary": "Cass Tidelove wants a Hunting Lodge in the Wardwood. Aldermark now has six buildings and two castles you can buy.",
+   "highlights": [
+    "Once Cass is kin or romance, talk to him: he asks you for a Hunting Lodge near the deer and you choose how to answer (DRAFT)",
+    "Own the lodge by any route and Cass thanks you with 400 gold and the unique Wardwood Yumi",
+    "A lodge puts venison and a hide on the table every morning",
+    "Six buyable buildings in Aldermark: Hunting Lodge, Gateway Rowhouse, Ashcombe Farmstead, Officer's House, Kingsreach Townhouse and the Silver Mansion",
+    "Two castles: Hartwall Keep (12000 gold) and Stonecrown Castle (25000 gold), each needing standing in Aldermark",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-cass.jpg",
+    "desktop-lodge.jpg",
+    "desktop-castle.jpg"
+   ]
+  },
+  {
    "version": "v0.16.3",
    "name": "The Silver Mansion",
    "date": "2026-12-06",

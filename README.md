@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.16.4 The Hunting Lodge and Castles** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.16.4/) · [guide](#the-hunting-lodge-and-castles-v0164)) 2026-12-06. Cass's hunting lodge, six buyable buildings and two castles in Aldermark (DRAFT).
+
 **v0.16.3 The Silver Mansion** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.16.3/) · [guide](#the-silver-mansion-v0163)) 2026-12-06. Nissa's dream: the Silver Mansion, its shelter for rescued people, and the Silver Shop (DRAFT).
 
 **v0.16.2 The Tidelove Family** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.16.2/) · [guide](#the-tidelove-family-v0162)) 2026-12-06. Cass Tidelove, an archer follower who can switch to a katana, and the rest of the Tidelove family (DRAFT).
@@ -117,7 +119,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.16.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.16.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.16.4** The Hunting Lodge and Castles | 2026-12-06 | Cass's hunting lodge quest, six buyable Aldermark buildings and two castles. | [Play](https://sukonik.github.io/codemark/versions/v0.16.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.16.4/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.16.3** The Silver Mansion | 2026-12-06 | Nissa's romance dream: the 4000 gold Silver Mansion, a shelter for rescued people, and the Silver Shop fashion business. | [Play](https://sukonik.github.io/codemark/versions/v0.16.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.16.3/m/) | [source](https://github.com/Sukonik/codemark/commit/8e40f56) |
 | **v0.16.2** The Tidelove Family | 2026-12-06 | Cass Tidelove (Yumi archer follower with a weapon switch) and the Tidelove family. | [Play](https://sukonik.github.io/codemark/versions/v0.16.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.16.2/m/) | [source](https://github.com/Sukonik/codemark/commit/c8d77bb) |
 | **v0.16.1** Nissa Tidelove | 2026-12-06 | Nissa Tidelove (rescue mentor and katana follower), Tidelove Blades, Katana and Yumi Bow families. | [Play](https://sukonik.github.io/codemark/versions/v0.16.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.16.1/m/) | [source](https://github.com/Sukonik/codemark/commit/7d9b737) |
@@ -758,6 +761,12 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## The Hunting Lodge and Castles (v0.16.4)
+
+Make **Cass Tidelove** kin or romance and talk to him: he dreams of a **Hunting Lodge** in the east Wardwood (900 gold, sold by Benedict Ashcombe). Buy it and he thanks you with 400 gold and the **Wardwood Yumi**; the lodge also stocks venison and a hide each morning. Aldermark now sells six buildings (lodge, Gateway Rowhouse, Ashcombe Farmstead, Officer's House, Kingsreach Townhouse, Silver Mansion) and two castles, **Hartwall Keep** (12000, standing 20) and **Stonecrown Castle** (25000, standing 30). Stand in the place and open the Land tab. Lore is DRAFT.
+
+<p align="center"><img src="docs/screenshots/v0.16.4/phone-cass.jpg" alt="Cass asks for a hunting lodge" width="22%"> <img src="docs/screenshots/v0.16.4/desktop-castle.jpg" alt="Hartwall Keep" width="38%"></p>
+
 ## The Silver Mansion (v0.16.3)
 
 Romance **Nissa Tidelove** (offer her the ring from People > Followers) and talk to her: she tells you her dream of the **Silver Mansion** (4000 gold, east of the Gateway on the king's road, in Ashcombe Fields), with a vacant building next door she wants to turn into the **Silver Shop**. Pick how to help: buy it outright, save together (she adds 15 gold each morning, you add gold any time), or think it over. Once it is yours, rest there, pick **Shelter at the Silver Mansion** when you free someone, and lease the Silver Shop for free. Choose what the shop sells (in its Businesses tab), hire a manager, and it earns well over a brewery. All lines and numbers are DRAFT.
@@ -1044,7 +1053,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.16.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.16.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

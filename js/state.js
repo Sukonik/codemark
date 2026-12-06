@@ -91,7 +91,7 @@ function defaults() {
     crafts: { made: {} },
     ventures: {},
     crew: [],
-    tidelove: { promised: false, gifts: [] },
+    tidelove: { promised: false, gifts: [], cass: 0 },
     mansion: { stage: 0, path: null, funds: 0, guests: 0 },   // v0.16.3: Nissa's dream (0 untold, 1 told, 2 saving together, 3 bought) and people sheltered there   // v0.16.1: Nissa Tidelove's promise and the gifts you have had from her
     emancipation: { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 },   // v0.15.2: freed people, those sent to safety, and your name with Aldermark's nobles (k1), Lyceria (k2) and townsfolk
     rescues: {},   // v0.15.1: S.rescues[id] = { state: 'active' | 'freed' | 'done', kills, negotiated, outcome, day }
@@ -920,6 +920,26 @@ export function buildStage(id) {
   if (p.stage >= bp.stages.length) { p.done = true; p.damaged = false; logEvent(`${bp.restore ? 'Restored' : 'Built'}: ${bp.name} on ${def.name}`); }
   emit('land'); checkDeeds(); autosave(); return true;
 }
+// ---- v0.16.4: Cass's hunting lodge, and what a lodge puts on the table ----
+export const CA = () => D.tidelove?.cass || {};
+export const lodgeOwned = () => !!S.land.plots[CA().plot]?.done;
+export const cassState = () => S.tidelove?.cass || 0;   // 0 not asked, 1 asked, 2 lodge gift given
+export function cassAsk(pick) {                         // yes: he is hopeful, where: he explains, later: he waits
+  const t = (S.tidelove ||= { promised: false, gifts: [], cass: 0 }); if (pick === 'yes' && !t.cass) { t.cass = 1; logEvent('Promised Cass Tidelove a hunting lodge'); autosave(); } return t.cass;
+}
+export function cassClaim() {                           // the lodge is yours by any route: his thanks
+  if (cassState() >= 2 || !lodgeOwned()) return null; const c = CA();
+  S.tidelove.cass = 2; S.gold += c.gold || 0; S.stats.earned += c.gold || 0;
+  const w = c.weapon ? giveWeapon(c.weapon, 'quest') : null;
+  logEvent(`Cass's thanks for the lodge: ${c.gold || 0} gold${w?.w ? ' and the ' + w.w.name : ''}`); emit('gold'); autosave(); return { ...c, weaponName: w?.w?.name || '' };
+}
+function lodgeGives() {
+  const got = {};
+  for (const p of Object.values(S.land.plots)) if (p.done) for (const [k, n] of Object.entries(blueprint(p.bp)?.gives || {})) got[k] = (got[k] || 0) + n;
+  const ids = Object.keys(got); if (!ids.length) return;
+  for (const k of ids) give(k, got[k]);
+  logEvent('Your lodge table is stocked: ' + ids.map(k => `${got[k]} ${D.items?.items?.find(i => i.id === k)?.name || k}`).join(', '));
+}
 function stallIncome() {
   let g = 0;
   for (const [id, p] of Object.entries(S.land.plots)) if (p.done) g += blueprint(p.bp)?.income || 0;
@@ -1265,7 +1285,7 @@ export const rescuesDone = () => Object.values(S.rescues || {}).filter(st => st.
 export const promised = () => !!S.tidelove?.promised;
 export function promiseNissa() {   // the Yes: help free captives and slaves, and she gives you a katana and coin
   if (promised()) return null; const g = TL().gift || {}; meet(TL().npc);
-  (S.tidelove ||= { promised: false, gifts: [] }).promised = true; S.gold += g.gold || 0; S.stats.earned += g.gold || 0;
+  (S.tidelove ||= { promised: false, gifts: [], cass: 0 }).promised = true; S.gold += g.gold || 0; S.stats.earned += g.gold || 0;
   const w = g.weapon ? giveWeapon(g.weapon, 'quest') : null;
   logEvent('Promised Nissa Tidelove to help free captives'); emit('gold'); emit('followers'); autosave(); return { gold: g.gold || 0, weapon: w?.w?.name || '' };
 }
@@ -1415,6 +1435,7 @@ function investIncome() {
 function dawn() {
   followerDawn();
   stallIncome();
+  lodgeGives();
   investIncome();
   payCrew();
   staffDawn();

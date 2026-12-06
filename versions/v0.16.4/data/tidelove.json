@@ -1,0 +1,156 @@
+{
+ "_note": "DRAFT. v0.16.1 Nissa Tidelove. Lore, lines and numbers are proposed, not canon, until Nate reviews them. Nissa is a proposed character.",
+ "npc": "nissa_tidelove",
+ "shop": "tidelove_blades",
+ "follower": "nissa_tidelove",
+ "lore": [
+  "The Tidelove family came to Aldermark from Saltby and now forges katanas and yumi bows in the Gateway. Their blades were first made to fight the shadow-fighters who raid the roads, take people, and sell them into bondage.",
+  "Nissa believes anyone can help the captive, whether they walk in the light or in the dark. What matters is that you do."
+ ],
+ "intro": {
+  "any": [
+   "I am Nissa Tidelove. My family came up from Saltby, and now we make blades in the Gateway: katanas, and the yumi, our longbow.",
+   "My family has fought the shadow-fighters for generations. They take people off the road and sell them into bondage. That is the whole of their trade."
+  ],
+  "light": [
+   "You walk in the light, and that is good. The captive need people like that."
+  ],
+  "dark": [
+   "I hear you walk in the dark. It does not matter to me. A freed person is free whichever hand opened the door."
+  ]
+ },
+ "ask": "Will you promise me you will help free captives and slaves, wherever you find them?",
+ "yes": "Then we are friends. Here, a katana of ours, and some coin for the road. Ask me about the rescues any time, and if you want company on a job, I will fight beside you.",
+ "no": "I understand. The offer stands, and so does the shop.",
+ "gift": {
+  "gold": 150,
+  "weapon": "katana"
+ },
+ "after": [
+  "Ask at the inns for rumors, check the quest walls, and listen to nobles who sound worried. That is where the jobs are.",
+  "You can fight the captors, or sometimes pay or sneak. Freeing someone is only the start: they choose what comes next, and you can help them."
+ ],
+ "tipNone": "No open jobs that I know of. Ask around the inns again later.",
+ "tipAsk": "There is a job I have heard of. Shall I tell you where it is?",
+ "tipPlaces": {
+  "inn": "an inn, from the rumors",
+  "board": "the quest wall in a shop or inn",
+  "noble": "a worried noble"
+ },
+ "milestones": [
+  {
+   "n": 1,
+   "gold": 150,
+   "text": "One person free. Take this, with my thanks."
+  },
+  {
+   "n": 3,
+   "gold": 300,
+   "weapon": "ninjabane",
+   "text": "Three freed. This one is for fighting shadow-fighters. My family made it for someone like you."
+  },
+  {
+   "n": 5,
+   "gold": 500,
+   "text": "Five freed. That is more than most people manage in a lifetime."
+  }
+ ],
+ "shopNote": "Prices run from 100 to 1000 gold, and the best go to people who have earned them.",
+ "mansion": {
+  "plot": "al_silver_mansion",
+  "funds0": 200,
+  "daily": 15,
+  "guestMax": 12,
+  "dream": [
+   "Can I tell you something I have not told anyone? I have a dream, and it is a big one.",
+   "The Silver Mansion, on the king's road. It has a silver roof and room for everyone I would ever want to shelter. People we free, people with nowhere to go.",
+   "And the empty building next door could become a fashion shop, the Silver Shop. Hire a manager and it sells clothes while we sleep. I have done the sums. It would earn double what a brewery does.",
+   "It is four thousand gold. I have two hundred. I know. I know how that sounds.",
+   "I just want a chance to build my own life, with a house that opens its door to people. And I would like you in it."
+  ],
+  "ask": "What do you say?",
+  "options": [
+   {
+    "id": "buy",
+    "label": "I will buy it for us",
+    "text": "Buy it outright"
+   },
+   {
+    "id": "save",
+    "label": "Let us save for it together",
+    "text": "Save together"
+   },
+   {
+    "id": "later",
+    "label": "Let me think about it",
+    "text": "Not yet"
+   }
+  ],
+  "buyAfter": [
+   "You... what? All of it? Do not tease me.",
+   "Then it is real. Oh, I am going to cry. Come on, I want to see the keys."
+  ],
+  "buyShort": "It would be wonderful. When you have the gold, come and tell me, and I will not say no.",
+  "saveAfter": [
+   "Together. Yes. I will put in what I have, and whatever my family's forge lets me set aside each day. You add what you can, whenever you can.",
+   "Talk to me, and we will count what we have."
+  ],
+  "laterAfter": "Of course. It will still be a dream tomorrow. Ask me again when you are ready.",
+  "fundsLine": "We have {funds} of {price} gold toward the Silver Mansion.",
+  "deedAfter": [
+   "It is ours. The Silver Mansion is ours.",
+   "Next door is the Silver Shop. Lease it, choose what to sell, and hire a manager. And any person we free can have a bed here."
+  ],
+  "boughtLine": "The mansion is ours. Come by any time. There is always a room for someone we free.",
+  "shopLine": "The Silver Shop is open next door. Hire a manager there and it will earn well.",
+  "gold": [
+   "Fifty is a start.",
+   "A little more helps.",
+   "That moves us along."
+  ]
+ },
+ "cass": {
+  "npc": "cass_tidelove",
+  "plot": "al_hunting_lodge",
+  "gold": 400,
+  "weapon": "wardwood_yumi",
+  "ask": [
+   "Can I ask you something? Not a joke. Well. A small joke.",
+   "I love to hunt. More than I love archery, and I love archery a lot. And the Gateway has no room for it. All market and no meat.",
+   "The east Wardwood has deer, rabbits, fox, the lot. There is a lodge plot there, a timber place right on the trails. Benedict Ashcombe sells it.",
+   "Buy it, and I will never ask you for anything again. That is a joke. I will ask for a lot of things."
+  ],
+  "prompt": "A hunting lodge in the Wardwood?",
+  "options": [
+   {
+    "id": "yes",
+    "label": "I will buy you the lodge"
+   },
+   {
+    "id": "where",
+    "label": "Where is it, and what does it cost?"
+   },
+   {
+    "id": "later",
+    "label": "Not right now"
+   }
+  ],
+  "yes": [
+   "You mean it? You absolutely mean it. Do not take it back, I will tell my gran.",
+   "East Wardwood, south of the Fort Dunmore road. Benedict Ashcombe has the deed. Stand in the Wardwood and the plot will show in your Land tab."
+  ],
+  "where": [
+   "East Wardwood, south of the Fort Dunmore road. The plot is called Wardwood Hunting Lodge, nine hundred gold, and Benedict Ashcombe signs the deed.",
+    "Come back and tell me when you have it."
+  ],
+  "later": "Of course. The deer are not going anywhere. I will keep a count.",
+  "remind": "The lodge is in the east Wardwood. Nine hundred gold, Benedict Ashcombe holds the deed. No pressure. Some pressure.",
+  "done": [
+   "You bought it. You really bought it. I can smell the pine from here.",
+   "Take this. I made it myself, from Wardwood ash. It is a yumi, and it has a very good eye for deer.",
+   "From now on, whenever you rest at the lodge, there will be venison on the table. I will see to that. Gran will want to know where I am."
+  ],
+  "after": "The lodge is the best thing anyone has ever done for me. Thank you.",
+  "toast": "Cass's gift: the Wardwood Yumi and 400 gold"
+ }
+}

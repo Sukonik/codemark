@@ -108,5 +108,49 @@
    "A little more helps.",
    "That moves us along."
   ]
+ },
+ "cass": {
+  "npc": "cass_tidelove",
+  "plot": "al_hunting_lodge",
+  "gold": 400,
+  "weapon": "wardwood_yumi",
+  "ask": [
+   "Can I ask you something? Not a joke. Well. A small joke.",
+   "I love to hunt. More than I love archery, and I love archery a lot. And the Gateway has no room for it. All market and no meat.",
+   "The east Wardwood has deer, rabbits, fox, the lot. There is a lodge plot there, a timber place right on the trails. Benedict Ashcombe sells it.",
+   "Buy it, and I will never ask you for anything again. That is a joke. I will ask for a lot of things."
+  ],
+  "prompt": "A hunting lodge in the Wardwood?",
+  "options": [
+   {
+    "id": "yes",
+    "label": "I will buy you the lodge"
+   },
+   {
+    "id": "where",
+    "label": "Where is it, and what does it cost?"
+   },
+   {
+    "id": "later",
+    "label": "Not right now"
+   }
+  ],
+  "yes": [
+   "You mean it? You absolutely mean it. Do not take it back, I will tell my gran.",
+   "East Wardwood, south of the Fort Dunmore road. Benedict Ashcombe has the deed. Stand in the Wardwood and the plot will show in your Land tab."
+  ],
+  "where": [
+   "East Wardwood, south of the Fort Dunmore road. The plot is called Wardwood Hunting Lodge, nine hundred gold, and Benedict Ashcombe signs the deed.",
+    "Come back and tell me when you have it."
+  ],
+  "later": "Of course. The deer are not going anywhere. I will keep a count.",
+  "remind": "The lodge is in the east Wardwood. Nine hundred gold, Benedict Ashcombe holds the deed. No pressure. Some pressure.",
+  "done": [
+   "You bought it. You really bought it. I can smell the pine from here.",
+   "Take this. I made it myself, from Wardwood ash. It is a yumi, and it has a very good eye for deer.",
+   "From now on, whenever you rest at the lodge, there will be venison on the table. I will see to that. Gran will want to know where I am."
+  ],
+  "after": "The lodge is the best thing anyone has ever done for me. Thank you.",
+  "toast": "Cass's gift: the Wardwood Yumi and 400 gold"
  }
 }
