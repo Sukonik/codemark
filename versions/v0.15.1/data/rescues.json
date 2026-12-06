@@ -1,0 +1,155 @@
+{
+ "_note": "DRAFT. v0.15.1 Rescues. Rumors and walls and nobles hand out rescue jobs. Fight the captors (or talk, when it is allowed), free the hostage, then choose what they become. All names, lore and numbers are proposed (DRAFT), not canon. Hostages are adults.",
+ "lore": [
+  "In Aldermark a household runs on service. The old houses keep servants (steady hands), stewards (keepers of a place) and thanes (sworn guards of a hearth).",
+  "Service is a paid, signed promise called the Hearth Oath. Nobody can be bought, sold or kept against their will. A servant may walk away at dawn, and the house owes them their wages to that day.",
+  "Taking someone from their hearth by force is called hearth-theft, the worst crime in the kingdom after treason. Bandits do it for ransom. Rival houses do it to hurt each other. Now and then something stranger does it.",
+  "Freed people often have nowhere to go. A kind lord gives them a place, and a place is the start of a Hearth Oath. You choose what they become, and they can say no.",
+  "Royal and noble families pay well to have their own returned. Many a knight was made that way."
+ ],
+ "sources": {
+  "inn": "Overheard at the bar",
+  "board": "Pinned to the quest wall",
+  "noble": "A noble asks for help"
+ },
+ "boards": [
+  "harborwatch",
+  "cairn_yard",
+  "kingsreach_market"
+ ],
+ "roles": [
+  {
+   "id": "servant",
+   "name": "Servant",
+   "text": "Does almost anything you ask. Give them a task in the Staff menu.",
+   "open": true
+  },
+  {
+   "id": "steward",
+   "name": "Steward",
+   "text": "Runs a business of yours like a manager, and later cares for your homes while you are away.",
+   "open": true
+  },
+  {
+   "id": "follower",
+   "name": "Follower",
+   "text": "Travels with you. Arrives in a later update for rescued people.",
+   "open": false
+  },
+  {
+   "id": "thane",
+   "name": "Thane",
+   "text": "Guards your homes, and can switch with Follower. Arrives in v0.15.3.",
+   "open": false
+  }
+ ],
+ "bonds": [
+  {
+   "id": "kinship",
+   "name": "Max out kinship"
+  },
+  {
+   "id": "romance",
+   "name": "Max out romance"
+  }
+ ],
+ "rescues": [
+  {
+   "id": "millers_apprentice",
+   "title": "The Miller's Apprentice",
+   "source": "inn",
+   "type": "commoner",
+   "rumor": "They say a young miller's apprentice was snatched off the south road. A few bandits are holding her in a roadside camp, east of the vale. Somebody ought to do something.",
+   "brief": "Bandits took Wynne Ashby, the miller's apprentice, from the south road. Free her.",
+   "hostage": "wynne",
+   "site": [
+    68,
+    34
+   ],
+   "captors": [
+    {
+     "enemy": "bandit",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "Oh! You came. I thought nobody would. I can bake, carry, and read a ledger, if that is any use to you."
+   ],
+   "reward": {
+    "gold": 60
+   }
+  },
+  {
+   "id": "inkwell_scribe",
+   "title": "The Inkwell Scribe",
+   "source": "board",
+   "type": "scholar",
+   "rumor": "A notice, in a neat hand: a scribe was taken from the Saltby road by hooded men who moved like shadows. Reward on safe return.",
+   "brief": "Ninjas took Corin Vale, a scribe, from the Saltby road. Free him.",
+   "hostage": "corin_vale",
+   "site": [
+    106,
+    37
+   ],
+   "captors": [
+    {
+     "enemy": "ninja",
+     "n": 2
+    }
+   ],
+   "thanks": [
+    "I was starting to think my pens had outlived me. Thank you. I keep very good books."
+   ],
+   "reward": {
+    "gold": 90
+   }
+  },
+  {
+   "id": "thessaly_ravelle",
+   "title": "Lady Thessaly of Ravelle",
+   "source": "noble",
+   "giver": "cedric",
+   "type": "royal",
+   "rumor": "",
+   "brief": "Lady Thessaly Ravelle was taken from the royal road by hired swords. Her family will pay well to have her home.",
+   "intro": [
+    "Prince Cedric: Lady Thessaly Ravelle was taken on the royal road three days ago. Hired swords, and good ones. Someone with money and no honor is behind it.",
+    "Prince Cedric: Bring her out and House Ravelle will be generous, and so will I. Or, if she would rather stay in your service, that is her choice."
+   ],
+   "hostage": "thessaly",
+   "site": [
+    87,
+    184
+   ],
+   "captors": [
+    {
+     "enemy": "hireling",
+     "n": 3
+    },
+    {
+     "enemy": "bandit",
+     "n": 1
+    }
+   ],
+   "diplomacy": {
+    "name": "Pay the ransom",
+    "gold": 300,
+    "skill": "commerce",
+    "level": 3,
+    "text": "The captors would rather have coin than blood. Pay 300 gold and they walk away (Commerce 3)."
+   },
+   "thanks": [
+    "Free at last, and by a stranger. House Ravelle will not forget it."
+   ],
+   "return": {
+    "gold": 1200,
+    "weapon": "ravelle_rapier",
+    "gear": "ravelle_signet",
+    "text": "House Ravelle pays 1,200 gold and gives you the Ravelle Rapier and a Signet Ring."
+   },
+   "reward": {
+    "gold": 100
+   }
+  }
+ ]
+}

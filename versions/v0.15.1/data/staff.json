@@ -1,0 +1,89 @@
+{
+ "_note": "DRAFT. v0.13.2 Servants and Stewards. Hire hands at inns. A servant counts as staff at a business (raises the price); a steward runs a business like a manager but keeps only 5%. Everyone is paid at dawn and quits if you cannot pay. All names here are proposed (DRAFT), not canon.",
+ "shops": [
+  "tavern",
+  "saltby_tavern",
+  "cairn_inn",
+  "marisol_inn",
+  "gateway_inn",
+  "dunmore_inn",
+  "kingsreach_inn"
+ ],
+ "poolSize": 3,
+ "max": 8,
+ "stewardCutPct": 5,
+ "kinds": {
+  "servant": {
+   "label": "Servant",
+   "wage": 2,
+   "hire": 20,
+   "blurb": "A steady pair of hands. Counts as staff at a business."
+  },
+  "steward": {
+   "label": "Steward",
+   "wage": 6,
+   "hire": 80,
+   "blurb": "Runs a business for you like a manager, but keeps only 5%."
+  }
+ },
+ "names": [
+  "Pell",
+  "Wynn",
+  "Odo",
+  "Ruth",
+  "Sable",
+  "Tobin",
+  "Uma",
+  "Varo",
+  "Wick",
+  "Yara",
+  "Brindle",
+  "Cass",
+  "Dunn",
+  "Elm",
+  "Fenn",
+  "Garrick Lowe",
+  "Hesper",
+  "Iris Vane",
+  "Jory",
+  "Kestrel"
+ ],
+ "tasks": [
+  {
+   "id": "rest",
+   "name": "Rest and wait",
+   "text": "Nothing today.",
+   "gold": 0
+  },
+  {
+   "id": "chores",
+   "name": "Tend the household",
+   "text": "Sweep, mend and sell odds and ends.",
+   "gold": 4
+  },
+  {
+   "id": "firewood",
+   "name": "Gather firewood",
+   "text": "Brings back logs.",
+   "give": {
+    "logs": 3
+   }
+  },
+  {
+   "id": "quarry",
+   "name": "Haul stone",
+   "text": "Brings back cut stone.",
+   "give": {
+    "stone": 2
+   }
+  },
+  {
+   "id": "field",
+   "name": "Work the field",
+   "text": "Brings back grain.",
+   "give": {
+    "grain": 3
+   }
+  }
+ ]
+}

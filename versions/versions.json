@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.15.1",
+   "name": "Staff and Rescues",
+   "date": "2026-12-06",
+   "commit": "a7753ab",
+   "summary": "A Staff menu for servants with a task dropdown, servant lore, and the first rescue jobs: free hostages and choose what they become.",
+   "highlights": [
+    "People > Staff: every servant and steward on your payroll with Role, Task and Business dropdowns; servants bring back logs, stone, grain or coin at dawn",
+    "Servant lore for Aldermark (the Hearth Oath, hearth-theft) in the Staff menu (DRAFT)",
+    "Rescue jobs from inn rumors, town quest walls (Saltby, Cairn, Kingsreach) and nobles (Prince Cedric)",
+    "Three rescues: the Miller's Apprentice, the Inkwell Scribe and Lady Thessaly of Ravelle (royal, returned to her family for 1,200 gold plus the Ravelle Rapier and Signet Ring, or kept in service)",
+    "Foes are human: Roadside Bandits, Shadow Ninjas and House Hirelings. Rarely there is diplomacy: pay the ransom",
+    "After a rescue, choose Servant or Steward (Follower and Thane arrive in later updates) and optionally max out kinship or romance",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-choice.jpg",
+    "desktop-staff.jpg",
+    "phone-staff.jpg",
+    "phone-site.jpg"
+   ]
+  },
+  {
    "version": "v0.14.7",
    "name": "Join the Guild",
    "date": "2026-12-06",

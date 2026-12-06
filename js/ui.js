@@ -18,6 +18,7 @@ const fill = t => String(t).replace(/\{house\}/g, G.S?.house || '').replace(/\{c
 const chargeName = () => G.D?.crest.charges.find(c => c.id === G.S?.crest.charge)?.name;
 
 export const UI = {
+  openRescue: id => openRescue(id),
   joy: { x: 0, y: 0 },
   onAction: null,
   cast: null,   // set by the world: cast(id) -> lines
@@ -666,7 +667,7 @@ const MENU = [
   { id: 'arms', label: 'Weapons', pages: ['weapons', 'enh', 'buffs'] },
   { id: 'spells', label: 'Magic', pages: ['magic'] },
   { id: 'world', label: 'World', pages: ['quests', 'land', 'farm', 'ventures', 'guilds', 'houses', 'bestiary', 'log'] },
-  { id: 'people', label: 'People', pages: ['followers', 'horse', 'companions', 'markbook'] },
+  { id: 'people', label: 'People', pages: ['followers', 'companions', 'staff', 'horse', 'markbook'] },
   { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
   { id: 'save', label: 'Save', pages: ['save'] },
   { id: 'system', label: 'System', pages: ['settings', 'controls', 'addons'] },
@@ -693,6 +694,7 @@ export function openMenu(active) {
     { id: 'log', label: 'Log', render: renderLog },
     { id: 'followers', label: 'Followers', render: renderFollowers, bind: bindFollowers, on: G.followersOn() },
     { id: 'horse', label: 'Horse', render: renderHorse, bind: bindHorse, on: !!G.horse() },
+    { id: 'staff', label: 'Staff', render: renderStaff, bind: bindStaff, on: G.S.crew.length > 0 || Object.keys(G.S.rescues || {}).length > 0 },
     { id: 'companions', label: 'Companions', render: renderCompanions, bind: bindCompanions, on: jd },
     { id: 'music', label: 'Music', render: renderMusic, bind: bindMusic },
     { id: 'lamp', label: 'Lamp', render: renderLamp, bind: bindLamp },
@@ -1080,7 +1082,7 @@ export function openShop(kind) {
         }
       }
     },
-  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab()] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab()] : []), ...(G.RS().boards.includes(kind) ? [boardTab()] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
 }
 // A blacksmith: every guild weapon for coin, and a note on which guild it belongs to.
 export function openForge(id) {
@@ -1522,12 +1524,72 @@ function bindSettings(body) {
 }
 
 // ---------- v0.10: Music page, rumors, the pier, bards and the duet ----------
+function rescueRows(list) {
+  return list.map(r => `<li class="row"><span class="grow"><b>${esc(r.title)}</b><small>${esc(r.rumor || r.brief)}</small></span><button data-rescue="${r.id}" class="primary">Take the job</button></li>`).join('');
+}
+function bindRescueJobs(body) {
+  const prev = body.onclick;
+  body.onclick = e => { const b = e.target.closest('[data-rescue]'); if (b) { if (G.acceptRescue(b.dataset.rescue)) { toast(`Rescue job: ${G.rescueDef(b.dataset.rescue).title}`, 'gold big'); refreshQuest(); } return renderSheet(); } if (prev) prev(e); };
+}
 function rumorsTab() {
   return { id: 'rumors', label: 'Rumors', render: () => {
-    const open = G.secretRumors(), day = G.S.time.day, pick = open.length ? [open[day % open.length], open[(day + 3) % open.length]].filter((r, i, a) => a.findIndex(x => x.id === r.id) === i) : [];
-    return `<p>Overheard at the bar. Nobody agrees on the details.</p>${pick.length ? `<ul class="list">${pick.map(r => `<li class="row"><span class="grow"><small>${esc(r.text)}</small></span></li>`).join('')}</ul>` : '<p class="empty">No rumors left. You have found every purple box, or the gossip has dried up.</p>'}<p class="note">Different rumors on different days. Found ${G.secretCount().found} of ${G.secretCount().total}.</p>`;
-  } };
+    const open = G.secretRumors(), day = G.S.time.day, pick = open.length ? [open[day % open.length], open[(day + 3) % open.length]].filter((r, i, a) => a.findIndex(x => x.id === r.id) === i) : [], jobs = G.rescueOffers('inn');
+    return `<p>Overheard at the bar. Nobody agrees on the details.</p>${jobs.length ? `<h3 class="section">Someone needs help</h3><ul class="list">${rescueRows(jobs)}</ul>` : ''}${pick.length ? `<ul class="list">${pick.map(r => `<li class="row"><span class="grow"><small>${esc(r.text)}</small></span></li>`).join('')}</ul>` : '<p class="empty">No rumors tonight.</p>'}`;
+  }, bind: bindRescueJobs };
 }
+function boardTab() {   // v0.15.1: the quest wall
+  return { id: 'wall', label: 'Quest wall', render: () => { const jobs = G.rescueOffers('board');
+    return `<p>Notices pinned up by townsfolk and the watch.</p>${jobs.length ? `<ul class="list">${rescueRows(jobs)}</ul>` : '<p class="empty">Nothing new on the wall today.</p>'}`; }, bind: bindRescueJobs };
+}
+// ---------- Staff (v0.15.1): servants, stewards (and later thanes), with a task dropdown ----------
+function renderStaff() {
+  const S = G.S, K = G.D.staff.kinds, roles = G.staffRoles(), tasks = G.staffTasks(), own = G.ownedVentures(), R = G.RS();
+  const rows = S.crew.map(c => {
+    const k = K[c.kind], work = c.assigned ? G.ventureDef(c.assigned)?.name : '';
+    return `<li class="row staffcard"><span class="grow"><b>${esc(c.name)}</b>${c.npc ? ' (rescued)' : ''}<br><small>${esc(k.label)} · ${k.wage} gold a day${work ? ' · works at ' + esc(work) : ''}</small>
+      <label class="staffrow">Role <select data-srole="${c.id}">${roles.map(r => `<option value="${r.id}" ${c.kind === r.id ? 'selected' : ''} ${r.open ? '' : 'disabled'}>${esc(r.name)}${r.open ? '' : ' (soon)'}</option>`).join('')}</select></label>
+      ${c.kind === 'servant' ? `<label class="staffrow">Task <select data-stask="${c.id}">${tasks.map(t => `<option value="${t.id}" ${(c.task || 'rest') === t.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>` : ''}
+      ${own.length ? `<label class="staffrow">Business <select data-vassign="${c.id}"><option value="">None</option>${own.map(v => `<option value="${v.id}" ${c.assigned === v.id ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></label>` : ''}
+      ${c.kind === 'servant' && c.task && c.task !== 'rest' ? `<small>${esc(G.staffTask(c.task)?.text || '')}</small>` : ''}</span>
+      <button data-vfire="${c.id}">Let go</button></li>`;
+  }).join('');
+  const jobs = Object.entries(S.rescues || {}).filter(([, st]) => st.state === 'active').map(([id, st]) => {
+    const r = G.rescueDef(id), left = G.captorsLeft(id), why = r.diplomacy ? G.negotiateWhy(id) : 'x';
+    return `<li class="row"><span class="grow"><b>${esc(r.title)}</b><small>${esc(r.brief)}<br>${left ? left + ' captor' + (left > 1 ? 's' : '') + ' to deal with' : 'The way is clear. Go and free them.'}${r.diplomacy && left ? '<br>' + esc(r.diplomacy.text) : ''}</small></span>${r.diplomacy && left ? `<button data-neg="${id}" ${why ? 'disabled' : ''} title="${esc(why)}">${esc(r.diplomacy.name)}</button>` : ''}</li>`;
+  }).join('');
+  return `<p><b>Staff ${S.crew.length}/${G.D.staff.max}</b> · wages today ${G.crewWages()} gold, paid at dawn. Servants do almost anything you ask. Stewards keep a business for you. Thanes and Followers join in later updates. Hire people at inns, or rescue them.</p>
+    ${S.crew.length ? `<ul class="list">${rows}</ul>` : '<p class="empty">Nobody on staff yet. Ask around at an inn, or find a rescue job.</p>'}
+    ${jobs ? `<h3 class="section">Rescue jobs</h3><ul class="list">${jobs}</ul>` : ''}
+    <details><summary>About service in Aldermark (DRAFT)</summary>${R.lore.map(l => `<p>${esc(l)}</p>`).join('')}</details>`;
+}
+function bindStaff(body) {
+  body.onchange = e => {
+    const r = e.target.closest('[data-srole]'), t = e.target.closest('[data-stask]'), v = e.target.closest('[data-vassign]');
+    const res = r ? G.setCrewRole(r.dataset.srole, r.value) : t ? G.setCrewTask(t.dataset.stask, t.value) : v ? G.assignCrew(v.dataset.vassign, v.value) : null;
+    if (res && res.msg) toast(res.msg, res.ok ? 'good' : ''); renderSheet();
+  };
+  body.onclick = e => {
+    const f = e.target.closest('[data-vfire]'), n = e.target.closest('[data-neg]');
+    if (f) { G.dismissCrew(f.dataset.vfire); toast('They head on their way.'); renderSheet(); }
+    if (n && G.negotiate(n.dataset.neg)) { toast('The captors take the coin and go.', 'gold big'); refreshHud(); renderSheet(); }
+  };
+}
+// The choice after a rescue: what do they become, and do you want the bond at its fullest
+export function openRescue(id) {
+  const r = G.rescueDef(id), n = G.npcInfo(r.hostage), roles = G.staffRoles(); let role = 'servant', bond = '';
+  const done = () => { const res = G.resolveRescue(id, { role, bond: bond || null }); closeSheet(); toast(res.msg, res.ok ? 'gold big' : ''); refreshHud(); refreshQuest(); };
+  openSheet(`Freed: ${n.name}`, [{
+    id: 'c', label: 'Choice',
+    render: () => `<p>${esc(r.brief)} Reward: ${r.reward?.gold || 0} gold. What do you want ${esc(n.name.split(' ')[0])} to become?</p>
+      <ul class="list">${roles.map(x => `<li class="row"><span class="grow"><b>${esc(x.name)}</b><small>${esc(x.text)}</small></span><button data-role="${x.id}" class="${role === x.id ? 'primary' : 'ghost'}" ${x.open ? '' : 'disabled'}>${role === x.id ? 'Chosen' : x.open ? 'Choose' : 'Soon'}</button></li>`).join('')}
+      ${r.return ? `<li class="row"><span class="grow"><b>Return to their family</b><small>${esc(r.return.text)}</small></span><button data-role="return" class="${role === 'return' ? 'primary' : 'ghost'}">${role === 'return' ? 'Chosen' : 'Choose'}</button></li>` : ''}</ul>
+      <h3 class="section">Bond (optional)</h3><p><button data-bond="" class="${!bond ? 'primary' : 'ghost'}">Leave it</button> <button data-bond="kinship" class="${bond === 'kinship' ? 'primary' : 'ghost'}">Max out kinship</button> <button data-bond="romance" class="${bond === 'romance' ? 'primary' : 'ghost'}">Max out romance</button></p>
+      <p><button data-go="1" class="primary">Done</button></p>`,
+    bind: body => body.onclick = e => { const a = e.target.closest('[data-role]'), b = e.target.closest('[data-bond]'), g = e.target.closest('[data-go]');
+      if (a) { role = a.dataset.role; renderSheet(); } if (b) { bond = b.dataset.bond; renderSheet(); } if (g) done(); },
+  }]);
+}
+
 function renderMusic() {
   const S = G.S, m = S.music, t = Music.current(), tracks = G.D.music.tracks, B = S.bards, on = m.on && S.audio.soundtrack !== false;
   const bardsHtml = G.bardsOn() ? `<h3 class="section">Bards</h3><p>Music level ${G.skillLevel('music')}. Play duets with bards on the islands. The Ska Bard Guild in Port Marisol sells instruments.</p>

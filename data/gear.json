@@ -693,6 +693,19 @@
    },
    "unique": true,
    "blurb": "From the Ash-Golem. Your light reaches 35% farther and burns nearby shadow mobs in the dark. DRAFT."
+  },
+  {
+   "id": "ravelle_signet",
+   "name": "Ravelle Signet Ring",
+   "slot": "ring1",
+   "tier": "super",
+   "color": "#e0c070",
+   "defense": 2,
+   "stat": {
+    "maxHp": 10
+   },
+   "unique": true,
+   "blurb": "House Ravelle's thanks. Adds 10 health. DRAFT."
   }
  ],
  "slots": [

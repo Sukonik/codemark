@@ -1870,6 +1870,97 @@
      }
     ]
    }
+  },
+  "bandit": {
+   "name": "Roadside Bandit",
+   "sprite": "bandit",
+   "tier": "common",
+   "hp": 14,
+   "damage": 3,
+   "speed": 48,
+   "xp": 30,
+   "aggro": 190,
+   "hitMs": 1300,
+   "rescue": true,
+   "drops": {
+    "every": 3,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 70
+     },
+     {
+      "kind": "epic",
+      "w": 25
+     },
+     {
+      "kind": "buzzstone",
+      "w": 5
+     }
+    ]
+   },
+   "pilfer": [
+    3,
+    9
+   ]
+  },
+  "ninja": {
+   "name": "Shadow Ninja",
+   "sprite": "ninja",
+   "tier": "epic",
+   "hp": 16,
+   "damage": 3,
+   "speed": 72,
+   "xp": 60,
+   "aggro": 230,
+   "hitMs": 900,
+   "rescue": true,
+   "drops": {
+    "every": 3,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 50
+     },
+     {
+      "kind": "epic",
+      "w": 45
+     },
+     {
+      "kind": "buzzstone",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "hireling": {
+   "name": "House Hireling",
+   "sprite": "hireling",
+   "tier": "epic",
+   "hp": 22,
+   "damage": 4,
+   "speed": 50,
+   "xp": 70,
+   "aggro": 200,
+   "hitMs": 1200,
+   "rescue": true,
+   "drops": {
+    "every": 3,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 50
+     },
+     {
+      "kind": "epic",
+      "w": 45
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
   }
  },
  "enemyTiers": {

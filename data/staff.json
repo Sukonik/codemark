@@ -47,5 +47,43 @@
   "Iris Vane",
   "Jory",
   "Kestrel"
+ ],
+ "tasks": [
+  {
+   "id": "rest",
+   "name": "Rest and wait",
+   "text": "Nothing today.",
+   "gold": 0
+  },
+  {
+   "id": "chores",
+   "name": "Tend the household",
+   "text": "Sweep, mend and sell odds and ends.",
+   "gold": 4
+  },
+  {
+   "id": "firewood",
+   "name": "Gather firewood",
+   "text": "Brings back logs.",
+   "give": {
+    "logs": 3
+   }
+  },
+  {
+   "id": "quarry",
+   "name": "Haul stone",
+   "text": "Brings back cut stone.",
+   "give": {
+    "stone": 2
+   }
+  },
+  {
+   "id": "field",
+   "name": "Work the field",
+   "text": "Brings back grain.",
+   "give": {
+    "grain": 3
+   }
+  }
  ]
 }
