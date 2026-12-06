@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.16.5",
+   "name": "Castle Stable and Dogs",
+   "date": "2026-12-06",
+   "commit": "6f8a5181730d14750a496bf16dc49e3ffa212d35",
+   "summary": "Own a castle and it brings a Horse Stable for six horses and a companion dog. Cass will marry you once you own one, and you become a Duke or Duchess.",
+   "highlights": [
+    "Buying either castle gives a Horse Stable on the grounds: up to six horses, and you choose which one you ride",
+    "A companion dog comes with it: choose Akita, Brittany or Pointer. The others can be adopted at the kennel for 250 gold, and you switch dogs from the Dogs tab",
+    "Dogs follow you, go for enemies, hunt wild game and fetch drops from the ground while you fight",
+    "If you are in romance with Cass he now hints that he will marry you once you own a castle, then proposes when you do. Marrying him makes you Duke or Duchess (DRAFT)",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-dogs.jpg",
+    "desktop-world.jpg",
+    "phone-propose.jpg"
+   ]
+  },
+  {
    "version": "v0.16.4",
    "name": "The Hunting Lodge and Castles",
    "date": "2026-12-06",

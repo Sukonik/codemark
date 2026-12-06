@@ -602,7 +602,7 @@
    ],
    "level": 1,
    "roof": "#5e6470",
-   "blurb": "A small castle. Rest and sleep here, and shelter people you have rescued.",
+   "blurb": "A small castle. Rest and sleep here, and shelter people you have rescued. A Horse Stable and a kennel stand on the grounds.",
    "stages": [
     {
      "name": "Finished building",
@@ -610,7 +610,8 @@
      "xp": 0,
      "minutes": 0
     }
-   ]
+   ],
+   "castle": true
   },
   {
    "id": "stonecrown",
@@ -620,7 +621,7 @@
    ],
    "level": 1,
    "roof": "#7a4a6a",
-   "blurb": "A proper castle with two towers. Rest and sleep here, and shelter people you have rescued.",
+   "blurb": "A proper castle with two towers. Rest and sleep here, and shelter people you have rescued. A Horse Stable and a kennel stand on the grounds.",
    "stages": [
     {
      "name": "Finished building",
@@ -628,7 +629,8 @@
      "xp": 0,
      "minutes": 0
     }
-   ]
+   ],
+   "castle": true
   }
  ],
  "planned": [

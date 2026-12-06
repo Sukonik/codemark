@@ -82,6 +82,8 @@ function defaults() {
     gate: { tollUntil: 0, motherDown: 0, motherDrop: false },
     animals: { tended: {} },
     farm: { beds: {} },                  // v0.12.7: garden beds on your land, by plot
+    castle: { stable: false, horses: [], dogs: [], dog: null, dogPending: false },   // v0.16.5: the castle's stable and dogs
+    wedding: { spouse: null, day: 0 },
     mounts: { horse: null, riding: false },   // v0.12.7: your horse (name, bond, fed) and whether you are riding
     look: { gender: 'male', hairstyle: '', hair: '', skin: '', body: '', headwear: '' },   // v0.12.4: how your hero looks (blank means the default for that gender)
     kingdom: { standing: 0 },            // v0.12.1: your standing in Aldermark (one number for now)
@@ -889,6 +891,7 @@ export function buyPlot(id) {
   S.land.plots[id] = { since: S.time.day, bp: null, stage: 0, done: false, damaged: !!def.damaged };
   if (def.prebuilt) { const bp = blueprint(def.prebuilt); S.land.plots[id] = { ...S.land.plots[id], bp: def.prebuilt, stage: bp.stages.length, done: true }; }   // v0.16.3: the Silver Mansion comes built
   logEvent(`Bought ${def.name} for ${def.price} gold`);
+  if (blueprint(def.prebuilt)?.castle) castleGift();
   emit('gold'); emit('land'); checkDeeds(); autosave(); return true;
 }
 export const blueprintsFor = def => (D.land?.blueprints || []).filter(b => !!b.restore === !!def.damaged && b.sizes.includes(def.size) && (!b.frontier || S?.flags.tollandDeeds));   // v0.13.3: speaking with Gideon Tolland unlocks extra blueprints
@@ -1534,7 +1537,7 @@ export function crestStory() {
 }
 export const stageLines = st => [...st.lines, ...(st.history ? crestStory() : [])];
 export const standing = () => S.kingdom?.standing || 0;
-export const standingTitle = () => S.flags?.knighted ? 'Knight of the Oath' : (D.archive?.titles || []).find(([min]) => standing() >= min)?.[1] || 'Stranger to Aldermark';
+export const standingTitle = () => dukeTitle() ? dukeTitle() : S.flags?.knighted ? 'Knight of the Oath' : (D.archive?.titles || []).find(([min]) => standing() >= min)?.[1] || 'Stranger to Aldermark';
 export function applyStage(st, n) {
   if (n && st.bond) { const m = rel(n.id); if (m) { m.bond[st.bond] = true; m.bond[st.bond + 'Day'] = S.time.day; } }
   if (n && st.affection) { const m = S.markbook.met[n.id]; if (m) m.affection = Math.min(100, m.affection + st.affection); }
@@ -1981,3 +1984,50 @@ export function feedHorse(id) {
 }
 export function setRiding(on) { if (!S.mounts.horse) return false; S.mounts.riding = !!on; emit('horse'); return S.mounts.riding; }
 export const rideFactor = () => (S.mounts?.horse && S.mounts.riding ? (horseCfg().rideSpeed || 2) : 1);
+
+// ---------- v0.16.5: castles, stable, dogs and weddings ----------
+export const CS = () => D.castle || {};
+export const castleOwned = () => Object.values(S.land.plots).some(p => p.done && blueprint(p.bp)?.castle);
+export function castleGift() {   // the first castle brings a Horse Stable and a dog
+  const c = (S.castle ||= { stable: false, horses: [], dogs: [], dog: null, dogPending: false });
+  if (c.stable) return false; c.stable = true; if (!c.dogs.length) c.dogPending = true;
+  logEvent('A castle is yours: a Horse Stable and a companion dog come with it'); emit('land'); autosave(); return true;
+}
+export const stableHorses = () => [S.mounts.horse, ...(S.castle.horses || [])].filter(Boolean);
+export function stableAdopt() {
+  if (!S.castle.stable) return { ok: false, msg: 'You need a castle first.' };
+  const max = CS().stable?.max || 6; if (stableHorses().length >= max) return { ok: false, msg: `The stable holds ${max} horses.` };
+  const cost = horseCfg().adoptCost || 150; if (!spend(cost)) return { ok: false, msg: `A horse costs ${cost} gold.` };
+  const names = horseCfg().names || ['Biscuit'], used = stableHorses().map(h => h.name), name = names.find(n => !used.includes(n)) || `${names[0]} ${used.length + 1}`;
+  const h = { name, bond: 0, fed: { day: 0, n: 0 } };
+  if (!S.mounts.horse) S.mounts.horse = h; else S.castle.horses.push(h);
+  logEvent(`Adopted ${name} at the castle stable`); emit('horse'); autosave(); return { ok: true, msg: `${name} joins the stable.` };
+}
+export function stableSwap(i) {   // bring a stabled horse out as the one you ride
+  const h = S.castle.horses[i]; if (!h) return false;
+  S.castle.horses[i] = S.mounts.horse; if (!S.castle.horses[i]) S.castle.horses.splice(i, 1);
+  S.mounts.horse = h; S.mounts.riding = false; emit('horse'); autosave(); return true;
+}
+export const breedDef = id => (CS().dogs?.breeds || []).find(b => b.id === id);
+export const dogOut = () => S.castle?.dog ? breedDef(S.castle.dog) : null;
+export function dogChoose(id) {   // the free gift dog
+  if (!S.castle.dogPending || !breedDef(id)) return false;
+  S.castle.dogPending = false; S.castle.dogs.push(id); S.castle.dog = id; logEvent(`${breedDef(id).name} is your companion dog`); emit('dogs'); autosave(); return true;
+}
+export function dogBuy(id) {
+  const b = breedDef(id); if (!b || !S.castle.stable) return { ok: false, msg: 'You need a castle first.' };
+  if (S.castle.dogs.includes(id)) return { ok: false, msg: 'Already yours.' };
+  const cost = CS().dogs?.kennelCost || 250; if (!spend(cost)) return { ok: false, msg: `A dog costs ${cost} gold.` };
+  S.castle.dogs.push(id); if (!S.castle.dog) S.castle.dog = id; logEvent(`${b.name} joins the kennel`); emit('dogs'); autosave(); return { ok: true, msg: `${b.name} joins the kennel.` };
+}
+export function dogSet(id) {      // bring one dog along (null leaves them all at the castle)
+  if (id && !S.castle.dogs.includes(id)) return false; S.castle.dog = id || null; emit('dogs'); autosave(); return true;
+}
+export const spouse = () => S.wedding?.spouse || null;
+export const dukeTitle = () => S.wedding?.spouse && S.flags?.duke ? (CS().wedding?.title?.[S.look?.gender === 'female' ? 'female' : 'male'] || 'Duke') : '';
+export function marry(id) {
+  if (spouse() || bondKind(id) !== 'romance') return false;
+  S.wedding = { spouse: id, day: S.time.day };
+  if (id === CS().wedding?.spouse) S.flags.duke = true;
+  logEvent(`Married ${D.npcs.npcs.find(n => n.id === id)?.name || id}`); emit('followers'); autosave(); return true;
+}
