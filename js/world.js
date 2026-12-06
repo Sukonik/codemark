@@ -1233,6 +1233,7 @@ export class WorldScene extends Phaser.Scene {
       const [x0, y0, x1, y1] = pl.rect;
       if (tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1 && G.discover(pl.id) && pl.id !== 'emberwell') toast(`Discovered: ${pl.name}`, 'gold big');
     }
+    const k1 = G.k1Watch(); if (k1) toast(k1);
     const hr = G.S.time.min / 60;
     Music.follow({ place: G.placeNow(), night: hr >= 20 || hr < 5, sea: !!this.sailing, deep: !!this.sailing && this.nearKraken });
     const fresh = G.lampLearn(); for (const m of fresh) { toast(`Lumen learned: ${m.name}`, 'gold big'); lumen(m.learn, 7000); }
