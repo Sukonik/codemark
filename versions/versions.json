@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.18.4",
+   "name": "Cats and Eagles",
+   "date": "2026-12-06",
+   "commit": "25cbc98190e63645ae1d934b900022cc7168e1db",
+   "summary": "Twelve fuzzy cat breeds and seven feathered eagle breeds, with their own buttons, shops, adoption and a Companions menu with round badges for Lumen, Horse, Dog, Cat and Eagle.",
+   "highlights": [
+    "Twelve cat breeds (Bengal, Maine Coon, Siamese, Abyssinian, Savannah, American Shorthair, Siberian, Russian Blue, Ragdoll, Norwegian Forest, Persian, British Shorthair) drawn fuzzy paper-cut",
+    "Seven eagles that fly like Lumen: Golden, Bonelli's, Steppe, Tawny, Eastern Imperial, Spanish Imperial and Bald; they catch fish near water and scout the area",
+    "Cat Shop and Bird Shop in Aldermark; stray cats can be taken home, house cats need their owner's yes after you pet them",
+    "Cat and eagle buttons are off by default; turn them on in People > Companions",
+    "Fights: dogs 100 percent, eagles 60 percent, cats 20 percent; 4 pets in all, one of each kind travels at a time",
+    "New proposed characters (DRAFT): Marlow (cat keeper), Perrin (falconer), Odalys Wren and Hobb Ferrow (cat owners)"
+   ],
+   "screenshots": [
+    "cats.jpg",
+    "eagles.jpg",
+    "phone-companions-cat.jpg",
+    "desktop-pets-world.jpg",
+    "desktop-cat-shop.jpg",
+    "desktop-eagle-menu.jpg"
+   ]
+  },
+  {
    "version": "v0.18.3",
    "name": "White Pet Icons",
    "date": "2026-12-06",

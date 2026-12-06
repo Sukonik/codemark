@@ -82,7 +82,7 @@ function defaults() {
     gate: { tollUntil: 0, motherDown: 0, motherDrop: false },
     animals: { tended: {} },
     farm: { beds: {} },                  // v0.12.7: garden beds on your land, by plot
-    pets: { names: {}, spots: {}, last: null, dungeon: 'wait' },   // v0.18.0: pet names, where waiting pets are, dungeon preference
+    pets: { names: {}, spots: {}, last: null, dungeon: 'wait', cats: [], eagles: [], out: { cat: null, eagle: null }, lastBy: { cat: null, eagle: null }, buttons: { dog: true, cat: false, eagle: false }, petted: {}, adopted: {}, cd: {} },   // v0.18.0: pet names, where waiting pets are, dungeon preference
     castle: { stable: false, horses: [], dogs: [], dog: null, dogPending: false, homes: {} },   // v0.16.5: the castle's stable and dogs
     wedding: { spouse: null, day: 0 },
     meal: null,    // v0.17.0: the timed buff from a meal or a whetstone { kind, amount, until }
@@ -2021,25 +2021,77 @@ export const breedDef = id => (CS().dogs?.breeds || []).find(b => b.id === id);
 export const dogOut = () => S.castle?.dog ? breedDef(S.castle.dog) : null;
 // v0.18.0: companion pets: names, wait, camp, call, shared cap
 export const PET_CAP = 4, HORSE_CAP = () => CS().stable?.max || 6;
-export const petsOwned = () => (S.castle?.dogs || []).length;
-export const dogName = id => S.pets?.names?.[id] || breedDef(id)?.name || id;
-export function renameDog(id, name) { const n = cleanName(name); if (!n || !(S.castle.dogs || []).includes(id)) return false; S.pets.names[id] = n; emit('dogs'); autosave(); return true; }
-export const dogSpot = id => S.pets?.spots?.[id] || null;
-export const dogState = id => S.castle.dog === id ? 'with you' : dogSpot(id) ? 'waiting' : dogHome(id) ? 'at a house' : 'at camp';
+export const PETS = () => D.pets || {};
+const KINDS = ['dog', 'cat', 'eagle'];
+export const petKind = id => String(id).startsWith('cat_') ? 'cat' : String(id).startsWith('eagle_') ? 'eagle' : 'dog';
+export const petList = k => (k === 'dog' ? S.castle?.dogs : k === 'cat' ? S.pets?.cats : S.pets?.eagles) || [];
+export const petDefs = k => (k === 'dog' ? CS().dogs?.breeds : k === 'cat' ? PETS().cats : PETS().eagles) || [];
+export const petDef = id => petDefs(petKind(id)).find(x => x.id === id);
+export const petOutId = k => (k === 'dog' ? S.castle?.dog : S.pets?.out?.[k]) || null;
+const setOut = (k, id) => { if (k === 'dog') S.castle.dog = id; else S.pets.out[k] = id; };
+export const petOutIds = () => KINDS.map(petOutId).filter(Boolean);
+export const petsOwned = () => KINDS.reduce((n, k) => n + petList(k).length, 0);
+export const petHas = id => petList(petKind(id)).includes(id);
+export const petName = id => S.pets?.names?.[id] || petDef(id)?.name || id;
+export const dogName = petName;
+export function renamePet(id, name) { const n = cleanName(name); if (!n || !petHas(id)) return false; S.pets.names[id] = n; emit('dogs'); autosave(); return true; }
+export const renameDog = renamePet;
+export const petSpot = id => S.pets?.spots?.[id] || null;
+export const dogSpot = petSpot;
+export const petState = id => petOutIds().includes(id) ? 'with you' : petSpot(id) ? 'waiting' : dogHome(id) ? 'at a house' : 'at camp';
+export const dogState = petState;
+export const petActive = k => k === 'dog' ? dogActive() : (S.pets.out[k] || S.pets.lastBy[k] || petList(k)[0] || null);
 export const dogActive = () => S.castle.dog || S.pets.last || (S.castle.dogs || [])[0] || null;
-export function dogCall(id) {          // always works: the dog comes straight back to you
-  if (!(S.castle.dogs || []).includes(id)) return false;
-  delete S.pets.spots[id]; delete S.castle.homes[id]; S.castle.dog = id; S.pets.last = id; emit('dogs'); autosave(); return true;
+const markLast = (k, id) => { if (k === 'dog') S.pets.last = id; else S.pets.lastBy[k] = id; };
+export function petCall(id) {          // always works: the pet comes straight back to you
+  if (!petHas(id)) return false; const k = petKind(id), cur = petOutId(k);
+  if (cur && cur !== id) delete S.pets.spots[cur];
+  delete S.pets.spots[id]; delete S.castle.homes[id]; setOut(k, id); markLast(k, id); emit('dogs'); autosave(); return true;
 }
-export function dogWait(x, y, auto = false) {   // the dog stays where it is; it still comes when called
-  const id = S.castle.dog; if (!id) return false;
-  S.pets.spots[id] = { x: Math.round(x), y: Math.round(y), auto: !!auto }; S.castle.dog = null; S.pets.last = id; emit('dogs'); autosave(); return true;
+export const dogCall = petCall;
+export function petWait(k, x, y, auto = false) {   // stays where it is; still comes when called
+  const id = petOutId(k); if (!id) return false;
+  S.pets.spots[id] = { x: Math.round(x), y: Math.round(y), auto: !!auto }; setOut(k, null); markLast(k, id); emit('dogs'); autosave(); return true;
 }
-export function dogCamp(id) {          // back to the camp site
-  id = id || S.castle.dog; if (!id || !(S.castle.dogs || []).includes(id)) return false;
-  if (S.castle.dog === id) S.castle.dog = null; delete S.pets.spots[id]; delete S.castle.homes[id]; S.pets.last = id; emit('dogs'); autosave(); return true;
+export const dogWait = (x, y, auto) => petWait('dog', x, y, auto);
+export function petCamp(id) {          // back to the camp site
+  if (!id || !petHas(id)) return false; const k = petKind(id);
+  if (petOutId(k) === id) setOut(k, null); delete S.pets.spots[id]; delete S.castle.homes[id]; markLast(k, id); emit('dogs'); autosave(); return true;
 }
-export const dogsWaiting = () => Object.entries(S.pets?.spots || {}).filter(([id, v]) => v && (S.castle.dogs || []).includes(id) && S.castle.dog !== id).map(([id, v]) => ({ id, ...v }));
+export const dogCamp = id => petCamp(id || S.castle.dog);
+export const petsWaiting = () => Object.entries(S.pets?.spots || {}).filter(([id, v]) => v && petHas(id) && !petOutIds().includes(id)).map(([id, v]) => ({ id, ...v }));
+export const dogsWaiting = petsWaiting;
+export function petBuy(k, id) {        // cats and eagles come from their shops
+  const d = petDefs(k).find(x => x.id === id); if (!d) return { ok: false, msg: 'No such pet.' };
+  if (petHas(id)) return { ok: false, msg: 'Already yours.' };
+  if (petsOwned() >= PET_CAP) return { ok: false, msg: `You can keep ${PET_CAP} pets. Send one to a new home first.` };
+  if (!spend(d.price)) return { ok: false, msg: `${d.name} costs ${d.price} gold.` };
+  petList(k).push(id); if (!petOutId(k)) { setOut(k, id); markLast(k, id); } logEvent(`${d.name} joins you`); emit('dogs'); autosave(); return { ok: true, msg: `${d.name} is yours.` };
+}
+export function petRelease(id) { if (!petHas(id)) return false; const k = petKind(id); petCamp(id); const l = petList(k); l.splice(l.indexOf(id), 1); delete S.pets.names[id]; if (S.pets.lastBy[k] === id) S.pets.lastBy[k] = null; emit('dogs'); autosave(); return true; }
+export function setPetButton(k, on) { S.pets.buttons[k] = !!on; emit('dogs'); autosave(); }
+// strays and house cats you can pet, and adopt
+export const strays = () => (PETS().strays || []).filter(c => !S.pets.adopted[c.id]);
+export const houseCats = () => (PETS().houseCats || []).filter(c => !S.pets.adopted[c.id]);
+export function catPet(c) { const n = S.pets.petted[c.id] = (S.pets.petted[c.id] || 0) + 1; const L = PETS().lines.pet; emit('dogs'); autosave(); return L[(n - 1) % L.length]; }
+export function catAdopt(c, house) {
+  const L = PETS().lines, f = t => t.replace(/\{name\}/g, c.name).replace('{cap}', PET_CAP).replace('{breed}', petDef(c.breed)?.name || 'cat');
+  if (S.pets.adopted[c.id]) return { ok: false, msg: '' };
+  if (house && (S.pets.petted[c.id] || 0) < (PETS().petNeed || 3)) return { ok: false, msg: f(L.askNo) };
+  if (petHas(c.breed)) return { ok: false, msg: f(L.have) };
+  if (petsOwned() >= PET_CAP) return { ok: false, msg: f(L.full) };
+  S.pets.cats.push(c.breed); S.pets.names[c.breed] = c.name; S.pets.adopted[c.id] = true; if (!petOutId('cat')) { S.pets.out.cat = c.breed; S.pets.lastBy.cat = c.breed; }
+  logEvent(`${c.name} the ${petDef(c.breed)?.name || 'cat'} joins you`); emit('dogs'); autosave(); return { ok: true, msg: f(house ? L.askYes : L.strayAdopt) };
+}
+export const absMin = () => S.time.day * 1440 + S.time.min;
+export function eagleFish(nearWater) {   // the eagle catches a fish when you are by water
+  const id = petOutId('eagle'), E = PETS().eagle; if (!id) return { ok: false, msg: 'No eagle is with you.' };
+  if (!nearWater) return { ok: false, msg: `${petName(id)} needs water close by to fish.` };
+  if (absMin() < (S.pets.cd.fish || 0)) return { ok: false, msg: `${petName(id)} is still digesting. Try again later.` };
+  S.pets.cd.fish = absMin() + E.fishCooldownMin; const it = PETS().fish; give(it, 1); emit('inv'); autosave(); return { ok: true, msg: `${petName(id)} brings you a fish.`, item: it };
+}
+export function eagleSurveyReady() { const id = petOutId('eagle'); if (!id) return 'No eagle is with you.'; if (absMin() < (S.pets.cd.survey || 0)) return `${petName(id)} is still resting.`; return ''; }
+export function eagleSurveyDone() { S.pets.cd.survey = absMin() + PETS().eagle.surveyCooldownMin; autosave(); }
 export function setDungeonPref(v) { S.pets.dungeon = v === 'along' ? 'along' : 'wait'; emit('dogs'); autosave(); }
 export function renameHorseAt(i, name) { const h = stableHorses()[i], n = cleanName(name); if (!h || !n) return false; h.name = n; emit('horse'); autosave(); return true; }
 // the closest building of a kind (for "nearest ranch" and "nearest dog shop")
@@ -2068,13 +2120,13 @@ export function dogSet(id) {      // bring one dog along (null leaves them all b
 export const dogHome = id => S.castle?.homes?.[id] || null;
 export const homesOwned = () => (D.land?.plots || []).filter(p => S.land.plots[p.id]?.done && (CS().dogs?.homePlaces || []).includes(p.place) && blueprint(S.land.plots[p.id].bp));
 export function dogSend(id, plotId) {
-  if (!S.castle.dogs.includes(id)) return false;
+  if (!petHas(id)) return false;
   if (plotId && !homesOwned().some(p => p.id === plotId)) return false;
-  if (S.castle.dog === id) S.castle.dog = null; delete S.pets.spots[id];
+  if (petOutId(petKind(id)) === id) setOut(petKind(id), null); delete S.pets.spots[id];
   if (plotId) S.castle.homes[id] = plotId; else delete S.castle.homes[id];
   emit('dogs'); autosave(); return true;
 }
-export const dogsAtHome = () => Object.entries(S.castle?.homes || {}).filter(([id, pid]) => S.castle.dogs.includes(id) && S.land.plots[pid]?.done).map(([id, pid]) => ({ id, plot: pid }));
+export const dogsAtHome = () => Object.entries(S.castle?.homes || {}).filter(([id, pid]) => petHas(id) && S.land.plots[pid]?.done).map(([id, pid]) => ({ id, plot: pid }));
 export function dogHomeGives() {
   const g = CS().dogs?.homeGold || 0, list = dogsAtHome(); if (!g || !list.length) return;
   const t = g * list.length; S.gold += t; S.stats.earned += t; emit('gold'); logEvent(`Your guard dogs earned ${t} gold for your houses`);

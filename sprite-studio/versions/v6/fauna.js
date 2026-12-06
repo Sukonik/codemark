@@ -1,4 +1,6 @@
 import { drawDogBreed } from './dogs.js';
+import { drawCatBreed } from './cats.js';
+import { drawEagle } from './eagles.js';
 // v0.12.6 Paper Design: farm animals, wild animals and the new mob designs, in the same flat cutout style as drawBeast.
 // All draw facing LEFT (head at negative x), feet on y=134, centred on x=0, inside the same 160-wide frame.
 // k = { c, p, e, b (primary), t (accent), d (dark), h (light), I (ink), mix, walk, bob, attack, v (variant), f (frame) }
@@ -89,6 +91,10 @@ export function drawFauna(k) {
     p('M-36 74 Q-26 70 -24 86 Q-32 88 -38 80Z', t); eye(-42, 84, 2.4);
   } else if (v && v.startsWith('dog_')) {
     drawDogBreed(k, v.slice(4));
+  } else if (v && v.startsWith('cat_')) {
+    drawCatBreed(k, v.slice(4));
+  } else if (v && v.startsWith('eagle_')) {
+    drawEagle(k, v.slice(6));
   } else if (v === 'rot_hound') {
     legs([-24, -12, 18, 30], 100, 3.2, d, null);
     p('M30 86 Q50 74 56 90 Q48 96 36 98Z', d);

@@ -3131,6 +3131,48 @@
     "honey"
    ],
    "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "odalys_wren",
+   "name": "Odalys Wren",
+   "x": 111,
+   "y": 156,
+   "cloak": "#8a6a9a",
+   "skin": "#e0b48a",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Mochi picked me, not the other way round.",
+    "If you want to adopt Mochi, pet her a few times first and then ask me."
+   ],
+   "role": "Cat owner (DRAFT)",
+   "where": "Aldermark Gateway",
+   "bio": "Lives by the Cat Shop with a Ragdoll named Mochi. DRAFT, proposed character.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "hobb_ferrow",
+   "name": "Hobb Ferrow",
+   "x": 94,
+   "y": 154,
+   "cloak": "#5a7a5a",
+   "skin": "#c8946a",
+   "mustache": true,
+   "proposed": true,
+   "lines": [
+    "Pepper yells at everyone. It is how she says hello.",
+    "Pet her a few times and I will talk about adoption."
+   ],
+   "role": "Cat owner (DRAFT)",
+   "where": "Aldermark Gateway",
+   "bio": "Keeps a loud Siamese named Pepper. DRAFT, proposed character.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
   }
  ]
 }

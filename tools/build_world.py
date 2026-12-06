@@ -438,6 +438,8 @@ march_buildings = [
 rect(112, 179, 131, 187, ".")                       # v0.16.3: a cleared lot on the king's road for the Silver Mansion and the vacant Silver Shop
 march_buildings.append({"id": "silver_shop", "name": "Silver Shop", "kind": "shop", "x": 123, "y": 180, "w": 5, "h": 4, "roof": "#9aa4b4", "door": [125, 184]})
 march_buildings.append({"id": "dog_shop", "name": "Dog Shop", "kind": "shop", "x": 86, "y": 150, "w": 5, "h": 4, "roof": "#8a5a3a", "door": [88, 154]})   # v0.17.1: the Aldermark Dog Shop, north of the Gateway inn
+march_buildings.append({"id": "bird_shop", "name": "Bird Shop", "kind": "shop", "x": 101, "y": 150, "w": 5, "h": 4, "roof": "#5a7a8a", "door": [103, 154]})   # v0.18.4: eagles, east of the king's road
+march_buildings.append({"id": "cat_shop", "name": "Cat Shop", "kind": "shop", "x": 107, "y": 150, "w": 5, "h": 4, "roof": "#9a6a7a", "door": [109, 154]})   # v0.18.4: cats
 for b in march_buildings: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 buildings += march_buildings
 MARCH_LAMPS = [[66, 203], [68, 203], [64, 206], [72, 206], [88, 205], [93, 202], [106, 202], [96, 210], [104, 210], [99, 198], [101, 198], [97, 214], [103, 214], [99, 180], [101, 190]]
