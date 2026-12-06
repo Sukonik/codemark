@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.18.0",
+   "name": "Horse and Dog Buttons",
+   "date": "2026-12-06",
+   "commit": "f59d36a795d785b038068c2179749e080a5a2dfc",
+   "summary": "A new dog button and a better horse button, plus Horse and Dog cards in People > Companions with names, owned counts, wait and camp.",
+   "highlights": [
+    "Horse button: mount, dismount, or horse settings; with no horse it names the nearest ranch",
+    "Dog button: call a dog to you, tell it to wait, send it to camp or to one of your houses; with no dog it names the nearest Dog Shop",
+    "Companions menu: Horse (x/6) and Dog (x/4) cards, each can be named; dogs can wait at a dungeon entrance or come along",
+    "You can keep 4 pets in all (shared with cats and eagles later); old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-companions.jpg",
+    "desktop-dog-menu.jpg",
+    "desktop-horse-menu.jpg",
+    "desktop-dog-none.jpg"
+   ]
+  },
+  {
    "version": "v0.17.3",
    "name": "Fuzzy Dogs",
    "date": "2026-12-06",

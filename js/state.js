@@ -82,6 +82,7 @@ function defaults() {
     gate: { tollUntil: 0, motherDown: 0, motherDrop: false },
     animals: { tended: {} },
     farm: { beds: {} },                  // v0.12.7: garden beds on your land, by plot
+    pets: { names: {}, spots: {}, last: null, dungeon: 'wait' },   // v0.18.0: pet names, where waiting pets are, dungeon preference
     castle: { stable: false, horses: [], dogs: [], dog: null, dogPending: false, homes: {} },   // v0.16.5: the castle's stable and dogs
     wedding: { spouse: null, day: 0 },
     meal: null,    // v0.17.0: the timed buff from a meal or a whetstone { kind, amount, until }
@@ -2018,6 +2019,36 @@ export function stableSwap(i) {   // bring a stabled horse out as the one you ri
 }
 export const breedDef = id => (CS().dogs?.breeds || []).find(b => b.id === id);
 export const dogOut = () => S.castle?.dog ? breedDef(S.castle.dog) : null;
+// v0.18.0: companion pets: names, wait, camp, call, shared cap
+export const PET_CAP = 4, HORSE_CAP = () => CS().stable?.max || 6;
+export const petsOwned = () => (S.castle?.dogs || []).length;
+export const dogName = id => S.pets?.names?.[id] || breedDef(id)?.name || id;
+export function renameDog(id, name) { const n = cleanName(name); if (!n || !(S.castle.dogs || []).includes(id)) return false; S.pets.names[id] = n; emit('dogs'); autosave(); return true; }
+export const dogSpot = id => S.pets?.spots?.[id] || null;
+export const dogState = id => S.castle.dog === id ? 'with you' : dogSpot(id) ? 'waiting' : dogHome(id) ? 'at a house' : 'at camp';
+export const dogActive = () => S.castle.dog || S.pets.last || (S.castle.dogs || [])[0] || null;
+export function dogCall(id) {          // always works: the dog comes straight back to you
+  if (!(S.castle.dogs || []).includes(id)) return false;
+  delete S.pets.spots[id]; delete S.castle.homes[id]; S.castle.dog = id; S.pets.last = id; emit('dogs'); autosave(); return true;
+}
+export function dogWait(x, y, auto = false) {   // the dog stays where it is; it still comes when called
+  const id = S.castle.dog; if (!id) return false;
+  S.pets.spots[id] = { x: Math.round(x), y: Math.round(y), auto: !!auto }; S.castle.dog = null; S.pets.last = id; emit('dogs'); autosave(); return true;
+}
+export function dogCamp(id) {          // back to the camp site
+  id = id || S.castle.dog; if (!id || !(S.castle.dogs || []).includes(id)) return false;
+  if (S.castle.dog === id) S.castle.dog = null; delete S.pets.spots[id]; delete S.castle.homes[id]; S.pets.last = id; emit('dogs'); autosave(); return true;
+}
+export const dogsWaiting = () => Object.entries(S.pets?.spots || {}).filter(([id, v]) => v && (S.castle.dogs || []).includes(id) && S.castle.dog !== id).map(([id, v]) => ({ id, ...v }));
+export function setDungeonPref(v) { S.pets.dungeon = v === 'along' ? 'along' : 'wait'; emit('dogs'); autosave(); }
+export function renameHorseAt(i, name) { const h = stableHorses()[i], n = cleanName(name); if (!h || !n) return false; h.name = n; emit('horse'); autosave(); return true; }
+// the closest building of a kind (for "nearest ranch" and "nearest dog shop")
+export function nearestPlace(id) {
+  const b = (D.world?.buildings || []).find(x => x.id === id); if (!b) return null;
+  const dx = (b.x + b.w / 2) - S.pos.x / 32, dy = (b.y + b.h / 2) - S.pos.y / 32, d = Math.round(Math.hypot(dx, dy));
+  const dir = (dy < -Math.abs(dx) * 0.5 ? 'north' : dy > Math.abs(dx) * 0.5 ? 'south' : '') + (dx > Math.abs(dy) * 0.5 ? 'east' : dx < -Math.abs(dy) * 0.5 ? 'west' : '');
+  return { name: b.name, tiles: d, dir: d < 6 ? 'right here' : dir };
+}
 export function dogChoose(id) {   // the free gift dog
   if (!S.castle.dogPending || !breedDef(id)) return false;
   S.castle.dogPending = false; S.castle.dogs.push(id); S.castle.dog = id; logEvent(`${breedDef(id).name} is your companion dog`); emit('dogs'); autosave(); return true;
@@ -2026,11 +2057,12 @@ export function dogBuy(id, atShop = false) {   // castle breeds can be adopted a
   const b = breedDef(id); if (!b) return { ok: false, msg: 'No such dog.' };
   if (!atShop && !(b.castle && S.castle.stable)) return { ok: false, msg: b.castle ? 'You need a castle first.' : 'Find that breed at the Dog Shop in Aldermark.' };
   if (S.castle.dogs.includes(id)) return { ok: false, msg: 'Already yours.' };
+  if (petsOwned() >= PET_CAP) return { ok: false, msg: `You can keep ${PET_CAP} pets. Send one to a new home first.` };
   const cost = b.price || CS().dogs?.kennelCost || 250; if (!spend(cost)) return { ok: false, msg: `${b.name} costs ${cost} gold.` };
   S.castle.dogs.push(id); if (!S.castle.dog) S.castle.dog = id; logEvent(`${b.name} joins your dogs`); emit('dogs'); autosave(); return { ok: true, msg: `${b.name} is yours.` };
 }
 export function dogSet(id) {      // bring one dog along (null leaves them all behind); it leaves any house it guarded
-  if (id && !S.castle.dogs.includes(id)) return false; S.castle.dog = id || null; if (id) delete S.castle.homes[id]; emit('dogs'); autosave(); return true;
+  if (id && !S.castle.dogs.includes(id)) return false; S.castle.dog = id || null; if (id) { delete S.castle.homes[id]; delete S.pets.spots[id]; S.pets.last = id; } emit('dogs'); autosave(); return true;
 }
 // v0.17.1: send a dog to guard any house you own in Aldermark
 export const dogHome = id => S.castle?.homes?.[id] || null;
@@ -2038,7 +2070,7 @@ export const homesOwned = () => (D.land?.plots || []).filter(p => S.land.plots[p
 export function dogSend(id, plotId) {
   if (!S.castle.dogs.includes(id)) return false;
   if (plotId && !homesOwned().some(p => p.id === plotId)) return false;
-  if (S.castle.dog === id) S.castle.dog = null;
+  if (S.castle.dog === id) S.castle.dog = null; delete S.pets.spots[id];
   if (plotId) S.castle.homes[id] = plotId; else delete S.castle.homes[id];
   emit('dogs'); autosave(); return true;
 }
