@@ -4,7 +4,7 @@
    "version": "v0.15.3",
    "name": "Followers and Thanes",
    "date": "2026-12-06",
-   "commit": "pending",
+   "commit": "436ae96",
    "summary": "Freed and rescued people can now rise to Follower and Thane. Followers fight beside you, thanes govern a plot and guard your hearth, and Aldermark's nobles notice anyone you do not disguise.",
    "highlights": [
     "Follower (Trust 60 and 10 days of service): they join your party from People > Followers and fight beside you, with their own lines of talk (DRAFT)",
