@@ -1,0 +1,1844 @@
+// The world scene: terrain, props, people, slimes, light, and the action button.
+import * as G from './state.js';
+import { registerSprite } from '../sprite-studio/generator.js';
+import { registerPeople, registerActor, registerMob, registerAnimal } from './v6people.js';
+import { UI, setAction, toast, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
+import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makePerson, makeBuilding, makeCamp, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
+import { crestDataURI } from './crest.js';
+import { tryCast } from './terminal.js';
+import * as C from './controls.js';
+import * as Music from './music.js';
+import { setupDungeons, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
+
+const T = 32;
+export const TALK_FIRST = 26, TALK_MET = 42;   // pixels: about 0.8 tile for strangers, 1.3 tiles once met
+const DROP_MS = 3 * 60 * 1000;   // a drop fades after three minutes (to test)
+const MIN_PER_SEC = 2;      // 1 real second = 2 game minutes; a day is 12 real minutes
+const SPEED = 128;
+const S0 = () => G.S;
+
+export class WorldScene extends Phaser.Scene {
+  constructor() { super('world'); }
+
+  create() {
+    const D = G.D, S = G.S, W = D.world;
+    this.cols = W.width; this.rows = W.height;
+    this.cooldown = 0; this.minuteAcc = 0; this.saveAcc = 0; this.regenAcc = 0; this.spawnAcc = 0; this.lowHpAt = -1e9;
+
+    makeTileset(this); makeProps(this); makeJungle(this); makeBeasts(this); makePaperBoss(this); makeMarkShrine(this);
+    makePerson(this, 'hero', { cloak: S.crest.c1, trim: S.crest.c2 === S.crest.c1 ? '#e8c15a' : S.crest.c2 });
+    this.v6 = registerPeople(this, D.sprites);          // v0.12.3: paper-cut people from Sprite Studio v6, with the old sprite as the fallback
+    D.npcs.npcs.forEach(n => makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }));
+    G.weaponsOfTier('ok').forEach(w => makeWeapon(this, w));
+    makeCamp(this, W.tents || []);
+    W.buildings.forEach(b => makeBuilding(this, b));
+
+    // terrain
+    const data = W.rows.map(r => [...r].map(ch => TILE_INDEX[ch] ?? 0));
+    const map = this.make.tilemap({ data, tileWidth: T, tileHeight: T });
+    map.createLayer(0, map.addTilesetImage('tiles'), 0, 0).setDepth(-10);
+
+    // collision grid
+    this.solid = new Uint8Array(this.cols * this.rows);
+    W.rows.forEach((r, y) => [...r].forEach((ch, x) => { if (SOLID.has(ch)) this.solid[y * this.cols + x] = 1; }));
+    const block = (x, y, w, h) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.solid[j * this.cols + i] = 1; };
+    W.buildings.forEach(b => block(b.x, b.y, b.w, b.h));
+    W.pois.forEach(p => block(p.x, p.y, p.w, p.h));
+
+    // Towns can be re-laid out between versions. If a saved position is now inside a wall, step out to the nearest open tile.
+    this.nudgePlayerOut = () => {
+      if (G.S.boat?.using) return;
+      const S = G.S, cx = Math.floor(S.pos.x / T), cy = Math.floor(S.pos.y / T), open = (x, y) => x >= 0 && y >= 0 && x < this.cols && y < this.rows && !this.solid[y * this.cols + x];
+      if (open(cx, cy)) return;
+      for (let r = 1; r < 14; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) === r && open(cx + dx, cy + dy)) { S.pos.x = (cx + dx) * T + 16; S.pos.y = (cy + dy) * T + 16; return; }
+      }
+    };
+
+    // resources
+    this.res = new Map(); this.cut = new Set();
+    W.rows.forEach((r, y) => [...r].forEach((ch, x) => {
+      const cfg = D.items.resources[ch]; if (!cfg) return;
+      const edge = Math.min(x, y, this.cols - 1 - x, this.rows - 1 - y) < 2;
+      const key = cfg.id === 'tree' ? 'tree' : cfg.id;
+      const s = (PLANT_FRAMES[key] ? this.add.image(x * T + T / 2, y * T + T, 'jplants', key) : this.add.image(x * T + T / 2, y * T + T, key)).setOrigin(0.5, cfg.id === 'tree' ? 0.95 : 1).setDepth(y * T + T);
+      if (!edge) this.res.set(y * this.cols + x, { x, y, ch, cfg, s, down: 0 });
+    }));
+
+    // land plots: stakes, work in progress, finished buildings
+    this.plotObjs = []; this.plotDoors = []; this.braceUntil = 0; this.braceReduce = 0.5;
+    this.drawPlots();
+    this.nudgePlayerOut();
+
+    // buildings, lamps, shrine
+    W.buildings.forEach(b => this.add.image(b.x * T - 4, b.y * T - 16, 'bld_' + b.id).setOrigin(0).setDepth((b.y + b.h) * T));
+    this.lamps = W.lamps.map(([x, y]) => {
+      this.add.image(x * T + 16, y * T + 30, 'lamp').setOrigin(0.5, 1).setDepth(y * T + 30);
+      return this.add.image(x * T + 16, y * T + 6, 'glow').setBlendMode('ADD').setScale(0.6).setDepth(5000).setAlpha(0);
+    });
+    (W.tents || []).forEach((t, i) => {
+      for (let j = t.y; j < t.y + t.h; j++) for (let k = t.x; k < t.x + t.w; k++) this.solid[j * this.cols + k] = 1;
+      this.add.image(t.x * T, t.y * T - 6, 'tent_' + i).setOrigin(0).setDepth((t.y + t.h) * T);
+    });
+    this.fires = (W.fires || []).map(([x, y]) => {
+      this.solid[y * this.cols + x] = 1;
+      this.add.image(x * T + 16, y * T + 30, 'campfire').setOrigin(0.5, 1).setDepth(y * T + 30);
+      return { x: x * T + 16, y: y * T + 6, glow: this.add.image(x * T + 16, y * T + 6, 'glow').setBlendMode('ADD').setScale(1.1).setDepth(5000) };
+    });
+    const sh = W.pois[0];
+    this.shrine = { x: sh.x * T + T, y: sh.y * T + T };
+    this.add.image(this.shrine.x, (sh.y + sh.h) * T + 6, 'shrine').setOrigin(0.5, 1).setDepth((sh.y + sh.h) * T);
+    this.rune = this.add.image(this.shrine.x, (sh.y + sh.h) * T - 32, 'glow').setTint(0x9fd4ff).setBlendMode('ADD').setScale(0.5).setDepth(5001).setAlpha(0);
+
+    // caves and chests
+    if (W.caves?.length) makeCave(this);
+    (W.caves || []).forEach(c => { this.add.image(c.x * T, c.y * T, 'cave').setOrigin(0).setDepth((c.y + c.h) * T - 2); });
+    makeChest(this); makeTroll(this); makeSea(this);
+    this.chests = (W.chests || []).map(c => {
+      this.solid[c.y * this.cols + c.x] = 1;
+      return { ...c, s: this.add.image(c.x * T + 16, c.y * T + 30, S.chests[c.id] ? 'chest_open' : 'chest').setOrigin(0.5, 1).setDepth(c.y * T + 30) };
+    });
+    // the sea (v0.10): a water mask for boats and sea monsters, the sunken ship, your boat, and the secret purple boxes
+    this.water = new Uint8Array(this.cols * this.rows);
+    W.rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch === '~') this.water[y * this.cols + x] = 1; }));
+    for (const po of W.pois) if (po.water) {
+      for (let j = po.y; j < po.y + po.h; j++) for (let i = po.x; i < po.x + po.w; i++) this.water[j * this.cols + i] = 0;
+      this.add.image(po.x * T, po.y * T - 8, 'wreck').setOrigin(0).setDepth((po.y + po.h) * T);
+    }
+    this.boatImg = this.add.image(0, 0, 'boat_rowboat').setOrigin(0.5, 0.7).setVisible(false);
+    this.secrets = G.secretBoxes().map(b => {
+      this.solid[b.y * this.cols + b.x] = 1;
+      return { ...b, s: this.add.image(b.x * T + 16, b.y * T + 30, G.secretFound(b.id) ? 'secret_box_open' : 'secret_box').setOrigin(0.5, 1).setDepth(b.y * T + 30) };
+    });
+    this.pulse = this.add.image(0, 0, 'glow').setTint(0xb37ae8).setBlendMode('ADD').setScale(0.5).setDepth(6002).setAlpha(0);
+    // the Gloomwild (v0.11): mark shrines, the visible spore haze, and runtime states (poison is saved; howl, web and the spell timers are not)
+    this.markShrines = (W.markShrines || []).map(m => {
+      for (let j = m.y; j < m.y + 2; j++) for (let i = m.x; i < m.x + 2; i++) this.solid[j * this.cols + i] = 1;
+      const col = Phaser.Display.Color.HexStringToColor(m.tint).color;
+      const img = this.add.image(m.x * T + T, (m.y + 2) * T + 6, 'shrine').setOrigin(0.5, 1).setDepth((m.y + 2) * T).setTint(col);
+      const glow = this.add.image(m.x * T + T, (m.y + 2) * T - 34, 'mark_glow').setTint(col).setBlendMode('ADD').setDepth(5001).setAlpha(0.6);
+      return { ...m, img, glow };
+    });
+    this.spore = new Uint8Array(this.cols * this.rows);
+    for (const [x0, y0, x1, y1] of W.spore || []) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (W.rows[y][x] !== ':' && !G.townOfTile(x, y)) this.spore[y * this.cols + x] = 1;   // toxic tiles: the road and camps stay clear
+    // the haze you can see: the dark spore floor (tile k) and a few drifting wisps that only exist while you stand in the spore air (cheap, no screen-size overlay)
+    this.wisps = Array.from({ length: 10 }, () => this.add.image(0, 0, 'glow').setTint(0x8fe04a).setBlendMode('ADD').setScale(2.4).setDepth(8000).setAlpha(0.2).setVisible(false));
+    this.howlUntil = 0; this.webUntil = 0; this.steelUntil = 0; this.barrier = null; this.sporeAcc = 0; this.poisonAcc = 0;
+    this.webImg = this.add.image(0, 0, 'web').setVisible(false).setDepth(7000).setAlpha(0.9);
+    this.poisonPip = this.add.text(0, 0, '☠', { fontSize: '16px', color: '#9fe86a' }).setOrigin(0.5).setDepth(7001).setVisible(false);
+    this.textures.exists('buzz') || makeBuzz(this);
+    // romance quest search spots: a faint gold glow, only while that quest is looking for it
+    this.caches = (W.caches || []).map(c => ({ ...c, s: this.add.image(c.x * T + 16, c.y * T + 18, 'glow').setTint(0xffd36a).setBlendMode('ADD').setScale(0.35).setDepth(c.y * T + 20).setVisible(false) }));
+    this.trail = []; this.bubbles = [];
+
+    // banners
+    this.banners = {};
+    this.makeBanner('home'); if (S.owns.brewery) this.makeBanner('brewery');
+    this.loadCrest();
+
+    // people (they stand still, so their depth is set once)
+    this.npcs = D.npcs.npcs.map(n => {
+      const k = this.v6[n.id];
+      if (!k) return { ...n, s: this.add.image(n.x * T + 16, n.y * T + 28, 'npc_' + n.id).setOrigin(0.5, 0.92) };
+      const sp = this.add.sprite(n.x * T + 16, n.y * T + 30, k, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(D.sprites.size || 52, D.sprites.size || 52);
+      { const an = this.anims.get(k + ':idle'), nf = an ? an.frames.length : 1; sp.play({ key: k + ':idle', startFrame: Math.floor(Math.random() * Math.min(3, nf)) }); }
+      return { ...n, s: sp };
+    });
+    for (const n of this.npcs) { n.s.setDepth(n.s.y); }
+    // v0.12.7: weapons stay sheathed. Nothing floats beside people any more; a follower's weapon lives in their pack (Followers > Pack and trade).
+    this.heroGen = 0; this.heroKey = this.buildHero();                                   // v0.12.4: the hero is a v6 paper-cut person too (the old sprite is the fallback)
+    this.player = this.heroKey ? this.add.sprite(S.pos.x, S.pos.y, this.heroKey, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(D.sprites.size || 42, D.sprites.size || 42) : this.add.image(S.pos.x, S.pos.y, 'hero').setOrigin(0.5, 0.92);
+    if (this.heroKey) this.player.play(this.heroKey + ':idle');
+    this.lumenH = null; this.syncLumen();
+    this.lumenOrb = this.add.image(S.pos.x - 18, S.pos.y - 34, 'glow').setBlendMode('ADD').setScale(0.42).setDepth(6000);
+    this.lumenCore = this.add.image(0, 0, 'spark').setDepth(6001);
+    this.slimes = [];
+    this.fauna = []; this.buildFauna();                                    // v0.12.6: paper-cut farm and wild animals in the ranch, fields and woods
+
+    // camera + darkness
+    this.cameras.main.setBounds(0, 0, this.cols * T, this.rows * T).startFollow(this.player, true, 0.15, 0.15);
+    this.lightPool = Array.from({ length: 28 }, () => this.make.image({ key: 'light', add: false })); this.lightList = []; this.lightImg = this.make.image({ key: 'light', add: false });
+    this.buildDark();
+    setupDungeons(this);
+    this.scale.on('resize', this.onResize, this);
+    this.onResize();
+
+    // input
+    this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,SPACE,ENTER,ESC', false);
+    this.input.keyboard.on('keydown', e => {
+      if (wheelOpen()) {   // the weapon wheel: arrows pick, Space or Enter confirms, Esc or the wheel key closes
+        if (e.code === 'ArrowLeft' || e.code === 'ArrowUp') wheelStep(-1);
+        else if (e.code === 'ArrowRight' || e.code === 'ArrowDown') wheelStep(1);
+        else if (e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter') wheelConfirm();
+        else if (e.code === 'Escape' || (!e.repeat && ['wheel', 'spellwheel'].includes(C.resolve(e.code)?.id))) closeSheet();
+        return;
+      }
+      if (e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter') { if (!document.getElementById('dialog').hidden) advanceDialog(); else if (!UI.busy()) this.act(); }
+      if (!UI.busy()) {
+        const r = C.resolve(e.code);
+        if (r?.id === 'weapon') this.swing();                       // hold X to keep swinging
+        else if (r && !e.repeat) { if (r.id === 'magic') this.castFirst(); else hotkey(r); }
+      }
+      if (e.code === 'Escape') { if (UI.busy()) closeSheet(); else openMenu('skills'); }   // Esc is the only key for the main menu
+    });
+    this.input.keyboard.on('keyup', e => { if (['wheel', 'spellwheel'].includes(C.resolve(e.code)?.id)) wheelRelease(); });
+    UI.onAction = () => this.act();
+    UI.onCast = () => { if (!UI.busy()) this.castFirst(); };
+    UI.onCastSlot = i => { if (!UI.busy()) this.castSlot(i); };
+    UI.cast = id => this.castSpell(id).lines;
+    UI.onRide = () => this.toggleRide();
+    UI.onHorse = () => this.horseMenu();
+    UI.onDog = () => this.petMenu('dog'); UI.onCat = () => this.petMenu('cat'); UI.onEagle = () => this.petMenu('eagle'); UI.eagleFish = () => this.eagleFish(); UI.eagleScout = () => this.eagleScout();
+    UI.dogPos = k => { const id = G.petOutId(k || 'dog'), sp = id && this.dogSprite(id); return sp ? { x: sp.gx ?? sp.x, y: sp.gy ?? sp.y } : { x: G.S.pos.x, y: G.S.pos.y }; };
+    UI.handlers.onSleep = full => this.sleep(full);
+    UI.handlers.onDock = dock => openDock(dock, { fish: () => { this.fishUntil = this.time.now + 90000; this.fish(); }, sail: d => this.startSail(d) });
+    UI.handlers.onDance = id => this.dance(id);
+    UI.handlers.onBoat = () => this.boatButton();
+    UI.handlers.onResetLight = () => { this.buildDark(); this.darkKey = ''; if (this.lampGlow) this.lampGlow.setVisible(false); this.lumenOrb.setPosition(G.S.pos.x - 18, G.S.pos.y - 34); };
+    UI.handlers.onCutscene = cs => this.cutscene(cs);
+    UI.handlers.onOwned = id => { this.makeBanner(id); this.loadCrest(); this.tip('owned'); };
+
+    this.off = G.on((type, info) => { if (type === 'prefs') this.applyPrefs(); this.onEvent(type, info); });
+    this.events.once('shutdown', () => { this.off(); this.scale.off('resize', this.onResize, this); });
+
+    this.applyPrefs();
+    if (this.sailing) this.showBoat();
+    refreshHud();
+    this.updateQuestNpcs(); this.updateCaches(); this.danceUntil = 0;
+    this.time.delayedCall(600, () => this.tip('start'));
+  }
+
+  // RAM saver and battery saver (Settings). The battery saver caps the game at 30 frames per second.
+  applyPrefs() {
+    const pf = G.S.prefs; this.game.loop.targetFps = pf.batterySaver ? 30 : 60;
+    if (this.darkScale !== (pf.ramSaver ? 0.5 : 1)) this.buildDark();
+    this.darkKey = '';
+  }
+
+  // ---------- helpers ----------
+  isSolid(px, py) {
+    const x = Math.floor(px / T), y = Math.floor(py / T);
+    if (x < 0 || y < 0 || x >= this.cols || y >= this.rows) return true;
+    return this.solid[y * this.cols + x] === 1;
+  }
+  free(x, y, hw = 7, hh = 5) {
+    return !this.isSolid(x - hw, y - hh) && !this.isSolid(x + hw, y - hh) && !this.isSolid(x - hw, y + hh) && !this.isSolid(x + hw, y + hh);
+  }
+  freeWater(x, y, hw = 7, hh = 5) {
+    const w = (px, py) => { const tx = Math.floor(px / T), ty = Math.floor(py / T); return tx >= 0 && ty >= 0 && tx < this.cols && ty < this.rows && this.water[ty * this.cols + tx] === 1; };
+    return w(x - hw, y - hh) && w(x + hw, y - hh) && w(x - hw, y + hh) && w(x + hw, y + hh);
+  }
+  get sailing() { return !!G.S?.boat?.using; }
+  moveBody(o, dx, dy) {
+    const sea = o.sea || (o === G.S.pos && this.sailing), ok = (x, y) => sea ? this.freeWater(x, y, o.sea ? 10 : 7, o.sea ? 8 : 5) : this.free(x, y);
+    if (dx && ok(o.x + dx, o.y)) o.x += dx;
+    if (dy && ok(o.x, o.y + dy)) o.y += dy;
+  }
+  // ---------- boats ----------
+  showBoat() { const b = G.activeBoat(); this.boatImg.setTexture('boat_' + b.id).setVisible(true); }
+  startSail(dock) {
+    const S = G.S, b = G.activeBoat(); S.boat.using = b.id; S.boat.at = dock.id;
+    S.pos.x = dock.launch[0] * T + 16; S.pos.y = dock.launch[1] * T + 16;
+    this.showBoat(); this.trail.length = 0; G.logEvent(`Set sail from ${dock.name}`);
+    toast(`You set sail in the ${b.name}. Press the action button next to a beach or dock to land.`, 'good big'); this.cameras.main.flash(200, 120, 180, 220);
+  }
+  landBoat(silent = false) { G.S.boat.using = null; this.boatImg.setVisible(false); if (!silent) toast('You step ashore. The boat is back in your bag.', 'good'); }
+  landSpot() {                                                  // a free land tile next to you, docks first
+    const S = G.S, cx = Math.floor(S.pos.x / T), cy = Math.floor(S.pos.y / T); let best = null, bd = 99;
+    for (let y = cy - 2; y <= cy + 2; y++) for (let x = cx - 2; x <= cx + 2; x++) {
+      if (x < 0 || y < 0 || x >= this.cols || y >= this.rows || this.solid[y * this.cols + x] || this.water[y * this.cols + x]) continue;
+      const d = Math.hypot(x - cx, y - cy) - (G.D.world.rows[y][x] === '=' ? 0.6 : 0); if (d < bd) { bd = d; best = [x, y]; }
+    }
+    return best;
+  }
+  // v0.10.3: a Boat button shows when you stand by open water (or are sailing). Returns the water tile to launch from, or null.
+  shoreLaunch() {
+    if (this.sailing) return null;
+    const cx = Math.floor(G.S.pos.x / T), cy = Math.floor(G.S.pos.y / T); let best = null, bd = 99;
+    for (let y = cy - 3; y <= cy + 3; y++) for (let x = cx - 3; x <= cx + 3; x++) {
+      if (x < 0 || y < 0 || x >= this.cols || y >= this.rows || !this.water[y * this.cols + x]) continue;
+      if (!this.freeWater(x * T + 16, y * T + 16)) continue;
+      const d = Math.hypot(x - cx, y - cy); if (d < bd) { bd = d; best = [x, y]; }
+    }
+    return bd <= 2.3 ? best : null;
+  }
+  updateBoatButton() { showBoatButton(this.sailing || !!this.shoreLaunch(), this.sailing); }
+  boatButton() {
+    if (this.sailing) return this.land();
+    const l = this.shoreLaunch(); if (!l) return toast('Stand next to the water to launch a boat.');
+    openDock({ id: 'shore', name: 'The Shore', launch: l, shore: true }, { fish: () => { this.fishUntil = this.time.now + 90000; this.fish(); }, sail: d => this.startSail(d) });
+  }
+  land() { const sp = this.landSpot(); if (!sp) { toast('No beach or dock close enough. Sail up to the shore.'); return; } G.S.pos.x = sp[0] * T + 16; G.S.pos.y = sp[1] * T + 16; this.landBoat(); this.trail.length = 0; this.cooldown = 600; }
+  tip(id, text) {
+    if (G.S.tips[id]) return;
+    G.S.tips[id] = 1;
+    lumen(text || G.D.familiar.tips[id]);
+  }
+  // Floating numbers come from a small pool, so a long fight makes no garbage. At most 14 are alive at once.
+  float(x, y, text, color = '#fff') {
+    const pool = this.floatPool || (this.floatPool = []);
+    let t = pool.find(o => !o.active);
+    if (!t) {
+      if (pool.length >= 14) return;
+      t = this.add.text(0, 0, '', { fontFamily: 'Alegreya Sans', fontSize: '15px', fontStyle: '700', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(7000);
+      pool.push(t);
+    }
+    this.tweens.killTweensOf(t);
+    t.setActive(true).setVisible(true).setText(text).setColor(color).setPosition(x, y).setAlpha(1);
+    this.tweens.add({ targets: t, y: y - 26, alpha: 0, duration: 900, onComplete: () => t.setActive(false).setVisible(false) });
+  }
+
+  makeBanner(id) {
+    if (this.banners[id]) return;
+    const b = G.D.world.buildings.find(x => x.id === id);
+    const x = (b.door[0] + 1) * T + 6, y = (b.y + b.h) * T;
+    const pole = this.add.rectangle(x, y, 3, 46, 0x2a2520).setOrigin(0.5, 1).setDepth(y + 1);
+    const flag = this.add.image(x + 1, y - 44, '__WHITE').setOrigin(0.5, 0).setDepth(y + 2).setVisible(false);
+    this.banners[id] = { pole, flag };
+  }
+  loadCrest() {
+    const img = new Image();
+    img.onload = () => {
+      if (!this.sys.isActive()) return;
+      if (this.textures.exists('crest')) this.textures.remove('crest');
+      this.textures.addImage('crest', img);
+      Object.values(this.banners).forEach(b => b.flag.setTexture('crest').setDisplaySize(26, 31).setVisible(true));
+    };
+    img.src = crestDataURI(G.S.crest, 64);
+  }
+
+  buildDark() {
+    if (this.dark) this.dark.destroy();
+    const k = this.darkScale = G.S.prefs.ramSaver ? 0.5 : 1;
+    const z = this.cameras.main.zoom || 1;   // the overlay covers the part of the world you can see, so size it in world units
+    this.dark = this.add.renderTexture(0, 0, Math.ceil((this.scale.width / z + 64) * k), Math.ceil((this.scale.height / z + 64) * k)).setOrigin(0).setScale(1 / k).setDepth(8000);
+  }
+  onResize() {
+    // The canvas is drawn at CSS size x device pixel ratio (js/viewport.js). Everything below thinks in CSS pixels
+    // and multiplies by the ratio only for the camera zoom, so the view looks the same on every screen, just sharper.
+    const dpr = 1 / (this.scale.zoom || 1), w = this.scale.width / dpr, h = this.scale.height / dpr;
+    // phones: size the view by the short side so landscape doesn't zoom in too far
+    const mobile = document.body.classList.contains('mobile'), side = mobile ? Math.min(w, h) : w;
+    // phones 1.05, tablets scale up smoothly so the art stays readable on a big screen
+    this.baseZoom = mobile ? (side < 520 ? 1.05 : Math.min(1.9, 1.05 + (side - 520) / 380 * 0.85)) : side < 520 ? 1.05 : side < 1000 ? 1.45 : 1.7;
+    this.cameras.main.setZoom(this.baseZoom * dpr);
+    this.buildDark(); this.refollow();
+  }
+  // Put the camera back on the player. Called after any screen change, and quietly by the watchdog if the view drifted off.
+  refollow(onlyIfLost) {
+    const cam = this.cameras.main; if (!this.player || !cam) return;
+    if (onlyIfLost) { const v = cam.worldView; if (this.player.x > v.x + 8 && this.player.x < v.right - 8 && this.player.y > v.y + 8 && this.player.y < v.bottom - 8) return; }
+    cam.setBounds(0, 0, this.cols * T, this.rows * T).startFollow(this.player, true, 0.15, 0.15);
+    cam.centerOn(this.player.x, this.player.y);
+  }
+
+  // ---------- main loop ----------
+  update(time, delta) {
+    const S = G.S, dt = Math.min(delta, 50) / 1000;
+    this.cooldown = Math.max(0, this.cooldown - delta);
+    if (UI.busy()) { setAction(null); this.syncSprites(time); return; }
+
+    // movement
+    const k = this.keys;
+    let vx = (k.D.isDown || k.RIGHT.isDown ? 1 : 0) - (k.A.isDown || k.LEFT.isDown ? 1 : 0) + UI.joy.x;
+    let vy = (k.S.isDown || k.DOWN.isDown ? 1 : 0) - (k.W.isDown || k.UP.isDown ? 1 : 0) + UI.joy.y;
+    const m = Math.hypot(vx, vy);
+    if (m > 1) { vx /= m; vy /= m; }
+    this.moving = m > 0.15;
+    if (this.moving) {
+      const spd = SPEED * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor());
+      if (this.time.now >= this.webUntil) this.moveBody(S.pos, vx * spd * dt, vy * spd * dt);        // stuck in a web: you cannot walk
+      if (Math.abs(vx) > 0.1) this.player.setFlipX(vx < 0);
+    }
+    if (this.heroKey && this.player.anims) { const want = this.moving ? 'walk' : 'idle', cur = this.player.anims.currentAnim?.key; if (cur !== this.heroKey + ':' + want) this.player.play(this.heroKey + ':' + want, true); }
+
+    // time
+    this.minuteAcc += delta;
+    if (this.minuteAcc >= 1000) {
+      const secs = Math.floor(this.minuteAcc / 1000); this.minuteAcc -= secs * 1000;
+      G.advance(secs * MIN_PER_SEC); refreshClock();
+      S.stats.played += secs;
+      const mx = G.D.magic?.mana; if (mx && S.mana < mx.max) { S.mana = Math.min(mx.max, S.mana + mx.regenPerSecond * secs); refreshMana(); }
+      this.checkPlaces(); this.hazards();
+      if (G.pathDue() && !this.slimes.some(sl => Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) < 260)) openPathChoice();
+      this.regenAcc += secs;
+      if (this.regenAcc >= 4 / (1 + G.songBuff('regen') / 100) && S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + 1); this.regenAcc = 0; refreshHud(); }
+    }
+    this.saveAcc += delta;
+    if (this.saveAcc > 20000) { this.saveAcc = 0; G.autosave(); }
+
+    this.updateResources(time);
+    this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); updateDungeons(this, time, delta);
+    this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
+    this.updateFollowers(time); this.updateHorse(time); this.updateDog(time); this.updatePets(time); this.updateStrays(time); this.updateHomeDogs(time);
+    this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
+    this.syncSprites(time);
+    this.updateDark();
+    this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; this.checkTips(); this.followerAdvice(); this.updateBoatButton(); }
+  }
+
+  buildHero() {                                                           // (re)draw the hero from G.heroRecipe(); returns a texture key, or null to keep the old sprite
+    const r = G.heroRecipe(); if (!r) return null;
+    return registerActor(this, 'v6_hero_' + (++this.heroGen), r, G.D.sprites.px || 96);
+  }
+  buildFauna() {
+    const A = G.D.sprites?.animals, Z = G.D.world.fauna; if (!A || !Z) return;
+    this.faunaKeys ||= {}; const count = {};
+    for (const z of Z) {
+      const spec = A[z.animal], def = G.animalDef(z.animal); if (!spec || !def) continue;
+      const k = this.faunaKeys[z.animal] ??= registerAnimal(this, z.animal, spec); if (!k) continue;
+      const rng = (() => { let a = 7919 * (z.rect[0] + z.rect[1]) + z.animal.length * 131; return () => (a = (a * 1664525 + 1013904223) >>> 0) / 4294967296; })();
+      for (let i = 0; i < z.max; i++) {
+        let x, y, ok = false;
+        for (let tries = 0; tries < 30 && !ok; tries++) { x = (z.rect[0] + rng() * (z.rect[2] - z.rect[0] + 1)) * T; y = (z.rect[1] + rng() * (z.rect[3] - z.rect[1] + 1)) * T; ok = this.free(x, y, 8, 6); }
+        if (!ok) continue;
+        const n = count[z.zone + z.animal] = (count[z.zone + z.animal] || 0) + 1, s = this.add.sprite(x, y, k, 'idle_0').setOrigin(0.5, 0.9).setScale(spec.size / spec.px); s.play(k + ':idle');
+        this.fauna.push({ uid: z.zone + ':' + z.animal + ':' + n, kind: z.animal, def, zone: z, spec, key: k, x, y, s, hp: def.hp || 1, dir: rng() * 6.28, turn: 0, pause: 0, flee: 0 });
+      }
+    }
+  }
+  updateFauna(time, delta) {
+    if (!this.fauna?.length) return;
+    const S = G.S, dt = Math.min(delta, 50) / 1000, vis = this.cameras.main.worldView;
+    for (const a of this.fauna) {
+      const near = a.x > vis.x - 80 && a.x < vis.right + 80 && a.y > vis.y - 80 && a.y < vis.bottom + 80; a.s.setVisible(near); if (!near) continue;
+      const d = Math.hypot(a.x - S.pos.x, a.y - S.pos.y); let vx = 0, vy = 0, sp = a.def.speed;
+      if (a.def.kind === 'wild' && d < (a.def.flee || 80)) { const an = Math.atan2(a.y - S.pos.y, a.x - S.pos.x); vx = Math.cos(an); vy = Math.sin(an); sp *= 2.4; }
+      else if (time < a.pause) { /* standing */ }
+      else { if (time > a.turn) { a.turn = time + 1200 + Math.random() * 2600; if (Math.random() < 0.4) { a.pause = time + 800 + Math.random() * 2400; } a.dir = Math.random() * 6.28; }
+        if (time >= a.pause) { vx = Math.cos(a.dir); vy = Math.sin(a.dir); } }
+      const r = a.zone.rect, px = a.x + vx * sp * dt, py = a.y + vy * sp * dt, inside = (x, y) => x > (r[0] - 3) * T && x < (r[2] + 4) * T && y > (r[1] - 3) * T && y < (r[3] + 4) * T;
+      if (vx || vy) { if (inside(px, py) && this.free(px, a.y, 8, 6) && !this.nearFlank(px, a.y)) a.x = px; else a.dir += 2.2; if (inside(a.x, py) && this.free(a.x, py, 8, 6) && !this.nearFlank(a.x, py)) a.y = py; else a.dir += 1.1; }
+      const mv = !!(vx || vy), want = a.key + ':' + (mv ? 'walk' : 'idle'); if (a.s.anims.currentAnim?.key !== want) a.s.play(want, true);
+      if (Math.abs(vx) > 0.05 && a.spec.face) a.s.setFlipX(vx * a.spec.face < 0);
+      a.s.setPosition(a.x, a.y).setDepth(a.y);
+    }
+  }
+  nearFlank(x, y) { return Math.hypot(x - G.S.pos.x, y - G.S.pos.y) < 14; }   // animals do not walk through you
+  useFauna(a) {
+    const S = G.S;
+    if (a.def.kind === 'farm' && a.kind === 'horse' && !G.horse() && G.ownsLand()) {            // v0.12.7: adopt a horse (press twice to confirm)
+      const cost = G.horseCfg().adoptCost || 150;
+      if (this.adoptArm === a.uid && this.time.now < this.adoptUntil) { const r = G.adoptHorse(''); this.adoptArm = null; toast(r.msg, r.ok ? 'gold big' : ''); refreshHud(); return; }
+      this.adoptArm = a.uid; this.adoptUntil = this.time.now + 5000; this.float(a.x, a.y - 44, `Adopt for ${cost} gold? Press again`, '#ffe08a'); return;
+    }
+    if (a.def.kind === 'farm') {
+      const why = G.tendWhy(a.uid, a.kind);
+      if (why) { this.float(a.x, a.y - 40, why, '#ddd'); return; }
+      const r = G.tendAnimal(a.uid, a.kind);
+      this.float(a.x, a.y - 40, r?.item ? `+${r.n} ${G.item(r.item).name}` : a.def.tend.verb === 'Pet' ? '♥' : 'nothing today', r?.item ? '#a9e08f' : '#ff9db4'); refreshHud(); return;
+    }
+    const w = G.equippedWeapon(), hit = G.weaponDamage(Math.random, { hunt: true }); this.cooldown = w.cooldown; this.player.setFlipX(a.x < S.pos.x);
+    a.hp -= hit.dmg; this.float(a.x, a.y - 30, '-' + hit.dmg, '#fff'); a.s.setTintFill(0xffffff); this.time.delayedCall(90, () => a.s.active && a.s.clearTint());
+    if (a.hp <= 0) {
+      const i = this.fauna.indexOf(a); if (i >= 0) this.fauna.splice(i, 1);
+      this.tweens.add({ targets: a.s, alpha: 0, scaleY: 0.2, duration: 240, onComplete: () => a.s.destroy() });
+      const drops = G.huntDrops(a.kind); this.float(a.x, a.y - 44, drops.map(d => `+${d.n} ${G.item(d.item).name}`).join(', ') || 'nothing', '#ffe08a');
+      if (a.def.stink) { this.float(S.pos.x, S.pos.y - 52, 'phew', '#9fe86a'); }
+      refreshHud();
+    }
+  }
+  mobSprite(kind, x, y, fallbackKey, originY) {                            // v0.12.5: a v6 creature if the enemy has one, else the old sprite
+    const spec = G.D.sprites?.mobs?.[kind]; this.mobKeys ||= {};
+    const k = spec && (kind in this.mobKeys ? this.mobKeys[kind] : (this.mobKeys[kind] = registerMob(this, kind, spec)));
+    if (k) { const s = this.add.sprite(x, y, k, 'idle_0').setOrigin(0.5, originY); s.play(k + ':idle'); return { s, v6: k, base: spec.size / (spec.px || 96), face: spec.face || 0 }; }
+    return { s: this.add.image(x, y, fallbackKey).setOrigin(0.5, originY), v6: null, base: 1 };
+  }
+  applyLook() {
+    const k = this.buildHero(); if (!k || !this.player.anims) return;
+    const old = this.heroKey; this.heroKey = k; this.player.setTexture(k, 'idle_0'); this.player.play(k + ':idle');
+    if (old && this.textures.exists(old)) { for (const a of ['idle', 'walk']) this.anims.remove(old + ':' + a); this.textures.remove(old); }
+  }
+  syncLumen() {                                                           // Lumen's human form (companion menu switch): a paper-cut person beside you; the orb still gives the light
+    const on = !!G.S.familiar.human && !!G.D.sprites?.lumen;
+    if (on && !this.lumenH) {
+      const k = registerActor(this, 'v6_lumen', G.D.sprites.lumen, G.D.sprites.px || 96);
+      if (k) { this.lumenH = this.add.sprite(G.S.pos.x - 28, G.S.pos.y, k, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(36, 36); this.lumenH.play(k + ':idle'); }
+    } else if (!on && this.lumenH) { this.lumenH.destroy(); this.lumenH = null; }
+  }
+  syncSprites(time) {
+    const S = G.S, bob = this.moving ? Math.abs(Math.sin(time / 90)) * 2.5 : 0;
+    const riding = !!(S.mounts.riding && S.mounts.horse && !this.sailing);
+    this.player.setPosition(S.pos.x, S.pos.y - bob - (riding ? 13 : 0)).setDepth(S.pos.y + (riding ? 1 : 0));
+    const lg = G.followerGap('lumen') - 17, lsh = G.compShown('lumen');   // v0.14.5: Lumen's follow distance (13 to 47 px) and show/hide
+    let tx = S.pos.x + (this.player.flipX ? 13 + lg : -13 - lg), ty = S.pos.y - 36 + Math.sin(time / 380) * 3;   // hovers close at the shoulder
+    if (this.lumenH) {                                                   // human form: walks beside you, with the glow above their head
+      const hx = S.pos.x + (this.player.flipX ? 30 : -30), L = this.lumenH; L.x += (hx - L.x) * 0.12; L.y += (S.pos.y + 3 - L.y) * 0.12;
+      if (Math.hypot(L.x - hx, L.y - S.pos.y) > 120) { L.x = hx; L.y = S.pos.y + 3; }
+      const mv = Math.hypot(hx - L.x, S.pos.y + 3 - L.y) > 6, kk = L.texture.key + ':' + (mv ? 'walk' : 'idle'); if (L.anims.currentAnim?.key !== kk) L.play(kk, true);
+      L.setFlipX(hx - L.x < -1 ? true : hx - L.x > 1 ? false : L.flipX).setDepth(L.y).setVisible(lsh); tx = L.x; ty = L.y - 42 + Math.sin(time / 380) * 2;
+    }
+    const k = 0.3; this.lumenOrb.x += (tx - this.lumenOrb.x) * k; this.lumenOrb.y += (ty - this.lumenOrb.y) * k;
+    if (!Number.isFinite(tx + ty) || !Number.isFinite(this.lumenOrb.x + this.lumenOrb.y)) { tx = S.pos.x - 13; ty = S.pos.y - 36; this.lumenOrb.x = tx; this.lumenOrb.y = ty; }   // never let the light fall to the map corner
+    if (Math.hypot(this.lumenOrb.x - tx, this.lumenOrb.y - ty) > 40) { this.lumenOrb.x = tx; this.lumenOrb.y = ty; }
+    if (this.bubbles) for (const bb of this.bubbles) bb.t.setPosition(bb.n.s.x, bb.n.s.y - 58);
+    if (this.sailing) this.checkToll(); else this.checkGate();
+    if (this.sailing) { const rock = Math.sin(time / 420) * 1.5; this.boatImg.setPosition(S.pos.x, S.pos.y + 8 + rock).setDepth(S.pos.y - 1); this.player.y -= 4 - rock * 0.3; }
+    const ns = G.nearestSecret(S.pos.x, S.pos.y, 170);                  // Lumen pulses purple when a secret box is close (stronger the nearer it is)
+    if (ns) this.pulse.setPosition(this.lumenOrb.x, this.lumenOrb.y).setAlpha((1 - ns.d / 170) * (0.45 + 0.35 * Math.sin(time / (140 + ns.d)))).setScale(0.35 + 0.25 * (1 - ns.d / 170));
+    else this.pulse.setAlpha(0);
+    const pois = (S.status?.poison || 0) > 0; this.poisonPip.setVisible(pois); if (pois) this.poisonPip.setPosition(S.pos.x + 14, S.pos.y - 52 + Math.sin(time / 260) * 2);
+    const inSpore = !this.sailing && this.spore[Math.floor(S.pos.y / T) * this.cols + Math.floor(S.pos.x / T)] === 1;
+    this.wisps.forEach((w, i) => { w.setVisible(inSpore); if (inSpore) w.setPosition(S.pos.x + Math.cos(time / 3200 * (0.5 + i * 0.07) + i * 1.3) * (240 + i * 16), S.pos.y + Math.sin(time / 2700 * (0.6 + i * 0.05) + i) * (150 + i * 10)); });
+    const webbed = time < this.webUntil; this.webImg.setVisible(webbed); if (webbed) this.webImg.setPosition(S.pos.x, S.pos.y - 14);
+    if (this.barrier?.ring) this.barrier.ring.setPosition(S.pos.x, S.pos.y - 8).setScale(1 + Math.sin(time / 200) * 0.05);
+    this.lumenCore.setPosition(this.lumenOrb.x, this.lumenOrb.y);
+    this.lumenOrb.setScale(G.S.familiar.form === 'radiant' ? 0.6 : 0.42);
+  }
+
+  updateResources(time) {
+    if (!this.cut.size) return;                           // only the resources you have cut are checked, not every tree on the map
+    for (const r of this.cut) {
+      if (time > r.down) {
+        r.down = 0; this.cut.delete(r); (PLANT_FRAMES[r.cfg.id] ? r.s.setTexture('jplants', r.cfg.id) : r.s.setTexture(r.cfg.id)).setOrigin(0.5, r.cfg.id === 'tree' ? 0.95 : 1);
+        if (SOLID.has(r.ch)) this.solid[r.y * this.cols + r.x] = 1;
+      }
+    }
+  }
+
+  // ---------- mobs: slimes, orange slimes and the troll ----------
+  // this.slimes holds every enemy ({ kind, cfg, ... }). Spawn rules are data in world.json (spawns[]).
+  spawnRescueCaptors() {                                                  // v0.15.1: the captors of an open rescue job wait at their site, a few at a time
+    const S = G.S;
+    for (const r of G.RS().rescues) {
+      const st = G.rescueState(r.id); if (!st || st.state !== 'active' || !G.captorsLeft(r.id)) continue;
+      const [sx, sy] = r.site; if (Math.hypot(S.pos.x / T - sx, S.pos.y / T - sy) > 26) continue;
+      const alive = this.slimes.filter(m => m.sp?.rescue === r.id && !m.leaving).length, left = G.captorsLeft(r.id);
+      if (alive >= left) continue;
+      const order = r.captors.flatMap(c => Array(c.n).fill(c.enemy)), enemy = order[Math.min(order.length - 1, (st.kills || 0) + alive)];
+      this.trySpawn({ enemy, rect: [sx - 3, sy - 3, sx + 3, sy + 3], max: 99, rescue: r.id });
+    }
+  }
+  trySpawn(sp) {
+    if (sp.sea) return this.trySeaSpawn(sp);
+    const S = G.S, cfg = G.enemyDef(sp.enemy), cave = sp.cave && G.D.world.caves?.find(c => c.id === sp.cave);
+    if (sp.night && !G.isTrollTime()) return;                                // the troll only comes out at sunset and at night
+    if (sp.hours && !G.inHours(G.hourNow(), sp.hours)) return;               // super mobs of the Gloomwild keep to their own hours
+    if (G.nowMin() < (sp.coolUntil || 0)) return;                            // and stay away for a while after a fight
+    if (cfg.jungle) { const px = S.pos.x / T, py = S.pos.y / T, r = sp.rect; if (px < r[0] - 6 || px > r[2] + 6 || py < r[1] - 6 || py > r[3] + 6) return; }   // only while you are in or beside the Gloomwild
+    let n = 0; for (const m of this.slimes) if (m.kind === sp.enemy && !m.leaving) n++;
+    if (n >= sp.max) return;
+    const [x0, y0, x1, y1] = sp.rect;
+    for (let tries = 0; tries < 20; tries++) {
+      let x = cave ? cave.mouth[0] * T + 16 : (x0 + Math.random() * (x1 - x0)) * T, y = cave ? cave.mouth[1] * T + 16 : (y0 + Math.random() * (y1 - y0)) * T;
+      if (sp.near && !cave) { const a = Math.random() * 6.28, r = 220 + Math.random() * (sp.near - 220); x = S.pos.x + Math.cos(a) * r; y = S.pos.y + Math.sin(a) * r; if (x < x0 * T || x > (x1 + 1) * T || y < y0 * T || y > (y1 + 1) * T) continue; }   // jungle mobs appear near you, not across the map
+      const far = Phaser.Math.Distance.Between(x, y, S.pos.x, S.pos.y);
+      if (cfg.jungle && far > 1100) continue;
+      if (this.free(x, y, 10, 8) && far > (cave ? 60 : sp.enemy === 'slime' ? 220 : 120) && !G.townOfTile(Math.floor(x / T), Math.floor(y / T))) {
+        const key = cfg.sprite || (sp.enemy === 'troll' ? 'troll' : 'slime');
+        let s, base = 1, v6 = null, face = 0;
+        const mv = this.mobSprite(sp.enemy, x, y, key, 0.9); if (mv.v6) { s = mv.s.setAlpha(0); base = mv.base; v6 = mv.v6; face = mv.face; s.setScale(base); }
+        else if (cfg.studio) { mv.s.destroy(); registerSprite(this, cfg.studio.key, cfg.studio.recipe); base = (cfg.studio.size || 42) / 96; s = this.add.sprite(x, y, cfg.studio.key, 'idle_0').setOrigin(0.5, 0.9).setScale(base).setAlpha(0); s.play(cfg.studio.key + ':idle'); }   // Sprite Studio art: animated, same collision and combat rules
+        else { mv.s.destroy(); base = cfg.scale || 1; s = this.add.image(x, y, key).setOrigin(0.5, 0.9).setScale(base).setAlpha(0); }
+        this.tweens.add({ targets: s, alpha: 1, duration: 500 });
+        this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, v6, face, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, base, hidden: !!cfg.ambush, packSide: Math.random() < 0.5 ? 1 : -1 });
+        if (cfg.ambush) s.setAlpha(0.5);
+        if (cfg.pack) for (let k = 0; k < 2 && n + 1 + k < sp.max; k++) {                              // hounds arrive in packs of three
+          const px = x + (k ? 26 : -26), py = y + 10; if (!this.free(px, py, 10, 8)) continue;
+          const m2 = this.mobSprite(sp.enemy, px, py, key, 0.9), s2 = m2.s;
+          this.slimes.push({ kind: sp.enemy, cfg, sp, x: px, y: py, s: s2, v6: m2.v6, face: m2.face, base: m2.v6 ? m2.base : undefined, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, packSide: k ? -1 : 1 });
+        }
+        break;
+      }
+    }
+  }
+  updateSlimes(dt, time, delta) {
+    const S = G.S;
+    this.spawnAcc += delta;
+    if (this.spawnAcc > 6000) { this.spawnAcc = 0; for (const sp of G.D.world.spawns) this.trySpawn(sp); this.spawnRescueCaptors(); }
+    for (let i = this.slimes.length - 1; i >= 0; i--) {
+      const sl = this.slimes[i], cfg = sl.cfg, sp = sl.sp;
+      const d = Phaser.Math.Distance.Between(sl.x, sl.y, S.pos.x, S.pos.y);
+      if (cfg.dboss) { bossTick(this, sl, time, dt, d); continue; }                       // v0.14.1: dungeon bosses think for themselves (js/dungeon.js)
+      if ((cfg.jungle || sp.near) && d > 1100) { this.removeMob(sl, i); continue; }                 // far behind you: gone, so the Rot stays cheap
+      if (sp.night ? !G.isTrollTime() : (sp.hours && !G.inHours(G.hourNow(), sp.hours))) sl.leaving = true;   // out of hours: back to the cave
+      let vx = 0, vy = 0;
+      if (sl.burn && time >= sl.burn.next) {                                      // ranger fx: burn ticks
+        sl.burn.next = time + 600; sl.burn.n--; this.float(sl.x, sl.y - 36, '🔥', '#ff9a4a'); this.hurtSlime(sl, sl.burn.dmg); if (sl.burn.n <= 0) sl.burn = null;
+        if (sl.hp <= 0) continue;
+      }
+      const stunned = time < sl.stunUntil, calm = G.nowMin() < (sl.calmUntil || 0) || (cfg.jungle && cfg.tier === 'common' && G.songBuff('calmJungle') > 0), slow = time < (sl.slowUntil || 0) ? 0.4 : 1;
+      if (cfg.sea) { if (this.seaMob(sl, i, dt, time, delta, d, stunned, calm)) continue; else continue; }
+      if (sl.shock && time >= sl.shock.next) { sl.shock.next = time + sl.shock.every; sl.shock.n--; this.float(sl.x, sl.y - 36, '⚡', '#ffe46a'); this.hurtSlime(sl, sl.shock.dmg); if (sl.shock.n <= 0) sl.shock = null; if (sl.hp <= 0) continue; }
+      if (cfg.regen && sl.hp < cfg.hp && time - (sl.hurtAt || 0) > cfg.regen.idleMs && time > (sl.regenAt || 0)) { sl.regenAt = time + cfg.regen.every; sl.hp = Math.min(cfg.hp, sl.hp + cfg.regen.amount); this.float(sl.x, sl.y - 70, `+${cfg.regen.amount}`, '#8fe05a'); }
+      if (d < 280 && !sl.noted) { sl.noted = true; G.noteMob(sl.kind, 'seen'); }
+      if (sl.windUntil && time >= sl.windUntil) { sl.windUntil = 0; sl.lungeUntil = time + cfg.lunge.ms; }
+      if (!stunned && !sl.leaving && !calm && cfg.jungle) this.mobSkills(sl, cfg, d, time);
+      let spd = cfg.speed;
+      if (stunned) { /* frozen */ }
+      else if (sl.leaving) {
+        const cave = G.D.world.caves.find(c => c.id === sp.cave), cx = cave.mouth[0] * T + 16, cy = cave.mouth[1] * T + 16, dc = Math.hypot(cx - sl.x, cy - sl.y);
+        if (dc < 20 || d > 420) { this.removeMob(sl, i); continue; }
+        vx = (cx - sl.x) / dc; vy = (cy - sl.y) / dc;
+      } else {
+        const aggro = cfg.aggro || 140, can = sl.kind === 'slime' ? S.pos.x > 37 * T : true;
+        const [x0, y0, x1, y1] = sp.rect, roam = sp.roam || 0;
+        const out = sl.x < (x0 - roam) * T || sl.x > (x1 + roam + 1) * T || sl.y < (y0 - roam) * T || sl.y > (y1 + roam + 1) * T;
+        if (time < (sl.spookUntil || 0)) { vx = -(S.pos.x - sl.x) / d; vy = -(S.pos.y - sl.y) / d; spd *= 1.25; }          // thunder: spooked foes run
+        else if (sl.hidden) { /* a lurker sits still until you come close */ }
+        else if (time < (sl.windUntil || 0)) { /* winding up: stand and flash */ }
+        else if (time < (sl.lungeUntil || 0)) { vx = sl.lx; vy = sl.ly; spd *= cfg.lunge.mult; }                     // the dash runs straight along its locked line
+        else if (!calm && d < aggro && can && !out && cfg.spit) {                                         // archers keep their distance and strafe while they spit
+          const tx = (S.pos.x - sl.x) / d, ty = (S.pos.y - sl.y) / d;
+          if (d < cfg.spit.keep) { vx = -tx; vy = -ty; } else if (d > cfg.spit.range * 0.9) { vx = tx; vy = ty; } else { vx = -ty * sl.packSide * 0.5; vy = tx * sl.packSide * 0.5; }
+        }
+        else if (!calm && d < aggro && can && !out && cfg.pack) {                                          // hounds circle, spread apart, then dash in
+          const tx = (S.pos.x - sl.x) / d, ty = (S.pos.y - sl.y) / d, near = d < cfg.pack.keep + 50;
+          vx = tx * (near ? 0.1 : 0.7) - ty * sl.packSide * 0.8; vy = ty * (near ? 0.1 : 0.7) + tx * sl.packSide * 0.8;
+          for (const o of this.slimes) if (o !== sl && o.kind === sl.kind) { const od = Math.hypot(o.x - sl.x, o.y - sl.y); if (od > 0 && od < cfg.pack.spread) { vx += (sl.x - o.x) / od * 1.4; vy += (sl.y - o.y) / od * 1.4; } }
+        }
+        else if (!calm && d < aggro && can && !out) { vx = (S.pos.x - sl.x) / d; vy = (S.pos.y - sl.y) / d; if (cfg.erratic) { const a = time / 230 + sl.x * 0.37; vx += Math.cos(a) * cfg.erratic; vy += Math.sin(a * 1.3) * cfg.erratic; } }
+        else if (out) { const mx = (x0 + x1 + 1) * T / 2, my = (y0 + y1 + 1) * T / 2, dm = Math.hypot(mx - sl.x, my - sl.y) || 1; vx = (mx - sl.x) / dm * 0.6; vy = (my - sl.y) / dm * 0.6; }
+        else {
+          sl.turn -= delta;
+          if (sl.turn <= 0) { sl.dir = Math.random() * 6.28; sl.turn = 1500 + Math.random() * 2000; if (roam && Math.random() < 0.18) sl.turn *= 3; }   // now and then a long walk
+          vx = Math.cos(sl.dir) * 0.4; vy = Math.sin(sl.dir) * 0.4;
+        }
+      }
+      if (d > 18 && (vx || vy)) {
+        const nx = sl.x + vx * spd * slow * dt, ny = sl.y + vy * spd * slow * dt;
+        if (!sp.night && !sp.roam || !G.townOfTile(Math.floor(nx / T), Math.floor(ny / T))) this.moveBody(sl, vx * spd * slow * dt, vy * spd * slow * dt);   // beasts of the road never enter a village
+      }
+      const squish = sl.kind === 'troll' || cfg.jungle ? 1 : 1 + Math.sin(time / 140 + sl.x) * 0.08;
+      const gait = cfg.jungle && (vx || vy) && !sl.windUntil ? Math.abs(Math.sin(time / (cfg.big ? 190 : 120) + sl.x)) : 0;   // a hop when moving, a lean when charging
+      const b = sl.base || 1;
+      const ak = sl.v6 || (cfg.studio && cfg.studio.key);
+      if (ak) { const want = (vx || vy) && d > 18 && !stunned ? 'walk' : 'idle'; if (sl.anim !== want && time > (sl.atkUntil || 0)) { sl.anim = want; sl.s.play(ak + ':' + want, true); } if (sl.v6 && sl.face && Math.abs(vx) > 1) sl.s.setFlipX(vx * sl.face < 0); }
+      sl.s.setPosition(sl.x, sl.y - gait * (cfg.big ? 2 : 3)).setScale(b / squish, b * squish).setDepth(sl.y).setAngle(cfg.jungle ? (time < (sl.windUntil || 0) ? -6 : gait * 2 * Math.sign(vx || 1)) : 0);
+      if (sl.dir !== undefined && vx) sl.s.setFlipX(vx < 0 && !!cfg.jungle);
+      if (stunned) sl.s.setTint(0x8fb4ff); else if (time < (sl.windUntil || 0)) sl.s.setTint(0xffe9a0); else if (time < (sl.spookUntil || 0)) sl.s.setTint(0xfff0a0); else if (sl.s.isTinted) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); }
+      if (!stunned && !sl.leaving && !calm && time >= (sl.spookUntil || 0) && d < (cfg.big ? 40 : sl.kind === 'troll' ? 30 : 22) && time - sl.hitAt > (cfg.hitMs || 1300)) { sl.hitAt = time; this.hitPlayer(sl, cfg); }
+    }
+    this.updateDrop(time);
+  }
+  // One monster hit on you: bracing, blocking, your boat's hull and thorns all apply. A knockout wakes you where you last slept.
+  hitPlayer(sl, cfg) {
+    const S = G.S;
+    let dmgIn = cfg.damage * G.damageTakenFactor();
+    if (this.time.now < (this.braceUntil || 0)) dmgIn *= 1 - this.braceReduce;
+    const blk = G.equippedWeapon().block || 0; if (blk) dmgIn *= 1 - blk;
+    if (this.sailing) dmgIn *= 1 - G.activeBoat().reduce;
+    if (cfg.sea) dmgIn *= 1 - Math.min(0.8, G.gearStat('waterResist') / 100);   // v0.14.2: the Brine-Soaked Cloak eases water damage
+    dmgIn = Math.max(1, Math.round(dmgIn));
+    S.hp = Math.max(0, S.hp - dmgIn);
+    this.cameras.main.shake(120, 0.004);
+    this.player.setTint(0xff7766); this.time.delayedCall(140, () => this.player.clearTint());
+    this.float(S.pos.x, S.pos.y - 40, '-' + dmgIn, '#ff9d8f');
+    const th = G.buffTotal('thorns'); if (th) this.hurtSlime(sl, Math.max(1, Math.round(dmgIn * th / 100)));
+    if (cfg.poison) { G.addPoison(cfg.poison); this.float(S.pos.x + 12, S.pos.y - 52, 'poisoned', '#9fe86a'); if (!S.tips.poisonWarn) { S.tips.poisonWarn = 1; lumen('Poison eats a little health every couple of seconds, but never the last point. A camp fire or any town clears it, and the Antidote buff softens it.', 8000); } }
+    if (cfg.thunder) { this.float(S.pos.x + 14, S.pos.y - 60, '⚡ shock', '#ffe46a'); this.cameras.main.flash(90, 255, 232, 120); }
+    if ((sl.v6 || cfg.studio) && sl.s.anims) { sl.anim = 'attack'; sl.atkUntil = this.time.now + 420; sl.s.play((sl.v6 || cfg.studio.key) + ':attack', true); }
+    if (cfg.drain) { const m = Math.min(S.mana, cfg.drain); if (m > 0) { S.mana -= m; refreshMana(); this.float(S.pos.x - 12, S.pos.y - 52, `-${m} mana`, '#c9a0ff'); } }
+    if (cfg.pilfer) { const n = Math.min(S.gold, cfg.pilfer[0] + Math.floor(Math.random() * (cfg.pilfer[1] - cfg.pilfer[0] + 1))); if (n > 0) { S.gold -= n; sl.pilfered = (sl.pilfered || 0) + n; this.float(S.pos.x, S.pos.y - 58, `-${n} gold`, '#ffd36a'); G.S.stats && refreshHud(); } }
+    refreshHud();
+    if (cfg.jungle) this.followerKnock();
+    if (S.hp <= 0) { this.faint(cfg.cause); }
+  }
+  removeMob(sl, i = this.slimes.indexOf(sl)) { if (i >= 0) this.slimes.splice(i, 1); this.tweens.killTweensOf(sl.s); sl.s.destroy(); }
+
+  // ---------- the sea: foamies, the sea serpent, mermaids and the Giant Kraken ----------
+  trySeaSpawn(sp) {
+    const S = G.S, cfg = G.enemyDef(sp.enemy), h = G.hourNow(), W = G.D.world;
+    if (cfg.hours && !G.inHours(h, cfg.hours)) return;                        // the serpent hunts after 6 pm; the Kraken is gone until 3 pm
+    let n = 0; for (const m of this.slimes) if (m.kind === sp.enemy) n++;
+    if (n >= sp.max) return;
+    const [x0, y0, x1, y1] = sp.rect, ship = sp.ship && W.sea[sp.ship], cave = sp.cave && W.sea?.[sp.cave];
+    for (let tries = 0; tries < 24; tries++) {
+      let x, y;
+      if (cave) { x = cave.mouth[0] * T + 16; y = cave.mouth[1] * T + 16; }
+      else if (ship) { x = (ship.center[0] + (Math.random() - 0.5) * 12) * T; y = (ship.center[1] + (Math.random() - 0.5) * 10) * T; }
+      else if (sp.enemy === 'foamy') { const a = Math.random() * 6.28, r = 240 + Math.random() * 280; x = S.pos.x + Math.cos(a) * r; y = S.pos.y + Math.sin(a) * r; }
+      else { x = (x0 + Math.random() * (x1 - x0)) * T; y = (y0 + Math.random() * (y1 - y0)) * T; }
+      if (x < x0 * T || x > (x1 + 1) * T || y < y0 * T || y > (y1 + 1) * T) continue;
+      const far = Math.hypot(x - S.pos.x, y - S.pos.y);
+      if (far > (sp.enemy === 'foamy' ? 700 : 900) || far < (cave ? 90 : 150)) continue;
+      if (!this.freeWater(x, y, 14, 12)) continue;
+      const sm = this.mobSprite(sp.enemy, x, y, cfg.sprite, cfg.big ? 0.8 : 0.85), s = sm.s.setAlpha(0); if (sm.v6) s.setScale(sm.base);
+      this.tweens.add({ targets: s, alpha: 1, duration: 900 });
+      this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, v6: sm.v6, face: sm.face, base: sm.v6 ? sm.base : undefined, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, sea: true, calmUntil: 0, provoked: false });
+      break;
+    }
+  }
+  // Returns true when handled. Sea monsters stay on water, and each keeps to its own hours and temper.
+  seaMob(sl, i, dt, time, delta, d, stunned, calm) {
+    const S = G.S, cfg = sl.cfg, sp = sl.sp, h = G.hourNow();
+    if (cfg.hours && !G.inHours(h, cfg.hours) && !sl.provoked) { this.removeMob(sl, i); return true; }
+    if (d > (cfg.big ? 1400 : 1000)) { this.removeMob(sl, i); return true; }
+    if (cfg.big && d < 520 && !S.sea.krakenSeen) { S.sea.krakenSeen = 1; lumen('That is the Giant Kraken. It hunts from 3 pm to 6 pm and goes quiet after, but never hit it unless you mean it. Bards fear it.', 8000); G.logEvent('Saw the Giant Kraken'); }
+    const kraken = cfg.calmFrom && G.inHours(h, [cfg.calmFrom, 6]) && !sl.provoked;     // the Kraken settles down after 6 pm unless provoked
+    const hostile = !stunned && !calm && !kraken && (cfg.neutral ? sl.provoked : true);
+    let vx = 0, vy = 0, k = 1;
+    const aggro = Math.max(cfg.aggro || 0, sl.provoked ? 260 : 0);
+    if (stunned) { /* frozen */ }
+    else if (hostile && d < aggro && d > 14) { vx = (S.pos.x - sl.x) / d; vy = (S.pos.y - sl.y) / d; }
+    else {
+      const [x0, y0, x1, y1] = sp.rect, out = sl.x < x0 * T || sl.x > (x1 + 1) * T || sl.y < y0 * T || sl.y > (y1 + 1) * T;
+      sl.turn -= delta;
+      if (out) { const mx = (x0 + x1 + 1) * T / 2, my = (y0 + y1 + 1) * T / 2, dm = Math.hypot(mx - sl.x, my - sl.y) || 1; vx = (mx - sl.x) / dm; vy = (my - sl.y) / dm; }
+      else { if (sl.turn <= 0) { sl.dir = Math.random() * 6.28; sl.turn = 1500 + Math.random() * 2500; } vx = Math.cos(sl.dir) * 0.5; vy = Math.sin(sl.dir) * 0.5; }
+      if (kraken || calm) k = 0.35;                                                     // calm: it drifts and barely moves
+    }
+    if (vx || vy) { const before = sl.x + sl.y; this.moveBody(sl, vx * cfg.speed * k * dt, vy * cfg.speed * k * dt); if (sl.x + sl.y === before) sl.dir += 1.7; }
+    const bob = Math.sin(time / 300 + sl.x) * 2;
+    sl.s.setPosition(sl.x, sl.y + bob).setDepth(sl.y);
+    if (vx) sl.s.setFlipX(vx < 0);
+    if (stunned) sl.s.setTint(0x8fb4ff); else if (calm) sl.s.setTint(0xbfe6ff); else if (sl.s.isTinted && !sl.provoked) sl.s.clearTint();
+    const reach = cfg.reach || (cfg.sprite === 'serpent' ? 38 : 26);
+    if (hostile && d < reach && time - sl.hitAt > (cfg.hitMs || 1300)) {
+      sl.hitAt = time;
+      if (cfg.big) {                                                                    // tentacles: a long, visible reach
+        for (let t = 1; t <= 3; t++) { const tx = sl.x + (S.pos.x - sl.x) * t / 3, ty = sl.y + (S.pos.y - sl.y) * t / 3, c = this.add.image(tx, ty, 'tentacle').setDepth(S.pos.y + 5).setAlpha(0.9); this.tweens.add({ targets: c, alpha: 0, scale: 1.6, duration: 380, onComplete: () => c.destroy() }); }
+      }
+      this.hitPlayer(sl, cfg);
+    }
+    return true;
+  }
+
+  // ---------- drops on the ground (one at a time, fading after a few minutes) ----------
+  spawnDrop(loot, x, y) {
+    if (this.drop) this.clearDrop();                                           // cap of one: a new drop replaces the old
+    const w = loot.kind === 'weapon' ? G.weaponDef(loot.id) : null, tier = w ? G.D.weapons.tiers[w.tier] : null;
+    const colorHex = tier ? Phaser.Display.Color.HexStringToColor(tier.color).color : 0xe8c01a;
+    const glow = this.add.image(x, y - 8, 'glow').setTint(colorHex).setBlendMode('ADD').setScale(0.7).setDepth(y + 1);
+    const s = w ? this.add.image(x, y - 6, 'wpn_' + w.family).setDepth(y + 2).setAngle(-20) : this.add.image(x, y - 6, 'buzz').setDepth(y + 2);
+    this.drop = { loot, x, y, s, glow, born: this.time.now };
+    this.tweens.add({ targets: s, y: y - 14, duration: 600, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  }
+  clearDrop() { if (!this.drop) return; this.tweens.killTweensOf(this.drop.s); this.drop.s.destroy(); this.drop.glow.destroy(); this.drop = null; }
+  updateDrop(time) {
+    const dr = this.drop; if (!dr) return;
+    const age = this.time.now - dr.born, S = G.S, life = DROP_MS;
+    if (age > life) return this.clearDrop();
+    const fade = age > life - 15000 ? 0.4 + 0.6 * Math.abs(Math.sin(age / 220)) : 1;     // blinks for the last 15 seconds
+    dr.s.setAlpha(fade); dr.glow.setAlpha(fade * 0.8);
+    const d = Math.hypot(dr.x - S.pos.x, dr.y - S.pos.y);
+    if (d < 70 && d > 18) { dr.x += (S.pos.x - dr.x) * 0.12; dr.y += (S.pos.y - dr.y) * 0.12; dr.glow.setPosition(dr.x, dr.y - 8); }
+    if (d <= 18) {
+      const r = G.claimLoot(dr.loot); this.clearDrop();
+      toast(r.label, 'good'); this.float(S.pos.x, S.pos.y - 48, r.label, '#ffe08a');
+      if (r.kind === 'weapon' && !r.dup) this.tip('newWeapon', 'New weapon! Press Q to open your weapon wheel and equip it.');
+      refreshHud();
+    }
+  }
+  // Where you wake after being knocked out: the last place you slept (inn, bath house or your Hall), else your Hall.
+  faint(cause) {
+    const S = G.S, home = G.D.world.buildings.find(x => x.id === 'home'), rs = S.respawn;
+    const pct = cause === 'mermaid' ? 0.3 : 0.1, lost = Math.floor(S.gold * pct);
+    S.gold -= lost; S.hp = S.maxHp;
+    if (this.sailing) this.landBoat(true);
+    const x = rs ? rs.x : home.door[0], y = rs ? rs.y : home.door[1] + 1;
+    S.pos.x = x * T + 16; S.pos.y = y * T + 10;
+    const food = cause === 'bear' ? G.loseFood() : 0;
+    S.status.poison = 0;
+    if (cause === 'mermaid') G.logEvent(`A mermaid took ${lost} gold`);
+    G.advance(120);
+    this.cameras.main.flash(400, 20, 0, 0);
+    const where = rs ? rs.name : 'your hall';
+    toast(cause === 'mermaid' ? `A mermaid took ${lost} gold. You wake at ${where}.` : cause === 'bear' ? `A black bear dragged off your food${food ? '' : ' (you had none)'}. You wake at ${where}. Lost ${lost} gold.` : `You wake at ${where}. Lost ${lost} gold.`, 'bad big');
+    refreshHud();
+  }
+  // Remember the nearest building door when you sleep, so a knockout sends you back there.
+  markSleepSpot() {
+    const S = G.S; let best = null, bd = 1e9;
+    for (const b of G.D.world.buildings) { if (b.id !== 'home' && !G.D.biz.shops[b.id]?.rooms) continue; const d = Math.hypot(b.door[0] * T - S.pos.x, (b.door[1]) * T - S.pos.y); if (d < bd) { bd = d; best = b; } }
+    if (best && bd < 12 * T) S.respawn = { id: best.id, name: best.name || best.id, x: best.door[0], y: best.door[1] + 1 };
+  }
+
+  // ---------- targeting ----------
+  updateTarget() {
+    const S = G.S, px = S.pos.x, py = S.pos.y, dist = (x, y) => Math.hypot(x - px, y - py);
+    let best = null;
+    const consider = (t, d, max) => { if (d <= max && (!best || d < best.d)) best = { ...t, d }; };
+    for (const c of this.chests) if (!S.chests[c.id]) consider({ kind: 'chest', ref: c, label: 'Open' }, dist(c.x * T + 16, c.y * T + 16), 46);
+    for (const sl of this.slimes) {
+      if (sl.cfg.talk && !sl.provoked) consider({ kind: 'mermaid', ref: sl, label: 'Talk' }, dist(sl.x, sl.y), 70);
+      else consider({ kind: 'slime', ref: sl, label: 'Attack' }, dist(sl.x, sl.y), Math.max(36, G.equippedWeapon().reach - 8));
+    }
+    for (const a of this.fauna) consider({ kind: 'fauna', ref: a, label: a.def.kind === 'wild' ? 'Hunt' : (a.def.tend?.verb || 'Pet') }, dist(a.x, a.y), a.def.kind === 'wild' ? Math.max(34, G.equippedWeapon().reach - 8) : 40);
+    for (const b of this.secrets) if (!G.secretFound(b.id)) consider({ kind: 'secret', ref: b, label: 'Open' }, dist(b.x * T + 16, b.y * T + 16), 46);
+    if (this.sailing) { if (!best && this.landSpot()) best = { kind: 'land', label: 'Land', d: 0 }; }
+    // Strangers must be met up close (TALK_FIRST). Once they are in your MarkBook the normal range applies (TALK_MET).
+    const party = G.partyIds();   // followers trail you, so they never block a door, a sign or a tree
+    if (!best) for (const n of this.npcs) if (n.s.visible && !party.includes(n.id)) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), S.markbook.met[n.id] ? TALK_MET : TALK_FIRST);
+    for (const c of this.stray || []) consider({ kind: 'cat', ref: c, label: 'Pet' }, dist(c.def.x * T + 16, c.def.y * T + 24), 44);
+    for (const c of this.caches) if (c.s.visible) consider({ kind: 'cache', ref: c, label: 'Search' }, dist(c.x * T + 16, c.y * T + 16), 46);
+    for (const n of this.npcs) if (n.s.visible && !S.markbook.met[n.id] && dist(n.s.x, n.s.y) < 110) this.tip('stranger', 'Someone new. Walk right up to them to say hello.');
+    if (!best) dungeonTargets(this, consider, dist);
+    if (!best) for (const b of [...G.D.world.buildings, ...this.plotDoors]) consider({ kind: 'door', ref: b, label: 'Enter' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 38);
+    if (!best) for (const d of G.D.land?.plots || []) consider({ kind: 'sign', ref: d, label: 'Read' }, dist((d.rect[0]) * T + 16, (d.rect[1] + d.rect[3]) * T + 8), 40);
+    if (!best) consider({ kind: 'shrine', label: 'Touch' }, dist(this.shrine.x, this.shrine.y + T + 8), 56);
+    if (!best) for (const m of this.markShrines) consider({ kind: 'markshrine', ref: m, label: S.magic.known.includes(m.spell) ? 'Touch' : 'Learn' }, dist(m.x * T + T, (m.y + 2) * T + 8), 64);
+    if (!best) {
+      const cx = Math.floor(px / T), cy = Math.floor(py / T);
+      for (let y = cy - 1; y <= cy + 1; y++) for (let x = cx - 1; x <= cx + 1; x++) {
+        const r = this.res.get(y * this.cols + x);
+        if (r && !r.down) consider({ kind: 'res', ref: r, label: r.cfg.label }, dist(x * T + 16, y * T + 18), 46);
+      }
+    }
+    if (!best) for (const n of this.npcs) if (party.includes(n.id)) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), TALK_MET);
+    const dock = !this.sailing && G.nearDock(px, py);
+    if (!best && dock && !(this.fishUntil > this.time.now)) best = { kind: 'dock', ref: dock, label: 'Pier', d: 0 };
+    if (!best && G.S.inv[G.D.items.fishing.rod] > 0) {   // fishing: stand next to open water with a rod
+      const cx = Math.floor(px / T), cy = Math.floor(py / T), rows = G.D.world.rows;
+      for (let y = cy - 1; y <= cy + 1 && !best; y++) for (let x = cx - 1; x <= cx + 1; x++) if (rows[y]?.[x] === '~') { best = { kind: 'water', label: 'Fish', d: 0 }; break; }
+    }
+    this.target = best;
+    setAction(best ? best.label : null);
+    if (best?.kind === 'res') this.tip(best.ref.cfg.id);
+    if (best?.kind === 'slime') this.tip('slime');
+  }
+
+  // ---------- actions ----------
+  act() {
+    if (UI.busy()) return;
+    if (this.time.now < this.webUntil) { this.webUntil -= 450; this.cooldown = 120; this.float(G.S.pos.x, G.S.pos.y - 50, 'tug', '#e8e8f4'); return; }   // tug at the web, or burn it
+    if (this.cooldown > 0 || !this.target) return;
+    const t = this.target;
+    this.cooldown = 380;
+    if (t.kind === 'slime') { this.cooldown = G.equippedWeapon().cooldown; return this.swing2(t.ref); }
+    if (t.kind === 'fauna') return this.useFauna(t.ref);
+    if (t.kind === 'chest') return this.openChest(t.ref);
+    if (t.kind === 'cat') return this.catTalk(t.ref.def, t.ref.house);
+    if (t.kind === 'cache') return this.searchCache(t.ref);
+    if (t.kind === 'res') return this.gather(t.ref);
+    if (t.kind === 'npc') return this.talk(t.ref);
+    if (t.kind === 'shrine') return this.touchShrine();
+    if (t.kind === 'markshrine') return this.touchMark(t.ref);
+    if (t.kind === 'sign') { const L = G.plotSign(t.ref); return dialog([['Signpost', L[0]], ['', L.slice(1).join(' ')]]); }
+    if (t.kind === 'water') return this.fish();
+    if (t.kind === 'dock') return UI.handlers.onDock && UI.handlers.onDock(t.ref);
+    if (t.kind === 'land') return this.land();
+    if (t.kind === 'secret') return this.openSecretBox(t.ref);
+    if (t.kind === 'mermaid') return this.mermaidTalk(t.ref);
+    if (t.kind === 'dungeon' || t.kind === 'dungeonExit' || t.kind === 'valve') return useDungeonTarget(this, t);
+    if (t.kind === 'door') {
+      const k = t.ref.kind;
+      if (t.ref.id === 'silver_shop' && !G.mansionOwned()) dialog([['Notice', 'The Silver Shop is vacant. Boards on the windows. A notice: "To let, through the owner of the Silver Mansion next door."']]);
+      else if (k === 'store' || k === 'tavern' || k === 'shop') openShop(t.ref.id);
+      else if (k === 'blacksmith') openForge(t.ref.id);
+      else if (k === 'guild') openGuild(t.ref.guild, t.ref);
+      else if (k === 'plot') openPlotHome(t.ref.plot);
+      else if (k === 'hall') dialog((t.ref.openFlag && G.S.flags[t.ref.openFlag] && t.ref.openLines || t.ref.lines).map(l => [t.ref.keeper, l]));
+      else if (k === 'brewery') openBrewery();
+      else if (k === 'home') openHome();
+    }
+  }
+
+  openSecretBox(b) {
+    const r = G.openSecret(b.id); if (!r) return;
+    b.s.setTexture('secret_box_open'); this.cameras.main.flash(250, 180, 120, 255);
+    this.float(b.x * T + 16, b.y * T - 8, r.label, '#d8c0ff');
+    toast(`A secret purple box! ${r.label}`, 'gold big');
+    if (r.weapon) { lumen(`That was the ${r.weapon.name}. A unique one. Press Q to open your weapon wheel.`, 7000); }
+    refreshHud();
+  }
+  mermaidTalk(sl) {
+    const S = G.S, L = G.D.sea?.mermaid;
+    S.sea.mermaidTalks++; sl.s.setTint(0xbfe6ff); this.time.delayedCall(400, () => sl.s.active && sl.s.clearTint());
+    const lines = [];
+    if (G.learnMermaidSong()) { lines.push(...L.teach.map(l => ['Mermaid', l])); G.logEvent("A mermaid taught you Mermaid's Hush"); }
+    else lines.push(['Mermaid', L.chat[(S.sea.mermaidTalks - 1) % L.chat.length]]);
+    dialog(lines, () => { if (G.S.flags.mermaidSong && !G.S.tips.hush) { G.S.tips.hush = 1; lumen("That's White Magic! Cast it with Z or pick it in the Terminal. Most aggressive things settle down for two hours. The Kraken will not listen.", 8000); } });
+  }
+  openChest(c) {
+    const r = G.openChest(c.id); if (!r || r.already) return;
+    c.s.setTexture('chest_open'); this.float(c.x * T + 16, c.y * T - 4, r.label, r.tier === 'super' ? '#ffcf4a' : '#ffe08a');
+    toast(r.tier === 'super' ? `A super weapon! ${r.label}` : r.label, r.tier === 'super' ? 'good big' : 'good');
+    if (r.kind === 'weapon' && !r.dup) this.tip('newWeapon', 'New weapon! Press Q to open your weapon wheel and equip it.');
+    refreshHud();
+  }
+
+  fish() {
+    this.cooldown = G.D.items.fishing.gapMs;
+    const S = G.S;
+    this.tweens.add({ targets: this.player, y: this.player.y - 4, duration: 90, yoyo: true });
+    const r = G.fishOnce();
+    this.float(S.pos.x, S.pos.y - 44, r.item ? `+1 ${G.item(r.item).name}` : r.msg, r.item ? '#9fd8ee' : '#ccc');
+    refreshHud();
+  }
+
+  gather(r) {
+    const lvl = G.skillLevel(r.cfg.skill);
+    this.tweens.add({ targets: r.s, x: r.s.x + 2, duration: 40, yoyo: true, repeat: 1 });
+    if (Math.random() > Math.min(0.95, r.cfg.chance + 0.03 * (lvl - 1) + G.weaponGather(r.cfg.skill))) { this.float(r.s.x, r.s.y - 30, 'miss', '#ccc'); return; }
+    G.give(r.cfg.item, 1);
+    G.addXp(r.cfg.skill, r.cfg.xp);
+    this.float(r.s.x, r.s.y - 34, `+1 ${G.item(r.cfg.item).name}`, '#f3e3a8');
+    const bonus = G.miningBonus(r.cfg); if (bonus) { G.give(bonus, 1); this.float(r.s.x, r.s.y - 52, `+1 ${G.item(bonus).name}`, '#e8c01a'); }
+    r.down = this.time.now + r.cfg.respawn * 1000; this.cut.add(r);
+    r.s.setTexture({ tree: 'stump', jtree: 'stump', vine: 'stubble', bush: 'stubble', rock: 'rubble', wheat: 'stubble' }[r.cfg.id]).setOrigin(0.5, 1);
+    if (r.ch !== 'W') this.solid[r.y * this.cols + r.x] = 0;
+  }
+
+  attack(sl) {
+    const w = G.equippedWeapon(), S = G.S, d = Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) || 1;
+    const hit = G.weaponDamage(); let dmg = hit.dmg;
+    if (this.time.now < this.howlUntil) dmg = Math.max(1, Math.round(dmg * 0.75));            // the wolf's howl: you hit softer for a while
+    if (this.time.now < this.steelUntil) { const st = G.spell('red.steelclaw').steel; dmg = Math.max(1, Math.round(dmg * (1 + (sl.cfg.tier === 'super' ? st.bossBonus : st.bonus)))); this.float(sl.x - 10, sl.y - 50, 'pierce', '#d6dde6'); }
+    if (w.fx?.burn && this.time.now < this.webUntil) { this.webUntil = 0; this.float(S.pos.x, S.pos.y - 50, 'burned free', '#ffb060'); }
+    sl.by = w.family;                                              // the kill goes to this weapon's badge
+    this.player.setFlipX(sl.x < S.pos.x);
+    G.addXp('melee', 4);
+    if (w.ranged) this.shot(sl, w);
+    if (hit.crit) this.float(sl.x, sl.y - 44, 'crit!', '#ffd36a');
+    const k = w.knock || 14;
+    this.hitSrc = w.ranged ? 'ranged' : 'melee';
+    this.hurtSlime(sl, dmg, (sl.x - S.pos.x) / d * k, (sl.y - S.pos.y) / d * k);
+    this.onHitBuffs(sl, dmg);
+    this.weaponExtras(sl, w, dmg);
+    if (w.fx) this.rangerFx(sl, w, dmg);
+    if (Math.random() < G.doubleChance() && sl.hp > 0) { this.float(sl.x + 10, sl.y - 40, 'twin', '#ffd36a'); this.hurtSlime(sl, Math.max(1, dmg - 1)); }    this.hitSrc = 'other';
+  }
+  // v0.14.2 and v0.14.3: the Tide-Cleaver's water wave and the Earth-Shaker Gauntlets' shockwave
+  weaponExtras(sl, w, dmg) {
+    const S = G.S, now = this.time.now;
+    if (w.wave) {
+      this.waveN = (this.waveN || 0) + 1;
+      if (this.waveN % w.wave.every === 0) {
+        const dx = sl.x - S.pos.x, dy = sl.y - S.pos.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+        const c = this.add.ellipse(S.pos.x, S.pos.y - 12, 30, 14, 0x7fd6ff, 0.8).setStrokeStyle(2, 0xffffff).setDepth(7000); this.tweens.add({ targets: c, x: S.pos.x + ux * w.wave.range, y: S.pos.y - 12 + uy * w.wave.range, alpha: 0.1, duration: 260, onComplete: () => c.destroy() });
+        for (const m of [...this.slimes]) { if (m === sl || m.hp <= 0) continue; const rx = m.x - S.pos.x, ry = m.y - S.pos.y, along = rx * ux + ry * uy, side = Math.abs(rx * uy - ry * ux); if (along > 0 && along < w.wave.range && side < 26) { m.by = w.family; this.float(m.x, m.y - 44, 'wave', '#7fd6ff'); this.hitSrc = 'ranged'; this.hurtSlime(m, Math.max(1, Math.round(dmg * w.wave.pct))); } }
+      }
+    }
+    if (G.gearStat('shockwave')) {
+      this.comboN = now - (this.comboAt || 0) < 1600 ? (this.comboN || 0) + 1 : 1; this.comboAt = now;
+      if (this.comboN % 3 === 0) {
+        const ring = this.add.circle(S.pos.x, S.pos.y - 6, 10, 0xd9c8a0, 0.35).setStrokeStyle(2, 0xffffff).setDepth(7000); this.tweens.add({ targets: ring, radius: 72, alpha: 0.05, duration: 280, onComplete: () => ring.destroy() });
+        for (const m of [...this.slimes]) { if (m.hp <= 0) continue; const rx = m.x - S.pos.x, ry = m.y - S.pos.y, L = Math.hypot(rx, ry) || 1; if (L < 72) { m.by = w.family; this.float(m.x, m.y - 44, 'shock', '#d9c8a0'); this.hitSrc = 'melee'; this.hurtSlime(m, Math.max(1, Math.round(dmg * 0.6)), rx / L * 30, ry / L * 30); } }
+      }
+    }
+  }
+  // Buffs that fire when you land a hit: healing, lifesteal and stunning.
+  onHitBuffs(sl, dmg) {
+    const S = G.S, heal = G.buffTotal('heal') + Math.floor(dmg * G.buffTotal('lifesteal') / 100);
+    if (heal > 0 && S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + heal); this.float(S.pos.x, S.pos.y - 44, '+' + heal, '#8fe8a0'); refreshHud(); }
+    if (sl.hp > 0 && Math.random() < G.stunChance()) {
+      const secs = G.activeBuffs().find(b => b.kind === 'stun').v;
+      sl.stunUntil = this.time.now + secs * 1000; this.float(sl.x, sl.y - 50, 'stunned', '#8fb4ff');
+    }
+  }
+  // A short bolt from you to the target, drawn for ranged weapons.
+  shot(sl, w) {
+    const S = G.S;
+    if (w.thrown) {                                                  // a thrown axe spins out
+      const a = this.add.rectangle(S.pos.x, S.pos.y - 14, 10, 6, Phaser.Display.Color.HexStringToColor(w.color || '#c0503c').color).setDepth(7000);
+      this.tweens.add({ targets: a, x: sl.x, y: sl.y - 10, angle: 540, duration: 150, onComplete: () => a.destroy() }); return;
+    }
+    const c = this.add.circle(S.pos.x, S.pos.y - 14, 4, Phaser.Display.Color.HexStringToColor(w.color || '#ffffff').color).setDepth(7000);
+    this.tweens.add({ targets: c, x: sl.x, y: sl.y - 10, duration: 110, onComplete: () => c.destroy() });
+  }
+
+  // Ranger effects (v0.10.4): burn, pierce, multishot, chain, splash, slow and return. Each is a small extra hit or status on the target.
+  rangerFx(sl, w, dmg) {
+    const fx = w.fx, S = G.S, near = (o, r) => this.slimes.filter(m => m !== o && m.hp > 0 && Math.hypot(m.x - o.x, m.y - o.y) <= r).sort((a, b) => Math.hypot(a.x - o.x, a.y - o.y) - Math.hypot(b.x - o.x, b.y - o.y));
+    const part = (m, pct, tag) => { if (m.hp <= 0) return; m.by = w.family; this.float(m.x + 8, m.y - 44, tag, '#ffd36a'); this.hurtSlime(m, Math.max(1, Math.round(dmg * pct))); };
+    if (fx.burn && sl.hp > 0) sl.burn = { n: fx.burn.ticks, dmg: fx.burn.dmg, next: this.time.now + 600 };
+    if (fx.slow && sl.hp > 0) { sl.slowUntil = this.time.now + fx.slow.secs * 1000; this.float(sl.x, sl.y - 52, 'slowed', '#b9c8ff'); }
+    if (fx.multishot) {
+      const others = this.slimes.filter(m => m !== sl && m.hp > 0 && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) <= w.reach).sort((a, b) => Math.hypot(a.x - S.pos.x, a.y - S.pos.y) - Math.hypot(b.x - S.pos.x, b.y - S.pos.y));
+      for (const m of others.slice(0, fx.multishot.n - 1)) { this.shot(m, w); part(m, fx.multishot.pct, 'multi'); }
+    }
+    if (fx.pierce) {                                              // the nearest enemy that is behind the target, as seen from you
+      const dx = sl.x - S.pos.x, dy = sl.y - S.pos.y, L = Math.hypot(dx, dy) || 1;
+      const b = near(sl, 70).find(m => ((m.x - sl.x) * dx + (m.y - sl.y) * dy) / L > 4);
+      if (b) { this.shot(b, w); part(b, fx.pierce.pct, 'pierce'); }
+    }
+    if (fx.chain) {
+      for (const m of near(sl, fx.chain.r).slice(0, fx.chain.n)) {
+        const ln = this.add.line(0, 0, sl.x, sl.y - 10, m.x, m.y - 10, 0x9fe0ff).setOrigin(0).setLineWidth(2).setDepth(7000); this.tweens.add({ targets: ln, alpha: 0, duration: 200, onComplete: () => ln.destroy() });
+        part(m, fx.chain.pct, 'chain');
+      }
+    }
+    if (fx.splash) {
+      const ring = this.add.circle(sl.x, sl.y - 6, 8, 0xffd36a, 0.35).setStrokeStyle(2, 0xffffff).setDepth(7000); this.tweens.add({ targets: ring, radius: fx.splash.r, alpha: 0, duration: 260, onComplete: () => ring.destroy() });
+      for (const m of near(sl, fx.splash.r)) part(m, fx.splash.pct, 'splash');
+    }
+    if (fx.return) this.time.delayedCall(300, () => { if (sl.hp > 0) { this.float(sl.x, sl.y - 44, 'return', '#ffd36a'); this.hurtSlime(sl, Math.max(1, Math.round(dmg * fx.return.pct))); } });
+  }
+
+  // Shared by melee and spells so kills, drops and xp are counted one way.
+  hurtSlime(sl, dmg, kx = 0, ky = 0, src = this.hitSrc) {
+    if (sl.hp <= 0) return;
+    if (sl.cfg.dboss) return bossHit(this, sl, dmg, src);
+    const cfg = sl.cfg, S = G.S;
+    sl.hurtAt = this.time.now; sl.hp -= dmg; if (sl.cfg.neutral || sl.cfg.provokes) { sl.provoked = true; if (sl.cfg.neutral && !G.S.tips.mermaidWarn) { G.S.tips.mermaidWarn = 1; lumen('Mermaids are peaceful until you hit them. If one knocks you out, it keeps part of your gold.', 7000); } }
+    this.float(sl.x, sl.y - (sl.kind === 'troll' ? 44 : sl.cfg.big ? 70 : 26), '-' + dmg, '#fff');
+    if (kx || ky) this.moveBody(sl, kx, ky);
+    sl.s.setTintFill(0xffffff); this.time.delayedCall(90, () => { if (sl.s.active) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); } });
+    if (sl.hp <= 0) {
+      const i = this.slimes.indexOf(sl); if (i >= 0) this.slimes.splice(i, 1);
+      this.tweens.killTweensOf(sl.s);
+      this.tweens.add({ targets: sl.s, alpha: 0, scaleY: 0.2, duration: 220, onComplete: () => sl.s.destroy() });
+      G.noteMob(sl.kind, 'kills'); G.countWeaponKill(sl.by); if (sl.sp?.rescue) { G.rescueKill(sl.sp.rescue); if (!G.captorsLeft(sl.sp.rescue)) toast('The captors are down. Go and free the hostage.', 'gold big'); }
+      if (sl.pilfered) { S.gold += sl.pilfered; this.float(sl.x, sl.y - 58, `+${sl.pilfered} gold back`, '#ffd36a'); }
+      if (sl.sp?.respawnMin) sl.sp.coolUntil = G.nowMin() + sl.sp.respawnMin;
+      const k = S.stats.kills; k[sl.kind] = (k[sl.kind] || 0) + 1; if (cfg.like) k[cfg.like] = (k[cfg.like] || 0) + 1;   // orange slimes count as slimes too
+      G.addXp('melee', cfg.xp);
+      if (cfg.drop && Math.random() < cfg.dropChance) { G.give(cfg.drop, 1); this.float(sl.x, sl.y - 40, '+1 Slime gel', '#a9e08f'); }
+      if (cfg.guaranteed) {
+        if (G.motherFalls()) { this.spawnDrop({ kind: 'weapon', tier: 'super', id: cfg.guaranteed.weapon }, sl.x, sl.y); toast('The Rot Mother falls. A super weapon!', 'good big'); lumen('The Rot Mother is down. Take what she left. The Gate road is calmer now, and Captain Voss will want to hear about it.', 9000); }
+        else { const l2 = G.rollKillDrop(sl.kind); if (l2) this.spawnDrop(l2, sl.x, sl.y); toast('The Rot Mother falls again. She will return in time.', 'good'); }
+      } else { const loot = G.rollKillDrop(sl.kind); if (loot) this.spawnDrop(loot, sl.x, sl.y); }
+      G.checkDeeds();
+    }
+  }
+
+  // ---------- magic ----------
+  // Weapon hotkey: strike the nearest slime in reach.
+  // Act button on a slime: swing at the target, or every slime in reach for a greatsword.
+  swing2(sl) { const w = G.equippedWeapon(); if (w.hitAll) { this.cooldown = 0; return this.swing(); } this.attack(sl); }
+  swing() {
+    if (this.cooldown > 0) return;
+    const S = G.S, w = G.equippedWeapon();
+    const inReach = this.slimes.map(sl => ({ sl, d: Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) })).filter(o => o.d <= w.reach).sort((a, b) => a.d - b.d);
+    this.cooldown = w.cooldown;
+    if (!inReach.length) { this.float(S.pos.x, S.pos.y - 40, w.ranged ? 'no target' : 'swish', '#ddd'); return; }
+    if (w.hitAll) inReach.forEach(o => this.attack(o.sl)); else this.attack(inReach[0].sl);
+  }
+  castSlot(i) {   // v0.12.8: the quick spell buttons and keys 1 to 4
+    const id = G.S.magic.slots[i]; if (!id || !G.S.magic.known.includes(id)) return;
+    const r = this.castSpell(id); if (!r.ok) toast(r.lines[0]); refreshMana();
+  }
+  castFirst() {
+    const id = G.S.magic.known.includes(G.S.magic.active) ? G.S.magic.active : G.S.magic.known[0];
+    if (!id) { toast('You have not learned a spell yet. Open Terminal.'); return; }
+    const r = this.castSpell(id);
+    if (!r.ok) toast(r.lines[0]);
+  }
+  castSpell(id) { this.hitSrc = 'magic'; try { return this.castSpellInner(id); } finally { this.hitSrc = 'other'; } }
+  castSpellInner(id) {
+    const r = tryCast(id);
+    if (!r.ok) return r;
+    const S = G.S, sp = r.spell;
+    const refund = () => { S.mana = Math.min(G.D.magic.mana.max, S.mana + sp.mana); S.magic.cooldownUntil[id] = 0; refreshMana(); };
+    const nearest = range => { let best = null, bd = range; for (const m of this.slimes) { if (m.hp <= 0 || m.cfg.neutral && !m.provoked) continue; const d = Math.hypot(m.x - S.pos.x, m.y - S.pos.y); if (d < bd) { bd = d; best = m; } } return best; };
+    if (sp.shot) {   // Ice Shot: a shard flies at the nearest foe; it hurts and may freeze
+      const t = nearest(sp.shot.range); if (!t) { refund(); return { ok: false, lines: ['No foe in range.'] }; }
+      const c = this.add.circle(S.pos.x, S.pos.y - 14, 5, 0xbfe9ff).setStrokeStyle(2, 0xffffff).setDepth(7000);
+      this.tweens.add({ targets: c, x: t.x, y: t.y - 10, duration: 160, onComplete: () => c.destroy() });
+      t.by = null; this.hurtSlime(t, sp.shot.damage);
+      let froze = false; if (t.hp > 0 && Math.random() < sp.shot.freeze.chance) { t.stunUntil = this.time.now + sp.shot.freeze.secs * 1000; this.float(t.x, t.y - 52, 'frozen', '#bfe9ff'); froze = true; }
+      G.logEvent(`Cast ${sp.name}`); refreshMana();
+      return { ...r, lines: [...r.lines, froze ? 'The shard hits and freezes the foe.' : 'The shard hits.'] };
+    }
+    if (sp.zap) {    // Thunder Clap: a bolt zaps one foe over time, and the crack spooks common foes nearby
+      const t = nearest(sp.zap.range); if (!t) { refund(); return { ok: false, lines: ['No foe in range.'] }; }
+      const bolt = this.add.rectangle(t.x, t.y - 60, 6, 120, 0xffe46a).setDepth(7000); this.tweens.add({ targets: bolt, alpha: 0, duration: 260, onComplete: () => bolt.destroy() });
+      this.cameras.main.flash(140, 255, 240, 150);
+      t.by = null; t.shock = { n: sp.zap.ticks, dmg: sp.zap.damage, every: sp.zap.every * 1000, next: this.time.now + 300 };
+      let spooked = 0; for (const m of this.slimes) if (m !== t && m.cfg.tier === 'common' && Math.hypot(m.x - t.x, m.y - t.y) <= sp.zap.spook.radius) { m.spookUntil = this.time.now + sp.zap.spook.secs * 1000; this.float(m.x, m.y - 40, 'spooked', '#fff0a0'); spooked++; }
+      G.logEvent(`Cast ${sp.name}`); refreshMana();
+      return { ...r, lines: [...r.lines, `Zapping for ${sp.zap.ticks} hits.`, spooked ? `Common foes spooked: ${spooked}` : 'No common foes nearby to spook.'] };
+    }
+    if (sp.steel) {  // Steel Claw: timed buff on any weapon you wield
+      this.steelUntil = this.time.now + sp.steel.seconds * 1000;
+      const ring = this.add.circle(S.pos.x, S.pos.y - 8, 10, 0xd6dde6, 0.35).setStrokeStyle(3, 0xffffff).setDepth(7000); this.tweens.add({ targets: ring, radius: 44, alpha: 0, duration: 520, onComplete: () => ring.destroy() });
+      this.float(S.pos.x, S.pos.y - 48, 'steel claws', '#d6dde6'); G.logEvent(`Cast ${sp.name}`); refreshMana();
+      return { ...r, lines: [...r.lines, `Your blows pierce harder for ${sp.steel.seconds} seconds, much harder against super foes.`] };
+    }
+    if (sp.barrier) {  // Water Barrier: a ring that mends you and splashes foes, for a while
+      if (this.barrier?.ring) this.barrier.ring.destroy();
+      const ring = this.add.circle(S.pos.x, S.pos.y - 8, sp.barrier.radius, 0x5fc8e8, 0.16).setStrokeStyle(3, 0x9fe8ff).setDepth(7000);
+      this.barrier = { until: this.time.now + sp.barrier.seconds * 1000, next: this.time.now + sp.barrier.every * 1000, cfg: sp.barrier, ring };
+      G.logEvent(`Cast ${sp.name}`); refreshMana();
+      return { ...r, lines: [...r.lines, `A ring of water guards you for ${sp.barrier.seconds} seconds.`] };
+    }
+    if (sp.heal) {   // White Magic: a cool wave that closes wounds
+      const before = S.hp; S.hp = Math.min(S.maxHp, S.hp + sp.heal);
+      const wave = this.add.circle(S.pos.x, S.pos.y - 8, 10, 0xbfe6ff, 0.35).setStrokeStyle(3, 0xffffff).setDepth(7000);
+      this.tweens.add({ targets: wave, radius: 46, alpha: 0, duration: 520, onComplete: () => wave.destroy() });
+      this.float(S.pos.x, S.pos.y - 44, `+${S.hp - before}`, '#9fe0ff');
+      G.logEvent(`Cast ${sp.name}`); refreshHud(); refreshMana();
+      return { ...r, lines: [...r.lines, `Health restored: ${S.hp - before}`] };
+    }
+    if (sp.calm) {    // White Magic: a low note that settles most aggressive monsters for two game hours
+      let n = 0; const until = G.nowMin() + sp.calm.minutes;
+      for (const sl of this.slimes) if (!sl.cfg.resistsCalm && !sl.cfg.neutral && Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) <= sp.calm.radius) { sl.calmUntil = until; sl.s.setTint(0xbfe6ff); this.float(sl.x, sl.y - 36, 'calm', '#bfe6ff'); n++; }
+      const wave = this.add.circle(S.pos.x, S.pos.y - 8, 10, 0xbfe6ff, 0.25).setStrokeStyle(3, 0xe8f6ff).setDepth(7000);
+      this.tweens.add({ targets: wave, radius: sp.calm.radius, alpha: 0, duration: 800, onComplete: () => wave.destroy() });
+      G.logEvent(`Cast ${sp.name}` + (n ? ` (calmed ${n})` : '')); refreshMana();
+      const kr = this.slimes.some(sl => sl.cfg.resistsCalm && Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) <= sp.calm.radius);
+      return { ...r, lines: [...r.lines, n ? `Monsters calmed for two hours: ${n}` : 'Nothing close enough to calm.', ...(kr ? ['The Kraken does not listen.'] : [])] };
+    }
+    if (sp.brace) {   // Earth Magic: the ground leans in and takes the blow
+      this.braceUntil = this.time.now + sp.brace.seconds * 1000; this.braceReduce = sp.brace.reduce;
+      const ring = this.add.circle(S.pos.x, S.pos.y + 6, 10, 0x9a8a6a, 0.4).setStrokeStyle(3, 0xc8b88a).setDepth(7000);
+      this.tweens.add({ targets: ring, radius: 40, alpha: 0, duration: 520, onComplete: () => ring.destroy() });
+      this.float(S.pos.x, S.pos.y - 44, 'braced', '#d6c79a');
+      G.logEvent(`Cast ${sp.name}`); refreshMana();
+      return { ...r, lines: [...r.lines, `Blows land ${Math.round(sp.brace.reduce * 100)}% softer for ${sp.brace.seconds} seconds.`] };
+    }
+    // Flamewheel: a ring of flame that burns every enemy near you (and burns you out of a web)
+    if (this.time.now < this.webUntil) { this.webUntil = 0; this.float(S.pos.x, S.pos.y - 50, 'burned free', '#ffb060'); }
+    const ring = this.add.circle(S.pos.x, S.pos.y - 8, 12, 0xff8a30, 0.35).setStrokeStyle(4, 0xffd36a).setDepth(7000);
+    this.tweens.add({ targets: ring, radius: sp.radius, alpha: 0, duration: 420, onComplete: () => ring.destroy() });
+    let hit = 0;
+    for (const sl of [...this.slimes]) if (Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) <= sp.radius) { sl.by = null; this.hurtSlime(sl, sp.damage); hit++; }
+    G.logEvent(`Cast ${sp.name}` + (hit ? ` (hit ${hit})` : ''));
+    refreshMana();
+    return { ...r, lines: [...r.lines, hit ? `Enemies hit: ${hit}` : 'No enemies in range.'] };
+  }
+
+  // ---------- the Gloomwild (v0.11): skills of the jungle mobs, spore air, barrier and mark shrines ----------
+  // Telegraphed skills: every one shows a warning first ('!', a ring, a flash) and none of them kill outright.
+  mobSkills(sl, cfg, d, time) {
+    const S = G.S;
+    if (cfg.ambush) {                                                                                   // the Vine Lurker wakes when you step close, and sleeps again when you leave
+      if (sl.hidden && d < cfg.ambush.trigger) { sl.hidden = false; sl.s.setAlpha(1); this.float(sl.x, sl.y - 50, 'AMBUSH!', '#ffd36a'); if (!S.tips.lurkerWarn) { S.tips.lurkerWarn = 1; lumen('Some of that green is alive. A Vine Lurker sits still until you walk close, then lunges and roots you. Tug free with the action button.', 7000); } }
+      else if (!sl.hidden && d > cfg.ambush.hideBeyond) { sl.hidden = true; sl.s.setAlpha(0.5); }
+      if (sl.hidden) return;
+    }
+    if (cfg.root && d < 36 && time > (sl.rootAt || 0) && time >= this.webUntil) { sl.rootAt = time + cfg.root.cd; this.webUntil = time + cfg.root.secs * 1000; this.float(S.pos.x, S.pos.y - 52, 'rooted! tug free', '#9fe86a'); }
+    if (cfg.spit && d < cfg.spit.range && time > (sl.spitAt || 0) && (this.globs ||= []).length < 6) {  // a slow glob you can step out of; at most six fly at once
+      sl.spitAt = time + cfg.spit.every; const a = Math.atan2(S.pos.y - 14 - sl.y, S.pos.x - sl.x);
+      const g = this.add.circle(sl.x, sl.y - 22, 5, 0x9be04a).setStrokeStyle(2, 0x3a5a1a).setDepth(7000);
+      this.globs.push({ g, vx: Math.cos(a) * cfg.spit.speed, vy: Math.sin(a) * cfg.spit.speed, until: time + cfg.spit.ttl, cfg, sl });
+      this.float(sl.x, sl.y - 50, 'spit!', '#c9f08a');
+    }
+    if (cfg.lunge && d < cfg.lunge.range && d > 30 && time > (sl.lungeAt || 0) && time >= (sl.lungeUntil || 0) && !sl.windUntil) {
+      sl.windUntil = time + cfg.lunge.windup; sl.lungeAt = time + cfg.lunge.windup + cfg.lunge.cd; sl.lx = (S.pos.x - sl.x) / d; sl.ly = (S.pos.y - sl.y) / d;
+      this.float(sl.x, sl.y - (cfg.big ? 74 : 44), '!', '#ffd36a');
+    }
+    if (cfg.howl && d < cfg.howl.radius && time > (sl.howlAt || 0)) {
+      sl.howlAt = time + cfg.howl.every; this.howlUntil = time + cfg.howl.secs * 1000;
+      this.float(sl.x, sl.y - 80, 'AWOOOO', '#cfe0ff'); this.cameras.main.shake(180, 0.003);
+      const ring = this.add.circle(sl.x, sl.y - 10, 12, 0xcfe0ff, 0.18).setStrokeStyle(3, 0xcfe0ff).setDepth(7000); this.tweens.add({ targets: ring, radius: cfg.howl.radius, alpha: 0, duration: 900, onComplete: () => ring.destroy() });
+      this.float(S.pos.x, S.pos.y - 52, 'howled: weaker and slower', '#cfe0ff');
+      if (!S.tips.howlWarn) { S.tips.howlWarn = 1; lumen('A dire wolf howls and shakes your nerve: you hit softer and move slower for a few seconds. Fight on, it wears off.', 7000); }
+    }
+    if (cfg.web && d < cfg.web.range && d > 50 && time > (sl.webAt || 0) && time >= this.webUntil) {
+      sl.webAt = time + cfg.web.every; this.float(sl.x, sl.y - 80, 'web!', '#e8e8f4');
+      const tx = S.pos.x, ty = S.pos.y, w = this.add.image(sl.x, sl.y - 20, 'web').setScale(0.5).setDepth(7000);
+      this.tweens.add({ targets: w, x: tx, y: ty - 14, scale: 1, duration: 420, onComplete: () => {
+        w.destroy();
+        if (sl.hp > 0 && Math.hypot(G.S.pos.x - tx, G.S.pos.y - ty) < 46) {          // keep moving and it misses
+          this.webUntil = this.time.now + cfg.web.secs * 1000; this.float(G.S.pos.x, G.S.pos.y - 52, 'stuck in a web! fire frees you', '#e8e8f4');
+          if (!G.S.tips.webWarn) { G.S.tips.webWarn = 1; lumen('Webbed! Burn it free: cast Flamewheel or hit with a burning weapon. Or just tug at it with the action button.', 7000); }
+        }
+      } });
+    }
+    if (cfg.burst && d < cfg.burst.radius + 160 && time > (sl.burstAt || 0)) {                         // a spore burst: a green ring warns first, then poisons whoever stays inside
+      sl.burstAt = time + cfg.burst.every; this.float(sl.x, sl.y - 100, 'SPORE BURST', '#c9f08a');
+      const ring = this.add.circle(sl.x, sl.y - 4, cfg.burst.radius, 0x9be04a, 0.16).setStrokeStyle(3, 0x9be04a).setDepth(7000);
+      this.time.delayedCall(cfg.burst.warn, () => {
+        ring.destroy(); if (sl.hp <= 0) return; this.cameras.main.shake(160, 0.004);
+        if (Math.hypot(G.S.pos.x - sl.x, G.S.pos.y - sl.y) <= cfg.burst.radius) this.hitPlayer(sl, { ...cfg, damage: 3, poison: cfg.burst.poison, lunge: null });
+      });
+    }
+    if (cfg.summon && d < 420 && time > (sl.summonAt || 0)) {                                         // she calls spore slimes, never more than a few at once
+      sl.summonAt = time + cfg.summon.every; const kids = this.slimes.filter(m => m.summoner === sl && m.hp > 0).length;
+      for (let k = kids; k < cfg.summon.max && k < kids + 2; k++) {
+        const kc = G.enemyDef(cfg.summon.kind), a = Math.random() * 6.28, kx = sl.x + Math.cos(a) * 60, ky = sl.y + Math.sin(a) * 40; if (!this.free(kx, ky, 10, 8)) continue;
+        const km = this.mobSprite(cfg.summon.kind, kx, ky, kc.sprite, 0.9), ks = km.s;
+        this.slimes.push({ kind: cfg.summon.kind, cfg: kc, sp: { ...sl.sp, near: 0, max: 99, roam: 8, hours: null }, x: kx, y: ky, s: ks, v6: km.v6, face: km.face, hp: kc.hp, hitAt: 0, dir: 0, turn: 0, stunUntil: 0, tint: 0, base: km.v6 ? km.base : 1, summoner: sl, packSide: 1 });
+      }
+      this.float(sl.x, sl.y - 100, 'the Rot answers', '#c9f08a');
+    }
+    if (cfg.stomp && d < cfg.stomp.radius + 70 && time > (sl.stompAt || 0)) {
+      sl.stompAt = time + cfg.stomp.every; this.float(sl.x, sl.y - 84, 'STOMP!', '#ff9a7a');
+      const ring = this.add.circle(sl.x, sl.y - 4, cfg.stomp.radius, 0xff6a4a, 0.14).setStrokeStyle(3, 0xff6a4a).setDepth(7000);
+      this.time.delayedCall(cfg.stomp.warn, () => {
+        ring.destroy(); if (sl.hp <= 0) return;
+        this.cameras.main.shake(200, 0.006);
+        if (Math.hypot(G.S.pos.x - sl.x, G.S.pos.y - sl.y) <= cfg.stomp.radius) this.hitPlayer(sl, { ...cfg, damage: cfg.stomp.damage });
+      });
+    }
+  }
+  // Poison, spore air and camps, once a second.
+  hazards() {
+    const S = G.S, tx = Math.floor(S.pos.x / T), ty = Math.floor(S.pos.y / T);
+    if (!this.sailing && this.spore[ty * this.cols + tx]) {
+      if (!S.tips.sporeWarn) { S.tips.sporeWarn = 1; lumen('That green haze is spore air. It poisons you slowly unless you wear a Filter Mask. Roads and camps are clear. Masks are sold at the Cairn forge.', 9000); }
+      if (!G.hasFilter() && ++this.sporeAcc >= 3) { this.sporeAcc = 0; G.addPoison(2); this.float(S.pos.x, S.pos.y - 52, 'spore air', '#9fe86a'); }
+    }
+    if (S.status.poison > 0 && G.townOfTile(tx, ty)) { G.curePoison(); toast('The fire and clean air clear your poison.', 'good'); }
+    if (S.status.poison > 0 && ++this.poisonAcc >= 2) { this.poisonAcc = 0; const d = G.poisonTick(); this.float(S.pos.x, S.pos.y - 44, d ? '-1' : 'resisted', '#8fe05a'); refreshHud(); }
+  }
+  checkGate() {                                                           // v0.12: a closed gate turns you back until its flag is set
+    const S = G.S, tx = Math.floor(S.pos.x / T), ty = Math.floor(S.pos.y / T);
+    const gt = (G.D.world.gates || []).find(g => !S.flags[g.flag] && tx >= g.rect[0] && tx <= g.rect[2] && ty >= g.rect[1] && ty <= g.rect[3]);
+    if (!gt || this.time.now < (this.gateAt || 0)) return;
+    this.gateAt = this.time.now + 1500; S.pos.x = gt.back[0] * T + 16; S.pos.y = gt.back[1] * T + 16; this.trail.length = 0; toast(gt.msg, 'bad big');
+  }
+  checkToll() {                                                           // the river toll: pay, or the boat is turned back north
+    const S = G.S, t = G.tollAt(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)); if (!t || this.time.now < (this.tollAt || 0)) return;
+    this.tollAt = this.time.now + 1500;
+    const r = G.payToll(t);
+    if (r.ok) { if (r.paid) { toast(r.msg, 'gold big'); refreshHud(); } return; }
+    S.pos.y = (t.rect[1] - 3) * T + 16; this.trail.length = 0; toast(r.msg + ' The keeper turns you back.', 'bad big');
+  }
+  bossBar(time) {                                                         // a simple health bar for the Rot Mother while you are near her
+    const S = G.S, b = this.slimes.find(m => (m.cfg.boss || m.cfg.dboss) && m.hp > 0 && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) < 520);
+    if (!b) { if (this.bossG) { this.bossG.setVisible(false); this.bossT.setVisible(false); } return; }
+    if (!this.bossG) { this.bossG = this.add.graphics().setDepth(9000); this.bossT = this.add.text(0, 0, '', { fontFamily: 'Alegreya Sans, sans-serif', fontSize: '14px', fontStyle: '700', color: '#f4efe0' }).setDepth(9001).setOrigin(0.5, 0); }
+    // drawn in world units at the top of the view, so it stays put and stays sharp at any zoom or pixel ratio
+    const cam = this.cameras.main, v = cam.worldView, z = this.baseZoom || 1, w = Math.min(320, v.width * z - 40) / z, x = v.x + (v.width - w) / 2, y = v.y + 84 / z;
+    this.bossG.setVisible(true).clear().fillStyle(0x0d1310, 0.8).fillRoundedRect(x - 3 / z, y - 3 / z, w + 6 / z, 16 / z, 6 / z).fillStyle(0x8fb04a, 1).fillRoundedRect(x, y, w * Math.max(0, b.hp / b.cfg.hp), 10 / z, 4 / z);
+    this.bossT.setVisible(true).setText(b.cfg.name).setScale(1 / z).setResolution(cam.zoom).setPosition(v.x + v.width / 2, y + 14 / z);
+  }
+  updateGlobs(dt, time) {
+    const gl = this.globs; if (!gl || !gl.length) return; const S = G.S;
+    for (let i = gl.length - 1; i >= 0; i--) {
+      const o = gl[i]; o.g.x += o.vx * dt; o.g.y += o.vy * dt;
+      if (Math.hypot(o.g.x - S.pos.x, o.g.y - (S.pos.y - 14)) < 14) {
+        this.hitPlayer(o.sl, { ...o.cfg, damage: o.cfg.spit.damage, poison: o.cfg.spit.poison, lunge: null }); o.g.destroy(); gl.splice(i, 1); continue;
+      }
+      if (time > o.until || !this.free(o.g.x, o.g.y, 2, 2)) { o.g.destroy(); gl.splice(i, 1); }
+    }
+  }
+  updateBarrier(time) {
+    const b = this.barrier; if (!b) return;
+    if (time >= b.until) { b.ring.destroy(); this.barrier = null; return; }
+    if (time >= b.next) {
+      b.next = time + b.cfg.every * 1000; const S = G.S;
+      if (S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + b.cfg.heal); this.float(S.pos.x, S.pos.y - 44, '+' + b.cfg.heal, '#9fe0ff'); refreshHud(); }
+      for (const m of [...this.slimes]) if (m.hp > 0 && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) <= b.cfg.radius + 10) { m.by = null; this.float(m.x, m.y - 40, 'splash', '#9fe8ff'); this.hurtSlime(m, b.cfg.damage); }
+    }
+  }
+  touchMark(m) {
+    const sp = G.spell(m.spell), r = G.learnShrine(m.id);
+    this.cameras.main.flash(300, 160, 200, 255); this.tweens.add({ targets: m.glow, alpha: 1, scale: 1.6, duration: 700, yoyo: true });
+    if (r === 'ok') dialog([[m.name, `The mark on your hand warms and answers the stones. ${sp.name} is yours.`], ['', `${sp.blurb} Cast it with the flame button, or pick it with "use ${sp.id}" in your Terminal.`]]);
+    else dialog([[m.name, `The stones hum, quiet and patient. You already carry ${sp.name}.`]]);
+  }
+
+  // ---------- land plots ----------
+  drawPlots() {
+    const S = G.S, defs = G.D.land?.plots || [];
+    for (const o of this.plotObjs) o.destroy();
+    this.plotObjs = []; this.plotDoors = [];
+    const keep = (o) => { this.plotObjs.push(o); return o; };
+    for (const def of defs) {
+      const [x, y, w, h] = def.rect, own = S.land?.plots[def.id];
+      keep(this.add.image(x * T + 16, (y + h) * T + 34, own ? 'sign_own' : 'sign').setOrigin(0.5, 1).setDepth((y + h) * T + 34));
+      for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.solid[j * this.cols + i] = own?.done ? 1 : 0;
+      const g = keep(this.add.graphics().setDepth(y * T + 2));
+      if (own?.done) {
+        const bp = G.blueprint(own.bp), b = { id: 'plot_' + def.id, x, y, w, h, roof: bp.roof, door: [x + Math.floor(w / 2), y + h] };
+        makeBuilding(this, b);
+        keep(this.add.image(x * T - 4, y * T - 16, 'bld_' + b.id).setOrigin(0).setDepth((y + h) * T));
+        this.plotDoors.push({ id: b.id, door: b.door, kind: 'plot', plot: def.id });
+        continue;
+      }
+      const owned = !!own, col = owned ? 0xe8c15a : 0xcfd8e0;
+      g.lineStyle(2, col, owned ? 0.9 : 0.45).strokeRect(x * T + 2, y * T + 2, w * T - 4, h * T - 4);
+      for (const [px, py] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]) g.fillStyle(col, owned ? 1 : 0.7).fillRect(px * T - 3, py * T - 6, 6, 12);
+      if (own?.damaged || (def.damaged && !owned)) {   // collapsed hoist house: rubble and a broken beam
+        g.fillStyle(0x6a665e, 1); [[0.3, 0.4, 24, 14], [1.4, 0.8, 30, 16], [2.1, 1.6, 22, 12]].forEach(([a, b, ww, hh]) => g.fillRect((x + a) * T, (y + b) * T, ww, hh));
+        g.fillStyle(0x6a4a2c, 1).fillRect((x + 0.6) * T, (y + 1.9) * T, 70, 8);
+      }
+      if (own && own.stage >= 1) { g.fillStyle(0x8d8a80, 1).fillRect(x * T + 8, (y + h - 1) * T + 6, w * T - 16, T - 8); }
+      if (own && own.stage >= 2) { g.fillStyle(0x8f6740, 1); for (let i = 0; i <= w; i++) g.fillRect((x + i) * T - 3 + (i === w ? -6 : i === 0 ? 8 : 0), (y + 0.4) * T, 6, (h - 0.6) * T); }
+    }
+  }
+
+  // ---------- places ----------
+  checkPlaces() {
+    const S = G.S, tx = S.pos.x / T, ty = S.pos.y / T;
+    for (const pl of G.D.world.places || []) {
+      const [x0, y0, x1, y1] = pl.rect;
+      if (tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1 && G.discover(pl.id) && pl.id !== 'emberwell') toast(`Discovered: ${pl.name}`, 'gold big');
+    }
+    const k1 = G.k1Watch(); if (k1) toast(k1);
+    const hr = G.S.time.min / 60;
+    Music.follow({ place: G.placeNow(), night: hr >= 20 || hr < 5, sea: !!this.sailing, deep: !!this.sailing && this.nearKraken });
+    const fresh = G.lampLearn(); for (const m of fresh) { toast(`Lumen learned: ${m.name}`, 'gold big'); lumen(m.learn, 7000); }
+  }
+
+  talk(n) {
+    const m = G.meet(n.id);
+    if (m.first) toast(`MarkBook: you met ${n.name}`, 'gold');
+    if (m.gain) this.float(n.s.x, n.s.y - 44, `+${m.gain} ♥`, '#ff9db4');
+    if (n.rescue && G.rescueState(n.rescue)?.state === 'active') return this.rescueTalk(n);
+    const gv = G.RS().rescues.find(r => r.giver === n.id && r.source === 'noble');
+    if (gv && !G.rescueState(gv.id)) return dialog(gv.intro.map(l => { const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; }), () => { if (G.acceptRescue(gv.id)) { toast(`Rescue job: ${gv.title}`, 'gold big'); refreshQuest && refreshQuest(); } });
+    if (n.id === G.TL().npc && G.bondKind(n.id) === 'romance' && G.mansionOwned() && !G.spouse() && !n.wedAsked) return this.nissaWedding(n);   // v0.16.6
+    if (n.id === G.TL().npc && (G.dreamReady() || G.S.mansion?.stage === 2)) return this.nissaDream(n);   // v0.16.3: once romanced, her dream
+    { const hc = G.houseCats().find(c => c.owner === n.id); if (hc) return this.catOwnerTalk(n, hc); }   // v0.18.4: ask a cat's owner about adopting
+    if (n.id === G.CA().npc && G.bondKind(n.id) && this.cassTalk(n)) return;   // v0.16.4: his hunting lodge
+    if (n.id === G.TL().npc && !G.partyIds().includes(n.id)) return this.nissaTalk(n);
+    const fd = G.followerDef(n.id);
+    if (fd?.guildNudge && fd.guild && !G.S.guilds[fd.guild] && !n.nudged) { n.nudged = true; return dialog([[n.name, fd.guildNudge]]); }   // v0.14.7: they say it themselves
+    if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
+    if (G.bardDef(n.id) && (G.bardsOn() || G.bardDef(n.id).always) && !G.partyIds().includes(n.id)) return openBard(n.id);
+    if (G.partyIds().includes(n.id)) { const l = G.followerLine(n.id); if (l) return dialog([[n.name, l]]); }
+    const stage = G.npcStage(n);
+    if (stage) return dialog(G.stageLines(stage).map(l => [n.name, l]), () => { G.applyStage(stage, n); if (stage.toast) toast(stage.toast, 'gold big'); refreshHud(); });
+    if (n.quest === 'mark_remembers') return this.orenTalk(n);
+    if (n.quest && (G.S.quests[n.quest] || G.questAvailable(G.quest(n.quest)))) return this.questTalk(n);
+    const inv = G.investmentFor(n.id);
+    if (inv && G.invested(inv.id)) return dialog([[n.name, inv.later]]);
+    if (inv && !n.pitched) { n.pitched = true; return dialog(inv.pitch.map(l => [n.name, l]), () => openInvest(inv.id)); }
+    n.i = ((n.i ?? -1) + 1) % n.lines.length;
+    dialog([[n.name, n.lines[n.i]]], () => { if (n.id === 'bram' && !G.S.owns.brewery) openBrewery(); else if (inv) openInvest(inv.id); });
+  }
+
+  nissaWedding(n) {                                                       // v0.16.6: she proposes once the mansion is yours
+    const W = G.TL().wedding, name = n.name, L = a => a.map(l => [name, l]); n.wedAsked = true;
+    dialog(L(W.propose), () => choose(name, W.prompt, W.options, id => {
+      if (id === 'no') return dialog(L([W.no]));
+      G.marry(n.id); dialog(L(W.yes), () => { toast(W.toast, 'gold big'); refreshHud(); });
+    }));
+  }
+  nissaDream(n) {                                                         // v0.16.3: Nissa's dream, the Silver Mansion (a romance cutscene with choices)
+    const M = G.MN(), name = n.name, L = a => a.map(l => [name, l]), S = G.S, p = G.mansionDef();
+    const decide = () => choose(name, M.ask, M.options.map(o => ({ id: o.id, label: `${o.label} (${o.id === 'buy' ? p.price + ' gold' : o.text})` })), id => {
+      if (id === 'buy') { const r = G.mansionChoose('buy'); if (!r.ok) return dialog(L([M.buyShort])); return dialog(L(M.buyAfter), () => { toast('The Silver Mansion is yours', 'gold big'); refreshHud(); }); }
+      if (id === 'save') { G.mansionChoose('save'); return dialog(L(M.saveAfter), () => UI.openMansion()); }
+      dialog(L([M.laterAfter]));
+    });
+    if (S.mansion?.stage === 2) return dialog(L([M.fundsLine.replace('{funds}', G.mansionFunds()).replace('{price}', p.price)]), () => UI.openMansion());
+    if (S.mansion?.stage === 1) return dialog(L(['Have you thought about the Silver Mansion?']), decide);
+    dialog(L(M.dream), () => { G.dreamTold(); decide(); });
+  }
+  nissaTalk(n) {                                                          // v0.16.1: Nissa Tidelove, rescue mentor
+    const T = G.TL(), path = G.S.profile?.path, name = n.name;
+    const L = a => a.map(l => [name, l]);
+    if (!G.promised()) {
+      const intro = [...T.intro.any, ...(path === 'light' ? T.intro.light : path === 'dark' ? T.intro.dark : [])];
+      return dialog(L(intro), () => ask(name, T.ask, () => {
+        const r = G.promiseNissa(); dialog(L([T.yes]), () => { toast(`${r.weapon || 'A gift'} and ${r.gold} gold from Nissa`, 'gold big'); toast('Nissa can now join you (People > Followers)', 'gold'); refreshHud(); });
+      }, () => dialog(L([T.no]))));
+    }
+    const m = G.claimMilestone();
+    if (m) return dialog(L([m.text]), () => { toast(`${m.gold} gold${m.weaponName ? ' and the ' + m.weaponName : ''} from Nissa`, 'gold big'); refreshHud(); });
+    const tip = G.nissaTip();
+    if (!tip) return dialog(L([T.tipNone]));
+    ask(name, `${T.tipAsk}`, () => dialog(L([`${tip.text}`, `You will hear it from ${tip.where}.`])), () => dialog(L(T.after)), 'Tell me', 'Not now');
+  }
+  cassTalk(n) {                                                          // v0.16.4 the hunting lodge, v0.16.5 the wedding; true when he has something to say
+    const C = G.CA(), W = G.CS().wedding || {}, name = n.name, L = a => a.map(l => [name, l]);
+    if (G.cassState() < 2 && (G.lodgeOwned() || !n.lodgeAsked)) {
+      n.lodgeAsked = true; const done = G.cassClaim();
+      if (done) dialog(L(C.done), () => { toast(C.toast, 'gold big'); refreshHud(); });
+      else if (G.cassState() === 1) dialog(L([C.remind]));
+      else dialog(L(C.ask), () => choose(name, C.prompt, C.options, id => { if (id === 'later') return dialog(L([C.later])); G.cassAsk(id); dialog(L(C[id])); }));
+      return true;
+    }
+    if (G.bondKind(n.id) === 'romance' && !G.spouse() && !n.wedAsked) {
+      n.wedAsked = true;
+      if (!G.castleOwned()) { dialog(L(W.hint)); return true; }
+      dialog(L(W.propose), () => choose(name, W.prompt, W.options, id => {
+        if (id === 'no') return dialog(L([W.no]));
+        G.marry(n.id); dialog(L(W.yes), () => { toast(`${W.toast}. You are now ${G.dukeTitle()}`, 'gold big'); refreshHud(); });
+      }));
+      return true;
+    }
+    return false;
+  }
+  rescueTalk(n) {                                                         // v0.15.1: free the hostage, then choose what they become
+    const r = G.rescueDef(n.rescue), why = G.rescueWhy(r.id);
+    if (why) return dialog([[n.name, `Behind you! ${why}.`]]);
+    dialog((r.thanks || ['Thank you.']).map(l => [n.name, l]), () => UI.openRescue ? UI.openRescue(r.id) : null);
+  }
+
+  // One-conversation quests (kind: "talk"): the dialog plays, then the reward applies once.
+  questTalk(n) {
+    const q = G.quest(n.quest), st = G.S.quests[q.id];
+    if (st?.done) return dialog(q.done || [[n.name, n.lines?.[0] || '...']]);
+    dialog(q.steps[0].dialog, () => {
+      if (!G.completeQuest(q)) return;
+      toast(`Quest complete: ${q.title}`, 'gold big');
+      if (G.S.flags.lumenOrigin) lumen('So I was made by someone named Jon, and left behind. I wonder why I cannot remember it.', 8000);
+      toast('JumpDrive unlocked: Profile, Terminal, Phone, Companions', 'gold big');
+      refreshQuest(); refreshHud();
+    });
+  }
+
+  orenTalk() {
+    const q = G.quest('mark_remembers'), S = G.S, st = S.quests[q.id];
+    if (!st) return dialog(q.steps[0].dialog, () => { S.quests[q.id] = { step: 1, done: false }; G.logEvent('Quest started: ' + q.title); toast('New quest: ' + q.title, 'gold big'); refreshQuest(); });
+    if (st.done) return dialog([['Oren', 'Your mark is awake now. Use it well, House {house}.']]);
+    if (st.step === 1) return dialog(q.steps[1].wait);
+    if (st.step === 2) return dialog(q.steps[2].dialog, () => {
+      Object.entries(q.steps[2].take || {}).forEach(([k, v]) => G.take(k, v));
+      S.gold += q.reward.gold; S.familiar.form = q.reward.familiar; st.done = true; G.logEvent('Quest complete: ' + q.title);
+      toast(`Quest complete: ${q.title}. +${q.reward.gold} gold`, 'gold big');
+      lumen('I feel… brighter. Thank you for taking me there.');
+      G.checkDeeds(); refreshQuest(); refreshHud();
+    });
+  }
+
+  touchShrine() {
+    const q = G.quest('mark_remembers'), st = G.S.quests[q.id];
+    if (st && !st.done && st.step === 1) {
+      if (!G.isNight()) return dialog([['', 'The runes are cold. Maybe they wake after dark.']]);
+      this.tweens.add({ targets: this.rune, alpha: 1, scale: 1.4, duration: 900, yoyo: true });
+      return dialog(q.steps[1].dialog, () => {
+        Object.entries(q.steps[1].give || {}).forEach(([k, v]) => G.give(k, v));
+        st.step = 2; refreshQuest(); toast('Got: Shard of the First Mark', 'gold');
+      });
+    }
+    dialog([['', st?.done ? 'Among the hundreds of marks on the stones, yours glows faintly.' : 'Old stones carved with hundreds of marks. One of them looks a lot like yours.']]);
+  }
+
+  // ---------- followers: they trail you, two of them fight, and nobody can die ----------
+  // The point on your trail that is `dist` pixels of walking behind you.
+  // v0.12.7: your horse. Ride it for double speed; a kin horse trails you when you are on foot.
+  horseSprite() {
+    const A = G.D.sprites?.animals?.horse; if (!A) return null;
+    if (!this.horseS) {
+      this.faunaKeys ||= {}; const k = this.faunaKeys.horse ??= registerAnimal(this, 'horse', A); if (!k) return null;
+      this.horseS = this.add.sprite(S0().pos.x, S0().pos.y, k, 'idle_0').setOrigin(0.5, 0.9).setScale(A.size / A.px); this.horseS.play(k + ':idle'); this.horseS.hk = k; this.horseS.setVisible(false);
+    }
+    return this.horseS;
+  }
+  horseMenu() {                                                         // v0.18.0: the horse button: mount, dismount, or where to find one
+    const S = G.S, h = G.horse(); if (this.sailing) return toast('You cannot ride on a boat.');
+    if (!h) { const n = G.nearestPlace('hartfield_barn'); return dialog([['Horse', `You do not have a horse yet. ${n ? `${n.name} keeps them, ${n.tiles} steps ${n.dir === 'right here' ? 'from here' : 'to the ' + n.dir}. ` : ''}Stand by a horse there and press the action button to adopt one.`]]); }
+    const riding = !!S.mounts.riding, n = G.stableHorses().length;
+    choose(h.name, `${riding ? `You are riding ${h.name}.` : `${h.name} is ready.`} Horses owned: ${n}/${G.HORSE_CAP()}.`, [
+      { id: riding ? 'off' : 'on', label: riding ? 'Dismount' : 'Mount' }, { id: 'card', label: 'Horse settings' }, { id: 'x', label: 'Never mind' }],
+      id => { if (id === 'on' || id === 'off') this.toggleRide(); else if (id === 'card') openMenu('companions'); });
+  }
+  petMenu(kind) {                                                       // v0.18.4: the dog, cat and eagle buttons: call, wait, camp, house (+ eagle fish and scout)
+    const S = G.S, own = G.petList(kind), noun = kind, shopId = { dog: 'dog_shop', cat: 'cat_shop', eagle: 'bird_shop' }[kind];
+    if (!own.length) { const n = G.nearestPlace(shopId); return dialog([[noun[0].toUpperCase() + noun.slice(1), `You do not have a${kind === 'eagle' ? 'n' : ''} ${noun} yet. ${n ? `The ${n.name} is ${n.tiles} steps ${n.dir === 'right here' ? 'from here' : 'to the ' + n.dir}. ` : ''}${kind === 'dog' ? 'A castle also gives you a free dog. ' : kind === 'cat' ? 'Strays and house cats can be adopted too. ' : ''}`.trim()]]); }
+    const cur = G.petOutId(kind), opts = own.filter(id => id !== cur).map(id => ({ id: 'call:' + id, label: `Call ${G.petName(id)} (${G.petState(id)})` })), nm = cur && G.petName(cur);
+    if (cur) opts.push({ id: 'wait', label: `${nm}: wait here` }, { id: 'camp', label: `${nm}: back to camp` }, { id: 'house', label: `${nm}: send to a house` });
+    if (kind === 'eagle' && cur) opts.push({ id: 'fish', label: `${nm}: catch a fish` }, { id: 'scout', label: `${nm}: scout nearby` });
+    opts.push({ id: 'card', label: `${noun[0].toUpperCase() + noun.slice(1)} settings` }, { id: 'x', label: 'Never mind' });
+    choose(noun[0].toUpperCase() + noun.slice(1), `${cur ? `${nm} is with you.` : `No ${noun} is with you.`} ${noun[0].toUpperCase() + noun.slice(1)}s owned: ${own.length}/${G.PET_CAP}. Call one and it comes straight to you.`, opts, id => {
+      if (id.startsWith('call:')) { const d = id.slice(5); G.petCall(d); const sp = this.dogSprite(d); if (sp) { sp.setPosition(S.pos.x - 24, S.pos.y + 6); sp.gx = sp.gy = undefined; } toast(`${G.petName(d)} ${kind === 'eagle' ? 'swoops in' : 'comes running'}.`, 'good'); }
+      else if (id === 'wait') { const sp = this.dogSprite(cur), gy = sp?.gy ?? sp?.y ?? S.pos.y; G.petWait(kind, sp?.gx ?? sp?.x ?? S.pos.x, gy); toast(`${nm} will wait here.`, 'good'); }
+      else if (id === 'camp') { G.petCamp(cur); toast(`${nm} heads back to camp.`, 'good'); }
+      else if (id === 'fish') return this.eagleFish();
+      else if (id === 'scout') return this.eagleScout();
+      else if (id === 'house') { const hs = G.homesOwned(); if (!hs.length) return toast('You do not own a house to send a pet to yet.');
+        choose('Which house?', `Where should ${nm} stay?`, hs.map(p => ({ id: p.id, label: p.name || p.id })).concat([{ id: 'x', label: 'Never mind' }]), pid => { if (pid !== 'x' && G.dogSend(cur, pid)) toast(`${nm} waits by the house.`, 'good'); refreshHud(); }); return; }
+      else if (id === 'card') openMenu('companions');
+      refreshHud();
+    });
+  }
+  dogMenu() { this.petMenu('dog'); }
+  eagleWater() {                                                         // is there water close to the hero?
+    const R = G.PETS().eagle.fishRange, cx = Math.floor(G.S.pos.x / T), cy = Math.floor(G.S.pos.y / T);
+    for (let y = cy - R; y <= cy + R; y++) for (let x = cx - R; x <= cx + R; x++) if (x >= 0 && y >= 0 && x < this.cols && y < this.rows && this.water[y * this.cols + x] === 1) return true;
+    return false;
+  }
+  eagleFish() {
+    const r = G.eagleFish(this.eagleWater()); toast(r.msg, r.ok ? 'good' : ''); if (r.ok) { const sp = this.dogSprite(G.petOutId('eagle')); if (sp) { sp.scoutUntil = this.time.now + 2400; sp.scoutDir = 0; sp.fishing = true; } refreshHud(); }
+  }
+  eagleScout() {
+    const bad = G.eagleSurveyReady(); if (bad) return toast(bad);
+    const id = G.petOutId('eagle'), sp = this.dogSprite(id), R = G.PETS().eagle.surveyRadius, S = G.S, px = S.pos.x / T, py = S.pos.y / T;
+    const seen = [...G.D.world.buildings.map(b => ({ name: b.name, x: b.x + b.w / 2, y: b.y + b.h / 2 })), ...(G.D.world.pois || []).map(q => ({ name: q.name || q.id, x: q.x, y: q.y })), ...this.stray.map(c => ({ name: 'a cat named ' + c.def.name, x: c.def.x, y: c.def.y }))]
+      .map(o => ({ ...o, d: Math.hypot(o.x - px, o.y - py) })).filter(o => o.d <= R && o.d > 3 && o.name).sort((a, b2) => a.d - b2.d).slice(0, 5);
+    G.eagleSurveyDone(); if (sp) { sp.scoutUntil = this.time.now + 3800; sp.scoutDir = Math.random() * 6.28; }
+    const dir = o => { const dx = o.x - px, dy = o.y - py; return (dy < -Math.abs(dx) * .5 ? 'north' : dy > Math.abs(dx) * .5 ? 'south' : '') + (dx > Math.abs(dy) * .5 ? 'east' : dx < -Math.abs(dy) * .5 ? 'west' : ''); };
+    this.time.delayedCall(3600, () => dialog([[G.petName(id), seen.length ? 'I flew a loop. I can see: ' + seen.map(o => `${o.name}, ${Math.round(o.d)} steps ${dir(o)}`).join('; ') + '.' : 'I flew a loop and saw nothing but open country.']]));
+  }
+  toggleRide() {
+    const S = G.S;
+    if (!G.horse()) return toast('You have no horse yet. Adopt one at Hartfield Ranch.');
+    if (this.sailing) return toast('You cannot ride on a boat.');
+    const on = G.setRiding(!S.mounts.riding); if (on) { const h = this.horseSprite(); if (h) h.setPosition(S.pos.x, S.pos.y); }
+    toast(on ? `You mount ${G.horse().name}. Double speed.` : `You step down from ${G.horse().name}.`, 'good'); refreshHud();
+  }
+  updateHorse(time) {
+    const S = G.S, h = G.horse(); if (!h) { if (this.horseS) this.horseS.setVisible(false); return; }
+    const sp = this.horseSprite(); if (!sp) return;
+    const riding = S.mounts.riding && !this.sailing, kin = G.horseKin();
+    if (riding) { sp.setPosition(S.pos.x, S.pos.y).setDepth(S.pos.y).setVisible(true); this.horseFace(sp, this.moving); }
+    else if (kin && !this.sailing) {
+      const p = this.trailAt((G.partyIds().length + 1.4) * G.followerGap()), dx = p.x - sp.x, dy = p.y + 6 - sp.y, d = Math.hypot(dx, dy), dt = Math.min(0.05, (time - (this.lastHt || time)) / 1000); this.lastHt = time;
+      const m = d > 5 ? Math.min(d, Math.min(128 * 2.1, d * 7) * dt) : 0; if (d > 400) sp.setPosition(S.pos.x, S.pos.y); else if (m) sp.setPosition(sp.x + dx / d * m, sp.y + dy / d * m);
+      sp.setDepth(sp.y).setVisible(true); if (m) sp.setFlipX(dx * -1 < 0); this.horseFace(sp, !!m);
+    } else sp.setVisible(false);
+  }
+  dogSprite(id) {                                                         // v0.16.5: a companion dog, one sprite per breed
+    this.dogS ||= {}; const A = G.D.sprites?.animals?.[id]; if (!A) return null;
+    if (!this.dogS[id]) {
+      this.faunaKeys ||= {}; const k = this.faunaKeys[id] ??= registerAnimal(this, id, A); if (!k) return null;
+      const sp = this.add.sprite(G.S.pos.x, G.S.pos.y, k, 'idle_0').setOrigin(0.5, 0.9).setScale(A.size / A.px); sp.play(k + ':idle'); sp.hk = k; sp.setVisible(false); this.dogS[id] = sp;
+    }
+    return this.dogS[id];
+  }
+  // v0.18.0: where a pet may stand near a plot: open ground one tile in front of the building, never on the sign or under the roof
+  homeSpots(def) {
+    const [x, y, w, h] = def.rect, out = [], cx = x + w / 2, seen = new Set();
+    const add = (tx, ty) => { const k = tx + ',' + ty; if (seen.has(k)) return; seen.add(k);
+      if (tx >= x && tx < x + w && ty >= y && ty < y + h) return;                        // under the building
+      if (ty === y + h && tx >= x - 1 && tx <= x + 1) return;                            // the sign and its neighbours
+      if (this.free(tx * T + 16, ty * T + 20)) out.push({ x: tx * T + 16, y: ty * T + 20 }); };
+    const cols = []; for (let tx = x - 2; tx <= x + w + 1; tx++) cols.push(tx); cols.sort((a, b) => Math.abs(a + 0.5 - cx) - Math.abs(b + 0.5 - cx));
+    for (const ty of [y + h + 1, y + h + 2]) for (const tx of cols) add(tx, ty);
+    for (const tx of cols) add(tx, y + h);
+    return out;
+  }
+  safeSpot(px, py) {                                                      // nudge a waiting pet off any sign or building
+    const tx = Math.floor(px / T), ty = Math.floor(py / T);
+    for (const d of G.D.land?.plots || []) { const [x, y, w, h] = d.rect;
+      if ((tx >= x - 1 && tx <= x + w && ty >= y && ty <= y + h) && ((tx >= x && tx < x + w && ty < y + h) || (ty === y + h && tx <= x + 1))) { const sp = this.homeSpots(d); if (sp.length) return sp.reduce((a, b) => Math.hypot(a.x - px, a.y - py) < Math.hypot(b.x - px, b.y - py) ? a : b); } }
+    return { x: px, y: py };
+  }
+  updateHomeDogs(time) {                                                  // v0.17.1: dogs you sent to a house wait by its door
+    const list = G.dogsAtHome(), S = G.S; const per = {};
+    for (const { id, plot } of list) {
+      const def = G.plotDef(plot); if (!def) continue; const sp = this.dogSprite(id); if (!sp) continue;
+      const i = per[plot] = (per[plot] ?? -1) + 1, spots = (this.homeSpotsCache ||= {})[plot] ||= this.homeSpots(def), pt = spots[i % Math.max(1, spots.length)] || { x: (def.rect[0] + def.rect[2] / 2) * T, y: (def.rect[1] + def.rect[3] + 1) * T + 20 }, tx = pt.x, ty = pt.y;
+      if (Math.hypot(tx - S.pos.x, ty - S.pos.y) > 900) { sp.setVisible(false); continue; }
+      if (!sp.homed) { sp.setPosition(tx, ty); sp.homed = true; }
+      sp.setPosition(tx, ty + Math.sin(time / 600 + i) * 1.5).setDepth(ty).setVisible(true); sp.setFlipX(i % 2 === 0);
+      if (sp.anims?.currentAnim?.key !== sp.hk + ':idle') sp.play(sp.hk + ':idle', true);
+    }
+    for (const [id, sp] of Object.entries(this.dogS || {})) if (!G.dogHome(id)) sp.homed = false;
+    for (const w of G.dogsWaiting()) {                                        // v0.18.0: a dog told to wait stays put until you call
+      const sp = this.dogSprite(w.id); if (!sp) continue;
+      if (Math.hypot(w.x - S.pos.x, w.y - S.pos.y) > 900) { sp.setVisible(false); continue; }
+      const kk = w.x + ',' + w.y; if (sp.safeKey !== kk) { sp.safeKey = kk; sp.safeAt = this.safeSpot(w.x, w.y); } const q = sp.safeAt; sp.setPosition(q.x, q.y).setDepth(q.y).setVisible(true); if (sp.anims?.currentAnim?.key !== sp.hk + ':idle') sp.play(sp.hk + ':idle', true);
+    }
+  }
+  updatePets(time) {                                                       // v0.18.4: the cat (lazy, 20% scrappy) and the eagle (flies, 60% fierce)
+    if (this.sailing) return; const S = G.S, P = G.PETS();
+    for (const k of ['cat', 'eagle']) {
+      const id = G.petOutId(k); if (!id) continue; const sp = this.dogSprite(id); if (!sp) continue; const cfg = P[k];
+      if (sp.gx === undefined) { sp.gx = sp.visible ? sp.x : S.pos.x - 26; sp.gy = sp.visible ? sp.y : S.pos.y + 10; }
+      const dt = Math.min(0.05, (time - (sp.lt || time)) / 1000); sp.lt = time;
+      if (Math.hypot(S.pos.x - sp.gx, S.pos.y - sp.gy) > 520) { sp.gx = S.pos.x; sp.gy = S.pos.y; }
+      if (time > (sp.decideAt || 0)) { sp.decideAt = time + 3500; sp.engage = Math.random() < P.aggro[k]; }    // how often it joins a fight
+      let tgt = null, tx, ty, mode = 'follow', bd = cfg.huntRange;
+      if (sp.scoutUntil > this.time.now) { const a = sp.scoutDir || 0; tx = S.pos.x + Math.cos(a) * (sp.fishing ? 0 : 240); ty = S.pos.y + Math.sin(a) * (sp.fishing ? 0 : 240); mode = 'scout'; if (sp.fishing) { tx = S.pos.x + 30; ty = S.pos.y; } } else {
+        sp.fishing = false;
+        if (sp.engage) {
+          for (const sl of this.slimes) { if (sl.hp <= 0) continue; const d = Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y); if (d < bd) { bd = d; tgt = sl; } }
+          if (tgt) mode = 'slime'; else if (k === 'eagle') { for (const a of this.fauna) { if (a.def.tend || a.hp <= 0) continue; const d = Math.hypot(a.x - S.pos.x, a.y - S.pos.y); if (d < bd) { bd = d; tgt = a; } } if (tgt) mode = 'game'; }
+        }
+        if (tgt) { tx = tgt.x; ty = tgt.y; } else { const p = this.trailAt((G.partyIds().length + (k === 'cat' ? 3.4 : 3)) * G.followerGap()); tx = p.x + (k === 'cat' ? -12 : 14); ty = p.y + (k === 'cat' ? 10 : -6); }
+      }
+      const dx = tx - sp.gx, dy = ty - sp.gy, d = Math.hypot(dx, dy), stop = mode === 'follow' ? (k === 'cat' ? 18 : 10) : 22; let moved = false;
+      if (d > stop) { const sp2 = SPEED * (k === 'eagle' ? 1.7 : mode === 'follow' ? 1.05 : 1.5), m = Math.min(d, Math.min(sp2, d * 6) * dt); sp.gx += dx / d * m; sp.gy += dy / d * m; moved = true; if (Math.abs(dx) > 2) sp.setFlipX(dx > 0); }
+      const hover = k === 'eagle' ? cfg.hover + Math.sin(time / 260) * 4 : 0;
+      sp.setPosition(sp.gx, sp.gy - hover).setDepth(sp.gy + (k === 'eagle' ? 120 : 0)).setVisible(true); this.horseFace(sp, moved || k === 'eagle');
+      if (k === 'cat' && !moved && !tgt) sp.setScale(sp.scaleX, (G.D.sprites.animals[id].size / G.D.sprites.animals[id].px) * (0.97 + Math.sin(time / 700) * .02));
+      if (d <= stop && tgt && time >= (sp.hitAt || 0)) {
+        sp.hitAt = time + cfg.everyMs; this.tweens.add({ targets: sp, y: sp.y - 5, duration: 80, yoyo: true });
+        if (mode === 'slime') { tgt.by = null; this.hurtSlime(tgt, cfg.hit); } else {
+          tgt.hp -= cfg.hit; this.float(tgt.x, tgt.y - 30, '-' + cfg.hit, '#fff'); tgt.s.setTintFill(0xffffff); this.time.delayedCall(90, () => tgt.s.active && tgt.s.clearTint());
+          if (tgt.hp <= 0) { const i = this.fauna.indexOf(tgt); if (i >= 0) this.fauna.splice(i, 1); this.tweens.add({ targets: tgt.s, alpha: 0, scaleY: 0.2, duration: 240, onComplete: () => tgt.s.destroy() }); const drops = G.huntDrops(tgt.kind); this.float(tgt.x, tgt.y - 44, drops.map(q => `+${q.n} ${G.item(q.item).name}`).join(', ') || 'nothing', '#ffe08a'); refreshHud(); }
+        }
+      }
+    }
+  }
+  strayCat(c) {                                                            // a stray or house cat in the world (one sprite per cat)
+    this.catS ||= {}; if (this.catS[c.id]) return this.catS[c.id]; const A = G.D.sprites?.animals?.[c.breed]; if (!A) return null;
+    this.faunaKeys ||= {}; const k = this.faunaKeys[c.breed] ??= registerAnimal(this, c.breed, A); if (!k) return null;
+    const sp = this.add.sprite(c.x * T + 16, c.y * T + 24, k, 'idle_0').setOrigin(0.5, 0.9).setScale(A.size / A.px); sp.play(k + ':idle'); sp.hk = k; sp.setDepth(c.y * T + 24); sp.setFlipX(c.x % 2 === 0); return (this.catS[c.id] = sp);
+  }
+  updateStrays(time) {
+    const S = G.S; this.stray = [];
+    for (const [list, house] of [[G.strays(), false], [G.houseCats(), true]]) for (const c of list) {
+      const sp = this.strayCat(c); if (!sp) continue; const near = Math.hypot(c.x * T + 16 - S.pos.x, c.y * T + 24 - S.pos.y) < 900;
+      sp.setVisible(near); if (near) this.stray.push({ def: c, house, sp });
+    }
+    for (const [id, sp] of Object.entries(this.catS || {})) if (S.pets.adopted[id]) sp.setVisible(false);
+  }
+  catTalk(c, house) {                                                      // pet a stray or house cat, or take a stray home
+    const L = G.PETS().lines, opts = [{ id: 'pet', label: 'Pet' }].concat(house ? [] : [{ id: 'adopt', label: 'Take home' }], [{ id: 'x', label: 'Leave' }]);
+    choose(c.name, c.line, opts, id => {
+      if (id === 'pet') { toast(G.catPet(c), 'good'); this.float(c.x * T + 16, c.y * T - 20, '♥', '#ff9db4'); if (house && (G.S.pets.petted[c.id] || 0) === (G.PETS().petNeed || 3)) this.tip('cat_' + c.id, `${c.name} trusts you now. Ask the owner about adopting.`); }
+      else if (id === 'adopt') { const r = G.catAdopt(c, false); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); }
+    });
+  }
+  catOwnerTalk(n, c) {
+    const L = G.PETS().lines; dialog([[n.name, n.lines?.[0] || 'Hello.']], () => choose(n.name, `Would you like to adopt ${c.name}?`, [{ id: 'ask', label: `Ask to adopt ${c.name}` }, { id: 'x', label: 'Not now' }], id => { if (id !== 'ask') return; const r = G.catAdopt(c, true); dialog([[n.name, r.msg]]); if (r.ok) refreshHud(); }));
+  }
+  updateDog(time) {                                                        // follows you, fights slimes, hunts wild animals and fetches drops
+    const S = G.S, b = G.dogOut(); for (const [id, s] of Object.entries(this.dogS || {})) if ((!b || id !== b.id) && !G.petOutIds().includes(id) && !G.dogHome(id) && !G.dogSpot(id)) s.setVisible(false);
+    if (!b || this.sailing) return; const sp = this.dogSprite(b.id); if (!sp) return;
+    const cfg = G.CS().dogs, dt = Math.min(0.05, (time - (this.lastDt || time)) / 1000); this.lastDt = time;
+    if (!sp.visible) sp.setPosition(S.pos.x - 20, S.pos.y + 6);
+    if (Math.hypot(S.pos.x - sp.x, S.pos.y - sp.y) > 420) sp.setPosition(S.pos.x, S.pos.y);
+    let tx, ty, mode = 'follow', tgt = null;
+    const dr = this.drop;
+    if (dr && Math.hypot(dr.x - sp.x, dr.y - sp.y) < cfg.fetchRange) { tx = dr.x; ty = dr.y; mode = 'fetch'; }
+    else {
+      let bd = cfg.huntRange;
+      for (const sl of this.slimes) { if (sl.hp <= 0) continue; const d = Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y); if (d < bd) { bd = d; tgt = sl; } }
+      if (tgt) mode = 'slime'; else {
+        for (const a of this.fauna) { if (a.def.tend || a.hp <= 0) continue; const d = Math.hypot(a.x - S.pos.x, a.y - S.pos.y); if (d < bd) { bd = d; tgt = a; } }
+        if (tgt) mode = 'game';
+      }
+      if (tgt) { tx = tgt.x; ty = tgt.y; }
+    }
+    if (mode === 'follow') { const p = this.trailAt((G.partyIds().length + 2.2) * G.followerGap()); tx = p.x + 10; ty = p.y + 8; }
+    const dx = tx - sp.x, dy = ty - sp.y, d = Math.hypot(dx, dy), stop = mode === 'fetch' ? 10 : mode === 'follow' ? 8 : 22;
+    let moved = false;
+    if (d > stop) { const m = Math.min(d, Math.min(SPEED * (mode === 'follow' ? 1.25 : 1.7), d * 7) * dt); sp.x += dx / d * m; sp.y += dy / d * m; moved = true; if (Math.abs(dx) > 2) sp.setFlipX(dx > 0); }
+    sp.setDepth(sp.y).setVisible(true); this.horseFace(sp, moved);
+    if (d > stop) return;
+    if (mode === 'fetch') {
+      const r = G.claimLoot(dr.loot); this.clearDrop(); toast(`${G.dogName(b.id)} fetched: ${r.label}`, 'good'); this.float(sp.x, sp.y - 44, r.label, '#ffe08a'); refreshHud();
+    } else if (tgt && time >= (sp.hitAt || 0)) {
+      sp.hitAt = time + cfg.everyMs; this.tweens.add({ targets: sp, y: sp.y - 5, duration: 80, yoyo: true });
+      if (mode === 'slime') { tgt.by = null; this.hurtSlime(tgt, cfg.hit); } else {
+        tgt.hp -= cfg.hit; this.float(tgt.x, tgt.y - 30, '-' + cfg.hit, '#fff'); tgt.s.setTintFill(0xffffff); this.time.delayedCall(90, () => tgt.s.active && tgt.s.clearTint());
+        if (tgt.hp <= 0) {
+          const i = this.fauna.indexOf(tgt); if (i >= 0) this.fauna.splice(i, 1);
+          this.tweens.add({ targets: tgt.s, alpha: 0, scaleY: 0.2, duration: 240, onComplete: () => tgt.s.destroy() });
+          const drops = G.huntDrops(tgt.kind); this.float(tgt.x, tgt.y - 44, drops.map(q => `+${q.n} ${G.item(q.item).name}`).join(', ') || 'nothing', '#ffe08a'); refreshHud();
+        }
+      }
+    }
+  }
+  horseFace(sp, moving) {
+    const k = sp.hk + ':' + (moving ? 'walk' : 'idle'); if (sp.anims?.currentAnim?.key !== k) sp.play(k, true);
+    if (sp.visible && this.moving) { const vx = (this.keys.D.isDown || this.keys.RIGHT.isDown ? 1 : 0) - (this.keys.A.isDown || this.keys.LEFT.isDown ? 1 : 0) + UI.joy.x; if (Math.abs(vx) > 0.1) sp.setFlipX(vx > 0); }
+  }
+  trailAt(dist) {
+    const tr = this.trail; let rem = dist;
+    for (let i = tr.length - 1; i > 0; i--) {
+      const a = tr[i], b = tr[i - 1], seg = Math.hypot(a.x - b.x, a.y - b.y);
+      if (rem <= seg) { const f = seg ? rem / seg : 0; return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f }; }
+      rem -= seg;
+    }
+    return tr[0] || { x: G.S.pos.x, y: G.S.pos.y };
+  }
+  updateFollowers(time) {
+    const S = G.S, tr = this.trail, last = tr[tr.length - 1], dt = Math.min(0.05, (time - (this.lastFt || time)) / 1000); this.lastFt = time;
+    if (!last || Math.hypot(S.pos.x - last.x, S.pos.y - last.y) >= 5) { tr.push({ x: S.pos.x, y: S.pos.y }); if (tr.length > 160) tr.shift(); }
+    const party = G.partyIds();
+    for (const n of this.npcs) {
+      const def = G.followerDef(n.id); if (!def) continue;
+      const idx = party.indexOf(n.id);
+      if (idx >= 0) {
+        n.fstate = 'party';
+        if (this.sailing) {                                                      // they ride along in the boat
+          n.fx = S.pos.x + (idx - 1) * 12; n.fy = S.pos.y + 2 + (idx % 2) * 3; n.walking = 0;
+          n.s.setPosition(n.fx, n.fy - 10 + Math.sin(time / 420 + idx) * 1.5).setDepth(S.pos.y + 1 + idx).setVisible(true);
+          if (n.wpn) n.wpn.setPosition(n.s.x + 15, n.s.y - 6).setDepth(n.s.y + 1).setVisible(true);
+          if (def.role === 'combat') this.followerFight(n, def, time);
+          continue;
+        }
+        if (n.fx === undefined || n.fstate0 !== 'party') { n.fx = n.s.x; n.fy = n.s.y; }
+        n.fstate0 = 'party';
+        const p = this.trailAt((idx + 1) * G.followerGap(n.id)), dx = p.x - n.fx, dy = p.y + 4 - n.fy, d = Math.hypot(dx, dy);
+        if (d > 300) { n.fx = p.x; n.fy = p.y + 4; }                            // far behind (a load or a long sleep): rejoin at once
+        else if (d > 5) {                                                       // a deadband and a speed cap, so they glide instead of jittering
+          const m = Math.min(d, Math.min(SPEED * 1.15, d * 7) * dt);
+          n.fx += dx / d * m; n.fy += dy / d * m; n.walking = time;
+          if (Math.abs(dx) > 2) n.s.setFlipX(dx < 0);
+        }
+        const bob = n.walking && time - n.walking < 120 ? Math.abs(Math.sin(time / 90)) * 2 : 0;
+        if (n.downUntil && (time > n.downUntil || G.townOfTile(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)))) { n.downUntil = 0; this.float(n.s.x, n.s.y - 50, 'back on their feet', '#9be39b'); }
+        const shown = G.compShown(n.id); n.s.setPosition(n.fx, n.fy - bob).setDepth(n.fy).setVisible(shown).setAlpha(n.downUntil ? 0.45 : 1);
+        if (n.wpn) n.wpn.setPosition(n.s.x + (n.s.flipX ? -15 : 15), n.s.y - 6).setDepth(n.s.y + 1).setVisible(shown).setFlipX(n.s.flipX);
+        if (def.role === 'combat') this.followerFight(n, def, time);
+        if (def.heal) this.followerHeal(n, def, time);
+        this.followerBanter(n, def, time);
+      } else {
+        n.fstate0 = '';
+        const wait = G.waitingAt(n.id), want = wait ? 'wait:' + wait : 'home';
+        if (n.fstate !== want) {
+          n.fstate = want; const spot = wait ? G.waitingSpot(n.id) : null;
+          const x = spot ? spot[0] * T + 16 : n.x * T + 16, y = spot ? spot[1] * T + 28 : n.y * T + 28;   // a lost property sends them home
+          n.s.setPosition(x, y).setDepth(y); if (n.wpn) n.wpn.setPosition(x + 15, y - 6).setDepth(y + 1);
+          if (!spot) this.updateQuestNpcs(); else n.s.setVisible(true);
+        }
+        if (n.wpn) n.wpn.setVisible(n.s.visible);
+      }
+    }
+  }
+  followerKnock() {                                                  // jungle hits can knock out a fighter or medic; they never die
+    const K = G.D.followers.jungleKnock || { chance: 0.18, ms: 90000 };
+    if (Math.random() > K.chance) return;
+    const pool = this.npcs.filter(n => G.partyIds().includes(n.id) && ['combat', 'medic'].includes(G.followerDef(n.id)?.role) && !n.downUntil);
+    const n = pool[Math.floor(Math.random() * pool.length)]; if (!n) return;
+    n.downUntil = this.time.now + K.ms; this.float(n.s.x, n.s.y - 50, 'knocked out', '#ffb3a6');
+    if (!G.S.tips.knockWarn) { G.S.tips.knockWarn = 1; lumen(`${n.name.split(' ')[0]} is knocked out. They never die: they get up at a camp, hut or town, or after a while.`, 7000); }
+  }
+  followerHeal(n, def, time) {
+    if (n.downUntil) return;                                       // a medic patches you up now and then and clears poison
+    if (time < (n.healAt || 0)) return;
+    const S = G.S; if (S.hp >= S.maxHp && !(S.status?.poison > 0)) return;
+    n.healAt = time + def.heal.everyMs;
+    if (S.status?.poison > 0) { G.curePoison(); this.float(n.s.x, n.s.y - 50, 'cured', '#9be39b'); }
+    if (S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + def.heal.amount); this.float(n.s.x, n.s.y - 50, `+${def.heal.amount} hp`, '#9be39b'); refreshHud(); }
+  }
+  followerFight(n, def, time) {
+    if (n.downUntil || time < (n.hitAt || 0)) return;
+    const fw = G.followerWeapon(n.id); let best = null, bd = fw?.ranged ? Math.min(190, fw.reach) : 90;   // v0.16.2: an archer reaches farther
+    for (const sl of this.slimes) { if (sl.hp <= 0) continue; const d = Math.hypot(sl.x - n.s.x, sl.y - n.s.y); if (d < bd) { bd = d; best = sl; } }
+    if (!best) return;
+    n.hitAt = time + def.everyMs * (fw?.ranged ? 1.2 : 1);
+    if (fw?.ranged) { const c = this.add.circle(n.s.x, n.s.y - 14, 3.5, Phaser.Display.Color.HexStringToColor(fw.color || '#ffffff').color).setDepth(7000); this.tweens.add({ targets: c, x: best.x, y: best.y - 10, duration: 120, onComplete: () => c.destroy() }); }
+    best.by = null;                                                // a follower's kill is not yours
+    const h = G.followerDamage(n.id); this.hurtSlime(best, h.dmg);
+    if (h.crit) this.float(n.s.x, n.s.y - 50, 'crit!', '#ffd36a');
+    if (def.twin && best.hp > 0) this.time.delayedCall(120, () => { if (best.hp > 0) this.hurtSlime(best, G.followerDamage(n.id).dmg); });
+    this.tweens.add({ targets: n.s, y: n.s.y - 4, duration: 80, yoyo: true });
+    this.tweens.add({ targets: n.s, angle: n.s.flipX ? -9 : 9, duration: 90, yoyo: true });   // a quick lunge instead of a floating blade
+  }
+  // Followers chatter now and then with lines of their own (8 from the start, 4 more with kinship, 6 more with romance).
+  followerBanter(n, def, time) {
+    const [lo, hi] = G.D.followers.banterEveryMs || [60000, 110000];
+    if (!n.nextBanter) n.nextBanter = time + lo + Math.random() * (hi - lo);
+    if (time < n.nextBanter || G.S.flags.noBanter || G.followerTalk(n.id) !== 'often') return;
+    n.nextBanter = time + lo + Math.random() * (hi - lo);
+    const line = G.followerLine(n.id); if (!line) return;
+    const t = this.add.text(n.s.x, n.s.y - 58, line, { fontFamily: 'Alegreya Sans, sans-serif', fontSize: '13px', fontStyle: '700', color: '#fff', backgroundColor: '#0d1310e6', padding: { x: 7, y: 4 }, wordWrap: { width: 200 }, align: 'center' }).setOrigin(0.5, 1).setDepth(9000);
+    (this.bubbles ||= []).push({ t, n });
+    this.tweens.add({ targets: t, alpha: { from: 1, to: 0 }, delay: 3600, duration: 900, onComplete: () => { t.destroy(); this.bubbles = this.bubbles.filter(x => x.t !== t); } });
+  }
+  // Orrin and Ines speak up now and then. One line per trigger, ever.
+  followerAdvice() {
+    if (G.followerTalk() !== 'often') return;
+    const S = G.S, place = G.placeNow();
+    for (const id of G.partyIds()) {
+      const def = G.followerDef(id);
+      for (const a of def.advice || []) {
+        const key = `adv_${id}_${a.on}_${a.place || ''}`;
+        if (S.tips[key]) continue;
+        const hit = a.on === 'night' ? G.darkness() > 0.6 : a.on === 'plots' ? G.plotsHere().length > 0 : a.on === 'place' ? place === a.place : false;
+        if (hit) { S.tips[key] = 1; toast(`${G.npcInfo(id).name.split(' ')[0]}: ${a.text}`, 'good'); return; }
+      }
+    }
+  }
+  updateCaches() {
+    const S = G.S;
+    for (const c of this.caches || []) {
+      const f = G.D.followers?.followers.find(f => f.quest?.cache === c.id), st = f && S.followers.quests[f.quest.id];
+      c.s.setVisible(!!st && st.step === 1);
+    }
+  }
+  searchCache(c) {
+    const q = G.findCache(c.id); if (!q) return;
+    this.float(c.x * T + 16, c.y * T, q.itemName, '#ffd36a');
+    toast(q.found, 'good big'); c.s.setVisible(false); refreshHud();
+  }
+  // Dance: a short shared hop. Safe and quiet only: nothing hostile near, and your partner is close. It earns nothing, so it cannot be farmed.
+  dance(id) {
+    const S = G.S, n = this.npcs.find(x => x.id === id), def = G.followerDef(id);
+    if (!n || !G.isActive(id)) return 'They must be with you to dance.';
+    if (this.slimes.some(sl => sl.hp > 0 && Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) < 220)) return 'Not with something hostile this close.';
+    if (Math.hypot(n.s.x - S.pos.x, n.s.y - S.pos.y) > 150) return 'They are too far away. Wait for them to catch up.';
+    if (this.danceUntil > this.time.now) return 'You are already dancing.';
+    const ms = G.D.followers.dance.ms; this.danceUntil = this.time.now + ms;
+    for (const o of [this.player, n.s]) this.tweens.add({ targets: o, y: o.y - 6, duration: 180, yoyo: true, repeat: Math.floor(ms / 360) - 1 });
+    this.float(S.pos.x, S.pos.y - 52, '♪', '#ffe08a'); this.float(n.s.x, n.s.y - 52, '♪', '#ffb4d0');
+    this.time.delayedCall(ms * 0.5, () => { this.float(S.pos.x + 8, S.pos.y - 60, '♪', '#ffe08a'); this.float(n.s.x - 8, n.s.y - 60, '♪', '#ffb4d0'); });
+    toast(G.D.followers.dance.lines[Math.floor(Math.random() * G.D.followers.dance.lines.length)].replace('{name}', n.name.split(' ')[0]), 'good');
+    return '';
+  }
+  // A cutscene: the screen dims, a title card, the lines, and back. It is only dialog, so it is safe to replay.
+  cutscene(cs) {
+    closeSheet(); const cam = this.cameras.main;
+    cam.fadeOut(500, 0, 0, 0);
+    cam.once('camerafadeoutcomplete', () => {
+      cam.fadeIn(800, 0, 0, 0);
+      dialog([['', cs.title], ...cs.lines.map(([s, tx]) => [s, tx])], () => { for (let i = 0; i < 3; i++) this.time.delayedCall(i * 160, () => this.float(G.S.pos.x + (i - 1) * 16, G.S.pos.y - 50, '♥', '#ff9db4')); });
+    });
+  }
+
+  sleep(full) {
+    const S = G.S; if (full) this.markSleepSpot();
+    const mins = full ? ((6 * 60 - S.time.min + 1440) % 1440 || 1440) : 60;
+    const before = S.biz.brewery.ale, gold = S.gold;
+    this.cameras.main.fadeOut(350, 0, 0, 0);
+    this.cameras.main.once('camerafadeoutcomplete', () => {
+      G.markResting(full); G.advance(mins); G.markResting(false); S.hp = S.maxHp; G.logEvent(full ? `Slept until morning (day ${S.time.day})` : 'Rested for an hour'); G.autosave();
+      refreshHud(); this.cameras.main.fadeIn(500, 0, 0, 0);
+      const made = S.biz.brewery.ale - before, earned = S.gold - gold;
+      toast(full ? `Day ${S.time.day}. You wake rested.` : 'You rest for an hour.', 'good');
+      if (S.owns.brewery && (made > 0 || earned > 0)) toast(earned > 0 ? `Overnight: your brewery earned ${earned} gold.` : `Overnight: ${made} ale brewed.`, 'gold big');
+    });
+  }
+
+  // ---------- world reacting ----------
+  // Quest givers appear once their quest is available (Oren, then Georgy).
+  updateQuestNpcs() {
+    for (const n of this.npcs) {
+      if (n.needsFlag) { if (!G.partyIds().includes(n.id)) n.s.setVisible(!!G.S.flags[n.needsFlag]); continue; }   // v0.14.2: the Salt-Knight appears on the docks once he has pledged
+      if (n.rescue) { n.s.setVisible(G.rescueHostageVisible(n.rescue)); continue; }   // v0.15.1: hostages stand at their site while the job is open
+      if (!n.quest) continue;
+      const q = G.quest(n.quest), S = G.S;
+      const open = !!S.quests[q.id] || G.questAvailable(q);
+      const show = n.quest === 'mark_remembers' ? open : true;     // v0.13.3: everyone else is always in the world, so no route skips a character (their quest still waits its turn)
+      if (show && !n.s.visible) { n.s.setAlpha(0); this.tweens.add({ targets: n.s, alpha: 1, duration: 800 }); }
+      n.s.setVisible(show);
+      if (open && !S.quests[q.id]) {
+        if (q.kind === 'talk') { S.quests[q.id] = { step: 0, done: false }; G.logEvent('Quest started: ' + q.title); refreshQuest(); }
+        this.tip(n.id, q.hint);
+      }
+    }
+  }
+  checkTips() {
+    const S = G.S;
+    if (G.darkness() > 0.6) this.tip('night');
+    if (!S.owns.brewery && S.gold >= G.D.biz.brewery.cost) this.tip('brewery');
+    if (S.hp < 6 && this.time.now - this.lowHpAt > 20000) { this.lowHpAt = this.time.now; lumen(G.D.familiar.tips.lowhp); }
+  }
+  onEvent(type, info) {
+    const S = G.S;
+    if (type === 'land' || type === 'load') this.drawPlots();
+    if (type === 'rescue') this.updateQuestNpcs();
+    if (type === 'followers' || type === 'load') { this.updateCaches(); this.updateQuestNpcs(); }
+    if (type === 'levelup') { const s = G.D.skills.skills.find(x => x.id === info.id); toast(`${s.name} level ${info.level}`, 'gold big'); this.updateQuestNpcs(); }
+    if (type === 'deed') {
+      toast(`Crest Box: ${info.name} earned`, 'gold big');
+      lumen(`${info.text} Look in your Crest Box.`);
+      refreshHud();
+    }
+    if (type === 'crest-award' && !info.deed) toast(`Crest Box: ${info.name} earned`, 'gold big');
+    if (type === 'manager') toast(info.keep >= 0 ? `Dawn report: you kept ${info.keep} gold from the brewery.` : `Dawn report: the brewery restocked grain for ${-info.keep} gold.`, 'gold big');
+    if (type === 'invest') toast(`Dawn: your investments paid ${info.gold} gold.`, 'gold big');
+    if (type === 'contract') toast(`Dawn: Hilde paid ${info.gold} gold for ${info.ale} ale.`, 'gold big');
+    if (type === 'quest-done') this.updateQuestNpcs();
+    if (type === 'look') this.applyLook();
+    if (type === 'lumenform') this.syncLumen();
+    if (type === 'spell') toast(`Spell learned: ${G.spell(info.id).name}. Cast with ${C.keyLabel(G.S.controls.keys.magic) || 'the flame button'} or the flame button.`, 'gold big');
+    if (type === 'day') { toast(`Day ${S.time.day}`, ''); this.updateQuestNpcs(); }
+  }
+
+  updateDark() {
+    const inD = G.inDungeon(), dk = inD ? Math.max(G.darkness(), 0.9) : G.darkness(), cam = this.cameras.main, v = cam.worldView, pf = G.S.prefs;
+    this.lamps.forEach(l => l.setAlpha(dk * 0.9));
+    this.fires.forEach(f => f.glow.setAlpha(0.55 + dk * 0.35 + Math.sin(this.time.now / 120) * 0.05));
+    const q = G.S.quests.mark_remembers;
+    this.rune.setAlpha(q && !q.done && q.step === 1 ? dk * 0.9 : this.rune.alpha * 0.98);
+    const lampOn = G.lampLight() > 0;
+    this.lumenOrb.setAlpha(!G.compShown('lumen') ? 0 : lampOn ? 0.55 + dk * 0.45 : 0.18); this.lumenCore.setAlpha(!G.compShown('lumen') ? 0 : lampOn ? 1 : 0.35);
+    if (dk < 0.02) { this.dark.setVisible(false); this.darkKey = ''; if (this.lampGlow) this.lampGlow.setVisible(false); return; }
+    const k = this.darkScale;                                          // the overlay is drawn at 1/2 size to save memory when the RAM saver is on
+    this.dark.setVisible(true).setPosition(v.x - 32, v.y - 32);
+    if (pf.batterySaver) {                                             // battery saver:
+      if (this.lampGlow) this.lampGlow.setVisible(false);                   // one flat shade, no light cut-outs, redrawn only when the darkness changes
+      const key = dk.toFixed(2); if (key !== this.darkKey) { this.darkKey = key; this.dark.clear().fill(0x080c1e, 0.55 * dk); }
+      return;
+    }
+    const r = G.lampLight();
+    if (G.lampStyle() === 'simple') {                                  // plain style: a flat shade and one soft glow on you, no cut-outs (the steadiest option)
+      const key = dk.toFixed(2); if (key !== this.darkKey) { this.darkKey = key; this.dark.clear().fill(0x080c1e, 0.6 * dk); }
+      const g = this.lampGlow ||= this.add.image(0, 0, 'light').setBlendMode('ADD').setTint(0xffd98a).setDepth(8001);
+      g.setVisible(r > 0).setPosition(G.S.pos.x, G.S.pos.y - 14).setScale(r * 2 / 256).setAlpha(0.55 * dk);
+      return;
+    }
+    if (this.lampGlow) this.lampGlow.setVisible(false);
+    this.darkKey = '';
+    this.dark.clear().fill(0x080c1e, 0.8 * dk);
+    const k2 = this.darkScale;
+    if (G.lampStyle() === 'classic') {                                  // v0.13.3: the original v0.1 / v0.2 night light, one soft cut-out per light (the default)
+      const Lc = (x, y, rad) => { if (x + rad < v.x || x - rad > v.right || y + rad < v.y || y - rad > v.bottom) return; this.lightImg.setScale(rad * 2 / 256 * k2); this.dark.erase(this.lightImg, (x - v.x + 32) * k2, (y - v.y + 32) * k2); };
+      if (r > 0) Lc(this.lumenOrb.x, this.lumenOrb.y + 20, r);
+      Lc(G.S.pos.x, G.S.pos.y - 10, r > 0 ? r * 0.7 : 46);
+      for (const [x, y] of G.D.world.lamps) Lc(x * T + 16, y * T + 10, 90);
+      for (const f of this.fires) Lc(f.x, f.y + 4, 150);
+      if (inD) for (const l of this.dun.lights) Lc(l.x, l.y, 120);
+      if (this.rune.alpha > 0.05) Lc(this.rune.x, this.rune.y, 110 * this.rune.alpha);
+      return;
+    }
+    let n = 0;                                                          // all lights are erased in ONE draw call (a pool of light images), and lights off screen are skipped
+    const L = (x, y, rad) => {
+      if (x + rad < v.x || x - rad > v.right || y + rad < v.y || y - rad > v.bottom || n >= this.lightPool.length) return;
+      this.lightPool[n++].setPosition((x - v.x + 32) * k, (y - v.y + 32) * k).setScale(rad * 2 / 256 * k);
+    };
+    if (r > 0) L(G.S.pos.x, G.S.pos.y - 14, r);                          // the lamp lights YOU, so it never drifts off to the side
+    L(G.S.pos.x, G.S.pos.y - 10, 46);                                    // always a tiny glow of your own
+    for (const [x, y] of G.D.world.lamps) L(x * T + 16, y * T + 10, 90);
+    for (const f of this.fires) L(f.x, f.y + 4, 150);
+    if (inD) for (const l of this.dun.lights) L(l.x, l.y, 120);
+    if (this.rune.alpha > 0.05) L(this.rune.x, this.rune.y, 110 * this.rune.alpha);
+    this.lightList.length = n; for (let i = 0; i < n; i++) this.lightList[i] = this.lightPool[i];
+    if (n) this.dark.erase(this.lightList, 0, 0);
+  }
+}

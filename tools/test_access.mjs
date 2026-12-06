@@ -13,7 +13,7 @@ G.setState(G.newState('T', 'H', crest)); const S = G.S;
 
 // every shop that is not a forge or a smith lets you buy something
 const forgeLike = new Set(G.D.world.buildings.filter(b => b.kind === 'blacksmith').map(b => b.id));
-for (const [id, cfg] of Object.entries(G.D.biz.shops)) if (!forgeLike.has(id) && !/forge|smithy|armor|weapons/.test(id)) assert.ok(cfg.sells.length || cfg.rooms || cfg.kitchen || cfg.dogs, id + ' sells nothing');
+for (const [id, cfg] of Object.entries(G.D.biz.shops)) if (!forgeLike.has(id) && !/forge|smithy|armor|weapons/.test(id)) assert.ok(cfg.sells.length || cfg.rooms || cfg.kitchen || cfg.dogs || cfg.pets, id + ' sells nothing');
 for (const id of ['bakery', 'kingsreach_market', 'saltby_fish']) assert.ok(G.D.biz.shops[id].sells.length, id + ' has goods');
 
 // Georgy's quest can start by day 2 or skill 3 even if Oren was never met

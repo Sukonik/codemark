@@ -1414,6 +1414,22 @@
    "buys": [],
    "sells": [],
    "dogs": true
+  },
+  "cat_shop": {
+   "keeper": "Marlow, the cat keeper (DRAFT)",
+   "proposed": true,
+   "greeting": "Every cat here chose to be here. Some chose you already. Take your time.",
+   "buys": [],
+   "sells": [],
+   "pets": "cat"
+  },
+  "bird_shop": {
+   "keeper": "Perrin, the falconer (DRAFT)",
+   "proposed": true,
+   "greeting": "Eagles do not belong to anyone. These ones simply agreed to fly with you. Mind the gloves.",
+   "buys": [],
+   "sells": [],
+   "pets": "eagle"
   }
  },
  "investments": [

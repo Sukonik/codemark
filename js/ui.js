@@ -131,7 +131,7 @@ export function startHud() {
   $('btnWeapon').onclick = () => openWheel();
   document.querySelectorAll('[data-qi]').forEach(b => { b.onclick = () => openMenu(b.dataset.qi); });   // v0.12.7: backpack, weapons, magic
   $('btnRide').onclick = () => (UI.onHorse || UI.onRide)();
-  $('btnDog').onclick = () => UI.onDog && UI.onDog();
+  $('btnDog').onclick = () => UI.onDog && UI.onDog(); $('btnCat').onclick = () => UI.onCat && UI.onCat(); $('btnEagle').onclick = () => UI.onEagle && UI.onEagle();
   if (!window.__spellTimer) window.__spellTimer = setInterval(() => { if (G.S && !$('hud').hidden) { refreshSpellBar(); refreshCastBtn(); } }, 300);
   G.on(t => { if (t === 'spell' || t === 'load') refreshSpellBar(); });
   $('sheetClose').onclick = closeSheet;
@@ -150,7 +150,7 @@ export function refreshHud() {
   $('btnTerm').hidden = $('btnPhone').hidden = !G.hasJumpDrive();   // the JumpDrive wakes both
   refreshWeaponIcon();
   { const r = $('btnRide'); if (r) { r.hidden = false; r.classList.toggle('on', !!G.S.mounts?.riding); r.setAttribute('aria-pressed', !!G.S.mounts?.riding); }
-    const d = $('btnDog'); if (d) { d.hidden = false; d.classList.toggle('on', !!G.S.castle?.dog); } }
+    for (const [k, id] of [['dog', 'btnDog'], ['cat', 'btnCat'], ['eagle', 'btnEagle']]) { const d = $(id); if (d) { d.hidden = G.S.pets?.buttons?.[k] === false || (k !== 'dog' && !G.S.pets?.buttons?.[k]); d.classList.toggle('on', !!G.petOutId(k)); } } }
   refreshClock();
   refreshMana();
   refreshQuest();
@@ -575,19 +575,29 @@ function bindFollowers(body) {
   };
 }
 
-function renderCompanions() { return petCards() + (G.hasJumpDrive() ? renderLumenCompanions() : '<p class="note">Lumen and your other light companions appear here once you have a JumpDrive.</p>'); }
-// v0.18.0: horse and dog cards: only the one in use shows, with how many you own
-function petCards() {
-  const S = G.S, h = G.horse(), cfg = G.horseCfg(), did = G.dogActive(), b = did ? G.breedDef(did) : null;
-  const nh = G.stableHorses().length, nd = G.petsOwned(), st = did ? G.dogState(did) : '', pf = S.pets.dungeon;
-  const horse = `<h3 class="section">Horse <small>${nh}/${G.HORSE_CAP()} owned</small></h3>${h ? `<ul class="list"><li class="row"><span class="grow"><b>${esc(h.name)}</b><small>${S.mounts.riding ? 'Riding' : G.horseKin() ? 'Follows you' : 'Needs more bond to follow'} · bond ${h.bond}/100</small></span><button data-pc="ride">${S.mounts.riding ? 'Dismount' : 'Mount'}</button></li></ul>
+let compSel = null;
+const EMO = { lumen: '💡', horse: '🐎', dog: '🐕', cat: '🐈', eagle: '🦅' };
+function renderCompanions() {
+  const S = G.S, jd = G.hasJumpDrive(), sel = compSel || (jd ? 'lumen' : 'horse'), cnt = { horse: `${G.stableHorses().length}/${G.HORSE_CAP()}`, dog: `${G.petList('dog').length}/${G.PET_CAP}`, cat: `${G.petList('cat').length}/${G.PET_CAP}`, eagle: `${G.petList('eagle').length}/${G.PET_CAP}` };
+  const badge = (k, name, c) => `<button class="comp-badge ${sel === k ? 'on' : ''}" data-comp="${k}" aria-pressed="${sel === k}" aria-label="${name}"><span class="circ"><span class="emo" aria-hidden="true">${EMO[k]}</span></span><small>${name}${c ? ' ' + c : ''}</small></button>`;
+  const badges = `<div class="comp-badges">${jd ? badge('lumen', S.familiar.name || 'Lumen', '') : ''}${badge('horse', 'Horse', cnt.horse)}${badge('dog', 'Dog', cnt.dog)}${badge('cat', 'Cat', cnt.cat)}${badge('eagle', 'Eagle', cnt.eagle)}</div><p class="note">Pets kept in all: ${G.petsOwned()}/${G.PET_CAP} (dogs, cats and eagles share the limit).</p>`;
+  return badges + (sel === 'lumen' && jd ? renderLumenCompanions() : sel === 'horse' ? horseCard() : petCard(sel === 'lumen' ? 'dog' : sel));
+}
+function horseCard() {
+  const S = G.S, h = G.horse(), nh = G.stableHorses().length;
+  return `<h3 class="section">Horse <small>${nh}/${G.HORSE_CAP()} owned</small></h3>${h ? `<ul class="list"><li class="row"><span class="grow"><b>${esc(h.name)}</b><small>${S.mounts.riding ? 'Riding' : G.horseKin() ? 'Follows you' : 'Needs more bond to follow'} · bond ${h.bond}/100</small></span><button data-pc="ride">${S.mounts.riding ? 'Dismount' : 'Mount'}</button></li></ul>
       <form class="r-card" data-pc-form="horse"><label>Name <input class="r-input" id="pcHorse" maxlength="16" value="${esc(h.name)}"></label> <button class="ghost" type="submit">Rename</button></form>` : '<p class="empty">No horse yet. Hartfield Ranch has them.</p>'}`;
-  const dog = `<h3 class="section">Dog <small>${nd}/${G.PET_CAP} owned</small></h3>${b ? `<ul class="list"><li class="row"><span class="grow"><b>${esc(G.dogName(did))}</b><small>${esc(b.name)} · ${st}</small></span></li></ul>
-      <p><button class="${st === 'with you' ? 'primary' : 'ghost'}" data-pc="call">Call</button> <button class="ghost" data-pc="wait" ${st === 'with you' ? '' : 'disabled'}>Wait here</button> <button class="ghost" data-pc="camp" ${st === 'at camp' ? 'disabled' : ''}>Send to camp</button></p>
+}
+function petCard(kind) {
+  const S = G.S, id = G.petActive(kind), d = id && G.petDef(id), st = id ? G.petState(id) : '', pf = S.pets.dungeon, cap = G.PET_CAP, P = G.PETS();
+  const noun = kind[0].toUpperCase() + kind.slice(1), aggro = Math.round((P.aggro?.[kind] ?? 1) * 100), on = S.pets.buttons?.[kind] !== false && (kind === 'dog' || S.pets.buttons?.[kind]);
+  const extra = kind === 'eagle' ? ' Eagles catch fish for you when you are near water and scout the area, then come back.' : kind === 'cat' ? ' Cats are the quietest company. Strays and house cats around town can be adopted.' : ' Dogs fetch drops and hunt for you.';
+  return `<h3 class="section">${noun} <small>${G.petList(kind).length}/${cap} owned</small></h3>${id ? `<ul class="list"><li class="row"><span class="grow"><b>${esc(G.petName(id))}</b><small>${esc(d.name)} · ${st}</small></span></li></ul>
+      <p><button class="${st === 'with you' ? 'primary' : 'ghost'}" data-pc="call" data-k="${kind}">Call</button> <button class="ghost" data-pc="wait" data-k="${kind}" ${st === 'with you' ? '' : 'disabled'}>Wait here</button> <button class="ghost" data-pc="camp" data-k="${kind}" ${st === 'at camp' ? 'disabled' : ''}>Send to camp</button>${kind === 'eagle' ? ` <button class="ghost" data-pc="fish">Catch a fish</button> <button class="ghost" data-pc="scout">Scout</button>` : ''}</p>
       <p><b>When you enter a dungeon</b><br><button class="${pf === 'wait' ? 'primary' : 'ghost'}" data-pc="dun" data-v="wait" aria-pressed="${pf === 'wait'}">Wait at the entrance</button> <button class="${pf === 'along' ? 'primary' : 'ghost'}" data-pc="dun" data-v="along" aria-pressed="${pf === 'along'}">Come along</button></p>
-      <form class="r-card" data-pc-form="dog"><label>Name <input class="r-input" id="pcDog" maxlength="16" value="${esc(G.dogName(did))}"></label> <button class="ghost" type="submit">Rename</button></form>
-      <p class="note">Dogs go for every enemy and fetch drops. You can keep ${G.PET_CAP} pets in all, one travelling at a time. The dog button on the screen calls them any time.</p>` : '<p class="empty">No dog yet. The Dog Shop in Aldermark sells them, and a castle gives you one.</p>'}`;
-  return horse + dog;
+      <form class="r-card" data-pc-form="${kind}"><label>Name <input class="r-input" id="pcName" maxlength="16" value="${esc(G.petName(id))}"></label> <button class="ghost" type="submit">Rename</button></form>
+      <p class="note">Joins a fight about ${aggro} percent of the time.${extra} The ${kind} travels one at a time. Call it from the ${noun} button on the screen any time.</p>` : `<p class="empty">No ${kind} yet. ${kind === 'dog' ? 'The Dog Shop in Aldermark sells them, and a castle gives you one.' : kind === 'cat' ? 'The Cat Shop sells them, and strays can be adopted.' : 'The Bird Shop sells them.'}</p>`}
+    <p><button class="${on ? 'primary' : 'ghost'}" data-pc="btn" data-k="${kind}" aria-pressed="${!!on}">${on ? `${noun} button on the screen: on (tap to hide)` : `${noun} button on the screen: off (tap to show)`}</button></p>`;
 }
 function renderLumenCompanions() {
   const S = G.S, F = G.D.familiar, form = F.forms?.[S.familiar.form];
@@ -629,10 +639,12 @@ function bindLamp(body) {
     refreshMusicPad(); renderSheet(); };
 }
 function bindCompanions(body) {
-  body.onsubmit = e => { e.preventDefault(); const k = e.target.dataset.pcForm; if (k === 'horse' && G.renameHorse($('pcHorse').value)) toast('Renamed.', 'good'); if (k === 'dog' && G.renameDog(G.dogActive(), $('pcDog').value)) toast('Renamed.', 'good'); renderSheet(); };
-  body.onclick = e => { const pc = e.target.closest('[data-pc]'); if (pc) { const a = pc.dataset.pc, S = G.S;
-      if (a === 'ride') UI.onRide && UI.onRide(); else if (a === 'call') { G.dogCall(G.dogActive()); toast(`${G.dogName(G.dogActive())} comes running.`, 'good'); }
-      else if (a === 'wait') { const p = UI.dogPos ? UI.dogPos() : S.pos; G.dogWait(p.x, p.y); } else if (a === 'camp') G.dogCamp(G.dogActive()); else if (a === 'dun') G.setDungeonPref(pc.dataset.v);
+  body.onsubmit = e => { e.preventDefault(); const k = e.target.dataset.pcForm; if (k === 'horse') { if (G.renameHorse($('pcHorse').value)) toast('Renamed.', 'good'); } else if (G.renamePet(G.petActive(k), $('pcName').value)) toast('Renamed.', 'good'); renderSheet(); };
+  body.onclick = e => { const cb = e.target.closest('[data-comp]'); if (cb) { compSel = cb.dataset.comp; return renderSheet(); }
+    const pc = e.target.closest('[data-pc]'); if (pc) { const a = pc.dataset.pc, k = pc.dataset.k || 'dog', S = G.S, id = G.petActive(k);
+      if (a === 'ride') UI.onRide && UI.onRide(); else if (a === 'call') { G.petCall(id); toast(`${G.petName(id)} ${k === 'eagle' ? 'swoops in' : 'comes running'}.`, 'good'); }
+      else if (a === 'wait') { const p = UI.dogPos ? UI.dogPos(k) : S.pos; G.petWait(k, p.x, p.y); } else if (a === 'camp') G.petCamp(id); else if (a === 'dun') G.setDungeonPref(pc.dataset.v);
+      else if (a === 'btn') G.setPetButton(k, !(S.pets.buttons?.[k])); else if (a === 'fish') { closeSheet(); return UI.eagleFish && UI.eagleFish(); } else if (a === 'scout') { closeSheet(); return UI.eagleScout && UI.eagleScout(); }
       refreshHud(); return renderSheet(); }
  const cs = e.target.closest('[data-cs]'); if (cs) { G.setCompanion(cs.dataset.id, cs.dataset.cs, cs.dataset.cs === 'show' ? cs.dataset.v === '1' : cs.dataset.v); return renderSheet(); }
     const b = e.target.closest('[data-lamp]'); if (!b) return;
@@ -1106,6 +1118,7 @@ function bindSave() {
 export function openShop(kind) {
   const cfg = G.D.biz.shops[kind];
   if (cfg.dogs) return openDogShop(kind);
+  if (cfg.pets) return openPetShop(kind, cfg.pets);
   const b = G.D.world.buildings.find(x => x.id === kind);
   openSheet(b.name, [{
     id: 'shop', label: 'Trade',
@@ -1446,6 +1459,20 @@ function dogsTab(forSale, atShop = false) {
 export function openDogShop(kind) {
   const b = G.D.world.buildings.find(x => x.id === kind);
   openSheet(b.name, [dogsTab(() => true, true)]);
+}
+// v0.18.4: the Cat Shop and the Bird Shop (cats and eagles share the 4-pet limit with dogs)
+export function openPetShop(id, kind) {
+  const b = G.D.world.buildings.find(x => x.id === id), cfg = G.D.biz.shops[id], noun = kind === 'eagle' ? 'eagle' : 'cat';
+  openSheet(b.name, [{
+    id: 'ps', label: kind === 'eagle' ? 'Eagles' : 'Cats',
+    render: () => {
+      const S = G.S, own = G.petList(kind), sale = G.petDefs(kind).filter(d => !own.includes(d.id));
+      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><p>Pets kept: ${G.petsOwned()}/${G.PET_CAP} (dogs, cats and eagles share the limit). One ${noun} travels with you at a time.</p>
+        <h3 class="section">Your ${noun}s</h3><ul class="list">${own.map(i => { const d = G.petDef(i); return `<li class="row"><span class="grow"><b>${esc(G.petName(i))}</b><small>${esc(d.name)} · ${G.petState(i)}</small></span></li>`; }).join('') || '<li class="empty">None yet.</li>'}</ul>
+        <h3 class="section">For sale</h3><ul class="list">${sale.map(d => `<li class="row"><span class="grow"><b>${esc(d.name)}</b><small>${esc(d.blurb)}</small></span><button data-buy="${d.id}" ${S.gold >= d.price ? '' : 'disabled'}>${d.price} gold</button></li>`).join('') || '<li class="empty">You have them all.</li>'}</ul><p class="note" id="psNote"></p>`;
+    },
+    bind: body => { body.onclick = e => { const bt = e.target.closest('[data-buy]'); if (!bt) return; const r = G.petBuy(kind, bt.dataset.buy); renderSheet(); const n = $('psNote'); if (n) n.textContent = r.msg; refreshHud(); }; },
+  }]);
 }
 // v0.16.6: the Silver Shop wardrobe: choose a piece and its design, wear it, and it shows on your hero
 function wardrobeTab() {

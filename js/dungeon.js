@@ -51,14 +51,14 @@ export function useDungeonTarget(sc, t) {
   const S = G.S;
   if (t.kind === 'dungeon') {
     const d = t.ref, b = G.bossOf(d.id); if (!G.dungeonDef(d.id)) return;
-    if (S.castle.dog && S.pets.dungeon === 'wait') { const dp = UI.dogPos && UI.dogPos(); G.dogWait(dp ? dp.x : S.pos.x, dp ? dp.y : S.pos.y, true); }
+    if (S.pets.dungeon === 'wait') for (const k of ['dog', 'cat', 'eagle']) if (G.petOutId(k)) { const dp = UI.dogPos && UI.dogPos(k); G.petWait(k, dp ? dp.x : S.pos.x, dp ? dp.y : S.pos.y, true); }
     S.pos.x = d.enter[0] * T + 16; S.pos.y = d.enter[1] * T + 4; S.dungeons.entered[d.id] = true;
     sc.cameras.main.flash(250, 10, 8, 6); sc.trail.length = 0; sc.refollow(); G.logEvent(`Entered ${d.name}`);
     toast(d.name, 'gold big'); if (b && G.bossReady(b.id)) lumen('Something big lives at the far end. Ordinary hits will barely scratch it. Look for a weak point.', 8000);
     G.autosave();
   } else if (t.kind === 'dungeonExit') {
     const d = t.ref; removeBoss(sc);
-    for (const w of G.dogsWaiting()) if (w.auto) { G.dogCall(w.id); const sp = sc.dogSprite(w.id); if (sp) sp.setPosition(d.entrance[0] * T + 16, (d.entrance[1] + 2) * T); }
+    for (const w of G.petsWaiting()) if (w.auto) { G.petCall(w.id); const sp = sc.dogSprite(w.id); if (sp) sp.setPosition(d.entrance[0] * T + 16, (d.entrance[1] + 2) * T); }
     S.pos.x = d.entrance[0] * T + 16; S.pos.y = (d.entrance[1] + 2) * T; sc.cameras.main.flash(250, 240, 230, 200); sc.trail.length = 0; sc.refollow(); G.autosave();
   } else if (t.kind === 'valve') {
     if (sc.time.now < sc.dun.coolUntil) return toast('The lava is already cooled.');

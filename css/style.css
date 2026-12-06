@@ -292,3 +292,11 @@ html[data-ui="desktop"] #hud,html[data-ui="large"] #hud,html[data-ui="tv"] #hud{
 
 /* v0.18.3: the four pet buttons use the 🐎 🐕 🐈 🦅 glyphs as white silhouettes; dog, cat and eagle use their own emoji the same way (no redrawn art) */
 .quick-icons .qi .emo{font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:24px;line-height:1;filter:brightness(0) invert(1);opacity:.95}
+
+/* v0.18.4: Companions badges: round dark buttons with a white silhouette, like the follower portraits */
+.comp-badges{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
+.comp-badge{display:grid;justify-items:center;gap:4px;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;min-width:64px}
+.comp-badge .circ{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#0d1310;border:2px solid #ffffff33;box-shadow:0 2px 0 #0008}
+.comp-badge .emo{font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:26px;line-height:1;filter:brightness(0) invert(1);opacity:.95}
+.comp-badge.on .circ{border-color:var(--gold);background:#1c2a20}
+.comp-badge small{font-size:.72rem;opacity:.9}

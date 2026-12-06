@@ -188,8 +188,8 @@ export class WorldScene extends Phaser.Scene {
     UI.cast = id => this.castSpell(id).lines;
     UI.onRide = () => this.toggleRide();
     UI.onHorse = () => this.horseMenu();
-    UI.onDog = () => this.dogMenu();
-    UI.dogPos = () => { const sp = G.S.castle.dog && this.dogSprite(G.S.castle.dog); return sp ? { x: sp.x, y: sp.y } : { x: G.S.pos.x, y: G.S.pos.y }; };
+    UI.onDog = () => this.petMenu('dog'); UI.onCat = () => this.petMenu('cat'); UI.onEagle = () => this.petMenu('eagle'); UI.eagleFish = () => this.eagleFish(); UI.eagleScout = () => this.eagleScout();
+    UI.dogPos = k => { const id = G.petOutId(k || 'dog'), sp = id && this.dogSprite(id); return sp ? { x: sp.gx ?? sp.x, y: sp.gy ?? sp.y } : { x: G.S.pos.x, y: G.S.pos.y }; };
     UI.handlers.onSleep = full => this.sleep(full);
     UI.handlers.onDock = dock => openDock(dock, { fish: () => { this.fishUntil = this.time.now + 90000; this.fish(); }, sail: d => this.startSail(d) });
     UI.handlers.onDance = id => this.dance(id);
@@ -370,7 +370,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateResources(time);
     this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); updateDungeons(this, time, delta);
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
-    this.updateFollowers(time); this.updateHorse(time); this.updateDog(time); this.updateHomeDogs(time);
+    this.updateFollowers(time); this.updateHorse(time); this.updateDog(time); this.updatePets(time); this.updateStrays(time); this.updateHomeDogs(time);
     this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.syncSprites(time);
     this.updateDark();
@@ -760,6 +760,7 @@ export class WorldScene extends Phaser.Scene {
     // Strangers must be met up close (TALK_FIRST). Once they are in your MarkBook the normal range applies (TALK_MET).
     const party = G.partyIds();   // followers trail you, so they never block a door, a sign or a tree
     if (!best) for (const n of this.npcs) if (n.s.visible && !party.includes(n.id)) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), S.markbook.met[n.id] ? TALK_MET : TALK_FIRST);
+    for (const c of this.stray || []) consider({ kind: 'cat', ref: c, label: 'Pet' }, dist(c.def.x * T + 16, c.def.y * T + 24), 44);
     for (const c of this.caches) if (c.s.visible) consider({ kind: 'cache', ref: c, label: 'Search' }, dist(c.x * T + 16, c.y * T + 16), 46);
     for (const n of this.npcs) if (n.s.visible && !S.markbook.met[n.id] && dist(n.s.x, n.s.y) < 110) this.tip('stranger', 'Someone new. Walk right up to them to say hello.');
     if (!best) dungeonTargets(this, consider, dist);
@@ -797,6 +798,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'slime') { this.cooldown = G.equippedWeapon().cooldown; return this.swing2(t.ref); }
     if (t.kind === 'fauna') return this.useFauna(t.ref);
     if (t.kind === 'chest') return this.openChest(t.ref);
+    if (t.kind === 'cat') return this.catTalk(t.ref.def, t.ref.house);
     if (t.kind === 'cache') return this.searchCache(t.ref);
     if (t.kind === 'res') return this.gather(t.ref);
     if (t.kind === 'npc') return this.talk(t.ref);
@@ -1252,6 +1254,7 @@ export class WorldScene extends Phaser.Scene {
     if (gv && !G.rescueState(gv.id)) return dialog(gv.intro.map(l => { const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; }), () => { if (G.acceptRescue(gv.id)) { toast(`Rescue job: ${gv.title}`, 'gold big'); refreshQuest && refreshQuest(); } });
     if (n.id === G.TL().npc && G.bondKind(n.id) === 'romance' && G.mansionOwned() && !G.spouse() && !n.wedAsked) return this.nissaWedding(n);   // v0.16.6
     if (n.id === G.TL().npc && (G.dreamReady() || G.S.mansion?.stage === 2)) return this.nissaDream(n);   // v0.16.3: once romanced, her dream
+    { const hc = G.houseCats().find(c => c.owner === n.id); if (hc) return this.catOwnerTalk(n, hc); }   // v0.18.4: ask a cat's owner about adopting
     if (n.id === G.CA().npc && G.bondKind(n.id) && this.cassTalk(n)) return;   // v0.16.4: his hunting lodge
     if (n.id === G.TL().npc && !G.partyIds().includes(n.id)) return this.nissaTalk(n);
     const fd = G.followerDef(n.id);
@@ -1388,21 +1391,42 @@ export class WorldScene extends Phaser.Scene {
       { id: riding ? 'off' : 'on', label: riding ? 'Dismount' : 'Mount' }, { id: 'card', label: 'Horse settings' }, { id: 'x', label: 'Never mind' }],
       id => { if (id === 'on' || id === 'off') this.toggleRide(); else if (id === 'card') openMenu('companions'); });
   }
-  dogMenu() {                                                           // v0.18.0: the dog button: call, wait, send to camp or a house
-    const S = G.S, own = S.castle.dogs || [];
-    if (!own.length) { const n = G.nearestPlace('dog_shop'); return dialog([['Dogs', `You do not have a dog yet. ${n ? `The ${n.name} is ${n.tiles} steps ${n.dir === 'right here' ? 'from here' : 'to the ' + n.dir}. ` : ''}A castle also gives you a free dog.`]]); }
-    const cur = S.castle.dog, opts = own.filter(id => id !== cur).map(id => ({ id: 'call:' + id, label: `Call ${G.dogName(id)} (${G.dogState(id)})` }));
-    if (cur) opts.push({ id: 'wait', label: `${G.dogName(cur)}: wait here` }, { id: 'camp', label: `${G.dogName(cur)}: back to camp` }, { id: 'house', label: `${G.dogName(cur)}: send to a house` });
-    opts.push({ id: 'card', label: 'Dog settings' }, { id: 'x', label: 'Never mind' });
-    choose('Dogs', `${cur ? `${G.dogName(cur)} is with you.` : 'No dog is with you.'} Dogs owned: ${own.length}/${G.PET_CAP}. Call a dog and it comes straight to you.`, opts, id => {
-      if (id.startsWith('call:')) { const d = id.slice(5); G.dogCall(d); const sp = this.dogSprite(d); if (sp) sp.setPosition(S.pos.x - 24, S.pos.y + 6); toast(`${G.dogName(d)} comes running.`, 'good'); }
-      else if (id === 'wait') { const sp = this.dogSprite(cur); G.dogWait(sp?.x ?? S.pos.x, sp?.y ?? S.pos.y); toast(`${G.dogName(cur)} will wait here.`, 'good'); }
-      else if (id === 'camp') { G.dogCamp(cur); toast(`${G.dogName(cur)} heads back to camp.`, 'good'); }
-      else if (id === 'house') { const hs = G.homesOwned(); if (!hs.length) return toast('You do not own a house to send a dog to yet.');
-        choose('Which house?', `Where should ${G.dogName(cur)} stay?`, hs.map(p => ({ id: p.id, label: p.name || p.id })).concat([{ id: 'x', label: 'Never mind' }]), pid => { if (pid !== 'x' && G.dogSend(cur, pid)) toast(`${G.dogName(cur)} guards the house.`, 'good'); refreshHud(); }); return; }
+  petMenu(kind) {                                                       // v0.18.4: the dog, cat and eagle buttons: call, wait, camp, house (+ eagle fish and scout)
+    const S = G.S, own = G.petList(kind), noun = kind, shopId = { dog: 'dog_shop', cat: 'cat_shop', eagle: 'bird_shop' }[kind];
+    if (!own.length) { const n = G.nearestPlace(shopId); return dialog([[noun[0].toUpperCase() + noun.slice(1), `You do not have a${kind === 'eagle' ? 'n' : ''} ${noun} yet. ${n ? `The ${n.name} is ${n.tiles} steps ${n.dir === 'right here' ? 'from here' : 'to the ' + n.dir}. ` : ''}${kind === 'dog' ? 'A castle also gives you a free dog. ' : kind === 'cat' ? 'Strays and house cats can be adopted too. ' : ''}`.trim()]]); }
+    const cur = G.petOutId(kind), opts = own.filter(id => id !== cur).map(id => ({ id: 'call:' + id, label: `Call ${G.petName(id)} (${G.petState(id)})` })), nm = cur && G.petName(cur);
+    if (cur) opts.push({ id: 'wait', label: `${nm}: wait here` }, { id: 'camp', label: `${nm}: back to camp` }, { id: 'house', label: `${nm}: send to a house` });
+    if (kind === 'eagle' && cur) opts.push({ id: 'fish', label: `${nm}: catch a fish` }, { id: 'scout', label: `${nm}: scout nearby` });
+    opts.push({ id: 'card', label: `${noun[0].toUpperCase() + noun.slice(1)} settings` }, { id: 'x', label: 'Never mind' });
+    choose(noun[0].toUpperCase() + noun.slice(1), `${cur ? `${nm} is with you.` : `No ${noun} is with you.`} ${noun[0].toUpperCase() + noun.slice(1)}s owned: ${own.length}/${G.PET_CAP}. Call one and it comes straight to you.`, opts, id => {
+      if (id.startsWith('call:')) { const d = id.slice(5); G.petCall(d); const sp = this.dogSprite(d); if (sp) { sp.setPosition(S.pos.x - 24, S.pos.y + 6); sp.gx = sp.gy = undefined; } toast(`${G.petName(d)} ${kind === 'eagle' ? 'swoops in' : 'comes running'}.`, 'good'); }
+      else if (id === 'wait') { const sp = this.dogSprite(cur), gy = sp?.gy ?? sp?.y ?? S.pos.y; G.petWait(kind, sp?.gx ?? sp?.x ?? S.pos.x, gy); toast(`${nm} will wait here.`, 'good'); }
+      else if (id === 'camp') { G.petCamp(cur); toast(`${nm} heads back to camp.`, 'good'); }
+      else if (id === 'fish') return this.eagleFish();
+      else if (id === 'scout') return this.eagleScout();
+      else if (id === 'house') { const hs = G.homesOwned(); if (!hs.length) return toast('You do not own a house to send a pet to yet.');
+        choose('Which house?', `Where should ${nm} stay?`, hs.map(p => ({ id: p.id, label: p.name || p.id })).concat([{ id: 'x', label: 'Never mind' }]), pid => { if (pid !== 'x' && G.dogSend(cur, pid)) toast(`${nm} waits by the house.`, 'good'); refreshHud(); }); return; }
       else if (id === 'card') openMenu('companions');
       refreshHud();
     });
+  }
+  dogMenu() { this.petMenu('dog'); }
+  eagleWater() {                                                         // is there water close to the hero?
+    const R = G.PETS().eagle.fishRange, cx = Math.floor(G.S.pos.x / T), cy = Math.floor(G.S.pos.y / T);
+    for (let y = cy - R; y <= cy + R; y++) for (let x = cx - R; x <= cx + R; x++) if (x >= 0 && y >= 0 && x < this.cols && y < this.rows && this.water[y * this.cols + x] === 1) return true;
+    return false;
+  }
+  eagleFish() {
+    const r = G.eagleFish(this.eagleWater()); toast(r.msg, r.ok ? 'good' : ''); if (r.ok) { const sp = this.dogSprite(G.petOutId('eagle')); if (sp) { sp.scoutUntil = this.time.now + 2400; sp.scoutDir = 0; sp.fishing = true; } refreshHud(); }
+  }
+  eagleScout() {
+    const bad = G.eagleSurveyReady(); if (bad) return toast(bad);
+    const id = G.petOutId('eagle'), sp = this.dogSprite(id), R = G.PETS().eagle.surveyRadius, S = G.S, px = S.pos.x / T, py = S.pos.y / T;
+    const seen = [...G.D.world.buildings.map(b => ({ name: b.name, x: b.x + b.w / 2, y: b.y + b.h / 2 })), ...(G.D.world.pois || []).map(q => ({ name: q.name || q.id, x: q.x, y: q.y })), ...this.stray.map(c => ({ name: 'a cat named ' + c.def.name, x: c.def.x, y: c.def.y }))]
+      .map(o => ({ ...o, d: Math.hypot(o.x - px, o.y - py) })).filter(o => o.d <= R && o.d > 3 && o.name).sort((a, b2) => a.d - b2.d).slice(0, 5);
+    G.eagleSurveyDone(); if (sp) { sp.scoutUntil = this.time.now + 3800; sp.scoutDir = Math.random() * 6.28; }
+    const dir = o => { const dx = o.x - px, dy = o.y - py; return (dy < -Math.abs(dx) * .5 ? 'north' : dy > Math.abs(dx) * .5 ? 'south' : '') + (dx > Math.abs(dy) * .5 ? 'east' : dx < -Math.abs(dy) * .5 ? 'west' : ''); };
+    this.time.delayedCall(3600, () => dialog([[G.petName(id), seen.length ? 'I flew a loop. I can see: ' + seen.map(o => `${o.name}, ${Math.round(o.d)} steps ${dir(o)}`).join('; ') + '.' : 'I flew a loop and saw nothing but open country.']]));
   }
   toggleRide() {
     const S = G.S;
@@ -1465,8 +1489,62 @@ export class WorldScene extends Phaser.Scene {
       const kk = w.x + ',' + w.y; if (sp.safeKey !== kk) { sp.safeKey = kk; sp.safeAt = this.safeSpot(w.x, w.y); } const q = sp.safeAt; sp.setPosition(q.x, q.y).setDepth(q.y).setVisible(true); if (sp.anims?.currentAnim?.key !== sp.hk + ':idle') sp.play(sp.hk + ':idle', true);
     }
   }
+  updatePets(time) {                                                       // v0.18.4: the cat (lazy, 20% scrappy) and the eagle (flies, 60% fierce)
+    if (this.sailing) return; const S = G.S, P = G.PETS();
+    for (const k of ['cat', 'eagle']) {
+      const id = G.petOutId(k); if (!id) continue; const sp = this.dogSprite(id); if (!sp) continue; const cfg = P[k];
+      if (sp.gx === undefined) { sp.gx = sp.visible ? sp.x : S.pos.x - 26; sp.gy = sp.visible ? sp.y : S.pos.y + 10; }
+      const dt = Math.min(0.05, (time - (sp.lt || time)) / 1000); sp.lt = time;
+      if (Math.hypot(S.pos.x - sp.gx, S.pos.y - sp.gy) > 520) { sp.gx = S.pos.x; sp.gy = S.pos.y; }
+      if (time > (sp.decideAt || 0)) { sp.decideAt = time + 3500; sp.engage = Math.random() < P.aggro[k]; }    // how often it joins a fight
+      let tgt = null, tx, ty, mode = 'follow', bd = cfg.huntRange;
+      if (sp.scoutUntil > this.time.now) { const a = sp.scoutDir || 0; tx = S.pos.x + Math.cos(a) * (sp.fishing ? 0 : 240); ty = S.pos.y + Math.sin(a) * (sp.fishing ? 0 : 240); mode = 'scout'; if (sp.fishing) { tx = S.pos.x + 30; ty = S.pos.y; } } else {
+        sp.fishing = false;
+        if (sp.engage) {
+          for (const sl of this.slimes) { if (sl.hp <= 0) continue; const d = Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y); if (d < bd) { bd = d; tgt = sl; } }
+          if (tgt) mode = 'slime'; else if (k === 'eagle') { for (const a of this.fauna) { if (a.def.tend || a.hp <= 0) continue; const d = Math.hypot(a.x - S.pos.x, a.y - S.pos.y); if (d < bd) { bd = d; tgt = a; } } if (tgt) mode = 'game'; }
+        }
+        if (tgt) { tx = tgt.x; ty = tgt.y; } else { const p = this.trailAt((G.partyIds().length + (k === 'cat' ? 3.4 : 3)) * G.followerGap()); tx = p.x + (k === 'cat' ? -12 : 14); ty = p.y + (k === 'cat' ? 10 : -6); }
+      }
+      const dx = tx - sp.gx, dy = ty - sp.gy, d = Math.hypot(dx, dy), stop = mode === 'follow' ? (k === 'cat' ? 18 : 10) : 22; let moved = false;
+      if (d > stop) { const sp2 = SPEED * (k === 'eagle' ? 1.7 : mode === 'follow' ? 1.05 : 1.5), m = Math.min(d, Math.min(sp2, d * 6) * dt); sp.gx += dx / d * m; sp.gy += dy / d * m; moved = true; if (Math.abs(dx) > 2) sp.setFlipX(dx > 0); }
+      const hover = k === 'eagle' ? cfg.hover + Math.sin(time / 260) * 4 : 0;
+      sp.setPosition(sp.gx, sp.gy - hover).setDepth(sp.gy + (k === 'eagle' ? 120 : 0)).setVisible(true); this.horseFace(sp, moved || k === 'eagle');
+      if (k === 'cat' && !moved && !tgt) sp.setScale(sp.scaleX, (G.D.sprites.animals[id].size / G.D.sprites.animals[id].px) * (0.97 + Math.sin(time / 700) * .02));
+      if (d <= stop && tgt && time >= (sp.hitAt || 0)) {
+        sp.hitAt = time + cfg.everyMs; this.tweens.add({ targets: sp, y: sp.y - 5, duration: 80, yoyo: true });
+        if (mode === 'slime') { tgt.by = null; this.hurtSlime(tgt, cfg.hit); } else {
+          tgt.hp -= cfg.hit; this.float(tgt.x, tgt.y - 30, '-' + cfg.hit, '#fff'); tgt.s.setTintFill(0xffffff); this.time.delayedCall(90, () => tgt.s.active && tgt.s.clearTint());
+          if (tgt.hp <= 0) { const i = this.fauna.indexOf(tgt); if (i >= 0) this.fauna.splice(i, 1); this.tweens.add({ targets: tgt.s, alpha: 0, scaleY: 0.2, duration: 240, onComplete: () => tgt.s.destroy() }); const drops = G.huntDrops(tgt.kind); this.float(tgt.x, tgt.y - 44, drops.map(q => `+${q.n} ${G.item(q.item).name}`).join(', ') || 'nothing', '#ffe08a'); refreshHud(); }
+        }
+      }
+    }
+  }
+  strayCat(c) {                                                            // a stray or house cat in the world (one sprite per cat)
+    this.catS ||= {}; if (this.catS[c.id]) return this.catS[c.id]; const A = G.D.sprites?.animals?.[c.breed]; if (!A) return null;
+    this.faunaKeys ||= {}; const k = this.faunaKeys[c.breed] ??= registerAnimal(this, c.breed, A); if (!k) return null;
+    const sp = this.add.sprite(c.x * T + 16, c.y * T + 24, k, 'idle_0').setOrigin(0.5, 0.9).setScale(A.size / A.px); sp.play(k + ':idle'); sp.hk = k; sp.setDepth(c.y * T + 24); sp.setFlipX(c.x % 2 === 0); return (this.catS[c.id] = sp);
+  }
+  updateStrays(time) {
+    const S = G.S; this.stray = [];
+    for (const [list, house] of [[G.strays(), false], [G.houseCats(), true]]) for (const c of list) {
+      const sp = this.strayCat(c); if (!sp) continue; const near = Math.hypot(c.x * T + 16 - S.pos.x, c.y * T + 24 - S.pos.y) < 900;
+      sp.setVisible(near); if (near) this.stray.push({ def: c, house, sp });
+    }
+    for (const [id, sp] of Object.entries(this.catS || {})) if (S.pets.adopted[id]) sp.setVisible(false);
+  }
+  catTalk(c, house) {                                                      // pet a stray or house cat, or take a stray home
+    const L = G.PETS().lines, opts = [{ id: 'pet', label: 'Pet' }].concat(house ? [] : [{ id: 'adopt', label: 'Take home' }], [{ id: 'x', label: 'Leave' }]);
+    choose(c.name, c.line, opts, id => {
+      if (id === 'pet') { toast(G.catPet(c), 'good'); this.float(c.x * T + 16, c.y * T - 20, '♥', '#ff9db4'); if (house && (G.S.pets.petted[c.id] || 0) === (G.PETS().petNeed || 3)) this.tip('cat_' + c.id, `${c.name} trusts you now. Ask the owner about adopting.`); }
+      else if (id === 'adopt') { const r = G.catAdopt(c, false); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); }
+    });
+  }
+  catOwnerTalk(n, c) {
+    const L = G.PETS().lines; dialog([[n.name, n.lines?.[0] || 'Hello.']], () => choose(n.name, `Would you like to adopt ${c.name}?`, [{ id: 'ask', label: `Ask to adopt ${c.name}` }, { id: 'x', label: 'Not now' }], id => { if (id !== 'ask') return; const r = G.catAdopt(c, true); dialog([[n.name, r.msg]]); if (r.ok) refreshHud(); }));
+  }
   updateDog(time) {                                                        // follows you, fights slimes, hunts wild animals and fetches drops
-    const S = G.S, b = G.dogOut(); for (const [id, s] of Object.entries(this.dogS || {})) if ((!b || id !== b.id) && !G.dogHome(id) && !G.dogSpot(id)) s.setVisible(false);
+    const S = G.S, b = G.dogOut(); for (const [id, s] of Object.entries(this.dogS || {})) if ((!b || id !== b.id) && !G.petOutIds().includes(id) && !G.dogHome(id) && !G.dogSpot(id)) s.setVisible(false);
     if (!b || this.sailing) return; const sp = this.dogSprite(b.id); if (!sp) return;
     const cfg = G.CS().dogs, dt = Math.min(0.05, (time - (this.lastDt || time)) / 1000); this.lastDt = time;
     if (!sp.visible) sp.setPosition(S.pos.x - 20, S.pos.y + 6);

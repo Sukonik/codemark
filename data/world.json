@@ -1055,6 +1055,34 @@
    ]
   },
   {
+   "id": "bird_shop",
+   "name": "Bird Shop",
+   "kind": "shop",
+   "x": 101,
+   "y": 150,
+   "w": 5,
+   "h": 4,
+   "roof": "#5a7a8a",
+   "door": [
+    103,
+    154
+   ]
+  },
+  {
+   "id": "cat_shop",
+   "name": "Cat Shop",
+   "kind": "shop",
+   "x": 107,
+   "y": 150,
+   "w": 5,
+   "h": 4,
+   "roof": "#9a6a7a",
+   "door": [
+    109,
+    154
+   ]
+  },
+  {
    "id": "hartfield_barn",
    "name": "Hartfield Ranch",
    "kind": "hall",

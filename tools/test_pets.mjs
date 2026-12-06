@@ -8,7 +8,7 @@ G.setData(Object.fromEntries(files.map(f => [f === 'businesses' ? 'biz' : f, rd(
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 G.setState(G.newState('T', 'H', crest)); const S = G.S;
-assert.deepEqual(S.pets, { names: {}, spots: {}, last: null, dungeon: 'wait' }, 'new field in defaults');
+assert.equal(S.pets.dungeon, 'wait'); assert.deepEqual(S.pets.cats, []); assert.deepEqual(S.pets.buttons, { dog: true, cat: false, eagle: false }, 'cat and eagle buttons are off by default');
 // old save without pets still loads
 const old = JSON.parse(JSON.stringify(S)); delete old.pets; const m = G.migrate(old); assert.equal(m.pets.dungeon, 'wait');
 // counts and cap
@@ -32,4 +32,32 @@ G.setDungeonPref('along'); assert.equal(S.pets.dungeon, 'along'); G.setDungeonPr
 S.pos.x = 70 * 32; S.pos.y = 170 * 32; const n = G.nearestPlace('dog_shop'); assert.ok(n && n.name === 'Dog Shop' && n.tiles > 0 && n.dir.includes('north'), JSON.stringify(n)); assert.ok(G.nearestPlace('hartfield_barn').name);
 // horse names
 S.mounts.horse = { name: 'Biscuit', bond: 0, fed: { day: 0, n: 0 } }; assert.ok(G.renameHorseAt(0, 'Ember')); assert.equal(G.horse().name, 'Ember');
+
+// ---- cats and eagles (v0.18.4)
+const P = G.PETS(); assert.ok(P.cats.length >= 10 && P.cats.length <= 12 && P.eagles.length === 7);
+const want = ['bengal', 'maine_coon', 'siamese', 'abyssinian', 'savannah', 'american_shorthair', 'siberian', 'russian_blue'].map(x => 'cat_' + x); for (const w of want) assert.ok(P.cats.find(c => c.id === w), w);
+for (const w of ['golden', 'bonelli', 'steppe', 'tawny', 'eastern_imperial', 'spanish_imperial', 'bald']) assert.ok(P.eagles.find(c => c.id === 'eagle_' + w), w);
+for (const d of [...P.cats, ...P.eagles]) { assert.ok(D_sprites(d.id), d.id + ' sprite'); assert.ok(d.price > 0 && d.blurb); }
+function D_sprites(id) { return G.D.sprites.animals[id]?.recipe?.variant === id; }
+assert.ok(P.aggro.dog === 1 && P.aggro.eagle === 0.6 && P.aggro.cat === 0.2);
+G.setState(G.newState('T', 'H', crest)); const T2 = G.S; T2.gold = 99999;
+assert.ok(G.petBuy('cat', 'cat_bengal').ok && T2.pets.out.cat === 'cat_bengal' && G.petKind('cat_bengal') === 'cat');
+assert.ok(G.petBuy('eagle', 'eagle_bald').ok && G.petBuy('cat', 'cat_siamese').ok && G.dogBuy('collie', true).ok);
+assert.equal(G.petsOwned(), 4); assert.ok(!G.petBuy('eagle', 'eagle_golden').ok && !G.petBuy('cat', 'cat_persian').ok && !G.dogBuy('beagle', true).ok, 'the cap is shared by all three');
+assert.ok(G.renamePet('eagle_bald', 'Liberty') && G.petName('eagle_bald') === 'Liberty');
+G.petWait('eagle', 50, 60); assert.equal(G.petState('eagle_bald'), 'waiting'); assert.equal(G.petsWaiting().length, 1); G.petCall('eagle_bald'); assert.equal(G.petOutId('eagle'), 'eagle_bald');
+G.petCamp('cat_bengal'); assert.equal(G.petState('cat_bengal'), 'at camp'); assert.equal(G.petOutId('dog'), 'collie');
+// the eagle fishes near water, with a cooldown
+assert.ok(!G.eagleFish(false).ok); const f1 = G.eagleFish(true); assert.ok(f1.ok && T2.inv[P.fish] >= 1); assert.ok(!G.eagleFish(true).ok, 'cooldown');
+T2.time.day += 1; assert.ok(G.eagleFish(true).ok); assert.equal(G.eagleSurveyReady(), ''); G.eagleSurveyDone(); assert.ok(G.eagleSurveyReady());
+// strays and house cats
+G.petRelease('cat_bengal'); G.petRelease('cat_siamese'); assert.equal(G.petsOwned(), 2);
+const st = P.strays[0], hc = P.houseCats[0]; assert.ok(G.strays().length === P.strays.length);
+let r = G.catAdopt(hc, true); assert.ok(!r.ok && /not used to you/.test(r.msg), 'house cats need trust and the owner'); for (let i = 0; i < P.petNeed; i++) G.catPet(hc);
+r = G.catAdopt(hc, true); assert.ok(r.ok && G.petHas(hc.breed) && G.petName(hc.breed) === hc.name && G.houseCats().length === P.houseCats.length - 1);
+r = G.catAdopt(st, false); assert.ok(r.ok && G.petHas(st.breed)); assert.equal(G.petsOwned(), 4); assert.ok(!G.catAdopt(P.strays[1], false).ok, 'cap');
+// shops exist, owners are proposed NPCs, spots are on open ground
+for (const [id, kind] of [['cat_shop', 'cat'], ['bird_shop', 'eagle']]) { const b = G.D.world.buildings.find(x => x.id === id); assert.ok(b && G.D.biz.shops[id].pets === kind); assert.ok('.P'.includes(G.D.world.rows[b.door[1]][b.door[0]]), id + ' door'); for (const o of G.D.world.buildings) if (o.id !== id) assert.ok(b.x + b.w < o.x || o.x + o.w < b.x || b.y + b.h < o.y || o.y + o.h < b.y, id + ' overlaps ' + o.id); }
+for (const c of [...P.strays, ...P.houseCats]) assert.ok('.P'.includes(G.D.world.rows[c.y][c.x]), c.id + ' stands on open ground');
+for (const c of P.houseCats) { const o = G.D.npcs.npcs.find(n => n.id === c.owner); assert.ok(o && o.proposed, 'owner is a proposed npc'); }
 console.log('pets ok');
