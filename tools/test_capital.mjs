@@ -32,7 +32,7 @@ assert.equal(G.npcStage(king).set, undefined, 'a stranger is told to come back')
 let st = G.npcStage(king); assert.deepEqual(st.set, ['kingMet']); G.applyStage(st); assert.equal(G.standing(), 15); assert.equal(G.S.flags.kingMet, true);
 assert.equal(G.npcStage(king).set, undefined); const s0 = G.standing(); G.applyStage(G.npcStage(king)); assert.equal(G.standing(), s0, 'the audience is given once');
 // ---- plots need standing ----
-const plots = D.land.plots.filter(p => p.place === 'kingsreach'); assert.equal(plots.length, 4);
+const plots = D.land.plots.filter(p => p.place === 'kingsreach' && !p.prebuilt); assert.equal(plots.length, 4);
 fresh(); G.S.gold = 5000; G.S.pos = { x: 110 * 32, y: 250 * 32 };
 const pl = plots[0]; assert.match(G.plotWhy(pl), /standing/); assert.equal(G.buyPlot(pl.id), false);
 G.S.kingdom.standing = 10; assert.equal(G.plotWhy(pl), ''); assert.equal(G.buyPlot(pl.id), true); assert.equal(G.S.gold, 5000 - pl.price);

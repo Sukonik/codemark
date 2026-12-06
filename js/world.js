@@ -1248,6 +1248,7 @@ export class WorldScene extends Phaser.Scene {
     const gv = G.RS().rescues.find(r => r.giver === n.id && r.source === 'noble');
     if (gv && !G.rescueState(gv.id)) return dialog(gv.intro.map(l => { const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; }), () => { if (G.acceptRescue(gv.id)) { toast(`Rescue job: ${gv.title}`, 'gold big'); refreshQuest && refreshQuest(); } });
     if (n.id === G.TL().npc && (G.dreamReady() || G.S.mansion?.stage === 2)) return this.nissaDream(n);   // v0.16.3: once romanced, her dream
+    if (n.id === G.CA().npc && G.bondKind(n.id) && G.cassState() < 2 && (G.lodgeOwned() || !n.lodgeAsked)) return this.cassTalk(n);   // v0.16.4: his hunting lodge
     if (n.id === G.TL().npc && !G.partyIds().includes(n.id)) return this.nissaTalk(n);
     const fd = G.followerDef(n.id);
     if (fd?.guildNudge && fd.guild && !G.S.guilds[fd.guild] && !n.nudged) { n.nudged = true; return dialog([[n.name, fd.guildNudge]]); }   // v0.14.7: they say it themselves
@@ -1290,6 +1291,16 @@ export class WorldScene extends Phaser.Scene {
     const tip = G.nissaTip();
     if (!tip) return dialog(L([T.tipNone]));
     ask(name, `${T.tipAsk}`, () => dialog(L([`${tip.text}`, `You will hear it from ${tip.where}.`])), () => dialog(L(T.after)), 'Tell me', 'Not now');
+  }
+  cassTalk(n) {                                                          // v0.16.4: Cass wants a hunting lodge in the Wardwood
+    const C = G.CA(), name = n.name, L = a => a.map(l => [name, l]);
+    n.lodgeAsked = true; const done = G.cassClaim();
+    if (done) return dialog(L(C.done), () => { toast(C.toast, 'gold big'); refreshHud(); });
+    if (G.cassState() === 1) return dialog(L([C.remind]));
+    dialog(L(C.ask), () => choose(name, C.prompt, C.options, id => {
+      if (id === 'later') return dialog(L([C.later]));
+      G.cassAsk(id); dialog(L(C[id]));
+    }));
   }
   rescueTalk(n) {                                                         // v0.15.1: free the hostage, then choose what they become
     const r = G.rescueDef(n.rescue), why = G.rescueWhy(r.id);

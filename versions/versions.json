@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.16.4",
+   "name": "The Hunting Lodge and Castles",
+   "date": "2026-12-06",
+   "commit": "b9b0a2087ac4dafd10d4b1d233e53b98ad77a745",
+   "summary": "Cass Tidelove wants a Hunting Lodge in the Wardwood. Aldermark now has six buildings and two castles you can buy.",
+   "highlights": [
+    "Once Cass is kin or romance, talk to him: he asks you for a Hunting Lodge near the deer and you choose how to answer (DRAFT)",
+    "Own the lodge by any route and Cass thanks you with 400 gold and the unique Wardwood Yumi",
+    "A lodge puts venison and a hide on the table every morning",
+    "Six buyable buildings in Aldermark: Hunting Lodge, Gateway Rowhouse, Ashcombe Farmstead, Officer's House, Kingsreach Townhouse and the Silver Mansion",
+    "Two castles: Hartwall Keep (12000 gold) and Stonecrown Castle (25000 gold), each needing standing in Aldermark",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-cass.jpg",
+    "desktop-lodge.jpg",
+    "desktop-castle.jpg"
+   ]
+  },
+  {
    "version": "v0.16.3",
    "name": "The Silver Mansion",
    "date": "2026-12-06",
@@ -245,7 +265,7 @@
     "After the duel the Salt-Knight kneels and pledges his blade: \"Arise\". He joins your party as a combat companion and shows up at the Saltby docks",
     "Boss drop: Brine-Soaked Cloak (less sea damage, a little faster)",
     "Gift: Tide-Cleaver greatsword that sends a shockwave every third swing (unique, only one per hero)",
-    "He has his own Light and Dark quips depending on the path you walk (DRAFT lines)",
+    "He has his own Light and Dark quips deb9b0a2087ac4dafd10d4b1d233e53b98ad77a745 on the path you walk (DRAFT lines)",
     "Old saves load untouched"
    ],
    "screenshots": [

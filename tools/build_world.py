@@ -454,6 +454,9 @@ for (x0, y0, x1, y1) in WOODS:
     for y in range(y0, y1 + 1):
         for x in range(x0, x1 + 1):
             if g[y][x] == "." and frng.random() < 0.34: g[y][x] = "T"
+# v0.16.4: cleared lots for the Aldermark houses and castles (data/land.json draws the buildings once they are bought)
+for _x, _y, _w, _h in [(128, 216, 7, 5), (85, 174, 6, 4), (115, 191, 7, 5), (112, 210, 6, 4), (128, 233, 7, 5), (72, 182, 12, 6), (137, 236, 12, 6)]:
+    rect(_x - 1, _y - 1, _x + _w, _y + _h, ".")
 ranch_buildings = [
     {"id": "hartfield_barn", "name": "Hartfield Ranch", "kind": "hall", "x": 63, "y": 181, "w": 6, "h": 4, "roof": "#8a4a3a", "door": [65, 185],
      "keeper": "Ranch hand", "lines": ["Hartfield Ranch keeps sheep, cows, horses and goats. Walk up to one on your own land and tend it once a day.", "Own a plot first. The Royal Market in Kingsreach buys wool, milk and the rest."]},

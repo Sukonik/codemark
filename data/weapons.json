@@ -1024,6 +1024,21 @@
    "blurb": "A short katana made by a grandmother's hands. Cass keeps it for when archery is too far away.",
    "color": "#8ec8e8",
    "shop": null
+  },
+  {
+   "id": "wardwood_yumi",
+   "name": "Wardwood Yumi",
+   "family": "yumi",
+   "tier": "epic",
+   "unique": true,
+   "buff": "luck",
+   "source": {
+    "kind": "quest",
+    "hint": "Cass gives it when you buy him a hunting lodge"
+   },
+   "blurb": "A hunter's yumi, cut from Wardwood ash. Cass made it for the person who gave him a place to hunt.",
+   "color": "#7ab07a",
+   "shop": null
   }
  ],
  "guilds": [
