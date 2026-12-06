@@ -4,7 +4,7 @@
    "version": "v0.17.0",
    "name": "Smithing and Cooking",
    "date": "2026-12-06",
-   "commit": "pending",
+   "commit": "8eb417e8ada2aa3f9f9b519c58dff67d8a99f0c0",
    "summary": "Meals now give timed buffs, and smiths can forge whetstones and five weapons of their own.",
    "highlights": [
     "Six new hearth dishes made from your hunts and gardens: garlic bread, honey cake, fish chowder, venison stew, hunter's pie and the royal feast",
