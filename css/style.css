@@ -283,3 +283,7 @@ html[data-ui="desktop"] #hud,html[data-ui="large"] #hud,html[data-ui="tv"] #hud{
 /* v0.12.11: every HUD button is white glass with its own icon shape; the spell colour only tints the ring */
 .castbtn{color:#fff;border-color:var(--ic,#ffffffaa)}
 .rb.castbtn{color:#fff;border-color:var(--ic,rgba(255,255,255,.55))}
+
+/* v0.15.1 Staff cards */
+.staffrow{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:.9em}
+.staffrow select{flex:1;min-width:0}

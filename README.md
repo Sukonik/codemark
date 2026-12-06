@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.15.1 Staff and Rescues** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.15.1/) · [guide](#staff-and-rescues-v0151)) 2026-12-06. Staff menu with servant tasks, and the first rescue jobs (DRAFT lore).
+
 **v0.14.7 Join the Guild** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.7/) · [guide](#join-the-guild-v0147)) 2026-12-06. Guild followers tell you to join their guild first, in their own words (DRAFT).
 
 **v0.14.6 Open Followers** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.6/) · [guide](#open-followers-v0146)) 2026-12-06. No follower is locked behind a quest: join their guild (or just meet them) and they can follow you.
@@ -103,7 +105,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.14.7) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.15.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.15.1** Staff and Rescues | 2026-12-06 | Staff menu (role and task dropdowns), servant lore, rescue jobs from inns, quest walls and nobles, three rescues. | [Play](https://sukonik.github.io/codemark/versions/v0.15.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.15.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.14.7** Join the Guild | 2026-12-06 | Tova, Orrin, Ines and Kaia ask you to join their guild before they follow. | [Play](https://sukonik.github.io/codemark/versions/v0.14.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.7/m/) | [source](https://github.com/Sukonik/codemark/commit/98b647f) |
 | **v0.14.6** Open Followers | 2026-12-06 | Followers open to everyone: guild people follow once you join the guild, no trials or quest gates. | [Play](https://sukonik.github.io/codemark/versions/v0.14.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.6/m/) | [source](https://github.com/Sukonik/codemark/commit/83c5ef3) |
 | **v0.14.5** Paper Bosses and Companions | 2026-12-06 | Paper-cut Salt-Knight, Rock-Giant and Ash-Golem; smaller Salt-Knight; Companions menu settings (show or hide, distance, chatter). | [Play](https://sukonik.github.io/codemark/versions/v0.14.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.5/m/) | [source](https://github.com/Sukonik/codemark/commit/1b60820) |
@@ -737,6 +740,12 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Staff and Rescues (v0.15.1)
+
+DRAFT lore and balance. **People > Staff** lists everyone on your payroll. Servants get a Task (firewood, stone, grain or household chores) and bring it back at dawn; you can switch Servant and Steward, and a business dropdown still puts them to work in a shop. Thane and Follower show as Soon. **Rescue jobs** come from inn rumors (Rumors tab), quest walls (Quest wall tab at the Saltby Harbor Watch, Cairn yard and Kingsreach market) and nobles (talk to Prince Cedric). Fight the captors at their site (or pay the ransom when it is offered), talk to the hostage, then choose what they become and whether to max out kinship or romance. A royal, Lady Thessaly Ravelle, can be returned to her family for coin and unique gear. The captor art is a stand-in until the bandit and ninja camps get their own. See `docs/plans/v0.15-staff.md`.
+
+<p align="center"><img src="docs/screenshots/v0.15.1/phone-choice.jpg" alt="Rescue choice on a phone" width="22%"> <img src="docs/screenshots/v0.15.1/desktop-staff.jpg" alt="Staff menu on desktop" width="38%"></p>
+
 ## Join the Guild (v0.14.7)
 
 Followers with a guild now say so themselves. Talk to **Tova** (Red Axe), **Orrin** (Stonebound), **Ines** (Wayfinders) or **Kaia** (Twin Fangs) before you are a member and they ask you to join their guild first. Once you join, they become a follower option. No quest or trial is needed. Lines are DRAFT.
@@ -981,7 +990,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.14.7). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.15.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

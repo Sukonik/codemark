@@ -1534,7 +1534,8 @@
    "likes": [
     "ale"
    ],
-   "tags": "solo character, original fantasy RPG heir knight, polished armor, confident, stylized 3D character render, portrait composition"
+   "tags": "solo character, original fantasy RPG heir knight, polished armor, confident, stylized 3D character render, portrait composition",
+   "rescueGiver": "thessaly_ravelle"
   },
   {
    "id": "rennick",
@@ -2857,6 +2858,69 @@
     "grilled_mackerel"
    ],
    "tags": "solo character, original fantasy RPG rival knight, salt-crusted dark steel armor, curved greatsword, harbor dock, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "wynne",
+   "name": "Wynne Ashby",
+   "x": 68,
+   "y": 34,
+   "cloak": "#8a7a5a",
+   "skin": "#e0b090",
+   "mustache": false,
+   "rescue": "millers_apprentice",
+   "proposed": true,
+   "lines": [
+    "Please, hurry."
+   ],
+   "role": "Miller's apprentice (DRAFT)",
+   "where": "South road",
+   "bio": "A miller's apprentice taken by bandits. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "corin_vale",
+   "name": "Corin Vale",
+   "x": 106,
+   "y": 37,
+   "cloak": "#3a4a6a",
+   "skin": "#d2a07c",
+   "mustache": false,
+   "rescue": "inkwell_scribe",
+   "proposed": true,
+   "lines": [
+    "Mind the pens."
+   ],
+   "role": "Scribe (DRAFT)",
+   "where": "Saltby road",
+   "bio": "A scribe taken by shadow-fighters. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "thessaly",
+   "name": "Lady Thessaly Ravelle",
+   "x": 87,
+   "y": 184,
+   "cloak": "#6a2a4a",
+   "skin": "#e2bc9a",
+   "mustache": false,
+   "rescue": "thessaly_ravelle",
+   "proposed": true,
+   "lines": [
+    "I knew someone would come."
+   ],
+   "role": "Noble of House Ravelle (DRAFT)",
+   "where": "Royal road",
+   "bio": "A noblewoman taken for ransom. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
   }
  ]
 }

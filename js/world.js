@@ -495,6 +495,17 @@ export class WorldScene extends Phaser.Scene {
 
   // ---------- mobs: slimes, orange slimes and the troll ----------
   // this.slimes holds every enemy ({ kind, cfg, ... }). Spawn rules are data in world.json (spawns[]).
+  spawnRescueCaptors() {                                                  // v0.15.1: the captors of an open rescue job wait at their site, a few at a time
+    const S = G.S;
+    for (const r of G.RS().rescues) {
+      const st = G.rescueState(r.id); if (!st || st.state !== 'active' || !G.captorsLeft(r.id)) continue;
+      const [sx, sy] = r.site; if (Math.hypot(S.pos.x / T - sx, S.pos.y / T - sy) > 26) continue;
+      const alive = this.slimes.filter(m => m.sp?.rescue === r.id && !m.leaving).length, left = G.captorsLeft(r.id);
+      if (alive >= left) continue;
+      const order = r.captors.flatMap(c => Array(c.n).fill(c.enemy)), enemy = order[Math.min(order.length - 1, (st.kills || 0) + alive)];
+      this.trySpawn({ enemy, rect: [sx - 3, sy - 3, sx + 3, sy + 3], max: 99, rescue: r.id });
+    }
+  }
   trySpawn(sp) {
     if (sp.sea) return this.trySeaSpawn(sp);
     const S = G.S, cfg = G.enemyDef(sp.enemy), cave = sp.cave && G.D.world.caves?.find(c => c.id === sp.cave);
@@ -531,7 +542,7 @@ export class WorldScene extends Phaser.Scene {
   updateSlimes(dt, time, delta) {
     const S = G.S;
     this.spawnAcc += delta;
-    if (this.spawnAcc > 6000) { this.spawnAcc = 0; for (const sp of G.D.world.spawns) this.trySpawn(sp); }
+    if (this.spawnAcc > 6000) { this.spawnAcc = 0; for (const sp of G.D.world.spawns) this.trySpawn(sp); this.spawnRescueCaptors(); }
     for (let i = this.slimes.length - 1; i >= 0; i--) {
       const sl = this.slimes[i], cfg = sl.cfg, sp = sl.sp;
       const d = Phaser.Math.Distance.Between(sl.x, sl.y, S.pos.x, S.pos.y);
@@ -952,7 +963,7 @@ export class WorldScene extends Phaser.Scene {
       const i = this.slimes.indexOf(sl); if (i >= 0) this.slimes.splice(i, 1);
       this.tweens.killTweensOf(sl.s);
       this.tweens.add({ targets: sl.s, alpha: 0, scaleY: 0.2, duration: 220, onComplete: () => sl.s.destroy() });
-      G.noteMob(sl.kind, 'kills'); G.countWeaponKill(sl.by);
+      G.noteMob(sl.kind, 'kills'); G.countWeaponKill(sl.by); if (sl.sp?.rescue) { G.rescueKill(sl.sp.rescue); if (!G.captorsLeft(sl.sp.rescue)) toast('The captors are down. Go and free the hostage.', 'gold big'); }
       if (sl.pilfered) { S.gold += sl.pilfered; this.float(sl.x, sl.y - 58, `+${sl.pilfered} gold back`, '#ffd36a'); }
       if (sl.sp?.respawnMin) sl.sp.coolUntil = G.nowMin() + sl.sp.respawnMin;
       const k = S.stats.kills; k[sl.kind] = (k[sl.kind] || 0) + 1; if (cfg.like) k[cfg.like] = (k[cfg.like] || 0) + 1;   // orange slimes count as slimes too
@@ -1231,6 +1242,9 @@ export class WorldScene extends Phaser.Scene {
     const m = G.meet(n.id);
     if (m.first) toast(`MarkBook: you met ${n.name}`, 'gold');
     if (m.gain) this.float(n.s.x, n.s.y - 44, `+${m.gain} ♥`, '#ff9db4');
+    if (n.rescue && G.rescueState(n.rescue)?.state === 'active') return this.rescueTalk(n);
+    const gv = G.RS().rescues.find(r => r.giver === n.id && r.source === 'noble');
+    if (gv && !G.rescueState(gv.id)) return dialog(gv.intro.map(l => { const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; }), () => { if (G.acceptRescue(gv.id)) { toast(`Rescue job: ${gv.title}`, 'gold big'); refreshQuest && refreshQuest(); } });
     const fd = G.followerDef(n.id);
     if (fd?.guildNudge && fd.guild && !G.S.guilds[fd.guild] && !n.nudged) { n.nudged = true; return dialog([[n.name, fd.guildNudge]]); }   // v0.14.7: they say it themselves
     if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
@@ -1245,6 +1259,12 @@ export class WorldScene extends Phaser.Scene {
     if (inv && !n.pitched) { n.pitched = true; return dialog(inv.pitch.map(l => [n.name, l]), () => openInvest(inv.id)); }
     n.i = ((n.i ?? -1) + 1) % n.lines.length;
     dialog([[n.name, n.lines[n.i]]], () => { if (n.id === 'bram' && !G.S.owns.brewery) openBrewery(); else if (inv) openInvest(inv.id); });
+  }
+
+  rescueTalk(n) {                                                         // v0.15.1: free the hostage, then choose what they become
+    const r = G.rescueDef(n.rescue), why = G.rescueWhy(r.id);
+    if (why) return dialog([[n.name, `Behind you! ${why}.`]]);
+    dialog((r.thanks || ['Thank you.']).map(l => [n.name, l]), () => UI.openRescue ? UI.openRescue(r.id) : null);
   }
 
   // One-conversation quests (kind: "talk"): the dialog plays, then the reward applies once.
@@ -1483,6 +1503,7 @@ export class WorldScene extends Phaser.Scene {
   updateQuestNpcs() {
     for (const n of this.npcs) {
       if (n.needsFlag) { if (!G.partyIds().includes(n.id)) n.s.setVisible(!!G.S.flags[n.needsFlag]); continue; }   // v0.14.2: the Salt-Knight appears on the docks once he has pledged
+      if (n.rescue) { n.s.setVisible(G.rescueHostageVisible(n.rescue)); continue; }   // v0.15.1: hostages stand at their site while the job is open
       if (!n.quest) continue;
       const q = G.quest(n.quest), S = G.S;
       const open = !!S.quests[q.id] || G.questAvailable(q);
@@ -1504,6 +1525,7 @@ export class WorldScene extends Phaser.Scene {
   onEvent(type, info) {
     const S = G.S;
     if (type === 'land' || type === 'load') this.drawPlots();
+    if (type === 'rescue') this.updateQuestNpcs();
     if (type === 'followers' || type === 'load') { this.updateCaches(); this.updateQuestNpcs(); }
     if (type === 'levelup') { const s = G.D.skills.skills.find(x => x.id === info.id); toast(`${s.name} level ${info.level}`, 'gold big'); this.updateQuestNpcs(); }
     if (type === 'deed') {

@@ -807,6 +807,20 @@
     "pct": 0.6
    },
    "blurb": "The Salt-Knight's curved greatsword. Every third swing throws a short water wave. DRAFT."
+  },
+  {
+   "id": "ravelle_rapier",
+   "name": "Ravelle Rapier",
+   "family": "sword",
+   "tier": "super",
+   "buff": "lifesteal",
+   "color": "#c9a0e0",
+   "source": {
+    "kind": "quest",
+    "hint": "Rescue Lady Thessaly Ravelle"
+   },
+   "unique": true,
+   "blurb": "A duelist's blade from House Ravelle. DRAFT."
   }
  ],
  "guilds": [
