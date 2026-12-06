@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.17.3 Fuzzy Dogs** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.17.3/) · [guide](#fuzzy-dogs-v0173)) 2026-12-06. Fuzzier paper-cut dogs with ragged, layered fur (DRAFT art).
+
 **v0.17.2 Dog Breeds Redrawn** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.17.2/) · [guide](#dog-breeds-redrawn-v0172)) 2026-12-06. Nine redrawn dog breeds, each with its own design and a collar (DRAFT art).
 
 **v0.17.1 Dog Shop and Homes** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.17.1/) · [guide](#dog-shop-and-homes-v0171)) 2026-12-06. A Dog Shop with nine breeds, guard dogs for your houses, and a sixth Aldermark home (DRAFT).
@@ -129,7 +131,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.17.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.17.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.17.3** Fuzzy Dogs | 2026-12-06 | Fuzzier paper-cut dog fur on all nine breeds. | [Play](https://sukonik.github.io/codemark/versions/v0.17.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.17.3/m/) | [source](https://github.com/Sukonik/codemark/commit/012b517903e3c318b4775a7ba8e96f8f166f48b7) |
 | **v0.17.2** Dog Breeds Redrawn | 2026-12-06 | Nine distinct dog breed designs with collars. | [Play](https://sukonik.github.io/codemark/versions/v0.17.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.17.2/m/) | [source](https://github.com/Sukonik/codemark/commit/2ce1c71f2b82b3f1b06174a5c18c88997bd754fa) |
 | **v0.17.1** Dog Shop and Homes | 2026-12-06 | Aldermark Dog Shop (nine breeds), dogs that guard your houses, and the Wardwood West Cabin. | [Play](https://sukonik.github.io/codemark/versions/v0.17.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.17.1/m/) | [source](https://github.com/Sukonik/codemark/commit/12dea058e2ed85ee691698921f46b1f05e2fe8e6) |
 | **v0.17.0** Smithing and Cooking | 2026-12-06 | Meal buffs (might, guard, swift), whetstones, and five forgeable weapons. | [Play](https://sukonik.github.io/codemark/versions/v0.17.0/) | [Phone](https://sukonik.github.io/codemark/versions/v0.17.0/m/) | [source](https://github.com/Sukonik/codemark/commit/8eb417e8ada2aa3f9f9b519c58dff67d8a99f0c0) |
@@ -776,6 +779,12 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Fuzzy Dogs (v0.17.3)
+
+The dogs are redrawn with fuzzier paper-cut fur: ragged edges and a darker sheet of paper peeking out beneath the coat. Long-coated breeds (Akita, Collie, Husky) are the fluffiest. The art is DRAFT.
+
+<p align="center"><img src="docs/screenshots/v0.17.3/breeds.jpg" alt="All nine fuzzy breeds" width="60%"></p>
+
 ## Dog Breeds Redrawn (v0.17.2)
 
 The dogs in the Dog Shop and at your castle are redrawn. Each breed has its own silhouette and coat markings, and every dog wears a collar. Nothing changes in how dogs work. The art is DRAFT and drawn in code in the paper-cut style.
@@ -1098,7 +1107,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.17.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.17.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
