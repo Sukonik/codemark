@@ -10,9 +10,9 @@ const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933'
 const fresh = () => { G.setState(G.newState('T', 'H', crest)); return G.S; };
 let S = fresh(); const D = G.D, C = D.castle;
 for (const id of C.blueprints) assert.ok(G.blueprint(id)?.castle, id + ' is a castle blueprint');
-assert.deepEqual(C.dogs.breeds.map(b => b.id), ['akita', 'brittany', 'pointer']);
+assert.deepEqual(C.dogs.breeds.filter(b => b.castle).map(b => b.id), ['akita', 'brittany', 'pointer']);
 const cols = new Set(); for (const b of C.dogs.breeds) { const a = D.sprites.animals[b.id]; assert.ok(a && a.recipe.variant === 'dog', b.id + ' sprite'); cols.add(a.recipe.primary + a.recipe.accent); }
-assert.equal(cols.size, 3, 'each breed looks different');
+assert.equal(cols.size, C.dogs.breeds.length, 'each breed looks different');
 for (const t of [...C.wedding.hint, ...C.wedding.propose, ...C.wedding.yes, C.wedding.no, C.stable.gift, C.dogs.prompt, ...C.dogs.breeds.map(b => b.blurb)]) assert.doesNotMatch(t, /[–—]/, 'no dashes');
 // no castle, nothing
 assert.ok(!G.castleOwned() && !G.stableAdopt().ok && !G.dogBuy('akita').ok);
@@ -33,5 +33,5 @@ assert.ok(!G.marry('nissa_tidelove'), 'one spouse');
 S = fresh(); S.look.gender = 'female'; G.meet('cass_tidelove'); G.maxBond('cass_tidelove', 'romance'); G.marry('cass_tidelove'); assert.equal(G.dukeTitle(), 'Duchess');
 // old saves
 S = fresh(); const pk = G.toPacket(); delete pk.state.castle; delete pk.state.wedding; G.setState(G.fromPacket(JSON.stringify(pk)));
-assert.deepEqual(G.S.castle, { stable: false, horses: [], dogs: [], dog: null, dogPending: false }); assert.deepEqual(G.S.wedding, { spouse: null, day: 0 });
+assert.deepEqual(G.S.castle, { stable: false, horses: [], dogs: [], dog: null, dogPending: false, homes: {} }); assert.deepEqual(G.S.wedding, { spouse: null, day: 0 });
 console.log('castle ok');

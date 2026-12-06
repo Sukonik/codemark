@@ -437,6 +437,7 @@ march_buildings = [
 ]
 rect(112, 179, 131, 187, ".")                       # v0.16.3: a cleared lot on the king's road for the Silver Mansion and the vacant Silver Shop
 march_buildings.append({"id": "silver_shop", "name": "Silver Shop", "kind": "shop", "x": 123, "y": 180, "w": 5, "h": 4, "roof": "#9aa4b4", "door": [125, 184]})
+march_buildings.append({"id": "dog_shop", "name": "Dog Shop", "kind": "shop", "x": 86, "y": 150, "w": 5, "h": 4, "roof": "#8a5a3a", "door": [88, 154]})   # v0.17.1: the Aldermark Dog Shop, north of the Gateway inn
 for b in march_buildings: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 buildings += march_buildings
 MARCH_LAMPS = [[66, 203], [68, 203], [64, 206], [72, 206], [88, 205], [93, 202], [106, 202], [96, 210], [104, 210], [99, 198], [101, 198], [97, 214], [103, 214], [99, 180], [101, 190]]
@@ -455,7 +456,7 @@ for (x0, y0, x1, y1) in WOODS:
         for x in range(x0, x1 + 1):
             if g[y][x] == "." and frng.random() < 0.34: g[y][x] = "T"
 # v0.16.4: cleared lots for the Aldermark houses and castles (data/land.json draws the buildings once they are bought)
-for _x, _y, _w, _h in [(128, 216, 7, 5), (85, 174, 6, 4), (115, 191, 7, 5), (112, 210, 6, 4), (128, 233, 7, 5), (72, 182, 12, 6), (137, 236, 12, 6)]:
+for _x, _y, _w, _h in [(128, 216, 7, 5), (85, 174, 6, 4), (115, 191, 7, 5), (112, 210, 6, 4), (128, 233, 7, 5), (72, 182, 12, 6), (137, 236, 12, 6), (59, 210, 6, 4)]:
     rect(_x - 1, _y - 1, _x + _w, _y + _h, ".")
 ranch_buildings = [
     {"id": "hartfield_barn", "name": "Hartfield Ranch", "kind": "hall", "x": 63, "y": 181, "w": 6, "h": 4, "roof": "#8a4a3a", "door": [65, 185],

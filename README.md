@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.17.1 Dog Shop and Homes** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.17.1/) · [guide](#dog-shop-and-homes-v0171)) 2026-12-06. A Dog Shop with nine breeds, guard dogs for your houses, and a sixth Aldermark home (DRAFT).
+
 **v0.17.0 Smithing and Cooking** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.17.0/) · [guide](#smithing-and-cooking-v0170)) 2026-12-06. Meals give timed buffs and smiths forge their own weapons (DRAFT balance).
 
 **v0.16.6 Wardrobe and Wedding** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.16.6/) · [guide](#wardrobe-and-wedding-v0166)) 2026-12-06. Silver Shop wardrobe (wearable, designs you choose) and Nissa's wedding (DRAFT).
@@ -125,7 +127,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.17.0) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.17.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.17.1** Dog Shop and Homes | 2026-12-06 | Aldermark Dog Shop (nine breeds), dogs that guard your houses, and the Wardwood West Cabin. | [Play](https://sukonik.github.io/codemark/versions/v0.17.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.17.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.17.0** Smithing and Cooking | 2026-12-06 | Meal buffs (might, guard, swift), whetstones, and five forgeable weapons. | [Play](https://sukonik.github.io/codemark/versions/v0.17.0/) | [Phone](https://sukonik.github.io/codemark/versions/v0.17.0/m/) | [source](https://github.com/Sukonik/codemark/commit/8eb417e8ada2aa3f9f9b519c58dff67d8a99f0c0) |
 | **v0.16.6** Wardrobe and Wedding | 2026-12-06 | Silver Shop Wardrobe: wearable fashion in chosen designs that shows on your hero; Nissa wedding. | [Play](https://sukonik.github.io/codemark/versions/v0.16.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.16.6/m/) | [source](https://github.com/Sukonik/codemark/commit/d25426d5a54137dbc05853d488f44358b316487c) |
 | **v0.16.5** Castle Stable and Dogs | 2026-12-06 | Castle Horse Stable (6 horses), companion dogs Akita, Brittany and Pointer, Cass wedding and Duke/Duchess title. | [Play](https://sukonik.github.io/codemark/versions/v0.16.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.16.5/m/) | [source](https://github.com/Sukonik/codemark/commit/6f8a5181730d14750a496bf16dc49e3ffa212d35) |
@@ -770,6 +773,12 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Dog Shop and Homes (v0.17.1)
+
+The **Dog Shop** stands just north of the Gateway inn. It sells nine breeds (the Akita, Brittany and Pointer from the castle plus Collie, Beagle, Labrador, Husky, Dalmatian and Shepherd). In the shop (and in the castle Dogs tab) each dog has a menu: **With you**, **Resting at the kennel**, or **Guards** any house you own in Aldermark. A guard dog waits by the door and earns the house 6 gold each morning. Aldermark now has six homes besides the Silver Mansion: Hunting Lodge, Rowhouse, Farmstead, Officer's House, Kingsreach Townhouse and the new **Wardwood West Cabin**, plus the two castles. Shop keeper Wick is a proposed character (DRAFT).
+
+<p align="center"><img src="docs/screenshots/v0.17.1/phone-shop.jpg" alt="The Dog Shop" width="22%"> <img src="docs/screenshots/v0.17.1/desktop-lodge.jpg" alt="Guard dogs at the lodge" width="38%"></p>
+
 ## Smithing and Cooking (v0.17.0)
 
 Cook at a **Hearth** (any inn) and forge at an **Anvil** (any forge). New dishes: **garlic bread**, **honey cake**, **fish chowder**, **venison stew**, **hunter's pie** and the **royal feast**. Eat one from the Bag (or the eat hotkey) to heal and gain a buff for 15 to 30 minutes: *might* adds damage, *guard* blocks more damage, *swift* moves you faster. A new meal replaces the old one. At the anvil, make **whetstones** (a short might buff) and forge a **Blade**, **Hewer**, **Pike**, **Maul** or the **Tidelove Steel Katana**. Each weapon is made once and is yours to keep. Balance is DRAFT.
@@ -1080,7 +1089,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.17.0). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.17.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

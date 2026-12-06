@@ -1,0 +1,98 @@
+{
+ "maxLevel": 20,
+ "skills": [
+  {
+   "id": "melee",
+   "name": "Melee",
+   "category": "Combat",
+   "color": "#d0503c",
+   "blurb": "Grows by fighting."
+  },
+  {
+   "id": "woodcutting",
+   "name": "Woodcutting",
+   "category": "Gathering",
+   "color": "#6f9a45",
+   "blurb": "Chop trees for logs."
+  },
+  {
+   "id": "mining",
+   "name": "Mining",
+   "category": "Gathering",
+   "color": "#c07a3e",
+   "blurb": "Break rocks for copper ore."
+  },
+  {
+   "id": "farming",
+   "name": "Farming",
+   "category": "Gathering",
+   "color": "#d9b54a",
+   "blurb": "Harvest wheat for grain."
+  },
+  {
+   "id": "brewing",
+   "name": "Brewing",
+   "category": "Production",
+   "color": "#b5823a",
+   "blurb": "Turn grain into ale."
+  },
+  {
+   "id": "commerce",
+   "name": "Commerce",
+   "category": "Social",
+   "color": "#4f8fb0",
+   "blurb": "Better prices the more you trade."
+  },
+  {
+   "id": "smithing",
+   "name": "Smithing",
+   "category": "Production",
+   "color": "#9aa3ad",
+   "blurb": "Smelt ore into bars at an anvil and forge tools, goods and armor."
+  },
+  {
+   "id": "cooking",
+   "name": "Cooking",
+   "category": "Production",
+   "color": "#c4673a",
+   "blurb": "Cook crops, meat and fish at a hearth into meals that heal."
+  },
+  {
+   "id": "fishing",
+   "name": "Fishing",
+   "category": "Gathering",
+   "color": "#4f9ab0",
+   "blurb": "Catch fish from shores and piers."
+  },
+  {
+   "id": "construction",
+   "name": "Construction",
+   "category": "Production",
+   "color": "#a78a5a",
+   "blurb": "Buy land, build and restore. Bridges and boats come later."
+  },
+  {
+   "id": "kinship",
+   "name": "Kinship",
+   "category": "Social",
+   "color": "#8fbf7a",
+   "blurb": "Friendships and alliances. Planned.",
+   "planned": true
+  },
+  {
+   "id": "romance",
+   "name": "Romance",
+   "category": "Social",
+   "color": "#d67a9a",
+   "blurb": "Relationships with eligible adult characters. Planned.",
+   "planned": true
+  },
+  {
+   "id": "music",
+   "name": "Music",
+   "category": "Social",
+   "color": "#c9402a",
+   "blurb": "Play with bards on the beat. Grows every good note."
+  }
+ ]
+}

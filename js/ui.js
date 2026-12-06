@@ -1084,6 +1084,7 @@ function bindSave() {
 // ---------- places ----------
 export function openShop(kind) {
   const cfg = G.D.biz.shops[kind];
+  if (cfg.dogs) return openDogShop(kind);
   const b = G.D.world.buildings.find(x => x.id === kind);
   openSheet(b.name, [{
     id: 'shop', label: 'Trade',
@@ -1398,6 +1399,33 @@ const homeTab = (label = 'Hall', blurb = 'A small hall with a big future. Rest h
 });
 export function openHome(name) { openSheet(name || 'Your Hall', [homeTab()]); }
 
+// v0.17.1: dogs: the castle kennel (original breeds) and the Dog Shop (every breed) share this panel
+function dogsTab(forSale, atShop = false) {
+  const C = () => G.CS(), S = () => G.S;
+  return {
+    id: 'dg', label: 'Dogs',
+    render: () => {
+      const own = S().castle.dogs.map(id => G.breedDef(id)).filter(Boolean), homes = G.homesOwned();
+      const dot = b => `<span style="display:inline-block;width:.8em;height:.8em;border-radius:50%;background:${esc(b.color)};margin-right:.4em"></span>`;
+      const where = b => { const h = G.dogHome(b.id), cur = S().castle.dog === b.id ? 'me' : h || 'rest'; return `<select data-dw="${b.id}" aria-label="Where ${esc(b.name)} stays"><option value="me" ${cur === 'me' ? 'selected' : ''}>With you</option><option value="rest" ${cur === 'rest' ? 'selected' : ''}>Resting at the kennel</option>${homes.map(p => `<option value="${p.id}" ${cur === p.id ? 'selected' : ''}>Guards ${esc(p.name)}</option>`).join('')}</select>`; };
+      const mine = own.map(b => `<li class="row"><span class="grow"><b>${dot(b)}${esc(b.name)}</b><small>${esc(b.blurb)}</small>${where(b)}</span></li>`).join('') || '<li class="empty">No dogs yet.</li>';
+      const sale = (C().dogs?.breeds || []).filter(b => !own.includes(b) && forSale(b)).map(b => `<li class="row"><span class="grow"><b>${dot(b)}${esc(b.name)}</b><small>${esc(b.blurb)}</small></span><button data-a="buy" data-id="${b.id}" ${S().gold >= b.price ? '' : 'disabled'}>${b.price} gold</button></li>`).join('');
+      return `<p>${atShop ? esc(C().dogs.shop.keeper) + ': “' + esc(C().dogs.shop.greeting) + '”' : 'A companion dog follows you, goes for enemies, hunts wild game and fetches drops from the ground while you fight.'} One dog comes along at a time. ${esc(C().dogs.shop.home.replace('{gold}', C().dogs.homeGold))}</p>
+        <h3 class="section">Your dogs</h3><ul class="list">${mine}</ul>${sale ? `<h3 class="section">For sale</h3><ul class="list">${sale}</ul>` : ''}<p class="note" id="dgNote"></p>`;
+    },
+    bind: body => {
+      body.onchange = e => { const sel = e.target.closest('[data-dw]'); if (!sel) return; const id = sel.dataset.dw; if (sel.value === 'me') G.dogSet(id); else G.dogSend(id, sel.value === 'rest' ? null : sel.value); renderSheet(); refreshHud(); };
+      body.onclick = e => {
+        const b = e.target.closest('button'); if (!b || b.dataset.a !== 'buy') return;
+        const r = G.dogBuy(b.dataset.id, atShop); renderSheet(); const n = $('dgNote'); if (n) n.textContent = r.msg; refreshHud();
+      };
+    },
+  };
+}
+export function openDogShop(kind) {
+  const b = G.D.world.buildings.find(x => x.id === kind);
+  openSheet(b.name, [dogsTab(() => true, true)]);
+}
 // v0.16.6: the Silver Shop wardrobe: choose a piece and its design, wear it, and it shows on your hero
 function wardrobeTab() {
   return {
@@ -1437,18 +1465,7 @@ export function openCastle(name) {
       if (b.dataset.a === 'adopt') { const r = G.stableAdopt(); renderSheet(); const n = $('stNote'); if (n) n.textContent = r.msg; refreshHud(); }
     },
   };
-  const dogs = {
-    id: 'dg', label: 'Dogs',
-    render: () => `<p>A companion dog follows you, goes for enemies, hunts wild game and fetches drops from the ground while you fight. One comes along at a time; the rest wait at the castle.</p><ul class="list">${(C.dogs?.breeds || []).map(b => {
-      const own = c().dogs.includes(b.id), out = c().dog === b.id;
-      return `<li class="row"><span class="grow"><b><span style="display:inline-block;width:.8em;height:.8em;border-radius:50%;background:${esc(b.color)};margin-right:.4em"></span>${esc(b.name)}${out ? ' · with you' : own ? ' · at the castle' : ''}</b><small>${esc(b.blurb)}</small></span>${own ? `<button data-a="${out ? 'rest' : 'bring'}" data-id="${b.id}">${out ? 'Rest here' : 'Bring along'}</button>` : `<button data-a="buy" data-id="${b.id}">Adopt (${C.dogs.kennelCost} gold)</button>`}</li>`;
-    }).join('')}</ul><p class="note" id="dgNote"></p>`,
-    bind: body => body.onclick = e => {
-      const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.a === 'bring') G.dogSet(b.dataset.id); if (b.dataset.a === 'rest') G.dogSet(null);
-      const r = b.dataset.a === 'buy' ? G.dogBuy(b.dataset.id) : null; renderSheet(); const n = $('dgNote'); if (n && r) n.textContent = r.msg; refreshHud();
-    },
-  };
+  const dogs = dogsTab(b => b.castle);
   const show = () => openSheet(name || 'Your Castle', [homeTab('Castle', 'Your castle. Rest here to heal, and shelter people you have rescued.'), stable, dogs]);
   if (c().dogPending) {
     const bs = C.dogs.breeds; return choose(name || 'Your Castle', C.dogs.prompt, bs.map(b => ({ id: b.id, label: `${b.name}: ${b.blurb.split('.')[0]}` })), id => { G.dogChoose(id); toast(`${G.breedDef(id).name} is yours`, 'gold big'); show(); });
