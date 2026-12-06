@@ -665,6 +665,68 @@
      "They will say you are not kind. You free people. I know which of those matters."
     ]
    }
+  },
+  {
+   "id": "cass_tidelove",
+   "role": "combat",
+   "roleLabel": "Archer and katana",
+   "weapon": "hunters_yumi",
+   "weapons": [
+    "hunters_yumi",
+    "sefas_keepsake"
+   ],
+   "hit": 4,
+   "everyMs": 1000,
+   "join": "Archer for hire, jokes included at no extra charge.",
+   "advice": [],
+   "buffName": "Tidelove Cheer",
+   "buffText": "A yumi at range and a katana up close. Switch between them in the Followers menu",
+   "talk": {
+    "join": [
+     "I am the family's best archer. Nissa is the family's best everything else. We have a deal.",
+     "Left side, right side, I do not mind. I mind the front. The front is where the sharp things are.",
+     "Gran packed me three lunches. I ate them before we left the Gateway.",
+     "If you need a ranged hand I am your man. If you need a close one, I have a katana and an opinion.",
+     "I will help whatever you are up to. Light, dark, in between. Good company is good company.",
+     "They say I joke too much. I say the road needs it.",
+     "Do not look so serious. The bad guys can smell it.",
+     "Nissa will want a full report. I will make it dramatic."
+    ],
+    "kinship": [
+     "You are officially my favourite person to get shot at near.",
+     "If you ever cook, tell me. I will bring the appetite.",
+     "Family dinner is Sundays. You are on the list.",
+     "I would take an arrow for you. A small one. In a nice spot."
+    ],
+    "romance": [
+     "Careful, I am running out of jokes. Not feelings.",
+     "Move over. The view is better beside you.",
+     "You make the road feel short.",
+     "I would never say this to a crowd, so... hi.",
+     "My grandmother has questions. Brace yourself.",
+     "Walk with me. It is quieter than it looks."
+    ],
+    "later": {
+     "any": [
+      "Funny. I came along for a day and stayed for the roads.",
+      "Gran says I am taller since I joined you. I think it is the posture."
+     ],
+     "kinship": [
+      "You are family now. Terrible news for you, wonderful for me."
+     ],
+     "romance": [
+      "If someone asks, I was very cool about all of this."
+     ]
+    },
+    "pathLight": [
+     "You do the kindest things so loudly. I love it.",
+     "Everyone gets a hand. That is how Nissa raised us."
+    ],
+    "pathDark": [
+     "You scare people. They tip better, probably.",
+     "Whatever you pick, I have your back. That is the family rule."
+    ]
+   }
   }
  ],
  "dance": {

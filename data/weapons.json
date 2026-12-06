@@ -1009,6 +1009,21 @@
    },
    "blurb": "A premium longbow that looses a fan of arrows, wings spread.",
    "color": "#f0e8d0"
+  },
+  {
+   "id": "sefas_keepsake",
+   "name": "Sefa's Keepsake",
+   "family": "katana",
+   "tier": "epic",
+   "unique": true,
+   "buff": "heal",
+   "source": {
+    "kind": "quest",
+    "hint": "Cass carries it; his grandmother made it"
+   },
+   "blurb": "A short katana made by a grandmother's hands. Cass keeps it for when archery is too far away.",
+   "color": "#8ec8e8",
+   "shop": null
   }
  ],
  "guilds": [

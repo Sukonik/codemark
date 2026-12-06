@@ -1429,10 +1429,11 @@ export class WorldScene extends Phaser.Scene {
   }
   followerFight(n, def, time) {
     if (n.downUntil || time < (n.hitAt || 0)) return;
-    let best = null, bd = 90;
+    const fw = G.followerWeapon(n.id); let best = null, bd = fw?.ranged ? Math.min(190, fw.reach) : 90;   // v0.16.2: an archer reaches farther
     for (const sl of this.slimes) { if (sl.hp <= 0) continue; const d = Math.hypot(sl.x - n.s.x, sl.y - n.s.y); if (d < bd) { bd = d; best = sl; } }
     if (!best) return;
-    n.hitAt = time + def.everyMs;
+    n.hitAt = time + def.everyMs * (fw?.ranged ? 1.2 : 1);
+    if (fw?.ranged) { const c = this.add.circle(n.s.x, n.s.y - 14, 3.5, Phaser.Display.Color.HexStringToColor(fw.color || '#ffffff').color).setDepth(7000); this.tweens.add({ targets: c, x: best.x, y: best.y - 10, duration: 120, onComplete: () => c.destroy() }); }
     best.by = null;                                                // a follower's kill is not yours
     const h = G.followerDamage(n.id); this.hurtSlime(best, h.dmg);
     if (h.crit) this.float(n.s.x, n.s.y - 50, 'crit!', '#ffd36a');
