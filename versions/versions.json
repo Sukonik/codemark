@@ -4,7 +4,7 @@
    "version": "v0.13.2.3",
    "name": "Classic Light",
    "date": "2026-12-06",
-   "commit": "COMMIT",
+   "commit": "ae81203",
    "summary": "The original night light is back (and the top-left glitch is gone), and plots no longer need anyone's permission.",
    "highlights": [
     "Light style Classic (the v0.1/v0.2 night light) is the new default; Lamp modes still widen how far it reaches; Soft and Simple stay as options",
