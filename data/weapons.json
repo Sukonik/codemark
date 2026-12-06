@@ -793,6 +793,20 @@
     "hint": "Given by King Aldric when you are knighted"
    },
    "unique": true
+  },
+  {
+   "id": "tide_cleaver",
+   "name": "Tide-Cleaver",
+   "family": "greatsword",
+   "tier": "super",
+   "buff": "resist",
+   "unique": true,
+   "wave": {
+    "every": 3,
+    "range": 150,
+    "pct": 0.6
+   },
+   "blurb": "The Salt-Knight's curved greatsword. Every third swing throws a short water wave. DRAFT."
   }
  ],
  "guilds": [

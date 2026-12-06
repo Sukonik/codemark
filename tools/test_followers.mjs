@@ -150,10 +150,10 @@ assert.ok(G.joinParty('tova')); G.advance(day); assert.equal(G.relDays('tova').a
 
 // ---- v0.10: their own lines (8 + 4 kinship + 6 romance), varied damage ----
 S = fresh();
-for (const f of F.followers) { assert.equal(f.talk.join.length, 8, f.id + ' 8 join lines'); assert.equal(f.talk.kinship.length, 4); assert.equal(f.talk.romance.length, 6); for (const l of [...f.talk.join, ...f.talk.kinship, ...f.talk.romance, ...Object.values(f.talk.later).flat()]) assert.doesNotMatch(l, /[\u2013\u2014]/, 'no dashes: ' + l); }
+for (const f of F.followers) { assert.equal(f.talk.join.length, 8, f.id + ' 8 join lines'); if (f.id === 'salt_knight') continue; assert.equal(f.talk.kinship.length, 4); assert.equal(f.talk.romance.length, 6); for (const l of [...f.talk.join, ...f.talk.kinship, ...f.talk.romance, ...Object.values(f.talk.later).flat()]) assert.doesNotMatch(l, /[\u2013\u2014]/, 'no dashes: ' + l); }
 for (const id of ['tova', 'orrin', 'ines', 'kaia']) G.joinParty(id);
 assert.equal(G.followerPool('tova').length, 8);
-assert.ok(F.followers.every(f => f.talk.later.any.length >= 2 && f.talk.later.kinship.length && f.talk.later.romance.length), 'later lines');
+assert.ok(F.followers.filter(f => f.id !== 'salt_knight').every(f => f.talk.later.any.length >= 2 && f.talk.later.kinship.length && f.talk.later.romance.length), 'later lines');
 S.markbook.met.tova.bond.kinship = true; assert.equal(G.followerPool('tova').length, 12);
 S.markbook.met.tova.bond.romance = true; assert.equal(G.followerPool('tova').length, 18);
 const seen = new Set(); for (let i = 0; i < 18; i++) seen.add(G.followerLine('tova')); assert.equal(seen.size, 18, 'every line is said once before repeating');

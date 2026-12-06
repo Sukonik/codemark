@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.14.1",
+   "name": "Dungeon Engine",
+   "date": "2026-12-06",
+   "commit": "pending",
+   "summary": "Walk-in torchlit dungeons with Ultimate boss fights. The first is The Drowned Quay under Saltby, with the Salt-Knight.",
+   "highlights": [
+    "Dungeons are real maps you walk into: a door on the surface, a torchlit hall, a corridor and a boss arena (DRAFT layouts)",
+    "Torches flicker, and the dungeon uses the Classic light and Lumen's lamp modes",
+    "Boss health bar; ordinary melee barely hurts an Ultimate Mob, so you have to find its weak point",
+    "The Salt-Knight guards the Drowned Quay: he guards against blows, then drops his guard after a dash or a wave. Strike while he is open",
+    "New bosses.json data file, tools/test_bosses.mjs, and an old-save-safe dungeons record",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-boss.jpg",
+    "desktop-boss.jpg",
+    "desktop-hall.jpg"
+   ]
+  },
+  {
    "version": "v0.13.2.3",
    "name": "Classic Light",
    "date": "2026-12-06",
@@ -159,7 +179,7 @@
    "commit": "8db037f",
    "summary": "A magic wheel on U with a colour dot per school, rebindable spell keys 1 to 4, and a clean screen: spell buttons are now optional.",
    "highlights": [
-    "Hold U for the magic wheel: every learned spell has an icon, \u2605 marks your quick-slot favorites, and a dot shows white, red, black or tech magic",
+    "Hold U for the magic wheel: every learned spell has an icon, ★ marks your quick-slot favorites, and a dot shows white, red, black or tech magic",
     "Keys 1 to 4 and the wheel key are rebindable in Menu > System > Controls",
     "Spell buttons on screen are off by default (Settings > Spell buttons); a single small wheel button remains",
     "Old saves load untouched; new key bindings never steal a key you already use",

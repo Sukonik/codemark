@@ -11,7 +11,7 @@ globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'star', marks: [] };
 let S; const fresh = () => { G.setState(G.newState('Test', 'Hero', crest)); S = G.S; return S; };
 const D = G.D, W = D.world, npc = id => D.npcs.npcs.find(n => n.id === id);
-assert.equal(W.height, 282); assert.ok(W.rows.every(r => r.length === W.width));
+assert.equal(W.height, 354); assert.ok(W.rows.every(r => r.length === W.width));
 const blocked = new Set(); for (const b of W.buildings) for (let j = b.y; j < b.y + b.h; j++) for (let i = b.x; i < b.x + b.w; i++) blocked.add(i + ',' + j);
 for (const [x, y] of W.fires) blocked.add(x + ',' + y);
 const gate = W.gates[0]; const inGate = (x, y) => x >= gate.rect[0] && x <= gate.rect[2] && y >= gate.rect[1] && y <= gate.rect[3];

@@ -8,6 +8,7 @@ import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
 import * as C from './controls.js';
 import * as Music from './music.js';
+import { setupDungeons, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
 
 const T = 32;
 export const TALK_FIRST = 26, TALK_MET = 42;   // pixels: about 0.8 tile for strangers, 1.3 tiles once met
@@ -158,6 +159,7 @@ export class WorldScene extends Phaser.Scene {
     this.cameras.main.setBounds(0, 0, this.cols * T, this.rows * T).startFollow(this.player, true, 0.15, 0.15);
     this.lightPool = Array.from({ length: 28 }, () => this.make.image({ key: 'light', add: false })); this.lightList = []; this.lightImg = this.make.image({ key: 'light', add: false });
     this.buildDark();
+    setupDungeons(this);
     this.scale.on('resize', this.onResize, this);
     this.onResize();
 
@@ -341,7 +343,7 @@ export class WorldScene extends Phaser.Scene {
     if (m > 1) { vx /= m; vy /= m; }
     this.moving = m > 0.15;
     if (this.moving) {
-      const spd = SPEED * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.sailing ? 1 : G.rideFactor());
+      const spd = SPEED * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.sailing ? 1 : 1 + G.gearStat('speed') / 100) * (this.sailing ? 1 : G.rideFactor());
       if (this.time.now >= this.webUntil) this.moveBody(S.pos, vx * spd * dt, vy * spd * dt);        // stuck in a web: you cannot walk
       if (Math.abs(vx) > 0.1) this.player.setFlipX(vx < 0);
     }
@@ -363,7 +365,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.saveAcc > 20000) { this.saveAcc = 0; G.autosave(); }
 
     this.updateResources(time);
-    this.updateSlimes(dt, time, delta); this.updateFauna(time, delta);
+    this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); updateDungeons(this, time, delta);
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
     this.updateFollowers(time); this.updateHorse(time);
     this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
@@ -532,6 +534,7 @@ export class WorldScene extends Phaser.Scene {
     for (let i = this.slimes.length - 1; i >= 0; i--) {
       const sl = this.slimes[i], cfg = sl.cfg, sp = sl.sp;
       const d = Phaser.Math.Distance.Between(sl.x, sl.y, S.pos.x, S.pos.y);
+      if (cfg.dboss) { bossTick(this, sl, time, dt, d); continue; }                       // v0.14.1: dungeon bosses think for themselves (js/dungeon.js)
       if ((cfg.jungle || sp.near) && d > 1100) { this.removeMob(sl, i); continue; }                 // far behind you: gone, so the Rot stays cheap
       if (sp.night ? !G.isTrollTime() : (sp.hours && !G.inHours(G.hourNow(), sp.hours))) sl.leaving = true;   // out of hours: back to the cave
       let vx = 0, vy = 0;
@@ -600,6 +603,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.time.now < (this.braceUntil || 0)) dmgIn *= 1 - this.braceReduce;
     const blk = G.equippedWeapon().block || 0; if (blk) dmgIn *= 1 - blk;
     if (this.sailing) dmgIn *= 1 - G.activeBoat().reduce;
+    if (cfg.sea) dmgIn *= 1 - Math.min(0.8, G.gearStat('waterResist') / 100);   // v0.14.2: the Brine-Soaked Cloak eases water damage
     dmgIn = Math.max(1, Math.round(dmgIn));
     S.hp = Math.max(0, S.hp - dmgIn);
     this.cameras.main.shake(120, 0.004);
@@ -743,6 +747,7 @@ export class WorldScene extends Phaser.Scene {
     if (!best) for (const n of this.npcs) if (n.s.visible && !party.includes(n.id)) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), S.markbook.met[n.id] ? TALK_MET : TALK_FIRST);
     for (const c of this.caches) if (c.s.visible) consider({ kind: 'cache', ref: c, label: 'Search' }, dist(c.x * T + 16, c.y * T + 16), 46);
     for (const n of this.npcs) if (n.s.visible && !S.markbook.met[n.id] && dist(n.s.x, n.s.y) < 110) this.tip('stranger', 'Someone new. Walk right up to them to say hello.');
+    if (!best) dungeonTargets(this, consider, dist);
     if (!best) for (const b of [...G.D.world.buildings, ...this.plotDoors]) consider({ kind: 'door', ref: b, label: 'Enter' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 38);
     if (!best) for (const d of G.D.land?.plots || []) consider({ kind: 'sign', ref: d, label: 'Read' }, dist((d.rect[0]) * T + 16, (d.rect[1] + d.rect[3]) * T + 8), 40);
     if (!best) consider({ kind: 'shrine', label: 'Touch' }, dist(this.shrine.x, this.shrine.y + T + 8), 56);
@@ -788,6 +793,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'land') return this.land();
     if (t.kind === 'secret') return this.openSecretBox(t.ref);
     if (t.kind === 'mermaid') return this.mermaidTalk(t.ref);
+    if (t.kind === 'dungeon' || t.kind === 'dungeonExit' || t.kind === 'valve') return useDungeonTarget(this, t);
     if (t.kind === 'door') {
       const k = t.ref.kind;
       if (k === 'store' || k === 'tavern' || k === 'shop') openShop(t.ref.id);
@@ -858,10 +864,31 @@ export class WorldScene extends Phaser.Scene {
     if (w.ranged) this.shot(sl, w);
     if (hit.crit) this.float(sl.x, sl.y - 44, 'crit!', '#ffd36a');
     const k = w.knock || 14;
+    this.hitSrc = w.ranged ? 'ranged' : 'melee';
     this.hurtSlime(sl, dmg, (sl.x - S.pos.x) / d * k, (sl.y - S.pos.y) / d * k);
     this.onHitBuffs(sl, dmg);
+    this.weaponExtras(sl, w, dmg);
     if (w.fx) this.rangerFx(sl, w, dmg);
-    if (Math.random() < G.doubleChance() && sl.hp > 0) { this.float(sl.x + 10, sl.y - 40, 'twin', '#ffd36a'); this.hurtSlime(sl, Math.max(1, dmg - 1)); }
+    if (Math.random() < G.doubleChance() && sl.hp > 0) { this.float(sl.x + 10, sl.y - 40, 'twin', '#ffd36a'); this.hurtSlime(sl, Math.max(1, dmg - 1)); }    this.hitSrc = 'other';
+  }
+  // v0.14.2 and v0.14.3: the Tide-Cleaver's water wave and the Earth-Shaker Gauntlets' shockwave
+  weaponExtras(sl, w, dmg) {
+    const S = G.S, now = this.time.now;
+    if (w.wave) {
+      this.waveN = (this.waveN || 0) + 1;
+      if (this.waveN % w.wave.every === 0) {
+        const dx = sl.x - S.pos.x, dy = sl.y - S.pos.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+        const c = this.add.ellipse(S.pos.x, S.pos.y - 12, 30, 14, 0x7fd6ff, 0.8).setStrokeStyle(2, 0xffffff).setDepth(7000); this.tweens.add({ targets: c, x: S.pos.x + ux * w.wave.range, y: S.pos.y - 12 + uy * w.wave.range, alpha: 0.1, duration: 260, onComplete: () => c.destroy() });
+        for (const m of [...this.slimes]) { if (m === sl || m.hp <= 0) continue; const rx = m.x - S.pos.x, ry = m.y - S.pos.y, along = rx * ux + ry * uy, side = Math.abs(rx * uy - ry * ux); if (along > 0 && along < w.wave.range && side < 26) { m.by = w.family; this.float(m.x, m.y - 44, 'wave', '#7fd6ff'); this.hitSrc = 'ranged'; this.hurtSlime(m, Math.max(1, Math.round(dmg * w.wave.pct))); } }
+      }
+    }
+    if (G.gearStat('shockwave')) {
+      this.comboN = now - (this.comboAt || 0) < 1600 ? (this.comboN || 0) + 1 : 1; this.comboAt = now;
+      if (this.comboN % 3 === 0) {
+        const ring = this.add.circle(S.pos.x, S.pos.y - 6, 10, 0xd9c8a0, 0.35).setStrokeStyle(2, 0xffffff).setDepth(7000); this.tweens.add({ targets: ring, radius: 72, alpha: 0.05, duration: 280, onComplete: () => ring.destroy() });
+        for (const m of [...this.slimes]) { if (m.hp <= 0) continue; const rx = m.x - S.pos.x, ry = m.y - S.pos.y, L = Math.hypot(rx, ry) || 1; if (L < 72) { m.by = w.family; this.float(m.x, m.y - 44, 'shock', '#d9c8a0'); this.hitSrc = 'melee'; this.hurtSlime(m, Math.max(1, Math.round(dmg * 0.6)), rx / L * 30, ry / L * 30); } }
+      }
+    }
   }
   // Buffs that fire when you land a hit: healing, lifesteal and stunning.
   onHitBuffs(sl, dmg) {
@@ -912,8 +939,9 @@ export class WorldScene extends Phaser.Scene {
   }
 
   // Shared by melee and spells so kills, drops and xp are counted one way.
-  hurtSlime(sl, dmg, kx = 0, ky = 0) {
+  hurtSlime(sl, dmg, kx = 0, ky = 0, src = this.hitSrc) {
     if (sl.hp <= 0) return;
+    if (sl.cfg.dboss) return bossHit(this, sl, dmg, src);
     const cfg = sl.cfg, S = G.S;
     sl.hurtAt = this.time.now; sl.hp -= dmg; if (sl.cfg.neutral || sl.cfg.provokes) { sl.provoked = true; if (sl.cfg.neutral && !G.S.tips.mermaidWarn) { G.S.tips.mermaidWarn = 1; lumen('Mermaids are peaceful until you hit them. If one knocks you out, it keeps part of your gold.', 7000); } }
     this.float(sl.x, sl.y - (sl.kind === 'troll' ? 44 : sl.cfg.big ? 70 : 26), '-' + dmg, '#fff');
@@ -959,7 +987,8 @@ export class WorldScene extends Phaser.Scene {
     const r = this.castSpell(id);
     if (!r.ok) toast(r.lines[0]);
   }
-  castSpell(id) {
+  castSpell(id) { this.hitSrc = 'magic'; try { return this.castSpellInner(id); } finally { this.hitSrc = 'other'; } }
+  castSpellInner(id) {
     const r = tryCast(id);
     if (!r.ok) return r;
     const S = G.S, sp = r.spell;
@@ -1121,7 +1150,7 @@ export class WorldScene extends Phaser.Scene {
     S.pos.y = (t.rect[1] - 3) * T + 16; this.trail.length = 0; toast(r.msg + ' The keeper turns you back.', 'bad big');
   }
   bossBar(time) {                                                         // a simple health bar for the Rot Mother while you are near her
-    const S = G.S, b = this.slimes.find(m => m.cfg.boss && m.hp > 0 && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) < 520);
+    const S = G.S, b = this.slimes.find(m => (m.cfg.boss || m.cfg.dboss) && m.hp > 0 && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) < 520);
     if (!b) { if (this.bossG) { this.bossG.setVisible(false); this.bossT.setVisible(false); } return; }
     if (!this.bossG) { this.bossG = this.add.graphics().setDepth(9000); this.bossT = this.add.text(0, 0, '', { fontFamily: 'Alegreya Sans, sans-serif', fontSize: '14px', fontStyle: '700', color: '#f4efe0' }).setDepth(9001).setOrigin(0.5, 0); }
     // drawn in world units at the top of the view, so it stays put and stays sharp at any zoom or pixel ratio
@@ -1450,6 +1479,7 @@ export class WorldScene extends Phaser.Scene {
   // Quest givers appear once their quest is available (Oren, then Georgy).
   updateQuestNpcs() {
     for (const n of this.npcs) {
+      if (n.needsFlag) { if (!G.partyIds().includes(n.id)) n.s.setVisible(!!G.S.flags[n.needsFlag]); continue; }   // v0.14.2: the Salt-Knight appears on the docks once he has pledged
       if (!n.quest) continue;
       const q = G.quest(n.quest), S = G.S;
       const open = !!S.quests[q.id] || G.questAvailable(q);
@@ -1490,7 +1520,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   updateDark() {
-    const dk = G.darkness(), cam = this.cameras.main, v = cam.worldView, pf = G.S.prefs;
+    const inD = G.inDungeon(), dk = inD ? Math.max(G.darkness(), 0.9) : G.darkness(), cam = this.cameras.main, v = cam.worldView, pf = G.S.prefs;
     this.lamps.forEach(l => l.setAlpha(dk * 0.9));
     this.fires.forEach(f => f.glow.setAlpha(0.55 + dk * 0.35 + Math.sin(this.time.now / 120) * 0.05));
     const q = G.S.quests.mark_remembers;
@@ -1522,6 +1552,7 @@ export class WorldScene extends Phaser.Scene {
       Lc(G.S.pos.x, G.S.pos.y - 10, r > 0 ? r * 0.7 : 46);
       for (const [x, y] of G.D.world.lamps) Lc(x * T + 16, y * T + 10, 90);
       for (const f of this.fires) Lc(f.x, f.y + 4, 150);
+      if (inD) for (const l of this.dun.lights) Lc(l.x, l.y, 120);
       if (this.rune.alpha > 0.05) Lc(this.rune.x, this.rune.y, 110 * this.rune.alpha);
       return;
     }
@@ -1534,6 +1565,7 @@ export class WorldScene extends Phaser.Scene {
     L(G.S.pos.x, G.S.pos.y - 10, 46);                                    // always a tiny glow of your own
     for (const [x, y] of G.D.world.lamps) L(x * T + 16, y * T + 10, 90);
     for (const f of this.fires) L(f.x, f.y + 4, 150);
+    if (inD) for (const l of this.dun.lights) L(l.x, l.y, 120);
     if (this.rune.alpha > 0.05) L(this.rune.x, this.rune.y, 110 * this.rune.alpha);
     this.lightList.length = n; for (let i = 0; i < n; i++) this.lightList[i] = this.lightPool[i];
     if (n) this.dark.erase(this.lightList, 0, 0);

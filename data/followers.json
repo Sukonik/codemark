@@ -561,6 +561,47 @@
      ]
     }
    }
+  },
+  {
+   "id": "salt_knight",
+   "role": "combat",
+   "roleLabel": "Greatsword duelist",
+   "weapon": "greatsword",
+   "hit": 5,
+   "everyMs": 1100,
+   "join": "The tide goes where you go, Commander.",
+   "advice": [],
+   "buffName": "Tide Oath",
+   "buffText": "A steady blade at your side: rushes foes and draws their attention",
+   "talk": {
+    "join": [
+     "I have fought worse than you. Not many.",
+     "Lead on, Commander. I will follow and complain quietly.",
+     "The sea is behind me. Good riddance.",
+     "Armor, sword, one grudge. I travel light.",
+     "If it moves and is rude, I will handle it.",
+     "Saltby had good fish. I regret nothing.",
+     "You fight like someone who has read the rules and ignored them.",
+     "Do not worry. I died once. It was fine."
+    ],
+    "kinship": [
+     "You are the first rival who stayed to drink the ale.",
+     "Call me Knight. Only you."
+    ],
+    "romance": [
+     "The tide comes in. So do I, apparently."
+    ],
+    "pathLight": [
+     "Must you shine so bright? My armor is rusting from the glare, Commander.",
+     "A noble rescue. Truly, we are the heroes of a children's ballad.",
+     "You help everyone. I will pretend not to mind."
+    ],
+    "pathDark": [
+     "Ah, sneaking through shadows again. I died once; I'd rather not make it a habit.",
+     "Cold, ruthless, efficient. You remind me of the tide.",
+     "The dark suits you. It suits my armor, too."
+    ]
+   }
   }
  ],
  "dance": {

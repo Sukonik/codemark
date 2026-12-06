@@ -652,6 +652,47 @@
    "price": 110,
    "color": "#8a949c",
    "crafted": true
+  },
+  {
+   "id": "brine_cloak",
+   "name": "Brine-Soaked Cloak",
+   "slot": "cape",
+   "tier": "super",
+   "color": "#3d7a96",
+   "defense": 6,
+   "stat": {
+    "waterResist": 30,
+    "speed": 8
+   },
+   "unique": true,
+   "blurb": "Taken from the Salt-Knight. Eases water and frost damage by 30% and quickens your step by 8%. DRAFT."
+  },
+  {
+   "id": "earthshaker_gauntlets",
+   "name": "Earth-Shaker Gauntlets",
+   "slot": "hands",
+   "tier": "super",
+   "color": "#8a7a66",
+   "defense": 5,
+   "stat": {
+    "shockwave": 1
+   },
+   "unique": true,
+   "blurb": "Heavy gloves from the Rock-Giant. Every third melee hit in a row ends in a knockback shockwave. DRAFT."
+  },
+  {
+   "id": "cinder_heart_lantern",
+   "name": "Cinder-Heart Lantern",
+   "slot": "ward",
+   "tier": "super",
+   "color": "#ff7a2e",
+   "defense": 0,
+   "stat": {
+    "light": 35,
+    "burnAura": 1
+   },
+   "unique": true,
+   "blurb": "From the Ash-Golem. Your light reaches 35% farther and burns nearby shadow mobs in the dark. DRAFT."
   }
  ],
  "slots": [

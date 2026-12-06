@@ -3693,6 +3693,52 @@
    "age_group": "Working adult",
    "age_inferred": true,
    "kingdom": "Aldermark"
+  },
+  "salt_knight": {
+   "version": 6,
+   "category": "npc",
+   "variant": "base_functional_saltby_salt_knight",
+   "name": "The Salt-Knight",
+   "seed": 4417201,
+   "gender": "male",
+   "species": "human",
+   "body": "broad",
+   "hairstyle": "swept",
+   "headwear": "helm",
+   "face": "mature",
+   "expression": "confident",
+   "outfit": "armor",
+   "prop": "sword",
+   "asymmetry": "cross-body strap",
+   "pose": "forward lean",
+   "flow": "scarf",
+   "primary": "#56646f",
+   "accent": "#7fe0ff",
+   "skin": "#9aa6ad",
+   "hair": "#26303a",
+   "border": true,
+   "preset": {
+    "preset_name": "base_functional_saltby_salt_knight",
+    "canvas_size": "48x48",
+    "perspective": "Top-Down 3/4",
+    "head_to_body_ratio": "1:4",
+    "outline_style": "Pure Black",
+    "palette_max_colors": 16,
+    "shading_technique": "Cel-Shaded",
+    "primary_silhouette_hook": "ponytail hair and none + burgundy vest with cross-body strap + forward lean staff and flowing scarf",
+    "animation_frames": {
+     "idle": 4,
+     "walk": 4,
+     "action": 3
+    },
+    "release_scope": "base",
+    "evolves_from": null,
+    "has_inferred_details": true
+   },
+   "age": 36,
+   "age_group": "Working adult",
+   "age_inferred": true,
+   "kingdom": "Emberwell"
   }
  },
  "mobs": {
