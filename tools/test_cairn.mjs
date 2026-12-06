@@ -119,7 +119,7 @@ standIn('sa_shore'); assert.match(G.buildWhy('ca_shafthouse'), /town/);
 
 // guilds: requirements, fee, perks, one join, crest
 S = fresh(); S.gold = 1000;
-assert.match(G.guildWhy('redaxe'), /Tova/); S.flags.redAxeTrial = true; assert.match(G.guildWhy('redaxe'), /Melee level 3/);
+assert.match(G.guildWhy('redaxe'), /Melee level 3/, 'no trial gate (v0.14.6)');
 S.skills.melee = 300; assert.equal(G.guildWhy('redaxe'), ''); assert.equal(G.guildPerk('damage'), 0);
 assert.equal(G.joinGuild('redaxe'), true); assert.equal(G.joinGuild('redaxe'), false); assert.equal(S.gold, 910);
 assert.equal(S.weapons.includes('red_axe'), true, 'joining gives the guild weapon'); assert.equal(G.guildPerk('damage'), 1); G.equipWeapon(null); assert.equal(G.guildPerk('damage'), 0, 'combat perks need the guild weapon'); G.equipWeapon('red_axe');

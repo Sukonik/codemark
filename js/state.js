@@ -283,7 +283,7 @@ export function recruitWhy(id) {             // why this person cannot join righ
   if (!followersOn()) return 'Followers is switched off in AddOns';
   if (!f || !n) return 'Not a follower';
   if (!S.markbook.met[id]) return 'You have not met them yet';
-  if (n.quest && !S.quests[n.quest]?.done) return `Finish their trial first (${quest(n.quest)?.title || n.quest})`;
+  if (f.guild && !S.guilds[f.guild]) return `Join the ${guildDef(f.guild)?.name || 'guild'} first`;   // v0.14.6: guild people follow once you are a member; no trial or quest gate
   if (isActive(id)) return 'Already with you';
   if (f.exclusive) { const other = partyIds().find(o => o !== id && followerDef(o)?.exclusive === f.exclusive); if (other) return `${n.name} does not travel with ${npcInfo(other).name}. Ask ${npcInfo(other).name} to wait at home first`; }
   if (partyIds().length >= followerCap()) return `Your party is full (${partyIds().length}/${followerCap()})`;
@@ -925,6 +925,7 @@ export function joinGuild(id) {
   S.gold -= g.join?.gold || 0;
   S.guilds[id] = { joined: S.time.day };
   logEvent(`Joined ${g.name}`);
+  for (const f of FD().followers) if (f.guild === id) meet(f.id);   // v0.14.6: joining a guild introduces its follower
   const gained = recalcMaxHp(); S.hp = Math.min(S.maxHp, S.hp + Math.max(0, gained));   // +10 health for every guild
   if (g.weaponId) giveWeapon(g.weaponId, 'join');
   if (g.crest) grantCrest(g.crest);

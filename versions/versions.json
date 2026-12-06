@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.14.6",
+   "name": "Open Followers",
+   "date": "2026-12-06",
+   "commit": "pending",
+   "summary": "No follower is locked behind a quest any more. Guild people follow once you join their guild; everyone else is simply there to meet and recruit.",
+   "highlights": [
+    "Followers are no longer locked behind trials or quests: Tova, Orrin, Ines and Kaia become follower options when you join their guild, and Calla and Odessa are open once you have met them",
+    "Guild membership no longer needs a trial: Red Axe and Stonebound need only the gold and skill, like the other guilds",
+    "Joining a guild introduces its follower, so they show up in People > Followers right away",
+    "Their quests still come up through chat and on their follower card, but are optional",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "followers-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.14.5",
    "name": "Paper Bosses and Companions",
    "date": "2026-12-06",

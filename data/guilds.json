@@ -12,9 +12,7 @@
     "gold": 120,
     "skills": {
      "mining": 2
-    },
-    "flag": "builderCharter",
-    "hint": "Talk to Orrin Slate first"
+    }
    },
    "perk": {
     "buildDiscount": 0.2
@@ -34,9 +32,7 @@
     "gold": 90,
     "skills": {
      "melee": 3
-    },
-    "flag": "redAxeTrial",
-    "hint": "Take Tova's trial first"
+    }
    },
    "perk": {
     "damage": 1
