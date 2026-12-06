@@ -24,7 +24,7 @@ for (const r of D.recipes.recipes) {
   for (const k of Object.keys(r.needs)) assert.ok(G.item(k), `${r.id} needs a real item: ${k}`);
   for (const k of Object.keys(r.makes || {})) { assert.ok(G.item(k), `${r.id} makes a real item: ${k}`); assert.ok(shapes.has(G.item(k).icon), 'icon shape for ' + k); }
   if (r.gear) assert.ok(G.gearDef(r.gear)?.crafted, `${r.id} makes crafted gear`);
-  assert.ok(r.makes || r.gear, r.id + ' makes something');
+  assert.ok(r.makes || r.gear || r.weapon, r.id + ' makes something');
 }
 for (const [id, st] of Object.entries(D.recipes.stations)) for (const sh of st.shops) assert.ok(D.biz.shops[sh], `${id} station shop exists: ${sh}`);
 for (const sh of D.recipes.stations.anvil.shops) assert.ok(D.biz.shops[sh].forge || D.biz.shops[sh].focus || sh === 'glens_smithy', 'anvils are in forges or smithies: ' + sh);

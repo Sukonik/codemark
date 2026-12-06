@@ -84,6 +84,7 @@ function defaults() {
     farm: { beds: {} },                  // v0.12.7: garden beds on your land, by plot
     castle: { stable: false, horses: [], dogs: [], dog: null, dogPending: false },   // v0.16.5: the castle's stable and dogs
     wedding: { spouse: null, day: 0 },
+    meal: null,    // v0.17.0: the timed buff from a meal or a whetstone { kind, amount, until }
     fashion: {},   // v0.16.6: the design you chose for each fashion piece
     mounts: { horse: null, riding: false },   // v0.12.7: your horse (name, bond, fed) and whether you are riding
     look: { gender: 'male', hairstyle: '', hair: '', skin: '', body: '', headwear: '' },   // v0.12.4: how your hero looks (blank means the default for that gender)
@@ -476,9 +477,11 @@ export function craft(recipeId, shopId) {
   if (skillLevel(st.skill) < r.level) return { ok: false, msg: `Needs ${st.skill} level ${r.level}.` };
   for (const [k, n] of Object.entries(r.needs)) if ((S.inv[k] || 0) < n) return { ok: false, msg: `You need ${n} ${item(k).name}.` };
   if (r.gear && S.gearOwned.includes(r.gear)) return { ok: false, msg: `You already forged the ${gearDef(r.gear).name}.` };
+  if (r.weapon && S.weapons.includes(r.weapon)) return { ok: false, msg: `You already forged the ${weaponDef(r.weapon).name}.` };
   for (const [k, n] of Object.entries(r.needs)) take(k, n);
   for (const [k, n] of Object.entries(r.makes || {})) give(k, n);
   if (r.gear) giveGear(r.gear);
+  if (r.weapon) giveWeapon(r.weapon, 'crafted');
   S.crafts.made[r.id] = (S.crafts.made[r.id] || 0) + 1;
   addXp(st.skill, r.xp); logEvent(`${st.skill === 'smithing' ? 'Forged' : 'Cooked'} ${r.name}`); emit('inv'); autosave();
   return { ok: true, msg: `${st.skill === 'smithing' ? 'Forged' : 'Cooked'}: ${r.name}` };
@@ -707,7 +710,7 @@ export const isNewWeapon = id => !(S.seenWeapons || []).includes(id) && S.weapon
 // Melee damage for one hit: weapon base (enchants included), a little from melee level, a 50% bonus point, perks and gear.
 export function weaponDamage(rnd = Math.random, opts = {}) {
   const w = equippedWeapon();
-  let d = w.damage + Math.floor(skillLevel('melee') / 3) + (rnd() < 0.5 ? 1 : 0) + guildPerk('damage') + gearStat('damage') + songBuff('damage') + (bondBuff('tova') && w.family === 'axe' ? 1 : 0);
+  let d = w.damage + Math.floor(skillLevel('melee') / 3) + (rnd() < 0.5 ? 1 : 0) + guildPerk('damage') + gearStat('damage') + mealStat('might') + songBuff('damage') + (bondBuff('tova') && w.family === 'axe' ? 1 : 0);
   let crit = false;
   if (w.crit && rnd() < w.crit) { d *= 2; crit = true; }
   if (w.mounted && S.mounts?.horse && S.mounts.riding) d = Math.round(d * w.mounted);     // v0.16.1: the Yumi hits twice as hard from horseback
@@ -771,7 +774,7 @@ export function unequipGear(slot) { const was = gearDef(S.gear[slot]); S.gear[sl
 // Armor adds up across everything worn that has a defense number; jewelry stats add up the same way.
 export function armorDefense() {
   let t = 0; for (const id of wornIds()) { const g = gearDef(id); if (g?.defense) t += g.defense + enchantLevel(id) * (D.enchant?.per?.armor?.defense || 3); }
-  return Math.min(80, t);
+  return Math.min(80, t + mealStat('guard'));
 }
 export function gearStat(stat) {
   let t = 0; for (const id of wornIds()) { const g = gearDef(id); if (g?.stat?.[stat]) t += g.stat[stat] + enchantLevel(id) * (D.enchant?.per?.jewelry?.stat || 1); }
@@ -2059,3 +2062,10 @@ export function householdGives() {   // married to Nissa and living in the Silve
   const w = D.tidelove?.wedding?.perk; if (!w || spouse() !== D.tidelove.npc || !mansionOwned()) return;
   S.gold += w.gold; S.stats.earned += w.gold; emit('gold'); logEvent(w.line.replace('{gold}', w.gold));
 }
+
+// ---------- v0.17.0: meals and whetstones give a timed buff ----------
+export const mealNow = () => (S?.meal && S.meal.until > nowMin()) ? S.meal : null;
+export const mealStat = kind => { const m = mealNow(); return m && m.kind === kind ? m.amount : 0; };
+export const mealLeft = () => { const m = mealNow(); return m ? Math.max(1, Math.ceil(m.until - nowMin())) : 0; };
+export function startMeal(def) { S.meal = { kind: def.kind, amount: def.amount, until: nowMin() + def.minutes }; emit('meal'); return S.meal; }
+export const MEAL_LABEL = { might: 'more damage', guard: 'more damage blocked', swift: 'faster movement' };

@@ -751,6 +751,124 @@
    "color": "#7a5a9a",
    "icon": "pile",
    "cat": "other"
+  },
+  {
+   "id": "garlic_bread",
+   "name": "Garlic bread",
+   "value": 14,
+   "color": "#d9a45a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 22,
+    "label": "Eat",
+    "meal": {
+     "kind": "guard",
+     "amount": 5,
+     "minutes": 15
+    }
+   }
+  },
+  {
+   "id": "honey_cake",
+   "name": "Honey cake",
+   "value": 22,
+   "color": "#e0b040",
+   "icon": "steak",
+   "cat": "food",
+   "use": {
+    "heal": 28,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 8,
+     "minutes": 15
+    }
+   }
+  },
+  {
+   "id": "fish_chowder",
+   "name": "Fish chowder",
+   "value": 24,
+   "color": "#c8b890",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 36,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 10,
+     "minutes": 20
+    }
+   }
+  },
+  {
+   "id": "venison_stew",
+   "name": "Venison stew",
+   "value": 30,
+   "color": "#7a3a22",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 42,
+    "label": "Eat",
+    "meal": {
+     "kind": "might",
+     "amount": 2,
+     "minutes": 20
+    }
+   }
+  },
+  {
+   "id": "hunters_pie",
+   "name": "Hunter's pie",
+   "value": 34,
+   "color": "#a0663a",
+   "icon": "steak",
+   "cat": "food",
+   "use": {
+    "heal": 46,
+    "label": "Eat",
+    "meal": {
+     "kind": "guard",
+     "amount": 8,
+     "minutes": 20
+    }
+   }
+  },
+  {
+   "id": "royal_feast",
+   "name": "Royal feast",
+   "value": 70,
+   "color": "#c8963a",
+   "icon": "steak",
+   "cat": "food",
+   "use": {
+    "heal": 80,
+    "label": "Eat",
+    "meal": {
+     "kind": "might",
+     "amount": 3,
+     "minutes": 30
+    }
+   }
+  },
+  {
+   "id": "whetstone",
+   "name": "Whetstone",
+   "value": 16,
+   "color": "#9aa4ac",
+   "icon": "pile",
+   "cat": "material",
+   "use": {
+    "label": "Sharpen",
+    "meal": {
+     "kind": "might",
+     "amount": 2,
+     "minutes": 30
+    }
+   }
   }
  ],
  "fishing": {
@@ -1992,5 +2110,6 @@
   "common": "Common",
   "epic": "Strong",
   "super": "Boss-class"
- }
+ },
+ "mealNote": "v0.17.0. use.meal gives a timed buff: might (+damage), guard (+percent damage blocked), swift (+percent speed). One at a time; a new one replaces the old."
 }

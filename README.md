@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.17.0 Smithing and Cooking** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.17.0/) · [guide](#smithing-and-cooking-v0170)) 2026-12-06. Meals give timed buffs and smiths forge their own weapons (DRAFT balance).
+
 **v0.16.6 Wardrobe and Wedding** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.16.6/) · [guide](#wardrobe-and-wedding-v0166)) 2026-12-06. Silver Shop wardrobe (wearable, designs you choose) and Nissa's wedding (DRAFT).
 
 **v0.16.5 Castle Stable and Dogs** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.16.5/) · [guide](#castle-stable-and-dogs-v0165)) 2026-12-06. Castle Horse Stable (six horses), companion dogs (Akita, Brittany, Pointer) and Cass's wedding (DRAFT).
@@ -123,7 +125,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.16.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.17.0) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.17.0** Smithing and Cooking | 2026-12-06 | Meal buffs (might, guard, swift), whetstones, and five forgeable weapons. | [Play](https://sukonik.github.io/codemark/versions/v0.17.0/) | [Phone](https://sukonik.github.io/codemark/versions/v0.17.0/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.16.6** Wardrobe and Wedding | 2026-12-06 | Silver Shop Wardrobe: wearable fashion in chosen designs that shows on your hero; Nissa wedding. | [Play](https://sukonik.github.io/codemark/versions/v0.16.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.16.6/m/) | [source](https://github.com/Sukonik/codemark/commit/d25426d5a54137dbc05853d488f44358b316487c) |
 | **v0.16.5** Castle Stable and Dogs | 2026-12-06 | Castle Horse Stable (6 horses), companion dogs Akita, Brittany and Pointer, Cass wedding and Duke/Duchess title. | [Play](https://sukonik.github.io/codemark/versions/v0.16.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.16.5/m/) | [source](https://github.com/Sukonik/codemark/commit/6f8a5181730d14750a496bf16dc49e3ffa212d35) |
 | **v0.16.4** The Hunting Lodge and Castles | 2026-12-06 | Cass's hunting lodge quest, six buyable Aldermark buildings and two castles. | [Play](https://sukonik.github.io/codemark/versions/v0.16.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.16.4/m/) | [source](https://github.com/Sukonik/codemark/commit/b9b0a2087ac4dafd10d4b1d233e53b98ad77a745) |
@@ -767,6 +770,12 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Smithing and Cooking (v0.17.0)
+
+Cook at a **Hearth** (any inn) and forge at an **Anvil** (any forge). New dishes: **garlic bread**, **honey cake**, **fish chowder**, **venison stew**, **hunter's pie** and the **royal feast**. Eat one from the Bag (or the eat hotkey) to heal and gain a buff for 15 to 30 minutes: *might* adds damage, *guard* blocks more damage, *swift* moves you faster. A new meal replaces the old one. At the anvil, make **whetstones** (a short might buff) and forge a **Blade**, **Hewer**, **Pike**, **Maul** or the **Tidelove Steel Katana**. Each weapon is made once and is yours to keep. Balance is DRAFT.
+
+<p align="center"><img src="docs/screenshots/v0.17.0/phone-anvil.jpg" alt="The anvil" width="22%"> <img src="docs/screenshots/v0.17.0/desktop-hearth.jpg" alt="The hearth" width="38%"></p>
+
 ## Wardrobe and Wedding (v0.16.6)
 
 Lease the **Silver Shop** (needs the Silver Mansion) and open its new **Wardrobe** tab. Pick a design from each piece's drop-down, buy it, and wear it: worn armor changes your hero's colour and a cape changes the accent. Each fashion piece worn adds 1 percent to what shops pay you (up to 6). Romance **Nissa Tidelove** and own the mansion and she proposes when you talk to her. You can marry one person at a time (Cass makes you a Duke or Duchess once you own a castle). Married to Nissa, the household earns 25 gold each morning. Lore is DRAFT.
@@ -1071,7 +1080,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.16.6). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.17.0). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
