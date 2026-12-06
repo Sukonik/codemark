@@ -35,14 +35,14 @@
   {
    "id": "follower",
    "name": "Follower",
-   "text": "Trust 60 and 10 days of service. Joins your party.",
-   "open": false
+   "text": "Trust 60 and 10 days of service. Joins your party and fights beside you.",
+   "open": true
   },
   {
    "id": "thane",
    "name": "Thane",
-   "text": "Trust 100, 30 days of service, and a title or land. Guards a hearth and can still act as a Follower.",
-   "open": false
+   "text": "Trust 100, 30 days of service, and a title (400 gold). Governs a plot of yours and guards the hearth. Can ride with you as a Follower, then go home again.",
+   "open": true
   }
  ],
  "bonds": [
@@ -301,6 +301,9 @@
      "k2": 3,
      "folk": 2
     }
+   },
+   "open": {
+    "k1": -1
    }
   },
   "kingdoms": {
@@ -339,15 +342,66 @@
    {
     "id": "follower",
     "name": "Follower",
-    "text": "Trust 60 and 10 days of service. Joins your party.",
-    "open": false
+    "text": "Trust 60 and 10 days of service. Joins your party and fights beside you.",
+    "open": true
    },
    {
     "id": "thane",
     "name": "Thane",
-    "text": "Trust 100, 30 days of service, and a title or land. Guards a hearth and can still act as a Follower.",
-    "open": false
+    "text": "Trust 100, 30 days of service, and a title (400 gold). Governs a plot of yours and guards the hearth. Can ride with you as a Follower, then go home again.",
+    "open": true
    }
-  ]
+  ],
+  "thane": {
+   "gold": 8,
+   "give": {},
+   "folk": 1
+  },
+  "support": {
+   "steward": 3,
+   "thane": 6
+  },
+  "followerTemplate": {
+   "role": "combat",
+   "roleLabel": "Freed fighter",
+   "weapon": "sword",
+   "hit": 2,
+   "everyMs": 1500,
+   "join": "I was not free this time last season. Where you go, I go.",
+   "buffName": "Free Hearted",
+   "buffText": "Fights for a place they chose",
+   "talk": {
+    "join": [
+     "Every road looks different when nobody owns you.",
+     "I am not sure what to do with a whole afternoon to myself. Walking beside you will do.",
+     "Hold the line. I know what I am fighting for.",
+     "I still check for the collar sometimes. Then I remember.",
+     "Somebody gave me a choice once. I am spending it well.",
+     "If the nobles ask, I am a servant. If they ask twice, I am a very rude servant."
+    ],
+    "kinship": [
+     "You did not have to give me this much. I will not waste it.",
+     "Friends are a new thing for me. I am finding I like it.",
+     "Whatever comes, I am on your side."
+    ],
+    "romance": [
+     "I used to dream of being anywhere but where I was. Now I dream of staying.",
+     "You looked at me like a person before you knew anything else about me.",
+     "Take my hand. There is no one left to ask permission from."
+    ],
+    "later": {
+     "any": [
+      "We have walked a long way, you and me.",
+      "I forget some days that I used to be afraid."
+     ],
+     "kinship": [
+      "Home is whoever you walk beside."
+     ],
+     "romance": [
+      "Wherever you sleep tonight, I will be near."
+     ]
+    }
+   }
+  }
  }
 }

@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.15.3",
+   "name": "Followers and Thanes",
+   "date": "2026-12-06",
+   "commit": "pending",
+   "summary": "Freed and rescued people can now rise to Follower and Thane. Followers fight beside you, thanes govern a plot and guard your hearth, and Aldermark's nobles notice anyone you do not disguise.",
+   "highlights": [
+    "Follower (Trust 60 and 10 days of service): they join your party from People > Followers and fight beside you, with their own lines of talk (DRAFT)",
+    "Thane (Trust 100, 30 days, and a 400 gold title): governs a plot of yours; at home they repair it, bring in coin and raise your name with the townsfolk; call them out as a Follower any time and send them home again",
+    "Freed people travel disguised as plain servants by default. Take them openly through Aldermark and the nobles notice (once a day, your standing there drops a little)",
+    "Stewards and thanes from rescues bring in trade coin at dawn, easing the embargo on Aldermark",
+    "Stepping down to servant or steward takes them out of your party; old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-staff.jpg",
+    "desktop-staff.jpg",
+    "desktop-followers.jpg"
+   ]
+  },
+  {
    "version": "v0.15.2",
    "name": "Freedom and Trust",
    "date": "2026-12-06",

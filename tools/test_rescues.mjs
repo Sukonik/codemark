@@ -56,7 +56,7 @@ assert.ok(!G.rescueDef('inkwell_scribe').return, 'only royals are returned for c
 // ---- servants and their tasks ----
 S = fresh(); S.crew.push({ id: 'c1', cid: 'x', name: 'Pell', kind: 'servant', assigned: null, task: 'rest', day: 1 }, { id: 'c2', cid: 'y', name: 'Ruth', kind: 'steward', assigned: null, day: 1 });
 assert.ok(G.setCrewTask('c1', 'firewood').ok); assert.ok(!G.setCrewTask('c2', 'firewood').ok, 'only servants'); assert.ok(!G.setCrewTask('c1', 'nope').ok);
-assert.ok(!G.setCrewRole('c1', 'thane').ok && !G.setCrewRole('c1', 'follower').ok, 'thane and follower are not open yet'); S.crew[0].trust = 5; assert.match(G.setCrewRole('c1', 'steward').msg, /Trust 30/); S.crew[0].trust = 30; assert.ok(G.setCrewRole('c1', 'steward').ok); assert.equal(S.crew[0].kind, 'steward'); assert.ok(G.setCrewRole('c1', 'servant').ok);
+assert.ok(!G.setCrewRole('c1', 'thane').ok && !G.setCrewRole('c1', 'follower').ok, 'follower and thane must be earned'); S.crew[0].trust = 5; assert.match(G.setCrewRole('c1', 'steward').msg, /Trust 30/); S.crew[0].trust = 30; assert.ok(G.setCrewRole('c1', 'steward').ok); assert.equal(S.crew[0].kind, 'steward'); assert.ok(G.setCrewRole('c1', 'servant').ok);
 G.setCrewTask('c1', 'firewood'); S.gold = 100; const logs0 = S.inv.logs || 0; G.advance(1440); assert.ok((S.inv.logs || 0) >= logs0 + 3, 'firewood arrives at dawn');
 G.setCrewTask('c1', 'chores'); const gg = S.gold; G.advance(1440); assert.ok(S.gold >= gg - 8 + 4 - 1, 'chores pay'); 
 
@@ -79,6 +79,28 @@ assert.match(G.setCrewRole(sc.id, 'steward').msg, /Trust 30/); sc.trust = 40; co
 S.land.plots.em_millrow = { since: 1, bp: 'cottage', stage: 0, done: false, damaged: false }; assert.ok(G.assignHome(sc.id, 'em_millrow').ok); assert.ok(!G.assignHome('nope', 'em_millrow').ok);
 S.inv.stone = 20; S.inv.logs = 20; S.inv.plank = 20; G.advance(1440); assert.ok(S.land.plots.em_millrow.stage >= 1, 'a stage was built while you were away');
 for (let i = 0; i < 8; i++) G.advance(1440); assert.equal(S.land.plots.em_millrow.done, true, 'the steward finishes the home');
+
+// ---- v0.15.3: Followers and Thanes ----
+S = fresh(); G.acceptRescue('greywater_cook'); S.rescues.greywater_cook.negotiated = true; G.resolveRescue('greywater_cook', { role: 'role' }); S.gold = 1000; G.meet('nell_garrow');
+const fc = S.crew[0]; assert.equal(fc.freed, true); assert.equal(fc.disguise, true); assert.ok(!G.followerDef('nell_garrow'), 'servants are not followers');
+assert.match(G.setCrewRole(fc.id, 'follower').msg, /Trust 60/); fc.trust = 70; assert.match(G.setCrewRole(fc.id, 'follower').msg, /10 days/); fc.days = 10;
+assert.ok(G.setCrewRole(fc.id, 'follower').ok && fc.kind === 'follower'); assert.ok(G.followerDef('nell_garrow')?.derived && G.followerList().some(f => f.id === 'nell_garrow'));
+assert.equal(G.recruitWhy('nell_garrow'), ''); assert.ok(G.joinParty('nell_garrow') && G.partyIds().includes('nell_garrow')); assert.ok(G.followerPool('nell_garrow').length >= 6, 'they have things to say');
+// openly travelling in Aldermark is noticed once a day; disguised is not
+const k1p = G.EM().kingdoms.k1.places[0], pl = G.D.world.places.find(p => p.id === k1p), cx = Math.floor((pl.rect[0] + pl.rect[2]) / 2) * 32, cy = Math.floor((pl.rect[1] + pl.rect[3]) / 2) * 32;
+S.pos.x = cx; S.pos.y = cy; assert.equal(G.placeNow(), k1p); assert.equal(G.k1Watch(), '', 'disguised: nobody notices'); const k1b = S.emancipation.k1;
+assert.ok(G.setDisguise(fc.id, false).ok); assert.match(G.k1Watch(), /noticed/); assert.equal(S.emancipation.k1, k1b - 1); assert.equal(G.k1Watch(), '', 'once a day');
+S.pos.x = 30 * 32; S.pos.y = 30 * 32; S.time.day++; assert.equal(G.k1Watch(), '', 'not in Aldermark');
+// thane: needs trust, days and a title
+assert.match(G.setCrewRole(fc.id, 'thane').msg, /Trust 100/); fc.trust = 100; assert.match(G.setCrewRole(fc.id, 'thane').msg, /30 days/); fc.days = 30; S.gold = 100; assert.match(G.setCrewRole(fc.id, 'thane').msg, /400 gold/); S.gold = 600;
+const kb = S.emancipation.k2; assert.ok(G.setCrewRole(fc.id, 'thane').ok && fc.kind === 'thane' && fc.title && S.gold === 200 && S.emancipation.k2 === kb + 3, 'a title costs gold and raises standing');
+assert.ok(G.partyIds().includes('nell_garrow'), 'a thane can still ride with you'); S.land.plots.em_millrow = { since: 1, bp: 'cottage', stage: 1, done: true, damaged: true }; assert.ok(G.assignHome(fc.id, 'em_millrow').ok);
+const f3 = S.emancipation.folk; G.advance(1440); assert.ok(S.land.plots.em_millrow.damaged, 'out with you, no rounds');
+S.followers.party = S.followers.party.filter(x => x !== 'nell_garrow'); const g4 = S.gold; G.advance(1440);
+assert.ok(!S.land.plots.em_millrow.damaged, 'at home the thane guards the plot'); assert.equal(S.gold, g4 + G.EM().thane.gold + G.EM().support.thane - G.D.staff.kinds.thane.wage, 'and brings in coin'); assert.ok(S.emancipation.folk > f3, 'and raises your name with the townsfolk');
+assert.ok(G.joinParty('nell_garrow'), 'the thane can be called back as a follower');
+assert.ok(G.setCrewRole(fc.id, 'servant').ok && !G.partyIds().includes('nell_garrow') && !G.followerDef('nell_garrow'), 'stepping down leaves the party');
+for (const r of G.D.rescues.roles) assert.equal(r.open, true, r.id + ' open'); for (const t of [G.EM().followerTemplate.join, ...Object.values(G.EM().followerTemplate.talk).flat(2)]) assert.doesNotMatch(String(t), /[–—]/, 'no dashes');
 
 // ---- old saves ----
 S = fresh(); const pk = G.toPacket(); delete pk.state.rescues; G.setState(G.fromPacket(JSON.stringify(pk))); assert.deepEqual(G.S.rescues, {}, 'old saves fill in'); delete pk.state.emancipation; G.setState(G.fromPacket(JSON.stringify(pk))); assert.equal(G.S.emancipation.freed, 0);

@@ -262,7 +262,13 @@ export function giveGift(npcId, itemId) {
 // Data is followers.json. Relationship progress lives with the person in the MarkBook (S.markbook.met[id].travel / .bond);
 // S.followers holds who is with you, who waits where, today's morning bonus and the four romance quests.
 export const FD = () => D.followers || { followers: [], offers: [], cap: 4 };
-export const followerDef = id => FD().followers.find(f => f.id === id);
+export const followerDef = id => FD().followers.find(f => f.id === id) || derivedFollower(id);
+// v0.15.3: a freed or rescued person who rises to Follower or Thane gets a follower card built from data (rescues.json followerTemplate)
+export function derivedFollower(id) {
+  const c = S?.crew?.find(x => x.npc === id && (x.kind === 'follower' || x.kind === 'thane')), T = EM().followerTemplate; if (!c || !T) return null;
+  return { id, derived: true, role: T.role, roleLabel: c.kind === 'thane' ? 'Thane' : T.roleLabel, weapon: T.weapon, hit: T.hit, everyMs: T.everyMs, join: T.join, advice: [], buffName: T.buffName, buffText: T.buffText, talk: T.talk };
+}
+export const followerList = () => [...FD().followers, ...(S?.crew || []).filter(c => c.npc && (c.kind === 'follower' || c.kind === 'thane')).map(c => derivedFollower(c.npc)).filter(Boolean)];
 export const followersOn = () => !!S && getAddonStatus(FD().addon).eligible;
 export const followerCap = () => Math.max(1, Math.min(4, S.followers.cap || FD().cap || 4));
 export const partyIds = () => followersOn() ? S.followers.party.filter(id => followerDef(id)) : [];
@@ -316,7 +322,7 @@ export function waitingSpot(id) {            // tile where a waiting follower st
   if (!dest) delete S.followers.waiting[id];
   return dest ? [dest.x + (partyIdOrder(id) % 3) - 1, dest.y] : null;
 }
-const partyIdOrder = id => FD().followers.findIndex(f => f.id === id);
+const partyIdOrder = id => followerList().findIndex(f => f.id === id);
 // Time together: one point per full day (1,440 minutes) traveling with you. Waiting at a property does not count.
 function followerTime(step) {
   if (!followersOn()) return;
@@ -1120,7 +1126,7 @@ export function assignCrew(id, ventureId) {
   if (c.kind === 'servant' && c.assigned !== ventureId && S.ventures[ventureId].staff + handsAt(ventureId) >= v.staff.max) return { ok: false, msg: `${v.name} has all the hands it can use.` };
   c.assigned = ventureId; emit('crew'); autosave(); return { ok: true, msg: `${c.name} works at ${v.name}.` };
 }
-export function dismissCrew(id) { const i = S.crew.findIndex(x => x.id === id); if (i < 0) return false; logEvent(`${S.crew[i].name} left your service`); S.crew.splice(i, 1); emit('crew'); autosave(); return true; }
+export function dismissCrew(id) { const i = S.crew.findIndex(x => x.id === id); if (i < 0) return false; leaveParty(S.crew[i].npc); logEvent(`${S.crew[i].name} left your service`); S.crew.splice(i, 1); emit('crew'); autosave(); return true; }
 function payCrew() {   // wages at dawn; anyone you cannot pay quits
   if (!S.crew.length) return;
   const quit = [];
@@ -1149,7 +1155,7 @@ export function promoteWhy(c, role) {   // why this person cannot take that role
   if (!r.open) return `${r.name} is not open yet`;
   if (role === 'steward') return trustOf(c) >= T.steward ? '' : `Needs Trust ${T.steward} (now ${trustOf(c)})`;
   if (role === 'follower') return trustOf(c) < T.follower ? `Needs Trust ${T.follower} (now ${trustOf(c)})` : (c.days || 0) < T.followerDays ? `Needs ${T.followerDays} days of service (now ${c.days || 0})` : '';
-  if (role === 'thane') return trustOf(c) < T.thane ? `Needs Trust ${T.thane} (now ${trustOf(c)})` : (c.days || 0) < T.thaneDays ? `Needs ${T.thaneDays} days of service (now ${c.days || 0})` : '';
+  if (role === 'thane') return trustOf(c) < T.thane ? `Needs Trust ${T.thane} (now ${trustOf(c)})` : (c.days || 0) < T.thaneDays ? `Needs ${T.thaneDays} days of service (now ${c.days || 0})` : (!c.title && S.gold < (EM().titleCost || 400)) ? `A title costs ${EM().titleCost || 400} gold` : '';
   return '';
 }
 export function setCrewRole(id, role) {
@@ -1158,9 +1164,27 @@ export function setCrewRole(id, role) {
   if (c.kind === role) return { ok: true, msg: '' };
   const why = promoteWhy(c, role); if (why) return { ok: false, msg: why };
   const up = staffRoles().findIndex(x => x.id === role) > staffRoles().findIndex(x => x.id === c.kind);
-  c.kind = role; c.assigned = null; c.home = role === 'steward' ? c.home || null : null; if (role !== 'servant') c.task = 'rest';
+  if (role === 'thane' && !c.title) { S.gold -= EM().titleCost || 400; c.title = true; logEvent(`${c.name} was granted a title`); emit('gold'); }
+  c.kind = role; c.assigned = null; c.home = (role === 'steward' || role === 'thane') ? c.home || null : null; if (role !== 'servant') c.task = 'rest';
+  if (role !== 'follower' && role !== 'thane') leaveParty(c.npc);
   if (up && c.npc) { const pr = EM().standing?.promote?.[role]; if (pr) addStanding(pr); }
   emit('crew'); autosave(); return { ok: true, msg: `${c.name} is now a ${r.name.toLowerCase()}.` };
+}
+function leaveParty(npc) { if (!npc || !S.followers) return; S.followers.party = S.followers.party.filter(x => x !== npc); delete S.followers.waiting[npc]; }
+export function setDisguise(id, on) {   // freed people can travel as plain servants or stewards in Aldermark
+  const c = S.crew.find(x => x.id === id); if (!c) return { ok: false, msg: 'Unknown.' }; c.disguise = !!on; emit('crew'); autosave();
+  return { ok: true, msg: on ? `${c.name} travels in plain servant's dress.` : `${c.name} will travel openly.` };
+}
+// Aldermark's nobles notice a freed person travelling openly with you (once a day each)
+export function k1Watch() {
+  const K = EM().kingdoms?.k1; if (!K || !K.places.includes(placeNow())) return '';
+  const seen = [];
+  for (const c of S.crew) {
+    if (!c.freed || c.disguise !== false || !c.npc || !partyIds().includes(c.npc) || c.k1Day === S.time.day) continue;
+    c.k1Day = S.time.day; addStanding(EM().standing?.open || { k1: -1 }); seen.push(c.name.split(' ')[0]);
+  }
+  if (!seen.length) return '';
+  logEvent(`Aldermark's nobles noticed ${seen.join(' and ')}`); emit('crew'); return `${seen.join(' and ')} was noticed by the nobles. Put them in servant's dress (Menu > People > Staff) or leave them at home.`;
 }
 export function giftWhy(c, itemId) {
   if (!c.npc && !c.cid) return 'Unknown'; if (!(S.inv[itemId] > 0)) return 'You do not have one'; if (c.giftDay === S.time.day) return 'One gift a day is plenty'; if (!(item(itemId)?.value > 0)) return 'They would rather not'; return '';
@@ -1177,8 +1201,8 @@ export function doErrand(id) {
   const e = errandOf(c); take(e.item, e.n); c.errandDone = true; addTrust(c, EM().trust?.errandTrust || 15); logEvent(`Helped ${c.name} with an errand`);
   emit('crew'); autosave(); return { ok: true, msg: `${c.name} will not forget it. Trust +${EM().trust?.errandTrust || 15}.` };
 }
-export function assignHome(id, plotId) {   // a steward tends a plot of yours while you are away
-  const c = S.crew.find(x => x.id === id); if (!c || c.kind !== 'steward') return { ok: false, msg: 'Only stewards tend homes.' };
+export function assignHome(id, plotId) {   // a steward tends a plot of yours while you are away; a thane governs one
+  const c = S.crew.find(x => x.id === id); if (!c || (c.kind !== 'steward' && c.kind !== 'thane')) return { ok: false, msg: 'Only stewards and thanes keep a home.' };
   if (!plotId) { c.home = null; emit('crew'); autosave(); return { ok: true, msg: `${c.name} is free.` }; }
   if (!S.land.plots[plotId]) return { ok: false, msg: 'You do not own that plot.' };
   if (S.crew.some(x => x.id !== id && x.home === plotId)) return { ok: false, msg: 'Another steward already tends it.' };
@@ -1199,6 +1223,15 @@ function staffDawn() {   // servants with a household task bring something back 
   const out = [];
   for (const c of S.crew) { c.days = (c.days || 0) + 1; addTrust(c, 1); }   // fair pay and time build Trust
   stewardTend();
+  const TH = EM().thane || {}, SUP = EM().support || {};
+  for (const c of S.crew) {   // v0.15.3: thanes at home guard the hearth; stewards and thanes from rescues trade through their kin
+    if (c.npc && SUP[c.kind]) { S.gold += SUP[c.kind]; S.stats.earned += SUP[c.kind]; out.push(`${SUP[c.kind]} gold of trade from ${c.name.split(' ')[0]}`); }
+    if (c.kind !== 'thane' || partyIds().includes(c.npc)) continue;
+    const p = c.home && S.land.plots[c.home]; if (p?.damaged) { p.damaged = false; logEvent(`${c.name} saw off trouble at ${plotDef(c.home)?.name}`); emit('land'); }
+    if (TH.gold) { S.gold += TH.gold; S.stats.earned += TH.gold; out.push(`${TH.gold} gold from ${c.name.split(' ')[0]}'s rounds`); }
+    for (const [k, n] of Object.entries(TH.give || {})) { give(k, n); out.push(`${n} ${item(k)?.name || k}`); }
+    addStanding({ folk: TH.folk || 1 });
+  }
   for (const c of S.crew) {
     if (c.kind !== 'servant' || c.assigned || !c.task || c.task === 'rest') continue;
     const t = staffTask(c.task); if (!t) continue;

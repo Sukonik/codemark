@@ -475,7 +475,7 @@ function renderPack(id) {
 function renderFollowers() {
   if (packSel && G.partyIds().includes(packSel)) return renderPack(packSel); packSel = null;
   const S = G.S, F = G.D.followers, party = G.partyIds(), dests = G.destinations();
-  const cards = F.followers.map(def => {
+  const cards = G.followerList().map(def => {
     const n = G.npcInfo(def.id), m = S.markbook.met[def.id], act = party.includes(def.id), wait = G.waitingAt(def.id);
     const d = G.relDays(def.id), kind = G.bondKind(def.id), why = G.recruitWhy(def.id), st = G.questState(def.id);
     const where = act ? 'Traveling with you' : wait ? 'Waiting at ' + (dests.find(x => x.id === wait)?.name || 'home') : m ? `At home in ${n.where}` : `In ${n.where}, not met yet`;
@@ -517,7 +517,7 @@ function renderFollowers() {
   const st = S.followers.settings || {}, opt = (list, cur, k) => list.map(o => `<button class="${o.id === cur ? 'primary' : 'ghost'}" data-fs="${k}" data-v="${o.id}" aria-pressed="${o.id === cur}">${esc(o.name)}</button>`).join('');
   const settings = `<h3 class="section">Follower settings</h3><div class="r-card fcard"><b>How far behind you</b><div class="btns">${opt(F.distances, st.distance, 'distance')}</div><small>${esc((F.distances.find(d => d.id === st.distance) || {}).text || '')}</small>
     <p><b>How much they talk</b></p><div class="btns">${opt(F.talkModes, st.talk, 'talk')}</div><small>${esc((F.talkModes.find(d => d.id === st.talk) || {}).text || '')}</small></div>`;
-  return `<p><b>Followers ${party.length}/${G.followerCap()}</b>. Join them one at a time. Tova, Kaia and Odessa fight; Calla heals; Orrin and Ines advise. The two researchers do not travel together. Nobody here can die. Press F any time.</p>
+  return `<p><b>Followers ${party.length}/${G.followerCap()}</b>. Join them one at a time. Tova, Kaia and Odessa fight; Calla heals; Orrin and Ines advise. The two researchers do not travel together. Nobody here can die. People you freed who rise to Follower or Thane join this list (Menu > People > Staff). Press F any time.</p>
     <p class="note">${esc(G.S.followers.bonus?.percent && G.bonusPercent() ? `Today's morning bonus: +${G.bonusPercent()}% XP.` : 'Sleep at an inn or your Hall with a bonded follower for a morning XP bonus (up to 20%).')}</p>
     ${settings}<h3 class="section">Your followers</h3><ul class="list fcards">${cards}</ul>`;
 }
@@ -1548,8 +1548,10 @@ function renderStaff() {
     const k = K[c.kind], work = c.assigned ? G.ventureDef(c.assigned)?.name : '';
     return `<li class="row staffcard"><span class="grow"><b>${esc(c.name)}</b>${c.npc ? (c.freed ? ' (freed)' : ' (rescued)') : ''}<br><small>${esc(k.label)} · ${k.wage} gold a day${work ? ' · works at ' + esc(work) : ''}</small>
       <label class="staffrow">Role <select data-srole="${c.id}">${roles.map(r => `<option value="${r.id}" ${c.kind === r.id ? 'selected' : ''} ${r.open && !G.promoteWhy(c, r.id) ? '' : 'disabled'}>${esc(r.name)}${!r.open ? ' (soon)' : G.promoteWhy(c, r.id) ? ' (' + esc(G.promoteWhy(c, r.id)) + ')' : ''}</option>`).join('')}</select></label>
-      ${c.npc || c.freed ? `<small>Trust ${G.trustOf(c)}/100 · ${c.days || 0} days of service</small>` : ''}
-      ${c.kind === 'steward' && Object.keys(S.land.plots).length ? `<label class="staffrow">Tends <select data-shome="${c.id}"><option value="">Nothing</option>${Object.keys(S.land.plots).map(pid => `<option value="${pid}" ${c.home === pid ? 'selected' : ''}>${esc(G.plotDef(pid)?.name || pid)}</option>`).join('')}</select></label>` : ''}
+      ${c.npc || c.freed ? `<small>Trust ${G.trustOf(c)}/100 · ${c.days || 0} days of service${c.title ? ' · titled' : ''}</small>` : ''}
+      ${c.kind === 'follower' || c.kind === 'thane' ? `<br><small>${G.partyIds().includes(c.npc) ? 'Travelling with you.' : c.kind === 'thane' ? 'At home: guards the hearth, brings in coin and raises your name with the townsfolk.' : 'At home.'} Send them out from People > Followers (Join Party).</small>` : ''}
+      ${c.freed ? `<label class="staffrow">Travels as <select data-sdis="${c.id}"><option value="1" ${c.disguise !== false ? 'selected' : ''}>A plain servant (hidden)</option><option value="0" ${c.disguise === false ? 'selected' : ''}>Openly (Aldermark nobles will notice)</option></select></label>` : ''}
+      ${(c.kind === 'steward' || c.kind === 'thane') && Object.keys(S.land.plots).length ? `<label class="staffrow">${c.kind === 'thane' ? 'Governs' : 'Tends'} <select data-shome="${c.id}"><option value="">Nothing</option>${Object.keys(S.land.plots).map(pid => `<option value="${pid}" ${c.home === pid ? 'selected' : ''}>${esc(G.plotDef(pid)?.name || pid)}</option>`).join('')}</select></label>` : ''}
       ${c.kind === 'servant' ? `<label class="staffrow">Task <select data-stask="${c.id}">${tasks.map(t => `<option value="${t.id}" ${(c.task || 'rest') === t.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>` : ''}
       ${own.length ? `<label class="staffrow">Business <select data-vassign="${c.id}"><option value="">None</option>${own.map(v => `<option value="${v.id}" ${c.assigned === v.id ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></label>` : ''}
       ${c.kind === 'servant' && c.task && c.task !== 'rest' ? `<small>${esc(G.staffTask(c.task)?.text || '')}</small>` : ''}
@@ -1570,8 +1572,8 @@ function renderStaff() {
 }
 function bindStaff(body) {
   body.onchange = e => {
-    const r = e.target.closest('[data-srole]'), t = e.target.closest('[data-stask]'), v = e.target.closest('[data-vassign]'), h = e.target.closest('[data-shome]'), gf = e.target.closest('[data-sgift]');
-    const res = r ? G.setCrewRole(r.dataset.srole, r.value) : t ? G.setCrewTask(t.dataset.stask, t.value) : v ? G.assignCrew(v.dataset.vassign, v.value) : h ? G.assignHome(h.dataset.shome, h.value) : gf && gf.value ? G.giftCrew(gf.dataset.sgift, gf.value) : null;
+    const r = e.target.closest('[data-srole]'), t = e.target.closest('[data-stask]'), v = e.target.closest('[data-vassign]'), h = e.target.closest('[data-shome]'), gf = e.target.closest('[data-sgift]'), dg = e.target.closest('[data-sdis]');
+    const res = dg ? G.setDisguise(dg.dataset.sdis, dg.value === '1') : r ? G.setCrewRole(r.dataset.srole, r.value) : t ? G.setCrewTask(t.dataset.stask, t.value) : v ? G.assignCrew(v.dataset.vassign, v.value) : h ? G.assignHome(h.dataset.shome, h.value) : gf && gf.value ? G.giftCrew(gf.dataset.sgift, gf.value) : null;
     if (res && res.msg) toast(res.msg, res.ok ? 'good' : ''); renderSheet();
   };
   body.onclick = e => {
