@@ -4,7 +4,7 @@
    "version": "v0.18.2",
    "name": "Pet Button Icons",
    "date": "2026-12-06",
-   "commit": "pending",
+   "commit": "c15a53ebac2ec828ed447cf95950f95a79cab6e3",
    "summary": "The horse and dog buttons now use the proper horse and dog icons.",
    "highlights": [
     "Horse button shows the galloping horse icon, dog button shows the dog icon",
