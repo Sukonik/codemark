@@ -4,7 +4,7 @@
    "version": "v0.18.1",
    "name": "Pets Stay Clear of Signs",
    "date": "2026-12-06",
-   "commit": "pending",
+   "commit": "e7b04009495645e8d8049305f21c8c72444bb31d",
    "summary": "Pets you send to a house or property, or tell to wait, now stand on open ground in front of it instead of on the sign or under the building.",
    "highlights": [
     "Pets at a house pick open tiles one tile in front of the building, never the sign, its neighbours or under the roof",
