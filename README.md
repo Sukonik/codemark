@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.14.5 Paper Bosses and Companions** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.5/) · [guide](#paper-bosses-and-companions-v0145)) 2026-12-06. Paper-cut boss art, a smaller Salt-Knight, and a Companions menu for Lumen and the Salt-Knight (DRAFT).
+
 **v0.14.4 The Ash-Golem** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.4/) · [guide](#the-ash-golem-v0144)) 2026-12-06. The Cinder Cavern and the Ash-Golem, with the Cinder-Heart Lantern (DRAFT).
 
 **v0.14.3 The Rock-Giant** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.3/) · [guide](#the-rock-giant-v0143)) 2026-12-06. The Bleak-Stone Barrow and the Rock-Giant, with the Earth-Shaker Gauntlets (DRAFT).
@@ -97,7 +99,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.14.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.14.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.14.5** Paper Bosses and Companions | 2026-12-06 | Paper-cut Salt-Knight, Rock-Giant and Ash-Golem; smaller Salt-Knight; Companions menu settings (show or hide, distance, chatter). | [Play](https://sukonik.github.io/codemark/versions/v0.14.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.5/m/) | [source](https://github.com/Sukonik/codemark/commit/1b60820) |
 | **v0.14.4** The Ash-Golem | 2026-12-06 | Cinder Cavern lava and valve puzzle, Ash-Golem (stun it when it inhales), Cinder-Heart Lantern. | [Play](https://sukonik.github.io/codemark/versions/v0.14.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.4/m/) | [source](https://github.com/Sukonik/codemark/commit/21b56ad) |
 | **v0.14.3** The Rock-Giant | 2026-12-06 | Bleak-Stone Barrow, Rock-Giant (crystal eye weak point, ground slam), Earth-Shaker Gauntlets. | [Play](https://sukonik.github.io/codemark/versions/v0.14.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.3/m/) | [source](https://github.com/Sukonik/codemark/commit/aab509b) |
 | **v0.14.2** The Salt-Knight | 2026-12-06 | Salt-Knight pledge, Brine-Soaked Cloak, Tide-Cleaver, companion with Light and Dark quips. | [Play](https://sukonik.github.io/codemark/versions/v0.14.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.2/m/) | [source](https://github.com/Sukonik/codemark/commit/beb969a) |
@@ -728,6 +731,12 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Paper Bosses and Companions (v0.14.5)
+
+The three Ultimate bosses now use the paper-cut art style. The **Salt-Knight** is a duelist only a little taller than you. **People > Companions** now has a card for Lumen (and the Salt-Knight once he has pledged): show or hide, follow distance and how much they talk. A hidden Lumen still lights the way. Lumen at "When spoken to" or "Not at all" skips his hints. Next up is v0.15 Staff (see `docs/plans/v0.15-staff.md`).
+
+<p align="center"><img src="docs/screenshots/v0.14.5/desktop-giant.jpg" alt="The paper-cut Rock-Giant" width="38%"> <img src="docs/screenshots/v0.14.5/desktop-companions.jpg" alt="Companions menu" width="38%"></p>
+
 ## The Ash-Golem (v0.14.4)
 
 DRAFT lore and balance. The **Cinder Cavern** (near Emberwell) has lava across the corridor. Find the valve wheel in the side room and turn it: the lava cools to stone for two minutes. Then face the **Ash-Golem**, an obsidian hound with a molten core. Blows barely scratch it. When it rears back to inhale, shoot or cast into its open jaws: it is stunned and its core is exposed, and now every hit counts. Winning drops the **Cinder-Heart Lantern** (a bigger light and a burn aura). It is not a companion.
@@ -954,7 +963,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.14.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.14.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

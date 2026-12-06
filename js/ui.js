@@ -240,7 +240,8 @@ export function toast(msg, kind = '') {
   while ($('toasts').children.length > 4) $('toasts').firstChild.remove();
   setTimeout(() => t.remove(), kind.includes('big') ? 4200 : 2400);
 }
-export function lumen(msg, ms = 5200) {
+export function lumen(msg, ms = 5200, force = false) {
+  if (!force && G.S?.companions && (G.S.companions.lumen?.talk || 'often') !== 'often') return;   // v0.14.5: Companions > Lumen > chatter
   const el = $('lumen'); el.querySelector('p').textContent = msg; el.hidden = false;
   clearTimeout(lumenTimer); lumenTimer = setTimeout(() => { el.hidden = true; }, ms);
 }
@@ -548,12 +549,19 @@ function renderCompanions() {
   const S = G.S, F = G.D.familiar, form = F.forms?.[S.familiar.form];
   const mems = (F.memories || []).filter(m => S.flags[m.flag]);
   return `<ul class="list"><li class="row"><span class="orb"></span><span class="grow"><b>${esc(S.familiar.name)}</b><small>${S.flags.lumenOrigin ? 'LUMEN-FAMILIAR v1.0, made by Jonathan "Jon" Saphir' : 'A small light that follows you'}${form?.name ? ' · ' + esc(form.name) : ''}</small></span></li></ul>
+    ${compCard('lumen', S.familiar.name || 'Lumen', 'Light familiar')}${S.flags.saltKnightPledged ? compCard('salt_knight', 'The Salt-Knight', 'Pledged blade (DRAFT)') : ''}
     <h3 class="section">Memories</h3>
     ${mems.length ? `<ul class="list">${mems.map(m => `<li class="row"><span class="grow"><b>${esc(m.title)}</b><small>${esc(m.text)}</small></span></li>`).join('')}</ul>` : '<p class="empty">Lumen does not remember much yet.</p>'}
     <h3 class="section">Form</h3><p>Lumen is a glowing orb. If you like, they can walk beside you in human form. The orb still gives the light and still switches on and off with the lamp.</p>
     <p><button data-lamp="human" class="ghost" aria-pressed="${!!S.familiar.human}">${S.familiar.human ? 'Human form: on (tap for orb only)' : 'Human form: off (tap to turn on)'}</button></p>
     <h3 class="section">Lamp</h3><p>Lumen's lamp has its own page now: Menu > Hero > Lamp.</p><p><button data-lamp="page" class="ghost">Open Lamp</button></p>
     <h3 class="section">Followers</h3><p>Tova, Orrin, Ines and Kaia can travel with you. Press F, or open People > Followers.</p>`;
+}
+function compCard(id, name, role) {   // v0.14.5: show or hide, follow distance and chatter, the way Followers has them
+  const c = G.compCfg(id), F = G.D.followers, btn = (list, cur, k) => list.map(o => `<button class="${o.id === cur ? 'primary' : 'ghost'}" data-cs="${k}" data-id="${id}" data-v="${o.id}" aria-pressed="${o.id === cur}">${esc(o.name)}</button>`).join(' ');
+  return `<h3 class="section">${esc(name)} <small>${esc(role)}</small></h3>
+    <p><button class="${c.show !== false ? 'primary' : 'ghost'}" data-cs="show" data-id="${id}" data-v="${c.show !== false ? '0' : '1'}">${c.show !== false ? 'Showing (tap to hide)' : 'Hidden (tap to show)'}</button>${id === 'lumen' ? ' <small>Hidden still lights the way.</small>' : ''}</p>
+    <p><b>Follow distance</b><br>${btn(F.distances, c.distance, 'distance')}</p><p><b>Chatter</b><br>${btn(F.talkModes, c.talk, 'talk')}</p>`;
 }
 function lampHtml() {
   const l = G.S.familiar.lamp, key = C.keyLabel(G.S.controls.keys.lamp) || 'unbound';
@@ -577,7 +585,8 @@ function bindLamp(body) {
     refreshMusicPad(); renderSheet(); };
 }
 function bindCompanions(body) {
-  body.onclick = e => { const b = e.target.closest('[data-lamp]'); if (!b) return;
+  body.onclick = e => { const cs = e.target.closest('[data-cs]'); if (cs) { G.setCompanion(cs.dataset.id, cs.dataset.cs, cs.dataset.cs === 'show' ? cs.dataset.v === '1' : cs.dataset.v); return renderSheet(); }
+    const b = e.target.closest('[data-lamp]'); if (!b) return;
     if (b.dataset.lamp === 'page') return openMenu('lamp');
     if (b.dataset.lamp === 'human') { G.setLumenHuman(!G.S.familiar.human); return renderSheet(); }
     if (b.dataset.lamp === 'toggle') G.lampToggle(); else { G.S.familiar.lamp.mode = b.dataset.lamp; G.S.familiar.lamp.on = true; G.emit('inv'); G.autosave(); }

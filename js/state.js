@@ -91,6 +91,7 @@ function defaults() {
     crafts: { made: {} },
     ventures: {},
     crew: [],
+    companions: { lumen: { show: true, distance: 'snug', talk: 'often' }, salt_knight: { show: true, distance: 'snug', talk: 'often' } },   // v0.14.5 Companions menu
     dungeons: { cleared: {}, day: {}, entered: {} },   // v0.14.1: boss dungeons (cleared[bossId] = true, day[bossId] = day it fell)
     mana: D.magic?.mana?.max ?? 100,
     discovered: [],
@@ -1491,15 +1492,27 @@ export function followerPool(id) {          // the lines they may say right now:
     ...(L ? [...L.any, ...(bond ? L.kinship : []), ...(bond === 'romance' ? L.romance : [])] : [])];
 }
 // v0.10.3: follower settings (distance and how much they talk) live in S.followers.settings
-export const followerGap = () => (FD().distances || []).find(d => d.id === S.followers.settings?.distance)?.px ?? 30;
-export const followerTalk = () => S.followers.settings?.talk || 'often';
+// v0.14.5: Lumen and the Salt-Knight each have their own show/hide, follow distance and chatter in S.companions
+export const compCfg = id => (S.companions ||= {})[id] || (S.companions[id] = { show: true, distance: 'snug', talk: 'often' });
+export const compShown = id => compCfg(id).show !== false;
+export const followerGap = id => (FD().distances || []).find(d => d.id === ((id && COMPANION_IDS.includes(id)) ? compCfg(id).distance : S.followers.settings?.distance))?.px ?? 30;
+export const followerTalk = id => (id && COMPANION_IDS.includes(id)) ? compCfg(id).talk || 'often' : S.followers.settings?.talk || 'often';
+export const COMPANION_IDS = ['lumen', 'salt_knight'];
+export function setCompanion(id, k, v) {
+  if (!COMPANION_IDS.includes(id)) return false;
+  const list = k === 'distance' ? FD().distances : k === 'talk' ? FD().talkModes : null;
+  if (k === 'show') compCfg(id).show = !!v;
+  else if (list && list.some(x => x.id === v)) compCfg(id)[k] = v;
+  else return false;
+  dirty(); emit('followers'); autosave(); return true;
+}
 export function setFollowerSetting(k, v) {
   const list = k === 'distance' ? FD().distances : k === 'talk' ? FD().talkModes : null;
   if (!list || !list.some(x => x.id === v)) return false;
   (S.followers.settings ||= { distance: 'snug', talk: 'often' })[k] = v; dirty(); emit('followers'); autosave(); return true;
 }
 export function followerChat(id) {            // the Talk button: a line when spoken to (not in 'never' mode)
-  if (followerTalk() === 'never' || !partyIds().includes(id)) return '';
+  if (followerTalk(id) === 'never' || !partyIds().includes(id)) return '';
   return followerLine(id);
 }
 export const lampStyle = () => S.familiar.lamp?.style || 'classic';   // v0.13.3: classic is the original v0.1/v0.2 light
