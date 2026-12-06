@@ -4,7 +4,7 @@
    "version": "v0.18.0",
    "name": "Horse and Dog Buttons",
    "date": "2026-12-06",
-   "commit": "pending",
+   "commit": "f59d36a795d785b038068c2179749e080a5a2dfc",
    "summary": "A new dog button and a better horse button, plus Horse and Dog cards in People > Companions with names, owned counts, wait and camp.",
    "highlights": [
     "Horse button: mount, dismount, or horse settings; with no horse it names the nearest ranch",
