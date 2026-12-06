@@ -502,6 +502,66 @@ buildings += cap_buildings
 CAP_LAMPS = [[68, 273], [71, 273], [138, 275], [141, 275], [108, 232], [111, 232], [108, 238], [111, 238], [97, 246], [124, 246], [100, 258], [104, 262], [114, 262], [98, 270], [121, 270], [109, 268], [92, 252], [126, 252]]
 CAP_FIRES = [[109, 250]]
 
+# ---------- v0.14.1 dungeons: walk-in torchlit chambers ----------
+# Each dungeon is a block of stone appended below the world (rows after the Kingsreach map). A door on the surface leads in
+# (entrance), a door inside leads out (exit). Geometry lives here; boss rules live in data/bosses.json.
+DUN_W = 30
+def carve_dungeon(i, spec):
+    ox, oy = 10, H + 2 + i * 24                      # block origin; 24 rows each, 2 rows of rock between blocks
+    for _ in range(24): g.append(["H"] * W)
+    def fl(x0, y0, x1, y1, ch="P"):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1): g[oy + y][ox + x] = ch
+    fl(2, 14, 9, 20)                                  # entry hall
+    fl(10, 16, 16, 18)                                # corridor east
+    fl(15, 6, 17, 18)                                 # corridor north (the trial)
+    fl(9, 1, 28, 11)                                  # boss arena
+    for (px, py) in spec["pillars"]: g[oy + py][ox + px] = "H"
+    d = {"id": spec["id"], "name": spec["name"], "entrance": spec["entrance"],
+         "enter": [ox + 5, oy + 19], "exit": [ox + 5, oy + 20], "arena": [ox + 9, oy + 1, ox + 28, oy + 11], "bossAt": [ox + 19, oy + 5],
+         "arenaDoor": [ox + 16, oy + 11], "origin": [ox, oy],
+         "torches": [[ox + a, oy + b] for a, b in spec["torches"]],
+         "traps": [{**tr, "x": ox + tr["x"], "y": oy + tr["y"]} for tr in spec.get("traps", [])],
+         "lava": [[ox + a, oy + b, ox + c, oy + dd] for a, b, c, dd in spec.get("lava", [])],
+         "valve": [ox + spec["valve"][0], oy + spec["valve"][1]] if spec.get("valve") else None,
+         "pillarGlyphs": [[ox + a, oy + b] for a, b in spec.get("glyphs", [])],
+         "chest": [ox + 26, oy + 2]}
+    return d
+def surface_door(ex, ey):                            # a cleared yard in front of the door and a path to the nearest road
+    for y in range(ey - 1, ey + 3):
+        for x in range(ex - 1, ex + 2):
+            if g[y][x] not in "~=:": g[y][x] = "."
+    best = None
+    for y in range(max(0, ey - 30), min(OLD_H, ey + 30)):
+        for x in range(max(0, ex - 30), min(OLD_W, ex + 30)):
+            if g[y][x] in ":P=":
+                dd = abs(x - ex) + abs(y - ey)
+                if best is None or dd < best[0]: best = (dd, x, y)
+    _, rx, ry = best
+    x, y = ex, ey + 2
+    while (x, y) != (rx, ry):
+        if x != rx: x += 1 if rx > x else -1
+        elif y != ry: y += 1 if ry > y else -1
+        for dx in (0, 1):
+            for dy in (0, 1):
+                if 0 <= y + dy < OLD_H and g[y + dy][x + dx] in "TRH,.sW": g[y + dy][x + dx] = "."
+DUNGEON_SPECS = [
+    {"id": "drowned_quay", "name": "The Drowned Quay", "entrance": [85, 37], "pillars": [(13, 4), (13, 8), (24, 4), (24, 8), (19, 8)],
+     "torches": [(3, 15), (8, 15), (3, 19), (8, 19), (12, 17), (16, 15), (16, 10), (10, 3), (27, 3), (10, 10), (27, 10)]},
+    {"id": "bleak_stone_barrow", "name": "The Bleak-Stone Barrow", "entrance": [74, 39], "pillars": [(12, 3), (12, 9), (26, 3), (26, 9), (19, 9), (22, 6)],
+     "glyphs": [(12, 3), (12, 9), (26, 3), (26, 9)],
+     "traps": [{"kind": "blade", "x": 16, "y": 14, "axis": "x", "range": 1, "ms": 1900, "dmg": 3}, {"kind": "blade", "x": 16, "y": 12, "axis": "x", "range": 1, "ms": 1500, "dmg": 3}, {"kind": "blade", "x": 16, "y": 9, "axis": "x", "range": 1, "ms": 1700, "dmg": 3}],
+     "torches": [(3, 15), (8, 15), (3, 19), (8, 19), (12, 17), (14, 12), (18, 12), (10, 3), (27, 3), (10, 10), (27, 10)]},
+    {"id": "cinder_cavern", "name": "The Cinder Cavern", "entrance": [40, 17], "pillars": [(14, 4), (24, 4), (14, 9), (24, 9)],
+     "lava": [[15, 12, 17, 14], [10, 6, 12, 7], [26, 6, 28, 7]], "valve": (7, 16),
+     "torches": [(3, 15), (8, 15), (3, 19), (8, 19), (12, 17), (14, 11), (18, 11), (10, 3), (27, 3), (10, 10), (27, 10)]},
+]
+dungeons = []
+for _i, _s in enumerate(DUNGEON_SPECS):
+    surface_door(*_s["entrance"])
+    dungeons.append(carve_dungeon(_i, _s))
+H = len(g)
+
 world = {
     "name": "Emberwell Vale",
     "region": "Frontier",
@@ -519,6 +579,7 @@ world = {
     "gates": [{"id": "aldermark_gate", "name": "The Aldermark Gate", "rect": [84, 177, 112, 177], "back": [100, 176], "flag": "aldermarkOpen", "msg": "The gate is shut. Speak with Captain Voss at the gate."}],   # v0.12: closed until your crest is registered
     "tolls": [{"id": "gate_river", "name": "The Gate Toll", "rect": [174, 80, 177, 80], "gold": 15, "minutes": 240}],   # the sea road to the gateway costs a small toll
     "spore": [[GX0, EDGE_END + 1, GX1, GY1]],      # toxic air: slow poison unless you wear a Filter Mask (roads and camps are clear)
+    "dungeons": dungeons,
     "caves": [{"id": "serpent_cave", "name": "The Sea Cave", "x": 188, "y": 8, "w": 2, "h": 2, "mouth": [189, 11]}, {"id": "troll_cave", "name": "The Troll's Cave", "x": 90, "y": 45, "w": 2, "h": 2, "mouth": [92, 46]},
               *[{"id": i, "name": n, "x": x, "y": y, "w": 2, "h": 2, "mouth": list(m)} for (i, n, x, y, m) in caves5]],
     "chests": [   # two per town, away from doors, people and plots (tools/test_spacing.mjs checks it)

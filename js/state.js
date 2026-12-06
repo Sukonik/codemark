@@ -1,6 +1,8 @@
 // Game state + rules that don't depend on rendering.
 // The whole save is one plain object, which is also the Packet format.
 
+import { VERSION } from './version.js';
+import { live as bossLive } from './boss.js';
 import { normalizeAddons, normalizeAudio, addonStatus, setAddonPreference } from './addons.js';
 
 export const SAVE_KEY = 'codemark.save.v1';
@@ -89,6 +91,7 @@ function defaults() {
     crafts: { made: {} },
     ventures: {},
     crew: [],
+    dungeons: { cleared: {}, day: {}, entered: {} },   // v0.14.1: boss dungeons (cleared[bossId] = true, day[bossId] = day it fell)
     mana: D.magic?.mana?.max ?? 100,
     discovered: [],
     controls: structuredClone(D.controls?.defaults ?? { keys: {}, slots: {} }),
@@ -800,7 +803,7 @@ export function rollLoot(table, rnd = Math.random, extra = 0) {
   if (e.kind === 'ok' || e.kind === 'epic' || e.kind === 'super') { const l = weaponsOfTier(e.kind); return { kind: 'weapon', tier: e.kind, id: l[Math.floor(rnd() * l.length)].id }; }
   if (e.kind === 'buzzstone') return { kind: 'item', id: 'buzzstone', n: e.n ? between(e.n, rnd) : 1 };
   if (e.kind === 'gold') return { kind: 'gold', n: between(e.n || [5, 15], rnd) };
-  if (e.kind === 'gear') { const l = D.gear.gear; return { kind: 'gear', id: l[Math.floor(rnd() * l.length)].id }; }
+  if (e.kind === 'gear') { const l = D.gear.gear.filter(g => !g.unique); return { kind: 'gear', id: l[Math.floor(rnd() * l.length)].id }; }
   return { kind: 'gold', n: 5 };
 }
 // ---------- v0.11 the Gloomwild: poison, the Filter Mask, shrines and food thieves ----------
@@ -1342,6 +1345,40 @@ export function questAvailable(q) {
   return q.appearsWhen.some(met);
 }
 
+
+// ---------- v0.14.1: boss dungeons (data/bosses.json, geometry in world.json dungeons[]) ----------
+export const bossDefs = () => (D.bosses?.bosses || []).filter(b => bossLive(b, VERSION));
+export const bossDef = id => bossDefs().find(b => b.id === id);
+export const dungeonDefs = () => (D.world.dungeons || []).filter(d => bossDefs().some(b => b.dungeon === d.id));
+export const dungeonDef = id => dungeonDefs().find(d => d.id === id);
+export const bossOf = dungeonId => bossDefs().find(b => b.dungeon === dungeonId);
+export function dungeonAtTile(tx, ty) {          // which dungeon block a tile belongs to (the blocks are 30 wide and 22 tall)
+  for (const d of D.world.dungeons || []) { const [ox, oy] = d.origin; if (tx >= ox && tx < ox + 30 && ty >= oy && ty < oy + 22) return d.id; }
+  return null;
+}
+export const inDungeon = () => !!S && !!dungeonAtTile(Math.floor(S.pos.x / 32), Math.floor(S.pos.y / 32));
+export function bossReady(id) {                  // can the fight start (never beaten, or it has returned)?
+  const b = bossDef(id); if (!b) return false;
+  if (!S.dungeons.cleared[id]) return true;
+  return b.respawnDays > 0 && S.time.day - (S.dungeons.day[id] || 0) >= b.respawnDays;
+}
+// The boss fell. Gives gold and the loot this release knows about. Returns what happened so the scene can tell the player.
+export function bossWon(id) {
+  const b = bossDef(id), first = !S.dungeons.cleared[id], res = { gold: b.gold, loot: [], pledged: false, first };
+  S.dungeons.cleared[id] = true; S.dungeons.day[id] = S.time.day;
+  S.gold += b.gold; S.stats.earned += b.gold; emit('gold');
+  for (const d of b.drops || []) {
+    if (!bossLive(d, VERSION)) continue;
+    if (d.gear) { if (d.once && S.gearOwned.includes(d.gear)) continue; const r = giveGear(d.gear); res.loot.push({ kind: 'gear', id: d.gear, name: gearDef(d.gear)?.name, dup: !!r.dup }); }
+    if (d.weapon) { if (d.once && S.weapons.includes(d.weapon)) continue; const r = giveWeapon(d.weapon, 'found'); res.loot.push({ kind: 'weapon', id: d.weapon, name: weaponDef(d.weapon)?.name, dup: !!r.dup }); }
+  }
+  if (b.pledge && bossLive(b.pledge, VERSION) && first) {
+    S.flags.saltKnightPledged = true; meet(b.pledge.npc); res.pledged = true; res.joined = joinParty(b.pledge.npc);
+  }
+  logEvent(`Defeated ${b.name}`); checkDeeds(); autosave();
+  return res;
+}
+
 // ---------- Packets: a save file the player holds ----------
 export function toPacket() {
   const at = new Date().toISOString();
@@ -1427,7 +1464,7 @@ export function lampLearn() {                                           // call 
 export function lampLight() {
   const f = S.familiar, lamp = f.lamp; if (lamp && lamp.on === false) return 0;
   const m = lampModes().find(x => x.id === lamp?.mode);
-  return (m ? m.light : (D.familiar.forms[f.form]?.light || 120)) * (f.form === 'radiant' ? 1.25 : 1);
+  return (m ? m.light : (D.familiar.forms[f.form]?.light || 120)) * (f.form === 'radiant' ? 1.25 : 1) * (1 + gearStat('light') / 100);
 }
 export function lampToggle() { const l = S.familiar.lamp; l.on = !l.on; dirty(); emit('inv'); autosave(); return l.on; }
 export function lampCycle() {
@@ -1449,7 +1486,8 @@ export function followerPool(id) {          // the lines they may say right now:
   const t = followerDef(id)?.talk; if (!t) return [];
   const bond = bondKind(id);
   const L = t.later && relDays(id).actual >= (D.followers.laterAfterDays ?? 3) ? t.later : null;   // a few extra lines once you have travelled together a while
-  return [...t.join, ...(bond ? t.kinship : []), ...(bond === 'romance' ? t.romance : []),
+  const path = S.profile?.path === 'light' ? t.pathLight : S.profile?.path === 'dark' ? t.pathDark : null;   // v0.14.2: Light and Dark path quips
+  return [...t.join, ...(path || []), ...(bond ? t.kinship : []), ...(bond === 'romance' ? t.romance : []),
     ...(L ? [...L.any, ...(bond ? L.kinship : []), ...(bond === 'romance' ? L.romance : [])] : [])];
 }
 // v0.10.3: follower settings (distance and how much they talk) live in S.followers.settings

@@ -1,6 +1,83 @@
 {
  "versions": [
   {
+   "version": "v0.14.4",
+   "name": "The Ash-Golem",
+   "date": "2026-12-06",
+   "commit": "21b56ad",
+   "summary": "The Cinder Cavern, a lava-and-valve puzzle, and the Ash-Golem. The Cinder-Heart Lantern is the prize.",
+   "highlights": [
+    "New dungeon: the Cinder Cavern. Lava blocks the corridor until you turn the valve to cool it for two minutes (DRAFT layout)",
+    "The Ash-Golem: nearly immune until it inhales to breathe fire; a ranged blast (arrow, bolt or spell) into its open jaws stuns it and shows the molten core",
+    "Its fire breath is a cone with a long warning inhale",
+    "Drop: Cinder-Heart Lantern (a bigger light and a burn aura that scorches nearby shadow mobs). Unique, and the Golem is not a companion",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-boss.jpg",
+    "desktop-boss.jpg",
+    "desktop-won.jpg"
+   ]
+  },
+  {
+   "version": "v0.14.3",
+   "name": "The Rock-Giant",
+   "date": "2026-12-06",
+   "commit": "aab509b",
+   "summary": "The Bleak-Stone Barrow near Cairn, and the Rock-Giant that sleeps in it. Earth-Shaker Gauntlets for whoever brings it down.",
+   "highlights": [
+    "New dungeon: the Bleak-Stone Barrow, with glyph pillars and blade traps (DRAFT layout)",
+    "The Rock-Giant: melee bounces off its legs; a ranged or magic hit on the crystal eye drops it to a knee for a short weak-spot window",
+    "Its ground slam shows a warning ring first; step out of it",
+    "Drop: Earth-Shaker Gauntlets (a shockwave on every third hit). Unique, and the Giant is not a companion",
+    "The Giant respawns after 7 days",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-boss.jpg",
+    "desktop-boss.jpg",
+    "desktop-won.jpg"
+   ]
+  },
+  {
+   "version": "v0.14.2",
+   "name": "The Salt-Knight",
+   "date": "2026-12-06",
+   "commit": "beb969a",
+   "summary": "Beat the Salt-Knight and he pledges his blade. Brine-Soaked Cloak, Tide-Cleaver and a new companion.",
+   "highlights": [
+    "After the duel the Salt-Knight kneels and pledges his blade: \"Arise\". He joins your party as a combat companion and shows up at the Saltby docks",
+    "Boss drop: Brine-Soaked Cloak (less sea damage, a little faster)",
+    "Gift: Tide-Cleaver greatsword that sends a shockwave every third swing (unique, only one per hero)",
+    "He has his own Light and Dark quips depending on the path you walk (DRAFT lines)",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-won.jpg",
+    "desktop-won.jpg"
+   ]
+  },
+  {
+   "version": "v0.14.1",
+   "name": "Dungeon Engine",
+   "date": "2026-12-06",
+   "commit": "5c3780e",
+   "summary": "Walk-in torchlit dungeons with Ultimate boss fights. The first is The Drowned Quay under Saltby, with the Salt-Knight.",
+   "highlights": [
+    "Dungeons are real maps you walk into: a door on the surface, a torchlit hall, a corridor and a boss arena (DRAFT layouts)",
+    "Torches flicker, and the dungeon uses the Classic light and Lumen's lamp modes",
+    "Boss health bar; ordinary melee barely hurts an Ultimate Mob, so you have to find its weak point",
+    "The Salt-Knight guards the Drowned Quay: he guards against blows, then drops his guard after a dash or a wave. Strike while he is open",
+    "New bosses.json data file, tools/test_bosses.mjs, and an old-save-safe dungeons record",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-boss.jpg",
+    "desktop-boss.jpg",
+    "desktop-hall.jpg"
+   ]
+  },
+  {
    "version": "v0.13.2.3",
    "name": "Classic Light",
    "date": "2026-12-06",
@@ -159,7 +236,7 @@
    "commit": "8db037f",
    "summary": "A magic wheel on U with a colour dot per school, rebindable spell keys 1 to 4, and a clean screen: spell buttons are now optional.",
    "highlights": [
-    "Hold U for the magic wheel: every learned spell has an icon, \u2605 marks your quick-slot favorites, and a dot shows white, red, black or tech magic",
+    "Hold U for the magic wheel: every learned spell has an icon, ★ marks your quick-slot favorites, and a dot shows white, red, black or tech magic",
     "Keys 1 to 4 and the wheel key are rebindable in Menu > System > Controls",
     "Spell buttons on screen are off by default (Settings > Spell buttons); a single small wheel button remains",
     "Old saves load untouched; new key bindings never steal a key you already use",

@@ -1,0 +1,806 @@
+{
+ "note": "Armor and jewelry. defense is a percent of damage blocked. stat is what a jewelry piece adds. Buffs are rolled when you first get the piece. v0.12.7: slots list the equipment screen; slot 'ring' fits any of five ring slots. Tech pieces drop from kills at techDrop (1%) and may grant spells.",
+ "gear": [
+  {
+   "id": "padded_vest",
+   "name": "Padded Vest",
+   "slot": "armor",
+   "tier": "ok",
+   "defense": 10,
+   "price": 30,
+   "color": "#8a6a46"
+  },
+  {
+   "id": "hide_jerkin",
+   "name": "Hide Jerkin",
+   "slot": "armor",
+   "tier": "ok",
+   "defense": 15,
+   "price": 60,
+   "color": "#7a5a3a"
+  },
+  {
+   "id": "rangers_coat",
+   "name": "Ranger's Coat",
+   "slot": "armor",
+   "tier": "epic",
+   "defense": 25,
+   "color": "#3f6a4a"
+  },
+  {
+   "id": "cairn_plate",
+   "name": "Cairn Plate",
+   "slot": "armor",
+   "tier": "super",
+   "defense": 40,
+   "color": "#aab4be"
+  },
+  {
+   "id": "copper_ring",
+   "name": "Copper Ring",
+   "slot": "ring",
+   "tier": "ok",
+   "stat": {
+    "maxHp": 5
+   },
+   "color": "#c0763a"
+  },
+  {
+   "id": "silver_ring",
+   "name": "Silver Ring",
+   "slot": "ring",
+   "tier": "epic",
+   "stat": {
+    "maxHp": 10
+   },
+   "color": "#cfd6dc"
+  },
+  {
+   "id": "fang_amulet",
+   "name": "Fang Amulet",
+   "slot": "jewelry",
+   "tier": "epic",
+   "stat": {
+    "damage": 1
+   },
+   "color": "#e8e0c8"
+  },
+  {
+   "id": "sunstone_pendant",
+   "name": "Sunstone Pendant",
+   "slot": "jewelry",
+   "tier": "super",
+   "stat": {
+    "maxHp": 10,
+    "damage": 1
+   },
+   "color": "#ffcf4a"
+  },
+  {
+   "id": "orrins_copper_rule",
+   "name": "Orrin's Copper Rule",
+   "slot": "jewelry",
+   "tier": "super",
+   "stat": {
+    "maxHp": 8,
+    "damage": 1
+   },
+   "color": "#c0763a",
+   "source": {
+    "kind": "quest",
+    "hint": "Orrin's romance quest"
+   }
+  },
+  {
+   "id": "wayfinders_compass",
+   "name": "Wayfinder's Compass",
+   "slot": "jewelry",
+   "tier": "super",
+   "stat": {
+    "maxHp": 6,
+    "damage": 2
+   },
+   "color": "#7fc4d6",
+   "source": {
+    "kind": "quest",
+    "hint": "Ines's romance quest"
+   }
+  },
+  {
+   "id": "filter_mask",
+   "name": "Filter Mask",
+   "slot": "mask",
+   "tier": "ok",
+   "price": 120,
+   "stat": {
+    "filter": 1
+   },
+   "color": "#6a8a5a",
+   "note": "Filters the spore air of the Gloomwild, so the haze no longer poisons you."
+  },
+  {
+   "id": "rot_weave_coat",
+   "name": "Rot-weave Coat",
+   "slot": "armor",
+   "tier": "ok",
+   "defense": 20,
+   "price": 180,
+   "color": "#5f7a4a",
+   "note": "Woven from jungle fibre. Sold at the Gatehouse Armory."
+  },
+  {
+   "id": "spore_charm",
+   "name": "Spore Charm",
+   "slot": "jewelry",
+   "tier": "ok",
+   "stat": {
+    "maxHp": 4
+   },
+   "price": 140,
+   "color": "#9fd05a",
+   "note": "A small charm against the Rot. Sold at the Gatehouse Armory."
+  },
+  {
+   "id": "leather_cap",
+   "name": "Leather cap",
+   "slot": "head",
+   "tier": "ok",
+   "color": "#7a5a3a",
+   "defense": 3,
+   "price": 25
+  },
+  {
+   "id": "felt_hat",
+   "name": "Felt hat",
+   "slot": "head",
+   "tier": "ok",
+   "color": "#6a5a7a",
+   "defense": 1,
+   "price": 20
+  },
+  {
+   "id": "wide_brim",
+   "name": "Wide-brim hat",
+   "slot": "head",
+   "tier": "ok",
+   "color": "#a88a52",
+   "defense": 2,
+   "price": 30
+  },
+  {
+   "id": "iron_helm",
+   "name": "Iron helm",
+   "slot": "head",
+   "tier": "ok",
+   "color": "#9aa4ae",
+   "defense": 8,
+   "price": 90
+  },
+  {
+   "id": "knights_helm",
+   "name": "Knight's helm",
+   "slot": "head",
+   "tier": "epic",
+   "color": "#b8c2cc",
+   "defense": 14
+  },
+  {
+   "id": "brass_circlet",
+   "name": "Brass circlet",
+   "slot": "crown",
+   "tier": "ok",
+   "color": "#c9a23a",
+   "price": 110,
+   "stat": {
+    "maxHp": 3
+   }
+  },
+  {
+   "id": "silver_tiara",
+   "name": "Silver tiara",
+   "slot": "crown",
+   "tier": "epic",
+   "color": "#d8dde4",
+   "stat": {
+    "maxHp": 6
+   }
+  },
+  {
+   "id": "gold_crown",
+   "name": "Gold crown",
+   "slot": "crown",
+   "tier": "super",
+   "color": "#f0c840",
+   "defense": 2,
+   "stat": {
+    "maxHp": 10,
+    "damage": 1
+   }
+  },
+  {
+   "id": "ball_mask",
+   "name": "Masquerade ball mask",
+   "slot": "mask",
+   "tier": "ok",
+   "color": "#7a3a6a",
+   "defense": 1,
+   "price": 80
+  },
+  {
+   "id": "warrior_mask",
+   "name": "Warrior mask",
+   "slot": "mask",
+   "tier": "epic",
+   "color": "#a83a2e",
+   "defense": 6
+  },
+  {
+   "id": "sun_spectacles",
+   "name": "Sun spectacles",
+   "slot": "eyes",
+   "tier": "ok",
+   "color": "#2a2a30",
+   "price": 40,
+   "stat": {
+    "maxHp": 2
+   }
+  },
+  {
+   "id": "wool_scarf",
+   "name": "Wool scarf",
+   "slot": "neck",
+   "tier": "ok",
+   "color": "#b84a3a",
+   "defense": 1,
+   "price": 18
+  },
+  {
+   "id": "silver_necklace",
+   "name": "Silver necklace",
+   "slot": "neck",
+   "tier": "ok",
+   "color": "#c9d0d8",
+   "price": 100,
+   "stat": {
+    "maxHp": 4
+   }
+  },
+  {
+   "id": "travelers_clothes",
+   "name": "Traveler's clothes",
+   "slot": "armor",
+   "tier": "ok",
+   "color": "#7a8a5a",
+   "defense": 5,
+   "price": 40
+  },
+  {
+   "id": "quilted_vest",
+   "name": "Quilted vest",
+   "slot": "armor",
+   "tier": "ok",
+   "color": "#8a7a5a",
+   "defense": 12,
+   "price": 70
+  },
+  {
+   "id": "leather_pauldrons",
+   "name": "Leather pauldrons",
+   "slot": "shoulders",
+   "tier": "ok",
+   "color": "#7a5a3a",
+   "defense": 4,
+   "price": 45
+  },
+  {
+   "id": "steel_pauldrons",
+   "name": "Steel pauldrons",
+   "slot": "shoulders",
+   "tier": "epic",
+   "color": "#aab4be",
+   "defense": 9
+  },
+  {
+   "id": "cloth_armlet",
+   "name": "Cloth armlet",
+   "slot": "arms",
+   "tier": "ok",
+   "color": "#6a8aa8",
+   "defense": 2,
+   "price": 20
+  },
+  {
+   "id": "bronze_armlet",
+   "name": "Bronze armlet",
+   "slot": "arms",
+   "tier": "ok",
+   "color": "#b8803a",
+   "defense": 4,
+   "price": 60
+  },
+  {
+   "id": "work_gloves",
+   "name": "Work gloves",
+   "slot": "hands",
+   "tier": "ok",
+   "color": "#a89060",
+   "defense": 2,
+   "price": 22
+  },
+  {
+   "id": "iron_gauntlets",
+   "name": "Iron gauntlets",
+   "slot": "hands",
+   "tier": "ok",
+   "color": "#8a949e",
+   "defense": 6,
+   "price": 85
+  },
+  {
+   "id": "bone_ring",
+   "name": "Bone ring",
+   "slot": "ring",
+   "tier": "ok",
+   "color": "#e0d8c0",
+   "price": 50,
+   "stat": {
+    "maxHp": 3
+   }
+  },
+  {
+   "id": "jade_ring",
+   "name": "Jade ring",
+   "slot": "ring",
+   "tier": "ok",
+   "color": "#3f9a6a",
+   "price": 90,
+   "stat": {
+    "maxHp": 4
+   }
+  },
+  {
+   "id": "garnet_ring",
+   "name": "Garnet ring",
+   "slot": "ring",
+   "tier": "epic",
+   "color": "#a82a3a",
+   "stat": {
+    "maxHp": 6
+   }
+  },
+  {
+   "id": "onyx_ring",
+   "name": "Onyx ring",
+   "slot": "ring",
+   "tier": "epic",
+   "color": "#2a2a30",
+   "stat": {
+    "damage": 1
+   }
+  },
+  {
+   "id": "pearl_ring",
+   "name": "Pearl ring",
+   "slot": "ring",
+   "tier": "ok",
+   "color": "#efe8e0",
+   "price": 110,
+   "stat": {
+    "maxHp": 5
+   }
+  },
+  {
+   "id": "sturdy_boots",
+   "name": "Sturdy boots",
+   "slot": "feet",
+   "tier": "ok",
+   "color": "#5a3b22",
+   "defense": 3,
+   "price": 35
+  },
+  {
+   "id": "leather_shoes",
+   "name": "Leather shoes",
+   "slot": "feet",
+   "tier": "ok",
+   "color": "#7a5a3a",
+   "defense": 2,
+   "price": 25
+  },
+  {
+   "id": "wool_socks",
+   "name": "Wool socks",
+   "slot": "feet",
+   "tier": "ok",
+   "color": "#c8b898",
+   "price": 8,
+   "stat": {
+    "maxHp": 1
+   }
+  },
+  {
+   "id": "iron_shod_boots",
+   "name": "Iron-shod boots",
+   "slot": "feet",
+   "tier": "ok",
+   "color": "#7a7f86",
+   "defense": 6,
+   "price": 90
+  },
+  {
+   "id": "travelers_cape",
+   "name": "Traveler's cape",
+   "slot": "cape",
+   "tier": "ok",
+   "color": "#4a6a8a",
+   "defense": 2,
+   "price": 40
+  },
+  {
+   "id": "red_cape",
+   "name": "Red cape",
+   "slot": "cape",
+   "tier": "epic",
+   "color": "#b0302a",
+   "defense": 4
+  },
+  {
+   "id": "arm_band",
+   "name": "Arm band",
+   "slot": "wrist",
+   "tier": "ok",
+   "color": "#8a3a3a",
+   "defense": 1,
+   "price": 15
+  },
+  {
+   "id": "old_watch",
+   "name": "Old watch",
+   "slot": "wrist",
+   "tier": "epic",
+   "color": "#a89a6a",
+   "stat": {
+    "maxHp": 3
+   },
+   "blurb": "A brass watch that still keeps time, a little."
+  },
+  {
+   "id": "ironbark_ward",
+   "name": "Ironbark ward",
+   "slot": "ward",
+   "tier": "ok",
+   "color": "#6a8a4a",
+   "defense": 5,
+   "price": 70
+  },
+  {
+   "id": "tidewoven_ward",
+   "name": "Tidewoven ward",
+   "slot": "ward",
+   "tier": "ok",
+   "color": "#4a8aa8",
+   "defense": 5,
+   "price": 70
+  },
+  {
+   "id": "ember_ward",
+   "name": "Ember ward",
+   "slot": "ward",
+   "tier": "ok",
+   "color": "#c8602a",
+   "defense": 5,
+   "price": 70
+  },
+  {
+   "id": "tech_visor",
+   "name": "Visor",
+   "slot": "eyes",
+   "tier": "tech",
+   "color": "#6ad0e8",
+   "defense": 3,
+   "stat": {
+    "damage": 1
+   },
+   "blurb": "Old hardware from another place. Someone careless left it behind (Jon or Alex, maybe). DRAFT lore.",
+   "tech": true
+  },
+  {
+   "id": "data_spectacles",
+   "name": "Data spectacles",
+   "slot": "eyes",
+   "tier": "tech",
+   "color": "#3a8ab8",
+   "stat": {
+    "maxHp": 8
+   },
+   "blurb": "Old hardware from another place. Someone careless left it behind (Jon or Alex, maybe). DRAFT lore.",
+   "tech": true
+  },
+  {
+   "id": "smartwatch",
+   "name": "Smartwatch",
+   "slot": "wrist",
+   "tier": "tech",
+   "color": "#2a2a30",
+   "stat": {
+    "maxHp": 8
+   },
+   "blurb": "Old hardware from another place. Someone careless left it behind (Jon or Alex, maybe). DRAFT lore.",
+   "tech": true
+  },
+  {
+   "id": "digital_watch",
+   "name": "Modern digital watch",
+   "slot": "wrist",
+   "tier": "tech",
+   "color": "#5a5a62",
+   "stat": {
+    "maxHp": 5
+   },
+   "blurb": "Old hardware from another place. Someone careless left it behind (Jon or Alex, maybe). DRAFT lore.",
+   "tech": true
+  },
+  {
+   "id": "laser_pointer",
+   "name": "Laser pointer",
+   "slot": "tech",
+   "tier": "tech",
+   "color": "#d8283a",
+   "stat": {
+    "damage": 1
+   },
+   "blurb": "Old hardware from another place. Someone careless left it behind (Jon or Alex, maybe). DRAFT lore.",
+   "tech": true,
+   "spells": [
+    "tech.laser"
+   ]
+  },
+  {
+   "id": "usb_c_20",
+   "name": "USB-C thumb drive 2.0",
+   "slot": "tech",
+   "tier": "tech",
+   "color": "#7a7a82",
+   "blurb": "Old hardware from another place. Someone careless left it behind (Jon or Alex, maybe). DRAFT lore.",
+   "tech": true,
+   "spells": [
+    "tech.patch"
+   ]
+  },
+  {
+   "id": "usb_c_30",
+   "name": "USB-C thumb drive 3.0",
+   "slot": "tech",
+   "tier": "tech",
+   "color": "#3a6ab8",
+   "blurb": "Old hardware from another place. Someone careless left it behind (Jon or Alex, maybe). DRAFT lore.",
+   "tech": true,
+   "spells": [
+    "tech.firewall"
+   ]
+  },
+  {
+   "id": "usb_c_32",
+   "name": "USB-C thumb drive 3.2",
+   "slot": "tech",
+   "tier": "tech",
+   "color": "#2a9a8a",
+   "blurb": "Old hardware from another place. Someone careless left it behind (Jon or Alex, maybe). DRAFT lore.",
+   "tech": true,
+   "spells": [
+    "tech.pulse"
+   ]
+  },
+  {
+   "id": "usb_c_40",
+   "name": "USB-C thumb drive 4.0",
+   "slot": "tech",
+   "tier": "tech",
+   "color": "#8a3ab8",
+   "blurb": "Old hardware from another place. Someone careless left it behind (Jon or Alex, maybe). DRAFT lore.",
+   "tech": true,
+   "spells": [
+    "tech.surge"
+   ]
+  },
+  {
+   "id": "forged_helm",
+   "name": "Forged Helm",
+   "slot": "head",
+   "tier": "ok",
+   "defense": 12,
+   "price": 60,
+   "color": "#8a949c",
+   "crafted": true
+  },
+  {
+   "id": "forged_pauldrons",
+   "name": "Forged Pauldrons",
+   "slot": "shoulders",
+   "tier": "ok",
+   "defense": 10,
+   "price": 55,
+   "color": "#8a949c",
+   "crafted": true
+  },
+  {
+   "id": "forged_gauntlets",
+   "name": "Forged Gauntlets",
+   "slot": "hands",
+   "tier": "ok",
+   "defense": 8,
+   "price": 45,
+   "color": "#8a949c",
+   "crafted": true
+  },
+  {
+   "id": "forged_greaves",
+   "name": "Forged Greaves",
+   "slot": "feet",
+   "tier": "ok",
+   "defense": 9,
+   "price": 50,
+   "color": "#8a949c",
+   "crafted": true
+  },
+  {
+   "id": "forged_breastplate",
+   "name": "Forged Breastplate",
+   "slot": "armor",
+   "tier": "ok",
+   "defense": 20,
+   "price": 110,
+   "color": "#8a949c",
+   "crafted": true
+  },
+  {
+   "id": "brine_cloak",
+   "name": "Brine-Soaked Cloak",
+   "slot": "cape",
+   "tier": "super",
+   "color": "#3d7a96",
+   "defense": 6,
+   "stat": {
+    "waterResist": 30,
+    "speed": 8
+   },
+   "unique": true,
+   "blurb": "Taken from the Salt-Knight. Eases water and frost damage by 30% and quickens your step by 8%. DRAFT."
+  },
+  {
+   "id": "earthshaker_gauntlets",
+   "name": "Earth-Shaker Gauntlets",
+   "slot": "hands",
+   "tier": "super",
+   "color": "#8a7a66",
+   "defense": 5,
+   "stat": {
+    "shockwave": 1
+   },
+   "unique": true,
+   "blurb": "Heavy gloves from the Rock-Giant. Every third melee hit in a row ends in a knockback shockwave. DRAFT."
+  },
+  {
+   "id": "cinder_heart_lantern",
+   "name": "Cinder-Heart Lantern",
+   "slot": "ward",
+   "tier": "super",
+   "color": "#ff7a2e",
+   "defense": 0,
+   "stat": {
+    "light": 35,
+    "burnAura": 1
+   },
+   "unique": true,
+   "blurb": "From the Ash-Golem. Your light reaches 35% farther and burns nearby shadow mobs in the dark. DRAFT."
+  }
+ ],
+ "slots": [
+  {
+   "id": "head",
+   "label": "Hat or helmet",
+   "group": "Head"
+  },
+  {
+   "id": "crown",
+   "label": "Crown or tiara",
+   "group": "Head"
+  },
+  {
+   "id": "mask",
+   "label": "Mask",
+   "group": "Face"
+  },
+  {
+   "id": "eyes",
+   "label": "Visor or spectacles",
+   "group": "Face"
+  },
+  {
+   "id": "neck",
+   "label": "Scarf or necklace",
+   "group": "Neck"
+  },
+  {
+   "id": "armor",
+   "label": "Armor, vest or clothes",
+   "group": "Body"
+  },
+  {
+   "id": "shoulders",
+   "label": "Pauldrons",
+   "group": "Body"
+  },
+  {
+   "id": "arms",
+   "label": "Armlets",
+   "group": "Body"
+  },
+  {
+   "id": "cape",
+   "label": "Cape",
+   "group": "Body"
+  },
+  {
+   "id": "hands",
+   "label": "Gauntlets or gloves",
+   "group": "Hands"
+  },
+  {
+   "id": "ring1",
+   "label": "Ring 1",
+   "group": "Rings",
+   "ring": true
+  },
+  {
+   "id": "ring2",
+   "label": "Ring 2",
+   "group": "Rings",
+   "ring": true
+  },
+  {
+   "id": "ring3",
+   "label": "Ring 3",
+   "group": "Rings",
+   "ring": true
+  },
+  {
+   "id": "ring4",
+   "label": "Ring 4",
+   "group": "Rings",
+   "ring": true
+  },
+  {
+   "id": "ring5",
+   "label": "Ring 5",
+   "group": "Rings",
+   "ring": true
+  },
+  {
+   "id": "feet",
+   "label": "Boots, socks or shoes",
+   "group": "Feet"
+  },
+  {
+   "id": "wrist",
+   "label": "Watch or arm band",
+   "group": "Wrists and charms"
+  },
+  {
+   "id": "jewelry",
+   "label": "Pendant or charm",
+   "group": "Wrists and charms"
+  },
+  {
+   "id": "ward",
+   "label": "Special protection (you choose)",
+   "group": "Wrists and charms"
+  },
+  {
+   "id": "tech",
+   "label": "Tech",
+   "group": "Tech"
+  }
+ ],
+ "techDrop": 0.01
+}

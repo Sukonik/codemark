@@ -2835,6 +2835,28 @@
    ],
    "tags": "solo character, original fantasy RPG power metal bard guildmaster, stylized 3D character render, portrait composition",
    "proposed": true
+  },
+  {
+   "id": "salt_knight",
+   "name": "The Salt-Knight",
+   "x": 111,
+   "y": 31,
+   "cloak": "#4a6f86",
+   "skin": "#cfd3d0",
+   "mustache": false,
+   "needsFlag": "saltKnightPledged",
+   "proposed": true,
+   "lines": [
+    "The tide is patient. So am I."
+   ],
+   "role": "Honorable rival (DRAFT)",
+   "where": "Saltby docks",
+   "bio": "An armored duelist of the Drowned Quay who pledged his blade after defeat. Deadpan. DRAFT, proposed character.",
+   "likes": [
+    "sea_salt",
+    "grilled_mackerel"
+   ],
+   "tags": "solo character, original fantasy RPG rival knight, salt-crusted dark steel armor, curved greatsword, harbor dock, stylized 3D character render, portrait composition"
   }
  ]
 }

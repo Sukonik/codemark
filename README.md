@@ -36,6 +36,14 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.14.4 The Ash-Golem** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.4/) · [guide](#the-ash-golem-v0144)) 2026-12-06. The Cinder Cavern and the Ash-Golem, with the Cinder-Heart Lantern (DRAFT).
+
+**v0.14.3 The Rock-Giant** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.3/) · [guide](#the-rock-giant-v0143)) 2026-12-06. The Bleak-Stone Barrow and the Rock-Giant, with the Earth-Shaker Gauntlets (DRAFT).
+
+**v0.14.2 The Salt-Knight** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.2/) · [guide](#the-salt-knight-v0142)) 2026-12-06. The Salt-Knight pledges his blade after the duel, with the Brine-Soaked Cloak, Tide-Cleaver and a new companion (DRAFT).
+
+**v0.14.1 Dungeon Engine** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.1/) · [guide](#dungeon-engine-v0141)) 2026-12-06. Walk-in torchlit dungeons and the first Ultimate Mob, the Salt-Knight (DRAFT).
+
 **v0.13.2.3 Classic Light** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.13.2.3/) · [guide](#classic-light-v01323)) 2026-12-06. The original night light returns, plots need no permission, and Gideon Tolland offers build enhancements.
 
 **v0.13.2.2 Open Roads** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.13.2.2/) · [guide](#open-roads-v01322)) 2026-12-06. Bug fixes: characters never disappear, magic waits for the JumpDrive, shops sell goods again, businesses work daily.
@@ -89,7 +97,11 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.13.2.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.14.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.14.4** The Ash-Golem | 2026-12-06 | Cinder Cavern lava and valve puzzle, Ash-Golem (stun it when it inhales), Cinder-Heart Lantern. | [Play](https://sukonik.github.io/codemark/versions/v0.14.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.4/m/) | [source](https://github.com/Sukonik/codemark/commit/21b56ad) |
+| **v0.14.3** The Rock-Giant | 2026-12-06 | Bleak-Stone Barrow, Rock-Giant (crystal eye weak point, ground slam), Earth-Shaker Gauntlets. | [Play](https://sukonik.github.io/codemark/versions/v0.14.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.3/m/) | [source](https://github.com/Sukonik/codemark/commit/aab509b) |
+| **v0.14.2** The Salt-Knight | 2026-12-06 | Salt-Knight pledge, Brine-Soaked Cloak, Tide-Cleaver, companion with Light and Dark quips. | [Play](https://sukonik.github.io/codemark/versions/v0.14.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.2/m/) | [source](https://github.com/Sukonik/codemark/commit/beb969a) |
+| **v0.14.1** Dungeon Engine | 2026-12-06 | Walk-in torchlit dungeons, boss arena and boss bar, the Salt-Knight fight in The Drowned Quay. | [Play](https://sukonik.github.io/codemark/versions/v0.14.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.1/m/) | [source](https://github.com/Sukonik/codemark/commit/5c3780e) |
 | **v0.13.2.3** Classic Light | 2026-12-06 | Original night light as default, top-left light glitch fixed, plots need no charter, Gideon's frontier deed. | [Play](https://sukonik.github.io/codemark/versions/v0.13.2.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.13.2.3/m/) | [source](https://github.com/Sukonik/codemark/commit/ae81203) |
 | **v0.13.2.2** Open Roads | 2026-12-06 | Characters always findable, magic needs the JumpDrive, shops sell goods, daily businesses. | [Play](https://sukonik.github.io/codemark/versions/v0.13.2.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.13.2.2/m/) | [source](https://github.com/Sukonik/codemark/commit/154f7e3) |
 | **v0.13.2.1** Screen Match | 2026-12-06 | Match screen resolution setting, Fit button, full screen on and off. | [Play](https://sukonik.github.io/codemark/versions/v0.13.2.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.13.2.1/m/) | [source](https://github.com/Sukonik/codemark/commit/7b6e1e5) |
@@ -716,6 +728,30 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## The Ash-Golem (v0.14.4)
+
+DRAFT lore and balance. The **Cinder Cavern** (near Emberwell) has lava across the corridor. Find the valve wheel in the side room and turn it: the lava cools to stone for two minutes. Then face the **Ash-Golem**, an obsidian hound with a molten core. Blows barely scratch it. When it rears back to inhale, shoot or cast into its open jaws: it is stunned and its core is exposed, and now every hit counts. Winning drops the **Cinder-Heart Lantern** (a bigger light and a burn aura). It is not a companion.
+
+<p align="center"><img src="docs/screenshots/v0.14.4/phone-boss.jpg" alt="The Ash-Golem on a phone" width="22%"> <img src="docs/screenshots/v0.14.4/desktop-boss.jpg" alt="The Ash-Golem on desktop" width="38%"></p>
+
+## The Rock-Giant (v0.14.3)
+
+DRAFT lore and balance. The **Bleak-Stone Barrow** (near Cairn) holds the **Rock-Giant**, a boulder colossus with a crystal eye in its chest. Melee bounces off its legs. Hit the eye with an arrow, bolt or spell and it drops to one knee, and then your blade counts. Watch for the warning ring before its ground slam, and for the blade traps in the corridor. Winning drops the **Earth-Shaker Gauntlets** (a shockwave on every third hit). The Giant is not a companion, and it returns after 7 days.
+
+<p align="center"><img src="docs/screenshots/v0.14.3/phone-boss.jpg" alt="The Rock-Giant on a phone" width="22%"> <img src="docs/screenshots/v0.14.3/desktop-boss.jpg" alt="The Rock-Giant on desktop" width="38%"></p>
+
+## The Salt-Knight (v0.14.2)
+
+DRAFT lore and balance. Beat the **Salt-Knight** in the Drowned Quay (south of Saltby) and he drops to a knee and pledges his blade. He joins your party and waits at the Saltby docks when you leave him behind. You win the **Brine-Soaked Cloak** (less sea damage, a little faster) and the **Tide-Cleaver** greatsword (a shockwave every third swing). His quips change with your Light or Dark path. The fight only pays the pledge and drops the first time.
+
+<p align="center"><img src="docs/screenshots/v0.14.2/phone-won.jpg" alt="The Salt-Knight pledges his blade on a phone" width="22%"> <img src="docs/screenshots/v0.14.2/desktop-won.jpg" alt="The Salt-Knight pledges his blade on desktop" width="38%"></p>
+
+## Dungeon Engine (v0.14.1)
+
+DRAFT lore and balance. Dungeons are walk-in maps built from `tools/build_world.py` (data in `data/bosses.json`). Find the door on the surface, step in, and follow the torches to the boss arena. An Ultimate Mob has huge health and melee barely hurts it; each one has a weak point you have to open first. The **Salt-Knight** (Drowned Quay, south of Saltby) guards, then drops his guard after a dash or a wave. Hit him while he is open. Your hero, Lumen and the Classic light all work underground.
+
+<p align="center"><img src="docs/screenshots/v0.14.1/phone-boss.jpg" alt="The Salt-Knight on a phone" width="22%"> <img src="docs/screenshots/v0.14.1/desktop-boss.jpg" alt="The Salt-Knight on desktop" width="38%"></p>
+
 ## Classic Light (v0.13.2.3)
 
 Menu > Hero > Lamp > Light style: **Classic** is the original v0.1/v0.2 night light and is now the default (Soft and Simple remain). Lumen's modes (Glow, Lantern, Harbor Beam, Floodlight) still set how far it reaches. Land never needs a charter: buy and build any plot whenever you like. Talk to **Gideon Tolland** in Emberwell for his frontier deed: 10% off every build stage and the Frontier Market Stall blueprint. Orrin Slate's charter is now just your name in the Stonebound ledger and opens that guild. Gideon is available from the start.
@@ -918,7 +954,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.13.2.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.14.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
