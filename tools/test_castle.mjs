@@ -11,7 +11,7 @@ const fresh = () => { G.setState(G.newState('T', 'H', crest)); return G.S; };
 let S = fresh(); const D = G.D, C = D.castle;
 for (const id of C.blueprints) assert.ok(G.blueprint(id)?.castle, id + ' is a castle blueprint');
 assert.deepEqual(C.dogs.breeds.filter(b => b.castle).map(b => b.id), ['akita', 'brittany', 'pointer']);
-const cols = new Set(); for (const b of C.dogs.breeds) { const a = D.sprites.animals[b.id]; assert.ok(a && a.recipe.variant === 'dog', b.id + ' sprite'); cols.add(a.recipe.primary + a.recipe.accent); }
+const cols = new Set(); for (const b of C.dogs.breeds) { const a = D.sprites.animals[b.id]; assert.ok(a && /^dog(_|$)/.test(a.recipe.variant), b.id + ' sprite'); cols.add(a.recipe.primary + a.recipe.accent); }
 assert.equal(cols.size, C.dogs.breeds.length, 'each breed looks different');
 for (const t of [...C.wedding.hint, ...C.wedding.propose, ...C.wedding.yes, C.wedding.no, C.stable.gift, C.dogs.prompt, ...C.dogs.breeds.map(b => b.blurb)]) assert.doesNotMatch(t, /[–—]/, 'no dashes');
 // no castle, nothing
