@@ -58,6 +58,7 @@ export function runCommand(raw, ctx = {}) {
 export function tryCast(id, now = Date.now()) {
   const S = G.S, sp = G.spell(id);
   if (!sp) return { ok: false, lines: [`Unknown entry: ${id}`] };
+  if (!S.flags.jumpDrive) return { ok: false, lines: ['Your phone has no power yet. You can collect spells, but you need Georgy\'s JumpDrive to cast them.'] };
   if (!S.magic.known.includes(id)) return { ok: false, lines: [`You have not learned ${sp.name}.`] };
   const wait = (S.magic.cooldownUntil[id] || 0) - now;
   if (wait > 0) return { ok: false, lines: [`${sp.name} is cooling down (${Math.ceil(wait / 1000)}s).`] };

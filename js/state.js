@@ -195,6 +195,7 @@ export function choosePath(id) {
 // The Light/Dark question comes once, after some active play, at a quiet moment.
 export function pathDue() { return !!S && !S.profile.path && S.stats.played >= S.profile.askAfter; }
 export function deferPath() { S.profile.askAfter = S.stats.played + (D.alignment?.askAgainSeconds ?? 300); }
+// The JumpDrive from Georgy wakes the phone, the Terminal and spellcasting. Georgy is always in the world, so every route can reach him.
 export const hasJumpDrive = () => !!S?.flags.jumpDrive;
 
 // Applies a finished quest's reward exactly once (safe to call twice).
@@ -1116,17 +1117,17 @@ function payCrew() {   // wages at dawn; anyone you cannot pay quits
   for (const c of [...S.crew]) { const w = D.staff.kinds[c.kind].wage; if (S.gold >= w) { S.gold -= w; } else { quit.push(c.name); dismissCrew(c.id); } }
   emit('gold'); if (quit.length) emit('crewquit', { names: quit });
 }
-export function produceVentures(minutes) {
+export function produceVentures() {}   // v0.13.3: businesses now work once a day, at dawn (see ventureProduce), not every hour
+function ventureProduce() {   // each owned business turns what is on its shelves into goods, up to its batches a day
   for (const v of ownedVentures()) {
     const b = S.ventures[v.id], [out] = Object.keys(v.makes), per = v.makes[out];
     const can = () => Object.entries(v.needs).every(([k, n]) => (b.stock[k] || 0) >= n) && b.out + per <= v.capacity;
-    if (!can()) { b.progress = 0; continue; }
-    b.progress += minutes * ventureSpeed(v);
-    while (b.progress >= v.minutes && can()) {
-      b.progress -= v.minutes;
+    let made = 0;
+    for (let i = 0, max = Math.floor(v.manager.batchesPerDay * ventureSpeed(v)); i < max && can(); i++) {
       for (const [k, n] of Object.entries(v.needs)) b.stock[k] -= n;
-      b.out += per; addXp(v.skill, v.xp); emit('ventures');
+      b.out += per; made++; addXp(v.skill, v.xp);
     }
+    b.progress = 0; if (made) emit('ventures');
   }
 }
 function ventureDawn() {   // a manager sells the stock at the market price (Commerce and staff raise it), restocks, and keeps a cut
@@ -1175,6 +1176,7 @@ function dawn() {
   stallIncome();
   investIncome();
   payCrew();
+  ventureProduce();
   ventureDawn();
   const b = S.biz.brewery;
   if (S.owns.brewery && b.manager) return runManager(b);

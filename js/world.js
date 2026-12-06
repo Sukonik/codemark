@@ -1206,7 +1206,7 @@ export class WorldScene extends Phaser.Scene {
     const stage = G.npcStage(n);
     if (stage) return dialog(G.stageLines(stage).map(l => [n.name, l]), () => { G.applyStage(stage, n); if (stage.toast) toast(stage.toast, 'gold big'); refreshHud(); });
     if (n.quest === 'mark_remembers') return this.orenTalk(n);
-    if (n.quest) return this.questTalk(n);
+    if (n.quest && (G.S.quests[n.quest] || G.questAvailable(G.quest(n.quest)))) return this.questTalk(n);
     const inv = G.investmentFor(n.id);
     if (inv && G.invested(inv.id)) return dialog([[n.name, inv.later]]);
     if (inv && !n.pitched) { n.pitched = true; return dialog(inv.pitch.map(l => [n.name, l]), () => openInvest(inv.id)); }
@@ -1451,10 +1451,11 @@ export class WorldScene extends Phaser.Scene {
     for (const n of this.npcs) {
       if (!n.quest) continue;
       const q = G.quest(n.quest), S = G.S;
-      const show = !!S.quests[q.id] || G.questAvailable(q);
+      const open = !!S.quests[q.id] || G.questAvailable(q);
+      const show = n.quest === 'mark_remembers' ? open : true;     // v0.13.3: everyone else is always in the world, so no route skips a character (their quest still waits its turn)
       if (show && !n.s.visible) { n.s.setAlpha(0); this.tweens.add({ targets: n.s, alpha: 1, duration: 800 }); }
       n.s.setVisible(show);
-      if (show && !S.quests[q.id]) {
+      if (open && !S.quests[q.id]) {
         if (q.kind === 'talk') { S.quests[q.id] = { step: 0, done: false }; G.logEvent('Quest started: ' + q.title); refreshQuest(); }
         this.tip(n.id, q.hint);
       }

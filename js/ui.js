@@ -168,7 +168,7 @@ export function refreshSpellBar() {
 export function refreshMana() {
   refreshSpellBar();
   const b = $('btnCast'), S = G.S; if (!b || !S) return;
-  b.hidden = !S.magic.known.length;
+  b.hidden = !S.magic.known.length || !S.flags.jumpDrive;
   $('manaTxt').textContent = Math.floor(S.mana);
   refreshCastBtn();
 }
@@ -1120,10 +1120,10 @@ function roomsTab(shopId, cfg) {
 // v0.13.1: ventures (data/ventures.json). One card per business; the same card shows in the shop that sells the deed and in Menu > World > Businesses.
 function ventureCard(v) {
   const S = G.S, b = S.ventures[v.id], [out] = Object.keys(v.makes), needs = Object.entries(v.needs).map(([k, n]) => `${n} ${G.item(k).name}`).join(', '), makes = Object.entries(v.makes).map(([k, n]) => `${n} ${G.item(k).name}`).join(', ');
-  if (!b) { const why = G.ventureWhy(v); return `<li class="row"><span class="grow"><b>${esc(v.name)}</b><small>${esc(v.blurb)}<br>Turns ${esc(needs)} into ${esc(makes)} every ${v.minutes} minutes, even while you are away.</small></span><button data-vbuy="${v.id}" ${why ? 'disabled' : ''}>${why ? esc(why.replace('Needs ', '').slice(0, 22)) : v.deed.cost + ' gold'}</button></li>`; }
+  if (!b) { const why = G.ventureWhy(v); return `<li class="row"><span class="grow"><b>${esc(v.name)}</b><small>${esc(v.blurb)}<br>Turns ${esc(needs)} into ${esc(makes)} each day at dawn (up to ${v.manager.batchesPerDay} batches), even while you are away.</small></span><button data-vbuy="${v.id}" ${why ? 'disabled' : ''}>${why ? esc(why.replace('Needs ', '').slice(0, 22)) : v.deed.cost + ' gold'}</button></li>`; }
   const fast = b.upgrades.includes('oven'), have = Object.entries(v.needs).every(([k, n]) => (b.stock[k] || 0) >= n), full = b.out + v.makes[out] > v.capacity;
-  const status = full ? 'Idle: storeroom full' : have ? `Working${fast ? ' (double speed)' : ''}` : 'Idle: needs ' + Object.keys(v.needs).filter(k => (b.stock[k] || 0) < v.needs[k]).map(k => G.item(k).name).join(', ');
-  const pct = have && !full ? Math.round(100 * b.progress / v.minutes) : 0, stock = Object.entries(v.needs).map(([k, n]) => `${G.item(k).name} ${b.stock[k] || 0}`).join(' · '), carry = Object.keys(v.needs).reduce((a, k) => a + (S.inv[k] || 0), 0);
+  const status = full ? 'Idle: storeroom full' : have ? `Ready for dawn${fast ? ' (double batches)' : ''}` : 'Idle: needs ' + Object.keys(v.needs).filter(k => (b.stock[k] || 0) < v.needs[k]).map(k => G.item(k).name).join(', ');
+  const pct = have && !full ? 100 : 0, stock = Object.entries(v.needs).map(([k, n]) => `${G.item(k).name} ${b.stock[k] || 0}`).join(' · '), carry = Object.keys(v.needs).reduce((a, k) => a + (S.inv[k] || 0), 0);
   const ups = v.upgrades.map(u => b.upgrades.includes(u.id) ? `<li class="row"><span class="grow"><b>${esc(u.name)}</b><small>${esc(u.desc)}</small></span><span class="num">Owned</span></li>` : `<li class="row"><span class="grow"><b>${esc(u.name)}</b><small>${esc(u.desc)}</small></span><button data-vup="${v.id}|${u.id}" ${S.gold >= u.cost ? '' : 'disabled'}>${u.cost} gold</button></li>`).join('');
   const led = b.ledger ? `Day ${b.ledger.day}: sold ${b.ledger.made} for ${b.ledger.revenue}, stock ${b.ledger.cost}, manager's cut ${b.ledger.cut}. You kept ${b.ledger.keep} gold.` : 'The first report arrives at dawn.';
   return `<h3 class="section">${esc(v.name)}</h3><ul class="list">

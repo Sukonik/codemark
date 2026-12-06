@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "v0.13.2.2",
+   "name": "Open Roads",
+   "date": "2026-12-06",
+   "commit": "COMMIT",
+   "summary": "Georgy, Tova and every other character stay in the world, magic waits for Georgy's JumpDrive, shops have goods to buy, and businesses work once a day.",
+   "highlights": [
+    "Every character is always in the world (quest givers no longer vanish after their quest or when you take another route); a quest only starts when its turn comes",
+    "Georgy can start his quest by day 2 or skill level 3 even if you never met Oren, so the JumpDrive is always reachable",
+    "You can collect spells any time, but casting, the cast button and the Terminal wait for Georgy's JumpDrive; phone and Terminal return with it",
+    "Bakery, fish market, Kingsreach market and the general store now sell goods",
+    "Businesses now work once a day at dawn (up to their batches a day) instead of every hour",
+    "Old saves load untouched"
+   ],
+   "screenshots": []
+  },
+  {
    "version": "v0.13.2.1",
    "name": "Screen Match",
    "date": "2026-12-06",

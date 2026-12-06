@@ -35,10 +35,10 @@
      "id": "oven",
      "name": "Brick oven",
      "cost": 70,
-     "desc": "Two loaves bake at the same time (double speed)."
+     "desc": "Two loaves bake at the same time (double the batches a day)."
     }
    ],
-   "blurb": "Turns wheat into farmhouse bread, hour after hour."
+   "blurb": "Turns wheat into farmhouse bread, every day, even while you are away."
   },
   {
    "id": "pastry",
