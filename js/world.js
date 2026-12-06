@@ -367,7 +367,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateResources(time);
     this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); updateDungeons(this, time, delta);
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
-    this.updateFollowers(time); this.updateHorse(time);
+    this.updateFollowers(time); this.updateHorse(time); this.updateDog(time);
     this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.syncSprites(time);
     this.updateDark();
@@ -1248,7 +1248,7 @@ export class WorldScene extends Phaser.Scene {
     const gv = G.RS().rescues.find(r => r.giver === n.id && r.source === 'noble');
     if (gv && !G.rescueState(gv.id)) return dialog(gv.intro.map(l => { const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; }), () => { if (G.acceptRescue(gv.id)) { toast(`Rescue job: ${gv.title}`, 'gold big'); refreshQuest && refreshQuest(); } });
     if (n.id === G.TL().npc && (G.dreamReady() || G.S.mansion?.stage === 2)) return this.nissaDream(n);   // v0.16.3: once romanced, her dream
-    if (n.id === G.CA().npc && G.bondKind(n.id) && G.cassState() < 2 && (G.lodgeOwned() || !n.lodgeAsked)) return this.cassTalk(n);   // v0.16.4: his hunting lodge
+    if (n.id === G.CA().npc && G.bondKind(n.id) && this.cassTalk(n)) return;   // v0.16.4: his hunting lodge
     if (n.id === G.TL().npc && !G.partyIds().includes(n.id)) return this.nissaTalk(n);
     const fd = G.followerDef(n.id);
     if (fd?.guildNudge && fd.guild && !G.S.guilds[fd.guild] && !n.nudged) { n.nudged = true; return dialog([[n.name, fd.guildNudge]]); }   // v0.14.7: they say it themselves
@@ -1292,15 +1292,25 @@ export class WorldScene extends Phaser.Scene {
     if (!tip) return dialog(L([T.tipNone]));
     ask(name, `${T.tipAsk}`, () => dialog(L([`${tip.text}`, `You will hear it from ${tip.where}.`])), () => dialog(L(T.after)), 'Tell me', 'Not now');
   }
-  cassTalk(n) {                                                          // v0.16.4: Cass wants a hunting lodge in the Wardwood
-    const C = G.CA(), name = n.name, L = a => a.map(l => [name, l]);
-    n.lodgeAsked = true; const done = G.cassClaim();
-    if (done) return dialog(L(C.done), () => { toast(C.toast, 'gold big'); refreshHud(); });
-    if (G.cassState() === 1) return dialog(L([C.remind]));
-    dialog(L(C.ask), () => choose(name, C.prompt, C.options, id => {
-      if (id === 'later') return dialog(L([C.later]));
-      G.cassAsk(id); dialog(L(C[id]));
-    }));
+  cassTalk(n) {                                                          // v0.16.4 the hunting lodge, v0.16.5 the wedding; true when he has something to say
+    const C = G.CA(), W = G.CS().wedding || {}, name = n.name, L = a => a.map(l => [name, l]);
+    if (G.cassState() < 2 && (G.lodgeOwned() || !n.lodgeAsked)) {
+      n.lodgeAsked = true; const done = G.cassClaim();
+      if (done) dialog(L(C.done), () => { toast(C.toast, 'gold big'); refreshHud(); });
+      else if (G.cassState() === 1) dialog(L([C.remind]));
+      else dialog(L(C.ask), () => choose(name, C.prompt, C.options, id => { if (id === 'later') return dialog(L([C.later])); G.cassAsk(id); dialog(L(C[id])); }));
+      return true;
+    }
+    if (G.bondKind(n.id) === 'romance' && !G.spouse() && !n.wedAsked) {
+      n.wedAsked = true;
+      if (!G.castleOwned()) { dialog(L(W.hint)); return true; }
+      dialog(L(W.propose), () => choose(name, W.prompt, W.options, id => {
+        if (id === 'no') return dialog(L([W.no]));
+        G.marry(n.id); dialog(L(W.yes), () => { toast(`${W.toast}. You are now ${G.dukeTitle()}`, 'gold big'); refreshHud(); });
+      }));
+      return true;
+    }
+    return false;
   }
   rescueTalk(n) {                                                         // v0.15.1: free the hostage, then choose what they become
     const r = G.rescueDef(n.rescue), why = G.rescueWhy(r.id);
@@ -1376,6 +1386,52 @@ export class WorldScene extends Phaser.Scene {
       const m = d > 5 ? Math.min(d, Math.min(128 * 2.1, d * 7) * dt) : 0; if (d > 400) sp.setPosition(S.pos.x, S.pos.y); else if (m) sp.setPosition(sp.x + dx / d * m, sp.y + dy / d * m);
       sp.setDepth(sp.y).setVisible(true); if (m) sp.setFlipX(dx * -1 < 0); this.horseFace(sp, !!m);
     } else sp.setVisible(false);
+  }
+  dogSprite(id) {                                                         // v0.16.5: a companion dog, one sprite per breed
+    this.dogS ||= {}; const A = G.D.sprites?.animals?.[id]; if (!A) return null;
+    if (!this.dogS[id]) {
+      this.faunaKeys ||= {}; const k = this.faunaKeys[id] ??= registerAnimal(this, id, A); if (!k) return null;
+      const sp = this.add.sprite(G.S.pos.x, G.S.pos.y, k, 'idle_0').setOrigin(0.5, 0.9).setScale(A.size / A.px); sp.play(k + ':idle'); sp.hk = k; sp.setVisible(false); this.dogS[id] = sp;
+    }
+    return this.dogS[id];
+  }
+  updateDog(time) {                                                        // follows you, fights slimes, hunts wild animals and fetches drops
+    const S = G.S, b = G.dogOut(); for (const [id, s] of Object.entries(this.dogS || {})) if (!b || id !== b.id) s.setVisible(false);
+    if (!b || this.sailing) return; const sp = this.dogSprite(b.id); if (!sp) return;
+    const cfg = G.CS().dogs, dt = Math.min(0.05, (time - (this.lastDt || time)) / 1000); this.lastDt = time;
+    if (!sp.visible) sp.setPosition(S.pos.x - 20, S.pos.y + 6);
+    if (Math.hypot(S.pos.x - sp.x, S.pos.y - sp.y) > 420) sp.setPosition(S.pos.x, S.pos.y);
+    let tx, ty, mode = 'follow', tgt = null;
+    const dr = this.drop;
+    if (dr && Math.hypot(dr.x - sp.x, dr.y - sp.y) < cfg.fetchRange) { tx = dr.x; ty = dr.y; mode = 'fetch'; }
+    else {
+      let bd = cfg.huntRange;
+      for (const sl of this.slimes) { if (sl.hp <= 0) continue; const d = Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y); if (d < bd) { bd = d; tgt = sl; } }
+      if (tgt) mode = 'slime'; else {
+        for (const a of this.fauna) { if (a.def.tend || a.hp <= 0) continue; const d = Math.hypot(a.x - S.pos.x, a.y - S.pos.y); if (d < bd) { bd = d; tgt = a; } }
+        if (tgt) mode = 'game';
+      }
+      if (tgt) { tx = tgt.x; ty = tgt.y; }
+    }
+    if (mode === 'follow') { const p = this.trailAt((G.partyIds().length + 2.2) * G.followerGap()); tx = p.x + 10; ty = p.y + 8; }
+    const dx = tx - sp.x, dy = ty - sp.y, d = Math.hypot(dx, dy), stop = mode === 'fetch' ? 10 : mode === 'follow' ? 8 : 22;
+    let moved = false;
+    if (d > stop) { const m = Math.min(d, Math.min(SPEED * (mode === 'follow' ? 1.25 : 1.7), d * 7) * dt); sp.x += dx / d * m; sp.y += dy / d * m; moved = true; if (Math.abs(dx) > 2) sp.setFlipX(dx > 0); }
+    sp.setDepth(sp.y).setVisible(true); this.horseFace(sp, moved);
+    if (d > stop) return;
+    if (mode === 'fetch') {
+      const r = G.claimLoot(dr.loot); this.clearDrop(); toast(`${b.name} fetched: ${r.label}`, 'good'); this.float(sp.x, sp.y - 44, r.label, '#ffe08a'); refreshHud();
+    } else if (tgt && time >= (sp.hitAt || 0)) {
+      sp.hitAt = time + cfg.everyMs; this.tweens.add({ targets: sp, y: sp.y - 5, duration: 80, yoyo: true });
+      if (mode === 'slime') { tgt.by = null; this.hurtSlime(tgt, cfg.hit); } else {
+        tgt.hp -= cfg.hit; this.float(tgt.x, tgt.y - 30, '-' + cfg.hit, '#fff'); tgt.s.setTintFill(0xffffff); this.time.delayedCall(90, () => tgt.s.active && tgt.s.clearTint());
+        if (tgt.hp <= 0) {
+          const i = this.fauna.indexOf(tgt); if (i >= 0) this.fauna.splice(i, 1);
+          this.tweens.add({ targets: tgt.s, alpha: 0, scaleY: 0.2, duration: 240, onComplete: () => tgt.s.destroy() });
+          const drops = G.huntDrops(tgt.kind); this.float(tgt.x, tgt.y - 44, drops.map(q => `+${q.n} ${G.item(q.item).name}`).join(', ') || 'nothing', '#ffe08a'); refreshHud();
+        }
+      }
+    }
   }
   horseFace(sp, moving) {
     const k = sp.hk + ':' + (moving ? 'walk' : 'idle'); if (sp.anims?.currentAnim?.key !== k) sp.play(k, true);

@@ -1345,6 +1345,7 @@ export function openConstruction(tab) {
 export function openPlotHome(plotId) {
   const p = G.S.land.plots[plotId], def = G.plotDef(plotId), bp = p && G.blueprint(p.bp);
   if (!bp) return;
+  if (bp.castle) return openCastle(def.name);
   if (bp.income) return dialog([[def.name, `A roofed stall with a rented hand. It earns ${bp.income} gold every morning, paid when the day turns.`]]);
   openHome(def.name);
 }
@@ -1378,12 +1379,11 @@ export function openGuild(id, bld) {
   }] : [])]);
 }
 
-export function openHome(name) {
-  openSheet(name || 'Your Hall', [{
-    id: 'h', label: 'Hall',
+const homeTab = (label = 'Hall', blurb = 'A small hall with a big future. Rest here to heal and pass the time. Your brewery keeps working while you sleep.') => ({
+    id: 'h', label,
     render: () => {
       const h = G.S.time.min / 60, evening = h >= 18 || h < 5;
-      return `<p>A small hall with a big future. Rest here to heal and pass the time. Your brewery keeps working while you sleep.</p>
+      return `<p>${esc(blurb)}</p>
         <ul class="list">
           <li class="row"><span class="grow"><b>Sleep until morning</b><small>${evening ? 'Heal fully and wake at 6 am' : 'Available after 6 pm'}</small></span><button id="hSleep" ${evening ? '' : 'disabled'}>Sleep</button></li>
           <li class="row"><span class="grow"><b>Rest an hour</b><small>Heal fully</small></span><button id="hRest">Rest</button></li>
@@ -1394,7 +1394,42 @@ export function openHome(name) {
       if (id === 'hSleep') { closeSheet(); UI.handlers.onSleep(true); }
       if (id === 'hRest') { closeSheet(); UI.handlers.onSleep(false); }
     },
-  }]);
+});
+export function openHome(name) { openSheet(name || 'Your Hall', [homeTab()]); }
+
+// v0.16.5: a castle: the hall, the Horse Stable and the dog kennel
+export function openCastle(name) {
+  const C = G.CS(), c = () => G.S.castle;
+  const stable = {
+    id: 'st', label: 'Stable',
+    render: () => {
+      const hs = G.stableHorses(), act = G.S.mounts.horse, max = C.stable?.max || 6;
+      return `<p>The Horse Stable keeps up to ${max} horses (${hs.length} now). The one you ride is marked; swap any other in.</p><ul class="list">${hs.map((h, i) => `<li class="row"><span class="grow"><b>${esc(h.name)}${h === act ? ' · riding' : ''}</b><small>Bond ${h.bond}</small></span>${h === act ? '' : `<button data-a="swap" data-i="${i - 1}">Ride</button>`}</li>`).join('') || '<li class="empty">No horses yet.</li>'}</ul>
+        ${hs.length < max ? `<p><button data-a="adopt">Adopt a horse (${G.horseCfg().adoptCost || 150} gold)</button></p>` : ''}<p class="note" id="stNote"></p>`;
+    },
+    bind: body => body.onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.a === 'swap') { G.stableSwap(+b.dataset.i); renderSheet(); }
+      if (b.dataset.a === 'adopt') { const r = G.stableAdopt(); renderSheet(); const n = $('stNote'); if (n) n.textContent = r.msg; refreshHud(); }
+    },
+  };
+  const dogs = {
+    id: 'dg', label: 'Dogs',
+    render: () => `<p>A companion dog follows you, goes for enemies, hunts wild game and fetches drops from the ground while you fight. One comes along at a time; the rest wait at the castle.</p><ul class="list">${(C.dogs?.breeds || []).map(b => {
+      const own = c().dogs.includes(b.id), out = c().dog === b.id;
+      return `<li class="row"><span class="grow"><b><span style="display:inline-block;width:.8em;height:.8em;border-radius:50%;background:${esc(b.color)};margin-right:.4em"></span>${esc(b.name)}${out ? ' · with you' : own ? ' · at the castle' : ''}</b><small>${esc(b.blurb)}</small></span>${own ? `<button data-a="${out ? 'rest' : 'bring'}" data-id="${b.id}">${out ? 'Rest here' : 'Bring along'}</button>` : `<button data-a="buy" data-id="${b.id}">Adopt (${C.dogs.kennelCost} gold)</button>`}</li>`;
+    }).join('')}</ul><p class="note" id="dgNote"></p>`,
+    bind: body => body.onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.a === 'bring') G.dogSet(b.dataset.id); if (b.dataset.a === 'rest') G.dogSet(null);
+      const r = b.dataset.a === 'buy' ? G.dogBuy(b.dataset.id) : null; renderSheet(); const n = $('dgNote'); if (n && r) n.textContent = r.msg; refreshHud();
+    },
+  };
+  const show = () => openSheet(name || 'Your Castle', [homeTab('Castle', 'Your castle. Rest here to heal, and shelter people you have rescued.'), stable, dogs]);
+  if (c().dogPending) {
+    const bs = C.dogs.breeds; return choose(name || 'Your Castle', C.dogs.prompt, bs.map(b => ({ id: b.id, label: `${b.name}: ${b.blurb.split('.')[0]}` })), id => { G.dogChoose(id); toast(`${G.breedDef(id).name} is yours`, 'gold big'); show(); });
+  }
+  show();
 }
 
 // ---------- weapons, wheel, enhancements, buffs, settings (Mobs 1 & Weapons 3) ----------
