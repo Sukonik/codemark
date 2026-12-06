@@ -1406,6 +1406,14 @@
     }
    ],
    "wardrobe": true
+  },
+  "dog_shop": {
+   "keeper": "Wick, the kennel keeper (DRAFT)",
+   "proposed": true,
+   "greeting": "Every dog here has been walked, fed and told a joke. Pick one and send it wherever it is needed.",
+   "buys": [],
+   "sells": [],
+   "dogs": true
   }
  },
  "investments": [

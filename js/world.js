@@ -367,7 +367,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateResources(time);
     this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); updateDungeons(this, time, delta);
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
-    this.updateFollowers(time); this.updateHorse(time); this.updateDog(time);
+    this.updateFollowers(time); this.updateHorse(time); this.updateDog(time); this.updateHomeDogs(time);
     this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.syncSprites(time);
     this.updateDark();
@@ -1403,8 +1403,20 @@ export class WorldScene extends Phaser.Scene {
     }
     return this.dogS[id];
   }
+  updateHomeDogs(time) {                                                  // v0.17.1: dogs you sent to a house wait by its door
+    const list = G.dogsAtHome(), S = G.S; const per = {};
+    for (const { id, plot } of list) {
+      const def = G.plotDef(plot); if (!def) continue; const sp = this.dogSprite(id); if (!sp) continue;
+      const i = per[plot] = (per[plot] ?? -1) + 1, [x, y, w, h] = def.rect, tx = (x + w / 2 + (i % 2 ? 1 : -1) * (1 + Math.floor(i / 2))) * T, ty = (y + h + 0.8) * T;
+      if (Math.hypot(tx - S.pos.x, ty - S.pos.y) > 900) { sp.setVisible(false); continue; }
+      if (!sp.homed) { sp.setPosition(tx, ty); sp.homed = true; }
+      sp.setPosition(tx, ty + Math.sin(time / 600 + i) * 1.5).setDepth(ty).setVisible(true); sp.setFlipX(i % 2 === 0);
+      if (sp.anims?.currentAnim?.key !== sp.hk + ':idle') sp.play(sp.hk + ':idle', true);
+    }
+    for (const [id, sp] of Object.entries(this.dogS || {})) if (!G.dogHome(id)) sp.homed = false;
+  }
   updateDog(time) {                                                        // follows you, fights slimes, hunts wild animals and fetches drops
-    const S = G.S, b = G.dogOut(); for (const [id, s] of Object.entries(this.dogS || {})) if (!b || id !== b.id) s.setVisible(false);
+    const S = G.S, b = G.dogOut(); for (const [id, s] of Object.entries(this.dogS || {})) if ((!b || id !== b.id) && !G.dogHome(id)) s.setVisible(false);
     if (!b || this.sailing) return; const sp = this.dogSprite(b.id); if (!sp) return;
     const cfg = G.CS().dogs, dt = Math.min(0.05, (time - (this.lastDt || time)) / 1000); this.lastDt = time;
     if (!sp.visible) sp.setPosition(S.pos.x - 20, S.pos.y + 6);

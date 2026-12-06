@@ -82,7 +82,7 @@ function defaults() {
     gate: { tollUntil: 0, motherDown: 0, motherDrop: false },
     animals: { tended: {} },
     farm: { beds: {} },                  // v0.12.7: garden beds on your land, by plot
-    castle: { stable: false, horses: [], dogs: [], dog: null, dogPending: false },   // v0.16.5: the castle's stable and dogs
+    castle: { stable: false, horses: [], dogs: [], dog: null, dogPending: false, homes: {} },   // v0.16.5: the castle's stable and dogs
     wedding: { spouse: null, day: 0 },
     meal: null,    // v0.17.0: the timed buff from a meal or a whetstone { kind, amount, until }
     fashion: {},   // v0.16.6: the design you chose for each fashion piece
@@ -1444,6 +1444,7 @@ function dawn() {
   stallIncome();
   lodgeGives();
   householdGives();
+  dogHomeGives();
   investIncome();
   payCrew();
   staffDawn();
@@ -1996,7 +1997,7 @@ export const rideFactor = () => (S.mounts?.horse && S.mounts.riding ? (horseCfg(
 export const CS = () => D.castle || {};
 export const castleOwned = () => Object.values(S.land.plots).some(p => p.done && blueprint(p.bp)?.castle);
 export function castleGift() {   // the first castle brings a Horse Stable and a dog
-  const c = (S.castle ||= { stable: false, horses: [], dogs: [], dog: null, dogPending: false });
+  const c = (S.castle ||= { stable: false, horses: [], dogs: [], dog: null, dogPending: false, homes: {} });
   if (c.stable) return false; c.stable = true; if (!c.dogs.length) c.dogPending = true;
   logEvent('A castle is yours: a Horse Stable and a companion dog come with it'); emit('land'); autosave(); return true;
 }
@@ -2021,14 +2022,30 @@ export function dogChoose(id) {   // the free gift dog
   if (!S.castle.dogPending || !breedDef(id)) return false;
   S.castle.dogPending = false; S.castle.dogs.push(id); S.castle.dog = id; logEvent(`${breedDef(id).name} is your companion dog`); emit('dogs'); autosave(); return true;
 }
-export function dogBuy(id) {
-  const b = breedDef(id); if (!b || !S.castle.stable) return { ok: false, msg: 'You need a castle first.' };
+export function dogBuy(id, atShop = false) {   // castle breeds can be adopted at the castle kennel; every breed is sold at the Dog Shop
+  const b = breedDef(id); if (!b) return { ok: false, msg: 'No such dog.' };
+  if (!atShop && !(b.castle && S.castle.stable)) return { ok: false, msg: b.castle ? 'You need a castle first.' : 'Find that breed at the Dog Shop in Aldermark.' };
   if (S.castle.dogs.includes(id)) return { ok: false, msg: 'Already yours.' };
-  const cost = CS().dogs?.kennelCost || 250; if (!spend(cost)) return { ok: false, msg: `A dog costs ${cost} gold.` };
-  S.castle.dogs.push(id); if (!S.castle.dog) S.castle.dog = id; logEvent(`${b.name} joins the kennel`); emit('dogs'); autosave(); return { ok: true, msg: `${b.name} joins the kennel.` };
+  const cost = b.price || CS().dogs?.kennelCost || 250; if (!spend(cost)) return { ok: false, msg: `${b.name} costs ${cost} gold.` };
+  S.castle.dogs.push(id); if (!S.castle.dog) S.castle.dog = id; logEvent(`${b.name} joins your dogs`); emit('dogs'); autosave(); return { ok: true, msg: `${b.name} is yours.` };
 }
-export function dogSet(id) {      // bring one dog along (null leaves them all at the castle)
-  if (id && !S.castle.dogs.includes(id)) return false; S.castle.dog = id || null; emit('dogs'); autosave(); return true;
+export function dogSet(id) {      // bring one dog along (null leaves them all behind); it leaves any house it guarded
+  if (id && !S.castle.dogs.includes(id)) return false; S.castle.dog = id || null; if (id) delete S.castle.homes[id]; emit('dogs'); autosave(); return true;
+}
+// v0.17.1: send a dog to guard any house you own in Aldermark
+export const dogHome = id => S.castle?.homes?.[id] || null;
+export const homesOwned = () => (D.land?.plots || []).filter(p => S.land.plots[p.id]?.done && (CS().dogs?.homePlaces || []).includes(p.place) && blueprint(S.land.plots[p.id].bp));
+export function dogSend(id, plotId) {
+  if (!S.castle.dogs.includes(id)) return false;
+  if (plotId && !homesOwned().some(p => p.id === plotId)) return false;
+  if (S.castle.dog === id) S.castle.dog = null;
+  if (plotId) S.castle.homes[id] = plotId; else delete S.castle.homes[id];
+  emit('dogs'); autosave(); return true;
+}
+export const dogsAtHome = () => Object.entries(S.castle?.homes || {}).filter(([id, pid]) => S.castle.dogs.includes(id) && S.land.plots[pid]?.done).map(([id, pid]) => ({ id, plot: pid }));
+export function dogHomeGives() {
+  const g = CS().dogs?.homeGold || 0, list = dogsAtHome(); if (!g || !list.length) return;
+  const t = g * list.length; S.gold += t; S.stats.earned += t; emit('gold'); logEvent(`Your guard dogs earned ${t} gold for your houses`);
 }
 export const spouse = () => S.wedding?.spouse || null;
 export const dukeTitle = () => S.wedding?.spouse && S.flags?.duke ? (CS().wedding?.title?.[S.look?.gender === 'female' ? 'female' : 'male'] || 'Duke') : '';

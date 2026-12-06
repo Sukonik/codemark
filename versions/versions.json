@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.17.1",
+   "name": "Dog Shop and Homes",
+   "date": "2026-12-06",
+   "commit": "12dea058e2ed85ee691698921f46b1f05e2fe8e6",
+   "summary": "A Dog Shop in Aldermark with nine breeds, dogs you can send to guard any house you own, and a sixth home besides the Silver Mansion.",
+   "highlights": [
+    "New Dog Shop north of the Gateway inn: nine breeds including Collie, Beagle, Labrador, Husky, Dalmatian and Shepherd, each with its own look (DRAFT)",
+    "Send any dog to guard any house you own in Aldermark, or to rest at the kennel; one dog still comes along with you",
+    "A guard dog waits by the house door and earns the house 6 gold each morning",
+    "Sixth home besides the Silver Mansion: the Wardwood West Cabin (700 gold)",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "phone-shop.jpg",
+    "desktop-lodge.jpg",
+    "desktop-gateway.jpg"
+   ]
+  },
+  {
    "version": "v0.17.0",
    "name": "Smithing and Cooking",
    "date": "2026-12-06",

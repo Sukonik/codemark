@@ -101,7 +101,7 @@ S.pos = { x: (lp.rect[0] + 1) * 32, y: (lp.rect[1] + 1) * 32 }; S.gold = 2000; a
 const g4 = S.gold, cl = G.cassClaim(); assert.ok(cl && S.gold === g4 + 400 && cl.weaponName, 'Cass thanks you: gold and a unique yumi'); assert.equal(G.cassState(), 2); assert.equal(G.cassClaim(), null, 'only once');
 const v0 = S.inv.venison || 0; G.advance(1440); assert.ok((S.inv.venison || 0) >= v0 + 2 && (S.inv.hide || 0) >= 1, 'the lodge stocks venison and hides each morning');
 // six buyable buildings and two castles in Aldermark, all prebuilt, cleared, apart, and sold by real people
-const AL = ['al_hunting_lodge', 'al_gateway_rowhouse', 'al_ashcombe_farmstead', 'al_officers_house', 'kr_townhouse', 'al_silver_mansion'], CS = ['al_hartwall_keep', 'kr_stonecrown'];
+const AL = ['al_hunting_lodge', 'al_gateway_rowhouse', 'al_ashcombe_farmstead', 'al_officers_house', 'kr_townhouse', 'al_wardwood_cabin', 'al_silver_mansion'], CS = ['al_hartwall_keep', 'kr_stonecrown'];
 const npcNames = new Set(D.npcs.npcs.map(n => n.name)); const placed = [];
 for (const id of [...AL, ...CS]) {
   const p = D.land.plots.find(x => x.id === id); assert.ok(p && p.prebuilt && G.blueprint(p.prebuilt), id + ' is a prebuilt plot'); assert.ok(npcNames.has(p.seller), id + ' seller is a real NPC');
@@ -112,7 +112,7 @@ for (const id of [...AL, ...CS]) {
   for (const n of D.npcs.npcs) assert.ok(!(n.x >= x && n.x < x + w && n.y >= y && n.y < y + h), id + ' covers NPC ' + n.id);
   placed.push([x, y, w, h, id]);
 }
-assert.equal(AL.length, 6); assert.ok(CS.every(id => D.land.plots.find(p => p.id === id).price >= 12000) && D.land.plots.find(p => p.id === 'kr_stonecrown').price > D.land.plots.find(p => p.id === 'al_hartwall_keep').price);
+assert.equal(AL.length, 7, 'the Silver Mansion plus six homes'); assert.ok(CS.every(id => D.land.plots.find(p => p.id === id).price >= 12000) && D.land.plots.find(p => p.id === 'kr_stonecrown').price > D.land.plots.find(p => p.id === 'al_hartwall_keep').price);
 S = fresh(); for (const id of CS) { const p = D.land.plots.find(x => x.id === id); S.pos = { x: (p.rect[0] + 1) * 32, y: (p.rect[1] + 1) * 32 }; S.gold = 99999; S.kingdom = { ...(S.kingdom || {}), standing: 99 }; assert.equal(G.plotWhy(p), '', p.id + ' can be bought with the standing and gold'); assert.ok(G.buyPlot(p.id) && S.land.plots[p.id].done, 'it comes finished'); }
 S = fresh(); const pk4 = G.toPacket(); delete pk4.state.tidelove.cass; G.setState(G.fromPacket(JSON.stringify(pk4))); assert.equal(G.cassState(), 0, 'old saves fill in cass');
 

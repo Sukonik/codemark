@@ -334,6 +334,22 @@
     "hint": "Needs 30 standing in Aldermark. The king sells to friends of the crown."
    },
    "blurb": "A proper castle inside the Kingsreach wall, with two towers and a banner. King Aldric offers it only to those he calls friends."
+  },
+  {
+   "id": "al_wardwood_cabin",
+   "name": "Wardwood West Cabin",
+   "place": "wardwood_west",
+   "rect": [
+    59,
+    210,
+    6,
+    4
+   ],
+   "size": "small",
+   "price": 700,
+   "seller": "Benedict Ashcombe",
+   "prebuilt": "wardwood_cabin",
+   "blurb": "A snug log cabin in the west Wardwood, deep in game country. Benedict Ashcombe built it for a cousin who never came."
   }
  ],
  "blueprints": [
@@ -631,6 +647,24 @@
     }
    ],
    "castle": true
+  },
+  {
+   "id": "wardwood_cabin",
+   "name": "Wardwood Cabin",
+   "sizes": [
+    "small"
+   ],
+   "level": 1,
+   "roof": "#7a5a3a",
+   "blurb": "A log cabin. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
   }
  ],
  "planned": [
