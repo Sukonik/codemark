@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.18.1 Pets Stay Clear of Signs** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.18.1/) · [guide](#pets-stay-clear-of-signs-v0181)) 2026-12-06. Pets sent to your houses no longer glitch onto signs or under buildings.
+
 **v0.18.0 Horse and Dog Buttons** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.18.0/) · [guide](#horse-and-dog-buttons-v0180)) 2026-12-06. New dog button, better horse button, and Horse and Dog cards in Companions.
 
 **v0.17.3 Fuzzy Dogs** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.17.3/) · [guide](#fuzzy-dogs-v0173)) 2026-12-06. Fuzzier paper-cut dogs with ragged, layered fur (DRAFT art).
@@ -133,7 +135,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.18.0) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.18.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.18.1** Pets Stay Clear of Signs | 2026-12-06 | Fix: pets at houses and waiting spots stand on clear ground. | [Play](https://sukonik.github.io/codemark/versions/v0.18.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.18.1/m/) | [source](https://github.com/Sukonik/codemark/commit/e7b04009495645e8d8049305f21c8c72444bb31d) |
 | **v0.18.0** Horse and Dog Buttons | 2026-12-06 | Dog button, horse button menu, Companions Horse and Dog cards, names, 4-pet cap. | [Play](https://sukonik.github.io/codemark/versions/v0.18.0/) | [Phone](https://sukonik.github.io/codemark/versions/v0.18.0/m/) | [source](https://github.com/Sukonik/codemark/commit/f59d36a795d785b038068c2179749e080a5a2dfc) |
 | **v0.17.3** Fuzzy Dogs | 2026-12-06 | Fuzzier paper-cut dog fur on all nine breeds. | [Play](https://sukonik.github.io/codemark/versions/v0.17.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.17.3/m/) | [source](https://github.com/Sukonik/codemark/commit/012b517903e3c318b4775a7ba8e96f8f166f48b7) |
 | **v0.17.2** Dog Breeds Redrawn | 2026-12-06 | Nine distinct dog breed designs with collars. | [Play](https://sukonik.github.io/codemark/versions/v0.17.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.17.2/m/) | [source](https://github.com/Sukonik/codemark/commit/2ce1c71f2b82b3f1b06174a5c18c88997bd754fa) |
@@ -782,6 +785,12 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Pets Stay Clear of Signs (v0.18.1)
+
+Dogs you send to a house or ask to wait now stand on open ground one tile in front of the building. They avoid the sign, the tiles beside it and the space under the roof. The same placement will be used for cats, eagles and followers sent to a property.
+
+<p align="center"><img src="docs/screenshots/v0.18.1/desktop-home-pets.jpg" alt="Dogs at the lodge" width="60%"></p>
+
 ## Horse and Dog Buttons (v0.18.0)
 
 The horse button now opens Mount, Dismount and Horse settings, and tells you where the nearest ranch is if you have no horse. The new dog button calls your dog to you, tells it to wait, sends it to camp or to one of your houses, and points you to the nearest Dog Shop if you have none. People > Companions has a Horse card (x/6) and a Dog card (x/4), each with a name box, wait and camp controls, and a choice for dungeons (wait at the entrance or come along). A called dog always comes back to you.
@@ -1116,7 +1125,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.18.0). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.18.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
