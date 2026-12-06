@@ -175,3 +175,7 @@ G.setFollowerSetting('talk', 'asked'); assert.ok(G.followerChat('tova'), 'Talk w
 G.setFollowerSetting('talk', 'never'); assert.equal(G.followerChat('tova'), '', 'silent in never mode');
 assert.equal(G.lampStyle(), 'classic'); assert.ok(G.setLampStyle('soft')); assert.equal(G.lampStyle(), 'soft'); assert.ok(G.setLampStyle('simple')); assert.equal(G.lampStyle(), 'simple'); assert.ok(!G.setLampStyle('x'));
 console.log('Followers, Kinship and Romance tests passed.');
+
+// ---- v0.14.7: guild people tell you to join their guild first ----
+for (const f of F.followers.filter(f => f.guild)) { assert.ok(f.guildNudge && !/[–—]/.test(f.guildNudge), f.id + ' has a guild nudge'); assert.ok(G.guildDef(f.guild), f.id + ' guild exists'); }
+console.log('followers 14.7 ok');

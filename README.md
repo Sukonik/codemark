@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.14.7 Join the Guild** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.7/) · [guide](#join-the-guild-v0147)) 2026-12-06. Guild followers tell you to join their guild first, in their own words (DRAFT).
+
 **v0.14.6 Open Followers** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.6/) · [guide](#open-followers-v0146)) 2026-12-06. No follower is locked behind a quest: join their guild (or just meet them) and they can follow you.
 
 **v0.14.5 Paper Bosses and Companions** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.14.5/) · [guide](#paper-bosses-and-companions-v0145)) 2026-12-06. Paper-cut boss art, a smaller Salt-Knight, and a Companions menu for Lumen and the Salt-Knight (DRAFT).
@@ -101,7 +103,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.14.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.14.7) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.14.7** Join the Guild | 2026-12-06 | Tova, Orrin, Ines and Kaia ask you to join their guild before they follow. | [Play](https://sukonik.github.io/codemark/versions/v0.14.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.7/m/) | [source](https://github.com/Sukonik/codemark/commit/98b647f) |
 | **v0.14.6** Open Followers | 2026-12-06 | Followers open to everyone: guild people follow once you join the guild, no trials or quest gates. | [Play](https://sukonik.github.io/codemark/versions/v0.14.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.6/m/) | [source](https://github.com/Sukonik/codemark/commit/83c5ef3) |
 | **v0.14.5** Paper Bosses and Companions | 2026-12-06 | Paper-cut Salt-Knight, Rock-Giant and Ash-Golem; smaller Salt-Knight; Companions menu settings (show or hide, distance, chatter). | [Play](https://sukonik.github.io/codemark/versions/v0.14.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.5/m/) | [source](https://github.com/Sukonik/codemark/commit/1b60820) |
 | **v0.14.4** The Ash-Golem | 2026-12-06 | Cinder Cavern lava and valve puzzle, Ash-Golem (stun it when it inhales), Cinder-Heart Lantern. | [Play](https://sukonik.github.io/codemark/versions/v0.14.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.14.4/m/) | [source](https://github.com/Sukonik/codemark/commit/21b56ad) |
@@ -734,6 +737,12 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Join the Guild (v0.14.7)
+
+Followers with a guild now say so themselves. Talk to **Tova** (Red Axe), **Orrin** (Stonebound), **Ines** (Wayfinders) or **Kaia** (Twin Fangs) before you are a member and they ask you to join their guild first. Once you join, they become a follower option. No quest or trial is needed. Lines are DRAFT.
+
+<p align="center"><img src="docs/screenshots/v0.14.7/tova-phone.jpg" alt="Tova asks you to join the Red Axe" width="22%"></p>
+
 ## Open Followers (v0.14.6)
 
 Followers are never locked behind quests. If a follower belongs to a guild (Tova with the Red Axe, Orrin with the Stonebound, Ines with the Wayfinders, Kaia with the Twin Fangs), buy the guild membership and they become a follower option, and joining the guild introduces them. If they have no guild (Calla, Odessa), meeting them is enough. Special rules for unique followers still apply (for example Calla and Odessa do not travel together). Their quests still arrive through chat and on their follower card, but you never have to finish one to bring them along.
@@ -972,7 +981,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.14.6). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.14.7). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
