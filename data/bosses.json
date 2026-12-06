@@ -18,8 +18,8 @@
    "mechanic": "duel",
    "art": "salt_knight",
    "size": [
-    64,
-    76
+    44,
+    54
    ],
    "duel": {
     "waveEvery": 4200,

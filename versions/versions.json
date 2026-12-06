@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.14.5",
+   "name": "Paper Bosses and Companions",
+   "date": "2026-12-06",
+   "commit": "pending",
+   "summary": "The three Ultimate bosses are redrawn as paper-cut art, the Salt-Knight is only a little bigger than you, and Lumen and the Salt-Knight get a Companions menu.",
+   "highlights": [
+    "The Salt-Knight, Rock-Giant and Ash-Golem are drawn in the paper-cut style (layered sheets, pale rims, soft shadows) like the Rot Mother",
+    "The Salt-Knight is now a duelist just a bit bigger than your hero, not a giant",
+    "People > Companions: Lumen and the Salt-Knight each have show or hide, follow distance (Snug, Medium, Far) and chatter (Often, When spoken to, Not at all), the same way Followers does",
+    "A hidden Lumen still lights the way",
+    "Old saves load untouched (new companions settings fill in on load)",
+    "Plan for v0.15 Staff (servants, stewards, thanes) added to docs/plans"
+   ],
+   "screenshots": [
+    "desktop-giant.jpg",
+    "desktop-golem.jpg",
+    "desktop-knight.jpg",
+    "desktop-companions.jpg",
+    "phone-giant.jpg"
+   ]
+  },
+  {
    "version": "v0.14.4",
    "name": "The Ash-Golem",
    "date": "2026-12-06",

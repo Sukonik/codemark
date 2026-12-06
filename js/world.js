@@ -457,12 +457,13 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S, bob = this.moving ? Math.abs(Math.sin(time / 90)) * 2.5 : 0;
     const riding = !!(S.mounts.riding && S.mounts.horse && !this.sailing);
     this.player.setPosition(S.pos.x, S.pos.y - bob - (riding ? 13 : 0)).setDepth(S.pos.y + (riding ? 1 : 0));
-    let tx = S.pos.x + (this.player.flipX ? 13 : -13), ty = S.pos.y - 36 + Math.sin(time / 380) * 3;   // hovers close at the shoulder
+    const lg = G.followerGap('lumen') - 17, lsh = G.compShown('lumen');   // v0.14.5: Lumen's follow distance (13 to 47 px) and show/hide
+    let tx = S.pos.x + (this.player.flipX ? 13 + lg : -13 - lg), ty = S.pos.y - 36 + Math.sin(time / 380) * 3;   // hovers close at the shoulder
     if (this.lumenH) {                                                   // human form: walks beside you, with the glow above their head
       const hx = S.pos.x + (this.player.flipX ? 30 : -30), L = this.lumenH; L.x += (hx - L.x) * 0.12; L.y += (S.pos.y + 3 - L.y) * 0.12;
       if (Math.hypot(L.x - hx, L.y - S.pos.y) > 120) { L.x = hx; L.y = S.pos.y + 3; }
       const mv = Math.hypot(hx - L.x, S.pos.y + 3 - L.y) > 6, kk = L.texture.key + ':' + (mv ? 'walk' : 'idle'); if (L.anims.currentAnim?.key !== kk) L.play(kk, true);
-      L.setFlipX(hx - L.x < -1 ? true : hx - L.x > 1 ? false : L.flipX).setDepth(L.y); tx = L.x; ty = L.y - 42 + Math.sin(time / 380) * 2;
+      L.setFlipX(hx - L.x < -1 ? true : hx - L.x > 1 ? false : L.flipX).setDepth(L.y).setVisible(lsh); tx = L.x; ty = L.y - 42 + Math.sin(time / 380) * 2;
     }
     const k = 0.3; this.lumenOrb.x += (tx - this.lumenOrb.x) * k; this.lumenOrb.y += (ty - this.lumenOrb.y) * k;
     if (!Number.isFinite(tx + ty) || !Number.isFinite(this.lumenOrb.x + this.lumenOrb.y)) { tx = S.pos.x - 13; ty = S.pos.y - 36; this.lumenOrb.x = tx; this.lumenOrb.y = ty; }   // never let the light fall to the map corner
@@ -1344,7 +1345,7 @@ export class WorldScene extends Phaser.Scene {
         }
         if (n.fx === undefined || n.fstate0 !== 'party') { n.fx = n.s.x; n.fy = n.s.y; }
         n.fstate0 = 'party';
-        const p = this.trailAt((idx + 1) * G.followerGap()), dx = p.x - n.fx, dy = p.y + 4 - n.fy, d = Math.hypot(dx, dy);
+        const p = this.trailAt((idx + 1) * G.followerGap(n.id)), dx = p.x - n.fx, dy = p.y + 4 - n.fy, d = Math.hypot(dx, dy);
         if (d > 300) { n.fx = p.x; n.fy = p.y + 4; }                            // far behind (a load or a long sleep): rejoin at once
         else if (d > 5) {                                                       // a deadband and a speed cap, so they glide instead of jittering
           const m = Math.min(d, Math.min(SPEED * 1.15, d * 7) * dt);
@@ -1353,8 +1354,8 @@ export class WorldScene extends Phaser.Scene {
         }
         const bob = n.walking && time - n.walking < 120 ? Math.abs(Math.sin(time / 90)) * 2 : 0;
         if (n.downUntil && (time > n.downUntil || G.townOfTile(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)))) { n.downUntil = 0; this.float(n.s.x, n.s.y - 50, 'back on their feet', '#9be39b'); }
-        n.s.setPosition(n.fx, n.fy - bob).setDepth(n.fy).setVisible(true).setAlpha(n.downUntil ? 0.45 : 1);
-        if (n.wpn) n.wpn.setPosition(n.s.x + (n.s.flipX ? -15 : 15), n.s.y - 6).setDepth(n.s.y + 1).setVisible(true).setFlipX(n.s.flipX);
+        const shown = G.compShown(n.id); n.s.setPosition(n.fx, n.fy - bob).setDepth(n.fy).setVisible(shown).setAlpha(n.downUntil ? 0.45 : 1);
+        if (n.wpn) n.wpn.setPosition(n.s.x + (n.s.flipX ? -15 : 15), n.s.y - 6).setDepth(n.s.y + 1).setVisible(shown).setFlipX(n.s.flipX);
         if (def.role === 'combat') this.followerFight(n, def, time);
         if (def.heal) this.followerHeal(n, def, time);
         this.followerBanter(n, def, time);
@@ -1404,7 +1405,7 @@ export class WorldScene extends Phaser.Scene {
   followerBanter(n, def, time) {
     const [lo, hi] = G.D.followers.banterEveryMs || [60000, 110000];
     if (!n.nextBanter) n.nextBanter = time + lo + Math.random() * (hi - lo);
-    if (time < n.nextBanter || G.S.flags.noBanter || G.followerTalk() !== 'often') return;
+    if (time < n.nextBanter || G.S.flags.noBanter || G.followerTalk(n.id) !== 'often') return;
     n.nextBanter = time + lo + Math.random() * (hi - lo);
     const line = G.followerLine(n.id); if (!line) return;
     const t = this.add.text(n.s.x, n.s.y - 58, line, { fontFamily: 'Alegreya Sans, sans-serif', fontSize: '13px', fontStyle: '700', color: '#fff', backgroundColor: '#0d1310e6', padding: { x: 7, y: 4 }, wordWrap: { width: 200 }, align: 'center' }).setOrigin(0.5, 1).setDepth(9000);
@@ -1526,7 +1527,7 @@ export class WorldScene extends Phaser.Scene {
     const q = G.S.quests.mark_remembers;
     this.rune.setAlpha(q && !q.done && q.step === 1 ? dk * 0.9 : this.rune.alpha * 0.98);
     const lampOn = G.lampLight() > 0;
-    this.lumenOrb.setAlpha(lampOn ? 0.55 + dk * 0.45 : 0.18); this.lumenCore.setAlpha(lampOn ? 1 : 0.35);
+    this.lumenOrb.setAlpha(!G.compShown('lumen') ? 0 : lampOn ? 0.55 + dk * 0.45 : 0.18); this.lumenCore.setAlpha(!G.compShown('lumen') ? 0 : lampOn ? 1 : 0.35);
     if (dk < 0.02) { this.dark.setVisible(false); this.darkKey = ''; if (this.lampGlow) this.lampGlow.setVisible(false); return; }
     const k = this.darkScale;                                          // the overlay is drawn at 1/2 size to save memory when the RAM saver is on
     this.dark.setVisible(true).setPosition(v.x - 32, v.y - 32);

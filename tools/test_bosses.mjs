@@ -139,3 +139,17 @@ console.log('bosses 14.3 ok');
   const r2 = G.bossWon('ash_golem'); assert.ok(!r2.loot.some(l => l.id === 'cinder_heart_lantern'), 'lantern only once');
 }
 console.log('bosses 14.4 ok');
+
+// ---- v0.14.5: Companions (Lumen and the Salt-Knight) ----
+{
+  G.setState(G.newState('T', 'H', crest)); const S5 = G.S;
+  assert.equal(G.compShown('lumen'), true); assert.equal(G.followerGap('lumen'), 30); assert.equal(G.followerTalk('salt_knight'), 'often');
+  assert.ok(G.setCompanion('lumen', 'show', false)); assert.equal(G.compShown('lumen'), false);
+  assert.ok(G.setCompanion('salt_knight', 'distance', 'far')); assert.equal(G.followerGap('salt_knight'), 64); assert.equal(G.followerGap('tova'), 30, 'others keep the shared setting');
+  assert.ok(G.setCompanion('salt_knight', 'talk', 'never')); assert.equal(G.followerTalk('salt_knight'), 'never'); assert.equal(G.followerTalk('tova'), 'often');
+  assert.ok(!G.setCompanion('lumen', 'talk', 'bogus') && !G.setCompanion('tova', 'show', false));
+  const pk = G.toPacket(); const back = G.fromPacket(JSON.stringify(pk)); G.setState(back); assert.equal(G.compShown('lumen'), false); assert.equal(G.followerGap('salt_knight'), 64);
+  delete pk.state.companions; G.setState(G.fromPacket(JSON.stringify(pk))); assert.equal(G.compShown('salt_knight'), true, 'old saves fill in'); assert.equal(G.followerGap('salt_knight'), 30);
+  assert.deepEqual(D.bosses.bosses.find(b => b.id === 'salt_knight').size, [44, 54], 'a little bigger than you, not huge');
+}
+console.log('bosses 14.5 ok');
