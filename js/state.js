@@ -85,7 +85,7 @@ function defaults() {
     kingdom: { standing: 0 },            // v0.12.1: your standing in Aldermark (one number for now)
     gearOwned: [],
     buffs: {},
-    prefs: { ramSaver: false, batterySaver: false, spellButtons: false },
+    prefs: { ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true },
     crafts: { made: {} },
     ventures: {},
     crew: [],

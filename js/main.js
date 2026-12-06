@@ -30,7 +30,7 @@ function start(state) {
       render: { antialias: !(G.S.prefs?.ramSaver ?? false), roundPixels: true, powerPreference: 'default' },   // RAM saver (off by default) turns antialiasing off: this is pixel art
       scene: [WorldScene],
     });
-    V.watch(game, () => G.S?.prefs);
+    V.watch(game, () => G.S?.prefs); V.startDetect(game, () => G.S?.prefs);
   } else {
     const sc = game.scene.getScene('world');
     if (sc && sc.sys.isActive()) sc.scene.restart(); else game.scene.start('world');

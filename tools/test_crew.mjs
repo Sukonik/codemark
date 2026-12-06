@@ -63,3 +63,11 @@ m = at(390, 844, 3, { ramSaver: true }); assert.equal(m.dpr, 1, 'RAM saver draws
 m = at(390, 844, 5); assert.equal(m.dpr, 3, 'ratio is capped at 3');
 m = at(0, 0, 2); assert.ok(m.w >= 160 && m.h >= 160, 'never a zero-size canvas');
 console.log('crew and viewport ok');
+{ // v0.13.3: match screen resolution off draws at 1x
+  const g = globalThis; const keep = [g.window, g.document];
+  g.window = { devicePixelRatio: 3, innerWidth: 390, innerHeight: 844 }; g.document = { getElementById: () => null };
+  const V2 = await import('../js/viewport.js');
+  const on = V2.measure({ matchScreen: true }), off = V2.measure({ matchScreen: false }), def = V2.measure({});
+  if (on.dpr !== 3 || def.dpr !== 3 || off.dpr !== 1) throw new Error('matchScreen dpr ' + JSON.stringify({ on, off, def }));
+  console.log('screen match ok');
+}
