@@ -13,7 +13,7 @@ const fresh = () => { G.setState(G.newState('T', 'H', crest)); return G.S; };
 let S = fresh(); const D = G.D, shapes = new Set(iconShapes());
 
 // ---- data ----
-const want = ['bakery', 'pastry', 'cider_mill', 'winery', 'cheese_shop', 'produce_market', 'meats_market', 'seafood_market', 'general_store'];
+const want = ['bakery', 'pastry', 'cider_mill', 'winery', 'cheese_shop', 'produce_market', 'meats_market', 'seafood_market', 'general_store', 'silver_shop'];
 assert.deepEqual(G.ventureDefs().map(v => v.id), want);
 for (const v of G.ventureDefs()) {
   assert.ok(D.biz.shops[v.deed.shop], 'deed shop exists: ' + v.id);

@@ -357,6 +357,73 @@
     }
    ],
    "blurb": "Bundles logs and ore into trade goods."
+  },
+  {
+   "id": "silver_shop",
+   "name": "The Silver Shop",
+   "skill": "commerce",
+   "seller": "the Silver Mansion",
+   "deed": {
+    "shop": "silver_shop",
+    "cost": 0,
+    "plot": "al_silver_mansion"
+   },
+   "choices": [
+    {
+     "id": "everyday",
+     "label": "Everyday wear",
+     "needs": {
+      "wool": 2
+     },
+     "makes": {
+      "plain_tunic": 1
+     }
+    },
+    {
+     "id": "cloaks",
+     "label": "Traveller's cloaks",
+     "needs": {
+      "wool": 3,
+      "hide": 1
+     },
+     "makes": {
+      "travel_cloak": 1
+     }
+    },
+    {
+     "id": "finery",
+     "label": "Noble finery",
+     "needs": {
+      "wool": 5,
+      "hide": 2
+     },
+     "makes": {
+      "noble_finery": 1
+     }
+    }
+   ],
+   "needs": {
+    "wool": 2
+   },
+   "makes": {
+    "plain_tunic": 1
+   },
+   "minutes": 60,
+   "capacity": 60,
+   "xp": 5,
+   "handXp": 12,
+   "manager": {
+    "cost": 200,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 60,
+    "max": 4,
+    "bonusPct": 10
+   },
+   "upgrades": [],
+   "blurb": "A fashion shop in the building next to the Silver Mansion. Choose what it sells. Hire a manager and it earns well over a brewery."
   }
  ]
 }

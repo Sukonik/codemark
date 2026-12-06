@@ -2,7 +2,7 @@
 import * as G from './state.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, registerActor, registerMob, registerAnimal } from './v6people.js';
-import { UI, setAction, toast, lumen, dialog, ask, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
+import { UI, setAction, toast, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makePerson, makeBuilding, makeCamp, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
@@ -808,7 +808,8 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'dungeon' || t.kind === 'dungeonExit' || t.kind === 'valve') return useDungeonTarget(this, t);
     if (t.kind === 'door') {
       const k = t.ref.kind;
-      if (k === 'store' || k === 'tavern' || k === 'shop') openShop(t.ref.id);
+      if (t.ref.id === 'silver_shop' && !G.mansionOwned()) dialog([['Notice', 'The Silver Shop is vacant. Boards on the windows. A notice: "To let, through the owner of the Silver Mansion next door."']]);
+      else if (k === 'store' || k === 'tavern' || k === 'shop') openShop(t.ref.id);
       else if (k === 'blacksmith') openForge(t.ref.id);
       else if (k === 'guild') openGuild(t.ref.guild, t.ref);
       else if (k === 'plot') openPlotHome(t.ref.plot);
@@ -1246,6 +1247,7 @@ export class WorldScene extends Phaser.Scene {
     if (n.rescue && G.rescueState(n.rescue)?.state === 'active') return this.rescueTalk(n);
     const gv = G.RS().rescues.find(r => r.giver === n.id && r.source === 'noble');
     if (gv && !G.rescueState(gv.id)) return dialog(gv.intro.map(l => { const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; }), () => { if (G.acceptRescue(gv.id)) { toast(`Rescue job: ${gv.title}`, 'gold big'); refreshQuest && refreshQuest(); } });
+    if (n.id === G.TL().npc && (G.dreamReady() || G.S.mansion?.stage === 2)) return this.nissaDream(n);   // v0.16.3: once romanced, her dream
     if (n.id === G.TL().npc && !G.partyIds().includes(n.id)) return this.nissaTalk(n);
     const fd = G.followerDef(n.id);
     if (fd?.guildNudge && fd.guild && !G.S.guilds[fd.guild] && !n.nudged) { n.nudged = true; return dialog([[n.name, fd.guildNudge]]); }   // v0.14.7: they say it themselves
@@ -1263,6 +1265,17 @@ export class WorldScene extends Phaser.Scene {
     dialog([[n.name, n.lines[n.i]]], () => { if (n.id === 'bram' && !G.S.owns.brewery) openBrewery(); else if (inv) openInvest(inv.id); });
   }
 
+  nissaDream(n) {                                                         // v0.16.3: Nissa's dream, the Silver Mansion (a romance cutscene with choices)
+    const M = G.MN(), name = n.name, L = a => a.map(l => [name, l]), S = G.S, p = G.mansionDef();
+    const decide = () => choose(name, M.ask, M.options.map(o => ({ id: o.id, label: `${o.label} (${o.id === 'buy' ? p.price + ' gold' : o.text})` })), id => {
+      if (id === 'buy') { const r = G.mansionChoose('buy'); if (!r.ok) return dialog(L([M.buyShort])); return dialog(L(M.buyAfter), () => { toast('The Silver Mansion is yours', 'gold big'); refreshHud(); }); }
+      if (id === 'save') { G.mansionChoose('save'); return dialog(L(M.saveAfter), () => UI.openMansion()); }
+      dialog(L([M.laterAfter]));
+    });
+    if (S.mansion?.stage === 2) return dialog(L([M.fundsLine.replace('{funds}', G.mansionFunds()).replace('{price}', p.price)]), () => UI.openMansion());
+    if (S.mansion?.stage === 1) return dialog(L(['Have you thought about the Silver Mansion?']), decide);
+    dialog(L(M.dream), () => { G.dreamTold(); decide(); });
+  }
   nissaTalk(n) {                                                          // v0.16.1: Nissa Tidelove, rescue mentor
     const T = G.TL(), path = G.S.profile?.path, name = n.name;
     const L = a => a.map(l => [name, l]);

@@ -55,5 +55,58 @@
    "text": "Five freed. That is more than most people manage in a lifetime."
   }
  ],
- "shopNote": "Prices run from 100 to 1000 gold, and the best go to people who have earned them."
+ "shopNote": "Prices run from 100 to 1000 gold, and the best go to people who have earned them.",
+ "mansion": {
+  "plot": "al_silver_mansion",
+  "funds0": 200,
+  "daily": 15,
+  "guestMax": 12,
+  "dream": [
+   "Can I tell you something I have not told anyone? I have a dream, and it is a big one.",
+   "The Silver Mansion, on the king's road. It has a silver roof and room for everyone I would ever want to shelter. People we free, people with nowhere to go.",
+   "And the empty building next door could become a fashion shop, the Silver Shop. Hire a manager and it sells clothes while we sleep. I have done the sums. It would earn double what a brewery does.",
+   "It is four thousand gold. I have two hundred. I know. I know how that sounds.",
+   "I just want a chance to build my own life, with a house that opens its door to people. And I would like you in it."
+  ],
+  "ask": "What do you say?",
+  "options": [
+   {
+    "id": "buy",
+    "label": "I will buy it for us",
+    "text": "Buy it outright"
+   },
+   {
+    "id": "save",
+    "label": "Let us save for it together",
+    "text": "Save together"
+   },
+   {
+    "id": "later",
+    "label": "Let me think about it",
+    "text": "Not yet"
+   }
+  ],
+  "buyAfter": [
+   "You... what? All of it? Do not tease me.",
+   "Then it is real. Oh, I am going to cry. Come on, I want to see the keys."
+  ],
+  "buyShort": "It would be wonderful. When you have the gold, come and tell me, and I will not say no.",
+  "saveAfter": [
+   "Together. Yes. I will put in what I have, and whatever my family's forge lets me set aside each day. You add what you can, whenever you can.",
+   "Talk to me, and we will count what we have."
+  ],
+  "laterAfter": "Of course. It will still be a dream tomorrow. Ask me again when you are ready.",
+  "fundsLine": "We have {funds} of {price} gold toward the Silver Mansion.",
+  "deedAfter": [
+   "It is ours. The Silver Mansion is ours.",
+   "Next door is the Silver Shop. Lease it, choose what to sell, and hire a manager. And any person we free can have a bed here."
+  ],
+  "boughtLine": "The mansion is ours. Come by any time. There is always a room for someone we free.",
+  "shopLine": "The Silver Shop is open next door. Hire a manager there and it will earn well.",
+  "gold": [
+   "Fifty is a start.",
+   "A little more helps.",
+   "That moves us along."
+  ]
+ }
 }

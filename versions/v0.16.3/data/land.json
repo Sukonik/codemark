@@ -1,0 +1,372 @@
+{
+ "note": "Canon-draft. Plots, blueprints and prices are balance placeholders. Each plot is sold by a registry character. v0.13.3: plots no longer need a charter. Gideon Tolland's frontier deed (talk to him in Emberwell) is an enhancement: 10% off every build stage and the frontier blueprints.",
+ "plots": [
+  {
+   "id": "em_millrow",
+   "name": "Millrow Lot",
+   "place": "emberwell",
+   "rect": [
+    8,
+    31,
+    4,
+    3
+   ],
+   "size": "small",
+   "price": 240,
+   "seller": "Gideon Tolland",
+   "blurb": "A plain lot south of the brewery. Lord Tolland holds the Frontier charter and signs the deed."
+  },
+  {
+   "id": "em_riverside",
+   "name": "Riverside Parcel",
+   "place": "emberwell",
+   "rect": [
+    28,
+    28,
+    4,
+    4
+   ],
+   "size": "medium",
+   "price": 420,
+   "seller": "Gideon Tolland",
+   "blurb": "Flat ground by the river. Lady Fiona owns the land under the market and wants this left tidy."
+  },
+  {
+   "id": "sa_shore",
+   "name": "Shoreline Lot",
+   "place": "saltby",
+   "rect": [
+    110,
+    30,
+    3,
+    4
+   ],
+   "size": "small",
+   "price": 300,
+   "seller": "Bastien Rochefort",
+   "blurb": "Sandy ground by the water steps. Bastien's deed predates the dock records. No charter needed."
+  },
+  {
+   "id": "sa_tiderow",
+   "name": "Tide Row Lot",
+   "place": "saltby",
+   "rect": [
+    86,
+    31,
+    4,
+    3
+   ],
+   "size": "small",
+   "price": 260,
+   "seller": "Bastien Rochefort",
+   "blurb": "A quiet lot behind the Twin Fangs hall."
+  },
+  {
+   "id": "ca_hillside",
+   "name": "Hillside Lot",
+   "place": "cairn",
+   "rect": [
+    72,
+    63,
+    3,
+    3
+   ],
+   "size": "small",
+   "price": 280,
+   "seller": "Orrin Slate",
+   "blurb": "A shelf of level ground on the west slope."
+  },
+  {
+   "id": "ca_terrace",
+   "name": "Quarry Terrace",
+   "place": "cairn",
+   "rect": [
+    108,
+    62,
+    4,
+    3
+   ],
+   "size": "medium",
+   "price": 480,
+   "seller": "Orrin Slate",
+   "blurb": "A wide terrace cut by old quarrymen, with a view of the whole town."
+  },
+  {
+   "id": "ca_shafthouse",
+   "name": "Old Shaft House",
+   "place": "cairn",
+   "rect": [
+    106,
+    67,
+    4,
+    4
+   ],
+   "size": "medium",
+   "price": 360,
+   "seller": "Orrin Slate",
+   "damaged": true,
+   "blurb": "A collapsed hoist house on the east side. Cheap, because it is mostly roof on the ground. Restoration, not new building."
+  },
+  {
+   "id": "kr_westgate",
+   "name": "Westgate Parcel",
+   "place": "kingsreach",
+   "rect": [
+    72,
+    242,
+    4,
+    4
+   ],
+   "size": "medium",
+   "price": 650,
+   "seller": "Naomi Frost",
+   "requires": {
+    "standing": 10,
+    "hint": "Needs 10 standing in Aldermark. Help the Marches and the Alder Archive first."
+   },
+   "blurb": "Quiet ground inside the west wall. Naomi Frost writes the deed in plain words."
+  },
+  {
+   "id": "kr_orchard",
+   "name": "Orchard Row Lot",
+   "place": "kingsreach",
+   "rect": [
+    78,
+    258,
+    3,
+    3
+   ],
+   "size": "small",
+   "price": 420,
+   "seller": "Naomi Frost",
+   "requires": {
+    "standing": 10,
+    "hint": "Needs 10 standing in Aldermark. Help the Marches and the Alder Archive first."
+   },
+   "blurb": "A small lot with an old apple tree. The tree is included."
+  },
+  {
+   "id": "kr_fountain",
+   "name": "Fountain Court Parcel",
+   "place": "kingsreach",
+   "rect": [
+    134,
+    246,
+    4,
+    4
+   ],
+   "size": "medium",
+   "price": 720,
+   "seller": "Naomi Frost",
+   "requires": {
+    "standing": 10,
+    "hint": "Needs 10 standing in Aldermark. Help the Marches and the Alder Archive first."
+   },
+   "blurb": "A medium parcel on the east side of the square, close to the smithy."
+  },
+  {
+   "id": "kr_rookery",
+   "name": "Rookery Lot",
+   "place": "kingsreach",
+   "rect": [
+    140,
+    262,
+    3,
+    3
+   ],
+   "size": "small",
+   "price": 480,
+   "seller": "Naomi Frost",
+   "requires": {
+    "standing": 20,
+    "hint": "Needs 20 standing in Aldermark. Help the Marches and the Alder Archive first."
+   },
+   "blurb": "A high lot by the east wall, where the rooks nest. For those the Archive trusts."
+  },
+  {
+   "id": "al_silver_mansion",
+   "name": "The Silver Mansion",
+   "place": "ashcombe_fields",
+   "rect": [
+    114,
+    180,
+    7,
+    4
+   ],
+   "size": "estate",
+   "price": 4000,
+   "seller": "Nissa Tidelove",
+   "prebuilt": "silver_mansion",
+   "blurb": "A silver-roofed mansion on the king's road. Rest and sleep here, shelter people you rescue, and open the Silver Shop next door. A dream property, and a lot of gold."
+  }
+ ],
+ "blueprints": [
+  {
+   "id": "cottage",
+   "name": "Cottage",
+   "sizes": [
+    "small",
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#7a5a3a",
+   "blurb": "A small home. Rest and sleep here, like your hall.",
+   "stages": [
+    {
+     "name": "Foundation",
+     "needs": {
+      "stone": 4,
+      "logs": 2
+     },
+     "xp": 30,
+     "minutes": 90
+    },
+    {
+     "name": "Frame",
+     "needs": {
+      "logs": 6,
+      "plank": 2
+     },
+     "xp": 40,
+     "minutes": 120
+    },
+    {
+     "name": "Roof and door",
+     "needs": {
+      "plank": 6,
+      "stone": 2
+     },
+     "xp": 60,
+     "minutes": 120
+    }
+   ]
+  },
+  {
+   "id": "stall",
+   "name": "Market Stall",
+   "sizes": [
+    "small",
+    "medium"
+   ],
+   "level": 1,
+   "income": 6,
+   "roof": "#b05a3a",
+   "blurb": "A roofed stall with a rented hand. Earns 6 gold every morning.",
+   "stages": [
+    {
+     "name": "Posts",
+     "needs": {
+      "logs": 4
+     },
+     "xp": 20,
+     "minutes": 60
+    },
+    {
+     "name": "Counter and awning",
+     "needs": {
+      "plank": 4,
+      "logs": 2
+     },
+     "xp": 35,
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "lodge",
+   "name": "Lodge",
+   "sizes": [
+    "medium"
+   ],
+   "level": 2,
+   "roof": "#6a6a72",
+   "restore": true,
+   "blurb": "Restore the Old Shaft House as a big stone lodge. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Clear the rubble",
+     "needs": {
+      "logs": 2
+     },
+     "xp": 25,
+     "minutes": 90
+    },
+    {
+     "name": "Shore up the walls",
+     "needs": {
+      "stone": 6,
+      "plank": 2
+     },
+     "xp": 50,
+     "minutes": 120
+    },
+    {
+     "name": "New roof",
+     "needs": {
+      "plank": 8,
+      "stone": 2
+     },
+     "xp": 70,
+     "minutes": 120
+    }
+   ]
+  },
+  {
+   "id": "frontier_stall",
+   "name": "Frontier Market Stall",
+   "sizes": [
+    "small",
+    "medium"
+   ],
+   "level": 2,
+   "income": 10,
+   "roof": "#6a6a72",
+   "blurb": "A stone-footed stall built to Lord Tolland's frontier pattern (unlocked when you speak with Gideon Tolland in Emberwell). Earns 10 gold every morning.",
+   "stages": [
+    {
+     "name": "Stone footing",
+     "needs": {
+      "stone": 4,
+      "logs": 2
+     },
+     "xp": 30,
+     "minutes": 90
+    },
+    {
+     "name": "Counter and awning",
+     "needs": {
+      "plank": 5,
+      "stone": 2
+     },
+     "xp": 45,
+     "minutes": 90
+    }
+   ],
+   "frontier": true
+  },
+  {
+   "id": "silver_mansion",
+   "name": "Silver Mansion",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#b8c0cc",
+   "blurb": "A grand house. Rest and sleep here, and shelter people you have rescued.",
+   "stages": [
+    {
+     "name": "Finished house",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  }
+ ],
+ "planned": [
+  "Bridge sites over small rivers",
+  "Small boats to the island chains",
+  "Fort and castle restoration",
+  "Larger estates (Kingsreach later)"
+ ]
+}

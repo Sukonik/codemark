@@ -727,6 +727,30 @@
     "heal": 8,
     "label": "Drink"
    }
+  },
+  {
+   "id": "plain_tunic",
+   "name": "Plain tunic",
+   "value": 19,
+   "color": "#b9a98a",
+   "icon": "pile",
+   "cat": "other"
+  },
+  {
+   "id": "travel_cloak",
+   "name": "Traveller's cloak",
+   "value": 34,
+   "color": "#6a7a5a",
+   "icon": "pile",
+   "cat": "other"
+  },
+  {
+   "id": "noble_finery",
+   "name": "Noble finery",
+   "value": 58,
+   "color": "#7a5a9a",
+   "icon": "pile",
+   "cat": "other"
   }
  ],
  "fishing": {

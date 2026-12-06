@@ -91,7 +91,8 @@ function defaults() {
     crafts: { made: {} },
     ventures: {},
     crew: [],
-    tidelove: { promised: false, gifts: [] },   // v0.16.1: Nissa Tidelove's promise and the gifts you have had from her
+    tidelove: { promised: false, gifts: [] },
+    mansion: { stage: 0, path: null, funds: 0, guests: 0 },   // v0.16.3: Nissa's dream (0 untold, 1 told, 2 saving together, 3 bought) and people sheltered there   // v0.16.1: Nissa Tidelove's promise and the gifts you have had from her
     emancipation: { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 },   // v0.15.2: freed people, those sent to safety, and your name with Aldermark's nobles (k1), Lyceria (k2) and townsfolk
     rescues: {},   // v0.15.1: S.rescues[id] = { state: 'active' | 'freed' | 'done', kills, negotiated, outcome, day }
     companions: { lumen: { show: true, distance: 'snug', talk: 'often' }, salt_knight: { show: true, distance: 'snug', talk: 'often' } },   // v0.14.5 Companions menu
@@ -886,6 +887,7 @@ export function buyPlot(id) {
   const def = plotDef(id); if (!S || !def || plotWhy(def)) return false;
   S.gold -= def.price;
   S.land.plots[id] = { since: S.time.day, bp: null, stage: 0, done: false, damaged: !!def.damaged };
+  if (def.prebuilt) { const bp = blueprint(def.prebuilt); S.land.plots[id] = { ...S.land.plots[id], bp: def.prebuilt, stage: bp.stages.length, done: true }; }   // v0.16.3: the Silver Mansion comes built
   logEvent(`Bought ${def.name} for ${def.price} gold`);
   emit('gold'); emit('land'); checkDeeds(); autosave(); return true;
 }
@@ -1053,8 +1055,16 @@ export function mobTraits(e) {
   if (e.spit) t.push('spits globs'); if (e.regen) t.push('regenerates'); if (e.neutral) t.push('peaceful until hit'); if (e.hours) t.push('out at set hours'); return t;
 }
 // ---------- v0.13.1: ventures (data/ventures.json): bakery, pastry shop, cider mill, winery, cheese, produce, meats, seafood, general store ----------
-export const ventureDefs = () => D.ventures?.ventures || [];
+// v0.16.3: a business can have choices (the Silver Shop sells what you pick); the chosen recipe is merged in so the rest of the code sees plain needs and makes
+const choiceCache = new WeakMap();
+const withChoice = v => { if (!v.choices) return v; const c = v.choices.find(x => x.id === S?.ventures?.[v.id]?.choice) || v.choices[0]; let m = choiceCache.get(v); if (!m) choiceCache.set(v, m = {}); return m[c.id] ||= { ...v, needs: c.needs, makes: c.makes, choice: c.id }; };
+export const ventureDefs = () => (D.ventures?.ventures || []).map(withChoice);
 export const ventureDef = id => ventureDefs().find(v => v.id === id);
+export function setVentureChoice(id, choice) {
+  const v = (D.ventures?.ventures || []).find(x => x.id === id), b = S.ventures[id]; if (!v?.choices || !b || !v.choices.some(c => c.id === choice)) return { ok: false, msg: 'No such choice.' };
+  if (b.choice === choice) return { ok: true, msg: '' };
+  b.choice = choice; b.stock = {}; emit('ventures'); autosave(); return { ok: true, msg: `Now making: ${v.choices.find(c => c.id === choice).label}.` };
+}
 export const ventureOwned = id => !!S.ventures[id];
 export const ownedVentures = () => ventureDefs().filter(v => S.ventures[v.id]);
 export const venturesAt = shopId => ventureDefs().filter(v => v.deed.shop === shopId);
@@ -1063,6 +1073,7 @@ export const commerceBonus = () => 1 + 0.03 * (skillLevel('commerce') - 1);
 export function ventureWhy(v) {
   if (S.ventures[v.id]) return 'Owned';
   if (v.deed.requires && !S.ventures[v.deed.requires]) return `Needs the ${ventureDef(v.deed.requires).name} first`;
+  if (v.deed.plot && !S.land.plots[v.deed.plot]) return `Needs ${plotDef(v.deed.plot)?.name || 'the property'} first`;
   if (S.gold < v.deed.cost) return `Needs ${v.deed.cost} gold`;
   return '';
 }
@@ -1224,7 +1235,9 @@ function stewardTend() {   // at dawn a steward builds the next stage of their p
     emit('land');
   }
 }
-function staffDawn() {   // servants with a household task bring something back at dawn
+function staffDawn() {
+  if (S.mansion?.stage === 2 && mansionDef()) { S.mansion.funds = Math.min(mansionDef().price, S.mansion.funds + (MN().daily || 15)); if (S.mansion.funds >= mansionDef().price) finishMansion(); }   // v0.16.3: Nissa saves what her forge lets her
+   // servants with a household task bring something back at dawn
   const out = [];
   for (const c of S.crew) { c.days = (c.days || 0) + 1; addTrust(c, 1); }   // fair pay and time build Trust
   stewardTend();
@@ -1264,6 +1277,27 @@ export function claimMilestone() {
 export function nissaTip() {   // the next job nobody has taken yet, and where she heard of it
   const r = (D.rescues?.rescues || []).find(x => !S.rescues[x.id]); return r ? { id: r.id, text: r.rumor, where: TL().tipPlaces?.[r.source] || 'around' } : null;
 }
+// ---- v0.16.3: Nissa's dream, the Silver Mansion ----
+export const MN = () => TL().mansion || {};
+export const mansionDef = () => plotDef(MN().plot);
+export const mansionOwned = () => !!S.land?.plots?.[MN().plot]?.done;
+export const dreamReady = () => bondKind(TL().npc) === 'romance' && (S.mansion?.stage || 0) < 3 && !mansionOwned();
+export function dreamTold() { (S.mansion ||= { stage: 0, path: null, funds: 0, guests: 0 }); if (!S.mansion.stage) S.mansion.stage = 1; autosave(); }
+const finishMansion = () => { const p = mansionDef(); S.land.plots[p.id] = { since: S.time.day, bp: p.prebuilt, stage: blueprint(p.prebuilt).stages.length, done: true, damaged: false }; S.mansion.stage = 3;
+  logEvent('The Silver Mansion is yours and Nissa Tidelove\'s'); emit('land'); emit('gold'); checkDeeds(); autosave(); };
+export function mansionChoose(path) {   // Nissa's dream: buy it outright, save together, or think about it
+  const m = (S.mansion ||= { stage: 0, path: null, funds: 0, guests: 0 }), p = mansionDef(); if (!p || mansionOwned()) return { ok: false, msg: 'Already done.' };
+  if (path === 'buy') { if (S.gold < p.price) return { ok: false, msg: `Needs ${p.price} gold`, short: true }; S.gold -= p.price; m.path = 'buy'; finishMansion(); return { ok: true }; }
+  if (path === 'save') { if (m.stage < 2) { m.stage = 2; m.path = 'save'; m.funds = MN().funds0 || 200; } autosave(); return { ok: true }; }
+  return { ok: true };
+}
+export const mansionFunds = () => S.mansion?.stage === 2 ? S.mansion.funds : 0;
+export function mansionGive(n) {   // you add gold toward the property; when it reaches the price, it is bought
+  const m = S.mansion, p = mansionDef(); if (!m || m.stage !== 2 || !p) return { ok: false, msg: 'Not saving yet.' };
+  const room = Math.max(0, p.price - m.funds); n = Math.min(n, room, S.gold); if (n <= 0) return { ok: false, msg: S.gold <= 0 ? 'You have no gold.' : 'Nothing to add.' };
+  S.gold -= n; m.funds += n; emit('gold'); if (m.funds >= p.price) finishMansion(); else autosave(); return { ok: true, added: n, done: mansionOwned() };
+}
+export function mansionShelter() { const m = S.mansion; if (!m || !mansionOwned() || m.guests >= (MN().guestMax || 12)) return false; m.guests++; addStanding({ folk: 1 }); return true; }
 export const RS = () => D.rescues || { rescues: [], boards: [] };
 export const rescueDef = id => RS().rescues.find(r => r.id === id);
 export const rescueState = id => S.rescues?.[id] || null;
@@ -1301,6 +1335,7 @@ export function maxBond(id, kind) {   // max out kinship or romance on completio
 export function rescueWhy(id) { const st = rescueState(id); if (!rescueDef(id)) return 'Unknown rescue'; if (st?.state !== 'active') return 'Not an open job'; if (captorsLeft(id)) return `${captorsLeft(id)} captor${captorsLeft(id) > 1 ? 's' : ''} still stand in the way`; return ''; }
 export function resolveRescue(id, { role = 'role', bond = null } = {}) {
   if (rescueWhy(id)) return { ok: false, msg: rescueWhy(id) };
+  if (role === 'mansion' && !(mansionOwned() && (S.mansion?.guests || 0) < (MN().guestMax || 12))) role = 'safety';
   const r = rescueDef(id), st = rescueState(id), n = npcInfo(r.hostage), E = EM().standing || {}; meet(r.hostage);
   let msg = '';
   S.gold += r.reward?.gold || 0; S.stats.earned += r.reward?.gold || 0;
@@ -1310,6 +1345,8 @@ export function resolveRescue(id, { role = 'role', bond = null } = {}) {
     if (r.return.weapon && giveWeapon(r.return.weapon, 'quest')) got.push(weaponDef(r.return.weapon)?.name);
     if (r.return.gear) { giveGear(r.return.gear); got.push(gearDef(r.return.gear)?.name); }
     st.outcome = 'returned'; msg = `${n.name} goes home. ${r.return.gold} gold${got.length ? ' and ' + got.join(', ') : ''}.`;
+  } else if (role === 'mansion' && mansionShelter()) {   // v0.16.3: a bed at the Silver Mansion
+    st.outcome = 'mansion'; if (r.enslaved) addStanding(E.safety); msg = `${n.name} finds a bed at the Silver Mansion. Nissa will be glad.`;
   } else if (role === 'safety') {
     S.emancipation.safe++; if (r.enslaved) addStanding(E.safety); st.outcome = 'safety';
     msg = r.enslaved ? `${n.name} is sent to safety in ${EM().kingdoms?.k2?.name || 'Lyceria'}. Your name rises there.` : `${n.name} is sent safely home.`;

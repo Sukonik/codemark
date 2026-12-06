@@ -1027,6 +1027,20 @@
    ]
   },
   {
+   "id": "silver_shop",
+   "name": "Silver Shop",
+   "kind": "shop",
+   "x": 123,
+   "y": 180,
+   "w": 5,
+   "h": 4,
+   "roof": "#9aa4b4",
+   "door": [
+    125,
+    184
+   ]
+  },
+  {
    "id": "hartfield_barn",
    "name": "Hartfield Ranch",
    "kind": "hall",
