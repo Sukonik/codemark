@@ -4,7 +4,7 @@
    "version": "v0.14.7",
    "name": "Join the Guild",
    "date": "2026-12-06",
-   "commit": "pending",
+   "commit": "98b647f",
    "summary": "Guild followers now tell you themselves when they want you to join their guild before they travel with you.",
    "highlights": [
     "Talk to Tova, Orrin, Ines or Kaia before you are in their guild and they say it in their own words (once per visit), then talk as usual",
