@@ -654,7 +654,7 @@ const MENU = [
   { id: 'gear', label: 'Backpack', pages: ['bag', 'equip'] },
   { id: 'arms', label: 'Weapons', pages: ['weapons', 'enh', 'buffs'] },
   { id: 'spells', label: 'Magic', pages: ['magic'] },
-  { id: 'world', label: 'World', pages: ['quests', 'land', 'farm', 'guilds', 'houses', 'bestiary', 'log'] },
+  { id: 'world', label: 'World', pages: ['quests', 'land', 'farm', 'ventures', 'guilds', 'houses', 'bestiary', 'log'] },
   { id: 'people', label: 'People', pages: ['followers', 'horse', 'companions', 'markbook'] },
   { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
   { id: 'save', label: 'Save', pages: ['save'] },
@@ -675,6 +675,7 @@ export function openMenu(active) {
     { id: 'quests', label: 'Quests', render: renderQuests },
     { id: 'land', label: 'Land', render: renderLand, bind: bindLand },
     { id: 'farm', label: 'Farm', render: renderFarm, bind: bindFarm, on: G.ownsLand() },
+    { id: 'ventures', label: 'Businesses', render: renderVentures, bind: ventureBind, on: G.ownedVentures().length > 0 },
     { id: 'guilds', label: 'Guilds', render: renderGuilds },
     { id: 'houses', label: 'Houses', render: renderHouses },
     { id: 'bestiary', label: 'Bestiary', render: renderBestiary },
@@ -1068,7 +1069,7 @@ export function openShop(kind) {
         }
       }
     },
-  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab()] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st))], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab()] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
 }
 // A blacksmith: every guild weapon for coin, and a note on which guild it belongs to.
 export function openForge(id) {
@@ -1083,12 +1084,12 @@ export function openForge(id) {
         const joined = S.guilds[w.guild] ? ' · you are a member' : '';
         return `<li class="row"><span class="dot" style="background:${w.color}"></span><span class="grow"><b>${esc(w.name)}</b><small>${esc(w.guildName)}${joined} · ${esc(weaponLine(w))}<br>${esc(w.blurb)}</small></span>${btn}</li>`;
       }).join('');
-      const armor = G.D.gear.gear.filter(g => g.price).map(g => {
+      const armor = G.D.gear.gear.filter(g => g.price && !g.crafted).map(g => {
         const own = S.gearOwned.includes(g.id), on = S.gear[g.slot] === g.id;
         const btn = on ? '<span class="tag-planned">Worn</span>' : own ? `<button data-wear="${g.id}">Wear</button>` : `<button data-buyg="${g.id}" ${S.gold >= g.price ? '' : 'disabled'}>${g.price} gold</button>`;
         return `<li class="row"><span class="dot" style="background:${g.color}"></span><span class="grow"><b>${esc(g.name)}</b><small>${g.slot === 'mask' ? 'Mask · filters the spore air of the Gloomwild' : `Armor · blocks ${g.defense}% of damage`}</small></span>${btn}</li>`;
       }).join('');
-      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><h3 class="section">Weapons</h3><ul class="list">${rows}</ul><h3 class="section">Armor</h3><ul class="list">${armor}</ul><p class="note">Better weapons, armor and jewelry are found in chests and dropped by enemies. Spend buzzstones at Enhancements (${C.keyLabel(G.S.controls.keys.enhance)}). A guild's perk works only while you wield that guild's own weapon. Equip from here or from your Bag.</p>`;
+      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>${cfg.focus === 'armor' ? '' : `<h3 class="section">Weapons</h3><ul class="list">${rows}</ul>`}${cfg.focus === 'weapons' ? '' : `<h3 class="section">Armor</h3><ul class="list">${armor}</ul>`}<p class="note">Better weapons, armor and jewelry are found in chests and dropped by enemies. Spend buzzstones at Enhancements (${C.keyLabel(G.S.controls.keys.enhance)}). A guild's perk works only while you wield that guild's own weapon. Equip from here or from your Bag.</p>`;
     },
     bind: body => body.onclick = e => {
       const bw = e.target.closest('[data-buyw]'), eq = e.target.closest('[data-equip]'), bg = e.target.closest('[data-buyg]'), wr = e.target.closest('[data-wear]');
@@ -1114,6 +1115,46 @@ function roomsTab(shopId, cfg) {
       if (r.room.kind === 'bath') { refreshMana(); toast('Soaked and steaming. Mana restored.', 'good'); }
     },
   };
+}
+// v0.13.1: ventures (data/ventures.json). One card per business; the same card shows in the shop that sells the deed and in Menu > World > Businesses.
+function ventureCard(v) {
+  const S = G.S, b = S.ventures[v.id], [out] = Object.keys(v.makes), needs = Object.entries(v.needs).map(([k, n]) => `${n} ${G.item(k).name}`).join(', '), makes = Object.entries(v.makes).map(([k, n]) => `${n} ${G.item(k).name}`).join(', ');
+  if (!b) { const why = G.ventureWhy(v); return `<li class="row"><span class="grow"><b>${esc(v.name)}</b><small>${esc(v.blurb)}<br>Turns ${esc(needs)} into ${esc(makes)} every ${v.minutes} minutes, even while you are away.</small></span><button data-vbuy="${v.id}" ${why ? 'disabled' : ''}>${why ? esc(why.replace('Needs ', '').slice(0, 22)) : v.deed.cost + ' gold'}</button></li>`; }
+  const fast = b.upgrades.includes('oven'), have = Object.entries(v.needs).every(([k, n]) => (b.stock[k] || 0) >= n), full = b.out + v.makes[out] > v.capacity;
+  const status = full ? 'Idle: storeroom full' : have ? `Working${fast ? ' (double speed)' : ''}` : 'Idle: needs ' + Object.keys(v.needs).filter(k => (b.stock[k] || 0) < v.needs[k]).map(k => G.item(k).name).join(', ');
+  const pct = have && !full ? Math.round(100 * b.progress / v.minutes) : 0, stock = Object.entries(v.needs).map(([k, n]) => `${G.item(k).name} ${b.stock[k] || 0}`).join(' · '), carry = Object.keys(v.needs).reduce((a, k) => a + (S.inv[k] || 0), 0);
+  const ups = v.upgrades.map(u => b.upgrades.includes(u.id) ? `<li class="row"><span class="grow"><b>${esc(u.name)}</b><small>${esc(u.desc)}</small></span><span class="num">Owned</span></li>` : `<li class="row"><span class="grow"><b>${esc(u.name)}</b><small>${esc(u.desc)}</small></span><button data-vup="${v.id}|${u.id}" ${S.gold >= u.cost ? '' : 'disabled'}>${u.cost} gold</button></li>`).join('');
+  const led = b.ledger ? `Day ${b.ledger.day}: sold ${b.ledger.made} for ${b.ledger.revenue}, stock ${b.ledger.cost}, manager's cut ${b.ledger.cut}. You kept ${b.ledger.keep} gold.` : 'The first report arrives at dawn.';
+  return `<h3 class="section">${esc(v.name)}</h3><ul class="list">
+    <li class="row"><span class="grow"><b>${esc(status)}</b><div class="meter"><i style="width:${pct}%"></i></div><small>Stock: ${esc(stock)}</small></span></li>
+    <li class="row"><span class="grow"><b>${esc(G.item(out).name)} ready</b><small>Holds ${v.capacity}</small></span><span class="num">${b.out}</span><button data-vtake="${v.id}" ${b.out ? '' : 'disabled'}>Take</button></li>
+    <li class="row"><span class="grow"><b>Stock the shelves</b><small>Puts what you carry (${esc(needs)} per batch) into the business</small></span><button data-vstock="${v.id}" ${carry ? '' : 'disabled'}>Stock</button></li>
+    <li class="row"><span class="grow"><b>Make by hand</b><small>One batch from your bag, +${v.handXp} ${esc(v.skill)} xp</small></span><button data-vhand="${v.id}">Make</button></li>${ups}
+    <li class="row"><span class="grow"><b>Hire a manager</b><small>Restocks, sells at dawn and keeps ${v.manager.cutPct}%. Commerce level ${G.skillLevel('commerce')} adds ${3 * (G.skillLevel('commerce') - 1)}% to the sale price.</small></span>${b.manager ? '<span class="num">Hired</span>' : `<button data-vhire="${v.id}|manager" ${S.gold >= v.manager.cost ? '' : 'disabled'}>${v.manager.cost} gold</button>`}</li>
+    <li class="row"><span class="grow"><b>Staff (${b.staff}/${v.staff.max})</b><small>Each hand raises the sale price ${v.staff.bonusPct}%. Needs a manager.</small></span>${b.staff >= v.staff.max ? '<span class="num">Full</span>' : `<button data-vhire="${v.id}|staff" ${b.manager && S.gold >= v.staff.cost ? '' : 'disabled'}>${v.staff.cost} gold</button>`}</li>
+    <li class="row"><span class="grow"><b>Daily report</b><small>${esc(led)}</small></span></li></ul>`;
+}
+function ventureBind(body) {
+  body.onclick = e => {
+    const q = a => e.target.closest(`[data-${a}]`)?.dataset[a]; let r;
+    if (q('vbuy')) { r = G.buyVenture(q('vbuy')); toast(r.msg, r.ok ? 'gold big' : ''); }
+    else if (q('vstock')) { const n = G.ventureStock(q('vstock')); toast(n ? `${n} items onto the shelves` : 'Nothing to stock.'); }
+    else if (q('vtake')) { const n = G.ventureTake(q('vtake')); if (n) toast(`Took ${n}`, 'good'); }
+    else if (q('vhand')) { r = G.ventureHand(q('vhand')); toast(r.msg, r.ok ? 'good' : ''); }
+    else if (q('vup')) { const [id, up] = q('vup').split('|'); if (G.ventureUpgrade(id, up)) toast('Upgrade bought', 'gold'); }
+    else if (q('vhire')) { const [id, w] = q('vhire').split('|'); if (G.ventureHire(id, w)) toast(w === 'manager' ? 'Manager hired' : 'Staff hired', 'good'); }
+    else return;
+    refreshHud(); renderSheet();
+  };
+}
+function venturesTab(shopId) {
+  return { id: 'ventures', label: 'Businesses',
+    render: () => `<p class="note">Buy a deed and the business works for you, even while you sleep. Stock it, hire a manager, and it sells at dawn.</p><ul class="list">${G.venturesAt(shopId).map(v => G.ventureOwned(v.id) ? '' : ventureCard(v)).join('')}</ul>${G.venturesAt(shopId).filter(v => G.ventureOwned(v.id)).map(ventureCard).join('')}`,
+    bind: ventureBind };
+}
+function renderVentures() {
+  const own = G.ownedVentures();
+  return own.length ? `<p class="note">Your businesses keep working while you travel. Managers sell and restock at dawn. Deeds are sold at the bakery, the Royal Market, Mara's Goods and the Saltby fish market.</p>${own.map(ventureCard).join('')}` : '<p class="note">You do not own a business yet. Deeds are sold at the bakery in Emberwell, Mara\'s Goods, the Saltby fish market and the Royal Market.</p>';
 }
 // v0.13: the hearth and anvil. Recipes live in data/recipes.json; this page lists what you can make here.
 function craftTab(shopId, st) {

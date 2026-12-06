@@ -87,6 +87,7 @@ function defaults() {
     buffs: {},
     prefs: { ramSaver: false, batterySaver: false, spellButtons: false },
     crafts: { made: {} },
+    ventures: {},
     mana: D.magic?.mana?.max ?? 100,
     discovered: [],
     controls: structuredClone(D.controls?.defaults ?? { keys: {}, slots: {} }),
@@ -567,6 +568,7 @@ export function advance(minutes) {
     if (S.time.min >= 1440) { S.time.min -= 1440; S.time.day++; emit('day'); }
     if (before < 360 && S.time.min >= 360) dawn();
     produce(step);
+    produceVentures(step);
     followerTime(step);
   }
 }
@@ -1027,6 +1029,88 @@ export function mobTraits(e) {
   if (e.howl) t.push('howls'); if (e.web) t.push('webs you'); if (e.cause === 'bear') t.push('takes your food'); if (e.stomp) t.push('stomps'); if (e.ambush) t.push('ambushes and roots'); if (e.pack) t.push('hunts in packs');
   if (e.spit) t.push('spits globs'); if (e.regen) t.push('regenerates'); if (e.neutral) t.push('peaceful until hit'); if (e.hours) t.push('out at set hours'); return t;
 }
+// ---------- v0.13.1: ventures (data/ventures.json): bakery, pastry shop, cider mill, winery, cheese, produce, meats, seafood, general store ----------
+export const ventureDefs = () => D.ventures?.ventures || [];
+export const ventureDef = id => ventureDefs().find(v => v.id === id);
+export const ventureOwned = id => !!S.ventures[id];
+export const ownedVentures = () => ventureDefs().filter(v => S.ventures[v.id]);
+export const venturesAt = shopId => ventureDefs().filter(v => v.deed.shop === shopId);
+const ventureSpeed = v => S.ventures[v.id].upgrades.includes('oven') ? 2 : 1;
+export const commerceBonus = () => 1 + 0.03 * (skillLevel('commerce') - 1);
+export function ventureWhy(v) {
+  if (S.ventures[v.id]) return 'Owned';
+  if (v.deed.requires && !S.ventures[v.deed.requires]) return `Needs the ${ventureDef(v.deed.requires).name} first`;
+  if (S.gold < v.deed.cost) return `Needs ${v.deed.cost} gold`;
+  return '';
+}
+export function buyVenture(id) {
+  const v = ventureDef(id); if (!v) return { ok: false, msg: 'Unknown business.' };
+  const why = ventureWhy(v); if (why) return { ok: false, msg: why + '.' };
+  S.gold -= v.deed.cost; emit('gold');
+  S.ventures[id] = { stock: {}, out: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null };
+  logEvent(`Bought ${v.name} for ${v.deed.cost} gold`); emit('ventures'); autosave();
+  return { ok: true, msg: `${v.name} is yours.` };
+}
+export function ventureStock(id) {       // put every input you carry into the business
+  const v = ventureDef(id), b = S.ventures[id]; if (!b) return 0; let n = 0;
+  for (const k of Object.keys(v.needs)) { const have = S.inv[k] || 0; if (have > 0) { take(k, have); b.stock[k] = (b.stock[k] || 0) + have; n += have; } }
+  emit('ventures'); return n;
+}
+export function ventureTake(id) {
+  const v = ventureDef(id), b = S.ventures[id]; if (!b || !b.out) return 0;
+  const [k] = Object.keys(v.makes), n = b.out; give(k, n); b.out = 0; emit('ventures'); return n;
+}
+export function ventureHand(id) {        // make one batch yourself from what you carry
+  const v = ventureDef(id), b = S.ventures[id]; if (!b) return { ok: false, msg: 'You do not own this.' };
+  for (const [k, n] of Object.entries(v.needs)) if ((S.inv[k] || 0) < n) return { ok: false, msg: `You need ${n} ${item(k).name}.` };
+  for (const [k, n] of Object.entries(v.needs)) take(k, n);
+  for (const [k, n] of Object.entries(v.makes)) give(k, n);
+  addXp(v.skill, v.handXp); return { ok: true, msg: 'Made by hand: ' + Object.entries(v.makes).map(([k, n]) => `${n} ${item(k).name}`).join(', ') };
+}
+export function ventureUpgrade(id, up) {
+  const v = ventureDef(id), b = S.ventures[id], u = v?.upgrades.find(x => x.id === up); if (!b || !u || b.upgrades.includes(up) || !spend(u.cost)) return false;
+  b.upgrades.push(up); logEvent(`Bought: ${u.name}`); emit('ventures'); autosave(); return true;
+}
+export function ventureHire(id, what) {
+  const v = ventureDef(id), b = S.ventures[id]; if (!b) return false;
+  if (what === 'manager') { if (b.manager || !spend(v.manager.cost)) return false; b.manager = true; }
+  else if (what === 'staff') { if (!b.manager || b.staff >= v.staff.max || !spend(v.staff.cost)) return false; b.staff++; }
+  else return false;
+  logEvent(`Hired ${what === 'manager' ? 'a manager' : 'staff'} at ${v.name}`); emit('ventures'); autosave(); return true;
+}
+export function produceVentures(minutes) {
+  for (const v of ownedVentures()) {
+    const b = S.ventures[v.id], [out] = Object.keys(v.makes), per = v.makes[out];
+    const can = () => Object.entries(v.needs).every(([k, n]) => (b.stock[k] || 0) >= n) && b.out + per <= v.capacity;
+    if (!can()) { b.progress = 0; continue; }
+    b.progress += minutes * ventureSpeed(v);
+    while (b.progress >= v.minutes && can()) {
+      b.progress -= v.minutes;
+      for (const [k, n] of Object.entries(v.needs)) b.stock[k] -= n;
+      b.out += per; addXp(v.skill, v.xp); emit('ventures');
+    }
+  }
+}
+function ventureDawn() {   // a manager sells the stock at the market price (Commerce and staff raise it), restocks, and keeps a cut
+  let keepTotal = 0;
+  for (const v of ownedVentures()) {
+    const b = S.ventures[v.id]; if (!b.manager) continue;
+    const [out] = Object.keys(v.makes), made = b.out, staff = Math.min(b.staff, v.staff.max);
+    const revenue = Math.round(made * item(out).value * (1 + v.staff.bonusPct / 100 * staff) * commerceBonus());
+    b.out = 0; if (made) S.stats.sold[out] = (S.stats.sold[out] || 0) + made;
+    const batches = v.manager.batchesPerDay * ventureSpeed(v); let cost = 0, budget = S.gold + revenue;
+    for (let i = 1; i <= batches; i++) {      // stock up one batch at a time, counting what is already on the shelf
+      const missing = Object.entries(v.needs).map(([k, n]) => [k, Math.max(0, n * i - (b.stock[k] || 0))]);
+      const price = missing.reduce((s, [k, m]) => s + m * item(k).value, 0);
+      if (price > budget) break; budget -= price; cost += price;
+      for (const [k, m] of missing) b.stock[k] = (b.stock[k] || 0) + m;
+    }
+    const net = revenue - cost, cut = net > 0 ? Math.round(net * v.manager.cutPct / 100) : 0, keep = net - cut;
+    S.gold += keep; S.stats.earned += Math.max(0, revenue - cut); keepTotal += keep;
+    if (made || cost) b.ledger = { day: S.time.day, made, revenue, cost, cut, keep };
+  }
+  if (keepTotal) { emit('gold'); emit('ventures'); }
+}
 export const investments = () => D.biz?.investments || [];
 export const investmentFor = npcId => investments().find(i => i.npc === npcId);
 export const invested = id => !!S.invest?.[id];
@@ -1052,6 +1136,7 @@ function dawn() {
   followerDawn();
   stallIncome();
   investIncome();
+  ventureDawn();
   const b = S.biz.brewery;
   if (S.owns.brewery && b.manager) return runManager(b);
   if (S.owns.brewery && b.upgrades.includes('contract') && b.ale > 0) {

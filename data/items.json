@@ -651,6 +651,82 @@
    "color": "#707880",
    "icon": "rock",
    "cat": "trade"
+  },
+  {
+   "id": "wine",
+   "name": "Red wine",
+   "value": 30,
+   "color": "#7a1f3a",
+   "icon": "bottle",
+   "cat": "drink",
+   "use": {
+    "heal": 8,
+    "label": "Drink"
+   }
+  },
+  {
+   "id": "cheese",
+   "name": "Farm cheese",
+   "value": 14,
+   "color": "#e8c860",
+   "icon": "jar",
+   "cat": "food",
+   "use": {
+    "heal": 12,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "smoked_meat",
+   "name": "Smoked meat",
+   "value": 12,
+   "color": "#8a4a3a",
+   "icon": "steak",
+   "cat": "food",
+   "use": {
+    "heal": 16,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "smoked_fish",
+   "name": "Smoked fish",
+   "value": 11,
+   "color": "#b88a5a",
+   "icon": "fish",
+   "cat": "food",
+   "use": {
+    "heal": 14,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "produce_crate",
+   "name": "Produce crate",
+   "value": 32,
+   "color": "#7aa84a",
+   "icon": "pile",
+   "cat": "trade"
+  },
+  {
+   "id": "trade_goods",
+   "name": "Trade goods",
+   "value": 13,
+   "color": "#9a8a6a",
+   "icon": "pile",
+   "cat": "trade"
+  },
+  {
+   "id": "hard_cider",
+   "name": "Hard cider",
+   "value": 20,
+   "color": "#b8622a",
+   "icon": "mug",
+   "cat": "drink",
+   "use": {
+    "heal": 8,
+    "label": "Drink"
+   }
   }
  ],
  "fishing": {

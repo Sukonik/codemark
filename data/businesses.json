@@ -50,7 +50,17 @@
     "logs",
     "ore",
     "grain",
-    "gel"
+    "gel",
+    "wine",
+    "cheese",
+    "smoked_meat",
+    "smoked_fish",
+    "produce_crate",
+    "trade_goods",
+    "cider",
+    "apple_tart",
+    "bread",
+    "hard_cider"
    ],
    "sells": [
     {
@@ -88,7 +98,15 @@
     "nails",
     "horseshoe",
     "iron_pot",
-    "hinges"
+    "hinges",
+    "wine",
+    "cheese",
+    "smoked_meat",
+    "smoked_fish",
+    "produce_crate",
+    "trade_goods",
+    "cider",
+    "hard_cider"
    ],
    "sells": [
     {
@@ -115,7 +133,17 @@
    "buys": [
     "mackerel",
     "snapper",
-    "old_boot"
+    "old_boot",
+    "wine",
+    "cheese",
+    "smoked_meat",
+    "smoked_fish",
+    "produce_crate",
+    "trade_goods",
+    "cider",
+    "apple_tart",
+    "bread",
+    "hard_cider"
    ],
    "sells": []
   },
@@ -1209,7 +1237,15 @@
     "nails",
     "horseshoe",
     "iron_pot",
-    "hinges"
+    "hinges",
+    "wine",
+    "cheese",
+    "smoked_meat",
+    "smoked_fish",
+    "produce_crate",
+    "trade_goods",
+    "cider",
+    "hard_cider"
    ],
    "sells": [
     {
@@ -1229,6 +1265,45 @@
      }
     }
    ]
+  },
+  "bakery": {
+   "keeper": "the baker (DRAFT)",
+   "greeting": "Flour on everything. Buy the deed and the ovens are yours.",
+   "buys": [
+    "bread",
+    "apple_tart",
+    "grain",
+    "egg",
+    "milk"
+   ],
+   "sells": []
+  },
+  "glens_smithy": {
+   "keeper": "Glen",
+   "proposed": true,
+   "greeting": "Glen's Smithy. Ore in, iron out. Bring me a bar and I'll show you the anvil.",
+   "buys": [
+    "ore",
+    "iron_bar",
+    "nails",
+    "hinges",
+    "horseshoe",
+    "iron_pot",
+    "logs"
+   ],
+   "sells": []
+  },
+  "igors_armor": {
+   "keeper": "Igor",
+   "proposed": true,
+   "focus": "armor",
+   "greeting": "Igor's Armor. Plate, mail and padding. Every piece fitted by hand."
+  },
+  "sams_weapons": {
+   "keeper": "Sam",
+   "proposed": true,
+   "focus": "weapons",
+   "greeting": "Sam's Weapons. Every guild's blade, honestly priced."
   }
  },
  "investments": [
