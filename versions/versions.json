@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "v0.18.2",
+   "name": "Pet Button Icons",
+   "date": "2026-12-06",
+   "commit": "c15a53ebac2ec828ed447cf95950f95a79cab6e3",
+   "summary": "The horse and dog buttons now use the proper horse and dog icons.",
+   "highlights": [
+    "Horse button shows the galloping horse icon, dog button shows the dog icon",
+    "Same icon style is set up for the cat and eagle buttons coming next",
+    "I tried a white silhouette version first; the dog read as a blob, so the icons stay in colour"
+   ],
+   "screenshots": [
+    "phone-pet-icons.jpg",
+    "desktop-pet-icons.jpg"
+   ]
+  },
+  {
    "version": "v0.18.1",
    "name": "Pets Stay Clear of Signs",
    "date": "2026-12-06",
