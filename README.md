@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.18.3 White Pet Icons** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.18.3/) · [guide](#white-pet-icons-v0183)) 2026-12-06. Pet buttons are now white silhouettes of the horse and dog icons.
+
 **v0.18.2 Pet Button Icons** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.18.2/) · [guide](#pet-button-icons-v0182)) 2026-12-06. Horse and dog buttons now use proper icons.
 
 **v0.18.1 Pets Stay Clear of Signs** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.18.1/) · [guide](#pets-stay-clear-of-signs-v0181)) 2026-12-06. Pets sent to your houses no longer glitch onto signs or under buildings.
@@ -137,7 +139,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.18.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.18.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.18.3** White Pet Icons | 2026-12-06 | White horse and dog icons; cat and eagle button slots ready. | [Play](https://sukonik.github.io/codemark/versions/v0.18.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.18.3/m/) | [source](https://github.com/Sukonik/codemark/commit/7551243933d2d2523e8e92abdd3bfb735e8b4c1) |
 | **v0.18.2** Pet Button Icons | 2026-12-06 | Proper horse and dog icons on the HUD buttons. | [Play](https://sukonik.github.io/codemark/versions/v0.18.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.18.2/m/) | [source](https://github.com/Sukonik/codemark/commit/c15a53ebac2ec828ed447cf95950f95a79cab6e3) |
 | **v0.18.1** Pets Stay Clear of Signs | 2026-12-06 | Fix: pets at houses and waiting spots stand on clear ground. | [Play](https://sukonik.github.io/codemark/versions/v0.18.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.18.1/m/) | [source](https://github.com/Sukonik/codemark/commit/e7b04009495645e8d8049305f21c8c72444bb31d) |
 | **v0.18.0** Horse and Dog Buttons | 2026-12-06 | Dog button, horse button menu, Companions Horse and Dog cards, names, 4-pet cap. | [Play](https://sukonik.github.io/codemark/versions/v0.18.0/) | [Phone](https://sukonik.github.io/codemark/versions/v0.18.0/m/) | [source](https://github.com/Sukonik/codemark/commit/f59d36a795d785b038068c2179749e080a5a2dfc) |
@@ -788,6 +791,12 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## White Pet Icons (v0.18.3)
+
+The horse and dog buttons use white silhouettes of the standard horse and dog icons on the dark round buttons. The cat and eagle buttons use the same style and appear once you turn them on.
+
+<p align="center"><img src="docs/screenshots/v0.18.3/phone-pet-icons.jpg" alt="Pet icons" width="40%"></p>
+
 ## Pet Button Icons (v0.18.2)
 
 The horse and dog buttons use the real horse and dog icons instead of line drawings. The cat and eagle buttons will use the same style when they arrive.
@@ -1134,7 +1143,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.18.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.18.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
