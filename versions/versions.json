@@ -1,6 +1,21 @@
 {
  "versions": [
   {
+   "version": "v0.18.1",
+   "name": "Pets Stay Clear of Signs",
+   "date": "2026-12-06",
+   "commit": "pending",
+   "summary": "Pets you send to a house or property, or tell to wait, now stand on open ground in front of it instead of on the sign or under the building.",
+   "highlights": [
+    "Pets at a house pick open tiles one tile in front of the building, never the sign, its neighbours or under the roof",
+    "A pet told to wait next to a sign or building is nudged to the nearest clear spot",
+    "Checked on all 20 plots: every one has at least 9 clear spots; old saves load untouched"
+   ],
+   "screenshots": [
+    "desktop-home-pets.jpg"
+   ]
+  },
+  {
    "version": "v0.18.0",
    "name": "Horse and Dog Buttons",
    "date": "2026-12-06",

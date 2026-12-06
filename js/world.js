@@ -1430,11 +1430,29 @@ export class WorldScene extends Phaser.Scene {
     }
     return this.dogS[id];
   }
+  // v0.18.0: where a pet may stand near a plot: open ground one tile in front of the building, never on the sign or under the roof
+  homeSpots(def) {
+    const [x, y, w, h] = def.rect, out = [], cx = x + w / 2, seen = new Set();
+    const add = (tx, ty) => { const k = tx + ',' + ty; if (seen.has(k)) return; seen.add(k);
+      if (tx >= x && tx < x + w && ty >= y && ty < y + h) return;                        // under the building
+      if (ty === y + h && tx >= x - 1 && tx <= x + 1) return;                            // the sign and its neighbours
+      if (this.free(tx * T + 16, ty * T + 20)) out.push({ x: tx * T + 16, y: ty * T + 20 }); };
+    const cols = []; for (let tx = x - 2; tx <= x + w + 1; tx++) cols.push(tx); cols.sort((a, b) => Math.abs(a + 0.5 - cx) - Math.abs(b + 0.5 - cx));
+    for (const ty of [y + h + 1, y + h + 2]) for (const tx of cols) add(tx, ty);
+    for (const tx of cols) add(tx, y + h);
+    return out;
+  }
+  safeSpot(px, py) {                                                      // nudge a waiting pet off any sign or building
+    const tx = Math.floor(px / T), ty = Math.floor(py / T);
+    for (const d of G.D.land?.plots || []) { const [x, y, w, h] = d.rect;
+      if ((tx >= x - 1 && tx <= x + w && ty >= y && ty <= y + h) && ((tx >= x && tx < x + w && ty < y + h) || (ty === y + h && tx <= x + 1))) { const sp = this.homeSpots(d); if (sp.length) return sp.reduce((a, b) => Math.hypot(a.x - px, a.y - py) < Math.hypot(b.x - px, b.y - py) ? a : b); } }
+    return { x: px, y: py };
+  }
   updateHomeDogs(time) {                                                  // v0.17.1: dogs you sent to a house wait by its door
     const list = G.dogsAtHome(), S = G.S; const per = {};
     for (const { id, plot } of list) {
       const def = G.plotDef(plot); if (!def) continue; const sp = this.dogSprite(id); if (!sp) continue;
-      const i = per[plot] = (per[plot] ?? -1) + 1, [x, y, w, h] = def.rect, tx = (x + w / 2 + (i % 2 ? 1 : -1) * (1 + Math.floor(i / 2))) * T, ty = (y + h + 0.8) * T;
+      const i = per[plot] = (per[plot] ?? -1) + 1, spots = (this.homeSpotsCache ||= {})[plot] ||= this.homeSpots(def), pt = spots[i % Math.max(1, spots.length)] || { x: (def.rect[0] + def.rect[2] / 2) * T, y: (def.rect[1] + def.rect[3] + 1) * T + 20 }, tx = pt.x, ty = pt.y;
       if (Math.hypot(tx - S.pos.x, ty - S.pos.y) > 900) { sp.setVisible(false); continue; }
       if (!sp.homed) { sp.setPosition(tx, ty); sp.homed = true; }
       sp.setPosition(tx, ty + Math.sin(time / 600 + i) * 1.5).setDepth(ty).setVisible(true); sp.setFlipX(i % 2 === 0);
@@ -1444,7 +1462,7 @@ export class WorldScene extends Phaser.Scene {
     for (const w of G.dogsWaiting()) {                                        // v0.18.0: a dog told to wait stays put until you call
       const sp = this.dogSprite(w.id); if (!sp) continue;
       if (Math.hypot(w.x - S.pos.x, w.y - S.pos.y) > 900) { sp.setVisible(false); continue; }
-      sp.setPosition(w.x, w.y).setDepth(w.y).setVisible(true); if (sp.anims?.currentAnim?.key !== sp.hk + ':idle') sp.play(sp.hk + ':idle', true);
+      const kk = w.x + ',' + w.y; if (sp.safeKey !== kk) { sp.safeKey = kk; sp.safeAt = this.safeSpot(w.x, w.y); } const q = sp.safeAt; sp.setPosition(q.x, q.y).setDepth(q.y).setVisible(true); if (sp.anims?.currentAnim?.key !== sp.hk + ':idle') sp.play(sp.hk + ':idle', true);
     }
   }
   updateDog(time) {                                                        // follows you, fights slimes, hunts wild animals and fetches drops
