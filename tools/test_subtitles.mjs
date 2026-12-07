@@ -39,4 +39,18 @@ const old = JSON.parse(JSON.stringify(G.S)); old.rev = 11; old.subs = { follower
 const m = G.migrate(old); assert.equal(m.subs.followerFont, 'default'); assert.equal(m.subs.companionFont, 'default'); assert.equal(m.subs.uiFont, 'default'); assert.equal(m.subs.follower, 'pink', 'colours are kept');
 assert.ok(/--ui-ff/.test(css) && /Inter/.test(rd('index.html')) && /Inter/.test(rd('m/index.html')), 'Inter loads on both pages and styles the body');
 assert.ok(/Menu Text Options/.test(ui) && /applyUiFont/.test(ui), 'Settings has the Menu Text section');
+// ---- v0.21.5: size, time, position, reset, and the Terminal fits the screen ----
+assert.deepEqual(SB.sizes.map(x => x.id), ['small', 'normal', 'large']); assert.deepEqual(SB.times.map(x => x.id), ['short', 'normal', 'long']); assert.deepEqual(SB.places.map(x => x.id), ['bottom', 'top']);
+assert.equal(G.S.subs.size, 'normal'); assert.equal(G.S.subs.time, 'normal'); assert.equal(G.S.subs.place, 'bottom'); assert.equal(G.subSize(), 1); assert.equal(G.subTime(), 1); assert.equal(G.subPlace(), 'bottom');
+assert.ok(G.setSub('size', 'large') && G.subSize() > 1 && G.setSub('time', 'short') && G.subTime() < 1 && G.setSub('place', 'top') && G.subPlace() === 'top');
+assert.equal(G.setSub('size', 'huge'), false); assert.equal(G.setSub('place', 'middle'), false);
+G.resetSubs(); assert.deepEqual(G.S.subs, SB.defaults, 'reset puts every text style back'); assert.equal(G.uiFont().family, 'Inter');
+{ const o = JSON.parse(JSON.stringify(G.S)); o.rev = 12; o.subs = { follower: 'cyan', companion: 'pink', followerFont: 'bebas', companionFont: 'sora', uiFont: 'manrope' }; const m = G.migrate(o); assert.equal(m.subs.size, 'normal'); assert.equal(m.subs.time, 'normal'); assert.equal(m.subs.place, 'bottom'); assert.equal(m.subs.follower, 'cyan', 'old picks kept'); assert.equal(m.subs.uiFont, 'manrope'); }
+assert.ok(/Subtitle Display Options/.test(ui) && /data-subreset/.test(ui) && /Reset text style/.test(ui), 'Settings has the display options and a reset');
+assert.ok(/--sub-sz/.test(css) && /\.subs\.top/.test(css) && /\.subs\.top/.test(mob), 'size and top placement on both pages');
+assert.ok(/var\(--ui-ff/.test(css) && /\.action\{[^}]*var\(--ui-ff/.test(mob), 'the menu font reaches the action button on both pages');
+// the Terminal: fills the visible screen, input pinned, spells in a sideways row
+assert.ok(/--vvh/.test(ui) && /visualViewport/.test(ui), 'tracks the visible height (phone keyboard)'); assert.ok(/\.sheet-card\.term-on\{[^}]*--vvh/.test(css) && /\.term-full/.test(css), 'terminal card sized to the visible screen, with a full screen mode');
+assert.ok(/\.term-screen\{flex:1;min-height:56px;overflow:auto/.test(css) && /\.termline\{[^}]*flex:none/.test(css), 'the output scrolls and the input line stays pinned');
+assert.ok(/class="crow spellrow"/.test(ui) && /\.crow\{[^}]*overflow-x:auto/.test(css), 'spells sit in a row you swipe sideways'); assert.ok(/id="termFull"/.test(ui), 'full screen toggle');
 console.log('subtitle styles ok');

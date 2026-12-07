@@ -1,10 +1,13 @@
 {
- "_note": "DRAFT. v0.21.2 subtitle styles for followers and companions (Lumen, the Salt-Knight). v0.21.3: ten Google Fonts for captions, Inter first and the default, also usable as the menu text font. Fonts load on demand.",
+ "_note": "DRAFT. v0.21.2 subtitle styles for followers and companions (Lumen, the Salt-Knight). v0.21.3: ten Google Fonts for captions, Inter first and the default, also usable as the menu text font. Fonts load on demand. v0.21.5: size, how long a subtitle stays, and top or bottom placement.",
  "defaults": {
   "follower": "yellow",
   "companion": "lightyellow",
   "font": "default",
-  "uiFont": "default"
+  "uiFont": "default",
+  "size": "normal",
+  "time": "normal",
+  "place": "bottom"
  },
  "colors": [
   {
@@ -123,5 +126,49 @@
  "sample": {
   "follower": "Ines: Night travel is for people with lamps and bad ideas. We have a lamp.",
   "companion": "Lumen: I'll light the way and point things out."
- }
+ },
+ "sizes": [
+  {
+   "id": "small",
+   "name": "Small",
+   "scale": 0.85
+  },
+  {
+   "id": "normal",
+   "name": "Normal",
+   "scale": 1
+  },
+  {
+   "id": "large",
+   "name": "Large",
+   "scale": 1.25
+  }
+ ],
+ "times": [
+  {
+   "id": "short",
+   "name": "Short",
+   "scale": 0.7
+  },
+  {
+   "id": "normal",
+   "name": "Normal",
+   "scale": 1
+  },
+  {
+   "id": "long",
+   "name": "Long",
+   "scale": 1.7
+  }
+ ],
+ "places": [
+  {
+   "id": "bottom",
+   "name": "Bottom"
+  },
+  {
+   "id": "top",
+   "name": "Top"
+  }
+ ]
 }

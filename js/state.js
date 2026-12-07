@@ -94,7 +94,7 @@ function defaults() {
     gearOwned: [],
     buffs: {},
     prefs: { ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true },
-    subs: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default', uiFont: 'default' },   // v0.21.2 (uiFont v0.21.3: the menu text font, Inter by default): chat subtitle colour and font for followers and for companions (data/subtitles.json)
+    subs: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default', uiFont: 'default', size: 'normal', time: 'normal', place: 'bottom' },   // v0.21.2 (uiFont v0.21.3: the menu text font, Inter by default): chat subtitle colour and font for followers and for companions (data/subtitles.json)
     crafts: { made: {} },
     ventures: {},
     crew: [],
@@ -849,16 +849,22 @@ export function enchant(id) {
 }
 
 // v0.21.2: follower and companion subtitle style (data/subtitles.json). Companions are Lumen and the Salt-Knight.
-export const SUBS = () => D.subtitles || { defaults: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default', uiFont: 'default' }, colors: [], fonts: [] };
+export const SUBS = () => D.subtitles || { defaults: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default', uiFont: 'default', size: 'normal', time: 'normal', place: 'bottom' }, colors: [], fonts: [], sizes: [], times: [], places: [] };
 export const subKind = id => (id === 'lumen' || COMPANION_IDS.includes(id)) ? 'companion' : 'follower';
 export const subColor = kind => { const c = SUBS().colors, id = S?.subs?.[kind] || SUBS().defaults[kind]; return (c.find(x => x.id === id) || c.find(x => x.id === SUBS().defaults[kind]) || { hex: '#ffe94d' }).hex; };
 export const uiFont = () => subFont('ui');
 export const subFont = (kind = 'follower') => { const f = SUBS().fonts, id = S?.subs?.[kind + 'Font'] || 'default'; return f.find(x => x.id === id) || f[0] || { id: 'default', family: 'Inter', scale: 1 }; };
 export function setSub(k, v) {
-  const list = k === 'followerFont' || k === 'companionFont' || k === 'uiFont' ? SUBS().fonts : k === 'follower' || k === 'companion' ? SUBS().colors : null;
+  const B = SUBS(), list = k === 'followerFont' || k === 'companionFont' || k === 'uiFont' ? B.fonts : k === 'follower' || k === 'companion' ? B.colors : k === 'size' ? B.sizes : k === 'time' ? B.times : k === 'place' ? B.places : null;
   if (!list || !list.some(x => x.id === v)) return false;
   (S.subs ||= { ...SUBS().defaults })[k] = v; emit('subs', { k, v }); autosave(); return true;
 }
+// v0.21.5: how big, how long and where subtitles appear, and a reset for the whole text style
+const subOpt = (list, key, dflt) => { const id = S?.subs?.[key] || SUBS().defaults[key] || dflt; return (SUBS()[list] || []).find(x => x.id === id) || { id: dflt, scale: 1 }; };
+export const subSize = () => subOpt('sizes', 'size', 'normal').scale || 1;
+export const subTime = () => subOpt('times', 'time', 'normal').scale || 1;
+export const subPlace = () => subOpt('places', 'place', 'bottom').id;
+export function resetSubs() { S.subs = { ...SUBS().defaults }; emit('subs', { reset: true }); autosave(); return S.subs; }
 export function setPref(k, v) { if (!(k in S.prefs)) return false; S.prefs[k] = !!v; emit('prefs', { k, v: !!v }); autosave(); return true; }
 
 // ----- chests (2 per town) and enemy drops -----

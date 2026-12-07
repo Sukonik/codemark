@@ -15,7 +15,8 @@ button,.dialog,.sheet,#game{touch-action:manipulation}
 
 /* follower subtitles sit above the thumbs, centred, and narrow enough to clear the stick and the action button */
 .subs{bottom:calc(210px + var(--sab));width:min(64vw,420px)}
-.sub{font-size:calc(14px*var(--sub-fs,1))}.sub.companion{font-size:calc(14px*var(--sub-cs,1))}
+.sub{font-size:calc(14px*var(--sub-fs,1)*var(--sub-sz,1))}.sub.companion{font-size:calc(14px*var(--sub-cs,1)*var(--sub-sz,1))}
+.subs.top{bottom:auto;top:calc(70px + var(--sat))}
 
 /* tap targets */
 .icon-btn,.clock{height:48px}.icon-btn{width:48px}
@@ -53,7 +54,7 @@ button,.dialog,.sheet,#game{touch-action:manipulation}
 .joy .ar.e{top:calc(50% - 6px);right:5px;border-left:8px solid #fff;border-right:0}
 
 .action,.rb,.icon-btn{background:var(--glass);border:2px solid var(--ring);color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
-.action{display:grid;place-items:center;align-content:center;gap:0;width:92px;height:92px;border-radius:50%;right:calc(28px + var(--sar));bottom:calc(40px + var(--sab));font-family:"Alegreya Sans",sans-serif;padding:0}
+.action{display:grid;place-items:center;align-content:center;gap:0;width:92px;height:92px;border-radius:50%;right:calc(28px + var(--sar));bottom:calc(40px + var(--sab));font-family:var(--ui-ff,"Inter"),system-ui,sans-serif;padding:0}
 .action svg{width:34px;height:34px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 .action .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1;margin-top:-2px;text-shadow:0 1px 2px rgba(0,0,0,.7);max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .action:not(:disabled){border-color:#fff;background:rgba(232,193,90,.32);box-shadow:0 0 0 1px rgba(0,0,0,.25),0 0 16px rgba(232,193,90,.45)}

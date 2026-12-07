@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.21.5",
+   "name": "Read It Your Way and a Better Terminal",
+   "date": "2026-12-07",
+   "commit": "pending",
+   "summary": "Subtitle size, time on screen and position are yours to set, and the Terminal now fits any screen with its spells one swipe away.",
+   "highlights": [
+    "New Subtitle Display Options in Settings: size (small, normal, large), time on screen (short, normal, long) and position (bottom or top), plus a Reset text style button that puts every colour, font, size and position back to the defaults",
+    "The Terminal fits the visible screen, so the input line and the buttons are never cut off, on phones, tablets, short windows and when the phone keyboard opens",
+    "Spells are easy to reach: the Terminal buttons are two rows you swipe sideways (commands, then Spells with every cast and learn button), with bigger tap targets. A mouse wheel scrolls them too",
+    "A full screen button on the Terminal's title bar hides the menu tabs so the Terminal gets the whole card. A phone turned sideways opens it that way on its own, and the cross brings the tabs back",
+    "The menu font you pick now also draws the on-screen action button on the desktop and phone pages",
+    "Old saves load untouched: the new options fill in with the defaults and every earlier colour and font pick is kept"
+   ],
+   "screenshots": [
+    "phone-terminal.jpg",
+    "phone-terminal-full.jpg",
+    "phone-landscape-terminal.jpg",
+    "desktop-short-terminal.jpg",
+    "desktop-subtitles-top-large.jpg",
+    "desktop-display-options.jpg"
+   ]
+  },
+  {
    "version": "v0.21.4",
    "name": "Stolen Harvest",
    "date": "2026-12-07",
