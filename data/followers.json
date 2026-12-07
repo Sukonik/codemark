@@ -839,6 +839,220 @@
      ]
     }
    }
+  },
+  {
+   "id": "amira_sahrani",
+   "role": "medic",
+   "roleLabel": "Archer and medic",
+   "heal": {
+    "everyMs": 13000,
+    "amount": 3
+   },
+   "join": "Shh. Hold still. There. Fine, I will come with you. Someone has to keep you walking.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "lyceria",
+     "text": "The plaza is safe. The edges are not. Ask for the lairs at the Lamplit Cup."
+    }
+   ],
+   "buffName": "Dune Rider's Poise",
+   "buffText": "a steady hand: patches you up now and then",
+   "talk": {
+    "join": [
+     "I ride the dunes with the Hawkline. You will not.",
+     "Breathe in. Hold. Out. You are welcome.",
+     "Cousins make poor company. You are better.",
+     "I can read the wind. I cannot read you. It is annoying.",
+     "Tell me when we reach the stronghold. I want to look the bandits in the eye.",
+     "Heal first, argue later.",
+     "The court says smile more. The court has never been shot at.",
+     "There is honey in my bag. Do not tell the horses."
+    ],
+    "kinship": [
+     "You do not flinch. I like that.",
+     "Come to the dunes sometime. The silence is very loud.",
+     "I fixed your sleeve. It was not subtle.",
+     "Friends keep each other upright."
+    ],
+    "romance": [
+     "Careful. I am only gentle on purpose.",
+     "I count the days we travel. I will not say how many.",
+     "You make the road feel shorter. That is not a compliment, it is a fact.",
+     "Stay close at night. Do not argue.",
+     "If I go quiet, I am happy.",
+     "This is the first time a court was worth it."
+    ],
+    "later": {
+     "any": [
+      "Heal first, argue later.",
+      "Drink something warm. I am not asking."
+     ],
+     "kinship": [
+      "Friends keep each other upright."
+     ],
+     "romance": [
+      "If I go quiet, I am happy."
+     ]
+    }
+   }
+  },
+  {
+   "id": "samira_haddad",
+   "role": "combat",
+   "roleLabel": "Hawk-folk bow scout",
+   "weapon": "bow",
+   "hit": 4,
+   "everyMs": 1400,
+   "join": "Sharp eyes, ready bow. Lead on, I will watch the sky for you.",
+   "advice": [],
+   "buffName": "Hawk's Eye",
+   "buffText": "a bow at your side: she shoots first and warns you second",
+   "talk": {
+    "join": [
+     "The wind is good for shooting today.",
+     "I train with the beastfolk riders. They are louder than hawks.",
+     "A scout sees the trouble before it sees you.",
+     "I do not talk much. It is not that I have nothing to say.",
+     "If I whistle twice, duck.",
+     "Hawks do not forgive. We do forgive. Mostly.",
+     "I once hit a coin at a hundred paces. Do not ask me to do it again.",
+     "You stand like someone who has been shot at. That is useful."
+    ],
+    "kinship": [
+     "You did not make me talk. Thank you.",
+     "Come ride the dunes with me one day.",
+     "I will watch your back. Do not tell my captain.",
+     "Friends make a good flock."
+    ],
+    "romance": [
+     "I was not looking at you. I was looking near you.",
+     "I count your steps. Do not ask me why.",
+     "The sky is bigger with you in it. That is all I will say.",
+     "I do not say these things twice. So listen.",
+     "If I go quiet it means I am happy.",
+     "Wait. Do not move. I just wanted to look."
+    ],
+    "later": {
+     "any": [
+      "The wind is good for shooting today.",
+      "I saw a hawk earlier. It nodded at me."
+     ],
+     "kinship": [
+      "Friends make a good flock."
+     ],
+     "romance": [
+      "If I go quiet it means I am happy."
+     ]
+    }
+   }
+  },
+  {
+   "id": "zainab_qadir",
+   "role": "advice",
+   "roleLabel": "Hawkline captain, trail advice",
+   "join": "The Hawkline reads motion. I will read the road for you.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "lyceria",
+     "text": "Three lairs ring this city: ninja, bandit, cossack. Clear all three and the court will notice."
+    },
+    {
+     "on": "night",
+     "text": "Night patrols are thin. Do not walk the edges after dark."
+    }
+   ],
+   "buffName": "Hawkline Watch",
+   "buffText": "she reads the trail and warns you of trouble before you find it",
+   "talk": {
+    "join": [
+     "Discipline is only kindness you practice daily.",
+     "I read motion before I loose a shot. It is a habit I cannot turn off.",
+     "The Hawkline keeps the road. That is all we do and it is plenty.",
+     "Do not clear a lair alone. Take Amira or Samira.",
+     "I have buried less than I feared. I credit the road.",
+     "A captain who sleeps is a captain who is lucky.",
+     "Tell me what you see. I will tell you what you missed.",
+     "The royals do not ask much. They notice much."
+    ],
+    "kinship": [
+     "You listen. That is rarer than courage.",
+     "I will teach you to watch the road. It takes a season.",
+     "A friend on the road is a lantern.",
+     "The Hawkline has an open seat. For you."
+    ],
+    "romance": [
+     "I do not say these things in the open. I will say it here.",
+     "You make a quiet day feel like a gift.",
+     "Stay. The road can wait one night.",
+     "I count the days you walk beside me. I stopped pretending not to.",
+     "If I go quiet, I am happy.",
+     "It is a good road with you."
+    ],
+    "later": {
+     "any": [
+      "Discipline is only kindness you practice daily.",
+      "The road is quiet. That is when I worry."
+     ],
+     "kinship": [
+      "A friend on the road is a lantern."
+     ],
+     "romance": [
+      "If I go quiet, I am happy."
+     ]
+    }
+   }
+  },
+  {
+   "id": "pim_sorrel",
+   "role": "combat",
+   "roleLabel": "Fox-folk rogue",
+   "weapon": "dagger",
+   "hit": 3,
+   "everyMs": 900,
+   "join": "Early, as usual. I will come along and borrow a few things from the right people.",
+   "advice": [],
+   "buffName": "Fox Shuffle",
+   "buffText": "quick hands: light, fast daggers, and a knack for being elsewhere",
+   "talk": {
+    "join": [
+     "I was not stealing that. I was borrowing it ahead of schedule.",
+     "Foxes are not tricksters. We are just early.",
+     "The Order of the BlackBeast has plenty. I take only what hurts them.",
+     "If you see a black beast seal, tell me. Do not touch it.",
+     "I pick locks, not pockets. The pockets are accidents.",
+     "Never trust a quiet door. Or a loud one.",
+     "You are fun to follow. Most people are boring to follow.",
+     "I can climb that. Do not ask why I know."
+    ],
+    "kinship": [
+     "You did not turn me in. I noticed.",
+     "Friends share the loot. I will share the blame.",
+     "I will teach you to open a lock. Use it kindly.",
+     "If I vanish, I am not gone. I am early."
+    ],
+    "romance": [
+     "I would never rob you. You are the best thing I did not take.",
+     "You smell like honey. I like that.",
+     "Stay. I am not leaving. That is the joke.",
+     "I stole a ribbon once. I am keeping it for later.",
+     "If I go quiet, I am happy.",
+     "Do not tell the Order. They would be jealous."
+    ],
+    "later": {
+     "any": [
+      "I was not stealing that. I was borrowing it ahead of schedule.",
+      "Please do not check your pockets. Thank you."
+     ],
+     "kinship": [
+      "Friends share the loot. I will share the blame."
+     ],
+     "romance": [
+      "If I go quiet, I am happy."
+     ]
+    }
+   }
   }
  ],
  "dance": {

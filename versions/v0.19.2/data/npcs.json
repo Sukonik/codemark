@@ -1,0 +1,4300 @@
+{
+ "npcs": [
+  {
+   "id": "oren",
+   "name": "Oren the traveler",
+   "x": 12,
+   "y": 19,
+   "cloak": "#4a5a7a",
+   "skin": "#d9a77c",
+   "quest": "mark_remembers",
+   "role": "Traveler",
+   "where": "Emberwell",
+   "bio": "A quiet traveler who notices your legacy before anyone else.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG traveler, weathered blue cloak, quiet expression, village square, warm daylight, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "georgy",
+   "name": "Georgy",
+   "x": 69,
+   "y": 20,
+   "cloak": "#5a5f4a",
+   "skin": "#d2a07c",
+   "mustache": true,
+   "quest": "georgy_arrives",
+   "lines": [
+    "The road to Saltby is open now. Follow it east. Eat something first."
+   ],
+   "role": "Disciplined traveler",
+   "where": "Wayfarers' Rest",
+   "bio": "Knows Jon, Alex and Lumen. Rewards preparation, and has strong opinions about breakfast.",
+   "likes": [
+    "sea_salt",
+    "grilled_mackerel"
+   ],
+   "tags": "solo character, original fantasy RPG mentor, thick mustache, olive travel coat, campfire, stylized 3D character render, detailed clothing, portrait composition"
+  },
+  {
+   "id": "bram",
+   "name": "Bram",
+   "x": 12,
+   "y": 30,
+   "cloak": "#6d4a2a",
+   "skin": "#c98e65",
+   "lines": [
+    "That brewery was my life for forty years. Sixty gold and it's yours.",
+    "Grain in, ale out, time does the rest. Keep the vats fed."
+   ],
+   "role": "Retired brewer",
+   "where": "Emberwell",
+   "bio": "Wants his old brewery to flourish under a new owner.",
+   "likes": [
+    "ale",
+    "grain"
+   ],
+   "tags": "solo character, original fantasy RPG retired brewer, brown apron, flour-dusted hands, brewery doorway, warm daylight, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "mara",
+   "name": "Mara",
+   "x": 23,
+   "y": 18,
+   "cloak": "#2f5d6b",
+   "skin": "#8d5a3b",
+   "lines": [
+    "Trees west and south, copper past the river. Bring me what you find.",
+    "Slimes leave gel behind. Smells awful. Sells fine."
+   ],
+   "role": "Merchant",
+   "where": "Emberwell",
+   "bio": "A practical merchant who tracks what your household actually needs.",
+   "likes": [
+    "ore",
+    "logs"
+   ],
+   "tags": "solo character, original fantasy RPG merchant, rust-red headscarf, layered merchant apron, many-pocketed belt, medieval market stall, warm daylight, stylized 3D character render, detailed clothing, portrait composition"
+  },
+  {
+   "id": "wren",
+   "name": "Wren Halloway",
+   "x": 95,
+   "y": 22,
+   "cloak": "#3f6b86",
+   "skin": "#c68e68",
+   "quest": "saltby_welcome",
+   "lines": [
+    "Mind the gulls. They steal from tourists and tax collectors alike."
+   ],
+   "role": "Former Wayfinders leader",
+   "where": "Saltby",
+   "bio": "Once led the Wayfinders. Haunted by an expedition into the Gloomwild that nobody will discuss.",
+   "likes": [
+    "sea_salt",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG explorer, faded blue coat, weathered map case, harbor plaza, overcast light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "jarek",
+   "name": "Jarek Tidewell",
+   "x": 84,
+   "y": 20,
+   "cloak": "#2f6b5d",
+   "skin": "#a9744f",
+   "lines": [
+    "Rope, tar, salt. If it floats or keeps things from rotting, I sell it.",
+    "Cairn's miners come through here for rope and salt."
+   ],
+   "role": "Ship chandler",
+   "where": "Saltby",
+   "bio": "Runs Saltby Market and sources nautical supplies for anyone who asks politely.",
+   "likes": [
+    "ore",
+    "sea_salt"
+   ],
+   "tags": "solo character, original fantasy RPG ship chandler, teal apron, coiled rope, harbor market, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "mina",
+   "name": "Mina Calderon",
+   "x": 90,
+   "y": 22,
+   "cloak": "#3f7a86",
+   "skin": "#b57a55",
+   "lines": [
+    "Mackerel in the morning, snapper when the tide is kind. Bring me what you catch.",
+    "Taverns pay well for fresh fish. I pay better."
+   ],
+   "role": "Fishmonger",
+   "where": "Saltby",
+   "bio": "Arranges deliveries of the day's catch to every tavern on the coast.",
+   "likes": [
+    "mackerel",
+    "snapper"
+   ],
+   "tags": "solo character, original fantasy RPG fishmonger, striped apron, rolled sleeves, fish market stall, morning light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "dot",
+   "name": "Dot",
+   "x": 102,
+   "y": 20,
+   "cloak": "#8a3f6b",
+   "skin": "#d9a77c",
+   "lines": [
+    "Chowder is on. If you smell burnt toast, that is the stove, not a quest.",
+    "Bring me fish and salt and I will cook it properly."
+   ],
+   "role": "Tavern keeper",
+   "where": "Saltby",
+   "bio": "Keeps The Briny Cup and its kitchen. A new draft character, not yet in the lore registry.",
+   "likes": [
+    "mackerel",
+    "sea_salt",
+    "ale"
+   ],
+   "proposed": true,
+   "tags": "solo character, original fantasy RPG tavern cook, plum dress, kitchen towel, seaside tavern, warm lamplight, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "hamish",
+   "name": "Hamish Craig",
+   "x": 116,
+   "y": 19,
+   "cloak": "#5a6f7a",
+   "skin": "#b98560",
+   "quest": "hamish_rod",
+   "lines": [
+    "The mackerel say the tide is good. Do not argue with the mackerel."
+   ],
+   "role": "Fisherman",
+   "where": "Saltby",
+   "bio": "An eccentric angler who insists his catches answer him.",
+   "likes": [
+    "mackerel",
+    "snapper"
+   ],
+   "tags": "solo character, original fantasy RPG fisherman, grey oilskin, battered hat, fishing rod, pier at dawn, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "pell",
+   "name": "Pell Marrow",
+   "x": 113,
+   "y": 23,
+   "cloak": "#4a7aa8",
+   "skin": "#caa07c",
+   "quest": "pell_mend",
+   "lines": [
+    "The fleet comes home when I tell the water to behave. Mostly."
+   ],
+   "role": "Harbor water mage",
+   "where": "Saltby",
+   "bio": "An unhurried mage who protects the fishing fleet.",
+   "likes": [
+    "sea_salt",
+    "shashlik"
+   ],
+   "tags": "solo character, original fantasy RPG water mage, pale blue robes, wave-patterned sash, harbor steps, soft sea light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "ines",
+   "name": "Ines Calloway",
+   "x": 99,
+   "y": 23,
+   "cloak": "#6b5a2f",
+   "skin": "#c59470",
+   "lines": [
+    "The Wayfinders chart roads other people fear. We take members who plan for the trip."
+   ],
+   "role": "Head of the Wayfinders",
+   "where": "Saltby",
+   "bio": "A resourceful explorer who sets strict standards for every expedition.",
+   "likes": [
+    "sea_salt",
+    "grilled_mackerel"
+   ],
+   "tags": "solo character, original fantasy RPG expedition leader, brown leather coat, rolled maps, lodge doorway, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "kaia",
+   "name": "Kaia Marlowe",
+   "x": 84,
+   "y": 32,
+   "weapon": "dual_blades",
+   "cloak": "#7a2f3f",
+   "skin": "#b6805c",
+   "lines": [
+    "Twin Fangs do not teach forms. We teach improvisation and loyalty. Come back with a blade. Jarek at the Tidewell Forge sells the blades."
+   ],
+   "role": "Head of the Twin Fangs",
+   "where": "Saltby",
+   "bio": "A former smuggler queen who now leads the dual blades guild.",
+   "likes": [
+    "ale",
+    "shashlik"
+   ],
+   "tags": "solo character, original fantasy RPG dual blade master, crimson coat, twin daggers, harbor alley, dusk light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "tamsin",
+   "name": "Tamsin Wells",
+   "x": 86,
+   "y": 24,
+   "cloak": "#3f4a6b",
+   "skin": "#d0a07c",
+   "lines": [
+    "Welcome to Saltby. Keep off the crates after dark. Smugglers hate witnesses.",
+    "I know every route they use. That is not the same as catching them."
+   ],
+   "role": "Harbor guard",
+   "where": "Saltby",
+   "bio": "A fast-talking guard who knows the smugglers' routines.",
+   "likes": [
+    "grilled_mackerel",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG harbor guard, navy tabard, short spear, quick grin, town gate, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "nils",
+   "name": "Nils Ottar",
+   "x": 115,
+   "y": 28,
+   "cloak": "#5a5a4a",
+   "skin": "#c28b66",
+   "lines": [
+    "Boat to almost anywhere, for a fee. Not today though. The rope is wet.",
+    "Ask me again once the sea charts are done."
+   ],
+   "role": "Ferryman",
+   "where": "Saltby",
+   "bio": "A businesslike boatman who will row almost anywhere for a fee.",
+   "likes": [
+    "ale",
+    "sea_salt"
+   ],
+   "tags": "solo character, original fantasy RPG ferryman, patched coat, oar over shoulder, wooden jetty, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "gideon",
+   "name": "Gideon Tolland",
+   "x": 20,
+   "y": 23,
+   "cloak": "#6a2f3a",
+   "skin": "#d2a07c",
+   "quest": "gideon_deed",
+   "rank": "Lord of Emberwell Vale",
+   "court": true,
+   "lines": [
+    "House Tolland holds the Frontier charter. A deed with my signature outranks a deed with a rumor."
+   ],
+   "role": "Lord of Emberwell Vale",
+   "where": "Emberwell",
+   "bio": "Holds the Frontier charter and signs every land deed in the Vale. His wife Fiona owns the land under the market.",
+   "likes": [
+    "ale",
+    "grain"
+   ],
+   "tags": "solo character, original fantasy RPG frontier lord, wine-red coat, charter seal on a cord, village square, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "bastien",
+   "name": "Bastien Rochefort",
+   "x": 107,
+   "y": 31,
+   "cloak": "#2f3f66",
+   "skin": "#c98e65",
+   "rank": "Independent landholder",
+   "court": true,
+   "lines": [
+    "Lots by the water, no charter, no questions. I only ask that you build something that floats in a flood."
+   ],
+   "role": "Harbor landholder",
+   "where": "Saltby",
+   "bio": "Holds a warehouse deed older than the current dock records. Sells lots to people who plan to stay.",
+   "likes": [
+    "sea_salt",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG harbor landholder, navy cape, russet beard, wax-sealed scroll, warehouse door, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "pip",
+   "name": "Pip Tolland",
+   "x": 116,
+   "y": 25,
+   "cloak": "#4a6a7a",
+   "skin": "#d9a77c",
+   "rank": "Baron (renounced)",
+   "court": true,
+   "lines": [
+    "Don't call me baron. The ring is on a cord because I couldn't throw it in the sea. I tried twice.",
+    "My family wants me back in the manor. The boat wants me back at dawn. I pick the boat."
+   ],
+   "role": "Former baron, fisher",
+   "where": "Saltby",
+   "bio": "Gave up his title to run a fishing boat. Does not get along with his family, House Tolland.",
+   "likes": [
+    "grilled_mackerel",
+    "sea_salt"
+   ],
+   "tags": "solo character, original fantasy RPG former baron turned fisher, salt-stained sailor sweater, old ring on a cord, fishing boat, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "ronan",
+   "name": "Ronan Blacktide",
+   "x": 92,
+   "y": 31,
+   "cloak": "#3f4f6a",
+   "skin": "#c2926c",
+   "lines": [
+    "Gulls low means weather inbound. Gulls high means gulls. That's all forty years taught me.",
+    "Red sky at night, fine. Red sky at morning, find a roof."
+   ],
+   "role": "Retired coastguard",
+   "where": "Saltby",
+   "bio": "Teaches weather signs from memory. Hear safe sailing advice from him.",
+   "likes": [
+    "ale",
+    "shashlik"
+   ],
+   "tags": "solo character, original fantasy RPG retired coastguard, faded naval coat, silver beard, barometer, harbor road, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "rafael",
+   "name": "Rafael Velaris",
+   "x": 114,
+   "y": 31,
+   "cloak": "#1f2a4a",
+   "skin": "#c9946a",
+   "rank": "Lord of House Velaris",
+   "court": true,
+   "lines": [
+    "I move a little pepper between Port Marisol and here. Entirely legal pepper.",
+    "If anyone from the Harbor Watch asks, I was admiring the tide."
+   ],
+   "role": "Smuggler lord",
+   "where": "Saltby",
+   "bio": "Cassian Velaris's cousin. Runs smuggling between Port Marisol and Saltby. Charming about it.",
+   "likes": [
+    "sea_salt",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG smuggler lord, midnight sailor coat, pearl ear stud, hidden pockets, shoreline at dusk, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "gorran",
+   "name": "Gorran Flint",
+   "x": 89,
+   "y": 60,
+   "cloak": "#6a6f72",
+   "skin": "#c4906a",
+   "quest": "cairn_brace",
+   "lines": [
+    "Quiet is good. Quiet means the beams are holding."
+   ],
+   "role": "Earth mage of the mines",
+   "where": "Cairn",
+   "bio": "Shores up tunnels with a touch. His best spells prevent disasters.",
+   "likes": [
+    "ore",
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG earth mage, stone-grey hood, copper gauntlets, angular staff, mine mouth, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "orrin",
+   "name": "Orrin Slate",
+   "x": 92,
+   "y": 59,
+   "cloak": "#5a5f66",
+   "skin": "#cf9c74",
+   "quest": "cairn_charter",
+   "lines": [
+    "Measure twice, set once, and thank the bridge."
+   ],
+   "role": "Head of the Stonebound",
+   "where": "Cairn",
+   "bio": "Built the bridge outside Emberwell. Practical builder who understands roads, houses and bridges.",
+   "likes": [
+    "stone",
+    "plank"
+   ],
+   "tags": "solo character, original fantasy RPG guild builder, grey mason vest, copper measuring tools, stone ring, town plaza, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "tova",
+   "name": "Tova Grimsdottir",
+   "x": 99,
+   "y": 58,
+   "weapon": "axe",
+   "cloak": "#8a3a2a",
+   "skin": "#d9a98a",
+   "quest": "cairn_axe",
+   "lines": [
+    "Swing from the hips and shout from the belly! Dane at the Deepfire Forge sells a proper axe."
+   ],
+   "role": "Head of the Red Axe",
+   "where": "Cairn",
+   "bio": "Felled a Gloomwild beast with one swing. Believes a tool can be a heroic weapon.",
+   "likes": [
+    "ale",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG axe guild leader, copper-red braid, charcoal miner armor, red-edged axe, plaza, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "edric",
+   "name": "Edric Stone",
+   "x": 95,
+   "y": 68,
+   "cloak": "#8a5a2a",
+   "skin": "#c28b66",
+   "lines": [
+    "Hammer's for the rock, lantern's for the dark. I only use the first on slimes.",
+    "Lower seams stay sealed. Don't ask me why. I don't know why, and that bothers me."
+   ],
+   "role": "Mine guard",
+   "where": "Cairn",
+   "bio": "Practical guard who repurposes mining equipment. Fights with a mining hammer.",
+   "likes": [
+    "honey",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG mine guard, copper miner's armor, squared hammer, lantern, mine gate, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "mags",
+   "name": "Mags Copperpot",
+   "x": 96,
+   "y": 63,
+   "cloak": "#b86a2a",
+   "skin": "#d2a07c",
+   "lines": [
+    "A hundred miners and one ladle. Sit down, eat, don't talk about the weather."
+   ],
+   "role": "Miners' cook",
+   "where": "Cairn",
+   "bio": "Feeds a hundred miners a day. Gruff, generous, never idle.",
+   "likes": [
+    "grain",
+    "sea_salt"
+   ],
+   "tags": "solo character, original fantasy RPG miners' cook, copper cooking apron, red kerchief, huge ladle, canteen steam, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "bo",
+   "name": "Bo Kettering",
+   "x": 92,
+   "y": 64,
+   "cloak": "#c9a02a",
+   "skin": "#d9b08a",
+   "lines": [
+    "The bees like the copper dust. Don't ask me why. Don't ask the bees either.",
+    "My honey cures hangovers. Don't tell Mags. She'd put it in the stew."
+   ],
+   "role": "Beekeeper",
+   "where": "Cairn",
+   "bio": "Gentle beekeeper. His amber honey is a local favorite.",
+   "likes": [
+    "grain",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG beekeeper, honey-yellow suit, mesh veil, bee-shaped pin, hives on a hillside, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "dane",
+   "name": "Dane Mercer",
+   "x": 88,
+   "y": 64,
+   "cloak": "#3a4a6a",
+   "skin": "#c4906a",
+   "lines": [
+    "Don't replace a pick that can be mended. That's how you end up buying forty picks."
+   ],
+   "role": "Tool repairer",
+   "where": "Cairn",
+   "bio": "Restores worn mining picks for apprentices at a fair price.",
+   "likes": [
+    "ore",
+    "logs"
+   ],
+   "tags": "solo character, original fantasy RPG tool repairer, copper goggles, soot-blue vest, leather roll, workshop bench, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "gunnar",
+   "name": "Gunnar Slatehand",
+   "x": 99,
+   "y": 64,
+   "cloak": "#6a6a62",
+   "skin": "#caa07c",
+   "lines": [
+    "Every name on the wall was somebody's shift partner. I only carve what I'm told."
+   ],
+   "role": "Stone sculptor",
+   "where": "Cairn",
+   "bio": "Independent sculptor who carves memorials for ordinary miners.",
+   "likes": [
+    "stone",
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG stone sculptor, grey wool cap, ochre vest, stone mallet, memorial wall, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "esther",
+   "name": "Esther Flint",
+   "x": 85,
+   "y": 63,
+   "cloak": "#5a4a6a",
+   "skin": "#d6b08c",
+   "quest": "cairn_seam",
+   "lines": [
+    "Everything I know is in the tube. I just can't read it the way I used to."
+   ],
+   "role": "Retired mine surveyor",
+   "where": "Cairn",
+   "bio": "Remembers a sealed copper seam. Gorran Flint's relative, though neither will say how close.",
+   "likes": [
+    "honey",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG retired mine surveyor, grey braid, copper spectacles, map tube, plaza bench, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "idris",
+   "name": "Idris Sahrani",
+   "x": 102,
+   "y": 64,
+   "cloak": "#2f4a7a",
+   "skin": "#c28b66",
+   "rank": "Prince of Lyceria",
+   "court": true,
+   "visiting": true,
+   "lines": [
+    "Copper conducts better than gold, if you can believe my father. He can't.",
+    "I came for the ore and stayed for Mags's stew. The Stonebound let me tinker in a corner of the Yard."
+   ],
+   "role": "Prince, tinkerer",
+   "where": "Cairn",
+   "bio": "A Lyceria prince who ran off to Voltgard to tinker. Visiting Cairn for copper; his father calls his machines toys. Placement in Cairn is canon-draft.",
+   "likes": [
+    "ore",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG tinkerer prince, oil-stained vest, brass goggles, blue scarf, workshop corner, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "maribel",
+   "name": "Maribel Riddim",
+   "x": 153,
+   "y": 57,
+   "cloak": "#c9402a",
+   "skin": "#c58a62",
+   "lines": [
+    "Ska is the sound of everybody being allowed to be late, together.",
+    "Clap on the upbeat, friend. The downbeat is for people who already know where they are going.",
+    "The guild has one rule: if the floor is not shaking, play it again.",
+    "I learned the horn from a gull. Do not tell my mother. She taught me the horn."
+   ],
+   "role": "Head of the Ska Bard Guild",
+   "where": "Port Marisol",
+   "bio": "A warm, patient horn player who runs Riddim Hall. A new draft character, not yet in the lore registry.",
+   "likes": [
+    "mead",
+    "honey_tea"
+   ],
+   "proposed": true,
+   "tags": "solo character, original fantasy RPG bard, head of the ska bard guild, island setting, warm light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "sunny",
+   "name": "Sunny Pellegrin",
+   "x": 149,
+   "y": 14,
+   "cloak": "#d9a933",
+   "skin": "#d8a47c",
+   "lines": [
+    "Welcome to the bandstand! The acoustics are the sea. It never complains.",
+    "Three chords and a bright mood, that is all a song needs. I add the third chord on Thursdays.",
+    "I once played to a pod of dolphins. They requested a ballad. Tough crowd.",
+    "If a tune gets stuck in your head, hum it to a gull. They take it away. Something about taxes."
+   ],
+   "role": "Bard",
+   "where": "Isla Brisa",
+   "bio": "A bright, fast ukulele player who treats every gull as a fan. A new draft character.",
+   "likes": [
+    "salt_lemonade",
+    "mackerel"
+   ],
+   "proposed": true,
+   "tags": "solo character, original fantasy RPG bard, bard, island setting, warm light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "tobias",
+   "name": "Tobias Brine",
+   "x": 174,
+   "y": 30,
+   "cloak": "#5a6a5a",
+   "skin": "#c08e68",
+   "lines": [
+    "Quiet night. Good. That means the sea is thinking.",
+    "I play the accordion for the fish. They never clap, but they never leave either.",
+    "Sing low, sail slow, and never whistle near the cave. That is a song and a warning.",
+    "Come back after dark if you want the good songs. The bad ones I play in daylight."
+   ],
+   "role": "Hermit bard",
+   "where": "Cayo Coral",
+   "bio": "A gruff accordion player who only plays after dark. A new draft character.",
+   "likes": [
+    "snapper_stew",
+    "ale"
+   ],
+   "proposed": true,
+   "tags": "solo character, original fantasy RPG bard, hermit bard, island setting, warm light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "lupe",
+   "name": "Lupe Mareo",
+   "x": 148,
+   "y": 58,
+   "cloak": "#8a3f6b",
+   "skin": "#c9946e",
+   "lines": [
+    "Darling, you carry yourself like a person who owes me a dance.",
+    "Washboards are the finest instruments ever invented. You can do laundry between verses.",
+    "I never play the same song twice. I play the same song every time, with different hats.",
+    "Tip the bard, tip the bard. Not me, I do not need it. Tip the bard, yes, me."
+   ],
+   "role": "Washboard bard",
+   "where": "Port Marisol",
+   "bio": "A flirty, swingy washboard player with the best hats on the islands. A new draft character.",
+   "likes": [
+    "cider",
+    "grilled_mackerel"
+   ],
+   "proposed": true,
+   "tags": "solo character, original fantasy RPG bard, washboard bard, island setting, warm light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "quill",
+   "name": "Quill Anders",
+   "x": 155,
+   "y": 13,
+   "cloak": "#4a6a7a",
+   "skin": "#e0b894",
+   "lines": [
+    "Oh! Hello. Sorry. I will be quiet. I mean, I will play. Sorry.",
+    "The flute has a nice shy voice. It says what I cannot. Mostly 'ahem.'",
+    "Please do not clap too loud. The gulls will think it is a storm.",
+    "I practice in the lagoon. The mermaids hum along. They are very polite about my mistakes."
+   ],
+   "role": "Shy bard",
+   "where": "Isla Brisa",
+   "bio": "A nervous flute player who apologizes before every song. A new draft character.",
+   "likes": [
+    "honey",
+    "honey_tea"
+   ],
+   "proposed": true,
+   "tags": "solo character, original fantasy RPG bard, shy bard, island setting, warm light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "dasha",
+   "name": "Dasha Vell",
+   "x": 142,
+   "y": 57,
+   "cloak": "#6a2f3a",
+   "skin": "#b8825e",
+   "lines": [
+    "BOOM. That was my hello. Do you want the long hello?",
+    "If you hear a drum from the other side of the sea, that was me, and I meant it.",
+    "I named my loudest drum Kraken. When I play it, the real one gets nervous. Probably.",
+    "Rhythm is just bravery with a count. Count with me. One. Two. THREE!"
+   ],
+   "role": "Drummer bard",
+   "where": "Port Marisol",
+   "bio": "A thundering, fearless drummer. A new draft character.",
+   "likes": [
+    "ale",
+    "miners_stew"
+   ],
+   "proposed": true,
+   "tags": "solo character, original fantasy RPG bard, drummer bard, island setting, warm light, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "brightwater",
+   "name": "Dr. Ignatius Brightwater",
+   "x": 103,
+   "y": 96,
+   "cloak": "#e4e0cf",
+   "skin": "#d9b08a",
+   "mustache": true,
+   "proposed": true,
+   "lines": [
+    "Welcome to the Outpost. We study the Gloomwild, and so far our only finding is that it is angry.",
+    "The spore haze thins on the roads and in the camps. A Filter Mask thins it everywhere else. I have measured. Twice.",
+    "Calla keeps people alive and Odessa keeps the monsters honest. I keep the notes. Mostly I keep losing the notes.",
+    "Rule one of fieldwork: never feed the pixy. Rule two: see rule one.",
+    "If you want to travel with one of my researchers, ask her. I will complain, but quietly, and for a short time.",
+    "The jungle gets worse the deeper you go. The Deep Rot is the part with the dark floor. I do not recommend it. I go every Tuesday."
+   ],
+   "role": "Field scientist",
+   "where": "The Gloomwild",
+   "bio": "Runs the Research Outpost, a hammock hut on the edge of the Gloomwild. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG field scientist, round spectacles, cream coat with many pockets, jungle research hut, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "calla",
+   "name": "Calla Ferreira",
+   "x": 101,
+   "y": 92,
+   "cloak": "#4f8f7a",
+   "skin": "#c58a64",
+   "proposed": true,
+   "lines": [
+    "I am the medical researcher here. Spore sickness, mostly. Also bites. Also, once, a very confused pixy.",
+    "If you are hurt, I can walk with you. The doctor will survive a few days without me. The notes will not."
+   ],
+   "role": "Medical researcher",
+   "where": "The Gloomwild",
+   "bio": "Studies spore sickness and jungle remedies. Can travel with you as a medic. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea",
+    "grilled_mackerel"
+   ],
+   "tags": "solo character, original fantasy RPG field medic, green satchel of herbs, braided dark hair, calm smile, jungle hut, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "odessa",
+   "name": "Odessa Lowell",
+   "x": 109,
+   "y": 96,
+   "cloak": "#8a6a3a",
+   "skin": "#e0b894",
+   "proposed": true,
+   "lines": [
+    "Animal and mob research. I sketch them, I time them, and I try very hard not to become the sample.",
+    "Every beast out there has a tell. The wolf's howl, the spider's web, the bear's, well, the bear's bear. I can show you if you bring me along."
+   ],
+   "role": "Animal and mob researcher",
+   "where": "The Gloomwild",
+   "bio": "Studies the beasts of the Gloomwild from a safe distance, mostly. Can travel with you as a slingshot scout. DRAFT character, not yet reviewed.",
+   "likes": [
+    "ale",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG beast researcher, leather field vest, sketchbook, slingshot, short copper hair, jungle hut, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "fern",
+   "name": "Fern Delacroix",
+   "x": 99,
+   "y": 128,
+   "cloak": "#5f8a4a",
+   "skin": "#b9805a",
+   "proposed": true,
+   "lines": [
+    "Hey, friend. Sit. The spring is warm and nobody here is in a hurry.",
+    "I grow leaf that closes wounds. Deep in the Rot, close to the Gate road. Best soil in the world, worst neighbours.",
+    "The Gate road? Keep walking south along the winding stone. Past my hut, past the dark floor, and it climbs to a big gate. That is the way to Kingdom 1.",
+    "You can only reach the road by staying on it. Do not stray into the dark floor without a mask, friend. It will not be gentle.",
+    "Heard the monkeys stole a researcher's hat last week. I did not see anything. I was asleep. In the hammock."
+   ],
+   "role": "Herbalist",
+   "where": "The Gloomwild",
+   "bio": "Grows medical plants deep in the Gloomwild, close to the road toward Kingdom 1. Takes investors. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG herbalist, relaxed posture, straw hat, vine-wrapped sleeves, hammock hut with torches, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "voss",
+   "name": "Captain Marguerite Voss",
+   "x": 98,
+   "y": 166,
+   "cloak": "#4a5a7a",
+   "skin": "#c58a64",
+   "proposed": true,
+   "lines": [
+    "The gate is shut until the kingdom beyond says otherwise. To be continued, as the scribes put it.",
+    "Anyone who reaches this gateway by the Gate road or the river earns a seat at my fire. Few do it twice.",
+    "The Rot Mother sits in her hollow deep in the jungle. Nobody makes her leave. Some people make her sleep."
+   ],
+   "role": "Gate captain",
+   "where": "Aldermark Gateway",
+   "bio": "Holds the gateway while Aldermark's gate stays closed. DRAFT character, not yet reviewed.",
+   "likes": [
+    "ale",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG gate captain, grey plate with a blue cloak, weathered face, stone gateway, stylized 3D character render, portrait composition",
+   "stages": [
+    {
+     "unless": [
+      "crestAsked"
+     ],
+     "set": [
+      "crestAsked"
+     ],
+     "toast": "Find Naomi Frost, the notary.",
+     "log": "Captain Voss asked you to register your crest",
+     "lines": [
+      "Aldermark is the kingdom where crests began, and the king enforces crest law himself. Nobody walks through that gate with an unregistered house.",
+      "It costs nothing. Naomi Frost keeps the rolls here on the plaza. Show her your crest, then come back to me.",
+      "The Rot Mother is another matter entirely. She is optional, and so is everything else I would like to tell you."
+     ]
+    },
+    {
+     "if": [
+      "crestAsked"
+     ],
+     "unless": [
+      "crestFiled"
+     ],
+     "lines": [
+      "Naomi Frost, the notary. She is on the plaza near the lantern posts. Your crest has to be on her rolls before I can open the gate."
+     ]
+    },
+    {
+     "if": [
+      "crestFiled"
+     ],
+     "unless": [
+      "aldermarkOpen"
+     ],
+     "set": [
+      "aldermarkOpen"
+     ],
+     "gold": 25,
+     "toast": "The gate is open! +25 gold",
+     "log": "The Aldermark Gate opened for House {house}",
+     "lines": [
+      "Naomi sent word. House {house} is on the rolls, with that {charge} on the shield. Good.",
+      "Here is a travel purse from the gate fund, twenty five gold, so you do not arrive as a beggar.",
+      "The gate is open. The king's road runs south to Fort Dunmore, and from there to the rest of Aldermark. Walk it well."
+     ]
+    },
+    {
+     "if": [
+      "aldermarkOpen"
+     ],
+     "lines": [
+      "The gate is open to you now. Fort Dunmore is a short walk south, and Warden Isaura will not let you go hungry.",
+      "Come back if you ever need a captain's advice. I give it slowly, and for free."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hob",
+   "name": "Hob Tallowick",
+   "x": 89,
+   "y": 163,
+   "cloak": "#8a5a2f",
+   "skin": "#d9b08a",
+   "mustache": true,
+   "proposed": true,
+   "lines": [
+    "The Last Lantern never closes. It just gets quieter.",
+    "Soup is free if you can tell me the name of one jungle plant that did not try to bite you. I have not paid out in a year.",
+    "I keep a lantern lit in the window for the people still in the Rot. Some nights it even helps."
+   ],
+   "role": "Innkeeper",
+   "where": "Aldermark Gateway",
+   "bio": "Keeps the Last Lantern inn at the gateway. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG innkeeper, round and warm, apron over a brown tunic, lantern, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "wren_ashdown",
+   "name": "Wren Ashdown",
+   "x": 106,
+   "y": 163,
+   "cloak": "#6a7a8a",
+   "skin": "#e0b894",
+   "proposed": true,
+   "lines": [
+    "Rot-weave holds up against the spores, but nothing holds up against Fern's hammock. I have tested both.",
+    "A Filter Mask, a Spore Charm and a coat. That is the whole kit. The rest is nerve.",
+    "Bring me the best jungle fibre you find and I will tell you what it is worth. Probably more than you think."
+   ],
+   "role": "Armorer",
+   "where": "Aldermark Gateway",
+   "bio": "Runs the Gatehouse Armory. DRAFT character, not yet reviewed.",
+   "likes": [
+    "ale",
+    "grilled_mackerel"
+   ],
+   "tags": "solo character, original fantasy RPG armorer, short braided hair, leather apron, sewing awl, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "pim",
+   "name": "Pim Harrow",
+   "x": 94,
+   "y": 168,
+   "cloak": "#7a6a4a",
+   "skin": "#c9996e",
+   "proposed": true,
+   "lines": [
+    "Fifteen gold at the river toll, good for four hours. I know, I used to collect it. Now I just complain about it.",
+    "The river runs from the sea to this very dock. Slower than the road, safer than the Rot. I picked it myself.",
+    "Tip for sailors: the toll booth is the line of lamps where the cliffs open. Pay up or turn back, that is the whole rule."
+   ],
+   "role": "Retired toll keeper",
+   "where": "Aldermark Gateway",
+   "bio": "Used to collect the river toll and now only complains about it. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG retired toll keeper, grey beard, patched coat, coin purse, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "naomi",
+   "name": "Naomi Frost",
+   "x": 102,
+   "y": 162,
+   "cloak": "#6a7a8a",
+   "skin": "#e0b99a",
+   "lines": [
+    "I record small land transfers in plain language. Ask me again when the Captain sends you."
+   ],
+   "stages": [
+    {
+     "if": [
+      "crestAsked"
+     ],
+     "unless": [
+      "crestFiled"
+     ],
+     "set": [
+      "crestFiled"
+     ],
+     "toast": "Crest filed. Back to Captain Voss.",
+     "log": "Naomi Frost filed House {house} on the Aldermark rolls",
+     "lines": [
+      "So you are House {house}. Let me see the shield. A {charge}, drawn clearly. That will be easy to read in a record.",
+      "There. Your house is on the rolls, in plain words and in ink. Nobody can say you did not register.",
+      "Take that to Captain Voss. She has been waiting to open that gate for a long time."
+     ]
+    },
+    {
+     "if": [
+      "crestFiled"
+     ],
+     "lines": [
+      "Your entry is safe. If you ever buy land in Aldermark, I will be the one who writes it down."
+     ]
+    }
+   ],
+   "role": "Notary and estate mediator",
+   "where": "Aldermark Gateway",
+   "bio": "Posted at the gateway to file travellers' crests on the Aldermark rolls (v0.12). Registry person.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG notary, ink-stained fingers, grey wool coat, ledger under arm, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "isaura",
+   "name": "Warden Isaura Dunmore",
+   "x": 96,
+   "y": 212,
+   "cloak": "#5a6a58",
+   "skin": "#d8b090",
+   "proposed": true,
+   "lines": [
+    "Fort Dunmore has not been surprised in two hundred years. We do not sleep long enough to be surprised.",
+    "The Dunmore curse keeps us awake. The fort is very well maintained.",
+    "Go on, look around. The inn keeps a bed for anyone who does sleep."
+   ],
+   "role": "Border warden",
+   "where": "Fort Dunmore",
+   "bio": "Warden of Fort Dunmore for House Dunmore, who sleep little. DRAFT character, not yet reviewed.",
+   "likes": [
+    "ale",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG border warden, grey tower on green tabard, tired eyes, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "odo",
+   "name": "Odo Brightwick",
+   "x": 86,
+   "y": 207,
+   "cloak": "#8a6a3f",
+   "skin": "#dcb48c",
+   "mustache": true,
+   "proposed": true,
+   "lines": [
+    "The Sleepless Hearth is open at every hour. The wardens made sure of it.",
+    "Half my guests are Dunmores who cannot sleep and the other half are travellers who cannot stop talking about it.",
+    "Stew is hot, the beds are soft, and the lanterns do not go out."
+   ],
+   "role": "Innkeeper",
+   "where": "Fort Dunmore",
+   "bio": "Keeps the Sleepless Hearth at Fort Dunmore. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG innkeeper, warm, apron, lantern, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "ysolde",
+   "name": "Ysolde Cray",
+   "x": 114,
+   "y": 207,
+   "cloak": "#4a4a55",
+   "skin": "#c58a64",
+   "proposed": true,
+   "lines": [
+    "Fort steel, honest iron. The wardens carry it for two hundred years if you oil it.",
+    "I forge for people who never sleep, so I never get a quiet hour either.",
+    "Bring me coin and I will make you a coat that turns an arrow."
+   ],
+   "role": "Blacksmith",
+   "where": "Fort Dunmore",
+   "bio": "Smith at Dunmore Forge. DRAFT character, not yet reviewed.",
+   "likes": [
+    "ale",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG blacksmith, soot, leather apron, strong arms, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "dorian",
+   "name": "Dorian Greyhaven",
+   "x": 94,
+   "y": 203,
+   "cloak": "#6a6f5a",
+   "skin": "#d5ad8a",
+   "lines": [
+    "I held the border for thirty years, and now I hold a small bridge estate and a better view of it.",
+    "The great houses squabble. The border folk just want the roads kept open.",
+    "If you register a crest, you have already done the hard part. The rest is just manners."
+   ],
+   "role": "Retired border captain and minor lord",
+   "where": "Fort Dunmore",
+   "bio": "Holds a small bridge estate outside the great houses. Registry person.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG retired captain, grey beard, plain green coat, stylized 3D character render, portrait composition",
+   "stages": [
+    {
+     "if": [
+      "letterDelivered"
+     ],
+     "unless": [
+      "storyAsked"
+     ],
+     "set": [
+      "storyAsked"
+     ],
+     "toast": "Bryony wants honey tea and a story.",
+     "log": "Dorian Greyhaven told House {house} about a lost house",
+     "lines": [
+      "You are helping the Archive? Then you will want to meet Bryony Ashcombe. She collects stories of lost houses.",
+      "I know one. A bridge house, the Greywells, who vanished the winter the river froze. Ask Bryony, she will want it.",
+      "She is partial to honey tea. A pot of it will get you a long conversation."
+     ]
+    },
+    {
+     "if": [
+      "storyAsked"
+     ],
+     "unless": [
+      "storyTold"
+     ],
+     "lines": [
+      "Bryony Ashcombe, by the Archive. Bring her a honey tea and tell her about the Greywells."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nessa",
+   "name": "Nessa Windmere",
+   "x": 105,
+   "y": 200,
+   "cloak": "#6a5a8a",
+   "skin": "#e0b99a",
+   "lines": [
+    "I carry sealed letters and I do not take sides. That is the whole business.",
+    "Roads are quiet this season. Letters are not.",
+    "If you ever need a message carried, ask. I do not read them. Much."
+   ],
+   "role": "Independent courier",
+   "where": "Fort Dunmore",
+   "bio": "Carries sealed letters across Aldermark without taking sides. Registry person.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG courier, satchel, windswept coat, stylized 3D character render, portrait composition",
+   "stages": [
+    {
+     "if": [
+      "archiveRead"
+     ],
+     "unless": [
+      "letterTaken"
+     ],
+     "set": [
+      "letterTaken"
+     ],
+     "toast": "Got a sealed letter for the Archive.",
+     "log": "Nessa Windmere gave House {house} a sealed letter for the Alder Archive",
+     "lines": [
+      "Oh good, you have been to the Archive. I have a sealed letter for Imogen Ashcombe, and my feet hurt.",
+      "Take it west along the cross road. I do not read them. Much. She is the archivist, you cannot miss her."
+     ]
+    },
+    {
+     "if": [
+      "letterTaken"
+     ],
+     "unless": [
+      "letterDelivered"
+     ],
+     "lines": [
+      "The letter is for Imogen at the Alder Archive, west along the cross road. Nobody else, please."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "benedict",
+   "name": "Benedict Ashcombe",
+   "x": 70,
+   "y": 207,
+   "cloak": "#6a7aa0",
+   "skin": "#d8b090",
+   "lines": [
+    "The Archive keeps every crest ever made. Ask me again whenever you like."
+   ],
+   "stages": [
+    {
+     "if": [
+      "archiveRead",
+      "kingMet"
+     ],
+     "unless": [
+      "ashcombeDone"
+     ],
+     "minStanding": 10,
+     "has": {
+      "logs": 2
+     },
+     "take": {
+      "logs": 2
+     },
+     "set": [
+      "ashcombeDone"
+     ],
+     "gold": 60,
+     "standing": 5,
+     "toast": "Paper for the Archive delivered. +60 gold, +5 standing",
+     "log": "House {house} brought logs for the Alder Archive's paper",
+     "lines": [
+      "Two good logs. The press upstairs will turn them into paper by the week's end, and the rolls will not run out.",
+      "House Ashcombe is honest about two things: records and gratitude. You have earned both."
+     ]
+    },
+    {
+     "unless": [
+      "archiveRead"
+     ],
+     "set": [
+      "archiveRead"
+     ],
+     "gold": 20,
+     "standing": 5,
+     "history": true,
+     "toast": "Archive read: +5 standing",
+     "log": "The Alder Archive read the history of House {house}",
+     "lines": [
+      "Welcome to the Alder Archive. I am Benedict Ashcombe, head of the Archive and, I am told, the only man in Aldermark who enjoys paperwork.",
+      "House {house}. Yes, you registered at the gate, and the rolls have already been copied here. Let me read you what they say."
+     ]
+    },
+    {
+     "if": [
+      "archiveRead"
+     ],
+     "unless": [
+      "storyTold"
+     ],
+     "lines": [
+      "I can read your crest again whenever you like. If you want work, Nessa Windmere at Fort Dunmore has a letter for my sister Imogen, and Bryony is collecting stories.",
+      "Do those, and I will think of you kindly. The Archive thinks kindly of very few."
+     ]
+    },
+    {
+     "if": [
+      "storyTold"
+     ],
+     "unless": [
+      "archiveDone"
+     ],
+     "set": [
+      "archiveDone"
+     ],
+     "gold": 40,
+     "standing": 10,
+     "toast": "Trusted by Ashcombe: +10 standing, +40 gold",
+     "log": "House {house} earned the trust of House Ashcombe",
+     "lines": [
+      "A letter delivered and a lost house recovered. Imogen and Bryony have both told me. That is the whole job, and you did it without being asked twice.",
+      "House Ashcombe trusts your name. That is a small thing in the capital, but it is an old thing, and it does not wear out.",
+      "Take this for your trouble. The capital will open to you later; that road is still to be continued."
+     ]
+    },
+    {
+     "if": [
+      "archiveDone"
+     ],
+     "history": true,
+     "lines": [
+      "You are always welcome here. Let me read the rolls to you again."
+     ]
+    }
+   ],
+   "role": "Head of the Alder Archive",
+   "where": "The Alder Archive",
+   "bio": "Honest; can trace any crest's history. Registry person.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG archivist, white tree on blue tabard, spectacles, ledger, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "imogen",
+   "name": "Imogen Ashcombe",
+   "x": 63,
+   "y": 207,
+   "cloak": "#7a8ab0",
+   "skin": "#e0b99a",
+   "lines": [
+    "I file things. It is more exciting than it sounds, mostly because of the letters."
+   ],
+   "stages": [
+    {
+     "if": [
+      "letterDelivered"
+     ],
+     "unless": [
+      "romanced",
+      "imogenRomance"
+     ],
+     "minAffection": 50,
+     "has": {
+      "honey_tea": 1
+     },
+     "take": {
+      "honey_tea": 1
+     },
+     "set": [
+      "romanced",
+      "imogenRomance"
+     ],
+     "bond": "romance",
+     "xp": {
+      "romance": 60
+     },
+     "toast": "You and Imogen are courting. Romance bond made.",
+     "log": "House {house} and Imogen Ashcombe began courting (DRAFT story)",
+     "lines": [
+      "Honey tea, in the Archive, where it is strictly forbidden near the shelves. Of course you did.",
+      "I keep a drawer of letters I never sent. I would like to write you one that I do.",
+      "Courting, then. Quietly. Between the shelves."
+     ]
+    },
+    {
+     "if": [
+      "letterTaken"
+     ],
+     "unless": [
+      "letterDelivered"
+     ],
+     "set": [
+      "letterDelivered"
+     ],
+     "gold": 25,
+     "standing": 5,
+     "toast": "Letter delivered: +5 standing, +25 gold",
+     "log": "House {house} delivered a sealed letter to the Alder Archive",
+     "lines": [
+      "A sealed letter from Nessa. You carried it all the way here without opening it? You will go far in Aldermark.",
+      "Here is a purse for the walk. And a tip: Dorian Greyhaven, at the fort, has a story the Archive has been missing."
+     ]
+    },
+    {
+     "if": [
+      "letterDelivered"
+     ],
+     "lines": [
+      "Thank you again for the letter. The Archive is a very quiet place, and a delivered letter is the loudest thing that happens all week."
+     ]
+    }
+   ],
+   "role": "Archivist",
+   "where": "The Alder Archive",
+   "bio": "Honest; has a romance arc later. Registry person.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG archivist, young, ink-stained cuffs, braid, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "bryony",
+   "name": "Bryony Ashcombe",
+   "x": 74,
+   "y": 208,
+   "cloak": "#6a8a8a",
+   "skin": "#d8b090",
+   "lines": [
+    "I collect stories of lost houses. They are the best ones, because nobody is left to argue."
+   ],
+   "stages": [
+    {
+     "if": [
+      "storyAsked"
+     ],
+     "unless": [
+      "storyTold"
+     ],
+     "has": {
+      "honey_tea": 1
+     },
+     "take": {
+      "honey_tea": 1
+     },
+     "set": [
+      "storyTold"
+     ],
+     "toast": "Told the story of the Greywells.",
+     "log": "House {house} told Bryony Ashcombe about the lost Greywells",
+     "lines": [
+      "Honey tea? Oh, you have no idea how much I wanted one. Sit. Tell me about the Greywells.",
+      "A bridge house that vanished the winter the river froze. And Dorian told you? He never tells me anything. I will write it all down.",
+      "Take that back to my cousin Benedict. He will understand what it is worth."
+     ]
+    },
+    {
+     "if": [
+      "storyAsked"
+     ],
+     "unless": [
+      "storyTold"
+     ],
+     "lines": [
+      "Dorian says you have a story about a lost house. I would love to hear it. Bring me a honey tea first, and then I have all afternoon."
+     ]
+    },
+    {
+     "if": [
+      "storyTold"
+     ],
+     "lines": [
+      "The Greywells, in my book now. Every lost house I find makes the rolls a little more honest."
+     ]
+    }
+   ],
+   "role": "Story-collector",
+   "where": "The Alder Archive",
+   "bio": "Imogen's sister, collects stories of lost houses. Registry person.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG story collector, shawl, satchel of notebooks, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "aldric",
+   "name": "King Aldric Valcrest",
+   "x": 104,
+   "y": 268,
+   "cloak": "#6a4a8a",
+   "skin": "#d5ad8a",
+   "mustache": true,
+   "lines": [
+    "The Marches speak well of very few. Come back when they speak well of you."
+   ],
+   "stages": [
+    {
+     "if": [
+      "oathWarded"
+     ],
+     "unless": [
+      "knighted"
+     ],
+     "set": [
+      "knighted"
+     ],
+     "gold": 100,
+     "standing": 10,
+     "weapon": "oathkeeper_blade",
+     "toast": "Knighted! Knight of the Oath",
+     "log": "King Aldric knighted House {house} as a Knight of the Oath",
+     "lines": [
+      "The Order says you have stood the drill, won against Odette Laine and taken the oath ward. I have not seen a House do that in one season.",
+      "Kneel. By the oath of the Order and the law of the crest, I name House {house} a Knight of the Oath.",
+      "Take this blade. It is not made to be admired. It is made to keep the people behind you standing. Rise, and walk well in Aldermark."
+     ]
+    },
+    {
+     "minStanding": 10,
+     "unless": [
+      "kingMet"
+     ],
+     "set": [
+      "kingMet"
+     ],
+     "standing": 5,
+     "toast": "Audience granted: +5 standing",
+     "log": "King Aldric Valcrest received House {house} in Kingsreach",
+     "lines": [
+      "So you are House {house}. Captain Voss sent word, the Archive sent word, and the Marches sent more word than I have heard about anyone since my own coronation.",
+      "I enforce crest law myself. A crest is a promise, and an honest one is worth more than a castle. Yours is on the rolls, and I have read what is written there.",
+      "Kingsreach is open to you. The market is fair, the inn is good, and plots of land are for sale to those the Marches trust. Titles and knighthood come later, in my own time, and in person."
+     ]
+    },
+    {
+     "unless": [
+      "kingMet"
+     ],
+     "lines": [
+      "The king receives those the Marches speak well of. Help the Archive and the people of Fort Dunmore, then come back."
+     ]
+    },
+    {
+     "if": [
+      "kingMet"
+     ],
+     "lines": [
+      "Walk well in Aldermark, House {house}. Knighthood is a long road, and the Order of the Oath will tell you when it begins.",
+      "If you want land, ask at the market. Land is the oldest crest of all."
+     ]
+    }
+   ],
+   "role": "King of Aldermark",
+   "where": "Kingsreach",
+   "bio": "Old, proud king who enforces crest law; grants knighthoods and land titles in person. Registry person.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG old proud king, grey beard, purple and gold robe, simple crown, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "elinor",
+   "name": "Elinor Valcrest",
+   "x": 114,
+   "y": 268,
+   "cloak": "#8a5a8a",
+   "skin": "#e0b99a",
+   "lines": [
+    "I run the court and its marriages, which is another way of saying I run its gossip.",
+    "Walk the square. Be seen. The court notices those who are seen and cannot decide whether to like it.",
+    "Come back later. There are doors in this city that open to people who stay."
+   ],
+   "role": "Runs the court and its marriages",
+   "where": "Kingsreach",
+   "bio": "Gateway to kinship and romance arcs in Aldermark (later). Registry person.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG court lady, elegant gown, sharp eyes, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "cedric",
+   "name": "Cedric Valcrest",
+   "x": 118,
+   "y": 258,
+   "cloak": "#7a4a5a",
+   "skin": "#d8b090",
+   "lines": [
+    "I have never lost a duel, and I will tell you so within a minute of meeting you. It is a character flaw.",
+    "The Silver Edge trains the best swords in the seven kingdoms. I trained there. I won there. Obviously.",
+    "If you are going to be knighted, learn to lose gracefully first. I never have, so I cannot teach it."
+   ],
+   "role": "Heir and tournament champion",
+   "where": "Kingsreach",
+   "bio": "Has never lost a duel, and it shows. Registry person.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG heir knight, polished armor, confident, stylized 3D character render, portrait composition",
+   "rescueGiver": "thessaly_ravelle"
+  },
+  {
+   "id": "rennick",
+   "name": "Tobias Rennick",
+   "x": 99,
+   "y": 247,
+   "cloak": "#8a4a3a",
+   "skin": "#dcb48c",
+   "proposed": true,
+   "lines": [
+    "The Crowned Stag has fed three kings and one very large dog. The dog was easier.",
+    "Hot stew, soft beds, and nobody asks where you came from. That is the whole business model.",
+    "If a noble tips well, they are not a Morrow. The Morrows tip with information."
+   ],
+   "role": "Innkeeper",
+   "where": "Kingsreach",
+   "bio": "Keeps the Crowned Stag in Kingsreach. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG innkeeper, big, laughing, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "hartley",
+   "name": "Gwen Hartley",
+   "x": 124,
+   "y": 247,
+   "cloak": "#4a4a5a",
+   "skin": "#c58a64",
+   "proposed": true,
+   "lines": [
+    "Oathbound steel. Every blade here is made for someone who swore something.",
+    "I do not make ceremonial swords. I make swords that survive ceremonies, which is harder.",
+    "Armor for the knights, a good coat for travellers. Both are priced fairly."
+   ],
+   "role": "Blacksmith",
+   "where": "Kingsreach",
+   "bio": "Smith at the Oathbound Smithy. DRAFT character, not yet reviewed.",
+   "likes": [
+    "ale",
+    "miners_stew"
+   ],
+   "tags": "solo character, original fantasy RPG blacksmith, strong, scarred forearms, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "corin",
+   "name": "Corin Vale",
+   "x": 101,
+   "y": 259,
+   "cloak": "#6a7a4a",
+   "skin": "#dcb48c",
+   "proposed": true,
+   "lines": [
+    "The Royal Market buys honey, logs, grain, gel and good stories. Mostly honey.",
+    "Prices are posted by the crown. I do not set them, and I will happily blame the king if you complain.",
+    "Land? That is a different counter. Ask at the signposts around the square."
+   ],
+   "role": "Market keeper",
+   "where": "Kingsreach",
+   "bio": "Runs the Royal Market. DRAFT character, not yet reviewed.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG market keeper, striped apron, scales, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "galen",
+   "name": "Galen Ashford",
+   "x": 72,
+   "y": 276,
+   "cloak": "#5a6a8a",
+   "skin": "#d5ad8a",
+   "lines": [
+    "The Order of the Oath does not hurry. It waits, and it watches who comes back."
+   ],
+   "stages": [
+    {
+     "minStanding": 20,
+     "unless": [
+      "oathAsked"
+     ],
+     "set": [
+      "oathAsked"
+     ],
+     "toast": "The Oath: see Rosalind, then Odette.",
+     "log": "Galen Ashford opened the Order of the Oath's training to House {house}",
+     "lines": [
+      "I am Galen Ashford, knight-commander of the Order of the Oath. I decide who may train, and I have heard your name from the Archive, the fort and the king's own table.",
+      "The Oath asks three things. First, Rosalind Hart will drill you: fifteen foes beaten, and you stand your ground. Second, Odette Laine of the Silver Edge will duel you: you need melee skill 3.",
+      "Third, Ansel Gray will lay the oath ward on you. After that, the king knights you himself."
+     ]
+    },
+    {
+     "unless": [
+      "oathAsked"
+     ],
+     "lines": [
+      "The Order trains only those Aldermark trusts. Come back with twenty standing, and not a day before."
+     ]
+    },
+    {
+     "if": [
+      "oathAsked"
+     ],
+     "unless": [
+      "drillDone"
+     ],
+     "lines": [
+      "Rosalind Hart runs the drill. Fifteen foes beaten, then go and see her."
+     ]
+    },
+    {
+     "if": [
+      "drillDone"
+     ],
+     "unless": [
+      "duelDone"
+     ],
+     "lines": [
+      "The drill is done. Now Odette Laine at the Silver Edge. You need melee skill 3 to stand against her."
+     ]
+    },
+    {
+     "if": [
+      "duelDone"
+     ],
+     "unless": [
+      "oathWarded"
+     ],
+     "lines": [
+      "Both trials are done. Go to Ansel Gray, who lays the oath ward."
+     ]
+    },
+    {
+     "if": [
+      "oathWarded"
+     ],
+     "unless": [
+      "knighted"
+     ],
+     "lines": [
+      "The ward is on you. Go to the king, in the square. He knights you himself."
+     ]
+    },
+    {
+     "if": [
+      "knighted"
+     ],
+     "lines": [
+      "A knight of the Oath. Wear it well, and do not hurry. The Order does not."
+     ]
+    }
+   ],
+   "role": "Knight-commander of the Order of the Oath",
+   "where": "Kingsreach",
+   "bio": "Decides who can train for knighthood. Registry person.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG knight-commander, grey plate, blue tabard, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "rosalind",
+   "name": "Rosalind Hart",
+   "x": 68,
+   "y": 264,
+   "cloak": "#6a7a9a",
+   "skin": "#c58a64",
+   "lines": [
+    "I have never let a charge through my line. Do not be the first."
+   ],
+   "stages": [
+    {
+     "if": [
+      "oathAsked"
+     ],
+     "unless": [
+      "drillDone"
+     ],
+     "minKills": 15,
+     "set": [
+      "drillDone"
+     ],
+     "toast": "The drill is done.",
+     "log": "House {house} passed Rosalind Hart's drill",
+     "lines": [
+      "Fifteen foes beaten. Good. Stand with your feet apart and your shield forward, and let them come to you.",
+      "That is the whole drill. Most people spend a year learning it, and you did it between two sunrises. Go and tell Galen."
+     ]
+    },
+    {
+     "if": [
+      "oathAsked"
+     ],
+     "unless": [
+      "drillDone"
+     ],
+     "lines": [
+      "Beat fifteen foes, any foes, then come back. Slimes count. Everything counts."
+     ]
+    },
+    {
+     "if": [
+      "drillDone"
+     ],
+     "lines": [
+      "Shield forward. Feet apart. Let them come to you. That is all of it."
+     ]
+    }
+   ],
+   "role": "Shield-knight of the Oath",
+   "where": "Kingsreach",
+   "bio": "Has never let a charge through her line. Registry person.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG shield-knight, heavy shield, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "ansel",
+   "name": "Ansel Gray",
+   "x": 76,
+   "y": 270,
+   "cloak": "#8a8aa0",
+   "skin": "#dcb48c",
+   "lines": [
+    "I lay oath wards on every new knight. It is a small thing, and it has saved a great many lives."
+   ],
+   "stages": [
+    {
+     "if": [
+      "duelDone"
+     ],
+     "unless": [
+      "oathWarded"
+     ],
+     "set": [
+      "oathWarded"
+     ],
+     "toast": "The oath ward is laid.",
+     "log": "Ansel Gray laid the oath ward on House {house}",
+     "lines": [
+      "Kneel, or do not, as you prefer. The ward does not mind.",
+      "A ward is a promise the air agrees to keep. I say the words, you say that you will protect those behind you, and the wind remembers.",
+      "It is done. Go to the king. He will want to see you before the light fades."
+     ]
+    },
+    {
+     "unless": [
+      "duelDone"
+     ],
+     "lines": [
+      "The ward comes last. First the drill and the duel. Galen will tell you more."
+     ]
+    },
+    {
+     "if": [
+      "oathWarded"
+     ],
+     "lines": [
+      "The ward holds. It always does, if you keep the promise."
+     ]
+    }
+   ],
+   "role": "Monk of the knights' chapel",
+   "where": "Kingsreach",
+   "bio": "Lays oath wards on every new knight. Registry person.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG chapel monk, grey robe, staff, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "valeria",
+   "name": "Valeria Stormcrest",
+   "x": 143,
+   "y": 276,
+   "cloak": "#9aa0aa",
+   "skin": "#d8b090",
+   "lines": [
+    "The Silver Edge is the most respected sword school in the seven kingdoms. I have beaten every knight of the Oath in a duel. They know. They have not forgiven it."
+   ],
+   "stages": [
+    {
+     "if": [
+      "knighted"
+     ],
+     "lines": [
+      "A knight of the Oath, and a student of the Silver Edge at heart. The sword remembers who holds it."
+     ]
+    }
+   ],
+   "role": "Head of the Silver Edge",
+   "where": "Kingsreach",
+   "bio": "Has beaten every knight of the Oath in a duel. Registry person.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG sword-school head, white coat, rapier, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "odette",
+   "name": "Odette Laine",
+   "x": 147,
+   "y": 270,
+   "cloak": "#7a8aa0",
+   "skin": "#e0b99a",
+   "lines": [
+    "I duel for the Silver Edge. I also train a certain princess in secret, which you did not hear from me."
+   ],
+   "stages": [
+    {
+     "if": [
+      "drillDone"
+     ],
+     "unless": [
+      "duelDone"
+     ],
+     "minSkill": {
+      "melee": 3
+     },
+     "set": [
+      "duelDone"
+     ],
+     "toast": "The duel is won.",
+     "log": "House {house} won a duel against Odette Laine",
+     "lines": [
+      "So you are the one Rosalind sent. En garde, and I will not go easy.",
+      "Hm. Your guard is crude and your footwork is worse, but you keep coming forward. That is the whole art, if I am honest.",
+      "You have my word that you stood against me. Go to Ansel Gray for the oath ward."
+     ]
+    },
+    {
+     "if": [
+      "drillDone"
+     ],
+     "unless": [
+      "duelDone"
+     ],
+     "lines": [
+      "Come back with melee skill 3. I do not duel beginners, and I do not enjoy it when they cry."
+     ]
+    },
+    {
+     "unless": [
+      "drillDone"
+     ],
+     "lines": [
+      "The duel comes after the drill. Rosalind Hart first, then me."
+     ]
+    },
+    {
+     "if": [
+      "duelDone"
+     ],
+     "lines": [
+      "You stood against me. That is rarer than you think."
+     ]
+    }
+   ],
+   "role": "Duelist of the Silver Edge",
+   "where": "Kingsreach",
+   "bio": "Trains Princess Liesel in secret. Registry person.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG duelist, thin sword, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "rowan",
+   "name": "Rowan Valcrest",
+   "x": 110,
+   "y": 262,
+   "cloak": "#6a7a9a",
+   "skin": "#e0b99a",
+   "lines": [
+    "I left the court for the road and the road keeps sending me back. Something to do with the family name."
+   ],
+   "stages": [
+    {
+     "if": [
+      "rowanMet",
+      "kingMet"
+     ],
+     "unless": [
+      "tourneyRound1"
+     ],
+     "guild": "power_metal_bards",
+     "minBest": {
+      "dagny": 60
+     },
+     "set": [
+      "tourneyRound1"
+     ],
+     "gold": 40,
+     "toast": "Tournament round one passed. +40 gold",
+     "log": "House {house} passed round one of the Silver Lute Tournament",
+     "lines": [
+      "Dagny told me you hold a beat like you mean it. Round one is yours.",
+      "Round two is a real duet with her, at 80 percent or better. Nobody has managed it with a straight face."
+     ]
+    },
+    {
+     "if": [
+      "tourneyRound1"
+     ],
+     "unless": [
+      "tourneyWon"
+     ],
+     "guild": "power_metal_bards",
+     "minBest": {
+      "dagny": 80
+     },
+     "set": [
+      "tourneyWon"
+     ],
+     "gold": 250,
+     "standing": 10,
+     "xp": {
+      "music": 120
+     },
+     "toast": "You won the Silver Lute Tournament! +250 gold, +10 standing",
+     "log": "House {house} won the Silver Lute Tournament in Kingsreach",
+     "lines": [
+      "I was there. I heard it. The floor of the guild hall moved.",
+      "The Silver Lute is yours, and so is the purse. My family will pretend it is beneath them, and then ask you to play at the next feast.",
+      "Take this, and tell no one I smiled."
+     ]
+    },
+    {
+     "unless": [
+      "rowanMet"
+     ],
+     "set": [
+      "rowanMet"
+     ],
+     "affection": 6,
+     "log": "Met Rowan Valcrest in Kingsreach",
+     "lines": [
+      "New to the capital? Most people are, for a while.",
+      "Come by again once you know your way around. I would like that."
+     ]
+    },
+    {
+     "if": [
+      "rowanMet",
+      "kingMet"
+     ],
+     "unless": [
+      "romanced",
+      "rowanKin"
+     ],
+     "minAffection": 40,
+     "minStanding": 20,
+     "has": {
+      "ale": 1
+     },
+     "take": {
+      "ale": 1
+     },
+     "set": [
+      "romanced",
+      "rowanRomance"
+     ],
+     "bond": "romance",
+     "xp": {
+      "romance": 60
+     },
+     "toast": "You and Rowan Valcrest are courting. Romance bond made.",
+     "log": "House {house} and Rowan Valcrest began courting (DRAFT story)",
+     "lines": [
+      "You remembered what I like. Nobody does that.",
+      "I would like to walk the walls with you at dusk. Every dusk, if you will have it.",
+      "Let us call this what it is. We are courting. Slowly, and properly."
+     ]
+    },
+    {
+     "if": [
+      "rowanRomance"
+     ],
+     "lines": [
+      "The walls are quiet at dusk. Walk with me when you can.",
+      "I am glad it was you."
+     ]
+    },
+    {
+     "if": [
+      "rowanMet"
+     ],
+     "unless": [
+      "rowanRomance"
+     ],
+     "lines": [
+      "A friendship grows on small things. Ale is a good start, if you are asking.",
+      "Kingsreach is better with people who come back.",
+      "If you join the Power Metal Bard Guild and play Dagny a duet, I run a small tournament out of it. Sixty percent for round one, eighty for the Silver Lute."
+     ]
+    }
+   ],
+   "role": "Bard prince",
+   "where": "Kingsreach",
+   "bio": "Bard prince who hates court. Has a romance arc (registry).",
+   "likes": [
+    "ale",
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG bard prince, plum travel coat, black curls, silver lute, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "isolde",
+   "name": "Isolde Valcrest",
+   "x": 84,
+   "y": 262,
+   "cloak": "#9a6a8a",
+   "skin": "#e5b18b",
+   "lines": [
+    "Treaties are only promises with better handwriting."
+   ],
+   "stages": [
+    {
+     "unless": [
+      "isoldeMet"
+     ],
+     "set": [
+      "isoldeMet"
+     ],
+     "affection": 6,
+     "log": "Met Isolde Valcrest in Kingsreach",
+     "lines": [
+      "New to the capital? Most people are, for a while.",
+      "Come by again once you know your way around. I would like that."
+     ]
+    },
+    {
+     "if": [
+      "isoldeMet",
+      "kingMet"
+     ],
+     "unless": [
+      "romanced",
+      "isoldeKin"
+     ],
+     "minAffection": 40,
+     "minStanding": 20,
+     "has": {
+      "honey_tea": 1
+     },
+     "take": {
+      "honey_tea": 1
+     },
+     "set": [
+      "romanced",
+      "isoldeRomance"
+     ],
+     "bond": "romance",
+     "xp": {
+      "romance": 60
+     },
+     "toast": "You and Isolde Valcrest are courting. Romance bond made.",
+     "log": "House {house} and Isolde Valcrest began courting (DRAFT story)",
+     "lines": [
+      "You remembered what I like. Nobody does that.",
+      "I would like to walk the walls with you at dusk. Every dusk, if you will have it.",
+      "Let us call this what it is. We are courting. Slowly, and properly."
+     ]
+    },
+    {
+     "if": [
+      "isoldeRomance"
+     ],
+     "lines": [
+      "The walls are quiet at dusk. Walk with me when you can.",
+      "I am glad it was you."
+     ]
+    },
+    {
+     "if": [
+      "isoldeMet"
+     ],
+     "unless": [
+      "isoldeRomance"
+     ],
+     "lines": [
+      "A friendship grows on small things. Honey Tea is a good start, if you are asking.",
+      "Kingsreach is better with people who come back."
+     ]
+    }
+   ],
+   "role": "Court diplomat",
+   "where": "Kingsreach",
+   "bio": "Eldest daughter and the court's diplomat. Has a romance arc (registry).",
+   "likes": [
+    "honey_tea",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG princess diplomat, royal blue gown-coat, silver braid, signet gloves, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "maren",
+   "name": "Maren Valcrest",
+   "x": 132,
+   "y": 262,
+   "cloak": "#7a8a5a",
+   "skin": "#c98e69",
+   "lines": [
+    "My falcons have never lost a letter. Humans lose them all the time."
+   ],
+   "stages": [
+    {
+     "unless": [
+      "marenMet"
+     ],
+     "set": [
+      "marenMet"
+     ],
+     "affection": 6,
+     "log": "Met Maren Valcrest in Kingsreach",
+     "lines": [
+      "Oh, a traveller. Sit a moment, the market can wait.",
+      "You look like you could use a friend in the capital."
+     ]
+    },
+    {
+     "if": [
+      "marenMet",
+      "kingMet"
+     ],
+     "unless": [
+      "marenKin"
+     ],
+     "minAffection": 30,
+     "has": {
+      "honey_tea": 1
+     },
+     "take": {
+      "honey_tea": 1
+     },
+     "set": [
+      "marenKin"
+     ],
+     "bond": "kinship",
+     "xp": {
+      "kinship": 50
+     },
+     "toast": "Maren Valcrest counts you as kin. Kinship bond made.",
+     "log": "House {house} and Maren Valcrest became kin (DRAFT story)",
+     "lines": [
+      "That is kind of you. Truly.",
+      "Family is not only blood. I have decided you are mine, if you are willing.",
+      "Kinship, then. Come to my table any time."
+     ]
+    },
+    {
+     "if": [
+      "marenKin"
+     ],
+     "lines": [
+      "There is always a seat for you. Always.",
+      "Tell me about the road. I will tell you what the market is saying."
+     ]
+    },
+    {
+     "if": [
+      "marenMet"
+     ],
+     "unless": [
+      "marenKin"
+     ],
+     "lines": [
+      "Kindness first, kin after. That is how my mother put it.",
+      "Bring me something I like and we will see."
+     ]
+    }
+   ],
+   "role": "Falconer",
+   "where": "Kingsreach",
+   "bio": "Falconer. Her falcons carry messages anywhere (registry).",
+   "likes": [
+    "honey_tea",
+    "grain"
+   ],
+   "tags": "solo character, original fantasy RPG falconer princess, forest-green riding coat, leather falcon glove, feather clasp, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "clara",
+   "name": "Clara Valcrest",
+   "x": 90,
+   "y": 272,
+   "cloak": "#8a7a4a",
+   "skin": "#f1c9a5",
+   "lines": [
+    "Everyone who comes through my door is a patient first and a stranger second."
+   ],
+   "stages": [
+    {
+     "unless": [
+      "claraMet"
+     ],
+     "set": [
+      "claraMet"
+     ],
+     "affection": 6,
+     "log": "Met Clara Valcrest in Kingsreach",
+     "lines": [
+      "Oh, a traveller. Sit a moment, the market can wait.",
+      "You look like you could use a friend in the capital."
+     ]
+    },
+    {
+     "if": [
+      "claraMet",
+      "kingMet"
+     ],
+     "unless": [
+      "claraKin"
+     ],
+     "minAffection": 30,
+     "has": {
+      "honey": 1
+     },
+     "take": {
+      "honey": 1
+     },
+     "set": [
+      "claraKin"
+     ],
+     "bond": "kinship",
+     "xp": {
+      "kinship": 50
+     },
+     "toast": "Clara Valcrest counts you as kin. Kinship bond made.",
+     "log": "House {house} and Clara Valcrest became kin (DRAFT story)",
+     "lines": [
+      "That is kind of you. Truly.",
+      "Family is not only blood. I have decided you are mine, if you are willing.",
+      "Kinship, then. Come to my table any time."
+     ]
+    },
+    {
+     "if": [
+      "claraKin"
+     ],
+     "lines": [
+      "There is always a seat for you. Always.",
+      "Tell me about the road. I will tell you what the market is saying."
+     ]
+    },
+    {
+     "if": [
+      "claraMet"
+     ],
+     "unless": [
+      "claraKin"
+     ],
+     "lines": [
+      "Kindness first, kin after. That is how my mother put it.",
+      "Bring me something I like and we will see."
+     ]
+    }
+   ],
+   "role": "Royal healer",
+   "where": "Kingsreach",
+   "bio": "Healer who runs the royal charity. Treats anyone, noble or not (registry).",
+   "likes": [
+    "honey",
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG healer princess, cream healer robes, pale pink ribbon, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "hollis",
+   "name": "Hollis Crane",
+   "x": 90,
+   "y": 256,
+   "cloak": "#7a7a82",
+   "skin": "#d8b090",
+   "lines": [
+    "Every curse has a door somewhere. Most people only ever find the wall."
+   ],
+   "stages": [
+    {
+     "if": [
+      "ravelleAsked"
+     ],
+     "unless": [
+      "ravelleRite"
+     ],
+     "has": {
+      "sea_salt": 2,
+      "gel": 2
+     },
+     "take": {
+      "sea_salt": 2,
+      "gel": 2
+     },
+     "set": [
+      "ravelleRite"
+     ],
+     "toast": "Hollis worked the rite for House Ravelle",
+     "log": "Hollis Crane worked a rite against the Ravelle gold-sickness",
+     "lines": [
+      "Salt to draw it out, gel to hold it. Gold-sickness is only hunger that learned to count.",
+      "There. The rite is done. Take word back to Celia. Her father will feel the difference by morning."
+     ]
+    },
+    {
+     "if": [
+      "dunmoreAsked"
+     ],
+     "unless": [
+      "dunmoreRite"
+     ],
+     "has": {
+      "honey_tea": 2,
+      "honey": 2
+     },
+     "take": {
+      "honey_tea": 2,
+      "honey": 2
+     },
+     "set": [
+      "dunmoreRite"
+     ],
+     "toast": "Hollis worked the rite for House Dunmore",
+     "log": "Hollis Crane worked a rite against the Dunmore sleeplessness",
+     "lines": [
+      "Honey and tea. Not magic at all, to look at. The magic is in who pours it, and that is me.",
+      "The rite is done. A Dunmore can sleep through a night again. Tell Ferris, and tell him to start with a short one."
+     ]
+    },
+    {
+     "if": [
+      "ravelleAsked"
+     ],
+     "unless": [
+      "ravelleRite"
+     ],
+     "lines": [
+      "For the Ravelle curse I need two sea salt and two gel, in my hands. Salt draws it out and gel holds it still."
+     ]
+    },
+    {
+     "if": [
+      "dunmoreAsked"
+     ],
+     "unless": [
+      "dunmoreRite"
+     ],
+     "lines": [
+      "For the Dunmore curse I need two honey tea and two honey, in my hands. I will not say why. It would spoil it."
+     ]
+    },
+    {
+     "unless": [
+      "hollisMet"
+     ],
+     "set": [
+      "hollisMet"
+     ],
+     "lines": [
+      "Hollis Crane. I study Black Magic so that someone can break it. Houses keep calling it a family trait. I call it a debt.",
+      "If a house asks you for help with its curse, send them my way with the ingredients. I do the rite. You do the carrying."
+     ]
+    }
+   ],
+   "role": "Wandering curse scholar",
+   "where": "Kingsreach",
+   "bio": "Studies Black Magic so he can break it. Breaks the bloodline curses (registry).",
+   "likes": [
+    "honey_tea",
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG wandering curse scholar, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "ferris",
+   "name": "Ferris Dunmore",
+   "x": 132,
+   "y": 252,
+   "cloak": "#7ea08a",
+   "skin": "#e0b99a",
+   "lines": [
+    "I count the hours I do not sleep. It is a good way to stay awake."
+   ],
+   "stages": [
+    {
+     "if": [
+      "dunmoreRite"
+     ],
+     "unless": [
+      "dunmoreDone"
+     ],
+     "set": [
+      "dunmoreDone",
+      "dunmoreCurseBroken"
+     ],
+     "gold": 120,
+     "standing": 6,
+     "xp": {
+      "kinship": 30
+     },
+     "toast": "The Dunmore curse is broken. +120 gold, +6 standing",
+     "log": "House {house} helped break the Dunmore sleeplessness",
+     "lines": [
+      "I slept. Six hours. I woke up and thought someone had stolen the night.",
+      "The curse is broken, for me and for every Dunmore after. House {house} has a friend at every border fort now.",
+      "Take this. It is not payment. It is a Dunmore finally being able to say thank you awake."
+     ]
+    },
+    {
+     "if": [
+      "dunmoreAsked"
+     ],
+     "unless": [
+      "dunmoreDone"
+     ],
+     "lines": [
+      "Hollis Crane is here in Kingsreach, near the market. Bring him what he asks for and he will do the rest."
+     ]
+    },
+    {
+     "unless": [
+      "dunmoreAsked"
+     ],
+     "minStanding": 10,
+     "set": [
+      "dunmoreAsked"
+     ],
+     "toast": "Find Hollis Crane in Kingsreach",
+     "log": "Ferris Dunmore asked House {house} to help end the Dunmore curse",
+     "lines": [
+      "Every Dunmore sleeps an hour a night, and has since the first fort was built. I am looking for a cure, and I think I have found a man who can do it.",
+      "Hollis Crane, the curse scholar. He is in Kingsreach. Speak to him for me, and do what he asks."
+     ]
+    },
+    {
+     "if": [
+      "dunmoreDone"
+     ],
+     "lines": [
+      "The border is quiet when you can sleep through it. Strange, how much I missed."
+     ]
+    },
+    {
+     "lines": [
+      "I am sorry. I am not good company. Come back when Aldermark knows your name a little better."
+     ]
+    }
+   ],
+   "role": "Dunmore heir",
+   "where": "Kingsreach",
+   "bio": "Silas's heir. Looking for a cure for the family curse (registry).",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG dunmore heir, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "agnes",
+   "name": "Agnes Dunmore",
+   "x": 136,
+   "y": 257,
+   "cloak": "#8a9a8a",
+   "skin": "#e0b99a",
+   "lines": [
+    "My draughts have never worked. I keep brewing them. Hope is mostly stubbornness."
+   ],
+   "stages": [
+    {
+     "if": [
+      "dunmoreDone"
+     ],
+     "lines": [
+      "My draught works now. I almost cried into the pot, which would have ruined it."
+     ]
+    }
+   ],
+   "role": "Alchemist",
+   "where": "Kingsreach",
+   "bio": "Silas's wife. Brews sleeping draughts that never work (registry).",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG alchemist, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "edmund",
+   "name": "Edmund Ravelle",
+   "x": 128,
+   "y": 262,
+   "cloak": "#8a2a3a",
+   "skin": "#e0b99a",
+   "lines": [
+    "The treasury balances. Eventually. In one of the books."
+   ],
+   "stages": [
+    {
+     "if": [
+      "ravelleDone"
+     ],
+     "lines": [
+      "I counted my coins today and stopped at a hundred. First time in thirty years. Do not tell Margery."
+     ]
+    },
+    {
+     "if": [
+      "ravelleRite"
+     ],
+     "lines": [
+      "I feel odd. Light. The gold is still there, but I am not hearing it anymore."
+     ]
+    }
+   ],
+   "role": "Royal treasurer",
+   "where": "Kingsreach",
+   "bio": "Keeps two sets of books (registry).",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG royal treasurer, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "celia",
+   "name": "Celia Ravelle",
+   "x": 90,
+   "y": 266,
+   "cloak": "#b0707a",
+   "skin": "#f1c9a5",
+   "lines": [
+    "My family counts everything. I would like to be counted among the things worth keeping."
+   ],
+   "stages": [
+    {
+     "if": [
+      "ravelleRite"
+     ],
+     "unless": [
+      "ravelleDone"
+     ],
+     "set": [
+      "ravelleDone",
+      "ravelleCurseBroken"
+     ],
+     "gold": 150,
+     "standing": 6,
+     "xp": {
+      "kinship": 30
+     },
+     "toast": "The Ravelle curse is broken. +150 gold, +6 standing",
+     "log": "House {house} helped break the Ravelle gold-sickness",
+     "lines": [
+      "My father put down the ledger and asked me what I wanted for supper. That is how I know it worked.",
+      "The Ravelles keep their treasury and lose the sickness. I cannot thank you enough, so I will pay you instead, as a Ravelle would.",
+      "House {house} has a friend in the treasury now, and the treasury has never had one."
+     ]
+    },
+    {
+     "if": [
+      "ravelleAsked"
+     ],
+     "unless": [
+      "ravelleDone"
+     ],
+     "lines": [
+      "Hollis Crane can break it. Two sea salt and two gel, in his hands. Please. Quickly, before my father signs something."
+     ]
+    },
+    {
+     "unless": [
+      "ravelleAsked"
+     ],
+     "minStanding": 10,
+     "set": [
+      "ravelleAsked"
+     ],
+     "toast": "Find Hollis Crane in Kingsreach",
+     "log": "Celia Ravelle asked House {house} to help end the Ravelle curse",
+     "lines": [
+      "Every Ravelle gets sick with gold. You start by liking it, then you count it, then you cannot stop hearing it. My father is far gone.",
+      "Hollis Crane is a curse scholar in Kingsreach. He will want sea salt and gel. I would fetch them myself, but my family watches me."
+     ]
+    },
+    {
+     "if": [
+      "ravelleDone"
+     ],
+     "lines": [
+      "I am staying a Ravelle. But a different kind."
+     ]
+    },
+    {
+     "lines": [
+      "I would ask for your help, but Aldermark has not heard of you yet. Come back when it has."
+     ]
+    }
+   ],
+   "role": "Ravelle daughter",
+   "where": "Kingsreach",
+   "bio": "Edmund's daughter. Wants out of her family's dealings (registry).",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG ravelle daughter, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "corvin",
+   "name": "Corvin Morrow",
+   "x": 82,
+   "y": 256,
+   "cloak": "#4a2a5a",
+   "skin": "#c98e69",
+   "lines": [
+    "I know what you had for breakfast. I am only telling you so you know it is not a threat. Mostly."
+   ],
+   "stages": [
+    {
+     "if": [
+      "morrowAsked"
+     ],
+     "unless": [
+      "morrowDone"
+     ],
+     "lines": [
+      "The note is for Beatrix Caddell. Do not read it. I will know."
+     ]
+    },
+    {
+     "if": [
+      "morrowDone"
+     ],
+     "lines": [
+      "Beatrix wrote back, you know. In a code I invented. She is better at this than I am. I am delighted and slightly afraid."
+     ]
+    },
+    {
+     "unless": [
+      "morrowAsked"
+     ],
+     "minStanding": 10,
+     "set": [
+      "morrowAsked"
+     ],
+     "toast": "Carry the note to Beatrix Caddell",
+     "log": "Corvin Morrow handed House {house} a coded note for the Caddells",
+     "lines": [
+      "You are the new house everyone is talking about. Good. Be useful to me.",
+      "Take this note to Beatrix Caddell. It is a small kindness between two houses who dislike each other. Do not read it."
+     ]
+    },
+    {
+     "lines": [
+      "I could tell you a few things, but you have not yet done anything I can sell."
+     ]
+    }
+   ],
+   "role": "Spymaster",
+   "where": "Kingsreach",
+   "bio": "Knows your secrets before you do (registry).",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG spymaster, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "beatrix",
+   "name": "Beatrix Caddell",
+   "x": 146,
+   "y": 256,
+   "cloak": "#2a2a32",
+   "skin": "#e5b18b",
+   "lines": [
+    "The vault has one very ordinary crown in it. That is all I will say."
+   ],
+   "stages": [
+    {
+     "if": [
+      "morrowAsked"
+     ],
+     "unless": [
+      "morrowDone"
+     ],
+     "set": [
+      "morrowDone"
+     ],
+     "gold": 60,
+     "standing": 4,
+     "toast": "The note is delivered. +60 gold, +4 standing",
+     "log": "House {house} carried Corvin Morrow's note to Beatrix Caddell",
+     "lines": [
+      "Corvin and his little notes. Let me see. Yes. Yes, this will do.",
+      "You carried that across Kingsreach without opening it. That is more than the last three messengers did. Here, for the trouble."
+     ]
+    },
+    {
+     "if": [
+      "morrowDone"
+     ],
+     "lines": [
+      "House Caddell remembers a courier who does not read other people's letters."
+     ]
+    }
+   ],
+   "role": "Keeper of the vault",
+   "where": "Kingsreach",
+   "bio": "Magnus's sister. Keeps the forged crown (registry).",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG keeper of the vault, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "hal",
+   "name": "Hal Penhallow",
+   "x": 118,
+   "y": 252,
+   "cloak": "#aab0b8",
+   "skin": "#d8b090",
+   "lines": [
+    "A good horse forgives a bad rider. Most people do not."
+   ],
+   "stages": [
+    {
+     "if": [
+      "kingMet"
+     ],
+     "unless": [
+      "penhallowDone"
+     ],
+     "has": {
+      "grain": 5
+     },
+     "take": {
+      "grain": 5
+     },
+     "set": [
+      "penhallowDone"
+     ],
+     "gold": 70,
+     "standing": 5,
+     "toast": "Feed delivered to the Penhallow stables. +70 gold, +5 standing",
+     "log": "House {house} brought feed to the Penhallow stables",
+     "lines": [
+      "Five sacks of grain. Clean, dry, and not mixed with sawdust. You have done this before.",
+      "The knights' horses eat well tonight. House Penhallow is in your debt, which for us means a fair price on any horse, if you ever want one."
+     ]
+    },
+    {
+     "if": [
+      "kingMet"
+     ],
+     "unless": [
+      "penhallowDone"
+     ],
+     "lines": [
+      "The stables are short on grain this week. Five sacks of it and I will make it worth your while."
+     ]
+    },
+    {
+     "if": [
+      "penhallowDone"
+     ],
+     "lines": [
+      "The grain was good. The horses say so. They are honest critics."
+     ]
+    },
+    {
+     "lines": [
+      "Come back when the king knows who you are. A stable sells to people it can trust."
+     ]
+    }
+   ],
+   "role": "Horse master",
+   "where": "Kingsreach",
+   "bio": "Sells the best warhorses in the seven kingdoms (registry).",
+   "likes": [
+    "ale",
+    "grain"
+   ],
+   "tags": "solo character, original fantasy RPG horse master, stylized 3D character render, portrait composition",
+   "rescueGiver": "carter_caravan"
+  },
+  {
+   "id": "dagny",
+   "name": "Dagny Ironvoice",
+   "x": 86,
+   "y": 251,
+   "cloak": "#3a2a4a",
+   "skin": "#d8b090",
+   "lines": [
+    "Ska waits for the beat. Power metal kicks the door in and brings the beat with it."
+   ],
+   "stages": [],
+   "role": "Power Metal bard guildmaster",
+   "where": "Kingsreach",
+   "bio": "Heads the Power Metal Bard Guild in Kingsreach. PROPOSED character, DRAFT.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "solo character, original fantasy RPG power metal bard guildmaster, stylized 3D character render, portrait composition",
+   "proposed": true
+  },
+  {
+   "id": "salt_knight",
+   "name": "The Salt-Knight",
+   "x": 111,
+   "y": 31,
+   "cloak": "#4a6f86",
+   "skin": "#cfd3d0",
+   "mustache": false,
+   "needsFlag": "saltKnightPledged",
+   "proposed": true,
+   "lines": [
+    "The tide is patient. So am I."
+   ],
+   "role": "Honorable rival (DRAFT)",
+   "where": "Saltby docks",
+   "bio": "An armored duelist of the Drowned Quay who pledged his blade after defeat. Deadpan. DRAFT, proposed character.",
+   "likes": [
+    "sea_salt",
+    "grilled_mackerel"
+   ],
+   "tags": "solo character, original fantasy RPG rival knight, salt-crusted dark steel armor, curved greatsword, harbor dock, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "wynne",
+   "name": "Wynne Ashby",
+   "x": 68,
+   "y": 34,
+   "cloak": "#8a7a5a",
+   "skin": "#e0b090",
+   "mustache": false,
+   "rescue": "millers_apprentice",
+   "proposed": true,
+   "lines": [
+    "Please, hurry."
+   ],
+   "role": "Miller's apprentice (DRAFT)",
+   "where": "South road",
+   "bio": "A miller's apprentice taken by bandits. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "corin_vale",
+   "name": "Corin Vale",
+   "x": 106,
+   "y": 37,
+   "cloak": "#3a4a6a",
+   "skin": "#d2a07c",
+   "mustache": false,
+   "rescue": "inkwell_scribe",
+   "proposed": true,
+   "lines": [
+    "Mind the pens."
+   ],
+   "role": "Scribe (DRAFT)",
+   "where": "Saltby road",
+   "bio": "A scribe taken by shadow-fighters. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "thessaly",
+   "name": "Lady Thessaly Ravelle",
+   "x": 87,
+   "y": 184,
+   "cloak": "#6a2a4a",
+   "skin": "#e2bc9a",
+   "mustache": false,
+   "rescue": "thessaly_ravelle",
+   "proposed": true,
+   "lines": [
+    "I knew someone would come."
+   ],
+   "role": "Noble of House Ravelle (DRAFT)",
+   "where": "Royal road",
+   "bio": "A noblewoman taken for ransom. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "nell_garrow",
+   "name": "Nell Garrow",
+   "x": 143,
+   "y": 185,
+   "cloak": "#7a5a4a",
+   "skin": "#d8a888",
+   "mustache": false,
+   "rescue": "greywater_cook",
+   "proposed": true,
+   "lines": [
+    "Is it really over?"
+   ],
+   "role": "Cook (DRAFT)",
+   "where": "Greywater Estate",
+   "bio": "A cook held on a noble estate. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "joss_marren",
+   "name": "Joss Marren",
+   "x": 71,
+   "y": 240,
+   "cloak": "#5a6a4a",
+   "skin": "#c99a74",
+   "mustache": false,
+   "rescue": "carter_caravan",
+   "proposed": true,
+   "lines": [
+    "Is it true?"
+   ],
+   "role": "Carter (DRAFT)",
+   "where": "Back road near Kingsreach",
+   "bio": "A carter taken in a labor caravan. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "isolde_marr",
+   "name": "Isolde Marr",
+   "x": 114,
+   "y": 38,
+   "cloak": "#2a5a6a",
+   "skin": "#c9966f",
+   "mustache": false,
+   "rescue": "saltby_navigator",
+   "proposed": true,
+   "lines": [
+    "The river does not forgive, but it does remember."
+   ],
+   "role": "Navigator (DRAFT)",
+   "where": "Saltby shore road",
+   "bio": "A river navigator taken by shadow-fighters. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "brannoch_pike",
+   "name": "Brannoch Pike",
+   "x": 138,
+   "y": 196,
+   "cloak": "#6a4a3a",
+   "skin": "#b88866",
+   "mustache": false,
+   "rescue": "fort_smith",
+   "proposed": true,
+   "lines": [
+    "Is the forge still warm?"
+   ],
+   "role": "Smith (DRAFT)",
+   "where": "Marches estate",
+   "bio": "A smith held on a noble estate. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "nissa_tidelove",
+   "name": "Nissa Tidelove",
+   "x": 96,
+   "y": 163,
+   "cloak": "#1f3f78",
+   "skin": "#8a5a3c",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Mind the blade. It is sharper than my opinion of slavers."
+   ],
+   "role": "Young noble, katana-maker's heir (DRAFT)",
+   "where": "Aldermark Gateway",
+   "bio": "A young noble whose Saltby family now lives in Aldermark and makes katanas and yumi bows. She believes anyone, in light or in dark, can help the captive. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "cass_tidelove",
+   "name": "Cass Tidelove",
+   "x": 99,
+   "y": 160,
+   "cloak": "#2a6aa8",
+   "skin": "#8a5a3c",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Need an archer? I come cheap. Mostly I come late, but cheap.",
+    "Nissa says I should be serious. I said I would think about it. Then I thought about lunch."
+   ],
+   "role": "Yumi archer, Nissa's brother (DRAFT)",
+   "where": "Aldermark Gateway",
+   "bio": "Nissa's younger brother. A cheerful archer who will help anyone, whatever they choose. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "sefa_tidelove",
+   "name": "Sefa Tidelove",
+   "x": 92,
+   "y": 162,
+   "cloak": "#3a4a6a",
+   "skin": "#7a4e34",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Sit, sit. Nobody ever sits. Cass never sits.",
+    "I made my first blade before your grandparents met. It still cuts bread."
+   ],
+   "role": "Grandmother of the Tidelove family (DRAFT)",
+   "where": "Aldermark Gateway",
+   "bio": "The family's grandmother, who sits outside the shop and watches the road. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "hale_tidelove",
+   "name": "Hale Tidelove",
+   "x": 107,
+   "y": 167,
+   "cloak": "#5a3a2a",
+   "skin": "#7e5236",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "A blade is folded a thousand times. Patience is the other half of steel.",
+    "Tell my daughter the prices are fair. She will say they are low. She is right."
+   ],
+   "role": "Master swordsmith, Nissa's father (DRAFT)",
+   "where": "Aldermark Gateway",
+   "bio": "Master of the Tidelove forges. Proud, quiet, exacting. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "ione_tidelove",
+   "name": "Ione Tidelove",
+   "x": 90,
+   "y": 167,
+   "cloak": "#1f5a78",
+   "skin": "#8c5c3e",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Fair prices, honest weight. That is the whole of our business.",
+    "Nissa tells me you help people. Good. Eat something, you look thin."
+   ],
+   "role": "Keeps the family accounts, Nissa's mother (DRAFT)",
+   "where": "Aldermark Gateway",
+   "bio": "Runs the Tidelove ledgers and the house. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "torin_tidelove",
+   "name": "Torin Tidelove",
+   "x": 103,
+   "y": 169,
+   "cloak": "#3a3a4a",
+   "skin": "#80523a",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "I fought ninjas for twenty years. I do not recommend it. I recommend the other people.",
+    "If a shadow moves wrong, do not follow it. Wait. They hate waiting."
+   ],
+   "role": "Veteran, Nissa's uncle (DRAFT)",
+   "where": "Aldermark Gateway",
+   "bio": "Fought shadow-fighters for twenty years. Says little about it. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "solo character, original fantasy RPG, stylized 3D character render, portrait composition"
+  },
+  {
+   "id": "odalys_wren",
+   "name": "Odalys Wren",
+   "x": 111,
+   "y": 156,
+   "cloak": "#8a6a9a",
+   "skin": "#e0b48a",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Mochi picked me, not the other way round.",
+    "If you want to adopt Mochi, pet her a few times first and then ask me."
+   ],
+   "role": "Cat owner (DRAFT)",
+   "where": "Aldermark Gateway",
+   "bio": "Lives by the Cat Shop with a Ragdoll named Mochi. DRAFT, proposed character.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "hobb_ferrow",
+   "name": "Hobb Ferrow",
+   "x": 94,
+   "y": 154,
+   "cloak": "#5a7a5a",
+   "skin": "#c8946a",
+   "mustache": true,
+   "proposed": true,
+   "lines": [
+    "Pepper yells at everyone. It is how she says hello.",
+    "Pet her a few times and I will talk about adoption."
+   ],
+   "role": "Cat owner (DRAFT)",
+   "where": "Aldermark Gateway",
+   "bio": "Keeps a loud Siamese named Pepper. DRAFT, proposed character.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "tamsin_orchardson",
+   "name": "Tamsin Orchardson",
+   "x": 99,
+   "y": 322,
+   "cloak": "#a8742f",
+   "skin": "#e0b48a",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Apples in, cider out. That is the whole secret and I will deny I ever said it.",
+    "If you pick apples in the orchard, the market pays well. I take the bruised ones for the press."
+   ],
+   "role": "Cider-maker (DRAFT)",
+   "where": "The Cider House",
+   "bio": "Runs the press at Applewick and thinks every problem can be fixed with a warm mug. DRAFT, proposed character.",
+   "likes": [
+    "apple_tart",
+    "cider"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "dov_halloran",
+   "name": "Dov Halloran",
+   "x": 113,
+   "y": 322,
+   "cloak": "#8a6a2f",
+   "skin": "#c8946a",
+   "mustache": true,
+   "proposed": true,
+   "lines": [
+    "Fresh off the Orchard Road. Pears this week, kiwi if you are lucky.",
+    "I pay fair for fruit. Bring me what you pick and we will both be happy."
+   ],
+   "role": "Farm Market keeper (DRAFT)",
+   "where": "Applewick Farm Market",
+   "bio": "Buys everything the orchard and the farms grow, and sells it back for a little more. DRAFT, proposed character.",
+   "likes": [
+    "pear",
+    "grapes"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "corwin_pike",
+   "name": "Corwin Pike",
+   "x": 120,
+   "y": 304,
+   "cloak": "#7a4a2a",
+   "skin": "#d9a77c",
+   "mustache": true,
+   "proposed": true,
+   "lines": [
+    "A horse picks you, not the other way round. Stand still and see who walks over.",
+    "Ten coats in the stable, and not a bad one in the bunch. Take your time."
+   ],
+   "role": "Horse breeder (DRAFT)",
+   "where": "Applewick Stables",
+   "bio": "Raises horses in ten coats and names every foal himself. DRAFT, proposed character.",
+   "likes": [
+    "carrot",
+    "oats"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "hester_bloom",
+   "name": "Hester Bloom",
+   "x": 91,
+   "y": 304,
+   "cloak": "#8a5a3a",
+   "skin": "#e0b48a",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Every dog here has been walked, fed and told a joke.",
+    "Muddy paws mean a happy dog. Do not let anyone tell you different."
+   ],
+   "role": "Kennel keeper (DRAFT)",
+   "where": "Applewick Kennel",
+   "bio": "Walks the kennel dogs through the orchard every morning, whatever the weather. DRAFT, proposed character.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "juno_marsh",
+   "name": "Juno Marsh",
+   "x": 98,
+   "y": 304,
+   "cloak": "#9a6a7a",
+   "skin": "#c8946a",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "The cats choose, I just open the door.",
+    "Quiet voice, slow blink. That is the whole trick with cats."
+   ],
+   "role": "Cattery keeper (DRAFT)",
+   "where": "Applewick Cattery",
+   "bio": "Keeps the cats that keep the mice out of the cider barrels. DRAFT, proposed character.",
+   "likes": [
+    "fish_chowder"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "falk_ardene",
+   "name": "Falk Ardene",
+   "x": 113,
+   "y": 304,
+   "cloak": "#5a7a8a",
+   "skin": "#d9a77c",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "An eagle does not do tricks. It decides to help, and that is better.",
+    "They catch fish and see farther than any of us. Treat them fair."
+   ],
+   "role": "Falconer (DRAFT)",
+   "where": "Applewick Aviary",
+   "bio": "Trains eagles in the high orchard and wears a very thick glove. DRAFT, proposed character.",
+   "likes": [
+    "smoked_fish"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "rue_tallow",
+   "name": "Rue Tallow",
+   "x": 91,
+   "y": 322,
+   "cloak": "#7a3a2a",
+   "skin": "#e0b48a",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Beds are soft and the cider is cold. Take your pick of both.",
+    "The road south goes to Lyceria. The gate is shut for now, but they say it will open.",
+    "Some people on this road are not who they seem. I have learned not to ask, and not to answer when they do."
+   ],
+   "role": "Innkeeper (DRAFT)",
+   "where": "The Windfall Inn",
+   "bio": "Runs the Windfall Inn and knows every traveler on the road by their boots. DRAFT, proposed character.",
+   "likes": [
+    "apple_tart"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "marit_tallis",
+   "name": "Marit Tallis",
+   "x": 88,
+   "y": 292,
+   "cloak": "#3a5a3a",
+   "skin": "#d9a77c",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Deer in the western wood, foxes in the east. Bring a dog or an eagle and you will eat well.",
+    "Pets help with hunting out here, even the quiet ones."
+   ],
+   "role": "Orchard ranger (DRAFT)",
+   "where": "The Orchard Road",
+   "bio": "Patrols the woods east and west of the road and knows where the deer go. DRAFT, proposed character.",
+   "likes": [
+    "roast_venison"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "ysmay_fenn",
+   "name": "Ysmay Fenn",
+   "x": 121,
+   "y": 294,
+   "cloak": "#5a2a7a",
+   "skin": "#e0b48a",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "Grapes on the left, kiwi down the lane. Kiwi grows best near roses, I do not know why.",
+    "Pick a bunch and taste it. If it makes you wince, leave it for next week."
+   ],
+   "role": "Vintner (DRAFT)",
+   "where": "The Vineyard",
+   "bio": "Grows grapes in long rows and kiwi on trellises, and pairs the kiwi with roses on purpose. DRAFT, proposed character.",
+   "likes": [
+    "fruit_plate"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "pip_quill",
+   "name": "Pip Quill",
+   "x": 106,
+   "y": 340,
+   "cloak": "#4a5a7a",
+   "skin": "#c8946a",
+   "mustache": false,
+   "proposed": true,
+   "lines": [
+    "The Arcanum's gate is shut. Not locked, just shut. Nobody will tell me why.",
+    "When it opens, I have forty letters for the academies. Until then, I sit and watch the orchard."
+   ],
+   "role": "Courier for Lyceria (DRAFT)",
+   "where": "The Lyceria Gate",
+   "bio": "Carries letters between Kingsreach and Lyceria, and is stuck at a closed gate. DRAFT, proposed character.",
+   "likes": [
+    "cider"
+   ],
+   "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "annastasia",
+   "name": "Annastasia Valcrest",
+   "x": 142,
+   "y": 310,
+   "cloak": "#5a4aa8",
+   "skin": "#f0cfae",
+   "mustache": false,
+   "rescue": "rebel_princess",
+   "proposed": true,
+   "lines": [
+    "Do not look so pleased. We are not out of the woods. Technically we are in them."
+   ],
+   "role": "Hidden daughter of King Aldric (DRAFT)",
+   "where": "Rebel camp, Orchard Road",
+   "bio": "King Aldric's secret daughter, taken by rebels who hate the nobles. Twenty, blonde, fond of blue and purple. Never a servant, steward or thane: her status forbids it. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "brynjolf",
+   "name": "Brynjolf Ashbeard",
+   "x": 116,
+   "y": 335,
+   "cloak": "#6a5a4a",
+   "skin": "#e0b090",
+   "mustache": true,
+   "rescue": "viking_smith",
+   "proposed": true,
+   "lines": [
+    "Hammers do not care whose hands they are in. Mine are available."
+   ],
+   "role": "Smith taken by vikings (DRAFT)",
+   "where": "Viking camp, Orchard Road",
+   "bio": "A smith with a great beard and a leather apron, taken to arm a viking raid on Kingdom 1 or 2. Never a servant or steward. DRAFT, proposed character.",
+   "likes": [
+    "roast_venison",
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "wick_harrow",
+   "name": "Wick Harrow",
+   "x": 128,
+   "y": 312,
+   "cloak": "#7a8a4a",
+   "skin": "#dfb48e",
+   "mustache": false,
+   "rescue": "harrow_wick",
+   "proposed": true,
+   "lines": [
+    "Please, hurry."
+   ],
+   "role": "Farm worker (DRAFT)",
+   "where": "Bandit lodge, Orchard Road",
+   "bio": "A farm worker taken from the Harrow field by bandits. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "nell_harrow",
+   "name": "Nell Harrow",
+   "x": 134,
+   "y": 312,
+   "cloak": "#9a7a5a",
+   "skin": "#e2b894",
+   "mustache": false,
+   "rescue": "harrow_nell",
+   "proposed": true,
+   "lines": [
+    "Is that you? Oh, thank goodness."
+   ],
+   "role": "Farm worker (DRAFT)",
+   "where": "Bandit lodge, Orchard Road",
+   "bio": "Wick's sister, also taken from the Harrow field. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "ilvara_frostmere",
+   "name": "Ilvara Frostmere",
+   "x": 94,
+   "y": 337,
+   "cloak": "#9ac0d8",
+   "skin": "#e8e4ee",
+   "mustache": false,
+   "rescue": "cossack_ilvara",
+   "proposed": true,
+   "lines": [
+    "They said I was worth more than my books. They were wrong."
+   ],
+   "role": "Frost-blooded scholar from Lyceria (DRAFT)",
+   "where": "Cossack camp, Orchard Road",
+   "bio": "A frost-blooded healer from a Lyceria academy, taken on the road by cossacks. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "kaelith_rime",
+   "name": "Kaelith Rime",
+   "x": 100,
+   "y": 340,
+   "cloak": "#6a7ab0",
+   "skin": "#d8e0f0",
+   "mustache": false,
+   "rescue": "cossack_kaelith",
+   "proposed": true,
+   "lines": [
+    "I told them I would be terrible company. They did not listen."
+   ],
+   "role": "Lyceria glassmaker (DRAFT)",
+   "where": "Cossack camp, Orchard Road",
+   "bio": "A glassmaker from Lyceria with pale blue skin, taken by cossacks. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "hale_pruitt",
+   "name": "Hale Pruitt",
+   "x": 119,
+   "y": 323,
+   "cloak": "#7a8a3a",
+   "skin": "#d9a77c",
+   "mustache": true,
+   "proposed": true,
+   "lines": [
+    "Jon Saphir never stayed long. Left the farms better than he found them, though."
+   ],
+   "role": "Farmer (DRAFT)",
+   "where": "Applewick Farm Market",
+   "bio": "The farmer who made a copy of Jon's drive. Gruff, kind, and sure the town owes Jon everything. DRAFT, proposed character.",
+   "likes": [
+    "apple",
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "ilya_voronin",
+   "name": "Ataman Ilya Voronin",
+   "x": 98,
+   "y": 332,
+   "cloak": "#8a2a2a",
+   "skin": "#d9a77c",
+   "mustache": true,
+   "proposed": true,
+   "lines": [
+    "The riders do as the nobles pay them to. I would rather be paid to trade. Free the ladies they took, and we will talk."
+   ],
+   "role": "Cossack leader (DRAFT)",
+   "where": "The Red Mansion, Orchard Road",
+   "bio": "The calmer leader of the cossack riders, who holds the Red Mansion. Wants trade, not war. DRAFT, proposed character.",
+   "likes": [
+    "honey",
+    "apple"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "kofi_mensah",
+   "name": "Kofi Mensah",
+   "x": 99,
+   "y": 336,
+   "cloak": "#a8782a",
+   "skin": "#6a4a32",
+   "mustache": true,
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "lyceriaOpen"
+     ],
+     "minRescues": 1,
+     "set": [
+      "lyceriaOpen"
+     ],
+     "toast": "Lyceria's gate is open",
+     "log": "Captain Kofi Mensah opened Lyceria's gate to House {house}",
+     "lines": [
+      "You freed someone. I heard from a rider at Applewick before you got here. That counts.",
+      "Welcome to Lyceria, House {house}. The gate is open to you. Mind the market: the Lantern Exchange prices everything, including you."
+     ]
+    }
+   ],
+   "lines": [
+    "Halt there, friend. I am Captain Kofi Mensah of the Dune Riders. I never forget a safe water route, and I never forget a face.",
+    "Lyceria does not trade with Aldermark, and the gate is shut to its goods. People are another matter. Show me you help people and the gate opens.",
+    "Free a captive on this road and come back. Applewick's inn has the jobs. Any one will do.",
+    "The desert is quiet this week. The roads are not. Keep your wits.",
+    "If you lose your way inside, follow the lamps. They run from the gate to the plaza, and every cart in Lyceria knows them."
+   ],
+   "role": "Dune Rider captain",
+   "where": "Lyceria, the Arcanum",
+   "bio": "Experienced captain of the Dune Riders. Watches Lyceria's gate from the Orchard Road side.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "rasheed_sahrani",
+   "name": "Rasheed Sahrani",
+   "x": 100,
+   "y": 355,
+   "cloak": "#3a3a9a",
+   "skin": "#c8923a",
+   "mustache": true,
+   "lines": [
+    "Come closer, traveler. A king who shouts across a plaza is a king nobody trusts.",
+    "I will be plain: I do not trade with Aldermark, and I will not start for a crown or a speech. People who free captives are another matter. People are not goods.",
+    "Three places in my kingdom are held by people who should not hold them: a keep of ninjas, a bandit stronghold and a mansion full of cossacks. Beat them and I will remember you.",
+    "Standing in my court is not bought. It is built, one honest deed at a time.",
+    "My family argues about everything. Ask Zahir about caravans, Ysolde about the Arcanum and Nadia about nothing, because she will not tell you."
+   ],
+   "role": "Merchant king of Lyceria",
+   "where": "Lyceria, the Arcanum",
+   "bio": "The lion-folk merchant king, descended from the desert tribes. Refuses all trade with Aldermark.",
+   "likes": [
+    "honey",
+    "wine"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "ysolde_sahrani",
+   "name": "Ysolde Sahrani",
+   "x": 114,
+   "y": 355,
+   "cloak": "#5a6ac0",
+   "skin": "#e8d8c8",
+   "mustache": false,
+   "lines": [
+    "Do not mind the frost on the cobbles. That is mine, and it is a good sign. It means I am not annoyed.",
+    "The academies teach healing, frost and good manners, in that order of difficulty. Most students fail the third.",
+    "I hold my nephews and nieces to the same marks as everyone. Leyla finds this offensive. She is wrong, but offensive.",
+    "If you have magic of your own, show me. If you do not, show me curiosity. I will take either.",
+    "There are rumors about the BlackBeast Order. I do not discuss rumors. I discuss evidence."
+   ],
+   "role": "Archmage and head of the academies",
+   "where": "Lyceria, the Arcanum",
+   "bio": "The strongest Frost mage alive, and head of the academies. Her standards apply to royalty too.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "zahir_sahrani",
+   "name": "Zahir Sahrani",
+   "x": 94,
+   "y": 359,
+   "cloak": "#c8a24a",
+   "skin": "#b8803a",
+   "mustache": false,
+   "lines": [
+    "Ah, a new face! Faces are my favorite cargo. They never spoil and they always pay a little interest.",
+    "I run a caravan through the Barren Reach. The desert is honest: it kills you without small talk.",
+    "My brother Idris ran off to Voltgard to build machines. My father calls them toys. I call them very expensive toys, and I am considering investing.",
+    "If you ever need something from three kingdoms away, ask me. I will bring it back and charge you the story.",
+    "The Lantern Exchange sets the price of everything. I set the price of the stories."
+   ],
+   "role": "Trader prince",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A charming trader prince who runs his own caravan through the Barren Reach.",
+   "likes": [
+    "honey",
+    "apple"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "amira_sahrani",
+   "name": "Amira Sahrani",
+   "x": 118,
+   "y": 360,
+   "cloak": "#b0703a",
+   "skin": "#c08a5a",
+   "mustache": false,
+   "lines": [
+    "Shh. Hold still. There. Now you can move. You walked straight into the range and I am being polite about it.",
+    "I ride the dunes with the Hawkline and the beastfolk tribes. They are better company than most of this court.",
+    "My cousins would tell you the lairs around Lyceria are not our problem. My cousins have never slept in a tent.",
+    "I can teach you to read the wind. It takes a week. You will hate it for six days.",
+    "If you clear out the bandits' stronghold, tell me first. I want to see their faces."
+   ],
+   "role": "Archer of the dunes",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A fearless rider with deep ties to the beastfolk tribes.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "leyla_sahrani",
+   "name": "Leyla Sahrani",
+   "x": 110,
+   "y": 359,
+   "cloak": "#4a8ac0",
+   "skin": "#d0a074",
+   "mustache": false,
+   "lines": [
+    "Oh! Sorry, I was reading while walking again. The book floats, so technically I am not walking into things, the things are walking into me.",
+    "I am top of my year, which means my aunt Ysolde expects twice as much from me. It is exhausting and I love it.",
+    "Rote lessons are a waste. You learn frost by feeling cold, not by copying runes.",
+    "If you want to learn something, ask Theo. He will give you flashcards. He always has flashcards.",
+    "I heard the ninjas took a few of our students. Somebody should do something. I would, but I have an exam."
+   ],
+   "role": "Top student at the academy",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A prodigy who gets impatient with rote lessons.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "nadia_sahrani",
+   "name": "Nadia Sahrani",
+   "x": 90,
+   "y": 355,
+   "cloak": "#3a4a7a",
+   "skin": "#c89a6a",
+   "mustache": false,
+   "lines": [
+    "Hello. Do not curtsy. I am wearing a plain cloak for a reason.",
+    "I walk the lower streets at night. I find people who want to leave their masters and I show them a door. It is not a secret. It is just quiet.",
+    "The Order of the BlackBeast would not like me saying this. I find that I do not mind.",
+    "If you ever free a servant, tell me. I know a family who will take them in. No questions, no seals.",
+    "My father does not know the half of it. My sister knows more. My brother says nothing, which is his way of knowing."
+   ],
+   "role": "Quiet princess",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A quiet princess who frees bound servants at night, and could become an ally against the Order.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "farah_nouri",
+   "name": "Farah Nouri",
+   "x": 97,
+   "y": 372,
+   "cloak": "#e8e0c0",
+   "skin": "#c8946a",
+   "mustache": false,
+   "lines": [
+    "The clinic is free. If someone tries to charge you, tell me their name. I will take it up with them personally.",
+    "I am the chancellor of healing, which means I spend my days arguing with donors and my nights patching people up.",
+    "House Ilmaren gives a lot of gold and expects a lot of degrees. I take the gold and I keep the standards. They do not enjoy this.",
+    "Keep fresh honey in your pack. It closes small wounds faster than most spells.",
+    "Frost magic is lovely, but a clean bandage is better."
+   ],
+   "role": "Chancellor of healing",
+   "where": "Lyceria, the Arcanum",
+   "bio": "She runs the free clinic and puts it before prestige.",
+   "likes": [
+    "honey",
+    "honey_tea"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "theo_lark",
+   "name": "Theo Lark",
+   "x": 124,
+   "y": 362,
+   "cloak": "#6a8ac0",
+   "skin": "#d8b08a",
+   "mustache": false,
+   "lines": [
+    "Pop quiz! Name the three states of frost. No? Do not worry, I will tell you in a moment, after the next question.",
+    "Flashcards are the foundation of civilization. Without flashcards, we would still be chiseling facts onto rocks.",
+    "I once gave a lecture on fire safety during a fire. The students learned a great deal, and then they left.",
+    "If you are in trouble, I will help. I will also test you on it afterward, but I will help.",
+    "Leyla is my best student. She thinks she is my worst, which is why she is my best."
+   ],
+   "role": "Academy lecturer",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A quirky lecturer who tests theory even during emergencies.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "saffi_morad",
+   "name": "Saffi Morad",
+   "x": 112,
+   "y": 371,
+   "cloak": "#3a3a8a",
+   "skin": "#c89a6a",
+   "mustache": false,
+   "lines": [
+    "Welcome to the Lantern Exchange's front yard. Everything you see has a price, including the weather, and I can quote it.",
+    "The lantern seal opens any market in the seven kingdoms. It also closes a few. I decide which.",
+    "Cassius Drey used to run the Exchange. I will not say how he stopped. I will say I got the keys.",
+    "If you need something from far away, I will find it. If you need something nobody sells, I will find out why.",
+    "I like you. That is rarely a good sign for your wallet."
+   ],
+   "role": "Head of the Lantern Exchange",
+   "where": "Lyceria, the Arcanum",
+   "bio": "The negotiator who has a price for nearly everything.",
+   "likes": [
+    "wine",
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "sunny_abiola",
+   "name": "Sunny Abiola",
+   "x": 90,
+   "y": 372,
+   "cloak": "#e8c24a",
+   "skin": "#8a5a3a",
+   "mustache": false,
+   "lines": [
+    "I see... a person who is about to ask what I see. Is it accurate? Of course it is accurate. I am Sunny.",
+    "Cards do not lie, but they do tease. Yours say you will do something clever and then something silly. The order is up to you.",
+    "I told a baker he would burn the bread. He did. He has not forgiven me, but he has bought a smoke alarm.",
+    "Three lairs, three groups, three rewards. That is what the cards say. The cards also say you should drink more water.",
+    "If I tell you something that comes true, you owe me a tea. If it does not, I owe you two."
+   ],
+   "role": "Fortune teller",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A playful seer whose accuracy is unsettling.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "kiran_basu",
+   "name": "Kiran Basu",
+   "x": 117,
+   "y": 366,
+   "cloak": "#e8a43a",
+   "skin": "#b88a5a",
+   "mustache": false,
+   "lines": [
+    "Sit, sit! You look like you have walked the whole Orchard Road. Tea fixes that. I do not take no for an answer, only for coins.",
+    "Everyone tells the tea seller things. I know who is courting whom, which merchant is lying and who is secretly afraid of ducks.",
+    "I keep it all to myself, mostly. Telling is rude. Hinting is merely good manners.",
+    "The best tea in Lyceria comes from the east edge, near the ninja keep. I stopped going. The ninjas are bad for business.",
+    "If you are ever sad, come here. I will make you a tea so bad you will cheer up out of spite."
+   ],
+   "role": "Tea merchant",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A friendly tea seller who hears everyone's secrets.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "ottilie_fenn",
+   "name": "Ottilie Fenn",
+   "x": 88,
+   "y": 360,
+   "cloak": "#7a3a6a",
+   "skin": "#e0b894",
+   "mustache": false,
+   "lines": [
+    "Shh, softly. Some of these books are not on the shelf for a reason, and the reason has a black beast on its seal.",
+    "I sell recipes, maps and poems out front. In the back, I keep the things people were told to forget.",
+    "A good book is a door. A banned book is a door with a very good lock. I am rather good with locks.",
+    "If you find a book about the Order or about Oriomark, bring it to me. I will keep it safe and I will not ask where you found it.",
+    "You have kind eyes. Please do not tell the Order I said so."
+   ],
+   "role": "Bookseller",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A bookseller who risks her safety to preserve banned works.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "pim_sorrel",
+   "name": "Pim Sorrel",
+   "x": 119,
+   "y": 369,
+   "cloak": "#b0502a",
+   "skin": "#c07040",
+   "mustache": false,
+   "lines": [
+    "Hello! I was not stealing that. I was borrowing it ahead of schedule.",
+    "I only take from the Order of the BlackBeast. They have plenty. It is practically a public service.",
+    "Do not worry, I would never rob you. You look like you have already been robbed by an inn.",
+    "If you see a black beast seal, do not touch it. Tell me. I have uses for those.",
+    "They say foxes are tricksters. We are mostly just early."
+   ],
+   "role": "Fox-folk thief",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A clever fox-folk thief who targets only the Order.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "lark_whitlow",
+   "name": "Lark Whitlow",
+   "x": 86,
+   "y": 368,
+   "cloak": "#7a7a7a",
+   "skin": "#d8b894",
+   "mustache": false,
+   "lines": [
+    "Sorry. I should not be here. I mean, I am free, but I keep forgetting. Old habits.",
+    "I ran away from the Order. They keep servants bound with a black magic of their own. Mine broke when I crossed the border, and I still do not know how.",
+    "Princess Nadia found me. She did not ask a single question. She just said the door was this way.",
+    "If you see anyone with a torn beast seal, be gentle. They are scared. I was.",
+    "Someday I want to help others do what I did. Today I want to sit very still and drink tea."
+   ],
+   "role": "Runaway servant",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A runaway servant from the Order whose courage launches the liberation arc.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "zainab_qadir",
+   "name": "Zainab Qadir",
+   "x": 122,
+   "y": 355,
+   "cloak": "#c8a46a",
+   "skin": "#c0a070",
+   "mustache": false,
+   "lines": [
+    "Do not move. Good. A moving target is a conversation. A still target is a decision.",
+    "I lead the Hawkline, the archers who train against the desert wind. We shoot in storms for fun. Do not ask.",
+    "Samira is my best scout. She will tell you that. She will also tell you she is not, which proves it.",
+    "If you can hit a target in a crosswind, come see me. If you cannot, come see me anyway. I will give you tea.",
+    "The wind knows where you are going. I only help it along."
+   ],
+   "role": "Head of the Hawkline",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A disciplined hawk-folk archer who reads motion before releasing a shot.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "samira_haddad",
+   "name": "Samira Haddad",
+   "x": 121,
+   "y": 364,
+   "cloak": "#c0a47a",
+   "skin": "#c09a6a",
+   "mustache": false,
+   "lines": [
+    "You are standing in my sightline. Not a problem, I am just mentioning it.",
+    "I scout the lairs for the Dune Riders. I count the guards, the exits and the days between their shifts.",
+    "The ninjas to the east are quiet, which is worse than loud. The bandits are loud, which is better. The cossacks are fashionable, which is irritating.",
+    "I would join a fight against any of them. I just prefer to know the layout first.",
+    "If you need a scout, I know the dunes. If you need a friend, I know the dunes better."
+   ],
+   "role": "Hawk-folk Dune Rider",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A focused scout who trains with beastfolk riders.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "adil_rahman",
+   "name": "Adil Rahman",
+   "x": 108,
+   "y": 369,
+   "cloak": "#e8b43a",
+   "skin": "#c0905a",
+   "mustache": true,
+   "lines": [
+    "Eat! You are too thin. I can tell from the way you hold your spoon.",
+    "I cooked for the academy for thirty years. Now I cook for whoever walks in. The students never said thank you. The travelers do.",
+    "A good stew is patience. A great stew is patience plus one secret ingredient. I will not tell you the secret. It is cardamom.",
+    "If you have apples from Applewick, bring them. I will make a tart. I will keep half. Rent.",
+    "Do not trust a cook who is not tasting. Do not trust a cook who is only tasting."
+   ],
+   "role": "Retired academy cook",
+   "where": "Lyceria, the Arcanum",
+   "bio": "Supports affordable meals at the Lamplit Cup.",
+   "likes": [
+    "apple_tart",
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "tamsin_verrill",
+   "name": "Tamsin Verrill",
+   "x": 134,
+   "y": 389,
+   "cloak": "#d8a23a",
+   "skin": "#b9825a",
+   "mustache": false,
+   "rescue": "ninja_tamsin_verrill",
+   "proposed": true,
+   "lines": [
+    "If you see a lamp out in Lyceria, that is me being sulky about it."
+   ],
+   "role": "Lamp seller from the Lantern Market (DRAFT)",
+   "where": "Ninja Keep, east edge of Lyceria",
+   "bio": "Sold lamp oil on the plaza until ninjas took her to light their keep. DRAFT, proposed character.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "oriel_bashir",
+   "name": "Oriel Bashir",
+   "x": 139,
+   "y": 389,
+   "cloak": "#3a4a8a",
+   "skin": "#9a6a4a",
+   "mustache": false,
+   "rescue": "ninja_oriel_bashir",
+   "proposed": true,
+   "lines": [
+    "I can copy a page in an hour, or ruin it in a minute."
+   ],
+   "role": "Apprentice copyist from the Arcanum (DRAFT)",
+   "where": "Ninja Keep, east edge of Lyceria",
+   "bio": "An Arcanum apprentice who copies spell notes by hand. The ninjas wanted the notes. DRAFT, proposed character.",
+   "likes": [
+    "cheese"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "bao_tran",
+   "name": "Bao Tran",
+   "x": 144,
+   "y": 389,
+   "cloak": "#5a7a4a",
+   "skin": "#d6a47a",
+   "mustache": false,
+   "rescue": "ninja_bao_tran",
+   "proposed": true,
+   "lines": [
+    "Every map is a promise. Some of mine I keep."
+   ],
+   "role": "Mapmaker and trail-walker (DRAFT)",
+   "where": "Ninja Keep, east edge of Lyceria",
+   "bio": "She walks the Lyceria edge and sells maps to caravans. The ninjas wanted her maps of the east trails. DRAFT, proposed character.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "jamal_okoro",
+   "name": "Jamal Okoro",
+   "x": 134,
+   "y": 402,
+   "cloak": "#7a3a2a",
+   "skin": "#7a4a2e",
+   "mustache": false,
+   "rescue": "ninja_jamal_okoro",
+   "proposed": true,
+   "lines": [
+    "A guard who loses his cart should at least keep his dignity. I am working on it."
+   ],
+   "role": "Caravan guard (DRAFT)",
+   "where": "Ninja Temple, east edge of Lyceria",
+   "bio": "A caravan guard who followed a thief into the temple yard and never came out. DRAFT, proposed character.",
+   "likes": [
+    "roast_venison"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "hana_mori",
+   "name": "Hana Mori",
+   "x": 139,
+   "y": 402,
+   "cloak": "#9a4a8a",
+   "skin": "#e0b48e",
+   "mustache": false,
+   "rescue": "ninja_hana_mori",
+   "proposed": true,
+   "lines": [
+    "A song is a very small door. You can walk through it anywhere."
+   ],
+   "role": "Temple singer (DRAFT)",
+   "where": "Ninja Temple, east edge of Lyceria",
+   "bio": "A singer who walked out to the temple to learn its songs. The ninjas would not let her leave. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "dev_rao",
+   "name": "Dev Rao",
+   "x": 144,
+   "y": 402,
+   "cloak": "#c08a4a",
+   "skin": "#b9825a",
+   "mustache": false,
+   "rescue": "ninja_dev_rao",
+   "proposed": true,
+   "lines": [
+    "I climb for a living. I do not enjoy being carried."
+   ],
+   "role": "Lamplighter (DRAFT)",
+   "where": "Ninja Temple, east edge of Lyceria",
+   "bio": "A lamplighter who carried his ladder to the temple to light its lanterns and was kept for it. DRAFT, proposed character.",
+   "likes": [
+    "cider"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "kwame_asante",
+   "name": "Kwame Asante",
+   "x": 112,
+   "y": 429,
+   "cloak": "#8a5a2a",
+   "skin": "#7a4a2e",
+   "mustache": false,
+   "rescue": "lyceria_kwame_asante",
+   "proposed": true,
+   "lines": [
+    "A cook with no pot is just a man holding a spoon."
+   ],
+   "role": "Caravan cook (DRAFT)",
+   "where": "Lion Stronghold, south-east Lyceria",
+   "bio": "A caravan cook whose stew fed half the south road. The bandits wanted his pots. DRAFT, proposed character.",
+   "likes": [
+    "roast_venison"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "soraya_vance",
+   "name": "Soraya Vance",
+   "x": 118,
+   "y": 429,
+   "cloak": "#7a2a4a",
+   "skin": "#c8946a",
+   "mustache": false,
+   "rescue": "lyceria_soraya_vance",
+   "proposed": true,
+   "lines": [
+    "I can price anything, including a rescue. Yours was a bargain."
+   ],
+   "role": "Wine merchant (DRAFT)",
+   "where": "Lion Stronghold, south-east Lyceria",
+   "bio": "A wine merchant who bargained with the bandits. They kept the wine and the merchant. DRAFT, proposed character.",
+   "likes": [
+    "wine"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "tomas_brandt",
+   "name": "Tomas Brandt",
+   "x": 124,
+   "y": 429,
+   "cloak": "#6a6a7a",
+   "skin": "#d6a47a",
+   "mustache": false,
+   "rescue": "lyceria_tomas_brandt",
+   "proposed": true,
+   "lines": [
+    "There is no lock a tinker cannot sulk open."
+   ],
+   "role": "Travelling tinker (DRAFT)",
+   "where": "Lion Stronghold, south-east Lyceria",
+   "bio": "A tinker who mends pots on the south road. The bandits wanted someone to fix their locks. DRAFT, proposed character.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "yusuf_adeyemi",
+   "name": "Yusuf Adeyemi",
+   "x": 64,
+   "y": 414,
+   "cloak": "#6a3a2a",
+   "skin": "#7a4a2e",
+   "mustache": false,
+   "rescue": "lyceria_yusuf_adeyemi",
+   "proposed": true,
+   "lines": [
+    "A good horse listens. A great one pretends not to."
+   ],
+   "role": "Horse breeder (DRAFT)",
+   "where": "Tiger Mansion, far west Lyceria",
+   "bio": "A horse breeder from the western pastures. The cossacks wanted his horses and his hands. DRAFT, proposed character.",
+   "likes": [
+    "cheese"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "calista_dray",
+   "name": "Calista Dray",
+   "x": 69,
+   "y": 414,
+   "cloak": "#c0483a",
+   "skin": "#e0b48e",
+   "mustache": false,
+   "rescue": "lyceria_calista_dray",
+   "proposed": true,
+   "lines": [
+    "If you ever fall, fall like you meant it."
+   ],
+   "role": "Street acrobat (DRAFT)",
+   "where": "Tiger Mansion, far west Lyceria",
+   "bio": "An acrobat who tumbled into the wrong yard. The cossacks wanted entertainment. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "ravi_menon",
+   "name": "Ravi Menon",
+   "x": 74,
+   "y": 414,
+   "cloak": "#d08a2a",
+   "skin": "#a8704a",
+   "mustache": false,
+   "rescue": "lyceria_ravi_menon",
+   "proposed": true,
+   "lines": [
+    "A pinch of the right spice can end a long argument."
+   ],
+   "role": "Spice trader (DRAFT)",
+   "where": "Tiger Mansion, far west Lyceria",
+   "bio": "A spice trader on the western trail. The cossacks wanted the spice and a cook for it. DRAFT, proposed character.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "dmitri_tigranov",
+   "name": "Dmitri Tigranov",
+   "x": 90,
+   "y": 335,
+   "cloak": "#c06a2a",
+   "skin": "#c98e69",
+   "mustache": false,
+   "needsFlag": "tigerBeaten",
+   "proposed": true,
+   "lines": [
+    "Ah. You. The one who sent us running. I would be angrier if I were not so relieved nobody was hurt.",
+    "Thank you for sparing us. I mean that, and I will not say it twice.",
+    "We had that mansion for eleven winters. The roof leaks now in my dreams.",
+    "The Ataman gives us a corner here and a bowl of soup. It is kind. It is not ours.",
+    "Do not apologize. You did what you had to. I will simply be sad at you, loudly, for a while."
+   ],
+   "role": "Tiger Mansion cossack (DRAFT)",
+   "where": "Red Mansion, south of Applewick",
+   "bio": "A cossack who fled the Tiger Mansion and now lives at the Red Mansion. Thankful and sore about it. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "marfa_kolesova",
+   "name": "Marfa Kolesova",
+   "x": 102,
+   "y": 335,
+   "cloak": "#a83a2a",
+   "skin": "#d6a47a",
+   "mustache": false,
+   "needsFlag": "tigerBeaten",
+   "proposed": true,
+   "lines": [
+    "Thank you for leaving us our lives. You took the mansion and you did not burn it. I have not forgotten that.",
+    "We wanted to be left alone with our stripes and our horses. That is all. Nobody asked us.",
+    "The Ataman says peace is better than property. I am working on believing him.",
+    "I miss the long hall. I miss the stable most. The horses did not choose a side.",
+    "If you ever want to know how a cossack really sits a saddle, ask. I am still allowed to be proud."
+   ],
+   "role": "Tiger Mansion cossack (DRAFT)",
+   "where": "Red Mansion, south of Applewick",
+   "bio": "A cossack who fled the Tiger Mansion and now lives at the Red Mansion. Thankful and sore about it. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  }
+ ]
+}

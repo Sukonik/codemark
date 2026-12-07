@@ -1,0 +1,445 @@
+// All art is drawn in code for now, so the prototype needs no asset files.
+// Swap any of these for real sprites later by loading an image under the same key.
+
+function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+
+function canvas(scene, key, w, h, draw) {
+  if (scene.textures.exists(key)) scene.textures.remove(key);
+  const t = scene.textures.createCanvas(key, w, h);
+  const ctx = t.getContext();
+  draw(ctx, w, h);
+  t.refresh();
+  return t;
+}
+function ellipse(ctx, x, y, rx, ry, fill) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); }
+function circle(ctx, x, y, r, fill) { ellipse(ctx, x, y, r, r, fill); }
+
+export const TILE_INDEX = { '.': 0, ',': 1, ':': 2, 'P': 3, '~': 4, '=': 5, 's': 6, 'H': 7, 'n': 8, 'j': 9, 'k': 10, 'T': 0, 'R': 1, 'W': 6, 'J': 9, 'V': 9, 'B': 9, 'A': 0, 'Y': 0, 'G': 0, 'K': 0 };   // j: jungle floor (v0.11); J, V, B stand on it
+export const SOLID = new Set(['~', 'T', 'R', 'H', 'J', 'V', 'A', 'Y', 'G', 'K']);   // v0.18.5: apple, pear, grape and kiwi plants are solid too
+
+export function makeTileset(scene) {
+  const T = 32;
+  canvas(scene, 'tiles', T * 11, T, (ctx) => {
+    const r = rng(11);
+    const speckle = (ox, base, dots, n) => {
+      ctx.fillStyle = base; ctx.fillRect(ox, 0, T, T);
+      for (let i = 0; i < n; i++) { ctx.fillStyle = dots[i % dots.length]; ctx.fillRect(ox + r() * T, r() * T, 2, 2 + (r() * 3 | 0)); }
+    };
+    speckle(0, '#5d8f3e', ['#6fa24a', '#507e35', '#78ad52'], 26);           // grass
+    speckle(T, '#4d7d36', ['#5b8d40', '#426e2e', '#3c6529'], 30);           // dark grass
+    speckle(T * 2, '#b08d5a', ['#c09c66', '#9c7a4a', '#a7845a'], 22);       // road
+    // plaza stones
+    ctx.fillStyle = '#8d8a80'; ctx.fillRect(T * 3, 0, T, T);
+    ctx.fillStyle = '#a19e93';
+    [[1, 1, 14, 9], [17, 1, 14, 9], [1, 12, 9, 9], [12, 12, 19, 9], [1, 23, 17, 8], [20, 23, 11, 8]]
+      .forEach(([x, y, w, h]) => ctx.fillRect(T * 3 + x, y, w, h));
+    // water
+    const g = ctx.createLinearGradient(0, 0, 0, T); g.addColorStop(0, '#2f6f9a'); g.addColorStop(1, '#255a80');
+    ctx.fillStyle = g; ctx.fillRect(T * 4, 0, T, T);
+    // v0.12.7 paper water: layered wave sheets, each a lighter strip with a soft shadow beneath it
+    [[0, 8, '#2a6590'], [10, 7, '#3a7aa6'], [20, 7, '#4a8fba']].forEach(([y, h, col]) => { ctx.save(); ctx.beginPath(); ctx.rect(T * 4, 0, T, T); ctx.clip(); ctx.shadowColor = 'rgba(8,30,50,.45)'; ctx.shadowBlur = 2; ctx.shadowOffsetY = 1.5; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(T * 4, y + 4); for (let x = 0; x <= T; x += 8) ctx.quadraticCurveTo(T * 4 + x + 4, y, T * 4 + x + 8, y + 4); ctx.lineTo(T * 4 + T, y + h + 12); ctx.lineTo(T * 4, y + h + 12); ctx.closePath(); ctx.fill(); ctx.restore(); });
+    ctx.fillStyle = 'rgba(255,255,255,.08)'; for (let i = 0; i < 26; i++) ctx.fillRect(T * 4 + (i * 13 % 30), (i * 19 % 30), 1, 1);
+    // bridge
+    ctx.fillStyle = '#7b5532'; ctx.fillRect(T * 5, 0, T, T);
+    ctx.fillStyle = '#8f6740'; for (let i = 0; i < 4; i++) ctx.fillRect(T * 5 + i * 8 + 1, 0, 6, T);
+    ctx.fillStyle = '#4e3520'; ctx.fillRect(T * 5, 0, T, 2); ctx.fillRect(T * 5, T - 2, T, 2);
+    // tilled soil
+    ctx.fillStyle = '#6b4c2e'; ctx.fillRect(T * 6, 0, T, T);
+    ctx.fillStyle = '#5a3f25'; for (let y = 3; y < T; y += 8) ctx.fillRect(T * 6, y, T, 3);
+    // hill cliff (Cairn): grey rock with ledges, solid and not minable
+    speckle(T * 7, '#6f6c66', ['#7d7a73', '#5f5c57', '#86837b'], 34);
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; [[0, 9, 22, 3], [8, 20, 24, 3]].forEach(([x, y, w, h]) => ctx.fillRect(T * 7 + x, y, w, h));
+    ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(T * 7, 3, 18, 2); ctx.fillRect(T * 7 + 10, 14, 20, 2);
+    speckle(T * 8, '#d9c89a', ['#e6d8ae', '#c9b684', '#efe3bf'], 24);                                   // sand (v0.10 islands)
+    speckle(T * 9, '#3d5f2c', ['#46702f', '#324f24', '#58803a', '#2c4a2a'], 34);                          // jungle floor (v0.11)
+    speckle(T * 10, '#2e5026', ['#3d6a2c', '#243e1f', '#6a9a34', '#7ab83a', '#4a3a5a'], 44);                          // dark Deep Rot floor (v0.11)
+  });
+}
+
+export function makeProps(scene) {
+  for (const [key, board, edge] of [['sign', '#d9d4c4', '#b03a2e'], ['sign_own', '#e8c15a', '#7a5a1c']]) canvas(scene, key, 34, 44, (ctx) => {
+    ellipse(ctx, 17, 40, 9, 3, 'rgba(0,0,0,.25)');
+    ctx.fillStyle = '#5a3b22'; ctx.fillRect(15, 18, 4, 22);
+    ctx.fillStyle = edge; ctx.fillRect(3, 5, 28, 16);
+    ctx.fillStyle = board; ctx.fillRect(5, 7, 24, 12);
+    ctx.fillStyle = edge; ctx.fillRect(8, 10, 18, 2); ctx.fillRect(8, 14, 12, 2);
+  });
+  canvas(scene, 'tree', 44, 56, (ctx) => {
+    // v0.12.7 paper-cut tree: a trunk sheet, then three canopy sheets stacked back to front, each with its own cast shadow
+    ellipse(ctx, 22, 50, 15, 5, 'rgba(0,0,0,.28)');
+    const sheet = (draw, col, edge) => { ctx.save(); ctx.shadowColor = 'rgba(10,20,6,.45)'; ctx.shadowBlur = 2; ctx.shadowOffsetX = 1; ctx.shadowOffsetY = 2; ctx.fillStyle = edge; draw(1, 1); ctx.restore(); ctx.fillStyle = col; draw(0, 0); };
+    sheet((dx, dy) => ctx.fillRect(18 + dx, 30 + dy, 8, 20), '#6a4528', '#3c2616');
+    sheet((dx, dy) => { for (const [x, y, r] of [[14, 27, 12], [30, 27, 12]]) { ctx.beginPath(); ctx.arc(x + dx, y + dy, r, 0, 6.3); ctx.fill(); } }, '#2f5e2a', '#1f4020');
+    sheet((dx, dy) => { ctx.beginPath(); ctx.arc(22 + dx, 17 + dy, 14, 0, 6.3); ctx.fill(); }, '#3b7433', '#285226');
+    sheet((dx, dy) => { ctx.beginPath(); ctx.arc(19 + dx, 12 + dy, 8, 0, 6.3); ctx.fill(); }, '#58963f', '#3b7433');
+    ctx.fillStyle = 'rgba(255,255,255,.07)'; for (let i = 0; i < 40; i++) ctx.fillRect(8 + (i * 37 % 28), 5 + (i * 53 % 30), 1, 1);
+  });
+  // v0.18.5 the Orchard Road plants (paper-cut): apple and pear trees, a grapevine on a post, a kiwi vine on a trellis
+  const fruitTree = (key, leaf1, leaf2, fruit) => canvas(scene, key, 44, 52, (ctx) => {
+    ellipse(ctx, 22, 47, 14, 4, 'rgba(0,0,0,.28)'); ctx.fillStyle = '#5e3e24'; ctx.fillRect(19, 28, 6, 19);
+    ellipse(ctx, 22, 20, 17, 15, leaf1); ellipse(ctx, 15, 17, 9, 8, leaf2); ellipse(ctx, 29, 24, 9, 7, leaf2);
+    [[12, 18], [24, 12], [30, 22], [20, 26], [14, 26]].forEach(([x, y]) => { ellipse(ctx, x, y, 3, 3, fruit); ellipse(ctx, x - .8, y - 1, .9, .9, 'rgba(255,255,255,.5)'); });
+  });
+  fruitTree('apple_tree', '#2f6a2e', '#4c8a3c', '#d83a3a'); fruitTree('pear_tree', '#3f7a32', '#6a9a3e', '#d8d060');
+  canvas(scene, 'grapevine', 32, 40, (ctx) => {
+    ctx.fillStyle = '#5a3b22'; ctx.fillRect(5, 6, 2, 32); ctx.fillRect(25, 6, 2, 32); ctx.strokeStyle = '#8a6a44'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(6, 10); ctx.lineTo(26, 10); ctx.stroke();
+    ellipse(ctx, 16, 17, 12, 8, '#3f7a32'); ellipse(ctx, 9, 20, 6, 5, '#5a9a3e'); ellipse(ctx, 23, 21, 6, 5, '#5a9a3e');
+    [[10, 27], [16, 29], [22, 27], [13, 32], [19, 33]].forEach(([x, y]) => ellipse(ctx, x, y, 3.2, 3.6, '#5a2a7a'));
+  });
+  canvas(scene, 'kiwi_vine', 32, 40, (ctx) => {
+    ctx.fillStyle = '#6a4a2c'; ctx.fillRect(15, 14, 2, 24); ctx.strokeStyle = '#6a4a2c'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(3, 12); ctx.lineTo(29, 12); ctx.moveTo(5, 22); ctx.lineTo(27, 22); ctx.stroke();
+    ellipse(ctx, 16, 14, 14, 8, '#4a8a36'); ellipse(ctx, 8, 24, 7, 6, '#6aa044'); ellipse(ctx, 24, 24, 7, 6, '#6aa044');
+    [[11, 30], [20, 31], [16, 35]].forEach(([x, y]) => { ellipse(ctx, x, y, 3.6, 2.8, '#8a6a3c'); ellipse(ctx, x, y, 1.6, 1.2, '#9ac03c'); });
+  });
+  canvas(scene, 'stump', 32, 32, (ctx) => {
+    ellipse(ctx, 16, 24, 10, 4, 'rgba(0,0,0,.25)');
+    ctx.fillStyle = '#5a3b22'; ctx.fillRect(10, 14, 12, 10); ellipse(ctx, 16, 14, 6, 3, '#b08a5c');
+  });
+  canvas(scene, 'rock', 34, 32, (ctx) => {
+    ellipse(ctx, 17, 27, 14, 4, 'rgba(0,0,0,.28)');
+    ctx.fillStyle = '#6e6b66'; ctx.beginPath(); ctx.moveTo(4, 26); ctx.lineTo(8, 10); ctx.lineTo(18, 4); ctx.lineTo(29, 10); ctx.lineTo(31, 26); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#8d8a84'; ctx.beginPath(); ctx.moveTo(8, 10); ctx.lineTo(18, 4); ctx.lineTo(22, 14); ctx.lineTo(10, 18); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#d0843f'; [[12, 20], [22, 18], [19, 24], [25, 12]].forEach(([x, y]) => ctx.fillRect(x, y, 3, 3));
+  });
+  canvas(scene, 'rubble', 32, 32, (ctx) => {
+    [[10, 22, 5], [20, 24, 4], [16, 19, 3]].forEach(([x, y, r]) => circle(ctx, x, y, r, '#6e6b66'));
+  });
+  canvas(scene, 'wheat', 32, 32, (ctx) => {
+    for (let i = 0; i < 6; i++) {
+      const x = 4 + i * 5;
+      ctx.strokeStyle = '#a7862f'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x, 30); ctx.lineTo(x + 1, 10); ctx.stroke();
+      ellipse(ctx, x + 1, 9, 2.4, 6, i % 2 ? '#e2bf55' : '#d4ab3c');
+    }
+  });
+  canvas(scene, 'stubble', 32, 32, (ctx) => {
+    ctx.fillStyle = '#a7862f'; for (let i = 0; i < 6; i++) ctx.fillRect(4 + i * 5, 24, 1.5, 6);
+  });
+  for (const [key, body] of [['slime', '#58b04c'], ['slime_orange', '#f08a2c']]) canvas(scene, key, 30, 26, (ctx) => {
+    ellipse(ctx, 15, 23, 11, 3, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = body; ctx.beginPath(); ctx.moveTo(3, 22); ctx.quadraticCurveTo(2, 4, 15, 4); ctx.quadraticCurveTo(28, 4, 27, 22); ctx.closePath(); ctx.fill();
+    ellipse(ctx, 10, 10, 4, 3, 'rgba(255,255,255,.45)');
+    circle(ctx, 11, 14, 2.4, '#14240f'); circle(ctx, 19, 14, 2.4, '#14240f');
+  });
+  canvas(scene, 'lamp', 12, 34, (ctx) => {
+    ctx.fillStyle = '#2a2520'; ctx.fillRect(5, 8, 2, 26);
+    ctx.fillStyle = '#f3c76a'; ctx.fillRect(2, 2, 8, 8); ctx.strokeStyle = '#2a2520'; ctx.strokeRect(2, 2, 8, 8);
+  });
+  canvas(scene, 'shrine', 68, 80, (ctx) => {
+    ellipse(ctx, 34, 74, 30, 6, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = '#5f6266'; ctx.fillRect(4, 62, 60, 12);
+    ctx.fillStyle = '#7b7f84'; ctx.fillRect(10, 14, 14, 50); ctx.fillRect(44, 14, 14, 50); ctx.fillRect(6, 6, 56, 12);
+    ctx.fillStyle = '#93979c'; ctx.fillRect(6, 6, 56, 3); ctx.fillRect(10, 14, 3, 50); ctx.fillRect(44, 14, 3, 50);
+    ctx.strokeStyle = '#3a3d41'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(34, 42, 9, 0, Math.PI * 2); ctx.stroke();
+  });
+  canvas(scene, 'light', 256, 256, (ctx) => {
+    const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.55, 'rgba(255,255,255,.75)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256);
+  });
+  canvas(scene, 'glow', 64, 64, (ctx) => {
+    const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(255,248,214,1)'); g.addColorStop(.25, 'rgba(255,226,140,.8)'); g.addColorStop(1, 'rgba(255,200,90,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 64, 64);
+  });
+  canvas(scene, 'spark', 8, 8, (ctx) => { circle(ctx, 4, 4, 3, '#fff'); });
+}
+
+export function makePerson(scene, key, { cloak, trim = '#e8c15a', skin = '#d9a77c', hair = '#2b1d14', stache = false }) {
+  canvas(scene, key, 26, 36, (ctx) => {
+    ellipse(ctx, 13, 33, 9, 3, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = '#2b2622'; ctx.fillRect(8, 24, 4, 9); ctx.fillRect(14, 24, 4, 9);       // legs
+    ctx.fillStyle = cloak; ctx.beginPath(); ctx.moveTo(4, 28); ctx.lineTo(7, 13); ctx.lineTo(19, 13); ctx.lineTo(22, 28); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = trim; ctx.fillRect(7, 17, 12, 2); ctx.fillRect(12, 19, 2, 8);           // trim + clasp line
+    circle(ctx, 13, 9, 6, skin);
+    ctx.fillStyle = hair; ctx.beginPath(); ctx.arc(13, 8, 6.4, Math.PI, 0); ctx.fill(); ctx.fillRect(7, 7, 2, 4);
+    ctx.fillStyle = '#1b1410'; ctx.fillRect(10, 9, 1.6, 1.6); ctx.fillRect(14.6, 9, 1.6, 1.6);
+    if (stache) { ctx.fillStyle = '#2b1d14'; ctx.fillRect(9, 12, 8, 2); ctx.fillRect(8, 13, 2, 2); ctx.fillRect(16, 13, 2, 2); }
+  });
+}
+
+// Weapon sprites: small, drawn in code, one per weapon family (see data/weapons.json). The same drawing feeds the
+// Phaser texture (leaders, ground drops) and the DOM icons (HUD, wheel, menus), so each shape exists once.
+function drawWeapon(ctx, w) {
+  const col = w.color || '#ccc', wood = '#7a5a34';
+  const line = (x1, y1, x2, y2, c, lw) => { ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+  const t = w.type.toLowerCase();
+  if (t === 'fists') { circle(ctx, 7, 16, 5, col); circle(ctx, 14, 12, 5, col); }
+  else if (t === 'dual blades') { line(6, 25, 6, 5, col, 2); line(14, 25, 14, 5, col, 2); line(3, 21, 9, 21, wood, 2); line(11, 21, 17, 21, wood, 2); }
+  else if (t === 'katana') { line(10, 26, 10, 7, col, 2.5); line(11, 8, 12, 3, col, 2); line(6, 21, 14, 21, '#2a2a30', 2); line(10, 26, 10, 22, '#2a2a30', 3); }
+  else if (t === 'yumi bow') { ctx.strokeStyle = wood; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(3, 14, 13, -1.3, 1.3); ctx.stroke(); line(9, 2, 9, 26, '#ddd', 1); line(3, 14, 15, 14, col, 1.4); }
+  else if (t === 'bow') { ctx.strokeStyle = wood; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(4, 14, 11, -1.2, 1.2); ctx.stroke(); line(10, 4, 10, 24, '#ddd', 1); }
+  else if (t === 'slingshot') { line(10, 26, 10, 14, wood, 3); line(10, 14, 4, 4, wood, 2); line(10, 14, 16, 4, wood, 2); line(4, 4, 16, 4, '#d9c9a0', 1); circle(ctx, 10, 5, 2.5, col); }
+  else if (t === 'throwing axe') { line(10, 26, 10, 12, wood, 2); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(10, 4); ctx.lineTo(17, 8); ctx.lineTo(10, 14); ctx.lineTo(5, 9); ctx.fill(); }
+  else if (t === 'axe') { line(10, 26, 10, 4, wood, 3); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(10, 4); ctx.lineTo(18, 7); ctx.lineTo(18, 14); ctx.lineTo(10, 12); ctx.fill(); }
+  else if (t === 'hammer') { line(10, 26, 10, 6, wood, 3); ctx.fillStyle = col; ctx.fillRect(4, 2, 12, 7); }
+  else if (t === 'staff' || t === 'wand') { line(10, 26, 10, 6, wood, t === 'wand' ? 2 : 3); circle(ctx, 10, 5, t === 'wand' ? 3 : 4, col); }
+  else if (t === 'spear' || t === 'trident') { line(10, 27, 10, 4, wood, 2); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(13, 8); ctx.lineTo(7, 8); ctx.fill(); if (t === 'trident') { line(5, 3, 5, 9, col, 2); line(15, 3, 15, 9, col, 2); line(5, 9, 15, 9, col, 2); } }
+  else if (t === 'shield') { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(3, 5); ctx.lineTo(17, 5); ctx.lineTo(17, 15); ctx.lineTo(10, 25); ctx.lineTo(3, 15); ctx.fill(); line(10, 6, 10, 22, '#e8c15a', 2); }
+  else if (t === 'dagger') { line(10, 24, 10, 10, col, 3); line(6, 24, 14, 24, wood, 2); }
+  else { line(10, 25, 10, 3, col, 3); line(5, 20, 15, 20, wood, 3); }          // sword, greatsword
+}
+export function makeWeapon(scene, w) { canvas(scene, 'wpn_' + w.id, 20, 28, ctx => drawWeapon(ctx, w)); }
+// DOM icon for the HUD, the wheel and the menus. Drawn once per family and kept as a small data URL.
+const iconCache = new Map();
+export function weaponIconURL(w) {
+  const key = w.family || w.id; if (iconCache.has(key)) return iconCache.get(key);
+  let url = '';
+  try { const c = document.createElement('canvas'); c.width = 20; c.height = 28; drawWeapon(c.getContext('2d'), w); url = c.toDataURL(); } catch { /* no canvas: the icon stays blank */ }
+  iconCache.set(key, url); return url;
+}
+
+// A treasure chest (closed and open), the troll's cave mouth and the troll. All drawn once, on first use.
+export function makeChest(scene) {
+  const draw = open => ctx => {
+    ellipse(ctx, 14, 25, 12, 3, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = '#6b4424'; ctx.fillRect(3, 12, 22, 12);
+    ctx.fillStyle = '#8a5a30'; ctx.fillRect(3, open ? 4 : 8, 22, open ? 5 : 6);
+    ctx.fillStyle = '#e8c15a'; ctx.fillRect(3, 14, 22, 2); ctx.fillRect(12, 13, 4, 5);
+    if (open) { ctx.fillStyle = '#1b1410'; ctx.fillRect(5, 10, 18, 3); }
+  };
+  canvas(scene, 'chest', 28, 28, draw(false)); canvas(scene, 'chest_open', 28, 28, draw(true));
+}
+export function makeBuzz(scene) {   // a buzzstone: black and yellow
+  canvas(scene, 'buzz', 14, 14, ctx => { ctx.fillStyle = '#16120a'; ctx.beginPath(); ctx.moveTo(7, 0); ctx.lineTo(13, 7); ctx.lineTo(7, 13); ctx.lineTo(1, 7); ctx.fill(); ctx.fillStyle = '#e8c01a'; ctx.beginPath(); ctx.moveTo(7, 3); ctx.lineTo(10, 7); ctx.lineTo(7, 10); ctx.lineTo(4, 7); ctx.fill(); });
+}
+export function makeCave(scene) {
+  canvas(scene, 'cave', 64, 64, ctx => {
+    ctx.fillStyle = '#4a4a52'; ctx.beginPath(); ctx.moveTo(0, 64); ctx.lineTo(4, 22); ctx.quadraticCurveTo(32, -8, 60, 22); ctx.lineTo(64, 64); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#15110f'; ctx.beginPath(); ctx.moveTo(14, 64); ctx.lineTo(16, 34); ctx.quadraticCurveTo(32, 14, 48, 34); ctx.lineTo(50, 64); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#5d5d66'; for (const [x, y] of [[8, 30], [52, 28], [22, 14], [42, 14]]) circle(ctx, x, y, 4, '#5d5d66');
+  });
+}
+export function makeTroll(scene) {
+  canvas(scene, 'troll', 44, 56, ctx => {
+    ellipse(ctx, 22, 53, 17, 4, 'rgba(0,0,0,.35)');
+    ctx.fillStyle = '#3d3a2e'; ctx.fillRect(11, 38, 8, 14); ctx.fillRect(25, 38, 8, 14);               // legs
+    ctx.fillStyle = '#5f7a4e'; ctx.beginPath(); ctx.moveTo(5, 42); ctx.lineTo(8, 16); ctx.lineTo(36, 16); ctx.lineTo(39, 42); ctx.closePath(); ctx.fill();   // body
+    ctx.fillStyle = '#4a6240'; ctx.fillRect(2, 20, 7, 20); ctx.fillRect(35, 20, 7, 20);                 // arms
+    ctx.fillStyle = '#6b4a2e'; ctx.fillRect(10, 30, 24, 6);                                             // belt
+    circle(ctx, 22, 11, 9, '#6b8a58');                                                                  // head
+    ctx.fillStyle = '#e8e0c8'; ctx.fillRect(15, 17, 3, 5); ctx.fillRect(26, 17, 3, 5);                  // tusks
+    ctx.fillStyle = '#ffcf4a'; ctx.fillRect(16, 9, 3, 3); ctx.fillRect(25, 9, 3, 3);                    // eyes
+  });
+}
+
+export function makeBuilding(scene, b) {
+  const T = 32, w = b.w * T, h = b.h * T, roofH = Math.round(h * 0.58);
+  canvas(scene, 'bld_' + b.id, w + 8, h + 20, (ctx) => {
+    const ox = 4, top = 16;
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(ox + 6, top + h - 4, w, 10);
+    // walls
+    ctx.fillStyle = '#d8c7a4'; ctx.fillRect(ox, top + roofH - 8, w, h - roofH + 8);
+    ctx.fillStyle = '#6a4a2c';
+    for (let x = 0; x <= w; x += T) ctx.fillRect(ox + Math.min(x, w - 4), top + roofH - 8, 4, h - roofH + 8);
+    ctx.fillRect(ox, top + h - 4, w, 4);
+    // windows
+    ctx.fillStyle = '#3b3a36';
+    for (let x = T / 2; x < w; x += T) if (Math.abs(x - ((b.door[0] - b.x) * T + T / 2)) > 10) ctx.fillRect(ox + x - 6, top + roofH + 6, 12, 10);
+    // roof
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 4, top + roofH); ctx.lineTo(ox + 10, top - 12); ctx.lineTo(ox + w - 10, top - 12); ctx.lineTo(ox + w + 4, top + roofH); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.12)'; for (let y = top - 6; y < top + roofH; y += 8) ctx.fillRect(ox, y, w, 2);
+    ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.fillRect(ox - 4, top + roofH - 4, w + 8, 4);
+    // door
+    const dx = ox + (b.door[0] - b.x) * T + 8;
+    ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22);
+    ctx.fillStyle = '#e8c15a'; ctx.fillRect(dx + 11, top + h - 12, 2, 2);
+  });
+}
+
+// Camp props for Wayfarers' Rest: a campfire and tents (colour per tent).
+export function makeCamp(scene, tents) {
+  canvas(scene, 'campfire', 40, 36, (ctx) => {
+    ellipse(ctx, 20, 30, 15, 5, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = '#6a4a2c'; ctx.fillRect(8, 24, 24, 4); ctx.fillRect(12, 20, 4, 8); ctx.fillRect(24, 20, 4, 8);
+    ctx.fillStyle = '#e8923a'; ctx.beginPath(); ctx.moveTo(20, 4); ctx.lineTo(29, 24); ctx.lineTo(11, 24); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#ffd36a'; ctx.beginPath(); ctx.moveTo(20, 11); ctx.lineTo(25, 24); ctx.lineTo(15, 24); ctx.closePath(); ctx.fill();
+  });
+  tents.forEach((t, i) => canvas(scene, 'tent_' + i, t.w * 32, t.h * 32 + 14, (ctx) => {
+    const w = t.w * 32, h = t.h * 32;
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(4, h - 2, w, 10);
+    ctx.fillStyle = t.color; ctx.beginPath(); ctx.moveTo(w / 2, 2); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.moveTo(w / 2, 2); ctx.lineTo(w / 2 + 8, h); ctx.lineTo(w / 2 - 8, h); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(w / 2, 2); ctx.lineTo(0, h); ctx.moveTo(w / 2, 2); ctx.lineTo(w, h); ctx.stroke();
+  }));
+}
+
+// ---- v0.10 sea art: boats, the four sea monsters, the purple treasure box and the sunken ship. Swap for real sprites under the same keys. ----
+export function makeSea(scene) {
+  canvas(scene, 'foamy', 30, 26, ctx => {                                          // a white slime, same shape as the green one
+    ellipse(ctx, 15, 23, 11, 3, 'rgba(0,0,0,.25)');
+    ctx.fillStyle = '#eaf4f7'; ctx.beginPath(); ctx.moveTo(3, 22); ctx.quadraticCurveTo(2, 4, 15, 4); ctx.quadraticCurveTo(28, 4, 27, 22); ctx.closePath(); ctx.fill();
+    for (const [x, y, r] of [[8, 5, 3], [15, 3, 3.5], [22, 5, 3]]) circle(ctx, x, y, r, '#ffffff');                // foam crest
+    ellipse(ctx, 10, 10, 4, 3, 'rgba(255,255,255,.8)');
+    circle(ctx, 11, 14, 2.4, '#1c2c33'); circle(ctx, 19, 14, 2.4, '#1c2c33');
+  });
+  canvas(scene, 'serpent', 64, 52, ctx => {
+    ellipse(ctx, 32, 48, 26, 4, 'rgba(0,0,0,.3)');
+    ctx.strokeStyle = '#2f6a5a'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(6, 44); ctx.bezierCurveTo(16, 20, 26, 50, 34, 30); ctx.bezierCurveTo(40, 14, 50, 30, 52, 16); ctx.stroke();
+    ctx.strokeStyle = '#4a9a80'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(6, 42); ctx.bezierCurveTo(16, 18, 26, 48, 34, 28); ctx.stroke();
+    circle(ctx, 54, 13, 8, '#2f6a5a'); ctx.fillStyle = '#ffcf4a'; ctx.fillRect(55, 9, 3, 3); ctx.fillStyle = '#d9402a'; ctx.fillRect(58, 16, 6, 2);
+    ctx.fillStyle = '#3e8a74'; for (const x of [18, 30, 44]) { ctx.beginPath(); ctx.moveTo(x, 24); ctx.lineTo(x + 4, 14); ctx.lineTo(x + 8, 24); ctx.fill(); }
+  });
+  canvas(scene, 'mermaid', 30, 40, ctx => {
+    ellipse(ctx, 15, 37, 10, 3, 'rgba(0,0,0,.2)');
+    ctx.fillStyle = '#3aa0a8'; ctx.beginPath(); ctx.moveTo(10, 22); ctx.lineTo(20, 22); ctx.lineTo(19, 33); ctx.lineTo(26, 38); ctx.lineTo(15, 36); ctx.lineTo(4, 38); ctx.lineTo(11, 33); ctx.closePath(); ctx.fill();   // tail
+    ctx.fillStyle = '#e8c0a0'; ctx.fillRect(10, 12, 10, 11);
+    circle(ctx, 15, 9, 6, '#f0cfae'); ctx.fillStyle = '#c4406a'; ctx.beginPath(); ctx.arc(15, 7, 7, Math.PI, 0); ctx.fill(); ctx.fillRect(7, 7, 3, 14); ctx.fillRect(20, 7, 3, 14);
+    ctx.fillStyle = '#2d1a22'; ctx.fillRect(12, 10, 2, 2); ctx.fillRect(17, 10, 2, 2);
+  });
+  canvas(scene, 'kraken', 96, 84, ctx => {
+    ellipse(ctx, 48, 78, 40, 5, 'rgba(0,0,0,.35)');
+    ctx.strokeStyle = '#7a2f5a'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+    for (const [x0, x1, c] of [[16, 4, 60], [30, 22, 74], [66, 76, 74], [80, 92, 60]]) { ctx.beginPath(); ctx.moveTo(x0 + 8, 54); ctx.quadraticCurveTo(x0 - 6, c, x1, 78); ctx.stroke(); }
+    ctx.fillStyle = '#9a3f74'; ctx.beginPath(); ctx.moveTo(14, 54); ctx.quadraticCurveTo(10, 4, 48, 4); ctx.quadraticCurveTo(86, 4, 82, 54); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.beginPath(); ctx.ellipse(34, 20, 12, 7, -0.4, 0, 6.3); ctx.fill();
+    circle(ctx, 34, 36, 7, '#f6e9b0'); circle(ctx, 62, 36, 7, '#f6e9b0'); circle(ctx, 35, 37, 3.4, '#1a0c14'); circle(ctx, 61, 37, 3.4, '#1a0c14');
+  });
+  canvas(scene, 'tentacle', 22, 22, ctx => { circle(ctx, 11, 11, 9, '#7a2f5a'); circle(ctx, 8, 8, 3, '#c46a9a'); });
+  for (const [key, hull, trim] of [['boat_rowboat', '#8a5a30', '#c49a5a'], ['boat_skiff', '#3f6a8a', '#e8e0c8'], ['boat_sloop', '#a8323a', '#f0e6c0']]) canvas(scene, key, 44, 34, ctx => {
+    ellipse(ctx, 22, 28, 18, 4, 'rgba(0,0,0,.25)');
+    ctx.fillStyle = hull; ctx.beginPath(); ctx.moveTo(2, 18); ctx.lineTo(42, 18); ctx.lineTo(36, 29); ctx.lineTo(8, 29); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = trim; ctx.fillRect(2, 16, 40, 3);
+    if (key !== 'boat_rowboat') { ctx.fillStyle = '#4a3220'; ctx.fillRect(21, 2, 2, 16); ctx.fillStyle = trim; ctx.beginPath(); ctx.moveTo(23, 3); ctx.lineTo(37, 15); ctx.lineTo(23, 15); ctx.closePath(); ctx.fill(); }
+  });
+  canvas(scene, 'secret_box', 28, 26, ctx => {                                      // the purple plastic box: lid, latch and a little shine
+    ellipse(ctx, 14, 23, 11, 3, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = '#6a2fa8'; ctx.fillRect(3, 9, 22, 13); ctx.fillStyle = '#8a4fd0'; ctx.fillRect(3, 6, 22, 5);
+    ctx.fillStyle = '#4a1f7a'; ctx.fillRect(3, 20, 22, 2); ctx.fillStyle = '#d8c0ff'; ctx.fillRect(12, 10, 4, 5); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(5, 7, 8, 2);
+  });
+  canvas(scene, 'secret_box_open', 28, 26, ctx => {
+    ellipse(ctx, 14, 23, 11, 3, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = '#6a2fa8'; ctx.fillRect(3, 11, 22, 11); ctx.fillStyle = '#8a4fd0'; ctx.fillRect(3, 2, 22, 4); ctx.fillStyle = '#1b1020'; ctx.fillRect(5, 11, 18, 3);
+  });
+  canvas(scene, 'wreck', 192, 96, ctx => {                                          // a broken hull, a snapped mast and tangled sails
+    ellipse(ctx, 96, 82, 84, 8, 'rgba(0,0,0,.28)');
+    ctx.fillStyle = '#4a3a2a'; ctx.beginPath(); ctx.moveTo(10, 50); ctx.lineTo(182, 40); ctx.lineTo(160, 80); ctx.lineTo(30, 84); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#6a5238'; for (let x = 24; x < 170; x += 14) ctx.fillRect(x, 46 - (x > 100 ? 2 : 0), 6, 32);
+    ctx.fillStyle = '#2e2218'; ctx.fillRect(86, 4, 6, 50); ctx.fillStyle = '#cfc8b0'; ctx.beginPath(); ctx.moveTo(92, 8); ctx.lineTo(128, 26); ctx.lineTo(92, 40); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(47,111,154,.45)'; ctx.beginPath(); ctx.ellipse(96, 84, 90, 10, 0, 0, 6.3); ctx.fill();   // waterline
+  });
+  canvas(scene, 'dock_glow', 8, 8, ctx => circle(ctx, 4, 4, 3, '#ffe38a'));
+}
+
+// ---------- v0.11 The Gloomwild: jungle plants, mark shrines and the beasts ----------
+export const PLANT_FRAMES = { jtree: [0, 0, 54, 66], vine: [54, 0, 34, 48], bush: [88, 0, 36, 28] };   // one shared texture, so a screen full of jungle plants batches into few draw calls
+export function makeJungle(scene) {
+  canvas(scene, 'jplants', 124, 66, (ctx) => {
+    ctx.save(); ctx.translate(0, 0);                                   // a broad, dark canopy tree wrapped in vines
+    ellipse(ctx, 27, 60, 18, 5, 'rgba(0,0,0,.32)');
+    ctx.fillStyle = '#4a3320'; ctx.fillRect(22, 34, 10, 26);
+    circle(ctx, 14, 30, 14, '#1f4a2a'); circle(ctx, 40, 30, 14, '#1f4a2a'); circle(ctx, 27, 18, 17, '#265a31');
+    circle(ctx, 20, 14, 8, '#3a7a40'); circle(ctx, 34, 24, 6, '#356e3a');
+    ctx.strokeStyle = '#4d9a3a'; ctx.lineWidth = 2; for (const x of [12, 27, 42]) { ctx.beginPath(); ctx.moveTo(x, 28); ctx.quadraticCurveTo(x + 4, 42, x - 2, 54); ctx.stroke(); }
+    ctx.restore(); ctx.save(); ctx.translate(54, 0);                    // a hanging curtain of vines
+    ellipse(ctx, 17, 44, 12, 3, 'rgba(0,0,0,.25)');
+    ctx.strokeStyle = '#3f8a3a'; ctx.lineWidth = 3;
+    for (const [x, h] of [[7, 36], [14, 44], [21, 40], [28, 34]]) { ctx.beginPath(); ctx.moveTo(x, 2); ctx.quadraticCurveTo(x + 5, h / 2, x - 1, h); ctx.stroke(); ellipse(ctx, x - 1, h, 3, 2, '#5cb04a'); }
+    ctx.fillStyle = '#6a4a2a'; ctx.fillRect(2, 0, 30, 4);
+    ctx.restore(); ctx.save(); ctx.translate(88, 0);                    // canopy brush
+    ellipse(ctx, 18, 24, 15, 4, 'rgba(0,0,0,.25)');
+    circle(ctx, 10, 17, 9, '#2f6a35'); circle(ctx, 26, 17, 9, '#2f6a35'); circle(ctx, 18, 11, 10, '#3f8a43');
+    [[8, 12], [20, 7], [27, 14], [15, 16]].forEach(([x, y]) => circle(ctx, x, y, 2, '#d85a7a'));
+    ctx.restore();
+  });
+  const tex = scene.textures.get('jplants'); for (const [k, [x, y, w, h]] of Object.entries(PLANT_FRAMES)) if (!tex.has(k)) tex.add(k, 0, x, y, w, h);
+  canvas(scene, 'web', 56, 56, (ctx) => {                                     // the Grand Spider's web, drawn over you
+    ctx.strokeStyle = 'rgba(245,245,255,.9)'; ctx.lineWidth = 1.5;
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; ctx.beginPath(); ctx.moveTo(28, 28); ctx.lineTo(28 + Math.cos(a) * 26, 28 + Math.sin(a) * 26); ctx.stroke(); }
+    for (const r of [8, 15, 22]) { ctx.beginPath(); for (let i = 0; i <= 8; i++) { const a = i * Math.PI / 4, rr = r * (i % 2 ? 0.9 : 1); ctx[i ? 'lineTo' : 'moveTo'](28 + Math.cos(a) * rr, 28 + Math.sin(a) * rr); } ctx.stroke(); }
+  });
+}
+// One generator draws every jungle beast from a few parts. kind picks the silhouette, c is the body colour, a the accent.
+const BEASTS = {
+  spore_slime: ['blob', '#8f74b8', '#d4e58a', 30, 26], horned_beetle: ['beetle', '#3a4a6a', '#d9c48a', 34, 26], creepy_moth: ['moth', '#b8a4c9', '#5a3a6a', 32, 28],
+  goober_goblin: ['goblin', '#a6b84e', '#c0763a', 30, 36], jungle_dog: ['dog', '#8a6a3a', '#d9c48a', 38, 28], evil_pixy: ['pixy', '#c8709c', '#a8dce8', 24, 30],
+  vine_lurker: ['lurker', '#4f7a3a', '#c9d96a', 44, 40], rot_hound: ['dog', '#6a4a52', '#b8985a', 40, 30], mire_archer: ['archer', '#6d7a46', '#e0c86a', 46, 40], bog_troll: ['ogre', '#5f6e52', '#7a5a3a', 64, 68],
+  green_monkey: ['monkey', '#93b04a', '#eadfae', 34, 40], spider_monkey: ['monkey', '#6b4a36', '#b8805a', 38, 44],
+  velociraptor: ['raptor', '#86994a', '#e0b84a', 52, 44], saber_cat: ['cat', '#c8903a', '#f4eadb', 54, 38], thornback_boar: ['boar', '#6a4a3a', '#e8e0c8', 54, 38], mire_crocodile: ['croc', '#6d7a46', '#d9d29a', 62, 30],
+  dire_wolf: ['dog', '#4a4f5a', '#c8d2e0', 66, 50], grand_spider: ['spider', '#2a2a32', '#c0302a', 68, 46], black_bear: ['bear', '#2a2420', '#c0a070', 66, 58],
+  jungle_centaur: ['centaur', '#8a5a2a', '#d9b27a', 64, 66], mossback_ogre: ['ogre', '#80905a', '#8a6a3a', 62, 70], canopy_wyvern: ['wyvern', '#2f7a6a', '#e8c04a', 72, 56],
+};
+// Royal Field Art finish: a dark outline, a light rim on the upper left and a shaded underside, so every beast keeps a clear silhouette at game size.
+function finishBeast(ctx, w, h) {
+  const img = ctx.getImageData(0, 0, w, h), d = img.data, a = (x, y) => (x < 0 || y < 0 || x >= w || y >= h) ? 0 : d[(y * w + x) * 4 + 3];
+  const solid = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) solid[y * w + x] = a(x, y) > 150 ? 1 : 0;
+  const s = (x, y) => (x < 0 || y < 0 || x >= w || y >= h) ? 0 : solid[y * w + x];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const o = (y * w + x) * 4;
+    if (!solid[y * w + x]) { if (s(x - 1, y) || s(x + 1, y) || s(x, y - 1) || s(x, y + 1)) { d[o] = 16; d[o + 1] = 22; d[o + 2] = 16; d[o + 3] = 255; } continue; }
+    const rim = !s(x - 2, y - 1) || !s(x - 1, y - 2) ? 26 : 0, shade = !s(x + 2, y + 1) || !s(x + 1, y + 2) ? -34 : 0, k = rim + shade;
+    if (k) { d[o] = Math.max(0, Math.min(255, d[o] + k)); d[o + 1] = Math.max(0, Math.min(255, d[o + 1] + k)); d[o + 2] = Math.max(0, Math.min(255, d[o + 2] + k)); }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+export const BEAST_KEYS = Object.keys(BEASTS);
+export function makeBeasts(scene) {
+  for (const [key, [kind, c, a, w, h]] of Object.entries(BEASTS)) canvas(scene, key, w, h, (ctx) => {
+    const cx = w / 2, by = h - 6, line = (x0, y0, x1, y1, col, lw) => { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); };
+    const eyes = (x, y, col = '#fff', r = 2) => { circle(ctx, x - 4, y, r, col); circle(ctx, x + 4, y, r, col); ctx.fillStyle = '#111'; ctx.fillRect(x - 4.5, y - 0.5, 2, 2); ctx.fillRect(x + 3.5, y - 0.5, 2, 2); };
+    ellipse(ctx, cx, h - 4, w * 0.36, 4, 'rgba(0,0,0,.3)');
+    if (kind === 'blob') { ellipse(ctx, cx, by - 8, 13, 11, c); ellipse(ctx, cx - 4, by - 12, 5, 3, 'rgba(255,255,255,.3)'); [[-6, -4], [5, -10], [8, -3]].forEach(([x, y]) => circle(ctx, cx + x, by + y, 2.2, a)); eyes(cx, by - 9); }
+    else if (kind === 'beetle') { ellipse(ctx, cx, by - 8, 14, 9, c); line(cx, by - 16, cx, by, '#1d2638', 2); [-9, 0, 9].forEach(x => { line(cx + x, by - 2, cx + x - 3, by + 3, '#222', 2); }); circle(ctx, cx + 11, by - 9, 5, '#222'); line(cx + 12, by - 13, cx + 17, by - 22, a, 3); line(cx + 14, by - 12, cx + 21, by - 17, a, 3); }
+    else if (kind === 'moth') { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(cx, by - 12); ctx.lineTo(cx - 15, by - 24); ctx.lineTo(cx - 12, by - 4); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(cx, by - 12); ctx.lineTo(cx + 15, by - 24); ctx.lineTo(cx + 12, by - 4); ctx.closePath(); ctx.fill(); circle(ctx, cx - 8, by - 15, 3, a); circle(ctx, cx + 8, by - 15, 3, a); ellipse(ctx, cx, by - 9, 3, 8, '#3a2a44'); eyes(cx, by - 14, '#f4ff8a', 1.6); }
+    else if (kind === 'goblin') { ellipse(ctx, cx, by - 10, 8, 10, c); circle(ctx, cx, by - 25, 8, c); ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(cx - 8, by - 26); ctx.lineTo(cx - 17, by - 30); ctx.lineTo(cx - 8, by - 21); ctx.fill(); ctx.beginPath(); ctx.moveTo(cx + 8, by - 26); ctx.lineTo(cx + 17, by - 30); ctx.lineTo(cx + 8, by - 21); ctx.fill(); eyes(cx, by - 26, '#ffeb6a'); ctx.fillStyle = a; ctx.fillRect(cx - 7, by - 10, 14, 4); line(cx - 5, by - 1, cx - 6, by + 4, '#3a5a2a', 3); line(cx + 5, by - 1, cx + 6, by + 4, '#3a5a2a', 3); }
+    else if (kind === 'monkey') {   // long limbs and a curled tail so it reads as a monkey, not a frog; the spider monkey is lankier
+      const L = w > 36 ? 5 : 0;
+      ctx.strokeStyle = c; ctx.lineWidth = 3.2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx - 6, by - 10); ctx.bezierCurveTo(cx - 24, by - 8, cx - 26, by - 30 - L, cx - 14, by - 34 - L); ctx.stroke();
+      line(cx - 8, by - 20, cx - 17, by - 6 - L, c, 3.4); line(cx + 8, by - 20, cx + 17, by - 6 - L, c, 3.4); circle(ctx, cx - 17, by - 5 - L, 2.4, a); circle(ctx, cx + 17, by - 5 - L, 2.4, a);
+      [-4, 4].forEach(x => { line(cx + x, by - 6, cx + x + x / 2, by + 1, c, 4.2); ellipse(ctx, cx + x + x / 2, by + 2, 3.4, 1.8, a); });
+      ellipse(ctx, cx, by - 15, 8.5, 10 + L / 2, c); ellipse(ctx, cx, by - 13, 5, 7, a);
+      circle(ctx, cx - 10, by - 31 - L / 2, 4.4, c); circle(ctx, cx + 10, by - 31 - L / 2, 4.4, c); circle(ctx, cx - 10, by - 31 - L / 2, 2.2, a); circle(ctx, cx + 10, by - 31 - L / 2, 2.2, a);
+      circle(ctx, cx, by - 28 - L / 2, 8.4, c); ellipse(ctx, cx, by - 26 - L / 2, 6, 5.2, a); eyes(cx, by - 30 - L / 2, '#fff', 1.7); ctx.fillStyle = '#2a1a12'; ctx.fillRect(cx - 1.2, by - 25 - L / 2, 2.4, 1.6);
+    }
+    else if (kind === 'lurker') {   // a mound of vines with a hungry mouth; it sits still until you step close
+      ellipse(ctx, cx, by - 6, 18, 8, '#3a5a2a');
+      [[-14, -26, -8], [14, -28, 8], [0, -34, 0], [-20, -14, -14], [20, -14, 14]].forEach(([x, y, k]) => { ctx.strokeStyle = c; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx + x * 0.4, by - 8); ctx.quadraticCurveTo(cx + x + k, by + y * 0.5, cx + x, by + y); ctx.stroke(); circle(ctx, cx + x, by + y, 2.4, a); });
+      ellipse(ctx, cx, by - 16, 11, 9, '#2a3a22'); ellipse(ctx, cx, by - 14, 8, 5.5, '#7a2a3a'); ctx.fillStyle = '#f4efe0'; for (let t = -3; t <= 3; t++) { ctx.beginPath(); ctx.moveTo(cx + t * 2.4 - 1, by - 19); ctx.lineTo(cx + t * 2.4, by - 15); ctx.lineTo(cx + t * 2.4 + 1, by - 19); ctx.fill(); }
+      circle(ctx, cx - 6, by - 23, 2, '#e8f06a'); circle(ctx, cx + 6, by - 23, 2, '#e8f06a');
+    }
+    else if (kind === 'archer') {   // a bog lizard with a swollen throat sac, for spitting
+      ellipse(ctx, cx - 2, by - 12, 14, 9, c); line(cx - 14, by - 10, cx - 24, by - 4, c, 5); [-8, 6].forEach(x => { line(cx + x, by - 5, cx + x - 2, by + 2, c, 4); ellipse(ctx, cx + x - 2, by + 3, 4, 1.8, c); });
+      circle(ctx, cx + 14, by - 20, 7, c); ellipse(ctx, cx + 20, by - 18, 6, 4, c); circle(ctx, cx + 12, by - 26, 2.6, '#f4efe0'); circle(ctx, cx + 17, by - 25, 2.6, '#f4efe0'); circle(ctx, cx + 12, by - 26, 1.2, '#111'); circle(ctx, cx + 17, by - 25, 1.2, '#111');
+      circle(ctx, cx + 12, by - 11, 6.5, a); circle(ctx, cx + 10, by - 13, 2, 'rgba(255,255,255,.5)'); ctx.fillStyle = '#3a4a2a'; for (let t = 0; t < 4; t++) ctx.fillRect(cx - 12 + t * 5, by - 21, 2, 3);
+    }
+    else if (kind === 'dog') { ellipse(ctx, cx - 2, by - 12, w * 0.3, h * 0.2, c); circle(ctx, cx + w * 0.3, by - 17, h * 0.15, c); ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(cx + w * 0.3 - 4, by - 17 - h * 0.15); ctx.lineTo(cx + w * 0.3, by - 17 - h * 0.3); ctx.lineTo(cx + w * 0.3 + 4, by - 17 - h * 0.15); ctx.fill(); line(cx - w * 0.3, by - 14, cx - w * 0.42, by - 22, c, 4); [-0.2, -0.05, 0.12, 0.24].forEach(f => line(cx + w * f, by - 6, cx + w * f, by + 2, c, 4)); ctx.fillStyle = a; ctx.fillRect(cx + w * 0.3 + 3, by - 15, 5, 3); circle(ctx, cx + w * 0.3 + 1, by - 19, 1.6, '#ffdd55'); }
+    else if (kind === 'pixy') { ctx.fillStyle = 'rgba(159,232,255,.7)'; ctx.beginPath(); ctx.ellipse(cx - 8, by - 18, 8, 5, -0.6, 0, 7); ctx.ellipse(cx + 8, by - 18, 8, 5, 0.6, 0, 7); ctx.fill(); ellipse(ctx, cx, by - 10, 4, 7, c); circle(ctx, cx, by - 19, 5, '#f4d9c4'); eyes(cx, by - 19, '#fff', 1.4); ctx.fillStyle = '#7a2a9a'; ctx.beginPath(); ctx.moveTo(cx - 4, by - 22); ctx.lineTo(cx, by - 31); ctx.lineTo(cx + 4, by - 22); ctx.fill(); circle(ctx, cx + 9, by - 6, 2.5, a); }
+    else if (kind === 'raptor') { ellipse(ctx, cx - 4, by - 18, 15, 10, c); line(cx - 16, by - 16, cx - 28, by - 8, c, 6); line(cx + 8, by - 22, cx + 16, by - 34, c, 7); ellipse(ctx, cx + 20, by - 36, 8, 5, c); ctx.fillStyle = '#fff'; [0, 3, 6].forEach(i => ctx.fillRect(cx + 17 + i, by - 33, 2, 3)); circle(ctx, cx + 22, by - 38, 1.8, a); [-6, 6].forEach(x => { line(cx + x, by - 10, cx + x - 2, by + 2, c, 5); line(cx + x - 2, by + 2, cx + x + 4, by + 3, a, 2); }); line(cx - 14, by - 22, cx - 12, by - 10, a, 3); }
+    else if (kind === 'cat') { ellipse(ctx, cx - 2, by - 14, 20, 10, c); circle(ctx, cx + 20, by - 20, 8, c); ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(cx + 14, by - 26); ctx.lineTo(cx + 15, by - 33); ctx.lineTo(cx + 20, by - 27); ctx.fill(); ctx.beginPath(); ctx.moveTo(cx + 22, by - 27); ctx.lineTo(cx + 27, by - 33); ctx.lineTo(cx + 28, by - 25); ctx.fill(); ctx.fillStyle = a; ctx.fillRect(cx + 22, by - 17, 2, 8); ctx.fillRect(cx + 26, by - 17, 2, 8); circle(ctx, cx + 22, by - 22, 1.6, '#ffe46a'); line(cx - 20, by - 18, cx - 28, by - 28, c, 4); [-12, -2, 8, 16].forEach(x => line(cx + x, by - 8, cx + x, by + 2, c, 5)); ctx.fillStyle = '#7a4a1a'; [[-8, -18], [0, -20], [8, -17]].forEach(([x, y]) => ctx.fillRect(cx + x, by + y, 3, 6)); }
+    else if (kind === 'boar') { ellipse(ctx, cx - 2, by - 14, 20, 12, c); circle(ctx, cx + 20, by - 14, 9, c); ctx.fillStyle = a; ctx.beginPath(); ctx.moveTo(cx + 24, by - 10); ctx.lineTo(cx + 32, by - 14); ctx.lineTo(cx + 25, by - 14); ctx.fill(); circle(ctx, cx + 22, by - 17, 1.6, '#fff'); ctx.fillStyle = '#3a2a22'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(cx - 14 + i * 5, by - 24); ctx.lineTo(cx - 12 + i * 5, by - 31); ctx.lineTo(cx - 9 + i * 5, by - 24); ctx.fill(); } [-12, -2, 10, 18].forEach(x => line(cx + x, by - 6, cx + x, by + 2, '#3a2a22', 5)); }
+    else if (kind === 'croc') { ellipse(ctx, cx, by - 8, 26, 8, c); ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(cx + 22, by - 14); ctx.lineTo(cx + 36, by - 10); ctx.lineTo(cx + 22, by - 4); ctx.fill(); ctx.fillStyle = '#fff'; for (let i = 0; i < 5; i++) ctx.fillRect(cx + 24 + i * 3, by - 10, 2, 3); line(cx - 24, by - 8, cx - 36, by - 4, c, 6); circle(ctx, cx + 18, by - 16, 2.4, '#ffdd55'); ctx.fillStyle = a; for (let i = 0; i < 7; i++) ctx.fillRect(cx - 18 + i * 6, by - 17, 3, 4); [-12, 8].forEach(x => line(cx + x, by - 3, cx + x - 3, by + 3, c, 5)); }
+    else if (kind === 'spider') { ellipse(ctx, cx, by - 18, 15, 12, c); circle(ctx, cx + 14, by - 20, 7, c); ellipse(ctx, cx - 4, by - 20, 5, 5, a); [-1, 1].forEach(sd => [0, 1, 2, 3].forEach(i => { const x0 = cx + 4 - i * 6, ky = by - 26 + i * 3; line(x0, by - 16, x0 + sd * 2, ky, '#15151a', 3); line(x0 + sd * 2, ky, x0 + sd * 8, by + 4, '#15151a', 3); })); [0, 1, 2, 3].forEach(i => circle(ctx, cx + 16 + (i % 2) * 3, by - 24 + Math.floor(i / 2) * 4, 1.6, a)); }
+    else if (kind === 'bear') { ellipse(ctx, cx, by - 22, 22, 18, c); circle(ctx, cx + 12, by - 38, 12, c); circle(ctx, cx + 4, by - 48, 4.5, c); circle(ctx, cx + 20, by - 48, 4.5, c); ellipse(ctx, cx + 18, by - 35, 6, 4.5, a); circle(ctx, cx + 20, by - 37, 2, '#111'); circle(ctx, cx + 11, by - 41, 1.8, '#ffdd55'); [-12, 12].forEach(x => { ellipse(ctx, cx + x, by - 5, 7, 8, c); ctx.fillStyle = '#e8e0d0'; for (const i of [0, 1, 2]) ctx.fillRect(cx + x - 4 + i * 3, by + 2, 2, 3); }); }
+    else if (kind === 'centaur') { ellipse(ctx, cx - 6, by - 20, 22, 11, c); ellipse(ctx, cx - 14, by - 24, 8, 4, 'rgba(255,255,255,.14)'); [-18, -8, 6, 14].forEach(x => line(cx + x, by - 12, cx + x - 1, by + 2, '#5a3a1a', 4)); line(cx - 26, by - 22, cx - 34, by - 12, '#2a1a0a', 4); ellipse(ctx, cx + 12, by - 36, 7, 12, '#4a6a8a'); ellipse(ctx, cx + 12, by - 33, 7, 2.6, '#c9a14a'); line(cx + 5, by - 40, cx + 1, by - 30, '#e0b890', 3.5); line(cx + 19, by - 42, cx + 28, by - 56, '#e0b890', 3.5); circle(ctx, cx + 12, by - 53, 6.5, '#e0b890'); ctx.fillStyle = '#2a1a0a'; ctx.beginPath(); ctx.arc(cx + 12, by - 55, 7, Math.PI, 0); ctx.fill(); ctx.fillRect(cx + 5, by - 55, 3, 9); ctx.fillStyle = '#111'; ctx.fillRect(cx + 9, by - 53, 2, 2); ctx.fillRect(cx + 14, by - 53, 2, 2); line(cx + 28, by - 56, cx + 30, by - 22, a, 2.6); ctx.fillStyle = '#c9d2da'; ctx.beginPath(); ctx.moveTo(cx + 27, by - 56); ctx.lineTo(cx + 29, by - 66); ctx.lineTo(cx + 32, by - 56); ctx.fill(); }
+    else if (kind === 'ogre') { ellipse(ctx, cx, by - 26, 22, 24, c); circle(ctx, cx + 2, by - 56, 11, c); ctx.fillStyle = '#e8e0c8'; ctx.beginPath(); ctx.moveTo(cx - 3, by - 49); ctx.lineTo(cx - 1, by - 43); ctx.lineTo(cx + 1, by - 49); ctx.fill(); ctx.beginPath(); ctx.moveTo(cx + 4, by - 49); ctx.lineTo(cx + 6, by - 43); ctx.lineTo(cx + 8, by - 49); ctx.fill(); eyes(cx + 2, by - 58, '#ffdd55', 2); ['#4d9a3a', '#3f8a3a'].forEach((col, i) => ellipse(ctx, cx - 10 + i * 18, by - 38, 8, 5, col)); line(cx - 22, by - 40, cx - 28, by - 14, c, 8); line(cx + 22, by - 40, cx + 30, by - 20, c, 8); line(cx + 30, by - 20, cx + 32, by - 60, a, 5); [-8, 9].forEach(x => line(cx + x, by - 8, cx + x, by + 2, c, 9)); }
+    else if (kind === 'wyvern') { ellipse(ctx, cx, by - 22, 16, 9, c); ctx.fillStyle = '#245f52'; ctx.beginPath(); ctx.moveTo(cx - 4, by - 26); ctx.lineTo(cx - 30, by - 50); ctx.lineTo(cx - 16, by - 22); ctx.fill(); ctx.beginPath(); ctx.moveTo(cx + 4, by - 26); ctx.lineTo(cx + 30, by - 50); ctx.lineTo(cx + 16, by - 22); ctx.fill(); line(cx + 12, by - 26, cx + 22, by - 36, c, 6); circle(ctx, cx + 25, by - 38, 6, c); ctx.fillStyle = a; ctx.beginPath(); ctx.moveTo(cx + 30, by - 38); ctx.lineTo(cx + 38, by - 36); ctx.lineTo(cx + 30, by - 34); ctx.fill(); line(cx - 14, by - 22, cx - 32, by - 12, c, 4); ctx.fillStyle = '#c0302a'; ctx.beginPath(); ctx.moveTo(cx - 32, by - 14); ctx.lineTo(cx - 38, by - 10); ctx.lineTo(cx - 32, by - 8); ctx.fill(); circle(ctx, cx + 26, by - 40, 1.6, '#ffdd55'); [-4, 6].forEach(x => line(cx + x, by - 14, cx + x, by - 6, a, 3)); }
+    finishBeast(ctx, w, h);
+  });
+}
+export function makeMarkShrine(scene) {
+  canvas(scene, 'mark_glow', 40, 40, (ctx) => { const g = ctx.createRadialGradient(20, 20, 2, 20, 20, 19); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 40, 40); });
+}
+
+// ---- Paper-cut art (the new direction): flat layered shapes, smooth edges, a pale paper rim and a soft drop shadow under every layer. No pixel outline pass. ----
+function cutShape(ctx, path, fill, lift = 1) {
+  ctx.save(); ctx.translate(2.5 * lift, 4 * lift); ctx.fillStyle = 'rgba(12,24,14,.30)'; ctx.beginPath(); path(ctx); ctx.fill(); ctx.restore();
+  ctx.beginPath(); path(ctx); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,252,232,.5)'; ctx.stroke();
+}
+export function makePaperBoss(scene) {   // The Rot Mother, drawn at 2x and shown at half size (scale 0.5 in data) so the edges stay smooth
+  canvas(scene, 'rot_mother', 180, 170, (ctx, w, h) => {
+    const cx = 90, by = 156; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ellipse(ctx, cx, by + 2, 62, 8, 'rgba(10,20,12,.35)');
+    [[-60, -22, '#2f4a2a'], [60, -22, '#2f4a2a'], [-44, -6, '#3a5a30'], [44, -6, '#3a5a30'], [-24, 2, '#3a5a30'], [24, 2, '#3a5a30']].forEach(([x, k, col]) => cutShape(ctx, g => { g.moveTo(cx + x * 0.35, by - 24); g.bezierCurveTo(cx + x * 0.8, by - 10 + k, cx + x * 1.1, by + k, cx + x * 1.15, by + 4); g.bezierCurveTo(cx + x * 0.9, by + 6, cx + x * 0.7, by - 2 + k, cx + x * 0.2, by - 6); g.closePath(); }, col));   // root tendrils
+    cutShape(ctx, g => { g.moveTo(cx - 40, by - 4); g.bezierCurveTo(cx - 50, by - 60, cx - 30, by - 96, cx, by - 98); g.bezierCurveTo(cx + 30, by - 96, cx + 50, by - 60, cx + 40, by - 4); g.closePath(); }, '#587a3c', 1.2);       // body
+    cutShape(ctx, g => { g.ellipse(cx, by - 42, 22, 30, 0, 0, Math.PI * 2); }, '#9bb35a', 0.6);                                                                                                            // pale belly
+    [[-12, -52], [8, -36], [-4, -26], [14, -56]].forEach(([x, y]) => { ctx.fillStyle = 'rgba(70,90,40,.55)'; ctx.beginPath(); ctx.arc(cx + x, by + y, 4, 0, 7); ctx.fill(); });
+    [[-1, '#486a34'], [1, '#486a34']].forEach(([sd, col]) => cutShape(ctx, g => { g.moveTo(cx + sd * 34, by - 78); g.bezierCurveTo(cx + sd * 66, by - 74, cx + sd * 78, by - 46, cx + sd * 70, by - 24); g.lineTo(cx + sd * 60, by - 26); g.bezierCurveTo(cx + sd * 66, by - 48, cx + sd * 56, by - 62, cx + sd * 32, by - 62); g.closePath(); }, col, 0.9));   // arms
+    [[-1], [1]].forEach(([sd]) => [0, 1, 2].forEach(i => cutShape(ctx, g => { g.ellipse(cx + sd * (66 + i * 5), by - 20 + i * 5, 5, 11, sd * (0.5 - i * 0.5), 0, 7); }, '#8fb04a', 0.5)));   // leaf hands
+    cutShape(ctx, g => { g.ellipse(cx, by - 92, 26, 22, 0, 0, 7); }, '#6a8a44', 1);                                                                                                                    // head
+    cutShape(ctx, g => { g.moveTo(cx - 62, by - 100); for (let i = 0; i <= 6; i++) g.quadraticCurveTo(cx - 62 + i * 20.7 - 10, by - 140 - (i % 2) * 6, cx - 62 + i * 20.7, by - 100); g.lineTo(cx + 62, by - 96); g.lineTo(cx - 62, by - 96); g.closePath(); }, '#7a4a7a', 1.3);    // mushroom crown
+    [[-38, -112, 7], [-10, -120, 9], [20, -114, 6], [44, -108, 7], [4, -106, 5]].forEach(([x, y, r]) => { ctx.fillStyle = '#e8dcc0'; ctx.beginPath(); ctx.arc(cx + x, by + y, r, 0, 7); ctx.fill(); });
+    [-1, 1].forEach(sd => { cutShape(ctx, g => g.ellipse(cx + sd * 11, by - 92, 7.5, 8.5, 0, 0, 7), '#f2e46a', 0.3); ctx.fillStyle = '#2a3a1a'; ctx.beginPath(); ctx.ellipse(cx + sd * 11, by - 91, 2.6, 5, 0, 0, 7); ctx.fill(); });                       // eyes
+    cutShape(ctx, g => { g.moveTo(cx - 14, by - 78); g.lineTo(cx - 8, by - 70); g.lineTo(cx - 3, by - 78); g.lineTo(cx + 3, by - 70); g.lineTo(cx + 8, by - 78); g.lineTo(cx + 14, by - 70); g.lineTo(cx + 12, by - 64); g.lineTo(cx - 12, by - 64); g.closePath(); }, '#3a2438', 0.4);   // mouth
+    [[-10, -74], [-2, -74], [6, -74]].forEach(([x, y]) => { ctx.fillStyle = '#f4efe0'; ctx.beginPath(); ctx.moveTo(cx + x, by + y); ctx.lineTo(cx + x + 3, by + y + 6); ctx.lineTo(cx + x + 6, by + y); ctx.fill(); });
+    [[-70, -120, 3], [74, -132, 2.5], [-84, -70, 2.5], [86, -84, 3], [-52, -150, 2], [60, -146, 2]].forEach(([x, y, r]) => { ctx.fillStyle = 'rgba(230,246,120,.85)'; ctx.beginPath(); ctx.arc(cx + x, by + y, r, 0, 7); ctx.fill(); });      // drifting spores
+  });
+}
