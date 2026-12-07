@@ -4,7 +4,7 @@
    "version": "v0.21.1",
    "name": "Follower Subtitles",
    "date": "2026-12-07",
-   "commit": "pending",
+   "commit": "69b5a66",
    "summary": "Follower chatter and advice now share one clean movie-subtitle style: black, bright yellow, short, gone in a few seconds.",
    "highlights": [
     "Followers used to speak two different ways: a grey-black bubble with white text over their head, and Ines's clean green-on-black pop-up for advice. Now both use one consistent style",
