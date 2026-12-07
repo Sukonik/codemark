@@ -569,6 +569,90 @@
      "tollandDeeds": true
     }
    }
+  },
+  {
+   "id": "stolen_harvest",
+   "title": "Stolen Harvest",
+   "giver": "pip_mudsock",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "teahaven"
+    }
+   ],
+   "hint": "Pip Mudsock at the Teahaven terraces says green goobers are raiding the rice paddies.",
+   "steps": [
+    {
+     "text": "Hear Pip Mudsock out at the Teahaven terraces.",
+     "dialog": [
+      [
+       "Pip",
+       "Oh, a tall one! Please, please, listen. Green goobers raided the lower paddies again. Whole sacks of rice, gone overnight."
+      ],
+      [
+       "Pip",
+       "They hauled it up the pass to a camp in Snagwood. Southwest of Emberwell, past the mountain pass. Look for the crooked green flag."
+      ],
+      [
+       "Pip",
+       "I am a farmer. I have a hoe and a very brave hat. Would you take the harvest back?"
+      ],
+      [
+       "",
+       "Pip marks the Snagwood camp for you. Clear it out and come back."
+      ]
+     ]
+    },
+    {
+     "text": "Clear the Goober camp in Snagwood.",
+     "wait": {
+      "flag": "snagwoodCleared"
+     },
+     "again": [
+      [
+       "Pip",
+       "Still green goobers up in Snagwood? Southwest of Emberwell, past the pass. Mind the thicket, it bites."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Pip the harvest is safe.",
+     "dialog": [
+      [
+       "Pip",
+       "The camp is empty? The rice is ours again? Oh, you wonderful tall person. Take these sacks. They were ours anyway."
+      ],
+      [
+       "Moku",
+       "So the goobers lost their cart. Good. Tea calmed us, but it never made us less proud of our rice."
+      ],
+      [
+       "Moku",
+       "Tell your friends in Emberwell that Teahaven pays its debts. We will remember who walked up that pass."
+      ],
+      [
+       "Pip",
+       "And the scarecrow? It ran off with the goobers. I never trusted it."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Pip",
+     "The paddies are quiet and the rice is safe. Say what you like about green goobers, they taught me one thing: a scarecrow is only a scarecrow until it runs away."
+    ]
+   ],
+   "reward": {
+    "gold": 60,
+    "give": {
+     "rice": 6
+    },
+    "flags": {
+     "stolenHarvest": true
+    }
+   }
   }
  ]
 }

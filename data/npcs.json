@@ -4593,7 +4593,7 @@
    "proposed": true,
    "lines": [
     "Standing in water all day is a calling. Ask my toes.",
-    "Green goobers raided the lower rice paddies again! They do not even know how to brew it, they just roll around in the grain. Clear them out before they ruin a batch worthy of Alex's name."
+    "Green goobers raided the lower rice paddies again! Talk to me properly, I have a job for someone tall."
    ],
    "role": "Terrace farmer",
    "where": "Teahaven",
@@ -4606,18 +4606,9 @@
    "goblin": true,
    "hat": "kasa",
    "trim": "#e8e0c8",
-   "stages": [
-    {
-     "if": [
-      "snagwoodCleared"
-     ],
-     "lines": [
-      "The lower paddies are quiet! Not one goober rolling in the grain. Here, take a few sacks of rice back. They were ours anyway.",
-      "Say what you like about green goobers, they did teach me one thing. A scarecrow is only a scarecrow until it runs away."
-     ]
-    }
-   ],
-   "scale": 0.58
+   "stages": [],
+   "scale": 0.58,
+   "quest": "stolen_harvest"
   },
   {
    "id": "mizu_steamwick",

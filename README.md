@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.21.4 Stolen Harvest** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.4/) · [guide](#stolen-harvest-v0214)) 2026-12-07. Stolen Harvest: take Teahaven's rice back from the Snagwood camp.
+
 **v0.21.3 Ten Clean Fonts, Inter Default** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.3/) · [guide](#ten-clean-fonts-inter-default-v0213)) 2026-12-07. Ten clean fonts with Inter as the default; fonts for menu text too.
 
 **v0.21.2 Follower and Companion Chat Options** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.2/) · [guide](#follower-and-companion-chat-options-v0212)) 2026-12-07. Chat options: colour and font for follower and companion subtitles.
@@ -187,7 +189,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.21.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.21.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.21.4** Stolen Harvest | 2026-12-07 | Stolen Harvest chain quest from Pip Mudsock; new camp art; a denser Snagwood. | [Play](https://sukonik.github.io/codemark/versions/v0.21.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.4/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.21.3** Ten Clean Fonts, Inter Default | 2026-12-07 | Ten Google Fonts (Inter default) for chat captions and menu text. | [Play](https://sukonik.github.io/codemark/versions/v0.21.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.3/m/) | [source](https://github.com/Sukonik/codemark/commit/dbfe57f) |
 | **v0.21.2** Follower and Companion Chat Options | 2026-12-07 | Lumen in subtitle style; Follower Chat and Companion Chat options (colour and font). | [Play](https://sukonik.github.io/codemark/versions/v0.21.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.2/m/) | [source](https://github.com/Sukonik/codemark/commit/7452fbd) |
 | **v0.21.1** Follower Subtitles | 2026-12-07 | Follower chatter and advice use one movie-subtitle style (black, bright yellow). | [Play](https://sukonik.github.io/codemark/versions/v0.21.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.1/m/) | [source](https://github.com/Sukonik/codemark/commit/69b5a66) |
@@ -863,6 +866,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Stolen Harvest (v0.21.4)
+
+Find Teahaven, then speak with Pip Mudsock at the rice terraces. Climb the Snagwood pass southwest of Emberwell, clear the Goober camp, then return to Pip. The Quest tab tracks each step. All lore and art are DRAFT.
+
 ## Ten Clean Fonts, Inter Default (v0.21.3)
 
 Open Menu > System > Settings. Follower Chat Options and Companion Chat Options each have a colour and one of ten fonts. Menu Text Options sets the font for menus and the screen. Inter is the default everywhere. All art is DRAFT.
@@ -1404,7 +1411,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.21.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.21.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -1505,7 +1512,7 @@ Concept illustrations are proposed designs, not current gameplay screenshots. Th
 
 ## Roadmap
 
-Next releases: v0.21.4 Stolen Harvest and v0.21.5 Read It Your Way (plan, see [the v0.21 path](docs/plans/v0.21-path.md)).
+Next releases (plan, see [the v0.21 path](docs/plans/v0.21-path.md)): v0.21.5 Read It Your Way and a Better Terminal, v0.21.6 Lyceria Guilds, v0.21.7 The Three Brothers, v0.22 and v0.22.1 the two Lyceria beastfolk towns, then Kingdom 3.
 
 1. **More slice**: smithing, cooking, a second business, NPC hiring, a second region.
 2. **Better story**: more quests built from the RubyPlotLab lore.
