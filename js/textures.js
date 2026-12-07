@@ -480,6 +480,28 @@ export function makeCamp(scene, tents) {
 }
 
 // ---- v0.10 sea art: boats, the four sea monsters, the purple treasure box and the sunken ship. Swap for real sprites under the same keys. ----
+// v0.21.7: the Three Brothers' vehicles. The body is drawn light so setTint(colour) recolours it; wheels and glass stay dark.
+export function makeVehicles(scene) {
+  const wheel = (ctx, x, y, r) => { circle(ctx, x, y, r, '#1c1c22'); circle(ctx, x, y, r * 0.55, '#7a7a84'); circle(ctx, x, y, r * 0.2, '#1c1c22'); };
+  canvas(scene, 'veh_bike', 46, 30, (ctx) => {
+    ellipse(ctx, 23, 27, 19, 3, 'rgba(0,0,0,.25)'); wheel(ctx, 10, 21, 7); wheel(ctx, 36, 21, 7);
+    ctx.strokeStyle = '#f4f4f4'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(10, 21); ctx.lineTo(19, 11); ctx.lineTo(31, 11); ctx.lineTo(36, 21); ctx.moveTo(19, 11); ctx.lineTo(23, 21); ctx.lineTo(10, 21); ctx.moveTo(31, 11); ctx.lineTo(29, 5); ctx.stroke();
+    ctx.strokeStyle = '#1c1c22'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(25, 5); ctx.lineTo(33, 5); ctx.moveTo(15, 9); ctx.lineTo(21, 9); ctx.stroke();
+  });
+  canvas(scene, 'veh_moto', 54, 32, (ctx) => {
+    ellipse(ctx, 27, 29, 22, 3, 'rgba(0,0,0,.25)'); wheel(ctx, 11, 23, 8); wheel(ctx, 43, 23, 8);
+    ctx.fillStyle = '#f4f4f4'; ctx.beginPath(); ctx.moveTo(11, 23); ctx.lineTo(20, 12); ctx.lineTo(36, 12); ctx.lineTo(43, 23); ctx.lineTo(30, 20); ctx.lineTo(19, 22); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#d9d9d9'; ctx.fillRect(24, 8, 12, 5); ctx.fillStyle = '#1c1c22'; ctx.fillRect(20, 13, 10, 4); ctx.fillRect(34, 5, 8, 3); ctx.fillStyle = '#ffe7a0'; ctx.fillRect(44, 11, 4, 4);
+    ctx.strokeStyle = '#1c1c22'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(38, 8); ctx.lineTo(44, 12); ctx.stroke();
+  });
+  canvas(scene, 'veh_car', 66, 38, (ctx) => {
+    ellipse(ctx, 33, 35, 28, 3.5, 'rgba(0,0,0,.28)');
+    ctx.fillStyle = '#f4f4f4'; ctx.beginPath(); ctx.moveTo(4, 28); ctx.lineTo(4, 19); ctx.quadraticCurveTo(6, 15, 16, 14); ctx.lineTo(22, 6); ctx.lineTo(44, 6); ctx.lineTo(52, 14); ctx.quadraticCurveTo(62, 15, 62, 21); ctx.lineTo(62, 28); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#9fc8e0'; ctx.beginPath(); ctx.moveTo(24, 8); ctx.lineTo(32, 8); ctx.lineTo(32, 14); ctx.lineTo(19, 14); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(35, 8); ctx.lineTo(43, 8); ctx.lineTo(49, 14); ctx.lineTo(35, 14); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#c8c8c8'; ctx.fillRect(4, 24, 58, 4); ctx.fillStyle = '#ffe7a0'; ctx.fillRect(58, 19, 5, 4); ctx.fillStyle = '#c0302a'; ctx.fillRect(3, 19, 3, 4);
+    wheel(ctx, 17, 29, 7); wheel(ctx, 49, 29, 7);
+  });
+}
 export function makeSea(scene) {
   canvas(scene, 'foamy', 30, 26, ctx => {                                          // a white slime, same shape as the green one
     ellipse(ctx, 15, 23, 11, 3, 'rgba(0,0,0,.25)');

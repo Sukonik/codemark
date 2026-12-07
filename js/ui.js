@@ -131,6 +131,7 @@ export function startHud() {
   $('btnWeapon').onclick = () => openWheel();
   document.querySelectorAll('[data-qi]').forEach(b => { b.onclick = () => openMenu(b.dataset.qi); });   // v0.12.7: backpack, weapons, magic
   $('btnRide').onclick = () => (UI.onHorse || UI.onRide)();
+  $('btnVehicle').onclick = () => { if (G.vehRiding()) { toast(G.vehDismount().msg, 'good'); refreshHud(); } else openMenu('vehicle'); };
   $('btnDog').onclick = () => UI.onDog && UI.onDog(); $('btnCat').onclick = () => UI.onCat && UI.onCat(); $('btnEagle').onclick = () => UI.onEagle && UI.onEagle();
   if (!window.__spellTimer) window.__spellTimer = setInterval(() => { if (G.S && !$('hud').hidden) { refreshSpellBar(); refreshCastBtn(); } }, 300);
   G.on(t => { if (t === 'spell' || t === 'load') refreshSpellBar(); });
@@ -149,6 +150,7 @@ export function refreshHud() {
   $('hudGold').textContent = S.gold + ' gold';
   $('btnTerm').hidden = $('btnPhone').hidden = !G.hasJumpDrive();   // the JumpDrive wakes both
   refreshWeaponIcon();
+  { const vb = $('btnVehicle'); if (vb) { vb.hidden = !(G.S.prefs?.vehicleButton && G.vehOwned().length); vb.classList.toggle('on', G.vehRiding()); } }
   { const r = $('btnRide'); if (r) { r.hidden = false; r.classList.toggle('on', !!G.S.mounts?.riding); r.setAttribute('aria-pressed', !!G.S.mounts?.riding); }
     for (const [k, id] of [['dog', 'btnDog'], ['cat', 'btnCat'], ['eagle', 'btnEagle']]) { const d = $(id); if (d) { d.hidden = G.S.pets?.buttons?.[k] === false || (k !== 'dog' && !G.S.pets?.buttons?.[k]); d.classList.toggle('on', !!G.petOutId(k)); } } }
   refreshClock();
@@ -774,7 +776,7 @@ const MENU = [
   { id: 'status', label: 'Status', pages: ['status'] },
   { id: 'world', label: 'World', pages: ['land', 'farm', 'guilds', 'houses', 'bestiary', 'log'] },
   { id: 'business', label: 'Business', pages: ['books', 'reports', 'ventures'] },
-  { id: 'people', label: 'People', pages: ['followers', 'companions', 'staff', 'horse', 'markbook'] },
+  { id: 'people', label: 'People', pages: ['followers', 'companions', 'staff', 'horse', 'vehicle', 'markbook'] },
   { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
   { id: 'save', label: 'Save', pages: ['save'] },
   { id: 'system', label: 'System', pages: ['settings', 'controls', 'addons'] },
@@ -806,6 +808,7 @@ export function openMenu(active) {
     { id: 'log', label: 'Log', render: renderLog },
     { id: 'followers', label: 'Followers', render: renderFollowers, bind: bindFollowers, on: G.followersOn() },
     { id: 'horse', label: 'Horse', render: renderHorse, bind: bindHorse, on: !!G.horse() },
+    { id: 'vehicle', label: 'Vehicle', render: renderVehicle, bind: bindVehicle, on: G.vehOwned().length > 0 },
     { id: 'staff', label: 'Staff', render: renderStaff, bind: bindStaff, on: G.S.crew.length > 0 || Object.keys(G.S.rescues || {}).length > 0 },
     { id: 'companions', label: 'Companions', render: renderCompanions, bind: bindCompanions, on: true },
     { id: 'music', label: 'Music', render: renderMusic, bind: bindMusic },
@@ -1225,6 +1228,7 @@ export function openShop(kind) {
   if (cfg.dogs) return openDogShop(kind);
   if (cfg.pets) return openPetShop(kind, cfg.pets);
   if (cfg.horses) return openHorseShop(kind);
+  if (cfg.vehicles) return openVehicleShop(kind);
   const b = G.D.world.buildings.find(x => x.id === kind);
   if (kind === 'th_pagoda' && G.thGreet()) toast('The Elder writes your name in the ledger', 'good');
   openSheet(b.name, [{
@@ -1788,6 +1792,7 @@ function renderSettings() {
   return `<h3 class="section">Performance</h3><ul class="list">
     <li class="row"><span class="grow"><b>RAM saver</b><small>Off by default. Turn it on for a smaller drawing size and less memory use; the picture is a little softer. Good for older phones.</small></span><label class="switch"><input type="checkbox" data-pref="ramSaver" ${p.ramSaver ? 'checked' : ''}> ${p.ramSaver ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Spell buttons</b><small>Off by default. Shows your quick-slot spells as buttons on screen. The magic wheel (U) and keys 1 to 4 always work.</small></span><label class="switch"><input type="checkbox" data-pref="spellButtons" ${p.spellButtons ? 'checked' : ''}> ${p.spellButtons ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Vehicle button 🛞</b><small>Off by default. Adds a wheel button on screen once you own a vehicle: tap it to pick which bike, motorcycle or car to ride, and tap it again to get off.</small></span><label class="switch"><input type="checkbox" data-pref="vehicleButton" ${p.vehicleButton ? 'checked' : ''}> ${p.vehicleButton ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Battery saver</b><small>Off by default. Caps the game at 30 frames per second and turns off the night glow, so phones stay cooler.</small></span><label class="switch"><input type="checkbox" data-pref="batterySaver" ${p.batterySaver ? 'checked' : ''}> ${p.batterySaver ? 'On' : 'Off'}</label></li></ul>
     <h3 class="section">Screen</h3><ul class="list">
     <li class="row"><span class="grow"><b>Match screen resolution</b><small>On by default. Draws the game at your screen's real sharpness and re-matches when the screen changes, like when you mirror with AirPlay or cast. Off draws at standard sharpness.</small></span><label class="switch"><input type="checkbox" data-pref="matchScreen" ${p.matchScreen !== false ? 'checked' : ''}> ${p.matchScreen !== false ? 'On' : 'Off'}</label></li>
@@ -1826,7 +1831,7 @@ function fsNote() {
   return V.isFullscreen() ? 'You are in full screen. Tap to leave it (Esc works on a keyboard).' : 'Hides the browser bars so the game fills the screen.';
 }
 function bindSettings(body) {
-  body.onchange = e => { const k = e.target.dataset.pref; if (!k) return; G.setPref(k, e.target.checked); V.refit(); renderSheet(); };
+  body.onchange = e => { const k = e.target.dataset.pref; if (!k) return; G.setPref(k, e.target.checked); V.refit(); renderSheet(); refreshHud(); };
   body.onclick = e => { if (e.target.closest('[data-subreset]')) { G.resetSubs(); toast('Text style reset', 'good'); return renderSheet(); } const sb = e.target.closest('[data-subk]'); if (sb) { if (G.setSub(sb.dataset.subk, sb.dataset.subv)) renderSheet(); return; } const b = e.target.closest('[data-scr]'); if (!b) return; if (b.dataset.scr === 'fit') { V.refit(); renderSheet(); } else V.toggleFullscreen().then(() => setTimeout(renderSheet, 300)); };
 }
 
@@ -2088,4 +2093,46 @@ function renderReports() {
   };
   const sec = (title, kind) => { const l = rs.filter(r => r.kind === kind); return l.length ? `<h3 class="section">${title}</h3><ul class="list">${l.map(one).join('')}</ul>` : ''; };
   return sec('Shops and workshops', 'business') + sec('Stalls on your land', 'stall') + sec('Investments', 'investment');
+}
+
+// ---------- v0.21.7 The Three Brothers: the garage and the Vehicle menu ----------
+function vehDot(c) { return `<span style="display:inline-block;width:.8em;height:.8em;border-radius:50%;background:${esc(c)};margin-right:.4em;border:1px solid rgba(255,255,255,.35)"></span>`; }
+export function openVehicleShop(id) {
+  const b = G.D.world.buildings.find(x => x.id === id), V = G.VEH();
+  openSheet(b.name, [{
+    id: 'garage', label: 'Garage',
+    render: () => {
+      const S = G.S, owned = new Set(G.vehOwned().map(v => v.model));
+      const group = t => `<h3 class="section">${esc(t.icon)} ${esc(t.name)}s <small>${t.speed}x speed${t.reduce ? ', soaks ' + Math.round(t.reduce * 100) + '% of mob damage' : ''}</small></h3><p class="note">${esc(t.perk)}</p><ul class="list">${V.models.filter(m => m.type === t.id).map(m => `<li class="row"><span class="grow"><b>${vehDot(m.color)}${esc(m.name)}</b><small>${esc(m.note)}${owned.has(m.id) ? ' · you own one' : ''}</small></span><button data-vbuy="${m.id}" ${S.gold >= m.price ? '' : 'disabled'}>${m.price} gold</button></li>`).join('')}</ul>`;
+      return `<p>${esc(V.lines.greeting)}</p><p class="note">${esc(V.lines.fear)}</p>
+        ${V.types.map(group).join('')}
+        <p class="note">Every sale earns the garage a ${Math.round((V.shop.margin || 0.25) * 100)}% margin. Your sales so far: ${S.vehicles.sales}, worth ${S.vehicles.profit} gold of profit to the brothers. ${G.hasThumbDrive() ? "You carry Alex's Thumb Drive 99." : "Your first vehicle comes with Alex's Thumb Drive 99, free."}</p><p class="note" id="vsNote"></p>`;
+    },
+    bind: body => { body.onclick = e => { const bt = e.target.closest('[data-vbuy]'); if (!bt) return; const r = G.vehBuy(bt.dataset.vbuy); renderSheet(); const n = $('vsNote'); if (n) n.textContent = r.msg; if (r.ok) toast(r.first ? "Alex's Thumb Drive 99 is yours" : 'Vehicle bought', 'good'); refreshHud(); }; },
+  }]);
+}
+function renderVehicle() {
+  const S = G.S, V = G.VEH(), own = G.vehOwned(), act = S.vehicles.riding ? S.vehicles.active : null;
+  const card = v => {
+    const t = G.vehType(v.type), here = act === v.uid, drive = v.spot === 'drive';
+    return `<li class="row" style="display:block"><div style="display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap"><b>${vehDot(v.color)}${esc(v.name)}</b><small>${esc(t.name)} · ${t.speed}x · ${esc(G.vehPlace(v))}</small></div>
+      <form data-vn="${v.uid}" style="display:flex;gap:.4rem;margin:.5rem 0"><input class="r-input" style="flex:1;min-width:0" maxlength="16" value="${esc(v.name)}" aria-label="Name"> <button type="submit" style="flex:none">Name</button></form>
+      <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .6rem">${V.palette.map(c => `<button type="button" data-vc="${v.uid}:${c.color}" aria-label="${esc(c.name)}" title="${esc(c.name)}" style="flex:none;width:28px;height:28px;min-width:0;min-height:0;padding:0;border-radius:50%;background:${c.color};border:2px solid ${c.color.toLowerCase() === v.color.toLowerCase() ? '#fff' : 'rgba(255,255,255,.25)'}"></button>`).join('')}</div>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+        ${here ? `<button data-va="off:${v.uid}">Get off</button>` : `<button data-va="ride:${v.uid}">Ride</button>`}
+        ${drive ? `<button data-va="out:${v.uid}">Bring out</button>` : `<button data-va="park:${v.uid}">Park here</button>${S.vehicles.drive ? `<button data-va="store:${v.uid}">Store</button>` : ''}`}</div></li>`;
+  };
+  const sec = t => { const l = own.filter(v => v.type === t.id); return l.length ? `<h3 class="section">${esc(t.icon)} ${esc(t.name)}s</h3><ul class="list">${l.map(card).join('')}</ul>` : ''; };
+  return `<p>Pick what to ride, give it a name and a colour. You can park one within ${V.shop.homeRadius || 10} tiles of your own land${S.vehicles.drive ? ", or keep it in Alex's Thumb Drive 99 (" + G.vehStoredCount() + ' stored)' : ''}. ${S.vehicles.riding ? 'You are riding now.' : ''}</p>
+    ${V.types.map(sec).join('')}<p class="note">${esc(V.lines.driveNote)} The Vehicle button on screen is in Settings. Walk away from a parked vehicle and it stays where you left it.</p><p class="note" id="vhNote"></p>`;
+}
+function bindVehicle(body) {
+  const done = r => { renderSheet(); const n = $('vhNote'); if (n && r) n.textContent = r.msg; refreshHud(); };
+  body.onclick = e => {
+    const c = e.target.closest('[data-vc]'); if (c) { const [uid, col] = c.dataset.vc.split(':'); G.vehRecolor(+uid, col); return done(); }
+    const b = e.target.closest('[data-va]'); if (!b) return; const [a, uid] = b.dataset.va.split(':'); const id = +uid;
+    if (a === 'ride') return done(G.vehRide(id));
+    if (a === 'off') return done(G.vehDismount()); if (a === 'park') return done(G.vehPark(id)); if (a === 'store') return done(G.vehStore(id)); if (a === 'out') return done(G.vehBringOut(id));
+  };
+  body.onsubmit = e => { e.preventDefault(); const f = e.target.closest('[data-vn]'); if (f && G.vehRename(+f.dataset.vn, f.querySelector('input').value)) toast('Renamed.', 'good'); done(); };
 }

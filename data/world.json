@@ -1794,6 +1794,26 @@
    ]
   },
   {
+   "id": "three_brothers",
+   "name": "The Three Brothers Garage",
+   "kind": "shop",
+   "look": "longhouse",
+   "x": 140,
+   "y": 358,
+   "w": 7,
+   "h": 5,
+   "roof": "#4a5a6a",
+   "door": [
+    143,
+    363
+   ],
+   "keeper": "Enzo",
+   "lines": [
+    "Wheels hang from every rafter and the floor is black with honest oil. A hand-painted sign says: bikes, motorcycles, cars, ask Enzo.",
+    "The brothers renamed themselves after Alex told them about famous makers. The names stay a wink, never a logo."
+   ]
+  },
+  {
    "id": "lantern_market",
    "name": "The Lantern Market",
    "kind": "shop",

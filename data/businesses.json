@@ -2267,6 +2267,14 @@
    "perk": true,
    "legends": true,
    "proposed": true
+  },
+  "three_brothers": {
+   "keeper": "Enzo (DRAFT)",
+   "proposed": true,
+   "greeting": "Welcome to the garage. Wheels, engines, whatever Alex drew on a napkin. We make it run.",
+   "buys": [],
+   "sells": [],
+   "vehicles": true
   }
  },
  "investments": [
