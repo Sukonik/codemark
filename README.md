@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.19.1 The Ninja Keep** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.19.1/) · [guide](#the-ninja-keep-v0191)) 2026-12-07. The Ninja Keep and Temple, and tidier waiting followers.
+
 **v0.19.0 Lyceria Opens** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.19.0/) · [guide](#lyceria-opens-v0190)) 2026-12-07. Lyceria, Kingdom 2, opens its gate.
 
 **v0.18.8 The Red Mansion** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.18.8/) · [guide](#the-red-mansion-v0188)) 2026-12-07. The Red Mansion, and peace with the cossacks for 800 gold.
@@ -151,7 +153,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.19.0) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.19.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.19.1** The Ninja Keep | 2026-12-07 | Six ninja rescues, Ninja Keep and Temple are yours, followers wait clear of signs. | [Play](https://sukonik.github.io/codemark/versions/v0.19.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.19.1/m/) | [source](https://github.com/Sukonik/codemark/commit/c2d2a36) |
 | **v0.19.0** Lyceria Opens | 2026-12-07 | Lyceria gate and city, Sahrani court standing, Duke or Duchess groundwork. | [Play](https://sukonik.github.io/codemark/versions/v0.19.0/) | [Phone](https://sukonik.github.io/codemark/versions/v0.19.0/m/) | [source](https://github.com/Sukonik/codemark/commit/6d1b7f9) |
 | **v0.18.8** The Red Mansion | 2026-12-07 | Cossack camp, Red Mansion trade, peace deal for 800 gold. | [Play](https://sukonik.github.io/codemark/versions/v0.18.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.18.8/m/) | [source](https://github.com/Sukonik/codemark/commit/e0311ad) |
 | **v0.18.7** Fort and Lodge Grounds | 2026-12-07 | Apple Fort and orchard, lodge hunting grounds, recurring viking camp. | [Play](https://sukonik.github.io/codemark/versions/v0.18.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.18.7/m/) | [source](https://github.com/Sukonik/codemark/commit/b54cbf0) |
@@ -809,6 +812,18 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## The Ninja Keep (v0.19.1)
+
+Read the rumors at the Lamplit Cup in Lyceria. Six hostages are held at the Ninja Keep and Ninja Temple on the east edge of Kingdom 2. Free all six and the ninjas leave; both buildings become yours (they cannot be bought) and the Sahrani court thinks better of you.
+
+Followers you send to a property now stand on open ground just in front of it, easy to spot, never on the sign or under the roof.
+
+The six hostages are proposed characters (DRAFT, not canon). All art is DRAFT.
+
+<p align="center"><img src="docs/screenshots/v0.19.1/desktop-ninja-keep.jpg" alt="Ninja Keep" width="60%"></p>
+<p align="center"><img src="docs/screenshots/v0.19.1/desktop-followers-wait.jpg" alt="Followers waiting at a property" width="60%"></p>
+<p align="center"><img src="docs/screenshots/v0.19.1/phone-ninja-keep.jpg" alt="Ninja Keep on a phone" width="30%"></p>
+
 ## Lyceria Opens (v0.19.0)
 
 Kingdom 2 is Lyceria, south of the Orchard Road. Free anyone from a rescue and Captain Kofi Mensah opens the gate. Inside you will find the Sahrani Palace, the Arcanum, the Lamplit Cup inn, the Frost Clinic and the Lantern Market. The Ninja Keep, Lion Stronghold and Tiger Mansion fall in v0.19.1 and v0.19.2; clear all three for Duke or Duchess of Lyceria.
@@ -1223,7 +1238,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.19.0). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.19.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

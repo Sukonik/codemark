@@ -1401,6 +1401,9 @@ export function resolveRescue(id, { role = 'role', bond = null } = {}) {
   }
   if (bond && !r.enslaved) maxBond(r.hostage, bond);
   st.state = 'done'; st.day = S.time.day; logEvent(`${r.enslaved ? 'Freed' : 'Rescued'} ${n.name}`);
+  if (r.lair && RS().rescues.filter(x => x.lair === r.lair).every(x => S.rescues?.[x.id]?.state === 'done')) {   // v0.19.1: the last hostage of a lair frees its buildings
+    const c = lyceriaClear(r.lair); if (c.ok) msg += ` ${c.toast}: ${c.name} is yours to claim.`;
+  }
   emit('rescue'); emit('crew'); emit('gold'); checkDeeds(); autosave(); return { ok: true, msg };
 }
 export function produceVentures() {}   // v0.13.3: businesses now work once a day, at dawn (see ventureProduce), not every hour

@@ -462,7 +462,7 @@
    "seller": "Rasheed Sahrani",
    "prebuilt": "ninja_keep",
    "grant": "ninjaKeepFree",
-   "blurb": "A black-timbered keep on the east edge, held by ninjas. Yours once the ninjas are chased out (coming in v0.19.1)."
+   "blurb": "A black-timbered keep on the east edge, held by ninjas. Yours once the ninjas are chased out."
   },
   {
    "id": "ly_ninja_temple",
@@ -479,7 +479,7 @@
    "seller": "Rasheed Sahrani",
    "prebuilt": "ninja_temple",
    "grant": "ninjaTempleFree",
-   "blurb": "A small temple behind the keep. Yours once the ninjas are chased out (coming in v0.19.1)."
+   "blurb": "A small temple behind the keep. Yours once the ninjas are chased out."
   },
   {
    "id": "ly_lion_stronghold",

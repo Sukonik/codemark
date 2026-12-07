@@ -3993,6 +3993,132 @@
     "honey"
    ],
    "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "tamsin_verrill",
+   "name": "Tamsin Verrill",
+   "x": 134,
+   "y": 389,
+   "cloak": "#d8a23a",
+   "skin": "#b9825a",
+   "mustache": false,
+   "rescue": "ninja_tamsin_verrill",
+   "proposed": true,
+   "lines": [
+    "If you see a lamp out in Lyceria, that is me being sulky about it."
+   ],
+   "role": "Lamp seller from the Lantern Market (DRAFT)",
+   "where": "Ninja Keep, east edge of Lyceria",
+   "bio": "Sold lamp oil on the plaza until ninjas took her to light their keep. DRAFT, proposed character.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "oriel_bashir",
+   "name": "Oriel Bashir",
+   "x": 139,
+   "y": 389,
+   "cloak": "#3a4a8a",
+   "skin": "#9a6a4a",
+   "mustache": false,
+   "rescue": "ninja_oriel_bashir",
+   "proposed": true,
+   "lines": [
+    "I can copy a page in an hour, or ruin it in a minute."
+   ],
+   "role": "Apprentice copyist from the Arcanum (DRAFT)",
+   "where": "Ninja Keep, east edge of Lyceria",
+   "bio": "An Arcanum apprentice who copies spell notes by hand. The ninjas wanted the notes. DRAFT, proposed character.",
+   "likes": [
+    "cheese"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "bao_tran",
+   "name": "Bao Tran",
+   "x": 144,
+   "y": 389,
+   "cloak": "#5a7a4a",
+   "skin": "#d6a47a",
+   "mustache": false,
+   "rescue": "ninja_bao_tran",
+   "proposed": true,
+   "lines": [
+    "Every map is a promise. Some of mine I keep."
+   ],
+   "role": "Mapmaker and trail-walker (DRAFT)",
+   "where": "Ninja Keep, east edge of Lyceria",
+   "bio": "She walks the Lyceria edge and sells maps to caravans. The ninjas wanted her maps of the east trails. DRAFT, proposed character.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "jamal_okoro",
+   "name": "Jamal Okoro",
+   "x": 134,
+   "y": 402,
+   "cloak": "#7a3a2a",
+   "skin": "#7a4a2e",
+   "mustache": false,
+   "rescue": "ninja_jamal_okoro",
+   "proposed": true,
+   "lines": [
+    "A guard who loses his cart should at least keep his dignity. I am working on it."
+   ],
+   "role": "Caravan guard (DRAFT)",
+   "where": "Ninja Temple, east edge of Lyceria",
+   "bio": "A caravan guard who followed a thief into the temple yard and never came out. DRAFT, proposed character.",
+   "likes": [
+    "roast_venison"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "hana_mori",
+   "name": "Hana Mori",
+   "x": 139,
+   "y": 402,
+   "cloak": "#9a4a8a",
+   "skin": "#e0b48e",
+   "mustache": false,
+   "rescue": "ninja_hana_mori",
+   "proposed": true,
+   "lines": [
+    "A song is a very small door. You can walk through it anywhere."
+   ],
+   "role": "Temple singer (DRAFT)",
+   "where": "Ninja Temple, east edge of Lyceria",
+   "bio": "A singer who walked out to the temple to learn its songs. The ninjas would not let her leave. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "dev_rao",
+   "name": "Dev Rao",
+   "x": 144,
+   "y": 402,
+   "cloak": "#c08a4a",
+   "skin": "#b9825a",
+   "mustache": false,
+   "rescue": "ninja_dev_rao",
+   "proposed": true,
+   "lines": [
+    "I climb for a living. I do not enjoy being carried."
+   ],
+   "role": "Lamplighter (DRAFT)",
+   "where": "Ninja Temple, east edge of Lyceria",
+   "bio": "A lamplighter who carried his ladder to the temple to light its lanterns and was kept for it. DRAFT, proposed character.",
+   "likes": [
+    "cider"
+   ],
+   "tags": "proposed, original fantasy RPG character"
   }
  ]
 }

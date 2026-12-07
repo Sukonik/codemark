@@ -1515,6 +1515,16 @@ export class WorldScene extends Phaser.Scene {
       if ((tx >= x - 1 && tx <= x + w && ty >= y && ty <= y + h) && ((tx >= x && tx < x + w && ty < y + h) || (ty === y + h && tx <= x + 1))) { const sp = this.homeSpots(d); if (sp.length) return sp.reduce((a, b) => Math.hypot(a.x - px, a.y - py) < Math.hypot(b.x - px, b.y - py) ? a : b); } }
     return { x: px, y: py };
   }
+  // v0.19.1: followers sent to a property stand on clear ground in front of it, like pets (never on the sign or under the roof), where you can see them
+  waitSpot(id) {
+    const wid = G.waitingAt(id), dest = G.destinations().find(d => d.id === wid); if (!dest) return null;
+    const def = G.plotDef(wid), mates = Object.entries(G.S.followers.waiting).filter(([, w]) => w === wid).map(([k]) => k).sort(), i = Math.max(0, mates.indexOf(id)) + (def ? G.dogsAtHome().filter(d => d.plot === wid).length : 0);
+    let spots = [];
+    if (def) spots = (this.homeSpotsCache ||= {})[wid] ||= this.homeSpots(def);
+    else { const seen = new Set(); for (const [dx, dy] of [[0, 1], [1, 1], [-1, 1], [0, 2], [2, 1], [-2, 1], [1, 2], [-1, 2], [2, 2], [-2, 2]]) { const tx = dest.x + dx, ty = dest.y + dy; if (this.free(tx * T + 16, ty * T + 20)) spots.push({ x: tx * T + 16, y: ty * T + 20 }); } }
+    const pt = spots.length ? spots[i % spots.length] : { x: dest.x * T + 16, y: (dest.y + 1) * T + 20 };
+    return { x: pt.x, y: pt.y + 8 };
+  }
   updateHomeDogs(time) {                                                  // v0.17.1: dogs you sent to a house wait by its door
     const list = G.dogsAtHome(), S = G.S; const per = {};
     for (const { id, plot } of list) {
@@ -1673,8 +1683,8 @@ export class WorldScene extends Phaser.Scene {
         n.fstate0 = '';
         const wait = G.waitingAt(n.id), want = wait ? 'wait:' + wait : 'home';
         if (n.fstate !== want) {
-          n.fstate = want; const spot = wait ? G.waitingSpot(n.id) : null;
-          const x = spot ? spot[0] * T + 16 : n.x * T + 16, y = spot ? spot[1] * T + 28 : n.y * T + 28;   // a lost property sends them home
+          n.fstate = want; const spot = wait ? this.waitSpot(n.id) : null;
+          const x = spot ? spot.x : n.x * T + 16, y = spot ? spot.y : n.y * T + 28;   // a lost property sends them home
           n.s.setPosition(x, y).setDepth(y); if (n.wpn) n.wpn.setPosition(x + 15, y - 6).setDepth(y + 1);
           if (!spot) this.updateQuestNpcs(); else n.s.setVisible(true);
         }
