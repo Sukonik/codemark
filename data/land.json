@@ -366,7 +366,7 @@
    "seller": "Rue Tallow",
    "prebuilt": "hunting_lodge",
    "grant": "banditsBeaten",
-   "blurb": "The bandits' old hunting lodge east of the Orchard Road. Yours once the bandits are gone. A hunter's catch waits on the table each morning."
+   "blurb": "The bandits' old hunting lodge east of the Orchard Road, with hunting grounds all around it. Yours once the bandits are gone. A hunter's catch waits on the table each morning."
   },
   {
    "id": "or_gold_mansion",
@@ -384,6 +384,23 @@
    "prebuilt": "gold_mansion",
    "grant": "goldMansion",
    "blurb": "King Aldric's gift: a gold-roofed mansion near Applewick with its own fishing spring and hunting woods. Rest and sleep here, and it keeps a good table."
+  },
+  {
+   "id": "or_apple_fort",
+   "name": "Apple Fort",
+   "place": "orchard_road",
+   "rect": [
+    138,
+    301,
+    7,
+    5
+   ],
+   "size": "medium",
+   "price": 0,
+   "seller": "Rue Tallow",
+   "prebuilt": "apple_fort",
+   "grant": "rebelsBeaten",
+   "blurb": "The rebels' old stockade east of the Orchard Road, with its own apple orchard. Yours once the rebels are driven out and their prisoner is free. Apples wait on the table each morning."
   }
  ],
  "blueprints": [
@@ -716,6 +733,27 @@
    "stages": [
     {
      "name": "Finished house",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "apple_fort",
+   "name": "Apple Fort",
+   "sizes": [
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#a84a3a",
+   "blurb": "A timber stockade with an apple orchard behind it. Rest and sleep here. Apples wait on the table each morning.",
+   "gives": {
+    "apple": 4
+   },
+   "stages": [
+    {
+     "name": "Finished building",
      "needs": {},
      "xp": 0,
      "minutes": 0

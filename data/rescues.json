@@ -461,7 +461,8 @@
      "text": "She goes home to her father at Kingsreach. You can ask her to join you later."
     }
    ],
-   "errand": null
+   "errand": null,
+   "flag": "rebelsBeaten"
   },
   {
    "id": "cossack_ilvara",
@@ -549,7 +550,7 @@
    "source": "inn",
    "at": "windfall_inn",
    "type": "smith",
-   "rumor": "Vikings are camped south of the town. They took a smith off the Orchard Road. They mean to storm Kingdom 1 or 2 and they need an armory.",
+   "rumor": "Vikings are camped south of the town. They took a smith off the Orchard Road. They mean to storm Kingdom 1 or 2 and they need an armory. They will not leave, and they will not talk. Every time they are beaten, more come.",
    "brief": "Vikings camped south of Applewick took Brynjolf Ashbeard, a smith, to arm their ships. Free him.",
    "hostage": "brynjolf",
    "site": [
@@ -581,7 +582,9 @@
      "text": "He holds a plot of yours and guards the hearth, and still forges gifts for you. (Costs the thane title, 400 gold.)"
     }
    ],
-   "errand": null
+   "errand": null,
+   "camp": true,
+   "recurring": true
   }
  ],
  "emancipation": {
