@@ -8,7 +8,7 @@ LAYOUT: game edge to edge; HUD hugs the safe areas; panels rise as sheets on pho
 :root{color-scheme:dark;--ink:#efe6d2;--mute:#b9ae96;--bg:#121a16;--panel:#1b2520;--panel2:#24302a;--line:#3a4a40;--gold:#e8c15a;--red:#b3262d;--ok:#6fae58;
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 var(--ui-ff,"Inter"),"Alegreya Sans",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}

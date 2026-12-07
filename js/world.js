@@ -282,7 +282,7 @@ export class WorldScene extends Phaser.Scene {
     let t = pool.find(o => !o.active);
     if (!t) {
       if (pool.length >= 14) return;
-      t = this.add.text(0, 0, '', { fontFamily: 'Alegreya Sans', fontSize: '15px', fontStyle: '700', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(7000);
+      t = this.add.text(0, 0, '', { fontFamily: 'Inter, sans-serif', fontSize: '14px', fontStyle: '700', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(7000);
       pool.push(t);
     }
     this.tweens.killTweensOf(t);
@@ -1235,7 +1235,7 @@ export class WorldScene extends Phaser.Scene {
   bossBar(time) {                                                         // a simple health bar for the Rot Mother while you are near her
     const S = G.S, b = this.slimes.find(m => (m.cfg.boss || m.cfg.dboss) && m.hp > 0 && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) < 520);
     if (!b) { if (this.bossG) { this.bossG.setVisible(false); this.bossT.setVisible(false); } return; }
-    if (!this.bossG) { this.bossG = this.add.graphics().setDepth(9000); this.bossT = this.add.text(0, 0, '', { fontFamily: 'Alegreya Sans, sans-serif', fontSize: '14px', fontStyle: '700', color: '#f4efe0' }).setDepth(9001).setOrigin(0.5, 0); }
+    if (!this.bossG) { this.bossG = this.add.graphics().setDepth(9000); this.bossT = this.add.text(0, 0, '', { fontFamily: 'Inter, sans-serif', fontSize: '13px', fontStyle: '700', color: '#f4efe0' }).setDepth(9001).setOrigin(0.5, 0); }
     // drawn in world units at the top of the view, so it stays put and stays sharp at any zoom or pixel ratio
     const cam = this.cameras.main, v = cam.worldView, z = this.baseZoom || 1, w = Math.min(320, v.width * z - 40) / z, x = v.x + (v.width - w) / 2, y = v.y + 84 / z;
     this.bossG.setVisible(true).clear().fillStyle(0x0d1310, 0.8).fillRoundedRect(x - 3 / z, y - 3 / z, w + 6 / z, 16 / z, 6 / z).fillStyle(0x8fb04a, 1).fillRoundedRect(x, y, w * Math.max(0, b.hp / b.cfg.hp), 10 / z, 4 / z);

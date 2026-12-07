@@ -1,0 +1,268 @@
+{
+ "note": "DRAFT. Paper-cut animals (v0.12.6). Farm animals are tended once a day on your own land; wild animals can be hunted. Art: sprites.json animals (built by tools/build_v6_people.py).",
+ "animals": {
+  "sheep": {
+   "name": "Sheep",
+   "kind": "farm",
+   "speed": 14,
+   "tend": {
+    "item": "wool",
+    "n": 1,
+    "verb": "Shear"
+   }
+  },
+  "cow": {
+   "name": "Cow",
+   "kind": "farm",
+   "speed": 12,
+   "tend": {
+    "item": "milk",
+    "n": 2,
+    "verb": "Milk"
+   }
+  },
+  "pig": {
+   "name": "Pig",
+   "kind": "farm",
+   "speed": 16,
+   "tend": {
+    "item": "truffle",
+    "n": 1,
+    "chance": 0.5,
+    "verb": "Feed"
+   }
+  },
+  "goat": {
+   "name": "Goat",
+   "kind": "farm",
+   "speed": 18,
+   "tend": {
+    "item": "milk",
+    "n": 1,
+    "verb": "Milk"
+   }
+  },
+  "horse": {
+   "name": "Horse",
+   "kind": "farm",
+   "speed": 20,
+   "tend": {
+    "item": null,
+    "n": 0,
+    "verb": "Pet"
+   },
+   "likes": [
+    "carrot",
+    "oats"
+   ]
+  },
+  "hen": {
+   "name": "Hen",
+   "kind": "farm",
+   "speed": 14,
+   "tend": {
+    "item": "egg",
+    "n": 1,
+    "verb": "Gather"
+   }
+  },
+  "rooster": {
+   "name": "Rooster",
+   "kind": "farm",
+   "speed": 16,
+   "tend": {
+    "item": "feather",
+    "n": 1,
+    "verb": "Pet"
+   }
+  },
+  "duck": {
+   "name": "Duck",
+   "kind": "farm",
+   "speed": 14,
+   "tend": {
+    "item": "egg",
+    "n": 1,
+    "verb": "Gather"
+   }
+  },
+  "deer": {
+   "name": "Deer",
+   "kind": "wild",
+   "speed": 22,
+   "flee": 110,
+   "hp": 8,
+   "drops": [
+    {
+     "item": "venison",
+     "n": 2
+    },
+    {
+     "item": "hide",
+     "n": 1
+    },
+    {
+     "item": "antler",
+     "n": 1,
+     "chance": 0.25
+    }
+   ]
+  },
+  "rabbit": {
+   "name": "Rabbit",
+   "kind": "wild",
+   "speed": 26,
+   "flee": 90,
+   "hp": 2,
+   "drops": [
+    {
+     "item": "rabbit_meat",
+     "n": 1
+    },
+    {
+     "item": "rabbit_pelt",
+     "n": 1,
+     "chance": 0.5
+    }
+   ]
+  },
+  "mink": {
+   "name": "Mink",
+   "kind": "wild",
+   "speed": 24,
+   "flee": 80,
+   "hp": 3,
+   "drops": [
+    {
+     "item": "mink_pelt",
+     "n": 1
+    }
+   ]
+  },
+  "skunk": {
+   "name": "Skunk",
+   "kind": "wild",
+   "speed": 14,
+   "flee": 60,
+   "hp": 3,
+   "drops": [
+    {
+     "item": "skunk_pelt",
+     "n": 1,
+     "chance": 0.6
+    }
+   ],
+   "stink": true
+  },
+  "fox": {
+   "name": "Fox",
+   "kind": "wild",
+   "speed": 28,
+   "flee": 100,
+   "hp": 5,
+   "drops": [
+    {
+     "item": "fox_pelt",
+     "n": 1
+    },
+    {
+     "item": "raw_meat",
+     "n": 1,
+     "chance": 0.5
+    }
+   ]
+  }
+ },
+ "tendCooldownDays": 1,
+ "landNeeded": true,
+ "horse": {
+  "adoptCost": 150,
+  "names": [
+   "Biscuit",
+   "Juniper",
+   "Ash",
+   "Clover"
+  ],
+  "likes": [
+   "carrot",
+   "oats"
+  ],
+  "kinBond": 50,
+  "feedBond": 10,
+  "feedPerDay": 3,
+  "rideSpeed": 2,
+  "note": "DRAFT. You adopt a horse at the ranch once you own land. A kin horse (bond 50 or more) follows you when you are on foot.",
+  "coats": [
+   {
+    "id": "bay",
+    "name": "Bay",
+    "primary": "#8a5a3a",
+    "accent": "#2d2320",
+    "price": 150
+   },
+   {
+    "id": "chestnut",
+    "name": "Chestnut",
+    "primary": "#a8532a",
+    "accent": "#6a3418",
+    "price": 170
+   },
+   {
+    "id": "black",
+    "name": "Black",
+    "primary": "#2c2826",
+    "accent": "#14110f",
+    "price": 190
+   },
+   {
+    "id": "grey",
+    "name": "Dapple grey",
+    "primary": "#a2a8ae",
+    "accent": "#6e737a",
+    "price": 200
+   },
+   {
+    "id": "palomino",
+    "name": "Palomino",
+    "primary": "#d9b062",
+    "accent": "#f4ecd8",
+    "price": 220
+   },
+   {
+    "id": "white",
+    "name": "White",
+    "primary": "#f0ebe2",
+    "accent": "#d6cdbf",
+    "price": 240
+   },
+   {
+    "id": "dun",
+    "name": "Dun",
+    "primary": "#b99b6c",
+    "accent": "#46372a",
+    "price": 200
+   },
+   {
+    "id": "roan",
+    "name": "Strawberry roan",
+    "primary": "#a8665c",
+    "accent": "#5a342e",
+    "price": 230
+   },
+   {
+    "id": "pinto",
+    "name": "Pinto",
+    "primary": "#efe7da",
+    "accent": "#5a3a26",
+    "price": 260
+   },
+   {
+    "id": "appaloosa",
+    "name": "Appaloosa",
+    "primary": "#e2d8c6",
+    "accent": "#3a2e26",
+    "price": 280
+   }
+  ]
+ }
+}

@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.21.3 Ten Clean Fonts, Inter Default** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.3/) · [guide](#ten-clean-fonts-inter-default-v0213)) 2026-12-07. Ten clean fonts with Inter as the default; fonts for menu text too.
+
 **v0.21.2 Follower and Companion Chat Options** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.2/) · [guide](#follower-and-companion-chat-options-v0212)) 2026-12-07. Chat options: colour and font for follower and companion subtitles.
 
 **v0.21.1 Follower Subtitles** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.1/) · [guide](#follower-subtitles-v0211)) 2026-12-07. Follower subtitles: one clean yellow-on-black style for follower chatter.
@@ -185,7 +187,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.21.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.21.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.21.3** Ten Clean Fonts, Inter Default | 2026-12-07 | Ten Google Fonts (Inter default) for chat captions and menu text. | [Play](https://sukonik.github.io/codemark/versions/v0.21.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.3/m/) | [source](https://github.com/Sukonik/codemark/commit/dbfe57f) |
 | **v0.21.2** Follower and Companion Chat Options | 2026-12-07 | Lumen in subtitle style; Follower Chat and Companion Chat options (colour and font). | [Play](https://sukonik.github.io/codemark/versions/v0.21.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.2/m/) | [source](https://github.com/Sukonik/codemark/commit/7452fbd) |
 | **v0.21.1** Follower Subtitles | 2026-12-07 | Follower chatter and advice use one movie-subtitle style (black, bright yellow). | [Play](https://sukonik.github.io/codemark/versions/v0.21.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.1/m/) | [source](https://github.com/Sukonik/codemark/commit/69b5a66) |
 | **v0.21** Break the Order | 2026-12-07 | Break the Order: Nadia's Moon Key, burn the ledgers at night, the Order relocates, freed hands hired back. | [Play](https://sukonik.github.io/codemark/versions/v0.21/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21/m/) | [source](https://github.com/Sukonik/codemark/commit/a550650) |
@@ -860,6 +863,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Ten Clean Fonts, Inter Default (v0.21.3)
+
+Open Menu > System > Settings. Follower Chat Options and Companion Chat Options each have a colour and one of ten fonts. Menu Text Options sets the font for menus and the screen. Inter is the default everywhere. All art is DRAFT.
+
 ## Follower and Companion Chat Options (v0.21.2)
 
 Open Menu > System > Settings and scroll to Follower Chat Options and Companion Chat Options. Pick a colour and font for each and see the preview. Lumen's tips now appear as subtitles too. All art is DRAFT.
@@ -1397,7 +1404,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.21.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.21.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

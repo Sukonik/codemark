@@ -1,9 +1,10 @@
 {
- "_note": "DRAFT. v0.21.2 subtitle styles for followers and companions (Lumen, the Salt-Knight). Followers default to neon yellow, companions to Lumen's light yellow. Fonts are Google Fonts loaded on demand.",
+ "_note": "DRAFT. v0.21.2 subtitle styles for followers and companions (Lumen, the Salt-Knight). v0.21.3: ten Google Fonts for captions, Inter first and the default, also usable as the menu text font. Fonts load on demand.",
  "defaults": {
   "follower": "yellow",
   "companion": "lightyellow",
-  "font": "default"
+  "font": "default",
+  "uiFont": "default"
  },
  "colors": [
   {
@@ -50,65 +51,73 @@
  "fonts": [
   {
    "id": "default",
-   "name": "Game default",
-   "family": "Alegreya Sans",
+   "name": "Inter (default)",
+   "family": "Inter",
+   "google": "Inter:wght@400;600;700",
    "scale": 1
   },
   {
-   "id": "atkinson",
-   "name": "Clear",
-   "family": "Atkinson Hyperlegible",
-   "google": "Atkinson+Hyperlegible:wght@400;700",
+   "id": "roboto",
+   "name": "Roboto",
+   "family": "Roboto",
+   "google": "Roboto:wght@400;500;700",
    "scale": 1
   },
   {
-   "id": "lexend",
-   "name": "Modern",
-   "family": "Lexend",
-   "google": "Lexend:wght@400;600",
+   "id": "dmsans",
+   "name": "DM Sans",
+   "family": "DM Sans",
+   "google": "DM+Sans:wght@400;500;700",
+   "scale": 1
+  },
+  {
+   "id": "poppins",
+   "name": "Poppins",
+   "family": "Poppins",
+   "google": "Poppins:wght@400;500;600",
+   "scale": 0.94
+  },
+  {
+   "id": "worksans",
+   "name": "Work Sans",
+   "family": "Work Sans",
+   "google": "Work+Sans:wght@400;500;600",
+   "scale": 1
+  },
+  {
+   "id": "sora",
+   "name": "Sora",
+   "family": "Sora",
+   "google": "Sora:wght@400;500;600",
    "scale": 0.92
   },
   {
-   "id": "caveat",
-   "name": "Handwritten",
-   "family": "Caveat",
-   "google": "Caveat:wght@500;700",
-   "scale": 1.2
+   "id": "bebas",
+   "name": "Bebas Neue",
+   "family": "Bebas Neue",
+   "google": "Bebas+Neue",
+   "scale": 1.22
   },
   {
-   "id": "elite",
-   "name": "Typewriter",
-   "family": "Special Elite",
-   "google": "Special+Elite",
-   "scale": 0.92
+   "id": "spacemono",
+   "name": "Space Mono",
+   "family": "Space Mono",
+   "google": "Space+Mono:wght@400;700",
+   "scale": 0.9
   },
   {
-   "id": "pixel",
-   "name": "Pixel",
-   "family": "Press Start 2P",
-   "google": "Press+Start+2P",
-   "scale": 0.62
+   "id": "geist",
+   "name": "Geist",
+   "family": "Geist",
+   "google": "Geist:wght@400;500;600",
+   "scale": 1
   },
   {
-   "id": "fell",
-   "name": "Storybook",
-   "family": "IM Fell English",
-   "google": "IM+Fell+English",
-   "scale": 1.08
-  },
-  {
-   "id": "orbitron",
-   "name": "Sci-fi",
-   "family": "Orbitron",
-   "google": "Orbitron:wght@500;700",
-   "scale": 0.86
-  },
-  {
-   "id": "comic",
-   "name": "Comic",
-   "family": "Comic Neue",
-   "google": "Comic+Neue:wght@400;700",
-   "scale": 1.05
+   "id": "manrope",
+   "name": "Manrope",
+   "family": "Manrope",
+   "google": "Manrope:wght@400;500;700",
+   "scale": 1
   }
  ],
  "sample": {

@@ -94,7 +94,7 @@ function defaults() {
     gearOwned: [],
     buffs: {},
     prefs: { ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true },
-    subs: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default' },   // v0.21.2: chat subtitle colour and font for followers and for companions (data/subtitles.json)
+    subs: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default', uiFont: 'default' },   // v0.21.2 (uiFont v0.21.3: the menu text font, Inter by default): chat subtitle colour and font for followers and for companions (data/subtitles.json)
     crafts: { made: {} },
     ventures: {},
     crew: [],
@@ -188,6 +188,10 @@ const MIGRATIONS = [
   },
   s => { // rev 10 -> 11 (v0.19.0): Lyceria was built where the dungeon blocks used to start (row 344), so the dungeons slid 96 rows down
     if (s.pos && s.pos.y >= 344 * 32) s.pos.y += 96 * 32;
+  },
+  s => { // rev 11 -> 12 (v0.21.3): the caption font list became ten clean UI fonts with Inter first; the old picks (Clear, Modern, Handwritten...) fall back to Inter
+    const keep = ['default', 'roboto', 'dmsans', 'poppins', 'worksans', 'sora', 'bebas', 'spacemono', 'geist', 'manrope'];
+    if (s.subs) for (const k of ['followerFont', 'companionFont']) if (!keep.includes(s.subs[k])) s.subs[k] = 'default';
   },
 ];
 export function migrate(s) {
@@ -835,12 +839,13 @@ export function enchant(id) {
 }
 
 // v0.21.2: follower and companion subtitle style (data/subtitles.json). Companions are Lumen and the Salt-Knight.
-export const SUBS = () => D.subtitles || { defaults: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default' }, colors: [], fonts: [] };
+export const SUBS = () => D.subtitles || { defaults: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default', uiFont: 'default' }, colors: [], fonts: [] };
 export const subKind = id => (id === 'lumen' || COMPANION_IDS.includes(id)) ? 'companion' : 'follower';
 export const subColor = kind => { const c = SUBS().colors, id = S?.subs?.[kind] || SUBS().defaults[kind]; return (c.find(x => x.id === id) || c.find(x => x.id === SUBS().defaults[kind]) || { hex: '#ffe94d' }).hex; };
-export const subFont = (kind = 'follower') => { const f = SUBS().fonts, id = S?.subs?.[kind + 'Font'] || 'default'; return f.find(x => x.id === id) || f[0] || { id: 'default', family: 'Alegreya Sans', scale: 1 }; };
+export const uiFont = () => subFont('ui');
+export const subFont = (kind = 'follower') => { const f = SUBS().fonts, id = S?.subs?.[kind + 'Font'] || 'default'; return f.find(x => x.id === id) || f[0] || { id: 'default', family: 'Inter', scale: 1 }; };
 export function setSub(k, v) {
-  const list = k === 'followerFont' || k === 'companionFont' ? SUBS().fonts : k === 'follower' || k === 'companion' ? SUBS().colors : null;
+  const list = k === 'followerFont' || k === 'companionFont' || k === 'uiFont' ? SUBS().fonts : k === 'follower' || k === 'companion' ? SUBS().colors : null;
   if (!list || !list.some(x => x.id === v)) return false;
   (S.subs ||= { ...SUBS().defaults })[k] = v; emit('subs', { k, v }); autosave(); return true;
 }

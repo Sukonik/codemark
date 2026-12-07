@@ -99,6 +99,6 @@ const kind = G.weaponDef('rumor_knife'); assert.ok(S.weapons.includes('rumor_kni
 // ---- saves: new fields on an old save; the respawn default ----
 const old = JSON.parse(JSON.stringify(G.toPacket())); const st = old.state || old; for (const k of ['boat', 'sea', 'music', 'respawn', 'secrets', 'bards']) delete st[k]; delete st.familiar.lamp; st.rev = 4;
 G.setState(G.migrate ? G.migrate(st) : st); S = G.S;
-assert.deepEqual(S.boat.owned, ['rowboat']); assert.equal(S.respawn, null); assert.equal(S.music.on, true); assert.deepEqual(S.secrets.found, {}); assert.equal(S.familiar.lamp.on, true); assert.equal(S.rev, 11);
+assert.deepEqual(S.boat.owned, ['rowboat']); assert.equal(S.respawn, null); assert.equal(S.music.on, true); assert.deepEqual(S.secrets.found, {}); assert.equal(S.familiar.lamp.on, true); assert.equal(S.rev, 12);
 
 console.log('Sea, boats, bards, music, lamp and treasure tests passed.');

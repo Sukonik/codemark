@@ -251,17 +251,23 @@ export function toast(msg, kind = '') {
 }
 // v0.21.1: follower and companion chatter appears like movie subtitles: black box, bright text, short, gone in a few seconds.
 // v0.21.2: the text colour and font are the player's choice (Settings > Subtitles); Lumen and the Salt-Knight are companions.
+// v0.21.3: ten Google Fonts (Inter first and the default); the same list also sets the menu text font. The Terminal keeps its own mono font.
 let subFontsLoaded = false;
-export function loadSubFonts() {   // the 8 extra Google Fonts, fetched only when someone picks one or opens the settings
+export function loadSubFonts() {   // the ten Google Fonts, fetched only when someone picks one or opens the settings
   if (subFontsLoaded || typeof document === 'undefined') return; subFontsLoaded = true;
   const fams = (G.SUBS().fonts || []).filter(f => f.google).map(f => 'family=' + f.google).join('&'); if (!fams) return;
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?${fams}&display=swap`; document.head.appendChild(l);
 }
+export function applyUiFont() {   // v0.21.3: menu and screen text font (Inter unless the player picked another); Cinzel headings and the Terminal stay as they are
+  if (typeof document === 'undefined' || !G.S) return; const f = G.uiFont(); if (f.google) loadSubFonts();
+  document.documentElement.style.setProperty('--ui-ff', `'${f.family}', Inter, system-ui, sans-serif`);
+}
+G.on(t => { if (t === 'subs' || t === 'load') applyUiFont(); });
 function styleSubs(box) {
   const f = G.subFont('follower'), c = G.subFont('companion'); if (f.google || c.google) loadSubFonts();
   box.style.setProperty('--sub-fc', G.subColor('follower')); box.style.setProperty('--sub-cc', G.subColor('companion'));
-  box.style.setProperty('--sub-ff', `'${f.family}', 'Alegreya Sans', sans-serif`); box.style.setProperty('--sub-fs', f.scale || 1);
-  box.style.setProperty('--sub-cf', `'${c.family}', 'Alegreya Sans', sans-serif`); box.style.setProperty('--sub-cs', c.scale || 1);
+  box.style.setProperty('--sub-ff', `'${f.family}', Inter, sans-serif`); box.style.setProperty('--sub-fs', f.scale || 1);
+  box.style.setProperty('--sub-cf', `'${c.family}', Inter, sans-serif`); box.style.setProperty('--sub-cs', c.scale || 1);
 }
 export function subtitle(name, text, opts = {}) {
   const box = $('subs'); if (!box || !text) return;
@@ -1768,16 +1774,18 @@ function renderSettings() {
     ${subtitleSettings()}
     <p class="note">These are saved with this device's game. A change applies right away.</p>`;
 }
-function subtitleSettings() {   // v0.21.2: two small sections, Follower Chat and Companion Chat, each with a colour and a font
+function subtitleSettings() {   // v0.21.2: small sections, Follower Chat and Companion Chat, each with a colour and a font; v0.21.3 adds Menu Text (font only)
   const SB = G.SUBS(), s = G.S.subs || SB.defaults; loadSubFonts();
   const one = (kind, title, who, sample, cls) => {
     const f = G.subFont(kind), vars = `--sub-fc:${G.subColor('follower')};--sub-cc:${G.subColor('companion')};--sub-ff:'${f.family}',sans-serif;--sub-fs:${f.scale || 1};--sub-cf:'${f.family}',sans-serif;--sub-cs:${f.scale || 1}`;
     return `<h3 class="section">${title}</h3><p class="note">${who}</p>
     <div class="subprev" style="${vars}"><div class="sub${cls}">${esc(sample)}</div></div>
     <b>Colour</b><div class="chips swatch-chips" role="group" aria-label="${kind} chat colour">${SB.colors.map(c => `<button data-subk="${kind}" data-subv="${c.id}" aria-pressed="${s[kind] === c.id}"><i style="--c:${c.hex}"></i>${esc(c.name)}</button>`).join('')}</div>
-    <b>Font</b><div class="chips" role="group" aria-label="${kind} chat font">${SB.fonts.map(x => `<button data-subk="${kind}Font" data-subv="${x.id}" aria-pressed="${s[kind + 'Font'] === x.id}" style="font-family:'${x.family}',sans-serif;text-transform:none">${esc(x.name)}</button>`).join('')}</div>`;
+    <b>Font</b>${fontChips(kind + 'Font', s[kind + 'Font'], kind + ' chat font')}`;
   };
-  return one('follower', 'Follower Chat Options', 'What your followers say as you travel.', SB.sample.follower, '') + one('companion', 'Companion Chat Options', 'What Lumen and the Salt-Knight say.', SB.sample.companion, ' companion');
+  const fontChips = (key, cur, label) => `<div class="chips" role="group" aria-label="${label}">${SB.fonts.map(x => `<button data-subk="${key}" data-subv="${x.id}" aria-pressed="${(cur || 'default') === x.id}" style="font-family:'${x.family}',sans-serif;text-transform:none">${esc(x.name)}</button>`).join('')}</div>`;
+  return one('follower', 'Follower Chat Options', 'What your followers say as you travel.', SB.sample.follower, '') + one('companion', 'Companion Chat Options', 'What Lumen and the Salt-Knight say.', SB.sample.companion, ' companion')
+    + `<h3 class="section">Menu Text Options</h3><p class="note">The font for menus, dialogue and the screen. Inter is the default. Headings and the Terminal keep their own looks.</p>` + fontChips('uiFont', s.uiFont, 'menu text font');
 }
 function screenStatus() {
   const i = V.info(G.S.prefs);

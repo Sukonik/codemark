@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.21.3",
+   "name": "Ten Clean Fonts, Inter Default",
+   "date": "2026-12-07",
+   "commit": "dbfe57f",
+   "summary": "The caption font list is now ten clean Google Fonts with Inter as the default, and the same list can set the menu text font.",
+   "highlights": [
+    "Ten fonts for follower and companion chat: Inter (the default), Roboto, DM Sans, Poppins, Work Sans, Sora, Bebas Neue, Space Mono, Geist and Manrope. They replace the earlier novelty picks, so every choice stays easy to read in a small subtitle box",
+    "New Menu Text Options section in Settings: the same ten fonts for menus, dialogue and the screen. Inter is the default. Headings keep their Cinzel look and the Terminal keeps its own mono font",
+    "Inter also draws the name labels and boss bar in the world, so the text looks the same everywhere",
+    "Fonts that run small or wide, like Bebas Neue and Space Mono, are sized so every pick reads at about the same size",
+    "Old saves load fine: anyone who had picked one of the retired fonts goes back to Inter, and their colours are kept"
+   ],
+   "screenshots": [
+    "desktop-inter-default.jpg",
+    "desktop-font-options.jpg",
+    "desktop-menu-text-manrope.jpg",
+    "desktop-mono-and-bebas.jpg",
+    "phone-font-options.jpg"
+   ]
+  },
+  {
    "version": "v0.21.2",
    "name": "Follower and Companion Chat Options",
    "date": "2026-12-07",
