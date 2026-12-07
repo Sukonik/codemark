@@ -82,8 +82,12 @@ legend{font-size:14px;color:var(--mute);margin-bottom:6px;font-weight:500}
 .lumen[hidden]{display:none}
 /* v0.21.1: follower subtitles. Movie style: black, bright yellow, short, gone in a few seconds. Followers only. */
 .subs{position:absolute;left:50%;bottom:calc(112px + var(--sab));transform:translateX(-50%);display:grid;gap:4px;justify-items:center;pointer-events:none;width:min(86vw,520px)}
-.sub{background:#000000d9;color:#ffe94d;font-weight:600;font-size:15px;line-height:1.3;padding:3px 10px;border-radius:4px;text-align:center;text-shadow:0 1px 2px #000;animation:subin .2s ease-out}
+.sub{background:#000000d9;color:var(--sub-fc,#ffe94d);font-family:var(--sub-ff,inherit);font-weight:600;font-size:calc(15px*var(--sub-fs,1));line-height:1.3;padding:3px 10px;border-radius:4px;text-align:center;text-shadow:0 1px 2px #000;animation:subin .2s ease-out}
+.sub.companion{color:var(--sub-cc,#fff3a0);font-family:var(--sub-cf,inherit);font-size:calc(15px*var(--sub-cs,1))}
 .sub b{font-weight:800}
+.subprev{display:grid;gap:4px;justify-items:start;margin:8px 0}
+.swatch-chips button{display:inline-flex;align-items:center;gap:8px}
+.swatch-chips i{width:14px;height:14px;border-radius:50%;border:1px solid #fff6;background:var(--c)}
 .sub.out{opacity:0;transition:opacity .45s}
 @keyframes subin{from{opacity:0}to{opacity:1}}
 .orb{flex:none;width:14px;height:14px;margin-top:4px;border-radius:50%;background:radial-gradient(circle,#fff8d6,#f3c76a 60%,#f3c76a00);box-shadow:0 0 14px #f3c76a}

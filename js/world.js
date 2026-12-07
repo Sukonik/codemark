@@ -1863,7 +1863,7 @@ export class WorldScene extends Phaser.Scene {
     if (time < n.nextBanter || G.S.flags.noBanter || G.followerTalk(n.id) !== 'often') return;
     n.nextBanter = time + lo + Math.random() * (hi - lo);
     const line = G.followerLine(n.id); if (!line) return;
-    subtitle(n.name.split(' ')[0], line);   // v0.21.1: movie-style subtitle instead of a grey bubble
+    subtitle(n.name.split(' ')[0], line, { kind: G.subKind(n.id) });   // v0.21.1: movie-style subtitle instead of a grey bubble
   }
   // Orrin and Ines speak up now and then. One line per trigger, ever.
   followerAdvice() {
@@ -1875,7 +1875,7 @@ export class WorldScene extends Phaser.Scene {
         const key = `adv_${id}_${a.on}_${a.place || ''}`;
         if (S.tips[key]) continue;
         const hit = a.on === 'night' ? G.darkness() > 0.6 : a.on === 'plots' ? G.plotsHere().length > 0 : a.on === 'place' ? place === a.place : false;
-        if (hit) { S.tips[key] = 1; subtitle(G.npcInfo(id).name.split(' ')[0], a.text); return; }
+        if (hit) { S.tips[key] = 1; subtitle(G.npcInfo(id).name.split(' ')[0], a.text, { kind: G.subKind(id) }); return; }
       }
     }
   }

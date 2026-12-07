@@ -15,7 +15,7 @@ button,.dialog,.sheet,#game{touch-action:manipulation}
 
 /* follower subtitles sit above the thumbs, centred, and narrow enough to clear the stick and the action button */
 .subs{bottom:calc(210px + var(--sab));width:min(64vw,420px)}
-.sub{font-size:14px}
+.sub{font-size:calc(14px*var(--sub-fs,1))}.sub.companion{font-size:calc(14px*var(--sub-cs,1))}
 
 /* tap targets */
 .icon-btn,.clock{height:48px}.icon-btn{width:48px}

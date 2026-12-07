@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.21.2 Follower and Companion Chat Options** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.2/) · [guide](#follower-and-companion-chat-options-v0212)) 2026-12-07. Chat options: colour and font for follower and companion subtitles.
+
 **v0.21.1 Follower Subtitles** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.1/) · [guide](#follower-subtitles-v0211)) 2026-12-07. Follower subtitles: one clean yellow-on-black style for follower chatter.
 
 **v0.21 Break the Order** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21/) · [guide](#break-the-order-v021)) 2026-12-07. Break the Order: free the bound, burn the ledgers.
@@ -183,7 +185,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.21.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.21.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.21.2** Follower and Companion Chat Options | 2026-12-07 | Lumen in subtitle style; Follower Chat and Companion Chat options (colour and font). | [Play](https://sukonik.github.io/codemark/versions/v0.21.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.2/m/) | [source](https://github.com/Sukonik/codemark/commit/7452fbd) |
 | **v0.21.1** Follower Subtitles | 2026-12-07 | Follower chatter and advice use one movie-subtitle style (black, bright yellow). | [Play](https://sukonik.github.io/codemark/versions/v0.21.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.1/m/) | [source](https://github.com/Sukonik/codemark/commit/69b5a66) |
 | **v0.21** Break the Order | 2026-12-07 | Break the Order: Nadia's Moon Key, burn the ledgers at night, the Order relocates, freed hands hired back. | [Play](https://sukonik.github.io/codemark/versions/v0.21/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21/m/) | [source](https://github.com/Sukonik/codemark/commit/a550650) |
 | **v0.20.3.9** Half-Size Goblins | 2026-12-07 | Blue Goblins at half a human's height; Dorian Voss fixed to human. | [Play](https://sukonik.github.io/codemark/versions/v0.20.3.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.3.9/m/) | [source](https://github.com/Sukonik/codemark/commit/37969c5) |
@@ -857,6 +860,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Follower and Companion Chat Options (v0.21.2)
+
+Open Menu > System > Settings and scroll to Follower Chat Options and Companion Chat Options. Pick a colour and font for each and see the preview. Lumen's tips now appear as subtitles too. All art is DRAFT.
+
 ## Follower Subtitles (v0.21.1)
 
 Take a follower with you (Ines Calloway is a good one) and walk. Their chatter and trail advice appear as yellow subtitles at the bottom of the screen. Followers must be set to chat often in Menu > Followers. All art is DRAFT.
@@ -1390,7 +1397,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.21.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.21.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
