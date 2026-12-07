@@ -4,7 +4,7 @@
    "version": "v0.20.3.9",
    "name": "Half-Size Goblins",
    "date": "2026-12-07",
-   "commit": "pending",
+   "commit": "37969c5",
    "summary": "Blue Goblins are now about half a human's height, and the caravan guard Dorian is a proper human again.",
    "highlights": [
     "The Blue Goblins of Teahaven stand about half as tall as a human, so they read as small, cute goblins next to you (set per person in data/npcs.json as scale)",
