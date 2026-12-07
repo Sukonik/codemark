@@ -1103,6 +1103,14 @@
    "color": "#63b055",
    "icon": "log",
    "cat": "material"
+  },
+  {
+   "id": "thumb_drive_99",
+   "name": "Alex's Thumb Drive 99",
+   "value": 0,
+   "color": "#b8c4d8",
+   "quest": true,
+   "blurb": "Capsule tech from Alex. Stores your vehicles and brings them back beside you. Never sold, never lost."
   }
  ],
  "fishing": {

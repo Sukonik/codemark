@@ -4807,6 +4807,99 @@
     "honey"
    ],
    "tags": "proposed character, original fantasy RPG market cook, saffron apron, ladle"
+  },
+  {
+   "id": "enzo",
+   "name": "Enzo",
+   "x": 139,
+   "y": 366,
+   "cloak": "#c0302a",
+   "skin": "#c88a60",
+   "mustache": true,
+   "lines": [
+    "Welcome to the garage. Wheels, engines, whatever Alex drew on a napkin. We make it run.",
+    "My brothers and I used to have other names. Then Alex told us about a family of carmakers with a prancing horse, and well. Enzo it is.",
+    "People cross the street when they hear an engine. Give them a year. They crossed the street for horses once too.",
+    "Alex pays for the parts and we pay in noise. It is a fair trade."
+   ],
+   "role": "Eldest of the Three Brothers (proposed)",
+   "where": "Lyceria, the Three Brothers Garage",
+   "bio": "Runs the garage front and talks to customers. Proposed character, DRAFT. He and his brothers took new names after Alex told them stories about famous car makers.",
+   "likes": [
+    "bread",
+    "honey"
+   ],
+   "proposed": true,
+   "tags": "proposed character, original fantasy RPG mechanic, eldest of the three brothers (proposed)"
+  },
+  {
+   "id": "zuki",
+   "name": "Zuki",
+   "x": 145,
+   "y": 367,
+   "cloak": "#2a6a8a",
+   "skin": "#c88a60",
+   "lines": [
+    "I do the engines. Enzo does the talking. Enda does the part where it does not fall over.",
+    "Alex showed us a drawing of a motorcycle from a place called Hamamatsu, whatever that is. I liked the name Zuki better than my old one.",
+    "Do not hold the throttle and the brake at once. Ask me how I know.",
+    "Every engine here hums. If it stops humming, bring it back and I will say sorry to it first."
+   ],
+   "role": "Middle of the Three Brothers (proposed)",
+   "where": "Lyceria, the Three Brothers Garage",
+   "bio": "Engines and frames. Proposed character, DRAFT.",
+   "likes": [
+    "honey",
+    "kiwi"
+   ],
+   "proposed": true,
+   "tags": "proposed character, original fantasy RPG mechanic, middle of the three brothers (proposed)"
+  },
+  {
+   "id": "enda",
+   "name": "Enda",
+   "x": 147,
+   "y": 364,
+   "cloak": "#3a8a4a",
+   "skin": "#c88a60",
+   "lines": [
+    "I do the wheels. A bike is the honest one. No engine to blame, just you and the road.",
+    "Alex told us about a tyre maker, Kenda. I did not know a tyre could have a name. Now I cannot stop saying it.",
+    "Our bikes are cheap on purpose. If people will not trust an engine, they can at least trust a bell.",
+    "Try the Courier Cruiser. The basket holds more than you think."
+   ],
+   "role": "Youngest of the Three Brothers (proposed)",
+   "where": "Lyceria, the Three Brothers Garage",
+   "bio": "Wheels and tyres, and the bikes. Proposed character, DRAFT.",
+   "likes": [
+    "bread",
+    "apple"
+   ],
+   "proposed": true,
+   "tags": "proposed character, original fantasy RPG mechanic, youngest of the three brothers (proposed)"
+  },
+  {
+   "id": "courier_dray",
+   "name": "Cassian Dray",
+   "x": 142,
+   "y": 369,
+   "cloak": "#8a5a2a",
+   "skin": "#b8805a",
+   "lines": [
+    "Best deliveries I ever made were on one of those Parcel Runners. The town hates the noise. The town does not hate being on time.",
+    "I bought the first Roadrunner Scout the day it came off the stand. The brothers cried a little. Do not tell them I said so.",
+    "Fear is just a thing nobody has tried yet. Ride one and you will see.",
+    "Three brothers, one courier, one thumb drive. It is a very small economy, and it works."
+   ],
+   "role": "Courier, the garage's one regular customer (proposed)",
+   "where": "Lyceria, the Three Brothers Garage",
+   "bio": "A road courier who buys every motorcycle the brothers will sell him. Proposed character, DRAFT.",
+   "likes": [
+    "bread",
+    "honey_tea"
+   ],
+   "proposed": true,
+   "tags": "proposed character, original fantasy RPG mechanic, courier, the garage's one regular customer (proposed)"
   }
  ]
 }

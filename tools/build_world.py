@@ -627,6 +627,9 @@ ly_buildings = [
      "keeper": "Vera Lindt", "lines": ["Blue sparks jump between copper rods along the ceiling. A practice dummy in the corner has been drawn on, quickly, about two hundred times.", "Duelists who cast faster than a sword can swing. This is only their chapter at the Arcanum; the main hall is in Voltgard.", "A kettle sits on the sill, trading wards for tea. DRAFT."]},
     {"id": "saffron_table", "name": "The Saffron Table", "kind": "guild", "guild": "saffron_table", "x": 132, "y": 367, "w": 6, "h": 4, "roof": "#c8782a", "door": [134, 371],
      "keeper": "Hadiya Rahim", "lines": ["Pots the size of washtubs steam on a long iron range. Strings of dried chilies hang over every doorway and somebody is always stirring.", "The cooks of the spice market. They trade recipes, argue about cardamom and feed half the city.", "A hand-written menu board lists a dish called Loud Goat Stew. Nobody will say why. DRAFT."]},
+    # v0.21.7 The Three Brothers (DRAFT): the custom bike, motorcycle and car garage, east side of the city
+    {"id": "three_brothers", "name": "The Three Brothers Garage", "kind": "shop", "look": "longhouse", "x": 140, "y": 358, "w": 7, "h": 5, "roof": "#4a5a6a", "door": [143, 363],
+     "keeper": "Enzo", "lines": ["Wheels hang from every rafter and the floor is black with honest oil. A hand-painted sign says: bikes, motorcycles, cars, ask Enzo.", "The brothers renamed themselves after Alex told them about famous makers. The names stay a wink, never a logo."]},
     {"id": "lantern_market", "name": "The Lantern Market", "kind": "shop", "x": 108, "y": 364, "w": 7, "h": 4, "roof": "#8a5a8a", "door": [110, 368]},
 ]
 for b in ly_buildings: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")

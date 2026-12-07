@@ -1,6 +1,32 @@
 {
  "versions": [
   {
+   "version": "v0.21.7",
+   "name": "The Three Brothers",
+   "date": "2026-12-07",
+   "commit": "7b8d365",
+   "summary": "Enzo, Zuki and Enda open a custom bike, motorcycle and car garage in Lyceria, with 18 rides to buy, name and recolour.",
+   "highlights": [
+    "The Three Brothers Garage opens on the east side of Lyceria. Enzo, Zuki and Enda (proposed characters) run it with Alex's money and Alex's napkin drawings, and a courier named Cassian Dray is their one regular customer",
+    "Six bikes (2x walking speed, a horse alternative), six motorcycles (3x, soaks 20% of mob damage) and six cars (3x, soaks 35% of mob damage). The garage earns a profit margin on every sale",
+    "Your first vehicle comes with Alex's Thumb Drive 99, free, one per player and never sold. It stores your vehicles with capsule tech and puts them back beside you",
+    "Park a vehicle within 10 tiles of your own land, or store it in the Thumb Drive. Get off away from home and it folds away by itself",
+    "A new Vehicle menu page to name each vehicle, recolour it from 12 colours, ride, park, store and bring out",
+    "An optional wheel button (off by default, turn it on in Settings): tap it to choose what to ride, tap again to get off. The R key gets you off too",
+    "Vehicles stay out of dungeons and off the water. Old saves load untouched with the new state filled in"
+   ],
+   "screenshots": [
+    "desktop-garage.jpg",
+    "desktop-garage-shop.jpg",
+    "desktop-parked-out-front.jpg",
+    "desktop-riding-car.jpg",
+    "desktop-vehicle-menu.jpg",
+    "phone-garage-shop.jpg",
+    "phone-riding-button.jpg",
+    "phone-vehicle-menu.jpg"
+   ]
+  },
+  {
    "version": "v0.21.6.1",
    "name": "Teahaven Moves North",
    "date": "2026-12-07",

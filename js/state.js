@@ -88,12 +88,13 @@ function defaults() {
     wedding: { spouse: null, day: 0 },
     meal: null,    // v0.17.0: the timed buff from a meal or a whetstone { kind, amount, until }
     fashion: {},   // v0.16.6: the design you chose for each fashion piece
+    vehicles: { owned: [], active: null, riding: false, uid: 0, drive: false, sales: 0, profit: 0 },   // v0.21.7: bikes, motorcycles and cars from the Three Brothers (spot: a parked tile, or 'drive' when stored in Alex's Thumb Drive 99)
     mounts: { horse: null, riding: false },   // v0.12.7: your horse (name, bond, fed) and whether you are riding
     look: { gender: 'male', hairstyle: '', hair: '', skin: '', body: '', headwear: '' },   // v0.12.4: how your hero looks (blank means the default for that gender)
     kingdom: { standing: 0 },            // v0.12.1: your standing in Aldermark (one number for now)
     gearOwned: [],
     buffs: {},
-    prefs: { ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true },
+    prefs: { ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false },
     subs: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default', uiFont: 'default', size: 'normal', time: 'normal', place: 'bottom' },   // v0.21.2 (uiFont v0.21.3: the menu text font, Inter by default): chat subtitle colour and font for followers and for companions (data/subtitles.json)
     crafts: { made: {} },
     ventures: {},
@@ -2095,8 +2096,70 @@ export function feedHorse(id) {
   h.fed.n++; h.bond = Math.min(100, h.bond + (horseCfg().feedBond || 10)); logEvent(`Fed ${h.name} ${item(id).name.toLowerCase()}`); emit('horse'); autosave();
   return { ok: true, msg: horseKin() && h.bond - (horseCfg().feedBond || 10) < (horseCfg().kinBond || 50) ? `${h.name} is kin now. They will follow you.` : `${h.name} munches happily.` };
 }
-export function setRiding(on) { if (!S.mounts.horse) return false; S.mounts.riding = !!on; emit('horse'); return S.mounts.riding; }
-export const rideFactor = () => (S.mounts?.horse && S.mounts.riding ? (horseCfg().rideSpeed || 2) : 1);
+export function setRiding(on) { if (!S.mounts.horse) return false; if (on && S.vehicles?.riding) vehDismount(); S.mounts.riding = !!on; emit('horse'); return S.mounts.riding; }
+export const rideFactor = () => (vehRiding() ? vehType(vehActive().type).speed : S.mounts?.horse && S.mounts.riding ? (horseCfg().rideSpeed || 2) : 1);
+// ---------- v0.21.7 The Three Brothers: vehicles ----------
+export const VEH = () => D.vehicles || { shop: {}, types: [], models: [], palette: [], lines: {} };
+export const vehType = id => VEH().types.find(t => t.id === id) || { id, name: id, speed: 1, reduce: 0 };
+export const vehModel = id => VEH().models.find(m => m.id === id);
+export const vehOwned = () => S.vehicles?.owned || [];
+export const vehById = uid => vehOwned().find(v => v.uid === uid);
+export const vehActive = () => vehById(S.vehicles?.active);
+export const vehRiding = () => !!(S.vehicles?.riding && vehActive());
+export const vehReduce = () => (vehRiding() ? vehType(vehActive().type).reduce || 0 : 0);
+export const hasThumbDrive = () => !!S.vehicles?.drive;
+export const vehStoredCount = () => vehOwned().filter(v => v.spot === 'drive').length;
+const tileOf = () => [Math.floor(S.pos.x / 32), Math.floor(S.pos.y / 32)];
+export function nearHome(tx, ty) {   // within the shop's home radius of any plot you own
+  const r = VEH().shop.homeRadius || 10;
+  return Object.keys(S.land?.plots || {}).some(id => { const d = plotDef(id); if (!d?.rect) return false; const [x, y, w, h] = d.rect; return tx >= x - r && tx <= x + w + r && ty >= y - r && ty <= y + h + r; });
+}
+export function vehBuy(modelId) {
+  const m = vehModel(modelId); if (!m) return { ok: false, msg: 'No such model.' };
+  if (!spend(m.price)) return { ok: false, msg: `The ${m.name} costs ${m.price} gold.` };
+  const V = S.vehicles, margin = VEH().shop.margin || 0.25, [tx, ty] = tileOf();
+  V.owned.push({ uid: ++V.uid, model: m.id, type: m.type, name: m.name, color: m.color, spot: { x: tx - 2 + (V.owned.length % 5) * 2, y: ty + 1 + (V.owned.length > 4 ? 1 : 0) } });
+  V.sales++; V.profit += Math.round(m.price * margin / (1 + margin)); logEvent(`Bought a ${m.name} from the Three Brothers`);
+  let first = false; if (!V.drive) { V.drive = true; first = true; give(VEH().shop.driveItem || 'thumb_drive_99', 1); logEvent("Got Alex's Thumb Drive 99 from the brothers"); }
+  emit('vehicle'); autosave();
+  return { ok: true, first, msg: first ? `${m.name} is yours. ${VEH().lines?.first || ''}` : `${m.name} is yours. It is parked out front.` };
+}
+export function vehRename(uid, name) { const v = vehById(uid), n = cleanName(name); if (!v || !n) return false; v.name = n; emit('vehicle'); autosave(); return true; }
+export function vehRecolor(uid, color) { const v = vehById(uid); if (!v || !/^#[0-9a-f]{6}$/i.test(color)) return false; v.color = color; emit('vehicle'); autosave(); return true; }
+export function vehRide(uid) {
+  const v = vehById(uid), V = S.vehicles; if (!v) return { ok: false, msg: 'No such vehicle.' };
+  if (V.riding && V.active === uid) return { ok: true, msg: `You are already on ${v.name}.` };
+  const [tx, ty] = tileOf(), reach = VEH().shop.parkRadius || 4;
+  if (v.spot !== 'drive' && !(v.spot && Math.hypot(v.spot.x - tx, v.spot.y - ty) <= reach)) return { ok: false, msg: `${v.name} is parked at ${v.spot ? v.spot.x + ', ' + v.spot.y : 'a spot'}. Walk up to it first, or keep it in the Thumb Drive.` };
+  if (V.riding) vehDismount();
+  if (S.mounts?.riding) S.mounts.riding = false;
+  v.spot = null; V.active = uid; V.riding = true; emit('vehicle'); emit('horse'); autosave();
+  return { ok: true, msg: `You get on ${v.name}. ${vehType(v.type).speed}x speed.` };
+}
+export function vehDismount() {   // parks it near a home, stores it in the Thumb Drive when you are away from home, or leaves it where you stand
+  const V = S.vehicles, v = vehActive(); if (!V?.riding || !v) { if (V) V.riding = false; return { ok: false, msg: 'You are not on a vehicle.' }; }
+  const [tx, ty] = tileOf(); V.riding = false;
+  if (nearHome(tx, ty) || !V.drive) { v.spot = { x: tx, y: ty }; emit('vehicle'); autosave(); return { ok: true, msg: `${v.name} is parked here${nearHome(tx, ty) ? ', near home' : ''}.` }; }
+  v.spot = 'drive'; V.active = null; emit('vehicle'); autosave(); return { ok: true, msg: `${v.name} folds away into the Thumb Drive.` };
+}
+export function vehPark(uid) {
+  const v = vehById(uid), [tx, ty] = tileOf(); if (!v) return { ok: false, msg: 'No such vehicle.' };
+  if (!nearHome(tx, ty)) return { ok: false, msg: `Park within ${VEH().shop.homeRadius || 10} tiles of one of your plots, or store it in the Thumb Drive.` };
+  if (S.vehicles.riding && S.vehicles.active === uid) S.vehicles.riding = false;
+  v.spot = { x: tx, y: ty }; emit('vehicle'); autosave(); return { ok: true, msg: `${v.name} is parked here.` };
+}
+export function vehStore(uid) {
+  const v = vehById(uid); if (!v) return { ok: false, msg: 'No such vehicle.' };
+  if (!S.vehicles.drive) return { ok: false, msg: "You need Alex's Thumb Drive 99. The brothers give one with your first vehicle." };
+  if (S.vehicles.riding && S.vehicles.active === uid) { S.vehicles.riding = false; S.vehicles.active = null; }
+  v.spot = 'drive'; emit('vehicle'); autosave(); return { ok: true, msg: `${v.name} folds away into the Thumb Drive.` };
+}
+export function vehBringOut(uid) {   // beside you, ready to ride
+  const v = vehById(uid), [tx, ty] = tileOf(); if (!v || v.spot !== 'drive') return { ok: false, msg: 'It is not in the Thumb Drive.' };
+  v.spot = { x: tx + 1, y: ty }; emit('vehicle'); autosave(); return { ok: true, msg: `${v.name} unfolds beside you.` };
+}
+export function vehPlace(v) { return v.spot === 'drive' ? 'In the Thumb Drive' : v.spot ? `Parked at ${v.spot.x}, ${v.spot.y}${(() => { const pl = (D.world.places || []).find(q => q.id === placeOfTile(v.spot.x, v.spot.y)); return pl ? ' (' + pl.name + ')' : ''; })()}` : 'Riding now'; }
+
 
 // ---------- v0.16.5: castles, stable, dogs and weddings ----------
 export const CS = () => D.castle || {};

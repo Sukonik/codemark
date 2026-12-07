@@ -3,7 +3,7 @@ import * as G from './state.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, registerActor, registerMob, registerAnimal } from './v6people.js';
 import { UI, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
-import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
+import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
 import * as C from './controls.js';
@@ -26,7 +26,7 @@ export class WorldScene extends Phaser.Scene {
     this.oy = NORTH.length; this.cols = W.width; this.rows = W.height + this.oy; const ALLROWS = [...NORTH, ...W.rows]; this.allRows = ALLROWS;
     this.cooldown = 0; this.minuteAcc = 0; this.saveAcc = 0; this.regenAcc = 0; this.spawnAcc = 0; this.lowHpAt = -1e9;
 
-    makeTileset(this); makeProps(this); makeJungle(this); makeBeasts(this); makePaperBoss(this); makeMarkShrine(this);
+    makeTileset(this); makeVehicles(this); makeProps(this); makeJungle(this); makeBeasts(this); makePaperBoss(this); makeMarkShrine(this);
     makePerson(this, 'hero', { cloak: S.crest.c1, trim: S.crest.c2 === S.crest.c1 ? '#e8c15a' : S.crest.c2 });
     this.v6 = registerPeople(this, D.sprites);          // v0.12.3: paper-cut people from Sprite Studio v6, with the old sprite as the fallback
     D.npcs.npcs.forEach(n => n.goblin ? makeGoblinPerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hat: n.hat, trim: n.trim }) : makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }));
@@ -374,7 +374,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateResources(time);
     this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); updateDungeons(this, time, delta);
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
-    this.updateFollowers(time); this.updateHorse(time); this.updateDog(time); this.updatePets(time); this.updateStrays(time); this.updateHomeDogs(time);
+    this.updateFollowers(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateStrays(time); this.updateHomeDogs(time);
     this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.syncSprites(time);
     this.updateDark();
@@ -462,8 +462,8 @@ export class WorldScene extends Phaser.Scene {
   }
   syncSprites(time) {
     const S = G.S, bob = this.moving ? Math.abs(Math.sin(time / 90)) * 2.5 : 0;
-    const riding = !!(S.mounts.riding && S.mounts.horse && !this.sailing);
-    this.player.setPosition(S.pos.x, S.pos.y - bob - (riding ? 13 : 0)).setDepth(S.pos.y + (riding ? 1 : 0));
+    const riding = !!((S.mounts.riding && S.mounts.horse) || G.vehRiding()) && !this.sailing;
+    this.player.setPosition(S.pos.x, S.pos.y - bob - (riding ? (G.vehRiding() ? 9 : 13) : 0)).setDepth(S.pos.y + (riding ? 1 : 0));
     const lg = G.followerGap('lumen') - 17, lsh = G.compShown('lumen');   // v0.14.5: Lumen's follow distance (13 to 47 px) and show/hide
     let tx = S.pos.x + (this.player.flipX ? 13 + lg : -13 - lg), ty = S.pos.y - 36 + Math.sin(time / 380) * 3;   // hovers close at the shoulder
     if (this.lumenH) {                                                   // human form: walks beside you, with the glow above their head
@@ -653,7 +653,7 @@ export class WorldScene extends Phaser.Scene {
     let dmgIn = cfg.damage * G.damageTakenFactor();
     if (this.time.now < (this.braceUntil || 0)) dmgIn *= 1 - this.braceReduce;
     const blk = G.equippedWeapon().block || 0; if (blk) dmgIn *= 1 - blk;
-    if (this.sailing) dmgIn *= 1 - G.activeBoat().reduce;
+    if (this.sailing) dmgIn *= 1 - G.activeBoat().reduce; else if (G.vehRiding()) dmgIn *= 1 - G.vehReduce();   // v0.21.7: the motorcycle and the car soak a share of mob damage
     if (cfg.sea) dmgIn *= 1 - Math.min(0.8, G.gearStat('waterResist') / 100);   // v0.14.2: the Brine-Soaked Cloak eases water damage
     dmgIn = Math.max(1, Math.round(dmgIn));
     S.hp = Math.max(0, S.hp - dmgIn);
@@ -1624,10 +1624,26 @@ export class WorldScene extends Phaser.Scene {
   }
   toggleRide() {
     const S = G.S;
+    if (G.vehRiding()) { const r = G.vehDismount(); toast(r.msg, 'good'); refreshHud(); return; }   // the R key gets you off a vehicle too
     if (!G.horse()) return toast('You have no horse yet. Adopt one at Hartfield Ranch.');
     if (this.sailing) return toast('You cannot ride on a boat.');
     const on = G.setRiding(!S.mounts.riding); if (on) { const h = this.horseSprite(); if (h) h.setPosition(S.pos.x, S.pos.y); }
     toast(on ? `You mount ${G.horse().name}. Double speed.` : `You step down from ${G.horse().name}.`, 'good'); refreshHud();
+  }
+  updateVehicles(time) {                                                // v0.21.7: parked vehicles stand where you left them; the one you ride sits under you
+    const S = G.S, V = S.vehicles; if (!V) return;
+    if (V.riding && (this.sailing || G.inDungeon())) { const r = G.vehDismount(); toast(this.sailing ? 'You cannot drive on water. ' + r.msg : 'Vehicles stay outside dungeons. ' + r.msg); refreshHud(); }
+    this.vehS ||= {}; const seen = new Set();
+    for (const v of V.owned) {
+      const t = G.vehType(v.type), riding = V.riding && V.active === v.uid, parked = v.spot && v.spot !== 'drive' && !G.inDungeon();
+      if (!riding && !parked) continue;
+      seen.add(v.uid);
+      let sp = this.vehS[v.uid]; if (!sp) { sp = this.vehS[v.uid] = this.add.image(0, 0, t.sprite).setOrigin(0.5, 0.85); }
+      sp.setTexture(t.sprite).setTint(Phaser.Display.Color.HexStringToColor(v.color).color).setVisible(true);
+      if (riding) { sp.setPosition(S.pos.x, S.pos.y + 4).setDepth(S.pos.y).setFlipX(this.player.flipX ? true : false); sp.y += this.moving ? Math.sin(time / 60) * 0.8 : 0; }
+      else sp.setPosition(v.spot.x * T + 16, v.spot.y * T + 28).setDepth(v.spot.y * T + 28).setFlipX(false);
+    }
+    for (const [uid, sp] of Object.entries(this.vehS)) if (!seen.has(+uid)) sp.setVisible(false);
   }
   updateHorse(time) {
     const S = G.S, h = G.horse(); if (!h) { if (this.horseS) this.horseS.setVisible(false); return; }
