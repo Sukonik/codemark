@@ -1359,6 +1359,20 @@
    ]
   },
   {
+   "id": "red_mansion",
+   "name": "The Red Mansion",
+   "kind": "shop",
+   "x": 91,
+   "y": 326,
+   "w": 7,
+   "h": 4,
+   "roof": "#a83a3a",
+   "door": [
+    94,
+    330
+   ]
+  },
+  {
    "id": "windfall_inn",
    "name": "The Windfall Inn",
    "kind": "shop",
@@ -2150,8 +2164,8 @@
    312
   ],
   [
-   96,
-   338
+   97,
+   339
   ],
   [
    116,

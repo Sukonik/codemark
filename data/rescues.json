@@ -475,7 +475,7 @@
    "hostage": "ilvara_frostmere",
    "site": [
     94,
-    334
+    337
    ],
    "captors": [
     {
@@ -502,7 +502,10 @@
     "n": 2,
     "text": "Ilvara asks for two jars of honey for her throat.",
     "name": "Fetch honey"
-   }
+   },
+   "camp": true,
+   "recurring": true,
+   "peace": "cossackPeace"
   },
   {
    "id": "cossack_kaelith",
@@ -514,8 +517,8 @@
    "brief": "Cossacks took Kaelith Rime, a glassmaker from Lyceria, on the same road. Free her.",
    "hostage": "kaelith_rime",
    "site": [
-    99,
-    338
+    100,
+    340
    ],
    "captors": [
     {
@@ -542,7 +545,10 @@
     "n": 2,
     "text": "Kaelith asks for two jars of honey.",
     "name": "Fetch honey"
-   }
+   },
+   "camp": true,
+   "recurring": true,
+   "peace": "cossackPeace"
   },
   {
    "id": "viking_smith",

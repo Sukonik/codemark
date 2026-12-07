@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.18.8",
+   "name": "The Red Mansion",
+   "date": "2026-12-07",
+   "commit": "e0311ad",
+   "summary": "The cossacks hold the Red Mansion and cannot be driven off, but their peaceful leader will make a deal once both captive women are free.",
+   "highlights": [
+    "The cossack camp keeps coming back, even after you free the two Lyceria women",
+    "Ataman Ilya Voronin, their peaceful leader, offers peace once both women are home: a yes or no and 800 gold",
+    "With peace the riders stand down and the Red Mansion becomes a trading partner: it buys fruit, hides and honey and sells shashlik, steppe wine and steppe honey",
+    "The Red Mansion is theirs and never yours",
+    "One new proposed character (DRAFT)"
+   ],
+   "screenshots": [
+    "desktop-red-mansion.jpg",
+    "desktop-red-mansion-shop.jpg",
+    "phone-red-mansion.jpg"
+   ]
+  },
+  {
    "version": "v0.18.7",
    "name": "Fort and Lodge Grounds",
    "date": "2026-12-07",

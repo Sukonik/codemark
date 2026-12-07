@@ -502,6 +502,7 @@ export class WorldScene extends Phaser.Scene {
   spawnRescueCaptors() {                                                  // v0.15.1: the captors of an open rescue job wait at their site, a few at a time
     const S = G.S;
     for (const r of G.RS().rescues) {
+      if (G.peaceOf(r)) { for (const m of this.slimes) if (m.sp?.rescue === r.id) m.leaving = true; continue; }   // v0.18.8: the cossacks stand down
       const st = G.rescueState(r.id), camp = !!r.camp && st?.state === 'done';   // v0.18.7: a viking camp never empties
       if (!st || (!camp && (st.state !== 'active' || !G.captorsLeft(r.id)))) continue;
       const [sx, sy] = r.site; if (Math.hypot(S.pos.x / T - sx, S.pos.y / T - sy) > 26) continue;
@@ -816,7 +817,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'door') {
       const k = t.ref.kind;
       if (t.ref.id === 'silver_shop' && !G.mansionOwned()) dialog([['Notice', 'The Silver Shop is vacant. Boards on the windows. A notice: "To let, through the owner of the Silver Mansion next door."']]);
-      else if (k === 'store' || k === 'tavern' || k === 'shop') openShop(t.ref.id);
+      else if (k === 'store' || k === 'tavern' || k === 'shop') { const sc = G.D.biz?.shops?.[t.ref.id]; if (sc?.needsFlag && !G.S.flags[sc.needsFlag]) return toast(sc.locked || 'Closed to you for now.', ''); openShop(t.ref.id); }
       else if (k === 'blacksmith') openForge(t.ref.id);
       else if (k === 'guild') openGuild(t.ref.guild, t.ref);
       else if (k === 'plot') openPlotHome(t.ref.plot);
@@ -1260,6 +1261,7 @@ export class WorldScene extends Phaser.Scene {
     if (n.rescue && G.rescueState(n.rescue)?.state === 'active') return this.rescueTalk(n);
     if (n.id === G.AW().king?.npc && G.kingStage()) return this.kingTalk(n);   // v0.18.6: the secret, the gifts and the titles
     if (n.id === G.AW().drive?.npc) return this.haleTalk(n);
+    if (n.id === G.AW().cossacks?.npc) return this.ilyaTalk(n);
     if (n.id === G.AW().smith?.npc && G.S.smith?.say) { const t = G.S.smith.say.replace(/^[^:]*: /, ''), w = G.S.smith.weapon; G.S.smith.say = ''; return dialog([[n.name, t]], () => { toast(`${w} forged for you`, 'gold big'); refreshHud(); }); }
     const gv = G.RS().rescues.find(r => r.giver === n.id && r.source === 'noble');
     if (gv && !G.rescueState(gv.id)) return dialog(gv.intro.map(l => { const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; }), () => { if (G.acceptRescue(gv.id)) { toast(`Rescue job: ${gv.title}`, 'gold big'); refreshQuest && refreshQuest(); } });
@@ -1338,6 +1340,12 @@ export class WorldScene extends Phaser.Scene {
     return false;
   }
   awLines(n, arr) { return arr.map(l => { l = G.fillName(l).replace('{title}', G.dukeTitle() || ''); const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; }); }
+  ilyaTalk(n) {                                                           // v0.18.8: peace with the cossacks, for a price
+    const C = G.AW().cossacks, L = a => this.awLines(n, a);
+    if (G.S.flags[C.flag]) return dialog(L(C.done));
+    if (!G.cossackReady()) return dialog(L(C.wait));
+    dialog(L(C.intro), () => ask(n.name, C.ask, () => { const r = G.cossackDeal(); if (!r.ok) return dialog(L([r.msg])); toast('Peace with the cossacks. The Red Mansion now trades with you.', 'gold big'); refreshHud(); dialog(L(C.yes)); }, () => dialog(L([C.no])), 'Yes', 'No'));
+  }
   haleTalk(n) {                                                           // v0.18.6: Jon Saphir's thumb drive
     const A = G.AW().drive;
     if (G.hasBloom() || G.S.inv[A.item] > 0) return dialog(this.awLines(n, A.later));

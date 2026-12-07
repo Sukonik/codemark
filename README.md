@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.18.8 The Red Mansion** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.18.8/) · [guide](#the-red-mansion-v0188)) 2026-12-07. The Red Mansion, and peace with the cossacks for 800 gold.
+
 **v0.18.7 Fort and Lodge Grounds** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.18.7/) · [guide](#fort-and-lodge-grounds-v0187)) 2026-12-07. Apple Fort, lodge hunting grounds and a viking camp that never empties.
 
 **v0.18.6 The Applewick Story** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.18.6/) · [guide](#the-applewick-story-v0186)) 2026-12-07. Six inn rescues, Annastasia and the king's gifts, the Gold Mansion, Brynjolf the smith and Jon's thumb drive.
@@ -147,7 +149,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.18.7) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.18.8) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.18.8** The Red Mansion | 2026-12-07 | Cossack camp, Red Mansion trade, peace deal for 800 gold. | [Play](https://sukonik.github.io/codemark/versions/v0.18.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.18.8/m/) | [source](https://github.com/Sukonik/codemark/commit/e0311ad) |
 | **v0.18.7** Fort and Lodge Grounds | 2026-12-07 | Apple Fort and orchard, lodge hunting grounds, recurring viking camp. | [Play](https://sukonik.github.io/codemark/versions/v0.18.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.18.7/m/) | [source](https://github.com/Sukonik/codemark/commit/b54cbf0) |
 | **v0.18.6** The Applewick Story | 2026-12-07 | Windfall Inn rescues, Annastasia, King's gifts, Gold Mansion, bandit lodge, Brynjolf, Bloom and watering. | [Play](https://sukonik.github.io/codemark/versions/v0.18.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.18.6/m/) | [source](https://github.com/Sukonik/codemark/commit/a83a3da) |
 | **v0.18.5** The Orchard Road | 2026-12-06 | Orchard Road region, Applewick pet and horse shops, fruit plants, 10 horse coats. | [Play](https://sukonik.github.io/codemark/versions/v0.18.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.18.5/m/) | [source](https://github.com/Sukonik/codemark/commit/5c161c0) |
@@ -803,6 +806,16 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## The Red Mansion (v0.18.8)
+
+The cossack riders hold the Red Mansion south-west of Applewick. You cannot remove them: they return every time. Free both Lyceria women, then speak to Ataman Ilya Voronin in front of the mansion. Say yes and pay 800 gold and the riders stand down for good and the Red Mansion opens as a trading partner. Until then its door is shut to you.
+
+Ilya Voronin is a proposed character (DRAFT, not canon). All art is DRAFT.
+
+<p align="center"><img src="docs/screenshots/v0.18.8/desktop-red-mansion.jpg" alt="Red Mansion" width="60%"></p>
+<p align="center"><img src="docs/screenshots/v0.18.8/desktop-red-mansion-shop.jpg" alt="Red Mansion shop" width="60%"></p>
+<p align="center"><img src="docs/screenshots/v0.18.8/phone-red-mansion.jpg" alt="Red Mansion on a phone" width="30%"></p>
+
 ## Fort and Lodge Grounds (v0.18.7)
 
 Each enemy group holds a place. Free the Harrow workers and the bandits' Briar Hollow Lodge is yours, with hunting grounds around it. Free Annastasia and the rebels' Apple Fort is yours, with its own orchard. The vikings are different: they come back every time you beat them, they will not talk, and their camp can never be yours.
@@ -1197,7 +1210,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.18.7). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.18.8). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
