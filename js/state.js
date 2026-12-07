@@ -88,6 +88,7 @@ function defaults() {
     wedding: { spouse: null, day: 0 },
     meal: null,    // v0.17.0: the timed buff from a meal or a whetstone { kind, amount, until }
     fashion: {},   // v0.16.6: the design you chose for each fashion piece
+    maps: { seen: {}, last: '' },   // v0.21.9: S.maps.seen[buildingId] = day you first walked up to it; last = the last town map shown
     vehicles: { owned: [], active: null, riding: false, uid: 0, drive: false, sales: 0, profit: 0 },   // v0.21.7: bikes, motorcycles and cars from the Three Brothers (spot: a parked tile, or 'drive' when stored in Alex's Thumb Drive 99)
     mounts: { horse: null, riding: false },   // v0.12.7: your horse (name, bond, fed) and whether you are riding
     look: { gender: 'male', hairstyle: '', hair: '', skin: '', body: '', headwear: '' },   // v0.12.4: how your hero looks (blank means the default for that gender)

@@ -1,5 +1,6 @@
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import * as G from './state.js';
+import * as Maps from './maps.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, registerActor, registerMob, registerAnimal } from './v6people.js';
 import { UI, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
@@ -1311,6 +1312,7 @@ export class WorldScene extends Phaser.Scene {
       const [x0, y0, x1, y1] = pl.rect;
       if (tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1 && G.discover(pl.id) && pl.id !== 'emberwell') toast(`Discovered: ${pl.name}`, 'gold big');
     }
+    Maps.visit();
     const k1 = G.k1Watch(); if (k1) toast(k1);
     const hr = G.S.time.min / 60;
     Music.follow({ place: G.placeNow(), night: hr >= 20 || hr < 5, sea: !!this.sailing, deep: !!this.sailing && this.nearKraken });
