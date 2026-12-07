@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.22",
+   "name": "Hawkfall",
+   "date": "2026-12-07",
+   "commit": "b239e5fc96c11a2d85bcc1a8bc448bcaf0be5104",
+   "summary": "The first Lyceria beastfolk town: Hawkfall, a hawk-folk town on Sunscar Ridge with its own look, shops, standing and requests.",
+   "highlights": [
+    "A gated pass on the road east of Lyceria. Warden Kessa Ardwin opens it for a Hawkline archer, or for anyone who has freed two captives. Aldermark crests make the hawk-folk wary",
+    "Hawkfall itself: the Eyrie (a tall stone tower with a perch deck), the Updraft Inn, Feather and String, the Perch House and the Windward Watch, all in a new hawk-folk building style",
+    "Five proposed characters: Warden Kessa Ardwin, Elder Tahira Vane, Marek Ashwing, Dalia Pennywing and Kit Swiftwing",
+    "Standing with Hawkfall in five tiers. Sell feathers, hides and venison at its shops, or deliver requests at the Eyrie, to earn it. Each tier adds 2% to what you get at Hawkfall's shops",
+    "Hawkfall has a Town Map (G), and rooms to rest in at the Updraft",
+    "Old saves load untouched with the new beastfolk record filled in"
+   ],
+   "screenshots": [
+    "desktop-warden.jpg",
+    "desktop-hawkfall.jpg",
+    "desktop-hawkfall-south.jpg",
+    "desktop-eyrie.jpg",
+    "desktop-hawkfall-map.jpg",
+    "phone-hawkfall.jpg",
+    "phone-eyrie.jpg"
+   ]
+  },
+  {
    "version": "v0.21.10",
    "name": "Intelligent Maps",
    "date": "2026-12-07",

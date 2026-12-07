@@ -333,6 +333,29 @@ const JP = {
     ctx.strokeStyle = '#c8b27a'; ctx.lineWidth = 1; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(ox + w - 62, wy + 10 + i * 5); ctx.lineTo(ox + w - 40, wy + 10 + i * 5); ctx.moveTo(ox + w - 62 + i * 6, wy + 8); ctx.lineTo(ox + w - 62 + i * 6, wy + 30); ctx.stroke(); }   // a hanging net
     ctx.fillStyle = '#ffd36a'; ctx.beginPath(); ctx.arc(dx + 36, wy + 14, 4, 0, 7); ctx.fill(); ctx.fillStyle = '#4a3322'; ctx.fillRect(dx + 35, wy + 6, 2, 4);
   },
+  eyrie(ctx, b, w, h, ox, top, T, dx) {         // v0.22 Hawkfall: a tall stone tower with a perch deck, pole tips, feather banners, a small cone roof and arched windows
+    const bx = ox + 6, bw = w - 12, by = top + 18;
+    ctx.fillStyle = '#b9aa8c'; ctx.fillRect(bx, by, bw, h - 18);
+    ctx.strokeStyle = 'rgba(80,66,46,.4)'; ctx.lineWidth = 1.2; for (let y = by + 8; y < top + h; y += 9) { ctx.beginPath(); ctx.moveTo(bx, y); ctx.lineTo(bx + bw, y); ctx.stroke(); for (let x = bx + ((y / 9) % 2 ? 6 : 14); x < bx + bw; x += 16) { ctx.beginPath(); ctx.moveTo(x, y - 9); ctx.lineTo(x, y); ctx.stroke(); } }
+    ctx.fillStyle = 'rgba(60,46,30,.28)'; ctx.fillRect(bx + bw - 8, by, 8, h - 18);
+    ctx.fillStyle = '#7a5a34'; ctx.fillRect(ox - 2, top + 12, w + 4, 9); ctx.fillStyle = '#5a3f22'; ctx.fillRect(ox - 2, top + 19, w + 4, 3);   // the perch deck
+    for (let x = ox + 6; x < ox + w - 4; x += 16) { ctx.fillStyle = '#4a3220'; ctx.fillRect(x, top + 2, 3, 11); ctx.fillStyle = '#e8dcc0'; ctx.beginPath(); ctx.arc(x + 1.5, top + 2, 2.4, 0, 7); ctx.fill(); }   // perch poles
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox + w * 0.3, top + 12); ctx.lineTo(ox + w / 2, top - 12); ctx.lineTo(ox + w * 0.7, top + 12); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ox + w / 2, top - 12); ctx.lineTo(ox + w / 2, top + 12); ctx.stroke();
+    ctx.fillStyle = '#c0583a'; ctx.beginPath(); ctx.moveTo(ox + w / 2, top - 12); ctx.lineTo(ox + w / 2 + 14, top - 8); ctx.lineTo(ox + w / 2, top - 4); ctx.fill();   // a pennant
+    ctx.fillStyle = '#2a2018'; for (const fx of [0.22, 0.78]) { const wx = ox + w * fx - 5; ctx.beginPath(); ctx.moveTo(wx, by + 34); ctx.lineTo(wx, by + 18); ctx.quadraticCurveTo(wx + 5, by + 10, wx + 10, by + 18); ctx.lineTo(wx + 10, by + 34); ctx.fill(); }   // arched windows
+    ctx.fillStyle = '#2a2018'; ctx.beginPath(); ctx.moveTo(dx + 8, top + h - 36); ctx.lineTo(dx - 4, top + h - 30); ctx.lineTo(dx + 8, top + h - 32); ctx.lineTo(dx + 20, top + h - 30); ctx.closePath(); ctx.fill();   // a hawk over the door
+  },
+  perch(ctx, b, w, h, ox, top, T, dx) {         // v0.22 Hawkfall: a low timber house with a swept thatch roof, a long perch rail along the front and a feathered ridge
+    const rh = Math.round(h * 0.5), wy = top + rh;
+    ctx.fillStyle = '#c7a878'; ctx.fillRect(ox + 2, wy, w - 4, h - rh);
+    ctx.strokeStyle = 'rgba(90,64,36,.5)'; ctx.lineWidth = 1.2; for (let x = ox + 10; x < ox + w - 4; x += 10) { ctx.beginPath(); ctx.moveTo(x, wy); ctx.lineTo(x, top + h); ctx.stroke(); }
+    swept(ctx, ox - 6, ox + w + 6, wy + 8, top - 4, 16, b.roof);
+    ctx.strokeStyle = '#e8dcc0'; ctx.lineWidth = 1.6; for (let x = ox + 10; x < ox + w - 6; x += 12) { ctx.beginPath(); ctx.moveTo(x, top + 2); ctx.lineTo(x + 3, top - 6); ctx.stroke(); }   // feathers along the ridge
+    ctx.fillStyle = '#5a3f22'; ctx.fillRect(ox + 2, top + h - 12, w - 4, 3); for (let x = ox + 8; x < ox + w - 6; x += 22) ctx.fillRect(x, top + h - 12, 3, 12);   // the perch rail
+    for (let x = ox + 14; x < ox + w - 10; x += 34) { ctx.fillStyle = '#8a6a4a'; ctx.beginPath(); ctx.ellipse(x, top + h - 17, 4, 5, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#e8dcc0'; ctx.beginPath(); ctx.arc(x - 2, top + h - 22, 2.4, 0, 7); ctx.fill(); }   // little hawks on it
+    ctx.fillStyle = '#2a2018'; for (let x = ox + 14; x < ox + w - 30; x += 40) if (Math.abs(x - dx) > 20) ctx.fillRect(x, wy + 10, 10, 12);
+  },
   sandgarden(ctx, b, w, h, ox, top, T, dx) {   // karesansui: raked gravel in ripples around rocks, moss, a pine, a low wall with a gate
     const gy = top + 8, gh = h - 4;
     ctx.fillStyle = '#e0dac4'; ctx.fillRect(ox, gy, w, gh);

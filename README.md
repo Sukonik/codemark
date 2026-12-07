@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.22 Hawkfall** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.22/) · [guide](#hawkfall-v022)) 2026-12-07. Hawkfall: a hawk-folk town on Sunscar Ridge east of Lyceria, with a gated pass, new buildings, shops, standing and requests.
+
 **v0.21.10 Intelligent Maps** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.10/) · [guide](#intelligent-maps-v02110)) 2026-12-07. Intelligent maps: switch them on with Ines in Saltby. Your party and friends add enemy bases, rest fires, chests, caves and hidden spots.
 
 **v0.21.9.1 Standing Snow Monkey** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.9.1/) · [guide](#standing-snow-monkey-v02191)) 2026-12-07. The snow monkey now stands upright and is a lot smaller.
@@ -205,7 +207,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.21.10) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.22) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.22** Hawkfall | 2026-12-07 | Hawkfall: gated pass, hawk-folk town, Eyrie, standing and requests. | [Play](https://sukonik.github.io/codemark/versions/v0.22/) | [Phone](https://sukonik.github.io/codemark/versions/v0.22/m/) | [source](https://github.com/Sukonik/codemark/commit/b239e5fc96c11a2d85bcc1a8bc448bcaf0be5104) |
 | **v0.21.10** Intelligent Maps | 2026-12-07 | Intelligent maps: Ines explains them, party and friends add layers, Settings toggle. | [Play](https://sukonik.github.io/codemark/versions/v0.21.10/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.10/m/) | [source](https://github.com/Sukonik/codemark/commit/33ee76ddc5b2392123403737f6e2459484134aae) |
 | **v0.21.9.1** Standing Snow Monkey | 2026-12-07 | Snow monkey redrawn standing and shrunk to about 60% of human height. | [Play](https://sukonik.github.io/codemark/versions/v0.21.9.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.9.1/m/) | [source](https://github.com/Sukonik/codemark/commit/306a06d3c97a03f9261ed1e0da21a7fc7ad51d77) |
 | **v0.21.9** Town Maps | 2026-12-07 | G-key town maps: 12 towns, numbered buildings, colour Key, visited outlines. | [Play](https://sukonik.github.io/codemark/versions/v0.21.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.9/m/) | [source](https://github.com/Sukonik/codemark/commit/08de1c403af7fcf9ec15c3cf0c88b941ae00aa82) |
@@ -890,6 +893,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Hawkfall (v0.22)
+
+Take the east road out of Lyceria to the pass at the ridge (around the middle of the east wall). Speak to Warden Kessa Ardwin: she opens the pass for a Hawkline archer or for anyone who has freed two captives. Inside, the Eyrie's Standing tab has requests, and the shops pay a little more as your standing grows. Warden Kessa Ardwin, Elder Tahira Vane, Marek Ashwing, Dalia Pennywing and Kit Swiftwing are proposed characters. All lore, names and art are DRAFT.
+
 ## Intelligent Maps (v0.21.10)
 
 Talk to Ines Calloway in Saltby. She explains regular and intelligent maps and asks which you want. Turn it on or off any time in Menu > Settings. With it on, travel with a fighter or a medic, and talk to Ines and Kaia, then open the map with G and check the Key. All lines are DRAFT.
@@ -1467,7 +1474,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.21.10). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.22). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

@@ -88,6 +88,7 @@ function defaults() {
     wedding: { spouse: null, day: 0 },
     meal: null,    // v0.17.0: the timed buff from a meal or a whetstone { kind, amount, until }
     fashion: {},   // v0.16.6: the design you chose for each fashion piece
+    beastfolk: {},   // v0.22: S.beastfolk[townId] = { standing, greeted, sold, contracts: { id: day } } (data/beastfolk.json)
     maps: { seen: {}, last: '', told: {}, explained: false },   // v0.21.9: S.maps.seen[buildingId] = day you first walked up to it; last = the last town map shown
     vehicles: { owned: [], active: null, riding: false, uid: 0, drive: false, sales: 0, profit: 0 },   // v0.21.7: bikes, motorcycles and cars from the Three Brothers (spot: a parked tile, or 'drive' when stored in Alex's Thumb Drive 99)
     mounts: { horse: null, riding: false },   // v0.12.7: your horse (name, bond, fed) and whether you are riding
@@ -594,7 +595,7 @@ export function take(id, n = 1) {
 }
 export function spend(g) { if (S.gold < g) return false; S.gold -= g; emit('gold'); return true; }
 export function priceFor(id, shop) {
-  const bonus = 1 + 0.03 * (skillLevel('commerce') - 1) + fashionBonus() + guildPerk('sellBonus') + thSellPerk(shop);
+  const bonus = 1 + 0.03 * (skillLevel('commerce') - 1) + fashionBonus() + guildPerk('sellBonus') + thSellPerk(shop) + bfSellPerk(shop);
   return Math.max(1, Math.round(item(id).value * bonus));
 }
 export function sell(id, n, shop) {
@@ -604,6 +605,7 @@ export function sell(id, n, shop) {
   S.stats.sold[id] = (S.stats.sold[id] || 0) + n; S.stats.earned += g;
   emit('gold'); addXp('commerce', g * 2);
   if (shop && /^(teahaven|th_)/.test(shop)) thSold(g);
+  if (shop) bfSold(shop, g);
   return g;
 }
 
@@ -2685,6 +2687,38 @@ export function storyDone(c) {
 export const storyChapters = () => STORY().chapters.map(c => ({ ...c, done: storyDone(c) }));
 export const storyVoices = () => partyIds().map(id => ({ id, name: npcInfo(id)?.name || id, text: STORY().voices?.[id] })).filter(v => v.text);
 
+
+// ---------- v0.22: the Lyceria beastfolk towns (data/beastfolk.json) ----------
+export const BF = () => D.beastfolk || { towns: [], gate: {} };
+export const bfTown = id => BF().towns.find(t => t.id === id);
+export const bfOfShop = shop => BF().towns.find(t => t.perk?.shops?.includes(shop));
+const bfRec = id => (S.beastfolk ||= {})[id] ||= { standing: 0, greeted: false, sold: 0, contracts: {} };
+export const bfStanding = id => S.beastfolk?.[id]?.standing || 0;
+export const bfTierIndex = (id, v = bfStanding(id)) => { let t = 0; (bfTown(id)?.tiers || [[0]]).forEach(([min], i) => { if (v >= min) t = i; }); return t; };
+export const bfTier = id => bfTown(id)?.tiers[bfTierIndex(id)]?.[1] || '';
+export const bfNext = id => bfTown(id)?.tiers[bfTierIndex(id) + 1] || null;
+export function bfGain(id, n, why) {
+  const t = bfTown(id); if (!t) return 0; const r = bfRec(id), before = bfTierIndex(id);
+  r.standing = Math.min(100, r.standing + n); if (why) logEvent(`${t.name}: ${why} (+${n} standing)`);
+  if (bfTierIndex(id) > before) { logEvent(`${t.name} now calls you ${bfTier(id)}`); emit('beastfolk', { id, tier: bfTier(id) }); }
+  emit('beastfolk', { id, gain: n }); return n;
+}
+export function bfGreet(id) { const t = bfTown(id); if (!t) return false; const r = bfRec(id); if (r.greeted) return false; r.greeted = true; bfGain(id, t.gain?.greet || 3, `${t.elder} learned your name`); return true; }
+export const bfSellPerk = shop => { const t = shop && bfOfShop(shop); return t ? bfTierIndex(t.id) * (t.perk.sellPerTier || 0) : 0; };
+export function bfSold(shop, gold) {
+  const t = bfOfShop(shop); if (!t) return; const r = bfRec(t.id), per = t.gain?.soldPerStanding || 60; r.sold = (r.sold || 0) + gold;
+  while (r.sold >= per) { r.sold -= per; bfGain(t.id, 1); }
+}
+export function bfContractWhy(id, c) {
+  const t = bfTown(id), last = S.beastfolk?.[id]?.contracts?.[c.id]; if (last && S.time.day - last < t.contractDays) return `Back in ${t.contractDays - (S.time.day - last)} days`;
+  if ((S.inv[c.item] || 0) < c.n) return `Needs ${c.n} ${item(c.item)?.name || c.item} (you have ${S.inv[c.item] || 0})`;
+  return '';
+}
+export function bfDeliver(id, cid) {
+  const t = bfTown(id), c = t?.contracts.find(x => x.id === cid); if (!c || bfContractWhy(id, c)) return false;
+  take(c.item, c.n); S.gold += c.gold; S.stats.earned += c.gold; bfRec(id).contracts[c.id] = S.time.day; bfGain(id, c.stand, `request filled: ${c.n} ${item(c.item)?.name || c.item}`);
+  emit('gold'); emit('inv'); autosave(); return true;
+}
 
 // ---------- v0.20.3.4: Teahaven, the Blue Goblin village (data/teahaven.json) ----------
 export const TH = () => D.teahaven || { tiers: [[0, 'Stranger']], perk: {}, contracts: [], rumors: [], gain: {} };
