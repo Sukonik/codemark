@@ -1847,6 +1847,10 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S;
     if (type === 'land' || type === 'load') this.drawPlots();
     if (type === 'rescue') this.updateQuestNpcs();
+    if (type === 'books' && info?.lines) {   // v0.20.1: one daily profit notification at dawn
+      const e = info.lines.filter(l => l.kind !== 'wages'), top = e.slice(0, 3).map(l => `${l.name.replace(/^The /, '')} ${l.profit >= 0 ? '+' : ''}${l.profit}`).join(', ');
+      toast(`Daily profits: ${info.net >= 0 ? '+' : ''}${info.net} gold (${top}${e.length > 3 ? `, +${e.length - 3} more` : ''}). Menu > Business has the books.`, 'gold big');
+    }
     if (type === 'order' && info?.toast) { toast(info.toast, 'gold big'); if (info.tip) lumen(info.tip, 7000); }
     if (type === 'look' || type === 'followers') this.applyAnnaOutfit();
     if (type === 'followers' || type === 'load') { this.updateCaches(); this.updateQuestNpcs(); }

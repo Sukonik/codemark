@@ -729,7 +729,8 @@ const MENU = [
   { id: 'gear', label: 'Backpack', pages: ['bag', 'equip'] },
   { id: 'arms', label: 'Weapons', pages: ['weapons', 'enh', 'buffs'] },
   { id: 'spells', label: 'Magic', pages: ['magic'] },
-  { id: 'world', label: 'World', pages: ['quests', 'land', 'farm', 'ventures', 'guilds', 'houses', 'bestiary', 'log'] },
+  { id: 'world', label: 'World', pages: ['quests', 'land', 'farm', 'guilds', 'houses', 'bestiary', 'log'] },
+  { id: 'business', label: 'Business', pages: ['books', 'reports', 'ventures'] },
   { id: 'people', label: 'People', pages: ['followers', 'companions', 'staff', 'horse', 'markbook'] },
   { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
   { id: 'save', label: 'Save', pages: ['save'] },
@@ -750,6 +751,8 @@ export function openMenu(active) {
     { id: 'quests', label: 'Quests', render: renderQuests },
     { id: 'land', label: 'Land', render: renderLand, bind: bindLand },
     { id: 'farm', label: 'Farm', render: renderFarm, bind: bindFarm, on: G.ownsLand() },
+    { id: 'books', label: 'Daily Profits', render: renderBooks, on: bizOn() },
+    { id: 'reports', label: 'Reports', render: renderReports, on: bizOn() },
     { id: 'ventures', label: 'Businesses', render: renderVentures, bind: ventureBind, on: G.ownedVentures().length > 0 || G.S.crew.length > 0 },
     { id: 'guilds', label: 'Guilds', render: renderGuilds },
     { id: 'houses', label: 'Houses', render: renderHouses },
@@ -1207,7 +1210,7 @@ function ventureCard(v) {
   const status = full ? 'Idle: storeroom full' : have ? `Ready for dawn${fast ? ' (double batches)' : ''}` : 'Idle: needs ' + Object.keys(v.needs).filter(k => (b.stock[k] || 0) < v.needs[k]).map(k => G.item(k).name).join(', ');
   const pct = have && !full ? 100 : 0, stock = Object.entries(v.needs).map(([k, n]) => `${G.item(k).name} ${b.stock[k] || 0}`).join(' · '), carry = Object.keys(v.needs).reduce((a, k) => a + (S.inv[k] || 0), 0);
   const ups = v.upgrades.map(u => b.upgrades.includes(u.id) ? `<li class="row"><span class="grow"><b>${esc(u.name)}</b><small>${esc(u.desc)}</small></span><span class="num">Owned</span></li>` : `<li class="row"><span class="grow"><b>${esc(u.name)}</b><small>${esc(u.desc)}</small></span><button data-vup="${v.id}|${u.id}" ${S.gold >= u.cost ? '' : 'disabled'}>${u.cost} gold</button></li>`).join('');
-  const led = b.ledger ? `Day ${b.ledger.day}: sold ${b.ledger.made} for ${b.ledger.revenue}, stock ${b.ledger.cost}, manager's cut ${b.ledger.cut}. You kept ${b.ledger.keep} gold.` : 'The first report arrives at dawn.';
+  const led = b.ledger ? ledgerText(b.ledger, G.item(out).name) : 'The first report arrives at dawn.';
   return `<h3 class="section">${esc(v.name)}</h3><ul class="list">
     <li class="row"><span class="grow"><b>${esc(status)}</b><div class="meter"><i style="width:${pct}%"></i></div><small>Stock: ${esc(stock)}</small></span></li>
     ${v.choices ? `<li class="row"><span class="grow"><b>Sells</b><small>Choose what the shop makes. Changing it clears the shelves.</small></span><select data-vchoice="${v.id}" aria-label="What the shop sells">${v.choices.map(c => `<option value="${c.id}" ${c.id === v.choice ? 'selected' : ''}>${esc(c.label)}</option>`).join('')}</select></li>` : ''}
@@ -1299,7 +1302,7 @@ function manageHtml(S, b, cfg) {
   let h = '<h3 class="section">Management</h3><ul class="list">';
   h += `<li class="row"><span class="grow"><b>${m.name}</b><small>${m.desc}</small></span>${b.manager ? '<span class="num">Hired</span>' : `<button id="bManager" ${S.gold >= m.cost ? '' : 'disabled'}>${m.cost} gold</button>`}</li>`;
   h += `<li class="row"><span class="grow"><b>${st.name} (${b.staff}/${st.max})</b><small>${st.desc}</small></span>${b.staff >= st.max ? '<span class="num">Full</span>' : `<button id="bStaff" ${b.manager && S.gold >= st.cost ? '' : 'disabled'}>${st.cost} gold</button>`}</li>`;
-  if (b.manager) h += `<li class="row"><span class="grow"><b>Daily profits</b><small>${l ? `Day ${l.day}: ${l.made} ale sold for ${l.revenue}, grain ${l.cost}, manager's cut ${l.cut}. You kept ${l.keep} gold.` : 'The first report arrives at dawn.'}</small></span></li>`;
+  if (b.manager) h += `<li class="row"><span class="grow"><b>Daily profits</b><small>${l ? esc(ledgerText(l, 'ale')) : 'The first report arrives at dawn.'}</small></span></li>`;
   return h + '</ul>';
 }
 
@@ -1906,4 +1909,35 @@ function stageTab() {
   return { id: 'stage', label: 'Instruments', render: () => `<p>Maribel keeps the instruments on the back wall. Members only.</p><ul class="list">${G.D.bards.instruments.map(i => { const own = G.S.inv[i.id] > 0, why = own ? '' : G.S.guilds.ska_bards ? (G.skillLevel('music') < i.level ? `Music level ${i.level}` : G.S.gold < i.price ? `${i.price} gold` : '') : 'Members only';
       return `<li class="row"><span class="grow"><b>${esc(i.name)}</b><small>${esc(i.blurb)} · ${i.price} gold${i.level > 1 ? ` · Music ${i.level}` : ''}</small></span>${own ? '<span class="num">Owned</span>' : `<button data-ins="${i.id}" ${why ? 'disabled' : ''}>${why ? esc(why) : 'Buy'}</button>`}</li>`; }).join('')}</ul>`,
     bind: body => body.onclick = e => { const b = e.target.closest('[data-ins]'); if (b) { const w = G.buyInstrument(b.dataset.ins); if (w) toast(w); else { toast('Bought ' + G.instrumentDef(b.dataset.ins).name, 'good'); refreshHud(); } renderSheet(); } } };
+}
+
+// ---- v0.20.1: Business menu: daily profit books and per-business reports ----
+const signed = n => (n >= 0 ? '+' : '') + n;
+export function ledgerText(l, what) {   // profit is what you sold minus the goods used; restocking is stock bought for tomorrow
+  const sold = l.made ? `sold ${l.made} ${what} for ${l.revenue}` : 'nothing sold yet';
+  const used = l.cost ? `, goods used ${l.cost}` : '', cut = l.cut ? `, manager's cut ${l.cut}` : '';
+  const stock = l.restock ? ` Stocked ${l.restock} gold of goods for tomorrow${l.made ? '' : ' (opening stock, not a loss)'}.` : '';
+  return `Day ${l.day}: ${sold}${used}${cut}. Profit ${signed(l.keep)} gold.${stock}`;
+}
+const bizOn = () => !!(G.S.owns.brewery || G.ownedVentures().length || G.bizReports().length || G.S.books?.days?.length);
+function renderBooks() {
+  const days = G.S.books?.days || [], d = days[days.length - 1];
+  if (!d) return '<p class="empty">No books yet. Your businesses report once a day, at dawn: a manager (or steward) sells the goods and the day\'s profit is written here. Backed investments and stalls show up too.</p>';
+  const row = l => `<tr><td>${esc(l.name)}</td><td>${l.kind === 'wages' ? '' : l.kind === 'business' ? l.revenue : l.revenue}</td><td>${l.cost ? '-' + l.cost : ''}${l.cut ? ' / -' + l.cut : ''}</td><td><b>${signed(l.profit)}</b></td></tr>`;
+  const hist = days.slice().reverse().slice(0, 7).map(x => `<li class="row"><span class="grow"><b>Day ${x.day}</b><small>${x.lines.filter(l => l.kind !== 'wages').map(l => esc(l.name) + ' ' + signed(l.profit)).join(' · ')}${x.wages ? ' · staff wages -' + x.wages : ''}</small></span><span class="num">${signed(x.net)}</span></li>`).join('');
+  const week = days.slice(-7), avg = Math.round(week.reduce((a, x) => a + x.net, 0) / week.length);
+  return `<h3 class="section">Day ${d.day}</h3><table class="books"><thead><tr><th>Business</th><th>Sold for</th><th>Goods / cut</th><th>Profit</th></tr></thead><tbody>${[...d.lines].sort((x, y) => (x.kind === 'wages') - (y.kind === 'wages')).map(row).join('')}</tbody></table>
+    <p><b>Net ${signed(d.net)} gold</b> (businesses ${signed(d.total)}${d.wages ? `, staff wages -${d.wages}` : ''}). Profit is what you sold minus the goods used. Stock bought for tomorrow is cash out now and is not counted as a loss.</p>
+    <h3 class="section">Recent days (average ${signed(avg)} a day)</h3><ul class="list">${hist}</ul>`;
+}
+function renderReports() {
+  const rs = G.bizReports(); if (!rs.length) return '<p class="empty">You do not own any business yet. Deeds are sold at shops across the frontier.</p>';
+  const one = r => {
+    const lastTxt = r.last ? `Last report: sold for ${r.last.revenue}, goods ${r.last.cost}${r.last.cut ? `, cut ${r.last.cut}` : ''}, profit ${signed(r.last.profit)}.` : 'No report yet (the first arrives at dawn).';
+    const avgTxt = r.avg === null ? '' : ` Average profit over recent days: ${signed(r.avg)} a day.`;
+    if (r.kind === 'business') return `<li class="row"><span class="grow"><b>${esc(r.name)}</b><small>Turns ${esc(r.needs)} into ${esc(r.makes)}. A batch costs ${r.cost} gold of goods and sells for about ${r.value} (margin ${signed(r.margin)}, ${signed(r.pct)}%).<br>${r.batches ? `Up to ${r.batches} batches a day${r.capacity ? ', holds ' + r.capacity : ''}. ` : ''}${r.manager ? 'Manager hired' : 'No manager yet: it does not sell while you are away'}${r.staffMax ? ` · staff ${r.staff}/${r.staffMax}` : ''}.<br>Shelves: ${esc(r.stock)} · ready: ${esc(r.ready)}.<br>${esc(lastTxt + avgTxt)}</small></span></li>`;
+    return `<li class="row"><span class="grow"><b>${esc(r.name)}</b><small>${r.kind === 'investment' ? 'An investment: it sends' : 'A stall: it earns'} ${r.daily} gold every dawn.<br>${esc(lastTxt + avgTxt)}</small></span></li>`;
+  };
+  const sec = (title, kind) => { const l = rs.filter(r => r.kind === kind); return l.length ? `<h3 class="section">${title}</h3><ul class="list">${l.map(one).join('')}</ul>` : ''; };
+  return sec('Shops and workshops', 'business') + sec('Stalls on your land', 'stall') + sec('Investments', 'investment');
 }
