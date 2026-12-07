@@ -32,6 +32,20 @@ for (const r of nj) { assert.ok(G.npcInfo(r.hostage)?.proposed && D.sprites.peop
 nj.forEach((r, i) => { G.acceptRescue(r.id); G.rescueState(r.id).kills = G.captorTotal(r.id); assert.ok(!S.lyceria.cleared.ninja, 'not yet'); const res = G.resolveRescue(r.id, { role: 'return' }); assert.ok(res.ok); if (i === 5) assert.match(res.msg, /ninjas are gone/i); });
 assert.ok(S.lyceria.cleared.ninja && S.lyceria.standing === 10 && S.flags.ninjaKeepFree && S.land.plots.ly_ninja_keep?.done && S.land.plots.ly_ninja_temple?.done);
 for (const r of nj) { const [x, y] = r.site; for (let yy = y - 2; yy <= y + 2; yy++) for (let xx = x - 2; xx <= x + 2; xx++) assert.equal(D.world.rows[yy][xx], '.', r.id + ' site is open grass'); }
+// v0.19.2: 12 rescues in all (6 ninja, 3 bandit, 3 cossack); every lair clears when its last hostage is home; all three make the Duke
+S = fresh(); const all = G.rescueOffers('inn', undefined, 'lamplit_cup').filter(r => r.lair); assert.equal(all.length, 12);
+for (const k of ['ninja', 'lion', 'tiger']) assert.equal(all.filter(r => r.lair === k).length, k === 'ninja' ? 6 : 3, k);
+assert.ok(all.filter(r => r.lair === 'lion').every(r => r.captors[0].enemy === 'bandit') && all.filter(r => r.lair === 'tiger').every(r => r.captors[0].enemy === 'cossack'));
+assert.ok(all.every(r => !r.camp && !r.recurring), 'these three groups can be driven out for good');
+for (const r of all) { const [x, y] = r.site; for (let yy = y - 2; yy <= y + 2; yy++) for (let xx = x - 2; xx <= x + 2; xx++) assert.equal(D.world.rows[yy][xx], '.', r.id + ' open grass'); }
+const clear = lair => all.filter(r => r.lair === lair).forEach(r => { G.acceptRescue(r.id); G.rescueState(r.id).kills = G.captorTotal(r.id); G.resolveRescue(r.id, { role: 'return' }); });
+// Tiger cossacks flee to the Red Mansion and are thankful but sore
+const fled = D.npcs.npcs.filter(n => n.needsFlag === 'tigerBeaten'); assert.equal(fled.length, 2); for (const n of fled) { assert.ok(n.proposed && D.sprites.people[n.id] && n.lines.length === 5); assert.ok(n.lines.some(l => /thank/i.test(l)), n.id + ' thanks you'); assert.ok(n.lines.some(l => /(mansion|property|roof|stable|hall)/i.test(l)), n.id + ' is upset about the property'); assert.ok(Math.abs(n.x - 98) < 20 && n.y >= 326 && n.y <= 342, 'at the Red Mansion'); }
+clear('ninja'); clear('lion'); assert.ok(S.flags.lionBeaten && !S.flags.tigerBeaten && !G.lyDukeReady()); clear('tiger');
+assert.ok(S.flags.tigerBeaten && S.land.plots.ly_tiger_mansion?.done && S.land.plots.ly_lion_stronghold?.done && G.lyStanding() === 30 && G.lyDukeReady());
+const g2 = S.gold; assert.ok(G.lyceriaDuke()); assert.equal(S.gold, g2 + 20000); assert.match(G.dukeTitle(), /Duke|Duchess/);
+// town followers: never locked behind a quest, only met, and no guild needed
+S = fresh(); for (const id of ['amira_sahrani', 'samira_haddad', 'zainab_qadir', 'pim_sorrel']) { const f = G.followerDef(id); assert.ok(f && !f.quest && !f.rescue && !f.guild, id); assert.match(G.recruitWhy(id), /not met/); G.meet(id); assert.equal(G.recruitWhy(id), '', id + ' can join once met'); assert.ok(G.joinParty(id)); G.sendToProperty(id, 'home'); assert.equal(G.waitingAt(id), 'home'); }
 // old saves: dungeon positions move down 96 rows, everything else stays
 const old = JSON.parse(JSON.stringify(G.S)); old.rev = 10; old.pos = { x: 15 * 32, y: 367 * 32 }; delete old.lyceria;
 const m = G.migrate(old); assert.equal(m.pos.y, 463 * 32); assert.equal(m.lyceria.standing, 0); assert.equal(m.lyceria.duke, false);

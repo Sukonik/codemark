@@ -777,6 +777,192 @@
     "k2": 2
    },
    "lair": "ninja"
+  },
+  {
+   "id": "lyceria_kwame_asante",
+   "title": "The Caravan Cook",
+   "source": "inn",
+   "at": "lamplit_cup",
+   "type": "commoner",
+   "rumor": "The south road caravans are eating cold bread. Their cook was taken to the Lion Stronghold.",
+   "brief": "Kwame Asante, a caravan cook, is held in the Lion Stronghold. Free him.",
+   "hostage": "kwame_asante",
+   "site": [
+    112,
+    429
+   ],
+   "captors": [
+    {
+     "enemy": "bandit",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "Bandits do not tip. Thank you for the rescue. I owe you a very good stew."
+   ],
+   "reward": {
+    "gold": 140
+   },
+   "hostage_adult": true,
+   "standing": {
+    "k2": 2
+   },
+   "lair": "lion"
+  },
+  {
+   "id": "lyceria_soraya_vance",
+   "title": "The Wine Merchant",
+   "source": "inn",
+   "at": "lamplit_cup",
+   "type": "commoner",
+   "rumor": "A wine merchant tried to bargain with the Lion bandits. She is still bargaining, we think.",
+   "brief": "Soraya Vance, a wine merchant, is held in the Lion Stronghold. Free her.",
+   "hostage": "soraya_vance",
+   "site": [
+    118,
+    429
+   ],
+   "captors": [
+    {
+     "enemy": "bandit",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "I was winning the argument, you know. But I am glad you came."
+   ],
+   "reward": {
+    "gold": 160
+   },
+   "hostage_adult": true,
+   "standing": {
+    "k2": 2
+   },
+   "lair": "lion"
+  },
+  {
+   "id": "lyceria_tomas_brandt",
+   "title": "The Tinker",
+   "source": "inn",
+   "at": "lamplit_cup",
+   "type": "craftsman",
+   "rumor": "A tinker vanished from the south road. Somebody inside the Lion Stronghold has very good locks now.",
+   "brief": "Tomas Brandt, a tinker, is held in the Lion Stronghold to mend locks. Free him.",
+   "hostage": "tomas_brandt",
+   "site": [
+    124,
+    429
+   ],
+   "captors": [
+    {
+     "enemy": "bandit",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "I made their locks very, very easy to open. You are welcome."
+   ],
+   "reward": {
+    "gold": 180
+   },
+   "hostage_adult": true,
+   "standing": {
+    "k2": 2
+   },
+   "lair": "lion"
+  },
+  {
+   "id": "lyceria_yusuf_adeyemi",
+   "title": "The Horse Breeder",
+   "source": "inn",
+   "at": "lamplit_cup",
+   "type": "commoner",
+   "rumor": "A horse breeder from the west pasture was taken by riders in striped coats.",
+   "brief": "Yusuf Adeyemi, a horse breeder, is held in the Tiger Mansion. Free him.",
+   "hostage": "yusuf_adeyemi",
+   "site": [
+    64,
+    414
+   ],
+   "captors": [
+    {
+     "enemy": "cossack",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "They rode my best mare away. Please, if you see her, tell her I am coming."
+   ],
+   "reward": {
+    "gold": 200
+   },
+   "hostage_adult": true,
+   "standing": {
+    "k2": 2
+   },
+   "lair": "tiger"
+  },
+  {
+   "id": "lyceria_calista_dray",
+   "title": "The Acrobat",
+   "source": "inn",
+   "at": "lamplit_cup",
+   "type": "commoner",
+   "rumor": "An acrobat from the plaza went west for work. The Tiger Mansion put her in the dining hall.",
+   "brief": "Calista Dray, an acrobat, is held in the Tiger Mansion. Free her.",
+   "hostage": "calista_dray",
+   "site": [
+    69,
+    414
+   ],
+   "captors": [
+    {
+     "enemy": "cossack",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "I was the entertainment and I was not even paid. You, on the other hand, were wonderful."
+   ],
+   "reward": {
+    "gold": 220
+   },
+   "hostage_adult": true,
+   "standing": {
+    "k2": 2
+   },
+   "lair": "tiger"
+  },
+  {
+   "id": "lyceria_ravi_menon",
+   "title": "The Spice Trader",
+   "source": "inn",
+   "at": "lamplit_cup",
+   "type": "craftsman",
+   "rumor": "A spice trader went west with a full cart. The cart came back. He did not.",
+   "brief": "Ravi Menon, a spice trader, is held in the Tiger Mansion. Free him.",
+   "hostage": "ravi_menon",
+   "site": [
+    74,
+    414
+   ],
+   "captors": [
+    {
+     "enemy": "cossack",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "They liked my cardamom more than they liked me. That is fair. It is excellent cardamom."
+   ],
+   "reward": {
+    "gold": 240
+   },
+   "hostage_adult": true,
+   "standing": {
+    "k2": 2
+   },
+   "lair": "tiger"
   }
  ],
  "emancipation": {

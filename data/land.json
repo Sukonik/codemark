@@ -496,7 +496,7 @@
    "seller": "Rasheed Sahrani",
    "prebuilt": "lion_stronghold",
    "grant": "lionBeaten",
-   "blurb": "The bandits' stronghold in the south-east. Yours once the bandits are chased out (coming in v0.19.2)."
+   "blurb": "The bandits' stronghold in the south-east. Yours once the bandits are chased out."
   },
   {
    "id": "ly_tiger_mansion",
@@ -513,7 +513,7 @@
    "seller": "Rasheed Sahrani",
    "prebuilt": "tiger_mansion",
    "grant": "tigerBeaten",
-   "blurb": "The cossacks' mansion on the far west edge. Yours once the cossacks are chased out (coming in v0.19.2)."
+   "blurb": "The cossacks' mansion on the far west edge. Yours once the cossacks are chased out."
   }
  ],
  "blueprints": [

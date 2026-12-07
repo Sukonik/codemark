@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.19.2",
+   "name": "Lion and Tiger",
+   "date": "2026-12-07",
+   "commit": "pending",
+   "summary": "Kingdom 2 is complete: free the Lion Stronghold and Tiger Mansion, become Duke or Duchess of Lyceria, and meet four new followers in town.",
+   "highlights": [
+    "Six new rescues at the Lamplit Cup: three bandit hostages at the Lion Stronghold and three cossack hostages at the Tiger Mansion (twelve Kingdom 2 rescues in all)",
+    "Free each lair's hostages and the group is chased out for good: the Lion Stronghold and Tiger Mansion become yours, and each lair adds 10 standing with the Sahrani court",
+    "The Tiger cossacks flee to the Red Mansion; talk to them there and they thank you for sparing them, but they are sore about losing their property",
+    "Clear all three lairs, then speak to King Rasheed Sahrani: you become Duke or Duchess of Lyceria with 20000 gold and the normal commerce bonuses",
+    "Four unique town followers, never locked behind quests: Amira Sahrani (archer and medic), Samira Haddad (hawk-folk bow scout), Zainab Qadir (Hawkline captain, trail advice) and Pim Sorrel (fox-folk rogue)",
+    "Eight new proposed characters (DRAFT)"
+   ],
+   "screenshots": [
+    "desktop-lion-stronghold.jpg",
+    "desktop-red-mansion-tiger.jpg",
+    "phone-red-mansion-tiger.jpg"
+   ]
+  },
+  {
    "version": "v0.19.1",
    "name": "The Ninja Keep",
    "date": "2026-12-07",

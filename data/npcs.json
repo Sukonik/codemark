@@ -4119,6 +4119,182 @@
     "cider"
    ],
    "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "kwame_asante",
+   "name": "Kwame Asante",
+   "x": 112,
+   "y": 429,
+   "cloak": "#8a5a2a",
+   "skin": "#7a4a2e",
+   "mustache": false,
+   "rescue": "lyceria_kwame_asante",
+   "proposed": true,
+   "lines": [
+    "A cook with no pot is just a man holding a spoon."
+   ],
+   "role": "Caravan cook (DRAFT)",
+   "where": "Lion Stronghold, south-east Lyceria",
+   "bio": "A caravan cook whose stew fed half the south road. The bandits wanted his pots. DRAFT, proposed character.",
+   "likes": [
+    "roast_venison"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "soraya_vance",
+   "name": "Soraya Vance",
+   "x": 118,
+   "y": 429,
+   "cloak": "#7a2a4a",
+   "skin": "#c8946a",
+   "mustache": false,
+   "rescue": "lyceria_soraya_vance",
+   "proposed": true,
+   "lines": [
+    "I can price anything, including a rescue. Yours was a bargain."
+   ],
+   "role": "Wine merchant (DRAFT)",
+   "where": "Lion Stronghold, south-east Lyceria",
+   "bio": "A wine merchant who bargained with the bandits. They kept the wine and the merchant. DRAFT, proposed character.",
+   "likes": [
+    "wine"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "tomas_brandt",
+   "name": "Tomas Brandt",
+   "x": 124,
+   "y": 429,
+   "cloak": "#6a6a7a",
+   "skin": "#d6a47a",
+   "mustache": false,
+   "rescue": "lyceria_tomas_brandt",
+   "proposed": true,
+   "lines": [
+    "There is no lock a tinker cannot sulk open."
+   ],
+   "role": "Travelling tinker (DRAFT)",
+   "where": "Lion Stronghold, south-east Lyceria",
+   "bio": "A tinker who mends pots on the south road. The bandits wanted someone to fix their locks. DRAFT, proposed character.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "yusuf_adeyemi",
+   "name": "Yusuf Adeyemi",
+   "x": 64,
+   "y": 414,
+   "cloak": "#6a3a2a",
+   "skin": "#7a4a2e",
+   "mustache": false,
+   "rescue": "lyceria_yusuf_adeyemi",
+   "proposed": true,
+   "lines": [
+    "A good horse listens. A great one pretends not to."
+   ],
+   "role": "Horse breeder (DRAFT)",
+   "where": "Tiger Mansion, far west Lyceria",
+   "bio": "A horse breeder from the western pastures. The cossacks wanted his horses and his hands. DRAFT, proposed character.",
+   "likes": [
+    "cheese"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "calista_dray",
+   "name": "Calista Dray",
+   "x": 69,
+   "y": 414,
+   "cloak": "#c0483a",
+   "skin": "#e0b48e",
+   "mustache": false,
+   "rescue": "lyceria_calista_dray",
+   "proposed": true,
+   "lines": [
+    "If you ever fall, fall like you meant it."
+   ],
+   "role": "Street acrobat (DRAFT)",
+   "where": "Tiger Mansion, far west Lyceria",
+   "bio": "An acrobat who tumbled into the wrong yard. The cossacks wanted entertainment. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "ravi_menon",
+   "name": "Ravi Menon",
+   "x": 74,
+   "y": 414,
+   "cloak": "#d08a2a",
+   "skin": "#a8704a",
+   "mustache": false,
+   "rescue": "lyceria_ravi_menon",
+   "proposed": true,
+   "lines": [
+    "A pinch of the right spice can end a long argument."
+   ],
+   "role": "Spice trader (DRAFT)",
+   "where": "Tiger Mansion, far west Lyceria",
+   "bio": "A spice trader on the western trail. The cossacks wanted the spice and a cook for it. DRAFT, proposed character.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "dmitri_tigranov",
+   "name": "Dmitri Tigranov",
+   "x": 90,
+   "y": 335,
+   "cloak": "#c06a2a",
+   "skin": "#c98e69",
+   "mustache": false,
+   "needsFlag": "tigerBeaten",
+   "proposed": true,
+   "lines": [
+    "Ah. You. The one who sent us running. I would be angrier if I were not so relieved nobody was hurt.",
+    "Thank you for sparing us. I mean that, and I will not say it twice.",
+    "We had that mansion for eleven winters. The roof leaks now in my dreams.",
+    "The Ataman gives us a corner here and a bowl of soup. It is kind. It is not ours.",
+    "Do not apologize. You did what you had to. I will simply be sad at you, loudly, for a while."
+   ],
+   "role": "Tiger Mansion cossack (DRAFT)",
+   "where": "Red Mansion, south of Applewick",
+   "bio": "A cossack who fled the Tiger Mansion and now lives at the Red Mansion. Thankful and sore about it. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "marfa_kolesova",
+   "name": "Marfa Kolesova",
+   "x": 102,
+   "y": 335,
+   "cloak": "#a83a2a",
+   "skin": "#d6a47a",
+   "mustache": false,
+   "needsFlag": "tigerBeaten",
+   "proposed": true,
+   "lines": [
+    "Thank you for leaving us our lives. You took the mansion and you did not burn it. I have not forgotten that.",
+    "We wanted to be left alone with our stripes and our horses. That is all. Nobody asked us.",
+    "The Ataman says peace is better than property. I am working on believing him.",
+    "I miss the long hall. I miss the stable most. The horses did not choose a side.",
+    "If you ever want to know how a cossack really sits a saddle, ask. I am still allowed to be proud."
+   ],
+   "role": "Tiger Mansion cossack (DRAFT)",
+   "where": "Red Mansion, south of Applewick",
+   "bio": "A cossack who fled the Tiger Mansion and now lives at the Red Mansion. Thankful and sore about it. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
   }
  ]
 }

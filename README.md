@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.19.2 Lion and Tiger** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.19.2/) · [guide](#lion-and-tiger-v0192)) 2026-12-07. Lion Stronghold, Tiger Mansion, Duke or Duchess of Lyceria and four town followers.
+
 **v0.19.1 The Ninja Keep** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.19.1/) · [guide](#the-ninja-keep-v0191)) 2026-12-07. The Ninja Keep and Temple, and tidier waiting followers.
 
 **v0.19.0 Lyceria Opens** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.19.0/) · [guide](#lyceria-opens-v0190)) 2026-12-07. Lyceria, Kingdom 2, opens its gate.
@@ -153,7 +155,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.19.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.19.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.19.2** Lion and Tiger | 2026-12-07 | Lion and Tiger lairs, Duke or Duchess of Lyceria, four town followers. | [Play](https://sukonik.github.io/codemark/versions/v0.19.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.19.2/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.19.1** The Ninja Keep | 2026-12-07 | Six ninja rescues, Ninja Keep and Temple are yours, followers wait clear of signs. | [Play](https://sukonik.github.io/codemark/versions/v0.19.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.19.1/m/) | [source](https://github.com/Sukonik/codemark/commit/c2d2a36) |
 | **v0.19.0** Lyceria Opens | 2026-12-07 | Lyceria gate and city, Sahrani court standing, Duke or Duchess groundwork. | [Play](https://sukonik.github.io/codemark/versions/v0.19.0/) | [Phone](https://sukonik.github.io/codemark/versions/v0.19.0/m/) | [source](https://github.com/Sukonik/codemark/commit/6d1b7f9) |
 | **v0.18.8** The Red Mansion | 2026-12-07 | Cossack camp, Red Mansion trade, peace deal for 800 gold. | [Play](https://sukonik.github.io/codemark/versions/v0.18.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.18.8/m/) | [source](https://github.com/Sukonik/codemark/commit/e0311ad) |
@@ -812,6 +815,18 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Lion and Tiger (v0.19.2)
+
+Free the six bandit and cossack hostages from the Lamplit Cup inn. Lion Stronghold is in the south-east of Lyceria, Tiger Mansion on the far west edge. When a lair's last hostage is home, the group leaves for good and the buildings become yours (they cannot be bought). The Tiger cossacks flee to the Red Mansion south of Applewick, where they thank you for sparing them and grumble about the lost mansion.
+
+With the Ninja Keep and Temple, Lion Stronghold and Tiger Mansion cleared (30 standing), speak to King Rasheed Sahrani to be named Duke or Duchess of Lyceria, with 20000 gold and the normal commerce bonuses.
+
+Four town followers can join once you have met them, with no quest and no guild: Amira Sahrani, Samira Haddad, Zainab Qadir and Pim Sorrel. The new hostages and the two fleeing cossacks are proposed characters (DRAFT, not canon). All art is DRAFT.
+
+<p align="center"><img src="docs/screenshots/v0.19.2/desktop-lion-stronghold.jpg" alt="Lion Stronghold" width="60%"></p>
+<p align="center"><img src="docs/screenshots/v0.19.2/desktop-red-mansion-tiger.jpg" alt="Tiger cossacks at the Red Mansion" width="60%"></p>
+<p align="center"><img src="docs/screenshots/v0.19.2/phone-red-mansion-tiger.jpg" alt="On a phone" width="30%"></p>
+
 ## The Ninja Keep (v0.19.1)
 
 Read the rumors at the Lamplit Cup in Lyceria. Six hostages are held at the Ninja Keep and Ninja Temple on the east edge of Kingdom 2. Free all six and the ninjas leave; both buildings become yours (they cannot be bought) and the Sahrani court thinks better of you.
@@ -1238,7 +1253,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.19.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.19.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

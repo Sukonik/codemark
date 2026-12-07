@@ -613,9 +613,9 @@ for _ in range(420):                              # pine and juniper woods, off 
     if 100 <= x <= 109: continue
     if 84 <= x <= 128 and 344 <= y <= 376: continue
     if 60 <= x <= 74 and 352 <= y <= 364: continue
-    if (130 <= x <= 147 and 378 <= y <= 408) or (116 <= x <= 128 and 416 <= y <= 424) or (60 <= x <= 72 and 402 <= y <= 410): continue
+    if (130 <= x <= 147 and 378 <= y <= 408) or (106 <= x <= 130 and 416 <= y <= 434) or (60 <= x <= 78 and 402 <= y <= 420): continue
     if g[y][x] == ".": g[y][x] = "T"
-LY_FIRES = [[139, 392], [139, 405]]                 # v0.19.1: the ninja camps between the keep and the temple
+LY_FIRES = [[139, 392], [139, 405], [118, 432], [69, 417]]                 # v0.19.1: the ninja camps between the keep and the temple
 LY_LAMPS = [[89, 352], [97, 352], [111, 352], [119, 352], [89, 363], [97, 363], [107, 363], [115, 363], [103, 356], [106, 356], [103, 372], [106, 372], [103, 390], [106, 390], [103, 410], [106, 410]]
 LY_FAUNA = [
     {"zone": "lyceria_pasture", "animal": "cow", "rect": [62, 378, 82, 398], "max": 4}, {"zone": "lyceria_pasture", "animal": "sheep", "rect": [62, 378, 82, 398], "max": 4},
