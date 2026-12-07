@@ -42,21 +42,20 @@ export function drawFauna(k) {
     p('M-52 90 Q-76 98 -72 108 Q-64 114 -48 110Z', mix(b, '#000', .08)); e(-73, 104, 5.2, 4.6, mix(b, PINK, .4)); e(-74.5, 103, 1.3, 1.6, I, null); e(-71.5, 105, 1.3, 1.6, I, null);
     p('M-63 108 Q-75 112 -73 94 Q-68 102 -56 106Z', TU);
     eye(-47, 94, 2.7); p('M-52 90 L-43 92', null, I, 1.6);
-  } else if (v === 'snow_monkey') {   // v0.21.8: a seated Japanese macaque (shaggy grey-tan fur, red face, dark hands and feet) with limbs you can read: arms rest on the knees and swing, feet step when it walks
-    const FUR = b, FL = mix(b, '#fff', .34), LIMB = mix(b, '#8a6a3a', .28), FD = mix(b, I, .42), RED = t || '#e0806c', HAND = '#b89a6a', sw = walk * 1.3;
+  } else if (v === 'snow_monkey') {   // v0.21.9.1: a Japanese macaque standing upright, facing forward: cream fur, salmon-red face, arms at its sides, a small leg shuffle when it walks
+    const FUR = b, FL = mix(b, '#fff', .34), LIMB = mix(b, '#8a6a3a', .28), FD = mix(b, I, .42), RED = t || '#e0806c', HAND = '#b89a6a', sw = walk * .12;
     const limb = (x0, y0, x1, y1, w, col) => p(`M${x0} ${y0} L${x1} ${y1}`, null, col, w);
-    p('M26 120 Q50 118 46 100', null, FD, 5);                                                // short tail
-    for (const [x, y, r] of [[0, 100, 27], [-16, 94, 16], [16, 94, 16], [0, 86, 18]]) e(x, y, r, r * 1.04, FUR);
-    e(0, 106, 15, 18, FL, null); for (let i = 0; i < 9; i++) { const a2 = -2.9 + i * .45; e(Math.cos(a2) * 26, 98 + Math.sin(a2) * 24, 6.5, 6.5, i % 2 ? FUR : FL, null); }
-    e(-18, 118 - sw * .6, 12, 11, LIMB); e(18, 118 + sw * .6, 12, 11, LIMB);                  // thighs
-    e(-19 - sw * .5, 131, 11, 5.5, HAND); e(19 + sw * .5, 131, 11, 5.5, HAND);               // feet
-    limb(-22, 88, -33 + sw, 106, 11, LIMB); limb(-33 + sw, 106, -26 + sw * 1.2, 121, 10, LIMB); e(-26 + sw * 1.2, 124, 8, 6, HAND);   // arms: shoulder, elbow out, hand on the knee
-    limb(22, 88, 33 - sw, 106, 11, LIMB); limb(33 - sw, 106, 26 - sw * 1.2, 121, 10, LIMB); e(26 - sw * 1.2, 124, 8, 6, HAND);
-    for (let i = 0; i < 11; i++) { const a2 = Math.PI + i * (Math.PI / 10); e(Math.cos(a2) * 22, 64 + Math.sin(a2) * 21, 7.5, 7.5, i % 2 ? FL : FUR, null); }
-    e(0, 64, 24, 23, FUR); e(0, 49, 16, 7, FL, null);
-    e(-24, 66, 5.5, 6, '#e8b8a0'); e(24, 66, 5.5, 6, '#e8b8a0');
-    e(0, 68, 18, 16, RED); e(0, 77, 11, 7.5, mix(RED, '#fff', .38), null); e(-3, 78, 1.2, 1.5, I, null); e(3, 78, 1.2, 1.5, I, null);
-    eye(-8, 63, 2.6); eye(8, 63, 2.6); p('M-12 57 Q-8 54 -4 57', null, FD, 1.6); p('M4 57 Q8 54 12 57', null, FD, 1.6); p('M-4 82 Q0 84 4 82', null, I, 1.2);
+    p('M18 112 Q50 116 44 84 Q42 76 50 72', null, FD, 5);                                                            // tail curling up behind
+    limb(-12, 108, -13, 128 - sw, 13, LIMB); limb(12, 108, 13, 128 + sw, 13, LIMB); e(-14, 133 - sw, 11, 5.5, HAND); e(14, 133 + sw, 11, 5.5, HAND);   // legs and feet
+    for (const [x, y, r] of [[0, 96, 27], [-15, 90, 17], [15, 90, 17], [0, 82, 18]]) e(x, y, r, r * 1.04, FUR);        // fluffy torso
+    e(0, 100, 14, 17, FL, null); for (let i = 0; i < 9; i++) { const a2 = -2.9 + i * .45; e(Math.cos(a2) * 26, 94 + Math.sin(a2) * 24, 6.5, 6.5, i % 2 ? FUR : FL, null); }
+    limb(-24, 84, -32, 104, 11, LIMB); limb(-32, 104, -30, 121, 10, LIMB); e(-30, 124, 7.5, 6, HAND);                    // arms hang at the sides
+    limb(24, 84, 32, 104, 11, LIMB); limb(32, 104, 30, 121, 10, LIMB); e(30, 124, 7.5, 6, HAND);
+    for (let i = 0; i < 11; i++) { const a2 = Math.PI + i * (Math.PI / 10); e(Math.cos(a2) * 22, 62 + Math.sin(a2) * 21, 7.5, 7.5, i % 2 ? FL : FUR, null); }
+    e(0, 62, 24, 23, FUR); e(0, 47, 16, 7, FL, null);
+    e(-24, 64, 5.5, 6, '#e8b8a0'); e(24, 64, 5.5, 6, '#e8b8a0');
+    e(0, 66, 18, 16, RED); e(0, 75, 11, 7.5, mix(RED, '#fff', .38), null); e(-3, 76, 1.2, 1.5, I, null); e(3, 76, 1.2, 1.5, I, null);
+    eye(-8, 61, 2.6); eye(8, 61, 2.6); p('M-12 55 Q-8 52 -4 55', null, FD, 1.6); p('M4 55 Q8 52 12 55', null, FD, 1.6); p('M-4 80 Q0 82 4 80', null, I, 1.2);
   } else if (v === 'goat') {
     legs([-22, -10, 18, 30], 100, 2.8, d, I);
     p('M30 82 Q40 70 36 82Z', b); e(4, 92, 32, 18, b); e(2, 100, 22, 8, h, null);

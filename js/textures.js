@@ -606,7 +606,7 @@ const BEASTS = {
   spore_slime: ['blob', '#8f74b8', '#d4e58a', 30, 26], horned_beetle: ['beetle', '#3a4a6a', '#d9c48a', 34, 26], creepy_moth: ['moth', '#b8a4c9', '#5a3a6a', 32, 28],
   goober_goblin: ['goblin', '#a6b84e', '#c0763a', 30, 36], jungle_dog: ['dog', '#8a6a3a', '#d9c48a', 38, 28], evil_pixy: ['pixy', '#c8709c', '#a8dce8', 24, 30],
   vine_lurker: ['lurker', '#4f7a3a', '#c9d96a', 44, 40], rot_hound: ['dog', '#6a4a52', '#b8985a', 40, 30], mire_archer: ['archer', '#6d7a46', '#e0c86a', 46, 40], bog_troll: ['ogre', '#5f6e52', '#7a5a3a', 64, 68],
-  snow_monkey: ['monkey', '#c9c2b4', '#d8604f', 34, 40], wild_boar: ['boar', '#5a4638', '#e8e0c8', 50, 36],
+  snow_monkey: ['monkey', '#c9c2b4', '#d8604f', 20, 24], wild_boar: ['boar', '#5a4638', '#e8e0c8', 50, 36],
   green_monkey: ['monkey', '#93b04a', '#eadfae', 34, 40], spider_monkey: ['monkey', '#6b4a36', '#b8805a', 38, 44],
   velociraptor: ['raptor', '#86994a', '#e0b84a', 52, 44], saber_cat: ['cat', '#c8903a', '#f4eadb', 54, 38], thornback_boar: ['boar', '#6a4a3a', '#e8e0c8', 54, 38], mire_crocodile: ['croc', '#6d7a46', '#d9d29a', 62, 30],
   dire_wolf: ['dog', '#4a4f5a', '#c8d2e0', 66, 50], grand_spider: ['spider', '#2a2a32', '#c0302a', 68, 46], black_bear: ['bear', '#2a2420', '#c0a070', 66, 58],

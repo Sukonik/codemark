@@ -1,0 +1,23 @@
+{
+ "note": "v0.21.9 town maps (DRAFT names). The map is drawn from world.json: flat one-colour terrain, buildings in a colour per kind, numbered, with a Key. Add a town by adding its place id to towns.",
+ "towns": ["emberwell", "saltby", "cairn", "teahaven", "isla_brisa", "cayo_coral", "port_marisol", "applewick", "lyceria", "kingsreach", "gateway", "fort_dunmore"],
+ "terrain": { "land": "#e6edcb", "green": "#b9d093", "rock": "#c4bdac", "water": "#a9cfe0", "path": "#d9c28f", "sand": "#f1dfae", "ink": "#3a3226" },
+ "kinds": [
+  { "id": "shop", "label": "Shop", "color": "#d9a933", "match": { "kind": "shop" } },
+  { "id": "tavern", "label": "Tavern and food", "color": "#c0503f", "match": { "kind": "tavern" } },
+  { "id": "smith", "label": "Blacksmith", "color": "#6b6f78", "match": { "kind": "blacksmith" } },
+  { "id": "guild", "label": "Guild", "color": "#8a5cc2", "match": { "kind": "guild" } },
+  { "id": "hall", "label": "Hall or lodge", "color": "#3f7fbf", "match": { "kind": "hall" } },
+  { "id": "store", "label": "Store and brewery", "color": "#c9792b", "match": { "kind": ["store", "brewery"] } },
+  { "id": "home", "label": "Home", "color": "#4f9a5e", "match": { "kind": "home" } },
+  { "id": "base", "label": "Enemy base", "color": "#7a2e2a", "match": { "kind": "base" } }
+ ],
+ "points": [
+  { "id": "dock", "label": "Dock", "color": "#1f6f9a", "glyph": "⚓" },
+  { "id": "gate", "label": "Gate", "color": "#3a3226", "glyph": "▥" },
+  { "id": "shrine", "label": "Shrine", "color": "#b8552f", "glyph": "★" },
+  { "id": "plot", "label": "Land plot", "color": "#7f9c4a", "glyph": "▢" },
+  { "id": "poi", "label": "Landmark", "color": "#3a3226", "glyph": "◆" },
+  { "id": "cave", "label": "Cave or dungeon", "color": "#4a3b5c", "glyph": "◗" }
+ ]
+}

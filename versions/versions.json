@@ -1,6 +1,21 @@
 {
  "versions": [
   {
+   "version": "v0.21.9.1",
+   "name": "Standing Snow Monkey",
+   "date": "2026-12-07",
+   "commit": "306a06d3c97a03f9261ed1e0da21a7fc7ad51d77",
+   "summary": "The snow monkey now stands upright facing forward at about 60% of a human's height, in paper-cut style.",
+   "highlights": [
+    "Snow monkey redrawn standing on two legs, facing forward, arms at its sides, cream fur and salmon-red face",
+    "Shrunk to about 60% of a human's height, so it no longer towers over you",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "snow-monkey.jpg"
+   ]
+  },
+  {
    "version": "v0.21.9",
    "name": "Town Maps",
    "date": "2026-12-07",
