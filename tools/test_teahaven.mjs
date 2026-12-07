@@ -15,9 +15,9 @@ for (const look of ['pagoda', 'machiya', 'gassho', 'shoin', 'sukiya', 'sandgarde
 for (const b of th) { assert.ok(W.places.some(p => /^teahaven/.test(p.id) && b.door[0] >= p.rect[0] && b.door[0] <= p.rect[2] && b.door[1] >= p.rect[1] && b.door[1] <= p.rect[3]), b.id + ' in the place'); assert.ok(b.y < 20 && b.x > 36, b.id + ' north-east of Emberwell'); }
 for (const id of Object.keys(D.biz.shops).filter(k => /^(th_|teahaven_)/.test(k))) assert.ok(th.find(b => b.id === id), id + ' has a building');
 assert.ok(D.biz.shops.teahaven_teahouse.rooms.some(r => r.kind === 'bath') && D.biz.shops.th_onsen.rooms.some(r => r.kind === 'bath'), 'hot springs restore mana');
-// ten named people, all proposed blue goblins, in house style
+// ten named people: nine blue goblins on the goober goblin frame, and one human guard, in house style
 const folk = D.npcs.npcs.filter(n => n.where === 'Teahaven'); assert.equal(folk.length, 10);
-for (const n of folk) { assert.ok(n.proposed && /blue goblin/.test(n.tags) && n.lines.length >= 2, n.id); assert.ok(!/[—–]/.test(n.lines.join('') + n.bio), n.id + ' style'); }
+for (const n of folk) { assert.ok(n.proposed && n.lines.length >= 2, n.id); if (n.id !== 'dorian_voss') assert.ok(n.goblin && n.hat && /goober goblin body/.test(n.tags), n.id + ' is a blue goblin on the goober frame'); else assert.ok(!n.goblin, 'Dorian is human'); assert.ok(!/[—–]/.test(n.lines.join('') + n.bio), n.id + ' style'); }
 assert.ok(folk.some(n => /Gloomwood/.test(n.lines.join(''))), 'Gloomwood rumors');
 assert.ok(!/[—–]/.test(JSON.stringify(D.teahaven)), 'data style');
 // standing: greeting, tiers, sales, contracts, lanes

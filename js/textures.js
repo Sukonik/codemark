@@ -222,80 +222,133 @@ export function makeTroll(scene) {
   });
 }
 
-// v0.20.3.4: Teahaven's Japanese-inspired buildings (DRAFT art). Same keys and sizes as any building, so swapping in real art later is one change.
+// v0.20.3.5: Teahaven's Japanese-style buildings and its blue goblin people (DRAFT art). Curved, upturned eaves, plaster and dark timber, shoji, thatch and tile.
+function swept(ctx, xl, xr, yb, yt, inset, col, tile = true) {      // a roof with upturned eave corners
+  const w = xr - xl;
+  ctx.fillStyle = col; ctx.beginPath();
+  ctx.moveTo(xl - 6, yb - 10); ctx.quadraticCurveTo(xl + w * 0.1, yb + 5, xl + w * 0.3, yb + 1); ctx.lineTo(xr - w * 0.3, yb + 1); ctx.quadraticCurveTo(xr - w * 0.1, yb + 5, xr + 6, yb - 10);
+  ctx.quadraticCurveTo(xr - w * 0.08, yb - (yb - yt) * 0.5, xr - inset, yt); ctx.lineTo(xl + inset, yt); ctx.quadraticCurveTo(xl + w * 0.08, yb - (yb - yt) * 0.5, xl - 6, yb - 10); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillRect(xl + w * 0.12, yb - 1, w * 0.76, 3);                                           // eave shadow
+  if (tile) { ctx.strokeStyle = 'rgba(0,0,0,.22)'; ctx.lineWidth = 1.5; for (let x = xl + 8; x < xr - 4; x += 9) { ctx.beginPath(); ctx.moveTo(x, yt + 2); ctx.lineTo(x + (x - (xl + xr) / 2) * 0.12, yb - 2); ctx.stroke(); } }
+  ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fillRect(xl + inset, yt, xr - xl - 2 * inset, 3);                                  // ridge
+}
+function shoji(ctx, x, y, w, h) { ctx.fillStyle = '#f4ecd6'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#6a4a2c'; ctx.fillRect(x, y, w, 2); ctx.fillRect(x, y + h - 2, w, 2); ctx.fillRect(x, y, 2, h); ctx.fillRect(x + w - 2, y, 2, h); ctx.fillRect(x + w / 2 - 1, y, 2, h); for (let yy = y + h / 3; yy < y + h - 2; yy += h / 3) ctx.fillRect(x, yy, w, 1.5); }
+function lantern(ctx, x, y) { ctx.fillStyle = '#4a3322'; ctx.fillRect(x - 1, y - 2, 2, 4); ctx.fillStyle = '#e04a3a'; ctx.beginPath(); ctx.ellipse(x, y + 7, 5, 7, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#ffd35a'; ctx.fillRect(x - 2, y + 5, 4, 4); }
 const JP = {
-  machiya(ctx, b, w, h, ox, top, T, dx) {      // narrow lattice townhouse with an open-front stall and a cloth noren
-    const roofH = Math.round(h * 0.4);
-    ctx.fillStyle = '#4a3322'; ctx.fillRect(ox, top + roofH - 6, w, h - roofH + 6);
-    ctx.fillStyle = '#8a6a4a'; for (let x = 6; x < w; x += 8) ctx.fillRect(ox + x, top + roofH, 2, h - roofH - 6);      // lattice
-    for (let y = top + roofH + 6; y < top + h - 8; y += 9) ctx.fillRect(ox, y, w, 2);
-    ctx.fillStyle = '#2a1e14'; ctx.fillRect(ox + 8, top + h - 40, w - 16, 26);                                              // open stall front
-    ctx.fillStyle = '#d8c7a4'; ctx.fillRect(ox + 8, top + h - 18, w - 16, 5);                                              // counter
-    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 6, top + roofH + 4); ctx.lineTo(ox + 6, top - 4); ctx.lineTo(ox + w - 6, top - 4); ctx.lineTo(ox + w + 6, top + roofH + 4); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = 'rgba(0,0,0,.25)'; for (let x = 0; x < w; x += 10) ctx.fillRect(ox + x, top, 2, roofH);               // tile ridges
-    ctx.fillStyle = '#e8e0c8'; for (let i = 0; i < 4; i++) { const nx = dx - 10 + i * 9; ctx.fillStyle = i % 2 ? '#e8e0c8' : '#3a5a8a'; ctx.fillRect(nx, top + h - 42, 8, 22); }   // noren cloth
+  machiya(ctx, b, w, h, ox, top, T, dx) {      // two-storey merchant townhouse: lattice upstairs, noren shopfront, tile roof, udatsu wall
+    const rh = Math.round(h * 0.3), mid = top + rh + 10, bot = top + h;
+    ctx.fillStyle = '#efe6d0'; ctx.fillRect(ox + 2, top + rh - 4, w - 4, h - rh + 4);                                            // plaster
+    ctx.fillStyle = '#3a2a1c'; ctx.fillRect(ox + 2, mid + 20, w - 4, 4); ctx.fillRect(ox + 2, top + rh - 4, 4, h - rh + 4); ctx.fillRect(ox + w - 6, top + rh - 4, 4, h - rh + 4);   // beams and posts
+    ctx.fillStyle = '#5a3f26'; ctx.fillRect(ox + 10, mid + 2, w - 20, 16);                                                       // upstairs koshi lattice
+    ctx.fillStyle = '#c0a070'; for (let x = 12; x < w - 12; x += 5) ctx.fillRect(ox + x, mid + 3, 2, 14);
+    ctx.fillStyle = '#2a1e14'; ctx.fillRect(ox + 8, mid + 28, w - 16, h - rh - 44);                                              // open stall front
+    ctx.fillStyle = '#b89a62'; ctx.fillRect(ox + 8, bot - 20, w - 16, 5);                                                        // counter
+    swept(ctx, ox + 2, ox + w - 2, top + rh + 4, top - 4, 10, b.roof);
+    for (let i = 0; i < 4; i++) { ctx.fillStyle = i % 2 ? '#f4ecd6' : '#2a4a7a'; ctx.fillRect(dx - 12 + i * 8, mid + 26, 7, 24); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(dx - 12 + i * 8, mid + 48, 7, 2); }   // noren
+    ctx.fillStyle = '#7a4a2a'; ctx.fillRect(ox + w - 12, mid + 24, 2, 8); ctx.fillStyle = '#e8c15a'; ctx.fillRect(ox + w - 16, mid + 31, 10, 8);   // hanging sign
   },
-  gassho(ctx, b, w, h, ox, top, T, dx) {       // steep thatched farmstead, attic racks
-    ctx.fillStyle = '#e8dcc0'; ctx.fillRect(ox + 6, top + h - 34, w - 12, 34);
-    ctx.fillStyle = '#5a3f26'; ctx.fillRect(ox + 6, top + h - 34, 4, 34); ctx.fillRect(ox + w - 10, top + h - 34, 4, 34);
-    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 8, top + h - 30); ctx.lineTo(ox + w / 2, top - 14); ctx.lineTo(ox + w + 8, top + h - 30); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(80,55,20,.55)'; ctx.lineWidth = 2; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(ox + w / 2 + i * 6, top - 8); ctx.lineTo(ox + w / 2 + i * 26, top + h - 30); ctx.stroke(); }
-    ctx.fillStyle = '#4a3322'; ctx.fillRect(ox + w / 2 - 22, top + 16, 44, 3); ctx.fillRect(ox + w / 2 - 28, top + 30, 56, 3);   // drying racks
-    ctx.fillStyle = '#5f8a3a'; for (let i = 0; i < 5; i++) ctx.fillRect(ox + w / 2 - 20 + i * 9, top + 19, 5, 9);             // hanging tea
-    ctx.fillStyle = '#e8c15a'; for (let i = 0; i < 5; i++) ctx.fillRect(ox + w / 2 - 24 + i * 11, top + 33, 6, 9);            // hanging grain
+  gassho(ctx, b, w, h, ox, top, T, dx) {       // gassho-zukuri: a steep thatched A-roof like praying hands, a lattice gable, drying racks
+    const eave = top + h - 34;
+    ctx.fillStyle = '#efe6d0'; ctx.fillRect(ox + 8, eave, w - 16, 34);
+    ctx.fillStyle = '#3a2a1c'; for (const x of [8, w / 3, 2 * w / 3, w - 12]) ctx.fillRect(ox + x, eave, 4, 34); ctx.fillRect(ox + 8, eave + 14, w - 16, 3);
+    shoji(ctx, ox + 14, eave + 4, 22, 22); shoji(ctx, ox + w - 40, eave + 4, 22, 22);
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 10, eave + 4); ctx.lineTo(ox + w / 2 - 6, top - 16); ctx.lineTo(ox + w / 2 + 6, top - 16); ctx.lineTo(ox + w + 10, eave + 4); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(90,60,20,.5)'; ctx.lineWidth = 2; for (let r = 0; r < 7; r++) { const y = top - 8 + r * ((eave - top + 10) / 7); ctx.beginPath(); ctx.moveTo(ox + w / 2 - 6 - (y - top + 16) * 0.55, y); ctx.lineTo(ox + w / 2 + 6 + (y - top + 16) * 0.55, y); ctx.stroke(); }
+    ctx.fillStyle = '#6a4a26'; ctx.fillRect(ox + w / 2 - 12, top + 4, 24, 20);                                                  // attic gable
+    ctx.fillStyle = '#c0a070'; for (let x = -9; x <= 9; x += 6) ctx.fillRect(ox + w / 2 + x - 1, top + 6, 2, 16); ctx.fillRect(ox + w / 2 - 11, top + 14, 22, 2);
+    ctx.fillStyle = '#5f8a3a'; for (let i = 0; i < 4; i++) ctx.fillRect(ox + w / 2 - 24 + i * 7, top + 28, 4, 10);                // hanging tea
+    ctx.fillStyle = '#e8c15a'; for (let i = 0; i < 4; i++) ctx.fillRect(ox + w / 2 + 4 + i * 7, top + 28, 4, 10);                 // hanging grain
+    ctx.fillStyle = '#4a3322'; ctx.fillRect(ox + w / 2 - 28, top + 26, 56, 2);
   },
-  pagoda(ctx, b, w, h, ox, top, T, dx) {       // five-tier town hall and watchtower
-    const tiers = 4, th = Math.floor((h - 8) / tiers);
+  pagoda(ctx, b, w, h, ox, top, T, dx) {       // five tiers: stone base, vermilion pillars, white plaster, swept roofs, gold finial
+    const tiers = 5, th = Math.floor((h - 14) / tiers);
+    ctx.fillStyle = '#8a8a84'; ctx.fillRect(ox + 2, top + h - 8, w - 4, 8); ctx.fillStyle = '#a0a09a'; ctx.fillRect(ox + 6, top + h - 12, w - 12, 5);   // stone base
     for (let i = 0; i < tiers; i++) {
-      const tw = w - i * 26 - 10, tx = ox + (w - tw) / 2, y = top + h - (i + 1) * th - 2;
-      ctx.fillStyle = '#e8dcc0'; ctx.fillRect(tx + 10, y + 12, tw - 20, th - 12);
-      ctx.fillStyle = '#5a3f26'; ctx.fillRect(tx + 10, y + 12, 3, th - 12); ctx.fillRect(tx + tw - 13, y + 12, 3, th - 12);
-      ctx.fillStyle = '#2a2a3a'; if (i > 0) { ctx.fillRect(tx + tw / 2 - 5, y + 18, 10, 10); }
-      ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(tx - 8, y + 14); ctx.lineTo(tx + 12, y - 2); ctx.lineTo(tx + tw - 12, y - 2); ctx.lineTo(tx + tw + 8, y + 14); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(tx - 8, y + 12, tw + 16, 3);
+      const tw = w - 14 - i * 22, tx = ox + (w - tw) / 2, y = top + h - 12 - (i + 1) * th;
+      ctx.fillStyle = '#f0e8d4'; ctx.fillRect(tx + 8, y + 12, tw - 16, th - 8);
+      ctx.fillStyle = '#b8402a'; ctx.fillRect(tx + 8, y + 12, 4, th - 8); ctx.fillRect(tx + tw - 12, y + 12, 4, th - 8); ctx.fillRect(tx + 8, y + 12, tw - 16, 3);
+      if (i > 0) { ctx.fillStyle = '#3a2a1c'; ctx.fillRect(tx + tw / 2 - 5, y + 18, 10, 10); ctx.fillStyle = '#ffd35a'; ctx.fillRect(tx + tw / 2 - 2, y + 20, 4, 4); }
+      swept(ctx, tx - 6, tx + tw + 6, y + 14, y - 2, 8, b.roof);
     }
-    ctx.fillStyle = '#e8c15a'; ctx.fillRect(ox + w / 2 - 2, top - 14, 4, 18); ctx.fillRect(ox + w / 2 - 6, top - 6, 12, 3);   // finial
-    ctx.fillStyle = '#e8c15a'; ctx.fillRect(dx - 6, top + h - 30, 28, 4);                                                        // lintel
+    ctx.fillStyle = '#e8c15a'; ctx.fillRect(ox + w / 2 - 2, top - 22, 4, 26); for (let k = 0; k < 4; k++) ctx.fillRect(ox + w / 2 - 6 + (k % 2), top - 18 + k * 5, 12 - (k % 2) * 2, 2);   // sorin finial
+    ctx.fillStyle = '#b8402a'; ctx.fillRect(dx - 4, top + h - 36, 24, 4); lantern(ctx, dx - 12, top + h - 30); lantern(ctx, dx + 28, top + h - 30);
   },
-  shoin(ctx, b, w, h, ox, top, T, dx) {        // tatami hall with shoji screens
-    const roofH = Math.round(h * 0.45);
-    ctx.fillStyle = '#6a4a2c'; ctx.fillRect(ox, top + roofH - 4, w, h - roofH + 4);
-    ctx.fillStyle = '#f0e8d0'; for (let x = 6; x < w - 6; x += 22) { ctx.fillRect(ox + x, top + roofH + 4, 18, h - roofH - 16); ctx.fillStyle = '#6a4a2c'; ctx.fillRect(ox + x + 9, top + roofH + 4, 2, h - roofH - 16); ctx.fillRect(ox + x, top + roofH + 18, 18, 2); ctx.fillStyle = '#f0e8d0'; }
-    ctx.fillStyle = '#a07a4a'; ctx.fillRect(ox - 4, top + h - 10, w + 8, 10);                                                    // engawa veranda
-    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 10, top + roofH + 2); ctx.lineTo(ox + 14, top - 6); ctx.lineTo(ox + w - 14, top - 6); ctx.lineTo(ox + w + 10, top + roofH + 2); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,.1)'; for (let y = top; y < top + roofH; y += 7) ctx.fillRect(ox, y, w, 1);
+  shoin(ctx, b, w, h, ox, top, T, dx) {        // shoin-zukuri hall: irimoya roof, shoji bays, engawa veranda and steps
+    const rh = Math.round(h * 0.46);
+    ctx.fillStyle = '#6a4a2c'; ctx.fillRect(ox + 2, top + rh - 4, w - 4, h - rh - 6);
+    for (let x = 8; x < w - 20; x += 24) shoji(ctx, ox + x, top + rh + 4, 22, h - rh - 22);
+    ctx.fillStyle = '#a8864a'; ctx.fillRect(ox - 4, top + h - 14, w + 8, 8); ctx.fillStyle = '#7a5a34'; ctx.fillRect(ox - 4, top + h - 6, w + 8, 3);   // engawa
+    ctx.fillStyle = '#8a8a84'; ctx.fillRect(dx - 4, top + h - 4, 24, 4);                                                           // steps
+    swept(ctx, ox - 4, ox + w + 4, top + rh + 6, top - 6, 18, b.roof);
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox + w / 2 - 26, top + rh + 2); ctx.quadraticCurveTo(ox + w / 2 - 10, top + rh - 4, ox + w / 2, top - 14); ctx.quadraticCurveTo(ox + w / 2 + 10, top + rh - 4, ox + w / 2 + 26, top + rh + 2); ctx.closePath(); ctx.fill();   // karahafu gable
+    ctx.fillStyle = '#f0e8d4'; ctx.beginPath(); ctx.arc(ox + w / 2, top + rh - 8, 5, 0, 7); ctx.fill();
   },
-  sukiya(ctx, b, w, h, ox, top, T, dx) {       // open-veranda tea house over a garden pond
-    const roofH = Math.round(h * 0.38);
-    ctx.fillStyle = '#4a7aa0'; ctx.fillRect(ox + 2, top + h - 18, w - 4, 16);                                                   // pond
-    ctx.fillStyle = 'rgba(255,255,255,.35)'; for (let x = 10; x < w - 10; x += 24) ctx.fillRect(ox + x, top + h - 12, 10, 2);
-    ctx.fillStyle = '#e8903a'; ctx.fillRect(ox + 40, top + h - 11, 6, 3); ctx.fillRect(ox + w - 58, top + h - 9, 6, 3);        // koi
-    ctx.fillStyle = '#2a2018'; ctx.fillRect(ox + 8, top + roofH + 4, w - 16, h - roofH - 24);                                  // dim interior
-    ctx.fillStyle = '#b8a070'; ctx.fillRect(ox + 8, top + h - 40, w - 16, 12);                                                  // veranda boards
-    ctx.fillStyle = '#6a4a2c'; for (const x of [8, w / 3, 2 * w / 3, w - 12]) ctx.fillRect(ox + x, top + roofH, 4, h - roofH - 26);   // thin posts
-    ctx.fillStyle = '#e8c15a'; ctx.fillRect(ox + w / 2 - 3, top + roofH + 10, 6, 8);                                            // lantern
-    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 10, top + roofH + 2); ctx.lineTo(ox + 10, top - 8); ctx.lineTo(ox + w - 10, top - 8); ctx.lineTo(ox + w + 10, top + roofH + 2); ctx.closePath(); ctx.fill();
+  sukiya(ctx, b, w, h, ox, top, T, dx) {       // sukiya-zukuri tea house: deep eaves, thin posts, bamboo blinds, stepping stones to a koi pond
+    const rh = Math.round(h * 0.4), by = top + h - 26;
+    ctx.fillStyle = '#4a82a8'; ctx.fillRect(ox + 2, top + h - 20, w - 4, 18); ctx.fillStyle = 'rgba(255,255,255,.35)'; for (let x = 12; x < w - 12; x += 26) ctx.fillRect(ox + x, top + h - 14, 10, 2);
+    ctx.fillStyle = '#e8903a'; ctx.fillRect(ox + 34, top + h - 12, 7, 3); ctx.fillRect(ox + w - 52, top + h - 9, 7, 3); ctx.fillStyle = '#f4f0e0'; ctx.fillRect(ox + 52, top + h - 10, 5, 2);
+    ctx.fillStyle = '#8a8a84'; for (const [sx, sy] of [[dx + 4, top + h - 22], [dx + 12, top + h - 14], [dx + 4, top + h - 6]]) { ctx.beginPath(); ctx.ellipse(sx, sy, 6, 3.5, 0, 0, 7); ctx.fill(); }   // stepping stones
+    ctx.fillStyle = '#2a2018'; ctx.fillRect(ox + 8, top + rh + 6, w - 16, by - top - rh - 6);
+    ctx.fillStyle = '#c8b27a'; ctx.fillRect(ox + 10, top + rh + 8, w - 20, 14);                                                  // bamboo blinds, half down
+    ctx.fillStyle = '#9a8450'; for (let y = top + rh + 12; y < top + rh + 22; y += 4) ctx.fillRect(ox + 10, y, w - 20, 1);
+    ctx.fillStyle = '#d8d0a8'; ctx.beginPath(); ctx.arc(ox + w / 2, top + rh + 34, 9, 0, 7); ctx.fill(); ctx.strokeStyle = '#5a3f26'; ctx.lineWidth = 2; ctx.stroke();   // round window
+    ctx.fillStyle = '#b8a070'; ctx.fillRect(ox + 4, by, w - 8, 8); ctx.fillStyle = '#6a4a2c'; ctx.fillRect(ox + 4, by + 8, w - 8, 2);   // veranda
+    ctx.fillStyle = '#6a4a2c'; for (const x of [8, w / 3, 2 * w / 3, w - 12]) ctx.fillRect(ox + x, top + rh, 3, by - top - rh);
+    lantern(ctx, ox + 18, top + rh + 4);
+    swept(ctx, ox - 8, ox + w + 8, top + rh + 8, top - 8, 14, b.roof, false);
+    ctx.strokeStyle = 'rgba(0,0,0,.2)'; ctx.lineWidth = 1; for (let y = top; y < top + rh; y += 5) { ctx.beginPath(); ctx.moveTo(ox + 4, y); ctx.lineTo(ox + w - 4, y); ctx.stroke(); }   // cedar-bark layers
   },
-  sandgarden(ctx, b, w, h, ox, top, T, dx) {   // raked gravel, five stones, a low fence
-    const gy = top + 14, gh = h - 10;
-    ctx.fillStyle = '#d8d2bc'; ctx.fillRect(ox, gy, w, gh);
-    ctx.strokeStyle = 'rgba(150,140,115,.75)'; ctx.lineWidth = 1.5;
-    for (let y = gy + 6; y < gy + gh - 4; y += 6) { ctx.beginPath(); for (let x = 0; x <= w; x += 4) ctx.lineTo(ox + x, y + Math.sin(x / 9 + y / 7) * 2); ctx.stroke(); }
-    for (const [sx, sy, sr] of [[0.2, 0.45, 9], [0.32, 0.55, 6], [0.5, 0.4, 11], [0.68, 0.6, 7], [0.8, 0.42, 8]]) { ctx.fillStyle = '#6a6a66'; ctx.beginPath(); ctx.ellipse(ox + w * sx, gy + gh * sy, sr, sr * 0.7, 0, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(ox + w * sx - 3, gy + gh * sy - sr * 0.5, 4, 2); }
-    ctx.fillStyle = '#7a5a3a'; ctx.fillRect(ox - 2, gy - 4, w + 4, 4); ctx.fillRect(ox - 2, gy + gh, w + 4, 4); ctx.fillRect(ox - 2, gy - 4, 4, gh + 8); ctx.fillRect(ox + w - 2, gy - 4, 4, gh + 8);
-    ctx.fillStyle = '#e8c15a'; ctx.fillRect(dx - 4, gy + gh - 2, 24, 6);                                                         // gate gap
+  sandgarden(ctx, b, w, h, ox, top, T, dx) {   // karesansui: raked gravel in ripples around rocks, moss, a pine, a low wall with a gate
+    const gy = top + 8, gh = h - 4;
+    ctx.fillStyle = '#e0dac4'; ctx.fillRect(ox, gy, w, gh);
+    ctx.strokeStyle = 'rgba(150,140,115,.8)'; ctx.lineWidth = 1.3;
+    const rocks = [[0.18, 0.5, 10], [0.3, 0.58, 6], [0.52, 0.38, 12], [0.7, 0.6, 7], [0.82, 0.42, 9]];
+    for (let y = gy + 5; y < gy + gh - 3; y += 5) { ctx.beginPath(); for (let x = 0; x <= w; x += 4) ctx.lineTo(ox + x, y + Math.sin(x / 11 + y / 9) * 1.6); ctx.stroke(); }
+    for (const [sx, sy, sr] of rocks) {
+      for (let r = sr + 5; r < sr + 17; r += 4) { ctx.strokeStyle = 'rgba(120,112,92,.9)'; ctx.beginPath(); ctx.ellipse(ox + w * sx, gy + gh * sy, r * 1.3, r * 0.85, 0, 0, 7); ctx.stroke(); }   // ripples round each rock
+      ctx.fillStyle = '#5a5a58'; ctx.beginPath(); ctx.ellipse(ox + w * sx, gy + gh * sy, sr, sr * 0.7, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#7a8a5a'; ctx.beginPath(); ctx.ellipse(ox + w * sx - 2, gy + gh * sy - sr * 0.4, sr * 0.6, sr * 0.28, 0, 0, 7); ctx.fill();   // moss
+    }
+    ctx.fillStyle = '#3a5a32'; for (const [px, py] of [[0.93, 0.28]]) { ctx.beginPath(); ctx.ellipse(ox + w * px, gy + gh * py, 14, 8, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#4a7a3a'; ctx.beginPath(); ctx.ellipse(ox + w * px - 3, gy + gh * py - 6, 10, 6, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#5a3f26'; ctx.fillRect(ox + w * px - 1, gy + gh * py + 2, 3, 8); }
+    ctx.fillStyle = '#8a6a44'; ctx.fillRect(ox - 3, gy - 5, w + 6, 6); ctx.fillRect(ox - 3, gy + gh - 2, w + 6, 6); ctx.fillRect(ox - 3, gy - 5, 5, gh + 9); ctx.fillRect(ox + w - 2, gy - 5, 5, gh + 9);
+    ctx.fillStyle = '#e0dac4'; ctx.fillRect(dx - 2, gy + gh - 3, 22, 8); ctx.fillStyle = '#b8402a'; ctx.fillRect(dx - 6, gy + gh - 14, 3, 14); ctx.fillRect(dx + 19, gy + gh - 14, 3, 14); ctx.fillRect(dx - 8, gy + gh - 16, 32, 3);   // little torii at the gate
   },
-  onsen(ctx, b, w, h, ox, top, T, dx) {        // bamboo fence, stone pools, steam, a small bathhouse
-    ctx.fillStyle = '#c0a86a'; ctx.fillRect(ox, top + 16, w, h - 6);
-    ctx.fillStyle = '#7a6a3a'; for (let x = 4; x < w; x += 10) ctx.fillRect(ox + x, top + 16, 3, h - 6);                       // bamboo slats
-    ctx.fillStyle = '#6a6a62'; ctx.fillRect(ox + 20, top + h - 52, w - 90, 36);                                                 // pool rim
-    ctx.fillStyle = '#5ab0c8'; ctx.fillRect(ox + 25, top + h - 48, w - 100, 28);                                                // hot water
-    ctx.fillStyle = 'rgba(255,255,255,.55)'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(ox + 38 + i * 24, top + h - 56 - (i % 3) * 8, 8 + (i % 2) * 3, 0, 7); ctx.fill(); }   // steam
-    ctx.fillStyle = '#5a4a3a'; ctx.fillRect(ox + w - 64, top + 22, 60, h - 28);                                                 // bathhouse
-    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox + w - 70, top + 30); ctx.lineTo(ox + w - 58, top + 6); ctx.lineTo(ox + w - 10, top + 6); ctx.lineTo(ox + w + 2, top + 30); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#e8e0c8'; ctx.fillRect(dx - 2, top + h - 24, 20, 24); ctx.fillStyle = '#3a5a8a'; ctx.fillRect(dx + 2, top + h - 24, 12, 12);   // noren
+  onsen(ctx, b, w, h, ox, top, T, dx) {        // rotenburo: boulder-rimmed pools under steam, bamboo fence, wooden buckets, a noren bathhouse
+    ctx.fillStyle = '#c8b070'; ctx.fillRect(ox, top + 14, w, h - 4);
+    ctx.fillStyle = '#8a7a3a'; for (let x = 3; x < w; x += 9) ctx.fillRect(ox + x, top + 14, 3, h - 4); ctx.fillStyle = '#6a5a2a'; ctx.fillRect(ox, top + 26, w, 3); ctx.fillRect(ox, top + h - 18, w, 3);   // bamboo fence
+    ctx.fillStyle = '#7a7a74'; ctx.beginPath(); ctx.ellipse(ox + 70, top + h - 38, 62, 30, 0, 0, 7); ctx.fill();                       // boulder rim
+    ctx.fillStyle = '#6ac0d8'; ctx.beginPath(); ctx.ellipse(ox + 70, top + h - 38, 54, 23, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#8ad0e4'; ctx.beginPath(); ctx.ellipse(ox + 58, top + h - 42, 26, 9, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#8a8a82'; for (const [bx, by] of [[14, 64], [30, 78], [128, 64], [118, 80], [70, 70]]) { ctx.beginPath(); ctx.arc(ox + bx, top + h - 80 + by - 40, 6, 0, 7); ctx.fill(); }
+    ctx.fillStyle = 'rgba(255,255,255,.6)'; for (let i = 0; i < 7; i++) { ctx.beginPath(); ctx.arc(ox + 30 + i * 16, top + h - 62 - (i % 3) * 9, 8 + (i % 2) * 4, 0, 7); ctx.fill(); }   // steam
+    ctx.fillStyle = '#7a5a34'; ctx.fillRect(ox + 8, top + h - 22, 10, 8); ctx.fillRect(ox + 26, top + h - 20, 10, 7);                  // buckets
+    ctx.fillStyle = '#5a4a3a'; ctx.fillRect(ox + w - 66, top + 24, 62, h - 30);                                                         // bathhouse
+    swept(ctx, ox + w - 74, ox + w + 4, top + 38, top + 6, 12, b.roof);
+    ctx.fillStyle = '#f0e8d4'; ctx.fillRect(dx - 2, top + h - 30, 20, 30); ctx.fillStyle = '#b8402a'; for (let i = 0; i < 3; i++) ctx.fillRect(dx + i * 6, top + h - 30, 5, 20); ctx.fillStyle = '#f0e8d4'; ctx.fillRect(dx + 2, top + h - 24, 3, 3);   // noren
   },
 };
+// Blue goblin townsfolk: built on the goober goblin's body (same 30x36 frame, round head, long ears) but gentler: kind eyes, a smile, a kimono and a hat. They talk; they do not fight.
+export function makeGoblinPerson(scene, key, { cloak, trim = '#e8c15a', skin = '#4a9ad0', hat = 'kasa' }) {
+  canvas(scene, key, 30, 46, (ctx) => {
+    const cx = 15, by = 40;      // the goober goblin frame, with 10 extra rows on top for the hat
+    ellipse(ctx, cx, 42, 11, 4, 'rgba(0,0,0,.3)');
+    ctx.fillStyle = '#3a2a1c'; ctx.fillRect(cx - 6, by - 1, 5, 3); ctx.fillRect(cx + 1, by - 1, 5, 3);                       // sandals
+    ctx.fillStyle = skin; ctx.fillRect(cx - 5, by - 4, 3, 4); ctx.fillRect(cx + 2, by - 4, 3, 4);
+    ellipse(ctx, cx, by - 10, 8, 10, cloak);                                                                             // the goblin body, in a kimono
+    ctx.fillStyle = cloak; ctx.beginPath(); ctx.moveTo(cx - 7, by - 17); ctx.lineTo(cx - 14, by - 8); ctx.lineTo(cx - 9, by - 6); ctx.lineTo(cx - 6, by - 12); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(cx + 7, by - 17); ctx.lineTo(cx + 14, by - 8); ctx.lineTo(cx + 9, by - 6); ctx.lineTo(cx + 6, by - 12); ctx.closePath(); ctx.fill();   // wide sleeves
+    ctx.fillStyle = skin; circle(ctx, cx - 13, by - 7, 2, skin); circle(ctx, cx + 13, by - 7, 2, skin);                    // little hands
+    ctx.fillStyle = '#f0e8d4'; ctx.beginPath(); ctx.moveTo(cx - 3, by - 19); ctx.lineTo(cx, by - 13); ctx.lineTo(cx + 3, by - 19); ctx.closePath(); ctx.fill();   // collar
+    ctx.fillStyle = trim; ctx.fillRect(cx - 8, by - 10, 16, 4); ctx.fillRect(cx - 2, by - 6, 4, 4);                         // obi and knot
+    ctx.fillStyle = skin; ctx.beginPath(); ctx.moveTo(cx - 8, by - 26); ctx.lineTo(cx - 17, by - 28); ctx.lineTo(cx - 8, by - 21); ctx.fill(); ctx.beginPath(); ctx.moveTo(cx + 8, by - 26); ctx.lineTo(cx + 17, by - 28); ctx.lineTo(cx + 8, by - 21); ctx.fill();   // long goblin ears, a little softer
+    ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.beginPath(); ctx.moveTo(cx - 9, by - 25); ctx.lineTo(cx - 14, by - 27); ctx.lineTo(cx - 9, by - 22); ctx.fill(); ctx.beginPath(); ctx.moveTo(cx + 9, by - 25); ctx.lineTo(cx + 14, by - 27); ctx.lineTo(cx + 9, by - 22); ctx.fill();
+    circle(ctx, cx, by - 25, 8, skin);
+    ctx.fillStyle = '#fff'; circle(ctx, cx - 3.5, by - 26, 2.4, '#fff'); circle(ctx, cx + 3.5, by - 26, 2.4, '#fff'); ctx.fillStyle = '#1b2a3a'; ctx.fillRect(cx - 4, by - 26.5, 2, 2.5); ctx.fillRect(cx + 3, by - 26.5, 2, 2.5);   // kind round eyes
+    ctx.fillStyle = 'rgba(255,140,150,.5)'; ctx.fillRect(cx - 7, by - 23, 3, 2); ctx.fillRect(cx + 4, by - 23, 3, 2);         // blush
+    ctx.strokeStyle = 'rgba(20,40,70,.6)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, by - 23, 3, 0.2, Math.PI - 0.2); ctx.stroke();   // gentle smile
+    if (hat === 'kasa') { ctx.fillStyle = '#d8b868'; ctx.beginPath(); ctx.moveTo(cx - 13, by - 28); ctx.lineTo(cx, by - 40); ctx.lineTo(cx + 13, by - 28); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(120,80,20,.5)'; ctx.lineWidth = 1; for (let k = -3; k <= 3; k++) { ctx.beginPath(); ctx.moveTo(cx, by - 39); ctx.lineTo(cx + k * 4, by - 29); ctx.stroke(); } ctx.fillStyle = '#6a4a26'; ctx.fillRect(cx - 5, by - 28, 10, 1); }
+    else if (hat === 'eboshi') { ctx.fillStyle = '#1a1a22'; ctx.beginPath(); ctx.moveTo(cx - 6, by - 31); ctx.lineTo(cx - 4, by - 41); ctx.lineTo(cx + 5, by - 40); ctx.lineTo(cx + 7, by - 31); ctx.closePath(); ctx.fill(); ctx.fillStyle = trim; ctx.fillRect(cx - 6, by - 32, 13, 1.5); }
+    else if (hat === 'headband') { ctx.fillStyle = '#f4f0e0'; ctx.fillRect(cx - 7, by - 31, 14, 3); ctx.fillStyle = '#b8402a'; ctx.fillRect(cx - 1, by - 31, 2, 3); }
+  });
+}
 export function makeBuilding(scene, b) {
   if (JP[b.look]) {
     const T = 32, w = b.w * T, h = b.h * T;
