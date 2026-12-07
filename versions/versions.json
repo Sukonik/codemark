@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.21.6",
+   "name": "Lyceria Guilds",
+   "date": "2026-12-07",
+   "commit": "d737d06",
+   "summary": "Lyceria gets three new guild halls (two combat guilds and a cooks' guild), and every guild gets ranks and a job board.",
+   "highlights": [
+    "The Long Spear, a combat guild of caravan guards, opens a hall in Lyceria. Tariq Mansour leads it, you get the Long Spear guild weapon, and spears hit a little harder in your hands",
+    "The Spark Wands, a combat guild of wand duelists, opens an annex at the Arcanum. Vera Lindt leads it, you get the Spark Wand, and a wand can strike twice",
+    "The Saffron Table, a proposed guild of the spice market cooks, led by Hadiya Rahim. Members earn 25% more cooking experience",
+    "Tariq and Vera can travel with you as followers once you are in their guild (never behind a quest), with advice, 8 joining lines, kinship and romance talk",
+    "Every guild now has a Board tab: three jobs where you hand in goods for gold, once per job per day. Jobs earn a rank (Recruit, Member, Veteran, Captain) and a higher rank pays a bit more",
+    "Lyceria guild jobs also win a point of standing with the royals every third job",
+    "Old saves load untouched: current guild members just start at Recruit with no jobs done"
+   ],
+   "screenshots": [
+    "desktop-lyceria-halls.jpg",
+    "desktop-saffron-table.jpg",
+    "desktop-guild-hall.jpg",
+    "desktop-guild-board.jpg",
+    "phone-guild-board.jpg"
+   ]
+  },
+  {
    "version": "v0.21.5",
    "name": "Read It Your Way and a Better Terminal",
    "date": "2026-12-07",

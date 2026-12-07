@@ -1158,7 +1158,8 @@
    "leader": "Vera Lindt",
    "base": "Voltgard",
    "weapon": "wand",
-   "built": false
+   "built": true,
+   "hall": "Lyceria"
   },
   {
    "id": "longspear",
@@ -1166,7 +1167,8 @@
    "leader": "Tariq Mansour",
    "base": "Barren Reach",
    "weapon": "spear",
-   "built": false
+   "built": true,
+   "hall": "Lyceria"
   },
   {
    "id": "bulwark",
