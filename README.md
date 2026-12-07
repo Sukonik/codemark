@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.20.3.8 Blue Goblins Appear** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.20.3.8/) · [guide](#blue-goblins-appear-v02038)) 2026-12-07. Fix: the Blue Goblins now appear as goblins in Teahaven.
+
 **v0.20.3.7 Snagwood** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.20.3.7/) · [guide](#snagwood-v02037)) 2026-12-07. Snagwood: the Goober Goblin camp, its pass and lanes.
 
 **v0.20.3.6 Teahaven Legends, Tea and Sake** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.20.3.6/) · [guide](#teahaven-legends-tea-and-sake-v02036)) 2026-12-07. Teahaven legends, more teas, sake and a Sakagura brewery.
@@ -175,7 +177,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.20.3.7) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.20.3.8) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.20.3.8** Blue Goblins Appear | 2026-12-07 | Fix: Teahaven's Blue Goblins are drawn as goblins in the world, not blue humans. | [Play](https://sukonik.github.io/codemark/versions/v0.20.3.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.3.8/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.20.3.7** Snagwood | 2026-12-07 | Snagwood Goober Goblin camp, pass and lanes; clearing it opens trade lanes for Teahaven. | [Play](https://sukonik.github.io/codemark/versions/v0.20.3.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.3.7/m/) | [source](https://github.com/Sukonik/codemark/commit/7e43905) |
 | **v0.20.3.6** Teahaven Legends, Tea and Sake | 2026-12-07 | Teahaven lore, more teas, sake, Sakagura brewery, and Old Moku's ongoing Jon and Alex tale. | [Play](https://sukonik.github.io/codemark/versions/v0.20.3.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.3.6/m/) | [source](https://github.com/Sukonik/codemark/commit/96f8192) |
 | **v0.20.3.5** Teahaven Redesign | 2026-12-07 | Teahaven redesign: blue goblins on the goober goblin frame with kimono and hats, and truer Japanese buildings. | [Play](https://sukonik.github.io/codemark/versions/v0.20.3.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.3.5/m/) | [source](https://github.com/Sukonik/codemark/commit/dc14c82) |
@@ -845,6 +848,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Blue Goblins Appear (v0.20.3.8)
+
+Walk through Teahaven to see the goblins. Dorian Voss is the one human. All art is DRAFT.
+
 ## Snagwood (v0.20.3.7)
 
 Walk south from Emberwell down the road, then follow the dirt path into the mountain pass to Snagwood. Scout the camp, clear the goobers and talk to Pip, Oto or Ren in Teahaven. All lore is DRAFT.
@@ -1362,7 +1369,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.20.3.7). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.20.3.8). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
