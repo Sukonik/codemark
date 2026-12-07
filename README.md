@@ -1505,6 +1505,8 @@ Concept illustrations are proposed designs, not current gameplay screenshots. Th
 
 ## Roadmap
 
+Next releases: v0.21.4 Stolen Harvest and v0.21.5 Read It Your Way (plan, see [the v0.21 path](docs/plans/v0.21-path.md)).
+
 1. **More slice**: smithing, cooking, a second business, NPC hiring, a second region.
 2. **Better story**: more quests built from the RubyPlotLab lore.
 3. **Real art**: sprite sheets in place of the drawn textures.
