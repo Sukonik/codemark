@@ -217,6 +217,45 @@
    "grow": 1,
    "cooldown": 20,
    "blurb": "A soft green light that waters every bed on your land and grows it a day closer to harvest. Learned from Jon's thumb drive."
+  },
+  {
+   "id": "black.tether",
+   "school": "black",
+   "tier": 1,
+   "name": "Shadow Tether",
+   "mana": 18,
+   "cooldown": 10,
+   "tether": {
+    "range": 240,
+    "secs": 6
+   },
+   "blurb": "Black Magic of the BlackBeast Order. Your shadow reaches out and roots the nearest foe in place for a few seconds."
+  },
+  {
+   "id": "black.hollow",
+   "school": "black",
+   "tier": 2,
+   "name": "Hollow Command",
+   "mana": 30,
+   "cooldown": 25,
+   "hollow": {
+    "range": 240,
+    "secs": 12
+   },
+   "blurb": "Black Magic of the BlackBeast Order. A foe forgets whose side it is on and fights for you for a short time. Great beasts and bosses ignore it."
+  },
+  {
+   "id": "black.covenant",
+   "school": "black",
+   "tier": 3,
+   "name": "Black Covenant",
+   "mana": 45,
+   "cooldown": 40,
+   "covenant": {
+    "range": 240,
+    "secs": 12
+   },
+   "blurb": "Black Magic of the BlackBeast Order. Mark a foe. If it falls while the mark holds, it is bound to you as a servant. Needs room on your staff."
   }
  ],
  "mana": {

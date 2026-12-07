@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.20.2",
+   "name": "Black Magic",
+   "date": "2026-12-07",
+   "commit": "pending",
+   "summary": "Varek Sorn teaches the Order's three old arts, bound servants work harder, merchants give better deals and people notice your Black Magic status.",
+   "highlights": [
+    "Three Black Magic spells, taught by Varek Sorn one at a time as the Order comes to know you: Shadow Tether (roots a foe), Hollow Command (a foe fights for you for a while) and Black Covenant (mark a foe; if it falls while the mark holds, it is bound to you as a servant)",
+    "Each art needs days with the Order, Black Magic status and gold (3 days, status 1, 150 gold; 10 days, status 3, 400 gold; 20 days, status 6, 900 gold), and each one adds to your status",
+    "Great beasts and bosses ignore Hollow Command and the Covenant; the Covenant needs room on your staff",
+    "Bound servants, hired or bound by the Covenant, bring in half again as much from household tasks and cost half the wage",
+    "From status 4, merchants take a little off goods (2%, then 3% at status 9)",
+    "From status 4, royalty, knights, mages, nobles and guild merchants say a short line about your reputation. It is flavor only and never a penalty",
+    "Old saves keep working"
+   ],
+   "screenshots": [
+    "desktop-covenant.jpg",
+    "desktop-black-spells.jpg",
+    "phone-covenant.jpg",
+    "phone-black-spells.jpg"
+   ]
+  },
+  {
    "version": "v0.20.1",
    "name": "Business Menu, Updates and Dawn Notifications",
    "date": "2026-12-07",
