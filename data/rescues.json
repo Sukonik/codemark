@@ -72,7 +72,7 @@
    "brief": "Bandits took Wynne Ashby, the miller's apprentice, from the south road. Free her.",
    "hostage": "wynne",
    "site": [
-    65,
+    67,
     41
    ],
    "captors": [
@@ -144,7 +144,7 @@
    "hostage": "thessaly",
    "site": [
     33,
-    207
+    202
    ],
    "captors": [
     {
@@ -195,7 +195,7 @@
    "hostage": "nell_garrow",
    "site": [
     171,
-    207
+    202
    ],
    "captors": [
     {
@@ -247,7 +247,7 @@
    "hostage": "joss_marren",
    "site": [
     33,
-    251
+    246
    ],
    "captors": [
     {
@@ -328,7 +328,7 @@
    "hostage": "brannoch_pike",
    "site": [
     174,
-    207
+    202
    ],
    "captors": [
     {
@@ -379,7 +379,7 @@
    "hostage": "wick_harrow",
    "site": [
     165,
-    311
+    306
    ],
    "captors": [
     {
@@ -414,7 +414,7 @@
    "hostage": "nell_harrow",
    "site": [
     168,
-    311
+    306
    ],
    "captors": [
     {
@@ -449,7 +449,7 @@
    "hostage": "annastasia",
    "site": [
     177,
-    325
+    319
    ],
    "captors": [
     {
@@ -492,7 +492,7 @@
    "hostage": "ilvara_frostmere",
    "site": [
     27,
-    311
+    306
    ],
    "captors": [
     {
@@ -536,7 +536,7 @@
    "hostage": "kaelith_rime",
    "site": [
     30,
-    311
+    306
    ],
    "captors": [
     {
@@ -580,7 +580,7 @@
    "hostage": "brynjolf",
    "site": [
     25,
-    327
+    322
    ],
    "captors": [
     {
@@ -623,7 +623,7 @@
    "hostage": "tamsin_verrill",
    "site": [
     132,
-    403
+    395
    ],
    "captors": [
     {
@@ -655,7 +655,7 @@
    "hostage": "oriel_bashir",
    "site": [
     135,
-    403
+    395
    ],
    "captors": [
     {
@@ -687,7 +687,7 @@
    "hostage": "bao_tran",
    "site": [
     129,
-    403
+    395
    ],
    "captors": [
     {
@@ -718,8 +718,8 @@
    "brief": "Jamal Okoro, a caravan guard, was captured in the Ninja Temple yard. Free him.",
    "hostage": "jamal_okoro",
    "site": [
-    140,
-    421
+    137,
+    415
    ],
    "captors": [
     {
@@ -750,8 +750,8 @@
    "brief": "Hana Mori, a singer, is held in the Ninja Temple. Free her.",
    "hostage": "hana_mori",
    "site": [
-    143,
-    421
+    140,
+    415
    ],
    "captors": [
     {
@@ -782,8 +782,8 @@
    "brief": "Dev Rao, a lamplighter, is kept at the Ninja Temple for his ladder and his knots. Free him.",
    "hostage": "dev_rao",
    "site": [
-    137,
-    421
+    134,
+    415
    ],
    "captors": [
     {
@@ -911,7 +911,7 @@
    "hostage": "yusuf_adeyemi",
    "site": [
     79,
-    419
+    414
    ],
    "captors": [
     {
@@ -943,7 +943,7 @@
    "hostage": "calista_dray",
    "site": [
     82,
-    419
+    414
    ],
    "captors": [
     {
@@ -975,7 +975,7 @@
    "hostage": "ravi_menon",
    "site": [
     76,
-    419
+    414
    ],
    "captors": [
     {

@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.20.3.1",
+   "name": "Guilds and Combat Guilds 2",
+   "date": "2026-12-07",
+   "commit": "pending",
+   "summary": "Five new guilds in the towns they belong to: Silver Edge, Hawkline, Quiet Knives, Lantern Exchange and Brewers' Hall.",
+   "highlights": [
+    "The Silver Edge in Kingsreach (swords), the Hawkline in Lyceria (bows) and the Quiet Knives in Port Marisol (daggers) join the Red Axe and Twin Fangs as combat guilds, each with a hall, a leader, dues, a skill gate, a weapon from the armory and a crest award",
+    "The Lantern Exchange in Lyceria (10% better sell prices) and the Brewers' Hall in Emberwell (25% more Brewing XP) are trade guilds whose perks always work",
+    "Combat guild perks still work only while you wield that guild's weapon: +1 damage with the Silver Edge sword, the Hawkline bow and the Quiet Knife, plus a 10% extra chance to strike twice with daggers",
+    "Combat guild members share in enemy base bounties: clearing a base pays 10% more gold for every combat guild you belong to",
+    "Leaders are registry people with story hooks in their halls: Valeria Stormcrest, Zainab Qadir, Odessa Moreau, Saffi Morad and Gwen Barleycote. Hawkline scouts, the Quiet Knives and the Exchange all hint at the black seal. DRAFT",
+    "Zainab Qadir now follows guild members: join the Hawkline and she rides with you. No quest needed",
+    "Build fix: hostages no longer push enemy bases around when the world is rebuilt, so the map is stable"
+   ],
+   "screenshots": [
+    "desktop-silveredge-guild.jpg",
+    "desktop-hawkline.jpg",
+    "desktop-quietknives.jpg",
+    "phone-lantern-exchange.jpg"
+   ]
+  },
+  {
    "version": "v0.20.3",
    "name": "Quests, Kingdom Status, Enemy Bases and Rescues",
    "date": "2026-12-07",

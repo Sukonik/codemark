@@ -555,6 +555,7 @@ export function skillLevel(id) { return levelOf(S.skills[id] || 0); }
 export function addXp(id, amt) {
   const bp = bonusPercent(); if (bp > 0 && amt > 0) amt = Math.max(amt + 1, Math.round(amt * (1 + bp / 100)));   // the morning bonus
   if (id === 'music') amt = Math.round(amt * (1 + guildPerk('musicXp')));
+  if (id === 'brewing') amt = Math.round(amt * (1 + guildPerk('brewXp')));
   const sx = songBuff('xp'); if (sx && amt > 0) amt = Math.max(amt + 1, Math.round(amt * (1 + sx / 100)));
   const before = skillLevel(id);
   S.skills[id] = (S.skills[id] || 0) + amt;
@@ -573,7 +574,7 @@ export function take(id, n = 1) {
 }
 export function spend(g) { if (S.gold < g) return false; S.gold -= g; emit('gold'); return true; }
 export function priceFor(id) {
-  const bonus = 1 + 0.03 * (skillLevel('commerce') - 1) + fashionBonus();
+  const bonus = 1 + 0.03 * (skillLevel('commerce') - 1) + fashionBonus() + guildPerk('sellBonus');
   return Math.max(1, Math.round(item(id).value * bonus));
 }
 export function sell(id, n) {
@@ -2462,7 +2463,8 @@ export function baseKill(id) {
 }
 export function baseClear(id) {
   const b = baseDef(id), st = S.bases[id], first = !st.clears, P = b.prize || {}, R = D.bases?.repeat ?? 0.3, out = { id, name: b.name, gold: 0, items: {}, bounty: 0 };
-  out.gold = Math.round((P.gold || 0) * (first ? 1 : R));
+  const cg = Object.keys(S.guilds).filter(k => guildDef(k)?.kind === 'combat').length;   // v0.20.3.1: combat guild members share in bounties
+  out.gold = Math.round((P.gold || 0) * (first ? 1 : R) * (1 + (D.bases?.guildBonus ?? 0.1) * cg));
   if (first) out.items = { ...(P.items || {}) };
   if (st.taken && b.bounty) out.bounty = b.bounty;
   const gold = out.gold + out.bounty; if (gold) { S.gold += gold; S.stats.earned += gold; emit('gold'); }

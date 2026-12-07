@@ -185,10 +185,7 @@
    "kind": "bandit",
    "kingdom": "frontier",
    "region": "Emberwell Vale",
-   "near": [
-    68,
-    38
-   ],
+   "near": [64, 40],
    "size": [
     6,
     4
@@ -1101,5 +1098,6 @@
    ],
    "flank": "dustwind_plain"
   }
- ]
+ ],
+ "guildBonus": 0.1
 }

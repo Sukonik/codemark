@@ -81,6 +81,8 @@ buildings = [
     {"id": "tavern",  "name": "The Gilded Flagon", "kind": "tavern",  "x": 8,  "y": 13, "w": 5, "h": 4, "roof": "#7a2e2a", "door": [10, 17]},
     {"id": "store",   "name": "Mara's Goods",      "kind": "store",   "x": 24, "y": 13, "w": 5, "h": 4, "roof": "#2f5d6b", "door": [26, 17]},
     {"id": "brewery", "name": "Old Brewery",       "kind": "brewery", "x": 8,  "y": 25, "w": 5, "h": 4, "roof": "#5b4a2f", "door": [10, 29]},
+    {"id": "brewers_hall", "name": "The Brewers' Hall", "kind": "guild", "guild": "brewers_hall", "x": 14, "y": 25, "w": 4, "h": 4, "roof": "#8a5a2a", "door": [15, 29],
+     "keeper": "Gwen Barleycote", "lines": ["Barrels stacked to the rafters, each one chalked with a tavern's name. Every licensed tavern buys through this hall.", "Your brewery can join. Gwen says the first thing you learn is that patience is an ingredient.", "A map of every tavern the hall supplies hangs by the door. Emberwell is where the pins started, and where the Frontier first heard about the black seal."]},
     {"id": "home",    "name": "Your Hall",         "kind": "home",    "x": 24, "y": 25, "w": 4, "h": 3, "roof": "#3e4a35", "door": [25, 28]},
 ]
 # ---- v0.13.1: the bakery and the named smiths, along the south of Emberwell (kept clear of the brewery door and its path) ----
@@ -261,6 +263,8 @@ marisol_buildings = [
     {"id": "marisol_inn", "name": "The Low Tide Inn", "kind": "shop", "x": 143, "y": 51, "w": 5, "h": 4, "roof": "#2f7a8a", "door": [145, 55]},
     {"id": "riddim_hall", "name": "Riddim Hall", "kind": "guild", "guild": "ska_bards", "x": 150, "y": 51, "w": 6, "h": 4, "roof": "#c9402a", "door": [152, 55],
      "keeper": "Maribel Riddim", "lines": ["Horns, guitars and a washboard hang on every wall. The floor is worn smooth from dancing.", "A sign says: Ska is the sound of everybody being allowed to be late, together."]},
+    {"id": "quiet_door", "name": "The Quiet Door", "kind": "guild", "guild": "quietknives", "x": 146, "y": 58, "w": 5, "h": 4, "roof": "#3a3a52", "door": [148, 62],
+     "keeper": "Odessa Moreau", "lines": ["There is no sign. The door is oiled, so it never creaks. Somebody always knows you are there.", "Duelists, bodyguards and, some say, assassins. The Quiet Knives deny the last part, politely.", "Some of their clients came back from Lyceria with stewards who stood too still. Odessa keeps a list of those names. DRAFT."]},
     {"id": "marisol_forge", "name": "Saltglass Smithy", "kind": "blacksmith", "x": 157, "y": 51, "w": 4, "h": 4, "roof": "#6a3a2f", "door": [158, 55]},
     {"id": "brisa_stage", "name": "Brisa Bandstand", "kind": "hall", "x": 147, "y": 8, "w": 5, "h": 4, "roof": "#d9a933", "door": [149, 12],
      "keeper": "Sunny Pellegrin", "lines": ["A little island with a big stage. Coconut shells hang from the rafters as chimes.", "Sunny plays here every morning, and every afternoon when the tide lets her."]},
@@ -273,7 +277,7 @@ buildings += marisol_buildings
 SEA_CHESTS = [   # four per island, away from doors, people and plots
     {"id": "ch_brisa_1", "x": 143, "y": 12}, {"id": "ch_brisa_2", "x": 156, "y": 10}, {"id": "ch_brisa_3", "x": 152, "y": 16}, {"id": "ch_brisa_4", "x": 145, "y": 15},
     {"id": "ch_coral_1", "x": 170, "y": 29}, {"id": "ch_coral_2", "x": 182, "y": 27}, {"id": "ch_coral_3", "x": 177, "y": 31}, {"id": "ch_coral_4", "x": 178, "y": 25},
-    {"id": "ch_marisol_1", "x": 150, "y": 49}, {"id": "ch_marisol_2", "x": 145, "y": 60}, {"id": "ch_marisol_3", "x": 162, "y": 57}, {"id": "ch_marisol_4", "x": 157, "y": 62},
+    {"id": "ch_marisol_1", "x": 150, "y": 49}, {"id": "ch_marisol_2", "x": 153, "y": 62}, {"id": "ch_marisol_3", "x": 162, "y": 57}, {"id": "ch_marisol_4", "x": 157, "y": 62},
 ]
 for c in SEA_CHESTS: rect(c["x"], c["y"], c["x"], c["y"], ".")
 rect(139, 56, 141, 56, "=")
@@ -499,7 +503,7 @@ cap_buildings = [
     {"id": "kingsreach_market", "name": "The Royal Market", "kind": "shop", "x": 96, "y": 252, "w": 6, "h": 4, "roof": "#8a6a2f", "door": [99, 256]},
     {"id": "oath_hall", "name": "The Oathhall", "kind": "hall", "x": 66, "y": 268, "w": 8, "h": 4, "roof": "#4a5a8a", "door": [69, 272],
      "keeper": "Galen Ashford", "lines": ["The Order of the Oath trains knights who are trusted by Aldermark. Speak with Galen Ashford outside.", "Three trials: the drill, the duel and the oath ward. Then the king knights you himself."]},
-    {"id": "silver_edge", "name": "The Silver Edge", "kind": "hall", "x": 136, "y": 270, "w": 8, "h": 4, "roof": "#8a909a", "door": [139, 274],
+    {"id": "silver_edge", "name": "The Silver Edge", "kind": "guild", "guild": "silveredge", "x": 136, "y": 270, "w": 8, "h": 4, "roof": "#8a909a", "door": [139, 274],
      "keeper": "Valeria Stormcrest", "lines": ["The most respected sword school in the seven kingdoms. Duelists train here, and one of them will test you.", "Odette Laine takes the duels. Valeria Stormcrest has never lost one."]},
     {"id": "power_hall", "name": "The Thunderhall", "kind": "guild", "guild": "power_metal_bards", "x": 84, "y": 244, "w": 6, "h": 4, "roof": "#4a2a5a", "door": [86, 248],
      "keeper": "Dagny Ironvoice", "lines": ["The Power Metal Bard Guild plays here. Join, then play Dagny a duet. Rowan Valcrest runs the Silver Lute Tournament from it."]},
@@ -606,6 +610,10 @@ ly_buildings = [
     {"id": "frost_clinic", "name": "The Free Clinic", "kind": "shop", "x": 98, "y": 364, "w": 6, "h": 4, "roof": "#5a8aa8", "door": [100, 368]},
     {"id": "order_hall", "name": "The Hall of the Black Beast", "kind": "hall", "x": 108, "y": 376, "w": 8, "h": 4, "roof": "#1a1a24", "door": [111, 380],
      "keeper": "Elodie March", "lines": ["A black beast on a gold seal is carved above the door. The hall stands behind the spice market, and nobody lingers near it.", "The door is shut. Whoever holds the Order's letter is expected to speak to the Grand Matron outside first."]},
+    {"id": "hawkline_lodge", "name": "The Hawkline Lodge", "kind": "guild", "guild": "hawkline", "x": 123, "y": 347, "w": 5, "h": 4, "roof": "#b8894a", "door": [125, 351],
+     "keeper": "Zainab Qadir", "lines": ["Targets hang at every distance, and every one of them is full of arrows. A sandbag fan blows across the practice yard.", "Archers who train against the desert wind. They say a Hawkline shot never misses, only the wind does.", "Hawkline scouts on the ridges have seen servants walk the Lyceria roads at night who never blink and never answer. Zainab says to ask who they belong to. DRAFT."]},
+    {"id": "lantern_exchange", "name": "The Lantern Exchange", "kind": "guild", "guild": "lantern_exchange", "x": 123, "y": 367, "w": 6, "h": 4, "roof": "#c98a2a", "door": [125, 371],
+     "keeper": "Saffi Morad", "lines": ["A wall of price boards, chalked and rubbed out and chalked again. The lantern seal over the door opens a stall in any market.", "Merchants and traders. They set the prices across the seven kingdoms, and they never let you forget it.", "A ledger page is pinned face down. Saffi says coin has been leaving the spice market for a hall nobody will name. DRAFT."]},
     {"id": "lantern_market", "name": "The Lantern Market", "kind": "shop", "x": 108, "y": 364, "w": 7, "h": 4, "roof": "#8a5a8a", "door": [110, 368]},
 ]
 for b in ly_buildings: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
@@ -645,7 +653,8 @@ for fl in FLANKS:                                  # open ground, a path in from
 _npcs = _json.load(open(_os.path.join(_here, "..", "data", "npcs.json")))
 _npcs = _npcs["npcs"] if isinstance(_npcs, dict) else _npcs
 _land = _json.load(open(_os.path.join(_here, "..", "data", "land.json")))["plots"]
-_taken = [(n["x"], n["y"], 1, 1) for n in _npcs if n.get("x") is not None and n.get("y") is not None]
+_hostages = {r.get("hostage") for r in _json.load(open(_os.path.join(_here, "..", "data", "rescues.json")))["rescues"] if r.get("base")}   # placed by place_hostages.py AFTER the bases, so they must not push the bases around
+_taken = [(n["x"], n["y"], 1, 1) for n in _npcs if n.get("x") is not None and n.get("y") is not None and n.get("id") not in _hostages]
 _taken += [tuple(pl["rect"]) for pl in _land if pl.get("rect")]
 _taken += [(b["x"], b["y"] - 1, b["w"], b["h"] + 2) for b in buildings]
 _taken += [(f[0], f[1], 1, 1) for f in [*OR_FIRES, *LY_FIRES, *MARCH_FIRES, *CAP_FIRES, *OR_LAMPS, *LY_LAMPS]]

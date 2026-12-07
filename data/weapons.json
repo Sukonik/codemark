@@ -1118,7 +1118,7 @@
    "leader": "Valeria Stormcrest",
    "base": "Aldermark",
    "weapon": "sword",
-   "built": false
+   "built": true
   },
   {
    "id": "ironhewn",
@@ -1142,7 +1142,7 @@
    "leader": "Zainab Qadir",
    "base": "Lyceria",
    "weapon": "bow",
-   "built": false
+   "built": true
   },
   {
    "id": "rootstaff",
@@ -1198,7 +1198,7 @@
    "leader": "Odessa Moreau",
    "base": "Port Marisol",
    "weapon": "dagger",
-   "built": false
+   "built": true
   },
   {
    "id": "tidewardens",

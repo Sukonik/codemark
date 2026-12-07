@@ -27,7 +27,7 @@ const walk = (x, y) => W.rows[y]?.[x] && !SOLID.has(W.rows[y][x]) && W.rows[y][x
 const flood = (start, ok) => { const seen = new Set([start.join(',')]), q = [start]; while (q.length) { const [x, y] = q.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = (x + dx) + ',' + (y + dy); if (!seen.has(k) && ok(x + dx, y + dy)) { seen.add(k); q.push([x + dx, y + dy]); } } } return seen; };
 const near = (seen, x, y) => { for (let j = y - 1; j <= y + 1; j++) for (let i = x - 1; i <= x + 1; i++) if (seen.has(i + ',' + j)) return true; return false; };
 const gate = W.gates[0]; const open = flood([94, 76], (x, y) => walk(x, y));
-for (const id of ['oath_hall', 'silver_edge']) { const b = W.buildings.find(b => b.id === id); assert.ok(b && b.kind === 'hall' && near(open, b.door[0], b.door[1]), id); }
+for (const id of ['oath_hall', 'silver_edge']) { const b = W.buildings.find(b => b.id === id); assert.ok(b && (b.kind === 'hall' || b.guild === 'silveredge') && near(open, b.door[0], b.door[1]), id); }
 for (const id of ['galen', 'rosalind', 'ansel', 'valeria', 'odette']) { const n = npc(id); assert.ok(n && !n.proposed && n.where === 'Kingsreach' && near(open, n.x, n.y), id); }
 // ---- the knighthood chain, in order ----
 fresh(); G.S.kingdom.standing = 25; G.S.flags.kingMet = true; G.S.gold = 0;

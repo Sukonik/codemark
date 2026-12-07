@@ -45,7 +45,7 @@ clear('ninja'); clear('lion'); assert.ok(S.flags.lionBeaten && !S.flags.tigerBea
 assert.ok(S.flags.tigerBeaten && S.land.plots.ly_tiger_mansion?.done && S.land.plots.ly_lion_stronghold?.done && G.lyStanding() === 30 && G.lyDukeReady());
 const g2 = S.gold; assert.ok(G.lyceriaDuke()); assert.equal(S.gold, g2 + 20000); assert.match(G.dukeTitle(), /Duke|Duchess/);
 // town followers: never locked behind a quest, only met, and no guild needed
-S = fresh(); for (const id of ['amira_sahrani', 'samira_haddad', 'zainab_qadir', 'pim_sorrel']) { const f = G.followerDef(id); assert.ok(f && !f.quest && !f.rescue && !f.guild, id); assert.match(G.recruitWhy(id), /not met/); G.meet(id); assert.equal(G.recruitWhy(id), '', id + ' can join once met'); assert.ok(G.joinParty(id)); G.sendToProperty(id, 'home'); assert.equal(G.waitingAt(id), 'home'); }
+S = fresh(); for (const id of ['amira_sahrani', 'samira_haddad', 'pim_sorrel']) { const f = G.followerDef(id); assert.ok(f && !f.quest && !f.rescue && !f.guild, id); assert.match(G.recruitWhy(id), /not met/); G.meet(id); assert.equal(G.recruitWhy(id), '', id + ' can join once met'); assert.ok(G.joinParty(id)); G.sendToProperty(id, 'home'); assert.equal(G.waitingAt(id), 'home'); }
 // old saves: dungeon positions move down 96 rows, everything else stays
 const old = JSON.parse(JSON.stringify(G.S)); old.rev = 10; old.pos = { x: 15 * 32, y: 367 * 32 }; delete old.lyceria;
 const m = G.migrate(old); assert.equal(m.pos.y, 463 * 32); assert.equal(m.lyceria.standing, 0); assert.equal(m.lyceria.duke, false);

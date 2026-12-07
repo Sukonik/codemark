@@ -1,0 +1,5700 @@
+{
+  "source": "docs/lore/characters.json",
+  "source_revision": "2bebad1693c4746e4b66f9aedc421adbe13b615b",
+  "source_count": 284,
+  "output_count": 284,
+  "unique_names": 284,
+  "unique_hooks": 284,
+  "counts": {
+    "base_boss": 29,
+    "base_functional": 169,
+    "base_combatant": 22,
+    "expansion_functional": 54,
+    "expansion_ambient": 9,
+    "expansion_combatant": 1
+  },
+  "release_mapping": "provisional: draft expansion -> exp1, other draft -> base; not canonical release assignments",
+  "rows": [
+    {
+      "source_index": 0,
+      "group": "Story characters",
+      "name": "Jonathan \"Jon\" Saphir",
+      "preset_name": "base_boss_wandering_jonathan_jon_saphir",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 1,
+      "group": "Story characters",
+      "name": "Alexander \"Alex\"",
+      "preset_name": "base_functional_oriomark_alexander_alex",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 2,
+      "group": "Story characters",
+      "name": "Georgy",
+      "preset_name": "base_functional_emberwell_georgy",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 3,
+      "group": "Story characters",
+      "name": "Lumen",
+      "preset_name": "base_functional_with_you_lumen",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 4,
+      "group": "Story characters",
+      "name": "Oren",
+      "preset_name": "base_functional_emberwell_oren",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 5,
+      "group": "Story characters",
+      "name": "Bram",
+      "preset_name": "base_functional_emberwell_bram",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 68,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 6,
+      "group": "Story characters",
+      "name": "Mara",
+      "preset_name": "base_functional_emberwell_mara",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 7,
+      "group": "Story characters",
+      "name": "Hilde",
+      "preset_name": "base_functional_emberwell_hilde",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 8,
+      "group": "Story characters",
+      "name": "Ace",
+      "preset_name": "base_functional_with_jon_ace",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 9,
+      "group": "Story characters",
+      "name": "Carl",
+      "preset_name": "base_functional_with_jon_carl",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 10,
+      "group": "Story characters",
+      "name": "Mason",
+      "preset_name": "base_functional_with_jon_mason",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "spirit"
+    },
+    {
+      "source_index": 11,
+      "group": "Story characters",
+      "name": "Jake",
+      "preset_name": "base_functional_with_jon_jake",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 12,
+      "group": "Story characters",
+      "name": "Gia",
+      "preset_name": "base_functional_with_jon_gia",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 13,
+      "group": "Story characters",
+      "name": "Julie",
+      "preset_name": "base_functional_with_jon_julie",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 14,
+      "group": "Story characters",
+      "name": "Max",
+      "preset_name": "base_functional_with_alex_max",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 15,
+      "group": "Story characters",
+      "name": "Ivan",
+      "preset_name": "base_functional_with_alex_ivan",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 16,
+      "group": "Kings",
+      "name": "Aldric Valcrest",
+      "preset_name": "base_boss_aldermark_aldric_valcrest",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 69,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 17,
+      "group": "Kings",
+      "name": "Rasheed Sahrani",
+      "preset_name": "base_boss_lyceria_rasheed_sahrani",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 53,
+      "age_inferred": true,
+      "species": "lion"
+    },
+    {
+      "source_index": 18,
+      "group": "Kings",
+      "name": "Konrad Ehlert",
+      "preset_name": "base_boss_voltgard_konrad_ehlert",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 53,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 19,
+      "group": "Kings",
+      "name": "Haldor Yun",
+      "preset_name": "base_boss_yuhold_haldor_yun",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 52,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 20,
+      "group": "Kings",
+      "name": "Dorian Thalass",
+      "preset_name": "base_boss_thalassor_dorian_thalass",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 53,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 21,
+      "group": "Kings",
+      "name": "Lucien Marais",
+      "preset_name": "base_boss_shademere_lucien_marais",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 52,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 22,
+      "group": "Kings",
+      "name": "Aurel Vane",
+      "preset_name": "base_boss_oriomark_aurel_vane",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 87,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 23,
+      "group": "Kings",
+      "name": "Borin Deepstone",
+      "preset_name": "base_boss_yuhold_hammerdeep_court_borin_deepstone",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 52,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 24,
+      "group": "Queens",
+      "name": "Elinor Valcrest",
+      "preset_name": "base_boss_aldermark_elinor_valcrest",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 52,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 25,
+      "group": "Queens",
+      "name": "Ysolde Sahrani",
+      "preset_name": "base_boss_lyceria_ysolde_sahrani",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 54,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 26,
+      "group": "Queens",
+      "name": "Mila Ehlert",
+      "preset_name": "base_boss_voltgard_mila_ehlert",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 54,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 27,
+      "group": "Queens",
+      "name": "Mei Yun",
+      "preset_name": "base_boss_yuhold_mei_yun",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 53,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 28,
+      "group": "Queens",
+      "name": "Nerissa Thalass",
+      "preset_name": "base_boss_thalassor_nerissa_thalass",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 52,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 29,
+      "group": "Queens",
+      "name": "Odile Marais",
+      "preset_name": "base_boss_shademere_odile_marais",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 52,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 30,
+      "group": "Queens",
+      "name": "Thessaly Vane",
+      "preset_name": "base_boss_oriomark_thessaly_vane",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 54,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 31,
+      "group": "Queens",
+      "name": "Hildra Deepstone",
+      "preset_name": "base_boss_yuhold_hammerdeep_court_hildra_deepstone",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 53,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 32,
+      "group": "Princes",
+      "name": "Cedric Valcrest",
+      "preset_name": "base_combatant_aldermark_cedric_valcrest",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 25,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 33,
+      "group": "Princes",
+      "name": "Rowan Valcrest",
+      "preset_name": "base_functional_aldermark_rowan_valcrest",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 26,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 34,
+      "group": "Princes",
+      "name": "Garrick Valcrest",
+      "preset_name": "base_functional_aldermark_garrick_valcrest",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 26,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 35,
+      "group": "Princes",
+      "name": "Felix Valcrest",
+      "preset_name": "base_functional_aldermark_felix_valcrest",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 25,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 36,
+      "group": "Princes",
+      "name": "Zahir Sahrani",
+      "preset_name": "base_functional_lyceria_zahir_sahrani",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 26,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 37,
+      "group": "Princes",
+      "name": "Idris Sahrani",
+      "preset_name": "base_functional_lyceria_idris_sahrani",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 27,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 38,
+      "group": "Princes",
+      "name": "Lukas Ehlert",
+      "preset_name": "base_functional_voltgard_lukas_ehlert",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 25,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 39,
+      "group": "Princes",
+      "name": "Henrik Ehlert",
+      "preset_name": "base_functional_voltgard_henrik_ehlert",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 25,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 40,
+      "group": "Princes",
+      "name": "Jin Yun",
+      "preset_name": "base_functional_yuhold_jin_yun",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 27,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 41,
+      "group": "Princes",
+      "name": "Kael Yun",
+      "preset_name": "base_functional_yuhold_kael_yun",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 25,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 42,
+      "group": "Princes",
+      "name": "Marco Thalass",
+      "preset_name": "base_functional_thalassor_marco_thalass",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 25,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 43,
+      "group": "Princes",
+      "name": "Leandro Thalass",
+      "preset_name": "base_functional_thalassor_leandro_thalass",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 25,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 44,
+      "group": "Princes",
+      "name": "Teo Thalass",
+      "preset_name": "base_functional_thalassor_teo_thalass",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 26,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 45,
+      "group": "Princes",
+      "name": "Remy Marais",
+      "preset_name": "base_functional_shademere_remy_marais",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 27,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 46,
+      "group": "Princes",
+      "name": "Bastien Marais",
+      "preset_name": "base_functional_shademere_bastien_marais",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 25,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 47,
+      "group": "Princes",
+      "name": "Caius Vane",
+      "preset_name": "base_functional_oriomark_caius_vane",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 26,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 48,
+      "group": "Princes",
+      "name": "Durik Deepstone",
+      "preset_name": "base_functional_yuhold_hammerdeep_court_durik_deepstone",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 27,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 49,
+      "group": "Princes",
+      "name": "Torvin Deepstone",
+      "preset_name": "base_combatant_yuhold_hammerdeep_court_torvin_deepstone",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 25,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 50,
+      "group": "Princesses",
+      "name": "Isolde Valcrest",
+      "preset_name": "base_functional_aldermark_isolde_valcrest",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 25,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 51,
+      "group": "Princesses",
+      "name": "Maren Valcrest",
+      "preset_name": "base_functional_aldermark_maren_valcrest",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 26,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 52,
+      "group": "Princesses",
+      "name": "Clara Valcrest",
+      "preset_name": "base_functional_aldermark_clara_valcrest",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 25,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 53,
+      "group": "Princesses",
+      "name": "Liesel Valcrest",
+      "preset_name": "base_functional_aldermark_liesel_valcrest",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 25,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 54,
+      "group": "Princesses",
+      "name": "Amira Sahrani",
+      "preset_name": "base_functional_lyceria_amira_sahrani",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 25,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 55,
+      "group": "Princesses",
+      "name": "Leyla Sahrani",
+      "preset_name": "base_functional_lyceria_leyla_sahrani",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 26,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 56,
+      "group": "Princesses",
+      "name": "Nadia Sahrani",
+      "preset_name": "base_functional_lyceria_nadia_sahrani",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 26,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 57,
+      "group": "Princesses",
+      "name": "Greta Ehlert",
+      "preset_name": "base_functional_voltgard_greta_ehlert",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 25,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 58,
+      "group": "Princesses",
+      "name": "Anja Ehlert",
+      "preset_name": "base_functional_voltgard_anja_ehlert",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 25,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 59,
+      "group": "Princesses",
+      "name": "Hana Yun",
+      "preset_name": "base_functional_yuhold_hana_yun",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 26,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 60,
+      "group": "Princesses",
+      "name": "Sora Yun",
+      "preset_name": "base_functional_yuhold_sora_yun",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 26,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 61,
+      "group": "Princesses",
+      "name": "Coralie Thalass",
+      "preset_name": "base_functional_thalassor_coralie_thalass",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 27,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 62,
+      "group": "Princesses",
+      "name": "Delphine Thalass",
+      "preset_name": "base_functional_thalassor_delphine_thalass",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 26,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 63,
+      "group": "Princesses",
+      "name": "Celeste Marais",
+      "preset_name": "base_functional_shademere_celeste_marais",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 26,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 64,
+      "group": "Princesses",
+      "name": "Noemie Marais",
+      "preset_name": "base_functional_shademere_noemie_marais",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 27,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 65,
+      "group": "Princesses",
+      "name": "Lyra Vane",
+      "preset_name": "base_functional_oriomark_lyra_vane",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 25,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 66,
+      "group": "Princesses",
+      "name": "Gilda Deepstone",
+      "preset_name": "base_functional_yuhold_hammerdeep_court_gilda_deepstone",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 25,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 67,
+      "group": "Princesses",
+      "name": "Ketta Deepstone",
+      "preset_name": "base_functional_yuhold_hammerdeep_court_ketta_deepstone",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 27,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 68,
+      "group": "Mages",
+      "name": "Ignatia Cole",
+      "preset_name": "base_functional_emberwell_ignatia_cole",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 69,
+      "group": "Mages",
+      "name": "Pell Marrow",
+      "preset_name": "base_functional_saltby_pell_marrow",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 70,
+      "group": "Mages",
+      "name": "Gorran Flint",
+      "preset_name": "base_functional_cairn_gorran_flint",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 71,
+      "group": "Mages",
+      "name": "Sabine Aure",
+      "preset_name": "base_functional_aldermark_sabine_aure",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 72,
+      "group": "Mages",
+      "name": "Theo Lark",
+      "preset_name": "base_functional_lyceria_theo_lark",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 73,
+      "group": "Mages",
+      "name": "Magda Voss",
+      "preset_name": "base_functional_voltgard_magda_voss",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 74,
+      "group": "Mages",
+      "name": "Oskar Brandt",
+      "preset_name": "base_functional_yuhold_oskar_brandt",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 75,
+      "group": "Mages",
+      "name": "Selene Maro",
+      "preset_name": "base_functional_thalassor_selene_maro",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 76,
+      "group": "Mages",
+      "name": "Agathe Bayard",
+      "preset_name": "base_functional_shademere_agathe_bayard",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 77,
+      "group": "Mages",
+      "name": "Nyx Calder",
+      "preset_name": "base_functional_oriomark_nyx_calder",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 78,
+      "group": "Mages",
+      "name": "Ansel Gray",
+      "preset_name": "base_functional_aldermark_ansel_gray",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 79,
+      "group": "Mages",
+      "name": "Farah Nouri",
+      "preset_name": "base_functional_lyceria_farah_nouri",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 80,
+      "group": "Mages",
+      "name": "Ilse Werner",
+      "preset_name": "base_functional_voltgard_ilse_werner",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 81,
+      "group": "Mages",
+      "name": "Ruo Lan",
+      "preset_name": "base_functional_yuhold_ruo_lan",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 82,
+      "group": "Mages",
+      "name": "Pearl Sandoval",
+      "preset_name": "base_functional_thalassor_pearl_sandoval",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 83,
+      "group": "Mages",
+      "name": "Juniper Hale",
+      "preset_name": "base_functional_shademere_juniper_hale",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 84,
+      "group": "Mages",
+      "name": "Esme Dufresne",
+      "preset_name": "base_functional_shademere_esme_dufresne",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 85,
+      "group": "Mages",
+      "name": "Auguste Dufresne",
+      "preset_name": "base_functional_shademere_auguste_dufresne",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 86,
+      "group": "Mages",
+      "name": "Varek Sorn",
+      "preset_name": "base_functional_lyceria_varek_sorn",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 87,
+      "group": "Mages",
+      "name": "Hollis Crane",
+      "preset_name": "base_functional_aldermark_hollis_crane",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 88,
+      "group": "Knights",
+      "name": "Galen Ashford",
+      "preset_name": "base_combatant_aldermark_galen_ashford",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 69,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 89,
+      "group": "Knights",
+      "name": "Rosalind Hart",
+      "preset_name": "base_combatant_aldermark_rosalind_hart",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 90,
+      "group": "Knights",
+      "name": "Callum Reed",
+      "preset_name": "base_combatant_aldermark_callum_reed",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 91,
+      "group": "Knights",
+      "name": "Odette Laine",
+      "preset_name": "base_combatant_aldermark_odette_laine",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 92,
+      "group": "Knights",
+      "name": "Bastian Krol",
+      "preset_name": "base_combatant_voltgard_bastian_krol",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 93,
+      "group": "Knights",
+      "name": "Ingrid Falk",
+      "preset_name": "base_combatant_voltgard_ingrid_falk",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 94,
+      "group": "Knights",
+      "name": "Kofi Mensah",
+      "preset_name": "base_combatant_lyceria_kofi_mensah",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 95,
+      "group": "Knights",
+      "name": "Samira Haddad",
+      "preset_name": "base_combatant_lyceria_samira_haddad",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "avian"
+    },
+    {
+      "source_index": 96,
+      "group": "Knights",
+      "name": "Ragnar Holt",
+      "preset_name": "base_combatant_yuhold_ragnar_holt",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 97,
+      "group": "Knights",
+      "name": "Yuna Ishikawa",
+      "preset_name": "base_combatant_yuhold_yuna_ishikawa",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 98,
+      "group": "Knights",
+      "name": "Alonso Reyes",
+      "preset_name": "base_combatant_thalassor_alonso_reyes",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 99,
+      "group": "Knights",
+      "name": "Marina Costa",
+      "preset_name": "base_combatant_thalassor_marina_costa",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 100,
+      "group": "Knights",
+      "name": "Jacques Thibodeaux",
+      "preset_name": "base_combatant_shademere_jacques_thibodeaux",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 101,
+      "group": "Knights",
+      "name": "Lisette Boudreau",
+      "preset_name": "base_combatant_shademere_lisette_boudreau",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 102,
+      "group": "Knights",
+      "name": "Hugh Barrow",
+      "preset_name": "base_combatant_emberwell_hugh_barrow",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 103,
+      "group": "Knights",
+      "name": "Tamsin Wells",
+      "preset_name": "base_combatant_saltby_tamsin_wells",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 104,
+      "group": "Knights",
+      "name": "Edric Stone",
+      "preset_name": "base_combatant_cairn_edric_stone",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 105,
+      "group": "Knights",
+      "name": "Elodie March",
+      "preset_name": "base_combatant_lyceria_elodie_march",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 106,
+      "group": "Knights",
+      "name": "Darius Kane",
+      "preset_name": "base_combatant_barren_reach_darius_kane",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 107,
+      "group": "Knights",
+      "name": "Aurelia Sol",
+      "preset_name": "base_combatant_aquila_aurelia_sol",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 108,
+      "group": "Lords",
+      "name": "Edmund Ravelle",
+      "preset_name": "base_functional_house_ravelle_edmund_ravelle",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 53,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 109,
+      "group": "Lords",
+      "name": "Rupert Ravelle",
+      "preset_name": "base_functional_house_ravelle_rupert_ravelle",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 53,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 110,
+      "group": "Lords",
+      "name": "Silas Dunmore",
+      "preset_name": "base_functional_house_dunmore_silas_dunmore",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 54,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 111,
+      "group": "Lords",
+      "name": "Ferris Dunmore",
+      "preset_name": "base_functional_house_dunmore_ferris_dunmore",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 52,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 112,
+      "group": "Lords",
+      "name": "Benedict Ashcombe",
+      "preset_name": "base_functional_house_ashcombe_benedict_ashcombe",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 53,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 113,
+      "group": "Lords",
+      "name": "Owen Ashcombe",
+      "preset_name": "base_functional_house_ashcombe_owen_ashcombe",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 54,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 114,
+      "group": "Lords",
+      "name": "Corvin Morrow",
+      "preset_name": "base_functional_house_morrow_corvin_morrow",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 52,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 115,
+      "group": "Lords",
+      "name": "Quentin Morrow",
+      "preset_name": "base_functional_house_morrow_quentin_morrow",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 52,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 116,
+      "group": "Lords",
+      "name": "Magnus Caddell",
+      "preset_name": "base_functional_house_caddell_magnus_caddell",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 54,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 117,
+      "group": "Lords",
+      "name": "Hal Penhallow",
+      "preset_name": "base_functional_house_penhallow_hal_penhallow",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 54,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 118,
+      "group": "Lords",
+      "name": "Tobias Penhallow",
+      "preset_name": "base_functional_house_penhallow_tobias_penhallow",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 52,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 119,
+      "group": "Lords",
+      "name": "Kasim Sareth",
+      "preset_name": "base_functional_house_sareth_kasim_sareth",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 52,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 120,
+      "group": "Lords",
+      "name": "Elias Ilmaren",
+      "preset_name": "base_functional_house_ilmaren_elias_ilmaren",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 53,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 121,
+      "group": "Lords",
+      "name": "Viktor Kessler",
+      "preset_name": "base_functional_house_kessler_viktor_kessler",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 52,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 122,
+      "group": "Lords",
+      "name": "Aren Brannoch",
+      "preset_name": "base_functional_house_brannoch_aren_brannoch",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 54,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 123,
+      "group": "Lords",
+      "name": "Cassian Velaris",
+      "preset_name": "base_functional_house_velaris_cassian_velaris",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 52,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 124,
+      "group": "Lords",
+      "name": "Rafael Velaris",
+      "preset_name": "base_functional_house_velaris_rafael_velaris",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 52,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 125,
+      "group": "Lords",
+      "name": "Armand Mirelle",
+      "preset_name": "base_functional_house_mirelle_armand_mirelle",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 54,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 126,
+      "group": "Lords",
+      "name": "Gideon Tolland",
+      "preset_name": "base_functional_house_tolland_gideon_tolland",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 53,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 127,
+      "group": "Lords",
+      "name": "Septimus Corvane",
+      "preset_name": "base_functional_house_corvane_septimus_corvane",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 53,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 128,
+      "group": "Ladies",
+      "name": "Margery Ravelle",
+      "preset_name": "base_functional_house_ravelle_margery_ravelle",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 53,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 129,
+      "group": "Ladies",
+      "name": "Celia Ravelle",
+      "preset_name": "base_functional_house_ravelle_celia_ravelle",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 54,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 130,
+      "group": "Ladies",
+      "name": "Agnes Dunmore",
+      "preset_name": "base_functional_house_dunmore_agnes_dunmore",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 53,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 131,
+      "group": "Ladies",
+      "name": "Imogen Ashcombe",
+      "preset_name": "base_functional_house_ashcombe_imogen_ashcombe",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 52,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 132,
+      "group": "Ladies",
+      "name": "Bryony Ashcombe",
+      "preset_name": "base_functional_house_ashcombe_bryony_ashcombe",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 52,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 133,
+      "group": "Ladies",
+      "name": "Seraphine Morrow",
+      "preset_name": "base_functional_house_morrow_seraphine_morrow",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 52,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 134,
+      "group": "Ladies",
+      "name": "Beatrix Caddell",
+      "preset_name": "base_functional_house_caddell_beatrix_caddell",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 52,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 135,
+      "group": "Ladies",
+      "name": "Philippa Penhallow",
+      "preset_name": "base_functional_house_penhallow_philippa_penhallow",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 53,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 136,
+      "group": "Ladies",
+      "name": "Yasmin Sareth",
+      "preset_name": "base_functional_house_sareth_yasmin_sareth",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 53,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 137,
+      "group": "Ladies",
+      "name": "Nadira Sareth",
+      "preset_name": "base_functional_house_sareth_nadira_sareth",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 54,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 138,
+      "group": "Ladies",
+      "name": "Thea Ilmaren",
+      "preset_name": "base_functional_house_ilmaren_thea_ilmaren",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 53,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 139,
+      "group": "Ladies",
+      "name": "Helga Kessler",
+      "preset_name": "base_functional_house_kessler_helga_kessler",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 54,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 140,
+      "group": "Ladies",
+      "name": "Saskia Kessler",
+      "preset_name": "base_functional_house_kessler_saskia_kessler",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 54,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 141,
+      "group": "Ladies",
+      "name": "Moira Brannoch",
+      "preset_name": "base_functional_house_brannoch_moira_brannoch",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 54,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 142,
+      "group": "Ladies",
+      "name": "Ondine Velaris",
+      "preset_name": "base_functional_house_velaris_ondine_velaris",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 54,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 143,
+      "group": "Ladies",
+      "name": "Valentina Velaris",
+      "preset_name": "base_functional_house_velaris_valentina_velaris",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 54,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 144,
+      "group": "Ladies",
+      "name": "Rosalie Mirelle",
+      "preset_name": "base_functional_house_mirelle_rosalie_mirelle",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 53,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 145,
+      "group": "Ladies",
+      "name": "Fiona Tolland",
+      "preset_name": "base_functional_house_tolland_fiona_tolland",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 54,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 146,
+      "group": "Ladies",
+      "name": "Livia Corvane",
+      "preset_name": "base_functional_house_corvane_livia_corvane",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 54,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 147,
+      "group": "Ladies",
+      "name": "Octavia Corvane",
+      "preset_name": "base_functional_house_corvane_octavia_corvane",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 53,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 148,
+      "group": "Unique nobles",
+      "name": "Pip Tolland",
+      "preset_name": "base_functional_saltby_pip_tolland",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 149,
+      "group": "Unique nobles",
+      "name": "Vesna Kray",
+      "preset_name": "base_functional_shademere_vesna_kray",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 150,
+      "group": "Unique nobles",
+      "name": "Ambrose Halden",
+      "preset_name": "base_functional_isla_brisa_ambrose_halden",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 151,
+      "group": "Unique nobles",
+      "name": "Lio Fenwick",
+      "preset_name": "base_functional_voltgard_lio_fenwick",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 152,
+      "group": "Unique nobles",
+      "name": "Ama Owusu",
+      "preset_name": "base_functional_barren_reach_ama_owusu",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "beastfolk"
+    },
+    {
+      "source_index": 153,
+      "group": "Unique nobles",
+      "name": "Greer Locke",
+      "preset_name": "base_functional_lyceria_greer_locke",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 154,
+      "group": "Unique nobles",
+      "name": "Matthias Rook",
+      "preset_name": "base_functional_aldermark_matthias_rook",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 155,
+      "group": "Unique nobles",
+      "name": "Juno Abara",
+      "preset_name": "base_functional_port_marisol_juno_abara",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 156,
+      "group": "Unique nobles",
+      "name": "Osric Blackwell",
+      "preset_name": "base_functional_aldermark_osric_blackwell",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 69,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 157,
+      "group": "Unique nobles",
+      "name": "Ermengarde Pike",
+      "preset_name": "base_functional_voltgard_ermengarde_pike",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 158,
+      "group": "Guild leaders",
+      "name": "Saffi Morad",
+      "preset_name": "base_functional_lyceria_saffi_morad",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 159,
+      "group": "Guild leaders",
+      "name": "Brunna Halvek",
+      "preset_name": "base_functional_yuhold_brunna_halvek",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 160,
+      "group": "Guild leaders",
+      "name": "Teodor Vass",
+      "preset_name": "base_functional_thalassor_teodor_vass",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 161,
+      "group": "Guild leaders",
+      "name": "Gwen Barleycote",
+      "preset_name": "base_functional_emberwell_gwen_barleycote",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 162,
+      "group": "Guild leaders",
+      "name": "Orrin Slate",
+      "preset_name": "base_functional_cairn_orrin_slate",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 163,
+      "group": "Guild leaders",
+      "name": "Ines Calloway",
+      "preset_name": "base_functional_saltby_ines_calloway",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 164,
+      "group": "Guild leaders",
+      "name": "Mirella Ondine",
+      "preset_name": "base_functional_thalassor_mirella_ondine",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 165,
+      "group": "Guild leaders",
+      "name": "Tobin Marsh",
+      "preset_name": "base_functional_shademere_tobin_marsh",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 166,
+      "group": "Guild leaders",
+      "name": "Cassius Drey",
+      "preset_name": "base_functional_lyceria_cassius_drey",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 167,
+      "group": "Guild leaders",
+      "name": "Wren Halloway",
+      "preset_name": "base_functional_saltby_wren_halloway",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 168,
+      "group": "Unique NPCs",
+      "name": "Tilly Burrows",
+      "preset_name": "base_functional_emberwell_tilly_burrows",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 169,
+      "group": "Unique NPCs",
+      "name": "Barnaby Tuck",
+      "preset_name": "base_functional_emberwell_barnaby_tuck",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 170,
+      "group": "Unique NPCs",
+      "name": "Corbin Lowe",
+      "preset_name": "base_functional_emberwell_corbin_lowe",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 171,
+      "group": "Unique NPCs",
+      "name": "Nell Harrow",
+      "preset_name": "base_functional_emberwell_nell_harrow",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 172,
+      "group": "Unique NPCs",
+      "name": "Nils Ottar",
+      "preset_name": "base_functional_saltby_nils_ottar",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 173,
+      "group": "Unique NPCs",
+      "name": "Hamish Craig",
+      "preset_name": "base_functional_saltby_hamish_craig",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 174,
+      "group": "Unique NPCs",
+      "name": "Mags Copperpot",
+      "preset_name": "base_functional_cairn_mags_copperpot",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 175,
+      "group": "Unique NPCs",
+      "name": "Bo Kettering",
+      "preset_name": "base_functional_cairn_bo_kettering",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 176,
+      "group": "Unique NPCs",
+      "name": "Ezra Quill",
+      "preset_name": "base_functional_wandering_ezra_quill",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 177,
+      "group": "Unique NPCs",
+      "name": "Sunny Abiola",
+      "preset_name": "base_functional_lyceria_sunny_abiola",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 178,
+      "group": "Unique NPCs",
+      "name": "Kiran Basu",
+      "preset_name": "base_functional_lyceria_kiran_basu",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 179,
+      "group": "Unique NPCs",
+      "name": "Pim Sorrel",
+      "preset_name": "base_functional_lyceria_pim_sorrel",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 180,
+      "group": "Unique NPCs",
+      "name": "Lark Whitlow",
+      "preset_name": "base_functional_lyceria_lark_whitlow",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 181,
+      "group": "Unique NPCs",
+      "name": "Ottilie Fenn",
+      "preset_name": "base_functional_lyceria_ottilie_fenn",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 182,
+      "group": "Unique NPCs",
+      "name": "Mira Tal",
+      "preset_name": "base_functional_voltgard_mira_tal",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 183,
+      "group": "Unique NPCs",
+      "name": "Odo Brisk",
+      "preset_name": "base_functional_voltgard_odo_brisk",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 184,
+      "group": "Unique NPCs",
+      "name": "Caspar Wynn",
+      "preset_name": "base_functional_voltgard_caspar_wynn",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 185,
+      "group": "Unique NPCs",
+      "name": "Lin Sato",
+      "preset_name": "base_functional_voltgard_lin_sato",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 186,
+      "group": "Unique NPCs",
+      "name": "Rosa Lindqvist",
+      "preset_name": "base_functional_barren_reach_rosa_lindqvist",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 187,
+      "group": "Unique NPCs",
+      "name": "Zara Okafor",
+      "preset_name": "base_functional_barren_reach_zara_okafor",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 188,
+      "group": "Unique NPCs",
+      "name": "Yusuf Kaya",
+      "preset_name": "base_functional_barren_reach_yusuf_kaya",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 189,
+      "group": "Unique NPCs",
+      "name": "Dot Pennywhistle",
+      "preset_name": "base_functional_wandering_dot_pennywhistle",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 190,
+      "group": "Unique NPCs",
+      "name": "Sully Brent",
+      "preset_name": "base_functional_wandering_sully_brent",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 191,
+      "group": "Unique NPCs",
+      "name": "Sable Thorne",
+      "preset_name": "base_functional_wandering_sable_thorne",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 192,
+      "group": "Unique NPCs",
+      "name": "Wilhelmina Grout",
+      "preset_name": "base_functional_aldermark_wilhelmina_grout",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 193,
+      "group": "Unique NPCs",
+      "name": "Moss Underbough",
+      "preset_name": "base_functional_gloomwild_moss_underbough",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 194,
+      "group": "Unique NPCs",
+      "name": "Fen Ashby",
+      "preset_name": "base_functional_shademere_fen_ashby",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 195,
+      "group": "Unique NPCs",
+      "name": "Abel Strand",
+      "preset_name": "base_functional_lucenta_abel_strand",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 196,
+      "group": "Unique NPCs",
+      "name": "Rafa Dominguez",
+      "preset_name": "base_functional_isla_brisa_rafa_dominguez",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 197,
+      "group": "Unique NPCs",
+      "name": "Esperanza Luz",
+      "preset_name": "base_functional_isla_brisa_esperanza_luz",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 198,
+      "group": "Unique NPCs",
+      "name": "Inez Montoya",
+      "preset_name": "base_functional_cayo_coral_inez_montoya",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 199,
+      "group": "Unique NPCs",
+      "name": "Jory Flynn",
+      "preset_name": "base_functional_port_marisol_jory_flynn",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 70,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 200,
+      "group": "Unique NPCs",
+      "name": "Gus Ferro",
+      "preset_name": "base_functional_aquila_gus_ferro",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 201,
+      "group": "Unique NPCs",
+      "name": "Ida Mbeki",
+      "preset_name": "base_functional_severa_ida_mbeki",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 202,
+      "group": "Unique NPCs",
+      "name": "Petra Vance",
+      "preset_name": "base_functional_wandering_petra_vance",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 203,
+      "group": "Unique NPCs",
+      "name": "Isadora Kael",
+      "preset_name": "base_functional_lyceria_isadora_kael",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 204,
+      "group": "Combat guild leaders",
+      "name": "Valeria Stormcrest",
+      "preset_name": "base_boss_aldermark_valeria_stormcrest",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 205,
+      "group": "Combat guild leaders",
+      "name": "Sigrun Bjorn",
+      "preset_name": "base_boss_yuhold_sigrun_bjorn",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 206,
+      "group": "Combat guild leaders",
+      "name": "Kaia Marlowe",
+      "preset_name": "base_boss_saltby_kaia_marlowe",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 207,
+      "group": "Combat guild leaders",
+      "name": "Zainab Qadir",
+      "preset_name": "base_boss_lyceria_zainab_qadir",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "avian"
+    },
+    {
+      "source_index": 208,
+      "group": "Combat guild leaders",
+      "name": "Maeve Corrigan",
+      "preset_name": "base_boss_shademere_maeve_corrigan",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 209,
+      "group": "Combat guild leaders",
+      "name": "Vera Lindt",
+      "preset_name": "base_boss_voltgard_vera_lindt",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 210,
+      "group": "Combat guild leaders",
+      "name": "Odessa Moreau",
+      "preset_name": "base_boss_port_marisol_odessa_moreau",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 211,
+      "group": "Combat guild leaders",
+      "name": "Tova Grimsdottir",
+      "preset_name": "base_boss_cairn_tova_grimsdottir",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 212,
+      "group": "Combat guild leaders",
+      "name": "Tariq Mansour",
+      "preset_name": "base_boss_barren_reach_tariq_mansour",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 213,
+      "group": "Combat guild leaders",
+      "name": "Brennan Oakes",
+      "preset_name": "base_boss_aquila_brennan_oakes",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 214,
+      "group": "Combat guild leaders",
+      "name": "Bolverk Stonefist",
+      "preset_name": "base_boss_yuhold_hammerdeep_court_bolverk_stonefist",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 215,
+      "group": "Combat guild leaders",
+      "name": "Nikos Andreou",
+      "preset_name": "base_boss_thalassor_nikos_andreou",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 216,
+      "group": "Independent vassals and landholders",
+      "name": "Elowen Frostvale",
+      "preset_name": "exp1_functional_aldermark_elowen_frostvale",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 217,
+      "group": "Independent vassals and landholders",
+      "name": "Dorian Greyhaven",
+      "preset_name": "exp1_functional_aldermark_dorian_greyhaven",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 70,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 218,
+      "group": "Independent vassals and landholders",
+      "name": "Sabira al-Najm",
+      "preset_name": "exp1_functional_lyceria_sabira_al_najm",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 219,
+      "group": "Independent vassals and landholders",
+      "name": "Elias Sableford",
+      "preset_name": "exp1_functional_emberwell_elias_sableford",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 220,
+      "group": "Independent vassals and landholders",
+      "name": "Marceline Vautrin",
+      "preset_name": "exp1_functional_shademere_marceline_vautrin",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 221,
+      "group": "Independent vassals and landholders",
+      "name": "Tarek Vossan",
+      "preset_name": "exp1_functional_voltgard_tarek_vossan",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 222,
+      "group": "Independent vassals and landholders",
+      "name": "Ayumi Takahara",
+      "preset_name": "exp1_functional_yuhold_ayumi_takahara",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 223,
+      "group": "Independent vassals and landholders",
+      "name": "Rolf Emberstone",
+      "preset_name": "exp1_functional_yuhold_hammerdeep_court_rolf_emberstone",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 224,
+      "group": "Independent vassals and landholders",
+      "name": "Leona Virelli",
+      "preset_name": "exp1_functional_thalassor_leona_virelli",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 225,
+      "group": "Independent vassals and landholders",
+      "name": "Bastien Rochefort",
+      "preset_name": "exp1_functional_saltby_bastien_rochefort",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 226,
+      "group": "Independent vassals and landholders",
+      "name": "Noura Kesri",
+      "preset_name": "exp1_functional_barren_reach_noura_kesri",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 227,
+      "group": "Independent vassals and landholders",
+      "name": "Ilaria del Mare",
+      "preset_name": "exp1_functional_corvina_ilaria_del_mare",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 228,
+      "group": "Independent merchants and hospitality",
+      "name": "Anika Wrenford",
+      "preset_name": "exp1_functional_emberwell_anika_wrenford",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 229,
+      "group": "Independent merchants and hospitality",
+      "name": "Silas Bellweather",
+      "preset_name": "exp1_functional_emberwell_silas_bellweather",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 230,
+      "group": "Independent merchants and hospitality",
+      "name": "Mina Calderon",
+      "preset_name": "exp1_functional_saltby_mina_calderon",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 231,
+      "group": "Independent merchants and hospitality",
+      "name": "Jarek Tidewell",
+      "preset_name": "exp1_functional_saltby_jarek_tidewell",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 232,
+      "group": "Independent merchants and hospitality",
+      "name": "Nadia El-Amin",
+      "preset_name": "exp1_functional_lyceria_nadia_el_amin",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 233,
+      "group": "Independent merchants and hospitality",
+      "name": "Hassan Belqir",
+      "preset_name": "exp1_functional_barren_reach_hassan_belqir",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 234,
+      "group": "Independent merchants and hospitality",
+      "name": "Claudia Renn",
+      "preset_name": "exp1_functional_voltgard_claudia_renn",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 235,
+      "group": "Independent merchants and hospitality",
+      "name": "Marek Holtzen",
+      "preset_name": "exp1_functional_yuhold_marek_holtzen",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 236,
+      "group": "Independent merchants and hospitality",
+      "name": "Bianca Orsini",
+      "preset_name": "exp1_functional_thalassor_bianca_orsini",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 237,
+      "group": "Independent merchants and hospitality",
+      "name": "Jules Marceau",
+      "preset_name": "exp1_functional_shademere_jules_marceau",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 238,
+      "group": "Independent merchants and hospitality",
+      "name": "Camila Reyes",
+      "preset_name": "exp1_functional_isla_brisa_camila_reyes",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 239,
+      "group": "Independent merchants and hospitality",
+      "name": "Mateo Solano",
+      "preset_name": "exp1_functional_port_marisol_mateo_solano",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 240,
+      "group": "Artisans and builders",
+      "name": "Iris Fenlock",
+      "preset_name": "exp1_functional_emberwell_iris_fenlock",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 241,
+      "group": "Artisans and builders",
+      "name": "Dane Mercer",
+      "preset_name": "exp1_functional_cairn_dane_mercer",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 242,
+      "group": "Artisans and builders",
+      "name": "Sana Osei",
+      "preset_name": "exp1_functional_lyceria_sana_osei",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 243,
+      "group": "Artisans and builders",
+      "name": "Freya Stahl",
+      "preset_name": "exp1_functional_voltgard_freya_stahl",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 244,
+      "group": "Artisans and builders",
+      "name": "Keiko Han",
+      "preset_name": "exp1_functional_yuhold_keiko_han",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 245,
+      "group": "Artisans and builders",
+      "name": "Dagna Flintvein",
+      "preset_name": "exp1_functional_yuhold_hammerdeep_court_dagna_flintvein",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 246,
+      "group": "Artisans and builders",
+      "name": "Nerio Bellacqua",
+      "preset_name": "exp1_functional_thalassor_nerio_bellacqua",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 247,
+      "group": "Artisans and builders",
+      "name": "Adele Roux",
+      "preset_name": "exp1_functional_shademere_adele_roux",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 248,
+      "group": "Artisans and builders",
+      "name": "Marisol Vega",
+      "preset_name": "exp1_functional_cayo_coral_marisol_vega",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 249,
+      "group": "Artisans and builders",
+      "name": "Gunnar Slatehand",
+      "preset_name": "exp1_functional_cairn_gunnar_slatehand",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 250,
+      "group": "Retirees and elders",
+      "name": "Mabel Thornwick",
+      "preset_name": "exp1_ambient_emberwell_mabel_thornwick",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 87,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 251,
+      "group": "Retirees and elders",
+      "name": "Ronan Blacktide",
+      "preset_name": "exp1_combatant_saltby_ronan_blacktide",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 87,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 252,
+      "group": "Retirees and elders",
+      "name": "Esther Flint",
+      "preset_name": "exp1_ambient_cairn_esther_flint",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 86,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 253,
+      "group": "Retirees and elders",
+      "name": "Adil Rahman",
+      "preset_name": "exp1_ambient_lyceria_adil_rahman",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 85,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 254,
+      "group": "Retirees and elders",
+      "name": "Helene Krantz",
+      "preset_name": "exp1_ambient_voltgard_helene_krantz",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 86,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 255,
+      "group": "Retirees and elders",
+      "name": "Tomasz Ironwood",
+      "preset_name": "exp1_ambient_yuhold_tomasz_ironwood",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 86,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 256,
+      "group": "Retirees and elders",
+      "name": "Yrsa Flintbraid",
+      "preset_name": "exp1_ambient_yuhold_hammerdeep_court_yrsa_flintbraid",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 85,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 257,
+      "group": "Retirees and elders",
+      "name": "Alessandra Neri",
+      "preset_name": "exp1_ambient_thalassor_alessandra_neri",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 85,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 258,
+      "group": "Retirees and elders",
+      "name": "Emile Bisset",
+      "preset_name": "exp1_ambient_shademere_emile_bisset",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 85,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 259,
+      "group": "Retirees and elders",
+      "name": "Sonia Batista",
+      "preset_name": "exp1_ambient_isla_brisa_sonia_batista",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 85,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 260,
+      "group": "Wanderers and independent adventurers",
+      "name": "Rhea Nightingale",
+      "preset_name": "exp1_functional_wandering_rhea_nightingale",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 261,
+      "group": "Wanderers and independent adventurers",
+      "name": "Malik Stonepath",
+      "preset_name": "exp1_functional_barren_reach_malik_stonepath",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 262,
+      "group": "Wanderers and independent adventurers",
+      "name": "Nessa Windmere",
+      "preset_name": "exp1_functional_aldermark_nessa_windmere",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 263,
+      "group": "Wanderers and independent adventurers",
+      "name": "Tobias Reedwalker",
+      "preset_name": "exp1_functional_gloomwild_tobias_reedwalker",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 264,
+      "group": "Wanderers and independent adventurers",
+      "name": "Aiko Sunward",
+      "preset_name": "exp1_functional_yuhold_aiko_sunward",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 265,
+      "group": "Wanderers and independent adventurers",
+      "name": "Dante Corallin",
+      "preset_name": "exp1_functional_corvina_dante_corallin",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 266,
+      "group": "Wanderers and independent adventurers",
+      "name": "Edda Northstar",
+      "preset_name": "exp1_functional_aquila_edda_northstar",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 267,
+      "group": "Wanderers and independent adventurers",
+      "name": "Mikhail Dusk",
+      "preset_name": "exp1_functional_port_marisol_mikhail_dusk",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 268,
+      "group": "Wanderers and independent adventurers",
+      "name": "Salma Iqbal",
+      "preset_name": "exp1_functional_lucenta_salma_iqbal",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 269,
+      "group": "Wanderers and independent adventurers",
+      "name": "Oona Bramble",
+      "preset_name": "exp1_functional_wandering_oona_bramble",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 270,
+      "group": "Civic specialists and free stewards",
+      "name": "Leif Mossman",
+      "preset_name": "exp1_functional_emberwell_leif_mossman",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 271,
+      "group": "Civic specialists and free stewards",
+      "name": "Safiya Darzi",
+      "preset_name": "exp1_functional_lyceria_safiya_darzi",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 272,
+      "group": "Civic specialists and free stewards",
+      "name": "Elsa Kern",
+      "preset_name": "exp1_functional_voltgard_elsa_kern",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 273,
+      "group": "Civic specialists and free stewards",
+      "name": "Naomi Frost",
+      "preset_name": "exp1_functional_aldermark_naomi_frost",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 274,
+      "group": "Civic specialists and free stewards",
+      "name": "Pavel Deepwell",
+      "preset_name": "exp1_functional_yuhold_hammerdeep_court_pavel_deepwell",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 275,
+      "group": "Civic specialists and free stewards",
+      "name": "Lina Verdant",
+      "preset_name": "exp1_functional_shademere_lina_verdant",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 36,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 276,
+      "group": "Civic specialists and free stewards",
+      "name": "Tess Navarro",
+      "preset_name": "exp1_functional_severa_tess_navarro",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 277,
+      "group": "Oriomark terminal instructors",
+      "name": "Serin Aster",
+      "preset_name": "exp1_functional_oriomark_serin_aster",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 278,
+      "group": "Oriomark terminal instructors",
+      "name": "Elara Vossmere",
+      "preset_name": "exp1_functional_oriomark_elara_vossmere",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 279,
+      "group": "Oriomark terminal instructors",
+      "name": "Orin Valehart",
+      "preset_name": "exp1_functional_oriomark_orin_valehart",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 280,
+      "group": "Gloomwild (proposed, v0.11)",
+      "name": "Dr. Ignatius Brightwater",
+      "preset_name": "base_functional_the_gloomwild_dr_ignatius_brightwater",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 281,
+      "group": "Gloomwild (proposed, v0.11)",
+      "name": "Calla Ferreira",
+      "preset_name": "base_functional_the_gloomwild_calla_ferreira",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 34,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 282,
+      "group": "Gloomwild (proposed, v0.11)",
+      "name": "Odessa Lowell",
+      "preset_name": "base_functional_the_gloomwild_odessa_lowell",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    },
+    {
+      "source_index": 283,
+      "group": "Gloomwild (proposed, v0.11)",
+      "name": "Fern Delacroix",
+      "preset_name": "base_functional_the_gloomwild_fern_delacroix",
+      "release_assignment": "provisional",
+      "inferred": [
+        "release mapping if absent",
+        "tier",
+        "body",
+        "asymmetry",
+        "pose",
+        "flow",
+        "unrecorded appearance traits"
+      ],
+      "evolution": "not asserted",
+      "age": 35,
+      "age_inferred": true,
+      "species": "human"
+    }
+  ],
+  "age_note": "V6 ages inferred from role and description, not canon. Age 28 assigned to working adult; elf/dwarf ranges are draft lore. Original roster preserved; 20 separate proposed-region records in NEW_ROSTER."
+}
