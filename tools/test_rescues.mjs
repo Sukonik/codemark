@@ -24,7 +24,7 @@ for (const r of R.rescues) {
   for (const c of r.captors) { assert.ok(G.enemyDef(c.enemy), c.enemy); assert.ok(D.sprites.mobs[c.enemy], c.enemy + ' sprite'); }
   if (r.source === 'noble') assert.ok(D.npcs.npcs.find(x => x.id === r.giver && x.rescueGiver === r.id), r.id + ' noble giver');
   for (const t of [r.rumor, r.brief, ...(r.thanks || []), ...(r.intro || [])]) assert.doesNotMatch(t || '', /[–—]/, 'no dashes');
-  if (r.return) { assert.ok(G.weaponDef(r.return.weapon)?.unique && G.gearDef(r.return.gear)?.unique, r.id + ' unique royal rewards'); }
+  if (r.return && r.return.weapon) { assert.ok(G.weaponDef(r.return.weapon)?.unique && G.gearDef(r.return.gear)?.unique, r.id + ' unique royal rewards'); }
   assert.ok((D.sprites.people[r.hostage].age ?? 30) >= 20, 'hostages are adults');
 }
 for (const id of R.boards) assert.ok(D.biz.shops[id], id + ' is a shop');

@@ -513,7 +513,8 @@ function renderFollowers() {
     h += `<p class="fmeta">Days together: <b>${d.actual}</b> · kinship ${d.kin}/${F.kinship.from} · romance ${d.rom}/${F.romance.from}${bonus ? ` · morning XP +${bonus}%` : ''}${(def.weapons || []).length > 1 ? ` · wielding <b>${esc(G.followerWeapon(def.id).name)}</b> (${G.followerWeapon(def.id).ranged ? 'ranged' : 'close up'})` : ''}</p>`;
     h += '<div class="btns">';
     h += act ? `<button class="ghost" disabled>In your party</button>` : `<button class="primary" data-a="join" data-id="${def.id}" ${why ? 'disabled' : ''}>Join Party</button>`;
-    h += `<select class="r-input" data-dest="${def.id}" aria-label="Property for ${esc(n.name)}" ${act ? '' : 'disabled'}>${dests.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button class="ghost" data-a="send" data-id="${def.id}" ${act ? '' : 'disabled'}>Send to Property</button>`;
+    h += `<select class="r-input" data-dest="${def.id}" aria-label="Property for ${esc(n.name)}" ${act ? '' : 'disabled'}>${dests.filter(x => !x.only || x.only === def.id).map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button class="ghost" data-a="send" data-id="${def.id}" ${act ? '' : 'disabled'}>Send to Property</button>`;
+    if (def.id === 'annastasia') h += `<button class="ghost" data-a="outfit" data-id="${def.id}">Outfit: ${esc((G.annaOutfits().find(o => o.id === S.anna.outfit) || {}).name || 'Blue gown')}</button>`;
     if ((def.weapons || []).length > 1) { const nw = G.followerWeapons(def.id).find(x => x.id !== G.followerWeapon(def.id).id); h += `<button class="ghost" data-a="wswitch" data-id="${def.id}" ${act ? '' : 'disabled'}>Switch to ${esc(nw?.name || 'other')}</button>`; }
     h += `<button class="ghost" data-a="talk" data-id="${def.id}" ${act && G.followerTalk() !== 'never' ? '' : 'disabled'}>Talk</button><button class="ghost" data-a="dance" data-id="${def.id}" ${act ? '' : 'disabled'}>Dance</button><button class="ghost" data-a="pack" data-id="${def.id}" ${act ? '' : 'disabled'}>Pack and trade</button><button class="ghost" data-a="book" data-id="${def.id}">MarkBook</button></div>`;
     if (!act && why && !wait) h += `<p class="note">${esc(why)}</p>`;
@@ -561,6 +562,7 @@ function bindFollowers(body) {
       toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); return; }
     if (a === 'join') { if (G.joinParty(id)) toast(G.followerDef(id).join, 'good'); }
     else if (a === 'send') { const dest = body.querySelector(`[data-dest="${id}"]`).value; G.sendToProperty(id, dest); toast(`${name} will wait outside. Join Party when you are back.`); }
+    else if (a === 'outfit') { const L = G.annaOutfits(), i = L.findIndex(o => o.id === G.S.anna.outfit); G.setAnnaOutfit(L[(i + 1) % L.length].id); toast(`Annastasia changes into the ${L[(i + 1) % L.length].name.toLowerCase()}.`, 'good'); renderSheet(); return; }
     else if (a === 'wswitch') { const w = G.switchFollowerWeapon(id); if (w) toast(`${name} switches to the ${w.name}.`, 'good'); renderSheet(); return; }
     else if (a === 'dance') { const why = UI.handlers.onDance(id); if (why) toast(why); else closeSheet(); }
     else if (a === 'talk') { const l = G.followerChat(id); toast(l ? `${name}: ${l}` : `${name} has nothing to say.`, ''); return; }
@@ -939,17 +941,19 @@ function renderFarm() {
   const opts = C0.groups.map(g => `<optgroup label="${esc(g.label)}">${C0.crops.filter(c => c.group === g.id).map(c => `<option value="${c.id}">${esc(c.name)} · ${c.seed}g · ${c.days}d${c.regrow ? ' · regrows' : ''}</option>`).join('')}</optgroup>`).join('');
   const byPlot = {}; rows.forEach(r => (byPlot[r.plot] ||= []).push(r));
   const ready = rows.filter(r => G.bedReady(r.bed)).length;
-  return `<p>Farming level ${G.skillLevel('farming')}. Seeds cost gold and grow by the day. Fruit keeps giving after the first harvest.</p><div class="btns"><button class="primary" data-f="all" ${ready ? '' : 'disabled'}>Harvest all ready (${ready})</button></div>` +
+  return `<p>Farming level ${G.skillLevel('farming')}. Seeds cost gold and grow by the day. Fruit keeps giving after the first harvest.</p><div class="btns"><button class="primary" data-f="all" ${ready ? '' : 'disabled'}>Harvest all ready (${ready})</button><button class="ghost" data-f="waterall">Water every bed</button></div><p class="note">Watering a bed grows it a day closer, once a day per bed.${G.hasBloom() ? ' Your Bloom spell (Jon\'s thumb drive) does it for every bed at once.' : ' Hale Pruitt in Applewick has a spell that does it for the whole plot.'}</p>` +
     Object.entries(byPlot).map(([plot, list]) => `<h3 class="section">${esc(G.plotDef(plot)?.name || plot)}</h3><ul class="list">${list.map(({ i, bed }) => {
       if (!bed) return `<li class="row"><span class="grow"><b>Bed ${i + 1}</b><small>Empty</small></span><select class="r-input" data-sel="${plot}:${i}" aria-label="Crop for bed ${i + 1}">${opts}</select><button data-f="plant" data-plot="${plot}" data-i="${i}">Plant</button></li>`;
       const c = G.cropDef(bed.crop), ok = G.bedReady(bed), left = G.bedDaysLeft(bed), pct = Math.round(100 * (1 - left / c.days));
-      return `<li class="row">${ico(G.item(c.id))}<span class="grow"><b>${esc(c.name)}</b><small>${ok ? 'Ready to harvest' : `${left} day${left === 1 ? '' : 's'} to go`}</small><div class="meter"><i style="width:${pct}%;background:#7fbf5a"></i></div></span>${ok ? `<button class="primary" data-f="harvest" data-plot="${plot}" data-i="${i}">Harvest</button>` : ''}</li>`; }).join('')}</ul>`).join('');
+      return `<li class="row">${ico(G.item(c.id))}<span class="grow"><b>${esc(c.name)}</b><small>${ok ? 'Ready to harvest' : `${left} day${left === 1 ? '' : 's'} to go`}</small><div class="meter"><i style="width:${pct}%;background:#7fbf5a"></i></div></span>${ok ? `<button class="primary" data-f="harvest" data-plot="${plot}" data-i="${i}">Harvest</button>` : `<button class="ghost" data-f="water" data-plot="${plot}" data-i="${i}" ${bed.wetDay === S.time.day ? 'disabled' : ''}>${bed.wetDay === S.time.day ? 'Watered' : 'Water'}</button>`}</li>`; }).join('')}</ul>`).join('');
 }
 function bindFarm(body) {
   body.onclick = e => {
     const b = e.target.closest('[data-f]'); if (!b) return; let r;
     if (b.dataset.f === 'plant') { const sel = body.querySelector(`[data-sel="${b.dataset.plot}:${b.dataset.i}"]`); r = G.plant(b.dataset.plot, +b.dataset.i, sel.value); }
     else if (b.dataset.f === 'harvest') r = G.harvest(b.dataset.plot, +b.dataset.i);
+    else if (b.dataset.f === 'water') r = G.waterBed(b.dataset.plot, +b.dataset.i);
+    else if (b.dataset.f === 'waterall') { const n = G.waterAll(); r = { ok: !!n, msg: n ? `Watered ${n} bed${n === 1 ? '' : 's'}.` : 'Nothing needs water.' }; }
     else { const got = G.harvestAll(), t = Object.entries(got).map(([k, n]) => `${n} ${G.item(k).name}`).join(', '); r = { ok: !!t, msg: t ? 'Harvested ' + t : 'Nothing is ready.' }; }
     toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet();
   };
@@ -1130,7 +1134,7 @@ export function openShop(kind) {
           <button data-sell="${id}" data-n="1" ${n ? '' : 'disabled'}>Sell 1</button><button data-sell="${id}" data-n="all" ${n ? '' : 'disabled'}>All</button></li>`;
       }).join('');
       const rel = G.innOffers(kind).map(o => `<li class="row"><span class="grow"><b>${o.name}</b><small>${o.price} gold · ${o.blurb}</small></span><button data-offer="${o.item}" ${G.S.gold >= o.price ? '' : 'disabled'}>Buy</button></li>`).join('');
-      const buyRows = cfg.sells.map(o => `<li class="row"><span class="grow"><b>${o.name}</b><small>${o.price} gold</small></span><button data-buy="${o.id}" ${G.S.gold >= o.price ? '' : 'disabled'}>Buy</button></li>`).join('');
+      const buyRows = cfg.sells.map(o => `<li class="row"><span class="grow"><b>${o.name}</b><small>${G.deal(o.price)} gold${G.deal(o.price) < o.price ? ' (Valcrest discount)' : ''}</small></span><button data-buy="${o.id}" ${G.S.gold >= G.deal(o.price) ? '' : 'disabled'}>Buy</button></li>`).join('');
       return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>${cfg.buys.length ? `<h3 class="section">Sell</h3><ul class="list">${sellRows}</ul>` : ''}${rel ? `<h3 class="section">Gifts for your companions</h3><ul class="list">${rel}</ul>` : ''}${cfg.sells.length ? `<h3 class="section">Buy</h3><ul class="list">${buyRows}</ul>` : ''}
         ${cfg.buys.length ? `<p style="margin-top:12px">Commerce level ${G.skillLevel('commerce')} adds ${3 * (G.skillLevel('commerce') - 1)}% to what you get.</p>` : ''}`;
     },
@@ -1140,14 +1144,14 @@ export function openShop(kind) {
       if (s) { const id = s.dataset.sell, n = s.dataset.n === 'all' ? G.S.inv[id] : 1; const g = G.sell(id, n); if (g) toast(`+${g} gold`, 'gold'); G.checkDeeds(); }
       if (bb) {
         const o = cfg.sells.find(x => x.id === bb.dataset.buy);
-        if (G.spend(o.price)) {
+        if (G.spend(G.deal(o.price))) {
           if (o.give) Object.entries(o.give).forEach(([k, n]) => G.give(k, n));
           if (o.heal) { G.S.hp = G.S.maxHp; toast('Fully healed', 'good'); }
           refreshHud(); renderSheet();
         }
       }
     },
-  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab()] : []), ...(G.RS().boards.includes(kind) ? [boardTab()] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab(kind)] : []), ...(G.RS().boards.includes(kind) ? [boardTab()] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
 }
 // A blacksmith: every guild weapon for coin, and a note on which guild it belongs to.
 export function openForge(id) {
@@ -1158,14 +1162,14 @@ export function openForge(id) {
       const S = G.S;
       const list = cfg.house ? G.houseWeapons(id) : G.weaponsOfTier('ok').filter(w => !w.shop);
       const rows = list.map(w => {
-        const price = w.price ?? w.shop?.price, own = S.weapons.includes(w.id), on = G.equippedWeapon().id === w.id, tc = cfg.house ? G.D.weapons.tiers[w.tier] : null;
+        const price = G.deal(w.price ?? w.shop?.price ?? 0, 'weapons'), own = S.weapons.includes(w.id), on = G.equippedWeapon().id === w.id, tc = cfg.house ? G.D.weapons.tiers[w.tier] : null;
         const btn = on ? '<span class="tag-planned">Wielded</span>' : own ? `<button data-equip="${w.id}">Equip</button>` : `<button data-buyw="${w.id}" ${S.gold >= price ? '' : 'disabled'}>${price} gold</button>`;
         const joined = S.guilds[w.guild] ? ' · you are a member' : '';
         return `<li class="row"><span class="dot" style="background:${w.color}"></span><span class="grow"><b>${esc(w.name)}</b><small>${cfg.house ? `<span style="color:${tc.color}">${esc(tc.label)}</span>` : esc(w.guildName)}${joined} · ${esc(weaponLine(w))}<br>${esc(w.blurb)}</small></span>${btn}</li>`;
       }).join('');
       const armor = G.D.gear.gear.filter(g => g.price && !g.crafted && !g.fashion).map(g => {
         const own = S.gearOwned.includes(g.id), on = S.gear[g.slot] === g.id;
-        const btn = on ? '<span class="tag-planned">Worn</span>' : own ? `<button data-wear="${g.id}">Wear</button>` : `<button data-buyg="${g.id}" ${S.gold >= g.price ? '' : 'disabled'}>${g.price} gold</button>`;
+        const btn = on ? '<span class="tag-planned">Worn</span>' : own ? `<button data-wear="${g.id}">Wear</button>` : `<button data-buyg="${g.id}" ${S.gold >= G.deal(g.price, 'weapons') ? '' : 'disabled'}>${G.deal(g.price, 'weapons')} gold</button>`;
         return `<li class="row"><span class="dot" style="background:${g.color}"></span><span class="grow"><b>${esc(g.name)}</b><small>${g.slot === 'mask' ? 'Mask · filters the spore air of the Gloomwild' : `Armor · blocks ${g.defense}% of damage`}</small></span>${btn}</li>`;
       }).join('');
       return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>${cfg.focus === 'armor' ? '' : `<h3 class="section">Weapons</h3><ul class="list">${rows}</ul>`}${cfg.focus === 'weapons' ? '' : `<h3 class="section">Armor</h3><ul class="list">${armor}</ul>`}<p class="note">Better weapons, armor and jewelry are found in chests and dropped by enemies. Spend buzzstones at Enhancements (${C.keyLabel(G.S.controls.keys.enhance)}). A guild's perk works only while you wield that guild's own weapon. Equip from here or from your Bag.</p>`;
@@ -1349,7 +1353,7 @@ export function openConstruction(tab) {
         const here = G.plotsHere(), all = G.D.land.plots.filter(p => !here.includes(p));
         const row = def => { const own = S().land.plots[def.id], why = G.plotWhy(def);
           return `<li class="row"><span class="grow"><b>${esc(def.name)}</b><small>${esc(def.size)} plot${def.damaged ? ' · damaged, restore only' : ''} · sold by ${esc(def.seller)}<br>${esc(def.blurb)}${own ? '' : why && why !== `Needs ${def.price} gold` ? `<br><i>${esc(why)}</i>` : ''}</small></span>
-            ${own ? '<span class="num">Yours</span>' : `<button data-buy="${def.id}" ${why ? 'disabled' : ''}>${def.price} gold</button>`}</li>`; };
+            ${own ? '<span class="num">Yours</span>' : def.grant ? '<span class="num">Prize</span>' : `<button data-buy="${def.id}" ${why ? 'disabled' : ''}>${G.deal(def.price, 'property')} gold</button>`}</li>`; };
         return `<p>${place() ? `You are in ${esc(place().name)}.` : 'You are out in the wilds. Plots are sold in town.'} Walk to a plot's stakes to see it. Construction level ${G.skillLevel('construction')}.</p>
           ${here.length ? `<h3 class="section">Here</h3><ul class="list">${here.map(row).join('')}</ul>` : '<p class="note">No plots for sale in this spot.</p>'}
           <h3 class="section">Elsewhere</h3><ul class="list">${all.map(row).join('')}</ul>
@@ -1704,9 +1708,9 @@ function bindRescueJobs(body) {
   const prev = body.onclick;
   body.onclick = e => { const b = e.target.closest('[data-rescue]'); if (b) { if (G.acceptRescue(b.dataset.rescue)) { toast(`Rescue job: ${G.rescueDef(b.dataset.rescue).title}`, 'gold big'); refreshQuest(); } return renderSheet(); } if (prev) prev(e); };
 }
-function rumorsTab() {
+function rumorsTab(inn) {
   return { id: 'rumors', label: 'Rumors', render: () => {
-    const open = G.secretRumors(), day = G.S.time.day, pick = open.length ? [open[day % open.length], open[(day + 3) % open.length]].filter((r, i, a) => a.findIndex(x => x.id === r.id) === i) : [], jobs = G.rescueOffers('inn');
+    const open = G.secretRumors(), day = G.S.time.day, pick = open.length ? [open[day % open.length], open[(day + 3) % open.length]].filter((r, i, a) => a.findIndex(x => x.id === r.id) === i) : [], jobs = G.rescueOffers('inn', undefined, inn);
     return `<p>Overheard at the bar. Nobody agrees on the details.</p>${jobs.length ? `<h3 class="section">Someone needs help</h3><ul class="list">${rescueRows(jobs)}</ul>` : ''}${pick.length ? `<ul class="list">${pick.map(r => `<li class="row"><span class="grow"><small>${esc(r.text)}</small></span></li>`).join('')}</ul>` : '<p class="empty">No rumors tonight.</p>'}`;
   }, bind: bindRescueJobs };
 }
@@ -1774,17 +1778,17 @@ export function openMansion() {
 }
 // The choice after a rescue: what do they become, and do you want the bond at its fullest
 export function openRescue(id) {
-  const r = G.rescueDef(id), n = G.npcInfo(r.hostage), K = G.EM().kingdoms || {}; let role = 'role', bond = '';
+  const r = G.rescueDef(id), n = G.npcInfo(r.hostage), K = G.EM().kingdoms || {}; let role = r.choices ? r.choices[0].id : 'role', bond = '';
   const done = () => { const res = G.resolveRescue(id, { role, bond: bond || null }); closeSheet(); toast(res.msg, res.ok ? 'gold big' : ''); refreshHud(); refreshQuest(); };
   openSheet(`${r.enslaved ? 'Freed' : 'Rescued'}: ${n.name}`, [{
     id: 'c', label: 'Choice',
     render: () => `<p>${esc(r.brief)} Reward: ${r.reward?.gold || 0} gold.${r.enslaved ? ' The bond is gone for good: nobody can keep or assign them as enslaved again.' : ''} What now for ${esc(n.name.split(' ')[0])}?</p>
-      <ul class="list"><li class="row"><span class="grow"><b>Offer a role</b><small>They join your household as a free, paid servant. Trust opens the way up: steward, follower, thane.</small></span><button data-role="role" class="${role === 'role' ? 'primary' : 'ghost'}">${role === 'role' ? 'Chosen' : 'Choose'}</button></li>
+      ${r.choices ? `<ul class="list">${r.choices.map(c => `<li class="row"><span class="grow"><b>${esc(c.name)}</b><small>${esc(c.text)}</small></span><button data-role="${c.id}" class="${role === c.id ? 'primary' : 'ghost'}">${role === c.id ? 'Chosen' : 'Choose'}</button></li>`).join('')}</ul><p><button data-go="1" class="primary">Done</button></p>` : `<ul class="list"><li class="row"><span class="grow"><b>Offer a role</b><small>They join your household as a free, paid servant. Trust opens the way up: steward, follower, thane.</small></span><button data-role="role" class="${role === 'role' ? 'primary' : 'ghost'}">${role === 'role' ? 'Chosen' : 'Choose'}</button></li>
       <li class="row"><span class="grow"><b>Send to safety</b><small>${r.enslaved ? `They go to ${esc(K.k2?.name || 'Lyceria')}, and your name rises there.` : 'They go home, safe.'}</small></span><button data-role="safety" class="${role === 'safety' ? 'primary' : 'ghost'}">${role === 'safety' ? 'Chosen' : 'Choose'}</button></li>
       ${G.mansionOwned() && (G.S.mansion.guests || 0) < (G.MN().guestMax || 12) ? `<li class="row"><span class="grow"><b>Shelter at the Silver Mansion</b><small>A bed in your and Nissa's mansion on the king's road (${G.S.mansion.guests || 0} sheltered so far).${r.enslaved ? ' Your name rises in Lyceria too.' : ''}</small></span><button data-role="mansion" class="${role === 'mansion' ? 'primary' : 'ghost'}">${role === 'mansion' ? 'Chosen' : 'Choose'}</button></li>` : ''}
       ${r.return ? `<li class="row"><span class="grow"><b>Return to their family</b><small>${esc(r.return.text)}</small></span><button data-role="return" class="${role === 'return' ? 'primary' : 'ghost'}">${role === 'return' ? 'Chosen' : 'Choose'}</button></li>` : ''}</ul>
       ${r.enslaved ? '<p class="note">Kinship and romance come with Trust, in time, never as a reward for a rescue.</p>' : `<h3 class="section">Bond (optional)</h3><p><button data-bond="" class="${!bond ? 'primary' : 'ghost'}">Leave it</button> <button data-bond="kinship" class="${bond === 'kinship' ? 'primary' : 'ghost'}">Max out kinship</button> <button data-bond="romance" class="${bond === 'romance' ? 'primary' : 'ghost'}">Max out romance</button></p>`}
-      <p><button data-go="1" class="primary">Done</button></p>`,
+      <p><button data-go="1" class="primary">Done</button></p>`}`,
     bind: body => body.onclick = e => { const a = e.target.closest('[data-role]'), b = e.target.closest('[data-bond]'), g = e.target.closest('[data-go]');
       if (a) { role = a.dataset.role; renderSheet(); } if (b) { bond = b.dataset.bond; renderSheet(); } if (g) done(); },
   }]);

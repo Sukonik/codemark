@@ -36,7 +36,7 @@ export function registerPerson(scene, id, recipe, px = 96) {
 
 export function registerPeople(scene, data) {
   const out = {};
-  for (const [id, recipe] of Object.entries(data?.people || {})) { const k = registerPerson(scene, id, recipe, data.px || 96); if (k) out[id] = k; }
+  for (const [id, recipe] of Object.entries({ ...(data?.people || {}), ...(data?.outfits || {}) })) { const k = registerPerson(scene, id, recipe, data.px || 96); if (k) out[id] = k; }
   return out;
 }
 

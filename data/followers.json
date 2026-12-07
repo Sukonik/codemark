@@ -36,7 +36,8 @@
    "blurb": "Seals Romance. Only for someone you mean it with.",
    "where": [
     "cairn_inn",
-    "cairn_dorm"
+    "cairn_dorm",
+    "windfall_inn"
    ]
   },
   {
@@ -726,6 +727,117 @@
      "You scare people. They tip better, probably.",
      "Whatever you pick, I have your back. That is the family rule."
     ]
+   }
+  },
+  {
+   "id": "annastasia",
+   "role": "advice",
+   "roleLabel": "Royal envoy",
+   "rescue": "rebel_princess",
+   "royal": true,
+   "join": "Fine. Someone has to keep you from overpaying for things.",
+   "advice": [
+    {
+     "on": "plots",
+     "text": "Never pay the first price for land. Say my name and ask again."
+    },
+    {
+     "on": "place",
+     "place": "kingsreach",
+     "text": "Home, and quieter than I remember. Father will want to see us."
+    }
+   ],
+   "buffName": "Valcrest Name",
+   "buffText": "A permanent discount on goods, weapons and land, because of her name. She changes outfits from the Followers menu",
+   "talk": {
+    "join": [
+     "Do not curtsy. Nobody curtsies in the forest.",
+     "I cannot be your servant, steward or thane. Status forbids it. I will be your friend, which is worse for you.",
+     "Haggle first, then flatter, then pay. It works every time.",
+     "My father is very silly about me. Ignore him when he is not looking.",
+     "If a shopkeeper squints at you, say my name. Quietly. They remember it loudly.",
+     "I have never been this far from a ballroom. It is wonderful and the shoes are wrong.",
+     "Blonde, blue-eyed and in a ditch. Not the story I would have written.",
+     "Whatever happens, I would rather be here than politely safe at home."
+    ],
+    "kinship": [
+     "You are the first person who asked me what I wanted.",
+     "If anyone says the Valcrest name in a shop, smile and nod. It saves coin.",
+     "Friends are better than courtiers. They do not bow. They tell me when I am wrong.",
+     "I would take a rebel's rope for you again. Maybe with better boots."
+    ],
+    "romance": [
+     "I could get used to your company. Do not tell my father.",
+     "Walk beside me. Properly. That is a royal order.",
+     "I used to think a crown was a weight. Next to you it is only a hat.",
+     "Careful with that look. I might frame it.",
+     "If you ask my father for anything, ask him for the hat.",
+     "I am twenty and I know exactly who I want beside me. That is the whole speech."
+    ],
+    "later": {
+     "any": [
+      "Funny how a rescue turns into a habit.",
+      "I still keep the name quiet. It works harder that way."
+     ],
+     "kinship": [
+      "Friends are better than courtiers."
+     ],
+     "romance": [
+      "If Father asks, I was very dignified about all of this."
+     ]
+    }
+   }
+  },
+  {
+   "id": "brynjolf",
+   "role": "combat",
+   "roleLabel": "Smith and fighter",
+   "rescue": "viking_smith",
+   "weapon": "hammer",
+   "hit": 5,
+   "everyMs": 1400,
+   "gifts": true,
+   "join": "A smith should see the world. Mind the sparks.",
+   "advice": [],
+   "buffName": "Ashbeard Forge",
+   "buffText": "A hammer in a fight, and every few days he forges you something good. His skill is weapons, so he is never a servant or steward",
+   "talk": {
+    "join": [
+     "My skill is weapons. Serving tea is not my skill. Do not ask.",
+     "The vikings wanted an armory. I gave them dull axes and sharp opinions.",
+     "A good edge starts with a good fire.",
+     "I am working on something for you. No, I will not say what.",
+     "Smell that? Wood smoke. We are near a forge.",
+     "Beards are an investment. This one is paying off.",
+     "Nobody ever thanks the smith. Do not start. I will get suspicious.",
+     "Show me a rusty blade and I will show you a bad week."
+    ],
+    "kinship": [
+     "You pulled me out of a longship and I will not forget it.",
+     "Come by any forge. I will tell you what you are doing wrong.",
+     "I made you something small. Check your pack. Do not thank me.",
+     "Friends get the good steel."
+    ],
+    "romance": [
+     "Careful. I get sentimental near hot metal.",
+     "A steady hand, a warm fire, and you. That is plenty.",
+     "I have forged many things. This is the first time I wanted to give one away.",
+     "When it cools we will talk. Right now I am a little hot.",
+     "If I go quiet, it means I am happy.",
+     "Stay. The anvil is loud and you are the only quiet in it."
+    ],
+    "later": {
+     "any": [
+      "Forge, road, repeat. Suits me.",
+      "I hear the vikings still hunt for me. Let them come."
+     ],
+     "kinship": [
+      "Friends get the good steel."
+     ],
+     "romance": [
+      "If I go quiet, it means I am happy."
+     ]
+    }
    }
   }
  ],

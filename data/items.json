@@ -869,6 +869,22 @@
      "minutes": 30
     }
    }
+  },
+  {
+   "id": "jons_thumb_drive",
+   "name": "Jon's Thumb Drive 12",
+   "value": 0,
+   "color": "#6ad0e8",
+   "quest": true,
+   "blurb": "A USB-C thumb drive copied with Jon Saphir's help. It carries a white magic spell that makes crops grow. Use it to learn Bloom."
+  },
+  {
+   "id": "gold_mansion_key",
+   "name": "Gold Mansion Key",
+   "value": 0,
+   "color": "#e8c24a",
+   "quest": true,
+   "blurb": "King Aldric's key to the Gold Mansion on the Orchard Road."
   }
  ],
  "fishing": {
@@ -2119,6 +2135,93 @@
    "damage": 4,
    "speed": 50,
    "xp": 70,
+   "aggro": 200,
+   "hitMs": 1200,
+   "rescue": true,
+   "drops": {
+    "every": 3,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 50
+     },
+     {
+      "kind": "epic",
+      "w": 45
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "rebel": {
+   "name": "Rebel Raider",
+   "sprite": "bandit",
+   "tier": "epic",
+   "hp": 20,
+   "damage": 4,
+   "speed": 52,
+   "xp": 60,
+   "aggro": 200,
+   "hitMs": 1200,
+   "rescue": true,
+   "drops": {
+    "every": 3,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 50
+     },
+     {
+      "kind": "epic",
+      "w": 45
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "cossack": {
+   "name": "Cossack Rider",
+   "sprite": "hireling",
+   "tier": "epic",
+   "hp": 24,
+   "damage": 5,
+   "speed": 54,
+   "xp": 80,
+   "aggro": 200,
+   "hitMs": 1200,
+   "rescue": true,
+   "drops": {
+    "every": 3,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 50
+     },
+     {
+      "kind": "epic",
+      "w": 45
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "viking": {
+   "name": "Viking Reaver",
+   "sprite": "hireling",
+   "tier": "epic",
+   "hp": 28,
+   "damage": 5,
+   "speed": 50,
+   "xp": 90,
    "aggro": 200,
    "hitMs": 1200,
    "rescue": true,

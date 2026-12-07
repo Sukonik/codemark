@@ -99,6 +99,8 @@ function defaults() {
     tidelove: { promised: false, gifts: [], cass: 0 },
     mansion: { stage: 0, path: null, funds: 0, guests: 0 },   // v0.16.3: Nissa's dream (0 untold, 1 told, 2 saving together, 3 bought) and people sheltered there   // v0.16.1: Nissa Tidelove's promise and the gifts you have had from her
     emancipation: { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 },   // v0.15.2: freed people, those sent to safety, and your name with Aldermark's nobles (k1), Lyceria (k2) and townsfolk
+    anna: { bonus: false, state: '', paid: false, mansion: false, gift4k: false, title: '', royal: false, outfit: 'annastasia' },   // v0.18.6: Annastasia Valcrest and King Aldric's gifts
+    smith: { last: 0, say: '', weapon: '' },   // v0.18.6: Brynjolf's gifts
     rescues: {},   // v0.15.1: S.rescues[id] = { state: 'active' | 'freed' | 'done', kills, negotiated, outcome, day }
     companions: { lumen: { show: true, distance: 'snug', talk: 'often' }, salt_knight: { show: true, distance: 'snug', talk: 'often' } },   // v0.14.5 Companions menu
     dungeons: { cleared: {}, day: {}, entered: {} },   // v0.14.1: boss dungeons (cleared[bossId] = true, day[bossId] = day it fell)
@@ -300,6 +302,7 @@ export function recruitWhy(id) {             // why this person cannot join righ
   const f = followerDef(id), n = npcInfo(id);
   if (!followersOn()) return 'Followers is switched off in AddOns';
   if (!f || !n) return 'Not a follower';
+  if (f.rescue && S.rescues?.[f.rescue]?.state !== 'done') return 'Free them first';   // v0.18.6
   if (!S.markbook.met[id]) return 'You have not met them yet';
   if (f.guild && !S.guilds[f.guild]) return `Join the ${guildDef(f.guild)?.name || 'guild'} first`;   // v0.14.6: guild people follow once you are a member; no trial or quest gate
   if (f.promise && !S.tidelove?.promised) return 'Promise to help free captives first (talk to her at the Gateway)';   // v0.16.1
@@ -311,6 +314,7 @@ export function recruitWhy(id) {             // why this person cannot join righ
 export function joinParty(id) {
   if (recruitWhy(id)) return false;
   S.followers.party.push(id); delete S.followers.waiting[id]; rel(id);
+  if (id === 'annastasia') { S.anna.bonus = true; S.anna.state = 'follower'; }   // v0.18.6: her name works for you from now on
   logEvent(`${npcInfo(id).name} joined you`); emit('followers'); autosave(); return true;
 }
 // Destinations for Send to Property: your Hall in Emberwell, and any finished building on your land.
@@ -319,6 +323,7 @@ export function destinations() {
   for (const [pid, p] of Object.entries(S.land.plots)) {
     const def = plotDef(pid); if (def && p.done) out.push({ id: pid, name: `${def.name} (${blueprint(p.bp)?.name || 'building'})`, x: def.rect[0] + Math.floor(def.rect[2] / 2), y: def.rect[1] + def.rect[3] });
   }
+  if (S.anna?.state && AW().court) out.push(AW().court);   // v0.18.6: Annastasia can wait at her father's court
   return out;
 }
 export function sendToProperty(id, destId) {
@@ -686,7 +691,7 @@ export function giveWeapon(id, how = 'found') {
 }
 export function buyWeapon(id) {
   const w = weaponDef(id);
-  const price = w?.price ?? w?.shop?.price;
+  const price = deal(w?.price ?? w?.shop?.price ?? 0, 'weapons');   // v0.18.6: Annastasia's name
   if (!w || !price) return { ok: false, msg: 'No such weapon.' };
   if (S.weapons.includes(id)) return { ok: false, msg: 'You already own it.' };
   if (S.gold < price) return { ok: false, msg: `Needs ${price} gold.` };
@@ -766,8 +771,9 @@ export function giveGear(id) {
 export function buyGear(id) {
   const g = gearDef(id); if (!g?.price) return { ok: false, msg: 'Not for sale.' };
   if (S.gearOwned.includes(id)) return { ok: false, msg: 'You already own it.' };
-  if (S.gold < g.price) return { ok: false, msg: `Needs ${g.price} gold.` };
-  S.gold -= g.price; giveGear(id); return { ok: true, msg: `You bought the ${g.name}.` };
+  const gp = deal(g.price, 'weapons');
+  if (S.gold < gp) return { ok: false, msg: `Needs ${gp} gold.` };
+  S.gold -= gp; giveGear(id); return { ok: true, msg: `You bought the ${g.name}.` };
 }
 export function equipGear(id, into) {
   const g = id && gearDef(id); if (!g || !S.gearOwned.includes(id)) return false;
@@ -887,18 +893,19 @@ export function rollKillDrop(enemyId, rnd = Math.random) {
 }
 export function plotWhy(def) {   // why this plot can't be bought right now, or '' when it can
   if (S.land.plots[def.id]) return 'Already yours';
+  if (def.grant) return 'Not for sale. It is a gift or a prize';   // v0.18.6
   if (placeNow() !== def.place) return 'Be in ' + (D.world.places.find(p => p.id === def.place)?.name || 'town') + ' to buy this';
   if (def.requires?.flag && !S.flags[def.requires.flag]) return def.requires.hint || 'Needs a permit';
   if (def.requires?.standing && standing() < def.requires.standing) return def.requires.hint || `Needs ${def.requires.standing} standing in Aldermark`;
-  if (S.gold < def.price) return `Needs ${def.price} gold`;
+  if (S.gold < deal(def.price, 'property')) return `Needs ${deal(def.price, 'property')} gold`;
   return '';
 }
 export function buyPlot(id) {
   const def = plotDef(id); if (!S || !def || plotWhy(def)) return false;
-  S.gold -= def.price;
+  const cost = deal(def.price, 'property'); S.gold -= cost;
   S.land.plots[id] = { since: S.time.day, bp: null, stage: 0, done: false, damaged: !!def.damaged };
   if (def.prebuilt) { const bp = blueprint(def.prebuilt); S.land.plots[id] = { ...S.land.plots[id], bp: def.prebuilt, stage: bp.stages.length, done: true }; }   // v0.16.3: the Silver Mansion comes built
-  logEvent(`Bought ${def.name} for ${def.price} gold`);
+  logEvent(`Bought ${def.name} for ${cost} gold`);
   if (blueprint(def.prebuilt)?.castle) castleGift();
   emit('gold'); emit('land'); checkDeeds(); autosave(); return true;
 }
@@ -1334,7 +1341,7 @@ export const rescueDef = id => RS().rescues.find(r => r.id === id);
 export const rescueState = id => S.rescues?.[id] || null;
 export const captorTotal = id => (rescueDef(id)?.captors || []).reduce((a, c) => a + c.n, 0);
 export const captorsLeft = id => { const st = rescueState(id); return !st || st.negotiated ? 0 : Math.max(0, captorTotal(id) - (st.kills || 0)); };
-export const rescueOffers = (source, where) => RS().rescues.filter(r => r.source === source && !S.rescues[r.id] && (!r.giver || r.giver === where));
+export const rescueOffers = (source, where, at) => RS().rescues.filter(r => r.source === source && !S.rescues[r.id] && (!r.giver || r.giver === where) && (!r.at || r.at === at));   // v0.18.6: some jobs are posted at one inn only
 export function acceptRescue(id) {
   const r = rescueDef(id); if (!r || S.rescues[id]) return false;
   S.rescues[id] = { state: 'active', kills: 0, negotiated: false, day: S.time.day };
@@ -1371,7 +1378,10 @@ export function resolveRescue(id, { role = 'role', bond = null } = {}) {
   let msg = '';
   S.gold += r.reward?.gold || 0; S.stats.earned += r.reward?.gold || 0;
   if (r.enslaved) { (S.emancipation ||= { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 }).freed++; addStanding(E.free); }   // the bond is gone for good
-  if (role === 'return' && r.return) {
+  if (r.standing) addStanding(r.standing);   // v0.18.6: Lyceria remembers who brought its people home
+  if (r.flag) { S.flags[r.flag] = true; for (const d of D.land?.plots || []) if (d.grant === r.flag && !S.land.plots[d.id]) grantPlot(d.id); }
+  if (r.choices) { msg = resolveChoice(r, st, n, role); }
+  else if (role === 'return' && r.return) {
     S.gold += r.return.gold; S.stats.earned += r.return.gold; const got = [];
     if (r.return.weapon && giveWeapon(r.return.weapon, 'quest')) got.push(weaponDef(r.return.weapon)?.name);
     if (r.return.gear) { giveGear(r.return.gear); got.push(gearDef(r.return.gear)?.name); }
@@ -1447,6 +1457,7 @@ function dawn() {
   followerDawn();
   stallIncome();
   lodgeGives();
+  smithDawn();
   householdGives();
   dogHomeGives();
   investIncome();
@@ -1951,8 +1962,8 @@ export function beds() {
   for (const plot of Object.keys(S.land.plots)) { const row = (S.farm.beds[plot] ||= []); while (row.length < n) row.push(null); row.length = Math.max(row.length, n); row.forEach((b, i) => out.push({ plot, i, bed: b })); }
   return out;
 }
-export const bedReady = b => !!b && S.time.day - b.day >= cropDef(b.crop).days;
-export const bedDaysLeft = b => b ? Math.max(0, cropDef(b.crop).days - (S.time.day - b.day)) : 0;
+export const bedReady = b => !!b && S.time.day - b.day + (b.bonus || 0) >= cropDef(b.crop).days;   // v0.18.6: watering and Bloom add days
+export const bedDaysLeft = b => b ? Math.max(0, cropDef(b.crop).days - (S.time.day - b.day) - (b.bonus || 0)) : 0;
 export function plant(plot, i, id) {
   beds();   // make sure every owned plot has its beds
   const c = cropDef(id), row = S.farm.beds[plot];
@@ -1966,7 +1977,7 @@ export function harvest(plot, i) {
   const c = cropDef(b.crop); if (!bedReady(b)) return { ok: false, msg: `${c.name} needs ${bedDaysLeft(b)} more day${bedDaysLeft(b) === 1 ? '' : 's'}.` };
   const n = c.yield[0] + Math.floor(Math.random() * (c.yield[1] - c.yield[0] + 1));
   give(c.id, n); addXp('farming', 2 + Math.round(c.days / 3));
-  if (c.regrow) b.day = S.time.day - c.days + c.regrow; else row[i] = null;     // fruit comes back; the rest is cleared
+  if (c.regrow) { b.day = S.time.day - c.days + c.regrow; b.bonus = 0; } else row[i] = null;     // fruit comes back; the rest is cleared
   S.stats.harvested = (S.stats.harvested || 0) + n; logEvent(`Harvested ${n} ${c.name.toLowerCase()}`); autosave(); emit('farm'); return { ok: true, n, id: c.id, msg: `+${n} ${c.name}` };
 }
 export function harvestAll() { let got = {}; for (const { plot, i, bed } of beds()) if (bedReady(bed)) { const r = harvest(plot, i); if (r.ok) got[r.id] = (got[r.id] || 0) + r.n; } return got; }
@@ -2149,7 +2160,7 @@ export function dogHomeGives() {
   const t = g * list.length; S.gold += t; S.stats.earned += t; emit('gold'); logEvent(`Your guard dogs earned ${t} gold for your houses`);
 }
 export const spouse = () => S.wedding?.spouse || null;
-export const dukeTitle = () => S.wedding?.spouse && S.flags?.duke ? (CS().wedding?.title?.[S.look?.gender === 'female' ? 'female' : 'male'] || 'Duke') : '';
+export const dukeTitle = () => S.anna?.title ? titleName(S.anna.title) : S.wedding?.spouse && S.flags?.duke ? (CS().wedding?.title?.[S.look?.gender === 'female' ? 'female' : 'male'] || 'Duke') : '';
 export function marry(id) {
   if (spouse() || bondKind(id) !== 'romance') return false;
   S.wedding = { spouse: id, day: S.time.day };
@@ -2187,3 +2198,87 @@ export const mealStat = kind => { const m = mealNow(); return m && m.kind === ki
 export const mealLeft = () => { const m = mealNow(); return m ? Math.max(1, Math.ceil(m.until - nowMin())) : 0; };
 export function startMeal(def) { S.meal = { kind: def.kind, amount: def.amount, until: nowMin() + def.minutes }; emit('meal'); return S.meal; }
 export const MEAL_LABEL = { might: 'more damage', guard: 'more damage blocked', swift: 'faster movement' };
+
+
+// ---------- v0.18.6: The Applewick Story (data/applewick.json, DRAFT): Jon's drive, Annastasia, King Aldric's gifts, Brynjolf ----------
+export const AW = () => D.applewick || {};
+export const titleName = id => { const t = AW().king?.titles?.[id]; return t ? t[S.look?.gender === 'female' ? 'female' : 'male'] : ''; };
+export function grantPlot(id) {   // a plot that is a gift or a prize: the bandit lodge, the Gold Mansion
+  const def = plotDef(id); if (!S || !def || S.land.plots[id]) return false;
+  const bp = def.prebuilt && blueprint(def.prebuilt);
+  S.land.plots[id] = { since: S.time.day, bp: def.prebuilt || null, stage: bp ? bp.stages.length : 0, done: !!bp, damaged: false };
+  logEvent(`${def.name} is yours`); emit('land'); checkDeeds(); autosave(); return true;
+}
+// price helpers: Annastasia's name and a royal title both take a little off
+export const annaDisc = kind => { const A = AW(), a = S?.anna || {}; return Math.min(0.5, (a.bonus ? A.discount?.[kind] || 0 : 0) + (a.royal ? A.king?.royalBonus?.[kind] || 0 : 0)); };
+export const deal = (price, kind = 'goods') => Math.max(1, Math.round(price * (1 - annaDisc(kind))));
+// farming: water a bed to grow it a day closer; Bloom (from Jon's thumb drive) waters every bed at once
+export function waterBed(plot, i) {
+  beds(); const b = S.farm.beds[plot]?.[i]; if (!b) return { ok: false, msg: 'Nothing planted.' };
+  if (bedReady(b)) return { ok: false, msg: 'Ready to pick.' };
+  if (b.wetDay === S.time.day) return { ok: false, msg: 'Already watered today.' };
+  b.wetDay = S.time.day; b.bonus = (b.bonus || 0) + (AW().drive?.water?.extraDays || 1); addXp('farming', AW().drive?.water?.xp || 1);
+  autosave(); emit('farm'); return { ok: true, msg: 'Watered. One day closer.' };
+}
+export function waterAll() { let n = 0; for (const { plot, i, bed } of beds()) if (bed && waterBed(plot, i).ok) n++; return n; }
+export const hasBloom = () => S.magic.known.includes(AW().drive?.spell);
+export function giveDrive() {   // Hale Pruitt hands over a copy of Jon's thumb drive and Bloom comes with it
+  const A = AW().drive; if (!A || S.inv[A.item] > 0 || hasBloom()) return false;
+  give(A.item, 1); if (!S.magic.entries.includes(A.spell)) S.magic.entries.push(A.spell); learnSpell(A.spell); logEvent(A.learn); emit('inv'); autosave(); return true;
+}
+// the choice after freeing Annastasia or Brynjolf
+function resolveChoice(r, st, n, role) {
+  const ok = r.choices.some(c => c.id === role); if (!ok) role = r.choices[r.choices.length - 1].id;
+  st.state = 'done'; st.day = S.time.day;
+  if (r.royal) {
+    const a = S.anna; a.state = 'court';
+    if (role === 'follow' && !recruitWhy(r.hostage)) { joinParty(r.hostage); st.outcome = 'follower'; return `${n.name} joins you. Her name will open doors.`; }
+    S.followers.waiting[r.hostage] = 'court'; st.outcome = 'court';
+    return role === 'follow' ? `${n.name} cannot travel with you right now, so she waits at her father's court. Ask her again later.` : `${n.name} goes home to Kingsreach. Speak to King Aldric.`;
+  }
+  if (r.hostage === AW().smith?.npc) {
+    if (role === 'thane' && S.gold >= (EM().titleCost || 400)) {
+      S.gold -= EM().titleCost || 400; S.crew.push({ id: 'c' + (S.stats.crewHired = (S.stats.crewHired || 0) + 1), cid: 'rescue:' + r.id, name: n.name, kind: 'thane', title: true, assigned: null, task: 'rest', npc: r.hostage, day: S.time.day, trust: EM().trust?.max ?? 100, days: EM().trust?.thaneDays ?? 30, home: null, disguise: false });
+      st.outcome = 'thane'; return `${n.name} swears as your thane. Give him a plot (Menu > People > Staff).`;
+    }
+    if (!recruitWhy(r.hostage)) { joinParty(r.hostage); st.outcome = 'follower'; return `${n.name} joins you with his hammer.`; }
+    st.outcome = 'follower'; S.followers.waiting[r.hostage] = 'home'; return `${n.name} will wait in your hall until there is room in the party.`;
+  }
+  return '';
+}
+// Brynjolf forges something good every few days while he is yours
+export function smithDawn() {
+  const A = AW().smith, sm = S.smith; if (!A || !sm) return;
+  const mine = S.rescues?.viking_smith?.state === 'done' && ['follower', 'thane'].includes(S.rescues.viking_smith.outcome);
+  if (!mine || S.time.day - (sm.last || 0) < A.everyDays) return;
+  sm.last = S.time.day;
+  const tier = Math.random() < A.superChance ? 'super' : 'epic', pool = [...wlist().values()].filter(w => w.tier === tier && !w.guild);
+  const fresh = pool.filter(w => !S.weapons.includes(w.id)), pick = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))]; if (!pick) return;
+  const r = giveWeapon(pick.id, 'quest'); sm.weapon = pick.name; sm.say = A.lines[Math.floor(Math.random() * A.lines.length)] + (r.dup ? ' ' + A.dupe.replace('{gold}', r.gold) : '');
+  logEvent(`Brynjolf forged the ${pick.name} for you`); emit('inv');
+}
+// King Aldric: what he has to say now ('' when nothing)
+export function kingStage() {
+  const a = S.anna, st = S.rescues?.rebel_princess; if (!a || st?.state !== 'done') return '';
+  if (!a.paid) return 'secret';
+  if (!a.mansion) return 'mansion';
+  if (a.bonus && !a.gift4k) return 'follower';
+  if (!a.royal && bondKind('annastasia') === 'romance') return 'royal';
+  return '';
+}
+export function kingPay() {   // the secret kept: 15,000 gold (and a duke's or duchess's title if you have none)
+  const K = AW().king, a = S.anna; if (a.paid) return false;
+  a.paid = true; S.gold += K.gold; S.stats.earned += K.gold;
+  if (!dukeTitle()) a.title = 'duke';
+  logEvent(`King Aldric paid ${K.gold} gold for Annastasia's rescue and your silence`); emit('gold'); emit('look'); autosave(); return true;
+}
+export function kingMansion(yes) {
+  const K = AW().king, a = S.anna; if (!yes || a.mansion) return false;
+  a.mansion = true; S.flags.goldMansion = true; S.gold += K.mansionGold; S.stats.earned += K.mansionGold; give('gold_mansion_key', 1); grantPlot('or_gold_mansion');
+  emit('gold'); emit('inv'); autosave(); return true;
+}
+export function kingFollowerGift() { const K = AW().king, a = S.anna; if (a.gift4k) return false; a.gift4k = true; S.gold += K.followerGold; S.stats.earned += K.followerGold; logEvent(`King Aldric gave ${K.followerGold} gold for Annastasia's keep`); emit('gold'); autosave(); return true; }
+export const royalChoices = () => AW().king?.royalChoices?.[S.look?.gender === 'female' ? 'female' : 'male'] || [];
+export function kingRoyal(id) { if (S.anna.royal || !royalChoices().includes(id)) return false; S.anna.title = id; S.anna.royal = true; logEvent(`King Aldric named House ${S.house} ${titleName(id)} of Aldermark`); emit('look'); emit('gold'); autosave(); return true; }
+export const annaOutfits = () => AW().outfits || [];
+export function setAnnaOutfit(id) { if (!annaOutfits().some(o => o.id === id)) return false; S.anna.outfit = id; emit('look'); emit('followers'); autosave(); return true; }

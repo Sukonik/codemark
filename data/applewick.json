@@ -1,0 +1,82 @@
+{
+ "_note": "DRAFT. v0.18.6 The Applewick Story. All names, lore, lines and numbers are proposed (DRAFT), not canon. Jon Saphir and Alex come from the Vibe Coder story (docs/lore/characters.json); Annastasia Valcrest is a proposed daughter of King Aldric Valcrest.",
+ "drive": {
+  "npc": "hale_pruitt",
+  "item": "jons_thumb_drive",
+  "spell": "white.bloom",
+  "intro": [
+   "Hale Pruitt: You are looking at the reason Applewick has more apples than sense. A man named Jon Saphir came through here a few years back, quiet fellow, midnight coat, glowing stitching down the sleeves.",
+   "Hale Pruitt: He never stayed. But he showed the farms a trick or two. Better rows, better water, a little tech that did the counting for us. Half the harvest on this road is his doing, and he asked for nothing.",
+   "Hale Pruitt: Before he left he gave the farmers a USB-C thumb drive, number twelve in a set. It carries a white magic spell that coaxes crops along. Plant, water, grow. I made a copy with his help, and I would like you to have it."
+  ],
+  "ask": "Take Jon's thumb drive?",
+  "yes": [
+   "Hale Pruitt: There. Plug it into anything that hums and it teaches the spell. It is called Bloom. Water your beds, then Bloom, and the whole plot grows a day closer.",
+   "Hale Pruitt: A word of warning. A man in a black coat came asking after that drive last spring. Pale gloves, polite, a purple glow behind his eyes. Said his name was Alex. I told him I had never heard of it."
+  ],
+  "no": "Hale Pruitt: Fair enough. It will keep. So will I.",
+  "later": ["Hale Pruitt: Water your beds each day and Bloom the plot. Jon would have wanted the work shared."],
+  "learn": "Learned Bloom of Saphir from Jon's thumb drive",
+  "water": {"extraDays": 1, "xp": 1}
+ },
+ "discount": {"goods": 0.1, "weapons": 0.1, "property": 0.2},
+ "king": {
+  "npc": "aldric",
+  "secret": [
+   "King Aldric Valcrest: You brought her back. I have a daughter, House {house}. Annastasia. Her mother runs the Windfall Inn, and no one in the kingdom knows. I would like it to stay that way.",
+   "King Aldric Valcrest: Rue Tallow has kept my secret for twenty years. Keep it with her, and you will have my thanks in coin."
+  ],
+  "paid": "King Aldric Valcrest: Fifteen thousand gold, for her rescue, her safe return and your silence. Spend it well.",
+  "paidToast": "15000 gold from King Aldric",
+  "gold": 15000,
+  "mansion": [
+   "King Aldric Valcrest: There is a mansion empty near Applewick, a gold-roofed house with its own fishing spring and hunting woods. I have the key. It is yours if you want it, and two thousand more besides."
+  ],
+  "mansionAsk": "Accept the Gold Mansion?",
+  "mansionYes": ["King Aldric Valcrest: Good. The Gold Mansion is yours. Do be kind to the neighbors."],
+  "mansionNo": ["King Aldric Valcrest: The offer stands. Come back when you want the key."],
+  "mansionGold": 2000,
+  "follower": [
+   "King Aldric Valcrest: I hear she travels with you. Then take this for her keep. Four thousand gold, and look after her.",
+   "Annastasia Valcrest: Father. You are being silly. In front of people."
+  ],
+  "followerGold": 4000,
+  "duke": [
+   "King Aldric Valcrest: One more thing. You have done the crown a great service. I name House {house} a {title} of Aldermark."
+  ],
+  "royal": [
+   "King Aldric Valcrest: Annastasia tells me, and I can see for myself, that you have given her the oath ring and your heart. I will not stand in the way. Name the title you would take."
+  ],
+  "royalAsk": "Which title will you take?",
+  "royalDone": [
+   "King Aldric Valcrest: Then it is done. House {house} is {title} of Aldermark. The crown will remember it, and so will the shops."
+  ],
+  "return": [
+   "King Aldric Valcrest: My daughter is home. I will not forget this.",
+   "Annastasia Valcrest: Come and find me when you want company. I would like to see more of the road."
+  ],
+  "titles": {
+   "duke": {"male": "Duke", "female": "Duchess"},
+   "prince": {"male": "Prince", "female": "Princess"},
+   "knight": {"male": "Knight", "female": "Knight"},
+   "lord": {"male": "Lord", "female": "Lord"},
+   "lady": {"male": "Lady", "female": "Lady"}
+  },
+  "royalChoices": {"male": ["prince", "knight", "lord"], "female": ["prince", "knight", "lady"]},
+  "royalBonus": {"goods": 0.05, "weapons": 0.05, "property": 0.1}
+ },
+ "court": {"id": "court", "name": "The Royal Court (Kingsreach)", "x": 102, "y": 269, "only": "annastasia"},
+ "outfits": [
+  {"id": "annastasia", "name": "Blue gown"},
+  {"id": "annastasia_violet", "name": "Violet gown"},
+  {"id": "annastasia_rose", "name": "Rose gown"},
+  {"id": "annastasia_green", "name": "Green riding robe"}
+ ],
+ "smith": {
+  "npc": "brynjolf",
+  "everyDays": 4,
+  "superChance": 0.25,
+  "lines": ["Brynjolf Ashbeard: Made this on the road. Do not drop it in a river.", "Brynjolf Ashbeard: A little something off the anvil. Mind the edge.", "Brynjolf Ashbeard: I got bored. Here, a present."],
+  "dupe": "A duplicate weapon, sold for {gold} gold."
+ }
+}
