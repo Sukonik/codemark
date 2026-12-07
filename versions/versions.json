@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.20.3.2",
+   "name": "Story and Related Followers",
+   "date": "2026-12-07",
+   "commit": "9670699",
+   "summary": "A Story page that recalls where the tale stands, and the new guild leaders as followers.",
+   "highlights": [
+    "Menu > Quests > Story recalls our story so far: eleven chapters from The Mark Remembers to the Black Seal, each remembered or still ahead, with a hint for the ones you have not reached. DRAFT",
+    "Your followers add a line about the story when they are in your party",
+    "Valeria Stormcrest (Silver Edge, sword), Odessa Moreau (Quiet Knives, dagger), Saffi Morad (Lantern Exchange, trade tips) and Gwen Barleycote (Brewers' Hall, brewing tips) can now join you once you are in their guild. No quest gates them",
+    "Each new follower has eight join lines, kinship and romance talk, and later chatter, like the older ones. Zainab Qadir keeps her Hawkline gate from v0.20.3.1"
+   ],
+   "screenshots": [
+    "desktop-story.jpg",
+    "desktop-followers.jpg",
+    "phone-story.jpg"
+   ]
+  },
+  {
    "version": "v0.20.3.1",
    "name": "Guilds and Combat Guilds 2",
    "date": "2026-12-07",

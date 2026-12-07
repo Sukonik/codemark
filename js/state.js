@@ -2486,3 +2486,18 @@ export function baseTake(id) {          // pick up the bounty on a base, from a 
 export const baseOffers = (where, key = 'tell') => BS().bases.filter(b => (b[key] || []).includes(where) && baseUp(b.id) && !S.bases?.[b.id]?.taken);
 export const baseNews = where => BS().bases.filter(b => (b.tell || []).includes(where) && S.bases?.[b.id]?.cleared && baseUp(b.id) === false && S.time.day - (S.bases[b.id].last || 0) <= 5).map(b => `${b.name} has gone quiet since someone cleared it out.`);
 export const basesTaken = () => BS().bases.filter(b => S.bases?.[b.id]?.taken && baseUp(b.id));
+
+
+// ---------- v0.20.3.2: the story so far (data/story.json) ----------
+export const STORY = () => D.story || { chapters: [], voices: {} };
+export function storyDone(c) {
+  const w = c.when || {};
+  if (w.quest && !S.quests?.[w.quest]?.done) return false;
+  for (const q of w.also || []) if (!S.quests?.[q]?.done) return false;
+  if (w.bases && basesCleared() < w.bases) return false;
+  if (w.guilds && Object.keys(S.guilds || {}).length < w.guilds) return false;
+  if (w.flag && !S.flags?.[w.flag]) return false;
+  return true;
+}
+export const storyChapters = () => STORY().chapters.map(c => ({ ...c, done: storyDone(c) }));
+export const storyVoices = () => partyIds().map(id => ({ id, name: npcInfo(id)?.name || id, text: STORY().voices?.[id] })).filter(v => v.text);

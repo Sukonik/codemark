@@ -729,7 +729,7 @@ const MENU = [
   { id: 'gear', label: 'Backpack', pages: ['bag', 'equip'] },
   { id: 'arms', label: 'Weapons', pages: ['weapons', 'enh', 'buffs'] },
   { id: 'spells', label: 'Magic', pages: ['magic'] },
-  { id: 'quests', label: 'Quests', pages: ['quests', 'jobs'] },
+  { id: 'quests', label: 'Quests', pages: ['quests', 'jobs', 'story'] },
   { id: 'status', label: 'Status', pages: ['status'] },
   { id: 'world', label: 'World', pages: ['land', 'farm', 'guilds', 'houses', 'bestiary', 'log'] },
   { id: 'business', label: 'Business', pages: ['books', 'reports', 'ventures'] },
@@ -752,6 +752,7 @@ export function openMenu(active) {
     enhTab(), buffsTab(),
     { id: 'quests', label: 'Quests', render: renderQuests },
     { id: 'jobs', label: 'Jobs and Bases', render: renderJobs, bind: bindJobs },
+    { id: 'story', label: 'Story', render: renderStory },
     { id: 'status', label: 'Kingdom Status', render: renderStatus },
     { id: 'land', label: 'Land', render: renderLand, bind: bindLand },
     { id: 'farm', label: 'Farm', render: renderFarm, bind: bindFarm, on: G.ownsLand() },
@@ -1054,6 +1055,12 @@ function renderJobs() {
   return `<p>Hostage jobs, bounties and the enemy bases around the kingdoms. Bases come back after a few days, so you can clear them again for a smaller prize. Walk up to one and use Scout to see what holds it.</p>
     <h3 class="section">Open jobs</h3>${active.length ? `<ul class="list">${active.map(([id]) => { const r = G.rescueDef(id), left = G.captorsLeft(id); return `<li class="row"><span class="grow"><b>${esc(r.title)} ${qTag('prog')}</b><small>${esc(r.brief)}${left ? ` · ${left} to deal with` : ' · The way is clear.'}</small></span></li>`; }).join('')}</ul>` : '<p class="empty">No hostage jobs open. Read the Rumors tab at an inn or the Quest board in town.</p>'}
     ${byRegion.map(g => `<h3 class="section">${names[g.k]}</h3><ul class="list">${g.rows.map(baseRow).join('')}</ul>`).join('')}`;
+}
+function renderStory() {
+  const ch = G.storyChapters(), done = ch.filter(c => c.done).length, voices = G.storyVoices();
+  const row = c => `<li class="row"><span class="grow"><b>${esc(c.title)} <span class="qtag q-${c.done ? 'done' : 'new'}">${c.done ? 'Remembered' : 'Still ahead'}</span></b><small>${c.done ? esc(c.recap) : esc(c.hint || 'Not yet. Keep exploring.')}</small></span></li>`;
+  return `<p>Our story so far, kept in your own words. ${done} of ${ch.length} chapters are behind you. Everything here is DRAFT until it is reviewed.</p><ul class="list">${ch.map(row).join('')}</ul>
+    ${voices.length ? `<h3 class="section">What your followers say</h3><ul class="list">${voices.map(v => `<li class="row"><span class="grow"><b>${esc(v.name)}</b><small>${esc(v.text)}</small></span></li>`).join('')}</ul>` : ''}`;
 }
 function bindJobs(body) { body.onclick = e => { const b = e.target.closest('[data-btake]'); if (b && G.baseTake(b.dataset.btake)) { toast(`Bounty taken: ${G.baseDef(b.dataset.btake).name}`, 'gold big'); refreshQuest(); renderSheet(); } }; }
 const standTier = (tiers, v) => [...tiers].reverse().find(([min]) => v >= min)?.[1] || tiers[0][1];
