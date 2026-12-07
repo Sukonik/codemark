@@ -5040,6 +5040,147 @@
    ],
    "tags": "proposed, original fantasy RPG young hawk-folk scout, small bow",
    "scale": 0.8
+  },
+  {
+   "id": "fox_gatekeeper",
+   "name": "Gatekeeper Rue Tamsin",
+   "x": 62,
+   "y": 429,
+   "cloak": "#7a3f2a",
+   "skin": "#c07040",
+   "proposed": true,
+   "lines": [
+    "Quiet, friend. The hollow is asleep, or pretending to be.",
+    "Foxhollow keeps its own counsel. Friends of Hawkfall get through, and so do the Quiet Knives. Everyone else can admire the wall.",
+    "If the Elder at the Eyrie vouches for you, I will hear it. Reach Guest of the Eyrie and come back."
+   ],
+   "role": "Gatekeeper of the Foxhollow pass",
+   "where": "Foxhollow Pass",
+   "bio": "Watches the west pass for the fox-folk, mostly from a very comfortable chair. DRAFT.",
+   "likes": [
+    "honey",
+    "cider"
+   ],
+   "tags": "proposed, original fantasy RPG fox-folk gatekeeper, russet fur, hooded cloak, lantern",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "foxhollowOpen"
+     ],
+     "minBeast": {
+      "hawkfall": 10
+     },
+     "set": [
+      "foxhollowOpen"
+     ],
+     "toast": "The Foxhollow pass is open",
+     "log": "Gatekeeper Rue Tamsin opened the Foxhollow pass to House {house}",
+     "lines": [
+      "A word from the Eyrie reached me before you did. Hawkfall vouches, so the hollow does too. Go on in, House {house}, and keep your voice down."
+     ]
+    },
+    {
+     "if": [],
+     "unless": [
+      "foxhollowOpen"
+     ],
+     "guild": "quietknives",
+     "set": [
+      "foxhollowOpen"
+     ],
+     "toast": "The Foxhollow pass is open",
+     "log": "Gatekeeper Rue Tamsin opened the Foxhollow pass to House {house}",
+     "lines": [
+      "A Quiet Knife. We have friends in common. In you go, House {house}."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fox_elder",
+   "name": "Elder Orsa Fennimore",
+   "x": 30,
+   "y": 405,
+   "cloak": "#6a3a2a",
+   "skin": "#c07040",
+   "proposed": true,
+   "lines": [
+    "The market opens when the lanterns do. By day we only listen.",
+    "Standing in the hollow comes from honest dealing, which is rarer than it sounds."
+   ],
+   "role": "Elder of Foxhollow",
+   "where": "Foxhollow",
+   "bio": "Speaks for the fox-folk of the hollow, mostly after dark. DRAFT.",
+   "likes": [
+    "honey",
+    "apple"
+   ],
+   "tags": "proposed, original fantasy RPG elder fox-folk woman, russet fur, lantern staff"
+  },
+  {
+   "id": "fox_innkeeper",
+   "name": "Wick Tamsin",
+   "x": 25,
+   "y": 406,
+   "cloak": "#7a5a3a",
+   "skin": "#c07040",
+   "proposed": true,
+   "lines": [
+    "Chestnuts are free if you listen to one of my stories. They are all true. Mostly.",
+    "Rooms are low and warm. Mind your head on the way in."
+   ],
+   "role": "Innkeeper of the Lantern Burrow",
+   "where": "Foxhollow",
+   "bio": "Keeps a warm room and a quiet table. DRAFT.",
+   "likes": [
+    "honey_tea",
+    "apple"
+   ],
+   "tags": "proposed, original fantasy RPG fox-folk innkeeper, apron, lantern"
+  },
+  {
+   "id": "fox_trader",
+   "name": "Fennec Rook",
+   "x": 47,
+   "y": 406,
+   "cloak": "#8a5a3a",
+   "skin": "#c07040",
+   "proposed": true,
+   "lines": [
+    "Pelts, hides, furs. I do not ask where they came from. I only ask whether they are clean.",
+    "The night market pays best. Come back after dark."
+   ],
+   "role": "Trader at Fennec's Fence",
+   "where": "Foxhollow",
+   "bio": "Buys pelts and sells nothing she cannot explain. DRAFT.",
+   "likes": [
+    "fox_pelt",
+    "mink_pelt"
+   ],
+   "tags": "proposed, original fantasy RPG fox-folk trader, patchwork coat"
+  },
+  {
+   "id": "fox_kit",
+   "name": "Sorrel Underhill",
+   "x": 34,
+   "y": 405,
+   "cloak": "#b0502a",
+   "skin": "#c07040",
+   "proposed": true,
+   "lines": [
+    "You did not see me. I was not here. Do you want a chestnut?",
+    "I am practicing sneaking. You are the third person to catch me today."
+   ],
+   "role": "Hollow kit",
+   "where": "Foxhollow",
+   "bio": "A young fox-folk who is very good at not being noticed. DRAFT.",
+   "likes": [
+    "honey_cake",
+    "apple"
+   ],
+   "tags": "proposed, original fantasy RPG young fox-folk, oversized scarf",
+   "scale": 0.8
   }
  ]
 }
