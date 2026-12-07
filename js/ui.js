@@ -249,6 +249,16 @@ export function toast(msg, kind = '') {
   while ($('toasts').children.length > 4) $('toasts').firstChild.remove();
   setTimeout(() => t.remove(), kind.includes('big') ? 4200 : 2400);
 }
+// v0.21.1: follower chatter and advice appear like movie subtitles: black, bright yellow, short, gone in a few seconds.
+export function subtitle(name, text) {
+  const box = $('subs'); if (!box || !text) return;
+  const el = document.createElement('div'); el.className = 'sub';
+  if (name) { const b = document.createElement('b'); b.textContent = name + ': '; el.appendChild(b); }
+  el.appendChild(document.createTextNode(text)); box.appendChild(el);
+  while (box.children.length > 2) box.firstChild.remove();
+  const ms = Math.min(7000, Math.max(3200, 2400 + text.length * 45));
+  setTimeout(() => el.classList.add('out'), ms - 450); setTimeout(() => el.remove(), ms);
+}
 export function lumen(msg, ms = 5200, force = false) {
   if (!force && G.S?.companions && (G.S.companions.lumen?.talk || 'often') !== 'often') return;   // v0.14.5: Companions > Lumen > chatter
   const el = $('lumen'); el.querySelector('p').textContent = msg; el.hidden = false;
