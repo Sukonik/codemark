@@ -1095,6 +1095,14 @@
    "color": "#3a3a8a",
    "quest": true,
    "blurb": "A small indigo-dyed token stitched with a gold thread. Princess Nadia gives one to everyone who helped end the Order. Servants who see it will help you quietly."
+  },
+  {
+   "id": "bamboo",
+   "name": "Bamboo",
+   "value": 2,
+   "color": "#63b055",
+   "icon": "log",
+   "cat": "material"
   }
  ],
  "fishing": {
@@ -1213,6 +1221,15 @@
    "xp": 12,
    "respawn": 55,
    "chance": 0.7
+  },
+  "b": {
+   "id": "bamboo",
+   "label": "Cut bamboo",
+   "skill": "woodcutting",
+   "item": "bamboo",
+   "xp": 10,
+   "respawn": 40,
+   "chance": 0.65
   }
  },
  "enemies": {
@@ -2432,6 +2449,80 @@
       "w": 5
      }
     ]
+   }
+  },
+  "snow_monkey": {
+   "name": "Snow Monkey",
+   "sprite": "snow_monkey",
+   "tier": "weak",
+   "hp": 7,
+   "damage": 2,
+   "speed": 52,
+   "xp": 18,
+   "aggro": 150,
+   "hitMs": 1200,
+   "erratic": 0.7,
+   "steal": {
+    "chance": 0.7,
+    "items": [
+     "apple",
+     "pear",
+     "plum",
+     "peach",
+     "grapes",
+     "lemon",
+     "kiwi"
+    ]
+   },
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 40
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "wild_boar": {
+   "name": "Wild Boar",
+   "sprite": "wild_boar",
+   "tier": "weak",
+   "hp": 8,
+   "damage": 2,
+   "speed": 44,
+   "xp": 20,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 40
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 5
+     }
+    ]
+   },
+   "lunge": {
+    "range": 150,
+    "windup": 450,
+    "ms": 400,
+    "mult": 1.0,
+    "cd": 3500
    }
   }
  },

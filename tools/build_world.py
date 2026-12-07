@@ -14,12 +14,18 @@ import json, random, pathlib
 
 W, H = 64, 44
 random.seed(7)
-g = [["." for _ in range(W)] for _ in range(H)]
+NORTH_H = 40                                     # v0.21.6.1: rows above row 0 (y = -40 .. -1) for Teahaven's own territory. Old coordinates never move.
+north = [["T"] * 200 for _ in range(NORTH_H)]
+class Grid(list):                                # g[-1] is the row just above row 0, so existing code can write north of the old map
+    def __getitem__(self, i):
+        if isinstance(i, int) and -NORTH_H <= i < 0: return north[NORTH_H + i]
+        return super().__getitem__(i)
+g = Grid([["." for _ in range(W)] for _ in range(H)])
 
 def rect(x0, y0, x1, y1, ch):
     for y in range(y0, y1 + 1):
         for x in range(x0, x1 + 1):
-            if 0 <= x < W and 0 <= y < H:
+            if 0 <= x < W and -NORTH_H <= y < H:
                 g[y][x] = ch
 
 # dark grass patches in the wilds
@@ -642,17 +648,32 @@ LY_FAUNA = [
 ]
 
 # ---- v0.20.3.4 Teahaven (DRAFT): the friendly Blue Goblin village north-east of Emberwell, past the river and the bridge ----
-rect(38, 2, 76, 20, ".")                                  # the village and its gardens, and the opened tree line
+DY = -34                                                  # v0.21.6.1: Teahaven moved north into its own territory; the old pass (rows 2 to 20) is meadow again
+def trect(x0, y0, x1, y1, ch): rect(x0, y0 + DY, x1, y1 + DY, ch)
+def _shift(b): b["y"] += DY; b["door"][1] += DY
+rect(36, -38, 80, -3, ".")                                # the northern meadow
+rect(33, -40, 35, -1, "~")                                # the river runs on up the west side
+rect(36, -40, 80, -39, "T")
+_nr = random.Random(2021)
+for _ in range(180):                                      # a scatter of trees and dark grass round the edges, never inside the village
+    x, y = _nr.randint(37, 79), _nr.randint(-37, -4)
+    if not (38 <= x <= 77 and -34 <= y <= -12): g[y][x] = "T" if _nr.random() < 0.6 else ","
+for y in range(-10, 2):                                    # the bamboo forest: a green wall between the pass and Teahaven, with one road through it
+    for x in range(38, 78):
+        g[y][x] = "b" if _nr.random() < 0.82 else ","
+rect(56, -16, 57, 21, ":")                                # the Bamboo Road: from the old pass (the shrine road) north to the village
+rect(54, -3, 59, 1, ".")                                  # a small clearing at the foot of the road
+rect(56, -16, 57, 21, ":")
 TH_ROAD = [(49, 9, 49, 21), (38, 18, 61, 18), (54, 9, 69, 9), (54, 13, 64, 13)]
-rect(44, 9, 54, 12, "P")                                  # the Pagoda square
-for x0, y0, x1, y1 in TH_ROAD: rect(x0, y0, x1, y1, ":")
-rect(38, 8, 43, 12, "s")                                  # terrace banks
-rect(39, 9, 43, 11, "~")                                  # flooded rice paddies
-rect(55, 10, 61, 11, "W")                                 # golden grain slope
-rect(60, 5, 62, 8, "~")                                   # the tea house garden pond
-rect(73, 3, 75, 8, "~")                                   # the onsen's steaming pools
+trect(44, 9, 54, 12, "P")                                  # the Pagoda square
+for x0, y0, x1, y1 in TH_ROAD: trect(x0, min(y0, 18) if x0 == 49 else y0, x1, min(y1, 18) if x0 == 49 else y1, ":")
+trect(38, 8, 43, 12, "s")                                  # terrace banks
+trect(39, 9, 43, 11, "~")                                  # flooded rice paddies
+trect(55, 10, 61, 11, "W")                                 # golden grain slope
+trect(60, 5, 62, 8, "~")                                   # the tea house garden pond
+trect(73, 3, 75, 8, "~")                                   # the onsen's steaming pools
 for _x in range(50, 54):
-    for _y in (6, 7): g[_y][_x] = ","                     # tea bushes
+    for _y in (6, 7): g[_y + DY][_x] = ","                     # tea bushes
 TH_BUILDINGS = [
     {"id": "th_pagoda", "name": "Teahaven Pagoda", "kind": "shop", "look": "pagoda", "x": 46, "y": 3, "w": 6, "h": 5, "roof": "#3a5a8a", "door": [49, 8],
      "keeper": "Elder Oto Bluefen", "lines": ["A tower of five roofs, each one smaller than the last. The Trade Elder watches the roads from the top.", "Contracts are pinned inside. The Elder remembers every one.", "Carved over the door: Weigh the risk, then do an Alex."]},
@@ -669,14 +690,16 @@ TH_BUILDINGS = [
     {"id": "th_onsen", "name": "Moonsteam Hot Spring", "kind": "shop", "look": "onsen", "x": 66, "y": 3, "w": 7, "h": 5, "roof": "#7a6a5a", "door": [69, 8],
      "keeper": "Mizu Steamwick", "lines": ["Steam rolls over a bamboo fence. Inside, stone pools sit at three temperatures. The sign says: rinse first."]},
 ]
+for b_ in TH_BUILDINGS: _shift(b_)
 for b_ in TH_BUILDINGS: rect(b_["x"], b_["y"], b_["x"] + b_["w"] - 1, b_["y"] + b_["h"] - 1, ".")
 buildings += TH_BUILDINGS
 TH_BUILDINGS.append({"id": "th_sakagura", "name": "Teahaven Sakagura", "kind": "shop", "look": "sakagura", "x": 70, "y": 10, "w": 6, "h": 3, "roof": "#3a3a46", "door": [72, 13],
      "keeper": "Toji Gen Kasumi", "lines": ["A white storehouse with black-and-white lattice walls and a ball of cedar boughs over the door. The ball turns brown when the new sake is ready.", "A sign in tidy script: Doing an Alex is allowed. Doing it without measuring is not."]})
-rect(70, 10, 75, 12, ".")
-rect(54, 13, 72, 13, ":")
+_shift(TH_BUILDINGS[-1])
+trect(70, 10, 75, 12, ".")
+trect(54, 13, 72, 13, ":")
 buildings.append(TH_BUILDINGS[-1])
-TH_LAMPS = [[44, 8], [54, 8], [44, 13], [49, 20], [41, 19], [58, 19], [62, 9], [68, 9], [66, 13]]
+TH_LAMPS = [[x, y + DY] for x, y in [[44, 8], [54, 8], [44, 13], [49, 20], [41, 19], [58, 19], [62, 9], [68, 9], [66, 13]]]
 
 # ---------- v0.20.3 Enemy bases (DRAFT) ----------
 # Bases are real buildings with their own look. Gameplay lives in data/bases.json; this block only finds each base a free spot,
@@ -715,7 +738,6 @@ _hostages = {r.get("hostage") for r in _json.load(open(_os.path.join(_here, ".."
 _taken = [(n["x"], n["y"], 1, 1) for n in _npcs if n.get("x") is not None and n.get("y") is not None and n.get("id") not in _hostages]
 _taken += [tuple(pl["rect"]) for pl in _land if pl.get("rect")]
 _taken += [(b["x"], b["y"] - 1, b["w"], b["h"] + 2) for b in buildings]
-_taken.append((36, 1, 42, 21))   # Teahaven
 _taken += [(f[0], f[1], 1, 1) for f in [*OR_FIRES, *LY_FIRES, *MARCH_FIRES, *CAP_FIRES, *OR_LAMPS, *LY_LAMPS]]
 def _clash(x, y, w, h):
     for (tx, ty, tw, th) in _taken:
@@ -812,6 +834,7 @@ world = {
     "width": W,
     "height": H,
     "spawn": [18, 21],
+    "north": {"note": "rows y = -N to -1, above row 0 (v0.21.6.1)", "rows": ["".join(r) for r in north]},
     "rows": ["".join(r) for r in g],
     "buildings": buildings,
     "pois": [
@@ -846,8 +869,9 @@ world = {
         {"id": "applewick", "name": "Applewick", "rect": [APPLE[0], APPLE[1], APPLE[2], APPLE[3]]},
         {"id": "orchard_road", "name": "The Orchard Road", "rect": [OR[0], OR[1] - 1, OR[2], OR[3] + 2]},
         {"id": "lyceria", "name": "Lyceria, the Arcanum", "rect": [LY[0], LY[1], LY[2], LY[3] + 2]},
-        {"id": "teahaven", "name": "Teahaven", "rect": [38, 2, 63, 19]},
-        {"id": "teahaven_gardens", "name": "Teahaven Gardens", "rect": [64, 2, 76, 13]},
+        {"id": "teahaven", "name": "Teahaven", "rect": [38, -32, 63, -15]},
+        {"id": "teahaven_gardens", "name": "Teahaven Gardens", "rect": [64, -32, 76, -21]},
+        {"id": "bamboo_forest", "name": "The Bamboo Hollow", "rect": [38, -10, 77, 1], "wild": True},
         {"id": "camp", "name": "Wayfarers' Rest", "rect": [64, 15, 77, 27]},
         {"id": "saltby", "name": "Saltby", "rect": [81, 9, 117, 33]},
         {"id": "cairn", "name": "Cairn", "rect": [70, 50, 118, 74]},
@@ -886,7 +910,10 @@ world = {
     "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS],
     "fauna": FAUNA + OR_FAUNA + LY_FAUNA,
     "spawns": [
-        {"enemy": "slime", "rect": [40, 11, 58, 31], "max": 7},
+        {"enemy": "slime", "rect": [40, 11, 55, 31], "max": 7},
+        {"enemy": "snow_monkey", "rect": [38, -10, 77, 1], "max": 3, "near": 640, "roam": 5},   # v0.21.6.1: the bamboo hollow between the pass and Teahaven
+        {"enemy": "wild_boar", "rect": [38, -12, 77, -4], "max": 2, "near": 640, "roam": 5},
+        {"enemy": "wild_boar", "rect": [40, 3, 55, 12], "max": 2, "near": 640, "roam": 5},
         # v0.20.3.7 Snagwood: while the camp stands, goobers loiter on the pass and the lanes and harass the trade routes (whileBase)
         {"enemy": "goober_goblin", "rect": [15, 36, 20, 50], "max": 2, "near": 640, "roam": 5, "whileBase": "snagwood_camp"},
         {"enemy": "goober_goblin", "rect": [35, 59, 69, 62], "max": 3, "near": 640, "roam": 6, "whileBase": "snagwood_camp"},

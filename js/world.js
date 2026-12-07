@@ -22,7 +22,8 @@ export class WorldScene extends Phaser.Scene {
 
   create() {
     const D = G.D, S = G.S, W = D.world;
-    this.cols = W.width; this.rows = W.height;
+    const NORTH = W.north?.rows || [];   // v0.21.6.1: land above row 0 (rows y = -N .. -1). Every old coordinate stays the same; oy is the offset into the grids.
+    this.oy = NORTH.length; this.cols = W.width; this.rows = W.height + this.oy; const ALLROWS = [...NORTH, ...W.rows]; this.allRows = ALLROWS;
     this.cooldown = 0; this.minuteAcc = 0; this.saveAcc = 0; this.regenAcc = 0; this.spawnAcc = 0; this.lowHpAt = -1e9;
 
     makeTileset(this); makeProps(this); makeJungle(this); makeBeasts(this); makePaperBoss(this); makeMarkShrine(this);
@@ -34,21 +35,21 @@ export class WorldScene extends Phaser.Scene {
     W.buildings.forEach(b => b.kind === 'base' ? makeBase(this, b, G.baseKind(b.base)) : makeBuilding(this, b));
 
     // terrain
-    const data = W.rows.map(r => [...r].map(ch => TILE_INDEX[ch] ?? 0));
+    const data = ALLROWS.map(r => [...r].map(ch => TILE_INDEX[ch] ?? 0));
     const map = this.make.tilemap({ data, tileWidth: T, tileHeight: T });
-    map.createLayer(0, map.addTilesetImage('tiles'), 0, 0).setDepth(-10);
+    map.createLayer(0, map.addTilesetImage('tiles'), 0, -this.oy * T).setDepth(-1e6);
 
     // collision grid
     this.solid = new Uint8Array(this.cols * this.rows);
-    W.rows.forEach((r, y) => [...r].forEach((ch, x) => { if (SOLID.has(ch)) this.solid[y * this.cols + x] = 1; }));
-    const block = (x, y, w, h) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.solid[j * this.cols + i] = 1; };
+    ALLROWS.forEach((r, yy) => [...r].forEach((ch, x) => { const y = yy - this.oy; if (SOLID.has(ch)) this.solid[(y + this.oy) * this.cols + x] = 1; }));
+    const block = (x, y, w, h) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.solid[(j + this.oy) * this.cols + i] = 1; };
     W.buildings.forEach(b => block(b.x, b.y, b.w, b.h));
     W.pois.forEach(p => block(p.x, p.y, p.w, p.h));
 
     // Towns can be re-laid out between versions. If a saved position is now inside a wall, step out to the nearest open tile.
     this.nudgePlayerOut = () => {
       if (G.S.boat?.using) return;
-      const S = G.S, cx = Math.floor(S.pos.x / T), cy = Math.floor(S.pos.y / T), open = (x, y) => x >= 0 && y >= 0 && x < this.cols && y < this.rows && !this.solid[y * this.cols + x];
+      const S = G.S, cx = Math.floor(S.pos.x / T), cy = Math.floor(S.pos.y / T), open = (x, y) => x >= 0 && y >= -this.oy && x < this.cols && y < this.rows - this.oy && !this.solid[(y + this.oy) * this.cols + x];
       if (open(cx, cy)) return;
       for (let r = 1; r < 14; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
         if (Math.max(Math.abs(dx), Math.abs(dy)) === r && open(cx + dx, cy + dy)) { S.pos.x = (cx + dx) * T + 16; S.pos.y = (cy + dy) * T + 16; return; }
@@ -57,12 +58,13 @@ export class WorldScene extends Phaser.Scene {
 
     // resources
     this.res = new Map(); this.cut = new Set();
-    W.rows.forEach((r, y) => [...r].forEach((ch, x) => {
+    ALLROWS.forEach((r, yy) => [...r].forEach((ch, x) => {
+      const y = yy - this.oy;
       const cfg = D.items.resources[ch]; if (!cfg) return;
-      const edge = Math.min(x, y, this.cols - 1 - x, this.rows - 1 - y) < 2;
+      const edge = Math.min(x, yy, this.cols - 1 - x, this.rows - 1 - yy) < 2;
       const key = cfg.id === 'tree' ? 'tree' : cfg.id;
       const s = (PLANT_FRAMES[key] ? this.add.image(x * T + T / 2, y * T + T, 'jplants', key) : this.add.image(x * T + T / 2, y * T + T, key)).setOrigin(0.5, cfg.id === 'tree' ? 0.95 : 1).setDepth(y * T + T);
-      if (!edge) this.res.set(y * this.cols + x, { x, y, ch, cfg, s, down: 0 });
+      if (!edge) this.res.set((y + this.oy) * this.cols + x, { x, y, ch, cfg, s, down: 0 });
     }));
 
     // land plots: stakes, work in progress, finished buildings
@@ -77,11 +79,11 @@ export class WorldScene extends Phaser.Scene {
       return this.add.image(x * T + 16, y * T + 6, 'glow').setBlendMode('ADD').setScale(0.6).setDepth(5000).setAlpha(0);
     });
     (W.tents || []).forEach((t, i) => {
-      for (let j = t.y; j < t.y + t.h; j++) for (let k = t.x; k < t.x + t.w; k++) this.solid[j * this.cols + k] = 1;
+      for (let j = t.y; j < t.y + t.h; j++) for (let k = t.x; k < t.x + t.w; k++) this.solid[(j + this.oy) * this.cols + k] = 1;
       this.add.image(t.x * T, t.y * T - 6, 'tent_' + i).setOrigin(0).setDepth((t.y + t.h) * T);
     });
     this.fires = (W.fires || []).map(([x, y]) => {
-      this.solid[y * this.cols + x] = 1;
+      this.solid[(y + this.oy) * this.cols + x] = 1;
       this.add.image(x * T + 16, y * T + 30, 'campfire').setOrigin(0.5, 1).setDepth(y * T + 30);
       return { x: x * T + 16, y: y * T + 6, glow: this.add.image(x * T + 16, y * T + 6, 'glow').setBlendMode('ADD').setScale(1.1).setDepth(5000) };
     });
@@ -95,32 +97,32 @@ export class WorldScene extends Phaser.Scene {
     (W.caves || []).forEach(c => { this.add.image(c.x * T, c.y * T, 'cave').setOrigin(0).setDepth((c.y + c.h) * T - 2); });
     makeChest(this); makeTroll(this); makeSea(this);
     this.chests = (W.chests || []).map(c => {
-      this.solid[c.y * this.cols + c.x] = 1;
+      this.solid[(c.y + this.oy) * this.cols + c.x] = 1;
       return { ...c, s: this.add.image(c.x * T + 16, c.y * T + 30, S.chests[c.id] ? 'chest_open' : 'chest').setOrigin(0.5, 1).setDepth(c.y * T + 30) };
     });
     // the sea (v0.10): a water mask for boats and sea monsters, the sunken ship, your boat, and the secret purple boxes
     this.water = new Uint8Array(this.cols * this.rows);
-    W.rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch === '~') this.water[y * this.cols + x] = 1; }));
+    ALLROWS.forEach((r, yy) => [...r].forEach((ch, x) => { const y = yy - this.oy; if (ch === '~') this.water[(y + this.oy) * this.cols + x] = 1; }));
     for (const po of W.pois) if (po.water) {
-      for (let j = po.y; j < po.y + po.h; j++) for (let i = po.x; i < po.x + po.w; i++) this.water[j * this.cols + i] = 0;
+      for (let j = po.y; j < po.y + po.h; j++) for (let i = po.x; i < po.x + po.w; i++) this.water[(j + this.oy) * this.cols + i] = 0;
       this.add.image(po.x * T, po.y * T - 8, 'wreck').setOrigin(0).setDepth((po.y + po.h) * T);
     }
     this.boatImg = this.add.image(0, 0, 'boat_rowboat').setOrigin(0.5, 0.7).setVisible(false);
     this.secrets = G.secretBoxes().map(b => {
-      this.solid[b.y * this.cols + b.x] = 1;
+      this.solid[(b.y + this.oy) * this.cols + b.x] = 1;
       return { ...b, s: this.add.image(b.x * T + 16, b.y * T + 30, G.secretFound(b.id) ? 'secret_box_open' : 'secret_box').setOrigin(0.5, 1).setDepth(b.y * T + 30) };
     });
     this.pulse = this.add.image(0, 0, 'glow').setTint(0xb37ae8).setBlendMode('ADD').setScale(0.5).setDepth(6002).setAlpha(0);
     // the Gloomwild (v0.11): mark shrines, the visible spore haze, and runtime states (poison is saved; howl, web and the spell timers are not)
     this.markShrines = (W.markShrines || []).map(m => {
-      for (let j = m.y; j < m.y + 2; j++) for (let i = m.x; i < m.x + 2; i++) this.solid[j * this.cols + i] = 1;
+      for (let j = m.y; j < m.y + 2; j++) for (let i = m.x; i < m.x + 2; i++) this.solid[(j + this.oy) * this.cols + i] = 1;
       const col = Phaser.Display.Color.HexStringToColor(m.tint).color;
       const img = this.add.image(m.x * T + T, (m.y + 2) * T + 6, 'shrine').setOrigin(0.5, 1).setDepth((m.y + 2) * T).setTint(col);
       const glow = this.add.image(m.x * T + T, (m.y + 2) * T - 34, 'mark_glow').setTint(col).setBlendMode('ADD').setDepth(5001).setAlpha(0.6);
       return { ...m, img, glow };
     });
     this.spore = new Uint8Array(this.cols * this.rows);
-    for (const [x0, y0, x1, y1] of W.spore || []) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (W.rows[y][x] !== ':' && !G.townOfTile(x, y)) this.spore[y * this.cols + x] = 1;   // toxic tiles: the road and camps stay clear
+    for (const [x0, y0, x1, y1] of W.spore || []) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (G.tileAt(x, y) !== ':' && !G.townOfTile(x, y)) this.spore[(y + this.oy) * this.cols + x] = 1;   // toxic tiles: the road and camps stay clear
     // the haze you can see: the dark spore floor (tile k) and a few drifting wisps that only exist while you stand in the spore air (cheap, no screen-size overlay)
     this.wisps = Array.from({ length: 10 }, () => this.add.image(0, 0, 'glow').setTint(0x8fe04a).setBlendMode('ADD').setScale(2.4).setDepth(8000).setAlpha(0.2).setVisible(false));
     this.howlUntil = 0; this.webUntil = 0; this.steelUntil = 0; this.barrier = null; this.sporeAcc = 0; this.poisonAcc = 0;
@@ -158,7 +160,7 @@ export class WorldScene extends Phaser.Scene {
     this.fauna = []; this.buildFauna();                                    // v0.12.6: paper-cut farm and wild animals in the ranch, fields and woods
 
     // camera + darkness
-    this.cameras.main.setBounds(0, 0, this.cols * T, this.rows * T).startFollow(this.player, true, 0.15, 0.15);
+    this.cameras.main.setBounds(0, -this.oy * T, this.cols * T, this.rows * T).startFollow(this.player, true, 0.15, 0.15);
     this.lightPool = Array.from({ length: 28 }, () => this.make.image({ key: 'light', add: false })); this.lightList = []; this.lightImg = this.make.image({ key: 'light', add: false });
     this.buildDark();
     setupDungeons(this);
@@ -220,14 +222,14 @@ export class WorldScene extends Phaser.Scene {
   // ---------- helpers ----------
   isSolid(px, py) {
     const x = Math.floor(px / T), y = Math.floor(py / T);
-    if (x < 0 || y < 0 || x >= this.cols || y >= this.rows) return true;
-    return this.solid[y * this.cols + x] === 1;
+    if (x < 0 || y < -this.oy || x >= this.cols || y >= this.rows - this.oy) return true;
+    return this.solid[(y + this.oy) * this.cols + x] === 1;
   }
   free(x, y, hw = 7, hh = 5) {
     return !this.isSolid(x - hw, y - hh) && !this.isSolid(x + hw, y - hh) && !this.isSolid(x - hw, y + hh) && !this.isSolid(x + hw, y + hh);
   }
   freeWater(x, y, hw = 7, hh = 5) {
-    const w = (px, py) => { const tx = Math.floor(px / T), ty = Math.floor(py / T); return tx >= 0 && ty >= 0 && tx < this.cols && ty < this.rows && this.water[ty * this.cols + tx] === 1; };
+    const w = (px, py) => { const tx = Math.floor(px / T), ty = Math.floor(py / T); return tx >= 0 && ty >= -this.oy && tx < this.cols && ty < this.rows - this.oy && this.water[(ty + this.oy) * this.cols + tx] === 1; };
     return w(x - hw, y - hh) && w(x + hw, y - hh) && w(x - hw, y + hh) && w(x + hw, y + hh);
   }
   get sailing() { return !!G.S?.boat?.using; }
@@ -248,8 +250,8 @@ export class WorldScene extends Phaser.Scene {
   landSpot() {                                                  // a free land tile next to you, docks first
     const S = G.S, cx = Math.floor(S.pos.x / T), cy = Math.floor(S.pos.y / T); let best = null, bd = 99;
     for (let y = cy - 2; y <= cy + 2; y++) for (let x = cx - 2; x <= cx + 2; x++) {
-      if (x < 0 || y < 0 || x >= this.cols || y >= this.rows || this.solid[y * this.cols + x] || this.water[y * this.cols + x]) continue;
-      const d = Math.hypot(x - cx, y - cy) - (G.D.world.rows[y][x] === '=' ? 0.6 : 0); if (d < bd) { bd = d; best = [x, y]; }
+      if (x < 0 || y < -this.oy || x >= this.cols || y >= this.rows - this.oy || this.solid[(y + this.oy) * this.cols + x] || this.water[(y + this.oy) * this.cols + x]) continue;
+      const d = Math.hypot(x - cx, y - cy) - (G.tileAt(x, y) === '=' ? 0.6 : 0); if (d < bd) { bd = d; best = [x, y]; }
     }
     return best;
   }
@@ -258,7 +260,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.sailing) return null;
     const cx = Math.floor(G.S.pos.x / T), cy = Math.floor(G.S.pos.y / T); let best = null, bd = 99;
     for (let y = cy - 3; y <= cy + 3; y++) for (let x = cx - 3; x <= cx + 3; x++) {
-      if (x < 0 || y < 0 || x >= this.cols || y >= this.rows || !this.water[y * this.cols + x]) continue;
+      if (x < 0 || y < -this.oy || x >= this.cols || y >= this.rows - this.oy || !this.water[(y + this.oy) * this.cols + x]) continue;
       if (!this.freeWater(x * T + 16, y * T + 16)) continue;
       const d = Math.hypot(x - cx, y - cy); if (d < bd) { bd = d; best = [x, y]; }
     }
@@ -330,7 +332,7 @@ export class WorldScene extends Phaser.Scene {
   refollow(onlyIfLost) {
     const cam = this.cameras.main; if (!this.player || !cam) return;
     if (onlyIfLost) { const v = cam.worldView; if (this.player.x > v.x + 8 && this.player.x < v.right - 8 && this.player.y > v.y + 8 && this.player.y < v.bottom - 8) return; }
-    cam.setBounds(0, 0, this.cols * T, this.rows * T).startFollow(this.player, true, 0.15, 0.15);
+    cam.setBounds(0, -this.oy * T, this.cols * T, this.rows * T).startFollow(this.player, true, 0.15, 0.15);
     cam.centerOn(this.player.x, this.player.y);
   }
 
@@ -480,7 +482,7 @@ export class WorldScene extends Phaser.Scene {
     if (ns) this.pulse.setPosition(this.lumenOrb.x, this.lumenOrb.y).setAlpha((1 - ns.d / 170) * (0.45 + 0.35 * Math.sin(time / (140 + ns.d)))).setScale(0.35 + 0.25 * (1 - ns.d / 170));
     else this.pulse.setAlpha(0);
     const pois = (S.status?.poison || 0) > 0; this.poisonPip.setVisible(pois); if (pois) this.poisonPip.setPosition(S.pos.x + 14, S.pos.y - 52 + Math.sin(time / 260) * 2);
-    const inSpore = !this.sailing && this.spore[Math.floor(S.pos.y / T) * this.cols + Math.floor(S.pos.x / T)] === 1;
+    const inSpore = !this.sailing && this.spore[(Math.floor(S.pos.y / T) + this.oy) * this.cols + Math.floor(S.pos.x / T)] === 1;
     this.wisps.forEach((w, i) => { w.setVisible(inSpore); if (inSpore) w.setPosition(S.pos.x + Math.cos(time / 3200 * (0.5 + i * 0.07) + i * 1.3) * (240 + i * 16), S.pos.y + Math.sin(time / 2700 * (0.6 + i * 0.05) + i) * (150 + i * 10)); });
     const webbed = time < this.webUntil; this.webImg.setVisible(webbed); if (webbed) this.webImg.setPosition(S.pos.x, S.pos.y - 14);
     if (this.barrier?.ring) this.barrier.ring.setPosition(S.pos.x, S.pos.y - 8).setScale(1 + Math.sin(time / 200) * 0.05);
@@ -493,7 +495,7 @@ export class WorldScene extends Phaser.Scene {
     for (const r of this.cut) {
       if (time > r.down) {
         r.down = 0; this.cut.delete(r); (PLANT_FRAMES[r.cfg.id] ? r.s.setTexture('jplants', r.cfg.id) : r.s.setTexture(r.cfg.id)).setOrigin(0.5, r.cfg.id === 'tree' ? 0.95 : 1);
-        if (SOLID.has(r.ch)) this.solid[r.y * this.cols + r.x] = 1;
+        if (SOLID.has(r.ch)) this.solid[(r.y + this.oy) * this.cols + r.x] = 1;
       }
     }
   }
@@ -663,6 +665,10 @@ export class WorldScene extends Phaser.Scene {
     if (cfg.thunder) { this.float(S.pos.x + 14, S.pos.y - 60, '⚡ shock', '#ffe46a'); this.cameras.main.flash(90, 255, 232, 120); }
     if ((sl.v6 || cfg.studio) && sl.s.anims) { sl.anim = 'attack'; sl.atkUntil = this.time.now + 420; sl.s.play((sl.v6 || cfg.studio.key) + ':attack', true); }
     if (cfg.drain) { const m = Math.min(S.mana, cfg.drain); if (m > 0) { S.mana -= m; refreshMana(); this.float(S.pos.x - 12, S.pos.y - 52, `-${m} mana`, '#c9a0ff'); } }
+    if (cfg.steal && Math.random() < cfg.steal.chance) {   // v0.21.6.1: the snow monkey grabs a piece of fruit (you get it back if you drop the monkey)
+      const have = cfg.steal.items.filter(id => (S.inv[id] || 0) > 0);
+      if (have.length) { const id = have[Math.floor(Math.random() * have.length)]; G.take(id, 1); (sl.stolen ||= []).push(id); this.float(S.pos.x, S.pos.y - 58, `-1 ${G.item(id)?.name || id} (stolen!)`, '#ffb36a'); }
+    }
     if (cfg.pilfer) { const n = Math.min(S.gold, cfg.pilfer[0] + Math.floor(Math.random() * (cfg.pilfer[1] - cfg.pilfer[0] + 1))); if (n > 0) { S.gold -= n; sl.pilfered = (sl.pilfered || 0) + n; this.float(S.pos.x, S.pos.y - 58, `-${n} gold`, '#ffd36a'); G.S.stats && refreshHud(); } }
     refreshHud();
     if (cfg.jungle) this.followerKnock();
@@ -806,7 +812,7 @@ export class WorldScene extends Phaser.Scene {
     if (!best) {
       const cx = Math.floor(px / T), cy = Math.floor(py / T);
       for (let y = cy - 1; y <= cy + 1; y++) for (let x = cx - 1; x <= cx + 1; x++) {
-        const r = this.res.get(y * this.cols + x);
+        const r = this.res.get((y + this.oy) * this.cols + x);
         if (r && !r.down) consider({ kind: 'res', ref: r, label: r.cfg.label }, dist(x * T + 16, y * T + 18), 46);
       }
     }
@@ -814,8 +820,8 @@ export class WorldScene extends Phaser.Scene {
     const dock = !this.sailing && G.nearDock(px, py);
     if (!best && dock && !(this.fishUntil > this.time.now)) best = { kind: 'dock', ref: dock, label: 'Pier', d: 0 };
     if (!best && G.S.inv[G.D.items.fishing.rod] > 0) {   // fishing: stand next to open water with a rod
-      const cx = Math.floor(px / T), cy = Math.floor(py / T), rows = G.D.world.rows;
-      for (let y = cy - 1; y <= cy + 1 && !best; y++) for (let x = cx - 1; x <= cx + 1; x++) if (rows[y]?.[x] === '~') { best = { kind: 'water', label: 'Fish', d: 0 }; break; }
+      const cx = Math.floor(px / T), cy = Math.floor(py / T);
+      for (let y = cy - 1; y <= cy + 1 && !best; y++) for (let x = cx - 1; x <= cx + 1; x++) if (G.tileAt(x, y) === '~') { best = { kind: 'water', label: 'Fish', d: 0 }; break; }
     }
     this.target = best;
     setAction(best ? best.label : null);
@@ -903,7 +909,7 @@ export class WorldScene extends Phaser.Scene {
     const bonus = G.miningBonus(r.cfg); if (bonus) { G.give(bonus, 1); this.float(r.s.x, r.s.y - 52, `+1 ${G.item(bonus).name}`, '#e8c01a'); }
     r.down = this.time.now + r.cfg.respawn * 1000; this.cut.add(r);
     r.s.setTexture({ tree: 'stump', jtree: 'stump', vine: 'stubble', bush: 'stubble', rock: 'rubble', wheat: 'stubble', apple_tree: 'stump', pear_tree: 'stump', grapevine: 'stubble', kiwi_vine: 'stubble' }[r.cfg.id]).setOrigin(0.5, 1);
-    if (r.ch !== 'W') this.solid[r.y * this.cols + r.x] = 0;
+    if (r.ch !== 'W') this.solid[(r.y + this.oy) * this.cols + r.x] = 0;
   }
 
   attack(sl) {
@@ -1009,6 +1015,7 @@ export class WorldScene extends Phaser.Scene {
       G.noteMob(sl.kind, 'kills'); G.countWeaponKill(sl.by); if (sl.sp?.rescue) { G.rescueKill(sl.sp.rescue); if (G.rescueState(sl.sp.rescue)?.state === 'active' && !G.captorsLeft(sl.sp.rescue)) toast('The captors are down. Go and free the hostage.', 'gold big'); }
       { const bid = sl.sp?.base || G.rescueDef(sl.sp?.rescue || '')?.base;   // v0.20.3: base guards and hostage captors are the same men
         if (bid) { if (sl.sp?.base) for (const r of G.baseLinked(bid)) if (G.rescueState(r.id)?.state === 'active') { G.rescueKill(r.id); if (!G.captorsLeft(r.id)) toast('The captors are down. Go and free the hostage.', 'gold big'); } G.baseKill(bid); } }
+      if (sl.stolen?.length) { for (const id of sl.stolen) G.give(id, 1); this.float(sl.x, sl.y - 70, `+${sl.stolen.length} fruit back`, '#ffb36a'); sl.stolen = []; }
       if (sl.pilfered) { S.gold += sl.pilfered; this.float(sl.x, sl.y - 58, `+${sl.pilfered} gold back`, '#ffd36a'); }
       if (sl.sp?.respawnMin) sl.sp.coolUntil = G.nowMin() + sl.sp.respawnMin;
       const k = S.stats.kills; k[sl.kind] = (k[sl.kind] || 0) + 1; if (cfg.like) k[cfg.like] = (k[cfg.like] || 0) + 1;   // orange slimes count as slimes too
@@ -1212,7 +1219,7 @@ export class WorldScene extends Phaser.Scene {
   // Poison, spore air and camps, once a second.
   hazards() {
     const S = G.S, tx = Math.floor(S.pos.x / T), ty = Math.floor(S.pos.y / T);
-    if (!this.sailing && this.spore[ty * this.cols + tx]) {
+    if (!this.sailing && this.spore[(ty + this.oy) * this.cols + tx]) {
       if (!S.tips.sporeWarn) { S.tips.sporeWarn = 1; lumen('That green haze is spore air. It poisons you slowly unless you wear a Filter Mask. Roads and camps are clear. Masks are sold at the Cairn forge.', 9000); }
       if (!G.hasFilter() && ++this.sporeAcc >= 3) { this.sporeAcc = 0; G.addPoison(2); this.float(S.pos.x, S.pos.y - 52, 'spore air', '#9fe86a'); }
     }
@@ -1276,7 +1283,7 @@ export class WorldScene extends Phaser.Scene {
     for (const def of defs) {
       const [x, y, w, h] = def.rect, own = S.land?.plots[def.id];
       keep(this.add.image(x * T + 16, (y + h) * T + 34, own ? 'sign_own' : 'sign').setOrigin(0.5, 1).setDepth((y + h) * T + 34));
-      for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.solid[j * this.cols + i] = own?.done ? 1 : 0;
+      for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.solid[(j + this.oy) * this.cols + i] = own?.done ? 1 : 0;
       const g = keep(this.add.graphics().setDepth(y * T + 2));
       if (own?.done) {
         const bp = G.blueprint(own.bp), b = { id: 'plot_' + def.id, x, y, w, h, roof: bp.roof, door: [x + Math.floor(w / 2), y + h] };
@@ -1600,7 +1607,7 @@ export class WorldScene extends Phaser.Scene {
   dogMenu() { this.petMenu('dog'); }
   eagleWater() {                                                         // is there water close to the hero?
     const R = G.PETS().eagle.fishRange, cx = Math.floor(G.S.pos.x / T), cy = Math.floor(G.S.pos.y / T);
-    for (let y = cy - R; y <= cy + R; y++) for (let x = cx - R; x <= cx + R; x++) if (x >= 0 && y >= 0 && x < this.cols && y < this.rows && this.water[y * this.cols + x] === 1) return true;
+    for (let y = cy - R; y <= cy + R; y++) for (let x = cx - R; x <= cx + R; x++) if (x >= 0 && y >= -this.oy && x < this.cols && y < this.rows - this.oy && this.water[(y + this.oy) * this.cols + x] === 1) return true;
     return false;
   }
   eagleFish() {

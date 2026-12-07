@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.21.6.1",
+   "name": "Teahaven Moves North",
+   "date": "2026-12-07",
+   "commit": "e57103d",
+   "summary": "A patch for the v0.20 Blue Goblin Village: Teahaven now has its own territory north of the old map, so the Emberwell to Saltby pass is open meadow again.",
+   "highlights": [
+    "The old pass is back as it was: Georgy's spot, the First Mark shrine and the road to Saltby sit in open meadow with no village on top of them",
+    "The Cinder Cavern door is just a door in the meadow now, nowhere near any village building, and slimes no longer spawn in Teahaven",
+    "New northern land: the map grew upward without moving anything. Every old coordinate, save and quest spot stays exactly where it was",
+    "A bamboo forest (new Cut bamboo resource) walls off the pass from Teahaven, with the Bamboo Road running through it",
+    "Two new papercut mobs, about as strong as a slime: the Snow Monkey, which steals fruit from your pack most of the time (drop it to get the fruit back), and the Wild Boar",
+    "Old saves load untouched; Teahaven's people simply live in the new village"
+   ],
+   "screenshots": [
+    "desktop-original-pass.jpg",
+    "desktop-bamboo-gate.jpg",
+    "desktop-bamboo-road.jpg",
+    "desktop-teahaven.jpg",
+    "phone-bamboo-road.jpg"
+   ]
+  },
+  {
    "version": "v0.21.6",
    "name": "Lyceria Guilds",
    "date": "2026-12-07",
