@@ -139,7 +139,7 @@ export class WorldScene extends Phaser.Scene {
     // people (they stand still, so their depth is set once)
     this.npcs = D.npcs.npcs.map(n => {
       const k = n.goblin ? null : this.v6[n.id];   // v0.20.3.8: goblins use their own goblin-frame art in the world (the paper-cut person recipe is human)
-      if (!k) return { ...n, s: this.add.image(n.x * T + 16, n.y * T + 28, 'npc_' + n.id).setOrigin(0.5, 0.92) };
+      if (!k) return { ...n, s: this.add.image(n.x * T + 16, n.y * T + 28, 'npc_' + n.id).setOrigin(0.5, 0.92).setScale(n.scale || 1) };   // v0.20.3.9: blue goblins are about half a human's height (data: npc.scale)
       const sp = this.add.sprite(n.x * T + 16, n.y * T + 30, k, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(D.sprites.size || 52, D.sprites.size || 52);
       { const an = this.anims.get(k + ':idle'), nf = an ? an.frames.length : 1; sp.play({ key: k + ':idle', startFrame: Math.floor(Math.random() * Math.min(3, nf)) }); }
       return { ...n, s: sp };

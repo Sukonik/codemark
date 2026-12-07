@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "v0.20.3.9",
+   "name": "Half-Size Goblins",
+   "date": "2026-12-07",
+   "commit": "pending",
+   "summary": "Blue Goblins are now about half a human's height, and the caravan guard Dorian is a proper human again.",
+   "highlights": [
+    "The Blue Goblins of Teahaven stand about half as tall as a human, so they read as small, cute goblins next to you (set per person in data/npcs.json as scale)",
+    "Fix: Dorian Voss, the human caravan guard, still had goblin blue skin in his hidden sprite recipe, so he looked like a blue person pretending to be a goblin. He is human now",
+    "New test: blue skin is only allowed on goblins, and every goblin must use the goblin frame"
+   ],
+   "screenshots": [
+    "desktop-half-size-goblins.jpg",
+    "desktop-small-goblins.jpg"
+   ]
+  },
+  {
    "version": "v0.20.3.8",
    "name": "Blue Goblins Appear",
    "date": "2026-12-07",
