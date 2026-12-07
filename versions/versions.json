@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.20.3.8",
+   "name": "Blue Goblins Appear",
+   "date": "2026-12-07",
+   "commit": "9ddbc8e",
+   "summary": "Fix: the Blue Goblins of Teahaven now actually show up in the world as goblins in kimono and hats.",
+   "highlights": [
+    "Fix: in the game world the Teahaven people were still drawn as armored humans with blue faces, because their old person art took priority over the goblin art. They now draw as blue goblins with pointed ears, a kind smile, a kimono, and a straw kasa hat, an elder's black cap or a headband",
+    "Dorian Voss, the human caravan guard, stays human",
+    "Earlier screenshots only showed the goblin art in sprite sheets and menus, which is why they never appeared in the village views. New screenshots show them in Teahaven itself",
+    "Nothing else changes. Saves, shops, contracts and the Snagwood camp are untouched"
+   ],
+   "screenshots": [
+    "desktop-teahaven-goblins.jpg",
+    "desktop-goblin-closeup.jpg"
+   ]
+  },
+  {
    "version": "v0.20.3.7",
    "name": "Snagwood",
    "date": "2026-12-07",

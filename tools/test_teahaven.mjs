@@ -40,3 +40,4 @@ S = fresh(); assert.ok(!G.storyChapters().find(c => c.id === 'teahaven').done); 
 // old saves load with the new field
 const old = JSON.parse(JSON.stringify(S)); delete old.teahaven; G.setState(G.migrate ? G.migrate(old) : old); assert.ok(G.S.teahaven && G.S.teahaven.standing === 0, 'old saves get a Teahaven record');
 console.log('teahaven ok');
+assert.ok(/n\.goblin \? null : this\.v6\[n\.id\]/.test(fs.readFileSync(new URL('../js/world.js', import.meta.url), 'utf8')), 'goblin NPCs draw their own goblin art in the world, not the human paper-cut recipe');

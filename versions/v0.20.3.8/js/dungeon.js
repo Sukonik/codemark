@@ -1,0 +1,196 @@
+// v0.14.1 Dungeons and boss fights for the world scene. Geometry comes from world.json dungeons[] (built by tools/build_world.py),
+// boss rules from js/boss.js and data/bosses.json. Everything here is drawing and wiring; the rules are tested in Node.
+import * as G from './state.js';
+import { UI, toast, dialog, lumen, refreshHud } from './ui.js';
+import { makeBossArt } from './bossart.js';
+import { newBoss, bossHurt, bossStep, exposed } from './boss.js';
+
+const T = 32;
+const hex = s => parseInt(s.replace('#', ''), 16);
+
+export function setupDungeons(sc) {
+  makeBossArt(sc);
+  const ds = G.dungeonDefs();
+  sc.dun = { defs: ds, torches: [], blades: [], lava: [], glyphs: [], lights: [], boss: null, intro: {}, coolUntil: 0, valves: [], doors: [], exits: [] };
+  for (const d of ds) {
+    const [ex, ey] = d.entrance;
+    sc.add.image(ex * T + 16, (ey + 1) * T, 'dun_door').setOrigin(0.5, 1).setDepth((ey + 1) * T);
+    sc.solid[ey * sc.cols + ex] = 1;
+    sc.dun.doors.push({ d, x: ex * T + 16, y: (ey + 1) * T + 10 });
+    const [xx, xy] = d.exit; sc.add.image(xx * T + 16, xy * T + 16, 'dun_exit').setDepth(xy * T);
+    sc.dun.exits.push({ d, x: xx * T + 16, y: xy * T - 6 });
+    for (const [tx, ty] of d.torches) {
+      const g = sc.add.image(tx * T + 16, ty * T + 8, 'glow').setBlendMode('ADD').setTint(0xff9a3a).setScale(1.0).setDepth(5000);
+      sc.add.rectangle(tx * T + 16, ty * T + 14, 4, 10, 0x3b2a1a).setDepth(ty * T + 14);
+      sc.dun.torches.push({ g, x: tx * T + 16, y: ty * T + 8, seed: tx * 7 + ty * 3 });
+      sc.dun.lights.push({ x: tx * T + 16, y: ty * T + 8, id: d.id });
+    }
+    for (const tr of d.traps || []) {
+      const s = sc.add.image(tr.x * T + 16, tr.y * T + 16, 'dun_blade').setDepth(tr.y * T + 20);
+      sc.dun.blades.push({ s, tr, cx: tr.x * T + 16, id: d.id });
+    }
+    for (const [a, b, c, e] of d.lava || []) {
+      const w = (c - a + 1) * T, h = (e - b + 1) * T;
+      const r = sc.add.rectangle(a * T, b * T, w, h, 0xff5a1a, 0.85).setOrigin(0).setDepth(b * T - 4);
+      const gl = sc.add.rectangle(a * T, b * T, w, h, 0xffc060, 0.25).setOrigin(0).setDepth(b * T - 3).setBlendMode('ADD');
+      sc.dun.lava.push({ r, gl, rect: [a * T, b * T, (c + 1) * T, (e + 1) * T], id: d.id });
+    }
+    if (d.valve) { const [vx, vy] = d.valve; sc.add.image(vx * T + 16, vy * T + 16, 'dun_valve').setDepth(vy * T + 16); sc.dun.valves.push({ d, x: vx * T + 16, y: vy * T + 16 }); }
+    for (const [gx, gy] of d.pillarGlyphs || []) { const s = sc.add.image(gx * T + 16, gy * T + 16, 'dun_glyph').setBlendMode('ADD').setAlpha(0.8).setDepth(gy * T + 20); sc.dun.glyphs.push(s); }
+  }
+}
+
+// Door targets for the Act button (called from updateTarget).
+export function dungeonTargets(sc, consider, dist) {
+  if (!sc.dun) return;
+  for (const o of sc.dun.doors) consider({ kind: 'dungeon', ref: o.d, label: 'Enter' }, dist(o.x, o.y), 40);
+  for (const o of sc.dun.exits) consider({ kind: 'dungeonExit', ref: o.d, label: 'Leave' }, dist(o.x, o.y), 44);
+  for (const o of sc.dun.valves) consider({ kind: 'valve', ref: o.d, label: sc.time.now < sc.dun.coolUntil ? 'Cooled' : 'Turn valve' }, dist(o.x, o.y), 44);
+}
+export function useDungeonTarget(sc, t) {
+  const S = G.S;
+  if (t.kind === 'dungeon') {
+    const d = t.ref, b = G.bossOf(d.id); if (!G.dungeonDef(d.id)) return;
+    if (S.pets.dungeon === 'wait') for (const k of ['dog', 'cat', 'eagle']) if (G.petOutId(k)) { const dp = UI.dogPos && UI.dogPos(k); G.petWait(k, dp ? dp.x : S.pos.x, dp ? dp.y : S.pos.y, true); }
+    S.pos.x = d.enter[0] * T + 16; S.pos.y = d.enter[1] * T + 4; S.dungeons.entered[d.id] = true;
+    sc.cameras.main.flash(250, 10, 8, 6); sc.trail.length = 0; sc.refollow(); G.logEvent(`Entered ${d.name}`);
+    toast(d.name, 'gold big'); if (b && G.bossReady(b.id)) lumen('Something big lives at the far end. Ordinary hits will barely scratch it. Look for a weak point.', 8000);
+    G.autosave();
+  } else if (t.kind === 'dungeonExit') {
+    const d = t.ref; removeBoss(sc);
+    for (const w of G.petsWaiting()) if (w.auto) { G.petCall(w.id); const sp = sc.dogSprite(w.id); if (sp) sp.setPosition(d.entrance[0] * T + 16, (d.entrance[1] + 2) * T); }
+    S.pos.x = d.entrance[0] * T + 16; S.pos.y = (d.entrance[1] + 2) * T; sc.cameras.main.flash(250, 240, 230, 200); sc.trail.length = 0; sc.refollow(); G.autosave();
+  } else if (t.kind === 'valve') {
+    if (sc.time.now < sc.dun.coolUntil) return toast('The lava is already cooled.');
+    sc.dun.coolUntil = sc.time.now + 120000; toast('Water floods the channels. The lava cools to stone for two minutes.', 'good big'); sc.cameras.main.flash(300, 160, 200, 255);
+  }
+}
+
+const inRect = (x, y, r) => x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3];
+function arenaOf(d) { const [a, b, c, e] = d.arena; return [a * T, b * T, (c + 1) * T, (e + 1) * T]; }
+
+function spawnBoss(sc, d) {
+  const def = G.bossOf(d.id); if (!def || !G.bossReady(def.id) || sc.dun.boss) return;
+  const [bx, by] = d.bossAt, x = bx * T + 16, y = by * T + 16, [w, h] = def.size;
+  const s = sc.add.image(x, y, 'boss_' + def.art).setOrigin(0.5, 0.92).setDisplaySize(w, h).setDepth(y).setAlpha(0);
+  sc.tweens.add({ targets: s, alpha: 1, duration: 700 });
+  const cfg = { name: def.name, tier: 'boss', hp: def.hp, damage: def.damage, speed: def.speed, xp: def.xp, hitMs: def.hitMs, big: true, dboss: def };
+  const sl = { kind: def.id, cfg, sp: { dboss: true, rect: [0, 0, 0, 0] }, x, y, s, hp: def.hp, hitAt: 0, dir: 0, turn: 0, stunUntil: 0, tint: 0, base: 1, bst: newBoss(def, sc.time.now), noted: true, w, h };
+  sc.slimes.push(sl); sc.dun.boss = sl; sc.dun.bossDungeon = d;
+  if (!sc.dun.intro[def.id]) { sc.dun.intro[def.id] = true; dialog(def.intro); }
+}
+export function removeBoss(sc) {
+  const b = sc.dun?.boss; if (!b) return;
+  const i = sc.slimes.indexOf(b); if (i >= 0) sc.slimes.splice(i, 1);
+  sc.tweens.killTweensOf(b.s); b.s.destroy(); sc.dun.boss = null;
+}
+
+// The Cinder-Heart Lantern's passive fire: in the dark, shadow mobs close to you burn.
+function auraTick(sc, time) {
+  const S = G.S; if (!G.gearStat('burnAura') || time < (sc.auraAt || 0)) return; sc.auraAt = time + 1200;
+  if (G.darkness() < 0.5 && !G.inDungeon()) return;
+  for (const m of [...sc.slimes]) if (m.hp > 0 && !m.cfg.dboss && (m.cfg.jungle || m.cfg.shadow) && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) < 90) { sc.float(m.x, m.y - 40, 'burn', '#ff9a4a'); sc.hitSrc = 'other'; sc.hurtSlime(m, 2); }
+}
+export function updateDungeons(sc, time, delta) {
+  auraTick(sc, time);
+  const S = G.S, D = sc.dun; if (!D || !D.defs.length) return;
+  const here = G.dungeonAtTile(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T));
+  for (const t of D.torches) t.g.setAlpha(0.5 + 0.18 * Math.sin(time / 130 + t.seed) + 0.08 * Math.sin(time / 47 + t.seed * 2)).setScale(0.95 + 0.07 * Math.sin(time / 170 + t.seed));
+  const cool = time < D.coolUntil;
+  for (const l of D.lava) { l.r.setFillStyle(cool ? 0x5d5a55 : 0xff5a1a, cool ? 1 : 0.85); l.gl.setAlpha(cool ? 0 : 0.18 + 0.12 * Math.sin(time / 260 + l.rect[0])); }
+  for (const g of D.glyphs) g.setAngle(time / 40 % 360);
+  if (!here) { if (D.boss) removeBoss(sc); return; }
+  // blade traps swing across the corridor
+  for (const b of D.blades) {
+    if (b.id !== here) continue; const ph = Math.sin(time / b.tr.ms * Math.PI * 2 + b.cx);
+    b.s.setPosition(b.cx + ph * b.tr.range * T, b.tr.y * T + 16); b.s.setAngle(ph * 18);
+    if (time > (b.hitAt || 0) && Math.hypot(b.s.x - S.pos.x, b.s.y - (S.pos.y - 10)) < 22) { b.hitAt = time + 900; sc.hitPlayer({ hp: 0, x: b.s.x, y: b.s.y, s: b.s, cfg: {} }, { damage: b.tr.dmg, cause: 'trap' }); }
+  }
+  // lava burns unless it has been cooled
+  if (!cool && time > (D.lavaAt || 0)) for (const l of D.lava) if (l.id === here && inRect(S.pos.x, S.pos.y, l.rect)) { D.lavaAt = time + 600; sc.hitPlayer({ hp: 0, x: S.pos.x, y: S.pos.y, s: sc.player, cfg: {} }, { damage: 2, cause: 'lava' }); break; }
+  // the boss wakes when you step into its arena
+  const d = D.defs.find(x => x.id === here);
+  if (d && !D.boss && G.bossReady(G.bossOf(d.id)?.id) && inRect(S.pos.x, S.pos.y, arenaOf(d))) spawnBoss(sc, d);
+  if (D.boss && !inRect(S.pos.x, S.pos.y, [arenaOf(D.bossDungeon)[0] - 160, arenaOf(D.bossDungeon)[1] - 160, arenaOf(D.bossDungeon)[2] + 160, arenaOf(D.bossDungeon)[3] + 160])) removeBoss(sc);   // you ran away: it goes back to sleep at full health
+}
+
+// ---- the fight ----
+export function bossTick(sc, sl, time, dt, d) {
+  const S = G.S, def = sl.cfg.dboss, st = sl.bst; st.hp = sl.hp;
+  const ux = d > 0 ? (S.pos.x - sl.x) / d : 0, uy = d > 0 ? (S.pos.y - sl.y) / d : 0;
+  const r = bossStep(def, st, { dist: d, ux, uy }, time);
+  if (r.vx || r.vy) { const sp = def.speed * r.mult * dt; sc.moveBody(sl, r.vx * sp, r.vy * sp); sl.s.setFlipX(r.vx < 0); }
+  for (const a of r.acts) bossAct(sc, sl, def, a, time, ux, uy);
+  const open = exposed(def, st, time), ph = st.phase;
+  sl.s.setPosition(sl.x, sl.y + (ph === 'knee' ? 12 : 0)).setDepth(sl.y).setDisplaySize(sl.w, sl.h * (ph === 'knee' ? 0.86 : 1));
+  if (sc.time.now - (sl.hurtAt || 0) > 120) {
+    if (ph === 'windup' || ph === 'slamWarn' || ph === 'inhale') sl.s.setTint(Math.floor(time / 110) % 2 ? 0xffe9a0 : 0xffffff);
+    else if (open) sl.s.setTint(Math.floor(time / 200) % 2 ? 0x9fe8ff : 0xffffff);
+    else if (st.enraged) sl.s.setTint(0xffb0a0); else sl.s.clearTint();
+  }
+  sl.s.setAlpha(1);
+}
+function ring(sc, x, y, r, col, ms) { const c = sc.add.circle(x, y, 8, col, 0.3).setStrokeStyle(2, 0xffffff).setDepth(7000); sc.tweens.add({ targets: c, radius: r, alpha: 0.05, duration: ms, onComplete: () => c.destroy() }); }
+function bossAct(sc, sl, def, a, time, ux, uy) {
+  const S = G.S, water = 1 - Math.min(0.8, G.gearStat('waterResist') / 100);
+  switch (a.t) {
+    case 'melee': sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); break;
+    case 'windup': sc.float(sl.x, sl.y - sl.h, 'charging!', '#ffe9a0'); break;
+    case 'open': sc.float(sl.x, sl.y - sl.h, 'OPEN', '#9fe8ff'); break;
+    case 'enrage': sc.float(sl.x, sl.y - sl.h - 10, 'enraged', '#ff8f7a'); sc.cameras.main.shake(200, 0.006); break;
+    case 'wave': {
+      const c = sc.add.ellipse(sl.x, sl.y - 14, 26, 12, 0x7fd6ff, 0.8).setStrokeStyle(2, 0xffffff).setDepth(7000), tx = S.pos.x, ty = S.pos.y - 10;
+      sc.tweens.add({ targets: c, x: tx, y: ty, duration: 650, onComplete: () => { c.destroy(); if (Math.hypot(S.pos.x - tx, S.pos.y - 10 - ty) < 34) sc.hitPlayer(sl, { damage: Math.max(1, Math.round(a.dmg * water)), cause: 'boss' }); } });
+      break;
+    }
+    case 'warn': ring(sc, sl.x, sl.y, a.radius, 0xffb060, a.ms); sc.float(sl.x, sl.y - sl.h, 'SLAM!', '#ffb060'); break;
+    case 'slam': {
+      ring(sc, sl.x, sl.y, a.radius, 0xffffff, 260); sc.cameras.main.shake(260, 0.01);
+      const d = Math.hypot(S.pos.x - sl.x, S.pos.y - sl.y);
+      if (d < a.radius) { sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); const k = a.knock / (d || 1); sc.moveBody(S.pos, (S.pos.x - sl.x) * k * 0.5, (S.pos.y - sl.y) * k * 0.5); }
+      break;
+    }
+    case 'rise': sc.float(sl.x, sl.y - sl.h, 'it rises', '#ffffff'); break;
+    case 'inhale': sc.float(sl.x, sl.y - sl.h, 'inhaling... hit its jaws!', '#ffd36a'); break;
+    case 'breath': {
+      const cone = sc.add.triangle(sl.x, sl.y - 20, 0, 0, a.range * ux - a.range * uy * 0.5, a.range * uy + a.range * ux * 0.5, a.range * ux + a.range * uy * 0.5, a.range * uy - a.range * ux * 0.5, 0xff8a2a, 0.55).setOrigin(0, 0).setDepth(7000);
+      sc.tweens.add({ targets: cone, alpha: 0, duration: 1100, onComplete: () => cone.destroy() });
+      const dx = S.pos.x - sl.x, dy = S.pos.y - sl.y, dd = Math.hypot(dx, dy) || 1;
+      if (dd < a.range && (dx * a.ux + dy * a.uy) / dd > 0.55) sc.hitPlayer(sl, { damage: Math.max(1, Math.round(a.dmg * water)), cause: 'boss' });
+      break;
+    }
+    case 'recover': sc.float(sl.x, sl.y - sl.h, 'it shakes off the stun', '#ffffff'); break;
+  }
+}
+
+// Damage to a boss (called from hurtSlime). Returns true when the call was fully handled here.
+export function bossHit(sc, sl, dmg, src) {
+  const def = sl.cfg.dboss, st = sl.bst, now = sc.time.now;
+  const r = bossHurt(def, st, dmg, src || 'other', now);
+  sl.hurtAt = now; sl.hp = Math.max(0, sl.hp - r.dmg); st.hp = sl.hp;
+  sc.float(sl.x, sl.y - sl.h, '-' + r.dmg + (r.dmg < dmg * 0.5 ? ' (resisted)' : ''), r.dmg < dmg * 0.5 ? '#9aa4ab' : '#fff');
+  sl.s.setTintFill(0xffffff); sc.time.delayedCall(90, () => { if (sl.s.active) sl.s.clearTint(); });
+  for (const e of r.events) {
+    if (e.t === 'kneel') { sc.float(sl.x, sl.y - sl.h - 14, 'the eye is struck!', '#9fe8ff'); sc.cameras.main.shake(220, 0.008); }
+    if (e.t === 'stunned') { sc.float(sl.x, sl.y - sl.h - 14, 'STUNNED - the core is open!', '#ffd36a'); sc.cameras.main.flash(160, 255, 200, 120); }
+  }
+  if (sl.hp <= 0) bossDown(sc, sl);
+  return true;
+}
+function bossDown(sc, sl) {
+  const def = sl.cfg.dboss, S = G.S;
+  const i = sc.slimes.indexOf(sl); if (i >= 0) sc.slimes.splice(i, 1);
+  sc.dun.boss = null; sc.tweens.killTweensOf(sl.s);
+  sc.tweens.add({ targets: sl.s, alpha: 0, duration: def.mechanic === 'duel' ? 1200 : 700, onComplete: () => sl.s.destroy() });
+  sc.cameras.main.flash(300, 255, 255, 255);
+  G.addXp('melee', def.xp); G.noteMob?.(def.id, 'kills');
+  const res = G.bossWon(def.id);
+  const lines = [...(def.defeat || [])];
+  if (res.pledged && def.pledge) lines.push(...def.pledge.lines);
+  dialog(lines, () => {
+    if (res.gold) toast(`+${res.gold} gold`, 'gold');
+    for (const l of res.loot) toast(l.dup ? `${l.name} (again): gold instead` : `Got the ${l.name}`, 'gold big');
+    if (res.pledged) toast(res.joined ? `${G.npcInfo(def.pledge.npc).name} joins you. Menu > People > Followers.` : `${G.npcInfo(def.pledge.npc).name} waits for you on the Saltby docks.`, 'good big');
+    refreshHud(); sc.updateQuestNpcs();
+  });
+}
