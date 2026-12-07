@@ -246,6 +246,53 @@ export function makeBuilding(scene, b) {
   });
 }
 
+// v0.20.3: enemy bases. Six looks, each unmistakable from across a meadow: no windows, a banner of the faction's colour, a door with a yard in front.
+export function makeBase(scene, b, kind = {}) {
+  const T = 32, w = b.w * T, h = b.h * T, mark = kind.mark || '#8a3a2a', look = b.look;
+  canvas(scene, 'bld_' + b.id, w + 8, h + 20, (ctx) => {
+    const ox = 4, top = 16, dx = ox + (b.door[0] - b.x) * T + 6, wallTop = top + Math.round(h * 0.42), R = (x, y, ww, hh, c) => { ctx.fillStyle = c; ctx.fillRect(ox + x, top + y, ww, hh); };
+    ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillRect(ox + 6, top + h - 4, w, 10);
+    const flag = (x, y) => { R(x, y - 6, 2, 26, '#3a2a1c'); ctx.fillStyle = mark; ctx.beginPath(); ctx.moveTo(ox + x + 2, top + y - 6); ctx.lineTo(ox + x + 20, top + y); ctx.lineTo(ox + x + 2, top + y + 8); ctx.closePath(); ctx.fill(); };
+    const door = (c = '#2a1a10') => { R(dx - ox, h - 24, 20, 24, c); R(dx - ox + 2, h - 22, 16, 22, 'rgba(0,0,0,.35)'); };
+    if (look === 'lodge') {                                        // bandits: rough log hut, hay roof, a stake fence and a skull flag
+      R(0, wallTop - top, w, h - (wallTop - top), '#6a4a2c'); for (let y = wallTop - top + 4; y < h; y += 8) R(0, y, w, 2, '#3f2a18');
+      ctx.fillStyle = '#9a7a3a'; ctx.beginPath(); ctx.moveTo(ox - 6, wallTop); ctx.lineTo(ox + w / 2, top - 12); ctx.lineTo(ox + w + 6, wallTop); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(60,40,10,.45)'; ctx.lineWidth = 2; for (let i = 1; i < 6; i++) { ctx.beginPath(); ctx.moveTo(ox + w / 2, top - 8); ctx.lineTo(ox - 6 + i * (w + 12) / 6, wallTop); ctx.stroke(); }
+      for (let x = 2; x < w - 4; x += 12) { R(x, h - 10, 6, 14, '#4a3220'); ctx.fillStyle = '#4a3220'; ctx.beginPath(); ctx.moveTo(ox + x, top + h - 10); ctx.lineTo(ox + x + 3, top + h - 18); ctx.lineTo(ox + x + 6, top + h - 10); ctx.closePath(); ctx.fill(); }
+      door(); flag(w - 26, wallTop - top - 14);
+    } else if (look === 'pagoda') {                                // ninjas: black walls, two curved red-edged roofs, one paper lantern
+      R(8, wallTop - top, w - 16, h - (wallTop - top), '#22222c'); R(8, h - 6, w - 16, 6, '#14141a'); R(26, 2, w - 52, wallTop - top - 14, '#2c2c38'); for (let x = 36; x < w - 40; x += 22) R(x, 14, 4, 12, '#0a0a10');
+      for (let x = 16; x < w - 20; x += 22) R(x, wallTop - top + 16, 4, 14, '#0a0a10');
+      const roof = (y, inset, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(ox + inset - 8, top + y + 14); ctx.quadraticCurveTo(ox + inset + 6, top + y + 14, ox + inset + 14, top + y); ctx.lineTo(ox + w - inset - 14, top + y); ctx.quadraticCurveTo(ox + w - inset - 6, top + y + 14, ox + w - inset + 8, top + y + 14); ctx.closePath(); ctx.fill(); ctx.fillStyle = mark; ctx.fillRect(ox + inset - 8, top + y + 12, w - 2 * inset + 16, 3); };
+      roof(wallTop - top - 14, 2, b.roof || '#2a2a3a'); roof(-10, 22, b.roof || '#2a2a3a');
+      door('#3a1a1a'); ctx.fillStyle = '#d8402a'; ctx.beginPath(); ctx.arc(dx + 10, top + h - 34, 6, 0, 6.3); ctx.fill(); R(dx - ox + 9, h - 52, 2, 12, '#3a2a1c');
+    } else if (look === 'fort') {                                  // hirelings: grey stone block, battlements, arrow slits, an iron door
+      R(0, wallTop - top, w, h - (wallTop - top), '#8a8a92'); for (let x = 0; x < w; x += 16) R(x, wallTop - top - 8, 10, 10, '#7a7a82');
+      for (let y = wallTop - top + 10; y < h; y += 12) R(0, y, w, 1, 'rgba(0,0,0,.18)');
+      for (let x = 14; x < w - 12; x += 28) R(x, wallTop - top + 12, 4, 14, '#1c1c22');
+      R(0, wallTop - top - 10, w, 4, b.roof || '#5a6a9a'); door('#3a3a44'); R(dx - ox, h - 24, 20, 3, '#1c1c22'); flag(8, wallTop - top - 20);
+    } else if (look === 'tower') {                                 // rebels: tall watchtower with a conical roof and a long banner
+      const tw = Math.min(w - 8, 112), tx = Math.round((w - tw) / 2);
+      R(tx, 24, tw, h - 24, '#7c7c78'); for (let y = 34; y < h; y += 12) R(tx, y, tw, 1, 'rgba(0,0,0,.2)');
+      ctx.fillStyle = b.roof || '#3a6a4a'; ctx.beginPath(); ctx.moveTo(ox + tx - 8, top + 24); ctx.lineTo(ox + tx + tw / 2, top - 14); ctx.lineTo(ox + tx + tw + 8, top + 24); ctx.closePath(); ctx.fill();
+      R(tx + tw / 2 - 8, 34, 16, 14, '#1c1c22'); R(tx + tw / 2 - 2, 50, 4, 24, 'rgba(0,0,0,.25)'); flag(tx + tw + 2, 24); door('#3a2a1c');
+    } else if (look === 'redhall') {                               // cossacks: a long striped hall-tent, horse-head poles at each end
+      R(0, wallTop - top + 8, w, h - (wallTop - top) - 8, '#c8b89a');
+      ctx.fillStyle = b.roof || '#a82a2a'; ctx.beginPath(); ctx.moveTo(ox - 6, wallTop + 8); ctx.lineTo(ox + 16, top - 10); ctx.lineTo(ox + w - 16, top - 10); ctx.lineTo(ox + w + 6, wallTop + 8); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#e8dcc0'; for (let x = 14; x < w - 6; x += 26) { ctx.beginPath(); ctx.moveTo(ox + x, top - 10); ctx.lineTo(ox + x + 12, top - 10); ctx.lineTo(ox + x + 18, wallTop + 8); ctx.lineTo(ox + x + 6, wallTop + 8); ctx.closePath(); ctx.fill(); }
+      R(-2, 0, 4, 32, '#3a2a1c'); R(w - 2, 0, 4, 32, '#3a2a1c'); ctx.fillStyle = '#e8e0d0'; ctx.fillRect(ox - 6, top - 2, 10, 6); ctx.fillRect(ox + w - 4, top - 2, 10, 6);
+      door('#4a2a1a');
+    } else {                                                       // longhouse (vikings): turf roof, dragon-prow gables, round shields along the wall
+      R(0, wallTop - top, w, h - (wallTop - top), '#7a5a3a'); for (let y = wallTop - top + 4; y < h; y += 8) R(0, y, w, 2, '#4a3220');
+      ctx.fillStyle = '#4a6a34'; ctx.beginPath(); ctx.moveTo(ox - 8, wallTop + 4); ctx.lineTo(ox + 12, top - 8); ctx.lineTo(ox + w - 12, top - 8); ctx.lineTo(ox + w + 8, wallTop + 4); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.1)'; for (let y = top - 2; y < wallTop; y += 7) ctx.fillRect(ox + 4, y, w - 8, 2);
+      ctx.strokeStyle = '#3a2a1c'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(ox + 10, top - 6); ctx.quadraticCurveTo(ox - 2, top - 14, ox + 6, top - 16); ctx.moveTo(ox + w - 10, top - 6); ctx.quadraticCurveTo(ox + w + 2, top - 14, ox + w - 6, top - 16); ctx.stroke();
+      for (let x = 14; x < w - 20; x += 22) { if (Math.abs(x - (dx - ox)) < 20) continue; ctx.fillStyle = (x / 22) % 2 ? mark : '#d8c07a'; ctx.beginPath(); ctx.arc(ox + x + 8, top + h - 26, 8, 0, 6.3); ctx.fill(); ctx.strokeStyle = '#2a1a10'; ctx.lineWidth = 2; ctx.stroke(); }
+      door(); flag(w - 18, wallTop - top - 10);
+    }
+  });
+}
+
 // Camp props for Wayfarers' Rest: a campfire and tents (colour per tent).
 export function makeCamp(scene, tents) {
   canvas(scene, 'campfire', 40, 36, (ctx) => {

@@ -102,6 +102,7 @@ function defaults() {
     emancipation: { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 },   // v0.15.2: freed people, those sent to safety, and your name with Aldermark's nobles (k1), Lyceria (k2) and townsfolk
     anna: { bonus: false, state: '', paid: false, mansion: false, gift4k: false, title: '', royal: false, outfit: 'annastasia' },   // v0.18.6: Annastasia Valcrest and King Aldric's gifts
     lyceria: { standing: 0, cleared: {}, duke: false },
+    bases: {},   // v0.20.3: S.bases[id] = { kills, clears, cleared, last, taken, paid } (enemy bases, data/bases.json)
     order: { pending: false, letter: 0, joined: false, joinedDay: 0, walked: 0, status: 0, hired: 0, bound: 0 },   // v0.20.0: the BlackBeast Order (DRAFT)   // v0.19.0: your name with the Sahrani court (Kingdom 2)
     smith: { last: 0, say: '', weapon: '' },   // v0.18.6: Brynjolf's gifts
     rescues: {},   // v0.15.1: S.rescues[id] = { state: 'active' | 'freed' | 'done', kills, negotiated, outcome, day }
@@ -2429,3 +2430,57 @@ export function orderReaction(n) {   // a short line from people who notice your
   for (const g of Object.values(O.reactions || {})) if (new RegExp(g.role, 'i').test(n.role)) return g.lines[(S.time.day + n.id.length) % g.lines.length];
   return '';
 }
+
+// ---- v0.20.3: Enemy bases (data/bases.json, buildings from tools/build_world.py) ----
+// A base is a building with its own garrison posted outside. Clear the garrison for the prize; it comes back after respawn days.
+// Bases that hold rescue hostages share their guards with those jobs: the same kills count for both.
+export const BS = () => D.bases || { kinds: {}, flanks: [], bases: [] };
+export const baseDef = id => BS().bases.find(b => b.id === id);
+export const baseKind = id => BS().kinds[baseDef(id)?.kind] || {};
+export const baseBuilding = id => D.world.buildings.find(b => b.base === id);
+export const baseTotal = id => (baseDef(id)?.garrison || []).reduce((a, g) => a + g.n, 0);
+export const baseRespawn = id => baseDef(id)?.respawn || baseKind(id).respawn || 4;
+export const baseLinked = id => (baseDef(id)?.rescues || []).map(rescueDef).filter(Boolean);
+export const baseState = id => S.bases?.[id] || null;
+export function baseUp(id) {            // is the garrison standing? A cleared base empties for its respawn days, then refills
+  const st = S.bases?.[id]; if (!st?.cleared) return true;
+  if (S.time.day - (st.last || 0) >= baseRespawn(id)) { st.cleared = false; st.kills = 0; return true; }
+  return false;
+}
+export const baseRescueRuns = id => baseLinked(id).some(r => rescueState(r.id)?.state === 'active' || (r.camp && rescueState(r.id)?.state === 'done' && !peaceOf(r)));   // a hostage job (or a camp that never empties) runs the guards
+export const basePeace = id => baseLinked(id).some(peaceOf);   // cossack camps that made peace with you stand down
+export const baseLeft = id => baseUp(id) ? Math.max(0, baseTotal(id) - (S.bases?.[id]?.kills || 0)) : 0;
+export const baseStatus = id => { const st = S.bases?.[id]; return !baseUp(id) ? 'cleared' : st?.taken ? 'taken' : (st?.kills ? 'fighting' : 'open'); };
+export const basesCleared = () => Object.values(S.bases || {}).reduce((a, st) => a + (st.clears || 0), 0);
+export function baseKill(id) {
+  const b = baseDef(id); if (!b || !baseUp(id)) return null;
+  const st = (S.bases[id] ||= { kills: 0, clears: 0, cleared: false, last: 0, taken: 0 });
+  st.kills++;
+  if (st.kills < baseTotal(id)) return null;
+  if (baseLinked(id).some(r => rescueState(r.id)?.state === 'active' && captorsLeft(r.id))) return null;   // a captor of a hostage job still stands
+  return baseClear(id);
+}
+export function baseClear(id) {
+  const b = baseDef(id), st = S.bases[id], first = !st.clears, P = b.prize || {}, R = D.bases?.repeat ?? 0.3, out = { id, name: b.name, gold: 0, items: {}, bounty: 0 };
+  out.gold = Math.round((P.gold || 0) * (first ? 1 : R));
+  if (first) out.items = { ...(P.items || {}) };
+  if (st.taken && b.bounty) out.bounty = b.bounty;
+  const gold = out.gold + out.bounty; if (gold) { S.gold += gold; S.stats.earned += gold; emit('gold'); }
+  for (const [k, n] of Object.entries(out.items)) give(k, n);
+  if (first) { const sd = P.standing || {};
+    if (sd.k1) { S.kingdom ||= { standing: 0 }; S.kingdom.standing = Math.min(100, (S.kingdom.standing || 0) + sd.k1); }
+    if (sd.k2) { S.lyceria ||= { standing: 0 }; S.lyceria.standing = Math.min(100, (S.lyceria.standing || 0) + sd.k2); }
+    if (sd.folk) addStanding({ folk: sd.folk });
+  }
+  st.clears++; st.cleared = true; st.last = S.time.day; st.kills = 0; st.taken = 0;
+  logEvent(`Cleared ${b.name}: ${gold} gold${Object.keys(out.items).length ? ' and ' + Object.entries(out.items).map(([k, n]) => `${n} ${item(k)?.name || k}`).join(', ') : ''}`);
+  emit('bases', out); emit('rescue'); checkDeeds(); autosave(); return out;
+}
+export function baseTake(id) {          // pick up the bounty on a base, from a board or an inn
+  const b = baseDef(id); if (!b || !baseUp(id)) return false;
+  const st = (S.bases[id] ||= { kills: 0, clears: 0, cleared: false, last: 0, taken: 0 }); if (st.taken) return false;
+  st.taken = S.time.day; logEvent(`Took the bounty: ${b.name}`); emit('bases', { taken: id }); emit('rescue'); autosave(); return true;
+}
+export const baseOffers = (where, key = 'tell') => BS().bases.filter(b => (b[key] || []).includes(where) && baseUp(b.id) && !S.bases?.[b.id]?.taken);
+export const baseNews = where => BS().bases.filter(b => (b.tell || []).includes(where) && S.bases?.[b.id]?.cleared && baseUp(b.id) === false && S.time.day - (S.bases[b.id].last || 0) <= 5).map(b => `${b.name} has gone quiet since someone cleared it out.`);
+export const basesTaken = () => BS().bases.filter(b => S.bases?.[b.id]?.taken && baseUp(b.id));

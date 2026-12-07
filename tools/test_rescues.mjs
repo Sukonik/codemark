@@ -20,7 +20,7 @@ for (const r of R.rescues) {
   assert.ok(D.sprites.people[r.hostage], r.id + ' hostage sprite recipe');
   assert.equal(`${n.x},${n.y}`, r.site.join(','), r.id + ' hostage stands at the site');
   for (let y = r.site[1] - 2; y <= r.site[1] + 2; y++) for (let x = r.site[0] - 2; x <= r.site[0] + 2; x++) assert.equal(rows[y][x], '.', r.id + ' site is open grass');
-  for (const b of W.buildings) assert.ok(!(r.site[0] >= b.x - 4 && r.site[0] <= b.x + b.w + 4 && r.site[1] >= b.y - 4 && r.site[1] <= b.y + b.h + 4), r.id + ' site is away from ' + b.id);
+  for (const b of W.buildings.filter(x => !(r.base && x.base === r.base))) assert.ok(!(r.site[0] >= b.x - 4 && r.site[0] <= b.x + b.w + 4 && r.site[1] >= b.y - 4 && r.site[1] <= b.y + b.h + 4), r.id + ' site is away from ' + b.id);
   for (const c of r.captors) { assert.ok(G.enemyDef(c.enemy), c.enemy); assert.ok(D.sprites.mobs[c.enemy], c.enemy + ' sprite'); }
   if (r.source === 'noble') assert.ok(D.npcs.npcs.find(x => x.id === r.giver && x.rescueGiver === r.id), r.id + ' noble giver');
   for (const t of [r.rumor, r.brief, ...(r.thanks || []), ...(r.intro || [])]) assert.doesNotMatch(t || '', /[–—]/, 'no dashes');

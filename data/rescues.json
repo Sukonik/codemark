@@ -17,7 +17,14 @@
  "boards": [
   "harborwatch",
   "cairn_yard",
-  "kingsreach_market"
+  "kingsreach_market",
+  "tavern",
+  "saltby_tavern",
+  "marisol_inn",
+  "gateway_inn",
+  "dunmore_inn",
+  "windfall_inn",
+  "lamplit_cup"
  ],
  "roles": [
   {
@@ -61,12 +68,12 @@
    "title": "The Miller's Apprentice",
    "source": "inn",
    "type": "commoner",
-   "rumor": "They say a young miller's apprentice was snatched off the south road. A few bandits are holding her in a roadside camp, east of the vale. Somebody ought to do something.",
+   "rumor": "They say a young miller's apprentice was snatched off the south road. A few bandits are holding her in a roadside camp by the south road, east of the vale. Somebody ought to do something.",
    "brief": "Bandits took Wynne Ashby, the miller's apprentice, from the south road. Free her.",
    "hostage": "wynne",
    "site": [
-    68,
-    34
+    65,
+    41
    ],
    "captors": [
     {
@@ -86,7 +93,8 @@
     "n": 2,
     "text": "Wynne would like two bundles of wool to mend a worn coat.",
     "name": "Fetch wool"
-   }
+   },
+   "base": "vale_roadside"
   },
   {
    "id": "inkwell_scribe",
@@ -97,8 +105,8 @@
    "brief": "Ninjas took Corin Vale, a scribe, from the Saltby road. Free him.",
    "hostage": "corin_vale",
    "site": [
-    106,
-    37
+    80,
+    41
    ],
    "captors": [
     {
@@ -118,7 +126,8 @@
     "n": 2,
     "text": "Corin needs two planks for a writing desk of his own.",
     "name": "Fetch planks"
-   }
+   },
+   "base": "saltby_shadow_lodge"
   },
   {
    "id": "thessaly_ravelle",
@@ -134,8 +143,8 @@
    ],
    "hostage": "thessaly",
    "site": [
-    87,
-    184
+    33,
+    207
    ],
    "captors": [
     {
@@ -172,7 +181,8 @@
     "n": 1,
     "text": "Thessaly asks for a bottle of red wine from home.",
     "name": "Fetch wine"
-   }
+   },
+   "base": "marches_hirehall"
   },
   {
    "id": "greywater_cook",
@@ -184,8 +194,8 @@
    "brief": "Nell Garrow is held on the Greywater Estate in the Marches. Free her.",
    "hostage": "nell_garrow",
    "site": [
-    143,
-    185
+    171,
+    207
    ],
    "captors": [
     {
@@ -218,7 +228,8 @@
    },
    "reward": {
     "gold": 50
-   }
+   },
+   "base": "ashcombe_post"
   },
   {
    "id": "carter_caravan",
@@ -235,8 +246,8 @@
    ],
    "hostage": "joss_marren",
    "site": [
-    71,
-    240
+    33,
+    251
    ],
    "captors": [
     {
@@ -263,7 +274,8 @@
    },
    "reward": {
     "gold": 70
-   }
+   },
+   "base": "ford_post"
   },
   {
    "id": "saltby_navigator",
@@ -274,8 +286,8 @@
    "brief": "Shadow-fighters took Isolde Marr, a river navigator, from the Saltby shore road. Free her.",
    "hostage": "isolde_marr",
    "site": [
-    114,
-    38
+    83,
+    41
    ],
    "captors": [
     {
@@ -302,7 +314,8 @@
     "n": 2,
     "text": "Isolde wants two bundles of wool for a warm river cloak.",
     "name": "Fetch wool"
-   }
+   },
+   "base": "saltby_shadow_lodge"
   },
   {
    "id": "fort_smith",
@@ -314,8 +327,8 @@
    "brief": "Brannoch Pike is bonded to a forge on an estate in the Marches. Free him.",
    "hostage": "brannoch_pike",
    "site": [
-    138,
-    196
+    174,
+    207
    ],
    "captors": [
     {
@@ -352,7 +365,8 @@
     "n": 2,
     "text": "Brannoch wants two iron bars to lay a forge of his own.",
     "name": "Fetch iron bars"
-   }
+   },
+   "base": "ashcombe_post"
   },
   {
    "id": "harrow_wick",
@@ -360,12 +374,12 @@
    "source": "inn",
    "at": "windfall_inn",
    "type": "commoner",
-   "rumor": "Two farm workers vanished from the Harrow field. Bandits took the hunting lodge east of the road. Rue says whoever clears them out can have the lodge.",
-   "brief": "Bandits holed up in the old hunting lodge east of the road took Wick Harrow from the field. Free him.",
+   "rumor": "Two farm workers vanished from the Harrow field. Bandits took a lodge out on the Eastern Heath, down the path from the east meadow. Rue says whoever clears them out can have the lodge.",
+   "brief": "Bandits holed up in the lodge on the Eastern Heath (the path starts in the east meadow) took Wick Harrow from the field. Free him.",
    "hostage": "wick_harrow",
    "site": [
-    128,
-    312
+    165,
+    311
    ],
    "captors": [
     {
@@ -386,7 +400,8 @@
     "n": 3,
     "text": "Wick would like three apples to take to his sister.",
     "name": "Fetch apples"
-   }
+   },
+   "base": "harrow_lodge"
   },
   {
    "id": "harrow_nell",
@@ -398,8 +413,8 @@
    "brief": "Nell Harrow is held in the same lodge as her brother. Free her.",
    "hostage": "nell_harrow",
    "site": [
-    134,
-    312
+    168,
+    311
    ],
    "captors": [
     {
@@ -420,7 +435,8 @@
     "n": 2,
     "text": "Nell asks for two bunches of grapes from the vineyard.",
     "name": "Fetch grapes"
-   }
+   },
+   "base": "harrow_lodge"
   },
   {
    "id": "rebel_princess",
@@ -429,11 +445,11 @@
    "at": "windfall_inn",
    "type": "royal",
    "rumor": "Rebels with a grudge against the nobles took a girl off the road. They call her a hostage. Rue goes quiet when anyone asks who she is.",
-   "brief": "Rebels who hate the nobles took a young woman from the road and hold her in a camp east of Applewick. Rue thinks she matters more than she says.",
+   "brief": "Rebels who hate the nobles took a young woman from the road and hold her in a fort on the Eastern Heath (the path starts in the east meadow). Rue thinks she matters more than she says.",
    "hostage": "annastasia",
    "site": [
-    142,
-    310
+    177,
+    325
    ],
    "captors": [
     {
@@ -462,7 +478,8 @@
     }
    ],
    "errand": null,
-   "flag": "rebelsBeaten"
+   "flag": "rebelsBeaten",
+   "base": "apple_fort_rebels"
   },
   {
    "id": "cossack_ilvara",
@@ -471,11 +488,11 @@
    "at": "windfall_inn",
    "type": "scholar",
    "rumor": "Cossacks, nobles' hired riders, keep taking women off the road. One of them was a scholar from Lyceria, the kind who healed half of Frostmere.",
-   "brief": "Cossacks backed by Aldermark nobles took Ilvara Frostmere, a scholar from Lyceria. Free her.",
+   "brief": "Cossacks on the Western Steppe, backed by Aldermark nobles took Ilvara Frostmere, a scholar from Lyceria. Free her.",
    "hostage": "ilvara_frostmere",
    "site": [
-    94,
-    337
+    27,
+    311
    ],
    "captors": [
     {
@@ -505,7 +522,8 @@
    },
    "camp": true,
    "recurring": true,
-   "peace": "cossackPeace"
+   "peace": "cossackPeace",
+   "base": "red_camp"
   },
   {
    "id": "cossack_kaelith",
@@ -513,12 +531,12 @@
    "source": "inn",
    "at": "windfall_inn",
    "type": "scholar",
-   "rumor": "A second Lyceria woman, a glassmaker, was taken by the same cossacks. They keep their camp south of the town, west of the road.",
+   "rumor": "A second Lyceria woman, a glassmaker, was taken by the same cossacks. They keep their camp out on the Western Steppe, past the orchard woods.",
    "brief": "Cossacks took Kaelith Rime, a glassmaker from Lyceria, on the same road. Free her.",
    "hostage": "kaelith_rime",
    "site": [
-    100,
-    340
+    30,
+    311
    ],
    "captors": [
     {
@@ -548,7 +566,8 @@
    },
    "camp": true,
    "recurring": true,
-   "peace": "cossackPeace"
+   "peace": "cossackPeace",
+   "base": "red_camp"
   },
   {
    "id": "viking_smith",
@@ -556,12 +575,12 @@
    "source": "inn",
    "at": "windfall_inn",
    "type": "smith",
-   "rumor": "Vikings are camped south of the town. They took a smith off the Orchard Road. They mean to storm Kingdom 1 or 2 and they need an armory. They will not leave, and they will not talk. Every time they are beaten, more come.",
-   "brief": "Vikings camped south of Applewick took Brynjolf Ashbeard, a smith, to arm their ships. Free him.",
+   "rumor": "Vikings are camped on the Western Steppe, past the orchard woods. They took a smith off the Orchard Road. They mean to storm Kingdom 1 or 2 and they need an armory. They will not leave, and they will not talk. Every time they are beaten, more come.",
+   "brief": "Vikings camped on the Western Steppe took Brynjolf Ashbeard, a smith, to arm their ships. Free him.",
    "hostage": "brynjolf",
    "site": [
-    116,
-    335
+    25,
+    327
    ],
    "captors": [
     {
@@ -590,7 +609,8 @@
    ],
    "errand": null,
    "camp": true,
-   "recurring": true
+   "recurring": true,
+   "base": "viking_camp"
   },
   {
    "id": "ninja_tamsin_verrill",
@@ -602,8 +622,8 @@
    "brief": "Tamsin Verrill, a lamp seller, was carried off to the Ninja Keep to keep its lanterns burning. Free her.",
    "hostage": "tamsin_verrill",
    "site": [
-    134,
-    389
+    132,
+    403
    ],
    "captors": [
     {
@@ -621,7 +641,8 @@
    "standing": {
     "k2": 2
    },
-   "lair": "ninja"
+   "lair": "ninja",
+   "base": "ninja_keep_gate"
   },
   {
    "id": "ninja_oriel_bashir",
@@ -633,8 +654,8 @@
    "brief": "Oriel Bashir, an Arcanum copyist, is held in the Ninja Keep for the notes in his satchel. Free him.",
    "hostage": "oriel_bashir",
    "site": [
-    139,
-    389
+    135,
+    403
    ],
    "captors": [
     {
@@ -652,7 +673,8 @@
    "standing": {
     "k2": 2
    },
-   "lair": "ninja"
+   "lair": "ninja",
+   "base": "ninja_keep_gate"
   },
   {
    "id": "ninja_bao_tran",
@@ -664,8 +686,8 @@
    "brief": "Bao Tran, a trail mapmaker, was taken by the ninjas for her maps of the eastern edge. Free her.",
    "hostage": "bao_tran",
    "site": [
-    144,
-    389
+    129,
+    403
    ],
    "captors": [
     {
@@ -683,7 +705,8 @@
    "standing": {
     "k2": 2
    },
-   "lair": "ninja"
+   "lair": "ninja",
+   "base": "ninja_keep_gate"
   },
   {
    "id": "ninja_jamal_okoro",
@@ -695,8 +718,8 @@
    "brief": "Jamal Okoro, a caravan guard, was captured in the Ninja Temple yard. Free him.",
    "hostage": "jamal_okoro",
    "site": [
-    134,
-    402
+    140,
+    421
    ],
    "captors": [
     {
@@ -714,7 +737,8 @@
    "standing": {
     "k2": 2
    },
-   "lair": "ninja"
+   "lair": "ninja",
+   "base": "ninja_temple_gate"
   },
   {
    "id": "ninja_hana_mori",
@@ -726,8 +750,8 @@
    "brief": "Hana Mori, a singer, is held in the Ninja Temple. Free her.",
    "hostage": "hana_mori",
    "site": [
-    139,
-    402
+    143,
+    421
    ],
    "captors": [
     {
@@ -745,7 +769,8 @@
    "standing": {
     "k2": 2
    },
-   "lair": "ninja"
+   "lair": "ninja",
+   "base": "ninja_temple_gate"
   },
   {
    "id": "ninja_dev_rao",
@@ -757,8 +782,8 @@
    "brief": "Dev Rao, a lamplighter, is kept at the Ninja Temple for his ladder and his knots. Free him.",
    "hostage": "dev_rao",
    "site": [
-    144,
-    402
+    137,
+    421
    ],
    "captors": [
     {
@@ -776,7 +801,8 @@
    "standing": {
     "k2": 2
    },
-   "lair": "ninja"
+   "lair": "ninja",
+   "base": "ninja_temple_gate"
   },
   {
    "id": "lyceria_kwame_asante",
@@ -788,8 +814,8 @@
    "brief": "Kwame Asante, a caravan cook, is held in the Lion Stronghold. Free him.",
    "hostage": "kwame_asante",
    "site": [
-    112,
-    429
+    125,
+    431
    ],
    "captors": [
     {
@@ -807,7 +833,8 @@
    "standing": {
     "k2": 2
    },
-   "lair": "lion"
+   "lair": "lion",
+   "base": "lion_hold"
   },
   {
    "id": "lyceria_soraya_vance",
@@ -819,8 +846,8 @@
    "brief": "Soraya Vance, a wine merchant, is held in the Lion Stronghold. Free her.",
    "hostage": "soraya_vance",
    "site": [
-    118,
-    429
+    128,
+    431
    ],
    "captors": [
     {
@@ -838,7 +865,8 @@
    "standing": {
     "k2": 2
    },
-   "lair": "lion"
+   "lair": "lion",
+   "base": "lion_hold"
   },
   {
    "id": "lyceria_tomas_brandt",
@@ -850,8 +878,8 @@
    "brief": "Tomas Brandt, a tinker, is held in the Lion Stronghold to mend locks. Free him.",
    "hostage": "tomas_brandt",
    "site": [
-    124,
-    429
+    122,
+    431
    ],
    "captors": [
     {
@@ -869,7 +897,8 @@
    "standing": {
     "k2": 2
    },
-   "lair": "lion"
+   "lair": "lion",
+   "base": "lion_hold"
   },
   {
    "id": "lyceria_yusuf_adeyemi",
@@ -881,8 +910,8 @@
    "brief": "Yusuf Adeyemi, a horse breeder, is held in the Tiger Mansion. Free him.",
    "hostage": "yusuf_adeyemi",
    "site": [
-    64,
-    414
+    79,
+    419
    ],
    "captors": [
     {
@@ -900,7 +929,8 @@
    "standing": {
     "k2": 2
    },
-   "lair": "tiger"
+   "lair": "tiger",
+   "base": "tiger_hall"
   },
   {
    "id": "lyceria_calista_dray",
@@ -912,8 +942,8 @@
    "brief": "Calista Dray, an acrobat, is held in the Tiger Mansion. Free her.",
    "hostage": "calista_dray",
    "site": [
-    69,
-    414
+    82,
+    419
    ],
    "captors": [
     {
@@ -931,7 +961,8 @@
    "standing": {
     "k2": 2
    },
-   "lair": "tiger"
+   "lair": "tiger",
+   "base": "tiger_hall"
   },
   {
    "id": "lyceria_ravi_menon",
@@ -943,8 +974,8 @@
    "brief": "Ravi Menon, a spice trader, is held in the Tiger Mansion. Free him.",
    "hostage": "ravi_menon",
    "site": [
-    74,
-    414
+    76,
+    419
    ],
    "captors": [
     {
@@ -962,7 +993,8 @@
    "standing": {
     "k2": 2
    },
-   "lair": "tiger"
+   "lair": "tiger",
+   "base": "tiger_hall"
   }
  ],
  "emancipation": {
