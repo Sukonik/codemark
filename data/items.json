@@ -885,6 +885,14 @@
    "color": "#e8c24a",
    "quest": true,
    "blurb": "King Aldric's key to the Gold Mansion on the Orchard Road."
+  },
+  {
+   "id": "black_beast_letter",
+   "name": "Black Beast Letter",
+   "value": 0,
+   "color": "#d8b84a",
+   "quest": true,
+   "blurb": "A thick envelope sealed with a black beast on gold. Inside: 'You own a house in Lyceria. We should talk. Find the hall behind the Lantern Market. Come alone. I. K.'"
   }
  ],
  "fishing": {

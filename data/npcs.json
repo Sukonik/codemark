@@ -4295,6 +4295,77 @@
     "honey"
    ],
    "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "elodie_march",
+   "name": "Elodie March",
+   "x": 107,
+   "y": 384,
+   "cloak": "#2a2a32",
+   "skin": "#c8946a",
+   "mustache": false,
+   "lines": [
+    "Move along. The hall is not open to strangers.",
+    "I used to guard people for an oath. Now I guard a door for a wage. The door asks fewer questions.",
+    "Torn ribbon, yes. Do not ask whose.",
+    "If you want the Order, show me the letter.",
+    "You have a good face for a stranger. Keep walking."
+   ],
+   "role": "Fallen knight, guards the Order's hall",
+   "where": "Lyceria, hall of the Black Beast",
+   "bio": "A member of the BlackBeast Order in Lyceria (registry character, DRAFT lore).",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "isadora_kael",
+   "name": "Isadora Kael",
+   "x": 111,
+   "y": 385,
+   "cloak": "#2a2a52",
+   "skin": "#b9825a",
+   "mustache": false,
+   "lines": [
+    "Every contract I have signed, I remember.",
+    "Few know my face. You are one of them now.",
+    "The seal is gold on black. Black is the honest half.",
+    "Do not mistake courtesy for softness.",
+    "I sign every invitation myself."
+   ],
+   "role": "Grand Matron of the BlackBeast Order",
+   "where": "Lyceria, hall of the Black Beast",
+   "bio": "A member of the BlackBeast Order in Lyceria (registry character, DRAFT lore).",
+   "likes": [
+    "cider"
+   ],
+   "tags": "registry character, original fantasy RPG",
+   "needsFlag": "orderInvited"
+  },
+  {
+   "id": "varek_sorn",
+   "name": "Varek Sorn",
+   "x": 115,
+   "y": 384,
+   "cloak": "#1a1a22",
+   "skin": "#a8704a",
+   "mustache": false,
+   "lines": [
+    "Power has a price. I am an honest merchant, so I tell you the price first.",
+    "I do not bind the unwilling. I merely do not ask them twice.",
+    "Thin silver rings. A habit from the old days.",
+    "Stewards run your houses. Servants wait on your word.",
+    "The older arts come with time."
+   ],
+   "role": "Binding master of the BlackBeast Order",
+   "where": "Lyceria, hall of the Black Beast",
+   "bio": "A member of the BlackBeast Order in Lyceria (registry character, DRAFT lore).",
+   "likes": [
+    "wine"
+   ],
+   "tags": "registry character, original fantasy RPG",
+   "needsFlag": "orderJoined"
   }
  ]
 }

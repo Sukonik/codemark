@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.20.0 The Black Beast Seal** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.20.0/) · [guide](#the-black-beast-seal-v0200)) 2026-12-07. The BlackBeast Order: a letter, a hall and bound household hands.
+
 **v0.19.2 Lion and Tiger** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.19.2/) · [guide](#lion-and-tiger-v0192)) 2026-12-07. Lion Stronghold, Tiger Mansion, Duke or Duchess of Lyceria and four town followers.
 
 **v0.19.1 The Ninja Keep** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.19.1/) · [guide](#the-ninja-keep-v0191)) 2026-12-07. The Ninja Keep and Temple, and tidier waiting followers.
@@ -155,7 +157,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.19.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.20.0) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.20.0** The Black Beast Seal | 2026-12-07 | BlackBeast Order letter and hall, bound stewards and servants, Stewardship skill. | [Play](https://sukonik.github.io/codemark/versions/v0.20.0/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.0/m/) | [source](https://github.com/Sukonik/codemark/commit/7ffd1dd) |
 | **v0.19.2** Lion and Tiger | 2026-12-07 | Lion and Tiger lairs, Duke or Duchess of Lyceria, four town followers. | [Play](https://sukonik.github.io/codemark/versions/v0.19.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.19.2/m/) | [source](https://github.com/Sukonik/codemark/commit/c3f03ec) |
 | **v0.19.1** The Ninja Keep | 2026-12-07 | Six ninja rescues, Ninja Keep and Temple are yours, followers wait clear of signs. | [Play](https://sukonik.github.io/codemark/versions/v0.19.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.19.1/m/) | [source](https://github.com/Sukonik/codemark/commit/c2d2a36) |
 | **v0.19.0** Lyceria Opens | 2026-12-07 | Lyceria gate and city, Sahrani court standing, Duke or Duchess groundwork. | [Play](https://sukonik.github.io/codemark/versions/v0.19.0/) | [Phone](https://sukonik.github.io/codemark/versions/v0.19.0/m/) | [source](https://github.com/Sukonik/codemark/commit/6d1b7f9) |
@@ -815,6 +818,18 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## The Black Beast Seal (v0.20.0)
+
+Buy a house in Lyceria. The next morning there is a letter with a black beast seal in your pack. Find the Hall of the Black Beast behind the Lantern Market and speak to Isadora Kael. You can work with the Order or walk away; either way costs you nothing.
+
+If you join, Varek Sorn hires bound stewards and servants for you. They cost half the usual wage, and each one adds to your Black Magic status (shown on the Staff page). The older arts (Shadow Tether and more) come in v0.20.1; breaking the Order comes in v0.20.2.
+
+Isadora Kael, Varek Sorn and Elodie March are registry characters; the lore and art are DRAFT.
+
+<p align="center"><img src="docs/screenshots/v0.20.0/desktop-hall-letter.jpg" alt="Hall of the Black Beast" width="60%"></p>
+<p align="center"><img src="docs/screenshots/v0.20.0/desktop-varek-hire.jpg" alt="Varek Sorn" width="60%"></p>
+<p align="center"><img src="docs/screenshots/v0.20.0/phone-hall-letter.jpg" alt="On a phone" width="30%"></p>
+
 ## Lion and Tiger (v0.19.2)
 
 Free the six bandit and cossack hostages from the Lamplit Cup inn. Lion Stronghold is in the south-east of Lyceria, Tiger Mansion on the far west edge. When a lair's last hostage is home, the group leaves for good and the buildings become yours (they cannot be bought). The Tiger cossacks flee to the Red Mansion south of Applewick, where they thank you for sparing them and grumble about the lost mansion.
@@ -1253,7 +1268,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.19.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.20.0). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -1270,6 +1285,7 @@ The [playable versions page](https://sukonik.github.io/codemark/versions/) recor
 | v0.12.6 to v0.12.7 | Paper Design Update: mobs, animals, people, farms and agriculture, horses and followers (v0.12.6 and v0.12.7 BUILT; v0.12.6.1 to v0.12.6.3 were folded into v0.12.7) | New v6 designs for stand-in mobs, farm and wild animals, ranch and farmland zones, a crop system, rideable and followable horses, more followers | Plan: [v0.12.6 plan](docs/plans/v0.12.6-paper-design.md) |
 | v0.13 to v0.13.3 | Hearth and Anvil, and the trade economy (v0.13 BUILT; later slices PLAN) | Cooking at a hearth, smithing at an anvil, then a second business, servants and stewards, thanes and followers | Plan: [v0.13 plan](docs/plans/v0.13-crafts-and-trade.md) |
 | v0.14 to v0.14.3 | Kingdom 2: Lyceria and the Orchard Road (PLAN) | A peaceful orchard and vineyard road, then the mercantile Arcanum | Plan: [v0.14 plan](docs/plans/v0.14-second-region.md) |
+| v0.20 to v0.20.2 | The BlackBeast Order (v0.20.0 BUILT; later slices PLAN) | The Order's letter and hall in Lyceria, bound stewards and servants, Black Magic tiers, and the quest to break them | Plan: [v0.20 plan](docs/plans/v0.20-blackbeast-order.md) |
 | v1.0 | The Frontier | Cairn, gear, frontier progression and polish | [#7](https://github.com/Sukonik/codemark/pull/7) |
 | v1.1 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |
 

@@ -100,7 +100,8 @@ function defaults() {
     mansion: { stage: 0, path: null, funds: 0, guests: 0 },   // v0.16.3: Nissa's dream (0 untold, 1 told, 2 saving together, 3 bought) and people sheltered there   // v0.16.1: Nissa Tidelove's promise and the gifts you have had from her
     emancipation: { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 },   // v0.15.2: freed people, those sent to safety, and your name with Aldermark's nobles (k1), Lyceria (k2) and townsfolk
     anna: { bonus: false, state: '', paid: false, mansion: false, gift4k: false, title: '', royal: false, outfit: 'annastasia' },   // v0.18.6: Annastasia Valcrest and King Aldric's gifts
-    lyceria: { standing: 0, cleared: {}, duke: false },   // v0.19.0: your name with the Sahrani court (Kingdom 2)
+    lyceria: { standing: 0, cleared: {}, duke: false },
+    order: { pending: false, letter: 0, joined: false, walked: 0, status: 0, hired: 0 },   // v0.20.0: the BlackBeast Order (DRAFT)   // v0.19.0: your name with the Sahrani court (Kingdom 2)
     smith: { last: 0, say: '', weapon: '' },   // v0.18.6: Brynjolf's gifts
     rescues: {},   // v0.15.1: S.rescues[id] = { state: 'active' | 'freed' | 'done', kills, negotiated, outcome, day }
     companions: { lumen: { show: true, distance: 'snug', talk: 'often' }, salt_knight: { show: true, distance: 'snug', talk: 'often' } },   // v0.14.5 Companions menu
@@ -910,6 +911,7 @@ export function buyPlot(id) {
   S.land.plots[id] = { since: S.time.day, bp: null, stage: 0, done: false, damaged: !!def.damaged };
   if (def.prebuilt) { const bp = blueprint(def.prebuilt); S.land.plots[id] = { ...S.land.plots[id], bp: def.prebuilt, stage: bp.stages.length, done: true }; }   // v0.16.3: the Silver Mansion comes built
   logEvent(`Bought ${def.name} for ${cost} gold`);
+  if (OR().plots?.includes(id) && !S.order.letter) S.order.pending = true;   // v0.20.0: the Order writes the next morning
   if (blueprint(def.prebuilt)?.castle) castleGift();
   emit('gold'); emit('land'); checkDeeds(); autosave(); return true;
 }
@@ -1158,7 +1160,8 @@ export function ventureHire(id, what) {
 export const crewOf = ventureId => S.crew.filter(c => c.assigned === ventureId);
 export const stewardOf = ventureId => S.crew.find(c => c.assigned === ventureId && c.kind === 'steward');
 export const handsAt = ventureId => crewOf(ventureId).filter(c => c.kind === 'servant').length;
-export const crewWages = () => S.crew.reduce((a, c) => a + D.staff.kinds[c.kind].wage, 0);
+export const crewWage = c => Math.ceil(D.staff.kinds[c.kind].wage * (c.bound ? (D.order?.boundWage ?? 1) : 1));   // v0.20.0: bound hands are cheaper to keep
+export const crewWages = () => S.crew.reduce((a, c) => a + crewWage(c), 0);
 export function crewCandidates(shopId) {   // three people looking for work at an inn, a fresh set every day
   const cfg = D.staff; if (!cfg || !cfg.shops.includes(shopId)) return [];
   let h = 0; for (const ch of shopId) h = (h * 31 + ch.charCodeAt(0)) % 997;
@@ -1188,7 +1191,7 @@ export function dismissCrew(id) { const i = S.crew.findIndex(x => x.id === id); 
 function payCrew() {   // wages at dawn; anyone you cannot pay quits
   if (!S.crew.length) return;
   const quit = [];
-  for (const c of [...S.crew]) { const w = D.staff.kinds[c.kind].wage; if (S.gold >= w) { S.gold -= w; } else { quit.push(c.name); dismissCrew(c.id); } }
+  for (const c of [...S.crew]) { const w = crewWage(c); if (S.gold >= w) { S.gold -= w; } else { quit.push(c.name); dismissCrew(c.id); } }
   emit('gold'); if (quit.length) emit('crewquit', { names: quit });
 }
 
@@ -1465,6 +1468,7 @@ function dawn() {
   stallIncome();
   lodgeGives();
   smithDawn();
+  orderDawn();
   householdGives();
   dogHomeGives();
   investIncome();
@@ -2315,4 +2319,40 @@ export const lyDukeReady = () => !S.lyceria.duke && lyAllCleared() && lyStanding
 export function lyceriaDuke() {   // all three lairs cleared: Duke or Duchess of Lyceria and a large reward
   if (!lyDukeReady()) return false; S.lyceria.duke = true; S.gold += LY().duke.gold; S.stats.earned += LY().duke.gold;
   logEvent(`Rasheed Sahrani named House ${S.house} ${LY().duke.titles[S.look?.gender === 'female' ? 'female' : 'male']} and paid ${LY().duke.gold} gold`); emit('gold'); emit('look'); autosave(); return true;
+}
+
+// ---------- v0.20.0: the BlackBeast Order (data/order.json, DRAFT): a letter, a hall behind the spice market, bound stewards and servants, Black Magic status ----------
+export const OR = () => D.order || { plots: [], status: { titles: [] }, hires: {} };
+export const orderStatus = () => S?.order?.status || 0;
+export const orderTitle = () => [...(OR().status.titles || [])].reverse().find(([min]) => orderStatus() >= min)?.[1] || 'Clean ledger';
+export const orderBound = () => (S?.crew || []).filter(c => c.bound);
+export function orderDawn() {   // the morning after you buy a house in Lyceria, a letter with the black beast seal is in your pack
+  const O = OR(); if (!S.order) return;
+  if (S.order.pending && !S.flags.orderInvited) {
+    S.order.pending = false; S.order.letter = S.time.day; S.flags.orderInvited = true; give(O.letterItem, 1);
+    logEvent(O.letter.log); emit('order', { toast: O.letter.toast, tip: O.letter.tip }); emit('rescue'); emit('inv');
+  }
+  if (S.order.joined) for (const c of orderBound()) addXp('stewardship', O.dawnXp || 0);
+}
+export function orderJoin() {
+  if (S.order.joined || !S.flags.orderInvited) return false;
+  S.order.joined = true; S.flags.orderJoined = true; logEvent('Joined the BlackBeast Order. No penalty: Black Magic status starts at ' + orderStatus());
+  emit('order', {}); emit('rescue'); autosave(); return true;
+}
+export function orderWalk() { S.order.walked++; logEvent('Walked away from the BlackBeast Order for now'); autosave(); }
+export function orderHireWhy(kind) {
+  const h = OR().hires[kind]; if (!h) return 'Unknown';
+  if (!S.order.joined) return 'Join the Order first';
+  if (S.crew.length >= D.staff.max) return 'full';
+  if (S.gold < h.cost) return 'poor';
+  return '';
+}
+export function orderHire(kind) {
+  const why = orderHireWhy(kind); if (why) return { ok: false, why };
+  const O = OR(), h = O.hires[kind]; S.gold -= h.cost;
+  const name = h.names[S.order.hired % h.names.length]; S.order.hired++;
+  S.crew.push({ id: 'c' + (S.stats.crewHired = (S.stats.crewHired || 0) + 1), cid: 'order:' + S.order.hired, name, kind, bound: true, assigned: null, task: 'rest', day: S.time.day, trust: EM().trust?.start ?? 10, days: 0 });
+  S.order.status += O.status[kind] || 0; addXp('stewardship', h.xp || 0);
+  logEvent(`${name} (${h.label}) bound to your service. Black Magic status ${orderStatus()}`); emit('gold'); emit('crew'); autosave();
+  return { ok: true, name, label: h.label };
 }

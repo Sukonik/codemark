@@ -1262,6 +1262,9 @@ export class WorldScene extends Phaser.Scene {
     if (n.id === G.AW().king?.npc && G.kingStage()) return this.kingTalk(n);   // v0.18.6: the secret, the gifts and the titles
     if (n.id === G.AW().drive?.npc) return this.haleTalk(n);
     if (n.id === G.AW().cossacks?.npc) return this.ilyaTalk(n);
+    if (n.id === G.OR().npcs?.matron) return this.orderTalk(n);
+    if (n.id === G.OR().npcs?.master && G.S.order?.joined) return this.varekTalk(n);
+    if (n.id === G.OR().npcs?.guard) return this.guardTalk(n);
     if (n.id === G.LY().royal && G.lyDukeReady()) return dialog(this.awLines(n, G.LY().duke.lines.map(l => l.replace('{title}', G.LY().duke.titles[G.S.look?.gender === 'female' ? 'female' : 'male']))), () => { G.lyceriaDuke(); toast(`You are now ${G.dukeTitle()}`, 'gold big'); refreshHud(); });   // v0.19.0
     if (n.id === G.AW().smith?.npc && G.S.smith?.say) { const t = G.S.smith.say.replace(/^[^:]*: /, ''), w = G.S.smith.weapon; G.S.smith.say = ''; return dialog([[n.name, t]], () => { toast(`${w} forged for you`, 'gold big'); refreshHud(); }); }
     const gv = G.RS().rescues.find(r => r.giver === n.id && r.source === 'noble');
@@ -1340,6 +1343,25 @@ export class WorldScene extends Phaser.Scene {
     }
     return false;
   }
+  orderTalk(n) {                                                          // v0.20.0: Isadora Kael and the choice
+    const O = G.OR(), M = O.matron, L = a => this.awLines(n, a), S = G.S;
+    if (S.order.joined) return dialog(L(M.member));
+    const first = !S.order.walked, pick = () => choose(n.name, M.ask, [{ id: 'yes', label: M.yes }, { id: 'no', label: M.no }], id => {
+      if (id === 'no') { G.orderWalk(); return dialog(L(M.walked)); }
+      if (!G.orderJoin()) return; dialog(L(M.joined), () => { toast('You joined the BlackBeast Order. Varek Sorn will hire hands for you.', 'gold big'); refreshHud(); });
+    });
+    dialog(L(first ? M.intro : M.again), pick);
+  }
+  varekTalk(n) {
+    const O = G.OR(), V = O.master, L = a => this.awLines(n, a), H = O.hires;
+    const menu = () => choose(n.name, `${V.ask} Status: ${G.orderStatus()} (${G.orderTitle()}).`, [{ id: 'steward', label: `${V.steward} (${H.steward.cost} gold)` }, { id: 'servant', label: `${V.servant} (${H.servant.cost} gold)` }, { id: 'arts', label: 'Ask about the old arts' }, { id: 'none', label: V.none }], id => {
+      if (id === 'none') return; if (id === 'arts') return dialog(L(V.tiers), menu);
+      const r = G.orderHire(id); if (!r.ok) return dialog(L([r.why === 'full' ? V.full : V.poor]), menu);
+      toast(`${r.name} joins you (${r.label})`, 'gold big'); refreshHud(); dialog(L([V.bought]), menu);
+    });
+    dialog(L(V.intro), menu);
+  }
+  guardTalk(n) { const O = G.OR(); dialog(this.awLines(n, G.S.flags.orderInvited ? O.guardInvited : O.guardLines)); }
   awLines(n, arr) { return arr.map(l => { l = G.fillName(l).replace('{title}', G.dukeTitle() || ''); const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; }); }
   ilyaTalk(n) {                                                           // v0.18.8: peace with the cossacks, for a price
     const C = G.AW().cossacks, L = a => this.awLines(n, a);
@@ -1825,6 +1847,7 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S;
     if (type === 'land' || type === 'load') this.drawPlots();
     if (type === 'rescue') this.updateQuestNpcs();
+    if (type === 'order' && info?.toast) { toast(info.toast, 'gold big'); if (info.tip) lumen(info.tip, 7000); }
     if (type === 'look' || type === 'followers') this.applyAnnaOutfit();
     if (type === 'followers' || type === 'load') { this.updateCaches(); this.updateQuestNpcs(); }
     if (type === 'levelup') { const s = G.D.skills.skills.find(x => x.id === info.id); toast(`${s.name} level ${info.level}`, 'gold big'); this.updateQuestNpcs(); }
