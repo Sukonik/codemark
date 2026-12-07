@@ -536,6 +536,7 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S, cfg = G.enemyDef(sp.enemy), cave = sp.cave && G.D.world.caves?.find(c => c.id === sp.cave);
     if (sp.night && !G.isTrollTime()) return;                                // the troll only comes out at sunset and at night
     if (sp.hours && !G.inHours(G.hourNow(), sp.hours)) return;               // super mobs of the Gloomwild keep to their own hours
+    if (sp.whileBase && !G.baseUp(sp.whileBase)) return;                     // v0.20.3.7: lane loiterers come only while their camp stands
     if (G.nowMin() < (sp.coolUntil || 0)) return;                            // and stay away for a while after a fight
     if (cfg.jungle) { const px = S.pos.x / T, py = S.pos.y / T, r = sp.rect; if (px < r[0] - 6 || px > r[2] + 6 || py < r[1] - 6 || py > r[3] + 6) return; }   // only while you are in or beside the Gloomwild
     let n = 0; for (const m of this.slimes) if (m.kind === sp.enemy && !m.leaving) n++;

@@ -44,55 +44,55 @@
   "TTT...............:..............~~~...T.T...,,,RR............TT............TTT...............:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnn....Tnnnnn~~~~~~~~~~~~~~~~~",
   "TTT.TT............:..............~~~..................T.......TT..............T...............:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnn~~~~~~~~~~~~~~~~~~~~",
   "TTTT.T............:..............~~~.....,,................T..TT..............T.....T.........:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "TTTTTT............................~~~.T..,R..T,,,R............TT.......T....T.................:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "TTTTTT............................~~~..T,,,R.RRR.R............TT.........................T.T..:..T....................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "TTTT.T.T................TT........~~~..,,R,,...R,R..,,........TT..............................:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "TT.TTTTTT................T...T....~~~..,,,,,..,,,,,.,,........TT......TT......................:....T..................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "TTT.T.TT..........................~~~...,,,,,,..,,,...........................................:..R....................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "TT.T.T...................T.......~~~............,,,..........................................T:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "TT.TTTTT...T....T...T...T...T....~~~..........,,,,......,,....................................:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTT...............................TTT..:..TTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTT...............................TTT..:..TTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..:..HHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..:..HHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.R:..HHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..:.RHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHRR:..HHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHR.:.RHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~nnnnnT.,..,..nnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~nnnnTn.....,,,...n.nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~nn.....R.......,....nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~nnn.....T............,nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~nn....................nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~nn,.....T.............,nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~n.RR..,..,..,,......T...nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~========.,.,..,....,,..T...,T.nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~nnn,...,........,,......nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~n.............,....,,.nnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~nnn...........,.,,,....nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~~nn,T......,.,,T......nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH:::::::::::::::::::PPPPPPPPPPP::::::::::::::::::HHHHHH~~~~~~~~~~~~~~~~~nnnnR......,......Tnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~~~nnnn,.....,.,....nnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~~~~nnnnRn...,..n.nnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~n~nnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......R.RR..R...RRR..R.R..R....R....R..R.RR....HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......R.RR.R...R.R.R.RR::R.R..R....RR.R.R.R....HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::.HHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::.HHHHHHHHHHHHHHHHHHHHHHHHHHHTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~TTTTTTTTTTTTTTTTTTTTTT",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::.HHHHHHHHHHHHHHHHHHHHHHHHHHHTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~TTTTTTTTTTTTTTTTTTTTTT",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHj,jjj,,jBjjBJjJjjj,J,,VjjjJ,jJ,jjjjjjjjjjjjjjjjjjjjjjjjjjjj,::,j,,,,jjjjJ,jjj,V,jj,jj,Jjjjj,j,jVj,jjBJ,jjj,,jjjJj,j,,j,jjjj,jj,HHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHjjjjB,jjj,jJJjVj,Bjj,BjVjJjBJjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj::jjjj,JjjjjJjJjJ,jjjBj,,,j,,,,,,B,Vjj,jjjjVjj,,j,,,jjJj,jBB,,jJjjjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH,j,jj,,JJjjj,,jjj,,j,jjjjjjj,,,,jBjjjjjJj,,JjJj,jjjJ,jjjjjjjjjjjjjjJ,,jj,,,,jjj,j,jjj,,jjjjjj,jj,BjJjJjJJjjj,jBjjjjjjJ,Vjjjj,JjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH,,JjB,jV,jjJjjjjjjjjjj,jjjjBjJj,JjjJjjj,j,jjj,jjjj,Jjjjjjjjjjjjjjjj,,jJj,,jj,jBjjjjjjjjj,,,,J,JjJjJ,jjj,JjjJ,,j,,jjjj,,,jJjB,,jHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "TTTTTT...........::...............~~~.T..,R..T,,,R............TT.......T....T.................:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TTTTTT...........::...............~~~..T,,,R.RRR.R............TT.........................T.T..:..T....................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TTTT.T.T.........::.....TT........~~~..,,R,,...R,R..,,........TT..............................:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT.TTTTTT........::......T...T....~~~..,,,,,..,,,,,.,,........TT......TT......................:....T..................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TTT.T.TT.........::...............~~~...,,,,,,..,,,...........................................:..R....................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT.T.T...........::......T.......~~~............,,,..........................................T:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT.TTTTT...T....T::.T...T...T....~~~..........,,,,......,,....................................:.......................~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTT...............................TTT..:..TTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TTTTTTTTTTTTTTTTT::TTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTT...............................TTT..:..TTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..:..HHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..:..HHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.R:..HHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..:.RHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~nnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHRR:..HHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHR.:.RHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~nnnnnT.,..,..nnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHH.T..TTTT.::T......TTTT.T..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~nnnnTn.....,,,...n.nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHH.TTTT..TT::T..TTTTTTT.T..THHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~nn.....R.......,....nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHH.TT.TT...T:..T.....T...T.THHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~nnn.....T............,nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHT.TT......:TT.T...TTT...TTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~nn....................nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHTT.TT.TT..:T.T...T.TTTTTTTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~nn,.....T.............,nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHT.TTTT..T.:TT.TT.TT..T...THHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~n.RR..,..,..,,......T...nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHTTTT...T.T:.T....T.TT.....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~========.,.,..,....,,..T...,T.nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHH.TT...TT..:TT..TT.T.......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~nnn,...,........,,......nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHH.T.TT.T..T:TTT.T..T.T...TTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~n.............,....,,.nnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHTT.T.TTTT.:...TT...TT....THHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~nnn...........,.,,,....nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHTT.T.TTT.T:::::::::::::::::::::::::::::::::::::::::::::::::::::..................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~~nn,T......,.,,T......nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHH.TT....T.T:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::PPPPPPPPPPP::::::::::::::::::HHHHHH~~~~~~~~~~~~~~~~~nnnnR......,......Tnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHTT..T.................::.THHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~~~nnnn,.....,.,....nnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHT.T...................::.THHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~~~~nnnnRn...,..n.nnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHH.T..T.................::..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~~~~~~nnnnnnnnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHTT.TT.................::TTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................PPPPPPPPPPP..................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~n~nnnnnnnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHH.TTTT.................::T.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHTT....................::..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHT..T..................::T.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHT.TT..................::T.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHTTTT..................::TTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHTTT...................::..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHT..TTTTTTTTTTT.T.T....::TTHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................:.......................HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......R.RR..R...RRR..R.R..R....R....R..R.RR....HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......R.RR.R...R.R.R.RR::R.R..R....RR.R.R.R....HHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::.HHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::.HHHHHHHHHHHHHHHHHHHHHHHHHHHTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~TTTTTTTTTTTTTTTTTTTTTT",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::.HHHHHHHHHHHHHHHHHHHHHHHHHHHTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~~TTTTTTTTTTTTTTTTTTTTTT",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..::.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHj,jjj,,jBjjBJjJjjj,J,,VjjjJ,jJ,jjjjjjjjjjjjjjjjjjjjjjjjjjjj,::,j,,,,jjjjJ,jjj,V,jj,jj,Jjjjj,j,jVj,jjBJ,jjj,,jjjJj,j,,j,jjjj,jj,HHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHjjjjB,jjj,jJJjVj,Bjj,BjVjJjBJjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj::jjjj,JjjjjJjJjJ,jjjBj,,,j,,,,,,B,Vjj,jjjjVjj,,j,,,jjJj,jBB,,jJjjjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH:::::j,jj,,JJjjj,,jjj,,j,jjjjjjj,,,,jBjjjjjJj,,JjJj,jjjJ,jjjjjjjjjjjjjjJ,,jj,,,,jjj,j,jjj,,jjjjjj,jj,BjJjJjJJjjj,jBjjjjjjJ,Vjjjj,JjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::::,JjB,jV,jjJjjjjjjjjjj,jjjjBjJj,JjjJjjj,j,jjj,jjjj,Jjjjjjjjjjjjjjjj,,jJj,,jj,jBjjjjjjjjj,,,,J,JjJjJ,jjj,JjjJ,,j,,jjjj,,,jJjB,,jHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHjj,jJ,jJ,Jjjj,jJB,,j,Jjj,,j,j,,jJ,,jj,jj,j,j,,,jjjj,jjjjjjjPPPjjjjjBjjj,jjJjj,,jjj,JJjjJ,j,jjJJjjjjj,Bjj,Jjj,jjB,jjjjjjj,j,jjJjHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH,j,jjjjjjjjjBj,JJjBjjj,jBjjj,JJJjJjjjjBJjj,jjjjj,,J,jjjjjjjPPPjjjjjjjJjjjjj,jjjj,,JjjJBjjjJ,BjBjj,jjBjjjjjjjj,jjjjj,jJjJj,jBjjVHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHjjj,jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjJ,jjjjjjPPPjjjjjj,JJB,B,jjjJjjJjjjjjj,jJj,jVJj,,,jJ,jjjBjjj,jJ,jjVjVjjjjjjjJHHHHHHHHHHHHH~~~~HHHHHHHHHHHHHHHHHHHHHH",
@@ -2183,6 +2183,22 @@
     33,
     418
    ]
+  },
+  {
+   "id": "base_snagwood_camp",
+   "name": "Snagwood Goober Camp",
+   "kind": "base",
+   "base": "snagwood_camp",
+   "look": "leanto",
+   "x": 18,
+   "y": 63,
+   "w": 6,
+   "h": 4,
+   "roof": "#8a7a4a",
+   "door": [
+    21,
+    67
+   ]
   }
  ],
  "pois": [
@@ -3011,6 +3027,10 @@
   [
    29,
    419
+  ],
+  [
+   17,
+   68
   ]
  ],
  "tents": [
@@ -3367,6 +3387,39 @@
     54,
     436
    ]
+  },
+  {
+   "id": "snagwood",
+   "name": "Snagwood",
+   "rect": [
+    8,
+    50,
+    34,
+    72
+   ],
+   "wild": true
+  },
+  {
+   "id": "snagwood_pass",
+   "name": "The Snagwood Pass",
+   "rect": [
+    15,
+    35,
+    20,
+    51
+   ],
+   "wild": true
+  },
+  {
+   "id": "cairn_lane",
+   "name": "The Cairn Lane",
+   "rect": [
+    35,
+    59,
+    69,
+    62
+   ],
+   "wild": true
   },
   {
    "id": "gloomwilds",
@@ -4365,6 +4418,45 @@
     31
    ],
    "max": 7
+  },
+  {
+   "enemy": "goober_goblin",
+   "rect": [
+    15,
+    36,
+    20,
+    50
+   ],
+   "max": 2,
+   "near": 640,
+   "roam": 5,
+   "whileBase": "snagwood_camp"
+  },
+  {
+   "enemy": "goober_goblin",
+   "rect": [
+    35,
+    59,
+    69,
+    62
+   ],
+   "max": 3,
+   "near": 640,
+   "roam": 6,
+   "whileBase": "snagwood_camp"
+  },
+  {
+   "enemy": "goober_goblin",
+   "rect": [
+    30,
+    64,
+    32,
+    81
+   ],
+   "max": 2,
+   "near": 640,
+   "roam": 5,
+   "whileBase": "snagwood_camp"
   },
   {
    "enemy": "orange_slime",

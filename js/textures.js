@@ -407,6 +407,14 @@ export function makeBase(scene, b, kind = {}) {
       ctx.strokeStyle = 'rgba(60,40,10,.45)'; ctx.lineWidth = 2; for (let i = 1; i < 6; i++) { ctx.beginPath(); ctx.moveTo(ox + w / 2, top - 8); ctx.lineTo(ox - 6 + i * (w + 12) / 6, wallTop); ctx.stroke(); }
       for (let x = 2; x < w - 4; x += 12) { R(x, h - 10, 6, 14, '#4a3220'); ctx.fillStyle = '#4a3220'; ctx.beginPath(); ctx.moveTo(ox + x, top + h - 10); ctx.lineTo(ox + x + 3, top + h - 18); ctx.lineTo(ox + x + 6, top + h - 10); ctx.closePath(); ctx.fill(); }
       door(); flag(w - 26, wallTop - top - 14);
+    } else if (look === 'leanto') {                                // goober goblins: stolen cart planks leaned into a heap, a patched tarp, a cart wheel and a crooked green flag
+      R(6, wallTop - top + 6, w - 12, h - (wallTop - top) - 6, '#5a4630'); for (let y = wallTop - top + 10; y < h; y += 7) R(6, y, w - 12, 2, '#33261a');
+      ctx.fillStyle = '#8a7a4a'; ctx.beginPath(); ctx.moveTo(ox - 4, wallTop + 8); ctx.lineTo(ox + w * 0.35, top - 6); ctx.lineTo(ox + w + 4, wallTop + 2); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#6f7f3a'; ctx.beginPath(); ctx.moveTo(ox + w * 0.35, top - 6); ctx.lineTo(ox + w + 4, wallTop + 2); ctx.lineTo(ox + w * 0.62, wallTop + 4); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(40,30,10,.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(ox + 10, wallTop + 4); ctx.lineTo(ox + w * 0.35, top); ctx.moveTo(ox + w * 0.35, top + 4); ctx.lineTo(ox + w - 10, wallTop); ctx.stroke();
+      ctx.strokeStyle = '#3a2a18'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(ox + w - 22, top + h - 12, 12, 0, 6.28); ctx.stroke(); for (let a = 0; a < 6.28; a += 1.05) { ctx.beginPath(); ctx.moveTo(ox + w - 22, top + h - 12); ctx.lineTo(ox + w - 22 + Math.cos(a) * 12, top + h - 12 + Math.sin(a) * 12); ctx.stroke(); }
+      ctx.fillStyle = '#e8e0c8'; ctx.fillRect(ox + 20, top + h - 20, 8, 8); ctx.fillStyle = '#2a2a1a'; ctx.fillRect(ox + 21, top + h - 18, 2, 2); ctx.fillRect(ox + 25, top + h - 18, 2, 2);
+      door('#33261a'); R(w - 40, wallTop - top - 20, 2, 26, '#3a2a1c'); ctx.fillStyle = mark; ctx.beginPath(); ctx.moveTo(ox + w - 38, top + wallTop - top - 20); ctx.lineTo(ox + w - 18, top + wallTop - top - 14); ctx.lineTo(ox + w - 36, top + wallTop - top - 6); ctx.closePath(); ctx.fill();
     } else if (look === 'pagoda') {                                // ninjas: black walls, two curved red-edged roofs, one paper lantern
       R(8, wallTop - top, w - 16, h - (wallTop - top), '#22222c'); R(8, h - 6, w - 16, 6, '#14141a'); R(26, 2, w - 52, wallTop - top - 14, '#2c2c38'); for (let x = 36; x < w - 40; x += 22) R(x, 14, 4, 12, '#0a0a10');
       for (let x = 16; x < w - 20; x += 22) R(x, wallTop - top + 16, 4, 14, '#0a0a10');

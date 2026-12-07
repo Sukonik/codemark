@@ -687,6 +687,20 @@ for fl in FLANKS:                                  # open ground, a path in from
     for _ in range(int((x1 - x0) * (y1 - y0) * 0.05)):
         x, y = brng.randint(x0 + 1, x1 - 1), brng.randint(y0 + 1, y1 - 1)
         if g[y][x] == "." and not any(px0 - 2 <= x <= px1 + 2 and py0 - 2 <= y <= py1 + 2 for (px0, py0, px1, py1) in fl["paths"]): g[y][x] = "T"
+
+# ---------- v0.20.3.7 Snagwood (DRAFT): the Goober Goblin forward camp, a tangled thicket in the mountains southwest of Emberwell ----------
+# A dirt path leaves Emberwell's south road and climbs through a mountain pass into a pocket of thicket. A lane runs east from the thicket
+# to the Cairn road (the old trade route) and a rough track runs south to the edge of the Gloomwild, where the main clan lives.
+SW_POCKET = (8, 50, 33, 72)
+rect(*SW_POCKET, ".")
+for _ in range(int((SW_POCKET[2] - SW_POCKET[0]) * (SW_POCKET[3] - SW_POCKET[1]) * 0.8)):   # a tangle of trees and brush
+    x, y = brng.randint(SW_POCKET[0], SW_POCKET[2]), brng.randint(SW_POCKET[1], SW_POCKET[3])
+    if g[y][x] == ".": g[y][x] = "T"
+rect(13, 62, 29, 71, ".")                         # the camp clearing (the base and its yard sit inside it)
+rect(17, 35, 18, 51, ":")                          # the pass, off Emberwell's south road
+rect(18, 52, 18, 60, ":")                          # the track down into the thicket
+rect(18, 60, 70, 61, ":")                          # the Cairn lane
+rect(30, 62, 31, 82, ":"); rect(31, 82, 34, 83, ":")   # the south track to the Gloomwild's western edge
 _npcs = _json.load(open(_os.path.join(_here, "..", "data", "npcs.json")))
 _npcs = _npcs["npcs"] if isinstance(_npcs, dict) else _npcs
 _land = _json.load(open(_os.path.join(_here, "..", "data", "land.json")))["plots"]
@@ -847,6 +861,9 @@ world = {
         {"id": "wardwood_east", "name": "The Wardwood", "rect": WOODS[1]},
         {"id": "marches", "name": "The Marches", "rect": MARCH},
         *[{"id": fl["id"], "name": fl["name"], "rect": fl["rect"]} for fl in FLANKS],
+        {"id": "snagwood", "name": "Snagwood", "rect": [8, 50, 34, 72], "wild": True},
+        {"id": "snagwood_pass", "name": "The Snagwood Pass", "rect": [15, 35, 20, 51], "wild": True},
+        {"id": "cairn_lane", "name": "The Cairn Lane", "rect": [35, 59, 69, 62], "wild": True},
         {"id": "gloomwilds", "name": "The Gloomwild", "rect": [GX0, GY0, GX1, GY1], "wild": True},   # wild: monsters may roam here
     ],
     "docks": [   # where you can board or land a boat. launch is the open-water tile you set out from.
@@ -863,6 +880,10 @@ world = {
     "fauna": FAUNA + OR_FAUNA + LY_FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 58, 31], "max": 7},
+        # v0.20.3.7 Snagwood: while the camp stands, goobers loiter on the pass and the lanes and harass the trade routes (whileBase)
+        {"enemy": "goober_goblin", "rect": [15, 36, 20, 50], "max": 2, "near": 640, "roam": 5, "whileBase": "snagwood_camp"},
+        {"enemy": "goober_goblin", "rect": [35, 59, 69, 62], "max": 3, "near": 640, "roam": 6, "whileBase": "snagwood_camp"},
+        {"enemy": "goober_goblin", "rect": [30, 64, 32, 81], "max": 2, "near": 640, "roam": 5, "whileBase": "snagwood_camp"},
         {"enemy": "orange_slime", "rect": [92, 37, 96, 43], "max": 3, "roam": 3},
         {"enemy": "rot_mother", "rect": ARENA, "max": 1, "roam": 2, "respawnMin": 720},   # the optional region boss, in her hollow in the Deep Rot
         {"enemy": "jellyspark_slime", "rect": [0, 0, 117, 143], "max": 2, "near": 640, "roam": 4, "respawnMin": 30},   # v0.11.3: an electric epic slime that turns up almost anywhere on land (never in a town)   # the hills road; they sometimes wander further

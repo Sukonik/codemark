@@ -4432,7 +4432,18 @@
    "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), woven straw hat, indigo robe, long white whiskers, trade ledger",
    "goblin": true,
    "hat": "eboshi",
-   "trim": "#e8c15a"
+   "trim": "#e8c15a",
+   "stages": [
+    {
+     "if": [
+      "snagwoodCleared"
+     ],
+     "lines": [
+      "Snagwood has gone quiet and the carts are rolling again. The elders thank you, and so do the oxen.",
+      "Do not let it go to your head. Goober camps grow back like weeds. Their big cousins in the Gloomwild are not going anywhere, and I have heard they are nastier."
+     ]
+    }
+   ]
   },
   {
    "id": "sachi_ferncup",
@@ -4553,7 +4564,18 @@
    "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), woven straw hat, plum robe, ink brush",
    "goblin": true,
    "hat": "eboshi",
-   "trim": "#e8c15a"
+   "trim": "#e8c15a",
+   "stages": [
+    {
+     "if": [
+      "snagwoodCleared"
+     ],
+     "lines": [
+      "The Cairn lane is open. I counted eleven carts through this morning, and nobody lost a wheel. That is a good week, friend.",
+      "I put you down in the ledger under 'friend of the lanes'. It is a small entry. It is the best kind."
+     ]
+    }
+   ]
   },
   {
    "id": "pip_mudsock",
@@ -4577,7 +4599,18 @@
    "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), woven straw hat, muddy socks, hoe",
    "goblin": true,
    "hat": "kasa",
-   "trim": "#e8e0c8"
+   "trim": "#e8e0c8",
+   "stages": [
+    {
+     "if": [
+      "snagwoodCleared"
+     ],
+     "lines": [
+      "The lower paddies are quiet! Not one goober rolling in the grain. Here, take a few sacks of rice back. They were ours anyway.",
+      "Say what you like about green goobers, they did teach me one thing. A scarecrow is only a scarecrow until it runs away."
+     ]
+    }
+   ]
   },
   {
    "id": "mizu_steamwick",

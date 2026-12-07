@@ -38,7 +38,7 @@ for (const id of tier('super')) { const s = sp(id)[0], cave = W.caves.find(c => 
 assert.equal(new Set(tier('super').map(id => sp(id)[0].hours.join('-'))).size, 6, 'six different hour windows');
 assert.ok(G.inHours(20, E.dire_wolf && sp('dire_wolf')[0].hours) && !G.inHours(12, sp('dire_wolf')[0].hours), 'the wolf hunts at night only');
 for (const id of tier('epic')) assert.ok(sp(id)[0].roam >= 10, id + ' wanders');
-for (const [id] of mobs) for (const s of sp(id)) { const [x0, y0, x1, y1] = s.rect; assert.ok(x0 >= 0 && y0 >= 78 && x1 < W.width && y1 < W.height, id + ' rect is in the jungle map'); if (!s.cave && !E[id].boss) assert.ok(s.near, id + ' spawns near the player'); }
+for (const [id] of mobs) for (const s of sp(id).filter(s => !s.whileBase)) { const [x0, y0, x1, y1] = s.rect; assert.ok(x0 >= 0 && y0 >= 78 && x1 < W.width && y1 < W.height, id + ' rect is in the jungle map'); if (!s.cave && !E[id].boss) assert.ok(s.near, id + ' spawns near the player'); }
 assert.equal(G.townOfTile(60, 100), null, 'monsters may roam the Gloomwild'); assert.equal(G.placeOfTile(60, 100), 'gloomwilds');
 assert.ok(G.townOfTile(94, 86) === 'gloom_edge_camp' && G.townOfTile(94, 119) === 'gloom_deep_camp', 'camps are safe');
 assert.ok(G.townOfTile(20, 20), 'towns stay safe');

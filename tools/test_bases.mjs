@@ -11,7 +11,7 @@ const fresh = () => { G.setState(G.newState('T', 'H', crest)); return G.S; };
 let S = fresh(); const D = G.D, W = D.world, rows = W.rows, BS = D.bases;
 const SOLID = new Set(['~', 'T', 'R', 'H', 'J', 'V', 'A', 'Y', 'G', 'K']);
 // 1. data and buildings
-assert.equal(BS.bases.length, 19); assert.ok(BS.flanks.length === 6);
+assert.equal(BS.bases.length, 20); assert.ok(BS.flanks.length === 6);
 const kinds = new Set(BS.bases.map(b => b.kind)); for (const k of ['bandit', 'ninja', 'hireling', 'rebel', 'cossack', 'viking']) assert.ok(kinds.has(k) && BS.kinds[k], k);
 for (const b of BS.bases) {
   const bl = G.baseBuilding(b.id); assert.ok(bl && bl.kind === 'base' && bl.look, b.id + ' has a building');

@@ -42,6 +42,13 @@
    "blurb": "Raiders from over the water. Every time they are beaten, more come, so clear them often.",
    "respawn": 2,
    "mark": "#6a5a3a"
+  },
+  "goober": {
+   "name": "Goober Goblins",
+   "enemy": "goober_goblin",
+   "blurb": "Loud, greedy green goblins who never took the cup. They are not very good at anything, but there are a lot of them.",
+   "respawn": 3,
+   "mark": "#a6b84e"
   }
  },
  "flanks": [
@@ -1103,6 +1110,62 @@
     "lamplit_cup"
    ],
    "flank": "dustwind_plain"
+  },
+  {
+   "id": "snagwood_camp",
+   "name": "Snagwood Goober Camp",
+   "kind": "goober",
+   "kingdom": "frontier",
+   "region": "Emberwell Vale",
+   "near": [
+    20,
+    60
+   ],
+   "bounds": [
+    10,
+    53,
+    32,
+    71
+   ],
+   "size": [
+    6,
+    4
+   ],
+   "look": "leanto",
+   "roof": "#8a7a4a",
+   "power": 1.0,
+   "garrison": [
+    {
+     "enemy": "goober_goblin",
+     "n": 6
+    }
+   ],
+   "prize": {
+    "gold": 60,
+    "items": {
+     "rice": 6
+    },
+    "standing": {
+     "folk": 1
+    },
+    "lane": 1,
+    "flags": [
+     "snagwoodCleared"
+    ]
+   },
+   "bounty": 35,
+   "rumor": "A forward camp of lean-tos built from stolen carts hides in a tangled thicket southwest of Emberwell, past a dirt path through the mountain pass. Goobers loiter on the road to Cairn and raid Teahaven's lower paddies.",
+   "tell": [
+    "tavern",
+    "cairn_inn",
+    "teahaven_teahouse"
+   ],
+   "board": [
+    "tavern",
+    "cairn_yard",
+    "teahaven_teahouse"
+   ],
+   "rescues": []
   }
  ],
  "guildBonus": 0.1
