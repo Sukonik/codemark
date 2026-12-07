@@ -1687,6 +1687,49 @@
    "buys": [],
    "sells": [],
    "horses": true
+  },
+  "red_mansion": {
+   "keeper": "Ataman Ilya Voronin (DRAFT)",
+   "greeting": "Partners now, friend. Fresh goods from the steppe road, and I pay well for what grows on yours.",
+   "needsFlag": "cossackPeace",
+   "locked": "The Red Mansion is shut to you. The cossacks hold it, and the riders will not trade while their camp is at war with you.",
+   "buys": [
+    "apple",
+    "grapes",
+    "pear",
+    "kiwi",
+    "hide",
+    "venison",
+    "honey",
+    "wool",
+    "fur"
+   ],
+   "sells": [
+    {
+     "id": "rm_shashlik",
+     "name": "Shashlik",
+     "price": 18,
+     "give": {
+      "shashlik": 1
+     }
+    },
+    {
+     "id": "rm_wine",
+     "name": "Steppe Wine",
+     "price": 30,
+     "give": {
+      "wine": 1
+     }
+    },
+    {
+     "id": "rm_honey",
+     "name": "Steppe Honey",
+     "price": 12,
+     "give": {
+      "honey": 1
+     }
+    }
+   ]
   }
  },
  "investments": [

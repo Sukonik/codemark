@@ -25,6 +25,14 @@ done('harrow_wick'); G.resolveRescue('harrow_wick', { role: 'role' }); assert.ok
 S = fresh(); done('rebel_princess'); G.resolveRescue('rebel_princess', { role: 'return' }); assert.ok(S.flags.rebelsBeaten && S.land.plots.or_apple_fort?.done); assert.equal(G.blueprint('apple_fort').gives.apple, 4);
 const vk = G.rescueDef('viking_smith'); assert.ok(vk.camp && vk.recurring && !vk.flag && !vk.diplomacy && !(vk.means || []).length); assert.ok(!D.land.plots.some(p => /viking/.test(p.id)));
 for (let y = 301; y <= 305; y++) for (let x = 138; x <= 144; x++) assert.notEqual(W.rows[y][x], 'H');
+// cossacks: a standing camp, peace only after both ladies are free, for 800 gold; then the Red Mansion trades
+S = fresh(); for (const id of ['cossack_ilvara', 'cossack_kaelith']) assert.ok(G.rescueDef(id).camp && G.rescueDef(id).peace === 'cossackPeace');
+assert.ok(!G.cossackReady()); assert.ok(!G.cossackDeal().ok); done('cossack_ilvara'); G.resolveRescue('cossack_ilvara', { role: 'return' }); assert.ok(!G.cossackReady());
+done('cossack_kaelith'); G.resolveRescue('cossack_kaelith', { role: 'return' }); assert.ok(G.cossackReady()); S.gold = 799; assert.ok(!G.cossackDeal().ok); assert.ok(!S.flags.cossackPeace);
+S.gold = 900; assert.ok(G.cossackDeal().ok && S.flags.cossackPeace && S.gold === 100); assert.ok(G.peaceOf(G.rescueDef('cossack_ilvara')));
+assert.equal(D.biz.shops.red_mansion.needsFlag, 'cossackPeace'); assert.ok(!D.land.plots.some(p => /red_mansion|cossack/.test(p.id)), 'the Red Mansion is never yours');
+for (const id of D.biz.shops.red_mansion.sells.flatMap(o => Object.keys(o.give))) assert.ok(G.item(id), id);
+assert.ok(W.buildings.find(b => b.id === 'red_mansion') && G.npcInfo('ilya_voronin'));
 // Annastasia: follow
 S = fresh(); S.gold = 100; assert.match(G.recruitWhy('annastasia'), /Free them first/);
 done('rebel_princess'); const res = G.resolveRescue('rebel_princess', { role: 'follow' }); assert.ok(res.ok && G.partyIds().includes('annastasia') && S.anna.bonus, res.msg);

@@ -2282,3 +2282,12 @@ export const royalChoices = () => AW().king?.royalChoices?.[S.look?.gender === '
 export function kingRoyal(id) { if (S.anna.royal || !royalChoices().includes(id)) return false; S.anna.title = id; S.anna.royal = true; logEvent(`King Aldric named House ${S.house} ${titleName(id)} of Aldermark`); emit('look'); emit('gold'); autosave(); return true; }
 export const annaOutfits = () => AW().outfits || [];
 export function setAnnaOutfit(id) { if (!annaOutfits().some(o => o.id === id)) return false; S.anna.outfit = id; emit('look'); emit('followers'); autosave(); return true; }
+
+// ---------- v0.18.8: the cossacks never leave, but their peaceful leader will make a deal ----------
+export const peaceOf = r => !!(r?.peace && S.flags[r.peace]);   // a rescue camp that has made peace with you
+export const cossackReady = () => (AW().cossacks?.need || []).every(id => S.rescues?.[id]?.state === 'done');
+export function cossackDeal() {
+  const C = AW().cossacks; if (!C || S.flags[C.flag] || !cossackReady()) return { ok: false, msg: C?.wait?.[0] || '' };
+  if (S.gold < C.bribe) return { ok: false, msg: C.broke };
+  S.gold -= C.bribe; S.flags[C.flag] = true; logEvent('Made peace with the cossacks for ' + C.bribe + ' gold; the Red Mansion trades with you'); emit('gold'); emit('rescue'); autosave(); return { ok: true };
+}

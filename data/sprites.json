@@ -5211,6 +5211,52 @@
    "age_group": "Young adult",
    "age_inferred": true,
    "kingdom": "Aldermark"
+  },
+  "ilya_voronin": {
+   "version": 6,
+   "category": "npc",
+   "variant": "base_functional_ilya_voronin",
+   "name": "Ataman Ilya Voronin",
+   "seed": 5530008,
+   "gender": "male",
+   "species": "human",
+   "body": "athletic",
+   "hairstyle": "swept",
+   "headwear": "hat",
+   "face": "angular",
+   "expression": "calm",
+   "outfit": "coat",
+   "prop": "none",
+   "asymmetry": "cross-body strap",
+   "pose": "forward lean",
+   "flow": "scarf",
+   "primary": "#8a2a2a",
+   "accent": "#d8c060",
+   "skin": "#d9a77c",
+   "hair": "#3a2a1e",
+   "border": true,
+   "preset": {
+    "preset_name": "base_functional_ilya_voronin",
+    "canvas_size": "48x48",
+    "perspective": "Top-Down 3/4",
+    "head_to_body_ratio": "1:4",
+    "outline_style": "Pure Black",
+    "palette_max_colors": 16,
+    "shading_technique": "Cel-Shaded",
+    "primary_silhouette_hook": "ponytail hair and none + burgundy vest with cross-body strap + forward lean staff and flowing scarf",
+    "animation_frames": {
+     "idle": 4,
+     "walk": 4,
+     "action": 3
+    },
+    "release_scope": "base",
+    "evolves_from": null,
+    "has_inferred_details": true
+   },
+   "age": 46,
+   "age_group": "Young adult",
+   "age_inferred": true,
+   "kingdom": "Aldermark"
   }
  },
  "mobs": {

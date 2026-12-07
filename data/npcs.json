@@ -3477,7 +3477,7 @@
    "id": "ilvara_frostmere",
    "name": "Ilvara Frostmere",
    "x": 94,
-   "y": 334,
+   "y": 337,
    "cloak": "#9ac0d8",
    "skin": "#e8e4ee",
    "mustache": false,
@@ -3497,8 +3497,8 @@
   {
    "id": "kaelith_rime",
    "name": "Kaelith Rime",
-   "x": 99,
-   "y": 338,
+   "x": 100,
+   "y": 340,
    "cloak": "#6a7ab0",
    "skin": "#d8e0f0",
    "mustache": false,
@@ -3533,6 +3533,27 @@
    "likes": [
     "apple",
     "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "ilya_voronin",
+   "name": "Ataman Ilya Voronin",
+   "x": 98,
+   "y": 332,
+   "cloak": "#8a2a2a",
+   "skin": "#d9a77c",
+   "mustache": true,
+   "proposed": true,
+   "lines": [
+    "The riders do as the nobles pay them to. I would rather be paid to trade. Free the ladies they took, and we will talk."
+   ],
+   "role": "Cossack leader (DRAFT)",
+   "where": "The Red Mansion, Orchard Road",
+   "bio": "The calmer leader of the cossack riders, who holds the Red Mansion. Wants trade, not war. DRAFT, proposed character.",
+   "likes": [
+    "honey",
+    "apple"
    ],
    "tags": "proposed, original fantasy RPG character"
   }

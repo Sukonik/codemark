@@ -15,11 +15,20 @@
    "Hale Pruitt: A word of warning. A man in a black coat came asking after that drive last spring. Pale gloves, polite, a purple glow behind his eyes. Said his name was Alex. I told him I had never heard of it."
   ],
   "no": "Hale Pruitt: Fair enough. It will keep. So will I.",
-  "later": ["Hale Pruitt: Water your beds each day and Bloom the plot. Jon would have wanted the work shared."],
+  "later": [
+   "Hale Pruitt: Water your beds each day and Bloom the plot. Jon would have wanted the work shared."
+  ],
   "learn": "Learned Bloom of Saphir from Jon's thumb drive",
-  "water": {"extraDays": 1, "xp": 1}
+  "water": {
+   "extraDays": 1,
+   "xp": 1
+  }
  },
- "discount": {"goods": 0.1, "weapons": 0.1, "property": 0.2},
+ "discount": {
+  "goods": 0.1,
+  "weapons": 0.1,
+  "property": 0.2
+ },
  "king": {
   "npc": "aldric",
   "secret": [
@@ -33,8 +42,12 @@
    "King Aldric Valcrest: There is a mansion empty near Applewick, a gold-roofed house with its own fishing spring and hunting woods. I have the key. It is yours if you want it, and two thousand more besides."
   ],
   "mansionAsk": "Accept the Gold Mansion?",
-  "mansionYes": ["King Aldric Valcrest: Good. The Gold Mansion is yours. Do be kind to the neighbors."],
-  "mansionNo": ["King Aldric Valcrest: The offer stands. Come back when you want the key."],
+  "mansionYes": [
+   "King Aldric Valcrest: Good. The Gold Mansion is yours. Do be kind to the neighbors."
+  ],
+  "mansionNo": [
+   "King Aldric Valcrest: The offer stands. Come back when you want the key."
+  ],
   "mansionGold": 2000,
   "follower": [
    "King Aldric Valcrest: I hear she travels with you. Then take this for her keep. Four thousand gold, and look after her.",
@@ -56,27 +69,104 @@
    "Annastasia Valcrest: Come and find me when you want company. I would like to see more of the road."
   ],
   "titles": {
-   "duke": {"male": "Duke", "female": "Duchess"},
-   "prince": {"male": "Prince", "female": "Princess"},
-   "knight": {"male": "Knight", "female": "Knight"},
-   "lord": {"male": "Lord", "female": "Lord"},
-   "lady": {"male": "Lady", "female": "Lady"}
+   "duke": {
+    "male": "Duke",
+    "female": "Duchess"
+   },
+   "prince": {
+    "male": "Prince",
+    "female": "Princess"
+   },
+   "knight": {
+    "male": "Knight",
+    "female": "Knight"
+   },
+   "lord": {
+    "male": "Lord",
+    "female": "Lord"
+   },
+   "lady": {
+    "male": "Lady",
+    "female": "Lady"
+   }
   },
-  "royalChoices": {"male": ["prince", "knight", "lord"], "female": ["prince", "knight", "lady"]},
-  "royalBonus": {"goods": 0.05, "weapons": 0.05, "property": 0.1}
+  "royalChoices": {
+   "male": [
+    "prince",
+    "knight",
+    "lord"
+   ],
+   "female": [
+    "prince",
+    "knight",
+    "lady"
+   ]
+  },
+  "royalBonus": {
+   "goods": 0.05,
+   "weapons": 0.05,
+   "property": 0.1
+  }
  },
- "court": {"id": "court", "name": "The Royal Court (Kingsreach)", "x": 102, "y": 269, "only": "annastasia"},
+ "court": {
+  "id": "court",
+  "name": "The Royal Court (Kingsreach)",
+  "x": 102,
+  "y": 269,
+  "only": "annastasia"
+ },
  "outfits": [
-  {"id": "annastasia", "name": "Blue gown"},
-  {"id": "annastasia_violet", "name": "Violet gown"},
-  {"id": "annastasia_rose", "name": "Rose gown"},
-  {"id": "annastasia_green", "name": "Green riding robe"}
+  {
+   "id": "annastasia",
+   "name": "Blue gown"
+  },
+  {
+   "id": "annastasia_violet",
+   "name": "Violet gown"
+  },
+  {
+   "id": "annastasia_rose",
+   "name": "Rose gown"
+  },
+  {
+   "id": "annastasia_green",
+   "name": "Green riding robe"
+  }
  ],
  "smith": {
   "npc": "brynjolf",
   "everyDays": 4,
   "superChance": 0.25,
-  "lines": ["Brynjolf Ashbeard: Made this on the road. Do not drop it in a river.", "Brynjolf Ashbeard: A little something off the anvil. Mind the edge.", "Brynjolf Ashbeard: I got bored. Here, a present."],
+  "lines": [
+   "Brynjolf Ashbeard: Made this on the road. Do not drop it in a river.",
+   "Brynjolf Ashbeard: A little something off the anvil. Mind the edge.",
+   "Brynjolf Ashbeard: I got bored. Here, a present."
+  ],
   "dupe": "A duplicate weapon, sold for {gold} gold."
+ },
+ "cossacks": {
+  "npc": "ilya_voronin",
+  "need": [
+   "cossack_ilvara",
+   "cossack_kaelith"
+  ],
+  "bribe": 800,
+  "flag": "cossackPeace",
+  "wait": [
+   "Ataman Ilya Voronin: Free the ladies the riders took, and bring me both of them home. Then we can talk about peace."
+  ],
+  "intro": [
+   "Ataman Ilya Voronin: You freed my guests, or my guests' captives, depending on who is telling it. Either way, my riders are tired of fighting you.",
+   "Ataman Ilya Voronin: The nobles pay them to take what they like, and I am done with it. Eight hundred gold, a handshake and a promise, and the riders leave the road alone. We trade instead."
+  ],
+  "ask": "Pay 800 gold for peace with the cossacks?",
+  "yes": [
+   "Ataman Ilya Voronin: Done. The riders stand down from today. The Red Mansion is open to you as a trading partner. Bring me what grows on your land."
+  ],
+  "no": "Ataman Ilya Voronin: The offer stands. The riders will not.",
+  "done": [
+   "Ataman Ilya Voronin: Peace holds. Come by the Red Mansion any time, friend."
+  ],
+  "broke": "Ataman Ilya Voronin: You do not have eight hundred gold yet. Come back when you do."
  }
 }

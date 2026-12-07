@@ -542,6 +542,7 @@ or_buildings = [
     {"id": "applewick_cattery", "name": "Applewick Cattery", "kind": "shop", "x": 95, "y": 298, "w": 5, "h": 4, "roof": "#9a6a7a", "door": [97, 302]},
     {"id": "applewick_aviary", "name": "Applewick Aviary", "kind": "shop", "x": 110, "y": 298, "w": 5, "h": 4, "roof": "#5a7a8a", "door": [112, 302]},
     {"id": "applewick_stables", "name": "Applewick Stables", "kind": "shop", "x": 117, "y": 298, "w": 6, "h": 4, "roof": "#7a4a2a", "door": [119, 302]},
+    {"id": "red_mansion", "name": "The Red Mansion", "kind": "shop", "x": 91, "y": 326, "w": 7, "h": 4, "roof": "#a83a3a", "door": [94, 330]},
     {"id": "windfall_inn", "name": "The Windfall Inn", "kind": "shop", "x": 88, "y": 316, "w": 6, "h": 4, "roof": "#7a3a2a", "door": [90, 320]},
     {"id": "cider_house", "name": "The Cider House", "kind": "hall", "x": 96, "y": 316, "w": 5, "h": 4, "roof": "#a8742f", "door": [98, 320],
      "keeper": "Tamsin Orchardson", "lines": ["The press runs from the first apple to the last frost. Apples in, cider out.", "Pick apples in the orchard west of the road and bring a basket to the market."]},
@@ -572,7 +573,7 @@ for _ in range(34):                                          # the lodge's hunti
 rect(89, 285, 95, 288, ".")                                  # the mansion's yard
 rect(104, 326, 105, OR[3] + 2, ":")                          # the road runs on through the south meadow
 OR_LAMPS = [[90, 304], [98, 304], [108, 304], [114, 304], [120, 304], [90, 319], [98, 319], [108, 319], [114, 319], [103, 300], [106, 300], [103, 296], [106, 296], [103, 288], [106, 288], [103, 330], [106, 330]]
-OR_FIRES = [[104, 311], [131, 314], [142, 312], [96, 338], [116, 337]]
+OR_FIRES = [[104, 311], [131, 314], [142, 312], [97, 339], [116, 337]]
 OR_FAUNA = [
     {"zone": "orchard_ranch", "animal": "cow", "rect": [62, 303, 86, 317], "max": 4}, {"zone": "orchard_ranch", "animal": "horse", "rect": [62, 303, 86, 317], "max": 4},
     {"zone": "orchard_ranch", "animal": "sheep", "rect": [62, 303, 86, 317], "max": 5}, {"zone": "orchard_ranch", "animal": "goat", "rect": [62, 303, 86, 317], "max": 3},
