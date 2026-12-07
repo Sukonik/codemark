@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.20.3.1 Guilds and Combat Guilds 2** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.20.3.1/) · [guide](#guilds-and-combat-guilds-2-v02031)) 2026-12-07. Five new guilds: Silver Edge, Hawkline, Quiet Knives, Lantern Exchange, Brewers' Hall.
+
 **v0.20.3 Quests, Kingdom Status, Enemy Bases and Rescues** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.20.3/) · [guide](#quests-kingdom-status-enemy-bases-and-rescues-v0203)) 2026-12-07. Quests and Status menus, enemy bases, quest boards.
 
 **v0.20.2 Black Magic** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.20.2/) · [guide](#black-magic-v0202)) 2026-12-07. Black Magic: three old arts from the BlackBeast Order.
@@ -163,7 +165,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.20.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.20.3.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.20.3.1** Guilds and Combat Guilds 2 | 2026-12-07 | Silver Edge, Hawkline, Quiet Knives, Lantern Exchange and Brewers' Hall guilds, with perks and base bounty bonuses. | [Play](https://sukonik.github.io/codemark/versions/v0.20.3.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.3.1/m/) | [source](https://github.com/Sukonik/codemark/commit/1e9f80b) |
 | **v0.20.3** Quests, Kingdom Status, Enemy Bases and Rescues | 2026-12-07 | Quests and Status menus, 19 enemy bases with guards and prizes, quest boards and richer inn rumors. | [Play](https://sukonik.github.io/codemark/versions/v0.20.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.3/m/) | [source](https://github.com/Sukonik/codemark/commit/6ef6f99) |
 | **v0.20.2** Black Magic | 2026-12-07 | Shadow Tether, Hollow Command and Black Covenant, stronger bound servants, merchant deals. | [Play](https://sukonik.github.io/codemark/versions/v0.20.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.2/m/) | [source](https://github.com/Sukonik/codemark/commit/07e0229) |
 | **v0.20.1** Business Menu, Updates and Dawn Notifications | 2026-12-07 | Business tab, daily profit notification, opening stock no longer shown as a loss. | [Play](https://sukonik.github.io/codemark/versions/v0.20.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.1/m/) | [source](https://github.com/Sukonik/codemark/commit/6280e81) |
@@ -827,6 +830,14 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Guilds and Combat Guilds 2 (v0.20.3.1)
+
+Visit the halls: the Silver Edge in Kingsreach, the Hawkline Lodge in Lyceria, the Quiet Door in Port Marisol, the Lantern Exchange in Lyceria and the Brewers' Hall in Emberwell. Open each guild sheet to see the dues, skill gate, perk and armory.
+
+Combat guilds give you a weapon and a perk that works while you wield it. Trade guilds give a perk that always works. Every combat guild you join adds 10% gold to base clears.
+
+All names, perks and lore are DRAFT. The story and related followers come in v0.20.3.2.
+
 ## Quests, Kingdom Status, Enemy Bases and Rescues (v0.20.3)
 
 Open Menu > Quests for what is in progress, available and done, with the quest log below, and Jobs and Bases for every base by kingdom. Open Menu > Status to see where you stand in each land and what each gate guard wants.
@@ -1312,7 +1323,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.20.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.20.3.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

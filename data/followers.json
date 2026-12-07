@@ -950,6 +950,8 @@
   {
    "id": "zainab_qadir",
    "role": "advice",
+   "guild": "hawkline",
+   "guildNudge": "Join the Hawkline at the lodge in Lyceria, and I will ride at your side. Just the dues, and a steady hand.",
    "roleLabel": "Hawkline captain, trail advice",
    "join": "The Hawkline reads motion. I will read the road for you.",
    "advice": [

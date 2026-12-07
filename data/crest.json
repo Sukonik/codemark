@@ -677,6 +677,61 @@
     "icon": "tower",
     "description": "Knighted by King Aldric Valcrest after the drill, the duel and the oath ward.",
     "deed": "knighted"
+   },
+   {
+    "id": "combat:silveredge",
+    "category": "combat",
+    "name": "Silver Edge Student",
+    "icon": "sword",
+    "description": "Join the Silver Edge in Kingsreach.",
+    "when": {
+     "type": "guild",
+     "id": "silveredge"
+    }
+   },
+   {
+    "id": "combat:hawkline",
+    "category": "combat",
+    "name": "Hawkline Archer",
+    "icon": "bow",
+    "description": "Join the Hawkline in Lyceria.",
+    "when": {
+     "type": "guild",
+     "id": "hawkline"
+    }
+   },
+   {
+    "id": "combat:quietknives",
+    "category": "combat",
+    "name": "Quiet Knife",
+    "icon": "sword",
+    "description": "Join the Quiet Knives in Port Marisol.",
+    "when": {
+     "type": "guild",
+     "id": "quietknives"
+    }
+   },
+   {
+    "id": "guild:lantern_exchange",
+    "category": "guild",
+    "name": "Lantern Exchange Trader",
+    "icon": "tower",
+    "description": "Join the Lantern Exchange in Lyceria.",
+    "when": {
+     "type": "guild",
+     "id": "lantern_exchange"
+    }
+   },
+   {
+    "id": "guild:brewers_hall",
+    "category": "guild",
+    "name": "Brewers' Hall Member",
+    "icon": "tower",
+    "description": "Join the Brewers' Hall in Emberwell.",
+    "when": {
+     "type": "guild",
+     "id": "brewers_hall"
+    }
    }
   ]
  }
