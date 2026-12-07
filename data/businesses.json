@@ -1882,7 +1882,13 @@
     "kiwi",
     "kiwi_tart",
     "bread",
-    "veggie_soup"
+    "veggie_soup",
+    "genmaicha",
+    "hojicha",
+    "jons_blend",
+    "tea_mochi",
+    "sake",
+    "nigori_sake"
    ],
    "sells": [
     {
@@ -1914,6 +1920,38 @@
      "name": "Pond-view supper (full heal)",
      "price": 10,
      "heal": 999
+    },
+    {
+     "id": "th_sake",
+     "name": "Warm sake",
+     "price": 5,
+     "give": {
+      "sake": 1
+     }
+    },
+    {
+     "id": "th_hoji",
+     "name": "Hojicha",
+     "price": 4,
+     "give": {
+      "hojicha": 1
+     }
+    },
+    {
+     "id": "th_gen",
+     "name": "Genmaicha",
+     "price": 5,
+     "give": {
+      "genmaicha": 1
+     }
+    },
+    {
+     "id": "th_mochi",
+     "name": "Tea mochi",
+     "price": 6,
+     "give": {
+      "tea_mochi": 1
+     }
     }
    ],
    "rooms": [
@@ -1950,7 +1988,11 @@
     "tea_leaves",
     "green_tea",
     "matcha",
-    "honey_tea"
+    "honey_tea",
+    "genmaicha",
+    "hojicha",
+    "jons_blend",
+    "tea_mochi"
    ],
    "sells": [
     {
@@ -1967,6 +2009,22 @@
      "price": 3,
      "give": {
       "green_tea": 1
+     }
+    },
+    {
+     "id": "th_hojicha",
+     "name": "Hojicha (3)",
+     "price": 11,
+     "give": {
+      "hojicha": 3
+     }
+    },
+    {
+     "id": "th_genmai",
+     "name": "Genmaicha (3)",
+     "price": 14,
+     "give": {
+      "genmaicha": 3
      }
     }
    ],
@@ -2049,7 +2107,8 @@
    "sells": [],
    "contracts": true,
    "teahaven": true,
-   "proposed": true
+   "proposed": true,
+   "legends": true
   },
   "th_guildhall": {
    "keeper": "Ren Ledgerleaf (DRAFT)",
@@ -2059,7 +2118,12 @@
     "rice",
     "kiwi",
     "green_tea",
-    "matcha"
+    "matcha",
+    "sake",
+    "nigori_sake",
+    "alexs_reserve",
+    "genmaicha",
+    "hojicha"
    ],
    "sells": [
     {
@@ -2096,6 +2160,15 @@
      "price": 12,
      "heal": 999,
      "stand": 100
+    },
+    {
+     "id": "gh_jons",
+     "name": "Jon's Easy Blend (2)",
+     "price": 40,
+     "give": {
+      "jons_blend": 2
+     },
+     "stand": 30
     }
    ],
    "teahaven": true,
@@ -2143,6 +2216,56 @@
      "blurb": "Sleep until 6 am. Open after 6 pm."
     }
    ],
+   "proposed": true
+  },
+  "th_sakagura": {
+   "keeper": "Toji Gen Kasumi (DRAFT)",
+   "greeting": "Fresh mountain sake, brewed on Master Alex's original formula. Very bold. Very clever. One cup makes you feel like a brilliant tactician. Three, and you start acting like a goober.",
+   "buys": [
+    "rice",
+    "sake",
+    "nigori_sake",
+    "alexs_reserve",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "sk_cup",
+     "name": "Cup of Teahaven sake",
+     "price": 5,
+     "give": {
+      "sake": 1
+     }
+    },
+    {
+     "id": "sk_nigori",
+     "name": "Cloudy nigori",
+     "price": 7,
+     "give": {
+      "nigori_sake": 1
+     }
+    },
+    {
+     "id": "sk_bottle",
+     "name": "Sake, a three-bottle crate",
+     "price": 13,
+     "give": {
+      "sake": 3
+     }
+    },
+    {
+     "id": "sk_res",
+     "name": "Alex's Reserve",
+     "price": 80,
+     "give": {
+      "alexs_reserve": 1
+     },
+     "stand": 60
+    }
+   ],
+   "teahaven": true,
+   "perk": true,
+   "legends": true,
    "proposed": true
   }
  },

@@ -93,6 +93,14 @@
    },
    "recap": "You joined the Order. Hawkline scouts, the Quiet Knives and the Lantern Exchange all noticed servants who never answer. Break the Order comes next.",
    "hint": "Answer the letter at the Hall of the Black Beast."
+  },
+  {
+   "id": "teahaven",
+   "title": "The Blue Goblins",
+   "when": {
+    "teahaven": true
+   },
+   "recap": "Teahaven's goblins credit two travelers: Jon Saphir for tea and Alex for sake. They say tea made them calm and blue, and that the green goobers of Snagwood never took the cup."
   }
  ],
  "voices": {

@@ -1212,7 +1212,7 @@ export function openShop(kind) {
         }
       }
     },
-  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab(kind)] : []), ...(cfg.teaRumors ? [teaRumorsTab()] : []), ...(cfg.contracts ? [contractsTab()] : []), ...(cfg.teahaven ? [standingTab()] : []), ...(G.RS().boards.includes(kind) ? [boardTab(kind)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab(kind)] : []), ...(cfg.teaRumors ? [teaRumorsTab()] : []), ...(cfg.legends ? [legendsTab()] : []), ...(cfg.contracts ? [contractsTab()] : []), ...(cfg.teahaven ? [standingTab()] : []), ...(G.RS().boards.includes(kind) ? [boardTab(kind)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
 }
 // A blacksmith: every guild weapon for coin, and a note on which guild it belongs to.
 export function openForge(id) {
@@ -1777,6 +1777,10 @@ function bindRescueJobs(body) {
 // v0.20.3.4: Teahaven's tea house rumors, the Trade Elder's contracts and the standing page
 function teaRumorsTab() {
   return { id: 'tea', label: 'Travelers', render: () => `<p>Travelers pass through the Heron Pond and leave their news on the cushions.</p><ul class="list">${G.thRumors().map(r => `<li class="row"><span class="grow"><small>${esc(r)}</small></span></li>`).join('')}</ul><p class="note">${esc(G.TH().gloomwood || '')}</p>` };
+}
+function legendsTab() {
+  const L = G.TH().lore || { entries: [] };
+  return { id: 'legends', label: 'Legends', render: () => `<p>${esc(L.intro || '')}</p><ul class="list">${L.entries.map(e => `<li class="row"><span class="grow"><b>${esc(e.title)}</b><small>${esc(e.text)}</small></span></li>`).join('')}</ul><p class="note">Folk tales as the Blue Goblins tell them. DRAFT.</p>` };
 }
 function contractsTab() {
   return { id: 'contracts', label: 'Contracts', render: () => `<p>Guild contracts. Honest goods, paid on delivery. Each one can be filled again after ${G.TH().contractDays} days.</p><ul class="list">${G.TH().contracts.map(c => { const why = G.thContractWhy(c); return `<li class="row"><span class="grow"><b>${esc(c.n + ' ' + G.item(c.item).name)}</b><small>${esc(c.text)} Pays ${c.gold} gold and ${c.stand} standing.${why ? ' · ' + esc(why) : ''}</small></span><button data-deliver="${c.id}" ${why ? 'disabled' : ''}>Deliver</button></li>`; }).join('')}</ul>`,

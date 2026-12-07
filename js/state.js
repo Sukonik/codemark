@@ -500,8 +500,9 @@ export function craft(recipeId, shopId) {
   if (r.gear) giveGear(r.gear);
   if (r.weapon) giveWeapon(r.weapon, 'crafted');
   S.crafts.made[r.id] = (S.crafts.made[r.id] || 0) + 1;
-  addXp(st.skill, r.xp); logEvent(`${st.skill === 'smithing' ? 'Forged' : 'Cooked'} ${r.name}`); emit('inv'); autosave();
-  return { ok: true, msg: `${st.skill === 'smithing' ? 'Forged' : 'Cooked'}: ${r.name}` };
+  const verb = st.verb || (st.skill === 'smithing' ? 'Forged' : 'Cooked');
+  addXp(st.skill, r.xp); logEvent(`${verb} ${r.name}`); emit('inv'); autosave();
+  return { ok: true, msg: `${verb}: ${r.name}` };
 }
 
 export const spell = id => D.magic?.spells.find(s => s.id === id);
@@ -2499,6 +2500,7 @@ export function storyDone(c) {
   if (w.bases && basesCleared() < w.bases) return false;
   if (w.guilds && Object.keys(S.guilds || {}).length < w.guilds) return false;
   if (w.flag && !S.flags?.[w.flag]) return false;
+  if (w.teahaven && !S.teahaven?.greeted) return false;
   return true;
 }
 export const storyChapters = () => STORY().chapters.map(c => ({ ...c, done: storyDone(c) }));
