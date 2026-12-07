@@ -4,7 +4,7 @@
    "version": "v0.21.6.1",
    "name": "Teahaven Moves North",
    "date": "2026-12-07",
-   "commit": "pending",
+   "commit": "e57103d",
    "summary": "A patch for the v0.20 Blue Goblin Village: Teahaven now has its own territory north of the old map, so the Emberwell to Saltby pass is open meadow again.",
    "highlights": [
     "The old pass is back as it was: Georgy's spot, the First Mark shrine and the road to Saltby sit in open meadow with no village on top of them",
