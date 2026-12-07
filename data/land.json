@@ -350,6 +350,40 @@
    "seller": "Benedict Ashcombe",
    "prebuilt": "wardwood_cabin",
    "blurb": "A snug log cabin in the west Wardwood, deep in game country. Benedict Ashcombe built it for a cousin who never came."
+  },
+  {
+   "id": "or_briar_lodge",
+   "name": "Briar Hollow Lodge",
+   "place": "orchard_road",
+   "rect": [
+    126,
+    303,
+    7,
+    5
+   ],
+   "size": "medium",
+   "price": 0,
+   "seller": "Rue Tallow",
+   "prebuilt": "hunting_lodge",
+   "grant": "banditsBeaten",
+   "blurb": "The bandits' old hunting lodge east of the Orchard Road. Yours once the bandits are gone. A hunter's catch waits on the table each morning."
+  },
+  {
+   "id": "or_gold_mansion",
+   "name": "Gold Mansion",
+   "place": "orchard_road",
+   "rect": [
+    89,
+    285,
+    7,
+    4
+   ],
+   "size": "estate",
+   "price": 0,
+   "seller": "King Aldric Valcrest",
+   "prebuilt": "gold_mansion",
+   "grant": "goldMansion",
+   "blurb": "King Aldric's gift: a gold-roofed mansion near Applewick with its own fishing spring and hunting woods. Rest and sleep here, and it keeps a good table."
   }
  ],
  "blueprints": [
@@ -660,6 +694,28 @@
    "stages": [
     {
      "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "gold_mansion",
+   "name": "Gold Mansion",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#d4a63a",
+   "blurb": "A grand gold-roofed house with a fishing spring and hunting woods. Rest and sleep here, and shelter people you rescue. Venison and fish wait on the table each morning.",
+   "gives": {
+    "venison": 2,
+    "mackerel": 2
+   },
+   "stages": [
+    {
+     "name": "Finished house",
      "needs": {},
      "xp": 0,
      "minutes": 0

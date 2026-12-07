@@ -353,6 +353,235 @@
     "text": "Brannoch wants two iron bars to lay a forge of his own.",
     "name": "Fetch iron bars"
    }
+  },
+  {
+   "id": "harrow_wick",
+   "title": "The Harrow Field",
+   "source": "inn",
+   "at": "windfall_inn",
+   "type": "commoner",
+   "rumor": "Two farm workers vanished from the Harrow field. Bandits took the hunting lodge east of the road. Rue says whoever clears them out can have the lodge.",
+   "brief": "Bandits holed up in the old hunting lodge east of the road took Wick Harrow from the field. Free him.",
+   "hostage": "wick_harrow",
+   "site": [
+    128,
+    312
+   ],
+   "captors": [
+    {
+     "enemy": "bandit",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "I can plant, water and haul, and I know every apple tree on this road. Thank you."
+   ],
+   "reward": {
+    "gold": 70
+   },
+   "hostage_adult": true,
+   "flag": "banditsBeaten",
+   "errand": {
+    "item": "apple",
+    "n": 3,
+    "text": "Wick would like three apples to take to his sister.",
+    "name": "Fetch apples"
+   }
+  },
+  {
+   "id": "harrow_nell",
+   "title": "The Harrow Sister",
+   "source": "inn",
+   "at": "windfall_inn",
+   "type": "commoner",
+   "rumor": "The bandits have two prisoners, not one. A brother and a sister. Both worked the Harrow field.",
+   "brief": "Nell Harrow is held in the same lodge as her brother. Free her.",
+   "hostage": "nell_harrow",
+   "site": [
+    134,
+    312
+   ],
+   "captors": [
+    {
+     "enemy": "bandit",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "I kept count of every window in that place. Thank you for the door."
+   ],
+   "reward": {
+    "gold": 70
+   },
+   "hostage_adult": true,
+   "flag": "banditsBeaten",
+   "errand": {
+    "item": "grapes",
+    "n": 2,
+    "text": "Nell asks for two bunches of grapes from the vineyard.",
+    "name": "Fetch grapes"
+   }
+  },
+  {
+   "id": "rebel_princess",
+   "title": "The Rebel Camp",
+   "source": "inn",
+   "at": "windfall_inn",
+   "type": "royal",
+   "rumor": "Rebels with a grudge against the nobles took a girl off the road. They call her a hostage. Rue goes quiet when anyone asks who she is.",
+   "brief": "Rebels who hate the nobles took a young woman from the road and hold her in a camp east of Applewick. Rue thinks she matters more than she says.",
+   "hostage": "annastasia",
+   "site": [
+    142,
+    310
+   ],
+   "captors": [
+    {
+     "enemy": "rebel",
+     "n": 4
+    }
+   ],
+   "thanks": [
+    "You came for me. Good. I would have done it myself in another hour. My name is Annastasia Valcrest. Do not make a face. Yes, that Valcrest."
+   ],
+   "reward": {
+    "gold": 150
+   },
+   "hostage_adult": true,
+   "royal": true,
+   "choices": [
+    {
+     "id": "follow",
+     "name": "Ask her to come with you",
+     "text": "She joins you as a follower. Her name earns you a permanent discount in shops and on land. She cannot be a servant, steward or thane."
+    },
+    {
+     "id": "return",
+     "name": "Take her home to King Aldric",
+     "text": "She goes home to her father at Kingsreach. You can ask her to join you later."
+    }
+   ],
+   "errand": null
+  },
+  {
+   "id": "cossack_ilvara",
+   "title": "The Frost Scholar",
+   "source": "inn",
+   "at": "windfall_inn",
+   "type": "scholar",
+   "rumor": "Cossacks, nobles' hired riders, keep taking women off the road. One of them was a scholar from Lyceria, the kind who healed half of Frostmere.",
+   "brief": "Cossacks backed by Aldermark nobles took Ilvara Frostmere, a scholar from Lyceria. Free her.",
+   "hostage": "ilvara_frostmere",
+   "site": [
+    94,
+    334
+   ],
+   "captors": [
+    {
+     "enemy": "cossack",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "I am not used to being carried off. I am less used to being rescued. Thank you."
+   ],
+   "reward": {
+    "gold": 110
+   },
+   "hostage_adult": true,
+   "standing": {
+    "k2": 3
+   },
+   "return": {
+    "gold": 500,
+    "text": "She goes back to her academy in Lyceria. Her family pays 500 gold."
+   },
+   "errand": {
+    "item": "honey",
+    "n": 2,
+    "text": "Ilvara asks for two jars of honey for her throat.",
+    "name": "Fetch honey"
+   }
+  },
+  {
+   "id": "cossack_kaelith",
+   "title": "The Glassmaker",
+   "source": "inn",
+   "at": "windfall_inn",
+   "type": "scholar",
+   "rumor": "A second Lyceria woman, a glassmaker, was taken by the same cossacks. They keep their camp south of the town, west of the road.",
+   "brief": "Cossacks took Kaelith Rime, a glassmaker from Lyceria, on the same road. Free her.",
+   "hostage": "kaelith_rime",
+   "site": [
+    99,
+    338
+   ],
+   "captors": [
+    {
+     "enemy": "cossack",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "Glass breaks. I do not. Thank you."
+   ],
+   "reward": {
+    "gold": 110
+   },
+   "hostage_adult": true,
+   "standing": {
+    "k2": 3
+   },
+   "return": {
+    "gold": 500,
+    "text": "She goes back to her workshop in Lyceria. Her guild pays 500 gold."
+   },
+   "errand": {
+    "item": "honey",
+    "n": 2,
+    "text": "Kaelith asks for two jars of honey.",
+    "name": "Fetch honey"
+   }
+  },
+  {
+   "id": "viking_smith",
+   "title": "The Stolen Smith",
+   "source": "inn",
+   "at": "windfall_inn",
+   "type": "smith",
+   "rumor": "Vikings are camped south of the town. They took a smith off the Orchard Road. They mean to storm Kingdom 1 or 2 and they need an armory.",
+   "brief": "Vikings camped south of Applewick took Brynjolf Ashbeard, a smith, to arm their ships. Free him.",
+   "hostage": "brynjolf",
+   "site": [
+    116,
+    335
+   ],
+   "captors": [
+    {
+     "enemy": "viking",
+     "n": 4
+    }
+   ],
+   "thanks": [
+    "Hah! Free. Free and a little sooty. My skill is weapons, friend. The vikings wanted an armory out of me. I will make you one instead."
+   ],
+   "reward": {
+    "gold": 150
+   },
+   "hostage_adult": true,
+   "choices": [
+    {
+     "id": "follow",
+     "name": "Ask him to travel with you",
+     "text": "He joins you as a follower and forges you gifts every few days. He will not be a servant or a steward."
+    },
+    {
+     "id": "thane",
+     "name": "Make him your thane",
+     "text": "He holds a plot of yours and guards the hearth, and still forges gifts for you. (Costs the thane title, 400 gold.)"
+    }
+   ],
+   "errand": null
   }
  ],
  "emancipation": {

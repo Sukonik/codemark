@@ -54,3 +54,11 @@ Six groups (Hero, Gear, World, People, Save, System) with the pages of the open 
 ## Inn extras
 
 Every inn (the Gilded Flagon, The Briny Cup, Harbor Watch, The Deep Seam Inn and the Stonebound Dormitory) sells construction supplies in bundles of five: logs 25, planks 30, cut stone 35 gold. Three inns also serve a full-heal meal: Hearty breakfast (6), Harbor fish pie (9) and Miner's pie (10).
+
+## v0.18.6 The Applewick Story (DRAFT)
+
+- **Annastasia Valcrest** (proposed, DRAFT): King Aldric's secret daughter. Rescue her from the rebel camp, then ask her to join or take her home to the king. As a follower her name gives a permanent discount (10% on goods and weapons, 20% on land). She is never a servant, steward or thane, and she can change outfits from the Followers menu. If she goes home, she waits at the Royal Court in Kingsreach and you can ask her again any time.
+- **King Aldric's gifts**: 15,000 gold for the rescue and the secret, a Duke or Duchess title if you hold none, the Gold Mansion (and 2,000 gold), and 4,000 gold when she travels with you. With her romance maxed (the Gold Union Ring, now also sold at the Windfall Inn) he offers Prince or Princess, Knight, Lord or Lady for a further discount.
+- **Brynjolf Ashbeard** (proposed, DRAFT): the smith the vikings took. Follower or thane, never a servant or steward. Every four days he forges an epic or super weapon for you.
+- **Thanes** hold a land plot (decided: plot first). A business post for thanes can come later.
+- **Proposed characters (DRAFT)**: Annastasia Valcrest, Brynjolf Ashbeard, Wick and Nell Harrow, Ilvara Frostmere, Kaelith Rime, Hale Pruitt. Rue Tallow (Windfall Inn) is Annastasia's mother.

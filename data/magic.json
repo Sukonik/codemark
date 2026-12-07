@@ -207,6 +207,16 @@
     }
    },
    "blurb": "A heavy bolt from the fastest drive. Hits hard from far away."
+  },
+  {
+   "id": "white.bloom",
+   "school": "white",
+   "tier": 1,
+   "name": "Bloom of Saphir",
+   "mana": 25,
+   "grow": 1,
+   "cooldown": 20,
+   "blurb": "A soft green light that waters every bed on your land and grows it a day closer to harvest. Learned from Jon's thumb drive."
   }
  ],
  "mana": {

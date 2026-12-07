@@ -144,6 +144,7 @@ export class WorldScene extends Phaser.Scene {
       { const an = this.anims.get(k + ':idle'), nf = an ? an.frames.length : 1; sp.play({ key: k + ':idle', startFrame: Math.floor(Math.random() * Math.min(3, nf)) }); }
       return { ...n, s: sp };
     });
+    this.applyAnnaOutfit();
     for (const n of this.npcs) { n.s.setDepth(n.s.y); }
     // v0.12.7: weapons stay sheathed. Nothing floats beside people any more; a follower's weapon lives in their pack (Followers > Pack and trade).
     this.heroGen = 0; this.heroKey = this.buildHero();                                   // v0.12.4: the hero is a v6 paper-cut person too (the old sprite is the fallback)
@@ -1043,6 +1044,12 @@ export class WorldScene extends Phaser.Scene {
       G.logEvent(`Cast ${sp.name}`); refreshMana();
       return { ...r, lines: [...r.lines, `A ring of water guards you for ${sp.barrier.seconds} seconds.`] };
     }
+    if (sp.grow) {   // White Magic (Jon's thumb drive): water every bed and grow it a day closer
+      const n = G.waterAll(); const glow = this.add.circle(S.pos.x, S.pos.y - 8, 10, 0x9fe6a0, 0.35).setStrokeStyle(3, 0xe8ffe0).setDepth(7000);
+      this.tweens.add({ targets: glow, radius: 60, alpha: 0, duration: 700, onComplete: () => glow.destroy() });
+      G.logEvent(`Cast ${sp.name}` + (n ? ` (watered ${n})` : '')); refreshMana();
+      return { ...r, lines: [...r.lines, n ? `Beds watered and grown a day closer: ${n}` : 'No bed needs water right now. Plant something first.'] };
+    }
     if (sp.heal) {   // White Magic: a cool wave that closes wounds
       const before = S.hp; S.hp = Math.min(S.maxHp, S.hp + sp.heal);
       const wave = this.add.circle(S.pos.x, S.pos.y - 8, 10, 0xbfe6ff, 0.35).setStrokeStyle(3, 0xffffff).setDepth(7000);
@@ -1250,6 +1257,9 @@ export class WorldScene extends Phaser.Scene {
     if (m.first) toast(`MarkBook: you met ${n.name}`, 'gold');
     if (m.gain) this.float(n.s.x, n.s.y - 44, `+${m.gain} ♥`, '#ff9db4');
     if (n.rescue && G.rescueState(n.rescue)?.state === 'active') return this.rescueTalk(n);
+    if (n.id === G.AW().king?.npc && G.kingStage()) return this.kingTalk(n);   // v0.18.6: the secret, the gifts and the titles
+    if (n.id === G.AW().drive?.npc) return this.haleTalk(n);
+    if (n.id === G.AW().smith?.npc && G.S.smith?.say) { const t = G.S.smith.say.replace(/^[^:]*: /, ''), w = G.S.smith.weapon; G.S.smith.say = ''; return dialog([[n.name, t]], () => { toast(`${w} forged for you`, 'gold big'); refreshHud(); }); }
     const gv = G.RS().rescues.find(r => r.giver === n.id && r.source === 'noble');
     if (gv && !G.rescueState(gv.id)) return dialog(gv.intro.map(l => { const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; }), () => { if (G.acceptRescue(gv.id)) { toast(`Rescue job: ${gv.title}`, 'gold big'); refreshQuest && refreshQuest(); } });
     if (n.id === G.TL().npc && G.bondKind(n.id) === 'romance' && G.mansionOwned() && !G.spouse() && !n.wedAsked) return this.nissaWedding(n);   // v0.16.6
@@ -1325,6 +1335,27 @@ export class WorldScene extends Phaser.Scene {
       return true;
     }
     return false;
+  }
+  awLines(n, arr) { return arr.map(l => { l = G.fillName(l).replace('{title}', G.dukeTitle() || ''); const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; }); }
+  haleTalk(n) {                                                           // v0.18.6: Jon Saphir's thumb drive
+    const A = G.AW().drive;
+    if (G.hasBloom() || G.S.inv[A.item] > 0) return dialog(this.awLines(n, A.later));
+    dialog(this.awLines(n, A.intro), () => ask(n.name, A.ask, () => { G.giveDrive(); toast(A.learn, 'gold big'); refreshHud(); dialog(this.awLines(n, A.yes)); }, () => dialog(this.awLines(n, [A.no])), 'Take it', 'Not now'));
+  }
+  kingTalk(n) {                                                           // v0.18.6: King Aldric and his secret daughter
+    const K = G.AW().king, st = G.kingStage(), L = a => this.awLines(n, a), again = () => this.kingTalk(n);
+    if (st === 'secret') {
+      const court = G.S.rescues.rebel_princess.outcome === 'court';
+      return dialog(L([...(court ? [K.return[0]] : []), ...K.secret]), () => { G.kingPay(); toast(K.paidToast, 'gold big'); refreshHud();
+        dialog(L([K.paid, ...(G.S.anna.title === 'duke' ? K.duke : [])]), () => { if (G.S.anna.title === 'duke') toast(`New title: ${G.dukeTitle()}`, 'gold big'); refreshHud(); if (G.kingStage()) again(); }); });
+    }
+    if (st === 'mansion') return dialog(L(K.mansion), () => ask(n.name, K.mansionAsk, () => { G.kingMansion(true); toast(`Gold Mansion: yours, and ${K.mansionGold} gold`, 'gold big'); refreshHud(); dialog(L(K.mansionYes), () => { if (G.kingStage()) again(); }); }, () => dialog(L(K.mansionNo)), 'Accept', 'Not yet'));
+    if (st === 'follower') return dialog(L(K.follower), () => { G.kingFollowerGift(); toast(`${K.followerGold} gold for Annastasia's keep`, 'gold big'); refreshHud(); if (G.kingStage()) again(); });
+    if (st === 'royal') return dialog(L(K.royal), () => choose(n.name, K.royalAsk, G.royalChoices().map(id => ({ id, label: G.titleName(id) })), id => { G.kingRoyal(id); toast(`You are now ${G.titleName(id)}`, 'gold big'); refreshHud(); dialog(L(K.royalDone.map(l => l.replace('{title}', G.titleName(id))))); }));
+  }
+  applyAnnaOutfit() {                                                     // v0.18.6: Annastasia changes outfits
+    const n = this.npcs?.find(x => x.id === 'annastasia'), k = n && this.v6[G.S.anna?.outfit || 'annastasia']; if (!n || !k || n.s.texture?.key === k) return;
+    n.s.setTexture(k, 'idle_0'); n.s.play(k + ':idle');
   }
   rescueTalk(n) {                                                         // v0.15.1: free the hostage, then choose what they become
     const r = G.rescueDef(n.rescue), why = G.rescueWhy(r.id);
@@ -1774,6 +1805,7 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S;
     if (type === 'land' || type === 'load') this.drawPlots();
     if (type === 'rescue') this.updateQuestNpcs();
+    if (type === 'look' || type === 'followers') this.applyAnnaOutfit();
     if (type === 'followers' || type === 'load') { this.updateCaches(); this.updateQuestNpcs(); }
     if (type === 'levelup') { const s = G.D.skills.skills.find(x => x.id === info.id); toast(`${s.name} level ${info.level}`, 'gold big'); this.updateQuestNpcs(); }
     if (type === 'deed') {

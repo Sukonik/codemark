@@ -3314,7 +3314,8 @@
    "proposed": true,
    "lines": [
     "Beds are soft and the cider is cold. Take your pick of both.",
-    "The road south goes to Lyceria. The gate is shut for now, but they say it will open."
+    "The road south goes to Lyceria. The gate is shut for now, but they say it will open.",
+    "Some people on this road are not who they seem. I have learned not to ask, and not to answer when they do."
    ],
    "role": "Innkeeper (DRAFT)",
    "where": "The Windfall Inn",
@@ -3386,6 +3387,154 @@
     "cider"
    ],
    "tags": "proposed, original fantasy RPG townsperson"
+  },
+  {
+   "id": "annastasia",
+   "name": "Annastasia Valcrest",
+   "x": 142,
+   "y": 310,
+   "cloak": "#5a4aa8",
+   "skin": "#f0cfae",
+   "mustache": false,
+   "rescue": "rebel_princess",
+   "proposed": true,
+   "lines": [
+    "Do not look so pleased. We are not out of the woods. Technically we are in them."
+   ],
+   "role": "Hidden daughter of King Aldric (DRAFT)",
+   "where": "Rebel camp, Orchard Road",
+   "bio": "King Aldric's secret daughter, taken by rebels who hate the nobles. Twenty, blonde, fond of blue and purple. Never a servant, steward or thane: her status forbids it. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "brynjolf",
+   "name": "Brynjolf Ashbeard",
+   "x": 116,
+   "y": 335,
+   "cloak": "#6a5a4a",
+   "skin": "#e0b090",
+   "mustache": true,
+   "rescue": "viking_smith",
+   "proposed": true,
+   "lines": [
+    "Hammers do not care whose hands they are in. Mine are available."
+   ],
+   "role": "Smith taken by vikings (DRAFT)",
+   "where": "Viking camp, Orchard Road",
+   "bio": "A smith with a great beard and a leather apron, taken to arm a viking raid on Kingdom 1 or 2. Never a servant or steward. DRAFT, proposed character.",
+   "likes": [
+    "roast_venison",
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "wick_harrow",
+   "name": "Wick Harrow",
+   "x": 128,
+   "y": 312,
+   "cloak": "#7a8a4a",
+   "skin": "#dfb48e",
+   "mustache": false,
+   "rescue": "harrow_wick",
+   "proposed": true,
+   "lines": [
+    "Please, hurry."
+   ],
+   "role": "Farm worker (DRAFT)",
+   "where": "Bandit lodge, Orchard Road",
+   "bio": "A farm worker taken from the Harrow field by bandits. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "nell_harrow",
+   "name": "Nell Harrow",
+   "x": 134,
+   "y": 312,
+   "cloak": "#9a7a5a",
+   "skin": "#e2b894",
+   "mustache": false,
+   "rescue": "harrow_nell",
+   "proposed": true,
+   "lines": [
+    "Is that you? Oh, thank goodness."
+   ],
+   "role": "Farm worker (DRAFT)",
+   "where": "Bandit lodge, Orchard Road",
+   "bio": "Wick's sister, also taken from the Harrow field. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "ilvara_frostmere",
+   "name": "Ilvara Frostmere",
+   "x": 94,
+   "y": 334,
+   "cloak": "#9ac0d8",
+   "skin": "#e8e4ee",
+   "mustache": false,
+   "rescue": "cossack_ilvara",
+   "proposed": true,
+   "lines": [
+    "They said I was worth more than my books. They were wrong."
+   ],
+   "role": "Frost-blooded scholar from Lyceria (DRAFT)",
+   "where": "Cossack camp, Orchard Road",
+   "bio": "A frost-blooded healer from a Lyceria academy, taken on the road by cossacks. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "kaelith_rime",
+   "name": "Kaelith Rime",
+   "x": 99,
+   "y": 338,
+   "cloak": "#6a7ab0",
+   "skin": "#d8e0f0",
+   "mustache": false,
+   "rescue": "cossack_kaelith",
+   "proposed": true,
+   "lines": [
+    "I told them I would be terrible company. They did not listen."
+   ],
+   "role": "Lyceria glassmaker (DRAFT)",
+   "where": "Cossack camp, Orchard Road",
+   "bio": "A glassmaker from Lyceria with pale blue skin, taken by cossacks. DRAFT, proposed character.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "hale_pruitt",
+   "name": "Hale Pruitt",
+   "x": 119,
+   "y": 323,
+   "cloak": "#7a8a3a",
+   "skin": "#d9a77c",
+   "mustache": true,
+   "proposed": true,
+   "lines": [
+    "Jon Saphir never stayed long. Left the farms better than he found them, though."
+   ],
+   "role": "Farmer (DRAFT)",
+   "where": "Applewick Farm Market",
+   "bio": "The farmer who made a copy of Jon's drive. Gruff, kind, and sure the town owes Jon everything. DRAFT, proposed character.",
+   "likes": [
+    "apple",
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG character"
   }
  ]
 }

@@ -1,6 +1,33 @@
 {
  "versions": [
   {
+   "version": "v0.18.6",
+   "name": "The Applewick Story",
+   "date": "2026-12-07",
+   "commit": "pending",
+   "summary": "Six rescues at the Windfall Inn, Annastasia Valcrest and King Aldric's gifts, the Gold Mansion and a bandit lodge to own, Brynjolf the smith, and Jon Saphir's thumb drive that teaches farm watering and the Bloom spell.",
+   "highlights": [
+    "Six rescue jobs at the Windfall Inn: two farm workers (bandits), the hidden princess (rebels), two Lyceria women (cossacks) and a smith (vikings)",
+    "Beat the bandits and the Briar Hollow Lodge is yours to own",
+    "Annastasia Valcrest: a follower whose name gives a permanent discount, with outfits to change; take her home to King Aldric instead and ask her again later",
+    "King Aldric pays 15000 gold for the secret, a Duke or Duchess title, the Gold Mansion with a fishing spring and hunting woods, 4000 gold when she travels with you, and royal titles when her romance is maxed",
+    "Brynjolf Ashbeard the smith: follower or thane, forges epic and super weapons for you every few days",
+    "Jon Saphir's thumb drive from Hale Pruitt: water your beds and cast Bloom to grow a whole plot a day closer",
+    "Thane question settled (land plot first) and the castle prices checked (12000 and 25000)",
+    "Eight new proposed characters (DRAFT)"
+   ],
+   "screenshots": [
+    "desktop-gold-mansion.jpg",
+    "desktop-rescue-choice.jpg",
+    "phone-rebel-camp.jpg",
+    "desktop-rebel-camp.jpg",
+    "desktop-bandit-lodge.jpg",
+    "desktop-viking-camp.jpg",
+    "desktop-farm-water.jpg",
+    "phone-bandit-lodge.jpg"
+   ]
+  },
+  {
    "version": "v0.18.5",
    "name": "The Orchard Road",
    "date": "2026-12-06",
