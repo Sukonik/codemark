@@ -4736,6 +4736,77 @@
    ],
    "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), white whiskers, straw kasa, walking stick",
    "scale": 0.58
+  },
+  {
+   "id": "tariq_mansour",
+   "name": "Tariq Mansour",
+   "x": 136,
+   "y": 356,
+   "cloak": "#8a6a3a",
+   "skin": "#8a5a3a",
+   "mustache": true,
+   "lines": [
+    "Hold the line. A line is just a promise that three people made at once.",
+    "I lead the Long Spear. We have walked a hundred caravans from the oasis to the gate and lost none of them. Do not ask me to say it twice. I might jinx it.",
+    "Spears are for people who like to stay out of arm's reach and still win the argument.",
+    "The spice road has gone quiet lately. Quiet is not safe. Quiet is the hour before a robbery.",
+    "If you want the Long Spear, bring dues and a steady hand. I will teach you the rest on the road."
+   ],
+   "role": "Head of the Long Spear",
+   "where": "Lyceria, the Long Spear hall",
+   "bio": "A caravan guard who has walked a hundred convoys without a loss. Leads the Long Spear's Lyceria hall. Registry character, DRAFT lines.",
+   "likes": [
+    "bread",
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG caravan guard captain, long spear, sand scarf, desert armor"
+  },
+  {
+   "id": "vera_lindt",
+   "name": "Vera Lindt",
+   "x": 138,
+   "y": 363,
+   "cloak": "#4a6ac8",
+   "skin": "#e0b894",
+   "lines": [
+    "Blink and I have drawn. Do not blink. It is rude to my reputation.",
+    "I run the Spark Wands. We duel with wands because swords are for people who like to be hit.",
+    "Voltgard sent me to the Arcanum to trade wards for tea. I am winning the tea.",
+    "Nobody in Voltgard has beaten my draw. Nobody in Lyceria has tried. I am hopeful.",
+    "A wand does not care how loud you are. It cares how fast you are."
+   ],
+   "role": "Head of the Spark Wands",
+   "where": "Lyceria, the Arcanum chapter",
+   "bio": "The fastest wand draw in Voltgard, on a long posting at the Lyceria Arcanum. Registry character, DRAFT lines.",
+   "likes": [
+    "honey_tea",
+    "apple_tart"
+   ],
+   "tags": "registry character, original fantasy RPG wand duelist, blue coat, spark wand"
+  },
+  {
+   "id": "hadiya_rahim",
+   "name": "Hadiya Rahim",
+   "x": 139,
+   "y": 372,
+   "cloak": "#c8782a",
+   "skin": "#b88a64",
+   "proposed": true,
+   "lines": [
+    "Taste this. No, do not tell me what it needs. Taste it first, then be wrong out loud.",
+    "I run the Saffron Table. We feed the spice market, the clinic, the palace guard and a very loud goat.",
+    "Cardamom is not a spice, it is an argument you can eat.",
+    "Every cook in Lyceria owes me a recipe. I owe all of them a kitchen. We call that a guild.",
+    "Bring me a good soup and I will take you on. Bring me a bad one and I will take you on anyway, and teach you."
+   ],
+   "role": "Head of the Saffron Table",
+   "where": "Lyceria, the spice market",
+   "bio": "A warm, sharp-tongued cook who runs the market kitchens. Proposed character, DRAFT.",
+   "likes": [
+    "bean_chili",
+    "honey"
+   ],
+   "tags": "proposed character, original fantasy RPG market cook, saffron apron, ladle"
   }
  ]
 }

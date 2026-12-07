@@ -1686,6 +1686,69 @@
    ]
   },
   {
+   "id": "long_spear_hall",
+   "name": "The Long Spear Caravan Hall",
+   "kind": "guild",
+   "guild": "longspear",
+   "x": 131,
+   "y": 349,
+   "w": 6,
+   "h": 4,
+   "roof": "#9a6a3a",
+   "door": [
+    133,
+    353
+   ],
+   "keeper": "Tariq Mansour",
+   "lines": [
+    "Wagon wheels lean against every wall and a long rack holds more spears than any one person could count. A map of the spice road is pinned by the door, every well marked.",
+    "Caravan guards who fight in formation. They say the Long Spear has never lost a convoy, and they say it every day.",
+    "Tariq's old home hall is in Barren Reach, far out in the desert. It comes in a later update. DRAFT."
+   ]
+  },
+  {
+   "id": "spark_wands_annex",
+   "name": "The Spark Wands Annex",
+   "kind": "guild",
+   "guild": "sparkwands",
+   "x": 131,
+   "y": 358,
+   "w": 6,
+   "h": 4,
+   "roof": "#4a6ac8",
+   "door": [
+    133,
+    362
+   ],
+   "keeper": "Vera Lindt",
+   "lines": [
+    "Blue sparks jump between copper rods along the ceiling. A practice dummy in the corner has been drawn on, quickly, about two hundred times.",
+    "Duelists who cast faster than a sword can swing. This is only their chapter at the Arcanum; the main hall is in Voltgard.",
+    "A kettle sits on the sill, trading wards for tea. DRAFT."
+   ]
+  },
+  {
+   "id": "saffron_table",
+   "name": "The Saffron Table",
+   "kind": "guild",
+   "guild": "saffron_table",
+   "x": 132,
+   "y": 367,
+   "w": 6,
+   "h": 4,
+   "roof": "#c8782a",
+   "door": [
+    134,
+    371
+   ],
+   "keeper": "Hadiya Rahim",
+   "lines": [
+    "Pots the size of washtubs steam on a long iron range. Strings of dried chilies hang over every doorway and somebody is always stirring.",
+    "The cooks of the spice market. They trade recipes, argue about cardamom and feed half the city.",
+    "A hand-written menu board lists a dish called Loud Goat Stew. Nobody will say why. DRAFT."
+   ]
+  },
+  {
    "id": "lantern_market",
    "name": "The Lantern Market",
    "kind": "shop",

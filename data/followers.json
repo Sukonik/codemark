@@ -1334,6 +1334,124 @@
      ]
     }
    }
+  },
+  {
+   "id": "tariq_mansour",
+   "role": "advice",
+   "guild": "longspear",
+   "guildNudge": "Join the Long Spear at the caravan hall in Lyceria, and I will walk beside you. Dues and a steady hand, nothing more.",
+   "roleLabel": "Long Spear marshal, caravan advice",
+   "join": "A formation holds if one person stays put. I will be that person.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "lyceria",
+     "text": "The spice road looks calm from the gate. Calm roads are where caravans get taken."
+    },
+    {
+     "on": "night",
+     "text": "Never camp with your back to the dunes. Sand hides people."
+    }
+   ],
+   "buffName": "Long Spear Guard",
+   "buffText": "he walks point and warns you before you step into trouble",
+   "talk": {
+    "join": [
+     "Hold the line. A line is just a promise three people made at once.",
+     "I do not run. I walk very fast in the other direction, in formation.",
+     "A hundred caravans and not one lost. I would like to keep the number.",
+     "Watch the horizon. Everything that hurts you arrives from the horizon.",
+     "I like a quiet fire and a loud argument. Bring one of each.",
+     "The spice road taught me more than any war.",
+     "Spears keep the trouble at arm's length. Manners work the same way.",
+     "You walk well for someone new. Keep the pace."
+    ],
+    "kinship": [
+     "You carry your share without being asked. I notice that.",
+     "I will teach you the shield wall. It is mostly standing still, which is harder than it sounds.",
+     "Friends on the road are the ones who share the water.",
+     "The Long Spear has a bench by the fire. It is yours."
+    ],
+    "romance": [
+     "I do not say this in front of the convoy. I will say it here.",
+     "You are the first person who made me want to stop walking.",
+     "Stay a while. The road will keep.",
+     "I count the nights you are near. I lost track and did not mind.",
+     "If I go quiet, I am content.",
+     "It is a good road with you on it."
+    ],
+    "later": {
+     "any": [
+      "A line is just a promise three people made at once.",
+      "The road is calm. I do not trust it."
+     ],
+     "kinship": [
+      "Friends on the road are the ones who share the water."
+     ],
+     "romance": [
+      "If I go quiet, I am content."
+     ]
+    }
+   }
+  },
+  {
+   "id": "vera_lindt",
+   "role": "advice",
+   "guild": "sparkwands",
+   "guildNudge": "Join the Spark Wands at the Arcanum annex in Lyceria, and I will duel beside you. Dues and a fast hand.",
+   "roleLabel": "Spark Wands duelist, duel advice",
+   "join": "Fast hands, fast thoughts. Try to keep up.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "lyceria",
+     "text": "The Arcanum teaches slow magic. Wands are the fast kind. Ask me about the difference."
+    },
+    {
+     "on": "night",
+     "text": "Wands glow in the dark. That is a feature if you are me and a problem if you are sneaking."
+    }
+   ],
+   "buffName": "Spark Wand Duelist",
+   "buffText": "she reads a fight early and calls the first move",
+   "talk": {
+    "join": [
+     "Blink and I have drawn. Do not blink.",
+     "The trick is not speed. The trick is deciding before the other person does.",
+     "Voltgard trades wards for tea here. I am winning the tea.",
+     "I have never lost a draw. I have lost two arguments. I will not discuss which.",
+     "A wand does not care how loud you are.",
+     "I like a duel with rules. Rules are how you know who is cheating.",
+     "The Arcanum is a lovely place for a fast person. Everyone else is so slow and so kind.",
+     "Walk with me and I will keep your guard honest."
+    ],
+    "kinship": [
+     "You listen to the end of a sentence. That is rarer than a fast draw.",
+     "I will show you the second draw. It is the one that counts.",
+     "Friends are people you let see your slow side.",
+     "The Spark Wands keep a seat for you."
+    ],
+    "romance": [
+     "I am fast at everything but this. Forgive me.",
+     "You make slow days feel quick.",
+     "Stay for tea. Stay for the second cup.",
+     "I counted the days. Then I stopped, because it felt like cheating.",
+     "If I go quiet, I am smiling at the floor.",
+     "It is a good duel with you."
+    ],
+    "later": {
+     "any": [
+      "Blink and I have drawn. Do not blink.",
+      "The Arcanum is quiet. That is when I practice."
+     ],
+     "kinship": [
+      "Friends are people you let see your slow side."
+     ],
+     "romance": [
+      "If I go quiet, I am smiling at the floor."
+     ]
+    }
+   }
   }
  ],
  "dance": {

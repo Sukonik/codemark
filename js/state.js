@@ -573,6 +573,7 @@ export function addXp(id, amt) {
   const bp = bonusPercent(); if (bp > 0 && amt > 0) amt = Math.max(amt + 1, Math.round(amt * (1 + bp / 100)));   // the morning bonus
   if (id === 'music') amt = Math.round(amt * (1 + guildPerk('musicXp')));
   if (id === 'brewing') amt = Math.round(amt * (1 + guildPerk('brewXp')));
+  if (id === 'cooking') amt = Math.round(amt * (1 + guildPerk('cookXp')));   // v0.21.6: the Saffron Table
   const sx = songBuff('xp'); if (sx && amt > 0) amt = Math.max(amt + 1, Math.round(amt * (1 + sx / 100)));
   const before = skillLevel(id);
   S.skills[id] = (S.skills[id] || 0) + amt;
@@ -1007,6 +1008,35 @@ function stallIncome() {
   for (const [id, p] of Object.entries(S.land.plots)) if (p.done) { const inc = blueprint(p.bp)?.income || 0; g += inc; if (inc) book({ id: 'stall:' + id, kind: 'stall', name: `${blueprint(p.bp).name} (${plotDef(id)?.name || id})`, revenue: inc, cost: 0, restock: 0, cut: 0, profit: inc }); }
   if (g > 0) { S.gold += g; S.stats.earned += g; emit('gold'); logEvent(`Your stalls earned ${g} gold overnight`); }
 }
+
+// ---------- v0.21.6: guild ranks and the guild board (data/guilds.json: ranks, boards, per-guild board) ----------
+// A member hands in goods from the board once per job per day. Each job counts toward a rank, which pays a little more gold.
+// Lyceria guilds also win a point of standing with the royals every few jobs.
+export const guildJobs = id => S?.guilds?.[id]?.jobs || 0;
+export const guildRanks = () => D.guilds?.ranks || [];
+export const guildRank = id => { const j = guildJobs(id), r = guildRanks(); return [...r].reverse().find(x => j >= x.jobs) || r[0] || { id: 'member', name: 'Member', jobs: 0 }; };
+export const guildNextRank = id => guildRanks().find(x => x.jobs > guildJobs(id)) || null;
+export const guildBoard = id => { const g = guildDef(id); return g?.board || D.guilds?.boards?.[g?.kind] || D.guilds?.boards?.any || []; };
+export const guildPay = (id, job) => Math.round(job.gold * (1 + (D.guilds?.rankPay ?? 0.1) * Math.max(0, guildRanks().findIndex(r => r.id === guildRank(id).id))));
+export function guildJobWhy(id, jobId) {
+  const job = guildBoard(id).find(j => j.id === jobId); if (!job) return 'No such job';
+  if (!S.guilds[id]) return 'Members only';
+  if ((S.guilds[id].last || {})[jobId] === S.time.day) return 'Done today. Come back tomorrow';
+  for (const [k, n] of Object.entries(job.ask)) if ((S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k} (you have ${S.inv[k] || 0})`;
+  return '';
+}
+export function doGuildJob(id, jobId) {
+  const why = guildJobWhy(id, jobId); if (why) return { ok: false, msg: why };
+  const job = guildBoard(id).find(j => j.id === jobId), st = S.guilds[id], g = guildDef(id), before = guildRank(id).id;
+  for (const [k, n] of Object.entries(job.ask)) take(k, n);
+  const gold = guildPay(id, job); S.gold += gold; S.stats.earned += gold; emit('gold');
+  st.jobs = (st.jobs || 0) + 1; (st.last ||= {})[jobId] = S.time.day;
+  let court = 0; if (g?.base === 'Lyceria' && st.jobs % (D.guilds?.courtEvery || 3) === 0) { S.lyceria ||= { standing: 0 }; S.lyceria.standing = Math.min(100, (S.lyceria.standing || 0) + 1); court = 1; }
+  const rank = guildRank(id), up = rank.id !== before;
+  logEvent(`${g?.name || 'Guild'} job: ${job.title} (${gold} gold)${up ? '; promoted to ' + rank.name : ''}`);
+  emit('guild-job', { id, job, gold, rank, up, court }); emit('inv'); autosave();
+  return { ok: true, gold, rank, up, court, msg: `${job.title}: ${gold} gold${up ? `. You are now a ${rank.name}.` : ''}${court ? ' The royals noticed.' : ''}` };
+}
 export function guildWhy(id) {
   const g = guildDef(id); if (!g) return 'Unknown guild';
   if (S.guilds[id]) return 'Member';
@@ -1020,7 +1050,7 @@ export function guildWhy(id) {
 export function joinGuild(id) {
   const g = guildDef(id); if (!S || !g || guildWhy(id)) return false;
   S.gold -= g.join?.gold || 0;
-  S.guilds[id] = { joined: S.time.day };
+  S.guilds[id] = { joined: S.time.day, jobs: 0, last: {} };
   logEvent(`Joined ${g.name}`);
   for (const f of FD().followers) if (f.guild === id) meet(f.id);   // v0.14.6: joining a guild introduces its follower
   const gained = recalcMaxHp(); S.hp = Math.min(S.maxHp, S.hp + Math.max(0, gained));   // +10 health for every guild

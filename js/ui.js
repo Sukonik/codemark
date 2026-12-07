@@ -1504,11 +1504,21 @@ export function openGuild(id, bld) {
       return `<p>${esc(g.blurb)}</p>
         <ul class="list"><li class="row"><span class="grow"><b>${esc(g.leader)}</b><small>Head of the guild · ${esc(g.base)}${g.weapon ? ' · ' + esc(g.weapon) : ''}</small></span></li>
         <li class="row"><span class="grow"><b>Perk</b><small>${esc(g.perkText)}</small></span></li>
-        <li class="row"><span class="grow"><b>${member ? 'Member' : 'To join'}</b><small>${member ? `Since day ${member.joined}` : esc(reqs.join(' · ') || 'Open to all')}</small></span>${member ? '<span class="num">Joined</span>' : `<button id="gJoin" ${why ? 'disabled' : ''}>Join</button>`}</li></ul>
+        <li class="row"><span class="grow"><b>${member ? 'Member' : 'To join'}</b><small>${member ? `Since day ${member.joined}` : esc(reqs.join(' · ') || 'Open to all')}</small></span>${member ? '<span class="num">' + esc(G.guildRank(id).name) + '</span>' : `<button id="gJoin" ${why ? 'disabled' : ''}>Join</button>`}</li></ul>
         ${!member && why ? `<p class="note">${esc(why)}</p>` : ''}
         ${(bld?.lines || []).map(l => `<p class="note">${esc(l)}</p>`).join('')}`;
     },
     bind: body => body.onclick = e => { if (e.target.closest('#gJoin')) { if (G.joinGuild(id)) { toast(`Welcome to ${g.name}`, 'good big'); refreshHud(); } renderSheet(); } },
+  }, {
+    id: 'board', label: 'Board',   // v0.21.6: guild jobs and your rank
+    render: () => {
+      const member = G.S.guilds[id]; if (!member) return `<p>Members get the guild board. Join the guild to see its jobs.</p>`;
+      const rk = G.guildRank(id), nx = G.guildNextRank(id), jobs = G.guildBoard(id);
+      return `<p>${esc(g.name)} · <b>${esc(rk.name)}</b> · ${G.guildJobs(id)} job${G.guildJobs(id) === 1 ? '' : 's'} done${nx ? ` · ${nx.jobs - G.guildJobs(id)} more for ${esc(nx.name)}` : ' · top rank'}</p>
+        <ul class="list">${jobs.map(j => { const why = G.guildJobWhy(id, j.id); return `<li class="row"><span class="grow"><b>${esc(j.title)}</b><small>Bring ${Object.entries(j.ask).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)}`).join(', ')} · pays ${G.guildPay(id, j)} gold${why ? ' · ' + esc(why) : ''}</small></span><button data-gjob="${j.id}" ${why ? 'disabled' : ''}>Hand in</button></li>`; }).join('')}</ul>
+        <p class="note">Each job counts toward your rank, and a higher rank pays a little more.${g.base === 'Lyceria' ? ' Every third job also earns a point of standing with the Lyceria royals.' : ''}</p>`;
+    },
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-gjob]'); if (!b) return; const r = G.doGuildJob(id, b.dataset.gjob); toast(r.msg, r.ok ? 'good big' : ''); refreshHud(); renderSheet(); },
   }, ...(g.stage ? [stageTab()] : []), ...(g.weaponId ? [{
     id: 'armory', label: 'Armory',
     render: () => {

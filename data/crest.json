@@ -732,6 +732,39 @@
      "type": "guild",
      "id": "brewers_hall"
     }
+   },
+   {
+    "id": "combat:longspear",
+    "category": "combat",
+    "name": "Long Spear Guard",
+    "icon": "spear",
+    "description": "Join the Long Spear in Lyceria.",
+    "when": {
+     "type": "guild",
+     "id": "longspear"
+    }
+   },
+   {
+    "id": "combat:sparkwands",
+    "category": "combat",
+    "name": "Spark Wand Duelist",
+    "icon": "wand",
+    "description": "Join the Spark Wands in Lyceria.",
+    "when": {
+     "type": "guild",
+     "id": "sparkwands"
+    }
+   },
+   {
+    "id": "guild:saffron_table",
+    "category": "guild",
+    "name": "Saffron Table Cook",
+    "icon": "tankard",
+    "description": "Join the Saffron Table in Lyceria.",
+    "when": {
+     "type": "guild",
+     "id": "saffron_table"
+    }
    }
   ]
  }
