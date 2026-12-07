@@ -846,7 +846,7 @@ document.addEventListener('keydown', e => {
 
 function renderSkills() {
   const by = {};
-  G.D.skills.skills.forEach(s => (by[s.category] ||= []).push(s));
+  G.D.skills.skills.filter(s => !s.needsFlag || G.S.flags[s.needsFlag]).forEach(s => (by[s.category] ||= []).push(s));
   return Object.entries(by).map(([cat, list]) => `<h3 class="section">${cat}</h3><ul class="list">` + list.map(s => {
     if (s.planned) return `<li class="row planned"><span class="lvl">·</span><span class="grow"><b>${s.name}</b><small>${esc(s.blurb)}</small></span><span class="tag-planned">Planned</span></li>`;
     const xp = G.S.skills[s.id], l = G.levelOf(xp), a = G.xpFor(l), b = G.xpFor(l + 1);
@@ -1741,7 +1741,7 @@ function renderStaff() {
   }).join('');
   const em = S.emancipation || {}, KG = G.EM().kingdoms || {};
   const standing = em.freed || em.safe || em.k1 || em.k2 || em.folk ? `<h3 class="section">Emancipation</h3><p>Freed ${em.freed || 0} · sent to safety ${em.safe || 0}. Name with ${esc(KG.k1?.name || 'Aldermark')}'s nobles ${em.k1 || 0} · with ${esc(KG.k2?.name || 'Lyceria')} ${em.k2 || 0} · with townsfolk ${em.folk || 0}.</p>` : '';
-  return `<p><b>Staff ${S.crew.length}/${G.D.staff.max}</b> · wages today ${G.crewWages()} gold, paid at dawn. Servants do almost anything you ask. Stewards keep a business for you. Servants earn Trust (fair wages, time, gifts, errands) and can rise to steward. Hire people at inns, or rescue them.</p>
+  return `<p><b>Staff ${S.crew.length}/${G.D.staff.max}</b> · wages today ${G.crewWages()} gold, paid at dawn. Servants do almost anything you ask. Stewards keep a business for you. Servants earn Trust (fair wages, time, gifts, errands) and can rise to steward. Hire people at inns, or rescue them.${S.order?.joined ? ` Black Magic status ${G.orderStatus()} (${esc(G.orderTitle())}). Bound hands cost half the wage.` : ''}</p>
     ${S.crew.length ? `<ul class="list">${rows}</ul>` : '<p class="empty">Nobody on staff yet. Ask around at an inn, or find a rescue job.</p>'}
     ${jobs ? `<h3 class="section">Rescue jobs</h3><ul class="list">${jobs}</ul>` : ''}
     ${standing}

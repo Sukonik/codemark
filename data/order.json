@@ -1,0 +1,125 @@
+{
+ "_note": "DRAFT. v0.20.0 The BlackBeast Order (Lyceria). Lore from docs/lore/world.md; every line, price and number here is proposed (DRAFT) until Nate reviews it. Names of hires are proposed.",
+ "plots": [
+  "ly_lamplight_townhouse",
+  "ly_saffron_court",
+  "ly_fort"
+ ],
+ "letterItem": "black_beast_letter",
+ "hall": "order_hall",
+ "npcs": {
+  "matron": "isadora_kael",
+  "master": "varek_sorn",
+  "guard": "elodie_march"
+ },
+ "status": {
+  "steward": 1,
+  "servant": 2,
+  "titles": [
+   [
+    0,
+    "Clean ledger"
+   ],
+   [
+    1,
+    "Whispered about"
+   ],
+   [
+    4,
+    "Marked"
+   ],
+   [
+    9,
+    "Bound master"
+   ]
+  ]
+ },
+ "hires": {
+  "steward": {
+   "cost": 300,
+   "xp": 20,
+   "label": "Bound steward",
+   "blurb": "Follows routines on their own. Adds a little Black Magic status.",
+   "names": [
+    "Orsolya Vane",
+    "Matthias Greel",
+    "Ilka Dorn",
+    "Pavel Okonski",
+    "Selene Marr"
+   ]
+  },
+  "servant": {
+   "cost": 120,
+   "xp": 10,
+   "label": "Bound servant",
+   "blurb": "Cheaper to keep, acts only on your orders. Adds more Black Magic status.",
+   "names": [
+    "Tobin Ash",
+    "Reva Quill",
+    "Dov Sarnai",
+    "Mina Holt",
+    "Jory Fenn"
+   ]
+  }
+ },
+ "boundWage": 0.5,
+ "dawnXp": 2,
+ "letter": {
+  "toast": "A letter with a black beast seal is waiting in your pack",
+  "log": "A letter with a black beast seal arrived. It invites you to a hall behind the spice market in Lyceria.",
+  "tip": "A letter with a black beast seal. Read it in your bag, then look for a hall behind the Lantern Market."
+ },
+ "guardLines": [
+  "Elodie March: Move along. The hall is not open to strangers.",
+  "Elodie March: I used to guard people for an oath. Now I guard a door for a wage. The door asks fewer questions.",
+  "Elodie March: You have a good face for a stranger. Keep walking."
+ ],
+ "guardInvited": [
+  "Elodie March: You carry the seal. Fine. The Grand Matron is waiting. Do not touch anything, and do not apologize to me.",
+  "Elodie March: I had an oath once. If you want to know how a knight falls, ask me when I am drunk. I do not drink.",
+  "Elodie March: Whatever you decide in there, decide it with your own head."
+ ],
+ "matron": {
+  "intro": [
+   "Isadora Kael: You came. Most people burn the letter. The ones who read it to the end are the ones I like to meet.",
+   "Isadora Kael: I will be plain, because I am too old to be anything else. The Order keeps servants and stewards for people who own more than they can mind. We bind them to their masters. It is an old art, and it is ours.",
+   "Isadora Kael: There is a cost, and I will not hide it. The more you lean on us, the more the binding leaves its mark on you. Black Magic. Most people forgive it. A few do not."
+  ],
+  "ask": "Will you work with the Order?",
+  "yes": "Work with them",
+  "no": "Walk away",
+  "joined": [
+   "Isadora Kael: Good. You are welcome here, and there is no penalty for saying yes. Varek Sorn will see to your household.",
+   "Isadora Kael: You may now hire bound stewards and servants through Varek. You will also find a Stewardship skill in your pack of talents. It grows with every hand you keep."
+  ],
+  "walked": [
+   "Isadora Kael: A wise person asks before they sign. Walk away if you like. The door will still be here, and so will I."
+  ],
+  "again": [
+   "Isadora Kael: You came back. People do. Same offer, same door."
+  ],
+  "member": [
+   "Isadora Kael: The Order remembers every contract. Yours is a good one so far.",
+   "Isadora Kael: Speak to Varek if you want hands for your houses. Come to me when you want to talk about something larger.",
+   "Isadora Kael: Rumors say someone out there wants the Order broken. I would not say that name in this hall."
+  ]
+ },
+ "master": {
+  "intro": [
+   "Varek Sorn: Welcome. I handle the household side of the Order: stewards that run a property on their own, servants that wait on your word.",
+   "Varek Sorn: Both are bound. Stewards are bound lightly. Servants are bound harder, which is why they are cheaper to keep and why you will feel it more.",
+   "Varek Sorn: Choose, or do not. I am here either way."
+  ],
+  "ask": "What do you need?",
+  "steward": "Hire a bound steward",
+  "servant": "Hire a bound servant",
+  "none": "Not now",
+  "bought": "Varek Sorn: It is done. They are yours. Treat them kindly. A bound person who is treated badly can be a poor investment.",
+  "full": "Varek Sorn: You are at the staff limit. Let someone go, then come back.",
+  "poor": "Varek Sorn: That is more than you carry. Come back with it.",
+  "tiers": [
+   "Varek Sorn: There are three arts the Order teaches, and I teach them in order. Shadow Tether first. It comes with time, and with a longer record than you have today.",
+   "Varek Sorn: The older arts need a longer partnership than a few hires. Come back when the Order has more of your name."
+  ]
+ }
+}

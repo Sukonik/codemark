@@ -93,6 +93,14 @@
    "category": "Social",
    "color": "#c9402a",
    "blurb": "Play with bards on the beat. Grows every good note."
+  },
+  {
+   "id": "stewardship",
+   "name": "Stewardship",
+   "category": "Social",
+   "color": "#4a3a6a",
+   "blurb": "Run a household of bound stewards and servants. Grows with every hire and every day they work.",
+   "needsFlag": "orderJoined"
   }
  ]
 }

@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.20.0",
+   "name": "The Black Beast Seal",
+   "date": "2026-12-07",
+   "commit": "pending",
+   "summary": "The BlackBeast Order of Lyceria writes to anyone who buys a house there, and offers bound stewards and servants at a hall behind the spice market.",
+   "highlights": [
+    "Buy any house in Lyceria (Lamplight Townhouse, Saffron Court or the Lyceria Fort) and a letter with the black beast seal is in your pack the next morning",
+    "The Hall of the Black Beast stands behind the Lantern Market, with Elodie March at the door",
+    "Isadora Kael offers you the choice: work with the Order, or walk away. There is no penalty, and you can come back any time",
+    "Once you join, Varek Sorn hires bound stewards (300 gold) and servants (120 gold); bound hands cost half the wage",
+    "Black Magic status grows with each hire (steward +1, servant +2) and has a title, from Clean ledger to Bound master",
+    "A new Stewardship skill appears once you join and grows with every hire and every day your bound hands work",
+    "Three registry characters appear in the game; all lore is DRAFT, and the plan for the next slices is in docs/plans/v0.20-blackbeast-order.md"
+   ],
+   "screenshots": [
+    "desktop-hall-letter.jpg",
+    "desktop-matron-choice.jpg",
+    "desktop-varek-hire.jpg",
+    "phone-hall-letter.jpg"
+   ]
+  },
+  {
    "version": "v0.19.2",
    "name": "Lion and Tiger",
    "date": "2026-12-07",

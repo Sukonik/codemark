@@ -604,6 +604,8 @@ ly_buildings = [
      "keeper": "Ysolde Sahrani", "lines": ["The academies teach frost and healing magic. Lectures are open to anyone who can sit still for an hour.", "The Arcanum is coming into its own. More of what it teaches arrives in later updates."]},
     {"id": "lamplit_cup", "name": "The Lamplit Cup", "kind": "shop", "x": 90, "y": 364, "w": 6, "h": 4, "roof": "#a86a2a", "door": [92, 368]},
     {"id": "frost_clinic", "name": "The Free Clinic", "kind": "shop", "x": 98, "y": 364, "w": 6, "h": 4, "roof": "#5a8aa8", "door": [100, 368]},
+    {"id": "order_hall", "name": "The Hall of the Black Beast", "kind": "hall", "x": 108, "y": 376, "w": 8, "h": 4, "roof": "#1a1a24", "door": [111, 380],
+     "keeper": "Elodie March", "lines": ["A black beast on a gold seal is carved above the door. The hall stands behind the spice market, and nobody lingers near it.", "The door is shut. Whoever holds the Order's letter is expected to speak to the Grand Matron outside first."]},
     {"id": "lantern_market", "name": "The Lantern Market", "kind": "shop", "x": 108, "y": 364, "w": 7, "h": 4, "roof": "#8a5a8a", "door": [110, 368]},
 ]
 for b in ly_buildings: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
@@ -612,6 +614,7 @@ for _ in range(420):                              # pine and juniper woods, off 
     x, y = lrng.randint(LY[0] + 1, LY[2] - 1), lrng.randint(LY[1] + 2, LY[3] - 1)
     if 100 <= x <= 109: continue
     if 84 <= x <= 128 and 344 <= y <= 376: continue
+    if 104 <= x <= 120 and 374 <= y <= 389: continue
     if 60 <= x <= 74 and 352 <= y <= 364: continue
     if (130 <= x <= 147 and 378 <= y <= 408) or (106 <= x <= 130 and 416 <= y <= 434) or (60 <= x <= 78 and 402 <= y <= 420): continue
     if g[y][x] == ".": g[y][x] = "T"
