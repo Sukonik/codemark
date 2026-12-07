@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.20.3.5",
+   "name": "Teahaven Redesign",
+   "date": "2026-12-07",
+   "commit": "dc14c82",
+   "summary": "The Blue Goblins are now real goblins in kimono and hats, and Teahaven's buildings are truer Japanese designs.",
+   "highlights": [
+    "The Blue Goblins of Teahaven are goblins now, not blue people. They share the goober goblin's size and shape, with its round head and long ears, but a kinder face, a gentle smile, and clothes: a kimono, an obi, sandals and a woven kasa hat, an elder's black eboshi cap or a headband. They talk and trade instead of fighting",
+    "Teahaven's buildings are redrawn with swept, upturned eaves, white plaster and dark timber, and shoji screens. The Pagoda has five tiers on a stone base with a gold finial. The farmstead is a steep gassho thatch with a lattice attic and drying racks",
+    "The machiya stalls are two-storey townhouses with lattice windows and noren curtains. The Guildhall has an irimoya roof, a curved gable, shoji bays, a veranda and steps. The Heron Pond Tea House has deep cedar eaves, bamboo blinds, a round window and stepping stones to a koi pond",
+    "The raked sand garden now has ripples around moss-topped rocks, a small pine and a tiny torii at its gate. The Moonsteam hot spring is an open-air pool ringed with boulders under drifting steam, with a bamboo fence, wooden buckets and a noren bathhouse",
+    "Elder Oto and Sachi say it themselves: yes, they are goblins, and the loud cousins in the thicket are not their kind. Snagwood and the Goober Goblins move to v0.20.3.6"
+   ],
+   "screenshots": [
+    "looks.jpg",
+    "desktop-pagoda-square.jpg",
+    "desktop-onsen-garden.jpg",
+    "desktop-farm-teahouse.jpg"
+   ]
+  },
+  {
    "version": "v0.20.3.4",
    "name": "Teahaven",
    "date": "2026-12-07",

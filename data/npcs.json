@@ -4415,10 +4415,10 @@
    "x": 47,
    "y": 10,
    "cloak": "#3a5a8a",
-   "skin": "#4a8ac0",
+   "skin": "#4a9ad0",
    "proposed": true,
    "lines": [
-    "Welcome to Teahaven. We are small, and we are polite, and we have long memories. All three help in trade.",
+    "Welcome to Teahaven, traveler. Yes, we are goblins. Ears out, manners on. We are small, we are polite, and we have long memories, and all three help in trade.",
     "The roads east and south have been unsafe. Shiny-things raiders ambush our carts. We think they are strays from something much larger, deep in the Gloomwood.",
     "Deliver honest goods and the guild will remember. Ask me about contracts."
    ],
@@ -4429,7 +4429,10 @@
     "green_tea",
     "rice_ball"
    ],
-   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, indigo robe, long white whiskers, trade ledger"
+   "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), woven straw hat, indigo robe, long white whiskers, trade ledger",
+   "goblin": true,
+   "hat": "eboshi",
+   "trim": "#e8c15a"
   },
   {
    "id": "sachi_ferncup",
@@ -4437,12 +4440,13 @@
    "x": 54,
    "y": 10,
    "cloak": "#4a7a5a",
-   "skin": "#4a8ac0",
+   "skin": "#4a9ad0",
    "proposed": true,
    "lines": [
     "Sit. The pond is nicer than the news, but I have both.",
     "Travelers say the Gloomwood is spreading. Spores on the wind, and the wolves have grown bold. Take a talisman if you go.",
-    "If you hear a goblin singing off-key in the thicket, that is not one of ours. Ours hum in tune."
+    "If you hear a goblin singing off-key in the thicket, that is not one of ours. Ours hum in tune.",
+    "Our cousins in the thicket are loud and rude and not at all like us. We do not talk about the cousins. We pour tea."
    ],
    "role": "Tea House keeper",
    "where": "Teahaven",
@@ -4451,7 +4455,10 @@
     "matcha",
     "green_tea"
    ],
-   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, moss kimono, tea whisk"
+   "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), woven straw hat, moss kimono, tea whisk",
+   "goblin": true,
+   "hat": "kasa",
+   "trim": "#e8e0c8"
   },
   {
    "id": "haru_teadrop",
@@ -4459,7 +4466,7 @@
    "x": 43,
    "y": 19,
    "cloak": "#6a8a3a",
-   "skin": "#4a8ac0",
+   "skin": "#4a9ad0",
    "proposed": true,
    "lines": [
     "Three minutes, never four. If anyone tells you four, they are selling you bitter.",
@@ -4472,7 +4479,10 @@
     "green_tea",
     "honey_tea"
    ],
-   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, green apron, wicker basket"
+   "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), woven straw hat, green apron, wicker basket",
+   "goblin": true,
+   "hat": "kasa",
+   "trim": "#e8e0c8"
   },
   {
    "id": "tomo_strawhat",
@@ -4480,7 +4490,7 @@
    "x": 47,
    "y": 20,
    "cloak": "#c9a44a",
-   "skin": "#4a8ac0",
+   "skin": "#4a9ad0",
    "proposed": true,
    "lines": [
     "Rice from the flooded terraces, grain from the golden slopes. Both are cleaner than the road dust, so wash your hands.",
@@ -4493,7 +4503,10 @@
     "rice_ball",
     "bread"
    ],
-   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, wide straw hat, abacus"
+   "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), woven straw hat, wide straw hat, abacus",
+   "goblin": true,
+   "hat": "kasa",
+   "trim": "#b8402a"
   },
   {
    "id": "kiku_vinewick",
@@ -4501,7 +4514,7 @@
    "x": 52,
    "y": 20,
    "cloak": "#8aba3a",
-   "skin": "#4a8ac0",
+   "skin": "#4a9ad0",
    "proposed": true,
    "lines": [
     "The vines remember who prunes them. I prune gently.",
@@ -4514,7 +4527,10 @@
     "kiwi_tart",
     "kiwi"
    ],
-   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, vine-green shawl, pruning shears"
+   "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), woven straw hat, vine-green shawl, pruning shears",
+   "goblin": true,
+   "hat": "kasa",
+   "trim": "#e8c15a"
   },
   {
    "id": "ren_ledgerleaf",
@@ -4522,7 +4538,7 @@
    "x": 59,
    "y": 20,
    "cloak": "#5a4a6a",
-   "skin": "#4a8ac0",
+   "skin": "#4a9ad0",
    "proposed": true,
    "lines": [
     "Every name has a page. Some pages are short. Pages can grow.",
@@ -4535,7 +4551,10 @@
     "tea_set",
     "matcha"
    ],
-   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, plum robe, ink brush"
+   "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), woven straw hat, plum robe, ink brush",
+   "goblin": true,
+   "hat": "eboshi",
+   "trim": "#e8c15a"
   },
   {
    "id": "pip_mudsock",
@@ -4543,7 +4562,7 @@
    "x": 44,
    "y": 5,
    "cloak": "#8a6a3a",
-   "skin": "#4a8ac0",
+   "skin": "#4a9ad0",
    "proposed": true,
    "lines": [
     "Standing in water all day is a calling. Ask my toes.",
@@ -4556,7 +4575,10 @@
     "rice_ball",
     "kiwi"
    ],
-   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, muddy socks, hoe"
+   "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), woven straw hat, muddy socks, hoe",
+   "goblin": true,
+   "hat": "kasa",
+   "trim": "#e8e0c8"
   },
   {
    "id": "mizu_steamwick",
@@ -4564,7 +4586,7 @@
    "x": 71,
    "y": 10,
    "cloak": "#c9c4b4",
-   "skin": "#4a8ac0",
+   "skin": "#4a9ad0",
    "proposed": true,
    "lines": [
     "The spring comes out of the mountain at the temperature of a good decision.",
@@ -4577,7 +4599,10 @@
     "green_tea",
     "rice_ball"
    ],
-   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, white yukata, towel on shoulder"
+   "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), woven straw hat, white yukata, towel on shoulder",
+   "goblin": true,
+   "hat": "headband",
+   "trim": "#4a7ab0"
   },
   {
    "id": "raku_moss",
@@ -4585,7 +4610,7 @@
    "x": 60,
    "y": 12,
    "cloak": "#7a7a6a",
-   "skin": "#4a8ac0",
+   "skin": "#4a9ad0",
    "proposed": true,
    "lines": [
     "Five stones, one sea of sand. If you can see the island, you are looking right.",
@@ -4597,7 +4622,10 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, grey robe, wooden rake"
+   "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), woven straw hat, grey robe, wooden rake",
+   "goblin": true,
+   "hat": "kasa",
+   "trim": "#e8e0c8"
   },
   {
    "id": "dorian_voss",
@@ -4605,7 +4633,7 @@
    "x": 50,
    "y": 12,
    "cloak": "#7a5a3a",
-   "skin": "#4a8ac0",
+   "skin": "#d9a77c",
    "proposed": true,
    "lines": [
     "Goblins ambush carts in the thicket southwest of Emberwell. Loud, messy, and they steal anything shiny.",
@@ -4618,7 +4646,7 @@
     "ale",
     "shashlik"
    ],
-   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, travel cloak, short spear"
+   "tags": "solo character, original fantasy RPG human caravan guard, travel cloak, short spear"
   }
  ]
 }
