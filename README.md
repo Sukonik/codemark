@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.21.6.1 Teahaven Moves North** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.6.1/) · [guide](#teahaven-moves-north-v02161)) 2026-12-07. Patch: Teahaven moves north into its own territory, the old pass is open again, with a bamboo forest and two new mobs.
+
 **v0.21.6 Lyceria Guilds** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.6/) · [guide](#lyceria-guilds-v0216)) 2026-12-07. Lyceria Guilds: Long Spear, Spark Wands, Saffron Table, plus guild ranks and boards.
 
 **v0.21.5 Read It Your Way and a Better Terminal** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.5/) · [guide](#read-it-your-way-and-a-better-terminal-v0215)) 2026-12-07. Subtitle size, time and position; a Terminal that fits any screen with easy spells.
@@ -193,7 +195,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.21.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.21.6.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.21.6.1** Teahaven Moves North | 2026-12-07 | Patch for v0.20: Teahaven in its own northern territory (map rows above row 0), bamboo forest, Snow Monkey and Wild Boar. | [Play](https://sukonik.github.io/codemark/versions/v0.21.6.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.6.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.21.6** Lyceria Guilds | 2026-12-07 | Three Lyceria guilds (Long Spear, Spark Wands, Saffron Table); guild ranks and job boards for every guild. | [Play](https://sukonik.github.io/codemark/versions/v0.21.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.6/m/) | [source](https://github.com/Sukonik/codemark/commit/d737d06) |
 | **v0.21.5** Read It Your Way and a Better Terminal | 2026-12-07 | Subtitle display options and reset; Terminal fits the screen, spells in swipe rows, full screen mode. | [Play](https://sukonik.github.io/codemark/versions/v0.21.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.5/m/) | [source](https://github.com/Sukonik/codemark/commit/6f3e3a7) |
 | **v0.21.4** Stolen Harvest | 2026-12-07 | Stolen Harvest chain quest from Pip Mudsock; new camp art; a denser Snagwood. | [Play](https://sukonik.github.io/codemark/versions/v0.21.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.4/m/) | [source](https://github.com/Sukonik/codemark/commit/92b0bf7) |
@@ -872,6 +875,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Teahaven Moves North (v0.21.6.1)
+
+From the shrine on the Emberwell to Saltby road, take the Bamboo Road north through the bamboo forest to reach Teahaven. Watch your fruit around the snow monkeys. All lore and art are DRAFT.
+
 ## Lyceria Guilds (v0.21.6)
 
 Head east in Lyceria, past the Hawkline Lodge: the Long Spear Caravan Hall, the Spark Wands Annex and the Saffron Table stand in a row. Join a guild at its hall, then open its Board tab to take jobs and climb in rank. All lore and art are DRAFT; Hadiya Rahim is a proposed character.
@@ -1425,7 +1432,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.21.6). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.21.6.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

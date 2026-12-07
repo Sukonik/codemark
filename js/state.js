@@ -646,6 +646,7 @@ export function placeOfTile(tx, ty) {
   return (D.world.places || []).find(pl => { const [x0, y0, x1, y1] = pl.rect; return tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1; })?.id || null;
 }
 // A town or camp (where monsters never go). Wild places, like the Gloomwild, are named regions where they do.
+export function tileAt(x, y) { const w = D.world, n = w.north?.rows; return y < 0 ? n?.[y + n.length]?.[x] : w.rows[y]?.[x]; }   // v0.21.6.1: y may be negative (the Teahaven territory north of row 0)
 export function townOfTile(tx, ty) { const p = (D.world.places || []).find(pl => { const [x0, y0, x1, y1] = pl.rect; return tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1; }); return p && !p.wild ? p.id : null; }
 export const placeNow = () => placeOfTile(Math.floor(S.pos.x / 32), Math.floor(S.pos.y / 32));
 export const plotsHere = () => (D.land?.plots || []).filter(p => p.place === placeNow());

@@ -16,12 +16,13 @@ assert.equal(W.width, 200); assert.equal(W.rows.length, W.height); assert.ok(W.r
 
 // walking from the spawn to every door and every NPC (trees, rocks, wheat, water and buildings block)
 const blocked = new Set();
-for (let y = 0; y < W.height; y++) for (let x = 0; x < W.width; x++) if ('TRW~H'.includes(W.rows[y][x])) blocked.add(y * W.width + x);
+const NH = W.north.rows.length;   // v0.21.6.1: Teahaven lives north of row 0
+for (let y = -NH; y < W.height; y++) for (let x = 0; x < W.width; x++) if ('TRWb~H'.includes(G.tileAt(x, y))) blocked.add(y * W.width + x);
 for (const b of W.buildings) for (let y = b.y; y < b.y + b.h; y++) for (let x = b.x; x < b.x + b.w; x++) blocked.add(y * W.width + x);
 const seen = new Set(), q = [[W.spawn[0], W.spawn[1]]];
 while (q.length) {
   const [x, y] = q.pop(); const k = y * W.width + x;
-  if (x < 0 || y < 0 || x >= W.width || y >= W.height || seen.has(k) || blocked.has(k)) continue;
+  if (x < 0 || y < -NH || x >= W.width || y >= W.height || seen.has(k) || blocked.has(k)) continue;
   seen.add(k); q.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
 }
 for (const b of W.buildings.filter(b => b.x < 124)) assert.ok(seen.has(b.door[1] * W.width + b.door[0]), `door of ${b.id} reachable`);

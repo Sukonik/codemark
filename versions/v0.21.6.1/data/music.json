@@ -1,0 +1,37 @@
+{
+ "note": "Every track is generated in the browser from this data (WebAudio, no audio files). 16 steps per bar. Melody tokens: a scale degree (0-9, - for one below the root, e.g. -1), '.' rest, '~' hold. Drop real MP3 or OGG files in audio/ later and add a \"file\" key to a track to play those instead.",
+ "tracks": [
+  {"id": "hearth", "name": "Hearthside", "mood": "Emberwell", "place": "emberwell", "bpm": 92, "mode": "major", "root": 57, "style": "folk", "swing": 0.1,
+   "prog": [0, 3, 4, 0, 5, 3, 4, 0],
+   "melody": ["2 . . 4 . 2 . . 0 . 2 . 4 . . .", "4 . . 5 . 4 . . 2 . . . 0 . . .", "2 . . 4 . 5 . . 7 . 5 . 4 . . .", "4 . 2 . 0 . . . 2 . . . . . . ."]},
+  {"id": "road", "name": "Wayfarer's Lope", "mood": "On the road", "place": "camp", "bpm": 108, "mode": "dorian", "root": 52, "style": "folk", "swing": 0.05,
+   "prog": [0, 0, 3, 4, 0, 6, 3, 4],
+   "melody": ["0 . 2 . 4 . 2 . 0 . -1 . 0 . . .", "2 . 4 . 5 . 4 . 2 . . . . . . .", "4 . 5 . 7 . 5 . 4 . 2 . 4 . . .", "2 . 0 . -1 . 0 . . . . . . . . ."]},
+  {"id": "saltby", "name": "Saltby Skank", "mood": "Harbor ska", "place": "saltby", "bpm": 146, "mode": "major", "root": 55, "style": "ska", "swing": 0.2,
+   "prog": [0, 0, 3, 3, 4, 4, 0, 4],
+   "melody": [". . 4 . . 5 . . 7 . . 5 . . 4 .", ". . 5 . . 4 . . 2 . . 4 . . . .", ". . 7 . . 8 . . 7 . . 5 . . 4 .", ". . 5 . . 4 . . 2 . . 0 . . . ."]},
+  {"id": "cairn", "name": "Deep Shaft", "mood": "Cairn", "place": "cairn", "bpm": 84, "mode": "minor", "root": 50, "style": "drone", "swing": 0,
+   "prog": [0, 0, 5, 5, 3, 3, 4, 0],
+   "melody": ["0 . . . 2 . . . 4 . . . 2 . . .", "0 . . . -1 . . . 0 . . . . . . .", "2 . . . 4 . . . 5 . . . 4 . . .", "2 . . . 0 . . . . . . . . . . ."]},
+  {"id": "lullaby", "name": "Lumen's Lullaby", "mood": "After dark", "place": "night", "bpm": 66, "mode": "major", "root": 60, "style": "soft", "swing": 0,
+   "prog": [0, 5, 3, 4, 0, 5, 3, 0],
+   "melody": ["4 . . . . . 2 . . . 0 . . . . .", "2 . . . . . 4 . . . 5 . . . . .", "7 . . . . . 5 . . . 4 . . . . .", "2 . . . . . 0 . . . . . . . . ."]},
+  {"id": "tide", "name": "Tidewater Ska", "mood": "Open sea", "place": "sea", "bpm": 138, "mode": "mixolydian", "root": 53, "style": "ska", "swing": 0.25,
+   "prog": [0, 0, 6, 6, 3, 3, 4, 0],
+   "melody": [". . 2 . 4 . . 5 . . 4 . 2 . . .", ". . 4 . 5 . . 7 . . 5 . 4 . . .", ". . 7 . 9 . . 7 . . 5 . 4 . . .", ". . 2 . 4 . . 2 . . 0 . . . . ."]},
+  {"id": "abyss", "name": "Below the Hull", "mood": "Deep water", "place": "deep", "bpm": 78, "mode": "minor", "root": 45, "style": "drone", "swing": 0,
+   "prog": [0, 0, 1, 1, 5, 5, 4, 0],
+   "melody": ["0 . . . . . 1 . . . 0 . . . . .", "-1 . . . . . 0 . . . . . . . . .", "2 . . . . . 1 . . . 0 . . . . .", "-1 . . . . . . . . . . . . . . ."]}
+ ],
+ "modes": {"major": [0,2,4,5,7,9,11], "minor": [0,2,3,5,7,8,10], "dorian": [0,2,3,5,7,9,10], "mixolydian": [0,2,4,5,7,9,10]},
+  "regionsNote": "Regional sound directions (draft, from Ari's concepts). Recorded tracks can replace the generated ones later.",
+  "regions": [
+    {"id": "emberwell", "name": "Emberwell", "style": "Acoustic fantasy, peaceful medieval music", "status": "playing"},
+    {"id": "saltby", "name": "Saltby", "style": "Coastal acoustic, tropical rhythms", "status": "playing"},
+    {"id": "cairn", "name": "Cairn", "style": "Nordic folk, deep percussion", "status": "playing"},
+    {"id": "turquesa", "name": "Turquesa Sea", "style": "Ska, reggae, Caribbean island music", "status": "playing"},
+    {"id": "aldermark", "name": "Aldermark", "style": "Symphonic power metal", "status": "planned"},
+    {"id": "voltgard", "name": "Voltgard", "style": "Trance, house, techno", "status": "planned"},
+    {"id": "oriomark", "name": "Oriomark", "style": "Atmospheric electronic, dark ambient", "status": "planned"}
+  ]
+}
