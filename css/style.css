@@ -337,3 +337,13 @@ table.books td:nth-child(n+2), table.books th:nth-child(n+2) { text-align: right
 .gatebox{margin-top:8px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
 .gatebox b{display:block}.gatebox small{color:var(--mute);font-size:13px}
 .gatebox.ready{border-color:#e8c15a;background:rgba(232,193,90,.12)}.gatebox.open{border-color:#4f8a63}
+
+/* v0.21.9 town map */
+.mapBox{background:#e6edcb;border:2px solid #3a3226;border-radius:10px;padding:4px;max-width:720px;margin:6px auto}
+.townmap{display:block;width:100%;height:auto;max-height:62vh}
+.mapNote{font-size:.85em;opacity:.8;text-align:center}
+.mapSw{display:inline-grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border-radius:5px;border:2px solid #3a3226;color:#fff;font:700 13px/1 system-ui,sans-serif;font-style:normal;margin-right:10px;text-shadow:0 0 2px #000}
+.mapSw.you{background:#e8403a;border-radius:50%;border-color:#fff}
+.mapPick{display:block;margin:8px 0}.mapPick select{margin-left:8px}
+.mapKey{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.mapKey .row{padding:6px 8px;min-height:0}.mapKey .mapSw{margin-right:6px}
+.mapTabs{margin:4px 0 8px}

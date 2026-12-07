@@ -8,6 +8,7 @@ import { VERSION, VERSION_NAME, ARCHIVE, VERSIONS_URL } from './version.js';
 import { weaponIconURL } from './textures.js';
 import { itemIcon } from './itemart.js';
 import * as Music from './music.js';
+import * as Maps from './maps.js';
 import * as V from './viewport.js';
 import { initPress, wireTabs, dialogOpen, dialogClose } from './royal.js';
 
@@ -131,6 +132,7 @@ export function startHud() {
   $('btnWeapon').onclick = () => openWheel();
   document.querySelectorAll('[data-qi]').forEach(b => { b.onclick = () => openMenu(b.dataset.qi); });   // v0.12.7: backpack, weapons, magic
   $('btnRide').onclick = () => (UI.onHorse || UI.onRide)();
+  $('btnMap').onclick = () => openMenu('map');
   $('btnVehicle').onclick = () => { if (G.vehRiding()) { toast(G.vehDismount().msg, 'good'); refreshHud(); } else openMenu('vehicle'); };
   $('btnDog').onclick = () => UI.onDog && UI.onDog(); $('btnCat').onclick = () => UI.onCat && UI.onCat(); $('btnEagle').onclick = () => UI.onEagle && UI.onEagle();
   if (!window.__spellTimer) window.__spellTimer = setInterval(() => { if (G.S && !$('hud').hidden) { refreshSpellBar(); refreshCastBtn(); } }, 300);
@@ -755,6 +757,7 @@ export function hotkey(r) {
   if (r.id === 'wheel') return openWheel();
   if (r.id === 'spellwheel') return openSpellWheel();
   if (/^spell[1-4]$/.test(r.id)) return UI.onCastSlot && UI.onCastSlot(+r.id.slice(5) - 1);
+  if (r.id === 'map') return openMenu('map');
   if (r.id === 'ride') return UI.onRide && UI.onRide();
   if (r.id === 'enhance') return openEnhance();
   if (r.id === 'buffs') return openBuffs();
@@ -774,7 +777,7 @@ const MENU = [
   { id: 'spells', label: 'Magic', pages: ['magic'] },
   { id: 'quests', label: 'Quests', pages: ['quests', 'jobs', 'story'] },
   { id: 'status', label: 'Status', pages: ['status'] },
-  { id: 'world', label: 'World', pages: ['land', 'farm', 'guilds', 'houses', 'bestiary', 'log'] },
+  { id: 'world', label: 'World', pages: ['map', 'land', 'farm', 'guilds', 'houses', 'bestiary', 'log'] },
   { id: 'business', label: 'Business', pages: ['books', 'reports', 'ventures'] },
   { id: 'people', label: 'People', pages: ['followers', 'companions', 'staff', 'horse', 'vehicle', 'markbook'] },
   { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
@@ -797,6 +800,7 @@ export function openMenu(active) {
     { id: 'jobs', label: 'Jobs and Bases', render: renderJobs, bind: bindJobs },
     { id: 'story', label: 'Story', render: renderStory },
     { id: 'status', label: 'Kingdom Status', render: renderStatus },
+    { id: 'map', label: 'Town Map', render: renderMap, bind: bindMap },
     { id: 'land', label: 'Land', render: renderLand, bind: bindLand },
     { id: 'farm', label: 'Farm', render: renderFarm, bind: bindFarm, on: G.ownsLand() },
     { id: 'books', label: 'Daily Profits', render: renderBooks, on: bizOn() },
@@ -822,6 +826,28 @@ export function openMenu(active) {
     { id: 'terminal', label: 'Terminal', render: renderTerminal, bind: bindTerminal, on: jd },
   ].filter(p => p.on !== false);
   openSheet('House ' + G.S.house, pages, pages.some(p => p.id === active) ? active : 'skills', MENU);
+}
+// v0.21.9 Town Map: a flat one-colour map of the town you are in, plus a Key (symbols and the places you have been).
+let mapView = { town: '', tab: 'map' };
+function renderMap() {
+  const here = Maps.currentTown(), id = mapView.town && Maps.towns().some(t => t.id === mapView.town) ? mapView.town : here, known = Maps.knownTowns();
+  const tabs = `<div class="mapTabs" role="group" aria-label="Map view"><button class="r-btn r-btn--sm ${mapView.tab === 'map' ? 'r-btn--default' : 'r-btn--outline'}" data-mt="map">Map</button> <button class="r-btn r-btn--sm ${mapView.tab === 'key' ? 'r-btn--default' : 'r-btn--outline'}" data-mt="key">Key</button></div>`;
+  if (!id) return `<p class="empty">You have not found a town yet. Walk into one and its map opens here.</p>`;
+  const pick = known.length > 1 ? `<label class="mapPick">Town <select data-mtown>${known.map(t => `<option value="${t.id}"${t.id === id ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>` : '';
+  const c = Maps.contents(id), name = c.place.name;
+  if (mapView.tab === 'key') {
+    const used = new Set(c.blds.map(b => b.cat.id)), kinds = G.D.maps.kinds.filter(k => used.has(k.id)), pts = G.D.maps.points.filter(p => c.pts.some(q => q.type === p.id));
+    const legend = kinds.map(k => `<li class="row"><i class="mapSw" style="background:${k.color}"></i><span class="grow"><b>${esc(k.label)}</b></span></li>`).join('') + pts.map(p => `<li class="row"><i class="mapSw pt" style="background:${p.color}">${p.glyph}</i><span class="grow"><b>${esc(p.label)}</b></span></li>`).join('');
+    const nums = c.blds.map(b => `<li class="row"><i class="mapSw" style="background:${b.cat.color}">${b.n}</i><span class="grow"><b>${esc(b.name)}</b><small>${esc(b.cat.label)}${b.seen ? ' · you have been here' : ''}</small></span></li>`).join('');
+    const been = known.map(t => esc(t.name)).join(', ');
+    return `${tabs}${pick}<h4>Key: ${esc(name)}</h4><ul class="list mapKey">${legend}<li class="row"><i class="mapSw you"></i><span class="grow"><b>You are here</b><small>Buildings with a dark outline are ones you have visited</small></span></li></ul><h4>Places in ${esc(name)}</h4><ul class="list">${nums || '<li class="empty">No buildings.</li>'}</ul><h4>Towns you have been to</h4><p>${been || 'None yet.'}</p>`;
+  }
+  const seen = c.blds.filter(b => b.seen).length;
+  return `${tabs}${pick}<h4>${esc(name)}</h4><div class="mapBox">${Maps.svg(id)}</div><p class="mapNote">${c.blds.length} buildings, you have visited ${seen}. Tap Key for what the colours and numbers mean.</p>`;
+}
+function bindMap(body) {
+  body.onclick = e => { const t = e.target.closest('[data-mt]'); if (t) { mapView.tab = t.dataset.mt; renderSheet(); } };
+  body.onchange = e => { const s = e.target.closest('[data-mtown]'); if (s) { mapView.town = s.value; G.S.maps.last = s.value; renderSheet(); } };
 }
 function renderLand() {
   const S = G.S, mine = Object.keys(S.land.plots).map(G.plotDef).filter(Boolean);

@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.21.9",
+   "name": "Town Maps",
+   "date": "2026-12-07",
+   "commit": "pending",
+   "summary": "Press G (or tap the map button) for a flat, one-colour map of the town you are in, with a Key.",
+   "highlights": [
+    "A new G key and a map button on the HUD open Menu > World > Town Map",
+    "Flat one-colour maps of 12 towns: Emberwell, Saltby, Cairn, Teahaven, Isla Brisa, Cayo Coral, Port Marisol, Applewick, Lyceria, Kingsreach, the Aldermark Gateway and Fort Dunmore",
+    "Every building is numbered and coloured by kind (shops, taverns, blacksmiths, guilds, halls, homes, bases), with docks, gates, shrines, caves and land plots marked and a red dot for you",
+    "The Key tab explains the colours and symbols, lists every numbered place, and shows the towns you have been to. Pick any town you have found from the Town menu",
+    "Buildings you have walked up to get a dark outline. Old saves load untouched with the new map record filled in"
+   ],
+   "screenshots": [
+    "desktop-saltby-map.jpg",
+    "desktop-saltby-key.jpg",
+    "desktop-lyceria-map.jpg",
+    "phone-hud.jpg",
+    "phone-saltby-map.jpg",
+    "phone-saltby-key.jpg"
+   ]
+  },
+  {
    "version": "v0.21.8",
    "name": "Boathouse and Better Beasts",
    "date": "2026-12-07",

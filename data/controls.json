@@ -17,7 +17,8 @@
    "spell1": "Digit1",
    "spell2": "Digit2",
    "spell3": "Digit3",
-   "spell4": "Digit4"
+   "spell4": "Digit4",
+   "map": "KeyG"
   },
   "slots": {
    "slotK": "terminal",
@@ -111,6 +112,11 @@
    "id": "spell4",
    "label": "Spell slot 4",
    "hint": "Cast the spell in quick slot 4"
+  },
+  {
+   "id": "map",
+   "label": "Town map",
+   "hint": "Open the map of the town you are in"
   }
  ],
  "slotTargets": [
