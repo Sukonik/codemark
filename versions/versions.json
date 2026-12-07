@@ -4,7 +4,7 @@
    "version": "v0.21.2",
    "name": "Follower and Companion Chat Options",
    "date": "2026-12-07",
-   "commit": "pending",
+   "commit": "7452fbd",
    "summary": "Lumen now speaks in the subtitle style too, and Settings gets two small sections to change follower and companion chat colour and font.",
    "highlights": [
     "Companions speak in the same clean subtitle box as followers. Lumen gets his own light yellow text, so you can tell him from your followers at a glance",
