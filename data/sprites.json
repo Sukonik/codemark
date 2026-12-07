@@ -9606,14 +9606,14 @@
   "snow_monkey": {
    "recipe": {
     "version": 6,
-    "category": "monkeys",
-    "variant": "capuchin",
+    "category": "fauna",
+    "variant": "snow_monkey",
     "name": "Snow Monkey",
-    "palette": "wood",
+    "palette": "fauna",
     "seed": 2101,
-    "primary": "#c9c2b4",
-    "accent": "#d8604f",
-    "shade": "#7a746a",
+    "primary": "#e6d6ac",
+    "accent": "#e0806c",
+    "shade": "#b89a6a",
     "skin": "#d8604f",
     "hair": "#343746",
     "power": 75,
@@ -9646,21 +9646,21 @@
     },
     "border": true
    },
-   "size": 38,
+   "size": 64,
    "px": 96,
    "face": 0
   },
   "wild_boar": {
    "recipe": {
     "version": 6,
-    "category": "beasts",
-    "variant": "boar",
+    "category": "fauna",
+    "variant": "wild_boar",
     "name": "Wild Boar",
-    "palette": "wood",
+    "palette": "fauna",
     "seed": 2102,
-    "primary": "#6a5240",
-    "accent": "#e8e0c8",
-    "shade": "#3a2c22",
+    "primary": "#6b4a34",
+    "accent": "#f1ead6",
+    "shade": "#3b2a1f",
     "skin": "#e9b48d",
     "hair": "#343746",
     "power": 75,
@@ -9693,7 +9693,7 @@
     },
     "border": true
    },
-   "size": 46,
+   "size": 50,
    "px": 96,
    "face": -1
   }

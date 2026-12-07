@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.21.8 Boathouse and Better Beasts** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.8/) · [guide](#boathouse-and-better-beasts-v0218)) 2026-12-07. Saltby Boathouse by the pier sells boats, plus new paper-cut art for the wild boar and snow monkey.
+
 **v0.21.7 The Three Brothers** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.7/) · [guide](#the-three-brothers-v0217)) 2026-12-07. The Three Brothers: a Lyceria garage with 18 bikes, motorcycles and cars, a Vehicle menu, a wheel button and Alex's Thumb Drive 99.
 
 **v0.21.6.1 Teahaven Moves North** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.6.1/) · [guide](#teahaven-moves-north-v02161)) 2026-12-07. Patch: Teahaven moves north into its own territory, the old pass is open again, with a bamboo forest and two new mobs.
@@ -197,7 +199,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.21.7) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.21.8) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.21.8** Boathouse and Better Beasts | 2026-12-07 | Saltby Boathouse (boats sold there), new wild boar and snow monkey paper-cut art. | [Play](https://sukonik.github.io/codemark/versions/v0.21.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.8/m/) | [source](https://github.com/Sukonik/codemark/commit/251badc924ea74dcc23c41dbd7f1d37a1c7ff808) |
 | **v0.21.7** The Three Brothers | 2026-12-07 | The Three Brothers Garage in Lyceria: 18 bikes, motorcycles and cars, Vehicle menu and button, Alex's Thumb Drive 99. | [Play](https://sukonik.github.io/codemark/versions/v0.21.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.7/m/) | [source](https://github.com/Sukonik/codemark/commit/7b8d365) |
 | **v0.21.6.1** Teahaven Moves North | 2026-12-07 | Patch for v0.20: Teahaven in its own northern territory (map rows above row 0), bamboo forest, Snow Monkey and Wild Boar. | [Play](https://sukonik.github.io/codemark/versions/v0.21.6.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.6.1/m/) | [source](https://github.com/Sukonik/codemark/commit/e57103d) |
 | **v0.21.6** Lyceria Guilds | 2026-12-07 | Three Lyceria guilds (Long Spear, Spark Wands, Saffron Table); guild ranks and job boards for every guild. | [Play](https://sukonik.github.io/codemark/versions/v0.21.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.6/m/) | [source](https://github.com/Sukonik/codemark/commit/d737d06) |
@@ -878,6 +881,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Boathouse and Better Beasts (v0.21.8)
+
+Walk to the Saltby pier and look for the Boathouse right beside it. Nils Ottar sells boats there. Wild boars and snow monkeys roam the Bamboo Road north of Teahaven. All lore, names and art are DRAFT.
+
 ## The Three Brothers (v0.21.7)
 
 Head to the east side of Lyceria, just east of the Spark Wands Annex, to the Three Brothers Garage. Buy a ride, then open Menu > People > Vehicle to name it and pick its colour. Turn on the wheel button in Settings if you want it on screen. All lore, names and art are DRAFT; Enzo, Zuki, Enda and Cassian Dray are proposed characters.
@@ -1439,7 +1446,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.21.7). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.21.8). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

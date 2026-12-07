@@ -829,6 +829,26 @@
    ]
   },
   {
+   "id": "saltby_boathouse",
+   "name": "Saltby Boathouse",
+   "kind": "shop",
+   "look": "boathouse",
+   "x": 109,
+   "y": 22,
+   "w": 6,
+   "h": 3,
+   "roof": "#3f6a8a",
+   "door": [
+    111,
+    25
+   ],
+   "keeper": "Nils Ottar",
+   "lines": [
+    "A plank shed on stilts with a boat door wide enough for a ship. Hulls in every stage of becoming boats lean on the racks.",
+    "Nils builds bigger boats here from the materials you bring. The pier is just next door."
+   ]
+  },
+  {
    "id": "rochefort",
    "name": "Rochefort Warehouse",
    "kind": "hall",

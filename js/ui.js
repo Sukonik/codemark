@@ -1229,6 +1229,7 @@ export function openShop(kind) {
   if (cfg.pets) return openPetShop(kind, cfg.pets);
   if (cfg.horses) return openHorseShop(kind);
   if (cfg.vehicles) return openVehicleShop(kind);
+  if (cfg.boatyard) return openBoathouse(kind);
   const b = G.D.world.buildings.find(x => x.id === kind);
   if (kind === 'th_pagoda' && G.thGreet()) toast('The Elder writes your name in the ledger', 'good');
   openSheet(b.name, [{
@@ -1973,6 +1974,22 @@ function bindMusic(body) {
   };
   body.oninput = e => { const r = e.target.closest('[data-mu="vol"]'); if (r) Music.setVolume(r.value / 100); };
 }
+// v0.21.8: the boatyard is one tab, shown at the pier and inside the Saltby Boathouse
+function boatyardTab() {
+  return {
+    id: 'yard', label: 'Boatyard',
+    render: () => `<p>Nils Ottar and a few dockhands will build you a bigger boat from materials.</p><ul class="list">${G.boatDefs().map(bt => { const why = G.boatWhy(bt.id), own = G.S.boat.owned.includes(bt.id), use = G.activeBoat().id === bt.id;
+      return `<li class="row"><span class="grow"><b>${esc(bt.name)}${use ? ' (in use)' : ''}</b><small>${esc(bt.blurb)}${bt.needs ? '<br>Needs ' + Object.entries(bt.needs).map(([k, n]) => `${n} ${G.item(k).name}`).join(', ') : ''}${!own && why ? '<br>' + esc(why) : ''}</small></span>
+        ${own ? (use ? '' : `<button data-b="use" data-id="${bt.id}">Use</button>`) : `<button data-b="build" data-id="${bt.id}" ${why ? 'disabled' : ''}>Build</button>`}</li>`; }).join('')}</ul>`,
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return;
+      if (b.dataset.b === 'build' && G.buildBoat(b.dataset.id)) toast(`Built the ${G.boatDef(b.dataset.id).name}`, 'gold big'); else if (b.dataset.b === 'use') G.chooseBoat(b.dataset.id);
+      renderSheet(); },
+  };
+}
+export function openBoathouse(id) {
+  const b = G.D.world.buildings.find(x => x.id === id), cfg = G.D.biz.shops[id];
+  openSheet(b.name, [{ ...boatyardTab(), render: () => `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>` + boatyardTab().render() }]);
+}
 // The pier: fish, sail, or open the boatyard.
 export function openDock(dock, api) {
   const rod = G.S.inv[G.D.items.fishing.rod] > 0;
@@ -1983,18 +2000,10 @@ export function openDock(dock, api) {
       <li class="row"><span class="grow"><b>Sail</b><small>${esc(G.activeBoat().name)}: speed x${G.activeBoat().speed}${G.activeBoat().reduce ? `, soaks up ${Math.round(G.activeBoat().reduce * 100)}% of monster hits` : ''}</small></span><button data-d="sail" class="primary">Set sail</button></li></ul>
       <p class="note">Beware the sea: Foamies by day, a Sea Serpent after 6 pm, the Giant Kraken from 3 pm near the sunken ship. Mermaids are peaceful unless you strike them.</p>`,
     bind: body => body.onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; closeSheet(); if (b.dataset.d === 'fish') api.fish(); else api.sail(dock); },
-  }, {
-    id: 'yard', label: 'Boatyard',
-    render: () => `<p>Nils Ottar and a few dockhands will build you a bigger boat from materials.</p><ul class="list">${G.boatDefs().map(bt => { const why = G.boatWhy(bt.id), own = G.S.boat.owned.includes(bt.id), use = G.activeBoat().id === bt.id;
-      return `<li class="row"><span class="grow"><b>${esc(bt.name)}${use ? ' (in use)' : ''}</b><small>${esc(bt.blurb)}${bt.needs ? '<br>Needs ' + Object.entries(bt.needs).map(([k, n]) => `${n} ${G.item(k).name}`).join(', ') : ''}${!own && why ? '<br>' + esc(why) : ''}</small></span>
-        ${own ? (use ? '' : `<button data-b="use" data-id="${bt.id}">Use</button>`) : `<button data-b="build" data-id="${bt.id}" ${why ? 'disabled' : ''}>Build</button>`}</li>`; }).join('')}</ul>`,
-    bind: body => body.onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return;
-      if (b.dataset.b === 'build' && G.buildBoat(b.dataset.id)) toast(`Built the ${G.boatDef(b.dataset.id).name}`, 'gold big'); else if (b.dataset.b === 'use') G.chooseBoat(b.dataset.id);
-      renderSheet(); },
-  }];
+  }, boatyardTab()];
   if (dock.shore) {   // from the shore: Sail, fish, and pick which boat you own to use. Building is done at a pier's boatyard.
     tabs.length = 1; const base = tabs[0];
-    tabs[0] = { ...base, id: 'pier', label: 'Boat', render: () => base.render() + `<h3 class="section">Your boats</h3><ul class="list">${G.boatDefs().filter(bt => G.S.boat.owned.includes(bt.id)).map(bt => `<li class="row"><span class="grow"><b>${esc(bt.name)}${G.activeBoat().id === bt.id ? ' (in use)' : ''}</b><small>${esc(bt.blurb)}</small></span>${G.activeBoat().id === bt.id ? '' : `<button data-b="use" data-id="${bt.id}">Use</button>`}</li>`).join('')}</ul><p class="note">To build a bigger boat, visit the boatyard on a pier.</p>`,
+    tabs[0] = { ...base, id: 'pier', label: 'Boat', render: () => base.render() + `<h3 class="section">Your boats</h3><ul class="list">${G.boatDefs().filter(bt => G.S.boat.owned.includes(bt.id)).map(bt => `<li class="row"><span class="grow"><b>${esc(bt.name)}${G.activeBoat().id === bt.id ? ' (in use)' : ''}</b><small>${esc(bt.blurb)}</small></span>${G.activeBoat().id === bt.id ? '' : `<button data-b="use" data-id="${bt.id}">Use</button>`}</li>`).join('')}</ul><p class="note">To build a bigger boat, visit the Boathouse next to the Saltby pier.</p>`,
       bind: body => body.onclick = e => { const u = e.target.closest('[data-b]'); if (u) { G.chooseBoat(u.dataset.id); return renderSheet(); } const b = e.target.closest('[data-d]'); if (!b) return; closeSheet(); if (b.dataset.d === 'fish') api.fish(); else api.sail(dock); } };
   }
   openSheet(dock.name, tabs, 'pier');

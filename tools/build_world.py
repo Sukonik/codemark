@@ -170,6 +170,9 @@ saltby_buildings = [
     {"id": "harborwatch", "name": "Harbor Watch", "kind": "shop", "x": 98, "y": 26, "w": 4, "h": 3, "roof": "#3f4a6b", "door": [99, 29],
      "keeper": "Tamsin Wells"},
     {"id": "saltby_forge", "name": "Tidewell Forge", "kind": "blacksmith", "x": 90, "y": 26, "w": 4, "h": 3, "roof": "#5a3a2f", "door": [91, 29]},
+    # v0.21.8: the Boathouse, next to the pier (the boatyard used to be a tab in the pier menu only)
+    {"id": "saltby_boathouse", "name": "Saltby Boathouse", "kind": "shop", "look": "boathouse", "x": 109, "y": 22, "w": 6, "h": 3, "roof": "#3f6a8a", "door": [111, 25],
+     "keeper": "Nils Ottar", "lines": ["A plank shed on stilts with a boat door wide enough for a ship. Hulls in every stage of becoming boats lean on the racks.", "Nils builds bigger boats here from the materials you bring. The pier is just next door."]},
     {"id": "rochefort", "name": "Rochefort Warehouse", "kind": "hall", "x": 105, "y": 26, "w": 4, "h": 3, "roof": "#5a4a3a", "door": [106, 29],
      "keeper": "Bastien Rochefort", "lines": ["My deed for this warehouse is older than the dock records. Nobody has ever made that argument stick.", "I sell lots to people who plan to stay. Look for the signposts, or open your Construction menu inside Saltby.", "No charter needed here. I answer to nobody's guild."]},
 ]

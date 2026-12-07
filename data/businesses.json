@@ -2275,6 +2275,13 @@
    "buys": [],
    "sells": [],
    "vehicles": true
+  },
+  "saltby_boathouse": {
+   "keeper": "Nils Ottar",
+   "greeting": "Rope, tar and good oak. Tell me how far you mean to sail and I will build you something that gets you there. The little rowboat is for ponds.",
+   "buys": [],
+   "sells": [],
+   "boatyard": true
   }
  },
  "investments": [

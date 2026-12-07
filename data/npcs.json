@@ -182,8 +182,8 @@
   {
    "id": "pell",
    "name": "Pell Marrow",
-   "x": 113,
-   "y": 23,
+   "x": 110,
+   "y": 19,
    "cloak": "#4a7aa8",
    "skin": "#caa07c",
    "quest": "pell_mend",
