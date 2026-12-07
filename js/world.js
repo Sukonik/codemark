@@ -1508,8 +1508,18 @@ export class WorldScene extends Phaser.Scene {
   }
 
   // One-conversation quests (kind: "talk"): the dialog plays, then the reward applies once.
+  // v0.21.4: chain quests. Talk to the giver to start, do the work, talk again to finish. A step with wait.flag moves by itself.
+  chainTalk(n, q) {
+    const st = G.S.quests[q.id];
+    if (st?.done) return dialog(q.done);
+    if (!st) return dialog(q.steps[0].dialog, () => { G.S.quests[q.id] = { step: 1, done: false }; G.logEvent('Quest started: ' + q.title); G.questWaitCheck(); toast('New quest: ' + q.title, 'gold big'); refreshQuest(); });
+    const step = q.steps[st.step];
+    if (step.wait) return dialog(step.again || [[n.name, step.text]]);
+    dialog(step.dialog, () => { if (!G.completeQuest(q)) return; toast(`Quest complete: ${q.title}`, 'gold big'); refreshQuest(); refreshHud(); });
+  }
   questTalk(n) {
-    const q = G.quest(n.quest), st = G.S.quests[q.id];
+    const q = G.quest(n.quest); if (q.kind === 'chain') return this.chainTalk(n, q);
+    const st = G.S.quests[q.id];
     if (st?.done) return dialog(q.done || [[n.name, n.lines?.[0] || '...']]);
     dialog(q.steps[0].dialog, () => {
       if (!G.completeQuest(q)) return;
@@ -1957,6 +1967,7 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S;
     if (type === 'land' || type === 'load') this.drawPlots();
     if (type === 'rescue') this.updateQuestNpcs();
+    if (type === 'quest-step') refreshQuest();
     if (type === 'bases' && info?.name) toast(`${info.name} cleared: ${info.gold + info.bounty} gold${Object.keys(info.items).length ? ' and ' + Object.entries(info.items).map(([k, n]) => `${n} ${G.item(k)?.name || k}`).join(', ') : ''}`, 'gold big');
     if (type === 'books' && info?.lines) {   // v0.20.1: one daily profit notification at dawn
       const e = info.lines.filter(l => l.kind !== 'wages'), top = e.slice(0, 3).map(l => `${l.name.replace(/^The /, '')} ${l.profit >= 0 ? '+' : ''}${l.profit}`).join(', ');

@@ -232,6 +232,16 @@ export function deferPath() { S.profile.askAfter = S.stats.played + (D.alignment
 // The JumpDrive from Georgy wakes the phone, the Terminal and spellcasting. Georgy is always in the world, so every route can reach him.
 export const hasJumpDrive = () => !!S?.flags.jumpDrive;
 
+// v0.21.4: chain quests (kind "chain") have several steps. A step with a `wait.flag` moves on by itself when that flag is set (for example when a base is cleared).
+export function questWaitCheck() {
+  let moved = false;
+  for (const q of D.quests?.quests || []) {
+    const st = S.quests?.[q.id]; if (!st || st.done || q.kind !== 'chain') continue;
+    while (q.steps[st.step]?.wait && S.flags[q.steps[st.step].wait.flag]) { st.step++; moved = true; }
+  }
+  if (moved) emit('quest-step');
+  return moved;
+}
 // Applies a finished quest's reward exactly once (safe to call twice).
 export function completeQuest(q) {
   const st = S.quests[q.id] ||= { step: 0, done: false };
@@ -1574,6 +1584,7 @@ export function met(c) {
     case 'met': return !!S.markbook.met[c.npc];
     case 'standing': return (S.kingdom?.standing || 0) >= c.min;
     case 'flag': return !!S.flags[c.id];
+    case 'discovered': return (S.discovered || []).includes(c.id);   // v0.21.4: a place you have found
   }
   return false;
 }
@@ -2536,6 +2547,7 @@ export function baseClear(id) {
     if (sd.folk) addStanding({ folk: sd.folk });
     if (P.lane) thLane(P.lane);   // v0.20.3.7: clearing Snagwood opens the trade lanes (Teahaven standing)
     for (const f of P.flags || []) S.flags[f] = true;
+    questWaitCheck();   // v0.21.4: a chain quest waiting on this camp moves to its next step
   }
   st.clears++; st.cleared = true; st.last = S.time.day; st.kills = 0; st.taken = 0;
   logEvent(`Cleared ${b.name}: ${gold} gold${Object.keys(out.items).length ? ' and ' + Object.entries(out.items).map(([k, n]) => `${n} ${item(k)?.name || k}`).join(', ') : ''}`);

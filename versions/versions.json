@@ -1,6 +1,31 @@
 {
  "versions": [
   {
+   "version": "v0.21.4",
+   "name": "Stolen Harvest",
+   "date": "2026-12-07",
+   "commit": "92b0bf7",
+   "summary": "Pip Mudsock's rice was stolen by green goobers. A new quest sends you up the Snagwood pass to take it back, and the camp and thicket look the part.",
+   "highlights": [
+    "New quest: Stolen Harvest. Pip Mudsock at the Teahaven terraces asks you to take back the rice the Goober Goblins carried off to Snagwood. It shows in your Quest tab, and its middle step finishes by itself when you clear the camp",
+    "Clear the camp first and the quest skips straight to the hand-in, so nobody who already cleared Snagwood is left out",
+    "Pip pays you 60 gold and 6 rice, and Old Moku adds a short scene about Teahaven paying its debts",
+    "A better Goober camp: a lookout post with a goober peeking over the rail, a patched tent and a pile of stolen rice sacks beside the lean-to",
+    "Snagwood is a much denser thicket now, so the pass really feels like a way through a tangle",
+    "Blue Goblins and green goobers checked in the world and in dialogs: goblin art everywhere, no blue humans",
+    "Old saves load untouched. The quest uses the existing quest state"
+   ],
+   "screenshots": [
+    "desktop-pip-asks.jpg",
+    "desktop-quest-tab.jpg",
+    "desktop-thicket.jpg",
+    "desktop-camp.jpg",
+    "desktop-pip-thanks.jpg",
+    "phone-camp.jpg",
+    "phone-pip-asks.jpg"
+   ]
+  },
+  {
    "version": "v0.21.3",
    "name": "Ten Clean Fonts, Inter Default",
    "date": "2026-12-07",

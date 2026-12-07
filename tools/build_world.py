@@ -693,7 +693,7 @@ for fl in FLANKS:                                  # open ground, a path in from
 # to the Cairn road (the old trade route) and a rough track runs south to the edge of the Gloomwild, where the main clan lives.
 SW_POCKET = (8, 50, 33, 72)
 rect(*SW_POCKET, ".")
-for _ in range(int((SW_POCKET[2] - SW_POCKET[0]) * (SW_POCKET[3] - SW_POCKET[1]) * 0.8)):   # a tangle of trees and brush
+for _ in range(int((SW_POCKET[2] - SW_POCKET[0]) * (SW_POCKET[3] - SW_POCKET[1]) * 1.4)):   # a thick tangle (v0.21.4: denser) of trees and brush
     x, y = brng.randint(SW_POCKET[0], SW_POCKET[2]), brng.randint(SW_POCKET[1], SW_POCKET[3])
     if g[y][x] == ".": g[y][x] = "T"
 rect(13, 62, 29, 71, ".")                         # the camp clearing (the base and its yard sit inside it)

@@ -38,7 +38,25 @@ assert.equal(S.teahaven.lanes, l0 + 1); assert.ok(G.thStanding() > st0, 'standin
 assert.equal(G.baseUp('snagwood_camp'), false, 'quiet while cleared: no lane spawns');
 for (let i = 0; i < 3; i++) { S.time.day++; } assert.equal(G.baseUp('snagwood_camp'), true, 'and they come back after three days');
 const gl = S.teahaven.lanes; for (let i = 0; i < 6; i++) G.baseKill('snagwood_camp'); assert.equal(S.teahaven.lanes, gl, 'lane standing comes once');
-for (const id of ['pip_mudsock', 'oto_bluefen', 'ren_ledgerleaf']) { const n = D.npcs.npcs.find(x => x.id === id); assert.ok(G.npcStage(n)?.lines.length, id + ' reacts to the cleared lanes'); }
+for (const id of ['oto_bluefen', 'ren_ledgerleaf']) { const n = D.npcs.npcs.find(x => x.id === id); assert.ok(G.npcStage(n)?.lines.length, id + ' reacts to the cleared lanes'); }
 assert.ok(G.storyChapters().find(c => c.id === 'snagwood').done, 'story chapter');
 assert.ok(!/[—–]/.test(JSON.stringify([b, G.TH().rumors, D.story.chapters.at(-1)])), 'no dashes');
 console.log('snagwood ok');
+
+// ---- v0.21.4 Stolen Harvest: a chain quest from Pip Mudsock that waits for the camp to fall ----
+{
+  S = fresh(); const q = G.quest('stolen_harvest'), pip = D.npcs.npcs.find(x => x.id === 'pip_mudsock');
+  assert.ok(q && q.kind === 'chain' && q.giver === 'pip_mudsock' && pip.quest === 'stolen_harvest', 'the quest exists and Pip gives it');
+  assert.equal(q.steps.length, 3); assert.ok(q.steps[1].wait.flag === 'snagwoodCleared' && b.prize.flags.includes('snagwoodCleared'));
+  assert.ok(!G.questAvailable(q), 'hidden until Teahaven is found'); S.discovered.push('teahaven'); assert.ok(G.questAvailable(q));
+  S.quests[q.id] = { step: 1, done: false }; assert.equal(G.questWaitCheck(), false, 'waits while the camp stands');
+  S.bases[b.id] = { kills: 0, clears: 0, cleared: false, last: 0, taken: 0 };
+  for (let i = 0; i < G.baseTotal(b.id); i++) G.baseKill(b.id);
+  assert.equal(S.quests[q.id].step, 2, 'clearing the camp moves the quest on by itself'); assert.ok(S.flags.snagwoodCleared);
+  const gold = S.gold; assert.ok(G.completeQuest(q)); assert.equal(S.gold, gold + 60); assert.ok(S.inv.rice >= 6 && S.flags.stolenHarvest, 'Pip pays in gold and rice');
+  // started after the camp already fell (an old save): it skips straight to the hand-in
+  S = fresh(); S.flags.snagwoodCleared = true; S.quests[q.id] = { step: 1, done: false }; G.questWaitCheck(); assert.equal(S.quests[q.id].step, 2);
+  assert.ok(!/[—–]/.test(JSON.stringify(q)), 'house style');
+  const tx = fs.readFileSync(new URL('../js/textures.js', import.meta.url), 'utf8'); assert.ok(/lookout post/.test(tx) && /rice sacks/.test(tx), 'the camp has a lookout, a tent and sacks');
+}
+console.log('stolen harvest ok');
