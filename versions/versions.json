@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.21",
+   "name": "Break the Order",
+   "date": "2026-12-07",
+   "commit": "pending",
+   "summary": "An optional quest to end the BlackBeast Order: free the bound hands, take Nadia Sahrani's Moon Key, and burn the ledgers at night.",
+   "highlights": [
+    "Nadia Sahrani, the quiet Sahrani princess who frees servants at night, tells you the Order can be broken once you have seen its black seal. The quest is optional and the Order never forces it",
+    "Free your bound hands first (Black Magic status drops with each one), then Nadia gives you a Moon Key. After nine at night, Elodie March at the hall door steps aside and you burn the ledgers",
+    "Burning the ledgers ends every binding, pays 400 gold and Sahrani court standing, and gives Nadia's Indigo Token. The title becomes Ledger burner, and knights and royalty warm up to you",
+    "Isadora Kael and Varek Sorn leave Lyceria for a small quiet room in Kingsreach, Aldermark. The Order is small now and the teaching ends: no more bound hires, no more arts (the ones you learned stay)",
+    "Freed hands come back as ordinary stewards and servants you hire from Nadia at the normal price and wage, bound to nobody. Nadia can also travel with you as a follower",
+    "All lore is DRAFT. From here on, new releases are v0.21.x"
+   ],
+   "screenshots": [
+    "desktop-nadia.jpg",
+    "desktop-free-hands.jpg",
+    "desktop-elodie-burn.jpg",
+    "desktop-ledgers-scene.jpg",
+    "desktop-kingsreach-order.jpg",
+    "desktop-freed-hire.jpg",
+    "phone-free-hands.jpg"
+   ]
+  },
+  {
    "version": "v0.20.3.9",
    "name": "Half-Size Goblins",
    "date": "2026-12-07",

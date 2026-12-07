@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.21 Break the Order** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21/) · [guide](#break-the-order-v021)) 2026-12-07. Break the Order: free the bound, burn the ledgers.
+
 **v0.20.3.9 Half-Size Goblins** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.20.3.9/) · [guide](#half-size-goblins-v02039)) 2026-12-07. Blue Goblins are half-size and Dorian is human.
 
 **v0.20.3.8 Blue Goblins Appear** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.20.3.8/) · [guide](#blue-goblins-appear-v02038)) 2026-12-07. Fix: the Blue Goblins now appear as goblins in Teahaven.
@@ -179,7 +181,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.20.3.9) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.21) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.21** Break the Order | 2026-12-07 | Break the Order: Nadia's Moon Key, burn the ledgers at night, the Order relocates, freed hands hired back. | [Play](https://sukonik.github.io/codemark/versions/v0.21/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.20.3.9** Half-Size Goblins | 2026-12-07 | Blue Goblins at half a human's height; Dorian Voss fixed to human. | [Play](https://sukonik.github.io/codemark/versions/v0.20.3.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.3.9/m/) | [source](https://github.com/Sukonik/codemark/commit/37969c5) |
 | **v0.20.3.8** Blue Goblins Appear | 2026-12-07 | Fix: Teahaven's Blue Goblins are drawn as goblins in the world, not blue humans. | [Play](https://sukonik.github.io/codemark/versions/v0.20.3.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.3.8/m/) | [source](https://github.com/Sukonik/codemark/commit/9ddbc8e) |
 | **v0.20.3.7** Snagwood | 2026-12-07 | Snagwood Goober Goblin camp, pass and lanes; clearing it opens trade lanes for Teahaven. | [Play](https://sukonik.github.io/codemark/versions/v0.20.3.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.3.7/m/) | [source](https://github.com/Sukonik/codemark/commit/7e43905) |
@@ -851,6 +854,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Break the Order (v0.21)
+
+Own a Lyceria property, read the black seal letter, then find Nadia Sahrani in Lyceria. Free your bound hands, take the Moon Key, and visit Elodie March at the Hall of the Black Beast after 9 pm. Afterwards Nadia can hire freed hands back to you. All lore is DRAFT.
+
 ## Half-Size Goblins (v0.20.3.9)
 
 Walk through Teahaven and compare the goblins with yourself and Dorian Voss. All art is DRAFT.
@@ -1376,7 +1383,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.20.3.9). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.21). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

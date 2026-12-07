@@ -35,5 +35,5 @@ S.gold = 0; assert.equal(G.orderHireWhy('servant'), 'poor'); S.gold = 9999; whil
 // each hire list gives a different name and every name is proposed (DRAFT)
 assert.equal(new Set(O.hires.steward.names).size, O.hires.steward.names.length);
 // old saves load with the new fields
-const old = JSON.parse(JSON.stringify(G.S)); delete old.order; delete old.skills.stewardship; old.rev = 11; const m = G.migrate(old); assert.deepEqual(m.order, { pending: false, letter: 0, joined: false, joinedDay: 0, walked: 0, status: 0, hired: 0, bound: 0 }); assert.equal(m.skills.stewardship, 0);
+const old = JSON.parse(JSON.stringify(G.S)); delete old.order; delete old.skills.stewardship; old.rev = 11; const m = G.migrate(old); assert.deepEqual(m.order, { pending: false, letter: 0, joined: false, joinedDay: 0, walked: 0, status: 0, hired: 0, bound: 0, broken: false, brokenDay: 0, nadia: 0, key: 0, freed: 0, hiredFree: [] }); assert.equal(m.skills.stewardship, 0);
 console.log('order ok');

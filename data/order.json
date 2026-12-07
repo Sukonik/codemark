@@ -226,5 +226,127 @@
  "hallBook": {
   "title": "The Old Arts",
   "blurb": "Varek Sorn teaches three arts of the Order, in order, as the Order comes to know you."
+ },
+ "break": {
+  "_note": "DRAFT. v0.21 Break the Order. Nadia Sahrani (registry) is the ally. Optional: the Order never forces it. Every line and number is proposed.",
+  "npc": "nadia_sahrani",
+  "key": "moon_key",
+  "hours": [
+   21,
+   5
+  ],
+  "relocate": {
+   "isadora_kael": [
+    130,
+    256
+   ],
+   "varek_sorn": [
+    133,
+    256
+   ]
+  },
+  "brokenTitle": "Ledger burner",
+  "statusDrop": {
+   "steward": 1,
+   "servant": 2,
+   "covenant": 3,
+   "burn": 2
+  },
+  "reward": {
+   "gold": 400,
+   "lyceria": 8,
+   "items": {
+    "indigo_token": 1
+   }
+  },
+  "intro": [
+   "Nadia Sahrani: You are the one with the black seal in your pack. Do not look around. Nobody here is listening, and that is the only reason I am talking.",
+   "Nadia Sahrani: The Order calls them stewards and servants. They are people. Someone wrote their names in a ledger and bound them to a master with a spell, so they cannot leave.",
+   "Nadia Sahrani: I free who I can at night. It is slow. A real end needs the ledgers burned, and the ledgers are in the hall behind the spice market.",
+   "Nadia Sahrani: I cannot walk in there. You can, because the Order thinks you are theirs. Come to me when you are ready. I will not ask twice, and I will not think less of you if you say no."
+  ],
+  "again": [
+   "Nadia Sahrani: Still thinking? Good. It is a big thing to think about."
+  ],
+  "freeAsk": "Free a bound hand first? They are yours to release. I will see they are looked after.",
+  "freeNone": "Nadia Sahrani: You have no bound hands, so there is nothing to untie. That makes this easier.",
+  "free": "{name} is free. They look at their own hands for a while, then thank you in a whisper. Black Magic status drops by {n}.",
+  "freeOne": "Free {name}",
+  "freeSkip": "Not now",
+  "freeWait": "Nadia Sahrani: Free your bound hands first. I will not hand a key to someone who is still holding the leash.",
+  "keyLines": [
+   "Nadia Sahrani: Then it is time. This is a Moon Key. It opens the ledger room behind the hall, and only after the lamps are lit, between nine at night and five in the morning.",
+   "Nadia Sahrani: Elodie March guards the door. She was a knight once and she has not forgotten it. Talk to her and say what you came to do.",
+   "Nadia Sahrani: When the ledgers burn, every binding in them ends. Isadora will not forgive it. Do not expect her to."
+  ],
+  "keyHave": [
+   "Nadia Sahrani: You have the key. Go after dark. Elodie is at the hall door. I will be somewhere quiet, waiting to hear."
+  ],
+  "guardDay": [
+   "Elodie March: Come back after the lamps are lit. The hall keeps its ledgers behind a door that only opens at night, and I would rather nobody saw me look the other way."
+  ],
+  "guardNight": [
+   "Elodie March: That key. Nadia gave it to you. I had a feeling she would.",
+   "Elodie March: I swore an oath once to protect people. I have spent years guarding a door that does the opposite. I am tired of it.",
+   "Elodie March: The ledger room is behind the matron's chair. I did not see you pass. Decide this with your own head."
+  ],
+  "burnAsk": "Burn the Order's ledgers? Every binding in them ends.",
+  "burnYes": "Burn them",
+  "burnNo": "Not yet",
+  "burnNoLine": "Elodie March: Take your time. The door will still be here.",
+  "scene": [
+   "Isadora Kael: Forty years of careful paper, and you put a candle to it. Do you know what that costs?",
+   "Isadora Kael: Not gold. Order. Without the ledgers every servant in Lyceria can walk away, and every master will be left standing in an empty house, wondering what he did.",
+   "Isadora Kael: I will not stay to be hated in this city. Aldermark has fewer questions and cheaper rooms. The Order will be small there, and quiet. I hope you are proud.",
+   "Varek Sorn: I have no more arts to teach you that the ledgers did not write for me. Those I taught you, you keep. The rest dies with the paper. Do not come asking.",
+   "Elodie March: I am putting down the door. Go on. I will find Nadia."
+  ],
+  "toast": "The BlackBeast Order is broken. Its ledgers are ash.",
+  "log": "Burned the BlackBeast Order's ledgers. Every binding ended. Isadora Kael and Varek Sorn left for Aldermark; the Order is small now.",
+  "after": {
+   "nadia": [
+    "Nadia Sahrani: The ledgers are ash and the hands are free. I heard it from three households before breakfast. Thank you.",
+    "Nadia Sahrani: Some of them have nowhere to go. If you need honest hands, they would be glad of honest work, for a fair wage. Ask me."
+   ],
+   "matron": [
+    "Isadora Kael: A small room in Kingsreach, a clerk who does not ask, and a view of the road. It is enough for an old woman. Do not visit me with that look.",
+    "Isadora Kael: The Order lives on in a few ledgers I carry in my head. Nobody is bound anymore. If anyone tells you otherwise, they are selling something."
+   ],
+   "master": [
+    "Varek Sorn: I teach nothing now. The old arts stay with those who already learned them. I keep accounts, and I am bad at it.",
+    "Varek Sorn: If you want honest staff, ask Nadia. I wish her well. I will not say that twice."
+   ],
+   "guard": [
+    "Elodie March: I put my door down. The lamps are brighter than I remember. I am helping Nadia, quietly. If you need a sword for the night work, find us."
+   ]
+  },
+  "freedHire": {
+   "ask": "Who would you like to hire back?",
+   "none": "Nadia Sahrani: Everyone I could reach has found work. Come back if there are more.",
+   "bought": "{name} is hired as a {label}, for an ordinary wage. They are not bound to anyone now.",
+   "poor": "Nadia Sahrani: That is more gold than you carry.",
+   "full": "Nadia Sahrani: Your staff is full. Let someone go first.",
+   "menu": "Hire a freed hand",
+   "label": {
+    "steward": "steward",
+    "servant": "servant"
+   }
+  },
+  "reactionsBroken": {
+   "royal": {
+    "role": "king|queen|princess|prince|royal",
+    "lines": [
+     "A small, approving nod. The court heard about the ledgers, and it remembers who lit the match.",
+     "Warm, for a royal. A nod that says nobody will mention the hall again."
+    ]
+   },
+   "knight": {
+    "role": "knight|oath|captain",
+    "lines": [
+     "A knight meets your eyes. The kind of look you earn by choosing the harder road.",
+     "A firm handshake. Oaths are about protection, and you protected."
+    ]
+   }
+  }
  }
 }

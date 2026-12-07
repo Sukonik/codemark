@@ -1079,6 +1079,22 @@
    },
    "icon": "mug",
    "cat": "drink"
+  },
+  {
+   "id": "moon_key",
+   "name": "Moon Key",
+   "value": 0,
+   "color": "#8aa0d8",
+   "quest": true,
+   "blurb": "A thin silver key cut from moonlight, warm to the touch. It opens the Order's ledger room, but only between nine at night and five in the morning. From Nadia Sahrani."
+  },
+  {
+   "id": "indigo_token",
+   "name": "Nadia's Indigo Token",
+   "value": 0,
+   "color": "#3a3a8a",
+   "quest": true,
+   "blurb": "A small indigo-dyed token stitched with a gold thread. Princess Nadia gives one to everyone who helped end the Order. Servants who see it will help you quietly."
   }
  ],
  "fishing": {
