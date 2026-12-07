@@ -893,6 +893,78 @@
    "color": "#d8b84a",
    "quest": true,
    "blurb": "A thick envelope sealed with a black beast on gold. Inside: 'You own a house in Lyceria. We should talk. Find the hall behind the Lantern Market. Come alone. I. K.'"
+  },
+  {
+   "id": "tea_leaves",
+   "name": "Tea leaves",
+   "value": 4,
+   "color": "#5f8a3a",
+   "icon": "pile",
+   "cat": "crop"
+  },
+  {
+   "id": "green_tea",
+   "name": "Green tea",
+   "value": 7,
+   "color": "#9ab84a",
+   "use": {
+    "heal": 10,
+    "label": "Drink"
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "matcha",
+   "name": "Matcha",
+   "value": 18,
+   "color": "#5a9a3a",
+   "use": {
+    "heal": 22,
+    "label": "Drink"
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "rice",
+   "name": "Rice",
+   "value": 3,
+   "color": "#efe8d0",
+   "icon": "pile",
+   "cat": "crop"
+  },
+  {
+   "id": "rice_ball",
+   "name": "Rice ball",
+   "value": 9,
+   "color": "#f4f0e0",
+   "use": {
+    "heal": 16,
+    "label": "Eat"
+   },
+   "icon": "pile",
+   "cat": "food"
+  },
+  {
+   "id": "kiwi",
+   "name": "Kiwi",
+   "value": 5,
+   "color": "#8aba3a",
+   "use": {
+    "heal": 6,
+    "label": "Eat"
+   },
+   "icon": "pile",
+   "cat": "food"
+  },
+  {
+   "id": "tea_set",
+   "name": "Blue-glaze tea set",
+   "value": 40,
+   "color": "#4a7ab0",
+   "icon": "mug",
+   "cat": "gift"
   }
  ],
  "fishing": {

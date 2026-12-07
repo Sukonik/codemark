@@ -222,7 +222,90 @@ export function makeTroll(scene) {
   });
 }
 
+// v0.20.3.4: Teahaven's Japanese-inspired buildings (DRAFT art). Same keys and sizes as any building, so swapping in real art later is one change.
+const JP = {
+  machiya(ctx, b, w, h, ox, top, T, dx) {      // narrow lattice townhouse with an open-front stall and a cloth noren
+    const roofH = Math.round(h * 0.4);
+    ctx.fillStyle = '#4a3322'; ctx.fillRect(ox, top + roofH - 6, w, h - roofH + 6);
+    ctx.fillStyle = '#8a6a4a'; for (let x = 6; x < w; x += 8) ctx.fillRect(ox + x, top + roofH, 2, h - roofH - 6);      // lattice
+    for (let y = top + roofH + 6; y < top + h - 8; y += 9) ctx.fillRect(ox, y, w, 2);
+    ctx.fillStyle = '#2a1e14'; ctx.fillRect(ox + 8, top + h - 40, w - 16, 26);                                              // open stall front
+    ctx.fillStyle = '#d8c7a4'; ctx.fillRect(ox + 8, top + h - 18, w - 16, 5);                                              // counter
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 6, top + roofH + 4); ctx.lineTo(ox + 6, top - 4); ctx.lineTo(ox + w - 6, top - 4); ctx.lineTo(ox + w + 6, top + roofH + 4); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,.25)'; for (let x = 0; x < w; x += 10) ctx.fillRect(ox + x, top, 2, roofH);               // tile ridges
+    ctx.fillStyle = '#e8e0c8'; for (let i = 0; i < 4; i++) { const nx = dx - 10 + i * 9; ctx.fillStyle = i % 2 ? '#e8e0c8' : '#3a5a8a'; ctx.fillRect(nx, top + h - 42, 8, 22); }   // noren cloth
+  },
+  gassho(ctx, b, w, h, ox, top, T, dx) {       // steep thatched farmstead, attic racks
+    ctx.fillStyle = '#e8dcc0'; ctx.fillRect(ox + 6, top + h - 34, w - 12, 34);
+    ctx.fillStyle = '#5a3f26'; ctx.fillRect(ox + 6, top + h - 34, 4, 34); ctx.fillRect(ox + w - 10, top + h - 34, 4, 34);
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 8, top + h - 30); ctx.lineTo(ox + w / 2, top - 14); ctx.lineTo(ox + w + 8, top + h - 30); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(80,55,20,.55)'; ctx.lineWidth = 2; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(ox + w / 2 + i * 6, top - 8); ctx.lineTo(ox + w / 2 + i * 26, top + h - 30); ctx.stroke(); }
+    ctx.fillStyle = '#4a3322'; ctx.fillRect(ox + w / 2 - 22, top + 16, 44, 3); ctx.fillRect(ox + w / 2 - 28, top + 30, 56, 3);   // drying racks
+    ctx.fillStyle = '#5f8a3a'; for (let i = 0; i < 5; i++) ctx.fillRect(ox + w / 2 - 20 + i * 9, top + 19, 5, 9);             // hanging tea
+    ctx.fillStyle = '#e8c15a'; for (let i = 0; i < 5; i++) ctx.fillRect(ox + w / 2 - 24 + i * 11, top + 33, 6, 9);            // hanging grain
+  },
+  pagoda(ctx, b, w, h, ox, top, T, dx) {       // five-tier town hall and watchtower
+    const tiers = 4, th = Math.floor((h - 8) / tiers);
+    for (let i = 0; i < tiers; i++) {
+      const tw = w - i * 26 - 10, tx = ox + (w - tw) / 2, y = top + h - (i + 1) * th - 2;
+      ctx.fillStyle = '#e8dcc0'; ctx.fillRect(tx + 10, y + 12, tw - 20, th - 12);
+      ctx.fillStyle = '#5a3f26'; ctx.fillRect(tx + 10, y + 12, 3, th - 12); ctx.fillRect(tx + tw - 13, y + 12, 3, th - 12);
+      ctx.fillStyle = '#2a2a3a'; if (i > 0) { ctx.fillRect(tx + tw / 2 - 5, y + 18, 10, 10); }
+      ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(tx - 8, y + 14); ctx.lineTo(tx + 12, y - 2); ctx.lineTo(tx + tw - 12, y - 2); ctx.lineTo(tx + tw + 8, y + 14); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(tx - 8, y + 12, tw + 16, 3);
+    }
+    ctx.fillStyle = '#e8c15a'; ctx.fillRect(ox + w / 2 - 2, top - 14, 4, 18); ctx.fillRect(ox + w / 2 - 6, top - 6, 12, 3);   // finial
+    ctx.fillStyle = '#e8c15a'; ctx.fillRect(dx - 6, top + h - 30, 28, 4);                                                        // lintel
+  },
+  shoin(ctx, b, w, h, ox, top, T, dx) {        // tatami hall with shoji screens
+    const roofH = Math.round(h * 0.45);
+    ctx.fillStyle = '#6a4a2c'; ctx.fillRect(ox, top + roofH - 4, w, h - roofH + 4);
+    ctx.fillStyle = '#f0e8d0'; for (let x = 6; x < w - 6; x += 22) { ctx.fillRect(ox + x, top + roofH + 4, 18, h - roofH - 16); ctx.fillStyle = '#6a4a2c'; ctx.fillRect(ox + x + 9, top + roofH + 4, 2, h - roofH - 16); ctx.fillRect(ox + x, top + roofH + 18, 18, 2); ctx.fillStyle = '#f0e8d0'; }
+    ctx.fillStyle = '#a07a4a'; ctx.fillRect(ox - 4, top + h - 10, w + 8, 10);                                                    // engawa veranda
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 10, top + roofH + 2); ctx.lineTo(ox + 14, top - 6); ctx.lineTo(ox + w - 14, top - 6); ctx.lineTo(ox + w + 10, top + roofH + 2); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.1)'; for (let y = top; y < top + roofH; y += 7) ctx.fillRect(ox, y, w, 1);
+  },
+  sukiya(ctx, b, w, h, ox, top, T, dx) {       // open-veranda tea house over a garden pond
+    const roofH = Math.round(h * 0.38);
+    ctx.fillStyle = '#4a7aa0'; ctx.fillRect(ox + 2, top + h - 18, w - 4, 16);                                                   // pond
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; for (let x = 10; x < w - 10; x += 24) ctx.fillRect(ox + x, top + h - 12, 10, 2);
+    ctx.fillStyle = '#e8903a'; ctx.fillRect(ox + 40, top + h - 11, 6, 3); ctx.fillRect(ox + w - 58, top + h - 9, 6, 3);        // koi
+    ctx.fillStyle = '#2a2018'; ctx.fillRect(ox + 8, top + roofH + 4, w - 16, h - roofH - 24);                                  // dim interior
+    ctx.fillStyle = '#b8a070'; ctx.fillRect(ox + 8, top + h - 40, w - 16, 12);                                                  // veranda boards
+    ctx.fillStyle = '#6a4a2c'; for (const x of [8, w / 3, 2 * w / 3, w - 12]) ctx.fillRect(ox + x, top + roofH, 4, h - roofH - 26);   // thin posts
+    ctx.fillStyle = '#e8c15a'; ctx.fillRect(ox + w / 2 - 3, top + roofH + 10, 6, 8);                                            // lantern
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 10, top + roofH + 2); ctx.lineTo(ox + 10, top - 8); ctx.lineTo(ox + w - 10, top - 8); ctx.lineTo(ox + w + 10, top + roofH + 2); ctx.closePath(); ctx.fill();
+  },
+  sandgarden(ctx, b, w, h, ox, top, T, dx) {   // raked gravel, five stones, a low fence
+    const gy = top + 14, gh = h - 10;
+    ctx.fillStyle = '#d8d2bc'; ctx.fillRect(ox, gy, w, gh);
+    ctx.strokeStyle = 'rgba(150,140,115,.75)'; ctx.lineWidth = 1.5;
+    for (let y = gy + 6; y < gy + gh - 4; y += 6) { ctx.beginPath(); for (let x = 0; x <= w; x += 4) ctx.lineTo(ox + x, y + Math.sin(x / 9 + y / 7) * 2); ctx.stroke(); }
+    for (const [sx, sy, sr] of [[0.2, 0.45, 9], [0.32, 0.55, 6], [0.5, 0.4, 11], [0.68, 0.6, 7], [0.8, 0.42, 8]]) { ctx.fillStyle = '#6a6a66'; ctx.beginPath(); ctx.ellipse(ox + w * sx, gy + gh * sy, sr, sr * 0.7, 0, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(ox + w * sx - 3, gy + gh * sy - sr * 0.5, 4, 2); }
+    ctx.fillStyle = '#7a5a3a'; ctx.fillRect(ox - 2, gy - 4, w + 4, 4); ctx.fillRect(ox - 2, gy + gh, w + 4, 4); ctx.fillRect(ox - 2, gy - 4, 4, gh + 8); ctx.fillRect(ox + w - 2, gy - 4, 4, gh + 8);
+    ctx.fillStyle = '#e8c15a'; ctx.fillRect(dx - 4, gy + gh - 2, 24, 6);                                                         // gate gap
+  },
+  onsen(ctx, b, w, h, ox, top, T, dx) {        // bamboo fence, stone pools, steam, a small bathhouse
+    ctx.fillStyle = '#c0a86a'; ctx.fillRect(ox, top + 16, w, h - 6);
+    ctx.fillStyle = '#7a6a3a'; for (let x = 4; x < w; x += 10) ctx.fillRect(ox + x, top + 16, 3, h - 6);                       // bamboo slats
+    ctx.fillStyle = '#6a6a62'; ctx.fillRect(ox + 20, top + h - 52, w - 90, 36);                                                 // pool rim
+    ctx.fillStyle = '#5ab0c8'; ctx.fillRect(ox + 25, top + h - 48, w - 100, 28);                                                // hot water
+    ctx.fillStyle = 'rgba(255,255,255,.55)'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(ox + 38 + i * 24, top + h - 56 - (i % 3) * 8, 8 + (i % 2) * 3, 0, 7); ctx.fill(); }   // steam
+    ctx.fillStyle = '#5a4a3a'; ctx.fillRect(ox + w - 64, top + 22, 60, h - 28);                                                 // bathhouse
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox + w - 70, top + 30); ctx.lineTo(ox + w - 58, top + 6); ctx.lineTo(ox + w - 10, top + 6); ctx.lineTo(ox + w + 2, top + 30); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#e8e0c8'; ctx.fillRect(dx - 2, top + h - 24, 20, 24); ctx.fillStyle = '#3a5a8a'; ctx.fillRect(dx + 2, top + h - 24, 12, 12);   // noren
+  },
+};
 export function makeBuilding(scene, b) {
+  if (JP[b.look]) {
+    const T = 32, w = b.w * T, h = b.h * T;
+    return canvas(scene, 'bld_' + b.id, w + 8, h + 20, ctx => {
+      const ox = 4, top = 16, dx = ox + (b.door[0] - b.x) * T + 8;
+      if (b.look !== 'sandgarden') { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(ox + 6, top + h - 4, w, 10); }
+      JP[b.look](ctx, b, w, h, ox, top, T, dx);
+      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
+    });
+  }
   const T = 32, w = b.w * T, h = b.h * T, roofH = Math.round(h * 0.58);
   canvas(scene, 'bld_' + b.id, w + 8, h + 20, (ctx) => {
     const ox = 4, top = 16;

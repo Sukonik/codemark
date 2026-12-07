@@ -102,6 +102,7 @@ function defaults() {
     emancipation: { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 },   // v0.15.2: freed people, those sent to safety, and your name with Aldermark's nobles (k1), Lyceria (k2) and townsfolk
     anna: { bonus: false, state: '', paid: false, mansion: false, gift4k: false, title: '', royal: false, outfit: 'annastasia' },   // v0.18.6: Annastasia Valcrest and King Aldric's gifts
     lyceria: { standing: 0, cleared: {}, duke: false },
+    teahaven: { standing: 0, greeted: false, sold: 0, lanes: 0, contracts: {} },   // v0.20.3.4: standing with the Blue Goblins of Teahaven (data/teahaven.json)
     bases: {},   // v0.20.3: S.bases[id] = { kills, clears, cleared, last, taken, paid } (enemy bases, data/bases.json)
     order: { pending: false, letter: 0, joined: false, joinedDay: 0, walked: 0, status: 0, hired: 0, bound: 0 },   // v0.20.0: the BlackBeast Order (DRAFT)   // v0.19.0: your name with the Sahrani court (Kingdom 2)
     smith: { last: 0, say: '', weapon: '' },   // v0.18.6: Brynjolf's gifts
@@ -260,7 +261,7 @@ export function meet(id) {
   fresh(m, id);
   const talkedToday = m.talkDay === S.time.day;
   m.talkDay = S.time.day; m.last = S.time.day;
-  const gain = talkedToday ? 0 : bump(m, 2);
+  const gain = talkedToday ? 0 : bump(m, 2 + thAffection(id));
   emit('markbook', { id }); return { first, gain };
 }
 export function giftable(id) { return Object.keys(S.inv).filter(k => S.inv[k] > 0 && item(k) && !item(k).quest && item(k).value > 0); }
@@ -271,7 +272,7 @@ export function giveGift(npcId, itemId) {
   if (m.today >= DAILY_CAP) return { ok: false, msg: `${n.name} has had enough kindness for one day.` };
   const liked = (n.likes || []).includes(itemId);
   take(itemId, 1);
-  const gain = bump(m, liked ? 8 : 2); m.last = S.time.day;
+  const gain = bump(m, (liked ? 8 : 2) + thAffection(npcId)); m.last = S.time.day;
   logEvent(`Gave ${it.name} to ${n.name}`); emit('markbook', { id: npcId }); autosave();
   return { ok: true, liked, gain, msg: liked ? `${n.name} loves the ${it.name}. +${gain}` : `${n.name} thanks you for the ${it.name}. +${gain}` };
 }
@@ -573,16 +574,17 @@ export function take(id, n = 1) {
   S.inv[id] -= n; if (!S.inv[id]) delete S.inv[id]; emit('inv'); return true;
 }
 export function spend(g) { if (S.gold < g) return false; S.gold -= g; emit('gold'); return true; }
-export function priceFor(id) {
-  const bonus = 1 + 0.03 * (skillLevel('commerce') - 1) + fashionBonus() + guildPerk('sellBonus');
+export function priceFor(id, shop) {
+  const bonus = 1 + 0.03 * (skillLevel('commerce') - 1) + fashionBonus() + guildPerk('sellBonus') + thSellPerk(shop);
   return Math.max(1, Math.round(item(id).value * bonus));
 }
-export function sell(id, n) {
+export function sell(id, n, shop) {
   n = Math.min(n, S.inv[id] || 0); if (!n) return 0;
-  const g = priceFor(id) * n;
+  const g = priceFor(id, shop) * n;
   take(id, n); S.gold += g;
   S.stats.sold[id] = (S.stats.sold[id] || 0) + n; S.stats.earned += g;
   emit('gold'); addXp('commerce', g * 2);
+  if (shop && /^(teahaven|th_)/.test(shop)) thSold(g);
   return g;
 }
 
@@ -2501,3 +2503,38 @@ export function storyDone(c) {
 }
 export const storyChapters = () => STORY().chapters.map(c => ({ ...c, done: storyDone(c) }));
 export const storyVoices = () => partyIds().map(id => ({ id, name: npcInfo(id)?.name || id, text: STORY().voices?.[id] })).filter(v => v.text);
+
+
+// ---------- v0.20.3.4: Teahaven, the Blue Goblin village (data/teahaven.json) ----------
+export const TH = () => D.teahaven || { tiers: [[0, 'Stranger']], perk: {}, contracts: [], rumors: [], gain: {} };
+export const thStanding = () => S.teahaven?.standing || 0;
+export const thTierIndex = (v = thStanding()) => { let t = 0; TH().tiers.forEach(([min], i) => { if (v >= min) t = i; }); return t; };
+export const thTier = (v = thStanding()) => TH().tiers[thTierIndex(v)][1];
+export const thNext = () => TH().tiers[thTierIndex() + 1] || null;
+export function thGain(n, why) {
+  if (!S.teahaven) S.teahaven = { standing: 0, greeted: false, sold: 0, lanes: 0, contracts: {} };
+  const before = thTierIndex(); S.teahaven.standing = Math.min(100, S.teahaven.standing + n);
+  if (why) logEvent(`Teahaven: ${why} (+${n} standing)`);
+  if (thTierIndex() > before) { logEvent(`Teahaven now calls you ${thTier()}`); emit('teahaven', { tier: thTier() }); }
+  emit('teahaven', { gain: n }); return n;
+}
+export const thSellPerk = shop => shop && TH().perk?.shops?.includes(shop) ? thTierIndex() * (TH().perk.sellPerTier || 0) : 0;
+export const thAffection = id => npcInfo(id)?.where === 'Emberwell' ? thTierIndex() * (TH().perk?.emberAffectionPerTier || 0) : 0;
+export function thGreet() { if (S.teahaven.greeted) return false; S.teahaven.greeted = true; thGain(TH().gain.greet || 3, 'the Elder learned your name'); return true; }
+export function thSold(gold) {
+  const t = S.teahaven, per = TH().gain.soldPerStanding || 60; t.sold = (t.sold || 0) + gold;
+  while (t.sold >= per) { t.sold -= per; thGain(1); }
+}
+export function thLane(n = 1) { S.teahaven.lanes = (S.teahaven.lanes || 0) + n; return thGain((TH().gain.lane || 1) * n, 'a trade lane is clear'); }   // Snagwood hooks in here in v0.20.3.5
+export function thContractWhy(c) {
+  const last = S.teahaven.contracts?.[c.id]; if (last && S.time.day - last < TH().contractDays) return `Back in ${TH().contractDays - (S.time.day - last)} days`;
+  if ((S.inv[c.item] || 0) < c.n) return `Needs ${c.n} ${item(c.item)?.name || c.item} (you have ${S.inv[c.item] || 0})`;
+  return '';
+}
+export function thDeliver(id) {
+  const c = TH().contracts.find(x => x.id === id); if (!c || thContractWhy(c)) return false;
+  take(c.item, c.n); S.gold += c.gold; S.stats.earned += c.gold; S.teahaven.contracts[c.id] = S.time.day;
+  thGain(c.stand, `delivered ${c.n} ${item(c.item).name}`); emit('gold'); checkDeeds(); autosave(); return true;
+}
+export const thRumors = () => { const R = TH().rumors, d = S.time.day; return R.length ? [R[d % R.length], R[(d + 2) % R.length], R[(d + 5) % R.length]].filter((r, i, a) => a.indexOf(r) === i) : []; };
+export const thStandWhy = o => o.stand && thStanding() < o.stand ? `Needs ${o.stand} Teahaven standing (${thTier(o.stand)})` : '';

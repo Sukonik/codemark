@@ -1185,33 +1185,34 @@ export function openShop(kind) {
   if (cfg.pets) return openPetShop(kind, cfg.pets);
   if (cfg.horses) return openHorseShop(kind);
   const b = G.D.world.buildings.find(x => x.id === kind);
+  if (kind === 'th_pagoda' && G.thGreet()) toast('The Elder writes your name in the ledger', 'good');
   openSheet(b.name, [{
     id: 'shop', label: 'Trade',
     render: () => {
       const sellRows = cfg.buys.map(id => {
-        const n = G.S.inv[id] || 0, it = G.item(id), p = G.priceFor(id);
+        const n = G.S.inv[id] || 0, it = G.item(id), p = G.priceFor(id, kind);
         return `<li class="row"><span class="dot" style="background:${it.color}"></span><span class="grow"><b>${it.name}</b><small>${p} gold each · you have ${n}</small></span>
           <button data-sell="${id}" data-n="1" ${n ? '' : 'disabled'}>Sell 1</button><button data-sell="${id}" data-n="all" ${n ? '' : 'disabled'}>All</button></li>`;
       }).join('');
       const rel = G.innOffers(kind).map(o => `<li class="row"><span class="grow"><b>${o.name}</b><small>${o.price} gold · ${o.blurb}</small></span><button data-offer="${o.item}" ${G.S.gold >= o.price ? '' : 'disabled'}>Buy</button></li>`).join('');
-      const buyRows = cfg.sells.map(o => `<li class="row"><span class="grow"><b>${o.name}</b><small>${G.deal(o.price)} gold${G.deal(o.price) < o.price ? ' (Valcrest discount)' : ''}</small></span><button data-buy="${o.id}" ${G.S.gold >= G.deal(o.price) ? '' : 'disabled'}>Buy</button></li>`).join('');
+      const buyRows = cfg.sells.map(o => { const lock = G.thStandWhy(o); return `<li class="row"><span class="grow"><b>${o.name}</b><small>${G.deal(o.price)} gold${G.deal(o.price) < o.price ? ' (Valcrest discount)' : ''}${lock ? ' · ' + esc(lock) : ''}</small></span><button data-buy="${o.id}" ${G.S.gold >= G.deal(o.price) && !lock ? '' : 'disabled'}>Buy</button></li>`; }).join('');
       return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>${cfg.buys.length ? `<h3 class="section">Sell</h3><ul class="list">${sellRows}</ul>` : ''}${rel ? `<h3 class="section">Gifts for your companions</h3><ul class="list">${rel}</ul>` : ''}${cfg.sells.length ? `<h3 class="section">Buy</h3><ul class="list">${buyRows}</ul>` : ''}
         ${cfg.buys.length ? `<p style="margin-top:12px">Commerce level ${G.skillLevel('commerce')} adds ${3 * (G.skillLevel('commerce') - 1)}% to what you get.</p>` : ''}`;
     },
     bind: body => body.onclick = e => {
       const s = e.target.closest('[data-sell]'), bb = e.target.closest('[data-buy]'), of = e.target.closest('[data-offer]');
       if (of && G.buyOffer(kind, of.dataset.offer)) { toast(`Bought ${G.item(of.dataset.offer).name}`, 'good'); refreshHud(); renderSheet(); }
-      if (s) { const id = s.dataset.sell, n = s.dataset.n === 'all' ? G.S.inv[id] : 1; const g = G.sell(id, n); if (g) toast(`+${g} gold`, 'gold'); G.checkDeeds(); }
+      if (s) { const id = s.dataset.sell, n = s.dataset.n === 'all' ? G.S.inv[id] : 1; const g = G.sell(id, n, kind); if (g) { toast(`+${g} gold`, 'gold'); if (cfg.teahaven || cfg.perk) renderSheet(); } G.checkDeeds(); }
       if (bb) {
         const o = cfg.sells.find(x => x.id === bb.dataset.buy);
-        if (G.spend(G.deal(o.price))) {
+        if (!G.thStandWhy(o) && G.spend(G.deal(o.price))) {
           if (o.give) Object.entries(o.give).forEach(([k, n]) => G.give(k, n));
           if (o.heal) { G.S.hp = G.S.maxHp; toast('Fully healed', 'good'); }
           refreshHud(); renderSheet();
         }
       }
     },
-  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab(kind)] : []), ...(G.RS().boards.includes(kind) ? [boardTab(kind)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab(kind)] : []), ...(cfg.teaRumors ? [teaRumorsTab()] : []), ...(cfg.contracts ? [contractsTab()] : []), ...(cfg.teahaven ? [standingTab()] : []), ...(G.RS().boards.includes(kind) ? [boardTab(kind)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
 }
 // A blacksmith: every guild weapon for coin, and a note on which guild it belongs to.
 export function openForge(id) {
@@ -1772,6 +1773,18 @@ function bindRescueJobs(body) {
   body.onclick = e => {
     const t = e.target.closest('[data-btake]'); if (t) { if (G.baseTake(t.dataset.btake)) { toast(`Bounty taken: ${G.baseDef(t.dataset.btake).name}. It is in Menu > Quests.`, 'gold big'); refreshQuest(); } return renderSheet(); }
     const b = e.target.closest('[data-rescue]'); if (b) { if (G.acceptRescue(b.dataset.rescue)) { toast(`Rescue job: ${G.rescueDef(b.dataset.rescue).title}`, 'gold big'); refreshQuest(); } return renderSheet(); } if (prev) prev(e); };
+}
+// v0.20.3.4: Teahaven's tea house rumors, the Trade Elder's contracts and the standing page
+function teaRumorsTab() {
+  return { id: 'tea', label: 'Travelers', render: () => `<p>Travelers pass through the Heron Pond and leave their news on the cushions.</p><ul class="list">${G.thRumors().map(r => `<li class="row"><span class="grow"><small>${esc(r)}</small></span></li>`).join('')}</ul><p class="note">${esc(G.TH().gloomwood || '')}</p>` };
+}
+function contractsTab() {
+  return { id: 'contracts', label: 'Contracts', render: () => `<p>Guild contracts. Honest goods, paid on delivery. Each one can be filled again after ${G.TH().contractDays} days.</p><ul class="list">${G.TH().contracts.map(c => { const why = G.thContractWhy(c); return `<li class="row"><span class="grow"><b>${esc(c.n + ' ' + G.item(c.item).name)}</b><small>${esc(c.text)} Pays ${c.gold} gold and ${c.stand} standing.${why ? ' · ' + esc(why) : ''}</small></span><button data-deliver="${c.id}" ${why ? 'disabled' : ''}>Deliver</button></li>`; }).join('')}</ul>`,
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-deliver]'); if (b && G.thDeliver(b.dataset.deliver)) { toast('Delivered. The guild remembers.', 'gold big'); refreshHud(); renderSheet(); } } };
+}
+function standingTab() {
+  return { id: 'standing', label: 'Standing', render: () => { const v = G.thStanding(), nx = G.thNext(), P = G.TH().perk;
+    return `<p><b>${esc(G.thTier())}</b> · ${v} standing${nx ? ` · ${nx[0] - v} more for ${esc(nx[1])}` : ''}</p><ul class="list">${G.TH().tiers.map(([min, nm]) => `<li class="row"><span class="grow"><b>${esc(nm)}</b><small>${min} standing${v >= min ? ' · reached' : ''}</small></span></li>`).join('')}</ul><p class="note">${esc(P.text || '')}</p><p class="note">Fill contracts at the Pagoda, sell goods at Teahaven stalls, and clear the trade roads of raiders to raise it. Rare Guildhall stock opens as you rise. Clearing Snagwood comes in a later update.</p>`; } };
 }
 function rumorsTab(inn) {
   return { id: 'rumors', label: 'Rumors', render: () => {

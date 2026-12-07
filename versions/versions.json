@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.20.3.4",
+   "name": "Teahaven",
+   "date": "2026-12-07",
+   "commit": "b52ada4",
+   "summary": "A friendly Blue Goblin village north-east of Emberwell, with Japanese-inspired buildings, a sand garden and a hot spring.",
+   "highlights": [
+    "Teahaven, a Blue Goblin farm village across the river from Emberwell. Polite, tidy merchants and farmers in woven straw hats. Ten named people, from Elder Oto Bluefen to Old Raku Moss. DRAFT",
+    "Unique buildings: a five-tier Pagoda town hall, a row of lattice-fronted machiya stalls, a steep thatched gassho farmstead with drying racks, a shoji-screened Guildhall, an open-veranda tea house over a koi pond, a raked sand garden and the Moonsteam hot spring",
+    "Heron Pond Tea House is their inn, with rooms, a cedar bath and travelers' rumors about the Gloomwood. The hot spring restores your mana. Both carry quest boards",
+    "Teahaven standing from Stranger to Honored Guest: greet the Elder, sell at the stalls, and fill the Trade Elder's guild contracts",
+    "Higher standing gives better prices at Teahaven and Emberwell stalls, more affection from Emberwell's townsfolk, and rare Guildhall stock",
+    "New goods: tea leaves, green tea, matcha, rice, rice balls, kiwi and a blue-glaze tea set. Flooded terraces, tea bushes and golden grain fill the fields",
+    "Build fix: the world builder ignores hostages when placing bases, so rebuilding the map is stable. Snagwood and the Goober Goblins come next in v0.20.3.5"
+   ],
+   "screenshots": [
+    "desktop-pagoda-square.jpg",
+    "desktop-onsen-garden.jpg",
+    "desktop-stall-row.jpg",
+    "desktop-contracts.jpg",
+    "phone-square.jpg",
+    "phone-teahouse.jpg"
+   ]
+  },
+  {
    "version": "v0.20.3.2",
    "name": "Story and Related Followers",
    "date": "2026-12-07",
