@@ -4,7 +4,7 @@
    "version": "v0.20.1",
    "name": "Business Menu, Updates and Dawn Notifications",
    "date": "2026-12-07",
-   "commit": "pending",
+   "commit": "6280e81",
    "summary": "Fixes the business books (a manager's opening stock was shown as a loss) and adds a Business menu with daily profits and reports, plus one profit notification each dawn.",
    "highlights": [
     "Fix: the first restock of a business was reported as a loss (for example -92 gold at the bakery). Profit now counts only the goods used to make what was sold; stock bought for tomorrow is shown separately and is never a loss",
