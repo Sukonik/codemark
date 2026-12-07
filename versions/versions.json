@@ -4,7 +4,7 @@
    "version": "v0.20.3.2",
    "name": "Story and Related Followers",
    "date": "2026-12-07",
-   "commit": "pending",
+   "commit": "9670699",
    "summary": "A Story page that recalls where the tale stands, and the new guild leaders as followers.",
    "highlights": [
     "Menu > Quests > Story recalls our story so far: eleven chapters from The Mark Remembers to the Black Seal, each remembered or still ahead, with a hint for the ones you have not reached. DRAFT",
