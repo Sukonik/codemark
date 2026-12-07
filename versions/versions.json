@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.20.3.7",
+   "name": "Snagwood",
+   "date": "2026-12-07",
+   "commit": "pending",
+   "summary": "The Goober Goblin forward camp: a thicket southwest of Emberwell, a mountain pass, and goobers harassing the trade lanes until you clear them out.",
+   "highlights": [
+    "Snagwood is a tangled thicket southwest of Emberwell. A dirt path leaves the Emberwell south road, climbs through a mountain pass and reaches the Goober Goblin forward camp, a heap of lean-tos built from stolen carts",
+    "The Cairn Lane runs east from the thicket to Cairn, and a rough track runs south to the edge of the Gloomwild. While the camp stands, goobers loiter on the pass, the lane and the track and harass travelers",
+    "Clear the camp (scout it first, or take the bounty at a tavern, the Cairn inn or the Heron Pond Tea House) to open the trade lanes. Teahaven's standing rises, Pip's stolen rice comes back, and the goobers return after three days",
+    "Teahaven's merchants now talk about it: Pip, Oto and Ren react once the lanes are open, and the rumors warn that Snagwood is only a stray offshoot of a much larger, nastier clan deep in the Gloomwild",
+    "New Snagwood chapter in the Story tab (DRAFT lore). v0.20.4 Break the Order is next"
+   ],
+   "screenshots": [
+    "desktop-scout.jpg",
+    "desktop-pass.jpg",
+    "desktop-lane.jpg",
+    "desktop-board.jpg",
+    "phone-camp.jpg"
+   ]
+  },
+  {
    "version": "v0.20.3.6",
    "name": "Teahaven Legends, Tea and Sake",
    "date": "2026-12-07",

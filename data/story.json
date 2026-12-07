@@ -101,6 +101,14 @@
     "teahaven": true
    },
    "recap": "Teahaven's goblins credit two travelers: Jon Saphir for tea and Alex for sake. They say tea made them calm and blue, and that the green goobers of Snagwood never took the cup."
+  },
+  {
+   "id": "snagwood",
+   "title": "Snagwood",
+   "when": {
+    "flag": "snagwoodCleared"
+   },
+   "recap": "A forward camp of Goober Goblins in a thicket southwest of Emberwell was harassing the trade lanes between Teahaven, Emberwell and Cairn. You cleared it and the carts are rolling again. The goobers say a far bigger clan waits deep in the Gloomwild. All lore is DRAFT."
   }
  ],
  "voices": {

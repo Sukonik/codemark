@@ -2476,6 +2476,8 @@ export function baseClear(id) {
     if (sd.k1) { S.kingdom ||= { standing: 0 }; S.kingdom.standing = Math.min(100, (S.kingdom.standing || 0) + sd.k1); }
     if (sd.k2) { S.lyceria ||= { standing: 0 }; S.lyceria.standing = Math.min(100, (S.lyceria.standing || 0) + sd.k2); }
     if (sd.folk) addStanding({ folk: sd.folk });
+    if (P.lane) thLane(P.lane);   // v0.20.3.7: clearing Snagwood opens the trade lanes (Teahaven standing)
+    for (const f of P.flags || []) S.flags[f] = true;
   }
   st.clears++; st.cleared = true; st.last = S.time.day; st.kills = 0; st.taken = 0;
   logEvent(`Cleared ${b.name}: ${gold} gold${Object.keys(out.items).length ? ' and ' + Object.entries(out.items).map(([k, n]) => `${n} ${item(k)?.name || k}`).join(', ') : ''}`);
