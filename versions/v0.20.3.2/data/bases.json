@@ -1,0 +1,1103 @@
+{
+ "_note": "DRAFT. v0.20.3 Enemy bases. Gameplay is data; tools/build_world.py finds each base a free spot near `near` and writes its building. Bases tied to `rescues` are the camps those hostages are held in. Names, prizes and numbers are proposed.",
+ "kinds": {
+  "bandit": {
+   "name": "Bandits",
+   "enemy": "bandit",
+   "blurb": "Roadside thieves. They pick your pockets as they hit, so keep your purse light.",
+   "respawn": 4,
+   "mark": "#8a3a2a"
+  },
+  "ninja": {
+   "name": "Ninjas",
+   "enemy": "ninja",
+   "blurb": "Quick and quiet. Few of them, but each one hits hard.",
+   "respawn": 6,
+   "mark": "#2a2a3a"
+  },
+  "hireling": {
+   "name": "House hirelings",
+   "enemy": "hireling",
+   "blurb": "Hired by Aldermark's noble houses. They are paid by the day and break when the odds turn.",
+   "respawn": 5,
+   "mark": "#4a5a8a"
+  },
+  "rebel": {
+   "name": "Rebels",
+   "enemy": "rebel",
+   "blurb": "Raiders with a grudge against the nobles. They fight harder than hirelings and are watching the road.",
+   "respawn": 5,
+   "mark": "#3a6a4a"
+  },
+  "cossack": {
+   "name": "Cossack riders",
+   "enemy": "cossack",
+   "blurb": "Nobles' hired riders. Their leaders would rather trade than fight, so peace can be bought.",
+   "respawn": 5,
+   "mark": "#a82a2a"
+  },
+  "viking": {
+   "name": "Viking reavers",
+   "enemy": "viking",
+   "blurb": "Raiders from over the water. Every time they are beaten, more come, so clear them often.",
+   "respawn": 2,
+   "mark": "#6a5a3a"
+  }
+ },
+ "flanks": [
+  {
+   "id": "eastern_downs",
+   "name": "The Eastern Downs",
+   "kingdom": "k1",
+   "rect": [
+    158,
+    182,
+    190,
+    274
+   ],
+   "from": "The Marches east road and Kingsreach east gate",
+   "paths": [
+    [
+     149,
+     204,
+     160,
+     205
+    ],
+    [
+     150,
+     252,
+     160,
+     253
+    ]
+   ]
+  },
+  {
+   "id": "western_fells",
+   "name": "The Western Fells",
+   "kingdom": "k1",
+   "rect": [
+    10,
+    182,
+    54,
+    274
+   ],
+   "from": "The Marches west road and Kingsreach west gate",
+   "paths": [
+    [
+     54,
+     204,
+     60,
+     205
+    ],
+    [
+     54,
+     252,
+     66,
+     253
+    ]
+   ]
+  },
+  {
+   "id": "eastern_heath",
+   "name": "The Eastern Heath",
+   "kingdom": "applewick",
+   "rect": [
+    152,
+    292,
+    190,
+    336
+   ],
+   "from": "Applewick, the east meadow",
+   "paths": [
+    [
+     146,
+     311,
+     154,
+     312
+    ]
+   ]
+  },
+  {
+   "id": "western_steppe",
+   "name": "The Western Steppe",
+   "kingdom": "applewick",
+   "rect": [
+    10,
+    292,
+    54,
+    336
+   ],
+   "from": "Applewick, the west woods",
+   "paths": [
+    [
+     54,
+     318,
+     62,
+     319
+    ]
+   ]
+  },
+  {
+   "id": "sunscar_ridge",
+   "name": "Sunscar Ridge",
+   "kingdom": "k2",
+   "rect": [
+    152,
+    384,
+    190,
+    424
+   ],
+   "from": "Lyceria, the east edge",
+   "paths": [
+    [
+     146,
+     410,
+     154,
+     411
+    ]
+   ]
+  },
+  {
+   "id": "dustwind_plain",
+   "name": "Dustwind Plain",
+   "kingdom": "k2",
+   "rect": [
+    10,
+    396,
+    54,
+    436
+   ],
+   "from": "Lyceria, the west edge",
+   "paths": [
+    [
+     54,
+     430,
+     62,
+     431
+    ]
+   ]
+  }
+ ],
+ "bases": [
+  {
+   "id": "vale_roadside",
+   "name": "Roadside Bandit Camp",
+   "kind": "bandit",
+   "kingdom": "frontier",
+   "region": "Emberwell Vale",
+   "near": [64, 40],
+   "size": [
+    6,
+    4
+   ],
+   "look": "lodge",
+   "roof": "#6a4a2c",
+   "power": 1.0,
+   "garrison": [
+    {
+     "enemy": "bandit",
+     "n": 3
+    }
+   ],
+   "prize": {
+    "gold": 70,
+    "items": {
+     "trade_goods": 1
+    },
+    "standing": {
+     "folk": 1
+    }
+   },
+   "bounty": 40,
+   "rescues": [
+    "millers_apprentice"
+   ],
+   "rumor": "A rough camp of lean-tos and a stolen cart stands east of the vale, off the south road. Bandits wait outside it all day.",
+   "tell": [
+    "tavern",
+    "saltby_tavern",
+    "cairn_inn"
+   ],
+   "board": [
+    "tavern",
+    "saltby_tavern",
+    "cairn_yard"
+   ]
+  },
+  {
+   "id": "saltby_shadow_lodge",
+   "name": "Shadow Lodge",
+   "kind": "ninja",
+   "kingdom": "frontier",
+   "region": "The Saltby Road",
+   "near": [
+    110,
+    41
+   ],
+   "size": [
+    6,
+    4
+   ],
+   "look": "pagoda",
+   "roof": "#2a2a3a",
+   "power": 1.0,
+   "garrison": [
+    {
+     "enemy": "ninja",
+     "n": 3
+    }
+   ],
+   "prize": {
+    "gold": 140,
+    "items": {
+     "whetstone": 2
+    },
+    "standing": {
+     "folk": 1
+    }
+   },
+   "bounty": 60,
+   "rescues": [
+    "inkwell_scribe",
+    "saltby_navigator"
+   ],
+   "rumor": "Travelers on the Saltby road talk about a dark lodge with curved roofs, where hooded men stand very still outside.",
+   "tell": [
+    "saltby_tavern",
+    "harborwatch",
+    "marisol_inn",
+    "tavern"
+   ],
+   "board": [
+    "saltby_tavern",
+    "harborwatch"
+   ]
+  },
+  {
+   "id": "marches_hirehall",
+   "name": "Hartfield Hire Hall",
+   "kind": "hireling",
+   "kingdom": "k1",
+   "region": "The Western Fells",
+   "near": [
+    30,
+    196
+   ],
+   "size": [
+    7,
+    4
+   ],
+   "look": "fort",
+   "roof": "#5a6a9a",
+   "power": 1.0,
+   "garrison": [
+    {
+     "enemy": "hireling",
+     "n": 3
+    },
+    {
+     "enemy": "bandit",
+     "n": 1
+    }
+   ],
+   "prize": {
+    "gold": 110,
+    "items": {
+     "wine": 1
+    },
+    "standing": {
+     "folk": 2
+    }
+   },
+   "bounty": 50,
+   "rescues": [
+    "thessaly_ravelle"
+   ],
+   "rumor": "A noble house keeps a hire hall in the Marches, and the men outside it are not there for the view.",
+   "tell": [
+    "gateway_inn",
+    "dunmore_inn",
+    "kingsreach_inn"
+   ],
+   "board": [
+    "gateway_inn",
+    "dunmore_inn"
+   ],
+   "flank": "western_fells"
+  },
+  {
+   "id": "ashcombe_post",
+   "name": "Ashcombe Guard Post",
+   "kind": "hireling",
+   "kingdom": "k1",
+   "region": "The Eastern Downs",
+   "near": [
+    168,
+    196
+   ],
+   "size": [
+    6,
+    4
+   ],
+   "look": "fort",
+   "roof": "#6a5a8a",
+   "power": 1.0,
+   "garrison": [
+    {
+     "enemy": "hireling",
+     "n": 3
+    }
+   ],
+   "prize": {
+    "gold": 120,
+    "items": {
+     "cheese": 2
+    },
+    "standing": {
+     "folk": 2
+    }
+   },
+   "bounty": 50,
+   "rescues": [
+    "greywater_cook",
+    "fort_smith"
+   ],
+   "rumor": "Hired guards hold a timber post in the Ashcombe fields. They say it is for the harvest. The harvest says otherwise.",
+   "tell": [
+    "dunmore_inn",
+    "kingsreach_inn",
+    "gateway_inn"
+   ],
+   "board": [
+    "dunmore_inn",
+    "kingsreach_market"
+   ],
+   "flank": "eastern_downs"
+  },
+  {
+   "id": "ford_post",
+   "name": "Carter's Ford Post",
+   "kind": "hireling",
+   "kingdom": "k1",
+   "region": "The Western Fells",
+   "near": [
+    30,
+    240
+   ],
+   "size": [
+    6,
+    4
+   ],
+   "look": "fort",
+   "roof": "#7a5a6a",
+   "power": 1.0,
+   "garrison": [
+    {
+     "enemy": "hireling",
+     "n": 3
+    }
+   ],
+   "prize": {
+    "gold": 115,
+    "items": {
+     "trade_goods": 1
+    },
+    "standing": {
+     "folk": 2
+    }
+   },
+   "bounty": 50,
+   "rescues": [
+    "carter_caravan"
+   ],
+   "rumor": "A hired post sits by the north ford outside Kingsreach, stopping caravans for a toll nobody voted for.",
+   "tell": [
+    "kingsreach_inn",
+    "dunmore_inn"
+   ],
+   "board": [
+    "kingsreach_market",
+    "dunmore_inn"
+   ],
+   "flank": "western_fells"
+  },
+  {
+   "id": "downs_highwaymen",
+   "name": "Highwayman's Rest",
+   "kind": "bandit",
+   "kingdom": "k1",
+   "region": "The Eastern Downs",
+   "near": [
+    172,
+    254
+   ],
+   "size": [
+    7,
+    4
+   ],
+   "look": "lodge",
+   "roof": "#7a4a2a",
+   "power": 1.3,
+   "garrison": [
+    {
+     "enemy": "bandit",
+     "n": 4
+    }
+   ],
+   "prize": {
+    "gold": 260,
+    "items": {
+     "trade_goods": 2,
+     "hide": 2
+    },
+    "standing": {
+     "k1": 3
+    }
+   },
+   "bounty": 120,
+   "rescues": [],
+   "rumor": "A track leaves Kingsreach to the east, into the downs. Highwaymen built a rest there and stripped the road of travelers.",
+   "tell": [
+    "kingsreach_inn",
+    "dunmore_inn",
+    "gateway_inn"
+   ],
+   "board": [
+    "kingsreach_market",
+    "dunmore_inn"
+   ],
+   "flank": "eastern_downs"
+  },
+  {
+   "id": "fells_rebel_tower",
+   "name": "Fells Watchtower",
+   "kind": "rebel",
+   "kingdom": "k1",
+   "region": "The Western Fells",
+   "near": [
+    30,
+    262
+   ],
+   "size": [
+    5,
+    5
+   ],
+   "look": "tower",
+   "roof": "#3a6a4a",
+   "power": 1.3,
+   "garrison": [
+    {
+     "enemy": "rebel",
+     "n": 4
+    }
+   ],
+   "prize": {
+    "gold": 300,
+    "items": {
+     "iron_bar": 2,
+     "nails": 3
+    },
+    "standing": {
+     "k1": 4
+    }
+   },
+   "bounty": 150,
+   "rescues": [],
+   "rumor": "Rebels with a grudge hold a stone watchtower in the fells west of Kingsreach. The nobles want it taken.",
+   "tell": [
+    "kingsreach_inn",
+    "dunmore_inn",
+    "windfall_inn"
+   ],
+   "board": [
+    "kingsreach_market",
+    "windfall_inn"
+   ],
+   "flank": "western_fells"
+  },
+  {
+   "id": "harrow_lodge",
+   "name": "Harrow Bandit Lodge",
+   "kind": "bandit",
+   "kingdom": "frontier",
+   "region": "The Eastern Heath",
+   "near": [
+    162,
+    300
+   ],
+   "size": [
+    7,
+    4
+   ],
+   "look": "lodge",
+   "roof": "#6a3a2a",
+   "power": 1.0,
+   "garrison": [
+    {
+     "enemy": "bandit",
+     "n": 3
+    }
+   ],
+   "prize": {
+    "gold": 100,
+    "items": {
+     "hide": 2,
+     "trade_goods": 1
+    },
+    "standing": {
+     "k1": 2
+    }
+   },
+   "bounty": 70,
+   "rescues": [
+    "harrow_wick",
+    "harrow_nell"
+   ],
+   "rumor": "A bandit lodge stands in the east meadow of the Orchard Road, with its own fire and its own flag, and men posted at the door.",
+   "tell": [
+    "windfall_inn",
+    "kingsreach_inn"
+   ],
+   "board": [
+    "windfall_inn"
+   ],
+   "flank": "eastern_heath"
+  },
+  {
+   "id": "apple_fort_rebels",
+   "name": "Apple Fort",
+   "kind": "rebel",
+   "kingdom": "k1",
+   "region": "The Eastern Heath",
+   "near": [
+    174,
+    312
+   ],
+   "size": [
+    6,
+    5
+   ],
+   "look": "tower",
+   "roof": "#3a5a7a",
+   "power": 1.0,
+   "garrison": [
+    {
+     "enemy": "rebel",
+     "n": 4
+    }
+   ],
+   "prize": {
+    "gold": 160,
+    "items": {
+     "iron_bar": 1
+    },
+    "standing": {
+     "k1": 2
+    }
+   },
+   "bounty": 90,
+   "rescues": [
+    "rebel_princess"
+   ],
+   "rumor": "Rebels hold a little fort behind the east orchard. They keep a hostage there and a lookout on the wall.",
+   "tell": [
+    "windfall_inn",
+    "kingsreach_inn"
+   ],
+   "board": [
+    "windfall_inn"
+   ],
+   "flank": "eastern_heath"
+  },
+  {
+   "id": "red_camp",
+   "name": "Cossack Camp",
+   "kind": "cossack",
+   "kingdom": "k1",
+   "region": "The Western Steppe",
+   "near": [
+    24,
+    300
+   ],
+   "size": [
+    7,
+    4
+   ],
+   "look": "redhall",
+   "roof": "#a82a2a",
+   "power": 1.0,
+   "garrison": [
+    {
+     "enemy": "cossack",
+     "n": 3
+    }
+   ],
+   "prize": {
+    "gold": 130,
+    "items": {
+     "horseshoe": 2
+    },
+    "standing": {
+     "folk": 2
+    }
+   },
+   "bounty": 80,
+   "rescues": [
+    "cossack_ilvara",
+    "cossack_kaelith"
+   ],
+   "rumor": "Cossack riders camp in red tents south of Applewick. Their leader says he does not like fighting and prefers a purse.",
+   "tell": [
+    "windfall_inn",
+    "kingsreach_inn"
+   ],
+   "board": [
+    "windfall_inn"
+   ],
+   "flank": "western_steppe"
+  },
+  {
+   "id": "viking_camp",
+   "name": "Viking Camp",
+   "kind": "viking",
+   "kingdom": "k1",
+   "region": "The Western Steppe",
+   "near": [
+    22,
+    316
+   ],
+   "size": [
+    7,
+    4
+   ],
+   "look": "longhouse",
+   "roof": "#6a4a2a",
+   "power": 1.0,
+   "garrison": [
+    {
+     "enemy": "viking",
+     "n": 4
+    }
+   ],
+   "prize": {
+    "gold": 160,
+    "items": {
+     "iron_bar": 2,
+     "mead": 1
+    },
+    "standing": {
+     "k1": 2
+    }
+   },
+   "bounty": 100,
+   "rescues": [
+    "viking_smith"
+   ],
+   "rumor": "Vikings dragged a longboat up from the water and built a longhouse south of the town. They will not leave and they will not talk.",
+   "tell": [
+    "windfall_inn",
+    "kingsreach_inn"
+   ],
+   "board": [
+    "windfall_inn"
+   ],
+   "respawn": 2,
+   "flank": "western_steppe"
+  },
+  {
+   "id": "heath_reaver_hall",
+   "name": "Reaver Hall",
+   "kind": "viking",
+   "kingdom": "k1",
+   "region": "The Eastern Heath",
+   "near": [
+    170,
+    326
+   ],
+   "size": [
+    8,
+    5
+   ],
+   "look": "longhouse",
+   "roof": "#7a4a2a",
+   "power": 1.3,
+   "garrison": [
+    {
+     "enemy": "viking",
+     "n": 5
+    }
+   ],
+   "prize": {
+    "gold": 340,
+    "items": {
+     "iron_bar": 3,
+     "mead": 2
+    },
+    "standing": {
+     "k1": 4
+    }
+   },
+   "bounty": 170,
+   "rescues": [],
+   "rumor": "A second longhouse stands in the heath beyond the east meadow, bigger than the first. More come every time.",
+   "tell": [
+    "windfall_inn",
+    "kingsreach_inn",
+    "lamplit_cup"
+   ],
+   "board": [
+    "windfall_inn",
+    "lamplit_cup"
+   ],
+   "respawn": 2,
+   "flank": "eastern_heath"
+  },
+  {
+   "id": "steppe_rider_camp",
+   "name": "Rider Camp",
+   "kind": "cossack",
+   "kingdom": "k1",
+   "region": "The Western Steppe",
+   "near": [
+    38,
+    328
+   ],
+   "size": [
+    7,
+    4
+   ],
+   "look": "redhall",
+   "roof": "#982a2a",
+   "power": 1.3,
+   "garrison": [
+    {
+     "enemy": "cossack",
+     "n": 4
+    }
+   ],
+   "prize": {
+    "gold": 320,
+    "items": {
+     "horseshoe": 3,
+     "wine": 2
+    },
+    "standing": {
+     "folk": 3,
+     "k1": 2
+    }
+   },
+   "bounty": 160,
+   "rescues": [],
+   "rumor": "Riders from the western steppe camp beyond the orchard woods and run off anyone who asks the way.",
+   "tell": [
+    "windfall_inn",
+    "kingsreach_inn",
+    "lamplit_cup"
+   ],
+   "board": [
+    "windfall_inn",
+    "lamplit_cup"
+   ],
+   "flank": "western_steppe"
+  },
+  {
+   "id": "ninja_keep_gate",
+   "name": "Ninja Keep Barracks",
+   "kind": "ninja",
+   "kingdom": "k2",
+   "region": "Lyceria, the east edge",
+   "near": [
+    139,
+    388
+   ],
+   "size": [
+    5,
+    5
+   ],
+   "look": "pagoda",
+   "roof": "#1a1a28",
+   "power": 1.2,
+   "garrison": [
+    {
+     "enemy": "ninja",
+     "n": 4
+    }
+   ],
+   "prize": {
+    "gold": 240,
+    "items": {
+     "whetstone": 3
+    },
+    "standing": {
+     "k2": 2
+    }
+   },
+   "bounty": 140,
+   "rescues": [
+    "ninja_tamsin_verrill",
+    "ninja_oriel_bashir",
+    "ninja_bao_tran"
+   ],
+   "rumor": "Black-timbered barracks stand under the ninja keep on Lyceria's east edge, and the ninjas outside never seem to blink.",
+   "tell": [
+    "lamplit_cup"
+   ],
+   "board": [
+    "lamplit_cup"
+   ],
+   "bounds": [
+    60,
+    344,
+    148,
+    437
+   ]
+  },
+  {
+   "id": "ninja_temple_gate",
+   "name": "Ninja Temple Guard Hall",
+   "kind": "ninja",
+   "kingdom": "k2",
+   "region": "Lyceria, the east edge",
+   "near": [
+    140,
+    403
+   ],
+   "size": [
+    5,
+    5
+   ],
+   "look": "pagoda",
+   "roof": "#1a1a28",
+   "power": 1.2,
+   "garrison": [
+    {
+     "enemy": "ninja",
+     "n": 4
+    }
+   ],
+   "prize": {
+    "gold": 240,
+    "items": {
+     "whetstone": 3
+    },
+    "standing": {
+     "k2": 2
+    }
+   },
+   "bounty": 140,
+   "rescues": [
+    "ninja_jamal_okoro",
+    "ninja_hana_mori",
+    "ninja_dev_rao"
+   ],
+   "rumor": "A guard hall sits in front of the old ninja temple. The ones who went inside to listen to the songs have not come out.",
+   "tell": [
+    "lamplit_cup"
+   ],
+   "board": [
+    "lamplit_cup"
+   ],
+   "bounds": [
+    60,
+    344,
+    148,
+    437
+   ]
+  },
+  {
+   "id": "lion_hold",
+   "name": "Lion Stronghold Gatehouse",
+   "kind": "bandit",
+   "kingdom": "k2",
+   "region": "Lyceria, the south-east",
+   "near": [
+    112,
+    424
+   ],
+   "size": [
+    7,
+    4
+   ],
+   "look": "lodge",
+   "roof": "#8a5a2a",
+   "power": 1.1,
+   "garrison": [
+    {
+     "enemy": "bandit",
+     "n": 5
+    }
+   ],
+   "prize": {
+    "gold": 220,
+    "items": {
+     "trade_goods": 2,
+     "wine": 1
+    },
+    "standing": {
+     "k2": 2
+    }
+   },
+   "bounty": 130,
+   "rescues": [
+    "lyceria_kwame_asante",
+    "lyceria_soraya_vance",
+    "lyceria_tomas_brandt"
+   ],
+   "rumor": "Bandits keep a stronghold in the south-east of Lyceria, with lion banners and a lot of stolen goods.",
+   "tell": [
+    "lamplit_cup"
+   ],
+   "board": [
+    "lamplit_cup"
+   ],
+   "bounds": [
+    60,
+    344,
+    148,
+    437
+   ]
+  },
+  {
+   "id": "tiger_hall",
+   "name": "Tiger Mansion Stables",
+   "kind": "cossack",
+   "kingdom": "k2",
+   "region": "Lyceria, the far west",
+   "near": [
+    76,
+    408
+   ],
+   "size": [
+    7,
+    4
+   ],
+   "look": "redhall",
+   "roof": "#b0502a",
+   "power": 1.1,
+   "garrison": [
+    {
+     "enemy": "cossack",
+     "n": 5
+    }
+   ],
+   "prize": {
+    "gold": 230,
+    "items": {
+     "horseshoe": 2,
+     "hide": 2
+    },
+    "standing": {
+     "k2": 2
+    }
+   },
+   "bounty": 130,
+   "rescues": [
+    "lyceria_yusuf_adeyemi",
+    "lyceria_calista_dray",
+    "lyceria_ravi_menon"
+   ],
+   "rumor": "Cossacks hold a striped-roof hall on the far west edge of Lyceria. They like horses and hate being asked.",
+   "tell": [
+    "lamplit_cup"
+   ],
+   "board": [
+    "lamplit_cup"
+   ],
+   "bounds": [
+    60,
+    344,
+    148,
+    437
+   ]
+  },
+  {
+   "id": "sunscar_ninja_ridge",
+   "name": "Sunscar Ridge Dojo",
+   "kind": "ninja",
+   "kingdom": "k2",
+   "region": "Sunscar Ridge",
+   "near": [
+    172,
+    402
+   ],
+   "size": [
+    6,
+    5
+   ],
+   "look": "pagoda",
+   "roof": "#2a1a3a",
+   "power": 1.3,
+   "garrison": [
+    {
+     "enemy": "ninja",
+     "n": 5
+    }
+   ],
+   "prize": {
+    "gold": 420,
+    "items": {
+     "whetstone": 3,
+     "buzzstone": 2
+    },
+    "standing": {
+     "k2": 4
+    }
+   },
+   "bounty": 220,
+   "rescues": [],
+   "rumor": "A path leaves Lyceria's east edge for a high, sun-baked ridge. A dojo sits on it, and the people who went to look came back quiet.",
+   "tell": [
+    "lamplit_cup"
+   ],
+   "board": [
+    "lamplit_cup"
+   ],
+   "flank": "sunscar_ridge"
+  },
+  {
+   "id": "dustwind_den",
+   "name": "Dustwind Bandit Den",
+   "kind": "bandit",
+   "kingdom": "k2",
+   "region": "Dustwind Plain",
+   "near": [
+    30,
+    414
+   ],
+   "size": [
+    7,
+    4
+   ],
+   "look": "lodge",
+   "roof": "#7a4a2a",
+   "power": 1.3,
+   "garrison": [
+    {
+     "enemy": "bandit",
+     "n": 6
+    }
+   ],
+   "prize": {
+    "gold": 400,
+    "items": {
+     "trade_goods": 3,
+     "hide": 3
+    },
+    "standing": {
+     "k2": 4
+    }
+   },
+   "bounty": 200,
+   "rescues": [],
+   "rumor": "The Dustwind Plain, west of Lyceria, belongs to bandits now. They built a den out of wagons and called it a keep.",
+   "tell": [
+    "lamplit_cup"
+   ],
+   "board": [
+    "lamplit_cup"
+   ],
+   "flank": "dustwind_plain"
+  }
+ ],
+ "guildBonus": 0.1
+}

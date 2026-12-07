@@ -1055,6 +1055,228 @@
      ]
     }
    }
+  },
+  {
+   "id": "valeria",
+   "role": "combat",
+   "roleLabel": "Silver Edge sword combat",
+   "guild": "silveredge",
+   "weapon": "sword",
+   "hit": 3,
+   "everyMs": 1200,
+   "join": "A sword is a conversation. Let us go and have a few.",
+   "guildNudge": "Sign the Silver Edge book in Kingsreach, and I will fight beside you. No trial, just the dues.",
+   "advice": [],
+   "buffName": "Silver Edge Bond",
+   "buffText": "she keeps your guard up; fights go a little easier",
+   "talk": {
+    "join": [
+     "Footwork first. Everything else is decoration.",
+     "I have beaten every knight of the Oath in a duel. They know. They have not forgiven it.",
+     "Do not show the blade off. Use it.",
+     "A good duel ends before anyone gets angry.",
+     "I stand behind the Silver Edge. I stand in front of you.",
+     "If a sword feels heavy, you are holding it wrong. Or fighting the wrong person.",
+     "Every blade has a weakness. Usually it is the person holding it.",
+     "The Silver Edge teaches patience first. Speed is what patience becomes."
+    ],
+    "kinship": [
+     "You listen to correction. That is rarer than talent.",
+     "You trained without being asked. I noticed.",
+     "Come by the school sometime. Odette will let you spar.",
+     "A friend who tells me my guard is low is worth ten who flatter me."
+    ],
+    "romance": [
+     "I do not duel my friends. I make an exception for this feeling.",
+     "I have lost one duel in my life. I was smiling when I did.",
+     "You fight with your whole heart. It frightens me and I like it.",
+     "Stand beside me at dawn. The light is good for a blade and for a promise.",
+     "Do not tell the Oath I said this, but I am glad you were knighted.",
+     "If you ask me to stay, I will not make you ask twice."
+    ],
+    "later": {
+     "any": [
+      "Footwork first.",
+      "Breathe out as you step in."
+     ],
+     "kinship": [
+      "A student who becomes a friend is a good trade."
+     ],
+     "romance": [
+      "Stay close. The blade is not the only thing I guard."
+     ]
+    }
+   }
+  },
+  {
+   "id": "odessa_moreau",
+   "role": "combat",
+   "roleLabel": "Quiet Knife dagger combat",
+   "guild": "quietknives",
+   "weapon": "dagger",
+   "hit": 2,
+   "everyMs": 1000,
+   "join": "Please walk a little ahead of me. I prefer to be unnoticed.",
+   "guildNudge": "Put your name in the Quiet Knives book at the Quiet Door in Port Marisol and I will walk with you. Quietly.",
+   "advice": [],
+   "buffName": "Quiet Knives Bond",
+   "buffText": "she strikes fast and keeps to the shadows",
+   "talk": {
+    "join": [
+     "Please do not announce me.",
+     "Bodyguard, duelist, friend. I will not discuss the fourth word people use.",
+     "Lyceria has bound stewards now. We do not take that work.",
+     "I count exits when I enter a room. You should too.",
+     "A quiet knife is a patient knife.",
+     "Port Marisol smells of salt and secrets. I prefer the second.",
+     "Doors are for those who want to be seen. I use windows.",
+     "If someone offers us coin to ask no questions, we ask them one anyway."
+    ],
+    "kinship": [
+     "You do not ask what I do at night. Thank you.",
+     "You trust me with your back. That is not a small thing.",
+     "I walk a little behind you on purpose. It is not a secret, only a courtesy.",
+     "Thank you for never asking about the night work."
+    ],
+    "romance": [
+     "I have put my knives down for you. Mention it to nobody.",
+     "I have put my knives away for you twice. Mention it to nobody.",
+     "Stay in the lamplight with me. Quiet people deserve a warm place.",
+     "I have been called many things. Yours is the first I wanted to keep.",
+     "The Quiet Knives do not fall in love. We simply stop leaving.",
+     "If I take your hand, do not announce it."
+    ],
+    "later": {
+     "any": [
+      "Quiet. Someone is listening.",
+      "The tide is out, and so are the rumors."
+     ],
+     "kinship": [
+      "You are good company in a quiet room."
+     ],
+     "romance": [
+      "Stay in the lamplight with me."
+     ]
+    }
+   }
+  },
+  {
+   "id": "saffi_morad",
+   "role": "advice",
+   "roleLabel": "Lantern Exchange trade advice",
+   "guild": "lantern_exchange",
+   "join": "Everything has a price. Mine is a good tip at the right moment.",
+   "guildNudge": "Join the Lantern Exchange in Lyceria, dues paid, and I will quote you prices wherever we go.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "lyceria",
+     "text": "The spice market is busiest at dusk. Sell there, not at the gate."
+    },
+    {
+     "on": "night",
+     "text": "Prices drop with the lamps. Do not haggle in the dark."
+    }
+   ],
+   "buffName": "Lantern Seal",
+   "buffText": "she reads the market and tips you off about prices",
+   "talk": {
+    "join": [
+     "Value is what someone else will pay. Never tell them your number first.",
+     "The lantern seal opens any market, but a smile opens the cash box.",
+     "I can quote the weather. I do not recommend it.",
+     "Never take the first price. Never refuse the second.",
+     "I have sold lanterns to three kings and a ghost. The ghost paid best.",
+     "Every stall in Lyceria knows my face. Half of them owe me.",
+     "A good merchant is a good listener who looks bored.",
+     "The Exchange sets prices. I set the mood."
+    ],
+    "kinship": [
+     "You pay your debts early. That is rare.",
+     "You pay in full and on time. I may weep.",
+     "Ask me for a tip, any tip. Friends get the early price.",
+     "You carry your own pack. I respect that more than a full purse."
+    ],
+    "romance": [
+     "I have never discounted anything. I will for you.",
+     "I have quoted every kind of value except the one I feel for you.",
+     "You are the only person who makes me lose track of the ledger.",
+     "I would trade a whole market for one quiet evening with you.",
+     "A smile from you is worth more than the seal over my door.",
+     "I never discount. I am making an exception, loudly."
+    ],
+    "later": {
+     "any": [
+      "Prices move with rumor.",
+      "Buy quiet, sell loud."
+     ],
+     "kinship": [
+      "A friend is the best ledger entry."
+     ],
+     "romance": [
+      "Keep your coin. I will take your time."
+     ]
+    }
+   }
+  },
+  {
+   "id": "gwen_barleycote",
+   "role": "advice",
+   "roleLabel": "Brewers' Hall brewing advice",
+   "guild": "brewers_hall",
+   "join": "Patience is an ingredient. I will bring a barrel of it.",
+   "guildNudge": "Join the Brewers' Hall in Emberwell and I will ride out with you. Bring dues and a thirst for learning.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "emberwell",
+     "text": "Your brewery runs on clean barrels. Rinse before you fill."
+    },
+    {
+     "on": "night",
+     "text": "A brew left uncovered at night picks up a lot of opinions."
+    }
+   ],
+   "buffName": "Brewers' Bond",
+   "buffText": "she sharpens your brewing with trade tips",
+   "talk": {
+    "join": [
+     "Every licensed tavern buys through the hall. Be good and they buy through you.",
+     "Barley, water, time. The rest is a rumor.",
+     "A brewer who rushes pours vinegar.",
+     "A cup is a conversation if you let it sit.",
+     "Good ale has patience in it. So do good friends.",
+     "The hall keeps a barrel for every tavern in the kingdom. I know them by name.",
+     "Do not trust a brewer who has never made a bad batch.",
+     "Emberwell was my first mash tun, and my first mistake. I learned fast."
+    ],
+    "kinship": [
+     "You ask good questions. Most people only ask for a cup.",
+     "You taste before you judge. Rare in a customer.",
+     "You listen when I rattle on about hops. That is a kindness.",
+     "Come back to the hall anytime. There is always a stool for you."
+    ],
+    "romance": [
+     "I would share my best barrel with you. That is the whole speech.",
+     "I would brew you a barrel with your name on the lid.",
+     "You make the hall feel warmer. I thought that was the fire.",
+     "Sit by me. The barley can wait.",
+     "I have measured every grain I own. I never measured this.",
+     "Stay a while. The best things are not rushed."
+    ],
+    "later": {
+     "any": [
+      "Time is the cheapest ingredient.",
+      "Taste it before you sell it."
+     ],
+     "kinship": [
+      "A friend is the best second opinion."
+     ],
+     "romance": [
+      "The hall feels warmer with you in it."
+     ]
+    }
+   }
   }
  ],
  "dance": {
