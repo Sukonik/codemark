@@ -153,7 +153,8 @@
   "bribe": 800,
   "flag": "cossackPeace",
   "wait": [
-   "Ataman Ilya Voronin: Free the ladies the riders took, and bring me both of them home. Then we can talk about peace."
+   "Ataman Ilya Voronin: The captives? Not my concern, friend. The riders do as the nobles pay them, and I count the coin. I like a quiet road and a heavy purse.",
+   "Ataman Ilya Voronin: If you finish whatever business you have with those camps, come back and find me. I would enjoy a talk then. Bring a little patience and a lot of gold."
   ],
   "intro": [
    "Ataman Ilya Voronin: You freed my guests, or my guests' captives, depending on who is telling it. Either way, my riders are tired of fighting you.",

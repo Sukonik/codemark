@@ -3,7 +3,7 @@ import * as G from './state.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, registerActor, registerMob, registerAnimal } from './v6people.js';
 import { UI, setAction, toast, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
-import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makePerson, makeBuilding, makeCamp, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
+import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makePerson, makeBuilding, makeBase, makeCamp, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
 import * as C from './controls.js';
@@ -31,7 +31,7 @@ export class WorldScene extends Phaser.Scene {
     D.npcs.npcs.forEach(n => makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }));
     G.weaponsOfTier('ok').forEach(w => makeWeapon(this, w));
     makeCamp(this, W.tents || []);
-    W.buildings.forEach(b => makeBuilding(this, b));
+    W.buildings.forEach(b => b.kind === 'base' ? makeBase(this, b, G.baseKind(b.base)) : makeBuilding(this, b));
 
     // terrain
     const data = W.rows.map(r => [...r].map(ch => TILE_INDEX[ch] ?? 0));
@@ -506,11 +506,30 @@ export class WorldScene extends Phaser.Scene {
       const st = G.rescueState(r.id), camp = !!r.camp && st?.state === 'done';   // v0.18.7: a viking camp never empties
       if (!st || (!camp && (st.state !== 'active' || !G.captorsLeft(r.id)))) continue;
       const [sx, sy] = r.site; if (Math.hypot(S.pos.x / T - sx, S.pos.y / T - sy) > 26) continue;
-      const alive = this.slimes.filter(m => m.sp?.rescue === r.id && !m.leaving).length, left = camp ? G.captorTotal(r.id) : G.captorsLeft(r.id);
+      const alive = this.slimes.filter(m => (m.sp?.rescue === r.id || (r.base && m.sp?.base === r.base)) && !m.leaving).length, left = camp ? G.captorTotal(r.id) : G.captorsLeft(r.id);
       if (alive >= left) continue;
       const order = r.captors.flatMap(c => Array(c.n).fill(c.enemy)), enemy = order[Math.min(order.length - 1, camp ? alive : (st.kills || 0) + alive)];
       this.trySpawn({ enemy, rect: [sx - 3, sy - 3, sx + 3, sy + 3], max: 99, rescue: r.id });
     }
+  }
+  spawnBaseGuards() {                                                     // v0.20.3: every enemy base keeps its garrison posted outside, whether or not a job is open
+    const S = G.S;
+    for (const b of G.BS().bases) {
+      const bl = G.baseBuilding(b.id); if (!bl) continue;
+      if (G.basePeace(b.id)) { for (const m of this.slimes) if (m.sp?.base === b.id) m.leaving = true; continue; }
+      if (!G.baseUp(b.id) || G.baseRescueRuns(b.id)) continue;
+      const [dx, dy] = bl.door; if (Math.hypot(S.pos.x / T - dx, S.pos.y / T - dy) > 28) continue;
+      const alive = this.slimes.filter(m => m.sp?.base === b.id && !m.leaving).length, left = G.baseLeft(b.id);
+      if (alive >= left) continue;
+      const order = b.garrison.flatMap(c => Array(c.n).fill(c.enemy));
+      for (let k = 0; k < left - alive; k++) this.trySpawn({ enemy: order[Math.min(order.length - 1, (S.bases?.[b.id]?.kills || 0) + alive + k)], rect: [dx - 4, dy + 1, dx + 4, dy + 4], max: 99, base: b.id, power: b.power || 1 });   // the whole garrison turns out together
+    }
+  }
+  scoutBase(id) {                                                         // the Scout action: what holds this place, and what it is worth
+    const b = G.baseDef(id), K = G.baseKind(id), st = G.baseStatus(id), left = G.baseLeft(id), P = b.prize || {};
+    const lines = [[b.name, `${K.name}. ${K.blurb}`]];
+    lines.push([b.name, st === 'cleared' ? `Nobody is posted here right now. They come back in about ${Math.max(1, G.baseRespawn(id) - (G.S.time.day - (G.S.bases[id].last || 0)))} days.` : G.basePeace(id) ? 'The riders have stood down. You made peace.' : `${left} ${left === 1 ? 'guard stands' : 'guards stand'} outside. Clear them for ${P.gold || 0} gold${Object.keys(P.items || {}).length ? ' and ' + Object.entries(P.items).map(([k, n]) => `${n} ${G.item(k)?.name || k}`).join(', ') : ''}${G.S.bases?.[id]?.clears ? ' (less after the first time)' : ''}.${b.bounty ? (G.S.bases?.[id]?.taken ? ` Your bounty adds ${b.bounty} gold.` : ` A bounty of ${b.bounty} gold is posted on boards and at inns.`) : ''}`]);
+    dialog(lines);
   }
   trySpawn(sp) {
     if (sp.sea) return this.trySeaSpawn(sp);
@@ -527,14 +546,14 @@ export class WorldScene extends Phaser.Scene {
       if (sp.near && !cave) { const a = Math.random() * 6.28, r = 220 + Math.random() * (sp.near - 220); x = S.pos.x + Math.cos(a) * r; y = S.pos.y + Math.sin(a) * r; if (x < x0 * T || x > (x1 + 1) * T || y < y0 * T || y > (y1 + 1) * T) continue; }   // jungle mobs appear near you, not across the map
       const far = Phaser.Math.Distance.Between(x, y, S.pos.x, S.pos.y);
       if (cfg.jungle && far > 1100) continue;
-      if (this.free(x, y, 10, 8) && far > (cave ? 60 : sp.enemy === 'slime' ? 220 : 120) && !G.townOfTile(Math.floor(x / T), Math.floor(y / T))) {
+      if (this.free(x, y, 10, 8) && far > (cave ? 60 : sp.enemy === 'slime' ? 220 : 120) && (sp.base || sp.rescue || !G.townOfTile(Math.floor(x / T), Math.floor(y / T)))) {   // v0.20.3: camps and bases sit inside named lands (the Orchard Road, Lyceria, the flanks), so their guards are exempt from the no-mobs-in-towns rule; this is why the old hostage camps never filled
         const key = cfg.sprite || (sp.enemy === 'troll' ? 'troll' : 'slime');
         let s, base = 1, v6 = null, face = 0;
         const mv = this.mobSprite(sp.enemy, x, y, key, 0.9); if (mv.v6) { s = mv.s.setAlpha(0); base = mv.base; v6 = mv.v6; face = mv.face; s.setScale(base); }
         else if (cfg.studio) { mv.s.destroy(); registerSprite(this, cfg.studio.key, cfg.studio.recipe); base = (cfg.studio.size || 42) / 96; s = this.add.sprite(x, y, cfg.studio.key, 'idle_0').setOrigin(0.5, 0.9).setScale(base).setAlpha(0); s.play(cfg.studio.key + ':idle'); }   // Sprite Studio art: animated, same collision and combat rules
         else { mv.s.destroy(); base = cfg.scale || 1; s = this.add.image(x, y, key).setOrigin(0.5, 0.9).setScale(base).setAlpha(0); }
         this.tweens.add({ targets: s, alpha: 1, duration: 500 });
-        this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, v6, face, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, base, hidden: !!cfg.ambush, packSide: Math.random() < 0.5 ? 1 : -1 });
+        this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, v6, face, hp: Math.round(cfg.hp * (sp.power || 1)), hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, base, hidden: !!cfg.ambush, packSide: Math.random() < 0.5 ? 1 : -1 });
         if (cfg.ambush) s.setAlpha(0.5);
         if (cfg.pack) for (let k = 0; k < 2 && n + 1 + k < sp.max; k++) {                              // hounds arrive in packs of three
           const px = x + (k ? 26 : -26), py = y + 10; if (!this.free(px, py, 10, 8)) continue;
@@ -548,7 +567,7 @@ export class WorldScene extends Phaser.Scene {
   updateSlimes(dt, time, delta) {
     const S = G.S;
     this.spawnAcc += delta;
-    if (this.spawnAcc > 6000) { this.spawnAcc = 0; for (const sp of G.D.world.spawns) this.trySpawn(sp); this.spawnRescueCaptors(); }
+    if (this.spawnAcc > 6000) { this.spawnAcc = 0; for (const sp of G.D.world.spawns) this.trySpawn(sp); this.spawnRescueCaptors(); this.spawnBaseGuards(); }
     for (let i = this.slimes.length - 1; i >= 0; i--) {
       const sl = this.slimes[i], cfg = sl.cfg, sp = sl.sp;
       const d = Phaser.Math.Distance.Between(sl.x, sl.y, S.pos.x, S.pos.y);
@@ -777,7 +796,8 @@ export class WorldScene extends Phaser.Scene {
     for (const c of this.caches) if (c.s.visible) consider({ kind: 'cache', ref: c, label: 'Search' }, dist(c.x * T + 16, c.y * T + 16), 46);
     for (const n of this.npcs) if (n.s.visible && !S.markbook.met[n.id] && dist(n.s.x, n.s.y) < 110) this.tip('stranger', 'Someone new. Walk right up to them to say hello.');
     if (!best) dungeonTargets(this, consider, dist);
-    if (!best) for (const b of [...G.D.world.buildings, ...this.plotDoors]) consider({ kind: 'door', ref: b, label: 'Enter' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 38);
+    if (!best) for (const b of G.D.world.buildings) if (b.kind === 'base') consider({ kind: 'base', ref: b, label: 'Scout' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 56);
+    if (!best) for (const b of [...G.D.world.buildings.filter(x => x.kind !== 'base'), ...this.plotDoors]) consider({ kind: 'door', ref: b, label: 'Enter' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 38);
     if (!best) for (const d of G.D.land?.plots || []) consider({ kind: 'sign', ref: d, label: 'Read' }, dist((d.rect[0]) * T + 16, (d.rect[1] + d.rect[3]) * T + 8), 40);
     if (!best) consider({ kind: 'shrine', label: 'Touch' }, dist(this.shrine.x, this.shrine.y + T + 8), 56);
     if (!best) for (const m of this.markShrines) consider({ kind: 'markshrine', ref: m, label: S.magic.known.includes(m.spell) ? 'Touch' : 'Learn' }, dist(m.x * T + T, (m.y + 2) * T + 8), 64);
@@ -817,6 +837,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'npc') return this.talk(t.ref);
     if (t.kind === 'shrine') return this.touchShrine();
     if (t.kind === 'markshrine') return this.touchMark(t.ref);
+    if (t.kind === 'base') return this.scoutBase(t.ref.base);
     if (t.kind === 'sign') { const L = G.plotSign(t.ref); return dialog([['Signpost', L[0]], ['', L.slice(1).join(' ')]]); }
     if (t.kind === 'water') return this.fish();
     if (t.kind === 'dock') return UI.handlers.onDock && UI.handlers.onDock(t.ref);
@@ -984,6 +1005,8 @@ export class WorldScene extends Phaser.Scene {
       this.tweens.add({ targets: sl.s, alpha: 0, scaleY: 0.2, duration: 220, onComplete: () => sl.s.destroy() });
       if (sl.covenant && this.time.now < sl.covenant) { const cv = G.covenantBind(sl.kind, sl.cfg); if (cv.ok) { toast(G.OR().covenant.bound.replace('{name}', cv.name), 'gold big'); } }   // v0.20.2: the Black Covenant
       G.noteMob(sl.kind, 'kills'); G.countWeaponKill(sl.by); if (sl.sp?.rescue) { G.rescueKill(sl.sp.rescue); if (G.rescueState(sl.sp.rescue)?.state === 'active' && !G.captorsLeft(sl.sp.rescue)) toast('The captors are down. Go and free the hostage.', 'gold big'); }
+      { const bid = sl.sp?.base || G.rescueDef(sl.sp?.rescue || '')?.base;   // v0.20.3: base guards and hostage captors are the same men
+        if (bid) { if (sl.sp?.base) for (const r of G.baseLinked(bid)) if (G.rescueState(r.id)?.state === 'active') { G.rescueKill(r.id); if (!G.captorsLeft(r.id)) toast('The captors are down. Go and free the hostage.', 'gold big'); } G.baseKill(bid); } }
       if (sl.pilfered) { S.gold += sl.pilfered; this.float(sl.x, sl.y - 58, `+${sl.pilfered} gold back`, '#ffd36a'); }
       if (sl.sp?.respawnMin) sl.sp.coolUntil = G.nowMin() + sl.sp.respawnMin;
       const k = S.stats.kills; k[sl.kind] = (k[sl.kind] || 0) + 1; if (cfg.like) k[cfg.like] = (k[cfg.like] || 0) + 1;   // orange slimes count as slimes too
@@ -1889,6 +1912,7 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S;
     if (type === 'land' || type === 'load') this.drawPlots();
     if (type === 'rescue') this.updateQuestNpcs();
+    if (type === 'bases' && info?.name) toast(`${info.name} cleared: ${info.gold + info.bounty} gold${Object.keys(info.items).length ? ' and ' + Object.entries(info.items).map(([k, n]) => `${n} ${G.item(k)?.name || k}`).join(', ') : ''}`, 'gold big');
     if (type === 'books' && info?.lines) {   // v0.20.1: one daily profit notification at dawn
       const e = info.lines.filter(l => l.kind !== 'wages'), top = e.slice(0, 3).map(l => `${l.name.replace(/^The /, '')} ${l.profit >= 0 ? '+' : ''}${l.profit}`).join(', ');
       toast(`Daily profits: ${info.net >= 0 ? '+' : ''}${info.net} gold (${top}${e.length > 3 ? `, +${e.length - 3} more` : ''}). Menu > Business has the books.`, 'gold big');

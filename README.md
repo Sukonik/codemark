@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.20.3 Quests, Kingdom Status, Enemy Bases and Rescues** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.20.3/) · [guide](#quests-kingdom-status-enemy-bases-and-rescues-v0203)) 2026-12-07. Quests and Status menus, enemy bases, quest boards.
+
 **v0.20.2 Black Magic** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.20.2/) · [guide](#black-magic-v0202)) 2026-12-07. Black Magic: three old arts from the BlackBeast Order.
 
 **v0.20.1 Business Menu, Updates and Dawn Notifications** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.20.1/) · [guide](#business-menu-updates-and-dawn-notifications-v0201)) 2026-12-07. Business Menu, daily profit books and a dawn notification.
@@ -161,7 +163,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.20.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.20.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.20.3** Quests, Kingdom Status, Enemy Bases and Rescues | 2026-12-07 | Quests and Status menus, 19 enemy bases with guards and prizes, quest boards and richer inn rumors. | [Play](https://sukonik.github.io/codemark/versions/v0.20.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.3/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.20.2** Black Magic | 2026-12-07 | Shadow Tether, Hollow Command and Black Covenant, stronger bound servants, merchant deals. | [Play](https://sukonik.github.io/codemark/versions/v0.20.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.2/m/) | [source](https://github.com/Sukonik/codemark/commit/07e0229) |
 | **v0.20.1** Business Menu, Updates and Dawn Notifications | 2026-12-07 | Business tab, daily profit notification, opening stock no longer shown as a loss. | [Play](https://sukonik.github.io/codemark/versions/v0.20.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.1/m/) | [source](https://github.com/Sukonik/codemark/commit/6280e81) |
 | **v0.20.0** The Black Beast Seal | 2026-12-07 | BlackBeast Order letter and hall, bound stewards and servants, Stewardship skill. | [Play](https://sukonik.github.io/codemark/versions/v0.20.0/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.0/m/) | [source](https://github.com/Sukonik/codemark/commit/7ffd1dd) |
@@ -824,11 +827,24 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Quests, Kingdom Status, Enemy Bases and Rescues (v0.20.3)
+
+Open Menu > Quests for what is in progress, available and done, with the quest log below, and Jobs and Bases for every base by kingdom. Open Menu > Status to see where you stand in each land and what each gate guard wants.
+
+Take a bounty at an inn (Rumors tab) or a quest board, then walk to the base. The Eastern Downs and Western Fells open off the Marches and Kingsreach roads, the Eastern Heath and Western Steppe off Applewick, and Sunscar Ridge and Dustwind Plain off Lyceria's edges. Use the action button at a base to Scout it. Clearing it pays gold and goods once, and a smaller gold prize each time it refills.
+
+All names, prizes and lore are DRAFT. Combat guilds are next in v0.20.3.1, then the story and followers in v0.20.3.2, and Break the Order moves to v0.20.4.
+
+<p align="center"><img src="docs/screenshots/v0.20.3/base-looks.jpg" alt="The six base looks" width="70%"></p>
+<p align="center"><img src="docs/screenshots/v0.20.3/desktop-quests.jpg" alt="Quests menu" width="60%"></p>
+<p align="center"><img src="docs/screenshots/v0.20.3/desktop-status.jpg" alt="Kingdom status" width="60%"></p>
+<p align="center"><img src="docs/screenshots/v0.20.3/phone-board.jpg" alt="Quest board on a phone" width="30%"></p>
+
 ## Black Magic (v0.20.2)
 
 Join the BlackBeast Order and talk to Varek Sorn: choose Ask about the old arts. He teaches Shadow Tether, Hollow Command and Black Covenant in order, as you spend days with the Order, hire bound hands and pay gold. Cast them from Menu > Magic, the quick slots or the magic wheel (they need the JumpDrive like every spell).
 
-The Covenant turns a fallen foe into a bound servant on your staff, with Black Magic status 3. Breaking the Order is still to come in v0.20.3.
+The Covenant turns a fallen foe into a bound servant on your staff, with Black Magic status 3. Breaking the Order is still to come in v0.20.4.
 
 All lore, prices and numbers are DRAFT.
 
@@ -1296,7 +1312,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.20.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.20.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -1313,7 +1329,7 @@ The [playable versions page](https://sukonik.github.io/codemark/versions/) recor
 | v0.12.6 to v0.12.7 | Paper Design Update: mobs, animals, people, farms and agriculture, horses and followers (v0.12.6 and v0.12.7 BUILT; v0.12.6.1 to v0.12.6.3 were folded into v0.12.7) | New v6 designs for stand-in mobs, farm and wild animals, ranch and farmland zones, a crop system, rideable and followable horses, more followers | Plan: [v0.12.6 plan](docs/plans/v0.12.6-paper-design.md) |
 | v0.13 to v0.13.3 | Hearth and Anvil, and the trade economy (v0.13 BUILT; later slices PLAN) | Cooking at a hearth, smithing at an anvil, then a second business, servants and stewards, thanes and followers | Plan: [v0.13 plan](docs/plans/v0.13-crafts-and-trade.md) |
 | v0.14 to v0.14.3 | Kingdom 2: Lyceria and the Orchard Road (PLAN) | A peaceful orchard and vineyard road, then the mercantile Arcanum | Plan: [v0.14 plan](docs/plans/v0.14-second-region.md) |
-| v0.20 to v0.20.3 | The BlackBeast Order (v0.20.0, v0.20.1 (Business Menu) and v0.20.2 (Black Magic) BUILT; the quest to break the Order is PLAN) | The Order's letter and hall in Lyceria, bound stewards and servants, Black Magic tiers, and the quest to break them | Plan: [v0.20 plan](docs/plans/v0.20-blackbeast-order.md) |
+| v0.20 to v0.20.4 | The BlackBeast Order (v0.20.0, v0.20.1 (Business Menu), v0.20.2 (Black Magic) and v0.20.3 (Quests, Status, Enemy Bases) BUILT; combat guilds v0.20.3.1, story and followers v0.20.3.2 and Break the Order v0.20.4 are PLAN) | The Order's letter and hall in Lyceria, bound stewards and servants, Black Magic tiers, and the quest to break them | Plan: [v0.20 plan](docs/plans/v0.20-blackbeast-order.md), [v0.20.3 plan](docs/plans/v0.20.3-bases.md) |
 | v1.0 | The Frontier | Cairn, gear, frontier progression and polish | [#7](https://github.com/Sukonik/codemark/pull/7) |
 | v1.1 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |
 

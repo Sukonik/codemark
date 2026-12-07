@@ -2863,8 +2863,8 @@
   {
    "id": "wynne",
    "name": "Wynne Ashby",
-   "x": 68,
-   "y": 34,
+   "x": 65,
+   "y": 41,
    "cloak": "#8a7a5a",
    "skin": "#e0b090",
    "mustache": false,
@@ -2874,7 +2874,7 @@
     "Please, hurry."
    ],
    "role": "Miller's apprentice (DRAFT)",
-   "where": "South road",
+   "where": "Roadside Bandit Camp, Emberwell Vale",
    "bio": "A miller's apprentice taken by bandits. DRAFT, proposed character.",
    "likes": [
     "honey"
@@ -2884,8 +2884,8 @@
   {
    "id": "corin_vale",
    "name": "Corin Vale",
-   "x": 106,
-   "y": 37,
+   "x": 80,
+   "y": 41,
    "cloak": "#3a4a6a",
    "skin": "#d2a07c",
    "mustache": false,
@@ -2895,7 +2895,7 @@
     "Mind the pens."
    ],
    "role": "Scribe (DRAFT)",
-   "where": "Saltby road",
+   "where": "Shadow Lodge, The Saltby Road",
    "bio": "A scribe taken by shadow-fighters. DRAFT, proposed character.",
    "likes": [
     "honey"
@@ -2905,8 +2905,8 @@
   {
    "id": "thessaly",
    "name": "Lady Thessaly Ravelle",
-   "x": 87,
-   "y": 184,
+   "x": 33,
+   "y": 207,
    "cloak": "#6a2a4a",
    "skin": "#e2bc9a",
    "mustache": false,
@@ -2916,7 +2916,7 @@
     "I knew someone would come."
    ],
    "role": "Noble of House Ravelle (DRAFT)",
-   "where": "Royal road",
+   "where": "Hartfield Hire Hall, The Western Fells",
    "bio": "A noblewoman taken for ransom. DRAFT, proposed character.",
    "likes": [
     "honey"
@@ -2926,8 +2926,8 @@
   {
    "id": "nell_garrow",
    "name": "Nell Garrow",
-   "x": 143,
-   "y": 185,
+   "x": 171,
+   "y": 207,
    "cloak": "#7a5a4a",
    "skin": "#d8a888",
    "mustache": false,
@@ -2937,7 +2937,7 @@
     "Is it really over?"
    ],
    "role": "Cook (DRAFT)",
-   "where": "Greywater Estate",
+   "where": "Ashcombe Guard Post, The Eastern Downs",
    "bio": "A cook held on a noble estate. DRAFT, proposed character.",
    "likes": [
     "honey"
@@ -2947,8 +2947,8 @@
   {
    "id": "joss_marren",
    "name": "Joss Marren",
-   "x": 71,
-   "y": 240,
+   "x": 33,
+   "y": 251,
    "cloak": "#5a6a4a",
    "skin": "#c99a74",
    "mustache": false,
@@ -2958,7 +2958,7 @@
     "Is it true?"
    ],
    "role": "Carter (DRAFT)",
-   "where": "Back road near Kingsreach",
+   "where": "Carter's Ford Post, The Western Fells",
    "bio": "A carter taken in a labor caravan. DRAFT, proposed character.",
    "likes": [
     "honey"
@@ -2968,8 +2968,8 @@
   {
    "id": "isolde_marr",
    "name": "Isolde Marr",
-   "x": 114,
-   "y": 38,
+   "x": 83,
+   "y": 41,
    "cloak": "#2a5a6a",
    "skin": "#c9966f",
    "mustache": false,
@@ -2979,7 +2979,7 @@
     "The river does not forgive, but it does remember."
    ],
    "role": "Navigator (DRAFT)",
-   "where": "Saltby shore road",
+   "where": "Shadow Lodge, The Saltby Road",
    "bio": "A river navigator taken by shadow-fighters. DRAFT, proposed character.",
    "likes": [
     "honey"
@@ -2989,8 +2989,8 @@
   {
    "id": "brannoch_pike",
    "name": "Brannoch Pike",
-   "x": 138,
-   "y": 196,
+   "x": 174,
+   "y": 207,
    "cloak": "#6a4a3a",
    "skin": "#b88866",
    "mustache": false,
@@ -3000,7 +3000,7 @@
     "Is the forge still warm?"
    ],
    "role": "Smith (DRAFT)",
-   "where": "Marches estate",
+   "where": "Ashcombe Guard Post, The Eastern Downs",
    "bio": "A smith held on a noble estate. DRAFT, proposed character.",
    "likes": [
     "honey"
@@ -3391,8 +3391,8 @@
   {
    "id": "annastasia",
    "name": "Annastasia Valcrest",
-   "x": 142,
-   "y": 310,
+   "x": 177,
+   "y": 325,
    "cloak": "#5a4aa8",
    "skin": "#f0cfae",
    "mustache": false,
@@ -3402,7 +3402,7 @@
     "Do not look so pleased. We are not out of the woods. Technically we are in them."
    ],
    "role": "Hidden daughter of King Aldric (DRAFT)",
-   "where": "Rebel camp, Orchard Road",
+   "where": "Apple Fort, The Eastern Heath",
    "bio": "King Aldric's secret daughter, taken by rebels who hate the nobles. Twenty, blonde, fond of blue and purple. Never a servant, steward or thane: her status forbids it. DRAFT, proposed character.",
    "likes": [
     "honey"
@@ -3412,8 +3412,8 @@
   {
    "id": "brynjolf",
    "name": "Brynjolf Ashbeard",
-   "x": 116,
-   "y": 335,
+   "x": 25,
+   "y": 327,
    "cloak": "#6a5a4a",
    "skin": "#e0b090",
    "mustache": true,
@@ -3423,7 +3423,7 @@
     "Hammers do not care whose hands they are in. Mine are available."
    ],
    "role": "Smith taken by vikings (DRAFT)",
-   "where": "Viking camp, Orchard Road",
+   "where": "Viking Camp, The Western Steppe",
    "bio": "A smith with a great beard and a leather apron, taken to arm a viking raid on Kingdom 1 or 2. Never a servant or steward. DRAFT, proposed character.",
    "likes": [
     "roast_venison",
@@ -3434,8 +3434,8 @@
   {
    "id": "wick_harrow",
    "name": "Wick Harrow",
-   "x": 128,
-   "y": 312,
+   "x": 165,
+   "y": 311,
    "cloak": "#7a8a4a",
    "skin": "#dfb48e",
    "mustache": false,
@@ -3445,7 +3445,7 @@
     "Please, hurry."
    ],
    "role": "Farm worker (DRAFT)",
-   "where": "Bandit lodge, Orchard Road",
+   "where": "Harrow Bandit Lodge, The Eastern Heath",
    "bio": "A farm worker taken from the Harrow field by bandits. DRAFT, proposed character.",
    "likes": [
     "honey"
@@ -3455,8 +3455,8 @@
   {
    "id": "nell_harrow",
    "name": "Nell Harrow",
-   "x": 134,
-   "y": 312,
+   "x": 168,
+   "y": 311,
    "cloak": "#9a7a5a",
    "skin": "#e2b894",
    "mustache": false,
@@ -3466,7 +3466,7 @@
     "Is that you? Oh, thank goodness."
    ],
    "role": "Farm worker (DRAFT)",
-   "where": "Bandit lodge, Orchard Road",
+   "where": "Harrow Bandit Lodge, The Eastern Heath",
    "bio": "Wick's sister, also taken from the Harrow field. DRAFT, proposed character.",
    "likes": [
     "honey"
@@ -3476,8 +3476,8 @@
   {
    "id": "ilvara_frostmere",
    "name": "Ilvara Frostmere",
-   "x": 94,
-   "y": 337,
+   "x": 27,
+   "y": 311,
    "cloak": "#9ac0d8",
    "skin": "#e8e4ee",
    "mustache": false,
@@ -3487,7 +3487,7 @@
     "They said I was worth more than my books. They were wrong."
    ],
    "role": "Frost-blooded scholar from Lyceria (DRAFT)",
-   "where": "Cossack camp, Orchard Road",
+   "where": "Cossack Camp, The Western Steppe",
    "bio": "A frost-blooded healer from a Lyceria academy, taken on the road by cossacks. DRAFT, proposed character.",
    "likes": [
     "honey"
@@ -3497,8 +3497,8 @@
   {
    "id": "kaelith_rime",
    "name": "Kaelith Rime",
-   "x": 100,
-   "y": 340,
+   "x": 30,
+   "y": 311,
    "cloak": "#6a7ab0",
    "skin": "#d8e0f0",
    "mustache": false,
@@ -3508,7 +3508,7 @@
     "I told them I would be terrible company. They did not listen."
    ],
    "role": "Lyceria glassmaker (DRAFT)",
-   "where": "Cossack camp, Orchard Road",
+   "where": "Cossack Camp, The Western Steppe",
    "bio": "A glassmaker from Lyceria with pale blue skin, taken by cossacks. DRAFT, proposed character.",
    "likes": [
     "honey"
@@ -3546,7 +3546,7 @@
    "mustache": true,
    "proposed": true,
    "lines": [
-    "The riders do as the nobles pay them to. I would rather be paid to trade. Free the ladies they took, and we will talk."
+    "The ladies? Not my concern. The riders do as the nobles pay them, and I like a quiet road and a heavy purse. Come back when your business out there is done, and we can talk."
    ],
    "role": "Cossack leader (DRAFT)",
    "where": "The Red Mansion, Orchard Road",
@@ -3997,8 +3997,8 @@
   {
    "id": "tamsin_verrill",
    "name": "Tamsin Verrill",
-   "x": 134,
-   "y": 389,
+   "x": 132,
+   "y": 403,
    "cloak": "#d8a23a",
    "skin": "#b9825a",
    "mustache": false,
@@ -4008,7 +4008,7 @@
     "If you see a lamp out in Lyceria, that is me being sulky about it."
    ],
    "role": "Lamp seller from the Lantern Market (DRAFT)",
-   "where": "Ninja Keep, east edge of Lyceria",
+   "where": "Ninja Keep Barracks, Lyceria, the east edge",
    "bio": "Sold lamp oil on the plaza until ninjas took her to light their keep. DRAFT, proposed character.",
    "likes": [
     "honey_tea"
@@ -4018,8 +4018,8 @@
   {
    "id": "oriel_bashir",
    "name": "Oriel Bashir",
-   "x": 139,
-   "y": 389,
+   "x": 135,
+   "y": 403,
    "cloak": "#3a4a8a",
    "skin": "#9a6a4a",
    "mustache": false,
@@ -4029,7 +4029,7 @@
     "I can copy a page in an hour, or ruin it in a minute."
    ],
    "role": "Apprentice copyist from the Arcanum (DRAFT)",
-   "where": "Ninja Keep, east edge of Lyceria",
+   "where": "Ninja Keep Barracks, Lyceria, the east edge",
    "bio": "An Arcanum apprentice who copies spell notes by hand. The ninjas wanted the notes. DRAFT, proposed character.",
    "likes": [
     "cheese"
@@ -4039,8 +4039,8 @@
   {
    "id": "bao_tran",
    "name": "Bao Tran",
-   "x": 144,
-   "y": 389,
+   "x": 129,
+   "y": 403,
    "cloak": "#5a7a4a",
    "skin": "#d6a47a",
    "mustache": false,
@@ -4050,7 +4050,7 @@
     "Every map is a promise. Some of mine I keep."
    ],
    "role": "Mapmaker and trail-walker (DRAFT)",
-   "where": "Ninja Keep, east edge of Lyceria",
+   "where": "Ninja Keep Barracks, Lyceria, the east edge",
    "bio": "She walks the Lyceria edge and sells maps to caravans. The ninjas wanted her maps of the east trails. DRAFT, proposed character.",
    "likes": [
     "bread"
@@ -4060,8 +4060,8 @@
   {
    "id": "jamal_okoro",
    "name": "Jamal Okoro",
-   "x": 134,
-   "y": 402,
+   "x": 140,
+   "y": 421,
    "cloak": "#7a3a2a",
    "skin": "#7a4a2e",
    "mustache": false,
@@ -4071,7 +4071,7 @@
     "A guard who loses his cart should at least keep his dignity. I am working on it."
    ],
    "role": "Caravan guard (DRAFT)",
-   "where": "Ninja Temple, east edge of Lyceria",
+   "where": "Ninja Temple Guard Hall, Lyceria, the east edge",
    "bio": "A caravan guard who followed a thief into the temple yard and never came out. DRAFT, proposed character.",
    "likes": [
     "roast_venison"
@@ -4081,8 +4081,8 @@
   {
    "id": "hana_mori",
    "name": "Hana Mori",
-   "x": 139,
-   "y": 402,
+   "x": 143,
+   "y": 421,
    "cloak": "#9a4a8a",
    "skin": "#e0b48e",
    "mustache": false,
@@ -4092,7 +4092,7 @@
     "A song is a very small door. You can walk through it anywhere."
    ],
    "role": "Temple singer (DRAFT)",
-   "where": "Ninja Temple, east edge of Lyceria",
+   "where": "Ninja Temple Guard Hall, Lyceria, the east edge",
    "bio": "A singer who walked out to the temple to learn its songs. The ninjas would not let her leave. DRAFT, proposed character.",
    "likes": [
     "honey"
@@ -4102,8 +4102,8 @@
   {
    "id": "dev_rao",
    "name": "Dev Rao",
-   "x": 144,
-   "y": 402,
+   "x": 137,
+   "y": 421,
    "cloak": "#c08a4a",
    "skin": "#b9825a",
    "mustache": false,
@@ -4113,7 +4113,7 @@
     "I climb for a living. I do not enjoy being carried."
    ],
    "role": "Lamplighter (DRAFT)",
-   "where": "Ninja Temple, east edge of Lyceria",
+   "where": "Ninja Temple Guard Hall, Lyceria, the east edge",
    "bio": "A lamplighter who carried his ladder to the temple to light its lanterns and was kept for it. DRAFT, proposed character.",
    "likes": [
     "cider"
@@ -4123,8 +4123,8 @@
   {
    "id": "kwame_asante",
    "name": "Kwame Asante",
-   "x": 112,
-   "y": 429,
+   "x": 125,
+   "y": 431,
    "cloak": "#8a5a2a",
    "skin": "#7a4a2e",
    "mustache": false,
@@ -4134,7 +4134,7 @@
     "A cook with no pot is just a man holding a spoon."
    ],
    "role": "Caravan cook (DRAFT)",
-   "where": "Lion Stronghold, south-east Lyceria",
+   "where": "Lion Stronghold Gatehouse, Lyceria, the south-east",
    "bio": "A caravan cook whose stew fed half the south road. The bandits wanted his pots. DRAFT, proposed character.",
    "likes": [
     "roast_venison"
@@ -4144,8 +4144,8 @@
   {
    "id": "soraya_vance",
    "name": "Soraya Vance",
-   "x": 118,
-   "y": 429,
+   "x": 128,
+   "y": 431,
    "cloak": "#7a2a4a",
    "skin": "#c8946a",
    "mustache": false,
@@ -4155,7 +4155,7 @@
     "I can price anything, including a rescue. Yours was a bargain."
    ],
    "role": "Wine merchant (DRAFT)",
-   "where": "Lion Stronghold, south-east Lyceria",
+   "where": "Lion Stronghold Gatehouse, Lyceria, the south-east",
    "bio": "A wine merchant who bargained with the bandits. They kept the wine and the merchant. DRAFT, proposed character.",
    "likes": [
     "wine"
@@ -4165,8 +4165,8 @@
   {
    "id": "tomas_brandt",
    "name": "Tomas Brandt",
-   "x": 124,
-   "y": 429,
+   "x": 122,
+   "y": 431,
    "cloak": "#6a6a7a",
    "skin": "#d6a47a",
    "mustache": false,
@@ -4176,7 +4176,7 @@
     "There is no lock a tinker cannot sulk open."
    ],
    "role": "Travelling tinker (DRAFT)",
-   "where": "Lion Stronghold, south-east Lyceria",
+   "where": "Lion Stronghold Gatehouse, Lyceria, the south-east",
    "bio": "A tinker who mends pots on the south road. The bandits wanted someone to fix their locks. DRAFT, proposed character.",
    "likes": [
     "bread"
@@ -4186,8 +4186,8 @@
   {
    "id": "yusuf_adeyemi",
    "name": "Yusuf Adeyemi",
-   "x": 64,
-   "y": 414,
+   "x": 79,
+   "y": 419,
    "cloak": "#6a3a2a",
    "skin": "#7a4a2e",
    "mustache": false,
@@ -4197,7 +4197,7 @@
     "A good horse listens. A great one pretends not to."
    ],
    "role": "Horse breeder (DRAFT)",
-   "where": "Tiger Mansion, far west Lyceria",
+   "where": "Tiger Mansion Stables, Lyceria, the far west",
    "bio": "A horse breeder from the western pastures. The cossacks wanted his horses and his hands. DRAFT, proposed character.",
    "likes": [
     "cheese"
@@ -4207,8 +4207,8 @@
   {
    "id": "calista_dray",
    "name": "Calista Dray",
-   "x": 69,
-   "y": 414,
+   "x": 82,
+   "y": 419,
    "cloak": "#c0483a",
    "skin": "#e0b48e",
    "mustache": false,
@@ -4218,7 +4218,7 @@
     "If you ever fall, fall like you meant it."
    ],
    "role": "Street acrobat (DRAFT)",
-   "where": "Tiger Mansion, far west Lyceria",
+   "where": "Tiger Mansion Stables, Lyceria, the far west",
    "bio": "An acrobat who tumbled into the wrong yard. The cossacks wanted entertainment. DRAFT, proposed character.",
    "likes": [
     "honey"
@@ -4228,8 +4228,8 @@
   {
    "id": "ravi_menon",
    "name": "Ravi Menon",
-   "x": 74,
-   "y": 414,
+   "x": 76,
+   "y": 419,
    "cloak": "#d08a2a",
    "skin": "#a8704a",
    "mustache": false,
@@ -4239,7 +4239,7 @@
     "A pinch of the right spice can end a long argument."
    ],
    "role": "Spice trader (DRAFT)",
-   "where": "Tiger Mansion, far west Lyceria",
+   "where": "Tiger Mansion Stables, Lyceria, the far west",
    "bio": "A spice trader on the western trail. The cossacks wanted the spice and a cook for it. DRAFT, proposed character.",
    "likes": [
     "honey_tea"

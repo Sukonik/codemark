@@ -306,3 +306,11 @@ table.books { width: 100%; border-collapse: collapse; font-size: 0.95em; }
 table.books th, table.books td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
 table.books th { color: var(--gold, #e8c24a); font-weight: 600; }
 table.books td:nth-child(n+2), table.books th:nth-child(n+2) { text-align: right; white-space: nowrap; }
+
+/* v0.20.3: quest status tags and the Status page */
+.qtag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;vertical-align:middle;letter-spacing:.02em}
+.q-prog{background:#e8c15a;color:#1b1a12}.q-done{background:#3c5a46;color:#d7efe0}.q-new{background:#31485f;color:#cfe3f7}
+.statuscard{margin:0 0 14px}.statuscard>small{color:var(--mute)}
+.gatebox{margin-top:8px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.gatebox b{display:block}.gatebox small{color:var(--mute);font-size:13px}
+.gatebox.ready{border-color:#e8c15a;background:rgba(232,193,90,.12)}.gatebox.open{border-color:#4f8a63}

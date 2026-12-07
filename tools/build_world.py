@@ -573,7 +573,7 @@ for _ in range(34):                                          # the lodge's hunti
 rect(89, 285, 95, 288, ".")                                  # the mansion's yard
 rect(104, 326, 105, OR[3] + 2, ":")                          # the road runs on through the south meadow
 OR_LAMPS = [[90, 304], [98, 304], [108, 304], [114, 304], [120, 304], [90, 319], [98, 319], [108, 319], [114, 319], [103, 300], [106, 300], [103, 296], [106, 296], [103, 288], [106, 288], [103, 330], [106, 330]]
-OR_FIRES = [[104, 311], [131, 314], [142, 312], [97, 339], [116, 337]]
+OR_FIRES = [[104, 311]]   # v0.20.3: the old camp fires moved out with their bases (data/bases.json)
 OR_FAUNA = [
     {"zone": "orchard_ranch", "animal": "cow", "rect": [62, 303, 86, 317], "max": 4}, {"zone": "orchard_ranch", "animal": "horse", "rect": [62, 303, 86, 317], "max": 4},
     {"zone": "orchard_ranch", "animal": "sheep", "rect": [62, 303, 86, 317], "max": 5}, {"zone": "orchard_ranch", "animal": "goat", "rect": [62, 303, 86, 317], "max": 3},
@@ -625,6 +625,57 @@ LY_FAUNA = [
     {"zone": "lyceria_woods_w", "animal": "deer", "rect": [60, 376, 80, 440], "max": 4}, {"zone": "lyceria_woods_w", "animal": "rabbit", "rect": [60, 376, 80, 440], "max": 5},
     {"zone": "lyceria_woods_e", "animal": "fox", "rect": [128, 344, 148, 440], "max": 3}, {"zone": "lyceria_woods_e", "animal": "deer", "rect": [128, 344, 148, 440], "max": 3},
 ]
+
+# ---------- v0.20.3 Enemy bases (DRAFT) ----------
+# Bases are real buildings with their own look. Gameplay lives in data/bases.json; this block only finds each base a free spot,
+# carves the flank lands (open ground in the mountain wall, east and west of Kingdom 1, Applewick and Kingdom 2, reached by a
+# path from the existing map) and writes the building. Nothing existing moves: the flanks sit in solid rock that was empty.
+import json as _json, os as _os
+_here = _os.path.dirname(_os.path.abspath(__file__))
+BASES = _json.load(open(_os.path.join(_here, "..", "data", "bases.json")))
+brng = random.Random(2003)
+FLANKS = BASES["flanks"]
+for fl in FLANKS:                                  # open ground, a path in from the old map, a few trees
+    x0, y0, x1, y1 = fl["rect"]
+    rect(x0, y0, x1, y1, ".")
+    for (px0, py0, px1, py1) in fl["paths"]: rect(px0, py0, px1, py1, ":")
+    for _ in range(int((x1 - x0) * (y1 - y0) * 0.05)):
+        x, y = brng.randint(x0 + 1, x1 - 1), brng.randint(y0 + 1, y1 - 1)
+        if g[y][x] == "." and not any(px0 - 2 <= x <= px1 + 2 and py0 - 2 <= y <= py1 + 2 for (px0, py0, px1, py1) in fl["paths"]): g[y][x] = "T"
+_npcs = _json.load(open(_os.path.join(_here, "..", "data", "npcs.json")))
+_npcs = _npcs["npcs"] if isinstance(_npcs, dict) else _npcs
+_land = _json.load(open(_os.path.join(_here, "..", "data", "land.json")))["plots"]
+_taken = [(n["x"], n["y"], 1, 1) for n in _npcs if n.get("x") is not None and n.get("y") is not None]
+_taken += [tuple(pl["rect"]) for pl in _land if pl.get("rect")]
+_taken += [(b["x"], b["y"] - 1, b["w"], b["h"] + 2) for b in buildings]
+_taken += [(f[0], f[1], 1, 1) for f in [*OR_FIRES, *LY_FIRES, *MARCH_FIRES, *CAP_FIRES, *OR_LAMPS, *LY_LAMPS]]
+def _clash(x, y, w, h):
+    for (tx, ty, tw, th) in _taken:
+        if x - 3 < tx + tw and tx < x + w + 3 and y - 2 < ty + th and ty < y + h + 5: return True   # a walking margin all round, more below for the yard
+    return False
+def _ground(x, y, w, h, bd=None):
+    if bd and not (bd[0] + 1 <= x and x + w <= bd[2] - 1 and bd[1] + 3 <= y and y + h + 4 <= bd[3]): return False
+    return all(0 <= yy < H and 0 <= xx < W and g[yy][xx] in ".,T" for yy in range(y - 1, y + h + 5) for xx in range(x - 6, x + w + 6))
+base_buildings, base_fires = [], []
+for bd in BASES["bases"]:
+    w, h = bd["size"]; nx, ny = bd["near"]; spot = None
+    for r in range(0, 40):                         # spiral outward from the wanted spot until something fits
+        cand = [(nx + dx, ny + dy) for dx in range(-r, r + 1) for dy in range(-r, r + 1) if max(abs(dx), abs(dy)) == r]
+        cand.sort(key=lambda c: (abs(c[0] - nx) + abs(c[1] - ny), c))
+        for (x, y) in cand:
+            if _ground(x, y, w, h, bd.get("bounds")) and not _clash(x, y, w, h): spot = (x, y); break
+        if spot: break
+    assert spot, "no room for base " + bd["id"]
+    x, y = spot
+    rect(x, y, x + w - 1, y + h - 1, ".")
+    for yy in range(y + h, y + h + 5):             # the yard in front of the door stays open: guards and hostages stand here
+        for xx in range(x - 6, x + w + 6):
+            if g[yy][xx] in "T,": g[yy][xx] = "."
+    base_buildings.append({"id": "base_" + bd["id"], "name": bd["name"], "kind": "base", "base": bd["id"], "look": bd["look"], "x": x, "y": y, "w": w, "h": h, "roof": bd["roof"], "door": [x + w // 2, y + h]})
+    _taken.append((x - 4, y - 1, w + 8, h + 6))
+    base_fires.append([x - 1, y + h + 1]); _taken.append((x - 1, y + h + 1, 1, 1))
+buildings += base_buildings
+BASE_FIRES = base_fires
 
 # ---------- v0.14.1 dungeons: walk-in torchlit chambers ----------
 # Each dungeon is a block of stone appended below the world (rows after the Kingsreach map). A door on the surface leads in
@@ -720,7 +771,7 @@ world = {
         {"id": "cache_ines", "name": "Harbor overlook post", "x": 116, "y": 12},
         {"id": "cache_kaia", "name": "East dock edge", "x": 116, "y": 22},
     ],
-    "fires": [[69, 22], [94, 87], [94, 120], *HUT_FIRES, *GATE_FIRES, *MARCH_FIRES, *CAP_FIRES, *OR_FIRES, *LY_FIRES],
+    "fires": [[69, 22], [94, 87], [94, 120], *HUT_FIRES, *GATE_FIRES, *MARCH_FIRES, *CAP_FIRES, *OR_FIRES, *LY_FIRES, *BASE_FIRES],
     "tents": camp_tents,
     "places": [
         {"id": "emberwell", "name": "Emberwell", "rect": [6, 3, 31, 33]},
@@ -746,6 +797,7 @@ world = {
         {"id": "wardwood_west", "name": "The Wardwood", "rect": WOODS[0]},
         {"id": "wardwood_east", "name": "The Wardwood", "rect": WOODS[1]},
         {"id": "marches", "name": "The Marches", "rect": MARCH},
+        *[{"id": fl["id"], "name": fl["name"], "rect": fl["rect"]} for fl in FLANKS],
         {"id": "gloomwilds", "name": "The Gloomwild", "rect": [GX0, GY0, GX1, GY1], "wild": True},   # wild: monsters may roam here
     ],
     "docks": [   # where you can board or land a boat. launch is the open-water tile you set out from.

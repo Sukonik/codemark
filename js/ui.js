@@ -729,7 +729,9 @@ const MENU = [
   { id: 'gear', label: 'Backpack', pages: ['bag', 'equip'] },
   { id: 'arms', label: 'Weapons', pages: ['weapons', 'enh', 'buffs'] },
   { id: 'spells', label: 'Magic', pages: ['magic'] },
-  { id: 'world', label: 'World', pages: ['quests', 'land', 'farm', 'guilds', 'houses', 'bestiary', 'log'] },
+  { id: 'quests', label: 'Quests', pages: ['quests', 'jobs'] },
+  { id: 'status', label: 'Status', pages: ['status'] },
+  { id: 'world', label: 'World', pages: ['land', 'farm', 'guilds', 'houses', 'bestiary', 'log'] },
   { id: 'business', label: 'Business', pages: ['books', 'reports', 'ventures'] },
   { id: 'people', label: 'People', pages: ['followers', 'companions', 'staff', 'horse', 'markbook'] },
   { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
@@ -749,6 +751,8 @@ export function openMenu(active) {
     { id: 'magic', label: 'Spells', render: renderMagic, bind: bindMagic },
     enhTab(), buffsTab(),
     { id: 'quests', label: 'Quests', render: renderQuests },
+    { id: 'jobs', label: 'Jobs and Bases', render: renderJobs, bind: bindJobs },
+    { id: 'status', label: 'Kingdom Status', render: renderStatus },
     { id: 'land', label: 'Land', render: renderLand, bind: bindLand },
     { id: 'farm', label: 'Farm', render: renderFarm, bind: bindFarm, on: G.ownsLand() },
     { id: 'books', label: 'Daily Profits', render: renderBooks, on: bizOn() },
@@ -1013,17 +1017,63 @@ function bindMarkBook(body) {
   body.onkeydown = e => { const row = e.target.closest?.('[data-mb]'); if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); mbSel = row.dataset.mb; renderSheet(); } };
 }
 
+const qTag = k => `<span class="qtag q-${k}">${{ prog: 'In progress', done: 'Complete', new: 'New' }[k]}</span>`;
+function questRows() {                                  // v0.20.3: every quest, job and bounty with a status
+  const S = G.S, out = { prog: [], done: [], new: [] }, add = (k, t, sm) => out[k].push(`<li class="row"><span class="grow"><b>${esc(t)} ${qTag(k)}</b><small>${sm}</small></span></li>`);
+  for (const q of G.D.quests.quests) { const st = S.quests[q.id];
+    if (st) { st.done ? add('done', q.title, 'Complete') : add('prog', q.title, esc(q.steps[st.step].text)); } else if (G.questAvailable(q)) add('new', q.title, esc(q.hint || 'Someone has something to ask.')); }
+  for (const f of G.D.followers.followers.filter(f => f.quest && S.followers.quests[f.quest.id])) { const st = S.followers.quests[f.quest.id], q = f.quest, nm = G.npcInfo(f.id).name;
+    st.done ? add('done', q.title, 'Complete') : add('prog', q.title, st.step === 0 ? `${esc(nm)} has something to ask. Open Followers (F).` : st.step === 1 ? esc(q.clue) : `Take ${esc(q.itemName)} back to ${esc(nm.split(' ')[0])}.`); }
+  for (const [id, st] of Object.entries(S.rescues || {})) { const r = G.rescueDef(id); if (!r) continue; const left = G.captorsLeft(id);
+    if (st.state === 'active') add('prog', r.title, `${esc(r.brief)}<br>${left ? left + ' captor' + (left > 1 ? 's' : '') + ' to deal with' : 'The way is clear. Go and free them.'}${r.base ? ` · Held at ${esc(G.baseDef(r.base)?.name || '')}` : ''}`);
+    else if (st.state === 'done') add('done', r.title, `${r.enslaved ? 'Freed' : 'Rescued'} on day ${st.day}`); }
+  for (const b of G.basesTaken()) add('prog', 'Bounty: ' + b.name, `${esc(b.region)} · ${G.baseLeft(b.id)} of ${G.baseTotal(b.id)} guards left · pays ${b.bounty} gold on top of the prize`);
+  for (const b of G.BS().bases) { const st = S.bases?.[b.id]; if (st?.clears) add('done', 'Cleared: ' + b.name, `Cleared ${st.clears} time${st.clears > 1 ? 's' : ''}${G.baseUp(b.id) ? '. The garrison is back.' : '. It is quiet for now.'}`); }
+  return out;
+}
 function renderQuests() {
-  const rows = G.D.quests.quests.filter(q => G.S.quests[q.id]).map(q => {
-    const st = G.S.quests[q.id];
-    return `<li class="row"><span class="grow"><b>${esc(q.title)}</b><small>${st.done ? 'Complete' : esc(q.steps[st.step].text)}</small></span></li>`;
-  }).join('');
-  const love = G.D.followers.followers.filter(f => f.quest && G.S.followers.quests[f.quest.id]).map(f => { const st = G.S.followers.quests[f.quest.id], q = f.quest;
-    return `<li class="row"><span class="grow"><b>${esc(q.title)}</b><small>${st.done ? 'Complete' : st.step === 0 ? esc(G.npcInfo(f.id).name) + ' has something to ask. Open Followers (F).' : st.step === 1 ? esc(q.clue) : 'Take ' + esc(q.itemName) + ' back to ' + esc(G.npcInfo(f.id).name.split(' ')[0]) + '.'}</small></span></li>`; }).join('');
+  const q = questRows(), sec = (t, a) => a.length ? `<h3 class="section">${t}</h3><ul class="list">${a.join('')}</ul>` : '';
   const sc = G.secretCount(), found = G.secretBoxes().filter(b => G.secretFound(b.id));
   const treasure = `<h3 class="section">Secret treasure</h3><p>Purple plastic boxes are hidden in every large region. None are on any map. Lumen glows purple when you are close. Inns pass along rumors. Found: ${sc.found} of ${sc.total}.</p>${found.length ? `<ul class="list">${found.map(b => `<li class="row"><span class="grow"><b>${esc(G.D.world.places.find(p => p.id === b.place)?.name || b.place)}</b><small>Found on day ${G.S.secrets.found[b.id].day}</small></span></li>`).join('')}</ul>` : ''}`;
-  if (love) return `<ul class="list">${rows}${love}</ul>${treasure}`;
-  return (rows ? `<ul class="list">${rows}</ul>` : `<p class="empty">No quests yet. The world will offer them when you've made a name for yourself.</p>`) + treasure;
+  const none = !q.prog.length && !q.done.length && !q.new.length;
+  const recent = [...G.S.log].reverse().filter(e => /^(Rescue job|Rescued|Freed|Took the bounty|Cleared|Quest|Paid|Joined)/.test(e.text) || /quest|rescue|bounty|cleared/i.test(e.text)).slice(0, 12);
+  const logHtml = `<h3 class="section">Quest log</h3>${recent.length ? `<ul class="list">${recent.map(e => `<li class="row logrow"><span class="grow">${esc(e.text)}</span><small>Day ${e.day}</small></li>`).join('')}</ul>` : '<p class="empty">Nothing logged yet. Take a job at an inn or a quest board.</p>'}`;
+  return (none ? `<p class="empty">No quests yet. Ask around at an inn, or read a quest board in town.</p>` : sec('In progress', q.prog) + sec('Available', q.new) + sec('Complete', q.done)) + logHtml + treasure;
+}
+function baseRow(b) {
+  const st = G.baseStatus(b.id), K = G.baseKind(b.id), P = b.prize || {}, tag = { open: 'new', fighting: 'prog', taken: 'prog', cleared: 'done' }[st];
+  const txt = st === 'cleared' ? 'Quiet for now' : st === 'fighting' ? 'Fighting' : st === 'taken' ? 'Bounty taken' : 'Open';
+  const tk = G.S.bases?.[b.id]?.taken, canTake = G.baseUp(b.id) && !tk && b.bounty;
+  return `<li class="row"><span class="grow"><b>${esc(b.name)} <span class="qtag q-${tag}">${txt}</span></b><small>${esc(K.name)} · ${esc(b.region)}${G.baseUp(b.id) ? ` · ${G.baseLeft(b.id)} guards` : ''} · prize ${P.gold || 0} gold${b.bounty ? ' + bounty ' + b.bounty : ''}</small></span>${canTake ? `<button data-btake="${b.id}">Take the bounty</button>` : ''}</li>`;
+}
+function renderJobs() {
+  const S = G.S, bases = G.BS().bases;
+  const byRegion = ['frontier', 'k1', 'k2'].map(k => ({ k, rows: bases.filter(b => b.kingdom === k || (k === 'k1' && b.kingdom === 'applewick')) }));
+  const names = { frontier: 'The Frontier', k1: 'Aldermark and Applewick', k2: 'Lyceria' };
+  const active = Object.entries(S.rescues || {}).filter(([, st]) => st.state === 'active');
+  return `<p>Hostage jobs, bounties and the enemy bases around the kingdoms. Bases come back after a few days, so you can clear them again for a smaller prize. Walk up to one and use Scout to see what holds it.</p>
+    <h3 class="section">Open jobs</h3>${active.length ? `<ul class="list">${active.map(([id]) => { const r = G.rescueDef(id), left = G.captorsLeft(id); return `<li class="row"><span class="grow"><b>${esc(r.title)} ${qTag('prog')}</b><small>${esc(r.brief)}${left ? ` · ${left} to deal with` : ' · The way is clear.'}</small></span></li>`; }).join('')}</ul>` : '<p class="empty">No hostage jobs open. Read the Rumors tab at an inn or the Quest board in town.</p>'}
+    ${byRegion.map(g => `<h3 class="section">${names[g.k]}</h3><ul class="list">${g.rows.map(baseRow).join('')}</ul>`).join('')}`;
+}
+function bindJobs(body) { body.onclick = e => { const b = e.target.closest('[data-btake]'); if (b && G.baseTake(b.dataset.btake)) { toast(`Bounty taken: ${G.baseDef(b.dataset.btake).name}`, 'gold big'); refreshQuest(); renderSheet(); } }; }
+const standTier = (tiers, v) => [...tiers].reverse().find(([min]) => v >= min)?.[1] || tiers[0][1];
+function renderStatus() {
+  const S = G.S, ST = G.D.status, em = S.emancipation || {};
+  const val = { folk: em.folk || 0, k1: S.kingdom?.standing || 0, k2: G.lyStanding() }, cards = ST.kingdoms.map(k => {
+    const tiers = k.tiersFrom === 'lyceria' ? G.LY().tiers : k.tiers, v = val[k.stand] ?? 0, noble = k.nobles ? em[k.nobles] || 0 : null;
+    let gate = '';
+    if (k.gate) { const open = !!S.flags[k.gate.flag], g = G.npcInfo(k.gate.guard), st = !open && g ? G.npcStage(g) : null, opens = !!st && (st.set || []).includes(k.gate.flag), talk = !!st && !opens && (st.set || []).length > 0, nm = esc(g?.name || 'The gate guard');
+      gate = `<div class="gatebox ${open ? 'open' : opens || talk ? 'ready' : 'shut'}"><b>${esc(k.gate.title)}: ${open ? 'open' : opens ? 'ready to open' : talk ? 'the guard wants a word' : 'shut'}</b><small>${open ? 'You can pass.' : opens ? `Talk to ${nm} at ${esc(k.gate.where)}. They will open it for you.` : talk ? `Talk to ${nm} at ${esc(k.gate.where)}. They have something to tell you first.` : `${nm} keeps it, at ${esc(k.gate.where)}. ${esc((st?.lines || [])[0] || '')}`}</small></div>`; }
+    const here = G.BS().bases.filter(b => (k.bases || []).includes(b.kingdom)), done = here.filter(b => S.bases?.[b.id]?.clears).length;
+    return `<div class="statuscard"><h3 class="section">${esc(k.name)}</h3><small>${esc(k.sub)}</small>
+      <ul class="list"><li class="row"><span class="grow"><b>${esc(k.label)}</b><small>${esc(standTier(tiers, v))}</small></span><span class="num">${v}</span></li>
+      ${noble !== null ? `<li class="row"><span class="grow"><b>Name with the nobles</b><small>Freeing people the nobles hold costs you here.</small></span><span class="num">${noble}</span></li>` : ''}
+      <li class="row"><span class="grow"><b>Enemy bases cleared</b><small>${esc(k.todo)}</small></span><span class="num">${done} of ${here.length}</span></li></ul>${gate}</div>`;
+  }).join('');
+  const order = S.order?.joined ? `<div class="statuscard"><h3 class="section">The BlackBeast Order</h3><ul class="list"><li class="row"><span class="grow"><b>Black Magic status</b><small>${esc(G.orderTitle())}</small></span><span class="num">${G.orderStatus()}</span></li></ul></div>` : '';
+  const title = G.dukeTitle(), cp = S.flags?.cossackPeace;
+  return `<p>Where you stand in each land, and what its gate guard is waiting for.${title ? ` You are ${esc(title)}.` : ''}</p>${cards}${order}
+    <div class="statuscard"><h3 class="section">Everywhere</h3><ul class="list"><li class="row"><span class="grow"><b>People freed or rescued</b></span><span class="num">${G.rescuesDone()}</span></li><li class="row"><span class="grow"><b>Enemy bases cleared</b><small>All clears, counting repeats</small></span><span class="num">${G.basesCleared()}</span></li>${cp ? '<li class="row"><span class="grow"><b>Peace with the cossacks</b><small>The riders stand down at the camps.</small></span><span class="num">Yes</span></li>' : ''}</ul></div>`;
 }
 function renderCrest() {
   const S = G.S, cfg = G.D.crest.box, owned = new Set(S.crestBox.awards);
@@ -1154,7 +1204,7 @@ export function openShop(kind) {
         }
       }
     },
-  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab(kind)] : []), ...(G.RS().boards.includes(kind) ? [boardTab()] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab(kind)] : []), ...(G.RS().boards.includes(kind) ? [boardTab(kind)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
 }
 // A blacksmith: every guild weapon for coin, and a note on which guild it belongs to.
 export function openForge(id) {
@@ -1707,19 +1757,24 @@ function bindSettings(body) {
 function rescueRows(list) {
   return list.map(r => `<li class="row"><span class="grow"><b>${esc(r.title)}</b><small>${esc(r.rumor || r.brief)}</small></span><button data-rescue="${r.id}" class="primary">Take the job</button></li>`).join('');
 }
+function bountyRows(list) {   // v0.20.3: enemy bases with a bounty and a prize, told at inns and posted on boards
+  return list.map(b => `<li class="row"><span class="grow"><b>${esc(b.name)}</b><small>${esc(b.rumor)} Bounty ${b.bounty} gold, prize ${b.prize?.gold || 0}.</small></span><button data-btake="${b.id}" class="primary">Take the bounty</button></li>`).join('');
+}
 function bindRescueJobs(body) {
   const prev = body.onclick;
-  body.onclick = e => { const b = e.target.closest('[data-rescue]'); if (b) { if (G.acceptRescue(b.dataset.rescue)) { toast(`Rescue job: ${G.rescueDef(b.dataset.rescue).title}`, 'gold big'); refreshQuest(); } return renderSheet(); } if (prev) prev(e); };
+  body.onclick = e => {
+    const t = e.target.closest('[data-btake]'); if (t) { if (G.baseTake(t.dataset.btake)) { toast(`Bounty taken: ${G.baseDef(t.dataset.btake).name}. It is in Menu > Quests.`, 'gold big'); refreshQuest(); } return renderSheet(); }
+    const b = e.target.closest('[data-rescue]'); if (b) { if (G.acceptRescue(b.dataset.rescue)) { toast(`Rescue job: ${G.rescueDef(b.dataset.rescue).title}`, 'gold big'); refreshQuest(); } return renderSheet(); } if (prev) prev(e); };
 }
 function rumorsTab(inn) {
   return { id: 'rumors', label: 'Rumors', render: () => {
-    const open = G.secretRumors(), day = G.S.time.day, pick = open.length ? [open[day % open.length], open[(day + 3) % open.length]].filter((r, i, a) => a.findIndex(x => x.id === r.id) === i) : [], jobs = G.rescueOffers('inn', undefined, inn);
-    return `<p>Overheard at the bar. Nobody agrees on the details.</p>${jobs.length ? `<h3 class="section">Someone needs help</h3><ul class="list">${rescueRows(jobs)}</ul>` : ''}${pick.length ? `<ul class="list">${pick.map(r => `<li class="row"><span class="grow"><small>${esc(r.text)}</small></span></li>`).join('')}</ul>` : '<p class="empty">No rumors tonight.</p>'}`;
+    const open = G.secretRumors(), day = G.S.time.day, pick = open.length ? [open[day % open.length], open[(day + 3) % open.length]].filter((r, i, a) => a.findIndex(x => x.id === r.id) === i) : [], jobs = G.rescueOffers('inn', undefined, inn), bounties = G.baseOffers(inn, 'tell'), news = G.baseNews(inn);
+    return `<p>Overheard at the bar. Nobody agrees on the details.</p>${jobs.length ? `<h3 class="section">Someone needs help</h3><ul class="list">${rescueRows(jobs)}</ul>` : ''}${bounties.length ? `<h3 class="section">Trouble on the roads</h3><ul class="list">${bountyRows(bounties)}</ul>` : ''}${news.length ? `<h3 class="section">News</h3><ul class="list">${news.map(n => `<li class="row"><span class="grow"><small>${esc(n)}</small></span></li>`).join('')}</ul>` : ''}${pick.length ? `<h3 class="section">Odd talk</h3><ul class="list">${pick.map(r => `<li class="row"><span class="grow"><small>${esc(r.text)}</small></span></li>`).join('')}</ul>` : (jobs.length || bounties.length || news.length ? '' : '<p class="empty">No rumors tonight.</p>')}`;
   }, bind: bindRescueJobs };
 }
-function boardTab() {   // v0.15.1: the quest wall
-  return { id: 'wall', label: 'Quest wall', render: () => { const jobs = G.rescueOffers('board');
-    return `<p>Notices pinned up by townsfolk and the watch.</p>${jobs.length ? `<ul class="list">${rescueRows(jobs)}</ul>` : '<p class="empty">Nothing new on the wall today.</p>'}`; }, bind: bindRescueJobs };
+function boardTab(kind) {   // v0.15.1: the quest board, v0.20.3: in most towns, with bounties on the enemy bases nearby
+  return { id: 'wall', label: 'Quest board', render: () => { const jobs = G.rescueOffers('board'), bounties = G.baseOffers(kind, 'board');
+    return `<p>Notices pinned up by townsfolk and the watch. Bounties pay on top of whatever the base itself holds.</p>${jobs.length ? `<h3 class="section">Hostages</h3><ul class="list">${rescueRows(jobs)}</ul>` : ''}${bounties.length ? `<h3 class="section">Bounties</h3><ul class="list">${bountyRows(bounties)}</ul>` : ''}${jobs.length || bounties.length ? '' : '<p class="empty">Nothing new on the board today.</p>'}`; }, bind: bindRescueJobs };
 }
 // ---------- Staff (v0.15.1): servants, stewards (and later thanes), with a task dropdown ----------
 function renderStaff() {
