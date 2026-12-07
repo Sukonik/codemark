@@ -4,7 +4,7 @@
    "version": "v0.21.9",
    "name": "Town Maps",
    "date": "2026-12-07",
-   "commit": "pending",
+   "commit": "08de1c403af7fcf9ec15c3cf0c88b941ae00aa82",
    "summary": "Press G (or tap the map button) for a flat, one-colour map of the town you are in, with a Key.",
    "highlights": [
     "A new G key and a map button on the HUD open Menu > World > Town Map",
