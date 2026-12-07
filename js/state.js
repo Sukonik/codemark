@@ -88,14 +88,14 @@ function defaults() {
     wedding: { spouse: null, day: 0 },
     meal: null,    // v0.17.0: the timed buff from a meal or a whetstone { kind, amount, until }
     fashion: {},   // v0.16.6: the design you chose for each fashion piece
-    maps: { seen: {}, last: '' },   // v0.21.9: S.maps.seen[buildingId] = day you first walked up to it; last = the last town map shown
+    maps: { seen: {}, last: '', told: {}, explained: false },   // v0.21.9: S.maps.seen[buildingId] = day you first walked up to it; last = the last town map shown
     vehicles: { owned: [], active: null, riding: false, uid: 0, drive: false, sales: 0, profit: 0 },   // v0.21.7: bikes, motorcycles and cars from the Three Brothers (spot: a parked tile, or 'drive' when stored in Alex's Thumb Drive 99)
     mounts: { horse: null, riding: false },   // v0.12.7: your horse (name, bond, fed) and whether you are riding
     look: { gender: 'male', hairstyle: '', hair: '', skin: '', body: '', headwear: '' },   // v0.12.4: how your hero looks (blank means the default for that gender)
     kingdom: { standing: 0 },            // v0.12.1: your standing in Aldermark (one number for now)
     gearOwned: [],
     buffs: {},
-    prefs: { ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false },
+    prefs: { ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, intelligentMaps: false },
     subs: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default', uiFont: 'default', size: 'normal', time: 'normal', place: 'bottom' },   // v0.21.2 (uiFont v0.21.3: the menu text font, Inter by default): chat subtitle colour and font for followers and for companions (data/subtitles.json)
     crafts: { made: {} },
     ventures: {},
@@ -869,6 +869,12 @@ export const subSize = () => subOpt('sizes', 'size', 'normal').scale || 1;
 export const subTime = () => subOpt('times', 'time', 'normal').scale || 1;
 export const subPlace = () => subOpt('places', 'place', 'bottom').id;
 export function resetSubs() { S.subs = { ...SUBS().defaults }; emit('subs', { reset: true }); autosave(); return S.subs; }
+// v0.21.10 intelligent maps: a friend tells you what they know (once), and Ines explains regular versus intelligent maps.
+export const mapIntel = () => D.maps?.intelligent || { layers: [], informants: {} };
+export function mapTell(id) {
+  const inf = mapIntel().informants[id]; if (!inf || !S.prefs.intelligentMaps || S.maps.told[id]) return null;
+  S.maps.told[id] = S.time?.day ?? 1; logEvent(`${npcInfo(id)?.name || id} updated your town maps`); autosave(); return inf.line;
+}
 export function setPref(k, v) { if (!(k in S.prefs)) return false; S.prefs[k] = !!v; emit('prefs', { k, v: !!v }); autosave(); return true; }
 
 // ----- chests (2 per town) and enemy drops -----

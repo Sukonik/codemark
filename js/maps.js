@@ -18,6 +18,17 @@ export function currentTown() {
   const last = G.S.maps.last; if (last && cfg().towns.includes(last)) return last;
   return knownTowns()[0]?.id || null;
 }
+// v0.21.10 intelligent maps: which extra layers are on, and who they come from (party by follower role, or a friend who told you).
+export function layers() {
+  if (!G.S.prefs?.intelligentMaps) return [];
+  const party = G.partyIds().map(id => ({ id, def: G.followerDef(id), name: G.npcInfo(id)?.name || id })), out = [];
+  for (const L of G.mapIntel().layers) {
+    const p = L.party && party.find(q => (L.party.role && q.def?.role === L.party.role) || (L.party.ids || []).includes(q.id));
+    const told = L.told && G.S.maps.told?.[L.told] ? (G.npcInfo(L.told)?.name || L.told) : '';
+    if (p || told) out.push({ ...L, from: p ? p.name : told, how: p ? 'travelling with you' : 'told you' });
+  }
+  return out;
+}
 export function visit() {   // record buildings you have walked up to (called while you explore)
   const m = G.S.maps; if (!m) return;
   const tx = G.S.pos.x / 32, ty = G.S.pos.y / 32;
@@ -28,14 +39,16 @@ export function visit() {   // record buildings you have walked up to (called wh
 export function contents(townId) {
   const pl = (G.D.world.places || []).find(p => p.id === townId); if (!pl) return null;
   const [x0, y0, x1, y1] = pl.rect, inR = (x, y) => x >= x0 && x <= x1 && y >= y0 && y <= y1, W = G.D.world;
-  const blds = (W.buildings || []).filter(b => inR(b.x, b.y)).map((b, i) => ({ ...b, cat: kindOf(b), seen: !!G.S.maps.seen[b.id] }));
+  const lay = layers(), on = id => lay.find(l => l.id === id);
+  const blds = (W.buildings || []).filter(b => inR(b.x, b.y) && (b.kind !== 'base' || on('dangers'))).map((b, i) => ({ ...b, cat: kindOf(b), seen: !!G.S.maps.seen[b.id] }));
   blds.forEach((b, i) => b.n = i + 1);
   const pts = [];
   for (const d of W.docks || []) if (inR(d.rect[0], d.rect[1])) pts.push({ type: 'dock', name: d.name, x: d.rect[0], y: d.rect[1], w: d.rect[2] - d.rect[0] + 1, h: 1 });
   for (const g of W.gates || []) if (inR(g.rect[0], g.rect[1])) pts.push({ type: 'gate', name: g.name, x: g.rect[0], y: g.rect[1], w: g.rect[2] - g.rect[0] + 1, h: 1 });
   for (const s of W.markShrines || []) if (inR(s.x, s.y)) pts.push({ type: 'shrine', name: s.name, x: s.x, y: s.y, w: 1, h: 1 });
   for (const p of W.pois || []) if (inR(p.x, p.y) && !p.water) pts.push({ type: 'poi', name: p.name, x: p.x, y: p.y, w: p.w || 1, h: p.h || 1 });
-  for (const c of [...(W.caves || []), ...(W.dungeons || []).map(d => ({ id: d.id, name: d.name, x: d.entrance?.[0], y: d.entrance?.[1], w: 1, h: 1 }))]) if (c.x != null && inR(c.x, c.y)) pts.push({ type: 'cave', name: c.name, x: c.x, y: c.y, w: c.w || 1, h: c.h || 1 });
+  const srcs = { fires: () => (W.fires || []).map(f => ({ name: 'Rest fire', x: f[0], y: f[1] })), chests: () => (W.chests || []).map(c => ({ name: 'Chest', x: c.x, y: c.y })), caches: () => (W.caches || []).map(c => ({ name: c.name, x: c.x, y: c.y })), caves: () => [...(W.caves || []), ...(W.dungeons || []).map(d => ({ name: d.name, x: d.entrance?.[0], y: d.entrance?.[1] }))] };
+  for (const L of lay) for (const s of (srcs[L.src] ? srcs[L.src]() : [])) if (s.x != null && inR(s.x, s.y)) pts.push({ type: L.id, name: s.name, x: s.x, y: s.y, w: s.w || 1, h: s.h || 1, layer: L });
   for (const p of G.D.land?.plots || []) if (p.place === townId) pts.push({ type: 'plot', name: p.name, x: p.rect[0], y: p.rect[1], w: p.rect[2], h: p.rect[3], owned: !!G.S.land?.plots?.[p.id] });
   return { place: pl, rect: pl.rect, blds, pts };
 }
@@ -56,7 +69,7 @@ export function svg(townId) {
     }
   }
   for (const p of c.pts) {
-    const def = cfg().points.find(q => q.id === p.type) || { color: T.ink, glyph: '◆' };
+    const def = p.layer || cfg().points.find(q => q.id === p.type) || { color: T.ink, glyph: '◆' };
     const X = (p.x - x0) * TILE, Y = (p.y - y0) * TILE, PW = p.w * TILE, PH = p.h * TILE;
     if (p.type === 'plot') out += `<rect x="${X}" y="${Y}" width="${PW}" height="${PH}" fill="none" stroke="${def.color}" stroke-width="1.6" stroke-dasharray="4 3"${p.owned ? ` fill-opacity=".3" style="fill:${def.color}"` : ''}/>`;
     else out += `<rect x="${X}" y="${Y}" width="${PW}" height="${PH}" fill="${def.color}" opacity=".85"/><text x="${X + PW / 2}" y="${Y + PH / 2 + 4}" text-anchor="middle" font-size="12" fill="#fff">${def.glyph}</text>`;
