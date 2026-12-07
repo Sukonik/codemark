@@ -3,7 +3,7 @@
  "region": "Frontier",
  "tile": 32,
  "width": 200,
- "height": 418,
+ "height": 514,
  "spawn": [
   18,
   21
@@ -352,6 +352,102 @@
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......T.....................................::..................WWWWWWWWWWWWWWWWWWWWWWW..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..................T.........................::...........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.....................T..............T.......::....T........T...........T.............T...HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................::...........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................::...........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................::...........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................::..........................T.....T..........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...........T................................::...........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..T..............T.....T....................::..........................T...........T....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................T........PPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPP................T...T.....T.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPP............T.........T.....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPP.........T..................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPP............T...............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPP........T...................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPP.............T..............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......................T.....PPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPP..........................T.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.................TT.........PPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.................T.....T....PPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPP...................T.....T..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............T............PPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPP............TT..............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PP......PP......::PP.......PPPPPP.......................T....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..........T.................PP......PP......::PP.......PPPPPP......................T..T..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.....T............T.........PP......PP......::PP.......PPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH....................T.......PP......PP......::PP.......PPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.................T.....T....PPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPP.......................T....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..T...T......T..............PPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPP................T...........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPP............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......................T....PPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPP...........T................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................PPPPPPPPPPPPPPPP::PPPPPPPPPPPPPPP.............T..T...........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................::.......................T.......TT..........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................::...................................T.......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................::..............................T............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................::....................................T......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..T...............T................TT.......::..............................T............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........T...................................::.....T.................T...................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.T............T................T............::...........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.....................T....T......T..........::...........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......................................T....::......T.............T......................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...........T.........................T......::....T.............T........................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............TT......T......................::......T............T.......................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................T.........T..T......T....::....T.T....................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..T..........T.................T............::........................T..................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......................T...........T.........::...........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......T.................T...................::.......T....T..............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................::.........................T.................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.................T..........................::...........T...............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.....T...................T..................::...................T.......................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................::........T..................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................::...........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............................T..............::.............TT............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.....T.............................T........::......T..............T.....................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..T...T...............T.....................::...........................T...............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................::.......T..............T....................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..........T.......T..T...........T...T......::..................T.T......................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........T...........T.......................::........T..................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..T....T....................................::...........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................::.....................T.....................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..........T.......T.........................::..........................T..............T.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............................T........T.....::.............T.............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH................T...........................::...........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH................................T...........::....................T......................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................::........T..T............................T..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............T....................T.......::......T...........T....................T...HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............T...........T................::...........TT........T.....................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............................TT...........::..........T................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................T..................::...........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............TT.............................::.....T.....................T.......T.......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH....T...........................T...........::.......T.........T.....................T...HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............T........T...................::..................T.....T....T.............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......T........T..................T.........::...........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................::.......................T..T..T......T......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..................T...T.....................::.........T.................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH................T...........................::...............................T...........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......T....T...............................::....T......................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..........................T............T....::.......................T...................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................::.......T.........................T.........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.T.................T........................::.....T............................T.T.T....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..................T.........................::........................T...T..............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............T........T...................::...........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH................................T....T......::........................T..................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................T.............TT....::.......T.................T............T....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................::.......T.........................T.T.......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..................T.........................::......T...T...T............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...T........T..T.........T.....T............::..........TT...............T...............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH....................T...............T.......::..................................T........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............T...............T............::..............T....T....T.T.T.....T........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............T.............T.....T...........::...........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..........T...T..................T..........::........................T.T................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH....T.........T.T...................T.......::.........T........T.........T..............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...T...T..T..T...T..........................::...........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............T...T.......T..................::..........T.T..............................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..................T.............T.....T.....::..............T.T....T...........T.......T.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..............T.............................::.........................T....T............HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...........................T................::.....................................T.....HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..............T............T....T...........::.......T..............T.....T...T..........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................::...........................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH::HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
@@ -1418,6 +1514,86 @@
     112,
     320
    ]
+  },
+  {
+   "id": "lyceria_palace",
+   "name": "The Sahrani Palace",
+   "kind": "hall",
+   "x": 93,
+   "y": 346,
+   "w": 9,
+   "h": 5,
+   "roof": "#c9a43a",
+   "door": [
+    97,
+    351
+   ],
+   "keeper": "Rasheed Sahrani",
+   "lines": [
+    "The Sahrani family has ruled Lyceria since the caravans first met the academies. The court receives visitors in the plaza, not in here.",
+    "Speak to the royals standing in the plaza. They like a long conversation."
+   ]
+  },
+  {
+   "id": "lyceria_arcanum",
+   "name": "The Arcanum",
+   "kind": "hall",
+   "x": 109,
+   "y": 346,
+   "w": 8,
+   "h": 5,
+   "roof": "#4a5aa8",
+   "door": [
+    112,
+    351
+   ],
+   "keeper": "Ysolde Sahrani",
+   "lines": [
+    "The academies teach frost and healing magic. Lectures are open to anyone who can sit still for an hour.",
+    "The Arcanum is coming into its own. More of what it teaches arrives in later updates."
+   ]
+  },
+  {
+   "id": "lamplit_cup",
+   "name": "The Lamplit Cup",
+   "kind": "shop",
+   "x": 90,
+   "y": 364,
+   "w": 6,
+   "h": 4,
+   "roof": "#a86a2a",
+   "door": [
+    92,
+    368
+   ]
+  },
+  {
+   "id": "frost_clinic",
+   "name": "The Free Clinic",
+   "kind": "shop",
+   "x": 98,
+   "y": 364,
+   "w": 6,
+   "h": 4,
+   "roof": "#5a8aa8",
+   "door": [
+    100,
+    368
+   ]
+  },
+  {
+   "id": "lantern_market",
+   "name": "The Lantern Market",
+   "kind": "shop",
+   "x": 108,
+   "y": 364,
+   "w": 7,
+   "h": 4,
+   "roof": "#8a5a8a",
+   "door": [
+    110,
+    368
+   ]
   }
  ],
  "pois": [
@@ -1504,7 +1680,7 @@
     341
    ],
    "flag": "lyceriaOpen",
-   "msg": "Lyceria's gate is closed for now. The Arcanum is coming in a later update."
+   "msg": "Lyceria's gate is shut. Captain Kofi Mensah, just this side of it, wants proof you help people: free someone first."
   }
  ],
  "tolls": [
@@ -1539,74 +1715,74 @@
    ],
    "enter": [
     15,
-    367
+    463
    ],
    "exit": [
     15,
-    368
+    464
    ],
    "arena": [
     19,
-    349,
+    445,
     38,
-    359
+    455
    ],
    "bossAt": [
     29,
-    353
+    449
    ],
    "arenaDoor": [
     26,
-    359
+    455
    ],
    "origin": [
     10,
-    348
+    444
    ],
    "torches": [
     [
      13,
-     363
+     459
     ],
     [
      18,
-     363
+     459
     ],
     [
      13,
-     367
+     463
     ],
     [
      18,
-     367
+     463
     ],
     [
      22,
-     365
+     461
     ],
     [
      26,
-     363
+     459
     ],
     [
      26,
-     358
+     454
     ],
     [
      20,
-     351
+     447
     ],
     [
      37,
-     351
+     447
     ],
     [
      20,
-     358
+     454
     ],
     [
      37,
-     358
+     454
     ]
    ],
    "traps": [],
@@ -1615,7 +1791,7 @@
    "pillarGlyphs": [],
    "chest": [
     36,
-    350
+    446
    ]
   },
   {
@@ -1627,81 +1803,81 @@
    ],
    "enter": [
     15,
-    391
+    487
    ],
    "exit": [
     15,
-    392
+    488
    ],
    "arena": [
     19,
-    373,
+    469,
     38,
-    383
+    479
    ],
    "bossAt": [
     29,
-    377
+    473
    ],
    "arenaDoor": [
     26,
-    383
+    479
    ],
    "origin": [
     10,
-    372
+    468
    ],
    "torches": [
     [
      13,
-     387
+     483
     ],
     [
      18,
-     387
+     483
     ],
     [
      13,
-     391
+     487
     ],
     [
      18,
-     391
+     487
     ],
     [
      22,
-     389
+     485
     ],
     [
      24,
-     384
+     480
     ],
     [
      28,
-     384
+     480
     ],
     [
      20,
-     375
+     471
     ],
     [
      37,
-     375
+     471
     ],
     [
      20,
-     382
+     478
     ],
     [
      37,
-     382
+     478
     ]
    ],
    "traps": [
     {
      "kind": "blade",
      "x": 26,
-     "y": 386,
+     "y": 482,
      "axis": "x",
      "range": 1,
      "ms": 1900,
@@ -1710,7 +1886,7 @@
     {
      "kind": "blade",
      "x": 26,
-     "y": 384,
+     "y": 480,
      "axis": "x",
      "range": 1,
      "ms": 1500,
@@ -1719,7 +1895,7 @@
     {
      "kind": "blade",
      "x": 26,
-     "y": 381,
+     "y": 477,
      "axis": "x",
      "range": 1,
      "ms": 1700,
@@ -1731,24 +1907,24 @@
    "pillarGlyphs": [
     [
      22,
-     375
+     471
     ],
     [
      22,
-     381
+     477
     ],
     [
      36,
-     375
+     471
     ],
     [
      36,
-     381
+     477
     ]
    ],
    "chest": [
     36,
-    374
+    470
    ]
   },
   {
@@ -1760,105 +1936,105 @@
    ],
    "enter": [
     15,
-    415
+    511
    ],
    "exit": [
     15,
-    416
+    512
    ],
    "arena": [
     19,
-    397,
+    493,
     38,
-    407
+    503
    ],
    "bossAt": [
     29,
-    401
+    497
    ],
    "arenaDoor": [
     26,
-    407
+    503
    ],
    "origin": [
     10,
-    396
+    492
    ],
    "torches": [
     [
      13,
-     411
+     507
     ],
     [
      18,
-     411
+     507
     ],
     [
      13,
-     415
+     511
     ],
     [
      18,
-     415
+     511
     ],
     [
      22,
-     413
+     509
     ],
     [
      24,
-     407
+     503
     ],
     [
      28,
-     407
+     503
     ],
     [
      20,
-     399
+     495
     ],
     [
      37,
-     399
+     495
     ],
     [
      20,
-     406
+     502
     ],
     [
      37,
-     406
+     502
     ]
    ],
    "traps": [],
    "lava": [
     [
      25,
-     408,
+     504,
      27,
-     410
+     506
     ],
     [
      20,
-     402,
+     498,
      22,
-     403
+     499
     ],
     [
      36,
-     402,
+     498,
      38,
-     403
+     499
     ]
    ],
    "valve": [
     17,
-    412
+    508
    ],
    "pillarGlyphs": [],
    "chest": [
     36,
-    398
+    494
    ]
   }
  ],
@@ -2245,6 +2421,16 @@
     281,
     148,
     345
+   ]
+  },
+  {
+   "id": "lyceria",
+   "name": "Lyceria, the Arcanum",
+   "rect": [
+    60,
+    346,
+    148,
+    441
    ]
   },
   {
@@ -2913,6 +3099,70 @@
   [
    106,
    330
+  ],
+  [
+   89,
+   352
+  ],
+  [
+   97,
+   352
+  ],
+  [
+   111,
+   352
+  ],
+  [
+   119,
+   352
+  ],
+  [
+   89,
+   363
+  ],
+  [
+   97,
+   363
+  ],
+  [
+   107,
+   363
+  ],
+  [
+   115,
+   363
+  ],
+  [
+   103,
+   356
+  ],
+  [
+   106,
+   356
+  ],
+  [
+   103,
+   372
+  ],
+  [
+   106,
+   372
+  ],
+  [
+   103,
+   390
+  ],
+  [
+   106,
+   390
+  ],
+  [
+   103,
+   410
+  ],
+  [
+   106,
+   410
   ]
  ],
  "fauna": [
@@ -3254,6 +3504,72 @@
     284,
     148,
     340
+   ],
+   "max": 3
+  },
+  {
+   "zone": "lyceria_pasture",
+   "animal": "cow",
+   "rect": [
+    62,
+    378,
+    82,
+    398
+   ],
+   "max": 4
+  },
+  {
+   "zone": "lyceria_pasture",
+   "animal": "sheep",
+   "rect": [
+    62,
+    378,
+    82,
+    398
+   ],
+   "max": 4
+  },
+  {
+   "zone": "lyceria_woods_w",
+   "animal": "deer",
+   "rect": [
+    60,
+    376,
+    80,
+    440
+   ],
+   "max": 4
+  },
+  {
+   "zone": "lyceria_woods_w",
+   "animal": "rabbit",
+   "rect": [
+    60,
+    376,
+    80,
+    440
+   ],
+   "max": 5
+  },
+  {
+   "zone": "lyceria_woods_e",
+   "animal": "fox",
+   "rect": [
+    128,
+    344,
+    148,
+    440
+   ],
+   "max": 3
+  },
+  {
+   "zone": "lyceria_woods_e",
+   "animal": "deer",
+   "rect": [
+    128,
+    344,
+    148,
+    440
    ],
    "max": 3
   }

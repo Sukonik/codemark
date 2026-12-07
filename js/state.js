@@ -100,6 +100,7 @@ function defaults() {
     mansion: { stage: 0, path: null, funds: 0, guests: 0 },   // v0.16.3: Nissa's dream (0 untold, 1 told, 2 saving together, 3 bought) and people sheltered there   // v0.16.1: Nissa Tidelove's promise and the gifts you have had from her
     emancipation: { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 },   // v0.15.2: freed people, those sent to safety, and your name with Aldermark's nobles (k1), Lyceria (k2) and townsfolk
     anna: { bonus: false, state: '', paid: false, mansion: false, gift4k: false, title: '', royal: false, outfit: 'annastasia' },   // v0.18.6: Annastasia Valcrest and King Aldric's gifts
+    lyceria: { standing: 0, cleared: {}, duke: false },   // v0.19.0: your name with the Sahrani court (Kingdom 2)
     smith: { last: 0, say: '', weapon: '' },   // v0.18.6: Brynjolf's gifts
     rescues: {},   // v0.15.1: S.rescues[id] = { state: 'active' | 'freed' | 'done', kills, negotiated, outcome, day }
     companions: { lumen: { show: true, distance: 'snug', talk: 'often' }, salt_knight: { show: true, distance: 'snug', talk: 'often' } },   // v0.14.5 Companions menu
@@ -179,6 +180,9 @@ const MIGRATIONS = [
   },
   s => { // rev 9 -> 10 (v0.18.5): the Orchard Road was built where the dungeon blocks used to start, so the dungeons slid 64 rows down; a save standing inside one moves with it
     if (s.pos && s.pos.y >= 282 * 32) s.pos.y += 64 * 32;
+  },
+  s => { // rev 10 -> 11 (v0.19.0): Lyceria was built where the dungeon blocks used to start (row 344), so the dungeons slid 96 rows down
+    if (s.pos && s.pos.y >= 344 * 32) s.pos.y += 96 * 32;
   },
 ];
 export function migrate(s) {
@@ -1547,7 +1551,7 @@ export function checkDeeds() {
   checkSkillCrests();
 }
 // v0.12: a person (or a hall keeper) can say different things as flags change. The first stage whose 'if' flags are all set, 'unless' flags are all clear and 'has' items are in the bag wins.
-export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => (S.inv[k] || 0) >= v) && (st.minStanding || 0) <= (S.kingdom?.standing || 0) && (st.minKills || 0) <= totalKills() && (!st.guild || !!S.guilds[st.guild]) && Object.entries(st.minBest || {}).every(([k, v]) => (S.bards?.best?.[k] || 0) >= v) && (!st.minAffection || (S.markbook.met[n.id]?.affection || 0) >= st.minAffection) && Object.entries(st.minSkill || {}).every(([k, v]) => skillLevel(k) >= v));
+export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => (S.inv[k] || 0) >= v) && (st.minStanding || 0) <= (S.kingdom?.standing || 0) && (st.minKills || 0) <= totalKills() && (st.minRescues || 0) <= rescuesDone() && (!st.guild || !!S.guilds[st.guild]) && Object.entries(st.minBest || {}).every(([k, v]) => (S.bards?.best?.[k] || 0) >= v) && (!st.minAffection || (S.markbook.met[n.id]?.affection || 0) >= st.minAffection) && Object.entries(st.minSkill || {}).every(([k, v]) => skillLevel(k) >= v));
 export const totalKills = () => Object.values(S.stats.kills || {}).reduce((a, b) => a + b, 0);
 export const fillName = t => String(t).replace(/\{house\}/g, S.house || '').replace(/\{charge\}/g, 'crest');
 // v0.12.1: the Alder Archive reads your crest's history out of data/archive.json
@@ -2160,7 +2164,7 @@ export function dogHomeGives() {
   const t = g * list.length; S.gold += t; S.stats.earned += t; emit('gold'); logEvent(`Your guard dogs earned ${t} gold for your houses`);
 }
 export const spouse = () => S.wedding?.spouse || null;
-export const dukeTitle = () => S.anna?.title ? titleName(S.anna.title) : S.wedding?.spouse && S.flags?.duke ? (CS().wedding?.title?.[S.look?.gender === 'female' ? 'female' : 'male'] || 'Duke') : '';
+export const dukeTitle = () => S.anna?.title ? titleName(S.anna.title) : S.lyceria?.duke ? LY().duke.titles[S.look?.gender === 'female' ? 'female' : 'male'] : S.wedding?.spouse && S.flags?.duke ? (CS().wedding?.title?.[S.look?.gender === 'female' ? 'female' : 'male'] || 'Duke') : '';
 export function marry(id) {
   if (spouse() || bondKind(id) !== 'romance') return false;
   S.wedding = { spouse: id, day: S.time.day };
@@ -2210,7 +2214,7 @@ export function grantPlot(id) {   // a plot that is a gift or a prize: the bandi
   logEvent(`${def.name} is yours`); emit('land'); checkDeeds(); autosave(); return true;
 }
 // price helpers: Annastasia's name and a royal title both take a little off
-export const annaDisc = kind => { const A = AW(), a = S?.anna || {}; return Math.min(0.5, (a.bonus ? A.discount?.[kind] || 0 : 0) + (a.royal ? A.king?.royalBonus?.[kind] || 0 : 0)); };
+export const annaDisc = kind => { const A = AW(), a = S?.anna || {}; return Math.min(0.5, (a.bonus ? A.discount?.[kind] || 0 : 0) + (a.royal ? A.king?.royalBonus?.[kind] || 0 : 0) + (S?.lyceria?.duke ? LY().duke?.bonus?.[kind] || 0 : 0)); };
 export const deal = (price, kind = 'goods') => Math.max(1, Math.round(price * (1 - annaDisc(kind))));
 // farming: water a bed to grow it a day closer; Bloom (from Jon's thumb drive) waters every bed at once
 export function waterBed(plot, i) {
@@ -2290,4 +2294,22 @@ export function cossackDeal() {
   const C = AW().cossacks; if (!C || S.flags[C.flag] || !cossackReady()) return { ok: false, msg: C?.wait?.[0] || '' };
   if (S.gold < C.bribe) return { ok: false, msg: C.broke };
   S.gold -= C.bribe; S.flags[C.flag] = true; logEvent('Made peace with the cossacks for ' + C.bribe + ' gold; the Red Mansion trades with you'); emit('gold'); emit('rescue'); autosave(); return { ok: true };
+}
+
+// ---------- v0.19.0: Lyceria, the Arcanum (data/lyceria.json, DRAFT): standing with the Sahrani royals and the Duke or Duchess of Kingdom 2 ----------
+export const LY = () => D.lyceria || { lairs: {}, tiers: [], duke: { titles: {}, bonus: {} } };
+export const lyStanding = () => S?.lyceria?.standing || 0;
+export const lyTier = () => [...(LY().tiers || [])].reverse().find(([min]) => lyStanding() >= min)?.[1] || 'Stranger to Lyceria';
+export const lyCleared = key => !!S.lyceria?.cleared?.[key];
+export const lyAllCleared = () => Object.keys(LY().lairs).every(lyCleared);
+export function lyceriaClear(key) {   // a lair is cleared: its buildings become yours to own, and the royals think better of you
+  const L = LY().lairs[key]; if (!L || lyCleared(key)) return { ok: false };
+  S.lyceria.cleared[key] = S.time.day; S.lyceria.standing += L.standing;
+  for (const f of L.flags) { S.flags[f] = true; for (const d of D.land?.plots || []) if (d.grant === f && !S.land.plots[d.id]) grantPlot(d.id); }
+  logEvent(`${L.name}: cleared. Standing with the Sahrani court is now ${S.lyceria.standing}`); emit('rescue'); emit('look'); autosave(); return { ok: true, toast: L.toast, name: L.name };
+}
+export const lyDukeReady = () => !S.lyceria.duke && lyAllCleared() && lyStanding() >= LY().duke.standing;
+export function lyceriaDuke() {   // all three lairs cleared: Duke or Duchess of Lyceria and a large reward
+  if (!lyDukeReady()) return false; S.lyceria.duke = true; S.gold += LY().duke.gold; S.stats.earned += LY().duke.gold;
+  logEvent(`Rasheed Sahrani named House ${S.house} ${LY().duke.titles[S.look?.gender === 'female' ? 'female' : 'male']} and paid ${LY().duke.gold} gold`); emit('gold'); emit('look'); autosave(); return true;
 }

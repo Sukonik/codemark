@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.19.0",
+   "name": "Lyceria Opens",
+   "date": "2026-12-07",
+   "commit": "pending",
+   "summary": "Kingdom 2 begins: the Lyceria Gate opens once you have freed someone, and the lamplit city of the Sahrani royals is open to explore.",
+   "highlights": [
+    "Captain Kofi Mensah opens the Lyceria Gate once you have finished one rescue",
+    "The city of Lyceria: Sahrani Palace, Arcanum, Lamplit Cup inn, Frost Clinic and Lantern Market",
+    "19 very talkative residents, each with five lines and a story",
+    "Standing with the Sahrani court, and Duke or Duchess of Lyceria with 20000 gold once all three lairs are cleared (the lairs arrive in v0.19.1 and v0.19.2)",
+    "Lair buildings (Ninja Keep and Temple, Lion Stronghold, Tiger Mansion) are ready as properties you can win",
+    "Old saves move safely: dungeons slid 96 rows south, standing positions are shifted for you",
+    "DRAFT lore and art; plan in docs/plans/v0.19-kingdom-2-lyceria.md"
+   ],
+   "screenshots": [
+    "desktop-lyceria-city.jpg",
+    "desktop-lyceria-gate.jpg",
+    "phone-lyceria-city.jpg"
+   ]
+  },
+  {
    "version": "v0.18.8",
    "name": "The Red Mansion",
    "date": "2026-12-07",

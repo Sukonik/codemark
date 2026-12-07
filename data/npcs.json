@@ -3556,6 +3556,443 @@
     "apple"
    ],
    "tags": "proposed, original fantasy RPG character"
+  },
+  {
+   "id": "kofi_mensah",
+   "name": "Kofi Mensah",
+   "x": 99,
+   "y": 336,
+   "cloak": "#a8782a",
+   "skin": "#6a4a32",
+   "mustache": true,
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "lyceriaOpen"
+     ],
+     "minRescues": 1,
+     "set": [
+      "lyceriaOpen"
+     ],
+     "toast": "Lyceria's gate is open",
+     "log": "Captain Kofi Mensah opened Lyceria's gate to House {house}",
+     "lines": [
+      "You freed someone. I heard from a rider at Applewick before you got here. That counts.",
+      "Welcome to Lyceria, House {house}. The gate is open to you. Mind the market: the Lantern Exchange prices everything, including you."
+     ]
+    }
+   ],
+   "lines": [
+    "Halt there, friend. I am Captain Kofi Mensah of the Dune Riders. I never forget a safe water route, and I never forget a face.",
+    "Lyceria does not trade with Aldermark, and the gate is shut to its goods. People are another matter. Show me you help people and the gate opens.",
+    "Free a captive on this road and come back. Applewick's inn has the jobs. Any one will do.",
+    "The desert is quiet this week. The roads are not. Keep your wits.",
+    "If you lose your way inside, follow the lamps. They run from the gate to the plaza, and every cart in Lyceria knows them."
+   ],
+   "role": "Dune Rider captain",
+   "where": "Lyceria, the Arcanum",
+   "bio": "Experienced captain of the Dune Riders. Watches Lyceria's gate from the Orchard Road side.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "rasheed_sahrani",
+   "name": "Rasheed Sahrani",
+   "x": 100,
+   "y": 355,
+   "cloak": "#3a3a9a",
+   "skin": "#c8923a",
+   "mustache": true,
+   "lines": [
+    "Come closer, traveler. A king who shouts across a plaza is a king nobody trusts.",
+    "I will be plain: I do not trade with Aldermark, and I will not start for a crown or a speech. People who free captives are another matter. People are not goods.",
+    "Three places in my kingdom are held by people who should not hold them: a keep of ninjas, a bandit stronghold and a mansion full of cossacks. Beat them and I will remember you.",
+    "Standing in my court is not bought. It is built, one honest deed at a time.",
+    "My family argues about everything. Ask Zahir about caravans, Ysolde about the Arcanum and Nadia about nothing, because she will not tell you."
+   ],
+   "role": "Merchant king of Lyceria",
+   "where": "Lyceria, the Arcanum",
+   "bio": "The lion-folk merchant king, descended from the desert tribes. Refuses all trade with Aldermark.",
+   "likes": [
+    "honey",
+    "wine"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "ysolde_sahrani",
+   "name": "Ysolde Sahrani",
+   "x": 114,
+   "y": 355,
+   "cloak": "#5a6ac0",
+   "skin": "#e8d8c8",
+   "mustache": false,
+   "lines": [
+    "Do not mind the frost on the cobbles. That is mine, and it is a good sign. It means I am not annoyed.",
+    "The academies teach healing, frost and good manners, in that order of difficulty. Most students fail the third.",
+    "I hold my nephews and nieces to the same marks as everyone. Leyla finds this offensive. She is wrong, but offensive.",
+    "If you have magic of your own, show me. If you do not, show me curiosity. I will take either.",
+    "There are rumors about the BlackBeast Order. I do not discuss rumors. I discuss evidence."
+   ],
+   "role": "Archmage and head of the academies",
+   "where": "Lyceria, the Arcanum",
+   "bio": "The strongest Frost mage alive, and head of the academies. Her standards apply to royalty too.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "zahir_sahrani",
+   "name": "Zahir Sahrani",
+   "x": 94,
+   "y": 359,
+   "cloak": "#c8a24a",
+   "skin": "#b8803a",
+   "mustache": false,
+   "lines": [
+    "Ah, a new face! Faces are my favorite cargo. They never spoil and they always pay a little interest.",
+    "I run a caravan through the Barren Reach. The desert is honest: it kills you without small talk.",
+    "My brother Idris ran off to Voltgard to build machines. My father calls them toys. I call them very expensive toys, and I am considering investing.",
+    "If you ever need something from three kingdoms away, ask me. I will bring it back and charge you the story.",
+    "The Lantern Exchange sets the price of everything. I set the price of the stories."
+   ],
+   "role": "Trader prince",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A charming trader prince who runs his own caravan through the Barren Reach.",
+   "likes": [
+    "honey",
+    "apple"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "amira_sahrani",
+   "name": "Amira Sahrani",
+   "x": 118,
+   "y": 360,
+   "cloak": "#b0703a",
+   "skin": "#c08a5a",
+   "mustache": false,
+   "lines": [
+    "Shh. Hold still. There. Now you can move. You walked straight into the range and I am being polite about it.",
+    "I ride the dunes with the Hawkline and the beastfolk tribes. They are better company than most of this court.",
+    "My cousins would tell you the lairs around Lyceria are not our problem. My cousins have never slept in a tent.",
+    "I can teach you to read the wind. It takes a week. You will hate it for six days.",
+    "If you clear out the bandits' stronghold, tell me first. I want to see their faces."
+   ],
+   "role": "Archer of the dunes",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A fearless rider with deep ties to the beastfolk tribes.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "leyla_sahrani",
+   "name": "Leyla Sahrani",
+   "x": 110,
+   "y": 359,
+   "cloak": "#4a8ac0",
+   "skin": "#d0a074",
+   "mustache": false,
+   "lines": [
+    "Oh! Sorry, I was reading while walking again. The book floats, so technically I am not walking into things, the things are walking into me.",
+    "I am top of my year, which means my aunt Ysolde expects twice as much from me. It is exhausting and I love it.",
+    "Rote lessons are a waste. You learn frost by feeling cold, not by copying runes.",
+    "If you want to learn something, ask Theo. He will give you flashcards. He always has flashcards.",
+    "I heard the ninjas took a few of our students. Somebody should do something. I would, but I have an exam."
+   ],
+   "role": "Top student at the academy",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A prodigy who gets impatient with rote lessons.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "nadia_sahrani",
+   "name": "Nadia Sahrani",
+   "x": 90,
+   "y": 355,
+   "cloak": "#3a4a7a",
+   "skin": "#c89a6a",
+   "mustache": false,
+   "lines": [
+    "Hello. Do not curtsy. I am wearing a plain cloak for a reason.",
+    "I walk the lower streets at night. I find people who want to leave their masters and I show them a door. It is not a secret. It is just quiet.",
+    "The Order of the BlackBeast would not like me saying this. I find that I do not mind.",
+    "If you ever free a servant, tell me. I know a family who will take them in. No questions, no seals.",
+    "My father does not know the half of it. My sister knows more. My brother says nothing, which is his way of knowing."
+   ],
+   "role": "Quiet princess",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A quiet princess who frees bound servants at night, and could become an ally against the Order.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "farah_nouri",
+   "name": "Farah Nouri",
+   "x": 97,
+   "y": 372,
+   "cloak": "#e8e0c0",
+   "skin": "#c8946a",
+   "mustache": false,
+   "lines": [
+    "The clinic is free. If someone tries to charge you, tell me their name. I will take it up with them personally.",
+    "I am the chancellor of healing, which means I spend my days arguing with donors and my nights patching people up.",
+    "House Ilmaren gives a lot of gold and expects a lot of degrees. I take the gold and I keep the standards. They do not enjoy this.",
+    "Keep fresh honey in your pack. It closes small wounds faster than most spells.",
+    "Frost magic is lovely, but a clean bandage is better."
+   ],
+   "role": "Chancellor of healing",
+   "where": "Lyceria, the Arcanum",
+   "bio": "She runs the free clinic and puts it before prestige.",
+   "likes": [
+    "honey",
+    "honey_tea"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "theo_lark",
+   "name": "Theo Lark",
+   "x": 124,
+   "y": 362,
+   "cloak": "#6a8ac0",
+   "skin": "#d8b08a",
+   "mustache": false,
+   "lines": [
+    "Pop quiz! Name the three states of frost. No? Do not worry, I will tell you in a moment, after the next question.",
+    "Flashcards are the foundation of civilization. Without flashcards, we would still be chiseling facts onto rocks.",
+    "I once gave a lecture on fire safety during a fire. The students learned a great deal, and then they left.",
+    "If you are in trouble, I will help. I will also test you on it afterward, but I will help.",
+    "Leyla is my best student. She thinks she is my worst, which is why she is my best."
+   ],
+   "role": "Academy lecturer",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A quirky lecturer who tests theory even during emergencies.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "saffi_morad",
+   "name": "Saffi Morad",
+   "x": 112,
+   "y": 371,
+   "cloak": "#3a3a8a",
+   "skin": "#c89a6a",
+   "mustache": false,
+   "lines": [
+    "Welcome to the Lantern Exchange's front yard. Everything you see has a price, including the weather, and I can quote it.",
+    "The lantern seal opens any market in the seven kingdoms. It also closes a few. I decide which.",
+    "Cassius Drey used to run the Exchange. I will not say how he stopped. I will say I got the keys.",
+    "If you need something from far away, I will find it. If you need something nobody sells, I will find out why.",
+    "I like you. That is rarely a good sign for your wallet."
+   ],
+   "role": "Head of the Lantern Exchange",
+   "where": "Lyceria, the Arcanum",
+   "bio": "The negotiator who has a price for nearly everything.",
+   "likes": [
+    "wine",
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "sunny_abiola",
+   "name": "Sunny Abiola",
+   "x": 90,
+   "y": 372,
+   "cloak": "#e8c24a",
+   "skin": "#8a5a3a",
+   "mustache": false,
+   "lines": [
+    "I see... a person who is about to ask what I see. Is it accurate? Of course it is accurate. I am Sunny.",
+    "Cards do not lie, but they do tease. Yours say you will do something clever and then something silly. The order is up to you.",
+    "I told a baker he would burn the bread. He did. He has not forgiven me, but he has bought a smoke alarm.",
+    "Three lairs, three groups, three rewards. That is what the cards say. The cards also say you should drink more water.",
+    "If I tell you something that comes true, you owe me a tea. If it does not, I owe you two."
+   ],
+   "role": "Fortune teller",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A playful seer whose accuracy is unsettling.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "kiran_basu",
+   "name": "Kiran Basu",
+   "x": 117,
+   "y": 366,
+   "cloak": "#e8a43a",
+   "skin": "#b88a5a",
+   "mustache": false,
+   "lines": [
+    "Sit, sit! You look like you have walked the whole Orchard Road. Tea fixes that. I do not take no for an answer, only for coins.",
+    "Everyone tells the tea seller things. I know who is courting whom, which merchant is lying and who is secretly afraid of ducks.",
+    "I keep it all to myself, mostly. Telling is rude. Hinting is merely good manners.",
+    "The best tea in Lyceria comes from the east edge, near the ninja keep. I stopped going. The ninjas are bad for business.",
+    "If you are ever sad, come here. I will make you a tea so bad you will cheer up out of spite."
+   ],
+   "role": "Tea merchant",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A friendly tea seller who hears everyone's secrets.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "ottilie_fenn",
+   "name": "Ottilie Fenn",
+   "x": 88,
+   "y": 360,
+   "cloak": "#7a3a6a",
+   "skin": "#e0b894",
+   "mustache": false,
+   "lines": [
+    "Shh, softly. Some of these books are not on the shelf for a reason, and the reason has a black beast on its seal.",
+    "I sell recipes, maps and poems out front. In the back, I keep the things people were told to forget.",
+    "A good book is a door. A banned book is a door with a very good lock. I am rather good with locks.",
+    "If you find a book about the Order or about Oriomark, bring it to me. I will keep it safe and I will not ask where you found it.",
+    "You have kind eyes. Please do not tell the Order I said so."
+   ],
+   "role": "Bookseller",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A bookseller who risks her safety to preserve banned works.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "pim_sorrel",
+   "name": "Pim Sorrel",
+   "x": 119,
+   "y": 369,
+   "cloak": "#b0502a",
+   "skin": "#c07040",
+   "mustache": false,
+   "lines": [
+    "Hello! I was not stealing that. I was borrowing it ahead of schedule.",
+    "I only take from the Order of the BlackBeast. They have plenty. It is practically a public service.",
+    "Do not worry, I would never rob you. You look like you have already been robbed by an inn.",
+    "If you see a black beast seal, do not touch it. Tell me. I have uses for those.",
+    "They say foxes are tricksters. We are mostly just early."
+   ],
+   "role": "Fox-folk thief",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A clever fox-folk thief who targets only the Order.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "lark_whitlow",
+   "name": "Lark Whitlow",
+   "x": 86,
+   "y": 368,
+   "cloak": "#7a7a7a",
+   "skin": "#d8b894",
+   "mustache": false,
+   "lines": [
+    "Sorry. I should not be here. I mean, I am free, but I keep forgetting. Old habits.",
+    "I ran away from the Order. They keep servants bound with a black magic of their own. Mine broke when I crossed the border, and I still do not know how.",
+    "Princess Nadia found me. She did not ask a single question. She just said the door was this way.",
+    "If you see anyone with a torn beast seal, be gentle. They are scared. I was.",
+    "Someday I want to help others do what I did. Today I want to sit very still and drink tea."
+   ],
+   "role": "Runaway servant",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A runaway servant from the Order whose courage launches the liberation arc.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "zainab_qadir",
+   "name": "Zainab Qadir",
+   "x": 122,
+   "y": 355,
+   "cloak": "#c8a46a",
+   "skin": "#c0a070",
+   "mustache": false,
+   "lines": [
+    "Do not move. Good. A moving target is a conversation. A still target is a decision.",
+    "I lead the Hawkline, the archers who train against the desert wind. We shoot in storms for fun. Do not ask.",
+    "Samira is my best scout. She will tell you that. She will also tell you she is not, which proves it.",
+    "If you can hit a target in a crosswind, come see me. If you cannot, come see me anyway. I will give you tea.",
+    "The wind knows where you are going. I only help it along."
+   ],
+   "role": "Head of the Hawkline",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A disciplined hawk-folk archer who reads motion before releasing a shot.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "samira_haddad",
+   "name": "Samira Haddad",
+   "x": 121,
+   "y": 364,
+   "cloak": "#c0a47a",
+   "skin": "#c09a6a",
+   "mustache": false,
+   "lines": [
+    "You are standing in my sightline. Not a problem, I am just mentioning it.",
+    "I scout the lairs for the Dune Riders. I count the guards, the exits and the days between their shifts.",
+    "The ninjas to the east are quiet, which is worse than loud. The bandits are loud, which is better. The cossacks are fashionable, which is irritating.",
+    "I would join a fight against any of them. I just prefer to know the layout first.",
+    "If you need a scout, I know the dunes. If you need a friend, I know the dunes better."
+   ],
+   "role": "Hawk-folk Dune Rider",
+   "where": "Lyceria, the Arcanum",
+   "bio": "A focused scout who trains with beastfolk riders.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
+  },
+  {
+   "id": "adil_rahman",
+   "name": "Adil Rahman",
+   "x": 108,
+   "y": 369,
+   "cloak": "#e8b43a",
+   "skin": "#c0905a",
+   "mustache": true,
+   "lines": [
+    "Eat! You are too thin. I can tell from the way you hold your spoon.",
+    "I cooked for the academy for thirty years. Now I cook for whoever walks in. The students never said thank you. The travelers do.",
+    "A good stew is patience. A great stew is patience plus one secret ingredient. I will not tell you the secret. It is cardamom.",
+    "If you have apples from Applewick, bring them. I will make a tart. I will keep half. Rent.",
+    "Do not trust a cook who is not tasting. Do not trust a cook who is only tasting."
+   ],
+   "role": "Retired academy cook",
+   "where": "Lyceria, the Arcanum",
+   "bio": "Supports affordable meals at the Lamplit Cup.",
+   "likes": [
+    "apple_tart",
+    "honey"
+   ],
+   "tags": "registry character, original fantasy RPG"
   }
  ]
 }

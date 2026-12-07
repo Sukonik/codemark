@@ -1262,6 +1262,7 @@ export class WorldScene extends Phaser.Scene {
     if (n.id === G.AW().king?.npc && G.kingStage()) return this.kingTalk(n);   // v0.18.6: the secret, the gifts and the titles
     if (n.id === G.AW().drive?.npc) return this.haleTalk(n);
     if (n.id === G.AW().cossacks?.npc) return this.ilyaTalk(n);
+    if (n.id === G.LY().royal && G.lyDukeReady()) return dialog(this.awLines(n, G.LY().duke.lines.map(l => l.replace('{title}', G.LY().duke.titles[G.S.look?.gender === 'female' ? 'female' : 'male']))), () => { G.lyceriaDuke(); toast(`You are now ${G.dukeTitle()}`, 'gold big'); refreshHud(); });   // v0.19.0
     if (n.id === G.AW().smith?.npc && G.S.smith?.say) { const t = G.S.smith.say.replace(/^[^:]*: /, ''), w = G.S.smith.weapon; G.S.smith.say = ''; return dialog([[n.name, t]], () => { toast(`${w} forged for you`, 'gold big'); refreshHud(); }); }
     const gv = G.RS().rescues.find(r => r.giver === n.id && r.source === 'noble');
     if (gv && !G.rescueState(gv.id)) return dialog(gv.intro.map(l => { const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; }), () => { if (G.acceptRescue(gv.id)) { toast(`Rescue job: ${gv.title}`, 'gold big'); refreshQuest && refreshQuest(); } });

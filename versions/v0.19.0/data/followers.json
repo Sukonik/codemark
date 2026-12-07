@@ -1,0 +1,928 @@
+{
+ "note": "Followers, Kinship and Romance (v0.9). Lore and numbers are DRAFT until Nate reviews them. Rules live in js/state.js, everything tunable lives here.",
+ "addon": "followers-and-household",
+ "cap": 4,
+ "minutesPerDay": 1440,
+ "kinship": {
+  "from": 10,
+  "to": 100,
+  "item": "silver_kin_necklace",
+  "bonus": 10
+ },
+ "romance": {
+  "from": 20,
+  "item": "gold_union_ring",
+  "bonus": 20
+ },
+ "maxBonus": 20,
+ "home": {
+  "id": "home",
+  "name": "Your Hall (Emberwell)",
+  "x": 25,
+  "y": 29
+ },
+ "offers": [
+  {
+   "item": "silver_kin_necklace",
+   "name": "Silver Kin Necklace",
+   "price": 40,
+   "blurb": "Seals Kinship. Friendship, for good.",
+   "where": "inns"
+  },
+  {
+   "item": "gold_union_ring",
+   "name": "Gold Union Ring",
+   "price": 100,
+   "blurb": "Seals Romance. Only for someone you mean it with.",
+   "where": [
+    "cairn_inn",
+    "cairn_dorm",
+    "windfall_inn"
+   ]
+  },
+  {
+   "item": "kinship_token",
+   "name": "Friendship Token",
+   "price": 12,
+   "blurb": "Counts as 2 kinship days.",
+   "where": "inns",
+   "kind": "kinship",
+   "days": 2
+  },
+  {
+   "item": "kinship_charm",
+   "name": "Silver Friendship Charm",
+   "price": 18,
+   "blurb": "Counts as 3 kinship days.",
+   "where": "inns",
+   "kind": "kinship",
+   "days": 3
+  },
+  {
+   "item": "romance_letter",
+   "name": "Heartfelt Letter",
+   "price": 25,
+   "blurb": "Counts as 5 romance days.",
+   "where": "inns",
+   "kind": "romance",
+   "days": 5
+  },
+  {
+   "item": "romance_keepsake",
+   "name": "Rose Keepsake",
+   "price": 30,
+   "blurb": "Counts as 6 romance days.",
+   "where": "inns",
+   "kind": "romance",
+   "days": 6
+  }
+ ],
+ "followers": [
+  {
+   "id": "tova",
+   "role": "combat",
+   "roleLabel": "Axe combat",
+   "guild": "redaxe",
+   "weapon": "axe",
+   "hit": 3,
+   "everyMs": 1300,
+   "join": "Cairn needs its Red Axe out in the world. Lead on.",
+   "advice": [],
+   "buffName": "Red Axe Bond",
+   "buffText": "+1 damage with axes",
+   "quest": {
+    "id": "romance_tova",
+    "title": "The Axe That Held the Line",
+    "cache": "cache_tova",
+    "item": "tova_heirloom",
+    "itemName": "Tova's lost heirloom axe-head",
+    "accept": "My old axe-head, the one that held the line in the mine, went missing years ago. I think it is buried in the rubble past the mine gate. Will you look?",
+    "clue": "Search the rubble south of the Mine Gate in Cairn.",
+    "found": "Under the stones: a red-edged axe-head, still sharp.",
+    "reward": {
+     "gold": 150,
+     "weapon": "crimson_timber"
+    },
+    "cutscene": {
+     "title": "At the Deepfire Forge",
+     "lines": [
+      [
+       "Tova",
+       "I stood right here the day the roof came down. Forty miners behind me and one axe in my hands."
+      ],
+      [
+       "Tova",
+       "I thought I lost it that day. You gave it back."
+      ],
+      [
+       "Tova",
+       "Take Crimson Timber. I had it forged from the old handle and the new head. It is yours, and so am I."
+      ]
+     ]
+    }
+   },
+   "talk": {
+    "join": [
+     "Right. I am on your side now, which means the mountain is also on your side. It does not know yet.",
+     "If we fight, stand behind me. If we lose, stand behind me faster.",
+     "I counted my axes this morning. Three. I named them Tuesday, Wednesday and Gerald.",
+     "Cairn runs on soup and stubbornness. I brought both, but the soup is mostly stubbornness.",
+     "Do not worry about the slimes. They are just angry puddles with ambition.",
+     "Swing from the hips, shout from the belly. If it still stands, shout louder.",
+     "I once out-stared a rockfall. It blinked first. Rocks have no manners.",
+     "Keep walking, I will keep guard. If you hear me hum, something is about to be chopped."
+    ],
+    "kinship": [
+     "You walk like someone who pays back favors. I like that. It is rare, like clean boots in a mine.",
+     "My mother said never trust a person who hates soup. You have had three bowls. You are family now.",
+     "If anyone gives you trouble, I know a lot of places in this world where trouble can be quietly put down.",
+     "I used to travel alone. Turns out the quiet was just the echo of nobody laughing at my jokes."
+    ],
+    "romance": [
+     "I would say something poetic, but all my poems rhyme with 'axe'. Max, tax, wax. See? Tragic.",
+     "I polished the axe-head you found. I also polished it a second time. And a third. Do not tell the others.",
+     "There are forty miners who would follow me anywhere. I would rather you walked beside me. Not behind. Beside.",
+     "You make the hard parts lighter. Also you carry the snacks. Both count as love in Cairn.",
+     "If the roof ever comes down again, I will hold it up with one hand and hold your hand with the other. I have practiced.",
+     "I have chopped a thousand things and never once wanted to stop for a sunset. Look at that. Ruined me completely."
+    ],
+    "later": {
+     "any": [
+      "Three days together and nobody has tried to rob us. I am almost insulted.",
+      "I counted the stars last night. I got to eleven and then I got hungry."
+     ],
+     "kinship": [
+      "You sit closer to the fire than the others do. I notice. I approve."
+     ],
+     "romance": [
+      "I polished my axe for our date. That counts as dressing up, yes?"
+     ]
+    }
+   },
+   "guildNudge": "Join the Red Axe at the hall here in Cairn, and I'll swing at your side. No trial needed, just the dues."
+  },
+  {
+   "id": "orrin",
+   "role": "advice",
+   "roleLabel": "Construction advice",
+   "guild": "stonebound",
+   "join": "A builder should see what gets built. I'll come along.",
+   "advice": [
+    {
+     "on": "plots",
+     "text": "Good ground here. Check the plot signs, and bring stone and planks."
+    },
+    {
+     "on": "night",
+     "text": "Never frame a roof in the dark. Save the work for morning."
+    },
+    {
+     "on": "place",
+     "place": "gloomwilds",
+     "text": "Vines and jungle trees give plenty of logs. Cut them, but watch the ground. Some of that green is alive."
+    }
+   ],
+   "buffName": "Stonebound Bond",
+   "buffText": "Construction materials cost 5% less (discounts capped at 50%)",
+   "quest": {
+    "id": "romance_orrin",
+    "title": "The Bridgewright's Promise",
+    "cache": "cache_orrin",
+    "item": "orrin_instrument",
+    "itemName": "Orrin's measuring rule",
+    "accept": "My first measuring rule, the copper one, I left at the old hillside site when the work stopped. Could you find it?",
+    "clue": "Look on the open ground at the south-west edge of Cairn.",
+    "found": "A copper rule, green with age but true.",
+    "reward": {
+     "gold": 150,
+     "gear": "orrins_copper_rule"
+    },
+    "cutscene": {
+     "title": "On the Stonebound bridge",
+     "lines": [
+      [
+       "Orrin",
+       "Every structure is a promise to the people who come after us."
+      ],
+      [
+       "Orrin",
+       "I measured this span with that rule. It never lied once."
+      ],
+      [
+       "Orrin",
+       "Keep Orrin's Copper Rule. Measure something good with it."
+      ]
+     ]
+    }
+   },
+   "talk": {
+    "join": [
+     "Good. Now there are two sets of eyes on this world's crooked walls. Mine are the ones with a level.",
+     "I will point out anything that is badly built. I will point out a great deal.",
+     "Bridges are just promises with good footing. I make a lot of promises.",
+     "I measured your hat on the way here. It is off by a thumb. Do not tell me it is fashion.",
+     "Never trust a staircase that creaks on purpose. Never trust a mason who laughs at the word mortar.",
+     "I am not slow. The stone is simply taking its time and I am respecting that.",
+     "If you build, build level. If you cannot build level, build with a lot of paint.",
+     "My apprentice quit over a single crooked shelf. I hope he found a gentler wall."
+    ],
+    "kinship": [
+     "You listen when I talk about foundations. Do you know how rare that is? Rarer than a straight wall in Saltby.",
+     "I have drawn a small plan for you, in case you ever want a hall with proper drainage. It is in my pocket. It is damp.",
+     "Friends are like load-bearing walls. You only notice them when everything leans.",
+     "There is a room in my plans labeled 'Guest, Favorite.' It is the best room. Guess who it is for."
+    ],
+    "romance": [
+     "I measured the distance between us just now. Six feet. I would like to fix that. Structurally speaking.",
+     "Every stone I set, I think of you. This is inconvenient, because I keep setting them in the wrong place.",
+     "I drew a bridge today and it curved. Orrin Slate drew a curve. You have done something terrible to me.",
+     "When the world feels uneven, you are my level. Please do not take that as an insult. It is my highest praise.",
+     "I would build you a house with a tall window, a warm hearth, and a door that never sticks. Yes, the door is the romantic part.",
+     "Mortar sets in a day. This has set in a lot longer. I think it is permanent. I would like it to be."
+    ],
+    "later": {
+     "any": [
+      "That wall is leaning. I am trying very hard not to fix it.",
+      "I measured the road while we walked. It is eleven paces shorter than the signpost claims."
+     ],
+     "kinship": [
+      "You listen when I talk about joints and beams. Nobody does that. Thank you."
+     ],
+     "romance": [
+      "I drew a plan for a cottage with a window facing the sunrise. It is not for anyone in particular. It is for you."
+     ]
+    }
+   },
+   "guildNudge": "Take up the Stonebound ledger and I'll come along. A builder should see what gets built."
+  },
+  {
+   "id": "ines",
+   "role": "advice",
+   "roleLabel": "Travel advice",
+   "guild": "wayfinders",
+   "join": "A map is only a promise until someone walks it. Let's walk it.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "saltby",
+     "text": "Saltby: harbor winds, good fish, and the Wayfinders' Lodge. Mind the tide at the east dock."
+    },
+    {
+     "on": "place",
+     "place": "cairn",
+     "text": "Cairn is hill country. The road north has a cave on it. Do not walk it at night."
+    },
+    {
+     "on": "place",
+     "place": "camp",
+     "text": "Wayfarers' Rest. Travelers swap news here. Good place to plan a route."
+    },
+    {
+     "on": "night",
+     "text": "Night travel is for people with lamps and bad ideas. We have a lamp."
+    },
+    {
+     "on": "place",
+     "place": "gloomwilds",
+     "text": "Camps and huts are marked on the road. Rest there when poisoned or hurt. The big gate is far south, along the winding stone."
+    }
+   ],
+   "buffName": "Wayfinder Bond",
+   "buffText": "Route hints: she points you to the nearest unopened chest",
+   "quest": {
+    "id": "romance_ines",
+    "title": "Beyond the Last Map",
+    "cache": "cache_ines",
+    "item": "ines_chart",
+    "itemName": "Ines's expedition chart",
+    "accept": "The chart from my last expedition was left at the harbor overlook, wedged in the old post. I never went back for it.",
+    "clue": "Check the post at Saltby's harbor overlook, north-east of the town.",
+    "found": "A rolled chart, salt-stained, with the route half drawn.",
+    "reward": {
+     "gold": 150,
+     "gear": "wayfinders_compass"
+    },
+    "cutscene": {
+     "title": "At the harbor overlook",
+     "lines": [
+      [
+       "Ines",
+       "This is where the expedition set out. I was meant to draw the rest of the map."
+      ],
+      [
+       "Ines",
+       "Now we will draw it together."
+      ],
+      [
+       "Ines",
+       "Take the Wayfinder's Compass. It always points to somewhere worth going."
+      ]
+     ]
+    }
+   },
+   "talk": {
+    "join": [
+     "Welcome to the expedition. Rule one: we write down where we are going. Rule two: we ignore rule one.",
+     "I packed rope, rations, a map, a second map, and a third map in case the first two disagree.",
+     "The best routes are the ones nobody asked about. Also, the ones with snacks.",
+     "I count my steps out of habit. Right now we are at nine hundred and something. Do not make me lose count.",
+     "If we get lost, it is not lost. It is an alternate route with extra scenery.",
+     "The sea has opinions. The road has opinions. I listen to both and then do what the map says.",
+     "Keep your boots dry, your lamp lit, and your complaints short. Mine are three words long: 'Where is lunch?'",
+     "I have a theory about every hill. Most of them are wrong, but they are very confident."
+    ],
+    "kinship": [
+     "You travel well. That is the highest compliment I give, right after 'brought extra socks.'",
+     "I have started marking spots on my map with a tiny symbol for you. It looks like a smug lantern.",
+     "A good companion is better than a good compass. A good compass cannot laugh at my puns.",
+     "I wrote your name in the margin of the Wayfinders ledger. Nobody can erase margin notes. It is a sacred law I just invented."
+    ],
+    "romance": [
+     "Of all the places I have mapped, my favorite is wherever you are standing. It is hard to chart. You keep moving.",
+     "I tried drawing the stars tonight and they all came out arranged like your face. Terrible cartography. Magnificent.",
+     "If I ever stop wandering, I want it to be because someone made 'here' feel as good as 'out there.' Hello. It is you.",
+     "I would follow you off the edge of the map. Politely, and with a rope. I am romantic, not reckless.",
+     "I packed two cups on this trip. I told myself it was for guests. It is not for guests.",
+     "Wherever the road ends, I would like to arrive with you. Or a bit before, so I can set up the tent. Then you."
+    ],
+    "later": {
+     "any": [
+      "A map is just a very polite opinion about the ground.",
+      "I wrote 'we are definitely not lost' in the margin. In pencil, to be safe."
+     ],
+     "kinship": [
+      "I'd share my last compass with you. Not my last biscuit."
+     ],
+     "romance": [
+      "I pressed a flower into my field journal today. The caption says 'you, probably'."
+     ]
+    }
+   },
+   "guildNudge": "Join the Wayfinders and I'll walk the roads with you. I only travel with members of the guild."
+  },
+  {
+   "id": "kaia",
+   "role": "combat",
+   "roleLabel": "Dual-blade combat",
+   "guild": "twinfangs",
+   "weapon": "dual_blades",
+   "hit": 2,
+   "twin": true,
+   "everyMs": 1100,
+   "join": "I was never good at standing still. Let's go.",
+   "advice": [],
+   "buffName": "Twin Fangs Bond",
+   "buffText": "+5% double-strike chance (limit 60%)",
+   "quest": {
+    "id": "romance_kaia",
+    "title": "The Tide's Unfinished Song",
+    "cache": "cache_kaia",
+    "item": "kaia_blade_case",
+    "itemName": "Kaia's old blade case",
+    "accept": "My old crew stashed a pair of blades by the docks before we split. I want them back, with you at my side.",
+    "clue": "Search the dock edge on Saltby's east shore.",
+    "found": "A tarred case, and inside, two curved blades, wrapped in sailcloth.",
+    "reward": {
+     "gold": 150,
+     "weapon": "twin_current"
+    },
+    "cutscene": {
+     "title": "On the Saltby docks",
+     "lines": [
+      [
+       "Kaia",
+       "My crew sang a song when we cast off. We never finished it."
+      ],
+      [
+       "Kaia",
+       "I left the blades so I would have to come back. I came back."
+      ],
+      [
+       "Kaia",
+       "Twin Current is yours. Let's finish the song."
+      ]
+     ]
+    }
+   },
+   "talk": {
+    "join": [
+     "You are hiring blades? Great. I have two, and a pocket full of questionable opinions.",
+     "We do not do forms in Twin Fangs. We do improvisation. If you see me spin for no reason, that was the plan.",
+     "Left blade, right blade, left blade again. That is a dance move and also a fight. Sometimes both.",
+     "I have a rule: never fight on an empty stomach. My second rule is that I make up rules when I am hungry.",
+     "If a monster comes, I will be loud. If a monster is quiet, I will be louder. Silence is rude.",
+     "I name my blades Hello and Goodbye. In that order. Usually.",
+     "Do not stand near my swing. Actually stand near it. I like having a witness.",
+     "Let us go cause a decent amount of chaos, respectfully, and for a good cause."
+    ],
+    "kinship": [
+     "You back me up without being asked. That is the whole Twin Fangs creed, plus snacks.",
+     "I have a spare blade I do not use. I named it after you. It is the pointy one. Take that however you like.",
+     "Loyalty is easy when your friend is as ridiculous as you. We are a very ridiculous pair.",
+     "If I disappear, check the roof of the nearest tavern. If I am not there, check the next tavern. Or the dock."
+    ],
+    "romance": [
+     "I have been practicing a serious face. It lasted four seconds. Then you smiled at me and the whole thing collapsed.",
+     "I used to fight to prove I was fearless. Now I fight so you can walk safely. It is a much better reason.",
+     "My blades have a rhythm. Yours is the only one I want to dance to. Yes, that was a pun. No, I will not apologize.",
+     "If you ever wonder whether I am coming back, I will. Every time. I will even bring snacks for the trip back.",
+     "Twin Fangs say two blades are better than one. I say two people are better than any blade. Do not tell the guild.",
+     "I would write you a love song, but I only know one chord. It is a bad chord. It is also the one I mean."
+    ],
+    "later": {
+     "any": [
+      "I haven't stolen anything today. Remarkable progress.",
+      "Someone asked me to define 'borrowing' and I charged them a coin for the lesson."
+     ],
+     "kinship": [
+      "If the whole crew sinks, I am swimming to you first. Do not make it weird."
+     ],
+     "romance": [
+      "I practiced a speech for you in the mirror. The mirror was moved. I did not rehearse that part."
+     ]
+    }
+   },
+   "guildNudge": "Put your name down with the Twin Fangs and I'm yours. I was never good at standing still anyway."
+  },
+  {
+   "id": "calla",
+   "role": "medic",
+   "roleLabel": "Medic, patches you up",
+   "exclusive": "outpost",
+   "heal": {
+    "everyMs": 14000,
+    "amount": 2
+   },
+   "join": "Medical researcher, reporting for field duty. Try not to need me too much. Also, try to need me a little.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "gloomwilds",
+     "text": "This air is why I became a doctor. Stay on the roads or wear the mask, and tell me if you feel dizzy."
+    },
+    {
+     "on": "night",
+     "text": "Night patrols are when people forget to eat. Eat something. That is a medical order."
+    }
+   ],
+   "buffName": "Calla's Tea",
+   "buffText": "warm company, steady nerves",
+   "talk": {
+    "join": [
+     "Spore sickness starts as a cough and ends as a very long nap. I would rather skip the nap.",
+     "I packed bandages, tea, and a small bell. The bell is for pixies. Do not ask.",
+     "If you take a hit, hold still. I will be quick. I am very quick, and a little rude.",
+     "The doctor says I worry too much. I say he does not worry enough. We balance.",
+     "I keep a list of every plant that has tried to kill me. It is long. It is also alphabetical.",
+     "Walk on the roads when you can. The haze is thinner there. I measured it, with a ribbon.",
+     "I do not mind the monsters. I mind the ones that bite before they introduce themselves.",
+     "Hold the lantern a little higher, would you? I want to see which leaf that is before I touch it."
+    ],
+    "kinship": [
+     "You eat when you are told. I like that. It is rare in a fighter.",
+     "You said thank you to the herbalist's monkey. I am quietly impressed.",
+     "If anyone is ever rude to you, I know a tea that makes people very sleepy. Just saying.",
+     "I used to count patients. Now I count the days you stay upright. Good numbers lately."
+    ],
+    "romance": [
+     "I would like to say something clever, but all I can think of is 'drink water'. Drink water. I mean it with love.",
+     "You smile when I patch you up. Please stop. It makes my hands shake. It also does not.",
+     "I have a small sprig pressed in my notebook. It is from the day we met. It is not medical. It is just mine.",
+     "If the jungle ever takes my voice, I will say your name last. After the herbs. Before the bell.",
+     "You are the only patient I have ever wanted to see again. That is unprofessional. I am keeping it.",
+     "Stay beside me. Not for safety. For the company. The haze is better with you in it."
+    ],
+    "later": {
+     "any": [
+      "Three days out and nobody has fainted. The doctor owes me tea.",
+      "I counted your bandages. Fewer than last week. That is progress, and also slightly my pride."
+     ],
+     "kinship": [
+      "You have been careful lately. I noticed. Keep it up."
+     ],
+     "romance": [
+      "I brought two cups of tea. One is yours. Do not tell me the other is also yours."
+     ]
+    }
+   }
+  },
+  {
+   "id": "odessa",
+   "role": "combat",
+   "roleLabel": "Slingshot scout",
+   "exclusive": "outpost",
+   "weapon": "slingshot",
+   "hit": 3,
+   "everyMs": 1200,
+   "join": "Fieldwork with a view of the beasts. Finally. I will take notes. You take the front.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "gloomwilds",
+     "text": "Wolf howls shave your strength, spiders web the road, bears take your lunch. Burn the web, dodge the lunge, never share your food."
+    },
+    {
+     "on": "night",
+     "text": "Night is when the super beasts leave their caves. Their hours are posted in my sketchbook. Mostly dusk."
+    }
+   ],
+   "buffName": "Scout's Eye",
+   "buffText": "a sharper eye for beasts",
+   "talk": {
+    "join": [
+     "Number one rule of beast research: be somewhere else when the beast arrives. Number two: sketch fast.",
+     "I draw them first, then I name them. The raptor was 'Pete'. He did not enjoy it.",
+     "The jungle dog barks twice before it lunges. Twice. Count it, and you win.",
+     "The spider monkey is faster than it looks. Everything in this jungle is faster than it looks.",
+     "My slingshot is not for killing. It is for politely asking something to go away.",
+     "I keep a drawing of every mob that has ever chased me. The wall of shame is a whole hut.",
+     "Look at that moth. Beautiful wings, terrible manners. Do not breathe the dust.",
+     "The big ones come out at set hours. If you know the hour, you know the day. I wrote it all down, somewhere."
+    ],
+    "kinship": [
+     "You listen to my theories all the way through. Nobody does that. The doctor pretends to.",
+     "I named a beetle after you. It is a very good beetle. Brave. Round.",
+     "If we get cornered, aim for their wind-up. Every beast has one, even the polite ones.",
+     "Back at the Outpost I draw a little map of where we have walked. You are the dotted line."
+    ],
+    "romance": [
+     "I made a field guide of the Gloomwild. Page one is you, standing very still. I was supposed to be drawing a frog.",
+     "If the jungle ever stops being dangerous, I think I would miss it. Only because you would be in it.",
+     "Walk close. It is not for safety. I cannot hear you think from far away.",
+     "I wrote our names in the margin of the creature chart. Small. In pencil. Do not tell the doctor.",
+     "The spiders spin silk and the pixies throw glitter and I just want to hold your hand for a while. That is a lot of nouns.",
+     "You are the most interesting thing I have ever studied. I am going to need a bigger notebook."
+    ],
+    "later": {
+     "any": [
+      "Days of fieldwork, no major injuries. The doctor will want a statistic. I will give him a sketch.",
+      "I found a new bug. It is on your hat. Do not move. It is a good bug."
+     ],
+     "kinship": [
+      "I trust you with my notebook. That is a lot."
+     ],
+     "romance": [
+      "I drew the sunset. Then I drew you looking at the sunset. Then I stopped drawing and just looked."
+     ]
+    }
+   }
+  },
+  {
+   "id": "salt_knight",
+   "role": "combat",
+   "roleLabel": "Greatsword duelist",
+   "weapon": "greatsword",
+   "hit": 5,
+   "everyMs": 1100,
+   "join": "The tide goes where you go, Commander.",
+   "advice": [],
+   "buffName": "Tide Oath",
+   "buffText": "A steady blade at your side: rushes foes and draws their attention",
+   "talk": {
+    "join": [
+     "I have fought worse than you. Not many.",
+     "Lead on, Commander. I will follow and complain quietly.",
+     "The sea is behind me. Good riddance.",
+     "Armor, sword, one grudge. I travel light.",
+     "If it moves and is rude, I will handle it.",
+     "Saltby had good fish. I regret nothing.",
+     "You fight like someone who has read the rules and ignored them.",
+     "Do not worry. I died once. It was fine."
+    ],
+    "kinship": [
+     "You are the first rival who stayed to drink the ale.",
+     "Call me Knight. Only you."
+    ],
+    "romance": [
+     "The tide comes in. So do I, apparently."
+    ],
+    "pathLight": [
+     "Must you shine so bright? My armor is rusting from the glare, Commander.",
+     "A noble rescue. Truly, we are the heroes of a children's ballad.",
+     "You help everyone. I will pretend not to mind."
+    ],
+    "pathDark": [
+     "Ah, sneaking through shadows again. I died once; I'd rather not make it a habit.",
+     "Cold, ruthless, efficient. You remind me of the tide.",
+     "The dark suits you. It suits my armor, too."
+    ]
+   }
+  },
+  {
+   "id": "nissa_tidelove",
+   "role": "combat",
+   "roleLabel": "Katana combat",
+   "weapon": "saltwind_katana",
+   "hit": 5,
+   "everyMs": 900,
+   "promise": true,
+   "join": "I will walk with you. Let us find the people who need us.",
+   "advice": [],
+   "buffName": "Tidelove Oath",
+   "buffText": "A katana at your side: quick cuts against shadow-fighters",
+   "talk": {
+    "join": [
+     "The blade is only the second best thing my family makes. The first is people who refuse to give up.",
+     "Keep your guard up. Shadow-fighters never fight fair.",
+     "Saltby salt is in my blood. So is stubbornness. Mostly stubbornness.",
+     "I am a noble, yes. I mostly use it to get doors opened for other people.",
+     "If we find a hostage, I take the left. You take whatever comes at the right.",
+     "Every rescue is a small argument with the world. I intend to win a lot of them.",
+     "My mother says a katana is only as good as the one who draws it. She says that about everything.",
+     "I have never lost a person I promised to help. Let us not start."
+    ],
+    "kinship": [
+     "You came when I asked. That is rarer than you think.",
+     "My family would like you. Warning: they will try to sell you a bow.",
+     "Friend, let us make the roads safe.",
+     "If anyone asks, I introduced us on purpose."
+    ],
+    "romance": [
+     "You keep showing up. I had better admit I like it.",
+     "If the world were fair, I would have met you sooner.",
+     "Walk beside me. I will draw for you, always.",
+     "I have a quiet forge at the back of the house. Some evening, I will show you.",
+     "I forged a small blade once, only for someone I trusted. I think I have found them.",
+     "Stay close. The best part of the road is you."
+    ],
+    "later": {
+     "any": [
+      "We have freed a good many roads between us.",
+      "I used to think one blade could not matter. I was wrong."
+     ],
+     "kinship": [
+      "You have made my family proud, and that is not easy."
+     ],
+     "romance": [
+      "Come home with me, when it is quiet."
+     ]
+    },
+    "pathLight": [
+     "You shine. The captive can see it from far off.",
+     "Everyone deserves a hand, and you give it freely. I like that."
+    ],
+    "pathDark": [
+     "The dark is only a hand that is not afraid. Use it well.",
+     "They will say you are not kind. You free people. I know which of those matters."
+    ]
+   }
+  },
+  {
+   "id": "cass_tidelove",
+   "role": "combat",
+   "roleLabel": "Archer and katana",
+   "weapon": "hunters_yumi",
+   "weapons": [
+    "hunters_yumi",
+    "sefas_keepsake"
+   ],
+   "hit": 4,
+   "everyMs": 1000,
+   "join": "Archer for hire, jokes included at no extra charge.",
+   "advice": [],
+   "buffName": "Tidelove Cheer",
+   "buffText": "A yumi at range and a katana up close. Switch between them in the Followers menu",
+   "talk": {
+    "join": [
+     "I am the family's best archer. Nissa is the family's best everything else. We have a deal.",
+     "Left side, right side, I do not mind. I mind the front. The front is where the sharp things are.",
+     "Gran packed me three lunches. I ate them before we left the Gateway.",
+     "If you need a ranged hand I am your man. If you need a close one, I have a katana and an opinion.",
+     "I will help whatever you are up to. Light, dark, in between. Good company is good company.",
+     "They say I joke too much. I say the road needs it.",
+     "Do not look so serious. The bad guys can smell it.",
+     "Nissa will want a full report. I will make it dramatic."
+    ],
+    "kinship": [
+     "You are officially my favourite person to get shot at near.",
+     "If you ever cook, tell me. I will bring the appetite.",
+     "Family dinner is Sundays. You are on the list.",
+     "I would take an arrow for you. A small one. In a nice spot."
+    ],
+    "romance": [
+     "Careful, I am running out of jokes. Not feelings.",
+     "Move over. The view is better beside you.",
+     "You make the road feel short.",
+     "I would never say this to a crowd, so... hi.",
+     "My grandmother has questions. Brace yourself.",
+     "Walk with me. It is quieter than it looks."
+    ],
+    "later": {
+     "any": [
+      "Funny. I came along for a day and stayed for the roads.",
+      "Gran says I am taller since I joined you. I think it is the posture."
+     ],
+     "kinship": [
+      "You are family now. Terrible news for you, wonderful for me."
+     ],
+     "romance": [
+      "If someone asks, I was very cool about all of this."
+     ]
+    },
+    "pathLight": [
+     "You do the kindest things so loudly. I love it.",
+     "Everyone gets a hand. That is how Nissa raised us."
+    ],
+    "pathDark": [
+     "You scare people. They tip better, probably.",
+     "Whatever you pick, I have your back. That is the family rule."
+    ]
+   }
+  },
+  {
+   "id": "annastasia",
+   "role": "advice",
+   "roleLabel": "Royal envoy",
+   "rescue": "rebel_princess",
+   "royal": true,
+   "join": "Fine. Someone has to keep you from overpaying for things.",
+   "advice": [
+    {
+     "on": "plots",
+     "text": "Never pay the first price for land. Say my name and ask again."
+    },
+    {
+     "on": "place",
+     "place": "kingsreach",
+     "text": "Home, and quieter than I remember. Father will want to see us."
+    }
+   ],
+   "buffName": "Valcrest Name",
+   "buffText": "A permanent discount on goods, weapons and land, because of her name. She changes outfits from the Followers menu",
+   "talk": {
+    "join": [
+     "Do not curtsy. Nobody curtsies in the forest.",
+     "I cannot be your servant, steward or thane. Status forbids it. I will be your friend, which is worse for you.",
+     "Haggle first, then flatter, then pay. It works every time.",
+     "My father is very silly about me. Ignore him when he is not looking.",
+     "If a shopkeeper squints at you, say my name. Quietly. They remember it loudly.",
+     "I have never been this far from a ballroom. It is wonderful and the shoes are wrong.",
+     "Blonde, blue-eyed and in a ditch. Not the story I would have written.",
+     "Whatever happens, I would rather be here than politely safe at home."
+    ],
+    "kinship": [
+     "You are the first person who asked me what I wanted.",
+     "If anyone says the Valcrest name in a shop, smile and nod. It saves coin.",
+     "Friends are better than courtiers. They do not bow. They tell me when I am wrong.",
+     "I would take a rebel's rope for you again. Maybe with better boots."
+    ],
+    "romance": [
+     "I could get used to your company. Do not tell my father.",
+     "Walk beside me. Properly. That is a royal order.",
+     "I used to think a crown was a weight. Next to you it is only a hat.",
+     "Careful with that look. I might frame it.",
+     "If you ask my father for anything, ask him for the hat.",
+     "I am twenty and I know exactly who I want beside me. That is the whole speech."
+    ],
+    "later": {
+     "any": [
+      "Funny how a rescue turns into a habit.",
+      "I still keep the name quiet. It works harder that way."
+     ],
+     "kinship": [
+      "Friends are better than courtiers."
+     ],
+     "romance": [
+      "If Father asks, I was very dignified about all of this."
+     ]
+    }
+   }
+  },
+  {
+   "id": "brynjolf",
+   "role": "combat",
+   "roleLabel": "Smith and fighter",
+   "rescue": "viking_smith",
+   "weapon": "hammer",
+   "hit": 5,
+   "everyMs": 1400,
+   "gifts": true,
+   "join": "A smith should see the world. Mind the sparks.",
+   "advice": [],
+   "buffName": "Ashbeard Forge",
+   "buffText": "A hammer in a fight, and every few days he forges you something good. His skill is weapons, so he is never a servant or steward",
+   "talk": {
+    "join": [
+     "My skill is weapons. Serving tea is not my skill. Do not ask.",
+     "The vikings wanted an armory. I gave them dull axes and sharp opinions.",
+     "A good edge starts with a good fire.",
+     "I am working on something for you. No, I will not say what.",
+     "Smell that? Wood smoke. We are near a forge.",
+     "Beards are an investment. This one is paying off.",
+     "Nobody ever thanks the smith. Do not start. I will get suspicious.",
+     "Show me a rusty blade and I will show you a bad week."
+    ],
+    "kinship": [
+     "You pulled me out of a longship and I will not forget it.",
+     "Come by any forge. I will tell you what you are doing wrong.",
+     "I made you something small. Check your pack. Do not thank me.",
+     "Friends get the good steel."
+    ],
+    "romance": [
+     "Careful. I get sentimental near hot metal.",
+     "A steady hand, a warm fire, and you. That is plenty.",
+     "I have forged many things. This is the first time I wanted to give one away.",
+     "When it cools we will talk. Right now I am a little hot.",
+     "If I go quiet, it means I am happy.",
+     "Stay. The anvil is loud and you are the only quiet in it."
+    ],
+    "later": {
+     "any": [
+      "Forge, road, repeat. Suits me.",
+      "I hear the vikings still hunt for me. Let them come."
+     ],
+     "kinship": [
+      "Friends get the good steel."
+     ],
+     "romance": [
+      "If I go quiet, it means I am happy."
+     ]
+    }
+   }
+  }
+ ],
+ "dance": {
+  "lines": [
+   "You and {name} share a quick dance.",
+   "{name} laughs and spins you around."
+  ],
+  "ms": 2600
+ },
+ "damage": {
+  "note": "Fighters hit for a random range around their base, crit sometimes, and bonds add a little. Kaia strikes twice.",
+  "spread": 0.4,
+  "crit": 0.12,
+  "critMult": 2,
+  "kinshipBonus": 1,
+  "romanceBonus": 1,
+  "weaponScale": 0.5
+ },
+ "banterEveryMs": [
+  60000,
+  110000
+ ],
+ "laterAfterDays": 3,
+ "distances": [
+  {
+   "id": "snug",
+   "name": "Snug",
+   "px": 30,
+   "text": "Close behind you (the way it has been)."
+  },
+  {
+   "id": "medium",
+   "name": "Medium",
+   "px": 46,
+   "text": "A little more breathing room."
+  },
+  {
+   "id": "far",
+   "name": "Far",
+   "px": 64,
+   "text": "Well back, out of your way."
+  }
+ ],
+ "talkModes": [
+  {
+   "id": "often",
+   "name": "Often",
+   "text": "They chatter now and then, and Orrin and Ines give tips."
+  },
+  {
+   "id": "asked",
+   "name": "When spoken to",
+   "text": "Quiet until you press Talk on their card."
+  },
+  {
+   "id": "never",
+   "name": "Not at all",
+   "text": "Silent. No chatter, no tips, no Talk button."
+  }
+ ],
+ "jungleKnock": {
+  "chance": 0.18,
+  "ms": 90000,
+  "note": "Combat followers and medics can be knocked out by jungle mobs. They never die. They get up at a camp, hut or town, or after a while."
+ },
+ "pack": {
+  "note": "v0.12.7. Followers keep their weapon sheathed in a pack (nothing floats beside them). The pack also holds a little cash and basic items, and you can trade with it.",
+  "gold": [
+   5,
+   40
+  ],
+  "items": {
+   "combat": {
+    "shashlik": 1
+   },
+   "medic": {
+    "honey": 1,
+    "honey_tea": 1
+   },
+   "advice": {
+    "honey_tea": 1
+   }
+  },
+  "buyMarkup": 1.2,
+  "sellRate": 0.8
+ }
+}

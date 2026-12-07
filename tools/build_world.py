@@ -584,6 +584,44 @@ OR_FAUNA = [
     {"zone": "orchard_woods_e", "animal": "deer", "rect": [137, 284, 148, 340], "max": 4}, {"zone": "orchard_woods_e", "animal": "fox", "rect": [137, 284, 148, 340], "max": 3},
 ]
 
+# ---- v0.19.0 Lyceria, the Arcanum (DRAFT): Kingdom 2, south of the Orchard Road gate ----
+# Rows are inserted BEFORE the dungeon blocks again, so the dungeons slide down by LY_ROWS (js/state.js MIGRATIONS shifts saves standing inside one).
+LY_ROWS = 96
+LY_Y0 = H                                         # first Lyceria row (344)
+for _ in range(LY_ROWS):
+    g.append(["H"] * W)
+H += LY_ROWS
+lrng = random.Random(1900)                        # its own seed, so nothing older moves
+LY = [60, LY_Y0, 148, LY_Y0 + LY_ROWS - 3]         # the open country, x60 to 148, y344 to 437
+rect(LY[0], LY[1], LY[2], LY[3], ".")
+rect(104, LY[1], 105, LY[3] + 2, ":")             # the road runs on through the city
+rect(88, 351, 120, 372, "P")                       # the city plaza and its paved streets
+rect(104, 351, 105, 372, ":")
+ly_buildings = [
+    {"id": "lyceria_palace", "name": "The Sahrani Palace", "kind": "hall", "x": 93, "y": 346, "w": 9, "h": 5, "roof": "#c9a43a", "door": [97, 351],
+     "keeper": "Rasheed Sahrani", "lines": ["The Sahrani family has ruled Lyceria since the caravans first met the academies. The court receives visitors in the plaza, not in here.", "Speak to the royals standing in the plaza. They like a long conversation."]},
+    {"id": "lyceria_arcanum", "name": "The Arcanum", "kind": "hall", "x": 109, "y": 346, "w": 8, "h": 5, "roof": "#4a5aa8", "door": [112, 351],
+     "keeper": "Ysolde Sahrani", "lines": ["The academies teach frost and healing magic. Lectures are open to anyone who can sit still for an hour.", "The Arcanum is coming into its own. More of what it teaches arrives in later updates."]},
+    {"id": "lamplit_cup", "name": "The Lamplit Cup", "kind": "shop", "x": 90, "y": 364, "w": 6, "h": 4, "roof": "#a86a2a", "door": [92, 368]},
+    {"id": "frost_clinic", "name": "The Free Clinic", "kind": "shop", "x": 98, "y": 364, "w": 6, "h": 4, "roof": "#5a8aa8", "door": [100, 368]},
+    {"id": "lantern_market", "name": "The Lantern Market", "kind": "shop", "x": 108, "y": 364, "w": 7, "h": 4, "roof": "#8a5a8a", "door": [110, 368]},
+]
+for b in ly_buildings: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
+buildings += ly_buildings
+for _ in range(420):                              # pine and juniper woods, off the road, the city and the lairs
+    x, y = lrng.randint(LY[0] + 1, LY[2] - 1), lrng.randint(LY[1] + 2, LY[3] - 1)
+    if 100 <= x <= 109: continue
+    if 84 <= x <= 128 and 344 <= y <= 376: continue
+    if 60 <= x <= 74 and 352 <= y <= 364: continue
+    if (134 <= x <= 147 and 378 <= y <= 400) or (116 <= x <= 128 and 416 <= y <= 424) or (60 <= x <= 72 and 402 <= y <= 410): continue
+    if g[y][x] == ".": g[y][x] = "T"
+LY_LAMPS = [[89, 352], [97, 352], [111, 352], [119, 352], [89, 363], [97, 363], [107, 363], [115, 363], [103, 356], [106, 356], [103, 372], [106, 372], [103, 390], [106, 390], [103, 410], [106, 410]]
+LY_FAUNA = [
+    {"zone": "lyceria_pasture", "animal": "cow", "rect": [62, 378, 82, 398], "max": 4}, {"zone": "lyceria_pasture", "animal": "sheep", "rect": [62, 378, 82, 398], "max": 4},
+    {"zone": "lyceria_woods_w", "animal": "deer", "rect": [60, 376, 80, 440], "max": 4}, {"zone": "lyceria_woods_w", "animal": "rabbit", "rect": [60, 376, 80, 440], "max": 5},
+    {"zone": "lyceria_woods_e", "animal": "fox", "rect": [128, 344, 148, 440], "max": 3}, {"zone": "lyceria_woods_e", "animal": "deer", "rect": [128, 344, 148, 440], "max": 3},
+]
+
 # ---------- v0.14.1 dungeons: walk-in torchlit chambers ----------
 # Each dungeon is a block of stone appended below the world (rows after the Kingsreach map). A door on the surface leads in
 # (entrance), a door inside leads out (exit). Geometry lives here; boss rules live in data/bosses.json.
@@ -659,7 +697,7 @@ world = {
     ],
     "markShrines": shrines5,
     "gates": [{"id": "aldermark_gate", "name": "The Aldermark Gate", "rect": [84, 177, 112, 177], "back": [100, 176], "flag": "aldermarkOpen", "msg": "The gate is shut. Speak with Captain Voss at the gate."},
-              {"id": "lyceria_gate", "name": "The Lyceria Gate", "rect": [104, OR[3], 105, OR[3]], "back": [104, OR[3] - 2], "flag": "lyceriaOpen", "msg": "Lyceria's gate is closed for now. The Arcanum is coming in a later update."}],   # v0.12: closed until your crest is registered
+              {"id": "lyceria_gate", "name": "The Lyceria Gate", "rect": [104, OR[3], 105, OR[3]], "back": [104, OR[3] - 2], "flag": "lyceriaOpen", "msg": "Lyceria's gate is shut. Captain Kofi Mensah, just this side of it, wants proof you help people: free someone first."}],   # v0.12: closed until your crest is registered
     "tolls": [{"id": "gate_river", "name": "The Gate Toll", "rect": [174, 80, 177, 80], "gold": 15, "minutes": 240}],   # the sea road to the gateway costs a small toll
     "spore": [[GX0, EDGE_END + 1, GX1, GY1]],      # toxic air: slow poison unless you wear a Filter Mask (roads and camps are clear)
     "dungeons": dungeons,
@@ -684,6 +722,7 @@ world = {
         {"id": "emberwell", "name": "Emberwell", "rect": [6, 3, 31, 33]},
         {"id": "applewick", "name": "Applewick", "rect": [APPLE[0], APPLE[1], APPLE[2], APPLE[3]]},
         {"id": "orchard_road", "name": "The Orchard Road", "rect": [OR[0], OR[1] - 1, OR[2], OR[3] + 2]},
+        {"id": "lyceria", "name": "Lyceria, the Arcanum", "rect": [LY[0], LY[1], LY[2], LY[3] + 2]},
         {"id": "camp", "name": "Wayfarers' Rest", "rect": [64, 15, 77, 27]},
         {"id": "saltby", "name": "Saltby", "rect": [81, 9, 117, 33]},
         {"id": "cairn", "name": "Cairn", "rect": [70, 50, 118, 74]},
@@ -715,8 +754,8 @@ world = {
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS],
-    "fauna": FAUNA + OR_FAUNA,
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS],
+    "fauna": FAUNA + OR_FAUNA + LY_FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 58, 31], "max": 7},
         {"enemy": "orange_slime", "rect": [92, 37, 96, 43], "max": 3, "roam": 3},

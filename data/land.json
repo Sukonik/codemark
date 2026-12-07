@@ -401,6 +401,119 @@
    "prebuilt": "apple_fort",
    "grant": "rebelsBeaten",
    "blurb": "The rebels' old stockade east of the Orchard Road, with its own apple orchard. Yours once the rebels are driven out and their prisoner is free. Apples wait on the table each morning."
+  },
+  {
+   "id": "ly_lamplight_townhouse",
+   "name": "Lamplight Townhouse",
+   "place": "lyceria",
+   "rect": [
+    122,
+    356,
+    4,
+    3
+   ],
+   "size": "small",
+   "price": 900,
+   "seller": "Saffi Morad",
+   "blurb": "A narrow townhouse on a lamplit street, small and cheap. Owning property in Lyceria draws the Order's eye, so choose with care."
+  },
+  {
+   "id": "ly_saffron_court",
+   "name": "Saffron Court",
+   "place": "lyceria",
+   "rect": [
+    122,
+    362,
+    6,
+    4
+   ],
+   "size": "medium",
+   "price": 2800,
+   "seller": "Saffi Morad",
+   "blurb": "A merchant's house with a courtyard and a shopfront. The Order's attention follows property here."
+  },
+  {
+   "id": "ly_fort",
+   "name": "The Lyceria Fort",
+   "place": "lyceria",
+   "rect": [
+    62,
+    356,
+    8,
+    6
+   ],
+   "size": "estate",
+   "price": 9000,
+   "seller": "Rasheed Sahrani",
+   "blurb": "An old frontier fort on the west wall. A big plot and a big price. The Order's attention follows property here."
+  },
+  {
+   "id": "ly_ninja_keep",
+   "name": "Ninja Keep",
+   "place": "lyceria",
+   "rect": [
+    136,
+    380,
+    7,
+    5
+   ],
+   "size": "medium",
+   "price": 0,
+   "seller": "Rasheed Sahrani",
+   "prebuilt": "ninja_keep",
+   "grant": "ninjaKeepFree",
+   "blurb": "A black-timbered keep on the east edge, held by ninjas. Yours once the ninjas are chased out (coming in v0.19.1)."
+  },
+  {
+   "id": "ly_ninja_temple",
+   "name": "Ninja Temple",
+   "place": "lyceria",
+   "rect": [
+    138,
+    394,
+    6,
+    5
+   ],
+   "size": "medium",
+   "price": 0,
+   "seller": "Rasheed Sahrani",
+   "prebuilt": "ninja_temple",
+   "grant": "ninjaTempleFree",
+   "blurb": "A small temple behind the keep. Yours once the ninjas are chased out (coming in v0.19.1)."
+  },
+  {
+   "id": "ly_lion_stronghold",
+   "name": "Lion Stronghold",
+   "place": "lyceria",
+   "rect": [
+    118,
+    418,
+    8,
+    5
+   ],
+   "size": "estate",
+   "price": 0,
+   "seller": "Rasheed Sahrani",
+   "prebuilt": "lion_stronghold",
+   "grant": "lionBeaten",
+   "blurb": "The bandits' stronghold in the south-east. Yours once the bandits are chased out (coming in v0.19.2)."
+  },
+  {
+   "id": "ly_tiger_mansion",
+   "name": "Tiger Mansion",
+   "place": "lyceria",
+   "rect": [
+    62,
+    404,
+    8,
+    5
+   ],
+   "size": "estate",
+   "price": 0,
+   "seller": "Rasheed Sahrani",
+   "prebuilt": "tiger_mansion",
+   "grant": "tigerBeaten",
+   "blurb": "The cossacks' mansion on the far west edge. Yours once the cossacks are chased out (coming in v0.19.2)."
   }
  ],
  "blueprints": [
@@ -759,6 +872,88 @@
      "minutes": 0
     }
    ]
+  },
+  {
+   "id": "ninja_keep",
+   "name": "Ninja Keep",
+   "sizes": [
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#2a2a3a",
+   "blurb": "A black-timbered keep with hidden doors. Rest and sleep here. A scout's catch waits each morning.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ],
+   "gives": {
+    "hide": 1
+   }
+  },
+  {
+   "id": "ninja_temple",
+   "name": "Ninja Temple",
+   "sizes": [
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#4a3a5a",
+   "blurb": "A quiet temple with a training yard. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "lion_stronghold",
+   "name": "Lion Stronghold",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#a8782a",
+   "blurb": "A stone stronghold under a lion banner. Rest and sleep here. Venison and hide wait on the table each morning.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ],
+   "gives": {
+    "venison": 2,
+    "hide": 1
+   }
+  },
+  {
+   "id": "tiger_mansion",
+   "name": "Tiger Mansion",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#c06a2a",
+   "blurb": "A striped-roof mansion with a long hall. Rest and sleep here. Wine waits on the table each morning.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ],
+   "gives": {
+    "wine": 1
+   }
   }
  ],
  "planned": [
