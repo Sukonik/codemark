@@ -502,11 +502,12 @@ export class WorldScene extends Phaser.Scene {
   spawnRescueCaptors() {                                                  // v0.15.1: the captors of an open rescue job wait at their site, a few at a time
     const S = G.S;
     for (const r of G.RS().rescues) {
-      const st = G.rescueState(r.id); if (!st || st.state !== 'active' || !G.captorsLeft(r.id)) continue;
+      const st = G.rescueState(r.id), camp = !!r.camp && st?.state === 'done';   // v0.18.7: a viking camp never empties
+      if (!st || (!camp && (st.state !== 'active' || !G.captorsLeft(r.id)))) continue;
       const [sx, sy] = r.site; if (Math.hypot(S.pos.x / T - sx, S.pos.y / T - sy) > 26) continue;
-      const alive = this.slimes.filter(m => m.sp?.rescue === r.id && !m.leaving).length, left = G.captorsLeft(r.id);
+      const alive = this.slimes.filter(m => m.sp?.rescue === r.id && !m.leaving).length, left = camp ? G.captorTotal(r.id) : G.captorsLeft(r.id);
       if (alive >= left) continue;
-      const order = r.captors.flatMap(c => Array(c.n).fill(c.enemy)), enemy = order[Math.min(order.length - 1, (st.kills || 0) + alive)];
+      const order = r.captors.flatMap(c => Array(c.n).fill(c.enemy)), enemy = order[Math.min(order.length - 1, camp ? alive : (st.kills || 0) + alive)];
       this.trySpawn({ enemy, rect: [sx - 3, sy - 3, sx + 3, sy + 3], max: 99, rescue: r.id });
     }
   }
@@ -970,7 +971,7 @@ export class WorldScene extends Phaser.Scene {
       const i = this.slimes.indexOf(sl); if (i >= 0) this.slimes.splice(i, 1);
       this.tweens.killTweensOf(sl.s);
       this.tweens.add({ targets: sl.s, alpha: 0, scaleY: 0.2, duration: 220, onComplete: () => sl.s.destroy() });
-      G.noteMob(sl.kind, 'kills'); G.countWeaponKill(sl.by); if (sl.sp?.rescue) { G.rescueKill(sl.sp.rescue); if (!G.captorsLeft(sl.sp.rescue)) toast('The captors are down. Go and free the hostage.', 'gold big'); }
+      G.noteMob(sl.kind, 'kills'); G.countWeaponKill(sl.by); if (sl.sp?.rescue) { G.rescueKill(sl.sp.rescue); if (G.rescueState(sl.sp.rescue)?.state === 'active' && !G.captorsLeft(sl.sp.rescue)) toast('The captors are down. Go and free the hostage.', 'gold big'); }
       if (sl.pilfered) { S.gold += sl.pilfered; this.float(sl.x, sl.y - 58, `+${sl.pilfered} gold back`, '#ffd36a'); }
       if (sl.sp?.respawnMin) sl.sp.coolUntil = G.nowMin() + sl.sp.respawnMin;
       const k = S.stats.kills; k[sl.kind] = (k[sl.kind] || 0) + 1; if (cfg.like) k[cfg.like] = (k[cfg.like] || 0) + 1;   // orange slimes count as slimes too

@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.18.7",
+   "name": "Fort and Lodge Grounds",
+   "date": "2026-12-07",
+   "commit": "b54cbf0",
+   "summary": "Beat the rebels and the Apple Fort with its own orchard is yours. The bandits' lodge gets real hunting grounds. The vikings never leave: no peace, no property.",
+   "highlights": [
+    "Apple Fort: free Annastasia, drive out the rebels and the stockade is yours, with an apple orchard behind it and apples on the table each morning",
+    "Briar Hollow Lodge now sits in hunting grounds with deer, rabbits and foxes, still yours when the bandits are beaten",
+    "The viking camp is a recurring fight: the vikings return, you cannot make peace with them and you cannot own their camp",
+    "Bandits and rebels stay gone once defeated"
+   ],
+   "screenshots": [
+    "desktop-apple-fort.jpg",
+    "desktop-lodge-grounds.jpg",
+    "phone-fort-orchard.jpg",
+    "desktop-fort-orchard.jpg",
+    "desktop-viking-camp.jpg",
+    "phone-apple-fort.jpg"
+   ]
+  },
+  {
    "version": "v0.18.6",
    "name": "The Applewick Story",
    "date": "2026-12-07",

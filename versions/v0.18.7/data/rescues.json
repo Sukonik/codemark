@@ -1,0 +1,728 @@
+{
+ "_note": "DRAFT. v0.15.1 Rescues. Rumors and walls and nobles hand out rescue jobs. Fight the captors (or talk, when it is allowed), free the hostage, then choose what they become. All names, lore and numbers are proposed (DRAFT), not canon. Hostages are adults.",
+ "lore": [
+  "In Aldermark a household runs on service. The old houses keep servants (steady hands), stewards (keepers of a place) and thanes (sworn guards of a hearth).",
+  "Honest service is a paid, signed promise called the Hearth Oath, and a servant may walk away at dawn. That is the law, and most houses keep it.",
+  "Some estates do not. Behind the fine gates of a few noble houses, and in labor camps and caravans on the back roads, people are held in bonds they never signed: the enslaved. The Crown looks away because the estates feed the kingdom. Lyceria, across the sea, does not look away, and it has closed its harbors to Aldermark's goods (the embargo).",
+  "Once you free someone, the bond is gone for good, and nobody can keep or assign them as enslaved again. They can go to safety in Lyceria, or accept a place in your household as a free, paid servant.",
+  "A free servant earns Trust through fair wages, time, small kindnesses and their own errands. Trust opens the way up: steward, follower, and at last thane, a respected holder of a hearth of their own.",
+  "Pro-slavery nobles will not forgive you. In Aldermark a freed follower or thane can travel disguised as a servant. In Lyceria, every person you free or lift up raises your name with the townsfolk.",
+  "Royal and noble families pay well to have their own returned, and many a knight was made that way."
+ ],
+ "sources": {
+  "inn": "Overheard at the bar",
+  "board": "Pinned to the quest wall",
+  "noble": "A noble asks for help"
+ },
+ "boards": [
+  "harborwatch",
+  "cairn_yard",
+  "kingsreach_market"
+ ],
+ "roles": [
+  {
+   "id": "servant",
+   "name": "Servant",
+   "text": "Starts here after being freed and hired. Paid chores and gathering.",
+   "open": true
+  },
+  {
+   "id": "steward",
+   "name": "Steward",
+   "text": "Trust 30. Runs a business or tends a plot of yours while you are away.",
+   "open": true
+  },
+  {
+   "id": "follower",
+   "name": "Follower",
+   "text": "Trust 60 and 10 days of service. Joins your party and fights beside you.",
+   "open": true
+  },
+  {
+   "id": "thane",
+   "name": "Thane",
+   "text": "Trust 100, 30 days of service, and a title (400 gold). Governs a plot of yours and guards the hearth. Can ride with you as a Follower, then go home again.",
+   "open": true
+  }
+ ],
+ "bonds": [
+  {
+   "id": "kinship",
+   "name": "Max out kinship"
+  },
+  {
+   "id": "romance",
+   "name": "Max out romance"
+  }
+ ],
+ "rescues": [
+  {
+   "id": "millers_apprentice",
+   "title": "The Miller's Apprentice",
+   "source": "inn",
+   "type": "commoner",
+   "rumor": "They say a young miller's apprentice was snatched off the south road. A few bandits are holding her in a roadside camp, east of the vale. Somebody ought to do something.",
+   "brief": "Bandits took Wynne Ashby, the miller's apprentice, from the south road. Free her.",
+   "hostage": "wynne",
+   "site": [
+    68,
+    34
+   ],
+   "captors": [
+    {
+     "enemy": "bandit",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "Oh! You came. I thought nobody would. I can bake, carry, and read a ledger, if that is any use to you."
+   ],
+   "reward": {
+    "gold": 60
+   },
+   "hostage_adult": true,
+   "errand": {
+    "item": "wool",
+    "n": 2,
+    "text": "Wynne would like two bundles of wool to mend a worn coat.",
+    "name": "Fetch wool"
+   }
+  },
+  {
+   "id": "inkwell_scribe",
+   "title": "The Inkwell Scribe",
+   "source": "board",
+   "type": "scholar",
+   "rumor": "A notice, in a neat hand: a scribe was taken from the Saltby road by hooded men who moved like shadows. Reward on safe return.",
+   "brief": "Ninjas took Corin Vale, a scribe, from the Saltby road. Free him.",
+   "hostage": "corin_vale",
+   "site": [
+    106,
+    37
+   ],
+   "captors": [
+    {
+     "enemy": "ninja",
+     "n": 2
+    }
+   ],
+   "thanks": [
+    "I was starting to think my pens had outlived me. Thank you. I keep very good books."
+   ],
+   "reward": {
+    "gold": 90
+   },
+   "hostage_adult": true,
+   "errand": {
+    "item": "plank",
+    "n": 2,
+    "text": "Corin needs two planks for a writing desk of his own.",
+    "name": "Fetch planks"
+   }
+  },
+  {
+   "id": "thessaly_ravelle",
+   "title": "Lady Thessaly of Ravelle",
+   "source": "noble",
+   "giver": "cedric",
+   "type": "royal",
+   "rumor": "",
+   "brief": "Lady Thessaly Ravelle was taken from the royal road by hired swords. Her family will pay well to have her home.",
+   "intro": [
+    "Prince Cedric: Lady Thessaly Ravelle was taken on the royal road three days ago. Hired swords, and good ones. Someone with money and no honor is behind it.",
+    "Prince Cedric: Bring her out and House Ravelle will be generous, and so will I. Or, if she would rather stay in your service, that is her choice."
+   ],
+   "hostage": "thessaly",
+   "site": [
+    87,
+    184
+   ],
+   "captors": [
+    {
+     "enemy": "hireling",
+     "n": 3
+    },
+    {
+     "enemy": "bandit",
+     "n": 1
+    }
+   ],
+   "diplomacy": {
+    "name": "Pay the ransom",
+    "gold": 300,
+    "skill": "commerce",
+    "level": 3,
+    "text": "The captors would rather have coin than blood. Pay 300 gold and they walk away (Commerce 3)."
+   },
+   "thanks": [
+    "Free at last, and by a stranger. House Ravelle will not forget it."
+   ],
+   "return": {
+    "gold": 1200,
+    "weapon": "ravelle_rapier",
+    "gear": "ravelle_signet",
+    "text": "House Ravelle pays 1,200 gold and gives you the Ravelle Rapier and a Signet Ring."
+   },
+   "reward": {
+    "gold": 100
+   },
+   "hostage_adult": true,
+   "errand": {
+    "item": "wine",
+    "n": 1,
+    "text": "Thessaly asks for a bottle of red wine from home.",
+    "name": "Fetch wine"
+   }
+  },
+  {
+   "id": "greywater_cook",
+   "title": "The Greywater Cook",
+   "source": "board",
+   "type": "commoner",
+   "enslaved": true,
+   "rumor": "A cook on the Greywater Estate is held there against her will, and the steward says anyone who asks is trespassing. Somebody could buy her bond, slip her out at night, or go in with a sword.",
+   "brief": "Nell Garrow is held on the Greywater Estate in the Marches. Free her.",
+   "hostage": "nell_garrow",
+   "site": [
+    143,
+    185
+   ],
+   "captors": [
+    {
+     "enemy": "hireling",
+     "n": 2
+    }
+   ],
+   "means": [
+    {
+     "id": "buyout",
+     "name": "Buy her bond",
+     "gold": 250,
+     "text": "Pay the estate 250 gold for her bond and burn it."
+    },
+    {
+     "id": "stealth",
+     "name": "Slip her out at night",
+     "night": true,
+     "text": "Only at night: sneak her past the guards."
+    }
+   ],
+   "thanks": [
+    "I am free? Truly? I was counting the days by the soup. Thank you."
+   ],
+   "errand": {
+    "item": "honey",
+    "n": 2,
+    "text": "Nell misses cooking for people who say thank you. Bring her two jars of honey.",
+    "name": "Fetch honey"
+   },
+   "reward": {
+    "gold": 50
+   }
+  },
+  {
+   "id": "carter_caravan",
+   "title": "The Back-Road Caravan",
+   "source": "noble",
+   "giver": "hal",
+   "type": "commoner",
+   "enslaved": true,
+   "rumor": "",
+   "brief": "Joss Marren was driven off in a labor caravan near Kingsreach. Free him.",
+   "intro": [
+    "Hal Penhallow: A labor caravan came through Kingsreach at dusk, and one of my own carters was in the chain. Joss Marren. He is no one's property.",
+    "Hal Penhallow: The drovers are hired swords and the owner is a man with a title. I cannot be seen to act. You can."
+   ],
+   "hostage": "joss_marren",
+   "site": [
+    71,
+    240
+   ],
+   "captors": [
+    {
+     "enemy": "hireling",
+     "n": 3
+    }
+   ],
+   "means": [
+    {
+     "id": "buyout",
+     "name": "Buy his bond",
+     "gold": 400,
+     "text": "Pay the owner 400 gold for his bond."
+    }
+   ],
+   "thanks": [
+    "My legs forgot how to be free. Give me a minute. Then give me a job."
+   ],
+   "errand": {
+    "item": "horseshoe",
+    "n": 1,
+    "text": "Joss wants a horseshoe, for luck.",
+    "name": "Fetch a horseshoe"
+   },
+   "reward": {
+    "gold": 70
+   }
+  },
+  {
+   "id": "saltby_navigator",
+   "title": "The Lost Navigator",
+   "source": "inn",
+   "type": "commoner",
+   "rumor": "A river navigator who knew every shoal from Saltby to the sea was taken off the shore road by hooded fighters. They have not asked for money, but they might listen to it.",
+   "brief": "Shadow-fighters took Isolde Marr, a river navigator, from the Saltby shore road. Free her.",
+   "hostage": "isolde_marr",
+   "site": [
+    114,
+    38
+   ],
+   "captors": [
+    {
+     "enemy": "ninja",
+     "n": 3
+    }
+   ],
+   "diplomacy": {
+    "name": "Pay them off",
+    "gold": 150,
+    "skill": "commerce",
+    "level": 2,
+    "text": "Pay 150 gold (Commerce 2) and they melt away."
+   },
+   "thanks": [
+    "The shoals will keep. Thank you. I can read a river the way you read a ledger."
+   ],
+   "reward": {
+    "gold": 80
+   },
+   "hostage_adult": true,
+   "errand": {
+    "item": "wool",
+    "n": 2,
+    "text": "Isolde wants two bundles of wool for a warm river cloak.",
+    "name": "Fetch wool"
+   }
+  },
+  {
+   "id": "fort_smith",
+   "title": "The Bonded Smith",
+   "source": "board",
+   "type": "craftsman",
+   "enslaved": true,
+   "rumor": "A smith on an estate in the Marches is bonded to the forge and not allowed to leave it. The overseer will sell the bond for the right price, or look away at night.",
+   "brief": "Brannoch Pike is bonded to a forge on an estate in the Marches. Free him.",
+   "hostage": "brannoch_pike",
+   "site": [
+    138,
+    196
+   ],
+   "captors": [
+    {
+     "enemy": "hireling",
+     "n": 2
+    },
+    {
+     "enemy": "bandit",
+     "n": 1
+    }
+   ],
+   "means": [
+    {
+     "id": "buyout",
+     "name": "Buy his bond",
+     "gold": 300,
+     "text": "Pay the estate 300 gold for his bond and burn it."
+    },
+    {
+     "id": "stealth",
+     "name": "Slip him out at night",
+     "night": true,
+     "text": "Only at night: sneak him past the overseer."
+    }
+   ],
+   "thanks": [
+    "No more bond? Then the next blade I make is my own. Thank you."
+   ],
+   "reward": {
+    "gold": 70
+   },
+   "errand": {
+    "item": "iron_bar",
+    "n": 2,
+    "text": "Brannoch wants two iron bars to lay a forge of his own.",
+    "name": "Fetch iron bars"
+   }
+  },
+  {
+   "id": "harrow_wick",
+   "title": "The Harrow Field",
+   "source": "inn",
+   "at": "windfall_inn",
+   "type": "commoner",
+   "rumor": "Two farm workers vanished from the Harrow field. Bandits took the hunting lodge east of the road. Rue says whoever clears them out can have the lodge.",
+   "brief": "Bandits holed up in the old hunting lodge east of the road took Wick Harrow from the field. Free him.",
+   "hostage": "wick_harrow",
+   "site": [
+    128,
+    312
+   ],
+   "captors": [
+    {
+     "enemy": "bandit",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "I can plant, water and haul, and I know every apple tree on this road. Thank you."
+   ],
+   "reward": {
+    "gold": 70
+   },
+   "hostage_adult": true,
+   "flag": "banditsBeaten",
+   "errand": {
+    "item": "apple",
+    "n": 3,
+    "text": "Wick would like three apples to take to his sister.",
+    "name": "Fetch apples"
+   }
+  },
+  {
+   "id": "harrow_nell",
+   "title": "The Harrow Sister",
+   "source": "inn",
+   "at": "windfall_inn",
+   "type": "commoner",
+   "rumor": "The bandits have two prisoners, not one. A brother and a sister. Both worked the Harrow field.",
+   "brief": "Nell Harrow is held in the same lodge as her brother. Free her.",
+   "hostage": "nell_harrow",
+   "site": [
+    134,
+    312
+   ],
+   "captors": [
+    {
+     "enemy": "bandit",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "I kept count of every window in that place. Thank you for the door."
+   ],
+   "reward": {
+    "gold": 70
+   },
+   "hostage_adult": true,
+   "flag": "banditsBeaten",
+   "errand": {
+    "item": "grapes",
+    "n": 2,
+    "text": "Nell asks for two bunches of grapes from the vineyard.",
+    "name": "Fetch grapes"
+   }
+  },
+  {
+   "id": "rebel_princess",
+   "title": "The Rebel Camp",
+   "source": "inn",
+   "at": "windfall_inn",
+   "type": "royal",
+   "rumor": "Rebels with a grudge against the nobles took a girl off the road. They call her a hostage. Rue goes quiet when anyone asks who she is.",
+   "brief": "Rebels who hate the nobles took a young woman from the road and hold her in a camp east of Applewick. Rue thinks she matters more than she says.",
+   "hostage": "annastasia",
+   "site": [
+    142,
+    310
+   ],
+   "captors": [
+    {
+     "enemy": "rebel",
+     "n": 4
+    }
+   ],
+   "thanks": [
+    "You came for me. Good. I would have done it myself in another hour. My name is Annastasia Valcrest. Do not make a face. Yes, that Valcrest."
+   ],
+   "reward": {
+    "gold": 150
+   },
+   "hostage_adult": true,
+   "royal": true,
+   "choices": [
+    {
+     "id": "follow",
+     "name": "Ask her to come with you",
+     "text": "She joins you as a follower. Her name earns you a permanent discount in shops and on land. She cannot be a servant, steward or thane."
+    },
+    {
+     "id": "return",
+     "name": "Take her home to King Aldric",
+     "text": "She goes home to her father at Kingsreach. You can ask her to join you later."
+    }
+   ],
+   "errand": null,
+   "flag": "rebelsBeaten"
+  },
+  {
+   "id": "cossack_ilvara",
+   "title": "The Frost Scholar",
+   "source": "inn",
+   "at": "windfall_inn",
+   "type": "scholar",
+   "rumor": "Cossacks, nobles' hired riders, keep taking women off the road. One of them was a scholar from Lyceria, the kind who healed half of Frostmere.",
+   "brief": "Cossacks backed by Aldermark nobles took Ilvara Frostmere, a scholar from Lyceria. Free her.",
+   "hostage": "ilvara_frostmere",
+   "site": [
+    94,
+    334
+   ],
+   "captors": [
+    {
+     "enemy": "cossack",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "I am not used to being carried off. I am less used to being rescued. Thank you."
+   ],
+   "reward": {
+    "gold": 110
+   },
+   "hostage_adult": true,
+   "standing": {
+    "k2": 3
+   },
+   "return": {
+    "gold": 500,
+    "text": "She goes back to her academy in Lyceria. Her family pays 500 gold."
+   },
+   "errand": {
+    "item": "honey",
+    "n": 2,
+    "text": "Ilvara asks for two jars of honey for her throat.",
+    "name": "Fetch honey"
+   }
+  },
+  {
+   "id": "cossack_kaelith",
+   "title": "The Glassmaker",
+   "source": "inn",
+   "at": "windfall_inn",
+   "type": "scholar",
+   "rumor": "A second Lyceria woman, a glassmaker, was taken by the same cossacks. They keep their camp south of the town, west of the road.",
+   "brief": "Cossacks took Kaelith Rime, a glassmaker from Lyceria, on the same road. Free her.",
+   "hostage": "kaelith_rime",
+   "site": [
+    99,
+    338
+   ],
+   "captors": [
+    {
+     "enemy": "cossack",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "Glass breaks. I do not. Thank you."
+   ],
+   "reward": {
+    "gold": 110
+   },
+   "hostage_adult": true,
+   "standing": {
+    "k2": 3
+   },
+   "return": {
+    "gold": 500,
+    "text": "She goes back to her workshop in Lyceria. Her guild pays 500 gold."
+   },
+   "errand": {
+    "item": "honey",
+    "n": 2,
+    "text": "Kaelith asks for two jars of honey.",
+    "name": "Fetch honey"
+   }
+  },
+  {
+   "id": "viking_smith",
+   "title": "The Stolen Smith",
+   "source": "inn",
+   "at": "windfall_inn",
+   "type": "smith",
+   "rumor": "Vikings are camped south of the town. They took a smith off the Orchard Road. They mean to storm Kingdom 1 or 2 and they need an armory. They will not leave, and they will not talk. Every time they are beaten, more come.",
+   "brief": "Vikings camped south of Applewick took Brynjolf Ashbeard, a smith, to arm their ships. Free him.",
+   "hostage": "brynjolf",
+   "site": [
+    116,
+    335
+   ],
+   "captors": [
+    {
+     "enemy": "viking",
+     "n": 4
+    }
+   ],
+   "thanks": [
+    "Hah! Free. Free and a little sooty. My skill is weapons, friend. The vikings wanted an armory out of me. I will make you one instead."
+   ],
+   "reward": {
+    "gold": 150
+   },
+   "hostage_adult": true,
+   "choices": [
+    {
+     "id": "follow",
+     "name": "Ask him to travel with you",
+     "text": "He joins you as a follower and forges you gifts every few days. He will not be a servant or a steward."
+    },
+    {
+     "id": "thane",
+     "name": "Make him your thane",
+     "text": "He holds a plot of yours and guards the hearth, and still forges gifts for you. (Costs the thane title, 400 gold.)"
+    }
+   ],
+   "errand": null,
+   "camp": true,
+   "recurring": true
+  }
+ ],
+ "emancipation": {
+  "trust": {
+   "start": 10,
+   "max": 100,
+   "steward": 30,
+   "follower": 60,
+   "thane": 100,
+   "followerDays": 10,
+   "thaneDays": 30,
+   "giftMax": 8,
+   "errandTrust": 15
+  },
+  "standing": {
+   "free": {
+    "k1": -2
+   },
+   "safety": {
+    "k2": 5
+   },
+   "role": {
+    "k2": 1
+   },
+   "promote": {
+    "steward": {
+     "k2": 1,
+     "folk": 1
+    },
+    "follower": {
+     "k2": 2,
+     "folk": 1
+    },
+    "thane": {
+     "k2": 3,
+     "folk": 2
+    }
+   },
+   "open": {
+    "k1": -1
+   }
+  },
+  "kingdoms": {
+   "k1": {
+    "name": "Aldermark",
+    "places": [
+     "gateway",
+     "alder_archive",
+     "kingsreach",
+     "fort_dunmore",
+     "hartfield_ranch",
+     "ashcombe_fields",
+     "wardwood_west",
+     "wardwood_east",
+     "marches"
+    ]
+   },
+   "k2": {
+    "name": "Lyceria"
+   }
+  },
+  "titleCost": 400,
+  "ladder": [
+   {
+    "id": "servant",
+    "name": "Servant",
+    "text": "Starts here after being freed and hired. Paid chores and gathering.",
+    "open": true
+   },
+   {
+    "id": "steward",
+    "name": "Steward",
+    "text": "Trust 30. Runs a business or tends a plot of yours while you are away.",
+    "open": true
+   },
+   {
+    "id": "follower",
+    "name": "Follower",
+    "text": "Trust 60 and 10 days of service. Joins your party and fights beside you.",
+    "open": true
+   },
+   {
+    "id": "thane",
+    "name": "Thane",
+    "text": "Trust 100, 30 days of service, and a title (400 gold). Governs a plot of yours and guards the hearth. Can ride with you as a Follower, then go home again.",
+    "open": true
+   }
+  ],
+  "thane": {
+   "gold": 8,
+   "give": {},
+   "folk": 1
+  },
+  "support": {
+   "steward": 3,
+   "thane": 6
+  },
+  "followerTemplate": {
+   "role": "combat",
+   "roleLabel": "Freed fighter",
+   "weapon": "sword",
+   "hit": 2,
+   "everyMs": 1500,
+   "join": "I was not free this time last season. Where you go, I go.",
+   "buffName": "Free Hearted",
+   "buffText": "Fights for a place they chose",
+   "talk": {
+    "join": [
+     "Every road looks different when nobody owns you.",
+     "I am not sure what to do with a whole afternoon to myself. Walking beside you will do.",
+     "Hold the line. I know what I am fighting for.",
+     "I still check for the collar sometimes. Then I remember.",
+     "Somebody gave me a choice once. I am spending it well.",
+     "If the nobles ask, I am a servant. If they ask twice, I am a very rude servant."
+    ],
+    "kinship": [
+     "You did not have to give me this much. I will not waste it.",
+     "Friends are a new thing for me. I am finding I like it.",
+     "Whatever comes, I am on your side."
+    ],
+    "romance": [
+     "I used to dream of being anywhere but where I was. Now I dream of staying.",
+     "You looked at me like a person before you knew anything else about me.",
+     "Take my hand. There is no one left to ask permission from."
+    ],
+    "later": {
+     "any": [
+      "We have walked a long way, you and me.",
+      "I forget some days that I used to be afraid."
+     ],
+     "kinship": [
+      "Home is whoever you walk beside."
+     ],
+     "romance": [
+      "Wherever you sleep tonight, I will be near."
+     ]
+    }
+   }
+  }
+ }
+}

@@ -13,7 +13,7 @@ let S = fresh(); const D = G.D, W = D.world, AW = D.applewick;
 const jobs = G.rescueOffers('inn', undefined, 'windfall_inn').filter(r => r.at === 'windfall_inn'); assert.equal(jobs.length, 6);
 assert.ok(!G.rescueOffers('inn', undefined, 'cairn_inn').some(r => r.at), 'Windfall jobs stay at Windfall');
 for (const r of jobs) { assert.ok(G.npcInfo(r.hostage), r.id); for (const c of r.captors) assert.ok(D.sprites.mobs[c.enemy] && G.enemyDef(c.enemy), c.enemy); const [x, y] = r.site; assert.ok(W.rows[y][x] !== 'H' && W.rows[y][x] !== '~', r.id + ' site is open ground'); }
-for (const id of ['or_briar_lodge', 'or_gold_mansion']) { const p = G.plotDef(id); assert.ok(p.grant && G.blueprint(p.prebuilt), id); assert.match(G.plotWhy(p), /Not for sale/); }
+for (const id of ['or_briar_lodge', 'or_apple_fort', 'or_gold_mansion']) { const p = G.plotDef(id); assert.ok(p.grant && G.blueprint(p.prebuilt), id); assert.match(G.plotWhy(p), /Not for sale/); }
 const done = id => { G.acceptRescue(id); const st = G.rescueState(id); st.kills = G.captorTotal(id); };
 // Jon's thumb drive and Bloom
 assert.ok(!G.hasBloom()); assert.ok(G.giveDrive() && G.hasBloom() && S.inv.jons_thumb_drive === 1); assert.ok(!G.giveDrive());
@@ -21,6 +21,10 @@ S.land.plots.em_millrow = { since: 1, bp: null, stage: 0, done: false }; G.beds(
 const before = G.bedDaysLeft(S.farm.beds.em_millrow[0]); assert.equal(G.waterAll(), 1); assert.equal(G.bedDaysLeft(S.farm.beds.em_millrow[0]), before - 1); assert.equal(G.waterAll(), 0, 'once a day');
 // bandits: the lodge is yours
 done('harrow_wick'); G.resolveRescue('harrow_wick', { role: 'role' }); assert.ok(S.flags.banditsBeaten && S.land.plots.or_briar_lodge?.done);
+// rebels: freeing Annastasia drives them out and the Apple Fort (with its orchard) is yours; vikings have no property and no peace
+S = fresh(); done('rebel_princess'); G.resolveRescue('rebel_princess', { role: 'return' }); assert.ok(S.flags.rebelsBeaten && S.land.plots.or_apple_fort?.done); assert.equal(G.blueprint('apple_fort').gives.apple, 4);
+const vk = G.rescueDef('viking_smith'); assert.ok(vk.camp && vk.recurring && !vk.flag && !vk.diplomacy && !(vk.means || []).length); assert.ok(!D.land.plots.some(p => /viking/.test(p.id)));
+for (let y = 301; y <= 305; y++) for (let x = 138; x <= 144; x++) assert.notEqual(W.rows[y][x], 'H');
 // Annastasia: follow
 S = fresh(); S.gold = 100; assert.match(G.recruitWhy('annastasia'), /Free them first/);
 done('rebel_princess'); const res = G.resolveRescue('rebel_princess', { role: 'follow' }); assert.ok(res.ok && G.partyIds().includes('annastasia') && S.anna.bonus, res.msg);

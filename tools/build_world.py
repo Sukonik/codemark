@@ -563,6 +563,12 @@ for y in range(281, 285):                                    # the Gold Mansion'
     for x in range(84, 100):
         if orng.random() < 0.55 and g[y][x] == ".": g[y][x] = "T"
 rect(93, 281, 97, 283, "~")                                  # its own fishing spring
+grove(136, 315, 146, 320, "A", 2, 2)                          # the Apple Fort's own orchard, behind the rebel camp
+for _ in range(34):                                          # the lodge's hunting grounds: woods on its west and north edges
+    x, y = orng.randint(124, 137), orng.randint(300, 321)
+    if 125 <= x <= 134 and 303 <= y <= 311: continue
+    if x >= 130 and 311 <= y <= 314: continue
+    if g[y][x] == ".": g[y][x] = "T"
 rect(89, 285, 95, 288, ".")                                  # the mansion's yard
 rect(104, 326, 105, OR[3] + 2, ":")                          # the road runs on through the south meadow
 OR_LAMPS = [[90, 304], [98, 304], [108, 304], [114, 304], [120, 304], [90, 319], [98, 319], [108, 319], [114, 319], [103, 300], [106, 300], [103, 296], [106, 296], [103, 288], [106, 288], [103, 330], [106, 330]]
@@ -572,6 +578,7 @@ OR_FAUNA = [
     {"zone": "orchard_ranch", "animal": "sheep", "rect": [62, 303, 86, 317], "max": 5}, {"zone": "orchard_ranch", "animal": "goat", "rect": [62, 303, 86, 317], "max": 3},
     {"zone": "orchard_farm", "animal": "hen", "rect": [100, 322, 123, 330], "max": 4}, {"zone": "orchard_farm", "animal": "pig", "rect": [124, 322, 146, 331], "max": 3},
     {"zone": "orchard_woods_w", "animal": "deer", "rect": [60, 284, 70, 340], "max": 5}, {"zone": "orchard_woods_w", "animal": "rabbit", "rect": [60, 284, 70, 340], "max": 6},
+    {"zone": "lodge_grounds", "animal": "deer", "rect": [124, 300, 137, 321], "max": 4}, {"zone": "lodge_grounds", "animal": "rabbit", "rect": [124, 300, 137, 321], "max": 4}, {"zone": "lodge_grounds", "animal": "fox", "rect": [124, 300, 137, 321], "max": 2},
     {"zone": "gold_woods", "animal": "deer", "rect": [84, 280, 99, 284], "max": 3}, {"zone": "gold_woods", "animal": "rabbit", "rect": [84, 280, 99, 284], "max": 3},
     {"zone": "orchard_woods_e", "animal": "deer", "rect": [137, 284, 148, 340], "max": 4}, {"zone": "orchard_woods_e", "animal": "fox", "rect": [137, 284, 148, 340], "max": 3},
 ]
