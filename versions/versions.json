@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.20.3.6",
+   "name": "Teahaven Legends, Tea and Sake",
+   "date": "2026-12-07",
+   "commit": "96f8192",
+   "summary": "Teahaven gets its legends, more teas, sake at the tea house, a Sakagura brewery, and Old Moku's tale of Jon and Alex so far.",
+   "highlights": [
+    "Teahaven Legends tab tells how the Blue Goblins split from their feral green cousins, with Jon's proverbs and Alex's sake gamble (DRAFT lore)",
+    "New teas: hojicha, genmaicha, matcha, Jon's Easy Blend and tea mochi at the new tea table",
+    "Sake at the tea house, plus the Sakagura brewery with sake, nigori and the rare Alex's Reserve, brewed in vats",
+    "Old Moku Longbrow tells the story of Jon and Alex as far as he knows. Jon has met Alex, Alex is holed up in a distant kingdom, and Jon travels as a hero. It is still unfolding",
+    "Snagwood and the Goober Goblins move to v0.20.3.7"
+   ],
+   "screenshots": [
+    "desktop-sakagura.jpg",
+    "desktop-sakagura-shop.jpg",
+    "desktop-brewing-vats.jpg",
+    "desktop-legends.jpg",
+    "desktop-tea-table.jpg",
+    "phone-legends.jpg"
+   ]
+  },
+  {
    "version": "v0.20.3.5",
    "name": "Teahaven Redesign",
    "date": "2026-12-07",

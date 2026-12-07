@@ -648,11 +648,11 @@ for _x in range(50, 54):
     for _y in (6, 7): g[_y][_x] = ","                     # tea bushes
 TH_BUILDINGS = [
     {"id": "th_pagoda", "name": "Teahaven Pagoda", "kind": "shop", "look": "pagoda", "x": 46, "y": 3, "w": 6, "h": 5, "roof": "#3a5a8a", "door": [49, 8],
-     "keeper": "Elder Oto Bluefen", "lines": ["A tower of five roofs, each one smaller than the last. The Trade Elder watches the roads from the top.", "Contracts are pinned inside. The Elder remembers every one."]},
+     "keeper": "Elder Oto Bluefen", "lines": ["A tower of five roofs, each one smaller than the last. The Trade Elder watches the roads from the top.", "Contracts are pinned inside. The Elder remembers every one.", "Carved over the door: Weigh the risk, then do an Alex."]},
     {"id": "teahaven_teahouse", "name": "Heron Pond Tea House", "kind": "shop", "look": "sukiya", "x": 55, "y": 3, "w": 5, "h": 5, "roof": "#4a7a5a", "door": [57, 8],
-     "keeper": "Sachi Ferncup", "lines": ["An open veranda over a garden pond. A heron stands in it and does not move, ever."]},
+     "keeper": "Sachi Ferncup", "lines": ["An open veranda over a garden pond. A heron stands in it and does not move, ever.", "Carved on the beam: Relax, have a cup. The clouds are not in a hurry."]},
     {"id": "th_farm", "name": "Bluefen Farmstead", "kind": "hall", "look": "gassho", "x": 39, "y": 3, "w": 5, "h": 4, "roof": "#b89a52", "door": [41, 7],
-     "keeper": "Pip Mudsock", "lines": ["A steep thatched roof, built to shed snow. Racks in the attic hold drying tea and grain.", "Pip says the paddies are older than the village."]},
+     "keeper": "Pip Mudsock", "lines": ["A steep thatched roof, built to shed snow. Racks in the attic hold drying tea and grain.", "Pip says the paddies are older than the village.", "Carved on the gate: Maybe do not bite the customer."]},
     {"id": "teahaven_tea", "name": "Haru's Tea Stall", "kind": "shop", "look": "machiya", "x": 39, "y": 14, "w": 4, "h": 4, "roof": "#6a3a3a", "door": [41, 18]},
     {"id": "teahaven_rice", "name": "Tomo's Rice Stall", "kind": "shop", "look": "machiya", "x": 44, "y": 14, "w": 4, "h": 4, "roof": "#8a6a3a", "door": [46, 18]},
     {"id": "teahaven_kiwi", "name": "Kiku's Kiwi Stall", "kind": "shop", "look": "machiya", "x": 51, "y": 14, "w": 4, "h": 4, "roof": "#4a7a3a", "door": [53, 18]},
@@ -664,6 +664,11 @@ TH_BUILDINGS = [
 ]
 for b_ in TH_BUILDINGS: rect(b_["x"], b_["y"], b_["x"] + b_["w"] - 1, b_["y"] + b_["h"] - 1, ".")
 buildings += TH_BUILDINGS
+TH_BUILDINGS.append({"id": "th_sakagura", "name": "Teahaven Sakagura", "kind": "shop", "look": "sakagura", "x": 70, "y": 10, "w": 6, "h": 3, "roof": "#3a3a46", "door": [72, 13],
+     "keeper": "Toji Gen Kasumi", "lines": ["A white storehouse with black-and-white lattice walls and a ball of cedar boughs over the door. The ball turns brown when the new sake is ready.", "A sign in tidy script: Doing an Alex is allowed. Doing it without measuring is not."]})
+rect(70, 10, 75, 12, ".")
+rect(54, 13, 72, 13, ":")
+buildings.append(TH_BUILDINGS[-1])
 TH_LAMPS = [[44, 8], [54, 8], [44, 13], [49, 20], [41, 19], [58, 19], [62, 9], [68, 9], [66, 13]]
 
 # ---------- v0.20.3 Enemy bases (DRAFT) ----------

@@ -298,6 +298,17 @@ const JP = {
     swept(ctx, ox - 8, ox + w + 8, top + rh + 8, top - 8, 14, b.roof, false);
     ctx.strokeStyle = 'rgba(0,0,0,.2)'; ctx.lineWidth = 1; for (let y = top; y < top + rh; y += 5) { ctx.beginPath(); ctx.moveTo(ox + 4, y); ctx.lineTo(ox + w - 4, y); ctx.stroke(); }   // cedar-bark layers
   },
+  sakagura(ctx, b, w, h, ox, top, T, dx) {     // sake brewery: namako-kabe lattice walls, heavy tile roof, a cedar-bough ball and stacked barrels
+    const rh = Math.round(h * 0.42);
+    ctx.fillStyle = '#f0e8d4'; ctx.fillRect(ox + 2, top + rh, w - 4, h - rh);
+    ctx.fillStyle = '#26262e'; ctx.fillRect(ox + 2, top + h - 30, w - 4, 30);                                                    // black lower wall
+    ctx.strokeStyle = '#f0e8d4'; ctx.lineWidth = 2; for (let x = 4; x < w; x += 12) { ctx.beginPath(); ctx.moveTo(ox + x, top + h - 30); ctx.lineTo(ox + x, top + h); ctx.stroke(); } for (let y = top + h - 30; y < top + h; y += 12) { ctx.beginPath(); ctx.moveTo(ox + 2, y); ctx.lineTo(ox + w - 2, y); ctx.stroke(); }   // namako lattice
+    ctx.fillStyle = '#4a3322'; ctx.fillRect(ox + 20, top + rh + 6, 18, 14); ctx.fillRect(ox + w - 38, top + rh + 6, 18, 14); ctx.fillStyle = '#f4ecd6'; ctx.fillRect(ox + 22, top + rh + 8, 14, 10); ctx.fillRect(ox + w - 36, top + rh + 8, 14, 10);
+    swept(ctx, ox - 4, ox + w + 4, top + rh + 6, top - 4, 14, b.roof);
+    ctx.fillStyle = '#4a6a2a'; ctx.beginPath(); ctx.arc(dx + 8, top + rh + 4, 9, 0, 7); ctx.fill(); ctx.fillStyle = '#6a8a3a'; ctx.beginPath(); ctx.arc(dx + 5, top + rh + 2, 4, 0, 7); ctx.fill(); ctx.fillStyle = '#5a3f26'; ctx.fillRect(dx + 7, top + rh - 6, 2, 6);   // sugidama
+    for (const [bx, by] of [[ox + 6, top + h - 18], [ox + w - 24, top + h - 18], [ox + w - 14, top + h - 34]]) { ctx.fillStyle = '#b88a4a'; ctx.fillRect(bx, by, 16, 18); ctx.fillStyle = '#6a4a26'; ctx.fillRect(bx, by + 4, 16, 2); ctx.fillRect(bx, by + 12, 16, 2); ctx.fillStyle = '#e8e0c8'; ctx.fillRect(bx + 4, by + 7, 8, 4); }   // taru barrels
+    ctx.fillStyle = '#f0e8d4'; ctx.fillRect(dx - 2, top + h - 26, 20, 26); ctx.fillStyle = '#2a2a3a'; for (let i = 0; i < 3; i++) ctx.fillRect(dx + i * 6, top + h - 26, 5, 18);   // noren
+  },
   sandgarden(ctx, b, w, h, ox, top, T, dx) {   // karesansui: raked gravel in ripples around rocks, moss, a pine, a low wall with a gate
     const gy = top + 8, gh = h - 4;
     ctx.fillStyle = '#e0dac4'; ctx.fillRect(ox, gy, w, gh);

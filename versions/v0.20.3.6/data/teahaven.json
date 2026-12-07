@@ -1,0 +1,154 @@
+{
+ "_note": "DRAFT. v0.20.3.4 Teahaven, the friendly Blue Goblin village north-east of Emberwell. Names, prices and rumors are proposed.",
+ "places": [
+  "teahaven",
+  "teahaven_gardens"
+ ],
+ "tiers": [
+  [
+   0,
+   "Stranger"
+  ],
+  [
+   10,
+   "Friend of the Village"
+  ],
+  [
+   30,
+   "Trusted Trader"
+  ],
+  [
+   60,
+   "Guild Friend"
+  ],
+  [
+   100,
+   "Honored Guest"
+  ]
+ ],
+ "perk": {
+  "sellPerTier": 0.02,
+  "emberAffectionPerTier": 1,
+  "text": "Each tier adds 2% to what you get at Teahaven and Emberwell stalls and 1 extra affection from talk and gifts with Emberwell's townsfolk.",
+  "shops": [
+   "teahaven_tea",
+   "teahaven_rice",
+   "teahaven_kiwi",
+   "th_guildhall",
+   "teahaven_teahouse",
+   "th_onsen",
+   "store",
+   "tavern",
+   "bakery",
+   "th_sakagura"
+  ]
+ },
+ "gain": {
+  "greet": 3,
+  "soldPerStanding": 60,
+  "lane": 1
+ },
+ "contractDays": 3,
+ "contracts": [
+  {
+   "id": "c_tea",
+   "text": "Tea for the Pagoda cellar: the Elder wants fresh leaf before the rains.",
+   "item": "tea_leaves",
+   "n": 10,
+   "gold": 40,
+   "stand": 3
+  },
+  {
+   "id": "c_rice",
+   "text": "Rice for the road caravan, bound for Saltby.",
+   "item": "rice",
+   "n": 12,
+   "gold": 45,
+   "stand": 3
+  },
+  {
+   "id": "c_kiwi",
+   "text": "Kiwi for the Guildhall dinner. Sweet ones only.",
+   "item": "kiwi",
+   "n": 8,
+   "gold": 35,
+   "stand": 2
+  },
+  {
+   "id": "c_grain",
+   "text": "Grain to keep the stalls stocked until the next harvest.",
+   "item": "grain",
+   "n": 15,
+   "gold": 50,
+   "stand": 3
+  },
+  {
+   "id": "c_bread",
+   "text": "Bread for a hungry cart crew stuck at the bridge.",
+   "item": "bread",
+   "n": 6,
+   "gold": 30,
+   "stand": 2
+  },
+  {
+   "id": "c_ale",
+   "text": "Ale for the guards at the Pagoda tower. Do not tell the Elder.",
+   "item": "ale",
+   "n": 4,
+   "gold": 28,
+   "stand": 2
+  }
+ ],
+ "rumors": [
+  "Spores drift from the Gloomwood on a south wind. The Pagoda lamps have been burning an hour longer each week.",
+  "A cart came in with every wheel stripped and a single shiny button left on the seat. The Goober raiders are getting bolder.",
+  "The Gloomwood is not just woods. Somewhere deep in it there is a clan, goblin like us and nothing like us. We call the loud ones strays.",
+  "Dorian says the thicket southwest of Emberwell hums at night. Not a tune. A count. Someone is counting stolen coins.",
+  "The Rot Mother is real, they say. Teahaven grows rice around that thought and tries not to look south.",
+  "A kind traveler cleared a trade lane last week. The Elder lit an extra lantern and nobody asked why.",
+  "If Emberwell and Teahaven both trust you, merchants will give you the good price on either side of the river."
+ ],
+ "gloomwood": "Goober Goblins gather in Snagwood, to the southwest, in lean-tos built from stolen carts. They are a stray offshoot of a larger clan deep in the Gloomwild.",
+ "lore": {
+  "_note": "DRAFT. Folk tales the Blue Goblins tell about Jon Saphir and Alex (both are story characters in docs/lore/characters.json). Nothing here is canon until Nate reviews it.",
+  "intro": "Every Blue Goblin child learns the same two stories before they learn to read. Neither is entirely true. Both are told with a straight face.",
+  "entries": [
+   {
+    "id": "split",
+    "title": "The Great Tea Awakening",
+    "text": "Before the travelers came, all goblins were green and loud and lived in the mud. Then a wanderer named Jon Saphir walked into the valley with a battered kettle, shared dried tea leaves, and accidentally calmed down an entire ambush. The goblins who drank the tea found that shouting in the mud was exhausting. They turned a calm blue from sheer tranquility and began to build terraces. The ones who refused, or tried to eat the dry leaves raw, stayed green."
+   },
+   {
+    "id": "jon",
+    "title": "Jon Saphir and the Clouds",
+    "text": "Jon is remembered as a light-hearted, wandering soul who mostly wanted somewhere warm to nap. Teahaven treats his casual remarks as sacred proverbs. Once he laughed and said, 'Maybe do not bite the customer.' It is carved above every shop door in the village. His best-loved teaching: 'Relax, have a cup. The clouds are not in a hurry.'"
+   },
+   {
+    "id": "alex",
+    "title": "Alex and the Rice Experiment",
+    "text": "When Alex visited, the village had far too much rice and no idea what to do with it. Alex took a wild gamble on a fermentation ratio that could have blown up the storehouse, and instead invented Teahaven sake. Alex is remembered as a brilliant, daring strategist. Taking a risky trade route or a bold new batch is called 'doing an Alex'. The mill roof was reshingled twice."
+   },
+   {
+    "id": "goober",
+    "title": "Why the Green Ones Are Called Goobers",
+    "text": "The green goblins tried to copy Alex's fermenting without reading the steps. The result was swamp sludge and rotten forest nuts, which they called 'goobers'. In Teahaven, 'goober' is a polite insult for anyone who rushes a brew or forgets their manners."
+   },
+   {
+    "id": "cousins",
+    "title": "Our Cousins in the Thicket",
+    "text": "The Goober Goblins of Snagwood are stray cousins who never took up tea or rice, and who hoard anything shiny. The elders say they are a small offshoot of a much larger, nastier clan deep in the Gloomwood. Blue Goblins do not wage war on them. They close the shutters, lock the rice store and ask travelers to clear the trade roads."
+   },
+   {
+    "id": "so_far",
+    "title": "The Tale of Jon and Alex, So Far",
+    "text": "Old Moku Longbrow tells it as far as anyone knows, and it is still unfolding. Jon Saphir, a clever builder from a far country, fell through a crack in the air and learned to write spells like recipes. Alex arrived a year earlier and set out to make useful things more useful, but the question drifted toward what can be controlled. The two have now met, and so have their small companions. The quarrel is out in the open: some of Alex's ideas are genuinely useful and others are terrifying. Alex has holed up in a distant kingdom, and his days there are a mystery. Jon keeps traveling the world as a hero, looking for a way to beat him. Moku adds new lines when travelers bring news."
+   }
+  ],
+  "proverbs": [
+   "Maybe do not bite the customer.",
+   "Relax, have a cup. The clouds are not in a hurry.",
+   "Weigh the risk, then do an Alex.",
+   "A goober rushes. A goblin steeps."
+  ]
+ }
+}

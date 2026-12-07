@@ -965,6 +965,120 @@
    "color": "#4a7ab0",
    "icon": "mug",
    "cat": "gift"
+  },
+  {
+   "id": "genmaicha",
+   "name": "Genmaicha",
+   "value": 11,
+   "color": "#b8a040",
+   "use": {
+    "heal": 14,
+    "label": "Drink",
+    "meal": {
+     "kind": "swift",
+     "amount": 6,
+     "minutes": 15
+    }
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "hojicha",
+   "name": "Hojicha",
+   "value": 10,
+   "color": "#8a5a30",
+   "use": {
+    "heal": 12,
+    "label": "Drink",
+    "meal": {
+     "kind": "guard",
+     "amount": 3,
+     "minutes": 15
+    }
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "jons_blend",
+   "name": "Jon's Easy Blend",
+   "value": 24,
+   "color": "#c0d890",
+   "use": {
+    "heal": 20,
+    "label": "Drink",
+    "meal": {
+     "kind": "swift",
+     "amount": 8,
+     "minutes": 20
+    }
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "tea_mochi",
+   "name": "Tea mochi",
+   "value": 14,
+   "color": "#a8c870",
+   "use": {
+    "heal": 20,
+    "label": "Eat"
+   },
+   "icon": "pile",
+   "cat": "food"
+  },
+  {
+   "id": "sake",
+   "name": "Teahaven sake",
+   "value": 12,
+   "color": "#e8e4d0",
+   "use": {
+    "heal": 10,
+    "label": "Drink",
+    "meal": {
+     "kind": "might",
+     "amount": 1,
+     "minutes": 10
+    }
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "nigori_sake",
+   "name": "Nigori sake",
+   "value": 16,
+   "color": "#f4f0e4",
+   "use": {
+    "heal": 14,
+    "label": "Drink",
+    "meal": {
+     "kind": "guard",
+     "amount": 3,
+     "minutes": 10
+    }
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "alexs_reserve",
+   "name": "Alex's Reserve",
+   "value": 60,
+   "color": "#f0d890",
+   "use": {
+    "heal": 30,
+    "label": "Drink",
+    "meal": {
+     "kind": "might",
+     "amount": 2,
+     "minutes": 20
+    }
+   },
+   "icon": "mug",
+   "cat": "drink"
   }
  ],
  "fishing": {

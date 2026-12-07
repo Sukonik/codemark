@@ -4418,9 +4418,9 @@
    "skin": "#4a9ad0",
    "proposed": true,
    "lines": [
-    "Welcome to Teahaven, traveler. Yes, we are goblins. Ears out, manners on. We are small, we are polite, and we have long memories, and all three help in trade.",
-    "The roads east and south have been unsafe. Shiny-things raiders ambush our carts. We think they are strays from something much larger, deep in the Gloomwood.",
-    "Deliver honest goods and the guild will remember. Ask me about contracts."
+    "Welcome to Teahaven, traveler. Yes, we are goblins. Ears out, manners on. We are small, polite, and we have long memories, and all three help in trade.",
+    "Jon Saphir gave us tea so our minds would be clear. Alex gave us sake so our spirits would be brave. Between us, Jon mostly wanted somewhere warm to nap, and Alex nearly fermented the roof off the mill.",
+    "The roads east and south have been unsafe. Goober raiders ambush our carts. Deliver honest goods and the guild will remember. Ask me about contracts, or about our legends."
    ],
    "role": "Blue Goblin Trade Elder",
    "where": "Teahaven",
@@ -4444,9 +4444,8 @@
    "proposed": true,
    "lines": [
     "Sit. The pond is nicer than the news, but I have both.",
-    "Travelers say the Gloomwood is spreading. Spores on the wind, and the wolves have grown bold. Take a talisman if you go.",
-    "If you hear a goblin singing off-key in the thicket, that is not one of ours. Ours hum in tune.",
-    "Our cousins in the thicket are loud and rude and not at all like us. We do not talk about the cousins. We pour tea."
+    "Those green goobers in Snagwood? Zero patience. You hand them a teacup and they wear it as a helmet. You hand them rice and they throw it at a squirrel. No respect for the craft.",
+    "Travelers say the Gloomwood is spreading. Spores on the wind, and the wolves have grown bold. If you hear a goblin singing off-key in the thicket, that is not one of ours. Ours hum in tune."
    ],
    "role": "Tea House keeper",
    "where": "Teahaven",
@@ -4470,7 +4469,7 @@
    "proposed": true,
    "lines": [
     "Three minutes, never four. If anyone tells you four, they are selling you bitter.",
-    "The terraces grow the best leaf in the Frontier. The wind does not hurt, it only pushes the flavor around."
+    "When the harvest gets stressful I remember Jon Saphir's greatest teaching: relax, have a cup, the clouds are not in a hurry. Truly a master of effortless wisdom."
    ],
    "role": "Tea merchant",
    "where": "Teahaven",
@@ -4493,8 +4492,8 @@
    "skin": "#4a9ad0",
    "proposed": true,
    "lines": [
-    "Rice from the flooded terraces, grain from the golden slopes. Both are cleaner than the road dust, so wash your hands.",
-    "Emberwell brews with our grain, you know. I take credit. Gwen takes the foam."
+    "Rice from the flooded terraces, grain from the golden slopes. Wash your hands, please.",
+    "A green goblin steals a turnip and runs into a tree. A Blue Goblin follows Alex's example: calculate the odds, take a daring leap, and sell the turnip back to the farmer at a fair markup."
    ],
    "role": "Rice and grain merchant",
    "where": "Teahaven",
@@ -4566,7 +4565,7 @@
    "proposed": true,
    "lines": [
     "Standing in water all day is a calling. Ask my toes.",
-    "The thatch on the farmstead is steep so the snow slides off. The attic racks dry tea and grain. Nothing here is accidental."
+    "Green goobers raided the lower rice paddies again! They do not even know how to brew it, they just roll around in the grain. Clear them out before they ruin a batch worthy of Alex's name."
    ],
    "role": "Terrace farmer",
    "where": "Teahaven",
@@ -4584,7 +4583,7 @@
    "id": "mizu_steamwick",
    "name": "Mizu Steamwick",
    "x": 71,
-   "y": 10,
+   "y": 9,
    "cloak": "#c9c4b4",
    "skin": "#4a9ad0",
    "proposed": true,
@@ -4647,6 +4646,61 @@
     "shashlik"
    ],
    "tags": "solo character, original fantasy RPG human caravan guard, travel cloak, short spear"
+  },
+  {
+   "id": "toji_gen_kasumi",
+   "name": "Toji Gen Kasumi",
+   "x": 74,
+   "y": 9,
+   "cloak": "#8a6a4a",
+   "skin": "#4a9ad0",
+   "goblin": true,
+   "hat": "headband",
+   "trim": "#e8e0c8",
+   "proposed": true,
+   "lines": [
+    "Fresh mountain sake, brewed on Master Alex's original formula. Very bold. Very clever. One cup makes you feel like a brilliant tactician. Three, and you start acting like a goober.",
+    "Sake is rice, water, time and nerve. We have the first three. Alex supplied the nerve, and a ratio nobody dared write down for a year.",
+    "If you hurry a brew I will know. The vats can tell."
+   ],
+   "role": "Master brewer of the Sakagura",
+   "where": "Teahaven",
+   "bio": "Runs the Sakagura and guards Alex's original sake ratio. DRAFT.",
+   "likes": [
+    "sake",
+    "rice_ball"
+   ],
+   "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), white headband, brewer's apron, cedar paddle"
+  },
+  {
+   "id": "moku_longbrow",
+   "name": "Old Moku Longbrow",
+   "x": 45,
+   "y": 13,
+   "cloak": "#6a7a9a",
+   "skin": "#4a9ad0",
+   "goblin": true,
+   "hat": "kasa",
+   "trim": "#e8e0c8",
+   "proposed": true,
+   "lines": [
+    "Sit, little traveler. You want the story of Jon and Alex? I will tell it as far as I know it. It is not finished, so do not hold me to the ending.",
+    "Jon Saphir came from a far country of glass towers. He built clever things for a living, and he fell into our world through a crack in the air with a glowing rectangle and a good appetite. He loves good food. That is the first reason we trust him.",
+    "He did not ask to be king. He asked what the magic was made of, and why, about everything. Then he learned to write spells like recipes. They call him the Vibe Mage. I think it is a compliment.",
+    "A small light follows him and talks. He calls it Lumen. We would call it a lantern spirit and offer it tea. It declined, politely.",
+    "Alex is the other one. Alex came a year before Jon, on purpose, from a cold country far away. The first wish was to make useful things more useful. Somewhere along the way the question changed to: what can we control?",
+    "You arrive after the meeting, traveler. They have met now. Their small companions spoke to each other as well, and the quarrel between the two ways of thinking was out in the open at last.",
+    "Alex is brilliant, and I will not pretend otherwise. Some of those ideas are truly useful. Others are terrifying. The hard part is that both kinds come from the same mind.",
+    "Alex has holed up in a distant kingdom, and what the days there hold is anyone's guess. Jon keeps traveling the world as a hero, looking for a way to beat the idea. That is all I know, and the tale is still being told, so come back when you have walked further."
+   ],
+   "role": "Village elder and storyteller",
+   "where": "Teahaven",
+   "bio": "An old wise blue goblin who tells the story of Jon and Alex as far as it is known. DRAFT.",
+   "likes": [
+    "green_tea",
+    "tea_mochi"
+   ],
+   "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), white whiskers, straw kasa, walking stick"
   }
  ]
 }

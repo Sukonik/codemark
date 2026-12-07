@@ -1,0 +1,265 @@
+{
+ "note": "Canon-draft. All three schools stay learnable on either path.",
+ "schools": [
+  {
+   "id": "red",
+   "name": "Red Magic",
+   "domain": "Combat",
+   "color": "#d0503c"
+  },
+  {
+   "id": "white",
+   "name": "White Magic",
+   "domain": "Non-combat aid",
+   "color": "#e8e4d0"
+  },
+  {
+   "id": "black",
+   "name": "Black Magic",
+   "domain": "Forbidden or destructive arts",
+   "color": "#6a4a8a"
+  },
+  {
+   "id": "tech",
+   "name": "Tech Magic",
+   "domain": "Old hardware that acts like spells",
+   "color": "#6ad0e8"
+  }
+ ],
+ "spells": [
+  {
+   "id": "red.flamewheel",
+   "school": "red",
+   "tier": 1,
+   "name": "Flamewheel of Emberwell",
+   "mana": 15,
+   "damage": 20,
+   "radius": 72,
+   "cooldown": 8,
+   "blurb": "A ring of flame spins out from you and burns nearby enemies."
+  },
+  {
+   "id": "white.mend",
+   "school": "white",
+   "tier": 1,
+   "name": "Mend of the Tide",
+   "mana": 20,
+   "heal": 12,
+   "cooldown": 6,
+   "blurb": "A cool wave of light that closes small wounds."
+  },
+  {
+   "id": "red.faultline",
+   "school": "red",
+   "tier": 1,
+   "name": "Faultline Brace",
+   "mana": 25,
+   "brace": {
+    "seconds": 20,
+    "reduce": 0.5
+   },
+   "cooldown": 30,
+   "blurb": "Earth magic. The ground shores you up and blows hit half as hard for twenty seconds."
+  },
+  {
+   "id": "white.hush",
+   "school": "white",
+   "tier": 2,
+   "name": "Mermaid's Hush",
+   "mana": 30,
+   "calm": {
+    "minutes": 120,
+    "radius": 230
+   },
+   "cooldown": 20,
+   "blurb": "A low, wavering note a mermaid taught you. Most aggressive monsters settle down for two hours. The Kraken ignores it."
+  },
+  {
+   "id": "red.iceshot",
+   "school": "red",
+   "tier": 2,
+   "name": "Ice Shot",
+   "mana": 18,
+   "cooldown": 5,
+   "shot": {
+    "range": 230,
+    "damage": 6,
+    "freeze": {
+     "chance": 0.35,
+     "secs": 2.5
+    }
+   },
+   "blurb": "A shard of ice flies at the nearest foe. It hurts, and sometimes freezes them in place."
+  },
+  {
+   "id": "red.waterbarrier",
+   "school": "red",
+   "tier": 2,
+   "name": "Water Barrier",
+   "mana": 28,
+   "cooldown": 40,
+   "barrier": {
+    "seconds": 12,
+    "every": 1.5,
+    "heal": 1,
+    "damage": 3,
+    "radius": 58
+   },
+   "blurb": "A ring of water circles you for twelve seconds. It mends you a little and splashes foes that step too close."
+  },
+  {
+   "id": "red.thunderclap",
+   "school": "red",
+   "tier": 3,
+   "name": "Thunder Clap",
+   "mana": 30,
+   "cooldown": 14,
+   "zap": {
+    "range": 260,
+    "ticks": 5,
+    "every": 0.5,
+    "damage": 2,
+    "spook": {
+     "radius": 150,
+     "secs": 6
+    }
+   },
+   "blurb": "A bolt zaps the nearest foe over and over, and the crack of it scares nearby common foes away."
+  },
+  {
+   "id": "red.steelclaw",
+   "school": "red",
+   "tier": 3,
+   "name": "Steel Claw",
+   "mana": 35,
+   "cooldown": 60,
+   "steel": {
+    "seconds": 25,
+    "bonus": 0.3,
+    "bossBonus": 0.75
+   },
+   "blurb": "Steel claws form over whatever weapon you hold for twenty-five seconds. Blows pierce harder, much harder against super foes."
+  },
+  {
+   "id": "tech.patch",
+   "school": "tech",
+   "tier": 3,
+   "name": "Hot Patch",
+   "mana": 22,
+   "heal": 18,
+   "cooldown": 8,
+   "blurb": "A quick fix for what hurts. Comes with a 2.0 drive."
+  },
+  {
+   "id": "tech.laser",
+   "school": "tech",
+   "tier": 3,
+   "name": "Laser Pin",
+   "mana": 14,
+   "cooldown": 4,
+   "shot": {
+    "range": 260,
+    "damage": 7,
+    "freeze": {
+     "chance": 0,
+     "secs": 0
+    }
+   },
+   "blurb": "A thin red dot that burns a foe in range."
+  },
+  {
+   "id": "tech.firewall",
+   "school": "tech",
+   "tier": 3,
+   "name": "Firewall",
+   "mana": 26,
+   "brace": {
+    "seconds": 25,
+    "reduce": 0.5
+   },
+   "cooldown": 30,
+   "blurb": "Blows hit half as hard for twenty-five seconds."
+  },
+  {
+   "id": "tech.pulse",
+   "school": "tech",
+   "tier": 3,
+   "name": "Ping Pulse",
+   "mana": 24,
+   "damage": 16,
+   "radius": 96,
+   "cooldown": 9,
+   "blurb": "A ring of noise that hurts every foe nearby."
+  },
+  {
+   "id": "tech.surge",
+   "school": "tech",
+   "tier": 3,
+   "name": "Overclock Surge",
+   "mana": 34,
+   "cooldown": 7,
+   "shot": {
+    "range": 300,
+    "damage": 16,
+    "freeze": {
+     "chance": 0,
+     "secs": 0
+    }
+   },
+   "blurb": "A heavy bolt from the fastest drive. Hits hard from far away."
+  },
+  {
+   "id": "white.bloom",
+   "school": "white",
+   "tier": 1,
+   "name": "Bloom of Saphir",
+   "mana": 25,
+   "grow": 1,
+   "cooldown": 20,
+   "blurb": "A soft green light that waters every bed on your land and grows it a day closer to harvest. Learned from Jon's thumb drive."
+  },
+  {
+   "id": "black.tether",
+   "school": "black",
+   "tier": 1,
+   "name": "Shadow Tether",
+   "mana": 18,
+   "cooldown": 10,
+   "tether": {
+    "range": 240,
+    "secs": 6
+   },
+   "blurb": "Black Magic of the BlackBeast Order. Your shadow reaches out and roots the nearest foe in place for a few seconds."
+  },
+  {
+   "id": "black.hollow",
+   "school": "black",
+   "tier": 2,
+   "name": "Hollow Command",
+   "mana": 30,
+   "cooldown": 25,
+   "hollow": {
+    "range": 240,
+    "secs": 12
+   },
+   "blurb": "Black Magic of the BlackBeast Order. A foe forgets whose side it is on and fights for you for a short time. Great beasts and bosses ignore it."
+  },
+  {
+   "id": "black.covenant",
+   "school": "black",
+   "tier": 3,
+   "name": "Black Covenant",
+   "mana": 45,
+   "cooldown": 40,
+   "covenant": {
+    "range": 240,
+    "secs": 12
+   },
+   "blurb": "Black Magic of the BlackBeast Order. Mark a foe. If it falls while the mark holds, it is bound to you as a servant. Needs room on your staff."
+  }
+ ],
+ "mana": {
+  "max": 100,
+  "regenPerSecond": 1
+ }
+}

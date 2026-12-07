@@ -22,7 +22,7 @@
   "TTTT..............:..............~~~..s~~~~~PPPPP:PPPPPWWWWWWW................TT..............:.......................~~~~~~~~~~~~~~~~~~~~~~~nnn........,....nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
   "TT.T..............:..............~~~..s~~~~~PPPPP:PPPPPWWWWWWW................TT..............:.......................~~~~~~~~~~~~~~~~~~~~~~~nn...,.........,.nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
   "TT..T.............:..............~~~..ssssssPPPPP:PPPPP.......................TT..............:.......................~~~~~~~~~~~~~~~~~~~~~~~nn....,,,...,.T..nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
-  "TT.T..............:..............~~~.............:....:::::::::::.............TT..............:.......................~~~~~~~~~~~~~~~~~~~~~~~nn........,..,..Tnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "TT.T..............:..............~~~.............:....:::::::::::::::::::.....TT..............:.......................~~~~~~~~~~~~~~~~~~~~~~~nn........,..,..Tnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
   "TT..T.............:..............~~~.............:............................TT..............:.......................~~~~~~~~~~~~~~~~~~~~~~~nn,T,..,.,..,..,nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
   "TT.T..............:...............~~~............:............................TT..............:.......................~~~~~~~~~~~~~~~~~~~~~~~~nn.......,,.T..nn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
   "TTTTTT............:...............~~~............:............................TT..............:.......................~~~~~~~~~~~~~~~~~~~~~~~~~nnn.T..,..R.nnn~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
@@ -1716,7 +1716,8 @@
    "keeper": "Elder Oto Bluefen",
    "lines": [
     "A tower of five roofs, each one smaller than the last. The Trade Elder watches the roads from the top.",
-    "Contracts are pinned inside. The Elder remembers every one."
+    "Contracts are pinned inside. The Elder remembers every one.",
+    "Carved over the door: Weigh the risk, then do an Alex."
    ]
   },
   {
@@ -1735,7 +1736,8 @@
    ],
    "keeper": "Sachi Ferncup",
    "lines": [
-    "An open veranda over a garden pond. A heron stands in it and does not move, ever."
+    "An open veranda over a garden pond. A heron stands in it and does not move, ever.",
+    "Carved on the beam: Relax, have a cup. The clouds are not in a hurry."
    ]
   },
   {
@@ -1755,7 +1757,8 @@
    "keeper": "Pip Mudsock",
    "lines": [
     "A steep thatched roof, built to shed snow. Racks in the attic hold drying tea and grain.",
-    "Pip says the paddies are older than the village."
+    "Pip says the paddies are older than the village.",
+    "Carved on the gate: Maybe do not bite the customer."
    ]
   },
   {
@@ -1855,6 +1858,26 @@
    "keeper": "Mizu Steamwick",
    "lines": [
     "Steam rolls over a bamboo fence. Inside, stone pools sit at three temperatures. The sign says: rinse first."
+   ]
+  },
+  {
+   "id": "th_sakagura",
+   "name": "Teahaven Sakagura",
+   "kind": "shop",
+   "look": "sakagura",
+   "x": 70,
+   "y": 10,
+   "w": 6,
+   "h": 3,
+   "roof": "#3a3a46",
+   "door": [
+    72,
+    13
+   ],
+   "keeper": "Toji Gen Kasumi",
+   "lines": [
+    "A white storehouse with black-and-white lattice walls and a ball of cedar boughs over the door. The ball turns brown when the new sake is ready.",
+    "A sign in tidy script: Doing an Alex is allowed. Doing it without measuring is not."
    ]
   },
   {

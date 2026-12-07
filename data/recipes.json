@@ -30,6 +30,25 @@
     "glens_smithy",
     "igors_armor"
    ]
+  },
+  "teatable": {
+   "name": "Tea Table",
+   "skill": "cooking",
+   "verb": "Steeped",
+   "blurb": "A low table, a kettle and a keeper who will show you the pour.",
+   "shops": [
+    "teahaven_teahouse",
+    "teahaven_tea"
+   ]
+  },
+  "kura": {
+   "name": "Brewing Vats",
+   "skill": "brewing",
+   "verb": "Brewed",
+   "blurb": "Cedar vats, a steamer and a master brewer watching your ratios.",
+   "shops": [
+    "th_sakagura"
+   ]
   }
  },
  "recipes": [
@@ -499,6 +518,118 @@
    },
    "weapon": "forged_katana",
    "xp": 90
+  },
+  {
+   "id": "r_hojicha",
+   "station": "teatable",
+   "name": "Roasted hojicha",
+   "level": 1,
+   "needs": {
+    "tea_leaves": 3
+   },
+   "makes": {
+    "hojicha": 2
+   },
+   "xp": 10
+  },
+  {
+   "id": "r_genmaicha",
+   "station": "teatable",
+   "name": "Genmaicha with toasted rice",
+   "level": 2,
+   "needs": {
+    "tea_leaves": 2,
+    "rice": 1
+   },
+   "makes": {
+    "genmaicha": 2
+   },
+   "xp": 14
+  },
+  {
+   "id": "r_matcha",
+   "station": "teatable",
+   "name": "Whisked matcha",
+   "level": 3,
+   "needs": {
+    "tea_leaves": 4
+   },
+   "makes": {
+    "matcha": 1
+   },
+   "xp": 18
+  },
+  {
+   "id": "r_jons",
+   "station": "teatable",
+   "name": "Jon's easy blend (no rushing)",
+   "level": 4,
+   "needs": {
+    "tea_leaves": 3,
+    "honey": 1,
+    "kiwi": 1
+   },
+   "makes": {
+    "jons_blend": 2
+   },
+   "xp": 22
+  },
+  {
+   "id": "r_mochi",
+   "station": "teatable",
+   "name": "Tea mochi",
+   "level": 2,
+   "needs": {
+    "rice": 2,
+    "tea_leaves": 1,
+    "honey": 1
+   },
+   "makes": {
+    "tea_mochi": 2
+   },
+   "xp": 14
+  },
+  {
+   "id": "r_sake",
+   "station": "kura",
+   "name": "Teahaven sake",
+   "level": 2,
+   "needs": {
+    "rice": 5
+   },
+   "makes": {
+    "sake": 2
+   },
+   "xp": 20
+  },
+  {
+   "id": "r_nigori",
+   "station": "kura",
+   "name": "Cloudy nigori",
+   "level": 3,
+   "needs": {
+    "rice": 4,
+    "honey": 1
+   },
+   "makes": {
+    "nigori_sake": 2
+   },
+   "xp": 26
+  },
+  {
+   "id": "r_reserve",
+   "station": "kura",
+   "name": "Alex's Reserve (a bold ratio)",
+   "level": 5,
+   "needs": {
+    "rice": 10,
+    "honey": 2,
+    "sea_salt": 1
+   },
+   "makes": {
+    "alexs_reserve": 1
+   },
+   "xp": 50
   }
  ]
 }
