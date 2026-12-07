@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.21.10",
+   "name": "Intelligent Maps",
+   "date": "2026-12-07",
+   "commit": "33ee76ddc5b2392123403737f6e2459484134aae",
+   "summary": "Optional intelligent town maps: your party and friends add what they know, and Ines explains how it works.",
+   "highlights": [
+    "Ines Calloway explains regular versus intelligent maps and lets you pick. You can switch it any time in Menu > Settings > Intelligent maps",
+    "Regular maps show buildings, docks, gates, shrines, landmarks and land plots. Intelligent maps add layers",
+    "Your party changes the map: a fighter marks enemy bases, a medic marks rest fires",
+    "Friends who know the land tell you once and it stays: Ines marks chests and caves, Kaia marks her hidden spots",
+    "The Key tab says which layer came from whom",
+    "The Boathouse door is clear now: a secret box that sat right in front of it moved to the south road. Old saves load untouched"
+   ],
+   "screenshots": [
+    "desktop-ines-choice.jpg",
+    "desktop-saltby-intelligent.jpg",
+    "desktop-intelligent-key.jpg"
+   ]
+  },
+  {
    "version": "v0.21.9.1",
    "name": "Standing Snow Monkey",
    "date": "2026-12-07",

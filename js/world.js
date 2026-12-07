@@ -1319,10 +1319,25 @@ export class WorldScene extends Phaser.Scene {
     const fresh = G.lampLearn(); for (const m of fresh) { toast(`Lumen learned: ${m.name}`, 'gold big'); lumen(m.learn, 7000); }
   }
 
+  mapTalk(n) {   // v0.21.10: Ines explains regular and intelligent maps; Ines and Kaia add what they know
+    const I = G.mapIntel(), S = G.S, L = a => a.map(l => { const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; });
+    if (n.id === I.explainer && !S.maps.explained) {
+      S.maps.explained = true;
+      dialog(L(I.explain), () => choose(n.name, I.ask, [{ id: 'yes', label: I.yes }, { id: 'no', label: I.no }], id => {
+        if (id === 'yes') { G.setPref('intelligentMaps', true); G.mapTell(n.id); toast('Intelligent maps are on', 'gold'); }
+        dialog(L([id === 'yes' ? I.yesSay : I.noSay]));
+      }));
+      return true;
+    }
+    const line = G.mapTell(n.id); if (!line) return false;
+    dialog(L([line]), () => toast(`${n.name.split(' ')[0]} updated your map`, 'gold')); return true;
+  }
+
   talk(n) {
     const m = G.meet(n.id);
     if (m.first) toast(`MarkBook: you met ${n.name}`, 'gold');
     if (m.gain) this.float(n.s.x, n.s.y - 44, `+${m.gain} ♥`, '#ff9db4');
+    if (this.mapTalk(n)) return;
     if (n.rescue && G.rescueState(n.rescue)?.state === 'active') return this.rescueTalk(n);
     if (n.id === G.AW().king?.npc && G.kingStage()) return this.kingTalk(n);   // v0.18.6: the secret, the gifts and the titles
     if (n.id === G.AW().drive?.npc) return this.haleTalk(n);
