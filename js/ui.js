@@ -262,9 +262,10 @@ export function applyUiFont() {   // v0.21.3: menu and screen text font (Inter u
   if (typeof document === 'undefined' || !G.S) return; const f = G.uiFont(); if (f.google) loadSubFonts();
   document.documentElement.style.setProperty('--ui-ff', `'${f.family}', Inter, system-ui, sans-serif`);
 }
-G.on(t => { if (t === 'subs' || t === 'load') applyUiFont(); });
+G.on(t => { if (t === 'subs' || t === 'load') { applyUiFont(); const b = $('subs'); if (b && G.S) styleSubs(b); } });
 function styleSubs(box) {
   const f = G.subFont('follower'), c = G.subFont('companion'); if (f.google || c.google) loadSubFonts();
+  box.style.setProperty('--sub-sz', G.subSize()); box.classList.toggle('top', G.subPlace() === 'top');
   box.style.setProperty('--sub-fc', G.subColor('follower')); box.style.setProperty('--sub-cc', G.subColor('companion'));
   box.style.setProperty('--sub-ff', `'${f.family}', Inter, sans-serif`); box.style.setProperty('--sub-fs', f.scale || 1);
   box.style.setProperty('--sub-cf', `'${c.family}', Inter, sans-serif`); box.style.setProperty('--sub-cs', c.scale || 1);
@@ -276,7 +277,7 @@ export function subtitle(name, text, opts = {}) {
   if (name) { const b = document.createElement('b'); b.textContent = name + ': '; el.appendChild(b); }
   el.appendChild(document.createTextNode(text)); box.appendChild(el);
   while (box.children.length > 2) box.firstChild.remove();
-  const ms = Math.min(8000, Math.max(3200, 2400 + text.length * 45, opts.ms || 0));
+  const ms = Math.round(Math.min(8000, Math.max(3200, 2400 + text.length * 45, opts.ms || 0)) * G.subTime());   // v0.21.5: short, normal or long
   setTimeout(() => el.classList.add('out'), ms - 450); setTimeout(() => el.remove(), ms);
 }
 export function lumen(msg, ms = 5200, force = false) {
@@ -354,6 +355,10 @@ export function advanceDialog() {
   else showLine();
 }
 
+// v0.21.5: the visible height (it shrinks when a phone keyboard opens) so the Terminal never runs off the bottom
+const setVvh = () => document.documentElement.style.setProperty('--vvh', Math.round((window.visualViewport ? visualViewport.height : innerHeight)) + 'px');
+if (typeof window !== 'undefined') { setVvh(); addEventListener('resize', setVvh); if (window.visualViewport) visualViewport.addEventListener('resize', setVvh); }
+
 // ---------- sheets ----------
 let sheet = null;
 function openSheet(title, tabs, active, groups) {
@@ -394,6 +399,7 @@ export function renderSheet() {
   body.innerHTML = tab.render();
   tab.bind && tab.bind(body);
   body.scrollTop = keep; sheet.shown = sheet.active;
+  const card = document.querySelector('.sheet-card'); card.classList.toggle('term-on', sheet.active === 'terminal'); card.classList.toggle('term-full', sheet.active === 'terminal' && termFull);
   if (groupFocus) $('tab-g:' + (grp ? grp.id : ''))?.focus({ preventScroll: true });
   else if (tabFocus) $('tab-' + sheet.active)?.focus({ preventScroll: true });
   else if (bodyKey) (body.querySelector(`[${bodyKey.name}="${CSS.escape(bodyKey.value)}"]`) || body).focus({ preventScroll: true });
@@ -470,16 +476,20 @@ function bindProfile(body) {
 let termLines = null, termHist = [], termPos = 0;
 const termBanner = () => ['CODEMARK TERMINAL v0.1', 'USB-C JumpDrive detected.', 'Mana interface: ONLINE', 'Internet connection: UNAVAILABLE', 'Type help.'].map(t => ({ t }));
 const termPrompt = () => (String(G.S.house).toLowerCase().replace(/[^a-z0-9]/g, '') || 'hero') + '@codemark ~ %';
-const termChips = () => ['help', 'status', 'spells', ...G.S.magic.entries.map(id => (G.S.magic.known.includes(id) ? 'cast ' : 'learn ') + id)]
-  .map(c => `<button type="button" data-cmd="${esc(c)}">${esc(c)}</button>`).join('');
+const termChips = () => {   // v0.21.5: two single-line rows you swipe sideways, so the spells are always one thumb away
+  const b = c => `<button type="button" data-cmd="${esc(c)}">${esc(c)}</button>`, sp = G.S.magic.entries.map(id => (G.S.magic.known.includes(id) ? 'cast ' : 'learn ') + id);
+  return `<div class="crow" aria-label="Commands">${['help', 'status', 'spells', 'clear'].map(b).join('')}</div>${sp.length ? `<div class="crow spellrow" aria-label="Spells"><span class="clabel">Spells</span>${sp.map(b).join('')}</div>` : ''}`;
+};
+let termFull = null;   // null until first opened: short screens (a phone on its side) start in full screen
 const termHtml = () => termLines.map(l => l.c ? `<div class="cmd"><span class="ps1">${esc(termPrompt())}</span> ${esc(l.t)}</div>` : `<div>${esc(l.t) || '&nbsp;'}</div>`).join('');
 function renderTerminal() {
   if (!termLines) termLines = termBanner();
+  if (termFull === null) termFull = innerHeight < 560;
   return `<div class="term"><div class="term-win">
-    <div class="term-bar"><i class="d r"></i><i class="d y"></i><i class="d g"></i><span>${esc(String(G.S.house).toLowerCase().replace(/[^a-z0-9]/g, '') || 'hero')} - codemark - 80x24</span></div>
-    <div class="term-screen" id="termScreen"><div id="termOut" aria-live="polite">${termHtml()}</div>
-      <form id="termForm" class="termline" autocomplete="off"><span class="ps1">${esc(termPrompt())}</span><input id="termIn" maxlength="60" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal command"></form></div></div>
-    <div class="chips" id="termChips">${termChips()}</div></div>`;
+    <div class="term-bar"><i class="d r"></i><i class="d y"></i><i class="d g"></i><span>${esc(String(G.S.house).toLowerCase().replace(/[^a-z0-9]/g, '') || 'hero')} - codemark - 80x24</span><button type="button" class="tfull" id="termFull" aria-pressed="${termFull}" aria-label="${termFull ? 'Leave full screen terminal' : 'Full screen terminal'}">${termFull ? '\u2715' : '\u2922'}</button></div>
+    <div class="term-screen" id="termScreen"><div id="termOut" aria-live="polite">${termHtml()}</div></div>
+    <form id="termForm" class="termline" autocomplete="off"><span class="ps1">${esc(termPrompt())}</span><input id="termIn" maxlength="60" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal command"></form></div>
+    <div class="term-chips" id="termChips">${termChips()}</div></div>`;
 }
 // The terminal updates in place (no sheet re-render), so typing and running stay instant.
 function bindTerminal() {
@@ -501,6 +511,8 @@ function bindTerminal() {
     e.stopPropagation();
   };
   screen.onclick = e => { if (!window.getSelection().toString()) inp.focus({ preventScroll: true }); };
+  $('termFull').onclick = () => { termFull = !termFull; renderSheet(); };
+  chips.onwheel = e => { const r = e.target.closest('.crow'); if (r && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { r.scrollLeft += e.deltaY; e.preventDefault(); } };   // a mouse wheel scrolls the rows sideways
   chips.onclick = e => { const b = e.target.closest('[data-cmd]'); if (!b) return; const c = b.dataset.cmd; if (/^(learn|cast) /.test(c) || true) run(c); };
   down(); focus();
 }
@@ -1783,8 +1795,12 @@ function subtitleSettings() {   // v0.21.2: small sections, Follower Chat and Co
     <b>Colour</b><div class="chips swatch-chips" role="group" aria-label="${kind} chat colour">${SB.colors.map(c => `<button data-subk="${kind}" data-subv="${c.id}" aria-pressed="${s[kind] === c.id}"><i style="--c:${c.hex}"></i>${esc(c.name)}</button>`).join('')}</div>
     <b>Font</b>${fontChips(kind + 'Font', s[kind + 'Font'], kind + ' chat font')}`;
   };
+  const optChips = (key, cur, list, label) => `<div class="chips" role="group" aria-label="${label}">${list.map(x => `<button data-subk="${key}" data-subv="${x.id}" aria-pressed="${(cur || SB.defaults[key]) === x.id}">${esc(x.name)}</button>`).join('')}</div>`;
   const fontChips = (key, cur, label) => `<div class="chips" role="group" aria-label="${label}">${SB.fonts.map(x => `<button data-subk="${key}" data-subv="${x.id}" aria-pressed="${(cur || 'default') === x.id}" style="font-family:'${x.family}',sans-serif;text-transform:none">${esc(x.name)}</button>`).join('')}</div>`;
   return one('follower', 'Follower Chat Options', 'What your followers say as you travel.', SB.sample.follower, '') + one('companion', 'Companion Chat Options', 'What Lumen and the Salt-Knight say.', SB.sample.companion, ' companion')
+    + `<h3 class="section">Subtitle Display Options</h3><p class="note">How big follower and companion subtitles are, how long they stay, and where they sit on the screen.</p>
+    <b>Size</b>${optChips('size', s.size, SB.sizes, 'subtitle size')}<b>Time on screen</b>${optChips('time', s.time, SB.times, 'subtitle time')}<b>Position</b>${optChips('place', s.place, SB.places, 'subtitle position')}
+    <p><button type="button" class="ghost" data-subreset="1" style="border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px">Reset text style</button> <small>Puts every colour, font, size and position back to the defaults.</small></p>`
     + `<h3 class="section">Menu Text Options</h3><p class="note">The font for menus, dialogue and the screen. Inter is the default. Headings and the Terminal keep their own looks.</p>` + fontChips('uiFont', s.uiFont, 'menu text font');
 }
 function screenStatus() {
@@ -1801,7 +1817,7 @@ function fsNote() {
 }
 function bindSettings(body) {
   body.onchange = e => { const k = e.target.dataset.pref; if (!k) return; G.setPref(k, e.target.checked); V.refit(); renderSheet(); };
-  body.onclick = e => { const sb = e.target.closest('[data-subk]'); if (sb) { if (G.setSub(sb.dataset.subk, sb.dataset.subv)) renderSheet(); return; } const b = e.target.closest('[data-scr]'); if (!b) return; if (b.dataset.scr === 'fit') { V.refit(); renderSheet(); } else V.toggleFullscreen().then(() => setTimeout(renderSheet, 300)); };
+  body.onclick = e => { if (e.target.closest('[data-subreset]')) { G.resetSubs(); toast('Text style reset', 'good'); return renderSheet(); } const sb = e.target.closest('[data-subk]'); if (sb) { if (G.setSub(sb.dataset.subk, sb.dataset.subv)) renderSheet(); return; } const b = e.target.closest('[data-scr]'); if (!b) return; if (b.dataset.scr === 'fit') { V.refit(); renderSheet(); } else V.toggleFullscreen().then(() => setTimeout(renderSheet, 300)); };
 }
 
 // ---------- v0.10: Music page, rumors, the pier, bards and the duet ----------

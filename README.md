@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.21.5 Read It Your Way and a Better Terminal** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.5/) · [guide](#read-it-your-way-and-a-better-terminal-v0215)) 2026-12-07. Subtitle size, time and position; a Terminal that fits any screen with easy spells.
+
 **v0.21.4 Stolen Harvest** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.4/) · [guide](#stolen-harvest-v0214)) 2026-12-07. Stolen Harvest: take Teahaven's rice back from the Snagwood camp.
 
 **v0.21.3 Ten Clean Fonts, Inter Default** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.21.3/) · [guide](#ten-clean-fonts-inter-default-v0213)) 2026-12-07. Ten clean fonts with Inter as the default; fonts for menu text too.
@@ -189,7 +191,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.21.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.21.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.21.5** Read It Your Way and a Better Terminal | 2026-12-07 | Subtitle display options and reset; Terminal fits the screen, spells in swipe rows, full screen mode. | [Play](https://sukonik.github.io/codemark/versions/v0.21.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.5/m/) | [source](https://github.com/Sukonik/codemark/commit/6f3e3a7) |
 | **v0.21.4** Stolen Harvest | 2026-12-07 | Stolen Harvest chain quest from Pip Mudsock; new camp art; a denser Snagwood. | [Play](https://sukonik.github.io/codemark/versions/v0.21.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.4/m/) | [source](https://github.com/Sukonik/codemark/commit/92b0bf7) |
 | **v0.21.3** Ten Clean Fonts, Inter Default | 2026-12-07 | Ten Google Fonts (Inter default) for chat captions and menu text. | [Play](https://sukonik.github.io/codemark/versions/v0.21.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.3/m/) | [source](https://github.com/Sukonik/codemark/commit/dbfe57f) |
 | **v0.21.2** Follower and Companion Chat Options | 2026-12-07 | Lumen in subtitle style; Follower Chat and Companion Chat options (colour and font). | [Play](https://sukonik.github.io/codemark/versions/v0.21.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.2/m/) | [source](https://github.com/Sukonik/codemark/commit/7452fbd) |
@@ -866,6 +869,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Read It Your Way and a Better Terminal (v0.21.5)
+
+Open Menu > System > Settings and scroll to Subtitle Display Options. Open Menu > JumpDrive > Terminal: the arrows button on its title bar makes it full screen, and the Spells row under the input swipes sideways. All art is DRAFT.
+
 ## Stolen Harvest (v0.21.4)
 
 Find Teahaven, then speak with Pip Mudsock at the rice terraces. Climb the Snagwood pass southwest of Emberwell, clear the Goober camp, then return to Pip. The Quest tab tracks each step. All lore and art are DRAFT.
@@ -1411,7 +1418,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.21.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.21.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
