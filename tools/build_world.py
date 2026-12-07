@@ -763,6 +763,31 @@ HF_BUILDINGS += [
 for b in HF_BUILDINGS: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 buildings += HF_BUILDINGS
 HF_LAMPS = [[159, 392], [165, 392], [171, 392], [177, 392], [157, 400], [157, 406]]
+# ---------- v0.22.1 Foxhollow (DRAFT): the second Lyceria beastfolk town, fox-folk, a lantern night market on Dustwind Plain west of the city ----------
+# The west pass (rows 430 to 431, x54 to 62) is gated (fox_gatekeeper, data/npcs.json). The Wanderers' Road below joins the two beastfolk towns through Lyceria.
+FH = [12, 395, 50, 410]
+for yy in range(FH[1] + 1, FH[3]):
+    for xx in range(FH[0] + 1, FH[2]):
+        if g[yy][xx] == "T": g[yy][xx] = "."
+rect(44, 430, 53, 431, ":")                                # the road in from the pass
+rect(44, 404, 45, 429, ":")                                # north up the plain to the town
+rect(14, 402, 48, 403, "P")                                # the lantern alley
+rect(30, 404, 31, 407, "P")                                # a side lane
+FH_BUILDINGS = [
+    {"id": "fox_lanternburrow", "name": "The Lantern Burrow", "kind": "shop", "look": "burrow", "x": 15, "y": 397, "w": 6, "h": 4, "roof": "#7a5a3a", "door": [17, 401],
+     "keeper": "Wick Tamsin", "lines": ["A grassy mound with a round door and paper lanterns strung along its roof. Inside it is warm, low and smells of roasted chestnuts."]},
+    {"id": "fox_moot", "name": "The Hollow Moot", "kind": "shop", "look": "burrow", "x": 27, "y": 396, "w": 8, "h": 5, "roof": "#6a4a2a", "door": [30, 401],
+     "keeper": "Elder Orsa Fennimore", "lines": ["The biggest mound in the hollow, with a wide round door and a bell that is never rung after dark."]},
+    {"id": "fox_fence", "name": "Fennec's Fence", "kind": "shop", "look": "burrow", "x": 40, "y": 397, "w": 6, "h": 4, "roof": "#8a5a3a", "door": [42, 401],
+     "keeper": "Fennec Rook", "lines": ["A low mound with a counter built into the hill. Pelts hang in rows and nobody asks where they came from."]},
+    {"id": "fox_stash", "name": "The Quiet Stash", "kind": "hall", "look": "burrow", "x": 17, "y": 405, "w": 6, "h": 3, "roof": "#5a4a3a", "door": [19, 408],
+     "keeper": "Pip Sorrel's cousin", "lines": ["A mound with a door painted the same green as the grass. If you can see it, someone wanted you to.", "Fox-folk keep what they take from the Order here, until the people it belongs to come to claim it."]},
+    {"id": "fox_nightwatch", "name": "The Moonlit Watch", "kind": "hall", "look": "burrow", "x": 38, "y": 405, "w": 6, "h": 3, "roof": "#4a4a5a", "door": [40, 408],
+     "keeper": "Gatekeeper Rue Tamsin", "lines": ["A mound with a moon carved over the door and a rope bell inside. The watch changes at sunset, when the market wakes.", "Nobody sleeps through the market, and the watch never needs to."]},
+]
+for b in FH_BUILDINGS: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
+buildings += FH_BUILDINGS
+FH_LAMPS = [[x, 404] for x in range(16, 48, 5)] + [[x, 400] for x in (22, 26, 36, 47)] + [[44, 410], [44, 418], [44, 426]]
 _npcs = _json.load(open(_os.path.join(_here, "..", "data", "npcs.json")))
 _npcs = _npcs["npcs"] if isinstance(_npcs, dict) else _npcs
 _land = _json.load(open(_os.path.join(_here, "..", "data", "land.json")))["plots"]
@@ -797,6 +822,11 @@ for bd in BASES["bases"]:
     _taken.append((x - 4, y - 1, w + 8, h + 6))
     base_fires.append([x - 1, y + h + 1]); _taken.append((x - 1, y + h + 1, 1, 1))
 buildings += base_buildings
+# v0.22.1 the Wanderers' Road: Foxhollow's pass, east through the city's south, to Hawkfall's pass (laid after the bases so none of them move)
+for (rx0, ry0, rx1, ry1) in [(62, 430, 104, 431), (106, 419, 147, 420), (146, 410, 147, 420)]:
+    for yy in range(ry0, ry1 + 1):
+        for xx in range(rx0, rx1 + 1):
+            if g[yy][xx] in ".T,": g[yy][xx] = ":"
 BASE_FIRES = base_fires
 
 # ---------- v0.14.1 dungeons: walk-in torchlit chambers ----------
@@ -876,6 +906,7 @@ world = {
     "markShrines": shrines5,
     "gates": [{"id": "aldermark_gate", "name": "The Aldermark Gate", "rect": [84, 177, 112, 177], "back": [100, 176], "flag": "aldermarkOpen", "msg": "The gate is shut. Speak with Captain Voss at the gate."},
               {"id": "lyceria_gate", "name": "The Lyceria Gate", "rect": [104, OR[3], 105, OR[3]], "back": [104, OR[3] - 2], "flag": "lyceriaOpen", "msg": "Lyceria's gate is shut. Captain Kofi Mensah, just this side of it, wants proof you help people: free someone first."},
+              {"id": "foxhollow_gate", "name": "The Foxhollow Pass", "rect": [55, 430, 59, 431], "back": [62, 430], "flag": "foxhollowOpen", "msg": "The pass to Foxhollow is shut tight. Gatekeeper Rue Tamsin, just this side of it, only opens it for friends of Hawkfall or the Quiet Knives."},
               {"id": "hawkfall_gate", "name": "The Hawkfall Pass", "rect": [149, 410, 151, 410], "back": [145, 410], "flag": "hawkfallOpen", "msg": "The pass to Hawkfall is watched. Warden Kessa Ardwin, just this side of it, lets in Hawkline archers and friends of the captives."}],   # v0.12: closed until your crest is registered
     "tolls": [{"id": "gate_river", "name": "The Gate Toll", "rect": [174, 80, 177, 80], "gold": 15, "minutes": 240}],   # the sea road to the gateway costs a small toll
     "spore": [[GX0, EDGE_END + 1, GX1, GY1]],      # toxic air: slow poison unless you wear a Filter Mask (roads and camps are clear)
@@ -902,7 +933,8 @@ world = {
         {"id": "applewick", "name": "Applewick", "rect": [APPLE[0], APPLE[1], APPLE[2], APPLE[3]]},
         {"id": "orchard_road", "name": "The Orchard Road", "rect": [OR[0], OR[1] - 1, OR[2], OR[3] + 2]},
         {"id": "lyceria", "name": "Lyceria, the Arcanum", "rect": [LY[0], LY[1], LY[2], LY[3] + 2]},
-        {"id": "hawkfall", "name": "Hawkfall", "rect": HF},               # before sunscar_ridge: placeOfTile returns the first match
+        {"id": "hawkfall", "name": "Hawkfall", "rect": HF},
+        {"id": "foxhollow", "name": "Foxhollow", "rect": FH},             # before dustwind_plain               # before sunscar_ridge: placeOfTile returns the first match
         {"id": "teahaven", "name": "Teahaven", "rect": [38, -32, 63, -15]},
         {"id": "teahaven_gardens", "name": "Teahaven Gardens", "rect": [64, -32, 76, -21]},
         {"id": "bamboo_forest", "name": "The Bamboo Hollow", "rect": [38, -10, 77, 1], "wild": True},
@@ -941,7 +973,7 @@ world = {
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS],
     "fauna": FAUNA + OR_FAUNA + LY_FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 55, 31], "max": 7},

@@ -356,6 +356,19 @@ const JP = {
     for (let x = ox + 14; x < ox + w - 10; x += 34) { ctx.fillStyle = '#8a6a4a'; ctx.beginPath(); ctx.ellipse(x, top + h - 17, 4, 5, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#e8dcc0'; ctx.beginPath(); ctx.arc(x - 2, top + h - 22, 2.4, 0, 7); ctx.fill(); }   // little hawks on it
     ctx.fillStyle = '#2a2018'; for (let x = ox + 14; x < ox + w - 30; x += 40) if (Math.abs(x - dx) > 20) ctx.fillRect(x, wy + 10, 10, 12);
   },
+  burrow(ctx, b, w, h, ox, top, T, dx) {       // v0.22.1 Foxhollow: an earth mound house with a grassy crown, a round door, a window slit, a chimney and strings of paper lanterns
+    const cx = ox + w / 2, by = top + h;
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox + 2, by); ctx.quadraticCurveTo(ox + 2, top + 8, cx, top + 6); ctx.quadraticCurveTo(ox + w - 2, top + 8, ox + w - 2, by); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.moveTo(cx + w * 0.18, by); ctx.quadraticCurveTo(ox + w - 2, top + 14, ox + w - 2, by); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#5a8a3a'; ctx.beginPath(); ctx.moveTo(ox + w * 0.16, top + 26); ctx.quadraticCurveTo(cx, top - 2, ox + w * 0.84, top + 26); ctx.quadraticCurveTo(cx, top + 14, ox + w * 0.16, top + 26); ctx.fill();   // the grassy crown
+    ctx.strokeStyle = '#3f6a28'; ctx.lineWidth = 1.4; for (let i = 0; i < 9; i++) { const gx = ox + w * (0.26 + i * 0.06); ctx.beginPath(); ctx.moveTo(gx, top + 16 + Math.abs(i - 4) * 2.4); ctx.lineTo(gx + 2, top + 10 + Math.abs(i - 4) * 2.4); ctx.stroke(); }
+    ctx.fillStyle = '#6a5a4a'; ctx.fillRect(cx + w * 0.22, top - 2, 8, 14); ctx.fillStyle = 'rgba(220,220,220,.6)'; ctx.beginPath(); ctx.arc(cx + w * 0.22 + 4, top - 6, 4, 0, 7); ctx.fill();   // chimney and smoke
+    ctx.fillStyle = '#2a2018'; ctx.beginPath(); ctx.arc(dx + 8, by - 10, 14, Math.PI, 0); ctx.lineTo(dx + 22, by); ctx.lineTo(dx - 6, by); ctx.closePath(); ctx.fill();   // the round door
+    ctx.fillStyle = '#8a6a3a'; ctx.beginPath(); ctx.arc(dx + 8, by - 10, 11, Math.PI, 0); ctx.lineTo(dx + 19, by); ctx.lineTo(dx - 3, by); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#ffd36a'; ctx.beginPath(); ctx.arc(dx + 14, by - 8, 1.8, 0, 7); ctx.fill();
+    ctx.fillStyle = '#2a2018'; ctx.fillRect(ox + w * 0.14, by - 30, 12, 5);                                                   // a window slit
+    const cols = ['#e0603a', '#f0c040', '#e0603a', '#f0c040', '#e0603a']; ctx.strokeStyle = '#4a3a2a'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ox + 6, by - 36); ctx.quadraticCurveTo(cx, by - 22, ox + w - 6, by - 36); ctx.stroke();
+    cols.forEach((c, i) => { const f = (i + 0.5) / cols.length, lx = ox + 6 + (w - 12) * f, ly = by - 36 + Math.sin(f * Math.PI) * 9; ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(lx, ly + 3, 3.6, 4.6, 0, 0, 7); ctx.fill(); });   // paper lanterns
+  },
   sandgarden(ctx, b, w, h, ox, top, T, dx) {   // karesansui: raked gravel in ripples around rocks, moss, a pine, a low wall with a gate
     const gy = top + 8, gh = h - 4;
     ctx.fillStyle = '#e0dac4'; ctx.fillRect(ox, gy, w, gh);
@@ -414,7 +427,7 @@ export function makeBuilding(scene, b) {
       const ox = 4, top = 16, dx = ox + (b.door[0] - b.x) * T + 8;
       if (b.look !== 'sandgarden') { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(ox + 6, top + h - 4, w, 10); }
       JP[b.look](ctx, b, w, h, ox, top, T, dx);
-      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
+      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse', 'burrow'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
     });
   }
   const T = 32, w = b.w * T, h = b.h * T, roofH = Math.round(h * 0.58);

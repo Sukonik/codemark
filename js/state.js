@@ -1647,7 +1647,7 @@ export function checkDeeds() {
   checkSkillCrests();
 }
 // v0.12: a person (or a hall keeper) can say different things as flags change. The first stage whose 'if' flags are all set, 'unless' flags are all clear and 'has' items are in the bag wins.
-export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => (S.inv[k] || 0) >= v) && (st.minStanding || 0) <= (S.kingdom?.standing || 0) && (st.minKills || 0) <= totalKills() && (st.minRescues || 0) <= rescuesDone() && (!st.guild || !!S.guilds[st.guild]) && Object.entries(st.minBest || {}).every(([k, v]) => (S.bards?.best?.[k] || 0) >= v) && (!st.minAffection || (S.markbook.met[n.id]?.affection || 0) >= st.minAffection) && Object.entries(st.minSkill || {}).every(([k, v]) => skillLevel(k) >= v));
+export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => (S.inv[k] || 0) >= v) && (st.minStanding || 0) <= (S.kingdom?.standing || 0) && (st.minKills || 0) <= totalKills() && (st.minRescues || 0) <= rescuesDone() && (!st.guild || !!S.guilds[st.guild]) && Object.entries(st.minBeast || {}).every(([k, v]) => bfStanding(k) >= v) && Object.entries(st.minBest || {}).every(([k, v]) => (S.bards?.best?.[k] || 0) >= v) && (!st.minAffection || (S.markbook.met[n.id]?.affection || 0) >= st.minAffection) && Object.entries(st.minSkill || {}).every(([k, v]) => skillLevel(k) >= v));
 export const totalKills = () => Object.values(S.stats.kills || {}).reduce((a, b) => a + b, 0);
 export const fillName = t => String(t).replace(/\{house\}/g, S.house || '').replace(/\{charge\}/g, 'crest');
 // v0.12.1: the Alder Archive reads your crest's history out of data/archive.json
@@ -2704,7 +2704,7 @@ export function bfGain(id, n, why) {
   emit('beastfolk', { id, gain: n }); return n;
 }
 export function bfGreet(id) { const t = bfTown(id); if (!t) return false; const r = bfRec(id); if (r.greeted) return false; r.greeted = true; bfGain(id, t.gain?.greet || 3, `${t.elder} learned your name`); return true; }
-export const bfSellPerk = shop => { const t = shop && bfOfShop(shop); return t ? bfTierIndex(t.id) * (t.perk.sellPerTier || 0) : 0; };
+export const bfSellPerk = shop => { const t = shop && bfOfShop(shop); return t ? bfTierIndex(t.id) * (t.perk.sellPerTier || 0) + (isNight() ? (t.perk.nightBonus || 0) : 0) : 0; };
 export function bfSold(shop, gold) {
   const t = bfOfShop(shop); if (!t) return; const r = bfRec(t.id), per = t.gain?.soldPerStanding || 60; r.sold = (r.sold || 0) + gold;
   while (r.sold >= per) { r.sold -= per; bfGain(t.id, 1); }

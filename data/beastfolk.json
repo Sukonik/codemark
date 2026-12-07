@@ -77,12 +77,94 @@
      "stand": 2
     }
    ]
+  },
+  {
+   "id": "foxhollow",
+   "name": "Foxhollow",
+   "tribe": "Fox-folk",
+   "place": "foxhollow",
+   "elder": "Elder Orsa Fennimore",
+   "tiers": [
+    [
+     0,
+     "Stranger"
+    ],
+    [
+     10,
+     "Quiet Guest"
+    ],
+    [
+     30,
+     "Trusted Hand"
+    ],
+    [
+     60,
+     "Lantern Friend"
+    ],
+    [
+     100,
+     "Hollow Kin"
+    ]
+   ],
+   "perk": {
+    "sellPerTier": 0.02,
+    "nightBonus": 0.05,
+    "shops": [
+     "fox_moot",
+     "fox_lanternburrow",
+     "fox_fence"
+    ],
+    "text": "Each tier adds 2% to what you get at Foxhollow's shops. After dark, the night market adds another 5%."
+   },
+   "gain": {
+    "greet": 3,
+    "soldPerStanding": 60
+   },
+   "contractDays": 3,
+   "contracts": [
+    {
+     "id": "c_pelt",
+     "text": "Fox pelts for the winter cloaks, bought honestly this time.",
+     "item": "fox_pelt",
+     "n": 6,
+     "gold": 52,
+     "stand": 3
+    },
+    {
+     "id": "c_mink",
+     "text": "Mink pelts for the lining of the Moot's good coats.",
+     "item": "mink_pelt",
+     "n": 5,
+     "gold": 55,
+     "stand": 3
+    },
+    {
+     "id": "c_rabbit",
+     "text": "Rabbit pelts for the children's boots.",
+     "item": "rabbit_pelt",
+     "n": 10,
+     "gold": 50,
+     "stand": 3
+    },
+    {
+     "id": "c_cider",
+     "text": "Cider for the night market, and no questions about the barrel.",
+     "item": "cider",
+     "n": 5,
+     "gold": 42,
+     "stand": 2
+    }
+   ]
   }
  ],
  "gate": {
   "hawkfall": {
    "flag": "hawkfallOpen",
    "npc": "hawk_warden"
+  },
+  "foxhollow": {
+   "flag": "foxhollowOpen",
+   "npc": "fox_gatekeeper"
   }
  }
 }

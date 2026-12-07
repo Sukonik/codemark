@@ -1,6 +1,31 @@
 {
  "versions": [
   {
+   "version": "v0.22.1",
+   "name": "Foxhollow",
+   "date": "2026-12-07",
+   "commit": "1735ff39f87a21dd8e09bbe758c8021801551840",
+   "summary": "The second Lyceria beastfolk town: Foxhollow, a fox-folk lantern night market on Dustwind Plain, and the Wanderers' Road between the two towns.",
+   "highlights": [
+    "Foxhollow is a different feel from Hawkfall: grassy burrow houses with round doors and strings of paper lanterns, tight lantern-lit alleys, and a night market",
+    "A gated west pass. Gatekeeper Rue Tamsin opens it once Hawkfall vouches for you (10 standing there), or for a Quiet Knife",
+    "The Hollow Moot has its own Standing tab and requests (pelts and cider). Standing in each beastfolk town is kept separately",
+    "After dark the Foxhollow shops pay an extra 5% on top of your tier bonus",
+    "The Wanderers' Road joins the Foxhollow pass, the south of Lyceria and the Hawkfall pass, so you can walk from one beastfolk town to the other",
+    "Five proposed characters: Rue Tamsin, Orsa Fennimore, Wick Tamsin, Fennec Rook and Sorrel Underhill. Foxhollow is on the Town Map (G). Old saves load untouched"
+   ],
+   "screenshots": [
+    "desktop-gatekeeper.jpg",
+    "desktop-foxhollow-night.jpg",
+    "desktop-foxhollow-day.jpg",
+    "desktop-moot.jpg",
+    "desktop-foxhollow-map.jpg",
+    "desktop-wanderers-road.jpg",
+    "phone-foxhollow.jpg",
+    "phone-fence.jpg"
+   ]
+  },
+  {
    "version": "v0.22",
    "name": "Hawkfall",
    "date": "2026-12-07",
