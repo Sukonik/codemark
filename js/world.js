@@ -2,7 +2,7 @@
 import * as G from './state.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, registerActor, registerMob, registerAnimal } from './v6people.js';
-import { UI, setAction, toast, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
+import { UI, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
@@ -1863,9 +1863,7 @@ export class WorldScene extends Phaser.Scene {
     if (time < n.nextBanter || G.S.flags.noBanter || G.followerTalk(n.id) !== 'often') return;
     n.nextBanter = time + lo + Math.random() * (hi - lo);
     const line = G.followerLine(n.id); if (!line) return;
-    const t = this.add.text(n.s.x, n.s.y - 58, line, { fontFamily: 'Alegreya Sans, sans-serif', fontSize: '13px', fontStyle: '700', color: '#fff', backgroundColor: '#0d1310e6', padding: { x: 7, y: 4 }, wordWrap: { width: 200 }, align: 'center' }).setOrigin(0.5, 1).setDepth(9000);
-    (this.bubbles ||= []).push({ t, n });
-    this.tweens.add({ targets: t, alpha: { from: 1, to: 0 }, delay: 3600, duration: 900, onComplete: () => { t.destroy(); this.bubbles = this.bubbles.filter(x => x.t !== t); } });
+    subtitle(n.name.split(' ')[0], line);   // v0.21.1: movie-style subtitle instead of a grey bubble
   }
   // Orrin and Ines speak up now and then. One line per trigger, ever.
   followerAdvice() {
@@ -1877,7 +1875,7 @@ export class WorldScene extends Phaser.Scene {
         const key = `adv_${id}_${a.on}_${a.place || ''}`;
         if (S.tips[key]) continue;
         const hit = a.on === 'night' ? G.darkness() > 0.6 : a.on === 'plots' ? G.plotsHere().length > 0 : a.on === 'place' ? place === a.place : false;
-        if (hit) { S.tips[key] = 1; toast(`${G.npcInfo(id).name.split(' ')[0]}: ${a.text}`, 'good'); return; }
+        if (hit) { S.tips[key] = 1; subtitle(G.npcInfo(id).name.split(' ')[0], a.text); return; }
       }
     }
   }

@@ -1,0 +1,146 @@
+/* Mobile entry (m/index.html) only. Loaded after style.css. Phones in portrait and landscape. */
+html,body{height:100dvh;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* 16px+ inputs: iOS zooms the page when you focus anything smaller */
+input,textarea,select{-webkit-user-select:text;user-select:text;font-size:16px!important}
+.packet textarea{font-size:16px!important}
+button,.dialog,.sheet,#game{touch-action:manipulation}
+#game{touch-action:none}
+.keyhint{display:none}
+
+/* floating joystick: touch anywhere in the left zone and the stick appears under your thumb */
+.touchzone{position:absolute;left:0;top:30%;bottom:0;width:50%;touch-action:none}
+
+/* keep Lumen's tip clear of the thumbs */
+.lumen{bottom:auto;top:calc(150px + var(--sat));max-width:min(92vw,440px)}
+
+/* follower subtitles sit above the thumbs, centred, and narrow enough to clear the stick and the action button */
+.subs{bottom:calc(210px + var(--sab));width:min(64vw,420px)}
+.sub{font-size:14px}
+
+/* tap targets */
+.icon-btn,.clock{height:48px}.icon-btn{width:48px}
+.row button,.chips button,.tabs button{min-height:44px}
+.sheet-card{max-height:min(88dvh,720px)}
+.screen{min-height:100dvh}
+
+/* phone landscape: short and wide */
+@media(orientation:landscape) and (max-height:500px){
+  .hud-left{top:calc(6px + var(--sat))}
+  .hud-right{top:calc(6px + var(--sat))}
+  .quest-track{top:calc(130px + var(--sat));max-width:200px;font-size:13px}
+  .toasts{top:calc(8px + var(--sat))}
+  .lumen{top:calc(64px + var(--sat));max-width:min(38vw,380px)}
+  .touchzone{top:20%}
+  .dialog{width:min(70vw,620px);padding:10px 14px 8px}.dialog p{font-size:16px;min-height:2.4em}
+  .sheet{place-items:center;padding:6px calc(10px + var(--sar)) 6px calc(10px + var(--sal))}
+  .sheet-card{width:min(640px,100%);max-height:calc(100dvh - 12px);border-radius:16px}
+  .sheet-card header{padding:8px 10px 4px 16px}.sheet-card h2{font-size:20px}
+  .sheet-body{padding:4px 16px 12px}
+  .creator{grid-template-columns:170px 1fr;gap:14px}#crestPreview svg{width:130px}
+  .title-crest{width:84px;margin-bottom:8px}.tag{margin:6px 0 14px}
+}
+
+/* ---- Console-style controls: translucent glass, thin white rings, white glyphs ---- */
+:root{--glass:rgba(20,24,22,.38);--ring:rgba(255,255,255,.55)}
+.joy{display:block;width:132px;height:132px;opacity:.7;transition:opacity .15s;
+  background:radial-gradient(circle,rgba(255,255,255,.04) 0 55%,rgba(255,255,255,.1) 100%);border:2px solid rgba(255,255,255,.35);box-shadow:0 0 0 1px rgba(0,0,0,.25),inset 0 0 18px rgba(0,0,0,.25)}
+.joy.live{opacity:1;transition:none}
+.joy .knob{width:56px;height:56px;margin:-28px 0 0 -28px;background:radial-gradient(circle at 50% 40%,rgba(70,76,72,.8),rgba(28,32,30,.85));border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 0 0 6px rgba(255,255,255,.06),0 2px 8px rgba(0,0,0,.4)}
+.joy .ar{position:absolute;width:0;height:0;border:6px solid transparent;opacity:.55}
+.joy .ar.n{left:calc(50% - 6px);top:5px;border-bottom:8px solid #fff;border-top:0}
+.joy .ar.s{left:calc(50% - 6px);bottom:5px;border-top:8px solid #fff;border-bottom:0}
+.joy .ar.w{top:calc(50% - 6px);left:5px;border-right:8px solid #fff;border-left:0}
+.joy .ar.e{top:calc(50% - 6px);right:5px;border-left:8px solid #fff;border-right:0}
+
+.action,.rb,.icon-btn{background:var(--glass);border:2px solid var(--ring);color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.action{display:grid;place-items:center;align-content:center;gap:0;width:92px;height:92px;border-radius:50%;right:calc(28px + var(--sar));bottom:calc(40px + var(--sab));font-family:"Alegreya Sans",sans-serif;padding:0}
+.action svg{width:34px;height:34px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.action .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1;margin-top:-2px;text-shadow:0 1px 2px rgba(0,0,0,.7);max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.action:not(:disabled){border-color:#fff;background:rgba(232,193,90,.32);box-shadow:0 0 0 1px rgba(0,0,0,.25),0 0 16px rgba(232,193,90,.45)}
+.action:disabled{opacity:.55;color:#fff;background:var(--glass);border-color:var(--ring);box-shadow:none}
+.action:active:not(:disabled){transform:scale(.93);background:rgba(232,193,90,.5)}
+.sidebtns{position:absolute;right:calc(14px + var(--sar));bottom:calc(150px + var(--sab));display:grid;gap:12px}
+.rb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;padding:0}
+.rb svg{width:24px;height:24px}
+.rb:active{transform:scale(.92);background:rgba(255,255,255,.25)}
+.icon-btn{border-radius:50%}
+.clock,.hud-left{background:var(--glass);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.clock{border-radius:24px}
+@media(orientation:landscape) and (max-height:500px){
+  .joy{bottom:calc(22px + var(--sab));left:calc(44px + var(--sal))}
+  .action{bottom:calc(26px + var(--sab));right:calc(40px + var(--sar));width:84px;height:84px}
+  .sidebtns{grid-auto-flow:column;right:calc(138px + var(--sar));bottom:calc(20px + var(--sab));gap:10px}
+  .sidebtns .rb{width:44px;height:44px}
+}
+
+/* ---- Tablets (iPad): bigger controls set in from the edges where thumbs rest, larger HUD and type ---- */
+@media(min-width:700px) and (min-height:600px){
+  :root{--inset:44px}
+  html{font-size:18px}
+  .joy{width:176px;height:176px;left:calc(var(--inset) + var(--sal));bottom:calc(56px + var(--sab))}
+  .joy .knob{width:76px;height:76px;margin:-38px 0 0 -38px}
+  .joy .ar{border-width:8px}
+  .joy .ar.n{left:calc(50% - 8px);top:8px;border-bottom-width:11px}
+  .joy .ar.s{left:calc(50% - 8px);bottom:8px;border-top-width:11px}
+  .joy .ar.w{top:calc(50% - 8px);left:8px;border-right-width:11px}
+  .joy .ar.e{top:calc(50% - 8px);right:8px;border-left-width:11px}
+  .touchzone{top:25%;width:45%}
+  .action{width:124px;height:124px;right:calc(var(--inset) + var(--sar));bottom:calc(64px + var(--sab))}
+  .action svg{width:46px;height:46px}
+  .action .lbl{font-size:15px;max-width:104px}
+  .sidebtns{right:calc(var(--inset) + 32px + var(--sar));bottom:calc(214px + var(--sab));gap:16px;grid-auto-flow:row}
+  .rb{width:64px;height:64px}.rb svg{width:30px;height:30px}
+  /* HUD */
+  .hud-left{top:calc(16px + var(--sat));left:calc(20px + var(--sal));padding:10px 16px 10px 10px;gap:14px;border-radius:18px}
+  .hud-crest,.hud-crest svg{width:56px}
+  .hud-stats{width:176px;gap:6px}
+  .hud-house{font-size:17px}.bar{height:18px;border-radius:9px}.bar i{border-radius:9px}.bar span{font-size:13px;line-height:18px}
+  .gold{font-size:17px}
+  .hud-right{top:calc(16px + var(--sat));right:calc(20px + var(--sar));gap:12px}
+  .icon-btn{width:56px;height:56px}.icon-btn svg{width:26px;height:26px}
+  .clock{height:56px;padding:0 16px;font-size:17px;border-radius:28px}.clock .d{font-size:13px}
+  .quest-track{top:calc(190px + var(--sat));left:calc(20px + var(--sal));max-width:320px;font-size:16px;padding:8px 14px}
+  .quest-track b{font-size:15px}
+  .toasts{top:calc(24px + var(--sat));width:min(70vw,560px)}
+  .toast{font-size:17px;padding:8px 18px}.toast.big{font-size:19px}
+  .lumen{top:calc(138px + var(--sat));max-width:min(60vw,520px);padding:12px 18px}.lumen p{font-size:18px}
+  /* dialog and sheets */
+  .dialog{width:min(80vw,760px);padding:20px 26px 14px;bottom:calc(32px + var(--sab))}
+  .dlg-name{font-size:20px}.dialog p{font-size:21px}.dlg-next{font-size:15px}
+  .sheet-card{width:min(680px,92vw);max-height:min(84dvh,900px)}
+  .sheet-card h2{font-size:30px}
+  .sheet-body{padding:6px 28px 28px}.sheet-card header{padding:20px 20px 12px 28px}.tabs{padding:0 24px 14px}
+  .row{min-height:64px;padding:12px 16px}.row button{min-height:48px;padding:8px 18px}
+  .tabs button{min-height:46px;padding:8px 18px}
+  .primary,.ghost{min-height:52px}
+  /* title and creator */
+  .title-card{max-width:520px}.title-crest{width:176px}.title-card h1{font-size:72px}.tag{font-size:21px}
+  .stack-btns{max-width:380px}
+  .creator{max-width:980px;grid-template-columns:minmax(0,340px) minmax(0,560px);gap:40px;align-items:center}
+  .creator-form{padding:28px;gap:18px}
+  #crestPreview svg{width:min(300px,100%)}
+}
+/* iPad portrait: stack the crest above the form so nothing crowds the edge */
+@media(min-width:700px) and (max-width:900px) and (min-height:900px){
+  .creator{grid-template-columns:1fr;max-width:600px;gap:14px}
+  .creator-preview{position:static;padding-top:0}
+  #crestPreview svg{width:200px}
+}
+.rb.castbtn{position:relative;right:auto;bottom:auto;color:#fff;border-color:var(--ic,rgba(255,255,255,.55));width:56px;height:56px}
+.rb.castbtn[hidden]{display:none!important}
+.rb.castbtn span{font-size:11px;font-weight:700;color:#fff;margin-top:-3px}
+@media(min-width:700px) and (min-height:600px){.rb.castbtn{width:64px;height:64px}}
+
+/* v0.10 music pad on phones: second row under the clock and buttons, glass like the controls */
+.music-pad{background:var(--glass);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border-radius:24px}
+@media(max-width:640px){.music-pad{top:calc(100% + 8px);height:44px}.mp-btn{width:38px;height:38px}}
+
+.quick-icons{top:calc(100px + var(--sat))}
+@media(min-width:700px){.quick-icons{top:calc(132px + var(--sat));left:calc(20px + var(--sal));gap:12px}.quick-icons .qi{width:52px;height:52px}}
+
+.spellbar{right:auto;left:calc(12px + var(--sal));bottom:calc(250px + var(--sab));flex-direction:column-reverse}
+@media(max-width:480px){.sb{width:46px;height:46px}.spellbar{gap:6px}}
+
+/* v0.12.11: clean touch screen. Each button has one job: move, act, weapon, cast, spell wheel, menu. Bag, Quests and Skills live in the menu and the top-left icons. */
+.sidebtns .rb[data-tab]{display:none}
+@media(max-width:400px){#mpPrev,#mpNext{display:none}}

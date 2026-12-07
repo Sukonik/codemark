@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.21.1",
+   "name": "Follower Subtitles",
+   "date": "2026-12-07",
+   "commit": "69b5a66",
+   "summary": "Follower chatter and advice now share one clean movie-subtitle style: black, bright yellow, short, gone in a few seconds.",
+   "highlights": [
+    "Followers used to speak two different ways: a grey-black bubble with white text over their head, and Ines's clean green-on-black pop-up for advice. Now both use one consistent style",
+    "The new style is a movie subtitle: a black strip with bright yellow text, the speaker's first name in bold, not huge, a few seconds on screen (longer for longer lines) and then it fades away",
+    "It is unique to followers: Lumen's tips, quest toasts and dialogs keep their own looks",
+    "On phones the subtitles sit above the thumb controls, centred and narrower, so they never cover the stick or the action button"
+   ],
+   "screenshots": [
+    "ines-original-toast.jpg",
+    "ines-new-subtitle.jpg",
+    "desktop-subtitles.jpg",
+    "phone-subtitles.jpg"
+   ]
+  },
+  {
    "version": "v0.21",
    "name": "Break the Order",
    "date": "2026-12-07",

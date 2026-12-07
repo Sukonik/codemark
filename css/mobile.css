@@ -13,6 +13,10 @@ button,.dialog,.sheet,#game{touch-action:manipulation}
 /* keep Lumen's tip clear of the thumbs */
 .lumen{bottom:auto;top:calc(150px + var(--sat));max-width:min(92vw,440px)}
 
+/* follower subtitles sit above the thumbs, centred, and narrow enough to clear the stick and the action button */
+.subs{bottom:calc(210px + var(--sab));width:min(64vw,420px)}
+.sub{font-size:14px}
+
 /* tap targets */
 .icon-btn,.clock{height:48px}.icon-btn{width:48px}
 .row button,.chips button,.tabs button{min-height:44px}
