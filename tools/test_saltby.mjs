@@ -33,7 +33,7 @@ for (const b of W.buildings.filter(b => b.kind === 'shop' || b.kind === 'store' 
   const s = G.D.biz.shops[b.id]; assert.ok(s, `shop for ${b.id}`);
   for (const id of s.buys) assert.ok(G.item(id), 'sellable item ' + id);
 }
-assert.equal(W.buildings.filter(b => b.kind === 'shop' && b.y < 40 && b.x >= 64).length, 5, 'five Saltby shops (with the baths and the watch)');
+assert.equal(W.buildings.filter(b => b.kind === 'shop' && b.y < 40 && b.x >= 80).length, 5, 'five Saltby shops (with the baths and the watch)');
 for (const b of W.buildings.filter(b => b.kind === 'hall' || b.kind === 'guild')) assert.ok(b.keeper && b.lines.length, `hall ${b.id} has a keeper and lines`);
 assert.equal(W.buildings.filter(b => ['shop', 'hall', 'guild'].includes(b.kind) && b.x >= 80 && b.x < 124 && b.y < 40).length, 8, 'eight Saltby buildings');
 // no NPC stands within 1.5 tiles of a door (talk would steal the Enter prompt)

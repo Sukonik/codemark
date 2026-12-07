@@ -4408,6 +4408,217 @@
     "mead"
    ],
    "tags": "solo character, original fantasy RPG brewer guild leader, auburn hair, leather apron, mug in hand"
+  },
+  {
+   "id": "oto_bluefen",
+   "name": "Elder Oto Bluefen",
+   "x": 47,
+   "y": 10,
+   "cloak": "#3a5a8a",
+   "skin": "#4a8ac0",
+   "proposed": true,
+   "lines": [
+    "Welcome to Teahaven. We are small, and we are polite, and we have long memories. All three help in trade.",
+    "The roads east and south have been unsafe. Shiny-things raiders ambush our carts. We think they are strays from something much larger, deep in the Gloomwood.",
+    "Deliver honest goods and the guild will remember. Ask me about contracts."
+   ],
+   "role": "Blue Goblin Trade Elder",
+   "where": "Teahaven",
+   "bio": "Oversees guild contracts and watches the trade roads from the Pagoda. DRAFT.",
+   "likes": [
+    "green_tea",
+    "rice_ball"
+   ],
+   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, indigo robe, long white whiskers, trade ledger"
+  },
+  {
+   "id": "sachi_ferncup",
+   "name": "Sachi Ferncup",
+   "x": 54,
+   "y": 10,
+   "cloak": "#4a7a5a",
+   "skin": "#4a8ac0",
+   "proposed": true,
+   "lines": [
+    "Sit. The pond is nicer than the news, but I have both.",
+    "Travelers say the Gloomwood is spreading. Spores on the wind, and the wolves have grown bold. Take a talisman if you go.",
+    "If you hear a goblin singing off-key in the thicket, that is not one of ours. Ours hum in tune."
+   ],
+   "role": "Tea House keeper",
+   "where": "Teahaven",
+   "bio": "Keeps the Heron Pond Tea House and hears every rumor that crosses the bridge. DRAFT.",
+   "likes": [
+    "matcha",
+    "green_tea"
+   ],
+   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, moss kimono, tea whisk"
+  },
+  {
+   "id": "haru_teadrop",
+   "name": "Haru Teadrop",
+   "x": 43,
+   "y": 19,
+   "cloak": "#6a8a3a",
+   "skin": "#4a8ac0",
+   "proposed": true,
+   "lines": [
+    "Three minutes, never four. If anyone tells you four, they are selling you bitter.",
+    "The terraces grow the best leaf in the Frontier. The wind does not hurt, it only pushes the flavor around."
+   ],
+   "role": "Tea merchant",
+   "where": "Teahaven",
+   "bio": "Sells leaf from the terraces and argues about steeping times. DRAFT.",
+   "likes": [
+    "green_tea",
+    "honey_tea"
+   ],
+   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, green apron, wicker basket"
+  },
+  {
+   "id": "tomo_strawhat",
+   "name": "Tomo Strawhat",
+   "x": 47,
+   "y": 20,
+   "cloak": "#c9a44a",
+   "skin": "#4a8ac0",
+   "proposed": true,
+   "lines": [
+    "Rice from the flooded terraces, grain from the golden slopes. Both are cleaner than the road dust, so wash your hands.",
+    "Emberwell brews with our grain, you know. I take credit. Gwen takes the foam."
+   ],
+   "role": "Rice and grain merchant",
+   "where": "Teahaven",
+   "bio": "Counts every grain twice and weighs it a third time. DRAFT.",
+   "likes": [
+    "rice_ball",
+    "bread"
+   ],
+   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, wide straw hat, abacus"
+  },
+  {
+   "id": "kiku_vinewick",
+   "name": "Kiku Vinewick",
+   "x": 52,
+   "y": 20,
+   "cloak": "#8aba3a",
+   "skin": "#4a8ac0",
+   "proposed": true,
+   "lines": [
+    "The vines remember who prunes them. I prune gently.",
+    "Kiwi tart is a great way to apologize. I have a lot of tarts."
+   ],
+   "role": "Kiwi grower",
+   "where": "Teahaven",
+   "bio": "Trains kiwi vines over the village's pergolas. DRAFT.",
+   "likes": [
+    "kiwi_tart",
+    "kiwi"
+   ],
+   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, vine-green shawl, pruning shears"
+  },
+  {
+   "id": "ren_ledgerleaf",
+   "name": "Ren Ledgerleaf",
+   "x": 59,
+   "y": 20,
+   "cloak": "#5a4a6a",
+   "skin": "#4a8ac0",
+   "proposed": true,
+   "lines": [
+    "Every name has a page. Some pages are short. Pages can grow.",
+    "Rare stock is earned, not bought. Fair is fair."
+   ],
+   "role": "Guildhall clerk",
+   "where": "Teahaven",
+   "bio": "Keeps the merchant ledger and decides what stock a name has earned. DRAFT.",
+   "likes": [
+    "tea_set",
+    "matcha"
+   ],
+   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, plum robe, ink brush"
+  },
+  {
+   "id": "pip_mudsock",
+   "name": "Pip Mudsock",
+   "x": 44,
+   "y": 5,
+   "cloak": "#8a6a3a",
+   "skin": "#4a8ac0",
+   "proposed": true,
+   "lines": [
+    "Standing in water all day is a calling. Ask my toes.",
+    "The thatch on the farmstead is steep so the snow slides off. The attic racks dry tea and grain. Nothing here is accidental."
+   ],
+   "role": "Terrace farmer",
+   "where": "Teahaven",
+   "bio": "Tends the flooded rice terraces and complains happily. DRAFT.",
+   "likes": [
+    "rice_ball",
+    "kiwi"
+   ],
+   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, muddy socks, hoe"
+  },
+  {
+   "id": "mizu_steamwick",
+   "name": "Mizu Steamwick",
+   "x": 71,
+   "y": 10,
+   "cloak": "#c9c4b4",
+   "skin": "#4a8ac0",
+   "proposed": true,
+   "lines": [
+    "The spring comes out of the mountain at the temperature of a good decision.",
+    "Please rinse first. The spring is old and it is picky."
+   ],
+   "role": "Onsen keeper",
+   "where": "Teahaven",
+   "bio": "Looks after the hot spring and the quiet around it. DRAFT.",
+   "likes": [
+    "green_tea",
+    "rice_ball"
+   ],
+   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, white yukata, towel on shoulder"
+  },
+  {
+   "id": "raku_moss",
+   "name": "Old Raku Moss",
+   "x": 60,
+   "y": 12,
+   "cloak": "#7a7a6a",
+   "skin": "#4a8ac0",
+   "proposed": true,
+   "lines": [
+    "Five stones, one sea of sand. If you can see the island, you are looking right.",
+    "Sit awhile. The garden does not ask you to do anything."
+   ],
+   "role": "Sand garden keeper",
+   "where": "Teahaven",
+   "bio": "Rakes the same gravel pattern every dawn and never the same way twice. DRAFT.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, grey robe, wooden rake"
+  },
+  {
+   "id": "dorian_voss",
+   "name": "Dorian Voss",
+   "x": 50,
+   "y": 12,
+   "cloak": "#7a5a3a",
+   "skin": "#4a8ac0",
+   "proposed": true,
+   "lines": [
+    "Goblins ambush carts in the thicket southwest of Emberwell. Loud, messy, and they steal anything shiny.",
+    "The Gloomwood has a clan behind them. Bigger, nastier. I will not take a job past the pass without a good reason."
+   ],
+   "role": "Caravan guard",
+   "where": "Teahaven",
+   "bio": "A guard resting between runs, with opinions about the Gloomwood roads. DRAFT.",
+   "likes": [
+    "ale",
+    "shashlik"
+   ],
+   "tags": "solo character, original fantasy RPG blue goblin, woven straw hat, travel cloak, short spear"
   }
  ]
 }

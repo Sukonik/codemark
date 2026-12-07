@@ -1870,6 +1870,280 @@
      }
     }
    ]
+  },
+  "teahaven_teahouse": {
+   "keeper": "Sachi Ferncup (DRAFT)",
+   "greeting": "Welcome to the Heron Pond. Take off your boots, sit by the water and tell me where you have been. Travelers always know something.",
+   "buys": [
+    "green_tea",
+    "matcha",
+    "honey_tea",
+    "rice_ball",
+    "kiwi",
+    "kiwi_tart",
+    "bread",
+    "veggie_soup"
+   ],
+   "sells": [
+    {
+     "id": "th_green",
+     "name": "Green tea",
+     "price": 3,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "th_matcha",
+     "name": "Whisked matcha",
+     "price": 8,
+     "give": {
+      "matcha": 1
+     }
+    },
+    {
+     "id": "th_ball",
+     "name": "Rice ball",
+     "price": 4,
+     "give": {
+      "rice_ball": 1
+     }
+    },
+    {
+     "id": "th_set",
+     "name": "Pond-view supper (full heal)",
+     "price": 10,
+     "heal": 999
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cushion on the veranda",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A tatami room",
+     "kind": "night",
+     "fee": 8,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    },
+    {
+     "id": "bath",
+     "name": "The cedar bath",
+     "kind": "bath",
+     "fee": 8,
+     "blurb": "A long soak. Restores your mana."
+    }
+   ],
+   "teaRumors": true,
+   "proposed": true
+  },
+  "teahaven_tea": {
+   "keeper": "Haru Teadrop (DRAFT)",
+   "greeting": "Fresh leaves this morning. Smell that? That is a good week.",
+   "buys": [
+    "tea_leaves",
+    "green_tea",
+    "matcha",
+    "honey_tea"
+   ],
+   "sells": [
+    {
+     "id": "th_leaf",
+     "name": "Tea leaves (5)",
+     "price": 15,
+     "give": {
+      "tea_leaves": 5
+     }
+    },
+    {
+     "id": "th_cup",
+     "name": "Green tea",
+     "price": 3,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "proposed": true,
+   "teahaven": true,
+   "perk": true
+  },
+  "teahaven_rice": {
+   "keeper": "Tomo Strawhat (DRAFT)",
+   "greeting": "Rice and grain, polished and counted. Do not touch the scale, please. It is shy.",
+   "buys": [
+    "rice",
+    "grain",
+    "rice_ball",
+    "bread"
+   ],
+   "sells": [
+    {
+     "id": "th_rice",
+     "name": "Rice (5)",
+     "price": 12,
+     "give": {
+      "rice": 5
+     }
+    },
+    {
+     "id": "th_grain",
+     "name": "Grain (5)",
+     "price": 14,
+     "give": {
+      "grain": 5
+     }
+    },
+    {
+     "id": "th_rball",
+     "name": "Rice ball",
+     "price": 4,
+     "give": {
+      "rice_ball": 1
+     }
+    }
+   ],
+   "proposed": true,
+   "perk": true
+  },
+  "teahaven_kiwi": {
+   "keeper": "Kiku Vinewick (DRAFT)",
+   "greeting": "Kiwi from the pergola, sweet this year. The vines argue about who grew the best one.",
+   "buys": [
+    "kiwi",
+    "kiwi_tart",
+    "fruit_plate",
+    "berry_jam"
+   ],
+   "sells": [
+    {
+     "id": "th_kiwi",
+     "name": "Kiwi (5)",
+     "price": 18,
+     "give": {
+      "kiwi": 5
+     }
+    },
+    {
+     "id": "th_tart",
+     "name": "Kiwi tart",
+     "price": 12,
+     "give": {
+      "kiwi_tart": 1
+     }
+    }
+   ],
+   "proposed": true,
+   "perk": true
+  },
+  "th_pagoda": {
+   "keeper": "Elder Oto Bluefen (DRAFT)",
+   "greeting": "Welcome to Teahaven, traveler. Good roads make good friends. The roads have been less good lately.",
+   "buys": [],
+   "sells": [],
+   "contracts": true,
+   "teahaven": true,
+   "proposed": true
+  },
+  "th_guildhall": {
+   "keeper": "Ren Ledgerleaf (DRAFT)",
+   "greeting": "The Guildhall keeps one ledger, and your name is in it. How long your name is, is up to you.",
+   "buys": [
+    "tea_leaves",
+    "rice",
+    "kiwi",
+    "green_tea",
+    "matcha"
+   ],
+   "sells": [
+    {
+     "id": "gh_set",
+     "name": "Blue-glaze tea set",
+     "price": 40,
+     "give": {
+      "tea_set": 1
+     },
+     "stand": 10
+    },
+    {
+     "id": "gh_matcha",
+     "name": "Matcha (3)",
+     "price": 45,
+     "give": {
+      "matcha": 3
+     },
+     "stand": 30
+    },
+    {
+     "id": "gh_crate",
+     "name": "Caravan crate: planks and stone",
+     "price": 90,
+     "give": {
+      "plank": 6,
+      "stone": 6
+     },
+     "stand": 60
+    },
+    {
+     "id": "gh_feast",
+     "name": "Guild banquet (full heal)",
+     "price": 12,
+     "heal": 999,
+     "stand": 100
+    }
+   ],
+   "teahaven": true,
+   "perk": true,
+   "proposed": true
+  },
+  "th_onsen": {
+   "keeper": "Mizu Steamwick (DRAFT)",
+   "greeting": "The spring runs hot from the mountain and never asks for anything. I do, a little. Towels are by the door.",
+   "buys": [
+    "green_tea",
+    "rice_ball"
+   ],
+   "sells": [
+    {
+     "id": "on_tea",
+     "name": "Cold green tea",
+     "price": 3,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A stone bench by the steam",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "bath",
+     "name": "The moonsteam spring",
+     "kind": "bath",
+     "fee": 6,
+     "blurb": "A long soak under the steam. Restores your mana."
+    },
+    {
+     "id": "night",
+     "name": "A tatami room above the spring",
+     "kind": "night",
+     "fee": 8,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ],
+   "proposed": true
   }
  },
  "investments": [

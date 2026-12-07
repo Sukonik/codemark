@@ -24,7 +24,10 @@
   "gateway_inn",
   "dunmore_inn",
   "windfall_inn",
-  "lamplit_cup"
+  "lamplit_cup",
+  "teahaven_teahouse",
+  "th_pagoda",
+  "th_onsen"
  ],
  "roles": [
   {

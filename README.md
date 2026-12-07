@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.20.3.4 Teahaven** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.20.3.4/) · [guide](#teahaven-v02034)) 2026-12-07. Teahaven: a Blue Goblin village with a pagoda, sand garden and hot spring.
+
 **v0.20.3.2 Story and Related Followers** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.20.3.2/) · [guide](#story-and-related-followers-v02032)) 2026-12-07. A Story page and four guild leaders as followers.
 
 **v0.20.3.1 Guilds and Combat Guilds 2** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.20.3.1/) · [guide](#guilds-and-combat-guilds-2-v02031)) 2026-12-07. Five new guilds: Silver Edge, Hawkline, Quiet Knives, Lantern Exchange, Brewers' Hall.
@@ -167,7 +169,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.20.3.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.20.3.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.20.3.4** Teahaven | 2026-12-07 | Teahaven Blue Goblin village: unique buildings, tea house inn, hot spring, sand garden, standing and contracts. | [Play](https://sukonik.github.io/codemark/versions/v0.20.3.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.3.4/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.20.3.2** Story and Related Followers | 2026-12-07 | Story page and four guild leaders as followers: Valeria, Odessa Moreau, Saffi Morad and Gwen Barleycote. | [Play](https://sukonik.github.io/codemark/versions/v0.20.3.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.3.2/m/) | [source](https://github.com/Sukonik/codemark/commit/9670699) |
 | **v0.20.3.1** Guilds and Combat Guilds 2 | 2026-12-07 | Silver Edge, Hawkline, Quiet Knives, Lantern Exchange and Brewers' Hall guilds, with perks and base bounty bonuses. | [Play](https://sukonik.github.io/codemark/versions/v0.20.3.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.3.1/m/) | [source](https://github.com/Sukonik/codemark/commit/1e9f80b) |
 | **v0.20.3** Quests, Kingdom Status, Enemy Bases and Rescues | 2026-12-07 | Quests and Status menus, 19 enemy bases with guards and prizes, quest boards and richer inn rumors. | [Play](https://sukonik.github.io/codemark/versions/v0.20.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.3/m/) | [source](https://github.com/Sukonik/codemark/commit/6ef6f99) |
@@ -833,6 +836,12 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Teahaven (v0.20.3.4)
+
+Cross the Emberwell bridge and follow the road east. Take the path north at the lamp posts to Teahaven. Greet Elder Oto Bluefen at the Pagoda, fill contracts, and sell tea, rice and kiwi at the stalls to raise your standing. Rest at the Heron Pond Tea House, soak in the Moonsteam hot spring, and walk past the raked sand garden.
+
+Menu > Quests > Story and the quest boards at the tea house tell more. All names and lore are DRAFT. Snagwood, home of the Goober Goblins, is next.
+
 ## Story and Related Followers (v0.20.3.2)
 
 Open Menu > Quests > Story to see each chapter of our story as remembered or still ahead. Join a guild, then meet its leader and recruit them from the People menu; followers in your party add their own line to the Story page.
@@ -1332,7 +1341,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.20.3.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.20.3.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

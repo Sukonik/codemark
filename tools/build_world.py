@@ -634,6 +634,38 @@ LY_FAUNA = [
     {"zone": "lyceria_woods_e", "animal": "fox", "rect": [128, 344, 148, 440], "max": 3}, {"zone": "lyceria_woods_e", "animal": "deer", "rect": [128, 344, 148, 440], "max": 3},
 ]
 
+# ---- v0.20.3.4 Teahaven (DRAFT): the friendly Blue Goblin village north-east of Emberwell, past the river and the bridge ----
+rect(38, 2, 76, 20, ".")                                  # the village and its gardens, and the opened tree line
+TH_ROAD = [(49, 9, 49, 21), (38, 18, 61, 18), (54, 9, 69, 9), (54, 13, 64, 13)]
+rect(44, 9, 54, 12, "P")                                  # the Pagoda square
+for x0, y0, x1, y1 in TH_ROAD: rect(x0, y0, x1, y1, ":")
+rect(38, 8, 43, 12, "s")                                  # terrace banks
+rect(39, 9, 43, 11, "~")                                  # flooded rice paddies
+rect(55, 10, 61, 11, "W")                                 # golden grain slope
+rect(60, 5, 62, 8, "~")                                   # the tea house garden pond
+rect(73, 3, 75, 8, "~")                                   # the onsen's steaming pools
+for _x in range(50, 54):
+    for _y in (6, 7): g[_y][_x] = ","                     # tea bushes
+TH_BUILDINGS = [
+    {"id": "th_pagoda", "name": "Teahaven Pagoda", "kind": "shop", "look": "pagoda", "x": 46, "y": 3, "w": 6, "h": 5, "roof": "#3a5a8a", "door": [49, 8],
+     "keeper": "Elder Oto Bluefen", "lines": ["A tower of five roofs, each one smaller than the last. The Trade Elder watches the roads from the top.", "Contracts are pinned inside. The Elder remembers every one."]},
+    {"id": "teahaven_teahouse", "name": "Heron Pond Tea House", "kind": "shop", "look": "sukiya", "x": 55, "y": 3, "w": 5, "h": 5, "roof": "#4a7a5a", "door": [57, 8],
+     "keeper": "Sachi Ferncup", "lines": ["An open veranda over a garden pond. A heron stands in it and does not move, ever."]},
+    {"id": "th_farm", "name": "Bluefen Farmstead", "kind": "hall", "look": "gassho", "x": 39, "y": 3, "w": 5, "h": 4, "roof": "#b89a52", "door": [41, 7],
+     "keeper": "Pip Mudsock", "lines": ["A steep thatched roof, built to shed snow. Racks in the attic hold drying tea and grain.", "Pip says the paddies are older than the village."]},
+    {"id": "teahaven_tea", "name": "Haru's Tea Stall", "kind": "shop", "look": "machiya", "x": 39, "y": 14, "w": 4, "h": 4, "roof": "#6a3a3a", "door": [41, 18]},
+    {"id": "teahaven_rice", "name": "Tomo's Rice Stall", "kind": "shop", "look": "machiya", "x": 44, "y": 14, "w": 4, "h": 4, "roof": "#8a6a3a", "door": [46, 18]},
+    {"id": "teahaven_kiwi", "name": "Kiku's Kiwi Stall", "kind": "shop", "look": "machiya", "x": 51, "y": 14, "w": 4, "h": 4, "roof": "#4a7a3a", "door": [53, 18]},
+    {"id": "th_guildhall", "name": "Teahaven Merchant Guildhall", "kind": "shop", "look": "shoin", "x": 56, "y": 14, "w": 5, "h": 4, "roof": "#5a4a6a", "door": [58, 18]},
+    {"id": "th_garden", "name": "The Raked Garden", "kind": "hall", "look": "sandgarden", "x": 62, "y": 10, "w": 6, "h": 3, "roof": "#c9c4b4", "door": [64, 13],
+     "keeper": "Old Raku Moss", "lines": ["Pale sand raked into waves around five grey stones. Nobody walks on it. It is not a rule, it is a manner.", "A sign in tidy script: Look until you see the island."]},
+    {"id": "th_onsen", "name": "Moonsteam Hot Spring", "kind": "shop", "look": "onsen", "x": 66, "y": 3, "w": 7, "h": 5, "roof": "#7a6a5a", "door": [69, 8],
+     "keeper": "Mizu Steamwick", "lines": ["Steam rolls over a bamboo fence. Inside, stone pools sit at three temperatures. The sign says: rinse first."]},
+]
+for b_ in TH_BUILDINGS: rect(b_["x"], b_["y"], b_["x"] + b_["w"] - 1, b_["y"] + b_["h"] - 1, ".")
+buildings += TH_BUILDINGS
+TH_LAMPS = [[44, 8], [54, 8], [44, 13], [49, 20], [41, 19], [58, 19], [62, 9], [68, 9], [66, 13]]
+
 # ---------- v0.20.3 Enemy bases (DRAFT) ----------
 # Bases are real buildings with their own look. Gameplay lives in data/bases.json; this block only finds each base a free spot,
 # carves the flank lands (open ground in the mountain wall, east and west of Kingdom 1, Applewick and Kingdom 2, reached by a
@@ -657,6 +689,7 @@ _hostages = {r.get("hostage") for r in _json.load(open(_os.path.join(_here, ".."
 _taken = [(n["x"], n["y"], 1, 1) for n in _npcs if n.get("x") is not None and n.get("y") is not None and n.get("id") not in _hostages]
 _taken += [tuple(pl["rect"]) for pl in _land if pl.get("rect")]
 _taken += [(b["x"], b["y"] - 1, b["w"], b["h"] + 2) for b in buildings]
+_taken.append((36, 1, 42, 21))   # Teahaven
 _taken += [(f[0], f[1], 1, 1) for f in [*OR_FIRES, *LY_FIRES, *MARCH_FIRES, *CAP_FIRES, *OR_LAMPS, *LY_LAMPS]]
 def _clash(x, y, w, h):
     for (tx, ty, tw, th) in _taken:
@@ -787,6 +820,8 @@ world = {
         {"id": "applewick", "name": "Applewick", "rect": [APPLE[0], APPLE[1], APPLE[2], APPLE[3]]},
         {"id": "orchard_road", "name": "The Orchard Road", "rect": [OR[0], OR[1] - 1, OR[2], OR[3] + 2]},
         {"id": "lyceria", "name": "Lyceria, the Arcanum", "rect": [LY[0], LY[1], LY[2], LY[3] + 2]},
+        {"id": "teahaven", "name": "Teahaven", "rect": [38, 2, 63, 19]},
+        {"id": "teahaven_gardens", "name": "Teahaven Gardens", "rect": [64, 2, 76, 13]},
         {"id": "camp", "name": "Wayfarers' Rest", "rect": [64, 15, 77, 27]},
         {"id": "saltby", "name": "Saltby", "rect": [81, 9, 117, 33]},
         {"id": "cairn", "name": "Cairn", "rect": [70, 50, 118, 74]},
@@ -819,7 +854,7 @@ world = {
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS],
     "fauna": FAUNA + OR_FAUNA + LY_FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 58, 31], "max": 7},
