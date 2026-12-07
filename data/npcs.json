@@ -4443,7 +4443,8 @@
       "Do not let it go to your head. Goober camps grow back like weeds. Their big cousins in the Gloomwild are not going anywhere, and I have heard they are nastier."
      ]
     }
-   ]
+   ],
+   "scale": 0.58
   },
   {
    "id": "sachi_ferncup",
@@ -4468,7 +4469,8 @@
    "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), woven straw hat, moss kimono, tea whisk",
    "goblin": true,
    "hat": "kasa",
-   "trim": "#e8e0c8"
+   "trim": "#e8e0c8",
+   "scale": 0.58
   },
   {
    "id": "haru_teadrop",
@@ -4492,7 +4494,8 @@
    "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), woven straw hat, green apron, wicker basket",
    "goblin": true,
    "hat": "kasa",
-   "trim": "#e8e0c8"
+   "trim": "#e8e0c8",
+   "scale": 0.58
   },
   {
    "id": "tomo_strawhat",
@@ -4516,7 +4519,8 @@
    "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), woven straw hat, wide straw hat, abacus",
    "goblin": true,
    "hat": "kasa",
-   "trim": "#b8402a"
+   "trim": "#b8402a",
+   "scale": 0.58
   },
   {
    "id": "kiku_vinewick",
@@ -4540,7 +4544,8 @@
    "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), woven straw hat, vine-green shawl, pruning shears",
    "goblin": true,
    "hat": "kasa",
-   "trim": "#e8c15a"
+   "trim": "#e8c15a",
+   "scale": 0.58
   },
   {
    "id": "ren_ledgerleaf",
@@ -4575,7 +4580,8 @@
       "I put you down in the ledger under 'friend of the lanes'. It is a small entry. It is the best kind."
      ]
     }
-   ]
+   ],
+   "scale": 0.58
   },
   {
    "id": "pip_mudsock",
@@ -4610,7 +4616,8 @@
       "Say what you like about green goobers, they did teach me one thing. A scarecrow is only a scarecrow until it runs away."
      ]
     }
-   ]
+   ],
+   "scale": 0.58
   },
   {
    "id": "mizu_steamwick",
@@ -4634,7 +4641,8 @@
    "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), woven straw hat, white yukata, towel on shoulder",
    "goblin": true,
    "hat": "headband",
-   "trim": "#4a7ab0"
+   "trim": "#4a7ab0",
+   "scale": 0.58
   },
   {
    "id": "raku_moss",
@@ -4657,7 +4665,8 @@
    "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), woven straw hat, grey robe, wooden rake",
    "goblin": true,
    "hat": "kasa",
-   "trim": "#e8e0c8"
+   "trim": "#e8e0c8",
+   "scale": 0.58
   },
   {
    "id": "dorian_voss",
@@ -4703,7 +4712,8 @@
     "sake",
     "rice_ball"
    ],
-   "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), white headband, brewer's apron, cedar paddle"
+   "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), white headband, brewer's apron, cedar paddle",
+   "scale": 0.58
   },
   {
    "id": "moku_longbrow",
@@ -4733,7 +4743,8 @@
     "green_tea",
     "tea_mochi"
    ],
-   "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), white whiskers, straw kasa, walking stick"
+   "tags": "solo character, original fantasy RPG blue goblin (goober goblin body, kind face), white whiskers, straw kasa, walking stick",
+   "scale": 0.58
   }
  ]
 }

@@ -41,3 +41,7 @@ S = fresh(); assert.ok(!G.storyChapters().find(c => c.id === 'teahaven').done); 
 const old = JSON.parse(JSON.stringify(S)); delete old.teahaven; G.setState(G.migrate ? G.migrate(old) : old); assert.ok(G.S.teahaven && G.S.teahaven.standing === 0, 'old saves get a Teahaven record');
 console.log('teahaven ok');
 assert.ok(/n\.goblin \? null : this\.v6\[n\.id\]/.test(fs.readFileSync(new URL('../js/world.js', import.meta.url), 'utf8')), 'goblin NPCs draw their own goblin art in the world, not the human paper-cut recipe');
+for (const n of D.npcs.npcs.filter(x => x.goblin)) assert.ok(n.scale > 0.4 && n.scale <= 0.65, n.id + ' is about half a human tall');
+assert.ok(/setScale\(n\.scale \|\| 1\)/.test(fs.readFileSync(new URL('../js/world.js', import.meta.url), 'utf8')), 'world applies npc.scale');
+// no blue people pretending to be goblins: blue skin only on goblins, and goblins only on goblin frames
+for (const [id, r] of Object.entries(D.sprites.people)) { const n = D.npcs.npcs.find(x => x.id === id); if (!n) continue; const sk = r.skin || '', blue = sk.length === 7 && parseInt(sk.slice(1, 3), 16) < 0x60 && parseInt(sk.slice(5, 7), 16) > 0xb0; if (blue || n.goblin) assert.equal(!!n.goblin && r.species === 'goblin' && blue, true, id + ' blue skin and goblin flag go together'); }
