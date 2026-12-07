@@ -4,7 +4,7 @@
    "version": "v0.20.3",
    "name": "Quests, Kingdom Status, Enemy Bases and Rescues",
    "date": "2026-12-07",
-   "commit": "pending",
+   "commit": "6ef6f99",
    "summary": "Menu buttons for Quests and Kingdom Status, enemy bases as real buildings with guards and prizes, and quest boards in most towns.",
    "highlights": [
     "Fixed why the enemy camps never worked: guards were refused anywhere inside a named land such as the Orchard Road or Lyceria, so the hostage camps stood empty. Guards now turn out at every base",
