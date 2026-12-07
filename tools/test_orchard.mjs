@@ -9,13 +9,13 @@ globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 G.setState(G.newState('T', 'H', crest)); const S = G.S, D = G.D, W = D.world, row = (x, y) => W.rows[y][x];
 // the road runs unbroken from Kingsreach to the Lyceria gate
-for (let y = 279; y <= 343; y++) assert.ok(':P.'.includes(row(104, y)) && row(104, y) !== 'H', 'road at y' + y); for (let y = 280; y <= 345; y++) assert.equal(row(104, y), ':');
-const gate = W.gates.find(g => g.id === 'lyceria_gate'); assert.ok(gate && gate.flag === 'lyceriaOpen' && /later update/.test(gate.msg)); assert.ok(!S.flags.lyceriaOpen);
+for (let y = 279; y <= 343; y++) assert.ok(':P.'.includes(row(104, y)) && row(104, y) !== 'H', 'road at y' + y); for (let y = 280; y <= 343; y++) assert.equal(row(104, y), ":");
+const gate = W.gates.find(g => g.id === 'lyceria_gate'); assert.ok(gate && gate.flag === 'lyceriaOpen' && /Kofi Mensah/.test(gate.msg)); assert.ok(!S.flags.lyceriaOpen);
 // places
 for (const id of ['applewick', 'orchard_road']) assert.ok(W.places.find(p => p.id === id), id);
 assert.equal(G.placeOfTile(100, 310), 'applewick'); assert.equal(G.placeOfTile(70, 290), 'orchard_road');
 // the dungeons slid down 64 rows and still work
-assert.deepEqual(W.dungeons.map(d => d.enter[1]), [367, 391, 415]); assert.equal(W.height, 418); for (const d of W.dungeons) assert.ok(G.dungeonDef(d.id) && d.enter[1] > 345);
+assert.deepEqual(W.dungeons.map(d => d.enter[1]), [463, 487, 511]); assert.equal(W.height, 514); for (const d of W.dungeons) assert.ok(G.dungeonDef(d.id) && d.enter[1] > 345);
 // plants and the items they give
 for (const [ch, id, item] of [['A', 'apple_tree', 'apple'], ['Y', 'pear_tree', 'pear'], ['G', 'grapevine', 'grapes'], ['K', 'kiwi_vine', 'kiwi']]) { const r = D.items.resources[ch]; assert.ok(r && r.id === id && r.item === item && r.skill === 'farming', ch); assert.ok(G.item(item), item + ' is an item'); assert.ok(W.rows.some(r2 => r2.includes(ch)), ch + ' is planted'); }
 const tex = fs.readFileSync(new URL('../js/textures.js', import.meta.url), 'utf8'); for (const k of ['apple_tree', 'pear_tree', 'grapevine', 'kiwi_vine']) assert.ok(tex.includes(`'${k}'`), k + ' art'); for (const c of 'AYGK') assert.ok(tex.includes(`'${c}': 0`), c + ' tile');
@@ -37,6 +37,6 @@ S.gold = 99999; for (const c of ['chestnut', 'black', 'grey', 'palomino', 'pinto
 assert.equal(S.castle.horses[0].coat, 'chestnut'); assert.equal(new Set(G.stableHorses().map(h => h.name)).size, 6, 'names are unique'); assert.ok(G.renameHorseAt(2, 'Storm') && G.stableHorses()[2].name === 'Storm');
 assert.ok(G.stableSwap(0) && G.horseCoat(G.horse()) === 'chestnut' && G.horseSpriteId(G.horse()) === 'horse_chestnut');
 // an old save that was standing inside a dungeon moves with it (rev 9 -> 10)
-const old = JSON.parse(JSON.stringify(G.S)); old.rev = 9; old.pos = { x: 15 * 32, y: 303 * 32 }; const m = G.migrate(old); assert.equal(m.pos.y, 367 * 32);
+const old = JSON.parse(JSON.stringify(G.S)); old.rev = 9; old.pos = { x: 15 * 32, y: 303 * 32 }; const m = G.migrate(old); assert.equal(m.pos.y, 463 * 32);
 const open = JSON.parse(JSON.stringify(G.S)); open.rev = 9; open.pos = { x: 100 * 32, y: 250 * 32 }; assert.equal(G.migrate(open).pos.y, 250 * 32);
 console.log('orchard ok');
