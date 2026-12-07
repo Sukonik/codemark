@@ -4,7 +4,7 @@
    "version": "v0.21.3",
    "name": "Ten Clean Fonts, Inter Default",
    "date": "2026-12-07",
-   "commit": "pending",
+   "commit": "dbfe57f",
    "summary": "The caption font list is now ten clean Google Fonts with Inter as the default, and the same list can set the menu text font.",
    "highlights": [
     "Ten fonts for follower and companion chat: Inter (the default), Roboto, DM Sans, Poppins, Work Sans, Sora, Bebas Neue, Space Mono, Geist and Manrope. They replace the earlier novelty picks, so every choice stays easy to read in a small subtitle box",
