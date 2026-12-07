@@ -300,3 +300,9 @@ html[data-ui="desktop"] #hud,html[data-ui="large"] #hud,html[data-ui="tv"] #hud{
 .comp-badge .emo{font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:26px;line-height:1;filter:brightness(0) invert(1);opacity:.95}
 .comp-badge.on .circ{border-color:var(--gold);background:#1c2a20}
 .comp-badge small{font-size:.72rem;opacity:.9}
+
+/* v0.20.1: Business menu, daily profit books */
+table.books { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+table.books th, table.books td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+table.books th { color: var(--gold, #e8c24a); font-weight: 600; }
+table.books td:nth-child(n+2), table.books th:nth-child(n+2) { text-align: right; white-space: nowrap; }

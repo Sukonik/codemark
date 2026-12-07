@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.20.1",
+   "name": "Business Menu, Updates and Dawn Notifications",
+   "date": "2026-12-07",
+   "commit": "pending",
+   "summary": "Fixes the business books (a manager's opening stock was shown as a loss) and adds a Business menu with daily profits and reports, plus one profit notification each dawn.",
+   "highlights": [
+    "Fix: the first restock of a business was reported as a loss (for example -92 gold at the bakery). Profit now counts only the goods used to make what was sold; stock bought for tomorrow is shown separately and is never a loss",
+    "The same fix covers the brewery, bakery, pastry shop, cider mill, winery, cheese shop and every later business",
+    "One Daily Profits notification each dawn: every business, stall on your land and investment (such as Fern's Leaf Garden in the jungle) with its profit, staff wages shown apart",
+    "New Menu > Business tab with Daily Profits (today's books and the last 7 days), Reports (what each business makes, batch cost, margin, shelves, last report and average profit) and Businesses",
+    "Every business has a positive margin (checked in a test), and they differ a little between businesses",
+    "Old saves keep working: the books start empty and fill in at the next dawn"
+   ],
+   "screenshots": [
+    "desktop-daily-notice.jpg",
+    "desktop-daily-profits.jpg",
+    "desktop-reports.jpg",
+    "phone-daily-profits.jpg",
+    "phone-reports.jpg"
+   ]
+  },
+  {
    "version": "v0.20.0",
    "name": "The Black Beast Seal",
    "date": "2026-12-07",

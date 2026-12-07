@@ -57,7 +57,8 @@ function defaults() {
     time: { day: 1, min: 8 * 60 },
     pos: { x: sx * 32 + 16, y: sy * 32 + 16 },
     owns: {},
-    biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null } },
+    biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null, used: 0 } },
+    books: { days: [] },   // v0.20.1: daily profit books, last 14 days
     quests: {},
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
     profile: { originCity: '', path: null, pathAt: null, askAfter: D.alignment?.askAfterSeconds ?? 300 },
@@ -966,7 +967,7 @@ function lodgeGives() {
 }
 function stallIncome() {
   let g = 0;
-  for (const [id, p] of Object.entries(S.land.plots)) if (p.done) g += blueprint(p.bp)?.income || 0;
+  for (const [id, p] of Object.entries(S.land.plots)) if (p.done) { const inc = blueprint(p.bp)?.income || 0; g += inc; if (inc) book({ id: 'stall:' + id, kind: 'stall', name: `${blueprint(p.bp).name} (${plotDef(id)?.name || id})`, revenue: inc, cost: 0, restock: 0, cut: 0, profit: inc }); }
   if (g > 0) { S.gold += g; S.stats.earned += g; emit('gold'); logEvent(`Your stalls earned ${g} gold overnight`); }
 }
 export function guildWhy(id) {
@@ -1051,7 +1052,7 @@ export function produce(minutes) {
   b.progress += minutes * vats;
   while (b.progress >= cfg.minutesPerBatch && b.grain >= need && b.ale < cfg.capacity) {
     b.progress -= cfg.minutesPerBatch;
-    b.grain -= need; b.ale += cfg.output.ale;
+    b.grain -= need; b.ale += cfg.output.ale; b.used = (b.used || 0) + need * item('grain').value;
     addXp('brewing', cfg.ownerXp);
     emit('brewed');
   }
@@ -1069,10 +1070,12 @@ function runManager(b) {
   const want = cfg.input.grain * m.batchesPerDay * vats;
   const buy = Math.min(Math.max(0, want - b.grain), Math.floor((S.gold + revenue) / price));
   const cost = buy * price; b.grain += buy;
-  const net = revenue - cost, cut = net > 0 ? Math.round(net * m.cutPct / 100) : 0, keep = net - cut;
-  S.gold += keep; S.stats.earned += Math.max(0, revenue - cut);
-  if (!made && !buy) return;
-  b.ledger = { day: S.time.day, made, revenue, cost, cut, keep };
+  const used = b.used || 0; b.used = 0;   // v0.20.1: profit counts the grain used up, not the grain bought for tomorrow
+  const profit = revenue - used, cut = profit > 0 ? Math.round(profit * m.cutPct / 100) : 0, keep = profit - cut;
+  S.gold += revenue - cost - cut; S.stats.earned += Math.max(0, revenue - cut);
+  if (!made && !buy && !used) return;
+  b.ledger = { day: S.time.day, made, revenue, cost: used, restock: cost, cut, keep };
+  book({ id: 'brewery', kind: 'business', name: 'The Brewery', made, item: 'Ale', revenue, cost: used, restock: cost, cut, profit: keep });
   emit('manager', b.ledger); emit('gold'); checkDeeds();
 }
 // ---- v0.11: back a friend's business and get paid every dawn (data/businesses.json investments) ----
@@ -1125,7 +1128,7 @@ export function buyVenture(id) {
   const v = ventureDef(id); if (!v) return { ok: false, msg: 'Unknown business.' };
   const why = ventureWhy(v); if (why) return { ok: false, msg: why + '.' };
   S.gold -= v.deed.cost; emit('gold');
-  S.ventures[id] = { stock: {}, out: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null };
+  S.ventures[id] = { stock: {}, out: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null, used: 0 };
   logEvent(`Bought ${v.name} for ${v.deed.cost} gold`); emit('ventures'); autosave();
   return { ok: true, msg: `${v.name} is yours.` };
 }
@@ -1191,8 +1194,10 @@ export function dismissCrew(id) { const i = S.crew.findIndex(x => x.id === id); 
 function payCrew() {   // wages at dawn; anyone you cannot pay quits
   if (!S.crew.length) return;
   const quit = [];
-  for (const c of [...S.crew]) { const w = crewWage(c); if (S.gold >= w) { S.gold -= w; } else { quit.push(c.name); dismissCrew(c.id); } }
+  let paid = 0;
+  for (const c of [...S.crew]) { const w = crewWage(c); if (S.gold >= w) { S.gold -= w; paid += w; } else { quit.push(c.name); dismissCrew(c.id); } }
   emit('gold'); if (quit.length) emit('crewquit', { names: quit });
+  if (paid) book({ id: 'wages', kind: 'wages', name: 'Staff wages', revenue: 0, cost: paid, restock: 0, cut: 0, profit: -paid });
 }
 
 // ---- v0.15.1: Staff tasks and Rescues (data/staff.json tasks, data/rescues.json) ----
@@ -1416,31 +1421,33 @@ function ventureProduce() {   // each owned business turns what is on its shelve
     const can = () => Object.entries(v.needs).every(([k, n]) => (b.stock[k] || 0) >= n) && b.out + per <= v.capacity;
     let made = 0;
     for (let i = 0, max = Math.floor(v.manager.batchesPerDay * ventureSpeed(v)); i < max && can(); i++) {
-      for (const [k, n] of Object.entries(v.needs)) b.stock[k] -= n;
+      for (const [k, n] of Object.entries(v.needs)) { b.stock[k] -= n; b.used = (b.used || 0) + n * item(k).value; }   // v0.20.1: what was actually used up
       b.out += per; made++; addXp(v.skill, v.xp);
     }
     b.progress = 0; if (made) emit('ventures');
   }
 }
 function ventureDawn() {   // a manager sells the stock at the market price (Commerce and staff raise it), restocks, and keeps a cut
-  let keepTotal = 0;
+  let moved = false;
   for (const v of ownedVentures()) {
     const b = S.ventures[v.id], stew = stewardOf(v.id); if (!b.manager && !stew) continue;
     const [out] = Object.keys(v.makes), made = b.out, staff = Math.min(b.staff + handsAt(v.id), v.staff.max), cutPct = b.manager ? v.manager.cutPct : D.staff.stewardCutPct;
     const revenue = Math.round(made * item(out).value * (1 + v.staff.bonusPct / 100 * staff) * commerceBonus());
     b.out = 0; if (made) S.stats.sold[out] = (S.stats.sold[out] || 0) + made;
-    const batches = v.manager.batchesPerDay * ventureSpeed(v); let cost = 0, budget = S.gold + revenue;
+    const used = b.used || 0; b.used = 0;
+    const batches = v.manager.batchesPerDay * ventureSpeed(v); let restock = 0, budget = S.gold + revenue;
     for (let i = 1; i <= batches; i++) {      // stock up one batch at a time, counting what is already on the shelf
       const missing = Object.entries(v.needs).map(([k, n]) => [k, Math.max(0, n * i - (b.stock[k] || 0))]);
       const price = missing.reduce((s, [k, m]) => s + m * item(k).value, 0);
-      if (price > budget) break; budget -= price; cost += price;
+      if (price > budget) break; budget -= price; restock += price;
       for (const [k, m] of missing) b.stock[k] = (b.stock[k] || 0) + m;
     }
-    const net = revenue - cost, cut = net > 0 ? Math.round(net * cutPct / 100) : 0, keep = net - cut;
-    S.gold += keep; S.stats.earned += Math.max(0, revenue - cut); keepTotal += keep;
-    if (made || cost) b.ledger = { day: S.time.day, made, revenue, cost, cut, keep };
+    // v0.20.1: profit is what you sold minus the goods used to make it. Restocking is stock bought for tomorrow (cash out now, not a loss).
+    const profit = revenue - used, cut = profit > 0 ? Math.round(profit * cutPct / 100) : 0, keep = profit - cut;
+    S.gold += revenue - restock - cut; S.stats.earned += Math.max(0, revenue - cut); moved = true;
+    if (made || used || restock) { b.ledger = { day: S.time.day, made, revenue, cost: used, restock, cut, keep }; book({ id: v.id, kind: 'business', name: v.name, made, item: item(out).name, revenue, cost: used, restock, cut, profit: keep }); }
   }
-  if (keepTotal) { emit('gold'); emit('ventures'); }
+  if (moved) { emit('gold'); emit('ventures'); }
 }
 export const investments = () => D.biz?.investments || [];
 export const investmentFor = npcId => investments().find(i => i.npc === npcId);
@@ -1459,7 +1466,7 @@ export function invest(id) {
   return { ok: true, msg: `You back ${i.name}. ${i.daily} gold arrives every dawn.` };
 }
 function investIncome() {
-  let g = 0; for (const i of investments()) if (S.invest?.[i.id]) g += i.daily;
+  let g = 0; for (const i of investments()) if (S.invest?.[i.id]) { g += i.daily; book({ id: 'invest:' + i.id, kind: 'investment', name: i.name, revenue: i.daily, cost: 0, restock: 0, cut: 0, profit: i.daily }); }
   if (!g) return;
   S.gold += g; S.stats.earned += g; emit('invest', { gold: g }); emit('gold');
 }
@@ -1477,15 +1484,17 @@ function dawn() {
   ventureProduce();
   ventureDawn();
   const b = S.biz.brewery;
-  if (S.owns.brewery && b.manager) return runManager(b);
-  if (S.owns.brewery && b.upgrades.includes('contract') && b.ale > 0) {
+  if (S.owns.brewery && b.manager) runManager(b);
+  else if (S.owns.brewery && b.upgrades.includes('contract') && b.ale > 0) {
     const g = b.ale * 6;
     S.stats.sold.ale = (S.stats.sold.ale || 0) + b.ale;
     S.stats.earned += g; S.gold += g;
     emit('contract', { ale: b.ale, gold: g });
+    book({ id: 'brewery', kind: 'business', name: 'The Brewery (contract)', made: b.ale, item: 'Ale', revenue: g, cost: 0, restock: 0, cut: 0, profit: g });
     b.ale = 0;
     emit('gold'); checkDeeds();
   }
+  closeBooks();
 }
 
 // ---------- Crest Box: permanent carried collection, separate from inventory ----------
@@ -2355,4 +2364,31 @@ export function orderHire(kind) {
   S.order.status += O.status[kind] || 0; addXp('stewardship', h.xp || 0);
   logEvent(`${name} (${h.label}) bound to your service. Black Magic status ${orderStatus()}`); emit('gold'); emit('crew'); autosave();
   return { ok: true, name, label: h.label };
+}
+
+// ---------- v0.20.1: daily profit books (each dawn, one summary) and business reports ----------
+let DAYBOOK = null;
+function book(line) { (DAYBOOK ||= []).push(line); }
+export const bookTotal = lines => lines.filter(l => l.kind !== 'wages').reduce((a, l) => a + l.profit, 0);
+function closeBooks() {
+  const lines = DAYBOOK; DAYBOOK = null; if (!lines || !lines.length) return;
+  const earners = lines.filter(l => l.kind !== 'wages'), wages = lines.find(l => l.kind === 'wages')?.cost || 0;
+  if (!earners.length) return;   // wages alone are not news
+  const total = bookTotal(lines), entry = { day: S.time.day, lines, total, wages, net: total - wages };
+  (S.books ||= { days: [] }).days.push(entry); if (S.books.days.length > 14) S.books.days.splice(0, S.books.days.length - 14);
+  logEvent(`Daily profits: ${earners.map(l => `${l.name} ${l.profit >= 0 ? '+' : ''}${l.profit}`).join(', ')}${wages ? `, staff wages -${wages}` : ''} (net ${entry.net >= 0 ? '+' : ''}${entry.net} gold)`);
+  emit('books', entry);
+}
+export const lastBook = () => S?.books?.days?.[S.books.days.length - 1] || null;
+// one entry per business you own, with what it makes, its margin and its recent profit
+export function bizReports() {
+  const out = [], days = S.books?.days || [], avg = id => { const r = days.slice(-7).map(d => d.lines.find(l => l.id === id)?.profit).filter(x => x !== undefined); return r.length ? Math.round(r.reduce((a, x) => a + x, 0) / r.length) : null; };
+  const last = id => lastBook()?.lines.find(l => l.id === id) || null;
+  const margin = (needs, makes) => { const c = Object.entries(needs).reduce((a, [k, n]) => a + n * item(k).value, 0), r = Object.entries(makes).reduce((a, [k, n]) => a + n * item(k).value, 0); return { cost: c, value: r, margin: r - c, pct: c ? Math.round((r - c) / c * 100) : 0 }; };
+  const names = o => Object.entries(o).map(([k, n]) => `${n} ${item(k).name}`).join(', ');
+  if (S.owns.brewery) { const b = S.biz.brewery, c = D.biz.brewery, vats = b.upgrades.includes('vats') ? 2 : 1, mg = margin({ grain: c.input.grain }, { ale: c.output.ale }); out.push({ id: 'brewery', kind: 'business', name: 'The Brewery', needs: names({ grain: c.input.grain }), makes: names({ ale: c.output.ale }), ...mg, batches: b.manager ? c.manager.batchesPerDay * vats : null, manager: !!b.manager, staff: b.staff || 0, staffMax: c.staff.max, stock: `Grain ${b.grain}`, ready: `Ale ${b.ale}`, last: last('brewery'), avg: avg('brewery') }); }
+  for (const v of ownedVentures()) { const b = S.ventures[v.id], mg = margin(v.needs, v.makes), [o] = Object.keys(v.makes); out.push({ id: v.id, kind: 'business', name: v.name, needs: names(v.needs), makes: names(v.makes), ...mg, batches: Math.floor(v.manager.batchesPerDay * ventureSpeed(v)), capacity: v.capacity, manager: !!b.manager || !!stewardOf(v.id), staff: b.staff, staffMax: v.staff.max, stock: Object.entries(v.needs).map(([k]) => `${item(k).name} ${b.stock[k] || 0}`).join(', '), ready: `${item(o).name} ${b.out}`, last: last(v.id), avg: avg(v.id) }); }
+  for (const [id, p] of Object.entries(S.land.plots)) { const inc = p.done ? blueprint(p.bp)?.income || 0 : 0; if (inc) out.push({ id: 'stall:' + id, kind: 'stall', name: `${blueprint(p.bp).name} (${plotDef(id)?.name || id})`, daily: inc, last: last('stall:' + id), avg: avg('stall:' + id) }); }
+  for (const i of investments()) if (S.invest?.[i.id]) out.push({ id: 'invest:' + i.id, kind: 'investment', name: i.name, daily: i.daily, last: last('invest:' + i.id), avg: avg('invest:' + i.id) });
+  return out;
 }

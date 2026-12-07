@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.20.1 Business Menu, Updates and Dawn Notifications** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.20.1/) · [guide](#business-menu-updates-and-dawn-notifications-v0201)) 2026-12-07. Business Menu, daily profit books and a dawn notification.
+
 **v0.20.0 The Black Beast Seal** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.20.0/) · [guide](#the-black-beast-seal-v0200)) 2026-12-07. The BlackBeast Order: a letter, a hall and bound household hands.
 
 **v0.19.2 Lion and Tiger** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.19.2/) · [guide](#lion-and-tiger-v0192)) 2026-12-07. Lion Stronghold, Tiger Mansion, Duke or Duchess of Lyceria and four town followers.
@@ -157,7 +159,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.20.0) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.20.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.20.1** Business Menu, Updates and Dawn Notifications | 2026-12-07 | Business tab, daily profit notification, opening stock no longer shown as a loss. | [Play](https://sukonik.github.io/codemark/versions/v0.20.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.20.0** The Black Beast Seal | 2026-12-07 | BlackBeast Order letter and hall, bound stewards and servants, Stewardship skill. | [Play](https://sukonik.github.io/codemark/versions/v0.20.0/) | [Phone](https://sukonik.github.io/codemark/versions/v0.20.0/m/) | [source](https://github.com/Sukonik/codemark/commit/7ffd1dd) |
 | **v0.19.2** Lion and Tiger | 2026-12-07 | Lion and Tiger lairs, Duke or Duchess of Lyceria, four town followers. | [Play](https://sukonik.github.io/codemark/versions/v0.19.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.19.2/m/) | [source](https://github.com/Sukonik/codemark/commit/c3f03ec) |
 | **v0.19.1** The Ninja Keep | 2026-12-07 | Six ninja rescues, Ninja Keep and Temple are yours, followers wait clear of signs. | [Play](https://sukonik.github.io/codemark/versions/v0.19.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.19.1/m/) | [source](https://github.com/Sukonik/codemark/commit/c2d2a36) |
@@ -818,6 +821,16 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Business Menu, Updates and Dawn Notifications (v0.20.1)
+
+Hire a manager (or steward) and your business sells its goods at dawn. Each dawn you now get one notification with the day's profit for every business, stall and investment. Open Menu > Business for the full books: Daily Profits for the day's table and the last 7 days, Reports for what each business makes and how much it earns, and Businesses to manage them.
+
+A manager's first restock is stock bought for tomorrow, so it is not counted as a loss; profit is what you sold minus the goods used to make it.
+
+<p align="center"><img src="docs/screenshots/v0.20.1/desktop-daily-profits.jpg" alt="Daily profits" width="60%"></p>
+<p align="center"><img src="docs/screenshots/v0.20.1/desktop-reports.jpg" alt="Business reports" width="60%"></p>
+<p align="center"><img src="docs/screenshots/v0.20.1/phone-reports.jpg" alt="Reports on a phone" width="30%"></p>
+
 ## The Black Beast Seal (v0.20.0)
 
 Buy a house in Lyceria. The next morning there is a letter with a black beast seal in your pack. Find the Hall of the Black Beast behind the Lantern Market and speak to Isadora Kael. You can work with the Order or walk away; either way costs you nothing.
@@ -1268,7 +1281,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.20.0). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.20.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -1285,7 +1298,7 @@ The [playable versions page](https://sukonik.github.io/codemark/versions/) recor
 | v0.12.6 to v0.12.7 | Paper Design Update: mobs, animals, people, farms and agriculture, horses and followers (v0.12.6 and v0.12.7 BUILT; v0.12.6.1 to v0.12.6.3 were folded into v0.12.7) | New v6 designs for stand-in mobs, farm and wild animals, ranch and farmland zones, a crop system, rideable and followable horses, more followers | Plan: [v0.12.6 plan](docs/plans/v0.12.6-paper-design.md) |
 | v0.13 to v0.13.3 | Hearth and Anvil, and the trade economy (v0.13 BUILT; later slices PLAN) | Cooking at a hearth, smithing at an anvil, then a second business, servants and stewards, thanes and followers | Plan: [v0.13 plan](docs/plans/v0.13-crafts-and-trade.md) |
 | v0.14 to v0.14.3 | Kingdom 2: Lyceria and the Orchard Road (PLAN) | A peaceful orchard and vineyard road, then the mercantile Arcanum | Plan: [v0.14 plan](docs/plans/v0.14-second-region.md) |
-| v0.20 to v0.20.2 | The BlackBeast Order (v0.20.0 BUILT; later slices PLAN) | The Order's letter and hall in Lyceria, bound stewards and servants, Black Magic tiers, and the quest to break them | Plan: [v0.20 plan](docs/plans/v0.20-blackbeast-order.md) |
+| v0.20 to v0.20.3 | The BlackBeast Order (v0.20.0 BUILT, v0.20.1 Business Books BUILT; later slices PLAN) | The Order's letter and hall in Lyceria, bound stewards and servants, Black Magic tiers, and the quest to break them | Plan: [v0.20 plan](docs/plans/v0.20-blackbeast-order.md) |
 | v1.0 | The Frontier | Cairn, gear, frontier progression and polish | [#7](https://github.com/Sukonik/codemark/pull/7) |
 | v1.1 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |
 
