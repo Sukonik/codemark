@@ -1,0 +1,118 @@
+{
+ "_note": "DRAFT. v0.21.2 subtitle styles for followers and companions (Lumen, the Salt-Knight). Followers default to neon yellow, companions to Lumen's light yellow. Fonts are Google Fonts loaded on demand.",
+ "defaults": {
+  "follower": "yellow",
+  "companion": "lightyellow",
+  "font": "default"
+ },
+ "colors": [
+  {
+   "id": "lightyellow",
+   "name": "Light yellow",
+   "hex": "#fff3a0"
+  },
+  {
+   "id": "yellow",
+   "name": "Neon yellow",
+   "hex": "#ffe94d"
+  },
+  {
+   "id": "pink",
+   "name": "Neon pink",
+   "hex": "#ff5fd2"
+  },
+  {
+   "id": "green",
+   "name": "Neon green",
+   "hex": "#39ff7a"
+  },
+  {
+   "id": "cyan",
+   "name": "Neon cyan",
+   "hex": "#22f0ff"
+  },
+  {
+   "id": "white",
+   "name": "White",
+   "hex": "#ffffff"
+  },
+  {
+   "id": "red",
+   "name": "Neon red",
+   "hex": "#ff4d4d"
+  },
+  {
+   "id": "orange",
+   "name": "Neon orange",
+   "hex": "#ff9a2e"
+  }
+ ],
+ "fonts": [
+  {
+   "id": "default",
+   "name": "Game default",
+   "family": "Alegreya Sans",
+   "scale": 1
+  },
+  {
+   "id": "atkinson",
+   "name": "Clear",
+   "family": "Atkinson Hyperlegible",
+   "google": "Atkinson+Hyperlegible:wght@400;700",
+   "scale": 1
+  },
+  {
+   "id": "lexend",
+   "name": "Modern",
+   "family": "Lexend",
+   "google": "Lexend:wght@400;600",
+   "scale": 0.92
+  },
+  {
+   "id": "caveat",
+   "name": "Handwritten",
+   "family": "Caveat",
+   "google": "Caveat:wght@500;700",
+   "scale": 1.2
+  },
+  {
+   "id": "elite",
+   "name": "Typewriter",
+   "family": "Special Elite",
+   "google": "Special+Elite",
+   "scale": 0.92
+  },
+  {
+   "id": "pixel",
+   "name": "Pixel",
+   "family": "Press Start 2P",
+   "google": "Press+Start+2P",
+   "scale": 0.62
+  },
+  {
+   "id": "fell",
+   "name": "Storybook",
+   "family": "IM Fell English",
+   "google": "IM+Fell+English",
+   "scale": 1.08
+  },
+  {
+   "id": "orbitron",
+   "name": "Sci-fi",
+   "family": "Orbitron",
+   "google": "Orbitron:wght@500;700",
+   "scale": 0.86
+  },
+  {
+   "id": "comic",
+   "name": "Comic",
+   "family": "Comic Neue",
+   "google": "Comic+Neue:wght@400;700",
+   "scale": 1.05
+  }
+ ],
+ "sample": {
+  "follower": "Ines: Night travel is for people with lamps and bad ideas. We have a lamp.",
+  "companion": "Lumen: I'll light the way and point things out."
+ }
+}

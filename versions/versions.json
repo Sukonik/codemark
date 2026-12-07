@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.21.2",
+   "name": "Follower and Companion Chat Options",
+   "date": "2026-12-07",
+   "commit": "pending",
+   "summary": "Lumen now speaks in the subtitle style too, and Settings gets two small sections to change follower and companion chat colour and font.",
+   "highlights": [
+    "Companions speak in the same clean subtitle box as followers. Lumen gets his own light yellow text, so you can tell him from your followers at a glance",
+    "New Settings sections: Follower Chat Options and Companion Chat Options. Each has a live preview, a text colour (light yellow, or neon yellow, pink, green, cyan, white, red or orange) and a font",
+    "Eight Google Fonts to pick from: Clear (Atkinson Hyperlegible), Modern (Lexend), Handwritten (Caveat), Typewriter (Special Elite), Pixel (Press Start 2P), Storybook (IM Fell English), Sci-fi (Orbitron) and Comic (Comic Neue), plus the game's own font. They load only when you open the settings or pick one",
+    "Followers default to neon yellow and companions (Lumen and the Salt-Knight) to light yellow. Your choices are saved with the game, and old saves load with the defaults",
+    "Fonts that run small or wide, like Pixel and Handwritten, are sized so every choice reads at about the same size"
+   ],
+   "screenshots": [
+    "desktop-lumen-and-follower.jpg",
+    "desktop-chat-options.jpg",
+    "desktop-chat-options-cyan-pink-caveat.jpg",
+    "desktop-custom-subtitles.jpg",
+    "phone-chat-options.jpg"
+   ]
+  },
+  {
    "version": "v0.21.1",
    "name": "Follower Subtitles",
    "date": "2026-12-07",

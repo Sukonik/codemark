@@ -249,20 +249,33 @@ export function toast(msg, kind = '') {
   while ($('toasts').children.length > 4) $('toasts').firstChild.remove();
   setTimeout(() => t.remove(), kind.includes('big') ? 4200 : 2400);
 }
-// v0.21.1: follower chatter and advice appear like movie subtitles: black, bright yellow, short, gone in a few seconds.
-export function subtitle(name, text) {
+// v0.21.1: follower and companion chatter appears like movie subtitles: black box, bright text, short, gone in a few seconds.
+// v0.21.2: the text colour and font are the player's choice (Settings > Subtitles); Lumen and the Salt-Knight are companions.
+let subFontsLoaded = false;
+export function loadSubFonts() {   // the 8 extra Google Fonts, fetched only when someone picks one or opens the settings
+  if (subFontsLoaded || typeof document === 'undefined') return; subFontsLoaded = true;
+  const fams = (G.SUBS().fonts || []).filter(f => f.google).map(f => 'family=' + f.google).join('&'); if (!fams) return;
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?${fams}&display=swap`; document.head.appendChild(l);
+}
+function styleSubs(box) {
+  const f = G.subFont('follower'), c = G.subFont('companion'); if (f.google || c.google) loadSubFonts();
+  box.style.setProperty('--sub-fc', G.subColor('follower')); box.style.setProperty('--sub-cc', G.subColor('companion'));
+  box.style.setProperty('--sub-ff', `'${f.family}', 'Alegreya Sans', sans-serif`); box.style.setProperty('--sub-fs', f.scale || 1);
+  box.style.setProperty('--sub-cf', `'${c.family}', 'Alegreya Sans', sans-serif`); box.style.setProperty('--sub-cs', c.scale || 1);
+}
+export function subtitle(name, text, opts = {}) {
   const box = $('subs'); if (!box || !text) return;
-  const el = document.createElement('div'); el.className = 'sub';
+  styleSubs(box);
+  const el = document.createElement('div'); el.className = 'sub' + (opts.kind === 'companion' ? ' companion' : '');
   if (name) { const b = document.createElement('b'); b.textContent = name + ': '; el.appendChild(b); }
   el.appendChild(document.createTextNode(text)); box.appendChild(el);
   while (box.children.length > 2) box.firstChild.remove();
-  const ms = Math.min(7000, Math.max(3200, 2400 + text.length * 45));
+  const ms = Math.min(8000, Math.max(3200, 2400 + text.length * 45, opts.ms || 0));
   setTimeout(() => el.classList.add('out'), ms - 450); setTimeout(() => el.remove(), ms);
 }
 export function lumen(msg, ms = 5200, force = false) {
   if (!force && G.S?.companions && (G.S.companions.lumen?.talk || 'often') !== 'often') return;   // v0.14.5: Companions > Lumen > chatter
-  const el = $('lumen'); el.querySelector('p').textContent = msg; el.hidden = false;
-  clearTimeout(lumenTimer); lumenTimer = setTimeout(() => { el.hidden = true; }, ms);
+  subtitle('Lumen', msg, { kind: 'companion', ms });   // v0.21.2: Lumen speaks in the same subtitle format, in his own light yellow
 }
 
 function setupJoystick() {
@@ -1752,7 +1765,19 @@ function renderSettings() {
     <li class="row"><span class="grow"><b>Match screen resolution</b><small>On by default. Draws the game at your screen's real sharpness and re-matches when the screen changes, like when you mirror with AirPlay or cast. Off draws at standard sharpness.</small></span><label class="switch"><input type="checkbox" data-pref="matchScreen" ${p.matchScreen !== false ? 'checked' : ''}> ${p.matchScreen !== false ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Fit screen now</b><small>${screenStatus()}</small></span><button data-scr="fit">Fit</button></li>
     <li class="row"><span class="grow"><b>Full screen</b><small>${fsNote()}</small></span><button data-scr="fs" ${V.fullscreenSupported() ? '' : 'disabled'}>${V.isFullscreen() ? 'Exit full screen' : 'Full screen'}</button></li></ul>
+    ${subtitleSettings()}
     <p class="note">These are saved with this device's game. A change applies right away.</p>`;
+}
+function subtitleSettings() {   // v0.21.2: two small sections, Follower Chat and Companion Chat, each with a colour and a font
+  const SB = G.SUBS(), s = G.S.subs || SB.defaults; loadSubFonts();
+  const one = (kind, title, who, sample, cls) => {
+    const f = G.subFont(kind), vars = `--sub-fc:${G.subColor('follower')};--sub-cc:${G.subColor('companion')};--sub-ff:'${f.family}',sans-serif;--sub-fs:${f.scale || 1};--sub-cf:'${f.family}',sans-serif;--sub-cs:${f.scale || 1}`;
+    return `<h3 class="section">${title}</h3><p class="note">${who}</p>
+    <div class="subprev" style="${vars}"><div class="sub${cls}">${esc(sample)}</div></div>
+    <b>Colour</b><div class="chips swatch-chips" role="group" aria-label="${kind} chat colour">${SB.colors.map(c => `<button data-subk="${kind}" data-subv="${c.id}" aria-pressed="${s[kind] === c.id}"><i style="--c:${c.hex}"></i>${esc(c.name)}</button>`).join('')}</div>
+    <b>Font</b><div class="chips" role="group" aria-label="${kind} chat font">${SB.fonts.map(x => `<button data-subk="${kind}Font" data-subv="${x.id}" aria-pressed="${s[kind + 'Font'] === x.id}" style="font-family:'${x.family}',sans-serif;text-transform:none">${esc(x.name)}</button>`).join('')}</div>`;
+  };
+  return one('follower', 'Follower Chat Options', 'What your followers say as you travel.', SB.sample.follower, '') + one('companion', 'Companion Chat Options', 'What Lumen and the Salt-Knight say.', SB.sample.companion, ' companion');
 }
 function screenStatus() {
   const i = V.info(G.S.prefs);
@@ -1768,7 +1793,7 @@ function fsNote() {
 }
 function bindSettings(body) {
   body.onchange = e => { const k = e.target.dataset.pref; if (!k) return; G.setPref(k, e.target.checked); V.refit(); renderSheet(); };
-  body.onclick = e => { const b = e.target.closest('[data-scr]'); if (!b) return; if (b.dataset.scr === 'fit') { V.refit(); renderSheet(); } else V.toggleFullscreen().then(() => setTimeout(renderSheet, 300)); };
+  body.onclick = e => { const sb = e.target.closest('[data-subk]'); if (sb) { if (G.setSub(sb.dataset.subk, sb.dataset.subv)) renderSheet(); return; } const b = e.target.closest('[data-scr]'); if (!b) return; if (b.dataset.scr === 'fit') { V.refit(); renderSheet(); } else V.toggleFullscreen().then(() => setTimeout(renderSheet, 300)); };
 }
 
 // ---------- v0.10: Music page, rumors, the pier, bards and the duet ----------
