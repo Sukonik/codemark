@@ -4,7 +4,7 @@
    "version": "v0.21.5",
    "name": "Read It Your Way and a Better Terminal",
    "date": "2026-12-07",
-   "commit": "pending",
+   "commit": "6f3e3a7",
    "summary": "Subtitle size, time on screen and position are yours to set, and the Terminal now fits any screen with its spells one swipe away.",
    "highlights": [
     "New Subtitle Display Options in Settings: size (small, normal, large), time on screen (short, normal, long) and position (bottom or top), plus a Reset text style button that puts every colour, font, size and position back to the defaults",
