@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.21.8",
+   "name": "Boathouse and Better Beasts",
+   "date": "2026-12-07",
+   "commit": "pending",
+   "summary": "Saltby gets a real Boathouse by the pier where boats are sold, and the wild boar and snow monkey get new paper-cut art.",
+   "highlights": [
+    "Saltby Boathouse is a unique building by the pier, run by Nils Ottar. Boats are sold there now instead of only from a tab in the pier menu",
+    "Wild boar redrawn in paper-cut style: brown, hairy, a bristled mane and one tusk",
+    "Snow monkey redrawn as a seated macaque with cream fur, a salmon-red face and clear arms, thighs and feet",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "desktop-boathouse-pier.jpg",
+    "desktop-boathouse-yard.jpg",
+    "snow-monkey.jpg",
+    "wild-boar.jpg"
+   ]
+  },
+  {
    "version": "v0.21.7",
    "name": "The Three Brothers",
    "date": "2026-12-07",

@@ -318,6 +318,21 @@ const JP = {
     for (const [bx, by] of [[ox + 6, top + h - 18], [ox + w - 24, top + h - 18], [ox + w - 14, top + h - 34]]) { ctx.fillStyle = '#b88a4a'; ctx.fillRect(bx, by, 16, 18); ctx.fillStyle = '#6a4a26'; ctx.fillRect(bx, by + 4, 16, 2); ctx.fillRect(bx, by + 12, 16, 2); ctx.fillStyle = '#e8e0c8'; ctx.fillRect(bx + 4, by + 7, 8, 4); }   // taru barrels
     ctx.fillStyle = '#f0e8d4'; ctx.fillRect(dx - 2, top + h - 26, 20, 26); ctx.fillStyle = '#2a2a3a'; for (let i = 0; i < 3; i++) ctx.fillRect(dx + i * 6, top + h - 26, 5, 18);   // noren
   },
+  boathouse(ctx, b, w, h, ox, top, T, dx) {    // v0.21.8 Boathouse: a plank shed on stilts with a wide arched boat door, a hull on racks, an anchor sign, nets and a lantern
+    const rh = Math.round(h * 0.46), wy = top + rh;
+    ctx.fillStyle = '#7d8a96'; ctx.fillRect(ox + 2, wy, w - 4, h - rh);
+    ctx.strokeStyle = 'rgba(40,50,60,.45)'; ctx.lineWidth = 1.4; for (let y = wy + 8; y < top + h; y += 8) { ctx.beginPath(); ctx.moveTo(ox + 2, y); ctx.lineTo(ox + w - 2, y); ctx.stroke(); }
+    ctx.fillStyle = '#3a2f26'; for (let x = 8; x < w - 4; x += 22) ctx.fillRect(ox + x, top + h - 8, 5, 8);                 // stilts
+    swept(ctx, ox - 6, ox + w + 6, wy + 8, top - 6, 16, b.roof);
+    ctx.fillStyle = '#2a2018'; ctx.beginPath(); ctx.moveTo(dx - 14, top + h); ctx.lineTo(dx - 14, top + h - 30); ctx.quadraticCurveTo(dx + 8, top + h - 54, dx + 30, top + h - 30); ctx.lineTo(dx + 30, top + h); ctx.fill();   // the arched door
+    ctx.fillStyle = '#5a3f26'; ctx.fillRect(dx - 14, top + h - 4, 44, 4); ctx.fillStyle = '#9a6a3a'; ctx.fillRect(dx - 12, top + h - 28, 3, 24); ctx.fillRect(dx + 26, top + h - 28, 3, 24);
+    ctx.fillStyle = '#d9d0b8'; ctx.beginPath(); ctx.ellipse(dx + 8, top + h - 10, 14, 6, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#3f6a8a'; ctx.beginPath(); ctx.ellipse(dx + 8, top + h - 8, 12, 3.5, 0, 0, 7); ctx.fill();   // a little boat inside
+    ctx.fillStyle = '#8a5a30'; ctx.beginPath(); ctx.moveTo(ox + 8, top + h - 6); ctx.quadraticCurveTo(ox + 28, top + h - 26, ox + 50, top + h - 6); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#5a3a1e'; ctx.fillRect(ox + 8, top + h - 8, 42, 3);   // an overturned hull on racks
+    ctx.fillStyle = '#4a3322'; ctx.fillRect(ox + 12, top + h - 6, 3, 6); ctx.fillRect(ox + 44, top + h - 6, 3, 6);
+    ctx.strokeStyle = '#2f4a5a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(ox + w - 22, wy + 16, 6, 0, 7); ctx.moveTo(ox + w - 22, wy + 4); ctx.lineTo(ox + w - 22, wy + 34); ctx.moveTo(ox + w - 30, wy + 12); ctx.lineTo(ox + w - 14, wy + 12); ctx.moveTo(ox + w - 30, wy + 28); ctx.quadraticCurveTo(ox + w - 22, wy + 38, ox + w - 14, wy + 28); ctx.stroke();   // an anchor sign
+    ctx.strokeStyle = '#c8b27a'; ctx.lineWidth = 1; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(ox + w - 62, wy + 10 + i * 5); ctx.lineTo(ox + w - 40, wy + 10 + i * 5); ctx.moveTo(ox + w - 62 + i * 6, wy + 8); ctx.lineTo(ox + w - 62 + i * 6, wy + 30); ctx.stroke(); }   // a hanging net
+    ctx.fillStyle = '#ffd36a'; ctx.beginPath(); ctx.arc(dx + 36, wy + 14, 4, 0, 7); ctx.fill(); ctx.fillStyle = '#4a3322'; ctx.fillRect(dx + 35, wy + 6, 2, 4);
+  },
   sandgarden(ctx, b, w, h, ox, top, T, dx) {   // karesansui: raked gravel in ripples around rocks, moss, a pine, a low wall with a gate
     const gy = top + 8, gh = h - 4;
     ctx.fillStyle = '#e0dac4'; ctx.fillRect(ox, gy, w, gh);
@@ -376,7 +391,7 @@ export function makeBuilding(scene, b) {
       const ox = 4, top = 16, dx = ox + (b.door[0] - b.x) * T + 8;
       if (b.look !== 'sandgarden') { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(ox + 6, top + h - 4, w, 10); }
       JP[b.look](ctx, b, w, h, ox, top, T, dx);
-      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
+      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
     });
   }
   const T = 32, w = b.w * T, h = b.h * T, roofH = Math.round(h * 0.58);

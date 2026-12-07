@@ -4,7 +4,7 @@ import { drawEagle } from './eagles.js';
 // v0.12.6 Paper Design: farm animals, wild animals and the new mob designs, in the same flat cutout style as drawBeast.
 // All draw facing LEFT (head at negative x), feet on y=134, centred on x=0, inside the same 160-wide frame.
 // k = { c, p, e, b (primary), t (accent), d (dark), h (light), I (ink), mix, walk, bob, attack, v (variant), f (frame) }
-export const FAUNA = ['sheep','cow','pig','goat','horse','hen','rooster','duck','deer','rabbit','mink','skunk','fox','black_bear','dog','rot_hound','crocodile','raptor','goblin','ogre','pixy','centaur','vine','rot_mother','mermaid'];
+export const FAUNA = ['sheep','cow','pig','wild_boar','snow_monkey','goat','horse','hen','rooster','duck','deer','rabbit','mink','skunk','fox','black_bear','dog','rot_hound','crocodile','raptor','goblin','ogre','pixy','centaur','vine','rot_mother','mermaid'];
 export function drawFauna(k) {
   const { c, p, e, b, t, d, h, I, mix, walk, v } = k, fr = k.f || 0;
   const legs = (xs, top, w, col, hoof, len = 132) => xs.forEach((x, i) => { const s = (i % 2 ? 1 : -1) * walk; p(`M${x - w} ${top} H${x + w} L${x + w + s * .6} ${len} H${x - w + s * .6}Z`, col); if (hoof) p(`M${x - w + s * .6} ${len - 5} H${x + w + s * .6} V${len + 1} H${x - w + s * .6}Z`, hoof); });
@@ -30,6 +30,33 @@ export function drawFauna(k) {
     e(4, 98, 38, 23, b); e(4, 108, 30, 9, mix(b, '#fff', .35), null);
     e(-38, 96, 16, 16, b); tri(-44, 84, -32, 78, -34, 90, mix(b, I, .2)); tri(-30, 82, -20, 82, -26, 92, mix(b, I, .2));
     e(-52, 102, 9, 7.5, '#e88a98'); e(-55, 102, 1.6, 2, I, null); e(-49, 102, 1.6, 2, I, null); eye(-42, 92, 2.6);
+  } else if (v === 'wild_boar') {   // v0.21.8: the pig's cutout style, but brown, hairy, with a bristle mane and tusks
+    const M = mix(b, I, .4), L = mix(b, '#fff', .3), TU = t || '#f1ead6';
+    legs([-24, -12, 20, 32], 108, 4.4, d, '#241a14', 132);
+    p('M42 92 Q56 84 54 98 Q52 106 58 104', null, d, 2.6);
+    e(4, 98, 40, 24, b); e(10, 108, 30, 9, mix(b, '#fff', .18), null);
+    for (let i = 0; i < 10; i++) { const x = -30 + i * 7, y = 76 + Math.abs(i - 4.5) * 1.8; tri(x - 5, y + 8, x + 1, y - 10 - (i % 2) * 4, x + 7, y + 9, i % 2 ? M : d); }
+    for (const [x, y] of [[-10, 96], [2, 90], [16, 102], [28, 94], [-18, 104], [10, 110], [-2, 106]]) p(`M${x} ${y} l3 -8 l2 8`, null, L, 1.5);
+    e(-40, 98, 18, 16, b); for (let i = 0; i < 4; i++) tri(-52 + i * 7, 86, -49 + i * 7, 74 - (i % 2) * 3, -44 + i * 7, 86, i % 2 ? M : d);
+    tri(-48, 88, -42, 72, -36, 88, M); tri(-34, 88, -27, 74, -24, 90, d);
+    p('M-52 90 Q-76 98 -72 108 Q-64 114 -48 110Z', mix(b, '#000', .08)); e(-73, 104, 5.2, 4.6, mix(b, PINK, .4)); e(-74.5, 103, 1.3, 1.6, I, null); e(-71.5, 105, 1.3, 1.6, I, null);
+    p('M-63 108 Q-75 112 -73 94 Q-68 102 -56 106Z', TU);
+    eye(-47, 94, 2.7); p('M-52 90 L-43 92', null, I, 1.6);
+  } else if (v === 'snow_monkey') {   // v0.21.8: a seated Japanese macaque (shaggy grey-tan fur, red face, dark hands and feet) with limbs you can read: arms rest on the knees and swing, feet step when it walks
+    const FUR = b, FL = mix(b, '#fff', .34), LIMB = mix(b, '#8a6a3a', .28), FD = mix(b, I, .42), RED = t || '#e0806c', HAND = '#b89a6a', sw = walk * 1.3;
+    const limb = (x0, y0, x1, y1, w, col) => p(`M${x0} ${y0} L${x1} ${y1}`, null, col, w);
+    p('M26 120 Q50 118 46 100', null, FD, 5);                                                // short tail
+    for (const [x, y, r] of [[0, 100, 27], [-16, 94, 16], [16, 94, 16], [0, 86, 18]]) e(x, y, r, r * 1.04, FUR);
+    e(0, 106, 15, 18, FL, null); for (let i = 0; i < 9; i++) { const a2 = -2.9 + i * .45; e(Math.cos(a2) * 26, 98 + Math.sin(a2) * 24, 6.5, 6.5, i % 2 ? FUR : FL, null); }
+    e(-18, 118 - sw * .6, 12, 11, LIMB); e(18, 118 + sw * .6, 12, 11, LIMB);                  // thighs
+    e(-19 - sw * .5, 131, 11, 5.5, HAND); e(19 + sw * .5, 131, 11, 5.5, HAND);               // feet
+    limb(-22, 88, -33 + sw, 106, 11, LIMB); limb(-33 + sw, 106, -26 + sw * 1.2, 121, 10, LIMB); e(-26 + sw * 1.2, 124, 8, 6, HAND);   // arms: shoulder, elbow out, hand on the knee
+    limb(22, 88, 33 - sw, 106, 11, LIMB); limb(33 - sw, 106, 26 - sw * 1.2, 121, 10, LIMB); e(26 - sw * 1.2, 124, 8, 6, HAND);
+    for (let i = 0; i < 11; i++) { const a2 = Math.PI + i * (Math.PI / 10); e(Math.cos(a2) * 22, 64 + Math.sin(a2) * 21, 7.5, 7.5, i % 2 ? FL : FUR, null); }
+    e(0, 64, 24, 23, FUR); e(0, 49, 16, 7, FL, null);
+    e(-24, 66, 5.5, 6, '#e8b8a0'); e(24, 66, 5.5, 6, '#e8b8a0');
+    e(0, 68, 18, 16, RED); e(0, 77, 11, 7.5, mix(RED, '#fff', .38), null); e(-3, 78, 1.2, 1.5, I, null); e(3, 78, 1.2, 1.5, I, null);
+    eye(-8, 63, 2.6); eye(8, 63, 2.6); p('M-12 57 Q-8 54 -4 57', null, FD, 1.6); p('M4 57 Q8 54 12 57', null, FD, 1.6); p('M-4 82 Q0 84 4 82', null, I, 1.2);
   } else if (v === 'goat') {
     legs([-22, -10, 18, 30], 100, 2.8, d, I);
     p('M30 82 Q40 70 36 82Z', b); e(4, 92, 32, 18, b); e(2, 100, 22, 8, h, null);
