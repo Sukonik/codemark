@@ -25,6 +25,13 @@ assert.ok(S.land.plots.ly_ninja_keep?.done && S.land.plots.ly_lion_stronghold?.d
 assert.ok(G.lyceriaClear('tiger').ok && S.land.plots.ly_tiger_mansion?.done);
 assert.ok(G.lyDukeReady()); const gold = S.gold, disc = G.annaDisc('property'); assert.ok(G.lyceriaDuke()); assert.equal(S.gold, gold + D.lyceria.duke.gold);
 assert.ok(G.annaDisc('property') > disc && !G.lyceriaDuke()); assert.match(G.dukeTitle(), /Duke|Duchess/);
+// v0.19.1: six ninja rescues at the Lamplit Cup; the last one clears the lair
+S = fresh(); const nj = G.rescueOffers('inn', undefined, 'lamplit_cup').filter(r => r.lair === 'ninja'); assert.equal(nj.length, 6);
+assert.equal(G.rescueOffers('inn', undefined, 'windfall_inn').filter(r => r.lair).length, 0, 'Lyceria jobs stay in Lyceria');
+for (const r of nj) { assert.ok(G.npcInfo(r.hostage)?.proposed && D.sprites.people[r.hostage] && D.sprites.mobs[r.captors[0].enemy] && G.enemyDef(r.captors[0].enemy)); }
+nj.forEach((r, i) => { G.acceptRescue(r.id); G.rescueState(r.id).kills = G.captorTotal(r.id); assert.ok(!S.lyceria.cleared.ninja, 'not yet'); const res = G.resolveRescue(r.id, { role: 'return' }); assert.ok(res.ok); if (i === 5) assert.match(res.msg, /ninjas are gone/i); });
+assert.ok(S.lyceria.cleared.ninja && S.lyceria.standing === 10 && S.flags.ninjaKeepFree && S.land.plots.ly_ninja_keep?.done && S.land.plots.ly_ninja_temple?.done);
+for (const r of nj) { const [x, y] = r.site; for (let yy = y - 2; yy <= y + 2; yy++) for (let xx = x - 2; xx <= x + 2; xx++) assert.equal(D.world.rows[yy][xx], '.', r.id + ' site is open grass'); }
 // old saves: dungeon positions move down 96 rows, everything else stays
 const old = JSON.parse(JSON.stringify(G.S)); old.rev = 10; old.pos = { x: 15 * 32, y: 367 * 32 }; delete old.lyceria;
 const m = G.migrate(old); assert.equal(m.pos.y, 463 * 32); assert.equal(m.lyceria.standing, 0); assert.equal(m.lyceria.duke, false);

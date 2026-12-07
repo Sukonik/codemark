@@ -591,6 +591,192 @@
    "errand": null,
    "camp": true,
    "recurring": true
+  },
+  {
+   "id": "ninja_tamsin_verrill",
+   "title": "The Keep Lamps",
+   "source": "inn",
+   "at": "lamplit_cup",
+   "type": "commoner",
+   "rumor": "The ninjas took a lamp seller from the plaza. They wanted someone who would keep the keep lit.",
+   "brief": "Tamsin Verrill, a lamp seller, was carried off to the Ninja Keep to keep its lanterns burning. Free her.",
+   "hostage": "tamsin_verrill",
+   "site": [
+    134,
+    389
+   ],
+   "captors": [
+    {
+     "enemy": "ninja",
+     "n": 2
+    }
+   ],
+   "thanks": [
+    "I sold you a lamp once, didn't I? Take two. No, take the whole street."
+   ],
+   "reward": {
+    "gold": 120
+   },
+   "hostage_adult": true,
+   "standing": {
+    "k2": 2
+   },
+   "lair": "ninja"
+  },
+  {
+   "id": "ninja_oriel_bashir",
+   "title": "The Keep Copyist",
+   "source": "inn",
+   "at": "lamplit_cup",
+   "type": "scholar",
+   "rumor": "An Arcanum copyist went missing with a satchel of spell notes. The ninja keep has a new reader.",
+   "brief": "Oriel Bashir, an Arcanum copyist, is held in the Ninja Keep for the notes in his satchel. Free him.",
+   "hostage": "oriel_bashir",
+   "site": [
+    139,
+    389
+   ],
+   "captors": [
+    {
+     "enemy": "ninja",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "They never found the good notes. I swallowed the page. Do not tell the Arcanum I said that."
+   ],
+   "reward": {
+    "gold": 140
+   },
+   "hostage_adult": true,
+   "standing": {
+    "k2": 2
+   },
+   "lair": "ninja"
+  },
+  {
+   "id": "ninja_bao_tran",
+   "title": "The Keep Mapmaker",
+   "source": "inn",
+   "at": "lamplit_cup",
+   "type": "craftsman",
+   "rumor": "A mapmaker who walks the eastern edge never came back. The ninjas want her trails.",
+   "brief": "Bao Tran, a trail mapmaker, was taken by the ninjas for her maps of the eastern edge. Free her.",
+   "hostage": "bao_tran",
+   "site": [
+    144,
+    389
+   ],
+   "captors": [
+    {
+     "enemy": "ninja",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "I drew them a map. Mostly honest. Mostly."
+   ],
+   "reward": {
+    "gold": 160
+   },
+   "hostage_adult": true,
+   "standing": {
+    "k2": 2
+   },
+   "lair": "ninja"
+  },
+  {
+   "id": "ninja_jamal_okoro",
+   "title": "The Temple Guard",
+   "source": "inn",
+   "at": "lamplit_cup",
+   "type": "commoner",
+   "rumor": "A caravan guard chased a thief toward the old temple and did not come back.",
+   "brief": "Jamal Okoro, a caravan guard, was captured in the Ninja Temple yard. Free him.",
+   "hostage": "jamal_okoro",
+   "site": [
+    134,
+    402
+   ],
+   "captors": [
+    {
+     "enemy": "ninja",
+     "n": 2
+    }
+   ],
+   "thanks": [
+    "I was only guarding a cart. It got complicated. Thank you."
+   ],
+   "reward": {
+    "gold": 180
+   },
+   "hostage_adult": true,
+   "standing": {
+    "k2": 2
+   },
+   "lair": "ninja"
+  },
+  {
+   "id": "ninja_hana_mori",
+   "title": "The Temple Singer",
+   "source": "inn",
+   "at": "lamplit_cup",
+   "type": "commoner",
+   "rumor": "A singer went to the old temple to learn its songs and has not walked out again.",
+   "brief": "Hana Mori, a singer, is held in the Ninja Temple. Free her.",
+   "hostage": "hana_mori",
+   "site": [
+    139,
+    402
+   ],
+   "captors": [
+    {
+     "enemy": "ninja",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "I learned one new song. I would rather you did not hear it. It is about them."
+   ],
+   "reward": {
+    "gold": 200
+   },
+   "hostage_adult": true,
+   "standing": {
+    "k2": 2
+   },
+   "lair": "ninja"
+  },
+  {
+   "id": "ninja_dev_rao",
+   "title": "The Temple Lamplighter",
+   "source": "inn",
+   "at": "lamplit_cup",
+   "type": "commoner",
+   "rumor": "The lamplighter's ladder was found at the temple gate. He was not with it.",
+   "brief": "Dev Rao, a lamplighter, is kept at the Ninja Temple for his ladder and his knots. Free him.",
+   "hostage": "dev_rao",
+   "site": [
+    144,
+    402
+   ],
+   "captors": [
+    {
+     "enemy": "ninja",
+     "n": 3
+    }
+   ],
+   "thanks": [
+    "Light a lamp for someone and they remember you. Tie a knot for someone and they never let you go. Thank you."
+   ],
+   "reward": {
+    "gold": 220
+   },
+   "hostage_adult": true,
+   "standing": {
+    "k2": 2
+   },
+   "lair": "ninja"
   }
  ],
  "emancipation": {

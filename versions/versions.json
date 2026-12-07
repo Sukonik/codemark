@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.19.1",
+   "name": "The Ninja Keep",
+   "date": "2026-12-07",
+   "commit": "pending",
+   "summary": "Six rescues at the Lamplit Cup free the Ninja Keep and Temple, and followers sent to a property now wait on clear ground in front of it.",
+   "highlights": [
+    "Six new rescue jobs at the Lamplit Cup inn in Lyceria: three at the Ninja Keep and three at the Ninja Temple",
+    "Ninja Scouts are fast and hit hard, so bring healing",
+    "Free all six and the ninjas are chased out: the Ninja Keep and Ninja Temple become yours, and your standing with the Sahrani court rises by 10",
+    "Followers you send to a property now wait on open ground in front of it, one tile below the sign, never on the sign or under the roof (same rule as pets since v0.18.1)",
+    "Six new proposed characters (DRAFT)"
+   ],
+   "screenshots": [
+    "desktop-followers-wait.jpg",
+    "desktop-ninja-keep.jpg",
+    "phone-ninja-keep.jpg"
+   ]
+  },
+  {
    "version": "v0.19.0",
    "name": "Lyceria Opens",
    "date": "2026-12-07",

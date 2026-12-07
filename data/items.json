@@ -2099,33 +2099,14 @@
    ]
   },
   "ninja": {
-   "name": "Shadow Ninja",
-   "sprite": "ninja",
-   "tier": "epic",
-   "hp": 16,
-   "damage": 3,
-   "speed": 72,
-   "xp": 60,
-   "aggro": 230,
-   "hitMs": 900,
-   "rescue": true,
-   "drops": {
-    "every": 3,
-    "table": [
-     {
-      "kind": "ok",
-      "w": 50
-     },
-     {
-      "kind": "epic",
-      "w": 45
-     },
-     {
-      "kind": "buzzstone",
-      "w": 5
-     }
-    ]
-   }
+   "like": "cossack",
+   "name": "Ninja Scout",
+   "hp": 20,
+   "damage": 6,
+   "speed": 74,
+   "xp": 90,
+   "aggro": 220,
+   "hitMs": 1000
   },
   "hireling": {
    "name": "House Hireling",
