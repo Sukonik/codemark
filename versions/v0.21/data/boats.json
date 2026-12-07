@@ -1,0 +1,43 @@
+{
+ "note": "Boats. The little rowboat is in everyone's bag. Others are built at the Saltby Pier boatyard from materials. Speed is a multiplier on your walking speed; reduce is the share of sea-monster damage the hull soaks up.",
+ "default": "rowboat",
+ "boats": [
+  {
+   "id": "rowboat",
+   "name": "Little Rowboat",
+   "speed": 0.85,
+   "reduce": 0,
+   "blurb": "Two oars, one bucket, a lot of faith. It floats, mostly.",
+   "needs": null
+  },
+  {
+   "id": "skiff",
+   "name": "Saltby Skiff",
+   "speed": 1.05,
+   "reduce": 0.15,
+   "blurb": "A proper keel and a patched sail. Soaks up a little of every monster hit.",
+   "needs": {
+    "logs": 10,
+    "plank": 12,
+    "gel": 4
+   }
+  },
+  {
+   "id": "sloop",
+   "name": "Marisol Sloop",
+   "speed": 1.3,
+   "reduce": 0.3,
+   "blurb": "Fast and sturdy, with a red sail you can see from the next island. Bards approve.",
+   "needs": {
+    "logs": 20,
+    "plank": 30,
+    "stone": 6,
+    "gel": 10
+   },
+   "requires": {
+    "boat": "skiff"
+   }
+  }
+ ],
+ "sailHint": "Press the action button on the pier to sail. Land by pressing it again next to a beach or dock."
+}

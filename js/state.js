@@ -104,7 +104,7 @@ function defaults() {
     lyceria: { standing: 0, cleared: {}, duke: false },
     teahaven: { standing: 0, greeted: false, sold: 0, lanes: 0, contracts: {} },   // v0.20.3.4: standing with the Blue Goblins of Teahaven (data/teahaven.json)
     bases: {},   // v0.20.3: S.bases[id] = { kills, clears, cleared, last, taken, paid } (enemy bases, data/bases.json)
-    order: { pending: false, letter: 0, joined: false, joinedDay: 0, walked: 0, status: 0, hired: 0, bound: 0 },   // v0.20.0: the BlackBeast Order (DRAFT)   // v0.19.0: your name with the Sahrani court (Kingdom 2)
+    order: { pending: false, letter: 0, joined: false, joinedDay: 0, walked: 0, status: 0, hired: 0, bound: 0, broken: false, brokenDay: 0, nadia: 0, key: 0, freed: 0, hiredFree: [] },   // v0.21: Break the Order (nadia = day you met her, key = day she gave the Moon Key)   // v0.20.0: the BlackBeast Order (DRAFT)   // v0.19.0: your name with the Sahrani court (Kingdom 2)
     smith: { last: 0, say: '', weapon: '' },   // v0.18.6: Brynjolf's gifts
     rescues: {},   // v0.15.1: S.rescues[id] = { state: 'active' | 'freed' | 'done', kills, negotiated, outcome, day }
     companions: { lumen: { show: true, distance: 'snug', talk: 'often' }, salt_knight: { show: true, distance: 'snug', talk: 'often' } },   // v0.14.5 Companions menu
@@ -2339,7 +2339,8 @@ export function lyceriaDuke() {   // all three lairs cleared: Duke or Duchess of
 // ---------- v0.20.0: the BlackBeast Order (data/order.json, DRAFT): a letter, a hall behind the spice market, bound stewards and servants, Black Magic status ----------
 export const OR = () => D.order || { plots: [], status: { titles: [] }, hires: {} };
 export const orderStatus = () => S?.order?.status || 0;
-export const orderTitle = () => [...(OR().status.titles || [])].reverse().find(([min]) => orderStatus() >= min)?.[1] || 'Clean ledger';
+export const orderBroken = () => !!S?.order?.broken;
+export const orderTitle = () => orderBroken() ? (OR().break?.brokenTitle || 'Ledger burner') : [...(OR().status.titles || [])].reverse().find(([min]) => orderStatus() >= min)?.[1] || 'Clean ledger';
 export const orderBound = () => (S?.crew || []).filter(c => c.bound);
 export function orderDawn() {   // the morning after you buy a house in Lyceria, a letter with the black beast seal is in your pack
   const O = OR(); if (!S.order) return;
@@ -2350,13 +2351,14 @@ export function orderDawn() {   // the morning after you buy a house in Lyceria,
   if (S.order.joined) for (const c of orderBound()) addXp('stewardship', O.dawnXp || 0);
 }
 export function orderJoin() {
-  if (S.order.joined || !S.flags.orderInvited) return false;
+  if (S.order.joined || !S.flags.orderInvited || S.order.broken) return false;
   S.order.joined = true; S.order.joinedDay = S.time.day; S.flags.orderJoined = true; logEvent('Joined the BlackBeast Order. No penalty: Black Magic status starts at ' + orderStatus());
   emit('order', {}); emit('rescue'); autosave(); return true;
 }
 export function orderWalk() { S.order.walked++; logEvent('Walked away from the BlackBeast Order for now'); autosave(); }
 export function orderHireWhy(kind) {
   const h = OR().hires[kind]; if (!h) return 'Unknown';
+  if (S.order.broken) return 'The Order is broken';
   if (!S.order.joined) return 'Join the Order first';
   if (S.crew.length >= D.staff.max) return 'full';
   if (S.gold < h.cost) return 'poor';
@@ -2404,7 +2406,7 @@ export const orderDisc = kind => kind !== 'goods' || !S?.order?.joined ? 0 : [..
 export const orderDaysWith = () => S?.order?.joined ? Math.max(0, S.time.day - (S.order.joinedDay || S.order.letter || S.time.day)) : 0;
 export const orderNextArt = () => (OR().arts || []).find(a => !S.magic.known.includes(a.spell)) || null;
 export function orderArtWhy(a) {
-  if (!a) return 'none'; if (!S.order.joined) return 'Join the Order first';
+  if (!a) return 'none'; if (S.order.broken) return 'The Order is broken and teaches no more'; if (!S.order.joined) return 'Join the Order first';
   const need = [];
   if (orderDaysWith() < a.days) need.push(`${a.days - orderDaysWith()} more day${a.days - orderDaysWith() === 1 ? '' : 's'} with the Order`);
   if (orderStatus() < a.status) need.push(`Black Magic status ${a.status} (yours is ${orderStatus()})`);
@@ -2429,8 +2431,48 @@ export function covenantBind(kind, cfg) {
   S.order.status += OR().covenant.status || 0; addXp('stewardship', 25); logEvent(`${name} bound to your service by the Black Covenant. Black Magic status ${orderStatus()}`); emit('crew'); autosave();
   return { ok: true, name };
 }
+// ---------- v0.21: Break the Order (data/order.json break, DRAFT). Optional: free your bound hands, take Nadia's Moon Key, burn the ledgers at night ----------
+export const BRK = () => OR().break || {};
+export const orderBreakOpen = () => !!S?.flags?.orderInvited && !S.order.broken;   // opens once the black seal letter has come
+export const orderBreakStage = () => S.order.broken ? 'done' : S.order.key ? 'key' : S.order.nadia ? 'met' : 'new';
+export function orderMeetNadia() { if (S.order.nadia || !orderBreakOpen()) return false; S.order.nadia = S.time.day; logEvent('Nadia Sahrani told you the BlackBeast Order can be broken'); emit('order', {}); autosave(); return true; }
+export function orderFree(id) {   // release one bound hand: the binding ends, Black Magic status drops, the person walks free
+  const i = S.crew.findIndex(c => c.id === id && c.bound); if (i < 0) return { ok: false };
+  const c = S.crew[i], B = BRK().statusDrop || {}, drop = c.creature ? (B.covenant ?? 3) : (B[c.kind] ?? 1);
+  leaveParty(c.npc); S.crew.splice(i, 1); S.order.status = Math.max(0, S.order.status - drop); S.order.freed = (S.order.freed || 0) + 1;
+  logEvent(`Freed ${c.name} from the Order. Black Magic status ${orderStatus()}`); emit('crew'); emit('order', {}); autosave();
+  return { ok: true, name: c.name, drop };
+}
+export const orderKeyWhy = () => !orderBreakOpen() ? 'closed' : !S.order.nadia ? 'Talk to Nadia first' : orderBound().length ? 'free' : '';
+export function orderGiveKey() { const why = orderKeyWhy(); if (why || S.order.key) return false; S.order.key = S.time.day; give(BRK().key, 1); logEvent('Nadia gave you a Moon Key'); emit('inv'); emit('order', {}); autosave(); return true; }
+export const orderBurnWhy = () => S.order.broken ? 'done' : !(S.inv[BRK().key] > 0) ? 'key' : !inHours(hourNow(), BRK().hours || [21, 5]) ? 'night' : '';
+export function orderBurn() {
+  const why = orderBurnWhy(); if (why) return { ok: false, why };
+  const B = BRK(), R = B.reward || {};
+  take(B.key, 1);
+  for (const c of [...orderBound()]) orderFree(c.id);   // the ledgers held every binding: they all end
+  S.order.broken = true; S.order.brokenDay = S.time.day; S.flags.orderBroken = true; S.order.status = Math.max(0, S.order.status - (B.statusDrop?.burn ?? 2));
+  if (R.gold) { S.gold += R.gold; S.stats.earned += R.gold; emit('gold'); }
+  if (R.lyceria) S.lyceria.standing += R.lyceria;
+  for (const [k, n] of Object.entries(R.items || {})) give(k, n);
+  logEvent(B.log); emit('order', { broken: true }); emit('rescue'); emit('inv'); checkDeeds(); autosave();
+  return { ok: true, reward: R };
+}
+// freed hands come back as ordinary staff: the Order's named people, at the normal hire price and wage, bound to nobody
+export function orderFreedPool() { const O = OR(), out = []; for (const [kind, h] of Object.entries(O.hires || {})) for (const name of h.names) if (!(S.order.hiredFree || []).includes(name) && !S.crew.some(c => c.name === name)) out.push({ name, kind }); return out; }
+export function orderFreedHire(name) {
+  if (!S.order.broken) return { ok: false, why: 'closed' };
+  const p = orderFreedPool().find(x => x.name === name); if (!p) return { ok: false, why: 'gone' };
+  if (S.crew.length >= D.staff.max) return { ok: false, why: 'full' };
+  const k = D.staff.kinds[p.kind]; if (!spend(k.hire)) return { ok: false, why: 'poor' };
+  (S.order.hiredFree ||= []).push(name);
+  S.crew.push({ id: 'c' + (S.stats.crewHired = (S.stats.crewHired || 0) + 1), cid: 'freed:' + name, name, kind: p.kind, assigned: null, day: S.time.day });
+  logEvent(`Hired ${name} (${k.label}), freed from the Order`); emit('crew'); autosave(); return { ok: true, name, label: k.label.toLowerCase() };
+}
 export function orderReaction(n) {   // a short line from people who notice your Black Magic status (flavor only; penalties stay low on purpose)
-  const O = OR(); if (!S?.order?.joined || orderStatus() < (O.reactionAt || 4) || !n?.role) return '';
+  const O = OR();
+  if (S?.order?.broken && n?.role) { for (const g of Object.values(O.break?.reactionsBroken || {})) if (new RegExp(g.role, 'i').test(n.role)) return g.lines[(S.time.day + n.id.length) % g.lines.length]; return ''; }   // v0.21: after the ledgers burn, people who care about oaths warm up
+  if (!S?.order?.joined || orderStatus() < (O.reactionAt || 4) || !n?.role) return '';
   for (const g of Object.values(O.reactions || {})) if (new RegExp(g.role, 'i').test(n.role)) return g.lines[(S.time.day + n.id.length) % g.lines.length];
   return '';
 }

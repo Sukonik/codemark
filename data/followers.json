@@ -1277,6 +1277,63 @@
      ]
     }
    }
+  },
+  {
+   "id": "nadia_sahrani",
+   "role": "advice",
+   "roleLabel": "Night Passage, quiet counsel",
+   "join": "Plain cloth, soft boots, an open door at night. I will walk with you.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "lyceria",
+     "text": "The lamps are bright and the stairs behind them are not. Watch who carries the trays."
+    },
+    {
+     "on": "night",
+     "text": "Night is my hour. The guards are tired and the servants are awake. Walk softly."
+    }
+   ],
+   "buffName": "Night Passage",
+   "buffText": "she knows the quiet ways and warns you of danger on the road",
+   "talk": {
+    "join": [
+     "A door is only locked if nobody remembers the key.",
+     "I learned the servants' stairs before I learned court manners. They were more honest.",
+     "The court looks at crests. I look at hands.",
+     "I give out indigo tokens. They are worth more than gold in the right house.",
+     "A quiet kindness outlasts a loud speech.",
+     "I was raised to be admired. I would rather be useful.",
+     "The Order was never hidden. Nobody wanted to look.",
+     "If you see a servant who flinches, do not stare. Just hold the door."
+    ],
+    "kinship": [
+     "You listened. Most people wait for their turn to talk.",
+     "I would trust you with a key. That is not a small thing from me.",
+     "You have good hands. I say that to very few.",
+     "A friend who asks nothing is a rare gift. Thank you."
+    ],
+    "romance": [
+     "Indigo is the color of the hour just before dawn. That is how you feel.",
+     "I do not say these things in the court. I will say them here.",
+     "You make the quiet hours feel full.",
+     "Stay. The night is long and the road can wait.",
+     "I count the nights you walk beside me, and I have stopped pretending not to.",
+     "If I go quiet, I am happy."
+    ],
+    "later": {
+     "any": [
+      "The lamps are bright. The stairs are brighter now.",
+      "Quiet is not the same as safe, but it is a start."
+     ],
+     "kinship": [
+      "A friend who asks nothing is a rare gift."
+     ],
+     "romance": [
+      "If I go quiet, I am happy."
+     ]
+    }
+   }
   }
  ],
  "dance": {

@@ -146,6 +146,7 @@ export class WorldScene extends Phaser.Scene {
     });
     this.applyAnnaOutfit();
     for (const n of this.npcs) { n.s.setDepth(n.s.y); }
+    this.placeOrderNpcs();
     // v0.12.7: weapons stay sheathed. Nothing floats beside people any more; a follower's weapon lives in their pack (Followers > Pack and trade).
     this.heroGen = 0; this.heroKey = this.buildHero();                                   // v0.12.4: the hero is a v6 paper-cut person too (the old sprite is the fallback)
     this.player = this.heroKey ? this.add.sprite(S.pos.x, S.pos.y, this.heroKey, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(D.sprites.size || 42, D.sprites.size || 42) : this.add.image(S.pos.x, S.pos.y, 'hero').setOrigin(0.5, 0.92);
@@ -1317,8 +1318,9 @@ export class WorldScene extends Phaser.Scene {
     if (n.id === G.AW().king?.npc && G.kingStage()) return this.kingTalk(n);   // v0.18.6: the secret, the gifts and the titles
     if (n.id === G.AW().drive?.npc) return this.haleTalk(n);
     if (n.id === G.AW().cossacks?.npc) return this.ilyaTalk(n);
+    if (n.id === G.BRK().npc && this.nadiaTalk(n)) return;   // v0.21: Break the Order
     if (n.id === G.OR().npcs?.matron) return this.orderTalk(n);
-    if (n.id === G.OR().npcs?.master && G.S.order?.joined) return this.varekTalk(n);
+    if (n.id === G.OR().npcs?.master && (G.S.order?.joined || G.orderBroken())) return this.varekTalk(n);
     if (n.id === G.OR().npcs?.guard) return this.guardTalk(n);
     if (n.id === G.LY().royal && G.lyDukeReady()) return dialog(this.awLines(n, G.LY().duke.lines.map(l => l.replace('{title}', G.LY().duke.titles[G.S.look?.gender === 'female' ? 'female' : 'male']))), () => { G.lyceriaDuke(); toast(`You are now ${G.dukeTitle()}`, 'gold big'); refreshHud(); });   // v0.19.0
     if (n.id === G.AW().smith?.npc && G.S.smith?.say) { const t = G.S.smith.say.replace(/^[^:]*: /, ''), w = G.S.smith.weapon; G.S.smith.say = ''; return dialog([[n.name, t]], () => { toast(`${w} forged for you`, 'gold big'); refreshHud(); }); }
@@ -1401,6 +1403,7 @@ export class WorldScene extends Phaser.Scene {
   }
   orderTalk(n) {                                                          // v0.20.0: Isadora Kael and the choice
     const O = G.OR(), M = O.matron, L = a => this.awLines(n, a), S = G.S;
+    if (G.orderBroken()) return dialog(L(O.break.after.matron));
     if (S.order.joined) return dialog(L(M.member));
     const first = !S.order.walked, pick = () => choose(n.name, M.ask, [{ id: 'yes', label: M.yes }, { id: 'no', label: M.no }], id => {
       if (id === 'no') { G.orderWalk(); return dialog(L(M.walked)); }
@@ -1410,6 +1413,7 @@ export class WorldScene extends Phaser.Scene {
   }
   varekTalk(n) {
     const O = G.OR(), V = O.master, L = a => this.awLines(n, a), H = O.hires;
+    if (G.orderBroken()) return dialog(L(O.break.after.master));
     const menu = () => choose(n.name, `${V.ask} Status: ${G.orderStatus()} (${G.orderTitle()}).`, [{ id: 'steward', label: `${V.steward} (${H.steward.cost} gold)` }, { id: 'servant', label: `${V.servant} (${H.servant.cost} gold)` }, { id: 'arts', label: 'Ask about the old arts' }, { id: 'none', label: V.none }], id => {
       if (id === 'none') return; if (id === 'arts') return this.varekArts(n, menu);
       const r = G.orderHire(id); if (!r.ok) return dialog(L([r.why === 'full' ? V.full : V.poor]), menu);
@@ -1427,7 +1431,49 @@ export class WorldScene extends Phaser.Scene {
       toast(`Learned ${r.name}. Find it in Menu > Magic.`, 'gold big'); refreshHud(); dialog(L([art.done]), back);
     }, () => back(), 'Learn it', 'Not now'));
   }
-  guardTalk(n) { const O = G.OR(); dialog(this.awLines(n, G.S.flags.orderInvited ? O.guardInvited : O.guardLines)); }
+  guardTalk(n) {
+    const O = G.OR(), B = O.break, L = a => this.awLines(n, a);
+    if (G.orderBroken()) return dialog(L(B.after.guard));
+    if (G.S.inv[B.key] > 0) {   // v0.21: Nadia's Moon Key: Elodie stands aside, at night
+      if (G.orderBurnWhy() === 'night') return dialog(L(B.guardDay));
+      return dialog(L(B.guardNight), () => choose(n.name, B.burnAsk, [{ id: 'yes', label: B.burnYes }, { id: 'no', label: B.burnNo }], id => {
+        if (id === 'no') return dialog(L([B.burnNoLine]));
+        const r = G.orderBurn(); if (!r.ok) return;
+        dialog(L(B.scene), () => { toast(B.toast, 'gold big'); toast(`Reward: ${r.reward.gold} gold, Sahrani court standing +${r.reward.lyceria}, Nadia's Indigo Token`, 'gold'); this.placeOrderNpcs(); refreshHud(); });
+      }));
+    }
+    dialog(L(G.S.flags.orderInvited ? O.guardInvited : O.guardLines));
+  }
+  nadiaTalk(n) {   // v0.21: the ally. Returns false when she has nothing quest-related to say, so her ordinary lines and follower talk still work
+    const B = G.BRK(), L = a => this.awLines(n, a), st = G.orderBreakStage();
+    if (st === 'done') {
+      const pool = G.orderFreedPool(), H = B.freedHire;
+      dialog(L(B.after.nadia), () => {
+        if (!pool.length) return dialog(L([H.none]));
+        const next = [...new Set(pool.map(p => p.kind))].map(k => pool.find(p => p.kind === k));   // the next steward and the next servant: two clear choices
+        choose(n.name, H.ask, [...next.map(p => ({ id: p.name, label: `${p.name}, ${p.kind} (${G.D.staff.kinds[p.kind].hire} gold)` })), { id: '', label: 'Not now' }], id => {
+          if (!id) return; const r = G.orderFreedHire(id);
+          if (!r.ok) return dialog(L([r.why === 'full' ? H.full : H.poor]));
+          toast(`${r.name} joins you`, 'gold big'); refreshHud(); dialog(L([H.bought.replace('{name}', r.name).replace('{label}', r.label)]));
+        });
+      }); return true;
+    }
+    if (st === 'new') { if (!G.orderBreakOpen()) return false; G.orderMeetNadia(); dialog(L(B.intro)); return true; }
+    if (st === 'key') { dialog(L(B.keyHave)); return true; }
+    // st === 'met': free your bound hands, then take the key
+    const bound = G.orderBound();
+    const give = () => { if (G.orderGiveKey()) { toast('Nadia gave you a Moon Key', 'gold big'); refreshHud(); dialog(L(B.keyLines)); } };
+    if (!bound.length) return dialog(L([B.freeNone]), give), true;
+    const menu = () => { const left = G.orderBound(); if (!left.length) return give(); choose(n.name, B.freeAsk, [...left.map(c => ({ id: c.id, label: B.freeOne.replace('{name}', c.name) })), { id: '', label: B.freeSkip }], id => {
+      if (!id) return dialog(L([B.again[0]]));
+      const r = G.orderFree(id); if (!r.ok) return; refreshHud(); dialog([[n.name, B.free.replace('{name}', r.name).replace('{n}', r.drop)]], menu);
+    }); };
+    menu(); return true;
+  }
+  placeOrderNpcs() {   // v0.21: once the ledgers burn, Isadora and Varek leave Lyceria for Kingsreach
+    if (!G.orderBroken()) return;
+    for (const [id, [x, y]] of Object.entries(G.BRK().relocate || {})) { const m = this.npcs?.find(q => q.id === id); if (!m) continue; m.x = x; m.y = y; m.s.setPosition(x * T + 16, y * T + 28); m.s.setDepth(m.s.y); }
+  }
   awLines(n, arr) { return arr.map(l => { l = G.fillName(l).replace('{title}', G.dukeTitle() || ''); const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; }); }
   ilyaTalk(n) {                                                           // v0.18.8: peace with the cossacks, for a price
     const C = G.AW().cossacks, L = a => this.awLines(n, a);

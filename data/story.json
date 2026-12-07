@@ -109,6 +109,14 @@
     "flag": "snagwoodCleared"
    },
    "recap": "A forward camp of Goober Goblins in a thicket southwest of Emberwell was harassing the trade lanes between Teahaven, Emberwell and Cairn. You cleared it and the carts are rolling again. The goobers say a far bigger clan waits deep in the Gloomwild. All lore is DRAFT."
+  },
+  {
+   "id": "break_order",
+   "title": "Break the Order",
+   "when": {
+    "flag": "orderBroken"
+   },
+   "recap": "With Nadia Sahrani's Moon Key you burned the BlackBeast Order's ledgers at night. Every binding ended. Isadora Kael and Varek Sorn left for Kingsreach in Aldermark, and the Order is small now. Freed hands can be hired back at an honest wage. All lore is DRAFT."
   }
  ],
  "voices": {
