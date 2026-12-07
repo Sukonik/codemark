@@ -1,5 +1,5 @@
 {
- "_note": "DRAFT. v0.20.0 The BlackBeast Order (Lyceria). Lore from docs/lore/world.md; every line, price and number here is proposed (DRAFT) until Nate reviews it. Names of hires are proposed.",
+ "_note": "DRAFT. v0.20.0 The BlackBeast Order (Lyceria); v0.20.2 adds the Black Magic arts, status reactions and stronger bound servants. Lore from docs/lore/world.md; every line, price and number is proposed (DRAFT) until Nate reviews it.",
  "plots": [
   "ly_lamplight_townhouse",
   "ly_saffron_court",
@@ -121,5 +121,110 @@
    "Varek Sorn: There are three arts the Order teaches, and I teach them in order. Shadow Tether first. It comes with time, and with a longer record than you have today.",
    "Varek Sorn: The older arts need a longer partnership than a few hires. Come back when the Order has more of your name."
   ]
+ },
+ "arts": [
+  {
+   "spell": "black.tether",
+   "days": 3,
+   "status": 1,
+   "gold": 150,
+   "intro": [
+    "Varek Sorn: Shadow Tether first. It roots a foe where it stands for a few seconds. It is the gentlest of our arts and the easiest to forgive.",
+    "Varek Sorn: A hundred and fifty gold, and one more mark on your name. That is the price of every art I teach."
+   ],
+   "done": "Varek Sorn: There. Your shadow knows how to hold things now. Do not practice on friends."
+  },
+  {
+   "spell": "black.hollow",
+   "days": 10,
+   "status": 3,
+   "gold": 400,
+   "intro": [
+    "Varek Sorn: Hollow Command. For a short while, a foe forgets whose side it is on and fights for you.",
+    "Varek Sorn: It will not work on the great things, only on the ordinary kind. Four hundred gold."
+   ],
+   "done": "Varek Sorn: Remember, it is borrowed loyalty. It always goes home."
+  },
+  {
+   "spell": "black.covenant",
+   "days": 20,
+   "status": 6,
+   "gold": 900,
+   "intro": [
+    "Varek Sorn: Black Covenant. If the foe you mark falls while the mark holds, it does not stay fallen. It stays with you, as a servant.",
+    "Varek Sorn: Nine hundred gold. This is the art the Order is built on. Think before you ask me for it."
+   ],
+   "done": "Varek Sorn: It is done. You now hold the oldest contract we have. Use it kindly, or at least sparingly."
+  }
+ ],
+ "artsLines": {
+  "wait": "Varek Sorn: The older arts come to those the Order knows well. {need}",
+  "none": "Varek Sorn: You have learned all three of the old arts. There is nothing left I can teach you, only more I can ask of you.",
+  "poor": "Varek Sorn: That is more gold than you carry.",
+  "ask": "Learn {name} for {gold} gold?"
+ },
+ "covenant": {
+  "status": 3,
+  "skip": [
+   "dboss",
+   "rescue",
+   "neutral",
+   "guaranteed"
+  ],
+  "bound": "Bound by the Black Covenant: {name} now serves you."
+ },
+ "boundBoost": 1.5,
+ "disc": {
+  "goods": [
+   [
+    4,
+    0.02
+   ],
+   [
+    9,
+    0.03
+   ]
+  ]
+ },
+ "reactionAt": 4,
+ "reactions": {
+  "royal": {
+   "role": "king|queen|princess|prince|royal",
+   "lines": [
+    "A cool glance. The court has heard you keep company with a certain hall. It says nothing, and says it clearly.",
+    "Polite, with a little frost on it. Royalty does not forget a black beast seal."
+   ]
+  },
+  "knight": {
+   "role": "knight|oath|captain",
+   "lines": [
+    "A knight's eyes drop to your hands and then away. Oaths are about protection, and the Order's are not.",
+    "A stiff nod. A kind gift or a good deed would soften it, and everyone here knows it."
+   ]
+  },
+  "mage": {
+   "role": "mage|scholar|lecturer|academy|archivist",
+   "lines": [
+    "The academies are wary of binding magic. Still, there is a curious spark in the way they look at you.",
+    "A scholar's tone: disapproving, and also, quietly, very interested in how you did it."
+   ]
+  },
+  "noble": {
+   "role": "baron|baroness|lord|lady|duke|duchess|noble|house",
+   "lines": [
+    "Oh, warmer today. Several of the old houses are not so fussy about whom they speak to.",
+    "A knowing smile. Some doors open easier when you carry the seal."
+   ]
+  },
+  "guild": {
+   "role": "merchant|trader|guildmaster|guild master|exchange",
+   "lines": [
+    "A merchant does not care where your coin has been. They may even shave a little off the price."
+   ]
+  }
+ },
+ "hallBook": {
+  "title": "The Old Arts",
+  "blurb": "Varek Sorn teaches three arts of the Order, in order, as the Order comes to know you."
  }
 }

@@ -560,6 +560,7 @@ export class WorldScene extends Phaser.Scene {
         sl.burn.next = time + 600; sl.burn.n--; this.float(sl.x, sl.y - 36, '🔥', '#ff9a4a'); this.hurtSlime(sl, sl.burn.dmg); if (sl.burn.n <= 0) sl.burn = null;
         if (sl.hp <= 0) continue;
       }
+      if (sl.turnedUntil) { if (time < sl.turnedUntil) { this.turnedTick(sl, time, dt, d); continue; } sl.turnedUntil = 0; sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); }   // v0.20.2: Hollow Command wears off
       const stunned = time < sl.stunUntil, calm = G.nowMin() < (sl.calmUntil || 0) || (cfg.jungle && cfg.tier === 'common' && G.songBuff('calmJungle') > 0), slow = time < (sl.slowUntil || 0) ? 0.4 : 1;
       if (cfg.sea) { if (this.seaMob(sl, i, dt, time, delta, d, stunned, calm)) continue; else continue; }
       if (sl.shock && time >= sl.shock.next) { sl.shock.next = time + sl.shock.every; sl.shock.n--; this.float(sl.x, sl.y - 36, '⚡', '#ffe46a'); this.hurtSlime(sl, sl.shock.dmg); if (sl.shock.n <= 0) sl.shock = null; if (sl.hp <= 0) continue; }
@@ -613,6 +614,15 @@ export class WorldScene extends Phaser.Scene {
       if (!stunned && !sl.leaving && !calm && time >= (sl.spookUntil || 0) && d < (cfg.big ? 40 : sl.kind === 'troll' ? 30 : 22) && time - sl.hitAt > (cfg.hitMs || 1300)) { sl.hitAt = time; this.hitPlayer(sl, cfg); }
     }
     this.updateDrop(time);
+  }
+  turnedTick(sl, time, dt, d) {   // v0.20.2: a hollowed foe hunts its own kind for you, or keeps close
+    const cfg = sl.cfg; let tgt = null, bd = 260;
+    for (const o of this.slimes) { if (o === sl || o.hp <= 0 || (o.turnedUntil || 0) > time || o.cfg.neutral || o.cfg.dboss) continue; const od = Math.hypot(o.x - sl.x, o.y - sl.y); if (od < bd) { bd = od; tgt = o; } }
+    let vx = 0, vy = 0;
+    if (tgt) { vx = (tgt.x - sl.x) / bd; vy = (tgt.y - sl.y) / bd; if (bd < 26 && time - sl.hitAt > (cfg.hitMs || 1300)) { sl.hitAt = time; tgt.by = null; this.hurtSlime(tgt, Math.max(1, cfg.damage), 0, 0, 'other'); this.float(sl.x, sl.y - 40, 'bites', '#b28cff'); } }
+    else if (d > 70) { vx = (G.S.pos.x - sl.x) / d; vy = (G.S.pos.y - sl.y) / d; }
+    if (bd > 20 && (vx || vy)) this.moveBody(sl, vx * cfg.speed * dt, vy * cfg.speed * dt);
+    sl.s.setPosition(sl.x, sl.y).setDepth(sl.y); sl.s.setTint(0xb28cff);
   }
   // One monster hit on you: bracing, blocking, your boat's hull and thorns all apply. A knockout wakes you where you last slept.
   hitPlayer(sl, cfg) {
@@ -972,6 +982,7 @@ export class WorldScene extends Phaser.Scene {
       const i = this.slimes.indexOf(sl); if (i >= 0) this.slimes.splice(i, 1);
       this.tweens.killTweensOf(sl.s);
       this.tweens.add({ targets: sl.s, alpha: 0, scaleY: 0.2, duration: 220, onComplete: () => sl.s.destroy() });
+      if (sl.covenant && this.time.now < sl.covenant) { const cv = G.covenantBind(sl.kind, sl.cfg); if (cv.ok) { toast(G.OR().covenant.bound.replace('{name}', cv.name), 'gold big'); } }   // v0.20.2: the Black Covenant
       G.noteMob(sl.kind, 'kills'); G.countWeaponKill(sl.by); if (sl.sp?.rescue) { G.rescueKill(sl.sp.rescue); if (G.rescueState(sl.sp.rescue)?.state === 'active' && !G.captorsLeft(sl.sp.rescue)) toast('The captors are down. Go and free the hostage.', 'gold big'); }
       if (sl.pilfered) { S.gold += sl.pilfered; this.float(sl.x, sl.y - 58, `+${sl.pilfered} gold back`, '#ffd36a'); }
       if (sl.sp?.respawnMin) sl.sp.coolUntil = G.nowMin() + sl.sp.respawnMin;
@@ -1014,7 +1025,27 @@ export class WorldScene extends Phaser.Scene {
     if (!r.ok) return r;
     const S = G.S, sp = r.spell;
     const refund = () => { S.mana = Math.min(G.D.magic.mana.max, S.mana + sp.mana); S.magic.cooldownUntil[id] = 0; refreshMana(); };
-    const nearest = range => { let best = null, bd = range; for (const m of this.slimes) { if (m.hp <= 0 || m.cfg.neutral && !m.provoked) continue; const d = Math.hypot(m.x - S.pos.x, m.y - S.pos.y); if (d < bd) { bd = d; best = m; } } return best; };
+    const nearest = range => { let best = null, bd = range; for (const m of this.slimes) { if (m.hp <= 0 || m.cfg.neutral && !m.provoked || time0(m)) continue; const d = Math.hypot(m.x - S.pos.x, m.y - S.pos.y); if (d < bd) { bd = d; best = m; } } return best; };
+    const time0 = m => (m.turnedUntil || 0) > this.time.now;   // v0.20.2: a foe fighting for you is not a target
+    if (sp.tether || sp.hollow || sp.covenant) {   // v0.20.2: Black Magic of the BlackBeast Order
+      const cfg = sp.tether || sp.hollow || sp.covenant, t = nearest(cfg.range);
+      if (!t) { refund(); return { ok: false, lines: ['No foe in range.'] }; }
+      const ring = this.add.circle(t.x, t.y - 8, 8, 0x6a4a8a, 0.4).setStrokeStyle(3, 0xb28cff).setDepth(7000); this.tweens.add({ targets: ring, radius: 36, alpha: 0, duration: 520, onComplete: () => ring.destroy() });
+      const dark = 0xb28cff, now = this.time.now;
+      if (sp.tether) {
+        if (t.cfg.dboss) { refund(); return { ok: false, lines: ['The great ones slip the tether.'] }; }
+        t.stunUntil = now + cfg.secs * 1000; this.float(t.x, t.y - 52, 'tethered', '#b28cff'); G.logEvent(`Cast ${sp.name}`); refreshMana();
+        return { ...r, lines: [...r.lines, `The foe is rooted for ${cfg.secs} seconds.`] };
+      }
+      if (sp.hollow) {
+        if (t.cfg.dboss || t.cfg.big || t.cfg.guaranteed) { refund(); return { ok: false, lines: ['Great beasts ignore Hollow Command.'] }; }
+        t.turnedUntil = now + cfg.secs * 1000; t.s.setTint(dark); this.float(t.x, t.y - 52, 'hollowed', '#b28cff'); G.logEvent(`Cast ${sp.name}`); refreshMana();
+        return { ...r, lines: [...r.lines, `The foe fights for you for ${cfg.secs} seconds.`] };
+      }
+      const why = G.covenantWhy(t.cfg); if (why) { refund(); return { ok: false, lines: [why] }; }
+      t.covenant = now + cfg.secs * 1000; t.s.setTint(dark); this.float(t.x, t.y - 52, 'marked', '#b28cff'); G.logEvent(`Cast ${sp.name}`); refreshMana();
+      return { ...r, lines: [...r.lines, `The mark holds for ${cfg.secs} seconds. If the foe falls, it is bound to you.`] };
+    }
     if (sp.shot) {   // Ice Shot: a shard flies at the nearest foe; it hurts and may freeze
       const t = nearest(sp.shot.range); if (!t) { refund(); return { ok: false, lines: ['No foe in range.'] }; }
       const c = this.add.circle(S.pos.x, S.pos.y - 14, 5, 0xbfe9ff).setStrokeStyle(2, 0xffffff).setDepth(7000);
@@ -1287,7 +1318,8 @@ export class WorldScene extends Phaser.Scene {
     if (inv && G.invested(inv.id)) return dialog([[n.name, inv.later]]);
     if (inv && !n.pitched) { n.pitched = true; return dialog(inv.pitch.map(l => [n.name, l]), () => openInvest(inv.id)); }
     n.i = ((n.i ?? -1) + 1) % n.lines.length;
-    dialog([[n.name, n.lines[n.i]]], () => { if (n.id === 'bram' && !G.S.owns.brewery) openBrewery(); else if (inv) openInvest(inv.id); });
+    const rx = G.orderReaction(n);   // v0.20.2: people who notice your Black Magic status
+    dialog([[n.name, n.lines[n.i]], ...(rx ? [[n.name, rx]] : [])], () => { if (n.id === 'bram' && !G.S.owns.brewery) openBrewery(); else if (inv) openInvest(inv.id); });
   }
 
   nissaWedding(n) {                                                       // v0.16.6: she proposes once the mansion is yours
@@ -1355,11 +1387,21 @@ export class WorldScene extends Phaser.Scene {
   varekTalk(n) {
     const O = G.OR(), V = O.master, L = a => this.awLines(n, a), H = O.hires;
     const menu = () => choose(n.name, `${V.ask} Status: ${G.orderStatus()} (${G.orderTitle()}).`, [{ id: 'steward', label: `${V.steward} (${H.steward.cost} gold)` }, { id: 'servant', label: `${V.servant} (${H.servant.cost} gold)` }, { id: 'arts', label: 'Ask about the old arts' }, { id: 'none', label: V.none }], id => {
-      if (id === 'none') return; if (id === 'arts') return dialog(L(V.tiers), menu);
+      if (id === 'none') return; if (id === 'arts') return this.varekArts(n, menu);
       const r = G.orderHire(id); if (!r.ok) return dialog(L([r.why === 'full' ? V.full : V.poor]), menu);
       toast(`${r.name} joins you (${r.label})`, 'gold big'); refreshHud(); dialog(L([V.bought]), menu);
     });
     dialog(L(V.intro), menu);
+  }
+  varekArts(n, back) {   // v0.20.2: the three old arts, one at a time
+    const O = G.OR(), A = O.artsLines, L = a => this.awLines(n, a), art = G.orderNextArt();
+    if (!art) return dialog(L([A.none]), back);
+    const why = G.orderArtWhy(art), nm = G.spell(art.spell).name;
+    if (why && why !== 'poor') return dialog(L([A.wait.replace('{need}', 'For ' + nm + ' you need ' + why + '.')]), back);
+    dialog(L(art.intro), () => ask(n.name, A.ask.replace('{name}', nm).replace('{gold}', art.gold), () => {
+      const r = G.orderTeach(); if (!r.ok) return dialog(L([r.why === 'poor' ? A.poor : A.wait.replace('{need}', r.why || '')]), back);
+      toast(`Learned ${r.name}. Find it in Menu > Magic.`, 'gold big'); refreshHud(); dialog(L([art.done]), back);
+    }, () => back(), 'Learn it', 'Not now'));
   }
   guardTalk(n) { const O = G.OR(); dialog(this.awLines(n, G.S.flags.orderInvited ? O.guardInvited : O.guardLines)); }
   awLines(n, arr) { return arr.map(l => { l = G.fillName(l).replace('{title}', G.dukeTitle() || ''); const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; }); }

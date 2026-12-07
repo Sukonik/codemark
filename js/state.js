@@ -102,7 +102,7 @@ function defaults() {
     emancipation: { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 },   // v0.15.2: freed people, those sent to safety, and your name with Aldermark's nobles (k1), Lyceria (k2) and townsfolk
     anna: { bonus: false, state: '', paid: false, mansion: false, gift4k: false, title: '', royal: false, outfit: 'annastasia' },   // v0.18.6: Annastasia Valcrest and King Aldric's gifts
     lyceria: { standing: 0, cleared: {}, duke: false },
-    order: { pending: false, letter: 0, joined: false, walked: 0, status: 0, hired: 0 },   // v0.20.0: the BlackBeast Order (DRAFT)   // v0.19.0: your name with the Sahrani court (Kingdom 2)
+    order: { pending: false, letter: 0, joined: false, joinedDay: 0, walked: 0, status: 0, hired: 0, bound: 0 },   // v0.20.0: the BlackBeast Order (DRAFT)   // v0.19.0: your name with the Sahrani court (Kingdom 2)
     smith: { last: 0, say: '', weapon: '' },   // v0.18.6: Brynjolf's gifts
     rescues: {},   // v0.15.1: S.rescues[id] = { state: 'active' | 'freed' | 'done', kills, negotiated, outcome, day }
     companions: { lumen: { show: true, distance: 'snug', talk: 'often' }, salt_knight: { show: true, distance: 'snug', talk: 'often' } },   // v0.14.5 Companions menu
@@ -1303,8 +1303,9 @@ function staffDawn() {
   for (const c of S.crew) {
     if (c.kind !== 'servant' || c.assigned || !c.task || c.task === 'rest') continue;
     const t = staffTask(c.task); if (!t) continue;
-    if (t.gold) { S.gold += t.gold; S.stats.earned += t.gold; out.push(`${t.gold} gold`); }
-    for (const [k, n] of Object.entries(t.give || {})) { give(k, n); out.push(`${n} ${item(k)?.name || k}`); }
+    const mult = c.bound ? D.order?.boundBoost || 1 : 1;   // v0.20.2: bound servants work harder
+    if (t.gold) { const g = Math.ceil(t.gold * mult); S.gold += g; S.stats.earned += g; out.push(`${g} gold`); }
+    for (const [k, n0] of Object.entries(t.give || {})) { const n = Math.ceil(n0 * mult); give(k, n); out.push(`${n} ${item(k)?.name || k}`); }
   }
   if (out.length) { logEvent(`Your servants brought in ${out.join(', ')}`); emit('gold'); emit('inv'); emit('crew'); }
 }
@@ -2230,7 +2231,7 @@ export function grantPlot(id) {   // a plot that is a gift or a prize: the bandi
   logEvent(`${def.name} is yours`); emit('land'); checkDeeds(); autosave(); return true;
 }
 // price helpers: Annastasia's name and a royal title both take a little off
-export const annaDisc = kind => { const A = AW(), a = S?.anna || {}; return Math.min(0.5, (a.bonus ? A.discount?.[kind] || 0 : 0) + (a.royal ? A.king?.royalBonus?.[kind] || 0 : 0) + (S?.lyceria?.duke ? LY().duke?.bonus?.[kind] || 0 : 0)); };
+export const annaDisc = kind => { const A = AW(), a = S?.anna || {}; return Math.min(0.5, (a.bonus ? A.discount?.[kind] || 0 : 0) + (a.royal ? A.king?.royalBonus?.[kind] || 0 : 0) + (S?.lyceria?.duke ? LY().duke?.bonus?.[kind] || 0 : 0) + orderDisc(kind)); };
 export const deal = (price, kind = 'goods') => Math.max(1, Math.round(price * (1 - annaDisc(kind))));
 // farming: water a bed to grow it a day closer; Bloom (from Jon's thumb drive) waters every bed at once
 export function waterBed(plot, i) {
@@ -2345,7 +2346,7 @@ export function orderDawn() {   // the morning after you buy a house in Lyceria,
 }
 export function orderJoin() {
   if (S.order.joined || !S.flags.orderInvited) return false;
-  S.order.joined = true; S.flags.orderJoined = true; logEvent('Joined the BlackBeast Order. No penalty: Black Magic status starts at ' + orderStatus());
+  S.order.joined = true; S.order.joinedDay = S.time.day; S.flags.orderJoined = true; logEvent('Joined the BlackBeast Order. No penalty: Black Magic status starts at ' + orderStatus());
   emit('order', {}); emit('rescue'); autosave(); return true;
 }
 export function orderWalk() { S.order.walked++; logEvent('Walked away from the BlackBeast Order for now'); autosave(); }
@@ -2391,4 +2392,40 @@ export function bizReports() {
   for (const [id, p] of Object.entries(S.land.plots)) { const inc = p.done ? blueprint(p.bp)?.income || 0 : 0; if (inc) out.push({ id: 'stall:' + id, kind: 'stall', name: `${blueprint(p.bp).name} (${plotDef(id)?.name || id})`, daily: inc, last: last('stall:' + id), avg: avg('stall:' + id) }); }
   for (const i of investments()) if (S.invest?.[i.id]) out.push({ id: 'invest:' + i.id, kind: 'investment', name: i.name, daily: i.daily, last: last('invest:' + i.id), avg: avg('invest:' + i.id) });
   return out;
+}
+
+// ---------- v0.20.2: Black Magic, status reactions (data/order.json, DRAFT) ----------
+export const orderDisc = kind => kind !== 'goods' || !S?.order?.joined ? 0 : [...(OR().disc?.goods || [])].reverse().find(([min]) => orderStatus() >= min)?.[1] || 0;   // merchants are not fussy about where your coin has been
+export const orderDaysWith = () => S?.order?.joined ? Math.max(0, S.time.day - (S.order.joinedDay || S.order.letter || S.time.day)) : 0;
+export const orderNextArt = () => (OR().arts || []).find(a => !S.magic.known.includes(a.spell)) || null;
+export function orderArtWhy(a) {
+  if (!a) return 'none'; if (!S.order.joined) return 'Join the Order first';
+  const need = [];
+  if (orderDaysWith() < a.days) need.push(`${a.days - orderDaysWith()} more day${a.days - orderDaysWith() === 1 ? '' : 's'} with the Order`);
+  if (orderStatus() < a.status) need.push(`Black Magic status ${a.status} (yours is ${orderStatus()})`);
+  if (need.length) return need.join(' and ');
+  return S.gold < a.gold ? 'poor' : '';
+}
+export function orderTeach() {
+  const a = orderNextArt(), why = orderArtWhy(a); if (why) return { ok: false, why };
+  S.gold -= a.gold; if (!S.magic.entries.includes(a.spell)) S.magic.entries.push(a.spell); const r = learnSpell(a.spell);
+  S.order.status += 1; logEvent(`The Order taught ${spell(a.spell).name}. Black Magic status ${orderStatus()}`); emit('gold'); autosave();
+  return { ok: r === 'ok' || r === 'known', art: a, name: spell(a.spell).name };
+}
+export function covenantWhy(cfg) {   // can this foe be bound by the Black Covenant?
+  if ((OR().covenant?.skip || []).some(k => cfg?.[k])) return 'The Covenant will not take that one.';
+  if (S.crew.length >= D.staff.max) return 'Your staff is full.';
+  return '';
+}
+export function covenantBind(kind, cfg) {
+  const why = covenantWhy(cfg); if (why) return { ok: false, why };
+  const base = enemyDef(kind)?.name || kind, n = (S.order.bound = (S.order.bound || 0) + 1), name = `Bound ${base} ${n}`;
+  S.crew.push({ id: 'c' + (S.stats.crewHired = (S.stats.crewHired || 0) + 1), cid: 'covenant:' + n, name, kind: 'servant', bound: true, creature: kind, assigned: null, task: 'rest', day: S.time.day, trust: EM().trust?.start ?? 10, days: 0 });
+  S.order.status += OR().covenant.status || 0; addXp('stewardship', 25); logEvent(`${name} bound to your service by the Black Covenant. Black Magic status ${orderStatus()}`); emit('crew'); autosave();
+  return { ok: true, name };
+}
+export function orderReaction(n) {   // a short line from people who notice your Black Magic status (flavor only; penalties stay low on purpose)
+  const O = OR(); if (!S?.order?.joined || orderStatus() < (O.reactionAt || 4) || !n?.role) return '';
+  for (const g of Object.values(O.reactions || {})) if (new RegExp(g.role, 'i').test(n.role)) return g.lines[(S.time.day + n.id.length) % g.lines.length];
+  return '';
 }
