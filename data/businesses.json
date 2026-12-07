@@ -2282,6 +2282,101 @@
    "buys": [],
    "sells": [],
    "boatyard": true
+  },
+  "hawk_eyrie": {
+   "keeper": "Elder Tahira Vane (DRAFT)",
+   "greeting": "Welcome to Hawkfall, traveler. Sit, if you can sit still. We keep a perch board for guests.",
+   "buys": [],
+   "sells": [],
+   "beast": "hawkfall",
+   "proposed": true
+  },
+  "hawk_feather": {
+   "keeper": "Dalia Pennywing (DRAFT)",
+   "greeting": "Feathers, strings, and a fair price for both.",
+   "buys": [
+    "feather",
+    "hide",
+    "fur",
+    "venison",
+    "rabbit_pelt",
+    "fox_pelt",
+    "mink_pelt"
+   ],
+   "sells": [],
+   "beast": "hawkfall",
+   "proposed": true
+  },
+  "hawk_updraft": {
+   "keeper": "Marek Ashwing (DRAFT)",
+   "greeting": "The Updraft. Soup first, questions later.",
+   "buys": [
+    "honey",
+    "logs",
+    "gel",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
+   ],
+   "sells": [
+    {
+     "id": "wi_cider",
+     "name": "Mug of cider",
+     "price": 4,
+     "give": {
+      "cider": 1
+     }
+    },
+    {
+     "id": "wi_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "wi_stew",
+     "name": "Orchard stew (full heal)",
+     "price": 10,
+     "heal": 999
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot by the hearth",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A quiet room",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    },
+    {
+     "id": "bath",
+     "name": "The cider-barrel bath",
+     "kind": "bath",
+     "fee": 8,
+     "blurb": "A long soak. Restores your mana."
+    }
+   ],
+   "proposed": true,
+   "beast": "hawkfall"
   }
  },
  "investments": [

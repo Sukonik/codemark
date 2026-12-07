@@ -1258,6 +1258,7 @@ export function openShop(kind) {
   if (cfg.vehicles) return openVehicleShop(kind);
   if (cfg.boatyard) return openBoathouse(kind);
   const b = G.D.world.buildings.find(x => x.id === kind);
+  if (cfg.beast && G.bfGreet(cfg.beast)) toast(`${G.bfTown(cfg.beast).elder} writes your name on the perch board`, 'good');
   if (kind === 'th_pagoda' && G.thGreet()) toast('The Elder writes your name in the ledger', 'good');
   openSheet(b.name, [{
     id: 'shop', label: 'Trade',
@@ -1275,7 +1276,7 @@ export function openShop(kind) {
     bind: body => body.onclick = e => {
       const s = e.target.closest('[data-sell]'), bb = e.target.closest('[data-buy]'), of = e.target.closest('[data-offer]');
       if (of && G.buyOffer(kind, of.dataset.offer)) { toast(`Bought ${G.item(of.dataset.offer).name}`, 'good'); refreshHud(); renderSheet(); }
-      if (s) { const id = s.dataset.sell, n = s.dataset.n === 'all' ? G.S.inv[id] : 1; const g = G.sell(id, n, kind); if (g) { toast(`+${g} gold`, 'gold'); if (cfg.teahaven || cfg.perk) renderSheet(); } G.checkDeeds(); }
+      if (s) { const id = s.dataset.sell, n = s.dataset.n === 'all' ? G.S.inv[id] : 1; const g = G.sell(id, n, kind); if (g) { toast(`+${g} gold`, 'gold'); if (cfg.teahaven || cfg.perk || cfg.beast) renderSheet(); } G.checkDeeds(); }
       if (bb) {
         const o = cfg.sells.find(x => x.id === bb.dataset.buy);
         if (!G.thStandWhy(o) && G.spend(G.deal(o.price))) {
@@ -1285,7 +1286,7 @@ export function openShop(kind) {
         }
       }
     },
-  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab(kind)] : []), ...(cfg.teaRumors ? [teaRumorsTab()] : []), ...(cfg.legends ? [legendsTab()] : []), ...(cfg.contracts ? [contractsTab()] : []), ...(cfg.teahaven ? [standingTab()] : []), ...(G.RS().boards.includes(kind) ? [boardTab(kind)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab(kind)] : []), ...(cfg.teaRumors ? [teaRumorsTab()] : []), ...(cfg.legends ? [legendsTab()] : []), ...(cfg.contracts ? [contractsTab()] : []), ...(cfg.teahaven ? [standingTab()] : []), ...(cfg.beast ? [bfTab(cfg.beast)] : []), ...(G.RS().boards.includes(kind) ? [boardTab(kind)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
 }
 // A blacksmith: every guild weapon for coin, and a note on which guild it belongs to.
 export function openForge(id) {
@@ -1888,6 +1889,12 @@ function legendsTab() {
 function contractsTab() {
   return { id: 'contracts', label: 'Contracts', render: () => `<p>Guild contracts. Honest goods, paid on delivery. Each one can be filled again after ${G.TH().contractDays} days.</p><ul class="list">${G.TH().contracts.map(c => { const why = G.thContractWhy(c); return `<li class="row"><span class="grow"><b>${esc(c.n + ' ' + G.item(c.item).name)}</b><small>${esc(c.text)} Pays ${c.gold} gold and ${c.stand} standing.${why ? ' · ' + esc(why) : ''}</small></span><button data-deliver="${c.id}" ${why ? 'disabled' : ''}>Deliver</button></li>`; }).join('')}</ul>`,
     bind: body => body.onclick = e => { const b = e.target.closest('[data-deliver]'); if (b && G.thDeliver(b.dataset.deliver)) { toast('Delivered. The guild remembers.', 'gold big'); refreshHud(); renderSheet(); } } };
+}
+function bfTab(id) {   // v0.22: standing and requests for a beastfolk town
+  return { id: 'bf', label: 'Standing', render: () => { const t = G.bfTown(id), v = G.bfStanding(id), nx = G.bfNext(id);
+    const reqs = t.contracts.map(c => { const why = G.bfContractWhy(id, c); return `<li class="row"><span class="grow"><b>${esc(c.text)}</b><small>${c.n} ${esc(G.item(c.item).name)} for ${c.gold} gold and ${c.stand} standing${why ? ' · ' + esc(why) : ''}</small></span><button data-bfd="${c.id}" ${why ? 'disabled' : ''}>Deliver</button></li>`; }).join('');
+    return `<p><b>${esc(G.bfTier(id))}</b> · ${v} standing${nx ? ` · ${nx[0] - v} more for ${esc(nx[1])}` : ''}</p><p>${esc(t.perk.text)}</p><ul class="list">${t.tiers.map(([min, nm]) => `<li class="row"><span class="grow"><b>${esc(nm)}</b><small>${min} standing${v >= min ? ' · reached' : ''}</small></span></li>`).join('')}</ul><h3 class="section">Requests</h3><p>Honest goods, paid on delivery. Each can be filled again after ${t.contractDays} days.</p><ul class="list">${reqs}</ul>`; },
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-bfd]'); if (b && G.bfDeliver(id, b.dataset.bfd)) { toast('Delivered. The Eyrie remembers.', 'gold big'); refreshHud(); renderSheet(); } } };
 }
 function standingTab() {
   return { id: 'standing', label: 'Standing', render: () => { const v = G.thStanding(), nx = G.thNext(), P = G.TH().perk;

@@ -737,6 +737,32 @@ rect(17, 35, 18, 51, ":")                          # the pass, off Emberwell's s
 rect(18, 52, 18, 60, ":")                          # the track down into the thicket
 rect(18, 60, 70, 61, ":")                          # the Cairn lane
 rect(30, 62, 31, 82, ":"); rect(31, 82, 34, 83, ":")   # the south track to the Gloomwild's western edge
+# ---------- v0.22 Hawkfall (DRAFT): the first Lyceria beastfolk town, hawk-folk, on Sunscar Ridge east of the city ----------
+# The old pass (row 410, x146 to 154) is gated until you are a Hawkline archer or have freed two captives (hawk_warden, data/npcs.json).
+HF = [154, 384, 186, 399]                                  # the town's rect (a place, so monsters stay out)
+rect(156, 394, 157, 411, ":")                              # the road up from the pass
+rect(156, 393, 181, 394, ":")                              # the high street
+for yy in range(HF[1] + 1, HF[3]):                          # no stray trees inside the town
+    for xx in range(HF[0] + 1, HF[2]):
+        if g[yy][xx] == "T": g[yy][xx] = "."
+rect(163, 391, 178, 395, "P")                              # the plaza
+HF_BUILDINGS = [
+    {"id": "hawk_updraft", "name": "The Updraft Inn", "kind": "shop", "look": "perch", "x": 158, "y": 386, "w": 6, "h": 4, "roof": "#a8743a", "door": [160, 390],
+     "keeper": "Marek Ashwing", "lines": ["Wide perches on the roof, a long table inside, and a warm smell of honey tea. A sign says: rooms, soup, no archery at the table."]},
+    {"id": "hawk_eyrie", "name": "The Hawkfall Eyrie", "kind": "shop", "look": "eyrie", "x": 167, "y": 385, "w": 8, "h": 5, "roof": "#8a6a3a", "door": [170, 390],
+     "keeper": "Elder Tahira Vane", "lines": ["The tallest tower on the ridge, with a ring of perches at the top. The Elder hears requests at its foot.", "Hawk-folk keep their own counsel and their own watch. A guest who brings honest goods is welcome."]},
+    {"id": "hawk_feather", "name": "Feather and String", "kind": "shop", "look": "perch", "x": 178, "y": 386, "w": 6, "h": 4, "roof": "#6a7a8a", "door": [180, 390],
+     "keeper": "Dalia Pennywing", "lines": ["Bundles of fletching feathers hang from every beam, sorted by wing and by wind. A bowyer's bench sits under the window."]},
+]
+HF_BUILDINGS += [
+    {"id": "hawk_perch_house", "name": "The Perch House", "kind": "hall", "look": "perch", "x": 160, "y": 397, "w": 6, "h": 3, "roof": "#9a7a4a", "door": [162, 400],
+     "keeper": "Kit Swiftwing", "lines": ["A long, low house with a perch rail along every wall. Cloaks hang by the door, all of them a little feathery.", "Families share it in winter, when the ridge wind is too cold for the high perches."]},
+    {"id": "hawk_watch", "name": "The Windward Watch", "kind": "hall", "look": "eyrie", "x": 181, "y": 396, "w": 4, "h": 3, "roof": "#7a6a5a", "door": [183, 399],
+     "keeper": "Warden Kessa Ardwin", "lines": ["A narrow lookout tower with a signal lantern at the top. From here you can see the whole pass and the road to Lyceria.", "The watch changes every four hours, on the dot, because a hawk-folk guard never needs the bell."]},
+]
+for b in HF_BUILDINGS: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
+buildings += HF_BUILDINGS
+HF_LAMPS = [[159, 392], [165, 392], [171, 392], [177, 392], [157, 400], [157, 406]]
 _npcs = _json.load(open(_os.path.join(_here, "..", "data", "npcs.json")))
 _npcs = _npcs["npcs"] if isinstance(_npcs, dict) else _npcs
 _land = _json.load(open(_os.path.join(_here, "..", "data", "land.json")))["plots"]
@@ -849,7 +875,8 @@ world = {
     ],
     "markShrines": shrines5,
     "gates": [{"id": "aldermark_gate", "name": "The Aldermark Gate", "rect": [84, 177, 112, 177], "back": [100, 176], "flag": "aldermarkOpen", "msg": "The gate is shut. Speak with Captain Voss at the gate."},
-              {"id": "lyceria_gate", "name": "The Lyceria Gate", "rect": [104, OR[3], 105, OR[3]], "back": [104, OR[3] - 2], "flag": "lyceriaOpen", "msg": "Lyceria's gate is shut. Captain Kofi Mensah, just this side of it, wants proof you help people: free someone first."}],   # v0.12: closed until your crest is registered
+              {"id": "lyceria_gate", "name": "The Lyceria Gate", "rect": [104, OR[3], 105, OR[3]], "back": [104, OR[3] - 2], "flag": "lyceriaOpen", "msg": "Lyceria's gate is shut. Captain Kofi Mensah, just this side of it, wants proof you help people: free someone first."},
+              {"id": "hawkfall_gate", "name": "The Hawkfall Pass", "rect": [149, 410, 151, 410], "back": [145, 410], "flag": "hawkfallOpen", "msg": "The pass to Hawkfall is watched. Warden Kessa Ardwin, just this side of it, lets in Hawkline archers and friends of the captives."}],   # v0.12: closed until your crest is registered
     "tolls": [{"id": "gate_river", "name": "The Gate Toll", "rect": [174, 80, 177, 80], "gold": 15, "minutes": 240}],   # the sea road to the gateway costs a small toll
     "spore": [[GX0, EDGE_END + 1, GX1, GY1]],      # toxic air: slow poison unless you wear a Filter Mask (roads and camps are clear)
     "dungeons": dungeons,
@@ -875,6 +902,7 @@ world = {
         {"id": "applewick", "name": "Applewick", "rect": [APPLE[0], APPLE[1], APPLE[2], APPLE[3]]},
         {"id": "orchard_road", "name": "The Orchard Road", "rect": [OR[0], OR[1] - 1, OR[2], OR[3] + 2]},
         {"id": "lyceria", "name": "Lyceria, the Arcanum", "rect": [LY[0], LY[1], LY[2], LY[3] + 2]},
+        {"id": "hawkfall", "name": "Hawkfall", "rect": HF},               # before sunscar_ridge: placeOfTile returns the first match
         {"id": "teahaven", "name": "Teahaven", "rect": [38, -32, 63, -15]},
         {"id": "teahaven_gardens", "name": "Teahaven Gardens", "rect": [64, -32, 76, -21]},
         {"id": "bamboo_forest", "name": "The Bamboo Hollow", "rect": [38, -10, 77, 1], "wild": True},
@@ -913,7 +941,7 @@ world = {
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS],
     "fauna": FAUNA + OR_FAUNA + LY_FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 55, 31], "max": 7},

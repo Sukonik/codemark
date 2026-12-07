@@ -4900,6 +4900,146 @@
    ],
    "proposed": true,
    "tags": "proposed character, original fantasy RPG mechanic, courier, the garage's one regular customer (proposed)"
+  },
+  {
+   "id": "hawk_warden",
+   "name": "Warden Kessa Ardwin",
+   "x": 146,
+   "y": 409,
+   "cloak": "#8a6a3a",
+   "skin": "#c0a070",
+   "proposed": true,
+   "lines": [
+    "Hold there. Hawkfall is a quiet town and we mean to keep it quiet.",
+    "Aldermark crests make us wary. A Hawkline archer gets through. So does anyone who has freed captives from the Order's bases. Prove one or the other and the pass is yours.",
+    "The wind up the ridge carries every rumor in the east. Mind your footing."
+   ],
+   "role": "Warden of the Hawkfall pass",
+   "where": "Hawkfall Pass",
+   "bio": "Watches the pass east of Lyceria for the hawk-folk. DRAFT.",
+   "likes": [
+    "honey",
+    "venison"
+   ],
+   "tags": "proposed, original fantasy RPG hawk-folk warden, feathered cloak, long bow, ridge pass",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "hawkfallOpen"
+     ],
+     "set": [
+      "hawkfallOpen"
+     ],
+     "toast": "The Hawkfall pass is open",
+     "log": "Warden Kessa Ardwin opened the Hawkfall pass to House {house}",
+     "lines": [
+      "A Hawkline badge. Zainab trains good archers. Go on up, House {house}. The Elder will want your name."
+     ],
+     "guild": "hawkline"
+    },
+    {
+     "if": [],
+     "unless": [
+      "hawkfallOpen"
+     ],
+     "minRescues": 2,
+     "set": [
+      "hawkfallOpen"
+     ],
+     "toast": "The Hawkfall pass is open",
+     "log": "Warden Kessa Ardwin opened the Hawkfall pass to House {house}",
+     "lines": [
+      "Two captives home again, and not one of them is a fool about who freed them. That counts. The pass is open, House {house}."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hawk_elder",
+   "name": "Elder Tahira Vane",
+   "x": 170,
+   "y": 395,
+   "cloak": "#6a4a2a",
+   "skin": "#c09a6a",
+   "proposed": true,
+   "lines": [
+    "We were here before the Arcanum had a library. Welcome, and mind the perches.",
+    "Standing in Hawkfall is earned by honest goods and good manners. Both are in short supply on the road."
+   ],
+   "role": "Elder of Hawkfall",
+   "where": "Hawkfall",
+   "bio": "Speaks for the hawk-folk who settled the ridge. DRAFT.",
+   "likes": [
+    "honey",
+    "venison"
+   ],
+   "tags": "proposed, original fantasy RPG elder hawk-folk woman, grey feathered shawl, walking staff",
+   "scale": 1
+  },
+  {
+   "id": "hawk_innkeeper",
+   "name": "Marek Ashwing",
+   "x": 160,
+   "y": 397,
+   "cloak": "#a8743a",
+   "skin": "#c0a070",
+   "proposed": true,
+   "lines": [
+    "The soup is free if you sit still for ten minutes. Hawk-folk cannot do that, so the soup is always free.",
+    "Rooms upstairs. The wind rattles the shutters, but the beds are good."
+   ],
+   "role": "Innkeeper of the Updraft",
+   "where": "Hawkfall",
+   "bio": "Keeps the rooms warm and the tea strong. DRAFT.",
+   "likes": [
+    "honey_tea",
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG innkeeper hawk-folk man, apron"
+  },
+  {
+   "id": "hawk_fletcher",
+   "name": "Dalia Pennywing",
+   "x": 180,
+   "y": 397,
+   "cloak": "#6a7a8a",
+   "skin": "#c0a070",
+   "proposed": true,
+   "lines": [
+    "A good feather has a straight spine and a calm temper. A bad one has opinions.",
+    "Bring me clean feathers. I pay better than the road does."
+   ],
+   "role": "Fletcher",
+   "where": "Hawkfall",
+   "bio": "Sorts feathers by wing and by wind. DRAFT.",
+   "likes": [
+    "feather",
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG fletcher hawk-folk woman, leather apron"
+  },
+  {
+   "id": "hawk_scout",
+   "name": "Kit Swiftwing",
+   "x": 174,
+   "y": 398,
+   "cloak": "#c8a46a",
+   "skin": "#c0a070",
+   "proposed": true,
+   "lines": [
+    "Is the sea really as big as they say? Does it have edges?",
+    "I am training for the high watch. I fall off the lowest perch a lot."
+   ],
+   "role": "Young scout",
+   "where": "Hawkfall",
+   "bio": "Wants to see the sea and keeps asking about it. DRAFT.",
+   "likes": [
+    "honey_cake",
+    "honey"
+   ],
+   "tags": "proposed, original fantasy RPG young hawk-folk scout, small bow",
+   "scale": 0.8
   }
  ]
 }
