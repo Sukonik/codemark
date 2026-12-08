@@ -4,7 +4,7 @@
    "version": "v0.22.5.1",
    "name": "Clean Cutouts",
    "date": "2026-12-08",
-   "commit": "pending",
+   "commit": "3272b4f",
    "summary": "The twelve sea mobs get crisp outlines, scales on the fish, a very crabby crab and sizes that vary from tiny to huge.",
    "highlights": [
     "Cleaner borders: every cutout piece has a crisp darker outline and the art is drawn at double size for smooth edges",
