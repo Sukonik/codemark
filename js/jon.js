@@ -38,7 +38,7 @@ function appear(sc, mode) {                 // he walks up to you from a few til
   const S = G.S, C = G.D.jon, def = C.def, from = spot(S.pos, 8) || spot(S.pos, 5), to = spot(S.pos, 2) || { x: S.pos.x + 40, y: S.pos.y };
   if (!from) return;
   busy = true;
-  const s = sc.add.image(from.x, from.y, 'boss_' + def.art).setOrigin(0.5, 0.92).setDisplaySize(def.size[0], def.size[1]).setDepth(from.y).setAlpha(0);
+  const s = sc.add.image(from.x, from.y, 'boss_' + def.art).setOrigin(0.5, def.art === 'jon_saphir' ? 0.88 : 0.92).setDisplaySize(def.size[0], def.size[1]).setDepth(from.y).setAlpha(0);
   sc.tweens.add({ targets: s, alpha: 1, duration: 500 });
   sc.tweens.add({ targets: s, x: to.x, y: to.y, duration: 1700, onUpdate: () => { s.setDepth(s.y); s.setFlipX(s.x > S.pos.x); }, onComplete: () => talk(sc, s, mode) });
 }
@@ -91,7 +91,7 @@ export function duelTalk(sc, n) {           // returns true when it took over th
   ask(n.name, C.ask, () => dialog(lines(C.start, n.name), () => {
     const from = spot(G.S.pos, 2) || { x: G.S.pos.x + 60, y: G.S.pos.y }, def = C.def;
     n.s.setVisible(false); sc.duelNpc = n;
-    const s = sc.add.image(from.x, from.y, 'boss_' + def.art).setOrigin(0.5, 0.92).setDisplaySize(def.size[0], def.size[1]).setDepth(from.y);
+    const s = sc.add.image(from.x, from.y, 'boss_' + def.art).setOrigin(0.5, def.art === 'jon_saphir' ? 0.88 : 0.92).setDisplaySize(def.size[0], def.size[1]).setDepth(from.y);
     startFight(sc, s, def);
   }), () => {}, C.yes, C.no);
   return true;
