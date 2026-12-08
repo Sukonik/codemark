@@ -2694,7 +2694,8 @@
      "blurb": "Sleep until 6 am. Open after 6 pm."
     }
    ],
-   "proposed": true
+   "proposed": true,
+   "legends": "voltgard"
   },
   "vg_velvet": {
    "keeper": "Helga Kessler",

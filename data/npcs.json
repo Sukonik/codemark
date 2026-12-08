@@ -5260,6 +5260,24 @@
      "lines": [
       "The lattice reads you clean, House {house}. A little mud, no malice. In you go, and keep to the lit streets."
      ]
+    },
+    {
+     "if": [],
+     "unless": [
+      "sweepIlse"
+     ],
+     "atQuest": [
+      "lightguard_sweep",
+      2
+     ],
+     "set": [
+      "sweepIlse"
+     ],
+     "toast": "Ilse checked the quarter's wards",
+     "log": "Ilse Werner read the back quarter's wards with House {house}",
+     "lines": [
+      "The wards are thin at the south wall. Thin, not broken. Somebody keeps patching a hole from the inside. I will not say who. That is a judgement, and I am a warden, not a judge."
+     ]
     }
    ]
   },
@@ -5302,7 +5320,27 @@
     "honey"
    ],
    "tags": "original fantasy RPG Voltgard character, from the lore registry",
-   "quest": "bright_ledger"
+   "quest": "bright_ledger",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "sweepIngrid"
+     ],
+     "atQuest": [
+      "lightguard_sweep",
+      1
+     ],
+     "set": [
+      "sweepIngrid"
+     ],
+     "toast": "Ingrid walked the quarter with you",
+     "log": "House {house} walked the back quarter with Ingrid Falk",
+     "lines": [
+      "The back quarter, then. Look at the doors: clean hinges, recent oil. Somebody lives well here and quietly. I will write it as I see it, and I will not write a name. Yet."
+     ]
+    }
+   ]
   },
   {
    "id": "magda_voss",
@@ -5402,7 +5440,8 @@
       "A copied mark. Not proof of a rebel, but proof of a hand. Thank you, House {house}. I will watch the quay, and I will be fair about it. I am always fair."
      ]
     }
-   ]
+   ],
+   "quest": "lightguard_sweep"
   },
   {
    "id": "greta_ehlert",
@@ -5470,7 +5509,38 @@
    "likes": [
     "cider"
    ],
-   "tags": "original fantasy RPG Voltgard character, from the lore registry"
+   "tags": "original fantasy RPG Voltgard character, from the lore registry",
+   "quest": "skyframe",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "skyBuilt"
+     ],
+     "atQuest": [
+      "skyframe",
+      1
+     ],
+     "has": {
+      "plank": 6,
+      "ore": 6,
+      "gel": 4
+     },
+     "take": {
+      "plank": 6,
+      "ore": 6,
+      "gel": 4
+     },
+     "set": [
+      "skyBuilt"
+     ],
+     "toast": "The Skyframe is built",
+     "log": "House {house} helped Lukas Ehlert build the Skyframe",
+     "lines": [
+      "Six planks, six copper, four gel. That is the whole frame. Hold the strut. Tighter. There. It looks like a kite that read a book. That is exactly what it is."
+     ]
+    }
+   ]
   },
   {
    "id": "henrik_ehlert",
@@ -5548,6 +5618,24 @@
      "lines": [
       "You looked at the shadows without flinching. Good. There is a courier named Mira Tal who walks the south avenue. Say Anja sent you."
      ]
+    },
+    {
+     "if": [],
+     "unless": [
+      "rebelMeeting"
+     ],
+     "atQuest": [
+      "rebel_signal",
+      2
+     ],
+     "set": [
+      "rebelMeeting"
+     ],
+     "toast": "The rebels met",
+     "log": "House {house} sat in on the meeting at the Number Door",
+     "lines": [
+      "You carried it. Good. Sit. The whole point of the back quarter is that nobody is hiding black magic. They are hiding lamps. Unlicensed ones. Light that does not answer to the Grid. That is the crime. That is all of it. DRAFT, of course. We are all still arguing about what counts."
+     ]
     }
    ]
   },
@@ -5585,6 +5673,24 @@
      "log": "Mira Tal gave House {house} the Number Door code",
      "lines": [
       "Anja sent you. Fine. Four, one, seven, two. Press them in that order and the door forgets to be shut. Forget I ever said it."
+     ]
+    },
+    {
+     "if": [],
+     "unless": [
+      "signalSent"
+     ],
+     "atQuest": [
+      "rebel_signal",
+      1
+     ],
+     "set": [
+      "signalSent"
+     ],
+     "toast": "Mira took the signal",
+     "log": "Mira Tal took Saskia's signal for House {house}",
+     "lines": [
+      "Saskia's mark. Right. Four, one, seven, two, and then a knock. I will run it to Anja. You walk it to the door. Do not run. Running looks guilty."
      ]
     }
    ]
@@ -5737,7 +5843,8 @@
       "That is my own mark. I copied it, badly, on a stolen stencil. You could have handed it to Mila. You kept it. I will not forget this."
      ]
     }
-   ]
+   ],
+   "quest": "rebel_signal"
   },
   {
    "id": "helga_kessler",
@@ -5950,6 +6057,50 @@
      ]
     }
    ]
+  },
+  {
+   "id": "juno_vance",
+   "name": "Juno Vance",
+   "x": 94,
+   "y": 496,
+   "cloak": "#c040a0",
+   "skin": "#d6aa88",
+   "lines": [
+    "Juno Vance. Synth keys, trance and a very quiet temper.",
+    "The floor thumps because I told it to. It listens better than most people.",
+    "Techno is a count with nerve. Hold the count and the rest of the song takes care of itself."
+   ],
+   "role": "Techno bard mage (synth keys)",
+   "where": "The Techno Bard Guild, Voltgard",
+   "bio": "One of two women who run the Techno Bard Guild. Plays enchanted synth keys. A new draft character.",
+   "likes": [
+    "cider",
+    "honey"
+   ],
+   "proposed": true,
+   "tags": "proposed, original fantasy RPG Voltgard bard mage, techno, neon accents"
+  },
+  {
+   "id": "kez_alder",
+   "name": "Kez Alder",
+   "x": 101,
+   "y": 497,
+   "cloak": "#30c0e0",
+   "skin": "#c89a78",
+   "lines": [
+    "Kez Alder. Drum machine, house and the occasional apology to the neighbours.",
+    "I do not do slow. I do patient. There is a difference, and it is exactly four counts.",
+    "If the wall shakes, that is the encore. If the wall falls, that was the second encore."
+   ],
+   "role": "Techno bard mage (drum machine)",
+   "where": "The Techno Bard Guild, Voltgard",
+   "bio": "The other half of the Techno Bard Guild. Plays an enchanted drum machine and keeps time like a clock that has seen things. A new draft character.",
+   "likes": [
+    "ale",
+    "bread"
+   ],
+   "proposed": true,
+   "tags": "proposed, original fantasy RPG Voltgard bard mage, techno, neon accents"
   }
  ]
 }

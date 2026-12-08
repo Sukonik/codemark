@@ -3,6 +3,7 @@
 import * as G from './state.js';
 import { UI, dialog, ask, choose, toast, refreshHud } from './ui.js';
 import { newBoss } from './boss.js';
+// jonWatch, jonDown, jonLost and jonEnd run the scene; duelTalk starts a wand duel from a conversation
 const T = 32;
 let busy = false, readyAt = 0;   // readyAt: after the courier, Jon waits a little so it feels like later
 const lines = (arr, who) => arr.flat().map(t => [who, t]);
@@ -55,8 +56,8 @@ function talk(sc, s, mode) {
   dialog(lines(mode === 'again' ? C.again : C.meet, name), offer);
 }
 
-function startFight(sc, s) {
-  const S = G.S, def = G.D.jon.def, x = s.x, y = s.y;
+function startFight(sc, s, def = G.D.jon.def) {
+  const S = G.S, x = s.x, y = s.y;
   const cfg = { name: def.name, tier: 'boss', hp: def.hp, damage: def.damage, speed: def.speed, xp: def.xp, hitMs: def.hitMs, big: true, dboss: def };
   const sl = { kind: def.id, cfg, sp: { dboss: true, rect: [0, 0, 0, 0] }, x, y, s, hp: def.hp, hitAt: 0, dir: 0, turn: 0, stunUntil: 0, tint: 0, base: 1, bst: newBoss(def, sc.time.now), noted: true, w: def.size[0], h: def.size[1] };
   sc.slimes.push(sl); sc.jonFight = sl; busy = false;
@@ -70,15 +71,38 @@ function after(sc, s, win) {                // friendship and the goodbye, the s
   ask(name, C.friend.ask, () => { G.jonFriend(true); dialog([[name, C.friend.yesLine]], bye); }, () => { G.jonFriend(false); dialog([[name, C.friend.noLine]], bye); }, C.friend.yes, C.friend.no);
 }
 export function jonDown(sc, sl) {           // you won
-  if (!sc.jonFight) return; const C = G.D.jon, S = G.S; stopFight(sc); sc.cameras.main.flash(250, 255, 255, 255); G.addXp('melee', C.def.xp);
+  if (!sc.jonFight) return; const C = G.D.jon, S = G.S, dd = sl.cfg.dboss; if (dd.duelId) return duelDown(sc, sl, dd); stopFight(sc); sc.cameras.main.flash(250, 255, 255, 255); G.addXp('melee', C.def.xp);
   busy = true; const gold = G.jonOutcome(true);
   dialog(lines(C.win, C.name), () => { toast(`+${gold} gold`, 'gold big'); refreshHud(); after(sc, sl.s, true); });
 }
 export function jonLost(sc) {               // you were knocked out: no penalty, he just encourages you
-  const C = G.D.jon, S = G.S, sl = stopFight(sc); if (!sl) return; S.hp = S.maxHp; refreshHud(); G.jonOutcome(false); busy = true;
+  const C = G.D.jon, S = G.S, dd = sc.jonFight?.cfg.dboss; if (dd?.duelId) return duelLost(sc, dd); const sl = stopFight(sc); if (!sl) return; S.hp = S.maxHp; refreshHud(); G.jonOutcome(false); busy = true;
   dialog(lines(C.loss, C.name), () => after(sc, sl.s, false));
 }
 export function jonEnd(sc, why) {           // you ran off: it is not counted
-  const C = G.D.jon, sl = stopFight(sc); if (!sl) return; busy = false; sl.s.destroy(); G.S.jon.nextDay = G.S.time.day;
+  const C = G.D.jon, dd = sc.jonFight?.cfg.dboss, sl = stopFight(sc); if (!sl) return; busy = false; if (dd?.duelId) { duelEnd(sc, sl); toast(G.D.jon.duels[dd.duelId].flee, 'good'); return; } sl.s.destroy(); G.S.jon.nextDay = G.S.time.day;
   toast(C.flee[0][0], 'good');
+}
+
+// ---- wand duels at the Spark Wands Hall (v0.23.5): the same boss rules, no stakes beyond a little gold ----
+export function duelTalk(sc, n) {           // returns true when it took over the conversation
+  const key = Object.keys(G.D.jon?.duels || {}).find(k => G.D.jon.duels[k].npc === n.id), C = G.D.jon?.duels?.[key]; if (!C || !G.duelReady(key) || busy || sc.jonFight || sc.sailing || G.inDungeon()) return false;
+  if (near(sc, 260)) { dialog([[n.name, C.busy]]); return true; }
+  ask(n.name, C.ask, () => dialog(lines(C.start, n.name), () => {
+    const from = spot(G.S.pos, 2) || { x: G.S.pos.x + 60, y: G.S.pos.y }, def = C.def;
+    n.s.setVisible(false); sc.duelNpc = n;
+    const s = sc.add.image(from.x, from.y, 'boss_' + def.art).setOrigin(0.5, 0.92).setDisplaySize(def.size[0], def.size[1]).setDepth(from.y);
+    startFight(sc, s, def);
+  }), () => {}, C.yes, C.no);
+  return true;
+}
+function duelEnd(sc, sl) { sl.s.destroy(); if (sc.duelNpc) { sc.duelNpc.s.setVisible(true); sc.duelNpc = null; } }
+function duelDown(sc, sl, def) {
+  const C = G.D.jon.duels[def.duelId], S = G.S, first = !(S.jon.duels[def.duelId]?.wins); stopFight(sc); sc.cameras.main.flash(250, 255, 255, 255); G.addXp('melee', def.xp);
+  const gold = G.duelOutcome(def.duelId, true); busy = true;
+  dialog(lines(first ? C.winFirst : C.win, C.name), () => { toast(`+${gold} gold`, 'gold big'); refreshHud(); duelEnd(sc, sl); busy = false; });
+}
+function duelLost(sc, def) {
+  const C = G.D.jon.duels[def.duelId], S = G.S, sl = stopFight(sc); if (!sl) return; S.hp = S.maxHp; refreshHud(); G.duelOutcome(def.duelId, false); busy = true;
+  dialog(lines(C.loss, C.name), () => { duelEnd(sc, sl); busy = false; });
 }

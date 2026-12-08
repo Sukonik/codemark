@@ -145,5 +145,99 @@
   "I am heading east and south, toward Shademere. The swamp country, kingdom six. They keep old books there and I owe somebody a conversation.",
   "If you ever get that far, look for the one lamp in the swamp that is still lit. Safe travels."
  ],
- "leave": "Jon walks off and the crowd closes behind him."
+ "leave": "Jon walks off and the crowd closes behind him.",
+ "duels": {
+  "vera": {
+   "npc": "vera_lindt",
+   "guild": "sparkwands",
+   "name": "Vera Lindt",
+   "def": {
+    "id": "vera_lindt",
+    "name": "Vera Lindt",
+    "jon": true,
+    "duel": {
+     "waveEvery": 2300,
+     "waveRange": 280,
+     "waveDmg": 4,
+     "dashEvery": 5000,
+     "dashRange": 220,
+     "dashWindup": 380,
+     "dashMult": 3.8,
+     "dashDmg": 6,
+     "guardMs": 1300,
+     "openMs": 2000
+    },
+    "art": "vera_lindt",
+    "size": [
+     44,
+     56
+    ],
+    "hp": 360,
+    "damage": 5,
+    "speed": 86,
+    "xp": 450,
+    "hitMs": 950,
+    "meleeMult": 0.5,
+    "mechanic": "duel",
+    "duelId": "vera"
+   },
+   "gold": {
+    "first": 300,
+    "again": 90
+   },
+   "cooldownDays": 1,
+   "ask": "Wand duel? First to drop the other's guard wins. No hard feelings either way.",
+   "yes": "Draw",
+   "no": "Not today",
+   "start": [
+    "On three. One. Two. I already drew. Sorry."
+   ],
+   "win": [
+    "Huh. You found the gap after the dash. Nobody finds the gap.",
+    "That was a clean beat. Take this. Come back tomorrow if you want to see if it was luck."
+   ],
+   "winFirst": [
+    "You beat my draw. That has not happened before. Not once. I need a moment, and then I need to practice.",
+    "The Hall will hear about it. Quietly. We do not gloat. We just stop pretending."
+   ],
+   "loss": [
+    "Zero beat. That is the whole trick. Come back tomorrow and try again, a little slower in the head and a little faster in the hand."
+   ],
+   "flee": "Vera lowers her wand. The duel is off.",
+   "busy": "Not here with trouble around. Clear it first."
+  }
+ },
+ "legend": {
+  "_note": "DRAFT. Voltgard folk tales told at the Lamplight Inn. Nothing here is canon until Nate reviews it.",
+  "intro": "Voltgard tells stories about a traveler the way other cities tell stories about their founders. Each version is a little more lit.",
+  "entries": [
+   {
+    "id": "lamp",
+    "title": "The Man Who Fixed One Lamp",
+    "text": "Long before the wards, a stranger in a midnight coat repaired a single street lamp for a woman who could not pay. The lamp has never gone out. The woman, they say, is still alive. She will tell you she does not remember his name."
+   },
+   {
+    "id": "case",
+    "title": "The Case on the High Shelf",
+    "text": "The king keeps a glass case of cyan glyphs he cannot read. The Lightguard says it is a relic. The inventors say it is a program. The king says it is a very good paperweight."
+   },
+   {
+    "id": "silver",
+    "title": "Silver in the Hair",
+    "text": "Every child in Voltgard knows he had silver in his dark hair, even in the oldest stories. Nobody in Voltgard has ever agreed on his age. Most agree he did not want to be anyone's hero."
+   },
+   {
+    "id": "bout",
+    "title": "The Plaza Bout",
+    "text": "They say he challenges new travelers to a friendly bout in Lamp Plaza, and that it never goes the way the traveler expects. The winners get gold. The losers get advice. Both get a friend, if they want one.",
+    "flag": "jonFight"
+   },
+   {
+    "id": "swamp",
+    "title": "Where the Lamp Is Still Lit",
+    "text": "He is said to be heading for the swamp country, and to be looking for one lamp that was never put out. Nobody in Voltgard has gone to check.",
+    "flag": "jonBeaten"
+   }
+  ]
+ }
 }

@@ -2706,6 +2706,26 @@
    ]
   },
   {
+   "id": "vg_techno",
+   "name": "The Techno Bard Guild",
+   "kind": "hall",
+   "look": "voltmill",
+   "x": 96,
+   "y": 490,
+   "w": 7,
+   "h": 4,
+   "roof": "#c040a0",
+   "door": [
+    99,
+    494
+   ],
+   "keeper": "Juno Vance",
+   "lines": [
+    "Neon strips, a wall of enchanted speakers and a floor that thumps. The Techno Bard Guild plays techno, house and trance, and every instrument in here is enchanted.",
+    "Two bard mages run the room. They will teach you a groove if you can hold the count."
+   ]
+  },
+  {
    "id": "base_vale_roadside",
    "name": "Roadside Bandit Camp",
    "kind": "base",
@@ -5257,6 +5277,14 @@
   [
    134,
    484
+  ],
+  [
+   95,
+   494
+  ],
+  [
+   103,
+   494
   ]
  ],
  "fauna": [
