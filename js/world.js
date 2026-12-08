@@ -696,7 +696,7 @@ export class WorldScene extends Phaser.Scene {
       const far = Math.hypot(x - S.pos.x, y - S.pos.y);
       if (far > (sp.enemy === 'foamy' ? 700 : 900) || far < (cave ? 90 : 150)) continue;
       if (!this.freeWater(x, y, 14, 12)) continue;
-      const sm = this.mobSprite(sp.enemy, x, y, cfg.sprite, cfg.big ? 0.8 : 0.85), s = sm.s.setAlpha(0); if (sm.v6) s.setScale(sm.base);
+      const sm = this.mobSprite(sp.enemy, x, y, cfg.sprite, cfg.big ? 0.8 : 0.85), s = sm.s.setAlpha(0); if (sm.v6) s.setScale(sm.base); else if (cfg.cutout) s.setScale((cfg.scale ?? 0.5) * (0.85 + Math.random() * 0.35));   // v0.22.5.1: each kind has its own size and no two are quite alike   // v0.22.5.1: cutouts are drawn at 2x
       this.tweens.add({ targets: s, alpha: 1, duration: 900 });
       this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, v6: sm.v6, face: sm.face, base: sm.v6 ? sm.base : undefined, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, sea: true, calmUntil: 0, provoked: false });
       break;
