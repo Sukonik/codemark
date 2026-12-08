@@ -13831,5 +13831,13 @@
    "age_inferred": true,
    "kingdom": "Aldermark"
   }
+ },
+ "wander": {
+  "radius": 56,
+  "speed": 22,
+  "pauseMin": 3000,
+  "pauseMax": 9000,
+  "near": 70,
+  "active": 700
  }
 }

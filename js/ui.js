@@ -242,9 +242,11 @@ export function refreshQuest() {
   el.hidden = false;
   el.innerHTML = (active ? `<b>${esc(active.title)}</b>${esc(active.steps[G.S.quests[active.id].step].text)}` : '') + jobs.join('');
 }
-export function setAction(label) {
-  const b = $('btnAction');
-  b.disabled = !label; (b.querySelector('.lbl') || b).textContent = label || 'Act';
+let lastAction = null, actionBtn = null;
+export function setAction(label) {   // v0.23.5.6: the target scan calls this every 80 ms, so only touch the page when the label changes (no needless layout near doors and signs)
+  const l = label || null; if (l === lastAction && actionBtn) return; lastAction = l;
+  const b = actionBtn = $('btnAction');
+  b.disabled = !l; (b.querySelector('.lbl') || b).textContent = l || 'Act';
 }
 export function toast(msg, kind = '') {
   const t = document.createElement('div');

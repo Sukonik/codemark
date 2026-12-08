@@ -67,3 +67,18 @@ export function registerAnimal(scene, id, spec) {
   const key = 'v6a_' + id; if (scene.textures.exists(key)) return key;
   return registerActor(scene, key, spec.recipe, spec.px || 96, ['idle', 'walk']);
 }
+
+// v0.23.5.6: walk frames for townsfolk, built the first time a person strolls (not all at launch), one texture row per person.
+export function ensureWalk(scene, key, recipe, px = 96) {
+  if (scene.anims.exists(key + ':walk')) return true;
+  try {
+    const r = normalizeRecipe(recipe), n = layout(r).counts.walk, wk = key + 'w', sheet = document.createElement('canvas');
+    sheet.width = n * px; sheet.height = px;
+    const sc = sheet.getContext('2d');
+    for (let i = 0; i < n; i++) sc.drawImage(shrink(frame(r, 'walk', i), px), i * px, 0);
+    const t = scene.textures.exists(wk) ? scene.textures.get(wk) : scene.textures.addCanvas(wk, sheet);
+    for (let i = 0; i < n; i++) if (!t.has('walk_' + i)) t.add('walk_' + i, 0, i * px, 0, px, px);
+    scene.anims.create({ key: key + ':walk', frames: Array.from({ length: n }, (_, i) => ({ key: wk, frame: 'walk_' + i })), frameRate: 8, repeat: -1 });
+    return true;
+  } catch (e) { console.warn('v6 walk failed', key, e); return false; }
+}
