@@ -4,7 +4,7 @@
    "version": "v0.24.1",
    "name": "More Trees and Plants",
    "date": "2026-12-08",
-   "commit": "pending",
+   "commit": "f053242",
    "summary": "32 regional trees from the tundra to the Caribbean. Every tree gives wood plus its own fruit or crafting items, and the map now looks different region by region.",
    "highlights": [
     "32 tree kinds in data/trees.json: tundra birch and cloudberry, boreal spruce and larch, maples and hinoki, oaks and sakura, desert quiver, Joshua and date palms, savanna baobab and acacia, and Caribbean coconut, mango, nutmeg, cacao, kapok and banana",
