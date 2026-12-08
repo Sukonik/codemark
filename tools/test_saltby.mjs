@@ -12,7 +12,7 @@ const fresh = () => { G.setState(G.newState('Test', 'Hero', crest)); return G.S;
 const W = G.D.world;
 
 // map shape
-assert.equal(W.width, 200); assert.equal(W.rows.length, W.height); assert.ok(W.rows.every(r => r.length === W.width));
+assert.equal(W.width, 260); assert.equal(W.rows.length, W.height); assert.ok(W.rows.every(r => r.length === W.width));
 
 // walking from the spawn to every door and every NPC (trees, rocks, wheat, water and buildings block)
 const blocked = new Set();

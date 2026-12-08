@@ -4,7 +4,7 @@ import * as Maps from './maps.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, registerActor, registerMob, registerAnimal } from './v6people.js';
 import { UI, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
-import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
+import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
 import * as C from './controls.js';
@@ -96,7 +96,7 @@ export class WorldScene extends Phaser.Scene {
     // caves and chests
     if (W.caves?.length) makeCave(this);
     (W.caves || []).forEach(c => { this.add.image(c.x * T, c.y * T, 'cave').setOrigin(0).setDepth((c.y + c.h) * T - 2); });
-    makeChest(this); makeTroll(this); makeSea(this, G.boatDefs());
+    makeChest(this); makeTroll(this); makeSea(this, G.boatDefs()); makeSeaMobs(this);
     this.chests = (W.chests || []).map(c => {
       this.solid[(c.y + this.oy) * this.cols + c.x] = 1;
       return { ...c, s: this.add.image(c.x * T + 16, c.y * T + 30, S.chests[c.id] ? 'chest_open' : 'chest').setOrigin(0.5, 1).setDepth(c.y * T + 30) };
@@ -1286,7 +1286,7 @@ export class WorldScene extends Phaser.Scene {
     const keep = (o) => { this.plotObjs.push(o); return o; };
     for (const def of defs) {
       const [x, y, w, h] = def.rect, own = S.land?.plots[def.id];
-      keep(this.add.image(x * T + 16, (y + h) * T + 34, own ? 'sign_own' : 'sign').setOrigin(0.5, 1).setDepth((y + h) * T + 34));
+      keep(this.add.image(x * T + 16, (y + h) * T + 34, own ? 'sign_own' : def.marked === false ? 'sign_island' : 'sign').setOrigin(0.5, 1).setDepth((y + h) * T + 34));
       for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.solid[(j + this.oy) * this.cols + i] = own?.done ? 1 : 0;
       const g = keep(this.add.graphics().setDepth(y * T + 2));
       if (own?.done) {
@@ -1297,6 +1297,7 @@ export class WorldScene extends Phaser.Scene {
         continue;
       }
       const owned = !!own, col = owned ? 0xe8c15a : 0xcfd8e0;
+      if (def.marked === false && !owned) continue;   // v0.22.4: island sites have a driftwood signpost and no white plot markings
       g.lineStyle(2, col, owned ? 0.9 : 0.45).strokeRect(x * T + 2, y * T + 2, w * T - 4, h * T - 4);
       for (const [px, py] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]]) g.fillStyle(col, owned ? 1 : 0.7).fillRect(px * T - 3, py * T - 6, 6, 12);
       if (own?.damaged || (def.damaged && !owned)) {   // collapsed hoist house: rubble and a broken beam

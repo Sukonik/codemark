@@ -653,6 +653,79 @@
      "stolenHarvest": true
     }
    }
+  },
+  {
+   "id": "far_chart",
+   "title": "The Far Chart",
+   "giver": "livia_corsini",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "arsenale"
+    }
+   ],
+   "hint": "Livia Corsini at Porto Arsenale wants the far sea charted: six islands nobody has named properly.",
+   "done": [
+    [
+     "Livia",
+     "The chart is on the forum wall. Every island has a name, and every name is already being argued about."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Livia Corsini out at Porto Arsenale.",
+     "dialog": [
+      [
+       "Livia",
+       "East of the old sea there is more sea. We have maps that end in blank blue and a rumour of six islands."
+      ],
+      [
+       "Livia",
+       "Three of any size, three small. Isla Tortuga, Cayo Hueso, Isla Calavera, Cayo Perla, Isla Ron and Roca Negra. Those are the names the old sailors used. Nobody lives on them."
+      ],
+      [
+       "Livia",
+       "Sail out and set foot on each one. The beaches are free to land on, and plots on them are for sale: a house, or a fort. I will sign the deeds."
+      ],
+      [
+       "",
+       "Livia hands you a blank chart. Find all six islands to fill it in."
+      ]
+     ]
+    },
+    {
+     "text": "Find all six far islands.",
+     "wait": {
+      "flag": "farSeaCharted"
+     },
+     "again": [
+      [
+       "Livia",
+       "Six islands, east of the old sea. Keep the sun on your left and watch for the monsters."
+      ]
+     ]
+    },
+    {
+     "text": "Show Livia the finished chart.",
+     "dialog": [
+      [
+       "Livia",
+       "All six. The forum will want copies. Take this, and take your pick of the plots, they are yours to buy."
+      ],
+      [
+       "",
+       "The far sea is charted."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 400,
+    "flags": {
+     "farChart": true
+    }
+   }
   }
  ]
 }

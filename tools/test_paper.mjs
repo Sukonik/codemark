@@ -15,7 +15,7 @@ const D = G.D, W = D.world, M = D.sprites.mobs, A = D.sprites.animals;
 // ---- every enemy in the world is on v6, with a matching design (no stand-ins) ----
 const STAND_IN = new Set(['Snow Lynx', 'Silverback', 'Venom Serpent', 'Cinder Drake', 'Micro Monster', 'Little Imp', 'Stone Golem', 'Forest Spider', 'Moss Golem', 'Gray Wolf', 'Amber Fox']);
 const must = { black_bear: 'black_bear', jungle_centaur: 'centaur', mire_crocodile: 'crocodile', velociraptor: 'raptor', goober_goblin: 'goblin', evil_pixy: 'pixy', mossback_ogre: 'ogre', vine_lurker: 'vine', rot_mother: 'rot_mother', rot_hound: 'rot_hound', jungle_dog: 'dog', mermaid: 'mermaid' };
-for (const id of new Set(W.spawns.map(s => s.enemy))) {
+for (const id of new Set(W.spawns.map(s => s.enemy))) { if (D.items.enemies[id]?.cutout) continue; /* v0.22.4: the sea cutouts are drawn in textures.js */
   assert.ok(M[id], id + ' is on v6'); const r = normalizeRecipe(M[id].recipe); assert.ok(r.version === 6 && r.preset.animation_frames.idle >= 1 && r.preset.animation_frames.walk >= 1 && r.preset.animation_frames.action >= 1, id);
   assert.ok([-1, 0, 1].includes(M[id].face), id + ' has a facing');
   if (must[id]) { assert.equal(M[id].recipe.variant, must[id], id + ' has its own design'); assert.ok(!STAND_IN.has(M[id].recipe.name), id + ' is not a stand-in'); }

@@ -918,6 +918,26 @@ dungeons = []
 for _i, _s in enumerate(DUNGEON_SPECS):
     surface_door(*_s["entrance"])
     dungeons.append(carve_dungeon(_i, _s))
+# v0.22.4: the far sea. 60 more columns of open water east of the old edge (nothing existing moves), with six uninhabited Caribbean-style islands:
+# three medium (Isla Tortuga, Cayo Hueso, Isla Calavera) and three small (Cayo Perla, Isla Ron, Roca Negra). Some are for a house, some for a fort.
+EXT5 = 60
+OLD_W5 = W
+for y, row in enumerate(g):
+    row.extend("T" * EXT5 if y < 2 else ("~" * EXT5 if y <= 100 else "H" * EXT5))
+for _r in north: _r.extend("T" * EXT5)                  # the north band grows with it
+W += EXT5
+FAR_ISLANDS = [   # id, name, cx, cy, rx, ry, seed, trees
+    ("isla_tortuga", "Isla Tortuga", 214, 16, 8, 5, 41, 4), ("cayo_hueso", "Cayo Hueso", 238, 30, 8, 5, 42, 4), ("isla_calavera", "Isla Calavera", 250, 62, 8, 5, 43, 3),
+    ("cayo_perla", "Cayo Perla", 222, 48, 4, 3, 44, 2), ("isla_ron", "Isla Ron", 240, 84, 4, 3, 45, 2), ("roca_negra", "Roca Negra", 212, 78, 4, 3, 46, 1),
+]
+rndf = random.Random(47)
+for _id, _n, cx, cy, rx, ry, sd, k in FAR_ISLANDS:
+    island(cx, cy, rx, ry, sd)
+    for _ in range(k * 5):
+        x, y = cx + rndf.randint(-rx, rx), cy + rndf.randint(-ry, ry)
+        if g[y][x] in ".," and abs(x - cx) + abs(y - cy) > 3 and rndf.random() < 0.9: g[y][x] = "T" if rndf.random() < 0.8 else "R"
+FAR_CHESTS = [{"id": "ch_" + i[0], "x": i[2] - i[4] // 2 - 1, "y": i[3] + i[5] // 2} for i in FAR_ISLANDS]
+for c in FAR_CHESTS: rect(c["x"], c["y"], c["x"], c["y"], ".")
 H = len(g)
 
 world = {
@@ -949,6 +969,7 @@ world = {
         {"id": "ch_saltby_1", "x": 84, "y": 12}, {"id": "ch_saltby_2", "x": 105, "y": 24},
         {"id": "ch_cairn_1", "x": 73, "y": 59}, {"id": "ch_cairn_2", "x": 115, "y": 63},
         *SEA_CHESTS,
+        *FAR_CHESTS,
         *GLOOM_CHESTS,
     ],
     "caches": [   # romance quest search spots; each is far from doors, people, plots and chests (tools/test_spacing.mjs checks it)
@@ -973,6 +994,7 @@ world = {
         {"id": "saltby", "name": "Saltby", "rect": [81, 9, 117, 33]},
         {"id": "cairn", "name": "Cairn", "rect": [70, 50, 118, 74]},
         {"id": "arsenale", "name": "Porto Arsenale", "rect": AR},
+        *[{"id": i[0], "name": i[1], "rect": [i[2] - i[4] - 2, i[3] - i[5] - 2, i[2] + i[4] + 2, i[3] + i[5] + 2], "wild": True} for i in FAR_ISLANDS],
         {"id": "isla_brisa", "name": "Isla Brisa", "rect": [139, 5, 161, 19]},
         {"id": "cayo_coral", "name": "Cayo Coral", "rect": [166, 22, 186, 34]},
         {"id": "port_marisol", "name": "Port Marisol", "rect": [137, 46, 167, 66]},
@@ -1025,6 +1047,19 @@ world = {
         {"enemy": "foamy", "rect": [125, 3, 198, 74], "max": 6, "sea": True},
         {"enemy": "sea_serpent", "rect": [175, 4, 198, 24], "max": 1, "sea": True, "night": True, "dusk": 18, "cave": "serpent_cave"},
         {"enemy": "mermaid", "rect": [162, 34, 190, 46], "max": 3, "sea": True},
+        {"enemy": "cinder_shark", "rect": [200, 3, 259, 30], "max": 2, "sea": True},
+        {"enemy": "barnacle_crab", "rect": [125, 3, 140, 21], "max": 2, "sea": True},
+        {"enemy": "razor_manta", "rect": [140, 20, 170, 45], "max": 2, "sea": True},
+        {"enemy": "viper_skiff", "rect": [125, 60, 160, 75], "max": 2, "sea": True},
+        {"enemy": "fog_siren", "rect": [200, 34, 259, 60], "max": 2, "sea": True},
+        {"enemy": "spark_piranha", "rect": [168, 22, 199, 34], "max": 3, "sea": True},
+        {"enemy": "blaze_leviathan", "rect": [225, 62, 259, 98], "max": 1, "sea": True},
+        {"enemy": "vault_guardian", "rect": [172, 50, 196, 70], "max": 1, "sea": True, "ship": "sunken_ship"},
+        {"enemy": "blood_sawfish", "rect": [125, 44, 140, 60], "max": 2, "sea": True},
+        {"enemy": "prism_swordfish", "rect": [125, 3, 199, 15], "max": 2, "sea": True},
+        {"enemy": "scythe_thresher", "rect": [140, 45, 175, 75], "max": 2, "sea": True},
+        {"enemy": "swamp_gator", "rect": [114, 164, 176, 166], "max": 2, "sea": True},
+        {"enemy": "foamy", "rect": [200, 3, 259, 100], "max": 5, "sea": True},
         {"enemy": "kraken", "rect": [172, 50, 196, 70], "max": 1, "sea": True, "kraken": True, "ship": "sunken_ship"},   # out at sunset and at night, never in a village
         # the Gloomwild (v0.11). near: mobs only spawn within that many pixels of you and are dropped when you leave, so the Rot stays cheap.
         # common mobs live all over; epic mobs wander the Deep Rot; super mobs come out of their caves at set hours and stay away for a while after a fight.

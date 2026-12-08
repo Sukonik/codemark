@@ -514,6 +514,108 @@
    "prebuilt": "tiger_mansion",
    "grant": "tigerBeaten",
    "blurb": "The cossacks' mansion on the far west edge. Yours once the cossacks are chased out."
+  },
+  {
+   "id": "ft_battery",
+   "name": "Tortuga Battery Site",
+   "place": "isla_tortuga",
+   "rect": [
+    211,
+    14,
+    5,
+    4
+   ],
+   "size": "medium",
+   "price": 1400,
+   "seller": "Livia Corsini",
+   "blurb": "A flat bluff with a view of every sail. Good ground for a fort. Nobody lives on Isla Tortuga but the crabs.",
+   "unique": true,
+   "marked": false
+  },
+  {
+   "id": "ch_hueso_house",
+   "name": "Hueso Beach Lot",
+   "place": "cayo_hueso",
+   "rect": [
+    235,
+    28,
+    5,
+    4
+   ],
+   "size": "medium",
+   "price": 1100,
+   "seller": "Livia Corsini",
+   "blurb": "Soft sand and a palm for shade. Build a house and call the whole cay yours.",
+   "unique": true,
+   "marked": false
+  },
+  {
+   "id": "ic_skull_fort",
+   "name": "Calavera Ridge",
+   "place": "isla_calavera",
+   "rect": [
+    247,
+    60,
+    5,
+    4
+   ],
+   "size": "medium",
+   "price": 1500,
+   "seller": "Livia Corsini",
+   "blurb": "A ridge shaped like a skull when the tide is high. A fort here sees the whole far sea.",
+   "unique": true,
+   "marked": false
+  },
+  {
+   "id": "cp_pearl_house",
+   "name": "Perla Lot",
+   "place": "cayo_perla",
+   "rect": [
+    221,
+    47,
+    3,
+    3
+   ],
+   "size": "small",
+   "price": 650,
+   "seller": "Livia Corsini",
+   "blurb": "A tiny cay with a bright white beach. A cottage fits, and not much else.",
+   "unique": true,
+   "marked": false
+  },
+  {
+   "id": "ir_rum_house",
+   "name": "Ron Lot",
+   "place": "isla_ron",
+   "rect": [
+    239,
+    83,
+    3,
+    3
+   ],
+   "size": "small",
+   "price": 650,
+   "seller": "Livia Corsini",
+   "blurb": "A tiny island with a palm grove and a barrel-shaped rock. Somebody once stashed rum here, they say.",
+   "unique": true,
+   "marked": false
+  },
+  {
+   "id": "rn_redoubt",
+   "name": "Black Rock Redoubt",
+   "place": "roca_negra",
+   "rect": [
+    211,
+    77,
+    3,
+    3
+   ],
+   "size": "small",
+   "price": 900,
+   "seller": "Livia Corsini",
+   "blurb": "A black rock with a flat crown. Room for a small fort with a big opinion.",
+   "unique": true,
+   "marked": false
   }
  ],
  "blueprints": [
@@ -954,6 +1056,246 @@
    "gives": {
     "wine": 1
    }
+  },
+  {
+   "id": "tortuga_battery",
+   "name": "Tortuga Battery",
+   "sizes": [
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#6a6a72",
+   "site": "ft_battery",
+   "blurb": "A stone battery with a flag, a harbour wall and a cannon you will never fire. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Foundations",
+     "needs": {
+      "stone": 14,
+      "logs": 4
+     },
+     "xp": 60,
+     "minutes": 120
+    },
+    {
+     "name": "Walls",
+     "needs": {
+      "stone": 20,
+      "plank": 8
+     },
+     "xp": 90,
+     "minutes": 180
+    },
+    {
+     "name": "Battery and flag",
+     "needs": {
+      "stone": 10,
+      "plank": 12,
+      "logs": 6
+     },
+     "xp": 120,
+     "minutes": 180
+    }
+   ]
+  },
+  {
+   "id": "hueso_palm_house",
+   "name": "Hueso Palm House",
+   "sizes": [
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#c8a060",
+   "site": "ch_hueso_house",
+   "blurb": "A palm-thatch house on stilts with a hammock porch. Rest and sleep here, tide on both sides.",
+   "stages": [
+    {
+     "name": "Stilts",
+     "needs": {
+      "logs": 6,
+      "stone": 2
+     },
+     "xp": 40,
+     "minutes": 90
+    },
+    {
+     "name": "Frame and floor",
+     "needs": {
+      "logs": 6,
+      "plank": 8
+     },
+     "xp": 60,
+     "minutes": 120
+    },
+    {
+     "name": "Thatch roof",
+     "needs": {
+      "plank": 10,
+      "logs": 4
+     },
+     "xp": 80,
+     "minutes": 120
+    }
+   ]
+  },
+  {
+   "id": "calavera_skull_fort",
+   "name": "Calavera Skull Fort",
+   "sizes": [
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#8a8a92",
+   "site": "ic_skull_fort",
+   "blurb": "A white stone fort with a skull gate, built into the ridge. Rest and sleep here, under a very dramatic ceiling.",
+   "stages": [
+    {
+     "name": "Ridge cut",
+     "needs": {
+      "stone": 16,
+      "logs": 4
+     },
+     "xp": 70,
+     "minutes": 150
+    },
+    {
+     "name": "Skull gate",
+     "needs": {
+      "stone": 20,
+      "plank": 10
+     },
+     "xp": 100,
+     "minutes": 180
+    },
+    {
+     "name": "Ramparts",
+     "needs": {
+      "stone": 12,
+      "plank": 12,
+      "logs": 6
+     },
+     "xp": 130,
+     "minutes": 180
+    }
+   ]
+  },
+  {
+   "id": "perla_pearl_cottage",
+   "name": "Perla Pearl Cottage",
+   "sizes": [
+    "small"
+   ],
+   "level": 1,
+   "roof": "#e8e4d8",
+   "site": "cp_pearl_house",
+   "blurb": "A tiny white cottage with a pearl-shell roof. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Floor",
+     "needs": {
+      "logs": 4,
+      "stone": 2
+     },
+     "xp": 30,
+     "minutes": 60
+    },
+    {
+     "name": "Walls",
+     "needs": {
+      "plank": 8
+     },
+     "xp": 40,
+     "minutes": 90
+    },
+    {
+     "name": "Shell roof",
+     "needs": {
+      "plank": 6,
+      "logs": 3,
+      "gel": 4
+     },
+     "xp": 60,
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "ron_rum_shack",
+   "name": "Ron Rum Shack",
+   "sizes": [
+    "small"
+   ],
+   "level": 1,
+   "roof": "#7a4a2a",
+   "site": "ir_rum_house",
+   "blurb": "A barrel-shaped shack with a porch swing and a suspiciously heavy cellar door. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Barrel frame",
+     "needs": {
+      "logs": 8
+     },
+     "xp": 30,
+     "minutes": 60
+    },
+    {
+     "name": "Staves",
+     "needs": {
+      "plank": 8
+     },
+     "xp": 40,
+     "minutes": 90
+    },
+    {
+     "name": "Cellar and roof",
+     "needs": {
+      "plank": 6,
+      "stone": 3
+     },
+     "xp": 60,
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "black_rock_redoubt",
+   "name": "Black Rock Redoubt",
+   "sizes": [
+    "small"
+   ],
+   "level": 1,
+   "roof": "#3a3a44",
+   "site": "rn_redoubt",
+   "blurb": "A black stone redoubt on a black rock, with a flagpole and a lantern. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Rock-cut base",
+     "needs": {
+      "stone": 10,
+      "logs": 3
+     },
+     "xp": 50,
+     "minutes": 120
+    },
+    {
+     "name": "Walls",
+     "needs": {
+      "stone": 14,
+      "plank": 6
+     },
+     "xp": 70,
+     "minutes": 150
+    },
+    {
+     "name": "Flag and lantern",
+     "needs": {
+      "stone": 6,
+      "plank": 8
+     },
+     "xp": 90,
+     "minutes": 150
+    }
+   ]
   }
  ],
  "planned": [
