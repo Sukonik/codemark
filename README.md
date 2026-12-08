@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.23.3 The Rival in the Plaza** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.23.3/) · [guide](#the-rival-in-the-plaza-v0233)) 2026-12-08. The Rival in the Plaza: Jon Saphir challenges you in Voltgard.
+
 **v0.23.2 Back Streets and Old Lore** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.23.2/) · [guide](#back-streets-and-old-lore-v0232)) 2026-12-08. Back Streets and Old Lore: the Spark Wands guild hall, the Quiet Workshop, and three Voltgard missions about Jon's relic.
 
 **v0.23.1 The Velvet Door** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.23.1/) · [guide](#the-velvet-door-v0231)) 2026-12-08. The Velvet Door: Lamplight Inn, the Velvet Room, the Gold Spark Manor and three Voltgard missions.
@@ -225,7 +227,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.23.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.23.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.23.3** The Rival in the Plaza | 2026-12-08 | Jon Saphir encounter: courier warning, yes or no challenge, land boss fight, friendship offer. | [Play](https://sukonik.github.io/codemark/versions/v0.23.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.23.3/m/) | [source](https://github.com/Sukonik/codemark/commit/1809afc) |
 | **v0.23.2** Back Streets and Old Lore | 2026-12-08 | Spark Wands guild hall, Quiet Workshop, Glow Ink, three lore missions. | [Play](https://sukonik.github.io/codemark/versions/v0.23.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.23.2/m/) | [source](https://github.com/Sukonik/codemark/commit/f636a72) |
 | **v0.23.1** The Velvet Door | 2026-12-08 | Lamplight Inn, Velvet Room, Gold Spark Manor, three missions with a side to pick. | [Play](https://sukonik.github.io/codemark/versions/v0.23.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.23.1/m/) | [source](https://github.com/Sukonik/codemark/commit/ebb7c1d) |
 | **v0.23** Voltgard | 2026-12-08 | Kingdom 3 Voltgard: Ward Gate, lamp plaza, lightning and ward magic, rebel back quarter. | [Play](https://sukonik.github.io/codemark/versions/v0.23/) | [Phone](https://sukonik.github.io/codemark/versions/v0.23/m/) | [source](https://github.com/Sukonik/codemark/commit/eb4fa26) |
@@ -920,6 +923,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## The Rival in the Plaza (v0.23.3)
+
+Enter Voltgard through the Ward Gate and Mira Tal will run up with a rumor. Walk to the middle of Lamp Plaza a little later and Jon appears. Say yes to fight now, or schedule it. Win for gold, lose and try again a day later, and either way he offers friendship. All lore is DRAFT.
+
 ## Back Streets and Old Lore (v0.23.2)
 
 Talk to Ermengarde Pike on the bench west of the plaza, then visit Konrad Ehlert at the Quiet Workshop on the south avenue. Greta Ehlert wants five sea salt for Street Sanctuary. Caspar Wynn's Puppet Strings leads to Lin Sato at the Glow Ink, in the back quarter. Vera Lindt's hall is now the Spark Wands guild. All lore is DRAFT.
@@ -1537,7 +1544,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.23.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.23.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -1555,7 +1562,7 @@ The [playable versions page](https://sukonik.github.io/codemark/versions/) recor
 | v0.13 to v0.13.3 | Hearth and Anvil, and the trade economy (v0.13 BUILT; later slices PLAN) | Cooking at a hearth, smithing at an anvil, then a second business, servants and stewards, thanes and followers | Plan: [v0.13 plan](docs/plans/v0.13-crafts-and-trade.md) |
 | v0.14 to v0.14.3 | Kingdom 2: Lyceria and the Orchard Road (PLAN) | A peaceful orchard and vineyard road, then the mercantile Arcanum | Plan: [v0.14 plan](docs/plans/v0.14-second-region.md) |
 | v0.20 to v0.20.4 | The BlackBeast Order (v0.20.0, v0.20.1 (Business Menu), v0.20.2 (Black Magic) and v0.20.3 (Quests, Status, Enemy Bases) BUILT; combat guilds v0.20.3.1, story and followers v0.20.3.2 and Break the Order v0.20.4 are PLAN) | The Order's letter and hall in Lyceria, bound stewards and servants, Black Magic tiers, and the quest to break them | Plan: [v0.20 plan](docs/plans/v0.20-blackbeast-order.md), [v0.20.3 plan](docs/plans/v0.20.3-bases.md) |
-| v0.23 to v0.23.2 | Kingdom 3: Voltgard (v0.23, v0.23.1 and v0.23.2 BUILT, later slices PLAN) | The bright city of lightning and wards, the Ward Gate, and the rebels' back quarter; then the secret society, the Kessler mansion, Spark Wands guild and purification quests | Plan: [v0.23 plan](docs/plans/v0.23-kingdom-3-voltgard.md) |
+| v0.23 to v0.23.5 | Kingdom 3: Voltgard (v0.23 to v0.23.3 BUILT, later slices PLAN) | The bright city of lightning and wards, the Ward Gate, and the rebels' back quarter; then the secret society, the Kessler mansion, Spark Wands guild and purification quests | Plan: [v0.23 plan](docs/plans/v0.23-kingdom-3-voltgard.md) |
 | v1.0 | The Frontier | Cairn, gear, frontier progression and polish | [#7](https://github.com/Sukonik/codemark/pull/7) |
 | v1.1 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |
 

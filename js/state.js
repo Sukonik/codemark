@@ -104,6 +104,7 @@ function defaults() {
     tidelove: { promised: false, gifts: [], cass: 0 },
     mansion: { stage: 0, path: null, funds: 0, guests: 0 },   // v0.16.3: Nissa's dream (0 untold, 1 told, 2 saving together, 3 bought) and people sheltered there   // v0.16.1: Nissa Tidelove's promise and the gifts you have had from her
     emancipation: { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 },   // v0.15.2: freed people, those sent to safety, and your name with Aldermark's nobles (k1), Lyceria (k2) and townsfolk
+    jon: { courier: false, state: 'idle', nextDay: 0, dueAt: 0, fights: 0, wins: 0, losses: 0, friend: null, friendAsked: false },   // v0.23.3: the first encounter with Jon Saphir (data/jon.json)
     anna: { bonus: false, state: '', paid: false, mansion: false, gift4k: false, title: '', royal: false, outfit: 'annastasia' },   // v0.18.6: Annastasia Valcrest and King Aldric's gifts
     lyceria: { standing: 0, cleared: {}, duke: false },
     teahaven: { standing: 0, greeted: false, sold: 0, lanes: 0, contracts: {} },   // v0.20.3.4: standing with the Blue Goblins of Teahaven (data/teahaven.json)
@@ -1768,6 +1769,23 @@ export function bossWon(id) {
   logEvent(`Defeated ${b.name}`); checkDeeds(); autosave();
   return res;
 }
+
+// ---------- v0.23.3: Jon Saphir, the friendly bout (data/jon.json; the scene is js/jon.js) ----------
+export const jonCfg = () => D.jon;
+export function jonSchedule(opt) {            // opt is one of D.jon.schedule.options; returns false when he is simply left to find you later
+  const J = S.jon, now = nowMin();
+  if (opt.minutes === 0) { J.state = 'idle'; J.nextDay = S.time.day + 1; return false; }
+  let at = opt.clock != null ? (S.time.day - 1 + (opt.nextDay ? 1 : 0)) * 1440 + opt.clock : now + opt.minutes;
+  if (at <= now + 10) at += 1440;
+  J.state = 'scheduled'; J.dueAt = Math.max(at, now + 10); logEvent('Agreed a bout with Jon Saphir'); autosave(); return true;
+}
+export function jonOutcome(win) {             // no serious repercussions: a win pays gold, a loss just opens a rematch a day later
+  const J = S.jon, C = D.jon; J.fights++; let gold = 0;
+  if (win) { J.wins++; gold = J.wins === 1 ? C.gold.first : C.gold.rematch; S.gold += gold; S.stats.earned += gold; emit('gold'); J.state = 'done'; S.flags.jonBeaten = true; }
+  else { J.losses++; J.state = 'idle'; J.nextDay = S.time.day + 1; S.flags.jonLost = true; }
+  logEvent(win ? 'Beat Jon Saphir in a friendly bout' : 'Lost a friendly bout to Jon Saphir. A rematch is open'); checkDeeds(); autosave(); return gold;
+}
+export function jonFriend(yes) { const J = S.jon; J.friend = !!yes; J.friendAsked = true; S.flags[yes ? 'jonFriend' : 'jonRival'] = true; logEvent(yes ? 'Jon Saphir is a friend' : 'Jon Saphir is a friendly rival'); autosave(); }
 
 // ---------- Packets: a save file the player holds ----------
 export function toPacket() {

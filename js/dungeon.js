@@ -3,6 +3,7 @@
 import * as G from './state.js';
 import { UI, toast, dialog, lumen, refreshHud } from './ui.js';
 import { makeBossArt } from './bossart.js';
+import { jonDown } from './jon.js';
 import { newBoss, bossHurt, bossStep, exposed } from './boss.js';
 
 const T = 32;
@@ -174,7 +175,7 @@ export function bossHit(sc, sl, dmg, src) {
     if (e.t === 'kneel') { sc.float(sl.x, sl.y - sl.h - 14, 'the eye is struck!', '#9fe8ff'); sc.cameras.main.shake(220, 0.008); }
     if (e.t === 'stunned') { sc.float(sl.x, sl.y - sl.h - 14, 'STUNNED - the core is open!', '#ffd36a'); sc.cameras.main.flash(160, 255, 200, 120); }
   }
-  if (sl.hp <= 0) bossDown(sc, sl);
+  if (sl.hp <= 0) { if (def.jon) jonDown(sc, sl); else bossDown(sc, sl); }
   return true;
 }
 function bossDown(sc, sl) {

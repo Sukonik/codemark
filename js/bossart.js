@@ -32,6 +32,23 @@ export function makeBossArt(scene) {
     c.strokeStyle = '#d8e2e6'; c.lineWidth = 6; c.beginPath(); c.moveTo(100, 126); c.quadraticCurveTo(118, 78, 97, 12); c.stroke();                 // the curved blade
     c.strokeStyle = '#7fb6d6'; c.lineWidth = 2; c.beginPath(); c.moveTo(102, 124); c.quadraticCurveTo(114, 78, 99, 16); c.stroke();
   });
+  // Jon Saphir (v0.23.3): a quiet traveler in a midnight coat with cyan glyphs stitched along the hem, silver coming into dark hair, and a glowing wand.
+  cv(scene, 'boss_jon_saphir', 120, 150, (c) => {
+    ell(c, 56, 142, 30, 6, 'rgba(10,14,24,.35)');
+    cut(c, g => { g.rect(40, 100, 14, 38); }, '#1c2236', .6); cut(c, g => { g.rect(62, 100, 14, 38); }, '#1c2236', .6);
+    cut(c, g => { g.ellipse(46, 138, 13, 6, 0, 0, 7); }, '#10141f', .4); cut(c, g => { g.ellipse(70, 138, 13, 6, 0, 0, 7); }, '#10141f', .4);
+    cut(c, g => { g.moveTo(28, 128); g.bezierCurveTo(22, 90, 26, 58, 40, 46); g.lineTo(76, 46); g.bezierCurveTo(90, 58, 94, 90, 88, 128); g.closePath(); }, '#24304e', 1.1);   // the long midnight coat
+    c.strokeStyle = '#5fe6f2'; c.lineWidth = 2; for (const x of [34, 46, 58, 70, 82]) { c.beginPath(); c.moveTo(x, 122); c.lineTo(x + 4, 114); c.lineTo(x + 8, 122); c.stroke(); }   // glyph hem
+    cut(c, g => { g.moveTo(52, 46); g.lineTo(58, 100); g.lineTo(64, 46); g.closePath(); }, '#101626', .5);                                        // coat opening
+    cut(c, g => { g.ellipse(30, 56, 12, 10, 0, 0, 7); }, '#2e3c5e', .8); cut(c, g => { g.ellipse(86, 56, 12, 10, 0, 0, 7); }, '#2e3c5e', .8);   // shoulders
+    cut(c, g => { g.ellipse(58, 30, 17, 19, 0, 0, 7); }, '#d9b494', 1);                                                                           // face
+    cut(c, g => { g.moveTo(40, 28); g.bezierCurveTo(40, 8, 76, 8, 76, 28); g.bezierCurveTo(70, 18, 48, 18, 40, 28); g.closePath(); }, '#2a2630', .6);   // dark hair
+    c.strokeStyle = '#d8dde6'; c.lineWidth = 3; c.beginPath(); c.moveTo(46, 17); c.quadraticCurveTo(58, 9, 68, 15); c.stroke();                     // the silver streak
+    dot(c, 52, 32, 2, '#1a1a22'); dot(c, 64, 32, 2, '#1a1a22');
+    c.strokeStyle = 'rgba(12,14,24,.3)'; c.lineWidth = 6; c.beginPath(); c.moveTo(96, 112); c.lineTo(108, 52); c.stroke();
+    c.strokeStyle = '#8a8a96'; c.lineWidth = 4; c.beginPath(); c.moveTo(94, 108); c.lineTo(105, 50); c.stroke();                                    // the wand
+    dot(c, 106, 46, 6, 'rgba(95,230,242,.35)'); dot(c, 106, 46, 3, '#9ff4ff');
+  });
   // The Rock-Giant: stacked boulder sheets with one glowing crystal eye in its chest.
   cv(scene, 'boss_rock_giant', 220, 248, (c) => {
     ell(c, 110, 236, 84, 10, 'rgba(10,14,24,.4)');
