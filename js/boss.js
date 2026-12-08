@@ -44,7 +44,7 @@ export function bossHurt(def, st, dmg, src, now) {
 export function bossStep(def, st, ctx, now) {
   const out = { vx: 0, vy: 0, mult: 1, acts: [] };
   const { dist, ux, uy } = ctx, hpFrac = st.hp / def.hp;
-  if (!st.enraged && hpFrac < 0.4) { st.enraged = true; out.acts.push({ t: 'enrage' }); }
+  if (!st.enraged && hpFrac < 0.4) { st.enraged = true; if (def.duel && def.duel.healPct) st.hp = Math.min(def.hp, st.hp + def.hp * def.duel.healPct); out.acts.push({ t: 'enrage' }); }
   const rage = st.enraged ? 1.25 : 1;
   const chase = (stop = 40) => { if (dist > stop) { out.vx = ux; out.vy = uy; out.mult = rage; } };
   const bite = (range, dmg) => { if (dist < range && now - st.hitAt >= def.hitMs / rage) { st.hitAt = now; out.acts.push({ t: 'melee', dmg }); } };
@@ -55,6 +55,12 @@ export function bossStep(def, st, ctx, now) {
     if (st.phase === 'chase') {
       chase(42); bite(48, def.damage);
       if (dist < d.dashRange && dist > 70 && now >= st.nextDash) { st.dashDir = [ux, uy]; st.nextDash = now + d.dashEvery / rage; setPhase(st, 'windup', now); out.acts.push({ t: 'windup', ms: d.dashWindup }); }
+      else if (d.masonEvery && dist < d.waveRange && now >= (st.nextMason || (st.nextMason = now + d.masonEvery))) {   // Mason's Big Idea: usually nothing, every fourth is accidentally brilliant
+        st.nextMason = now + d.masonEvery; st.masonN = (st.masonN || 0) + 1; const useful = st.masonN % 4 === 0;
+        out.acts.push({ t: useful ? 'masonHit' : 'mason' }); if (useful) { st.openUntil = now + d.masonOpenMs; setPhase(st, 'open', now); }
+      }
+      else if (d.solarEvery && dist > 100 && dist < d.solarRange && now >= (st.nextSolar || (st.nextSolar = now + d.solarEvery))) { st.nextSolar = now + d.solarEvery / rage; out.acts.push({ t: 'solar', dmg: d.solarDmg, ux, uy, range: d.solarRange }); }
+      else if (st.enraged && d.stormEvery && dist > 90 && dist < d.waveRange && now >= (st.nextStorm || 0)) { st.nextStorm = now + d.stormEvery; out.acts.push({ t: 'storm', dmg: d.stormDmg, ux, uy }); }
       else if (dist > 110 && dist < d.waveRange && now >= st.nextWave) { st.nextWave = now + d.waveEvery / rage; out.acts.push({ t: 'wave', dmg: d.waveDmg, range: d.waveRange, ux, uy }); }
     } else if (st.phase === 'windup') {
       if (el >= d.dashWindup) setPhase(st, 'dash', now);

@@ -133,12 +133,27 @@ export function bossTick(sc, sl, time, dt, d) {
 }
 function ring(sc, x, y, r, col, ms) { const c = sc.add.circle(x, y, 8, col, 0.3).setStrokeStyle(2, 0xffffff).setDepth(7000); sc.tweens.add({ targets: c, radius: r, alpha: 0.05, duration: ms, onComplete: () => c.destroy() }); }
 function bossAct(sc, sl, def, a, time, ux, uy) {
-  const S = G.S, water = 1 - Math.min(0.8, G.gearStat('waterResist') / 100);
+  const S = G.S, water = 1 - Math.min(0.8, G.gearStat('waterResist') / 100), ai = def.duel && def.duel.ai && def.duel.ai[a.t];
+  if (ai) sc.float(sl.x, sl.y - sl.h - (a.t === 'enrage' ? 10 : 0), ai.name, ai.color);   // Jon's powers are named AIs (data/jon.json)
   switch (a.t) {
+    case 'solar': {   // Gia's Solar Ray: a bright line toward you, then it fires
+      const ang = Math.atan2(a.uy, a.ux), beam = sc.add.rectangle(sl.x, sl.y - 14, a.range, 6, 0xffe070, 0.35).setOrigin(0, 0.5).setRotation(ang).setDepth(7000);
+      const sx = sl.x, sy = sl.y - 14, px = S.pos.x, py = S.pos.y - 10;
+      sc.tweens.add({ targets: beam, scaleY: 6, alpha: 0.9, duration: 800, onComplete: () => {
+        sc.tweens.add({ targets: beam, alpha: 0, duration: 200, onComplete: () => beam.destroy() });
+        const dx = S.pos.x - sx, dy = S.pos.y - 10 - sy, along = dx * Math.cos(ang) + dy * Math.sin(ang), side = Math.abs(-dx * Math.sin(ang) + dy * Math.cos(ang));
+        if (along > 0 && along < a.range && side < 22) sc.hitPlayer(sl, { damage: Math.max(1, Math.round(a.dmg)), cause: 'boss' });
+      } });
+      break;
+    }
+    case 'storm': for (const off of [-0.5, 0, 0.5]) {   // Prompt Storm: three bolts in a fan
+      const c = sc.add.ellipse(sl.x, sl.y - 14, 20, 10, 0xb060e0, 0.85).setStrokeStyle(2, 0xffffff).setDepth(7000), cs = Math.cos(off), sn = Math.sin(off), tx = S.pos.x + (a.uy * -off * 70), ty = S.pos.y - 10 + (a.ux * off * 70);
+      sc.tweens.add({ targets: c, x: tx, y: ty, duration: 700, onComplete: () => { c.destroy(); if (Math.hypot(S.pos.x - tx, S.pos.y - 10 - ty) < 30) sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); } });
+    } break;
     case 'melee': sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); break;
-    case 'windup': sc.float(sl.x, sl.y - sl.h, 'charging!', '#ffe9a0'); break;
-    case 'open': sc.float(sl.x, sl.y - sl.h, 'OPEN', '#9fe8ff'); break;
-    case 'enrage': sc.float(sl.x, sl.y - sl.h - 10, 'enraged', '#ff8f7a'); sc.cameras.main.shake(200, 0.006); break;
+    case 'windup': if (!ai) sc.float(sl.x, sl.y - sl.h, 'charging!', '#ffe9a0'); break;
+    case 'open': if (!ai) sc.float(sl.x, sl.y - sl.h, 'OPEN', '#9fe8ff'); break;
+    case 'enrage': if (ai) ring(sc, sl.x, sl.y, 70, 0x8fffa0, 900); else sc.float(sl.x, sl.y - sl.h - 10, 'enraged', '#ff8f7a'); sc.cameras.main.shake(200, 0.006); break;
     case 'wave': {
       const c = sc.add.ellipse(sl.x, sl.y - 14, 26, 12, 0x7fd6ff, 0.8).setStrokeStyle(2, 0xffffff).setDepth(7000), tx = S.pos.x, ty = S.pos.y - 10;
       sc.tweens.add({ targets: c, x: tx, y: ty, duration: 650, onComplete: () => { c.destroy(); if (Math.hypot(S.pos.x - tx, S.pos.y - 10 - ty) < 34) sc.hitPlayer(sl, { damage: Math.max(1, Math.round(a.dmg * water)), cause: 'boss' }); } });

@@ -28,8 +28,8 @@
     "jon": true,
     "art": "jon_saphir",
     "size": [
-      64,
-      64
+      42,
+      42
     ],
     "hp": 420,
     "damage": 5,
@@ -48,7 +48,49 @@
       "dashMult": 3.4,
       "dashDmg": 7,
       "guardMs": 1500,
-      "openMs": 2400
+      "openMs": 2400,
+      "stormEvery": 4200,
+      "stormDmg": 3,
+      "ai": {
+        "wave": {
+          "name": "Ace's Fireburst",
+          "color": "#ff9a5a"
+        },
+        "windup": {
+          "name": "Carl's Boost",
+          "color": "#7fd6ff"
+        },
+        "open": {
+          "name": "Carl lost the thread! OPEN",
+          "color": "#9fe8ff"
+        },
+        "mason": {
+          "name": "Mason Jar Gun... jammed",
+          "color": "#c9c9d6"
+        },
+        "masonHit": {
+          "name": "Mason Jar Gun hit something! OPEN",
+          "color": "#9fff9f"
+        },
+        "storm": {
+          "name": "Jake's Grape Attack",
+          "color": "#b060e0"
+        },
+        "solar": {
+          "name": "Gia's Solar Ray",
+          "color": "#ffe070"
+        },
+        "enrage": {
+          "name": "Julie's Circle of Rejuvenation",
+          "color": "#8fffa0"
+        }
+      },
+      "masonEvery": 9000,
+      "masonOpenMs": 1800,
+      "solarEvery": 7500,
+      "solarDmg": 6,
+      "solarRange": 300,
+      "healPct": 0.1
     }
   },
   "gold": {
@@ -287,5 +329,6 @@
     "kingdom": "Wandering",
     "shade": "#334b53",
     "tech_note": "Kept his official royal-anime design (blue armor, swept hair, coat hem); only added glasses and a cyan brooch and trim to read tech forward."
-  }
+  },
+  "_ai_note": "DRAFT. Jon's browser tabs are characters, and each battle power belongs to one of them (personalities from Nate's brief). Ace's Fireburst is a bolt. Carl's Boost is a fast dash, and Carl loses the thread and leaves Jon open. Mason Jar Gun usually jams, but every fourth shot is accidentally brilliant and opens Jon up. Jake's Grape Attack is a three-bolt volley once Jon is losing. Gia's Solar Ray is a telegraphed beam. Julie's Circle of Rejuvenation heals Jon a little when he is in trouble."
 }
