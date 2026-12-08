@@ -1160,7 +1160,7 @@
     "orchard_road"
    ],
    "mix": {
-    "tree": 3,
+    "tree": 1,
     "white_oak": 3,
     "pecan_tree": 1,
     "cherry_blossom": 1,
@@ -1251,7 +1251,7 @@
    "tile": "T",
    "places": [],
    "mix": {
-    "tree": 3,
+    "tree": 1,
     "douglas_fir": 3,
     "sugar_maple": 2,
     "hinoki_cypress": 1,

@@ -2810,6 +2810,45 @@
    ],
    "kitchen": [],
    "proposed": true
+  },
+  "br_caravan": {
+   "keeper": "Tarek Basma",
+   "greeting": "Everything that grows has a price somewhere else. I carry it there and take a small cut of the difference. Sit, show me your cargo.",
+   "buys": [
+    "dates",
+    "gum_arabic",
+    "acacia_thorns",
+    "baobab_fruit",
+    "baobab_pulp",
+    "marula_fruit",
+    "nutmeg",
+    "mace",
+    "cacao_pods",
+    "coconuts",
+    "mangoes",
+    "bananas",
+    "silk_cotton",
+    "bark_tubes",
+    "yucca_fibers",
+    "seed_pods",
+    "sea_grapes",
+    "tropical_almonds",
+    "palm_fronds",
+    "dune_glass"
+   ],
+   "sells": [
+    {
+     "id": "waterskin",
+     "name": "Waterskin",
+     "price": 30,
+     "give": {
+      "waterskin": 1
+     }
+    }
+   ],
+   "kitchen": [],
+   "caravan": true,
+   "proposed": true
   }
  },
  "investments": [
@@ -2829,6 +2868,51 @@
     "Look for the coins at dawn. If a coin is ever late, it is because a monkey stole it, and I will personally apologise to you."
    ],
    "later": "The garden is doing great. Eight coins a day, like we said. Tell the leaf I said hi."
+  },
+  {
+   "id": "sahrani_caravan",
+   "npc": "tarek_basma",
+   "name": "The Sahrani Caravan",
+   "cost": 500,
+   "daily": 26,
+   "blurb": "A share in the Sahrani caravan through the Barren Reach. Back it with 500 gold and it pays 26 gold every morning.",
+   "pitch": [
+    "Every cart that leaves here comes back heavier. I need two more camels, a better tarp and a guard I can afford.",
+    "A share costs 500 gold. You get 26 gold every morning, rain or sand."
+   ],
+   "thanks": [
+    "Done. Your name goes on the ledger, in ink, which out here is a sign of respect.",
+    "Look for the coins at dawn. If the caravan is late, so are they."
+   ],
+   "later": "The caravan is in the black, and so are you. Twenty-six a day, as agreed."
   }
- ]
+ ],
+ "caravan": {
+  "shop": "br_caravan",
+  "base": 0.3,
+  "perTier": 0.05,
+  "tiers": [
+   [
+    0,
+    "Stranger"
+   ],
+   [
+    200,
+    "Known face"
+   ],
+   [
+    600,
+    "Regular"
+   ],
+   [
+    1500,
+    "Trusted partner"
+   ],
+   [
+    4000,
+    "Caravan friend"
+   ]
+  ],
+  "blurb": "Dates, spices, gum and glass fetch more here than anywhere else, and the more you trade, the better the rate."
+ }
 }

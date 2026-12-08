@@ -1290,7 +1290,7 @@ export function openShop(kind) {
         }
       }
     },
-  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab(kind)] : []), ...(cfg.teaRumors ? [teaRumorsTab()] : []), ...(cfg.legends ? [legendsTab(cfg.legends)] : []), ...(cfg.contracts ? [contractsTab()] : []), ...(cfg.teahaven ? [standingTab()] : []), ...(cfg.beast ? [bfTab(cfg.beast)] : []), ...(G.RS().boards.includes(kind) ? [boardTab(kind)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab(kind)] : []), ...(cfg.teaRumors ? [teaRumorsTab()] : []), ...(cfg.legends ? [legendsTab(cfg.legends)] : []), ...(cfg.contracts ? [contractsTab()] : []), ...(cfg.caravan ? [ledgerTab()] : []), ...(cfg.teahaven ? [standingTab()] : []), ...(cfg.beast ? [bfTab(cfg.beast)] : []), ...(G.RS().boards.includes(kind) ? [boardTab(kind)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
 }
 // A blacksmith: every guild weapon for coin, and a note on which guild it belongs to.
 export function openForge(id) {
@@ -1899,6 +1899,10 @@ function bfTab(id) {   // v0.22: standing and requests for a beastfolk town
     const reqs = t.contracts.map(c => { const why = G.bfContractWhy(id, c); return `<li class="row"><span class="grow"><b>${esc(c.text)}</b><small>${c.n} ${esc(G.item(c.item).name)} for ${c.gold} gold and ${c.stand} standing${why ? ' · ' + esc(why) : ''}</small></span><button data-bfd="${c.id}" ${why ? 'disabled' : ''}>Deliver</button></li>`; }).join('');
     return `<p><b>${esc(G.bfTier(id))}</b> · ${v} standing${nx ? ` · ${nx[0] - v} more for ${esc(nx[1])}` : ''}</p><p>${esc(t.perk.text)}</p><ul class="list">${t.tiers.map(([min, nm]) => `<li class="row"><span class="grow"><b>${esc(nm)}</b><small>${min} standing${v >= min ? ' · reached' : ''}</small></span></li>`).join('')}</ul><h3 class="section">Requests</h3><p>Honest goods, paid on delivery. Each can be filled again after ${t.contractDays} days.</p><ul class="list">${reqs}</ul>`; },
     bind: body => body.onclick = e => { const b = e.target.closest('[data-bfd]'); if (b && G.bfDeliver(id, b.dataset.bfd)) { toast('Delivered. The Eyrie remembers.', 'gold big'); refreshHud(); renderSheet(); } } };
+}
+function ledgerTab() {   // v0.24.2: the Sahrani trade ledger
+  return { id: 'ledger', label: 'Ledger', render: () => { const c = G.caravan(), nx = G.tradeNext(), t = G.tradeTier();
+    return `<p>${esc(c.blurb)}</p><p><b>${esc(c.tiers[t][1])}</b> · ${G.S.trade.earned} gold traded in ${G.S.trade.sales} sales · +${Math.round((c.base + c.perTier * t) * 100)}% on caravan goods${nx ? ` · ${nx[0]} more gold for ${esc(nx[1])}` : ''}</p><ul class="list">${c.tiers.map(([min, nm], i) => `<li class="row"><span class="grow"><b>${esc(nm)}</b><small>${min} gold traded · +${Math.round((c.base + c.perTier * i) * 100)}%${i <= t ? ' · reached' : ''}</small></span></li>`).join('')}</ul>`; } };
 }
 function standingTab() {
   return { id: 'standing', label: 'Standing', render: () => { const v = G.thStanding(), nx = G.thNext(), P = G.TH().perk;

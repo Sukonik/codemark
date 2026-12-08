@@ -6202,6 +6202,100 @@
     "bread"
    ],
    "tags": "original fantasy RPG Barren Reach character"
+  },
+  {
+   "id": "tarek_basma",
+   "name": "Tarek Basma",
+   "x": 203,
+   "y": 468,
+   "cloak": "#c89a3a",
+   "skin": "#9a6a44",
+   "role": "Caravan factor",
+   "where": "Barren Reach",
+   "lines": [
+    "Tarek Basma, factor for the Sahrani caravan. I buy what grows and sell what it is worth where it is worth more.",
+    "Dates, gum, spice and glass. Bring it here and I pay a premium, and the more we trade, the better the rate gets.",
+    "The caravan is for sale in pieces. Ask about a share, if you like steady money."
+   ],
+   "bio": "A caravan factor who runs the Sahrani trading stop in the Barren Reach. NEW draft character, not in the registry. Needs a lore review.",
+   "likes": [
+    "honey",
+    "bread"
+   ],
+   "stages": [
+    {
+     "unless": [
+      "tradeAsked"
+     ],
+     "set": [
+      "tradeAsked"
+     ],
+     "toast": "Caravan contract offered",
+     "log": "Tarek Basma offered House {house} a caravan contract",
+     "lines": [
+      "First, a small job. The Sahrani house wants five dates from the desert palms and three lumps of gum from the acacias on Sunscar Ridge.",
+      "Bring them and I will pay 120 gold and put you in the ledger as a friend of the caravan."
+     ]
+    },
+    {
+     "if": [
+      "tradeAsked"
+     ],
+     "unless": [
+      "tradeContract"
+     ],
+     "has": {
+      "dates": 5,
+      "gum_arabic": 3
+     },
+     "take": {
+      "dates": 5,
+      "gum_arabic": 3
+     },
+     "set": [
+      "tradeContract"
+     ],
+     "gold": 120,
+     "toast": "Contract paid. +120 gold",
+     "log": "House {house} filled the Sahrani caravan contract",
+     "lines": [
+      "Five dates and three lumps of gum. Dry, clean and counted. That is how a caravan stays alive.",
+      "One more thing. The road needs spears. Prove yourself against forty foes in the field and the Long Spear will let you ride as an escort."
+     ]
+    },
+    {
+     "if": [
+      "tradeContract"
+     ],
+     "unless": [
+      "escortDone"
+     ],
+     "minKills": 40,
+     "set": [
+      "escortDone"
+     ],
+     "gold": 300,
+     "toast": "Long Spear escort job done. +300 gold",
+     "log": "House {house} rode escort for the Long Spear",
+     "lines": [
+      "Forty foes down. The Long Spear's captain sent word: you may ride with the next caravan.",
+      "Your first escort is paid. Three hundred gold, and a good name on the road."
+     ]
+    },
+    {
+     "if": [
+      "tradeContract"
+     ],
+     "unless": [
+      "escortDone"
+     ],
+     "lines": [
+      "The Long Spear wants forty foes in your record before you ride escort. Keep fighting, and keep your water full."
+     ]
+    }
+   ],
+   "tags": "original fantasy RPG Barren Reach character",
+   "proposed": true
   }
  ]
 }

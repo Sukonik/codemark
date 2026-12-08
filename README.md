@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.24.2 Caravans and Desert Trade** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.24.2/) · [guide](#caravans-and-desert-trade-v0242)) 2026-12-08. Caravans and Desert Trade: the Sahrani Caravan Stop, a trade ledger, a caravan share, and sturdier, more varied trees.
+
 **v0.24.1 More Trees and Plants** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.24.1/) · [guide](#more-trees-and-plants-v0241)) 2026-12-08. More Trees and Plants: 32 regional trees, each with its own fruit or crafting drops, from the tundra to the Caribbean.
 
 **v0.24 The Barren Reach** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.24/) · [guide](#the-barren-reach-v024)) 2026-12-08. The Barren Reach: the Hot Desert opens east of Voltgard, with heat, water and a great oasis.
@@ -247,7 +249,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.24.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.24.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.24.2** Caravans and Desert Trade | 2026-12-08 | Sahrani Caravan Stop, trade ledger, caravan share, grounded and more varied trees. | [Play](https://sukonik.github.io/codemark/versions/v0.24.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.24.2/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.24.1** More Trees and Plants | 2026-12-08 | 32 regional trees with fruit and crafting drops, in every region. | [Play](https://sukonik.github.io/codemark/versions/v0.24.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.24.1/m/) | [source](https://github.com/Sukonik/codemark/commit/f053242) |
 | **v0.24** The Barren Reach | 2026-12-08 | The Barren Reach desert, heat and water, the great oasis, an inn and a glassworks. | [Play](https://sukonik.github.io/codemark/versions/v0.24/) | [Phone](https://sukonik.github.io/codemark/versions/v0.24/m/) | [source](https://github.com/Sukonik/codemark/commit/9941770) |
 | **v0.23.5.6** Walking Townsfolk | 2026-12-08 | Ring at every inn, strolling townsfolk, less lag near doors. | [Play](https://sukonik.github.io/codemark/versions/v0.23.5.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.23.5.6/m/) | [source](https://github.com/Sukonik/codemark/commit/fa4b1c3) |
@@ -953,6 +956,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Caravans and Desert Trade (v0.24.2)
+
+Walk east along the caravan road in the Barren Reach to the Sahrani Caravan Stop. Tarek Basma buys dates, gum arabic, baobab fruit, nutmeg, mace, cacao, coconuts and more at a premium, and the Ledger tab shows your tier. Ask him for the contract (5 dates and 3 gum arabic), then the Long Spear escort job (40 kills). A share in the caravan costs 500 gold and pays 26 gold a day. New draft character: Tarek Basma. All lore is DRAFT until Nate reviews it. Plan: docs/plans/v0.24-barren-reach.md.
+
 ## More Trees and Plants (v0.24.1)
 
 Walk through the regions and chop or pick the trees. Every tree gives wood, and most give a bonus: fruit, nuts, sap, spices or fibres. Coconuts and baobab pulp count as a drink in the Barren Reach. The trees and drop chances are all in data/trees.json. All lore is DRAFT until Nate reviews it. Plan: docs/plans/v0.24-barren-reach.md.
@@ -1614,7 +1621,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.24.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.24.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -1633,7 +1640,7 @@ The [playable versions page](https://sukonik.github.io/codemark/versions/) recor
 | v0.14 to v0.14.3 | Kingdom 2: Lyceria and the Orchard Road (PLAN) | A peaceful orchard and vineyard road, then the mercantile Arcanum | Plan: [v0.14 plan](docs/plans/v0.14-second-region.md) |
 | v0.20 to v0.20.4 | The BlackBeast Order (v0.20.0, v0.20.1 (Business Menu), v0.20.2 (Black Magic) and v0.20.3 (Quests, Status, Enemy Bases) BUILT; combat guilds v0.20.3.1, story and followers v0.20.3.2 and Break the Order v0.20.4 are PLAN) | The Order's letter and hall in Lyceria, bound stewards and servants, Black Magic tiers, and the quest to break them | Plan: [v0.20 plan](docs/plans/v0.20-blackbeast-order.md), [v0.20.3 plan](docs/plans/v0.20.3-bases.md) |
 | v0.23 to v0.23.5 | Kingdom 3: Voltgard (v0.23 to v0.23.5 BUILT, later slices PLAN) | The bright city of lightning and wards, the Ward Gate, and the rebels' back quarter; then the secret society, the Kessler mansion, Spark Wands guild and purification quests | Plan: [v0.23 plan](docs/plans/v0.23-kingdom-3-voltgard.md) |
-| v0.24 to v0.24.6 | The Barren Reach, the Hot Desert (v0.24 and v0.24.1 BUILT, later slices PLAN) | Heat and water, the great oasis, More Trees and Plants, caravans, glassblowing, the Dune Riders, Darius Kane's exile and the road to Yuhold | Plan: [v0.24 plan](docs/plans/v0.24-barren-reach.md) |
+| v0.24 to v0.24.6 | The Barren Reach, the Hot Desert (v0.24 to v0.24.2 BUILT, later slices PLAN) | Heat and water, the great oasis, More Trees and Plants, caravans, glassblowing, the Dune Riders, Darius Kane's exile and the road to Yuhold | Plan: [v0.24 plan](docs/plans/v0.24-barren-reach.md) |
 | v1.0 | The Frontier | Cairn, gear, frontier progression and polish | [#7](https://github.com/Sukonik/codemark/pull/7) |
 | v1.1 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |
 

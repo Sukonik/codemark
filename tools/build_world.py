@@ -1009,6 +1009,8 @@ BR_BUILDINGS = [
      "keeper": "Ama Owusu", "lines": ["A long low inn of baked brick with a green awning. Cool water in clay jars stands in every window, and nobody is turned away from the shade.", "Ama Owusu keeps the great oasis. She says the water belongs to whoever is thirsty."]},
     {"id": "br_glassworks", "name": "The Dune Glassworks", "kind": "shop", "look": "ropeloft", "x": 214, "y": 462, "w": 7, "h": 4, "roof": "#6ab8c8", "door": [217, 466],
      "keeper": "Rosa Lindqvist", "lines": ["A furnace the size of a cart, fed with desert sand until it runs gold and then clear. Shelves of bottles, lamps and little glass animals catch the sun.", "Rosa Lindqvist blows glass from the dunes. She sells what the heat made, and she keeps a few pieces she will not sell."]},
+    {"id": "br_caravan", "name": "The Sahrani Caravan Stop", "kind": "shop", "look": "leanto", "x": 198, "y": 462, "w": 6, "h": 4, "roof": "#c89a3a", "door": [200, 466],
+     "keeper": "Tarek Basma", "lines": ["Striped awnings, stacked crates and a line of patient camels. A slate by the door lists today's rates for dates, gum, spice and glass.", "Tarek Basma buys what the land grows and carries it where it pays. The Sahrani house lends its name to the sign."]},
     {"id": "br_camp", "name": "Darius's Lone Camp", "kind": "hall", "look": "leanto", "x": 236, "y": 462, "w": 5, "h": 3, "roof": "#8a6a3a", "door": [238, 465],
      "keeper": "Darius Kane", "lines": ["A lean-to of sailcloth and dune-glass, one bedroll and a very clean sword. Everything out here is arranged so one person can reach it in the dark.", "Darius Kane keeps no visitors' chair. He keeps the coals warm anyway."]},
 ]

@@ -9581,6 +9581,52 @@
    "age_group": "Working adult",
    "age_inferred": true,
    "kingdom": "Barren Reach"
+  },
+  "tarek_basma": {
+   "version": 6,
+   "category": "npc",
+   "variant": "exp1_reach_tarek_basma",
+   "name": "Tarek Basma",
+   "seed": 3500007,
+   "gender": "male",
+   "species": "human",
+   "body": "broad",
+   "hairstyle": "swept",
+   "headwear": "none",
+   "face": "mature",
+   "expression": "warm",
+   "outfit": "robe",
+   "prop": "none",
+   "asymmetry": "none",
+   "pose": "grounded",
+   "flow": "cape",
+   "primary": "#c89a3a",
+   "accent": "#8a5a2a",
+   "skin": "#9a6a44",
+   "hair": "#2a1e18",
+   "border": true,
+   "preset": {
+    "preset_name": "game_tarek_basma",
+    "canvas_size": "48x48",
+    "perspective": "Top-Down 3/4",
+    "head_to_body_ratio": "1:4",
+    "outline_style": "Selective Colored (Sel-Out)",
+    "palette_max_colors": 18,
+    "shading_technique": "Soft Hue-Shifted",
+    "primary_silhouette_hook": "swept hair + armor with left pauldron + grounded sword and flowing scarf",
+    "animation_frames": {
+     "idle": 4,
+     "walk": 4,
+     "action": 3
+    },
+    "release_scope": "expansion",
+    "evolves_from": null,
+    "has_inferred_details": true
+   },
+   "age": 39,
+   "age_group": "Working adult",
+   "age_inferred": true,
+   "kingdom": "Barren Reach"
   }
  },
  "mobs": {
