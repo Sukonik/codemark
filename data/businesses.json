@@ -2543,6 +2543,67 @@
     }
    ],
    "proposed": true
+  },
+  "vg_lampworks": {
+   "keeper": "Lio Fenwick",
+   "greeting": "Every lamp in this room is a prototype of the one in your home someday. Take a copper bundle and build your own.",
+   "buys": [
+    "ore",
+    "gel"
+   ],
+   "sells": [
+    {
+     "id": "vg_ore",
+     "name": "Copper ore (10)",
+     "price": 70,
+     "give": {
+      "ore": 10
+     }
+    },
+    {
+     "id": "vg_gel",
+     "name": "Slime gel (10)",
+     "price": 55,
+     "give": {
+      "gel": 10
+     }
+    }
+   ]
+  },
+  "vg_kitchen": {
+   "keeper": "Odo Brisk",
+   "greeting": "Lightning cooks faster than fire and burns more evenly. Mostly.",
+   "buys": [
+    "ale",
+    "bread",
+    "veggie_soup",
+    "rabbit_stew",
+    "apple_tart"
+   ],
+   "sells": [
+    {
+     "id": "vg_stew",
+     "name": "Stormfired stew (full heal)",
+     "price": 11,
+     "heal": 999
+    },
+    {
+     "id": "vg_bread",
+     "name": "Flash-baked bread",
+     "price": 3,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "vg_ale",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    }
+   ]
   }
  },
  "investments": [

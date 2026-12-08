@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.23",
+   "name": "Voltgard",
+   "date": "2026-12-08",
+   "commit": "eb4fa26",
+   "summary": "Kingdom 3 opens: Voltgard, the bright city of lightning and wards, with a Ward Gate, a lamp plaza, a mill, a ward hall, two shops, and the rebels' back quarter.",
+   "highlights": [
+    "Voltgard city south of the Hawkfall road: Lamp Plaza, avenue, Lightguard Gatehouse, Kessler Lightning Mill and The Radiant Grid ward hall",
+    "Ward Gate: Warden Ilse Werner checks every visitor (ten kills) before opening it",
+    "Learn Storm Circuit lightning from Magda Voss and City Lattice wards from Mila Ehlert",
+    "The rebels' back quarter behind the Number Door: Anja Ehlert points you to Mira Tal, who hands you the number code",
+    "First Lightning Lamp Works and The Lightning Kitchen are shops; The Spark Wands Hall waits for its guild",
+    "Fourteen characters from the lore registry live in the city",
+    "The map grew 68 rows south and dungeons moved with it; old saves load untouched, even ones saved inside a dungeon"
+   ],
+   "screenshots": [
+    "desktop-city-wide.jpg",
+    "desktop-lamp-plaza.jpg",
+    "desktop-avenue-night.jpg",
+    "desktop-back-quarter.jpg",
+    "phone-lamp-plaza.jpg"
+   ]
+  },
+  {
    "version": "v0.22.5.1",
    "name": "Clean Cutouts",
    "date": "2026-12-08",

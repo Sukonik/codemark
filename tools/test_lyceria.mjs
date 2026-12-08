@@ -48,8 +48,8 @@ const g2 = S.gold; assert.ok(G.lyceriaDuke()); assert.equal(S.gold, g2 + 20000);
 S = fresh(); for (const id of ['amira_sahrani', 'samira_haddad', 'pim_sorrel']) { const f = G.followerDef(id); assert.ok(f && !f.quest && !f.rescue && !f.guild, id); assert.match(G.recruitWhy(id), /not met/); G.meet(id); assert.equal(G.recruitWhy(id), '', id + ' can join once met'); assert.ok(G.joinParty(id)); G.sendToProperty(id, 'home'); assert.equal(G.waitingAt(id), 'home'); }
 // old saves: dungeon positions move down 96 rows, everything else stays
 const old = JSON.parse(JSON.stringify(G.S)); old.rev = 10; old.pos = { x: 15 * 32, y: 367 * 32 }; delete old.lyceria;
-const m = G.migrate(old); assert.equal(m.pos.y, 463 * 32); assert.equal(m.lyceria.standing, 0); assert.equal(m.lyceria.duke, false);
+const m = G.migrate(old); assert.equal(m.pos.y, 531 * 32); assert.equal(m.lyceria.standing, 0); assert.equal(m.lyceria.duke, false);
 const land = JSON.parse(JSON.stringify(G.S)); land.rev = 10; land.pos = { x: 100 * 32, y: 300 * 32 }; assert.equal(G.migrate(land).pos.y, 300 * 32);
 // the world grew and the gate is where Kofi says
-assert.equal(D.world.rows.length, 514); const gate = D.world.gates.find(g => g.id === 'lyceria_gate'); assert.equal(gate.flag, 'lyceriaOpen');
+assert.equal(D.world.rows.length, 582); const gate = D.world.gates.find(g => g.id === 'lyceria_gate'); assert.equal(gate.flag, 'lyceriaOpen');
 console.log('lyceria ok');

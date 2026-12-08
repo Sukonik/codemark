@@ -819,6 +819,46 @@ FH_BUILDINGS = [
 for b in FH_BUILDINGS: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 buildings += FH_BUILDINGS
 FH_LAMPS = [[x, 404] for x in range(16, 48, 5)] + [[x, 400] for x in (22, 26, 36, 47)] + [[44, 410], [44, 418], [44, 426]]
+# ---------- v0.23 Voltgard (DRAFT): Kingdom 3, the bright city carved out of the cliffs south of Lyceria ----------
+# The road south of Lyceria (x104 to 105, row 441) runs on through a ward-checked gate (Ilse Werner, data/npcs.json) into the city. The rebels' quarter lies at the back, behind a number-code door.
+VG_ROWS = 68                                               # the map grows south by 68 rows; the dungeon blocks below it move down with it (a save migration shifts anyone saved inside one)
+for _ in range(VG_ROWS): g.append(["H"] * W)
+H += VG_ROWS
+VG = [70, 450, 140, 509]
+def crect(x0, y0, x1, y1, ch):   # the grid is taller than H here (H lags behind len(g)), so carve straight into g
+    for yy in range(y0, y1 + 1):
+        for xx in range(x0, x1 + 1):
+            if 0 <= xx < W and 0 <= yy < len(g): g[yy][xx] = ch
+crect(71, 451, 139, 498, ".")                               # the city floor
+crect(104, 442, 105, 451, ":")                              # the road from Lyceria through the cliff
+crect(104, 451, 105, 498, ":")                              # the avenue
+crect(72, 470, 138, 471, ":")                               # the cross street
+crect(96, 462, 113, 469, "P")                               # the Lamp Plaza
+crect(86, 500, 124, 508, ".")                               # the back of the city
+crect(104, 499, 105, 505, ":")                              # the way to the Number Door
+VG_BUILDINGS = [
+    {"id": "vg_gatehouse", "name": "Lightguard Gatehouse", "kind": "hall", "look": "quayhouse", "x": 95, "y": 453, "w": 6, "h": 4, "roof": "#3a4a6a", "door": [98, 457],
+     "keeper": "Bastian Krol", "lines": ["A grey stone watchhouse with a lightning blade over the door. Lightguard knights drill in the yard and take their precision very seriously.", "Voltgard claims no crime. The Lightguard would like that to stay true on paper."]},
+    {"id": "vg_mill", "name": "Kessler Lightning Mill", "kind": "hall", "look": "voltmill", "x": 76, "y": 453, "w": 10, "h": 6, "roof": "#d9a933", "door": [81, 459],
+     "keeper": "Magda Voss", "lines": ["Copper coils, glass spheres and a hum you feel in your teeth. House Kessler owns the mills; Magda Voss keeps them running, mostly alone.", "Half of Voltgard's lamps are lit from this room."]},
+    {"id": "vg_wardhall", "name": "The Radiant Grid", "kind": "hall", "look": "wardhall", "x": 108, "y": 453, "w": 8, "h": 5, "roof": "#e8e4d8", "door": [112, 458],
+     "keeper": "Mila Ehlert", "lines": ["A white hall wrapped in a faint hexagon grid of light. This is where Voltgard's wards are taught, tested and renewed.", "A plaque: Purification before power. Order before comfort."]},
+    {"id": "vg_lampworks", "name": "First Lightning Lamp Works", "kind": "shop", "look": "ropeloft", "x": 120, "y": 455, "w": 6, "h": 4, "roof": "#c8a060", "door": [122, 459],
+     "keeper": "Lio Fenwick"},
+    {"id": "vg_kitchen", "name": "The Lightning Kitchen", "kind": "shop", "look": "dockshed", "x": 76, "y": 474, "w": 6, "h": 4, "roof": "#3a7a8a", "door": [78, 478],
+     "keeper": "Odo Brisk"},
+    {"id": "vg_wands", "name": "The Spark Wands Hall", "kind": "hall", "look": "slipway", "x": 120, "y": 474, "w": 7, "h": 4, "roof": "#6a3a8a", "door": [123, 478],
+     "keeper": "Vera Lindt", "lines": ["A narrow hall with a violet roof and a line of scorched practice dummies. Nobody here has ever beaten Vera Lindt's draw.", "The Spark Wands duel for speed. A sign says: Wasted motion is the only real enemy."]},
+    {"id": "vg_numberdoor", "name": "The Number Door", "kind": "hall", "look": "burrow", "x": 100, "y": 502, "w": 8, "h": 4, "roof": "#5a3a3a", "door": [104, 506],
+     "keeper": "Saskia Kessler", "lines": ["A plain door with a keypad of brass numbers. The rebels of Voltgard meet here, in the back of the bright city where the wards are thinnest.", "They say black magic is hidden in this quarter. They say a lot of things."]},
+    {"id": "vg_shack1", "name": "Back Alley Workshop", "kind": "hall", "look": "burrow", "x": 88, "y": 503, "w": 5, "h": 3, "roof": "#4a4a5a", "door": [90, 506],
+     "keeper": "Rebel workshop", "lines": ["Wire, solder and a door that stays shut. The soldering iron is still warm."]},
+    {"id": "vg_shack2", "name": "Smugglers' Store", "kind": "hall", "look": "burrow", "x": 116, "y": 503, "w": 5, "h": 3, "roof": "#4a3a2a", "door": [118, 506],
+     "keeper": "Rebel store", "lines": ["Crates stamped with Kessler marks that are not quite right."]},
+]
+for b in VG_BUILDINGS: crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
+buildings += VG_BUILDINGS
+VG_LAMPS = [[x, 452 + i * 6] for i in range(0, 8) for x in (103, 106)] + [[x, 470] for x in range(76, 138, 8)] + [[103, 500], [106, 500], [103, 504], [106, 504]]
 _npcs = _json.load(open(_os.path.join(_here, "..", "data", "npcs.json")))
 _npcs = _npcs["npcs"] if isinstance(_npcs, dict) else _npcs
 _land = _json.load(open(_os.path.join(_here, "..", "data", "land.json")))["plots"]
@@ -958,6 +998,8 @@ world = {
     "gates": [{"id": "aldermark_gate", "name": "The Aldermark Gate", "rect": [84, 177, 112, 177], "back": [100, 176], "flag": "aldermarkOpen", "msg": "The gate is shut. Speak with Captain Voss at the gate."},
               {"id": "lyceria_gate", "name": "The Lyceria Gate", "rect": [104, OR[3], 105, OR[3]], "back": [104, OR[3] - 2], "flag": "lyceriaOpen", "msg": "Lyceria's gate is shut. Captain Kofi Mensah, just this side of it, wants proof you help people: free someone first."},
               {"id": "foxhollow_gate", "name": "The Foxhollow Pass", "rect": [55, 430, 59, 431], "back": [62, 430], "flag": "foxhollowOpen", "msg": "The pass to Foxhollow is shut tight. Gatekeeper Rue Tamsin, just this side of it, only opens it for friends of Hawkfall or the Quiet Knives."},
+              {"id": "voltgard_gate", "name": "The Voltgard Ward Gate", "rect": [104, 446, 105, 446], "back": [104, 440], "flag": "voltgardOpen", "msg": "The Ward Gate hums shut. Warden Ilse Werner, just this side of it, runs a ward check on every visitor before she lets them into the bright city."},
+              {"id": "rebel_gate", "name": "The Number Door Passage", "rect": [104, 499, 105, 499], "back": [104, 496], "flag": "rebelCode", "msg": "A brass keypad blocks the passage to the back of the city. You need a number code. Somebody in Voltgard hands them out, quietly."},
               {"id": "hawkfall_gate", "name": "The Hawkfall Pass", "rect": [149, 410, 151, 410], "back": [145, 410], "flag": "hawkfallOpen", "msg": "The pass to Hawkfall is watched. Warden Kessa Ardwin, just this side of it, lets in Hawkline archers and friends of the captives."}],   # v0.12: closed until your crest is registered
     "tolls": [{"id": "gate_river", "name": "The Gate Toll", "rect": [174, 80, 177, 80], "gold": 15, "minutes": 240}],   # the sea road to the gateway costs a small toll
     "spore": [[GX0, EDGE_END + 1, GX1, GY1]],      # toxic air: slow poison unless you wear a Filter Mask (roads and camps are clear)
@@ -985,6 +1027,7 @@ world = {
         {"id": "applewick", "name": "Applewick", "rect": [APPLE[0], APPLE[1], APPLE[2], APPLE[3]]},
         {"id": "orchard_road", "name": "The Orchard Road", "rect": [OR[0], OR[1] - 1, OR[2], OR[3] + 2]},
         {"id": "lyceria", "name": "Lyceria, the Arcanum", "rect": [LY[0], LY[1], LY[2], LY[3] + 2]},
+        {"id": "voltgard", "name": "Voltgard", "rect": VG},
         {"id": "hawkfall", "name": "Hawkfall", "rect": HF},
         {"id": "foxhollow", "name": "Foxhollow", "rect": FH},             # before dustwind_plain               # before sunscar_ridge: placeOfTile returns the first match
         {"id": "teahaven", "name": "Teahaven", "rect": [38, -32, 63, -15]},
@@ -1027,7 +1070,7 @@ world = {
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS],
     "fauna": FAUNA + OR_FAUNA + LY_FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 55, 31], "max": 7},

@@ -374,6 +374,27 @@ const JP = {
     ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 3; for (const x of [ox + 10, ox + w - 14]) { ctx.beginPath(); ctx.arc(x, top + h - 12, 7, 0, 7); ctx.stroke(); }   // rope coils
     ctx.fillStyle = '#2a2018'; ctx.fillRect(dx - 10, top + h - 26, 22, 26);
   },
+  voltmill(ctx, b, w, h, ox, top, T, dx) {       // v0.23 Voltgard: a brick mill with a copper coil tower, a glass sphere and sparks
+    ctx.fillStyle = '#8a5a44'; ctx.fillRect(ox + 2, top + 22, w - 4, h - 22);
+    ctx.strokeStyle = 'rgba(40,24,18,.4)'; ctx.lineWidth = 1.2; for (let y = top + 30; y < top + h; y += 9) { ctx.beginPath(); ctx.moveTo(ox + 2, y); ctx.lineTo(ox + w - 2, y); ctx.stroke(); }
+    ctx.fillStyle = b.roof; ctx.fillRect(ox - 2, top + 16, w + 4, 9);
+    const tx = ox + w * 0.72;
+    ctx.fillStyle = '#b87333'; ctx.fillRect(tx - 7, top - 4, 14, 24);
+    ctx.strokeStyle = '#6a3a1a'; ctx.lineWidth = 2; for (let y = top; y < top + 18; y += 5) { ctx.beginPath(); ctx.moveTo(tx - 7, y); ctx.lineTo(tx + 7, y + 3); ctx.stroke(); }   // the copper coil
+    ctx.fillStyle = 'rgba(160,220,255,.85)'; ctx.beginPath(); ctx.arc(tx, top - 10, 9, 0, 7); ctx.fill(); ctx.strokeStyle = '#2a6a9a'; ctx.lineWidth = 1.5; ctx.stroke();   // the glass sphere
+    ctx.strokeStyle = '#ffe36a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(tx - 4, top - 14); ctx.lineTo(tx + 1, top - 10); ctx.lineTo(tx - 2, top - 8); ctx.lineTo(tx + 4, top - 4); ctx.stroke();   // a bolt inside
+    ctx.fillStyle = '#ffe36a'; for (const [sx, sy] of [[tx - 16, top - 6], [tx + 15, top - 12], [tx + 12, top + 2]]) ctx.fillRect(sx, sy, 3, 3);   // sparks
+    ctx.fillStyle = '#2a2018'; ctx.fillRect(dx - 11, top + h - 26, 22, 26);
+    ctx.fillStyle = '#ffe36a'; ctx.fillRect(ox + 14, top + 34, 10, 10); ctx.fillRect(ox + 32, top + 34, 10, 10);   // lit windows
+  },
+  wardhall(ctx, b, w, h, ox, top, T, dx) {       // v0.23 Voltgard: a pale hall with a hexagon grid of light across the front and a halo over the door
+    ctx.fillStyle = '#ecebe2'; ctx.fillRect(ox + 2, top + 14, w - 4, h - 14);
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 4, top + 18); ctx.lineTo(ox + w / 2, top - 4); ctx.lineTo(ox + w + 4, top + 18); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(70,200,225,.75)'; ctx.lineWidth = 1.5;
+    for (let cx = ox + 14; cx < ox + w - 8; cx += 18) for (let cy = top + 30; cy < top + h - 12; cy += 16) { ctx.beginPath(); for (let k = 0; k < 6; k++) { const a = Math.PI / 3 * k; const px = cx + Math.cos(a) * 8, py = cy + Math.sin(a) * 8; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath(); ctx.stroke(); }   // the Radiant Grid
+    ctx.strokeStyle = 'rgba(120,230,245,.9)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(dx + 3, top + h - 34, 12, Math.PI, 0); ctx.stroke();   // a halo
+    ctx.fillStyle = '#2a2018'; ctx.fillRect(dx - 11, top + h - 26, 22, 26);
+  },
   quayhouse(ctx, b, w, h, ox, top, T, dx) {
     ctx.fillStyle = '#8a8e96'; ctx.fillRect(ox + 2, top + 8, w - 4, h - 8);
     ctx.strokeStyle = 'rgba(40,44,52,.4)'; ctx.lineWidth = 1.2; for (let y = top + 18; y < top + h; y += 9) { ctx.beginPath(); ctx.moveTo(ox + 2, y); ctx.lineTo(ox + w - 2, y); ctx.stroke(); }
@@ -475,7 +496,7 @@ export function makeBuilding(scene, b) {
       const ox = 4, top = 16, dx = ox + (b.door[0] - b.x) * T + 8;
       if (b.look !== 'sandgarden') { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(ox + 6, top + h - 4, w, 10); }
       JP[b.look](ctx, b, w, h, ox, top, T, dx);
-      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse', 'burrow', 'slipway', 'dockshed', 'ropeloft', 'quayhouse', 'forum', 'arsenal'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
+      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse', 'burrow', 'slipway', 'dockshed', 'ropeloft', 'quayhouse', 'forum', 'arsenal', 'voltmill', 'wardhall'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
     });
   }
   const T = 32, w = b.w * T, h = b.h * T, roofH = Math.round(h * 0.58);
