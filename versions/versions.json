@@ -4,7 +4,7 @@
    "version": "v0.22.5",
    "name": "Sea Refinements",
    "date": "2026-12-08",
-   "commit": "pending",
+   "commit": "af68ee7",
    "summary": "Cleaner boat wording and menus after the boathouse, shipwright island and far sea updates.",
    "highlights": [
     "Pirate ship names no longer read 'the The Blackbeard' in toasts, the log or the boat lists",
