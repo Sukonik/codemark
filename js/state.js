@@ -84,6 +84,7 @@ function defaults() {
     gear: { armor: null, jewelry: null, mask: null, head: null, crown: null, eyes: null, neck: null, shoulders: null, arms: null, cape: null, hands: null, ring1: null, ring2: null, ring3: null, ring4: null, ring5: null, feet: null, wrist: null, ward: null, tech: null },   // v0.12.7: a full equipment screen
     status: { poison: 0 },
     invest: {},
+    trade: { earned: 0, sales: 0 },   // v0.24.2: the Sahrani caravan ledger
     bestiary: {},
     gate: { tollUntil: 0, motherDown: 0, motherDrop: false },
     animals: { tended: {} },
@@ -608,13 +609,19 @@ export function take(id, n = 1) {
 }
 export function spend(g) { if (S.gold < g) return false; S.gold -= g; emit('gold'); return true; }
 export function priceFor(id, shop) {
-  const bonus = 1 + 0.03 * (skillLevel('commerce') - 1) + fashionBonus() + guildPerk('sellBonus') + thSellPerk(shop) + bfSellPerk(shop);
+  const bonus = 1 + 0.03 * (skillLevel('commerce') - 1) + fashionBonus() + guildPerk('sellBonus') + thSellPerk(shop) + bfSellPerk(shop) + caravanPerk(shop);
   return Math.max(1, Math.round(item(id).value * bonus));
 }
+// v0.24.2 the Sahrani caravan: a premium on the goods the Caravan Stop buys, growing with the ledger
+export const caravan = () => D.biz?.caravan;
+export const tradeTier = () => { const c = caravan(); let t = 0; if (c) c.tiers.forEach(([min], i) => { if ((S.trade?.earned || 0) >= min) t = i; }); return t; };
+export const tradeNext = () => { const c = caravan(), t = tradeTier(); return c && c.tiers[t + 1] ? [c.tiers[t + 1][0] - (S.trade?.earned || 0), c.tiers[t + 1][1]] : null; };
+export const caravanPerk = shop => { const c = caravan(); return c && shop === c.shop ? c.base + c.perTier * tradeTier() : 0; };
 export function sell(id, n, shop) {
   n = Math.min(n, S.inv[id] || 0); if (!n) return 0;
   const g = priceFor(id, shop) * n;
   take(id, n); S.gold += g;
+  if (shop && shop === caravan()?.shop) { const t0 = tradeTier(); S.trade.earned += g; S.trade.sales += n; if (tradeTier() > t0) logEvent(`Sahrani caravan ledger: ${caravan().tiers[tradeTier()][1]}`); }
   S.stats.sold[id] = (S.stats.sold[id] || 0) + n; S.stats.earned += g;
   emit('gold'); addXp('commerce', g * 2);
   if (shop && /^(teahaven|th_)/.test(shop)) thSold(g);

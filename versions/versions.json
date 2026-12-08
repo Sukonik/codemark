@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.24.2",
+   "name": "Caravans and Desert Trade",
+   "date": "2026-12-08",
+   "commit": "009de79",
+   "summary": "The Sahrani Caravan Stop opens in the Barren Reach: a trade ledger with premium prices on desert goods, a caravan share that pays daily, a contract and a Long Spear escort job. Desert trees are grounded and more unique trees replace the plain ones.",
+   "highlights": [
+    "The Sahrani Caravan Stop (Tarek Basma, a proposed character) buys dates, gum, spice, glass and tropical goods at a premium",
+    "A trade ledger: the more gold you trade, the better the rate (five tiers, up to +55%)",
+    "Back the Sahrani Caravan for 500 gold and it pays 26 gold every morning",
+    "A caravan contract and the Long Spear escort job",
+    "Joshua trees no longer float, and many plain trees were replaced with unique regional ones",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "desktop-caravan-stop.jpg",
+    "desktop-reach-trees.jpg",
+    "phone-caravan-stop.jpg",
+    "phone-reach-trees.jpg"
+   ]
+  },
+  {
    "version": "v0.24.1",
    "name": "More Trees and Plants",
    "date": "2026-12-08",
