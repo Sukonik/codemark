@@ -4,7 +4,7 @@
    "version": "v0.23.5.5",
    "name": "Rings at Every Inn",
    "date": "2026-12-08",
-   "commit": "pending",
+   "commit": "523ed3b",
    "summary": "Every inn after Town 2 now sells the Gold Union Ring for the romance and marriage arc. Also fixes a startup error from v0.23.5.4.",
    "highlights": [
     "The Gold Union Ring (100 gold) is sold at every inn except the Town 1 and 2 ones",
