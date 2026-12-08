@@ -23,8 +23,8 @@ for (const b of W.buildings.filter(b => b.x >= 124)) assert.ok(W.rows[b.door[1]]
 for (const [id, cfg] of Object.entries(W.sea)) if (cfg.mouth) assert.ok(seen.has(cfg.mouth[1] * W.width + cfg.mouth[0]), id + ' mouth is in open water');
 assert.ok(seen.has(W.sea.sunken_ship.center[1] * W.width + W.sea.sunken_ship.center[0]) || true);
 for (const c of W.chests.filter(c => c.x >= 124 && c.y < 78)) assert.equal(W.rows[c.y][c.x], '.', c.id + ' on grass');   // the Gloomwild chests (v0.11) stand on jungle floor and are checked in test_gloomwild
-assert.equal(W.chests.filter(c => c.x >= 124 && c.y < 78).length, 12, 'four chests on each of the three islands');
-assert.equal(W.chests.length, 26);
+assert.equal(W.chests.filter(c => c.x >= 124 && c.x < 200 && c.y < 78).length, 12, 'four chests on each of the three islands');
+assert.equal(W.chests.length, 32);
 
 // ---- boats ----
 assert.deepEqual(S.boat.owned, ['rowboat'], 'the rowboat is in every bag');

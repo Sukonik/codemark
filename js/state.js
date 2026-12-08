@@ -547,7 +547,10 @@ export const spellSlots = () => S.magic.slots.map(id => (id && S.magic.known.inc
 export function discover(id) {
   const pl = D.world.places?.find(p => p.id === id);
   if (!pl || S.discovered.includes(id)) return false;
-  S.discovered.push(id); logEvent(`Discovered ${pl.name}`); emit('discover', pl); return true;
+  S.discovered.push(id); logEvent(`Discovered ${pl.name}`); emit('discover', pl);
+  const ch = D.sea?.charting;   // v0.22.4: discover every far island and the charting flag is set (data/sea.json)
+  if (ch && ch.islands.includes(id) && ch.islands.every(i => S.discovered.includes(i))) { S.flags[ch.flag] = true; logEvent('The far sea is charted'); }
+  return true;
 }
 
 // ---------- optional content preferences ----------
@@ -965,7 +968,7 @@ export function buyPlot(id) {
   if (blueprint(def.prebuilt)?.castle) castleGift();
   emit('gold'); emit('land'); checkDeeds(); autosave(); return true;
 }
-export const blueprintsFor = def => (D.land?.blueprints || []).filter(b => !!b.restore === !!def.damaged && b.sizes.includes(def.size) && (!b.frontier || S?.flags.tollandDeeds));   // v0.13.3: speaking with Gideon Tolland unlocks extra blueprints
+export const blueprintsFor = def => (D.land?.blueprints || []).filter(b => !!b.restore === !!def.damaged && b.sizes.includes(def.size) && (!b.frontier || S?.flags.tollandDeeds) && (def.unique ? b.site === def.id : !b.site));   // v0.22.4: island plots offer only their own unique build   // v0.13.3: speaking with Gideon Tolland unlocks extra blueprints
 export function stageNeeds(bp, stage) {
   const disc = Math.min(0.5, guildPerk('buildDiscount') + (bondBuff('orrin') ? 0.05 : 0) + (S.flags.tollandDeeds ? 0.1 : 0));
   return Object.fromEntries(Object.entries(bp.stages[stage].needs).map(([k, n]) => [k, Math.max(1, Math.ceil(n * (1 - disc)))]));

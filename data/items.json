@@ -2532,6 +2532,345 @@
     "mult": 1.0,
     "cd": 3500
    }
+  },
+  "cinder_shark": {
+   "name": "Cinder-Fin Shark",
+   "sprite": "sm_cinder_shark",
+   "sea": true,
+   "hp": 20,
+   "damage": 6,
+   "speed": 46,
+   "xp": 70,
+   "aggro": 190,
+   "hitMs": 1300,
+   "tier": "common",
+   "pirate": "blackbeard",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "cutout": true
+  },
+  "barnacle_crab": {
+   "name": "Galleon Barnacle Crab",
+   "sprite": "sm_barnacle_crab",
+   "sea": true,
+   "hp": 26,
+   "damage": 5,
+   "speed": 26,
+   "xp": 65,
+   "aggro": 150,
+   "hitMs": 1500,
+   "tier": "common",
+   "pirate": "henry_morgan",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "reach": 30,
+   "cutout": true
+  },
+  "razor_manta": {
+   "name": "Razor-Manta Ray",
+   "sprite": "sm_razor_manta",
+   "sea": true,
+   "hp": 16,
+   "damage": 7,
+   "speed": 58,
+   "xp": 75,
+   "aggro": 210,
+   "hitMs": 1100,
+   "tier": "common",
+   "pirate": "black_bart",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "cutout": true
+  },
+  "viper_skiff": {
+   "name": "Viper Skiff",
+   "sprite": "sm_viper_skiff",
+   "sea": true,
+   "hp": 18,
+   "damage": 6,
+   "speed": 50,
+   "xp": 70,
+   "aggro": 200,
+   "hitMs": 1200,
+   "tier": "common",
+   "pirate": "anne_bonny",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "cutout": true
+  },
+  "fog_siren": {
+   "name": "Fog-Shroud Siren",
+   "sprite": "sm_fog_siren",
+   "sea": true,
+   "hp": 20,
+   "damage": 7,
+   "speed": 36,
+   "xp": 90,
+   "aggro": 220,
+   "hitMs": 1600,
+   "tier": "common",
+   "pirate": "mary_read",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "hours": [
+    18,
+    8
+   ],
+   "cutout": true
+  },
+  "spark_piranha": {
+   "name": "Spark-Fin Piranha",
+   "sprite": "sm_spark_piranha",
+   "sea": true,
+   "hp": 9,
+   "damage": 4,
+   "speed": 64,
+   "xp": 45,
+   "aggro": 230,
+   "hitMs": 800,
+   "tier": "weak",
+   "pirate": "calico_jack",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "cutout": true
+  },
+  "blaze_leviathan": {
+   "name": "Blaze-Maw Leviathan",
+   "sprite": "sm_blaze_leviathan",
+   "sea": true,
+   "hp": 60,
+   "damage": 16,
+   "speed": 32,
+   "xp": 300,
+   "aggro": 220,
+   "hitMs": 1800,
+   "tier": "epic",
+   "pirate": "charles_vane",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "reach": 60,
+   "hours": [
+    15,
+    6
+   ],
+   "cutout": true
+  },
+  "vault_guardian": {
+   "name": "Sunken Vault Guardian",
+   "sprite": "sm_vault_guardian",
+   "sea": true,
+   "hp": 50,
+   "damage": 12,
+   "speed": 24,
+   "xp": 260,
+   "aggro": 160,
+   "hitMs": 1900,
+   "tier": "epic",
+   "pirate": "william_kidd",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "reach": 44,
+   "cutout": true
+  },
+  "blood_sawfish": {
+   "name": "Blood-Tide Sawfish",
+   "sprite": "sm_blood_sawfish",
+   "sea": true,
+   "hp": 24,
+   "damage": 8,
+   "speed": 50,
+   "xp": 85,
+   "aggro": 200,
+   "hitMs": 1200,
+   "tier": "common",
+   "pirate": "olonnais",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "reach": 34,
+   "cutout": true
+  },
+  "prism_swordfish": {
+   "name": "Prism-Fin Swordfish",
+   "sprite": "sm_prism_swordfish",
+   "sea": true,
+   "hp": 18,
+   "damage": 6,
+   "speed": 60,
+   "xp": 70,
+   "aggro": 220,
+   "hitMs": 1000,
+   "tier": "common",
+   "pirate": "stede_bonnet",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "reach": 34,
+   "cutout": true
+  },
+  "scythe_thresher": {
+   "name": "Scythe-Tail Thresher",
+   "sprite": "sm_scythe_thresher",
+   "sea": true,
+   "hp": 30,
+   "damage": 9,
+   "speed": 44,
+   "xp": 100,
+   "aggro": 200,
+   "hitMs": 1400,
+   "tier": "common",
+   "pirate": "edward_low",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "reach": 38,
+   "cutout": true
+  },
+  "swamp_gator": {
+   "name": "Swamp-Mire Alligator",
+   "sprite": "sm_swamp_gator",
+   "sea": true,
+   "hp": 28,
+   "damage": 8,
+   "speed": 34,
+   "xp": 85,
+   "aggro": 170,
+   "hitMs": 1500,
+   "tier": "common",
+   "pirate": "jean_lafitte",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "reach": 34,
+   "cutout": true
   }
  },
  "enemyTiers": {

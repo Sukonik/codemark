@@ -293,7 +293,8 @@
      "bg": "#e8e4d8",
      "fg": "#15151c"
     }
-   }
+   },
+   "mob": "cinder_shark"
   },
   {
    "id": "henry_morgan",
@@ -317,7 +318,8 @@
      "bg": "#a8222a",
      "fg": "#d9a933"
     }
-   }
+   },
+   "mob": "barnacle_crab"
   },
   {
    "id": "black_bart",
@@ -342,7 +344,8 @@
      "bg": "#15151c",
      "fg": "#e8e4d8"
     }
-   }
+   },
+   "mob": "razor_manta"
   },
   {
    "id": "anne_bonny",
@@ -367,7 +370,8 @@
      "bg": "#15151c",
      "fg": "#c8c8d0"
     }
-   }
+   },
+   "mob": "viper_skiff"
   },
   {
    "id": "mary_read",
@@ -392,7 +396,8 @@
      "bg": "#1c2a3a",
      "fg": "#c8c8d0"
     }
-   }
+   },
+   "mob": "fog_siren"
   },
   {
    "id": "calico_jack",
@@ -418,7 +423,8 @@
      "bg": "#15151c",
      "fg": "#e8e4d8"
     }
-   }
+   },
+   "mob": "spark_piranha"
   },
   {
    "id": "charles_vane",
@@ -442,7 +448,8 @@
      "bg": "#15151c",
      "fg": "#e8e4d8"
     }
-   }
+   },
+   "mob": "blaze_leviathan"
   },
   {
    "id": "william_kidd",
@@ -467,7 +474,8 @@
      "bg": "#1c3a5a",
      "fg": "#d9c890"
     }
-   }
+   },
+   "mob": "vault_guardian"
   },
   {
    "id": "olonnais",
@@ -491,7 +499,8 @@
      "bg": "#8a1a1a",
      "fg": "#e8e4d8"
     }
-   }
+   },
+   "mob": "blood_sawfish"
   },
   {
    "id": "stede_bonnet",
@@ -515,7 +524,8 @@
      "bg": "#15151c",
      "fg": "#e8e4d8"
     }
-   }
+   },
+   "mob": "prism_swordfish"
   },
   {
    "id": "edward_low",
@@ -539,7 +549,8 @@
      "bg": "#15151c",
      "fg": "#c8c8d0"
     }
-   }
+   },
+   "mob": "scythe_thresher"
   },
   {
    "id": "jean_lafitte",
@@ -565,7 +576,8 @@
      "bg": "#2a4a8a",
      "fg": "#d8c890"
     }
-   }
+   },
+   "mob": "swamp_gator"
   }
  ],
  "sailHint": "Press the action button on the pier to sail. Land by pressing it again next to a beach or dock."

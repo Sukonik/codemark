@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.22.4",
+   "name": "The Far Sea",
+   "date": "2026-12-08",
+   "commit": "194ffc9",
+   "summary": "A far sea east of the old edge with six uninhabited Caribbean-style islands, a unique build on each, twelve paper-cut sea and river mobs, and an exploration quest.",
+   "highlights": [
+    "The sea grows: 60 more columns of open water east of the old edge, so nothing existing moves",
+    "Six uninhabited islands: Isla Tortuga, Cayo Hueso and Isla Calavera (medium), Cayo Perla, Isla Ron and Roca Negra (small)",
+    "Each island has a driftwood signpost with no white plot markings. Buy the site and build one unique thing there: a fort or a house that gives you a rest place, away from the mobs",
+    "Twelve paper-cut sea and river mobs, one for each pirate ship: Cinder-Fin Sharks, Galleon Barnacle Crabs, Razor-Manta Rays, Viper Skiffs, Fog-Shroud Sirens, Spark-Fin Piranhas, Blaze-Maw Leviathans, Sunken Vault Guardians, Blood-Tide Sawfish, Prism-Fin Swordfish, Scythe-Tail Threshers and Swamp-Mire Alligators (in the Gate river)",
+    "The Far Chart: find all six islands for Livia Corsini at Porto Arsenale. Old saves load untouched"
+   ],
+   "screenshots": [
+    "desktop-tortuga-signpost.jpg",
+    "desktop-tortuga-sign-read.jpg",
+    "desktop-calavera.jpg",
+    "desktop-perla.jpg",
+    "desktop-far-sea.jpg",
+    "desktop-twelve-mobs.jpg",
+    "phone-cayo-hueso.jpg"
+   ]
+  },
+  {
    "version": "v0.22.3",
    "name": "Porto Arsenale",
    "date": "2026-12-08",

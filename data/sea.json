@@ -14,5 +14,16 @@
    "Do not feed the foamies. They are mostly soap and opinions.",
    "The big shadow by the wreck? Don't say its name. It takes that personally."
   ]
+ },
+ "charting": {
+  "flag": "farSeaCharted",
+  "islands": [
+   "isla_tortuga",
+   "cayo_hueso",
+   "isla_calavera",
+   "cayo_perla",
+   "isla_ron",
+   "roca_negra"
+  ]
  }
 }
