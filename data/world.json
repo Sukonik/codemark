@@ -2535,7 +2535,8 @@
   {
    "id": "vg_wands",
    "name": "The Spark Wands Hall",
-   "kind": "hall",
+   "kind": "guild",
+   "guild": "sparkwands",
    "look": "slipway",
    "x": 120,
    "y": 474,
@@ -2642,6 +2643,66 @@
    "lines": [
     "Plum velvet, gold trim and a table set for people who will not say their own names. House Kessler pays for every candle.",
     "Nothing sinister happens here. Mostly seating charts. Mostly."
+   ]
+  },
+  {
+   "id": "vg_workshop",
+   "name": "The Quiet Workshop",
+   "kind": "hall",
+   "look": "voltmill",
+   "x": 112,
+   "y": 488,
+   "w": 7,
+   "h": 4,
+   "roof": "#5a7a8a",
+   "door": [
+    115,
+    492
+   ],
+   "keeper": "Konrad Ehlert",
+   "lines": [
+    "A plain workshop with the lights turned low. The king of Voltgard likes it quiet, and the benches are covered in small half-finished machines.",
+    "On the high shelf sits a small glass case. The glyphs inside it glow cyan when nobody is looking."
+   ]
+  },
+  {
+   "id": "vg_puppets",
+   "name": "Caspar's Puppet Stage",
+   "kind": "hall",
+   "look": "velvet",
+   "x": 88,
+   "y": 480,
+   "w": 6,
+   "h": 4,
+   "roof": "#8a3a2a",
+   "door": [
+    90,
+    484
+   ],
+   "keeper": "Caspar Wynn",
+   "lines": [
+    "A little stage with a painted curtain and a row of puppets with very sharp eyes. Every puppet has been dressed to look like somebody in Voltgard.",
+    "Caspar sells his shows cheap and his silences expensive."
+   ]
+  },
+  {
+   "id": "vg_glowink",
+   "name": "The Glow Ink",
+   "kind": "hall",
+   "look": "burrow",
+   "x": 109,
+   "y": 503,
+   "w": 5,
+   "h": 3,
+   "roof": "#2a5a6a",
+   "door": [
+    111,
+    506
+   ],
+   "keeper": "Lin Sato",
+   "lines": [
+    "A narrow studio with a bright lamp and a needle that hums. Every wall is hung with Codemark sketches, and a few of the inks glow in the dark.",
+    "Lin Sato inks Codemarks. Nobody has yet explained why some of them glow."
    ]
   },
   {

@@ -949,6 +949,217 @@
      "velvetMember": true
     }
    }
+  },
+  {
+   "id": "jons_relic",
+   "title": "The Dowager's Story",
+   "giver": "ermengarde_pike",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "voltgardOpen"
+    }
+   ],
+   "hint": "Ermengarde Pike, who is over a hundred, has a story about a traveler.",
+   "done": [
+    [
+     "Ermengarde",
+     "Now you know as much as I do. Which means you know less than you think. That is the best a story can do."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Ermengarde Pike's story.",
+     "dialog": [
+      [
+       "Ermengarde",
+       "Sit. I am over a hundred. Everyone is in a hurry to hear my story, and nobody in a hurry to hear the end."
+      ],
+      [
+       "Ermengarde",
+       "A traveler came through when I was a girl. Dark coat, glyphs sewn in cyan, silver coming into his hair. He fixed one lamp and did not give his name."
+      ],
+      [
+       "Ermengarde",
+       "Konrad keeps something of his. Go to the Quiet Workshop and ask about it. Say Ermengarde sent you. He will pretend not to know what you mean."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Konrad Ehlert at the Quiet Workshop about what the traveler left.",
+     "wait": {
+      "flag": "konradHeard"
+     },
+     "again": [
+      [
+       "Ermengarde",
+       "Konrad, in the quiet workshop south of the plaza. Say I sent you."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Ermengarde what Konrad said.",
+     "dialog": [
+      [
+       "Ermengarde",
+       "A case with glyphs he cannot read. Yes. That is him. He never wanted to be read."
+      ],
+      [
+       "Ermengarde",
+       "Thank you. Here is something for the walk. And go back to Konrad one day. He will show you the case, if you ask nicely."
+      ],
+      [
+       "",
+       "The Dowager's Story is told."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 200,
+    "flags": {
+     "jonStory": true
+    }
+   }
+  },
+  {
+   "id": "street_sanctuary",
+   "title": "Street Sanctuary",
+   "giver": "greta_ehlert",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "voltgardOpen"
+    }
+   ],
+   "hint": "Greta Ehlert can ward a whole street, if somebody brings enough sea salt.",
+   "done": [
+    [
+     "Greta",
+     "The street still glows at night. Mila says it is wasteful. Mila has never been scared walking home."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Greta Ehlert out.",
+     "dialog": [
+      [
+       "Greta",
+       "Everyone thinks purification is a spell. It is a recipe. White magic is salt, light and patience, in that order."
+      ],
+      [
+       "Greta",
+       "I can ward a whole street, but I need five measures of sea salt. Good grey salt. Saltby has it, the harbor has it, the Low Tide Inn will not part with it."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Greta five sea salt.",
+     "wait": {
+      "flag": "streetWarded"
+     },
+     "again": [
+      [
+       "Greta",
+       "Five sea salt. From the coast. Do not use table salt, it has no memory of anything."
+      ]
+     ]
+    },
+    {
+     "text": "Walk the warded street with Greta.",
+     "dialog": [
+      [
+       "Greta",
+       "Walk it. Slowly. Feel the lattice on the soles of your feet? That is a street that wants you safe."
+      ],
+      [
+       "Greta",
+       "A reward from the Radiant Grid, and a small promise from me: the next street is yours to choose."
+      ],
+      [
+       "",
+       "Street Sanctuary is complete."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 260,
+    "flags": {
+     "streetSanctuary": true
+    }
+   }
+  },
+  {
+   "id": "puppet_strings",
+   "title": "Puppet Strings",
+   "giver": "caspar_wynn",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "voltgardOpen"
+    }
+   ],
+   "hint": "Caspar Wynn says someone is paying him to watch you. He would rather tell you who.",
+   "done": [
+    [
+     "Caspar",
+     "A satisfied customer is a customer who forgets I ever said a word. Thank you, House {house}."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Caspar Wynn out.",
+     "dialog": [
+      [
+       "Caspar",
+       "I spy for whoever pays. Lately that is somebody with gold on the cuff. They have asked me about you."
+      ],
+      [
+       "Caspar",
+       "I would sooner sell to you than to them. Go to Lin Sato in the back quarter. Ask about the glowing ink. Come back and I will tell you the rest."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Lin Sato in the back quarter about the glowing ink.",
+     "wait": {
+      "flag": "inkSeen"
+     },
+     "again": [
+      [
+       "Caspar",
+       "Lin Sato, in the back quarter, past the Number Door. The glowing ink. Ask politely."
+      ]
+     ]
+    },
+    {
+     "text": "Go back to Caspar.",
+     "dialog": [
+      [
+       "Caspar",
+       "Gold spark on the cuff, Kessler ink in the bottle. So my client is a Kessler, and I will not say which. Not because I am loyal. Because I am still being paid."
+      ],
+      [
+       "Caspar",
+       "Take this. It is not a gift. It is the first honest fee I ever sent."
+      ],
+      [
+       "",
+       "Puppet Strings is cut."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 140,
+    "flags": {
+     "puppetKnows": true
+    }
+   }
   }
  ]
 }

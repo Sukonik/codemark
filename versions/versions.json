@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.23.2",
+   "name": "Back Streets and Old Lore",
+   "date": "2026-12-08",
+   "commit": "pending",
+   "summary": "The Spark Wands Hall becomes the real guild hall, and Voltgard's quiet corners open up: the Quiet Workshop, a puppet stage, a glowing tattoo studio, and three missions about Jon Saphir's relic, a warded street and a Kessler spy.",
+   "highlights": [
+    "The Spark Wands Hall is the Voltgard guild hall: join and wield the Spark Wand",
+    "The Quiet Workshop, where Konrad Ehlert keeps a glass case Jon Saphir left behind",
+    "Caspar's Puppet Stage and the Glow Ink studio in the back quarter",
+    "The Dowager's Story: Ermengarde Pike, over a hundred, remembers a traveler with silver in his hair",
+    "Street Sanctuary: bring Greta Ehlert five sea salt and she wards a whole street",
+    "Puppet Strings: follow a Kessler client through the glowing ink",
+    "Four more registry characters live in Voltgard",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "desktop-quiet-workshop.jpg",
+    "desktop-puppet-stage.jpg",
+    "desktop-glow-ink.jpg",
+    "desktop-spark-wands-hall.jpg",
+    "phone-quiet-workshop.jpg"
+   ]
+  },
+  {
    "version": "v0.23.1",
    "name": "The Velvet Door",
    "date": "2026-12-08",

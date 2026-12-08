@@ -847,7 +847,7 @@ VG_BUILDINGS = [
      "keeper": "Lio Fenwick"},
     {"id": "vg_kitchen", "name": "The Lightning Kitchen", "kind": "shop", "look": "dockshed", "x": 76, "y": 474, "w": 6, "h": 4, "roof": "#3a7a8a", "door": [78, 478],
      "keeper": "Odo Brisk"},
-    {"id": "vg_wands", "name": "The Spark Wands Hall", "kind": "hall", "look": "slipway", "x": 120, "y": 474, "w": 7, "h": 4, "roof": "#6a3a8a", "door": [123, 478],
+    {"id": "vg_wands", "name": "The Spark Wands Hall", "kind": "guild", "guild": "sparkwands", "look": "slipway", "x": 120, "y": 474, "w": 7, "h": 4, "roof": "#6a3a8a", "door": [123, 478],
      "keeper": "Vera Lindt", "lines": ["A narrow hall with a violet roof and a line of scorched practice dummies. Nobody here has ever beaten Vera Lindt's draw.", "The Spark Wands duel for speed. A sign says: Wasted motion is the only real enemy."]},
     {"id": "vg_numberdoor", "name": "The Number Door", "kind": "hall", "look": "burrow", "x": 100, "y": 502, "w": 8, "h": 4, "roof": "#5a3a3a", "door": [104, 506],
      "keeper": "Saskia Kessler", "lines": ["A plain door with a keypad of brass numbers. The rebels of Voltgard meet here, in the back of the bright city where the wards are thinnest.", "They say black magic is hidden in this quarter. They say a lot of things."]},
@@ -865,6 +865,15 @@ VG_BUILDINGS += [
 for b in VG_BUILDINGS[-2:]: crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 crect(127, 473, 138, 473, "H"); crect(127, 483, 138, 483, "H"); crect(127, 473, 127, 483, "H"); crect(138, 473, 138, 483, "H")   # the Velvet Room's walled yard
 crect(132, 483, 133, 483, ".")                              # its one entrance, behind the invite gate
+VG_BUILDINGS += [
+    {"id": "vg_workshop", "name": "The Quiet Workshop", "kind": "hall", "look": "voltmill", "x": 112, "y": 488, "w": 7, "h": 4, "roof": "#5a7a8a", "door": [115, 492],
+     "keeper": "Konrad Ehlert", "lines": ["A plain workshop with the lights turned low. The king of Voltgard likes it quiet, and the benches are covered in small half-finished machines.", "On the high shelf sits a small glass case. The glyphs inside it glow cyan when nobody is looking."]},
+    {"id": "vg_puppets", "name": "Caspar's Puppet Stage", "kind": "hall", "look": "velvet", "x": 88, "y": 480, "w": 6, "h": 4, "roof": "#8a3a2a", "door": [90, 484],
+     "keeper": "Caspar Wynn", "lines": ["A little stage with a painted curtain and a row of puppets with very sharp eyes. Every puppet has been dressed to look like somebody in Voltgard.", "Caspar sells his shows cheap and his silences expensive."]},
+    {"id": "vg_glowink", "name": "The Glow Ink", "kind": "hall", "look": "burrow", "x": 109, "y": 503, "w": 5, "h": 3, "roof": "#2a5a6a", "door": [111, 506],
+     "keeper": "Lin Sato", "lines": ["A narrow studio with a bright lamp and a needle that hums. Every wall is hung with Codemark sketches, and a few of the inks glow in the dark.", "Lin Sato inks Codemarks. Nobody has yet explained why some of them glow."]},
+]
+for b in VG_BUILDINGS[-3:]: crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 buildings += VG_BUILDINGS
 VG_LAMPS = [[x, 452 + i * 6] for i in range(0, 8) for x in (103, 106)] + [[x, 470] for x in range(76, 138, 8)] + [[103, 500], [106, 500], [103, 504], [106, 504], [129, 460], [133, 460], [131, 484], [134, 484]]
 _npcs = _json.load(open(_os.path.join(_here, "..", "data", "npcs.json")))
