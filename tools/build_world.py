@@ -857,8 +857,16 @@ VG_BUILDINGS = [
      "keeper": "Rebel store", "lines": ["Crates stamped with Kessler marks that are not quite right."]},
 ]
 for b in VG_BUILDINGS: crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
+VG_BUILDINGS += [
+    {"id": "vg_inn", "name": "The Lamplight Inn", "kind": "shop", "x": 128, "y": 455, "w": 6, "h": 4, "roof": "#d9a933", "door": [130, 459]},
+    {"id": "vg_velvet", "name": "The Velvet Room", "kind": "shop", "look": "velvet", "x": 130, "y": 475, "w": 6, "h": 4, "roof": "#4a2a5a", "door": [132, 479],
+     "keeper": "Helga Kessler", "lines": ["Plum velvet, gold trim and a table set for people who will not say their own names. House Kessler pays for every candle.", "Nothing sinister happens here. Mostly seating charts. Mostly."]},
+]
+for b in VG_BUILDINGS[-2:]: crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
+crect(127, 473, 138, 473, "H"); crect(127, 483, 138, 483, "H"); crect(127, 473, 127, 483, "H"); crect(138, 473, 138, 483, "H")   # the Velvet Room's walled yard
+crect(132, 483, 133, 483, ".")                              # its one entrance, behind the invite gate
 buildings += VG_BUILDINGS
-VG_LAMPS = [[x, 452 + i * 6] for i in range(0, 8) for x in (103, 106)] + [[x, 470] for x in range(76, 138, 8)] + [[103, 500], [106, 500], [103, 504], [106, 504]]
+VG_LAMPS = [[x, 452 + i * 6] for i in range(0, 8) for x in (103, 106)] + [[x, 470] for x in range(76, 138, 8)] + [[103, 500], [106, 500], [103, 504], [106, 504], [129, 460], [133, 460], [131, 484], [134, 484]]
 _npcs = _json.load(open(_os.path.join(_here, "..", "data", "npcs.json")))
 _npcs = _npcs["npcs"] if isinstance(_npcs, dict) else _npcs
 _land = _json.load(open(_os.path.join(_here, "..", "data", "land.json")))["plots"]
@@ -999,6 +1007,7 @@ world = {
               {"id": "lyceria_gate", "name": "The Lyceria Gate", "rect": [104, OR[3], 105, OR[3]], "back": [104, OR[3] - 2], "flag": "lyceriaOpen", "msg": "Lyceria's gate is shut. Captain Kofi Mensah, just this side of it, wants proof you help people: free someone first."},
               {"id": "foxhollow_gate", "name": "The Foxhollow Pass", "rect": [55, 430, 59, 431], "back": [62, 430], "flag": "foxhollowOpen", "msg": "The pass to Foxhollow is shut tight. Gatekeeper Rue Tamsin, just this side of it, only opens it for friends of Hawkfall or the Quiet Knives."},
               {"id": "voltgard_gate", "name": "The Voltgard Ward Gate", "rect": [104, 446, 105, 446], "back": [104, 440], "flag": "voltgardOpen", "msg": "The Ward Gate hums shut. Warden Ilse Werner, just this side of it, runs a ward check on every visitor before she lets them into the bright city."},
+              {"id": "velvet_gate", "name": "The Velvet Door", "rect": [132, 483, 133, 483], "back": [132, 486], "flag": "kesslerInvite", "msg": "A footman in plum livery blocks the door of the walled yard. 'Invitation only, I'm afraid.' Somebody in Voltgard hands out the codeword, if they like your manners."},
               {"id": "rebel_gate", "name": "The Number Door Passage", "rect": [104, 499, 105, 499], "back": [104, 496], "flag": "rebelCode", "msg": "A brass keypad blocks the passage to the back of the city. You need a number code. Somebody in Voltgard hands them out, quietly."},
               {"id": "hawkfall_gate", "name": "The Hawkfall Pass", "rect": [149, 410, 151, 410], "back": [145, 410], "flag": "hawkfallOpen", "msg": "The pass to Hawkfall is watched. Warden Kessa Ardwin, just this side of it, lets in Hawkline archers and friends of the captives."}],   # v0.12: closed until your crest is registered
     "tolls": [{"id": "gate_river", "name": "The Gate Toll", "rect": [174, 80, 177, 80], "gold": 15, "minutes": 240}],   # the sea road to the gateway costs a small toll

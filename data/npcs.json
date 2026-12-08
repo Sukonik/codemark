@@ -5301,7 +5301,8 @@
    "likes": [
     "honey"
    ],
-   "tags": "original fantasy RPG Voltgard character, from the lore registry"
+   "tags": "original fantasy RPG Voltgard character, from the lore registry",
+   "quest": "bright_ledger"
   },
   {
    "id": "magda_voss",
@@ -5378,6 +5379,27 @@
      "log": "Mila Ehlert taught House {house} City Lattice",
      "lines": [
       "You walked in under my sister's gate, so you have earned the lattice. Weave it close, in a hexagon, then let go. It turns most blows, not all of them. Do not tell Greta I taught it so plainly."
+     ]
+    },
+    {
+     "if": [],
+     "unless": [
+      "ledgerHidden",
+      "ledgerReported"
+     ],
+     "atQuest": [
+      "bright_ledger",
+      2
+     ],
+     "set": [
+      "ledgerReported",
+      "ledgerSettled",
+      "orderSide"
+     ],
+     "toast": "You reported the tag to Mila",
+     "log": "House {house} handed the Kessler tag to Mila Ehlert",
+     "lines": [
+      "A copied mark. Not proof of a rebel, but proof of a hand. Thank you, House {house}. I will watch the quay, and I will be fair about it. I am always fair."
      ]
     }
    ]
@@ -5577,7 +5599,54 @@
    "likes": [
     "honey"
    ],
-   "tags": "original fantasy RPG Voltgard character, from the lore registry"
+   "tags": "original fantasy RPG Voltgard character, from the lore registry",
+   "quest": "second_lamp",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "ledgerClue"
+     ],
+     "atQuest": [
+      "bright_ledger",
+      1
+     ],
+     "set": [
+      "ledgerClue"
+     ],
+     "toast": "Lio found a Kessler crate tag",
+     "log": "Lio Fenwick gave House {house} a Kessler crate tag",
+     "lines": [
+      "A tag? Yes. Kessler mark, but the loop on the K is wrong. Somebody copied it by hand. I found it on a crate meant for my lamp works. Take it to someone who can read marks, and tell them I never saw you."
+     ]
+    },
+    {
+     "if": [],
+     "unless": [
+      "lampBuilt"
+     ],
+     "atQuest": [
+      "second_lamp",
+      1
+     ],
+     "has": {
+      "ore": 10,
+      "gel": 5
+     },
+     "take": {
+      "ore": 10,
+      "gel": 5
+     },
+     "set": [
+      "lampBuilt"
+     ],
+     "toast": "The second lamp is built",
+     "log": "House {house} and Lio Fenwick built a lamp anyone could afford",
+     "lines": [
+      "Ten copper, five gel. That is the whole lamp. Hold the coil. Wait for it. There. A lamp a stranger could buy, built by a stranger. That is the whole point."
+     ]
+    }
+   ]
   },
   {
    "id": "vera_lindt",
@@ -5616,6 +5685,100 @@
    "bio": "Wants out of her family's sheltered world and into the rebels' back streets. DRAFT.",
    "likes": [
     "honey"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "ledgerHidden",
+      "ledgerReported"
+     ],
+     "atQuest": [
+      "bright_ledger",
+      2
+     ],
+     "set": [
+      "ledgerHidden",
+      "ledgerSettled",
+      "rebelSide"
+     ],
+     "toast": "You kept the tag from the Lightguard",
+     "log": "House {house} kept the Kessler tag out of the Lightguard's hands",
+     "lines": [
+      "That is my own mark. I copied it, badly, on a stolen stencil. You could have handed it to Mila. You kept it. I will not forget this."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "helga_kessler",
+   "name": "Helga Kessler",
+   "x": 136,
+   "y": 481,
+   "cloak": "#7a1a3a",
+   "skin": "#e0b896",
+   "lines": [
+    "Helga Kessler. You are the guest the footman described. He was kind. I am more precise.",
+    "The Velvet Room does not keep secrets. It keeps seating charts, and a seating chart is the same thing with better paper.",
+    "A dinner needs a bottle on the table. Bring one, and the table will remember you."
+   ],
+   "role": "Viktor's wife, host of the Velvet dinners",
+   "where": "House Kessler",
+   "bio": "Hosts the secret society's dinners with perfect manners and a very good memory. DRAFT.",
+   "likes": [
+    "wine",
+    "honey"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry",
+   "quest": "velvet_dinner",
+   "stages": [
+    {
+     "if": [
+      "kesslerInvite"
+     ],
+     "unless": [
+      "velvetGift"
+     ],
+     "atQuest": [
+      "velvet_dinner",
+      1
+     ],
+     "has": {
+      "wine": 1
+     },
+     "take": {
+      "wine": 1
+     },
+     "set": [
+      "velvetGift"
+     ],
+     "toast": "Helga accepted the wine",
+     "log": "Helga Kessler accepted House {house}'s bottle at the Velvet Room",
+     "lines": [
+      "Oh, a bottle. And a decent one. You are the first guest this month who brought something instead of asking for something. Sit. The table remembers."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "viktor_kessler",
+   "name": "Viktor Kessler",
+   "x": 122,
+   "y": 490,
+   "cloak": "#1a1a22",
+   "skin": "#c89a78",
+   "lines": [
+    "Viktor Kessler. Yes, the mills are mine. No, I do not mind that you ask.",
+    "That plot behind me is the Gold Spark Manor. Four thousand five hundred gold, house and hearth. I sign the deed myself.",
+    "Voltgard claims no crime. It also claims no debts. Funny how those go together."
+   ],
+   "role": "Lightning mill owner of House Kessler",
+   "where": "House Kessler",
+   "bio": "Owns the lightning mills and quietly pays for the secret society. Sells the manor plot. DRAFT.",
+   "likes": [
+    "wine",
+    "cider"
    ],
    "tags": "original fantasy RPG Voltgard character, from the lore registry"
   }

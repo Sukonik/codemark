@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.23.1",
+   "name": "The Velvet Door",
+   "date": "2026-12-08",
+   "commit": "ebb7c1d",
+   "summary": "Voltgard grows: the Lamplight Inn with servants to hire, the invite-only Velvet Room, the Gold Spark Manor plot, and three missions that make you choose a side.",
+   "highlights": [
+    "The Lamplight Inn: rooms, a full-heal stew and servants and stewards to hire",
+    "The Velvet Room, a walled yard behind the Velvet Door; Henrik's codeword opens it",
+    "The Gold Spark Manor: buy the plot from Viktor Kessler (4500 gold) and put up a black-roofed manor",
+    "The Bright Ledger: take a forged Kessler tag to Mila Ehlert or to Saskia Kessler, and the city remembers which",
+    "A Lamp for Everyone: build the second lightning lamp with Lio Fenwick",
+    "A Place at the Table: bring Helga Kessler a bottle and join the Velvet Circle",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "desktop-velvet-yard.jpg",
+    "desktop-lamplight-inn.jpg",
+    "desktop-velvet-door.jpg",
+    "desktop-manor-plot.jpg",
+    "phone-lamplight-inn.jpg"
+   ]
+  },
+  {
    "version": "v0.23",
    "name": "Voltgard",
    "date": "2026-12-08",
