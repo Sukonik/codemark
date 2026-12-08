@@ -1,0 +1,224 @@
+{
+ "note": "v0.21.9 town maps (DRAFT names). The map is drawn from world.json: flat one-colour terrain, buildings in a colour per kind, numbered, with a Key. Add a town by adding its place id to towns.",
+ "towns": [
+  "emberwell",
+  "saltby",
+  "cairn",
+  "teahaven",
+  "isla_brisa",
+  "cayo_coral",
+  "port_marisol",
+  "arsenale",
+  "applewick",
+  "lyceria",
+  "hawkfall",
+  "foxhollow",
+  "kingsreach",
+  "gateway",
+  "fort_dunmore"
+ ],
+ "terrain": {
+  "land": "#e6edcb",
+  "green": "#b9d093",
+  "rock": "#c4bdac",
+  "water": "#a9cfe0",
+  "path": "#d9c28f",
+  "sand": "#f1dfae",
+  "ink": "#3a3226"
+ },
+ "kinds": [
+  {
+   "id": "shop",
+   "label": "Shop",
+   "color": "#d9a933",
+   "match": {
+    "kind": "shop"
+   }
+  },
+  {
+   "id": "tavern",
+   "label": "Tavern and food",
+   "color": "#c0503f",
+   "match": {
+    "kind": "tavern"
+   }
+  },
+  {
+   "id": "smith",
+   "label": "Blacksmith",
+   "color": "#6b6f78",
+   "match": {
+    "kind": "blacksmith"
+   }
+  },
+  {
+   "id": "guild",
+   "label": "Guild",
+   "color": "#8a5cc2",
+   "match": {
+    "kind": "guild"
+   }
+  },
+  {
+   "id": "hall",
+   "label": "Hall or lodge",
+   "color": "#3f7fbf",
+   "match": {
+    "kind": "hall"
+   }
+  },
+  {
+   "id": "store",
+   "label": "Store and brewery",
+   "color": "#c9792b",
+   "match": {
+    "kind": [
+     "store",
+     "brewery"
+    ]
+   }
+  },
+  {
+   "id": "home",
+   "label": "Home",
+   "color": "#4f9a5e",
+   "match": {
+    "kind": "home"
+   }
+  },
+  {
+   "id": "base",
+   "label": "Enemy base",
+   "color": "#7a2e2a",
+   "match": {
+    "kind": "base"
+   }
+  }
+ ],
+ "points": [
+  {
+   "id": "dock",
+   "label": "Dock",
+   "color": "#1f6f9a",
+   "glyph": "⚓"
+  },
+  {
+   "id": "gate",
+   "label": "Gate",
+   "color": "#3a3226",
+   "glyph": "▥"
+  },
+  {
+   "id": "shrine",
+   "label": "Shrine",
+   "color": "#b8552f",
+   "glyph": "★"
+  },
+  {
+   "id": "plot",
+   "label": "Land plot",
+   "color": "#7f9c4a",
+   "glyph": "▢"
+  },
+  {
+   "id": "poi",
+   "label": "Landmark",
+   "color": "#3a3226",
+   "glyph": "◆"
+  },
+  {
+   "id": "cave",
+   "label": "Cave or dungeon",
+   "color": "#4a3b5c",
+   "glyph": "◗"
+  }
+ ],
+ "intelligent": {
+  "note": "v0.21.10 (DRAFT lines). Regular maps show buildings, docks, gates, shrines, landmarks and plots. Intelligent maps add layers from your party (by follower role) and from friends who tell you what they know (once, kept in S.maps.told). Pref: S.prefs.intelligentMaps.",
+  "explainer": "ines",
+  "explain": [
+   "Ines: Two kinds of map, and you get to pick. A regular map only shows what a signboard would: buildings, docks, gates and shrines.",
+   "Ines: An intelligent map listens. Travel with a fighter and it marks the enemy bases. Bring a medic and it marks the rest fires. Friends who know the land can tell me their secrets and I will pencil them in.",
+   "Ines: You can switch it on or off any time in Menu, Settings. Want me to start your intelligent map?"
+  ],
+  "ask": "Intelligent maps?",
+  "yes": "Yes, make it intelligent",
+  "no": "Keep it regular",
+  "yesSay": "Ines: Done. Talk to the Wayfinders and your travelling friends and the map will fill itself in. Mine is already in your hands.",
+  "noSay": "Ines: Plain and honest. Ask me again any time and I will switch it on.",
+  "layers": [
+   {
+    "id": "dangers",
+    "label": "Enemy bases",
+    "src": "bases",
+    "color": "#7a2e2a",
+    "glyph": "☠",
+    "party": {
+     "role": "combat"
+    },
+    "why": "your fighters know where the enemy hides"
+   },
+   {
+    "id": "rests",
+    "label": "Rest fires",
+    "src": "fires",
+    "color": "#d9772b",
+    "glyph": "♨",
+    "party": {
+     "role": "medic"
+    },
+    "why": "your medic marks where a person can rest"
+   },
+   {
+    "id": "chests",
+    "label": "Chests",
+    "src": "chests",
+    "color": "#a97a2c",
+    "glyph": "▤",
+    "party": {
+     "ids": [
+      "ines"
+     ]
+    },
+    "told": "ines",
+    "why": "Ines marks every chest she has spotted"
+   },
+   {
+    "id": "caves",
+    "label": "Caves and dungeons",
+    "src": "caves",
+    "color": "#4a3b5c",
+    "glyph": "◗",
+    "told": "ines",
+    "party": {
+     "ids": [
+      "ines"
+     ]
+    },
+    "why": "Ines has walked the dark places"
+   },
+   {
+    "id": "stashes",
+    "label": "Hidden spots",
+    "src": "caches",
+    "color": "#2f7f6f",
+    "glyph": "✦",
+    "party": {
+     "ids": [
+      "kaia"
+     ]
+    },
+    "told": "kaia",
+    "why": "Kaia knows where a smuggler would hide things"
+   }
+  ],
+  "informants": {
+   "ines": {
+    "line": "Ines: Here, I have updated your map with my notes. Chests and caves, marked the way I mark them for the Wayfinders."
+   },
+   "kaia": {
+    "line": "Kaia: You did not hear this from me. I put my favourite hiding spots on your map. Do not tell the guards."
+   }
+  }
+ }
+}
