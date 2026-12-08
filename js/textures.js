@@ -692,6 +692,32 @@ export function makeSea(scene, boats = []) {
 }
 
 // ---------- v0.11 The Gloomwild: jungle plants, mark shrines and the beasts ----------
+// v0.24.1: map characters for the regional trees come from world.json (treeChars): [tree id, ground tile]
+export function registerTreeChars(map) { for (const [ch, [, ground]] of Object.entries(map || {})) { TILE_INDEX[ch] = ground; SOLID.add(ch); } }
+export function makeTrees(scene, trees) {
+  const shapes = {
+    round: (c, t) => { ellipse(c, 22, 20, 17, 15, t.leaf); ellipse(c, 15, 17, 9, 8, t.leaf2); ellipse(c, 29, 24, 9, 7, t.leaf2); },
+    tall: (c, t) => { ellipse(c, 22, 18, 11, 17, t.leaf); ellipse(c, 19, 14, 6, 10, t.leaf2); ellipse(c, 27, 22, 5, 8, t.leaf2); },
+    shrub: (c, t) => { ellipse(c, 22, 30, 17, 11, t.leaf); ellipse(c, 14, 28, 8, 7, t.leaf2); ellipse(c, 30, 30, 8, 7, t.leaf2); },
+    blossom: (c, t) => { ellipse(c, 22, 19, 18, 15, t.leaf); ellipse(c, 12, 22, 8, 7, t.leaf2); ellipse(c, 32, 20, 9, 7, t.leaf2); ellipse(c, 22, 10, 9, 6, t.leaf2); },
+    conifer: (c, t) => { for (const [y, w, col] of [[34, 17, t.leaf], [24, 14, t.leaf2], [14, 11, t.leaf], [5, 7, t.leaf2]]) { c.fillStyle = col; c.beginPath(); c.moveTo(22, y - 12); c.lineTo(22 + w, y + 6); c.lineTo(22 - w, y + 6); c.fill(); } },
+    spiky: (c, t) => { c.strokeStyle = t.trunk; c.lineWidth = 4; c.lineCap = 'round'; for (const [x0, y0, x1, y1] of [[22, 40, 22, 14], [22, 32, 12, 20], [22, 28, 33, 17]]) { c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); } for (const [x, y] of [[22, 12], [12, 18], [33, 15], [17, 8], [28, 9]]) { c.fillStyle = t.leaf; for (let a = 0; a < 6; a++) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * 9, y + Math.sin(a) * 6 - 2); c.lineTo(x + Math.cos(a + 0.5) * 3, y + Math.sin(a + 0.5) * 3); c.fill(); } } },
+    palm: (c, t) => { for (let a = 0; a < 7; a++) { const ang = -Math.PI + a * (Math.PI / 6); c.strokeStyle = a % 2 ? t.leaf : t.leaf2; c.lineWidth = 4; c.beginPath(); c.moveTo(24, 16); c.quadraticCurveTo(24 + Math.cos(ang) * 12, 6 + Math.sin(ang) * 10, 24 + Math.cos(ang) * 19, 14 + Math.sin(ang) * 4 + 6); c.stroke(); } },
+    flat: (c, t) => { ellipse(c, 22, 18, 20, 7, t.leaf); ellipse(c, 14, 15, 11, 5, t.leaf2); ellipse(c, 31, 14, 10, 5, t.leaf2); },
+    baobab: (c, t) => { ellipse(c, 22, 10, 18, 7, t.leaf); ellipse(c, 12, 8, 8, 5, t.leaf2); ellipse(c, 32, 8, 8, 5, t.leaf2); },
+    banana: (c, t) => { for (const [x, y, rx, ry] of [[10, 18, 10, 4], [34, 18, 10, 4], [14, 8, 11, 4], [30, 8, 11, 4], [22, 3, 4, 8]]) ellipse(c, x, y, rx, ry, t.leaf); ellipse(c, 22, 18, 5, 5, t.leaf2); },
+  };
+  for (const t of trees || []) canvas(scene, 'tree_' + t.id, 44, 56, (ctx) => {
+    ellipse(ctx, 22, 50, 14, 4, 'rgba(0,0,0,.28)');
+    const wide = t.shape === 'baobab', trunkTop = t.shape === 'shrub' ? 36 : t.shape === 'conifer' ? 30 : t.shape === 'palm' ? 14 : t.shape === 'banana' ? 18 : 26;
+    ctx.fillStyle = t.trunk;
+    if (t.shape === 'palm') { ctx.beginPath(); ctx.moveTo(21, 50); ctx.quadraticCurveTo(26, 34, 24, 16); ctx.lineTo(28, 16); ctx.quadraticCurveTo(30, 34, 26, 50); ctx.fill(); }
+    else if (wide) { ctx.beginPath(); ctx.moveTo(12, 50); ctx.quadraticCurveTo(15, 30, 17, 10); ctx.lineTo(27, 10); ctx.quadraticCurveTo(29, 30, 32, 50); ctx.fill(); }
+    else if (t.shape !== 'spiky') ctx.fillRect(19, trunkTop, 6, 50 - trunkTop);
+    (shapes[t.shape] || shapes.round)(ctx, t);
+    if (t.fruit) [[12, 18], [24, 12], [30, 22], [20, 26], [15, 26]].forEach(([x, y], i) => { if (t.shape === 'conifer' || t.shape === 'spiky' || t.shape === 'flat' && i > 2) return; ellipse(ctx, x, Math.min(y + (t.shape === 'baobab' ? -6 : t.shape === 'palm' ? -4 : 0), 40), 2.6, 2.6, t.fruit); });
+  });
+}
 export const PLANT_FRAMES = { jtree: [0, 0, 54, 66], vine: [54, 0, 34, 48], bush: [88, 0, 36, 28] };   // one shared texture, so a screen full of jungle plants batches into few draw calls
 export function makeJungle(scene) {
   canvas(scene, 'jplants', 124, 66, (ctx) => {

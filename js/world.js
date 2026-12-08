@@ -4,7 +4,7 @@ import * as Maps from './maps.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, ensureWalk, registerActor, registerMob, registerAnimal } from './v6people.js';
 import { UI, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
-import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
+import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
 import * as C from './controls.js';
@@ -28,7 +28,7 @@ export class WorldScene extends Phaser.Scene {
     this.oy = NORTH.length; this.cols = W.width; this.rows = W.height + this.oy; const ALLROWS = [...NORTH, ...W.rows]; this.allRows = ALLROWS;
     this.cooldown = 0; this.minuteAcc = 0; this.saveAcc = 0; this.regenAcc = 0; this.spawnAcc = 0; this.lowHpAt = -1e9;
 
-    makeTileset(this); makeVehicles(this); makeProps(this); makeJungle(this); makeBeasts(this); makePaperBoss(this); makeMarkShrine(this);
+    registerTreeChars(G.D.world.treeChars); makeTrees(this, G.D.trees?.trees); makeTileset(this); makeVehicles(this); makeProps(this); makeJungle(this); makeBeasts(this); makePaperBoss(this); makeMarkShrine(this);
     makePerson(this, 'hero', { cloak: S.crest.c1, trim: S.crest.c2 === S.crest.c1 ? '#e8c15a' : S.crest.c2 });
     this.v6 = registerPeople(this, D.sprites);          // v0.12.3: paper-cut people from Sprite Studio v6, with the old sprite as the fallback
     D.npcs.npcs.forEach(n => n.goblin ? makeGoblinPerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hat: n.hat, trim: n.trim }) : makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }));
@@ -64,8 +64,8 @@ export class WorldScene extends Phaser.Scene {
       const y = yy - this.oy;
       const cfg = D.items.resources[ch]; if (!cfg) return;
       const edge = Math.min(x, yy, this.cols - 1 - x, this.rows - 1 - yy) < 2;
-      const key = cfg.id === 'tree' ? 'tree' : cfg.id;
-      const s = (PLANT_FRAMES[key] ? this.add.image(x * T + T / 2, y * T + T, 'jplants', key) : this.add.image(x * T + T / 2, y * T + T, key)).setOrigin(0.5, cfg.id === 'tree' ? 0.95 : 1).setDepth(y * T + T);
+      const key = cfg.tex || (cfg.id === 'tree' ? 'tree' : cfg.id);
+      const s = (PLANT_FRAMES[key] ? this.add.image(x * T + T / 2, y * T + T, 'jplants', key) : this.add.image(x * T + T / 2, y * T + T, key)).setOrigin(0.5, cfg.id === 'tree' || cfg.tex ? 0.95 : 1).setDepth(y * T + T);
       if (!edge) this.res.set((y + this.oy) * this.cols + x, { x, y, ch, cfg, s, down: 0 });
     }));
 
@@ -528,7 +528,7 @@ export class WorldScene extends Phaser.Scene {
     if (!this.cut.size) return;                           // only the resources you have cut are checked, not every tree on the map
     for (const r of this.cut) {
       if (time > r.down) {
-        r.down = 0; this.cut.delete(r); (PLANT_FRAMES[r.cfg.id] ? r.s.setTexture('jplants', r.cfg.id) : r.s.setTexture(r.cfg.id)).setOrigin(0.5, r.cfg.id === 'tree' ? 0.95 : 1);
+        r.down = 0; this.cut.delete(r); (PLANT_FRAMES[r.cfg.id] ? r.s.setTexture('jplants', r.cfg.id) : r.s.setTexture(r.cfg.tex || r.cfg.id)).setOrigin(0.5, r.cfg.id === 'tree' || r.cfg.tex ? 0.95 : 1);
         if (SOLID.has(r.ch)) this.solid[(r.y + this.oy) * this.cols + r.x] = 1;
       }
     }
@@ -950,7 +950,8 @@ export class WorldScene extends Phaser.Scene {
     this.float(r.s.x, r.s.y - 34, `+1 ${G.item(r.cfg.item).name}`, '#f3e3a8');
     const bonus = G.miningBonus(r.cfg); if (bonus) { G.give(bonus, 1); this.float(r.s.x, r.s.y - 52, `+1 ${G.item(bonus).name}`, '#e8c01a'); }
     r.down = this.time.now + r.cfg.respawn * 1000; this.cut.add(r);
-    r.s.setTexture({ tree: 'stump', jtree: 'stump', vine: 'stubble', bush: 'stubble', rock: 'rubble', wheat: 'stubble', apple_tree: 'stump', pear_tree: 'stump', grapevine: 'stubble', kiwi_vine: 'stubble' }[r.cfg.id]).setOrigin(0.5, 1);
+    for (const d of r.cfg.drops || []) if (Math.random() < d.chance) { G.give(d.item, 1); this.float(r.s.x + 10, r.s.y - 52, `+1 ${G.item(d.item).name}`, '#9fe08a'); }   // v0.24.1: fruit and crafting items
+    r.s.setTexture(r.cfg.tex ? 'stump' : { tree: 'stump', jtree: 'stump', vine: 'stubble', bush: 'stubble', rock: 'rubble', wheat: 'stubble', apple_tree: 'stump', pear_tree: 'stump', grapevine: 'stubble', kiwi_vine: 'stubble' }[r.cfg.id]).setOrigin(0.5, 1);
     if (r.ch !== 'W') this.solid[(r.y + this.oy) * this.cols + r.x] = 0;
   }
 
