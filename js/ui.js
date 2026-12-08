@@ -718,7 +718,7 @@ function renderBestiary() {
     const e = G.enemyDef(k), r = B[k];
     if (!r?.seen) return `<li class="row"><span class="grow"><b>???</b><small>Not seen yet</small></span></li>`;
     const tr = G.mobTraits(e);
-    return `<li class="row"><span class="grow"><b>${esc(e.name)}</b> <span class="r-badge">${esc(G.enemyTierLabel(e.tier))}</span><br><small>Health ${e.hp} · hits for ${e.damage} · beaten ${r.kills} time${r.kills === 1 ? '' : 's'}${tr.length ? '<br>' + esc(tr.join(', ')) : ''}${e.jungle ? '<br>Lives in the Gloomwild' : e.sea ? '<br>Lives at sea' : ''}</small></span></li>`;
+    return `<li class="row"><span class="grow"><b>${esc(e.name)}</b> <span class="r-badge">${esc(G.enemyTierLabel(e.tier))}</span><br><small>Health ${e.hp} · hits for ${e.damage} · beaten ${r.kills} time${r.kills === 1 ? '' : 's'}${tr.length ? '<br>' + esc(tr.join(', ')) : ''}${e.jungle ? '<br>Lives in the Gloomwild' : e.sea ? '<br>Lives at sea' + (e.pirate ? ', in the wake of the ' + esc(G.boatDef(e.pirate)?.name || '') : '') : ''}</small></span></li>`;
   }).join('');
   return `<p>Everything you have met is written down here. Seen ${seen} of ${ids.length}.</p><ul class="list">${rows}</ul>`;
 }
@@ -2016,9 +2016,9 @@ function boatyardTab(shopId = 'saltby_boathouse') {
     id: 'yard', label: 'Boatyard',
     render: () => `<p>${G.D.biz.shops[shopId]?.fleet ? 'Twelve unique pirate ships, sold nowhere else.' : 'Standard boats are sold in every boathouse. Boats marked <b>Local</b> are only sold here.'}</p><ul class="list">${list().map(bt => { const why = G.boatWhy(bt.id), own = G.S.boat.owned.includes(bt.id), use = G.activeBoat().id === bt.id;
       return `<li class="row"><span class="grow"><b>${esc(bt.name)}${bt.town ? (G.D.biz.shops[shopId]?.fleet ? '' : ' (Local)') : ''}${use ? ' (in use)' : ''}</b><small>${esc(bt.blurb)}${bt.perk?.text ? '<br><i>' + esc(bt.perk.text) + '</i>' : ''}<br>Speed x${bt.speed}${bt.reduce ? `, soaks ${Math.round(bt.reduce * 100)}% of hits` : ''}<br>${esc(cost(bt))}${!own && why ? '<br>' + esc(why) : ''}</small></span>
-        ${own ? (use ? '' : `<button data-b="use" data-id="${bt.id}">Use</button>`) : `<button data-b="build" data-id="${bt.id}" ${why ? 'disabled' : ''}>${bt.price && !bt.needs ? 'Buy' : bt.price ? 'Buy' : 'Build'}</button>`}</li>`; }).join('')}</ul>`,
+        ${own ? (use ? '' : `<button data-b="use" data-id="${bt.id}">Use</button>`) : `<button data-b="build" data-id="${bt.id}" ${why ? 'disabled' : ''}>${bt.price ? 'Buy' : 'Build'}</button>`}</li>`; }).join('')}</ul>`,
     bind: body => body.onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return;
-      if (b.dataset.b === 'build' && G.buildBoat(b.dataset.id)) toast(`Got the ${G.boatDef(b.dataset.id).name}`, 'gold big'); else if (b.dataset.b === 'use') G.chooseBoat(b.dataset.id);
+      if (b.dataset.b === 'build' && G.buildBoat(b.dataset.id)) toast(`Got ${G.withThe(G.boatDef(b.dataset.id).name)}`, 'gold big'); else if (b.dataset.b === 'use') G.chooseBoat(b.dataset.id);
       renderSheet(); },
   };
 }
@@ -2034,12 +2034,12 @@ export function openDock(dock, api) {
     render: () => `<p>${esc(G.D.boats.sailHint)}</p><ul class="list">
       <li class="row"><span class="grow"><b>Fish</b><small>${rod ? 'Cast from the pier. Keep pressing the action button.' : 'You need a fishing rod from Calderon\'s Fish Market.'}</small></span><button data-d="fish" ${rod ? '' : 'disabled'}>Fish</button></li>
       <li class="row"><span class="grow"><b>Sail</b><small>${esc(G.activeBoat().name)}: speed x${G.activeBoat().speed}${G.activeBoat().reduce ? `, soaks up ${Math.round(G.activeBoat().reduce * 100)}% of monster hits` : ''}</small></span><button data-d="sail" class="primary">Set sail</button></li></ul>
-      <p class="note">Beware the sea: Foamies by day, a Sea Serpent after 6 pm, the Giant Kraken from 3 pm near the sunken ship. Mermaids are peaceful unless you strike them.</p>`,
+      <p class="note">Beware the sea: Foamies by day, a Sea Serpent after 6 pm, the Giant Kraken from 3 pm near the sunken ship. Past the old edge the far sea has more: sharks, rays, sawfish and worse. Mermaids are peaceful unless you strike them.</p>`,
     bind: body => body.onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; closeSheet(); if (b.dataset.d === 'fish') api.fish(); else api.sail(dock); },
   }, boatyardTab()];
   if (dock.shore) {   // from the shore: Sail, fish, and pick which boat you own to use. Building is done at a pier's boatyard.
     tabs.length = 1; const base = tabs[0];
-    tabs[0] = { ...base, id: 'pier', label: 'Boat', render: () => base.render() + `<h3 class="section">Your boats</h3><ul class="list">${G.boatDefs().filter(bt => G.S.boat.owned.includes(bt.id)).map(bt => `<li class="row"><span class="grow"><b>${esc(bt.name)}${G.activeBoat().id === bt.id ? ' (in use)' : ''}</b><small>${esc(bt.blurb)}</small></span>${G.activeBoat().id === bt.id ? '' : `<button data-b="use" data-id="${bt.id}">Use</button>`}</li>`).join('')}</ul><p class="note">To build a bigger boat, visit the Boathouse next to the Saltby pier.</p>`,
+    tabs[0] = { ...base, id: 'pier', label: 'Boat', render: () => base.render() + `<h3 class="section">Your boats</h3><ul class="list">${G.boatDefs().filter(bt => G.S.boat.owned.includes(bt.id)).map(bt => `<li class="row"><span class="grow"><b>${esc(bt.name)}${G.activeBoat().id === bt.id ? ' (in use)' : ''}</b><small>${esc(bt.blurb)}${bt.perk?.text ? '<br><i>' + esc(bt.perk.text) + '</i>' : ''}</small></span>${G.activeBoat().id === bt.id ? '' : `<button data-b="use" data-id="${bt.id}">Use</button>`}</li>`).join('')}</ul><p class="note">To build a bigger boat, visit the Boathouse next to the Saltby pier.</p>`,
       bind: body => body.onclick = e => { const u = e.target.closest('[data-b]'); if (u) { G.chooseBoat(u.dataset.id); return renderSheet(); } const b = e.target.closest('[data-d]'); if (!b) return; closeSheet(); if (b.dataset.d === 'fish') api.fish(); else api.sail(dock); } };
   }
   openSheet(dock.name, tabs, 'pier');

@@ -21,4 +21,5 @@ assert.ok(G.boatsFor('arsenale_yard').every(b => b.perk?.text && b.art.flag), 'e
 for (const b of G.boatDefs()) assert.ok(b.art?.hull && b.art?.shape, b.id + ' has art');
 const S = G.S; S.gold = 0; assert.match(G.boatWhy('cutter'), /gold/); assert.equal(G.buildBoat('cutter'), false);
 S.gold = 700; assert.equal(G.buildBoat('cutter'), true); assert.equal(S.gold, 0); assert.ok(S.boat.owned.includes('cutter'));
+assert.equal(G.withThe('The Blackbeard'), 'The Blackbeard'); assert.equal(G.withThe('Saltby Skiff'), 'the Saltby Skiff');
 console.log('Boathouse tests passed.');

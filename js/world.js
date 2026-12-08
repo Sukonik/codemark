@@ -245,7 +245,7 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S, b = G.activeBoat(); S.boat.using = b.id; S.boat.at = dock.id;
     S.pos.x = dock.launch[0] * T + 16; S.pos.y = dock.launch[1] * T + 16;
     this.showBoat(); this.trail.length = 0; G.logEvent(`Set sail from ${dock.name}`);
-    toast(`You set sail in the ${b.name}. Press the action button next to a beach or dock to land.`, 'good big'); this.cameras.main.flash(200, 120, 180, 220);
+    toast(`You set sail in ${G.withThe(b.name)}. Press the action button next to a beach or dock to land.`, 'good big'); this.cameras.main.flash(200, 120, 180, 220);
   }
   landBoat(silent = false) { G.S.boat.using = null; this.boatImg.setVisible(false); if (!silent) toast('You step ashore. The boat is back in your bag.', 'good'); }
   landSpot() {                                                  // a free land tile next to you, docks first
@@ -805,6 +805,7 @@ export class WorldScene extends Phaser.Scene {
     if (!best) for (const n of this.npcs) if (n.s.visible && !party.includes(n.id)) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), S.markbook.met[n.id] ? TALK_MET : TALK_FIRST);
     for (const c of this.stray || []) consider({ kind: 'cat', ref: c, label: 'Pet' }, dist(c.def.x * T + 16, c.def.y * T + 24), 44);
     for (const c of this.caches) if (c.s.visible) consider({ kind: 'cache', ref: c, label: 'Search' }, dist(c.x * T + 16, c.y * T + 16), 46);
+    if (this.sailing && S.pos.x > 200 * T) this.tip('farSea', 'The far sea. Six islands out here have no people and no roads, only signposts. Mobs are thicker past the old edge, so keep your hull in good shape.');   // v0.22.5
     for (const n of this.npcs) if (n.s.visible && !S.markbook.met[n.id] && dist(n.s.x, n.s.y) < 110) this.tip('stranger', 'Someone new. Walk right up to them to say hello.');
     if (!best) dungeonTargets(this, consider, dist);
     if (!best) for (const b of G.D.world.buildings) if (b.kind === 'base') consider({ kind: 'base', ref: b, label: 'Scout' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 56);

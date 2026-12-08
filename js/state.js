@@ -1927,10 +1927,11 @@ export const boatDefs = () => D.boats?.boats || [];
 export const boatDef = id => boatDefs().find(b => b.id === id);
 export const hourNow = () => S.time.min / 60;
 export const inHours = (h, [from, to]) => from <= to ? h >= from && h < to : h >= from || h < to;
+export const withThe = name => (/^The /.test(name) ? name : 'the ' + name);   // v0.22.5: pirate ships already start with The
 export function boatWhy(id) {                // why this boat cannot be built or bought right now, or ''
   const b = boatDef(id); if (!b || (!b.needs && !b.price)) return 'Not for sale';
   if (S.boat.owned.includes(id)) return 'You own this one';
-  if (b.requires?.boat && !S.boat.owned.includes(b.requires.boat)) return `Get the ${boatDef(b.requires.boat).name} first`;
+  if (b.requires?.boat && !S.boat.owned.includes(b.requires.boat)) return `Get ${withThe(boatDef(b.requires.boat).name)} first`;
   for (const [k, n] of Object.entries(b.needs || {})) if ((S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k} (you have ${S.inv[k] || 0})`;
   if (b.price && S.gold < b.price) return `Costs ${b.price} gold (you have ${S.gold})`;
   return '';
@@ -1939,7 +1940,7 @@ export function buildBoat(id) {              // builds from materials, or buys w
   if (boatWhy(id)) return false; const b = boatDef(id);
   for (const [k, n] of Object.entries(b.needs || {})) take(k, n);
   if (b.price) spend(b.price);
-  S.boat.owned.push(id); logEvent(b.price && !b.needs ? `Bought the ${b.name}` : `Got the ${b.name}`); emit('inv'); autosave(); return true;
+  S.boat.owned.push(id); logEvent(b.price && !b.needs ? `Bought ${withThe(b.name)}` : `Got ${withThe(b.name)}`); emit('inv'); autosave(); return true;
 }
 // v0.22.2: every boathouse sells the 5 standard boats (cutter, dory, skiff, sloop, cog) plus its own town's 2 unique boats
 export function boatsFor(shopId) {

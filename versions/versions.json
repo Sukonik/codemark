@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.22.5",
+   "name": "Sea Refinements",
+   "date": "2026-12-08",
+   "commit": "pending",
+   "summary": "Cleaner boat wording and menus after the boathouse, shipwright island and far sea updates.",
+   "highlights": [
+    "Pirate ship names no longer read 'the The Blackbeard' in toasts, the log or the boat lists",
+    "Every boat list shows the ship's perk, and the Buy and Build buttons are tidier",
+    "The Bestiary says which pirate ship each sea mob follows",
+    "A Lumen tip the first time you sail into the far sea, and the pier warning now mentions the far-sea mobs",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "desktop-blackbeard-far-sea.jpg",
+    "phone-saltby-boathouse.jpg"
+   ]
+  },
+  {
    "version": "v0.22.4",
    "name": "The Far Sea",
    "date": "2026-12-08",
