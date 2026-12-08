@@ -34,12 +34,7 @@
    "name": "Gold Union Ring",
    "price": 100,
    "blurb": "Seals Romance. Only for someone you mean it with.",
-   "where": "inns",
-   "except": [
-    "tavern",
-    "saltby_tavern",
-    "harborwatch"
-   ]
+   "where": "inns"
   },
   {
    "item": "kinship_token",

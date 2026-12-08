@@ -2,7 +2,7 @@
 import * as G from './state.js';
 import * as Maps from './maps.js';
 import { registerSprite } from '../sprite-studio/generator.js';
-import { registerPeople, registerActor, registerMob, registerAnimal } from './v6people.js';
+import { registerPeople, ensureWalk, registerActor, registerMob, registerAnimal } from './v6people.js';
 import { UI, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID } from './textures.js';
 import { crestDataURI } from './crest.js';
@@ -378,6 +378,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
     this.updateFollowers(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateStrays(time); this.updateHomeDogs(time);
     this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
+    this.updateWalkers(time, delta);
     this.syncSprites(time);
     this.updateDark();
     this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; this.checkTips(); this.followerAdvice(); this.updateBoatButton(); }
@@ -461,6 +462,36 @@ export class WorldScene extends Phaser.Scene {
       const k = registerActor(this, 'v6_lumen', G.D.sprites.lumen, G.D.sprites.px || 96);
       if (k) { this.lumenH = this.add.sprite(G.S.pos.x - 28, G.S.pos.y, k, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(36, 36); this.lumenH.play(k + ':idle'); }
     } else if (!on && this.lumenH) { this.lumenH.destroy(); this.lumenH = null; }
+  }
+  // v0.23.5.6: townsfolk stroll. Each person wanders a short way from where they stand, pauses, and walks back with the paper-cut walk cycle.
+  // They freeze when you are close (so talking and doors are never a chase), stay off blocked tiles, and only people near you are updated.
+  updateWalkers(time, delta) {
+    const W = G.D.sprites.wander || { radius: 56, speed: 22, pauseMin: 3000, pauseMax: 9000, near: 70, active: 700 }, S = G.S, dt = Math.min(delta, 50) / 1000;
+    const party = G.partyIds();
+    for (const n of this.npcs) {
+      const sp = n.s, k = this.v6[n.id]; if (!k || !sp.anims || n.goblin || n.still || !sp.visible || party.includes(n.id)) continue;
+      const dx0 = sp.x - S.pos.x, dy0 = sp.y - S.pos.y; if (Math.abs(dx0) > W.active || Math.abs(dy0) > W.active) continue;
+      const w = n.w ||= { hx: sp.x, hy: sp.y, lx: sp.x, ly: sp.y, until: time + W.pauseMin + Math.random() * (W.pauseMax - W.pauseMin), tx: null, ty: null };
+      if (Math.hypot(sp.x - w.lx, sp.y - w.ly) > 2) { w.hx = sp.x; w.hy = sp.y; w.tx = null; }   // something else moved them: that is home now
+      const close = Math.hypot(dx0, dy0) < W.near || (this.target && this.target.ref === n);
+      if (w.tx !== null && close) { w.tx = null; w.until = time + 1500; }
+      if (w.tx === null) {
+        if (sp.anims.currentAnim?.key !== k + ':idle') sp.play(k + ':idle', true);
+        if (!close && time >= w.until) {   // pick a spot near home that is open ground
+          const ang = Math.random() * 6.283, r = 16 + Math.random() * (W.radius - 16), x = w.hx + Math.cos(ang) * r, y = w.hy + Math.sin(ang) * r;
+          const rc = G.D.sprites.people?.[k.slice(3)] || G.D.sprites.outfits?.[k.slice(3)];
+          if (this.walkBuilt === time) w.until = time + 50;   // one person's walk frames per frame, so nothing hitches
+          else if (rc && this.free(x, y - 2, 6, 4) && (this.anims.exists(k + ':walk') || (this.walkBuilt = time, ensureWalk(this, k, rc, G.D.sprites.px || 96)))) { w.tx = x; w.ty = y; }
+          else if (!rc) w.until = time + 30000;
+          else w.until = time + 1500;
+        }
+      } else {
+        const dx = w.tx - sp.x, dy = w.ty - sp.y, d = Math.hypot(dx, dy), step = W.speed * dt;
+        if (d <= step + 0.5 || !this.free(sp.x + dx / d * step * 2, sp.y - 2 + dy / d * step * 2, 6, 4)) { w.tx = null; w.until = time + W.pauseMin + Math.random() * (W.pauseMax - W.pauseMin); }
+        else { sp.x += dx / d * step; sp.y += dy / d * step; sp.setFlipX(dx < 0); sp.setDepth(sp.y); if (sp.anims.currentAnim?.key !== k + ':walk') sp.play(k + ':walk', true); }
+      }
+      w.lx = sp.x; w.ly = sp.y;
+    }
   }
   syncSprites(time) {
     const S = G.S, bob = this.moving ? Math.abs(Math.sin(time / 90)) * 2.5 : 0;

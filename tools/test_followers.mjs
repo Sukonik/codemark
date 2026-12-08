@@ -57,7 +57,7 @@ assert.equal(G.offerBond('orrin', 'kinship').ok, false, 'only once'); assert.not
 
 // ---- romance: 20 days, ring costs 100, not sold in towns 1 and 2, sets affection 100, unlocks the quest ----
 S = fresh(); G.joinParty('tova'); G.advance(day * 20); assert.equal(G.relDays('tova').rom, 20);
-for (const shop of ['tavern', 'saltby_tavern', 'harborwatch']) assert.ok(!G.innOffers(shop).some(o => o.item === 'gold_union_ring'), shop + ' does not sell rings');
+for (const [shop, sh] of Object.entries(G.D.biz.shops)) if (sh.rooms?.some(r => r.kind === 'night')) assert.equal(G.innOffers(shop).find(o => o.item === 'gold_union_ring')?.price, 100, shop + ' sells the ring');   // v0.23.5.6: every inn, Town 1 and 2 included
 for (const shop of ['cairn_inn', 'cairn_dorm', 'marisol_inn', 'gateway_inn', 'dunmore_inn', 'kingsreach_inn', 'windfall_inn', 'lamplit_cup', 'teahaven_teahouse', 'th_onsen', 'vg_inn']) assert.equal(G.innOffers(shop).find(o => o.item === 'gold_union_ring').price, 100);
 for (const shop of ['tavern', 'saltby_tavern', 'cairn_inn']) assert.ok(G.innOffers(shop).some(o => o.item === 'silver_kin_necklace'), shop + ' sells the necklace');
 assert.deepEqual(G.innOffers('store'), [], 'only inns sell relationship items');

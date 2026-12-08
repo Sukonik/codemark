@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.23.5.6 Walking Townsfolk** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.23.5.6/) · [guide](#walking-townsfolk-v02356)) 2026-12-08. Walking Townsfolk: rings at every inn, strolling townsfolk, and less lag near doors.
+
 **v0.23.5.5 Rings at Every Inn** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.23.5.5/) · [guide](#rings-at-every-inn-v02355)) 2026-12-08. Rings at Every Inn: the Gold Union Ring is now sold at every inn after Town 2.
 
 **v0.23.5.4 Jon's Destination** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.23.5.4/) · [guide](#jon-s-destination-v02354)) 2026-12-08. Jon's Destination: Jon tells you he is heading to Shademere, kingdom six.
@@ -241,7 +243,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.23.5.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.23.5.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.23.5.6** Walking Townsfolk | 2026-12-08 | Ring at every inn, strolling townsfolk, less lag near doors. | [Play](https://sukonik.github.io/codemark/versions/v0.23.5.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.23.5.6/m/) | [source](https://github.com/Sukonik/codemark/commit/fa4b1c3) |
 | **v0.23.5.5** Rings at Every Inn | 2026-12-08 | Gold Union Ring at every inn after Town 2; v0.23.5.4 startup fix. | [Play](https://sukonik.github.io/codemark/versions/v0.23.5.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.23.5.5/m/) | [source](https://github.com/Sukonik/codemark/commit/523ed3b) |
 | **v0.23.5.4** Jon's Destination | 2026-12-08 | Jon tells you where he is going after the fight. | [Play](https://sukonik.github.io/codemark/versions/v0.23.5.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.23.5.4/m/) | [source](https://github.com/Sukonik/codemark/commit/61fc353) |
 | **v0.23.5.3** Voltgard Shock | 2026-12-08 | Jon's Voltgard Shock attack, taught to you on a win. | [Play](https://sukonik.github.io/codemark/versions/v0.23.5.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.23.5.3/m/) | [source](https://github.com/Sukonik/codemark/commit/ba3c19f) |
@@ -944,6 +947,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Walking Townsfolk (v0.23.5.6)
+
+Every inn sells the Gold Union Ring under Gifts for your companions. Townsfolk wander near where they stand and stop when you walk up to them. Tuning lives in data/sprites.json under wander.
+
 ## Rings at Every Inn (v0.23.5.5)
 
 Every inn after Town 2 sells the Gold Union Ring (100 gold) under Gifts for your companions. Romance opens at 20 days together. The Emberwell, Saltby and Harborwatch inns still do not sell it.
@@ -1593,7 +1600,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.23.5.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.23.5.6). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
