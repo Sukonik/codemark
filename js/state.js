@@ -915,7 +915,7 @@ export function rollLoot(table, rnd = Math.random, extra = 0) {
 // ---------- v0.11 the Gloomwild: poison, the Filter Mask, shrines and food thieves ----------
 // ---------- v0.24 The Barren Reach (DRAFT): heat and water ----------
 export const inReach = (tx, ty) => { const r = D.world?.places?.find(p => p.id === 'barren_reach')?.rect; return !!r && tx >= r[0] && tx <= r[2] && ty >= r[1] && ty <= r[3]; };
-export const waterCap = () => (S.inv.waterskin > 0 ? 160 : 60);
+export const waterCap = () => (S.inv.waterskin > 0 ? 160 : 60) + (S.inv.glass_flask > 0 ? 30 : 0);   // v0.24.3: a glass flask holds thirty more
 export const isDay = () => S.time.min >= 6 * 60 && S.time.min < 20 * 60;
 export function reachDrink() {              // fill up at the oasis; false when already full
   const cap = waterCap(); if (S.reach.water >= cap) return false;

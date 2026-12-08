@@ -1126,6 +1126,54 @@
    "value": 35,
    "color": "#8fd8d0",
    "blurb": "A piece of glass blown from desert sand, clear green at the edges. Rosa Lindqvist makes them."
+  },
+  {
+   "id": "glass_beads",
+   "name": "Glass beads",
+   "value": 30,
+   "color": "#8fd8d0",
+   "blurb": "Small green-edged beads. Good for trade and trim.",
+   "icon": "pile"
+  },
+  {
+   "id": "glass_flask",
+   "name": "Glass flask",
+   "value": 110,
+   "color": "#a8e8e0",
+   "blurb": "A stoppered flask that keeps water cool. Carry it in the desert and your water lasts longer (+30).",
+   "icon": "bottle"
+  },
+  {
+   "id": "sun_lantern",
+   "name": "Sun lantern",
+   "value": 190,
+   "color": "#ffd86a",
+   "blurb": "A lantern that catches the day and gives it back at night. Pretty, and worth a lot.",
+   "icon": "jar"
+  },
+  {
+   "id": "glass_fox",
+   "name": "Glass fox",
+   "value": 260,
+   "color": "#c8f0e8",
+   "blurb": "A tiny fox blown from dune glass, with a curl of amber in the tail.",
+   "icon": "blob"
+  },
+  {
+   "id": "wind_chime",
+   "name": "Wind chime",
+   "value": 330,
+   "color": "#9ad8e8",
+   "blurb": "Glass tubes on yucca cord. The wind plays them for free.",
+   "icon": "rod"
+  },
+  {
+   "id": "sunstone_lens",
+   "name": "Sunstone lens",
+   "value": 480,
+   "color": "#ffe08a",
+   "blurb": "A clear lens ground from the best dune glass. Collectors pay a great deal for it.",
+   "icon": "gem"
   }
  ],
  "fishing": {

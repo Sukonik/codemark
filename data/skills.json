@@ -101,6 +101,13 @@
    "color": "#4a3a6a",
    "blurb": "Run a household of bound stewards and servants. Grows with every hire and every day they work.",
    "needsFlag": "orderJoined"
+  },
+  {
+   "id": "glassblowing",
+   "name": "Glassblowing",
+   "category": "Craft",
+   "color": "#6ab8c8",
+   "blurb": "Blow dune glass at the Dune Glassworks. Rosa Lindqvist teaches the pipe; every piece you finish builds the skill."
   }
  ]
 }

@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.24.3",
+   "name": "Glassblowing",
+   "date": "2026-12-08",
+   "commit": "d4e6b2f",
+   "summary": "Rosa Lindqvist teaches glassblowing at the Dune Glassworks: a new skill, six recipes, a glass flask that carries more desert water, and a glass furnace share that pays daily.",
+   "highlights": [
+    "A Glassblowing skill and a Glass Furnace tab at the Dune Glassworks",
+    "Six recipes from glass beads to the sunstone lens, each made from dune glass plus desert, savanna and island goods",
+    "The glass flask holds thirty more water in the Barren Reach",
+    "Rosa teaches you and pays a master's reward at glassblowing level 6",
+    "Back Rosa's second furnace for 420 gold and it pays 22 gold every morning",
+    "The Caravan Stop pays a premium on all glass",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "desktop-glass-furnace.jpg",
+    "desktop-caravan-ledger.jpg",
+    "phone-glass-furnace.jpg"
+   ]
+  },
+  {
    "version": "v0.24.2",
    "name": "Caravans and Desert Trade",
    "date": "2026-12-08",
@@ -8,7 +29,7 @@
    "summary": "The Sahrani Caravan Stop opens in the Barren Reach: a trade ledger with premium prices on desert goods, a caravan share that pays daily, a contract and a Long Spear escort job. Desert trees are grounded and more unique trees replace the plain ones.",
    "highlights": [
     "The Sahrani Caravan Stop (Tarek Basma, a proposed character) buys dates, gum, spice, glass and tropical goods at a premium",
-    "A trade ledger: the more gold you trade, the better the rate (five tiers, up to +55%)",
+    "A trade ledger: the more gold you trade, the better the rate (five tiers, up to +50%)",
     "Back the Sahrani Caravan for 500 gold and it pays 26 gold every morning",
     "A caravan contract and the Long Spear escort job",
     "Joshua trees no longer float, and many plain trees were replaced with unique regional ones",

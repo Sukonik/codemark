@@ -2796,7 +2796,13 @@
    "keeper": "Rosa Lindqvist",
    "greeting": "Everything here was sand this morning. Mind the furnace, and mind your elbows.",
    "buys": [
-    "dune_glass"
+    "dune_glass",
+    "glass_beads",
+    "glass_flask",
+    "sun_lantern",
+    "glass_fox",
+    "wind_chime",
+    "sunstone_lens"
    ],
    "sells": [
     {
@@ -2834,7 +2840,13 @@
     "sea_grapes",
     "tropical_almonds",
     "palm_fronds",
-    "dune_glass"
+    "dune_glass",
+    "glass_beads",
+    "glass_flask",
+    "sun_lantern",
+    "glass_fox",
+    "wind_chime",
+    "sunstone_lens"
    ],
    "sells": [
     {
@@ -2885,6 +2897,23 @@
     "Look for the coins at dawn. If the caravan is late, so are they."
    ],
    "later": "The caravan is in the black, and so are you. Twenty-six a day, as agreed."
+  },
+  {
+   "id": "rosa_glassworks",
+   "npc": "rosa_lindqvist",
+   "name": "Rosa's Glass Furnace",
+   "cost": 420,
+   "daily": 22,
+   "blurb": "A second furnace and a cart to carry glass to the caravan. Back Rosa with 420 gold and it pays 22 gold every morning.",
+   "pitch": [
+    "One furnace is one pair of lungs and one bad back. A second furnace and a boy to work the bellows and I could double what I sell.",
+    "Back me with 420 gold. I will send you 22 gold every morning, and the first fox that comes out perfect."
+   ],
+   "thanks": [
+    "Then it is done. The bellows boy starts tomorrow, and so does the second fire.",
+    "Look for the coins at dawn. If they are late, the glass is still cooling."
+   ],
+   "later": "The second furnace never goes cold. Twenty-two gold a day, as promised."
   }
  ],
  "caravan": {
