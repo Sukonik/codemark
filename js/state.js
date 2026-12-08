@@ -86,6 +86,7 @@ function defaults() {
     pets: { names: {}, spots: {}, last: null, dungeon: 'wait', cats: [], eagles: [], out: { cat: null, eagle: null }, lastBy: { cat: null, eagle: null }, buttons: { dog: true, cat: false, eagle: false }, petted: {}, adopted: {}, cd: {} },   // v0.18.0: pet names, where waiting pets are, dungeon preference
     castle: { stable: false, horses: [], dogs: [], dog: null, dogPending: false, homes: {} },   // v0.16.5: the castle's stable and dogs
     wedding: { spouse: null, day: 0 },
+    reach: { water: 60 },   // v0.24: the Barren Reach. Water you carry in the desert (60, or 160 with a Waterskin); heat drains it by day
     meal: null,    // v0.17.0: the timed buff from a meal or a whetstone { kind, amount, until }
     fashion: {},   // v0.16.6: the design you chose for each fashion piece
     beastfolk: {},   // v0.22: S.beastfolk[townId] = { standing, greeted, sold, contracts: { id: day } } (data/beastfolk.json)
@@ -900,6 +901,21 @@ export function rollLoot(table, rnd = Math.random, extra = 0) {
   return { kind: 'gold', n: 5 };
 }
 // ---------- v0.11 the Gloomwild: poison, the Filter Mask, shrines and food thieves ----------
+// ---------- v0.24 The Barren Reach (DRAFT): heat and water ----------
+export const inReach = (tx, ty) => { const r = D.world?.places?.find(p => p.id === 'barren_reach')?.rect; return !!r && tx >= r[0] && tx <= r[2] && ty >= r[1] && ty <= r[3]; };
+export const waterCap = () => (S.inv.waterskin > 0 ? 160 : 60);
+export const isDay = () => S.time.min >= 6 * 60 && S.time.min < 20 * 60;
+export function reachDrink() {              // fill up at the oasis; false when already full
+  const cap = waterCap(); if (S.reach.water >= cap) return false;
+  S.reach.water = cap; logEvent('Filled up at the oasis'); emit('inv'); return true;
+}
+export function reachTick(secs) {           // one step of desert heat (day only). Water drains, and a dry canteen burns you a little, never to death.
+  const R = (S.reach ||= { water: 60 }), cap = waterCap(); if (R.water > cap) R.water = cap;
+  if (!isDay()) return null;
+  const was = R.water; R.water = Math.max(0, R.water - 0.4 * secs);
+  let hurt = 0; if (R.water <= 0 && S.hp > 1) { hurt = 1; S.hp -= 1; }
+  return { water: Math.round(R.water), cap, hurt, crossed: [50, 20, 0].find(t => was > t * cap / 100 && R.water <= t * cap / 100) ?? null };
+}
 export const hasFilter = () => wornIds().some(id => gearDef(id)?.stat?.filter);
 const POISON_CAP = 9;
 // Poison is a count of ticks left. Each tick costs 1 health but never the last point, and the Antidote buff skips some ticks.

@@ -261,6 +261,7 @@ export class WorldScene extends Phaser.Scene {
   shoreLaunch() {
     if (this.sailing) return null;
     const cx = Math.floor(G.S.pos.x / T), cy = Math.floor(G.S.pos.y / T); let best = null, bd = 99;
+    if (G.inReach(cx, cy)) return null;   // v0.24: the oasis is a pond, not a harbour
     for (let y = cy - 3; y <= cy + 3; y++) for (let x = cx - 3; x <= cx + 3; x++) {
       if (x < 0 || y < -this.oy || x >= this.cols || y >= this.rows - this.oy || !this.water[(y + this.oy) * this.cols + x]) continue;
       if (!this.freeWater(x * T + 16, y * T + 16)) continue;
@@ -855,6 +856,10 @@ export class WorldScene extends Phaser.Scene {
     if (!best) for (const n of this.npcs) if (party.includes(n.id)) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), TALK_MET);
     const dock = !this.sailing && G.nearDock(px, py);
     if (!best && dock && !(this.fishUntil > this.time.now)) best = { kind: 'dock', ref: dock, label: 'Pier', d: 0 };
+    if (!best && !this.sailing && G.inReach(Math.floor(px / T), Math.floor(py / T))) {   // v0.24 the great oasis: stand next to its water to drink and refill
+      const cx = Math.floor(px / T), cy = Math.floor(py / T);
+      for (let y = cy - 1; y <= cy + 1 && !best; y++) for (let x = cx - 1; x <= cx + 1; x++) if (G.tileAt(x, y) === '~') { best = { kind: 'oasis', label: G.S.reach.water >= G.waterCap() ? 'Water' : 'Drink', d: 0 }; break; }
+    }
     if (!best && G.S.inv[G.D.items.fishing.rod] > 0) {   // fishing: stand next to open water with a rod
       const cx = Math.floor(px / T), cy = Math.floor(py / T);
       for (let y = cy - 1; y <= cy + 1 && !best; y++) for (let x = cx - 1; x <= cx + 1; x++) if (G.tileAt(x, y) === '~') { best = { kind: 'water', label: 'Fish', d: 0 }; break; }
@@ -883,6 +888,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'markshrine') return this.touchMark(t.ref);
     if (t.kind === 'base') return this.scoutBase(t.ref.base);
     if (t.kind === 'sign') { const L = G.plotSign(t.ref); return dialog([['Signpost', L[0]], ['', L.slice(1).join(' ')]]); }
+    if (t.kind === 'oasis') { if (G.reachDrink()) { toast(G.S.inv.waterskin > 0 ? 'You fill your waterskin from the oasis.' : 'You drink your fill. A Waterskin would let you carry more.', 'good'); refreshHud(); } else toast('You are already full of water.'); return; }
     if (t.kind === 'water') return this.fish();
     if (t.kind === 'dock') return UI.handlers.onDock && UI.handlers.onDock(t.ref);
     if (t.kind === 'land') return this.land();
@@ -1256,6 +1262,14 @@ export class WorldScene extends Phaser.Scene {
   // Poison, spore air and camps, once a second.
   hazards() {
     const S = G.S, tx = Math.floor(S.pos.x / T), ty = Math.floor(S.pos.y / T);
+    if (!this.sailing && G.inReach(tx, ty)) {   // v0.24 the Barren Reach: by day the heat drains your water, and a dry canteen burns
+      if (!S.tips.reachWarn) { S.tips.reachWarn = 1; lumen('The Barren Reach. The sun drains your water by day, and a dry canteen burns. A Waterskin holds more, and the great oasis refills it. Nights are cool.', 9000); }
+      const r = G.reachTick(1);
+      if (r) {
+        if (r.crossed !== null) { const msg = r.crossed === 0 ? 'Out of water! The heat burns.' : r.crossed === 20 ? 'Water is low. Find the oasis.' : 'Half your water is gone.'; toast(msg, r.crossed === 0 ? '' : 'good'); }
+        if (r.hurt) { this.float(S.pos.x, S.pos.y - 52, 'heat -1', '#ffb36a'); refreshHud(); }
+      }
+    }
     if (!this.sailing && this.spore[(ty + this.oy) * this.cols + tx]) {
       if (!S.tips.sporeWarn) { S.tips.sporeWarn = 1; lumen('That green haze is spore air. It poisons you slowly unless you wear a Filter Mask. Roads and camps are clear. Masks are sold at the Cairn forge.', 9000); }
       if (!G.hasFilter() && ++this.sporeAcc >= 3) { this.sporeAcc = 0; G.addPoison(2); this.float(S.pos.x, S.pos.y - 52, 'spore air', '#9fe86a'); }

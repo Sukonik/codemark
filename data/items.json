@@ -1111,6 +1111,21 @@
    "color": "#b8c4d8",
    "quest": true,
    "blurb": "Capsule tech from Alex. Stores your vehicles and brings them back beside you. Never sold, never lost."
+  },
+  {
+   "id": "waterskin",
+   "name": "Waterskin",
+   "value": 20,
+   "color": "#b08a4a",
+   "quest": true,
+   "blurb": "A goatskin you carry in the Barren Reach. With it you can hold 160 water instead of 60. Refill at the oasis."
+  },
+  {
+   "id": "dune_glass",
+   "name": "Dune glass",
+   "value": 35,
+   "color": "#8fd8d0",
+   "blurb": "A piece of glass blown from desert sand, clear green at the edges. Rosa Lindqvist makes them."
   }
  ],
  "fishing": {

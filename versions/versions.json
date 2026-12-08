@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.24",
+   "name": "The Barren Reach",
+   "date": "2026-12-08",
+   "commit": "9941770",
+   "summary": "The Hot Desert opens east of Voltgard: an East Gate, heat that drains your water by day, a great oasis, an inn, a glassworks and Darius Kane's lone camp.",
+   "highlights": [
+    "The Barren Reach, a glass-dune desert east of Voltgard, opens through the East Gate",
+    "Heat drains your water by day; a Waterskin carries more and the great oasis refills it",
+    "The Oasis Rest inn (Ama Owusu), the Dune Glassworks (Rosa Lindqvist) and Darius Kane's lone camp",
+    "Waterskins sold at the Lamplight Inn and the Oasis Rest",
+    "New proposed character: Samira Vale, the East Gate sentry"
+   ],
+   "screenshots": [
+    "desktop-east-gate.jpg",
+    "desktop-barren-reach.jpg",
+    "desktop-oasis.jpg",
+    "desktop-oasis-inn.jpg",
+    "desktop-darius-camp.jpg",
+    "phone-oasis.jpg"
+   ]
+  },
+  {
    "version": "v0.23.5.6",
    "name": "Walking Townsfolk",
    "date": "2026-12-08",

@@ -2630,6 +2630,14 @@
    ],
    "sells": [
     {
+     "id": "waterskin",
+     "name": "Waterskin (for the Barren Reach)",
+     "price": 30,
+     "give": {
+      "waterskin": 1
+     }
+    },
+    {
      "id": "stew",
      "name": "Lamplight stew (full heal)",
      "price": 9,
@@ -2721,6 +2729,87 @@
      }
     }
    ]
+  },
+  "br_oasis_inn": {
+   "keeper": "Ama Owusu",
+   "greeting": "Shade, water and a clean bed. The water is free to anyone who asks nicely. The beds are not.",
+   "buys": [
+    "ale",
+    "honey",
+    "bread",
+    "cider",
+    "salt_lemonade"
+   ],
+   "sells": [
+    {
+     "id": "waterskin",
+     "name": "Waterskin",
+     "price": 30,
+     "give": {
+      "waterskin": 1
+     }
+    },
+    {
+     "id": "stew",
+     "name": "Oasis stew (full heal)",
+     "price": 10,
+     "heal": 999
+    },
+    {
+     "id": "lemonade",
+     "name": "Salted lemonade (no booze)",
+     "price": 4,
+     "give": {
+      "salt_lemonade": 1
+     }
+    },
+    {
+     "id": "pint",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    }
+   ],
+   "kitchen": [],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot in the shade",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room cooled by the oasis",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ],
+   "proposed": true
+  },
+  "br_glassworks": {
+   "keeper": "Rosa Lindqvist",
+   "greeting": "Everything here was sand this morning. Mind the furnace, and mind your elbows.",
+   "buys": [
+    "dune_glass"
+   ],
+   "sells": [
+    {
+     "id": "dune_glass",
+     "name": "Dune glass",
+     "price": 60,
+     "give": {
+      "dune_glass": 1
+     }
+    }
+   ],
+   "kitchen": [],
+   "proposed": true
   }
  },
  "investments": [

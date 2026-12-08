@@ -6101,6 +6101,107 @@
    ],
    "proposed": true,
    "tags": "proposed, original fantasy RPG Voltgard bard mage, techno, neon accents"
+  },
+  {
+   "id": "samira_vale",
+   "name": "Samira Vale",
+   "x": 135,
+   "y": 472,
+   "cloak": "#c89a4a",
+   "skin": "#8a5a3a",
+   "role": "East Gate sentry",
+   "where": "Voltgard",
+   "lines": [
+    "Samira Vale, East Gate. I count who goes out and, more to the point, who comes back.",
+    "Beyond this gate is the Barren Reach. White sand, glass dunes and a sun that does not negotiate. Take water or take a nap you will not wake from.",
+    "A Waterskin holds a hundred and sixty. Without one you carry sixty, and sixty goes quickly by day. Nights are kind. Noon is not."
+   ],
+   "bio": "A gate sentry who decides who walks out into the Barren Reach. NEW draft character, not in the registry. Needs a lore review.",
+   "likes": [
+    "honey",
+    "bread"
+   ],
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "reachOpen"
+     ],
+     "minKills": 20,
+     "set": [
+      "reachOpen"
+     ],
+     "toast": "The East Gate is open",
+     "log": "Samira Vale opened the East Gate to the Barren Reach for House {house}",
+     "lines": [
+      "Twenty foes in the field. Good, you can swing and you can run. The East Gate is yours, House {house}. Water first, heroics later. Buy a Waterskin at the Lamplight Inn, and drink at every oasis you pass."
+     ]
+    }
+   ],
+   "tags": "original fantasy RPG Barren Reach character",
+   "proposed": true
+  },
+  {
+   "id": "ama_owusu",
+   "name": "Ama Owusu",
+   "x": 186,
+   "y": 478,
+   "cloak": "#2a8aa8",
+   "skin": "#9a6a42",
+   "role": "Viscountess of the great oasis",
+   "where": "Barren Reach",
+   "lines": [
+    "Welcome to the great oasis. Drink, fill your skin, sit in the shade. In that order.",
+    "I keep the water. That is all the title means out here. A viscountess who lets the pond run dry is a viscountess for about a week.",
+    "The pond is old. Older than the road, older than Voltgard. Nobody has ever found where it comes from, and I have stopped asking."
+   ],
+   "bio": "Beastfolk viscountess who keeps the great oasis and its water. DRAFT.",
+   "likes": [
+    "honey",
+    "cider"
+   ],
+   "tags": "original fantasy RPG Barren Reach character"
+  },
+  {
+   "id": "rosa_lindqvist",
+   "name": "Rosa Lindqvist",
+   "x": 221,
+   "y": 468,
+   "cloak": "#e8a0b8",
+   "skin": "#e0b896",
+   "role": "Glassblower",
+   "where": "Barren Reach",
+   "lines": [
+    "Rosa. Glass. If it is clear, I made it. If it is green at the edges, I made it on a good day.",
+    "Desert sand is nearly perfect for glass. The wind sorts it for me. All I do is argue with the fire.",
+    "Come back when you have a few coins. I make small pieces a person can carry and keep forever."
+   ],
+   "bio": "Glassblower who makes dune glass from the desert's sand. DRAFT.",
+   "likes": [
+    "honey",
+    "bread"
+   ],
+   "tags": "original fantasy RPG Barren Reach character"
+  },
+  {
+   "id": "darius_kane",
+   "name": "Darius Kane",
+   "x": 240,
+   "y": 467,
+   "cloak": "#a84a3a",
+   "skin": "#c8a07a",
+   "role": "Exiled knight",
+   "where": "Barren Reach",
+   "lines": [
+    "You found the camp. Most people only find the dune that has a thorn in it.",
+    "I was a knight once. I will not tell you whose. If you came for stories, the oasis has better ones.",
+    "The desert teaches one lesson. Carry less than you want and more water than you think. Everything else is vanity."
+   ],
+   "bio": "A solitary exiled knight who lives alone in the desert. DRAFT.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Barren Reach character"
   }
  ]
 }
