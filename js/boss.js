@@ -54,6 +54,7 @@ export function bossStep(def, st, ctx, now) {
     const d = def.duel;
     if (st.phase === 'chase') {
       chase(42); bite(48, def.damage);
+      if (d.shockEvery && dist < d.shockRadius + 20 && now >= (st.nextShock || (st.nextShock = now + d.shockEvery))) { st.nextShock = now + d.shockEvery / rage; out.acts.push({ t: 'shock', dmg: d.shockDmg, radius: d.shockRadius, ms: d.shockWindup }); }
       if (dist < d.dashRange && dist > 70 && now >= st.nextDash) { st.dashDir = [ux, uy]; st.nextDash = now + d.dashEvery / rage; setPhase(st, 'windup', now); out.acts.push({ t: 'windup', ms: d.dashWindup }); }
       else if (d.masonEvery && dist < d.waveRange && now >= (st.nextMason || (st.nextMason = now + d.masonEvery))) {   // Mason's Big Idea: usually nothing, every fourth is accidentally brilliant
         st.nextMason = now + d.masonEvery; st.masonN = (st.masonN || 0) + 1; const useful = st.masonN % 4 === 0;

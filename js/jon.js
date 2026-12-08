@@ -72,8 +72,8 @@ function after(sc, s, win) {                // friendship and the goodbye, the s
 }
 export function jonDown(sc, sl) {           // you won
   if (!sc.jonFight) return; const C = G.D.jon, S = G.S, dd = sl.cfg.dboss; if (dd.duelId) return duelDown(sc, sl, dd); stopFight(sc); sc.cameras.main.flash(250, 255, 255, 255); G.addXp('melee', C.def.xp);
-  busy = true; const gold = G.jonOutcome(true);
-  dialog(lines(C.win, C.name), () => { toast(`+${gold} gold`, 'gold big'); refreshHud(); after(sc, sl.s, true); });
+  busy = true; const had = G.S.magic.known.includes(C.teach?.spell), gold = G.jonOutcome(true), taught = !!C.teach && !had && G.S.magic.known.includes(C.teach.spell);
+  dialog(lines(taught ? [...C.win, C.teach.lines] : C.win, C.name), () => { toast(`+${gold} gold`, 'gold big'); if (taught) toast(C.teach.toast); refreshHud(); after(sc, sl.s, true); });
 }
 export function jonLost(sc) {               // you were knocked out: no penalty, he just encourages you
   const C = G.D.jon, S = G.S, dd = sc.jonFight?.cfg.dboss; if (dd?.duelId) return duelLost(sc, dd); const sl = stopFight(sc); if (!sl) return; S.hp = S.maxHp; refreshHud(); G.jonOutcome(false); busy = true;

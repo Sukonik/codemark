@@ -1,6 +1,21 @@
 {
  "versions": [
   {
+   "version": "v0.23.5.3",
+   "name": "Voltgard Shock",
+   "date": "2026-12-08",
+   "commit": "pending",
+   "summary": "Jon fights with his own Voltgard Shock, and teaches it to you when you beat him.",
+   "highlights": [
+    "Jon's Voltgard Shock: a ring flashes at his feet, then bursts; step out of it",
+    "Beat Jon and he teaches you Voltgard Shock, a new Red Magic spell",
+    "Cast it with Z or the flame button once learned"
+   ],
+   "screenshots": [
+    "desktop-voltgard-shock-learned.jpg"
+   ]
+  },
+  {
    "version": "v0.23.5.2",
    "name": "Jon and the Browser Tabs",
    "date": "2026-12-08",
