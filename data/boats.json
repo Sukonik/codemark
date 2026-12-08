@@ -1,5 +1,5 @@
 {
- "note": "Boats. The little rowboat is in everyone's bag. Others are built at the Saltby Pier boatyard from materials. Speed is a multiplier on your walking speed; reduce is the share of sea-monster damage the hull soaks up.",
+ "note": "Boats. The little rowboat is in everyone's bag. Every boathouse offers the 5 standard boats (some built from materials, some bought with gold) plus 2 unique boats of its own town. Speed multiplies walking speed; reduce is the share of sea-monster damage the hull soaks up. 'price' is gold, 'needs' is materials, 'town' is the boathouse that sells a unique boat.",
  "default": "rowboat",
  "boats": [
   {
@@ -8,7 +8,13 @@
    "speed": 0.85,
    "reduce": 0,
    "blurb": "Two oars, one bucket, a lot of faith. It floats, mostly.",
-   "needs": null
+   "needs": null,
+   "art": {
+    "hull": "#8a5a30",
+    "trim": "#c49a5a",
+    "shape": "oars"
+   },
+   "price": 0
   },
   {
    "id": "skiff",
@@ -20,7 +26,14 @@
     "logs": 10,
     "plank": 12,
     "gel": 4
-   }
+   },
+   "std": true,
+   "art": {
+    "hull": "#3f6a8a",
+    "trim": "#e8e0c8",
+    "shape": "sail"
+   },
+   "price": 0
   },
   {
    "id": "sloop",
@@ -36,6 +49,225 @@
    },
    "requires": {
     "boat": "skiff"
+   },
+   "std": true,
+   "art": {
+    "hull": "#a8323a",
+    "trim": "#f0e6c0",
+    "shape": "sail"
+   },
+   "price": 0
+  },
+  {
+   "id": "dory",
+   "name": "Fisher Dory",
+   "speed": 0.95,
+   "reduce": 0.08,
+   "blurb": "A flat little working boat. Dull, dry and hard to sink.",
+   "needs": null,
+   "price": 150,
+   "std": true,
+   "art": {
+    "hull": "#6f7f4a",
+    "trim": "#e0d8b0",
+    "shape": "oars"
+   }
+  },
+  {
+   "id": "cutter",
+   "name": "Swift Cutter",
+   "speed": 1.18,
+   "reduce": 0.2,
+   "blurb": "One tall sail and a keel like a knife. Bought, not built.",
+   "needs": null,
+   "price": 700,
+   "std": true,
+   "art": {
+    "hull": "#2f5a7a",
+    "trim": "#f4f0e0",
+    "shape": "sail"
+   }
+  },
+  {
+   "id": "cog",
+   "name": "Merchant Cog",
+   "speed": 1.05,
+   "reduce": 0.45,
+   "blurb": "Wide, slow and deeply stubborn. Monsters bounce off the oak.",
+   "needs": {
+    "plank": 20
+   },
+   "price": 1800,
+   "std": true,
+   "art": {
+    "hull": "#5a4030",
+    "trim": "#d8b060",
+    "shape": "cog"
+   }
+  },
+  {
+   "id": "tidewell_gig",
+   "name": "Tidewell Gig",
+   "speed": 1.22,
+   "reduce": 0.12,
+   "blurb": "Saltby's racing gig. Six oars, no manners.",
+   "needs": {
+    "logs": 14,
+    "plank": 16
+   },
+   "price": 0,
+   "town": "saltby_boathouse",
+   "art": {
+    "hull": "#35566b",
+    "trim": "#e8d890",
+    "shape": "oars"
+   }
+  },
+  {
+   "id": "lantern_ketch",
+   "name": "Lantern Ketch",
+   "speed": 1.1,
+   "reduce": 0.3,
+   "blurb": "Hung with lamps for night fishing. Sea Serpents hate the glare.",
+   "needs": null,
+   "price": 950,
+   "town": "saltby_boathouse",
+   "art": {
+    "hull": "#7a4a2a",
+    "trim": "#ffd870",
+    "shape": "sail"
+   }
+  },
+  {
+   "id": "riddim_barge",
+   "name": "Riddim Barge",
+   "speed": 0.95,
+   "reduce": 0.5,
+   "blurb": "A floating stage with a hull. Slow, loud and very hard to hurt.",
+   "needs": null,
+   "price": 1200,
+   "town": "marisol_boathouse",
+   "art": {
+    "hull": "#7a2f5a",
+    "trim": "#f0c040",
+    "shape": "cog"
+   }
+  },
+  {
+   "id": "mariner_dhow",
+   "name": "Mariner Dhow",
+   "speed": 1.32,
+   "reduce": 0.18,
+   "blurb": "Triangle sail, quick turns, and a smell of cardamom.",
+   "needs": {
+    "logs": 16,
+    "plank": 22
+   },
+   "price": 0,
+   "town": "marisol_boathouse",
+   "art": {
+    "hull": "#c07a30",
+    "trim": "#fff0d0",
+    "shape": "sail"
+   }
+  },
+  {
+   "id": "breeze_catamaran",
+   "name": "Brisa Catamaran",
+   "speed": 1.38,
+   "reduce": 0.1,
+   "blurb": "Two hulls and a hum. The fastest thing on the water, and the softest.",
+   "needs": null,
+   "price": 1500,
+   "town": "brisa_boathouse",
+   "art": {
+    "hull": "#3aa0a8",
+    "trim": "#ffffff",
+    "shape": "sail"
+   }
+  },
+  {
+   "id": "stage_skiff",
+   "name": "Dancer Skiff",
+   "speed": 1.12,
+   "reduce": 0.22,
+   "blurb": "Painted ribbons on the rail. Bards ride free in spirit.",
+   "needs": {
+    "plank": 14,
+    "gel": 6
+   },
+   "price": 0,
+   "town": "brisa_boathouse",
+   "art": {
+    "hull": "#c4406a",
+    "trim": "#ffe0a0",
+    "shape": "oars"
+   }
+  },
+  {
+   "id": "coral_outrigger",
+   "name": "Coral Outrigger",
+   "speed": 1.25,
+   "reduce": 0.15,
+   "blurb": "A balanced outrigger lashed with sea rope.",
+   "needs": {
+    "logs": 12,
+    "plank": 10
+   },
+   "price": 0,
+   "town": "coral_boathouse",
+   "art": {
+    "hull": "#d97a50",
+    "trim": "#f6e9b0",
+    "shape": "oars"
+   }
+  },
+  {
+   "id": "pearl_runner",
+   "name": "Pearl Runner",
+   "speed": 1.28,
+   "reduce": 0.25,
+   "blurb": "Low, white and fast. Pearl divers swear by it.",
+   "needs": null,
+   "price": 1400,
+   "town": "coral_boathouse",
+   "art": {
+    "hull": "#e8e4d8",
+    "trim": "#4a9a80",
+    "shape": "sail"
+   }
+  },
+  {
+   "id": "gate_wherry",
+   "name": "Gate Wherry",
+   "speed": 1.08,
+   "reduce": 0.28,
+   "blurb": "A river boat with a sea heart. Aldermark's own.",
+   "needs": {
+    "logs": 14,
+    "plank": 18
+   },
+   "price": 0,
+   "town": "gateway_boathouse",
+   "art": {
+    "hull": "#4a5a6a",
+    "trim": "#d0c8a0",
+    "shape": "cog"
+   }
+  },
+  {
+   "id": "toll_barge",
+   "name": "Toll Barge",
+   "speed": 0.98,
+   "reduce": 0.5,
+   "blurb": "Armoured plate along the rail. The Gate toll men built it.",
+   "needs": null,
+   "price": 1600,
+   "town": "gateway_boathouse",
+   "art": {
+    "hull": "#6a6a74",
+    "trim": "#c8a040",
+    "shape": "cog"
    }
   }
  ],

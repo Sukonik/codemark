@@ -2010,20 +2010,21 @@ function bindMusic(body) {
   body.oninput = e => { const r = e.target.closest('[data-mu="vol"]'); if (r) Music.setVolume(r.value / 100); };
 }
 // v0.21.8: the boatyard is one tab, shown at the pier and inside the Saltby Boathouse
-function boatyardTab() {
+function boatyardTab(shopId = 'saltby_boathouse') {
+  const list = () => G.boatsFor(shopId), cost = bt => [bt.price ? `${bt.price} gold` : '', ...Object.entries(bt.needs || {}).map(([k, n]) => `${n} ${G.item(k).name}`)].filter(Boolean).join(', ');
   return {
     id: 'yard', label: 'Boatyard',
-    render: () => `<p>Nils Ottar and a few dockhands will build you a bigger boat from materials.</p><ul class="list">${G.boatDefs().map(bt => { const why = G.boatWhy(bt.id), own = G.S.boat.owned.includes(bt.id), use = G.activeBoat().id === bt.id;
-      return `<li class="row"><span class="grow"><b>${esc(bt.name)}${use ? ' (in use)' : ''}</b><small>${esc(bt.blurb)}${bt.needs ? '<br>Needs ' + Object.entries(bt.needs).map(([k, n]) => `${n} ${G.item(k).name}`).join(', ') : ''}${!own && why ? '<br>' + esc(why) : ''}</small></span>
-        ${own ? (use ? '' : `<button data-b="use" data-id="${bt.id}">Use</button>`) : `<button data-b="build" data-id="${bt.id}" ${why ? 'disabled' : ''}>Build</button>`}</li>`; }).join('')}</ul>`,
+    render: () => `<p>Standard boats are sold in every boathouse. Boats marked <b>Local</b> are only sold here.</p><ul class="list">${list().map(bt => { const why = G.boatWhy(bt.id), own = G.S.boat.owned.includes(bt.id), use = G.activeBoat().id === bt.id;
+      return `<li class="row"><span class="grow"><b>${esc(bt.name)}${bt.town ? ' (Local)' : ''}${use ? ' (in use)' : ''}</b><small>${esc(bt.blurb)}<br>Speed x${bt.speed}${bt.reduce ? `, soaks ${Math.round(bt.reduce * 100)}% of hits` : ''}<br>${esc(cost(bt))}${!own && why ? '<br>' + esc(why) : ''}</small></span>
+        ${own ? (use ? '' : `<button data-b="use" data-id="${bt.id}">Use</button>`) : `<button data-b="build" data-id="${bt.id}" ${why ? 'disabled' : ''}>${bt.price && !bt.needs ? 'Buy' : bt.price ? 'Buy' : 'Build'}</button>`}</li>`; }).join('')}</ul>`,
     bind: body => body.onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return;
-      if (b.dataset.b === 'build' && G.buildBoat(b.dataset.id)) toast(`Built the ${G.boatDef(b.dataset.id).name}`, 'gold big'); else if (b.dataset.b === 'use') G.chooseBoat(b.dataset.id);
+      if (b.dataset.b === 'build' && G.buildBoat(b.dataset.id)) toast(`Got the ${G.boatDef(b.dataset.id).name}`, 'gold big'); else if (b.dataset.b === 'use') G.chooseBoat(b.dataset.id);
       renderSheet(); },
   };
 }
 export function openBoathouse(id) {
-  const b = G.D.world.buildings.find(x => x.id === id), cfg = G.D.biz.shops[id];
-  openSheet(b.name, [{ ...boatyardTab(), render: () => `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>` + boatyardTab().render() }]);
+  const b = G.D.world.buildings.find(x => x.id === id), cfg = G.D.biz.shops[id], tab = boatyardTab(id);
+  openSheet(b.name, [{ ...tab, render: () => `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>` + tab.render() }]);
 }
 // The pier: fish, sail, or open the boatyard.
 export function openDock(dock, api) {

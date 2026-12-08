@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.22.2",
+   "name": "Boathouses",
+   "date": "2026-12-08",
+   "commit": "pending",
+   "summary": "Boathouses in every sea-access town: five standard boats (built or bought) plus two unique local boats in each, in four new building shapes.",
+   "highlights": [
+    "Five standard boats in every boathouse: Fisher Dory and Swift Cutter and Merchant Cog are bought with gold, Saltby Skiff and Marisol Sloop are built from materials",
+    "Each sea town has its own two unique local boats (ten in all), sold only there",
+    "New boathouses: Marisol Slipway, Brisa Dock Shed, Coral Rope Loft and Gateway Quay House, each a different size and shape",
+    "Boat data carries its own art (hull, trim, sail style), so new boats are data only",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "desktop-marisol-slipway.jpg",
+    "desktop-brisa-shed.jpg",
+    "desktop-coral-loft.jpg",
+    "desktop-gateway-quay.jpg",
+    "desktop-coral-yard.jpg",
+    "phone-marisol-yard.jpg"
+   ]
+  },
+  {
    "version": "v0.22.1",
    "name": "Foxhollow",
    "date": "2026-12-07",

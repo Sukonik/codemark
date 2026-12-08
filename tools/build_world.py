@@ -279,13 +279,22 @@ marisol_buildings = [
      "keeper": "Sunny Pellegrin", "lines": ["A little island with a big stage. Coconut shells hang from the rafters as chimes.", "Sunny plays here every morning, and every afternoon when the tide lets her."]},
     {"id": "coral_hut", "name": "Tobias's Tide Hut", "kind": "hall", "x": 173, "y": 25, "w": 4, "h": 3, "roof": "#5a6a5a", "door": [174, 28],
      "keeper": "Tobias Brine", "lines": ["Lobster pots, an old accordion, and a lamp that has not gone out in nine years.", "A note: 'If the sea goes quiet, stay in. The quiet is not for you.'"]},
+    # v0.22.2: boathouses of other shapes in every sea-access town (5 standard boats each, plus 2 unique local ones)
+    {"id": "marisol_boathouse", "name": "Marisol Slipway", "kind": "shop", "look": "slipway", "x": 159, "y": 59, "w": 4, "h": 3, "roof": "#a8323a", "door": [160, 62],
+     "keeper": "Cassia Veyra", "lines": ["A little slipway with a hull on a cradle and a tide table chalked on the wall."]},
+    {"id": "brisa_boathouse", "name": "Brisa Dock Shed", "kind": "shop", "look": "dockshed", "x": 154, "y": 12, "w": 5, "h": 3, "roof": "#3aa0a8", "door": [156, 15],
+     "keeper": "Ilario Brisa", "lines": ["A long low shed hung with painted ribbons. Every boat here has been named by a bard."]},
+    {"id": "coral_boathouse", "name": "Coral Rope Loft", "kind": "shop", "look": "ropeloft", "x": 180, "y": 27, "w": 5, "h": 3, "roof": "#d8c070", "door": [182, 30],
+     "keeper": "Pua Kalani", "lines": ["Thatch, rope and one outrigger hung from the ridge. The loft smells of tar and mango."]},
+    {"id": "gateway_boathouse", "name": "Gateway Quay House", "kind": "shop", "look": "quayhouse", "x": 107, "y": 161, "w": 5, "h": 3, "roof": "#6a6a74", "door": [109, 164],
+     "keeper": "Orrin Dacre", "lines": ["A stone quay house with a toll board. Aldermark inspects every hull that leaves its river."]},
 ]
 for b in marisol_buildings:
     rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 buildings += marisol_buildings
 SEA_CHESTS = [   # four per island, away from doors, people and plots
     {"id": "ch_brisa_1", "x": 143, "y": 12}, {"id": "ch_brisa_2", "x": 156, "y": 10}, {"id": "ch_brisa_3", "x": 152, "y": 16}, {"id": "ch_brisa_4", "x": 145, "y": 15},
-    {"id": "ch_coral_1", "x": 170, "y": 29}, {"id": "ch_coral_2", "x": 182, "y": 27}, {"id": "ch_coral_3", "x": 177, "y": 31}, {"id": "ch_coral_4", "x": 178, "y": 25},
+    {"id": "ch_coral_1", "x": 170, "y": 29}, {"id": "ch_coral_2", "x": 171, "y": 25}, {"id": "ch_coral_3", "x": 177, "y": 31}, {"id": "ch_coral_4", "x": 178, "y": 25},
     {"id": "ch_marisol_1", "x": 150, "y": 49}, {"id": "ch_marisol_2", "x": 153, "y": 62}, {"id": "ch_marisol_3", "x": 162, "y": 57}, {"id": "ch_marisol_4", "x": 157, "y": 62},
 ]
 for c in SEA_CHESTS: rect(c["x"], c["y"], c["x"], c["y"], ".")

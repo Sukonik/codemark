@@ -96,7 +96,7 @@ export class WorldScene extends Phaser.Scene {
     // caves and chests
     if (W.caves?.length) makeCave(this);
     (W.caves || []).forEach(c => { this.add.image(c.x * T, c.y * T, 'cave').setOrigin(0).setDepth((c.y + c.h) * T - 2); });
-    makeChest(this); makeTroll(this); makeSea(this);
+    makeChest(this); makeTroll(this); makeSea(this, G.boatDefs());
     this.chests = (W.chests || []).map(c => {
       this.solid[(c.y + this.oy) * this.cols + c.x] = 1;
       return { ...c, s: this.add.image(c.x * T + 16, c.y * T + 30, S.chests[c.id] ? 'chest_open' : 'chest').setOrigin(0.5, 1).setDepth(c.y * T + 30) };

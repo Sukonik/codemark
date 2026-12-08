@@ -333,6 +333,33 @@ const JP = {
     ctx.strokeStyle = '#c8b27a'; ctx.lineWidth = 1; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(ox + w - 62, wy + 10 + i * 5); ctx.lineTo(ox + w - 40, wy + 10 + i * 5); ctx.moveTo(ox + w - 62 + i * 6, wy + 8); ctx.lineTo(ox + w - 62 + i * 6, wy + 30); ctx.stroke(); }   // a hanging net
     ctx.fillStyle = '#ffd36a'; ctx.beginPath(); ctx.arc(dx + 36, wy + 14, 4, 0, 7); ctx.fill(); ctx.fillStyle = '#4a3322'; ctx.fillRect(dx + 35, wy + 6, 2, 4);
   },
+  // v0.22.2 boathouses of other shapes: a slipway (small, open cradle), a dock shed (long, low, painted ribbons), a rope loft (thatch and a hanging outrigger), a quay house (stone customs arch)
+  slipway(ctx, b, w, h, ox, top, T, dx) {
+    ctx.fillStyle = '#9a8a6a'; ctx.fillRect(ox + 2, top + h * 0.45, w - 4, h * 0.55);
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 4, top + h * 0.5); ctx.lineTo(ox + w / 2, top - 4); ctx.lineTo(ox + w + 4, top + h * 0.5); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#2a2018'; ctx.fillRect(dx - 12, top + h - 30, 28, 30); ctx.fillStyle = '#6a8a9a'; ctx.beginPath(); ctx.moveTo(dx - 12, top + h); ctx.lineTo(dx + 16, top + h); ctx.lineTo(dx + 24, top + h + 8); ctx.lineTo(dx - 20, top + h + 8); ctx.fill();   // the ramp into the water
+    ctx.fillStyle = '#8a5a30'; ctx.beginPath(); ctx.moveTo(dx - 8, top + h - 4); ctx.quadraticCurveTo(dx + 2, top + h - 22, dx + 12, top + h - 4); ctx.fill();
+  },
+  dockshed(ctx, b, w, h, ox, top, T, dx) {
+    ctx.fillStyle = '#c8b890'; ctx.fillRect(ox + 2, top + h * 0.35, w - 4, h * 0.65);
+    ctx.fillStyle = b.roof; ctx.fillRect(ox - 6, top + h * 0.2, w + 12, h * 0.2);
+    for (let i = 0; i < 6; i++) { ctx.fillStyle = ['#c4406a', '#f0c040', '#3aa0a8'][i % 3]; ctx.fillRect(ox + 4 + i * ((w - 16) / 5), top + h * 0.4, 5, 16); }   // painted ribbons
+    ctx.fillStyle = '#2a2018'; ctx.fillRect(dx - 14, top + h - 28, 30, 28); ctx.fillStyle = '#5a3f26'; ctx.fillRect(dx - 14, top + h - 4, 30, 4);
+  },
+  ropeloft(ctx, b, w, h, ox, top, T, dx) {
+    ctx.fillStyle = '#b89a6a'; ctx.fillRect(ox + 4, top + h * 0.38, w - 8, h * 0.62);
+    ctx.fillStyle = '#d8c070'; ctx.beginPath(); ctx.moveTo(ox - 4, top + h * 0.45); ctx.lineTo(ox + w * 0.5, top - 6); ctx.lineTo(ox + w + 4, top + h * 0.45); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#d97a50'; ctx.beginPath(); ctx.ellipse(ox + w * 0.5, top + h * 0.33, 22, 4, 0, 0, 7); ctx.fill();   // an outrigger hung under the ridge
+    ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 3; for (const x of [ox + 10, ox + w - 14]) { ctx.beginPath(); ctx.arc(x, top + h - 12, 7, 0, 7); ctx.stroke(); }   // rope coils
+    ctx.fillStyle = '#2a2018'; ctx.fillRect(dx - 10, top + h - 26, 22, 26);
+  },
+  quayhouse(ctx, b, w, h, ox, top, T, dx) {
+    ctx.fillStyle = '#8a8e96'; ctx.fillRect(ox + 2, top + 8, w - 4, h - 8);
+    ctx.strokeStyle = 'rgba(40,44,52,.4)'; ctx.lineWidth = 1.2; for (let y = top + 18; y < top + h; y += 9) { ctx.beginPath(); ctx.moveTo(ox + 2, y); ctx.lineTo(ox + w - 2, y); ctx.stroke(); }
+    ctx.fillStyle = b.roof; for (let x = ox + 2; x < ox + w - 8; x += 14) ctx.fillRect(x, top, 9, 10);   // crenellations
+    ctx.fillStyle = '#2a2018'; ctx.beginPath(); ctx.moveTo(dx - 14, top + h); ctx.lineTo(dx - 14, top + h - 24); ctx.quadraticCurveTo(dx + 2, top + h - 46, dx + 18, top + h - 24); ctx.lineTo(dx + 18, top + h); ctx.fill();
+    ctx.fillStyle = '#c8a040'; ctx.fillRect(ox + w - 22, top + 20, 12, 10);   // the toll board
+  },
   eyrie(ctx, b, w, h, ox, top, T, dx) {         // v0.22 Hawkfall: a tall stone tower with a perch deck, pole tips, feather banners, a small cone roof and arched windows
     const bx = ox + 6, bw = w - 12, by = top + 18;
     ctx.fillStyle = '#b9aa8c'; ctx.fillRect(bx, by, bw, h - 18);
@@ -427,7 +454,7 @@ export function makeBuilding(scene, b) {
       const ox = 4, top = 16, dx = ox + (b.door[0] - b.x) * T + 8;
       if (b.look !== 'sandgarden') { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(ox + 6, top + h - 4, w, 10); }
       JP[b.look](ctx, b, w, h, ox, top, T, dx);
-      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse', 'burrow'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
+      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse', 'burrow', 'slipway', 'dockshed', 'ropeloft', 'quayhouse'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
     });
   }
   const T = 32, w = b.w * T, h = b.h * T, roofH = Math.round(h * 0.58);
@@ -553,7 +580,7 @@ export function makeVehicles(scene) {
     wheel(ctx, 17, 29, 7); wheel(ctx, 49, 29, 7);
   });
 }
-export function makeSea(scene) {
+export function makeSea(scene, boats = []) {
   canvas(scene, 'foamy', 30, 26, ctx => {                                          // a white slime, same shape as the green one
     ellipse(ctx, 15, 23, 11, 3, 'rgba(0,0,0,.25)');
     ctx.fillStyle = '#eaf4f7'; ctx.beginPath(); ctx.moveTo(3, 22); ctx.quadraticCurveTo(2, 4, 15, 4); ctx.quadraticCurveTo(28, 4, 27, 22); ctx.closePath(); ctx.fill();
@@ -584,11 +611,15 @@ export function makeSea(scene) {
     circle(ctx, 34, 36, 7, '#f6e9b0'); circle(ctx, 62, 36, 7, '#f6e9b0'); circle(ctx, 35, 37, 3.4, '#1a0c14'); circle(ctx, 61, 37, 3.4, '#1a0c14');
   });
   canvas(scene, 'tentacle', 22, 22, ctx => { circle(ctx, 11, 11, 9, '#7a2f5a'); circle(ctx, 8, 8, 3, '#c46a9a'); });
-  for (const [key, hull, trim] of [['boat_rowboat', '#8a5a30', '#c49a5a'], ['boat_skiff', '#3f6a8a', '#e8e0c8'], ['boat_sloop', '#a8323a', '#f0e6c0']]) canvas(scene, key, 44, 34, ctx => {
+  // v0.22.2: boat art comes from data/boats.json (art.hull, art.trim, art.shape: oars, sail or cog)
+  for (const bt of boats) canvas(scene, 'boat_' + bt.id, 44, 34, ctx => {
+    const { hull, trim, shape } = bt.art || { hull: '#8a5a30', trim: '#c49a5a', shape: 'oars' };
     ellipse(ctx, 22, 28, 18, 4, 'rgba(0,0,0,.25)');
     ctx.fillStyle = hull; ctx.beginPath(); ctx.moveTo(2, 18); ctx.lineTo(42, 18); ctx.lineTo(36, 29); ctx.lineTo(8, 29); ctx.closePath(); ctx.fill();
     ctx.fillStyle = trim; ctx.fillRect(2, 16, 40, 3);
-    if (key !== 'boat_rowboat') { ctx.fillStyle = '#4a3220'; ctx.fillRect(21, 2, 2, 16); ctx.fillStyle = trim; ctx.beginPath(); ctx.moveTo(23, 3); ctx.lineTo(37, 15); ctx.lineTo(23, 15); ctx.closePath(); ctx.fill(); }
+    if (shape === 'sail') { ctx.fillStyle = '#4a3220'; ctx.fillRect(21, 2, 2, 16); ctx.fillStyle = trim; ctx.beginPath(); ctx.moveTo(23, 3); ctx.lineTo(37, 15); ctx.lineTo(23, 15); ctx.closePath(); ctx.fill(); }
+    else if (shape === 'cog') { ctx.fillStyle = hull; ctx.fillRect(4, 12, 10, 6); ctx.fillRect(30, 12, 10, 6); ctx.fillStyle = '#4a3220'; ctx.fillRect(21, 3, 2, 14); ctx.fillStyle = trim; ctx.fillRect(14, 5, 16, 9); ctx.fillStyle = hull; ctx.fillRect(21, 5, 2, 9); }
+    else { ctx.strokeStyle = '#4a3220'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(12, 17); ctx.lineTo(4, 26); ctx.moveTo(32, 17); ctx.lineTo(40, 26); ctx.stroke(); }
   });
   canvas(scene, 'secret_box', 28, 26, ctx => {                                      // the purple plastic box: lid, latch and a little shine
     ellipse(ctx, 14, 23, 11, 3, 'rgba(0,0,0,.3)');

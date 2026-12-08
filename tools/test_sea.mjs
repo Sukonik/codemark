@@ -29,7 +29,7 @@ assert.equal(W.chests.length, 26);
 // ---- boats ----
 assert.deepEqual(S.boat.owned, ['rowboat'], 'the rowboat is in every bag');
 assert.equal(G.activeBoat().id, 'rowboat');
-assert.match(G.boatWhy('skiff'), /Needs/); assert.match(G.boatWhy('sloop'), /Build the/); assert.equal(G.buildBoat('skiff'), false);
+assert.match(G.boatWhy('skiff'), /Needs/); assert.match(G.boatWhy('sloop'), /first/); assert.equal(G.buildBoat('skiff'), false);
 G.give('logs', 10); G.give('plank', 12); G.give('gel', 4); assert.equal(G.boatWhy('skiff'), ''); assert.ok(G.buildBoat('skiff')); assert.ok(S.boat.owned.includes('skiff')); assert.equal(S.inv.plank || 0, 0);
 assert.equal(G.boatWhy('skiff'), 'You own this one'); G.chooseBoat('skiff'); assert.equal(G.activeBoat().id, 'skiff');
 assert.ok(G.nearDock(125 * 32, 21 * 32)); assert.ok(!G.nearDock(40 * 32, 21 * 32));
