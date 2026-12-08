@@ -346,5 +346,10 @@
       "Here. Watch how the current moves, and it is yours. Do not aim it at friends."
     ],
     "toast": "Jon taught you Voltgard Shock"
-  }
+  },
+  "farewellLoss": [
+    "And when I am done here, I am going back to Shademere, kingdom six. The swamp country, east and south. Old books, and a conversation I owe somebody.",
+    "Look for the one lamp in the swamp that is still lit. Come find me there if the plaza gets too quiet."
+  ],
+  "destinationLog": "Jon Saphir is heading to Shademere, kingdom six: the one lit lamp in the swamp"
 }

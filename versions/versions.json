@@ -1,6 +1,21 @@
 {
  "versions": [
   {
+   "version": "v0.23.5.4",
+   "name": "Jon's Destination",
+   "date": "2026-12-08",
+   "commit": "61fc353",
+   "summary": "After your fight, win or lose, Jon tells you he is heading back to Shademere in kingdom six, and your Log remembers it.",
+   "highlights": [
+    "Jon names his destination after a win and after a loss",
+    "The Log records where he is going",
+    "A loss still opens the next-day rematch"
+   ],
+   "screenshots": [
+    "desktop-jon-friend.jpg"
+   ]
+  },
+  {
    "version": "v0.23.5.3",
    "name": "Voltgard Shock",
    "date": "2026-12-08",

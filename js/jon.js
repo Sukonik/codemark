@@ -66,7 +66,8 @@ function stopFight(sc) { const sl = sc.jonFight; if (!sl) return null; const i =
 
 function after(sc, s, win) {                // friendship and the goodbye, the same either way
   const C = G.D.jon, J = G.S.jon, name = C.name;
-  const bye = () => { if (win) dialog(lines(C.farewell, name), () => leave(sc, s, C.leave)); else leave(sc, s, C.leave); };
+  const bye = () => { if (!J.destLogged && C.destinationLog) { J.destLogged = true; G.logEvent(C.destinationLog); }   // he always says where he is going, win or lose
+    dialog(lines(win ? C.farewell : C.farewellLoss, name), () => leave(sc, s, C.leave)); };
   if (J.friendAsked) return bye();
   ask(name, C.friend.ask, () => { G.jonFriend(true); dialog([[name, C.friend.yesLine]], bye); }, () => { G.jonFriend(false); dialog([[name, C.friend.noLine]], bye); }, C.friend.yes, C.friend.no);
 }

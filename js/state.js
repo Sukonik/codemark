@@ -104,7 +104,7 @@ function defaults() {
     tidelove: { promised: false, gifts: [], cass: 0 },
     mansion: { stage: 0, path: null, funds: 0, guests: 0 },   // v0.16.3: Nissa's dream (0 untold, 1 told, 2 saving together, 3 bought) and people sheltered there   // v0.16.1: Nissa Tidelove's promise and the gifts you have had from her
     emancipation: { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 },   // v0.15.2: freed people, those sent to safety, and your name with Aldermark's nobles (k1), Lyceria (k2) and townsfolk
-    jon: { courier: false, state: 'idle', nextDay: 0, dueAt: 0, fights: 0, wins: 0, losses: 0, friend: null, friendAsked: false, duels: {} },   // v0.23.3 (duels: v0.23.5, wand duels at the Spark Wands Hall): the first encounter with Jon Saphir (data/jon.json)
+    jon: { courier: false, state: 'idle', nextDay: 0, dueAt: 0, fights: 0, wins: 0, losses: 0, friend: null, friendAsked: false, destLogged: false, duels: {} },   // v0.23.3 (duels: v0.23.5, wand duels at the Spark Wands Hall): the first encounter with Jon Saphir (data/jon.json)
     anna: { bonus: false, state: '', paid: false, mansion: false, gift4k: false, title: '', royal: false, outfit: 'annastasia' },   // v0.18.6: Annastasia Valcrest and King Aldric's gifts
     lyceria: { standing: 0, cleared: {}, duke: false },
     teahaven: { standing: 0, greeted: false, sold: 0, lanes: 0, contracts: {} },   // v0.20.3.4: standing with the Blue Goblins of Teahaven (data/teahaven.json)
