@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.23.1 The Velvet Door** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.23.1/) · [guide](#the-velvet-door-v0231)) 2026-12-08. The Velvet Door: Lamplight Inn, the Velvet Room, the Gold Spark Manor and three Voltgard missions.
+
 **v0.23 Voltgard** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.23/) · [guide](#voltgard-v023)) 2026-12-08. Voltgard opens: Kingdom 3, a bright city of lightning and wards with a hidden rebel quarter.
 
 **v0.22.5.1 Clean Cutouts** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.22.5.1/) · [guide](#clean-cutouts-v02251)) 2026-12-08. Clean cutouts: crisp borders, scaled fish, a very crabby crab, and sea mobs in different sizes.
@@ -221,7 +223,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.23) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.23.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.23.1** The Velvet Door | 2026-12-08 | Lamplight Inn, Velvet Room, Gold Spark Manor, three missions with a side to pick. | [Play](https://sukonik.github.io/codemark/versions/v0.23.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.23.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.23** Voltgard | 2026-12-08 | Kingdom 3 Voltgard: Ward Gate, lamp plaza, lightning and ward magic, rebel back quarter. | [Play](https://sukonik.github.io/codemark/versions/v0.23/) | [Phone](https://sukonik.github.io/codemark/versions/v0.23/m/) | [source](https://github.com/Sukonik/codemark/commit/eb4fa26) |
 | **v0.22.5.1** Clean Cutouts | 2026-12-08 | Clean cutouts: crisp borders, fish scales, crabby crab, varied mob sizes. | [Play](https://sukonik.github.io/codemark/versions/v0.22.5.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.22.5.1/m/) | [source](https://github.com/Sukonik/codemark/commit/3272b4f) |
 | **v0.22.5** Sea Refinements | 2026-12-08 | Sea refinements: boat naming fixes, perks everywhere, bestiary links, far-sea tip. | [Play](https://sukonik.github.io/codemark/versions/v0.22.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.22.5/m/) | [source](https://github.com/Sukonik/codemark/commit/af68ee7) |
@@ -914,6 +917,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## The Velvet Door (v0.23.1)
+
+Get the Velvet codeword from Henrik Ehlert (25 kills) and walk through the Velvet Door south-east of the plaza. Ask Ingrid Falk about the ledger, Lio Fenwick about a lamp for everyone, and Helga Kessler about a place at the table. Viktor Kessler sells the manor plot behind the south avenue; hire servants at the Lamplight Inn. Everything here is DRAFT lore.
+
 ## Voltgard (v0.23)
 
 Follow the Hawkfall road south to the cliff corridor and talk to Warden Ilse Werner. Once you have ten kills she opens the Ward Gate. Inside, Magda Voss at the mill teaches Storm Circuit and Mila Ehlert at the Radiant Grid teaches City Lattice. For the rebels, ask Anja Ehlert (15 kills), then find Mira Tal near the south passage for the number code. Everything here is DRAFT lore.
@@ -1523,7 +1530,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.23). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.23.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
@@ -1541,7 +1548,7 @@ The [playable versions page](https://sukonik.github.io/codemark/versions/) recor
 | v0.13 to v0.13.3 | Hearth and Anvil, and the trade economy (v0.13 BUILT; later slices PLAN) | Cooking at a hearth, smithing at an anvil, then a second business, servants and stewards, thanes and followers | Plan: [v0.13 plan](docs/plans/v0.13-crafts-and-trade.md) |
 | v0.14 to v0.14.3 | Kingdom 2: Lyceria and the Orchard Road (PLAN) | A peaceful orchard and vineyard road, then the mercantile Arcanum | Plan: [v0.14 plan](docs/plans/v0.14-second-region.md) |
 | v0.20 to v0.20.4 | The BlackBeast Order (v0.20.0, v0.20.1 (Business Menu), v0.20.2 (Black Magic) and v0.20.3 (Quests, Status, Enemy Bases) BUILT; combat guilds v0.20.3.1, story and followers v0.20.3.2 and Break the Order v0.20.4 are PLAN) | The Order's letter and hall in Lyceria, bound stewards and servants, Black Magic tiers, and the quest to break them | Plan: [v0.20 plan](docs/plans/v0.20-blackbeast-order.md), [v0.20.3 plan](docs/plans/v0.20.3-bases.md) |
-| v0.23 | Kingdom 3: Voltgard (slice 1 BUILT, later slices PLAN) | The bright city of lightning and wards, the Ward Gate, and the rebels' back quarter; then the secret society, the Kessler mansion, Spark Wands guild and purification quests | Plan: [v0.23 plan](docs/plans/v0.23-kingdom-3-voltgard.md) |
+| v0.23 to v0.23.2 | Kingdom 3: Voltgard (v0.23 and v0.23.1 BUILT, later slices PLAN) | The bright city of lightning and wards, the Ward Gate, and the rebels' back quarter; then the secret society, the Kessler mansion, Spark Wands guild and purification quests | Plan: [v0.23 plan](docs/plans/v0.23-kingdom-3-voltgard.md) |
 | v1.0 | The Frontier | Cairn, gear, frontier progression and polish | [#7](https://github.com/Sukonik/codemark/pull/7) |
 | v1.1 | The Seven Kingdoms | Polished introductory campaign and kingdom expansion foundation; two-route aftermath design remains long-term | [#9](https://github.com/Sukonik/codemark/pull/9) |
 

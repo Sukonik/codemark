@@ -726,6 +726,229 @@
      "farChart": true
     }
    }
+  },
+  {
+   "id": "bright_ledger",
+   "title": "The Bright Ledger",
+   "giver": "ingrid_falk",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "voltgardOpen"
+    }
+   ],
+   "hint": "Ingrid Falk of the Lightguard is chasing marks that do not quite match.",
+   "done": [
+    [
+     "Ingrid",
+     "The ledger is closed. Whatever you chose, you chose it with open eyes. That is more than most of this city can say."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Ingrid Falk out.",
+     "dialog": [
+      [
+       "Ingrid",
+       "Voltgard claims no crime. I write down what I see, and what I see is crates with Kessler marks that are not quite Kessler marks."
+      ],
+      [
+       "Ingrid",
+       "Lio Fenwick gets crates at the lamp works. Ask him, quietly. I need one tag, not a confession."
+      ],
+      [
+       "Ingrid",
+       "Whatever it turns out to be, I will not pretend I did not hear you."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Lio Fenwick at the lamp works about the crate marks.",
+     "wait": {
+      "flag": "ledgerClue"
+     },
+     "again": [
+      [
+       "Ingrid",
+       "Lio Fenwick, at the lamp works. Ask about the marks. Quietly."
+      ]
+     ]
+    },
+    {
+     "text": "Decide who gets the tag: Mila Ehlert at the Radiant Grid, or Saskia Kessler in the back quarter.",
+     "wait": {
+      "flag": "ledgerSettled"
+     },
+     "again": [
+      [
+       "Ingrid",
+       "You have the tag. I will not tell you where it goes. Mila Ehlert would act on it. Saskia Kessler would explain it. Pick one."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Ingrid it is done.",
+     "dialog": [
+      [
+       "Ingrid",
+       "So that is where it went. I will not ask. I do not want to know who is right yet. I want to know first."
+      ],
+      [
+       "Ingrid",
+       "Take this. It is a Lightguard fee, and not a bribe. Probably."
+      ],
+      [
+       "",
+       "The Bright Ledger is closed."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 220,
+    "flags": {
+     "ledgerDone": true
+    }
+   }
+  },
+  {
+   "id": "second_lamp",
+   "title": "A Lamp for Everyone",
+   "giver": "lio_fenwick",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "voltgardOpen"
+    }
+   ],
+   "hint": "Lio Fenwick wants a lightning lamp ordinary people can afford.",
+   "done": [
+    [
+     "Lio",
+     "The lamp is in a window on the south road. Nobody knows who built it. That is exactly right."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Lio Fenwick out.",
+     "dialog": [
+      [
+       "Lio",
+       "The first lightning lamp took me a year and a lot of eyebrows. The second one should take an afternoon and a bit of copper."
+      ],
+      [
+       "Lio",
+       "Bring me ten copper ore and five slime gel. I will show you the loop, and you will build it with your own hands."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Lio ten copper ore and five slime gel.",
+     "wait": {
+      "flag": "lampBuilt"
+     },
+     "again": [
+      [
+       "Lio",
+       "Ten copper ore and five slime gel. The lamp works sells both if you are short."
+      ]
+     ]
+    },
+    {
+     "text": "Light the lamp with Lio.",
+     "dialog": [
+      [
+       "Lio",
+       "You did it. A stranger built a lamp. Hang it somewhere the street can see."
+      ],
+      [
+       "Lio",
+       "Here is the shop money. And here is a promise: the pattern is yours. Share it, or do not."
+      ],
+      [
+       "",
+       "A Lamp for Everyone is done."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 180,
+    "flags": {
+     "lamplighter": true
+    }
+   }
+  },
+  {
+   "id": "velvet_dinner",
+   "title": "A Place at the Table",
+   "giver": "helga_kessler",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "kesslerInvite"
+    }
+   ],
+   "hint": "Helga Kessler hosts a dinner behind the Velvet Door and wants one bottle brought.",
+   "done": [
+    [
+     "Helga",
+     "Your name is on a card now. A small card, in a drawer, which is where the real power is kept."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Speak with Helga Kessler.",
+     "dialog": [
+      [
+       "Helga",
+       "A dinner is a bottle, a card and a chair. You have the chair, thanks to Henrik. You need a bottle."
+      ],
+      [
+       "Helga",
+       "Bring one bottle of wine. Any wine, as long as it is honest. Then we will see about the card."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Helga a bottle of wine.",
+     "wait": {
+      "flag": "velvetGift"
+     },
+     "again": [
+      [
+       "Helga",
+       "A bottle of wine. Honest, not necessarily expensive. My own cellar sells it at the Velvet Room counter, which I find very funny."
+      ]
+     ]
+    },
+    {
+     "text": "Sit at the table.",
+     "dialog": [
+      [
+       "Helga",
+       "Sit. Here, between the lawyer and the engineer. Do not discuss the mills. Do not discuss the rebels. Discuss the weather. It is always lightning."
+      ],
+      [
+       "Helga",
+       "Dinner at the Velvet Room is open to you from now on. Be a kind guest."
+      ],
+      [
+       "",
+       "You are a member of the Velvet Circle."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 150,
+    "flags": {
+     "velvetMember": true
+    }
+   }
   }
  ]
 }

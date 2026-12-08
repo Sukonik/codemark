@@ -395,6 +395,14 @@ const JP = {
     ctx.strokeStyle = 'rgba(120,230,245,.9)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(dx + 3, top + h - 34, 12, Math.PI, 0); ctx.stroke();   // a halo
     ctx.fillStyle = '#2a2018'; ctx.fillRect(dx - 11, top + h - 26, 22, 26);
   },
+  velvet(ctx, b, w, h, ox, top, T, dx) {         // v0.23.1 Voltgard: a plum hall trimmed in gold with a velvet curtain over the door
+    ctx.fillStyle = '#5a3a6a'; ctx.fillRect(ox + 2, top + 14, w - 4, h - 14);
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 4, top + 16); ctx.lineTo(ox + w / 2, top - 4); ctx.lineTo(ox + w + 4, top + 16); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#d9a933'; ctx.fillRect(ox + 2, top + 14, w - 4, 3); ctx.fillRect(ox + 2, top + h - 4, w - 4, 3);
+    ctx.fillStyle = '#ffe9a0'; for (const fx of [0.2, 0.8]) { ctx.fillRect(ox + w * fx - 5, top + 24, 10, 14); }   // candle-lit windows
+    ctx.fillStyle = '#7a1a3a'; ctx.beginPath(); ctx.moveTo(dx - 13, top + h); ctx.lineTo(dx - 13, top + h - 26); ctx.quadraticCurveTo(dx + 2, top + h - 40, dx + 17, top + h - 26); ctx.lineTo(dx + 17, top + h); ctx.fill();   // the curtain
+    ctx.strokeStyle = '#d9a933'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(dx + 2, top + h - 34); ctx.lineTo(dx + 2, top + h); ctx.stroke();
+  },
   quayhouse(ctx, b, w, h, ox, top, T, dx) {
     ctx.fillStyle = '#8a8e96'; ctx.fillRect(ox + 2, top + 8, w - 4, h - 8);
     ctx.strokeStyle = 'rgba(40,44,52,.4)'; ctx.lineWidth = 1.2; for (let y = top + 18; y < top + h; y += 9) { ctx.beginPath(); ctx.moveTo(ox + 2, y); ctx.lineTo(ox + w - 2, y); ctx.stroke(); }
@@ -496,7 +504,7 @@ export function makeBuilding(scene, b) {
       const ox = 4, top = 16, dx = ox + (b.door[0] - b.x) * T + 8;
       if (b.look !== 'sandgarden') { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(ox + 6, top + h - 4, w, 10); }
       JP[b.look](ctx, b, w, h, ox, top, T, dx);
-      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse', 'burrow', 'slipway', 'dockshed', 'ropeloft', 'quayhouse', 'forum', 'arsenal', 'voltmill', 'wardhall'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
+      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse', 'burrow', 'slipway', 'dockshed', 'ropeloft', 'quayhouse', 'forum', 'arsenal', 'voltmill', 'wardhall', 'velvet'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
     });
   }
   const T = 32, w = b.w * T, h = b.h * T, roofH = Math.round(h * 0.58);

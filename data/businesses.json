@@ -2604,6 +2604,122 @@
      }
     }
    ]
+  },
+  "vg_inn": {
+   "keeper": "Wick",
+   "greeting": "Rooms with their own lamp and a stew that heats itself. Do not ask how. Staff wait by the stove if you need hands.",
+   "buys": [
+    "ale",
+    "sea_salt",
+    "grilled_mackerel",
+    "snapper_stew",
+    "salt_lemonade",
+    "cider",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
+   ],
+   "sells": [
+    {
+     "id": "stew",
+     "name": "Lamplight stew (full heal)",
+     "price": 9,
+     "heal": 999
+    },
+    {
+     "id": "lemonade",
+     "name": "Salted lemonade (no booze)",
+     "price": 4,
+     "give": {
+      "salt_lemonade": 1
+     }
+    },
+    {
+     "id": "pint",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    },
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
+    }
+   ],
+   "kitchen": [],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A bunk under the lamp",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room with its own lamp",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ],
+   "proposed": true
+  },
+  "vg_velvet": {
+   "keeper": "Helga Kessler",
+   "greeting": "The table is laid. Order what you like. The Society does not haggle, and it does not tip.",
+   "buys": [
+    "wine",
+    "apple_tart",
+    "roast_venison"
+   ],
+   "sells": [
+    {
+     "id": "velvet_dinner",
+     "name": "Society dinner (full heal)",
+     "price": 24,
+     "heal": 999
+    },
+    {
+     "id": "velvet_wine",
+     "name": "Velvet wine",
+     "price": 16,
+     "give": {
+      "wine": 1
+     }
+    }
+   ]
   }
  },
  "investments": [

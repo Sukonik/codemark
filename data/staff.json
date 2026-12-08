@@ -7,7 +7,8 @@
   "marisol_inn",
   "gateway_inn",
   "dunmore_inn",
-  "kingsreach_inn"
+  "kingsreach_inn",
+  "vg_inn"
  ],
  "poolSize": 3,
  "max": 8,

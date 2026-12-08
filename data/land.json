@@ -616,6 +616,21 @@
    "blurb": "A black rock with a flat crown. Room for a small fort with a big opinion.",
    "unique": true,
    "marked": false
+  },
+  {
+   "id": "vg_kessler_manor",
+   "name": "Gold Spark Manor Plot",
+   "place": "voltgard",
+   "rect": [
+    126,
+    488,
+    7,
+    4
+   ],
+   "size": "estate",
+   "price": 4500,
+   "seller": "Viktor Kessler",
+   "blurb": "A broad lot at the south end of the bright city, with room for a manor, a courtyard and a very long dining table. Viktor Kessler signs the deed."
   }
  ],
  "blueprints": [
@@ -1296,6 +1311,27 @@
      "minutes": 150
     }
    ]
+  },
+  {
+   "id": "spark_manor",
+   "name": "Gold Spark Manor",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#2a2a32",
+   "blurb": "A black-roofed manor with a gold spark over the door. Rest and sleep here, and shelter people you rescue. Hire servants at the Lamplight Inn and put them to work at home. Wine waits on the table each morning.",
+   "stages": [
+    {
+     "name": "Finished house",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ],
+   "gives": {
+    "wine": 1
+   }
   }
  ],
  "planned": [

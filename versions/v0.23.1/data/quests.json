@@ -1,0 +1,954 @@
+{
+ "quests": [
+  {
+   "id": "mark_remembers",
+   "title": "The Mark Remembers",
+   "giver": "oren",
+   "appearsWhen": [
+    {
+     "type": "anySkill",
+     "level": 3
+    },
+    {
+     "type": "day",
+     "day": 2
+    }
+   ],
+   "hint": "Someone by the tavern keeps staring at your crest.",
+   "steps": [
+    {
+     "text": "Talk to the traveler by the tavern.",
+     "trigger": {
+      "type": "talk",
+      "npc": "oren"
+     },
+     "dialog": [
+      [
+       "Oren",
+       "Hold on. That {charge} on your crest. Where did House {house} get it?"
+      ],
+      [
+       "Oren",
+       "There's a shrine past the river, older than the kingdoms. Its stones carry the same {charge}."
+      ],
+      [
+       "Oren",
+       "They say the shrine only wakes after dark, and only for the mark it was made for. Go see if it knows you."
+      ]
+     ]
+    },
+    {
+     "text": "Visit the shrine east of the river after dark.",
+     "trigger": {
+      "type": "interact",
+      "target": "shrine",
+      "night": true
+     },
+     "wait": [
+      [
+       "Oren",
+       "The shrine, east past the bridge. After dark, remember."
+      ]
+     ],
+     "dialog": [
+      [
+       "Shrine",
+       "The runes light up one by one until they spell out your {charge}."
+      ],
+      [
+       "Shrine",
+       "A Codemark is the name the world calls you by. This one has been waiting a long time."
+      ],
+      [
+       "",
+       "A sliver of pale stone comes loose in your hand. Lumen hums and burns brighter."
+      ]
+     ],
+     "give": {
+      "shard": 1
+     }
+    },
+    {
+     "text": "Bring the shard back to Oren.",
+     "trigger": {
+      "type": "talk",
+      "npc": "oren"
+     },
+     "wait": [
+      [
+       "Oren",
+       "Did it wake? Bring me whatever it gave you."
+      ]
+     ],
+     "dialog": [
+      [
+       "Oren",
+       "It woke. Then the old houses weren't just stories, and yours was one of them."
+      ],
+      [
+       "Oren",
+       "Keep the shard close. Others carry marks too, and not all of them will be friendly."
+      ],
+      [
+       "Oren",
+       "Take this for the road. I'll be watching where House {house} goes next."
+      ]
+     ],
+     "take": {
+      "shard": 1
+     }
+    }
+   ],
+   "reward": {
+    "gold": 40,
+    "familiar": "radiant"
+   }
+  },
+  {
+   "id": "georgy_arrives",
+   "title": "The Glass Rectangle",
+   "giver": "georgy",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "mark_remembers"
+    },
+    {
+     "type": "anySkill",
+     "level": 3
+    },
+    {
+     "type": "day",
+     "day": 2
+    }
+   ],
+   "hint": "A traveler has made camp east of the shrine, at Wayfarers' Rest.",
+   "steps": [
+    {
+     "text": "Meet the traveler camped east of the shrine.",
+     "dialog": [
+      [
+       "Georgy",
+       "Interesting. Another one carrying a little glass rectangle. Let me guess. No signal?"
+      ],
+      [
+       "Lumen",
+       "Do I know you? My memory appears to be incomplete."
+      ],
+      [
+       "Georgy",
+       "That little light belongs to a man named Jon. Brilliant fellow. Terrible habit of leaving things behind. There is another man, too. Alexander. You'll hear about him eventually."
+      ],
+      [
+       "Georgy",
+       "They came here with tools you don't have. But you have something most people in this world don't: you know how to play the game."
+      ],
+      [
+       "Georgy",
+       "Here. Attach this to your phone. And take some shashlik. Learning magic on an empty stomach is a terrible idea."
+      ],
+      [
+       "",
+       "Georgy gives you a USB-C JumpDrive, three skewers of shashlik and a folded page headed Flamewheel of Emberwell. The drive clicks into your phone and the screen wakes up."
+      ],
+      [
+       "Georgy",
+       "The road east leads to Saltby, a harbor town, then Cairn in the hills. Past those is the Gloomwild, a jungle that bites back, and beyond it seven kingdoms. Start with Saltby. The road is open now, so follow it east."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Georgy",
+     "Eat something. Then open that terminal of yours and learn the page I gave you."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "give": {
+     "jumpdrive": 1,
+     "shashlik": 3
+    },
+    "flags": {
+     "jumpDrive": true,
+     "lumenOrigin": true,
+     "markbookUpgrade": true
+    },
+    "magicEntries": [
+     "red.flamewheel"
+    ]
+   }
+  },
+  {
+   "id": "saltby_welcome",
+   "title": "Salt on the Wind",
+   "giver": "wren",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "georgy_arrives"
+    }
+   ],
+   "hint": "Wren Halloway on the Saltby plaza wants a word.",
+   "steps": [
+    {
+     "text": "Speak with Wren Halloway at the Saltby market plaza.",
+     "dialog": [
+      [
+       "Wren",
+       "You came down the east road? Good. It took a crew a month to clear that washout. I'm Wren Halloway. I used to lead the Wayfinders, until an expedition went somewhere it should not have."
+      ],
+      [
+       "Wren",
+       "Last week a man with a glowing rectangle took a room above the Briny Cup. Paid in coins I had never seen. Asked about the hills and about the jungle, then left before dawn. He kept checking his pocket."
+      ],
+      [
+       "Lumen",
+       "That sounds like someone I should know. I cannot say why."
+      ],
+      [
+       "Wren",
+       "Cairn is in the hills south of the harbor. Take the road past the warehouse. The Stonebound keep it passable now, so go when you are ready. Meet Hamish on the shore, Pell at the water steps, and eat at the Briny Cup first. Sea salt pays well at the market."
+      ],
+      [
+       "",
+       "Wren hands you a small sack of sea salt and a coin purse. Saltby is now on your map."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Wren",
+     "The hills road to Cairn is open now. Edric Stone's lantern posts mark it. Mind the slimes and watch your footing."
+    ]
+   ],
+   "reward": {
+    "gold": 30,
+    "give": {
+     "sea_salt": 4
+    },
+    "flags": {
+     "saltbyWelcome": true,
+     "jonSeenSaltby": true
+    }
+   }
+  },
+  {
+   "id": "hamish_rod",
+   "title": "Listening to the Mackerel",
+   "giver": "hamish",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "georgy_arrives"
+    }
+   ],
+   "hint": "Hamish is fishing at the end of Saltby's shore.",
+   "steps": [
+    {
+     "text": "Talk to Hamish Craig on the Saltby shore.",
+     "dialog": [
+      [
+       "Hamish",
+       "Shh. Hear that? The mackerel say the tide is good. Do not argue with the mackerel."
+      ],
+      [
+       "Hamish",
+       "Stand where the land meets the water and use the action button. Pull in what answers. Take my old rod. It listens better than I do."
+      ],
+      [
+       "",
+       "Hamish hands you a fishing rod. Fishing is now open to you. Mina Calderon buys what you catch, and Dot at the Briny Cup will cook it."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Hamish",
+     "The pier has the best water. Try the end of it."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "give": {
+     "fishing_rod": 1
+    },
+    "flags": {
+     "fishingLesson": true
+    }
+   }
+  },
+  {
+   "id": "pell_mend",
+   "title": "The Gentle Wave",
+   "giver": "pell",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "saltby_welcome"
+    }
+   ],
+   "hint": "Pell Marrow is waiting at the Saltby water steps.",
+   "steps": [
+    {
+     "text": "Speak with Pell Marrow near the water steps.",
+     "dialog": [
+      [
+       "Pell",
+       "So you carry a glass rectangle too. Red magic burns things. It has its uses. White magic mends. In a harbor town you want the second kind."
+      ],
+      [
+       "Pell",
+       "Open the terminal and type: learn white.mend. Then type use white.mend to choose it, and cast it with your magic key. Slowly. The tide does not hurry and neither should you."
+      ],
+      [
+       "",
+       "Pell gives you a terminal entry: Mend of the Tide, a White Magic spell."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Pell",
+     "Type use white.mend in the terminal if your spell key still casts Flamewheel."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "magicEntries": [
+     "white.mend"
+    ],
+    "flags": {
+     "whiteMagicEntry": true
+    }
+   }
+  },
+  {
+   "id": "cairn_charter",
+   "title": "A Mason's Charter",
+   "giver": "orrin",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "saltby_welcome"
+    }
+   ],
+   "hint": "Orrin Slate of the Stonebound waits in Cairn's plaza, south of Saltby.",
+   "steps": [
+    {
+     "text": "Speak with Orrin Slate in Cairn.",
+     "dialog": [
+      [
+       "Orrin",
+       "Cairn. Copper comes out of the ground here and roads go back in. I am Orrin Slate. The Stonebound build what holds."
+      ],
+      [
+       "Orrin",
+       "I built the bridge outside Emberwell. People cross it every day and never thank the bridge. That is the best praise a builder gets."
+      ],
+      [
+       "Orrin",
+       "You want land? Buy it from whoever is selling, no charter needed. The ledger just tells the Stonebound who you are, and opens our guild when you are ready."
+      ],
+      [
+       "",
+       "Orrin hands you a Stonebound builder's charter. Open Construction (C) to see your plots. The charter is your name in our ledger and opens the Stonebound guild. Land never needed it."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Orrin",
+     "Foundation first. Always the foundation. The Yard sells stone and planks."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "give": {
+     "stone": 4,
+     "plank": 2
+    },
+    "flags": {
+     "builderCharter": true
+    }
+   }
+  },
+  {
+   "id": "cairn_brace",
+   "title": "The Faultline Brace",
+   "giver": "gorran",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "saltby_welcome"
+    }
+   ],
+   "hint": "Gorran Flint shores up the upper tunnels in Cairn.",
+   "steps": [
+    {
+     "text": "Speak with Gorran Flint in Cairn.",
+     "dialog": [
+      [
+       "Gorran",
+       "Hm. You carry a glass rectangle. Fine. Earth magic is not for hitting things. It is for stopping tunnels from falling."
+      ],
+      [
+       "Gorran",
+       "Open the terminal. Type: learn red.faultline. Then use red.faultline and cast it. The ground leans in and takes the blow for you."
+      ],
+      [
+       "",
+       "Gorran gives you a terminal entry: Faultline Brace, an Earth spell in Red Magic."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Gorran",
+     "Type use red.faultline if your spell key still casts the flame. Brace before the fight, not during."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "magicEntries": [
+     "red.faultline"
+    ],
+    "flags": {
+     "earthEntry": true
+    }
+   }
+  },
+  {
+   "id": "cairn_axe",
+   "title": "One Swing",
+   "giver": "tova",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "saltby_welcome"
+    }
+   ],
+   "hint": "Tova Grimsdottir of the Red Axe is drilling on the Cairn plaza.",
+   "steps": [
+    {
+     "text": "Speak with Tova Grimsdottir in Cairn.",
+     "dialog": [
+      [
+       "Tova",
+       "Ha! Fresh arms. I am Tova Grimsdottir, head of the Red Axe. We were woodcutters and miners until a Gloomwild beast came down the pass."
+      ],
+      [
+       "Tova",
+       "One swing. That is all it took, and the tool in my hands was a woodcutter's axe. A tool can be a heroic weapon if the hand is honest."
+      ],
+      [
+       "Tova",
+       "Get your melee to level 3, bring ninety gold for the hall dues, and the Red Axe will take you. Trial accepted."
+      ],
+      [
+       "",
+       "Tova marks you for the Red Axe trial. Visit the Red Axe hall when you are ready."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Tova",
+     "Melee three and ninety gold. Then walk into the hall and sign."
+    ]
+   ],
+   "reward": {
+    "gold": 25,
+    "flags": {
+     "redAxeTrial": true
+    }
+   }
+  },
+  {
+   "id": "cairn_seam",
+   "title": "The Sealed Seam",
+   "giver": "esther",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "cairn_charter"
+    }
+   ],
+   "hint": "Esther Flint, a retired mine surveyor, has a map tube and a worried look.",
+   "steps": [
+    {
+     "text": "Speak with Esther Flint in Cairn.",
+     "dialog": [
+      [
+       "Esther",
+       "Forty years surveying and I still count in my sleep. There is a copper seam on my old maps that nobody mines. It was sealed in a hurry."
+      ],
+      [
+       "Esther",
+       "Gorran will not talk about it. Edric will not either. Take this page. It is a copy. Do not show it to the Stonebound before you know why."
+      ],
+      [
+       "",
+       "Esther gives you a copied survey page and 20 gold for your trouble. A later update will follow the seam."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Esther",
+     "Keep the page safe. Some things stay sealed for good reasons, and some for bad ones."
+    ]
+   ],
+   "reward": {
+    "gold": 20,
+    "flags": {
+     "oldSeamLead": true
+    }
+   }
+  },
+  {
+   "id": "gideon_deed",
+   "title": "The Frontier Charter",
+   "giver": "gideon",
+   "kind": "talk",
+   "appearsWhen": [
+    {
+     "type": "quest",
+     "id": "cairn_charter"
+    },
+    {
+     "type": "day",
+     "day": 1
+    }
+   ],
+   "hint": "Lord Gideon Tolland, lord of Emberwell Vale, has been asking after the new builder.",
+   "steps": [
+    {
+     "text": "Speak with Gideon Tolland in Emberwell.",
+     "dialog": [
+      [
+       "Gideon",
+       "So you are the new builder. I am Gideon Tolland. House Tolland holds the Frontier charter, and I sign every deed in the Vale."
+      ],
+      [
+       "Gideon",
+       "My wife Fiona owns the land under the market. She would like the lots south of the brewery kept tidy. Millrow and the Riverside Parcel are yours for the listed price, with or without my blessing. But take my frontier deed anyway: the Vale's crews will build for ten percent less, and I will show you our stall pattern."
+      ],
+      [
+       "Gideon",
+       "Build something with a roof. A deed without a roof is just a rumor."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Gideon",
+     "Millrow and Riverside. The deeds are in your Construction menu."
+    ]
+   ],
+   "reward": {
+    "gold": 0,
+    "flags": {
+     "tollandDeeds": true
+    }
+   }
+  },
+  {
+   "id": "stolen_harvest",
+   "title": "Stolen Harvest",
+   "giver": "pip_mudsock",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "teahaven"
+    }
+   ],
+   "hint": "Pip Mudsock at the Teahaven terraces says green goobers are raiding the rice paddies.",
+   "steps": [
+    {
+     "text": "Hear Pip Mudsock out at the Teahaven terraces.",
+     "dialog": [
+      [
+       "Pip",
+       "Oh, a tall one! Please, please, listen. Green goobers raided the lower paddies again. Whole sacks of rice, gone overnight."
+      ],
+      [
+       "Pip",
+       "They hauled it up the pass to a camp in Snagwood. Southwest of Emberwell, past the mountain pass. Look for the crooked green flag."
+      ],
+      [
+       "Pip",
+       "I am a farmer. I have a hoe and a very brave hat. Would you take the harvest back?"
+      ],
+      [
+       "",
+       "Pip marks the Snagwood camp for you. Clear it out and come back."
+      ]
+     ]
+    },
+    {
+     "text": "Clear the Goober camp in Snagwood.",
+     "wait": {
+      "flag": "snagwoodCleared"
+     },
+     "again": [
+      [
+       "Pip",
+       "Still green goobers up in Snagwood? Southwest of Emberwell, past the pass. Mind the thicket, it bites."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Pip the harvest is safe.",
+     "dialog": [
+      [
+       "Pip",
+       "The camp is empty? The rice is ours again? Oh, you wonderful tall person. Take these sacks. They were ours anyway."
+      ],
+      [
+       "Moku",
+       "So the goobers lost their cart. Good. Tea calmed us, but it never made us less proud of our rice."
+      ],
+      [
+       "Moku",
+       "Tell your friends in Emberwell that Teahaven pays its debts. We will remember who walked up that pass."
+      ],
+      [
+       "Pip",
+       "And the scarecrow? It ran off with the goobers. I never trusted it."
+      ]
+     ]
+    }
+   ],
+   "done": [
+    [
+     "Pip",
+     "The paddies are quiet and the rice is safe. Say what you like about green goobers, they taught me one thing: a scarecrow is only a scarecrow until it runs away."
+    ]
+   ],
+   "reward": {
+    "gold": 60,
+    "give": {
+     "rice": 6
+    },
+    "flags": {
+     "stolenHarvest": true
+    }
+   }
+  },
+  {
+   "id": "far_chart",
+   "title": "The Far Chart",
+   "giver": "livia_corsini",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "discovered",
+     "id": "arsenale"
+    }
+   ],
+   "hint": "Livia Corsini at Porto Arsenale wants the far sea charted: six islands nobody has named properly.",
+   "done": [
+    [
+     "Livia",
+     "The chart is on the forum wall. Every island has a name, and every name is already being argued about."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Livia Corsini out at Porto Arsenale.",
+     "dialog": [
+      [
+       "Livia",
+       "East of the old sea there is more sea. We have maps that end in blank blue and a rumour of six islands."
+      ],
+      [
+       "Livia",
+       "Three of any size, three small. Isla Tortuga, Cayo Hueso, Isla Calavera, Cayo Perla, Isla Ron and Roca Negra. Those are the names the old sailors used. Nobody lives on them."
+      ],
+      [
+       "Livia",
+       "Sail out and set foot on each one. The beaches are free to land on, and plots on them are for sale: a house, or a fort. I will sign the deeds."
+      ],
+      [
+       "",
+       "Livia hands you a blank chart. Find all six islands to fill it in."
+      ]
+     ]
+    },
+    {
+     "text": "Find all six far islands.",
+     "wait": {
+      "flag": "farSeaCharted"
+     },
+     "again": [
+      [
+       "Livia",
+       "Six islands, east of the old sea. Keep the sun on your left and watch for the monsters."
+      ]
+     ]
+    },
+    {
+     "text": "Show Livia the finished chart.",
+     "dialog": [
+      [
+       "Livia",
+       "All six. The forum will want copies. Take this, and take your pick of the plots, they are yours to buy."
+      ],
+      [
+       "",
+       "The far sea is charted."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 400,
+    "flags": {
+     "farChart": true
+    }
+   }
+  },
+  {
+   "id": "bright_ledger",
+   "title": "The Bright Ledger",
+   "giver": "ingrid_falk",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "voltgardOpen"
+    }
+   ],
+   "hint": "Ingrid Falk of the Lightguard is chasing marks that do not quite match.",
+   "done": [
+    [
+     "Ingrid",
+     "The ledger is closed. Whatever you chose, you chose it with open eyes. That is more than most of this city can say."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Ingrid Falk out.",
+     "dialog": [
+      [
+       "Ingrid",
+       "Voltgard claims no crime. I write down what I see, and what I see is crates with Kessler marks that are not quite Kessler marks."
+      ],
+      [
+       "Ingrid",
+       "Lio Fenwick gets crates at the lamp works. Ask him, quietly. I need one tag, not a confession."
+      ],
+      [
+       "Ingrid",
+       "Whatever it turns out to be, I will not pretend I did not hear you."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Lio Fenwick at the lamp works about the crate marks.",
+     "wait": {
+      "flag": "ledgerClue"
+     },
+     "again": [
+      [
+       "Ingrid",
+       "Lio Fenwick, at the lamp works. Ask about the marks. Quietly."
+      ]
+     ]
+    },
+    {
+     "text": "Decide who gets the tag: Mila Ehlert at the Radiant Grid, or Saskia Kessler in the back quarter.",
+     "wait": {
+      "flag": "ledgerSettled"
+     },
+     "again": [
+      [
+       "Ingrid",
+       "You have the tag. I will not tell you where it goes. Mila Ehlert would act on it. Saskia Kessler would explain it. Pick one."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Ingrid it is done.",
+     "dialog": [
+      [
+       "Ingrid",
+       "So that is where it went. I will not ask. I do not want to know who is right yet. I want to know first."
+      ],
+      [
+       "Ingrid",
+       "Take this. It is a Lightguard fee, and not a bribe. Probably."
+      ],
+      [
+       "",
+       "The Bright Ledger is closed."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 220,
+    "flags": {
+     "ledgerDone": true
+    }
+   }
+  },
+  {
+   "id": "second_lamp",
+   "title": "A Lamp for Everyone",
+   "giver": "lio_fenwick",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "voltgardOpen"
+    }
+   ],
+   "hint": "Lio Fenwick wants a lightning lamp ordinary people can afford.",
+   "done": [
+    [
+     "Lio",
+     "The lamp is in a window on the south road. Nobody knows who built it. That is exactly right."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Lio Fenwick out.",
+     "dialog": [
+      [
+       "Lio",
+       "The first lightning lamp took me a year and a lot of eyebrows. The second one should take an afternoon and a bit of copper."
+      ],
+      [
+       "Lio",
+       "Bring me ten copper ore and five slime gel. I will show you the loop, and you will build it with your own hands."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Lio ten copper ore and five slime gel.",
+     "wait": {
+      "flag": "lampBuilt"
+     },
+     "again": [
+      [
+       "Lio",
+       "Ten copper ore and five slime gel. The lamp works sells both if you are short."
+      ]
+     ]
+    },
+    {
+     "text": "Light the lamp with Lio.",
+     "dialog": [
+      [
+       "Lio",
+       "You did it. A stranger built a lamp. Hang it somewhere the street can see."
+      ],
+      [
+       "Lio",
+       "Here is the shop money. And here is a promise: the pattern is yours. Share it, or do not."
+      ],
+      [
+       "",
+       "A Lamp for Everyone is done."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 180,
+    "flags": {
+     "lamplighter": true
+    }
+   }
+  },
+  {
+   "id": "velvet_dinner",
+   "title": "A Place at the Table",
+   "giver": "helga_kessler",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "kesslerInvite"
+    }
+   ],
+   "hint": "Helga Kessler hosts a dinner behind the Velvet Door and wants one bottle brought.",
+   "done": [
+    [
+     "Helga",
+     "Your name is on a card now. A small card, in a drawer, which is where the real power is kept."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Speak with Helga Kessler.",
+     "dialog": [
+      [
+       "Helga",
+       "A dinner is a bottle, a card and a chair. You have the chair, thanks to Henrik. You need a bottle."
+      ],
+      [
+       "Helga",
+       "Bring one bottle of wine. Any wine, as long as it is honest. Then we will see about the card."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Helga a bottle of wine.",
+     "wait": {
+      "flag": "velvetGift"
+     },
+     "again": [
+      [
+       "Helga",
+       "A bottle of wine. Honest, not necessarily expensive. My own cellar sells it at the Velvet Room counter, which I find very funny."
+      ]
+     ]
+    },
+    {
+     "text": "Sit at the table.",
+     "dialog": [
+      [
+       "Helga",
+       "Sit. Here, between the lawyer and the engineer. Do not discuss the mills. Do not discuss the rebels. Discuss the weather. It is always lightning."
+      ],
+      [
+       "Helga",
+       "Dinner at the Velvet Room is open to you from now on. Be a kind guest."
+      ],
+      [
+       "",
+       "You are a member of the Velvet Circle."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 150,
+    "flags": {
+     "velvetMember": true
+    }
+   }
+  }
+ ]
+}

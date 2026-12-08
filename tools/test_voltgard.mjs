@@ -29,4 +29,16 @@ for (const id of ['red.stormcircuit', 'white.citylattice']) assert.ok(G.D.magic.
 // old saves saved inside a dungeon (rows 442+) move with the dungeons
 const old = JSON.parse(JSON.stringify(S)); old.rev = 12; old.pos = { x: 15 * 32, y: 463 * 32 }; assert.equal(G.migrate(old).pos.y, 531 * 32);
 const on = JSON.parse(JSON.stringify(S)); on.rev = 12; on.pos = { x: 15 * 32, y: 300 * 32 }; assert.equal(G.migrate(on).pos.y, 300 * 32);
+// v0.23.1: the Velvet Door, the inn, the manor and three missions
+assert.equal(gate('velvet_gate').flag, 'kesslerInvite'); assert.ok(G.D.staff.shops.includes('vg_inn') && G.D.biz.shops.vg_inn.rooms.length);
+assert.ok(G.D.land.plots.find(p => p.id === 'vg_kessler_manor' && p.seller === 'Viktor Kessler'), 'manor plot'); assert.ok(G.blueprintsFor?.length !== 0);
+const run = (qid, steps) => { S.quests[qid] = { step: 1, done: false }; G.questWaitCheck(); return S.quests[qid]; };
+S.flags.voltgardOpen = true; run('bright_ledger'); assert.equal(S.quests.bright_ledger.step, 1);
+let s1 = stage('lio_fenwick'); assert.deepEqual(s1.atQuest, ['bright_ledger', 1]); G.applyStage(s1, npc('lio_fenwick')); G.questWaitCheck(); assert.equal(S.quests.bright_ledger.step, 2, 'clue moves the ledger on');
+S.flags.gridTaught = true; let sm = stage('mila_ehlert'); assert.ok(sm && sm.set.includes('ledgerReported'), 'Mila can take the tag'); const ss = stage('saskia_kessler'); assert.ok(ss && ss.set.includes('ledgerHidden'), 'or Saskia does');
+G.applyStage(ss, npc('saskia_kessler')); G.questWaitCheck(); assert.equal(S.quests.bright_ledger.step, 3); assert.equal(stage('mila_ehlert')?.set?.includes('ledgerReported') || false, false, 'the choice is exclusive');
+G.completeQuest(G.quest('bright_ledger')); assert.ok(S.flags.ledgerDone);
+run('second_lamp'); assert.equal(stage('lio_fenwick'), undefined, 'no ore, no lamp'); G.give('ore', 10); G.give('gel', 5); s1 = stage('lio_fenwick'); G.applyStage(s1, npc('lio_fenwick')); assert.equal(S.inv.ore || 0, 0); G.questWaitCheck(); assert.equal(S.quests.second_lamp.step, 2);
+S.flags.kesslerInvite = true; run('velvet_dinner'); assert.equal(stage('helga_kessler'), undefined, 'no wine, no card'); G.give('wine', 1); G.applyStage(stage('helga_kessler'), npc('helga_kessler')); G.questWaitCheck(); assert.equal(S.quests.velvet_dinner.step, 2);
+G.completeQuest(G.quest('velvet_dinner')); assert.ok(S.flags.velvetMember);
 console.log('voltgard ok');
