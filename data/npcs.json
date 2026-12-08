@@ -5422,7 +5422,35 @@
    "likes": [
     "honey"
    ],
-   "tags": "original fantasy RPG Voltgard character, from the lore registry"
+   "tags": "original fantasy RPG Voltgard character, from the lore registry",
+   "quest": "street_sanctuary",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "streetWarded"
+     ],
+     "atQuest": [
+      "street_sanctuary",
+      1
+     ],
+     "has": {
+      "sea_salt": 5
+     },
+     "take": {
+      "sea_salt": 5
+     },
+     "set": [
+      "streetWarded"
+     ],
+     "toast": "Greta warded the street",
+     "log": "Greta Ehlert warded a whole Voltgard street with House {house}'s salt",
+     "lines": [
+      "Five measures of sea salt. Good salt, grey, not table salt. Stand behind me, House {house}. This is going to be bright.",
+      "There. A whole street, lit and held. Salt remembers the sea. The sea never forgets what to turn away."
+     ]
+    }
+   ]
   },
   {
    "id": "lukas_ehlert",
@@ -5671,7 +5699,7 @@
   {
    "id": "saskia_kessler",
    "name": "Saskia Kessler",
-   "x": 111,
+   "x": 96,
    "y": 507,
    "cloak": "#e07a30",
    "skin": "#d6aa88",
@@ -5781,6 +5809,147 @@
     "cider"
    ],
    "tags": "original fantasy RPG Voltgard character, from the lore registry"
+  },
+  {
+   "id": "konrad_ehlert",
+   "name": "Konrad Ehlert",
+   "x": 119,
+   "y": 495,
+   "cloak": "#6a8a9a",
+   "skin": "#d6aa88",
+   "lines": [
+    "Konrad Ehlert. King, technically. Engineer, actually. Mind the benches, half of them are asleep.",
+    "A kingdom is a machine with a very bad manual. I keep rewriting the manual.",
+    "There is a glass case on the high shelf. I will not tell you what it holds. I will tell you I look at it every morning."
+   ],
+   "role": "Quiet engineer king of Voltgard",
+   "where": "Voltgard",
+   "bio": "Rules Voltgard from a workshop with the lights turned low. Keeps a relic Jon Saphir left behind. DRAFT.",
+   "likes": [
+    "cider",
+    "bread"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "konradHeard"
+     ],
+     "atQuest": [
+      "jons_relic",
+      1
+     ],
+     "set": [
+      "konradHeard"
+     ],
+     "toast": "Konrad told you about the relic",
+     "log": "Konrad Ehlert told House {house} about Jon Saphir's relic",
+     "lines": [
+      "Ermengarde sent you. Of course she did. Yes, Jon Saphir left something, long before my father's father. A small glass case, glyphs inside, cyan. I cannot read them. I have tried for thirty years.",
+      "I do not think he meant it to be read. I think he meant it to be kept. That is a different thing, and I find it more humbling."
+     ]
+    },
+    {
+     "if": [
+      "jonStory"
+     ],
+     "unless": [
+      "relicShown"
+     ],
+     "set": [
+      "relicShown"
+     ],
+     "toast": "Konrad showed you the case",
+     "log": "Konrad Ehlert showed House {house} Jon Saphir's relic",
+     "lines": [
+      "Look. No, do not touch. See how the glyphs rearrange when you stop looking? I think it is a program, but not one that runs on any machine I know. DRAFT lore, of course, I am only an engineer."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ermengarde_pike",
+   "name": "Ermengarde Pike",
+   "x": 90,
+   "y": 466,
+   "cloak": "#7a6a8a",
+   "skin": "#e8c8a8",
+   "lines": [
+    "Ermengarde Pike. Over a hundred. Yes, I counted. No, I will not tell you the exact number.",
+    "I sat on this bench before there was a plaza under it. Voltgard has been bright for a long time, but it has not always been kind.",
+    "I met a traveler once. Silver in his hair even then. He did not want to be anyone."
+   ],
+   "role": "Dowager lady over a hundred years old",
+   "where": "Voltgard",
+   "bio": "Remembers when Voltgard had no lamps. Met Jon Saphir once, when she was young. DRAFT.",
+   "likes": [
+    "honey",
+    "bread"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry",
+   "quest": "jons_relic"
+  },
+  {
+   "id": "caspar_wynn",
+   "name": "Caspar Wynn",
+   "x": 96,
+   "y": 486,
+   "cloak": "#8a3a2a",
+   "skin": "#c89a78",
+   "lines": [
+    "Caspar Wynn. Puppets, shows and the occasional observation.",
+    "Every puppet in my box is somebody. Do not ask me who. Ask me what they would pay.",
+    "Information is cheap here. The silence is what I charge for."
+   ],
+   "role": "Puppeteer",
+   "where": "Voltgard",
+   "bio": "Spies for whoever pays, and his puppets look suspiciously like the audience. DRAFT.",
+   "likes": [
+    "wine"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry",
+   "quest": "puppet_strings"
+  },
+  {
+   "id": "lin_sato",
+   "name": "Lin Sato",
+   "x": 111,
+   "y": 508,
+   "cloak": "#2a5a6a",
+   "skin": "#d6aa88",
+   "lines": [
+    "Lin Sato. I ink Codemarks. Sit, sit. It only hurts if you flinch.",
+    "Some of the marks glow. It is not a trick. Not any trick I know.",
+    "The back quarter has the best light in Voltgard, if you know where to hold the lamp."
+   ],
+   "role": "Tattoo artist",
+   "where": "Voltgard",
+   "bio": "Inks Codemarks, and some of them glow in the dark. Nobody has explained why. DRAFT.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "inkSeen"
+     ],
+     "atQuest": [
+      "puppet_strings",
+      1
+     ],
+     "set": [
+      "inkSeen"
+     ],
+     "toast": "Lin showed you the glow",
+     "log": "Lin Sato showed House {house} a glowing Codemark",
+     "lines": [
+      "You want to know what a client looked like? A gold spark on the cuff. Same ink as the Kessler stamp. And look at this, hold the lamp low: the mark glows. Every mark that glows was inked from the same bottle, and I do not remember where I bought the bottle. DRAFT, of course. I think."
+     ]
+    }
+   ]
   }
  ]
 }

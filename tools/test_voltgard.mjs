@@ -41,4 +41,10 @@ G.completeQuest(G.quest('bright_ledger')); assert.ok(S.flags.ledgerDone);
 run('second_lamp'); assert.equal(stage('lio_fenwick'), undefined, 'no ore, no lamp'); G.give('ore', 10); G.give('gel', 5); s1 = stage('lio_fenwick'); G.applyStage(s1, npc('lio_fenwick')); assert.equal(S.inv.ore || 0, 0); G.questWaitCheck(); assert.equal(S.quests.second_lamp.step, 2);
 S.flags.kesslerInvite = true; run('velvet_dinner'); assert.equal(stage('helga_kessler'), undefined, 'no wine, no card'); G.give('wine', 1); G.applyStage(stage('helga_kessler'), npc('helga_kessler')); G.questWaitCheck(); assert.equal(S.quests.velvet_dinner.step, 2);
 G.completeQuest(G.quest('velvet_dinner')); assert.ok(S.flags.velvetMember);
+// v0.23.2: the main Spark Wands hall, the quiet corners and three more missions
+assert.equal(W.buildings.find(b => b.id === 'vg_wands').guild, 'sparkwands'); for (const id of ['vg_workshop', 'vg_puppets', 'vg_glowink']) assert.ok(W.buildings.find(b => b.id === id), id);
+for (const id of ['konrad_ehlert', 'ermengarde_pike', 'caspar_wynn', 'lin_sato']) { const n = npc(id); assert.ok(n && !n.proposed && G.D.sprites.people[id], id); }
+run('jons_relic'); const k1 = stage('konrad_ehlert'); assert.deepEqual(k1.atQuest, ['jons_relic', 1]); G.applyStage(k1, npc('konrad_ehlert')); G.questWaitCheck(); assert.equal(S.quests.jons_relic.step, 2); G.completeQuest(G.quest('jons_relic')); assert.ok(S.flags.jonStory); assert.ok(stage('konrad_ehlert').set.includes('relicShown'));
+run('street_sanctuary'); assert.equal(stage('greta_ehlert'), undefined, 'no salt, no ward'); G.give('sea_salt', 5); G.applyStage(stage('greta_ehlert'), npc('greta_ehlert')); G.questWaitCheck(); assert.equal(S.quests.street_sanctuary.step, 2);
+run('puppet_strings'); G.applyStage(stage('lin_sato'), npc('lin_sato')); G.questWaitCheck(); assert.equal(S.quests.puppet_strings.step, 2);
 console.log('voltgard ok');
