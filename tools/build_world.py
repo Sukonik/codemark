@@ -988,6 +988,34 @@ for y, row in enumerate(g):
     row.extend("T" * EXT5 if y < 2 else ("~" * EXT5 if y <= 100 else "H" * EXT5))
 for _r in north: _r.extend("T" * EXT5)                  # the north band grows with it
 W += EXT5
+# ---------- v0.24 The Barren Reach (DRAFT): the hot glass-dune desert east of Voltgard, on the rock that was already there. It is carved after the far-sea columns are added (the map is 260 wide), so no rows or columns move ----------
+# An East Gate in Voltgard's wall leads onto a caravan road across the sand. Heat drains your water by day; an oasis, an inn and a glassworks lie along it.
+BR = [142, 450, 258, 509]
+crect(142, 452, 256, 506, "n")                              # the sand ('n' is the sand tile; 's' is dock planking)
+crect(139, 470, 256, 471, ":")                              # the East Gate corridor and the caravan road
+import random as _rnd
+_r = _rnd.Random(2400)
+for _ in range(46):                                         # rock outcrops and glass-dune ridges (solid), kept off the road and the oasis
+    ox, oy = _r.randint(146, 252), _r.randint(454, 504); ow, oh = _r.randint(2, 5), _r.randint(1, 3)
+    if oy <= 472 and oy + oh >= 460: continue               # the building strip north of the road stays open
+    if 468 <= oy + oh and oy <= 473: continue
+    if 184 <= ox <= 202 and 476 <= oy <= 490: continue      # the oasis
+    crect(ox, oy, ox + ow - 1, oy + oh - 1, "H")
+crect(186, 479, 200, 488, "n"); crect(188, 481, 198, 486, "~")   # the great oasis pond
+for _x, _y in [(187, 480), (199, 480), (187, 487), (199, 487), (192, 479), (195, 488), (186, 483), (200, 484)]: g[_y][_x] = "T"   # palms
+crect(194, 472, 195, 478, ":")                              # the track down to the water
+BR_BUILDINGS = [
+    {"id": "br_oasis_inn", "name": "The Oasis Rest", "kind": "shop", "x": 176, "y": 462, "w": 6, "h": 4, "roof": "#2f8a7a", "door": [178, 466],
+     "keeper": "Ama Owusu", "lines": ["A long low inn of baked brick with a green awning. Cool water in clay jars stands in every window, and nobody is turned away from the shade.", "Ama Owusu keeps the great oasis. She says the water belongs to whoever is thirsty."]},
+    {"id": "br_glassworks", "name": "The Dune Glassworks", "kind": "shop", "look": "ropeloft", "x": 214, "y": 462, "w": 7, "h": 4, "roof": "#6ab8c8", "door": [217, 466],
+     "keeper": "Rosa Lindqvist", "lines": ["A furnace the size of a cart, fed with desert sand until it runs gold and then clear. Shelves of bottles, lamps and little glass animals catch the sun.", "Rosa Lindqvist blows glass from the dunes. She sells what the heat made, and she keeps a few pieces she will not sell."]},
+    {"id": "br_camp", "name": "Darius's Lone Camp", "kind": "hall", "look": "leanto", "x": 236, "y": 462, "w": 5, "h": 3, "roof": "#8a6a3a", "door": [238, 465],
+     "keeper": "Darius Kane", "lines": ["A lean-to of sailcloth and dune-glass, one bedroll and a very clean sword. Everything out here is arranged so one person can reach it in the dark.", "Darius Kane keeps no visitors' chair. He keeps the coals warm anyway."]},
+]
+for b in BR_BUILDINGS:
+    crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, "n")
+    crect(b["door"][0], b["door"][1], b["door"][0] + 1, 469, ":")   # a short path down to the road
+buildings += BR_BUILDINGS
 FAR_ISLANDS = [   # id, name, cx, cy, rx, ry, seed, trees
     ("isla_tortuga", "Isla Tortuga", 214, 16, 8, 5, 41, 4), ("cayo_hueso", "Cayo Hueso", 238, 30, 8, 5, 42, 4), ("isla_calavera", "Isla Calavera", 250, 62, 8, 5, 43, 3),
     ("cayo_perla", "Cayo Perla", 222, 48, 4, 3, 44, 2), ("isla_ron", "Isla Ron", 240, 84, 4, 3, 45, 2), ("roca_negra", "Roca Negra", 212, 78, 4, 3, 46, 1),
@@ -1020,6 +1048,7 @@ world = {
     "gates": [{"id": "aldermark_gate", "name": "The Aldermark Gate", "rect": [84, 177, 112, 177], "back": [100, 176], "flag": "aldermarkOpen", "msg": "The gate is shut. Speak with Captain Voss at the gate."},
               {"id": "lyceria_gate", "name": "The Lyceria Gate", "rect": [104, OR[3], 105, OR[3]], "back": [104, OR[3] - 2], "flag": "lyceriaOpen", "msg": "Lyceria's gate is shut. Captain Kofi Mensah, just this side of it, wants proof you help people: free someone first."},
               {"id": "foxhollow_gate", "name": "The Foxhollow Pass", "rect": [55, 430, 59, 431], "back": [62, 430], "flag": "foxhollowOpen", "msg": "The pass to Foxhollow is shut tight. Gatekeeper Rue Tamsin, just this side of it, only opens it for friends of Hawkfall or the Quiet Knives."},
+              {"id": "reach_gate", "name": "The East Gate", "rect": [140, 470, 140, 471], "back": [135, 470], "flag": "reachOpen", "msg": "The East Gate is barred and the road beyond is white with heat. Gate sentry Samira Vale, just inside, decides who goes out into the Barren Reach."},
               {"id": "voltgard_gate", "name": "The Voltgard Ward Gate", "rect": [104, 446, 105, 446], "back": [104, 440], "flag": "voltgardOpen", "msg": "The Ward Gate hums shut. Warden Ilse Werner, just this side of it, runs a ward check on every visitor before she lets them into the bright city."},
               {"id": "velvet_gate", "name": "The Velvet Door", "rect": [132, 483, 133, 483], "back": [132, 486], "flag": "kesslerInvite", "msg": "A footman in plum livery blocks the door of the walled yard. 'Invitation only, I'm afraid.' Somebody in Voltgard hands out the codeword, if they like your manners."},
               {"id": "rebel_gate", "name": "The Number Door Passage", "rect": [104, 499, 105, 499], "back": [104, 496], "flag": "rebelCode", "msg": "A brass keypad blocks the passage to the back of the city. You need a number code. Somebody in Voltgard hands them out, quietly."},
@@ -1051,6 +1080,7 @@ world = {
         {"id": "orchard_road", "name": "The Orchard Road", "rect": [OR[0], OR[1] - 1, OR[2], OR[3] + 2]},
         {"id": "lyceria", "name": "Lyceria, the Arcanum", "rect": [LY[0], LY[1], LY[2], LY[3] + 2]},
         {"id": "voltgard", "name": "Voltgard", "rect": VG},
+        {"id": "barren_reach", "name": "The Barren Reach", "rect": BR},
         {"id": "hawkfall", "name": "Hawkfall", "rect": HF},
         {"id": "foxhollow", "name": "Foxhollow", "rect": FH},             # before dustwind_plain               # before sunscar_ridge: placeOfTile returns the first match
         {"id": "teahaven", "name": "Teahaven", "rect": [38, -32, 63, -15]},
