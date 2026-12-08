@@ -136,6 +136,11 @@ function bossAct(sc, sl, def, a, time, ux, uy) {
   const S = G.S, water = 1 - Math.min(0.8, G.gearStat('waterResist') / 100), ai = def.duel && def.duel.ai && def.duel.ai[a.t];
   if (ai) sc.float(sl.x, sl.y - sl.h - (a.t === 'enrage' ? 10 : 0), ai.name, ai.color);   // Jon's powers are named AIs (data/jon.json)
   switch (a.t) {
+    case 'shock': {   // Voltgard Shock: a ring flashes at his feet, then bursts. Step out of it.
+      ring(sc, sl.x, sl.y, a.radius, 0xffe45a, a.ms);
+      sc.time.delayedCall(a.ms, () => { if (!sc.jonFight) return; ring(sc, sl.x, sl.y, a.radius, 0xffffff, 200); sc.cameras.main.shake(160, 0.006); if (Math.hypot(S.pos.x - sl.x, S.pos.y - sl.y) < a.radius) sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); });
+      break;
+    }
     case 'solar': {   // Gia's Solar Ray: a bright line toward you, then it fires
       const ang = Math.atan2(a.uy, a.ux), beam = sc.add.rectangle(sl.x, sl.y - 14, a.range, 6, 0xffe070, 0.35).setOrigin(0, 0.5).setRotation(ang).setDepth(7000);
       const sx = sl.x, sy = sl.y - 14, px = S.pos.x, py = S.pos.y - 10;

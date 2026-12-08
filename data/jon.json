@@ -83,6 +83,10 @@
         "enrage": {
           "name": "Julie's Circle of Rejuvenation",
           "color": "#8fffa0"
+        },
+        "shock": {
+          "name": "Voltgard Shock",
+          "color": "#ffe45a"
         }
       },
       "masonEvery": 9000,
@@ -90,7 +94,11 @@
       "solarEvery": 7500,
       "solarDmg": 6,
       "solarRange": 300,
-      "healPct": 0.1
+      "healPct": 0.1,
+      "shockEvery": 6500,
+      "shockRadius": 96,
+      "shockDmg": 6,
+      "shockWindup": 650
     }
   },
   "gold": {
@@ -330,5 +338,13 @@
     "shade": "#334b53",
     "tech_note": "Kept his official royal-anime design (blue armor, swept hair, coat hem); only added glasses and a cyan brooch and trim to read tech forward."
   },
-  "_ai_note": "DRAFT. Jon's browser tabs are characters, and each battle power belongs to one of them (personalities from Nate's brief). Ace's Fireburst is a bolt. Carl's Boost is a fast dash, and Carl loses the thread and leaves Jon open. Mason Jar Gun usually jams, but every fourth shot is accidentally brilliant and opens Jon up. Jake's Grape Attack is a three-bolt volley once Jon is losing. Gia's Solar Ray is a telegraphed beam. Julie's Circle of Rejuvenation heals Jon a little when he is in trouble."
+  "_ai_note": "DRAFT. Jon's browser tabs are characters, and each battle power belongs to one of them (personalities from Nate's brief). Ace's Fireburst is a bolt. Carl's Boost is a fast dash, and Carl loses the thread and leaves Jon open. Mason Jar Gun usually jams, but every fourth shot is accidentally brilliant and opens Jon up. Jake's Grape Attack is a three-bolt volley once Jon is losing. Gia's Solar Ray is a telegraphed beam. Julie's Circle of Rejuvenation heals Jon a little when he is in trouble.",
+  "teach": {
+    "spell": "red.voltgardshock",
+    "lines": [
+      "One more thing. That shock I hit you with is mine, from long before the tabs. Voltgard Shock.",
+      "Here. Watch how the current moves, and it is yours. Do not aim it at friends."
+    ],
+    "toast": "Jon taught you Voltgard Shock"
+  }
 }

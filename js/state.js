@@ -1783,6 +1783,7 @@ export function jonOutcome(win) {             // no serious repercussions: a win
   const J = S.jon, C = D.jon; J.fights++; S.flags.jonFight = true; let gold = 0;
   if (win) { J.wins++; gold = J.wins === 1 ? C.gold.first : C.gold.rematch; S.gold += gold; S.stats.earned += gold; emit('gold'); J.state = 'done'; S.flags.jonBeaten = true; }
   else { J.losses++; J.state = 'idle'; J.nextDay = S.time.day + 1; S.flags.jonLost = true; }
+  if (win && C.teach && !S.magic.known.includes(C.teach.spell)) { if (!S.magic.entries.includes(C.teach.spell)) S.magic.entries.push(C.teach.spell); S.magic.active ||= C.teach.spell; learnSpell(C.teach.spell); }
   logEvent(win ? 'Beat Jon Saphir in a friendly bout' : 'Lost a friendly bout to Jon Saphir. A rematch is open'); checkDeeds(); autosave(); return gold;
 }
 export function duelReady(id) { const D1 = D.jon?.duels?.[id], d = S.jon.duels[id]; return !!D1 && (!D1.guild || !!S.guilds[D1.guild]) && S.time.day >= (d?.nextDay || 0); }

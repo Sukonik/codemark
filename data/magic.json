@@ -288,6 +288,17 @@
     "reduce": 0.6
    },
    "blurb": "A ward from Voltgard's walls. A woven grid of white light turns away six blows in ten for thirty seconds."
+  },
+  {
+   "id": "red.voltgardshock",
+   "school": "red",
+   "tier": 2,
+   "name": "Voltgard Shock",
+   "mana": 22,
+   "damage": 26,
+   "radius": 96,
+   "cooldown": 10,
+   "blurb": "Jon Saphir's own shock. A crack of city lightning bursts out from you and hits every foe close by. DRAFT lore."
   }
  ],
  "mana": {
