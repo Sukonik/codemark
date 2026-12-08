@@ -2278,7 +2278,7 @@
   },
   "saltby_boathouse": {
    "keeper": "Nils Ottar",
-   "greeting": "Rope, tar and good oak. Tell me how far you mean to sail and I will build you something that gets you there. The little rowboat is for ponds.",
+   "greeting": "Rope, tar and good oak. Tell me how far you mean to sail and I will build you something that gets you there. The little rowboat is for ponds. Ask about the Tidewell Gig and the Lantern Ketch, they are ours.",
    "buys": [],
    "sells": [],
    "boatyard": true
@@ -2473,6 +2473,38 @@
    ],
    "proposed": true,
    "beast": "foxhollow"
+  },
+  "marisol_boathouse": {
+   "keeper": "Cassia Veyra (DRAFT)",
+   "greeting": "Slip's open. Standard boats on the left, the Riddim Barge and the Mariner Dhow on the right. Mind the cradle.",
+   "buys": [],
+   "sells": [],
+   "boatyard": true,
+   "proposed": true
+  },
+  "brisa_boathouse": {
+   "keeper": "Ilario Brisa (DRAFT)",
+   "greeting": "Ribbons on the rail, a name from a bard. The catamaran is ours. The rest you can find anywhere.",
+   "buys": [],
+   "sells": [],
+   "boatyard": true,
+   "proposed": true
+  },
+  "coral_boathouse": {
+   "keeper": "Pua Kalani (DRAFT)",
+   "greeting": "Rope, tar, mango. The outrigger is ours and the pearl runner is ours. Everything else the sea sends.",
+   "buys": [],
+   "sells": [],
+   "boatyard": true,
+   "proposed": true
+  },
+  "gateway_boathouse": {
+   "keeper": "Orrin Dacre (DRAFT)",
+   "greeting": "Every hull gets inspected. Yours too. The wherry and the toll barge are Aldermark's own.",
+   "buys": [],
+   "sells": [],
+   "boatyard": true,
+   "proposed": true
   }
  },
  "investments": [

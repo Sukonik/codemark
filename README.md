@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.22.2 Boathouses** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.22.2/) · [guide](#boathouses-v0222)) 2026-12-08. Boathouses across the sea towns: 5 standard boats (built or bought) plus 2 unique local boats each.
+
 **v0.22.1 Foxhollow** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.22.1/) · [guide](#foxhollow-v0221)) 2026-12-07. Foxhollow: a fox-folk lantern night market west of Lyceria, a gated pass, a night bonus, and the Wanderers' Road to Hawkfall.
 
 **v0.22 Hawkfall** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.22/) · [guide](#hawkfall-v022)) 2026-12-07. Hawkfall: a hawk-folk town on Sunscar Ridge east of Lyceria, with a gated pass, new buildings, shops, standing and requests.
@@ -209,7 +211,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.22.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.22.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.22.2** Boathouses | 2026-12-08 | Boathouses: Marisol, Brisa, Coral and Gateway; 5 standard + 2 local boats each, built or bought. | [Play](https://sukonik.github.io/codemark/versions/v0.22.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.22.2/m/) | [source](https://github.com/Sukonik/codemark/commit/eafafaa) |
 | **v0.22.1** Foxhollow | 2026-12-07 | Foxhollow: fox-folk night market, gated pass, burrow houses, Wanderers' Road between the towns. | [Play](https://sukonik.github.io/codemark/versions/v0.22.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.22.1/m/) | [source](https://github.com/Sukonik/codemark/commit/1735ff39f87a21dd8e09bbe758c8021801551840) |
 | **v0.22** Hawkfall | 2026-12-07 | Hawkfall: gated pass, hawk-folk town, Eyrie, standing and requests. | [Play](https://sukonik.github.io/codemark/versions/v0.22/) | [Phone](https://sukonik.github.io/codemark/versions/v0.22/m/) | [source](https://github.com/Sukonik/codemark/commit/b239e5fc96c11a2d85bcc1a8bc448bcaf0be5104) |
 | **v0.21.10** Intelligent Maps | 2026-12-07 | Intelligent maps: Ines explains them, party and friends add layers, Settings toggle. | [Play](https://sukonik.github.io/codemark/versions/v0.21.10/) | [Phone](https://sukonik.github.io/codemark/versions/v0.21.10/m/) | [source](https://github.com/Sukonik/codemark/commit/33ee76ddc5b2392123403737f6e2459484134aae) |
@@ -896,6 +899,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Boathouses (v0.22.2)
+
+Every sea town now has a boathouse: Saltby, Port Marisol (Slipway), Isla Brisa (Dock Shed), Cayo Coral (Rope Loft) and Aldermark Gateway (Quay House). All sell the same five standard boats, some for gold and some from materials, plus two unique local boats. The boathouse keepers at the four new houses are proposed characters, and all names and art are DRAFT.
+
 ## Foxhollow (v0.22.1)
 
 Reach 10 standing in Hawkfall (or join the Quiet Knives), then speak to Gatekeeper Rue Tamsin at the west pass of Lyceria (south west corner, around the wall). Foxhollow is best after dark: the lanterns come on and its shops pay 5% more. The Hollow Moot has requests for standing. The Wanderers' Road runs from the Foxhollow pass east across Lyceria's south to the Hawkfall pass. Rue Tamsin, Orsa Fennimore, Wick Tamsin, Fennec Rook and Sorrel Underhill are proposed characters. All lore, names and art are DRAFT.
@@ -1481,7 +1488,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.22.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.22.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

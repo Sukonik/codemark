@@ -1924,18 +1924,22 @@ export const boatDefs = () => D.boats?.boats || [];
 export const boatDef = id => boatDefs().find(b => b.id === id);
 export const hourNow = () => S.time.min / 60;
 export const inHours = (h, [from, to]) => from <= to ? h >= from && h < to : h >= from || h < to;
-export function boatWhy(id) {                // why this boat cannot be built right now, or ''
-  const b = boatDef(id); if (!b || !b.needs) return 'Not for sale';
+export function boatWhy(id) {                // why this boat cannot be built or bought right now, or ''
+  const b = boatDef(id); if (!b || (!b.needs && !b.price)) return 'Not for sale';
   if (S.boat.owned.includes(id)) return 'You own this one';
-  if (b.requires?.boat && !S.boat.owned.includes(b.requires.boat)) return `Build the ${boatDef(b.requires.boat).name} first`;
-  for (const [k, n] of Object.entries(b.needs)) if ((S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k} (you have ${S.inv[k] || 0})`;
+  if (b.requires?.boat && !S.boat.owned.includes(b.requires.boat)) return `Get the ${boatDef(b.requires.boat).name} first`;
+  for (const [k, n] of Object.entries(b.needs || {})) if ((S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k} (you have ${S.inv[k] || 0})`;
+  if (b.price && S.gold < b.price) return `Costs ${b.price} gold (you have ${S.gold})`;
   return '';
 }
-export function buildBoat(id) {
+export function buildBoat(id) {              // builds from materials, or buys with gold, or both (cog)
   if (boatWhy(id)) return false; const b = boatDef(id);
-  for (const [k, n] of Object.entries(b.needs)) take(k, n);
-  S.boat.owned.push(id); logEvent(`Built the ${b.name}`); emit('inv'); autosave(); return true;
+  for (const [k, n] of Object.entries(b.needs || {})) take(k, n);
+  if (b.price) spend(b.price);
+  S.boat.owned.push(id); logEvent(b.price && !b.needs ? `Bought the ${b.name}` : `Got the ${b.name}`); emit('inv'); autosave(); return true;
 }
+// v0.22.2: every boathouse sells the 5 standard boats (cutter, dory, skiff, sloop, cog) plus its own town's 2 unique boats
+export function boatsFor(shopId) { return boatDefs().filter(b => b.std || (b.town && b.town === shopId)); }
 export const bestBoat = () => S.boat.owned.map(boatDef).filter(Boolean).sort((a, b) => b.speed - a.speed)[0];
 export function chooseBoat(id) { if (S.boat.owned.includes(id)) { S.boat.pick = id; emit('inv'); autosave(); } }
 export const activeBoat = () => boatDef(S.boat.using || S.boat.pick || D.boats?.default) || boatDefs()[0];
