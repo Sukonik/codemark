@@ -4,7 +4,7 @@
    "version": "v0.23.5.6",
    "name": "Walking Townsfolk",
    "date": "2026-12-08",
-   "commit": "pending",
+   "commit": "fa4b1c3",
    "summary": "The Gold Union Ring is sold at every inn, townsfolk now stroll around town, and the Act button no longer redraws every moment near doors.",
    "highlights": [
     "Gold Union Ring at every inn, including the Sleepless Hearth and Town 1 and 2",
