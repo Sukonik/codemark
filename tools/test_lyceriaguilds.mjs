@@ -11,7 +11,7 @@ const fresh = () => { G.setState(G.newState('T', 'H', crest)); return G.S; };
 let S = fresh(); const D = G.D;
 const NEW = { longspear: ['long_spear_hall', 'tariq_mansour', 'Tariq Mansour'], sparkwands: ['spark_wands_annex', 'vera_lindt', 'Vera Lindt'], saffron_table: ['saffron_table', 'hadiya_rahim', 'Hadiya Rahim'] };
 for (const [id, [bid, npc, leader]] of Object.entries(NEW)) {
-  const g = G.guildDef(id); assert.ok(g, id); assert.equal(g.base, 'Lyceria'); assert.equal(g.leader, leader);
+  const g = G.guildDef(id); assert.ok(g, id); assert.equal(g.base, id === 'sparkwands' ? 'Voltgard' : 'Lyceria'); assert.equal(g.leader, leader);
   const b = D.world.buildings.find(x => x.id === bid); assert.ok(b && b.kind === 'guild' && b.guild === id && b.lines.length >= 3 && b.keeper === leader, bid);
   assert.ok(D.npcs.npcs.find(n => n.id === npc && n.name === leader), npc);
   assert.ok(D.crest.box.awards.find(a => a.when?.id === id && a.id === g.crest), id + ' crest award');
