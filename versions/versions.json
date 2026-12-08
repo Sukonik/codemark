@@ -1,6 +1,21 @@
 {
  "versions": [
   {
+   "version": "v0.23.5.1",
+   "name": "Jon, as designed",
+   "date": "2026-12-08",
+   "commit": "pending",
+   "summary": "Jon Saphir now appears as his official Sprite Studio v6 design (blue armor, swept hair, coat hem), with glasses and a cyan brooch to read tech forward.",
+   "highlights": [
+    "Jon's boss art is drawn from his Sprite Studio v6 recipe in data/jon.json",
+    "Glasses and a cyan brooch added to look more tech forward"
+   ],
+   "screenshots": [
+    "desktop-jon-design.jpg",
+    "desktop-jon-fight.jpg"
+   ]
+  },
+  {
    "version": "v0.23.5",
    "name": "Duels, Skyframe and the Techno Bards",
    "date": "2026-12-08",

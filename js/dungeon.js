@@ -10,7 +10,7 @@ const T = 32;
 const hex = s => parseInt(s.replace('#', ''), 16);
 
 export function setupDungeons(sc) {
-  makeBossArt(sc);
+  makeBossArt(sc, G.D.jon && G.D.jon.recipe);
   const ds = G.dungeonDefs();
   sc.dun = { defs: ds, torches: [], blades: [], lava: [], glyphs: [], lights: [], boss: null, intro: {}, coolUntil: 0, valves: [], doors: [], exits: [] };
   for (const d of ds) {

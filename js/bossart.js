@@ -1,3 +1,4 @@
+import { frame } from '../sprite-studio/versions/v6/engine.js';
 // v0.14.1 Boss art, drawn in code like the rest of the sprites (swap for real art under the same keys: boss_<id>, plus dungeon props).
 function cv(scene, key, w, h, draw) {
   if (scene.textures.exists(key)) return;
@@ -15,7 +16,7 @@ function cut(c, path, fill, lift = 1) {
 }
 const dot = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
 
-export function makeBossArt(scene) {
+export function makeBossArt(scene, recipe) {
   // The Salt-Knight: a duelist only a little taller than you. Dark salt-crusted plate, a tattered blue sash, one curved blade.
   cv(scene, 'boss_salt_knight', 120, 150, (c) => {
     ell(c, 56, 142, 34, 6, 'rgba(10,14,24,.35)');
@@ -32,23 +33,10 @@ export function makeBossArt(scene) {
     c.strokeStyle = '#d8e2e6'; c.lineWidth = 6; c.beginPath(); c.moveTo(100, 126); c.quadraticCurveTo(118, 78, 97, 12); c.stroke();                 // the curved blade
     c.strokeStyle = '#7fb6d6'; c.lineWidth = 2; c.beginPath(); c.moveTo(102, 124); c.quadraticCurveTo(114, 78, 99, 16); c.stroke();
   });
-  // Jon Saphir (v0.23.3): a quiet traveler in a midnight coat with cyan glyphs stitched along the hem, silver coming into dark hair, and a phone glowing at his chest.
-  cv(scene, 'boss_jon_saphir', 120, 150, (c) => {
-    // Matches docs/concepts/travelers.svg: round face, tan skin, dark swept hair with a silver streak, midnight travel coat with cyan glyphs, the phone at his chest.
-    ell(c, 60, 142, 32, 6, 'rgba(10,14,24,.35)');
-    cut(c, g => { g.rect(44, 108, 14, 30); }, '#1c2236', .6); cut(c, g => { g.rect(64, 108, 14, 30); }, '#1c2236', .6);
-    cut(c, g => { g.ellipse(50, 138, 13, 6, 0, 0, 7); }, '#10141f', .4); cut(c, g => { g.ellipse(72, 138, 13, 6, 0, 0, 7); }, '#10141f', .4);
-    cut(c, g => { g.moveTo(14, 126); g.bezierCurveTo(16, 74, 36, 64, 60, 62); g.bezierCurveTo(84, 64, 104, 74, 106, 126); g.closePath(); }, '#24304e', 1.1);   // the midnight coat, wide shoulders
-    c.strokeStyle = '#5fe6f2'; c.lineWidth = 2; for (const x of [22, 38, 54, 70, 86]) { c.beginPath(); c.moveTo(x, 122); c.lineTo(x + 4, 113); c.lineTo(x + 8, 122); c.stroke(); }   // cyan glyph hem
-    cut(c, g => { g.ellipse(60, 40, 28, 28, 0, 0, 7); }, '#d9b38a', 1);                                                                           // round face
-    cut(c, g => { g.moveTo(30, 44); g.bezierCurveTo(26, 4, 94, 4, 90, 44); g.lineTo(78, 24); g.lineTo(44, 24); g.closePath(); }, '#252d30', .6);   // dark swept hair
-    c.strokeStyle = '#d8dde6'; c.lineWidth = 4; c.beginPath(); c.moveTo(42, 18); c.quadraticCurveTo(58, 10, 74, 18); c.stroke();                  // the silver streak
-    dot(c, 50, 42, 2.5, '#1a1a22'); dot(c, 70, 42, 2.5, '#1a1a22');
-    c.strokeStyle = '#7a4a3a'; c.lineWidth = 2; c.beginPath(); c.moveTo(54, 54); c.quadraticCurveTo(60, 58, 66, 54); c.stroke();
-    cut(c, g => { g.roundRect ? g.roundRect(70, 80, 24, 34, 4) : g.rect(70, 80, 24, 34); }, '#111c21', .6);                                       // the phone
-    c.strokeStyle = '#a3d2c6'; c.lineWidth = 2; c.strokeRect(70, 80, 24, 34);
-    dot(c, 82, 97, 9, 'rgba(95,230,242,.35)'); dot(c, 82, 97, 4, '#9ff4ff');                                                                      // its glow
-  });
+  // Jon Saphir: drawn by Sprite Studio v6 from the recipe in data/jon.json (his official design), shown as one idle frame.
+  if (recipe && !scene.textures.exists('boss_jon_saphir')) {
+    try { const f = frame(recipe, 'idle', 0), t = scene.textures.createCanvas('boss_jon_saphir', f.width, f.height); t.getContext().drawImage(f, 0, 0); t.refresh(); } catch (e) { console.warn('jon art failed', e); }
+  }
   // Vera Lindt (v0.23.5): the fastest wand draw in Voltgard. A violet bob, a white-and-black magitech jacket, a lightning wand held low.
   cv(scene, 'boss_vera_lindt', 120, 150, (c) => {
     ell(c, 56, 142, 28, 6, 'rgba(10,14,24,.35)');

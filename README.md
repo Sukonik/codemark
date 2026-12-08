@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.23.5.1 Jon, as designed** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.23.5.1/) · [guide](#jon-as-designed-v02351)) 2026-12-08. Jon, as designed: Jon Saphir now uses his official Sprite Studio v6 look.
+
 **v0.23.5 Duels, Skyframe and the Techno Bards** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.23.5/) · [guide](#duels-skyframe-and-the-techno-bards-v0235)) 2026-12-08. Duels, Skyframe and the Techno Bards: wand duels, the flying machine, the rebel storyline, Jon's legend and a new bard guild.
 
 **v0.23.4 Guilds and Followers of Voltgard** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.23.4/) · [guide](#guilds-and-followers-of-voltgard-v0234)) 2026-12-08. Guilds and Followers of Voltgard: the Spark Wands main hall and four new followers.
@@ -231,7 +233,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.23.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.23.5.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.23.5.1** Jon, as designed | 2026-12-08 | Jon Saphir drawn from his Sprite Studio v6 recipe. | [Play](https://sukonik.github.io/codemark/versions/v0.23.5.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.23.5.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.23.5** Duels, Skyframe and the Techno Bards | 2026-12-08 | Wand duels, Skyframe, rebel storyline, Jon's legend, Techno Bard Guild. | [Play](https://sukonik.github.io/codemark/versions/v0.23.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.23.5/m/) | [source](https://github.com/Sukonik/codemark/commit/7089a2d) |
 | **v0.23.4** Guilds and Followers of Voltgard | 2026-12-08 | Spark Wands main hall, two new jobs, four Voltgard followers. | [Play](https://sukonik.github.io/codemark/versions/v0.23.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.23.4/m/) | [source](https://github.com/Sukonik/codemark/commit/e8a6870) |
 | **v0.23.3** The Rival in the Plaza | 2026-12-08 | Jon Saphir encounter: courier warning, yes or no challenge, land boss fight, friendship offer. | [Play](https://sukonik.github.io/codemark/versions/v0.23.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.23.3/m/) | [source](https://github.com/Sukonik/codemark/commit/1809afc) |
@@ -929,6 +932,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Jon, as designed (v0.23.5.1)
+
+Jon Saphir now looks like his official design, with a few tech-forward touches. His recipe lives in data/jon.json. All lore is DRAFT.
+
 ## Duels, Skyframe and the Techno Bards (v0.23.5)
 
 Duel Vera Lindt in the Spark Wands Hall, build Lukas's Skyframe, answer the rebel signal, hear Jon's legend at the Lamplight Inn and join the Techno Bard Guild in south Voltgard. New characters Juno Vance and Kez Alder are proposed, not canon. All lore is DRAFT.
@@ -1558,7 +1565,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.23.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.23.5.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
