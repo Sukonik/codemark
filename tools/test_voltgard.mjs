@@ -47,4 +47,10 @@ for (const id of ['konrad_ehlert', 'ermengarde_pike', 'caspar_wynn', 'lin_sato']
 run('jons_relic'); const k1 = stage('konrad_ehlert'); assert.deepEqual(k1.atQuest, ['jons_relic', 1]); G.applyStage(k1, npc('konrad_ehlert')); G.questWaitCheck(); assert.equal(S.quests.jons_relic.step, 2); G.completeQuest(G.quest('jons_relic')); assert.ok(S.flags.jonStory); assert.ok(stage('konrad_ehlert').set.includes('relicShown'));
 run('street_sanctuary'); assert.equal(stage('greta_ehlert'), undefined, 'no salt, no ward'); G.give('sea_salt', 5); G.applyStage(stage('greta_ehlert'), npc('greta_ehlert')); G.questWaitCheck(); assert.equal(S.quests.street_sanctuary.step, 2);
 run('puppet_strings'); G.applyStage(stage('lin_sato'), npc('lin_sato')); G.questWaitCheck(); assert.equal(S.quests.puppet_strings.step, 2);
+// v0.23.4: Voltgard followers and the Spark Wands main hall
+for (const [id, role] of [['bastian_krol', 'combat'], ['magda_voss', 'combat'], ['ilse_werner', 'medic'], ['ingrid_falk', 'advice']]) {
+  const f = G.followerDef(id); assert.ok(f, id + ' is a follower'); assert.equal(f.role, role); assert.ok(!f.guild, id + ' is not locked behind a guild'); assert.ok(!f.quest, id + ' is not locked behind a quest');
+  assert.equal(f.talk.join.length, 8); assert.equal(f.talk.kinship.length, 4); assert.equal(f.talk.romance.length, 6); assert.ok(npc(id), id + ' is a person in the world');
+}
+assert.ok(G.followerDef('vera_lindt').guildNudge.includes('Voltgard')); assert.ok(G.D.guilds.guilds.find(g => g.id === 'sparkwands').board.length >= 5);
 console.log('voltgard ok');

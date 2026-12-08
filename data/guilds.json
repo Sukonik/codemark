@@ -283,8 +283,8 @@
    "kind": "combat",
    "weapon": "Wand",
    "leader": "Vera Lindt",
-   "base": "Lyceria",
-   "blurb": "Duelists who cast faster than a sword can swing. They keep a chapter at the Arcanum for the Lyceria trade with Voltgard; the main hall in Voltgard comes later. DRAFT guild.",
+   "base": "Voltgard",
+   "blurb": "Duelists who cast faster than a sword can swing. Their main hall is in Voltgard, with an annex at the Arcanum in Lyceria. DRAFT guild.",
    "join": {
     "gold": 140,
     "skills": {
@@ -322,6 +322,22 @@
       "ore": 5
      },
      "gold": 38
+    },
+    {
+     "id": "coils",
+     "title": "Copper ore for the Kessler mill coils",
+     "ask": {
+      "ore": 8
+     },
+     "gold": 52
+    },
+    {
+     "id": "chalk",
+     "title": "Sea salt for the ward chalk",
+     "ask": {
+      "sea_salt": 3
+     },
+     "gold": 44
     }
    ]
   },

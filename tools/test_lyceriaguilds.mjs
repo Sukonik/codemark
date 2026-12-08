@@ -15,7 +15,7 @@ for (const [id, [bid, npc, leader]] of Object.entries(NEW)) {
   const b = D.world.buildings.find(x => x.id === bid); assert.ok(b && b.kind === 'guild' && b.guild === id && b.lines.length >= 3 && b.keeper === leader, bid);
   assert.ok(D.npcs.npcs.find(n => n.id === npc && n.name === leader), npc);
   assert.ok(D.crest.box.awards.find(a => a.when?.id === id && a.id === g.crest), id + ' crest award');
-  assert.equal(G.guildBoard(id).length, 3, id + ' has its own three jobs');
+  assert.equal(G.guildBoard(id).length, id === 'sparkwands' ? 5 : 3, id + ' has its own jobs');   // v0.23.4: the Voltgard hall added two
   assert.ok(!/[—–]/.test(JSON.stringify(g) + JSON.stringify(b.lines) + JSON.stringify(D.npcs.npcs.find(n => n.id === npc))), id + ' house style');
   if (g.kind === 'combat') { const w = G.weaponDef(g.weaponId); assert.ok(w && w.guild === id && w.tier === 'guild', id + ' guild weapon'); }
 }
