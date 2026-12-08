@@ -5181,6 +5181,72 @@
    ],
    "tags": "proposed, original fantasy RPG young fox-folk, oversized scarf",
    "scale": 0.8
+  },
+  {
+   "id": "livia_corsini",
+   "name": "Livia Corsini",
+   "x": 139,
+   "y": 31,
+   "cloak": "#8a3a3a",
+   "skin": "#c89a74",
+   "lines": [
+    "Porto Arsenale has canals like Venice and columns like Rome. We took the best of both and kept the argument.",
+    "The forum is for speeches. The arena is for races. The canals are for whoever is in a hurry.",
+    "Every ship in the Arsenal carries a pirate's name. We sell the ships, not the habits."
+   ],
+   "role": "Magistra of Porto Arsenale",
+   "where": "Porto Arsenale",
+   "bio": "Presides over the forum and the regatta, and loses every argument about the budget. DRAFT.",
+   "likes": [
+    "wine",
+    "bread"
+   ],
+   "proposed": true,
+   "tags": "proposed, original fantasy RPG shipwright island character, lagoon city with roman columns"
+  },
+  {
+   "id": "zara_quillon",
+   "name": "Zara Quillon",
+   "x": 152,
+   "y": 31,
+   "cloak": "#2f4a6a",
+   "skin": "#a07048",
+   "lines": [
+    "Twelve hulls, twelve flags. The Blackbeard burns. The Morgan rams. The Bart chases. Pick the one that suits your temper.",
+    "A ship is a promise to the sea. I just build them stubbornly.",
+    "Bring planks and gold. The sea takes both eventually."
+   ],
+   "role": "Master shipwright",
+   "where": "Porto Arsenale",
+   "bio": "Builds the twelve pirate ships and refuses to name a favourite. DRAFT.",
+   "likes": [
+    "ale",
+    "smoked_fish"
+   ],
+   "proposed": true,
+   "tags": "proposed, original fantasy RPG shipwright island character, lagoon city with roman columns"
+  },
+  {
+   "id": "tiberio_marin",
+   "name": "Tiberio Marin",
+   "x": 141,
+   "y": 38,
+   "cloak": "#8a6a3a",
+   "skin": "#d0a47c",
+   "lines": [
+    "Gondolas, barges and one very smug ferryman. That is the whole transit authority.",
+    "If you can't find a bridge, you aren't looking at the right canal.",
+    "I sell rope by the fathom and advice by the hour. The advice is free if you buy the rope."
+   ],
+   "role": "Chandler and gondolier",
+   "where": "Porto Arsenale",
+   "bio": "Runs the Rialto Chandlery and ferries anyone who asks nicely. DRAFT.",
+   "likes": [
+    "bread",
+    "ale"
+   ],
+   "proposed": true,
+   "tags": "proposed, original fantasy RPG shipwright island character, lagoon city with roman columns"
   }
  ]
 }

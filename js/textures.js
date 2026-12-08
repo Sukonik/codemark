@@ -334,6 +334,21 @@ const JP = {
     ctx.fillStyle = '#ffd36a'; ctx.beginPath(); ctx.arc(dx + 36, wy + 14, 4, 0, 7); ctx.fill(); ctx.fillStyle = '#4a3322'; ctx.fillRect(dx + 35, wy + 6, 2, 4);
   },
   // v0.22.2 boathouses of other shapes: a slipway (small, open cradle), a dock shed (long, low, painted ribbons), a rope loft (thatch and a hanging outrigger), a quay house (stone customs arch)
+  // v0.22.3 Porto Arsenale: a Roman forum (pediment and columns) and the arcaded Arsenal with gondola prows and twelve pennants
+  forum(ctx, b, w, h, ox, top, T, dx) {
+    ctx.fillStyle = '#e8dcc0'; ctx.fillRect(ox + 2, top + 16, w - 4, h - 16);
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 2, top + 18); ctx.lineTo(ox + w / 2, top - 4); ctx.lineTo(ox + w + 2, top + 18); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#f6efd8'; ctx.fillRect(ox + 2, top + 16, w - 4, 5);
+    for (let x = ox + 8; x < ox + w - 6; x += 16) { ctx.fillStyle = '#fffaf0'; ctx.fillRect(x, top + 21, 6, h - 21); ctx.fillStyle = 'rgba(80,66,46,.3)'; ctx.fillRect(x + 4, top + 21, 2, h - 21); }
+    ctx.fillStyle = '#2a2018'; ctx.fillRect(dx - 9, top + h - 26, 20, 26);
+  },
+  arsenal(ctx, b, w, h, ox, top, T, dx) {
+    ctx.fillStyle = '#b08a68'; ctx.fillRect(ox + 2, top + 10, w - 4, h - 10);
+    ctx.fillStyle = b.roof; ctx.fillRect(ox - 4, top + 4, w + 8, 10);
+    for (let x = ox + 10; x < ox + w - 20; x += 22) { ctx.fillStyle = '#2a2018'; ctx.beginPath(); ctx.moveTo(x, top + h); ctx.lineTo(x, top + h - 20); ctx.quadraticCurveTo(x + 9, top + h - 32, x + 18, top + h - 20); ctx.lineTo(x + 18, top + h); ctx.fill(); }   // arched ship bays
+    const cs = ['#15151c', '#a8222a', '#1c2a3a', '#8a1a1a', '#2a4a8a', '#e8e4d8']; for (let i = 0; i < 12; i++) { ctx.fillStyle = cs[i % 6]; ctx.fillRect(ox + 6 + i * ((w - 20) / 11), top - 2, 6, 5); ctx.fillStyle = '#4a3220'; ctx.fillRect(ox + 5 + i * ((w - 20) / 11), top - 2, 1.5, 9); }   // a pennant for every ship
+    ctx.fillStyle = '#d9a933'; ctx.fillRect(dx - 6, top + 14, 14, 5);
+  },
   slipway(ctx, b, w, h, ox, top, T, dx) {
     ctx.fillStyle = '#9a8a6a'; ctx.fillRect(ox + 2, top + h * 0.45, w - 4, h * 0.55);
     ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 4, top + h * 0.5); ctx.lineTo(ox + w / 2, top - 4); ctx.lineTo(ox + w + 4, top + h * 0.5); ctx.closePath(); ctx.fill();
@@ -454,7 +469,7 @@ export function makeBuilding(scene, b) {
       const ox = 4, top = 16, dx = ox + (b.door[0] - b.x) * T + 8;
       if (b.look !== 'sandgarden') { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(ox + 6, top + h - 4, w, 10); }
       JP[b.look](ctx, b, w, h, ox, top, T, dx);
-      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse', 'burrow', 'slipway', 'dockshed', 'ropeloft', 'quayhouse'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
+      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse', 'burrow', 'slipway', 'dockshed', 'ropeloft', 'quayhouse', 'forum', 'arsenal'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
     });
   }
   const T = 32, w = b.w * T, h = b.h * T, roofH = Math.round(h * 0.58);
@@ -617,6 +632,7 @@ export function makeSea(scene, boats = []) {
     ellipse(ctx, 22, 28, 18, 4, 'rgba(0,0,0,.25)');
     ctx.fillStyle = hull; ctx.beginPath(); ctx.moveTo(2, 18); ctx.lineTo(42, 18); ctx.lineTo(36, 29); ctx.lineTo(8, 29); ctx.closePath(); ctx.fill();
     ctx.fillStyle = trim; ctx.fillRect(2, 16, 40, 3);
+    if (bt.art?.flag) { const f = bt.art.flag; ctx.fillStyle = '#4a3220'; ctx.fillRect(21, 0, 2, 4); ctx.fillStyle = f.bg; ctx.fillRect(23, 0, 9, 6); ctx.fillStyle = f.fg; ctx.fillRect(26, 2, 3, 2); }   // v0.22.3: each pirate ship flies its flag
     if (shape === 'sail') { ctx.fillStyle = '#4a3220'; ctx.fillRect(21, 2, 2, 16); ctx.fillStyle = trim; ctx.beginPath(); ctx.moveTo(23, 3); ctx.lineTo(37, 15); ctx.lineTo(23, 15); ctx.closePath(); ctx.fill(); }
     else if (shape === 'cog') { ctx.fillStyle = hull; ctx.fillRect(4, 12, 10, 6); ctx.fillRect(30, 12, 10, 6); ctx.fillStyle = '#4a3220'; ctx.fillRect(21, 3, 2, 14); ctx.fillStyle = trim; ctx.fillRect(14, 5, 16, 9); ctx.fillStyle = hull; ctx.fillRect(21, 5, 2, 9); }
     else { ctx.strokeStyle = '#4a3220'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(12, 17); ctx.lineTo(4, 26); ctx.moveTo(32, 17); ctx.lineTo(40, 26); ctx.stroke(); }

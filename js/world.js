@@ -651,6 +651,8 @@ export class WorldScene extends Phaser.Scene {
   // One monster hit on you: bracing, blocking, your boat's hull and thorns all apply. A knockout wakes you where you last slept.
   hitPlayer(sl, cfg) {
     const S = G.S;
+    const pk = this.sailing ? G.activeBoat().perk : null;   // v0.22.3: pirate ship perks
+    if (pk?.evade && Math.random() < pk.evade) { this.float(this.player.x, this.player.y - 40, 'Dodged', '#9fe0ff'); return; }
     let dmgIn = cfg.damage * G.damageTakenFactor();
     if (this.time.now < (this.braceUntil || 0)) dmgIn *= 1 - this.braceReduce;
     const blk = G.equippedWeapon().block || 0; if (blk) dmgIn *= 1 - blk;
@@ -1019,6 +1021,7 @@ export class WorldScene extends Phaser.Scene {
       if (sl.stolen?.length) { for (const id of sl.stolen) G.give(id, 1); this.float(sl.x, sl.y - 70, `+${sl.stolen.length} fruit back`, '#ffb36a'); sl.stolen = []; }
       if (sl.pilfered) { S.gold += sl.pilfered; this.float(sl.x, sl.y - 58, `+${sl.pilfered} gold back`, '#ffd36a'); }
       if (sl.sp?.respawnMin) sl.sp.coolUntil = G.nowMin() + sl.sp.respawnMin;
+      if (this.sailing && cfg.sea && G.activeBoat().perk?.loot) { const g = Math.round(8 * G.activeBoat().perk.loot); S.gold += g; this.float(sl.x, sl.y - 50, `+${g} gold`, '#ffd36a'); }   // v0.22.3: loot grapples
       const k = S.stats.kills; k[sl.kind] = (k[sl.kind] || 0) + 1; if (cfg.like) k[cfg.like] = (k[cfg.like] || 0) + 1;   // orange slimes count as slimes too
       G.addXp('melee', cfg.xp);
       if (cfg.drop && Math.random() < cfg.dropChance) { G.give(cfg.drop, 1); this.float(sl.x, sl.y - 40, '+1 Slime gel', '#a9e08f'); }
