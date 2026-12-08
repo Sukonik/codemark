@@ -9,6 +9,7 @@ import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
 import * as C from './controls.js';
 import * as Music from './music.js';
+import { jonWatch, jonLost } from './jon.js';
 import { setupDungeons, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
 
 const T = 32;
@@ -364,7 +365,7 @@ export class WorldScene extends Phaser.Scene {
       G.advance(secs * MIN_PER_SEC); refreshClock();
       S.stats.played += secs;
       const mx = G.D.magic?.mana; if (mx && S.mana < mx.max) { S.mana = Math.min(mx.max, S.mana + mx.regenPerSecond * secs); refreshMana(); }
-      this.checkPlaces(); this.hazards();
+      this.checkPlaces(); this.hazards(); jonWatch(this);
       if (G.pathDue() && !this.slimes.some(sl => Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) < 260)) openPathChoice();
       this.regenAcc += secs;
       if (this.regenAcc >= 4 / (1 + G.songBuff('regen') / 100) && S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + 1); this.regenAcc = 0; refreshHud(); }
@@ -675,7 +676,7 @@ export class WorldScene extends Phaser.Scene {
     if (cfg.pilfer) { const n = Math.min(S.gold, cfg.pilfer[0] + Math.floor(Math.random() * (cfg.pilfer[1] - cfg.pilfer[0] + 1))); if (n > 0) { S.gold -= n; sl.pilfered = (sl.pilfered || 0) + n; this.float(S.pos.x, S.pos.y - 58, `-${n} gold`, '#ffd36a'); G.S.stats && refreshHud(); } }
     refreshHud();
     if (cfg.jungle) this.followerKnock();
-    if (S.hp <= 0) { this.faint(cfg.cause); }
+    if (S.hp <= 0) { if (this.jonFight) jonLost(this); else this.faint(cfg.cause); }
   }
   removeMob(sl, i = this.slimes.indexOf(sl)) { if (i >= 0) this.slimes.splice(i, 1); this.tweens.killTweensOf(sl.s); sl.s.destroy(); }
 

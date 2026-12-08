@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.23.3",
+   "name": "The Rival in the Plaza",
+   "date": "2026-12-08",
+   "commit": "pending",
+   "summary": "Jon Saphir finds you in Voltgard: a courier's warning, a challenge in the plaza with a yes or no, a boss fight on land, gold for a win, kind words for a loss, and an offer of friendship either way.",
+   "highlights": [
+    "A courier warns you Jon Saphir might be passing through, then runs off",
+    "In the plaza Jon walks up and challenges you: fight now, or pick a time and he finds you on solid ground",
+    "He fights like a boss with new paper-cut art: guard, wand waves, a dash, then an opening",
+    "Win for 1500 gold; lose and he encourages you, and a rematch opens a day later",
+    "He offers friendship either way, with no serious consequences",
+    "After a win he drops a hint about Shademere, kingdom six",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "desktop-jon-challenge.jpg",
+    "desktop-jon-fight.jpg",
+    "desktop-jon-friend.jpg",
+    "desktop-jon-approaches.jpg",
+    "phone-jon-fight.jpg"
+   ]
+  },
+  {
    "version": "v0.23.2",
    "name": "Back Streets and Old Lore",
    "date": "2026-12-08",
