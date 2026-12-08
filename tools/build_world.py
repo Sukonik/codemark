@@ -874,8 +874,13 @@ VG_BUILDINGS += [
      "keeper": "Lin Sato", "lines": ["A narrow studio with a bright lamp and a needle that hums. Every wall is hung with Codemark sketches, and a few of the inks glow in the dark.", "Lin Sato inks Codemarks. Nobody has yet explained why some of them glow."]},
 ]
 for b in VG_BUILDINGS[-3:]: crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
+VG_BUILDINGS += [
+    {"id": "vg_techno", "name": "The Techno Bard Guild", "kind": "hall", "look": "voltmill", "x": 96, "y": 490, "w": 7, "h": 4, "roof": "#c040a0", "door": [99, 494],
+     "keeper": "Juno Vance", "lines": ["Neon strips, a wall of enchanted speakers and a floor that thumps. The Techno Bard Guild plays techno, house and trance, and every instrument in here is enchanted.", "Two bard mages run the room. They will teach you a groove if you can hold the count."]},
+]
+for b in VG_BUILDINGS[-1:]: crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 buildings += VG_BUILDINGS
-VG_LAMPS = [[x, 452 + i * 6] for i in range(0, 8) for x in (103, 106)] + [[x, 470] for x in range(76, 138, 8)] + [[103, 500], [106, 500], [103, 504], [106, 504], [129, 460], [133, 460], [131, 484], [134, 484]]
+VG_LAMPS = [[x, 452 + i * 6] for i in range(0, 8) for x in (103, 106)] + [[x, 470] for x in range(76, 138, 8)] + [[103, 500], [106, 500], [103, 504], [106, 504], [129, 460], [133, 460], [131, 484], [134, 484], [95, 494], [103, 494]]
 _npcs = _json.load(open(_os.path.join(_here, "..", "data", "npcs.json")))
 _npcs = _npcs["npcs"] if isinstance(_npcs, dict) else _npcs
 _land = _json.load(open(_os.path.join(_here, "..", "data", "land.json")))["plots"]

@@ -1160,6 +1160,241 @@
      "puppetKnows": true
     }
    }
+  },
+  {
+   "id": "skyframe",
+   "title": "The Skyframe",
+   "giver": "lukas_ehlert",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "voltgardOpen"
+    }
+   ],
+   "hint": "Prince Lukas Ehlert is building a flying machine and has crashed nine of them.",
+   "done": [
+    [
+     "Lukas",
+     "The tenth is on the roof. The eleventh is in my head. Thank you for the lift."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Lukas Ehlert out.",
+     "dialog": [
+      [
+       "Lukas",
+       "Nine crashes. I counted. The tenth needs a better frame, and a frame needs hands."
+      ],
+      [
+       "Lukas",
+       "Bring me six planks, six copper ore and four slime gel, and we will build the Skyframe together. It will not fly far. It will fly."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Lukas six planks, six copper ore and four slime gel.",
+     "wait": {
+      "flag": "skyBuilt"
+     },
+     "again": [
+      [
+       "Lukas",
+       "Six planks, six copper, four gel. The lamp works sells the ore and the gel. Planks you know where to find."
+      ]
+     ]
+    },
+    {
+     "text": "Watch the test flight.",
+     "dialog": [
+      [
+       "Lukas",
+       "Stand there. No, further. Okay. Three, two, one."
+      ],
+      [
+       "",
+       "The Skyframe lifts off the roof, wobbles over the plaza for nine seconds, and lands in a hedge to a round of polite applause."
+      ],
+      [
+       "Lukas",
+       "Nine seconds! That is nine seconds more than the ninth one. Take this, and tell no one the hedge was part of the plan."
+      ],
+      [
+       "",
+       "The Skyframe is built."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 300,
+    "flags": {
+     "skyframe": true
+    }
+   }
+  },
+  {
+   "id": "rebel_signal",
+   "title": "The Signal at the Number Door",
+   "giver": "saskia_kessler",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "rebelSide"
+    }
+   ],
+   "hint": "Saskia Kessler wants someone she trusts to carry a signal through the back quarter.",
+   "done": [
+    [
+     "Saskia",
+     "The door knows your knock now. That is the highest honour the back quarter has."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Saskia Kessler out.",
+     "dialog": [
+      [
+       "Saskia",
+       "You kept my tag out of the Lightguard's hands. That makes you the only person I would ask."
+      ],
+      [
+       "Saskia",
+       "I need a signal carried. Mira Tal knows the numbers. Anja knows the room. You walk it through. Do not run. Running looks guilty."
+      ]
+     ]
+    },
+    {
+     "text": "Give Mira Tal the signal.",
+     "wait": {
+      "flag": "signalSent"
+     },
+     "again": [
+      [
+       "Saskia",
+       "Mira Tal first. She walks the south avenue. Give her my mark."
+      ]
+     ]
+    },
+    {
+     "text": "Take the signal to Anja Ehlert.",
+     "wait": {
+      "flag": "rebelMeeting"
+     },
+     "again": [
+      [
+       "Saskia",
+       "Anja next. She will tell you where the meeting is."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Saskia what you saw at the Number Door.",
+     "dialog": [
+      [
+       "Saskia",
+       "So you saw. No black magic, no ritual. Lamps. Unlicensed lamps. That is what the Grid is afraid of."
+      ],
+      [
+       "Saskia",
+       "You are one of us now, if you want to be. Nobody will ask you to say it out loud."
+      ],
+      [
+       "",
+       "You have joined the rebels of the back quarter."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 320,
+    "flags": {
+     "rebelJoined": true
+    }
+   }
+  },
+  {
+   "id": "lightguard_sweep",
+   "title": "The Sweep of the Back Quarter",
+   "giver": "mila_ehlert",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "orderSide"
+    }
+   ],
+   "hint": "Mila Ehlert wants the back quarter checked for proof, fairly and by the book.",
+   "done": [
+    [
+     "Mila",
+     "A fair sweep. A fair report. I wrote it twice, to be safe. Thank you, House {house}."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Mila Ehlert out.",
+     "dialog": [
+      [
+       "Mila",
+       "A copied mark is a thread. I do not pull threads without a witness. Be my witness."
+      ],
+      [
+       "Mila",
+       "Walk the back quarter with Ingrid Falk, then have Ilse Werner read the wards at the south wall. Report what you saw, not what you hoped."
+      ]
+     ]
+    },
+    {
+     "text": "Walk the back quarter with Ingrid Falk.",
+     "wait": {
+      "flag": "sweepIngrid"
+     },
+     "again": [
+      [
+       "Mila",
+       "Ingrid Falk first. She reads doors better than anyone I know."
+      ]
+     ]
+    },
+    {
+     "text": "Have Ilse Werner read the south wall's wards.",
+     "wait": {
+      "flag": "sweepIlse"
+     },
+     "again": [
+      [
+       "Mila",
+       "Now Ilse. She will tell you what the wall remembers."
+      ]
+     ]
+    },
+    {
+     "text": "Report to Mila.",
+     "dialog": [
+      [
+       "Mila",
+       "Thin wards. Clean hinges. A hole someone keeps patching from the inside. That is not black magic. That is somebody caring for a place they are not meant to have."
+      ],
+      [
+       "Mila",
+       "I will record it as it is. A very small matter, and a very large conversation. Thank you."
+      ],
+      [
+       "",
+       "The sweep is done. You stood with the Lightguard."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 320,
+    "flags": {
+     "orderJoined": true
+    }
+   }
   }
  ]
 }

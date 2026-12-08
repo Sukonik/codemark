@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.23.5",
+   "name": "Duels, Skyframe and the Techno Bards",
+   "date": "2026-12-08",
+   "commit": "7089a2d",
+   "summary": "Wand duels in the Spark Wands Hall, Lukas's flying machine, the rebel storyline, Jon Saphir's legend and the Techno Bard Guild. Jon's look now matches his design.",
+   "highlights": [
+    "Wand duel with Vera Lindt in the Spark Wands Hall",
+    "Lukas's flying machine, Skyframe, as a quest",
+    "Rebel signal and Lightguard sweep quests follow your order-or-rebel choice",
+    "Jon Saphir's legend is told at the Lamplight Inn",
+    "Techno Bard Guild with two new bards and two songs",
+    "Jon Saphir redrawn to match his concept design"
+   ],
+   "screenshots": [
+    "desktop-wand-duel.jpg",
+    "desktop-techno-guild.jpg",
+    "desktop-voltgard-legends.jpg",
+    "phone-techno-guild.jpg",
+    "desktop-jon-redrawn.jpg"
+   ]
+  },
+  {
    "version": "v0.23.4",
    "name": "Guilds and Followers of Voltgard",
    "date": "2026-12-08",

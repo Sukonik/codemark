@@ -53,4 +53,21 @@ for (const [id, role] of [['bastian_krol', 'combat'], ['magda_voss', 'combat'], 
   assert.equal(f.talk.join.length, 8); assert.equal(f.talk.kinship.length, 4); assert.equal(f.talk.romance.length, 6); assert.ok(npc(id), id + ' is a person in the world');
 }
 assert.ok(G.followerDef('vera_lindt').guildNudge.includes('Voltgard')); assert.ok(G.D.guilds.guilds.find(g => g.id === 'sparkwands').board.length >= 5);
+// v0.23.5: wand duels, the Skyframe, the rebel and Lightguard storylines, Jon's legend and the Techno Bard Guild
+G.setState(G.newState('T2', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] })); const S2 = G.S; S2.flags.voltgardOpen = true;
+assert.equal(G.duelReady('vera'), false, 'guild members only'); S2.guilds.sparkwands = { joined: 1 }; assert.equal(G.duelReady('vera'), true);
+const g1 = S2.gold; assert.equal(G.duelOutcome('vera', false), 0); assert.equal(S2.gold, g1); assert.equal(G.duelReady('vera'), false, 'a day between duels'); S2.time.day++; assert.ok(G.duelReady('vera'));
+const first = G.duelOutcome('vera', true); assert.equal(first, G.D.jon.duels.vera.gold.first); S2.time.day++; assert.equal(G.duelOutcome('vera', true), G.D.jon.duels.vera.gold.again); assert.ok(S2.flags.duel_vera);
+const run2 = qid => { S2.quests[qid] = { step: 1, done: false }; G.questWaitCheck(); };
+const stage2 = id => G.npcStage(npc(id));
+run2('skyframe'); assert.equal(stage2('lukas_ehlert'), undefined); S2.inv.plank = 6; S2.inv.ore = 6; S2.inv.gel = 4; G.applyStage(stage2('lukas_ehlert'), npc('lukas_ehlert')); G.questWaitCheck(); assert.equal(S2.quests.skyframe.step, 2); G.completeQuest(G.quest('skyframe')); assert.ok(S2.flags.skyframe);
+assert.ok(G.questAvailable(G.quest('rebel_signal')) === false && G.questAvailable(G.quest('lightguard_sweep')) === false, 'the two storylines wait for the side you pick');
+S2.flags.rebelSide = true; assert.ok(G.questAvailable(G.quest('rebel_signal')) && !G.questAvailable(G.quest('lightguard_sweep')));
+run2('rebel_signal'); G.applyStage(stage2('mira_tal'), npc('mira_tal')); G.questWaitCheck(); assert.equal(S2.quests.rebel_signal.step, 2); S2.flags.rebelHint = true; G.applyStage(stage2('anja_ehlert'), npc('anja_ehlert')); G.questWaitCheck(); assert.equal(S2.quests.rebel_signal.step, 3); G.completeQuest(G.quest('rebel_signal')); assert.ok(S2.flags.rebelJoined);
+S2.flags.orderSide = true; run2('lightguard_sweep'); G.applyStage(stage2('ingrid_falk'), npc('ingrid_falk')); G.questWaitCheck(); assert.equal(S2.quests.lightguard_sweep.step, 2); G.applyStage(stage2('ilse_werner'), npc('ilse_werner')); G.questWaitCheck(); assert.equal(S2.quests.lightguard_sweep.step, 3); G.completeQuest(G.quest('lightguard_sweep')); assert.ok(S2.flags.orderJoined);
+// Jon's legend: some tales only after you have met him
+const L = G.D.jon.legend.entries; assert.ok(L.length >= 4 && L.filter(e => e.flag).length >= 2 && G.D.biz.shops.vg_inn.legends === 'voltgard'); assert.ok(!JSON.stringify(G.D.jon).includes('\u2014'));
+// the Techno Bard Guild: two proposed bard mages with their own songs
+for (const id of ['juno_vance', 'kez_alder']) { assert.ok(npc(id).proposed && G.bardDef(id) && G.D.bards.talk[id].lines.length >= 3 && G.D.sprites.people[id], id); }
+assert.ok(W.buildings.find(b => b.id === 'vg_techno')); assert.ok(G.D.bards.songs.some(s => s.id === 'neon_drive') && G.D.bards.songs.some(s => s.id === 'trance_tonic'));
 console.log('voltgard ok');

@@ -103,6 +103,28 @@
     "pct": 10
    },
    "text": "+10% skill XP for two hours"
+  },
+  {
+   "id": "neon_drive",
+   "name": "Neon Drive",
+   "level": 8,
+   "minutes": 120,
+   "buff": {
+    "kind": "damage",
+    "flat": 2
+   },
+   "text": "+2 weapon damage for two hours"
+  },
+  {
+   "id": "trance_tonic",
+   "name": "Trance Tonic",
+   "level": 9,
+   "minutes": 120,
+   "buff": {
+    "kind": "xp",
+    "pct": 15
+   },
+   "text": "+15% skill XP for two hours"
   }
  ],
  "bards": [
@@ -210,6 +232,38 @@
     "ale"
    ],
    "always": true
+  },
+  {
+   "id": "juno_vance",
+   "tempo": "driving",
+   "bpm": 128,
+   "window": 0.9,
+   "tip": 1.4,
+   "courage": 3,
+   "instrument": "enchanted synth keys",
+   "mood": "cool",
+   "quirk": "Never plays the same bar twice, and counts it as a rule.",
+   "likes": [
+    "cider",
+    "honey"
+   ],
+   "always": true
+  },
+  {
+   "id": "kez_alder",
+   "tempo": "fast",
+   "bpm": 140,
+   "window": 0.8,
+   "tip": 1.5,
+   "courage": 4,
+   "instrument": "enchanted drum machine",
+   "mood": "focused",
+   "quirk": "Apologises to the walls in advance.",
+   "likes": [
+    "ale",
+    "bread"
+   ],
+   "always": true
   }
  ],
  "talk": {
@@ -275,6 +329,24 @@
     "Rowan Valcrest runs the Silver Lute. He pretends he hates it."
    ],
    "fear": "The Kraken? We wrote it a song. It did not tip."
+  },
+  "juno_vance": {
+   "lines": [
+    "Techno is a count with nerve. Hold the count and the song takes care of itself.",
+    "The synth keys are enchanted. They only play what you meant, which is more than I can say for people.",
+    "The guild has one rule: if the floor is not thumping, turn it up. If it is, turn it up anyway.",
+    "Voltgard is quiet on purpose. We are the exception that is allowed."
+   ],
+   "fear": "The Kraken hates a four-on-the-floor, they say. I would like to test that."
+  },
+  "kez_alder": {
+   "lines": [
+    "Drum machine, house and the occasional apology to the neighbours.",
+    "I do not do slow. I do patient. There is a difference, and it is exactly four counts.",
+    "Two of us, one guild. We argue about the bassline and agree about everything else.",
+    "If the wall shakes, that is the encore."
+   ],
+   "fear": "I would play the Kraken a house track. Four on the floor. See if it dances."
   }
  }
 }

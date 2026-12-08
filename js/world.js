@@ -9,7 +9,7 @@ import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
 import * as C from './controls.js';
 import * as Music from './music.js';
-import { jonWatch, jonLost } from './jon.js';
+import { jonWatch, jonLost, duelTalk } from './jon.js';
 import { setupDungeons, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
 
 const T = 32;
@@ -1363,6 +1363,7 @@ export class WorldScene extends Phaser.Scene {
     if (n.id === G.TL().npc && !G.partyIds().includes(n.id)) return this.nissaTalk(n);
     const fd = G.followerDef(n.id);
     if (fd?.guildNudge && fd.guild && !G.S.guilds[fd.guild] && !n.nudged) { n.nudged = true; return dialog([[n.name, fd.guildNudge]]); }   // v0.14.7: they say it themselves
+    if (duelTalk(this, n)) return;   // v0.23.5: wand duels
     if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
     if (G.bardDef(n.id) && (G.bardsOn() || G.bardDef(n.id).always) && !G.partyIds().includes(n.id)) return openBard(n.id);
     if (G.partyIds().includes(n.id)) { const l = G.followerLine(n.id); if (l) return dialog([[n.name, l]]); }
