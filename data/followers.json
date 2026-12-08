@@ -34,10 +34,11 @@
    "name": "Gold Union Ring",
    "price": 100,
    "blurb": "Seals Romance. Only for someone you mean it with.",
-   "where": [
-    "cairn_inn",
-    "cairn_dorm",
-    "windfall_inn"
+   "where": "inns",
+   "except": [
+    "tavern",
+    "saltby_tavern",
+    "harborwatch"
    ]
   },
   {

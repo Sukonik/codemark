@@ -427,7 +427,7 @@ export function giveAccelerator(id, itemId) {
 // What each inn sells for relationships. Rings only from Cairn on.
 export function innOffers(shopId) {
   const sh = D.biz.shops[shopId]; if (!followersOn() || !sh?.rooms?.some(r => r.kind === 'night')) return [];
-  return FD().offers.filter(o => o.where === 'inns' || (Array.isArray(o.where) && o.where.includes(shopId)));
+  return FD().offers.filter(o => (o.where === 'inns' && !(o.except || []).includes(shopId)) || (Array.isArray(o.where) && o.where.includes(shopId)));   // 'except' (v0.23.5.5): every inn but these
 }
 export function buyOffer(shopId, itemId) {
   const o = innOffers(shopId).find(x => x.item === itemId); if (!o || !spend(o.price)) return false;
