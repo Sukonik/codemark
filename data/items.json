@@ -2558,7 +2558,8 @@
      }
     ]
    },
-   "cutout": true
+   "cutout": true,
+   "scale": 0.62
   },
   "barnacle_crab": {
    "name": "Galleon Barnacle Crab",
@@ -2585,8 +2586,9 @@
      }
     ]
    },
-   "reach": 30,
-   "cutout": true
+   "reach": 22,
+   "cutout": true,
+   "scale": 0.22
   },
   "razor_manta": {
    "name": "Razor-Manta Ray",
@@ -2613,7 +2615,8 @@
      }
     ]
    },
-   "cutout": true
+   "cutout": true,
+   "scale": 0.6
   },
   "viper_skiff": {
    "name": "Viper Skiff",
@@ -2640,7 +2643,8 @@
      }
     ]
    },
-   "cutout": true
+   "cutout": true,
+   "scale": 0.42
   },
   "fog_siren": {
    "name": "Fog-Shroud Siren",
@@ -2671,7 +2675,8 @@
     18,
     8
    ],
-   "cutout": true
+   "cutout": true,
+   "scale": 0.55
   },
   "spark_piranha": {
    "name": "Spark-Fin Piranha",
@@ -2698,7 +2703,8 @@
      }
     ]
    },
-   "cutout": true
+   "cutout": true,
+   "scale": 0.3
   },
   "blaze_leviathan": {
    "name": "Blaze-Maw Leviathan",
@@ -2730,7 +2736,8 @@
     15,
     6
    ],
-   "cutout": true
+   "cutout": true,
+   "scale": 1.0
   },
   "vault_guardian": {
    "name": "Sunken Vault Guardian",
@@ -2758,7 +2765,8 @@
     ]
    },
    "reach": 44,
-   "cutout": true
+   "cutout": true,
+   "scale": 0.75
   },
   "blood_sawfish": {
    "name": "Blood-Tide Sawfish",
@@ -2786,7 +2794,8 @@
     ]
    },
    "reach": 34,
-   "cutout": true
+   "cutout": true,
+   "scale": 0.5
   },
   "prism_swordfish": {
    "name": "Prism-Fin Swordfish",
@@ -2814,7 +2823,8 @@
     ]
    },
    "reach": 34,
-   "cutout": true
+   "cutout": true,
+   "scale": 0.45
   },
   "scythe_thresher": {
    "name": "Scythe-Tail Thresher",
@@ -2842,7 +2852,8 @@
     ]
    },
    "reach": 38,
-   "cutout": true
+   "cutout": true,
+   "scale": 0.6
   },
   "swamp_gator": {
    "name": "Swamp-Mire Alligator",
@@ -2870,7 +2881,8 @@
     ]
    },
    "reach": 34,
-   "cutout": true
+   "cutout": true,
+   "scale": 0.62
   }
  },
  "enemyTiers": {

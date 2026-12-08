@@ -20,4 +20,5 @@ const mobs = D.boats.boats.filter(b => b.mob).map(b => b.mob); assert.equal(mobs
 for (const m of mobs) { const e = D.items.enemies[m]; assert.ok(e && e.sea && e.cutout && e.sprite, m + ' is a sea cutout'); assert.ok(W.spawns.some(s => s.enemy === m && s.sea), m + ' spawns'); }
 for (const id of ids.slice(0, 5)) G.discover(id); assert.ok(!G.S.flags.farSeaCharted); G.discover(ids[5]); assert.ok(G.S.flags.farSeaCharted, 'all six found: charted');
 assert.ok(D.quests.quests.find(q => q.id === 'far_chart'));
+assert.ok(mobs.every(m => D.items.enemies[m].scale > 0), 'each cutout has its own size'); assert.ok(D.items.enemies.barnacle_crab.scale < 0.3 && D.items.enemies.blaze_leviathan.scale >= 0.9, 'a tiny crab and a huge leviathan');
 console.log('Far sea tests passed.');

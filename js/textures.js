@@ -769,73 +769,95 @@ function cutShape(ctx, path, fill, lift = 1) {
 }
 // ---- v0.22.4: twelve paper-cut sea and river mobs (all face right; the world flips them) ----
 export function makeSeaMobs(scene) {
-  const eye = (ctx, x, y, r = 2.4) => { ctx.fillStyle = '#fffbe8'; ctx.beginPath(); ctx.arc(x, y, r + 1, 0, 7); ctx.fill(); ctx.fillStyle = '#1a1a22'; ctx.beginPath(); ctx.arc(x + 0.6, y, r * 0.6, 0, 7); ctx.fill(); };
+  // v0.22.5.1: drawn at 2x and shown at half size for smooth edges, with a crisp darker outline per cutout piece
+  const cv = (key, w, h, fn) => canvas(scene, key, w * 2, h * 2, ctx => { ctx.scale(2, 2); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; fn(ctx); });
+  const dark = (hex, k) => { const n = parseInt(hex.slice(1), 16), f = c => Math.max(0, Math.round(c * (1 - k))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
+  const cut = (ctx, path, fill, lift = 1) => {
+    ctx.save(); ctx.translate(1.6 * lift, 2.6 * lift); ctx.fillStyle = 'rgba(8,24,40,.28)'; ctx.beginPath(); path(ctx); ctx.fill(); ctx.restore();
+    ctx.beginPath(); path(ctx); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = fill.startsWith('#') ? dark(fill, 0.5) : '#2a3a48'; ctx.stroke();
+  };
+  const scales = (ctx, path, cx, cy, rx, ry, col) => {   // rows of little overlapping arcs, clipped to the body shape
+    ctx.save(); ctx.beginPath(); path(ctx); ctx.clip(); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.globalAlpha = 0.55;
+    for (let r = -ry; r <= ry; r += 4.5) for (let x = cx - rx + ((Math.round(r / 4.5) % 2) ? 3 : 0); x < cx + rx; x += 6) { ctx.beginPath(); ctx.arc(x, cy + r, 3.2, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke(); }
+    ctx.restore();
+  };
+  const eye = (ctx, x, y, r = 2.4) => { ctx.fillStyle = '#fffbe8'; ctx.beginPath(); ctx.arc(x, y, r + 1, 0, 7); ctx.fill(); ctx.strokeStyle = '#1a1a22'; ctx.lineWidth = 0.8; ctx.stroke(); ctx.fillStyle = '#1a1a22'; ctx.beginPath(); ctx.arc(x + 0.6, y, r * 0.6, 0, 7); ctx.fill(); };
   const teeth = (ctx, x, y, n, s = 3) => { ctx.fillStyle = '#fffbe8'; for (let i = 0; i < n; i++) { ctx.beginPath(); ctx.moveTo(x + i * s * 1.6, y); ctx.lineTo(x + i * s * 1.6 + s, y + s * 1.6); ctx.lineTo(x + i * s * 1.6 + s * 2, y); ctx.fill(); } };
   const fish = (ctx, o) => {   // a generic cut-paper fish: tail, back fin, body, belly, eye
     const { body, belly, fin, tail, cx = 32, cy = 24, rx = 22, ry = 11 } = o; ctx.lineJoin = 'round';
-    cutShape(ctx, g => { g.moveTo(cx - rx + 2, cy); g.lineTo(cx - rx - 12, cy - ry); g.lineTo(cx - rx - 6, cy); g.lineTo(cx - rx - 12, cy + ry); g.closePath(); }, tail);
-    cutShape(ctx, g => { g.moveTo(cx - 8, cy - ry + 2); g.lineTo(cx, cy - ry - 11); g.lineTo(cx + 8, cy - ry + 2); g.closePath(); }, fin);
-    cutShape(ctx, g => { g.ellipse(cx, cy, rx, ry, 0, 0, 7); }, body);
-    cutShape(ctx, g => { g.ellipse(cx + 2, cy + ry * 0.4, rx * 0.8, ry * 0.5, 0, 0, 7); }, belly, 0.4);
+    cut(ctx, g => { g.moveTo(cx - rx + 2, cy); g.lineTo(cx - rx - 12, cy - ry); g.lineTo(cx - rx - 6, cy); g.lineTo(cx - rx - 12, cy + ry); g.closePath(); }, tail);
+    cut(ctx, g => { g.moveTo(cx - 8, cy - ry + 2); g.lineTo(cx, cy - ry - 11); g.lineTo(cx + 8, cy - ry + 2); g.closePath(); }, fin);
+    cut(ctx, g => { g.ellipse(cx, cy, rx, ry, 0, 0, 7); }, body);
+    scales(ctx, g => { g.ellipse(cx, cy, rx, ry, 0, 0, 7); }, cx, cy, rx, ry, o.scale || dark(body, 0.4));
+    cut(ctx, g => { g.ellipse(cx + 2, cy + ry * 0.4, rx * 0.8, ry * 0.5, 0, 0, 7); }, belly, 0.4);
     eye(ctx, cx + rx * 0.6, cy - ry * 0.25);
   };
-  canvas(scene, 'sm_cinder_shark', 72, 48, ctx => { fish(ctx, { body: '#4a4650', belly: '#c8c0b8', fin: '#2a2830', tail: '#2a2830', cx: 34, cy: 26, rx: 24, ry: 11 });
+  cv('sm_cinder_shark', 72, 48, ctx => { fish(ctx, { body: '#4a4650', belly: '#c8c0b8', fin: '#2a2830', tail: '#2a2830', cx: 34, cy: 26, rx: 24, ry: 11 });
     ctx.fillStyle = '#ff7a2a'; for (const [x, y] of [[20, 26], [28, 22], [36, 27], [44, 23]]) { ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill(); }   // glowing embers on the flank
     teeth(ctx, 48, 30, 3, 2.2); });
-  canvas(scene, 'sm_barnacle_crab', 64, 48, ctx => {
-    cutShape(ctx, g => { g.ellipse(32, 28, 20, 12, 0, 0, 7); }, '#8a6a58');
-    for (const sd of [-1, 1]) { for (let i = 0; i < 3; i++) cutShape(ctx, g => { g.moveTo(32 + sd * 12, 34); g.lineTo(32 + sd * (22 + i * 4), 42 + i * 1); g.lineTo(32 + sd * (24 + i * 4), 44); g.closePath(); }, '#6a4a3a', 0.4);
-      cutShape(ctx, g => { g.ellipse(32 + sd * 26, 14, 9, 7, 0, 0, 7); g.moveTo(32 + sd * 30, 10); g.lineTo(32 + sd * 38, 12); }, '#a05a42'); }
-    for (const [x, y, r] of [[22, 22, 3], [32, 18, 3.4], [42, 24, 3], [28, 30, 2.6], [38, 31, 2.8]]) { ctx.fillStyle = '#e8e0cc'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.beginPath(); ctx.arc(x, y, r * 0.4, 0, 7); ctx.fill(); }   // barnacles
-    eye(ctx, 26, 16, 2); eye(ctx, 38, 16, 2); });
-  canvas(scene, 'sm_razor_manta', 80, 48, ctx => {
-    cutShape(ctx, g => { g.moveTo(40, 12); g.bezierCurveTo(60, 8, 76, 18, 78, 24); g.bezierCurveTo(64, 28, 52, 34, 40, 36); g.bezierCurveTo(28, 34, 16, 28, 2, 24); g.bezierCurveTo(4, 18, 20, 8, 40, 12); g.closePath(); }, '#3a3a52');
-    cutShape(ctx, g => { g.moveTo(40, 20); g.lineTo(40, 40); g.lineTo(44, 44); g.lineTo(36, 44); g.closePath(); }, '#c8c8d8', 0.4);
-    cutShape(ctx, g => { g.moveTo(56, 14); g.lineTo(62, 4); g.lineTo(64, 16); g.closePath(); }, '#8a8aa8', 0.5);
+  cv('sm_barnacle_crab', 64, 48, ctx => {   // very crabby: raised open claws, eye stalks, an angry brow, jointed legs, a barnacled shell
+    ctx.strokeStyle = '#5a3a2e'; ctx.lineWidth = 2.4;
+    for (const sd of [-1, 1]) for (const [dx, dy] of [[10, 4], [14, 9], [16, 15]]) { ctx.beginPath(); ctx.moveTo(32 + sd * 10, 32 + dy * 0.3); ctx.lineTo(32 + sd * (dx + 8), 36 + dy * 0.6); ctx.lineTo(32 + sd * (dx + 12), 45); ctx.stroke(); }   // three jointed legs a side
+    for (const sd of [-1, 1]) {
+      ctx.strokeStyle = dark('#a05a42', 0.5); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(32 + sd * 14, 28); ctx.lineTo(32 + sd * 22, 17); ctx.stroke();
+      ctx.strokeStyle = '#a05a42'; ctx.lineWidth = 3.6; ctx.beginPath(); ctx.moveTo(32 + sd * 14, 28); ctx.lineTo(32 + sd * 22, 17); ctx.stroke();   // the arm
+      for (const k of [-1, 1]) cut(ctx, g => { g.ellipse(32 + sd * 24 + k * sd * 4.2, 8, 4.6, 9, sd * k * 0.4, 0, 7); }, k < 0 ? '#c8704e' : '#a85a40');   // two open pincers
+    }
+    cut(ctx, g => { g.ellipse(32, 31, 20, 11.5, 0, 0, 7); }, '#c0623e');
+    cut(ctx, g => { g.ellipse(32, 34, 15, 6, 0, 0, 7); }, '#e8a070', 0.4);
+    for (const [x, y, r] of [[22, 27, 2.8], [30, 24, 3.2], [40, 28, 2.8], [34, 33, 2.4], [26, 34, 2.2]]) { ctx.fillStyle = '#ece4d0'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.strokeStyle = '#8a7a60'; ctx.lineWidth = 0.7; ctx.stroke(); }   // barnacles
+    ctx.strokeStyle = '#7a3a2a'; ctx.lineWidth = 2.2; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(32 + sd * 4, 24); ctx.lineTo(32 + sd * 5, 17); ctx.stroke(); }   // eye stalks
+    eye(ctx, 28, 15, 2.6); eye(ctx, 36, 15, 2.6);
+    ctx.strokeStyle = '#2a1410'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(24, 11); ctx.lineTo(31, 14); ctx.moveTo(40, 11); ctx.lineTo(33, 14); ctx.stroke();   // the angry brow
+    ctx.beginPath(); ctx.moveTo(28, 38); ctx.quadraticCurveTo(32, 35, 36, 38); ctx.stroke(); });
+  cv('sm_razor_manta', 80, 48, ctx => {
+    cut(ctx, g => { g.moveTo(40, 12); g.bezierCurveTo(60, 8, 76, 18, 78, 24); g.bezierCurveTo(64, 28, 52, 34, 40, 36); g.bezierCurveTo(28, 34, 16, 28, 2, 24); g.bezierCurveTo(4, 18, 20, 8, 40, 12); g.closePath(); }, '#3a3a52');
+    cut(ctx, g => { g.moveTo(40, 20); g.lineTo(40, 40); g.lineTo(44, 44); g.lineTo(36, 44); g.closePath(); }, '#c8c8d8', 0.4);
+    cut(ctx, g => { g.moveTo(56, 14); g.lineTo(62, 4); g.lineTo(64, 16); g.closePath(); }, '#8a8aa8', 0.5);
     ctx.strokeStyle = '#e8e8f4'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(10, 24); ctx.lineTo(30, 22); ctx.moveTo(70, 24); ctx.lineTo(50, 22); ctx.stroke();   // razor edges
     eye(ctx, 56, 20, 2); eye(ctx, 62, 22, 2); });
-  canvas(scene, 'sm_viper_skiff', 72, 52, ctx => {
-    cutShape(ctx, g => { g.moveTo(6, 34); g.lineTo(66, 34); g.lineTo(58, 46); g.lineTo(14, 46); g.closePath(); }, '#6a4a2a');
+  cv('sm_viper_skiff', 72, 52, ctx => {
+    cut(ctx, g => { g.moveTo(6, 34); g.lineTo(66, 34); g.lineTo(58, 46); g.lineTo(14, 46); g.closePath(); }, '#6a4a2a');
     ctx.strokeStyle = '#4aa04a'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(16, 36); ctx.bezierCurveTo(24, 14, 36, 40, 44, 22); ctx.bezierCurveTo(50, 10, 60, 22, 56, 12); ctx.stroke();
     ctx.strokeStyle = '#8ad88a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(16, 35); ctx.bezierCurveTo(24, 13, 36, 39, 44, 21); ctx.stroke();
-    cutShape(ctx, g => { g.ellipse(56, 12, 8, 6, 0, 0, 7); }, '#4aa04a'); eye(ctx, 58, 10, 1.8); ctx.fillStyle = '#d02a2a'; ctx.fillRect(62, 13, 8, 1.6); });
-  canvas(scene, 'sm_fog_siren', 56, 64, ctx => {
+    cut(ctx, g => { g.ellipse(56, 12, 8, 6, 0, 0, 7); }, '#4aa04a'); eye(ctx, 58, 10, 1.8); ctx.fillStyle = '#d02a2a'; ctx.fillRect(62, 13, 8, 1.6); });
+  cv('sm_fog_siren', 56, 64, ctx => {
     for (const [x, y, r] of [[12, 50, 12], [28, 56, 14], [44, 50, 11]]) { ctx.fillStyle = 'rgba(220,235,240,.55)'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }   // fog bank
-    cutShape(ctx, g => { g.moveTo(22, 34); g.lineTo(34, 34); g.lineTo(32, 50); g.lineTo(42, 58); g.lineTo(28, 54); g.lineTo(14, 58); g.lineTo(24, 50); g.closePath(); }, '#5a8a9a');
-    cutShape(ctx, g => { g.rect(23, 20, 10, 15); }, '#d8c0a8');
-    cutShape(ctx, g => { g.ellipse(28, 14, 8, 9, 0, 0, 7); g.rect(18, 12, 4, 20); g.rect(34, 12, 4, 20); }, '#a8c0d0');
+    cut(ctx, g => { g.moveTo(22, 34); g.lineTo(34, 34); g.lineTo(32, 50); g.lineTo(42, 58); g.lineTo(28, 54); g.lineTo(14, 58); g.lineTo(24, 50); g.closePath(); }, '#5a8a9a');
+    cut(ctx, g => { g.rect(23, 20, 10, 15); }, '#d8c0a8');
+    cut(ctx, g => { g.ellipse(28, 14, 8, 9, 0, 0, 7); g.rect(18, 12, 4, 20); g.rect(34, 12, 4, 20); }, '#a8c0d0');
     eye(ctx, 25, 14, 1.6); eye(ctx, 31, 14, 1.6); ctx.fillStyle = '#a04a5a'; ctx.fillRect(26, 19, 4, 2); });
-  canvas(scene, 'sm_spark_piranha', 56, 40, ctx => { fish(ctx, { body: '#3a7a8a', belly: '#e8d890', fin: '#ffe040', tail: '#ffe040', cx: 28, cy: 22, rx: 17, ry: 12 });
+  cv('sm_spark_piranha', 56, 40, ctx => { fish(ctx, { body: '#3a7a8a', belly: '#e8d890', fin: '#ffe040', tail: '#ffe040', cx: 28, cy: 22, rx: 17, ry: 12 });
     ctx.strokeStyle = '#fff070'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(10, 8); ctx.lineTo(16, 14); ctx.lineTo(12, 16); ctx.lineTo(20, 22); ctx.moveTo(40, 6); ctx.lineTo(36, 12); ctx.lineTo(42, 14); ctx.stroke();   // sparks
     teeth(ctx, 36, 25, 3, 2); });
-  canvas(scene, 'sm_blaze_leviathan', 112, 80, ctx => {
-    cutShape(ctx, g => { g.moveTo(4, 70); g.bezierCurveTo(10, 30, 40, 66, 52, 38); g.bezierCurveTo(60, 14, 84, 14, 90, 26); g.lineTo(88, 44); g.bezierCurveTo(70, 40, 66, 58, 52, 72); g.bezierCurveTo(36, 80, 14, 78, 4, 70); g.closePath(); }, '#8a2a22');
-    cutShape(ctx, g => { g.moveTo(52, 72); g.bezierCurveTo(66, 58, 70, 44, 88, 44); g.lineTo(84, 52); g.bezierCurveTo(70, 56, 64, 70, 52, 76); g.closePath(); }, '#e8a050', 0.4);
-    cutShape(ctx, g => { g.ellipse(92, 30, 16, 13, 0, 0, 7); }, '#a83a2a');
+  cv('sm_blaze_leviathan', 112, 80, ctx => {
+    cut(ctx, g => { g.moveTo(4, 70); g.bezierCurveTo(10, 30, 40, 66, 52, 38); g.bezierCurveTo(60, 14, 84, 14, 90, 26); g.lineTo(88, 44); g.bezierCurveTo(70, 40, 66, 58, 52, 72); g.bezierCurveTo(36, 80, 14, 78, 4, 70); g.closePath(); }, '#8a2a22');
+    cut(ctx, g => { g.moveTo(52, 72); g.bezierCurveTo(66, 58, 70, 44, 88, 44); g.lineTo(84, 52); g.bezierCurveTo(70, 56, 64, 70, 52, 76); g.closePath(); }, '#e8a050', 0.4);
+    cut(ctx, g => { g.ellipse(92, 30, 16, 13, 0, 0, 7); }, '#a83a2a');
     ctx.fillStyle = '#ffb030'; ctx.beginPath(); ctx.moveTo(100, 34); ctx.lineTo(112, 28); ctx.lineTo(106, 36); ctx.lineTo(112, 44); ctx.lineTo(100, 40); ctx.fill(); ctx.fillStyle = '#ffe070'; ctx.beginPath(); ctx.moveTo(100, 35); ctx.lineTo(108, 33); ctx.lineTo(102, 39); ctx.fill();   // the blazing maw
-    eye(ctx, 90, 24, 2.6); for (const x of [26, 44, 66]) cutShape(ctx, g => { g.moveTo(x, 44); g.lineTo(x + 5, 30); g.lineTo(x + 10, 44); g.closePath(); }, '#c8482a', 0.4); });
-  canvas(scene, 'sm_vault_guardian', 88, 72, ctx => {
-    cutShape(ctx, g => { g.moveTo(14, 66); g.lineTo(14, 34); g.quadraticCurveTo(44, 10, 74, 34); g.lineTo(74, 66); g.closePath(); }, '#5a4a3a');
-    cutShape(ctx, g => { g.moveTo(20, 40); g.quadraticCurveTo(44, 20, 68, 40); g.lineTo(68, 48); g.lineTo(20, 48); g.closePath(); }, '#7a6048', 0.5);
+    eye(ctx, 90, 24, 2.6); for (const x of [26, 44, 66]) cut(ctx, g => { g.moveTo(x, 44); g.lineTo(x + 5, 30); g.lineTo(x + 10, 44); g.closePath(); }, '#c8482a', 0.4); });
+  cv('sm_vault_guardian', 88, 72, ctx => {
+    cut(ctx, g => { g.moveTo(14, 66); g.lineTo(14, 34); g.quadraticCurveTo(44, 10, 74, 34); g.lineTo(74, 66); g.closePath(); }, '#5a4a3a');
+    cut(ctx, g => { g.moveTo(20, 40); g.quadraticCurveTo(44, 20, 68, 40); g.lineTo(68, 48); g.lineTo(20, 48); g.closePath(); }, '#7a6048', 0.5);
     ctx.fillStyle = '#d9a933'; ctx.fillRect(14, 48, 60, 4); ctx.fillRect(40, 44, 8, 12); ctx.fillStyle = '#fff0a0'; ctx.fillRect(42, 47, 4, 5);   // iron band and the lock
     for (const [x, y] of [[26, 58], [44, 60], [62, 58]]) { ctx.fillStyle = '#e8c24a'; ctx.beginPath(); ctx.arc(x, y, 3.4, 0, 7); ctx.fill(); }   // spilled coins
-    for (const sd of [-1, 1]) cutShape(ctx, g => { g.moveTo(44 + sd * 28, 42); g.lineTo(44 + sd * 44, 52); g.lineTo(44 + sd * 38, 60); g.lineTo(44 + sd * 26, 54); g.closePath(); }, '#8a8a92', 0.5);
+    for (const sd of [-1, 1]) cut(ctx, g => { g.moveTo(44 + sd * 28, 42); g.lineTo(44 + sd * 44, 52); g.lineTo(44 + sd * 38, 60); g.lineTo(44 + sd * 26, 54); g.closePath(); }, '#8a8a92', 0.5);
     ctx.fillStyle = '#7ad8c0'; ctx.beginPath(); ctx.arc(34, 38, 3.4, 0, 7); ctx.arc(54, 38, 3.4, 0, 7); ctx.fill(); });
-  canvas(scene, 'sm_blood_sawfish', 84, 44, ctx => { fish(ctx, { body: '#7a3a3a', belly: '#d8b8a0', fin: '#4a1a1a', tail: '#4a1a1a', cx: 32, cy: 24, rx: 20, ry: 10 });
-    cutShape(ctx, g => { g.moveTo(50, 22); g.lineTo(82, 24); g.lineTo(50, 28); g.closePath(); }, '#e8e0d0', 0.5);
+  cv('sm_blood_sawfish', 84, 44, ctx => { fish(ctx, { body: '#7a3a3a', belly: '#d8b8a0', fin: '#4a1a1a', tail: '#4a1a1a', cx: 32, cy: 24, rx: 20, ry: 10 });
+    cut(ctx, g => { g.moveTo(50, 22); g.lineTo(82, 24); g.lineTo(50, 28); g.closePath(); }, '#e8e0d0', 0.5);
     ctx.fillStyle = '#e8e0d0'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(56 + i * 4, 24); ctx.lineTo(58 + i * 4, 19); ctx.lineTo(60 + i * 4, 24); ctx.fill(); ctx.beginPath(); ctx.moveTo(56 + i * 4, 26); ctx.lineTo(58 + i * 4, 31); ctx.lineTo(60 + i * 4, 26); ctx.fill(); } });
-  canvas(scene, 'sm_prism_swordfish', 88, 44, ctx => { fish(ctx, { body: '#6a9ad8', belly: '#e8f0ff', fin: '#c868d8', tail: '#e89a48', cx: 34, cy: 24, rx: 22, ry: 9 });
-    cutShape(ctx, g => { g.moveTo(54, 22); g.lineTo(86, 24); g.lineTo(54, 26); g.closePath(); }, '#e8f4ff', 0.4);
+  cv('sm_prism_swordfish', 88, 44, ctx => { fish(ctx, { body: '#6a9ad8', belly: '#e8f0ff', fin: '#c868d8', tail: '#e89a48', cx: 34, cy: 24, rx: 22, ry: 9 });
+    cut(ctx, g => { g.moveTo(54, 22); g.lineTo(86, 24); g.lineTo(54, 26); g.closePath(); }, '#e8f4ff', 0.4);
     for (const [x, c] of [[22, '#e86a8a'], [30, '#f0c84a'], [38, '#6ad8a0']]) { ctx.fillStyle = c; ctx.globalAlpha = 0.55; ctx.fillRect(x, 16, 6, 16); ctx.globalAlpha = 1; } });
-  canvas(scene, 'sm_scythe_thresher', 88, 48, ctx => {
-    cutShape(ctx, g => { g.moveTo(26, 26); g.bezierCurveTo(14, 20, 6, 8, 12, 2); g.bezierCurveTo(16, 14, 26, 18, 38, 20); g.closePath(); }, '#8aa0b0', 0.5);
-    cutShape(ctx, g => { g.ellipse(48, 28, 20, 10, 0, 0, 7); }, '#5a6a7a'); cutShape(ctx, g => { g.ellipse(50, 31, 15, 5, 0, 0, 7); }, '#d8dce0', 0.4);
-    cutShape(ctx, g => { g.moveTo(44, 19); g.lineTo(50, 8); g.lineTo(56, 19); g.closePath(); }, '#3a4654', 0.5); eye(ctx, 60, 25, 2.4);
+  cv('sm_scythe_thresher', 88, 48, ctx => {
+    cut(ctx, g => { g.moveTo(26, 26); g.bezierCurveTo(14, 20, 6, 8, 12, 2); g.bezierCurveTo(16, 14, 26, 18, 38, 20); g.closePath(); }, '#8aa0b0', 0.5);
+    cut(ctx, g => { g.ellipse(48, 28, 20, 10, 0, 0, 7); }, '#5a6a7a'); cut(ctx, g => { g.ellipse(50, 31, 15, 5, 0, 0, 7); }, '#d8dce0', 0.4);
+    cut(ctx, g => { g.moveTo(44, 19); g.lineTo(50, 8); g.lineTo(56, 19); g.closePath(); }, '#3a4654', 0.5); eye(ctx, 60, 25, 2.4);
     ctx.strokeStyle = '#e0e8f0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(14, 4); ctx.quadraticCurveTo(24, 16, 34, 20); ctx.stroke(); });
-  canvas(scene, 'sm_swamp_gator', 88, 40, ctx => {
-    cutShape(ctx, g => { g.moveTo(2, 22); g.lineTo(26, 16); g.lineTo(26, 28); g.closePath(); }, '#4a5a2a');
-    cutShape(ctx, g => { g.moveTo(18, 14); g.lineTo(60, 12); g.lineTo(84, 18); g.lineTo(84, 26); g.lineTo(60, 28); g.lineTo(18, 28); g.closePath(); }, '#5a6a32');
-    cutShape(ctx, g => { g.moveTo(60, 24); g.lineTo(84, 24); g.lineTo(84, 28); g.lineTo(60, 30); g.closePath(); }, '#d8d098', 0.4);
+  cv('sm_swamp_gator', 88, 40, ctx => {
+    cut(ctx, g => { g.moveTo(2, 22); g.lineTo(26, 16); g.lineTo(26, 28); g.closePath(); }, '#4a5a2a');
+    cut(ctx, g => { g.moveTo(18, 14); g.lineTo(60, 12); g.lineTo(84, 18); g.lineTo(84, 26); g.lineTo(60, 28); g.lineTo(18, 28); g.closePath(); }, '#5a6a32');
+    cut(ctx, g => { g.moveTo(60, 24); g.lineTo(84, 24); g.lineTo(84, 28); g.lineTo(60, 30); g.closePath(); }, '#d8d098', 0.4);
     ctx.fillStyle = '#3a4a1e'; for (let x = 22; x < 56; x += 7) { ctx.beginPath(); ctx.moveTo(x, 13); ctx.lineTo(x + 3, 7); ctx.lineTo(x + 6, 13); ctx.fill(); }
     eye(ctx, 62, 14, 2.4); teeth(ctx, 66, 26, 4, 1.8); ctx.fillStyle = 'rgba(90,130,60,.5)'; ctx.fillRect(0, 30, 88, 4); });
 }

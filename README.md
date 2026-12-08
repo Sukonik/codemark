@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.22.5.1 Clean Cutouts** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.22.5.1/) · [guide](#clean-cutouts-v02251)) 2026-12-08. Clean cutouts: crisp borders, scaled fish, a very crabby crab, and sea mobs in different sizes.
+
 **v0.22.5 Sea Refinements** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.22.5/) · [guide](#sea-refinements-v0225)) 2026-12-08. Sea refinements: cleaner boat wording, perks in every boat list, far-sea tip.
 
 **v0.22.4 The Far Sea** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.22.4/) · [guide](#the-far-sea-v0224)) 2026-12-08. The Far Sea: six uninhabited islands with unique build sites, and twelve paper-cut sea mobs.
@@ -217,7 +219,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.22.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.22.5.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.22.5.1** Clean Cutouts | 2026-12-08 | Clean cutouts: crisp borders, fish scales, crabby crab, varied mob sizes. | [Play](https://sukonik.github.io/codemark/versions/v0.22.5.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.22.5.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.22.5** Sea Refinements | 2026-12-08 | Sea refinements: boat naming fixes, perks everywhere, bestiary links, far-sea tip. | [Play](https://sukonik.github.io/codemark/versions/v0.22.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.22.5/m/) | [source](https://github.com/Sukonik/codemark/commit/af68ee7) |
 | **v0.22.4** The Far Sea | 2026-12-08 | The Far Sea: 60 columns of new sea, 6 uninhabited islands, unique build sites, 12 paper-cut water mobs. | [Play](https://sukonik.github.io/codemark/versions/v0.22.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.22.4/m/) | [source](https://github.com/Sukonik/codemark/commit/194ffc9) |
 | **v0.22.3** Porto Arsenale | 2026-12-08 | Porto Arsenale: shipwright island, canals and a Roman forum, 12 unique pirate ships. | [Play](https://sukonik.github.io/codemark/versions/v0.22.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.22.3/m/) | [source](https://github.com/Sukonik/codemark/commit/6101051) |
@@ -908,6 +911,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Clean Cutouts (v0.22.5.1)
+
+Nothing new to find. Look at the sea mobs again: the crab is small and angry, the fish have scales, and the Leviathan is far bigger than the rest.
+
 ## Sea Refinements (v0.22.5)
 
 Nothing new to find; this release tidies the sea updates. Open any boat list to see each ship's perk, and check the Bestiary to see which pirate ship each sea mob follows.
@@ -1509,7 +1516,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.22.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.22.5.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
