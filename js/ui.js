@@ -739,8 +739,10 @@ export function refreshHint() { const k = $('keyhint'); if (k && G.S) k.textCont
 export function eatItem(id) {
   const it = G.item(id), S = G.S;
   if (!it?.use || !(S.inv[it.id] > 0)) return false;
-  if (it.use.heal && !it.use.meal && S.hp >= S.maxHp) { toast('You are already at full health.'); return false; }
+  const thirsty = it.use.water && G.inReach(Math.floor(S.pos.x / 32), Math.floor(S.pos.y / 32)) ? Math.max(0, G.waterCap() - (S.reach?.water ?? 60)) : 0;   // v0.24.1: coconuts and baobab pulp count as a drink in the desert
+  if (it.use.heal && !it.use.meal && S.hp >= S.maxHp && !thirsty) { toast('You are already at full health.'); return false; }
   G.take(it.id, 1);
+  if (thirsty) S.reach.water = Math.min(G.waterCap(), S.reach.water + it.use.water);
   if (it.use.heal) S.hp = Math.min(S.maxHp, S.hp + it.use.heal);
   const m = it.use.meal && G.startMeal(it.use.meal), bonus = m ? ` · ${G.MEAL_LABEL[m.kind]} (${it.use.meal.minutes} min)` : '';
   toast(it.use.heal ? `${it.name}: +${it.use.heal} health${bonus}` : `${it.name}${bonus}`, 'good'); refreshHud(); if (!$('sheet').hidden) renderSheet();

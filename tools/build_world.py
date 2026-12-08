@@ -1170,6 +1170,55 @@ world = {
           for m in [next(c[4] for c in caves5 if c[0] == cv)]],
     ],
 }
+# ---- v0.24.1 More Trees and Plants: re-skin the plain tree tiles by region (data/trees.json says which tree grows where)
+import random as _r, string as _s
+_TR = json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "trees.json").read_text())
+_tid = {t["id"]: t for t in _TR["trees"]}
+_used = set(ch for row in g for ch in row) | set(ch for row in north for ch in row)
+_pool = [c for c in _s.ascii_letters + _s.digits if c not in _used] + [chr(c) for c in range(0x3b1, 0x3ca) if chr(c) not in _used]
+_chmap = {}                                           # (tree id, ground) -> map character; ground 0 grass, 8 sand, 9 jungle floor
+_GROUND = {"T": 0, ".": 0, "n": 8, "J": 9}
+_BASE = {("tree", 0): "T", ("jtree", 9): "J"}
+def _tc(tid, gr):
+    k = (tid, gr)
+    if k in _BASE: return _BASE[k]
+    if k not in _chmap: _chmap[k] = _pool.pop(0)
+    return _chmap[k]
+_rng = _r.Random(2401)
+def _pick(mix): return _rng.choices(list(mix), weights=list(mix.values()))[0]
+_pl = {p["id"]: p["rect"] for p in world["places"]}
+NN = len(north)
+def _cell(x, y): return north[y + NN][x] if y < 0 else g[y][x]
+def _set(x, y, ch):
+    if y < 0: north[y + NN][x] = ch
+    else: g[y][x] = ch
+def _in(pid, x, y): r = _pl.get(pid); return bool(r) and r[0] <= x <= r[2] and r[1] <= y <= r[3]
+for y in range(-NN, len(g)):
+    for x in range(W):
+        c = _cell(x, y)
+        if c not in ("T", "J"): continue
+        for b in _TR["biomes"]:
+            if b["tile"] == c and (not b["places"] or any(_in(pid, x, y) for pid in b["places"])):
+                _set(x, y, _tc(_pick(b["mix"]), 8 if b["id"] in ("oasis", "arid") else _GROUND[c])); break
+_busy = [(b["x"] - 1, b["y"] - 1, b["x"] + b["w"], b["y"] + b["h"]) for b in buildings]
+_busy += [(b["door"][0] - 5, b["door"][1] - 1, b["door"][0] + 5, b["door"][1] + 6) for b in buildings if b.get("door")]   # keep every doorstep and base yard clear
+_npcs = json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "npcs.json").read_text())["npcs"]
+_pts = [(n["x"], n["y"]) for n in _npcs if "x" in n and "y" in n] + [tuple(f) for f in world["fires"]] + [tuple(l) for l in world["lamps"]] + [(c["x"], c["y"]) for c in world["chests"]] + [(c["x"], c["y"]) for c in world["caches"]]
+for gr in _TR["groves"]:
+    r = _pl[gr["place"]]; on = gr["on"]; want = gr["n"]; tries = 0; planted = []
+    while len(planted) < want and tries < 4000:
+        tries += 1
+        x = _rng.randint(r[0] + 2, r[2] - 2); y = _rng.randint(r[1] + 2, r[3] - 2)
+        if _cell(x, y) != on or any(_cell(x + dx, y + dy) not in (on, ".", "~") for dx in (-1, 0, 1) for dy in (-1, 0, 1)): continue
+        if any(bx0 <= x <= bx1 and by0 <= y <= by1 for bx0, by0, bx1, by1 in _busy): continue
+        if any(abs(px - x) < 2 and abs(py - y) < 2 for px, py in _pts + planted): continue
+        if gr["place"] == "barren_reach" and abs(y - 470.5) < 4: continue
+        _set(x, y, _tc(_pick(gr["mix"]), _GROUND[on])); planted.append((x, y))
+    print("grove", gr["place"], len(planted), "of", want)
+world["rows"] = ["".join(r) for r in g]
+world["north"]["rows"] = ["".join(r) for r in north]
+world["treeChars"] = {c: [t, gr] for (t, gr), c in _chmap.items()}
+print("trees: re-skinned,", len(_chmap), "tree/ground characters")
 out = pathlib.Path(__file__).resolve().parent.parent / "data" / "world.json"
 out.write_text(json.dumps(world, indent=1))
 print("wrote", out)

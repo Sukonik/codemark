@@ -15,6 +15,11 @@ const listeners = new Set();
 export function setData(d) {
   D = d;
   for (const c of D.crops?.crops || []) if (!D.items.items.some(i => i.id === c.id)) D.items.items.push({ id: c.id, name: c.name, value: c.value, color: c.color, icon: c.icon, cat: c.group, ...(c.heal ? { use: { heal: c.heal, label: 'Eat' } } : {}) });   // v0.12.7: every crop is also an item
+  for (const it of D.trees?.items || []) if (!D.items.items.some(i => i.id === it.id)) D.items.items.push(it);   // v0.24.1: tree fruits and crafting items
+  for (const [ch, [tid]] of Object.entries(D.world?.treeChars || {})) {                                     // one resource per map character (a tree can stand on grass, sand or jungle floor)
+    const t = D.trees?.trees?.find(x => x.id === tid); if (!t) continue;
+    D.items.resources[ch] = { id: tid, tex: 'tree_' + tid, label: t.label, skill: 'woodcutting', item: t.item, xp: t.xp, respawn: t.respawn, chance: t.chance, drops: t.drops, tree: true };
+  }
   dirty();
 }
 export function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }

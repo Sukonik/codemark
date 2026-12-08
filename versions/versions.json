@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.24.1",
+   "name": "More Trees and Plants",
+   "date": "2026-12-08",
+   "commit": "pending",
+   "summary": "32 regional trees from the tundra to the Caribbean. Every tree gives wood plus its own fruit or crafting items, and the map now looks different region by region.",
+   "highlights": [
+    "32 tree kinds in data/trees.json: tundra birch and cloudberry, boreal spruce and larch, maples and hinoki, oaks and sakura, desert quiver, Joshua and date palms, savanna baobab and acacia, and Caribbean coconut, mango, nutmeg, cacao, kapok and banana",
+    "Each tree drops logs (banana plants drop plant fiber) and its own items, such as figs, dates, cacao pods, nutmeg and mace, gum arabic and maple sap",
+    "Coconuts and baobab pulp refill your water in the Barren Reach",
+    "Island beaches, the oasis and the desert get their own groves; Teahaven gets sakura",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "desktop-brisa.jpg",
+    "desktop-reach.jpg",
+    "desktop-fells.jpg",
+    "desktop-downs.jpg",
+    "desktop-gloom.jpg",
+    "desktop-sunscar.jpg",
+    "phone-brisa.jpg",
+    "phone-fells.jpg"
+   ]
+  },
+  {
    "version": "v0.24",
    "name": "The Barren Reach",
    "date": "2026-12-08",
