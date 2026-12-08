@@ -49,6 +49,15 @@
    "shops": [
     "th_sakagura"
    ]
+  },
+  "glassworks": {
+   "name": "Glass Furnace",
+   "skill": "glassblowing",
+   "verb": "Blown",
+   "blurb": "A furnace the size of a cart and a glassblower who will let you take a turn on the pipe.",
+   "shops": [
+    "br_glassworks"
+   ]
   }
  },
  "recipes": [
@@ -630,6 +639,92 @@
     "alexs_reserve": 1
    },
    "xp": 50
+  },
+  {
+   "id": "r_glass_beads",
+   "station": "glassworks",
+   "name": "Glass beads",
+   "level": 1,
+   "needs": {
+    "dune_glass": 1
+   },
+   "makes": {
+    "glass_beads": 3
+   },
+   "xp": 12
+  },
+  {
+   "id": "r_glass_flask",
+   "station": "glassworks",
+   "name": "Glass flask",
+   "level": 2,
+   "needs": {
+    "dune_glass": 1,
+    "yucca_fibers": 1
+   },
+   "makes": {
+    "glass_flask": 1
+   },
+   "xp": 18
+  },
+  {
+   "id": "r_sun_lantern",
+   "station": "glassworks",
+   "name": "Sun lantern",
+   "level": 3,
+   "needs": {
+    "dune_glass": 2,
+    "bark_tubes": 1,
+    "seed_pods": 1
+   },
+   "makes": {
+    "sun_lantern": 1
+   },
+   "xp": 26
+  },
+  {
+   "id": "r_glass_fox",
+   "station": "glassworks",
+   "name": "Glass fox",
+   "level": 4,
+   "needs": {
+    "dune_glass": 3,
+    "dates": 1
+   },
+   "makes": {
+    "glass_fox": 1
+   },
+   "xp": 34
+  },
+  {
+   "id": "r_wind_chime",
+   "station": "glassworks",
+   "name": "Wind chime",
+   "level": 5,
+   "needs": {
+    "dune_glass": 3,
+    "bark_tubes": 1,
+    "yucca_fibers": 1
+   },
+   "makes": {
+    "wind_chime": 1
+   },
+   "xp": 44
+  },
+  {
+   "id": "r_sunstone_lens",
+   "station": "glassworks",
+   "name": "Sunstone lens",
+   "level": 6,
+   "needs": {
+    "dune_glass": 4,
+    "gum_arabic": 2,
+    "nutmeg": 1
+   },
+   "makes": {
+    "sunstone_lens": 1
+   },
+   "xp": 60
   }
  ]
 }

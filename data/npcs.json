@@ -6181,7 +6181,45 @@
     "honey",
     "bread"
    ],
-   "tags": "original fantasy RPG Barren Reach character"
+   "tags": "original fantasy RPG Barren Reach character",
+   "stages": [
+    {
+     "unless": [
+      "glassTaught"
+     ],
+     "set": [
+      "glassTaught"
+     ],
+     "toast": "Rosa will teach you the pipe",
+     "log": "Rosa Lindqvist taught House {house} to blow glass",
+     "lines": [
+      "You want to learn? Good. Buy dune glass from my shelf, give me a coin for the furnace, and take the pipe. Beads first. Everyone starts with beads.",
+      "Flasks come next, then lanterns. A flask keeps your water cooler, so the desert takes less from you. Carry one and you hold thirty more.",
+      "The finest piece is a sunstone lens. It needs gum and spice from far places. Ask the caravan."
+     ]
+    },
+    {
+     "if": [
+      "glassTaught"
+     ],
+     "unless": [
+      "glassMaster"
+     ],
+     "minSkill": {
+      "glassblowing": 6
+     },
+     "set": [
+      "glassMaster"
+     ],
+     "gold": 250,
+     "toast": "Rosa calls you a glassblower. +250 gold",
+     "log": "House {house} became a master glassblower",
+     "lines": [
+      "That lens is clear all the way through. I could not have done better, and I will deny saying so.",
+      "Take this. It is the first commission I ever sold, and the coin has been waiting for someone worth giving it to."
+     ]
+    }
+   ]
   },
   {
    "id": "darius_kane",
