@@ -591,7 +591,7 @@ function renderFollowers() {
   const st = S.followers.settings || {}, opt = (list, cur, k) => list.map(o => `<button class="${o.id === cur ? 'primary' : 'ghost'}" data-fs="${k}" data-v="${o.id}" aria-pressed="${o.id === cur}">${esc(o.name)}</button>`).join('');
   const settings = `<h3 class="section">Follower settings</h3><div class="r-card fcard"><b>How far behind you</b><div class="btns">${opt(F.distances, st.distance, 'distance')}</div><small>${esc((F.distances.find(d => d.id === st.distance) || {}).text || '')}</small>
     <p><b>How much they talk</b></p><div class="btns">${opt(F.talkModes, st.talk, 'talk')}</div><small>${esc((F.talkModes.find(d => d.id === st.talk) || {}).text || '')}</small></div>`;
-  return `<p><b>Followers ${party.length}/${G.followerCap()}</b>. Join them one at a time. Tova, Kaia and Odessa fight; Calla heals; Orrin and Ines advise. The two researchers do not travel together. Nobody here can die. People you freed who rise to Follower or Thane join this list (Menu > People > Staff). Press F any time.</p>
+  return `<p><b>Followers ${party.length}/${G.followerCap()}</b>. Join them one at a time. Fighters fight, medics heal and advisers give tips (Voltgard now has Bastian Krol, Magda Voss, Ilse Werner and Ingrid Falk). The two researchers do not travel together. Nobody here can die. People you freed who rise to Follower or Thane join this list (Menu > People > Staff). Press F any time.</p>
     <p class="note">${esc(G.S.followers.bonus?.percent && G.bonusPercent() ? `Today's morning bonus: +${G.bonusPercent()}% XP.` : 'Sleep at an inn or your Hall with a bonded follower for a morning XP bonus (up to 20%).')}</p>
     ${settings}<h3 class="section">Your followers</h3><ul class="list fcards">${cards}</ul>`;
 }

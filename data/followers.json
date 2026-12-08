@@ -1398,7 +1398,7 @@
    "id": "vera_lindt",
    "role": "advice",
    "guild": "sparkwands",
-   "guildNudge": "Join the Spark Wands at the Arcanum annex in Lyceria, and I will duel beside you. Dues and a fast hand.",
+   "guildNudge": "Join the Spark Wands at the main hall in Voltgard (or the Arcanum annex in Lyceria), and I will duel beside you. Dues and a fast hand.",
    "roleLabel": "Spark Wands duelist, duel advice",
    "join": "Fast hands, fast thoughts. Try to keep up.",
    "advice": [
@@ -1449,6 +1449,226 @@
      ],
      "romance": [
       "If I go quiet, I am smiling at the floor."
+     ]
+    }
+   }
+  },
+  {
+   "id": "bastian_krol",
+   "role": "combat",
+   "roleLabel": "Lightguard knight, lightning blade",
+   "weapon": "sword",
+   "hit": 4,
+   "everyMs": 1200,
+   "join": "A clean line and a straight blade. Lead on, I will keep the edge honest.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "voltgard",
+     "text": "Every street in Voltgard is lit for a reason. Walk where the lamps are and the Lightguard has already walked it for you."
+    }
+   ],
+   "buffName": "Volt Slash",
+   "buffText": "a lightning-charged blade at your side: he strikes clean and fast",
+   "talk": {
+    "join": [
+     "Precision first. Speed is what precision looks like from outside.",
+     "The blade bites when it is happy. Mostly it is happy.",
+     "I have never lost a duel on a technicality. I have lost two to bad weather.",
+     "A knight reports what he sees. A good knight also reports what he does not.",
+     "Do not hold the sword like a torch. It is not a lamp.",
+     "The Lightguard drills at dawn. I drill at dawn and again at noon, because I am a show-off.",
+     "Voltgard claims no crime. I walk the walls to see if the claim holds.",
+     "Stay behind the blade and ahead of the paperwork."
+    ],
+    "kinship": [
+     "You listen to the end of an order. That is rare, and I notice it.",
+     "I will show you the second guard. It is the one that matters.",
+     "Friends are the ones who tell you the edge is crooked.",
+     "The Lightguard has a seat for you at the long table."
+    ],
+    "romance": [
+     "I polish the blade when I am nervous. It has never been so shiny.",
+     "You make a clean line feel crowded, in a good way.",
+     "If I go formal, it is because I am out of other words.",
+     "I counted the days. Then I filed the count. It is very tidy.",
+     "Stay near. The blade will not mind.",
+     "A duel with you would be the best afternoon I can imagine."
+    ],
+    "later": {
+     "any": [
+      "Precision first. Speed is what precision looks like from outside.",
+      "Keep to the lamps and you will keep to the line."
+     ],
+     "kinship": [
+      "Friends are the ones who tell you the edge is crooked."
+     ],
+     "romance": [
+      "If I go formal, it is because I am out of other words."
+     ]
+    }
+   }
+  },
+  {
+   "id": "magda_voss",
+   "role": "combat",
+   "roleLabel": "Lightning mage of the mills",
+   "weapon": "wand",
+   "hit": 3,
+   "everyMs": 1100,
+   "join": "The mills can run themselves for a day. Probably. Lead on, I could use the air.",
+   "advice": [],
+   "buffName": "Storm Circuit",
+   "buffText": "a mill mage at your side: sparks arc between her and whatever is closest",
+   "talk": {
+    "join": [
+     "Half this city runs on me and two copper rods. I would like a day off, please.",
+     "Lightning is not wild. It is the most obedient thing in the world. It does exactly what you ask, which is the scary part.",
+     "I sleep in the mill. It hums in the right key.",
+     "Never touch a coil with wet hands. I have the eyebrows to prove it.",
+     "Out here the sky is open. I keep waiting for it to need me.",
+     "House Kessler pays well and asks a lot of questions. I answer none.",
+     "I like a fight with a clear circuit: you, me, the nearest problem.",
+     "If you see a spark, it is me. If you see two, it is trouble."
+    ],
+    "kinship": [
+     "You do not flinch at the crackle. Few people do not.",
+     "Come to the mill at night. The glass spheres look like a second sky.",
+     "I will show you how to hold a bolt for five minutes. Do not tell the Guard.",
+     "Friends keep each other grounded, in every sense."
+    ],
+    "romance": [
+     "I charge up around you. I do not know why.",
+     "You are the first person who made the hum quiet.",
+     "If my hair stands up, it is the weather. Mostly.",
+     "I counted the days on a coil. It sparked, which felt right.",
+     "Stay for the second storm. It is better than the first.",
+     "I am not powering anything else tonight. Just this."
+    ],
+    "later": {
+     "any": [
+      "Half this city runs on me and two copper rods.",
+      "If you see a spark, it is me."
+     ],
+     "kinship": [
+      "Friends keep each other grounded, in every sense."
+     ],
+     "romance": [
+      "If my hair stands up, it is the weather. Mostly."
+     ]
+    }
+   }
+  },
+  {
+   "id": "ilse_werner",
+   "role": "medic",
+   "roleLabel": "Ward-keeper, City Lattice",
+   "heal": {
+    "everyMs": 11000,
+    "amount": 4
+   },
+   "join": "The wall can spare me for a while. A ward travels well. Come, stay inside the lattice.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "voltgard",
+     "text": "Nothing wild gets past the wall. Everything wild you bring in yourself is on you."
+    }
+   ],
+   "buffName": "City Lattice",
+   "buffText": "a woven grid of white light: she patches you up every little while",
+   "talk": {
+    "join": [
+     "A ward is a promise you keep every second. I am very tired of promises, and I do not stop.",
+     "The lattice reads what you carry in your hands. Mine reads steady.",
+     "I measure a wall by the hours it has not fallen.",
+     "Do not walk in front of me. I draw wards at your feet.",
+     "I like quiet, order and one good cup of tea. The tea is optional.",
+     "Voltgard claims no crime. That is my claim, and I do not make it lightly.",
+     "The rebels annoy me. I would like to find them before Mila does.",
+     "I check my wards twice. Then I check them again."
+    ],
+    "kinship": [
+     "You do not argue with a gate. I respect that.",
+     "I will show you how to draw a ward in the dust. It will hold for an hour.",
+     "Friends are people who do not test the wall.",
+     "The lattice has a gap for you now. Use it."
+    ],
+    "romance": [
+     "I redrew the ward around you twice today. I am not subtle.",
+     "If I stand close, it is for the grid. Mostly.",
+     "You make a long watch go quickly.",
+     "I counted the days. They line up in a perfect hexagon.",
+     "Stay inside the lattice. I mean it kindly.",
+     "This is the first wall I did not want to leave."
+    ],
+    "later": {
+     "any": [
+      "A ward is a promise you keep every second.",
+      "Stay inside the lattice."
+     ],
+     "kinship": [
+      "Friends are people who do not test the wall."
+     ],
+     "romance": [
+      "If I stand close, it is for the grid. Mostly."
+     ]
+    }
+   }
+  },
+  {
+   "id": "ingrid_falk",
+   "role": "advice",
+   "roleLabel": "Lightguard investigator, clear verdicts",
+   "join": "I write down what I see. Come, there is a lot to see and not enough people who write it down.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "voltgard",
+     "text": "A clean city is a city where somebody has not looked yet. Look at the marks on the crates, not the faces."
+    },
+    {
+     "on": "night",
+     "text": "Night is when marks fall out of order. If you see a tag with a wrong loop, tell me."
+    }
+   ],
+   "buffName": "Clear Verdict",
+   "buffText": "she notices what you miss and says so before you step on it",
+   "talk": {
+    "join": [
+     "I write down what I see, not what I am told to see.",
+     "Every lie has a handwriting. I am learning to read the loops.",
+     "The Lightguard wants a culprit. I want the truth. They are not always the same.",
+     "Do not tell me your theory. Show me the evidence.",
+     "I keep a case in my coat. It is mostly receipts.",
+     "Honest people leave neat trails. Dishonest people leave neater ones.",
+     "I have not decided whether the rebels are wrong. I would like to.",
+     "I walk slowly. People think I am thinking. I am thinking."
+    ],
+    "kinship": [
+     "You told me the truth when it cost you. I noticed.",
+     "I will show you how to read a crate mark. It is easier than it looks.",
+     "Friends are people whose stories do not need checking.",
+     "I have a spare chair at the evidence desk. It is yours."
+    ],
+    "romance": [
+     "I wrote your name in the margin. I do not do that.",
+     "I keep wanting to look at you for evidence. There is none. That is the evidence.",
+     "If I fall silent, I am writing it down in my head.",
+     "I counted the days. The ledger balances.",
+     "Stay a little longer. The case can wait.",
+     "This is not a verdict. It is a hope."
+    ],
+    "later": {
+     "any": [
+      "I write down what I see, not what I am told to see.",
+      "Look at the marks, not the faces."
+     ],
+     "kinship": [
+      "Friends are people whose stories do not need checking."
+     ],
+     "romance": [
+      "I wrote your name in the margin. I do not do that."
      ]
     }
    }
