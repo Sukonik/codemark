@@ -196,6 +196,9 @@ const MIGRATIONS = [
     const keep = ['default', 'roboto', 'dmsans', 'poppins', 'worksans', 'sora', 'bebas', 'spacemono', 'geist', 'manrope'];
     if (s.subs) for (const k of ['followerFont', 'companionFont']) if (!keep.includes(s.subs[k])) s.subs[k] = 'default';
   },
+  s => { // v0.23: Voltgard grows the map south by 68 rows, so the dungeon blocks moved down; anyone saved inside one moves with them
+    if (s.pos && s.pos.y >= 442 * 32) s.pos.y += 68 * 32;
+  },
 ];
 export function migrate(s) {
   fill(s, defaults());
@@ -1670,6 +1673,7 @@ export function applyStage(st, n) {
   for (const [k, n] of Object.entries(st.take || {})) take(k, n);
   if (st.gold) { S.gold += st.gold; emit('gold'); }
   if (st.weapon) giveWeapon(st.weapon, 'quest');
+  if (st.spell) { if (!S.magic.entries.includes(st.spell)) S.magic.entries.push(st.spell); if (learnSpell(st.spell) === 'ok') { S.magic.active ||= st.spell; logEvent(`Learned ${spell(st.spell)?.name}`); } }   // v0.23: a teacher can teach a spell
   if (st.standing) { S.kingdom ||= { standing: 0 }; S.kingdom.standing = Math.min(100, S.kingdom.standing + st.standing); }
   if (st.log) logEvent(fillName(st.log));
   checkDeeds(); autosave();

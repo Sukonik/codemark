@@ -4762,29 +4762,6 @@
    "tags": "registry character, original fantasy RPG caravan guard captain, long spear, sand scarf, desert armor"
   },
   {
-   "id": "vera_lindt",
-   "name": "Vera Lindt",
-   "x": 138,
-   "y": 363,
-   "cloak": "#4a6ac8",
-   "skin": "#e0b894",
-   "lines": [
-    "Blink and I have drawn. Do not blink. It is rude to my reputation.",
-    "I run the Spark Wands. We duel with wands because swords are for people who like to be hit.",
-    "Voltgard sent me to the Arcanum to trade wards for tea. I am winning the tea.",
-    "Nobody in Voltgard has beaten my draw. Nobody in Lyceria has tried. I am hopeful.",
-    "A wand does not care how loud you are. It cares how fast you are."
-   ],
-   "role": "Head of the Spark Wands",
-   "where": "Lyceria, the Arcanum chapter",
-   "bio": "The fastest wand draw in Voltgard, on a long posting at the Lyceria Arcanum. Registry character, DRAFT lines.",
-   "likes": [
-    "honey_tea",
-    "apple_tart"
-   ],
-   "tags": "registry character, original fantasy RPG wand duelist, blue coat, spark wand"
-  },
-  {
    "id": "hadiya_rahim",
    "name": "Hadiya Rahim",
    "x": 139,
@@ -5247,6 +5224,400 @@
    ],
    "proposed": true,
    "tags": "proposed, original fantasy RPG shipwright island character, lagoon city with roman columns"
+  },
+  {
+   "id": "ilse_werner",
+   "name": "Ilse Werner",
+   "x": 107,
+   "y": 438,
+   "cloak": "#e8e4d8",
+   "skin": "#d6aa88",
+   "lines": [
+    "Halt, traveler. Every visitor gets a ward check before the bright city. That is not an insult. That is Tuesday.",
+    "The wards are a lattice of white light on the wall. Nothing wild passes it, and nothing wild is meant to.",
+    "Come back when you have faced ten foes in the field. A ward reads what you carry in your hands as much as in your pack."
+   ],
+   "role": "Ward-keeper of the Voltgard walls",
+   "where": "Voltgard",
+   "bio": "Keeps the Ward Gate and the wall wards. Her wards are why the city claims no crime. DRAFT.",
+   "likes": [
+    "honey",
+    "bread"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "voltgardOpen"
+     ],
+     "minKills": 10,
+     "set": [
+      "voltgardOpen"
+     ],
+     "toast": "The Voltgard Ward Gate is open",
+     "log": "Warden Ilse Werner passed House {house} through the Ward Gate",
+     "lines": [
+      "The lattice reads you clean, House {house}. A little mud, no malice. In you go, and keep to the lit streets."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bastian_krol",
+   "name": "Bastian Krol",
+   "x": 100,
+   "y": 460,
+   "cloak": "#2c3440",
+   "skin": "#c89a78",
+   "lines": [
+    "Bastian Krol, Lightguard. Watch the blade. It bites when it is happy.",
+    "A lightning edge is all timing. Swing early and you cut air. Swing late and you cut yourself.",
+    "Voltgard claims no crime. I would like that to stay true on paper. In the street, between us, it is a bigger job than the paper says."
+   ],
+   "role": "Knight of the Lightguard",
+   "where": "Voltgard",
+   "bio": "A Lightguard knight whose blade crackles. He loves a clean line and a tidy report. DRAFT.",
+   "likes": [
+    "ale"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry"
+  },
+  {
+   "id": "ingrid_falk",
+   "name": "Ingrid Falk",
+   "x": 110,
+   "y": 461,
+   "cloak": "#5a6a7a",
+   "skin": "#e0b896",
+   "lines": [
+    "Ingrid Falk, Lightguard investigations. I write down what I see. Not what I am told to see.",
+    "Somebody in this city is moving numbers around at night. The Kessler marks on certain crates do not quite match.",
+    "Between us, I would rather find proof than find a culprit. They are not always the same thing."
+   ],
+   "role": "Lightguard investigator",
+   "where": "Voltgard",
+   "bio": "Honest to a fault, and hunting the rebels. She is not sure the rebels are wrong. DRAFT.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry"
+  },
+  {
+   "id": "magda_voss",
+   "name": "Magda Voss",
+   "x": 82,
+   "y": 462,
+   "cloak": "#d9a933",
+   "skin": "#c89a78",
+   "lines": [
+    "Mind the coils. They hum, and one of them bites.",
+    "Half this city runs on me and two copper rods. House Kessler calls that a feature.",
+    "If you want the storm, ask. I would love someone else to know how to hold a bolt for five minutes."
+   ],
+   "role": "Lightning mage of the mills",
+   "where": "Voltgard",
+   "bio": "Runs the Kessler mills nearly alone. Half of the lamps in Voltgard are hers. DRAFT.",
+   "likes": [
+    "cider",
+    "bread"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry",
+   "stages": [
+    {
+     "if": [
+      "voltgardOpen"
+     ],
+     "unless": [
+      "stormTaught"
+     ],
+     "set": [
+      "stormTaught"
+     ],
+     "spell": "red.stormcircuit",
+     "toast": "Magda taught you Storm Circuit",
+     "log": "Magda Voss taught House {house} Storm Circuit",
+     "lines": [
+      "Hold out your hand. No, flatter. There. Feel the pull? Now let it arc between you and whatever is closest. That is Storm Circuit. Do not point it at me."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mila_ehlert",
+   "name": "Mila Ehlert",
+   "x": 116,
+   "y": 461,
+   "cloak": "#f0ede0",
+   "skin": "#e0b896",
+   "lines": [
+    "Mila Ehlert. Purification before power, order before comfort. It is on the plaque.",
+    "I do not accuse people. I ask for proof, repeatedly, until the proof is a person.",
+    "The Grid wards a city. It does not forgive a hole in it."
+   ],
+   "role": "White Magic purist of the Radiant Grid",
+   "where": "Voltgard",
+   "bio": "Orderly, bright and suspicious of the rebels. She wants proof, not rumors. DRAFT.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry",
+   "stages": [
+    {
+     "if": [
+      "voltgardOpen"
+     ],
+     "unless": [
+      "gridTaught"
+     ],
+     "set": [
+      "gridTaught"
+     ],
+     "spell": "white.citylattice",
+     "toast": "Mila taught you City Lattice",
+     "log": "Mila Ehlert taught House {house} City Lattice",
+     "lines": [
+      "You walked in under my sister's gate, so you have earned the lattice. Weave it close, in a hexagon, then let go. It turns most blows, not all of them. Do not tell Greta I taught it so plainly."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "greta_ehlert",
+   "name": "Greta Ehlert",
+   "x": 110,
+   "y": 466,
+   "cloak": "#6ad0e0",
+   "skin": "#d6aa88",
+   "lines": [
+    "Greta Ehlert. Yes, I am the young one. Yes, I can ward the whole street. No, I will not do it twice today.",
+    "Magic is a public service. A lamp that only lights for one house is a locked door.",
+    "Mila says the rebels are a hole in the wall. I think they are people who could not find the door."
+   ],
+   "role": "White Magic prodigy",
+   "where": "Voltgard",
+   "bio": "A gifted young protector who treats magic as civic duty. She can ward a whole street. DRAFT.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry"
+  },
+  {
+   "id": "lukas_ehlert",
+   "name": "Lukas Ehlert",
+   "x": 100,
+   "y": 466,
+   "cloak": "#e8e8ee",
+   "skin": "#d6aa88",
+   "lines": [
+    "Lukas Ehlert. Prince, inventor, ninth-time crasher. Watch your head, the tenth is on the roof.",
+    "A lamp is a small sun. Put enough of them under a wing and the wing might agree to rise.",
+    "Mother says one day I will break my neck. I tell her it is the cheapest prototype I own."
+   ],
+   "role": "Inventor prince",
+   "where": "Voltgard",
+   "bio": "Is building a flying machine. Has crashed nine prototypes. DRAFT.",
+   "likes": [
+    "cider"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry"
+  },
+  {
+   "id": "henrik_ehlert",
+   "name": "Henrik Ehlert",
+   "x": 108,
+   "y": 474,
+   "cloak": "#1a1a22",
+   "skin": "#d6aa88",
+   "lines": [
+    "Henrik Ehlert. We have not met, which is how I prefer my best friends.",
+    "There is a society in this city that meets behind velvet. Nothing sinister. Mostly seating charts.",
+    "If you carry yourself well, I might say a word. A single word. It opens a door that is not on any map."
+   ],
+   "role": "Member of the Velvet Circle",
+   "where": "Voltgard",
+   "bio": "A smooth socialite in the wealthy secret society. Can hand over a codeword invite. DRAFT.",
+   "likes": [
+    "wine"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry",
+   "stages": [
+    {
+     "if": [
+      "voltgardOpen"
+     ],
+     "unless": [
+      "kesslerInvite"
+     ],
+     "minStanding": 0,
+     "minKills": 25,
+     "set": [
+      "kesslerInvite"
+     ],
+     "toast": "Henrik gave you a codeword invite",
+     "log": "Henrik Ehlert gave House {house} the Velvet codeword",
+     "lines": [
+      "You carry yourself well. Here is the word: velvet. Say it where the velvet hangs, and say it as if you were bored."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anja_ehlert",
+   "name": "Anja Ehlert",
+   "x": 96,
+   "y": 476,
+   "cloak": "#c8602a",
+   "skin": "#d6aa88",
+   "lines": [
+    "Anja Ehlert. Do not tell Mila I spoke to you. Actually, do. It will keep her busy.",
+    "Bright cities cast long shadows. Somebody has to live in them.",
+    "Ask me plainly and I might tell you where the quiet door is. Ask Mira after."
+   ],
+   "role": "Royal who sympathizes with the rebels",
+   "where": "Voltgard",
+   "bio": "Hides code cards in her jacket. Quietly leans toward the rebels. DRAFT.",
+   "likes": [
+    "cider"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry",
+   "stages": [
+    {
+     "if": [
+      "voltgardOpen"
+     ],
+     "unless": [
+      "rebelHint"
+     ],
+     "minKills": 15,
+     "set": [
+      "rebelHint"
+     ],
+     "toast": "Anja pointed you to Mira Tal",
+     "log": "Anja Ehlert told House {house} to find Mira Tal",
+     "lines": [
+      "You looked at the shadows without flinching. Good. There is a courier named Mira Tal who walks the south avenue. Say Anja sent you."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mira_tal",
+   "name": "Mira Tal",
+   "x": 107,
+   "y": 492,
+   "cloak": "#30b0c8",
+   "skin": "#c89a78",
+   "lines": [
+    "Mira Tal. I carry things. I do not ask what they are.",
+    "Fast feet, short memory. That is the whole job.",
+    "If someone sent you, say who. If nobody sent you, I am just a courier with a lovely satchel."
+   ],
+   "role": "Courier",
+   "where": "Voltgard",
+   "bio": "A fast courier who carries number codes for the rebels. DRAFT.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry",
+   "stages": [
+    {
+     "if": [
+      "rebelHint"
+     ],
+     "unless": [
+      "rebelCode"
+     ],
+     "set": [
+      "rebelCode"
+     ],
+     "toast": "Mira gave you the number code",
+     "log": "Mira Tal gave House {house} the Number Door code",
+     "lines": [
+      "Anja sent you. Fine. Four, one, seven, two. Press them in that order and the door forgets to be shut. Forget I ever said it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "odo_brisk",
+   "name": "Odo Brisk",
+   "x": 79,
+   "y": 482,
+   "cloak": "#f0f0f0",
+   "skin": "#d6aa88",
+   "lines": [
+    "Odo Brisk. The soup is ready before you ask. That is not magic. That is wiring.",
+    "Lightning does not brown, it sears. Everything I cook is a little bit angry.",
+    "Do not touch the spatula. It is on."
+   ],
+   "role": "Chef of the Lightning Kitchen",
+   "where": "Voltgard",
+   "bio": "Cooks with lightning, and still loses the occasional eyebrow. DRAFT.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry"
+  },
+  {
+   "id": "lio_fenwick",
+   "name": "Lio Fenwick",
+   "x": 123,
+   "y": 463,
+   "cloak": "#b87333",
+   "skin": "#c89a78",
+   "lines": [
+    "Lio Fenwick. Marquess by accident, inventor by choice. The first lamp is in the window.",
+    "A lamp should be cheap enough to lose. That is how you know it is for everyone.",
+    "Do not tell the Kesslers I priced them under cost. They would not understand the point."
+   ],
+   "role": "Marquess and inventor",
+   "where": "Voltgard",
+   "bio": "Built the first lightning lamp in Voltgard and wants ordinary people to have one. DRAFT.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry"
+  },
+  {
+   "id": "vera_lindt",
+   "name": "Vera Lindt",
+   "x": 124,
+   "y": 482,
+   "cloak": "#6a3a8a",
+   "skin": "#e0b896",
+   "lines": [
+    "Vera Lindt. If you saw my draw, I was slow.",
+    "The Spark Wands duel for speed. Wasted motion is the only real enemy.",
+    "Come back when you are fast. I will still be faster."
+   ],
+   "role": "Head of the Spark Wands",
+   "where": "The Spark Wands, Voltgard",
+   "bio": "Fastest wand draw in Voltgard. Nobody has beaten her. DRAFT.",
+   "likes": [
+    "cider"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry"
+  },
+  {
+   "id": "saskia_kessler",
+   "name": "Saskia Kessler",
+   "x": 111,
+   "y": 507,
+   "cloak": "#e07a30",
+   "skin": "#d6aa88",
+   "lines": [
+    "Saskia Kessler. My father owns half the sky in this city. I would like to see the ground.",
+    "The back quarter is the only part of Voltgard that is honest about its wiring.",
+    "Do not tell him I am here. Actually, he knows. He always knows. That is the whole problem."
+   ],
+   "role": "Viktor Kessler's daughter",
+   "where": "House Kessler",
+   "bio": "Wants out of her family's sheltered world and into the rebels' back streets. DRAFT.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "original fantasy RPG Voltgard character, from the lore registry"
   }
  ]
 }

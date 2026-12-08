@@ -256,6 +256,38 @@
     "secs": 12
    },
    "blurb": "Black Magic of the BlackBeast Order. Mark a foe. If it falls while the mark holds, it is bound to you as a servant. Needs room on your staff."
+  },
+  {
+   "id": "red.stormcircuit",
+   "school": "red",
+   "tier": 3,
+   "name": "Storm Circuit",
+   "mana": 34,
+   "cooldown": 16,
+   "zap": {
+    "range": 300,
+    "ticks": 8,
+    "every": 0.4,
+    "damage": 3,
+    "spook": {
+     "radius": 120,
+     "secs": 5
+    }
+   },
+   "blurb": "Lightning from Voltgard's mills. A bolt arcs between you and the nearest foe again and again, and the crackle scares common foes."
+  },
+  {
+   "id": "white.citylattice",
+   "school": "white",
+   "tier": 3,
+   "name": "City Lattice",
+   "mana": 28,
+   "cooldown": 40,
+   "brace": {
+    "seconds": 30,
+    "reduce": 0.6
+   },
+   "blurb": "A ward from Voltgard's walls. A woven grid of white light turns away six blows in ten for thirty seconds."
   }
  ],
  "mana": {
