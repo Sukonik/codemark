@@ -8,7 +8,7 @@ G.setData(Object.fromEntries(fs.readdirSync(new URL('../data/', import.meta.url)
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] }));
 const C = G.jonCfg(), S = G.S;
-assert.deepEqual(Object.keys(S.jon).sort(), ['courier', 'dueAt', 'duels', 'fights', 'friend', 'friendAsked', 'losses', 'nextDay', 'state', 'wins']);
+assert.deepEqual(Object.keys(S.jon).sort(), ['courier', 'destLogged', 'dueAt', 'duels', 'fights', 'friend', 'friendAsked', 'losses', 'nextDay', 'state', 'wins']);
 assert.ok(fs.readFileSync(new URL('../js/bossart.js', import.meta.url), 'utf8').includes("'boss_' + ") || fs.readFileSync(new URL('../js/bossart.js', import.meta.url), 'utf8').includes('boss_jon_saphir'));
 // the centre is inside the city, on open ground, and the courier is a real person
 const W = G.D.world, [cx, cy] = C.center; assert.ok('.,:P'.includes(W.rows[cy][cx]), 'centre is open'); const [x0, y0, x1, y1] = C.cityRect; assert.ok(cx >= x0 && cx <= x1 && cy >= y0 && cy <= y1);
