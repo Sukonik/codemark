@@ -269,6 +269,303 @@
     "trim": "#c8a040",
     "shape": "cog"
    }
+  },
+  {
+   "id": "blackbeard",
+   "name": "The Blackbeard",
+   "speed": 0.98,
+   "reduce": 0.38,
+   "blurb": "Pitch-black frigate, iron-ribbed bow, braziers burning on the rail.",
+   "needs": {
+    "plank": 30
+   },
+   "price": 5200,
+   "town": "arsenale_yard",
+   "perk": {
+    "text": "Fear and burn mortars scorch what hunts you. Cinder-Fin Sharks hunt these waters.",
+    "evade": 0.05
+   },
+   "art": {
+    "hull": "#15151c",
+    "trim": "#8a2a1a",
+    "shape": "sail",
+    "flag": {
+     "bg": "#e8e4d8",
+     "fg": "#15151c"
+    }
+   }
+  },
+  {
+   "id": "henry_morgan",
+   "name": "The Henry Morgan",
+   "speed": 0.9,
+   "reduce": 0.5,
+   "blurb": "A reinforced privateer galleon under a crimson and gold flag.",
+   "needs": {
+    "plank": 36
+   },
+   "price": 6000,
+   "town": "arsenale_yard",
+   "perk": {
+    "text": "High hull armor, a siege ram and morale buffs. Galleon Barnacle Crabs cling to its kind."
+   },
+   "art": {
+    "hull": "#7a2f2a",
+    "trim": "#d9a933",
+    "shape": "sail",
+    "flag": {
+     "bg": "#a8222a",
+     "fg": "#d9a933"
+    }
+   }
+  },
+  {
+   "id": "black_bart",
+   "name": "The Black Bart",
+   "speed": 1.45,
+   "reduce": 0.18,
+   "blurb": "A fast, dark-sailed sloop-of-war.",
+   "needs": {
+    "plank": 24
+   },
+   "price": 5600,
+   "town": "arsenale_yard",
+   "perk": {
+    "text": "High pursuit speed, rigging sniping and extra loot. Razor-Manta Rays shadow it.",
+    "loot": 1.5
+   },
+   "art": {
+    "hull": "#23232c",
+    "trim": "#c8a040",
+    "shape": "sail",
+    "flag": {
+     "bg": "#15151c",
+     "fg": "#e8e4d8"
+    }
+   }
+  },
+  {
+   "id": "anne_bonny",
+   "name": "The Anne Bonny",
+   "speed": 1.3,
+   "reduce": 0.15,
+   "blurb": "An agile crimson-trimmed brigantine.",
+   "needs": {
+    "plank": 22
+   },
+   "price": 4800,
+   "town": "arsenale_yard",
+   "perk": {
+    "text": "Tight turns and close-quarters crits. Viper Skiffs circle it.",
+    "evade": 0.12
+   },
+   "art": {
+    "hull": "#7a2030",
+    "trim": "#e8d8b0",
+    "shape": "sail",
+    "flag": {
+     "bg": "#15151c",
+     "fg": "#c8c8d0"
+    }
+   }
+  },
+  {
+   "id": "mary_read",
+   "name": "The Mary Read",
+   "speed": 1.15,
+   "reduce": 0.25,
+   "blurb": "A merchant-rigged corvette with hidden gunports.",
+   "needs": {
+    "plank": 22
+   },
+   "price": 4600,
+   "town": "arsenale_yard",
+   "perk": {
+    "text": "Ambush disguise and parry ripostes. Fog-Shroud Sirens call after it.",
+    "evade": 0.15
+   },
+   "art": {
+    "hull": "#6a5a40",
+    "trim": "#e0d8b8",
+    "shape": "sail",
+    "flag": {
+     "bg": "#1c2a3a",
+     "fg": "#c8c8d0"
+    }
+   }
+  },
+  {
+   "id": "calico_jack",
+   "name": "The Calico Jack",
+   "speed": 1.5,
+   "reduce": 0.1,
+   "blurb": "A nimble xebec flying patchwork calico pennants.",
+   "needs": {
+    "plank": 20
+   },
+   "price": 4400,
+   "town": "arsenale_yard",
+   "perk": {
+    "text": "High evasion, dash-weave and loot grapples. Spark-Fin Piranhas follow.",
+    "evade": 0.2,
+    "loot": 1.0
+   },
+   "art": {
+    "hull": "#8a5a30",
+    "trim": "#e07a50",
+    "shape": "sail",
+    "flag": {
+     "bg": "#15151c",
+     "fg": "#e8e4d8"
+    }
+   }
+  },
+  {
+   "id": "charles_vane",
+   "name": "The Charles Vane",
+   "speed": 1.0,
+   "reduce": 0.35,
+   "blurb": "A scarred brig with a pitch-soaked bowsprit.",
+   "needs": {
+    "plank": 30
+   },
+   "price": 5000,
+   "town": "arsenale_yard",
+   "perk": {
+    "text": "Drops burning fire-ships and area hazards. Blaze-Maw Leviathans surface near it."
+   },
+   "art": {
+    "hull": "#4a3a2a",
+    "trim": "#a8501a",
+    "shape": "sail",
+    "flag": {
+     "bg": "#15151c",
+     "fg": "#e8e4d8"
+    }
+   }
+  },
+  {
+   "id": "william_kidd",
+   "name": "The William Kidd",
+   "speed": 0.88,
+   "reduce": 0.45,
+   "blurb": "A heavy armed merchantman with reinforced holds.",
+   "needs": {
+    "plank": 40
+   },
+   "price": 6400,
+   "town": "arsenale_yard",
+   "perk": {
+    "text": "A huge hold, long-range guns and treasure pings. Sunken Vault Guardians keep what it finds.",
+    "loot": 2.0
+   },
+   "art": {
+    "hull": "#5a4a3a",
+    "trim": "#c8a040",
+    "shape": "sail",
+    "flag": {
+     "bg": "#1c3a5a",
+     "fg": "#d9c890"
+    }
+   }
+  },
+  {
+   "id": "olonnais",
+   "name": "The Francois l'Olonnais",
+   "speed": 1.25,
+   "reduce": 0.2,
+   "blurb": "A spiked raiding galleot under a blood-red flag.",
+   "needs": {
+    "plank": 26
+   },
+   "price": 5200,
+   "town": "arsenale_yard",
+   "perk": {
+    "text": "Low-HP berserk damage and boarding shockwaves. Blood-Tide Sawfish hunt in its wake."
+   },
+   "art": {
+    "hull": "#5a1a1a",
+    "trim": "#8a8a90",
+    "shape": "sail",
+    "flag": {
+     "bg": "#8a1a1a",
+     "fg": "#e8e4d8"
+    }
+   }
+  },
+  {
+   "id": "stede_bonnet",
+   "name": "The Stede Bonnet",
+   "speed": 1.05,
+   "reduce": 0.3,
+   "blurb": "A polished mahogany barque with white sails.",
+   "needs": {
+    "plank": 28
+   },
+   "price": 5400,
+   "town": "arsenale_yard",
+   "perk": {
+    "text": "A quarterdeck buff aura, shields and potion crafting. Prism-Fin Swordfish gather round."
+   },
+   "art": {
+    "hull": "#6a3a20",
+    "trim": "#f4f0e0",
+    "shape": "sail",
+    "flag": {
+     "bg": "#15151c",
+     "fg": "#e8e4d8"
+    }
+   }
+  },
+  {
+   "id": "edward_low",
+   "name": "The Edward Low",
+   "speed": 1.2,
+   "reduce": 0.2,
+   "blurb": "A jagged schooner with black spars.",
+   "needs": {
+    "plank": 24
+   },
+   "price": 4900,
+   "town": "arsenale_yard",
+   "perk": {
+    "text": "Terror debuffs and bleed stacks. Scythe-Tail Threshers stalk it."
+   },
+   "art": {
+    "hull": "#1a1a1a",
+    "trim": "#6a6a70",
+    "shape": "sail",
+    "flag": {
+     "bg": "#15151c",
+     "fg": "#c8c8d0"
+    }
+   }
+  },
+  {
+   "id": "jean_lafitte",
+   "name": "The Jean Lafitte",
+   "speed": 1.35,
+   "reduce": 0.15,
+   "blurb": "A low-profile bayou schooner under a tricolor banner.",
+   "needs": {
+    "plank": 22
+   },
+   "price": 4700,
+   "town": "arsenale_yard",
+   "perk": {
+    "text": "Shallow-water stealth, smuggling holds and militia support. Swamp-Mire Alligators lurk near it.",
+    "evade": 0.1,
+    "loot": 1.2
+   },
+   "art": {
+    "hull": "#3a5a4a",
+    "trim": "#d8c890",
+    "shape": "sail",
+    "flag": {
+     "bg": "#2a4a8a",
+     "fg": "#d8c890"
+    }
+   }
   }
  ],
  "sailHint": "Press the action button on the pier to sail. Land by pressing it again next to a beach or dock."

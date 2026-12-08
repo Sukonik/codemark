@@ -2014,8 +2014,8 @@ function boatyardTab(shopId = 'saltby_boathouse') {
   const list = () => G.boatsFor(shopId), cost = bt => [bt.price ? `${bt.price} gold` : '', ...Object.entries(bt.needs || {}).map(([k, n]) => `${n} ${G.item(k).name}`)].filter(Boolean).join(', ');
   return {
     id: 'yard', label: 'Boatyard',
-    render: () => `<p>Standard boats are sold in every boathouse. Boats marked <b>Local</b> are only sold here.</p><ul class="list">${list().map(bt => { const why = G.boatWhy(bt.id), own = G.S.boat.owned.includes(bt.id), use = G.activeBoat().id === bt.id;
-      return `<li class="row"><span class="grow"><b>${esc(bt.name)}${bt.town ? ' (Local)' : ''}${use ? ' (in use)' : ''}</b><small>${esc(bt.blurb)}<br>Speed x${bt.speed}${bt.reduce ? `, soaks ${Math.round(bt.reduce * 100)}% of hits` : ''}<br>${esc(cost(bt))}${!own && why ? '<br>' + esc(why) : ''}</small></span>
+    render: () => `<p>${G.D.biz.shops[shopId]?.fleet ? 'Twelve unique pirate ships, sold nowhere else.' : 'Standard boats are sold in every boathouse. Boats marked <b>Local</b> are only sold here.'}</p><ul class="list">${list().map(bt => { const why = G.boatWhy(bt.id), own = G.S.boat.owned.includes(bt.id), use = G.activeBoat().id === bt.id;
+      return `<li class="row"><span class="grow"><b>${esc(bt.name)}${bt.town ? (G.D.biz.shops[shopId]?.fleet ? '' : ' (Local)') : ''}${use ? ' (in use)' : ''}</b><small>${esc(bt.blurb)}${bt.perk?.text ? '<br><i>' + esc(bt.perk.text) + '</i>' : ''}<br>Speed x${bt.speed}${bt.reduce ? `, soaks ${Math.round(bt.reduce * 100)}% of hits` : ''}<br>${esc(cost(bt))}${!own && why ? '<br>' + esc(why) : ''}</small></span>
         ${own ? (use ? '' : `<button data-b="use" data-id="${bt.id}">Use</button>`) : `<button data-b="build" data-id="${bt.id}" ${why ? 'disabled' : ''}>${bt.price && !bt.needs ? 'Buy' : bt.price ? 'Buy' : 'Build'}</button>`}</li>`; }).join('')}</ul>`,
     bind: body => body.onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return;
       if (b.dataset.b === 'build' && G.buildBoat(b.dataset.id)) toast(`Got the ${G.boatDef(b.dataset.id).name}`, 'gold big'); else if (b.dataset.b === 'use') G.chooseBoat(b.dataset.id);

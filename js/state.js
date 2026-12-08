@@ -1939,7 +1939,10 @@ export function buildBoat(id) {              // builds from materials, or buys w
   S.boat.owned.push(id); logEvent(b.price && !b.needs ? `Bought the ${b.name}` : `Got the ${b.name}`); emit('inv'); autosave(); return true;
 }
 // v0.22.2: every boathouse sells the 5 standard boats (cutter, dory, skiff, sloop, cog) plus its own town's 2 unique boats
-export function boatsFor(shopId) { return boatDefs().filter(b => b.std || (b.town && b.town === shopId)); }
+export function boatsFor(shopId) {
+  if (D.biz?.shops?.[shopId]?.fleet) return boatDefs().filter(b => b.town === shopId);   // v0.22.3: the shipwright island sells only its 12 unique pirate ships
+  return boatDefs().filter(b => b.std || (b.town && b.town === shopId));
+}
 export const bestBoat = () => S.boat.owned.map(boatDef).filter(Boolean).sort((a, b) => b.speed - a.speed)[0];
 export function chooseBoat(id) { if (S.boat.owned.includes(id)) { S.boat.pick = id; emit('inv'); autosave(); } }
 export const activeBoat = () => boatDef(S.boat.using || S.boat.pick || D.boats?.default) || boatDefs()[0];

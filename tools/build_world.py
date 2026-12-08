@@ -292,6 +292,28 @@ marisol_buildings = [
 for b in marisol_buildings:
     rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 buildings += marisol_buildings
+
+# v0.22.3: Porto Arsenale, the shipwright island: Venice canals and bridges with a Roman forum, an arcaded arsenal and a regatta arena.
+AR = [133, 24, 157, 43]
+rect(AR[0], AR[1], AR[2], AR[3], "n")
+rect(AR[0] + 1, AR[1] + 1, AR[2] - 1, AR[3] - 1, ".")
+rect(145, 27, 146, 43, "~")                       # the Grand Canal, open to the south sea
+rect(135, 33, 155, 34, "~")                       # the cross canal
+for _bx, _by, _bw, _bh in [(145, 30, 2, 1), (145, 37, 2, 1), (139, 33, 1, 2), (151, 33, 1, 2)]: rect(_bx, _by, _bx + _bw - 1, _by + _bh - 1, "=")
+rect(136, 26, 143, 31, "P")                       # the Forum plaza
+AR_BUILDINGS = [
+    {"id": "arsenale_forum", "name": "Forum of the Shipwrights", "kind": "hall", "look": "forum", "x": 135, "y": 25, "w": 7, "h": 4, "roof": "#b8503a", "door": [138, 29],
+     "keeper": "Livia Corsini (DRAFT)", "lines": ["Columns and a pediment, and in front of them a plaza where shipwrights argue about keels.", "Porto Arsenale was laid out like a lagoon city with a Roman forum stuck on the front. Nobody has ever agreed which half came first."]},
+    {"id": "arsenale_yard", "name": "The Corsair Arsenal", "kind": "shop", "look": "arsenal", "x": 148, "y": 25, "w": 8, "h": 4, "roof": "#2f4a6a", "door": [152, 29],
+     "keeper": "Zara Quillon (DRAFT)", "boat": "fleet"},
+    {"id": "arsenale_rialto", "name": "Rialto Chandlery", "kind": "shop", "look": "quayhouse", "x": 135, "y": 36, "w": 5, "h": 3, "roof": "#8a6a3a", "door": [137, 39],
+     "keeper": "Tiberio Marin (DRAFT)"},
+    {"id": "arsenale_arena", "name": "Regatta Arena", "kind": "hall", "look": "quayhouse", "x": 149, "y": 36, "w": 6, "h": 3, "roof": "#a8322a", "door": [151, 39],
+     "keeper": "Livia Corsini (DRAFT)", "lines": ["A round stone arena built for boat races. Every spring the canals are the track and the whole island is the crowd.", "Pirates are welcome to race. They are not welcome to win by cannon."]},
+]
+for b in AR_BUILDINGS:
+    rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
+buildings += AR_BUILDINGS
 SEA_CHESTS = [   # four per island, away from doors, people and plots
     {"id": "ch_brisa_1", "x": 143, "y": 12}, {"id": "ch_brisa_2", "x": 156, "y": 10}, {"id": "ch_brisa_3", "x": 152, "y": 16}, {"id": "ch_brisa_4", "x": 145, "y": 15},
     {"id": "ch_coral_1", "x": 170, "y": 29}, {"id": "ch_coral_2", "x": 171, "y": 25}, {"id": "ch_coral_3", "x": 177, "y": 31}, {"id": "ch_coral_4", "x": 178, "y": 25},
@@ -950,6 +972,7 @@ world = {
         {"id": "camp", "name": "Wayfarers' Rest", "rect": [64, 15, 77, 27]},
         {"id": "saltby", "name": "Saltby", "rect": [81, 9, 117, 33]},
         {"id": "cairn", "name": "Cairn", "rect": [70, 50, 118, 74]},
+        {"id": "arsenale", "name": "Porto Arsenale", "rect": AR},
         {"id": "isla_brisa", "name": "Isla Brisa", "rect": [139, 5, 161, 19]},
         {"id": "cayo_coral", "name": "Cayo Coral", "rect": [166, 22, 186, 34]},
         {"id": "port_marisol", "name": "Port Marisol", "rect": [137, 46, 167, 66]},

@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.22.3",
+   "name": "Porto Arsenale",
+   "date": "2026-12-08",
+   "commit": "pending",
+   "summary": "A Venice-and-Rome shipwright island in the sea with twelve unique pirate ships, each with its own flag, stats and perk.",
+   "highlights": [
+    "Porto Arsenale: canals and bridges like Venice, a Roman forum, an arcaded Arsenal and a regatta arena, on its own island in the sea",
+    "The Corsair Arsenal sells twelve unique ships named after famous pirates: Blackbeard, Henry Morgan, Black Bart, Anne Bonny, Mary Read, Calico Jack, Charles Vane, William Kidd, l'Olonnais, Stede Bonnet, Edward Low and Jean Lafitte",
+    "Every ship flies its own flag and has a perk; evasion and loot grapples already work at sea, and each ship's signature water mob arrives in v0.22.4",
+    "Rialto Chandlery sells planks and logs for the builds",
+    "Three proposed characters: Livia Corsini, Zara Quillon and Tiberio Marin. Porto Arsenale is on the Town Map (G). Old saves load untouched"
+   ],
+   "screenshots": [
+    "desktop-arsenale-center.jpg",
+    "desktop-arsenal-yard.jpg",
+    "desktop-forum.jpg",
+    "desktop-twelve-ships.jpg",
+    "desktop-arsenale-map.jpg",
+    "phone-twelve-ships.jpg"
+   ]
+  },
+  {
    "version": "v0.22.2",
    "name": "Boathouses",
    "date": "2026-12-08",

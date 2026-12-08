@@ -2505,6 +2505,44 @@
    "sells": [],
    "boatyard": true,
    "proposed": true
+  },
+  "arsenale_yard": {
+   "keeper": "Zara Quillon (DRAFT)",
+   "greeting": "Twelve ships, twelve names, and not one of them an accident. Every hull on this island was named after a pirate, and every pirate would have wanted a refund.",
+   "buys": [],
+   "sells": [],
+   "boatyard": true,
+   "fleet": true,
+   "proposed": true
+  },
+  "arsenale_rialto": {
+   "keeper": "Tiberio Marin (DRAFT)",
+   "greeting": "Rope, plank, pitch and canvas. If it floats, I sell a part of it.",
+   "buys": [
+    "logs",
+    "plank",
+    "stone",
+    "gel"
+   ],
+   "sells": [
+    {
+     "id": "rialto_planks",
+     "name": "Planks (10)",
+     "price": 60,
+     "give": {
+      "plank": 10
+     }
+    },
+    {
+     "id": "rialto_logs",
+     "name": "Logs (10)",
+     "price": 45,
+     "give": {
+      "logs": 10
+     }
+    }
+   ],
+   "proposed": true
   }
  },
  "investments": [
