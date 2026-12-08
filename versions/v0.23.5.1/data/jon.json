@@ -1,0 +1,291 @@
+{
+  "_note": "DRAFT. v0.23.3 first encounter with Jon Saphir (a story character in docs/lore/characters.json). Nothing here is canon until Nate reviews it. No serious repercussions either way.",
+  "since": "v0.23.3",
+  "center": [
+    104,
+    466
+  ],
+  "radius": 6,
+  "cityRect": [
+    70,
+    452,
+    140,
+    509
+  ],
+  "fleeDistance": 900,
+  "courier": {
+    "npc": "mira_tal",
+    "name": "Mira Tal",
+    "lines": [
+      "You there, new face. Quick rumor, free of charge: Jon Saphir might be passing through Voltgard.",
+      "Yes, that Jon Saphir. The one in half the stories. Probably nothing. He never stays anywhere long, and half this city would pay to see his coat.",
+      "You do not have to go looking. If he wants to find you, he will. I have a parcel to run. Mind the lamps."
+    ]
+  },
+  "def": {
+    "id": "jon_saphir",
+    "name": "Jon Saphir",
+    "jon": true,
+    "art": "jon_saphir",
+    "size": [
+      64,
+      64
+    ],
+    "hp": 420,
+    "damage": 5,
+    "speed": 72,
+    "xp": 600,
+    "hitMs": 1100,
+    "meleeMult": 0.45,
+    "mechanic": "duel",
+    "duel": {
+      "waveEvery": 3000,
+      "waveRange": 260,
+      "waveDmg": 4,
+      "dashEvery": 5600,
+      "dashRange": 200,
+      "dashWindup": 480,
+      "dashMult": 3.4,
+      "dashDmg": 7,
+      "guardMs": 1500,
+      "openMs": 2400
+    }
+  },
+  "gold": {
+    "first": 1500,
+    "rematch": 400
+  },
+  "name": "Jon Saphir",
+  "meet": [
+    [
+      "Hold on. You, with the crest."
+    ],
+    [
+      "You walk through this city like you are reading it. Not the lamps. The doors, the corners, the wires. I like that."
+    ],
+    [
+      "I am Jon. Do not make a face, I know what they say about me. Most of it is lighting."
+    ],
+    [
+      "I would like to see how you fight. A friendly bout. Nothing bet on it but a little pride. Interested?"
+    ]
+  ],
+  "again": [
+    [
+      "Back in the plaza. Good. Ready for another round?"
+    ]
+  ],
+  "askNow": "Fight me now?",
+  "yesNow": "Yes, let's fight",
+  "later": "Not right now",
+  "dueNow": "Time. Ready to fight?",
+  "schedule": {
+    "ask": "Then pick a time. I will find you wherever you are, as long as it is on solid ground.",
+    "options": [
+      {
+        "id": "hour",
+        "label": "In one hour",
+        "minutes": 60
+      },
+      {
+        "id": "dusk",
+        "label": "At 6 pm",
+        "clock": 1080
+      },
+      {
+        "id": "noon",
+        "label": "Tomorrow at noon",
+        "clock": 720,
+        "nextDay": true
+      },
+      {
+        "id": "never",
+        "label": "Another time, I will come find you",
+        "minutes": 0
+      }
+    ],
+    "set": [
+      "Done. I will be there. Do not eat a big lunch.",
+      "Fine. Then I will be around, as people like me always are, until I am not."
+    ],
+    "leave": "Jon nods and walks off into the crowd. You lose him at the first lamp post."
+  },
+  "start": [
+    "Good. No tricks. First one to say stop loses. Draw."
+  ],
+  "win": [
+    [
+      "Ha! That was clean. Your footwork needs work and your nerve does not."
+    ],
+    [
+      "Take this. It is not a prize, it is a debt. I always pay a debt."
+    ]
+  ],
+  "loss": [
+    [
+      "Not today. That is all it was. Not today."
+    ],
+    [
+      "Eat something decent, train a little, and come find me in the plaza again. I will keep an eye out. Rematches are the good part."
+    ]
+  ],
+  "flee": [
+    [
+      "Running off? Fair enough. The offer stands. Come back to the plaza when you are ready."
+    ]
+  ],
+  "friend": {
+    "ask": "One more thing. Friends? No obligations. I just like knowing who is out there.",
+    "yes": "Yes, friends",
+    "no": "Not yet",
+    "yesLine": "Friends, then. Do not tell anyone. I have a reputation for being a legend and it takes a lot of upkeep.",
+    "noLine": "Fair. Rivals, then. That is friendlier than it sounds."
+  },
+  "farewell": [
+    "I am heading east and south, toward Shademere. The swamp country, kingdom six. They keep old books there and I owe somebody a conversation.",
+    "If you ever get that far, look for the one lamp in the swamp that is still lit. Safe travels."
+  ],
+  "leave": "Jon walks off and the crowd closes behind him.",
+  "duels": {
+    "vera": {
+      "npc": "vera_lindt",
+      "guild": "sparkwands",
+      "name": "Vera Lindt",
+      "def": {
+        "id": "vera_lindt",
+        "name": "Vera Lindt",
+        "jon": true,
+        "duel": {
+          "waveEvery": 2300,
+          "waveRange": 280,
+          "waveDmg": 4,
+          "dashEvery": 5000,
+          "dashRange": 220,
+          "dashWindup": 380,
+          "dashMult": 3.8,
+          "dashDmg": 6,
+          "guardMs": 1300,
+          "openMs": 2000
+        },
+        "art": "vera_lindt",
+        "size": [
+          44,
+          56
+        ],
+        "hp": 360,
+        "damage": 5,
+        "speed": 86,
+        "xp": 450,
+        "hitMs": 950,
+        "meleeMult": 0.5,
+        "mechanic": "duel",
+        "duelId": "vera"
+      },
+      "gold": {
+        "first": 300,
+        "again": 90
+      },
+      "cooldownDays": 1,
+      "ask": "Wand duel? First to drop the other's guard wins. No hard feelings either way.",
+      "yes": "Draw",
+      "no": "Not today",
+      "start": [
+        "On three. One. Two. I already drew. Sorry."
+      ],
+      "win": [
+        "Huh. You found the gap after the dash. Nobody finds the gap.",
+        "That was a clean beat. Take this. Come back tomorrow if you want to see if it was luck."
+      ],
+      "winFirst": [
+        "You beat my draw. That has not happened before. Not once. I need a moment, and then I need to practice.",
+        "The Hall will hear about it. Quietly. We do not gloat. We just stop pretending."
+      ],
+      "loss": [
+        "Zero beat. That is the whole trick. Come back tomorrow and try again, a little slower in the head and a little faster in the hand."
+      ],
+      "flee": "Vera lowers her wand. The duel is off.",
+      "busy": "Not here with trouble around. Clear it first."
+    }
+  },
+  "legend": {
+    "_note": "DRAFT. Voltgard folk tales told at the Lamplight Inn. Nothing here is canon until Nate reviews it.",
+    "intro": "Voltgard tells stories about a traveler the way other cities tell stories about their founders. Each version is a little more lit.",
+    "entries": [
+      {
+        "id": "lamp",
+        "title": "The Man Who Fixed One Lamp",
+        "text": "Long before the wards, a stranger in a midnight coat repaired a single street lamp for a woman who could not pay. The lamp has never gone out. The woman, they say, is still alive. She will tell you she does not remember his name."
+      },
+      {
+        "id": "case",
+        "title": "The Case on the High Shelf",
+        "text": "The king keeps a glass case of cyan glyphs he cannot read. The Lightguard says it is a relic. The inventors say it is a program. The king says it is a very good paperweight."
+      },
+      {
+        "id": "silver",
+        "title": "Silver in the Hair",
+        "text": "Every child in Voltgard knows he had silver in his dark hair, even in the oldest stories. Nobody in Voltgard has ever agreed on his age. Most agree he did not want to be anyone's hero."
+      },
+      {
+        "id": "bout",
+        "title": "The Plaza Bout",
+        "text": "They say he challenges new travelers to a friendly bout in Lamp Plaza, and that it never goes the way the traveler expects. The winners get gold. The losers get advice. Both get a friend, if they want one.",
+        "flag": "jonFight"
+      },
+      {
+        "id": "swamp",
+        "title": "Where the Lamp Is Still Lit",
+        "text": "He is said to be heading for the swamp country, and to be looking for one lamp that was never put out. Nobody in Voltgard has gone to check.",
+        "flag": "jonBeaten"
+      }
+    ]
+  },
+  "recipe": {
+    "version": 6,
+    "category": "npc",
+    "variant": "base_boss_wandering_jonathan_jon_saphir",
+    "name": "Jonathan \"Jon\" Saphir",
+    "seed": 42041578,
+    "gender": "male",
+    "species": "human",
+    "body": "broad",
+    "hairstyle": "swept",
+    "headwear": "glasses",
+    "face": "angular",
+    "expression": "smile",
+    "outfit": "armor",
+    "prop": "none",
+    "asymmetry": "off-center brooch",
+    "pose": "contrapposto",
+    "flow": "coat hem",
+    "primary": "#0e1dc4",
+    "accent": "#5fe6f2",
+    "skin": "#dba376",
+    "hair": "#032644",
+    "border": true,
+    "preset": {
+      "preset_name": "base_boss_wandering_jonathan_jon_saphir",
+      "canvas_size": "64x64",
+      "perspective": "Top-Down 3/4",
+      "head_to_body_ratio": "1:5",
+      "outline_style": "Selective Colored (Sel-Out)",
+      "palette_max_colors": 26,
+      "shading_technique": "Soft Hue-Shifted",
+      "primary_silhouette_hook": "swept hair and glasses + armor with off-center brooch + contrapposto and flowing coat hem",
+      "animation_frames": {
+        "idle": 6,
+        "walk": 8,
+        "action": 8
+      },
+      "release_scope": "base",
+      "evolves_from": null,
+      "has_inferred_details": true
+    },
+    "age": 33,
+    "age_group": "Working adult",
+    "age_inferred": true,
+    "kingdom": "Wandering",
+    "shade": "#334b53",
+    "tech_note": "Kept his official royal-anime design (blue armor, swept hair, coat hem); only added glasses and a cyan brooch and trim to read tech forward."
+  }
+}
