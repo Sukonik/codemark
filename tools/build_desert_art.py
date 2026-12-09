@@ -14,10 +14,10 @@ animals = {  # id: size in px (horses and camels vary by build, cats are as larg
 }
 # Mob sizes are set by what the player sees (tools/art_bounds.json, from tools/measure_art.mjs), one size per row.
 # An NPC is 42 px: bosses draw at 180% (76), elites at 80% (34), commons at 60% (25). Tall figures use their height, the rest their longest side.
-ROWS = {"boss": (76, ["death_worm", "gobi_bear", "dune_wraith", "saxaul_treant"]),
-        "elite": (34, ["snow_leopard", "bone_vulture", "argali_ram", "sand_stalker"]),
-        "common": (25, ["saiga_antelope", "dune_viper", "shadow_cat", "sand_jerboa"])}
-TALL = {"death_worm", "dune_wraith", "saxaul_treant"}
+ROWS = {"boss": (76, ["death_worm", "gobi_bear", "dune_wraith", "saxaul_treant", "cinder_wyrm", "slag_golem"]),
+        "elite": (34, ["snow_leopard", "bone_vulture", "argali_ram", "sand_stalker", "magma_hound", "basalt_bear", "ember_ram"]),
+        "common": (25, ["saiga_antelope", "dune_viper", "shadow_cat", "sand_jerboa", "magma_snake", "ember_goat", "ash_weasel"])}
+TALL = {"death_worm", "dune_wraith", "saxaul_treant", "cinder_wyrm", "slag_golem"}
 bounds = json.loads((p.parent.parent / "tools" / "art_bounds.json").read_text()) if (p.parent.parent / "tools" / "art_bounds.json").exists() else {}
 mobs = {}
 for target, ids in ROWS.values():

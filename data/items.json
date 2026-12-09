@@ -1293,6 +1293,62 @@
    "value": 20,
    "color": "#c8a068",
    "blurb": "A barred sand-coloured feather."
+  },
+  {
+   "id": "cinder_scale",
+   "name": "Cinder scale",
+   "value": 90,
+   "color": "#5a3a3a",
+   "blurb": "A glossy black scale with an ember glowing along its edge."
+  },
+  {
+   "id": "slag_heart",
+   "name": "Slag heart",
+   "value": 110,
+   "color": "#ff7a1a",
+   "blurb": "A warm lump of slag that beats very slowly."
+  },
+  {
+   "id": "ember_fang",
+   "name": "Ember fang",
+   "value": 30,
+   "color": "#ffb040",
+   "blurb": "A dark fang with an orange tip, warm to the touch."
+  },
+  {
+   "id": "basalt_claw",
+   "name": "Basalt claw",
+   "value": 32,
+   "color": "#4a4448",
+   "blurb": "A claw of black stone that never chips."
+  },
+  {
+   "id": "ember_horn",
+   "name": "Ember horn",
+   "value": 28,
+   "color": "#d8a050",
+   "blurb": "A curled horn with a glowing seam."
+  },
+  {
+   "id": "magma_scale",
+   "name": "Magma scale",
+   "value": 10,
+   "color": "#c8400f",
+   "blurb": "A tiny red-hot scale."
+  },
+  {
+   "id": "ember_hair",
+   "name": "Ember hair",
+   "value": 9,
+   "color": "#ff9a3a",
+   "blurb": "A tuft of wiry hair that smells like a campfire."
+  },
+  {
+   "id": "ash_pelt",
+   "name": "Ash pelt",
+   "value": 11,
+   "color": "#8a8084",
+   "blurb": "A soft grey pelt, a little sooty."
   }
  ],
  "fishing": {
@@ -3524,6 +3580,314 @@
     "keep": 70,
     "spread": 30
    },
+   "jungle": true
+  },
+  "cinder_wyrm": {
+   "name": "Cinder Wyrm",
+   "sprite": "cinder_wyrm",
+   "tier": "super",
+   "hp": 190,
+   "damage": 11,
+   "speed": 36,
+   "xp": 520,
+   "aggro": 210,
+   "hitMs": 1600,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 65
+     },
+     {
+      "kind": "super",
+      "w": 35
+     }
+    ]
+   },
+   "drop": "cinder_scale",
+   "dropChance": 1,
+   "desert": true,
+   "spit": {
+    "range": 280,
+    "keep": 170,
+    "every": 2300,
+    "speed": 150,
+    "damage": 5,
+    "ttl": 2000,
+    "poison": 0
+   },
+   "thunder": true,
+   "big": true,
+   "jungle": true
+  },
+  "slag_golem": {
+   "name": "Slag Golem",
+   "sprite": "slag_golem",
+   "tier": "super",
+   "hp": 210,
+   "damage": 13,
+   "speed": 28,
+   "xp": 540,
+   "aggro": 170,
+   "hitMs": 2000,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 65
+     },
+     {
+      "kind": "super",
+      "w": 35
+     }
+    ]
+   },
+   "drop": "slag_heart",
+   "dropChance": 1,
+   "desert": true,
+   "stomp": {
+    "radius": 120,
+    "every": 5800,
+    "warn": 850,
+    "damage": 11
+   },
+   "regen": {
+    "idleMs": 5000,
+    "every": 1800,
+    "amount": 3
+   },
+   "big": true,
+   "jungle": true
+  },
+  "magma_hound": {
+   "name": "Magma Hound",
+   "sprite": "magma_hound",
+   "tier": "epic",
+   "hp": 42,
+   "damage": 7,
+   "speed": 66,
+   "xp": 150,
+   "aggro": 0,
+   "hitMs": 1050,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 25
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   },
+   "drop": "ember_fang",
+   "dropChance": 0.8,
+   "desert": true,
+   "ambush": {
+    "trigger": 120,
+    "hideBeyond": 320
+   },
+   "lunge": {
+    "range": 150,
+    "windup": 280,
+    "ms": 420,
+    "mult": 4,
+    "cd": 3600
+   },
+   "jungle": true
+  },
+  "basalt_bear": {
+   "name": "Basalt Bear",
+   "sprite": "basalt_bear",
+   "tier": "epic",
+   "hp": 52,
+   "damage": 8,
+   "speed": 40,
+   "xp": 160,
+   "aggro": 170,
+   "hitMs": 1700,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 25
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   },
+   "drop": "basalt_claw",
+   "dropChance": 0.8,
+   "desert": true,
+   "stomp": {
+    "radius": 80,
+    "every": 7000,
+    "warn": 800,
+    "damage": 7
+   },
+   "big": true,
+   "jungle": true
+  },
+  "ember_ram": {
+   "name": "Ember Ram",
+   "sprite": "ember_ram",
+   "tier": "epic",
+   "hp": 40,
+   "damage": 7,
+   "speed": 50,
+   "xp": 135,
+   "aggro": 170,
+   "hitMs": 1500,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 25
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   },
+   "drop": "ember_horn",
+   "dropChance": 0.8,
+   "desert": true,
+   "lunge": {
+    "range": 150,
+    "windup": 420,
+    "ms": 460,
+    "mult": 4.5,
+    "cd": 4200
+   },
+   "jungle": true
+  },
+  "magma_snake": {
+   "name": "Magma Snake",
+   "sprite": "magma_snake",
+   "tier": "common",
+   "hp": 10,
+   "damage": 3,
+   "speed": 46,
+   "xp": 28,
+   "aggro": 0,
+   "hitMs": 1200,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 90
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "drop": "magma_scale",
+   "dropChance": 0.55,
+   "desert": true,
+   "poison": 0,
+   "ambush": {
+    "trigger": 90,
+    "hideBeyond": 260
+   },
+   "lunge": {
+    "range": 90,
+    "windup": 220,
+    "ms": 320,
+    "mult": 3.5,
+    "cd": 3200
+   },
+   "jungle": true
+  },
+  "ember_goat": {
+   "name": "Ember Goat",
+   "sprite": "ember_goat",
+   "tier": "common",
+   "hp": 12,
+   "damage": 3,
+   "speed": 52,
+   "xp": 26,
+   "aggro": 150,
+   "hitMs": 1300,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 90
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "drop": "ember_hair",
+   "dropChance": 0.55,
+   "desert": true,
+   "lunge": {
+    "range": 100,
+    "windup": 300,
+    "ms": 380,
+    "mult": 3,
+    "cd": 3600
+   },
+   "jungle": true
+  },
+  "ash_weasel": {
+   "name": "Ash Weasel",
+   "sprite": "ash_weasel",
+   "tier": "common",
+   "hp": 7,
+   "damage": 2,
+   "speed": 78,
+   "xp": 22,
+   "aggro": 150,
+   "hitMs": 1300,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 90
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "drop": "ash_pelt",
+   "dropChance": 0.55,
+   "desert": true,
+   "erratic": 0.8,
+   "pilfer": [
+    1,
+    4
+   ],
    "jungle": true
   }
  },

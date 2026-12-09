@@ -51,5 +51,5 @@ const old = JSON.parse(JSON.stringify(G.S)); old.rev = 10; old.pos = { x: 15 * 3
 const m = G.migrate(old); assert.equal(m.pos.y, 531 * 32); assert.equal(m.lyceria.standing, 0); assert.equal(m.lyceria.duke, false);
 const land = JSON.parse(JSON.stringify(G.S)); land.rev = 10; land.pos = { x: 100 * 32, y: 300 * 32 }; assert.equal(G.migrate(land).pos.y, 300 * 32);
 // the world grew and the gate is where Kofi says
-assert.equal(D.world.rows.length, 582); const gate = D.world.gates.find(g => g.id === 'lyceria_gate'); assert.equal(gate.flag, 'lyceriaOpen');
+assert.equal(D.world.rows.length, 652); const gate = D.world.gates.find(g => g.id === 'lyceria_gate'); assert.equal(gate.flag, 'lyceriaOpen');
 console.log('lyceria ok');

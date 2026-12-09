@@ -135,9 +135,41 @@
   "w": 59,
   "h": 57.5
  },
+ "magma_hound": {
+  "w": 72.5,
+  "h": 55
+ },
+ "basalt_bear": {
+  "w": 76.3,
+  "h": 60.5
+ },
+ "ember_ram": {
+  "w": 58.8,
+  "h": 63.8
+ },
+ "ember_goat": {
+  "w": 44.8,
+  "h": 39.5
+ },
+ "ash_weasel": {
+  "w": 51,
+  "h": 23
+ },
  "shadow_cat": {
   "w": 69,
   "h": 52.3
+ },
+ "cinder_wyrm": {
+  "w": 93.3,
+  "h": 77.3
+ },
+ "slag_golem": {
+  "w": 95.5,
+  "h": 91.8
+ },
+ "magma_snake": {
+  "w": 64,
+  "h": 64
  },
  "death_worm": {
   "w": 93.3,

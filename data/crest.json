@@ -294,6 +294,26 @@
     "type": "flag",
     "id": "forgeFriend"
    }
+  },
+  {
+   "id": "hammerdeep:gate",
+   "name": "Under the Mountain",
+   "icon": "hammer",
+   "description": "Pass the Deep Gate into Hammerdeep.",
+   "when": {
+    "type": "flag",
+    "id": "hammerdeepOpen"
+   }
+  },
+  {
+   "id": "hammerdeep:friend",
+   "name": "Friend of the Deep",
+   "icon": "hammer",
+   "description": "Help Ketta Deepstone and Pavel Deepwell.",
+   "when": {
+    "type": "flag",
+    "id": "pavelFriend"
+   }
   }
  ],
  "box": {

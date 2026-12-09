@@ -284,25 +284,37 @@ const MOBQ = {
     decor: (c, g) => fur(c, g.x0 - 2, g.top + 6, g.x0 + 5, g.bot - 4, '#f0e6d0', 5, 3, 1) },
   saiga_antelope: { hornsUp: 1, L: 28, D: 12.5, legH: 22, legW: 2.8, tuck: 1.5, chest: 2, rump: 2, nx: -8, ny: -11, neckTh: 7, arch: 1.5, c: '#d6bf92', ear: { t: 'leaf', s: .8 }, tail: { k: 'short', len: 2.6, col: '#c8ac7e' }, bounce: 2.2, stride: 1.2,
     head: { len: 10.5, dp: 6.8, dm: 6, pitch: -.3, cv: 3, jaw: 1.2, muz: '#e8d8b4' }, pats: [{ k: 'belly', col: '#f6efde' }], headExtra: (c, h) => { P(c, g => ell(c, -h.len + 1.5, 2.4, 5.4, 4.6, -.25), '#e6d3a8'); dot(c, -h.len - 1.5, 3.4, 1.5, '#4a3a28'); dot(c, -h.len + 2, 3.8, 1.2, '#4a3a28'); c.strokeStyle = '#8a7650'; c.lineWidth = 1.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(-1, -1); c.lineTo(-1.5, -9); c.stroke(); } },
+  magma_hound: { L: 33, D: 16, legH: 17, legW: 4, foot: 'paw', tuck: 1.5, chest: 3, rump: 2.5, nx: -9, ny: -5, neckTh: 9, c: '#2c2226', sag: 1.5, bounce: 1.8, head: { k: 'cat', len: 12, dp: 11, dm: 7, muz: '#3c2e32' }, ear: { t: 'tuft', s: 1.1, col: '#1c1418', dark: '#ff7a1a' }, eyec: '#ffd070', eyeGlow: '#ff8a20', eyeR: 1.8,
+    tail: { k: 'long', len: 28, w: 4, up: .5, col: '#2c2226', tip: '#ff7a1a' }, pats: [{ k: 'belly', col: '#4a2c28' }, { k: 'rosettes', col: '#5a2a1a', fill: '#ff7a1a', n: 14, r: 2 }] },
+  basalt_bear: { L: 40, D: 26, legH: 17, legW: 7, foot: 'paw', chest: 5, rump: 4, nx: -10, ny: -7, neckTh: 15, arch: 2, c: '#3a3438', shoulder: [9, 12], sag: 0, rumpUp: 3, bounce: .8, stride: .7, hock: 3, thigh: 1.2,
+    head: { k: 'cat', len: 16, dp: 13, dm: 9, muz: '#5a4a4c' }, ear: { t: 'round', s: 1.1, col: '#2a2428' }, tail: { k: 'short', len: 4, col: '#2a2428' }, eyec: '#ffd070', eyeGlow: '#ff8a20', eyeR: 1.4, nosec: '#14100c', pats: [{ k: 'belly', col: '#2a2428' }],
+    marks: (c, h, ex, ey) => { c.strokeStyle = '#ff7a1a'; c.lineWidth = 1.2; c.lineCap = 'round'; c.beginPath(); c.moveTo(ex - 2, ey - 4); c.lineTo(ex + 2, ey + 4); c.stroke(); },
+    decor: (c, g) => { c.strokeStyle = '#ff7a1a'; c.lineWidth = 1.3; c.lineCap = 'round'; for (const [x, y, d] of [[g.x0 + 8, g.top + 4, 5], [g.x0 + 16, g.top + 6, -4], [g.x1 - 12, g.top + 5, 5], [g.x0 + 12, g.bot - 6, -5]]) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + d, y + 5); c.lineTo(x + d * .3, y + 9); c.stroke(); } } },
+  ember_ram: { hornsUp: 1, L: 30, D: 18, legH: 19, legW: 4.4, chest: 4.5, rump: 2.5, nx: -8, ny: -8, neckTh: 12, arch: 1, c: '#4a3a38', ear: { t: 'leaf', s: .7 }, tail: { k: 'short', len: 3, col: '#ff7a1a' }, bounce: 1.1, stride: .95,
+    head: { len: 12, dp: 8.4, dm: 5.8, pitch: -.45, cv: 1.4, jaw: 1.6, muz: '#6a4a44' }, pats: [{ k: 'belly', col: '#5a4440' }, { k: 'shoulder', col: '#2a2024' }], legc: '#3a2e2c', sock: '#ff7a1a', headExtra: c => spiral(c, 1.2) },
+  ember_goat: { hornsUp: 1, L: 21, D: 10.5, legH: 16, legW: 2.8, chest: 2.2, rump: 1.4, nx: -6, ny: -7, neckTh: 6, c: '#3a2e30', bounce: 1.6, stride: 1.1, head: { len: 9, dp: 6.4, dm: 5, pitch: -.4, cv: 1.5, jaw: 1.2, muz: '#6a4a44' }, ear: { t: 'leaf', s: .6 }, tail: { k: 'short', len: 2.6, col: '#ff7a1a' }, pats: [{ k: 'belly', col: '#5a4440' }], legc: '#2a2024', sock: '#ff7a1a' },
+  ash_weasel: { L: 20, D: 7, legH: 8, legW: 2.4, foot: 'paw', tuck: 1.5, chest: 1.5, nx: -6, ny: -2, neckTh: 5, c: '#8a8084', sag: 1, bounce: 1.6, head: { k: 'cat', len: 7, dp: 6.6, dm: 4, muz: '#b4aaae' }, ear: { t: 'round', s: .7, col: '#6a6064' }, eyec: '#ffb040', eyeR: 1.3,
+    tail: { k: 'long', len: 18, w: 3, up: .3, col: '#8a8084', tip: '#ff7a1a' }, pats: [{ k: 'belly', col: '#cfc6c8' }] },
   shadow_cat: { L: 31, D: 13, legH: 17, legW: 3.4, foot: 'paw', tuck: 2, chest: 3, nx: -9, ny: -4, neckTh: 8, c: '#2a2833', sag: 2, bounce: 2, head: { k: 'cat', len: 11, dp: 10.6, dm: 5.6, muz: '#3a3844' }, ear: { t: 'tuft', s: 1.2, col: '#1c1a24', dark: '#6a4aaa' }, eyec: '#ecd0ff', eyeGlow: '#b070ff', eyeR: 1.9,
     tail: { k: 'long', len: 30, w: 3.4, up: .6, col: '#2a2833' }, decor: (c, g) => { for (let i = 0; i < 6; i++) smoke(c, g.x0 + 4 + i * 5, g.bot + 6 + Math.sin(g.ph * T + i) * 2, 3.6 - i * .2, .32); smoke(c, g.tailX + 10, g.tailY - 10 + Math.sin(g.ph * T) * 3, 4, .3); smoke(c, g.x0 + 8, g.top - 4, 3, .25); } },
 };
 
 // ---------- creatures built by hand ----------
 const limb = (c, pts, w, col, edge) => { c.lineCap = 'round'; c.lineJoin = 'round'; for (const [ww, cc] of [[w + 1.1, edge || shade(col, -.35)], [w, col]]) { c.strokeStyle = cc; c.lineWidth = ww; c.beginPath(); c.moveTo(...pts[0]); for (const p of pts.slice(1)) c.lineTo(...p); c.stroke(); } };
-function deathWorm(c, f) {
+function deathWorm(c, f, o = {}) {
+  const K = { sand: '#d8ba7c', b1: '#b4513a', b2: '#d27648', head: '#c05a3c', horn: '#e8a030', maw: '#240a0c', eye: '#ffd040', spit: '#7ad84a', dust: '#e4c88a', ...o };
   const ph = f.ph, act = f.a === 'action', sway = Math.sin(ph * T) * (f.a === 'walk' ? 3.2 : 1.6), lunge = act ? Math.sin(ph * Math.PI) * 11 : 0;
-  P(c, g => { g.moveTo(4, 90); g.quadraticCurveTo(26, 68, 50, 76); g.quadraticCurveTo(74, 64, 94, 90); g.closePath(); }, '#d8ba7c', { w: .6 });
+  P(c, g => { g.moveTo(4, 90); g.quadraticCurveTo(26, 68, 50, 76); g.quadraticCurveTo(74, 64, 94, 90); g.closePath(); }, K.sand, { w: .6 });
   const N = 10, pts = []; for (let i = 0; i <= N; i++) { const t = i / N; pts.push([60 - 22 * t + sway * t * t + Math.sin(t * 4 + ph * T) * 1.4 - lunge * t * t, 80 - 46 * t + lunge * .35 * t * t, 10.6 - t * 1.4]); }
-  pts.forEach(([x, y, r], i) => P(c, g => ell(c, x, y, r, r * .92), i % 2 ? '#b4513a' : '#d27648'));
+  pts.forEach(([x, y, r], i) => P(c, g => ell(c, x, y, r, r * .92), i % 2 ? K.b1 : K.b2));
   const [hx, hy] = pts[N];
-  P(c, g => ell(c, hx - 1, hy - 1, 13, 11.5, -.2), '#c05a3c');
-  for (const [dx, dy, k] of [[2, -9, 1], [8, -8, .8]]) P(c, g => poly(g, [[hx + dx - 3, hy + dy + 3], [hx + dx - 1, hy + dy - 9 * k], [hx + dx + 3, hy + dy + 3]]), '#e8a030', { w: .6 });
-  P(c, g => ell(c, hx - 9.5, hy + 1, 5.2, 8.6, .12), '#240a0c', { w: .8 });
+  P(c, g => ell(c, hx - 1, hy - 1, 13, 11.5, -.2), K.head);
+  for (const [dx, dy, k] of [[2, -9, 1], [8, -8, .8]]) P(c, g => poly(g, [[hx + dx - 3, hy + dy + 3], [hx + dx - 1, hy + dy - 9 * k], [hx + dx + 3, hy + dy + 3]]), K.horn, { w: .6 });
+  P(c, g => ell(c, hx - 9.5, hy + 1, 5.2, 8.6, .12), K.maw, { w: .8 });
   c.fillStyle = '#f6efd8'; for (let i = 0; i < 9; i++) { const a = i / 9 * T, x = hx - 9.5 + Math.cos(a) * 5.4, y = hy + 1 + Math.sin(a) * 8.8; c.beginPath(); c.moveTo(x, y); c.lineTo(x - Math.cos(a) * 3.2 + Math.sin(a) * 1.3, y - Math.sin(a) * 4.6 - Math.cos(a) * 1.3); c.lineTo(x - Math.cos(a) * 3.2 - Math.sin(a) * 1.3, y - Math.sin(a) * 4.6 + Math.cos(a) * 1.3); c.fill(); }
-  eye(c, hx + 1.5, hy - 5, 1.6, '#1a1410', '#ffd040');
-  for (let i = 0; i < 3; i++) { const t = (ph * 2 + i / 3) % 1; dot(c, hx - 11 + i, hy + 8 + t * 14, 1.5 - t * .6, '#7ad84a'); }
-  for (let i = 0; i < 7; i++) { const t = (ph + i / 7) % 1; dot(c, 20 + i * 9, 84 - Math.sin(t * Math.PI) * 9, 1, '#e4c88a'); }
+  eye(c, hx + 1.5, hy - 5, 1.6, '#1a1410', K.eye);
+  for (let i = 0; i < 3; i++) { const t = (ph * 2 + i / 3) % 1; dot(c, hx - 11 + i, hy + 8 + t * 14, 1.5 - t * .6, K.spit); }
+  for (let i = 0; i < 7; i++) { const t = (ph + i / 7) % 1; dot(c, 20 + i * 9, 84 - Math.sin(t * Math.PI) * 9, 1, K.dust); }
 }
 function wraith(c, f) {
   const ph = f.ph, act = f.a === 'action', hv = Math.sin(ph * T) * 2.2 + (f.a === 'walk' ? Math.sin(ph * T * 2) : 0), o = act ? -Math.sin(ph * Math.PI) * 7 : 0;
@@ -331,6 +343,22 @@ function treant(c, f) {
   P(c, g => ell(c, 44, 33, 3.4, 4.2, -.3), '#1c1208', { w: .5 }); P(c, g => ell(c, 55, 33, 3.4, 4.2, .3), '#1c1208', { w: .5 }); dot(c, 44, 33.6, 1.8, '#ffb030'); dot(c, 55, 33.6, 1.8, '#ffb030'); c.save(); c.globalAlpha = .35; dot(c, 44, 33.6, 5, '#ffb030'); dot(c, 55, 33.6, 5, '#ffb030'); c.restore();
   c.strokeStyle = '#1c1208'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(44, 44); c.quadraticCurveTo(50, 48 + (act ? 3 : 0), 56, 44); c.stroke();
   const r = rng(11); c.lineCap = 'round'; for (let i = 0; i < 26; i++) { const ang = -Math.PI * (.12 + .76 * r()), L0 = 12 + r() * 14, bx = 50 + Math.cos(ang) * 4, by = 20; let x = bx, y = by; c.strokeStyle = r() < .5 ? '#98a866' : '#7e9254'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, y); for (let k = 1; k <= 4; k++) { x = bx + Math.cos(ang + Math.sin(ph * T + i) * .04) * L0 * k / 4 + (k % 2 ? 1.2 : -1.2); y = by + Math.sin(ang) * L0 * k / 4; c.lineTo(x, y); } c.stroke(); dot(c, x, y, 1.3, '#c8d888'); }
+}
+// ---------- v0.25.1 Magma creatures (Yuhold and Hammerdeep) ----------
+function slagGolem(c, f) {
+  const ph = f.ph, walk = f.a === 'walk', act = f.a === 'action', sw = Math.sin(ph * T), arm = act ? Math.sin(ph * Math.PI) * 10 : sw * 1.8;
+  P(c, g => ell(c, 48, 87, 30, 4), '#4a3a40', { w: 0 });
+  for (const [x, ph0] of [[36, 0], [60, Math.PI]]) { const s2 = walk ? Math.sin(ph * T + ph0) * 4 : 0; limb(c, [[x, 66], [x - 2 + s2 * .4, 78], [x - 3 + s2, 87]], 9, '#3a3238'); }
+  P(c, g => { g.moveTo(28, 66); g.lineTo(24, 40); g.lineTo(36, 24); g.lineTo(60, 24); g.lineTo(72, 40); g.lineTo(68, 66); g.closePath(); }, '#46404a');
+  c.strokeStyle = '#ff7a1a'; c.lineWidth = 1.5; c.lineCap = 'round'; for (const [a, b2, d, e] of [[34, 36, 42, 50], [58, 34, 54, 48], [40, 56, 50, 62], [62, 54, 60, 64], [48, 30, 46, 40]]) { c.beginPath(); c.moveTo(a, b2); c.lineTo((a + d) / 2 + 3, (b2 + e) / 2); c.lineTo(d, e); c.stroke(); }
+  c.save(); c.globalAlpha = .4; c.strokeStyle = '#ffc040'; c.lineWidth = 3; c.beginPath(); c.moveTo(48, 30); c.lineTo(46, 40); c.stroke(); c.restore();
+  limb(c, [[28, 36], [14, 44 + arm * .2], [10 - arm, 62 - arm * .4]], 9, '#3a3238'); limb(c, [[68, 36], [82, 44], [86, 62 + arm * .3]], 9, '#3a3238');
+  for (const [x, y] of [[10 - arm, 62 - arm * .4], [86, 62 + arm * .3]]) { P(c, g => ell(c, x, y, 8, 7), '#2a2428'); dot(c, x, y + 1, 3, '#ff7a1a'); }
+  P(c, g => { g.moveTo(36, 26); g.lineTo(40, 10); g.lineTo(56, 10); g.lineTo(60, 26); g.closePath(); }, '#3a3238');
+  P(c, g => poly(g, [[38, 12], [42, 3], [46, 10]]), '#2a2428', { w: .5 }); P(c, g => poly(g, [[50, 10], [54, 3], [58, 12]]), '#2a2428', { w: .5 });
+  dot(c, 43, 18, 2.4, '#ffc040'); dot(c, 53, 18, 2.4, '#ffc040'); c.save(); c.globalAlpha = .4; dot(c, 43, 18, 6, '#ff7a1a'); dot(c, 53, 18, 6, '#ff7a1a'); c.restore();
+  c.strokeStyle = '#ff7a1a'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(42, 23); c.lineTo(54, 23); c.stroke();
+  for (let i = 0; i < 6; i++) { const t = (ph + i / 6) % 1; dot(c, 30 + i * 8, 62 - t * 36, 1.1, '#ffb030'); }
 }
 function vulture(c, f) {
   const ph = f.ph, walk = f.a === 'walk', act = f.a === 'action', b = walk ? Math.abs(Math.sin(ph * T)) * -1.6 : Math.sin(ph * T) * .5, spread = act ? Math.sin(ph * Math.PI) : 0;
@@ -430,7 +458,7 @@ for (const [id, o] of Object.entries(HORSE)) ART['horse_' + id] = (c, f) => quad
 for (const [id, o] of Object.entries(CAT)) ART[id] = (c, f) => quad(c, f, o);
 for (const [id, o] of Object.entries(HUNT)) ART[id] = (c, f) => quad(c, f, o);
 for (const [id, o] of Object.entries(MOBQ)) ART[id] = (c, f) => quad(c, f, o);
-Object.assign(ART, { death_worm: deathWorm, dune_wraith: wraith, saxaul_treant: treant, bone_vulture: vulture, sand_stalker: stalker, horned_viper: (c, f) => viperCoil(c, f, { c: '#cdaa6a', p: '#6a4a26' }), dune_viper: viperSide, sand_jerboa: jerboa, galah_cockatoo: galah, sahara_frog: frog });
+Object.assign(ART, { cinder_wyrm: (c, f) => deathWorm(c, f, { sand: '#4a3a40', b1: '#3a2a30', b2: '#5a3a3a', head: '#4a2a2a', horn: '#ff9a2a', maw: '#ff5a10', eye: '#ffe070', spit: '#ff8a20', dust: '#ff9a40' }), slag_golem: slagGolem, magma_snake: (c, f) => viperCoil(c, f, { c: '#3a2a2e', p: '#ff7a1a' }), death_worm: deathWorm, dune_wraith: wraith, saxaul_treant: treant, bone_vulture: vulture, sand_stalker: stalker, horned_viper: (c, f) => viperCoil(c, f, { c: '#cdaa6a', p: '#6a4a26' }), dune_viper: viperSide, sand_jerboa: jerboa, galah_cockatoo: galah, sahara_frog: frog });
 export const hasArt = id => !!ART[id];
 // returns a 384x384 canvas (96 units at 4x) with a cream paper edge; the caller halves it down to 96 so every edge is smooth
 export function artFrame(id, action, i, n = 4) {

@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.25.1",
+   "name": "Hammerdeep",
+   "date": "2026-12-09",
+   "commit": "8ad74a9",
+   "summary": "Hammerdeep below the stair road, eight Magma mobs and two bosses, Yuhold housing plots and the damaged Sea Castle to restore.",
+   "highlights": [
+    "Hammerdeep, a dwarf city under Yuhold: the Deep Gate, Deepstone Plaza, ten buildings, a deep lake and eleven registry people",
+    "Yuna Ishikawa opens the Deep Gate once you are a Forge Friend",
+    "Magma mobs with paper-cut art: Cinder Wyrm and Slag Golem bosses, Magma Hound, Basalt Bear, Ember Ram, Magma Snake, Ember Goat and Ash Weasel",
+    "Yuhold housing: basalt row plots, a forge terrace and the damaged Sea Castle, with new blueprints",
+    "Quests: Ketta's sunlight and Bad Air. New forge, market and deeds",
+    "No save changes. Old saves load untouched"
+   ],
+   "screenshots": [
+    "world-street.jpg",
+    "gallery-magma.jpg",
+    "world-castle.jpg",
+    "world-street-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.25",
    "name": "Yuhold",
    "date": "2026-12-09",

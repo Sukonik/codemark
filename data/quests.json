@@ -1738,6 +1738,128 @@
      "forgeFriend": true
     }
    }
+  },
+  {
+   "id": "ketta_sunlight",
+   "title": "A Little Sunlight",
+   "giver": "ketta_deepstone",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "hammerdeepOpen"
+    }
+   ],
+   "hint": "Ketta Deepstone has never seen the sun and wants a piece of it.",
+   "done": [
+    [
+     "Ketta",
+     "I held it up to the lamp last night and it glowed. I think it remembers."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Ketta Deepstone out.",
+     "dialog": [
+      [
+       "Ketta",
+       "I have heard that dune glass keeps the sun in it, the way a pot keeps soup warm. Is that true? Please say yes."
+      ],
+      [
+       "Ketta",
+       "Three pieces would do it. Rosa Lindqvist blows them in the Barren Reach. I would go myself but I would need the hat."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Ketta Deepstone three dune glass.",
+     "wait": {
+      "flag": "kettaGlass"
+     },
+     "again": [
+      [
+       "Ketta",
+       "Three pieces of dune glass, from Rosa Lindqvist in the Barren Reach. They are warm, I am told."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Ketta's thanks.",
+     "dialog": [
+      [
+       "Ketta",
+       "I will keep the sun in a drawer and take it out when the market is quiet. House {house}, the Deep Market will always buy from you at a fair price."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 500,
+    "flags": {
+     "kettaFriend": true
+    }
+   }
+  },
+  {
+   "id": "bad_air",
+   "title": "The Bad Air",
+   "giver": "pavel_deepwell",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "hammerdeepOpen"
+    }
+   ],
+   "hint": "Pavel Deepwell needs filter wool for the Gem Street vents.",
+   "done": [
+    [
+     "Pavel",
+     "The Gem Street air is clean again. Dwarves are breathing deeper and complaining less."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Pavel Deepwell out.",
+     "dialog": [
+      [
+       "Pavel",
+       "The vents on Gem Street clog with soot. I need filter wool, and the best wool comes from ash weasels. They live in the deep mines."
+      ],
+      [
+       "Pavel",
+       "Six ash pelts would do the whole street. Be careful. They are quick, and the mines hold worse things."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Pavel Deepwell six ash pelts.",
+     "wait": {
+      "flag": "pavelPelts"
+     },
+     "again": [
+      [
+       "Pavel",
+       "Six ash pelts from the ash weasels in the deep mines, south of the Gem Street."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Pavel's thanks.",
+     "dialog": [
+      [
+       "Pavel",
+       "Breathe in. That is your work. Take this, for lungs well spent."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 600,
+    "flags": {
+     "pavelFriend": true
+    }
+   }
   }
  ]
 }

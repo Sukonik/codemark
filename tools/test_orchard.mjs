@@ -15,7 +15,7 @@ const gate = W.gates.find(g => g.id === 'lyceria_gate'); assert.ok(gate && gate.
 for (const id of ['applewick', 'orchard_road']) assert.ok(W.places.find(p => p.id === id), id);
 assert.equal(G.placeOfTile(100, 310), 'applewick'); assert.equal(G.placeOfTile(70, 290), 'orchard_road');
 // the dungeons slid down 64 rows and still work
-assert.deepEqual(W.dungeons.map(d => d.enter[1]), [531, 555, 579]); assert.equal(W.height, 582); for (const d of W.dungeons) assert.ok(G.dungeonDef(d.id) && d.enter[1] > 345);
+assert.deepEqual(W.dungeons.map(d => d.enter[1]), [531, 555, 579]); assert.equal(W.height, 652); for (const d of W.dungeons) assert.ok(G.dungeonDef(d.id) && d.enter[1] > 345);
 // plants and the items they give
 for (const [ch, id, item] of [['A', 'apple_tree', 'apple'], ['Y', 'pear_tree', 'pear'], ['G', 'grapevine', 'grapes'], ['K', 'kiwi_vine', 'kiwi']]) { const r = D.items.resources[ch]; assert.ok(r && r.id === id && r.item === item && r.skill === 'farming', ch); assert.ok(G.item(item), item + ' is an item'); assert.ok(W.rows.some(r2 => r2.includes(ch)), ch + ' is planted'); }
 const tex = fs.readFileSync(new URL('../js/textures.js', import.meta.url), 'utf8'); for (const k of ['apple_tree', 'pear_tree', 'grapevine', 'kiwi_vine']) assert.ok(tex.includes(`'${k}'`), k + ' art'); for (const c of 'AYGK') assert.ok(tex.includes(`'${c}': 0`), c + ' tile');

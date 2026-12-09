@@ -12,7 +12,7 @@ const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933'
 let S; const fresh = () => { G.setState(G.newState('Test', 'Hero', crest)); S = G.S; return S; };
 const D = G.D, W = D.world, E = D.items.enemies;
 // ---- the map: the gateway can be reached on foot and by river ----
-assert.equal(W.height, 582); assert.ok(W.rows.every(r => r.length === W.width));
+assert.equal(W.height, 652); assert.ok(W.rows.every(r => r.length === W.width));
 const blocked = new Set(); for (const t of W.tents) for (let j = t.y; j < t.y + t.h; j++) for (let i = t.x; i < t.x + t.w; i++) blocked.add(i + ',' + j);
 for (const [x, y] of W.fires) blocked.add(x + ',' + y); for (const c of W.chests) blocked.add(c.x + ',' + c.y); for (const m of W.markShrines) for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) blocked.add((m.x + i) + ',' + (m.y + j));
 for (const b of W.buildings) for (let j = b.y; j < b.y + b.h; j++) for (let i = b.x; i < b.x + b.w; i++) blocked.add(i + ',' + j);
