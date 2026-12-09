@@ -262,7 +262,137 @@
     "primary": "#e2d8c6",
     "accent": "#3a2e26",
     "price": 280
+   },
+   {
+    "id": "dromedary",
+    "name": "Dromedary camel",
+    "primary": "#c9a068",
+    "accent": "#8a6a3a",
+    "price": 420,
+    "region": "desert",
+    "origin": "Middle East and North Africa",
+    "blurb": "Tall, one-humped and built for heat and speed.",
+    "desert": true
+   },
+   {
+    "id": "bactrian",
+    "name": "Bactrian camel",
+    "primary": "#8a6a48",
+    "accent": "#3a2a20",
+    "price": 460,
+    "region": "desert",
+    "origin": "Gobi and Central Asia",
+    "blurb": "Shaggy and two-humped, made for freezing winters and long marches.",
+    "desert": true
+   },
+   {
+    "id": "przewalski",
+    "name": "Przewalski's horse",
+    "primary": "#b99b6c",
+    "accent": "#3a2a22",
+    "price": 520,
+    "region": "desert",
+    "origin": "Gobi Desert",
+    "blurb": "The only truly wild horse, called the Takhi. Rare, and never quite tame.",
+    "desert": true
+   },
+   {
+    "id": "mongolian",
+    "name": "Mongolian horse",
+    "primary": "#9a7a52",
+    "accent": "#4a3626",
+    "price": 380,
+    "region": "desert",
+    "origin": "Gobi steppe",
+    "blurb": "Compact, semi-feral and tireless on harsh ground.",
+    "desert": true
+   },
+   {
+    "id": "andalusian",
+    "name": "Andalusian",
+    "primary": "#c8c8c8",
+    "accent": "#6e737a",
+    "price": 520,
+    "region": "europe",
+    "origin": "Spain",
+    "blurb": "Agile and athletic, the classic riding horse of Iberia."
+   },
+   {
+    "id": "friesian",
+    "name": "Friesian",
+    "primary": "#1b1816",
+    "accent": "#0a0908",
+    "price": 560,
+    "region": "europe",
+    "origin": "The Netherlands",
+    "blurb": "All black, with a flowing mane and a high-stepping gait."
+   },
+   {
+    "id": "lipizzaner",
+    "name": "Lipizzaner",
+    "primary": "#f4f0e8",
+    "accent": "#d6cdbf",
+    "price": 600,
+    "region": "europe",
+    "origin": "Slovenia and Austria",
+    "blurb": "A white dressage horse famous for classical leaps."
+   },
+   {
+    "id": "shire",
+    "name": "Shire",
+    "primary": "#6a4a32",
+    "accent": "#f0ebe2",
+    "price": 540,
+    "region": "europe",
+    "origin": "England",
+    "blurb": "A massive draft horse bred for hauling heavy loads."
+   },
+   {
+    "id": "criollo",
+    "name": "Criollo",
+    "primary": "#a8663a",
+    "accent": "#4a2a18",
+    "price": 380,
+    "region": "latin",
+    "origin": "Argentina and Uruguay",
+    "blurb": "The rugged gaucho cattle horse with unmatched endurance."
+   },
+   {
+    "id": "paso_fino",
+    "name": "Paso Fino",
+    "primary": "#d9a45a",
+    "accent": "#f4ecd8",
+    "price": 440,
+    "region": "latin",
+    "origin": "Puerto Rico and Colombia",
+    "blurb": "A smooth, four-beat gaited horse for effortless riding."
+   },
+   {
+    "id": "peruvian_paso",
+    "name": "Peruvian Paso",
+    "primary": "#5a3a2a",
+    "accent": "#e8dcc8",
+    "price": 470,
+    "region": "latin",
+    "origin": "Peru",
+    "blurb": "A gliding paso llano horse with an outward sweep of the front legs."
+   },
+   {
+    "id": "mangalarga",
+    "name": "Mangalarga Marchador",
+    "primary": "#b8a07a",
+    "accent": "#5a4a3a",
+    "price": 430,
+    "region": "latin",
+    "origin": "Brazil",
+    "blurb": "A stamina-focused trail and ranch horse with a smooth marcha gait."
    }
-  ]
+  ],
+  "regions": {
+   "desert": "Desert camels and horses",
+   "europe": "European horses",
+   "latin": "Latin American horses"
+  },
+  "desertWaterCut": 0.4
  }
 }

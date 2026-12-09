@@ -2861,6 +2861,33 @@
    "kitchen": [],
    "caravan": true,
    "proposed": true
+  },
+  "br_dune_stables": {
+   "keeper": "Nasrin Qadir (DRAFT)",
+   "proposed": true,
+   "greeting": "Camels and desert horses, all raised for sand and sun. They know where the shade is better than you do.",
+   "buys": [],
+   "sells": [],
+   "horses": true,
+   "region": "desert"
+  },
+  "kingsreach_stables": {
+   "keeper": "Hollis Wren (DRAFT)",
+   "proposed": true,
+   "greeting": "Four old European lines, kept pure for a hundred years. Treat them like the nobility they think they are.",
+   "buys": [],
+   "sells": [],
+   "horses": true,
+   "region": "europe"
+  },
+  "marisol_stables": {
+   "keeper": "Elena Marisol Ortiz (DRAFT)",
+   "proposed": true,
+   "greeting": "Paso horses and cattle horses from across the sea. Smooth gaits, good hearts, and no patience for a bad rider.",
+   "buys": [],
+   "sells": [],
+   "horses": true,
+   "region": "latin"
   }
  },
  "investments": [

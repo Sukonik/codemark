@@ -269,6 +269,8 @@ for cx, cy, rx, ry, k in [(150, 12, 8, 5, 3), (176, 28, 7, 4, 4), (152, 56, 12, 
 rect(184, 3, 197, 9, "H")                                # the sea cave's cliff
 rect(134, 56, 140, 56, "=")                              # Port Marisol's own dock
 marisol_buildings = [
+    {"id": "marisol_stables", "name": "The Paso Paddock", "kind": "shop", "x": 151, "y": 58, "w": 5, "h": 4, "roof": "#9a5a2a", "door": [153, 62],
+     "keeper": "Elena Marisol Ortiz", "lines": ["A sunny paddock with a whitewashed barn. Paso horses prance in the ring, and the cattle horses doze in the shade."]},
     {"id": "marisol_inn", "name": "The Low Tide Inn", "kind": "shop", "x": 143, "y": 51, "w": 5, "h": 4, "roof": "#2f7a8a", "door": [145, 55]},
     {"id": "riddim_hall", "name": "Riddim Hall", "kind": "guild", "guild": "ska_bards", "x": 150, "y": 51, "w": 6, "h": 4, "roof": "#c9402a", "door": [152, 55],
      "keeper": "Maribel Riddim", "lines": ["Horns, guitars and a washboard hang on every wall. The floor is worn smooth from dancing.", "A sign says: Ska is the sound of everybody being allowed to be late, together."]},
@@ -317,7 +319,7 @@ buildings += AR_BUILDINGS
 SEA_CHESTS = [   # four per island, away from doors, people and plots
     {"id": "ch_brisa_1", "x": 143, "y": 12}, {"id": "ch_brisa_2", "x": 156, "y": 10}, {"id": "ch_brisa_3", "x": 152, "y": 16}, {"id": "ch_brisa_4", "x": 145, "y": 15},
     {"id": "ch_coral_1", "x": 170, "y": 29}, {"id": "ch_coral_2", "x": 171, "y": 25}, {"id": "ch_coral_3", "x": 177, "y": 31}, {"id": "ch_coral_4", "x": 178, "y": 25},
-    {"id": "ch_marisol_1", "x": 150, "y": 49}, {"id": "ch_marisol_2", "x": 153, "y": 62}, {"id": "ch_marisol_3", "x": 162, "y": 57}, {"id": "ch_marisol_4", "x": 157, "y": 62},
+    {"id": "ch_marisol_1", "x": 150, "y": 49}, {"id": "ch_marisol_2", "x": 153, "y": 65}, {"id": "ch_marisol_3", "x": 162, "y": 57}, {"id": "ch_marisol_4", "x": 157, "y": 62},
 ]
 for c in SEA_CHESTS: rect(c["x"], c["y"], c["x"], c["y"], ".")
 rect(139, 56, 141, 56, "=")
@@ -540,6 +542,8 @@ rect(109, 230, 110, 236, ":")
 cap_buildings = [
     {"id": "kingsreach_inn", "name": "The Crowned Stag", "kind": "shop", "x": 96, "y": 240, "w": 5, "h": 4, "roof": "#7a3a2a", "door": [98, 244]},
     {"id": "kingsreach_forge", "name": "Oathbound Smithy", "kind": "blacksmith", "x": 122, "y": 240, "w": 4, "h": 4, "roof": "#4a4f5a", "door": [123, 244]},
+    {"id": "kingsreach_stables", "name": "The Royal Mews", "kind": "shop", "x": 103, "y": 240, "w": 5, "h": 4, "roof": "#5a4a7a", "door": [105, 244],
+     "keeper": "Hollis Wren", "lines": ["A long stone mews with brass nameplates over every stall. Four old European lines are kept here, and each one knows its pedigree."]},
     {"id": "kingsreach_market", "name": "The Royal Market", "kind": "shop", "x": 96, "y": 252, "w": 6, "h": 4, "roof": "#8a6a2f", "door": [99, 256]},
     {"id": "oath_hall", "name": "The Oathhall", "kind": "hall", "x": 66, "y": 268, "w": 8, "h": 4, "roof": "#4a5a8a", "door": [69, 272],
      "keeper": "Galen Ashford", "lines": ["The Order of the Oath trains knights who are trusted by Aldermark. Speak with Galen Ashford outside.", "Three trials: the drill, the duel and the oath ward. Then the king knights you himself."]},
@@ -1011,6 +1015,8 @@ BR_BUILDINGS = [
      "keeper": "Rosa Lindqvist", "lines": ["A furnace the size of a cart, fed with desert sand until it runs gold and then clear. Shelves of bottles, lamps and little glass animals catch the sun.", "Rosa Lindqvist blows glass from the dunes. She sells what the heat made, and she keeps a few pieces she will not sell."]},
     {"id": "br_caravan", "name": "The Sahrani Caravan Stop", "kind": "shop", "look": "leanto", "x": 198, "y": 462, "w": 6, "h": 4, "roof": "#c89a3a", "door": [200, 466],
      "keeper": "Tarek Basma", "lines": ["Striped awnings, stacked crates and a line of patient camels. A slate by the door lists today's rates for dates, gum, spice and glass.", "Tarek Basma buys what the land grows and carries it where it pays. The Sahrani house lends its name to the sign."]},
+    {"id": "br_dune_stables", "name": "The Dune Stables", "kind": "shop", "look": "leanto", "x": 206, "y": 462, "w": 6, "h": 4, "roof": "#b08a52", "door": [208, 466],
+     "keeper": "Nasrin Qadir", "lines": ["Shaded pens of woven reed and sailcloth, a water trough as long as a boat, and camels that look at you like you owe them money.", "Nasrin Qadir keeps desert mounts: camels and the tough horses of the Gobi."]},
     {"id": "br_camp", "name": "Darius's Lone Camp", "kind": "hall", "look": "leanto", "x": 236, "y": 462, "w": 5, "h": 3, "roof": "#8a6a3a", "door": [238, 465],
      "keeper": "Darius Kane", "lines": ["A lean-to of sailcloth and dune-glass, one bedroll and a very clean sword. Everything out here is arranged so one person can reach it in the dark.", "Darius Kane keeps no visitors' chair. He keeps the coals warm anyway."]},
 ]
