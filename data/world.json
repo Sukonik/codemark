@@ -4242,6 +4242,14 @@
     450,
     258,
     509
+   ],
+   "wildRects": [
+    [
+     146,
+     476,
+     256,
+     508
+    ]
    ]
   },
   {
@@ -5855,6 +5863,106 @@
     440
    ],
    "max": 3
+  },
+  {
+   "zone": "reach_oasis",
+   "animal": "galah_cockatoo",
+   "rect": [
+    186,
+    474,
+    200,
+    490
+   ],
+   "max": 4
+  },
+  {
+   "zone": "reach_oasis",
+   "animal": "sahara_frog",
+   "rect": [
+    187,
+    479,
+    199,
+    488
+   ],
+   "max": 5
+  },
+  {
+   "zone": "reach_plain",
+   "animal": "gazelle",
+   "rect": [
+    160,
+    476,
+    200,
+    500
+   ],
+   "max": 4,
+   "hours": [
+    5,
+    19
+   ]
+  },
+  {
+   "zone": "reach_dunes",
+   "animal": "fennec_fox",
+   "rect": [
+    150,
+    476,
+    250,
+    506
+   ],
+   "max": 3,
+   "hours": [
+    18,
+    6
+   ]
+  },
+  {
+   "zone": "reach_dunes",
+   "animal": "horned_viper",
+   "rect": [
+    200,
+    480,
+    250,
+    505
+   ],
+   "max": 3,
+   "hours": [
+    17,
+    8
+   ]
+  },
+  {
+   "zone": "reach_crags",
+   "animal": "ibex_male",
+   "rect": [
+    214,
+    490,
+    252,
+    506
+   ],
+   "max": 2
+  },
+  {
+   "zone": "reach_crags",
+   "animal": "ibex_female",
+   "rect": [
+    214,
+    490,
+    252,
+    506
+   ],
+   "max": 3
+  },
+  {
+   "zone": "reach_crags",
+   "animal": "ibex_kid",
+   "rect": [
+    214,
+    490,
+    252,
+    506
+   ],
+   "max": 2
   }
  ],
  "spawns": [
@@ -6489,6 +6597,195 @@
     21
    ],
    "respawnMin": 300
+  },
+  {
+   "enemy": "death_worm",
+   "rect": [
+    200,
+    492,
+    256,
+    508
+   ],
+   "max": 1,
+   "near": 700,
+   "roam": 6,
+   "hours": [
+    6,
+    18
+   ],
+   "respawnMin": 300
+  },
+  {
+   "enemy": "gobi_bear",
+   "rect": [
+    146,
+    492,
+    200,
+    508
+   ],
+   "max": 1,
+   "near": 700,
+   "roam": 6,
+   "hours": [
+    4,
+    11
+   ],
+   "respawnMin": 300
+  },
+  {
+   "enemy": "dune_wraith",
+   "rect": [
+    220,
+    476,
+    256,
+    508
+   ],
+   "max": 1,
+   "near": 700,
+   "roam": 6,
+   "hours": [
+    20,
+    5
+   ],
+   "respawnMin": 300
+  },
+  {
+   "enemy": "saxaul_treant",
+   "rect": [
+    146,
+    476,
+    182,
+    490
+   ],
+   "max": 1,
+   "near": 700,
+   "roam": 4,
+   "hours": [
+    6,
+    18
+   ],
+   "respawnMin": 300
+  },
+  {
+   "enemy": "snow_leopard",
+   "rect": [
+    210,
+    476,
+    256,
+    506
+   ],
+   "max": 2,
+   "near": 700,
+   "roam": 10,
+   "hours": [
+    20,
+    8
+   ]
+  },
+  {
+   "enemy": "saiga_antelope",
+   "rect": [
+    146,
+    476,
+    256,
+    508
+   ],
+   "max": 3,
+   "near": 700,
+   "hours": [
+    6,
+    17
+   ]
+  },
+  {
+   "enemy": "bone_vulture",
+   "rect": [
+    146,
+    476,
+    256,
+    508
+   ],
+   "max": 2,
+   "near": 700,
+   "hours": [
+    8,
+    17
+   ]
+  },
+  {
+   "enemy": "dune_viper",
+   "rect": [
+    146,
+    476,
+    256,
+    508
+   ],
+   "max": 3,
+   "near": 700,
+   "hours": [
+    17,
+    7
+   ]
+  },
+  {
+   "enemy": "shadow_cat",
+   "rect": [
+    146,
+    476,
+    256,
+    508
+   ],
+   "max": 3,
+   "near": 700,
+   "hours": [
+    19,
+    5
+   ]
+  },
+  {
+   "enemy": "argali_ram",
+   "rect": [
+    146,
+    492,
+    256,
+    508
+   ],
+   "max": 2,
+   "near": 700,
+   "hours": [
+    6,
+    18
+   ]
+  },
+  {
+   "enemy": "sand_jerboa",
+   "rect": [
+    146,
+    476,
+    256,
+    508
+   ],
+   "max": 3,
+   "near": 700,
+   "hours": [
+    20,
+    5
+   ]
+  },
+  {
+   "enemy": "sand_stalker",
+   "rect": [
+    146,
+    476,
+    256,
+    508
+   ],
+   "max": 2,
+   "near": 700,
+   "hours": [
+    17,
+    6
+   ]
   }
  ],
  "treeChars": {

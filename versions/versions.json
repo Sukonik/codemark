@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.24.5",
+   "name": "Desert Wildlife",
+   "date": "2026-12-09",
+   "commit": "pending",
+   "summary": "The Barren Reach comes alive: eight huntable desert animals that keep their own hours, and the twelve Gobi mobs, from tiny jerboas to 200% bosses.",
+   "highlights": [
+    "Safe hunting near the oasis: Galah Cockatoo, Sahara Frog and Gazelle by day, Fennec Fox by night, Horned Viper at dusk and dawn, and Nubian Ibex (male, female and kid) in the crags",
+    "Twelve Gobi mobs in the open dunes: Death Worm, Gobi Bear, Dune Wraith and Saxaul Treant (bosses, 200% of an NPC), Snow Leopard, Bone Vulture, Argali Ram and Sand Stalker (elites), Saiga Antelope, Dune Viper, Shadow Cat and Sand Jerboa",
+    "Mobs keep day or night hours, so the heat matters: shadow cats and jerboas hunt at night, worms and rams by day",
+    "Each mob drops its own crafting item, and the bosses are rare with long respawns",
+    "New items from hunting: frog legs, fennec pelt, ibex horn, viper fang and more",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "desktop-mob-death_worm.jpg",
+    "desktop-mob-dune_wraith.jpg",
+    "desktop-mob-argali_ram.jpg",
+    "desktop-mob-sand_stalker.jpg",
+    "desktop-gazelle.jpg"
+   ]
+  },
+  {
    "version": "v0.24.4",
    "name": "Twelve Horses",
    "date": "2026-12-09",

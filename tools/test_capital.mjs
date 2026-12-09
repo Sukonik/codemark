@@ -23,7 +23,7 @@ assert.ok(!near(shut, 110, 250), 'the capital stays behind the gate'); assert.ok
 const cap = W.places.find(p => p.id === 'kingsreach'); assert.ok(cap && !cap.wild);
 for (const id of ['kingsreach_inn', 'kingsreach_forge', 'kingsreach_market', 'valcrest_keep']) { const b = W.buildings.find(b => b.id === id); assert.ok(b, id); assert.ok(b.door[0] >= cap.rect[0] && b.door[0] <= cap.rect[2] && b.door[1] <= cap.rect[3]); assert.ok(near(open, b.door[0], b.door[1]), id + ' door reachable'); }
 assert.ok(D.biz.shops.kingsreach_inn.rooms.length === 3 && D.biz.shops.kingsreach_forge.forge && D.biz.shops.kingsreach_market.sells.length);
-assert.ok(!W.spawns.some(s => s.rect[3] >= cap.rect[1]), 'no monsters in or near the capital');
+assert.ok(!W.spawns.some(s => !G.enemyDef(s.enemy)?.desert && s.rect[3] >= cap.rect[1]), 'no monsters in or near the capital');   // the desert mobs live far south, in the Barren Reach
 for (const id of ['aldric', 'elinor', 'cedric']) { const n = npc(id); assert.ok(n && !n.proposed && n.where === 'Kingsreach' && near(open, n.x, n.y), id); }
 for (const id of ['rennick', 'hartley', 'corin']) { const n = npc(id); assert.ok(n && n.proposed && n.where === 'Kingsreach' && near(open, n.x, n.y), id); }
 // ---- the king receives those who are known ----

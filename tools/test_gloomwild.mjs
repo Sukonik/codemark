@@ -15,7 +15,7 @@ const D = G.D, W = D.world, E = D.items.enemies;
 const mobs = Object.entries(E).filter(([, e]) => e.jungle);
 
 // ---- the mobs: 8 common, 4 epic wanderers, 6 supers that keep to caves and hours ----
-const tier = t => mobs.filter(([, e]) => e.tier === t && !e.boss).map(([id]) => id);
+const tier = t => mobs.filter(([, e]) => e.tier === t && !e.boss && !e.desert).map(([id]) => id);
 assert.equal(tier('common').length, 8, 'eight common mobs'); assert.equal(tier('epic').length, 8, 'eight epic mobs (4 wanderers and 4 from Mobs 2)'); assert.equal(tier('super').length, 6, 'six super mobs');
 for (const id of ['horned_beetle', 'creepy_moth', 'goober_goblin', 'jungle_dog', 'evil_pixy', 'velociraptor', 'saber_cat', 'dire_wolf', 'grand_spider', 'black_bear', 'jungle_centaur']) assert.ok(E[id], 'asked-for mob ' + id);
 for (const [id, e] of mobs) { assert.ok(e.sprite === id && e.hp > 0 && e.damage > 0 && e.speed > 0 && e.drops?.table?.length, id + ' is complete'); assert.ok(!/—/.test(JSON.stringify(e)), 'no em dashes'); }

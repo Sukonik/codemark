@@ -51,7 +51,7 @@ assert.ok(G.S.flags.tourneyWon && G.S.gold > 500);
 const du = G.duetSetup('dagny'); assert.ok(du.bpm >= 160 && du.windowMs > 0);
 // ---- v6 mobs ----
 const enemies = new Set(W.spawns.map(s => s.enemy)); const M = D.sprites.mobs;
-for (const id of enemies) { if (D.items.enemies[id]?.cutout) continue; /* v0.22.4: the sea cutouts are drawn in textures.js */ assert.ok(M[id], id + ' has a v6 creature'); const r = normalizeRecipe(M[id].recipe); assert.ok(r.version === 6 && r.preset.animation_frames.idle >= 1 && r.preset.animation_frames.walk >= 1 && r.preset.animation_frames.action >= 1, id); assert.ok(M[id].size >= 28 && M[id].size <= 130 && [96, 128].includes(M[id].px)); }
+for (const id of enemies) { if (D.items.enemies[id]?.cutout) continue; /* v0.22.4: the sea cutouts are drawn in textures.js */ assert.ok(M[id], id + ' has a v6 creature'); const r = normalizeRecipe(M[id].recipe); assert.ok(r.version === 6 && r.preset.animation_frames.idle >= 1 && r.preset.animation_frames.walk >= 1 && r.preset.animation_frames.action >= 1, id); assert.ok(M[id].size >= (D.items.enemies[id]?.desert ? 13 : 28) && M[id].size <= 130 && [96, 128].includes(M[id].px)); }
 assert.ok(M.kraken.size >= 100 && M.rot_mother.size >= 100, 'bosses are big');
 assert.ok(!JSON.stringify([D.npcs, D.houses, D.guilds, D.bards]).includes('—'), 'no em dashes');
 console.log('House tests passed.');
