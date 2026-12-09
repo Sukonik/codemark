@@ -1,6 +1,6 @@
 // Run: node tools/audit_quests.mjs. Non-zero exit for missing or invalid quest targets.
 import { readFileSync } from 'node:fs';
-import { audit, objectives, mapFor, mapSvg } from '../js/quest-compass.js';
+import { audit, objectives, mapFor, mapSvg, guidanceTarget, bearing, waypointAt, TYPES, PLAYER_COLOR } from '../js/quest-compass.js';
 import assert from 'node:assert/strict';
 const D=Object.fromEntries(['world','maps','quests','npcs','rescues','bases','followers','races','sea','land','applewick'].map(k=>[k,JSON.parse(readFileSync(new URL('../data/'+k+'.json',import.meta.url),'utf8'))]));
 const issues=audit(D);for(const i of issues)console.log(i.severity.toUpperCase(),i.id,i.message);
@@ -10,5 +10,17 @@ S.quests.mark_remembers.step=2;assert.equal(objectives(D,S).find(r=>r.type==='qu
 S.rescues.millers_apprentice.state='done';assert.equal(objectives(D,S).filter(r=>r.type==='rescue').length,0);
 S.quests.mark_remembers.done=true;assert.equal(objectives(D,S).length,0);
 S.quests.far_chart={step:1};rows=objectives(D,S);assert.equal(rows[0].points.length,6);const view=mapFor(D,rows[0].points[0]);assert.ok(mapSvg(D,S,view,rows,rows[0].id).includes('quest map'));
+const chartGuide={kind:'objective',id:rows[0].id,label:rows[0].points[1].label,x:rows[0].points[1].x,y:rows[0].points[1].y};
+assert.equal(guidanceTarget(D,S,rows,chartGuide).label,chartGuide.label);
+const chosen=rows[0].points[1];S.discovered.push(D.sea.charting.islands.find(id=>D.world.places.find(p=>p.id===id)?.name===chosen.label));rows=objectives(D,S);
+assert.notEqual(guidanceTarget(D,S,rows,chartGuide)?.label,chartGuide.label);
+assert.equal(bearing({x:16,y:16},{x:0,y:-10}).direction,'N');
+assert.equal(bearing({x:16,y:16},{x:10,y:0}).direction,'E');
+assert.equal(bearing({x:16,y:16},{x:0,y:0}).near,true);
+const v=mapFor(D,{x:12,y:19});const wp=waypointAt(D,v,(12-v.rect[0]+.5)*8,(19-v.rect[1]+.5)*8);assert.equal(wp.x,12);assert.equal(wp.y,19);
+assert.equal(waypointAt(D,v,-1,0),null);assert.equal(guidanceTarget(D,S,[],{kind:'waypoint',point:wp}).x,12);
+assert.equal(guidanceTarget(D,S,[],chartGuide),null);
+assert.equal(TYPES.rescue.color,'#780e24');assert.equal(TYPES.bounty.color,TYPES.companion.color);assert.equal(PLAYER_COLOR,'#008cff');
+assert.ok(mapSvg(D,S,v,[],null,{waypoint:wp}).includes('Personal waypoint'));
 console.log('Quest Compass smoke tests passed; '+issues.length+' audit findings.');
 process.exitCode=issues.some(i=>i.severity==='error')?1:0;

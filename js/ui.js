@@ -135,6 +135,7 @@ export function startHud() {
   $('btnRide').onclick = () => (UI.onHorse || UI.onRide)();
   $('btnMap').onclick = () => openMenu('map');
   $('btnQuestCompass').onclick = () => openQuestCompass();
+  $('questCompassGuide').onclick = () => openQuestCompass();
   $('btnVehicle').onclick = () => { if (G.vehRiding()) { toast(G.vehDismount().msg, 'good'); refreshHud(); } else openMenu('vehicle'); };
   $('btnDog').onclick = () => UI.onDog && UI.onDog(); $('btnCat').onclick = () => UI.onCat && UI.onCat(); $('btnEagle').onclick = () => UI.onEagle && UI.onEagle();
   if (!window.__spellTimer) window.__spellTimer = setInterval(() => { if (G.S && !$('hud').hidden) { refreshSpellBar(); refreshCastBtn(); } }, 300);
@@ -233,16 +234,17 @@ export function wireMusicPad() {
 }
 export function refreshClock() { $('hudClock').innerHTML = `<span class="d">Day ${G.S.time.day}</span>${G.clock()}`; }
 export function refreshQuest() {
-  const el = $('questTrack'); if (!el || !G.S) return;
+  const el = $('questTrackText'); if (!el || !G.S) return;
   const active = G.D.quests.quests.find(q => G.S.quests[q.id] && !G.S.quests[q.id].done);
   // v0.15.4: open rescue jobs show here too
   const jobs = Object.entries(G.S.rescues || {}).filter(([, st]) => st.state === 'active').map(([id]) => {
     const r = G.rescueDef(id), left = G.captorsLeft(id);
     return `<b>${esc(r.title)}</b>${left ? `${left} captor${left > 1 ? 's' : ''} left to deal with` : `The way is clear. Free ${esc(G.npcInfo(r.hostage).name.split(' ')[0])}.`}`;
   });
-  if (!active && !jobs.length) { el.hidden = true; return; }
-  el.hidden = false;
-  el.innerHTML = (active ? `<b>${esc(active.title)}</b>${esc(active.steps[G.S.quests[active.id].step]?.text || 'Objective needs review')}` : '') + jobs.join('');
+  el.hidden = !active && !jobs.length;
+  const html=(active ? `<b>${esc(active.title)}</b>${esc(active.steps[G.S.quests[active.id].step]?.text || 'Objective needs review')}` : '') + jobs.join('');
+  if(el.innerHTML!==html)el.innerHTML=html;
+  refreshCompassGuide();
 }
 let lastAction = null, actionBtn = null;
 export function setAction(label) {   // v0.23.5.6: the target scan calls this every 80 ms, so only touch the page when the label changes (no needless layout near doors and signs)
@@ -837,34 +839,90 @@ export function openMenu(active) {
 }
 // v0.21.9 Town Map: a flat one-colour map of the town you are in, plus a Key (symbols and the places you have been).
 // Quest Compass is independent of intelligent-map perks. All targets are derived from current state.
-let compassView = { filter: 'active', map: '', selected: '' };
+// Session-only guidance: never mutate a save or auto-move the player.
+let compassView = { filter:'active', map:'', selected:'', point:0, labels:true, placing:false };
+let compassSession = { state:null, guide:null, waypoint:null, show:true };
 function compassRows() { return QC.objectives(G.D,G.S,G.questAvailable); }
+function compassNav(){
+  if(compassSession.state!==G.S) compassSession={state:G.S,guide:null,waypoint:null,show:true};
+  return compassSession;
+}
 function openQuestCompass(id = '') {
-  compassView = { filter: id.startsWith('available:') ? 'available' : 'active', map: '', selected: id };
+  const nav=compassNav(),tracked=nav.guide?.kind==='objective'?nav.guide.id:'';
+  id=id||tracked;
+  compassView={...compassView,filter:id.startsWith('available:')?'available':'active',map:'',selected:id,point:0,placing:false};
   openMenu('questCompass');
 }
-function bindQuestJournal(body) {
-  body.onclick = e => { const b=e.target.closest('[data-qc-open]'); if(b) openQuestCompass(b.dataset.qcOpen); };
+function bindQuestJournal(body) { body.onclick=e=>{const b=e.target.closest('[data-qc-open]');if(b)openQuestCompass(b.dataset.qcOpen);}; }
+function setCompassGuide(row,p){
+  if(!row||!p)return;
+  const nav=compassNav();nav.guide={kind:'objective',id:row.id,label:p.label,x:p.x,y:p.y};nav.show=true;refreshCompassGuide();
+}
+export function refreshCompassGuide(){
+  const el=$('questCompassGuide'),track=$('questTrack'),text=$('questTrackText');
+  if(!el||!G.S)return;
+  const nav=compassNav();let target=null;
+  if(nav.guide){
+    target=QC.guidanceTarget(G.D,G.S,nav.guide.kind==='objective'?compassRows():[],nav.guide);
+    if(!target)nav.guide=null;
+    else if(nav.guide.kind==='objective')nav.guide={kind:'objective',id:target.id,label:target.label,x:target.x,y:target.y};
+  }
+  const show=!!target&&nav.show;el.hidden=!show;
+  if(show){
+    const b=QC.bearing(G.S.pos,target),msg=b.near?'At destination · complete the objective':b.direction+' · '+Math.ceil(b.tiles)+' tiles away';
+    const key=[target.title,target.label,msg].join('|');
+    if(el.dataset.sig!==key){el.dataset.sig=key;el.querySelector('strong').textContent=target.title;el.querySelector('small').textContent=target.label+' · '+msg;}
+    const arrow=el.querySelector('.qc-arrow');arrow.style.transform='rotate('+Math.round(b.degrees)+'deg)';arrow.style.color=target.color;el.classList.toggle('near',b.near);
+  }
+  if(track&&text)track.hidden=el.hidden&&text.hidden;
 }
 function renderQuestCompass() {
-  const all=compassRows(), D=G.D,S=G.S,views=QC.regions(D), current=QC.mapFor(D,{x:S.pos.x/32,y:S.pos.y/32});
-  const rows=all.filter(r=>compassView.filter==='all'||(compassView.filter==='active'?r.type!=='available':r.type===compassView.filter));
+  const all=compassRows(),D=G.D,S=G.S,nav=compassNav(),views=QC.regions(D),current=QC.mapFor(D,{x:S.pos.x/32,y:S.pos.y/32});
+  const rows=all.filter(r=>compassView.filter==='all'||(compassView.filter==='active'?r.type!=='available':compassView.filter==='mission'?['bounty','companion'].includes(r.type):r.type===compassView.filter));
   const selected=rows.find(r=>r.id===compassView.selected)||rows.find(r=>r.points.length)||null;
+  if(selected?.id!==compassView.selected)compassView.point=0;
   compassView.selected=selected?.id||'';
-  const target=selected?.points[0], view=views.find(v=>v.id===compassView.map)|| (target?QC.mapFor(D,target):current);
+  const target=selected?.points[compassView.point]||selected?.points[0],guide=QC.guidanceTarget(D,S,all,nav.guide);
+  const view=views.find(v=>v.id===compassView.map)||(target?QC.mapFor(D,target):nav.waypoint?QC.mapFor(D,nav.waypoint):current);
   const ids=new Set([view.id,current.id,...views.filter(v=>!v.id.startsWith('place:')).map(v=>v.id),...rows.flatMap(r=>r.points.map(p=>QC.mapFor(D,p).id)),...(S.discovered||[]).map(id=>'place:'+id)]);
+  if(nav.waypoint)ids.add(QC.mapFor(D,nav.waypoint).id);
   const options=views.filter(v=>ids.has(v.id));
-  const filters=[['active','Active'],['all','All'],...Object.entries(QC.TYPES).map(([id,t])=>[id,t.label])];
+  const filters=[['active','Active'],['all','All'],['quest','Quests'],['rescue','Rescues'],['mission','Missions'],['available','Available']];
   const filterHtml=filters.map(([id,name])=>`<option value="${id}"${id===compassView.filter?' selected':''}>${name}</option>`).join('');
   const pick=options.map(v=>`<option value="${esc(v.id)}"${v.id===view.id?' selected':''}>${v.town?'Town: ':v.id.startsWith('place:')?'Area: ':''}${esc(v.name)}</option>`).join('');
-  const legend=Object.values(QC.TYPES).map(t=>`<span style="color:${t.color};font-weight:bold">${t.glyph} ${t.label}</span>`).join(' · ');
-  const list=rows.map(r=>`<li class="row"><span class="grow"><b>${esc(r.title)}</b><small>${esc(r.detail)}<br>${r.points.length?esc(r.points.map(p=>p.label).join(' / ')):'Location not mapped yet'}</small></span>${r.points.length?`<button data-qc-select="${esc(r.id)}" aria-pressed="${r.id===compassView.selected}">Locate</button>`:''}</li>`).join('');
-  const more=selected&&selected.points.length>1?`<p>Destinations:</p><div class="btns">${selected.points.map((p,i)=>`<button data-qc-point="${i}">${esc(p.label)}</button>`).join('')}</div>`:'';
-  return `<p>Find your next objective. Markers move as quests progress. Select Locate to open the right area.</p><div class="mapTabs"><label>Filter <select data-qc-filter>${filterHtml}</select></label> <button data-qc-here>My location</button></div><label class="mapPick">Map <select data-qc-map>${pick}</select></label><div class="mapBox">${QC.mapSvg(D,S,view,rows,compassView.selected)}</div><p class="mapNote">Blue dot = you · ${legend}</p>${selected?`<h4>${esc(selected.title)}</h4><p>${esc(selected.detail)}</p>`:''}${more}<h3 class="section">Objectives (${rows.length})</h3><ul class="list">${list||'<li class="empty">No objectives in this filter. Ask at an inn or quest board.</li>'}</ul>`;
+  const legend=`<span class="qc-key"><i style="background:${QC.PLAYER_COLOR}"></i>You</span> <span class="qc-key"><i style="background:${QC.TYPES.quest.color}"></i>Quest</span> <span class="qc-key"><i style="background:${QC.TYPES.rescue.color}"></i>Rescue</span> <span class="qc-key"><i style="background:${QC.TYPES.bounty.color}"></i>Mission</span> <span class="qc-key"><i style="background:${QC.WAYPOINT_COLOR}"></i>Waypoint</span>`;
+  const list=rows.map(r=>`<li class="row"><span class="grow"><b><span style="color:${QC.TYPES[r.type].color}">◆</span> ${esc(r.title)}</b><small>${esc(r.detail)}${r.points.map(p=>'<br>'+esc(QC.locationText(D,p))).join('')||'<br>Location not mapped yet'}</small></span>${r.points.length?`<button data-qc-select="${esc(r.id)}" aria-pressed="${r.id===compassView.selected}">Locate</button>`:''}</li>`).join('');
+  const more=selected&&selected.points.length>1?`<p>Choose a destination:</p><div class="btns">${selected.points.map((p,i)=>`<button data-qc-point="${i}" aria-pressed="${i===compassView.point}">${esc(p.label)}</button>`).join('')}</div>`:'';
+  const status=guide?`<p class="qc-guide-status"><b>Tracking: ${esc(guide.title)}</b><br>${esc(QC.locationText(D,guide))}</p>`:'<p class="mapNote">No destination tracked.</p>';
+  const tools=`<div class="btns"><button data-qc-place aria-pressed="${compassView.placing}">${compassView.placing?'Cancel placement':'Place waypoint'}</button><button data-qc-labels aria-pressed="${compassView.labels}">${compassView.labels?'Hide labels':'Show labels'}</button></div>`;
+  const waypoint=nav.waypoint?`<p><b>Personal waypoint</b><br>${esc(QC.locationText(D,nav.waypoint))}</p><div class="btns"><button data-qc-waypoint>Track waypoint</button><button data-qc-remove>Remove waypoint</button></div>`:'';
+  return `<p>Tap a marker or choose Locate. Select Track to follow its current objective in game.</p><div class="mapTabs"><label>Filter <select data-qc-filter>${filterHtml}</select></label> <button data-qc-here>My location</button></div><label class="mapPick">Map <select data-qc-map>${pick}</select></label>${tools}${compassView.placing?'<p class="mapNote">Tap an exact map tile or enter coordinates below.</p>':''}<div class="mapBox qc-map-box${compassView.placing?' placing':''}" data-qc-view="${esc(view.id)}">${QC.mapSvg(D,S,view,rows,compassView.selected,{target:guide,waypoint:nav.waypoint,labels:compassView.labels})}</div><div class="qc-legend">${legend}</div>${compassView.placing?`<div class="qc-coordinate"><label>Tile X <input type="number" data-qc-x min="${view.rect[0]}" max="${view.rect[2]}" step="1" value="${Math.floor(S.pos.x/32)}"></label><label>Tile Y <input type="number" data-qc-y min="${view.rect[1]}" max="${view.rect[3]}" step="1" value="${Math.floor(S.pos.y/32)}"></label><button data-qc-coordinate>Set waypoint</button></div>`:''}${selected?`<h4>${esc(selected.title)}</h4><p>${esc(selected.detail)}</p>${target?`<p><b>${esc(QC.locationText(D,target))}</b></p><div class="btns"><button data-qc-track>Track objective</button></div>`:''}`:''}${more}${waypoint}<h4>In-game compass</h4>${status}<div class="btns"><button data-qc-toggle aria-pressed="${nav.show}">${nav.show?'Hide in-game compass':'Show in-game compass'}</button>${guide?'<button data-qc-stop>Stop tracking</button>':''}</div><p class="mapNote">Arrow and dashed line show direct direction, not a safe or walkable route. Gates and terrain still apply.</p><h3 class="section">Objectives (${rows.length})</h3><ul class="list">${list||'<li class="empty">No objectives in this filter. Ask at an inn or quest board.</li>'}</ul>`;
 }
 function bindQuestCompass(body) {
-  body.onchange=e=>{if(e.target.matches('[data-qc-filter]')){compassView.filter=e.target.value;compassView.selected='';compassView.map='';renderSheet();}else if(e.target.matches('[data-qc-map]')){compassView.map=e.target.value;renderSheet();}};
-  body.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-qc-here'))compassView.map=QC.mapFor(G.D,{x:G.S.pos.x/32,y:G.S.pos.y/32}).id;else if(b.dataset.qcSelect){compassView.selected=b.dataset.qcSelect;compassView.map='';}else if(b.dataset.qcPoint!=null){const r=compassRows().find(r=>r.id===compassView.selected),p=r?.points[Number(b.dataset.qcPoint)];if(!p)return;compassView.map=QC.mapFor(G.D,p).id;}else return;renderSheet();};
+ const choosePin=(id,index=0,track=false)=>{const r=compassRows().find(r=>r.id===id);if(!r)return;compassView.selected=id;compassView.point=index;const p=r.points[index];if(p){compassView.map=QC.mapFor(G.D,p).id;if(track)setCompassGuide(r,p);}};
+ const place=p=>{if(!p){toast('Choose a valid map tile.');return;}const nav=compassNav();nav.waypoint=p;nav.guide={kind:'waypoint',point:p};nav.show=true;compassView.placing=false;refreshCompassGuide();renderSheet();};
+ body.onchange=e=>{if(e.target.matches('[data-qc-filter]')){compassView.filter=e.target.value;compassView.selected='';compassView.point=0;compassView.map='';renderSheet();}else if(e.target.matches('[data-qc-map]')){compassView.map=e.target.value;renderSheet();}};
+ body.onkeydown=e=>{const pin=e.target.closest('[data-qc-pin]');if(pin&&(e.key==='Enter'||e.key===' ')){e.preventDefault();choosePin(pin.dataset.qcPin,Number(pin.dataset.qcIndex),true);renderSheet();}};
+ body.onclick=e=>{
+  const nav=compassNav(),box=body.querySelector('[data-qc-view]'),view=QC.regions(G.D).find(v=>v.id===box?.dataset.qcView);
+  const svg=e.target.closest('svg.qc-map');
+  if(svg&&compassView.placing&&view){const matrix=svg.getScreenCTM();if(!matrix)return;const a=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());place(QC.waypointAt(G.D,view,a.x,a.y));return;}
+  const pin=e.target.closest('[data-qc-pin]');if(pin){choosePin(pin.dataset.qcPin,Number(pin.dataset.qcIndex),true);renderSheet();return;}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-qc-here'))compassView.map=QC.mapFor(G.D,{x:G.S.pos.x/32,y:G.S.pos.y/32}).id;
+  else if(b.dataset.qcSelect)choosePin(b.dataset.qcSelect,0,true);
+  else if(b.dataset.qcPoint!=null)choosePin(compassView.selected,Number(b.dataset.qcPoint),true);
+  else if(b.hasAttribute('data-qc-track')){const r=compassRows().find(r=>r.id===compassView.selected);setCompassGuide(r,r?.points[compassView.point]||r?.points[0]);closeSheet();return;}
+  else if(b.hasAttribute('data-qc-place'))compassView.placing=!compassView.placing;
+  else if(b.hasAttribute('data-qc-labels'))compassView.labels=!compassView.labels;
+  else if(b.hasAttribute('data-qc-coordinate')&&view){const x=body.querySelector('[data-qc-x]').valueAsNumber,y=body.querySelector('[data-qc-y]').valueAsNumber;if(!Number.isInteger(x)||!Number.isInteger(y)){toast('Enter whole tile coordinates.');return;}place(QC.waypointAt(G.D,view,(x-view.rect[0]+.5)*8,(y-view.rect[1]+.5)*8));return;}
+  else if(b.hasAttribute('data-qc-waypoint')&&nav.waypoint){nav.guide={kind:'waypoint',point:nav.waypoint};nav.show=true;}
+  else if(b.hasAttribute('data-qc-remove')){nav.waypoint=null;if(nav.guide?.kind==='waypoint')nav.guide=null;}
+  else if(b.hasAttribute('data-qc-toggle'))nav.show=!nav.show;
+  else if(b.hasAttribute('data-qc-stop'))nav.guide=null;
+  else return;
+  refreshCompassGuide();renderSheet();
+ };
 }
 
 let mapView = { town: '', tab: 'map' };

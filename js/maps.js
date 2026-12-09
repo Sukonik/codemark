@@ -82,6 +82,6 @@ export function svg(townId) {
     out += `<text x="${X + BW / 2}" y="${Y + BH / 2 + 4}" text-anchor="middle" font-size="${BW < 28 ? 10 : 13}" font-weight="700" fill="#fff" stroke="${T.ink}" stroke-width=".4">${b.n}</text>`;
   }
   const px = G.S.pos.x / 32, py = G.S.pos.y / 32;
-  if (px >= x0 && px <= x1 + 1 && py >= y0 && py <= y1 + 1) out += `<g class="you"><circle cx="${(px - x0) * TILE}" cy="${(py - y0) * TILE}" r="6" fill="#e8403a" stroke="#fff" stroke-width="2"/></g>`;
+  if (px >= x0 && px <= x1 + 1 && py >= y0 && py <= y1 + 1) out += `<g class="you"><circle cx="${(px - x0) * TILE}" cy="${(py - y0) * TILE}" r="6" fill="#008cff" stroke="#fff" stroke-width="2"/></g>`;
   return out + markerSvg(c.rect, objectives(G.D, G.S)) + '</svg>';
 }
