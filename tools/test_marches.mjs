@@ -25,7 +25,7 @@ assert.ok(!near(shut, 100, 200) && !near(shut, 100, 185), 'nothing south of the 
 assert.ok(near(open, 100, 200), 'Fort Dunmore can be reached once the gate is open');
 for (const id of ['dunmore_inn', 'dunmore_forge', 'dunmore_ward']) { const b = W.buildings.find(b => b.id === id); assert.ok(b && b.door[1] >= fort.rect[1] && b.door[1] <= fort.rect[3]); assert.ok(near(open, b.door[0], b.door[1]), id + ' door reachable'); }
 assert.ok(D.biz.shops.dunmore_inn.rooms.length === 3 && D.biz.shops.dunmore_forge.forge);
-assert.ok(W.spawns.filter(s => s.rect[1] >= marches.rect[1]).every(s => s.enemy === 'slime'), 'only weak slimes in the Marches');
+assert.ok(W.spawns.filter(s => s.rect[1] >= marches.rect[1] && s.rect[1] <= marches.rect[3]).every(s => s.enemy === 'slime'), 'only weak slimes in the Marches');
 // ---- crest law: the stages walk Voss, Naomi, Voss ----
 const npc = id => D.npcs.npcs.find(n => n.id === id);
 fresh(); const voss = npc('voss'), naomi = npc('naomi');

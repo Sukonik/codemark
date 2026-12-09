@@ -171,6 +171,152 @@
      "chance": 0.5
     }
    ]
+  },
+  "galah_cockatoo": {
+   "name": "Galah Cockatoo",
+   "kind": "wild",
+   "speed": 30,
+   "flee": 120,
+   "hp": 2,
+   "drops": [
+    {
+     "item": "feather",
+     "n": 2
+    },
+    {
+     "item": "raw_meat",
+     "n": 1,
+     "chance": 0.4
+    }
+   ]
+  },
+  "sahara_frog": {
+   "name": "Sahara Frog",
+   "kind": "wild",
+   "speed": 18,
+   "flee": 70,
+   "hp": 1,
+   "drops": [
+    {
+     "item": "frog_legs",
+     "n": 1
+    }
+   ]
+  },
+  "gazelle": {
+   "name": "Gazelle",
+   "kind": "wild",
+   "speed": 30,
+   "flee": 150,
+   "hp": 9,
+   "drops": [
+    {
+     "item": "venison",
+     "n": 2
+    },
+    {
+     "item": "hide",
+     "n": 1
+    },
+    {
+     "item": "gazelle_horn",
+     "n": 1,
+     "chance": 0.25
+    }
+   ]
+  },
+  "fennec_fox": {
+   "name": "Fennec Fox",
+   "kind": "wild",
+   "speed": 32,
+   "flee": 120,
+   "hp": 5,
+   "drops": [
+    {
+     "item": "fennec_pelt",
+     "n": 1
+    },
+    {
+     "item": "raw_meat",
+     "n": 1,
+     "chance": 0.5
+    }
+   ]
+  },
+  "horned_viper": {
+   "name": "Horned Viper",
+   "kind": "wild",
+   "speed": 20,
+   "flee": 60,
+   "hp": 3,
+   "drops": [
+    {
+     "item": "viper_fang",
+     "n": 1
+    },
+    {
+     "item": "raw_meat",
+     "n": 1,
+     "chance": 0.4
+    }
+   ]
+  },
+  "ibex_male": {
+   "name": "Nubian Ibex (male)",
+   "kind": "wild",
+   "speed": 22,
+   "flee": 110,
+   "hp": 14,
+   "drops": [
+    {
+     "item": "venison",
+     "n": 3
+    },
+    {
+     "item": "hide",
+     "n": 1
+    },
+    {
+     "item": "ibex_horn",
+     "n": 1,
+     "chance": 0.5
+    }
+   ]
+  },
+  "ibex_female": {
+   "name": "Nubian Ibex (female)",
+   "kind": "wild",
+   "speed": 24,
+   "flee": 120,
+   "hp": 10,
+   "drops": [
+    {
+     "item": "venison",
+     "n": 2
+    },
+    {
+     "item": "hide",
+     "n": 1
+    },
+    {
+     "item": "ibex_horn",
+     "n": 1,
+     "chance": 0.2
+    }
+   ]
+  },
+  "ibex_kid": {
+   "name": "Nubian Ibex (kid)",
+   "kind": "wild",
+   "speed": 30,
+   "flee": 130,
+   "hp": 4,
+   "drops": [
+    {
+     "item": "venison",
+     "n": 1
+    }
+   ]
   }
  },
  "tendCooldownDays": 1,

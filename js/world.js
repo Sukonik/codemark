@@ -409,7 +409,8 @@ export class WorldScene extends Phaser.Scene {
     if (!this.fauna?.length) return;
     const S = G.S, dt = Math.min(delta, 50) / 1000, vis = this.cameras.main.worldView;
     for (const a of this.fauna) {
-      const near = a.x > vis.x - 80 && a.x < vis.right + 80 && a.y > vis.y - 80 && a.y < vis.bottom + 80; a.s.setVisible(near); if (!near) continue;
+      a.hidden = !!(a.zone.hours && !G.inHours(G.hourNow(), a.zone.hours));   // v0.24.5: desert animals keep to their own hours
+      const near = !a.hidden && a.x > vis.x - 80 && a.x < vis.right + 80 && a.y > vis.y - 80 && a.y < vis.bottom + 80; a.s.setVisible(near); if (!near) continue;
       const d = Math.hypot(a.x - S.pos.x, a.y - S.pos.y); let vx = 0, vy = 0, sp = a.def.speed;
       if (a.def.kind === 'wild' && d < (a.def.flee || 80)) { const an = Math.atan2(a.y - S.pos.y, a.x - S.pos.x); vx = Math.cos(an); vy = Math.sin(an); sp *= 2.4; }
       else if (time < a.pause) { /* standing */ }
@@ -575,7 +576,7 @@ export class WorldScene extends Phaser.Scene {
     if (sp.hours && !G.inHours(G.hourNow(), sp.hours)) return;               // super mobs of the Gloomwild keep to their own hours
     if (sp.whileBase && !G.baseUp(sp.whileBase)) return;                     // v0.20.3.7: lane loiterers come only while their camp stands
     if (G.nowMin() < (sp.coolUntil || 0)) return;                            // and stay away for a while after a fight
-    if (cfg.jungle) { const px = S.pos.x / T, py = S.pos.y / T, r = sp.rect; if (px < r[0] - 6 || px > r[2] + 6 || py < r[1] - 6 || py > r[3] + 6) return; }   // only while you are in or beside the Gloomwild
+    if (cfg.jungle || cfg.desert) { const px = S.pos.x / T, py = S.pos.y / T, r = sp.rect; if (px < r[0] - 6 || px > r[2] + 6 || py < r[1] - 6 || py > r[3] + 6) return; }   // only while you are in or beside the Gloomwild
     let n = 0; for (const m of this.slimes) if (m.kind === sp.enemy && !m.leaving) n++;
     if (n >= sp.max) return;
     const [x0, y0, x1, y1] = sp.rect;
@@ -583,7 +584,7 @@ export class WorldScene extends Phaser.Scene {
       let x = cave ? cave.mouth[0] * T + 16 : (x0 + Math.random() * (x1 - x0)) * T, y = cave ? cave.mouth[1] * T + 16 : (y0 + Math.random() * (y1 - y0)) * T;
       if (sp.near && !cave) { const a = Math.random() * 6.28, r = 220 + Math.random() * (sp.near - 220); x = S.pos.x + Math.cos(a) * r; y = S.pos.y + Math.sin(a) * r; if (x < x0 * T || x > (x1 + 1) * T || y < y0 * T || y > (y1 + 1) * T) continue; }   // jungle mobs appear near you, not across the map
       const far = Phaser.Math.Distance.Between(x, y, S.pos.x, S.pos.y);
-      if (cfg.jungle && far > 1100) continue;
+      if ((cfg.jungle || cfg.desert) && far > 1100) continue;
       if (this.free(x, y, 10, 8) && far > (cave ? 60 : sp.enemy === 'slime' ? 220 : 120) && (sp.base || sp.rescue || !G.townOfTile(Math.floor(x / T), Math.floor(y / T)))) {   // v0.20.3: camps and bases sit inside named lands (the Orchard Road, Lyceria, the flanks), so their guards are exempt from the no-mobs-in-towns rule; this is why the old hostage camps never filled
         const key = cfg.sprite || (sp.enemy === 'troll' ? 'troll' : 'slime');
         let s, base = 1, v6 = null, face = 0;
@@ -624,13 +625,15 @@ export class WorldScene extends Phaser.Scene {
       if (cfg.regen && sl.hp < cfg.hp && time - (sl.hurtAt || 0) > cfg.regen.idleMs && time > (sl.regenAt || 0)) { sl.regenAt = time + cfg.regen.every; sl.hp = Math.min(cfg.hp, sl.hp + cfg.regen.amount); this.float(sl.x, sl.y - 70, `+${cfg.regen.amount}`, '#8fe05a'); }
       if (d < 280 && !sl.noted) { sl.noted = true; G.noteMob(sl.kind, 'seen'); }
       if (sl.windUntil && time >= sl.windUntil) { sl.windUntil = 0; sl.lungeUntil = time + cfg.lunge.ms; }
-      if (!stunned && !sl.leaving && !calm && cfg.jungle) this.mobSkills(sl, cfg, d, time);
+      if (!stunned && !sl.leaving && !calm && (cfg.jungle || cfg.desert)) this.mobSkills(sl, cfg, d, time);
       let spd = cfg.speed;
       if (stunned) { /* frozen */ }
       else if (sl.leaving) {
-        const cave = G.D.world.caves.find(c => c.id === sp.cave), cx = cave.mouth[0] * T + 16, cy = cave.mouth[1] * T + 16, dc = Math.hypot(cx - sl.x, cy - sl.y);
+        const cave = sp.cave && G.D.world.caves.find(c => c.id === sp.cave);
+        if (!cave) { if (d > 360) { this.removeMob(sl, i); continue; } vx = (sl.x - S.pos.x) / (d || 1); vy = (sl.y - S.pos.y) / (d || 1); }   // v0.24.5: desert mobs with no cave simply slink off over the dunes
+        else { const cx = cave.mouth[0] * T + 16, cy = cave.mouth[1] * T + 16, dc = Math.hypot(cx - sl.x, cy - sl.y);
         if (dc < 20 || d > 420) { this.removeMob(sl, i); continue; }
-        vx = (cx - sl.x) / dc; vy = (cy - sl.y) / dc;
+        vx = (cx - sl.x) / dc; vy = (cy - sl.y) / dc; }
       } else {
         const aggro = cfg.aggro || 140, can = sl.kind === 'slime' ? S.pos.x > 37 * T : true;
         const [x0, y0, x1, y1] = sp.rect, roam = sp.roam || 0;
@@ -830,7 +833,7 @@ export class WorldScene extends Phaser.Scene {
       if (sl.cfg.talk && !sl.provoked) consider({ kind: 'mermaid', ref: sl, label: 'Talk' }, dist(sl.x, sl.y), 70);
       else consider({ kind: 'slime', ref: sl, label: 'Attack' }, dist(sl.x, sl.y), Math.max(36, G.equippedWeapon().reach - 8));
     }
-    for (const a of this.fauna) consider({ kind: 'fauna', ref: a, label: a.def.kind === 'wild' ? 'Hunt' : (a.def.tend?.verb || 'Pet') }, dist(a.x, a.y), a.def.kind === 'wild' ? Math.max(34, G.equippedWeapon().reach - 8) : 40);
+    for (const a of this.fauna) if (!a.hidden) consider({ kind: 'fauna', ref: a, label: a.def.kind === 'wild' ? 'Hunt' : (a.def.tend?.verb || 'Pet') }, dist(a.x, a.y), a.def.kind === 'wild' ? Math.max(34, G.equippedWeapon().reach - 8) : 40);
     for (const b of this.secrets) if (!G.secretFound(b.id)) consider({ kind: 'secret', ref: b, label: 'Open' }, dist(b.x * T + 16, b.y * T + 16), 46);
     if (this.sailing) { if (!best && this.landSpot()) best = { kind: 'land', label: 'Land', d: 0 }; }
     // Strangers must be met up close (TALK_FIRST). Once they are in your MarkBook the normal range applies (TALK_MET).

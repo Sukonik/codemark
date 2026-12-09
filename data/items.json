@@ -1174,6 +1174,125 @@
    "color": "#ffe08a",
    "blurb": "A clear lens ground from the best dune glass. Collectors pay a great deal for it.",
    "icon": "gem"
+  },
+  {
+   "id": "frog_legs",
+   "name": "Frog legs",
+   "value": 6,
+   "color": "#9ab86a",
+   "blurb": "Small, pale and surprisingly good fried."
+  },
+  {
+   "id": "gazelle_horn",
+   "name": "Gazelle horn",
+   "value": 12,
+   "color": "#3a2a22",
+   "blurb": "A slim ridged horn."
+  },
+  {
+   "id": "fennec_pelt",
+   "name": "Fennec pelt",
+   "value": 16,
+   "color": "#f0d8a8",
+   "blurb": "Cream fur with a silky feel. Warm at night."
+  },
+  {
+   "id": "viper_fang",
+   "name": "Viper fang",
+   "value": 14,
+   "color": "#e8e0c0",
+   "blurb": "A hollow fang that still looks wet."
+  },
+  {
+   "id": "ibex_horn",
+   "name": "Ibex horn",
+   "value": 22,
+   "color": "#6a5a48",
+   "blurb": "A long ridged horn that curves back over the skull."
+  },
+  {
+   "id": "worm_gland",
+   "name": "Worm gland",
+   "value": 60,
+   "color": "#c8a040",
+   "blurb": "An acid sac. Alchemists pay well for it."
+  },
+  {
+   "id": "gobi_bear_claw",
+   "name": "Gobi bear claw",
+   "value": 55,
+   "color": "#d8c8a8",
+   "blurb": "A claw that cracks stone."
+  },
+  {
+   "id": "snow_leopard_pelt",
+   "name": "Snow leopard pelt",
+   "value": 40,
+   "color": "#e8ecf0",
+   "blurb": "Pale fur with ink-dark rosettes."
+  },
+  {
+   "id": "saiga_horn",
+   "name": "Saiga horn",
+   "value": 18,
+   "color": "#d8c898",
+   "blurb": "A pale amber horn."
+  },
+  {
+   "id": "vulture_bone",
+   "name": "Vulture bone",
+   "value": 16,
+   "color": "#e8e0c8",
+   "blurb": "A hollow bone, light as a reed."
+  },
+  {
+   "id": "dune_viper_scale",
+   "name": "Dune viper scale",
+   "value": 9,
+   "color": "#d8c088",
+   "blurb": "A sand-gold scale."
+  },
+  {
+   "id": "shadow_cat_whisker",
+   "name": "Shadow cat whisker",
+   "value": 8,
+   "color": "#4a4a52",
+   "blurb": "A stiff dark whisker."
+  },
+  {
+   "id": "argali_horn",
+   "name": "Argali horn",
+   "value": 30,
+   "color": "#c8b898",
+   "blurb": "A massive spiral horn."
+  },
+  {
+   "id": "jerboa_tail",
+   "name": "Jerboa tail tuft",
+   "value": 6,
+   "color": "#d8b078",
+   "blurb": "A tiny tufted tail. Shiny things stick to it."
+  },
+  {
+   "id": "whistling_sand",
+   "name": "Whistling sand",
+   "value": 70,
+   "color": "#d8c8a0",
+   "blurb": "Sand that hums when you hold it."
+  },
+  {
+   "id": "saxaul_wood",
+   "name": "Saxaul wood",
+   "value": 45,
+   "color": "#7a6a3a",
+   "blurb": "Dense desert wood that sparks when dry."
+  },
+  {
+   "id": "stalker_feather",
+   "name": "Stalker feather",
+   "value": 20,
+   "color": "#c8a068",
+   "blurb": "A barred sand-coloured feather."
   }
  ],
  "fishing": {
@@ -2946,6 +3065,466 @@
    "reach": 34,
    "cutout": true,
    "scale": 0.62
+  },
+  "death_worm": {
+   "name": "Death Worm",
+   "sprite": "death_worm",
+   "tier": "super",
+   "hp": 150,
+   "damage": 10,
+   "speed": 38,
+   "xp": 400,
+   "aggro": 200,
+   "hitMs": 1700,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 65
+     },
+     {
+      "kind": "super",
+      "w": 35
+     }
+    ]
+   },
+   "drop": "worm_gland",
+   "dropChance": 1,
+   "desert": true,
+   "spit": {
+    "range": 280,
+    "keep": 170,
+    "every": 2400,
+    "speed": 150,
+    "damage": 4,
+    "ttl": 2000,
+    "poison": 3
+   },
+   "thunder": true,
+   "big": true,
+   "jungle": true
+  },
+  "gobi_bear": {
+   "name": "Gobi Bear",
+   "sprite": "gobi_bear",
+   "tier": "super",
+   "hp": 160,
+   "damage": 11,
+   "speed": 40,
+   "xp": 420,
+   "aggro": 170,
+   "hitMs": 1800,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 65
+     },
+     {
+      "kind": "super",
+      "w": 35
+     }
+    ]
+   },
+   "drop": "gobi_bear_claw",
+   "dropChance": 1,
+   "desert": true,
+   "stomp": {
+    "radius": 110,
+    "every": 6000,
+    "warn": 800,
+    "damage": 9
+   },
+   "big": true,
+   "jungle": true
+  },
+  "snow_leopard": {
+   "name": "Snow Leopard",
+   "sprite": "snow_leopard",
+   "tier": "epic",
+   "hp": 34,
+   "damage": 6,
+   "speed": 64,
+   "xp": 130,
+   "aggro": 0,
+   "hitMs": 1100,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 25
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   },
+   "drop": "snow_leopard_pelt",
+   "dropChance": 0.8,
+   "desert": true,
+   "ambush": {
+    "trigger": 120,
+    "hideBeyond": 320
+   },
+   "lunge": {
+    "range": 150,
+    "windup": 280,
+    "ms": 420,
+    "mult": 4,
+    "cd": 3800
+   },
+   "jungle": true
+  },
+  "saiga_antelope": {
+   "name": "Saiga Antelope",
+   "sprite": "saiga_antelope",
+   "tier": "common",
+   "hp": 13,
+   "damage": 3,
+   "speed": 58,
+   "xp": 26,
+   "aggro": 150,
+   "hitMs": 1100,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 90
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "drop": "saiga_horn",
+   "dropChance": 0.55,
+   "desert": true,
+   "web": {
+    "range": 150,
+    "every": 9000,
+    "secs": 2.5
+   },
+   "jungle": true
+  },
+  "bone_vulture": {
+   "name": "Bone Vulture",
+   "sprite": "bone_vulture",
+   "tier": "epic",
+   "hp": 30,
+   "damage": 5,
+   "speed": 62,
+   "xp": 120,
+   "aggro": 260,
+   "hitMs": 1200,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 25
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   },
+   "drop": "vulture_bone",
+   "dropChance": 0.8,
+   "desert": true,
+   "spit": {
+    "range": 260,
+    "keep": 170,
+    "every": 2600,
+    "speed": 140,
+    "damage": 4,
+    "ttl": 1800
+   },
+   "jungle": true
+  },
+  "dune_viper": {
+   "name": "Dune Viper",
+   "sprite": "dune_viper",
+   "tier": "common",
+   "hp": 9,
+   "damage": 2,
+   "speed": 46,
+   "xp": 24,
+   "aggro": 0,
+   "hitMs": 1200,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 90
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "drop": "dune_viper_scale",
+   "dropChance": 0.55,
+   "desert": true,
+   "poison": 2,
+   "ambush": {
+    "trigger": 90,
+    "hideBeyond": 260
+   },
+   "lunge": {
+    "range": 90,
+    "windup": 220,
+    "ms": 320,
+    "mult": 3.5,
+    "cd": 3200
+   },
+   "jungle": true
+  },
+  "shadow_cat": {
+   "name": "Shadow Cat",
+   "sprite": "shadow_cat",
+   "tier": "common",
+   "hp": 11,
+   "damage": 3,
+   "speed": 66,
+   "xp": 26,
+   "aggro": 0,
+   "hitMs": 1000,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 90
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "drop": "shadow_cat_whisker",
+   "dropChance": 0.55,
+   "desert": true,
+   "ambush": {
+    "trigger": 100,
+    "hideBeyond": 280
+   },
+   "lunge": {
+    "range": 110,
+    "windup": 240,
+    "ms": 380,
+    "mult": 3,
+    "cd": 3000
+   },
+   "jungle": true
+  },
+  "argali_ram": {
+   "name": "Argali Ram",
+   "sprite": "argali_ram",
+   "tier": "epic",
+   "hp": 36,
+   "damage": 7,
+   "speed": 50,
+   "xp": 125,
+   "aggro": 170,
+   "hitMs": 1500,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 25
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   },
+   "drop": "argali_horn",
+   "dropChance": 0.8,
+   "desert": true,
+   "lunge": {
+    "range": 150,
+    "windup": 420,
+    "ms": 460,
+    "mult": 4.5,
+    "cd": 4200
+   },
+   "jungle": true
+  },
+  "sand_jerboa": {
+   "name": "Sand Jerboa",
+   "sprite": "sand_jerboa",
+   "tier": "common",
+   "hp": 6,
+   "damage": 1,
+   "speed": 80,
+   "xp": 20,
+   "aggro": 150,
+   "hitMs": 1400,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 90
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "drop": "jerboa_tail",
+   "dropChance": 0.55,
+   "desert": true,
+   "erratic": 0.9,
+   "pilfer": [
+    1,
+    4
+   ],
+   "jungle": true
+  },
+  "dune_wraith": {
+   "name": "Dune Wraith",
+   "sprite": "dune_wraith",
+   "tier": "super",
+   "hp": 110,
+   "damage": 8,
+   "speed": 52,
+   "xp": 430,
+   "aggro": 230,
+   "hitMs": 1500,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 65
+     },
+     {
+      "kind": "super",
+      "w": 35
+     }
+    ]
+   },
+   "drop": "whistling_sand",
+   "dropChance": 1,
+   "desert": true,
+   "burst": {
+    "radius": 150,
+    "every": 11000,
+    "warn": 1100,
+    "poison": 0
+   },
+   "drain": 5,
+   "erratic": 0.5,
+   "big": true,
+   "jungle": true
+  },
+  "saxaul_treant": {
+   "name": "Saxaul Treant",
+   "sprite": "saxaul_treant",
+   "tier": "super",
+   "hp": 170,
+   "damage": 9,
+   "speed": 26,
+   "xp": 440,
+   "aggro": 170,
+   "hitMs": 1900,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 65
+     },
+     {
+      "kind": "super",
+      "w": 35
+     }
+    ]
+   },
+   "drop": "saxaul_wood",
+   "dropChance": 1,
+   "desert": true,
+   "thunder": true,
+   "root": {
+    "secs": 1.8,
+    "cd": 6000
+   },
+   "regen": {
+    "idleMs": 5000,
+    "every": 1500,
+    "amount": 3
+   },
+   "big": true,
+   "jungle": true
+  },
+  "sand_stalker": {
+   "name": "Sand Stalker",
+   "sprite": "sand_stalker",
+   "tier": "epic",
+   "hp": 30,
+   "damage": 5,
+   "speed": 70,
+   "xp": 115,
+   "aggro": 200,
+   "hitMs": 1100,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 25
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   },
+   "drop": "stalker_feather",
+   "dropChance": 0.8,
+   "desert": true,
+   "lunge": {
+    "range": 140,
+    "windup": 300,
+    "ms": 420,
+    "mult": 3.5,
+    "cd": 3200
+   },
+   "pack": {
+    "keep": 70,
+    "spread": 30
+   },
+   "jungle": true
   }
  },
  "enemyTiers": {

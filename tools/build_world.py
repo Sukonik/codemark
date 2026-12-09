@@ -1088,7 +1088,7 @@ world = {
         {"id": "orchard_road", "name": "The Orchard Road", "rect": [OR[0], OR[1] - 1, OR[2], OR[3] + 2]},
         {"id": "lyceria", "name": "Lyceria, the Arcanum", "rect": [LY[0], LY[1], LY[2], LY[3] + 2]},
         {"id": "voltgard", "name": "Voltgard", "rect": VG},
-        {"id": "barren_reach", "name": "The Barren Reach", "rect": BR},
+        {"id": "barren_reach", "name": "The Barren Reach", "rect": BR, "wildRects": [[146, 476, 256, 508]]},
         {"id": "hawkfall", "name": "Hawkfall", "rect": HF},
         {"id": "foxhollow", "name": "Foxhollow", "rect": FH},             # before dustwind_plain               # before sunscar_ridge: placeOfTile returns the first match
         {"id": "teahaven", "name": "Teahaven", "rect": [38, -32, 63, -15]},
@@ -1223,6 +1223,25 @@ for gr in _TR["groves"]:
         if gr["place"] == "barren_reach" and abs(y - 470.5) < 4: continue
         _set(x, y, _tc(_pick(gr["mix"]), _GROUND[on])); planted.append((x, y))
     print("grove", gr["place"], len(planted), "of", want)
+# ---- v0.24.5 desert wildlife: huntable animals (by hours) and the twelve Gobi mobs, away from the road and the town strip
+_DAY, _NIGHT = [6, 18], [18, 6]
+world["fauna"] += [
+    {"zone": "reach_oasis", "animal": "galah_cockatoo", "rect": [186, 474, 200, 490], "max": 4},
+    {"zone": "reach_oasis", "animal": "sahara_frog", "rect": [187, 479, 199, 488], "max": 5},
+    {"zone": "reach_plain", "animal": "gazelle", "rect": [160, 476, 200, 500], "max": 4, "hours": [5, 19]},
+    {"zone": "reach_dunes", "animal": "fennec_fox", "rect": [150, 476, 250, 506], "max": 3, "hours": _NIGHT},
+    {"zone": "reach_dunes", "animal": "horned_viper", "rect": [200, 480, 250, 505], "max": 3, "hours": [17, 8]},
+    {"zone": "reach_crags", "animal": "ibex_male", "rect": [214, 490, 252, 506], "max": 2},
+    {"zone": "reach_crags", "animal": "ibex_female", "rect": [214, 490, 252, 506], "max": 3},
+    {"zone": "reach_crags", "animal": "ibex_kid", "rect": [214, 490, 252, 506], "max": 2},
+]
+_RB, _RS, _RE = [146, 476, 256, 508], [146, 492, 256, 508], [210, 476, 256, 506]
+world["spawns"] += [{"enemy": e, "rect": r, "max": n, "near": 700, **({"roam": ro} if ro else {}), "hours": h, **({"respawnMin": rm} if rm else {})} for (e, r, n, ro, h, rm) in [
+    ("death_worm", [200, 492, 256, 508], 1, 6, _DAY, 300), ("gobi_bear", [146, 492, 200, 508], 1, 6, [4, 11], 300),
+    ("dune_wraith", [220, 476, 256, 508], 1, 6, [20, 5], 300), ("saxaul_treant", [146, 476, 182, 490], 1, 4, _DAY, 300),
+    ("snow_leopard", _RE, 2, 10, [20, 8], 0), ("saiga_antelope", _RB, 3, 0, [6, 17], 0), ("bone_vulture", _RB, 2, 0, [8, 17], 0),
+    ("dune_viper", _RB, 3, 0, [17, 7], 0), ("shadow_cat", _RB, 3, 0, [19, 5], 0), ("argali_ram", _RS, 2, 0, _DAY, 0),
+    ("sand_jerboa", _RB, 3, 0, [20, 5], 0), ("sand_stalker", _RB, 2, 0, [17, 6], 0)]]
 world["rows"] = ["".join(r) for r in g]
 world["north"]["rows"] = ["".join(r) for r in north]
 world["treeChars"] = {c: [t, gr] for (t, gr), c in _chmap.items()}
