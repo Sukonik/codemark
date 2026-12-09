@@ -30,8 +30,10 @@ LOOK = {
  "elin_dawnflare": look("female", "athletic", "waves", "none", "round", "smile", "gown", "sword", "none", "contrapposto", "sash", "#b8282a", "#e8c050", "#f0e8e0", "#f0d4bc", "#e8d890", "#8a6a3a"),
  "zevi_aetherveil": look("female", "lean", "long", "none", "round", "confident", "dress", "none", "none", "forward lean", "scarf", "#8ac8e8", "#f0f4f8", "#2a4a6a", "#f0d8c4", "#2fb5a8", "#1f3f9a"),
 }
-# Art pass: the three princesses are elves (pointed ears); Zevi stays human. Outfit is the closest v6 cut to each handoff look.
-for _i, _o in (("peri_velshara", "tunic"), ("elin_dawnflare", "tunic"), ("zevi_aetherveil", "tunic")): LOOK[_i]["outfit"] = _o
+# Art pass: the three princesses are elves (pointed ears); Zevi stays human. Each wears her own costume from sprite-studio/versions/v6/costumes.js.
+COSTUME = {"peri_velshara": ("vestal", "wand", "#f1ede2"), "tauri_silverbough": ("warden", "bow", "#1f4228"),
+           "elin_dawnflare": ("battle", "estoc", "#f8f4ec"), "zevi_aetherveil": ("aether", "none", "#8ac8e8")}
+for _i, (_o, _p, _c) in COSTUME.items(): LOOK[_i].update(outfit=_o, prop=_p, primary=_c)
 for _i in ("peri_velshara", "tauri_silverbough", "elin_dawnflare"): LOOK[_i]["species"] = "elf"
 NAMES = {"peri_velshara": ("Peri Vel'Shara", 32, "Dark elf princess, wind mage and healer", "Whisperwind Vault"),
          "tauri_silverbough": ("Tauri Silverbough", 26, "Wood elf princess, archer and scout", "Silverthorn Prison"),

@@ -2,7 +2,7 @@
 <style>body{margin:0;background:#1d2420;color:#eee;font:14px system-ui}h2{margin:10px 14px 4px;color:#e8c050}.row{display:flex;flex-wrap:wrap;gap:6px;padding:6px 14px}.c{background:#2c3a32;border-radius:8px;padding:4px;text-align:center}.c small{display:block;color:#aab;max-width:300px}canvas{display:block;background:#c9bda0;border-radius:6px}</style>
 <div id="app"></div>
 <script type="module">
-import { frame } from '../../sprite-studio/versions/v6/engine.js';
+import { frame } from '../../sprite-studio/versions/v9/engine.js';
 import { dress } from './outfits.js';
 const S = await (await fetch('../../data/sprites.json')).json();
 const q = new URLSearchParams(location.search), who = (q.get('who') || 'peri_velshara,tauri_silverbough,elin_dawnflare,zevi_aetherveil').split(','), sc = +q.get('s') || 1.6, grid = q.get('grid');

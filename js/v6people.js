@@ -2,7 +2,7 @@
 // Only the idle frames are rendered, once, at a small size, so 60+ people stay cheap. A missing recipe or a failure
 // falls back to the old sprite (makePerson), so nobody ever disappears.
 import { hasArt, artFrame } from './desertart.js';
-import { frame, layout, normalizeRecipe } from '../sprite-studio/versions/v6/engine.js';
+import { frame, layout, normalizeRecipe } from '../sprite-studio/versions/v9/engine.js';
 
 function shrink(src, px) {                                  // halve in steps, so the paper-cut edges stay smooth
   let cur = src;

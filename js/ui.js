@@ -11,7 +11,7 @@ import * as Music from './music.js';
 import * as Maps from './maps.js';
 import * as QC from './quest-compass.js';
 import * as V from './viewport.js';
-import { frame as v6frame } from '../sprite-studio/versions/v6/engine.js';
+import { frame as v6frame } from '../sprite-studio/versions/v9/engine.js';
 import { initPress, wireTabs, dialogOpen, dialogClose } from './royal.js';
 
 const $ = id => document.getElementById(id);

@@ -6799,7 +6799,7 @@
         "unique": "A captive of the Three Crowns campaign and a permanent companion once met.",
         "teaches": null,
         "design": {
-          "appearance": "Long hair (#3a1f5a), skin #5a3a2a, tunic.",
+          "appearance": "Long hair (#3a1f5a), skin #5a3a2a, vestal.",
           "signature": "wand",
           "hook": "Locked traits follow the Character Visual Design Handoff; eye color and any unconfirmed detail are proposals awaiting approval."
         },
@@ -6821,7 +6821,7 @@
         "unique": "A captive of the Three Crowns campaign and a permanent companion once met.",
         "teaches": null,
         "design": {
-          "appearance": "Ponytail hair (#5a3820), skin #ecd0b4, leather.",
+          "appearance": "Ponytail hair (#5a3820), skin #ecd0b4, warden.",
           "signature": "bow",
           "hook": "Locked traits follow the Character Visual Design Handoff; eye color and any unconfirmed detail are proposals awaiting approval."
         },
@@ -6843,8 +6843,8 @@
         "unique": "A captive of the Three Crowns campaign and a permanent companion once met.",
         "teaches": null,
         "design": {
-          "appearance": "Waves hair (#e8d890), skin #f0d4bc, tunic.",
-          "signature": "sword",
+          "appearance": "Waves hair (#e8d890), skin #f0d4bc, battle.",
+          "signature": "estoc",
           "hook": "Locked traits follow the Character Visual Design Handoff; eye color and any unconfirmed detail are proposals awaiting approval."
         },
         "setting": "Yuhold",
@@ -6865,7 +6865,7 @@
         "unique": "A captive of the Three Crowns campaign and a permanent companion once met.",
         "teaches": null,
         "design": {
-          "appearance": "Long hair (#2fb5a8), skin #f0d8c4, tunic.",
+          "appearance": "Long hair (#2fb5a8), skin #f0d8c4, aether.",
           "signature": "none",
           "hook": "Locked traits follow the Character Visual Design Handoff; eye color and any unconfirmed detail are proposals awaiting approval."
         },
