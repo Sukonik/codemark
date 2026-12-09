@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.25.3.3",
+   "name": "Quest Restoration",
+   "date": "2026-12-09",
+   "commit": "pending",
+   "summary": "Every formal quest is now played start to finish by an automatic test, and the problems it found are fixed.",
+   "highlights": [
+    "Followers who travel with you can now hand in quests. Before, a follower in your party (or one waiting to nudge you toward a guild) could talk over a quest step",
+    "Darius Kane, Tobias Penhallow, Samira Vale and Ingrid Falk are examples: their quest and story steps now come first when they have one for you",
+    "Lupe Mareo in Port Marisol and Marek Ashwing in Hawkfall no longer stand inside their buildings",
+    "A test now plays all 26 chain and talk quests from first word to reward, including The Far Chart, Oasis Routes, Darius's Exile and Ama's Water, and checks each pays once",
+    "A deeper audit checks quest flags, prerequisites, NPC placement and whether each quest giver can be reached on foot",
+    "Porto Arsenale is confirmed as a boat-only island city (Livia Corsini's quest)",
+    "No save changes. Old saves load untouched, finished quests stay finished"
+   ],
+   "screenshots": [
+    "compass-world.jpg",
+    "compass-world-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.25.3.2",
    "name": "Compass Navigation",
    "date": "2026-12-09",

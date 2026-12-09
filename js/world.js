@@ -1428,11 +1428,11 @@ export class WorldScene extends Phaser.Scene {
     if (n.id === G.CA().npc && G.bondKind(n.id) && this.cassTalk(n)) return;   // v0.16.4: his hunting lodge
     if (n.id === G.TL().npc && !G.partyIds().includes(n.id)) return this.nissaTalk(n);
     const fd = G.followerDef(n.id);
-    if (fd?.guildNudge && fd.guild && !G.S.guilds[fd.guild] && !n.nudged) { n.nudged = true; return dialog([[n.name, fd.guildNudge]]); }   // v0.14.7: they say it themselves
+    if (fd?.guildNudge && fd.guild && !G.S.guilds[fd.guild] && !n.nudged && !G.npcQuestAction(n)) { n.nudged = true; return dialog([[n.name, fd.guildNudge]]); }   // v0.14.7: they say it themselves
     if (duelTalk(this, n)) return;   // v0.23.5: wand duels
     if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
     if (G.bardDef(n.id) && (G.bardsOn() || G.bardDef(n.id).always) && !G.partyIds().includes(n.id)) return openBard(n.id);
-    if (G.partyIds().includes(n.id)) { const l = G.followerLine(n.id); if (l) return dialog([[n.name, l]]); }
+    if (G.partyIds().includes(n.id) && !G.npcQuestAction(n)) { const l = G.followerLine(n.id); if (l) return dialog([[n.name, l]]); }
     const stage = G.npcStage(n);
     if (stage) return dialog(G.stageLines(stage).map(l => [n.name, l]), () => { G.applyStage(stage, n); if (stage.toast) toast(stage.toast, 'gold big'); refreshHud(); });
     if (n.quest === 'mark_remembers') return this.orenTalk(n);
@@ -1609,11 +1609,11 @@ export class WorldScene extends Phaser.Scene {
   chainTalk(n, q) {
     const st = G.S.quests[q.id];
     if (st?.done) return dialog(q.done);
-    if (!st) return dialog(q.steps[0].dialog, () => { G.S.quests[q.id] = { step: 1, done: false }; G.logEvent('Quest started: ' + q.title); G.questWaitCheck(); toast('New quest: ' + q.title, 'gold big'); refreshQuest(); });
+    if (!st) return dialog(q.steps[0].dialog, () => { G.acceptQuest(q); toast('New quest: ' + q.title, 'gold big'); refreshQuest(); });
     const step = q.steps[st.step];
     if (!step) return;
     if (step.wait) return dialog(step.again || [[n.name, step.text]]);
-    dialog(step.dialog, () => { if (st.step < q.steps.length - 1) { st.step++; G.questWaitCheck(); G.emit('quest-step'); G.autosave(); refreshQuest(); return; } if (!G.completeQuest(q)) return; toast(`Quest complete: ${q.title}`, 'gold big'); refreshQuest(); refreshHud(); });
+    dialog(step.dialog, () => { const r = G.chainAdvance(q); if (r === 'done') { toast(`Quest complete: ${q.title}`, 'gold big'); refreshHud(); } if (r !== 'none') refreshQuest(); });
   }
   questTalk(n) {
     const q = G.quest(n.quest); if (q.kind === 'chain') return this.chainTalk(n, q);
