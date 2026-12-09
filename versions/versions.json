@@ -4,7 +4,7 @@
    "version": "v0.24.6.1",
    "name": "Desert Sprite Fix",
    "date": "2026-12-09",
-   "commit": "pending",
+   "commit": "36be431",
    "summary": "Sixteen desert creatures from v0.24.5 were drawing as blank sprites. They all draw now, and there is a gallery of every new horse, cat, hunting animal and Gobi mob.",
    "highlights": [
     "Fixed: Galah Cockatoo, Sahara Frog, Gazelle, Fennec Fox, Nubian Ibex (male, female, kid) and eight Gobi mobs (Gobi Bear, Saiga Antelope, Bone Vulture, Shadow Cat, Argali Ram, Sand Jerboa, Dune Wraith, Saxaul Treant, Sand Stalker) were invisible in the world",
