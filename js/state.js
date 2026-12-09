@@ -260,6 +260,13 @@ export function questWaitCheck() {
   return moved;
 }
 // Applies a finished quest's reward exactly once (safe to call twice).
+// v0.25.3.3: the two chain moves the world scene makes, shared so tests play the same code the game runs.
+export function acceptQuest(q) { S.quests[q.id] = { step: 1, done: false }; logEvent('Quest started: ' + q.title); questWaitCheck(); emit('quest-step'); return S.quests[q.id]; }
+export function chainAdvance(q) {   // 'step' when the chain moved on, 'done' when the last conversation finished it, 'none' otherwise
+  const st = S.quests?.[q.id]; if (!st || st.done || !q.steps[st.step] || q.steps[st.step].wait) return 'none';
+  if (st.step < q.steps.length - 1) { st.step++; questWaitCheck(); emit('quest-step'); autosave(); return 'step'; }
+  return completeQuest(q) ? 'done' : 'none';
+}
 export function completeQuest(q) {
   const st = S.quests[q.id] ||= { step: 0, done: false };
   if (st.done) return false;
@@ -1712,6 +1719,17 @@ export function checkDeeds() {
   checkSkillCrests();
 }
 // v0.12: a person (or a hall keeper) can say different things as flags change. The first stage whose 'if' flags are all set, 'unless' flags are all clear and 'has' items are in the bag wins.
+// v0.25.3.3: does this person have a quest step or story stage to give you right now? Follower chatter and guild nudges must not swallow it.
+export function npcQuestAction(n) {
+  if (!n) return false;
+  if (npcStage(n)) return true;
+  const q = n.quest && D.quests?.quests?.find(x => x.id === n.quest); if (!q) return false;
+  const st = S.quests?.[q.id];
+  if (st?.done) return false;
+  if (!st) return questAvailable(q);
+  const step = q.steps?.[st.step];
+  return !!step && !step.wait;
+}
 export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => (S.inv[k] || 0) >= v) && (st.minStanding || 0) <= (S.kingdom?.standing || 0) && (st.minKills || 0) <= totalKills() && (st.minRescues || 0) <= rescuesDone() && (!st.guild || !!S.guilds[st.guild]) && (!st.atQuest || (S.quests[st.atQuest[0]] && !S.quests[st.atQuest[0]].done && S.quests[st.atQuest[0]].step === st.atQuest[1])) && Object.entries(st.minBeast || {}).every(([k, v]) => bfStanding(k) >= v) && Object.entries(st.minBest || {}).every(([k, v]) => (S.bards?.best?.[k] || 0) >= v) && (!st.minAffection || (S.markbook.met[n.id]?.affection || 0) >= st.minAffection) && Object.entries(st.minSkill || {}).every(([k, v]) => skillLevel(k) >= v));
 export const totalKills = () => Object.values(S.stats.kills || {}).reduce((a, b) => a + b, 0);
 export const fillName = t => String(t).replace(/\{house\}/g, S.house || '').replace(/\{charge\}/g, 'crest');

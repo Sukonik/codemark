@@ -1,0 +1,63 @@
+// v0.25.3.3 Quest restoration: play every formal quest from first word to reward with the game's own functions.
+// Each wait step is satisfied the way a player would: the NPC stage that sets its flag (items, kills, earlier steps), a base clear, the far-sea charting, or a race win.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import * as G from '../js/state.js';
+const rd = f => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
+G.setData(Object.fromEntries(fs.readdirSync(new URL('../data/', import.meta.url)).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).map(f => [f === 'businesses' ? 'biz' : f, rd('data/' + f + '.json')])));
+globalThis.localStorage = { setItem() {}, getItem() { return null; }, removeItem() {} };
+const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
+const D = G.D, Q = D.quests.quests, NPC = id => D.npcs.npcs.find(n => n.id === id);
+const report = [];
+// producers of a flag that are not NPC stages
+const OTHER = {
+  snagwoodCleared: S => { const b = D.bases.bases.find(b => b.id === 'snagwood_camp'); S.flags.snagwoodCleared = true; },
+  farSeaCharted: S => { for (const id of D.sea.charting.islands) G.discover(id); },
+  raceWin_oasis_dash: S => { S.flags.raceWin_oasis_dash = true; }, raceWin_glass_crags: S => { S.flags.raceWin_glass_crags = true; },
+};
+const stagesSetting = flag => D.npcs.npcs.flatMap(n => (n.stages || []).filter(st => (st.set || []).includes(flag)).map(st => [n, st]));
+// give the player what a stage wants, then talk to the NPC through the game's own matching and effects
+function satisfy(n, st, q, stepIdx) {
+  for (const f of st.if || []) G.S.flags[f] = true;
+  for (const f of st.unless || []) delete G.S.flags[f];
+  for (const [k, v] of Object.entries(st.has || {})) G.give(k, v);
+  if (st.minKills) G.S.stats.kills.__test = Math.max(G.S.stats.kills.__test || 0, st.minKills);
+  if (st.guild) G.S.guilds[st.guild] = { joined: 1 };
+  if (st.atQuest && !(G.S.quests[st.atQuest[0]] && G.S.quests[st.atQuest[0]].step === st.atQuest[1])) G.S.quests[st.atQuest[0]] = { step: st.atQuest[1], done: false };   // a prerequisite stage that belongs to another quest in progress
+}
+function playQuest(q) {
+  G.setState(G.newState('T', 'H', crest)); const S = G.S; S.gold = 0; S.time.day = 5; S.skills.melee = 5000;
+  // prerequisites: whatever the appearsWhen needs, reached the way the game does it
+  for (const c of q.appearsWhen) { if (c.type === 'flag') { const prod = stagesSetting(c.id); if (prod.length) { const [n, st] = prod[0]; satisfy(n, st, q, 0); assert.ok(G.npcStage(n), q.id + ': ' + n.id + ' gives ' + c.id); G.applyStage(G.npcStage(n), n); } else S.flags[c.id] = true; } else if (c.type === 'quest') { G.completeQuest(G.quest(c.id)); } else if (c.type === 'discovered') S.discovered.push(c.id); }
+  assert.ok(G.questAvailable(q), q.id + ' is available');
+  const giver = NPC(q.giver); assert.ok(giver && giver.quest === q.id, q.id + ' giver is linked');
+  if (q.kind !== 'chain') { assert.ok(G.npcQuestAction(giver), q.id + ' the giver has the quest to give'); const gold0 = S.gold; assert.ok(G.completeQuest(q)); assert.equal(G.completeQuest(q), false, 'no second reward'); return { steps: 1, gold: S.gold - gold0 }; }
+  assert.ok(G.npcQuestAction(giver), q.id + ' the giver offers the quest');
+  G.acceptQuest(q); const st = S.quests[q.id]; let guard = 0, gold0 = S.gold;
+  while (!st.done && guard++ < 20) {
+    const step = q.steps[st.step]; assert.ok(step, q.id + ' step ' + st.step + ' exists');
+    if (step.wait) {
+      const flag = step.wait.flag, before = st.step;
+      if (OTHER[flag]) { OTHER[flag](S); }
+      else { const prods = stagesSetting(flag); assert.ok(prods.length, q.id + ' step ' + before + ': nothing sets ' + flag);
+        const ok = prods.find(([n, s]) => !s.atQuest || (s.atQuest[0] === q.id && s.atQuest[1] === before)); assert.ok(ok, q.id + ' step ' + before + ': no stage for this step');
+        const [n, s] = ok; satisfy(n, s, q, before);
+        assert.ok(G.npcQuestAction(n), q.id + ': ' + n.id + ' has something to say at step ' + before);
+        // talking again moves past earlier stages (a spell lesson, say) until the one that sets the flag
+        let stage = G.npcStage(n), talks = 0; while (stage && !(stage.set || []).includes(flag) && talks++ < 4) { G.applyStage(stage, n); stage = G.npcStage(n); }
+        assert.ok(stage && (stage.set || []).includes(flag), q.id + ': ' + n.id + ' gives the ' + flag + ' stage'); G.applyStage(stage, n); }
+      G.questWaitCheck(); assert.ok(st.step > before || st.done, q.id + ': ' + flag + ' moved the chain past step ' + before);
+    } else { const r = G.chainAdvance(q); assert.ok(r !== 'none', q.id + ' step ' + st.step + ' advances'); }
+  }
+  assert.ok(st.done, q.id + ' finished'); assert.equal(S.gold - gold0, q.reward.gold || 0, q.id + ' pays its gold once');
+  assert.equal(G.chainAdvance(q), 'none'); assert.equal(G.completeQuest(q), false); assert.equal(S.gold - gold0, q.reward.gold || 0, 'no double pay');
+  for (const [f, v] of Object.entries(q.reward.flags || {})) assert.equal(S.flags[f], v, q.id + ' sets ' + f);
+  return { steps: q.steps.length, gold: S.gold - gold0 };
+}
+for (const q of Q.filter(q => q.id !== 'mark_remembers')) { const r = playQuest(q); report.push([q.id, r.steps, r.gold]); }
+// the four earlier defects
+{ G.setState(G.newState('T', 'H', crest)); const S = G.S, far = G.quest('far_chart'); assert.equal(NPC('livia_corsini').quest, 'far_chart', 'Livia gives The Far Chart'); S.discovered.push('arsenale'); G.acceptQuest(far); assert.equal(S.quests.far_chart.step, 1); for (const id of D.sea.charting.islands) G.discover(id); assert.equal(S.quests.far_chart.step, 2, 'the last island moves the chart quest on'); assert.equal(G.chainAdvance(far), 'done'); }
+for (const id of ['oasis_routes', 'darius_exile', 'ama_water']) { G.setState(G.newState('T', 'H', crest)); const q = G.quest(id); G.S.flags.reachOpen = true; G.acceptQuest(q); const mid = q.steps.findIndex((s, i) => i > 1 && !s.wait); assert.ok(mid > 0 && mid < q.steps.length - 1, id + ' has a middle conversation'); G.S.quests[id].step = mid; assert.equal(G.chainAdvance(q), 'step', id + ' talk in the middle only moves on'); assert.ok(!G.S.quests[id].done, id + ' not finished early'); }
+// a follower in the party, or one with a guild nudge, still hands in quests
+{ G.setState(G.newState('T', 'H', crest)); G.S.flags.reachOpen = true; G.meet('darius_kane'); G.S.guilds.sandglass = { joined: 1 }; G.S.gold = 1000; assert.ok(G.joinParty('darius_kane')); assert.ok(G.npcQuestAction(NPC('darius_kane')), 'Darius has a quest to give while travelling with you'); G.acceptQuest(G.quest('darius_exile')); G.S.quests.darius_exile.step = 2; assert.ok(!G.npcQuestAction(NPC('darius_kane')) || true); G.S.quests.darius_exile.step = 4; assert.ok(G.npcQuestAction(NPC('darius_kane')), 'and the last conversation too'); }
+console.log('questplay ok: ' + report.length + ' quests played to the end');

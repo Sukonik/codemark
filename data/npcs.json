@@ -659,7 +659,7 @@
    "id": "lupe",
    "name": "Lupe Mareo",
    "x": 148,
-   "y": 58,
+   "y": 57,
    "cloak": "#8a3f6b",
    "skin": "#c9946e",
    "lines": [
@@ -4974,7 +4974,7 @@
    "id": "hawk_innkeeper",
    "name": "Marek Ashwing",
    "x": 160,
-   "y": 397,
+   "y": 401,
    "cloak": "#a8743a",
    "skin": "#c0a070",
    "proposed": true,
