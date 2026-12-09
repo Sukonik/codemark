@@ -57,7 +57,7 @@ export function contents(townId) {
 export function svg(townId) {
   const c = contents(townId); if (!c) return '';
   const T = cfg().terrain, [x0, y0, x1, y1] = c.rect, w = x1 - x0 + 1, h = y1 - y0 + 1;
-  const col = ch => ch === '~' ? T.water : (ch === 'P' || ch === '=') ? T.path : ch === 's' ? T.sand : GREEN.has(ch) ? T.green : ROCK.has(ch) ? T.rock : T.land;
+  const col = ch => ch === '~' ? T.water : ch === '^' ? '#d9692a' : ch === '%' ? T.rock : ch === 'n' ? T.sand : (ch === 'P' || ch === '=') ? T.path : ch === 's' ? T.sand : GREEN.has(ch) ? T.green : ROCK.has(ch) ? T.rock : T.land;
   let out = `<svg class="townmap" viewBox="0 0 ${w * TILE} ${h * TILE}" role="img" aria-label="Map of ${esc(c.place.name)}" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="${T.land}"/>`;
   for (let y = y0; y <= y1; y++) {
     const row = i => G.tileAt(i, y) || '.';

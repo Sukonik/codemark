@@ -1677,6 +1677,67 @@
      "pondSecret": true
     }
    }
+  },
+  {
+   "id": "anvil_and_ember",
+   "title": "Anvil and Ember",
+   "giver": "haldor_yun",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "yuholdOpen"
+    }
+   ],
+   "hint": "King Haldor Yun wants twelve blades forged for people who cannot pay.",
+   "done": [
+    [
+     "Haldor",
+     "Twelve blades. Twelve people. Not one invoice. Jin will never admit he is proud, so I will be proud for him."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Haldor Yun out.",
+     "dialog": [
+      [
+       "Haldor",
+       "My son Jin forges blades for commoners for free. I tell him it is a bad business. He tells me it is a good kingdom. He is right and I will deny it."
+      ],
+      [
+       "Haldor",
+       "Take him eight ore and four logs. He will not ask for them. That is why you are bringing them."
+      ]
+     ]
+    },
+    {
+     "text": "Take Jin Yun eight ore and four logs.",
+     "wait": {
+      "flag": "jinOre"
+     },
+     "again": [
+      [
+       "Haldor",
+       "Eight ore, four logs, to Jin at Hammer Row. The ore sells in the market, the logs come off any tree."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Haldor's thanks.",
+     "dialog": [
+      [
+       "Haldor",
+       "Jin says it was nothing. Jin says that about everything. Here, for the trouble. And House {house}, the forges of Yuhold are open to you."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 600,
+    "flags": {
+     "forgeFriend": true
+    }
+   }
   }
  ]
 }

@@ -522,8 +522,7 @@
    "crest": "combat:cobra",
    "weaponId": "cobra_fang",
    "armoryLine": "Asu tosses you the Cobra Fang without looking. \"Do not thank me. Just be hard to kill.\"",
-   "kingdom": 4,
-   "locked": "Opens when Yuhold (Kingdom 4) does"
+   "kingdom": 4
   },
   {
    "id": "moon",
@@ -546,8 +545,7 @@
    "crest": "combat:moon",
    "weaponId": "moonwind_blade",
    "armoryLine": "Nora draws the Moonwind Blade an inch and lets the air move. \"Wind answers the steady. Be steady.\"",
-   "kingdom": 4,
-   "locked": "Opens when Yuhold (Kingdom 4) does"
+   "kingdom": 4
   }
  ],
  "ranks": [

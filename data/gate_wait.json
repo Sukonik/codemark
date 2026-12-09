@@ -1,5 +1,5 @@
 {
- "_note": "v0.24.7 (DRAFT). Kingdom 4 (Yuhold) is not built yet. These three people, their v6 recipes and follower sets are ready and will be merged into npcs.json, sprites.json and followers.json (with places and halls) in v0.25. Nothing here is live.",
+ "_note": "v0.25: merged into npcs.json, sprites.json and followers.json by tools/build_yuhold.py. Kept for the record.",
  "npcs": [
   {
    "id": "asu_vexley",

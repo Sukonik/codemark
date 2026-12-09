@@ -901,6 +901,7 @@ GR_BUILDINGS = [
 for b in GR_BUILDINGS[:4]: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 for b in GR_BUILDINGS[4:]: crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 buildings += GR_BUILDINGS
+
 VG_LAMPS = [[x, 452 + i * 6] for i in range(0, 8) for x in (103, 106)] + [[x, 470] for x in range(76, 138, 8)] + [[103, 500], [106, 500], [103, 504], [106, 504], [129, 460], [133, 460], [131, 484], [134, 484], [95, 494], [103, 494]]
 _npcs = _json.load(open(_os.path.join(_here, "..", "data", "npcs.json")))
 _npcs = _npcs["npcs"] if isinstance(_npcs, dict) else _npcs
@@ -1043,6 +1044,44 @@ for b in BR_BUILDINGS:
     crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, "n")
     crect(b["door"][0], b["door"][1], b["door"][0] + 1, 469, ":")   # a short path down to the road
 buildings += BR_BUILDINGS
+# v0.25 Yuhold (DRAFT), Kingdom 4: a mountain forge city carved into the rock south of the Barren Reach, behind the South Gate. Laid after everything else so no older seed moves.
+# '%' is basalt floor and '^' is lava (solid, glowing). Streets are ':' and the plaza is 'P'.
+YH = [150, 512, 250, 574]
+crect(231, 507, 232, 512, ":")                                  # the South Gate corridor through the Reach's rock
+crect(151, 513, 249, 573, "%")                                  # the basalt floor of the forge city
+crect(231, 513, 232, 547, ":")                                  # the avenue from the gate down to the Magma Fields
+crect(162, 530, 247, 530, ":"); crect(162, 542, 247, 542, ":")  # the Hammer Row and the Slag Row
+crect(224, 516, 240, 527, "P")                                  # Anvil Plaza
+crect(151, 548, 249, 551, "^")                                  # the magma river
+crect(229, 548, 234, 551, "=")                                  # the Cinder Bridge
+crect(231, 552, 232, 566, ":")                                  # the stair road toward Hammerdeep
+YH_BUILDINGS = [
+    {"id": "cobra_hall", "name": "The Cobra Guild Hall", "kind": "guild", "guild": "cobra", "look": "dockshed", "x": 170, "y": 521, "w": 7, "h": 4, "roof": "#2a6a4a", "door": [173, 525],
+     "keeper": "Asu Vexley", "lines": ["A low green hall with a coiled iron snake over the door and a heavy sword hung like a sign. Nobody here asks who sent you.", "Independent fighters who answer to nobody. A sign says: Strike first, apologise never, pay your own rent."]},
+    {"id": "moon_hall", "name": "The Moon Guild Hall", "kind": "guild", "guild": "moon", "look": "slipway", "x": 182, "y": 521, "w": 7, "h": 4, "roof": "#3a5ab0", "door": [185, 525],
+     "keeper": "Nora Valcrest", "lines": ["A blue and silver hall with a crescent over the door and banners that always lean the same way, as if a wind lives inside.", "Royal knights and elite guards. A sign says: Keep pace. The wind does not wait, and neither does the commander."]},
+    {"id": "brannoch_hall", "name": "Brannoch Hall", "kind": "hall", "look": "ropeloft", "x": 194, "y": 521, "w": 7, "h": 4, "roof": "#8a2a2a", "door": [197, 525],
+     "keeper": "Aren Brannoch", "lines": ["A forge-lord's hall with a silver hammer on crimson over the lintel. Every smith in the building is paid double and knows it.", "House Brannoch refuses bound labor. They will help anyone who breaks the Order."]},
+    {"id": "forgewrights_hall", "name": "The Forgewrights' Hall", "kind": "hall", "look": "burrow", "x": 206, "y": 521, "w": 7, "h": 4, "roof": "#5a4a3a", "door": [209, 525],
+     "keeper": "Brunna Halvek", "lines": ["A long hall of black brick with a ring of anvils for a fence. The smell is coal and hot iron.", "The Forgewrights, smiths and armorers. The only guild allowed to trade with the dwarves of Hammerdeep."]},
+    {"id": "yh_forge", "name": "Hammer Row Forge", "kind": "blacksmith", "x": 170, "y": 534, "w": 5, "h": 4, "roof": "#6a2f2f", "door": [172, 538],
+     "keeper": "Jin Yun", "lines": ["Prince Jin Yun forges blades for commoners for free, and keeps a very full order book because of it.", "The anvil rings from before dawn. Oathbound steel, not-quite-royal prices."]},
+    {"id": "high_forge", "name": "The High Forge", "kind": "hall", "look": "burrow", "x": 182, "y": 534, "w": 8, "h": 4, "roof": "#b8483a", "door": [186, 538],
+     "keeper": "Haldor Yun", "lines": ["The forge-king's own hall. A great anvil sits in the middle of the floor like a throne, and the king's hands are burned to leather.", "Haldor Yun still works his own anvil every morning, loudly, with the door open."]},
+    {"id": "slag_tap", "name": "The Slag Tap", "kind": "hall", "look": "dockshed", "x": 196, "y": 534, "w": 7, "h": 4, "roof": "#7a4a2a", "door": [199, 538],
+     "keeper": "Innkeeper", "lines": ["A smoky tavern built around a working stove. The tables are anvil-stone, the stew is hot and the stools are bolted down for a reason.", "Smiths drink here at the end of a shift and tell the same three stories."]},
+    {"id": "mountain_lodge", "name": "The Climbers' Lodge", "kind": "hall", "look": "leanto", "x": 209, "y": 534, "w": 7, "h": 4, "roof": "#6a7a8a", "door": [212, 538],
+     "keeper": "Ayumi Takahara", "lines": ["A timber lodge with rope on every hook and a rack of ice axes by the stove. A refuge for climbers who came down hurt.", "Ayumi Takahara keeps the beds warm and the maps honest."]},
+    {"id": "builders_hall", "name": "The Builders' Hall", "kind": "hall", "look": "ropeloft", "x": 222, "y": 534, "w": 7, "h": 4, "roof": "#9a8a6a", "door": [225, 538],
+     "keeper": "Mei Yun", "lines": ["The master builder's studio: roof models, joinery samples and a drawing table the size of a boat.", "Mei Yun designed Yuhold's great halls and an abandoned sea castle somebody could still buy."]},
+    {"id": "magma_study", "name": "The Magma Study", "kind": "hall", "look": "slipway", "x": 236, "y": 534, "w": 7, "h": 4, "roof": "#c8400f", "door": [239, 538],
+     "keeper": "Oskar Brandt", "lines": ["A hall with a floor of black glass and a slow glow coming up through the cracks. Everything is slightly warmer than it should be.", "Oskar Brandt melts ore without a furnace and lets visitors watch if they are polite."]},
+]
+for b in YH_BUILDINGS:
+    crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, "%")
+    crect(b["door"][0], b["door"][1], b["door"][0] + 1, 530 if b["y"] < 530 else 542, ":")   # a short path from each door down to its street
+buildings += YH_BUILDINGS
+YH_LAMPS = [[x, y] for y in (516, 524, 532, 540, 546) for x in (229, 234)] + [[x, 529] for x in (179, 191, 203, 215)] + [[x, 541] for x in (179, 193, 206, 219, 232, 245)]
 FAR_ISLANDS = [   # id, name, cx, cy, rx, ry, seed, trees
     ("isla_tortuga", "Isla Tortuga", 214, 16, 8, 5, 41, 4), ("cayo_hueso", "Cayo Hueso", 238, 30, 8, 5, 42, 4), ("isla_calavera", "Isla Calavera", 250, 62, 8, 5, 43, 3),
     ("cayo_perla", "Cayo Perla", 222, 48, 4, 3, 44, 2), ("isla_ron", "Isla Ron", 240, 84, 4, 3, 45, 2), ("roca_negra", "Roca Negra", 212, 78, 4, 3, 46, 1),
@@ -1076,6 +1115,7 @@ world = {
               {"id": "lyceria_gate", "name": "The Lyceria Gate", "rect": [104, OR[3], 105, OR[3]], "back": [104, OR[3] - 2], "flag": "lyceriaOpen", "msg": "Lyceria's gate is shut. Captain Kofi Mensah, just this side of it, wants proof you help people: free someone first."},
               {"id": "foxhollow_gate", "name": "The Foxhollow Pass", "rect": [55, 430, 59, 431], "back": [62, 430], "flag": "foxhollowOpen", "msg": "The pass to Foxhollow is shut tight. Gatekeeper Rue Tamsin, just this side of it, only opens it for friends of Hawkfall or the Quiet Knives."},
               {"id": "reach_gate", "name": "The East Gate", "rect": [140, 470, 140, 471], "back": [135, 470], "flag": "reachOpen", "msg": "The East Gate is barred and the road beyond is white with heat. Gate sentry Samira Vale, just inside, decides who goes out into the Barren Reach."},
+              {"id": "yuhold_gate", "name": "The South Gate", "rect": [231, 509, 232, 509], "back": [231, 505], "flag": "yuholdOpen", "msg": "A forge-warden's gate in the Reach's southern rock. Warm air rolls up the stair. Forge Warden Ragnar Holt, just this side of it, decides who goes down to Yuhold."},
               {"id": "voltgard_gate", "name": "The Voltgard Ward Gate", "rect": [104, 446, 105, 446], "back": [104, 440], "flag": "voltgardOpen", "msg": "The Ward Gate hums shut. Warden Ilse Werner, just this side of it, runs a ward check on every visitor before she lets them into the bright city."},
               {"id": "velvet_gate", "name": "The Velvet Door", "rect": [132, 483, 133, 483], "back": [132, 486], "flag": "kesslerInvite", "msg": "A footman in plum livery blocks the door of the walled yard. 'Invitation only, I'm afraid.' Somebody in Voltgard hands out the codeword, if they like your manners."},
               {"id": "rebel_gate", "name": "The Number Door Passage", "rect": [104, 499, 105, 499], "back": [104, 496], "flag": "rebelCode", "msg": "A brass keypad blocks the passage to the back of the city. You need a number code. Somebody in Voltgard hands them out, quietly."},
@@ -1107,7 +1147,8 @@ world = {
         {"id": "orchard_road", "name": "The Orchard Road", "rect": [OR[0], OR[1] - 1, OR[2], OR[3] + 2]},
         {"id": "lyceria", "name": "Lyceria, the Arcanum", "rect": [LY[0], LY[1], LY[2], LY[3] + 2]},
         {"id": "voltgard", "name": "Voltgard", "rect": VG},
-        {"id": "barren_reach", "name": "The Barren Reach", "rect": BR, "wildRects": [[146, 476, 256, 508]]},
+        {"id": "barren_reach", "name": "The Barren Reach", "rect": BR, "wildRects": [[146, 476, 256, 506]]},
+        {"id": "yuhold", "name": "Yuhold", "rect": YH},
         {"id": "hawkfall", "name": "Hawkfall", "rect": HF},
         {"id": "foxhollow", "name": "Foxhollow", "rect": FH},             # before dustwind_plain               # before sunscar_ridge: placeOfTile returns the first match
         {"id": "teahaven", "name": "Teahaven", "rect": [38, -32, 63, -15]},
@@ -1150,7 +1191,7 @@ world = {
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS],
     "fauna": FAUNA + OR_FAUNA + LY_FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 55, 31], "max": 7},
