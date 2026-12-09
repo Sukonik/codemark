@@ -7321,6 +7321,27 @@
     "bread"
    ],
    "tags": "original fantasy RPG Hammerdeep character, from the lore registry"
+  },
+  {
+   "id": "zeyna_kessar",
+   "name": "Zeyna Kessar",
+   "x": 191,
+   "y": 468,
+   "cloak": "#c8873a",
+   "skin": "#a8744a",
+   "role": "Guild Leader of the Sandglass Guild",
+   "where": "The Sandglass Guild Hall, Barren Reach",
+   "lines": [
+    "Zeyna Kessar, Sandglass Guild. We guard caravans, we scout dunes and we do not argue with the weather.",
+    "Sign here, drink first. Nobody joins the Sandglass thirsty.",
+    "Rosa blows the glass, I cut with it. If it breaks, it was the sand's idea."
+   ],
+   "bio": "A former caravan warden who now leads the Barren Reach's own guild. Braided black hair under a copper headwrap, a sun-browned athletic build, a curved glass blade and a scarf the color of the sea she has never seen. DRAFT, proposed.",
+   "likes": [
+    "bread"
+   ],
+   "proposed": true,
+   "tags": "original fantasy RPG Barren Reach character, proposed"
   }
  ]
 }

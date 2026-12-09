@@ -6463,6 +6463,22 @@
           "model_3d": null,
           "snapshot": null
         }
+      },
+      {
+        "name": "Zeyna Kessar",
+        "where": "The Sandglass Guild Hall, Barren Reach",
+        "who": "Guild Leader of the Sandglass Guild, age 33. A former caravan warden. Can travel with you as a follower.",
+        "unique": "Leads the Barren Reach's own combat guild and cuts with Rosa Lindqvist's glass.",
+        "teaches": null,
+        "design": {
+          "appearance": "Braided black hair under a copper headwrap, sun-browned athletic build, leather with a slung pouch, a curved glass blade and a scarf the color of the sea she has never seen.",
+          "signature": "A pocket hourglass",
+          "hook": "A warden who never wastes water or words."
+        },
+        "setting": "Barren Reach",
+        "kingdom": null,
+        "design_status": "draft",
+        "proposed": true
       }
     ]
   },
@@ -6605,6 +6621,14 @@
       "base": "Yuhold (Yuhold)",
       "leader": "Nora Valcrest",
       "unique": "Royal knights and elite guards. Disciplined swordsmanship, wind in the blade and a commander who never raises her voice.",
+      "proposed": true
+    },
+    {
+      "name": "The Sandglass Guild",
+      "weapon": "Glass scimitar",
+      "base": "Barren Reach",
+      "leader": "Zeyna Kessar",
+      "unique": "Caravan wardens and dune scouts with glass-edged scimitars. The Reach's own guild.",
       "proposed": true
     }
   ],
