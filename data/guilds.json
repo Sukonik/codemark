@@ -546,6 +546,29 @@
    "weaponId": "moonwind_blade",
    "armoryLine": "Nora draws the Moonwind Blade an inch and lets the air move. \"Wind answers the steady. Be steady.\"",
    "kingdom": 4
+  },
+  {
+   "id": "sandglass",
+   "name": "The Sandglass Guild",
+   "kind": "combat",
+   "weapon": "Glass scimitar",
+   "leader": "Zeyna Kessar",
+   "base": "Barren Reach",
+   "blurb": "Caravan wardens and dune scouts. They fight with glass-edged scimitars, read the wind like a ledger and never waste a drop of water. DRAFT guild.",
+   "join": {
+    "gold": 160,
+    "skills": {
+     "melee": 6
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield the Duneglass Scimitar (its cuts throw sand and slow the target)",
+   "crest": "combat:sandglass",
+   "weaponId": "dune_scimitar",
+   "armoryLine": "Zeyna slides the Duneglass Scimitar across the counter. \"Rosa blew the glass. I sharpened it. Do not lose it in the sand.\"",
+   "kingdom": 3
   }
  ],
  "ranks": [

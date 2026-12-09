@@ -1242,6 +1242,29 @@
     "range": 150,
     "pct": 0.6
    }
+  },
+  {
+   "id": "dune_scimitar",
+   "name": "Duneglass Scimitar",
+   "family": "sword",
+   "tier": "guild",
+   "guild": "sandglass",
+   "guildName": "The Sandglass Guild",
+   "type": "Glass scimitar",
+   "buff": "luck",
+   "color": "#7ad8d0",
+   "blurb": "A curved blade of dune glass, light and quick. Every cut throws a spray of sand that slows what you hit. DRAFT.",
+   "source": {
+    "kind": "join",
+    "ref": "sandglass"
+   },
+   "cooldown": 560,
+   "knock": 20,
+   "fx": {
+    "slow": {
+     "secs": 2.5
+    }
+   }
   }
  ],
  "guilds": [

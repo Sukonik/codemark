@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.25.2",
+   "name": "The Sandglass Guild",
+   "date": "2026-12-09",
+   "commit": "9a95b0a",
+   "summary": "The Barren Reach gets its own combat guild, the Sandglass Guild, a glass scimitar that slows what it cuts, and six desert followers.",
+   "highlights": [
+    "The Sandglass Guild Hall on the Reach's shop row, led by Zeyna Kessar (new, proposed)",
+    "Join for 160 gold and melee 6. Members get the Duneglass Scimitar: +1 damage, and every cut slows the target",
+    "Six desert followers: Zeyna Kessar, Darius Kane, Tobias Penhallow, Samira Vale, Ama Owusu and Rosa Lindqvist",
+    "Zeyna, Darius, Tobias and Samira follow once you are a member. Ama and Rosa follow whenever you have met them. No quests needed",
+    "Each follower has join, kinship, romance and later lines",
+    "No save changes. Old saves load untouched"
+   ],
+   "screenshots": [
+    "world-hall.jpg",
+    "world-row.jpg",
+    "world-hall-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.25.1",
    "name": "Hammerdeep",
    "date": "2026-12-09",

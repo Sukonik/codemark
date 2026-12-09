@@ -314,6 +314,17 @@
     "type": "flag",
     "id": "pavelFriend"
    }
+  },
+  {
+   "id": "combat:sandglass",
+   "category": "combat",
+   "name": "Sandglass Guild Fighter",
+   "icon": "sword",
+   "description": "Join the Sandglass Guild in the Barren Reach.",
+   "when": {
+    "type": "guild",
+    "id": "sandglass"
+   }
   }
  ],
  "box": {
