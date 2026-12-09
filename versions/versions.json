@@ -4,7 +4,7 @@
    "version": "v0.25.3.3",
    "name": "Quest Restoration",
    "date": "2026-12-09",
-   "commit": "pending",
+   "commit": "946c9e9",
    "summary": "Every formal quest is now played start to finish by an automatic test, and the problems it found are fixed.",
    "highlights": [
     "Followers who travel with you can now hand in quests. Before, a follower in your party (or one waiting to nudge you toward a guild) could talk over a quest step",
