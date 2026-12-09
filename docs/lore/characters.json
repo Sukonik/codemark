@@ -6799,7 +6799,7 @@
         "unique": "A captive of the Three Crowns campaign and a permanent companion once met.",
         "teaches": null,
         "design": {
-          "appearance": "Long hair (#3a1f5a), skin #5a3a2a, robe.",
+          "appearance": "Long hair (#3a1f5a), skin #5a3a2a, tunic.",
           "signature": "wand",
           "hook": "Locked traits follow the Character Visual Design Handoff; eye color and any unconfirmed detail are proposals awaiting approval."
         },
@@ -6843,7 +6843,7 @@
         "unique": "A captive of the Three Crowns campaign and a permanent companion once met.",
         "teaches": null,
         "design": {
-          "appearance": "Waves hair (#e8d890), skin #f0d4bc, gown.",
+          "appearance": "Waves hair (#e8d890), skin #f0d4bc, tunic.",
           "signature": "sword",
           "hook": "Locked traits follow the Character Visual Design Handoff; eye color and any unconfirmed detail are proposals awaiting approval."
         },
@@ -6865,7 +6865,7 @@
         "unique": "A captive of the Three Crowns campaign and a permanent companion once met.",
         "teaches": null,
         "design": {
-          "appearance": "Long hair (#2fb5a8), skin #f0d8c4, dress.",
+          "appearance": "Long hair (#2fb5a8), skin #f0d8c4, tunic.",
           "signature": "none",
           "hook": "Locked traits follow the Character Visual Design Handoff; eye color and any unconfirmed detail are proposals awaiting approval."
         },

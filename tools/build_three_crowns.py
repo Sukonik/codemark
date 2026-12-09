@@ -30,6 +30,9 @@ LOOK = {
  "elin_dawnflare": look("female", "athletic", "waves", "none", "round", "smile", "gown", "sword", "none", "contrapposto", "sash", "#b8282a", "#e8c050", "#f0e8e0", "#f0d4bc", "#e8d890", "#8a6a3a"),
  "zevi_aetherveil": look("female", "lean", "long", "none", "round", "confident", "dress", "none", "none", "forward lean", "scarf", "#8ac8e8", "#f0f4f8", "#2a4a6a", "#f0d8c4", "#2fb5a8", "#1f3f9a"),
 }
+# Art pass: the three princesses are elves (pointed ears); Zevi stays human. Outfit is the closest v6 cut to each handoff look.
+for _i, _o in (("peri_velshara", "tunic"), ("elin_dawnflare", "tunic"), ("zevi_aetherveil", "tunic")): LOOK[_i]["outfit"] = _o
+for _i in ("peri_velshara", "tauri_silverbough", "elin_dawnflare"): LOOK[_i]["species"] = "elf"
 NAMES = {"peri_velshara": ("Peri Vel'Shara", 32, "Dark elf princess, wind mage and healer", "Whisperwind Vault"),
          "tauri_silverbough": ("Tauri Silverbough", 26, "Wood elf princess, archer and scout", "Silverthorn Prison"),
          "elin_dawnflare": ("Elin Dawnflare", 28, "High elf princess, magical swordswoman", "Cerberus Hollow"),
@@ -97,7 +100,7 @@ def build():
     ij = load("data/items.json"); E = ij["enemies"]
     E["vault_warden"] = {"like": "ninja", "tier": "common", "name": "Whisperwind Warden", "hp": 28, "damage": 6, "speed": 70, "xp": 120, "aggro": 200, "hitMs": 1000}
     E["thorn_jailer"] = {"like": "hireling", "tier": "common", "name": "Silverthorn Jailer", "hp": 30, "damage": 6, "speed": 66, "xp": 120, "aggro": 200, "hitMs": 1050}
-    E["cerberus"] = {"like": "magma_hound", "tier": "super", "name": "Cerberus", "hp": 170, "damage": 11, "speed": 62, "xp": 900, "aggro": 260, "hitMs": 1100, "big": True, "ambush": None, "lunge": {"range": 170, "windup": 320, "ms": 420, "mult": 3, "cd": 3200},
+    E["cerberus"] = {"like": "magma_hound", "tier": "super", "name": "Cerberus", "hp": 170, "damage": 11, "speed": 62, "xp": 900, "aggro": 260, "hitMs": 1100, "big": True, "ambush": None, "lunge": {"range": 170, "windup": 320, "ms": 420, "mult": 3, "cd": 3200}, "spit": {"range": 300, "keep": 90, "every": 2600, "speed": 190, "damage": 5, "ttl": 1600, "poison": 0}, "summon": {"kind": "magma_hound", "every": 9000, "max": 2},
                       "drops": {"every": 1, "table": [{"kind": "epic", "w": 70}, {"kind": "super", "w": 30}]}, "drop": "ember_fang", "dropChance": 1}
     E["zevi_duelist"] = {"like": "ninja", "tier": "epic", "name": "Zevi Aetherveil", "hp": 110, "damage": 7, "speed": 82, "xp": 700, "aggro": 320, "hitMs": 900, "duelist": True, "yield": "Zevi drops to one knee, panting and furious. \"Fine. You win. Go and talk to me before I change my mind.\"", "spit": {"range": 260, "keep": 150, "every": 2000, "speed": 170, "damage": 4, "ttl": 1800, "poison": 0}}
     for k in ("ambush",):
@@ -109,7 +112,7 @@ def build():
         if eid == "vault_warden": m["recipe"]["primary"] = "#5a6a7a"; m["recipe"]["accent"] = "#c8d0d8"
         else: m["recipe"]["primary"] = "#2a5a3a"; m["recipe"]["accent"] = "#b8c8a0"
         M[eid] = m
-    M["cerberus"] = {"art": "magma_hound", "size": 72, "px": 96, "face": -1}
+    M["cerberus"] = {"art": "cerberus", "size": 96, "px": 96, "face": -1}
     z = copy.deepcopy(M["ninja"]); z["recipe"] = rec("zevi_aetherveil", "Zevi Aetherveil", 22, 28003, LOOK["zevi_aetherveil"]); M["zevi_duelist"] = z
     # ------------- the people
     nj = load("data/npcs.json"); N = nj["npcs"]

@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>Three Crowns art review (engine renders)</title>
+<style>body{margin:0;background:#1d2420;color:#eee;font:14px system-ui}h2{margin:10px 14px 4px;color:#e8c050}.row{display:flex;flex-wrap:wrap;gap:6px;padding:6px 14px}.c{background:#2c3a32;border-radius:8px;padding:4px;text-align:center}.c small{display:block;color:#aab}canvas{display:block;background:#c9bfa0;border-radius:6px}</style>
+<div id="app"></div>
+<script type="module">
+import { frame } from '../../sprite-studio/versions/v6/engine.js';
+const S = await (await fetch('../../data/sprites.json')).json();
+const ids = ['peri_velshara','tauri_silverbough','elin_dawnflare','zevi_aetherveil'];
+const q = new URLSearchParams(location.search), mode = q.get('mode') || 'lineup', who = q.get('who');
+const app = document.getElementById('app');
+function cell(rec, act, i, scale = 1, flip = false, label = '') {
+  const f = frame(rec, act, i), c = document.createElement('canvas'); c.width = f.width * scale; c.height = f.height * scale;
+  const x = c.getContext('2d'); x.imageSmoothingEnabled = scale < 1; if (flip) { x.translate(c.width, 0); x.scale(-1, 1); } x.drawImage(f, 0, 0, c.width, c.height);
+  const d = document.createElement('div'); d.className = 'c'; d.append(c); if (label) { const s = document.createElement('small'); s.textContent = label; d.append(s); } return d;
+}
+function row(title, cells) { const h = document.createElement('h2'); h.textContent = title; const r = document.createElement('div'); r.className = 'row'; r.append(...cells); app.append(h, r); }
+const recs = Object.fromEntries(ids.map(i => [i, S.people[i]]));
+if (mode === 'lineup') row('Full lineup (engine render, idle frame, 1x)', ids.map(i => cell(recs[i], 'idle', 0, 1, false, recs[i].name)));
+if (mode === 'single') { const r = recs[who]; row(r.name + ' (engine render, 1x)', [cell(r, 'idle', 0, 2.2, false, 'idle'), cell(r, 'action', 2, 2.2, false, 'action')]); }
+if (mode === 'variants') { const r = recs[who], k = q.get('k') || 'outfit', vals = (q.get('v') || '').split(','), extra = JSON.parse(q.get('x') || '{}');
+  row(r.name + ' variants of ' + k, vals.map(v => cell({ ...r, ...extra, [k]: v }, 'idle', 0, .9, false, k + '=' + v))); }
+if (mode === 'sheet') { const r = recs[who], n = { idle: 4, walk: 6, action: 5 };
+  row(r.name + ' turnaround: front, mirrored (in-game facing left), and the walk cycle', [cell(r, 'idle', 0, .8, false, 'facing right'), cell(r, 'idle', 0, .8, true, 'facing left (mirrored)'), ...[...Array(6).keys()].map(i => cell(r, 'walk', i, .5, false, 'walk ' + (i + 1)))]);
+  row(r.name + ' combat / action frames', [...Array(5).keys()].map(i => cell(r, 'action', i, .8, false, 'action ' + (i + 1)))); }
+document.title = 'ready';
+</script>

@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Cerberus engine render</title>
+<style>body{margin:0;background:#2b3a2a;color:#fff8e6;font:13px sans-serif;padding:10px}.r{display:flex;gap:6px;align-items:center;margin:4px 0}.r b{width:70px}canvas{background:#3e5a38;border:1px solid #0006}</style>
+<h3 style="margin:0">Cerberus: engine render (not gameplay). idle 4, walk 4, action 4 (fire, bite, howl, all three)</h3><div id=o></div>
+<script type="module">
+import {artFrame} from '../../js/desertart.js';
+const sc=+new URLSearchParams(location.search).get('s')||2;
+for(const a of ['idle','walk','action']){const r=document.createElement('div');r.className='r';r.innerHTML='<b>'+a+'</b>';
+ for(let i=0;i<4;i++){const f=artFrame('cerberus',a,i,4),c=document.createElement('canvas');c.width=c.height=96*sc;c.getContext('2d').drawImage(f,0,0,96*sc,96*sc);r.append(c)}
+ o.append(r)}
+document.title='ready';
+</script>
