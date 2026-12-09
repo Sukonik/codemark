@@ -4,7 +4,7 @@
    "version": "v0.25.3.6",
    "name": "Compass Styles",
    "date": "2026-12-09",
-   "commit": "pending",
+   "commit": "155f490",
    "summary": "Three compass styles and a bigger compass card in the menu.",
    "highlights": [
     "Pick a style: Minimal (just NE · 42 tiles), Classic RPG (ribbon, arrow and name, the default) or Detailed (adds the place and the current step)",
