@@ -177,6 +177,17 @@
    "cat": "tool"
   },
   {
+   "id": "compass",
+   "name": "Wayfinder's Compass",
+   "value": 0,
+   "color": "#c9a24a",
+   "quest": true,
+   "icon": "compass",
+   "cat": "tool",
+   "opens": "questCompass",
+   "blurb": "Points the way to whatever you are tracking. Use it to open the Quest Compass."
+  },
+  {
    "id": "mackerel",
    "name": "Mackerel",
    "value": 6,

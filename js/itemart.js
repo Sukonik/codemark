@@ -66,6 +66,7 @@ const SHAPES = {
   boot(ctx, c) { sheet(ctx, P(p => { p.moveTo(10, 5); p.lineTo(20, 5); p.lineTo(20, 18); p.lineTo(28, 22); p.lineTo(28, 27); p.lineTo(7, 27); p.lineTo(7, 12); p.closePath(); }), c || '#5a3b22'); },
   pile(ctx, c) { sheet(ctx, poly([[4, 27], [11, 14], [16, 9], [21, 14], [28, 27]]), '#e8e4d8'); },
   blob(ctx, c) { sheet(ctx, P(p => { p.moveTo(5, 24); p.bezierCurveTo(2, 10, 14, 4, 22, 8); p.bezierCurveTo(30, 14, 28, 26, 16, 27); p.bezierCurveTo(10, 27, 6, 26, 5, 24); }), c); },
+  compass(ctx, c) { sheet(ctx, circ(16, 17, 12.5), shade(c, -0.1)); sheet(ctx, circ(16, 17, 9.5), '#f4ecd6', { hi: false }); sheet(ctx, poly([[16, 8], [19.4, 17], [16, 15.2], [12.6, 17]]), '#a8322c', { hi: false }); sheet(ctx, poly([[16, 26], [19.4, 17], [16, 18.8], [12.6, 17]]), '#3b4a5c', { hi: false }); ctx.fillStyle = shade(c, 0.2); ctx.beginPath(); ctx.arc(16, 17, 1.4, 0, 6.3); ctx.fill(); },
   usb(ctx, c) { sheet(ctx, P(p => p.roundRect(4, 11, 20, 11, 2)), c); sheet(ctx, P(p => p.roundRect(22, 13, 7, 7, 1)), '#cfd4da', { hi: false }); ctx.fillStyle = '#2a2a30'; ctx.fillRect(25, 15, 2, 1.5); ctx.fillRect(25, 17.5, 2, 1.5); ctx.fillStyle = '#fff'; ctx.globalAlpha = 0.6; ctx.fillRect(7, 14, 8, 2); ctx.globalAlpha = 1; },
 };
 

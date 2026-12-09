@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.25.3.5",
+   "name": "Wayfinder's Compass",
+   "date": "2026-12-09",
+   "commit": "pending",
+   "summary": "Every bag now holds a Wayfinder's Compass, and the in-game guide is a small horizontal compass ribbon.",
+   "highlights": [
+    "A Wayfinder's Compass is in every bag by default, new games and old saves alike. It is a quest item, so it can never be sold",
+    "Use it from the Bag, the compass button, or the Menu to open the Quest Compass",
+    "A small compass ribbon shows the way you are heading, with a marker for whatever you are tracking",
+    "Underneath it, a north-up arrow, the direction and the distance, for example NE · 42 tiles",
+    "Tap the ribbon to open the Quest Compass. It sits top centre on desktop and under the buttons on phones",
+    "The Quest Compass can still be switched off in Menu > System > AddOns",
+    "Old saves load untouched; each is given one compass"
+   ],
+   "screenshots": [
+    "ribbon.jpg",
+    "ribbon-phone.jpg",
+    "bag-compass-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.25.3.4",
    "name": "Quest Audit",
    "date": "2026-12-09",

@@ -136,6 +136,7 @@ export function startHud() {
   $('btnMap').onclick = () => openMenu('map');
   $('btnQuestCompass').onclick = () => openQuestCompass(); refreshCompassButton();
   $('questCompassGuide').onclick = () => openQuestCompass();
+  { const r = $('compassRibbon'); r.onclick = () => openQuestCompass(); r.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openQuestCompass(); } }; }
   $('btnVehicle').onclick = () => { if (G.vehRiding()) { toast(G.vehDismount().msg, 'good'); refreshHud(); } else openMenu('vehicle'); };
   $('btnDog').onclick = () => UI.onDog && UI.onDog(); $('btnCat').onclick = () => UI.onCat && UI.onCat(); $('btnEagle').onclick = () => UI.onEagle && UI.onEagle();
   if (!window.__spellTimer) window.__spellTimer = setInterval(() => { if (G.S && !$('hud').hidden) { refreshSpellBar(); refreshCastBtn(); } }, 300);
@@ -858,27 +859,57 @@ function setCompassGuide(row,p){
   if(!row||!p)return;
   const nav=compassNav();nav.guide={kind:'objective',id:row.id,label:p.label,x:p.x,y:p.y};nav.show=true;refreshCompassGuide();
 }
+// ---- v0.25.3.5: the horizontal compass ribbon (Classic RPG). Heading comes from the way you last walked; the arrow stays north-up. ----
+const RIB = { k: 1.5, half: 100 };   // pixels per degree, half the strip width
+const RIB_MARKS = [['N', 0], ['NE', 45], ['E', 90], ['SE', 135], ['S', 180], ['SW', 225], ['W', 270], ['NW', 315]];
+let ribHeading = 0, ribGoal = 0, ribDrawn = -999, ribState = null, ribAt = 0, ribArrow = 0;
+const turn = (a, b) => ((b - a + 540) % 360) - 180;
+export function setCompassHeading(deg) { ribGoal = (deg + 360) % 360; }
+export function tickCompassRibbon(now) {   // called from the scene; cheap, and only touches the page when the heading really moved
+  if (!ribState || now - ribAt < 90) return; ribAt = now;
+  const d = turn(ribHeading, ribGoal); if (Math.abs(d) < .4 && Math.abs(ribHeading - ribDrawn) < .4) return;
+  ribHeading = (ribHeading + (Math.abs(d) < 3 ? d : d * .35) + 360) % 360; drawRibbon();
+}
+function buildRibbon(el) {
+  const t = el.querySelector('.cr-track'); if (t.dataset.built) return; let h = '';
+  for (let tr = -1; tr <= 1; tr++) for (let d = 0; d < 360; d += 15) { const m = RIB_MARKS.find(x => x[1] === d); h += `<span class="cr-t${m ? ' m' + (m[0].length === 1 ? ' c' : '') : ''}" style="left:${(d + tr * 360) * RIB.k}px">${m ? m[0] : ''}</span>`; }
+  t.innerHTML = h; t.dataset.built = 1;
+}
+function drawRibbon() {
+  const el = $('compassRibbon'); if (!el || !ribState || el.hidden) return; ribDrawn = ribHeading;
+  el.querySelector('.cr-track').style.transform = `translateX(${(-ribHeading * RIB.k).toFixed(1)}px)`;
+  const mk = el.querySelector('.cr-mark'), rel = turn(ribHeading, ribState.degrees), lim = RIB.half - 9, px = Math.max(-lim, Math.min(lim, rel * RIB.k)), edge = Math.abs(rel * RIB.k) > lim;
+  mk.style.transform = `translateX(${px.toFixed(1)}px)`; mk.style.color = ribState.color; mk.classList.toggle('edge', edge); mk.dataset.side = edge ? (rel < 0 ? 'l' : 'r') : '';
+}
+function showRibbon(t) {   // t: { title, text, degrees, color, near } or null to hide
+  const el = $('compassRibbon'); if (!el) return;
+  if (!t) { el.hidden = true; ribState = null; return; }
+  buildRibbon(el); const was = el.hidden; el.hidden = false; ribState = t;
+  const key = t.title + '|' + t.text; if (el.dataset.sig !== key) { el.dataset.sig = key; el.querySelector('.cr-text').textContent = t.text; el.querySelector('.cr-title').textContent = t.title; el.title = t.title + ': ' + t.text; }
+  ribArrow += turn(((ribArrow % 360) + 360) % 360, t.degrees); const a = el.querySelector('.cr-arrow'); a.style.transform = `rotate(${Math.round(ribArrow)}deg)`; a.style.color = t.color; el.classList.toggle('near', !!t.near);
+  if (was) ribDrawn = -999; drawRibbon();
+}
 export function refreshCompassButton(){ const b=$('btnQuestCompass'); if(b&&G.S)b.hidden=!G.compassOn(); }
 G.on(t=>{ if(t==='addon-settings'||t==='load'){ refreshCompassButton(); if(G.S)refreshCompassGuide(); } });
 export function refreshCompassGuide(){
   const el=$('questCompassGuide'),track=$('questTrack'),text=$('questTrackText');
   if(!el||!G.S)return;
-  if(!G.compassOn()){ el.hidden=true; if(track&&text)track.hidden=text.hidden; return; }
+  if(!G.compassOn()){ el.hidden=true; showRibbon(null); if(track&&text)track.hidden=text.hidden; return; }
   const nav=compassNav();let target=null;
   if(nav.guide){
     target=QC.guidanceTarget(G.D,G.S,nav.guide.kind==='objective'?compassRows():[],nav.guide);
     if(!target)nav.guide=null;
     else if(nav.guide.kind==='objective')nav.guide={kind:'objective',id:target.id,label:target.label,x:target.x,y:target.y};
   }
-  const show=!!target&&nav.show;el.hidden=!show;
+  const show=!!target&&nav.show;el.hidden=true;   // the old text panel gives way to the ribbon (it returns as Detailed mode in v0.25.3.6)
+  if(!show)showRibbon(null);
   if(show){
     const tk=target.x+','+target.y,r=compassRoute&&compassRoute.key===tk?compassRoute:null,aim=r?.route?.ok?QC.routeAim(r.route,G.S.pos):null;
     const direct=QC.bearing(G.S.pos,target),b=aim&&!direct.near&&aim.left>1?QC.bearing(G.S.pos,aim.point):direct;
     const how=aim&&aim.left>1?'by the way, ~'+aim.left+' tiles':r?.route&&!r.route.ok?'direct, '+(r.route.reason||'no walkable way found'):'direct, '+Math.ceil(direct.tiles)+' tiles';
     const type=target.type==='waypoint'?'waypoint':target.type,msg=direct.near?(QC.ARRIVE[type]||'You are here.'):b.direction+' · '+how;
-    const key=[target.title,target.label,msg].join('|');
-    if(el.dataset.sig!==key){el.dataset.sig=key;el.querySelector('strong').textContent=target.title;el.querySelector('small').textContent=target.label+' · '+msg;}
-    const arrow=el.querySelector('.qc-arrow');arrow.style.transform='rotate('+Math.round(b.degrees)+'deg)';arrow.style.color=target.color;el.classList.toggle('near',direct.near);
+    const short=direct.near?'You are here':b.direction+' · '+(aim&&aim.left>1?'~'+aim.left:Math.ceil(direct.tiles))+' tiles';
+    showRibbon({title:target.title,text:short,degrees:b.degrees,color:target.color,near:direct.near});
   }
   if(track&&text)track.hidden=el.hidden&&text.hidden;
 }
@@ -1054,13 +1085,14 @@ function renderBag() {
   const html = CATS.filter(([c]) => by[c]).map(([c, label]) => {
     const list = by[c].sort((a, b) => a[0].name.localeCompare(b[0].name)), total = list.reduce((t, [, n]) => t + n, 0);
     return `<details class="cat" data-cat="${c}" ${open === null || open === c ? 'open' : ''}><summary>${label}<small>${list.length} kind${list.length === 1 ? '' : 's'} · ${total}</small></summary><ul class="list">${list.map(([it, n]) =>
-      `<li class="row">${ico(it)}<span class="grow"><b>${esc(it.name)}</b><small>${it.quest ? 'Quest item' : 'Worth ' + G.priceFor(it.id) + ' gold each'}${it.use?.heal ? ` · heals ${it.use.heal}` : ''}${it.use?.meal ? ` · ${G.MEAL_LABEL[it.use.meal.kind]} (${it.use.meal.minutes} min)` : ''}</small></span><span class="num">× ${n}</span>${it.use ? `<button data-use="${it.id}">${esc(it.use.label || 'Use')}</button>` : ''}</li>`).join('')}</ul></details>`;
+      `<li class="row">${ico(it)}<span class="grow"><b>${esc(it.name)}</b><small>${it.opens ? esc(it.blurb || 'Quest item') : it.quest ? 'Quest item' : 'Worth ' + G.priceFor(it.id) + ' gold each'}${it.use?.heal ? ` · heals ${it.use.heal}` : ''}${it.use?.meal ? ` · ${G.MEAL_LABEL[it.use.meal.kind]} (${it.use.meal.minutes} min)` : ''}</small></span><span class="num">× ${n}</span>${it.use ? `<button data-use="${it.id}">${esc(it.use.label || 'Use')}</button>` : it.opens ? `<button data-opens="${it.id}">Use</button>` : ''}</li>`).join('')}</ul></details>`;
   }).join('');
   const k = id => C.keyLabel(S.controls.keys[id]);
   return `<p class="note">Your backpack, sorted. Worn gear is on the Gear tab. Weapons have their own icon (the sword) and magic has the unicorn.</p>` + (html || `<p class="empty">Nothing yet. Chop a tree, harvest some wheat or plant a garden.</p>`);
 }
 function bindBag(body) {
   body.onclick = e => {
+    const o = e.target.closest('[data-opens]'); if (o) { if (G.item(o.dataset.opens)?.opens === 'questCompass') openQuestCompass(); return; }   // v0.25.3.5: the Wayfinder's Compass opens the Quest Compass
     const b = e.target.closest('[data-use]'); if (!b) return;
     eatItem(b.dataset.use);
   };

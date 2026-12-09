@@ -143,7 +143,7 @@ for (const f of readdirSync(new URL('./saves/', import.meta.url))) {
   const before = { gold: raw.state.gold, inv: structuredClone(raw.state.inv), quests: structuredClone(raw.state.quests) };
   G.setState(G.fromPacket(raw));
   if (hadLand) { assert.deepEqual(G.S.land, raw.state.land); assert.deepEqual(G.S.guilds, raw.state.guilds); } else { assert.deepEqual(G.S.land, { plots: {} }); assert.deepEqual(G.S.guilds, {}); }
-  assert.equal(G.S.gold, before.gold); assert.deepEqual(G.S.inv, before.inv); assert.deepEqual(G.S.quests, before.quests);
+  assert.equal(G.S.gold, before.gold); assert.deepEqual({ ...G.S.inv, compass: undefined }, { ...before.inv, compass: undefined });   // v0.25.3.5: every old save is given a Wayfinder's Compass assert.deepEqual(G.S.quests, before.quests);
   const rt = G.fromPacket(JSON.parse(JSON.stringify(G.toPacket()))); G.setState(rt); assert.deepEqual(G.S.land, hadLand ? raw.state.land : { plots: {} });
 }
 // land and guilds survive a save round trip
