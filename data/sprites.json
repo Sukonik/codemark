@@ -11495,7 +11495,7 @@
    "recipe": {
     "version": 6,
     "category": "marine",
-    "variant": "death_worm",
+    "variant": "sea",
     "name": "Death Worm",
     "palette": "tide",
     "seed": 3969489678,
@@ -11542,7 +11542,7 @@
    "recipe": {
     "version": 6,
     "category": "fauna",
-    "variant": "gobi_bear",
+    "variant": "black_bear",
     "name": "Gobi Bear",
     "palette": "fauna",
     "seed": 1133473061,
@@ -11589,7 +11589,7 @@
    "recipe": {
     "version": 6,
     "category": "beasts",
-    "variant": "snow_leopard",
+    "variant": "sabre",
     "name": "Snow Leopard",
     "palette": "wood",
     "seed": 1748688772,
@@ -11636,7 +11636,7 @@
    "recipe": {
     "version": 6,
     "category": "fauna",
-    "variant": "saiga_antelope",
+    "variant": "deer",
     "name": "Saiga Antelope",
     "palette": "fauna",
     "seed": 3980382393,
@@ -11683,7 +11683,7 @@
    "recipe": {
     "version": 6,
     "category": "fauna",
-    "variant": "bone_vulture",
+    "variant": "eagle_steppe",
     "name": "Bone Vulture",
     "palette": "fauna",
     "seed": 930068408,
@@ -11730,7 +11730,7 @@
    "recipe": {
     "version": 6,
     "category": "marine",
-    "variant": "dune_viper",
+    "variant": "sea",
     "name": "Dune Viper",
     "palette": "tide",
     "seed": 2722720587,
@@ -11777,7 +11777,7 @@
    "recipe": {
     "version": 6,
     "category": "fauna",
-    "variant": "shadow_cat",
+    "variant": "cat_savannah",
     "name": "Shadow Cat",
     "palette": "fauna",
     "seed": 987150748,
@@ -11824,7 +11824,7 @@
    "recipe": {
     "version": 6,
     "category": "fauna",
-    "variant": "argali_ram",
+    "variant": "goat",
     "name": "Argali Ram",
     "palette": "fauna",
     "seed": 2499755084,
@@ -11871,7 +11871,7 @@
    "recipe": {
     "version": 6,
     "category": "fauna",
-    "variant": "sand_jerboa",
+    "variant": "rabbit",
     "name": "Sand Jerboa",
     "palette": "fauna",
     "seed": 2381775495,
@@ -11918,7 +11918,7 @@
    "recipe": {
     "version": 6,
     "category": "fauna",
-    "variant": "dune_wraith",
+    "variant": "pixy",
     "name": "Dune Wraith",
     "palette": "fauna",
     "seed": 458149050,
@@ -11965,7 +11965,7 @@
    "recipe": {
     "version": 6,
     "category": "fauna",
-    "variant": "saxaul_treant",
+    "variant": "vine",
     "name": "Saxaul Treant",
     "palette": "fauna",
     "seed": 3553536309,
@@ -12012,7 +12012,7 @@
    "recipe": {
     "version": 6,
     "category": "fauna",
-    "variant": "sand_stalker",
+    "variant": "raptor",
     "name": "Sand Stalker",
     "palette": "fauna",
     "seed": 2171527558,
@@ -14975,7 +14975,7 @@
    "recipe": {
     "version": 6,
     "category": "fauna",
-    "variant": "galah_cockatoo",
+    "variant": "hen",
     "name": "Galah Cockatoo",
     "palette": "fauna",
     "seed": 2483357200,
@@ -15022,7 +15022,7 @@
    "recipe": {
     "version": 6,
     "category": "fauna",
-    "variant": "sahara_frog",
+    "variant": "rabbit",
     "name": "Sahara Frog",
     "palette": "fauna",
     "seed": 3004152668,
@@ -15069,7 +15069,7 @@
    "recipe": {
     "version": 6,
     "category": "fauna",
-    "variant": "gazelle",
+    "variant": "deer",
     "name": "Gazelle",
     "palette": "fauna",
     "seed": 437390733,
@@ -15116,7 +15116,7 @@
    "recipe": {
     "version": 6,
     "category": "fauna",
-    "variant": "fennec_fox",
+    "variant": "fox",
     "name": "Fennec Fox",
     "palette": "fauna",
     "seed": 3528190191,
@@ -15163,7 +15163,7 @@
    "recipe": {
     "version": 6,
     "category": "marine",
-    "variant": "horned_viper",
+    "variant": "sea",
     "name": "Horned Viper",
     "palette": "tide",
     "seed": 677152699,
@@ -15210,7 +15210,7 @@
    "recipe": {
     "version": 6,
     "category": "fauna",
-    "variant": "ibex_male",
+    "variant": "goat",
     "name": "Nubian Ibex (male)",
     "palette": "fauna",
     "seed": 1953632214,
@@ -15257,7 +15257,7 @@
    "recipe": {
     "version": 6,
     "category": "fauna",
-    "variant": "ibex_female",
+    "variant": "goat",
     "name": "Nubian Ibex (female)",
     "palette": "fauna",
     "seed": 3529912643,
@@ -15304,7 +15304,7 @@
    "recipe": {
     "version": 6,
     "category": "fauna",
-    "variant": "ibex_kid",
+    "variant": "goat",
     "name": "Nubian Ibex (kid)",
     "palette": "fauna",
     "seed": 238568008,
