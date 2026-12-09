@@ -1421,8 +1421,9 @@ export function openShop(kind) {
           <button data-sell="${id}" data-n="1" ${n ? '' : 'disabled'}>Sell 1</button><button data-sell="${id}" data-n="all" ${n ? '' : 'disabled'}>All</button></li>`;
       }).join('');
       const rel = G.innOffers(kind).map(o => `<li class="row"><span class="grow"><b>${o.name}</b><small>${o.price} gold · ${o.blurb}</small></span><button data-offer="${o.item}" ${G.S.gold >= o.price ? '' : 'disabled'}>Buy</button></li>`).join('');
-      const buyRows = cfg.sells.map(o => { const lock = G.thStandWhy(o); return `<li class="row"><span class="grow"><b>${o.name}</b><small>${G.deal(o.price)} gold${G.deal(o.price) < o.price ? ' (Valcrest discount)' : ''}${lock ? ' · ' + esc(lock) : ''}</small></span><button data-buy="${o.id}" ${G.S.gold >= G.deal(o.price) && !lock ? '' : 'disabled'}>Buy</button></li>`; }).join('');
-      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>${cfg.buys.length ? `<h3 class="section">Sell</h3><ul class="list">${sellRows}</ul>` : ''}${rel ? `<h3 class="section">Gifts for your companions</h3><ul class="list">${rel}</ul>` : ''}${cfg.sells.length ? `<h3 class="section">Buy</h3><ul class="list">${buyRows}</ul>` : ''}
+      const mkt = G.marketOn() && G.marketShop(kind);
+      const buyRows = cfg.sells.map(o => { const lock = G.thStandWhy(o), pr = G.stallDeal(o.price, kind); return `<li class="row"><span class="grow"><b>${o.name}</b><small>${pr} gold${mkt ? ' (Market Day)' : pr < o.price ? ' (Valcrest discount)' : ''}${lock ? ' · ' + esc(lock) : ''}</small></span><button data-buy="${o.id}" ${G.S.gold >= pr && !lock ? '' : 'disabled'}>Buy</button></li>`; }).join('');
+      return `${G.marketShop(kind) ? `<p class="note"><b>${G.marketOn() ? 'Market Day today!' : 'Market Day in ' + G.marketDaysLeft() + ' day' + (G.marketDaysLeft() === 1 ? '' : 's') + '.'}</b> ${G.marketOn() ? 'Stalls are cheaper and pay more.' : 'Every ' + G.MK().every + ' days the plaza stalls sell cheaper and pay more.'}</p>` : ''}<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>${cfg.buys.length ? `<h3 class="section">Sell</h3><ul class="list">${sellRows}</ul>` : ''}${rel ? `<h3 class="section">Gifts for your companions</h3><ul class="list">${rel}</ul>` : ''}${cfg.sells.length ? `<h3 class="section">Buy</h3><ul class="list">${buyRows}</ul>` : ''}
         ${cfg.buys.length ? `<p style="margin-top:12px">Commerce level ${G.skillLevel('commerce')} adds ${3 * (G.skillLevel('commerce') - 1)}% to what you get.</p>` : ''}`;
     },
     bind: body => body.onclick = e => {
@@ -1431,7 +1432,7 @@ export function openShop(kind) {
       if (s) { const id = s.dataset.sell, n = s.dataset.n === 'all' ? G.S.inv[id] : 1; const g = G.sell(id, n, kind); if (g) { toast(`+${g} gold`, 'gold'); if (cfg.teahaven || cfg.perk || cfg.beast) renderSheet(); } G.checkDeeds(); }
       if (bb) {
         const o = cfg.sells.find(x => x.id === bb.dataset.buy);
-        if (!G.thStandWhy(o) && G.spend(G.deal(o.price))) {
+        if (!G.thStandWhy(o) && G.spend(G.stallDeal(o.price, kind))) {
           if (o.give) Object.entries(o.give).forEach(([k, n]) => G.give(k, n));
           if (o.heal) { G.S.hp = G.S.maxHp; toast('Fully healed', 'good'); }
           refreshHud(); renderSheet();

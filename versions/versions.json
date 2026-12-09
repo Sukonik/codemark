@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.25.4",
+   "name": "Anvil Plaza",
+   "date": "2026-12-09",
+   "commit": "pending",
+   "summary": "Anvil Plaza fills with traders from many homelands, four market stalls and a Market Day every five days.",
+   "highlights": [
+    "Fourteen new people on Anvil Plaza: traders, bakers, weavers, sailors and storytellers from the Sunward Coast, the Roof Passes, the Paper Isles, Lyceria, the Northern Fjords, the Wide Steppe and more",
+    "Four market stalls: spice and indigo, tea and wool, lanterns, and pastry. Each buys and sells real goods",
+    "Market Day every five days: the stalls charge 10% less and pay 10% more, and each stall tells you how many days are left",
+    "Two new people talk about the Wayfinder's Compass in your bag and give tips: Wren Tolliver and Teodor Sandvik",
+    "All new characters are proposed (draft) and wait for Nate's review",
+    "No save changes. Old saves load untouched"
+   ],
+   "screenshots": [
+    "plaza.jpg",
+    "stall-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.25.3.6",
    "name": "Compass Styles",
    "date": "2026-12-09",

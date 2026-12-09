@@ -3598,6 +3598,82 @@
    ]
   },
   {
+   "id": "ap_spice",
+   "name": "Nneka's Spice and Indigo Stall",
+   "kind": "shop",
+   "look": "leanto",
+   "x": 225,
+   "y": 516,
+   "w": 3,
+   "h": 2,
+   "roof": "#c8601a",
+   "door": [
+    226,
+    518
+   ],
+   "keeper": "Nneka Obuya",
+   "lines": [
+    "Sacks of spice and cloth the color of deep water."
+   ]
+  },
+  {
+   "id": "ap_tea",
+   "name": "Dorje's Tea and Wool Stall",
+   "kind": "shop",
+   "look": "leanto",
+   "x": 236,
+   "y": 516,
+   "w": 3,
+   "h": 2,
+   "roof": "#7a2a2a",
+   "door": [
+    237,
+    518
+   ],
+   "keeper": "Dorje Tashi",
+   "lines": [
+    "A kettle that never goes cold and wool in every shade of brown."
+   ]
+  },
+  {
+   "id": "ap_lantern",
+   "name": "Haruka's Lantern Stall",
+   "kind": "shop",
+   "look": "leanto",
+   "x": 225,
+   "y": 525,
+   "w": 3,
+   "h": 2,
+   "roof": "#a8325a",
+   "door": [
+    226,
+    527
+   ],
+   "keeper": "Haruka Mori",
+   "lines": [
+    "Paper lanterns and glass chimes that ring in the forge heat."
+   ]
+  },
+  {
+   "id": "ap_pastry",
+   "name": "Lucia's Pastry Stall",
+   "kind": "shop",
+   "look": "leanto",
+   "x": 236,
+   "y": 525,
+   "w": 3,
+   "h": 2,
+   "roof": "#e0a040",
+   "door": [
+    237,
+    527
+   ],
+   "keeper": "Lucia Marron",
+   "lines": [
+    "Warm pastries under a cloth, and a queue that starts at dawn."
+   ]
+  },
+  {
    "id": "deepstone_hall",
    "name": "The Deepstone Hall",
    "kind": "hall",

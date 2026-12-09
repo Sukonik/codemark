@@ -5176,7 +5176,8 @@
    "scale": 0.8
   },
   {
-   "id": "livia_corsini", "quest": "far_chart",
+   "id": "livia_corsini",
+   "quest": "far_chart",
    "name": "Livia Corsini",
    "x": 139,
    "y": 31,
@@ -7342,6 +7343,303 @@
    ],
    "proposed": true,
    "tags": "original fantasy RPG Barren Reach character, proposed"
+  },
+  {
+   "id": "nneka_obuya",
+   "name": "Nneka Obuya",
+   "x": 230,
+   "y": 517,
+   "cloak": "#c8601a",
+   "skin": "#7a4a2e",
+   "role": "Spice and indigo trader",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "Nneka Obuya, from the Sunward Coast. Yes, the cloth is that blue. No, I will not tell you how many dips it took.",
+    "Spice is a promise about dinner. Mine keep their promises, even in this heat.",
+    "Market Day is my favorite day of the month. Everyone suddenly believes in saffron."
+   ],
+   "proposed": true,
+   "bio": "Spice and indigo trader, from the Sunward Coast. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Anvil Plaza market visitor, proposed"
+  },
+  {
+   "id": "dorje_tashi",
+   "name": "Dorje Tashi",
+   "x": 233,
+   "y": 517,
+   "cloak": "#7a2a2a",
+   "skin": "#c89068",
+   "role": "Tea and wool trader",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "Dorje Tashi. Tea and wool, from the roof of the world. Everything I own has crossed a pass that tried to stop it.",
+    "The kettle stays hot because I never let it feel ignored. Sit. Have a cup. Nobody haggles well when they are cold.",
+    "At home the wind is so thin you hear your own thoughts. Here the anvils are so loud I have started shouting mine."
+   ],
+   "proposed": true,
+   "bio": "Tea and wool trader, from the Roof Passes. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Anvil Plaza market visitor, proposed"
+  },
+  {
+   "id": "haruka_mori",
+   "name": "Haruka Mori",
+   "x": 240,
+   "y": 517,
+   "cloak": "#a8325a",
+   "skin": "#e8c8a8",
+   "role": "Lantern maker",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "Haruka Mori. I make lanterns from paper and glass. In the forge heat the paper turns the color of toast, and I think it is lovely.",
+    "A lantern is a small argument against the dark. I make the arguments very politely.",
+    "If you hang one at your door, it will lean toward whoever is coming home. I cannot explain it. I stopped trying."
+   ],
+   "proposed": true,
+   "bio": "Lantern maker, from the Paper Isles. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Anvil Plaza market visitor, proposed"
+  },
+  {
+   "id": "lucia_marron",
+   "name": "Lucia Marron",
+   "x": 224,
+   "y": 519,
+   "cloak": "#e0a040",
+   "skin": "#c89070",
+   "role": "Pastry baker",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "Lucia Marron, pastry. I came up from Port Marisol with one oven and a very stubborn aunt's recipe book.",
+    "The queue forms at dawn. I tell them to go home. They bring chairs.",
+    "Anything warm tastes better in front of an anvil. Do not ask me why. I have a theory involving sparks."
+   ],
+   "proposed": true,
+   "bio": "Pastry baker, from Port Marisol. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Anvil Plaza market visitor, proposed"
+  },
+  {
+   "id": "samir_haddad",
+   "name": "Samir Haddad",
+   "x": 230,
+   "y": 520,
+   "cloak": "#2a6a5a",
+   "skin": "#b88458",
+   "role": "Fruit and spice carrier",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "Samir Haddad, from Lyceria. I carry dates, figs and one very opinionated cousin's pickles.",
+    "In Lyceria we say a guest is a gift from the road. In Yuhold they say a guest is someone who might buy a hammer. Both are true.",
+    "Try a date. No charge. The second one costs, but the first one is how I make my living."
+   ],
+   "proposed": true,
+   "bio": "Fruit and spice carrier, from Lyceria. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Anvil Plaza market visitor, proposed"
+  },
+  {
+   "id": "ingvar_holm",
+   "name": "Ingvar Holm",
+   "x": 233,
+   "y": 520,
+   "cloak": "#4a6a8a",
+   "skin": "#e8c8b0",
+   "role": "Fish smoker",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "Ingvar Holm. I smoke fish the way my grandfather did, over birch, and I talk to it the whole time. It helps.",
+    "People say the south is warm. They are right. My fish has never been this dry. I take no responsibility.",
+    "If the sea goes quiet before a storm, believe it. If a fish says otherwise, it is lying."
+   ],
+   "proposed": true,
+   "bio": "Fish smoker, from the Northern Fjords. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Anvil Plaza market visitor, proposed"
+  },
+  {
+   "id": "anzor_beridze",
+   "name": "Anzor Beridze",
+   "x": 240,
+   "y": 520,
+   "cloak": "#6a2a3a",
+   "skin": "#d8a888",
+   "role": "Knife and wine seller",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "Anzor Beridze, knives and wine. The wine is for guests and the knives are for supper. Do not mix them up, it ruins both.",
+    "My valley has a saying: a toast is a short prayer with better manners.",
+    "A knife should be sharp enough to be honest and dull enough to be trusted. Mine are somewhere in between."
+   ],
+   "proposed": true,
+   "bio": "Knife and wine seller, from the Cloud Valleys. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Anvil Plaza market visitor, proposed"
+  },
+  {
+   "id": "priya_venkat",
+   "name": "Priya Venkat",
+   "x": 224,
+   "y": 522,
+   "cloak": "#8a2a6a",
+   "skin": "#a8683a",
+   "role": "Weaver and dyer",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "Priya Venkat. I weave in the old patterns, the ones with a story in every border. Ask me and I will read you one.",
+    "Each color has a job. Red keeps watch, yellow keeps the peace and green is for someone coming home.",
+    "The forge is so bright I had to dye my samples again. I regret nothing. The orange is incredible."
+   ],
+   "proposed": true,
+   "bio": "Weaver and dyer, from the Spice Delta. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Anvil Plaza market visitor, proposed"
+  },
+  {
+   "id": "mateus_ferreira",
+   "name": "Mateus Ferreira",
+   "x": 230,
+   "y": 523,
+   "cloak": "#3a7a7a",
+   "skin": "#b07848",
+   "role": "Rope maker and sailor",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "Mateus Ferreira. I made rope on the sea for thirty years and now I make it on land, which is the same, only nobody is seasick.",
+    "A knot is a decision you can undo. Most decisions are not. That is why I like knots.",
+    "They told me there is no sea in Yuhold. They are wrong. There is a very large sea of anvils. I am learning the tides."
+   ],
+   "proposed": true,
+   "bio": "Rope maker and sailor, from the Far Isles. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Anvil Plaza market visitor, proposed"
+  },
+  {
+   "id": "oyuun_batbayar",
+   "name": "Oyuun Batbayar",
+   "x": 233,
+   "y": 523,
+   "cloak": "#4a6a3a",
+   "skin": "#d0a070",
+   "role": "Horse trader",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "Oyuun Batbayar, horses and fermented mare milk. Take the horse. Do not take the milk unless you are brave.",
+    "A horse knows three things: where the grass is, who is afraid and who is lying. Mine are never wrong.",
+    "In the steppe, a guest's horse is fed before the guest. I explained this to a dwarf. He was moved."
+   ],
+   "proposed": true,
+   "bio": "Horse trader, from the Wide Steppe. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Anvil Plaza market visitor, proposed"
+  },
+  {
+   "id": "ayo_balogun",
+   "name": "Ayo Balogun",
+   "x": 238,
+   "y": 523,
+   "cloak": "#c88a2a",
+   "skin": "#5a3420",
+   "role": "Drummer and storyteller",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "Ayo Balogun, drums and stories. Pay me in a good seat by the fire and I will tell you the one about the mountain that sneezed.",
+    "A drum is only a conversation with the ground. The ground here has very strong opinions.",
+    "The anvils keep time. I just add the part where it is on purpose."
+   ],
+   "proposed": true,
+   "bio": "Drummer and storyteller, from the Sunward Coast. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Anvil Plaza market visitor, proposed"
+  },
+  {
+   "id": "kalani_akana",
+   "name": "Kalani Akana",
+   "x": 229,
+   "y": 526,
+   "cloak": "#2a8a5a",
+   "skin": "#a06a40",
+   "role": "Island herbalist",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "Kalani Akana. I keep gardens where nothing wants to grow. It is very rewarding, mostly for the compost.",
+    "Every leaf is a small cure and a small joke. I only know half of them.",
+    "Warm rock is wonderful for ginger. I tell the dwarves, and they say they knew. They did not."
+   ],
+   "proposed": true,
+   "bio": "Island herbalist, from the Coral Isles. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Anvil Plaza market visitor, proposed"
+  },
+  {
+   "id": "wren_tolliver",
+   "name": "Wren Tolliver",
+   "x": 234,
+   "y": 526,
+   "cloak": "#5a6a8a",
+   "skin": "#e0b898",
+   "role": "Instrument maker",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "Wren Tolliver, instruments. Spyglasses, sextants, and now and then something with a needle. Is that a Wayfinder's Compass in your bag? Lovely. They are very well balanced.",
+    "Open the Quest Compass from your bag, from the compass button, or from the menu. Pick something to track and the little ribbon on screen will point you there. Tap the ribbon any time to open the full page.",
+    "Try the three styles. Minimal is just direction and distance. Classic has the ribbon. Detailed adds the place and the step. I use Minimal in town and Detailed the moment I get lost.",
+    "The marker on the ribbon sits at the edge when your goal is behind you. Turn around and it slides toward the middle. When it sits under the tick, you are walking straight at it."
+   ],
+   "proposed": true,
+   "bio": "Instrument maker, from Aldermark. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Anvil Plaza compass visitor, proposed"
+  },
+  {
+   "id": "teodor_sandvik",
+   "name": "Teodor Sandvik",
+   "x": 240,
+   "y": 526,
+   "cloak": "#4a5a4a",
+   "skin": "#d8b090",
+   "role": "Retired wayfinder",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "Teodor Sandvik. I was a wayfinder for forty years, and I never owned a compass as good as the one in your bag. Do not tell the compass I said so.",
+    "A compass shows direction, not the road. When the arrow says go east and there is a cliff, trust the cliff. The compass will catch up. It says by the way when it has found a path for you.",
+    "Place your own waypoint on the map, a camp, a good fishing spot, anywhere. Then track it and the compass leads you home. I marked every well I ever found and never once went thirsty.",
+    "Quests change their destination as you finish each step, and the compass follows. You do not have to reset it. Check the page though. It tells you what to do when you arrive.",
+    "If the little ribbon bothers you, hide it from the compass page. The Quest Compass can even be switched off in the menu under System, then AddOns. I would keep it. Old habits."
+   ],
+   "proposed": true,
+   "bio": "Retired wayfinder, from the Northern Fjords. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Anvil Plaza compass visitor, proposed"
   }
  ]
 }

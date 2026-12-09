@@ -2935,6 +2935,159 @@
      }
     }
    ]
+  },
+  "ap_spice": {
+   "keeper": "Nneka Obuya",
+   "greeting": "Spice, salt and honey. Smell first, then decide.",
+   "buys": [
+    "honey",
+    "sea_salt",
+    "wool",
+    "truffle"
+   ],
+   "sells": [
+    {
+     "id": "buy_honey",
+     "name": "Amber honey",
+     "price": 13,
+     "give": {
+      "honey": 1
+     }
+    },
+    {
+     "id": "buy_sea_salt",
+     "name": "Sea salt",
+     "price": 10,
+     "give": {
+      "sea_salt": 1
+     }
+    }
+   ]
+  },
+  "ap_tea": {
+   "keeper": "Dorje Tashi",
+   "greeting": "Tea first, prices second. Sit.",
+   "buys": [
+    "tea_leaves",
+    "green_tea",
+    "wool",
+    "hide"
+   ],
+   "sells": [
+    {
+     "id": "buy_tea_leaves",
+     "name": "Tea leaves",
+     "price": 6,
+     "give": {
+      "tea_leaves": 1
+     }
+    },
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_honey_tea",
+     "name": "Honey tea",
+     "price": 8,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "buy_wool",
+     "name": "Wool",
+     "price": 7,
+     "give": {
+      "wool": 1
+     }
+    }
+   ]
+  },
+  "ap_lantern": {
+   "keeper": "Haruka Mori",
+   "greeting": "A lantern for every door, and a chime for the wind that never comes.",
+   "buys": [
+    "dune_glass",
+    "glass_beads",
+    "sun_lantern",
+    "wind_chime",
+    "bamboo"
+   ],
+   "sells": [
+    {
+     "id": "buy_sun_lantern",
+     "name": "Sun lantern",
+     "price": 266,
+     "give": {
+      "sun_lantern": 1
+     }
+    },
+    {
+     "id": "buy_wind_chime",
+     "name": "Wind chime",
+     "price": 462,
+     "give": {
+      "wind_chime": 1
+     }
+    },
+    {
+     "id": "buy_glass_beads",
+     "name": "Glass beads",
+     "price": 42,
+     "give": {
+      "glass_beads": 1
+     }
+    }
+   ]
+  },
+  "ap_pastry": {
+   "keeper": "Lucia Marron",
+   "greeting": "Warm, sweet and the last one in the tray. The next tray is warmer.",
+   "buys": [
+    "berry_jam",
+    "honey",
+    "egg",
+    "milk"
+   ],
+   "sells": [
+    {
+     "id": "buy_bread",
+     "name": "Farmhouse bread",
+     "price": 11,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_apple_tart",
+     "name": "Apple tart",
+     "price": 20,
+     "give": {
+      "apple_tart": 1
+     }
+    },
+    {
+     "id": "buy_honey_cake",
+     "name": "Honey cake",
+     "price": 31,
+     "give": {
+      "honey_cake": 1
+     }
+    },
+    {
+     "id": "buy_berry_jam",
+     "name": "Berry jam",
+     "price": 17,
+     "give": {
+      "berry_jam": 1
+     }
+    }
+   ]
   }
  },
  "investments": [
