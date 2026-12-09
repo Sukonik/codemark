@@ -1097,7 +1097,7 @@ HD = [150, 578, 250, 640]
 HD_BUILDINGS = [
     {"id": "deepstone_hall", "name": "The Deepstone Hall", "kind": "hall", "look": "burrow", "x": 170, "y": 590, "w": 7, "h": 4, "roof": "#5a5a6a", "door": [173, 594],
      "keeper": "Borin Deepstone", "lines": ["The dwarf king's hall is cut straight from the rock, with a throne of raw granite and a ceiling nobody has ever seen the top of.", "Borin Deepstone has never seen the sun, and he is very polite about it."]},
-    {"id": "thunder_anvil_hall", "name": "The Thunder Anvil Hall", "kind": "hall", "look": "ropeloft", "x": 182, "y": 590, "w": 7, "h": 4, "roof": "#6a4a2a", "door": [185, 594],
+    {"id": "thunder_anvil_hall", "name": "The Thunder Anvil Hall", "kind": "guild", "guild": "thunderanvil", "look": "ropeloft", "x": 182, "y": 590, "w": 7, "h": 4, "roof": "#6a4a2a", "door": [185, 594],
      "keeper": "Bolverk Stonefist", "lines": ["A hammer guild's hall. The doors are struck, not opened, and the whole building rings like thunder when someone lands one.", "Bolverk Stonefist heads the hammer guild. His hammer rings like thunder when it lands."]},
     {"id": "gem_cutters_hall", "name": "The Gem Cutters' Hall", "kind": "hall", "look": "slipway", "x": 194, "y": 590, "w": 7, "h": 4, "roof": "#6a4a8a", "door": [197, 594],
      "keeper": "Gilda Deepstone", "lines": ["A bright hall that sparkles through every window, with a long bench of tiny saws and a bowl of rejected rubies.", "Gilda Deepstone cut the stones in Thalassor's crown."]},

@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.25.3",
+   "name": "The Thunder Anvil",
+   "date": "2026-12-09",
+   "commit": "pending",
+   "summary": "Hammerdeep's hammer guild opens, with the Thunder Anvil warhammer and six dwarf followers.",
+   "highlights": [
+    "The Thunder Anvil Hall in Hammerdeep is now a guild hall, led by Bolverk Stonefist",
+    "Join for 180 gold and melee 7. Members get the Thunder Anvil: +1 damage, and every blow splashes onto close enemies",
+    "Six dwarf followers: Bolverk Stonefist, Durik Deepstone, Dagna Flintvein, Yrsa Flintbraid, Gilda Deepstone and Hildra Deepstone",
+    "Bolverk and Durik follow once you are a member. The other four follow whenever you have met them. No quests needed",
+    "A Kingdom 4 roadmap for v0.25.4 to v0.25.8 in docs/plans/v0.25.3-roadmap.md",
+    "No save changes. Old saves load untouched"
+   ],
+   "screenshots": [
+    "world-hall.jpg",
+    "world-street.jpg",
+    "world-hall-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.25.2",
    "name": "The Sandglass Guild",
    "date": "2026-12-09",

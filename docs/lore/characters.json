@@ -6551,7 +6551,8 @@
       "weapon": "Hammer",
       "base": "Hammerdeep",
       "leader": "Bolverk Stonefist",
-      "unique": "Dwarven hammer fighters; the only combat guild underground."
+      "unique": "Dwarven hammer fighters; the only combat guild underground.",
+      "built": true
     },
     {
       "name": "The Quiet Knives",

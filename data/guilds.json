@@ -569,6 +569,28 @@
    "weaponId": "dune_scimitar",
    "armoryLine": "Zeyna slides the Duneglass Scimitar across the counter. \"Rosa blew the glass. I sharpened it. Do not lose it in the sand.\"",
    "kingdom": 3
+  },
+  {
+   "id": "thunderanvil",
+   "name": "The Thunder Anvil",
+   "kind": "combat",
+   "weapon": "Warhammer",
+   "leader": "Bolverk Stonefist",
+   "base": "Hammerdeep",
+   "blurb": "Dwarf hammer fighters of the deep. They do not duel and they do not hurry. The last blow in the room is theirs. DRAFT guild.",
+   "join": {
+    "gold": 180,
+    "skills": {
+     "melee": 7
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield the Thunder Anvil (every blow rings out and hurts what stands close)",
+   "crest": "combat:thunderanvil",
+   "weaponId": "thunder_anvil",
+   "armoryLine": "Bolverk sets the Thunder Anvil on the bench between you. \"Lift it with your back, swing it with your mind. It rings when it is happy.\""
   }
  ],
  "ranks": [

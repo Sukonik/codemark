@@ -325,6 +325,17 @@
     "type": "guild",
     "id": "sandglass"
    }
+  },
+  {
+   "id": "combat:thunderanvil",
+   "category": "combat",
+   "name": "Thunder Anvil Fighter",
+   "icon": "hammer",
+   "description": "Join the Thunder Anvil in Hammerdeep.",
+   "when": {
+    "type": "guild",
+    "id": "thunderanvil"
+   }
   }
  ],
  "box": {

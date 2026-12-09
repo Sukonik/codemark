@@ -466,7 +466,24 @@
    "name": "Thunder Anvil",
    "family": "hammer",
    "tier": "guild",
-   "buff": "stun"
+   "guild": "thunderanvil",
+   "guildName": "The Thunder Anvil",
+   "type": "Warhammer",
+   "buff": "stun",
+   "color": "#c8b070",
+   "blurb": "A dwarf-forged warhammer that rings like thunder. Each blow splashes onto whatever stands close. DRAFT.",
+   "source": {
+    "kind": "join",
+    "ref": "thunderanvil"
+   },
+   "cooldown": 700,
+   "knock": 36,
+   "fx": {
+    "splash": {
+     "r": 70,
+     "pct": 0.5
+    }
+   }
   },
   {
    "id": "quiet_knife",
@@ -1348,7 +1365,7 @@
    "leader": "Bolverk Stonefist",
    "base": "Hammerdeep",
    "weapon": "hammer",
-   "built": false
+   "built": true
   },
   {
    "id": "quietknives",
