@@ -4,7 +4,7 @@
    "version": "v0.25.3.1",
    "name": "Quest Compass",
    "date": "2026-12-09",
-   "commit": "pending",
+   "commit": "0983524",
    "summary": "A dedicated Quest Compass: its own HUD button and menu page, named pins for quests, rescues and missions on every map, and an AddOn switch to turn it all off.",
    "highlights": [
     "New Quest Compass button on the HUD (desktop and phone) and a Quest Compass page under Menu > Quests",
