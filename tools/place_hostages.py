@@ -13,7 +13,7 @@ for b in load("bases.json")["bases"]:
     dx, dy = bases[b["id"]]["door"]
     for i, rid in enumerate(b["rescues"]):
         x, y = dx + [0, 3, -3, 6, -6][i], dy + 2
-        assert all(rows[yy][xx] == "." for yy in range(y - 2, y + 3) for xx in range(x - 2, x + 3)), (rid, x, y)
+        assert all(rows[yy][xx] in ".n" for yy in range(y - 2, y + 3) for xx in range(x - 2, x + 3)), (rid, x, y)
         rmap[rid]["site"] = [x, y]; rmap[rid]["base"] = b["id"]
         n = nmap[rmap[rid]["hostage"]]; n["x"], n["y"] = x, y
 save("rescues.json", rs); save("npcs.json", npcs)

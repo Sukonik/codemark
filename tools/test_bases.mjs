@@ -11,15 +11,15 @@ const fresh = () => { G.setState(G.newState('T', 'H', crest)); return G.S; };
 let S = fresh(); const D = G.D, W = D.world, rows = W.rows, BS = D.bases;
 const SOLID = new Set(['~', 'T', 'R', 'H', 'J', 'V', 'A', 'Y', 'G', 'K']);
 // 1. data and buildings
-assert.equal(BS.bases.length, 20); assert.ok(BS.flanks.length === 6);
+assert.equal(BS.bases.length, 24);   // v0.25.4.1: four Three Crowns camps in the Barren Reach sand assert.ok(BS.flanks.length === 6);
 const kinds = new Set(BS.bases.map(b => b.kind)); for (const k of ['bandit', 'ninja', 'hireling', 'rebel', 'cossack', 'viking']) assert.ok(kinds.has(k) && BS.kinds[k], k);
 for (const b of BS.bases) {
   const bl = G.baseBuilding(b.id); assert.ok(bl && bl.kind === 'base' && bl.look, b.id + ' has a building');
-  assert.ok(BS.kinds[b.kind] && b.garrison.length && b.prize.gold > 0 && b.rumor && b.tell.length && b.board.length && b.power >= 1, b.id + ' fields');
+  assert.ok(BS.kinds[b.kind] && b.garrison.length && b.prize.gold > 0 && b.rumor && (b.late || (b.tell.length && b.board.length)) && b.power >= 1, b.id + ' fields');
   for (const g of b.garrison) assert.ok(G.enemyDef(g.enemy) && D.sprites.mobs[g.enemy], b.id + ' enemy ' + g.enemy);
   for (const it of Object.keys(b.prize.items || {})) assert.ok(G.item(it), b.id + ' prize item ' + it);
-  assert.equal(rows[bl.door[1]][bl.door[0]], '.', b.id + ' door tile is open');
-  for (let y = bl.door[1]; y <= bl.door[1] + 4; y++) for (let x = bl.door[0] - 4; x <= bl.door[0] + 4; x++) assert.equal(rows[y][x], '.', b.id + ' yard is open');
+  const OPEN = b.late ? '.n' : '.'; assert.ok(OPEN.includes(rows[bl.door[1]][bl.door[0]]), b.id + ' door tile is open');
+  for (let y = bl.door[1]; y <= bl.door[1] + 4; y++) for (let x = bl.door[0] - 4; x <= bl.door[0] + 4; x++) assert.ok(OPEN.includes(rows[y][x]), b.id + ' yard is open');
   for (const rid of b.rescues) { const r = G.rescueDef(rid); assert.equal(r.base, b.id, rid + ' knows its base'); assert.ok(Math.abs(r.site[0] - bl.door[0]) <= 6 && r.site[1] - bl.door[1] >= 1 && r.site[1] - bl.door[1] <= 3, rid + ' is held in the base yard'); }
   for (const inn of b.tell) assert.ok(D.biz.shops[inn]?.rooms, b.id + ' tells at a real inn ' + inn);
   for (const bd of b.board) assert.ok(D.rescues.boards.includes(bd), b.id + ' board ' + bd);

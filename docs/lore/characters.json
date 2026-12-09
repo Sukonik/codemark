@@ -6790,6 +6790,118 @@
           "snapshot": null
         }
       }
+    ],
+    "The Three Crowns (proposed)": [
+      {
+        "name": "Peri Vel'Shara",
+        "where": "Whisperwind Vault",
+        "who": "Dark elf princess, wind mage and healer, apparent age 32.",
+        "unique": "A captive of the Three Crowns campaign and a permanent companion once met.",
+        "teaches": null,
+        "design": {
+          "appearance": "Long hair (#3a1f5a), skin #5a3a2a, robe.",
+          "signature": "wand",
+          "hook": "Locked traits follow the Character Visual Design Handoff; eye color and any unconfirmed detail are proposals awaiting approval."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Tauri Silverbough",
+        "where": "Silverthorn Prison",
+        "who": "Wood elf princess, archer and scout, apparent age 26.",
+        "unique": "A captive of the Three Crowns campaign and a permanent companion once met.",
+        "teaches": null,
+        "design": {
+          "appearance": "Ponytail hair (#5a3820), skin #ecd0b4, leather.",
+          "signature": "bow",
+          "hook": "Locked traits follow the Character Visual Design Handoff; eye color and any unconfirmed detail are proposals awaiting approval."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Elin Dawnflare",
+        "where": "Cerberus Hollow",
+        "who": "High elf princess, magical swordswoman, apparent age 28.",
+        "unique": "A captive of the Three Crowns campaign and a permanent companion once met.",
+        "teaches": null,
+        "design": {
+          "appearance": "Waves hair (#e8d890), skin #f0d4bc, gown.",
+          "signature": "sword",
+          "hook": "Locked traits follow the Character Visual Design Handoff; eye color and any unconfirmed detail are proposals awaiting approval."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Zevi Aetherveil",
+        "where": "the Windbreak Court",
+        "who": "Demon general, wind mage and duelist (human looking), apparent age 22.",
+        "unique": "A captive of the Three Crowns campaign and a permanent companion once met.",
+        "teaches": null,
+        "design": {
+          "appearance": "Long hair (#2fb5a8), skin #f0d8c4, dress.",
+          "signature": "none",
+          "hook": "Locked traits follow the Character Visual Design Handoff; eye color and any unconfirmed detail are proposals awaiting approval."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Ilvane Rook",
+        "where": "Anvil Plaza, Yuhold",
+        "who": "Envoy of the three elven houses, age 46.",
+        "unique": "Gives the Three Crowns quest.",
+        "teaches": null,
+        "design": {
+          "appearance": "Updo, cloak, scroll.",
+          "signature": "scroll",
+          "hook": "Speaks for the three elven houses."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      }
     ]
   },
   "combat_guilds": [

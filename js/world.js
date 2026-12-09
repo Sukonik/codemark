@@ -558,6 +558,7 @@ export class WorldScene extends Phaser.Scene {
     for (const b of G.BS().bases) {
       const bl = G.baseBuilding(b.id); if (!bl) continue;
       if (G.basePeace(b.id)) { for (const m of this.slimes) if (m.sp?.base === b.id) m.leaving = true; continue; }
+      if (b.when?.rescue && !G.rescueState(b.when.rescue)) continue;   // v0.25.4.1: a Three Crowns camp stays empty until its quest step opens the rescue
       if (!G.baseUp(b.id) || G.baseRescueRuns(b.id)) continue;
       const [dx, dy] = bl.door; if (Math.hypot(S.pos.x / T - dx, S.pos.y / T - dy) > 28) continue;
       const alive = this.slimes.filter(m => m.sp?.base === b.id && !m.leaving).length, left = G.baseLeft(b.id);
@@ -1063,7 +1064,7 @@ export class WorldScene extends Phaser.Scene {
       this.tweens.killTweensOf(sl.s);
       this.tweens.add({ targets: sl.s, alpha: 0, scaleY: 0.2, duration: 220, onComplete: () => sl.s.destroy() });
       if (sl.covenant && this.time.now < sl.covenant) { const cv = G.covenantBind(sl.kind, sl.cfg); if (cv.ok) { toast(G.OR().covenant.bound.replace('{name}', cv.name), 'gold big'); } }   // v0.20.2: the Black Covenant
-      G.noteMob(sl.kind, 'kills'); G.countWeaponKill(sl.by); if (sl.sp?.rescue) { G.rescueKill(sl.sp.rescue); if (G.rescueState(sl.sp.rescue)?.state === 'active' && !G.captorsLeft(sl.sp.rescue)) toast('The captors are down. Go and free the hostage.', 'gold big'); }
+      G.noteMob(sl.kind, 'kills'); G.countWeaponKill(sl.by); if (sl.cfg?.yield) toast(sl.cfg.yield, 'gold big');   // v0.25.4.1: Zevi yields, nobody dies if (sl.sp?.rescue) { G.rescueKill(sl.sp.rescue); if (G.rescueState(sl.sp.rescue)?.state === 'active' && !G.captorsLeft(sl.sp.rescue)) toast('The captors are down. Go and free the hostage.', 'gold big'); }
       { const bid = sl.sp?.base || G.rescueDef(sl.sp?.rescue || '')?.base;   // v0.20.3: base guards and hostage captors are the same men
         if (bid) { if (sl.sp?.base) for (const r of G.baseLinked(bid)) if (G.rescueState(r.id)?.state === 'active') { G.rescueKill(r.id); if (!G.captorsLeft(r.id)) toast('The captors are down. Go and free the hostage.', 'gold big'); } G.baseKill(bid); } }
       if (sl.stolen?.length) { for (const id of sl.stolen) G.give(id, 1); this.float(sl.x, sl.y - 70, `+${sl.stolen.length} fruit back`, '#ffb36a'); sl.stolen = []; }
@@ -1436,7 +1437,7 @@ export class WorldScene extends Phaser.Scene {
     if (G.bardDef(n.id) && (G.bardsOn() || G.bardDef(n.id).always) && !G.partyIds().includes(n.id)) return openBard(n.id);
     if (G.partyIds().includes(n.id) && !G.npcQuestAction(n)) { const l = G.followerLine(n.id); if (l) return dialog([[n.name, l]]); }
     const stage = G.npcStage(n);
-    if (stage) return dialog(G.stageLines(stage).map(l => [n.name, l]), () => { G.applyStage(stage, n); if (stage.toast) toast(stage.toast, 'gold big'); refreshHud(); });
+    if (stage) return dialog(G.stageLines(stage).map(l => Array.isArray(l) ? l : [n.name, l]), () => { G.applyStage(stage, n); if (stage.toast) toast(stage.toast, 'gold big'); refreshHud(); });
     if (n.quest === 'mark_remembers') return this.orenTalk(n);
     if (n.quest && (G.S.quests[n.quest] || G.questAvailable(G.quest(n.quest)))) return this.questTalk(n);
     const inv = G.investmentFor(n.id);

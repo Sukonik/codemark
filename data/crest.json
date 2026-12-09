@@ -336,6 +336,33 @@
     "type": "guild",
     "id": "thunderanvil"
    }
+  },
+  {
+   "id": "crowns:restored",
+   "category": "royal",
+   "name": "The Three Crowns Restored",
+   "icon": "crown",
+   "description": "Complete the royal rescue campaign and collect King Haldor's rewards. No recruitment needed.",
+   "when": {
+    "type": "flag",
+    "id": "crownsPaid"
+   }
+  },
+  {
+   "id": "crowns:demon",
+   "category": "royal",
+   "name": "Three Crowns and a Demon",
+   "icon": "crown",
+   "description": "Have Peri, Tauri, Elin and Zevi in your active party at the same time.",
+   "when": {
+    "type": "party",
+    "ids": [
+     "peri_velshara",
+     "tauri_silverbough",
+     "elin_dawnflare",
+     "zevi_aetherveil"
+    ]
+   }
   }
  ],
  "box": {
@@ -934,6 +961,23 @@
      "type": "guild",
      "id": "saffron_table"
     }
+   },
+   {
+    "id": "deed:crowns:restored",
+    "category": "royal",
+    "name": "Crest of the Three Crowns",
+    "icon": "crown",
+    "description": "A legendary royal crest for rescuing the three royal elven heirs and defeating Zevi.",
+    "deed": "crowns:restored",
+    "legendary": true
+   },
+   {
+    "id": "deed:crowns:demon",
+    "category": "royal",
+    "name": "Three Crowns and a Demon",
+    "icon": "crown",
+    "description": "All four companions travel with you at once.",
+    "deed": "crowns:demon"
    }
   ]
  }

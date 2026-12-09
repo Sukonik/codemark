@@ -39,7 +39,7 @@ assert.equal(G.npcStage(voss).set, undefined); const g1 = G.S.gold; G.applyStage
 // ---- people and text ----
 for (const id of ['isaura', 'odo', 'ysolde']) { const n = npc(id); assert.ok(n && n.proposed && n.where === 'Fort Dunmore', id + ' proposed'); assert.ok(near(open, n.x, n.y), id + ' reachable'); }
 for (const id of ['dorian', 'nessa', 'naomi']) { const n = npc(id); assert.ok(n && !n.proposed); assert.ok(near(open, n.x, n.y) || id === 'naomi'); }
-const texts = [...D.npcs.npcs.flatMap(n => [...(n.lines || []), ...(n.stages || []).flatMap(s => [...s.lines, s.toast || '', s.log || ''])]), ...W.buildings.flatMap(b => [...(b.lines || []), ...(b.openLines || [])]), gate.msg];
+const texts = [...D.npcs.npcs.flatMap(n => [...(n.lines || []), ...(n.stages || []).flatMap(s => [...s.lines.map(l => Array.isArray(l) ? l[1] : l), s.toast || '', s.log || ''])]), ...W.buildings.flatMap(b => [...(b.lines || []), ...(b.openLines || [])]), gate.msg];
 for (const t of texts) assert.doesNotMatch(t, /[\u2013\u2014]/, t);
 assert.match(W.buildings.find(b => b.id === 'aldermark_gate').openLines.join(' '), /open/);
 // ---- no new save field: an old fixture just has no flags set ----

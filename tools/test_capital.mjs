@@ -46,7 +46,7 @@ for (const p of plots) { const [x, y, w, h] = p.rect; assert.ok(x > cap.rect[0] 
   for (const n of D.npcs.npcs) assert.ok(!(n.x >= x - 1 && n.x <= x + w && n.y >= y - 1 && n.y <= y + h + 1), p.id + ' is on ' + n.id); }
 for (const a of plots) for (const b of plots) if (a.id < b.id) assert.ok(!(a.rect[0] < b.rect[0] + b.rect[2] + 1 && a.rect[0] + a.rect[2] + 1 > b.rect[0] && a.rect[1] < b.rect[1] + b.rect[3] + 2 && a.rect[1] + a.rect[3] + 2 > b.rect[1]), a.id + ' and ' + b.id + ' overlap');
 // ---- text, and old saves ----
-const txt = [...D.npcs.npcs.flatMap(n => [...(n.lines || []), ...(n.stages || []).flatMap(s => [...s.lines, s.toast || '', s.log || ''])]), ...W.buildings.flatMap(b => [...(b.lines || []), ...(b.openLines || [])]), ...plots.map(p => p.blurb + p.requires.hint)];
+const txt = [...D.npcs.npcs.flatMap(n => [...(n.lines || []), ...(n.stages || []).flatMap(s => [...s.lines.map(l => Array.isArray(l) ? l[1] : l), s.toast || '', s.log || ''])]), ...W.buildings.flatMap(b => [...(b.lines || []), ...(b.openLines || [])]), ...plots.map(p => p.blurb + p.requires.hint)];
 for (const t of txt) assert.doesNotMatch(t, /[\u2013\u2014]/, t);
 const old = JSON.parse(fs.readFileSync(new URL('./saves/era13-v012-gate.json', import.meta.url), 'utf8')); G.setState(G.fromPacket(old)); assert.equal(G.S.kingdom.standing, 0); assert.ok(G.S.flags.aldermarkOpen);
 console.log('Capital tests passed: Kingsreach behind the gate, the king\'s audience, and plots that need standing.');

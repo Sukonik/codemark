@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.25.4.1",
+   "name": "The Three Crowns of Yuhold",
+   "date": "2026-12-09",
+   "commit": "pending",
+   "summary": "A royal rescue campaign: three elven princesses, Cerberus and a one-on-one duel with Zevi, guided by your compass, with four companions who stay eligible whatever you choose.",
+   "highlights": [
+    "New quest The Three Crowns of Yuhold from Ilvane Rook on Anvil Plaza: meet King Haldor Yun, rescue Peri, Tauri and Elin, defeat Cerberus and duel Zevi Aetherveil",
+    "Four new camps in the Barren Reach sand: Whisperwind Vault, Silverthorn Prison, Cerberus Hollow and the Windbreak Court. Each stays quiet until the quest opens it",
+    "Rescuing is not recruiting: Peri, Tauri, Elin and Zevi become eligible followers for good, and you can recruit them now or send them to any home you own, or to a safe guest hall in Yuhold",
+    "Unique gifts: Heartwind Necklace, Fortunebough (20% bonus loot roll) and Azure Dawnblade",
+    "After Zevi, the Quest Compass points you to King Haldor's court. Nobody has to come along, and Haldor's finale changes with who does",
+    "Rewards: 5,000 gold, 6,000 XP, the Crest of the Three Crowns, the title Protector of the Elven Crowns and royal favor. Two deeds: The Three Crowns Restored and Three Crowns and a Demon",
+    "All new characters are proposed (draft) and wait for Nate's review. Old saves load untouched"
+   ],
+   "screenshots": [
+    "cerberus-hollow.jpg",
+    "haldor-finale.jpg",
+    "rescue-choice-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.25.4",
    "name": "Anvil Plaza",
    "date": "2026-12-09",
