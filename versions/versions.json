@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "v0.25.5.1",
+   "name": "Lighter Terrain",
+   "date": "2026-12-09",
+   "commit": "pending",
+   "summary": "The ground is now built in bands near you instead of as one giant layer, so iPad Safari no longer runs out of memory when a game starts.",
+   "highlights": [
+    "Terrain tiles are created only for the 40-row bands around the player (about 37,000 tiles instead of 186,000) and rebuilt as you travel",
+    "Fixes the 'A problem repeatedly occurred' crash when starting or continuing a game on iPad Safari",
+    "Nothing else changes; old saves load untouched"
+   ],
+   "screenshots": [
+    "terrain-hammerdeep.jpg",
+    "terrain-emberwell.jpg"
+   ]
+  },
+  {
    "version": "v0.25.5",
    "name": "Hammerdeep Depths",
    "date": "2026-12-09",

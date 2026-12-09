@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.25.5.1 Lighter Terrain** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.25.5.1/) · [guide](#lighter-terrain-v02551)) 2026-12-09. Lighter Terrain: the map is drawn in bands near you, fixing the iPad Safari crash on game start.
+
 **v0.25.5 Hammerdeep Depths** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.25.5/) · [guide](#hammerdeep-depths-v0255)) 2026-12-09. Hammerdeep Depths: gem cutting, gem seams, the Gem Vault dungeon and boss, the deep lake dock and cave fishing.
 
 **v0.25.4.2 Three Crowns Art Pass** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.25.4.2/) · [guide](#three-crowns-art-pass-v02542)) 2026-12-09. Three Crowns Art Pass: custom outfits, elf ears, a three-headed Cerberus, MarkBook portraits and Sprite Studio v9.
@@ -295,7 +297,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.25.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.25.5.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.25.5.1** Lighter Terrain | 2026-12-09 | Terrain built in bands near the player; fixes the iPad Safari crash. | [Play](https://sukonik.github.io/codemark/versions/v0.25.5.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.25.5.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.25.5** Hammerdeep Depths | 2026-12-09 | Gem cutting, gem seams, the Gem Vault and Geode Colossus, deep lake docks and cave fishing. | [Play](https://sukonik.github.io/codemark/versions/v0.25.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.25.5/m/) | [source](https://github.com/Sukonik/codemark/commit/cc60a18) |
 | **v0.25.4.2** Three Crowns Art Pass | 2026-12-09 | Four custom outfits, elf ears, three-headed Cerberus, MarkBook portraits, Sprite Studio v9. | [Play](https://sukonik.github.io/codemark/versions/v0.25.4.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.25.4.2/m/) | [source](https://github.com/Sukonik/codemark/commit/d803026) |
 | **v0.25.4.1** The Three Crowns of Yuhold | 2026-12-09 | Royal rescue campaign, four proposed companions, four camps, Cerberus, Zevi's duel, compass finale. | [Play](https://sukonik.github.io/codemark/versions/v0.25.4.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.25.4.1/m/) | [source](https://github.com/Sukonik/codemark/commit/7af3ee5) |
@@ -1024,6 +1027,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Lighter Terrain (v0.25.5.1)
+
+Nothing to learn: the world looks the same and uses far less memory. Plan notes: docs/plans/v0.25.5-hammerdeep-depths.md.
 
 ## Hammerdeep Depths (v0.25.5)
 
@@ -1782,7 +1789,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.25.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.25.5.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
