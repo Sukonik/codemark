@@ -2102,6 +2102,177 @@
     }
    },
    "guildNudge": "Join the Tikkun Guild in Voltgard, and I will cast for you. I keep score, but kindly."
+  },
+  {
+   "id": "asu_vexley",
+   "role": "combat",
+   "roleLabel": "Cobra Guild bruiser",
+   "guild": "cobra",
+   "weapon": "cobra_fang",
+   "hit": 6,
+   "everyMs": 1300,
+   "join": "I walk with you. I do not walk behind you. Understood?",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Night is not scary. It is just fewer people watching me work."
+    }
+   ],
+   "buffName": "Cobra Fang",
+   "buffText": "a hard-hitting ally at your side: heavy swings that bite back",
+   "talk": {
+    "join": [
+     "I left Tikkun because I do not take orders. It was a loud goodbye.",
+     "A heavy sword is honest. It never pretends to be light.",
+     "Do not hover. If I want help, I will say so. Rarely.",
+     "I like being underestimated. It saves time.",
+     "Jish is brilliant. I will never tell her.",
+     "Win first. Argue after.",
+     "Rules are fine for people who like cages. I like roads.",
+     "I fight clean and win dirty. Do not tell the judges."
+    ],
+    "kinship": [
+     "You do not tell me what to do. I like that. Keep not doing it.",
+     "I will show you how to break a guard. Do not break mine.",
+     "Friend. Fine. Do not make it a thing.",
+     "You can lean on me. I will not say anything about it."
+    ],
+    "romance": [
+     "I am not soft. I am simply fond. Quietly. Furiously.",
+     "You stand where I can see you. That is an honor.",
+     "If you leave, I will pretend not to mind. Badly.",
+     "Stay. That was an order. It was also a plea.",
+     "I was not looking for this. I would still choose it twice.",
+     "If you break it, I will fix it. Then I will say nothing. That is love, for me."
+    ],
+    "later": {
+     "any": [
+      "Strike first.",
+      "No orders. Only agreements."
+     ],
+     "kinship": [
+      "You are in. That is permanent."
+     ],
+     "romance": [
+      "I do not hold hands. I make an exception."
+     ]
+    }
+   },
+   "guildNudge": "Join the Cobra Guild in Yuhold, and I will fight at your side. I pick my allies. Do not take that personally."
+  },
+  {
+   "id": "nora_valcrest",
+   "role": "combat",
+   "roleLabel": "Moon Guild commander, the Wind Princess",
+   "guild": "moon",
+   "weapon": "moonwind_blade",
+   "hit": 5,
+   "everyMs": 1100,
+   "join": "Very well. I will walk with you. Keep pace. I will be gracious about it.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "The moon is a witness. Be worth watching."
+    }
+   ],
+   "buffName": "Wind Princess",
+   "buffText": "a royal commander at your side: long wind-blades, and a calm that spreads",
+   "talk": {
+    "join": [
+     "The wind obeys the steady, not the loud.",
+     "A crown is a weight you learn to carry like a feather.",
+     "Lima has never let me fall. I have never told her thank you. I will.",
+     "Command is not volume. It is being heard when you whisper.",
+     "A good gate says yes to the right person. I am a good gate.",
+     "Do not bow. Walk beside.",
+     "I have learned to be addressed as a title and answered as a person. Try the latter.",
+     "Quiet is a fine kingdom. I rule it gladly."
+    ],
+    "kinship": [
+     "You speak plainly. I am so tired of speeches.",
+     "I will teach you the Moon guard. It is a very patient step.",
+     "Friend. A rare title. I say it carefully.",
+     "My table has a seat that is not for royalty. It is yours."
+    ],
+    "romance": [
+     "I am not used to being surprised. You are a tidy surprise.",
+     "I will not command my own heart. It does not listen.",
+     "If you are near, the wind softens. I have noticed.",
+     "Stay. That is not royal. That is only me.",
+     "I was taught that love is a duty. You made it a choice. Thank you.",
+     "When I look at you, the wind slows. I do not command it. It simply listens."
+    ],
+    "later": {
+     "any": [
+      "Steady. The wind follows.",
+      "Keep pace."
+     ],
+     "kinship": [
+      "There is a seat at the moon table. It is not the throne. It is better."
+     ],
+     "romance": [
+      "I would trade the crown for a quiet evening with you. Do not repeat that."
+     ]
+    }
+   },
+   "guildNudge": "Join the Moon Guild in Yuhold, and I will ride with you. I choose my companions carefully. You are on the list."
+  },
+  {
+   "id": "lima_thorne",
+   "role": "combat",
+   "roleLabel": "Moon Guild knight",
+   "guild": "moon",
+   "weapon": "sword",
+   "hit": 4,
+   "everyMs": 1200,
+   "join": "I will walk at your left. It is the side nobody watches. That is why.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Night is when the edges are longest. Walk the middle."
+    }
+   ],
+   "buffName": "Moon Knight",
+   "buffText": "a loyal knight at your side: clean, guarded strikes, always watching the edges",
+   "talk": {
+    "join": [
+     "I count exits. It is not paranoia. It is paperwork.",
+     "Nora laughs rarely. I protect the rare things.",
+     "A knight reports what she sees. A good knight also reports what she does not.",
+     "Left side, always. It is where the fight starts.",
+     "I carry spare ribbon. Someone always loses theirs.",
+     "I will not speak unless I must. Then I will be exact.",
+     "I mend my own armor. It gives me time to think about the day.",
+     "A knight does not boast. She says what she saw, plainly."
+    ],
+    "kinship": [
+     "You think before you speak. Few do. Thank you.",
+     "I will show you a quiet guard. It is mostly standing still, properly.",
+     "Friend. Yes. I say it only when I mean it.",
+     "You carry yourself well. I will say so once more, in case I forgot."
+    ],
+    "romance": [
+     "I rehearsed this. I forgot it. The truth is simpler: stay.",
+     "You make the edges feel safe. I did not know that was possible.",
+     "If I stare, it is concern. Mostly.",
+     "Stand close. I will watch the world. You watch me.",
+     "I rehearsed this speech at the door. The door won. Stay.",
+     "I stand at your left too, now. It was not a decision. It was a habit that chose you."
+    ],
+    "later": {
+     "any": [
+      "Left side.",
+      "Quietly."
+     ],
+     "kinship": [
+      "My ribbon is yours. That is a vow."
+     ],
+     "romance": [
+      "Nora knows. She smiled. Do not tell her I noticed."
+     ]
+    }
+   },
+   "guildNudge": "Join the Moon Guild in Yuhold, and I will follow your lead. Nora vouches for you, and she is never wrong."
   }
  ],
  "dance": {

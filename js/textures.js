@@ -14,12 +14,12 @@ function canvas(scene, key, w, h, draw) {
 function ellipse(ctx, x, y, rx, ry, fill) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); }
 function circle(ctx, x, y, r, fill) { ellipse(ctx, x, y, r, r, fill); }
 
-export const TILE_INDEX = { '.': 0, ',': 1, ':': 2, 'P': 3, '~': 4, '=': 5, 's': 6, 'H': 7, 'n': 8, 'j': 9, 'k': 10, 'T': 0, 'R': 1, 'W': 6, 'J': 9, 'V': 9, 'B': 9, 'A': 0, 'Y': 0, 'G': 0, 'K': 0, 'b': 0 };   // j: jungle floor (v0.11); J, V, B stand on it
-export const SOLID = new Set(['~', 'T', 'R', 'H', 'J', 'V', 'A', 'Y', 'G', 'K', 'b']);   // v0.18.5: apple, pear, grape and kiwi plants are solid too
+export const TILE_INDEX = { '.': 0, ',': 1, ':': 2, 'P': 3, '~': 4, '=': 5, 's': 6, 'H': 7, 'n': 8, 'j': 9, 'k': 10, 'T': 0, 'R': 1, 'W': 6, 'J': 9, 'V': 9, 'B': 9, 'A': 0, 'Y': 0, 'G': 0, 'K': 0, 'b': 0, '%': 11, '^': 12 };   // %: basalt floor and ^: lava (v0.25 Yuhold); j: jungle floor (v0.11); J, V, B stand on it
+export const SOLID = new Set(['^', '~', 'T', 'R', 'H', 'J', 'V', 'A', 'Y', 'G', 'K', 'b']);   // v0.18.5: apple, pear, grape and kiwi plants are solid too
 
 export function makeTileset(scene) {
   const T = 32;
-  canvas(scene, 'tiles', T * 11, T, (ctx) => {
+  canvas(scene, 'tiles', T * 13, T, (ctx) => {
     const r = rng(11);
     const speckle = (ox, base, dots, n) => {
       ctx.fillStyle = base; ctx.fillRect(ox, 0, T, T);
@@ -52,6 +52,8 @@ export function makeTileset(scene) {
     ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(T * 7, 3, 18, 2); ctx.fillRect(T * 7 + 10, 14, 20, 2);
     speckle(T * 8, '#d9c89a', ['#e6d8ae', '#c9b684', '#efe3bf'], 24);                                   // sand (v0.10 islands)
     speckle(T * 9, '#3d5f2c', ['#46702f', '#324f24', '#58803a', '#2c4a2a'], 34);                          // jungle floor (v0.11)
+    speckle(T * 11, '#4a4048', ['#5a4f58', '#3c333c', '#6a5a60', '#352c34'], 30);                                // basalt floor (v0.25 Yuhold)
+    speckle(T * 12, '#c8400f', ['#ff8a1c', '#e0560f', '#ffcc3a', '#8a2a0a'], 40);                               // lava (v0.25 Yuhold): solid, glowing
     speckle(T * 10, '#2e5026', ['#3d6a2c', '#243e1f', '#6a9a34', '#7ab83a', '#4a3a5a'], 44);                          // dark Deep Rot floor (v0.11)
   });
 }

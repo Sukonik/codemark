@@ -6622,6 +6622,393 @@
    ],
    "quest": "oasis_routes",
    "tags": "original fantasy RPG Barren Reach character, proposed"
+  },
+  {
+   "id": "ragnar_holt",
+   "name": "Ragnar Holt",
+   "x": 228,
+   "y": 505,
+   "cloak": "#6a2a22",
+   "skin": "#d8a888",
+   "role": "Forge Warden",
+   "where": "The South Gate, Barren Reach",
+   "lines": [
+    "Ragnar Holt, Forge Warden. I carry a greatsword King Haldor forged, and I use the door more than the sword.",
+    "Down that stair is Yuhold, and Yuhold is hot. Bring water. Bring respect. Leave the cats up here.",
+    "Forty foes in the field. Then the gate opens. That is not a rule, that is a courtesy: I would like you to come back up."
+   ],
+   "bio": "Forge Warden. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Yuhold character, from the lore registry",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "yuholdOpen"
+     ],
+     "minKills": 40,
+     "set": [
+      "yuholdOpen"
+     ],
+     "toast": "The South Gate is open",
+     "log": "Forge Warden Ragnar Holt opened the South Gate to Yuhold for House {house}",
+     "lines": [
+      "Forty foes. Good arm, good legs. The South Gate is yours, House {house}. Mind the stair, it is warm and it is long, and the king will want to shake your hand. Do not let him. He has burned hands. He means well."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "haldor_yun",
+   "name": "Haldor Yun",
+   "x": 227,
+   "y": 522,
+   "cloak": "#8a3a22",
+   "skin": "#d4a07a",
+   "role": "Forge king of Yuhold",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "HA! A visitor! Come, stand by the anvil. Not too close. These hands are burned, the rest of me is only sooty.",
+    "I am Haldor Yun. I work my own anvil every morning, because a king who cannot hold a hammer is only a hat.",
+    "The forge never sleeps in Yuhold. The magma is under every street. Treat it like a sleeping dog: affectionately, from a distance."
+   ],
+   "bio": "Forge king of Yuhold. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Yuhold character, from the lore registry",
+   "quest": "anvil_and_ember"
+  },
+  {
+   "id": "jin_yun",
+   "name": "Jin Yun",
+   "x": 176,
+   "y": 540,
+   "cloak": "#a84a2a",
+   "skin": "#d0a078",
+   "role": "Smith prince",
+   "where": "Hammer Row Forge, Yuhold",
+   "lines": [
+    "Jin Yun. I forge blades for commoners and I do not charge. Do not tell my father about the ledger.",
+    "A good blade is a conversation between the steel and the person who will need it. I try to listen to both.",
+    "If you bring me ore and logs I will make something worth carrying. If you bring me kindness I will make it twice."
+   ],
+   "bio": "Smith prince. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Yuhold character, from the lore registry",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "jinOre"
+     ],
+     "atQuest": [
+      "anvil_and_ember",
+      1
+     ],
+     "has": {
+      "ore": 8,
+      "logs": 4
+     },
+     "take": {
+      "ore": 8,
+      "logs": 4
+     },
+     "set": [
+      "jinOre"
+     ],
+     "toast": "Jin takes the ore",
+     "log": "House {house} brought Jin Yun ore and logs for the commoners' blades",
+     "lines": [
+      "Eight ore, four logs. There it is. Twelve blades for twelve people who could not afford one. Tell my father I said you were useful. He will pretend he did not hear."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brunna_halvek",
+   "name": "Brunna Halvek",
+   "x": 213,
+   "y": 527,
+   "cloak": "#4a3a30",
+   "skin": "#c8946a",
+   "role": "Head of the Forgewrights",
+   "where": "The Forgewrights' Hall, Yuhold",
+   "lines": [
+    "Brunna Halvek, Forgewrights. Half dwarf, all smith. Yes, I am shorter than my hammer. The hammer is also shorter than my temper.",
+    "Only our guild trades with Hammerdeep. We keep the road open and the prices fair, and we are very serious about both.",
+    "The dwarves taught us to listen to ore. Ore says more than people do."
+   ],
+   "bio": "Head of the Forgewrights. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Yuhold character, from the lore registry"
+  },
+  {
+   "id": "aren_brannoch",
+   "name": "Aren Brannoch",
+   "x": 201,
+   "y": 527,
+   "cloak": "#7a1e24",
+   "skin": "#e0bc98",
+   "role": "Forge-lord of Yuhold",
+   "where": "Brannoch Hall, Yuhold",
+   "lines": [
+    "Aren Brannoch. House Brannoch pays its smiths double and sleeps well. I recommend it.",
+    "We refuse bound labor. If someone is working for the Order against their will, send them to me. I will find them a door.",
+    "A silver hammer on crimson is our crest. It means: we are not for sale, and we mean it politely."
+   ],
+   "bio": "Forge-lord of Yuhold. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Yuhold character, from the lore registry"
+  },
+  {
+   "id": "oskar_brandt",
+   "name": "Oskar Brandt",
+   "x": 242,
+   "y": 540,
+   "cloak": "#c8400f",
+   "skin": "#e0b890",
+   "role": "Magma mage of the deep forges",
+   "where": "The Magma Study, Yuhold",
+   "lines": [
+    "Oskar Brandt. I melt ore without a furnace. The trick is asking the rock very nicely and standing slightly to the left.",
+    "Magma is not fire. Fire wants to leave. Magma wants to stay. That is a very Yuhold way to look at it.",
+    "Watch your boots. The floor is warm today."
+   ],
+   "bio": "Magma mage of the deep forges. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Yuhold character, from the lore registry",
+   "stages": [
+    {
+     "if": [
+      "yuholdOpen"
+     ],
+     "unless": [
+      "magmaTaught"
+     ],
+     "set": [
+      "magmaTaught"
+     ],
+     "spell": "red.magmaburst",
+     "toast": "Oskar taught you Magma Burst",
+     "log": "Oskar Brandt taught House {house} Magma Burst",
+     "lines": [
+      "Hold your palm over the black glass. Feel the pull from below? Do not take it all. Ask for a little, and ask it to stay. That is Magma Burst. Do not point it at the cat."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ruo_lan",
+   "name": "Ruo Lan",
+   "x": 237,
+   "y": 520,
+   "cloak": "#9a8a6a",
+   "skin": "#e8c8a0",
+   "role": "Builder-mage",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "Ruo Lan. I bless foundations so they never crack. It is mostly patience and one very old word.",
+    "Everything in Yuhold stands on something. I make sure it stands on the right thing.",
+    "If you ever build something, ask me first. Houses remember who rushed them."
+   ],
+   "bio": "Builder-mage. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Yuhold character, from the lore registry",
+   "stages": [
+    {
+     "if": [
+      "yuholdOpen"
+     ],
+     "unless": [
+      "foundationTaught"
+     ],
+     "set": [
+      "foundationTaught"
+     ],
+     "spell": "white.foundation",
+     "toast": "Ruo Lan taught you Foundation",
+     "log": "Ruo Lan taught House {house} Foundation",
+     "lines": [
+      "Put your feet apart. Imagine the floor is thinking about moving, and then tell it not to. That is Foundation. It does not make you stronger. It makes the ground stronger, which is better."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mei_yun",
+   "name": "Mei Yun",
+   "x": 228,
+   "y": 540,
+   "cloak": "#9a8a6a",
+   "skin": "#e8c8a8",
+   "role": "Master builder of Yuhold's great halls",
+   "where": "The Builders' Hall, Yuhold",
+   "lines": [
+    "Mei Yun, master builder. I drew most of what you can see and some of what you cannot.",
+    "I designed an abandoned sea castle once. Somebody should buy it. It has a very good staircase.",
+    "A good hall is mostly roof. Everything else is the roof's friends."
+   ],
+   "bio": "Master builder of Yuhold's great halls. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Yuhold character, from the lore registry"
+  },
+  {
+   "id": "ayumi_takahara",
+   "name": "Ayumi Takahara",
+   "x": 215,
+   "y": 540,
+   "cloak": "#6a7a8a",
+   "skin": "#f0d4b4",
+   "role": "Mountain estate steward",
+   "where": "The Climbers' Lodge, Yuhold",
+   "lines": [
+    "Ayumi Takahara. This lodge keeps a bed for anyone who came down the mountain hurt. Payment is optional. The soup is not.",
+    "Climbers lie about how high they went. The rope does not. I check the rope.",
+    "If you meet Kael Yun on a ledge, tell him dinner is at six."
+   ],
+   "bio": "Mountain estate steward. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Yuhold character, from the lore registry"
+  },
+  {
+   "id": "yuna_ishikawa",
+   "name": "Yuna Ishikawa",
+   "x": 228,
+   "y": 556,
+   "cloak": "#2a3a5a",
+   "skin": "#f0d4b8",
+   "role": "Forge Warden",
+   "where": "The Hammerdeep stair, Yuhold",
+   "lines": [
+    "Yuna Ishikawa. I guard the stair down to Hammerdeep. It is a very long stair and I have counted every step twice.",
+    "The dwarves keep the deep gate. I keep the top of it. Nobody has complained, which is the whole job.",
+    "The way down is not open to you yet. Come back when the Forgewrights vouch for you."
+   ],
+   "bio": "Forge Warden. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Yuhold character, from the lore registry"
+  },
+  {
+   "id": "kael_yun",
+   "name": "Kael Yun",
+   "x": 219,
+   "y": 545,
+   "cloak": "#4a6a8a",
+   "skin": "#e0b890",
+   "role": "Mountaineer prince",
+   "where": "Hammer Row, Yuhold",
+   "lines": [
+    "Kael Yun. I have climbed every peak in Yuhold. The last one was rude about it.",
+    "A mountain is just a very slow conversation. You have to be willing to be wrong about the weather.",
+    "If you see me hanging off a ledge, I am fine. That is the cheerful kind of hanging."
+   ],
+   "bio": "Mountaineer prince. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Yuhold character, from the lore registry"
+  },
+  {
+   "id": "sigrun_bjorn",
+   "name": "Sigrun Bjorn",
+   "x": 205,
+   "y": 545,
+   "cloak": "#5a3a30",
+   "skin": "#d8a07a",
+   "role": "Head of the Ironhewn greatsword guild",
+   "where": "Hammer Row, Yuhold",
+   "lines": [
+    "Sigrun Bjorn, the Ironhewn. Yes, the greatsword is taller than I am. It has never complained about the view.",
+    "We swing big and we mean it. The Ironhewn do not duel. We finish.",
+    "Chris Ironvale of the Titan Guild writes me letters. They are mostly bragging. I write back with bigger bragging."
+   ],
+   "bio": "Head of the Ironhewn greatsword guild. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Yuhold character, from the lore registry"
+  },
+  {
+   "id": "asu_vexley",
+   "name": "Asu Vexley",
+   "x": 177,
+   "y": 527,
+   "cloak": "#2a6a4a",
+   "skin": "#f2d6c2",
+   "role": "Guild Leader of the Cobra Guild",
+   "where": "The Cobra Guild Hall, Yuhold",
+   "lines": [
+    "Asu Vexley. Cobra Guild. If Jish sent you, tell her the answer is still no.",
+    "We answer to nobody. We also pay our own rent. It is not as easy as it sounds.",
+    "Strike first, strike hard. Say sorry never."
+   ],
+   "bio": "Fierce, independent, competitive. Blonde medium-length waves, fair skin, athletic; green and gold leather with a single heavy pauldron and a sash, a heavy sword on her back. A former Tikkun member, which makes her and Jish rivals. Palette is a draft until checked against the source art. DRAFT, proposed.",
+   "likes": [
+    "bread"
+   ],
+   "proposed": true,
+   "tags": "original fantasy RPG Gate roster character, proposed"
+  },
+  {
+   "id": "nora_valcrest",
+   "name": "Nora Valcrest",
+   "x": 189,
+   "y": 527,
+   "cloak": "#3a5ab0",
+   "skin": "#f6dccb",
+   "role": "Guild Leader of the Moon Guild, the Wind Princess",
+   "where": "The Moon Guild Hall, Yuhold",
+   "lines": [
+    "Nora Valcrest, of the Moon Guild. They call me the Wind Princess. I let them.",
+    "A blade is a courtesy. So is a gate. I keep both in good order.",
+    "Lima holds my left. Everyone else may hold their questions."
+   ],
+   "bio": "Regal, confident, commanding. Silver waist-length hair, crimson eyes, fair skin, tall; a blue and silver long coat with a red cape, a slim crown, a brooch of the moon. Wind-infused sword. The Wind Princess. DRAFT, proposed.",
+   "likes": [
+    "bread"
+   ],
+   "proposed": true,
+   "tags": "original fantasy RPG Gate roster character, proposed"
+  },
+  {
+   "id": "lima_thorne",
+   "name": "Lima Thorne",
+   "x": 192,
+   "y": 528,
+   "cloak": "#1e2e5a",
+   "skin": "#f0d2bc",
+   "role": "Senior Member of the Moon Guild",
+   "where": "The Moon Guild Hall, Yuhold",
+   "lines": [
+    "Lima Thorne. Moon Guild knight. Nora is ahead of us. We keep pace.",
+    "I watch the edges. Someone should. It is a job, and also a habit.",
+    "Loyalty is a daily choice. I make it in the morning, with breakfast."
+   ],
+   "bio": "Serious, loyal, observant. Long blonde hair in a left-side ponytail, blue eyes; dark blue plate with black trim and a silver-edged cape, a knight's sword at her side. Nora's trusted knight. Skin tone is a draft until checked against the source art. DRAFT, proposed.",
+   "likes": [
+    "bread"
+   ],
+   "proposed": true,
+   "tags": "original fantasy RPG Gate roster character, proposed"
   }
  ]
 }

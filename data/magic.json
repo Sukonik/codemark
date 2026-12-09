@@ -299,6 +299,30 @@
    "radius": 96,
    "cooldown": 10,
    "blurb": "Jon Saphir's own shock. A crack of city lightning bursts out from you and hits every foe close by. DRAFT lore."
+  },
+  {
+   "id": "red.magmaburst",
+   "school": "red",
+   "tier": 3,
+   "name": "Magma Burst",
+   "mana": 32,
+   "cooldown": 18,
+   "damage": 34,
+   "radius": 110,
+   "blurb": "Magma from Yuhold's deep forges. A ring of molten rock bursts around you and hits everything close."
+  },
+  {
+   "id": "white.foundation",
+   "school": "white",
+   "tier": 3,
+   "name": "Foundation",
+   "mana": 26,
+   "cooldown": 40,
+   "brace": {
+    "seconds": 30,
+    "reduce": 0.55
+   },
+   "blurb": "Construction magic from Yuhold's builders. The ground firms up under you and turns away more than half of every blow for thirty seconds."
   }
  ],
  "mana": {

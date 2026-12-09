@@ -2888,6 +2888,11 @@
    "sells": [],
    "horses": true,
    "region": "latin"
+  },
+  "yh_forge": {
+   "forge": true,
+   "keeper": "Jin Yun",
+   "greeting": "Free blades for commoners, fair prices for everyone else. Mind the sparks."
   }
  },
  "investments": [

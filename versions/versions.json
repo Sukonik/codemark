@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.25",
+   "name": "Yuhold",
+   "date": "2026-12-09",
+   "commit": "12e2af6",
+   "summary": "Kingdom 4 opens: the South Gate, the Yuhold forge city with lava and basalt, twelve registry people, the Cobra and Moon guild halls, Asu, Nora and Lima as followers, and two new spells.",
+   "highlights": [
+    "South Gate at the bottom of the Barren Reach. Forge Warden Ragnar Holt opens it after 40 kills",
+    "Yuhold is a basalt forge city with a lava river, the Cinder Bridge and the stair road toward Hammerdeep",
+    "Ten buildings, including the Cobra and Moon Guild halls, Hammer Row Forge, the High Forge, the Slag Tap, the Climbers' Lodge, the Builders' Hall and the Magma Study",
+    "Twelve registry people with their own paper-cut designs: King Haldor Yun, Jin Yun, Brunna Halvek, Aren Brannoch, Oskar Brandt, Ruo Lan, Mei Yun, Ayumi Takahara, Yuna Ishikawa, Kael Yun, Sigrun Bjorn and Ragnar Holt",
+    "The Cobra and Moon guilds are open, and Asu Vexley, Nora Valcrest and Lima Thorne can follow you once you have joined",
+    "New spells: Magma Burst from Oskar Brandt and Foundation from Ruo Lan",
+    "Quest: Anvil and Ember. New deeds, a new forge, a Yuhold town map",
+    "No save changes. Old saves load untouched"
+   ],
+   "screenshots": [
+    "world-plaza.jpg",
+    "world-moon.jpg",
+    "world-magma.jpg",
+    "world-plaza-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.24.8",
    "name": "The Dune Riders",
    "date": "2026-12-09",

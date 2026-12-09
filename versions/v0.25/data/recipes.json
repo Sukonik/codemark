@@ -1,0 +1,731 @@
+{
+ "_note": "DRAFT. v0.13 Hearth and Anvil. Cooking happens at a hearth, smithing at an anvil. Add recipes here, not in code. A recipe needs items from your bag, a skill level, and a station. Stations list the shop ids that have one.",
+ "stations": {
+  "hearth": {
+   "name": "Hearth",
+   "skill": "cooking",
+   "blurb": "A warm fire and a keeper who lets you use it.",
+   "shops": [
+    "saltby_tavern",
+    "tavern",
+    "cairn_canteen",
+    "cairn_inn",
+    "marisol_inn",
+    "gateway_inn",
+    "dunmore_inn",
+    "kingsreach_inn"
+   ]
+  },
+  "anvil": {
+   "name": "Anvil",
+   "skill": "smithing",
+   "blurb": "A forge that will rent you an hour at the anvil.",
+   "shops": [
+    "saltby_forge",
+    "cairn_forge",
+    "marisol_forge",
+    "gateway_forge",
+    "dunmore_forge",
+    "kingsreach_forge",
+    "glens_smithy",
+    "igors_armor",
+    "yh_forge"
+   ]
+  },
+  "teatable": {
+   "name": "Tea Table",
+   "skill": "cooking",
+   "verb": "Steeped",
+   "blurb": "A low table, a kettle and a keeper who will show you the pour.",
+   "shops": [
+    "teahaven_teahouse",
+    "teahaven_tea"
+   ]
+  },
+  "kura": {
+   "name": "Brewing Vats",
+   "skill": "brewing",
+   "verb": "Brewed",
+   "blurb": "Cedar vats, a steamer and a master brewer watching your ratios.",
+   "shops": [
+    "th_sakagura"
+   ]
+  },
+  "glassworks": {
+   "name": "Glass Furnace",
+   "skill": "glassblowing",
+   "verb": "Blown",
+   "blurb": "A furnace the size of a cart and a glassblower who will let you take a turn on the pipe.",
+   "shops": [
+    "br_glassworks"
+   ]
+  }
+ },
+ "recipes": [
+  {
+   "id": "r_bread",
+   "station": "hearth",
+   "name": "Farmhouse bread",
+   "level": 1,
+   "needs": {
+    "grain": 3
+   },
+   "makes": {
+    "bread": 1
+   },
+   "xp": 10
+  },
+  {
+   "id": "r_veggie_soup",
+   "station": "hearth",
+   "name": "Garden soup",
+   "level": 1,
+   "needs": {
+    "carrot": 1,
+    "onion": 1,
+    "potato": 1
+   },
+   "makes": {
+    "veggie_soup": 1
+   },
+   "xp": 12
+  },
+  {
+   "id": "r_potato_mash",
+   "station": "hearth",
+   "name": "Buttered potatoes",
+   "level": 2,
+   "needs": {
+    "potato": 2,
+    "milk": 1
+   },
+   "makes": {
+    "potato_mash": 1
+   },
+   "xp": 14
+  },
+  {
+   "id": "r_fruit_plate",
+   "station": "hearth",
+   "name": "Fruit plate",
+   "level": 2,
+   "needs": {
+    "apple": 1,
+    "pear": 1,
+    "grapes": 1
+   },
+   "makes": {
+    "fruit_plate": 1
+   },
+   "xp": 14
+  },
+  {
+   "id": "r_berry_jam",
+   "station": "hearth",
+   "name": "Berry jam",
+   "level": 3,
+   "needs": {
+    "strawberry": 2,
+    "raspberry": 1
+   },
+   "makes": {
+    "berry_jam": 1
+   },
+   "xp": 16
+  },
+  {
+   "id": "r_bean_chili",
+   "station": "hearth",
+   "name": "Bean chili",
+   "level": 3,
+   "needs": {
+    "pinto_beans": 2,
+    "tomato": 1,
+    "onion": 1
+   },
+   "makes": {
+    "bean_chili": 1
+   },
+   "xp": 18
+  },
+  {
+   "id": "r_stir_fry",
+   "station": "hearth",
+   "name": "Garden stir fry",
+   "level": 4,
+   "needs": {
+    "kale": 1,
+    "snap_peas": 1,
+    "garlic": 1
+   },
+   "makes": {
+    "stir_fry": 1
+   },
+   "xp": 20
+  },
+  {
+   "id": "r_rabbit_stew",
+   "station": "hearth",
+   "name": "Rabbit stew",
+   "level": 4,
+   "needs": {
+    "rabbit_meat": 1,
+    "carrot": 1,
+    "onion": 1
+   },
+   "makes": {
+    "rabbit_stew": 1
+   },
+   "xp": 22
+  },
+  {
+   "id": "r_apple_tart",
+   "station": "hearth",
+   "name": "Apple tart",
+   "level": 5,
+   "needs": {
+    "apple": 2,
+    "grain": 2,
+    "egg": 1
+   },
+   "makes": {
+    "apple_tart": 1
+   },
+   "xp": 26
+  },
+  {
+   "id": "r_pumpkin_soup",
+   "station": "hearth",
+   "name": "Pumpkin soup",
+   "level": 5,
+   "needs": {
+    "pumpkin": 1,
+    "onion": 1,
+    "milk": 1
+   },
+   "makes": {
+    "pumpkin_soup": 1
+   },
+   "xp": 26
+  },
+  {
+   "id": "r_kiwi_tart",
+   "station": "hearth",
+   "name": "Kiwi tart",
+   "level": 6,
+   "needs": {
+    "kiwi": 2,
+    "grain": 2,
+    "egg": 1
+   },
+   "makes": {
+    "kiwi_tart": 1
+   },
+   "xp": 30
+  },
+  {
+   "id": "r_roast_venison",
+   "station": "hearth",
+   "name": "Roast venison",
+   "level": 7,
+   "needs": {
+    "venison": 1,
+    "garlic": 1,
+    "potato": 1
+   },
+   "makes": {
+    "roast_venison": 1
+   },
+   "xp": 34
+  },
+  {
+   "id": "r_iron_bar",
+   "station": "anvil",
+   "name": "Smelt an iron bar",
+   "level": 1,
+   "needs": {
+    "ore": 2,
+    "logs": 1
+   },
+   "makes": {
+    "iron_bar": 1
+   },
+   "xp": 12
+  },
+  {
+   "id": "r_nails",
+   "station": "anvil",
+   "name": "Nails (10)",
+   "level": 1,
+   "needs": {
+    "iron_bar": 1
+   },
+   "makes": {
+    "nails": 10
+   },
+   "xp": 10
+  },
+  {
+   "id": "r_hinges",
+   "station": "anvil",
+   "name": "Door hinges",
+   "level": 2,
+   "needs": {
+    "iron_bar": 1
+   },
+   "makes": {
+    "hinges": 2
+   },
+   "xp": 14
+  },
+  {
+   "id": "r_horseshoe",
+   "station": "anvil",
+   "name": "Horseshoes",
+   "level": 3,
+   "needs": {
+    "iron_bar": 1
+   },
+   "makes": {
+    "horseshoe": 2
+   },
+   "xp": 18
+  },
+  {
+   "id": "r_iron_pot",
+   "station": "anvil",
+   "name": "Iron pot",
+   "level": 4,
+   "needs": {
+    "iron_bar": 2,
+    "logs": 1
+   },
+   "makes": {
+    "iron_pot": 1
+   },
+   "xp": 24
+  },
+  {
+   "id": "r_helm",
+   "station": "anvil",
+   "name": "Forged helm",
+   "level": 5,
+   "needs": {
+    "iron_bar": 3
+   },
+   "gear": "forged_helm",
+   "xp": 36
+  },
+  {
+   "id": "r_gauntlets",
+   "station": "anvil",
+   "name": "Forged gauntlets",
+   "level": 6,
+   "needs": {
+    "iron_bar": 3,
+    "hide": 1
+   },
+   "gear": "forged_gauntlets",
+   "xp": 40
+  },
+  {
+   "id": "r_greaves",
+   "station": "anvil",
+   "name": "Forged greaves",
+   "level": 7,
+   "needs": {
+    "iron_bar": 4,
+    "hide": 1
+   },
+   "gear": "forged_greaves",
+   "xp": 46
+  },
+  {
+   "id": "r_pauldrons",
+   "station": "anvil",
+   "name": "Forged pauldrons",
+   "level": 8,
+   "needs": {
+    "iron_bar": 4,
+    "hide": 2
+   },
+   "gear": "forged_pauldrons",
+   "xp": 52
+  },
+  {
+   "id": "r_breastplate",
+   "station": "anvil",
+   "name": "Forged breastplate",
+   "level": 10,
+   "needs": {
+    "iron_bar": 6,
+    "hide": 2
+   },
+   "gear": "forged_breastplate",
+   "xp": 80
+  },
+  {
+   "id": "r_garlic_bread",
+   "station": "hearth",
+   "name": "Garlic bread",
+   "level": 4,
+   "needs": {
+    "bread": 1,
+    "garlic": 1
+   },
+   "makes": {
+    "garlic_bread": 1
+   },
+   "xp": 20
+  },
+  {
+   "id": "r_honey_cake",
+   "station": "hearth",
+   "name": "Honey cake",
+   "level": 6,
+   "needs": {
+    "honey": 1,
+    "grain": 2,
+    "egg": 1
+   },
+   "makes": {
+    "honey_cake": 1
+   },
+   "xp": 28
+  },
+  {
+   "id": "r_fish_chowder",
+   "station": "hearth",
+   "name": "Fish chowder",
+   "level": 7,
+   "needs": {
+    "snapper": 1,
+    "potato": 1,
+    "milk": 1
+   },
+   "makes": {
+    "fish_chowder": 1
+   },
+   "xp": 32
+  },
+  {
+   "id": "r_venison_stew",
+   "station": "hearth",
+   "name": "Venison stew",
+   "level": 8,
+   "needs": {
+    "venison": 1,
+    "carrot": 1,
+    "onion": 1,
+    "potato": 1
+   },
+   "makes": {
+    "venison_stew": 1
+   },
+   "xp": 38
+  },
+  {
+   "id": "r_hunters_pie",
+   "station": "hearth",
+   "name": "Hunter's pie",
+   "level": 9,
+   "needs": {
+    "rabbit_meat": 1,
+    "venison": 1,
+    "grain": 2
+   },
+   "makes": {
+    "hunters_pie": 1
+   },
+   "xp": 44
+  },
+  {
+   "id": "r_royal_feast",
+   "station": "hearth",
+   "name": "Royal feast",
+   "level": 12,
+   "needs": {
+    "venison": 2,
+    "apple_tart": 1,
+    "cheese": 1,
+    "bread": 1
+   },
+   "makes": {
+    "royal_feast": 1
+   },
+   "xp": 70
+  },
+  {
+   "id": "r_whetstone",
+   "station": "anvil",
+   "name": "Whetstone",
+   "level": 2,
+   "needs": {
+    "iron_bar": 1
+   },
+   "makes": {
+    "whetstone": 3
+   },
+   "xp": 14
+  },
+  {
+   "id": "r_forged_blade",
+   "station": "anvil",
+   "name": "Forged blade",
+   "level": 6,
+   "needs": {
+    "iron_bar": 3,
+    "hide": 1
+   },
+   "weapon": "forged_blade",
+   "xp": 48
+  },
+  {
+   "id": "r_forged_hewer",
+   "station": "anvil",
+   "name": "Forged hewer",
+   "level": 7,
+   "needs": {
+    "iron_bar": 4,
+    "logs": 2
+   },
+   "weapon": "forged_hewer",
+   "xp": 54
+  },
+  {
+   "id": "r_forged_pike",
+   "station": "anvil",
+   "name": "Forged pike",
+   "level": 8,
+   "needs": {
+    "iron_bar": 4,
+    "hide": 1,
+    "logs": 2
+   },
+   "weapon": "forged_pike",
+   "xp": 60
+  },
+  {
+   "id": "r_forged_maul",
+   "station": "anvil",
+   "name": "Forged maul",
+   "level": 9,
+   "needs": {
+    "iron_bar": 6,
+    "logs": 2
+   },
+   "weapon": "forged_maul",
+   "xp": 66
+  },
+  {
+   "id": "r_forged_katana",
+   "station": "anvil",
+   "name": "Tidelove steel katana",
+   "level": 11,
+   "needs": {
+    "iron_bar": 6,
+    "hide": 2
+   },
+   "weapon": "forged_katana",
+   "xp": 90
+  },
+  {
+   "id": "r_hojicha",
+   "station": "teatable",
+   "name": "Roasted hojicha",
+   "level": 1,
+   "needs": {
+    "tea_leaves": 3
+   },
+   "makes": {
+    "hojicha": 2
+   },
+   "xp": 10
+  },
+  {
+   "id": "r_genmaicha",
+   "station": "teatable",
+   "name": "Genmaicha with toasted rice",
+   "level": 2,
+   "needs": {
+    "tea_leaves": 2,
+    "rice": 1
+   },
+   "makes": {
+    "genmaicha": 2
+   },
+   "xp": 14
+  },
+  {
+   "id": "r_matcha",
+   "station": "teatable",
+   "name": "Whisked matcha",
+   "level": 3,
+   "needs": {
+    "tea_leaves": 4
+   },
+   "makes": {
+    "matcha": 1
+   },
+   "xp": 18
+  },
+  {
+   "id": "r_jons",
+   "station": "teatable",
+   "name": "Jon's easy blend (no rushing)",
+   "level": 4,
+   "needs": {
+    "tea_leaves": 3,
+    "honey": 1,
+    "kiwi": 1
+   },
+   "makes": {
+    "jons_blend": 2
+   },
+   "xp": 22
+  },
+  {
+   "id": "r_mochi",
+   "station": "teatable",
+   "name": "Tea mochi",
+   "level": 2,
+   "needs": {
+    "rice": 2,
+    "tea_leaves": 1,
+    "honey": 1
+   },
+   "makes": {
+    "tea_mochi": 2
+   },
+   "xp": 14
+  },
+  {
+   "id": "r_sake",
+   "station": "kura",
+   "name": "Teahaven sake",
+   "level": 2,
+   "needs": {
+    "rice": 5
+   },
+   "makes": {
+    "sake": 2
+   },
+   "xp": 20
+  },
+  {
+   "id": "r_nigori",
+   "station": "kura",
+   "name": "Cloudy nigori",
+   "level": 3,
+   "needs": {
+    "rice": 4,
+    "honey": 1
+   },
+   "makes": {
+    "nigori_sake": 2
+   },
+   "xp": 26
+  },
+  {
+   "id": "r_reserve",
+   "station": "kura",
+   "name": "Alex's Reserve (a bold ratio)",
+   "level": 5,
+   "needs": {
+    "rice": 10,
+    "honey": 2,
+    "sea_salt": 1
+   },
+   "makes": {
+    "alexs_reserve": 1
+   },
+   "xp": 50
+  },
+  {
+   "id": "r_glass_beads",
+   "station": "glassworks",
+   "name": "Glass beads",
+   "level": 1,
+   "needs": {
+    "dune_glass": 1
+   },
+   "makes": {
+    "glass_beads": 3
+   },
+   "xp": 12
+  },
+  {
+   "id": "r_glass_flask",
+   "station": "glassworks",
+   "name": "Glass flask",
+   "level": 2,
+   "needs": {
+    "dune_glass": 1,
+    "yucca_fibers": 1
+   },
+   "makes": {
+    "glass_flask": 1
+   },
+   "xp": 18
+  },
+  {
+   "id": "r_sun_lantern",
+   "station": "glassworks",
+   "name": "Sun lantern",
+   "level": 3,
+   "needs": {
+    "dune_glass": 2,
+    "bark_tubes": 1,
+    "seed_pods": 1
+   },
+   "makes": {
+    "sun_lantern": 1
+   },
+   "xp": 26
+  },
+  {
+   "id": "r_glass_fox",
+   "station": "glassworks",
+   "name": "Glass fox",
+   "level": 4,
+   "needs": {
+    "dune_glass": 3,
+    "dates": 1
+   },
+   "makes": {
+    "glass_fox": 1
+   },
+   "xp": 34
+  },
+  {
+   "id": "r_wind_chime",
+   "station": "glassworks",
+   "name": "Wind chime",
+   "level": 5,
+   "needs": {
+    "dune_glass": 3,
+    "bark_tubes": 1,
+    "yucca_fibers": 1
+   },
+   "makes": {
+    "wind_chime": 1
+   },
+   "xp": 44
+  },
+  {
+   "id": "r_sunstone_lens",
+   "station": "glassworks",
+   "name": "Sunstone lens",
+   "level": 6,
+   "needs": {
+    "dune_glass": 4,
+    "gum_arabic": 2,
+    "nutmeg": 1
+   },
+   "makes": {
+    "sunstone_lens": 1
+   },
+   "xp": 60
+  }
+ ]
+}
