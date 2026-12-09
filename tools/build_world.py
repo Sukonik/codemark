@@ -1034,6 +1034,8 @@ BR_BUILDINGS = [
      "keeper": "Tarek Basma", "lines": ["Striped awnings, stacked crates and a line of patient camels. A slate by the door lists today's rates for dates, gum, spice and glass.", "Tarek Basma buys what the land grows and carries it where it pays. The Sahrani house lends its name to the sign."]},
     {"id": "br_dune_stables", "name": "The Dune Stables", "kind": "shop", "look": "leanto", "x": 206, "y": 462, "w": 6, "h": 4, "roof": "#b08a52", "door": [208, 466],
      "keeper": "Nasrin Qadir", "lines": ["Shaded pens of woven reed and sailcloth, a water trough as long as a boat, and camels that look at you like you owe them money.", "Nasrin Qadir keeps desert mounts: camels and the tough horses of the Gobi."]},
+    {"id": "br_riders", "name": "The Dune Riders' Post", "kind": "hall", "look": "leanto", "x": 158, "y": 462, "w": 6, "h": 4, "roof": "#b8483a", "door": [160, 466],
+     "keeper": "Tobias Penhallow", "lines": ["A shaded post of red sailcloth with a starting banner out front and a board of route times inside. Horse tack hangs from every beam.", "Tobias Penhallow keeps the Dune Riders' race route across the Barren Reach. The fastest times are chalked on the board."]},
     {"id": "br_camp", "name": "Darius's Lone Camp", "kind": "hall", "look": "leanto", "x": 236, "y": 462, "w": 5, "h": 3, "roof": "#8a6a3a", "door": [238, 465],
      "keeper": "Darius Kane", "lines": ["A lean-to of sailcloth and dune-glass, one bedroll and a very clean sword. Everything out here is arranged so one person can reach it in the dark.", "Darius Kane keeps no visitors' chair. He keeps the coals warm anyway."]},
 ]

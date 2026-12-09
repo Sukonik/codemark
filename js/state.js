@@ -92,6 +92,7 @@ function defaults() {
     pets: { names: {}, spots: {}, last: null, dungeon: 'wait', cats: [], eagles: [], out: { cat: null, eagle: null }, lastBy: { cat: null, eagle: null }, buttons: { dog: true, cat: false, eagle: false }, petted: {}, adopted: {}, cd: {} },   // v0.18.0: pet names, where waiting pets are, dungeon preference
     castle: { stable: false, horses: [], dogs: [], dog: null, dogPending: false, homes: {} },   // v0.16.5: the castle's stable and dogs
     wedding: { spouse: null, day: 0 },
+    races: { best: {}, tier: {}, runs: 0 },   // v0.24.8: Dune Riders race times (best seconds, best tier index) and runs
     reach: { water: 60 },   // v0.24: the Barren Reach. Water you carry in the desert (60, or 160 with a Waterskin); heat drains it by day
     meal: null,    // v0.17.0: the timed buff from a meal or a whetstone { kind, amount, until }
     fashion: {},   // v0.16.6: the design you chose for each fashion piece
@@ -915,8 +916,28 @@ export function rollLoot(table, rnd = Math.random, extra = 0) {
 // ---------- v0.11 the Gloomwild: poison, the Filter Mask, shrines and food thieves ----------
 // ---------- v0.24 The Barren Reach (DRAFT): heat and water ----------
 export const inReach = (tx, ty) => { const r = D.world?.places?.find(p => p.id === 'barren_reach')?.rect; return !!r && tx >= r[0] && tx <= r[2] && ty >= r[1] && ty <= r[3]; };
-export const waterCap = () => (S.inv.waterskin > 0 ? 160 : 60) + (S.inv.glass_flask > 0 ? 30 : 0);   // v0.24.3: a glass flask holds thirty more
+export const waterCap = () => (S.inv.waterskin > 0 ? 160 : 60) + (S.inv.glass_flask > 0 ? 30 : 0) + (S.flags.oasisSteward ? 20 : 0);   // v0.24.3: a glass flask holds thirty more
 export const isDay = () => S.time.min >= 6 * 60 && S.time.min < 20 * 60;
+// v0.24.8 the Dune Riders: timed races from their post. data/races.json holds the routes; the clock itself runs in the world scene.
+export const racesList = () => D.races?.races || [];
+export const raceDef = id => racesList().find(r => r.id === id);
+export const raceOpen = r => !r.needs || !!S.flags[r.needs];
+export const raceTier = (r, secs) => r.tiers.findIndex(t => secs <= t.max);   // fastest tier first; -1 means over the limit
+export function raceFinish(id, secs) {
+  const r = raceDef(id); if (!r || !(secs > 0)) return null;
+  const R = (S.races ||= { best: {}, tier: {}, runs: 0 }); R.runs++;
+  const t = raceTier(r, secs), prev = R.best[id], record = t >= 0 && (prev == null || secs < prev);
+  let gold = 0;
+  if (t >= 0) {
+    if (record) R.best[id] = Math.round(secs * 10) / 10;
+    const best = R.tier[id]; gold = best == null || t < best ? r.tiers[t].gold : (D.races.repeatGold || 0);   // full pay only when you beat your own best tier
+    if (best == null || t < best) R.tier[id] = t;
+    S.flags['race_' + id] = true; S.flags['raceWin_' + id] = true; S.gold += gold; emit('gold');
+    logEvent(`${r.name}: ${secs.toFixed(1)}s, ${r.tiers[t].name}${record ? ', a new best' : ''}`);
+  }
+  questWaitCheck(); checkDeeds(); emit('race', { id }); autosave();
+  return { secs, tier: t >= 0 ? r.tiers[t].name : '', gold, record, over: t < 0 };
+}
 export function reachDrink() {              // fill up at the oasis; false when already full
   const cap = waterCap(); if (S.reach.water >= cap) return false;
   S.reach.water = cap; logEvent('Filled up at the oasis'); emit('inv'); return true;

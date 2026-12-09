@@ -520,10 +520,10 @@
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................PPPPPPPPPPPPPPPPPP..........................HHnnnnnnnnnnnnnnnnnnnnnnnnnnnnn1nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnXnnnnnnnnnnHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................PPPPPPPPPPPPPPPPPP..........................HHnnnnnZnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn1nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................PPPPPPPPPPPPPPPPPP..........................HHnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnnnHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................PPPPPPPPPPPPPPPPPP..........................HHnnnnnnnnnnnnZnnnnnnnnnnnnnnnnnnnnnnn::nnnnXnnnnnnnnnnnnnnn::nnnnnn::nnnnnnn::nnnnnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnnnHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................PPPPPPPPPPPPPPPPPP..........................HHnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnnnnnn::nnnnnn::nnnnnnn::nnnnnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnnnHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................PPPPPPPPPPPPPPPPPP..........................HHnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnnnnnn::nnnnnn::nnnnnnn::nnnnnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnnnHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................PPPPPPPPPPPPPPPPPP..........................HHnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnnnnnn::nnnnnn::nnnnnnn::nnnnnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnnnHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................PPPPPPPPPPPPPPPPPP..........................HHnnnnnnnnnnnnZnnnnn::nnnnnnnnnnnnnnnn::nnnnXnnnnnnnnnnnnnnn::nnnnnn::nnnnnnn::nnnnnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnnnHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................PPPPPPPPPPPPPPPPPP..........................HHnnnnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnnnnnn::nnnnnn::nnnnnnn::nnnnnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnnnHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................PPPPPPPPPPPPPPPPPP..........................HHnnnnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnnnnnn::nnnnnn::nnnnnnn::nnnnnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnnnHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................PPPPPPPPPPPPPPPPPP..........................HHnnnnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnnnnnn::nnnnnn::nnnnnnn::nnnnnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnnnHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::HHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::HHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.................................::..................................HHnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn::nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnHHH",
@@ -3263,6 +3263,26 @@
    "lines": [
     "Shaded pens of woven reed and sailcloth, a water trough as long as a boat, and camels that look at you like you owe them money.",
     "Nasrin Qadir keeps desert mounts: camels and the tough horses of the Gobi."
+   ]
+  },
+  {
+   "id": "br_riders",
+   "name": "The Dune Riders' Post",
+   "kind": "hall",
+   "look": "leanto",
+   "x": 158,
+   "y": 462,
+   "w": 6,
+   "h": 4,
+   "roof": "#b8483a",
+   "door": [
+    160,
+    466
+   ],
+   "keeper": "Tobias Penhallow",
+   "lines": [
+    "A shaded post of red sailcloth with a starting banner out front and a board of route times inside. Horse tack hangs from every beam.",
+    "Tobias Penhallow keeps the Dune Riders' race route across the Barren Reach. The fastest times are chalked on the board."
    ]
   },
   {

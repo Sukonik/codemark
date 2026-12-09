@@ -3581,6 +3581,22 @@
       "You freed someone. I heard from a rider at Applewick before you got here. That counts.",
       "Welcome to Lyceria, House {house}. The gate is open to you. Mind the market: the Lantern Exchange prices everything, including you."
      ]
+    },
+    {
+     "if": [
+      "duneRider"
+     ],
+     "unless": [
+      "kofiRiderNote"
+     ],
+     "set": [
+      "kofiRiderNote"
+     ],
+     "toast": "Kofi Mensah has heard of your ride",
+     "log": "Captain Kofi Mensah praised House {house}'s Dune Rider times",
+     "lines": [
+      "Tobias sent word by a rider before you were back across the dunes. Both routes, both on the board. House {house}, the Dune Riders would take you without a test, and I do not say that often."
+     ]
     }
    ],
    "lines": [
@@ -6125,6 +6141,49 @@
     {
      "if": [],
      "unless": [
+      "dariusFlasks"
+     ],
+     "atQuest": [
+      "darius_exile",
+      3
+     ],
+     "has": {
+      "glass_flask": 2
+     },
+     "take": {
+      "glass_flask": 2
+     },
+     "set": [
+      "dariusFlasks"
+     ],
+     "toast": "Samira sends the flasks on",
+     "log": "House {house} brought Samira Vale two glass flasks from Darius Kane",
+     "lines": [
+      "Two flasks, for the well village. I will put them on the next caravan myself. He has not sent anything to anyone in six years. Tell him I said so."
+     ]
+    },
+    {
+     "if": [],
+     "unless": [
+      "dariusLetter"
+     ],
+     "atQuest": [
+      "darius_exile",
+      1
+     ],
+     "set": [
+      "dariusLetter"
+     ],
+     "toast": "Samira reads Darius's letter",
+     "log": "House {house} carried Darius Kane's letter to Samira Vale",
+     "lines": [
+      "That is his hand. I would know it anywhere. I served under Darius Kane before the order that sent him out here. He would not sign the one that closed a well to a thirsty village.",
+      "Tell him the village drinks. Tell him that every year. And tell him the gate keeps a bed for him if he ever wants one."
+     ]
+    },
+    {
+     "if": [],
+     "unless": [
       "reachOpen"
      ],
      "minKills": 20,
@@ -6161,7 +6220,8 @@
     "honey",
     "cider"
    ],
-   "tags": "original fantasy RPG Barren Reach character"
+   "tags": "original fantasy RPG Barren Reach character",
+   "quest": "ama_water"
   },
   {
    "id": "rosa_lindqvist",
@@ -6185,6 +6245,30 @@
    ],
    "tags": "original fantasy RPG Barren Reach character",
    "stages": [
+    {
+     "if": [],
+     "unless": [
+      "amaGlass"
+     ],
+     "atQuest": [
+      "ama_water",
+      1
+     ],
+     "has": {
+      "dune_glass": 4
+     },
+     "take": {
+      "dune_glass": 4
+     },
+     "set": [
+      "amaGlass"
+     ],
+     "toast": "Rosa melts a sight-glass",
+     "log": "House {house} brought Rosa Lindqvist dune glass for Ama Owusu's sight-glass",
+     "lines": [
+      "Four pieces, and Ama wants to look under her pond. Give me an afternoon and a very clean furnace. There. Take it to her. Tell her to hold the lamp steady."
+     ]
+    },
     {
      "unless": [
       "glassTaught"
@@ -6242,7 +6326,8 @@
    "likes": [
     "bread"
    ],
-   "tags": "original fantasy RPG Barren Reach character"
+   "tags": "original fantasy RPG Barren Reach character",
+   "quest": "darius_exile"
   },
   {
    "id": "tarek_basma",
@@ -6264,6 +6349,30 @@
     "bread"
    ],
    "stages": [
+    {
+     "if": [],
+     "unless": [
+      "amaSeal"
+     ],
+     "atQuest": [
+      "ama_water",
+      3
+     ],
+     "has": {
+      "dune_viper_scale": 3
+     },
+     "take": {
+      "dune_viper_scale": 3
+     },
+     "set": [
+      "amaSeal"
+     ],
+     "toast": "Tarek mixes the seal",
+     "log": "House {house} brought Tarek Basma viper scales for Ama Owusu's seal",
+     "lines": [
+      "Viper scale, caravan gum and a little wax. It swells wet and holds forever. Tell Ama it is on the house. Do not tell her I said that."
+     ]
+    },
     {
      "unless": [
       "tradeAsked"
@@ -6489,6 +6598,30 @@
    ],
    "proposed": true,
    "tags": "original fantasy RPG Gate roster character, proposed"
+  },
+  {
+   "id": "tobias_penhallow",
+   "name": "Tobias Penhallow",
+   "x": 163,
+   "y": 468,
+   "cloak": "#b8483a",
+   "skin": "#c89870",
+   "role": "Dune Riders race marshal",
+   "where": "The Dune Riders' Post, Barren Reach",
+   "proposed": true,
+   "lines": [
+    "Tobias Penhallow, race marshal for the Dune Riders. Captain Kofi sends me the quick ones and I send back the ones who can still walk.",
+    "The route is chalked on the board. Step up to the banner, press Start and the clock is yours. Pass every ring in order and finish at this post.",
+    "A horse halves the time. A camel halves it and sulks. Fast boots help too, and so does not stopping to pet every cat.",
+    "Gold pays the most the first time. After that the Riders only pay a little, so run for the board, not the purse."
+   ],
+   "bio": "A hearty, wry race marshal who keeps the Dune Riders' route across the Barren Reach. Rides a Penhallow warhorse in the registry's family lines. DRAFT, proposed.",
+   "likes": [
+    "cider",
+    "bread"
+   ],
+   "quest": "oasis_routes",
+   "tags": "original fantasy RPG Barren Reach character, proposed"
   }
  ]
 }
