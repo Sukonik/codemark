@@ -2893,6 +2893,48 @@
    "forge": true,
    "keeper": "Jin Yun",
    "greeting": "Free blades for commoners, fair prices for everyone else. Mind the sparks."
+  },
+  "hd_forge": {
+   "forge": true,
+   "keeper": "Durik Deepstone",
+   "greeting": "Dwarven steel, and I will tell you which ore it came from."
+  },
+  "hd_market": {
+   "keeper": "Ketta Deepstone",
+   "greeting": "Moss-lit prices, and a little bit of secret trade. What came up from the surface today?",
+   "buys": [
+    "ore",
+    "stone",
+    "logs",
+    "dune_glass",
+    "glass_beads",
+    "cinder_scale",
+    "slag_heart",
+    "ember_fang",
+    "basalt_claw",
+    "ember_horn",
+    "magma_scale",
+    "ember_hair",
+    "ash_pelt"
+   ],
+   "sells": [
+    {
+     "id": "buy_deep_bread",
+     "name": "Flintbraid bread",
+     "price": 12,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_deep_ale",
+     "name": "Deep ale",
+     "price": 14,
+     "give": {
+      "ale": 1
+     }
+    }
+   ]
   }
  },
  "investments": [

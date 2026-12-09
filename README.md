@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.25.1 Hammerdeep** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.25.1/) · [guide](#hammerdeep-v0251)) 2026-12-09. Hammerdeep: the dwarf city below Yuhold, Magma mobs and bosses, Yuhold housing and the Sea Castle.
+
 **v0.25 Yuhold** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.25/) · [guide](#yuhold-v025)) 2026-12-09. Yuhold: the South Gate, a basalt forge city with a lava river, the Cobra and Moon guild halls, Asu, Nora and Lima, and two new spells.
 
 **v0.24.8 The Dune Riders** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.24.8/) · [guide](#the-dune-riders-v0248)) 2026-12-09. The Dune Riders: a post, two timed desert races, Darius's letter and the old pond's secret.
@@ -269,7 +271,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.25) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.25.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.25.1** Hammerdeep | 2026-12-09 | Hammerdeep, 8 Magma mobs and 2 bosses, Yuhold housing and the Sea Castle. | [Play](https://sukonik.github.io/codemark/versions/v0.25.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.25.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.25** Yuhold | 2026-12-09 | Kingdom 4 Yuhold: South Gate, forge city, 12 people, Cobra and Moon guilds open, Magma Burst and Foundation. | [Play](https://sukonik.github.io/codemark/versions/v0.25/) | [Phone](https://sukonik.github.io/codemark/versions/v0.25/m/) | [source](https://github.com/Sukonik/codemark/commit/12e2af6) |
 | **v0.24.8** The Dune Riders | 2026-12-09 | Dune Riders' Post with two timed races (Tobias Penhallow), Darius Kane's exile quest, Ama Owusu's pond quest. | [Play](https://sukonik.github.io/codemark/versions/v0.24.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.24.8/m/) | [source](https://github.com/Sukonik/codemark/commit/2170dd4) |
 | **v0.24.7** The Gate Roster | 2026-12-09 | Five combat guild halls, guild weapons and seven new paper-cut followers; Cobra and Moon wait for Yuhold. | [Play](https://sukonik.github.io/codemark/versions/v0.24.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.24.7/m/) | [source](https://github.com/Sukonik/codemark/commit/798eac7) |
@@ -986,6 +989,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Hammerdeep (v0.25.1)
+
+Finish Anvil and Ember in Yuhold, then ask Yuna Ishikawa to open the Deep Gate. Down in Hammerdeep, Ketta and Pavel have jobs for you. Magma mobs roam the fields south of Yuhold. Plots on the basalt rows and the Sea Castle are for sale in Yuhold. All lore is DRAFT until Nate reviews it. Plan: docs/plans/v0.25.1-hammerdeep.md.
+
 ## Yuhold (v0.25)
 
 Reach the south end of the Barren Reach and find Ragnar Holt by the South Gate. Get 40 kills, then go down. Join the Cobra or Moon guild, and ask Asu, Nora or Lima to follow. Oskar Brandt and Ruo Lan teach the Yuhold spells. All lore is DRAFT until Nate reviews it. Plan: docs/plans/v0.25-yuhold.md.
@@ -1691,7 +1698,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.25). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.25.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

@@ -6905,7 +6905,25 @@
    "likes": [
     "bread"
    ],
-   "tags": "original fantasy RPG Yuhold character, from the lore registry"
+   "tags": "original fantasy RPG Yuhold character, from the lore registry",
+   "stages": [
+    {
+     "if": [
+      "forgeFriend"
+     ],
+     "unless": [
+      "hammerdeepOpen"
+     ],
+     "set": [
+      "hammerdeepOpen"
+     ],
+     "toast": "The Deep Gate is open",
+     "log": "Forge Warden Yuna Ishikawa opened the Deep Gate to Hammerdeep for House {house}",
+     "lines": [
+      "The king and his son both speak well of you. The Forgewrights said so too. The Deep Gate is open, House {house}. It is a very long stair. I counted it twice for you."
+     ]
+    }
+   ]
   },
   {
    "id": "kael_yun",
@@ -7009,6 +7027,300 @@
    ],
    "proposed": true,
    "tags": "original fantasy RPG Gate roster character, proposed"
+  },
+  {
+   "id": "borin_deepstone",
+   "name": "Borin Deepstone",
+   "x": 176,
+   "y": 595,
+   "cloak": "#5a5a6a",
+   "skin": "#e0b896",
+   "role": "King of the dwarves under Yuhold",
+   "where": "The Deepstone Hall, Hammerdeep",
+   "lines": [
+    "I am Borin Deepstone, king of Hammerdeep. I have never seen the sun and I hear it is very bright. Do not spoil it for me.",
+    "We keep the deep and Yuhold keeps the heights, and between us there is a stair and a great many polite letters.",
+    "A guest of the Forgewrights is a guest of my table. Bring an appetite. We bake loudly."
+   ],
+   "bio": "King of the dwarves under Yuhold. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Hammerdeep character, from the lore registry"
+  },
+  {
+   "id": "hildra_deepstone",
+   "name": "Hildra Deepstone",
+   "x": 212,
+   "y": 595,
+   "cloak": "#4a5a4a",
+   "skin": "#e4c4a0",
+   "role": "Keeper of the dwarven tunnels",
+   "where": "The Tunnel Keepers' Office, Hammerdeep",
+   "lines": [
+    "Hildra Deepstone. I know every passage under the seven kingdoms. Please do not ask me to draw them. The wall has enough.",
+    "A tunnel is just a conversation the rock agreed to have. I keep the minutes.",
+    "If you ever find a passage that is not on my map, tell me first. Then tell no one."
+   ],
+   "bio": "Keeper of the dwarven tunnels. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Hammerdeep character, from the lore registry"
+  },
+  {
+   "id": "durik_deepstone",
+   "name": "Durik Deepstone",
+   "x": 176,
+   "y": 607,
+   "cloak": "#7a3a2a",
+   "skin": "#d8a880",
+   "role": "Miner prince",
+   "where": "The Deepstone Forge, Hammerdeep",
+   "lines": [
+    "Durik Deepstone, miner prince. I can smell ore through stone. Right now I smell iron, a little copper, and somebody's lunch.",
+    "A pick should be an extension of your arm. Mine is an extension of my nose.",
+    "The forge runs off a magma vein. Do not lean on the wall. It is warmer than it looks."
+   ],
+   "bio": "Miner prince. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Hammerdeep character, from the lore registry"
+  },
+  {
+   "id": "torvin_deepstone",
+   "name": "Torvin Deepstone",
+   "x": 228,
+   "y": 632,
+   "cloak": "#4a4a5a",
+   "skin": "#d8b898",
+   "role": "Tunnel guard",
+   "where": "The deep gate, Hammerdeep",
+   "lines": [
+    "Torvin Deepstone. I have held the deep gate alone. It was not as dramatic as it sounds. Mostly I stood there.",
+    "Nothing has come up from below that I could not tell to leave. Politely, at first.",
+    "The mines below are not for visitors. The slag golem has opinions."
+   ],
+   "bio": "Tunnel guard. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Hammerdeep character, from the lore registry"
+  },
+  {
+   "id": "gilda_deepstone",
+   "name": "Gilda Deepstone",
+   "x": 200,
+   "y": 595,
+   "cloak": "#6a4a8a",
+   "skin": "#e8c8a8",
+   "role": "Gem cutter",
+   "where": "The Gem Cutters' Hall, Hammerdeep",
+   "lines": [
+    "Gilda Deepstone, gem cutter. I cut the stones in Thalassor's crown. Yes, that crown. No, you cannot try it on.",
+    "Every stone has a way it wants to break. The trick is to let it think it was its own idea.",
+    "If you have a rough stone, bring it. If you have a smooth one, I am concerned."
+   ],
+   "bio": "Gem cutter. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Hammerdeep character, from the lore registry"
+  },
+  {
+   "id": "ketta_deepstone",
+   "name": "Ketta Deepstone",
+   "x": 241,
+   "y": 607,
+   "cloak": "#b8783a",
+   "skin": "#e8c8a8",
+   "role": "Surface-curious princess",
+   "where": "The Deep Market, Hammerdeep",
+   "lines": [
+    "Ketta Deepstone. I trade with Yuhold's markets in secret. It is the worst kept secret in Hammerdeep, so please keep it.",
+    "Tell me about the sun. Is it truly the colour of a lamp? Is it truly as big as the stories?",
+    "Someday I will walk to the surface and stand in it. I will bring a very large hat."
+   ],
+   "bio": "Surface-curious princess. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Hammerdeep character, from the lore registry",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "kettaGlass"
+     ],
+     "atQuest": [
+      "ketta_sunlight",
+      1
+     ],
+     "has": {
+      "dune_glass": 3
+     },
+     "take": {
+      "dune_glass": 3
+     },
+     "set": [
+      "kettaGlass"
+     ],
+     "toast": "Ketta holds the glass to the light",
+     "log": "House {house} brought Ketta Deepstone dune glass to catch the sun",
+     "lines": [
+      "Three pieces. They are warm! Is that the sun? Inside the glass? It is like a very small, very polite fire. Thank you. I am keeping this forever."
+     ]
+    }
+   ],
+   "quest": "ketta_sunlight"
+  },
+  {
+   "id": "bolverk_stonefist",
+   "name": "Bolverk Stonefist",
+   "x": 188,
+   "y": 595,
+   "cloak": "#6a4a2a",
+   "skin": "#d8a880",
+   "role": "Head of the Thunder Anvil hammer guild",
+   "where": "The Thunder Anvil Hall, Hammerdeep",
+   "lines": [
+    "Bolverk Stonefist, the Thunder Anvil. My hammer rings like thunder when it lands. Everyone in the hall has stopped talking for it.",
+    "A hammer is a very honest weapon. It has only one opinion and it is the last one in the room.",
+    "Chris Ironvale of the Titans came to visit once. He carried a greatsword. I carried him out for dinner."
+   ],
+   "bio": "Head of the Thunder Anvil hammer guild. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Hammerdeep character, from the lore registry"
+  },
+  {
+   "id": "dagna_flintvein",
+   "name": "Dagna Flintvein",
+   "x": 202,
+   "y": 607,
+   "cloak": "#7a8a9a",
+   "skin": "#e0c0a0",
+   "role": "Dwarven lens grinder",
+   "where": "The Lens Works, Hammerdeep",
+   "lines": [
+    "Dagna Flintvein. I grind lenses for miners with poor sight. It is a quiet trade until someone breaks a pair.",
+    "Dark places need good eyes. Mine are very good. Do not hand me a map that says otherwise.",
+    "A lens is a promise that the world is a little closer than it looks."
+   ],
+   "bio": "Dwarven lens grinder. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Hammerdeep character, from the lore registry"
+  },
+  {
+   "id": "yrsa_flintbraid",
+   "name": "Yrsa Flintbraid",
+   "x": 189,
+   "y": 607,
+   "cloak": "#c8904a",
+   "skin": "#e8c8a0",
+   "role": "Retired dwarven baker",
+   "where": "Flintbraid's Oven, Hammerdeep",
+   "lines": [
+    "Yrsa Flintbraid, retired baker. I still bake at four in the morning out of spite. The oven warms itself off Yuhold's forges, which is cheating.",
+    "Never knead angry. Knead tired. Tired bread forgives.",
+    "Take a roll. It is warm, it is free, and it will cost you a story."
+   ],
+   "bio": "Retired dwarven baker. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Hammerdeep character, from the lore registry"
+  },
+  {
+   "id": "pavel_deepwell",
+   "name": "Pavel Deepwell",
+   "x": 215,
+   "y": 607,
+   "cloak": "#5a7a8a",
+   "skin": "#e0c0a0",
+   "role": "Dwarven ventilation engineer",
+   "where": "The Deep Air Hall, Hammerdeep",
+   "lines": [
+    "Pavel Deepwell. I design mine air systems for public benefit. Breathe in. Notice that? That is my entire career.",
+    "The deep stays breathable because somebody cares about the draught. Today it is me.",
+    "If you find a dead patch of air, tell me. Do not stand in it and be brave."
+   ],
+   "bio": "Dwarven ventilation engineer. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Hammerdeep character, from the lore registry",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "pavelPelts"
+     ],
+     "atQuest": [
+      "bad_air",
+      1
+     ],
+     "has": {
+      "ash_pelt": 6
+     },
+     "take": {
+      "ash_pelt": 6
+     },
+     "set": [
+      "pavelPelts"
+     ],
+     "toast": "Pavel stitches the filters",
+     "log": "House {house} brought Pavel Deepwell ash pelts for the air filters",
+     "lines": [
+      "Six pelts. Perfect. Soot-loving fur makes the best filter wool. I will line every vent on Gem Street. You have improved the air of an entire kingdom, and the air thanks you."
+     ]
+    }
+   ],
+   "quest": "bad_air"
+  },
+  {
+   "id": "rolf_emberstone",
+   "name": "Rolf Emberstone",
+   "x": 228,
+   "y": 607,
+   "cloak": "#8a4a3a",
+   "skin": "#d8b090",
+   "role": "Dwarven freeholder and tunnel vassal",
+   "where": "The Emberstone Stair House, Hammerdeep",
+   "lines": [
+    "Rolf Emberstone. I keep the public stairway and I pay for it with my own earnings. Do not thank me. Just wipe your boots.",
+    "A free stair is the best gift a city can give. Every step is a small yes.",
+    "I hold a small seat in the tunnels. It is mostly a very good chair."
+   ],
+   "bio": "Dwarven freeholder and tunnel vassal. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Hammerdeep character, from the lore registry"
+  },
+  {
+   "id": "marek_holtzen",
+   "name": "Marek Holtzen",
+   "x": 162,
+   "y": 523,
+   "cloak": "#7a6a4a",
+   "skin": "#e0b894",
+   "role": "Timber and stone broker",
+   "where": "Basalt Row, Yuhold",
+   "lines": [
+    "Marek Holtzen, timber and stone. I guarantee the origin of every load. If it came out of a mountain, I will tell you which one and how it felt about it.",
+    "The lots on Basalt Row are small, warm and honest. The floor stays warm all year, which saves on boots.",
+    "Own a lot, build a cottage, and I will sell you the stone. The stone is the only thing here I do not discount."
+   ],
+   "bio": "Timber and stone broker. Registry character. DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Hammerdeep character, from the lore registry"
   }
  ]
 }

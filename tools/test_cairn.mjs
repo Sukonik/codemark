@@ -31,7 +31,7 @@ for (const b of W.buildings.filter(b => b.y >= 50 && b.kind === 'shop')) assert.
 for (const p of G.D.land.plots) {
   const [x, y, w, h] = p.rect, pl = W.places.find(z => z.id === p.place), [x0, y0, x1, y1] = pl.rect;
   assert.ok(x >= x0 && x + w - 1 <= x1 && y >= y0 && y + h - 1 <= y1, p.id + ' inside ' + p.place);
-  for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) { assert.ok('.,:'.includes(tile(i, j)), `${p.id} tile ${i},${j}`); assert.ok(!blocked.has(j * W.width + i), p.id + ' not on a building'); }
+  for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) { assert.ok('.,:%'.includes(tile(i, j)), `${p.id} tile ${i},${j}`); assert.ok(!blocked.has(j * W.width + i), p.id + ' not on a building'); }
   const door = [x + Math.floor(w / 2), y + h]; assert.ok(p.unique || seen.has(door[1] * W.width + door[0]), p.id + ' door reachable');   // island plots are reached by boat
   for (const n of G.D.npcs.npcs) assert.ok(Math.hypot(n.x - door[0], n.y - door[1]) > 1.5, `${n.id} too close to the door of ${p.id}`);
   for (const o of G.D.land.plots) if (o !== p) assert.ok(x + w <= o.rect[0] || o.rect[0] + o.rect[2] <= x || y + h <= o.rect[1] || o.rect[1] + o.rect[3] <= y, `${p.id} overlaps ${o.id}`);
@@ -44,7 +44,7 @@ S = fresh(); const sign = G.plotSign(G.plotDef('ca_terrace'));
 assert.ok(sign[0].includes('Quarry Terrace') && sign[0].includes('Cairn')); assert.ok(sign.join(' ').includes('480 gold') && !/charter/i.test(sign.join(' ')), 'no charter needed to buy');
 standIn('ca_terrace'); S.gold = 999; G.buyPlot('ca_terrace'); assert.ok(G.plotSign(G.plotDef('ca_terrace')).join(' ').includes('Yours')); S = fresh();
 // signposts sit on open ground and not on buildings
-for (const p of G.D.land.plots) { const sx = p.rect[0], sy = p.rect[1] + p.rect[3]; assert.ok('.,:'.includes(tile(sx, sy)) && !blocked.has(sy * W.width + sx), p.id + ' sign tile is open'); }
+for (const p of G.D.land.plots) { const sx = p.rect[0], sy = p.rect[1] + p.rect[3]; assert.ok('.,:%'.includes(tile(sx, sy)) && !blocked.has(sy * W.width + sx), p.id + ' sign tile is open'); }
 
 // every town has somewhere to rest: Emberwell, Saltby and Cairn each have an inn, plus baths, dorm and cot
 const roomShops = Object.entries(G.D.biz.shops).filter(([, c]) => c.rooms);

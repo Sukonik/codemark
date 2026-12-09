@@ -1082,6 +1082,44 @@ for b in YH_BUILDINGS:
     crect(b["door"][0], b["door"][1], b["door"][0] + 1, 530 if b["y"] < 530 else 542, ":")   # a short path from each door down to its street
 buildings += YH_BUILDINGS
 YH_LAMPS = [[x, y] for y in (516, 524, 532, 540, 546) for x in (229, 234)] + [[x, 529] for x in (179, 191, 203, 215)] + [[x, 541] for x in (179, 193, 206, 219, 232, 245)]
+# v0.25.1 Hammerdeep (DRAFT): the dwarf kingdom under Yuhold. The map grows south by 70 rows (below the dungeon blocks, so nothing moves), and the stair road
+# from Yuhold's Cinder Bridge goes down through the Deep Gate. '%' is basalt floor, ':' streets, 'P' plazas, '~' the deep lake.
+for _ in range(70): g.append(["H"] * W)
+crect(231, 567, 232, 579, ":")                                  # the stair, from the Magma Fields down
+crect(151, 580, 249, 640, "%")                                  # the cavern floor
+crect(231, 580, 232, 626, ":")                                  # the Deep Avenue
+crect(162, 596, 247, 596, ":"); crect(162, 608, 247, 608, ":")  # the Anvil Street and the Gem Street
+crect(224, 582, 240, 592, "P")                                  # Deepstone Plaza
+crect(238, 616, 248, 628, "~")                                  # the deep lake
+HD = [150, 578, 250, 640]
+HD_BUILDINGS = [
+    {"id": "deepstone_hall", "name": "The Deepstone Hall", "kind": "hall", "look": "burrow", "x": 170, "y": 590, "w": 7, "h": 4, "roof": "#5a5a6a", "door": [173, 594],
+     "keeper": "Borin Deepstone", "lines": ["The dwarf king's hall is cut straight from the rock, with a throne of raw granite and a ceiling nobody has ever seen the top of.", "Borin Deepstone has never seen the sun, and he is very polite about it."]},
+    {"id": "thunder_anvil_hall", "name": "The Thunder Anvil Hall", "kind": "hall", "look": "ropeloft", "x": 182, "y": 590, "w": 7, "h": 4, "roof": "#6a4a2a", "door": [185, 594],
+     "keeper": "Bolverk Stonefist", "lines": ["A hammer guild's hall. The doors are struck, not opened, and the whole building rings like thunder when someone lands one.", "Bolverk Stonefist heads the hammer guild. His hammer rings like thunder when it lands."]},
+    {"id": "gem_cutters_hall", "name": "The Gem Cutters' Hall", "kind": "hall", "look": "slipway", "x": 194, "y": 590, "w": 7, "h": 4, "roof": "#6a4a8a", "door": [197, 594],
+     "keeper": "Gilda Deepstone", "lines": ["A bright hall that sparkles through every window, with a long bench of tiny saws and a bowl of rejected rubies.", "Gilda Deepstone cut the stones in Thalassor's crown."]},
+    {"id": "tunnel_keepers", "name": "The Tunnel Keepers' Office", "kind": "hall", "look": "dockshed", "x": 206, "y": 590, "w": 7, "h": 4, "roof": "#4a5a4a", "door": [209, 594],
+     "keeper": "Hildra Deepstone", "lines": ["A map room of chalk lines and rolled charts. Every passage under the seven kingdoms is on the wall, and some are crossed out in a hurry.", "Hildra Deepstone keeps every dwarven tunnel. She knows more passages than anyone should."]},
+    {"id": "hd_forge", "name": "The Deepstone Forge", "kind": "blacksmith", "x": 170, "y": 602, "w": 6, "h": 4, "roof": "#7a3a2a", "door": [173, 606],
+     "keeper": "Durik Deepstone", "lines": ["A forge fed from a vein of magma that comes up through the floor. The miner prince can smell ore through stone and he has the sniffles to prove it.", "Durik Deepstone sells dwarven steel and tells you which ore it came from."]},
+    {"id": "flintbraid_oven", "name": "Flintbraid's Oven", "kind": "hall", "look": "dockshed", "x": 183, "y": 602, "w": 7, "h": 4, "roof": "#c8904a", "door": [186, 606],
+     "keeper": "Yrsa Flintbraid", "lines": ["A bakery with a stone oven that never needs wood. The residual forge heat from the street above rises right through the floor.", "Yrsa Flintbraid is a retired dwarven baker. She still bakes at four in the morning out of spite."]},
+    {"id": "lens_works", "name": "The Lens Works", "kind": "hall", "look": "ropeloft", "x": 196, "y": 602, "w": 7, "h": 4, "roof": "#7a8a9a", "door": [199, 606],
+     "keeper": "Dagna Flintvein", "lines": ["A workshop of ground glass and brass frames, with a wall of eye charts for people who work in the dark.", "Dagna Flintvein grinds lenses for miners with poor sight."]},
+    {"id": "deep_air_hall", "name": "The Deep Air Hall", "kind": "hall", "look": "burrow", "x": 209, "y": 602, "w": 7, "h": 4, "roof": "#5a7a8a", "door": [212, 606],
+     "keeper": "Pavel Deepwell", "lines": ["A hall of bellows, pipes and little paper streamers that flutter to show where the air is going. It hums.", "Pavel Deepwell designs mine air systems for public benefit. He does it for free and takes tea as thanks."]},
+    {"id": "emberstone_stair", "name": "The Emberstone Stair House", "kind": "hall", "look": "leanto", "x": 222, "y": 602, "w": 7, "h": 4, "roof": "#8a4a3a", "door": [225, 606],
+     "keeper": "Rolf Emberstone", "lines": ["A tidy house at the foot of a public stairway the freeholder pays for himself. The handrail is polished from use.", "Rolf Emberstone keeps the stair free for everyone and takes no credit. He takes tea."]},
+    {"id": "hd_market", "name": "The Deep Market", "kind": "shop", "look": "ropeloft", "x": 235, "y": 602, "w": 7, "h": 4, "roof": "#9a7a3a", "door": [238, 606],
+     "keeper": "Ketta Deepstone", "lines": ["A covered market lit by glowing moss. Half the stalls sell what came up from the surface in secret, and nobody mentions it.", "Ketta Deepstone trades with Yuhold's markets in secret, and she is very curious about sunlight."]},
+]
+for b in HD_BUILDINGS:
+    crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, "%")
+    crect(b["door"][0], b["door"][1], b["door"][0] + 1, 596 if b["y"] < 596 else 608, ":")
+buildings += HD_BUILDINGS
+HD_LAMPS = [[x, y] for y in (584, 592, 600, 612, 620) for x in (229, 234)] + [[x, 595] for x in (179, 191, 203, 215)] + [[x, 607] for x in (180, 193, 206, 219, 232, 245)]
+
 FAR_ISLANDS = [   # id, name, cx, cy, rx, ry, seed, trees
     ("isla_tortuga", "Isla Tortuga", 214, 16, 8, 5, 41, 4), ("cayo_hueso", "Cayo Hueso", 238, 30, 8, 5, 42, 4), ("isla_calavera", "Isla Calavera", 250, 62, 8, 5, 43, 3),
     ("cayo_perla", "Cayo Perla", 222, 48, 4, 3, 44, 2), ("isla_ron", "Isla Ron", 240, 84, 4, 3, 45, 2), ("roca_negra", "Roca Negra", 212, 78, 4, 3, 46, 1),
@@ -1115,6 +1153,7 @@ world = {
               {"id": "lyceria_gate", "name": "The Lyceria Gate", "rect": [104, OR[3], 105, OR[3]], "back": [104, OR[3] - 2], "flag": "lyceriaOpen", "msg": "Lyceria's gate is shut. Captain Kofi Mensah, just this side of it, wants proof you help people: free someone first."},
               {"id": "foxhollow_gate", "name": "The Foxhollow Pass", "rect": [55, 430, 59, 431], "back": [62, 430], "flag": "foxhollowOpen", "msg": "The pass to Foxhollow is shut tight. Gatekeeper Rue Tamsin, just this side of it, only opens it for friends of Hawkfall or the Quiet Knives."},
               {"id": "reach_gate", "name": "The East Gate", "rect": [140, 470, 140, 471], "back": [135, 470], "flag": "reachOpen", "msg": "The East Gate is barred and the road beyond is white with heat. Gate sentry Samira Vale, just inside, decides who goes out into the Barren Reach."},
+              {"id": "hammerdeep_gate", "name": "The Deep Gate", "rect": [231, 576, 232, 576], "back": [231, 571], "flag": "hammerdeepOpen", "msg": "A great round door of iron stands shut at the foot of the stair. Forge Warden Yuna Ishikawa, just above it, will open it for friends of the Forgewrights."},
               {"id": "yuhold_gate", "name": "The South Gate", "rect": [231, 509, 232, 509], "back": [231, 505], "flag": "yuholdOpen", "msg": "A forge-warden's gate in the Reach's southern rock. Warm air rolls up the stair. Forge Warden Ragnar Holt, just this side of it, decides who goes down to Yuhold."},
               {"id": "voltgard_gate", "name": "The Voltgard Ward Gate", "rect": [104, 446, 105, 446], "back": [104, 440], "flag": "voltgardOpen", "msg": "The Ward Gate hums shut. Warden Ilse Werner, just this side of it, runs a ward check on every visitor before she lets them into the bright city."},
               {"id": "velvet_gate", "name": "The Velvet Door", "rect": [132, 483, 133, 483], "back": [132, 486], "flag": "kesslerInvite", "msg": "A footman in plum livery blocks the door of the walled yard. 'Invitation only, I'm afraid.' Somebody in Voltgard hands out the codeword, if they like your manners."},
@@ -1149,6 +1188,7 @@ world = {
         {"id": "voltgard", "name": "Voltgard", "rect": VG},
         {"id": "barren_reach", "name": "The Barren Reach", "rect": BR, "wildRects": [[146, 476, 256, 506]]},
         {"id": "yuhold", "name": "Yuhold", "rect": YH},
+        {"id": "hammerdeep", "name": "Hammerdeep", "rect": HD},
         {"id": "hawkfall", "name": "Hawkfall", "rect": HF},
         {"id": "foxhollow", "name": "Foxhollow", "rect": FH},             # before dustwind_plain               # before sunscar_ridge: placeOfTile returns the first match
         {"id": "teahaven", "name": "Teahaven", "rect": [38, -32, 63, -15]},
@@ -1191,7 +1231,7 @@ world = {
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *HD_LAMPS],
     "fauna": FAUNA + OR_FAUNA + LY_FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 55, 31], "max": 7},
@@ -1302,6 +1342,12 @@ world["spawns"] += [{"enemy": e, "rect": r, "max": n, "near": 700, **({"roam": r
     ("snow_leopard", _RE, 2, 10, [20, 8], 0), ("saiga_antelope", _RB, 3, 0, [6, 17], 0), ("bone_vulture", _RB, 2, 0, [8, 17], 0),
     ("dune_viper", _RB, 3, 0, [17, 7], 0), ("shadow_cat", _RB, 3, 0, [19, 5], 0), ("argali_ram", _RS, 2, 0, _DAY, 0),
     ("sand_jerboa", _RB, 3, 0, [20, 5], 0), ("sand_stalker", _RB, 2, 0, [17, 6], 0)]]
+# ---- v0.25.1 Magma mobs: the Magma Fields south of Yuhold's bridge and the deep mines under Hammerdeep (the streets stay quiet by distance, not by rule)
+_MF, _DM = [168, 553, 228, 572], [152, 630, 228, 640]
+world["spawns"] += [{"enemy": e, "rect": r, "max": n, "near": 700, **({"roam": ro} if ro else {}), **({"hours": h} if h else {}), **({"respawnMin": rm} if rm else {})} for (e, r, n, ro, h, rm) in [
+    ("cinder_wyrm", _MF, 1, 6, None, 300), ("slag_golem", _DM, 1, 4, None, 300),
+    ("magma_hound", _MF, 2, 10, [18, 6], 0), ("basalt_bear", _DM, 2, 0, None, 0), ("ember_ram", _MF, 2, 0, [6, 18], 0),
+    ("magma_snake", _MF, 3, 0, None, 0), ("ember_goat", _MF, 3, 0, None, 0), ("ash_weasel", _DM, 3, 0, None, 0), ("magma_snake", _DM, 2, 0, None, 0)]]
 world["rows"] = ["".join(r) for r in g]
 world["north"]["rows"] = ["".join(r) for r in north]
 world["treeChars"] = {c: [t, gr] for (t, gr), c in _chmap.items()}

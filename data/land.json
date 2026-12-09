@@ -631,6 +631,67 @@
    "price": 4500,
    "seller": "Viktor Kessler",
    "blurb": "A broad lot at the south end of the bright city, with room for a manor, a courtyard and a very long dining table. Viktor Kessler signs the deed."
+  },
+  {
+   "id": "yh_basalt_row_a",
+   "name": "Basalt Row Lot A",
+   "place": "yuhold",
+   "rect": [
+    153,
+    516,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 520,
+   "seller": "Marek Holtzen",
+   "blurb": "A small lot on warm basalt at the west end of Yuhold, steps from the Cobra hall. Marek Holtzen guarantees the origin of every stone."
+  },
+  {
+   "id": "yh_basalt_row_b",
+   "name": "Basalt Row Lot B",
+   "place": "yuhold",
+   "rect": [
+    153,
+    522,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 520,
+   "seller": "Marek Holtzen",
+   "blurb": "A twin to Lot A, one street down. The floor is warm all year."
+  },
+  {
+   "id": "yh_forge_terrace",
+   "name": "Forge Terrace",
+   "place": "yuhold",
+   "rect": [
+    156,
+    544,
+    6,
+    3
+   ],
+   "size": "medium",
+   "price": 1500,
+   "seller": "Aren Brannoch",
+   "blurb": "A terrace above the magma river, with the glow in every window. House Brannoch sells it to anyone who pays smiths fairly."
+  },
+  {
+   "id": "yh_sea_castle",
+   "name": "The Abandoned Sea Castle",
+   "place": "yuhold",
+   "rect": [
+    153,
+    555,
+    10,
+    6
+   ],
+   "size": "castle",
+   "price": 9000,
+   "seller": "Mei Yun",
+   "damaged": true,
+   "blurb": "Mei Yun designed it, the sea took its harbor and nobody has lived in it since. A very good staircase, and a view over the Magma Fields instead of the water. Restoration, not new building."
   }
  ],
  "blueprints": [
@@ -1332,6 +1393,128 @@
    "gives": {
     "wine": 1
    }
+  },
+  {
+   "id": "basalt_cottage",
+   "name": "Basalt Cottage",
+   "sizes": [
+    "small",
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#4a4048",
+   "blurb": "A low cottage of warm black stone. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Foundation",
+     "needs": {
+      "stone": 6,
+      "logs": 2
+     },
+     "xp": 30,
+     "minutes": 90
+    },
+    {
+     "name": "Walls",
+     "needs": {
+      "stone": 8,
+      "plank": 4
+     },
+     "xp": 45,
+     "minutes": 120
+    },
+    {
+     "name": "Roof",
+     "needs": {
+      "plank": 6,
+      "ore": 2
+     },
+     "xp": 60,
+     "minutes": 120
+    }
+   ]
+  },
+  {
+   "id": "forge_lodge",
+   "name": "Forge Lodge",
+   "sizes": [
+    "medium"
+   ],
+   "level": 2,
+   "roof": "#a8402a",
+   "blurb": "A lodge with its own small forge fire, heated by the street. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Foundation",
+     "needs": {
+      "stone": 10,
+      "ore": 4
+     },
+     "xp": 50,
+     "minutes": 120
+    },
+    {
+     "name": "Hall",
+     "needs": {
+      "stone": 10,
+      "plank": 8
+     },
+     "xp": 80,
+     "minutes": 150
+    },
+    {
+     "name": "Forge and roof",
+     "needs": {
+      "ore": 8,
+      "plank": 8,
+      "dune_glass": 2
+     },
+     "xp": 110,
+     "minutes": 180
+    }
+   ]
+  },
+  {
+   "id": "sea_castle_restore",
+   "name": "Sea Castle",
+   "sizes": [
+    "castle"
+   ],
+   "level": 2,
+   "roof": "#5a6a8a",
+   "restore": true,
+   "castle": true,
+   "blurb": "Restore the Abandoned Sea Castle: clear the harbor rubble, shore up the towers and raise a new roof. Rest and sleep here, and shelter people you have rescued. A Horse Stable and a kennel stand on the grounds.",
+   "stages": [
+    {
+     "name": "Clear the rubble",
+     "needs": {
+      "logs": 6,
+      "stone": 8
+     },
+     "xp": 60,
+     "minutes": 150
+    },
+    {
+     "name": "Shore up the towers",
+     "needs": {
+      "stone": 24,
+      "plank": 10
+     },
+     "xp": 110,
+     "minutes": 210
+    },
+    {
+     "name": "New roof and gate",
+     "needs": {
+      "plank": 16,
+      "stone": 14,
+      "ore": 8
+     },
+     "xp": 150,
+     "minutes": 240
+    }
+   ]
   }
  ],
  "planned": [
