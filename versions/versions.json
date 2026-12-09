@@ -4,7 +4,7 @@
    "version": "v0.25.3.2",
    "name": "Compass Navigation",
    "date": "2026-12-09",
-   "commit": "pending",
+   "commit": "c9e4185",
    "summary": "The Quest Compass now remembers what you track, plans a walkable route, and tells you what to do when you arrive.",
    "highlights": [
     "Your tracked objective, your personal waypoint and the arrow setting are saved with your game",
