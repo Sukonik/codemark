@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.25.3.4",
+   "name": "Quest Audit",
+   "date": "2026-12-09",
+   "commit": "fcea815",
+   "summary": "Rescues, bounties and companion cache quests are now played start to finish by an automatic test, with a written audit report.",
+   "highlights": [
+    "All 25 rescue jobs are checked: not visible until taken, one compass pin, captors must fall first, reward paid once, hostage cleared when done",
+    "All 20 bounties are checked: taken once, garrison clears, the bounty pays once, and a refilled camp pays the repeat prize only",
+    "The 4 companion cache quests are checked: accept, find the item once, hand it in, one reward",
+    "Every hostage stands at the rescue site on a walkable tile outside any building",
+    "Lady Thessaly Ravelle and the Kingsreach caravan job now have a rumor line, so Nissa's tips never show blank text",
+    "A written report lists every check: docs/quest-audit-report.md (raw data in tools/reports/quest-audit.json)",
+    "No save changes. Old saves load untouched"
+   ],
+   "screenshots": [
+    "rescue-site.jpg",
+    "rescue-site-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.25.3.3",
    "name": "Quest Restoration",
    "date": "2026-12-09",

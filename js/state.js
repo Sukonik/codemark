@@ -1476,7 +1476,7 @@ export function claimMilestone() {
   const w = m.weapon ? giveWeapon(m.weapon, 'quest') : null; logEvent(`Nissa's thanks: ${m.gold || 0} gold${w?.w ? ' and the ' + w.w.name : ''}`); emit('gold'); autosave(); return { ...m, weaponName: w?.w?.name || '' };
 }
 export function nissaTip() {   // the next job nobody has taken yet, and where she heard of it
-  const r = (D.rescues?.rescues || []).find(x => !S.rescues[x.id]); return r ? { id: r.id, text: r.rumor, where: TL().tipPlaces?.[r.source] || 'around' } : null;
+  const r = (D.rescues?.rescues || []).find(x => !S.rescues[x.id]); return r ? { id: r.id, text: r.rumor || r.brief, where: TL().tipPlaces?.[r.source] || 'around' } : null;
 }
 // ---- v0.16.3: Nissa's dream, the Silver Mansion ----
 export const MN = () => TL().mansion || {};

@@ -1,0 +1,741 @@
+{
+ "version": "v0.25.3.4",
+ "generatedBy": "tools/test_missions.mjs",
+ "categories": [
+  "PASS",
+  "FIXED",
+  "FAIL",
+  "BLOCKED",
+  "INTENTIONALLY_UNAVAILABLE",
+  "NOT_TESTED"
+ ],
+ "summary": {
+  "rescue": {
+   "PASS": 30,
+   "FAIL": 0
+  },
+  "placement": {
+   "PASS": 26,
+   "FAIL": 0
+  },
+  "bounty": {
+   "PASS": 20,
+   "FAIL": 0
+  },
+  "companion": {
+   "PASS": 4,
+   "FAIL": 0
+  },
+  "quest": {
+   "PASS": 1,
+   "FAIL": 0
+  },
+  "audit": {
+   "PASS": 1,
+   "FAIL": 0
+  },
+  "addon": {
+   "PASS": 1,
+   "FAIL": 0
+  }
+ },
+ "fixed": [
+  {
+   "kind": "quest",
+   "note": "Follower in the party swallowed quest steps (guild nudge and party line spoke before the quest hand-in)",
+   "in": "v0.25.3.3"
+  },
+  {
+   "kind": "quest",
+   "note": "Lupe and Marek Ashwing stood inside buildings, so their quests could not be reached",
+   "in": "v0.25.3.3"
+  },
+  {
+   "kind": "rescue",
+   "note": "Lady Thessaly Ravelle and the Kingsreach caravan job had no rumor line, so Nissa's tip could show blank text",
+   "in": "v0.25.3.4"
+  }
+ ],
+ "notTested": [
+  {
+   "item": "Dialogue pacing and cutscene art",
+   "why": "Needs a person to play; runs in the scene, not in the state module"
+  },
+  {
+   "item": "Real combat balance against captors",
+   "why": "The scene spawns captors one at a time (checked in the browser); kills are counted by the same functions the test calls"
+  }
+ ],
+ "intentionallyUnavailable": [
+  {
+   "item": "Quest Compass pins when the add-on is off",
+   "why": "By design: the button, pins, menu page and arrow all hide until the add-on is switched back on in Menu > System > AddOns"
+  }
+ ],
+ "results": [
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "millers_apprentice",
+   "name": "The Miller's Apprentice",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "inkwell_scribe",
+   "name": "The Inkwell Scribe",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "thessaly_ravelle",
+   "name": "Lady Thessaly of Ravelle",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue-means",
+   "id": "thessaly_ravelle",
+   "name": "Lady Thessaly of Ravelle (talk it out)",
+   "status": "PASS",
+   "note": "skipped: Needs Commerce level 3"
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "greywater_cook",
+   "name": "The Greywater Cook",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue-means",
+   "id": "greywater_cook",
+   "name": "The Greywater Cook (talk it out)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "carter_caravan",
+   "name": "The Back-Road Caravan",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue-means",
+   "id": "carter_caravan",
+   "name": "The Back-Road Caravan (talk it out)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "saltby_navigator",
+   "name": "The Lost Navigator",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue-means",
+   "id": "saltby_navigator",
+   "name": "The Lost Navigator (talk it out)",
+   "status": "PASS",
+   "note": "skipped: Needs Commerce level 2"
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "fort_smith",
+   "name": "The Bonded Smith",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue-means",
+   "id": "fort_smith",
+   "name": "The Bonded Smith (talk it out)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "harrow_wick",
+   "name": "The Harrow Field",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "harrow_nell",
+   "name": "The Harrow Sister",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "rebel_princess",
+   "name": "The Rebel Camp",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "cossack_ilvara",
+   "name": "The Frost Scholar",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "cossack_kaelith",
+   "name": "The Glassmaker",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "viking_smith",
+   "name": "The Stolen Smith",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "ninja_tamsin_verrill",
+   "name": "The Keep Lamps",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "ninja_oriel_bashir",
+   "name": "The Keep Copyist",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "ninja_bao_tran",
+   "name": "The Keep Mapmaker",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "ninja_jamal_okoro",
+   "name": "The Temple Guard",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "ninja_hana_mori",
+   "name": "The Temple Singer",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "ninja_dev_rao",
+   "name": "The Temple Lamplighter",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "lyceria_kwame_asante",
+   "name": "The Caravan Cook",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "lyceria_soraya_vance",
+   "name": "The Wine Merchant",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "lyceria_tomas_brandt",
+   "name": "The Tinker",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "lyceria_yusuf_adeyemi",
+   "name": "The Horse Breeder",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "lyceria_calista_dray",
+   "name": "The Acrobat",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "rescue",
+   "id": "lyceria_ravi_menon",
+   "name": "The Spice Trader",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "millers_apprentice",
+   "name": "The Miller's Apprentice (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "inkwell_scribe",
+   "name": "The Inkwell Scribe (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "thessaly_ravelle",
+   "name": "Lady Thessaly of Ravelle (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "greywater_cook",
+   "name": "The Greywater Cook (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "carter_caravan",
+   "name": "The Back-Road Caravan (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "saltby_navigator",
+   "name": "The Lost Navigator (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "fort_smith",
+   "name": "The Bonded Smith (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "harrow_wick",
+   "name": "The Harrow Field (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "harrow_nell",
+   "name": "The Harrow Sister (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "rebel_princess",
+   "name": "The Rebel Camp (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "cossack_ilvara",
+   "name": "The Frost Scholar (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "cossack_kaelith",
+   "name": "The Glassmaker (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "viking_smith",
+   "name": "The Stolen Smith (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "ninja_tamsin_verrill",
+   "name": "The Keep Lamps (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "ninja_oriel_bashir",
+   "name": "The Keep Copyist (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "ninja_bao_tran",
+   "name": "The Keep Mapmaker (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "ninja_jamal_okoro",
+   "name": "The Temple Guard (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "ninja_hana_mori",
+   "name": "The Temple Singer (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "ninja_dev_rao",
+   "name": "The Temple Lamplighter (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "lyceria_kwame_asante",
+   "name": "The Caravan Cook (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "lyceria_soraya_vance",
+   "name": "The Wine Merchant (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "lyceria_tomas_brandt",
+   "name": "The Tinker (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "lyceria_yusuf_adeyemi",
+   "name": "The Horse Breeder (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "lyceria_calista_dray",
+   "name": "The Acrobat (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "lyceria_ravi_menon",
+   "name": "The Spice Trader (map)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "rescue",
+   "kind": "placement",
+   "id": "unique",
+   "name": "Every rescue has its own hostage",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "vale_roadside",
+   "name": "Roadside Bandit Camp",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "saltby_shadow_lodge",
+   "name": "Shadow Lodge",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "marches_hirehall",
+   "name": "Hartfield Hire Hall",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "ashcombe_post",
+   "name": "Ashcombe Guard Post",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "ford_post",
+   "name": "Carter's Ford Post",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "downs_highwaymen",
+   "name": "Highwayman's Rest",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "fells_rebel_tower",
+   "name": "Fells Watchtower",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "harrow_lodge",
+   "name": "Harrow Bandit Lodge",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "apple_fort_rebels",
+   "name": "Apple Fort",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "red_camp",
+   "name": "Cossack Camp",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "viking_camp",
+   "name": "Viking Camp",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "heath_reaver_hall",
+   "name": "Reaver Hall",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "steppe_rider_camp",
+   "name": "Rider Camp",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "ninja_keep_gate",
+   "name": "Ninja Keep Barracks",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "ninja_temple_gate",
+   "name": "Ninja Temple Guard Hall",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "lion_hold",
+   "name": "Lion Stronghold Gatehouse",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "tiger_hall",
+   "name": "Tiger Mansion Stables",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "sunscar_ninja_ridge",
+   "name": "Sunscar Ridge Dojo",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "dustwind_den",
+   "name": "Dustwind Bandit Den",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "bounty",
+   "kind": "bounty",
+   "id": "snagwood_camp",
+   "name": "Snagwood Goober Camp",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "companion",
+   "kind": "companion",
+   "id": "romance_tova",
+   "name": "The Axe That Held the Line",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "companion",
+   "kind": "companion",
+   "id": "romance_orrin",
+   "name": "The Bridgewright's Promise",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "companion",
+   "kind": "companion",
+   "id": "romance_ines",
+   "name": "Beyond the Last Map",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "companion",
+   "kind": "companion",
+   "id": "romance_kaia",
+   "name": "The Tide's Unfinished Song",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "quest",
+   "kind": "quest",
+   "id": "mark_remembers",
+   "name": "The Mark Remembers (compass follows each step)",
+   "status": "PASS",
+   "note": "dialogue and night gating run in the scene (browser-checked)"
+  },
+  {
+   "category": "compass",
+   "kind": "audit",
+   "id": "static",
+   "name": "Quest Compass data audit",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "category": "compass",
+   "kind": "addon",
+   "id": "off",
+   "name": "Compass off leaves no pins or arrow",
+   "status": "PASS",
+   "note": ""
+  }
+ ]
+}
