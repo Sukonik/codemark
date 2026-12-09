@@ -1360,6 +1360,121 @@
    "value": 11,
    "color": "#8a8084",
    "blurb": "A soft grey pelt, a little sooty."
+  },
+  {
+   "id": "rough_amethyst",
+   "name": "Rough amethyst",
+   "value": 30,
+   "color": "#b078f0",
+   "icon": "gem",
+   "blurb": "A dull lump of amethyst in its rock coat. Gilda Deepstone says it is still thinking about what to be."
+  },
+  {
+   "id": "cut_amethyst",
+   "name": "Cut amethyst",
+   "value": 78,
+   "color": "#b078f0",
+   "icon": "gem",
+   "blurb": "A amethyst cut true. It throws the lamplight back with interest."
+  },
+  {
+   "id": "rough_emerald",
+   "name": "Rough emerald",
+   "value": 55,
+   "color": "#3ac88a",
+   "icon": "gem",
+   "blurb": "A dull lump of emerald in its rock coat. Gilda Deepstone says it is still thinking about what to be."
+  },
+  {
+   "id": "cut_emerald",
+   "name": "Cut emerald",
+   "value": 143,
+   "color": "#3ac88a",
+   "icon": "gem",
+   "blurb": "A emerald cut true. It throws the lamplight back with interest."
+  },
+  {
+   "id": "rough_sapphire",
+   "name": "Rough sapphire",
+   "value": 80,
+   "color": "#3a78e0",
+   "icon": "gem",
+   "blurb": "A dull lump of sapphire in its rock coat. Gilda Deepstone says it is still thinking about what to be."
+  },
+  {
+   "id": "cut_sapphire",
+   "name": "Cut sapphire",
+   "value": 208,
+   "color": "#3a78e0",
+   "icon": "gem",
+   "blurb": "A sapphire cut true. It throws the lamplight back with interest."
+  },
+  {
+   "id": "rough_ruby",
+   "name": "Rough ruby",
+   "value": 120,
+   "color": "#e03a4a",
+   "icon": "gem",
+   "blurb": "A dull lump of ruby in its rock coat. Gilda Deepstone says it is still thinking about what to be."
+  },
+  {
+   "id": "cut_ruby",
+   "name": "Cut ruby",
+   "value": 312,
+   "color": "#e03a4a",
+   "icon": "gem",
+   "blurb": "A ruby cut true. It throws the lamplight back with interest."
+  },
+  {
+   "id": "rough_diamond",
+   "name": "Rough diamond",
+   "value": 200,
+   "color": "#e8f4ff",
+   "icon": "gem",
+   "blurb": "A dull lump of diamond in its rock coat. Gilda Deepstone says it is still thinking about what to be."
+  },
+  {
+   "id": "cut_diamond",
+   "name": "Cut diamond",
+   "value": 520,
+   "color": "#e8f4ff",
+   "icon": "gem",
+   "blurb": "A diamond cut true. It throws the lamplight back with interest."
+  },
+  {
+   "id": "blind_cavefish",
+   "name": "Blind cavefish",
+   "value": 14,
+   "color": "#d8d0c8",
+   "blurb": "A pale fish with no eyes and no worries."
+  },
+  {
+   "id": "glow_eel",
+   "name": "Glow eel",
+   "value": 30,
+   "color": "#7fe0c8",
+   "blurb": "An eel that lights up like a lantern when it is annoyed."
+  },
+  {
+   "id": "pale_perch",
+   "name": "Pale perch",
+   "value": 22,
+   "color": "#e8e0f0",
+   "blurb": "A ghost-white perch that tastes of cold stone and clean water."
+  },
+  {
+   "id": "moonscale_carp",
+   "name": "Moonscale carp",
+   "value": 90,
+   "color": "#a8c8f0",
+   "blurb": "A rare carp whose scales shine like little moons. Gem cutters pay well for them."
+  },
+  {
+   "id": "cave_bait",
+   "name": "Cave bait",
+   "value": 4,
+   "color": "#8a7a5a",
+   "blurb": "Sour mushroom paste. Cave fish love it, and so do the cave mice."
   }
  ],
  "fishing": {
@@ -1381,7 +1496,34 @@
     "item": "old_boot",
     "w": 10
    }
-  ]
+  ],
+  "places": {
+   "hammerdeep": [
+    {
+     "item": "blind_cavefish",
+     "w": 50
+    },
+    {
+     "item": "pale_perch",
+     "w": 30,
+     "minLevel": 2
+    },
+    {
+     "item": "glow_eel",
+     "w": 14,
+     "minLevel": 4
+    },
+    {
+     "item": "moonscale_carp",
+     "w": 4,
+     "minLevel": 6
+    },
+    {
+     "item": "old_boot",
+     "w": 6
+    }
+   ]
+  }
  },
  "resources": {
   "T": {
@@ -1487,6 +1629,30 @@
    "xp": 10,
    "respawn": 40,
    "chance": 0.65
+  },
+  "Q": {
+   "id": "rock",
+   "label": "Mine",
+   "skill": "mining",
+   "item": "ore",
+   "xp": 16,
+   "respawn": 70,
+   "chance": 0.45,
+   "bonus": [
+    {
+     "place": "hammerdeep",
+     "item": [
+      "rough_amethyst",
+      "rough_amethyst",
+      "rough_emerald",
+      "rough_emerald",
+      "rough_sapphire",
+      "rough_ruby",
+      "rough_diamond"
+     ],
+     "chance": 0.3
+    }
+   ]
   }
  },
  "enemies": {

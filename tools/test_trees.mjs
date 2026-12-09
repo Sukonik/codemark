@@ -27,7 +27,7 @@ assert.ok(inP('barren_reach', 'joshua_tree') + inP('barren_reach', 'quiver_tree'
 assert.ok(inP('isla_brisa', 'coconut_palm') > 0, 'Brisa has palms');
 assert.ok(inP('teahaven', 'cherry_blossom') > 0, 'Teahaven has sakura');
 assert.ok(inP('western_fells', 'dwarf_birch') > 0, 'the fells have birch');
-assert.equal(W.rows.length, 652);
+assert.equal(W.rows.length, 676);
 // old saves and the water items
 S.inv = { coconuts: 2 }; assert.equal(G.item('coconuts').use.water, 30); assert.equal(G.item('baobab_pulp').use.water, 40);
 const old = G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] }); G.setState(G.migrate(JSON.parse(JSON.stringify(old)))); assert.ok(G.S.inv);

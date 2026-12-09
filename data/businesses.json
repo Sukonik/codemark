@@ -2903,19 +2903,24 @@
    "keeper": "Ketta Deepstone",
    "greeting": "Moss-lit prices, and a little bit of secret trade. What came up from the surface today?",
    "buys": [
-    "ore",
-    "stone",
-    "logs",
-    "dune_glass",
-    "glass_beads",
-    "cinder_scale",
-    "slag_heart",
-    "ember_fang",
+    "ash_pelt",
     "basalt_claw",
-    "ember_horn",
-    "magma_scale",
+    "cinder_scale",
+    "cut_amethyst",
+    "cut_diamond",
+    "cut_emerald",
+    "cut_ruby",
+    "cut_sapphire",
+    "dune_glass",
+    "ember_fang",
     "ember_hair",
-    "ash_pelt"
+    "ember_horn",
+    "glass_beads",
+    "logs",
+    "magma_scale",
+    "ore",
+    "slag_heart",
+    "stone"
    ],
    "sells": [
     {
@@ -3085,6 +3090,70 @@
      "price": 17,
      "give": {
       "berry_jam": 1
+     }
+    }
+   ]
+  },
+  "gem_cutters_hall": {
+   "keeper": "Gilda Deepstone",
+   "greeting": "Rough stone on the bench, a clean saw in your hand, and nobody talks until the cut is done.",
+   "buys": [
+    "rough_amethyst",
+    "cut_amethyst",
+    "rough_emerald",
+    "cut_emerald",
+    "rough_sapphire",
+    "cut_sapphire",
+    "rough_ruby",
+    "cut_ruby",
+    "rough_diamond",
+    "cut_diamond"
+   ],
+   "sells": [
+    {
+     "id": "buy_rough_amethyst",
+     "name": "Rough amethyst",
+     "price": 38,
+     "give": {
+      "rough_amethyst": 1
+     }
+    },
+    {
+     "id": "buy_rough_emerald",
+     "name": "Rough emerald",
+     "price": 70,
+     "give": {
+      "rough_emerald": 1
+     }
+    }
+   ]
+  },
+  "deep_lake_dock": {
+   "keeper": "Rolf Emberstone",
+   "greeting": "Rods for lending, bait for selling, and a pier that has never once been rushed.",
+   "buys": [
+    "blind_cavefish",
+    "pale_perch",
+    "glow_eel",
+    "moonscale_carp",
+    "mackerel",
+    "snapper"
+   ],
+   "sells": [
+    {
+     "id": "buy_cave_bait",
+     "name": "Cave bait",
+     "price": 6,
+     "give": {
+      "cave_bait": 1
+     }
+    },
+    {
+     "id": "buy_fishing_rod",
+     "name": "Fishing rod",
+     "price": 40,
+     "give": {
+      "fishing_rod": 1
      }
     }
    ]

@@ -960,6 +960,114 @@
     "hint": "Peri Vel'Shara's rescue gift"
    },
    "blurb": "A unique rescue gift from Peri Vel'Shara. It keeps the breath easy and the heart light. DRAFT."
+  },
+  {
+   "id": "amethyst_pendant",
+   "name": "Amethyst Pendant",
+   "slot": "neck",
+   "tier": "epic",
+   "color": "#b078f0",
+   "defense": 2,
+   "stat": {
+    "maxHp": 8
+   },
+   "crafted": true,
+   "price": 60,
+   "source": {
+    "kind": "craft",
+    "hint": "Cut at the Gem Cutters' Hall"
+   },
+   "blurb": "A amethyst on a thin dwarven chain, cut and set by your own hand. DRAFT."
+  },
+  {
+   "id": "emerald_pendant",
+   "name": "Emerald Pendant",
+   "slot": "neck",
+   "tier": "epic",
+   "color": "#3ac88a",
+   "defense": 2,
+   "stat": {
+    "maxHp": 12
+   },
+   "crafted": true,
+   "price": 110,
+   "source": {
+    "kind": "craft",
+    "hint": "Cut at the Gem Cutters' Hall"
+   },
+   "blurb": "A emerald on a thin dwarven chain, cut and set by your own hand. DRAFT."
+  },
+  {
+   "id": "sapphire_pendant",
+   "name": "Sapphire Pendant",
+   "slot": "neck",
+   "tier": "epic",
+   "color": "#3a78e0",
+   "defense": 2,
+   "stat": {
+    "maxHp": 16
+   },
+   "crafted": true,
+   "price": 160,
+   "source": {
+    "kind": "craft",
+    "hint": "Cut at the Gem Cutters' Hall"
+   },
+   "blurb": "A sapphire on a thin dwarven chain, cut and set by your own hand. DRAFT."
+  },
+  {
+   "id": "ruby_pendant",
+   "name": "Ruby Pendant",
+   "slot": "neck",
+   "tier": "epic",
+   "color": "#e03a4a",
+   "defense": 2,
+   "stat": {
+    "damage": 1
+   },
+   "crafted": true,
+   "price": 240,
+   "source": {
+    "kind": "craft",
+    "hint": "Cut at the Gem Cutters' Hall"
+   },
+   "blurb": "A ruby on a thin dwarven chain, cut and set by your own hand. DRAFT."
+  },
+  {
+   "id": "diamond_pendant",
+   "name": "Diamond Pendant",
+   "slot": "neck",
+   "tier": "super",
+   "color": "#e8f4ff",
+   "defense": 5,
+   "stat": {
+    "maxHp": 24
+   },
+   "crafted": true,
+   "price": 400,
+   "source": {
+    "kind": "craft",
+    "hint": "Cut at the Gem Cutters' Hall"
+   },
+   "blurb": "A diamond on a thin dwarven chain, cut and set by your own hand. DRAFT."
+  },
+  {
+   "id": "colossus_heartstone",
+   "name": "Colossus Heartstone",
+   "slot": "neck",
+   "tier": "super",
+   "color": "#e0a8ff",
+   "defense": 5,
+   "stat": {
+    "maxHp": 30,
+    "light": 1
+   },
+   "unique": true,
+   "source": {
+    "kind": "boss",
+    "hint": "The Geode Colossus, in the Gem Vault"
+   },
+   "blurb": "The amethyst eye of the Geode Colossus, still faintly lit. It lights the path in front of you. DRAFT."
   }
  ],
  "slots": [

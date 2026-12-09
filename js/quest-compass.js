@@ -81,7 +81,7 @@ export function markerSvg(rect,rows,{tile=8,selected='',radius=7,labels=false,in
 }
 export function mapSvg(D,S,view,rows,selected,{target=null,waypoint=null,labels=true,route=null}={}){
  const [x0,y0,x1,y1]=view.rect,w=x1-x0+1,h=y1-y0+1,step=Math.max(1,Math.ceil(Math.max(w,h)/220)),tile=8;const W=D.world,paths={};
- const palette=c=>c==='~'?'#a9cfe0':c==='P'||c==='='||c===':'?'#c9b185':c==='s'||c==='n'?'#f1dfae':c==='H'||c==='R'||c==='%'?'#b7ad98':'TJVBAYGKbk'.includes(c||' ')?'#a9c187':c==='^'?'#d9692a':'#e6edcb';
+ const palette=c=>c==='~'?'#a9cfe0':c==='P'||c==='='||c===':'?'#c9b185':c==='s'||c==='n'?'#f1dfae':c==='H'||c==='R'||c==='Q'||c==='%'?'#b7ad98':'TJVBAYGKbk'.includes(c||' ')?'#a9c187':c==='^'?'#d9692a':'#e6edcb';
  for(let y=y0;y<=y1;y+=step){const line=y<0?W.north?.rows?.[y+arr(W.north?.rows).length]:W.rows?.[y];for(let x=x0;x<=x1;){const col=palette(line?.[x]);let end=x+step;while(end<=x1&&palette(line?.[end])===col)end+=step;if(col!=='#e6edcb')(paths[col]??=[]).push('M'+(x-x0)*tile+' '+(y-y0)*tile+'h'+(Math.min(end,x1+1)-x)*tile+'v'+Math.min(step,y1-y+1)*tile+'H'+(x-x0)*tile+'Z');x=end;}}
  let out=`<svg class="townmap qc-map" role="group" aria-label="${esc(view.name)} quest map" viewBox="0 0 ${w*tile} ${h*tile}" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#e6edcb"/>`;
  for(const [color,d] of Object.entries(paths))out+=`<path fill="${color}" d="${d.join('')}"/>`;

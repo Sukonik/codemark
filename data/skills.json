@@ -108,6 +108,13 @@
    "category": "Craft",
    "color": "#6ab8c8",
    "blurb": "Blow dune glass at the Dune Glassworks. Rosa Lindqvist teaches the pipe; every piece you finish builds the skill."
+  },
+  {
+   "id": "gemcutting",
+   "name": "Gem Cutting",
+   "category": "Craft",
+   "color": "#b078f0",
+   "blurb": "Cut rough stones at the Gem Cutters' Hall in Hammerdeep. Gilda Deepstone teaches the saw; every stone you finish builds the skill."
   }
  ]
 }

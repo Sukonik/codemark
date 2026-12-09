@@ -515,7 +515,8 @@ export function completeRomanceQuest(id) {
 export function rollCatch(level, rnd = Math.random, bonus = 0) {
   const f = D.items.fishing;
   if (rnd() > Math.min(0.95, f.chance + 0.02 * (level - 1) + bonus)) return null;
-  const pool = f.catch.filter(c => !c.minLevel || level >= c.minLevel);
+  const table = (f.places && f.places[placeNow()]) || f.catch;   // v0.25.5: the deep lake has its own catch
+  const pool = table.filter(c => !c.minLevel || level >= c.minLevel);
   let r = rnd() * pool.reduce((a, c) => a + c.w, 0);
   for (const c of pool) { r -= c.w; if (r <= 0) return c.item; }
   return pool[pool.length - 1].item;
@@ -1010,8 +1011,12 @@ export function openChest(id, rnd = Math.random) {
 }
 // Buzzstones can be mined where a resource names them as a bonus (the Gloomwilds, once that region exists). Rare.
 export function miningBonus(cfg, rnd = Math.random) {
-  const b = cfg.bonus; if (!b || placeNow() !== b.place) return null;
-  return rnd() < b.chance * (1 + luckBonus()) ? b.item : null;
+  const here = placeNow();   // v0.25.5: bonus may be one entry or a list; an entry's item may be a list (one is picked)
+  for (const b of [].concat(cfg.bonus || [])) {
+    if (b.place !== here || !(rnd() < b.chance * (1 + luckBonus()))) continue;
+    return Array.isArray(b.item) ? b.item[Math.floor(rnd() * b.item.length)] : b.item;
+  }
+  return null;
 }
 export const enemyDef = id => { const e = D.items.enemies[id]; return e?.like ? { ...D.items.enemies[e.like], ...e } : e; };
 // One kill. Most kills drop nothing; every ~10th does (a pity counter ends a dry streak). Returns a loot description or null.
@@ -1875,11 +1880,12 @@ export function bossReady(id) {                  // can the fight start (never b
 // The boss fell. Gives gold and the loot this release knows about. Returns what happened so the scene can tell the player.
 export function bossWon(id) {
   const b = bossDef(id), first = !S.dungeons.cleared[id], res = { gold: b.gold, loot: [], pledged: false, first };
-  S.dungeons.cleared[id] = true; S.dungeons.day[id] = S.time.day;
+  S.dungeons.cleared[id] = true; S.dungeons.day[id] = S.time.day; if (b.flag) S.flags[b.flag] = true;   // v0.25.5: a boss can set a flag (for deeds)
   S.gold += b.gold; S.stats.earned += b.gold; emit('gold');
   for (const d of b.drops || []) {
     if (!bossLive(d, VERSION)) continue;
     if (d.gear) { if (d.once && S.gearOwned.includes(d.gear)) continue; const r = giveGear(d.gear); res.loot.push({ kind: 'gear', id: d.gear, name: gearDef(d.gear)?.name, dup: !!r.dup }); }
+    if (d.item) { give(d.item, d.n || 1); res.loot.push({ kind: 'item', id: d.item, name: item(d.item)?.name, n: d.n || 1 }); }   // v0.25.5: raw drops such as rough gems
     if (d.weapon) { if (d.once && S.weapons.includes(d.weapon)) continue; const r = giveWeapon(d.weapon, 'found'); res.loot.push({ kind: 'weapon', id: d.weapon, name: weaponDef(d.weapon)?.name, dup: !!r.dup }); }
   }
   if (b.pledge && bossLive(b.pledge, VERSION) && first) {

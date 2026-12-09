@@ -78,6 +78,21 @@ export function makeBossArt(scene, recipe) {
     const gl = c.createRadialGradient(92, 82, 4, 92, 82, 44); gl.addColorStop(0, '#fff3c0'); gl.addColorStop(.35, '#ff9a2e'); gl.addColorStop(1, 'rgba(255,60,0,0)'); c.fillStyle = gl; c.fillRect(40, 36, 112, 100);
     c.strokeStyle = '#ff6a1e'; c.lineWidth = 3; for (const [a, b, d, e] of [[92, 82, 52, 62], [92, 82, 132, 58], [92, 82, 60, 110], [92, 82, 128, 112]]) { c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); }
   });
+  // The Geode Colossus (v0.25.5): a hunched boulder split open like a geode, violet crystal teeth in its belly and one amethyst eye.
+  cv(scene, 'boss_geode_colossus', 208, 236, (c) => {
+    ell(c, 104, 226, 80, 9, 'rgba(10,14,24,.4)');
+    cut(c, g => { g.moveTo(38, 226); g.lineTo(44, 150); g.lineTo(88, 150); g.lineTo(92, 226); g.closePath(); }, '#5d5a66', .9);
+    cut(c, g => { g.moveTo(116, 226); g.lineTo(120, 150); g.lineTo(162, 150); g.lineTo(168, 226); g.closePath(); }, '#5d5a66', .9);                       // legs
+    cut(c, g => { g.moveTo(22, 164); g.bezierCurveTo(4, 96, 24, 44, 64, 26); g.lineTo(150, 26); g.bezierCurveTo(190, 44, 206, 96, 188, 164); g.bezierCurveTo(146, 186, 66, 186, 22, 164); }, '#6e6a78', 1.3);   // body
+    cut(c, g => { g.moveTo(2, 184); g.bezierCurveTo(-8, 116, 6, 86, 30, 78); g.lineTo(44, 172); g.closePath(); }, '#5d5a66', 1);
+    cut(c, g => { g.moveTo(206, 184); g.bezierCurveTo(216, 116, 202, 86, 178, 78); g.lineTo(164, 172); g.closePath(); }, '#5d5a66', 1);                  // arms
+    cut(c, g => { g.ellipse(104, 28, 36, 26, 0, 0, 7); }, '#7a7685', 1);                                                                                 // head
+    cut(c, g => { g.moveTo(52, 96); g.bezierCurveTo(56, 70, 152, 70, 156, 96); g.bezierCurveTo(150, 150, 58, 150, 52, 96); }, '#2a1a3a', .6);               // the split belly
+    for (const [x, y, h] of [[70, 118, 30], [88, 126, 40], [106, 128, 46], [124, 126, 38], [140, 116, 28], [80, 100, 22], [128, 100, 24]]) cut(c, g => { g.moveTo(x - 8, y); g.lineTo(x, y - h); g.lineTo(x + 8, y); g.closePath(); }, '#b078f0', .4);   // crystal teeth
+    const gl = c.createRadialGradient(104, 100, 4, 104, 100, 46); gl.addColorStop(0, '#ffffff'); gl.addColorStop(.3, '#e0a8ff'); gl.addColorStop(1, 'rgba(150,60,220,0)'); c.fillStyle = gl; c.fillRect(48, 50, 112, 100);
+    cut(c, g => { g.moveTo(104, 78); g.lineTo(120, 102); g.lineTo(104, 126); g.lineTo(88, 102); g.closePath(); }, '#f0c8ff', .5);                         // the amethyst eye
+    for (const [x, y, col] of [[40, 50, '#e0b0ff'], [172, 54, '#8fe0c8'], [18, 132, '#f08aa8'], [190, 120, '#e0b0ff'], [70, 38, '#8fd0ff']]) cut(c, g => { g.moveTo(x - 5, y + 8); g.lineTo(x, y - 10); g.lineTo(x + 5, y + 8); g.closePath(); }, col, .3);   // surface gems
+  });
   // A torch bracket flame, a blade trap, a valve wheel and lava.
   cv(scene, 'dun_blade', 40, 18, (c) => { c.fillStyle = '#9aa4ab'; c.beginPath(); c.moveTo(0, 9); c.lineTo(14, 1); c.lineTo(40, 9); c.lineTo(14, 17); c.closePath(); c.fill(); c.strokeStyle = '#3a4046'; c.lineWidth = 2; c.stroke(); c.fillStyle = '#5b3b22'; c.fillRect(0, 7, 6, 4); });
   cv(scene, 'dun_valve', 32, 32, (c) => { ell(c, 16, 16, 13, 13, '#6a5a3a'); ell(c, 16, 16, 9, 9, '#2a241a'); c.strokeStyle = '#c9a85a'; c.lineWidth = 3; for (let a = 0; a < 6.28; a += 1.57) { c.beginPath(); c.moveTo(16, 16); c.lineTo(16 + Math.cos(a) * 13, 16 + Math.sin(a) * 13); c.stroke(); } });

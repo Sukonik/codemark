@@ -44,7 +44,7 @@ assert.ok(G.townOfTile(94, 86) === 'gloom_edge_camp' && G.townOfTile(94, 119) ==
 assert.ok(G.townOfTile(20, 20), 'towns stay safe');
 
 // ---- the map: everything can be reached, and the plants drop wood ----
-assert.equal(W.height, 652); assert.ok(W.rows.every(r => r.length === W.width));
+assert.equal(W.height, 676); assert.ok(W.rows.every(r => r.length === W.width));
 const R = D.items.resources;
 for (const ch of 'JVB') { assert.equal(R[ch].item, 'logs'); assert.equal(R[ch].skill, 'woodcutting'); assert.equal(R[ch].label.includes('—'), false); }
 assert.ok(SOLID.has('J') && SOLID.has('V') && !SOLID.has('B'), 'trees and vines block, brush does not');

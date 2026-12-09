@@ -17,7 +17,7 @@ assert.ok(verGE('v0.14.2', 'v0.14.1') && verGE('v0.14.1', 'v0.14.1') && !verGE('
 
 // ---- data ----
 const B = D.bosses.bosses, world = D.world, rows = world.rows;
-assert.deepEqual(B.map(b => b.id), ['salt_knight', 'rock_giant', 'ash_golem']);
+assert.deepEqual(B.map(b => b.id), ['salt_knight', 'rock_giant', 'ash_golem', 'geode_colossus']);
 for (const b of B) {
   const d = world.dungeons.find(x => x.id === b.dungeon); assert.ok(d, b.id + ' dungeon');
   assert.ok(b.hp >= 300 && b.meleeMult <= 0.4 && b.meleeMult > 0, b.id + ' tough, melee weak');

@@ -60,6 +60,15 @@
    "shops": [
     "br_glassworks"
    ]
+  },
+  "gembench": {
+   "name": "Gem Bench",
+   "skill": "gemcutting",
+   "verb": "Cut",
+   "blurb": "A long bench of tiny saws, a lap of wet felt and a bowl of rejected rubies. Gilda Deepstone will check your angle, and say nothing, loudly.",
+   "shops": [
+    "gem_cutters_hall"
+   ]
   }
  },
  "recipes": [
@@ -727,6 +736,136 @@
     "sunstone_lens": 1
    },
    "xp": 60
+  },
+  {
+   "id": "r_cut_amethyst",
+   "station": "gembench",
+   "name": "Cut amethyst",
+   "level": 1,
+   "needs": {
+    "rough_amethyst": 1
+   },
+   "makes": {
+    "cut_amethyst": 1
+   },
+   "xp": 24
+  },
+  {
+   "id": "r_cut_emerald",
+   "station": "gembench",
+   "name": "Cut emerald",
+   "level": 2,
+   "needs": {
+    "rough_emerald": 1
+   },
+   "makes": {
+    "cut_emerald": 1
+   },
+   "xp": 34
+  },
+  {
+   "id": "r_cut_sapphire",
+   "station": "gembench",
+   "name": "Cut sapphire",
+   "level": 3,
+   "needs": {
+    "rough_sapphire": 1
+   },
+   "makes": {
+    "cut_sapphire": 1
+   },
+   "xp": 44
+  },
+  {
+   "id": "r_cut_ruby",
+   "station": "gembench",
+   "name": "Cut ruby",
+   "level": 4,
+   "needs": {
+    "rough_ruby": 1
+   },
+   "makes": {
+    "cut_ruby": 1
+   },
+   "xp": 54
+  },
+  {
+   "id": "r_cut_diamond",
+   "station": "gembench",
+   "name": "Cut diamond",
+   "level": 5,
+   "needs": {
+    "rough_diamond": 1
+   },
+   "makes": {
+    "cut_diamond": 1
+   },
+   "xp": 64
+  },
+  {
+   "id": "r_pendant_amethyst",
+   "station": "gembench",
+   "name": "Amethyst Pendant",
+   "level": 2,
+   "needs": {
+    "cut_amethyst": 1,
+    "iron_bar": 1
+   },
+   "makes": {},
+   "gear": "amethyst_pendant",
+   "xp": 70
+  },
+  {
+   "id": "r_pendant_emerald",
+   "station": "gembench",
+   "name": "Emerald Pendant",
+   "level": 3,
+   "needs": {
+    "cut_emerald": 1,
+    "iron_bar": 1
+   },
+   "makes": {},
+   "gear": "emerald_pendant",
+   "xp": 85
+  },
+  {
+   "id": "r_pendant_sapphire",
+   "station": "gembench",
+   "name": "Sapphire Pendant",
+   "level": 4,
+   "needs": {
+    "cut_sapphire": 1,
+    "iron_bar": 1
+   },
+   "makes": {},
+   "gear": "sapphire_pendant",
+   "xp": 100
+  },
+  {
+   "id": "r_pendant_ruby",
+   "station": "gembench",
+   "name": "Ruby Pendant",
+   "level": 5,
+   "needs": {
+    "cut_ruby": 1,
+    "iron_bar": 1
+   },
+   "makes": {},
+   "gear": "ruby_pendant",
+   "xp": 115
+  },
+  {
+   "id": "r_pendant_diamond",
+   "station": "gembench",
+   "name": "Diamond Pendant",
+   "level": 7,
+   "needs": {
+    "cut_diamond": 1,
+    "iron_bar": 1
+   },
+   "makes": {},
+   "gear": "diamond_pendant",
+   "xp": 145
   }
  ]
 }
