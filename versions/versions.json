@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.24.6",
+   "name": "Desert Cats",
+   "date": "2026-12-09",
+   "commit": "09d7e91",
+   "summary": "Twelve wild and owned desert cats you can pet, tame and bring along as companions, each with its own hours and way of fighting.",
+   "highlights": [
+    "Cheetah, African Lion (male and female), Leopard, Serval, Caracal, Sand Cat and the very rare African Golden Cat, adults and teens",
+    "Wild cats never attack you. Pet one a few times and ask it to come along; lions take longer to trust",
+    "Each cat has its own traits: cheetahs are fast, leopards hit harder at night, servals hunt game too, lions hit hard but slowly",
+    "Wild cats keep their own hours (cheetahs by day, leopards at night, lions at dusk), and the golden cat shows up only some nights",
+    "Darius Kane has a caracal named Sirocco and Ama Owusu has a sand cat named Pebble",
+    "A few desert NPCs explain the old spell that settled the wild cats (DRAFT lore)",
+    "Tamed cats join your cat slot and share the four-pet limit. Old saves load untouched"
+   ],
+   "screenshots": [
+    "desktop-cat-zuri.jpg",
+    "desktop-cat-jabari.jpg",
+    "desktop-cat-shadi.jpg",
+    "desktop-cat-dhahabu.jpg",
+    "desktop-cat-sirocco.jpg",
+    "phone-cat-zuri.jpg"
+   ]
+  },
+  {
    "version": "v0.24.5",
    "name": "Desert Wildlife",
    "date": "2026-12-09",

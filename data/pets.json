@@ -94,6 +94,179 @@
    "name": "British Shorthair",
    "blurb": "Round face, round cheeks, plush blue-grey coat. Calm and a little smug.",
    "price": 350
+  },
+  {
+   "id": "cat_cheetah",
+   "name": "Cheetah",
+   "blurb": "Long, lean and spotted. It sprints ahead of you and strikes fast, but tires of long fights.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 3,
+    "everyMs": 1100,
+    "huntRange": 260,
+    "speed": 1.9,
+    "aggro": 0.7
+   }
+  },
+  {
+   "id": "cat_cheetah_teen",
+   "name": "Cheetah (teen)",
+   "blurb": "A gangly young cheetah, all legs. Quick to chase, quick to get distracted.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 2,
+    "everyMs": 1300,
+    "huntRange": 220,
+    "speed": 1.7,
+    "aggro": 0.6
+   }
+  },
+  {
+   "id": "cat_lion_male",
+   "name": "African Lion (male)",
+   "blurb": "A maned lion with a heavy paw. Slow to strike, hard to ignore.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 7,
+    "everyMs": 2000,
+    "huntRange": 180,
+    "speed": 1.2,
+    "aggro": 0.85
+   }
+  },
+  {
+   "id": "cat_lion_female",
+   "name": "African Lion (female)",
+   "blurb": "The hunter of the pride. Steady, patient and relentless.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 5,
+    "everyMs": 1500,
+    "huntRange": 220,
+    "speed": 1.35,
+    "aggro": 0.9
+   }
+  },
+  {
+   "id": "cat_leopard",
+   "name": "African Leopard",
+   "blurb": "A solitary night stalker. It hits half again as hard after dark.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 5,
+    "everyMs": 1400,
+    "huntRange": 200,
+    "speed": 1.4,
+    "aggro": 0.8,
+    "nightHit": 1.5
+   }
+  },
+  {
+   "id": "cat_leopard_teen",
+   "name": "African Leopard (teen)",
+   "blurb": "A young leopard learning the dark. Better at night than by day.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 3,
+    "everyMs": 1500,
+    "huntRange": 180,
+    "speed": 1.3,
+    "aggro": 0.7,
+    "nightHit": 1.4
+   }
+  },
+  {
+   "id": "cat_serval",
+   "name": "Serval",
+   "blurb": "Big ears and long legs. It hunts small game for you as well as fighting beside you.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 3,
+    "everyMs": 1200,
+    "huntRange": 240,
+    "speed": 1.5,
+    "aggro": 0.75,
+    "game": true
+   }
+  },
+  {
+   "id": "cat_serval_teen",
+   "name": "Serval (teen)",
+   "blurb": "A young serval that pounces on everything that moves, game included.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 2,
+    "everyMs": 1300,
+    "huntRange": 220,
+    "speed": 1.4,
+    "aggro": 0.65,
+    "game": true
+   }
+  },
+  {
+   "id": "cat_caracal",
+   "name": "Caracal",
+   "blurb": "Tufted ears and a spring in its legs. It leaps on foes from a distance.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 4,
+    "everyMs": 1300,
+    "huntRange": 220,
+    "speed": 1.5,
+    "aggro": 0.75
+   }
+  },
+  {
+   "id": "cat_caracal_teen",
+   "name": "Caracal (teen)",
+   "blurb": "A young caracal practising its jump.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 3,
+    "everyMs": 1400,
+    "huntRange": 190,
+    "speed": 1.4,
+    "aggro": 0.65
+   }
+  },
+  {
+   "id": "cat_sand_cat",
+   "name": "Sand Cat",
+   "blurb": "A small pale cat that walks silently on the dunes. Cheeky, steady and hard to spot.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 2,
+    "everyMs": 1500,
+    "huntRange": 160,
+    "speed": 1.2,
+    "aggro": 0.5,
+    "nightHit": 1.5
+   }
+  },
+  {
+   "id": "cat_golden_cat",
+   "name": "African Golden Cat",
+   "blurb": "A rare rainforest cat that wandered far from home. Fast and fierce.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 6,
+    "everyMs": 1100,
+    "huntRange": 260,
+    "speed": 1.6,
+    "aggro": 0.9
+   }
   }
  ],
  "eagles": [
@@ -177,6 +350,24 @@
    "x": 93,
    "y": 153,
    "line": "A Siamese yells at you politely."
+  },
+  {
+   "id": "house_sirocco",
+   "breed": "cat_caracal",
+   "name": "Sirocco",
+   "owner": "darius_kane",
+   "x": 242,
+   "y": 468,
+   "line": "A caracal sits at the edge of the camp as if it is on guard duty."
+  },
+  {
+   "id": "house_pebble",
+   "breed": "cat_sand_cat",
+   "name": "Pebble",
+   "owner": "ama_owusu",
+   "x": 185,
+   "y": 479,
+   "line": "A small sand cat watches the oasis water without blinking."
   }
  ],
  "petNeed": 3,
@@ -190,6 +381,151 @@
   "askYes": "Look at that. {name} has chosen you. Take {name}, and be good to {name}.",
   "full": "You already keep {cap} pets. Send one to a new home first.",
   "have": "You already have a {breed}.",
-  "strayAdopt": "{name} follows you home. A stray no more."
- }
+  "strayAdopt": "{name} follows you home. A stray no more.",
+  "wildNo": "{name} keeps a careful distance. Pet {name} a few more times and see.",
+  "wildYes": "{name} rubs against your leg and follows you off. A wild cat no more, thanks to an old spell and good manners."
+ },
+ "wildCats": [
+  {
+   "id": "wild_zuri",
+   "breed": "cat_cheetah",
+   "name": "Zuri",
+   "x": 166,
+   "y": 497,
+   "hours": [
+    6,
+    18
+   ],
+   "petNeed": 3,
+   "wild": true,
+   "line": "A cheetah watches you from the shade of a dune, one paw lifted."
+  },
+  {
+   "id": "wild_kito",
+   "breed": "cat_cheetah_teen",
+   "name": "Kito",
+   "x": 175,
+   "y": 483,
+   "hours": [
+    6,
+    18
+   ],
+   "petNeed": 3,
+   "wild": true,
+   "line": "A half-grown cheetah trots up, stops, and tilts its head at you."
+  },
+  {
+   "id": "wild_jabari",
+   "breed": "cat_lion_male",
+   "name": "Jabari",
+   "x": 247,
+   "y": 499,
+   "hours": [
+    17,
+    9
+   ],
+   "petNeed": 6,
+   "wild": true,
+   "line": "A maned lion lies across the rock like it owns the desert. It does not seem to mind you."
+  },
+  {
+   "id": "wild_amani",
+   "breed": "cat_lion_female",
+   "name": "Amani",
+   "x": 218,
+   "y": 494,
+   "hours": [
+    17,
+    9
+   ],
+   "petNeed": 6,
+   "wild": true,
+   "line": "A lioness watches you with half-closed eyes. Nothing about her is in a hurry."
+  },
+  {
+   "id": "wild_shadi",
+   "breed": "cat_leopard",
+   "name": "Shadi",
+   "x": 233,
+   "y": 486,
+   "hours": [
+    19,
+    5
+   ],
+   "petNeed": 4,
+   "wild": true,
+   "line": "Two eyes shine out of the dark. A leopard, quite calm."
+  },
+  {
+   "id": "wild_pili",
+   "breed": "cat_leopard_teen",
+   "name": "Pili",
+   "x": 242,
+   "y": 488,
+   "hours": [
+    19,
+    5
+   ],
+   "petNeed": 3,
+   "wild": true,
+   "line": "A young leopard pads in a slow circle around you, then sits."
+  },
+  {
+   "id": "wild_dalia",
+   "breed": "cat_serval",
+   "name": "Dalia",
+   "x": 191,
+   "y": 475,
+   "hours": [
+    17,
+    8
+   ],
+   "petNeed": 3,
+   "wild": true,
+   "line": "A serval sits in the reeds with ears up, listening to something you cannot hear."
+  },
+  {
+   "id": "wild_ruby",
+   "breed": "cat_serval_teen",
+   "name": "Ruby",
+   "x": 198,
+   "y": 477,
+   "hours": [
+    17,
+    8
+   ],
+   "petNeed": 3,
+   "wild": true,
+   "line": "A young serval springs straight up, lands, and acts like nothing happened."
+  },
+  {
+   "id": "wild_tufa",
+   "breed": "cat_caracal_teen",
+   "name": "Tufa",
+   "x": 231,
+   "y": 481,
+   "hours": [
+    5,
+    17
+   ],
+   "petNeed": 3,
+   "wild": true,
+   "line": "A young caracal with black ear tufts sizes up a rock, then you."
+  },
+  {
+   "id": "wild_dhahabu",
+   "breed": "cat_golden_cat",
+   "name": "Dhahabu",
+   "x": 151,
+   "y": 504,
+   "hours": [
+    20,
+    4
+   ],
+   "petNeed": 5,
+   "rare": 5,
+   "wild": true,
+   "line": "A golden cat that should not be here. It looks at you as if you might be the strange one."
+  }
+ ]
 }

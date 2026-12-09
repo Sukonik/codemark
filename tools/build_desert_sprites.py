@@ -42,6 +42,20 @@ mobs = {  # the twelve Gobi mobs, sized as a share of an NPC (data/items.json en
     "saxaul_treant": clone(M["vine_lurker"], "saxaul_treant", "Saxaul Treant", "#7a6a3a", "#c8b058", size=round(NPC * 2), rank="boss", element="lightning"),
     "sand_stalker": clone(M["velociraptor"], "sand_stalker", "Sand Stalker", "#c8a068", "#8a5a3a", size=round(NPC * .5), rank="elite"),
 }
-A.update(animals); M.update(mobs)
+cats = {  # v0.24.6 the desert cats: (breed id) -> recolors of the savannah cat, sized adult and teen
+    "cat_cheetah": clone(A["cat_savannah"], "cat_cheetah", "Cheetah", "#e2b868", "#3a2a1a", size=40, build="lean"),
+    "cat_cheetah_teen": clone(A["cat_savannah"], "cat_cheetah_teen", "Cheetah (teen)", "#e8c27a", "#3a2a1a", size=30, build="lean"),
+    "cat_lion_male": clone(A["cat_maine_coon"], "cat_lion_male", "African Lion (male)", "#c8964e", "#5a3a1a", size=58, build="massive"),
+    "cat_lion_female": clone(A["cat_maine_coon"], "cat_lion_female", "African Lion (female)", "#d4a862", "#6a4a2a", size=48),
+    "cat_leopard": clone(A["cat_savannah"], "cat_leopard", "African Leopard", "#d8a850", "#2a1e14", size=42),
+    "cat_leopard_teen": clone(A["cat_savannah"], "cat_leopard_teen", "African Leopard (teen)", "#dcb060", "#2a1e14", size=32),
+    "cat_serval": clone(A["cat_savannah"], "cat_serval", "Serval", "#d8b068", "#2a2018", size=36, build="lean"),
+    "cat_serval_teen": clone(A["cat_savannah"], "cat_serval_teen", "Serval (teen)", "#dcb874", "#2a2018", size=28, build="lean"),
+    "cat_caracal": clone(A["cat_abyssinian"], "cat_caracal", "Caracal", "#b8744a", "#1a1410", size=32, build="lean"),
+    "cat_caracal_teen": clone(A["cat_abyssinian"], "cat_caracal_teen", "Caracal (teen)", "#c0805a", "#1a1410", size=25, build="lean"),
+    "cat_sand_cat": clone(A["cat_abyssinian"], "cat_sand_cat", "Sand Cat", "#e8d4a8", "#a88a5a", size=20),
+    "cat_golden_cat": clone(A["cat_abyssinian"], "cat_golden_cat", "African Golden Cat", "#d09a3a", "#7a4a1a", size=34, element="light"),
+}
+A.update(animals); M.update(mobs); A.update(cats)
 p.write_text(json.dumps(S, indent=1, ensure_ascii=False) + "\n")
-print("desert sprites:", len(animals), "animals,", len(mobs), "mobs")
+print("desert sprites:", len(animals), "animals,", len(mobs), "mobs,", len(cats), "cats")
