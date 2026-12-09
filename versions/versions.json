@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.24.4",
+   "name": "Twelve Horses",
+   "date": "2026-12-09",
+   "commit": "41cd71c",
+   "summary": "Twelve new mounts in three regions: desert camels and horses, European horses, and Latin American horses. Each region has its own stable, and every one rides at double walking speed like any horse.",
+   "highlights": [
+    "Desert: Dromedary camel, Bactrian camel, Przewalski's horse and Mongolian horse, sold at the new Dune Stables in the Barren Reach",
+    "Europe: Andalusian, Friesian, Lipizzaner and Shire, sold at the Royal Mews in Kingsreach",
+    "Latin America: Criollo, Paso Fino, Peruvian Paso and Mangalarga Marchador, sold at the Paso Paddock in Port Marisol",
+    "All twelve are horses in the same stable and companion system, with 2x ride speed",
+    "Desert breeds cut your water use by 40% in the Barren Reach while you ride",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "desktop-camel-reach.jpg",
+    "desktop-dune-stables.jpg",
+    "desktop-paso-paddock.jpg",
+    "phone-royal-mews.jpg"
+   ]
+  },
+  {
    "version": "v0.24.3",
    "name": "Glassblowing",
    "date": "2026-12-08",

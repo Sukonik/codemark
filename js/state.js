@@ -924,7 +924,7 @@ export function reachDrink() {              // fill up at the oasis; false when 
 export function reachTick(secs) {           // one step of desert heat (day only). Water drains, and a dry canteen burns you a little, never to death.
   const R = (S.reach ||= { water: 60 }), cap = waterCap(); if (R.water > cap) R.water = cap;
   if (!isDay()) return null;
-  const was = R.water; R.water = Math.max(0, R.water - 0.4 * secs);
+  const was = R.water; R.water = Math.max(0, R.water - 0.4 * secs * (desertRide() ? 1 - (horseCfg().desertWaterCut || 0.4) : 1));
   let hurt = 0; if (R.water <= 0 && S.hp > 1) { hurt = 1; S.hp -= 1; }
   return { water: Math.round(R.water), cap, hurt, crossed: [50, 20, 0].find(t => was > t * cap / 100 && R.water <= t * cap / 100) ?? null };
 }
@@ -2263,6 +2263,8 @@ export function stableSwap(i) {   // bring a stabled horse out as the one you ri
 }
 // v0.18.5: Applewick Stables sells horses in more coats (up to 6 in all); extra horses are boarded in the stable list
 export const horseCoats = () => horseCfg().coats || [];
+export const horseCoatsFor = shopId => { const r = D.biz.shops[shopId]?.region || ''; return horseCoats().filter(c => (c.region || '') === r); };   // v0.24.4: each stable sells its own region's breeds
+export const desertRide = () => { const c = horseCoats().find(x => x.id === horseCoat(S.mounts?.horse)); return !!(S.mounts?.horse && S.mounts.riding && c?.desert); };   // desert breeds sip less water
 export const horseCoat = h => h?.coat || 'bay';
 export const horseSpriteId = h => horseCoat(h) === 'bay' ? 'horse' : 'horse_' + horseCoat(h);
 export function horseBuy(coat) {

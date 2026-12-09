@@ -30,7 +30,7 @@ for (const id of mine) { const n = D.npcs.npcs.find(x => x.id === id); assert.ok
 // fauna zones
 for (const z of W.fauna.filter(z => /^orchard_/.test(z.zone))) { assert.ok(D.sprites.animals[z.animal], z.animal); assert.ok(z.rect[0] >= 60 && z.rect[2] <= 148 && z.rect[1] >= 282 && z.rect[3] <= 343); }
 // horses: ten coats, each with art, six horses at most, old horses read as bay
-const coats = D.animals.horse.coats; assert.equal(coats.length, 10); for (const c of coats) { assert.ok(c.price >= 150 && c.primary && c.accent); const sid = c.id === 'bay' ? 'horse' : 'horse_' + c.id; assert.equal(D.sprites.animals[sid].recipe.variant, sid); }
+const coats = D.animals.horse.coats.filter(c => !c.region); assert.equal(coats.length, 10); for (const c of coats) { assert.ok(c.price >= 150 && c.primary && c.accent); const sid = c.id === 'bay' ? 'horse' : 'horse_' + c.id; assert.equal(D.sprites.animals[sid].recipe.variant, sid); }
 assert.equal(new Set(coats.map(c => c.primary)).size, 10, 'every coat looks different');
 S.mounts.horse = { name: 'Old', bond: 0, fed: { day: 0, n: 0 } }; assert.equal(G.horseCoat(G.horse()), 'bay'); assert.equal(G.horseSpriteId(G.horse()), 'horse');
 S.gold = 99999; for (const c of ['chestnut', 'black', 'grey', 'palomino', 'pinto']) assert.ok(G.horseBuy(c).ok, c); assert.equal(G.stableHorses().length, 6); assert.ok(!G.horseBuy('white').ok && /6 horses/.test(G.horseBuy('white').msg), 'the cap is 6');
