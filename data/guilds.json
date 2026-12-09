@@ -385,6 +385,169 @@
      "gold": 38
     }
    ]
+  },
+  {
+   "id": "gale",
+   "name": "The Gale Guild",
+   "kind": "combat",
+   "weapon": "Longsword",
+   "leader": "Ceci Veyrane",
+   "base": "Kingsreach",
+   "blurb": "Traditional swordsmen who fight like the wind: long reach, clean lines and a lot of enthusiasm. Their leader is new to the job and nobody minds. DRAFT guild.",
+   "join": {
+    "gold": 130,
+    "skills": {
+     "melee": 4
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield the Gale Longsword (every third swing throws a wind wave)",
+   "crest": "combat:gale",
+   "weaponId": "gale_longsword",
+   "armoryLine": "Ceci hands over the Gale Longsword and nearly drops her own. \"Sorry! Hold it like this. No, this. There. You look good.\"",
+   "kingdom": 1
+  },
+  {
+   "id": "monk",
+   "name": "The Monk Guild",
+   "kind": "combat",
+   "weapon": "Holy sword and shield",
+   "leader": "Dami Solvane",
+   "base": "Kingsreach",
+   "blurb": "Holy warriors who train in guarding first and striking second. Discipline, patience and a very straight back. DRAFT guild.",
+   "join": {
+    "gold": 130,
+    "skills": {
+     "melee": 4
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield the Dawn Sword (it mends a little with every blessing of the guild)",
+   "crest": "combat:monk",
+   "weaponId": "dawn_sword",
+   "armoryLine": "Dami lays the Dawn Sword across your palms and steps back. \"It is a promise, not a trophy. Keep it.\"",
+   "kingdom": 1
+  },
+  {
+   "id": "gator",
+   "name": "The Gator Guild",
+   "kind": "combat",
+   "weapon": "Dual pistols",
+   "leader": "Rev Kestrel",
+   "base": "Lyceria",
+   "blurb": "Mercenaries, bounty hunters and gunslingers. They fight loud, fast and for pay, and they keep their receipts. DRAFT guild.",
+   "join": {
+    "gold": 140,
+    "skills": {
+     "melee": 5
+    }
+   },
+   "perk": {
+    "doubleStrike": 0.15
+   },
+   "perkText": "15% chance to fire twice while you wield the Gator Twin Pistols (they can stun)",
+   "crest": "combat:gator",
+   "weaponId": "gator_twin_pistols",
+   "armoryLine": "Rev spins the Gator Twin Pistols, catches them and sets them on the counter. \"Don't point them at anyone you can't invoice.\"",
+   "kingdom": 2
+  },
+  {
+   "id": "titan",
+   "name": "The Titan Guild",
+   "kind": "combat",
+   "weapon": "Greatsword",
+   "leader": "Chris Ironvale",
+   "base": "Lyceria",
+   "blurb": "Heavy weapons and a very big frontline. They win by being the last ones standing, and they like to be seen doing it. DRAFT guild.",
+   "join": {
+    "gold": 160,
+    "skills": {
+     "melee": 6
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield the Titan Greatsword (it hits everything around you and thorns the rest)",
+   "crest": "combat:titan",
+   "weaponId": "titan_greatsword",
+   "armoryLine": "Chris lifts the Titan Greatsword in one hand and offers it to you with the other. \"Two hands for you. Try to look like it is easy.\"",
+   "kingdom": 2
+  },
+  {
+   "id": "tikkun",
+   "name": "The Tikkun Guild",
+   "kind": "combat",
+   "weapon": "Longbow",
+   "leader": "Jish Arclayne",
+   "base": "Voltgard",
+   "blurb": "Three founding members, one elite guild: archery, stealth, magic and tactics. They pick their recruits and they are never wrong twice. DRAFT guild.",
+   "join": {
+    "gold": 250,
+    "skills": {
+     "melee": 8
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield the Tikkun Longbow (its arrows pierce)",
+   "crest": "combat:tikkun",
+   "weaponId": "tikkun_longbow",
+   "armoryLine": "Jish places the Tikkun Longbow in your hands and adjusts your grip. \"You chose well. Make it look like we chose you.\"",
+   "kingdom": 3
+  },
+  {
+   "id": "cobra",
+   "name": "The Cobra Guild",
+   "kind": "combat",
+   "weapon": "Heavy sword",
+   "leader": "Asu Vexley",
+   "base": "Yuhold",
+   "blurb": "Independent fighters and unconventional warriors. They strike hard, strike first and answer to nobody. DRAFT guild.",
+   "join": {
+    "gold": 170,
+    "skills": {
+     "melee": 7
+    }
+   },
+   "perk": {
+    "doubleStrike": 0.1
+   },
+   "perkText": "10% chance to strike twice while you wield the Cobra Fang (it heals you as you strike)",
+   "crest": "combat:cobra",
+   "weaponId": "cobra_fang",
+   "armoryLine": "Asu tosses you the Cobra Fang without looking. \"Do not thank me. Just be hard to kill.\"",
+   "kingdom": 4,
+   "locked": "Opens when Yuhold (Kingdom 4) does"
+  },
+  {
+   "id": "moon",
+   "name": "The Moon Guild",
+   "kind": "combat",
+   "weapon": "Wind-infused sword",
+   "leader": "Nora Valcrest",
+   "base": "Yuhold",
+   "blurb": "Royal knights and elite guards. Disciplined swordsmanship, wind in the blade and a commander who never raises her voice. DRAFT guild.",
+   "join": {
+    "gold": 200,
+    "skills": {
+     "melee": 8
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield the Moonwind Blade (every third swing throws a wind wave)",
+   "crest": "combat:moon",
+   "weaponId": "moonwind_blade",
+   "armoryLine": "Nora draws the Moonwind Blade an inch and lets the air move. \"Wind answers the steady. Be steady.\"",
+   "kingdom": 4,
+   "locked": "Opens when Yuhold (Kingdom 4) does"
   }
  ],
  "ranks": [

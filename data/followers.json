@@ -1668,6 +1668,440 @@
      ]
     }
    }
+  },
+  {
+   "id": "ceci_veyrane",
+   "role": "combat",
+   "roleLabel": "Gale Guild swordswoman",
+   "guild": "gale",
+   "weapon": "gale_longsword",
+   "hit": 4,
+   "everyMs": 1100,
+   "join": "Breeze and I are ready! Sorry, that is the sword. I am Ceci. Lead on!",
+   "advice": [
+    {
+     "on": "place",
+     "place": "kingsreach",
+     "text": "The wind is better outside the walls. Not that I am steering you. Okay, I am steering you."
+    },
+    {
+     "on": "night",
+     "text": "Night duels are fine if you can see. I cannot. Please carry the lamp."
+    }
+   ],
+   "buffName": "Gale Bond",
+   "buffText": "a bright wind at your side: she strikes quick and wide, and sometimes trips over the enemy",
+   "talk": {
+    "join": [
+     "Breeze loves the open air. She hums when it blows.",
+     "I have a little notebook of things I broke this week. It is a thick notebook.",
+     "Wide stance, quick feet, loud shout. That is the whole Gale style. The shout is optional.",
+     "Dami says breathe. I say breathe and swing. We are both right.",
+     "If I trip, it was on purpose. If it was not, you did not see it.",
+     "I wear the scarf so I can tell which way the wind blows. It is also a very good rope.",
+     "I named my sword Breeze. I named my shield Oops. We do not talk about Oops.",
+     "Left foot, right foot, sword. In that order. Mostly."
+    ],
+    "kinship": [
+     "You never laughed at my notebook. Okay, you laughed once. It was a kind laugh.",
+     "Stay a while. The wind gets friendlier when you are around.",
+     "I will teach you the lunge. Then I will teach you how to fall out of it.",
+     "You are the first person who ever helped me pick up the training dummies. Thank you."
+    ],
+    "romance": [
+     "I practiced a speech for you. Then I dropped it in a puddle. Hello.",
+     "When you smile I forget which foot is which. Is that normal?",
+     "If I fall for you, please catch me. If you cannot, please laugh softly.",
+     "Stay beside me. The wind is nicer with company.",
+     "I wrote your name in my notebook. Under the good things.",
+     "Is it warm out or is it you? Do not answer. I tripped."
+    ],
+    "later": {
+     "any": [
+      "Wide stance, quick feet!",
+      "Sorry! Was that your foot?"
+     ],
+     "kinship": [
+      "The notebook has a page for you now. A good page."
+     ],
+     "romance": [
+      "Hold my scarf. No, the other end. There."
+     ]
+    }
+   },
+   "guildNudge": "Join the Gale Guild in Kingsreach, and I will charge in beside you. Mind the practice yard. I left a rake."
+  },
+  {
+   "id": "dami_solvane",
+   "role": "combat",
+   "roleLabel": "Monk Guild shieldbearer",
+   "guild": "monk",
+   "weapon": "dawn_sword",
+   "hit": 3,
+   "everyMs": 1300,
+   "join": "Behind the shield, please. That is not an insult. That is where I can see you.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "kingsreach",
+     "text": "Kingsreach has many bells. I count them. It helps. Try it."
+    },
+    {
+     "on": "night",
+     "text": "Night is when the heart is loud. Breathe in, breathe out. The dark is only a wall that has not been painted."
+    }
+   ],
+   "buffName": "Steadfast",
+   "buffText": "a patient guard at your side: his blows are measured, and he steps in front of the worst of it",
+   "talk": {
+    "join": [
+     "Breathe in for four, out for six. A shield arm lasts longer on a calm heart.",
+     "I keep a tiny shrine in my pack. It is the size of a thumb. It has seen more battles than most knights.",
+     "The Dawn Sword does not hate anyone. It only refuses to let harm pass.",
+     "Ceci would call my pace slow. I call it arriving with all of myself.",
+     "Tea first. Then the fight, if there must be one. The tea is not for the fight, it is for me.",
+     "Do not strike in anger. Strike in order.",
+     "A guard is not a wall. It is a promise with a handle.",
+     "I fast on mornings before a hard road. Forgive me if I am quiet."
+    ],
+    "kinship": [
+     "You wait well. It is rarer than courage.",
+     "I will show you the guard I teach the novices. It is called the Open Door. It is not about doors.",
+     "A friend is someone you stop explaining yourself to. I have stopped.",
+     "You are welcome at my table, any hour. The kettle is never cold."
+    ],
+    "romance": [
+     "I confess I read your name in my prayers. I had not meant to say that aloud.",
+     "You are the least orderly thing in my life and I would not tidy you.",
+     "If I am quiet, it is because my heart is arguing with my training. The heart is winning.",
+     "Stand near. The shield has room for two.",
+     "I used to pray for patience. Now I pray for you to stay. It is a better prayer.",
+     "The shield is heavy. This is lighter. Hold my hand."
+    ],
+    "later": {
+     "any": [
+      "Breathe in for four.",
+      "Steady."
+     ],
+     "kinship": [
+      "The shield has a place for you. Always."
+     ],
+     "romance": [
+      "Stay close. The prayers got shorter, and louder, since you came."
+     ]
+    }
+   },
+   "guildNudge": "Join the Monk Guild in Kingsreach, and I will stand in front of you. Bring your patience. Mine is already packed."
+  },
+  {
+   "id": "rev_kestrel",
+   "role": "combat",
+   "roleLabel": "Gator Guild gunslinger",
+   "guild": "gator",
+   "weapon": "gator_twin_pistols",
+   "hit": 4,
+   "everyMs": 900,
+   "join": "Debit, Credit, say hi. Okay, we are in. Mind the invoice.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "lyceria",
+     "text": "Lyceria has the best contracts and the worst coffee. Come back with money and bad taste."
+    },
+    {
+     "on": "night",
+     "text": "Night is when the real jobs come out. Keep your hand near your wallet and the other near me."
+    }
+   ],
+   "buffName": "Gator Contract",
+   "buffText": "a hired gun at your side: fast twin shots, and she sends the bill to whatever she shot",
+   "talk": {
+    "join": [
+     "Debit never misses. Credit sometimes does, out of spite.",
+     "I do not start fights. I just arrive early and wait for them.",
+     "Everything is a contract. Even this. Especially this.",
+     "I like loud places. Quiet places make me count the exits.",
+     "Never trust a man who says he is not for hire. He is just expensive.",
+     "Smile when you aim. It confuses them. Then shoot.",
+     "Contracts are simple. Do the job, get paid, never ask who the client really was.",
+     "I keep a ledger. You are in it. Page one. Do not read it."
+    ],
+    "kinship": [
+     "You covered my back and did not mention it. I have noticed. I will not mention that I noticed.",
+     "Your tab is closed. I closed it. Do not ask why.",
+     "Fine. You are my friend. Put it on the record. In pencil.",
+     "You are the only one who has ever paid me back in snacks. It counts."
+    ],
+    "romance": [
+     "Do not get weird about this. I am already being weird about this.",
+     "You make the noise in my head go quiet. I hate that I like it.",
+     "If you break my heart I will shoot something expensive. Probably yours.",
+     "Stay. That is not a contract. That is a request. Do not make it a thing.",
+     "I am bad at soft things. Be patient with me, or be armed.",
+     "If you ever want to leave, tell me first. I would like to say goodbye properly."
+    ],
+    "later": {
+     "any": [
+      "Debit, Credit, behave.",
+      "Pay first."
+     ],
+     "kinship": [
+      "Friends get half rate. That is a joke. Mostly."
+     ],
+     "romance": [
+      "I do not say this to clients. Stay close."
+     ]
+    }
+   },
+   "guildNudge": "Join the Gator Guild in Lyceria, and I will shoot for you. Rates are negotiable. The answer is no."
+  },
+  {
+   "id": "chris_ironvale",
+   "role": "combat",
+   "roleLabel": "Titan Guild vanguard",
+   "guild": "titan",
+   "weapon": "titan_greatsword",
+   "hit": 6,
+   "everyMs": 1500,
+   "join": "Right. I will go first. I always go first. Try to keep up and look impressive.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "lyceria",
+     "text": "Lyceria's roads are long and my feet are bigger than the carts. Watch where I step."
+    },
+    {
+     "on": "night",
+     "text": "Dark is just fewer enemies who can see how big I am. Fine. More surprise."
+    }
+   ],
+   "buffName": "Titan Wall",
+   "buffText": "a wall at your side: slow, enormous swings that clear the whole crowd",
+   "talk": {
+    "join": [
+     "Watch this. No, wait for me to be ready. Okay, now watch.",
+     "I have never lost an arm wrestle. I have lost two to a goat. It was a very strong goat.",
+     "Strength is not shoving. It is being the thing that does not move.",
+     "A greatsword is a conversation where I say one very big thing.",
+     "Competition keeps me honest. Also well fed.",
+     "If anyone asks, I was not showing off. I was demonstrating.",
+     "I lift before breakfast and after. Between those I am merely very large.",
+     "Competitions are friendship in a loud coat."
+    ],
+    "kinship": [
+     "You stood your ground. I noticed. I notice ground.",
+     "I will teach you to swing from the hips. Also how to carry six plates.",
+     "Friends are the ones who laugh when I lose. You laugh well.",
+     "I will carry you across any river. You do not have to ask. You can ask."
+    ],
+    "romance": [
+     "You are stronger than me where it counts, and I hate that, and I like it.",
+     "I made you a cake. It is the size of a shield. Eat it, that is an order.",
+     "If you want to hold my hand, it is the size of a skillet. Be brave.",
+     "Stay near. Even a wall wants someone on the other side.",
+     "I made a speech for you. It was four pages. I ate it. Hello.",
+     "Lift me up when I get too proud. You are the only one who can."
+    ],
+    "later": {
+     "any": [
+      "Watch this.",
+      "Stand behind me."
+     ],
+     "kinship": [
+      "There is a seat at the Titan table with your name on it."
+     ],
+     "romance": [
+      "The wall has a door in it now. It is shaped like you."
+     ]
+    }
+   },
+   "guildNudge": "Join the Titan Guild in Lyceria, and I will carry the front line for you. You carry the snacks."
+  },
+  {
+   "id": "jish_arclayne",
+   "role": "combat",
+   "roleLabel": "Tikkun Guild archer and tactician",
+   "guild": "tikkun",
+   "weapon": "tikkun_longbow",
+   "hit": 5,
+   "everyMs": 1200,
+   "join": "Good. Now you have a plan. It is mine, and it is better than yours.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "voltgard",
+     "text": "Voltgard lights every street so nobody hides. I find that rude, and also useful."
+    },
+    {
+     "on": "night",
+     "text": "Night is when plans get honest. Keep your voice low and your arrow lower."
+    }
+   ],
+   "buffName": "Tikkun Plan",
+   "buffText": "a tactician at your side: long arrows that pierce, and a plan for every fight",
+   "talk": {
+    "join": [
+     "Heads, we win. Tails, I flip again.",
+     "A plan is only a promise to adjust. I adjust a lot.",
+     "I shoot a little left because the wind is a little right. Ask me anything. I know.",
+     "Ambition is not a sin. It is a map with a gold border.",
+     "Never fight the fight they want. Fight the one they forgot to plan for.",
+     "Lael says I smile too much before a bad idea. I say that is how you know it is good.",
+     "I read three maps before breakfast and one rumor. The rumor is usually right.",
+     "Never shoot without a reason. Never wait without a plan."
+    ],
+    "kinship": [
+     "You listen before you leap. Do you know how many people do not?",
+     "I will teach you to read a wind from a banner. It is the whole game.",
+     "Friends are the ones I do not need to plan around. You are almost there.",
+     "I have a spare seat in every plan. I wrote your name on it."
+    ],
+    "romance": [
+     "I planned this. I did not plan to mean it.",
+     "I am very good at winning. I am bad at wanting something I cannot win.",
+     "If I fall, I will fall on purpose and with style.",
+     "Stay near. Even the best plan needs a reason.",
+     "I flipped a coin about telling you this. It landed on its edge. So here I am.",
+     "You are the one variable I do not want to solve."
+    ],
+    "later": {
+     "any": [
+      "Heads, we win.",
+      "Adjust. Then shoot."
+     ],
+     "kinship": [
+      "There is a fourth seat at the long table. It was always yours."
+     ],
+     "romance": [
+      "The coin says stay. I stopped flipping it a while ago."
+     ]
+    }
+   },
+   "guildNudge": "Join the Tikkun Guild in Voltgard, and I will shoot for you. We read applications once. Make it good."
+  },
+  {
+   "id": "fake_voss",
+   "role": "combat",
+   "roleLabel": "Tikkun Guild assassin",
+   "guild": "tikkun",
+   "weapon": "dagger",
+   "hit": 5,
+   "everyMs": 1000,
+   "join": "Mm. I will walk behind you. Do not turn around. I will be there.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "voltgard",
+     "text": "Too many lamps. Every shadow here is a shy one. I respect them."
+    },
+    {
+     "on": "night",
+     "text": "Now. Now it is comfortable."
+    }
+   ],
+   "buffName": "Silent Step",
+   "buffText": "a shadow at your side: quick cuts from nowhere, never where you look",
+   "talk": {
+    "join": [
+     "Mm.",
+     "I once waited three days for one cough. Worth it.",
+     "Do not say loud things near me. Say true things quietly.",
+     "I give back what I lift. Mostly. It is about the lifting.",
+     "Everyone expects the knife. I bring a very nice biscuit first.",
+     "The best fight is the one nobody remembers. That is the plan.",
+     "I do not hide. I merely choose where to be seen.",
+     "A good night has no story. That is the best kind."
+    ],
+    "kinship": [
+     "You do not fill the silence. Good. It is not empty.",
+     "I left a biscuit on your pillow. That is my version of a speech.",
+     "Friend. Mm. Yes. Keep it quiet.",
+     "I memorized how you walk. So I know when it is you. Good to know."
+    ],
+    "romance": [
+     "I am not good with this. I can wait. I have waited. Hello.",
+     "When you walk in, my hands stop counting the exits.",
+     "If I vanish, it is nerves. I will come back. I always do.",
+     "Stay. I will be very still. It is how I say please.",
+     "I am quieter around you on purpose. It is a kind of respect. Also a kind of love.",
+     "If you need me, whistle. I will have already been there."
+    ],
+    "later": {
+     "any": [
+      "Mm.",
+      "Behind you."
+     ],
+     "kinship": [
+      "A friend is the one I do not hide from."
+     ],
+     "romance": [
+      "I stopped vanishing around you. Notice that."
+     ]
+    }
+   },
+   "guildNudge": "Join the Tikkun Guild in Voltgard. I will not ask twice. I will just stand nearby."
+  },
+  {
+   "id": "lael_virelle",
+   "role": "combat",
+   "roleLabel": "Tikkun Guild mage",
+   "guild": "tikkun",
+   "weapon": "wand",
+   "hit": 4,
+   "everyMs": 1100,
+   "join": "Lead on. I have a spell for most things. The rest, I have another spell.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "voltgard",
+     "text": "Voltgard's wards are tidy. Mine are tidier. Do not tell the Lightguard."
+    },
+    {
+     "on": "night",
+     "text": "Night makes magic easy to see. It also makes me hungry. Plan for biscuits."
+    }
+   ],
+   "buffName": "Orange Ward",
+   "buffText": "a quiet mage at your side: tidy bolts of light, and a ward on the worst of it",
+   "talk": {
+    "join": [
+     "A spell is a sentence with a very good ending.",
+     "I peel an orange when I think. It is how you know I am thinking.",
+     "Magic is not loud. It is exact.",
+     "Fake likes silence. I like silence with a little tune in it.",
+     "I counted every ward on the road in. There were nineteen. Two were rude.",
+     "Never cast angry. Cast clearly.",
+     "The best spell is one nobody notices. They only notice that nothing went wrong.",
+     "I read my spellbook like a love letter. Slowly, and twice."
+    ],
+    "kinship": [
+     "You ask good questions. It is rarer than power.",
+     "I will teach you a small ward. It is the size of a coin. It keeps coins safe.",
+     "A friend is someone I can explain a spell to twice. Thank you for the second time.",
+     "I will warm a cup of tea for you anywhere. That is a small spell I am proud of."
+    ],
+    "romance": [
+     "I have a ward against many things. Not this. I checked.",
+     "You make the numbers go orange. That is a compliment, from me.",
+     "If I forget a spell near you, please do not tell Jish.",
+     "Stay near. The light is better with you in it.",
+     "I wrote your name in a rune. It fizzed. That is a good sign.",
+     "The stars rearranged a bit when you walked in. I checked."
+    ],
+    "later": {
+     "any": [
+      "Tidy bolts. Tidier wards.",
+      "Orange peel, if you are hungry."
+     ],
+     "kinship": [
+      "There is a ward in my sleeve with your name on it."
+     ],
+     "romance": [
+      "I wrote a spell. It only works when you are here."
+     ]
+    }
+   },
+   "guildNudge": "Join the Tikkun Guild in Voltgard, and I will cast for you. I keep score, but kindly."
   }
  ],
  "dance": {

@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.24.7",
+   "name": "The Gate Roster",
+   "date": "2026-12-09",
+   "commit": "798eac7",
+   "summary": "Seven combat guilds and ten recurring characters, each a paper-cut v6 design with their own look and voice. All of them can follow you.",
+   "highlights": [
+    "Five new guild halls open: Gale and Monk in Kingsreach, Gator and Titan in Lyceria, Tikkun in Voltgard, each with a leader, a guild weapon and a crest deed",
+    "Guild weapons: Breeze longsword, Dawn Sword, twin pistols, Titan greatsword, Tikkun longbow, with Cobra Fang and the Moonwind Blade waiting",
+    "Seven new followers (Ceci, Dami, Rev, Chris, Jish, Fake, Lael) with their own lines, kinship and romance talk, advice and buffs. Join the guild first",
+    "Cobra and Moon guilds, plus Asu, Nora and Lima, are ready but locked until Yuhold (Kingdom 4) opens",
+    "Eye colours are now supported in the v6 paper-cut studio",
+    "New saves fields are filled in automatically. Old saves load untouched"
+   ],
+   "screenshots": [
+    "world-ceci.jpg",
+    "world-rev.jpg",
+    "world-tikkun.jpg",
+    "world-tikkun-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.24.6.3",
    "name": "Desert Art Polish",
    "date": "2026-12-09",

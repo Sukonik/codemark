@@ -1109,6 +1109,139 @@
    "blurb": "A katana folded the way the Tidelove forge taught you.",
    "color": "#9ac8e0",
    "shop": null
+  },
+  {
+   "id": "gale_longsword",
+   "name": "Gale Longsword",
+   "family": "sword",
+   "tier": "guild",
+   "guild": "gale",
+   "guildName": "The Gale Guild",
+   "type": "Longsword",
+   "buff": "luck",
+   "color": "#9ec4f0",
+   "blurb": "A long, bright blade. Every third swing throws a short wind wave. DRAFT.",
+   "source": {
+    "kind": "join",
+    "ref": "gale"
+   },
+   "wave": {
+    "every": 3,
+    "range": 130,
+    "pct": 0.5
+   },
+   "reach": 54
+  },
+  {
+   "id": "dawn_sword",
+   "name": "Dawn Sword",
+   "family": "sword",
+   "tier": "guild",
+   "guild": "monk",
+   "guildName": "The Monk Guild",
+   "type": "Holy sword",
+   "buff": "heal",
+   "color": "#f0e0a0",
+   "blurb": "A plain white and gold blade, blessed to mend its bearer. DRAFT.",
+   "source": {
+    "kind": "join",
+    "ref": "monk"
+   }
+  },
+  {
+   "id": "gator_twin_pistols",
+   "name": "Gator Twin Pistols",
+   "family": "slingshot",
+   "tier": "guild",
+   "guild": "gator",
+   "guildName": "The Gator Guild",
+   "type": "Dual pistols",
+   "buff": "stun",
+   "color": "#7a2a3a",
+   "blurb": "Two quick pistols at the nearest enemy. Shorter reach than a bow, much faster, and the shots can stun. DRAFT.",
+   "source": {
+    "kind": "join",
+    "ref": "gator"
+   },
+   "cooldown": 260,
+   "reach": 130
+  },
+  {
+   "id": "titan_greatsword",
+   "name": "Titan Greatsword",
+   "family": "greatsword",
+   "tier": "guild",
+   "guild": "titan",
+   "guildName": "The Titan Guild",
+   "type": "Greatsword",
+   "buff": "thorns",
+   "color": "#8a96b0",
+   "blurb": "Slow and enormous. It hits everything around you, and whatever hits you gets hurt. DRAFT.",
+   "source": {
+    "kind": "join",
+    "ref": "titan"
+   }
+  },
+  {
+   "id": "tikkun_longbow",
+   "name": "Tikkun Longbow",
+   "family": "bow",
+   "tier": "guild",
+   "guild": "tikkun",
+   "guildName": "The Tikkun Guild",
+   "type": "Longbow",
+   "buff": "luck",
+   "color": "#b82a2a",
+   "blurb": "A tall red-lacquered longbow with the longest reach in the guild halls. Arrows pierce the enemy behind the target. DRAFT.",
+   "source": {
+    "kind": "join",
+    "ref": "tikkun"
+   },
+   "reach": 210,
+   "fx": {
+    "pierce": {
+     "pct": 0.5
+    }
+   }
+  },
+  {
+   "id": "cobra_fang",
+   "name": "Cobra Fang",
+   "family": "sword",
+   "tier": "guild",
+   "guild": "cobra",
+   "guildName": "The Cobra Guild",
+   "type": "Heavy sword",
+   "buff": "lifesteal",
+   "color": "#c8c07a",
+   "blurb": "A heavy sword that bites back: it heals you as you strike. DRAFT.",
+   "source": {
+    "kind": "join",
+    "ref": "cobra"
+   },
+   "cooldown": 520,
+   "knock": 30
+  },
+  {
+   "id": "moonwind_blade",
+   "name": "Moonwind Blade",
+   "family": "sword",
+   "tier": "guild",
+   "guild": "moon",
+   "guildName": "The Moon Guild",
+   "type": "Wind sword",
+   "buff": "resist",
+   "color": "#8ab0e8",
+   "blurb": "A silver blade humming with wind. Every third swing throws a long wind wave. DRAFT.",
+   "source": {
+    "kind": "join",
+    "ref": "moon"
+   },
+   "wave": {
+    "every": 3,
+    "range": 150,
+    "pct": 0.6
+   }
   }
  ],
  "guilds": [

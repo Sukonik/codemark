@@ -6337,6 +6337,158 @@
    ],
    "tags": "original fantasy RPG Barren Reach character",
    "proposed": true
+  },
+  {
+   "id": "ceci_veyrane",
+   "name": "Ceci Veyrane",
+   "x": 90,
+   "y": 243,
+   "cloak": "#3a6ad0",
+   "skin": "#f4d6c4",
+   "role": "Guild Leader of the Gale Guild",
+   "where": "Kingsreach, Gale Guild hall",
+   "lines": [
+    "Ceci Veyrane, head of the Gale Guild. Yes, head. Please do not look at the paperwork.",
+    "We fight like wind: quick, wide and a little loud. I trip over things a lot, but never in a duel. Mostly.",
+    "The Gate Registrar shortened my name and gave me a new surname. The old one stays in a drawer somewhere. I like the new one.",
+    "Dami from the Monk Guild thinks a knight should stand still. I think a knight should move. We argue about it over tea. I spill the tea."
+   ],
+   "bio": "Clumsy, enthusiastic, determined. Deep red short bob, red eyes, fair skin; blue and white plate with silver and a gold circlet. A long scarf that always blows the wrong way. Longsword named Breeze. DRAFT, proposed.",
+   "likes": [
+    "bread"
+   ],
+   "proposed": true,
+   "tags": "original fantasy RPG Gate roster character, proposed"
+  },
+  {
+   "id": "dami_solvane",
+   "name": "Dami Solvane",
+   "x": 85,
+   "y": 272,
+   "cloak": "#f4f0e6",
+   "skin": "#e8c4a0",
+   "role": "Guild Leader of the Monk Guild",
+   "where": "Kingsreach, Monk Guild hall",
+   "lines": [
+    "Dami Solvane. Welcome to the Monk Guild. Please wipe your boots and your intentions.",
+    "We guard first. A shield that stands is worth ten swords that charge.",
+    "Discipline is not a cage. It is the floor you build on.",
+    "Ceci is brave and I mean that. I only wish she would hold still long enough to be taught. Also, she borrowed my tea."
+   ],
+   "bio": "Devout, idealistic, disciplined. Short purple hair, brown eyes; a white and gold robe with a red sash and a gold circlet, a great shield on his arm. Holy sword and shield. Skin tone is a draft until checked against the source art. DRAFT, proposed.",
+   "likes": [
+    "bread"
+   ],
+   "proposed": true,
+   "tags": "original fantasy RPG Gate roster character, proposed"
+  },
+  {
+   "id": "rev_kestrel",
+   "name": "Rev Kestrel",
+   "x": 121,
+   "y": 403,
+   "cloak": "#3a5a8a",
+   "skin": "#d4a276",
+   "role": "Guild Leader of the Gator Guild",
+   "where": "Lyceria, Gator Guild hall",
+   "lines": [
+    "Rev Kestrel. Gator Guild. If you are here to complain about the noise, the door is behind you and it is also loud.",
+    "We take contracts. Bounties, escorts, jobs nobody else wants. Pay first, apologise later.",
+    "The Gate Registrar cut my name down to three letters. Fine by me. Fewer letters to put on a bill.",
+    "Chris Ironvale thinks fights should be won by standing there. I think they should be won by being somewhere else, with a gun."
+   ],
+   "bio": "Sarcastic, aggressive, battle-hungry. Burgundy long ponytail, amber-brown eyes, tan skin; a faded denim coat over black with burgundy trim, twin holsters on the hip, hip-cocked swagger. Dual pistols named Debit and Credit. DRAFT, proposed.",
+   "likes": [
+    "bread"
+   ],
+   "proposed": true,
+   "tags": "original fantasy RPG Gate roster character, proposed"
+  },
+  {
+   "id": "chris_ironvale",
+   "name": "Chris Ironvale",
+   "x": 94,
+   "y": 423,
+   "cloak": "#4a5470",
+   "skin": "#f0d0b4",
+   "role": "Guild Leader of the Titan Guild",
+   "where": "Lyceria, Titan Guild hall",
+   "lines": [
+    "Chris Ironvale. Titan Guild. You may stand behind me. Everyone does.",
+    "Big weapons, big shoulders, bigger appetite. We hold the front line so nobody else has to.",
+    "Rev says I am slow. I say the wall does not run. Then I buy the next round.",
+    "If you can lift a Titan Greatsword with two hands, you are halfway in. The other half is lunch."
+   ],
+   "bio": "Proud, powerful, competitive. Blackish navy hair, fair skin, a huge frame in steel-blue plate with one giant left pauldron and a gold-edged cape. Greatsword he carries one-handed. DRAFT, proposed.",
+   "likes": [
+    "bread"
+   ],
+   "proposed": true,
+   "tags": "original fantasy RPG Gate roster character, proposed"
+  },
+  {
+   "id": "jish_arclayne",
+   "name": "Jish Arclayne",
+   "x": 90,
+   "y": 493,
+   "cloak": "#a82424",
+   "skin": "#d8a060",
+   "role": "Guild Leader of the Tikkun Guild",
+   "where": "Voltgard, Tikkun Guild hall",
+   "lines": [
+    "Jish Arclayne, head of the Tikkun Guild. We are three. We are enough.",
+    "Archery, stealth, magic. We plan everything and we never plan the same way twice.",
+    "Fake handles what needs quiet. Lael handles what needs a spell. I handle the rest, usually by being right.",
+    "Asu Vexley used to stand where Fake stands. We do not discuss it, and I notice when people try."
+   ],
+   "bio": "Confident, ambitious, charismatic, strategic. Long red hair, red eyes, golden-tan skin; black leather with red lacing, a gold circlet, a red cape and a quiver strap across the chest. Longbow. She flips a gold coin when she plans. DRAFT, proposed.",
+   "likes": [
+    "bread"
+   ],
+   "proposed": true,
+   "tags": "original fantasy RPG Gate roster character, proposed"
+  },
+  {
+   "id": "fake_voss",
+   "name": "Fake Voss",
+   "x": 86,
+   "y": 494,
+   "cloak": "#2e2e36",
+   "skin": "#f0d8c4",
+   "role": "Senior Member of the Tikkun Guild",
+   "where": "Voltgard, Tikkun Guild hall",
+   "lines": [
+    "Fake Voss. You did not hear me come in. That is the point.",
+    "Precision is a kind of patience. I wait. Then I am not there anymore.",
+    "The Registrar gave me a short name and a plain surname. A short name is easier to forget. Good."
+   ],
+   "bio": "Quiet, calculating, elusive. Ebony black hair under a low charcoal hat, dark eyes, fair skin; a long charcoal coat, a silver-grey scarf, one sleeve rolled for the knife. Assassin and precision specialist. DRAFT, proposed.",
+   "likes": [
+    "bread"
+   ],
+   "proposed": true,
+   "tags": "original fantasy RPG Gate roster character, proposed"
+  },
+  {
+   "id": "lael_virelle",
+   "name": "Lael Virelle",
+   "x": 90,
+   "y": 497,
+   "cloak": "#2f8a52",
+   "skin": "#f0d2b4",
+   "role": "Senior Member of the Tikkun Guild",
+   "where": "Voltgard, Tikkun Guild hall",
+   "lines": [
+    "Lael Virelle. Magic support for the Tikkun Guild. If your arrow flies true, I probably nudged it.",
+    "Voltgard's wards are clever. Ours are cleverer, and they smell like orange peel.",
+    "Jish plans, Fake disappears, I make it all work. I am not complaining, only keeping score."
+   ],
+   "bio": "Intelligent, composed, magically gifted. Long orange hair, green eyes; a deep green robe with orange ribbons, a gold circlet with a green stone, a glowing brooch, a tall staff. Magic-oriented ranged support. Skin tone is a draft until checked against the source art. DRAFT, proposed.",
+   "likes": [
+    "bread"
+   ],
+   "proposed": true,
+   "tags": "original fantasy RPG Gate roster character, proposed"
   }
  ]
 }

@@ -167,6 +167,83 @@
     "id": "knighted"
    },
    "text": "King Aldric knighted your house in Kingsreach."
+  },
+  {
+   "id": "combat:gale",
+   "category": "combat",
+   "name": "Gale Guild Fighter",
+   "icon": "sword",
+   "description": "Join the Gale Guild in Kingsreach.",
+   "when": {
+    "type": "guild",
+    "id": "gale"
+   }
+  },
+  {
+   "id": "combat:monk",
+   "category": "combat",
+   "name": "Monk Guild Fighter",
+   "icon": "shield",
+   "description": "Join the Monk Guild in Kingsreach.",
+   "when": {
+    "type": "guild",
+    "id": "monk"
+   }
+  },
+  {
+   "id": "combat:gator",
+   "category": "combat",
+   "name": "Gator Guild Fighter",
+   "icon": "dagger",
+   "description": "Join the Gator Guild in Lyceria.",
+   "when": {
+    "type": "guild",
+    "id": "gator"
+   }
+  },
+  {
+   "id": "combat:titan",
+   "category": "combat",
+   "name": "Titan Guild Fighter",
+   "icon": "hammer",
+   "description": "Join the Titan Guild in Lyceria.",
+   "when": {
+    "type": "guild",
+    "id": "titan"
+   }
+  },
+  {
+   "id": "combat:tikkun",
+   "category": "combat",
+   "name": "Tikkun Guild Fighter",
+   "icon": "bow",
+   "description": "Join the Tikkun Guild in Voltgard.",
+   "when": {
+    "type": "guild",
+    "id": "tikkun"
+   }
+  },
+  {
+   "id": "combat:cobra",
+   "category": "combat",
+   "name": "Cobra Guild Fighter",
+   "icon": "sword",
+   "description": "Join the Cobra Guild in Yuhold.",
+   "when": {
+    "type": "guild",
+    "id": "cobra"
+   }
+  },
+  {
+   "id": "combat:moon",
+   "category": "combat",
+   "name": "Moon Guild Fighter",
+   "icon": "sword",
+   "description": "Join the Moon Guild in Yuhold.",
+   "when": {
+    "type": "guild",
+    "id": "moon"
+   }
   }
  ],
  "box": {

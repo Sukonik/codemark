@@ -14,7 +14,7 @@ const W = G.weaponsOfTier('ok'), combat = D.guilds.guilds.filter(g => g.kind ===
 assert.equal(W.filter(w => !w.shop).length, 14, 'twelve guild weapons plus the slingshot and throwing axe (v0.10.4)');
 assert.equal(new Set(W.filter(w => w.guild).map(w => w.guild)).size, 12, 'still twelve guilds; the slingshot joins the Hawkline and the throwing axe the Red Axe');
 assert.equal(new Set(W.map(w => `${w.damage}/${w.cooldown}/${w.reach}`)).size >= 8, true, 'weapons feel different');
-for (const g of combat) assert.ok(W.find(w => w.guild === g.id), 'weapon for built guild ' + g.id);
+for (const g of combat) assert.ok(g.kingdom ? G.weaponDef(g.weaponId)?.guild === g.id : W.find(w => w.guild === g.id), 'weapon for built guild ' + g.id);   // v0.24.7: the Gate roster guilds carry a guild-tier weapon on a shared family
 for (const g of D.weapons.guilds) assert.ok(W.find(w => w.id === g.weapon && w.guild === g.id), 'leader entry ' + g.id);
 
 // blacksmiths: every town after Emberwell
