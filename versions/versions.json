@@ -1,6 +1,32 @@
 {
  "versions": [
   {
+   "version": "v0.24.6.2",
+   "name": "Desert Art",
+   "date": "2026-12-09",
+   "commit": "ec0b699",
+   "summary": "Every desert horse, camel, wild cat, hunted animal and Gobi mob is now hand-drawn paper-cut art with its own silhouette, instead of a recolored copy.",
+   "highlights": [
+    "Twelve horses and camels with their own build, thickness and coat: a real one-hump dromedary, a shaggy two-hump Bactrian, a striped Przewalski, a pinto Mongolian, a dapple-grey Andalusian, a feathered black Friesian, a stocky white Lipizzaner, a huge feathered Shire, an overo Criollo, a socked palomino Paso Fino, a long-maned Peruvian Paso and a roan Mangalarga",
+    "Twelve cats drawn as their real selves: a maned lion and a lioness (much bigger than a dog), a tear-marked cheetah, rosette leopard, big-eared serval, tufted caracal, tiny wide-headed sand cat and the golden cat, with teens that look younger",
+    "Eight desert hunting animals with new designs: lyre-horned gazelle, huge-eared fennec fox, scimitar-horned ibex (male, female, kid), crested galah, bulging-eyed frog and a coiled horned viper",
+    "Twelve Gobi mobs, each its own design: a toothy Death Worm in a sand mound, a shaggy Gobi Bear, a hooded Dune Wraith, a walking Saxaul Treant, a rosette Snow Leopard, a ruffed Bone Vulture, a spiral-horned Argali Ram, a feathered Sand Stalker, a bulbous-nosed Saiga, a sidewinding Dune Viper, a smoky Shadow Cat and a Sand Jerboa",
+    "Sizes vary more: bosses 88 to 104, elites 34 to 38, small mobs 20 to 32",
+    "No save changes. Old saves load untouched"
+   ],
+   "screenshots": [
+    "gallery-horses.jpg",
+    "gallery-cats.jpg",
+    "gallery-hunting.jpg",
+    "gallery-mobs.jpg",
+    "desktop-ride-dromedary.jpg",
+    "desktop-ride-bactrian.jpg",
+    "desktop-cat-jabari.jpg",
+    "desktop-mob-death_worm.jpg",
+    "desktop-mob-dune_wraith.jpg"
+   ]
+  },
+  {
    "version": "v0.24.6.1",
    "name": "Desert Sprite Fix",
    "date": "2026-12-09",

@@ -1,6 +1,7 @@
 // v0.12.3 PaperCraft People: every person is drawn by Sprite Studio v6 (recipes in data/sprites.json).
 // Only the idle frames are rendered, once, at a small size, so 60+ people stay cheap. A missing recipe or a failure
 // falls back to the old sprite (makePerson), so nobody ever disappears.
+import { hasArt, artFrame } from './desertart.js';
 import { frame, layout, normalizeRecipe } from '../sprite-studio/versions/v6/engine.js';
 
 function shrink(src, px) {                                  // halve in steps, so the paper-cut edges stay smooth
@@ -57,14 +58,28 @@ export function registerActor(scene, key, recipe, px = 96, actions = ['idle', 'w
     return key;
   } catch (e) { console.warn('v6 actor failed', key, e); return null; }
 }
+// v0.24.7: hand-drawn paper-cut creatures (js/desertart.js): idle, walk and action frames, four each
+function registerArt(scene, key, spec, actions) {
+  try {
+    const px = spec.px || 96, n = 4, sheet = document.createElement('canvas'); sheet.width = n * px; sheet.height = actions.length * px; const sc = sheet.getContext('2d');
+    if (!hasArt(spec.art)) return null;
+    actions.forEach((a, row) => { for (let i = 0; i < n; i++) sc.drawImage(shrink(artFrame(spec.art, a, i, n), px), i * px, row * px); });
+    const t = scene.textures.addCanvas(key, sheet);
+    actions.forEach((a, row) => { for (let i = 0; i < n; i++) t.add(a + '_' + i, 0, i * px, row * px, px, px); scene.anims.create({ key: key + ':' + a, frames: Array.from({ length: n }, (_, i) => ({ key, frame: a + '_' + i })), frameRate: a === 'walk' ? 10 : a === 'action' ? 12 : 3, repeat: a === 'action' ? 0 : -1 }); });
+    if (actions.includes('action')) scene.anims.create({ key: key + ':attack', frames: Array.from({ length: n }, (_, i) => ({ key, frame: 'action_' + i })), frameRate: 14, repeat: 0 });
+    return key;
+  } catch (e) { console.warn('art creature failed', key, e); return null; }
+}
 // v0.12.5: one creature per enemy id, drawn once, the first time it spawns (idle, walk, attack). Returns the texture key or null.
 export function registerMob(scene, enemyId, spec) {
   const key = 'v6m_' + enemyId; if (scene.textures.exists(key)) return key;
+  if (spec.art) return registerArt(scene, key, spec, ['idle', 'walk', 'action']);
   return registerActor(scene, key, spec.recipe, spec.px || 96, ['idle', 'walk', 'action']);
 }
 // v0.12.6: farm and wild animals, drawn the first time a zone needs them (idle and walk).
 export function registerAnimal(scene, id, spec) {
   const key = 'v6a_' + id; if (scene.textures.exists(key)) return key;
+  if (spec.art) return registerArt(scene, key, spec, ['idle', 'walk']);
   return registerActor(scene, key, spec.recipe, spec.px || 96, ['idle', 'walk']);
 }
 
