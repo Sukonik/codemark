@@ -139,7 +139,7 @@
    "source": "noble",
    "giver": "cedric",
    "type": "royal",
-   "rumor": "",
+   "rumor": "They say Lady Thessaly Ravelle was taken off the royal road by hired swords. Her family would pay well to see her home, and the prince is asking for someone to bring her back.",
    "brief": "Lady Thessaly Ravelle was taken from the royal road by hired swords. Her family will pay well to have her home.",
    "intro": [
     "Prince Cedric: Lady Thessaly Ravelle was taken on the royal road three days ago. Hired swords, and good ones. Someone with money and no honor is behind it.",
@@ -242,7 +242,7 @@
    "giver": "hal",
    "type": "commoner",
    "enslaved": true,
-   "rumor": "",
+   "rumor": "A labor caravan passed through Kingsreach at dusk with a carter in the chain, Joss Marren. His friends say he belongs to no one. Somebody ought to free him.",
    "brief": "Joss Marren was driven off in a labor caravan near Kingsreach. Free him.",
    "intro": [
     "Hal Penhallow: A labor caravan came through Kingsreach at dusk, and one of my own carters was in the chain. Joss Marren. He is no one's property.",
