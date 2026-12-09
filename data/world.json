@@ -3620,7 +3620,8 @@
   {
    "id": "thunder_anvil_hall",
    "name": "The Thunder Anvil Hall",
-   "kind": "hall",
+   "kind": "guild",
+   "guild": "thunderanvil",
    "look": "ropeloft",
    "x": 182,
    "y": 590,
