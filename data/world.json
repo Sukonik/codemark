@@ -2762,6 +2762,111 @@
    ]
   },
   {
+   "id": "gale_hall",
+   "name": "The Gale Guild Hall",
+   "kind": "guild",
+   "guild": "gale",
+   "look": "slipway",
+   "x": 83,
+   "y": 238,
+   "w": 7,
+   "h": 4,
+   "roof": "#3a62c0",
+   "door": [
+    86,
+    242
+   ],
+   "keeper": "Ceci Veyrane",
+   "lines": [
+    "Blue pennants snap on a long practice yard. A longsword leans against the door, and somebody has already tripped over it.",
+    "Traditional melee fighters who train like the wind: wide, fast and clean. A sign says: Ask before you borrow the big sword."
+   ]
+  },
+  {
+   "id": "monk_hall",
+   "name": "The Monk Guild Hall",
+   "kind": "guild",
+   "guild": "monk",
+   "look": "ropeloft",
+   "x": 81,
+   "y": 265,
+   "w": 7,
+   "h": 4,
+   "roof": "#d8c070",
+   "door": [
+    84,
+    269
+   ],
+   "keeper": "Dami Solvane",
+   "lines": [
+    "A white hall with a gold roof and a row of shields hung like windows. It is very quiet inside.",
+    "Holy warriors who guard first. A sign says: Stand well, and the strike will follow."
+   ]
+  },
+  {
+   "id": "gator_hall",
+   "name": "The Gator Guild Hall",
+   "kind": "guild",
+   "guild": "gator",
+   "look": "dockshed",
+   "x": 117,
+   "y": 396,
+   "w": 7,
+   "h": 4,
+   "roof": "#7a2a3a",
+   "door": [
+    120,
+    400
+   ],
+   "keeper": "Rev Kestrel",
+   "lines": [
+    "A bounty board covers one whole wall, and half of it is crossed out. Someone has painted a grinning gator over the door.",
+    "Mercenaries and bounty hunters. A sign says: No credit. No refunds. No quiet."
+   ]
+  },
+  {
+   "id": "titan_hall",
+   "name": "The Titan Guild Hall",
+   "kind": "guild",
+   "guild": "titan",
+   "look": "burrow",
+   "x": 90,
+   "y": 416,
+   "w": 7,
+   "h": 4,
+   "roof": "#2a3a5a",
+   "door": [
+    93,
+    420
+   ],
+   "keeper": "Chris Ironvale",
+   "lines": [
+    "The doorway is wider than it needs to be and the practice weights are bigger than a cart wheel.",
+    "Heavy weapons, strength and a front line that does not move. A sign says: Bring a friend to lift that."
+   ]
+  },
+  {
+   "id": "tikkun_hall",
+   "name": "The Tikkun Guild Hall",
+   "kind": "guild",
+   "guild": "tikkun",
+   "look": "slipway",
+   "x": 87,
+   "y": 486,
+   "w": 7,
+   "h": 4,
+   "roof": "#8a2a2a",
+   "door": [
+    90,
+    490
+   ],
+   "keeper": "Jish Arclayne",
+   "lines": [
+    "A narrow red hall with three seats at the long table and a lot of open maps. A bow hangs over each seat.",
+    "Three founders, one elite guild: archery, stealth, magic and tactics. A sign says: Applications are read once."
+   ]
+  },
+  {
    "id": "base_vale_roadside",
    "name": "Roadside Bandit Camp",
    "kind": "base",

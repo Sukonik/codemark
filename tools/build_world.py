@@ -884,6 +884,23 @@ VG_BUILDINGS += [
 ]
 for b in VG_BUILDINGS[-1:]: crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
 buildings += VG_BUILDINGS
+# v0.24.7 The Gate Roster (DRAFT): five combat guild halls, carved after everything else so no older seed moves.
+# Kingdom 1 (Kingsreach): Gale and Monk. Kingdom 2 (Lyceria): Gator and Titan. Kingdom 3 (Voltgard): Tikkun. Kingdom 4 (Yuhold) is not built yet; Cobra and Moon wait for it.
+GR_BUILDINGS = [
+    {"id": "gale_hall", "name": "The Gale Guild Hall", "kind": "guild", "guild": "gale", "look": "slipway", "x": 83, "y": 238, "w": 7, "h": 4, "roof": "#3a62c0", "door": [86, 242],
+     "keeper": "Ceci Veyrane", "lines": ["Blue pennants snap on a long practice yard. A longsword leans against the door, and somebody has already tripped over it.", "Traditional melee fighters who train like the wind: wide, fast and clean. A sign says: Ask before you borrow the big sword."]},
+    {"id": "monk_hall", "name": "The Monk Guild Hall", "kind": "guild", "guild": "monk", "look": "ropeloft", "x": 81, "y": 265, "w": 7, "h": 4, "roof": "#d8c070", "door": [84, 269],
+     "keeper": "Dami Solvane", "lines": ["A white hall with a gold roof and a row of shields hung like windows. It is very quiet inside.", "Holy warriors who guard first. A sign says: Stand well, and the strike will follow."]},
+    {"id": "gator_hall", "name": "The Gator Guild Hall", "kind": "guild", "guild": "gator", "look": "dockshed", "x": 117, "y": 396, "w": 7, "h": 4, "roof": "#7a2a3a", "door": [120, 400],
+     "keeper": "Rev Kestrel", "lines": ["A bounty board covers one whole wall, and half of it is crossed out. Someone has painted a grinning gator over the door.", "Mercenaries and bounty hunters. A sign says: No credit. No refunds. No quiet."]},
+    {"id": "titan_hall", "name": "The Titan Guild Hall", "kind": "guild", "guild": "titan", "look": "burrow", "x": 90, "y": 416, "w": 7, "h": 4, "roof": "#2a3a5a", "door": [93, 420],
+     "keeper": "Chris Ironvale", "lines": ["The doorway is wider than it needs to be and the practice weights are bigger than a cart wheel.", "Heavy weapons, strength and a front line that does not move. A sign says: Bring a friend to lift that."]},
+    {"id": "tikkun_hall", "name": "The Tikkun Guild Hall", "kind": "guild", "guild": "tikkun", "look": "slipway", "x": 87, "y": 486, "w": 7, "h": 4, "roof": "#8a2a2a", "door": [90, 490],
+     "keeper": "Jish Arclayne", "lines": ["A narrow red hall with three seats at the long table and a lot of open maps. A bow hangs over each seat.", "Three founders, one elite guild: archery, stealth, magic and tactics. A sign says: Applications are read once."]},
+]
+for b in GR_BUILDINGS[:4]: rect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
+for b in GR_BUILDINGS[4:]: crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, ".")
+buildings += GR_BUILDINGS
 VG_LAMPS = [[x, 452 + i * 6] for i in range(0, 8) for x in (103, 106)] + [[x, 470] for x in range(76, 138, 8)] + [[103, 500], [106, 500], [103, 504], [106, 504], [129, 460], [133, 460], [131, 484], [134, 484], [95, 494], [103, 494]]
 _npcs = _json.load(open(_os.path.join(_here, "..", "data", "npcs.json")))
 _npcs = _npcs["npcs"] if isinstance(_npcs, dict) else _npcs

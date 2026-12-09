@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.24.7 The Gate Roster** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.24.7/) · [guide](#the-gate-roster-v0247)) 2026-12-09. The Gate Roster: five new combat guild halls, seven new followers and a v6 paper-cut cast.
+
 **v0.24.6.3 Desert Art Polish** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.24.6.3/) · [guide](#desert-art-polish-v02463)) 2026-12-09. Desert Art Polish: smoother art, real camels, truer lions and leopards, a Gloomwild panther and even mob sizes.
 
 **v0.24.6.2 Desert Art** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.24.6.2/) · [guide](#desert-art-v02462)) 2026-12-09. Desert Art: hand-drawn paper-cut horses, camels, cats, hunted animals and Gobi mobs.
@@ -263,7 +265,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.24.6.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.24.7) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.24.7** The Gate Roster | 2026-12-09 | Five combat guild halls, guild weapons and seven new paper-cut followers; Cobra and Moon wait for Yuhold. | [Play](https://sukonik.github.io/codemark/versions/v0.24.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.24.7/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.24.6.3** Desert Art Polish | 2026-12-09 | Smoother desert art: real camels, cleaner Shire, lions and leopards, a Gloomwild Black Panther, mobs sized 180%/80%/60%. | [Play](https://sukonik.github.io/codemark/versions/v0.24.6.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.24.6.3/m/) | [source](https://github.com/Sukonik/codemark/commit/c191d6a) |
 | **v0.24.6.2** Desert Art | 2026-12-09 | Hand-drawn art for 44 desert creatures: horses and camels, cats, hunted animals and Gobi mobs. | [Play](https://sukonik.github.io/codemark/versions/v0.24.6.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.24.6.2/m/) | [source](https://github.com/Sukonik/codemark/commit/ec0b699) |
 | **v0.24.6.1** Desert Sprite Fix | 2026-12-09 | Fixes blank desert animal and mob sprites; adds galleries. | [Play](https://sukonik.github.io/codemark/versions/v0.24.6.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.24.6.1/m/) | [source](https://github.com/Sukonik/codemark/commit/36be431) |
@@ -977,6 +980,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## The Gate Roster (v0.24.7)
+
+Visit Ceci and Dami in Kingsreach, Rev and Chris in Lyceria, and Jish, Fake and Lael in Voltgard. Join their guild, then ask them to follow you. Names are shortened by the Gate Registrar and all lore is DRAFT until Nate reviews it. Plan: docs/plans/v0.24.7-gate-roster.md.
+
 ## Desert Art Polish (v0.24.6.3)
 
 Look at the camels, lions and leopards again, and walk the Gloomwild at night: a black panther named Kivuli watches from the trees. Pet it a few times, then Take home. Mobs now come in three clear sizes: big bosses, mid elites and small commons. All lore is DRAFT until Nate reviews it. Plan: docs/plans/v0.24-barren-reach.md.
@@ -1670,7 +1677,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.24.6.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.24.7). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

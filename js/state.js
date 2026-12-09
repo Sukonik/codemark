@@ -1086,6 +1086,7 @@ export function doGuildJob(id, jobId) {
 export function guildWhy(id) {
   const g = guildDef(id); if (!g) return 'Unknown guild';
   if (S.guilds[id]) return 'Member';
+  if (g.locked) return g.locked;   // v0.24.7: the Kingdom 4 guilds wait for Yuhold
   const j = g.join || {};
   if (j.flag && !S.flags[j.flag]) return j.hint || 'Needs an introduction';
   for (const [sk, lv] of Object.entries(j.skills || {})) if (skillLevel(sk) < lv) return `Needs ${D.skills.skills.find(x => x.id === sk)?.name || sk} level ${lv}`;

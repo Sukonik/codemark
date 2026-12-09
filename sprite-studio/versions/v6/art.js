@@ -99,7 +99,7 @@ export function drawPerson(c,r,a,f,n){
 export function drawBeast(c,r,a,f,n){
  const {p,e}=pen(c),b=r.primary,t=r.accent,d=mix(b,I,.38),h=mix(b,'#fff4da',.32),fam=r.category,v=r.variant,bob=Math.sin(f*2*Math.PI/n)*2,walk=a==='walk'?Math.sin(f*2*Math.PI/n)*4:0,attack=a==='action'?Math.sin(Math.PI*f/Math.max(1,n-1))*5:0,boss=r.rank==='boss',wide=r.build==='massive'?1.08:r.build==='lean'?.92:1;
  c.save();c.translate(80,5);c.scale(wide,1);
- function eyes(x,y,rx=5){for(const side of [-1,1]){const xx=x+side*rx*1.7;e(xx,y,rx,r.eyes==='cute'?rx*1.3:rx*.85,I);e(xx-1.2,y-1.6,rx*.34,rx*.35,r.eyes==='glowing'?t:'#fff',null);}}
+ function eyes(x,y,rx=5){for(const side of [-1,1]){const xx=x+side*rx*1.7;e(xx,y,rx,r.eyes==='cute'?rx*1.3:rx*.85,/^#[0-9a-f]{6}$/i.test(r.iris||'')?r.iris:I);e(xx-1.2,y-1.6,rx*.34,rx*.35,r.eyes==='glowing'?t:'#fff',null);}}
  function spike(x,y,sz){p('M'+(x-sz*.45)+' '+y+' L'+x+' '+(y-sz)+' '+(x+sz*.45)+' '+y+'Z',t);}
  if(fam==='slimes'){
  p('M-49 112 Q-52 93 -34 '+(73-bob)+' Q-20 '+(36-bob)+' 0 '+(43-bob)+' Q23 '+(36-bob)+' 36 '+(73-bob)+' Q53 92 49 112 Q40 135 0 135 Q-40 135 -49 112Z',b);p('M-46 112 Q0 135 46 112 Q42 131 0 132 Q-42 131 -46 112Z',d,null);e(-14,68-bob,15,7,h,null);e(-30,81,4,3,'#fff',null);eyes(0,103,6);p('M-7 115 Q0 121 7 115',null,I,2);

@@ -6218,6 +6218,228 @@
           "snapshot": null
         }
       }
+    ],
+    "Gate roster (proposed)": [
+      {
+        "name": "Ceci Veyrane",
+        "where": "Kingsreach, Gale Guild hall",
+        "who": "Guild Leader of the Gale Guild, age 23. Registered at the Gate under a shortened name and a new surname.",
+        "unique": "The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower.",
+        "teaches": null,
+        "design": {
+          "appearance": "Clumsy, enthusiastic, determined. Deep red short bob, red eyes, fair skin; blue and white plate with silver and a gold circlet. A long scarf that always blows the wrong way. Longsword named Breeze.",
+          "signature": "Guild weapon and colours from the Gate roster handoff",
+          "hook": "Recurring character tied to The Gale Guild."
+        },
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Dami Solvane",
+        "where": "Kingsreach, Monk Guild hall",
+        "who": "Guild Leader of the Monk Guild, age 27. Registered at the Gate under a shortened name and a new surname.",
+        "unique": "The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower.",
+        "teaches": null,
+        "design": {
+          "appearance": "Devout, idealistic, disciplined. Short purple hair, brown eyes; a white and gold robe with a red sash and a gold circlet, a great shield on his arm. Holy sword and shield. Skin tone is a draft until checked against the source art.",
+          "signature": "Guild weapon and colours from the Gate roster handoff",
+          "hook": "Recurring character tied to The Monk Guild."
+        },
+        "setting": "Aldermark",
+        "kingdom": "Aldermark",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Rev Kestrel",
+        "where": "Lyceria, Gator Guild hall",
+        "who": "Guild Leader of the Gator Guild, age 25. Registered at the Gate under a shortened name and a new surname.",
+        "unique": "The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower.",
+        "teaches": null,
+        "design": {
+          "appearance": "Sarcastic, aggressive, battle-hungry. Burgundy long ponytail, amber-brown eyes, tan skin; a faded denim coat over black with burgundy trim, twin holsters on the hip, hip-cocked swagger. Dual pistols named Debit and Credit.",
+          "signature": "Guild weapon and colours from the Gate roster handoff",
+          "hook": "Recurring character tied to The Gator Guild."
+        },
+        "setting": "Lyceria",
+        "kingdom": "Lyceria",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Chris Ironvale",
+        "where": "Lyceria, Titan Guild hall",
+        "who": "Guild Leader of the Titan Guild, age 31. Registered at the Gate under a shortened name and a new surname.",
+        "unique": "The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower.",
+        "teaches": null,
+        "design": {
+          "appearance": "Proud, powerful, competitive. Blackish navy hair, fair skin, a huge frame in steel-blue plate with one giant left pauldron and a gold-edged cape. Greatsword he carries one-handed.",
+          "signature": "Guild weapon and colours from the Gate roster handoff",
+          "hook": "Recurring character tied to The Titan Guild."
+        },
+        "setting": "Lyceria",
+        "kingdom": "Lyceria",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Jish Arclayne",
+        "where": "Voltgard, Tikkun Guild hall",
+        "who": "Guild Leader of the Tikkun Guild, age 29. Registered at the Gate under a shortened name and a new surname.",
+        "unique": "The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower.",
+        "teaches": null,
+        "design": {
+          "appearance": "Confident, ambitious, charismatic, strategic. Long red hair, red eyes, golden-tan skin; black leather with red lacing, a gold circlet, a red cape and a quiver strap across the chest. Longbow. She flips a gold coin when she plans.",
+          "signature": "Guild weapon and colours from the Gate roster handoff",
+          "hook": "Recurring character tied to The Tikkun Guild."
+        },
+        "setting": "Voltgard",
+        "kingdom": "Voltgard",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Fake Voss",
+        "where": "Voltgard, Tikkun Guild hall",
+        "who": "Senior Member of the Tikkun Guild, age 26. Registered at the Gate under a shortened name and a new surname.",
+        "unique": "The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower.",
+        "teaches": null,
+        "design": {
+          "appearance": "Quiet, calculating, elusive. Ebony black hair under a low charcoal hat, dark eyes, fair skin; a long charcoal coat, a silver-grey scarf, one sleeve rolled for the knife. Assassin and precision specialist.",
+          "signature": "Guild weapon and colours from the Gate roster handoff",
+          "hook": "Recurring character tied to The Tikkun Guild."
+        },
+        "setting": "Voltgard",
+        "kingdom": "Voltgard",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Lael Virelle",
+        "where": "Voltgard, Tikkun Guild hall",
+        "who": "Senior Member of the Tikkun Guild, age 24. Registered at the Gate under a shortened name and a new surname.",
+        "unique": "The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower.",
+        "teaches": null,
+        "design": {
+          "appearance": "Intelligent, composed, magically gifted. Long orange hair, green eyes; a deep green robe with orange ribbons, a gold circlet with a green stone, a glowing brooch, a tall staff. Magic-oriented ranged support. Skin tone is a draft until checked against the source art.",
+          "signature": "Guild weapon and colours from the Gate roster handoff",
+          "hook": "Recurring character tied to The Tikkun Guild."
+        },
+        "setting": "Voltgard",
+        "kingdom": "Voltgard",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Asu Vexley",
+        "where": "Yuhold (opens in v0.25)",
+        "who": "Guild Leader of the Cobra Guild, age 28. Registered at the Gate under a shortened name and a new surname.",
+        "unique": "The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower.",
+        "teaches": null,
+        "design": {
+          "appearance": "Fierce, independent, competitive. Blonde medium-length waves, fair skin, athletic; green and gold leather with a single heavy pauldron and a sash, a heavy sword on her back. A former Tikkun member, which makes her and Jish rivals. Palette is a draft until checked against the source art.",
+          "signature": "Guild weapon and colours from the Gate roster handoff",
+          "hook": "Recurring character tied to The Cobra Guild."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Nora Valcrest",
+        "where": "Yuhold (opens in v0.25)",
+        "who": "Guild Leader of the Moon Guild, the Wind Princess, age 30. Registered at the Gate under a shortened name and a new surname.",
+        "unique": "The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower.",
+        "teaches": null,
+        "design": {
+          "appearance": "Regal, confident, commanding. Silver waist-length hair, crimson eyes, fair skin, tall; a blue and silver long coat with a red cape, a slim crown, a brooch of the moon. Wind-infused sword. The Wind Princess.",
+          "signature": "Guild weapon and colours from the Gate roster handoff",
+          "hook": "Recurring character tied to The Moon Guild."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Lima Thorne",
+        "where": "Yuhold (opens in v0.25)",
+        "who": "Senior Member of the Moon Guild, age 27. Registered at the Gate under a shortened name and a new surname.",
+        "unique": "The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower.",
+        "teaches": null,
+        "design": {
+          "appearance": "Serious, loyal, observant. Long blonde hair in a left-side ponytail, blue eyes; dark blue plate with black trim and a silver-edged cape, a knight's sword at her side. Nora's trusted knight. Skin tone is a draft until checked against the source art.",
+          "signature": "Guild weapon and colours from the Gate roster handoff",
+          "hook": "Recurring character tied to The Moon Guild."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      }
     ]
   },
   "combat_guilds": [
@@ -6304,6 +6526,62 @@
       "base": "Thalassor",
       "leader": "Nikos Andreou",
       "unique": "Fight in the surf and on rolling decks."
+    },
+    {
+      "name": "The Gale Guild",
+      "weapon": "Longsword",
+      "base": "Aldermark (Kingsreach)",
+      "leader": "Ceci Veyrane",
+      "unique": "Traditional swordsmen who fight like the wind: long reach, clean lines and a lot of enthusiasm. Their leader is new to the job and nobody minds.",
+      "proposed": true
+    },
+    {
+      "name": "The Monk Guild",
+      "weapon": "Holy sword and shield",
+      "base": "Aldermark (Kingsreach)",
+      "leader": "Dami Solvane",
+      "unique": "Holy warriors who train in guarding first and striking second. Discipline, patience and a very straight back.",
+      "proposed": true
+    },
+    {
+      "name": "The Gator Guild",
+      "weapon": "Dual pistols",
+      "base": "Lyceria (Lyceria)",
+      "leader": "Rev Kestrel",
+      "unique": "Mercenaries, bounty hunters and gunslingers. They fight loud, fast and for pay, and they keep their receipts.",
+      "proposed": true
+    },
+    {
+      "name": "The Titan Guild",
+      "weapon": "Greatsword",
+      "base": "Lyceria (Lyceria)",
+      "leader": "Chris Ironvale",
+      "unique": "Heavy weapons and a very big frontline. They win by being the last ones standing, and they like to be seen doing it.",
+      "proposed": true
+    },
+    {
+      "name": "The Tikkun Guild",
+      "weapon": "Longbow",
+      "base": "Voltgard (Voltgard)",
+      "leader": "Jish Arclayne",
+      "unique": "Three founding members, one elite guild: archery, stealth, magic and tactics. They pick their recruits and they are never wrong twice.",
+      "proposed": true
+    },
+    {
+      "name": "The Cobra Guild",
+      "weapon": "Heavy sword",
+      "base": "Yuhold (Yuhold)",
+      "leader": "Asu Vexley",
+      "unique": "Independent fighters and unconventional warriors. They strike hard, strike first and answer to nobody.",
+      "proposed": true
+    },
+    {
+      "name": "The Moon Guild",
+      "weapon": "Wind-infused sword",
+      "base": "Yuhold (Yuhold)",
+      "leader": "Nora Valcrest",
+      "unique": "Royal knights and elite guards. Disciplined swordsmanship, wind in the blade and a commander who never raises her voice.",
+      "proposed": true
     }
   ],
   "design_notes": {

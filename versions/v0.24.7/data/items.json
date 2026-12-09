@@ -1,0 +1,3537 @@
+{
+ "items": [
+  {
+   "id": "logs",
+   "name": "Logs",
+   "value": 3,
+   "color": "#8a5a32",
+   "icon": "log",
+   "cat": "material"
+  },
+  {
+   "id": "ore",
+   "name": "Copper ore",
+   "value": 5,
+   "color": "#c07a3e",
+   "icon": "ore",
+   "cat": "material"
+  },
+  {
+   "id": "grain",
+   "name": "Grain",
+   "value": 2,
+   "color": "#d9b54a",
+   "icon": "ear",
+   "cat": "grain"
+  },
+  {
+   "id": "ale",
+   "name": "Ale",
+   "value": 8,
+   "color": "#b5823a",
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "gel",
+   "name": "Slime gel",
+   "value": 4,
+   "color": "#7cc46a",
+   "icon": "blob",
+   "cat": "material"
+  },
+  {
+   "id": "buzzstone",
+   "name": "Buzzstone",
+   "value": 15,
+   "color": "#e8c01a",
+   "blurb": "Black and yellow. Spent at Enhancements (E) to enchant weapons, armor and jewelry.",
+   "icon": "gem",
+   "cat": "material"
+  },
+  {
+   "id": "silver_kin_necklace",
+   "name": "Silver Kin Necklace",
+   "value": 0,
+   "color": "#cfd6dc",
+   "quest": true,
+   "blurb": "Seals Kinship with a follower who has traveled with you 10 days. Offer it from F."
+  },
+  {
+   "id": "gold_union_ring",
+   "name": "Gold Union Ring",
+   "value": 0,
+   "color": "#ffcf4a",
+   "quest": true,
+   "blurb": "Seals Romance with a follower who has traveled with you 20 days. Offer it from F."
+  },
+  {
+   "id": "kinship_token",
+   "name": "Friendship Token",
+   "value": 0,
+   "color": "#8ac49a",
+   "quest": true,
+   "blurb": "Counts as 2 kinship days. One gift per follower per day."
+  },
+  {
+   "id": "kinship_charm",
+   "name": "Silver Friendship Charm",
+   "value": 0,
+   "color": "#a8c8e8",
+   "quest": true,
+   "blurb": "Counts as 3 kinship days. One gift per follower per day."
+  },
+  {
+   "id": "romance_letter",
+   "name": "Heartfelt Letter",
+   "value": 0,
+   "color": "#e8c8d8",
+   "quest": true,
+   "blurb": "Counts as 5 romance days. One gift per follower per day."
+  },
+  {
+   "id": "romance_keepsake",
+   "name": "Rose Keepsake",
+   "value": 0,
+   "color": "#d86a7a",
+   "quest": true,
+   "blurb": "Counts as 6 romance days. One gift per follower per day."
+  },
+  {
+   "id": "tova_heirloom",
+   "name": "Tova's lost heirloom axe-head",
+   "value": 0,
+   "color": "#b04a3a",
+   "quest": true,
+   "blurb": "Bring it back to Tova."
+  },
+  {
+   "id": "orrin_instrument",
+   "name": "Orrin's measuring rule",
+   "value": 0,
+   "color": "#c0763a",
+   "quest": true,
+   "blurb": "Bring it back to Orrin."
+  },
+  {
+   "id": "ines_chart",
+   "name": "Ines's expedition chart",
+   "value": 0,
+   "color": "#e8d8a8",
+   "quest": true,
+   "blurb": "Bring it back to Ines."
+  },
+  {
+   "id": "kaia_blade_case",
+   "name": "Kaia's old blade case",
+   "value": 0,
+   "color": "#4a6a7a",
+   "quest": true,
+   "blurb": "Bring it back to Kaia."
+  },
+  {
+   "id": "shard",
+   "name": "Shard of the First Mark",
+   "value": 0,
+   "color": "#9fd4ff",
+   "quest": true,
+   "icon": "gem",
+   "cat": "material"
+  },
+  {
+   "id": "jumpdrive",
+   "name": "USB-C JumpDrive",
+   "value": 0,
+   "color": "#7fd6ff",
+   "quest": true,
+   "icon": "usb",
+   "cat": "tech"
+  },
+  {
+   "id": "shashlik",
+   "name": "Georgy's Shashlik",
+   "value": 6,
+   "color": "#c4673a",
+   "use": {
+    "heal": 12,
+    "label": "Eat"
+   },
+   "icon": "skewer",
+   "cat": "food"
+  },
+  {
+   "id": "sea_salt",
+   "name": "Sea salt",
+   "value": 7,
+   "color": "#e8eef2",
+   "icon": "pile",
+   "cat": "material"
+  },
+  {
+   "id": "fishing_rod",
+   "name": "Hamish's fishing rod",
+   "value": 0,
+   "color": "#a07a4a",
+   "quest": true,
+   "icon": "rod",
+   "cat": "tool"
+  },
+  {
+   "id": "mackerel",
+   "name": "Mackerel",
+   "value": 6,
+   "color": "#6fa3b8",
+   "icon": "fish",
+   "cat": "fish"
+  },
+  {
+   "id": "snapper",
+   "name": "Red snapper",
+   "value": 12,
+   "color": "#d9604a",
+   "icon": "fish",
+   "cat": "fish"
+  },
+  {
+   "id": "old_boot",
+   "name": "Old boot",
+   "value": 1,
+   "color": "#6a5a48",
+   "icon": "boot",
+   "cat": "other"
+  },
+  {
+   "id": "grilled_mackerel",
+   "name": "Grilled mackerel",
+   "value": 12,
+   "color": "#c98a4a",
+   "use": {
+    "heal": 18,
+    "label": "Eat"
+   },
+   "icon": "fish",
+   "cat": "food"
+  },
+  {
+   "id": "snapper_stew",
+   "name": "Snapper stew",
+   "value": 22,
+   "color": "#c4573a",
+   "use": {
+    "heal": 32,
+    "label": "Eat"
+   },
+   "icon": "bowl",
+   "cat": "food"
+  },
+  {
+   "id": "stone",
+   "name": "Cut stone",
+   "value": 5,
+   "color": "#9a9a96",
+   "icon": "rock",
+   "cat": "material"
+  },
+  {
+   "id": "plank",
+   "name": "Planks",
+   "value": 4,
+   "color": "#b98a52",
+   "icon": "plank",
+   "cat": "material"
+  },
+  {
+   "id": "honey",
+   "name": "Amber honey",
+   "value": 9,
+   "color": "#e0a030",
+   "use": {
+    "heal": 15,
+    "label": "Eat"
+   },
+   "icon": "jar",
+   "cat": "food"
+  },
+  {
+   "id": "miners_stew",
+   "name": "Miner's stew",
+   "value": 10,
+   "color": "#a0603a",
+   "use": {
+    "heal": 30,
+    "label": "Eat"
+   },
+   "icon": "bowl",
+   "cat": "food"
+  },
+  {
+   "id": "mead",
+   "name": "Honey mead",
+   "value": 9,
+   "color": "#d9a23a",
+   "use": {
+    "heal": 6,
+    "label": "Drink"
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "honey_tea",
+   "name": "Honey tea",
+   "value": 6,
+   "color": "#c9a060",
+   "use": {
+    "heal": 8,
+    "label": "Drink"
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "salt_lemonade",
+   "name": "Salted lemonade",
+   "value": 6,
+   "color": "#e8e0a0",
+   "use": {
+    "heal": 7,
+    "label": "Drink"
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "cider",
+   "name": "Apple cider",
+   "value": 6,
+   "color": "#c97a3a",
+   "use": {
+    "heal": 7,
+    "label": "Drink"
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "ska_horn",
+   "name": "Ska Horn",
+   "value": 45,
+   "instrument": true,
+   "blurb": "Bright and brassy. Easy to hear, easy to love."
+  },
+  {
+   "id": "skank_guitar",
+   "name": "Skank Guitar",
+   "value": 70,
+   "instrument": true,
+   "blurb": "Chops the off-beat clean. A wider groove window."
+  },
+  {
+   "id": "washboard",
+   "name": "Washboard",
+   "value": 30,
+   "instrument": true,
+   "blurb": "Cheap, loud and a little silly. The tips are in coins and pity."
+  },
+  {
+   "id": "upright_bass",
+   "name": "Upright Bass",
+   "value": 110,
+   "instrument": true,
+   "blurb": "Heavy to carry, lovely to hear. The widest groove window."
+  },
+  {
+   "id": "raw_meat",
+   "name": "Raw Meat",
+   "value": 6,
+   "color": "#c05a5a",
+   "blurb": "Fresh game or farm meat. Sold at the Royal Market.",
+   "icon": "steak",
+   "cat": "meat"
+  },
+  {
+   "id": "hide",
+   "name": "Hide",
+   "value": 8,
+   "color": "#a07a4a",
+   "blurb": "A tanned-ready hide from a hunt.",
+   "icon": "pelt",
+   "cat": "hide"
+  },
+  {
+   "id": "fur",
+   "name": "Pelt",
+   "value": 12,
+   "color": "#8a5a3a",
+   "blurb": "A soft pelt from a fox, mink or skunk.",
+   "icon": "pelt",
+   "cat": "hide"
+  },
+  {
+   "id": "egg",
+   "name": "Egg",
+   "value": 3,
+   "color": "#f0e6d2",
+   "blurb": "Collected from hens and ducks on your land.",
+   "icon": "egg",
+   "cat": "animal"
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "value": 5,
+   "color": "#f4f4ee",
+   "blurb": "Fresh milk from your cows and goats.",
+   "icon": "bottle",
+   "cat": "animal"
+  },
+  {
+   "id": "wool",
+   "name": "Wool",
+   "value": 5,
+   "color": "#ece6da",
+   "blurb": "Fleece from your sheep.",
+   "icon": "wool",
+   "cat": "animal"
+  },
+  {
+   "id": "feather",
+   "name": "Feather",
+   "value": 2,
+   "color": "#d8c8a8",
+   "blurb": "A bright feather from a rooster.",
+   "icon": "feather",
+   "cat": "animal"
+  },
+  {
+   "id": "truffle",
+   "name": "Truffle",
+   "value": 14,
+   "color": "#5a4a3a",
+   "blurb": "Your pig sniffed this out. A rare treat.",
+   "icon": "nut",
+   "cat": "food"
+  },
+  {
+   "id": "venison",
+   "name": "Venison",
+   "value": 9,
+   "color": "#a8483a",
+   "icon": "steak",
+   "cat": "meat"
+  },
+  {
+   "id": "rabbit_meat",
+   "name": "Rabbit meat",
+   "value": 5,
+   "color": "#d0806a",
+   "icon": "drumstick",
+   "cat": "meat"
+  },
+  {
+   "id": "rabbit_pelt",
+   "name": "Rabbit pelt",
+   "value": 5,
+   "color": "#d8d0c4",
+   "icon": "pelt",
+   "cat": "hide"
+  },
+  {
+   "id": "mink_pelt",
+   "name": "Mink pelt",
+   "value": 12,
+   "color": "#4a3326",
+   "icon": "pelt",
+   "cat": "hide"
+  },
+  {
+   "id": "fox_pelt",
+   "name": "Fox pelt",
+   "value": 11,
+   "color": "#c8641e",
+   "icon": "pelt",
+   "cat": "hide"
+  },
+  {
+   "id": "skunk_pelt",
+   "name": "Skunk pelt",
+   "value": 6,
+   "color": "#2a2a30",
+   "icon": "pelt",
+   "cat": "hide"
+  },
+  {
+   "id": "antler",
+   "name": "Antlers",
+   "value": 8,
+   "color": "#c9b48a",
+   "icon": "antler",
+   "cat": "hide"
+  },
+  {
+   "id": "bread",
+   "name": "Farmhouse bread",
+   "value": 8,
+   "color": "#c99a5a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 14,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "veggie_soup",
+   "name": "Garden soup",
+   "value": 10,
+   "color": "#9ab85a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 20,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "potato_mash",
+   "name": "Buttered potatoes",
+   "value": 9,
+   "color": "#e4cf8a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 18,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "roast_venison",
+   "name": "Roast venison",
+   "value": 18,
+   "color": "#8a4a32",
+   "icon": "steak",
+   "cat": "food",
+   "use": {
+    "heal": 30,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "rabbit_stew",
+   "name": "Rabbit stew",
+   "value": 16,
+   "color": "#b07a4a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 26,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "apple_tart",
+   "name": "Apple tart",
+   "value": 14,
+   "color": "#d0884a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 22,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "berry_jam",
+   "name": "Berry jam",
+   "value": 12,
+   "color": "#a0305a",
+   "icon": "jar",
+   "cat": "food",
+   "use": {
+    "heal": 16,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "bean_chili",
+   "name": "Bean chili",
+   "value": 13,
+   "color": "#a0522d",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 24,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "pumpkin_soup",
+   "name": "Pumpkin soup",
+   "value": 14,
+   "color": "#e08a2a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 24,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "stir_fry",
+   "name": "Garden stir fry",
+   "value": 15,
+   "color": "#7aa84a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 26,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "fruit_plate",
+   "name": "Fruit plate",
+   "value": 11,
+   "color": "#e8708a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 18,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "kiwi_tart",
+   "name": "Kiwi tart",
+   "value": 15,
+   "color": "#8aba3a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 24,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "iron_bar",
+   "name": "Iron bar",
+   "value": 8,
+   "color": "#8a949c",
+   "icon": "pile",
+   "cat": "material"
+  },
+  {
+   "id": "nails",
+   "name": "Nails",
+   "value": 5,
+   "color": "#6a7078",
+   "icon": "pile",
+   "cat": "material"
+  },
+  {
+   "id": "horseshoe",
+   "name": "Horseshoe",
+   "value": 14,
+   "color": "#7a828a",
+   "icon": "rock",
+   "cat": "trade"
+  },
+  {
+   "id": "iron_pot",
+   "name": "Iron pot",
+   "value": 22,
+   "color": "#4a4e52",
+   "icon": "bowl",
+   "cat": "trade"
+  },
+  {
+   "id": "hinges",
+   "name": "Door hinges",
+   "value": 11,
+   "color": "#707880",
+   "icon": "rock",
+   "cat": "trade"
+  },
+  {
+   "id": "wine",
+   "name": "Red wine",
+   "value": 30,
+   "color": "#7a1f3a",
+   "icon": "bottle",
+   "cat": "drink",
+   "use": {
+    "heal": 8,
+    "label": "Drink"
+   }
+  },
+  {
+   "id": "cheese",
+   "name": "Farm cheese",
+   "value": 14,
+   "color": "#e8c860",
+   "icon": "jar",
+   "cat": "food",
+   "use": {
+    "heal": 12,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "smoked_meat",
+   "name": "Smoked meat",
+   "value": 12,
+   "color": "#8a4a3a",
+   "icon": "steak",
+   "cat": "food",
+   "use": {
+    "heal": 16,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "smoked_fish",
+   "name": "Smoked fish",
+   "value": 11,
+   "color": "#b88a5a",
+   "icon": "fish",
+   "cat": "food",
+   "use": {
+    "heal": 14,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "produce_crate",
+   "name": "Produce crate",
+   "value": 32,
+   "color": "#7aa84a",
+   "icon": "pile",
+   "cat": "trade"
+  },
+  {
+   "id": "trade_goods",
+   "name": "Trade goods",
+   "value": 13,
+   "color": "#9a8a6a",
+   "icon": "pile",
+   "cat": "trade"
+  },
+  {
+   "id": "hard_cider",
+   "name": "Hard cider",
+   "value": 20,
+   "color": "#b8622a",
+   "icon": "mug",
+   "cat": "drink",
+   "use": {
+    "heal": 8,
+    "label": "Drink"
+   }
+  },
+  {
+   "id": "plain_tunic",
+   "name": "Plain tunic",
+   "value": 19,
+   "color": "#b9a98a",
+   "icon": "pile",
+   "cat": "other"
+  },
+  {
+   "id": "travel_cloak",
+   "name": "Traveller's cloak",
+   "value": 34,
+   "color": "#6a7a5a",
+   "icon": "pile",
+   "cat": "other"
+  },
+  {
+   "id": "noble_finery",
+   "name": "Noble finery",
+   "value": 58,
+   "color": "#7a5a9a",
+   "icon": "pile",
+   "cat": "other"
+  },
+  {
+   "id": "garlic_bread",
+   "name": "Garlic bread",
+   "value": 14,
+   "color": "#d9a45a",
+   "icon": "pile",
+   "cat": "food",
+   "use": {
+    "heal": 22,
+    "label": "Eat",
+    "meal": {
+     "kind": "guard",
+     "amount": 5,
+     "minutes": 15
+    }
+   }
+  },
+  {
+   "id": "honey_cake",
+   "name": "Honey cake",
+   "value": 22,
+   "color": "#e0b040",
+   "icon": "steak",
+   "cat": "food",
+   "use": {
+    "heal": 28,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 8,
+     "minutes": 15
+    }
+   }
+  },
+  {
+   "id": "fish_chowder",
+   "name": "Fish chowder",
+   "value": 24,
+   "color": "#c8b890",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 36,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 10,
+     "minutes": 20
+    }
+   }
+  },
+  {
+   "id": "venison_stew",
+   "name": "Venison stew",
+   "value": 30,
+   "color": "#7a3a22",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 42,
+    "label": "Eat",
+    "meal": {
+     "kind": "might",
+     "amount": 2,
+     "minutes": 20
+    }
+   }
+  },
+  {
+   "id": "hunters_pie",
+   "name": "Hunter's pie",
+   "value": 34,
+   "color": "#a0663a",
+   "icon": "steak",
+   "cat": "food",
+   "use": {
+    "heal": 46,
+    "label": "Eat",
+    "meal": {
+     "kind": "guard",
+     "amount": 8,
+     "minutes": 20
+    }
+   }
+  },
+  {
+   "id": "royal_feast",
+   "name": "Royal feast",
+   "value": 70,
+   "color": "#c8963a",
+   "icon": "steak",
+   "cat": "food",
+   "use": {
+    "heal": 80,
+    "label": "Eat",
+    "meal": {
+     "kind": "might",
+     "amount": 3,
+     "minutes": 30
+    }
+   }
+  },
+  {
+   "id": "whetstone",
+   "name": "Whetstone",
+   "value": 16,
+   "color": "#9aa4ac",
+   "icon": "pile",
+   "cat": "material",
+   "use": {
+    "label": "Sharpen",
+    "meal": {
+     "kind": "might",
+     "amount": 2,
+     "minutes": 30
+    }
+   }
+  },
+  {
+   "id": "jons_thumb_drive",
+   "name": "Jon's Thumb Drive 12",
+   "value": 0,
+   "color": "#6ad0e8",
+   "quest": true,
+   "blurb": "A USB-C thumb drive copied with Jon Saphir's help. It carries a white magic spell that makes crops grow. Use it to learn Bloom."
+  },
+  {
+   "id": "gold_mansion_key",
+   "name": "Gold Mansion Key",
+   "value": 0,
+   "color": "#e8c24a",
+   "quest": true,
+   "blurb": "King Aldric's key to the Gold Mansion on the Orchard Road."
+  },
+  {
+   "id": "black_beast_letter",
+   "name": "Black Beast Letter",
+   "value": 0,
+   "color": "#d8b84a",
+   "quest": true,
+   "blurb": "A thick envelope sealed with a black beast on gold. Inside: 'You own a house in Lyceria. We should talk. Find the hall behind the Lantern Market. Come alone. I. K.'"
+  },
+  {
+   "id": "tea_leaves",
+   "name": "Tea leaves",
+   "value": 4,
+   "color": "#5f8a3a",
+   "icon": "pile",
+   "cat": "crop"
+  },
+  {
+   "id": "green_tea",
+   "name": "Green tea",
+   "value": 7,
+   "color": "#9ab84a",
+   "use": {
+    "heal": 10,
+    "label": "Drink"
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "matcha",
+   "name": "Matcha",
+   "value": 18,
+   "color": "#5a9a3a",
+   "use": {
+    "heal": 22,
+    "label": "Drink"
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "rice",
+   "name": "Rice",
+   "value": 3,
+   "color": "#efe8d0",
+   "icon": "pile",
+   "cat": "crop"
+  },
+  {
+   "id": "rice_ball",
+   "name": "Rice ball",
+   "value": 9,
+   "color": "#f4f0e0",
+   "use": {
+    "heal": 16,
+    "label": "Eat"
+   },
+   "icon": "pile",
+   "cat": "food"
+  },
+  {
+   "id": "kiwi",
+   "name": "Kiwi",
+   "value": 5,
+   "color": "#8aba3a",
+   "use": {
+    "heal": 6,
+    "label": "Eat"
+   },
+   "icon": "pile",
+   "cat": "food"
+  },
+  {
+   "id": "tea_set",
+   "name": "Blue-glaze tea set",
+   "value": 40,
+   "color": "#4a7ab0",
+   "icon": "mug",
+   "cat": "gift"
+  },
+  {
+   "id": "genmaicha",
+   "name": "Genmaicha",
+   "value": 11,
+   "color": "#b8a040",
+   "use": {
+    "heal": 14,
+    "label": "Drink",
+    "meal": {
+     "kind": "swift",
+     "amount": 6,
+     "minutes": 15
+    }
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "hojicha",
+   "name": "Hojicha",
+   "value": 10,
+   "color": "#8a5a30",
+   "use": {
+    "heal": 12,
+    "label": "Drink",
+    "meal": {
+     "kind": "guard",
+     "amount": 3,
+     "minutes": 15
+    }
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "jons_blend",
+   "name": "Jon's Easy Blend",
+   "value": 24,
+   "color": "#c0d890",
+   "use": {
+    "heal": 20,
+    "label": "Drink",
+    "meal": {
+     "kind": "swift",
+     "amount": 8,
+     "minutes": 20
+    }
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "tea_mochi",
+   "name": "Tea mochi",
+   "value": 14,
+   "color": "#a8c870",
+   "use": {
+    "heal": 20,
+    "label": "Eat"
+   },
+   "icon": "pile",
+   "cat": "food"
+  },
+  {
+   "id": "sake",
+   "name": "Teahaven sake",
+   "value": 12,
+   "color": "#e8e4d0",
+   "use": {
+    "heal": 10,
+    "label": "Drink",
+    "meal": {
+     "kind": "might",
+     "amount": 1,
+     "minutes": 10
+    }
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "nigori_sake",
+   "name": "Nigori sake",
+   "value": 16,
+   "color": "#f4f0e4",
+   "use": {
+    "heal": 14,
+    "label": "Drink",
+    "meal": {
+     "kind": "guard",
+     "amount": 3,
+     "minutes": 10
+    }
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "alexs_reserve",
+   "name": "Alex's Reserve",
+   "value": 60,
+   "color": "#f0d890",
+   "use": {
+    "heal": 30,
+    "label": "Drink",
+    "meal": {
+     "kind": "might",
+     "amount": 2,
+     "minutes": 20
+    }
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "moon_key",
+   "name": "Moon Key",
+   "value": 0,
+   "color": "#8aa0d8",
+   "quest": true,
+   "blurb": "A thin silver key cut from moonlight, warm to the touch. It opens the Order's ledger room, but only between nine at night and five in the morning. From Nadia Sahrani."
+  },
+  {
+   "id": "indigo_token",
+   "name": "Nadia's Indigo Token",
+   "value": 0,
+   "color": "#3a3a8a",
+   "quest": true,
+   "blurb": "A small indigo-dyed token stitched with a gold thread. Princess Nadia gives one to everyone who helped end the Order. Servants who see it will help you quietly."
+  },
+  {
+   "id": "bamboo",
+   "name": "Bamboo",
+   "value": 2,
+   "color": "#63b055",
+   "icon": "log",
+   "cat": "material"
+  },
+  {
+   "id": "thumb_drive_99",
+   "name": "Alex's Thumb Drive 99",
+   "value": 0,
+   "color": "#b8c4d8",
+   "quest": true,
+   "blurb": "Capsule tech from Alex. Stores your vehicles and brings them back beside you. Never sold, never lost."
+  },
+  {
+   "id": "waterskin",
+   "name": "Waterskin",
+   "value": 20,
+   "color": "#b08a4a",
+   "quest": true,
+   "blurb": "A goatskin you carry in the Barren Reach. With it you can hold 160 water instead of 60. Refill at the oasis."
+  },
+  {
+   "id": "dune_glass",
+   "name": "Dune glass",
+   "value": 35,
+   "color": "#8fd8d0",
+   "blurb": "A piece of glass blown from desert sand, clear green at the edges. Rosa Lindqvist makes them."
+  },
+  {
+   "id": "glass_beads",
+   "name": "Glass beads",
+   "value": 30,
+   "color": "#8fd8d0",
+   "blurb": "Small green-edged beads. Good for trade and trim.",
+   "icon": "pile"
+  },
+  {
+   "id": "glass_flask",
+   "name": "Glass flask",
+   "value": 110,
+   "color": "#a8e8e0",
+   "blurb": "A stoppered flask that keeps water cool. Carry it in the desert and your water lasts longer (+30).",
+   "icon": "bottle"
+  },
+  {
+   "id": "sun_lantern",
+   "name": "Sun lantern",
+   "value": 190,
+   "color": "#ffd86a",
+   "blurb": "A lantern that catches the day and gives it back at night. Pretty, and worth a lot.",
+   "icon": "jar"
+  },
+  {
+   "id": "glass_fox",
+   "name": "Glass fox",
+   "value": 260,
+   "color": "#c8f0e8",
+   "blurb": "A tiny fox blown from dune glass, with a curl of amber in the tail.",
+   "icon": "blob"
+  },
+  {
+   "id": "wind_chime",
+   "name": "Wind chime",
+   "value": 330,
+   "color": "#9ad8e8",
+   "blurb": "Glass tubes on yucca cord. The wind plays them for free.",
+   "icon": "rod"
+  },
+  {
+   "id": "sunstone_lens",
+   "name": "Sunstone lens",
+   "value": 480,
+   "color": "#ffe08a",
+   "blurb": "A clear lens ground from the best dune glass. Collectors pay a great deal for it.",
+   "icon": "gem"
+  },
+  {
+   "id": "frog_legs",
+   "name": "Frog legs",
+   "value": 6,
+   "color": "#9ab86a",
+   "blurb": "Small, pale and surprisingly good fried."
+  },
+  {
+   "id": "gazelle_horn",
+   "name": "Gazelle horn",
+   "value": 12,
+   "color": "#3a2a22",
+   "blurb": "A slim ridged horn."
+  },
+  {
+   "id": "fennec_pelt",
+   "name": "Fennec pelt",
+   "value": 16,
+   "color": "#f0d8a8",
+   "blurb": "Cream fur with a silky feel. Warm at night."
+  },
+  {
+   "id": "viper_fang",
+   "name": "Viper fang",
+   "value": 14,
+   "color": "#e8e0c0",
+   "blurb": "A hollow fang that still looks wet."
+  },
+  {
+   "id": "ibex_horn",
+   "name": "Ibex horn",
+   "value": 22,
+   "color": "#6a5a48",
+   "blurb": "A long ridged horn that curves back over the skull."
+  },
+  {
+   "id": "worm_gland",
+   "name": "Worm gland",
+   "value": 60,
+   "color": "#c8a040",
+   "blurb": "An acid sac. Alchemists pay well for it."
+  },
+  {
+   "id": "gobi_bear_claw",
+   "name": "Gobi bear claw",
+   "value": 55,
+   "color": "#d8c8a8",
+   "blurb": "A claw that cracks stone."
+  },
+  {
+   "id": "snow_leopard_pelt",
+   "name": "Snow leopard pelt",
+   "value": 40,
+   "color": "#e8ecf0",
+   "blurb": "Pale fur with ink-dark rosettes."
+  },
+  {
+   "id": "saiga_horn",
+   "name": "Saiga horn",
+   "value": 18,
+   "color": "#d8c898",
+   "blurb": "A pale amber horn."
+  },
+  {
+   "id": "vulture_bone",
+   "name": "Vulture bone",
+   "value": 16,
+   "color": "#e8e0c8",
+   "blurb": "A hollow bone, light as a reed."
+  },
+  {
+   "id": "dune_viper_scale",
+   "name": "Dune viper scale",
+   "value": 9,
+   "color": "#d8c088",
+   "blurb": "A sand-gold scale."
+  },
+  {
+   "id": "shadow_cat_whisker",
+   "name": "Shadow cat whisker",
+   "value": 8,
+   "color": "#4a4a52",
+   "blurb": "A stiff dark whisker."
+  },
+  {
+   "id": "argali_horn",
+   "name": "Argali horn",
+   "value": 30,
+   "color": "#c8b898",
+   "blurb": "A massive spiral horn."
+  },
+  {
+   "id": "jerboa_tail",
+   "name": "Jerboa tail tuft",
+   "value": 6,
+   "color": "#d8b078",
+   "blurb": "A tiny tufted tail. Shiny things stick to it."
+  },
+  {
+   "id": "whistling_sand",
+   "name": "Whistling sand",
+   "value": 70,
+   "color": "#d8c8a0",
+   "blurb": "Sand that hums when you hold it."
+  },
+  {
+   "id": "saxaul_wood",
+   "name": "Saxaul wood",
+   "value": 45,
+   "color": "#7a6a3a",
+   "blurb": "Dense desert wood that sparks when dry."
+  },
+  {
+   "id": "stalker_feather",
+   "name": "Stalker feather",
+   "value": 20,
+   "color": "#c8a068",
+   "blurb": "A barred sand-coloured feather."
+  }
+ ],
+ "fishing": {
+  "rod": "fishing_rod",
+  "xp": 10,
+  "chance": 0.62,
+  "gapMs": 1200,
+  "catch": [
+   {
+    "item": "mackerel",
+    "w": 60
+   },
+   {
+    "item": "snapper",
+    "w": 22,
+    "minLevel": 3
+   },
+   {
+    "item": "old_boot",
+    "w": 10
+   }
+  ]
+ },
+ "resources": {
+  "T": {
+   "id": "tree",
+   "label": "Chop",
+   "skill": "woodcutting",
+   "item": "logs",
+   "xp": 12,
+   "respawn": 45,
+   "chance": 0.55
+  },
+  "R": {
+   "id": "rock",
+   "label": "Mine",
+   "skill": "mining",
+   "item": "ore",
+   "xp": 16,
+   "respawn": 70,
+   "chance": 0.45,
+   "bonus": {
+    "place": "gloomwilds",
+    "item": "buzzstone",
+    "chance": 0.06
+   }
+  },
+  "W": {
+   "id": "wheat",
+   "label": "Harvest",
+   "skill": "farming",
+   "item": "grain",
+   "xp": 8,
+   "respawn": 30,
+   "chance": 0.8
+  },
+  "J": {
+   "id": "jtree",
+   "label": "Chop",
+   "skill": "woodcutting",
+   "item": "logs",
+   "xp": 14,
+   "respawn": 50,
+   "chance": 0.5
+  },
+  "V": {
+   "id": "vine",
+   "label": "Cut vines",
+   "skill": "woodcutting",
+   "item": "logs",
+   "xp": 8,
+   "respawn": 35,
+   "chance": 0.7
+  },
+  "B": {
+   "id": "bush",
+   "label": "Clear brush",
+   "skill": "woodcutting",
+   "item": "logs",
+   "xp": 6,
+   "respawn": 30,
+   "chance": 0.8
+  },
+  "A": {
+   "id": "apple_tree",
+   "label": "Pick apples",
+   "skill": "farming",
+   "item": "apple",
+   "xp": 9,
+   "respawn": 40,
+   "chance": 0.85
+  },
+  "Y": {
+   "id": "pear_tree",
+   "label": "Pick pears",
+   "skill": "farming",
+   "item": "pear",
+   "xp": 9,
+   "respawn": 40,
+   "chance": 0.85
+  },
+  "G": {
+   "id": "grapevine",
+   "label": "Pick grapes",
+   "skill": "farming",
+   "item": "grapes",
+   "xp": 10,
+   "respawn": 45,
+   "chance": 0.8
+  },
+  "K": {
+   "id": "kiwi_vine",
+   "label": "Pick kiwi",
+   "skill": "farming",
+   "item": "kiwi",
+   "xp": 12,
+   "respawn": 55,
+   "chance": 0.7
+  },
+  "b": {
+   "id": "bamboo",
+   "label": "Cut bamboo",
+   "skill": "woodcutting",
+   "item": "bamboo",
+   "xp": 10,
+   "respawn": 40,
+   "chance": 0.65
+  }
+ },
+ "enemies": {
+  "slime": {
+   "name": "Slime",
+   "hp": 7,
+   "damage": 2,
+   "speed": 38,
+   "xp": 18,
+   "drop": "gel",
+   "dropChance": 0.7,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 40
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 5
+     }
+    ]
+   },
+   "tier": "weak"
+  },
+  "orange_slime": {
+   "like": "slime",
+   "name": "Orange slime",
+   "sprite": "slime_orange",
+   "tier": "weak"
+  },
+  "troll": {
+   "name": "Troll",
+   "hp": 35,
+   "damage": 10,
+   "speed": 38,
+   "xp": 90,
+   "hitMs": 1600,
+   "aggro": 130,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 50
+     },
+     {
+      "kind": "ok",
+      "w": 30
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "tier": "epic"
+  },
+  "foamy": {
+   "like": "slime",
+   "name": "Foamy",
+   "sprite": "foamy",
+   "sea": true,
+   "tier": "weak"
+  },
+  "sea_serpent": {
+   "like": "troll",
+   "name": "Sea Serpent",
+   "sprite": "serpent",
+   "sea": true,
+   "hitMs": 1500,
+   "aggro": 170,
+   "hours": [
+    18,
+    6
+   ],
+   "hidesByDay": true,
+   "tier": "epic"
+  },
+  "mermaid": {
+   "name": "Mermaid",
+   "sprite": "mermaid",
+   "sea": true,
+   "hp": 14,
+   "damage": 5,
+   "speed": 34,
+   "xp": 40,
+   "aggro": 0,
+   "neutral": true,
+   "cause": "mermaid",
+   "hitMs": 1200,
+   "talk": true,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 60
+     },
+     {
+      "kind": "epic",
+      "w": 40
+     }
+    ]
+   },
+   "tier": "weak"
+  },
+  "kraken": {
+   "name": "Giant Kraken",
+   "sprite": "kraken",
+   "sea": true,
+   "hp": 70,
+   "damage": 20,
+   "speed": 34,
+   "xp": 400,
+   "hitMs": 1900,
+   "aggro": 200,
+   "reach": 64,
+   "hours": [
+    15,
+    6
+   ],
+   "calmFrom": 18,
+   "provokes": true,
+   "resistsCalm": true,
+   "big": true,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "super",
+      "w": 60
+     },
+     {
+      "kind": "epic",
+      "w": 40
+     }
+    ]
+   },
+   "tier": "super"
+  },
+  "spore_slime": {
+   "name": "Spore Slime",
+   "sprite": "spore_slime",
+   "tier": "common",
+   "hp": 9,
+   "damage": 2,
+   "speed": 36,
+   "xp": 22,
+   "aggro": 130,
+   "hitMs": 1300,
+   "jungle": true,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 35
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "poison": 2,
+   "drop": "gel",
+   "dropChance": 0.6
+  },
+  "horned_beetle": {
+   "name": "Horned Beetle",
+   "sprite": "horned_beetle",
+   "tier": "common",
+   "hp": 14,
+   "damage": 3,
+   "speed": 34,
+   "xp": 24,
+   "aggro": 120,
+   "hitMs": 1500,
+   "jungle": true,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 35
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "lunge": {
+    "range": 90,
+    "windup": 350,
+    "ms": 380,
+    "mult": 3.2,
+    "cd": 3500
+   }
+  },
+  "creepy_moth": {
+   "name": "Creepy Moth",
+   "sprite": "creepy_moth",
+   "tier": "common",
+   "hp": 6,
+   "damage": 2,
+   "speed": 52,
+   "xp": 20,
+   "aggro": 150,
+   "hitMs": 1300,
+   "jungle": true,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 35
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "erratic": 0.9,
+   "poison": 1
+  },
+  "goober_goblin": {
+   "name": "Goober Goblin",
+   "sprite": "goober_goblin",
+   "tier": "common",
+   "hp": 10,
+   "damage": 2,
+   "speed": 46,
+   "xp": 26,
+   "aggro": 140,
+   "hitMs": 1400,
+   "jungle": true,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 35
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "pilfer": [
+    2,
+    6
+   ]
+  },
+  "jungle_dog": {
+   "name": "Jungle Dog",
+   "sprite": "jungle_dog",
+   "tier": "common",
+   "hp": 10,
+   "damage": 3,
+   "speed": 60,
+   "xp": 24,
+   "aggro": 160,
+   "hitMs": 1100,
+   "jungle": true,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 35
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   }
+  },
+  "evil_pixy": {
+   "name": "Evil Pixy",
+   "sprite": "evil_pixy",
+   "tier": "common",
+   "hp": 5,
+   "damage": 1,
+   "speed": 56,
+   "xp": 24,
+   "aggro": 160,
+   "hitMs": 1300,
+   "jungle": true,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 35
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "erratic": 0.7,
+   "drain": 6
+  },
+  "velociraptor": {
+   "name": "Velociraptor",
+   "sprite": "velociraptor",
+   "tier": "epic",
+   "hp": 32,
+   "damage": 5,
+   "speed": 66,
+   "xp": 110,
+   "aggro": 190,
+   "hitMs": 1100,
+   "jungle": true,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 15
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "buzzstone",
+      "w": 10
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   },
+   "lunge": {
+    "range": 130,
+    "windup": 300,
+    "ms": 420,
+    "mult": 3.4,
+    "cd": 3000
+   }
+  },
+  "saber_cat": {
+   "name": "Saber Cat",
+   "sprite": "saber_cat",
+   "tier": "epic",
+   "hp": 38,
+   "damage": 6,
+   "speed": 58,
+   "xp": 130,
+   "aggro": 180,
+   "hitMs": 1200,
+   "jungle": true,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 15
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "buzzstone",
+      "w": 10
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   },
+   "lunge": {
+    "range": 140,
+    "windup": 420,
+    "ms": 450,
+    "mult": 3.8,
+    "cd": 4200
+   }
+  },
+  "thornback_boar": {
+   "name": "Thornback Boar",
+   "sprite": "thornback_boar",
+   "tier": "epic",
+   "hp": 48,
+   "damage": 5,
+   "speed": 44,
+   "xp": 120,
+   "aggro": 150,
+   "hitMs": 1500,
+   "jungle": true,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 15
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "buzzstone",
+      "w": 10
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   },
+   "lunge": {
+    "range": 160,
+    "windup": 600,
+    "ms": 600,
+    "mult": 3.0,
+    "cd": 5000
+   }
+  },
+  "mire_crocodile": {
+   "name": "Mire Crocodile",
+   "sprite": "mire_crocodile",
+   "tier": "epic",
+   "hp": 56,
+   "damage": 7,
+   "speed": 30,
+   "xp": 140,
+   "aggro": 100,
+   "hitMs": 1700,
+   "jungle": true,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 15
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "buzzstone",
+      "w": 10
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "dire_wolf": {
+   "name": "Dire Wolf",
+   "sprite": "dire_wolf",
+   "tier": "super",
+   "hp": 75,
+   "damage": 8,
+   "speed": 62,
+   "xp": 320,
+   "aggro": 240,
+   "hitMs": 1400,
+   "jungle": true,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 55
+     },
+     {
+      "kind": "super",
+      "w": 25
+     },
+     {
+      "kind": "buzzstone",
+      "w": 20
+     }
+    ]
+   },
+   "howl": {
+    "radius": 320,
+    "every": 10000,
+    "secs": 14,
+    "damage": 0.75,
+    "speed": 0.85
+   },
+   "big": true
+  },
+  "grand_spider": {
+   "name": "Grand Spider",
+   "sprite": "grand_spider",
+   "tier": "super",
+   "hp": 85,
+   "damage": 7,
+   "speed": 40,
+   "xp": 340,
+   "aggro": 230,
+   "hitMs": 1500,
+   "jungle": true,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 55
+     },
+     {
+      "kind": "super",
+      "w": 25
+     },
+     {
+      "kind": "buzzstone",
+      "w": 20
+     }
+    ]
+   },
+   "web": {
+    "range": 230,
+    "every": 8000,
+    "secs": 4.5
+   },
+   "big": true
+  },
+  "black_bear": {
+   "name": "Black Bear",
+   "sprite": "black_bear",
+   "tier": "super",
+   "hp": 110,
+   "damage": 9,
+   "speed": 44,
+   "xp": 360,
+   "aggro": 160,
+   "hitMs": 1600,
+   "jungle": true,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 55
+     },
+     {
+      "kind": "super",
+      "w": 25
+     },
+     {
+      "kind": "buzzstone",
+      "w": 20
+     }
+    ]
+   },
+   "cause": "bear",
+   "big": true
+  },
+  "jungle_centaur": {
+   "name": "Jungle Centaur",
+   "sprite": "jungle_centaur",
+   "tier": "super",
+   "hp": 80,
+   "damage": 7,
+   "speed": 86,
+   "xp": 380,
+   "aggro": 260,
+   "hitMs": 850,
+   "jungle": true,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 55
+     },
+     {
+      "kind": "super",
+      "w": 25
+     },
+     {
+      "kind": "buzzstone",
+      "w": 20
+     }
+    ]
+   },
+   "lunge": {
+    "range": 150,
+    "windup": 200,
+    "ms": 350,
+    "mult": 2.4,
+    "cd": 2200
+   },
+   "big": true
+  },
+  "mossback_ogre": {
+   "name": "Mossback Ogre",
+   "sprite": "mossback_ogre",
+   "tier": "super",
+   "hp": 140,
+   "damage": 10,
+   "speed": 30,
+   "xp": 420,
+   "aggro": 150,
+   "hitMs": 1900,
+   "jungle": true,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 55
+     },
+     {
+      "kind": "super",
+      "w": 25
+     },
+     {
+      "kind": "buzzstone",
+      "w": 20
+     }
+    ]
+   },
+   "stomp": {
+    "radius": 100,
+    "every": 6500,
+    "warn": 800,
+    "damage": 8
+   },
+   "big": true
+  },
+  "canopy_wyvern": {
+   "name": "Canopy Wyvern",
+   "sprite": "canopy_wyvern",
+   "tier": "super",
+   "hp": 70,
+   "damage": 6,
+   "speed": 70,
+   "xp": 380,
+   "aggro": 250,
+   "hitMs": 1300,
+   "jungle": true,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 55
+     },
+     {
+      "kind": "super",
+      "w": 25
+     },
+     {
+      "kind": "buzzstone",
+      "w": 20
+     }
+    ]
+   },
+   "poison": 3,
+   "lunge": {
+    "range": 200,
+    "windup": 400,
+    "ms": 500,
+    "mult": 3.2,
+    "cd": 4000
+   },
+   "big": true
+  },
+  "green_monkey": {
+   "name": "Green Monkey",
+   "sprite": "green_monkey",
+   "tier": "common",
+   "hp": 8,
+   "damage": 2,
+   "speed": 58,
+   "xp": 24,
+   "aggro": 160,
+   "hitMs": 1200,
+   "jungle": true,
+   "erratic": 0.8,
+   "poison": 1,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 35
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   }
+  },
+  "spider_monkey": {
+   "name": "Spider Monkey",
+   "sprite": "spider_monkey",
+   "tier": "common",
+   "hp": 12,
+   "damage": 3,
+   "speed": 50,
+   "xp": 28,
+   "aggro": 170,
+   "hitMs": 1300,
+   "jungle": true,
+   "lunge": {
+    "range": 120,
+    "windup": 300,
+    "ms": 420,
+    "mult": 3.0,
+    "cd": 3200
+   },
+   "pilfer": [
+    1,
+    3
+   ],
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 35
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   }
+  },
+  "vine_lurker": {
+   "name": "Vine Lurker",
+   "sprite": "vine_lurker",
+   "tier": "epic",
+   "hp": 30,
+   "damage": 5,
+   "speed": 40,
+   "xp": 120,
+   "aggro": 0,
+   "hitMs": 1300,
+   "jungle": true,
+   "poison": 1,
+   "ambush": {
+    "trigger": 105,
+    "hideBeyond": 300
+   },
+   "lunge": {
+    "range": 105,
+    "windup": 260,
+    "ms": 380,
+    "mult": 5,
+    "cd": 4000
+   },
+   "root": {
+    "secs": 1.8,
+    "cd": 6000
+   },
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 15
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "buzzstone",
+      "w": 10
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "rot_hound": {
+   "name": "Rot Hound",
+   "sprite": "rot_hound",
+   "tier": "epic",
+   "hp": 16,
+   "damage": 4,
+   "speed": 68,
+   "xp": 70,
+   "aggro": 200,
+   "hitMs": 1000,
+   "jungle": true,
+   "poison": 1,
+   "pack": {
+    "keep": 70,
+    "spread": 30
+   },
+   "lunge": {
+    "range": 120,
+    "windup": 200,
+    "ms": 300,
+    "mult": 2.8,
+    "cd": 2600
+   },
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 15
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "buzzstone",
+      "w": 10
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "mire_archer": {
+   "name": "Mire Archer",
+   "sprite": "mire_archer",
+   "tier": "epic",
+   "hp": 18,
+   "damage": 3,
+   "speed": 42,
+   "xp": 85,
+   "aggro": 280,
+   "hitMs": 1400,
+   "jungle": true,
+   "spit": {
+    "range": 270,
+    "keep": 150,
+    "every": 2600,
+    "speed": 150,
+    "damage": 3,
+    "ttl": 2000,
+    "poison": 2
+   },
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 15
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "buzzstone",
+      "w": 10
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "bog_troll": {
+   "name": "Bog Troll",
+   "sprite": "bog_troll",
+   "tier": "epic",
+   "hp": 60,
+   "damage": 10,
+   "speed": 36,
+   "xp": 220,
+   "aggro": 170,
+   "hitMs": 1700,
+   "jungle": true,
+   "big": true,
+   "regen": {
+    "idleMs": 4000,
+    "every": 1500,
+    "amount": 3
+   },
+   "stomp": {
+    "radius": 70,
+    "every": 9000,
+    "warn": 700,
+    "damage": 8
+   },
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 15
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "buzzstone",
+      "w": 10
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "jellyspark_slime": {
+   "name": "Jellyspark Slime",
+   "tier": "epic",
+   "like": "slime",
+   "hp": 20,
+   "damage": 6,
+   "speed": 46,
+   "xp": 95,
+   "aggro": 160,
+   "hitMs": 1100,
+   "dropChance": 0.5,
+   "thunder": true,
+   "drain": 3,
+   "studio": {
+    "key": "studio_slime_71_jellyspark_slime",
+    "size": 42,
+    "recipe": {
+     "version": 1,
+     "name": "Jellyspark Slime",
+     "family": "slime",
+     "palette": "ember",
+     "seed": 71,
+     "primary": "#e36935",
+     "accent": "#f9fd30",
+     "shade": "#793c36",
+     "skin": "#f9ddc3",
+     "hair": "#101323",
+     "power": 88,
+     "detail": 96
+    }
+   },
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 15
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "buzzstone",
+      "w": 10
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "rot_mother": {
+   "name": "The Rot Mother",
+   "sprite": "rot_mother",
+   "scale": 0.5,
+   "tier": "super",
+   "boss": true,
+   "hp": 190,
+   "damage": 9,
+   "speed": 26,
+   "xp": 900,
+   "aggro": 320,
+   "hitMs": 1800,
+   "jungle": true,
+   "big": true,
+   "stomp": {
+    "radius": 90,
+    "every": 9000,
+    "warn": 800,
+    "damage": 9
+   },
+   "burst": {
+    "radius": 130,
+    "every": 12000,
+    "warn": 1100,
+    "poison": 3
+   },
+   "summon": {
+    "kind": "spore_slime",
+    "every": 14000,
+    "max": 3
+   },
+   "guaranteed": {
+    "weapon": "heartroot_staff"
+   },
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 45
+     },
+     {
+      "kind": "super",
+      "w": 35
+     },
+     {
+      "kind": "buzzstone",
+      "w": 20
+     }
+    ]
+   }
+  },
+  "bandit": {
+   "name": "Roadside Bandit",
+   "sprite": "bandit",
+   "tier": "common",
+   "hp": 14,
+   "damage": 3,
+   "speed": 48,
+   "xp": 30,
+   "aggro": 190,
+   "hitMs": 1300,
+   "rescue": true,
+   "drops": {
+    "every": 3,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 70
+     },
+     {
+      "kind": "epic",
+      "w": 25
+     },
+     {
+      "kind": "buzzstone",
+      "w": 5
+     }
+    ]
+   },
+   "pilfer": [
+    3,
+    9
+   ]
+  },
+  "ninja": {
+   "like": "cossack",
+   "name": "Ninja Scout",
+   "hp": 20,
+   "damage": 6,
+   "speed": 74,
+   "xp": 90,
+   "aggro": 220,
+   "hitMs": 1000
+  },
+  "hireling": {
+   "name": "House Hireling",
+   "sprite": "hireling",
+   "tier": "epic",
+   "hp": 22,
+   "damage": 4,
+   "speed": 50,
+   "xp": 70,
+   "aggro": 200,
+   "hitMs": 1200,
+   "rescue": true,
+   "drops": {
+    "every": 3,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 50
+     },
+     {
+      "kind": "epic",
+      "w": 45
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "rebel": {
+   "name": "Rebel Raider",
+   "sprite": "bandit",
+   "tier": "epic",
+   "hp": 20,
+   "damage": 4,
+   "speed": 52,
+   "xp": 60,
+   "aggro": 200,
+   "hitMs": 1200,
+   "rescue": true,
+   "drops": {
+    "every": 3,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 50
+     },
+     {
+      "kind": "epic",
+      "w": 45
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "cossack": {
+   "name": "Cossack Rider",
+   "sprite": "hireling",
+   "tier": "epic",
+   "hp": 24,
+   "damage": 5,
+   "speed": 54,
+   "xp": 80,
+   "aggro": 200,
+   "hitMs": 1200,
+   "rescue": true,
+   "drops": {
+    "every": 3,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 50
+     },
+     {
+      "kind": "epic",
+      "w": 45
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "viking": {
+   "name": "Viking Reaver",
+   "sprite": "hireling",
+   "tier": "epic",
+   "hp": 28,
+   "damage": 5,
+   "speed": 50,
+   "xp": 90,
+   "aggro": 200,
+   "hitMs": 1200,
+   "rescue": true,
+   "drops": {
+    "every": 3,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 50
+     },
+     {
+      "kind": "epic",
+      "w": 45
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "snow_monkey": {
+   "name": "Snow Monkey",
+   "sprite": "snow_monkey",
+   "tier": "weak",
+   "hp": 7,
+   "damage": 2,
+   "speed": 52,
+   "xp": 18,
+   "aggro": 150,
+   "hitMs": 1200,
+   "erratic": 0.7,
+   "steal": {
+    "chance": 0.7,
+    "items": [
+     "apple",
+     "pear",
+     "plum",
+     "peach",
+     "grapes",
+     "lemon",
+     "kiwi"
+    ]
+   },
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 40
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 5
+     }
+    ]
+   }
+  },
+  "wild_boar": {
+   "name": "Wild Boar",
+   "sprite": "wild_boar",
+   "tier": "weak",
+   "hp": 8,
+   "damage": 2,
+   "speed": 44,
+   "xp": 20,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "buzzstone",
+      "w": 40
+     },
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 5
+     }
+    ]
+   },
+   "lunge": {
+    "range": 150,
+    "windup": 450,
+    "ms": 400,
+    "mult": 1.0,
+    "cd": 3500
+   }
+  },
+  "cinder_shark": {
+   "name": "Cinder-Fin Shark",
+   "sprite": "sm_cinder_shark",
+   "sea": true,
+   "hp": 20,
+   "damage": 6,
+   "speed": 46,
+   "xp": 70,
+   "aggro": 190,
+   "hitMs": 1300,
+   "tier": "common",
+   "pirate": "blackbeard",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "cutout": true,
+   "scale": 0.62
+  },
+  "barnacle_crab": {
+   "name": "Galleon Barnacle Crab",
+   "sprite": "sm_barnacle_crab",
+   "sea": true,
+   "hp": 26,
+   "damage": 5,
+   "speed": 26,
+   "xp": 65,
+   "aggro": 150,
+   "hitMs": 1500,
+   "tier": "common",
+   "pirate": "henry_morgan",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "reach": 22,
+   "cutout": true,
+   "scale": 0.22
+  },
+  "razor_manta": {
+   "name": "Razor-Manta Ray",
+   "sprite": "sm_razor_manta",
+   "sea": true,
+   "hp": 16,
+   "damage": 7,
+   "speed": 58,
+   "xp": 75,
+   "aggro": 210,
+   "hitMs": 1100,
+   "tier": "common",
+   "pirate": "black_bart",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "cutout": true,
+   "scale": 0.6
+  },
+  "viper_skiff": {
+   "name": "Viper Skiff",
+   "sprite": "sm_viper_skiff",
+   "sea": true,
+   "hp": 18,
+   "damage": 6,
+   "speed": 50,
+   "xp": 70,
+   "aggro": 200,
+   "hitMs": 1200,
+   "tier": "common",
+   "pirate": "anne_bonny",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "cutout": true,
+   "scale": 0.42
+  },
+  "fog_siren": {
+   "name": "Fog-Shroud Siren",
+   "sprite": "sm_fog_siren",
+   "sea": true,
+   "hp": 20,
+   "damage": 7,
+   "speed": 36,
+   "xp": 90,
+   "aggro": 220,
+   "hitMs": 1600,
+   "tier": "common",
+   "pirate": "mary_read",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "hours": [
+    18,
+    8
+   ],
+   "cutout": true,
+   "scale": 0.55
+  },
+  "spark_piranha": {
+   "name": "Spark-Fin Piranha",
+   "sprite": "sm_spark_piranha",
+   "sea": true,
+   "hp": 9,
+   "damage": 4,
+   "speed": 64,
+   "xp": 45,
+   "aggro": 230,
+   "hitMs": 800,
+   "tier": "weak",
+   "pirate": "calico_jack",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "cutout": true,
+   "scale": 0.3
+  },
+  "blaze_leviathan": {
+   "name": "Blaze-Maw Leviathan",
+   "sprite": "sm_blaze_leviathan",
+   "sea": true,
+   "hp": 60,
+   "damage": 16,
+   "speed": 32,
+   "xp": 300,
+   "aggro": 220,
+   "hitMs": 1800,
+   "tier": "epic",
+   "pirate": "charles_vane",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "reach": 60,
+   "hours": [
+    15,
+    6
+   ],
+   "cutout": true,
+   "scale": 1.0
+  },
+  "vault_guardian": {
+   "name": "Sunken Vault Guardian",
+   "sprite": "sm_vault_guardian",
+   "sea": true,
+   "hp": 50,
+   "damage": 12,
+   "speed": 24,
+   "xp": 260,
+   "aggro": 160,
+   "hitMs": 1900,
+   "tier": "epic",
+   "pirate": "william_kidd",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "reach": 44,
+   "cutout": true,
+   "scale": 0.75
+  },
+  "blood_sawfish": {
+   "name": "Blood-Tide Sawfish",
+   "sprite": "sm_blood_sawfish",
+   "sea": true,
+   "hp": 24,
+   "damage": 8,
+   "speed": 50,
+   "xp": 85,
+   "aggro": 200,
+   "hitMs": 1200,
+   "tier": "common",
+   "pirate": "olonnais",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "reach": 34,
+   "cutout": true,
+   "scale": 0.5
+  },
+  "prism_swordfish": {
+   "name": "Prism-Fin Swordfish",
+   "sprite": "sm_prism_swordfish",
+   "sea": true,
+   "hp": 18,
+   "damage": 6,
+   "speed": 60,
+   "xp": 70,
+   "aggro": 220,
+   "hitMs": 1000,
+   "tier": "common",
+   "pirate": "stede_bonnet",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "reach": 34,
+   "cutout": true,
+   "scale": 0.45
+  },
+  "scythe_thresher": {
+   "name": "Scythe-Tail Thresher",
+   "sprite": "sm_scythe_thresher",
+   "sea": true,
+   "hp": 30,
+   "damage": 9,
+   "speed": 44,
+   "xp": 100,
+   "aggro": 200,
+   "hitMs": 1400,
+   "tier": "common",
+   "pirate": "edward_low",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "reach": 38,
+   "cutout": true,
+   "scale": 0.6
+  },
+  "swamp_gator": {
+   "name": "Swamp-Mire Alligator",
+   "sprite": "sm_swamp_gator",
+   "sea": true,
+   "hp": 28,
+   "damage": 8,
+   "speed": 34,
+   "xp": 85,
+   "aggro": 170,
+   "hitMs": 1500,
+   "tier": "common",
+   "pirate": "jean_lafitte",
+   "drops": {
+    "every": 8,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 80
+     },
+     {
+      "kind": "epic",
+      "w": 20
+     }
+    ]
+   },
+   "reach": 34,
+   "cutout": true,
+   "scale": 0.62
+  },
+  "death_worm": {
+   "name": "Death Worm",
+   "sprite": "death_worm",
+   "tier": "super",
+   "hp": 150,
+   "damage": 10,
+   "speed": 38,
+   "xp": 400,
+   "aggro": 200,
+   "hitMs": 1700,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 65
+     },
+     {
+      "kind": "super",
+      "w": 35
+     }
+    ]
+   },
+   "drop": "worm_gland",
+   "dropChance": 1,
+   "desert": true,
+   "spit": {
+    "range": 280,
+    "keep": 170,
+    "every": 2400,
+    "speed": 150,
+    "damage": 4,
+    "ttl": 2000,
+    "poison": 3
+   },
+   "thunder": true,
+   "big": true,
+   "jungle": true
+  },
+  "gobi_bear": {
+   "name": "Gobi Bear",
+   "sprite": "gobi_bear",
+   "tier": "super",
+   "hp": 160,
+   "damage": 11,
+   "speed": 40,
+   "xp": 420,
+   "aggro": 170,
+   "hitMs": 1800,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 65
+     },
+     {
+      "kind": "super",
+      "w": 35
+     }
+    ]
+   },
+   "drop": "gobi_bear_claw",
+   "dropChance": 1,
+   "desert": true,
+   "stomp": {
+    "radius": 110,
+    "every": 6000,
+    "warn": 800,
+    "damage": 9
+   },
+   "big": true,
+   "jungle": true
+  },
+  "snow_leopard": {
+   "name": "Snow Leopard",
+   "sprite": "snow_leopard",
+   "tier": "epic",
+   "hp": 34,
+   "damage": 6,
+   "speed": 64,
+   "xp": 130,
+   "aggro": 0,
+   "hitMs": 1100,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 25
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   },
+   "drop": "snow_leopard_pelt",
+   "dropChance": 0.8,
+   "desert": true,
+   "ambush": {
+    "trigger": 120,
+    "hideBeyond": 320
+   },
+   "lunge": {
+    "range": 150,
+    "windup": 280,
+    "ms": 420,
+    "mult": 4,
+    "cd": 3800
+   },
+   "jungle": true
+  },
+  "saiga_antelope": {
+   "name": "Saiga Antelope",
+   "sprite": "saiga_antelope",
+   "tier": "common",
+   "hp": 13,
+   "damage": 3,
+   "speed": 58,
+   "xp": 26,
+   "aggro": 150,
+   "hitMs": 1100,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 90
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "drop": "saiga_horn",
+   "dropChance": 0.55,
+   "desert": true,
+   "web": {
+    "range": 150,
+    "every": 9000,
+    "secs": 2.5
+   },
+   "jungle": true
+  },
+  "bone_vulture": {
+   "name": "Bone Vulture",
+   "sprite": "bone_vulture",
+   "tier": "epic",
+   "hp": 30,
+   "damage": 5,
+   "speed": 62,
+   "xp": 120,
+   "aggro": 260,
+   "hitMs": 1200,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 25
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   },
+   "drop": "vulture_bone",
+   "dropChance": 0.8,
+   "desert": true,
+   "spit": {
+    "range": 260,
+    "keep": 170,
+    "every": 2600,
+    "speed": 140,
+    "damage": 4,
+    "ttl": 1800
+   },
+   "jungle": true
+  },
+  "dune_viper": {
+   "name": "Dune Viper",
+   "sprite": "dune_viper",
+   "tier": "common",
+   "hp": 9,
+   "damage": 2,
+   "speed": 46,
+   "xp": 24,
+   "aggro": 0,
+   "hitMs": 1200,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 90
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "drop": "dune_viper_scale",
+   "dropChance": 0.55,
+   "desert": true,
+   "poison": 2,
+   "ambush": {
+    "trigger": 90,
+    "hideBeyond": 260
+   },
+   "lunge": {
+    "range": 90,
+    "windup": 220,
+    "ms": 320,
+    "mult": 3.5,
+    "cd": 3200
+   },
+   "jungle": true
+  },
+  "shadow_cat": {
+   "name": "Shadow Cat",
+   "sprite": "shadow_cat",
+   "tier": "common",
+   "hp": 11,
+   "damage": 3,
+   "speed": 66,
+   "xp": 26,
+   "aggro": 0,
+   "hitMs": 1000,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 90
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "drop": "shadow_cat_whisker",
+   "dropChance": 0.55,
+   "desert": true,
+   "ambush": {
+    "trigger": 100,
+    "hideBeyond": 280
+   },
+   "lunge": {
+    "range": 110,
+    "windup": 240,
+    "ms": 380,
+    "mult": 3,
+    "cd": 3000
+   },
+   "jungle": true
+  },
+  "argali_ram": {
+   "name": "Argali Ram",
+   "sprite": "argali_ram",
+   "tier": "epic",
+   "hp": 36,
+   "damage": 7,
+   "speed": 50,
+   "xp": 125,
+   "aggro": 170,
+   "hitMs": 1500,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 25
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   },
+   "drop": "argali_horn",
+   "dropChance": 0.8,
+   "desert": true,
+   "lunge": {
+    "range": 150,
+    "windup": 420,
+    "ms": 460,
+    "mult": 4.5,
+    "cd": 4200
+   },
+   "jungle": true
+  },
+  "sand_jerboa": {
+   "name": "Sand Jerboa",
+   "sprite": "sand_jerboa",
+   "tier": "common",
+   "hp": 6,
+   "damage": 1,
+   "speed": 80,
+   "xp": 20,
+   "aggro": 150,
+   "hitMs": 1400,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 90
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "drop": "jerboa_tail",
+   "dropChance": 0.55,
+   "desert": true,
+   "erratic": 0.9,
+   "pilfer": [
+    1,
+    4
+   ],
+   "jungle": true
+  },
+  "dune_wraith": {
+   "name": "Dune Wraith",
+   "sprite": "dune_wraith",
+   "tier": "super",
+   "hp": 110,
+   "damage": 8,
+   "speed": 52,
+   "xp": 430,
+   "aggro": 230,
+   "hitMs": 1500,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 65
+     },
+     {
+      "kind": "super",
+      "w": 35
+     }
+    ]
+   },
+   "drop": "whistling_sand",
+   "dropChance": 1,
+   "desert": true,
+   "burst": {
+    "radius": 150,
+    "every": 11000,
+    "warn": 1100,
+    "poison": 0
+   },
+   "drain": 5,
+   "erratic": 0.5,
+   "big": true,
+   "jungle": true
+  },
+  "saxaul_treant": {
+   "name": "Saxaul Treant",
+   "sprite": "saxaul_treant",
+   "tier": "super",
+   "hp": 170,
+   "damage": 9,
+   "speed": 26,
+   "xp": 440,
+   "aggro": 170,
+   "hitMs": 1900,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 65
+     },
+     {
+      "kind": "super",
+      "w": 35
+     }
+    ]
+   },
+   "drop": "saxaul_wood",
+   "dropChance": 1,
+   "desert": true,
+   "thunder": true,
+   "root": {
+    "secs": 1.8,
+    "cd": 6000
+   },
+   "regen": {
+    "idleMs": 5000,
+    "every": 1500,
+    "amount": 3
+   },
+   "big": true,
+   "jungle": true
+  },
+  "sand_stalker": {
+   "name": "Sand Stalker",
+   "sprite": "sand_stalker",
+   "tier": "epic",
+   "hp": 30,
+   "damage": 5,
+   "speed": 70,
+   "xp": 115,
+   "aggro": 200,
+   "hitMs": 1100,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 25
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   },
+   "drop": "stalker_feather",
+   "dropChance": 0.8,
+   "desert": true,
+   "lunge": {
+    "range": 140,
+    "windup": 300,
+    "ms": 420,
+    "mult": 3.5,
+    "cd": 3200
+   },
+   "pack": {
+    "keep": 70,
+    "spread": 30
+   },
+   "jungle": true
+  }
+ },
+ "enemyTiers": {
+  "weak": "Weak",
+  "common": "Common",
+  "epic": "Strong",
+  "super": "Boss-class"
+ },
+ "mealNote": "v0.17.0. use.meal gives a timed buff: might (+damage), guard (+percent damage blocked), swift (+percent speed). One at a time; a new one replaces the old."
+}
