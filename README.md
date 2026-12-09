@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.24.6 Desert Cats** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.24.6/) · [guide](#desert-cats-v0246)) 2026-12-09. Desert Cats: twelve wild and owned cats you can pet, tame and take along, each with its own traits.
+
 **v0.24.5 Desert Wildlife** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.24.5/) · [guide](#desert-wildlife-v0245)) 2026-12-09. Desert Wildlife: eight huntable animals and the twelve Gobi mobs, each on their own hours.
 
 **v0.24.4 Twelve Horses** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.24.4/) · [guide](#twelve-horses-v0244)) 2026-12-09. Twelve Horses: camels and desert horses, European horses and Latin American horses, each with its own stable.
@@ -255,7 +257,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.24.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.24.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.24.6** Desert Cats | 2026-12-09 | Twelve tameable desert cats with their own hours and traits. | [Play](https://sukonik.github.io/codemark/versions/v0.24.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.24.6/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.24.5** Desert Wildlife | 2026-12-09 | Eight huntable desert animals and twelve Gobi mobs with day and night hours. | [Play](https://sukonik.github.io/codemark/versions/v0.24.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.24.5/m/) | [source](https://github.com/Sukonik/codemark/commit/8755595) |
 | **v0.24.4** Twelve Horses | 2026-12-09 | Twelve breeds in three regions, three new stables, desert breeds that save water. | [Play](https://sukonik.github.io/codemark/versions/v0.24.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.24.4/m/) | [source](https://github.com/Sukonik/codemark/commit/41cd71c) |
 | **v0.24.3** Glassblowing | 2026-12-08 | Glassblowing skill, six glass recipes, glass flask, Rosa's furnace share. | [Play](https://sukonik.github.io/codemark/versions/v0.24.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.24.3/m/) | [source](https://github.com/Sukonik/codemark/commit/d4e6b2f) |
@@ -965,6 +968,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Desert Cats (v0.24.6)
+
+Walk the dunes and look for cats: cheetahs by day, leopards by night, lions at dusk and dawn, servals near the reeds. Wild cats are calm around people, so walk up and press Pet a few times, then Take home. Lions take longer. The golden cat appears only on some nights. Darius Kane and Ama Owusu keep a caracal and a sand cat at their places, and you can ask them to adopt. Each cat is one of the cat breed shapes recolored for now (the lion is a big maned cat, not a custom lion). All lore is DRAFT until Nate reviews it. Plan: docs/plans/v0.24-barren-reach.md.
+
 ## Desert Wildlife (v0.24.5)
 
 The oasis is safe and good for hunting. Head south and east into the open dunes of the Barren Reach for the Gobi mobs. Daytime brings the Death Worm, Argali Ram and Bone Vulture; nights bring the Dune Wraith, Snow Leopard and Shadow Cat. Bosses are rare. The mobs live in the open dunes for now; caves and ruins are planned for a later slice. All lore is DRAFT until Nate reviews it. Plan: docs/plans/v0.24-barren-reach.md.
@@ -1642,7 +1649,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.24.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.24.6). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

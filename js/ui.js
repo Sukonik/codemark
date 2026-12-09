@@ -639,8 +639,9 @@ function horseCard() {
 }
 function petCard(kind) {
   const S = G.S, id = G.petActive(kind), d = id && G.petDef(id), st = id ? G.petState(id) : '', pf = S.pets.dungeon, cap = G.PET_CAP, P = G.PETS();
-  const noun = kind[0].toUpperCase() + kind.slice(1), aggro = Math.round((P.aggro?.[kind] ?? 1) * 100), on = S.pets.buttons?.[kind] !== false && (kind === 'dog' || S.pets.buttons?.[kind]);
-  const extra = kind === 'eagle' ? ' Eagles catch fish for you when you are near water and scout the area, then come back.' : kind === 'cat' ? ' Cats are the quietest company. Strays and house cats around town can be adopted.' : ' Dogs fetch drops and hunt for you.';
+  const noun = kind[0].toUpperCase() + kind.slice(1), aggro = Math.round(((id && d?.traits?.aggro) ?? P.aggro?.[kind] ?? 1) * 100), on = S.pets.buttons?.[kind] !== false && (kind === 'dog' || S.pets.buttons?.[kind]);
+  const tr = id && d?.traits, trl = tr ? ` ${esc(d.blurb)} Hits for ${tr.hit}${tr.nightHit ? ' (more at night)' : ''} every ${(tr.everyMs / 1000).toFixed(1)}s${tr.game ? ' and hunts game too' : ''}.` : '';
+  const extra = trl + (kind === 'eagle' ? ' Eagles catch fish for you when you are near water and scout the area, then come back.' : kind === 'cat' ? ' Cats are the quietest company. Strays and house cats around town can be adopted.' : ' Dogs fetch drops and hunt for you.');
   return `<h3 class="section">${noun} <small>${G.petList(kind).length}/${cap} owned</small></h3>${id ? `<ul class="list"><li class="row"><span class="grow"><b>${esc(G.petName(id))}</b><small>${esc(d.name)} · ${st}</small></span></li></ul>
       <p><button class="${st === 'with you' ? 'primary' : 'ghost'}" data-pc="call" data-k="${kind}">Call</button> <button class="ghost" data-pc="wait" data-k="${kind}" ${st === 'with you' ? '' : 'disabled'}>Wait here</button> <button class="ghost" data-pc="camp" data-k="${kind}" ${st === 'at camp' ? 'disabled' : ''}>Send to camp</button>${kind === 'eagle' ? ` <button class="ghost" data-pc="fish">Catch a fish</button> <button class="ghost" data-pc="scout">Scout</button>` : ''}</p>
       <p><b>When you enter a dungeon</b><br><button class="${pf === 'wait' ? 'primary' : 'ghost'}" data-pc="dun" data-v="wait" aria-pressed="${pf === 'wait'}">Wait at the entrance</button> <button class="${pf === 'along' ? 'primary' : 'ghost'}" data-pc="dun" data-v="along" aria-pressed="${pf === 'along'}">Come along</button></p>
@@ -1638,7 +1639,7 @@ export function openPetShop(id, kind) {
   openSheet(b.name, [{
     id: 'ps', label: kind === 'eagle' ? 'Eagles' : 'Cats',
     render: () => {
-      const S = G.S, own = G.petList(kind), sale = G.petDefs(kind).filter(d => !own.includes(d.id));
+      const S = G.S, own = G.petList(kind), sale = G.petDefs(kind).filter(d => !d.wild && !own.includes(d.id));
       return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><p>Pets kept: ${G.petsOwned()}/${G.PET_CAP} (dogs, cats and eagles share the limit). One ${noun} travels with you at a time.</p>
         <h3 class="section">Your ${noun}s</h3><ul class="list">${own.map(i => { const d = G.petDef(i); return `<li class="row"><span class="grow"><b>${esc(G.petName(i))}</b><small>${esc(d.name)} · ${G.petState(i)}</small></span></li>`; }).join('') || '<li class="empty">None yet.</li>'}</ul>
         <h3 class="section">For sale</h3><ul class="list">${sale.map(d => `<li class="row"><span class="grow"><b>${esc(d.name)}</b><small>${esc(d.blurb)}</small></span><button data-buy="${d.id}" ${S.gold >= d.price ? '' : 'disabled'}>${d.price} gold</button></li>`).join('') || '<li class="empty">You have them all.</li>'}</ul><p class="note" id="psNote"></p>`;

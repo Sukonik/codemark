@@ -1785,22 +1785,22 @@ export class WorldScene extends Phaser.Scene {
   updatePets(time) {                                                       // v0.18.4: the cat (lazy, 20% scrappy) and the eagle (flies, 60% fierce)
     if (this.sailing) return; const S = G.S, P = G.PETS();
     for (const k of ['cat', 'eagle']) {
-      const id = G.petOutId(k); if (!id) continue; const sp = this.dogSprite(id); if (!sp) continue; const cfg = P[k];
+      const id = G.petOutId(k); if (!id) continue; const sp = this.dogSprite(id); if (!sp) continue; const tr = G.petDef(id)?.traits, night = !G.inHours(G.hourNow(), [6, 19]), cfg = tr ? { ...P[k], hit: Math.round(tr.hit * (night && tr.nightHit ? tr.nightHit : 1)), everyMs: tr.everyMs, huntRange: tr.huntRange } : P[k];   // v0.24.6: wild cats bring their own traits
       if (sp.gx === undefined) { sp.gx = sp.visible ? sp.x : S.pos.x - 26; sp.gy = sp.visible ? sp.y : S.pos.y + 10; }
       const dt = Math.min(0.05, (time - (sp.lt || time)) / 1000); sp.lt = time;
       if (Math.hypot(S.pos.x - sp.gx, S.pos.y - sp.gy) > 520) { sp.gx = S.pos.x; sp.gy = S.pos.y; }
-      if (time > (sp.decideAt || 0)) { sp.decideAt = time + 3500; sp.engage = Math.random() < P.aggro[k]; }    // how often it joins a fight
+      if (time > (sp.decideAt || 0)) { sp.decideAt = time + 3500; sp.engage = Math.random() < (tr?.aggro ?? P.aggro[k]); }    // how often it joins a fight
       let tgt = null, tx, ty, mode = 'follow', bd = cfg.huntRange;
       if (sp.scoutUntil > this.time.now) { const a = sp.scoutDir || 0; tx = S.pos.x + Math.cos(a) * (sp.fishing ? 0 : 240); ty = S.pos.y + Math.sin(a) * (sp.fishing ? 0 : 240); mode = 'scout'; if (sp.fishing) { tx = S.pos.x + 30; ty = S.pos.y; } } else {
         sp.fishing = false;
         if (sp.engage) {
           for (const sl of this.slimes) { if (sl.hp <= 0) continue; const d = Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y); if (d < bd) { bd = d; tgt = sl; } }
-          if (tgt) mode = 'slime'; else if (k === 'eagle') { for (const a of this.fauna) { if (a.def.tend || a.hp <= 0) continue; const d = Math.hypot(a.x - S.pos.x, a.y - S.pos.y); if (d < bd) { bd = d; tgt = a; } } if (tgt) mode = 'game'; }
+          if (tgt) mode = 'slime'; else if (k === 'eagle' || tr?.game) { for (const a of this.fauna) { if (a.def.tend || a.hp <= 0) continue; const d = Math.hypot(a.x - S.pos.x, a.y - S.pos.y); if (d < bd) { bd = d; tgt = a; } } if (tgt) mode = 'game'; }
         }
         if (tgt) { tx = tgt.x; ty = tgt.y; } else { const p = this.trailAt((G.partyIds().length + (k === 'cat' ? 3.4 : 3)) * G.followerGap()); tx = p.x + (k === 'cat' ? -12 : 14); ty = p.y + (k === 'cat' ? 10 : -6); }
       }
       const dx = tx - sp.gx, dy = ty - sp.gy, d = Math.hypot(dx, dy), stop = mode === 'follow' ? (k === 'cat' ? 18 : 10) : 22; let moved = false;
-      if (d > stop) { const sp2 = SPEED * (k === 'eagle' ? 1.7 : mode === 'follow' ? 1.05 : 1.5), m = Math.min(d, Math.min(sp2, d * 6) * dt); sp.gx += dx / d * m; sp.gy += dy / d * m; moved = true; if (Math.abs(dx) > 2) sp.setFlipX(dx > 0); }
+      if (d > stop) { const sp2 = SPEED * (k === 'eagle' ? 1.7 : (tr?.speed ?? 1) * (mode === 'follow' ? 1.05 : 1.5)), m = Math.min(d, Math.min(sp2, d * 6) * dt); sp.gx += dx / d * m; sp.gy += dy / d * m; moved = true; if (Math.abs(dx) > 2) sp.setFlipX(dx > 0); }
       const hover = k === 'eagle' ? cfg.hover + Math.sin(time / 260) * 4 : 0;
       sp.setPosition(sp.gx, sp.gy - hover).setDepth(sp.gy + (k === 'eagle' ? 120 : 0)).setVisible(true); this.horseFace(sp, moved || k === 'eagle');
       if (k === 'cat' && !moved && !tgt) sp.setScale(sp.scaleX, (G.D.sprites.animals[id].size / G.D.sprites.animals[id].px) * (0.97 + Math.sin(time / 700) * .02));
@@ -1821,7 +1821,7 @@ export class WorldScene extends Phaser.Scene {
   updateStrays(time) {
     const S = G.S; this.stray = [];
     for (const [list, house] of [[G.strays(), false], [G.houseCats(), true]]) for (const c of list) {
-      const sp = this.strayCat(c); if (!sp) continue; const near = Math.hypot(c.x * T + 16 - S.pos.x, c.y * T + 24 - S.pos.y) < 900;
+      const sp = this.strayCat(c); if (!sp) continue; const near = Math.hypot(c.x * T + 16 - S.pos.x, c.y * T + 24 - S.pos.y) < 900 && (house || G.catAvailable(c));
       sp.setVisible(near); if (near) this.stray.push({ def: c, house, sp });
     }
     for (const [id, sp] of Object.entries(this.catS || {})) if (S.pets.adopted[id]) sp.setVisible(false);

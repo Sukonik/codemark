@@ -2330,17 +2330,19 @@ export function petBuy(k, id) {        // cats and eagles come from their shops
 export function petRelease(id) { if (!petHas(id)) return false; const k = petKind(id); petCamp(id); const l = petList(k); l.splice(l.indexOf(id), 1); delete S.pets.names[id]; if (S.pets.lastBy[k] === id) S.pets.lastBy[k] = null; emit('dogs'); autosave(); return true; }
 export function setPetButton(k, on) { S.pets.buttons[k] = !!on; emit('dogs'); autosave(); }
 // strays and house cats you can pet, and adopt
-export const strays = () => (PETS().strays || []).filter(c => !S.pets.adopted[c.id]);
+export const catAvailable = c => (!c.hours || inHours(hourNow(), c.hours)) && (!c.rare || S.time.day % c.rare === 0);   // v0.24.6: wild cats keep their own hours; the rarest only some days
+export const strays = () => [...(PETS().strays || []), ...(PETS().wildCats || [])].filter(c => !S.pets.adopted[c.id]);
 export const houseCats = () => (PETS().houseCats || []).filter(c => !S.pets.adopted[c.id]);
 export function catPet(c) { const n = S.pets.petted[c.id] = (S.pets.petted[c.id] || 0) + 1; const L = PETS().lines.pet; emit('dogs'); autosave(); return L[(n - 1) % L.length]; }
 export function catAdopt(c, house) {
   const L = PETS().lines, f = t => t.replace(/\{name\}/g, c.name).replace('{cap}', PET_CAP).replace('{breed}', petDef(c.breed)?.name || 'cat');
   if (S.pets.adopted[c.id]) return { ok: false, msg: '' };
+  if (c.wild && (S.pets.petted[c.id] || 0) < (c.petNeed || PETS().petNeed || 3)) return { ok: false, msg: f(L.wildNo) };
   if (house && (S.pets.petted[c.id] || 0) < (PETS().petNeed || 3)) return { ok: false, msg: f(L.askNo) };
   if (petHas(c.breed)) return { ok: false, msg: f(L.have) };
   if (petsOwned() >= PET_CAP) return { ok: false, msg: f(L.full) };
   S.pets.cats.push(c.breed); S.pets.names[c.breed] = c.name; S.pets.adopted[c.id] = true; if (!petOutId('cat')) { S.pets.out.cat = c.breed; S.pets.lastBy.cat = c.breed; }
-  logEvent(`${c.name} the ${petDef(c.breed)?.name || 'cat'} joins you`); emit('dogs'); autosave(); return { ok: true, msg: f(house ? L.askYes : L.strayAdopt) };
+  logEvent(`${c.name} the ${petDef(c.breed)?.name || 'cat'} joins you`); emit('dogs'); autosave(); return { ok: true, msg: f(c.wild ? L.wildYes : house ? L.askYes : L.strayAdopt) };
 }
 export const absMin = () => S.time.day * 1440 + S.time.min;
 export function eagleFish(nearWater) {   // the eagle catches a fish when you are by water

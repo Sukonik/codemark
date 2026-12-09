@@ -23,6 +23,19 @@ export function drawCatBreed(k, id) {
     norwegian_forest: { c: '#6b5a48', pale: '#f1e8d6', pts: '#2e251c', eye: '#c8b040', f: .22, s: 1.1, tail: 10, tuft: 1, mark: 'tabby', ruff: 1 },
     persian: { c: '#f0eadc', pale: '#fbf7ee', pts: '#c8b898', eye: '#d8802c', f: .27, s: 1.02, tail: 9, mark: 'none', flat: 1, ruff: 1 },
     british_shorthair: { c: '#7f8a98', pale: '#9aa4b2', pts: '#5a6472', eye: '#d8902c', f: .06, s: 1.06, tail: 7, mark: 'none', round: 1 },
+    // v0.24.6 desert cats (coat, pale belly, points, eye colour, shape flags); wild and owned cats of the Barren Reach
+    cheetah: { c: '#e2b868', pale: '#f6e8c8', pts: '#2e2214', eye: '#b8902c', f: .04, s: 1.02, tail: 5, mark: 'spots', tall: 1, lean: 1 },
+    cheetah_teen: { c: '#e8c27a', pale: '#f8ecd0', pts: '#34281a', eye: '#b8902c', f: .06, s: .95, tail: 5, mark: 'spots', tall: 1, lean: 1 },
+    lion_male: { c: '#c8964e', pale: '#e8cf9a', pts: '#4a2c12', eye: '#c89a30', f: .3, s: 1.22, tail: 7, tuft: 1, mark: 'none', ruff: 1, round: 1 },
+    lion_female: { c: '#d4a862', pale: '#ecd8aa', pts: '#6a4a2a', eye: '#c8a030', f: .08, s: 1.1, tail: 6, mark: 'none' },
+    leopard: { c: '#d8a850', pale: '#f0dcae', pts: '#241a10', eye: '#a8b040', f: .06, s: 1.04, tail: 7, mark: 'rosette' },
+    leopard_teen: { c: '#dcb060', pale: '#f2e0b4', pts: '#241a10', eye: '#a8b040', f: .07, s: .96, tail: 6, mark: 'rosette' },
+    serval: { c: '#d8b068', pale: '#f4e6c4', pts: '#241c12', eye: '#c8a030', f: .04, s: 1.0, tail: 4, mark: 'spots', tall: 1, bigEar: 1, lean: 1 },
+    serval_teen: { c: '#dcb874', pale: '#f6e8c8', pts: '#241c12', eye: '#c8a030', f: .05, s: .94, tail: 4, mark: 'spots', tall: 1, bigEar: 1, lean: 1 },
+    caracal: { c: '#b8744a', pale: '#ecd8b8', pts: '#14100c', eye: '#d8a030', f: .05, s: .98, tail: 4, mark: 'none', bigEar: 1, tuft: 1, lean: 1 },
+    caracal_teen: { c: '#c0805a', pale: '#f0dcbc', pts: '#14100c', eye: '#d8a030', f: .05, s: .92, tail: 4, mark: 'none', bigEar: 1, tuft: 1, lean: 1 },
+    sand_cat: { c: '#e8d4a8', pale: '#faf2dc', pts: '#a88a5a', eye: '#c8b048', f: .1, s: .9, tail: 6, mark: 'ticked', bigEar: 1, round: 1 },
+    golden_cat: { c: '#d09a3a', pale: '#f0d08a', pts: '#7a4a1a', eye: '#78b848', f: .06, s: 1.0, tail: 6, mark: 'ticked' },
   }[id]; if (!B) return;
   const sc = B.s, UP = 6, X = x => x * sc, Y = y => 134 - (134 - y + UP) * sc; B.f = Math.min(B.f, .15);           // scale about the paws
   const ex = (x, y, rx, ry, col, edge) => e(X(x), Y(y), rx * sc, ry * sc, col, edge);
