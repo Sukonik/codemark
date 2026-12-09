@@ -3,7 +3,7 @@ import * as G from './state.js';
 import * as Maps from './maps.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, ensureWalk, registerActor, registerMob, registerAnimal } from './v6people.js';
-import { UI, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
+import { UI, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
@@ -383,7 +383,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateWalkers(time, delta);
     this.syncSprites(time);
     this.updateDark();
-    this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; this.checkTips(); this.followerAdvice(); this.updateBoatButton(); }
+    this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; this.checkTips(); this.followerAdvice(); this.updateBoatButton(); refreshCompassGuide(); }
   }
 
   buildHero() {                                                           // (re)draw the hero from G.heroRecipe(); returns a texture key, or null to keep the old sprite
@@ -1597,8 +1597,9 @@ export class WorldScene extends Phaser.Scene {
     if (st?.done) return dialog(q.done);
     if (!st) return dialog(q.steps[0].dialog, () => { G.S.quests[q.id] = { step: 1, done: false }; G.logEvent('Quest started: ' + q.title); G.questWaitCheck(); toast('New quest: ' + q.title, 'gold big'); refreshQuest(); });
     const step = q.steps[st.step];
+    if (!step) return;
     if (step.wait) return dialog(step.again || [[n.name, step.text]]);
-    dialog(step.dialog, () => { if (!G.completeQuest(q)) return; toast(`Quest complete: ${q.title}`, 'gold big'); refreshQuest(); refreshHud(); });
+    dialog(step.dialog, () => { if (st.step < q.steps.length - 1) { st.step++; G.questWaitCheck(); G.emit('quest-step'); G.autosave(); refreshQuest(); return; } if (!G.completeQuest(q)) return; toast(`Quest complete: ${q.title}`, 'gold big'); refreshQuest(); refreshHud(); });
   }
   questTalk(n) {
     const q = G.quest(n.quest); if (q.kind === 'chain') return this.chainTalk(n, q);

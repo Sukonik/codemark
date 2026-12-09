@@ -347,3 +347,25 @@ table.books td:nth-child(n+2), table.books th:nth-child(n+2) { text-align: right
 .mapPick{display:block;margin:8px 0}.mapPick select{margin-left:8px}
 .mapKey{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.mapKey .row{padding:6px 8px;min-height:0}.mapKey .mapSw{margin-right:6px}
 .mapTabs{margin:4px 0 8px}
+
+/* Quest Compass */
+.qc-hud-guide{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:5px 2px;background:transparent;border:0;color:#fff}
+.qc-hud-guide[hidden]{display:none!important}
+.qc-hud-guide .qc-arrow{flex:0 0 30px;filter:drop-shadow(0 1px 2px #000);transition:transform .18s ease}
+.qc-hud-guide strong,.qc-hud-guide small{display:block;overflow-wrap:anywhere}
+.qc-hud-guide strong{color:var(--gold);font-size:13px}
+.qc-hud-guide small{font-size:12px;color:#e5e7eb}
+.qc-hud-guide.near .qc-arrow{opacity:.55}
+.qc-hud-guide:not([hidden])+#questTrackText:not([hidden]){border-top:1px solid #ffffff38;padding-top:5px;margin-top:3px}
+.qc-map [data-qc-pin]{cursor:pointer}
+.qc-map [data-qc-pin]:focus{outline:2px solid #142d52}
+.qc-map-box.placing .qc-map,.qc-map-box.placing .qc-map [data-qc-pin]{cursor:crosshair}
+.qc-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;margin:8px 0}
+.qc-key{display:inline-flex;align-items:center;gap:4px}
+.qc-key i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.qc-key:first-child i{border-radius:50%}
+.qc-coordinate{display:flex;flex-wrap:wrap;align-items:end;gap:8px}
+.qc-coordinate label{display:grid;gap:3px}
+.qc-coordinate input{width:90px}
+.qc-guide-status{border-left:3px solid var(--gold);padding-left:8px}
+@media(prefers-reduced-motion:reduce){.qc-hud-guide .qc-arrow{transition:none}}

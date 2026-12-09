@@ -319,6 +319,7 @@ export function derivedFollower(id) {
   return { id, derived: true, role: T.role, roleLabel: c.kind === 'thane' ? 'Thane' : T.roleLabel, weapon: T.weapon, hit: T.hit, everyMs: T.everyMs, join: T.join, advice: [], buffName: T.buffName, buffText: T.buffText, talk: T.talk };
 }
 export const followerList = () => [...FD().followers, ...(S?.crew || []).filter(c => c.npc && (c.kind === 'follower' || c.kind === 'thane')).map(c => derivedFollower(c.npc)).filter(Boolean)];
+export const compassOn = () => !!S && getAddonStatus('quest-compass').eligible;   // v0.25.3.1: the Quest Compass is an AddOn, on by default
 export const followersOn = () => !!S && getAddonStatus(FD().addon).eligible;
 export const followerCap = () => Math.max(1, Math.min(4, S.followers.cap || FD().cap || 4));
 export const partyIds = () => followersOn() ? S.followers.party.filter(id => followerDef(id)) : [];
@@ -561,7 +562,7 @@ export function discover(id) {
   if (!pl || S.discovered.includes(id)) return false;
   S.discovered.push(id); logEvent(`Discovered ${pl.name}`); emit('discover', pl);
   const ch = D.sea?.charting;   // v0.22.4: discover every far island and the charting flag is set (data/sea.json)
-  if (ch && ch.islands.includes(id) && ch.islands.every(i => S.discovered.includes(i))) { S.flags[ch.flag] = true; logEvent('The far sea is charted'); }
+  if (ch && ch.islands.includes(id) && ch.islands.every(i => S.discovered.includes(i))) { S.flags[ch.flag] = true; logEvent('The far sea is charted'); questWaitCheck(); }
   return true;
 }
 
@@ -1727,7 +1728,7 @@ export function applyStage(st, n) {
   if (st.spell) { if (!S.magic.entries.includes(st.spell)) S.magic.entries.push(st.spell); if (learnSpell(st.spell) === 'ok') { S.magic.active ||= st.spell; logEvent(`Learned ${spell(st.spell)?.name}`); } }   // v0.23: a teacher can teach a spell
   if (st.standing) { S.kingdom ||= { standing: 0 }; S.kingdom.standing = Math.min(100, S.kingdom.standing + st.standing); }
   if (st.log) logEvent(fillName(st.log));
-  checkDeeds(); autosave();
+  questWaitCheck(); checkDeeds(); autosave();
 }
 // v0.12.4: your hero's look. data/sprites.json holds the two Sunblade bases; S.look holds your small changes. The crest colours become the armour colours.
 export const lookData = () => D.sprites?.look || {};

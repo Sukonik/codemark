@@ -22,6 +22,17 @@
    "implemented": true,
    "dependencies": [],
    "conflicts": []
+  },
+  {
+   "id": "quest-compass",
+   "number": 3,
+   "name": "Quest Compass",
+   "description": "A dedicated map of your active quests, rescues and missions with named pins, an in-game direction arrow and personal waypoints. Switch it off for a plain exploration game; no quest or reward changes.",
+   "version": "0.25.3",
+   "defaultEnabled": true,
+   "implemented": true,
+   "dependencies": [],
+   "conflicts": []
   }
  ]
 }
