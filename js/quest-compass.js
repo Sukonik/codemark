@@ -79,7 +79,7 @@ export function markerSvg(rect,rows,{tile=8,selected='',radius=7,labels=false,in
  }
  return html;
 }
-export function mapSvg(D,S,view,rows,selected,{target=null,waypoint=null,labels=true}={}){
+export function mapSvg(D,S,view,rows,selected,{target=null,waypoint=null,labels=true,route=null}={}){
  const [x0,y0,x1,y1]=view.rect,w=x1-x0+1,h=y1-y0+1,step=Math.max(1,Math.ceil(Math.max(w,h)/220)),tile=8;const W=D.world,paths={};
  const palette=c=>c==='~'?'#a9cfe0':c==='P'||c==='='||c===':'?'#c9b185':c==='s'||c==='n'?'#f1dfae':c==='H'||c==='R'||c==='%'?'#b7ad98':'TJVBAYGKbk'.includes(c||' ')?'#a9c187':c==='^'?'#d9692a':'#e6edcb';
  for(let y=y0;y<=y1;y+=step){const line=y<0?W.north?.rows?.[y+arr(W.north?.rows).length]:W.rows?.[y];for(let x=x0;x<=x1;){const col=palette(line?.[x]);let end=x+step;while(end<=x1&&palette(line?.[end])===col)end+=step;if(col!=='#e6edcb')(paths[col]??=[]).push('M'+(x-x0)*tile+' '+(y-y0)*tile+'h'+(Math.min(end,x1+1)-x)*tile+'v'+Math.min(step,y1-y+1)*tile+'H'+(x-x0)*tile+'Z');x=end;}}
@@ -89,7 +89,8 @@ export function mapSvg(D,S,view,rows,selected,{target=null,waypoint=null,labels=
  const radius=Math.max(7,Math.max(w,h)*tile/90);
  const px=S.pos.x/32,py=S.pos.y/32,here=inside(view.rect,px,py);
  const X=p=>(p.x-x0+.5)*tile,Y=p=>(p.y-y0+.5)*tile;
- if(target&&here&&inside(view.rect,target.x,target.y))out+=`<path d="M${(px-x0)*tile} ${(py-y0)*tile} L${X(target)} ${Y(target)}" fill="none" stroke="${target.color}" stroke-width="${radius*.2}" stroke-dasharray="${radius*.65} ${radius*.6}"/>`;
+ if(route?.ok&&route.steps.length>1){const pts=route.steps.filter((s,i)=>i%2===0||i===route.steps.length-1).filter(s=>inside(view.rect,s.x,s.y));if(pts.length>1)out+=`<polyline points="${pts.map(s=>X(s)+','+Y(s)).join(' ')}" fill="none" stroke="${target?.color||'#142d52'}" stroke-width="${radius*.3}" stroke-linejoin="round" opacity=".85"><title>Walkable route</title></polyline>`;}
+ else if(target&&here&&inside(view.rect,target.x,target.y))out+=`<path d="M${(px-x0)*tile} ${(py-y0)*tile} L${X(target)} ${Y(target)}" fill="none" stroke="${target.color}" stroke-width="${radius*.2}" stroke-dasharray="${radius*.65} ${radius*.6}"/>`;
  if(waypoint&&inside(view.rect,waypoint.x,waypoint.y))out+=`<g><title>Personal waypoint: tile ${waypoint.x}, ${waypoint.y}</title><circle cx="${X(waypoint)}" cy="${Y(waypoint)}" r="${radius}" stroke="${WAYPOINT_COLOR}" stroke-width="${radius*.23}" fill="none"/><path d="M${X(waypoint)-radius} ${Y(waypoint)}h${radius*2}M${X(waypoint)} ${Y(waypoint)-radius}v${radius*2}" stroke="${WAYPOINT_COLOR}" stroke-width="${radius*.18}"/></g>`;
  out+=markerSvg(view.rect,rows,{tile,selected,radius,labels,interactive:true});
  if(here)out+=`<circle cx="${(px-x0)*tile}" cy="${(py-y0)*tile}" r="${radius*.7}" fill="${PLAYER_COLOR}" stroke="#fff" stroke-width="${radius*.22}"><title>You are here</title></circle>`;
@@ -103,3 +104,29 @@ export function audit(D){
  for(const f of arr(D.followers?.followers))if(f.quest)check(f.quest.id,[{cache:f.quest.cache},{npc:f.id}]);
  return issues;
 }
+
+// ---------- v0.25.3.2: a bounded walkable route ----------
+// isOpen(x,y) says whether a tile can be walked. The search is a plain breadth-first flood (4 directions) that stops at the first tile
+// next to the goal, or after `limit` tiles. It never moves the player, opens a gate or crosses water the caller marks closed.
+export function findRoute(isOpen,from,to,{limit=90000,minY=-200,maxY=1000,maxX=300}={}){
+ const sx=Math.floor(from.x),sy=Math.floor(from.y),gx=Math.floor(to.x),gy=Math.floor(to.y);
+ if(Math.abs(sx-gx)<=1&&Math.abs(sy-gy)<=1)return {ok:true,steps:[{x:sx,y:sy}],tiles:0};
+ const key=(x,y)=>(y-minY)*(maxX+1)+x,prev=new Map([[key(sx,sy),-1]]),queue=[[sx,sy]];let head=0,goal=null;
+ while(head<queue.length&&queue.length<limit){
+  const [x,y]=queue[head++];
+  if(Math.abs(x-gx)<=1&&Math.abs(y-gy)<=1){goal=[x,y];break;}
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy;if(nx<0||nx>maxX||ny<minY||ny>maxY)continue;const k=key(nx,ny);if(prev.has(k)||!isOpen(nx,ny))continue;prev.set(k,key(x,y));queue.push([nx,ny]);}
+ }
+ if(!goal)return {ok:false,reason:queue.length>=limit?'The way is too far to map from here.':'No walkable way found from here.'};
+ const steps=[];let k=key(goal[0],goal[1]);
+ while(k!==-1){const y=Math.floor(k/(maxX+1))+minY,x=k%(maxX+1);steps.push({x,y});k=prev.get(k);}
+ steps.reverse();return {ok:true,steps,tiles:steps.length-1};
+}
+// The point to steer toward: the first route tile at least `ahead` tiles along, so the arrow follows bends instead of cutting corners.
+export function routeAim(route,pos,ahead=4){
+ if(!route?.ok||!route.steps.length)return null;
+ const px=pos.x/32,py=pos.y/32;let best=0,bd=1e9;
+ route.steps.forEach((s,i)=>{const d=Math.hypot(s.x+.5-px,s.y+.5-py);if(d<bd){bd=d;best=i;}});
+ return {point:route.steps[Math.min(route.steps.length-1,best+ahead)],left:route.steps.length-1-best,off:bd};
+}
+export const ARRIVE={quest:'You are here. Speak to them or use the spot.',available:'You are here. Speak to the quest giver.',rescue:'You are here. Free the hostage.',bounty:'You are here. Clear the garrison.',companion:'You are here. Look around or speak to them.',waypoint:'Waypoint reached.'};

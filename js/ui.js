@@ -841,12 +841,11 @@ export function openMenu(active) {
 // Quest Compass is independent of intelligent-map perks. All targets are derived from current state.
 // Session-only guidance: never mutate a save or auto-move the player.
 let compassView = { filter:'active', map:'', selected:'', point:0, labels:true, placing:false };
-let compassSession = { state:null, guide:null, waypoint:null, show:true };
 function compassRows() { return QC.objectives(G.D,G.S,G.questAvailable); }
-function compassNav(){
-  if(compassSession.state!==G.S) compassSession={state:G.S,guide:null,waypoint:null,show:true};
-  return compassSession;
-}
+function compassNav(){ return G.S.compass || (G.S.compass = { guide: null, waypoint: null, show: true }); }
+let compassRoute = null;   // session only: { key, route, aim } for the tracked target, set by the world scene
+export function setCompassRoute(r) { compassRoute = r; }
+export function compassTracked() { const n = G.S?.compass; return n?.guide ? n : null; }
 function openQuestCompass(id = '') {
   if (!G.compassOn()) return toast('The Quest Compass is switched off in Menu > System > AddOns.');
   const nav=compassNav(),tracked=nav.guide?.kind==='objective'?nav.guide.id:'';
@@ -873,10 +872,13 @@ export function refreshCompassGuide(){
   }
   const show=!!target&&nav.show;el.hidden=!show;
   if(show){
-    const b=QC.bearing(G.S.pos,target),msg=b.near?'At destination · complete the objective':b.direction+' · '+Math.ceil(b.tiles)+' tiles away';
+    const tk=target.x+','+target.y,r=compassRoute&&compassRoute.key===tk?compassRoute:null,aim=r?.route?.ok?QC.routeAim(r.route,G.S.pos):null;
+    const direct=QC.bearing(G.S.pos,target),b=aim&&!direct.near&&aim.left>1?QC.bearing(G.S.pos,aim.point):direct;
+    const how=aim&&aim.left>1?'by the way, ~'+aim.left+' tiles':r?.route&&!r.route.ok?'direct, '+(r.route.reason||'no walkable way found'):'direct, '+Math.ceil(direct.tiles)+' tiles';
+    const type=target.type==='waypoint'?'waypoint':target.type,msg=direct.near?(QC.ARRIVE[type]||'You are here.'):b.direction+' · '+how;
     const key=[target.title,target.label,msg].join('|');
     if(el.dataset.sig!==key){el.dataset.sig=key;el.querySelector('strong').textContent=target.title;el.querySelector('small').textContent=target.label+' · '+msg;}
-    const arrow=el.querySelector('.qc-arrow');arrow.style.transform='rotate('+Math.round(b.degrees)+'deg)';arrow.style.color=target.color;el.classList.toggle('near',b.near);
+    const arrow=el.querySelector('.qc-arrow');arrow.style.transform='rotate('+Math.round(b.degrees)+'deg)';arrow.style.color=target.color;el.classList.toggle('near',direct.near);
   }
   if(track&&text)track.hidden=el.hidden&&text.hidden;
 }
@@ -900,7 +902,7 @@ function renderQuestCompass() {
   const status=guide?`<p class="qc-guide-status"><b>Tracking: ${esc(guide.title)}</b><br>${esc(QC.locationText(D,guide))}</p>`:'<p class="mapNote">No destination tracked.</p>';
   const tools=`<div class="btns"><button data-qc-place aria-pressed="${compassView.placing}">${compassView.placing?'Cancel placement':'Place waypoint'}</button><button data-qc-labels aria-pressed="${compassView.labels}">${compassView.labels?'Hide labels':'Show labels'}</button><button data-qc-off title="Hides the Compass button, menu page, map pins and arrow. Turn it back on in Menu > System > AddOns.">Turn Quest Compass off</button></div>`;
   const waypoint=nav.waypoint?`<p><b>Personal waypoint</b><br>${esc(QC.locationText(D,nav.waypoint))}</p><div class="btns"><button data-qc-waypoint>Track waypoint</button><button data-qc-remove>Remove waypoint</button></div>`:'';
-  return `<p>Tap a marker or choose Locate. Select Track to follow its current objective in game.</p><div class="mapTabs"><label>Filter <select data-qc-filter>${filterHtml}</select></label> <button data-qc-here>My location</button></div><label class="mapPick">Map <select data-qc-map>${pick}</select></label>${tools}${compassView.placing?'<p class="mapNote">Tap an exact map tile or enter coordinates below.</p>':''}<div class="mapBox qc-map-box${compassView.placing?' placing':''}" data-qc-view="${esc(view.id)}">${QC.mapSvg(D,S,view,rows,compassView.selected,{target:guide,waypoint:nav.waypoint,labels:compassView.labels})}</div><div class="qc-legend">${legend}</div>${compassView.placing?`<div class="qc-coordinate"><label>Tile X <input type="number" data-qc-x min="${view.rect[0]}" max="${view.rect[2]}" step="1" value="${Math.floor(S.pos.x/32)}"></label><label>Tile Y <input type="number" data-qc-y min="${view.rect[1]}" max="${view.rect[3]}" step="1" value="${Math.floor(S.pos.y/32)}"></label><button data-qc-coordinate>Set waypoint</button></div>`:''}${selected?`<h4>${esc(selected.title)}</h4><p>${esc(selected.detail)}</p>${target?`<p><b>${esc(QC.locationText(D,target))}</b></p><div class="btns"><button data-qc-track>Track objective</button></div>`:''}`:''}${more}${waypoint}<h4>In-game compass</h4>${status}<div class="btns"><button data-qc-toggle aria-pressed="${nav.show}">${nav.show?'Hide in-game compass':'Show in-game compass'}</button>${guide?'<button data-qc-stop>Stop tracking</button>':''}</div><p class="mapNote">Arrow and dashed line show direct direction, not a safe or walkable route. Gates and terrain still apply.</p><h3 class="section">Objectives (${rows.length})</h3><ul class="list">${list||'<li class="empty">No objectives in this filter. Ask at an inn or quest board.</li>'}</ul>`;
+  return `<p>Tap a marker or choose Locate. Select Track to follow its current objective in game.</p><div class="mapTabs"><label>Filter <select data-qc-filter>${filterHtml}</select></label> <button data-qc-here>My location</button></div><label class="mapPick">Map <select data-qc-map>${pick}</select></label>${tools}${compassView.placing?'<p class="mapNote">Tap an exact map tile or enter coordinates below.</p>':''}<div class="mapBox qc-map-box${compassView.placing?' placing':''}" data-qc-view="${esc(view.id)}">${QC.mapSvg(D,S,view,rows,compassView.selected,{target:guide,waypoint:nav.waypoint,labels:compassView.labels,route:guide&&compassRoute&&compassRoute.key===guide.x+','+guide.y?compassRoute.route:null})}</div><div class="qc-legend">${legend}</div>${compassView.placing?`<div class="qc-coordinate"><label>Tile X <input type="number" data-qc-x min="${view.rect[0]}" max="${view.rect[2]}" step="1" value="${Math.floor(S.pos.x/32)}"></label><label>Tile Y <input type="number" data-qc-y min="${view.rect[1]}" max="${view.rect[3]}" step="1" value="${Math.floor(S.pos.y/32)}"></label><button data-qc-coordinate>Set waypoint</button></div>`:''}${selected?`<h4>${esc(selected.title)}</h4><p>${esc(selected.detail)}</p>${target?`<p><b>${esc(QC.locationText(D,target))}</b></p><div class="btns"><button data-qc-track>Track objective</button></div>`:''}`:''}${more}${waypoint}<h4>In-game compass</h4>${status}<div class="btns"><button data-qc-toggle aria-pressed="${nav.show}">${nav.show?'Hide in-game compass':'Show in-game compass'}</button>${guide?'<button data-qc-stop>Stop tracking</button>':''}</div><p class="mapNote">Arrow and dashed line show direct direction, not a safe or walkable route. Gates and terrain still apply.</p><h3 class="section">Objectives (${rows.length})</h3><ul class="list">${list||'<li class="empty">No objectives in this filter. Ask at an inn or quest board.</li>'}</ul>`;
 }
 function bindQuestCompass(body) {
  const choosePin=(id,index=0,track=false)=>{const r=compassRows().find(r=>r.id===id);if(!r)return;compassView.selected=id;compassView.point=index;const p=r.points[index];if(p){compassView.map=QC.mapFor(G.D,p).id;if(track)setCompassGuide(r,p);}};
