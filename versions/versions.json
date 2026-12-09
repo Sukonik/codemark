@@ -4,7 +4,7 @@
    "version": "v0.25.3.5",
    "name": "Wayfinder's Compass",
    "date": "2026-12-09",
-   "commit": "pending",
+   "commit": "b39ba22",
    "summary": "Every bag now holds a Wayfinder's Compass, and the in-game guide is a small horizontal compass ribbon.",
    "highlights": [
     "A Wayfinder's Compass is in every bag by default, new games and old saves alike. It is a quest item, so it can never be sold",
