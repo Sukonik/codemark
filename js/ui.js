@@ -843,7 +843,8 @@ export function openMenu(active) {
 // Session-only guidance: never mutate a save or auto-move the player.
 let compassView = { filter:'active', map:'', selected:'', point:0, labels:true, placing:false };
 function compassRows() { return QC.objectives(G.D,G.S,G.questAvailable); }
-function compassNav(){ return G.S.compass || (G.S.compass = { guide: null, waypoint: null, show: true }); }
+const COMPASS_MODES = [['minimal', 'Minimal', 'Just the direction and distance'], ['classic', 'Classic RPG', 'Ribbon, arrow and name (default)'], ['detailed', 'Detailed', 'Adds the place and the current step']];
+function compassNav(){ const n = G.S.compass || (G.S.compass = { guide: null, waypoint: null, show: true, mode: 'classic' }); if (!COMPASS_MODES.some(m => m[0] === n.mode)) n.mode = 'classic'; return n; }
 let compassRoute = null;   // session only: { key, route, aim } for the tracked target, set by the world scene
 export function setCompassRoute(r) { compassRoute = r; }
 export function compassTracked() { const n = G.S?.compass; return n?.guide ? n : null; }
@@ -852,7 +853,7 @@ function openQuestCompass(id = '') {
   const nav=compassNav(),tracked=nav.guide?.kind==='objective'?nav.guide.id:'';
   id=id||tracked;
   compassView={...compassView,filter:id.startsWith('available:')?'available':'active',map:'',selected:id,point:0,placing:false};
-  openMenu('questCompass');
+  openMenu('questCompass'); refreshCompassGuide();
 }
 function bindQuestJournal(body) { body.onclick=e=>{const b=e.target.closest('[data-qc-open]');if(b)openQuestCompass(b.dataset.qcOpen);}; }
 function setCompassGuide(row,p){
@@ -878,16 +879,29 @@ function buildRibbon(el) {
 function drawRibbon() {
   const el = $('compassRibbon'); if (!el || !ribState || el.hidden) return; ribDrawn = ribHeading;
   el.querySelector('.cr-track').style.transform = `translateX(${(-ribHeading * RIB.k).toFixed(1)}px)`;
-  const mk = el.querySelector('.cr-mark'), rel = turn(ribHeading, ribState.degrees), lim = RIB.half - 9, px = Math.max(-lim, Math.min(lim, rel * RIB.k)), edge = Math.abs(rel * RIB.k) > lim;
+  const mk = el.querySelector('.cr-mark'), rel = turn(ribHeading, ribState.degrees), lim = RIB.half - 26, px = Math.max(-lim, Math.min(lim, rel * RIB.k)), edge = Math.abs(rel * RIB.k) > lim;
   mk.style.transform = `translateX(${px.toFixed(1)}px)`; mk.style.color = ribState.color; mk.classList.toggle('edge', edge); mk.dataset.side = edge ? (rel < 0 ? 'l' : 'r') : '';
 }
-function showRibbon(t) {   // t: { title, text, degrees, color, near } or null to hide
+function showRibbon(t) {   // t: { title, text, degrees, color, near, mode, detail } or null to hide
   const el = $('compassRibbon'); if (!el) return;
-  if (!t) { el.hidden = true; ribState = null; return; }
+  if (!t) { el.hidden = true; ribState = null; updateCompassCard(null); return; }
   buildRibbon(el); const was = el.hidden; el.hidden = false; ribState = t;
-  const key = t.title + '|' + t.text; if (el.dataset.sig !== key) { el.dataset.sig = key; el.querySelector('.cr-text').textContent = t.text; el.querySelector('.cr-title').textContent = t.title; el.title = t.title + ': ' + t.text; }
+  el.dataset.mode = t.mode || 'classic';
+  const key = t.title + '|' + t.text + '|' + t.detail; if (el.dataset.sig !== key) { el.dataset.sig = key; el.querySelector('.cr-text').textContent = t.text; el.querySelector('.cr-title').textContent = t.title; el.querySelector('.cr-detail').textContent = t.detail || ''; el.title = t.title + ': ' + t.text; }
   ribArrow += turn(((ribArrow % 360) + 360) % 360, t.degrees); const a = el.querySelector('.cr-arrow'); a.style.transform = `rotate(${Math.round(ribArrow)}deg)`; a.style.color = t.color; el.classList.toggle('near', !!t.near);
   if (was) ribDrawn = -999; drawRibbon();
+}
+function compassCardHtml(nav, guide) {
+  const modes = `<div class="btns" role="group" aria-label="Compass style">${COMPASS_MODES.map(([id, name, tip]) => `<button data-qc-mode="${id}" aria-pressed="${nav.mode === id}" title="${esc(tip)}">${esc(name)}</button>`).join('')}</div>`;
+  const body = guide ? `<svg class="qcc-arrow" data-qcc="arrow" viewBox="0 0 32 32" width="56" height="56" aria-hidden="true"><path d="M16 2 27 27 16 20 5 27Z" fill="currentColor" stroke="#fff" stroke-width="1.4"/></svg><div class="qcc-text"><b data-qcc="title"></b><span data-qcc="how"></span><small data-qcc="where"></small><small data-qcc="detail"></small></div>` : `<div class="qcc-text"><b>No destination tracked</b><small>Choose Track objective on a quest, rescue or mission below, or place a waypoint.</small></div>`;
+  return `<div class="qc-card" data-qc-card><div class="qcc-main">${body}</div>${modes}<p class="mapNote">${esc(COMPASS_MODES.find(m => m[0] === nav.mode)?.[2] || '')}. The small compass on screen follows this choice.</p></div>`;
+}
+let cardArrow = 0;
+function updateCompassCard(t) {
+  if (!t || sheet?.active !== 'questCompass') return; const c = document.querySelector('[data-qc-card]'); if (!c) return;
+  const set = (k, v) => { const e = c.querySelector(`[data-qcc="${k}"]`); if (e && e.textContent !== v) e.textContent = v; };
+  set('title', t.title); set('how', t.how); set('where', t.where); set('detail', t.detail);
+  const a = c.querySelector('[data-qcc="arrow"]'); if (a) { cardArrow += turn(((cardArrow % 360) + 360) % 360, t.degrees); a.style.transform = `rotate(${Math.round(cardArrow)}deg)`; a.style.color = t.color; }
 }
 export function refreshCompassButton(){ const b=$('btnQuestCompass'); if(b&&G.S)b.hidden=!G.compassOn(); }
 G.on(t=>{ if(t==='addon-settings'||t==='load'){ refreshCompassButton(); if(G.S)refreshCompassGuide(); } });
@@ -909,7 +923,9 @@ export function refreshCompassGuide(){
     const how=aim&&aim.left>1?'by the way, ~'+aim.left+' tiles':r?.route&&!r.route.ok?'direct, '+(r.route.reason||'no walkable way found'):'direct, '+Math.ceil(direct.tiles)+' tiles';
     const type=target.type==='waypoint'?'waypoint':target.type,msg=direct.near?(QC.ARRIVE[type]||'You are here.'):b.direction+' · '+how;
     const short=direct.near?'You are here':b.direction+' · '+(aim&&aim.left>1?'~'+aim.left:Math.ceil(direct.tiles))+' tiles';
-    showRibbon({title:target.title,text:short,degrees:b.degrees,color:target.color,near:direct.near});
+    const row=nav.guide.kind==='objective'?compassRows().find(r=>r.id===target.id):null,detail=[target.label,row?.detail].filter(Boolean).join(' · ');
+    showRibbon({title:target.title,text:short,degrees:b.degrees,color:target.color,near:direct.near,mode:nav.mode,detail});
+    updateCompassCard({title:target.title,where:QC.locationText(G.D,target),how:direct.near?(QC.ARRIVE[type]||'You are here.'):b.direction+' · '+how,degrees:b.degrees,color:target.color,detail:row?.detail||''});
   }
   if(track&&text)track.hidden=el.hidden&&text.hidden;
 }
@@ -930,10 +946,9 @@ function renderQuestCompass() {
   const legend=`<span class="qc-key"><i style="background:${QC.PLAYER_COLOR}"></i>You</span> <span class="qc-key"><i style="background:${QC.TYPES.quest.color}"></i>Quest</span> <span class="qc-key"><i style="background:${QC.TYPES.rescue.color}"></i>Rescue</span> <span class="qc-key"><i style="background:${QC.TYPES.bounty.color}"></i>Mission</span> <span class="qc-key"><i style="background:${QC.WAYPOINT_COLOR}"></i>Waypoint</span>`;
   const list=rows.map(r=>`<li class="row"><span class="grow"><b><span style="color:${QC.TYPES[r.type].color}">◆</span> ${esc(r.title)}</b><small>${esc(r.detail)}${r.points.map(p=>'<br>'+esc(QC.locationText(D,p))).join('')||'<br>Location not mapped yet'}</small></span>${r.points.length?`<button data-qc-select="${esc(r.id)}" aria-pressed="${r.id===compassView.selected}">Locate</button>`:''}</li>`).join('');
   const more=selected&&selected.points.length>1?`<p>Choose a destination:</p><div class="btns">${selected.points.map((p,i)=>`<button data-qc-point="${i}" aria-pressed="${i===compassView.point}">${esc(p.label)}</button>`).join('')}</div>`:'';
-  const status=guide?`<p class="qc-guide-status"><b>Tracking: ${esc(guide.title)}</b><br>${esc(QC.locationText(D,guide))}</p>`:'<p class="mapNote">No destination tracked.</p>';
   const tools=`<div class="btns"><button data-qc-place aria-pressed="${compassView.placing}">${compassView.placing?'Cancel placement':'Place waypoint'}</button><button data-qc-labels aria-pressed="${compassView.labels}">${compassView.labels?'Hide labels':'Show labels'}</button><button data-qc-off title="Hides the Compass button, menu page, map pins and arrow. Turn it back on in Menu > System > AddOns.">Turn Quest Compass off</button></div>`;
   const waypoint=nav.waypoint?`<p><b>Personal waypoint</b><br>${esc(QC.locationText(D,nav.waypoint))}</p><div class="btns"><button data-qc-waypoint>Track waypoint</button><button data-qc-remove>Remove waypoint</button></div>`:'';
-  return `<p>Tap a marker or choose Locate. Select Track to follow its current objective in game.</p><div class="mapTabs"><label>Filter <select data-qc-filter>${filterHtml}</select></label> <button data-qc-here>My location</button></div><label class="mapPick">Map <select data-qc-map>${pick}</select></label>${tools}${compassView.placing?'<p class="mapNote">Tap an exact map tile or enter coordinates below.</p>':''}<div class="mapBox qc-map-box${compassView.placing?' placing':''}" data-qc-view="${esc(view.id)}">${QC.mapSvg(D,S,view,rows,compassView.selected,{target:guide,waypoint:nav.waypoint,labels:compassView.labels,route:guide&&compassRoute&&compassRoute.key===guide.x+','+guide.y?compassRoute.route:null})}</div><div class="qc-legend">${legend}</div>${compassView.placing?`<div class="qc-coordinate"><label>Tile X <input type="number" data-qc-x min="${view.rect[0]}" max="${view.rect[2]}" step="1" value="${Math.floor(S.pos.x/32)}"></label><label>Tile Y <input type="number" data-qc-y min="${view.rect[1]}" max="${view.rect[3]}" step="1" value="${Math.floor(S.pos.y/32)}"></label><button data-qc-coordinate>Set waypoint</button></div>`:''}${selected?`<h4>${esc(selected.title)}</h4><p>${esc(selected.detail)}</p>${target?`<p><b>${esc(QC.locationText(D,target))}</b></p><div class="btns"><button data-qc-track>Track objective</button></div>`:''}`:''}${more}${waypoint}<h4>In-game compass</h4>${status}<div class="btns"><button data-qc-toggle aria-pressed="${nav.show}">${nav.show?'Hide in-game compass':'Show in-game compass'}</button>${guide?'<button data-qc-stop>Stop tracking</button>':''}</div><p class="mapNote">Arrow and dashed line show direct direction, not a safe or walkable route. Gates and terrain still apply.</p><h3 class="section">Objectives (${rows.length})</h3><ul class="list">${list||'<li class="empty">No objectives in this filter. Ask at an inn or quest board.</li>'}</ul>`;
+  return compassCardHtml(nav,guide)+`<p>Tap a marker or choose Locate. Select Track to follow its current objective in game.</p><div class="mapTabs"><label>Filter <select data-qc-filter>${filterHtml}</select></label> <button data-qc-here>My location</button></div><label class="mapPick">Map <select data-qc-map>${pick}</select></label>${tools}${compassView.placing?'<p class="mapNote">Tap an exact map tile or enter coordinates below.</p>':''}<div class="mapBox qc-map-box${compassView.placing?' placing':''}" data-qc-view="${esc(view.id)}">${QC.mapSvg(D,S,view,rows,compassView.selected,{target:guide,waypoint:nav.waypoint,labels:compassView.labels,route:guide&&compassRoute&&compassRoute.key===guide.x+','+guide.y?compassRoute.route:null})}</div><div class="qc-legend">${legend}</div>${compassView.placing?`<div class="qc-coordinate"><label>Tile X <input type="number" data-qc-x min="${view.rect[0]}" max="${view.rect[2]}" step="1" value="${Math.floor(S.pos.x/32)}"></label><label>Tile Y <input type="number" data-qc-y min="${view.rect[1]}" max="${view.rect[3]}" step="1" value="${Math.floor(S.pos.y/32)}"></label><button data-qc-coordinate>Set waypoint</button></div>`:''}${selected?`<h4>${esc(selected.title)}</h4><p>${esc(selected.detail)}</p>${target?`<p><b>${esc(QC.locationText(D,target))}</b></p><div class="btns"><button data-qc-track>Track objective</button></div>`:''}`:''}${more}${waypoint}<h4>In-game compass</h4><div class="btns"><button data-qc-toggle aria-pressed="${nav.show}">${nav.show?'Hide in-game compass':'Show in-game compass'}</button>${guide?'<button data-qc-stop>Stop tracking</button>':''}</div><p class="mapNote">Arrow and dashed line show direct direction, not a safe or walkable route. Gates and terrain still apply.</p><h3 class="section">Objectives (${rows.length})</h3><ul class="list">${list||'<li class="empty">No objectives in this filter. Ask at an inn or quest board.</li>'}</ul>`;
 }
 function bindQuestCompass(body) {
  const choosePin=(id,index=0,track=false)=>{const r=compassRows().find(r=>r.id===id);if(!r)return;compassView.selected=id;compassView.point=index;const p=r.points[index];if(p){compassView.map=QC.mapFor(G.D,p).id;if(track)setCompassGuide(r,p);}};
@@ -956,10 +971,11 @@ function bindQuestCompass(body) {
   else if(b.hasAttribute('data-qc-waypoint')&&nav.waypoint){nav.guide={kind:'waypoint',point:nav.waypoint};nav.show=true;}
   else if(b.hasAttribute('data-qc-remove')){nav.waypoint=null;if(nav.guide?.kind==='waypoint')nav.guide=null;}
   else if(b.hasAttribute('data-qc-off')){G.preferAddon('quest-compass',false);toast('Quest Compass is off. Turn it on again in Menu > System > AddOns.');closeSheet();return;}
+  else if(b.dataset.qcMode){nav.mode=b.dataset.qcMode;}
   else if(b.hasAttribute('data-qc-toggle'))nav.show=!nav.show;
   else if(b.hasAttribute('data-qc-stop'))nav.guide=null;
   else return;
-  refreshCompassGuide();renderSheet();
+  renderSheet();refreshCompassGuide();
  };
 }
 

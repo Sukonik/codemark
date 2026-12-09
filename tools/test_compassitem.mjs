@@ -16,4 +16,9 @@ const m = G.migrate(old); assert.equal(m.inv.compass, 1, 'old saves are given th
 const again = G.migrate(JSON.parse(JSON.stringify(m))); assert.equal(again.inv.compass, 1, 'a second load does not add another');
 // both pages carry the ribbon
 for (const f of ['index.html', 'm/index.html']) { const h = fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'); assert.ok(h.includes('id="compassRibbon"'), f + ' has the ribbon'); assert.ok(h.includes('id="btnQuestCompass"'), f + ' has the button'); }
+// v0.25.3.6: display modes
+assert.equal(G.S.compass.mode, 'classic', 'Classic RPG is the default style');
+const noMode = JSON.parse(JSON.stringify(G.S)); delete noMode.compass.mode; noMode.compass.guide = { kind: 'waypoint', point: { x: 5, y: 5 } };
+const nm = G.migrate(noMode); assert.equal(nm.compass.mode, 'classic', 'a save from before styles gets Classic'); assert.equal(nm.compass.guide.kind, 'waypoint', 'tracking survives');
+for (const f of ['index.html', 'm/index.html']) { const h = fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'); assert.ok(h.includes('cr-detail'), f + ' has the detail line'); }
 console.log('compass item ok');
