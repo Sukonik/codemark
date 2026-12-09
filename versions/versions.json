@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.25.3.2",
+   "name": "Compass Navigation",
+   "date": "2026-12-09",
+   "commit": "pending",
+   "summary": "The Quest Compass now remembers what you track, plans a walkable route, and tells you what to do when you arrive.",
+   "highlights": [
+    "Your tracked objective, your personal waypoint and the arrow setting are saved with your game",
+    "The arrow follows a walkable route around walls and water, and says how many tiles by the way",
+    "If no way is found it falls back to a straight direction and tells you why, never walking you anywhere or opening a gate",
+    "Closed gates and water are respected, and the route updates when you sail or a gate opens",
+    "The compass map draws the route as a solid line",
+    "Arrival messages: speak to them, free the hostage, clear the garrison, or waypoint reached",
+    "Finishing a quest clears the arrow, and a new save never inherits another save's tracking",
+    "Old saves load untouched with an empty compass"
+   ],
+   "screenshots": [
+    "route-hud.jpg",
+    "route-map.jpg",
+    "hud-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.25.3.1",
    "name": "Quest Compass",
    "date": "2026-12-09",

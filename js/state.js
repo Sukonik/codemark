@@ -2,6 +2,7 @@
 // The whole save is one plain object, which is also the Packet format.
 
 import { VERSION } from './version.js';
+import { objectives as qcObjectives, guidanceTarget as qcGuidance } from './quest-compass.js';
 import { live as bossLive } from './boss.js';
 import { normalizeAddons, normalizeAudio, addonStatus, setAddonPreference } from './addons.js';
 
@@ -104,6 +105,7 @@ function defaults() {
     kingdom: { standing: 0 },            // v0.12.1: your standing in Aldermark (one number for now)
     gearOwned: [],
     buffs: {},
+    compass: { guide: null, waypoint: null, show: true },   // v0.25.3.2: what the Quest Compass tracks, your own waypoint, and whether the arrow shows
     prefs: { ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, intelligentMaps: false },
     subs: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default', uiFont: 'default', size: 'normal', time: 'normal', place: 'bottom' },   // v0.21.2 (uiFont v0.21.3: the menu text font, Inter by default): chat subtitle colour and font for followers and for companions (data/subtitles.json)
     crafts: { made: {} },
@@ -319,6 +321,11 @@ export function derivedFollower(id) {
   return { id, derived: true, role: T.role, roleLabel: c.kind === 'thane' ? 'Thane' : T.roleLabel, weapon: T.weapon, hit: T.hit, everyMs: T.everyMs, join: T.join, advice: [], buffName: T.buffName, buffText: T.buffText, talk: T.talk };
 }
 export const followerList = () => [...FD().followers, ...(S?.crew || []).filter(c => c.npc && (c.kind === 'follower' || c.kind === 'thane')).map(c => derivedFollower(c.npc)).filter(Boolean)];
+export { findRoute } from './quest-compass.js';
+export function compassTarget() {   // the tracked destination as a tile, or null (used by the world scene to plan a route)
+  const nav = S?.compass; if (!nav?.guide) return null;
+  return qcGuidance(D, S, nav.guide.kind === 'objective' ? qcObjectives(D, S, questAvailable) : [], nav.guide);
+}
 export const compassOn = () => !!S && getAddonStatus('quest-compass').eligible;   // v0.25.3.1: the Quest Compass is an AddOn, on by default
 export const followersOn = () => !!S && getAddonStatus(FD().addon).eligible;
 export const followerCap = () => Math.max(1, Math.min(4, S.followers.cap || FD().cap || 4));

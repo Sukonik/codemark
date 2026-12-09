@@ -3,7 +3,7 @@ import * as G from './state.js';
 import * as Maps from './maps.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, ensureWalk, registerActor, registerMob, registerAnimal } from './v6people.js';
-import { UI, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
+import { UI, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, setCompassRoute, compassTracked, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
@@ -383,7 +383,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateWalkers(time, delta);
     this.syncSprites(time);
     this.updateDark();
-    this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; this.checkTips(); this.followerAdvice(); this.updateBoatButton(); refreshCompassGuide(); }
+    this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; this.checkTips(); this.followerAdvice(); this.updateBoatButton(); this.updateCompassRoute(); refreshCompassGuide(); }
   }
 
   buildHero() {                                                           // (re)draw the hero from G.heroRecipe(); returns a texture key, or null to keep the old sprite
@@ -1284,6 +1284,20 @@ export class WorldScene extends Phaser.Scene {
     if (S.status.poison > 0 && G.townOfTile(tx, ty)) { G.curePoison(); toast('The fire and clean air clear your poison.', 'good'); }
     if (S.status.poison > 0 && ++this.poisonAcc >= 2) { this.poisonAcc = 0; const d = G.poisonTick(); this.float(S.pos.x, S.pos.y - 44, d ? '-1' : 'resisted', '#8fe05a'); refreshHud(); }
   }
+  // v0.25.3.2: a walkable route to the tracked target. Bounded flood, run only when the target changes or you have moved a good way; never in the frame loop.
+  updateCompassRoute() {
+    const S = G.S, nav = compassTracked(); if (!nav || !G.compassOn()) { setCompassRoute(null); this.routeFor = null; return; }
+    const t = G.compassTarget(); if (!t) return;
+    const tx = Math.floor(S.pos.x / T), ty = Math.floor(S.pos.y / T), key = t.x + ',' + t.y;
+    if (this.routeFor && this.routeFor.key === key && Math.hypot(tx - this.routeFor.x, ty - this.routeFor.y) < 6 && this.routeFor.sail === !!this.sailing && this.routeFor.gates === this.gateSig()) return;
+    this.routeFor = { key, x: tx, y: ty, sail: !!this.sailing, gates: this.gateSig() };
+    const closed = (G.D.world.gates || []).filter(g => !S.flags[g.flag]), sailing = !!this.sailing, oy = this.oy;
+    const open = (x, y) => { if (x < 0 || y < -oy || x >= this.cols || y >= this.rows - oy) return false; const i = (y + oy) * this.cols + x; if (sailing ? !this.water[i] : (this.solid[i] || this.water[i])) return false; for (const g of closed) if (x >= g.rect[0] && x <= g.rect[2] && y >= g.rect[1] && y <= g.rect[3]) return false; return true; };
+    const route = G.findRoute(open, { x: tx, y: ty }, t, { minY: -oy, maxY: this.rows - oy, maxX: this.cols });
+    if (!route.ok && closed.some(g => Math.hypot(((g.rect[0] + g.rect[2]) / 2) - tx, ((g.rect[1] + g.rect[3]) / 2) - ty) < 120)) route.reason = 'A closed gate may block the way.';
+    setCompassRoute({ key, route });
+  }
+  gateSig() { const S = G.S; return (G.D.world.gates || []).map(g => (S.flags[g.flag] ? 1 : 0)).join(''); }
   checkGate() {                                                           // v0.12: a closed gate turns you back until its flag is set
     const S = G.S, tx = Math.floor(S.pos.x / T), ty = Math.floor(S.pos.y / T);
     const gt = (G.D.world.gates || []).find(g => !S.flags[g.flag] && tx >= g.rect[0] && tx <= g.rect[2] && ty >= g.rect[1] && ty <= g.rect[3]);
