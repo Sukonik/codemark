@@ -4,7 +4,7 @@
    "version": "v0.25.5.1",
    "name": "Lighter Terrain",
    "date": "2026-12-09",
-   "commit": "pending",
+   "commit": "8ac43d8",
    "summary": "The ground is now built in bands near you instead of as one giant layer, so iPad Safari no longer runs out of memory when a game starts.",
    "highlights": [
     "Terrain tiles are created only for the 40-row bands around the player (about 37,000 tiles instead of 186,000) and rebuilt as you travel",
