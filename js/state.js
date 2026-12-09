@@ -210,6 +210,9 @@ const MIGRATIONS = [
   s => { // v0.23: Voltgard grows the map south by 68 rows, so the dungeon blocks moved down; anyone saved inside one moves with them
     if (s.pos && s.pos.y >= 442 * 32) s.pos.y += 68 * 32;
   },
+  s => { // v0.25.3.5: everyone carries a Wayfinder's Compass (a quest item, so it can never be sold or lost)
+    s.inv = s.inv || {}; if (!s.inv.compass) s.inv.compass = 1;
+  },
 ];
 export function migrate(s) {
   fill(s, defaults());
@@ -224,6 +227,7 @@ export function migrate(s) {
 export function newState(house, hero, crest, city = '') {
   const st = { v: 1, rev: MIGRATIONS.length, house, hero, crest: { ...crest, marks: [] }, ...defaults() };
   st.profile.originCity = cleanCity(city);
+  st.inv.compass = 1;   // v0.25.3.5: the Wayfinder's Compass is in every new bag
   st.log.push({ at: st.created, day: 1, text: `House ${house} founded by ${hero}` });
   return st;
 }
