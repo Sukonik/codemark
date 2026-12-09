@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.25.3.6",
+   "name": "Compass Styles",
+   "date": "2026-12-09",
+   "commit": "155f490",
+   "summary": "Three compass styles and a bigger compass card in the menu.",
+   "highlights": [
+    "Pick a style: Minimal (just NE · 42 tiles), Classic RPG (ribbon, arrow and name, the default) or Detailed (adds the place and the current step)",
+    "The Quest Compass page opens with a large compass card: arrow, objective, direction, distance, exact place and tile, and the style buttons. It updates live while you watch",
+    "The on-screen compass is small and sits clear of the music pad, clock and buttons on desktop, tablet and phone",
+    "The quest list moves down to make room for the style you chose",
+    "Old saves default to Classic. No other save changes",
+    "The Quest Compass can still be turned off in Menu > System > AddOns, or hidden with Hide in-game compass"
+   ],
+   "screenshots": [
+    "compass-card.jpg",
+    "mode-detailed-phone.jpg",
+    "mode-minimal.jpg"
+   ]
+  },
+  {
    "version": "v0.25.3.5",
    "name": "Wayfinder's Compass",
    "date": "2026-12-09",

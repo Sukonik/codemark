@@ -158,3 +158,16 @@ button,.dialog,.sheet,#game{touch-action:manipulation}
   .cr{left:calc(18px + var(--sal));top:calc(194px + var(--sat));transform:none;width:210px}
   .cr:not([hidden])~.quest-track{top:calc(254px + var(--sat))}
 }
+
+.cr[data-mode="minimal"]{width:auto}
+.cr[data-mode="detailed"]{width:210px}
+@media(orientation:landscape) and (max-height:500px){ .cr[data-mode="detailed"] .cr-detail{display:none} }
+.cr[data-mode="detailed"]:not([hidden])~.quest-track{top:calc(238px + var(--sat))}
+.cr[data-mode="minimal"]:not([hidden])~.quest-track{top:calc(182px + var(--sat))}
+@media(orientation:landscape) and (max-height:500px){
+  .cr[data-mode="detailed"]:not([hidden])~.quest-track,.cr[data-mode="minimal"]:not([hidden])~.quest-track{top:calc(190px + var(--sat))}
+}
+@media(min-width:700px) and (min-height:600px){
+  .cr[data-mode="detailed"]:not([hidden])~.quest-track{top:calc(284px + var(--sat))}
+  .cr[data-mode="minimal"]:not([hidden])~.quest-track{top:calc(230px + var(--sat))}
+}

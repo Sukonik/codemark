@@ -105,7 +105,7 @@ function defaults() {
     kingdom: { standing: 0 },            // v0.12.1: your standing in Aldermark (one number for now)
     gearOwned: [],
     buffs: {},
-    compass: { guide: null, waypoint: null, show: true },   // v0.25.3.2: what the Quest Compass tracks, your own waypoint, and whether the arrow shows
+    compass: { guide: null, waypoint: null, show: true, mode: 'classic' },   // v0.25.3.2: what the Quest Compass tracks, your own waypoint, and whether the arrow shows; mode is minimal, classic or detailed (v0.25.3.6)
     prefs: { ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, intelligentMaps: false },
     subs: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default', uiFont: 'default', size: 'normal', time: 'normal', place: 'bottom' },   // v0.21.2 (uiFont v0.21.3: the menu text font, Inter by default): chat subtitle colour and font for followers and for companions (data/subtitles.json)
     crafts: { made: {} },

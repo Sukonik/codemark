@@ -10,7 +10,7 @@ let store = {}; globalThis.localStorage = { setItem(k, v) { store[k] = v; }, get
 G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] }));
 const D = G.D, S = G.S;
 // state: a new save has the compass block; an old save without it gets it filled in
-assert.deepEqual(S.compass, { guide: null, waypoint: null, show: true });
+assert.deepEqual(S.compass, { guide: null, waypoint: null, show: true, mode: 'classic' });
 // tracking an objective survives a save packet round trip, and a different save does not inherit it
 S.quests.mark_remembers = { step: 1, done: false }; S.compass.guide = { kind: 'objective', id: 'quest:mark_remembers', label: 'Shrine of the First Mark', x: 58, y: 19 }; S.compass.waypoint = { x: 20, y: 30, label: 'Personal waypoint' };
 const copy = JSON.parse(JSON.stringify(S)); assert.deepEqual(copy.compass, S.compass);
