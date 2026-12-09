@@ -37,9 +37,22 @@ export class WorldScene extends Phaser.Scene {
     W.buildings.forEach(b => b.kind === 'base' ? makeBase(this, b, G.baseKind(b.base)) : makeBuilding(this, b));
 
     // terrain
-    const data = ALLROWS.map(r => [...r].map(ch => TILE_INDEX[ch] ?? 0));
-    const map = this.make.tilemap({ data, tileWidth: T, tileHeight: T });
-    map.createLayer(0, map.addTilesetImage('tiles'), 0, -this.oy * T).setDepth(-1e6);
+    // v0.25.5.1: the terrain is built in bands of 40 rows, only near the player (one 260 x 716 layer made ~186,000 tile objects and
+    // iPad Safari killed the page). Bands farther than one away are destroyed and rebuilt when you come back.
+    this.terrain = new Map(); this.terrainAt = -1; this.BAND = 40;
+    this.syncTerrain = (force) => {
+      const py = Math.floor(G.S.pos.y / T) + this.oy, b0 = Math.max(0, Math.min(Math.floor((this.rows - 1) / this.BAND), Math.floor(py / this.BAND)));
+      if (!force && b0 === this.terrainAt) return; this.terrainAt = b0;
+      for (const [b, l] of this.terrain) if (Math.abs(b - b0) > 1) { l.tilemap.destroy(); this.terrain.delete(b); }
+      for (let b = b0 - 1; b <= b0 + 1; b++) {
+        const y0 = b * this.BAND; if (b < 0 || y0 >= this.rows || this.terrain.has(b)) continue;
+        const data = ALLROWS.slice(y0, y0 + this.BAND).map(r => [...r].map(ch => TILE_INDEX[ch] ?? 0));
+        const map = this.make.tilemap({ data, tileWidth: T, tileHeight: T });
+        const layer = map.createLayer(0, map.addTilesetImage('tiles'), 0, (y0 - this.oy) * T).setDepth(-1e6);
+        this.terrain.set(b, layer);
+      }
+    };
+    this.syncTerrain(true);
 
     // collision grid
     this.solid = new Uint8Array(this.cols * this.rows);
@@ -341,6 +354,7 @@ export class WorldScene extends Phaser.Scene {
 
   // ---------- main loop ----------
   update(time, delta) {
+    if (this.syncTerrain) this.syncTerrain();
     const S = G.S, dt = Math.min(delta, 50) / 1000;
     this.cooldown = Math.max(0, this.cooldown - delta);
     if (UI.busy()) { setAction(null); this.syncSprites(time); return; }
