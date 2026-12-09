@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.24.6.3",
+   "name": "Desert Art Polish",
+   "date": "2026-12-09",
+   "commit": "pending",
+   "summary": "Smoother paper-cut art across the desert creatures, real camels, a cleaner Shire, truer lions and leopards, a Gloomwild panther, and mob sizes that now follow one scale.",
+   "highlights": [
+    "Everything is drawn at four times the detail and smoothed down, so edges, legs, fur and hems look clean instead of jagged",
+    "Camels are camels now: an S-curved neck, a small long-lipped head, real humps (one for the dromedary, two shaggy ones for the Bactrian), knobby knees and wide pads",
+    "The Shire Horse is smaller and cleaner, with a tidier head and feathered hooves",
+    "The lion has a smooth layered mane and a real lion face; the lioness is leaner with a long tufted tail; the leopard has neat rosette rows, spotted head and ringed tail",
+    "New Black Panther: a Gloomwild night cat you can pet and take home (nights, 8 pm to 5 am). It hits harder after dark",
+    "Mob sizes follow one scale: bosses 180% of an NPC, elites 80%, commons 60%, the same within each row",
+    "Teen cats and the sand cat are a little bigger so nothing is too small to see",
+    "No save changes. Old saves load untouched"
+   ],
+   "screenshots": [
+    "gallery-horses.jpg",
+    "gallery-cats.jpg",
+    "gallery-hunting.jpg",
+    "gallery-mobs.jpg",
+    "world-panther.jpg"
+   ]
+  },
+  {
    "version": "v0.24.6.2",
    "name": "Desert Art",
    "date": "2026-12-09",

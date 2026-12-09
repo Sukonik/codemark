@@ -182,6 +182,21 @@
    }
   },
   {
+   "id": "cat_panther",
+   "name": "Black Panther",
+   "blurb": "A black leopard from the Gloomwild. Silent, and at its best in the dark: it hits hard after nightfall.",
+   "price": 0,
+   "wild": true,
+   "traits": {
+    "hit": 6,
+    "everyMs": 1300,
+    "huntRange": 220,
+    "speed": 1.5,
+    "aggro": 0.85,
+    "nightHit": 1.6
+   }
+  },
+  {
    "id": "cat_serval",
    "name": "Serval",
    "blurb": "Big ears and long legs. It hunts small game for you as well as fighting beside you.",
@@ -469,6 +484,20 @@
    "petNeed": 3,
    "wild": true,
    "line": "A young leopard pads in a slow circle around you, then sits."
+  },
+  {
+   "id": "wild_kivuli",
+   "breed": "cat_panther",
+   "name": "Kivuli",
+   "x": 113,
+   "y": 123,
+   "hours": [
+    20,
+    5
+   ],
+   "petNeed": 5,
+   "wild": true,
+   "line": "Something dark shifts between the trunks. Two green eyes, patient and calm. A black panther, and it has already decided you are not a threat."
   },
   {
    "id": "wild_dalia",

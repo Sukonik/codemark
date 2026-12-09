@@ -6,14 +6,24 @@ p = pathlib.Path(__file__).resolve().parent.parent / "data" / "sprites.json"
 S = json.loads(p.read_text())
 A, M = S["animals"], S["mobs"]
 animals = {  # id: size in px (horses and camels vary by build, cats are as large as they are in life)
-    "horse_dromedary": 72, "horse_bactrian": 68, "horse_przewalski": 54, "horse_mongolian": 50, "horse_andalusian": 62, "horse_friesian": 66,
-    "horse_lipizzaner": 60, "horse_shire": 78, "horse_criollo": 56, "horse_paso_fino": 56, "horse_peruvian_paso": 60, "horse_mangalarga": 62,
-    "cat_cheetah": 56, "cat_cheetah_teen": 42, "cat_lion_male": 80, "cat_lion_female": 66, "cat_leopard": 54, "cat_leopard_teen": 40,
-    "cat_serval": 44, "cat_serval_teen": 33, "cat_caracal": 38, "cat_caracal_teen": 29, "cat_sand_cat": 30, "cat_golden_cat": 46,
+    "horse_dromedary": 66, "horse_bactrian": 62, "horse_przewalski": 54, "horse_mongolian": 50, "horse_andalusian": 62, "horse_friesian": 66,
+    "horse_lipizzaner": 60, "horse_shire": 64, "horse_criollo": 56, "horse_paso_fino": 56, "horse_peruvian_paso": 60, "horse_mangalarga": 62,
+    "cat_cheetah": 56, "cat_cheetah_teen": 42, "cat_lion_male": 72, "cat_lion_female": 60, "cat_leopard": 56, "cat_leopard_teen": 44, "cat_panther": 52,
+    "cat_serval": 44, "cat_serval_teen": 38, "cat_caracal": 38, "cat_caracal_teen": 34, "cat_sand_cat": 34, "cat_golden_cat": 46,
     "galah_cockatoo": 22, "sahara_frog": 16, "gazelle": 46, "fennec_fox": 32, "horned_viper": 24, "ibex_male": 46, "ibex_female": 40, "ibex_kid": 24,
 }
-mobs = {"death_worm": 104, "gobi_bear": 92, "dune_wraith": 88, "saxaul_treant": 100, "snow_leopard": 38, "bone_vulture": 36, "argali_ram": 36, "sand_stalker": 34,
-        "saiga_antelope": 32, "dune_viper": 20, "shadow_cat": 22, "sand_jerboa": 20}   # bosses towering, elites mid-size, commons small
+# Mob sizes are set by what the player sees (tools/art_bounds.json, from tools/measure_art.mjs), one size per row.
+# An NPC is 42 px: bosses draw at 180% (76), elites at 80% (34), commons at 60% (25). Tall figures use their height, the rest their longest side.
+ROWS = {"boss": (76, ["death_worm", "gobi_bear", "dune_wraith", "saxaul_treant"]),
+        "elite": (34, ["snow_leopard", "bone_vulture", "argali_ram", "sand_stalker"]),
+        "common": (25, ["saiga_antelope", "dune_viper", "shadow_cat", "sand_jerboa"])}
+TALL = {"death_worm", "dune_wraith", "saxaul_treant"}
+bounds = json.loads((p.parent.parent / "tools" / "art_bounds.json").read_text()) if (p.parent.parent / "tools" / "art_bounds.json").exists() else {}
+mobs = {}
+for target, ids in ROWS.values():
+    for i in ids:
+        b = bounds.get(i); m = (b["h"] if i in TALL else max(b["w"], b["h"])) if b else 60
+        mobs[i] = round(target * 96 / m)
 for table, ids in ((A, animals), (M, mobs)):
     for i, size in ids.items():
         e = table.get(i, {}); e.pop("recipe", None); e.update({"art": i, "size": size, "px": 96, "face": -1}); table[i] = e
