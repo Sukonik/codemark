@@ -6480,6 +6480,316 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Anvil Plaza (proposed)": [
+      {
+        "name": "Nneka Obuya",
+        "where": "Anvil Plaza, Yuhold",
+        "who": "Spice and indigo trader, age 41, from the Sunward Coast.",
+        "unique": "A visitor and trader on Anvil Plaza.",
+        "teaches": null,
+        "design": {
+          "appearance": "Braid hair, headwrap, dress, basket.",
+          "signature": "basket",
+          "hook": "From the Sunward Coast."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Dorje Tashi",
+        "where": "Anvil Plaza, Yuhold",
+        "who": "Tea and wool trader, age 52, from the Roof Passes.",
+        "unique": "A visitor and trader on Anvil Plaza.",
+        "teaches": null,
+        "design": {
+          "appearance": "Short hair, hat, coat, satchel.",
+          "signature": "satchel",
+          "hook": "From the Roof Passes."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Haruka Mori",
+        "where": "Anvil Plaza, Yuhold",
+        "who": "Lantern maker, age 33, from the Paper Isles.",
+        "unique": "A visitor and trader on Anvil Plaza.",
+        "teaches": null,
+        "design": {
+          "appearance": "Bun hair, none, robe, scroll.",
+          "signature": "scroll",
+          "hook": "From the Paper Isles."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Lucia Marron",
+        "where": "Anvil Plaza, Yuhold",
+        "who": "Pastry baker, age 29, from Port Marisol.",
+        "unique": "A visitor and trader on Anvil Plaza.",
+        "teaches": null,
+        "design": {
+          "appearance": "Ponytail hair, none, apron, basket.",
+          "signature": "basket",
+          "hook": "From Port Marisol."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Samir Haddad",
+        "where": "Anvil Plaza, Yuhold",
+        "who": "Fruit and spice carrier, age 47, from Lyceria.",
+        "unique": "A visitor and trader on Anvil Plaza.",
+        "teaches": null,
+        "design": {
+          "appearance": "Waves hair, headwrap, robe, herb.",
+          "signature": "herb",
+          "hook": "From Lyceria."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Ingvar Holm",
+        "where": "Anvil Plaza, Yuhold",
+        "who": "Fish smoker, age 55, from the Northern Fjords.",
+        "unique": "A visitor and trader on Anvil Plaza.",
+        "teaches": null,
+        "design": {
+          "appearance": "Waves hair, none, leather, fish.",
+          "signature": "fish",
+          "hook": "From the Northern Fjords."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Anzor Beridze",
+        "where": "Anvil Plaza, Yuhold",
+        "who": "Knife and wine seller, age 44, from the Cloud Valleys.",
+        "unique": "A visitor and trader on Anvil Plaza.",
+        "teaches": null,
+        "design": {
+          "appearance": "Spiky hair, hat, coat, dagger.",
+          "signature": "dagger",
+          "hook": "From the Cloud Valleys."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Priya Venkat",
+        "where": "Anvil Plaza, Yuhold",
+        "who": "Weaver and dyer, age 38, from the Spice Delta.",
+        "unique": "A visitor and trader on Anvil Plaza.",
+        "teaches": null,
+        "design": {
+          "appearance": "Long hair, none, dress, basket.",
+          "signature": "basket",
+          "hook": "From the Spice Delta."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Mateus Ferreira",
+        "where": "Anvil Plaza, Yuhold",
+        "who": "Rope maker and sailor, age 50, from the Far Isles.",
+        "unique": "A visitor and trader on Anvil Plaza.",
+        "teaches": null,
+        "design": {
+          "appearance": "Short hair, straw hat, tunic, tankard.",
+          "signature": "tankard",
+          "hook": "From the Far Isles."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Oyuun Batbayar",
+        "where": "Anvil Plaza, Yuhold",
+        "who": "Horse trader, age 40, from the Wide Steppe.",
+        "unique": "A visitor and trader on Anvil Plaza.",
+        "teaches": null,
+        "design": {
+          "appearance": "Braid hair, hat, leather, bow.",
+          "signature": "bow",
+          "hook": "From the Wide Steppe."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Ayo Balogun",
+        "where": "Anvil Plaza, Yuhold",
+        "who": "Drummer and storyteller, age 36, from the Sunward Coast.",
+        "unique": "A visitor and trader on Anvil Plaza.",
+        "teaches": null,
+        "design": {
+          "appearance": "Buzz hair, none, tunic, lute.",
+          "signature": "lute",
+          "hook": "From the Sunward Coast."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Kalani Akana",
+        "where": "Anvil Plaza, Yuhold",
+        "who": "Island herbalist, age 45, from the Coral Isles.",
+        "unique": "A visitor and trader on Anvil Plaza.",
+        "teaches": null,
+        "design": {
+          "appearance": "Long hair, none, tunic, herb.",
+          "signature": "herb",
+          "hook": "From the Coral Isles."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Wren Tolliver",
+        "where": "Anvil Plaza, Yuhold",
+        "who": "Instrument maker, age 34, from Aldermark.",
+        "unique": "Talks about the Wayfinder's Compass and how to use it.",
+        "teaches": null,
+        "design": {
+          "appearance": "Bob hair, glasses, apron, satchel.",
+          "signature": "satchel",
+          "hook": "From Aldermark."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      },
+      {
+        "name": "Teodor Sandvik",
+        "where": "Anvil Plaza, Yuhold",
+        "who": "Retired wayfinder, age 71, from the Northern Fjords.",
+        "unique": "Talks about the Wayfinder's Compass and how to use it.",
+        "teaches": null,
+        "design": {
+          "appearance": "Slick hair, hat, coat, staff.",
+          "signature": "staff",
+          "hook": "From the Northern Fjords."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      }
     ]
   },
   "combat_guilds": [

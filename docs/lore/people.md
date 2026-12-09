@@ -11,7 +11,7 @@
 |---|---|
 | Noble houses | 14 |
 | Trade guilds | 8 |
-| Combat guilds | 12 |
+| Combat guilds | 20 |
 | Story characters | 16 |
 | Kings | 8 |
 | Queens | 8 |
@@ -33,8 +33,11 @@
 | Civic specialists and free stewards | 7 |
 | Oriomark terminal instructors | 3 |
 | Gloomwild (proposed, v0.11) | 4 |
-| **People** | **284** |
-| **Everything** | **318** |
+| Gate roster (proposed) | 10 |
+| Barren Reach (proposed) | 2 |
+| Anvil Plaza (proposed) | 14 |
+| **People** | **310** |
+| **Everything** | **352** |
 
 ## Noble houses
 
@@ -88,6 +91,14 @@ Twelve guilds, one per weapon. Eight are led by women, four by men.
 | **The Thunder Anvil** | Hammer | Hammerdeep | Bolverk Stonefist | Dwarven hammer fighters; the only combat guild underground. |
 | **The Quiet Knives** | Dagger | Port Marisol | Odessa Moreau | Duelists, bodyguards and, some say, assassins. |
 | **The Tidewardens** | Trident | Thalassor | Nikos Andreou | Fight in the surf and on rolling decks. |
+| **The Gale Guild** | Longsword | Aldermark (Kingsreach) | Ceci Veyrane | Traditional swordsmen who fight like the wind: long reach, clean lines and a lot of enthusiasm. Their leader is new to the job and nobody minds. |
+| **The Monk Guild** | Holy sword and shield | Aldermark (Kingsreach) | Dami Solvane | Holy warriors who train in guarding first and striking second. Discipline, patience and a very straight back. |
+| **The Gator Guild** | Dual pistols | Lyceria (Lyceria) | Rev Kestrel | Mercenaries, bounty hunters and gunslingers. They fight loud, fast and for pay, and they keep their receipts. |
+| **The Titan Guild** | Greatsword | Lyceria (Lyceria) | Chris Ironvale | Heavy weapons and a very big frontline. They win by being the last ones standing, and they like to be seen doing it. |
+| **The Tikkun Guild** | Longbow | Voltgard (Voltgard) | Jish Arclayne | Three founding members, one elite guild: archery, stealth, magic and tactics. They pick their recruits and they are never wrong twice. |
+| **The Cobra Guild** | Heavy sword | Yuhold (Yuhold) | Asu Vexley | Independent fighters and unconventional warriors. They strike hard, strike first and answer to nobody. |
+| **The Moon Guild** | Wind-infused sword | Yuhold (Yuhold) | Nora Valcrest | Royal knights and elite guards. Disciplined swordsmanship, wind in the blade and a commander who never raises her voice. |
+| **The Sandglass Guild** | Glass scimitar | Barren Reach | Zeyna Kessar | Caravan wardens and dune scouts with glass-edged scimitars. The Reach's own guild. |
 
 ## Story characters (16)
 
@@ -477,3 +488,44 @@ Twelve guilds, one per weapon. Eight are led by women, four by men.
 | **Calla Ferreira** | The Gloomwild | Proposed medical researcher at the Research Outpost | Studies spore sickness; can travel as a medic who heals and clears poison | · |
 | **Odessa Lowell** | The Gloomwild | Proposed animal and mob researcher at the Research Outpost | Knows every beast's tell; can travel as a slingshot scout | · |
 | **Fern Delacroix** | The Gloomwild | Proposed herbalist who grows medical plants deep in the Gloomwild | Takes investors for his Leaf Garden and knows the road to Kingdom 1 | · |
+
+## Gate roster (proposed) (10)
+
+| Name | Where | Who they are | What makes them unique | Teaches |
+|---|---|---|---|---|
+| **Ceci Veyrane** | Kingsreach, Gale Guild hall | Guild Leader of the Gale Guild, age 23. Registered at the Gate under a shortened name and a new surname. | The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower. | · |
+| **Dami Solvane** | Kingsreach, Monk Guild hall | Guild Leader of the Monk Guild, age 27. Registered at the Gate under a shortened name and a new surname. | The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower. | · |
+| **Rev Kestrel** | Lyceria, Gator Guild hall | Guild Leader of the Gator Guild, age 25. Registered at the Gate under a shortened name and a new surname. | The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower. | · |
+| **Chris Ironvale** | Lyceria, Titan Guild hall | Guild Leader of the Titan Guild, age 31. Registered at the Gate under a shortened name and a new surname. | The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower. | · |
+| **Jish Arclayne** | Voltgard, Tikkun Guild hall | Guild Leader of the Tikkun Guild, age 29. Registered at the Gate under a shortened name and a new surname. | The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower. | · |
+| **Fake Voss** | Voltgard, Tikkun Guild hall | Senior Member of the Tikkun Guild, age 26. Registered at the Gate under a shortened name and a new surname. | The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower. | · |
+| **Lael Virelle** | Voltgard, Tikkun Guild hall | Senior Member of the Tikkun Guild, age 24. Registered at the Gate under a shortened name and a new surname. | The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower. | · |
+| **Asu Vexley** | Yuhold | Guild Leader of the Cobra Guild, age 28. Registered at the Gate under a shortened name and a new surname. | The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower. | · |
+| **Nora Valcrest** | Yuhold | Guild Leader of the Moon Guild, the Wind Princess, age 30. Registered at the Gate under a shortened name and a new surname. | The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower. | · |
+| **Lima Thorne** | Yuhold | Senior Member of the Moon Guild, age 27. Registered at the Gate under a shortened name and a new surname. | The Gate Registrar assigned the name; guild membership is separate from Gate registration. Can travel with you as a follower. | · |
+
+## Barren Reach (proposed) (2)
+
+| Name | Where | Who they are | What makes them unique | Teaches |
+|---|---|---|---|---|
+| **Tobias Penhallow** | The Dune Riders' Post, Barren Reach | Race marshal for the Dune Riders, age 34. Keeps the Oasis Dash and the Glass Crags Run. | Runs two timed races and the board of best times. | · |
+| **Zeyna Kessar** | The Sandglass Guild Hall, Barren Reach | Guild Leader of the Sandglass Guild, age 33. A former caravan warden. Can travel with you as a follower. | Leads the Barren Reach's own combat guild and cuts with Rosa Lindqvist's glass. | · |
+
+## Anvil Plaza (proposed) (14)
+
+| Name | Where | Who they are | What makes them unique | Teaches |
+|---|---|---|---|---|
+| **Nneka Obuya** | Anvil Plaza, Yuhold | Spice and indigo trader, age 41, from the Sunward Coast. | A visitor and trader on Anvil Plaza. | · |
+| **Dorje Tashi** | Anvil Plaza, Yuhold | Tea and wool trader, age 52, from the Roof Passes. | A visitor and trader on Anvil Plaza. | · |
+| **Haruka Mori** | Anvil Plaza, Yuhold | Lantern maker, age 33, from the Paper Isles. | A visitor and trader on Anvil Plaza. | · |
+| **Lucia Marron** | Anvil Plaza, Yuhold | Pastry baker, age 29, from Port Marisol. | A visitor and trader on Anvil Plaza. | · |
+| **Samir Haddad** | Anvil Plaza, Yuhold | Fruit and spice carrier, age 47, from Lyceria. | A visitor and trader on Anvil Plaza. | · |
+| **Ingvar Holm** | Anvil Plaza, Yuhold | Fish smoker, age 55, from the Northern Fjords. | A visitor and trader on Anvil Plaza. | · |
+| **Anzor Beridze** | Anvil Plaza, Yuhold | Knife and wine seller, age 44, from the Cloud Valleys. | A visitor and trader on Anvil Plaza. | · |
+| **Priya Venkat** | Anvil Plaza, Yuhold | Weaver and dyer, age 38, from the Spice Delta. | A visitor and trader on Anvil Plaza. | · |
+| **Mateus Ferreira** | Anvil Plaza, Yuhold | Rope maker and sailor, age 50, from the Far Isles. | A visitor and trader on Anvil Plaza. | · |
+| **Oyuun Batbayar** | Anvil Plaza, Yuhold | Horse trader, age 40, from the Wide Steppe. | A visitor and trader on Anvil Plaza. | · |
+| **Ayo Balogun** | Anvil Plaza, Yuhold | Drummer and storyteller, age 36, from the Sunward Coast. | A visitor and trader on Anvil Plaza. | · |
+| **Kalani Akana** | Anvil Plaza, Yuhold | Island herbalist, age 45, from the Coral Isles. | A visitor and trader on Anvil Plaza. | · |
+| **Wren Tolliver** | Anvil Plaza, Yuhold | Instrument maker, age 34, from Aldermark. | Talks about the Wayfinder's Compass and how to use it. | · |
+| **Teodor Sandvik** | Anvil Plaza, Yuhold | Retired wayfinder, age 71, from the Northern Fjords. | Talks about the Wayfinder's Compass and how to use it. | · |

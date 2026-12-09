@@ -1083,6 +1083,14 @@ for b in YH_BUILDINGS:
     crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, "%")
     crect(b["door"][0], b["door"][1], b["door"][0] + 1, 530 if b["y"] < 530 else 542, ":")   # a short path from each door down to its street
 buildings += YH_BUILDINGS
+# v0.25.4 Anvil Plaza market stalls (DRAFT): four small stalls on the plaza, on the plaza edges, clear of the avenue (x231-232), the lamps and the people who stand there. Their shops are in data/businesses.json (tools/build_anvil_plaza.py).
+AP_STALLS = [
+    {"id": "ap_spice", "name": "Nneka's Spice and Indigo Stall", "kind": "shop", "look": "leanto", "x": 225, "y": 516, "w": 3, "h": 2, "roof": "#c8601a", "door": [226, 518], "keeper": "Nneka Obuya", "lines": ["Sacks of spice and cloth the color of deep water."]},
+    {"id": "ap_tea", "name": "Dorje's Tea and Wool Stall", "kind": "shop", "look": "leanto", "x": 236, "y": 516, "w": 3, "h": 2, "roof": "#7a2a2a", "door": [237, 518], "keeper": "Dorje Tashi", "lines": ["A kettle that never goes cold and wool in every shade of brown."]},
+    {"id": "ap_lantern", "name": "Haruka's Lantern Stall", "kind": "shop", "look": "leanto", "x": 225, "y": 525, "w": 3, "h": 2, "roof": "#a8325a", "door": [226, 527], "keeper": "Haruka Mori", "lines": ["Paper lanterns and glass chimes that ring in the forge heat."]},
+    {"id": "ap_pastry", "name": "Lucia's Pastry Stall", "kind": "shop", "look": "leanto", "x": 236, "y": 525, "w": 3, "h": 2, "roof": "#e0a040", "door": [237, 527], "keeper": "Lucia Marron", "lines": ["Warm pastries under a cloth, and a queue that starts at dawn."]},
+]
+buildings += AP_STALLS
 YH_LAMPS = [[x, y] for y in (516, 524, 532, 540, 546) for x in (229, 234)] + [[x, 529] for x in (179, 191, 203, 215)] + [[x, 541] for x in (179, 193, 206, 219, 232, 245)]
 # v0.25.1 Hammerdeep (DRAFT): the dwarf kingdom under Yuhold. The map grows south by 70 rows (below the dungeon blocks, so nothing moves), and the stair road
 # from Yuhold's Cinder Bridge goes down through the Deep Gate. '%' is basalt floor, ':' streets, 'P' plazas, '~' the deep lake.

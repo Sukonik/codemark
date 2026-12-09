@@ -629,7 +629,7 @@ export function take(id, n = 1) {
 }
 export function spend(g) { if (S.gold < g) return false; S.gold -= g; emit('gold'); return true; }
 export function priceFor(id, shop) {
-  const bonus = 1 + 0.03 * (skillLevel('commerce') - 1) + fashionBonus() + guildPerk('sellBonus') + thSellPerk(shop) + bfSellPerk(shop) + caravanPerk(shop);
+  const bonus = 1 + 0.03 * (skillLevel('commerce') - 1) + fashionBonus() + guildPerk('sellBonus') + thSellPerk(shop) + bfSellPerk(shop) + caravanPerk(shop) + (marketOn() && marketShop(shop) ? (MK().sell || 0) : 0);
   return Math.max(1, Math.round(item(id).value * bonus));
 }
 // v0.24.2 the Sahrani caravan: a premium on the goods the Caravan Stop buys, growing with the ledger
@@ -1626,6 +1626,7 @@ function investIncome() {
   S.gold += g; S.stats.earned += g; emit('invest', { gold: g }); emit('gold');
 }
 function dawn() {
+  if (marketOn()) logEvent(`Market Day on ${MK().place || 'the plaza'}: ${Math.round((MK().buy || 0) * 100)}% off at the stalls and ${Math.round((MK().sell || 0) * 100)}% more when you sell`);
   followerDawn();
   stallIncome();
   lodgeGives();
@@ -2497,6 +2498,12 @@ export function grantPlot(id) {   // a plot that is a gift or a prize: the bandi
 }
 // price helpers: Annastasia's name and a royal title both take a little off
 export const annaDisc = kind => { const A = AW(), a = S?.anna || {}; return Math.min(0.5, (a.bonus ? A.discount?.[kind] || 0 : 0) + (a.royal ? A.king?.royalBonus?.[kind] || 0 : 0) + (S?.lyceria?.duke ? LY().duke?.bonus?.[kind] || 0 : 0) + orderDisc(kind)); };
+// v0.25.4: Market Day on Anvil Plaza (data/market.json): every few days the stalls sell a little cheaper and buy a little dearer
+export const MK = () => D.market || { every: 0, shops: [] };
+export const marketOn = (day = S?.time?.day) => !!MK().every && day % MK().every === (MK().offset || 0) % MK().every;
+export const marketDaysLeft = (day = S?.time?.day) => { const e = MK().every; return e ? (((MK().offset || 0) - day) % e + e) % e : 0; };
+export const marketShop = shop => (MK().shops || []).includes(shop);
+export const stallDeal = (price, shop) => { const d = deal(price); return marketOn() && marketShop(shop) ? Math.max(1, Math.round(d * (1 - (MK().buy || 0)))) : d; };
 export const deal = (price, kind = 'goods') => Math.max(1, Math.round(price * (1 - annaDisc(kind))));
 // farming: water a bed to grow it a day closer; Bloom (from Jon's thumb drive) waters every bed at once
 export function waterBed(plot, i) {
