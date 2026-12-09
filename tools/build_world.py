@@ -920,6 +920,7 @@ def _ground(x, y, w, h, bd=None):
     return all(0 <= yy < H and 0 <= xx < W and g[yy][xx] in ".,T" for yy in range(y - 1, y + h + 5) for xx in range(x - 6, x + w + 6))
 base_buildings, base_fires = [], []
 for bd in BASES["bases"]:
+    if bd.get("late"): continue                     # v0.25.4.1: the Three Crowns camps are laid later, in the Barren Reach sand
     w, h = bd["size"]; nx, ny = bd["near"]; spot = None
     for r in range(0, 40):                         # spiral outward from the wanted spot until something fits
         cand = [(nx + dx, ny + dy) for dx in range(-r, r + 1) for dy in range(-r, r + 1) if max(abs(dx), abs(dy)) == r]
@@ -1142,6 +1143,21 @@ for _id, _n, cx, cy, rx, ry, sd, k in FAR_ISLANDS:
         if g[y][x] in ".," and abs(x - cx) + abs(y - cy) > 3 and rndf.random() < 0.9: g[y][x] = "T" if rndf.random() < 0.8 else "R"
 FAR_CHESTS = [{"id": "ch_" + i[0], "x": i[2] - i[4] // 2 - 1, "y": i[3] + i[5] // 2} for i in FAR_ISLANDS]
 for c in FAR_CHESTS: rect(c["x"], c["y"], c["x"], c["y"], ".")
+# v0.25.4.1 The Three Crowns (DRAFT): three camps in the Barren Reach sand, laid after the desert exists. Same shape as the other bases (data/bases.json, "late": true).
+def _sand_ok(x, y, w, h):
+    return all(0 <= yy < len(g) and g[yy][xx] in "n" for yy in range(y - 1, y + h + 5) for xx in range(x - 6, x + w + 6)) and not any(x - 3 < tx + tw and tx < x + w + 3 and y - 2 < ty + th and ty < y + h + 5 for (tx, ty, tw, th) in _taken)
+for bd in BASES["bases"]:
+    if not bd.get("late"): continue
+    w, h = bd["size"]; nx, ny = bd["near"]; spot = None
+    for r in range(0, 60):
+        cand = sorted([(nx + dx, ny + dy) for dx in range(-r, r + 1) for dy in range(-r, r + 1) if max(abs(dx), abs(dy)) == r], key=lambda c: (abs(c[0] - nx) + abs(c[1] - ny), c))
+        spot = next((c for c in cand if _sand_ok(c[0], c[1], w, h)), None)
+        if spot: break
+    assert spot, "no room for base " + bd["id"]
+    x, y = spot
+    base_buildings.append({"id": "base_" + bd["id"], "name": bd["name"], "kind": "base", "base": bd["id"], "look": bd["look"], "x": x, "y": y, "w": w, "h": h, "roof": bd["roof"], "door": [x + w // 2, y + h]})
+    buildings.append(base_buildings[-1]); _taken.append((x - 4, y - 1, w + 8, h + 6))
+    BASE_FIRES.append([x - 1, y + h + 1]); _taken.append((x - 1, y + h + 1, 1, 1))
 H = len(g)
 
 world = {

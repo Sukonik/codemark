@@ -999,6 +999,194 @@
    },
    "lair": "tiger",
    "base": "tiger_hall"
+  },
+  {
+   "id": "crowns_peri",
+   "title": "The Emerald Prisoner",
+   "source": "quest",
+   "giver": "ilvane_rook",
+   "type": "royal",
+   "rumor": "A sealed vault of wind-carved stone stands out in the Barren Reach sand. Wardens in grey cloaks guard it, and travelers say a woman inside is laughing at them.",
+   "brief": "A vault in the Barren Reach sand. Peri Vel'Shara is held here. The Three Crowns of Yuhold.",
+   "hostage": "peri_velshara",
+   "site": [
+    153,
+    490
+   ],
+   "captors": [
+    {
+     "enemy": "vault_warden",
+     "n": 5
+    }
+   ],
+   "thanks": [
+    "Oh, a rescuer. And I was just getting comfortable. The view in here is dreadful.",
+    "Peri Vel'Shara, wind mage and healer. Also the funniest princess of the three, though I will let the others argue.",
+    "Take this, the Heartwind Necklace. It keeps the breath easy and the heart light. Mine does, most days."
+   ],
+   "reward": {
+    "gold": 0
+   },
+   "hostage_adult": true,
+   "crowns": true,
+   "gift": {
+    "gear": "heartwind_necklace"
+   },
+   "flag": "crownsPeri",
+   "base": "whisperwind_vault",
+   "choices": [
+    {
+     "id": "recruit",
+     "name": "Yes, join my party.",
+     "text": "Peri comes with you now: wind wand, healing hands and a lot of commentary."
+    },
+    {
+     "id": "send",
+     "name": "Not right now. Wait at one of my homes.",
+     "text": "Peri waits at a home you choose. You can ask her to join any time."
+    }
+   ],
+   "errand": null
+  },
+  {
+   "id": "crowns_tauri",
+   "title": "The Silverbough Captive",
+   "source": "quest",
+   "giver": "ilvane_rook",
+   "type": "royal",
+   "rumor": "Silver thorn hedges grown around a stone pen, far out on the Reach. Jailers walk it day and night, and the hedges grow wherever a bow is taken from a prisoner.",
+   "brief": "A hedge-walled pen in the Barren Reach. Tauri Silverbough is held here. The Three Crowns of Yuhold.",
+   "hostage": "tauri_silverbough",
+   "site": [
+    203,
+    503
+   ],
+   "captors": [
+    {
+     "enemy": "thorn_jailer",
+     "n": 5
+    }
+   ],
+   "thanks": [
+    "You found the prison. Good. They took my bow and left my temper, which was a mistake.",
+    "Tauri Silverbough, scout of the Silverthorn woods. Here, the Fortunebough. It finds good luck the way I find a trail: quietly, and before anyone else does."
+   ],
+   "reward": {
+    "gold": 0
+   },
+   "hostage_adult": true,
+   "crowns": true,
+   "gift": {
+    "weapon": "fortunebough"
+   },
+   "flag": "crownsTauri",
+   "base": "silverthorn_prison",
+   "choices": [
+    {
+     "id": "recruit",
+     "name": "Yes, join my party.",
+     "text": "Tauri joins as your archer and scout."
+    },
+    {
+     "id": "send",
+     "name": "Not right now. Wait at one of my homes.",
+     "text": "Tauri waits at a home you choose. You can ask her to join any time."
+    }
+   ],
+   "errand": null
+  },
+  {
+   "id": "crowns_elin",
+   "title": "The Princess and the Beast",
+   "source": "quest",
+   "giver": "ilvane_rook",
+   "type": "royal",
+   "rumor": "A scorched hollow in the dunes, and something with three heads sleeping in it. Anyone brave enough to look says there is a woman with a sword in there, still arguing with it.",
+   "brief": "A scorched hollow with a three-headed hound. Elin Dawnflare is held here. The Three Crowns of Yuhold.",
+   "hostage": "elin_dawnflare",
+   "site": [
+    240,
+    481
+   ],
+   "captors": [
+    {
+     "enemy": "cerberus",
+     "n": 1
+    }
+   ],
+   "thanks": [
+    "You beat Cerberus? Ha! I like you already.",
+    "Elin Dawnflare, swordswoman, battlemage and the loudest laugh in three houses. This is the Azure Dawnblade. Mind the blue fire, it likes to show off."
+   ],
+   "reward": {
+    "gold": 0
+   },
+   "hostage_adult": true,
+   "crowns": true,
+   "gift": {
+    "weapon": "azure_dawnblade"
+   },
+   "flag": "crownsElin",
+   "base": "cerberus_hollow",
+   "choices": [
+    {
+     "id": "recruit",
+     "name": "Yes, join my party.",
+     "text": "Elin joins as your swordswoman, blue fire and all."
+    },
+    {
+     "id": "send",
+     "name": "Not right now. Wait at one of my homes.",
+     "text": "Elin waits at a home you choose. You can ask her to join any time."
+    }
+   ],
+   "errand": null
+  },
+  {
+   "id": "crowns_zevi",
+   "title": "A General's Wounded Pride",
+   "source": "quest",
+   "giver": "ilvane_rook",
+   "type": "royal",
+   "rumor": "A ring of wind-worn pillars in the Reach. A young woman in light blue waits there for anyone who wants to settle a duel, and nobody has settled it yet.",
+   "brief": "A ring of pillars where Zevi Aetherveil waits for a duel. The Three Crowns of Yuhold.",
+   "hostage": "zevi_aetherveil",
+   "site": [
+    166,
+    504
+   ],
+   "captors": [
+    {
+     "enemy": "zevi_duelist",
+     "n": 1
+    }
+   ],
+   "thanks": [
+    "Ugh. Fine. You win. Do not look so pleased about it.",
+    "Zevi Aetherveil. I lead the demon host, I am very good at wind, and I was not supposed to lose a fair duel.",
+    "I still need to understand how you defeated me. Naturally, I should accompany you."
+   ],
+   "reward": {
+    "gold": 0
+   },
+   "hostage_adult": true,
+   "crowns": true,
+   "gift": {},
+   "flag": "crownsZevi",
+   "base": "windbreak_court",
+   "choices": [
+    {
+     "id": "recruit",
+     "name": "Yes, join my party.",
+     "text": "Zevi joins you, and wants it known she volunteered."
+    },
+    {
+     "id": "send",
+     "name": "Not right now. Wait at one of my homes.",
+     "text": "Zevi waits at a home you choose. You can ask her to join any time."
+    }
+   ],
+   "errand": null
   }
  ],
  "emancipation": {

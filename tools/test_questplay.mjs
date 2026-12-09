@@ -13,6 +13,7 @@ const report = [];
 const OTHER = {
   snagwoodCleared: S => { const b = D.bases.bases.find(b => b.id === 'snagwood_camp'); S.flags.snagwoodCleared = true; },
   farSeaCharted: S => { for (const id of D.sea.charting.islands) G.discover(id); },
+  ...Object.fromEntries(['crowns_peri', 'crowns_tauri', 'crowns_elin', 'crowns_zevi'].map(rid => [D.rescues.rescues.find(r => r.id === rid).flag, S => { if (!G.rescueState(rid)) G.acceptRescue(rid); for (let i = 0, t = G.captorTotal(rid); i < t; i++) G.rescueKill(rid); G.resolveRescue(rid, { role: 'send' }); }])),   // v0.25.4.1: the Three Crowns rescues
   raceWin_oasis_dash: S => { S.flags.raceWin_oasis_dash = true; }, raceWin_glass_crags: S => { S.flags.raceWin_glass_crags = true; },
 };
 const stagesSetting = flag => D.npcs.npcs.flatMap(n => (n.stages || []).filter(st => (st.set || []).includes(flag)).map(st => [n, st]));
@@ -49,8 +50,9 @@ function playQuest(q) {
       G.questWaitCheck(); assert.ok(st.step > before || st.done, q.id + ': ' + flag + ' moved the chain past step ' + before);
     } else { const r = G.chainAdvance(q); assert.ok(r !== 'none', q.id + ' step ' + st.step + ' advances'); }
   }
-  assert.ok(st.done, q.id + ' finished'); assert.equal(S.gold - gold0, q.reward.gold || 0, q.id + ' pays its gold once');
-  assert.equal(G.chainAdvance(q), 'none'); assert.equal(G.completeQuest(q), false); assert.equal(S.gold - gold0, q.reward.gold || 0, 'no double pay');
+  assert.ok(st.done, q.id + ' finished'); const owed = (q.reward.gold || 0) + (q.id === 'three_crowns' ? D.crowns.reward.gold : 0);   // Haldor pays The Three Crowns reward at his court
+  assert.equal(S.gold - gold0, owed, q.id + ' pays its gold once');
+  assert.equal(G.chainAdvance(q), 'none'); assert.equal(G.completeQuest(q), false); assert.equal(S.gold - gold0, owed, 'no double pay');
   for (const [f, v] of Object.entries(q.reward.flags || {})) assert.equal(S.flags[f], v, q.id + ' sets ' + f);
   return { steps: q.steps.length, gold: S.gold - gold0 };
 }

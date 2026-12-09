@@ -43,6 +43,6 @@ const g = G.S.gold; G.applyStage(st); assert.equal(G.S.gold, g);
 // ---- every crest has a history ----
 for (const c of D.crest.charges) assert.ok(D.archive.charges[c.id], c.id + ' has a history');
 for (const d of D.crest.divisions) assert.ok(D.archive.divisions[d], d + ' has a line');
-const txt = [...Object.values(D.archive.charges), ...Object.values(D.archive.divisions), D.archive.intro, D.archive.closing, ...D.npcs.npcs.flatMap(n => [...(n.lines || []), ...(n.stages || []).flatMap(s => [...s.lines, s.toast || '', s.log || ''])]), ...W.buildings.flatMap(b => b.lines || [])];
+const txt = [...Object.values(D.archive.charges), ...Object.values(D.archive.divisions), D.archive.intro, D.archive.closing, ...D.npcs.npcs.flatMap(n => [...(n.lines || []), ...(n.stages || []).flatMap(s => [...s.lines.map(l => Array.isArray(l) ? l[1] : l), s.toast || '', s.log || ''])]), ...W.buildings.flatMap(b => b.lines || [])];
 for (const t of txt) assert.doesNotMatch(t, /[\u2013\u2014]/, t);
 console.log('Archive tests passed: the crest histories, the letter and story chain, standing and old saves.');

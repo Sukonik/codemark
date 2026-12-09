@@ -15,11 +15,11 @@ let S = fresh(); const D = G.D, W = D.world, rows = W.rows;
 const R = D.rescues; assert.ok(R.lore.length >= 4 && R.rescues.length >= 3);
 assert.deepEqual(R.roles.map(r => r.id), ['servant', 'steward', 'follower', 'thane']);
 for (const r of R.rescues) {
-  assert.ok(['inn', 'board', 'noble'].includes(r.source), r.id + ' source');
+  assert.ok(['inn', 'board', 'noble', 'quest'].includes(r.source), r.id + ' source');   // 'quest': opened by a chain quest step (The Three Crowns)
   const n = D.npcs.npcs.find(x => x.id === r.hostage); assert.ok(n && n.proposed && n.rescue === r.id, r.id + ' hostage npc, proposed');
   assert.ok(D.sprites.people[r.hostage], r.id + ' hostage sprite recipe');
   assert.equal(`${n.x},${n.y}`, r.site.join(','), r.id + ' hostage stands at the site');
-  for (let y = r.site[1] - 2; y <= r.site[1] + 2; y++) for (let x = r.site[0] - 2; x <= r.site[0] + 2; x++) assert.equal(rows[y][x], '.', r.id + ' site is open grass');
+  for (let y = r.site[1] - 2; y <= r.site[1] + 2; y++) for (let x = r.site[0] - 2; x <= r.site[0] + 2; x++) assert.ok((r.crowns ? '.n' : '.').includes(rows[y][x]), r.id + ' site is open ground');
   for (const b of W.buildings.filter(x => !(r.base && x.base === r.base))) assert.ok(!(r.site[0] >= b.x - 4 && r.site[0] <= b.x + b.w + 4 && r.site[1] >= b.y - 4 && r.site[1] <= b.y + b.h + 4), r.id + ' site is away from ' + b.id);
   for (const c of r.captors) { assert.ok(G.enemyDef(c.enemy), c.enemy); assert.ok(D.sprites.mobs[c.enemy], c.enemy + ' sprite'); }
   if (r.source === 'noble') assert.ok(D.npcs.npcs.find(x => x.id === r.giver && x.rescueGiver === r.id), r.id + ' noble giver');

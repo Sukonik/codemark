@@ -943,6 +943,23 @@
      "color": "#2f7a55"
     }
    ]
+  },
+  {
+   "id": "heartwind_necklace",
+   "name": "Heartwind Necklace",
+   "slot": "neck",
+   "tier": "super",
+   "color": "#a8d8c8",
+   "defense": 6,
+   "stat": {
+    "maxHp": 12
+   },
+   "unique": true,
+   "source": {
+    "kind": "quest",
+    "hint": "Peri Vel'Shara's rescue gift"
+   },
+   "blurb": "A unique rescue gift from Peri Vel'Shara. It keeps the breath easy and the heart light. DRAFT."
   }
  ],
  "slots": [

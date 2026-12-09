@@ -51,6 +51,6 @@ assert.ok(D.crest.box.awards.some(a => a.id === 'deed:knighted' && a.category ==
 // ---- old saves ----
 for (const f of ['era12-v0113-studio.json', 'era13-v012-gate.json']) { G.setState(G.fromPacket(JSON.parse(fs.readFileSync(new URL('./saves/' + f, import.meta.url), 'utf8')))); assert.ok(!G.S.flags.knighted); }
 // ---- text ----
-const txt = [...D.npcs.npcs.flatMap(n => [...(n.lines || []), ...(n.stages || []).flatMap(s => [...s.lines, s.toast || '', s.log || ''])]), ...W.buildings.flatMap(b => b.lines || [])];
+const txt = [...D.npcs.npcs.flatMap(n => [...(n.lines || []), ...(n.stages || []).flatMap(s => [...s.lines.map(l => Array.isArray(l) ? l[1] : l), s.toast || '', s.log || ''])]), ...W.buildings.flatMap(b => b.lines || [])];
 for (const t of txt) assert.doesNotMatch(t, /[\u2013\u2014]/, t);
 console.log('Knights and PaperCraft tests passed: 63 people on v6, clear genders, and the knighthood chain.');

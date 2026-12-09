@@ -3900,6 +3900,84 @@
     4
    ],
    "jungle": true
+  },
+  "vault_warden": {
+   "like": "ninja",
+   "tier": "common",
+   "name": "Whisperwind Warden",
+   "hp": 28,
+   "damage": 6,
+   "speed": 70,
+   "xp": 120,
+   "aggro": 200,
+   "hitMs": 1000
+  },
+  "thorn_jailer": {
+   "like": "hireling",
+   "tier": "common",
+   "name": "Silverthorn Jailer",
+   "hp": 30,
+   "damage": 6,
+   "speed": 66,
+   "xp": 120,
+   "aggro": 200,
+   "hitMs": 1050
+  },
+  "cerberus": {
+   "like": "magma_hound",
+   "tier": "super",
+   "name": "Cerberus",
+   "hp": 170,
+   "damage": 11,
+   "speed": 62,
+   "xp": 900,
+   "aggro": 260,
+   "hitMs": 1100,
+   "big": true,
+   "lunge": {
+    "range": 170,
+    "windup": 320,
+    "ms": 420,
+    "mult": 3,
+    "cd": 3200
+   },
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "super",
+      "w": 30
+     }
+    ]
+   },
+   "drop": "ember_fang",
+   "dropChance": 1
+  },
+  "zevi_duelist": {
+   "like": "ninja",
+   "tier": "epic",
+   "name": "Zevi Aetherveil",
+   "hp": 110,
+   "damage": 7,
+   "speed": 82,
+   "xp": 700,
+   "aggro": 320,
+   "hitMs": 900,
+   "duelist": true,
+   "yield": "Zevi drops to one knee, panting and furious. \"Fine. You win. Go and talk to me before I change my mind.\"",
+   "spit": {
+    "range": 260,
+    "keep": 150,
+    "every": 2000,
+    "speed": 170,
+    "damage": 4,
+    "ttl": 1800,
+    "poison": 0
+   }
   }
  },
  "enemyTiers": {

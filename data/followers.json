@@ -3007,6 +3007,231 @@
      ]
     }
    }
+  },
+  {
+   "id": "peri_velshara",
+   "role": "medic",
+   "roleLabel": "Wind mage and healer",
+   "rescue": "crowns_peri",
+   "heal": {
+    "everyMs": 11000,
+    "amount": 4
+   },
+   "join": "A party! How lovely. I will heal you, and you will laugh at my jokes. Fair trade.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Wind carries news if you hold still long enough. Hold still, darling."
+    }
+   ],
+   "buffName": "Heartwind",
+   "buffText": "wind healing: patches you up now and then",
+   "talk": {
+    "join": [
+     "I only heal people I like. You are on probation, but the probation is going well.",
+     "If the wind turns, stand behind me. If I laugh, stand further back.",
+     "Princess is a job title. The job is mostly pouring tea for strangers.",
+     "I have a dark elf's patience and a dark elf's sense of humor. The second wins.",
+     "Do not worry, I have healed worse than you. Fine, equal to you. Very equal.",
+     "Wind magic is mostly manners. Ask the air nicely and it tends to listen.",
+     "I have been told I flirt with everyone. That is untrue. I flirt with the interesting ones.",
+     "My necklace has a name and a mood. Today it is smug."
+    ],
+    "kinship": [
+     "You listen. Do you know how rare that is in a palace?",
+     "A friend is someone who laughs at the right moment. You are getting good at it.",
+     "I have laughed more in your company than in three years of palace banquets.",
+     "You are the only person who has ever offered me tea without a speech."
+    ],
+    "romance": [
+     "Careful. I flirt for sport, and you are starting to look like a worthy opponent.",
+     "Stand a little closer. The wind insists.",
+     "There is a sort of calm that follows you. I would like to follow it. At your side, if it is allowed.",
+     "Do not look at me like that. I will start composing poetry, and it is dreadful.",
+     "A queen could ask for less and get more. I am asking for a walk beside you.",
+     "If I flirt with you, it is the real kind. Fair warning."
+    ],
+    "later": {
+     "any": [
+      "Still alive, still laughing. A very good week.",
+      "The wind says you are doing fine. It also says you should eat more."
+     ],
+     "kinship": [
+      "A friend is a very good thing to find at my age. Which is thirty-two. I insist."
+     ],
+     "romance": [
+      "I have never been this fond of anyone and I am doing it on purpose."
+     ]
+    }
+   }
+  },
+  {
+   "id": "tauri_silverbough",
+   "role": "combat",
+   "roleLabel": "Archer and scout",
+   "rescue": "crowns_tauri",
+   "weapon": "bow",
+   "hit": 5,
+   "everyMs": 1000,
+   "join": "Lead on. I will take the high ground and tell you when the road is lying.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Night is for scouts. Keep your feet quiet and your fire small."
+    }
+   ],
+   "buffName": "Silverbough Scout",
+   "buffText": "a scout's eye: sharp arrows from range",
+   "talk": {
+    "join": [
+     "Eyes up. Most trouble comes from above, or from behind the thing you are looking at.",
+     "The forest talks. This desert mostly sighs. I am learning its language.",
+     "Do not touch the bowstring. It is not rude, it is practical.",
+     "I prefer a clear shot, a clear head and a clear exit. In that order.",
+     "I am shorter than Elin and Peri. I am also faster, and I do not mind saying so.",
+     "Scouts are never lost. We are only early to wherever we end up.",
+     "Quiet feet, loud ideas. That is the motto I would have if I wanted a motto.",
+     "Tell me before you do something brave. I would like to be nearby."
+    ],
+    "kinship": [
+     "You walk quietly for a loud person. Thank you.",
+     "A scout trusts few people. You have been added to the short list.",
+     "You do not talk at me when I am tracking. I appreciate it more than I say.",
+     "Good company is rarer than good aim. You are both."
+    ],
+    "romance": [
+     "I never plan to be this fond of anyone. Plans change.",
+     "Stay close tonight. That is a scout's advice, and also a request.",
+     "I notice when you are tired. I notice when you pretend you are not. I will not mention either.",
+     "You would make a decent scout. A terrible one, but decent.",
+     "Walk with me at dusk. The light is best then, and so is the quiet.",
+     "I am not good with words. I am much better with arrows. Please accept this as one."
+    ],
+    "later": {
+     "any": [
+      "The path is clear. Mostly. I will tell you if it lies.",
+      "I counted the birds. You are being followed by exactly none."
+     ],
+     "kinship": [
+      "You are on the short list. It is very short."
+     ],
+     "romance": [
+      "I was not planning this. The best things are never on the plan."
+     ]
+    }
+   }
+  },
+  {
+   "id": "elin_dawnflare",
+   "role": "combat",
+   "roleLabel": "Magical swordswoman",
+   "rescue": "crowns_elin",
+   "weapon": "azure_dawnblade",
+   "hit": 6,
+   "everyMs": 1100,
+   "join": "A traveling party! Lovely. I will take the front, and the blue fire will take everything else.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Fight bright. A little fire frightens the dark and cheers the friends."
+    }
+   ],
+   "buffName": "Dawnflare",
+   "buffText": "a swordswoman's blaze: strong blade and blue fire",
+   "talk": {
+    "join": [
+     "I love a fair fight and I will settle for an unfair one if someone else started it.",
+     "Blue fire, red cloak, gold trim. I dressed for the occasion. The occasion is always.",
+     "Cerberus was a very good boy. A huge, terrible, three-headed good boy.",
+     "Laugh more. The road is better when somebody is laughing.",
+     "I may be loud. I am also right about eighty percent of the time.",
+     "The blue fire is not for show. It is a little for show.",
+     "Fighting is better with laughter in it. Dying is better with less of it. We will do the first.",
+     "If you meet a three-headed dog, you pet all three. That is just manners."
+    ],
+    "kinship": [
+     "Fighting beside you is the most fun I have had in a century. And I am not old.",
+     "You can borrow my laugh any time. It is large and I have spares.",
+     "I like fighting beside you. It feels like a dance I did not know I could do.",
+     "You laugh at my jokes even when they are bad. That is how I know."
+    ],
+    "romance": [
+     "Do not give me that look. I will give it back, with interest.",
+     "Stay by me and I will burn the world a little brighter.",
+     "I may be playful. I am also serious about you, and that is the dangerous combination.",
+     "Do not let the sword fool you. I am softest where it counts.",
+     "Sit with me by the fire. The blue flame does not warm anything, but it looks lovely on you.",
+     "I could light every torch in Yuhold. I would rather light yours."
+    ],
+    "later": {
+     "any": [
+      "Bright morning, bright blade. Let us make some noise.",
+      "Keep close in the dark. My fire is better company than the moon."
+     ],
+     "kinship": [
+      "You are the kind of friend I can be loud around. That is the best kind."
+     ],
+     "romance": [
+      "Every flame needs someone to watch it burn. I would like it to be you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "zevi_aetherveil",
+   "role": "combat",
+   "roleLabel": "Wind mage and duelist",
+   "rescue": "crowns_zevi",
+   "weapon": "wand",
+   "hit": 5,
+   "everyMs": 1000,
+   "join": "Fine. I volunteered. Remember that part.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "The wind is easier to read at night. It stops pretending to be pleasant."
+    }
+   ],
+   "buffName": "Aetherveil Wind",
+   "buffText": "pressure waves: wind blasts from range",
+   "talk": {
+    "join": [
+     "I am a general, not a pet. A general who lost once. Once!",
+     "My wind is better than yours. I could prove it again, but I am being gracious.",
+     "Yes, I am a demon. No, I do not have horns. Please stop looking.",
+     "I still do not know how you did it. I am studying the question.",
+     "Do not tell the others, but this is the most fun I have had since the war.",
+     "The wind answers me. It does not always answer politely.",
+     "I was a general for a very long time. I am retired. In spirit. Mostly.",
+     "I did not trip on the root. The root moved."
+    ],
+    "kinship": [
+     "Competitive and clumsy is a poor mix. You deal with it well.",
+     "I may have started to like you. This is a new and frightening sensation.",
+     "I am not used to people who beat me fairly. It is surprisingly pleasant.",
+     "You have never once called me the demon general. I noticed. Thank you."
+    ],
+    "romance": [
+     "Do not make that face. It does funny things to my wind.",
+     "I lost to you once. I would not mind losing again, in other ways.",
+     "Competitive people make poor flirts. I am the worst. I am still going to try.",
+     "Beating you in a duel is no longer the goal. Standing next to you is.",
+     "I am a little clumsy, a little proud and entirely yours on the days it counts.",
+     "Lose to me once, and I will lose to you for the rest of my life."
+    ],
+    "later": {
+     "any": [
+      "The wind is quiet. Suspiciously quiet. I am keeping an eye on it.",
+      "I did not lose to you. I was thoroughly outplayed. There is a difference."
+     ],
+     "kinship": [
+      "I have not had a friend in a very long time. It is a lot. I like it."
+     ],
+     "romance": [
+      "I never thought I would be this undignified for anyone. It is wonderful."
+     ]
+    }
+   }
   }
  ],
  "dance": {

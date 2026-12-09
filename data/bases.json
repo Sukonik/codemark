@@ -49,6 +49,34 @@
    "blurb": "Loud, greedy green goblins who never took the cup. They are not very good at anything, but there are a lot of them.",
    "respawn": 3,
    "mark": "#a6b84e"
+  },
+  "crown_wardens": {
+   "name": "Vault wardens",
+   "enemy": "vault_warden",
+   "blurb": "Grey-cloaked wardens of Whisperwind Vault. They watch the door and not much else.",
+   "respawn": 30,
+   "mark": "#5a6a7a"
+  },
+  "crown_jailers": {
+   "name": "Silverthorn jailers",
+   "enemy": "thorn_jailer",
+   "blurb": "Jailers of a hedge-walled pen. Tough, patient and not very friendly.",
+   "respawn": 30,
+   "mark": "#2a5a3a"
+  },
+  "crown_hound": {
+   "name": "The three-headed hound",
+   "enemy": "cerberus",
+   "blurb": "Cerberus. One of him, three heads, and all of them awake.",
+   "respawn": 30,
+   "mark": "#8a4a2a"
+  },
+  "crown_duelist": {
+   "name": "A duelist of the wind",
+   "enemy": "zevi_duelist",
+   "blurb": "One young woman and a great deal of wind. She wants a fair duel.",
+   "respawn": 36500,
+   "mark": "#6a9ac8"
   }
  },
  "flanks": [
@@ -1166,6 +1194,178 @@
     "teahaven_teahouse"
    ],
    "rescues": []
+  },
+  {
+   "id": "whisperwind_vault",
+   "name": "Whisperwind Vault",
+   "kind": "crown_wardens",
+   "kingdom": "yuhold",
+   "region": "The Barren Reach",
+   "near": [
+    150,
+    482
+   ],
+   "size": [
+    6,
+    4
+   ],
+   "look": "lodge",
+   "roof": "#4a6a7a",
+   "power": 1,
+   "late": true,
+   "when": {
+    "rescue": "crowns_peri"
+   },
+   "garrison": [
+    {
+     "enemy": "vault_warden",
+     "n": 5
+    }
+   ],
+   "prize": {
+    "gold": 120,
+    "items": {},
+    "standing": {},
+    "lane": 0,
+    "flags": []
+   },
+   "bounty": 0,
+   "rumor": "A sealed vault of wind-carved stone stands out in the Barren Reach sand. Wardens in grey cloaks guard it, and travelers say a woman inside is laughing at them.",
+   "tell": [],
+   "board": [],
+   "rescues": [
+    "crowns_peri"
+   ],
+   "respawn": 30
+  },
+  {
+   "id": "silverthorn_prison",
+   "name": "Silverthorn Prison",
+   "kind": "crown_jailers",
+   "kingdom": "yuhold",
+   "region": "The Barren Reach",
+   "near": [
+    200,
+    497
+   ],
+   "size": [
+    6,
+    4
+   ],
+   "look": "fort",
+   "roof": "#3a6a4a",
+   "power": 1,
+   "late": true,
+   "when": {
+    "rescue": "crowns_tauri"
+   },
+   "garrison": [
+    {
+     "enemy": "thorn_jailer",
+     "n": 5
+    }
+   ],
+   "prize": {
+    "gold": 120,
+    "items": {},
+    "standing": {},
+    "lane": 0,
+    "flags": []
+   },
+   "bounty": 0,
+   "rumor": "Silver thorn hedges grown around a stone pen, far out on the Reach. Jailers walk it day and night, and the hedges grow wherever a bow is taken from a prisoner.",
+   "tell": [],
+   "board": [],
+   "rescues": [
+    "crowns_tauri"
+   ],
+   "respawn": 30
+  },
+  {
+   "id": "cerberus_hollow",
+   "name": "Cerberus Hollow",
+   "kind": "crown_hound",
+   "kingdom": "yuhold",
+   "region": "The Barren Reach",
+   "near": [
+    236,
+    484
+   ],
+   "size": [
+    6,
+    4
+   ],
+   "look": "leanto",
+   "roof": "#8a4a2a",
+   "power": 1,
+   "late": true,
+   "when": {
+    "rescue": "crowns_elin"
+   },
+   "garrison": [
+    {
+     "enemy": "cerberus",
+     "n": 1
+    }
+   ],
+   "prize": {
+    "gold": 120,
+    "items": {},
+    "standing": {},
+    "lane": 0,
+    "flags": []
+   },
+   "bounty": 0,
+   "rumor": "A scorched hollow in the dunes, and something with three heads sleeping in it. Anyone brave enough to look says there is a woman with a sword in there, still arguing with it.",
+   "tell": [],
+   "board": [],
+   "rescues": [
+    "crowns_elin"
+   ],
+   "respawn": 30
+  },
+  {
+   "id": "windbreak_court",
+   "name": "The Windbreak Court",
+   "kind": "crown_duelist",
+   "kingdom": "yuhold",
+   "region": "The Barren Reach",
+   "near": [
+    172,
+    503
+   ],
+   "size": [
+    6,
+    4
+   ],
+   "look": "pagoda",
+   "roof": "#6a9ac8",
+   "power": 1,
+   "late": true,
+   "when": {
+    "rescue": "crowns_zevi"
+   },
+   "garrison": [
+    {
+     "enemy": "zevi_duelist",
+     "n": 1
+    }
+   ],
+   "prize": {
+    "gold": 120,
+    "items": {},
+    "standing": {},
+    "lane": 0,
+    "flags": []
+   },
+   "bounty": 0,
+   "rumor": "A ring of wind-worn pillars in the Reach. A young woman in light blue waits there for anyone who wants to settle a duel, and nobody has settled it yet.",
+   "tell": [],
+   "board": [],
+   "rescues": [
+    "crowns_zevi"
+   ],
+   "respawn": 36500
   }
  ],
  "guildBonus": 0.1

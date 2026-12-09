@@ -105,6 +105,7 @@ function defaults() {
     kingdom: { standing: 0 },            // v0.12.1: your standing in Aldermark (one number for now)
     gearOwned: [],
     buffs: {},
+    crowns: { claimed: false, title: '', favor: { yuhold: 0, houses: {} } },   // v0.25.4.1: The Three Crowns. Only the reward is stored here; rescued/eligible/recruited/housed are read from rescues, followers and waiting
     compass: { guide: null, waypoint: null, show: true, mode: 'classic' },   // v0.25.3.2: what the Quest Compass tracks, your own waypoint, and whether the arrow shows; mode is minimal, classic or detailed (v0.25.3.6)
     prefs: { ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, intelligentMaps: false },
     subs: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default', uiFont: 'default', size: 'normal', time: 'normal', place: 'bottom' },   // v0.21.2 (uiFont v0.21.3: the menu text font, Inter by default): chat subtitle colour and font for followers and for companions (data/subtitles.json)
@@ -259,6 +260,8 @@ export function questWaitCheck() {
   for (const q of D.quests?.quests || []) {
     const st = S.quests?.[q.id]; if (!st || st.done || q.kind !== 'chain') continue;
     while (q.steps[st.step]?.wait && S.flags[q.steps[st.step].wait.flag]) { st.step++; moved = true; }
+    if (st.step >= q.steps.length) { completeQuest(q); moved = true; continue; }   // v0.25.4.1: a last step that waits on a flag finishes the quest itself
+    const rs = q.steps[st.step]?.rescue; if (rs && !S.rescues?.[rs] && rescueDef(rs)) { acceptRescue(rs); moved = true; }   // v0.25.4.1: a step can open a rescue job (The Three Crowns)
   }
   if (moved) emit('quest-step');
   return moved;
@@ -372,7 +375,7 @@ export function joinParty(id) {
   if (recruitWhy(id)) return false;
   S.followers.party.push(id); delete S.followers.waiting[id]; rel(id);
   if (id === 'annastasia') { S.anna.bonus = true; S.anna.state = 'follower'; }   // v0.18.6: her name works for you from now on
-  logEvent(`${npcInfo(id).name} joined you`); emit('followers'); autosave(); return true;
+  logEvent(`${npcInfo(id).name} joined you`); emit('followers'); checkDeeds(); autosave(); return true;
 }
 // Destinations for Send to Property: your Hall in Emberwell, and any finished building on your land.
 export function destinations() {
@@ -381,6 +384,7 @@ export function destinations() {
     const def = plotDef(pid); if (def && p.done) out.push({ id: pid, name: `${def.name} (${blueprint(p.bp)?.name || 'building'})`, x: def.rect[0] + Math.floor(def.rect[2] / 2), y: def.rect[1] + def.rect[3] });
   }
   if (S.anna?.state && AW().court) out.push(AW().court);   // v0.18.6: Annastasia can wait at her father's court
+  if (crownsOpen() && CR().safe) out.push(CR().safe);   // v0.25.4.1: the designated safe residence in Yuhold, when no property is free
   return out;
 }
 export function sendToProperty(id, destId) {
@@ -1012,6 +1016,11 @@ export function miningBonus(cfg, rnd = Math.random) {
 export const enemyDef = id => { const e = D.items.enemies[id]; return e?.like ? { ...D.items.enemies[e.like], ...e } : e; };
 // One kill. Most kills drop nothing; every ~10th does (a pity counter ends a dry streak). Returns a loot description or null.
 export function rollKillDrop(enemyId, rnd = Math.random) {
+  const one = rollKillDropOnce(enemyId, rnd), extra = lootRoll();   // v0.25.4.1: Fortunebough gives a 20% chance of one more roll
+  return one || (extra && rnd() < extra ? rollKillDropOnce(enemyId, rnd) : null);
+}
+export const lootRoll = () => equippedWeapon().lootRoll || 0;
+function rollKillDropOnce(enemyId, rnd) {
   const d = enemyDef(enemyId)?.drops; if (!d) return null;
   S.dropPity = (S.dropPity || 0) + 1;
   const tech = D.gear?.techDrop || 0;   // v0.12.7: a rare piece of old tech (1%), on top of the usual drop
@@ -1503,6 +1512,30 @@ export function mansionGive(n) {   // you add gold toward the property; when it 
   S.gold -= n; m.funds += n; emit('gold'); if (m.funds >= p.price) finishMansion(); else autosave(); return { ok: true, added: n, done: mansionOwned() };
 }
 export function mansionShelter() { const m = S.mansion; if (!m || !mansionOwned() || m.guests >= (MN().guestMax || 12)) return false; m.guests++; addStanding({ folk: 1 }); return true; }
+// ---------- v0.25.4.1 The Three Crowns of Yuhold (data/crowns.json) ----------
+// Rescuing, recruiting and housing are three separate things. Rescued = the rescue is done. Eligible = rescued (for good). Recruited = in your active party.
+// assignedHome = where they wait. The campaign never needs a recruit: Haldor's reward only needs the four rescues.
+export const CR = () => D.crowns || { people: [], reward: {} };
+export const crownsOpen = () => !!S?.rescues && RS().rescues.some(r => r.crowns && S.rescues[r.id]);
+export const crownsStatus = id => { const r = RS().rescues.find(x => x.hostage === id && x.crowns), st = r && S.rescues?.[r.id]; return { rescued: st?.state === 'done', eligible: st?.state === 'done', recruited: isActive(id), assignedHome: S.followers.waiting[id] || null, rewardClaimed: !!S.crowns?.claimed }; };
+export function crownsHomes() { return destinations().filter(d => d.id !== CR().safe?.id); }   // houses, mansions, forts and castles you own, plus your Hall
+function crownsChoice(r, st, n, role, dest) {
+  st.state = 'done'; st.day = S.time.day;
+  const first = n.name.split(' ')[0], safe = CR().safe;
+  const valid = id => id && destinations().some(d => d.id === id);
+  const wait = full => { const d = valid(dest) ? dest : (crownsHomes()[0]?.id || safe?.id); S.followers.waiting[r.hostage] = d; const dd = destinations().find(x => x.id === d); st.outcome = 'waiting'; st.home = d; return `${full ? 'Your party is full, so ' + first : first} waits${dd ? ' at ' + dd.name : ''}. Ask ${first} to join any time.`; };
+  if (role === 'recruit' && !recruitWhy(r.hostage)) { joinParty(r.hostage); st.outcome = 'follower'; return `${first} joins you.`; }
+  if (role === 'recruit') return wait(true);
+  return wait(false);
+}
+export function claimCrowns() {   // Haldor's reward: once, whoever came with you
+  const C = S.crowns ||= { claimed: false, title: '', favor: { yuhold: 0, houses: {} } }; if (C.claimed) return false;
+  const R = CR().reward; C.claimed = true; C.title = R.title || '';
+  S.gold += R.gold || 0; S.stats.earned += R.gold || 0; for (const [k, v] of Object.entries(R.xp || {})) addXp(k, v);
+  C.favor.yuhold = (C.favor.yuhold || 0) + (R.favor?.yuhold || 0); for (const [h, v] of Object.entries(R.favor?.houses || {})) C.favor.houses[h] = (C.favor.houses[h] || 0) + v;
+  S.flags.crownsRestored = true; logEvent(`The Three Crowns are restored. Title: ${C.title}`);
+  emit('gold'); emit('rescue'); checkDeeds(); autosave(); return true;
+}
 export const RS = () => D.rescues || { rescues: [], boards: [] };
 export const rescueDef = id => RS().rescues.find(r => r.id === id);
 export const rescueState = id => S.rescues?.[id] || null;
@@ -1538,7 +1571,7 @@ export function maxBond(id, kind) {   // max out kinship or romance on completio
 }
 // Free the hostage (captors dealt with) and choose: { role: 'servant'|'steward'|'return', bond: 'kinship'|'romance'|null }
 export function rescueWhy(id) { const st = rescueState(id); if (!rescueDef(id)) return 'Unknown rescue'; if (st?.state !== 'active') return 'Not an open job'; if (captorsLeft(id)) return `${captorsLeft(id)} captor${captorsLeft(id) > 1 ? 's' : ''} still stand in the way`; return ''; }
-export function resolveRescue(id, { role = 'role', bond = null } = {}) {
+export function resolveRescue(id, { role = 'role', bond = null, dest = null } = {}) {
   if (rescueWhy(id)) return { ok: false, msg: rescueWhy(id) };
   if (role === 'mansion' && !(mansionOwned() && (S.mansion?.guests || 0) < (MN().guestMax || 12))) role = 'safety';
   const r = rescueDef(id), st = rescueState(id), n = npcInfo(r.hostage), E = EM().standing || {}; meet(r.hostage);
@@ -1547,7 +1580,8 @@ export function resolveRescue(id, { role = 'role', bond = null } = {}) {
   if (r.enslaved) { (S.emancipation ||= { freed: 0, safe: 0, k1: 0, k2: 0, folk: 0 }).freed++; addStanding(E.free); }   // the bond is gone for good
   if (r.standing) addStanding(r.standing);   // v0.18.6: Lyceria remembers who brought its people home
   if (r.flag) { S.flags[r.flag] = true; for (const d of D.land?.plots || []) if (d.grant === r.flag && !S.land.plots[d.id]) grantPlot(d.id); }
-  if (r.choices) { msg = resolveChoice(r, st, n, role); }
+  if (r.gift) { const got = []; if (r.gift.gear && giveGear(r.gift.gear).ok) got.push(gearDef(r.gift.gear)?.name); if (r.gift.weapon && giveWeapon(r.gift.weapon, 'quest')) got.push(weaponDef(r.gift.weapon)?.name); if (got.length) logEvent(`${n.name} gave House ${S.house || ''} ${got.join(' and ')}`); msg = got.length ? `You received ${got.join(' and ')}. ` : ''; }   // v0.25.4.1: a rescue gift, kept whatever you choose next
+  if (r.choices) { msg += resolveChoice(r, st, n, role, dest); }
   else if (role === 'return' && r.return) {
     S.gold += r.return.gold; S.stats.earned += r.return.gold; const got = [];
     if (r.return.weapon && giveWeapon(r.return.weapon, 'quest')) got.push(weaponDef(r.return.weapon)?.name);
@@ -1567,6 +1601,7 @@ export function resolveRescue(id, { role = 'role', bond = null } = {}) {
   if (r.lair && RS().rescues.filter(x => x.lair === r.lair).every(x => S.rescues?.[x.id]?.state === 'done')) {   // v0.19.1: the last hostage of a lair frees its buildings
     const c = lyceriaClear(r.lair); if (c.ok) msg += ` ${c.toast}: ${c.name} is yours to claim.`;
   }
+  questWaitCheck();   // v0.25.4.1: a chain quest waiting on this rescue's flag moves on
   emit('rescue'); emit('crew'); emit('gold'); checkDeeds(); autosave(); return { ok: true, msg };
 }
 export function produceVentures() {}   // v0.13.3: businesses now work once a day, at dawn (see ventureProduce), not every hour
@@ -1703,6 +1738,7 @@ export function met(c) {
     case 'spell': return S.magic.known.includes(c.id);
     case 'allSpells': return (c.ids || []).every(id => S.magic.known.includes(id));
     case 'guild': return !!S.guilds[c.id];
+    case 'party': return (c.ids || []).every(isActive);   // v0.25.4.1: everyone in the list is in your active party at once
     case 'plots': return Object.keys(S.land.plots).length >= c.count;
     case 'built': return Object.values(S.land.plots).some(p => p.done && (!c.id || p.bp === c.id));
     case 'met': return !!S.markbook.met[c.npc];
@@ -1735,7 +1771,7 @@ export function npcQuestAction(n) {
   const step = q.steps?.[st.step];
   return !!step && !step.wait;
 }
-export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => (S.inv[k] || 0) >= v) && (st.minStanding || 0) <= (S.kingdom?.standing || 0) && (st.minKills || 0) <= totalKills() && (st.minRescues || 0) <= rescuesDone() && (!st.guild || !!S.guilds[st.guild]) && (!st.atQuest || (S.quests[st.atQuest[0]] && !S.quests[st.atQuest[0]].done && S.quests[st.atQuest[0]].step === st.atQuest[1])) && Object.entries(st.minBeast || {}).every(([k, v]) => bfStanding(k) >= v) && Object.entries(st.minBest || {}).every(([k, v]) => (S.bards?.best?.[k] || 0) >= v) && (!st.minAffection || (S.markbook.met[n.id]?.affection || 0) >= st.minAffection) && Object.entries(st.minSkill || {}).every(([k, v]) => skillLevel(k) >= v));
+export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => (S.inv[k] || 0) >= v) && (st.minStanding || 0) <= (S.kingdom?.standing || 0) && (st.minKills || 0) <= totalKills() && (st.minRescues || 0) <= rescuesDone() && (!st.guild || !!S.guilds[st.guild]) && (st.party || []).every(isActive) && (!st.atQuest || (S.quests[st.atQuest[0]] && !S.quests[st.atQuest[0]].done && S.quests[st.atQuest[0]].step === st.atQuest[1])) && Object.entries(st.minBeast || {}).every(([k, v]) => bfStanding(k) >= v) && Object.entries(st.minBest || {}).every(([k, v]) => (S.bards?.best?.[k] || 0) >= v) && (!st.minAffection || (S.markbook.met[n.id]?.affection || 0) >= st.minAffection) && Object.entries(st.minSkill || {}).every(([k, v]) => skillLevel(k) >= v));
 export const totalKills = () => Object.values(S.stats.kills || {}).reduce((a, b) => a + b, 0);
 export const fillName = t => String(t).replace(/\{house\}/g, S.house || '').replace(/\{charge\}/g, 'crest');
 // v0.12.1: the Alder Archive reads your crest's history out of data/archive.json
@@ -1744,9 +1780,10 @@ export function crestStory() {
   const f = t => String(t).replace(/\{house\}/g, S.house || '');
   return [f(A.intro), A.charges[S.crest.charge], A.divisions[S.crest.division || S.crest.shape] || A.divisions.plain, f(A.closing)].filter(Boolean).map(String);
 }
-export const stageLines = st => [...st.lines, ...(st.history ? crestStory() : [])];
+export const stageLines = st => [...st.lines, ...(st.history ? crestStory() : [])].map(l => Array.isArray(l) ? [l[0], fillName(l[1])] : fillName(l));   // v0.25.4.1: a line can be [speaker, text]
 export const standing = () => S.kingdom?.standing || 0;
-export const standingTitle = () => dukeTitle() ? dukeTitle() : S.flags?.knighted ? 'Knight of the Oath' : (D.archive?.titles || []).find(([min]) => standing() >= min)?.[1] || 'Stranger to Aldermark';
+export const standingTitle = () => S?.crowns?.claimed && S.crowns.title ? `${standingTitleBase()}, ${S.crowns.title}` : standingTitleBase();
+const standingTitleBase = () => dukeTitle() ? dukeTitle() : S.flags?.knighted ? 'Knight of the Oath' : (D.archive?.titles || []).find(([min]) => standing() >= min)?.[1] || 'Stranger to Aldermark';
 export function applyStage(st, n) {
   if (n && st.bond) { const m = rel(n.id); if (m) { m.bond[st.bond] = true; m.bond[st.bond + 'Day'] = S.time.day; } }
   if (n && st.affection) { const m = S.markbook.met[n.id]; if (m) m.affection = Math.min(100, m.affection + st.affection); }
@@ -1758,6 +1795,7 @@ export function applyStage(st, n) {
   if (st.spell) { if (!S.magic.entries.includes(st.spell)) S.magic.entries.push(st.spell); if (learnSpell(st.spell) === 'ok') { S.magic.active ||= st.spell; logEvent(`Learned ${spell(st.spell)?.name}`); } }   // v0.23: a teacher can teach a spell
   if (st.standing) { S.kingdom ||= { standing: 0 }; S.kingdom.standing = Math.min(100, S.kingdom.standing + st.standing); }
   if (st.log) logEvent(fillName(st.log));
+  if (st.crowns) claimCrowns();
   questWaitCheck(); checkDeeds(); autosave();
 }
 // v0.12.4: your hero's look. data/sprites.json holds the two Sunblade bases; S.look holds your small changes. The crest colours become the armour colours.
@@ -2520,7 +2558,8 @@ export function giveDrive() {   // Hale Pruitt hands over a copy of Jon's thumb 
   give(A.item, 1); if (!S.magic.entries.includes(A.spell)) S.magic.entries.push(A.spell); learnSpell(A.spell); logEvent(A.learn); emit('inv'); autosave(); return true;
 }
 // the choice after freeing Annastasia or Brynjolf
-function resolveChoice(r, st, n, role) {
+function resolveChoice(r, st, n, role, dest = null) {
+  if (r.crowns) return crownsChoice(r, st, n, role, dest);
   const ok = r.choices.some(c => c.id === role); if (!ok) role = r.choices[r.choices.length - 1].id;
   st.state = 'done'; st.day = S.time.day;
   if (r.royal) {

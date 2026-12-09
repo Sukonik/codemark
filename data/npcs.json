@@ -6680,7 +6680,185 @@
     "bread"
    ],
    "tags": "original fantasy RPG Yuhold character, from the lore registry",
-   "quest": "anvil_and_ember"
+   "quest": "anvil_and_ember",
+   "stages": [
+    {
+     "atQuest": [
+      "three_crowns",
+      1
+     ],
+     "set": [
+      "crownsMet"
+     ],
+     "log": "King Haldor Yun asked House {house} to find the three missing elven princesses",
+     "lines": [
+      "Ah. You are the one Ilvane Rook told me about. Good. Sit by the anvil and mind the sparks.",
+      "Three princesses have vanished from three elven houses in as many weeks: Peri Vel'Shara of the dark elves, Tauri Silverbough of the wood elves and Elin Dawnflare of the high elves. The houses came to Yuhold because we have the only forge hot enough to be taken seriously.",
+      "I hear a demon general is behind it. I want the princesses home, and I want to know why. Start at Whisperwind Vault, out in the Barren Reach sand. Your compass will point the way, and I will keep the anvil warm."
+     ]
+    },
+    {
+     "if": [
+      "crownsZevi"
+     ],
+     "unless": [
+      "crownsPaid"
+     ],
+     "party": [
+      "peri_velshara",
+      "tauri_silverbough",
+      "elin_dawnflare",
+      "zevi_aetherveil"
+     ],
+     "set": [
+      "crownsPaid"
+     ],
+     "crowns": true,
+     "toast": "The Three Crowns Restored: 5,000 gold, 6,000 XP, the Crest of the Three Crowns and the title Protector of the Elven Crowns",
+     "log": "Returned to King Haldor Yun with the three princesses and Zevi",
+     "lines": [
+      [
+       "Haldor",
+       "All three princesses are free? And Cerberus has been defeated? HA! I knew I chose the right person!"
+      ],
+      [
+       "Haldor",
+       "And what of the demon general?"
+      ],
+      [
+       "You",
+       "Zevi challenged me to single combat. She lost."
+      ],
+      [
+       "Haldor",
+       "Then Alex shall have to find himself another offering. Preferably somewhere far away from my kingdom."
+      ],
+      [
+       "Haldor",
+       "House {house}, you have earned the gratitude of Yuhold and its royal allies. Accept these gifts."
+      ],
+      [
+       "Haldor",
+       "I sent you to rescue three princesses. You returned with three princesses and a demon general."
+      ],
+      [
+       "Peri",
+       "Our dear adventurer is rather persuasive."
+      ],
+      [
+       "Elin",
+       "We're a traveling party now!"
+      ],
+      [
+       "Tauri",
+       "An unconventional one."
+      ],
+      [
+       "Zevi",
+       "I would appreciate it if everyone stopped introducing me as the demon general who lost."
+      ],
+      [
+       "Haldor",
+       "Someone bring another chair. And a very large bottle of wine."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "crownsZevi"
+     ],
+     "unless": [
+      "crownsPaid"
+     ],
+     "party": [
+      "zevi_aetherveil"
+     ],
+     "set": [
+      "crownsPaid"
+     ],
+     "crowns": true,
+     "toast": "The Three Crowns Restored: 5,000 gold, 6,000 XP, the Crest of the Three Crowns and the title Protector of the Elven Crowns",
+     "log": "Returned to King Haldor Yun with Zevi at your side",
+     "lines": [
+      [
+       "Haldor",
+       "Wait a moment. Is that the demon general standing behind you?"
+      ],
+      [
+       "Zevi",
+       "Former captor. Current traveling companion. Entirely different occupation."
+      ],
+      [
+       "Haldor",
+       "You defeated her and recruited her?"
+      ],
+      [
+       "Zevi",
+       "I volunteered!"
+      ],
+      [
+       "Haldor",
+       "HA! Remind me never to challenge you to a duel."
+      ],
+      [
+       "Haldor",
+       "All three princesses are free? And Cerberus has been defeated? HA! I knew I chose the right person!"
+      ],
+      [
+       "Haldor",
+       "And what of the demon general?"
+      ],
+      [
+       "You",
+       "Zevi challenged me to single combat. She lost."
+      ],
+      [
+       "Haldor",
+       "Then Alex shall have to find himself another offering. Preferably somewhere far away from my kingdom."
+      ],
+      [
+       "Haldor",
+       "House {house}, you have earned the gratitude of Yuhold and its royal allies. Accept these gifts."
+      ]
+     ]
+    },
+    {
+     "if": [
+      "crownsZevi"
+     ],
+     "unless": [
+      "crownsPaid"
+     ],
+     "set": [
+      "crownsPaid"
+     ],
+     "crowns": true,
+     "toast": "The Three Crowns Restored: 5,000 gold, 6,000 XP, the Crest of the Three Crowns and the title Protector of the Elven Crowns",
+     "log": "Returned to King Haldor Yun: the Three Crowns are restored",
+     "lines": [
+      [
+       "Haldor",
+       "All three princesses are free? And Cerberus has been defeated? HA! I knew I chose the right person!"
+      ],
+      [
+       "Haldor",
+       "And what of the demon general?"
+      ],
+      [
+       "You",
+       "Zevi challenged me to single combat. She lost."
+      ],
+      [
+       "Haldor",
+       "Then Alex shall have to find himself another offering. Preferably somewhere far away from my kingdom."
+      ],
+      [
+       "Haldor",
+       "House {house}, you have earned the gratitude of Yuhold and its royal allies. Accept these gifts."
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "jin_yun",
@@ -7640,6 +7818,113 @@
     "bread"
    ],
    "tags": "original fantasy RPG Anvil Plaza compass visitor, proposed"
+  },
+  {
+   "id": "peri_velshara",
+   "name": "Peri Vel'Shara",
+   "x": 153,
+   "y": 490,
+   "cloak": "#3a3a4a",
+   "skin": "#5a3a2a",
+   "role": "Dark elf princess, wind mage and healer",
+   "where": "Whisperwind Vault",
+   "lines": [
+    "Oh, a rescuer. And I was just getting comfortable. The view in here is dreadful.",
+    "Peri Vel'Shara, wind mage and healer. Also the funniest princess of the three, though I will let the others argue.",
+    "Take this, the Heartwind Necklace. It keeps the breath easy and the heart light. Mine does, most days."
+   ],
+   "proposed": true,
+   "bio": "Dark elf princess, wind mage and healer. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Three Crowns captive, proposed",
+   "rescue": "crowns_peri"
+  },
+  {
+   "id": "tauri_silverbough",
+   "name": "Tauri Silverbough",
+   "x": 203,
+   "y": 503,
+   "cloak": "#3a7a3a",
+   "skin": "#ecd0b4",
+   "role": "Wood elf princess, archer and scout",
+   "where": "Silverthorn Prison",
+   "lines": [
+    "You found the prison. Good. They took my bow and left my temper, which was a mistake.",
+    "Tauri Silverbough, scout of the Silverthorn woods. Here, the Fortunebough. It finds good luck the way I find a trail: quietly, and before anyone else does."
+   ],
+   "proposed": true,
+   "bio": "Wood elf princess, archer and scout. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Three Crowns captive, proposed",
+   "rescue": "crowns_tauri"
+  },
+  {
+   "id": "elin_dawnflare",
+   "name": "Elin Dawnflare",
+   "x": 240,
+   "y": 481,
+   "cloak": "#b8282a",
+   "skin": "#f0d4bc",
+   "role": "High elf princess, magical swordswoman",
+   "where": "Cerberus Hollow",
+   "lines": [
+    "You beat Cerberus? Ha! I like you already.",
+    "Elin Dawnflare, swordswoman, battlemage and the loudest laugh in three houses. This is the Azure Dawnblade. Mind the blue fire, it likes to show off."
+   ],
+   "proposed": true,
+   "bio": "High elf princess, magical swordswoman. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Three Crowns captive, proposed",
+   "rescue": "crowns_elin"
+  },
+  {
+   "id": "zevi_aetherveil",
+   "name": "Zevi Aetherveil",
+   "x": 166,
+   "y": 504,
+   "cloak": "#8ac8e8",
+   "skin": "#f0d8c4",
+   "role": "Demon general, wind mage and duelist (human looking)",
+   "where": "the Windbreak Court",
+   "lines": [
+    "Ugh. Fine. You win. Do not look so pleased about it.",
+    "Zevi Aetherveil. I lead the demon host, I am very good at wind, and I was not supposed to lose a fair duel.",
+    "I still need to understand how you defeated me. Naturally, I should accompany you."
+   ],
+   "proposed": true,
+   "bio": "Demon general, wind mage and duelist (human looking). PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Three Crowns captive, proposed",
+   "rescue": "crowns_zevi"
+  },
+  {
+   "id": "ilvane_rook",
+   "name": "Ilvane Rook",
+   "x": 228,
+   "y": 529,
+   "cloak": "#3a6a5a",
+   "skin": "#d8b08c",
+   "role": "Envoy of the three elven houses",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "Ilvane Rook, envoy for the three elven houses. I have been in Yuhold nine days and the forge has not stopped ringing once.",
+    "Three princesses of three houses have vanished. Nobody will tell me where. I am hoping you will."
+   ],
+   "proposed": true,
+   "bio": "Envoy of the three elven houses. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Three Crowns quest giver, proposed",
+   "quest": "three_crowns"
   }
  ]
 }

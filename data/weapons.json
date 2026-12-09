@@ -1282,6 +1282,45 @@
      "secs": 2.5
     }
    }
+  },
+  {
+   "id": "fortunebough",
+   "name": "Fortunebough",
+   "family": "bow",
+   "tier": "super",
+   "buff": "luck",
+   "color": "#6a9a4a",
+   "unique": true,
+   "lootRoll": 0.2,
+   "source": {
+    "kind": "quest",
+    "hint": "Tauri Silverbough's rescue gift"
+   },
+   "blurb": "An original elven bow. Each kill has a 20% chance of a bonus loot roll. DRAFT."
+  },
+  {
+   "id": "azure_dawnblade",
+   "name": "Azure Dawnblade",
+   "family": "sword",
+   "tier": "super",
+   "buff": "lifesteal",
+   "color": "#3a8ae8",
+   "unique": true,
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 2
+    },
+    "splash": {
+     "r": 80,
+     "pct": 0.4
+    }
+   },
+   "source": {
+    "kind": "quest",
+    "hint": "Elin Dawnflare's rescue gift"
+   },
+   "blurb": "A sword that cuts up close and throws blue fire at its target: a burning splash around every hit. DRAFT."
   }
  ],
  "guilds": [
