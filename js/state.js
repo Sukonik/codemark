@@ -319,6 +319,7 @@ export function derivedFollower(id) {
   return { id, derived: true, role: T.role, roleLabel: c.kind === 'thane' ? 'Thane' : T.roleLabel, weapon: T.weapon, hit: T.hit, everyMs: T.everyMs, join: T.join, advice: [], buffName: T.buffName, buffText: T.buffText, talk: T.talk };
 }
 export const followerList = () => [...FD().followers, ...(S?.crew || []).filter(c => c.npc && (c.kind === 'follower' || c.kind === 'thane')).map(c => derivedFollower(c.npc)).filter(Boolean)];
+export const compassOn = () => !!S && getAddonStatus('quest-compass').eligible;   // v0.25.3.1: the Quest Compass is an AddOn, on by default
 export const followersOn = () => !!S && getAddonStatus(FD().addon).eligible;
 export const followerCap = () => Math.max(1, Math.min(4, S.followers.cap || FD().cap || 4));
 export const partyIds = () => followersOn() ? S.followers.party.filter(id => followerDef(id)) : [];

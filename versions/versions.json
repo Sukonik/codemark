@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.25.3.1",
+   "name": "Quest Compass",
+   "date": "2026-12-09",
+   "commit": "pending",
+   "summary": "A dedicated Quest Compass: its own HUD button and menu page, named pins for quests, rescues and missions on every map, and an AddOn switch to turn it all off.",
+   "highlights": [
+    "New Quest Compass button on the HUD (desktop and phone) and a Quest Compass page under Menu > Quests",
+    "Gold pins for quests, dark red for rescues, navy for missions, a bright blue dot for you and teal for your own waypoint",
+    "Every pin is named and listed with its town or region and exact tile",
+    "Filters for Active, All, Quests, Rescues, Missions and Available, plus world, region and town maps and My location",
+    "Track a pin to get an arrow and distance on the HUD, or place a waypoint on any tile",
+    "Switch the Quest Compass off and on in Menu > System > AddOns (or with Turn Quest Compass off). Off hides the button, page, map pins and arrow",
+    "Quest fixes: Livia Corsini now gives The Far Chart, and long quest chains no longer finish early",
+    "Old saves load untouched and get the Quest Compass switched on"
+   ],
+   "screenshots": [
+    "compass-screen.jpg",
+    "compass-hud.jpg",
+    "compass-screen-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.25.3",
    "name": "The Thunder Anvil",
    "date": "2026-12-09",

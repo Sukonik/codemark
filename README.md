@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.25.3.1 Quest Compass** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.25.3.1/) · [guide](#quest-compass-v02531)) 2026-12-09. Quest Compass: its own button and menu, named quest, rescue and mission pins, an in-game arrow and an AddOn switch.
+
 **v0.25.3 The Thunder Anvil** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.25.3/) · [guide](#the-thunder-anvil-v0253)) 2026-12-09. The Thunder Anvil: Hammerdeep's hammer guild, a splash-damage warhammer and six dwarf followers.
 
 **v0.25.2 The Sandglass Guild** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.25.2/) · [guide](#the-sandglass-guild-v0252)) 2026-12-09. The Sandglass Guild: the Barren Reach's own combat guild, a glass scimitar, and six desert followers.
@@ -275,7 +277,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.25.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.25.3.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.25.3.1** Quest Compass | 2026-12-09 | Quest Compass screen with named pins, filters, HUD arrow and an AddOn on/off switch. | [Play](https://sukonik.github.io/codemark/versions/v0.25.3.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.25.3.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.25.3** The Thunder Anvil | 2026-12-09 | The Thunder Anvil guild, its warhammer and six dwarf followers. | [Play](https://sukonik.github.io/codemark/versions/v0.25.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.25.3/m/) | [source](https://github.com/Sukonik/codemark/commit/65845a4) |
 | **v0.25.2** The Sandglass Guild | 2026-12-09 | The Sandglass Guild, the Duneglass Scimitar and six desert followers. | [Play](https://sukonik.github.io/codemark/versions/v0.25.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.25.2/m/) | [source](https://github.com/Sukonik/codemark/commit/9a95b0a) |
 | **v0.25.1** Hammerdeep | 2026-12-09 | Hammerdeep, 8 Magma mobs and 2 bosses, Yuhold housing and the Sea Castle. | [Play](https://sukonik.github.io/codemark/versions/v0.25.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.25.1/m/) | [source](https://github.com/Sukonik/codemark/commit/8ad74a9) |
@@ -995,6 +998,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
 
+## Quest Compass (v0.25.3.1)
+
+Tap the compass button next to the Town Map button (or Menu > Quests > Quest Compass). Pick a pin, press Track and follow the arrow. To hide the whole feature use Turn Quest Compass off, and bring it back in Menu > System > AddOns. Plan: docs/plans/v0.25.3-quest-compass.md.
+
 ## The Thunder Anvil (v0.25.3)
 
 Go down the stair to Hammerdeep and find the Thunder Anvil Hall. Talk to Bolverk Stonefist, join, and take the Thunder Anvil. Bolverk and Durik follow members. Dagna, Yrsa, Gilda and Hildra will come along once you have met them. All lore is DRAFT until Nate reviews it. Plans: docs/plans/v0.25.3-thunder-anvil.md and docs/plans/v0.25.3-roadmap.md.
@@ -1712,7 +1719,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.25.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.25.3.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

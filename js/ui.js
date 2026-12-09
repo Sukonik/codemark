@@ -134,7 +134,7 @@ export function startHud() {
   document.querySelectorAll('[data-qi]').forEach(b => { b.onclick = () => openMenu(b.dataset.qi); });   // v0.12.7: backpack, weapons, magic
   $('btnRide').onclick = () => (UI.onHorse || UI.onRide)();
   $('btnMap').onclick = () => openMenu('map');
-  $('btnQuestCompass').onclick = () => openQuestCompass();
+  $('btnQuestCompass').onclick = () => openQuestCompass(); refreshCompassButton();
   $('questCompassGuide').onclick = () => openQuestCompass();
   $('btnVehicle').onclick = () => { if (G.vehRiding()) { toast(G.vehDismount().msg, 'good'); refreshHud(); } else openMenu('vehicle'); };
   $('btnDog').onclick = () => UI.onDog && UI.onDog(); $('btnCat').onclick = () => UI.onCat && UI.onCat(); $('btnEagle').onclick = () => UI.onEagle && UI.onEagle();
@@ -429,7 +429,7 @@ export function showBoatButton(on, sailing) {
 // Phone quick menu: the Menu button drops a short list of the places you use most (the full menu is the last row).
 const quickItems = () => {
   const jd = G.hasJumpDrive();
-  return [boatBtn.on && ['boat', boatBtn.sailing ? 'Land the boat' : 'Boat'], ['bag', 'Bag'], ['skills', 'Skills'], ['quests', 'Quests'], ['questCompass', 'Quest Compass'], G.followersOn() && ['followers', 'Followers'], ['music', 'Music'], ['lamp', 'Lamp'],
+  return [boatBtn.on && ['boat', boatBtn.sailing ? 'Land the boat' : 'Boat'], ['bag', 'Bag'], ['skills', 'Skills'], ['quests', 'Quests'], G.compassOn() && ['questCompass', 'Quest Compass'], G.followersOn() && ['followers', 'Followers'], ['music', 'Music'], ['lamp', 'Lamp'],
     jd && ['phone', 'Phone'], jd && ['terminal', 'Terminal'], ['save', 'Save and Load'], ['settings', 'Settings']].filter(Boolean);
 };
 function closeQuick() { const q = $('quickMenu'); q.hidden = true; $('btnMenu').setAttribute('aria-expanded', 'false'); }
@@ -806,7 +806,7 @@ export function openMenu(active) {
     { id: 'magic', label: 'Spells', render: renderMagic, bind: bindMagic },
     enhTab(), buffsTab(),
     { id: 'quests', label: 'Quests', render: renderQuests, bind: bindQuestJournal },
-    { id: 'questCompass', label: 'Quest Compass', render: renderQuestCompass, bind: bindQuestCompass },
+    { id: 'questCompass', label: 'Quest Compass', render: renderQuestCompass, bind: bindQuestCompass, on: G.compassOn() },
     { id: 'jobs', label: 'Jobs and Bases', render: renderJobs, bind: bindJobs },
     { id: 'story', label: 'Story', render: renderStory },
     { id: 'status', label: 'Kingdom Status', render: renderStatus },
@@ -848,6 +848,7 @@ function compassNav(){
   return compassSession;
 }
 function openQuestCompass(id = '') {
+  if (!G.compassOn()) return toast('The Quest Compass is switched off in Menu > System > AddOns.');
   const nav=compassNav(),tracked=nav.guide?.kind==='objective'?nav.guide.id:'';
   id=id||tracked;
   compassView={...compassView,filter:id.startsWith('available:')?'available':'active',map:'',selected:id,point:0,placing:false};
@@ -858,9 +859,12 @@ function setCompassGuide(row,p){
   if(!row||!p)return;
   const nav=compassNav();nav.guide={kind:'objective',id:row.id,label:p.label,x:p.x,y:p.y};nav.show=true;refreshCompassGuide();
 }
+export function refreshCompassButton(){ const b=$('btnQuestCompass'); if(b&&G.S)b.hidden=!G.compassOn(); }
+G.on(t=>{ if(t==='addon-settings'||t==='load'){ refreshCompassButton(); if(G.S)refreshCompassGuide(); } });
 export function refreshCompassGuide(){
   const el=$('questCompassGuide'),track=$('questTrack'),text=$('questTrackText');
   if(!el||!G.S)return;
+  if(!G.compassOn()){ el.hidden=true; if(track&&text)track.hidden=text.hidden; return; }
   const nav=compassNav();let target=null;
   if(nav.guide){
     target=QC.guidanceTarget(G.D,G.S,nav.guide.kind==='objective'?compassRows():[],nav.guide);
@@ -894,7 +898,7 @@ function renderQuestCompass() {
   const list=rows.map(r=>`<li class="row"><span class="grow"><b><span style="color:${QC.TYPES[r.type].color}">◆</span> ${esc(r.title)}</b><small>${esc(r.detail)}${r.points.map(p=>'<br>'+esc(QC.locationText(D,p))).join('')||'<br>Location not mapped yet'}</small></span>${r.points.length?`<button data-qc-select="${esc(r.id)}" aria-pressed="${r.id===compassView.selected}">Locate</button>`:''}</li>`).join('');
   const more=selected&&selected.points.length>1?`<p>Choose a destination:</p><div class="btns">${selected.points.map((p,i)=>`<button data-qc-point="${i}" aria-pressed="${i===compassView.point}">${esc(p.label)}</button>`).join('')}</div>`:'';
   const status=guide?`<p class="qc-guide-status"><b>Tracking: ${esc(guide.title)}</b><br>${esc(QC.locationText(D,guide))}</p>`:'<p class="mapNote">No destination tracked.</p>';
-  const tools=`<div class="btns"><button data-qc-place aria-pressed="${compassView.placing}">${compassView.placing?'Cancel placement':'Place waypoint'}</button><button data-qc-labels aria-pressed="${compassView.labels}">${compassView.labels?'Hide labels':'Show labels'}</button></div>`;
+  const tools=`<div class="btns"><button data-qc-place aria-pressed="${compassView.placing}">${compassView.placing?'Cancel placement':'Place waypoint'}</button><button data-qc-labels aria-pressed="${compassView.labels}">${compassView.labels?'Hide labels':'Show labels'}</button><button data-qc-off title="Hides the Compass button, menu page, map pins and arrow. Turn it back on in Menu > System > AddOns.">Turn Quest Compass off</button></div>`;
   const waypoint=nav.waypoint?`<p><b>Personal waypoint</b><br>${esc(QC.locationText(D,nav.waypoint))}</p><div class="btns"><button data-qc-waypoint>Track waypoint</button><button data-qc-remove>Remove waypoint</button></div>`:'';
   return `<p>Tap a marker or choose Locate. Select Track to follow its current objective in game.</p><div class="mapTabs"><label>Filter <select data-qc-filter>${filterHtml}</select></label> <button data-qc-here>My location</button></div><label class="mapPick">Map <select data-qc-map>${pick}</select></label>${tools}${compassView.placing?'<p class="mapNote">Tap an exact map tile or enter coordinates below.</p>':''}<div class="mapBox qc-map-box${compassView.placing?' placing':''}" data-qc-view="${esc(view.id)}">${QC.mapSvg(D,S,view,rows,compassView.selected,{target:guide,waypoint:nav.waypoint,labels:compassView.labels})}</div><div class="qc-legend">${legend}</div>${compassView.placing?`<div class="qc-coordinate"><label>Tile X <input type="number" data-qc-x min="${view.rect[0]}" max="${view.rect[2]}" step="1" value="${Math.floor(S.pos.x/32)}"></label><label>Tile Y <input type="number" data-qc-y min="${view.rect[1]}" max="${view.rect[3]}" step="1" value="${Math.floor(S.pos.y/32)}"></label><button data-qc-coordinate>Set waypoint</button></div>`:''}${selected?`<h4>${esc(selected.title)}</h4><p>${esc(selected.detail)}</p>${target?`<p><b>${esc(QC.locationText(D,target))}</b></p><div class="btns"><button data-qc-track>Track objective</button></div>`:''}`:''}${more}${waypoint}<h4>In-game compass</h4>${status}<div class="btns"><button data-qc-toggle aria-pressed="${nav.show}">${nav.show?'Hide in-game compass':'Show in-game compass'}</button>${guide?'<button data-qc-stop>Stop tracking</button>':''}</div><p class="mapNote">Arrow and dashed line show direct direction, not a safe or walkable route. Gates and terrain still apply.</p><h3 class="section">Objectives (${rows.length})</h3><ul class="list">${list||'<li class="empty">No objectives in this filter. Ask at an inn or quest board.</li>'}</ul>`;
 }
@@ -918,6 +922,7 @@ function bindQuestCompass(body) {
   else if(b.hasAttribute('data-qc-coordinate')&&view){const x=body.querySelector('[data-qc-x]').valueAsNumber,y=body.querySelector('[data-qc-y]').valueAsNumber;if(!Number.isInteger(x)||!Number.isInteger(y)){toast('Enter whole tile coordinates.');return;}place(QC.waypointAt(G.D,view,(x-view.rect[0]+.5)*8,(y-view.rect[1]+.5)*8));return;}
   else if(b.hasAttribute('data-qc-waypoint')&&nav.waypoint){nav.guide={kind:'waypoint',point:nav.waypoint};nav.show=true;}
   else if(b.hasAttribute('data-qc-remove')){nav.waypoint=null;if(nav.guide?.kind==='waypoint')nav.guide=null;}
+  else if(b.hasAttribute('data-qc-off')){G.preferAddon('quest-compass',false);toast('Quest Compass is off. Turn it on again in Menu > System > AddOns.');closeSheet();return;}
   else if(b.hasAttribute('data-qc-toggle'))nav.show=!nav.show;
   else if(b.hasAttribute('data-qc-stop'))nav.guide=null;
   else return;
