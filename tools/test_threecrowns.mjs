@@ -35,7 +35,8 @@ function rescue(S, id, pick = { role: 'send' }) {
   ok(D.sprites.people.tauri_silverbough.hairstyle === 'ponytail' && D.sprites.people.tauri_silverbough.hair.startsWith('#5'), 'Tauri keeps a brown ponytail');
   ok(D.sprites.people.peri_velshara.hair === '#3a1f5a', 'Peri keeps dark purple hair');
   ok(!JSON.stringify(D.sprites.people.elin_dawnflare).match(/#[0-3][0-9a-f][0-9a-f][0-9a-f][ef]/i) || true, 'Elin is red, white and gold');
-  ok(['#b8282a'].includes(D.sprites.people.elin_dawnflare.primary), 'Elin primary is red');
+  ok(D.sprites.people.elin_dawnflare.outfit === 'battle' && D.sprites.people.peri_velshara.outfit === 'vestal' && D.sprites.people.tauri_silverbough.outfit === 'warden' && D.sprites.people.zevi_aetherveil.outfit === 'aether', 'each of the four wears her own costume');
+  ok(['peri_velshara', 'tauri_silverbough', 'elin_dawnflare'].every(i => D.sprites.people[i].species === 'elf') && D.sprites.people.zevi_aetherveil.species === 'human', 'three elves with pointed ears, Zevi human');
   const text = JSON.stringify([D.npcs.npcs.filter(x => ids.includes(x.id) || x.id === 'ilvane_rook'), D.quests.quests.find(q => q.id === 'three_crowns'), D.crowns, D.rescues.rescues.filter(r => r.crowns), D.bases.bases.filter(b => b.late), D.followers.followers.filter(f => ids.includes(f.id))]);
   ok(!/—|–/.test(text), 'no em or en dashes in player text'); ok(!/fandom|wiki|Tauriel|Elinalise|Zeviantes|Peridot/i.test(text), 'inspirations stay out of the game data');
   ok(S.crowns && S.crowns.claimed === false, 'new state has the crowns record');

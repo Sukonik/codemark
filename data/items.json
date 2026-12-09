@@ -3941,6 +3941,20 @@
     "mult": 3,
     "cd": 3200
    },
+   "spit": {
+    "range": 300,
+    "keep": 90,
+    "every": 2600,
+    "speed": 190,
+    "damage": 5,
+    "ttl": 1600,
+    "poison": 0
+   },
+   "summon": {
+    "kind": "magma_hound",
+    "every": 9000,
+    "max": 2
+   },
    "drops": {
     "every": 1,
     "table": [

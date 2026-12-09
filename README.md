@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.25.4.2 Three Crowns Art Pass** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.25.4.2/) · [guide](#three-crowns-art-pass-v02542)) 2026-12-09. Three Crowns Art Pass: custom outfits, elf ears, a three-headed Cerberus, MarkBook portraits and Sprite Studio v9.
+
 **v0.25.4.1 The Three Crowns of Yuhold** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.25.4.1/) · [guide](#the-three-crowns-of-yuhold-v02541)) 2026-12-09. The Three Crowns of Yuhold: a royal rescue campaign with four companions, a compass-guided finale and a duel with Zevi.
 
 **v0.25.4 Anvil Plaza** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.25.4/) · [guide](#anvil-plaza-v0254)) 2026-12-09. Anvil Plaza: fourteen new people, four market stalls, Market Day every five days, and two compass tutors.
@@ -291,7 +293,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.25.4.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.25.4.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.25.4.2** Three Crowns Art Pass | 2026-12-09 | Four custom outfits, elf ears, three-headed Cerberus, MarkBook portraits, Sprite Studio v9. | [Play](https://sukonik.github.io/codemark/versions/v0.25.4.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.25.4.2/m/) | [source](https://github.com/Sukonik/codemark/commit/d803026) |
 | **v0.25.4.1** The Three Crowns of Yuhold | 2026-12-09 | Royal rescue campaign, four proposed companions, four camps, Cerberus, Zevi's duel, compass finale. | [Play](https://sukonik.github.io/codemark/versions/v0.25.4.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.25.4.1/m/) | [source](https://github.com/Sukonik/codemark/commit/7af3ee5) |
 | **v0.25.4** Anvil Plaza | 2026-12-09 | Fourteen proposed characters, four market stalls, Market Day, two compass tutors. | [Play](https://sukonik.github.io/codemark/versions/v0.25.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.25.4/m/) | [source](https://github.com/Sukonik/codemark/commit/ed2f1e0) |
 | **v0.25.3.6** Compass Styles | 2026-12-09 | Three compass styles (Minimal, Classic, Detailed), expanded compass card in the menu, tighter phone layout. | [Play](https://sukonik.github.io/codemark/versions/v0.25.3.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.25.3.6/m/) | [source](https://github.com/Sukonik/codemark/commit/155f490) |
@@ -1018,6 +1021,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Three Crowns Art Pass (v0.25.4.2)
+
+Meet the four heroines through The Three Crowns of Yuhold. Open Menu > People > MarkBook for portraits. Build your own outfits at sprite-studio/versions/v9/. Plan: docs/plans/v0.25.4.2-three-crowns-art.md.
 
 ## The Three Crowns of Yuhold (v0.25.4.1)
 
@@ -1768,7 +1775,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.25.4.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.25.4.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

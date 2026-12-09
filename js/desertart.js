@@ -452,13 +452,94 @@ function frog(c, f) {
   c.restore();
 }
 
+// ---------- Cerberus: one mastiff body, three necks, three heads that move on their own ----------
+// Top head breathes fire, the middle head bites (lunges), the low head howls (calls hounds). Action frames: 0 fire, 1 bite, 2 howl, 3 all three snap.
+function cerberusHead(c, x, y, rot, open, o = {}) {
+  const col = o.col, dk = shade(col, -.3);
+  c.save(); c.translate(x, y); c.rotate(rot);
+  P(c, q => ell(q, 5, -7, 2.6, 4.2, -.3), dk);                                    // far ear
+  P(c, q => { q.moveTo(-3, 1.5); q.lineTo(-14, 3 + open * .5); q.lineTo(-13, 5.5 + open); q.lineTo(-2, 6.5 + open * .4); q.closePath(); }, shade(col, -.12));   // lower jaw
+  if (open > 1.5) { P(c, q => { q.moveTo(-3, 1); q.lineTo(-13.5, 2.6); q.lineTo(-13, 3.4 + open * .55); q.lineTo(-3, 3 + open * .3); q.closePath(); }, '#8a1a1a', { w: .4 }); for (let k = 0; k < 3; k++) P(c, q => { q.moveTo(-6 - k * 3, 2.4 + open * .1); q.lineTo(-5 - k * 3, 4.4 + open * .2); q.lineTo(-7 - k * 3, 2.7 + open * .1); q.closePath(); }, '#fff4e0', { w: .3 }); }
+  P(c, q => ell(q, 0, 0, 8, 6.3), col);                                             // skull
+  P(c, q => { q.moveTo(-3, -4); q.lineTo(-15.5, -1.6); q.lineTo(-15.5, 1.6); q.lineTo(-13, 2.4); q.lineTo(-3, 3.6); q.closePath(); }, col);   // snout
+  P(c, q => { q.moveTo(-5, -3.6); q.lineTo(-14, -1.2); q.lineTo(-14, 0); q.lineTo(-5, -1.5); q.closePath(); }, shade(o.glow, -.1), { w: .2 });  // ember stripe on the muzzle
+  dot(c, -15.2, -1, 1.5, '#120c10');                                                // nose
+  for (let k = 0; k < 2; k++) P(c, q => { q.moveTo(-8.4 - k * 3, 2.2); q.lineTo(-7.4 - k * 3, 4.6 + open * .2); q.lineTo(-9.4 - k * 3, 2.4); q.closePath(); }, '#fff4e0', { w: .3 });   // fangs
+  P(c, q => { q.moveTo(1, -5.4); q.lineTo(4.5, -12.5); q.lineTo(7, -4.4); q.closePath(); }, col);   // near ear
+  P(c, q => ell(q, 1, -1, 1.4, 2.4, .4), '#2a1018', { w: .1 });
+  c.lineCap = 'round'; c.strokeStyle = '#120c10'; c.lineWidth = 1; c.beginPath(); c.moveTo(-6.4, -4.8); c.lineTo(-1.4, -3.6); c.stroke();   // angry brow
+  eye(c, -3.4, -2.2, 1.3, o.glow, o.glow);
+  c.restore();
+}
+function cerberus(c, f) { c.save(); c.translate(11, 9); c.scale(.87, .87); cerberusDraw(c, f); c.restore(); }
+function cerberusDraw(c, f) {
+  const ph = f.ph, act = f.a === 'action', walk = f.a === 'walk', fr = f.i | 0;
+  const col = '#2c2329', hi = '#44363e', glow = '#ff8a2a';
+  const bob = Math.sin(ph * T) * (walk ? 1.3 : .6), lift = walk ? Math.abs(Math.sin(ph * T)) * -1.2 : 0;
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  // tail: a thick tail with a flame tip
+  const tw = Math.sin(ph * T * (walk ? 2 : 1)) * (walk ? 3 : 2);
+  c.strokeStyle = '#150e12'; c.lineWidth = 6; c.beginPath(); c.moveTo(80, 48); c.bezierCurveTo(88, 40 + tw, 92, 36 + tw, 91, 28 + tw); c.stroke();
+  c.strokeStyle = col; c.lineWidth = 4.6; c.beginPath(); c.moveTo(80, 48); c.bezierCurveTo(88, 40 + tw, 92, 36 + tw, 91, 28 + tw); c.stroke();
+  P(c, q => { q.moveTo(89, 29 + tw); q.quadraticCurveTo(88, 20 + tw, 92, 15 + tw); q.quadraticCurveTo(95, 21 + tw, 93.5, 29 + tw); q.closePath(); }, '#ff9a2a', { w: .5 });
+  P(c, q => { q.moveTo(90.4, 28 + tw); q.quadraticCurveTo(90, 22 + tw, 92, 19 + tw); q.quadraticCurveTo(93, 23 + tw, 92.6, 28 + tw); q.closePath(); }, '#ffe070', { w: .2 });
+  // legs: far pair first, near pair last; dark-to-light so the body reads as one animal
+  const legs = [[44, 1], [75, 0], [37, 0], [68, 1]];
+  const drawLeg = ([x, far], idx) => {
+    const sw = walk ? Math.sin((ph + (idx % 2 ? .5 : 0)) * T) * 5 : 0, up = walk ? Math.max(0, -Math.cos((ph + (idx % 2 ? .5 : 0)) * T)) * 3 : 0;
+    const fill = far ? shade(hi, -.25) : hi, hipy = 50 + lift, fy = G - up;
+    P(c, q => { q.moveTo(x - 4.6, hipy); q.lineTo(x + 4.6, hipy); q.lineTo(x + 3.2 + sw, fy - 4); q.lineTo(x + 3.6 + sw, fy); q.lineTo(x - 5.4 + sw, fy); q.lineTo(x - 3 + sw, fy - 4); q.closePath(); }, fill);
+    P(c, q => ell(q, x - 1 + sw, fy - .6, 5.6, 2.3), shade(fill, -.12), { w: .5 });
+    for (let k = 0; k < 3; k++) { c.strokeStyle = '#d8c8a8'; c.lineWidth = .7; c.beginPath(); c.moveTo(x - 4.6 + sw + k * 2.6, fy + .6); c.lineTo(x - 5.4 + sw + k * 2.6, fy + 1.6); c.stroke(); }
+    if (!far) { c.strokeStyle = glow; c.lineWidth = 1; c.globalAlpha = .8; c.beginPath(); c.moveTo(x - 2, hipy + 8); c.lineTo(x - 1 + sw * .6, hipy + 13); c.stroke(); c.globalAlpha = 1; }
+  };
+  legs.slice(0, 2).forEach((l, i) => drawLeg(l, i));
+  // body: deep chest, tucked waist, heavy haunch, drawn as one smooth piece
+  P(c, q => { q.moveTo(33, 50 + bob); q.bezierCurveTo(34, 36 + bob, 48, 34 + bob, 58, 37 + bob); q.bezierCurveTo(70, 36 + bob, 84, 38 + bob, 85, 52 + bob); q.bezierCurveTo(84, 62 + bob, 76, 64 + bob, 66, 62 + bob); q.bezierCurveTo(56, 60 + bob, 50, 66 + bob, 42, 64 + bob); q.bezierCurveTo(34, 62 + bob, 32, 56 + bob, 33, 50 + bob); q.closePath(); }, col);
+  P(c, q => ell(q, 72, 51 + bob, 11, 12), hi, { w: .4, edge: shade(hi, -.2) });                       // haunch
+  P(c, q => ell(q, 44, 50 + bob, 11, 13), hi, { w: .4, edge: shade(hi, -.2) });                      // shoulder
+  c.fillStyle = shade(col, .2); c.globalAlpha = .5; c.beginPath(); ell(c, 57, 60 + bob, 15, 3.4); c.fill(); c.globalAlpha = 1;   // pale belly
+  // ember ridge down the back and glowing rosettes
+  c.strokeStyle = glow; c.lineWidth = 1.6; c.beginPath(); c.moveTo(40, 38 + bob); c.bezierCurveTo(52, 34 + bob, 70, 35 + bob, 82, 42 + bob); c.stroke();
+  for (let k = 0; k < 8; k++) { const x = 46 + k * 4.6, y = 38 + bob + Math.sin(k) * 1.2; P(c, q => { q.moveTo(x - 2, y); q.lineTo(x, y - 4.6); q.lineTo(x + 2, y); q.closePath(); }, '#16100f', { w: .4 }); }
+  for (const [x, y, r] of [[50, 48, 2.6], [60, 45, 3], [68, 52, 2.6], [76, 47, 2.4], [58, 54, 2.2], [46, 56, 1.8], [78, 56, 1.8]]) { c.strokeStyle = glow; c.lineWidth = 1.1; c.globalAlpha = .85; c.beginPath(); c.arc(x, y + bob, r, 0, T); c.stroke(); c.globalAlpha = 1; }
+  legs.slice(2).forEach((l, i) => drawLeg(l, i + 2));
+  // collar of dark mane where the three necks join
+  const ax = 40, ay = 44 + bob;
+  P(c, q => { q.moveTo(ax + 8, ay - 8); q.lineTo(ax + 1, ay - 14); q.lineTo(ax - 1, ay - 4); q.lineTo(ax - 8, ay - 6); q.lineTo(ax - 4, ay + 6); q.lineTo(ax + 4, ay + 12); q.lineTo(ax + 12, ay + 8); q.closePath(); }, shade(col, -.15), { w: .5 });
+  // three heads. each has its own phase, so they never nod together
+  const H = [
+    { nx: 21, ny: 18, rot: -.42, p: 0, w: 7.4 },     // top head: fire
+    { nx: 12, ny: 38, rot: .04, p: .33, w: 8.6 },    // middle head: the biter
+    { nx: 20, ny: 58, rot: .5, p: .66, w: 7.4 },     // low head: the howler
+  ];
+  H.forEach((h, k) => {
+    let nx = h.nx, ny = h.ny + bob * .6, rot = h.rot, open = 1 + Math.max(0, Math.sin((ph + h.p) * T)) * (walk ? 1.2 : 1.8);
+    const sway = Math.sin((ph + h.p) * T) * 1.4; nx += sway * .6; ny += Math.cos((ph + h.p) * T) * 1.1; rot += Math.sin((ph + h.p) * T) * .05;
+    if (act) {
+      if (k === 0) { open = fr === 0 ? 7.5 : fr === 3 ? 5 : 2; if (fr === 0) { rot -= .12; nx -= 2; } }
+      if (k === 1) { open = fr === 1 ? 8 : fr === 3 ? 5 : 1.4; if (fr === 1) { nx -= 9; rot += .06; } else if (fr === 0) nx += 2; }
+      if (k === 2) { open = fr === 2 ? 7 : fr === 3 ? 5 : 1.4; if (fr === 2) { rot -= .75; ny -= 3; nx += 1; } }
+    }
+    // neck: a thick cut-paper band from the collar to the head
+    const ex = nx + 6 * Math.cos(rot), ey = ny + 6 * Math.sin(rot) * .2;
+    for (const [lw, st] of [[h.w + 1.8, '#150e12'], [h.w, col]]) { c.strokeStyle = st; c.lineWidth = lw; c.beginPath(); c.moveTo(ax + 4, ay + (k - 1) * 6); c.bezierCurveTo(ax - 8, ay + (k - 1) * 9, ex + 8, ey + (k === 0 ? 10 : k === 2 ? -10 : 0), ex, ey); c.stroke(); }
+    c.strokeStyle = hi; c.lineWidth = 1.4; c.globalAlpha = .55; c.beginPath(); c.moveTo(ax + 3, ay + (k - 1) * 6 - 2); c.bezierCurveTo(ax - 8, ay + (k - 1) * 9 - 2, ex + 8, ey + (k === 0 ? 8 : k === 2 ? -12 : -2), ex, ey - 2); c.stroke(); c.globalAlpha = 1;
+    cerberusHead(c, nx, ny, rot, open, { col: k === 1 ? shade(col, .05) : col, glow });
+    // what each head does
+    if (act && k === 0 && fr === 0) { for (let n = 0; n < 4; n++) { const L0 = 5 + n * 3.2; P(c, q => { q.moveTo(nx - 13 * Math.cos(.42), ny - 9); q.quadraticCurveTo(nx - 13 - L0, ny - 14 - n * 2, nx - 14 - L0 * 1.5, ny - 8 + n * 4); q.quadraticCurveTo(nx - 13 - L0, ny - 3 + n * 3, nx - 12, ny - 6); q.closePath(); }, n % 2 ? '#ffd24a' : '#ff6a1a', { w: .3 }); } }
+    if (act && k === 2 && fr === 2) { c.strokeStyle = '#fff4e0'; c.lineWidth = 1.2; for (let n = 0; n < 3; n++) { c.globalAlpha = 1 - n * .28; c.beginPath(); c.arc(nx - 8 - n * 4, ny - 12 - n * 2.4, 5 + n * 3.4, 3.7, 5.2); c.stroke(); } c.globalAlpha = 1; }
+    if (act && k === 1 && fr === 1) { c.strokeStyle = '#fff4e0'; c.lineWidth = 1; c.globalAlpha = .7; for (let n = 0; n < 3; n++) { c.beginPath(); c.moveTo(nx + 4 + n * 3, ny - 11 + n * 2); c.lineTo(nx + 14 + n * 3, ny - 11 + n * 2); c.stroke(); } c.globalAlpha = 1; }
+  });
+}
+
 // ---------- registry and frame renderer ----------
 export const ART = {};
 for (const [id, o] of Object.entries(HORSE)) ART['horse_' + id] = (c, f) => quad(c, f, o);
 for (const [id, o] of Object.entries(CAT)) ART[id] = (c, f) => quad(c, f, o);
 for (const [id, o] of Object.entries(HUNT)) ART[id] = (c, f) => quad(c, f, o);
 for (const [id, o] of Object.entries(MOBQ)) ART[id] = (c, f) => quad(c, f, o);
-Object.assign(ART, { cinder_wyrm: (c, f) => deathWorm(c, f, { sand: '#4a3a40', b1: '#3a2a30', b2: '#5a3a3a', head: '#4a2a2a', horn: '#ff9a2a', maw: '#ff5a10', eye: '#ffe070', spit: '#ff8a20', dust: '#ff9a40' }), slag_golem: slagGolem, magma_snake: (c, f) => viperCoil(c, f, { c: '#3a2a2e', p: '#ff7a1a' }), death_worm: deathWorm, dune_wraith: wraith, saxaul_treant: treant, bone_vulture: vulture, sand_stalker: stalker, horned_viper: (c, f) => viperCoil(c, f, { c: '#cdaa6a', p: '#6a4a26' }), dune_viper: viperSide, sand_jerboa: jerboa, galah_cockatoo: galah, sahara_frog: frog });
+Object.assign(ART, { cerberus, cinder_wyrm: (c, f) => deathWorm(c, f, { sand: '#4a3a40', b1: '#3a2a30', b2: '#5a3a3a', head: '#4a2a2a', horn: '#ff9a2a', maw: '#ff5a10', eye: '#ffe070', spit: '#ff8a20', dust: '#ff9a40' }), slag_golem: slagGolem, magma_snake: (c, f) => viperCoil(c, f, { c: '#3a2a2e', p: '#ff7a1a' }), death_worm: deathWorm, dune_wraith: wraith, saxaul_treant: treant, bone_vulture: vulture, sand_stalker: stalker, horned_viper: (c, f) => viperCoil(c, f, { c: '#cdaa6a', p: '#6a4a26' }), dune_viper: viperSide, sand_jerboa: jerboa, galah_cockatoo: galah, sahara_frog: frog });
 export const hasArt = id => !!ART[id];
 // returns a 384x384 canvas (96 units at 4x) with a cream paper edge; the caller halves it down to 96 so every edge is smooth
 export function artFrame(id, action, i, n = 4) {

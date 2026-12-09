@@ -11,6 +11,7 @@ import * as Music from './music.js';
 import * as Maps from './maps.js';
 import * as QC from './quest-compass.js';
 import * as V from './viewport.js';
+import { frame as v6frame } from '../sprite-studio/versions/v9/engine.js';
 import { initPress, wireTabs, dialogOpen, dialogClose } from './royal.js';
 
 const $ = id => document.getElementById(id);
@@ -1210,6 +1211,20 @@ function bindHorse(body) {
 // ---------- MarkBook: the people you have met ----------
 let mbSel = null;
 const hearts = a => `<div class="meter"><i style="width:${a}%;background:#e5849b"></i></div>`;
+// MarkBook portraits: the head and shoulders cut from the same v6 sprite the world uses, so a person looks the same everywhere
+const faceCache = {};
+function portrait(id, px = 56) {
+  const key = id + px; if (key in faceCache) return faceCache[key];
+  let url = '';
+  try {
+    const rec = G.D?.sprites?.people?.[id]; if (!rec) return faceCache[key] = '';
+    const src = v6frame(rec, 'idle', 0), c = document.createElement('canvas'); c.width = c.height = px * 2;
+    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.fillStyle = '#e4dcc4'; x.beginPath(); x.arc(px, px, px, 0, 7); x.fill(); x.save(); x.clip();
+    const w = src.width, sx = w * .3, sy = w * .035, sw = w * .4; x.drawImage(src, sx, sy, sw, sw, 0, 0, px * 2, px * 2); x.restore(); url = c.toDataURL();
+  } catch { url = ''; }
+  return faceCache[key] = url;
+}
+const face = (id, px = 56, cls = 'mbface') => { const u = portrait(id, px); return u ? `<img class="${cls}" src="${u}" width="${px}" height="${px}" alt="">` : ''; };
 function renderMarkBook() {
   const S = G.S, ids = Object.keys(S.markbook.met).filter(id => G.npcInfo(id));
   if (mbSel && S.markbook.met[mbSel]) {
@@ -1219,13 +1234,13 @@ function renderMarkBook() {
     const look = S.flags.markbookUpgrade
       ? `<h3 class="section">Look tags</h3><p>Copy these into PixAI or any image generator. Nothing is sent anywhere by the game.</p><textarea id="mbTags" readonly rows="3">${esc(n.tags || '')}</textarea><div class="btns"><button class="ghost" id="mbCopy">Copy tags</button></div><p class="note">Portrait upload is planned.</p>`
       : `<p class="note">Georgy can upgrade your MarkBook with the JumpDrive. Look tags unlock then.</p>`;
-    return `<button class="ghost" data-back>Back to the book</button><h3 class="section">${esc(n.name)}</h3><p>${esc(n.role)} · ${esc(n.where)}${n.rank ? ' · ' + esc(n.rank) : ''}${n.visiting ? ' · visiting' : ''}${n.proposed ? ' · new draft character' : ''}</p><p>${esc(n.bio)}</p>
+    return `<button class="ghost" data-back>Back to the book</button><h3 class="section mbhead">${face(mbSel, 88, 'mbface big')}${esc(n.name)}</h3><p>${esc(n.role)} · ${esc(n.where)}${n.rank ? ' · ' + esc(n.rank) : ''}${n.visiting ? ' · visiting' : ''}${n.proposed ? ' · new draft character' : ''}</p><p>${esc(n.bio)}</p>
       <ul class="list"><li class="row"><span class="grow"><b>${G.stageOf(m.affection)}</b><small>Affection ${m.affection}% · met on day ${m.first}, last seen day ${m.last}</small>${hearts(m.affection)}</span></li></ul>
       <p class="note">Affection from talking and gifts is capped at ${G.DAILY_CAP} per person per day (${left} left today). High affection does not unlock romance or kinship by itself.</p>
       <h3 class="section">Give a gift</h3><ul class="list">${gifts || '<li class="row"><span class="grow"><small>Nothing in your bag to give.</small></span></li>'}</ul><p class="addon-feedback" id="mbMsg" role="status"></p>${look}`;
   }
   const rows = ids.map(id => { const n = G.npcInfo(id), m = S.markbook.met[id];
-    return `<li class="row" data-mb="${id}" role="button" tabindex="0"><span class="grow"><b>${esc(n.name)}</b><small>${esc(n.role)} · ${esc(n.where)} · ${G.stageOf(m.affection)}</small>${hearts(m.affection)}</span><span class="num">${m.affection}%</span></li>`; }).join('');
+    return `<li class="row" data-mb="${id}" role="button" tabindex="0">${face(id)}<span class="grow"><b>${esc(n.name)}</b><small>${esc(n.role)} · ${esc(n.where)} · ${G.stageOf(m.affection)}</small>${hearts(m.affection)}</span><span class="num">${m.affection}%</span></li>`; }).join('');
   return `<p>People you have actually met. Talk to someone to add them; ${ids.length} so far.</p>${rows ? `<ul class="list">${rows}</ul>` : '<p class="empty">Nobody yet. Talk to the people of Emberwell.</p>'}`;
 }
 function bindMarkBook(body) {

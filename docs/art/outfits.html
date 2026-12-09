@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Three Crowns outfit variants (concept overlay)</title>
+<style>body{margin:0;background:#1d2420;color:#eee;font:14px system-ui}h2{margin:10px 14px 4px;color:#e8c050}.row{display:flex;flex-wrap:wrap;gap:6px;padding:6px 14px}.c{background:#2c3a32;border-radius:8px;padding:4px;text-align:center}.c small{display:block;color:#aab;max-width:300px}canvas{display:block;background:#c9bda0;border-radius:6px}</style>
+<div id="app"></div>
+<script type="module">
+import { frame } from '../../sprite-studio/versions/v9/engine.js';
+import { dress } from './outfits.js';
+const S = await (await fetch('../../data/sprites.json')).json();
+const q = new URLSearchParams(location.search), who = (q.get('who') || 'peri_velshara,tauri_silverbough,elin_dawnflare,zevi_aetherveil').split(','), sc = +q.get('s') || 1.6, grid = q.get('grid');
+const app = document.getElementById('app');
+for (const id of who) {
+  const h = document.createElement('h2'); h.textContent = S.people[id].name; const r = document.createElement('div'); r.className = 'row'; app.append(h, r);
+  for (const [label, opt] of [['Engine base (shipped)', null], ['Costume overlay A', 'A'], ['Costume overlay B', 'B']]) {
+    const act = q.get('act') || 'idle', i = +q.get('i') || 0, c = document.createElement('canvas'); c.width = c.height = 288 * sc; const x = c.getContext('2d');
+    x.save(); x.scale(sc, sc); x.imageSmoothingEnabled = true;
+    const rec = opt ? dress.recipe(id, opt, S.people[id]) : S.people[id];
+    x.drawImage(frame(rec, act, i), 0, 0);
+    if (opt) dress.draw(x, id, opt, act, i);
+    if (grid) { x.strokeStyle = '#f008'; x.lineWidth = .5; x.font = '8px sans-serif'; x.fillStyle = '#f00'; for (let g = 0; g <= 288; g += 24) { x.beginPath(); x.moveTo(g, 0); x.lineTo(g, 288); x.moveTo(0, g); x.lineTo(288, g); x.stroke(); x.fillText(g, g + 1, 8); x.fillText(g, 1, g + 8); } }
+    x.restore();
+    const d = document.createElement('div'); d.className = 'c'; d.append(c); const s = document.createElement('small'); s.textContent = label; d.append(s); r.append(d);
+  }
+}
+document.title = 'ready';
+</script>

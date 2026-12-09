@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.25.4.2",
+   "name": "Three Crowns Art Pass",
+   "date": "2026-12-09",
+   "commit": "d803026",
+   "summary": "The four heroines of the Three Crowns get their own outfits and elf ears, Cerberus becomes a true three-headed hound, the MarkBook shows portraits, and Sprite Studio v9 can build outfits from a written description.",
+   "highlights": [
+    "Peri, Tauri and Elin are elves with pointed ears. Zevi stays human. Hair, skin, build and colors are unchanged",
+    "Four real outfits, drawn by the sprite engine so they move in idle, walk and attack: Peri's one-shoulder tunic and green robe, Tauri's woodland guard leathers, Elin's red and white battle attire with buckler and estoc, Zevi's pale blue mage outfit",
+    "Cerberus is one hound with three heads at 96 px: the top head breathes fire, the middle head bites, the low head howls and calls magma hounds",
+    "MarkBook portraits for everyone you have met, on the list and on each page",
+    "Sprite Studio v9 (v6 plus custom outfits): write what a character wears and press Generate, or pick each part and color",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "engine-lineup.jpg",
+    "game-cerberus.jpg",
+    "game-markbook.jpg",
+    "studio-v9.jpg"
+   ]
+  },
+  {
    "version": "v0.25.4.1",
    "name": "The Three Crowns of Yuhold",
    "date": "2026-12-09",
