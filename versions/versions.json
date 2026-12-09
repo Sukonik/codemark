@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.24.8",
+   "name": "The Dune Riders",
+   "date": "2026-12-09",
+   "commit": "pending",
+   "summary": "The Dune Riders' Post opens in the Barren Reach with two timed races, and Darius Kane and Ama Owusu each have a quest chain, including the pond's old secret.",
+   "highlights": [
+    "New Dune Riders' Post at the west end of the Reach, run by race marshal Tobias Penhallow (new, proposed)",
+    "Two timed races: the short Oasis Dash and the long Glass Crags Run. Walk up to the banner and press Start, pass the glowing rings in order and finish at the post",
+    "Pay follows your best tier: Gold, Silver or Bronze. Beat your own best tier for full pay, repeat runs pay a little. Horses, camels and fast boots shave seconds",
+    "The Dune Riders' Routes quest chain, a Dune Rider deed and a note from Captain Kofi Mensah",
+    "The Exile's Letter: carry Darius Kane's letter to Samira Vale at the East Gate and send two glass flasks to the well village",
+    "The Old Pond: help Ama Owusu with Rosa's sight-glass and Tarek's viper-scale seal and learn what lies under the great oasis. Oasis Steward gives you 20 more water",
+    "One new field, races, filled into old saves on load. Old saves load untouched"
+   ],
+   "screenshots": [
+    "world-post.jpg",
+    "world-race.jpg",
+    "world-race-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.24.7",
    "name": "The Gate Roster",
    "date": "2026-12-09",

@@ -6440,6 +6440,30 @@
           "snapshot": null
         }
       }
+    ],
+    "Barren Reach (proposed)": [
+      {
+        "name": "Tobias Penhallow",
+        "where": "The Dune Riders' Post, Barren Reach",
+        "who": "Race marshal for the Dune Riders, age 34. Keeps the Oasis Dash and the Glass Crags Run.",
+        "unique": "Runs two timed races and the board of best times.",
+        "teaches": null,
+        "design": {
+          "appearance": "Hearty and wry. Red headwrap, long scarf, slung pouch, a forward-leaning stance. Tan skin, dark spiky hair.",
+          "signature": "Chalk and a pocket watch",
+          "hook": "A Penhallow who would rather time a race than win one."
+        },
+        "setting": "Barren Reach",
+        "kingdom": "Voltgard",
+        "design_status": "draft",
+        "proposed": true,
+        "art": {
+          "portrait_2d": null,
+          "sprite_2d": null,
+          "model_3d": null,
+          "snapshot": null
+        }
+      }
     ]
   },
   "combat_guilds": [

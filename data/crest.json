@@ -244,6 +244,36 @@
     "type": "guild",
     "id": "moon"
    }
+  },
+  {
+   "id": "reach:rider",
+   "name": "Dune Rider",
+   "icon": "horse",
+   "description": "Finish both Dune Riders' routes.",
+   "when": {
+    "type": "flag",
+    "id": "duneRider"
+   }
+  },
+  {
+   "id": "reach:exile",
+   "name": "The Exile's Friend",
+   "icon": "sword",
+   "description": "Carry Darius Kane's letter and finish his errand.",
+   "when": {
+    "type": "quest",
+    "id": "darius_exile"
+   }
+  },
+  {
+   "id": "reach:steward",
+   "name": "Oasis Steward",
+   "icon": "bottle",
+   "description": "Help Ama Owusu find the pond's old secret.",
+   "when": {
+    "type": "flag",
+    "id": "oasisSteward"
+   }
   }
  ],
  "box": {

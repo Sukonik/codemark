@@ -210,7 +210,7 @@ export class WorldScene extends Phaser.Scene {
     this.applyPrefs();
     if (this.sailing) this.showBoat();
     refreshHud();
-    this.updateQuestNpcs(); this.updateCaches(); this.danceUntil = 0;
+    this.updateQuestNpcs(); this.updateCaches(); this.danceUntil = 0; this.setupRaces();
     this.time.delayedCall(600, () => this.tip('start'));
   }
 
@@ -344,6 +344,7 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S, dt = Math.min(delta, 50) / 1000;
     this.cooldown = Math.max(0, this.cooldown - delta);
     if (UI.busy()) { setAction(null); this.syncSprites(time); return; }
+    this.raceTick(delta, time);
 
     // movement
     const k = this.keys;
@@ -840,6 +841,7 @@ export class WorldScene extends Phaser.Scene {
     const party = G.partyIds();   // followers trail you, so they never block a door, a sign or a tree
     if (!best) for (const n of this.npcs) if (n.s.visible && !party.includes(n.id)) consider({ kind: 'npc', ref: n, label: 'Talk' }, dist(n.s.x, n.s.y), S.markbook.met[n.id] ? TALK_MET : TALK_FIRST);
     for (const c of this.stray || []) consider({ kind: 'cat', ref: c, label: 'Pet' }, dist(c.def.x * T + 16, c.def.y * T + 24), 44);
+    if (!this.sailing) for (const r of G.racesList()) if (G.raceOpen(r) && (!this.race || this.race.def.id === r.id)) consider({ kind: 'race', ref: r, label: this.race ? 'Quit race' : 'Start race' }, dist(r.start[0] * T + 16, r.start[1] * T + 16), 56);   // v0.24.8
     for (const c of this.caches) if (c.s.visible) consider({ kind: 'cache', ref: c, label: 'Search' }, dist(c.x * T + 16, c.y * T + 16), 46);
     if (this.sailing && S.pos.x > 200 * T) this.tip('farSea', 'The far sea. Six islands out here have no people and no roads, only signposts. Mobs are thicker past the old edge, so keep your hull in good shape.');   // v0.22.5
     for (const n of this.npcs) if (n.s.visible && !S.markbook.met[n.id] && dist(n.s.x, n.s.y) < 110) this.tip('stranger', 'Someone new. Walk right up to them to say hello.');
@@ -885,6 +887,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'chest') return this.openChest(t.ref);
     if (t.kind === 'cat') return this.catTalk(t.ref.def, t.ref.house);
     if (t.kind === 'cache') return this.searchCache(t.ref);
+    if (t.kind === 'race') return this.raceAction(t.ref);
     if (t.kind === 'res') return this.gather(t.ref);
     if (t.kind === 'npc') return this.talk(t.ref);
     if (t.kind === 'shrine') return this.touchShrine();
@@ -1991,6 +1994,43 @@ export class WorldScene extends Phaser.Scene {
       const f = G.D.followers?.followers.find(f => f.quest?.cache === c.id), st = f && S.followers.quests[f.quest.id];
       c.s.setVisible(!!st && st.step === 1);
     }
+  }
+  // ---------- v0.24.8 the Dune Riders' races: a banner at the post, glowing rings in order, a clock above your head ----------
+  setupRaces() {
+    this.race = null; this.raceRing = null; this.raceTxt = null;
+    const seen = new Set();
+    for (const r of G.racesList()) {
+      const key = r.start.join(','); if (seen.has(key)) continue; seen.add(key);
+      const x = r.start[0] * T + 16, y = r.start[1] * T + 16;
+      this.add.image(x, y, 'glow').setTint(0xff7a5a).setBlendMode('ADD').setScale(0.8).setDepth(y + 10);
+      this.add.text(x, y - 34, 'DUNE RIDERS START', { fontFamily: 'sans-serif', fontSize: '11px', color: '#ffe0a8', stroke: '#2a1208', strokeThickness: 3 }).setOrigin(0.5).setDepth(y + 12);
+    }
+  }
+  raceAction(r) {
+    if (this.race) return this.raceEnd('You pull up. Race cancelled.');
+    this.race = { def: r, i: 0, t: 0 };
+    this.raceRing = this.raceRing || this.add.image(0, 0, 'glow').setBlendMode('ADD').setDepth(1e5);
+    this.raceTxt = this.raceTxt || this.add.text(0, 0, '', { fontFamily: 'sans-serif', fontSize: '16px', color: '#fff', stroke: '#000', strokeThickness: 4 }).setOrigin(0.5).setDepth(1e6);
+    toast(`Go! ${r.name}: ${r.checkpoints.length} rings, back to the post within ${r.limit} seconds.`, 'good big');
+  }
+  raceEnd(msg, kind = '') {
+    this.race = null; if (this.raceRing) this.raceRing.setVisible(false); if (this.raceTxt) this.raceTxt.setVisible(false);
+    if (msg) toast(msg, kind); refreshHud();
+  }
+  raceTick(delta, time) {
+    const R = this.race; if (!R) return;
+    if (this.sailing) return this.raceEnd('Race cancelled.');
+    const S = G.S, d = R.def; R.t += Math.min(delta, 100) / 1000;
+    const c = d.checkpoints[R.i], cx = c[0] * T + 16, cy = c[1] * T + 16, last = R.i === d.checkpoints.length - 1;
+    this.raceRing.setVisible(true).setPosition(cx, cy).setTint(last ? 0xffd36a : 0x6af0ff).setScale(1.1 + 0.15 * Math.sin(time / 160));
+    this.raceTxt.setVisible(true).setPosition(S.pos.x, S.pos.y - 74).setText(`${R.t.toFixed(1)}s  ring ${R.i + 1}/${d.checkpoints.length}`);
+    if (R.t > d.limit) { const res = G.raceFinish(d.id, R.t); return this.raceEnd(`Too slow. The ${d.limit} second limit passed. Press Start at the banner to try again.`); }
+    if (Math.hypot(S.pos.x - cx, S.pos.y - cy) > (G.D.races.radius || 52)) return;
+    R.i++;
+    if (R.i < d.checkpoints.length) { this.float(cx, cy - 30, `ring ${R.i}`, '#6af0ff'); return; }
+    const res = G.raceFinish(d.id, R.t);
+    this.raceEnd(res.tier ? `${d.name}: ${res.secs.toFixed(1)}s, ${res.tier}! +${res.gold} gold${res.record ? ' (a new best)' : ''}.` : `${res.secs.toFixed(1)}s. Over the limit. Try again.`, 'good big');
+    refreshQuest?.();
   }
   searchCache(c) {
     const q = G.findCache(c.id); if (!q) return;
