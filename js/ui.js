@@ -9,6 +9,7 @@ import { weaponIconURL } from './textures.js';
 import { itemIcon } from './itemart.js';
 import * as Music from './music.js';
 import * as Maps from './maps.js';
+import * as QC from './quest-compass.js';
 import * as V from './viewport.js';
 import { initPress, wireTabs, dialogOpen, dialogClose } from './royal.js';
 
@@ -133,6 +134,7 @@ export function startHud() {
   document.querySelectorAll('[data-qi]').forEach(b => { b.onclick = () => openMenu(b.dataset.qi); });   // v0.12.7: backpack, weapons, magic
   $('btnRide').onclick = () => (UI.onHorse || UI.onRide)();
   $('btnMap').onclick = () => openMenu('map');
+  $('btnQuestCompass').onclick = () => openQuestCompass();
   $('btnVehicle').onclick = () => { if (G.vehRiding()) { toast(G.vehDismount().msg, 'good'); refreshHud(); } else openMenu('vehicle'); };
   $('btnDog').onclick = () => UI.onDog && UI.onDog(); $('btnCat').onclick = () => UI.onCat && UI.onCat(); $('btnEagle').onclick = () => UI.onEagle && UI.onEagle();
   if (!window.__spellTimer) window.__spellTimer = setInterval(() => { if (G.S && !$('hud').hidden) { refreshSpellBar(); refreshCastBtn(); } }, 300);
@@ -231,7 +233,7 @@ export function wireMusicPad() {
 }
 export function refreshClock() { $('hudClock').innerHTML = `<span class="d">Day ${G.S.time.day}</span>${G.clock()}`; }
 export function refreshQuest() {
-  const el = $('questTrack');
+  const el = $('questTrack'); if (!el || !G.S) return;
   const active = G.D.quests.quests.find(q => G.S.quests[q.id] && !G.S.quests[q.id].done);
   // v0.15.4: open rescue jobs show here too
   const jobs = Object.entries(G.S.rescues || {}).filter(([, st]) => st.state === 'active').map(([id]) => {
@@ -240,7 +242,7 @@ export function refreshQuest() {
   });
   if (!active && !jobs.length) { el.hidden = true; return; }
   el.hidden = false;
-  el.innerHTML = (active ? `<b>${esc(active.title)}</b>${esc(active.steps[G.S.quests[active.id].step].text)}` : '') + jobs.join('');
+  el.innerHTML = (active ? `<b>${esc(active.title)}</b>${esc(active.steps[G.S.quests[active.id].step]?.text || 'Objective needs review')}` : '') + jobs.join('');
 }
 let lastAction = null, actionBtn = null;
 export function setAction(label) {   // v0.23.5.6: the target scan calls this every 80 ms, so only touch the page when the label changes (no needless layout near doors and signs)
@@ -410,7 +412,7 @@ export function renderSheet() {
   else if (tabFocus) $('tab-' + sheet.active)?.focus({ preventScroll: true });
   else if (bodyKey) (body.querySelector(`[${bodyKey.name}="${CSS.escape(bodyKey.value)}"]`) || body).focus({ preventScroll: true });
 }
-G.on(t => { if (t === 'rescue' || t === 'load') refreshQuest(); });
+G.on(t => { if (['rescue','load','quest-step','quest-done','race','discover'].includes(t)) { if (G.S) refreshQuest(); if (sheet?.active === 'questCompass') renderSheet(); } });
 G.on(type => { if (sheet && !['terminal', 'controls'].includes(sheet.active) && ['gold', 'inv', 'xp', 'brewed', 'deed', 'crest-award', 'contract', 'manager', 'land', 'guild', 'followers'].includes(type)) renderSheet(); if (G.S) refreshHud(); });
 
 // ---------- menu ----------
@@ -425,7 +427,7 @@ export function showBoatButton(on, sailing) {
 // Phone quick menu: the Menu button drops a short list of the places you use most (the full menu is the last row).
 const quickItems = () => {
   const jd = G.hasJumpDrive();
-  return [boatBtn.on && ['boat', boatBtn.sailing ? 'Land the boat' : 'Boat'], ['bag', 'Bag'], ['skills', 'Skills'], ['quests', 'Quests'], G.followersOn() && ['followers', 'Followers'], ['music', 'Music'], ['lamp', 'Lamp'],
+  return [boatBtn.on && ['boat', boatBtn.sailing ? 'Land the boat' : 'Boat'], ['bag', 'Bag'], ['skills', 'Skills'], ['quests', 'Quests'], ['questCompass', 'Quest Compass'], G.followersOn() && ['followers', 'Followers'], ['music', 'Music'], ['lamp', 'Lamp'],
     jd && ['phone', 'Phone'], jd && ['terminal', 'Terminal'], ['save', 'Save and Load'], ['settings', 'Settings']].filter(Boolean);
 };
 function closeQuick() { const q = $('quickMenu'); q.hidden = true; $('btnMenu').setAttribute('aria-expanded', 'false'); }
@@ -780,7 +782,7 @@ const MENU = [
   { id: 'gear', label: 'Backpack', pages: ['bag', 'equip'] },
   { id: 'arms', label: 'Weapons', pages: ['weapons', 'enh', 'buffs'] },
   { id: 'spells', label: 'Magic', pages: ['magic'] },
-  { id: 'quests', label: 'Quests', pages: ['quests', 'jobs', 'story'] },
+  { id: 'quests', label: 'Quests', pages: ['quests', 'questCompass', 'jobs', 'story'] },
   { id: 'status', label: 'Status', pages: ['status'] },
   { id: 'world', label: 'World', pages: ['map', 'land', 'farm', 'guilds', 'houses', 'bestiary', 'log'] },
   { id: 'business', label: 'Business', pages: ['books', 'reports', 'ventures'] },
@@ -801,7 +803,8 @@ export function openMenu(active) {
     { id: 'weapons', label: 'Weapons', render: renderWeapons, bind: bindWeapons },
     { id: 'magic', label: 'Spells', render: renderMagic, bind: bindMagic },
     enhTab(), buffsTab(),
-    { id: 'quests', label: 'Quests', render: renderQuests },
+    { id: 'quests', label: 'Quests', render: renderQuests, bind: bindQuestJournal },
+    { id: 'questCompass', label: 'Quest Compass', render: renderQuestCompass, bind: bindQuestCompass },
     { id: 'jobs', label: 'Jobs and Bases', render: renderJobs, bind: bindJobs },
     { id: 'story', label: 'Story', render: renderStory },
     { id: 'status', label: 'Kingdom Status', render: renderStatus },
@@ -833,6 +836,37 @@ export function openMenu(active) {
   openSheet('House ' + G.S.house, pages, pages.some(p => p.id === active) ? active : 'skills', MENU);
 }
 // v0.21.9 Town Map: a flat one-colour map of the town you are in, plus a Key (symbols and the places you have been).
+// Quest Compass is independent of intelligent-map perks. All targets are derived from current state.
+let compassView = { filter: 'active', map: '', selected: '' };
+function compassRows() { return QC.objectives(G.D,G.S,G.questAvailable); }
+function openQuestCompass(id = '') {
+  compassView = { filter: id.startsWith('available:') ? 'available' : 'active', map: '', selected: id };
+  openMenu('questCompass');
+}
+function bindQuestJournal(body) {
+  body.onclick = e => { const b=e.target.closest('[data-qc-open]'); if(b) openQuestCompass(b.dataset.qcOpen); };
+}
+function renderQuestCompass() {
+  const all=compassRows(), D=G.D,S=G.S,views=QC.regions(D), current=QC.mapFor(D,{x:S.pos.x/32,y:S.pos.y/32});
+  const rows=all.filter(r=>compassView.filter==='all'||(compassView.filter==='active'?r.type!=='available':r.type===compassView.filter));
+  const selected=rows.find(r=>r.id===compassView.selected)||rows.find(r=>r.points.length)||null;
+  compassView.selected=selected?.id||'';
+  const target=selected?.points[0], view=views.find(v=>v.id===compassView.map)|| (target?QC.mapFor(D,target):current);
+  const ids=new Set([view.id,current.id,...views.filter(v=>!v.id.startsWith('place:')).map(v=>v.id),...rows.flatMap(r=>r.points.map(p=>QC.mapFor(D,p).id)),...(S.discovered||[]).map(id=>'place:'+id)]);
+  const options=views.filter(v=>ids.has(v.id));
+  const filters=[['active','Active'],['all','All'],...Object.entries(QC.TYPES).map(([id,t])=>[id,t.label])];
+  const filterHtml=filters.map(([id,name])=>`<option value="${id}"${id===compassView.filter?' selected':''}>${name}</option>`).join('');
+  const pick=options.map(v=>`<option value="${esc(v.id)}"${v.id===view.id?' selected':''}>${v.town?'Town: ':v.id.startsWith('place:')?'Area: ':''}${esc(v.name)}</option>`).join('');
+  const legend=Object.values(QC.TYPES).map(t=>`<span style="color:${t.color};font-weight:bold">${t.glyph} ${t.label}</span>`).join(' · ');
+  const list=rows.map(r=>`<li class="row"><span class="grow"><b>${esc(r.title)}</b><small>${esc(r.detail)}<br>${r.points.length?esc(r.points.map(p=>p.label).join(' / ')):'Location not mapped yet'}</small></span>${r.points.length?`<button data-qc-select="${esc(r.id)}" aria-pressed="${r.id===compassView.selected}">Locate</button>`:''}</li>`).join('');
+  const more=selected&&selected.points.length>1?`<p>Destinations:</p><div class="btns">${selected.points.map((p,i)=>`<button data-qc-point="${i}">${esc(p.label)}</button>`).join('')}</div>`:'';
+  return `<p>Find your next objective. Markers move as quests progress. Select Locate to open the right area.</p><div class="mapTabs"><label>Filter <select data-qc-filter>${filterHtml}</select></label> <button data-qc-here>My location</button></div><label class="mapPick">Map <select data-qc-map>${pick}</select></label><div class="mapBox">${QC.mapSvg(D,S,view,rows,compassView.selected)}</div><p class="mapNote">Blue dot = you · ${legend}</p>${selected?`<h4>${esc(selected.title)}</h4><p>${esc(selected.detail)}</p>`:''}${more}<h3 class="section">Objectives (${rows.length})</h3><ul class="list">${list||'<li class="empty">No objectives in this filter. Ask at an inn or quest board.</li>'}</ul>`;
+}
+function bindQuestCompass(body) {
+  body.onchange=e=>{if(e.target.matches('[data-qc-filter]')){compassView.filter=e.target.value;compassView.selected='';compassView.map='';renderSheet();}else if(e.target.matches('[data-qc-map]')){compassView.map=e.target.value;renderSheet();}};
+  body.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-qc-here'))compassView.map=QC.mapFor(G.D,{x:G.S.pos.x/32,y:G.S.pos.y/32}).id;else if(b.dataset.qcSelect){compassView.selected=b.dataset.qcSelect;compassView.map='';}else if(b.dataset.qcPoint!=null){const r=compassRows().find(r=>r.id===compassView.selected),p=r?.points[Number(b.dataset.qcPoint)];if(!p)return;compassView.map=QC.mapFor(G.D,p).id;}else return;renderSheet();};
+}
+
 let mapView = { town: '', tab: 'map' };
 function renderMap() {
   const here = Maps.currentTown(), id = mapView.town && Maps.towns().some(t => t.id === mapView.town) ? mapView.town : here, known = Maps.knownTowns();
@@ -1098,7 +1132,7 @@ const qTag = k => `<span class="qtag q-${k}">${{ prog: 'In progress', done: 'Com
 function questRows() {                                  // v0.20.3: every quest, job and bounty with a status
   const S = G.S, out = { prog: [], done: [], new: [] }, add = (k, t, sm) => out[k].push(`<li class="row"><span class="grow"><b>${esc(t)} ${qTag(k)}</b><small>${sm}</small></span></li>`);
   for (const q of G.D.quests.quests) { const st = S.quests[q.id];
-    if (st) { st.done ? add('done', q.title, 'Complete') : add('prog', q.title, esc(q.steps[st.step].text)); } else if (G.questAvailable(q)) add('new', q.title, esc(q.hint || 'Someone has something to ask.')); }
+    if (st) { st.done ? add('done', q.title, 'Complete') : add('prog', q.title, esc(q.steps[st.step]?.text || 'Objective needs review')); } else if (G.questAvailable(q)) add('new', q.title, esc(q.hint || 'Someone has something to ask.')); }
   for (const f of G.D.followers.followers.filter(f => f.quest && S.followers.quests[f.quest.id])) { const st = S.followers.quests[f.quest.id], q = f.quest, nm = G.npcInfo(f.id).name;
     st.done ? add('done', q.title, 'Complete') : add('prog', q.title, st.step === 0 ? `${esc(nm)} has something to ask. Open Followers (F).` : st.step === 1 ? esc(q.clue) : `Take ${esc(q.itemName)} back to ${esc(nm.split(' ')[0])}.`); }
   for (const [id, st] of Object.entries(S.rescues || {})) { const r = G.rescueDef(id); if (!r) continue; const left = G.captorsLeft(id);
@@ -1115,7 +1149,7 @@ function renderQuests() {
   const none = !q.prog.length && !q.done.length && !q.new.length;
   const recent = [...G.S.log].reverse().filter(e => /^(Rescue job|Rescued|Freed|Took the bounty|Cleared|Quest|Paid|Joined)/.test(e.text) || /quest|rescue|bounty|cleared/i.test(e.text)).slice(0, 12);
   const logHtml = `<h3 class="section">Quest log</h3>${recent.length ? `<ul class="list">${recent.map(e => `<li class="row logrow"><span class="grow">${esc(e.text)}</span><small>Day ${e.day}</small></li>`).join('')}</ul>` : '<p class="empty">Nothing logged yet. Take a job at an inn or a quest board.</p>'}`;
-  return (none ? `<p class="empty">No quests yet. Ask around at an inn, or read a quest board in town.</p>` : sec('In progress', q.prog) + sec('Available', q.new) + sec('Complete', q.done)) + logHtml + treasure;
+  return `<div class="btns"><button data-qc-open="">🧭 Quest Compass</button></div>` + (none ? `<p class="empty">No quests yet. Ask around at an inn, or read a quest board in town.</p>` : sec('In progress', q.prog) + sec('Available', q.new) + sec('Complete', q.done)) + logHtml + treasure;
 }
 function baseRow(b) {
   const st = G.baseStatus(b.id), K = G.baseKind(b.id), P = b.prize || {}, tag = { open: 'new', fighting: 'prog', taken: 'prog', cleared: 'done' }[st];

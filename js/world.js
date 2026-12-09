@@ -1597,8 +1597,9 @@ export class WorldScene extends Phaser.Scene {
     if (st?.done) return dialog(q.done);
     if (!st) return dialog(q.steps[0].dialog, () => { G.S.quests[q.id] = { step: 1, done: false }; G.logEvent('Quest started: ' + q.title); G.questWaitCheck(); toast('New quest: ' + q.title, 'gold big'); refreshQuest(); });
     const step = q.steps[st.step];
+    if (!step) return;
     if (step.wait) return dialog(step.again || [[n.name, step.text]]);
-    dialog(step.dialog, () => { if (!G.completeQuest(q)) return; toast(`Quest complete: ${q.title}`, 'gold big'); refreshQuest(); refreshHud(); });
+    dialog(step.dialog, () => { if (st.step < q.steps.length - 1) { st.step++; G.questWaitCheck(); G.emit('quest-step'); G.autosave(); refreshQuest(); return; } if (!G.completeQuest(q)) return; toast(`Quest complete: ${q.title}`, 'gold big'); refreshQuest(); refreshHud(); });
   }
   questTalk(n) {
     const q = G.quest(n.quest); if (q.kind === 'chain') return this.chainTalk(n, q);
