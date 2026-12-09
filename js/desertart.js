@@ -15,6 +15,8 @@ const ell = (c, x, y, rx, ry, rot = 0) => { c.ellipse(x, y, Math.max(.1, rx), Ma
 const dot = (c, x, y, r, fill) => { c.beginPath(); c.arc(x, y, r, 0, T); c.fillStyle = fill; c.fill(); };
 const eye = (c, x, y, r = 1.5, col = '#1a1410', glow) => { if (glow) { c.fillStyle = glow; c.globalAlpha = .35; c.beginPath(); c.arc(x, y, r * 2.6, 0, T); c.fill(); c.globalAlpha = 1; } dot(c, x, y, r, col); dot(c, x - r * .3, y - r * .35, r * .35, '#fff'); };
 const atop = (c, fn) => { c.save(); c.globalCompositeOperation = 'source-atop'; fn(c); c.restore(); };
+const smoothBlob = (g, pts) => { const n = pts.length, mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; g.moveTo(...mid(pts[n - 1], pts[0])); for (let i = 0; i < n; i++) { const m = mid(pts[i], pts[(i + 1) % n]); g.quadraticCurveTo(pts[i][0], pts[i][1], m[0], m[1]); } g.closePath(); };
+const lobes = (cx, cy, rx, ry, n, amp, seed) => { const r = rng(seed); return Array.from({ length: n }, (_, i) => { const a = i / n * T, k = 1 - (i % 2 ? 0 : amp) + (r() - .5) * amp * .5; return [cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]; }); };
 const poly = (g, pts) => { g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.closePath(); };
 
 // ---------- coat patterns (painted onto what is already drawn) ----------
@@ -26,7 +28,7 @@ const PAT = {
   flecks: (c, g, o) => { const r = rng(o.seed || 9); for (let i = 0; i < (o.n || 110); i++) { c.fillStyle = o.col; c.globalAlpha = .45 + r() * .4; c.fillRect(g.x0 - 6 + r() * (g.x1 - g.x0 + 14), g.top - 4 + r() * (g.bot - g.top + 26), 1.3, .8); } c.globalAlpha = 1; },
   dapples: (c, g, o) => { const r = rng(o.seed || 4); for (let i = 0; i < (o.n || 22); i++) { const x = g.x0 + r() * (g.x1 - g.x0), y = g.top + 1 + r() * (g.bot - g.top); c.lineWidth = 1.2; c.strokeStyle = o.col; c.beginPath(); c.ellipse(x, y, 2.4, 1.7, 0, 0, T); c.stroke(); } },
   patches: (c, g, o) => { const r = rng(o.seed || 2); c.fillStyle = o.col; for (const [fx, fy, rx, ry] of o.blobs) { c.beginPath(); const x = g.x0 + fx * (g.x1 - g.x0), y = g.top + fy * (g.bot - g.top), n = 9; for (let i = 0; i < n; i++) { const a = i / n * T, k = .75 + r() * .5; c[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * rx * k, y + Math.sin(a) * ry * k); } c.closePath(); c.fill(); } },
-  belly: (c, g, o) => { c.fillStyle = o.col; c.beginPath(); ell(c, (g.x0 + g.x1) / 2, g.bot + 1, (g.x1 - g.x0) * .46, (g.bot - g.top) * .34); c.fill(); },
+  belly: (c, g, o) => { c.fillStyle = o.col; c.beginPath(); ell(c, (g.x0 + g.x1) / 2, g.bot + 1 + (o.dy || 0), (g.x1 - g.x0) * .46, (g.bot - g.top) * (o.ry ?? .34)); c.fill(); },
   dorsal: (c, g, o) => { c.strokeStyle = o.col; c.lineWidth = o.lw || 1.6; c.lineCap = 'round'; c.beginPath(); c.moveTo(g.x0 + 4, g.top + 1.5); c.quadraticCurveTo((g.x0 + g.x1) / 2, g.top - 1 + (o.sag || 1), g.x1 - 1, g.top + 3); c.stroke(); },
   socks: (c, g, o) => { c.fillStyle = o.col; for (let i = 0; i < 4; i++) if (!o.which || o.which[i]) c.fillRect(g.legX[i] - 4.5, G - (o.h || 8), 9, (o.h || 8) + 2); },
   band: (c, g, o) => { c.fillStyle = o.col; c.fillRect(g.x0 + (g.x1 - g.x0) * o.at, g.top - 6, o.wd, g.bot - g.top + 28); },
@@ -40,6 +42,7 @@ function headShape(c, h) {                                   // local space: pol
   if (h.k === 'cat') {                                       // round skull with a short muzzle
     P(c, g => ell(c, -len * .38, dp * .5, len * .52, dp * .56), col);
     P(c, g => ell(c, -len * .82, dp * .72, len * .26, dm * .5), h.muz || shade(col, .2));
+    P(c, g => ell(c, -len * .68, dp * 1.0, len * .3, dp * .17), h.muz || shade(col, .2), { w: .4 });
     return;
   }
   P(c, g => {
@@ -59,7 +62,12 @@ function ear(c, t, s, col, inner, dark) {                    // drawn at the pol
   else if (t === 'long') P(c, g => { g.moveTo(-1, -.5); g.quadraticCurveTo(-4 * s, -8 * s, -.5 * s, -12 * s); g.quadraticCurveTo(3 * s, -7 * s, 2.5, -.5); g.closePath(); }, col);
   c.restore();
 }
-function neckPath(g, a, b, hx, hy, hd, th, arch) {            // a = top base, b = bottom base, head poll (hx,hy), throat (hx-?, hy+hd)
+function neckPath(g, a, b, hx, hy, hd, th, arch, S) {
+  if (S) {                                                     // camel: up from the shoulder, then forward into a small head
+    const dy = b[1] - hy - hd;
+    g.moveTo(a[0], a[1]); g.bezierCurveTo(a[0] - 3, a[1] - (a[1] - hy) * .55, hx + 9, hy + (a[1] - hy) * .5, hx + 2, hy - 1);
+    g.lineTo(hx + 1, hy + hd); g.bezierCurveTo(hx + 8, hy + hd + dy * .35, b[0] - 6, b[1] - dy * .45, b[0], b[1]); g.closePath(); return;
+  }            // a = top base, b = bottom base, head poll (hx,hy), throat (hx-?, hy+hd)
   g.moveTo(a[0], a[1]); g.quadraticCurveTo((a[0] + hx) / 2 - arch * .4, Math.min(a[1], hy) - arch, hx + 2, hy - 1);
   g.lineTo(hx + 1 - th * .1, hy + hd); g.quadraticCurveTo((b[0] + hx) / 2 - arch * .15, (b[1] + hy + hd) / 2 + arch * .15, b[0], b[1]); g.closePath();
 }
@@ -69,12 +77,16 @@ function leg(c, hx, hy, ph0, far, hind, f, o, legc) {
   const s = walk ? Math.sin(ph * T + ph0) : act ? Math.sin(ph0) * .35 + stance * .6 : stance, lift = walk ? Math.max(0, Math.cos(ph * T + ph0)) * (o.lift ?? 3.5) : 0;
   const fx = hx + s * 7 * (o.stride ?? 1) + (hind ? 1 : -1), fy = G - lift, bend = hind ? (o.hock ?? 4) : (o.knee ?? -.5), kx = (hx + fx) / 2 + bend + s * 1.5, ky = hy + (fy - hy) * (o.kneeAt ?? .52);
   const col = far ? shade(legc, -.2) : legc, low = o.sock && !far ? o.sock : (o.sock ? shade(o.sock, -.15) : col);
-  const strip = (x1, y1, x2, y2, w1, w2, cl) => { const dx = x2 - x1, dy = y2 - y1, d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d; P(c, g => poly(g, [[x1 + nx * w1 / 2, y1 + ny * w1 / 2], [x2 + nx * w2 / 2, y2 + ny * w2 / 2], [x2 - nx * w2 / 2, y2 - ny * w2 / 2], [x1 - nx * w1 / 2, y1 - ny * w1 / 2]]), cl); };
-  const tw = w * (o.thigh ?? 1.2);
-  strip(hx, hy, kx, ky, tw * 1.25, tw * .8, col); dot(c, kx, ky, tw * .42, col); strip(kx, ky, fx, fy - 2, w * .82, w * .66, low);
+  const tw = w * (o.thigh ?? 1.2), w1 = tw * 1.1, w2 = w * .74;
+  c.lineCap = 'round'; c.lineJoin = 'round';
+  for (const [d, up] of [[1.1, 0], [0, 1]]) {            // edge pass first, then fills, so the knee joins without a seam
+    c.strokeStyle = up ? col : shade(col, -.34); c.lineWidth = w1 + d; c.beginPath(); c.moveTo(hx, hy); c.lineTo(kx, ky); c.stroke();
+    c.strokeStyle = up ? low : shade(low, -.34); c.lineWidth = w2 + d; c.beginPath(); c.moveTo(kx, ky); c.lineTo(fx, fy - 2); c.stroke();
+    if (o.knob) { dot(c, kx, ky, o.knob + d * .5, up ? col : shade(col, -.34)); }
+  }
   if (o.feather) { c.fillStyle = o.feather; c.beginPath(); c.moveTo(fx - w * .9, fy - 8); c.quadraticCurveTo(fx - w * 1.7, fy - 2, fx - w * 1.3, fy); c.lineTo(fx + w * 1.3, fy); c.quadraticCurveTo(fx + w * 1.5, fy - 3, fx + w * .8, fy - 8); c.closePath(); c.fill(); c.strokeStyle = shade(o.feather, -.3); c.lineWidth = .5; c.stroke(); }
   const foot = o.foot || 'hoof';
-  if (foot === 'hoof') P(c, g => { g.moveTo(fx - w * .6, fy - 3.2); g.lineTo(fx + w * .6, fy - 3.2); g.lineTo(fx + w * .9, fy); g.lineTo(fx - w * .9, fy); g.closePath(); }, o.hoofc || '#2a2420');
+  if (foot === 'hoof') P(c, g => { g.moveTo(fx - w * .6, fy - 3.2); g.lineTo(fx + w * .6, fy - 3.2); g.quadraticCurveTo(fx + w * 1.05, fy - 1, fx + w * .85, fy); g.lineTo(fx - w * .85, fy); g.quadraticCurveTo(fx - w * 1.05, fy - 1, fx - w * .6, fy - 3.2); g.closePath(); }, o.hoofc || '#2a2420');
   else if (foot === 'paw') P(c, g => ell(c, fx - 1, fy - 1.2, w * .95, w * .6), shade(low, .1));
   else if (foot === 'pad') P(c, g => ell(c, fx - .5, fy - 1.1, w * 1.25, w * .55), shade(low, -.1));
   return fx;
@@ -96,6 +108,9 @@ export function quad(c, f, o) {
   else if (tail.k === 'bushy') P(c, q => { q.moveTo(x1 - 3, ty + 1); q.bezierCurveTo(x1 + 8, ty - 6 + sw, x1 + 20 + sw, ty + 6, x1 + 16 + sw, ty + 14); q.bezierCurveTo(x1 + 10, ty + 18, x1 + 2, ty + 9, x1 - 3, ty + 6); q.closePath(); }, col), tail.tip && P(c, q => { q.moveTo(x1 + 12 + sw, ty + 10); q.bezierCurveTo(x1 + 18 + sw, ty + 6, x1 + 19 + sw, ty + 12, x1 + 15 + sw, ty + 15); q.closePath(); }, tail.tip, { w: .5 });
   else if (tail.k === 'short') P(c, q => ell(c, x1 + 2, ty + 3, tail.len ?? 4, 2.4, .6), tail.col || col);
   else if (tail.k === 'thick') P(c, q => { q.moveTo(x1 - 2, ty); q.bezierCurveTo(x1 + 12, ty - 4 + sw, x1 + 22 + sw, ty + 8, x1 + 14 + sw, ty + 20); q.bezierCurveTo(x1 + 8, ty + 14, x1 + 4, ty + 10, x1 - 2, ty + 7); q.closePath(); }, col);
+  const a = [x0 + 9 + (o.neckBack ?? 0), top + 2], b = [x0 - 1, bot - 5];
+  const neck = () => { P(c, q => neckPath(q, a, b, nx, ny, hd.dp, thN, o.arch ?? 3, o.neckS), o.neckc || col); if (o.neckExtra) o.neckExtra(c, { a, b, nx, ny, x0, top, bot }); };
+  if (o.neckFirst) neck();
   // far legs, then the body
   const farF = leg(c, x0 + 11, bot - 2, Math.PI, true, false, f, o, legc), farH = leg(c, x1 - 12, bot - 3, 0, true, true, f, o, legc);
   P(c, q => {
@@ -104,13 +119,20 @@ export function quad(c, f, o) {
     q.bezierCurveTo(bx + L * .1, bot + (o.belly ?? 1) - tuck, bx - L * .2, bot + ch * .3 + (o.belly ?? 1), x0 + 2, bot - 1);
     q.bezierCurveTo(x0 - ch, bot - D * .3, x0 - ch, top + D * .3, x0 + 4, top + 2); q.closePath();
   }, col);
-  if (o.humps) for (const hp of o.humps) P(c, q => { const lean = hp.lean || 0; q.moveTo(hp.x - hp.w, top + 4); q.bezierCurveTo(hp.x - hp.w * .9, top - hp.h * .5, hp.x - hp.w * .4 + lean, top - hp.h, hp.x + lean, top - hp.h); q.bezierCurveTo(hp.x + hp.w * .6 + lean, top - hp.h, hp.x + hp.w * .95, top - hp.h * .3, hp.x + hp.w, top + 4); q.closePath(); }, o.humpc || col);
+  if (o.humps) for (const hp of o.humps) {                       // fill the hump, then outline only its curve so no ledge shows where it joins the back
+    const lean = hp.lean || 0, path = q => { q.moveTo(hp.x - hp.w, top + 5); q.bezierCurveTo(hp.x - hp.w * .9, top - hp.h * .5, hp.x - hp.w * .4 + lean, top - hp.h, hp.x + lean, top - hp.h); q.bezierCurveTo(hp.x + hp.w * .6 + lean, top - hp.h, hp.x + hp.w * .95, top - hp.h * .3, hp.x + hp.w, top + 5); };
+    c.beginPath(); path(c); c.closePath(); c.fillStyle = o.humpc || col; c.fill(); c.beginPath(); path(c); c.strokeStyle = shade(o.humpc || col, -.34); c.lineWidth = .8; c.lineJoin = 'round'; c.stroke();
+  }
   if (o.shoulder) P(c, q => ell(c, x0 + 7, by - 1, o.shoulder[0], o.shoulder[1]), shade(col, .06), { w: .4 });
   // neck, mane behind the head (lion), head
-  const a = [x0 + 9 + (o.neckBack ?? 0), top + 2], b = [x0 - 1, bot - 5];
-  if (o.mane === 'lion') { const r = rng(5), R = o.maneR ?? 15, mcx = nx - 1, mcy = ny + hd.dp * .5 + 3; P(c, q => { const n = 20; for (let i = 0; i <= n; i++) { const ang = i / n * T, k = (i % 2 ? 1 : .8) * (.94 + r() * .12); q[i ? 'lineTo' : 'moveTo'](mcx + Math.cos(ang) * R * k * 1.28, mcy + Math.sin(ang) * R * k * 1.02); } q.closePath(); }, o.maneC, { w: 1 }); P(c, q => { const n = 14; for (let i = 0; i <= n; i++) { const ang = i / n * T, k = (i % 2 ? 1 : .86); q[i ? 'lineTo' : 'moveTo'](mcx - 2 + Math.cos(ang) * R * .72 * k, mcy + 1 + Math.sin(ang) * R * .7 * k); } q.closePath(); }, shade(o.maneC, .2), { w: .5 }); if (o.maneBelly) P(c, q => { q.moveTo(x0 + 2, bot - 2); q.bezierCurveTo(x0 + 8, bot + 7, bx - 8, bot + 6, bx - 12, bot - 1); q.closePath(); }, o.maneC); }
-  P(c, q => neckPath(q, a, b, nx, ny, hd.dp, thN, o.arch ?? 3), o.neckc || col);
-  if (o.neckExtra) o.neckExtra(c, { a, b, nx, ny, x0, top, bot });
+  if (o.mane === 'lion') {
+    const R = o.maneR ?? 14, mcx = nx + 2, mcy = ny + hd.dp * .5 + 2;
+    if (o.maneBelly) P(c, q => smoothBlob(q, lobes(x0 + 7, bot - 4, 11, 7, 10, .14, 4)), shade(o.maneC, -.08), { w: .8 });
+    P(c, q => smoothBlob(q, lobes(mcx, mcy, R * 1.22, R, 14, .13, 5)), shade(o.maneC, -.1), { w: .9 });
+    P(c, q => smoothBlob(q, lobes(mcx + 1.5, mcy + 1, R * .98, R * .8, 12, .1, 6)), o.maneC, { w: .5 });
+    P(c, q => smoothBlob(q, lobes(mcx + 3, mcy + 1.5, R * .62, R * .55, 10, .1, 7)), shade(o.maneC, .16), { w: .4 });
+  }
+  if (!o.neckFirst) neck();
   c.save(); c.translate(nx, ny); c.rotate(hd.pitch || 0);
   if (o.earBack) ear(c, o.ear.t, o.ear.s, o.ear.col || shade(col, -.12), o.ear.inner, o.ear.dark);
   headShape(c, { ...hd, col: o.headc || col }); c.restore();
@@ -128,7 +150,8 @@ export function quad(c, f, o) {
   const ex = -hd.len * (hd.ex ?? .4), ey = (hd.drop || 0) * .2 + hd.dp * (hd.ey ?? .42);
   if (o.marks) o.marks(c, hd, ex, ey);
   eye(c, ex, ey, o.eyeR ?? 1.5, o.eyec || '#1a1410', o.eyeGlow);
-  dot(c, -hd.len + (hd.k === 'cat' ? hd.len * .12 : .8), (hd.drop || 0) + (hd.k === 'cat' ? hd.dp * .78 : hd.dm * .35), o.noseR ?? 1.2, o.nosec || '#2a1a16');
+  if (hd.k === 'cat') { const nxp = -hd.len * .99, nyp = hd.dp * .62; P(c, q => poly(q, [[nxp - 1.5, nyp - 1.1], [nxp + 1.7, nyp - 1.4], [nxp + .1, nyp + 1.5]]), o.nosec || '#c0807a', { w: .3 }); c.strokeStyle = '#3a2418'; c.lineWidth = .6; c.beginPath(); c.moveTo(nxp + .1, nyp + 1.5); c.lineTo(nxp + .4, nyp + 3); c.quadraticCurveTo(nxp + 2.8, nyp + 4.3, nxp + 5.4, nyp + 3.2); c.stroke(); for (const [dx, dy] of [[2.6, 1.1], [4.2, 2.2], [1.4, 2.4]]) dot(c, nxp + dx + 1, nyp + dy, .35, 'rgba(30,20,12,.5)'); }
+  else dot(c, -hd.len + .8, (hd.drop || 0) + hd.dm * .35, o.noseR ?? 1.2, o.nosec || '#2a1a16');
   if (o.headExtra) { c.save(); if (o.hornsUp) c.rotate(-(hd.pitch || 0) + (o.hornTilt || 0)); o.headExtra(c, hd); c.restore(); }
   c.restore();
   if (o.decor) o.decor(c, { ...g, nx, ny, hd, ph, f, G, tailX: x1, tailY: ty, a, b });
@@ -150,15 +173,17 @@ const blaze = w => (c, h) => { c.fillStyle = '#f6f0e4'; c.beginPath(); c.moveTo(
 const bald = (c, h) => { c.fillStyle = '#f6f0e4'; c.beginPath(); c.moveTo(-h.len * .05, -2); c.lineTo(3, h.dp * .9); c.lineTo(-h.len * 1.05, (h.drop || 0) + h.dm * 1.1); c.lineTo(-h.len, (h.drop || 0) - 1); c.closePath(); c.fill(); };
 const star = (c, h, ex, ey) => dot(c, ex + 3.2, ey - 2.2, 1.1, '#f6f0e4');
 const camelLip = (c, h) => { P(c, g => ell(c, -h.len + 1.5, (h.drop || 0) + h.dm + 1.6, 3.2, 2.2, .3), '#a07a58', { w: .5 }); dot(c, -h.len + 1, (h.drop || 0) + 1.3, 1.1, '#3a2418'); c.strokeStyle = '#3a2418'; c.lineWidth = .6; c.beginPath(); c.moveTo(-h.len, (h.drop || 0) + h.dm * .6); c.lineTo(-h.len + 6, (h.drop || 0) + h.dm * .7); c.stroke(); };
-const shaggy = (c, x1, y1, x2, y2, col, n, sz) => { c.fillStyle = col; for (let i = 0; i < n; i++) { const t = i / (n - 1), x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t; c.beginPath(); c.moveTo(x - sz * .6, y); c.lineTo(x + sz * .2, y + sz * (1.2 + (i % 2) * .6)); c.lineTo(x + sz * .8, y - .3); c.closePath(); c.fill(); } };
+const camelFace = (c, h, ex, ey) => { c.strokeStyle = '#2a1a10'; c.lineWidth = .7; c.lineCap = 'round'; for (const k of [-.4, .4]) { c.beginPath(); c.moveTo(ex + .6, ey - 1.2); c.lineTo(ex + 1.6 + k, ey - 2.4 + k * .6); c.stroke(); }
+  };
+const shaggy = (c, x1, y1, x2, y2, col, n, sz) => { c.fillStyle = col; for (let i = 0; i < n; i++) { const t = i / (n - 1), x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t; c.beginPath(); c.moveTo(x - sz * .6, y); c.lineTo(x + sz * .2, y + sz * (1.2 + (i % 2) * .6)); c.lineTo(x + sz * .8, y - .3); c.closePath(); c.fill(); c.lineJoin = 'round'; c.strokeStyle = col; c.lineWidth = .8; c.stroke(); } };
 const HORSE = {
-  dromedary: H({ c: '#d0a36a', L: 38, D: 21, legH: 29, legW: 3.8, chest: 2, rump: 1.5, nx: -16, ny: -25, neckTh: 10, arch: 6, tuck: 1, bx: 57, hock: 3, knee: -1.5, foot: 'pad', hoofc: '#9a7448', thigh: 1.2, humps: [{ x: 55, w: 10, h: 17, lean: 2 }], humpc: '#c89a5e', tail: { k: 'tuft', len: 13, col: '#7a5230' }, ear: { t: 'round', s: 1 }, mane: '#a87a46', eyeR: 1.7,
-    head: { len: 14, dp: 8.4, dm: 6, pitch: -.28, cv: -.2, jaw: 3, muz: '#dcb88a' }, pats: [{ k: 'belly', col: '#e8cf9e' }], headExtra: camelLip,
-    decor: (c, g) => { c.fillStyle = '#8a6030'; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(54 - 5 + i * 3, g.top - 9 + i % 2); c.lineTo(54 - 4 + i * 3, g.top - 14 - i % 2 * 2); c.lineTo(54 - 2 + i * 3, g.top - 9); c.fill(); } }, bounce: 2, stride: 1.1 }),
-  bactrian: H({ c: '#7a5636', L: 36, D: 23, legH: 23, legW: 4.8, chest: 4, rump: 2.5, nx: -13, ny: -22, neckTh: 11, arch: 7, bx: 56, hock: 3, knee: -1, foot: 'pad', hoofc: '#4a3624', humps: [{ x: 47, w: 7, h: 12, lean: -1 }, { x: 63, w: 7, h: 11, lean: 1.5 }], humpc: '#6a482a', tail: { k: 'tuft', len: 14, col: '#4a3020' }, ear: { t: 'round', s: .9 }, mane: '#3e2a1a', eyeR: 1.6,
-    head: { len: 13, dp: 8.4, dm: 6.2, pitch: -.3, cv: -.2, jaw: 2.8, muz: '#a07c58' }, headExtra: camelLip, bounce: 1,
-    neckExtra: (c, n) => { shaggy(c, n.nx + 3, n.ny + 9, n.b[0] + 1, n.b[1] - 1, '#4e3622', 6, 3.4); },
-    decor: (c, g) => { shaggy(c, g.x0 + 1, g.bot - 2, g.x1 - 10, g.bot - 1, '#3e2a1a', 7, 4); shaggy(c, g.x0 + 2, g.bot + 1, g.x0 + 3, g.bot + 12, '#3e2a1a', 4, 3.4); for (const hx of [46, 62]) shaggy(c, hx - 5, g.top - 8, hx + 4, g.top - 8, '#3e2a1a', 4, 3); } }),
+  dromedary: H({ c: '#d0a36a', L: 37, D: 19, legH: 31, legW: 3.4, thigh: 1.15, knob: 2.1, chest: 1.5, rump: 1.2, nx: -13, ny: -30, neckTh: 8, tuck: 2.4, bx: 58, hock: 3.4, knee: -1.2, neckS: true, foot: 'pad', hoofc: '#9a7448', humps: [{ x: 56, w: 9.5, h: 15, lean: 3 }], humpc: '#c89a5e', tail: { k: 'tuft', len: 12, col: '#7a5230' }, ear: { t: 'round', s: .75 }, mane: null, eyeR: 1.5, eyec: '#2a1a10',
+    head: { len: 12.5, dp: 6.4, dm: 5, pitch: -.12, cv: -.5, jaw: 2.4, muz: '#dcb88a' }, pats: [{ k: 'belly', col: '#e8cf9e', ry: .2, dy: 1 }], headExtra: camelLip, marks: camelFace,
+    decor: (c, g) => P(c, q => ell(c, g.x0 + 3.5, g.bot + 1.5, 3.4, 2.2), '#a07a52', { w: .4 }), bounce: 1.8, stride: 1.05 }),
+  bactrian: H({ c: '#7a5636', L: 37, D: 21, legH: 25, legW: 4.1, thigh: 1.15, knob: 2.4, chest: 3, rump: 2, nx: -12, ny: -25, neckTh: 9, tuck: 1.2, bx: 57, hock: 3, knee: -1, neckS: true, foot: 'pad', hoofc: '#4a3624', humps: [{ x: 49, w: 6.5, h: 12, lean: -1.5 }, { x: 64, w: 6.5, h: 11, lean: 2 }], humpc: '#6a482a', tail: { k: 'tuft', len: 13, col: '#4a3020' }, ear: { t: 'round', s: .7 }, mane: null, eyeR: 1.5, eyec: '#2a1a10',
+    head: { len: 12, dp: 6.8, dm: 5.4, pitch: -.14, cv: -.4, jaw: 2.4, muz: '#a07c58' }, headExtra: camelLip, marks: camelFace, bounce: 1,
+    neckExtra: (c, n) => { shaggy(c, n.nx + 5, n.ny + 10, n.b[0] + 2, n.b[1] - 2, '#4e3622', 6, 3.2); },
+    decor: (c, g) => { shaggy(c, g.x0 + 2, g.bot - 2, g.x1 - 10, g.bot - 1, '#3e2a1a', 7, 3.6); shaggy(c, g.x0 + 3, g.bot + 1, g.x0 + 3, g.bot + 11, '#3e2a1a', 4, 3); for (const hx of [49, 64]) shaggy(c, hx - 4, g.top - 7, hx + 3, g.top - 7, '#3e2a1a', 4, 2.8); } }),
   przewalski: H({ c: '#cfa468', L: 33, D: 21, legH: 24, legW: 4.7, chest: 3.5, rump: 2.5, nx: -6, ny: -12, neckTh: 13, arch: 2, mane: '#2a2018', maneStyle: 'spiky', tail: { k: 'horse', len: 17, col: '#2a2018' }, legc: '#8a6a44', sock: '#3a2a1e', ear: { t: 'leaf', s: .9 },
     head: { len: 16, dp: 8.2, dm: 6.6, pitch: -.72, cv: .6, jaw: 2, muz: '#eddcb8' }, pats: [{ k: 'belly', col: '#ecd9b2' }, { k: 'dorsal', col: '#3a2a1e', lw: 1.8 }, { k: 'bars', col: '#3a2a1e' }, { k: 'shoulder', col: '#a87a46' }] }),
   mongolian: H({ c: '#8a5a38', L: 31, D: 20, legH: 23, legW: 4.4, chest: 3, rump: 2.5, nx: -6, ny: -11, neckTh: 12, arch: 2.5, mane: '#26180f', maneTh: 7, maneFlow: 7, forelock: 5, tail: { k: 'horse', len: 21, col: '#26180f' }, ear: { t: 'leaf', s: .9 },
@@ -169,8 +194,8 @@ const HORSE = {
     head: { len: 15.5, dp: 7.6, dm: 5, pitch: -.78, cv: 1.6, jaw: 1.6 }, marks: star, pats: [{ k: 'dapples', col: '#26252c', n: 14 }] }),
   lipizzaner: H({ c: '#f0ede4', L: 33, D: 21, legH: 26, legW: 4.3, chest: 4.5, rump: 3.6, nx: -5, ny: -19, neckTh: 13, arch: 9, mane: '#e2dccd', maneTh: 7, maneFlow: 6, forelock: 3, tail: { k: 'horse', len: 22, col: '#e2dccd' }, legc: '#e2ded2', hoofc: '#8a7e70', sag: 2, eyec: '#2a2018',
     head: { len: 14.5, dp: 7.6, dm: 4.8, pitch: -.85, cv: 2, jaw: 1.2, muz: '#d8cfc2' }, pats: [{ k: 'flecks', col: '#bdb6a6', n: 70 }, { k: 'dapples', col: '#dcd6c8', n: 18 }, { k: 'belly', col: '#e3ddd0' }] }),
-  shire: H({ c: '#6e4026', L: 41, D: 26, legH: 25, legW: 6.6, hindW: 1.12, chest: 5.5, rump: 5, nx: -6, ny: -13, neckTh: 15, arch: 3.5, stride: .8, bounce: .9, mane: '#1c120c', maneTh: 7.5, maneFlow: 6, tail: { k: 'horse', len: 22, col: '#1c120c' }, feather: '#f4f0e4', sock: '#f4f0e4', hoofc: '#2a2420', hock: 4,
-    head: { len: 19, dp: 9.6, dm: 7, pitch: -.72, cv: 2.6, jaw: 2.4 }, pats: [{ k: 'belly', col: '#7e4e30' }], pats2: [blaze(4.5)], eyeR: 1.7 }),
+  shire: H({ c: '#6e4026', L: 37, D: 23, legH: 24, legW: 5.4, hindW: 1.1, chest: 4.5, rump: 4, nx: -6, ny: -13, neckTh: 13, arch: 3.5, stride: .85, bounce: .9, mane: '#1c120c', maneTh: 6.5, maneFlow: 5, tail: { k: 'horse', len: 20, col: '#1c120c' }, feather: '#f4f0e4', sock: '#f4f0e4', hoofc: '#2a2420', hock: 3.6,
+    head: { len: 17, dp: 8.6, dm: 6.2, pitch: -.72, cv: 2.2, jaw: 2 }, pats: [{ k: 'belly', col: '#7e4e30' }], pats2: [blaze(4)], eyeR: 1.6 }),
   criollo: H({ c: '#a8542a', L: 33, D: 20, legH: 26, legW: 4.4, chest: 3.5, rump: 3, nx: -6, ny: -15, neckTh: 10.5, arch: 4, mane: '#3a2014', tail: { k: 'horse', len: 21, col: '#3a2014' }, head: { len: 16, dp: 7.8, dm: 5.4, pitch: -.78, cv: 1, jaw: 1.5 },
     pats: [{ k: 'patches', col: '#f3ece0', seed: 8, blobs: [[.5, 1, 13, 6.5], [.15, .8, 6, 4.5], [.9, .9, 6, 5], [.75, .35, 4, 3]] }, { k: 'socks', col: '#f3ece0', which: [0, 1, 1, 0], h: 6 }], pats2: [bald] }),
   paso_fino: H({ c: '#e4b25e', L: 33, D: 17, legH: 29, legW: 3.6, chest: 2.6, rump: 2.4, nx: -7, ny: -17, neckTh: 8.8, arch: 6, mane: '#f7edd2', maneTh: 5, maneFlow: 10, forelock: 4, tail: { k: 'horse', len: 25, col: '#f7edd2' }, sock: '#f7f0e0', hoofc: '#6a5a48',
@@ -182,25 +207,33 @@ const HORSE = {
 };
 
 // ---------- wild cats: each one its own build ----------
+PAT.lattice = (c, g, o) => { const rows = o.rows || 3, cols = o.cols || 7, r = rng(o.seed || 3); c.lineCap = 'round';
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const x = g.x0 + 3 + (i + (j % 2 ? .5 : 0)) * (g.x1 - g.x0 - 4) / cols + (r() - .5), y = g.top + 2 + j * ((g.bot - g.top - 2) / rows) + (r() - .5), s = (o.r || 2.4) * (.92 + r() * .2);
+    if (o.fill) dot(c, x, y, s * .85, o.fill); c.strokeStyle = o.col; c.lineWidth = o.lw || 1.2; const a0 = r() * T; c.beginPath(); c.arc(x, y, s, a0, a0 + T * .82); c.stroke(); }
+  for (let i = 0; i < (o.legs ?? 10); i++) dot(c, g.x0 + 3 + r() * (g.x1 - g.x0 - 6), g.bot + 3 + r() * 12, .9, o.col); };
+const headSpots = col => (c, h) => { for (const [fx, fy] of [[.3, .12], [.46, .16], [.2, .3], [.36, .78], [.2, .82], [.78, .62], [.74, .76], [.55, .55]]) dot(c, -h.len * fx, h.dp * fy, .75, col); };
 PAT.flank = (c, g, o) => { c.strokeStyle = o.col; c.lineWidth = o.lw || 2; c.lineCap = 'round'; c.beginPath(); c.moveTo(g.x0 + 8, g.top + (g.bot - g.top) * .62); c.lineTo(g.x1 - 3, g.top + (g.bot - g.top) * .5); c.stroke(); };
-const C = o => ({ farEar: 3.2, L: 32, D: 15, legH: 15, legW: 4.2, foot: 'paw', chest: 3, rump: 2, nx: -9, ny: -4, neckTh: 10, arch: 1, sag: 1, belly: 0, bounce: 1.8, hock: 3, thigh: 1.2, ear: { t: 'round', s: 1 }, tail: { k: 'long', len: 24, w: 3.4 }, eyeR: 1.4, ...o, head: { k: 'cat', len: 13, dp: 12, dm: 7, pitch: 0, ...(o.head || {}) } });
+const C = o => ({ neckFirst: true, farEar: 3.2, L: 32, D: 15, legH: 15, legW: 4.2, foot: 'paw', chest: 3, rump: 2, nx: -9, ny: -4, neckTh: 10, arch: 1, sag: 1, belly: 0, bounce: 1.8, hock: 3, thigh: 1.2, ear: { t: 'round', s: 1 }, tail: { k: 'long', len: 24, w: 3.4 }, eyeR: 1.4, ...o, head: { k: 'cat', len: 13, dp: 12, dm: 7, pitch: 0, ...(o.head || {}) } });
 const tears = (c, h, ex, ey) => { c.strokeStyle = '#1e160e'; c.lineWidth = 1.2; c.lineCap = 'round'; c.beginPath(); c.moveTo(ex - .5, ey + 1); c.quadraticCurveTo(ex - 3, ey + 4, ex - 2.6, ey + 6.4); c.stroke(); };
 const cheek = (c, h, ex, ey) => { c.strokeStyle = '#4a2c14'; c.lineWidth = 1; c.lineCap = 'round'; for (const k of [0, 1]) { c.beginPath(); c.moveTo(ex + 1, ey + 1 + k * 2.4); c.lineTo(ex - 5, ey + 3 + k * 2.6); c.stroke(); } c.strokeStyle = '#f2e8d0'; c.beginPath(); c.moveTo(ex - 1.2, ey - 2.4); c.lineTo(ex + 2.4, ey - 3.6); c.stroke(); };
-const mantle = (c, g) => { c.fillStyle = '#8a98a4'; for (let i = 0; i < 9; i++) { const x = g.x0 + 5 + i * 2.8; c.beginPath(); c.moveTo(x - 1.5, g.top + 2); c.lineTo(x + .5, g.top - 4 - (i % 3)); c.lineTo(x + 2.2, g.top + 2); c.closePath(); c.fill(); } };
-const cheekFur = (c, h) => { c.fillStyle = '#f4ead2'; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-h.len * .3, h.dp * .62 + i * 1.6); c.lineTo(-h.len * .3 + 4.5, h.dp * .78 + i * 2.1); c.lineTo(-h.len * .06, h.dp * .56 + i * 2); c.closePath(); c.fill(); } };
+const soft = c => { c.lineJoin = 'round'; c.strokeStyle = c.fillStyle; c.lineWidth = .7; c.stroke(); };
+const mantle = (c, g) => { c.fillStyle = '#8a98a4'; for (let i = 0; i < 9; i++) { const x = g.x0 + 5 + i * 2.8; c.beginPath(); c.moveTo(x - 1.5, g.top + 2); c.lineTo(x + .5, g.top - 4 - (i % 3)); c.lineTo(x + 2.2, g.top + 2); c.closePath(); c.fill(); soft(c); } };
+const cheekFur = (c, h) => { c.fillStyle = '#f4ead2'; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-h.len * .3, h.dp * .62 + i * 1.6); c.lineTo(-h.len * .3 + 4.5, h.dp * .78 + i * 2.1); c.lineTo(-h.len * .06, h.dp * .56 + i * 2); c.closePath(); c.fill(); soft(c); } };
 const CAT = {
   cat_cheetah: C({ c: '#e6bd6e', L: 36, D: 14, legH: 24, legW: 3.3, tuck: 3, chest: 4, rump: 1.5, nx: -11, ny: -3, neckTh: 7, sag: 3, head: { len: 11, dp: 9.5, dm: 5 }, ear: { t: 'round', s: .8, col: '#2a2016' }, tail: { k: 'long', len: 32, w: 3, rings: '#2a2016', tip: '#f6f0e0', up: .55 }, marks: tears, stride: 1.4,
     pats: [{ k: 'belly', col: '#f6e8c8' }, { k: 'spots', col: '#2a2016', n: 60, r: 1.2, legs: 10 }] }),
   cat_cheetah_teen: C({ c: '#ecc47a', L: 28, D: 12.5, legH: 19, legW: 3.1, tuck: 2, chest: 3.4, nx: -9, ny: -3, neckTh: 6.5, sag: 2.4, head: { len: 10.5, dp: 9.5, dm: 5 }, ear: { t: 'round', s: .9, col: '#2a2016' }, tail: { k: 'long', len: 26, w: 3, rings: '#2a2016', tip: '#f6f0e0', up: .5 }, marks: tears, decor: mantle, stride: 1.3,
     pats: [{ k: 'belly', col: '#f8ecd0' }, { k: 'spots', col: '#2e2418', n: 40, r: 1.1, legs: 6 }] }),
-  cat_lion_male: C({ c: '#c8964e', L: 41, D: 22, legH: 21, legW: 6, chest: 5, rump: 2.5, nx: -9, ny: -6, neckTh: 14, muscle: .8, head: { len: 13, dp: 12.5, dm: 8.4, muz: '#e8cf9a' }, mane: 'lion', maneC: '#6a3a1a', maneR: 19, maneBelly: 1, tail: { k: 'tuft', len: 28, col: '#3a2210' }, bounce: 1, stride: .85,
-    marks: (c, h, ex, ey) => { c.strokeStyle = '#4a2c12'; c.lineWidth = 1; c.beginPath(); c.moveTo(-h.len * .5, 1); c.lineTo(-h.len * .78, h.dp * .5); c.stroke(); }, pats: [{ k: 'belly', col: '#dcba7c' }] }),
-  cat_lion_female: C({ c: '#d6aa64', L: 38, D: 17, legH: 21, legW: 4.5, chest: 3.5, nx: -10, ny: -4, neckTh: 10, head: { len: 13.5, dp: 11, dm: 7.6, muz: '#ecd8aa' }, tail: { k: 'tuft', len: 25, col: '#4a2c14' }, ear: { t: 'round', s: 1.1 }, stride: 1.2,
-    marks: (c, h, ex, ey) => { c.strokeStyle = '#7a5630'; c.lineWidth = .9; c.beginPath(); c.moveTo(ex - 1, ey + 2); c.lineTo(ex - 5, ey + 4); c.stroke(); }, pats: [{ k: 'belly', col: '#ecd8aa' }] }),
-  cat_leopard: C({ c: '#d9a84e', L: 38, D: 17.5, legH: 15, legW: 5, chest: 3.5, rump: 2.5, nx: -10, ny: -4, neckTh: 11, sag: 2, head: { len: 12.5, dp: 12, dm: 7.6, muz: '#efdcae' }, tail: { k: 'long', len: 34, w: 4, rings: '#2a1c10', tip: '#2a1c10', up: .35 }, stride: .95,
-    pats: [{ k: 'belly', col: '#f0dcae' }, { k: 'rosettes', col: '#2e2012', fill: '#a87a30', n: 30, r: 2.4 }] }),
-  cat_leopard_teen: C({ c: '#dcb060', L: 29, D: 14.5, legH: 13, legW: 4.3, chest: 3, nx: -8, ny: -3, neckTh: 9, head: { len: 12.5, dp: 12.5, dm: 7.6, muz: '#f2e0b4' }, tail: { k: 'long', len: 26, w: 3.6, rings: '#2a1c10', tip: '#2a1c10', up: .45 },
-    pats: [{ k: 'belly', col: '#f2e0b4' }, { k: 'rosettes', col: '#2e2012', fill: '#a87a30', n: 20, r: 2 }] }),
+  cat_lion_male: C({ c: '#c9984f', L: 41, D: 21, legH: 23, legW: 5.2, chest: 5, rump: 1.2, nx: -7, ny: -5, neckTh: 13, sag: 2, rumpDrop: 4, belly: 1.4, muscle: .7, head: { len: 13.5, dp: 12, dm: 8.2, muz: '#ead3a0' }, ear: { t: 'round', s: .9, col: '#8a5a2a' }, mane: 'lion', maneC: '#5e3216', maneR: 14.5, maneBelly: 1, tail: { k: 'tuft', len: 27, col: '#2e1a0c' }, bounce: 1, stride: .85, eyec: '#3a2410',
+    marks: (c, h, ex, ey) => { c.strokeStyle = '#6a4220'; c.lineWidth = .8; c.lineCap = 'round'; c.beginPath(); c.moveTo(ex - 3, ey - 1); c.lineTo(ex - 5.5, ey - 2.4); c.moveTo(ex + 3, ey - 3.2); c.lineTo(ex + .2, ey - 4.4); c.stroke(); }, pats: [{ k: 'belly', col: '#dcba7c', ry: .2, dy: 1 }] }),
+  cat_lion_female: C({ c: '#d7ac68', L: 38, D: 16.5, legH: 22, legW: 4.2, chest: 3.6, rump: 1.6, nx: -9, ny: -6, neckTh: 9.5, sag: 1.4, head: { len: 13.5, dp: 10.6, dm: 7.2, muz: '#efdcb2' }, tail: { k: 'tuft', len: 28, col: '#3e2410' }, ear: { t: 'round', s: 1, col: '#c89a58' }, stride: 1.2, bounce: 1.4, eyec: '#3a2410',
+    marks: (c, h, ex, ey) => { c.strokeStyle = '#7a5630'; c.lineWidth = .8; c.lineCap = 'round'; c.beginPath(); c.moveTo(ex - 2, ey + 1.6); c.lineTo(ex - 5.4, ey + 3.2); c.stroke(); }, pats: [{ k: 'belly', col: '#efdcb2', ry: .2, dy: 1 }] }),
+  cat_leopard: C({ c: '#dcaa50', L: 37, D: 17, legH: 15, legW: 4.8, thigh: 1.2, chest: 3.4, rump: 2, nx: -9, ny: -3, neckTh: 11, sag: 2.4, head: { len: 12.5, dp: 12, dm: 7.4, muz: '#f2e2b6' }, ear: { t: 'round', s: .9, col: '#2a1c10' }, tail: { k: 'long', len: 34, w: 3.8, rings: '#2a1c10', tip: '#2a1c10', up: .35 }, stride: .95,
+    pats2: [headSpots('#2a1c10')], pats: [{ k: 'belly', col: '#f2e2b6' }, { k: 'lattice', col: '#3a2514', fill: '#c28a36', rows: 3, cols: 5, r: 1.9, lw: 1 }] }),
+  cat_leopard_teen: C({ c: '#e0b462', L: 28, D: 14, legH: 12, legW: 4, chest: 2.8, nx: -8, ny: -3, neckTh: 8.6, head: { len: 12, dp: 12.4, dm: 7.2, muz: '#f4e6bc' }, ear: { t: 'round', s: 1, col: '#2a1c10' }, tail: { k: 'long', len: 25, w: 3.3, rings: '#2a1c10', tip: '#2a1c10', up: .45 },
+    pats2: [headSpots('#2a1c10')], pats: [{ k: 'belly', col: '#f4e6bc' }, { k: 'lattice', col: '#3a2514', fill: '#c8923e', rows: 2, cols: 4, r: 1.8, lw: 1, legs: 7 }] }),
+  cat_panther: C({ c: '#1f1d27', L: 37, D: 17, legH: 15, legW: 4.8, thigh: 1.2, chest: 3.4, rump: 2, nx: -9, ny: -3, neckTh: 11, sag: 2.4, head: { len: 12.5, dp: 12, dm: 7.4, muz: '#2d2b38' }, ear: { t: 'round', s: .9, col: '#17151d' }, eyec: '#e8f070', eyeGlow: '#c8e850', eyeR: 1.7, nosec: '#4a3a44', tail: { k: 'long', len: 35, w: 3.9, up: .35 }, stride: .95,
+    pats: [{ k: 'belly', col: '#2b2935' }, { k: 'lattice', col: '#34323f', rows: 3, cols: 5, r: 1.9, lw: 1, legs: 6 }] }),
   cat_serval: C({ c: '#dcae5a', L: 30, D: 12, legH: 27, legW: 3.1, tuck: 2, chest: 2.5, rump: 1.5, nx: -9, ny: -12, neckTh: 6, arch: 1.5, head: { len: 9.5, dp: 8.5, dm: 4.6 }, ear: { t: 'big', s: 1.25, col: '#d4a450', inner: '#3a2a1c' }, tail: { k: 'long', len: 14, w: 3, rings: '#241a10', tip: '#241a10', up: .25 }, stride: 1.3, bounce: 2.2,
     pats: [{ k: 'belly', col: '#f8f0dc' }, { k: 'spots', col: '#241a10', n: 30, r: 1.8, legs: 8 }, { k: 'stripes', col: '#241a10', n: 3, lw: 1.3 }], marks: tears }),
   cat_serval_teen: C({ c: '#dfb464', L: 23, D: 10.5, legH: 21, legW: 2.9, tuck: 1.4, nx: -8, ny: -10, neckTh: 5.6, head: { len: 9.5, dp: 9, dm: 4.8 }, ear: { t: 'big', s: 1.35, col: '#d8aa58', inner: '#3a2a1c' }, tail: { k: 'long', len: 12, w: 2.8, rings: '#241a10', tip: '#241a10', up: .25 }, stride: 1.2, bounce: 2,
@@ -234,7 +267,7 @@ const HUNT = {
 };
 
 // ---------- Gobi mobs built on the quadruped frame ----------
-const fur = (c, x1, y1, x2, y2, col, n, sz, dir = 1) => { c.fillStyle = col; for (let i = 0; i < n; i++) { const t = i / (n - 1), x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t; c.beginPath(); c.moveTo(x - sz * .7, y); c.lineTo(x + sz * .1, y + dir * sz * (1.3 + (i % 3) * .35)); c.lineTo(x + sz * .8, y); c.closePath(); c.fill(); } };
+const fur = (c, x1, y1, x2, y2, col, n, sz, dir = 1) => { c.fillStyle = col; for (let i = 0; i < n; i++) { const t = i / (n - 1), x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t; c.beginPath(); c.moveTo(x - sz * .7, y); c.lineTo(x + sz * .1, y + dir * sz * (1.3 + (i % 3) * .35)); c.lineTo(x + sz * .8, y); c.closePath(); c.fill(); c.lineJoin = 'round'; c.strokeStyle = col; c.lineWidth = .8; c.stroke(); } };
 const spiral = (c, s, dir) => { c.lineCap = 'round'; for (const [w, col] of [[5.6 * s + 1, '#3a2c20'], [5.6 * s, '#cdb88a']]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(-1, -1); c.bezierCurveTo(-5 * s, -9 * s, 4 * s, -15 * s, 10 * s, -9 * s); c.bezierCurveTo(14 * s, -4 * s, 9 * s, 3 * s, 5 * s, 0); c.stroke(); } c.strokeStyle = '#7a6444'; c.lineWidth = .8; for (const [x, y] of [[-2, -6], [2, -11], [8, -12], [11, -6], [9, -1]]) { c.beginPath(); c.moveTo(x * s - 1.4, y * s + 1); c.lineTo(x * s + 1.4, y * s - 1); c.stroke(); } };
 const smoke = (c, x, y, r, a) => { c.save(); c.globalAlpha = a; c.fillStyle = '#6a4a9a'; c.beginPath(); c.ellipse(x, y, r, r * .7, 0, 0, T); c.fill(); c.restore(); };
 const MOBQ = {
@@ -275,7 +308,7 @@ function wraith(c, f) {
   const ph = f.ph, act = f.a === 'action', hv = Math.sin(ph * T) * 2.2 + (f.a === 'walk' ? Math.sin(ph * T * 2) : 0), o = act ? -Math.sin(ph * Math.PI) * 7 : 0;
   c.save(); c.translate(0, hv);
   for (let k = 0; k < 3; k++) { c.strokeStyle = '#ecdcae'; c.globalAlpha = .55 - k * .12; c.lineWidth = 1.4; c.beginPath(); c.ellipse(46, 84 - hv + k * 1.5, 22 - k * 3, 4 - k * .5, 0, ph * T + k, ph * T + k + 4.2); c.stroke(); } c.globalAlpha = 1;
-  P(c, g => { g.moveTo(40, 32); g.quadraticCurveTo(24, 58, 20, 76); const z = [[26, 70], [32, 80], [38, 70], [44, 82], [50, 71], [56, 81], [62, 70], [68, 79], [74, 76]]; for (const [x, y] of z) g.lineTo(x, y + Math.sin(ph * T + x) * 1.4); g.quadraticCurveTo(70, 56, 56, 32); g.closePath(); }, '#dbc99c');
+  P(c, g => { g.moveTo(40, 32); g.quadraticCurveTo(24, 58, 20, 76); for (let x = 26; x < 74; x += 8) { const d = Math.sin(ph * T + x) * 1.4; g.quadraticCurveTo(x + 3, 86 + d, x + 6, 72 + d * .5); g.quadraticCurveTo(x + 7, 72, x + 8, 73 + d * .3); } g.quadraticCurveTo(70, 56, 56, 32); g.closePath(); }, '#dbc99c');
   for (const [x1, y1, x2, y2] of [[40, 46, 34, 70], [48, 44, 48, 74], [56, 46, 62, 70]]) { c.strokeStyle = '#a8946a'; c.lineWidth = 1; c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo((x1 + x2) / 2 - 2, (y1 + y2) / 2, x2, y2); c.stroke(); }
   P(c, g => { g.moveTo(32, 42); g.lineTo(64, 42); g.lineTo(60, 48); g.lineTo(36, 48); g.closePath(); }, '#7ae0f0', { w: .5 });
   limb(c, [[38, 44], [28 + o, 50], [20 + o, 44 + o * .4]], 4, '#cdb988'); limb(c, [[58, 46], [68, 56], [74, 66]], 4, '#cdb988');
@@ -323,7 +356,7 @@ function stalker(c, f) {
   P(c, g => { g.moveTo(34, 46); g.bezierCurveTo(36, 34, 56, 32, 72, 42); g.bezierCurveTo(70, 54, 60, 62, 48, 60); g.bezierCurveTo(40, 58, 34, 54, 34, 46); g.closePath(); }, '#d0a868');
   P(c, g => ell(c, 50, 54, 14, 6, .15), '#f0e0b8', { w: 0 });
   c.strokeStyle = '#6a4228'; c.lineWidth = 1.5; c.lineCap = 'round'; for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(42 + i * 6, 35 + (i > 3 ? 4 : 0)); c.lineTo(44 + i * 6, 44 + i * .5); c.stroke(); }
-  c.fillStyle = '#b07a42'; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(38 + i * 6, 36 + Math.min(i, 3) * 0); c.lineTo(36 + i * 6 + 2, 28 - (i % 2) * 2); c.lineTo(42 + i * 6, 35); c.closePath(); c.fill(); }
+  c.fillStyle = '#b07a42'; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(38 + i * 6, 36 + Math.min(i, 3) * 0); c.lineTo(36 + i * 6 + 2, 28 - (i % 2) * 2); c.lineTo(42 + i * 6, 35); c.closePath(); c.fill(); c.strokeStyle = '#b07a42'; c.lineWidth = .8; c.stroke(); }
   limb(c, [[40, 50], [32, 56], [26, 54]], 2.6, '#c4985c'); c.strokeStyle = '#f0e8d0'; c.lineWidth = 1.2; for (const k of [-1, 1]) { c.beginPath(); c.moveTo(26, 54); c.lineTo(21, 54 + k * 2.4); c.stroke(); }
   limb(c, [[40, 42], [32, 30], [26, 26]], 5.4, '#d0a868');
   P(c, g => { g.moveTo(32, 24); g.bezierCurveTo(26, 18, 14, 22, 8, 26); g.lineTo(9, 30 + jaw * .3); g.bezierCurveTo(16, 30, 26, 32, 31, 32); g.closePath(); }, '#d4ac6c');
@@ -399,11 +432,11 @@ for (const [id, o] of Object.entries(HUNT)) ART[id] = (c, f) => quad(c, f, o);
 for (const [id, o] of Object.entries(MOBQ)) ART[id] = (c, f) => quad(c, f, o);
 Object.assign(ART, { death_worm: deathWorm, dune_wraith: wraith, saxaul_treant: treant, bone_vulture: vulture, sand_stalker: stalker, horned_viper: (c, f) => viperCoil(c, f, { c: '#cdaa6a', p: '#6a4a26' }), dune_viper: viperSide, sand_jerboa: jerboa, galah_cockatoo: galah, sahara_frog: frog });
 export const hasArt = id => !!ART[id];
-// returns a 192x192 canvas (96 units at 2x) with a cream paper edge; the caller shrinks it
+// returns a 384x384 canvas (96 units at 4x) with a cream paper edge; the caller halves it down to 96 so every edge is smooth
 export function artFrame(id, action, i, n = 4) {
-  const mk = () => { const k = document.createElement('canvas'); k.width = k.height = 192; return k; };
-  const L = mk(), lc = L.getContext('2d'); lc.scale(2, 2); ART[id](lc, { a: action, i, ph: i / n });
-  const S = mk(), sc = S.getContext('2d'); sc.drawImage(L, 0, 0); sc.globalCompositeOperation = 'source-in'; sc.fillStyle = '#fff8e6'; sc.fillRect(0, 0, 192, 192);
-  const out = mk(), oc = out.getContext('2d'); for (let a = 0; a < 8; a++) oc.drawImage(S, Math.cos(a * Math.PI / 4) * 2.6, Math.sin(a * Math.PI / 4) * 2.6); oc.drawImage(L, 0, 0);
+  const W = 384, mk = () => { const k = document.createElement('canvas'); k.width = k.height = W; return k; };
+  const L = mk(), lc = L.getContext('2d'); lc.scale(4, 4); lc.lineJoin = 'round'; lc.lineCap = 'round'; ART[id](lc, { a: action, i, ph: i / n });
+  const S = mk(), sc = S.getContext('2d'); sc.drawImage(L, 0, 0); sc.globalCompositeOperation = 'source-in'; sc.fillStyle = '#fff8e6'; sc.fillRect(0, 0, W, W);
+  const out = mk(), oc = out.getContext('2d'); for (let a = 0; a < 16; a++) oc.drawImage(S, Math.cos(a * Math.PI / 8) * 5.2, Math.sin(a * Math.PI / 8) * 5.2); oc.drawImage(L, 0, 0);
   return out;
 }

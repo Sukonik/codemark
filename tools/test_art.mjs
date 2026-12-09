@@ -5,6 +5,6 @@ import { ART, hasArt } from '../js/desertart.js';
 const S = JSON.parse(fs.readFileSync(new URL('../data/sprites.json', import.meta.url), 'utf8'));
 let n = 0;
 for (const table of [S.animals, S.mobs]) for (const [id, e] of Object.entries(table)) if (e.art) { n++; assert.equal(e.art, id, id + ' draws itself'); assert.ok(hasArt(e.art), 'a drawer for ' + id); assert.ok(e.size > 0 && e.px === 96); }
-assert.equal(n, 44, 'twelve horses, twelve cats, eight hunted animals, twelve mobs');
-assert.ok(Object.keys(ART).length >= 44);
+assert.equal(n, 45, 'twelve horses, thirteen cats, eight hunted animals, twelve mobs');
+assert.ok(Object.keys(ART).length >= 45);
 console.log('desert art ok');

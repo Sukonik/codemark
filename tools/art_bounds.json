@@ -1,0 +1,182 @@
+{
+ "horse_dromedary": {
+  "w": 78.3,
+  "h": 87
+ },
+ "horse_bactrian": {
+  "w": 76.8,
+  "h": 77.3
+ },
+ "horse_przewalski": {
+  "w": 61.8,
+  "h": 65.3
+ },
+ "horse_mongolian": {
+  "w": 58.3,
+  "h": 64
+ },
+ "horse_andalusian": {
+  "w": 61.8,
+  "h": 78
+ },
+ "horse_friesian": {
+  "w": 63.5,
+  "h": 78.8
+ },
+ "horse_lipizzaner": {
+  "w": 58,
+  "h": 78.3
+ },
+ "horse_shire": {
+  "w": 67,
+  "h": 69.5
+ },
+ "horse_criollo": {
+  "w": 60.5,
+  "h": 68.5
+ },
+ "horse_paso_fino": {
+  "w": 61.5,
+  "h": 72.5
+ },
+ "horse_peruvian_paso": {
+  "w": 61,
+  "h": 74.3
+ },
+ "horse_mangalarga": {
+  "w": 66.5,
+  "h": 72
+ },
+ "cat_cheetah": {
+  "w": 78,
+  "h": 57.3
+ },
+ "cat_cheetah_teen": {
+  "w": 67.5,
+  "h": 46
+ },
+ "cat_lion_male": {
+  "w": 76.5,
+  "h": 57.5
+ },
+ "cat_lion_female": {
+  "w": 75.5,
+  "h": 55
+ },
+ "cat_leopard": {
+  "w": 78.5,
+  "h": 48.5
+ },
+ "cat_leopard_teen": {
+  "w": 68,
+  "h": 39.5
+ },
+ "cat_panther": {
+  "w": 76.5,
+  "h": 47.3
+ },
+ "cat_serval": {
+  "w": 68.5,
+  "h": 70.5
+ },
+ "cat_serval_teen": {
+  "w": 60.5,
+  "h": 62
+ },
+ "cat_caracal": {
+  "w": 68.8,
+  "h": 56.8
+ },
+ "cat_caracal_teen": {
+  "w": 60.5,
+  "h": 49
+ },
+ "cat_sand_cat": {
+  "w": 66,
+  "h": 47
+ },
+ "cat_golden_cat": {
+  "w": 74.8,
+  "h": 49.5
+ },
+ "gazelle": {
+  "w": 57.5,
+  "h": 71.8
+ },
+ "fennec_fox": {
+  "w": 62.5,
+  "h": 55.5
+ },
+ "ibex_male": {
+  "w": 61.5,
+  "h": 69.8
+ },
+ "ibex_female": {
+  "w": 57,
+  "h": 56.8
+ },
+ "ibex_kid": {
+  "w": 41,
+  "h": 38.3
+ },
+ "gobi_bear": {
+  "w": 79.5,
+  "h": 63
+ },
+ "snow_leopard": {
+  "w": 75,
+  "h": 48
+ },
+ "argali_ram": {
+  "w": 60.8,
+  "h": 65.8
+ },
+ "saiga_antelope": {
+  "w": 59,
+  "h": 57.5
+ },
+ "shadow_cat": {
+  "w": 69,
+  "h": 52.3
+ },
+ "death_worm": {
+  "w": 93.3,
+  "h": 77.3
+ },
+ "dune_wraith": {
+  "w": 74,
+  "h": 84.8
+ },
+ "saxaul_treant": {
+  "w": 78.8,
+  "h": 91.8
+ },
+ "bone_vulture": {
+  "w": 84.5,
+  "h": 54.5
+ },
+ "sand_stalker": {
+  "w": 87.3,
+  "h": 83
+ },
+ "horned_viper": {
+  "w": 64,
+  "h": 64
+ },
+ "dune_viper": {
+  "w": 86.5,
+  "h": 35.5
+ },
+ "sand_jerboa": {
+  "w": 71.5,
+  "h": 83.8
+ },
+ "galah_cockatoo": {
+  "w": 61.3,
+  "h": 74.5
+ },
+ "sahara_frog": {
+  "w": 71.3,
+  "h": 61.3
+ }
+}

@@ -11492,7 +11492,7 @@
    "face": -1
   },
   "death_worm": {
-   "size": 104,
+   "size": 94,
    "px": 96,
    "face": -1,
    "art": "death_worm"
@@ -11504,61 +11504,61 @@
    "art": "gobi_bear"
   },
   "snow_leopard": {
-   "size": 38,
+   "size": 44,
    "px": 96,
    "face": -1,
    "art": "snow_leopard"
   },
   "saiga_antelope": {
-   "size": 32,
+   "size": 41,
    "px": 96,
    "face": -1,
    "art": "saiga_antelope"
   },
   "bone_vulture": {
-   "size": 36,
+   "size": 39,
    "px": 96,
    "face": -1,
    "art": "bone_vulture"
   },
   "dune_viper": {
-   "size": 20,
+   "size": 28,
    "px": 96,
    "face": -1,
    "art": "dune_viper"
   },
   "shadow_cat": {
-   "size": 22,
+   "size": 35,
    "px": 96,
    "face": -1,
    "art": "shadow_cat"
   },
   "argali_ram": {
-   "size": 36,
+   "size": 50,
    "px": 96,
    "face": -1,
    "art": "argali_ram"
   },
   "sand_jerboa": {
-   "size": 20,
+   "size": 29,
    "px": 96,
    "face": -1,
    "art": "sand_jerboa"
   },
   "dune_wraith": {
-   "size": 88,
+   "size": 86,
    "px": 96,
    "face": -1,
    "art": "dune_wraith"
   },
   "saxaul_treant": {
-   "size": 100,
+   "size": 79,
    "px": 96,
    "face": -1,
    "art": "saxaul_treant"
   },
   "sand_stalker": {
-   "size": 34,
+   "size": 37,
    "px": 96,
    "face": -1,
    "art": "sand_stalker"
@@ -13916,13 +13916,13 @@
    "face": -1
   },
   "horse_dromedary": {
-   "size": 72,
+   "size": 66,
    "px": 96,
    "face": -1,
    "art": "horse_dromedary"
   },
   "horse_bactrian": {
-   "size": 68,
+   "size": 62,
    "px": 96,
    "face": -1,
    "art": "horse_bactrian"
@@ -13958,7 +13958,7 @@
    "art": "horse_lipizzaner"
   },
   "horse_shire": {
-   "size": 78,
+   "size": 64,
    "px": 96,
    "face": -1,
    "art": "horse_shire"
@@ -14048,25 +14048,25 @@
    "art": "cat_cheetah_teen"
   },
   "cat_lion_male": {
-   "size": 80,
+   "size": 72,
    "px": 96,
    "face": -1,
    "art": "cat_lion_male"
   },
   "cat_lion_female": {
-   "size": 66,
+   "size": 60,
    "px": 96,
    "face": -1,
    "art": "cat_lion_female"
   },
   "cat_leopard": {
-   "size": 54,
+   "size": 56,
    "px": 96,
    "face": -1,
    "art": "cat_leopard"
   },
   "cat_leopard_teen": {
-   "size": 40,
+   "size": 44,
    "px": 96,
    "face": -1,
    "art": "cat_leopard_teen"
@@ -14078,7 +14078,7 @@
    "art": "cat_serval"
   },
   "cat_serval_teen": {
-   "size": 33,
+   "size": 38,
    "px": 96,
    "face": -1,
    "art": "cat_serval_teen"
@@ -14090,13 +14090,13 @@
    "art": "cat_caracal"
   },
   "cat_caracal_teen": {
-   "size": 29,
+   "size": 34,
    "px": 96,
    "face": -1,
    "art": "cat_caracal_teen"
   },
   "cat_sand_cat": {
-   "size": 30,
+   "size": 34,
    "px": 96,
    "face": -1,
    "art": "cat_sand_cat"
@@ -14106,6 +14106,12 @@
    "px": 96,
    "face": -1,
    "art": "cat_golden_cat"
+  },
+  "cat_panther": {
+   "art": "cat_panther",
+   "size": 52,
+   "px": 96,
+   "face": -1
   }
  },
  "source": {
