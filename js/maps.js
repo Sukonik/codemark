@@ -6,7 +6,7 @@ import { objectives, markerSvg } from './quest-compass.js';
 const cfg = () => G.D.maps || { towns: [], kinds: [], points: [], terrain: {} };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const TILE = 8;
-const GREEN = new Set('TJVBAYGKbk'.split('')), ROCK = new Set(['H', 'R']);
+const GREEN = new Set('TJVBAYGKbk'.split('')), ROCK = new Set(['H', 'R', 'Q']);
 
 export const towns = () => cfg().towns.map(id => (G.D.world.places || []).find(p => p.id === id)).filter(Boolean);
 export const knownTowns = () => towns().filter(t => (G.S.discovered || []).includes(t.id));

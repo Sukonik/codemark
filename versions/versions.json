@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.25.5",
+   "name": "Hammerdeep Depths",
+   "date": "2026-12-09",
+   "commit": "cc60a18",
+   "summary": "Hammerdeep goes deeper: cut gems at the Gem Bench, mine gem seams, fish the deep lake from a new pier, and take on the Geode Colossus in the Gem Vault.",
+   "highlights": [
+    "Gem cutting: a new skill and a Gem Bench at the Gem Cutters' Hall. Five rough gems become cut gems worth about 2.6 times more, and pendants you cut yourself",
+    "17 gem seams in the cavern rock give rough gems when mined",
+    "The Gem Vault: a new dungeon with crystal pillars, blade traps and the Geode Colossus, an eye boss with its own paper-cut art",
+    "The Deep Lake Dock and pier: cave fishing with four new fish, bait and rods at Rolf Emberstone's shed",
+    "Two quests (Rough Start, A Lantern for the Lake) and three deeds",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "vault-boss.jpg",
+    "bench.jpg",
+    "dock.jpg",
+    "phone-bench.jpg"
+   ]
+  },
+  {
    "version": "v0.25.4.2",
    "name": "Three Crowns Art Pass",
    "date": "2026-12-09",

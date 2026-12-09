@@ -7245,7 +7245,25 @@
    "likes": [
     "bread"
    ],
-   "tags": "original fantasy RPG Hammerdeep character, from the lore registry"
+   "tags": "original fantasy RPG Hammerdeep character, from the lore registry",
+   "stages": [
+    {
+     "if": [
+      "gildaFriend"
+     ],
+     "unless": [
+      "vaultMapped"
+     ],
+     "set": [
+      "vaultMapped"
+     ],
+     "toast": "Hildra marks the Gem Vault",
+     "log": "Hildra Deepstone showed House {house} the way to the Gem Vault",
+     "lines": [
+      "Gilda says your hands are steady. Then you can have this. The old vault is a passage below the Gem Street spur, south of the cavern. Something in there has been growing for a thousand years. Please do not let it grow any further."
+     ]
+    }
+   ]
   },
   {
    "id": "durik_deepstone",
@@ -7305,7 +7323,34 @@
    "likes": [
     "bread"
    ],
-   "tags": "original fantasy RPG Hammerdeep character, from the lore registry"
+   "tags": "original fantasy RPG Hammerdeep character, from the lore registry",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "gildaRough"
+     ],
+     "atQuest": [
+      "rough_start",
+      1
+     ],
+     "has": {
+      "rough_amethyst": 3
+     },
+     "take": {
+      "rough_amethyst": 3
+     },
+     "set": [
+      "gildaRough"
+     ],
+     "toast": "Gilda checks your stones",
+     "log": "House {house} brought Gilda Deepstone three rough amethysts",
+     "lines": [
+      "Three amethysts, and not one of them has been hit with a hammer. You are either very careful or very lucky. Sit at the bench. I will show you the first cut."
+     ]
+    }
+   ],
+   "quest": "rough_start"
   },
   {
    "id": "ketta_deepstone",
@@ -7479,7 +7524,34 @@
    "likes": [
     "bread"
    ],
-   "tags": "original fantasy RPG Hammerdeep character, from the lore registry"
+   "tags": "original fantasy RPG Hammerdeep character, from the lore registry",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "rolfCarp"
+     ],
+     "atQuest": [
+      "lake_lamp",
+      1
+     ],
+     "has": {
+      "moonscale_carp": 1
+     },
+     "take": {
+      "moonscale_carp": 1
+     },
+     "set": [
+      "rolfCarp"
+     ],
+     "toast": "Rolf hangs a lantern",
+     "log": "House {house} landed a moonscale carp for Rolf Emberstone",
+     "lines": [
+      "A moonscale carp. I have seen two in forty years and I caught neither. I will hang the lantern at the end of the pier tonight, and the lake will glow. Thank you."
+     ]
+    }
+   ],
+   "quest": "lake_lamp"
   },
   {
    "id": "marek_holtzen",

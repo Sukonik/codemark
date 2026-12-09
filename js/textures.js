@@ -14,8 +14,8 @@ function canvas(scene, key, w, h, draw) {
 function ellipse(ctx, x, y, rx, ry, fill) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); }
 function circle(ctx, x, y, r, fill) { ellipse(ctx, x, y, r, r, fill); }
 
-export const TILE_INDEX = { '.': 0, ',': 1, ':': 2, 'P': 3, '~': 4, '=': 5, 's': 6, 'H': 7, 'n': 8, 'j': 9, 'k': 10, 'T': 0, 'R': 1, 'W': 6, 'J': 9, 'V': 9, 'B': 9, 'A': 0, 'Y': 0, 'G': 0, 'K': 0, 'b': 0, '%': 11, '^': 12 };   // %: basalt floor and ^: lava (v0.25 Yuhold); j: jungle floor (v0.11); J, V, B stand on it
-export const SOLID = new Set(['^', '~', 'T', 'R', 'H', 'J', 'V', 'A', 'Y', 'G', 'K', 'b']);   // v0.18.5: apple, pear, grape and kiwi plants are solid too
+export const TILE_INDEX = { '.': 0, ',': 1, ':': 2, 'P': 3, '~': 4, '=': 5, 's': 6, 'H': 7, 'n': 8, 'j': 9, 'k': 10, 'T': 0, 'R': 1, 'Q': 11, 'W': 6, 'J': 9, 'V': 9, 'B': 9, 'A': 0, 'Y': 0, 'G': 0, 'K': 0, 'b': 0, '%': 11, '^': 12 };   // %: basalt floor and ^: lava (v0.25 Yuhold); j: jungle floor (v0.11); J, V, B stand on it
+export const SOLID = new Set(['^', '~', 'T', 'R', 'Q', 'H', 'J', 'V', 'A', 'Y', 'G', 'K', 'b']);   // v0.18.5: apple, pear, grape and kiwi plants are solid too
 
 export function makeTileset(scene) {
   const T = 32;

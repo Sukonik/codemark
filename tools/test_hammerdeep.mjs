@@ -10,7 +10,7 @@ globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] }));
 const D = G.D, W = D.world, S = G.S;
 // the map: 70 new rows below the dungeons, the Deep Gate on the stair road, ten buildings and eleven people, all reachable from the Reach's South Gate
-assert.equal(W.rows.length, 652); assert.deepEqual(W.dungeons.map(d => d.enter[1]), [531, 555, 579], 'the dungeons did not move');
+assert.equal(W.rows.length, 676); assert.deepEqual(W.dungeons.slice(0, 3).map(d => d.enter[1]), [531, 555, 579], 'the dungeons did not move');
 const gate = W.gates.find(g => g.id === 'hammerdeep_gate'); assert.equal(gate.flag, 'hammerdeepOpen'); const hd = W.places.find(p => p.id === 'hammerdeep'); assert.ok(hd.rect[1] > 575);
 const blocked = new Set(); for (const b of W.buildings) for (let j = b.y; j < b.y + b.h; j++) for (let i = b.x; i < b.x + b.w; i++) blocked.add(i + ',' + j);
 const seen = new Set(['231,505']), q = [[231, 505]];

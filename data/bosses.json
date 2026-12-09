@@ -170,6 +170,71 @@
      "once": true
     }
    ]
+  },
+  {
+   "id": "geode_colossus",
+   "name": "The Geode Colossus",
+   "dungeon": "gem_vault",
+   "since": "v0.25.5",
+   "flag": "vaultCleared",
+   "hp": 760,
+   "damage": 10,
+   "speed": 34,
+   "xp": 1600,
+   "hitMs": 2000,
+   "meleeMult": 0.1,
+   "mechanic": "eye",
+   "art": "geode_colossus",
+   "size": [
+    104,
+    118
+   ],
+   "eye": {
+    "kneelMs": 5200,
+    "exposedMult": 1.5,
+    "eyeCdMs": 7000,
+    "slamEvery": 6200,
+    "slamWarn": 900,
+    "slamRadius": 130,
+    "slamDmg": 11,
+    "slamKnock": 90
+   },
+   "intro": [
+    [
+     "",
+     "The wall of the vault moves. A boulder split open like a geode unfolds on two stone legs, with violet crystal teeth in its belly and one amethyst eye. Your blade will skid off the rock. Aim for the eye."
+    ]
+   ],
+   "defeat": [
+    [
+     "",
+     "The Geode Colossus folds in on itself. The amethyst eye drops free and rolls to your feet, still glowing."
+    ]
+   ],
+   "gold": 450,
+   "respawnDays": 7,
+   "drops": [
+    {
+     "since": "v0.25.5",
+     "gear": "colossus_heartstone",
+     "once": true
+    },
+    {
+     "since": "v0.25.5",
+     "item": "rough_sapphire",
+     "n": 2
+    },
+    {
+     "since": "v0.25.5",
+     "item": "rough_ruby",
+     "n": 1
+    },
+    {
+     "since": "v0.25.5",
+     "item": "rough_diamond",
+     "n": 1
+    }
+   ]
   }
  ]
 }

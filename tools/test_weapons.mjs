@@ -86,7 +86,7 @@ S.weapons.push(...fams.slice(3)); S.equipped = fams[11]; G.equipWeapon(fams[11])
 // ---- savers and mining ----
 S = fresh(); assert.deepEqual(S.prefs, { ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, intelligentMaps: false }, 'RAM saver and battery saver are both off by default');
 assert.equal(G.setPref('batterySaver', true), true); assert.equal(S.prefs.batterySaver, true); assert.equal(G.setPref('nonsense', true), false);
-const rock = D.items.resources.R; assert.equal(rock.bonus.item, 'buzzstone'); assert.equal(G.miningBonus(rock, () => 0), null, 'no buzzstones outside the Gloomwilds');
+const rock = D.items.resources.R; assert.equal([].concat(rock.bonus).find(b => b.place === 'gloomwilds').item, 'buzzstone'); assert.equal(G.miningBonus(rock, () => 0), null, 'no buzzstones outside the Gloomwilds');
 D.world.places.push({ id: 'gloomwilds', rect: [0, 0, 3, 3] }); S.pos = { x: 40, y: 40 }; assert.equal(G.miningBonus(rock, () => 0), 'buzzstone'); assert.equal(G.miningBonus(rock, () => 0.99), null); D.world.places.pop();
 console.log('Weapons tests passed.');
 

@@ -2124,6 +2124,138 @@
      "crownsQuestDone": true
     }
    }
+  },
+  {
+   "id": "rough_start",
+   "title": "Rough Start",
+   "giver": "gilda_deepstone",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "hammerdeepOpen"
+    }
+   ],
+   "hint": "Gilda Deepstone will teach gem cutting for three rough amethysts.",
+   "done": [
+    [
+     "Gilda",
+     "The bench is yours whenever the hall is open. Mind the felt."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Gilda Deepstone out.",
+     "dialog": [
+      [
+       "Gilda",
+       "Every apprentice starts with amethyst. It is forgiving, and it is purple, which helps morale."
+      ],
+      [
+       "Gilda",
+       "Mine a stone seam in Hammerdeep with a pick. Rough gems come out of the rock sometimes. Bring me three amethysts."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Gilda Deepstone three rough amethysts.",
+     "wait": {
+      "flag": "gildaRough"
+     },
+     "mapTargets": [
+      {
+       "npc": "gilda_deepstone"
+      }
+     ],
+     "again": [
+      [
+       "Gilda",
+       "Three rough amethysts. Swing a pick at the stone seams in the cavern."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Gilda's thanks.",
+     "dialog": [
+      [
+       "Gilda",
+       "Welcome to the bench. Take this for your first saw blade, and for the second one, which you will break."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 400,
+    "flags": {
+     "gildaFriend": true
+    }
+   }
+  },
+  {
+   "id": "lake_lamp",
+   "title": "A Lantern for the Lake",
+   "giver": "rolf_emberstone",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "hammerdeepOpen"
+    }
+   ],
+   "hint": "Rolf Emberstone wants a moonscale carp to light the end of the pier.",
+   "done": [
+    [
+     "Rolf",
+     "The lantern is lit. The water has gone silver. I may sit here until morning, whenever that is."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Rolf Emberstone out.",
+     "dialog": [
+      [
+       "Rolf",
+       "The old dock keepers say the lake keeps one fish that shines like a moon. I do not need to catch it, I only want to see it."
+      ],
+      [
+       "Rolf",
+       "Take a rod and cave bait out on the pier. Level six fishing, or luck."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Rolf Emberstone a moonscale carp.",
+     "wait": {
+      "flag": "rolfCarp"
+     },
+     "mapTargets": [
+      {
+       "npc": "rolf_emberstone"
+      }
+     ],
+     "again": [
+      [
+       "Rolf",
+       "A moonscale carp, from the deep lake. Rod and cave bait, off the end of the pier."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Rolf's thanks.",
+     "dialog": [
+      [
+       "Rolf",
+       "Look at that. Take the pier lantern for your house. It is a little silver, a little blue, and entirely yours."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 500,
+    "flags": {
+     "rolfFriend": true
+    }
+   }
   }
  ]
 }

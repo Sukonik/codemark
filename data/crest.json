@@ -363,6 +363,37 @@
      "zevi_aetherveil"
     ]
    }
+  },
+  {
+   "id": "depths:vault",
+   "name": "Heart of the Vault",
+   "icon": "hammer",
+   "description": "Defeat the Geode Colossus in the Gem Vault.",
+   "when": {
+    "type": "flag",
+    "id": "vaultCleared"
+   }
+  },
+  {
+   "id": "depths:cutter",
+   "name": "A Steady Hand",
+   "icon": "hammer",
+   "description": "Reach gem cutting level 5.",
+   "when": {
+    "type": "skill",
+    "skill": "gemcutting",
+    "level": 5
+   }
+  },
+  {
+   "id": "depths:lake",
+   "name": "Moon on the Water",
+   "icon": "hammer",
+   "description": "Land a moonscale carp for Rolf Emberstone.",
+   "when": {
+    "type": "flag",
+    "id": "rolfFriend"
+   }
   }
  ],
  "box": {

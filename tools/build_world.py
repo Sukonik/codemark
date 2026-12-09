@@ -949,8 +949,8 @@ BASE_FIRES = base_fires
 # Each dungeon is a block of stone appended below the world (rows after the Kingsreach map). A door on the surface leads in
 # (entrance), a door inside leads out (exit). Geometry lives here; boss rules live in data/bosses.json.
 DUN_W = 30
-def carve_dungeon(i, spec):
-    ox, oy = 10, H + 2 + i * 24                      # block origin; 24 rows each, 2 rows of rock between blocks
+def carve_dungeon(i, spec, oy0=None):
+    ox, oy = 10, (H + 2 + i * 24 if oy0 is None else oy0)                     # block origin; 24 rows each, 2 rows of rock between blocks
     for _ in range(24): g.append(["H"] * W)
     def fl(x0, y0, x1, y1, ch="P"):
         for y in range(y0, y1 + 1):
@@ -1103,13 +1103,18 @@ crect(162, 596, 247, 596, ":"); crect(162, 608, 247, 608, ":")  # the Anvil Stre
 crect(224, 582, 240, 592, "P")                                  # Deepstone Plaza
 crect(238, 616, 248, 628, "~")                                  # the deep lake
 HD = [150, 578, 250, 640]
+crect(221, 614, 232, 615, ":"); crect(233, 622, 246, 622, "=")      # v0.25.5: the dock road and the pier out over the deep lake
+for _x, _y in [(155, 616), (158, 620), (156, 626), (161, 632), (166, 628), (170, 618), (174, 634), (180, 628), (200, 630), (205, 618), (208, 634), (213, 626), (216, 618), (212, 636), (166, 612), (246, 636), (240, 632)]:
+    g[_y][_x] = "Q"                                                  # v0.25.5: gem seams in the deep rock (Q: a rock on basalt)
 HD_BUILDINGS = [
     {"id": "deepstone_hall", "name": "The Deepstone Hall", "kind": "hall", "look": "burrow", "x": 170, "y": 590, "w": 7, "h": 4, "roof": "#5a5a6a", "door": [173, 594],
      "keeper": "Borin Deepstone", "lines": ["The dwarf king's hall is cut straight from the rock, with a throne of raw granite and a ceiling nobody has ever seen the top of.", "Borin Deepstone has never seen the sun, and he is very polite about it."]},
     {"id": "thunder_anvil_hall", "name": "The Thunder Anvil Hall", "kind": "guild", "guild": "thunderanvil", "look": "ropeloft", "x": 182, "y": 590, "w": 7, "h": 4, "roof": "#6a4a2a", "door": [185, 594],
      "keeper": "Bolverk Stonefist", "lines": ["A hammer guild's hall. The doors are struck, not opened, and the whole building rings like thunder when someone lands one.", "Bolverk Stonefist heads the hammer guild. His hammer rings like thunder when it lands."]},
-    {"id": "gem_cutters_hall", "name": "The Gem Cutters' Hall", "kind": "hall", "look": "slipway", "x": 194, "y": 590, "w": 7, "h": 4, "roof": "#6a4a8a", "door": [197, 594],
+    {"id": "gem_cutters_hall", "name": "The Gem Cutters' Hall", "kind": "shop", "look": "slipway", "x": 194, "y": 590, "w": 7, "h": 4, "roof": "#6a4a8a", "door": [197, 594],
      "keeper": "Gilda Deepstone", "lines": ["A bright hall that sparkles through every window, with a long bench of tiny saws and a bowl of rejected rubies.", "Gilda Deepstone cut the stones in Thalassor's crown."]},
+    {"id": "deep_lake_dock", "name": "The Deep Lake Dock", "kind": "shop", "look": "dockshed", "x": 219, "y": 611, "w": 7, "h": 3, "roof": "#4a6a7a", "door": [221, 614],
+     "keeper": "Rolf Emberstone", "lines": ["A plank shed at the head of a pier that runs out over the black water. Lanterns hang from every post, and the lake gives back every one of them.", "Rolf Emberstone lends rods and sells cave bait. He says the fish down here have never seen a hook, and are very polite about it."]},
     {"id": "tunnel_keepers", "name": "The Tunnel Keepers' Office", "kind": "hall", "look": "dockshed", "x": 206, "y": 590, "w": 7, "h": 4, "roof": "#4a5a4a", "door": [209, 594],
      "keeper": "Hildra Deepstone", "lines": ["A map room of chalk lines and rolled charts. Every passage under the seven kingdoms is on the wall, and some are crossed out in a hurry.", "Hildra Deepstone keeps every dwarven tunnel. She knows more passages than anyone should."]},
     {"id": "hd_forge", "name": "The Deepstone Forge", "kind": "blacksmith", "x": 170, "y": 602, "w": 6, "h": 4, "roof": "#7a3a2a", "door": [173, 606],
@@ -1158,6 +1163,16 @@ for bd in BASES["bases"]:
     base_buildings.append({"id": "base_" + bd["id"], "name": bd["name"], "kind": "base", "base": bd["id"], "look": bd["look"], "x": x, "y": y, "w": w, "h": h, "roof": bd["roof"], "door": [x + w // 2, y + h]})
     buildings.append(base_buildings[-1]); _taken.append((x - 4, y - 1, w + 8, h + 6))
     BASE_FIRES.append([x - 1, y + h + 1]); _taken.append((x - 1, y + h + 1, 1, 1))
+# v0.25.5 Hammerdeep depths (DRAFT): the Gem Vault dungeon, carved last so no earlier row moves. Its door is in the cavern's south wall.
+GEM_VAULT = {"id": "gem_vault", "name": "The Gem Vault", "entrance": [190, 624], "pillars": [(13, 4), (13, 8), (24, 4), (24, 8), (19, 8), (19, 3)],
+             "glyphs": [(13, 4), (13, 8), (24, 4), (24, 8)],
+             "traps": [{"kind": "blade", "x": 16, "y": 14, "axis": "x", "range": 1, "ms": 1700, "dmg": 3}, {"kind": "blade", "x": 16, "y": 10, "axis": "x", "range": 1, "ms": 1400, "dmg": 3}],
+             "torches": [(3, 15), (8, 15), (3, 19), (8, 19), (12, 17), (14, 12), (18, 12), (10, 3), (27, 3), (10, 10), (27, 10)]}
+crect(186, 618, 194, 623, "%"); crect(190, 612, 191, 623, ":")      # a gem-street spur south to the vault door
+for _yy in range(624, 627):
+    for _xx in range(189, 192): g[_yy][_xx] = "%"
+_gv_oy = len(g) + 2
+dungeons.append(carve_dungeon(len(dungeons), GEM_VAULT, _gv_oy))
 H = len(g)
 
 world = {
