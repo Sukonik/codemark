@@ -3,7 +3,7 @@ import { lite } from './viewport.js';
 import * as G from './state.js';
 import * as Maps from './maps.js';
 import { registerSprite } from '../sprite-studio/generator.js';
-import { registerPeople, ensureWalk, registerActor, registerMob, registerAnimal } from './v6people.js';
+import { registerPeople, registerPerson, ensureWalk, registerActor, registerMob, registerAnimal } from './v6people.js';
 import { UI, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
 import { crestDataURI } from './crest.js';
@@ -31,7 +31,9 @@ export class WorldScene extends Phaser.Scene {
 
     registerTreeChars(G.D.world.treeChars); makeTrees(this, G.D.trees?.trees); makeTileset(this); makeVehicles(this); makeProps(this); makeJungle(this); makeBeasts(this); makePaperBoss(this); makeMarkShrine(this);
     makePerson(this, 'hero', { cloak: S.crest.c1, trim: S.crest.c2 === S.crest.c1 ? '#e8c15a' : S.crest.c2 });
-    this.v6 = registerPeople(this, D.sprites);          // v0.12.3: paper-cut people from Sprite Studio v6, with the old sprite as the fallback
+    this.v6 = {};                                       // v0.26: people are drawn the first time you walk near them (see upgradeNpc), not all 260 at launch
+    this.v6recipe = id => D.sprites.people?.[id] || D.sprites.outfits?.[id];
+    // v0.12.3: paper-cut people from Sprite Studio v6, with the old sprite as the fallback
     D.npcs.npcs.forEach(n => n.goblin ? makeGoblinPerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hat: n.hat, trim: n.trim }) : makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }));
     G.weaponsOfTier('ok').forEach(w => makeWeapon(this, w));
     makeCamp(this, W.tents || []);
@@ -165,14 +167,26 @@ export class WorldScene extends Phaser.Scene {
     this.loadCrest();
 
     // people (they stand still, so their depth is set once)
-    this.npcs = D.npcs.npcs.map(n => {
-      const k = n.goblin ? null : this.v6[n.id];   // v0.20.3.8: goblins use their own goblin-frame art in the world (the paper-cut person recipe is human)
-      if (!k) return { ...n, s: this.add.image(n.x * T + 16, n.y * T + 28, 'npc_' + n.id).setOrigin(0.5, 0.92).setScale(n.scale || 1) };   // v0.20.3.9: blue goblins are about half a human's height (data: npc.scale)
-      const sp = this.add.sprite(n.x * T + 16, n.y * T + 30, k, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(D.sprites.size || 52, D.sprites.size || 52);
-      { const an = this.anims.get(k + ':idle'), nf = an ? an.frames.length : 1; sp.play({ key: k + ':idle', startFrame: Math.floor(Math.random() * Math.min(3, nf)) }); }
-      return { ...n, s: sp };
+    this.npcs = D.npcs.npcs.map(n => {   // v0.26: every person starts as the small fallback picture; upgradeNpc swaps in the paper-cut person when you come near
+      const s = this.add.image(n.x * T + 16, n.y * T + 28, 'npc_' + n.id).setOrigin(0.5, 0.92).setScale(n.scale || 1);   // v0.20.3.9: blue goblins are about half a human's height (data: npc.scale)
+      return { ...n, s, lazyArt: !n.goblin && !!this.v6recipe(n.id) };   // v0.20.3.8: goblins use their own goblin-frame art (the paper-cut person recipe is human)
     });
-    this.applyAnnaOutfit();
+    this.upgradeNpc = (n) => {
+      n.lazyArt = false; const k = registerPerson(this, n.id, this.v6recipe(n.id), D.sprites.px || 96); if (!k) return false;
+      this.v6[n.id] = k; const old = n.s, size = D.sprites.size || 52;
+      const sp = this.add.sprite(old.x, old.y + 2, k, 'idle_0').setOrigin(0.5, 0.88).setDisplaySize(size, size).setVisible(old.visible).setAlpha(old.alpha).setDepth(old.depth);
+      { const an = this.anims.get(k + ':idle'), nf = an ? an.frames.length : 1; sp.play({ key: k + ':idle', startFrame: Math.floor(Math.random() * Math.min(3, nf)) }); }
+      old.destroy(); n.s = sp; return true;
+    };
+    this.upgradeNearNpcs = (budget = 3, range = 760) => {
+      const S = G.S; for (const n of this.npcs) {
+        if (!n.lazyArt || budget <= 0) continue;
+        if (Math.abs(n.s.x - S.pos.x) > range || Math.abs(n.s.y - S.pos.y) > range) continue;
+        this.upgradeNpc(n); budget--;
+      }
+    };
+    this.ensureNpcArt = id => { const n = this.npcs.find(x => x.id === id); if (n?.lazyArt) this.upgradeNpc(n); return this.v6[id]; };
+    this.ensureNpcArt('annastasia'); this.upgradeNearNpcs(99); this.applyAnnaOutfit();
     for (const n of this.npcs) { n.s.setDepth(n.s.y); }
     this.placeOrderNpcs();
     // v0.12.7: weapons stay sheathed. Nothing floats beside people any more; a follower's weapon lives in their pack (Followers > Pack and trade).
@@ -366,6 +380,7 @@ export class WorldScene extends Phaser.Scene {
   // ---------- main loop ----------
   update(time, delta) {
     if (this.syncTerrain) this.syncTerrain();
+    if (this.upgradeNearNpcs && time > (this.npcTick || 0)) { this.npcTick = time + 350; this.upgradeNearNpcs(); this.spawnFaunaNear(); }
     const S = G.S, dt = Math.min(delta, 50) / 1000;
     this.cooldown = Math.max(0, this.cooldown - delta);
     if (UI.busy()) { setAction(null); this.syncSprites(time); return; }
@@ -417,18 +432,24 @@ export class WorldScene extends Phaser.Scene {
     const r = G.heroRecipe(); if (!r) return null;
     return registerActor(this, 'v6_hero_' + (++this.heroGen), r, G.D.sprites.px || 96);
   }
-  buildFauna() {
+  buildFauna() {   // v0.26: wild and farm animals appear the first time you come near their zone (they used to all spawn, and be drawn, at launch)
     const A = G.D.sprites?.animals, Z = G.D.world.fauna; if (!A || !Z) return;
-    this.faunaKeys ||= {}; const count = {};
-    for (const z of Z) {
-      const spec = A[z.animal], def = G.animalDef(z.animal); if (!spec || !def) continue;
-      const k = this.faunaKeys[z.animal] ??= registerAnimal(this, z.animal, spec); if (!k) continue;
+    this.faunaKeys ||= {}; this.faunaCount = {}; this.faunaZones = Z.filter(z => A[z.animal] && G.animalDef(z.animal)).map(z => ({ z, done: false }));
+    this.spawnFaunaNear(true);
+  }
+  spawnFaunaNear(all) {
+    if (!this.faunaZones) return; const A = G.D.sprites.animals, S = G.S, tx = S.pos.x / T, ty = S.pos.y / T, pad = 26; let budget = all ? 99 : 1;
+    for (const f of this.faunaZones) {
+      if (f.done || budget <= 0) continue; const z = f.z;
+      if (tx < z.rect[0] - pad || tx > z.rect[2] + pad || ty < z.rect[1] - pad || ty > z.rect[3] + pad) continue;
+      f.done = true; budget--;
+      const spec = A[z.animal], def = G.animalDef(z.animal), k = this.faunaKeys[z.animal] ??= registerAnimal(this, z.animal, spec); if (!k) continue;
       const rng = (() => { let a = 7919 * (z.rect[0] + z.rect[1]) + z.animal.length * 131; return () => (a = (a * 1664525 + 1013904223) >>> 0) / 4294967296; })();
       for (let i = 0; i < z.max; i++) {
         let x, y, ok = false;
         for (let tries = 0; tries < 30 && !ok; tries++) { x = (z.rect[0] + rng() * (z.rect[2] - z.rect[0] + 1)) * T; y = (z.rect[1] + rng() * (z.rect[3] - z.rect[1] + 1)) * T; ok = this.free(x, y, 8, 6); }
         if (!ok) continue;
-        const n = count[z.zone + z.animal] = (count[z.zone + z.animal] || 0) + 1, s = this.add.sprite(x, y, k, 'idle_0').setOrigin(0.5, 0.9).setScale(spec.size / spec.px); s.play(k + ':idle');
+        const n = this.faunaCount[z.zone + z.animal] = (this.faunaCount[z.zone + z.animal] || 0) + 1, s = this.add.sprite(x, y, k, 'idle_0').setOrigin(0.5, 0.9).setScale(spec.size / spec.px); s.play(k + ':idle');
         this.fauna.push({ uid: z.zone + ':' + z.animal + ':' + n, kind: z.animal, def, zone: z, spec, key: k, x, y, s, hp: def.hp || 1, dir: rng() * 6.28, turn: 0, pause: 0, flee: 0 });
       }
     }
@@ -1623,7 +1644,7 @@ export class WorldScene extends Phaser.Scene {
     if (st === 'royal') return dialog(L(K.royal), () => choose(n.name, K.royalAsk, G.royalChoices().map(id => ({ id, label: G.titleName(id) })), id => { G.kingRoyal(id); toast(`You are now ${G.titleName(id)}`, 'gold big'); refreshHud(); dialog(L(K.royalDone.map(l => l.replace('{title}', G.titleName(id))))); }));
   }
   applyAnnaOutfit() {                                                     // v0.18.6: Annastasia changes outfits
-    const n = this.npcs?.find(x => x.id === 'annastasia'), k = n && this.v6[G.S.anna?.outfit || 'annastasia']; if (!n || !k || n.s.texture?.key === k) return;
+    const n = this.npcs?.find(x => x.id === 'annastasia'), oid = G.S.anna?.outfit || 'annastasia', k = n && (this.v6[oid] || (this.v6recipe(oid) && registerPerson(this, oid, this.v6recipe(oid), D.sprites.px || 96) && (this.v6[oid] = 'v6_' + oid))); if (!n || !k || n.s.texture?.key === k) return;
     n.s.setTexture(k, 'idle_0'); n.s.play(k + ':idle');
   }
   rescueTalk(n) {                                                         // v0.15.1: free the hostage, then choose what they become

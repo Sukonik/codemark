@@ -1,6 +1,6 @@
 // Which build this is. tools/snapshot_version.py rewrites this file inside
 // each archived copy in versions/<v>/ (ARCHIVE = true, VERSIONS_URL = '../').
-export const VERSION = 'v0.25.5.2';
-export const VERSION_NAME = 'iPad Compatibility';
+export const VERSION = 'v0.26';
+export const VERSION_NAME = 'Speed Pass';
 export const ARCHIVE = false;
 export const VERSIONS_URL = 'versions/';

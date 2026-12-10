@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.26",
+   "name": "Speed Pass",
+   "date": "2026-12-09",
+   "commit": "pending",
+   "summary": "Starting a game is about four times faster: townsfolk and animals are drawn only when you walk near them, on top of the lighter terrain and iPad mode.",
+   "highlights": [
+    "New game to first scene: about 14 s down to about 3 s in a software-rendered test browser; the world setup itself went from 11.5 s to 0.8 s",
+    "Townsfolk are drawn the first time you come near them (the first 260 used to be drawn at launch)",
+    "Farm and wild animals spawn and are drawn when you reach their zone",
+    "About 6,400 picture objects at spawn instead of 15,100, and about 1,400 in the wilds",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "spawn.jpg"
+   ]
+  },
+  {
    "version": "v0.25.5.2",
    "name": "iPad Compatibility",
    "date": "2026-12-09",
