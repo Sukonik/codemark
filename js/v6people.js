@@ -35,9 +35,9 @@ export function registerPerson(scene, id, recipe, px = 96) {
   } catch (e) { console.warn('v6 person failed', id, e); return null; }
 }
 
-export function registerPeople(scene, data) {
-  const out = {};
-  for (const [id, recipe] of Object.entries({ ...(data?.people || {}), ...(data?.outfits || {}) })) { const k = registerPerson(scene, id, recipe, data.px || 96); if (k) out[id] = k; }
+export function registerPeople(scene, data, only) {       // v0.26: pass `only` (a list of ids) to draw just those; the world draws the rest when you walk near them
+  const out = {}, all = { ...(data?.people || {}), ...(data?.outfits || {}) };
+  for (const [id, recipe] of Object.entries(all)) { if (only && !only.includes(id)) continue; const k = registerPerson(scene, id, recipe, data.px || 96); if (k) out[id] = k; }
   return out;
 }
 
