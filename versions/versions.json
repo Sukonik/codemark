@@ -4,7 +4,7 @@
    "version": "v0.26.10",
    "name": "Castles",
    "date": "2026-12-10",
-   "commit": "pending",
+   "commit": "f4f9e04",
    "summary": "Two new buildable castles in Yuhold and a castle household with castle-only upgrades.",
    "highlights": [
     "The Cinder Keep: a four-stage basalt keep",
