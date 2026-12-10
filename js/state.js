@@ -1080,7 +1080,7 @@ export function buildStage(id) {
   addXp('construction', st.xp);
   advance(st.minutes || 60);
   p.stage++;
-  if (p.stage >= bp.stages.length) { p.done = true; p.damaged = false; logEvent(`${bp.restore ? 'Restored' : 'Built'}: ${bp.name} on ${def.name}`); }
+  if (p.stage >= bp.stages.length) { p.done = true; p.damaged = false; logEvent(`${bp.restore ? 'Restored' : 'Built'}: ${bp.name} on ${def.name}`); if (bp.castle) castleGift(); }
   emit('land'); checkDeeds(); autosave(); return true;
 }
 
@@ -1156,7 +1156,7 @@ export function autoBuild(id) {
   if (!S || autoWhy(id)) return false;
   const p = S.land.plots[id], def = plotDef(id), bp = blueprint(p.bp); S.gold -= autoCost(id);
   for (let i = p.stage; i < bp.stages.length; i++) { addXp('construction', bp.stages[i].xp); advance(Math.max(30, Math.round((bp.stages[i].minutes || 60) / 2))); }
-  p.stage = bp.stages.length; p.done = true; p.damaged = false;
+  p.stage = bp.stages.length; p.done = true; p.damaged = false; if (bp.castle) castleGift();
   logEvent(`${bp.restore ? 'Restored' : 'Built'} with hired builders: ${bp.name} on ${def.name}`); emit('gold'); emit('land'); checkDeeds(); autosave(); return true;
 }
 export function buyAndBuildWhy(plotId, bpId) {
@@ -1173,6 +1173,7 @@ export const plotUpgrades = id => S.land.plots[id]?.up || [];
 export function upgradeWhy(plotId, upId) {
   const p = S.land.plots[plotId], u = upgradeDef(upId); if (!p?.done || !u) return 'Finish the building first';
   if (plotUpgrades(plotId).includes(upId)) return 'Already added';
+  if (u.castle && !blueprint(p.bp)?.castle) return 'Only a castle has room for this';
   if (placeNow() !== plotDef(plotId).place) return 'Be in the town to work on this';
   if (skillLevel('construction') < u.level) return `Needs Construction level ${u.level}`;
   if (S.gold < u.price) return `Needs ${u.price} gold`;
@@ -1559,7 +1560,7 @@ function stewardTend() {   // at dawn a steward builds the next stage of their p
     const bp = blueprint(p.bp), needs = stageNeeds(bp, p.stage); if (!bp || !Object.entries(needs).every(([k, n]) => (S.inv[k] || 0) >= n)) continue;
     for (const [k, n] of Object.entries(needs)) take(k, n);
     const st = bp.stages[p.stage]; p.stage++; logEvent(`${c.name} finished ${st.name} on ${plotDef(c.home)?.name}`);
-    if (p.stage >= bp.stages.length) { p.done = true; p.damaged = false; logEvent(`${c.name} finished ${bp.name} on ${plotDef(c.home)?.name}`); }
+    if (p.stage >= bp.stages.length) { p.done = true; p.damaged = false; logEvent(`${c.name} finished ${bp.name} on ${plotDef(c.home)?.name}`); if (bp.castle) castleGift(); }
     emit('land');
   }
 }

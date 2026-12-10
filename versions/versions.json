@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.26.10",
+   "name": "Castles",
+   "date": "2026-12-10",
+   "commit": "pending",
+   "summary": "Two new buildable castles in Yuhold and a castle household with castle-only upgrades.",
+   "highlights": [
+    "The Cinder Keep: a four-stage basalt keep",
+    "The Tide Gate Castle beside the harbor quay",
+    "Castle Kitchen, Great Hall and Garrison Barracks upgrades",
+    "Every finished castle brings the Horse Stable and a dog",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "cinder-keep.jpg",
+    "cinder-keep-grounds.jpg"
+   ]
+  },
+  {
    "version": "v0.26.9",
    "name": "Yuhold Harbor and the Ironhewn",
    "date": "2026-12-10",
