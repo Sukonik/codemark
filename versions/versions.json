@@ -4,7 +4,7 @@
    "version": "v0.26.5",
    "name": "Homes: Buy and Build",
    "date": "2026-12-10",
-   "commit": "pending",
+   "commit": "3f4c74f",
    "summary": "Buy a plot and have it built in one step, hire builders to finish a started home, and Construction levels now unlock upgrades instead of blocking builds.",
    "highlights": [
     "Buy + build: pick a blueprint and the builders do every stage",
