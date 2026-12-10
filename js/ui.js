@@ -1702,12 +1702,15 @@ export function upgradeHtml(plotId) {   // v0.26.5: Construction levels unlock u
   const L = G.skillLevel('construction'), have = G.plotUpgrades(plotId);
   return `<h4>Upgrades</h4><p class="note">Construction level ${L}. Higher levels unlock more upgrades. They never stop you from building.</p><ul class="list">${(G.D.land.upgrades || []).filter(u => G.upgradeFits(plotId, u)).map(u => { const has = have.includes(u.id), why = has ? '' : G.upgradeWhy(plotId, u.id);
     const perk = [Object.entries(u.gives || {}).map(([k, n]) => `${n} ${G.item(k)?.name || k} a day`).join(', '), u.income ? `${u.income} gold a day` : '', u.guard ? 'keeps trouble away' : ''].filter(Boolean).join(' · ');
-    return `<li class="row"><span class="grow"><b>${esc(u.name)}</b> <span class="tag-planned">Level ${u.level}</span><small>${esc(u.blurb)}<br>${esc(perk)} · ${u.price} gold, ${Object.entries(u.needs || {}).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)}`).join(', ')}</small>${why ? `<small class="note"><br>${esc(why)}</small>` : ''}</span>${has ? '<span class="num">Added</span>' : `<button data-up="${plotId}|${u.id}" ${why ? 'disabled' : ''}>Add</button>`}</li>`; }).join('')}</ul>`;
+    return `<li class="row"><span class="grow"><b>${esc(u.name)}</b> <span class="tag-planned">Level ${u.level}</span><small>${esc(u.blurb)}<br>${esc(perk)} · ${u.price + G.offsiteFee(G.plotDef(plotId))} gold, ${Object.entries(u.needs || {}).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)}`).join(', ')}</small>${why ? `<small class="note"><br>${esc(why)}</small>` : ''}</span>${has ? '<span class="num">Added</span>' : `<button data-up="${plotId}|${u.id}" ${why ? 'disabled' : ''}>Add${feeTag(G.plotDef(plotId))}</button>`}</li>`; }).join('')}</ul>${offNote(G.plotDef(plotId))}`;
 }
 let bbPick = '', mineOpen = '';
+// v0.27.2: away from a plot you can still change it; builders do it for a flat fee
+const offNote = def => { const f = G.offsiteFee(def); return f ? `<p class="note offsite">📍 You are away from this home. Builders will do it for you: a flat ${f} gold on top.</p>` : ''; };
+const feeTag = def => { const f = G.offsiteFee(def); return f ? ` (+${f})` : ''; };
 function bbList(def) {   // v0.26.5: buy the plot and have it built in one step
   return `<li class="row bb"><span class="grow"><b>Buy ${esc(def.name)} and build it now</b><small>Hired builders finish every stage for a gold price (materials included). You still get the Construction xp.</small>
-    <ul class="list">${G.blueprintsFor(def).map(b => { const why = G.buyAndBuildWhy(def.id, b.id), total = G.deal(def.price, 'property') + G.autoCost(def.id, b.id);
+    <ul class="list">${G.blueprintsFor(def).map(b => { const why = G.buyAndBuildWhy(def.id, b.id), total = G.deal(def.price, 'property') + G.autoCost(def.id, b.id) + G.offsiteFee(def);
       return `<li class="row"><span class="grow"><b>${esc(b.name)}</b><small>${esc(b.blurb)} · ${b.stages.length} stages</small>${why ? `<small class="note">${esc(why)}</small>` : ''}</span><button data-bb="${def.id}|${b.id}" ${why ? 'disabled' : ''}>${total} gold</button></li>`; }).join('')}</ul></span></li>`;
 }
 function openConstruction(tab) {
@@ -1718,8 +1721,8 @@ function openConstruction(tab) {
       render: () => {
         const here = G.plotsHere(), all = G.D.land.plots.filter(p => !here.includes(p));
         const row = def => { const own = S().land.plots[def.id], why = G.plotWhy(def);
-          return `<li class="row"><span class="grow"><b>${esc(def.name)}</b><small>${esc(def.size)} plot${def.damaged ? ' · damaged, restore only' : ''} · sold by ${esc(def.seller)}<br>${esc(def.blurb)}${own ? '' : why && why !== `Needs ${def.price} gold` ? `<br><i>${esc(why)}</i>` : ''}</small></span>
-            ${own ? '<span class="num">Yours</span>' : def.grant ? '<span class="num">Prize</span>' : `<span class="btns" style="display:flex;gap:6px;flex-wrap:wrap"><button data-buy="${def.id}" ${why ? 'disabled' : ''}>Buy ${G.deal(def.price, 'property')}</button>${G.blueprintsFor(def).length ? `<button data-bbopen="${def.id}" ${why && !why.startsWith('Needs') ? 'disabled' : ''} aria-expanded="${bbPick === def.id}">Buy + build</button>` : ''}</span>`}</li>${!own && bbPick === def.id ? bbList(def) : ''}`; };
+          return `<li class="row"><span class="grow"><b>${esc(def.name)}</b><small>${esc(def.size)} plot${def.damaged ? ' · damaged, restore only' : ''} · sold by ${esc(def.seller)}<br>${esc(def.blurb)}${own ? '' : why && !/^Needs \d+ gold$/.test(why) ? `<br><i>${esc(why)}</i>` : ''}</small></span>
+            ${own ? '<span class="num">Yours</span>' : def.grant ? '<span class="num">Prize</span>' : `<span class="btns" style="display:flex;gap:6px;flex-wrap:wrap"><button data-buy="${def.id}" ${why ? 'disabled' : ''}>Buy ${G.deal(def.price, 'property') + G.offsiteFee(def)}</button>${G.blueprintsFor(def).length ? `<button data-bbopen="${def.id}" ${why && !why.startsWith('Needs') ? 'disabled' : ''} aria-expanded="${bbPick === def.id}">Buy + build</button>` : ''}</span>`}</li>${!own && bbPick === def.id ? bbList(def) : ''}`; };
         const owned = Object.keys(S().land.plots).map(G.plotDef).filter(Boolean), townName = d => G.D.world.places.find(q => q.id === d.place)?.name || '';
         const mineRow = def => { const p = S().land.plots[def.id], bp = G.blueprint(p.bp), state = p.done ? `${esc(bp.name)}, finished` : bp ? `${esc(bp.name)}, stage ${p.stage + 1} of ${bp.stages.length}` : p.damaged ? 'damaged, choose a restore plan' : 'bought, choose a blueprint';
           return `<li class="row"><span class="grow"><b>${esc(def.name)}</b><small>${esc(townName(def))} · ${state}</small></span><button data-mine="${def.id}" ${p.done ? '' : 'class="primary"'}>${p.done ? 'Upgrades' : 'Build'}</button></li>`; };
@@ -1741,11 +1744,11 @@ function openConstruction(tab) {
         if (!mine.length) return '<p>You own no land yet. Buy a plot on the Plots tab first.</p>';
         return mine.map(def => { const p = S().land.plots[def.id], bp = G.blueprint(p.bp);
           let inner;
-          if (p.done) inner = `<p><b>${esc(bp.name)}</b> is finished.${bp.income ? ` It earns ${bp.income} gold every morning.` : ' Walk to its door to rest.'}</p>${upgradeHtml(def.id)}`;
-          else if (!bp) inner = `<p>Choose a blueprint:</p><ul class="list">${G.blueprintsFor(def).map(b => `<li class="row"><span class="grow"><b>${esc(b.name)}</b><small>${esc(b.blurb)} · ${b.stages.length} stages · about ${G.autoCost(def.id, b.id)} gold if you hire builders</small></span><button data-bp="${def.id}|${b.id}">Choose</button></li>`).join('') || '<li class="row">Nothing fits this plot yet.</li>'}</ul>`;
+          if (p.done) inner = `${offNote(def)}<p><b>${esc(bp.name)}</b> is finished.${bp.income ? ` It earns ${bp.income} gold every morning.` : ' Walk to its door to rest.'}</p>${upgradeHtml(def.id)}`;
+          else if (!bp) inner = `${offNote(def)}<p>Choose a blueprint:</p><ul class="list">${G.blueprintsFor(def).map(b => `<li class="row"><span class="grow"><b>${esc(b.name)}</b><small>${esc(b.blurb)} · ${b.stages.length} stages · about ${G.autoCost(def.id, b.id)} gold if you hire builders</small></span><button data-bp="${def.id}|${b.id}">Choose</button></li>`).join('') || '<li class="row">Nothing fits this plot yet.</li>'}</ul>`;
           else { const st = bp.stages[p.stage], why = G.buildWhy(def.id);
             inner = `<p><b>${esc(bp.name)}</b>: stage ${p.stage + 1} of ${bp.stages.length}, ${esc(st.name)}.</p><p class="note">Needs ${needsText(G.stageNeeds(bp, p.stage))}.${G.guildPerk('buildDiscount') ? ' Stonebound discount applied.' : ''}</p>
-              <div class="btns"><button data-stage="${def.id}" ${why ? 'disabled' : ''}>Build ${esc(st.name)}</button><button data-auto="${def.id}" ${G.autoWhy(def.id) ? 'disabled' : ''} title="${esc(G.autoWhy(def.id))}">Hire builders to finish (${G.autoCost(def.id)} gold)</button></div>${why ? `<p class="note">${esc(why)}</p>` : ''}`; }
+              <div class="btns"><button data-stage="${def.id}" ${why ? 'disabled' : ''}>Build ${esc(st.name)}${feeTag(def)}</button><button data-auto="${def.id}" ${G.autoWhy(def.id) ? 'disabled' : ''} title="${esc(G.autoWhy(def.id))}">Hire builders to finish (${G.autoCost(def.id) + G.offsiteFee(def)} gold)</button></div>${offNote(def)}${why ? `<p class="note">${esc(why)}</p>` : ''}`; }
           return p.done ? `<details class="plot-done" ${mineOpen === def.id ? 'open' : ''}><summary><b>${esc(def.name)}</b> <span class="note">finished, ${esc(bp.name)}</span></summary>${inner}</details>` : `<h3 class="section">${esc(def.name)}${def.damaged && !p.done ? ' (damaged)' : ''}</h3>${inner}`; }).join('');
       },
       bind: body => body.onclick = e => {

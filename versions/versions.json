@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.27.2",
+   "name": "Offsite Builders and Upgrade Art",
+   "date": "2026-12-10",
+   "commit": "pending",
+   "summary": "Build and buy from anywhere for a flat 100 gold, and see upgrades beside your homes.",
+   "highlights": [
+    "Offsite builders: flat 100 gold from anywhere",
+    "Away-from-home note in Construction",
+    "In-world props for every upgrade",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "upgrade-art.jpg",
+    "offsite-builders.jpg"
+   ]
+  },
+  {
    "version": "v0.27.1",
    "name": "Homes Show Their Upgrades",
    "date": "2026-12-10",

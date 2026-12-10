@@ -22,7 +22,7 @@ for (const p of D.land.plots) {
 const f = D.land.plots.find(p => p.id === 'al_ashcombe_farmstead'); S.gold = 5000; (S.kingdom ||= {}).standing = 50;
 at(118, 196); assert.notEqual(G.placeNow(), 'ashcombe_fields', 'the door row really is outside the town box');
 assert.ok(!/^Be in/.test(G.plotWhy(f)), 'no wrong-town message at the farmstead: ' + G.plotWhy(f));
-at(80, 100); assert.match(G.plotWhy(f), /^Be in Ashcombe Fields/);
+at(80, 100); assert.doesNotMatch(G.plotWhy(f), /^Be in/); assert.equal(G.offsiteFee(f), 100);
 console.log('plots audit ok');
 // v0.27 farm upgrades
 for (const u of D.land.upgrades) for (const k of [...Object.keys(u.needs || {}), ...Object.keys(u.gives || {})]) assert.ok(items.has(k), u.id + ' ' + k);
@@ -31,6 +31,6 @@ for (const [k, n] of [['plank', 40], ['stone', 40], ['logs', 20]]) G.give(k, n);
 assert.equal(G.upgradeWhy('al_ashcombe_farmstead', 'beehives'), ''); assert.ok(G.upgradeBuy('al_ashcombe_farmstead', 'beehives'));
 assert.match(G.upgradeWhy('al_ashcombe_farmstead', 'great_hall'), /castle/i);
 const h0 = S.inv.honey || 0; G.advance(24 * 60); assert.ok((S.inv.honey || 0) > h0, 'beehives pay at dawn');
-at(80, 100); assert.match(G.upgradeWhy('al_ashcombe_farmstead', 'sheep_pen'), /^Be in Ashcombe/);
+at(80, 100); assert.doesNotMatch(G.upgradeWhy('al_ashcombe_farmstead', 'sheep_pen'), /^Be in/);
 console.log('farms ok');
 assert.ok(fs.readFileSync(new URL('../js/ui.js', import.meta.url), 'utf8').includes('function upgradesTab'), 'homes show an Upgrades tab');

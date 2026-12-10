@@ -704,6 +704,8 @@ export function townOfTile(tx, ty) { const p = (D.world.places || []).find(pl =>
 export const placeNow = () => placeOfTile(Math.floor(S.pos.x / 32), Math.floor(S.pos.y / 32));
 // v0.26.11: a plot's rect can straddle two town boundaries (the Ashcombe Farmstead's door row is in Fort Dunmore), so being at the plot counts as being in its town.
 export const atPlot = def => { if (!S || !def) return false; if (placeNow() === def.place) return true; const [x, y, w, h] = def.rect, tx = Math.floor(S.pos.x / 32), ty = Math.floor(S.pos.y / 32); return tx >= x - 3 && tx <= x + w + 2 && ty >= y - 3 && ty <= y + h + 2; };
+// v0.27.2: where you stand never blocks a home change. Away from the plot, builders do it for a flat fee (data/land.json offsiteFee, 100 gold).
+export const offsiteFee = def => !S || !def || atPlot(def) ? 0 : (D.land?.offsiteFee ?? 100);
 export const plotsHere = () => (D.land?.plots || []).filter(atPlot);
 // Combat guild perks only work while you wield that guild's own weapon. Trade guild perks always work.
 export function guildPerk(name) {
@@ -1044,15 +1046,14 @@ function rollKillDropOnce(enemyId, rnd) {
 export function plotWhy(def) {   // why this plot can't be bought right now, or '' when it can
   if (S.land.plots[def.id]) return 'Already yours';
   if (def.grant) return 'Not for sale. It is a gift or a prize';   // v0.18.6
-  if (!atPlot(def)) return 'Be in ' + (D.world.places.find(p => p.id === def.place)?.name || 'town') + ' to buy this';
   if (def.requires?.flag && !S.flags[def.requires.flag]) return def.requires.hint || 'Needs a permit';
   if (def.requires?.standing && standing() < def.requires.standing) return def.requires.hint || `Needs ${def.requires.standing} standing in Aldermark`;
-  if (S.gold < deal(def.price, 'property')) return `Needs ${deal(def.price, 'property')} gold`;
+  const need = deal(def.price, 'property') + offsiteFee(def); if (S.gold < need) return `Needs ${need} gold`;
   return '';
 }
 export function buyPlot(id) {
   const def = plotDef(id); if (!S || !def || plotWhy(def)) return false;
-  const cost = deal(def.price, 'property'); S.gold -= cost;
+  const cost = deal(def.price, 'property') + offsiteFee(def); S.gold -= cost;
   S.land.plots[id] = { since: S.time.day, bp: null, stage: 0, done: false, damaged: !!def.damaged };
   if (def.prebuilt) { const bp = blueprint(def.prebuilt); S.land.plots[id] = { ...S.land.plots[id], bp: def.prebuilt, stage: bp.stages.length, done: true }; }   // v0.16.3: the Silver Mansion comes built
   logEvent(`Bought ${def.name} for ${cost} gold`);
@@ -1068,9 +1069,9 @@ export function stageNeeds(bp, stage) {
 export function buildWhy(id) {
   const p = S.land.plots[id], def = plotDef(id); if (!p || !def) return 'Not your plot';
   if (p.done) return 'Finished';
-  if (!atPlot(def)) return 'Be in ' + (D.world.places.find(p => p.id === def.place)?.name || 'town') + ' to work on this plot';
   const bp = blueprint(p.bp); if (!bp) return 'Choose a blueprint first';
   for (const [k, n] of Object.entries(stageNeeds(bp, p.stage))) if ((S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k}`;
+  if (S.gold < offsiteFee(def)) return `Needs ${offsiteFee(def)} gold for the offsite builders`;
   return '';
 }
 export function chooseBlueprint(id, bpId) {
@@ -1082,6 +1083,7 @@ export function buildStage(id) {
   if (!S || buildWhy(id)) return false;
   const p = S.land.plots[id], def = plotDef(id), bp = blueprint(p.bp), st = bp.stages[p.stage];
   for (const [k, n] of Object.entries(stageNeeds(bp, p.stage))) take(k, n);
+  if (offsiteFee(def)) { S.gold -= offsiteFee(def); emit('gold'); }
   addXp('construction', st.xp);
   advance(st.minutes || 60);
   p.stage++;
@@ -1102,14 +1104,13 @@ export function furnishWhy(plotId, setId) {
   if (!p?.done || !def || !set) return 'Finish the home first';
   if (def.place !== H2().place) return 'These sets are made for Yuhold homes';
   if (furnishedSets(plotId).includes(setId)) return 'Already in the home';
-  if (!atPlot(def)) return 'Be in Yuhold to furnish this';
-  if (S.gold < deal(set.price, 'property')) return `Needs ${deal(set.price, 'property')} gold`;
+  if (S.gold < deal(set.price, 'property') + offsiteFee(def)) return `Needs ${deal(set.price, 'property') + offsiteFee(def)} gold`;
   for (const [k, n] of Object.entries(set.needs || {})) if ((S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k}`;
   return '';
 }
 export function furnishBuy(plotId, setId) {
   if (!S || furnishWhy(plotId, setId)) return false;
-  const set = furnishSet(setId); S.gold -= deal(set.price, 'property');
+  const set = furnishSet(setId); S.gold -= deal(set.price, 'property') + offsiteFee(plotDef(plotId));
   for (const [k, n] of Object.entries(set.needs || {})) take(k, n);
   (S.land.plots[plotId].furnish ||= []).push(setId);
   logEvent(`Furnished ${plotDef(plotId).name}: ${set.name}`); emit('gold'); emit('land'); checkDeeds(); autosave(); return true;
@@ -1151,15 +1152,14 @@ export function autoCost(id, bpId) {   // gold to finish every remaining stage o
   const p = S.land.plots[id], bp = blueprint(bpId || p?.bp); if (!bp) return 0;
   let g = 0; for (let i = bpId ? 0 : p.stage; i < bp.stages.length; i++) g += gold1(stageNeeds(bp, i)); return g;
 }
-export function autoWhy(id) {
+export function autoWhy(id, noFee) {
   const p = S.land.plots[id], def = plotDef(id); if (!p || !def) return 'Not your plot';
   if (p.done) return 'Finished'; if (!blueprint(p.bp)) return 'Choose a blueprint first';
-  if (!atPlot(def)) return 'Be in ' + (D.world.places.find(p => p.id === def.place)?.name || 'town') + ' to work on this plot';
-  const g = autoCost(id); return S.gold < g ? `Needs ${g} gold` : '';
+  const g = autoCost(id) + (noFee ? 0 : offsiteFee(def)); return S.gold < g ? `Needs ${g} gold` : '';
 }
-export function autoBuild(id) {
-  if (!S || autoWhy(id)) return false;
-  const p = S.land.plots[id], def = plotDef(id), bp = blueprint(p.bp); S.gold -= autoCost(id);
+export function autoBuild(id, noFee) {
+  if (!S || autoWhy(id, noFee)) return false;
+  const p = S.land.plots[id], def = plotDef(id), bp = blueprint(p.bp); S.gold -= autoCost(id) + (noFee ? 0 : offsiteFee(def));
   for (let i = p.stage; i < bp.stages.length; i++) { addXp('construction', bp.stages[i].xp); advance(Math.max(30, Math.round((bp.stages[i].minutes || 60) / 2))); }
   p.stage = bp.stages.length; p.done = true; p.damaged = false; if (bp.castle) castleGift();
   logEvent(`${bp.restore ? 'Restored' : 'Built'} with hired builders: ${bp.name} on ${def.name}`); emit('gold'); emit('land'); checkDeeds(); autosave(); return true;
@@ -1167,11 +1167,11 @@ export function autoBuild(id) {
 export function buyAndBuildWhy(plotId, bpId) {
   const def = plotDef(plotId), bp = blueprint(bpId); if (!def || !bp || !blueprintsFor(def).some(b => b.id === bpId)) return 'That blueprint does not fit';
   const w = plotWhy(def); if (w && !w.startsWith('Needs') ) return w;
-  const total = deal(def.price, 'property') + autoCost(plotId, bpId); return S.gold < total ? `Needs ${total} gold` : '';
+  const total = deal(def.price, 'property') + autoCost(plotId, bpId) + offsiteFee(def); return S.gold < total ? `Needs ${total} gold` : '';
 }
 export function buyAndBuild(plotId, bpId) {
   if (!S || buyAndBuildWhy(plotId, bpId)) return false;
-  if (!buyPlot(plotId)) return false; if (!chooseBlueprint(plotId, bpId)) return false; return autoBuild(plotId);
+  if (!buyPlot(plotId)) return false; if (!chooseBlueprint(plotId, bpId)) return false; return autoBuild(plotId, true);
 }
 export const upgradeDef = id => byId(D.land?.upgrades || NONE, id);
 export const upgradeFits = (plotId, u) => { const bp = blueprint(S.land.plots[plotId]?.bp); return (!u.castle || !!bp?.castle) && (!u.bps || u.bps.includes(bp?.id)); };   // v0.27: some upgrades are for castles or farms only
@@ -1180,15 +1180,14 @@ export function upgradeWhy(plotId, upId) {
   const p = S.land.plots[plotId], u = upgradeDef(upId); if (!p?.done || !u) return 'Finish the building first';
   if (plotUpgrades(plotId).includes(upId)) return 'Already added';
   if (!upgradeFits(plotId, u)) return u.castle ? 'Only a castle has room for this' : 'Only a farm has room for this';
-  if (!atPlot(plotDef(plotId))) return 'Be in ' + (D.world.places.find(q => q.id === plotDef(plotId).place)?.name || 'town') + ' to work on this';
   if (skillLevel('construction') < u.level) return `Needs Construction level ${u.level}`;
-  if (S.gold < u.price) return `Needs ${u.price} gold`;
+  const cost = u.price + offsiteFee(plotDef(plotId)); if (S.gold < cost) return `Needs ${cost} gold`;
   for (const [k, n] of Object.entries(u.needs || {})) if ((S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k}`;
   return '';
 }
 export function upgradeBuy(plotId, upId) {
   if (!S || upgradeWhy(plotId, upId)) return false;
-  const u = upgradeDef(upId); S.gold -= u.price; for (const [k, n] of Object.entries(u.needs || {})) take(k, n);
+  const u = upgradeDef(upId); S.gold -= u.price + offsiteFee(plotDef(plotId)); for (const [k, n] of Object.entries(u.needs || {})) take(k, n);
   (S.land.plots[plotId].up ||= []).push(upId); addXp('construction', 25 * u.level); advance(60);
   logEvent(`Added ${u.name} to ${plotDef(plotId).name}`); emit('gold'); emit('land'); autosave(); return true;
 }
