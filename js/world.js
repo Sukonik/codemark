@@ -153,7 +153,7 @@ export class WorldScene extends Phaser.Scene {
     for (const [x0, y0, x1, y1] of W.spore || []) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (G.tileAt(x, y) !== ':' && !G.townOfTile(x, y)) this.spore[(y + this.oy) * this.cols + x] = 1;   // toxic tiles: the road and camps stay clear
     // the haze you can see: the dark spore floor (tile k) and a few drifting wisps that only exist while you stand in the spore air (cheap, no screen-size overlay)
     this.wisps = Array.from({ length: 10 }, () => this.add.image(0, 0, 'glow').setTint(0x8fe04a).setBlendMode('ADD').setScale(2.4).setDepth(8000).setAlpha(0.2).setVisible(false));
-    this.howlUntil = 0; this.webUntil = 0; this.steelUntil = 0; this.barrier = null; this.sporeAcc = 0; this.poisonAcc = 0;
+    this.howlUntil = 0; this.webUntil = 0; this.stunUntil = 0; this.steelUntil = 0; this.barrier = null; this.sporeAcc = 0; this.poisonAcc = 0;
     this.webImg = this.add.image(0, 0, 'web').setVisible(false).setDepth(7000).setAlpha(0.9);
     this.poisonPip = this.add.text(0, 0, '☠', { fontSize: '16px', color: '#9fe86a' }).setOrigin(0.5).setDepth(7001).setVisible(false);
     this.textures.exists('buzz') || makeBuzz(this);
@@ -236,7 +236,7 @@ export class WorldScene extends Phaser.Scene {
     UI.onDog = () => this.petMenu('dog'); UI.onCat = () => this.petMenu('cat'); UI.onEagle = () => this.petMenu('eagle'); UI.eagleFish = () => this.eagleFish(); UI.eagleScout = () => this.eagleScout();
     UI.dogPos = k => { const id = G.petOutId(k || 'dog'), sp = id && this.dogSprite(id); return sp ? { x: sp.gx ?? sp.x, y: sp.gy ?? sp.y } : { x: G.S.pos.x, y: G.S.pos.y }; };
     UI.handlers.onSleep = full => this.sleep(full);
-    UI.handlers.onDock = dock => openDock(dock, { fish: () => { this.fishUntil = this.time.now + 90000; this.fish(); }, sail: d => this.startSail(d) });
+    UI.handlers.onDock = dock => openDock(dock, { fish: () => { this.fishUntil = this.time.now + 90000; this.fish(); }, sail: d => this.startSail(d), ferry: d => this.ferryRide(d) });
     UI.handlers.onDance = id => this.dance(id);
     UI.handlers.onBoat = () => this.boatButton();
     UI.handlers.onResetLight = () => { this.buildDark(); this.darkKey = ''; if (this.lampGlow) this.lampGlow.setVisible(false); this.lumenOrb.setPosition(G.S.pos.x - 18, G.S.pos.y - 34); };
@@ -286,6 +286,12 @@ export class WorldScene extends Phaser.Scene {
     S.pos.x = dock.launch[0] * T + 16; S.pos.y = dock.launch[1] * T + 16;
     this.showBoat(); this.trail.length = 0; G.logEvent(`Set sail from ${dock.name}`);
     toast(`You set sail in ${G.withThe(b.name)}. Press the action button next to a beach or dock to land.`, 'good big'); this.cameras.main.flash(200, 120, 180, 220);
+  }
+  // v0.27.3: the harbor ferry. A flat fare (data/boats.json) between two docks, no boat needed.
+  ferryRide(dock) {
+    const r = G.ferryRide(dock.id); if (!r.ok) return toast(r.msg);
+    const to = r.to; this.cameras.main.fadeOut(250, 10, 30, 50);
+    this.time.delayedCall(300, () => { G.S.pos.x = (to.rect[0] + 1) * T + 16; G.S.pos.y = (to.rect[1] + (to.rect[3] - to.rect[1]) / 2) * T + 16; this.trail.length = 0; this.cameras.main.fadeIn(350, 10, 30, 50); toast(`The ferry puts you off at ${to.name}. -${r.fare} gold`, 'good'); refreshHud(); });
   }
   landBoat(silent = false) { G.S.boat.using = null; this.boatImg.setVisible(false); if (!silent) toast('You step ashore. The boat is back in your bag.', 'good'); }
   landSpot() {                                                  // a free land tile next to you, docks first
@@ -399,7 +405,7 @@ export class WorldScene extends Phaser.Scene {
     tickCompassRibbon(time);
     if (this.moving) {
       const spd = SPEED * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor());
-      if (this.time.now >= this.webUntil) this.moveBody(S.pos, vx * spd * dt, vy * spd * dt);        // stuck in a web: you cannot walk
+      if (this.time.now >= this.webUntil && this.time.now >= this.stunUntil) this.moveBody(S.pos, vx * spd * dt, vy * spd * dt);        // stuck in a web: you cannot walk
       if (Math.abs(vx) > 0.1) this.player.setFlipX(vx < 0);
     }
     if (this.heroKey && this.player.anims) { const want = this.moving ? 'walk' : 'idle', cur = this.player.anims.currentAnim?.key; if (cur !== this.heroKey + ':' + want) this.player.play(this.heroKey + ':' + want, true); }
@@ -753,6 +759,8 @@ export class WorldScene extends Phaser.Scene {
     this.float(S.pos.x, S.pos.y - 40, '-' + dmgIn, '#ff9d8f');
     const th = G.buffTotal('thorns'); if (th) this.hurtSlime(sl, Math.max(1, Math.round(dmgIn * th / 100)));
     if (cfg.poison) { G.addPoison(cfg.poison); this.float(S.pos.x + 12, S.pos.y - 52, 'poisoned', '#9fe86a'); if (!S.tips.poisonWarn) { S.tips.poisonWarn = 1; lumen('Poison eats a little health every couple of seconds, but never the last point. A camp fire or any town clears it, and the Antidote buff softens it.', 8000); } }
+    if (cfg.stun) { this.stunUntil = this.time.now + cfg.stun; this.float(S.pos.x - 14, S.pos.y - 62, 'stunned', '#bfe6ff'); }   // v0.27.3: the Phantom Jelly's sting
+    if (cfg.rebound) this.followerKnock(0.5);   // v0.27.3: the triggerfish's shock rebounds onto your companions
     if (cfg.thunder) { this.float(S.pos.x + 14, S.pos.y - 60, '⚡ shock', '#ffe46a'); this.cameras.main.flash(90, 255, 232, 120); }
     if ((sl.v6 || cfg.studio) && sl.s.anims) { sl.anim = 'attack'; sl.atkUntil = this.time.now + 420; sl.s.play((sl.v6 || cfg.studio.key) + ':attack', true); }
     if (cfg.drain) { const m = Math.min(S.mana, cfg.drain); if (m > 0) { S.mana -= m; refreshMana(); this.float(S.pos.x - 12, S.pos.y - 52, `-${m} mana`, '#c9a0ff'); } }
@@ -796,6 +804,7 @@ export class WorldScene extends Phaser.Scene {
     if (cfg.hours && !G.inHours(h, cfg.hours) && !sl.provoked) { this.removeMob(sl, i); return true; }
     if (d > (cfg.big ? 1400 : 1000)) { this.removeMob(sl, i); return true; }
     if (cfg.big && d < 520 && !S.sea.krakenSeen) { S.sea.krakenSeen = 1; lumen('That is the Giant Kraken. It hunts from 3 pm to 6 pm and goes quiet after, but never hit it unless you mean it. Bards fear it.', 8000); G.logEvent('Saw the Giant Kraken'); }
+    if (cfg.hum && d < 260 && !G.S.tips.dugongHum) { G.S.tips.dugongHum = 1; lumen('A Harmony Dugong. It hums a low chord that settles nervous sailors. It will not hurt you unless you hurt it, and it leaves good things behind.', 8000); }
     const kraken = cfg.calmFrom && G.inHours(h, [cfg.calmFrom, 6]) && !sl.provoked;     // the Kraken settles down after 6 pm unless provoked
     const hostile = !stunned && !calm && !kraken && (cfg.neutral ? sl.provoked : true);
     let vx = 0, vy = 0, k = 1;
@@ -1104,7 +1113,8 @@ export class WorldScene extends Phaser.Scene {
     if (sl.hp <= 0) return;
     if (sl.cfg.dboss) return bossHit(this, sl, dmg, src);
     const cfg = sl.cfg, S = G.S;
-    sl.hurtAt = this.time.now; sl.hp -= dmg; if (sl.cfg.neutral || sl.cfg.provokes) { sl.provoked = true; if (sl.cfg.neutral && !G.S.tips.mermaidWarn) { G.S.tips.mermaidWarn = 1; lumen('Mermaids are peaceful until you hit them. If one knocks you out, it keeps part of your gold.', 7000); } }
+    sl.hurtAt = this.time.now; sl.hp -= dmg; if (sl.cfg.phase) { sl.s.setAlpha(0.25); this.time.delayedCall(450, () => sl.s.active && sl.s.setAlpha(1)); }   // v0.27.3: a Phantom Jelly flickers out of reality when struck
+     if (sl.cfg.neutral || sl.cfg.provokes) { sl.provoked = true; if (sl.cfg.neutral && !sl.cfg.hum && !G.S.tips.mermaidWarn) { G.S.tips.mermaidWarn = 1; lumen('Mermaids are peaceful until you hit them. If one knocks you out, it keeps part of your gold.', 7000); } }
     this.float(sl.x, sl.y - (sl.kind === 'troll' ? 44 : sl.cfg.big ? 70 : 26), '-' + dmg, '#fff');
     if (kx || ky) this.moveBody(sl, kx, ky);
     sl.s.setTintFill(0xffffff); this.time.delayedCall(90, () => { if (sl.s.active) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); } });
@@ -2007,9 +2017,9 @@ export class WorldScene extends Phaser.Scene {
       }
     }
   }
-  followerKnock() {                                                  // jungle hits can knock out a fighter or medic; they never die
+  followerKnock(chance) {                                                  // jungle hits can knock out a fighter or medic; they never die
     const K = G.D.followers.jungleKnock || { chance: 0.18, ms: 90000 };
-    if (Math.random() > K.chance) return;
+    if (Math.random() > (chance ?? K.chance)) return;
     const pool = this.npcs.filter(n => G.partyIds().includes(n.id) && ['combat', 'medic'].includes(G.followerDef(n.id)?.role) && !n.downUntil);
     const n = pool[Math.floor(Math.random() * pool.length)]; if (!n) return;
     n.downUntil = this.time.now + K.ms; this.float(n.s.x, n.s.y - 50, 'knocked out', '#ffb3a6');

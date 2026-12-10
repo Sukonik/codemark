@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.27.3",
+   "name": "Sailing out of Yuhold Harbor",
+   "date": "2026-12-10",
+   "commit": "pending",
+   "summary": "A sea lane, a harbor ferry and three new sea creatures out of Yuhold.",
+   "highlights": [
+    "Sea lane from the harbor to the Gate Pier",
+    "Harbor ferry for a flat 40 gold",
+    "Phantom Jelly, Bolt Triggerfish and Harmony Dugong",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "ferry.jpg",
+    "sea-lane.jpg"
+   ]
+  },
+  {
    "version": "v0.27.2",
    "name": "Offsite Builders and Upgrade Art",
    "date": "2026-12-10",

@@ -4158,6 +4158,76 @@
     "ttl": 1800,
     "poison": 0
    }
+  },
+  "phantom_jelly": {
+   "like": "slime",
+   "name": "Phantom Jelly",
+   "sprite": "sm_phantom_jelly",
+   "cutout": true,
+   "scale": 0.6,
+   "sea": true,
+   "hp": 12,
+   "damage": 4,
+   "speed": 40,
+   "xp": 60,
+   "aggro": 130,
+   "hitMs": 1500,
+   "stun": 1400,
+   "phase": true,
+   "dropChance": 0.4,
+   "tier": "epic"
+  },
+  "bolt_triggerfish": {
+   "like": "slime",
+   "name": "Bolt Triggerfish",
+   "sprite": "sm_bolt_triggerfish",
+   "cutout": true,
+   "scale": 0.6,
+   "sea": true,
+   "hp": 18,
+   "damage": 14,
+   "speed": 44,
+   "xp": 110,
+   "aggro": 150,
+   "hitMs": 1500,
+   "thunder": true,
+   "rebound": true,
+   "dropChance": 0.5,
+   "tier": "epic"
+  },
+  "harmony_dugong": {
+   "name": "Harmony Dugong",
+   "sprite": "sm_harmony_dugong",
+   "cutout": true,
+   "scale": 0.7,
+   "sea": true,
+   "hp": 30,
+   "damage": 3,
+   "speed": 28,
+   "xp": 70,
+   "aggro": 0,
+   "neutral": true,
+   "cause": "dugong",
+   "hitMs": 1600,
+   "hum": true,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 40
+     },
+     {
+      "kind": "epic",
+      "w": 45
+     },
+     {
+      "kind": "super",
+      "w": 15
+     }
+    ]
+   },
+   "tier": "epic"
   }
  },
  "enemyTiers": {

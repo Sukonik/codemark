@@ -2250,6 +2250,15 @@ export const boatDefs = () => D.boats?.boats || [];
 export const boatDef = id => boatDefs().find(b => b.id === id);
 export const hourNow = () => S.time.min / 60;
 export const inHours = (h, [from, to]) => from <= to ? h >= from && h < to : h >= from || h < to;
+// v0.27.3: the harbor ferry between two docks that name each other in `ferry.to`. A flat fare, no boat needed.
+export const ferryFare = () => D.boats?.ferry?.fare ?? 40;
+export function ferryRide(dockId) {
+  const d = (D.world.docks || []).find(x => x.id === dockId), to = d?.ferry && (D.world.docks || []).find(x => x.id === d.ferry.to);
+  if (!to) return { ok: false, msg: 'No ferry runs from here.' };
+  if (S.boat?.using) return { ok: false, msg: 'Land your boat first. The ferry takes passengers, not boats.' };
+  const fare = ferryFare(); if (S.gold < fare) return { ok: false, msg: `The fare is ${fare} gold.` };
+  S.gold -= fare; logEvent(`Took the harbor ferry to ${to.name}`); emit('inv'); autosave(); return { ok: true, to, fare };
+}
 export const withThe = name => (/^The /.test(name) ? name : 'the ' + name);   // v0.22.5: pirate ships already start with The
 export function boatWhy(id) {                // why this boat cannot be built or bought right now, or ''
   const b = boatDef(id); if (!b || (!b.needs && !b.price)) return 'Not for sale';

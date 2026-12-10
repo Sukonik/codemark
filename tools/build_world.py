@@ -1122,6 +1122,9 @@ for b in YH_HARBOR:
     crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, "%")
 crect(236, 560, 237, 563, ":"); crect(243, 560, 244, 563, ":"); crect(217, 525, 218, 530, ":")   # door paths
 buildings += YH_HARBOR
+# v0.27.3 Sailing out of Yuhold Harbor (DRAFT): the inlet opens into a sea lane that runs south along the east cliff to the Gate Pier, where the harbor ferry stops.
+# The Gate Pier is a ferry stop only (no road reaches it). The Gate Isles beyond it come in v0.27.4.
+YH_PIER_LAMPS = [[252, 635], [252, 637]]
 YH_LAMPS = [[x, y] for y in (516, 524, 532, 540, 546) for x in (229, 234)] + [[206, 563], [218, 563], [226, 563], [235, 565], [245, 565]] + [[x, 529] for x in (179, 191, 203, 215)] + [[x, 541] for x in (179, 193, 206, 219, 232, 245)]
 # v0.25.1 Hammerdeep (DRAFT): the dwarf kingdom under Yuhold. The map grows south by 70 rows (below the dungeon blocks, so nothing moves), and the stair road
 # from Yuhold's Cinder Bridge goes down through the Deep Gate. '%' is basalt floor, ':' streets, 'P' plazas, '~' the deep lake.
@@ -1134,6 +1137,9 @@ crect(224, 582, 240, 592, "P")                                  # Deepstone Plaz
 crect(238, 616, 248, 628, "~")                                  # the deep lake
 HD = [150, 578, 250, 640]
 crect(221, 614, 232, 615, ":"); crect(233, 622, 246, 622, "=")      # v0.25.5: the dock road and the pier out over the deep lake
+# v0.27.3 (carved here because the Hammerdeep rows only exist from this point): the Yuhold sea lane runs from the inlet south along the east cliff to the Gate Pier
+crect(252, 573, 258, 640, "~")                                   # the sea lane, cut through the cliff (x250 to 251 and x259 stay rock)
+crect(252, 634, 254, 638, "=")                                   # the Gate Pier
 for _x, _y in [(155, 616), (158, 620), (156, 626), (161, 632), (166, 628), (170, 618), (174, 634), (180, 628), (200, 630), (205, 618), (208, 634), (213, 626), (216, 618), (212, 636), (166, 612), (246, 636), (240, 632)]:
     g[_y][_x] = "Q"                                                  # v0.25.5: gem seams in the deep rock (Q: a rock on basalt)
 HD_BUILDINGS = [
@@ -1296,13 +1302,15 @@ world = {
         {"id": "saltby_pier", "name": "Saltby Pier", "rect": [117, 21, 131, 21], "launch": [133, 21]},
         {"id": "marisol_dock", "name": "Port Marisol Dock", "rect": [134, 56, 140, 56], "launch": [133, 56]},
         {"id": "gateway_dock", "name": "Gateway Dock", "rect": [109, 165, 112, 165], "launch": [113, 165]},
+        {"id": "yh_harbor_pier", "name": "Yuhold Harbor Pier", "rect": [246, 563, 253, 565], "launch": [254, 564], "ferry": {"to": "yh_gate_pier"}},   # v0.27.3
+        {"id": "yh_gate_pier", "name": "The Gate Pier", "rect": [252, 634, 254, 638], "launch": [256, 636], "ferry": {"to": "yh_harbor_pier"}},
     ],
     "sea": {
         "serpent_cave": {"x": 188, "y": 8, "w": 2, "h": 2, "mouth": [189, 11]},
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *HD_LAMPS],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *YH_PIER_LAMPS, *HD_LAMPS],
     "fauna": FAUNA + OR_FAUNA + LY_FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 55, 31], "max": 7},
@@ -1328,6 +1336,9 @@ world = {
         {"enemy": "viper_skiff", "rect": [125, 60, 160, 75], "max": 2, "sea": True},
         {"enemy": "fog_siren", "rect": [200, 34, 259, 60], "max": 2, "sea": True},
         {"enemy": "spark_piranha", "rect": [168, 22, 199, 34], "max": 3, "sea": True},
+        {"enemy": "phantom_jelly", "rect": [252, 574, 258, 634], "max": 2, "sea": True},   # v0.27.3: the Yuhold sea lane
+        {"enemy": "bolt_triggerfish", "rect": [252, 590, 258, 633], "max": 2, "sea": True},
+        {"enemy": "harmony_dugong", "rect": [252, 556, 258, 640], "max": 1, "sea": True},
         {"enemy": "blaze_leviathan", "rect": [225, 62, 259, 98], "max": 1, "sea": True},
         {"enemy": "vault_guardian", "rect": [172, 50, 196, 70], "max": 1, "sea": True, "ship": "sunken_ship"},
         {"enemy": "blood_sawfish", "rect": [125, 44, 140, 60], "max": 2, "sea": True},
