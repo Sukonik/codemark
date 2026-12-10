@@ -613,10 +613,10 @@
   "HHHHHHHHHHHHPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%::%%%%%%%%%%%%%%%%%HHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%::%%%%%%%%%%%%%%%%%HHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%::%%%%%%%%%%%%%%%%%HHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%::%%%%%%%%%%%%%%%%%HHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%::%%%%%%%%%%%%%%%%%HHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%::%%%%%%%%%%%%%%%%%HHHHHHHHHH",
-  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%::%%%%%%%%%%%%%%%%%HHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%::%%%%%%%::%%%%%%::%%%%%::%%%%%%%%%%%%%%%%%HHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%::%%%%%%%::%%%%%%::%%%%%::%%%%%%%%%%%%%%%%%HHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%::%%%%%%%::%%%%%%::%%%%%::%%%%%%%%%%%%%%%%%HHHHHHHHHH",
+  "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%:::::::::::::::::::::::::::%%%%%%%%%%%%%%%%HHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%::%%%%%%%%%%%%%%%%%HHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHPPPPPHPPPPPPPPPHPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%::%%%%%%%%%%%%%%%%%HHHHHHHHHH",
   "HHHHHHHHHHHHHHHHHHHPPPPPPPPPPPPPPPPPPPPHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%::%%%%%%%%%%%%%%%%%HHHHHHHHHH",
@@ -3698,6 +3698,65 @@
    ]
   },
   {
+   "id": "yh_baths",
+   "name": "Cinder Steam Baths",
+   "kind": "shop",
+   "look": "onsen",
+   "x": 204,
+   "y": 553,
+   "w": 7,
+   "h": 5,
+   "roof": "#5a4a4a",
+   "door": [
+    207,
+    558
+   ],
+   "keeper": "The bathhouse keeper (DRAFT)",
+   "lines": [
+    "Steam rises off a basalt basin that the mountain keeps hot for free. Three pools sit at three temperatures, and a lava glow turns the steam copper.",
+    "A sign in tidy script: Rinse first. The mountain is generous, not clean."
+   ]
+  },
+  {
+   "id": "yh_garden",
+   "name": "The Black Sand Garden",
+   "kind": "shop",
+   "look": "sandgarden",
+   "x": 214,
+   "y": 555,
+   "w": 6,
+   "h": 3,
+   "roof": "#2a2a30",
+   "door": [
+    216,
+    558
+   ],
+   "keeper": "The garden keeper (DRAFT)",
+   "lines": [
+    "Black sand raked into slow waves around five red stones. Nobody walks on it. The lava glow does the rest.",
+    "A sign: Sit. Look until the stones become islands."
+   ]
+  },
+  {
+   "id": "yh_teahouse",
+   "name": "Ember Tea Pavilion",
+   "kind": "shop",
+   "look": "sukiya",
+   "x": 222,
+   "y": 554,
+   "w": 6,
+   "h": 4,
+   "roof": "#8a3a2a",
+   "door": [
+    224,
+    558
+   ],
+   "keeper": "The tea pavilion keeper (DRAFT)",
+   "lines": [
+    "A little open pavilion with a kettle that has never gone cold. The tea is hot, the floor is warmer."
+   ]
+  },
+  {
    "id": "deepstone_hall",
    "name": "The Deepstone Hall",
    "kind": "hall",
@@ -6487,6 +6546,18 @@
   [
    234,
    546
+  ],
+  [
+   206,
+   563
+  ],
+  [
+   218,
+   563
+  ],
+  [
+   226,
+   563
   ],
   [
    179,
