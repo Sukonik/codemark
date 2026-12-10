@@ -4,7 +4,7 @@
    "version": "v0.27.2",
    "name": "Offsite Builders and Upgrade Art",
    "date": "2026-12-10",
-   "commit": "pending",
+   "commit": "4c629de",
    "summary": "Build and buy from anywhere for a flat 100 gold, and see upgrades beside your homes.",
    "highlights": [
     "Offsite builders: flat 100 gold from anywhere",
