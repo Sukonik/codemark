@@ -50,8 +50,6 @@ bigger RPG and later an online world.
 
 **v0.26.5 Homes: Buy and Build** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.26.5/) · [guide](#homes-buy-and-build-v0265)) 2026-12-10. Homes: Buy and Build (v0.26.5): buy and build in one step, hire builders, and Construction levels unlock upgrades instead of blocking builds.
 
-**v0.26.4 Action Button: Hand or Sword** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.26.4/) · [guide](#action-button-hand-or-sword-v0264)) 2026-12-10. Action Button: Hand or Sword (v0.26.4): a setting makes the action button a hand or a melee sword.
-
 **v0.26.3 Yuhold Housing II** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.26.3/) · [guide](#yuhold-housing-ii-v0263)) 2026-12-10. Yuhold Housing II (v0.26.3): more plots, furnishing sets, neighbors that move in and a block party.
 
 **v0.26.2 Compass, Locate, Navigation Expanded** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.26.2/) · [guide](#compass-locate-navigation-expanded-v0262)) 2026-12-10. Compass, Locate, Navigation Expanded (v0.26.2): Locate pins, the 7 key, a floating pin button and a numbered quest list.
@@ -331,7 +329,6 @@ your current house.
 | **v0.26.6.1** Choose the Town | 2026-12-10 | Rescues: choose their town, and see where each person is. | [Play](https://sukonik.github.io/codemark/versions/v0.26.6.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.6.1/m/) | [source](https://github.com/Sukonik/codemark/commit/a0e69b7) |
 | **v0.26.6** Rescued People Stay Visible | 2026-12-10 | Fix: rescued people stay visible where you sent them. | [Play](https://sukonik.github.io/codemark/versions/v0.26.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.6/m/) | [source](https://github.com/Sukonik/codemark/commit/5b58de2) |
 | **v0.26.5** Homes: Buy and Build | 2026-12-10 | Buy + build, hired builders, and upgrades unlocked by Construction level. | [Play](https://sukonik.github.io/codemark/versions/v0.26.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.5/m/) | [source](https://github.com/Sukonik/codemark/commit/3f4c74f) |
-| **v0.26.4** Action Button: Hand or Sword | 2026-12-10 | Settings: action button as a hand or a melee sword. | [Play](https://sukonik.github.io/codemark/versions/v0.26.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.4/m/) | [source](https://github.com/Sukonik/codemark/commit/d55e096) |
 | **v0.26.3** Yuhold Housing II | 2026-12-10 | Yuhold: more plots, furnishing sets, neighbors and a block party. | [Play](https://sukonik.github.io/codemark/versions/v0.26.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.3/m/) | [source](https://github.com/Sukonik/codemark/commit/4b9a4f7) |
 | **v0.26.2** Compass, Locate, Navigation Expanded | 2026-12-10 | Locate everywhere: pins, 7 key, pin button, accept prompt, numbered list. | [Play](https://sukonik.github.io/codemark/versions/v0.26.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.2/m/) | [source](https://github.com/Sukonik/codemark/commit/2a5888a) |
 | **v0.26.1** Captors Count | 2026-12-09 | Fix: rescue captor kills count again. | [Play](https://sukonik.github.io/codemark/versions/v0.26.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.1/m/) | [source](https://github.com/Sukonik/codemark/commit/5821ef8) |
@@ -1094,10 +1091,6 @@ After a rescue, look for the person outside your home or in their town. Plan not
 ## Homes: Buy and Build (v0.26.5)
 
 Menu > Construction (C): the Plots tab has Buy + build, and the Build tab has upgrades. Plan notes: docs/plans/v0.26.5-homes.md.
-
-## Action Button: Hand or Sword (v0.26.4)
-
-Menu > System > Settings > Action button. Plan notes: docs/plans/v0.26.4-action-button.md.
 
 ## Yuhold Housing II (v0.26.3)
 
