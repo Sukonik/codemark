@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.26.5 Homes: Buy and Build** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.26.5/) · [guide](#homes-buy-and-build-v0265)) 2026-12-10. Homes: Buy and Build (v0.26.5): buy and build in one step, hire builders, and Construction levels unlock upgrades instead of blocking builds.
+
 **v0.26.4 Action Button: Hand or Sword** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.26.4/) · [guide](#action-button-hand-or-sword-v0264)) 2026-12-10. Action Button: Hand or Sword (v0.26.4): a setting makes the action button a hand or a melee sword.
 
 **v0.26.3 Yuhold Housing II** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.26.3/) · [guide](#yuhold-housing-ii-v0263)) 2026-12-10. Yuhold Housing II (v0.26.3): more plots, furnishing sets, neighbors that move in and a block party.
@@ -309,7 +311,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.26.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.26.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.26.5** Homes: Buy and Build | 2026-12-10 | Buy + build, hired builders, and upgrades unlocked by Construction level. | [Play](https://sukonik.github.io/codemark/versions/v0.26.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.5/m/) | [source](https://github.com/Sukonik/codemark/commit/3f4c74f) |
 | **v0.26.4** Action Button: Hand or Sword | 2026-12-10 | Settings: action button as a hand or a melee sword. | [Play](https://sukonik.github.io/codemark/versions/v0.26.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.4/m/) | [source](https://github.com/Sukonik/codemark/commit/d55e096) |
 | **v0.26.3** Yuhold Housing II | 2026-12-10 | Yuhold: more plots, furnishing sets, neighbors and a block party. | [Play](https://sukonik.github.io/codemark/versions/v0.26.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.3/m/) | [source](https://github.com/Sukonik/codemark/commit/4b9a4f7) |
 | **v0.26.2** Compass, Locate, Navigation Expanded | 2026-12-10 | Locate everywhere: pins, 7 key, pin button, accept prompt, numbered list. | [Play](https://sukonik.github.io/codemark/versions/v0.26.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.2/m/) | [source](https://github.com/Sukonik/codemark/commit/2a5888a) |
@@ -1045,6 +1048,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Homes: Buy and Build (v0.26.5)
+
+Menu > Construction (C): the Plots tab has Buy + build, and the Build tab has upgrades. Plan notes: docs/plans/v0.26.5-homes.md.
 
 ## Action Button: Hand or Sword (v0.26.4)
 
@@ -1831,7 +1838,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.26.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.26.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
