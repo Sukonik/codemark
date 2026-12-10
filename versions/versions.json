@@ -4,7 +4,7 @@
    "version": "v0.25.5.2",
    "name": "iPad Compatibility",
    "date": "2026-12-09",
-   "commit": "pending",
+   "commit": "8ae0ea2",
    "summary": "iPhone and iPad now start in a lighter mode, and the game draws trees, rocks and crops only near you, so Safari keeps the page alive.",
    "highlights": [
     "New setting: iPad and iPhone compatibility (on by default, does nothing on other devices): half-size drawing, no antialiasing, a lighter night overlay",
