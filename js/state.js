@@ -1713,6 +1713,7 @@ export function resolveRescue(id, { role = 'role', bond = null, dest = null } = 
     if (r.enslaved) addStanding(E.role); st.outcome = 'servant'; msg = `${n.name} joins you as a free servant.`;
   }
   if (bond && !r.enslaved) maxBond(r.hostage, bond);
+  if (dest && ['safety', 'return'].includes(role) && !r.enslaved && rescueTowns().some(t => t.id === dest)) { st.dest = dest; msg = `${n.name} settles in ${D.world.places.find(p => p.id === dest)?.name || 'town'}. You can visit.`; }   // v0.26.6.1
   st.state = 'done'; st.day = S.time.day; logEvent(`${r.enslaved ? 'Freed' : 'Rescued'} ${n.name}`);
   if (r.lair && RS().rescues.filter(x => x.lair === r.lair).every(x => S.rescues?.[x.id]?.state === 'done')) {   // v0.19.1: the last hostage of a lair frees its buildings
     const c = lyceriaClear(r.lair); if (c.ok) msg += ` ${c.toast}: ${c.name} is yours to claim.`;
@@ -1729,6 +1730,14 @@ function townDoorNear(x, y) {   // the door of the building closest to a tile, i
   const cx = (near.rect[0] + near.rect[2]) / 2, cy = (near.rect[1] + near.rect[3]) / 2, b = bs.sort((a, c) => Math.hypot(a.door[0] - cx, a.door[1] - cy) - Math.hypot(c.door[0] - cx, c.door[1] - cy))[0];
   return b ? { tile: [b.door[0], b.door[1] + 2], town: near.id } : null;
 }
+export function rescueTowns() {   // v0.26.6.1: towns you can send a rescued person to (ones you have found, and always your first)
+  return (D.world?.places || []).filter(p => p.rect && (p.id === 'emberwell' || (S.discovered || []).includes(p.id)) && (D.world.buildings || []).filter(b => b.x >= p.rect[0] && b.x <= p.rect[2] && b.y >= p.rect[1] && b.y <= p.rect[3]).length >= 3);
+}
+export function rescuedWhere(npcId) {   // a short line for the Staff list
+  const at = rescuedAt(npcId); if (!at) return '';
+  if (at.plot) return `${at.why || 'At '}${plotDef(at.plot)?.name || 'your property'}`;
+  const pl = (D.world?.places || []).find(p => p.id === at.town); return at.town ? `${at.why || 'In '}${pl?.name || at.town}` : (at.why || 'Near ') + 'your hall';
+}
 export function rescuedAt(npcId) {   // where a rescued person stands now: { plot } outside a property, { tile } in a town, or null (with you, or no place to stand)
   const rid = Object.keys(S.rescues || {}).find(id => rescueDef(id)?.hostage === npcId && S.rescues[id].state === 'done'); if (!rid) return null;
   const r = rescueDef(rid), st = S.rescues[rid], c = S.crew.find(x => x.npc === npcId);
@@ -1743,6 +1752,8 @@ export function rescuedAt(npcId) {   // where a rescued person stands now: { plo
   }
   if (st.outcome === 'mansion' && mansionDef() && S.land.plots[MN().plot]) return { plot: MN().plot, why: 'Sheltered at ' };
   if (['safety', 'returned'].includes(st.outcome)) {
+    const pick = st.dest && (D.world?.places || []).find(p => p.id === st.dest);   // v0.26.6.1: the town you chose
+    if (pick) { const t = townDoorNear((pick.rect[0] + pick.rect[2]) / 2, (pick.rect[1] + pick.rect[3]) / 2); if (t) return { ...t, why: 'Settled in ' }; }
     if (r.enslaved) { const ly = (D.world.places || []).find(p => p.id === (EM().kingdoms?.k2?.place || 'lyceria')); if (ly) { const t = townDoorNear((ly.rect[0] + ly.rect[2]) / 2, (ly.rect[1] + ly.rect[3]) / 2); if (t) return { ...t, why: 'Safe in ' }; } }
     const hp = r.homePlace && (D.world.places || []).find(p => p.id === r.homePlace), t = r.home ? { tile: r.home } : hp ? townDoorNear((hp.rect[0] + hp.rect[2]) / 2, (hp.rect[1] + hp.rect[3]) / 2) : townDoorNear(r.site?.[0] ?? 0, r.site?.[1] ?? 0); if (t) return { ...t, why: 'Home in ' };
   }

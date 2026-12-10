@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.26.6.1",
+   "name": "Choose the Town",
+   "date": "2026-12-10",
+   "commit": "pending",
+   "summary": "Pick which town a rescued person settles in, and see where every rescued person is in People > Staff.",
+   "highlights": [
+    "Which town? picker when you send someone to safety",
+    "Rescued and settled list in People > Staff",
+    "Where: line on each rescued staff member",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "pick-town.jpg",
+    "rescued-and-settled.jpg"
+   ]
+  },
+  {
    "version": "v0.26.6",
    "name": "Rescued People Stay Visible",
    "date": "2026-12-10",

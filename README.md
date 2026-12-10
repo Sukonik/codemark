@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.26.6.1 Choose the Town** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.26.6.1/) · [guide](#choose-the-town-v02661)) 2026-12-10. Choose the Town (v0.26.6.1): pick the town a rescued person settles in and see where everyone is.
+
 **v0.26.6 Rescued People Stay Visible** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.26.6/) · [guide](#rescued-people-stay-visible-v0266)) 2026-12-10. Rescued People Stay Visible (v0.26.6): rescued people now stand outside your property or in the town you sent them to.
 
 **v0.26.5 Homes: Buy and Build** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.26.5/) · [guide](#homes-buy-and-build-v0265)) 2026-12-10. Homes: Buy and Build (v0.26.5): buy and build in one step, hire builders, and Construction levels unlock upgrades instead of blocking builds.
@@ -313,7 +315,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.26.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.26.6.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.26.6.1** Choose the Town | 2026-12-10 | Rescues: choose their town, and see where each person is. | [Play](https://sukonik.github.io/codemark/versions/v0.26.6.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.6.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.26.6** Rescued People Stay Visible | 2026-12-10 | Fix: rescued people stay visible where you sent them. | [Play](https://sukonik.github.io/codemark/versions/v0.26.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.6/m/) | [source](https://github.com/Sukonik/codemark/commit/5b58de2) |
 | **v0.26.5** Homes: Buy and Build | 2026-12-10 | Buy + build, hired builders, and upgrades unlocked by Construction level. | [Play](https://sukonik.github.io/codemark/versions/v0.26.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.5/m/) | [source](https://github.com/Sukonik/codemark/commit/3f4c74f) |
 | **v0.26.4** Action Button: Hand or Sword | 2026-12-10 | Settings: action button as a hand or a melee sword. | [Play](https://sukonik.github.io/codemark/versions/v0.26.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.4/m/) | [source](https://github.com/Sukonik/codemark/commit/d55e096) |
@@ -1051,6 +1054,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Choose the Town (v0.26.6.1)
+
+Rescue someone, choose Send to safety, then pick a town. Plan notes: docs/plans/v0.26.6.1-rescue-town.md.
 
 ## Rescued People Stay Visible (v0.26.6)
 
@@ -1845,7 +1852,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.26.6). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.26.6.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

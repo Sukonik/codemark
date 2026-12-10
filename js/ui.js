@@ -2203,6 +2203,7 @@ function renderStaff() {
     const k = K[c.kind], work = c.assigned ? G.ventureDef(c.assigned)?.name : '';
     return `<li class="row staffcard"><span class="grow"><b>${esc(c.name)}</b>${c.npc ? (c.freed ? ' (freed)' : ' (rescued)') : ''}<br><small>${esc(k.label)} · ${k.wage} gold a day${work ? ' · works at ' + esc(work) : ''}</small>
       <label class="staffrow">Role <select data-srole="${c.id}">${roles.map(r => `<option value="${r.id}" ${c.kind === r.id ? 'selected' : ''} ${r.open && !G.promoteWhy(c, r.id) ? '' : 'disabled'}>${esc(r.name)}${!r.open ? ' (soon)' : G.promoteWhy(c, r.id) ? ' (' + esc(G.promoteWhy(c, r.id)) + ')' : ''}</option>`).join('')}</select></label>
+      ${c.npc && G.rescuedWhere(c.npc) ? `<small>Where: ${esc(G.rescuedWhere(c.npc))}</small><br>` : ''}
       ${c.npc || c.freed ? `<small>Trust ${G.trustOf(c)}/100 · ${c.days || 0} days of service${c.title ? ' · titled' : ''}</small>` : ''}
       ${c.kind === 'follower' || c.kind === 'thane' ? `<br><small>${G.partyIds().includes(c.npc) ? 'Travelling with you.' : c.kind === 'thane' ? 'At home: guards the hearth, brings in coin and raises your name with the townsfolk.' : 'At home.'} Send them out from People > Followers (Join Party).</small>` : ''}
       ${c.freed ? `<label class="staffrow">Travels as <select data-sdis="${c.id}"><option value="1" ${c.disguise !== false ? 'selected' : ''}>A plain servant (hidden)</option><option value="0" ${c.disguise === false ? 'selected' : ''}>Openly (Aldermark nobles will notice)</option></select></label>` : ''}
@@ -2222,6 +2223,7 @@ function renderStaff() {
   return `<p><b>Staff ${S.crew.length}/${G.D.staff.max}</b> · wages today ${G.crewWages()} gold, paid at dawn. Servants do almost anything you ask. Stewards keep a business for you. Servants earn Trust (fair wages, time, gifts, errands) and can rise to steward. Hire people at inns, or rescue them.${S.order?.joined ? ` Black Magic status ${G.orderStatus()} (${esc(G.orderTitle())}). Bound hands cost half the wage.` : ''}</p>
     ${S.crew.length ? `<ul class="list">${rows}</ul>` : '<p class="empty">Nobody on staff yet. Ask around at an inn, or find a rescue job.</p>'}
     ${jobs ? `<h3 class="section">Rescue jobs</h3><ul class="list">${jobs}</ul>` : ''}
+    ${(() => { const out = Object.entries(S.rescues || {}).filter(([, st]) => st.state === 'done').map(([id]) => G.rescueDef(id)).filter(r => r && !S.crew.some(c => c.npc === r.hostage) && G.rescuedWhere(r.hostage)); return out.length ? `<h3 class="section">Rescued and settled</h3><ul class="list">${out.map(r => `<li class="row"><span class="grow"><b>${esc(G.npcInfo(r.hostage)?.name || r.hostage)}</b><small>${esc(G.rescuedWhere(r.hostage))}</small></span></li>`).join('')}</ul>` : ''; })()}
     ${standing}
     <details><summary>About service in Aldermark (DRAFT)</summary>${R.lore.map(l => `<p>${esc(l)}</p>`).join('')}</details>`;
 }
@@ -2262,7 +2264,9 @@ export function openRescue(id) {
     const full = G.recruitWhy(r.hostage);
     return `<h3 class="section">${role === 'recruit' && full ? 'No room in your party: choose where ' + esc(n.name.split(' ')[0]) + ' waits' : 'Where does ' + esc(n.name.split(' ')[0]) + ' wait?'}</h3><p class="note">${homes.length ? 'Any finished house, mansion, fort or castle you own works.' : 'You own no finished home yet, so she can wait at the guest hall in Yuhold.'} ${esc(n.name.split(' ')[0])} stays eligible to join you later whatever you pick.</p>
       <p><select data-dest aria-label="Where she waits">${[...homes, ...(safe ? [safe] : [])].map(d => `<option value="${esc(d.id)}" ${d.id === dest ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select></p>`; };
-  const done = () => { const res = G.resolveRescue(id, { role, bond: bond || null, dest: dest || null }); closeSheet(); toast(res.msg, res.ok ? 'gold big' : ''); refreshHud(); refreshQuest(); };
+  let town = '';   // v0.26.6.1: where a person sent to safety settles (blank: their home town)
+  const townPick = () => { const ts = G.rescueTowns(); return `<h3 class="section">Which town?</h3><p class="note">${esc(n.name.split(' ')[0])} will be waiting there, and you can visit.</p><p><select data-town aria-label="Which town"><option value="">Their home town</option>${ts.map(t => `<option value="${esc(t.id)}" ${t.id === town ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></p>`; };
+  const done = () => { const res = G.resolveRescue(id, { role, bond: bond || null, dest: dest || town || null }); closeSheet(); toast(res.msg, res.ok ? 'gold big' : ''); refreshHud(); refreshQuest(); };
   openSheet(`${r.enslaved ? 'Freed' : 'Rescued'}: ${n.name}`, [{
     id: 'c', label: 'Choice',
     render: () => `<p>${esc(r.brief)}${r.reward?.gold ? ` Reward: ${r.reward.gold} gold.` : ''}${r.enslaved ? ' The bond is gone for good: nobody can keep or assign them as enslaved again.' : ''} What now for ${esc(n.name.split(' ')[0])}?</p>
@@ -2270,9 +2274,10 @@ export function openRescue(id) {
       <li class="row"><span class="grow"><b>Send to safety</b><small>${r.enslaved ? `They go to ${esc(K.k2?.name || 'Lyceria')}, and your name rises there.` : 'They go home, safe.'}</small></span><button data-role="safety" class="${role === 'safety' ? 'primary' : 'ghost'}">${role === 'safety' ? 'Chosen' : 'Choose'}</button></li>
       ${G.mansionOwned() && (G.S.mansion.guests || 0) < (G.MN().guestMax || 12) ? `<li class="row"><span class="grow"><b>Shelter at the Silver Mansion</b><small>A bed in your and Nissa's mansion on the king's road (${G.S.mansion.guests || 0} sheltered so far).${r.enslaved ? ' Your name rises in Lyceria too.' : ''}</small></span><button data-role="mansion" class="${role === 'mansion' ? 'primary' : 'ghost'}">${role === 'mansion' ? 'Chosen' : 'Choose'}</button></li>` : ''}
       ${r.return ? `<li class="row"><span class="grow"><b>Return to their family</b><small>${esc(r.return.text)}</small></span><button data-role="return" class="${role === 'return' ? 'primary' : 'ghost'}">${role === 'return' ? 'Chosen' : 'Choose'}</button></li>` : ''}</ul>
+      ${(role === 'safety' || role === 'return') && !r.enslaved && !r.crowns ? townPick() : ''}
       ${r.enslaved ? '<p class="note">Kinship and romance come with Trust, in time, never as a reward for a rescue.</p>' : `<h3 class="section">Bond (optional)</h3><p><button data-bond="" class="${!bond ? 'primary' : 'ghost'}">Leave it</button> <button data-bond="kinship" class="${bond === 'kinship' ? 'primary' : 'ghost'}">Max out kinship</button> <button data-bond="romance" class="${bond === 'romance' ? 'primary' : 'ghost'}">Max out romance</button></p>`}
       <p><button data-go="1" class="primary">Done</button></p>`}`,
-    bind: body => { body.onchange = e => { const d = e.target.closest('[data-dest]'); if (d) dest = d.value; }; body.onclick = e => { const a = e.target.closest('[data-role]'), b = e.target.closest('[data-bond]'), g = e.target.closest('[data-go]');
+    bind: body => { body.onchange = e => { const d = e.target.closest('[data-dest]'); if (d) dest = d.value; const tw = e.target.closest('[data-town]'); if (tw) town = tw.value; }; body.onclick = e => { const a = e.target.closest('[data-role]'), b = e.target.closest('[data-bond]'), g = e.target.closest('[data-go]');
       if (a) { role = a.dataset.role; renderSheet(); } if (b) { bond = b.dataset.bond; renderSheet(); } if (g) done(); }; },
   }]);
 }
