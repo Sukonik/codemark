@@ -115,7 +115,7 @@ G.give('logs', 5); assert.doesNotMatch(G.buildWhy('ca_shafthouse'), /level/i, 'v
 S.skills.construction = 400; assert.equal(G.skillLevel('construction') >= 2, true);
 assert.equal(G.buildStage('ca_shafthouse'), true); assert.equal(G.buildWhy('ca_shafthouse') !== '', true);
 // working on a plot needs you to be in that town
-standIn('sa_shore'); assert.match(G.buildWhy('ca_shafthouse'), /town/);
+standIn('sa_shore'); assert.match(G.buildWhy('ca_shafthouse'), /Be in Cairn/);
 
 // guilds: requirements, fee, perks, one join, crest
 S = fresh(); S.gold = 1000;

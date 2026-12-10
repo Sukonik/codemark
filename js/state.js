@@ -688,8 +688,11 @@ export function advance(minutes) {
 // ---------- land, construction and guilds (Cairn Update) ----------
 // Plots, blueprints and guilds are data (land.json, guilds.json). State only records
 // what you own: S.land.plots[id] = { since, bp, stage, done, damaged } and S.guilds[id] = { joined }.
-export const plotDef = id => (D.land?.plots || []).find(p => p.id === id);
-export const blueprint = id => (D.land?.blueprints || []).find(b => b.id === id);
+// v0.27: id lookups use a cached Map (rebuilt if the list changes length) instead of scanning 47 plots and 30 blueprints on every call
+const IDX = new WeakMap(), NONE = [];
+const byId = (arr, id) => { let c = IDX.get(arr); if (!c || c.n !== arr.length) { c = { n: arr.length, m: new Map(arr.map(x => [x.id, x])) }; IDX.set(arr, c); } return c.m.get(id); };
+export const plotDef = id => byId(D.land?.plots || NONE, id);
+export const blueprint = id => byId(D.land?.blueprints || NONE, id);
 export const guildDef = id => (D.guilds?.guilds || []).find(g => g.id === id);
 export const ownedPlot = id => S.land.plots[id];
 export function placeOfTile(tx, ty) {
@@ -699,7 +702,9 @@ export function placeOfTile(tx, ty) {
 export function tileAt(x, y) { const w = D.world, n = w.north?.rows; return y < 0 ? n?.[y + n.length]?.[x] : w.rows[y]?.[x]; }   // v0.21.6.1: y may be negative (the Teahaven territory north of row 0)
 export function townOfTile(tx, ty) { const p = (D.world.places || []).find(pl => { const [x0, y0, x1, y1] = pl.rect; return tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1; }); return p && !p.wild && !(p.wildRects || []).some(([a, b, c, d]) => tx >= a && tx <= c && ty >= b && ty <= d) ? p.id : null; }   // v0.24.5: the Reach's open dunes are wild, its town strip is not
 export const placeNow = () => placeOfTile(Math.floor(S.pos.x / 32), Math.floor(S.pos.y / 32));
-export const plotsHere = () => (D.land?.plots || []).filter(p => p.place === placeNow());
+// v0.26.11: a plot's rect can straddle two town boundaries (the Ashcombe Farmstead's door row is in Fort Dunmore), so being at the plot counts as being in its town.
+export const atPlot = def => { if (!S || !def) return false; if (placeNow() === def.place) return true; const [x, y, w, h] = def.rect, tx = Math.floor(S.pos.x / 32), ty = Math.floor(S.pos.y / 32); return tx >= x - 3 && tx <= x + w + 2 && ty >= y - 3 && ty <= y + h + 2; };
+export const plotsHere = () => (D.land?.plots || []).filter(atPlot);
 // Combat guild perks only work while you wield that guild's own weapon. Trade guild perks always work.
 export function guildPerk(name) {
   const w = equippedWeapon();
@@ -1039,7 +1044,7 @@ function rollKillDropOnce(enemyId, rnd) {
 export function plotWhy(def) {   // why this plot can't be bought right now, or '' when it can
   if (S.land.plots[def.id]) return 'Already yours';
   if (def.grant) return 'Not for sale. It is a gift or a prize';   // v0.18.6
-  if (placeNow() !== def.place) return 'Be in ' + (D.world.places.find(p => p.id === def.place)?.name || 'town') + ' to buy this';
+  if (!atPlot(def)) return 'Be in ' + (D.world.places.find(p => p.id === def.place)?.name || 'town') + ' to buy this';
   if (def.requires?.flag && !S.flags[def.requires.flag]) return def.requires.hint || 'Needs a permit';
   if (def.requires?.standing && standing() < def.requires.standing) return def.requires.hint || `Needs ${def.requires.standing} standing in Aldermark`;
   if (S.gold < deal(def.price, 'property')) return `Needs ${deal(def.price, 'property')} gold`;
@@ -1063,7 +1068,7 @@ export function stageNeeds(bp, stage) {
 export function buildWhy(id) {
   const p = S.land.plots[id], def = plotDef(id); if (!p || !def) return 'Not your plot';
   if (p.done) return 'Finished';
-  if (placeNow() !== def.place) return 'Be in the town to work on this plot';
+  if (!atPlot(def)) return 'Be in ' + (D.world.places.find(p => p.id === def.place)?.name || 'town') + ' to work on this plot';
   const bp = blueprint(p.bp); if (!bp) return 'Choose a blueprint first';
   for (const [k, n] of Object.entries(stageNeeds(bp, p.stage))) if ((S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k}`;
   return '';
@@ -1097,7 +1102,7 @@ export function furnishWhy(plotId, setId) {
   if (!p?.done || !def || !set) return 'Finish the home first';
   if (def.place !== H2().place) return 'These sets are made for Yuhold homes';
   if (furnishedSets(plotId).includes(setId)) return 'Already in the home';
-  if (placeNow() !== def.place) return 'Be in Yuhold to furnish this';
+  if (!atPlot(def)) return 'Be in Yuhold to furnish this';
   if (S.gold < deal(set.price, 'property')) return `Needs ${deal(set.price, 'property')} gold`;
   for (const [k, n] of Object.entries(set.needs || {})) if ((S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k}`;
   return '';
@@ -1149,7 +1154,7 @@ export function autoCost(id, bpId) {   // gold to finish every remaining stage o
 export function autoWhy(id) {
   const p = S.land.plots[id], def = plotDef(id); if (!p || !def) return 'Not your plot';
   if (p.done) return 'Finished'; if (!blueprint(p.bp)) return 'Choose a blueprint first';
-  if (placeNow() !== def.place) return 'Be in the town to work on this plot';
+  if (!atPlot(def)) return 'Be in ' + (D.world.places.find(p => p.id === def.place)?.name || 'town') + ' to work on this plot';
   const g = autoCost(id); return S.gold < g ? `Needs ${g} gold` : '';
 }
 export function autoBuild(id) {
@@ -1168,13 +1173,14 @@ export function buyAndBuild(plotId, bpId) {
   if (!S || buyAndBuildWhy(plotId, bpId)) return false;
   if (!buyPlot(plotId)) return false; if (!chooseBlueprint(plotId, bpId)) return false; return autoBuild(plotId);
 }
-export const upgradeDef = id => (D.land?.upgrades || []).find(u => u.id === id);
+export const upgradeDef = id => byId(D.land?.upgrades || NONE, id);
+export const upgradeFits = (plotId, u) => { const bp = blueprint(S.land.plots[plotId]?.bp); return (!u.castle || !!bp?.castle) && (!u.bps || u.bps.includes(bp?.id)); };   // v0.27: some upgrades are for castles or farms only
 export const plotUpgrades = id => S.land.plots[id]?.up || [];
 export function upgradeWhy(plotId, upId) {
   const p = S.land.plots[plotId], u = upgradeDef(upId); if (!p?.done || !u) return 'Finish the building first';
   if (plotUpgrades(plotId).includes(upId)) return 'Already added';
-  if (u.castle && !blueprint(p.bp)?.castle) return 'Only a castle has room for this';
-  if (placeNow() !== plotDef(plotId).place) return 'Be in the town to work on this';
+  if (!upgradeFits(plotId, u)) return u.castle ? 'Only a castle has room for this' : 'Only a farm has room for this';
+  if (!atPlot(plotDef(plotId))) return 'Be in ' + (D.world.places.find(q => q.id === plotDef(plotId).place)?.name || 'town') + ' to work on this';
   if (skillLevel('construction') < u.level) return `Needs Construction level ${u.level}`;
   if (S.gold < u.price) return `Needs ${u.price} gold`;
   for (const [k, n] of Object.entries(u.needs || {})) if ((S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k}`;

@@ -1700,11 +1700,11 @@ export function openBrewery() {
 const needsText = (needs) => Object.entries(needs).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)} (${G.S.inv[k] || 0})`).join(', ');
 export function upgradeHtml(plotId) {   // v0.26.5: Construction levels unlock upgrades
   const L = G.skillLevel('construction'), have = G.plotUpgrades(plotId);
-  return `<h4>Upgrades</h4><p class="note">Construction level ${L}. Higher levels unlock more upgrades. They never stop you from building.</p><ul class="list">${(G.D.land.upgrades || []).filter(u => !u.castle || G.blueprint(G.S.land.plots[plotId]?.bp)?.castle).map(u => { const has = have.includes(u.id), why = has ? '' : G.upgradeWhy(plotId, u.id);
+  return `<h4>Upgrades</h4><p class="note">Construction level ${L}. Higher levels unlock more upgrades. They never stop you from building.</p><ul class="list">${(G.D.land.upgrades || []).filter(u => G.upgradeFits(plotId, u)).map(u => { const has = have.includes(u.id), why = has ? '' : G.upgradeWhy(plotId, u.id);
     const perk = [Object.entries(u.gives || {}).map(([k, n]) => `${n} ${G.item(k)?.name || k} a day`).join(', '), u.income ? `${u.income} gold a day` : '', u.guard ? 'keeps trouble away' : ''].filter(Boolean).join(' · ');
     return `<li class="row"><span class="grow"><b>${esc(u.name)}</b> <span class="tag-planned">Level ${u.level}</span><small>${esc(u.blurb)}<br>${esc(perk)} · ${u.price} gold, ${Object.entries(u.needs || {}).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)}`).join(', ')}</small>${why ? `<small class="note"><br>${esc(why)}</small>` : ''}</span>${has ? '<span class="num">Added</span>' : `<button data-up="${plotId}|${u.id}" ${why ? 'disabled' : ''}>Add</button>`}</li>`; }).join('')}</ul>`;
 }
-let bbPick = '';
+let bbPick = '', mineOpen = '';
 function bbList(def) {   // v0.26.5: buy the plot and have it built in one step
   return `<li class="row bb"><span class="grow"><b>Buy ${esc(def.name)} and build it now</b><small>Hired builders finish every stage for a gold price (materials included). You still get the Construction xp.</small>
     <ul class="list">${G.blueprintsFor(def).map(b => { const why = G.buyAndBuildWhy(def.id, b.id), total = G.deal(def.price, 'property') + G.autoCost(def.id, b.id);
@@ -1720,16 +1720,21 @@ function openConstruction(tab) {
         const row = def => { const own = S().land.plots[def.id], why = G.plotWhy(def);
           return `<li class="row"><span class="grow"><b>${esc(def.name)}</b><small>${esc(def.size)} plot${def.damaged ? ' · damaged, restore only' : ''} · sold by ${esc(def.seller)}<br>${esc(def.blurb)}${own ? '' : why && why !== `Needs ${def.price} gold` ? `<br><i>${esc(why)}</i>` : ''}</small></span>
             ${own ? '<span class="num">Yours</span>' : def.grant ? '<span class="num">Prize</span>' : `<span class="btns" style="display:flex;gap:6px;flex-wrap:wrap"><button data-buy="${def.id}" ${why ? 'disabled' : ''}>Buy ${G.deal(def.price, 'property')}</button>${G.blueprintsFor(def).length ? `<button data-bbopen="${def.id}" ${why && !why.startsWith('Needs') ? 'disabled' : ''} aria-expanded="${bbPick === def.id}">Buy + build</button>` : ''}</span>`}</li>${!own && bbPick === def.id ? bbList(def) : ''}`; };
+        const owned = Object.keys(S().land.plots).map(G.plotDef).filter(Boolean), townName = d => G.D.world.places.find(q => q.id === d.place)?.name || '';
+        const mineRow = def => { const p = S().land.plots[def.id], bp = G.blueprint(p.bp), state = p.done ? `${esc(bp.name)}, finished` : bp ? `${esc(bp.name)}, stage ${p.stage + 1} of ${bp.stages.length}` : p.damaged ? 'damaged, choose a restore plan' : 'bought, choose a blueprint';
+          return `<li class="row"><span class="grow"><b>${esc(def.name)}</b><small>${esc(townName(def))} · ${state}</small></span><button data-mine="${def.id}" ${p.done ? '' : 'class="primary"'}>${p.done ? 'Upgrades' : 'Build'}</button></li>`; };
         return `<p>${place() ? `You are in ${esc(place().name)}.` : 'You are out in the wilds. Plots are sold in town.'} Walk to a plot's stakes to see it. Construction level ${G.skillLevel('construction')}.</p>
+          ${owned.length ? `<h3 class="section">Your properties (${owned.length})</h3><ul class="list">${owned.map(mineRow).join('')}</ul>` : ''}
           ${here.length ? `<h3 class="section">Here</h3><ul class="list">${here.map(row).join('')}</ul>` : '<p class="note">No plots for sale in this spot.</p>'}
           <h3 class="section">Elsewhere</h3><ul class="list">${all.map(row).join('')}</ul>
           <p class="note">You can buy and build any plot right away. Gideon Tolland in Emberwell can give you his frontier deed: 10% off every build stage and more blueprints.</p>`;
       },
       bind: body => body.onclick = e => {
+        const mn = e.target.closest('[data-mine]'); if (mn) { mineOpen = mn.dataset.mine; return openConstruction('build'); }
         const o = e.target.closest('[data-bbopen]'); if (o) { bbPick = bbPick === o.dataset.bbopen ? '' : o.dataset.bbopen; return renderSheet(); }
         const bb = e.target.closest('[data-bb]'); if (bb) { const [pl, bp] = bb.dataset.bb.split('|'); if (G.buyAndBuild(pl, bp)) { toast(`${G.blueprint(bp).name} built`, 'good big'); bbPick = ''; refreshHud(); } else toast(G.buyAndBuildWhy(pl, bp), ''); return renderSheet(); }
         const b = e.target.closest('[data-buy]'); if (!b) return;
-        if (G.buyPlot(b.dataset.buy)) { toast('Plot bought. Open the Build tab.', 'good big'); refreshHud(); } else toast(G.plotWhy(G.plotDef(b.dataset.buy)), ''); renderSheet(); } },
+        if (G.buyPlot(b.dataset.buy)) { toast(G.S.land.plots[b.dataset.buy]?.done ? 'Plot bought. It comes finished: see Your properties.' : 'Plot bought. Open the Build tab.', 'good big'); refreshHud(); } else toast(G.plotWhy(G.plotDef(b.dataset.buy)), ''); renderSheet(); } },
     { id: 'build', label: 'Build',
       render: () => {
         const mine = Object.keys(S().land.plots).map(G.plotDef).filter(Boolean);
@@ -1741,7 +1746,7 @@ function openConstruction(tab) {
           else { const st = bp.stages[p.stage], why = G.buildWhy(def.id);
             inner = `<p><b>${esc(bp.name)}</b>: stage ${p.stage + 1} of ${bp.stages.length}, ${esc(st.name)}.</p><p class="note">Needs ${needsText(G.stageNeeds(bp, p.stage))}.${G.guildPerk('buildDiscount') ? ' Stonebound discount applied.' : ''}</p>
               <div class="btns"><button data-stage="${def.id}" ${why ? 'disabled' : ''}>Build ${esc(st.name)}</button><button data-auto="${def.id}" ${G.autoWhy(def.id) ? 'disabled' : ''} title="${esc(G.autoWhy(def.id))}">Hire builders to finish (${G.autoCost(def.id)} gold)</button></div>${why ? `<p class="note">${esc(why)}</p>` : ''}`; }
-          return `<h3 class="section">${esc(def.name)}${def.damaged && !p.done ? ' (damaged)' : ''}</h3>${inner}`; }).join('');
+          return p.done ? `<details class="plot-done" ${mineOpen === def.id ? 'open' : ''}><summary><b>${esc(def.name)}</b> <span class="note">finished, ${esc(bp.name)}</span></summary>${inner}</details>` : `<h3 class="section">${esc(def.name)}${def.damaged && !p.done ? ' (damaged)' : ''}</h3>${inner}`; }).join('');
       },
       bind: body => body.onclick = e => {
         const up = e.target.closest('[data-up]'); if (up) { const [pl, id] = up.dataset.up.split('|'); if (G.upgradeBuy(pl, id)) { toast(`${G.upgradeDef(id).name} added`, 'good big'); refreshHud(); } else toast(G.upgradeWhy(pl, id), ''); return renderSheet(); }
