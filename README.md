@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.27.2 Offsite Builders and Upgrade Art** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.27.2/) · [guide](#offsite-builders-and-upgrade-art-v0272)) 2026-12-10. Offsite Builders and Upgrade Art (v0.27.2): build from anywhere for a flat 100 gold, and upgrades show beside your homes.
+
 **v0.27.1 Homes Show Their Upgrades** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.27.1/) · [guide](#homes-show-their-upgrades-v0271)) 2026-12-10. Homes Show Their Upgrades (v0.27.1): every home has an Upgrades tab showing what you added.
 
 **v0.27 Plots, Farms, and Homes Updates for Performance, Builds and Ease of Access** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.27/) · [guide](#plots-farms-and-homes-updates-for-performance-builds-and-ease-of-access-v027)) 2026-12-10. Plots, Farms, and Homes Updates (v0.27): fixes plots you could not see or build on, farm upgrades and a Your properties list.
@@ -327,7 +329,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.27.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.27.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.27.2** Offsite Builders and Upgrade Art | 2026-12-10 | Offsite builders and in-world upgrade art. | [Play](https://sukonik.github.io/codemark/versions/v0.27.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.27.2/m/) | [source](https://github.com/Sukonik/codemark/commit/4c629de) |
 | **v0.27.1** Homes Show Their Upgrades | 2026-12-10 | Upgrades tab inside every home. | [Play](https://sukonik.github.io/codemark/versions/v0.27.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.27.1/m/) | [source](https://github.com/Sukonik/codemark/commit/29b487d) |
 | **v0.27** Plots, Farms, and Homes Updates for Performance, Builds and Ease of Access | 2026-12-10 | Plots fix, farm upgrades, Your properties list, faster lookups. | [Play](https://sukonik.github.io/codemark/versions/v0.27/) | [Phone](https://sukonik.github.io/codemark/versions/v0.27/m/) | [source](https://github.com/Sukonik/codemark/commit/5dfff79) |
 | **v0.26.10** Castles | 2026-12-10 | Yuhold castles: the Cinder Keep, the Tide Gate Castle and castle upgrades. | [Play](https://sukonik.github.io/codemark/versions/v0.26.10/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.10/m/) | [source](https://github.com/Sukonik/codemark/commit/f4f9e04) |
@@ -1072,6 +1075,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Offsite Builders and Upgrade Art (v0.27.2)
+
+Open Construction from anywhere; builders handle it for 100 gold. Plan notes: docs/plans/v0.27.2-offsite-and-upgrade-art.md.
 
 ## Homes Show Their Upgrades (v0.27.1)
 
@@ -1894,7 +1901,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.27.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.27.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

@@ -937,3 +937,26 @@ export function makePaperBoss(scene) {   // The Rot Mother, drawn at 2x and show
     [[-70, -120, 3], [74, -132, 2.5], [-84, -70, 2.5], [86, -84, 3], [-52, -150, 2], [60, -146, 2]].forEach(([x, y, r]) => { ctx.fillStyle = 'rgba(230,246,120,.85)'; ctx.beginPath(); ctx.arc(cx + x, by + y, r, 0, 7); ctx.fill(); });      // drifting spores
   });
 }
+
+// v0.27.2: small in-world props for home upgrades, drawn in code (swap for real art under the same keys: upg_<id>)
+export function makeUpgradeArt(scene) {
+  const W = 40, H = 44, sh = (ctx) => ellipse(ctx, 20, 40, 15, 4, 'rgba(0,0,0,.28)');
+  const box = (ctx, x, y, w, h, c, e) => { ctx.fillStyle = e || '#3c2a1a'; ctx.fillRect(x - 1, y - 1, w + 2, h + 2); ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+  const roof = (ctx, x, y, w, h, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x - 2, y + h); ctx.lineTo(x + w / 2, y); ctx.lineTo(x + w + 2, y + h); ctx.closePath(); ctx.fill(); };
+  const A = {
+    coop: ctx => { box(ctx, 8, 24, 24, 14, '#a8743c'); roof(ctx, 6, 14, 28, 11, '#8a3a2a'); box(ctx, 17, 31, 6, 7, '#3c2a1a'); ctx.fillStyle = '#f2f0e6'; ctx.beginPath(); ctx.arc(11, 36, 3.5, 0, 6.3); ctx.fill(); ctx.fillStyle = '#d83a2a'; ctx.fillRect(9, 31, 3, 2); },
+    workbench: ctx => { box(ctx, 5, 24, 30, 6, '#9a6a3a'); box(ctx, 8, 30, 4, 9, '#6a4524'); box(ctx, 28, 30, 4, 9, '#6a4524'); ctx.fillStyle = '#b8b8c0'; ctx.fillRect(11, 19, 10, 3); ctx.fillStyle = '#6a4524'; ctx.fillRect(14, 21, 3, 4); ctx.fillStyle = '#d9d4c4'; ctx.fillRect(24, 21, 7, 3); },
+    cellar: ctx => { box(ctx, 5, 26, 30, 12, '#8d8a80'); ctx.fillStyle = '#5a5850'; ctx.beginPath(); ctx.arc(20, 26, 15, Math.PI, 0); ctx.fill(); box(ctx, 14, 26, 12, 12, '#6a4528'); ctx.fillStyle = '#e8c15a'; ctx.fillRect(23, 32, 2, 2); },
+    trophy: ctx => { box(ctx, 14, 33, 12, 5, '#6a6a72'); ctx.fillStyle = '#e8c15a'; ctx.fillRect(18, 26, 4, 8); ctx.beginPath(); ctx.moveTo(11, 14); ctx.lineTo(29, 14); ctx.lineTo(25, 27); ctx.lineTo(15, 27); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#e8c15a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(10, 19, 4, 1.6, 4.7); ctx.arc(30, 19, 4, 4.7, 1.6); ctx.stroke(); },
+    watchtower: ctx => { box(ctx, 12, 14, 16, 25, '#8d8a80'); box(ctx, 9, 8, 22, 7, '#6a665e'); for (const x of [10, 16, 22, 28]) box(ctx, x, 3, 4, 6, '#6a665e'); box(ctx, 17, 22, 6, 7, '#2a2a30'); ctx.fillStyle = '#b03a2e'; ctx.fillRect(19, -1, 2, 6); },
+    beehives: ctx => { for (const [x, y] of [[8, 28], [22, 28], [15, 18]]) { box(ctx, x, y, 12, 10, '#e8c15a', '#8a6418'); ctx.fillStyle = '#8a6418'; ctx.fillRect(x + 1, y + 3, 10, 2); ctx.fillStyle = '#2a2a30'; ctx.fillRect(x + 4, y + 6, 4, 3); } },
+    dairy_shed: ctx => { box(ctx, 6, 22, 28, 16, '#d9d4c4', '#6a5a48'); roof(ctx, 3, 11, 34, 12, '#5a6a8a'); box(ctx, 16, 28, 8, 10, '#6a4524'); ctx.fillStyle = '#f2f0e6'; ctx.fillRect(9, 30, 5, 5); ctx.fillStyle = '#2a2a30'; ctx.fillRect(10, 31, 1, 1); ctx.fillRect(12, 33, 2, 1); },
+    sheep_pen: ctx => { ctx.strokeStyle = '#6a4524'; ctx.lineWidth = 2; ctx.strokeRect(5, 22, 30, 16); for (const x of [5, 15, 25, 35]) { ctx.beginPath(); ctx.moveTo(x, 20); ctx.lineTo(x, 38); ctx.stroke(); } ctx.fillStyle = '#f2f0e6'; for (const [x, y] of [[14, 31], [26, 29]]) { ctx.beginPath(); ctx.arc(x, y, 5, 0, 6.3); ctx.fill(); ctx.fillStyle = '#2a2a30'; ctx.fillRect(x + 3, y - 1, 3, 3); ctx.fillStyle = '#f2f0e6'; } },
+    cheese_cellar: ctx => { box(ctx, 5, 26, 30, 12, '#8d8a80'); ctx.fillStyle = '#5a5850'; ctx.beginPath(); ctx.arc(20, 26, 15, Math.PI, 0); ctx.fill(); ctx.fillStyle = '#e8c15a'; ctx.beginPath(); ctx.arc(20, 33, 6, 0, 6.3); ctx.fill(); ctx.fillStyle = '#c89a2c'; ctx.fillRect(14, 33, 12, 2); ctx.fillStyle = '#2a2a30'; ctx.fillRect(18, 30, 2, 2); },
+    barn_loft: ctx => { box(ctx, 6, 20, 28, 18, '#a03a2a', '#5a1c14'); roof(ctx, 3, 8, 34, 13, '#5a3a2a'); box(ctx, 15, 27, 10, 11, '#d9d4c4'); ctx.strokeStyle = '#a03a2a'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(15, 27); ctx.lineTo(25, 38); ctx.moveTo(25, 27); ctx.lineTo(15, 38); ctx.stroke(); ctx.fillStyle = '#e8c15a'; ctx.fillRect(17, 15, 6, 3); },
+    castle_kitchen: ctx => { box(ctx, 6, 22, 28, 16, '#b8a888', '#5a4a38'); roof(ctx, 4, 12, 32, 11, '#7a3a2a'); box(ctx, 26, 8, 6, 14, '#8d8a80'); ctx.fillStyle = 'rgba(220,220,220,.7)'; ctx.beginPath(); ctx.arc(29, 5, 3, 0, 6.3); ctx.arc(32, 2, 2.5, 0, 6.3); ctx.fill(); box(ctx, 10, 28, 8, 10, '#6a4524'); },
+    great_hall: ctx => { box(ctx, 4, 20, 32, 18, '#c8b898', '#5a4a38'); roof(ctx, 2, 8, 36, 13, '#4a4a6a'); box(ctx, 15, 26, 10, 12, '#6a4524'); ctx.fillStyle = '#b03a2e'; ctx.fillRect(8, 24, 4, 9); ctx.fillRect(28, 24, 4, 9); ctx.fillStyle = '#e8c15a'; ctx.fillRect(9, 27, 2, 2); ctx.fillRect(29, 27, 2, 2); },
+    garrison: ctx => { box(ctx, 5, 18, 30, 20, '#7a7a84', '#3c3c44'); for (const x of [5, 13, 21, 29]) box(ctx, x, 13, 6, 6, '#7a7a84', '#3c3c44'); box(ctx, 15, 26, 10, 12, '#4a3a2a'); ctx.strokeStyle = '#d9d4c4'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(9, 34); ctx.lineTo(13, 24); ctx.moveTo(31, 34); ctx.lineTo(27, 24); ctx.stroke(); },
+  };
+  for (const [id, draw] of Object.entries(A)) canvas(scene, 'upg_' + id, W, H, ctx => { sh(ctx); draw(ctx); });
+}

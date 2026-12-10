@@ -1913,5 +1913,6 @@
    "blurb": "A hay loft the neighbors rent. 12 gold a morning."
   }
  ],
- "upgradeNote": "v0.26.5: Construction levels no longer block a build. They unlock upgrades: add-ons that make a finished building better. Farms have five of their own (Beehives, Dairy Shed, Sheep Pen, Cheese Cellar, Barn Loft). Castles also have room for the Castle Kitchen, the Great Hall and the Garrison Barracks."
+ "upgradeNote": "v0.26.5: Construction levels no longer block a build. They unlock upgrades: add-ons that make a finished building better. Farms have five of their own (Beehives, Dairy Shed, Sheep Pen, Cheese Cellar, Barn Loft). Castles also have room for the Castle Kitchen, the Great Hall and the Garrison Barracks. Away from a plot, builders do any home change for a flat 100 gold extra (offsiteFee).",
+ "offsiteFee": 100
 }

@@ -85,8 +85,8 @@ const fb = G.spell('red.faultline'); assert.equal(fb.brace.reduce, 0.5);
 S = fresh(); S.gold = 2000;
 standIn('ca_hillside');
 assert.equal(G.plotWhy(G.plotDef('ca_hillside')), '');
-standIn('sa_shore'); assert.match(G.plotWhy(G.plotDef('ca_hillside')), /Be in/);
-assert.equal(G.buyPlot('ca_hillside'), false, 'cannot buy from the wrong town');
+standIn('sa_shore'); assert.ok(G.offsiteFee(G.plotDef('ca_hillside')) > 0, 'buying from afar costs the offsite fee, it is not blocked');
+{ const g0 = S.gold; assert.equal(G.buyPlot('ca_hillside'), true, 'buying from another town is allowed, with the offsite fee'); delete G.S.land.plots.ca_hillside; S.gold = g0; }
 assert.equal(G.buyPlot('sa_shore'), true); assert.equal(S.gold, 2000 - 300); assert.equal(G.buyPlot('sa_shore'), false);
 assert.ok(S.crestBox.awards.includes('property:plot'));
 standIn('em_millrow'); S.flags.builderCharter = false; assert.equal(G.buyPlot('em_millrow'), true, 'Emberwell plots need no charter');
@@ -115,7 +115,7 @@ G.give('logs', 5); assert.doesNotMatch(G.buildWhy('ca_shafthouse'), /level/i, 'v
 S.skills.construction = 400; assert.equal(G.skillLevel('construction') >= 2, true);
 assert.equal(G.buildStage('ca_shafthouse'), true); assert.equal(G.buildWhy('ca_shafthouse') !== '', true);
 // working on a plot needs you to be in that town
-standIn('sa_shore'); assert.match(G.buildWhy('ca_shafthouse'), /Be in Cairn/);
+standIn('sa_shore'); assert.doesNotMatch(G.buildWhy('ca_shafthouse'), /Be in/, 'where you stand never blocks a build');
 
 // guilds: requirements, fee, perks, one join, crest
 S = fresh(); S.gold = 1000;

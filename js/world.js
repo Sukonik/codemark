@@ -5,7 +5,7 @@ import * as Maps from './maps.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, registerPerson, ensureWalk, registerActor, registerMob, registerAnimal } from './v6people.js';
 import { UI, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, offerLocate, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
-import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
+import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makeUpgradeArt, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
 import * as C from './controls.js';
@@ -29,7 +29,7 @@ export class WorldScene extends Phaser.Scene {
     this.oy = NORTH.length; this.cols = W.width; this.rows = W.height + this.oy; const ALLROWS = [...NORTH, ...W.rows]; this.allRows = ALLROWS;
     this.cooldown = 0; this.minuteAcc = 0; this.saveAcc = 0; this.regenAcc = 0; this.spawnAcc = 0; this.lowHpAt = -1e9;
 
-    registerTreeChars(G.D.world.treeChars); makeTrees(this, G.D.trees?.trees); makeTileset(this); makeVehicles(this); makeProps(this); makeJungle(this); makeBeasts(this); makePaperBoss(this); makeMarkShrine(this);
+    registerTreeChars(G.D.world.treeChars); makeTrees(this, G.D.trees?.trees); makeTileset(this); makeVehicles(this); makeUpgradeArt(this); makeProps(this); makeJungle(this); makeBeasts(this); makePaperBoss(this); makeMarkShrine(this);
     makePerson(this, 'hero', { cloak: S.crest.c1, trim: S.crest.c2 === S.crest.c1 ? '#e8c15a' : S.crest.c2 });
     this.v6 = {};                                       // v0.26: people are drawn the first time you walk near them (see upgradeNpc), not all 260 at launch
     this.v6recipe = id => D.sprites.people?.[id] || D.sprites.outfits?.[id];
@@ -1415,6 +1415,9 @@ export class WorldScene extends Phaser.Scene {
         makeBuilding(this, b);
         keep(this.add.image(x * T - 4, y * T - 16, 'bld_' + b.id).setOrigin(0).setDepth((y + h) * T));
         this.plotDoors.push({ id: b.id, door: b.door, kind: 'plot', plot: def.id });
+        // v0.27.2: every upgrade you add stands next to the house (decor, never in the way)
+        const slots = [[x + w, y + h - 1], [x - 1, y + h - 1], [x + w, y + h - 3], [x - 1, y + h - 3], [x + w, y + 1], [x - 1, y + 1], [x + w - 2, y + h], [x + 2, y + h], [x + w + 1, y + h - 2], [x - 2, y + h - 2], [x + w + 1, y + 1], [x - 2, y + 1]];
+        (own.up || []).forEach((uid, i) => { const sl = slots[i % slots.length]; if (this.textures.exists('upg_' + uid)) keep(this.add.image(sl[0] * T + 16, (sl[1] + 1) * T + 4, 'upg_' + uid).setOrigin(0.5, 1).setDepth((sl[1] + 1) * T + 4)); });
         continue;
       }
       const owned = !!own, col = owned ? 0xe8c15a : 0xcfd8e0;
