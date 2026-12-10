@@ -394,6 +394,28 @@
     "type": "flag",
     "id": "rolfFriend"
    }
+  },
+  {
+   "id": "property:furnished",
+   "category": "property",
+   "name": "Home Comforts",
+   "icon": "pick",
+   "description": "Furnish a finished home in Yuhold with a set.",
+   "when": {
+    "type": "furnished",
+    "count": 1
+   }
+  },
+  {
+   "id": "property:good_neighbor",
+   "category": "property",
+   "name": "Good Neighbor",
+   "icon": "crown",
+   "description": "Host a block party for your Yuhold neighbors.",
+   "when": {
+    "type": "parties",
+    "count": 1
+   }
   }
  ],
  "box": {

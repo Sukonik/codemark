@@ -692,6 +692,66 @@
    "seller": "Mei Yun",
    "damaged": true,
    "blurb": "Mei Yun designed it, the sea took its harbor and nobody has lived in it since. A very good staircase, and a view over the Magma Fields instead of the water. Restoration, not new building."
+  },
+  {
+   "id": "yh_slag_row_c",
+   "name": "Slag Row Lot C",
+   "place": "yuhold",
+   "rect": [
+    153,
+    528,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 540,
+   "seller": "Marek Holtzen",
+   "blurb": "The third of the basalt row lots. Close to the Slag Tap, which the seller calls a feature."
+  },
+  {
+   "id": "yh_lantern_loft",
+   "name": "Lantern Loft",
+   "place": "yuhold",
+   "rect": [
+    159,
+    516,
+    4,
+    4
+   ],
+   "size": "small",
+   "price": 560,
+   "seller": "Marek Holtzen",
+   "blurb": "A narrow lot by the plaza road. Haruka Mori says it is the best place in Yuhold to hang a lantern."
+  },
+  {
+   "id": "yh_anvil_terrace",
+   "name": "Anvil Terrace",
+   "place": "yuhold",
+   "rect": [
+    156,
+    538,
+    6,
+    3
+   ],
+   "size": "medium",
+   "price": 1450,
+   "seller": "Aren Brannoch",
+   "blurb": "A wide step above the street with room for a proper house and a long table."
+  },
+  {
+   "id": "yh_ember_court",
+   "name": "Ember Court",
+   "place": "yuhold",
+   "rect": [
+    153,
+    533,
+    6,
+    4
+   ],
+   "size": "medium",
+   "price": 1300,
+   "seller": "Aren Brannoch",
+   "blurb": "A courtyard lot. The neighbors will want to meet you, and the courtyard is where they will do it."
   }
  ],
  "blueprints": [

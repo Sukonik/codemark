@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.26.3",
+   "name": "Yuhold Housing II",
+   "date": "2026-12-10",
+   "commit": "4b9a4f7",
+   "summary": "Yuhold homes get more plots, furnishing sets, four neighbors who move in and a block party.",
+   "highlights": [
+    "Four more plots in Yuhold",
+    "Three furnishing sets with daily gifts and Comfort",
+    "Four proposed neighbors move in as you finish homes",
+    "Block party that pays back more the more furnished the street is",
+    "Two new deeds; old saves load untouched"
+   ],
+   "screenshots": [
+    "furnish.jpg",
+    "phone-neighbors.jpg",
+    "street.jpg"
+   ]
+  },
+  {
    "version": "v0.26.2",
    "name": "Compass, Locate, Navigation Expanded",
    "date": "2026-12-10",

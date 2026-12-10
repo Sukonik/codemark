@@ -73,6 +73,7 @@ function defaults() {
     markbook: { met: {} },
     followers: { cap: 4, packs: {}, party: [], waiting: {}, wield: {}, said: {}, settings: { distance: 'snug', talk: 'often' }, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {} },
     land: { plots: {} },
+    yuhold: { parties: 0, lastParty: -99 },
     guilds: {},
     weapons: [],
     equipped: null,
@@ -1083,6 +1084,62 @@ export function buildStage(id) {
   if (p.stage >= bp.stages.length) { p.done = true; p.damaged = false; logEvent(`${bp.restore ? 'Restored' : 'Built'}: ${bp.name} on ${def.name}`); }
   emit('land'); checkDeeds(); autosave(); return true;
 }
+
+// ---- v0.26.3: Yuhold housing II. Furnishing sets, neighbors who move in, and the block party (data/housing2.json) ----
+export const H2 = () => D.housing2 || { neighbors: [], sets: [], party: {} };
+export const furnishSet = id => H2().sets.find(s => s.id === id);
+export const furnishedSets = plotId => S.land.plots[plotId]?.furnish || [];
+export const plotComfort = plotId => furnishedSets(plotId).reduce((n, id) => n + (furnishSet(id)?.comfort || 0), 0);
+export const yhHomes = () => (D.land?.plots || []).filter(p => p.place === H2().place && S.land.plots[p.id]?.done);
+export const yhComfort = () => yhHomes().reduce((n, p) => n + plotComfort(p.id), 0);
+export const yhNeighbors = () => H2().neighbors.filter(n => S.flags[n.flag]);
+export function furnishWhy(plotId, setId) {
+  const p = S.land.plots[plotId], def = plotDef(plotId), set = furnishSet(setId);
+  if (!p?.done || !def || !set) return 'Finish the home first';
+  if (def.place !== H2().place) return 'These sets are made for Yuhold homes';
+  if (furnishedSets(plotId).includes(setId)) return 'Already in the home';
+  if (placeNow() !== def.place) return 'Be in Yuhold to furnish this';
+  if (S.gold < deal(set.price, 'property')) return `Needs ${deal(set.price, 'property')} gold`;
+  for (const [k, n] of Object.entries(set.needs || {})) if ((S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k}`;
+  return '';
+}
+export function furnishBuy(plotId, setId) {
+  if (!S || furnishWhy(plotId, setId)) return false;
+  const set = furnishSet(setId); S.gold -= deal(set.price, 'property');
+  for (const [k, n] of Object.entries(set.needs || {})) take(k, n);
+  (S.land.plots[plotId].furnish ||= []).push(setId);
+  logEvent(`Furnished ${plotDef(plotId).name}: ${set.name}`); emit('gold'); emit('land'); checkDeeds(); autosave(); return true;
+}
+export function partyWhy() {
+  const P = H2().party, Y = S.yuhold || {};
+  if (placeNow() !== H2().place) return 'Be in Yuhold to host it';
+  if (yhNeighbors().length < P.minNeighbors) return `Needs ${P.minNeighbors} neighbors. They move in as you finish homes in Yuhold`;
+  if (yhComfort() < P.minComfort) return `Needs ${P.minComfort} comfort. Furnish your homes (now ${yhComfort()})`;
+  if (S.time.day - (Y.lastParty ?? -99) < P.cooldownDays) return `The street is still tired. Try again in ${P.cooldownDays - (S.time.day - Y.lastParty)} day(s)`;
+  if (S.gold < P.cost.gold) return `Needs ${P.cost.gold} gold`;
+  for (const [k, n] of Object.entries(P.cost)) if (k !== 'gold' && (S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k}`;
+  return '';
+}
+export function hostParty() {
+  if (!S || partyWhy()) return null;
+  const P = H2().party, n = yhNeighbors().length, c = yhComfort();
+  S.gold -= P.cost.gold; for (const [k, v] of Object.entries(P.cost)) if (k !== 'gold') take(k, v);
+  const back = n * P.goldPerNeighbor + c * P.goldPerComfort; S.gold += back; S.stats.earned += back;
+  addStanding(P.standing); const Y = (S.yuhold ||= { parties: 0, lastParty: -99 }); Y.parties++; Y.lastParty = S.time.day;
+  advance(120); logEvent(`Block party in Yuhold: ${n} neighbors came, the street gave ${back} gold toward the cost`);
+  emit('gold'); checkDeeds(); autosave(); return { neighbors: n, comfort: c, back, lines: P.lines };
+}
+function yuholdDawn() {   // neighbors move in as homes finish, leave a gift every 3rd day; furnished homes stock their shelves
+  const H = H2(), homes = yhHomes().length;
+  H.neighbors.forEach((n, i) => {
+    if (!S.flags[n.flag] && homes >= n.homes) { S.flags[n.flag] = true; logEvent(`${D.npcs.npcs.find(x => x.id === n.id)?.name || n.id} moved in near your home in Yuhold`); }
+    if (S.flags[n.flag] && (S.time.day + i) % 3 === 0) for (const [k, v] of Object.entries(n.gift || {})) give(k, v);
+  });
+  const got = {};
+  for (const p of yhHomes()) for (const id of furnishedSets(p.id)) for (const [k, v] of Object.entries(furnishSet(id)?.gives || {})) got[k] = (got[k] || 0) + v;
+  for (const [k, v] of Object.entries(got)) give(k, v);
+  if (Object.keys(got).length) logEvent('Your furnished homes stocked: ' + Object.entries(got).map(([k, v]) => `${v} ${item(k)?.name || k}`).join(', '));
+}
 // ---- v0.16.4: Cass's hunting lodge, and what a lodge puts on the table ----
 export const CA = () => D.tidelove?.cass || {};
 export const lodgeOwned = () => !!S.land.plots[CA().plot]?.done;
@@ -1458,7 +1515,7 @@ function staffDawn() {
    // servants with a household task bring something back at dawn
   const out = [];
   for (const c of S.crew) { c.days = (c.days || 0) + 1; addTrust(c, 1); }   // fair pay and time build Trust
-  stewardTend();
+  stewardTend(); yuholdDawn();
   const TH = EM().thane || {}, SUP = EM().support || {};
   for (const c of S.crew) {   // v0.15.3: thanes at home guard the hearth; stewards and thanes from rescues trade through their kin
     if (c.npc && SUP[c.kind]) { S.gold += SUP[c.kind]; S.stats.earned += SUP[c.kind]; out.push(`${SUP[c.kind]} gold of trade from ${c.name.split(' ')[0]}`); }
@@ -1745,6 +1802,8 @@ export function met(c) {
     case 'guild': return !!S.guilds[c.id];
     case 'party': return (c.ids || []).every(isActive);   // v0.25.4.1: everyone in the list is in your active party at once
     case 'plots': return Object.keys(S.land.plots).length >= c.count;
+    case 'furnished': return Object.values(S.land.plots).reduce((n, p) => n + (p.furnish?.length || 0), 0) >= c.count;   // v0.26.3
+    case 'parties': return (S.yuhold?.parties || 0) >= c.count;
     case 'built': return Object.values(S.land.plots).some(p => p.done && (!c.id || p.bp === c.id));
     case 'met': return !!S.markbook.met[c.npc];
     case 'standing': return (S.kingdom?.standing || 0) >= c.min;
