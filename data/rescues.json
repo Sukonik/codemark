@@ -319,7 +319,8 @@
     "text": "Isolde wants two bundles of wool for a warm river cloak.",
     "name": "Fetch wool"
    },
-   "base": "saltby_shadow_lodge"
+   "base": "saltby_shadow_lodge",
+   "homePlace": "saltby"
   },
   {
    "id": "fort_smith",

@@ -1720,6 +1720,34 @@ export function resolveRescue(id, { role = 'role', bond = null, dest = null } = 
   questWaitCheck();   // v0.25.4.1: a chain quest waiting on this rescue's flag moves on
   emit('rescue'); emit('crew'); emit('gold'); checkDeeds(); autosave(); return { ok: true, msg };
 }
+
+// ---- v0.26.6: rescued people stay visible. Servants, stewards and thanes stand outside your property; people sent home stand in their town ----
+function townDoorNear(x, y) {   // the door of the building closest to a tile, in the nearest town
+  const places = (D.world?.places || []).filter(p => p.rect && (D.world.buildings || []).filter(b => b.x >= p.rect[0] && b.x <= p.rect[2] && b.y >= p.rect[1] && b.y <= p.rect[3]).length >= 3);
+  const near = places.map(p => ({ p, d: Math.hypot((p.rect[0] + p.rect[2]) / 2 - x, (p.rect[1] + p.rect[3]) / 2 - y) })).sort((a, b) => a.d - b.d)[0]?.p; if (!near) return null;
+  const bs = D.world.buildings.filter(b => b.x >= near.rect[0] && b.x <= near.rect[2] && b.y >= near.rect[1] && b.y <= near.rect[3]);
+  const cx = (near.rect[0] + near.rect[2]) / 2, cy = (near.rect[1] + near.rect[3]) / 2, b = bs.sort((a, c) => Math.hypot(a.door[0] - cx, a.door[1] - cy) - Math.hypot(c.door[0] - cx, c.door[1] - cy))[0];
+  return b ? { tile: [b.door[0], b.door[1] + 2], town: near.id } : null;
+}
+export function rescuedAt(npcId) {   // where a rescued person stands now: { plot } outside a property, { tile } in a town, or null (with you, or no place to stand)
+  const rid = Object.keys(S.rescues || {}).find(id => rescueDef(id)?.hostage === npcId && S.rescues[id].state === 'done'); if (!rid) return null;
+  const r = rescueDef(rid), st = S.rescues[rid], c = S.crew.find(x => x.npc === npcId);
+  if (partyIds().includes(npcId) || ['follower', 'court'].includes(st.outcome)) return null;
+  if (r.crowns || r.royal) return null;   // the Three Crowns and the princess keep their own places
+  if (c && ['servant', 'steward', 'thane'].includes(c.kind)) {
+    if (c.home && S.land.plots[c.home]) return { plot: c.home, why: c.kind === 'thane' ? 'Thane of ' : 'Tends ' };
+    const venture = c.assigned && (D.world.buildings || []).find(b => b.id === c.assigned); if (venture) return { tile: [venture.door[0], venture.door[1] + 2], why: 'Works at ' };
+    const first = Object.entries(S.land.plots).find(([, p]) => p.done); if (first) return { plot: first[0], why: 'Stays at ' };
+    const home = (D.world.buildings || []).find(b => b.id === 'home'); if (home) return { tile: [home.door[0] + 2, home.door[1] + 2], why: 'Stays in ' };
+    return null;
+  }
+  if (st.outcome === 'mansion' && mansionDef() && S.land.plots[MN().plot]) return { plot: MN().plot, why: 'Sheltered at ' };
+  if (['safety', 'returned'].includes(st.outcome)) {
+    if (r.enslaved) { const ly = (D.world.places || []).find(p => p.id === (EM().kingdoms?.k2?.place || 'lyceria')); if (ly) { const t = townDoorNear((ly.rect[0] + ly.rect[2]) / 2, (ly.rect[1] + ly.rect[3]) / 2); if (t) return { ...t, why: 'Safe in ' }; } }
+    const hp = r.homePlace && (D.world.places || []).find(p => p.id === r.homePlace), t = r.home ? { tile: r.home } : hp ? townDoorNear((hp.rect[0] + hp.rect[2]) / 2, (hp.rect[1] + hp.rect[3]) / 2) : townDoorNear(r.site?.[0] ?? 0, r.site?.[1] ?? 0); if (t) return { ...t, why: 'Home in ' };
+  }
+  return null;
+}
 export function produceVentures() {}   // v0.13.3: businesses now work once a day, at dawn (see ventureProduce), not every hour
 function ventureProduce() {   // each owned business turns what is on its shelves into goods, up to its batches a day
   for (const v of ownedVentures()) {
