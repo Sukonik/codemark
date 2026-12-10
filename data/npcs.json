@@ -7997,6 +7997,94 @@
    ],
    "tags": "original fantasy RPG Three Crowns quest giver, proposed",
    "quest": "three_crowns"
+  },
+  {
+   "id": "mirela_costa",
+   "name": "Mirela Costa",
+   "x": 166,
+   "y": 517,
+   "cloak": "#3a8a9a",
+   "skin": "#c89070",
+   "role": "Glassblower",
+   "where": "Yuhold, near your home",
+   "lines": [
+    "Mirela Costa, glass. I took the empty lot because the glory hole in my old shop kept tripping the harbor inspector.",
+    "In Yuhold the furnace is free if you ask nicely. I ask very nicely. I also bring cookies.",
+    "If you ever need a window that does not melt, you know where I live now. Right next door, which is the nice part."
+   ],
+   "proposed": true,
+   "needsFlag": "yhNeighbor1",
+   "bio": "Glassblower, from Port Marisol. PROPOSED character, DRAFT lines. Moves in beside you once you finish homes in Yuhold.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Yuhold neighbor, proposed"
+  },
+  {
+   "id": "hakon_ellefsen",
+   "name": "Hakon Ellefsen",
+   "x": 166,
+   "y": 526,
+   "cloak": "#4a4a52",
+   "skin": "#d8a888",
+   "role": "Charcoal burner",
+   "where": "Yuhold, near your home",
+   "lines": [
+    "Hakon Ellefsen. I make charcoal. In Yuhold that is like selling water to a river, but the dwarves have excellent manners about it.",
+    "I moved in next to you because you build quietly. I like quiet. I like it about as much as I like noise, to be honest.",
+    "If you ever have a block party, tell me early. I will bring the good coals and I will not make a speech."
+   ],
+   "proposed": true,
+   "needsFlag": "yhNeighbor2",
+   "bio": "Charcoal burner, from the Northern Fjords. PROPOSED character, DRAFT lines. Moves in beside you once you finish homes in Yuhold.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Yuhold neighbor, proposed"
+  },
+  {
+   "id": "soraya_mehr",
+   "name": "Soraya Mehr",
+   "x": 166,
+   "y": 534,
+   "cloak": "#6a3a8a",
+   "skin": "#a8683a",
+   "role": "Clockmaker",
+   "where": "Yuhold, near your home",
+   "lines": [
+    "Soraya Mehr, clocks. Yuhold has so many anvils that every hour sounds like a surprise. I want to fix that.",
+    "A good clock is a very small argument with time. Mine usually win by about a minute.",
+    "I made one for the neighbor on the other side. It ticks in a friendly way. You can have one when you are done furnishing."
+   ],
+   "proposed": true,
+   "needsFlag": "yhNeighbor3",
+   "bio": "Clockmaker, from Lyceria. PROPOSED character, DRAFT lines. Moves in beside you once you finish homes in Yuhold.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Yuhold neighbor, proposed"
+  },
+  {
+   "id": "tomas_okoro",
+   "name": "Tomas Okoro",
+   "x": 166,
+   "y": 545,
+   "cloak": "#8a5a2a",
+   "skin": "#5a3420",
+   "role": "Basalt mason",
+   "where": "Yuhold, near your home",
+   "lines": [
+    "Tomas Okoro, mason. I cut basalt for half the street and I will cut some for you if you ask politely and bring lunch.",
+    "This rock is wonderful. It is hard, warm and it never argues. I have been married to people who argued.",
+    "A good wall is a promise to the next ten years. I try to make promises I can keep."
+   ],
+   "proposed": true,
+   "needsFlag": "yhNeighbor4",
+   "bio": "Basalt mason, from the Sunward Coast. PROPOSED character, DRAFT lines. Moves in beside you once you finish homes in Yuhold.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Yuhold neighbor, proposed"
   }
  ]
 }

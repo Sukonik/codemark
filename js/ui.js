@@ -1735,7 +1735,35 @@ export function openPlotHome(plotId) {
   if (!bp) return;
   if (bp.castle) return openCastle(def.name);
   if (bp.income) return dialog([[def.name, `A roofed stall with a rented hand. It earns ${bp.income} gold every morning, paid when the day turns.`]]);
+  if (def.place === G.H2().place) return openSheet(def.name, [homeTab(), furnishTab(plotId), neighborsTab()]);   // v0.26.3: Yuhold homes
   openHome(def.name);
+}
+function furnishTab(plotId) {
+  return {
+    id: 'furnish', label: 'Furnish',
+    render: () => {
+      const own = G.furnishedSets(plotId), H = G.H2();
+      const rows = H.sets.map(s => { const has = own.includes(s.id), why = has ? '' : G.furnishWhy(plotId, s.id);
+        return `<li class="row"><span class="grow"><b>${esc(s.name)}</b><small>${esc(s.blurb)}<br>Comfort +${s.comfort} · ${Object.entries(s.needs || {}).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)}`).join(', ')} · ${G.deal(s.price, 'property')} gold</small>${why && !has ? `<small class="note">${esc(why)}</small>` : ''}</span>${has ? '<span class="num">In the home</span>' : `<button class="primary" data-furn="${s.id}" ${why ? 'disabled' : ''}>Furnish</button>`}</li>`; }).join('');
+      return `<p>Comfort in this home: <b>${G.plotComfort(plotId)}</b>. All Yuhold homes together: <b>${G.yhComfort()}</b>. Comfort is what makes a block party worth it.</p><ul class="list">${rows}</ul>`;
+    },
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-furn]'); if (!b) return; if (G.furnishBuy(plotId, b.dataset.furn)) { toast(`Furnished: ${G.furnishSet(b.dataset.furn).name}`, 'good big'); refreshHud(); } renderSheet(); },
+  };
+}
+function neighborsTab() {
+  return {
+    id: 'neighbors', label: 'Neighbors',
+    render: () => {
+      const H = G.H2(), P = H.party, Y = G.S.yuhold || {}, homes = G.yhHomes().length;
+      const rows = H.neighbors.map(n => { const info = G.npcInfo(n.id), here = G.S.flags[n.flag];
+        return `<li class="row"><span class="grow"><b>${esc(info?.name || n.id)}</b><small>${here ? esc(info?.role || 'Neighbor') + ' · lives nearby' : `Moves in when you have ${n.homes} finished home${n.homes > 1 ? 's' : ''} in Yuhold`}</small></span><span class="num">${here ? 'Moved in' : `${Math.min(homes, n.homes)} of ${n.homes}`}</span></li>`; }).join('');
+      const why = G.partyWhy();
+      return `<p>Finish homes in Yuhold and neighbors move in. Every third day they leave a small gift at your door.</p><ul class="list">${rows}</ul>
+        <h3 class="section">${esc(P.name)}</h3><p>${P.cost.gold} gold and ${P.cost.bread} bread. The street gives back ${P.goldPerNeighbor} gold per neighbor and ${P.goldPerComfort} per point of comfort, and your standing with the folk grows. Parties so far: <b>${Y.parties || 0}</b>.</p>
+        <button class="primary" id="hostParty" ${why ? 'disabled' : ''}>Host a block party</button>${why ? `<p class="note">${esc(why)}</p>` : ''}`;
+    },
+    bind: body => body.onclick = e => { if (!e.target.closest('#hostParty')) return; const r = G.hostParty(); if (r) { closeSheet(); dialog(r.lines.map(l => ['', l]), () => { toast(`Block party! The street gave ${r.back} gold`, 'gold big'); refreshHud(); }); } else renderSheet(); },
+  };
 }
 
 // ---------- Guilds ----------

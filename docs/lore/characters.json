@@ -6902,6 +6902,68 @@
           "snapshot": null
         }
       }
+    ],
+    "Yuhold neighbors (proposed)": [
+      {
+        "name": "Mirela Costa",
+        "where": "Yuhold, near your home",
+        "who": "Glassblower, age 37, from Port Marisol.",
+        "unique": "Moves in beside you once you finish homes in Yuhold and comes to the block party.",
+        "design": {
+          "appearance": "Bun hair, apron, herb.",
+          "signature": "herb",
+          "hook": "From Port Marisol."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Hakon Ellefsen",
+        "where": "Yuhold, near your home",
+        "who": "Charcoal burner, age 58, from the Northern Fjords.",
+        "unique": "Moves in beside you once you finish homes in Yuhold and comes to the block party.",
+        "design": {
+          "appearance": "Waves hair, leather, satchel.",
+          "signature": "satchel",
+          "hook": "From the Northern Fjords."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Soraya Mehr",
+        "where": "Yuhold, near your home",
+        "who": "Clockmaker, age 44, from Lyceria.",
+        "unique": "Moves in beside you once you finish homes in Yuhold and comes to the block party.",
+        "design": {
+          "appearance": "Braid hair, robe, scroll.",
+          "signature": "scroll",
+          "hook": "From Lyceria."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Tomas Okoro",
+        "where": "Yuhold, near your home",
+        "who": "Basalt mason, age 49, from the Sunward Coast.",
+        "unique": "Moves in beside you once you finish homes in Yuhold and comes to the block party.",
+        "design": {
+          "appearance": "Buzz hair, tunic, pick.",
+          "signature": "pick",
+          "hook": "From the Sunward Coast."
+        },
+        "setting": "Yuhold",
+        "kingdom": "Yuhold",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [

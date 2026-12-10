@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.26.3 Yuhold Housing II** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.26.3/) · [guide](#yuhold-housing-ii-v0263)) 2026-12-10. Yuhold Housing II (v0.26.3): more plots, furnishing sets, neighbors that move in and a block party.
+
 **v0.26.2 Compass, Locate, Navigation Expanded** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.26.2/) · [guide](#compass-locate-navigation-expanded-v0262)) 2026-12-10. Compass, Locate, Navigation Expanded (v0.26.2): Locate pins, the 7 key, a floating pin button and a numbered quest list.
 
 **v0.26.1 Captors Count** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.26.1/) · [guide](#captors-count-v0261)) 2026-12-09. Captors Count (v0.26.1): fixes rescue missions that would not complete, such as The Lost Navigator.
@@ -305,7 +307,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.26.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.26.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.26.3** Yuhold Housing II | 2026-12-10 | Yuhold: more plots, furnishing sets, neighbors and a block party. | [Play](https://sukonik.github.io/codemark/versions/v0.26.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.3/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.26.2** Compass, Locate, Navigation Expanded | 2026-12-10 | Locate everywhere: pins, 7 key, pin button, accept prompt, numbered list. | [Play](https://sukonik.github.io/codemark/versions/v0.26.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.2/m/) | [source](https://github.com/Sukonik/codemark/commit/2a5888a) |
 | **v0.26.1** Captors Count | 2026-12-09 | Fix: rescue captor kills count again. | [Play](https://sukonik.github.io/codemark/versions/v0.26.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.1/m/) | [source](https://github.com/Sukonik/codemark/commit/5821ef8) |
 | **v0.26** Speed Pass | 2026-12-09 | Lazy people, animals and plants; new game to first scene roughly four times faster. | [Play](https://sukonik.github.io/codemark/versions/v0.26/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26/m/) | [source](https://github.com/Sukonik/codemark/commit/82438d8) |
@@ -1039,6 +1042,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Yuhold Housing II (v0.26.3)
+
+Finish a home in Yuhold, open it and use the Furnish and Neighbors tabs. Plan notes: docs/plans/v0.26.3-yuhold-housing-2.md.
 
 ## Compass, Locate, Navigation Expanded (v0.26.2)
 
@@ -1817,7 +1824,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.26.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.26.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
