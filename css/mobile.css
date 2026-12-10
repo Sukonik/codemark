@@ -175,3 +175,49 @@ button,.dialog,.sheet,#game{touch-action:manipulation}
 /* v0.26.2: Locate pin follows the glass style on phones */
 .locatebtn{background:var(--glass);border-color:var(--ring);color:#fff;right:calc(132px + var(--sar));bottom:calc(58px + var(--sab));width:58px;height:58px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .locatebtn.on{background:rgba(232,193,90,.5);border-color:#fff}
+
+/* v0.26.4.1: phone controls and HUD, anti-clutter. Smaller action button, combat button at its up-left diagonal, left-handed mirror, compact top-left HUD. */
+body{--as:76px;--ax:28px;--ab:40px;--cs:46px}
+body.has-combat{--as:58px}
+@media(orientation:landscape) and (max-height:500px){body{--as:68px;--ax:40px;--ab:26px}body.has-combat{--as:54px}}
+@media(min-width:700px) and (min-height:600px){body{--as:112px;--ax:var(--inset);--ab:64px;--cs:60px}body.has-combat{--as:84px}}
+.action{width:var(--as);height:var(--as);right:calc(var(--ax) + var(--sar));bottom:calc(var(--ab) + var(--sab))}
+.action .lbl{max-width:calc(var(--as) - 14px)}
+body.has-combat .action .lbl{font-size:10px}
+.action svg{width:calc(var(--as)*.36);height:calc(var(--as)*.36)}
+.combatbtn{background:var(--glass);border-color:var(--ring);right:calc(var(--ax) + var(--as)*.95 + var(--sar));bottom:calc(var(--ab) + var(--as)*.95 + var(--sab))}
+.locatebtn{right:calc(var(--ax) + var(--as) + 22px + var(--sar));bottom:calc(var(--ab) + 6px + var(--sab));width:48px;height:48px}
+body.lefty .joy{left:auto;right:calc(22px + var(--sar))}
+@media(orientation:landscape) and (max-height:500px){body.lefty .joy{right:calc(44px + var(--sar))}body.lefty .sidebtns{right:auto;left:calc(138px + var(--sal))}}
+@media(min-width:700px) and (min-height:600px){body.lefty .joy{right:calc(var(--inset) + var(--sar))}body.lefty .sidebtns{right:auto;left:calc(var(--inset) + 32px + var(--sal))}}
+body.lefty .action{right:auto;left:calc(var(--ax) + var(--sal))}
+body.lefty .combatbtn{right:auto;left:calc(var(--ax) + var(--as)*.95 + var(--sal))}
+body.lefty .locatebtn{right:auto;left:calc(var(--ax) + var(--as) + 22px + var(--sal))}
+body.lefty .sidebtns{right:auto;left:calc(14px + var(--sal))}
+body.lefty .spellbar{left:auto;right:calc(12px + var(--sar))}
+body.lefty .touchzone{left:auto;right:0}
+@media(max-width:699px),(max-height:500px){
+  .hud-left{top:calc(8px + var(--sat));padding:4px 8px 4px 4px;gap:7px;border-radius:12px}
+  .hud-crest,.hud-crest svg{width:30px}
+  .hud-stats{width:88px;gap:2px}
+  .hud-house{font-size:11px}
+  .bar{height:11px;border-radius:6px}.bar i{border-radius:6px}.bar span{font-size:9px;line-height:11px}
+  .gold{font-size:11px}.gold::before{width:8px;height:8px;margin-right:4px}
+  .quick-icons{top:calc(66px + var(--sat));gap:5px}
+  .quick-icons .qi{width:34px;height:34px;min-height:0}
+  .quest-track .loc-pin,.quest-track button.loc-pin{min-height:0;height:20px;padding:0 7px;font-size:11px;margin-left:6px;vertical-align:middle}
+  .quick-icons .qi svg{width:17px;height:17px}.quick-icons .qi .emo{font-size:18px}
+  .quest-track{top:calc(106px + var(--sat));max-width:200px;font-size:12px;padding:4px 26px 4px 8px}
+  .quest-track b{font-size:11px}
+  .cr{top:calc(106px + var(--sat))}
+  .cr:not([hidden])~.quest-track{top:calc(164px + var(--sat))}
+  .cr[data-mode="detailed"]:not([hidden])~.quest-track{top:calc(194px + var(--sat))}
+  .cr[data-mode="minimal"]:not([hidden])~.quest-track{top:calc(138px + var(--sat))}
+}
+@media(orientation:landscape) and (max-height:500px){
+  .hud-left{top:calc(6px + var(--sat))}
+  .quick-icons{top:calc(62px + var(--sat))}
+  .quest-track{top:calc(102px + var(--sat))}
+  .cr,.cr[data-mode]{top:calc(102px + var(--sat))}
+  .cr:not([hidden])~.quest-track,.cr[data-mode="detailed"]:not([hidden])~.quest-track,.cr[data-mode="minimal"]:not([hidden])~.quest-track{top:calc(204px + var(--sat))}
+}

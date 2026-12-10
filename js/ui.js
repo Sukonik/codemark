@@ -130,6 +130,7 @@ export function startHud() {
   $('hudCrest').onclick = () => openMenu('crest');
   document.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => openMenu(b.dataset.tab); });
   $('btnAction').onclick = () => UI.onAction && UI.onAction();
+  { const c = $('btnCombat'); if (c) { const on = e => { e.preventDefault(); UI.combatHeld = true; UI.onCombat && UI.onCombat(); }, off = () => { UI.combatHeld = false; }; c.addEventListener('pointerdown', on); for (const t of ['pointerup', 'pointercancel', 'pointerleave']) c.addEventListener(t, off); } }   // v0.26.4.1: tap swings, hold keeps swinging
   $('btnCast').onclick = () => UI.onCast && UI.onCast();
   $('btnWeapon').onclick = () => openWheel();
   document.querySelectorAll('[data-qi]').forEach(b => { b.onclick = () => openMenu(b.dataset.qi); });   // v0.12.7: backpack, weapons, magic
@@ -138,7 +139,7 @@ export function startHud() {
   $('btnQuestCompass').onclick = () => openQuestCompass(); refreshCompassButton();
   $('questCompassGuide').onclick = () => openQuestCompass();
   { const r = $('compassRibbon'); r.onclick = () => openQuestCompass(); r.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openQuestCompass(); } }; }
-  wireLocateButton(); { const tt = $('questTrack'); if (tt) tt.addEventListener('click', e => { const b = e.target.closest('[data-locate]'); if (b) { e.stopPropagation(); locate(b.dataset.locate); } }); }
+  wireLocateButton(); { const tt = $('questTrack'); if (tt) tt.addEventListener('click', e => { if (e.target.closest('[data-qtx]')) { e.stopPropagation(); dismissedQuest = lastQuestHtml; refreshQuest(); refreshCompassGuide(); return; } const b = e.target.closest('[data-locate]'); if (b) { e.stopPropagation(); locate(b.dataset.locate); } }); }
   $('btnVehicle').onclick = () => { if (G.vehRiding()) { toast(G.vehDismount().msg, 'good'); refreshHud(); } else openMenu('vehicle'); };
   $('btnDog').onclick = () => UI.onDog && UI.onDog(); $('btnCat').onclick = () => UI.onCat && UI.onCat(); $('btnEagle').onclick = () => UI.onEagle && UI.onEagle();
   if (!window.__spellTimer) window.__spellTimer = setInterval(() => { if (G.S && !$('hud').hidden) { refreshSpellBar(); refreshCastBtn(); } }, 300);
@@ -159,7 +160,7 @@ export function refreshHud() {
   $('btnTerm').hidden = $('btnPhone').hidden = !G.hasJumpDrive();   // the JumpDrive wakes both
   refreshWeaponIcon();
   refreshLocateButton();
-  if (!$('btnAction').dataset.styled || $('btnAction').dataset.styled !== actionStyle()) { $('btnAction').dataset.styled = actionStyle(); applyActionStyle(); }
+  { const p = G.S.prefs || {}; $('btnCombat').hidden = !p.combatButton; document.body.classList.toggle('has-combat', !!p.combatButton); document.body.classList.toggle('lefty', !!p.leftHanded); }   // v0.26.4.1
   { const vb = $('btnVehicle'); if (vb) { vb.hidden = !(G.S.prefs?.vehicleButton && G.vehOwned().length); vb.classList.toggle('on', G.vehRiding()); } }
   { const r = $('btnRide'); if (r) { r.hidden = false; r.classList.toggle('on', !!G.S.mounts?.riding); r.setAttribute('aria-pressed', !!G.S.mounts?.riding); }
     for (const [k, id] of [['dog', 'btnDog'], ['cat', 'btnCat'], ['eagle', 'btnEagle']]) { const d = $(id); if (d) { d.hidden = G.S.pets?.buttons?.[k] === false || (k !== 'dog' && !G.S.pets?.buttons?.[k]); d.classList.toggle('on', !!G.petOutId(k)); } } }
@@ -238,6 +239,7 @@ export function wireMusicPad() {
   refreshMusicPad();
 }
 export function refreshClock() { $('hudClock').innerHTML = `<span class="d">Day ${G.S.time.day}</span>${G.clock()}`; }
+let dismissedQuest = null, lastQuestHtml = null;
 export function refreshQuest() {
   const el = $('questTrackText'); if (!el || !G.S) return;
   const live = G.D.quests.quests.filter(q => G.S.quests[q.id] && !G.S.quests[q.id].done), list = !!G.S.prefs?.questList, pin = id => locatePin(id);
@@ -254,28 +256,18 @@ export function refreshQuest() {
     const items = [...live.map(q => ({ id: 'quest:' + q.id, title: q.title, text: q.steps[G.S.quests[q.id].step]?.text || 'Objective needs review' })), ...jobItems];
     html = `<ol class="qlist">${items.map((it, i) => `<li><span class="qn">${i + 1}.</span><span class="qb"><b>${esc(it.title)}</b>${esc(it.text)}</span>${pin(it.id)}</li>`).join('')}</ol>`;
   } else html = (active ? `<b>${esc(active.title)}${pin('quest:' + active.id)}</b>${esc(active.steps[G.S.quests[active.id].step]?.text || 'Objective needs review')}` : '') + jobs.join('');
+  // v0.26.4.1: a small grey x hides the tracker until the objective changes
+  lastQuestHtml = html;
+  if (html && dismissedQuest === html) el.hidden = true;
+  if (html && !el.hidden) html += '<button class="qt-x" data-qtx type="button" aria-label="Dismiss quest tracker" title="Dismiss">×</button>';
   if(el.innerHTML!==html)el.innerHTML=html;
   refreshCompassGuide();
 }
 let lastAction = null, actionBtn = null;
-// v0.26.4: the action button can show a hand (interact) or a sword (melee: with nothing to use it swings your weapon). Settings > Controls.
-const ACT_ICON = { hand: '<path d="M8 12V5.500a1.500 1.500 0 0 1 3 0V11m0-1V4a1.500 1.500 0 0 1 3 0v6m0-4a1.500 1.500 0 0 1 3 0v6m0-3a1.500 1.500 0 0 1 3 0v6c0 4-2.500 7-6.500 7H12c-2.500 0-4-1.300-5.500-3.500L3.500 14.500a1.500 1.500 0 0 1 2.400-1.800L8 15" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>',
-  sword: '<path d="M14.500 3.500h6v6L10 20l-2-2zM7 15l-3.500 3.500 2 2L9 17M5 20l-2 2" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>' };
-export const actionStyle = () => G.S?.prefs?.actionStyle || 'default';
-export function applyActionStyle() {
-  const b = $('btnAction'); if (!b) return; const st = actionStyle();
-  let svg = b.querySelector('svg');
-  if (svg && b.dataset.sparkle == null) b.dataset.sparkle = svg.innerHTML;   // phone page: remember the sparkle
-  if (st === 'default') { if (svg && b.dataset.sparkle) svg.innerHTML = b.dataset.sparkle; else if (svg) svg.remove(); }
-  else { if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); b.insertBefore(svg, b.firstChild); } svg.innerHTML = ACT_ICON[st]; }
-  b.classList.toggle('act-has-icon', st !== 'default'); b.classList.toggle('act-sword', st === 'sword');
-  lastAction = undefined; setAction(lastLabel);
-}
-let lastLabel = null;
 export function setAction(label) {   // v0.23.5.6: the target scan calls this every 80 ms, so only touch the page when the label changes (no needless layout near doors and signs)
-  const l = label || null, sw = actionStyle() === 'sword'; if (l === lastAction && actionBtn) return; lastAction = l; lastLabel = l;
+  const l = label || null; if (l === lastAction && actionBtn) return; lastAction = l;
   const b = actionBtn = $('btnAction');
-  b.disabled = !l && !sw; (b.querySelector('.lbl') || b).textContent = l || (sw ? 'Strike' : 'Act');
+  b.disabled = !l; (b.querySelector('.lbl') || b).textContent = l || 'Act';
 }
 export function toast(msg, kind = '') {
   const t = document.createElement('div');
@@ -2097,8 +2089,9 @@ function renderSettings() {
     <li class="row"><span class="grow"><b>Vehicle button 🛞</b><small>Off by default. Adds a wheel button on screen once you own a vehicle: tap it to pick which bike, motorcycle or car to ride, and tap it again to get off.</small></span><label class="switch"><input type="checkbox" data-pref="vehicleButton" ${p.vehicleButton ? 'checked' : ''}> ${p.vehicleButton ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Intelligent maps 🧭</b><small>Off by default (regular maps). On, your town maps also use what your party and friends know: fighters mark enemy bases, a medic marks rest fires, and Ines and Kaia pencil in what they have found. Ask Ines in Saltby to explain.</small></span><label class="switch"><input type="checkbox" data-pref="intelligentMaps" ${p.intelligentMaps ? 'checked' : ''}> ${p.intelligentMaps ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Battery saver</b><small>Off by default. Caps the game at 30 frames per second and turns off the night glow, so phones stay cooler.</small></span><label class="switch"><input type="checkbox" data-pref="batterySaver" ${p.batterySaver ? 'checked' : ''}> ${p.batterySaver ? 'On' : 'Off'}</label></li></ul>
-    <h3 class="section">Action button</h3><ul class="list">
-    <li class="row"><span class="grow"><b>Action button icon</b><small>Default is the sparkle. Hand shows a hand for interacting. Sword turns it into a melee button: it still talks, opens and gathers, and when nothing is in reach it swings your weapon.</small><span class="btns" role="group" aria-label="Action button style" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${[['default', 'Default'], ['hand', '✋ Hand'], ['sword', '⚔️ Sword']].map(([v, n]) => `<button data-actstyle="${v}" style="${(p.actionStyle || 'default') === v ? '' : 'background:transparent;color:inherit;border:1px solid #5a6a5f'}" aria-pressed="${(p.actionStyle || 'default') === v}">${n}</button>`).join('')}</span></span></li>
+    <h3 class="section">Buttons</h3><ul class="list">
+    <li class="row"><span class="grow"><b>Combat button ⚔️</b><small>Off by default. Adds a sword button up and to the left of the action button. Tap it to swing your weapon (or your fists), hold it to keep swinging. The hand button stays for talking and gathering, and gets a bit smaller. Handy on phones.</small></span><label class="switch"><input type="checkbox" data-pref="combatButton" ${p.combatButton ? 'checked' : ''}> ${p.combatButton ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Left-handed layout</b><small>Off by default. Flips the bottom controls: the stick moves to the right and the action, combat and weapon buttons move to the left.</small></span><label class="switch"><input type="checkbox" data-pref="leftHanded" ${p.leftHanded ? 'checked' : ''}> ${p.leftHanded ? 'On' : 'Off'}</label></li>
     </ul>
     <h3 class="section">Navigation 📍</h3><ul class="list">
     <li class="row"><span class="grow"><b>Locate pin button 📍</b><small>Off by default. Adds a pin button beside the action button. Tap it to be guided to your quest (tap again to stop). Hold it to open the Quest Compass. The 7 key does the same.</small></span><label class="switch"><input type="checkbox" data-pref="locateButton" ${p.locateButton ? 'checked' : ''}> ${p.locateButton ? 'On' : 'Off'}</label></li>
@@ -2144,7 +2137,7 @@ function fsNote() {
 }
 function bindSettings(body) {
   body.onchange = e => { const k = e.target.dataset.pref; if (!k) return; G.setPref(k, e.target.checked); V.refit(); renderSheet(); refreshHud(); refreshQuest(); };
-  body.onclick = e => { const as = e.target.closest('[data-actstyle]'); if (as) { G.setActionStyle(as.dataset.actstyle); applyActionStyle(); return renderSheet(); } if (e.target.closest('[data-subreset]')) { G.resetSubs(); toast('Text style reset', 'good'); return renderSheet(); } const sb = e.target.closest('[data-subk]'); if (sb) { if (G.setSub(sb.dataset.subk, sb.dataset.subv)) renderSheet(); return; } const b = e.target.closest('[data-scr]'); if (!b) return; if (b.dataset.scr === 'fit') { V.refit(); renderSheet(); } else V.toggleFullscreen().then(() => setTimeout(renderSheet, 300)); };
+  body.onclick = e => { if (e.target.closest('[data-subreset]')) { G.resetSubs(); toast('Text style reset', 'good'); return renderSheet(); } const sb = e.target.closest('[data-subk]'); if (sb) { if (G.setSub(sb.dataset.subk, sb.dataset.subv)) renderSheet(); return; } const b = e.target.closest('[data-scr]'); if (!b) return; if (b.dataset.scr === 'fit') { V.refit(); renderSheet(); } else V.toggleFullscreen().then(() => setTimeout(renderSheet, 300)); };
 }
 
 // ---------- v0.10: Music page, rumors, the pier, bards and the duet ----------
