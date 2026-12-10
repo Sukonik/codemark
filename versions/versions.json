@@ -4,7 +4,7 @@
    "version": "v0.26.1",
    "name": "Captors Count",
    "date": "2026-12-09",
-   "commit": "pending",
+   "commit": "5821ef8",
    "summary": "Fixes rescue missions that would not complete: defeating the captors now counts again, so The Lost Navigator (and every other rescue) can be freed.",
    "highlights": [
     "Fixed: killing a rescue captor was not counted, so hostages kept saying 'N captors still stand' (a bug from v0.25.4.1)",
