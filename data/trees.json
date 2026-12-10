@@ -1218,7 +1218,8 @@
     "port_marisol",
     "cayo_perla",
     "isla_ron",
-    "roca_negra"
+    "roca_negra",
+    "maravel"
    ],
    "mix": {
     "coconut_palm": 4,
@@ -1346,6 +1347,17 @@
    "mix": {
     "baobab": 2,
     "acacia": 3
+   }
+  },
+  {
+   "place": "maravel",
+   "on": "n",
+   "n": 26,
+   "mix": {
+    "coconut_palm": 5,
+    "banana_plant": 1,
+    "beach_almond": 2,
+    "mango_tree": 1
    }
   }
  ]

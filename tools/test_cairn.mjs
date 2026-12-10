@@ -14,7 +14,8 @@ const W = G.D.world, tile = (x, y) => G.tileAt(x, y), NH = W.north.rows.length;
 const standIn = id => { const [x, y, w, h] = G.plotDef(id).rect; G.S.pos = { x: (x + 1) * 32 + 16, y: (y + 1) * 32 + 16 }; };
 
 // map: the hills road runs from Saltby's south road into Cairn, and the old map did not move
-assert.equal(W.width, 260); assert.ok(W.height > 44); assert.ok(W.rows.every(r => r.length === W.width));
+assert.equal(W.width, 370);   // v0.27.4: the Gate Isles added 110 columns on the east
+ assert.ok(W.height > 44); assert.ok(W.rows.every(r => r.length === W.width));
 assert.equal(W.rows[21][18], 'P'); assert.equal(W.buildings.find(b => b.id === 'store').x, 24); assert.equal(W.buildings.find(b => b.id === 'tavern').x, 8);   // Emberwell did not move; Saltby and Cairn were widened
 const solid = new Set('TRWb~H'), seen = new Set(), q = [[W.spawn[0], W.spawn[1]]];
 const blocked = new Set();
@@ -31,8 +32,8 @@ for (const b of W.buildings.filter(b => b.y >= 50 && b.kind === 'shop')) assert.
 for (const p of G.D.land.plots) {
   const [x, y, w, h] = p.rect, pl = W.places.find(z => z.id === p.place), [x0, y0, x1, y1] = pl.rect;
   assert.ok(x >= x0 && x + w - 1 <= x1 && y >= y0 && y + h - 1 <= y1, p.id + ' inside ' + p.place);
-  for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) { assert.ok('.,:%'.includes(tile(i, j)), `${p.id} tile ${i},${j}`); assert.ok(!blocked.has(j * W.width + i), p.id + ' not on a building'); }
-  const door = [x + Math.floor(w / 2), y + h]; assert.ok(p.unique || seen.has(door[1] * W.width + door[0]), p.id + ' door reachable');   // island plots are reached by boat
+  for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) { assert.ok('.,:%n'.includes(tile(i, j)), `${p.id} tile ${i},${j}`); assert.ok(!blocked.has(j * W.width + i), p.id + ' not on a building'); }
+  const door = [x + Math.floor(w / 2), y + h]; assert.ok(p.unique || p.place === 'maravel' || seen.has(door[1] * W.width + door[0]), p.id + ' door reachable');  
   for (const n of G.D.npcs.npcs) assert.ok(Math.hypot(n.x - door[0], n.y - door[1]) > 1.5, `${n.id} too close to the door of ${p.id}`);
   for (const o of G.D.land.plots) if (o !== p) assert.ok(x + w <= o.rect[0] || o.rect[0] + o.rect[2] <= x || y + h <= o.rect[1] || o.rect[1] + o.rect[3] <= y, `${p.id} overlaps ${o.id}`);
   assert.ok(G.D.npcs.npcs.some(n => n.name === p.seller), `${p.id} seller ${p.seller} is a real character`);
@@ -44,7 +45,7 @@ S = fresh(); const sign = G.plotSign(G.plotDef('ca_terrace'));
 assert.ok(sign[0].includes('Quarry Terrace') && sign[0].includes('Cairn')); assert.ok(sign.join(' ').includes('480 gold') && !/charter/i.test(sign.join(' ')), 'no charter needed to buy');
 standIn('ca_terrace'); S.gold = 999; G.buyPlot('ca_terrace'); assert.ok(G.plotSign(G.plotDef('ca_terrace')).join(' ').includes('Yours')); S = fresh();
 // signposts sit on open ground and not on buildings
-for (const p of G.D.land.plots) { const sx = p.rect[0], sy = p.rect[1] + p.rect[3]; assert.ok('.,:%'.includes(tile(sx, sy)) && !blocked.has(sy * W.width + sx), p.id + ' sign tile is open'); }
+for (const p of G.D.land.plots) { const sx = p.rect[0], sy = p.rect[1] + p.rect[3]; assert.ok('.,:%n'.includes(tile(sx, sy)) && !blocked.has(sy * W.width + sx), p.id + ' sign tile is open'); }
 
 // every town has somewhere to rest: Emberwell, Saltby and Cairn each have an inn, plus baths, dorm and cot
 const roomShops = Object.entries(G.D.biz.shops).filter(([, c]) => c.rooms);

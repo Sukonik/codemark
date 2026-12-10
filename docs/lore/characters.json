@@ -6964,6 +6964,248 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Gate Isles: Maravel (proposed)": [
+      {
+        "name": "Kasun Perera",
+        "where": "Maravel",
+        "who": "Harbor officer, age 52, from Maravel.",
+        "unique": "Lives and works in Maravel.",
+        "design": {
+          "appearance": "Short hair, tunic, scroll.",
+          "signature": "scroll",
+          "hook": "From Maravel."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Dilini Fernando",
+        "where": "Maravel",
+        "who": "Tea terrace keeper, age 44, from the hill country.",
+        "unique": "Lives and works in Maravel.",
+        "design": {
+          "appearance": "Bun hair, dress, basket.",
+          "signature": "basket",
+          "hook": "From the hill country."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Amara Jayasinghe",
+        "where": "Maravel",
+        "who": "Spice trader, age 47, from Maravel.",
+        "unique": "Lives and works in Maravel.",
+        "design": {
+          "appearance": "Braid hair, apron, basket.",
+          "signature": "basket",
+          "hook": "From Maravel."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Priya Nadarajah",
+        "where": "Maravel",
+        "who": "Innkeeper, age 41, from the north coast.",
+        "unique": "Lives and works in Maravel.",
+        "design": {
+          "appearance": "Updo hair, dress, ladle.",
+          "signature": "ladle",
+          "hook": "From the north coast."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ravi Selvaraj",
+        "where": "Maravel",
+        "who": "Fishers' cooperative head, age 56, from Maravel.",
+        "unique": "Lives and works in Maravel.",
+        "design": {
+          "appearance": "Short hair, tunic, fish.",
+          "signature": "fish",
+          "hook": "From Maravel."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Bhante Sumana",
+        "where": "Maravel",
+        "who": "Keeper of the dagoba, age 63, from Maravel.",
+        "unique": "Lives and works in Maravel.",
+        "design": {
+          "appearance": "Buzz hair, robe, scroll.",
+          "signature": "scroll",
+          "hook": "From Maravel."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Malini Gunawardena",
+        "where": "Maravel",
+        "who": "Land agent for Maravel, age 49, from Maravel.",
+        "unique": "Lives and works in Maravel.",
+        "design": {
+          "appearance": "Long hair, coat, scroll.",
+          "signature": "scroll",
+          "hook": "From Maravel."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Thilak Ranasinghe",
+        "where": "Maravel",
+        "who": "Paddy farmer, age 58, from Maravel.",
+        "unique": "Lives and works in Maravel.",
+        "design": {
+          "appearance": "Short hair, tunic, basket.",
+          "signature": "basket",
+          "hook": "From Maravel."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Nuwan Silva",
+        "where": "Maravel",
+        "who": "Ferry master, age 45, from Maravel.",
+        "unique": "Lives and works in Maravel.",
+        "design": {
+          "appearance": "Waves hair, tunic, satchel.",
+          "signature": "satchel",
+          "hook": "From Maravel."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Sanduni Wickrama",
+        "where": "Maravel",
+        "who": "Shell collector, age 11, from Maravel.",
+        "unique": "Lives and works in Maravel.",
+        "design": {
+          "appearance": "Ponytail hair, dress, basket.",
+          "signature": "basket",
+          "hook": "From Maravel."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Damon Cash",
+        "where": "The Gantry, Maravel",
+        "who": "Head of the Robot Guild, age 24, from the Burning District.",
+        "unique": "Robot Guild member and follower.",
+        "design": {
+          "appearance": "Spiky hair, battle, none.",
+          "signature": "none",
+          "hook": "From the Burning District."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Chip Croc",
+        "where": "The Gantry, Maravel",
+        "who": "Boxer, Robot Guild, age 28, from the Gold Coast.",
+        "unique": "Robot Guild member and follower.",
+        "design": {
+          "appearance": "Waves hair, battle, none.",
+          "signature": "none",
+          "hook": "From the Gold Coast."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "George Dachamp",
+        "where": "The Gantry, Maravel",
+        "who": "Fencer, Robot Guild, age 27, from the Rose Coast.",
+        "unique": "Robot Guild member and follower.",
+        "design": {
+          "appearance": "Slick hair, armor, estoc.",
+          "signature": "estoc",
+          "hook": "From the Rose Coast."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Rayna Kimura",
+        "where": "The Gantry, Maravel",
+        "who": "Mechanic, Robot Guild, age 23, from the Paper Isles.",
+        "unique": "Robot Guild member and follower.",
+        "design": {
+          "appearance": "Pixie hair, apron, none.",
+          "signature": "none",
+          "hook": "From the Paper Isles."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Lina Beardsley",
+        "where": "The Gantry, Maravel",
+        "who": "Pilot and medic, Robot Guild, age 22, from the Far East Shore.",
+        "unique": "Robot Guild member and follower.",
+        "design": {
+          "appearance": "Ponytail hair, battle, basket.",
+          "signature": "basket",
+          "hook": "From the Far East Shore."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Natali Zabigov",
+        "where": "The Gantry, Maravel",
+        "who": "Spear pilot, Robot Guild, age 26, from the Cold North.",
+        "unique": "Robot Guild member and follower.",
+        "design": {
+          "appearance": "Updo hair, battle, spear.",
+          "signature": "spear",
+          "hook": "From the Cold North."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [
@@ -7116,6 +7358,15 @@
       "leader": "Zeyna Kessar",
       "unique": "Caravan wardens and dune scouts with glass-edged scimitars. The Reach's own guild.",
       "proposed": true
+    },
+    {
+      "name": "The Robot Guild",
+      "weapon": "Power gauntlets",
+      "base": "Maravel",
+      "leader": "Damon Cash",
+      "unique": "Six pilots of walking frames from six homelands who settle everything in a practice circle. Fists first, frames second, manners always. Inspired by the Mobile Fighter G Gundam cast.",
+      "proposed": true,
+      "built": true
     }
   ],
   "design_notes": {

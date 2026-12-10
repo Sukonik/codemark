@@ -376,6 +376,50 @@ const JP = {
     ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 3; for (const x of [ox + 10, ox + w - 14]) { ctx.beginPath(); ctx.arc(x, top + h - 12, 7, 0, 7); ctx.stroke(); }   // rope coils
     ctx.fillStyle = '#2a2018'; ctx.fillRect(dx - 10, top + h - 26, 22, 26);
   },
+  // v0.27.4 Maravel (Sri Lanka inspired, DRAFT): a white dagoba, a red-tiled walawwa with a pillared verandah, a stilt house over the shallows, a tiered tea pavilion and the Robot Guild's gantry hangar
+  dagoba(ctx, b, w, h, ox, top, T, dx) {
+    ctx.fillStyle = '#d8d0bc'; ctx.fillRect(ox, top + h * 0.8, w, h * 0.2); ctx.fillStyle = '#c0b8a4'; ctx.fillRect(ox + 4, top + h * 0.72, w - 8, h * 0.1);
+    ctx.fillStyle = '#f6f2ea'; ctx.beginPath(); ctx.moveTo(ox + w * 0.1, top + h * 0.74); ctx.quadraticCurveTo(ox + w * 0.1, top + h * 0.2, ox + w / 2, top + h * 0.2); ctx.quadraticCurveTo(ox + w * 0.9, top + h * 0.2, ox + w * 0.9, top + h * 0.74); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(120,110,90,.25)'; ctx.beginPath(); ctx.moveTo(ox + w * 0.62, top + h * 0.3); ctx.quadraticCurveTo(ox + w * 0.9, top + h * 0.3, ox + w * 0.9, top + h * 0.74); ctx.lineTo(ox + w * 0.62, top + h * 0.74); ctx.fill();
+    ctx.fillStyle = '#e8e0cc'; ctx.fillRect(ox + w / 2 - 9, top + h * 0.1, 18, h * 0.12); ctx.fillStyle = '#d9a933'; ctx.beginPath(); ctx.moveTo(ox + w / 2 - 6, top + h * 0.1); ctx.lineTo(ox + w / 2, top - 6); ctx.lineTo(ox + w / 2 + 6, top + h * 0.1); ctx.fill();
+    ctx.fillStyle = '#2a2018'; ctx.beginPath(); ctx.moveTo(dx - 8, top + h); ctx.lineTo(dx - 8, top + h * 0.86); ctx.quadraticCurveTo(dx, top + h * 0.74, dx + 8, top + h * 0.86); ctx.lineTo(dx + 8, top + h); ctx.fill();
+    ctx.fillStyle = '#ffd36a'; for (let x = ox + 10; x < ox + w - 6; x += 16) { ctx.beginPath(); ctx.arc(x, top + h * 0.78, 2.2, 0, 7); ctx.fill(); }
+  },
+  walawwa(ctx, b, w, h, ox, top, T, dx) {
+    ctx.fillStyle = '#efe4cc'; ctx.fillRect(ox + 2, top + h * 0.4, w - 4, h * 0.6);
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 8, top + h * 0.52); ctx.lineTo(ox + w * 0.16, top + 2); ctx.lineTo(ox + w * 0.84, top + 2); ctx.lineTo(ox + w + 8, top + h * 0.52); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(60,20,10,.35)'; ctx.lineWidth = 1; for (let y = top + 8; y < top + h * 0.5; y += 6) { ctx.beginPath(); ctx.moveTo(ox - 6 + (y - top) * 0.2, y); ctx.lineTo(ox + w + 6 - (y - top) * 0.2, y); ctx.stroke(); }
+    ctx.fillStyle = '#d8c8a8'; ctx.fillRect(ox - 2, top + h * 0.5, w + 4, 5);
+    for (let x = ox + 8; x < ox + w - 6; x += 16) { ctx.fillStyle = '#fffaf0'; ctx.fillRect(x, top + h * 0.55, 5, h * 0.45); ctx.fillStyle = 'rgba(80,66,46,.3)'; ctx.fillRect(x + 3, top + h * 0.55, 2, h * 0.45); }
+    ctx.fillStyle = '#2a2018'; ctx.fillRect(dx - 8, top + h - 26, 18, 26); ctx.fillStyle = '#6a4a2a'; ctx.fillRect(ox + 2, top + h - 4, w - 4, 4);
+  },
+  stilt(ctx, b, w, h, ox, top, T, dx) {
+    ctx.fillStyle = 'rgba(70,150,190,.55)'; ctx.fillRect(ox - 2, top + h * 0.86, w + 4, h * 0.14);
+    ctx.fillStyle = '#6a4a2a'; for (let x = ox + 6; x < ox + w - 4; x += 14) ctx.fillRect(x, top + h * 0.6, 4, h * 0.4);
+    ctx.fillStyle = '#9a7a4a'; ctx.fillRect(ox + 2, top + h * 0.56, w - 4, 6);
+    ctx.fillStyle = '#d8b878'; ctx.fillRect(ox + 8, top + h * 0.3, w - 16, h * 0.28);
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 2, top + h * 0.34); ctx.lineTo(ox + w / 2, top - 2); ctx.lineTo(ox + w + 2, top + h * 0.34); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(60,40,10,.4)'; ctx.lineWidth = 1; for (let i = 1; i < 5; i++) { ctx.beginPath(); ctx.moveTo(ox + w / 2 - i * 9, top + i * 6); ctx.lineTo(ox + w / 2 + i * 9, top + i * 6); ctx.stroke(); }
+    ctx.fillStyle = '#2a2018'; ctx.fillRect(dx - 5, top + h * 0.36, 11, h * 0.22);
+    ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(dx + 12, top + h * 0.58); ctx.lineTo(dx + 12, top + h); ctx.moveTo(dx + 20, top + h * 0.58); ctx.lineTo(dx + 20, top + h); for (let y = top + h * 0.66; y < top + h; y += 8) { ctx.moveTo(dx + 12, y); ctx.lineTo(dx + 20, y); } ctx.stroke();
+  },
+  teahouse(ctx, b, w, h, ox, top, T, dx) {
+    ctx.fillStyle = '#f0e6c8'; ctx.fillRect(ox + 4, top + h * 0.46, w - 8, h * 0.54);
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 6, top + h * 0.5); ctx.lineTo(ox + 4, top + h * 0.38); ctx.lineTo(ox + w - 4, top + h * 0.38); ctx.lineTo(ox + w + 6, top + h * 0.5); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#6a9a58'; ctx.beginPath(); ctx.moveTo(ox + 8, top + h * 0.38); ctx.lineTo(ox + 16, top + h * 0.2); ctx.lineTo(ox + w - 16, top + h * 0.2); ctx.lineTo(ox + w - 8, top + h * 0.38); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox + 14, top + h * 0.2); ctx.lineTo(ox + w / 2, top - 4); ctx.lineTo(ox + w - 14, top + h * 0.2); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#c4406a'; for (const x of [ox + 10, ox + w - 14]) { ctx.beginPath(); ctx.arc(x, top + h * 0.58, 4, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#2a2018'; ctx.fillRect(dx - 8, top + h - 26, 18, 26); ctx.fillStyle = '#e8c870'; ctx.fillRect(dx - 12, top + h * 0.5, 26, 5);
+  },
+  gantry(ctx, b, w, h, ox, top, T, dx) {
+    ctx.fillStyle = '#8a94a8'; ctx.fillRect(ox + 2, top + h * 0.3, w - 4, h * 0.7);
+    ctx.fillStyle = b.roof; ctx.fillRect(ox - 2, top + h * 0.22, w + 4, h * 0.1);
+    ctx.strokeStyle = '#e8b830'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(ox + 10, top + h * 0.22); ctx.lineTo(ox + 10, top - 4); ctx.lineTo(ox + w - 10, top - 4); ctx.lineTo(ox + w - 10, top + h * 0.22); ctx.moveTo(ox + 10, top - 4); ctx.lineTo(ox + w - 10, top + h * 0.22); ctx.stroke();
+    ctx.fillStyle = '#e8b830'; ctx.fillRect(ox + w * 0.5 - 3, top - 2, 6, 14); ctx.fillStyle = '#c0c0c0'; ctx.fillRect(ox + w * 0.5 - 6, top + 12, 12, 4);
+    ctx.fillStyle = '#3a4252'; ctx.fillRect(dx - 18, top + h - 38, 36, 38); ctx.strokeStyle = '#5a6272'; ctx.lineWidth = 2; for (let y = top + h - 34; y < top + h; y += 8) { ctx.beginPath(); ctx.moveTo(dx - 18, y); ctx.lineTo(dx + 18, y); ctx.stroke(); }
+    ctx.fillStyle = '#d8402a'; ctx.beginPath(); ctx.arc(ox + 26, top + h * 0.55, 10, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillRect(ox + 21, top + h * 0.55 - 4, 10, 8); ctx.fillStyle = '#d8402a'; for (let i = 0; i < 3; i++) ctx.fillRect(ox + 22 + i * 3, top + h * 0.55 - 6, 2, 4);
+    ctx.fillStyle = '#d8c8a0'; for (let x = ox + 48; x < ox + w - 28; x += 24) { ctx.fillRect(x, top + h * 0.45, 14, 22); ctx.fillStyle = '#d8402a'; ctx.fillRect(x + 2, top + h * 0.45 + 2, 10, 4); ctx.fillStyle = '#d8c8a0'; }
+  },
   voltmill(ctx, b, w, h, ox, top, T, dx) {       // v0.23 Voltgard: a brick mill with a copper coil tower, a glass sphere and sparks
     ctx.fillStyle = '#8a5a44'; ctx.fillRect(ox + 2, top + 22, w - 4, h - 22);
     ctx.strokeStyle = 'rgba(40,24,18,.4)'; ctx.lineWidth = 1.2; for (let y = top + 30; y < top + h; y += 9) { ctx.beginPath(); ctx.moveTo(ox + 2, y); ctx.lineTo(ox + w - 2, y); ctx.stroke(); }
@@ -506,7 +550,7 @@ export function makeBuilding(scene, b) {
       const ox = 4, top = 16, dx = ox + (b.door[0] - b.x) * T + 8;
       if (b.look !== 'sandgarden') { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(ox + 6, top + h - 4, w, 10); }
       JP[b.look](ctx, b, w, h, ox, top, T, dx);
-      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse', 'burrow', 'slipway', 'dockshed', 'ropeloft', 'quayhouse', 'forum', 'arsenal', 'voltmill', 'wardhall', 'velvet'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
+      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse', 'burrow', 'slipway', 'dockshed', 'ropeloft', 'quayhouse', 'forum', 'arsenal', 'voltmill', 'wardhall', 'velvet', 'dagoba', 'walawwa', 'stilt', 'teahouse', 'gantry'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
     });
   }
   const T = 32, w = b.w * T, h = b.h * T, roofH = Math.round(h * 0.58);

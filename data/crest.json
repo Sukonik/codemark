@@ -427,6 +427,17 @@
     "type": "guild",
     "id": "ironhewn"
    }
+  },
+  {
+   "id": "combat:robot_guild",
+   "category": "combat",
+   "name": "Gantry Pilot",
+   "icon": "hammer",
+   "description": "Join the Robot Guild at the Gantry in Maravel.",
+   "when": {
+    "type": "guild",
+    "id": "robot_guild"
+   }
   }
  ],
  "box": {

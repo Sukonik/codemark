@@ -3294,6 +3294,372 @@
      ]
     }
    }
+  },
+  {
+   "id": "damon_cash",
+   "role": "combat",
+   "roleLabel": "Robot Guild head",
+   "guild": "robot_guild",
+   "weapon": "gantry_gauntlets",
+   "hit": 8,
+   "everyMs": 1300,
+   "join": "A fist is only a question. Come, I will show you the answer.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "maravel",
+     "text": "Practice floor at dawn, swim at noon, nap in the shade. That is the whole training plan, and it works."
+    },
+    {
+     "on": "night",
+     "text": "Night is for resting the hands. Tomorrow they will need to be loud again."
+    }
+   ],
+   "buffName": "Burning Fist",
+   "buffText": "a guild head at your side: heavy, ringing punches that hurt everything close",
+   "guildNudge": "Join the Robot Guild at the Gantry in Maravel, and I will walk with you. Bring your temper. I will teach it to behave.",
+   "talk": {
+    "join": [
+     "Damon Cash. Pilot, fighter, and the one who sweeps the practice floor, because nobody else will.",
+     "I punch first and apologize second. I am working on reversing it.",
+     "Six of us, six homelands, one hangar. We argue about everything except the circle.",
+     "A fighter who cannot lose is only waiting to learn. I learned a lot last year.",
+     "My red scarf was a gift from a friend who thought I would trip on it. I have.",
+     "The frames are tall, but the hands inside them are small. Never forget that.",
+     "If a fight can be ended by talking, I will talk. If not, I will talk louder and then end it.",
+     "Eat before you train. A hungry fist is a sad fist."
+    ],
+    "kinship": [
+     "You hold your ground. That is more than half of fighting.",
+     "Friend. I will stand in front of you and I will not make a speech about it.",
+     "Come, I will teach you the first stance. It is mostly breathing.",
+     "You kept going after you were tired. I noticed."
+    ],
+    "romance": [
+     "I punch walls when I am nervous. I have never been so nervous.",
+     "Stand with me by the water. It is quiet and I do not have to be brave.",
+     "If I go red in the face, it is the sun. Mostly.",
+     "I wrote you a letter. I threw it away. I wrote another. It was worse.",
+     "Walk the beach with me. I will not talk about fighting. I will try.",
+     "I thought the circle was the whole world. Then you walked in."
+    ],
+    "later": {
+     "any": [
+      "Breathe.",
+      "Hands up."
+     ],
+     "kinship": [
+      "Friend. The circle is yours."
+     ],
+     "romance": [
+      "The beach is better with you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "chip_croc",
+   "role": "combat",
+   "roleLabel": "Boxer and pilot",
+   "guild": "robot_guild",
+   "weapon": "hammer",
+   "hit": 7,
+   "everyMs": 1400,
+   "join": "Light on my feet, heavy on the heart. Let us go find something to hit politely.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "maravel",
+     "text": "The east shore has the best swimming and the worst waves. Both are on purpose."
+    },
+    {
+     "on": "night",
+     "text": "Night fights are all about footwork. Keep your feet quiet."
+    }
+   ],
+   "buffName": "Heavyweight",
+   "buffText": "a boxer at your side: big, bouncing punches and a big laugh",
+   "guildNudge": "Join the Robot Guild at the Gantry in Maravel, and I will walk with you. I will teach you to dance first, then to hit.",
+   "talk": {
+    "join": [
+     "Chip Croc, heavyweight, and I do not mean the weight. I mean the heart, mostly.",
+     "Footwork is everything. If you do not believe me, try punching while falling over.",
+     "I cry at weddings and at sunsets. I also win. These are not related.",
+     "My fists are named Morning and Afternoon. They get along.",
+     "I train the kids on the beach every Sunday. They are better at it than I was.",
+     "A boxer is a dancer who has opinions.",
+     "The frames are big, but the best moves are small. Slip, step, smile.",
+     "I never knock anyone out without helping them up after. It is a rule."
+    ],
+    "kinship": [
+     "You listen to your feet. Good. They are smarter than they look.",
+     "Friend. I will carry the bag and the laugh.",
+     "Come, I will show you the slip. Do it slowly, then do it fast.",
+     "You said thank you to the cook. That means you are a real one."
+    ],
+    "romance": [
+     "I punched a bag all night once because I could not say this out loud.",
+     "Walk on the sand with me. Footprints are only a different kind of dance.",
+     "If I grin too much, it is not the sun. It is you.",
+     "I made you a bracelet from rope. The knot is the only thing I can tie.",
+     "Dance with me. I will not lead. I will try not to step on you.",
+     "I train all day to be strong. You taught me what it is for."
+    ],
+    "later": {
+     "any": [
+      "Slip.",
+      "Smile."
+     ],
+     "kinship": [
+      "Friend. The bag is yours."
+     ],
+     "romance": [
+      "Dance with me."
+     ]
+    }
+   }
+  },
+  {
+   "id": "george_dachamp",
+   "role": "combat",
+   "roleLabel": "Fencer and pilot",
+   "guild": "robot_guild",
+   "weapon": "sword",
+   "hit": 6,
+   "everyMs": 1000,
+   "join": "I fence with grace and win with manners. Allow me to escort you.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "maravel",
+     "text": "The dagoba terrace is the best place on the island to think. Take off your shoes and the thoughts get lighter."
+    },
+    {
+     "on": "night",
+     "text": "A duel at night is a conversation in the dark. Choose your words carefully."
+    }
+   ],
+   "buffName": "Cavalier's Lunge",
+   "buffText": "a fencer at your side: quick, precise thrusts and impeccable timing",
+   "guildNudge": "Join the Robot Guild at the Gantry in Maravel, and I will walk with you. I fence only for good reasons. You seem to have several.",
+   "talk": {
+    "join": [
+     "George Dachamp, at your service. I have been told I introduce myself too elegantly. I cannot stop.",
+     "A sword is a pen that writes only the last line.",
+     "I wear the cape because the sea breeze insists. I am only being polite to it.",
+     "A true duelist bows first and apologizes last.",
+     "I am a noble by birth and a pilot by choice. The second one takes more practice.",
+     "I brought a rose to the practice floor once. It was stepped on. I was not offended. The rose was.",
+     "Fencing is a promise that you will hold the point and the temper.",
+     "Rayna fixes my frame. I fix her tea. The arrangement is excellent."
+    ],
+    "kinship": [
+     "You hold the point steady. That is rarer than courage.",
+     "Friend. I will guard your left, and your dignity.",
+     "Come, I will teach you the lunge. Please do not look at the rose.",
+     "You thanked the baker. A person of taste."
+    ],
+    "romance": [
+     "I spent years perfecting my poise. You undid it in a sentence.",
+     "Walk with me on the terrace. I have rehearsed a speech. I will forget it.",
+     "If my voice shakes, it is the breeze. A very personal breeze.",
+     "I wrote you a poem. It is awful. I am delighted.",
+     "Dance with me on the sand. I promise nothing, except attention.",
+     "I took the cape off tonight. I thought you should see me as I am."
+    ],
+    "later": {
+     "any": [
+      "Poise.",
+      "Point."
+     ],
+     "kinship": [
+      "Friend. The cape is yours."
+     ],
+     "romance": [
+      "The rose was for you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "rayna_kimura",
+   "role": "advice",
+   "roleLabel": "Frame mechanic, repair advice",
+   "join": "I fix things that break and I warn you about things that will. Hold the lamp.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "maravel",
+     "text": "The salt air eats iron. Rinse your gear in fresh water and the rust will find someone else."
+    },
+    {
+     "on": "night",
+     "text": "Never work on a frame at night. You will remember the wrong bolt in the morning."
+    }
+   ],
+   "buffName": "Mechanic's Ear",
+   "buffText": "a mechanic's ear: she hears trouble coming in your gear and your boat",
+   "talk": {
+    "join": [
+     "Rayna Kimura, mechanic. Every frame in this hangar has been taken apart by me and put back almost the same.",
+     "A bolt is a promise to the next person who opens it.",
+     "I keep a wrench behind my ear. It is not a style choice. It is a lack of pockets.",
+     "The boys fight. I make sure they have something to fight with. It is a better job than it sounds.",
+     "I can hear a loose rivet from across the hangar. I cannot hear when they are being nice.",
+     "Grease is just oil that has made friends with your hands.",
+     "A broken machine is not angry. It is only asking for attention.",
+     "Salt air is lovely and lethal. I like places that are both."
+    ],
+    "kinship": [
+     "You ask what is broken before you ask how to fix it. I like you.",
+     "Friend. I will tune your boat for free. It will not be fast, it will be right.",
+     "Come, I will show you the one bolt that matters. Do not tell Damon.",
+     "You said thank you to the machine. I heard that."
+    ],
+    "romance": [
+     "I have fixed a thousand things. Looking at you, I do not know where to begin.",
+     "Hold the lamp with me. It is the nicest thing anyone does here.",
+     "If I smell of oil, it is because I came straight from the hangar. Mostly.",
+     "I made you a small gear from brass. It does nothing. It is the best thing I have built.",
+     "Stay while I finish. Then we can sit on the roof and watch the water.",
+     "You made me want to leave a light on. That is not a mechanic's habit."
+    ],
+    "later": {
+     "any": [
+      "Rinse it.",
+      "Mind the bolt."
+     ],
+     "kinship": [
+      "Friend. Your boat is tuned."
+     ],
+     "romance": [
+      "The lamp stays lit."
+     ]
+    }
+   }
+  },
+  {
+   "id": "lina_beardsley",
+   "role": "medic",
+   "roleLabel": "Cheerful pilot and medic",
+   "heal": {
+    "everyMs": 11000,
+    "amount": 3
+   },
+   "join": "I patch up pilots and I do it loudly. Walk with me, I will bring the cheer.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "maravel",
+     "text": "Drink the coconut water first, then the tea. The other way around is a mistake that I have made."
+    },
+    {
+     "on": "night",
+     "text": "A song heals faster than a bandage. I recommend both."
+    }
+   ],
+   "buffName": "Sunny Patch",
+   "buffText": "a cheerful medic: she patches you up now and then and hums while she does it",
+   "talk": {
+    "join": [
+     "Lina Beardsley, pilot, medic and the loudest person in the hangar. I am working on being even louder.",
+     "A cheerful word is half a bandage. The other half is the bandage.",
+     "I braid my hair so it stays out of the wound. Then I braid the wound. No, I do not.",
+     "I pilot a bright frame because dark ones are so serious.",
+     "I come from the far east of the world and I miss the noodles every single day.",
+     "If anyone is sad, I bring a coconut. It works more than you would expect.",
+     "A good medic laughs before she cuts. It keeps the patient listening.",
+     "Everyone in this guild has cried on my shoulder. They think I do not tell. I tell the sea."
+    ],
+    "kinship": [
+     "You keep your promises. That is the best medicine.",
+     "Friend. I always carry an extra bandage and an extra smile.",
+     "Come, I will show you how to wrap a wrist. It is mostly confidence.",
+     "You thanked the healer. They always forget the healer."
+    ],
+    "romance": [
+     "I patch up everyone and nobody patches me. You just did, and you did not even notice.",
+     "Sit with me on the pier. The water laughs along if you let it.",
+     "If I giggle, it is nerves. If I stop giggling, it is serious.",
+     "I baked you a sweet. The shape is a bit crooked. The heart is straight.",
+     "Stay for the sunset. It is free and it is the best thing I own.",
+     "I have been loud for so long. Quiet is nice with you."
+    ],
+    "later": {
+     "any": [
+      "Coconut.",
+      "Smile."
+     ],
+     "kinship": [
+      "Friend. The extra bandage is yours."
+     ],
+     "romance": [
+      "Sunset is better with you."
+     ]
+    }
+   }
+  },
+  {
+   "id": "natali_zabigov",
+   "role": "combat",
+   "roleLabel": "Spear pilot and strategist",
+   "guild": "robot_guild",
+   "weapon": "spear",
+   "hit": 6,
+   "everyMs": 1100,
+   "join": "I plan three steps ahead and I execute four. Keep up, and keep quiet while I count.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "maravel",
+     "text": "The harbor is a good place for a plan. You see every boat that comes and every boat that leaves."
+    },
+    {
+     "on": "night",
+     "text": "Night is for planning. The battle is the easy part."
+    }
+   ],
+   "buffName": "Cold Plan",
+   "buffText": "a strategist at your side: quick, measured spear thrusts and a plan for every fight",
+   "guildNudge": "Join the Robot Guild at the Gantry in Maravel, and I will walk with you. I will test your plan before you test mine.",
+   "talk": {
+    "join": [
+     "Natali Zabigov. I do not smile in introductions. It is not rudeness. It is efficiency.",
+     "A spear is a very long idea that ends in a very short point.",
+     "I come from the cold north. I find this island unreasonably warm and secretly lovely.",
+     "Plans fail. That is why I make three.",
+     "I drink my tea black and my opinions blacker. The tea is better.",
+     "Damon charges and I plan. Between us we are one reasonable person.",
+     "A hat is not a luxury. It is a hat. I wear it indoors.",
+     "I count steps when I walk. Do not ask the number. It is private."
+    ],
+    "kinship": [
+     "You think before you swing. We will get along.",
+     "Friend. I will tell you the truth, even the unpleasant parts.",
+     "Come, I will teach you the third plan. It is the only one that works.",
+     "You said thank you to the cook. I noticed. I rarely say it."
+    ],
+    "romance": [
+     "I made a plan for everything. I did not make one for you.",
+     "Walk with me by the water. The cold in me is almost gone.",
+     "If I fall silent, it is not coldness. It is looking for the right word.",
+     "I knitted you a scarf. It is far too warm for the island. That is the point.",
+     "Stay for tea. I will pour it black. You can add the sugar.",
+     "A plan is only useful if someone is in it. Thank you for being in mine."
+    ],
+    "later": {
+     "any": [
+      "Plan.",
+      "Count."
+     ],
+     "kinship": [
+      "Friend. The plan is yours."
+     ],
+     "romance": [
+      "The scarf is warm."
+     ]
+    }
+   }
   }
  ],
  "dance": {

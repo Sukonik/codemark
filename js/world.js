@@ -236,7 +236,7 @@ export class WorldScene extends Phaser.Scene {
     UI.onDog = () => this.petMenu('dog'); UI.onCat = () => this.petMenu('cat'); UI.onEagle = () => this.petMenu('eagle'); UI.eagleFish = () => this.eagleFish(); UI.eagleScout = () => this.eagleScout();
     UI.dogPos = k => { const id = G.petOutId(k || 'dog'), sp = id && this.dogSprite(id); return sp ? { x: sp.gx ?? sp.x, y: sp.gy ?? sp.y } : { x: G.S.pos.x, y: G.S.pos.y }; };
     UI.handlers.onSleep = full => this.sleep(full);
-    UI.handlers.onDock = dock => openDock(dock, { fish: () => { this.fishUntil = this.time.now + 90000; this.fish(); }, sail: d => this.startSail(d), ferry: d => this.ferryRide(d) });
+    UI.handlers.onDock = dock => openDock(dock, { fish: () => { this.fishUntil = this.time.now + 90000; this.fish(); }, sail: d => this.startSail(d), ferry: (d, to) => this.ferryRide(d, to) });
     UI.handlers.onDance = id => this.dance(id);
     UI.handlers.onBoat = () => this.boatButton();
     UI.handlers.onResetLight = () => { this.buildDark(); this.darkKey = ''; if (this.lampGlow) this.lampGlow.setVisible(false); this.lumenOrb.setPosition(G.S.pos.x - 18, G.S.pos.y - 34); };
@@ -288,8 +288,8 @@ export class WorldScene extends Phaser.Scene {
     toast(`You set sail in ${G.withThe(b.name)}. Press the action button next to a beach or dock to land.`, 'good big'); this.cameras.main.flash(200, 120, 180, 220);
   }
   // v0.27.3: the harbor ferry. A flat fare (data/boats.json) between two docks, no boat needed.
-  ferryRide(dock) {
-    const r = G.ferryRide(dock.id); if (!r.ok) return toast(r.msg);
+  ferryRide(dock, toId) {
+    const r = G.ferryRide(dock.id, toId); if (!r.ok) return toast(r.msg);
     const to = r.to; this.cameras.main.fadeOut(250, 10, 30, 50);
     this.time.delayedCall(300, () => { G.S.pos.x = (to.rect[0] + 1) * T + 16; G.S.pos.y = (to.rect[1] + (to.rect[3] - to.rect[1]) / 2) * T + 16; this.trail.length = 0; this.cameras.main.fadeIn(350, 10, 30, 50); toast(`The ferry puts you off at ${to.name}. -${r.fare} gold`, 'good'); refreshHud(); });
   }
@@ -903,7 +903,7 @@ export class WorldScene extends Phaser.Scene {
     for (const c of this.stray || []) consider({ kind: 'cat', ref: c, label: 'Pet' }, dist(c.def.x * T + 16, c.def.y * T + 24), 44);
     if (!this.sailing) for (const r of G.racesList()) if (G.raceOpen(r) && (!this.race || this.race.def.id === r.id)) consider({ kind: 'race', ref: r, label: this.race ? 'Quit race' : 'Start race' }, dist(r.start[0] * T + 16, r.start[1] * T + 16), 56);   // v0.24.8
     for (const c of this.caches) if (c.s.visible) consider({ kind: 'cache', ref: c, label: 'Search' }, dist(c.x * T + 16, c.y * T + 16), 46);
-    if (this.sailing && S.pos.x > 200 * T) this.tip('farSea', 'The far sea. Six islands out here have no people and no roads, only signposts. Mobs are thicker past the old edge, so keep your hull in good shape.');   // v0.22.5
+    if (this.sailing && S.pos.x > 200 * T && S.pos.y < 200 * T) this.tip('farSea', 'The far sea. Six islands out here have no people and no roads, only signposts. Mobs are thicker past the old edge, so keep your hull in good shape.');   // v0.22.5
     for (const n of this.npcs) if (n.s.visible && !S.markbook.met[n.id] && dist(n.s.x, n.s.y) < 110) this.tip('stranger', 'Someone new. Walk right up to them to say hello.');
     if (!best) dungeonTargets(this, consider, dist);
     if (!best) for (const b of G.D.world.buildings) if (b.kind === 'base') consider({ kind: 'base', ref: b, label: 'Scout' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 56);
@@ -1421,7 +1421,7 @@ export class WorldScene extends Phaser.Scene {
       for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.solid[(j + this.oy) * this.cols + i] = own?.done ? 1 : 0;
       const g = keep(this.add.graphics().setDepth(y * T + 2));
       if (own?.done) {
-        const bp = G.blueprint(own.bp), b = { id: 'plot_' + def.id, x, y, w, h, roof: bp.roof, door: [x + Math.floor(w / 2), y + h] };
+        const bp = G.blueprint(own.bp), b = { id: 'plot_' + def.id, x, y, w, h, roof: bp.roof, look: bp.look, door: [x + Math.floor(w / 2), y + h] };
         makeBuilding(this, b);
         keep(this.add.image(x * T - 4, y * T - 16, 'bld_' + b.id).setOrigin(0).setDepth((y + h) * T));
         this.plotDoors.push({ id: b.id, door: b.door, kind: 'plot', plot: def.id });

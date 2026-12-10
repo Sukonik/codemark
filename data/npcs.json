@@ -8085,6 +8085,342 @@
     "bread"
    ],
    "tags": "original fantasy RPG Yuhold neighbor, proposed"
+  },
+  {
+   "id": "kasun_perera",
+   "name": "Kasun Perera",
+   "x": 304,
+   "y": 602,
+   "cloak": "#2a5a8a",
+   "skin": "#8a5a38",
+   "role": "Harbor officer",
+   "where": "Maravel",
+   "lines": [
+    "Kasun Perera, harbor officer. I write down every boat. It takes up most of the afternoon and all of the morning.",
+    "Welcome to Maravel. The ferry runs from the Gate Pier and the fare is posted. I did not set it. I only write it down.",
+    "If you tie up at the landing, I will know. If you tie up and forget to tell me, I will know that too."
+   ],
+   "proposed": true,
+   "bio": "Harbor officer, from Maravel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Maravel character"
+  },
+  {
+   "id": "dilini_fernando",
+   "name": "Dilini Fernando",
+   "x": 312,
+   "y": 602,
+   "cloak": "#3a7a4a",
+   "skin": "#8a5a3a",
+   "role": "Tea terrace keeper",
+   "where": "Maravel",
+   "lines": [
+    "Dilini Fernando. I grow the leaves in the hills and sell them here by the sea. The leaves complain about the salt. I tell them it is a promotion.",
+    "There are three ways to drink tea: fast, slow and with company. Only the last one counts.",
+    "Sit as long as you like. The kettle has been on since sunrise and it has not once asked me to hurry."
+   ],
+   "proposed": true,
+   "bio": "Tea terrace keeper, from the hill country. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Maravel character"
+  },
+  {
+   "id": "amara_jayasinghe",
+   "name": "Amara Jayasinghe",
+   "x": 327,
+   "y": 602,
+   "cloak": "#c8601a",
+   "skin": "#8a5a38",
+   "role": "Spice trader",
+   "where": "Maravel",
+   "lines": [
+    "Amara Jayasinghe, spice. Cinnamon is a tree that says yes to being peeled. I admire that and I am a little jealous.",
+    "Bring me bark, salt, coconuts, rice, anything that grew. I will find it a kitchen.",
+    "The smell stays on your coat for a day. People ask me where I have been. I say: the market. They nod. They know."
+   ],
+   "proposed": true,
+   "bio": "Spice trader, from Maravel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Maravel character"
+  },
+  {
+   "id": "priya_nadarajah",
+   "name": "Priya Nadarajah",
+   "x": 306,
+   "y": 613,
+   "cloak": "#a8302a",
+   "skin": "#7a4a2e",
+   "role": "Innkeeper",
+   "where": "Maravel",
+   "lines": [
+    "Priya Nadarajah. The fish curry is my mother's, and she wants it noted that I changed nothing. I changed one thing. Do not tell her.",
+    "A good inn is a verandah and a promise. We have both and the verandah is bigger.",
+    "At night the water glows a little under the rooms. The guests think it is a spell. It is the sea. It does that."
+   ],
+   "proposed": true,
+   "bio": "Innkeeper, from the north coast. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Maravel character"
+  },
+  {
+   "id": "ravi_selvaraj",
+   "name": "Ravi Selvaraj",
+   "x": 316,
+   "y": 613,
+   "cloak": "#3a6a8a",
+   "skin": "#6a4a2e",
+   "role": "Fishers' cooperative head",
+   "where": "Maravel",
+   "lines": [
+    "Ravi Selvaraj. I speak for the fishers. In practice that means I listen to them speak at once.",
+    "The stilt fishers sit on a pole above the surf and wait. It looks like nothing. It is the hardest job on the island.",
+    "Sell the catch here. The price is the same for everyone, even for me, even when I would like it to be higher."
+   ],
+   "proposed": true,
+   "bio": "Fishers' cooperative head, from Maravel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Maravel character"
+  },
+  {
+   "id": "bhante_sumana",
+   "name": "Bhante Sumana",
+   "x": 324,
+   "y": 591,
+   "cloak": "#c88a1a",
+   "skin": "#9a6a42",
+   "role": "Keeper of the dagoba",
+   "where": "Maravel",
+   "lines": [
+    "Bhante Sumana. I keep the dagoba and rake the sand. The sand is raked every dawn and by noon the wind has undone it. I rake it again. This is the whole teaching.",
+    "Take your shoes off at the terrace. The stone is warm and it is a small thing to remember.",
+    "The sea only knows one lesson: let go, then come back. It teaches it every day to anyone who stands still."
+   ],
+   "proposed": true,
+   "bio": "Keeper of the dagoba, from Maravel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Maravel character"
+  },
+  {
+   "id": "malini_gunawardena",
+   "name": "Malini Gunawardena",
+   "x": 318,
+   "y": 602,
+   "cloak": "#7a2a5a",
+   "skin": "#8a5a38",
+   "role": "Land agent for Maravel",
+   "where": "Maravel",
+   "lines": [
+    "Malini Gunawardena. I sell the beach lots and the farm. Every one has a view. I will not tell you which view is best, because it is the one you will wake up to.",
+    "Stilt houses go on the shallow coves, walawwa houses on the open east shore. A walawwa wants a verandah. A stilt house wants a fishing ladder.",
+    "Take your time. The island has been here a long time and it will wait for you to decide."
+   ],
+   "proposed": true,
+   "bio": "Land agent for Maravel, from Maravel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Maravel character"
+  },
+  {
+   "id": "thilak_ranasinghe",
+   "name": "Thilak Ranasinghe",
+   "x": 332,
+   "y": 590,
+   "cloak": "#6a8a3a",
+   "skin": "#7a4a2e",
+   "role": "Paddy farmer",
+   "where": "Maravel",
+   "lines": [
+    "Thilak Ranasinghe. I grow rice in water and I grow patience in mud. Both take about the same time.",
+    "The ditch is the secret. The paddy loves a steady trickle, not a flood. Neither does anyone else I know.",
+    "Buy the farm at the north end if you want to. I will tell you which frog is the loud one."
+   ],
+   "proposed": true,
+   "bio": "Paddy farmer, from Maravel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Maravel character"
+  },
+  {
+   "id": "nuwan_silva",
+   "name": "Nuwan Silva",
+   "x": 299,
+   "y": 602,
+   "cloak": "#2a6a8a",
+   "skin": "#8a5a38",
+   "role": "Ferry master",
+   "where": "Maravel",
+   "lines": [
+    "Nuwan Silva, ferry master. The boat runs between the Gate Pier and Maravel Landing. It is a short crossing. I make it feel longer, for the scenery.",
+    "No boat of your own? No trouble. The ferry takes passengers, and the sea takes the rest.",
+    "On clear days you can see the Gate Pier from here. On bad days you can see my opinion of the weather."
+   ],
+   "proposed": true,
+   "bio": "Ferry master, from Maravel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Maravel character"
+  },
+  {
+   "id": "sanduni_wickrama",
+   "name": "Sanduni Wickrama",
+   "x": 296,
+   "y": 603,
+   "cloak": "#e8a0a0",
+   "skin": "#8a5a38",
+   "role": "Shell collector",
+   "where": "Maravel",
+   "lines": [
+    "I am Sanduni. I collect shells. The best ones are by the stilt houses, but you did not hear that from me.",
+    "My brother says the sea is a big wet quiet. I say it is a big wet loud. We are both right.",
+    "I saw a dugong yesterday. It hummed at me. I hummed back. It was rude to stop first."
+   ],
+   "proposed": true,
+   "bio": "Shell collector, from Maravel. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Maravel character"
+  },
+  {
+   "id": "damon_cash",
+   "name": "Damon Cash",
+   "x": 337,
+   "y": 601,
+   "cloak": "#d8402a",
+   "skin": "#d8a07a",
+   "role": "Head of the Robot Guild",
+   "where": "The Gantry, Maravel",
+   "lines": [
+    "Damon Cash, the Robot Guild. Yes, I punch things. Yes, I also sweep the floor. The floor is the harder fight.",
+    "The Gantry takes any fighter who can stand in a circle and not run out of it. The rest is training.",
+    "Stand in the practice circle if you want. I will not hit you hard. I will hit you honestly."
+   ],
+   "proposed": true,
+   "bio": "Head of the Robot Guild, from the Burning District. PROPOSED character, DRAFT lines. One of the six Robot Guild members, inspired by the Mobile Fighter G Gundam cast; names are Nate's adaptations.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Maravel character"
+  },
+  {
+   "id": "chip_croc",
+   "name": "Chip Croc",
+   "x": 334,
+   "y": 602,
+   "cloak": "#2a2a2a",
+   "skin": "#5a3a28",
+   "role": "Boxer, Robot Guild",
+   "where": "The Gantry, Maravel",
+   "lines": [
+    "Chip Croc. Heavyweight. I teach kids to box on the beach on Sundays, and they teach me to lose gracefully.",
+    "I wear the gloves to bed. It is not a joke. It is the only way I sleep.",
+    "Slip, step, smile. That is the whole style. The smile is the hard part."
+   ],
+   "proposed": true,
+   "bio": "Boxer, Robot Guild, from the Gold Coast. PROPOSED character, DRAFT lines. One of the six Robot Guild members, inspired by the Mobile Fighter G Gundam cast; names are Nate's adaptations.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Maravel character"
+  },
+  {
+   "id": "george_dachamp",
+   "name": "George Dachamp",
+   "x": 340,
+   "y": 602,
+   "cloak": "#2a4aa8",
+   "skin": "#e8c8a0",
+   "role": "Fencer, Robot Guild",
+   "where": "The Gantry, Maravel",
+   "lines": [
+    "George Dachamp. A pleasure. I fence, I pilot and I try very hard not to be insufferable. The last one is the hardest.",
+    "A cape is only worth wearing if it flows well. Mine flows magnificently, and I will not take questions.",
+    "If you ever fence, begin with a bow. It is a small thing that wins a great many fights."
+   ],
+   "proposed": true,
+   "bio": "Fencer, Robot Guild, from the Rose Coast. PROPOSED character, DRAFT lines. One of the six Robot Guild members, inspired by the Mobile Fighter G Gundam cast; names are Nate's adaptations.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Maravel character"
+  },
+  {
+   "id": "rayna_kimura",
+   "name": "Rayna Kimura",
+   "x": 343,
+   "y": 601,
+   "cloak": "#e87a3a",
+   "skin": "#e8c8a0",
+   "role": "Mechanic, Robot Guild",
+   "where": "The Gantry, Maravel",
+   "lines": [
+    "Rayna Kimura, mechanic. If it is broken, I will take it apart. If it is not broken, I will take it apart to make sure.",
+    "The frames are impressive. The bolts are the secret. I keep the secret.",
+    "Hold the lamp for me and you can have a cup of tea. The tea is horrible. The lamp is important."
+   ],
+   "proposed": true,
+   "bio": "Mechanic, Robot Guild, from the Paper Isles. PROPOSED character, DRAFT lines. One of the six Robot Guild members, inspired by the Mobile Fighter G Gundam cast; names are Nate's adaptations.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Maravel character"
+  },
+  {
+   "id": "lina_beardsley",
+   "name": "Lina Beardsley",
+   "x": 335,
+   "y": 605,
+   "cloak": "#e84a6a",
+   "skin": "#e8c8a0",
+   "role": "Pilot and medic, Robot Guild",
+   "where": "The Gantry, Maravel",
+   "lines": [
+    "Lina Beardsley! Medic, pilot and the loudest in the hangar. If you are hurt, I will bandage you and then sing about it.",
+    "I have a coconut for everyone who frowns. Do not frown. I will run out.",
+    "I miss noodles from home so badly that I sometimes pilot toward the smell. It is never the noodles. It is Priya's curry."
+   ],
+   "proposed": true,
+   "bio": "Pilot and medic, Robot Guild, from the Far East Shore. PROPOSED character, DRAFT lines. One of the six Robot Guild members, inspired by the Mobile Fighter G Gundam cast; names are Nate's adaptations.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Maravel character"
+  },
+  {
+   "id": "natali_zabigov",
+   "name": "Natali Zabigov",
+   "x": 339,
+   "y": 605,
+   "cloak": "#5a2a6a",
+   "skin": "#d8b8a0",
+   "role": "Spear pilot, Robot Guild",
+   "where": "The Gantry, Maravel",
+   "lines": [
+    "Natali Zabigov. I do not smile in introductions. Take that as respect.",
+    "A plan is a map with a bad temper. I draw three before breakfast.",
+    "Damon charges. I plan. We are one reasonable pilot between us."
+   ],
+   "proposed": true,
+   "bio": "Spear pilot, Robot Guild, from the Cold North. PROPOSED character, DRAFT lines. One of the six Robot Guild members, inspired by the Mobile Fighter G Gundam cast; names are Nate's adaptations.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Maravel character"
   }
  ]
 }

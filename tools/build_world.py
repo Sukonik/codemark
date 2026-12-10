@@ -1140,6 +1140,64 @@ crect(221, 614, 232, 615, ":"); crect(233, 622, 246, 622, "=")      # v0.25.5: t
 # v0.27.3 (carved here because the Hammerdeep rows only exist from this point): the Yuhold sea lane runs from the inlet south along the east cliff to the Gate Pier
 crect(252, 573, 258, 640, "~")                                   # the sea lane, cut through the cliff (x250 to 251 and x259 stay rock)
 crect(252, 634, 254, 638, "=")                                   # the Gate Pier
+# ---- v0.27.4 The Gate Isles (DRAFT): the map grows 110 columns east and the Yuhold sea lane opens into a strait. Maravel is a beach town, inspired by Sri Lanka. ----
+# Nothing moves: the new columns are appended on the right, below row 545 they are open sea and above it cliff.
+EXT6 = 110
+OLD_W6 = W
+for _yy, _row in enumerate(g):
+    _row.extend(("~" if 550 <= _yy < len(g) - 3 else "H") * EXT6)
+for _r in north: _r.extend("T" * EXT6)
+W += EXT6
+crect(OLD_W6 - 1, 573, OLD_W6 - 1, 640, "~")                     # the lane's east wall opens into the strait
+import math as _m
+def _blob(cx, cy, rx, ry, ch, ph=0.0):
+    for yy in range(int(cy - ry * 1.2), int(cy + ry * 1.2) + 1):
+        for xx in range(int(cx - rx * 1.2), int(cx + rx * 1.2) + 1):
+            a = _m.atan2((yy - cy) / ry, (xx - cx) / rx); k = 1 + 0.07 * _m.sin(3 * a + ph) + 0.05 * _m.sin(5 * a + 1 + ph)
+            if (((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2) <= k * k and 0 <= xx < W and 0 <= yy < len(g): g[yy][xx] = ch
+_D = -22                                                           # the island sits 22 rows north of its first sketch (the sea band ends at y648)
+MV = (322, 622 + _D)
+def _cy(x0, y0, x1, y1, ch): crect(x0, y0 + _D, x1, y1 + _D, ch)
+
+_blob(MV[0], MV[1], 31, 33, "n")                                  # Maravel: the beach ring
+_blob(MV[0], MV[1], 26, 28, ".")                                  # and the green inside it
+_cy(297, 621, 346, 622, ":"); _cy(300, 632, 345, 633, ":"); _cy(321, 604, 322, 652, ":")   # the main street, the south street and the long avenue
+_cy(314, 615, 330, 628, "P")                                    # the Maravel Square, with the main street and the avenue crossing it
+_cy(321, 621, 322, 622, ":"); _cy(300, 621, 313, 622, ":"); _cy(331, 621, 346, 622, ":")
+_cy(287, 621, 296, 622, "=")                                    # Maravel Landing, the arrival pier
+_cy(321, 653, 322, 662, "=")                                    # the Fishers' Dock
+_cy(334, 602, 352, 616, "s")                                    # the paddies and fields, north-east
+for _yy in range(603, 616, 2): _cy(335, _yy, 351, _yy, "W")
+for _yy in range(604, 616, 4): _cy(336, _yy, 350, _yy, "~")     # irrigation ditches
+MV_BUILDINGS = [
+    {"id": "mv_harbor_office", "name": "Maravel Harbor Office", "kind": "hall", "look": "quayhouse", "x": 300, "y": 616, "w": 6, "h": 4, "roof": "#8a3a2a", "door": [302, 620],
+     "keeper": "Kasun Perera (DRAFT)", "lines": ["A whitewashed office with a red tile roof and a ledger on every sill. The sign says: Every boat is welcome. Every boat is written down.", "Kasun logs each arrival from the ferry and the strait. He does it with the calm of a man who has seen every kind of weather and a few kinds of storm."]},
+    {"id": "mv_tea_terrace", "name": "The Tea Terrace", "kind": "shop", "look": "teahouse", "x": 309, "y": 615, "w": 6, "h": 5, "roof": "#5a7a4a", "door": [311, 620],
+     "keeper": "Dilini Fernando", "lines": ["Three tiers of green tea terrace painted on the wall and a kettle that has not gone cold since breakfast. The sign says: Sit. The tea will wait for you.", "Dilini grows the leaves in the hills of the main island and carries them down in baskets. She says the best cup is the one you did not hurry."]},
+    {"id": "mv_spice_market", "name": "Maravel Spice Market", "kind": "shop", "look": "ropeloft", "x": 324, "y": 616, "w": 6, "h": 4, "roof": "#c8a050", "door": [326, 620],
+     "keeper": "Amara Jayasinghe", "lines": ["Sacks of cinnamon bark, cloves and cardamom, and a smell that stays on your coat for a day. Coconut shells hang from the rafters as scoops.", "Amara sells spice and buys almost anything that came off a tree or out of the sea."]},
+    {"id": "mv_gantry", "name": "The Gantry", "kind": "guild", "guild": "robot_guild", "look": "gantry", "x": 333, "y": 614, "w": 8, "h": 6, "roof": "#c8c8d4", "door": [337, 620],
+     "keeper": "Damon Cash", "lines": ["A tall open hangar with a steel gantry crane, a painted fist over the door and a practice floor chalked in circles. Six tall frames stand along the wall, each wearing a banner.", "The Robot Guild trains pilots of walking frames. The sign says: Fists first, frames second, manners always."]},
+    {"id": "mv_lagoon_inn", "name": "The Blue Lagoon Inn", "kind": "shop", "look": "walawwa", "x": 301, "y": 626, "w": 7, "h": 6, "roof": "#a8402a", "door": [304, 632],
+     "keeper": "Priya Nadarajah", "lines": ["A long red-tiled house with a deep pillared verandah and a courtyard in the middle. The rooms open onto the water.", "Priya runs the inn with her sisters. The fish curry is a family secret and the verandah is for everyone."]},
+    {"id": "mv_fishers_coop", "name": "Fishers' Cooperative", "kind": "shop", "look": "dockshed", "x": 312, "y": 627, "w": 6, "h": 5, "roof": "#3a6a8a", "door": [314, 632],
+     "keeper": "Ravi Selvaraj", "lines": ["Nets on racks, ice in crates and a chalkboard of the day's catch. A stilt-fisher's pole leans in the corner, polished by a lot of hands.", "Ravi speaks for the fishers of Maravel. He sets the price fairly and he settles every argument before lunch."]},
+    {"id": "mv_dagoba", "name": "The Dagoba of Quiet Waves", "kind": "hall", "look": "dagoba", "x": 318, "y": 606, "w": 7, "h": 6, "roof": "#f4f0e8", "door": [321, 612],
+     "keeper": "Bhante Sumana (DRAFT)", "lines": ["A white bell-shaped dome on a round terrace with a gold spire and a ring of oil lamps. The sand around it is raked every dawn.", "Bhante Sumana keeps the shrine. He says the sea is the oldest teacher and it only ever repeats one lesson: let go, then come back."]},
+]
+for b in MV_BUILDINGS:
+    b["y"] += _D; b["door"][1] += _D
+    crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, "%")
+buildings += MV_BUILDINGS
+_cy(302, 620, 302, 620, ":"); _cy(311, 620, 311, 620, ":"); _cy(326, 620, 326, 620, ":"); _cy(337, 620, 337, 620, ":")
+_cy(321, 612, 322, 613, ":")
+_cy(304, 632, 304, 632, ":"); _cy(314, 632, 314, 632, ":")
+MV_LAMPS = [[x, y + _D] for x, y in [[x, 620] for x in (299, 308, 316, 328, 340, 344)] + [[x, 634] for x in (302, 310, 318, 326, 334, 342)] + [[320, y] for y in (606, 614, 626, 640, 648)] + [[323, y] for y in (606, 640, 648)] + [[289, 620], [294, 620], [320, 656], [323, 656]]]
+# Housing along the water: stilt homes on the beaches and long walawwa houses on the east shore. Plot data is in tools/build_gate_isles.py (the pads are cut here so every plot stands on land).
+MV_PADS = [(294, 602, 5, 4), (294, 608, 5, 4), (296, 640, 5, 4), (299, 645, 5, 4), (308, 594, 5, 4), (314, 592, 5, 4), (347, 625, 7, 5), (347, 632, 7, 5), (340, 642, 7, 5), (339, 596, 6, 4)]
+for _px, _py, _pw, _ph in MV_PADS:
+    _py += _D
+    crect(_px - 1, _py - 1, _px + _pw, _py + _ph + 1, "n")
 for _x, _y in [(155, 616), (158, 620), (156, 626), (161, 632), (166, 628), (170, 618), (174, 634), (180, 628), (200, 630), (205, 618), (208, 634), (213, 626), (216, 618), (212, 636), (166, 612), (246, 636), (240, 632)]:
     g[_y][_x] = "Q"                                                  # v0.25.5: gem seams in the deep rock (Q: a rock on basalt)
 HD_BUILDINGS = [
@@ -1265,6 +1323,7 @@ world = {
         {"id": "voltgard", "name": "Voltgard", "rect": VG},
         {"id": "barren_reach", "name": "The Barren Reach", "rect": BR, "wildRects": [[146, 476, 256, 506]]},
         {"id": "yuhold", "name": "Yuhold", "rect": YH},
+        {"id": "maravel", "name": "Maravel", "rect": [286, 568, 354, 642]},   # v0.27.4
         {"id": "hammerdeep", "name": "Hammerdeep", "rect": HD},
         {"id": "hawkfall", "name": "Hawkfall", "rect": HF},
         {"id": "foxhollow", "name": "Foxhollow", "rect": FH},             # before dustwind_plain               # before sunscar_ridge: placeOfTile returns the first match
@@ -1303,14 +1362,16 @@ world = {
         {"id": "marisol_dock", "name": "Port Marisol Dock", "rect": [134, 56, 140, 56], "launch": [133, 56]},
         {"id": "gateway_dock", "name": "Gateway Dock", "rect": [109, 165, 112, 165], "launch": [113, 165]},
         {"id": "yh_harbor_pier", "name": "Yuhold Harbor Pier", "rect": [246, 563, 253, 565], "launch": [254, 564], "ferry": {"to": "yh_gate_pier"}},   # v0.27.3
-        {"id": "yh_gate_pier", "name": "The Gate Pier", "rect": [252, 634, 254, 638], "launch": [256, 636], "ferry": {"to": "yh_harbor_pier"}},
+        {"id": "yh_gate_pier", "name": "The Gate Pier", "rect": [252, 634, 254, 638], "launch": [256, 636], "ferry": {"to": ["yh_harbor_pier", "mv_landing"]}},
+        {"id": "mv_landing", "name": "Maravel Landing", "rect": [287, 599, 296, 600], "launch": [286, 599], "ferry": {"to": ["yh_gate_pier"]}},   # v0.27.4
+        {"id": "mv_fishers_dock", "name": "Fishers' Dock", "rect": [321, 631, 322, 640], "launch": [321, 641]},
     ],
     "sea": {
         "serpent_cave": {"x": 188, "y": 8, "w": 2, "h": 2, "mouth": [189, 11]},
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *YH_PIER_LAMPS, *HD_LAMPS],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *YH_PIER_LAMPS, *MV_LAMPS, *HD_LAMPS],
     "fauna": FAUNA + OR_FAUNA + LY_FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 55, 31], "max": 7},
@@ -1339,6 +1400,9 @@ world = {
         {"enemy": "phantom_jelly", "rect": [252, 574, 258, 634], "max": 2, "sea": True},   # v0.27.3: the Yuhold sea lane
         {"enemy": "bolt_triggerfish", "rect": [252, 590, 258, 633], "max": 2, "sea": True},
         {"enemy": "harmony_dugong", "rect": [252, 556, 258, 640], "max": 1, "sea": True},
+        {"enemy": "phantom_jelly", "rect": [262, 553, 284, 646], "max": 2, "sea": True},   # v0.27.4: the strait to Maravel
+        {"enemy": "bolt_triggerfish", "rect": [262, 580, 284, 646], "max": 2, "sea": True},
+        {"enemy": "harmony_dugong", "rect": [262, 590, 290, 646], "max": 1, "sea": True},
         {"enemy": "blaze_leviathan", "rect": [225, 62, 259, 98], "max": 1, "sea": True},
         {"enemy": "vault_guardian", "rect": [172, 50, 196, 70], "max": 1, "sea": True, "ship": "sunken_ship"},
         {"enemy": "blood_sawfish", "rect": [125, 44, 140, 60], "max": 2, "sea": True},
@@ -1392,6 +1456,7 @@ for y in range(-NN, len(g)):
                 _set(x, y, _tc(_pick(b["mix"]), 8 if b["id"] in ("oasis", "arid") else _GROUND[c])); break
 _busy = [(b["x"] - 1, b["y"] - 1, b["x"] + b["w"], b["y"] + b["h"]) for b in buildings]
 _busy += [(b["door"][0] - 5, b["door"][1] - 1, b["door"][0] + 5, b["door"][1] + 6) for b in buildings if b.get("door")]   # keep every doorstep and base yard clear
+_busy += [(q["rect"][0] - 1, q["rect"][1] - 1, q["rect"][0] + q["rect"][2], q["rect"][1] + q["rect"][3]) for q in json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "land.json").read_text())["plots"] if q["place"] == "maravel"]   # v0.27.4: no palms on the housing lots
 _npcs = json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "npcs.json").read_text())["npcs"]
 _pts = [(n["x"], n["y"]) for n in _npcs if "x" in n and "y" in n] + [tuple(f) for f in world["fires"]] + [tuple(l) for l in world["lamps"]] + [(c["x"], c["y"]) for c in world["chests"]] + [(c["x"], c["y"]) for c in world["caches"]]
 for gr in _TR["groves"]:
