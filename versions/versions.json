@@ -4,7 +4,7 @@
    "version": "v0.26.6",
    "name": "Rescued People Stay Visible",
    "date": "2026-12-10",
-   "commit": "pending",
+   "commit": "5b58de2",
    "summary": "Rescued people no longer vanish: servants, stewards and thanes stand outside your property, and people you send home stand in their town.",
    "highlights": [
     "Staying with you: they stand outside your property",
