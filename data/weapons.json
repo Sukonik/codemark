@@ -1330,6 +1330,30 @@
     "hint": "Elin Dawnflare's rescue gift"
    },
    "blurb": "A sword that cuts up close and throws blue fire at its target: a burning splash around every hit. DRAFT."
+  },
+  {
+   "id": "gantry_gauntlets",
+   "name": "Gantry Gauntlets",
+   "family": "hammer",
+   "tier": "guild",
+   "guild": "robot_guild",
+   "guildName": "The Robot Guild",
+   "type": "Power gauntlets",
+   "buff": "stun",
+   "color": "#e04a3a",
+   "blurb": "Steel gauntlets with a pilot's grip and a red palm plate. Slow, ringing punches that splash onto whatever stands close. Uses the hammer drawing until it gets its own art. DRAFT.",
+   "source": {
+    "kind": "join",
+    "ref": "robot_guild"
+   },
+   "cooldown": 560,
+   "knock": 34,
+   "fx": {
+    "splash": {
+     "r": 60,
+     "pct": 0.5
+    }
+   }
   }
  ],
  "guilds": [

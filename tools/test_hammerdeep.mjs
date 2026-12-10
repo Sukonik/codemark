@@ -15,8 +15,8 @@ const gate = W.gates.find(g => g.id === 'hammerdeep_gate'); assert.equal(gate.fl
 const blocked = new Set(); for (const b of W.buildings) for (let j = b.y; j < b.y + b.h; j++) for (let i = b.x; i < b.x + b.w; i++) blocked.add(i + ',' + j);
 const seen = new Set(['231,505']), q = [[231, 505]];
 while (q.length) { const [x, y] = q.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (!seen.has(k) && nx >= 0 && ny >= 0 && ny < W.rows.length && !SOLID.has(W.rows[ny][nx]) && !blocked.has(k)) { seen.add(k); q.push([nx, ny]); } } }
-const hb = W.buildings.filter(b => b.y >= hd.rect[1]); assert.ok(hb.length >= 10); for (const b of hb) assert.ok(seen.has(b.door.join()), b.id + ' door');
-for (const n of D.npcs.npcs.filter(n => n.y >= hd.rect[1])) assert.ok(seen.has(n.x + ',' + n.y), n.id + ' reachable');
+const hb = W.buildings.filter(b => b.y >= hd.rect[1] && b.x < 260); assert.ok(hb.length >= 10); for (const b of hb) assert.ok(seen.has(b.door.join()), b.id + ' door');
+for (const n of D.npcs.npcs.filter(n => n.y >= hd.rect[1] && n.x < 260)) assert.ok(seen.has(n.x + ',' + n.y), n.id + ' reachable');
 assert.ok(D.npcs.npcs.filter(n => n.y >= hd.rect[1]).length >= 11);
 // the gate warden and the quests
 const yuna = D.npcs.npcs.find(n => n.id === 'yuna_ishikawa'); assert.equal(G.npcStage(yuna), undefined); S.flags.forgeFriend = true; assert.equal(G.npcStage(yuna).set[0], 'hammerdeepOpen');

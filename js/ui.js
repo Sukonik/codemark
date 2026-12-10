@@ -2344,10 +2344,10 @@ export function openDock(dock, api) {
     id: 'pier', label: 'Pier',
     render: () => `<p>${esc(G.D.boats.sailHint)}</p><ul class="list">
       <li class="row"><span class="grow"><b>Fish</b><small>${rod ? 'Cast from the pier. Keep pressing the action button.' : 'You need a fishing rod from Calderon\'s Fish Market.'}</small></span><button data-d="fish" ${rod ? '' : 'disabled'}>Fish</button></li>
-      ${dock.ferry ? `<li class="row"><span class="grow"><b>Harbor ferry</b><small>To ${esc(((G.D.world.docks || []).find(x => x.id === dock.ferry.to) || {}).name || 'the far pier')}. A flat ${G.ferryFare()} gold, no boat needed.</small></span><button data-d="ferry" ${G.S.gold >= G.ferryFare() && !G.S.boat.using ? '' : 'disabled'}>Ride</button></li>` : ''}
+      ${[].concat(dock.ferry?.to || []).map(tid => { const dd = (G.D.world.docks || []).find(x => x.id === tid); return `<li class="row"><span class="grow"><b>Harbor ferry</b><small>To ${esc(dd?.name || 'the far pier')}. A flat ${G.ferryFare()} gold, no boat needed.</small></span><button data-d="ferry" data-to="${esc(tid)}" ${G.S.gold >= G.ferryFare() && !G.S.boat.using ? '' : 'disabled'}>Ride</button></li>`; }).join('')}
       <li class="row"><span class="grow"><b>Sail</b><small>${esc(G.activeBoat().name)}: speed x${G.activeBoat().speed}${G.activeBoat().reduce ? `, soaks up ${Math.round(G.activeBoat().reduce * 100)}% of monster hits` : ''}</small></span><button data-d="sail" class="primary">Set sail</button></li></ul>
       <p class="note">Beware the sea: Foamies by day, a Sea Serpent after 6 pm, the Giant Kraken from 3 pm near the sunken ship. Past the old edge the far sea has more: sharks, rays, sawfish and worse. Mermaids are peaceful unless you strike them.</p>`,
-    bind: body => body.onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; closeSheet(); if (b.dataset.d === 'fish') api.fish(); else if (b.dataset.d === 'ferry') api.ferry(dock); else api.sail(dock); },
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; closeSheet(); if (b.dataset.d === 'fish') api.fish(); else if (b.dataset.d === 'ferry') api.ferry(dock, b.dataset.to); else api.sail(dock); },
   }, boatyardTab()];
   if (dock.shore) {   // from the shore: Sail, fish, and pick which boat you own to use. Building is done at a pier's boatyard.
     tabs.length = 1; const base = tabs[0];

@@ -784,6 +784,156 @@
    "price": 16000,
    "seller": "Mei Yun",
    "blurb": "A flat of rock beside the harbor quay, with the sea wall already half drawn on Mei Yun's table. Whoever builds here guards the only gate the sea has into Yuhold."
+  },
+  {
+   "id": "ml_stilt_nw1",
+   "name": "Lagoon Stilt Lot 1",
+   "place": "maravel",
+   "rect": [
+    294,
+    580,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 470,
+   "seller": "Malini Gunawardena",
+   "blurb": "A shallow cove on the north-west beach. Malini says the herons will think you are a very large heron and leave you alone."
+  },
+  {
+   "id": "ml_stilt_nw2",
+   "name": "Lagoon Stilt Lot 2",
+   "place": "maravel",
+   "rect": [
+    294,
+    586,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 480,
+   "seller": "Malini Gunawardena",
+   "blurb": "Next door to Lot 1, with a view of the landing pier and every boat that arrives."
+  },
+  {
+   "id": "ml_stilt_n1",
+   "name": "North Beach Stilt Lot",
+   "place": "maravel",
+   "rect": [
+    308,
+    572,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 500,
+   "seller": "Malini Gunawardena",
+   "blurb": "On the quiet north beach, where the sunrise is the only neighbor."
+  },
+  {
+   "id": "ml_stilt_n2",
+   "name": "Sunrise Stilt Lot",
+   "place": "maravel",
+   "rect": [
+    314,
+    570,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 520,
+   "seller": "Malini Gunawardena",
+   "blurb": "The northernmost lot on the island. The sea is on three sides and it does not argue."
+  },
+  {
+   "id": "ml_stilt_sw1",
+   "name": "South Cove Stilt Lot 1",
+   "place": "maravel",
+   "rect": [
+    296,
+    618,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 490,
+   "seller": "Malini Gunawardena",
+   "blurb": "A sheltered cove in the south-west, a short walk from the Fishers' Dock."
+  },
+  {
+   "id": "ml_stilt_sw2",
+   "name": "South Cove Stilt Lot 2",
+   "place": "maravel",
+   "rect": [
+    299,
+    623,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 510,
+   "seller": "Malini Gunawardena",
+   "blurb": "The tip of the cove. At night the water glows a little around the posts."
+  },
+  {
+   "id": "ml_walawwa_e1",
+   "name": "East Shore Walawwa 1",
+   "place": "maravel",
+   "rect": [
+    347,
+    603,
+    7,
+    5
+   ],
+   "size": "medium",
+   "price": 1500,
+   "seller": "Malini Gunawardena",
+   "blurb": "A wide lot on the open-sea side, with room for a verandah, a courtyard and a very long afternoon."
+  },
+  {
+   "id": "ml_walawwa_e2",
+   "name": "East Shore Walawwa 2",
+   "place": "maravel",
+   "rect": [
+    347,
+    610,
+    7,
+    5
+   ],
+   "size": "medium",
+   "price": 1550,
+   "seller": "Malini Gunawardena",
+   "blurb": "The lot next door. Whoever builds first sets the color of the shutters, and the neighbor copies."
+  },
+  {
+   "id": "ml_walawwa_se",
+   "name": "South-East Walawwa",
+   "place": "maravel",
+   "rect": [
+    340,
+    620,
+    7,
+    5
+   ],
+   "size": "medium",
+   "price": 1450,
+   "seller": "Malini Gunawardena",
+   "blurb": "A quiet corner of the south-east beach, between the avenue and the open sea."
+  },
+  {
+   "id": "ml_paddy_farm",
+   "name": "Paddy Farm",
+   "place": "maravel",
+   "rect": [
+    339,
+    574,
+    6,
+    4
+   ],
+   "size": "medium",
+   "price": 900,
+   "seller": "Malini Gunawardena",
+   "blurb": "Farm land at the north end of the paddies, with a ditch of clean water and a barn to build. It pays a little rice money every morning."
   }
  ],
  "blueprints": [
@@ -1709,6 +1859,94 @@
      },
      "xp": 170,
      "minutes": 240
+    }
+   ]
+  },
+  {
+   "id": "maravel_stilt",
+   "name": "Lagoon Stilt House",
+   "sizes": [
+    "small",
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#9a6a3a",
+   "look": "stilt",
+   "places": [
+    "maravel"
+   ],
+   "blurb": "A thatched house on tall stilts over the shallows, with a plank walkway and a fishing ladder. Rest and sleep here, with the tide under your floor.",
+   "stages": [
+    {
+     "name": "Stilts",
+     "needs": {
+      "logs": 6,
+      "stone": 2
+     },
+     "xp": 40,
+     "minutes": 90
+    },
+    {
+     "name": "Floor and frame",
+     "needs": {
+      "logs": 4,
+      "plank": 8
+     },
+     "xp": 60,
+     "minutes": 120
+    },
+    {
+     "name": "Palm thatch roof",
+     "needs": {
+      "plank": 8,
+      "logs": 4
+     },
+     "xp": 80,
+     "minutes": 120
+    }
+   ]
+  },
+  {
+   "id": "walawwa_house",
+   "name": "Walawwa House",
+   "sizes": [
+    "medium"
+   ],
+   "level": 2,
+   "roof": "#a8402a",
+   "look": "walawwa",
+   "places": [
+    "maravel"
+   ],
+   "blurb": "A long red-tiled manor house with a deep pillared verandah and a courtyard. Rest and sleep here, and sit out the afternoon rain in the shade.",
+   "stages": [
+    {
+     "name": "Foundation",
+     "needs": {
+      "stone": 10,
+      "logs": 4
+     },
+     "xp": 50,
+     "minutes": 120
+    },
+    {
+     "name": "Walls and pillars",
+     "needs": {
+      "stone": 10,
+      "plank": 8
+     },
+     "xp": 80,
+     "minutes": 150
+    },
+    {
+     "name": "Tiled roof and verandah",
+     "needs": {
+      "plank": 10,
+      "stone": 6,
+      "logs": 4
+     },
+     "xp": 110,
+     "minutes": 180
     }
    ]
   }

@@ -613,6 +613,29 @@
    "crest": "combat:ironhewn",
    "weaponId": "ironhewn_blade",
    "armoryLine": "Sigrun sets the Ironhewn Greatsword in your hands and steps back, grinning. \"It is taller than you. Do not let it know.\""
+  },
+  {
+   "id": "robot_guild",
+   "name": "The Robot Guild",
+   "kind": "combat",
+   "weapon": "Power gauntlets",
+   "leader": "Damon Cash",
+   "base": "Maravel",
+   "blurb": "Six fighters from six homelands who pilot walking frames and settle everything in a circle on the practice floor. Fists first, frames second, manners always. DRAFT guild.",
+   "join": {
+    "gold": 200,
+    "skills": {
+     "melee": 8
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wear the Gantry Gauntlets (every blow rings through the target and hurts what stands close)",
+   "crest": "combat:robot_guild",
+   "weaponId": "gantry_gauntlets",
+   "armoryLine": "Damon slaps the Gantry Gauntlets into your hands. \"They are heavy until you stop being afraid of them. Then they are light. Stand in the circle.\"",
+   "kingdom": 4
   }
  ],
  "ranks": [

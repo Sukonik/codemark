@@ -3291,6 +3291,190 @@
     }
    ],
    "proposed": true
+  },
+  "mv_tea_terrace": {
+   "keeper": "Dilini Fernando",
+   "greeting": "Sit down, the kettle is on. Black tea, green tea, whatever the hills sent this week.",
+   "proposed": true,
+   "buys": [
+    "tea_leaves",
+    "black_tea",
+    "green_tea",
+    "honey_tea",
+    "cinnamon",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "buy_black_tea",
+     "name": "Island black tea",
+     "price": 9,
+     "give": {
+      "black_tea": 1
+     }
+    },
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 8,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_tea_leaves",
+     "name": "Tea leaves",
+     "price": 6,
+     "give": {
+      "tea_leaves": 1
+     }
+    }
+   ]
+  },
+  "mv_spice_market": {
+   "keeper": "Amara Jayasinghe",
+   "greeting": "Cinnamon from the hills, salt from the flats, coconuts from the tree behind you. Bring me anything that grew, and I will find it a home.",
+   "proposed": true,
+   "buys": [
+    "cinnamon",
+    "coconut",
+    "sea_salt",
+    "rice",
+    "bamboo",
+    "honey",
+    "tea_leaves"
+   ],
+   "sells": [
+    {
+     "id": "buy_cinnamon",
+     "name": "Cinnamon bark",
+     "price": 12,
+     "give": {
+      "cinnamon": 1
+     }
+    },
+    {
+     "id": "buy_coconut",
+     "name": "Coconut",
+     "price": 7,
+     "give": {
+      "coconut": 1
+     }
+    },
+    {
+     "id": "buy_rice",
+     "name": "Rice",
+     "price": 6,
+     "give": {
+      "rice": 1
+     }
+    },
+    {
+     "id": "buy_salt",
+     "name": "Sea salt",
+     "price": 9,
+     "give": {
+      "sea_salt": 1
+     }
+    }
+   ]
+  },
+  "mv_fishers_coop": {
+   "keeper": "Ravi Selvaraj",
+   "greeting": "The co-op buys fair and sells fresh. Rods are lent for a few coins, and the day's catch is on the board.",
+   "proposed": true,
+   "buys": [
+    "mackerel",
+    "snapper",
+    "blind_cavefish",
+    "pale_perch",
+    "glow_eel",
+    "moonscale_carp",
+    "sea_salt",
+    "smoked_fish"
+   ],
+   "sells": [
+    {
+     "id": "buy_fishing_rod",
+     "name": "Fishing rod",
+     "price": 40,
+     "give": {
+      "fishing_rod": 1
+     }
+    },
+    {
+     "id": "buy_mackerel",
+     "name": "Mackerel",
+     "price": 8,
+     "give": {
+      "mackerel": 1
+     }
+    },
+    {
+     "id": "buy_snapper",
+     "name": "Red snapper",
+     "price": 17,
+     "give": {
+      "snapper": 1
+     }
+    }
+   ]
+  },
+  "mv_lagoon_inn": {
+   "keeper": "Priya Nadarajah",
+   "greeting": "Fish curry is ready, the verandah is cool and there is a room over the water if you want one.",
+   "proposed": true,
+   "buys": [
+    "fish_curry",
+    "mackerel",
+    "snapper",
+    "rice",
+    "coconut",
+    "cinnamon",
+    "black_tea",
+    "bread"
+   ],
+   "sells": [
+    {
+     "id": "curry",
+     "name": "Island fish curry (full heal)",
+     "price": 10,
+     "heal": 999
+    },
+    {
+     "id": "buy_coconut_drink",
+     "name": "Fresh coconut",
+     "price": 4,
+     "give": {
+      "coconut": 1
+     }
+    },
+    {
+     "id": "buy_black_tea",
+     "name": "Island black tea",
+     "price": 8,
+     "give": {
+      "black_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cushion on the verandah",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room over the water",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
   }
  },
  "investments": [

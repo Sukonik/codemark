@@ -1475,6 +1475,50 @@
    "value": 4,
    "color": "#8a7a5a",
    "blurb": "Sour mushroom paste. Cave fish love it, and so do the cave mice."
+  },
+  {
+   "id": "black_tea",
+   "name": "Island black tea",
+   "value": 7,
+   "color": "#8a4a2a",
+   "use": {
+    "heal": 10,
+    "label": "Drink"
+   },
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "cinnamon",
+   "name": "Cinnamon bark",
+   "value": 9,
+   "color": "#b0703a",
+   "icon": "pile",
+   "cat": "material"
+  },
+  {
+   "id": "coconut",
+   "name": "Coconut",
+   "value": 5,
+   "color": "#8a6a3a",
+   "use": {
+    "heal": 7,
+    "label": "Drink"
+   },
+   "icon": "pile",
+   "cat": "food"
+  },
+  {
+   "id": "fish_curry",
+   "name": "Island fish curry",
+   "value": 14,
+   "color": "#d8902a",
+   "use": {
+    "heal": 26,
+    "label": "Eat"
+   },
+   "icon": "fish",
+   "cat": "food"
   }
  ],
  "fishing": {

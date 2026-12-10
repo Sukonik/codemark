@@ -10,8 +10,8 @@ const D = G.D, W = D.world, S = G.S;
 // map: the lane is water from the inlet down to the Gate Pier, and both launches are water tiles
 const at = (x, y) => W.rows[y][x];
 for (const y of [560, 580, 600, 620, 633]) for (const x of [252, 255, 258]) assert.equal(at(x, y), '~', `lane water at ${x},${y}`);
-assert.equal(at(259, 600), 'H'); assert.equal(at(250, 600), 'H');
-for (const d of ['yh_harbor_pier', 'yh_gate_pier']) { const k = W.docks.find(x => x.id === d); assert.ok(k, d); assert.equal(at(...k.launch), '~'); assert.equal(at(k.rect[0], k.rect[1]), '='); assert.ok(W.docks.find(x => x.id === k.ferry.to)); }
+assert.equal(at(259, 600), '~', 'v0.27.4: the lane opens into the strait'); assert.equal(at(250, 600), 'H');
+for (const d of ['yh_harbor_pier', 'yh_gate_pier']) { const k = W.docks.find(x => x.id === d); assert.ok(k, d); assert.equal(at(...k.launch), '~'); assert.equal(at(k.rect[0], k.rect[1]), '='); assert.ok([].concat(k.ferry.to).every(t => W.docks.find(x => x.id === t))); }
 // three mobs, all data, all with art and a spawn
 for (const id of ['phantom_jelly', 'bolt_triggerfish', 'harmony_dugong']) {
   const e = G.enemyDef(id); assert.ok(e && e.sea && e.cutout && e.sprite.startsWith('sm_'), id);
@@ -34,5 +34,5 @@ assert.equal(G.ferryRide('saltby_pier').ok, false);
 S.boat.using = 'rowboat'; S.gold = 100; assert.match(G.ferryRide('yh_harbor_pier').msg, /Land your boat/); assert.equal(S.gold, 100); S.boat.using = null;
 // the world code handles the new behavior
 const w = fs.readFileSync(new URL('../js/world.js', import.meta.url), 'utf8');
-for (const t of ['cfg.stun', 'cfg.rebound', 'ferryRide(dock)', 'cfg.hum', 'sl.cfg.phase']) assert.ok(w.includes(t), t);
+for (const t of ['cfg.stun', 'cfg.rebound', 'ferryRide(dock, toId)', 'cfg.hum', 'sl.cfg.phase']) assert.ok(w.includes(t), t);
 console.log('Sailing out of Yuhold Harbor tests passed.');

@@ -1061,7 +1061,7 @@ export function buyPlot(id) {
   if (blueprint(def.prebuilt)?.castle) castleGift();
   emit('gold'); emit('land'); checkDeeds(); autosave(); return true;
 }
-export const blueprintsFor = def => (D.land?.blueprints || []).filter(b => !!b.restore === !!def.damaged && b.sizes.includes(def.size) && (!b.frontier || S?.flags.tollandDeeds) && (def.unique ? b.site === def.id : !b.site));   // v0.22.4: island plots offer only their own unique build   // v0.13.3: speaking with Gideon Tolland unlocks extra blueprints
+export const blueprintsFor = def => (D.land?.blueprints || []).filter(b => !!b.restore === !!def.damaged && b.sizes.includes(def.size) && (!b.frontier || S?.flags.tollandDeeds) && (def.unique ? b.site === def.id : !b.site) && (!b.places || b.places.includes(def.place)));   // v0.22.4: island plots offer only their own unique build   // v0.13.3: speaking with Gideon Tolland unlocks extra blueprints
 export function stageNeeds(bp, stage) {
   const disc = Math.min(0.5, guildPerk('buildDiscount') + (bondBuff('orrin') ? 0.05 : 0) + (S.flags.tollandDeeds ? 0.1 : 0));
   return Object.fromEntries(Object.entries(bp.stages[stage].needs).map(([k, n]) => [k, Math.max(1, Math.ceil(n * (1 - disc)))]));
@@ -2252,8 +2252,8 @@ export const hourNow = () => S.time.min / 60;
 export const inHours = (h, [from, to]) => from <= to ? h >= from && h < to : h >= from || h < to;
 // v0.27.3: the harbor ferry between two docks that name each other in `ferry.to`. A flat fare, no boat needed.
 export const ferryFare = () => D.boats?.ferry?.fare ?? 40;
-export function ferryRide(dockId) {
-  const d = (D.world.docks || []).find(x => x.id === dockId), to = d?.ferry && (D.world.docks || []).find(x => x.id === d.ferry.to);
+export function ferryRide(dockId, toId) {
+  const d = (D.world.docks || []).find(x => x.id === dockId), dests = [].concat(d?.ferry?.to || []), tid = toId || dests[0], to = dests.includes(tid) && (D.world.docks || []).find(x => x.id === tid);
   if (!to) return { ok: false, msg: 'No ferry runs from here.' };
   if (S.boat?.using) return { ok: false, msg: 'Land your boat first. The ferry takes passengers, not boats.' };
   const fare = ferryFare(); if (S.gold < fare) return { ok: false, msg: `The fare is ${fare} gold.` };

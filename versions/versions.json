@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.27.4",
+   "name": "The Gate Isles: Maravel",
+   "date": "2026-12-10",
+   "commit": "pending",
+   "summary": "A Sri Lanka inspired beach town across the strait, with docks, housing lots and the Robot Guild.",
+   "highlights": [
+    "Maravel beach town with two docks, paddies and a dagoba",
+    "Ten stilt house and walawwa lots",
+    "The Robot Guild and six new followers",
+    "Ferry to Maravel Landing",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "dagoba.jpg",
+    "gantry.jpg",
+    "stilt-lots.jpg"
+   ]
+  },
+  {
    "version": "v0.27.3",
    "name": "Sailing out of Yuhold Harbor",
    "date": "2026-12-10",
