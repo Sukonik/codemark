@@ -5,13 +5,17 @@
 // It re-measures whenever the screen changes: rotation, resizing, mirroring or casting, moving the window to
 // another display (the ratio changes), full screen, or coming back from another app. A slow watchdog catches
 // any change the browser forgot to announce, wakes a stalled loop, and puts the camera back on the player.
+// v0.25.5.2 iPad and iPhone compatibility: iOS Safari kills a page that uses too much memory, so on iPhone and iPad (including iPadOS, which
+// reports itself as a Mac with a touch screen) the game starts in a lighter mode unless the player turns "iPad and iPhone compatibility" off.
+export const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+export const lite = prefs => !!(prefs && (prefs.ramSaver || (prefs.compat !== false && isIOS())));
 const MAX_PIXELS = 9e6;     // about a 4K screen at 1x: past this we lower the ratio rather than melt a phone or TV
 
 export function measure(prefs) {
   const host = document.getElementById('game'), r = host ? host.getBoundingClientRect() : { width: 0, height: 0 };
   const vv = window.visualViewport;
   const w = Math.max(160, Math.round(r.width || (vv ? vv.width : 0) || innerWidth)), h = Math.max(160, Math.round(r.height || (vv ? vv.height : 0) || innerHeight));
-  let dpr = prefs && (prefs.ramSaver || prefs.matchScreen === false) ? 1 : Math.min(window.devicePixelRatio || 1, 3);
+  let dpr = prefs && (lite(prefs) || prefs.matchScreen === false) ? 1 : Math.min(window.devicePixelRatio || 1, 3);
   dpr = Math.max(1, Math.min(dpr, Math.sqrt(MAX_PIXELS / (w * h))));
   dpr = Math.floor(dpr * 4) / 4;
   return { w, h, dpr, W: Math.round(w * dpr), H: Math.round(h * dpr) };

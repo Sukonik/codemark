@@ -27,7 +27,7 @@ function start(state) {
       parent: 'game',
       backgroundColor: '#121a16',
       scale: { mode: Phaser.Scale.NONE, width: V.measure(G.S.prefs).W, height: V.measure(G.S.prefs).H, zoom: 1 / V.measure(G.S.prefs).dpr },   // v0.13.2: drawn at device resolution, shown at CSS size (js/viewport.js)
-      render: { antialias: !(G.S.prefs?.ramSaver ?? false), roundPixels: true, powerPreference: 'default' },   // RAM saver (off by default) turns antialiasing off: this is pixel art
+      render: { antialias: !V.lite(G.S.prefs), roundPixels: true, powerPreference: 'default' },   // RAM saver (off by default) turns antialiasing off: this is pixel art
       scene: [WorldScene],
     });
     V.watch(game, () => G.S?.prefs); V.startDetect(game, () => G.S?.prefs);
