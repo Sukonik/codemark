@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.26.8 Performance UI Changes, Melee Button, and Left Hand Mode** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.26.8/) · [guide](#performance-ui-changes-melee-button-and-left-hand-mode-v0268)) 2026-12-10. Performance UI Changes, Melee Button, and Left Hand Mode (v0.26.8): a separate sword button, a left-handed layout and a cleaner phone screen.
+
 **v0.26.7 Yuhold Springs** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.26.7/) · [guide](#yuhold-springs-v0267)) 2026-12-10. Yuhold Springs (v0.26.7): a hot-spring bathhouse, a black sand garden and a tea pavilion in Yuhold.
 
 **v0.26.6.2 Greetings and Gifts** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.26.6.2/) · [guide](#greetings-and-gifts-v02662)) 2026-12-10. Greetings and Gifts (v0.26.6.2): rescued people greet you and leave a thank-you gift once a week.
@@ -319,7 +321,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.26.7) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.26.8) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.26.8** Performance UI Changes, Melee Button, and Left Hand Mode | 2026-12-10 | Melee combat button, left-hand mode, phone anti-clutter. | [Play](https://sukonik.github.io/codemark/versions/v0.26.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.8/m/) | [source](https://github.com/Sukonik/codemark/commit/b9f965c) |
 | **v0.26.7** Yuhold Springs | 2026-12-10 | Yuhold: steam baths, black sand garden and tea pavilion. | [Play](https://sukonik.github.io/codemark/versions/v0.26.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.7/m/) | [source](https://github.com/Sukonik/codemark/commit/6133d7b) |
 | **v0.26.6.2** Greetings and Gifts | 2026-12-10 | Rescues: greetings and a weekly thank-you gift. | [Play](https://sukonik.github.io/codemark/versions/v0.26.6.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.6.2/m/) | [source](https://github.com/Sukonik/codemark/commit/7fb1313) |
 | **v0.26.6.1** Choose the Town | 2026-12-10 | Rescues: choose their town, and see where each person is. | [Play](https://sukonik.github.io/codemark/versions/v0.26.6.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.6.1/m/) | [source](https://github.com/Sukonik/codemark/commit/a0e69b7) |
@@ -1060,6 +1063,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Performance UI Changes, Melee Button, and Left Hand Mode (v0.26.8)
+
+Open Menu > Settings > Buttons to turn on the Combat button or the Left-handed layout. Plan notes: docs/plans/v0.26.8-combat-ui.md.
 
 ## Yuhold Springs (v0.26.7)
 
@@ -1866,7 +1873,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.26.7). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.26.8). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

@@ -108,7 +108,7 @@ function defaults() {
     buffs: {},
     crowns: { claimed: false, title: '', favor: { yuhold: 0, houses: {} } },   // v0.25.4.1: The Three Crowns. Only the reward is stored here; rescued/eligible/recruited/housed are read from rescues, followers and waiting
     compass: { guide: null, waypoint: null, show: true, mode: 'classic' },   // v0.25.3.2: what the Quest Compass tracks, your own waypoint, and whether the arrow shows; mode is minimal, classic or detailed (v0.25.3.6)
-    prefs: { compat: true, ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, intelligentMaps: false, locateButton: false, locateDialog: false, locatePrompt: true, questList: false, actionStyle: 'default' },
+    prefs: { compat: true, ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, intelligentMaps: false, locateButton: false, locateDialog: false, locatePrompt: true, questList: false, combatButton: false, leftHanded: false },
     subs: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default', uiFont: 'default', size: 'normal', time: 'normal', place: 'bottom' },   // v0.21.2 (uiFont v0.21.3: the menu text font, Inter by default): chat subtitle colour and font for followers and for companions (data/subtitles.json)
     crafts: { made: {} },
     ventures: {},
@@ -923,7 +923,6 @@ export function mapTell(id) {
   const inf = mapIntel().informants[id]; if (!inf || !S.prefs.intelligentMaps || S.maps.told[id]) return null;
   S.maps.told[id] = S.time?.day ?? 1; logEvent(`${npcInfo(id)?.name || id} updated your town maps`); autosave(); return inf.line;
 }
-export function setActionStyle(v) { if (!['default', 'hand', 'sword'].includes(v)) return false; S.prefs.actionStyle = v; emit('prefs', { k: 'actionStyle', v }); autosave(); return true; }   // v0.26.4
 export function setPref(k, v) { if (!(k in S.prefs)) return false; S.prefs[k] = !!v; emit('prefs', { k, v: !!v }); autosave(); return true; }
 
 // ----- chests (2 per town) and enemy drops -----

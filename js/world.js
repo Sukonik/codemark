@@ -227,6 +227,7 @@ export class WorldScene extends Phaser.Scene {
     });
     this.input.keyboard.on('keyup', e => { if (['wheel', 'spellwheel'].includes(C.resolve(e.code)?.id)) wheelRelease(); });
     UI.onAction = () => this.act();
+    UI.onCombat = () => { if (!UI.busy()) this.swing(); };   // v0.26.4.1: the combat (sword) button
     UI.onCast = () => { if (!UI.busy()) this.castFirst(); };
     UI.onCastSlot = i => { if (!UI.busy()) this.castSlot(i); };
     UI.cast = id => this.castSpell(id).lines;
@@ -384,6 +385,7 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S, dt = Math.min(delta, 50) / 1000;
     this.cooldown = Math.max(0, this.cooldown - delta);
     if (UI.busy()) { setAction(null); this.syncSprites(time); return; }
+    if (UI.combatHeld) this.swing();   // v0.26.4.1: hold the combat button to keep swinging
     this.raceTick(delta, time);
 
     // movement
@@ -928,7 +930,7 @@ export class WorldScene extends Phaser.Scene {
   act() {
     if (UI.busy()) return;
     if (this.time.now < this.webUntil) { this.webUntil -= 450; this.cooldown = 120; this.float(G.S.pos.x, G.S.pos.y - 50, 'tug', '#e8e8f4'); return; }   // tug at the web, or burn it
-    if (!this.target) { if (G.S.prefs.actionStyle === 'sword') this.swing(); return; }   // v0.26.4: the sword button swings when there is nothing to use
+    if (!this.target) return;
     if (this.cooldown > 0) return;
     const t = this.target;
     this.cooldown = 380;

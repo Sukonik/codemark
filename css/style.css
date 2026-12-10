@@ -424,8 +424,26 @@ table.books td:nth-child(n+2), table.books th:nth-child(n+2) { text-align: right
 .qlist li .qn{flex:0 0 auto;font-weight:800;color:#e8c15a}
 .qlist li .qb{flex:1 1 auto;min-width:0}
 .qlist .loc-pin{margin:0 0 0 auto;flex:0 0 auto}
-/* v0.26.4: action button icon (hand or sword) */
-.action.act-has-icon{display:grid;place-items:center;align-content:center;gap:0}
-.action.act-has-icon svg{width:34px;height:34px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
-.action.act-has-icon .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1;margin-top:-2px}
-.action.act-sword:disabled{opacity:1}
+
+/* v0.26.4.1: combat (sword) button, smaller action button when it is on, left-handed layout, dismissable quest tracker */
+body{--as:96px;--ax:22px;--ab:34px;--cs:52px}
+@media(max-width:480px){body{--as:84px}}
+body.has-combat{--as:72px}
+@media(max-width:480px){body.has-combat{--as:64px}}
+.action{width:var(--as);height:var(--as);right:calc(var(--ax) + var(--sar));bottom:calc(var(--ab) + var(--sab))}
+.combatbtn{position:absolute;width:var(--cs);height:var(--cs);border-radius:50%;display:grid;place-items:center;padding:0;color:#fff;background:rgba(20,24,22,.55);border:2px solid #ffffffaa;right:calc(var(--ax) + var(--as)*.95 + var(--sar));bottom:calc(var(--ab) + var(--as)*.95 + var(--sab));touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.combatbtn[hidden]{display:none!important}
+.combatbtn:active{transform:scale(.92);background:rgba(232,193,90,.45)}
+.combatbtn svg{filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.locatebtn{right:calc(196px + var(--sar));bottom:calc(var(--ab) + 12px + var(--sab))}   /* desktop: beyond the weapon button */
+body.lefty .joy{left:auto;right:calc(22px + var(--sar))}
+body.lefty .touchzone{left:auto;right:0}
+body.lefty .action{right:auto;left:calc(var(--ax) + var(--sal))}
+body.lefty .combatbtn{right:auto;left:calc(var(--ax) + var(--as)*.95 + var(--sal))}
+body.lefty .locatebtn{right:auto;left:calc(196px + var(--sal))}
+body.lefty .weaponbtn{right:auto;left:calc(128px + var(--sal))}
+body.lefty .castbtn{right:auto;left:calc(34px + var(--sal))}
+body.lefty .spellbar{right:calc(12px + var(--sar));left:auto}
+.quest-track{position:absolute;padding-right:26px}
+.qt-x{position:absolute;top:2px;right:3px;width:22px;height:22px;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;color:#9aa39c;font-size:18px;line-height:20px;cursor:pointer}
+.qt-x:hover,.qt-x:active{color:#fff;background:#ffffff22}
