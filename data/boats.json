@@ -580,5 +580,9 @@
    "mob": "swamp_gator"
   }
  ],
- "sailHint": "Press the action button on the pier to sail. Land by pressing it again next to a beach or dock."
+ "sailHint": "Press the action button on the pier to sail. Land by pressing it again next to a beach or dock.",
+ "ferry": {
+  "fare": 40,
+  "note": "The harbor ferry runs between the Yuhold pier and the Gate Pier. A flat fare each way."
+ }
 }

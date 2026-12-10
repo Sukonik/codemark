@@ -852,6 +852,28 @@ export function makeSeaMobs(scene) {
   cv('sm_cinder_shark', 72, 48, ctx => { fish(ctx, { body: '#4a4650', belly: '#c8c0b8', fin: '#2a2830', tail: '#2a2830', cx: 34, cy: 26, rx: 24, ry: 11 });
     ctx.fillStyle = '#ff7a2a'; for (const [x, y] of [[20, 26], [28, 22], [36, 27], [44, 23]]) { ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill(); }   // glowing embers on the flank
     teeth(ctx, 48, 30, 3, 2.2); });
+  // v0.27.3 the Yuhold sea lane: a see-through jelly, a spiny triggerfish and a gentle dugong
+  cv('sm_phantom_jelly', 48, 56, ctx => {
+    ctx.globalAlpha = 0.85;
+    for (const x of [14, 22, 30, 38]) { ctx.strokeStyle = '#d9ecf5'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(x, 30); ctx.bezierCurveTo(x - 5, 38, x + 5, 44, x - 2, 54); ctx.stroke(); }
+    cut(ctx, g => { g.moveTo(5, 32); g.quadraticCurveTo(4, 3, 24, 3); g.quadraticCurveTo(44, 3, 43, 32); g.quadraticCurveTo(24, 38, 5, 32); g.closePath(); }, '#e8f4fa');
+    ctx.fillStyle = 'rgba(180,220,255,.55)'; ctx.beginPath(); ctx.ellipse(18, 14, 8, 5, -0.4, 0, 7); ctx.fill();
+    ctx.globalAlpha = 1; ctx.fillStyle = '#6a8aa8'; for (const x of [18, 30]) { ctx.beginPath(); ctx.arc(x, 24, 2.2, 0, 7); ctx.fill(); }
+  });
+  cv('sm_bolt_triggerfish', 64, 48, ctx => {
+    fish(ctx, { body: '#3f6fa8', belly: '#d8e6f2', fin: '#e8c43a', tail: '#2a4a78', cx: 32, cy: 26, rx: 20, ry: 12 });
+    cut(ctx, g => { g.moveTo(26, 14); g.lineTo(30, 1); g.lineTo(34, 14); g.closePath(); }, '#fff2a0');           // the locked dorsal spine
+    ctx.strokeStyle = '#ffe85a'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(30, 1); ctx.lineTo(25, 5); ctx.lineTo(33, 6); ctx.lineTo(28, 10); ctx.stroke();   // a little arc of lightning
+  });
+  cv('sm_harmony_dugong', 76, 44, ctx => {
+    cut(ctx, g => { g.moveTo(8, 26); g.lineTo(0, 12); g.lineTo(12, 18); g.lineTo(14, 30); g.closePath(); }, '#6a7e8e');                // fluke tail
+    cut(ctx, g => { g.ellipse(36, 26, 26, 12, 0, 0, 7); }, '#8da0ae');
+    cut(ctx, g => { g.ellipse(38, 31, 19, 6, 0, 0, 7); }, '#c8d4dc', 0.4);
+    cut(ctx, g => { g.ellipse(58, 26, 10, 9, 0, 0, 7); }, '#8da0ae');                                                                     // the snout
+    cut(ctx, g => { g.ellipse(34, 34, 8, 3, 0.5, 0, 7); }, '#6a7e8e');                                                                    // flipper
+    eye(ctx, 56, 22, 1.8); ctx.strokeStyle = '#4a5a68'; ctx.lineWidth = 0.9; for (const y of [30, 32]) { ctx.beginPath(); ctx.moveTo(62, y); ctx.lineTo(68, y + 1); ctx.stroke(); }   // whiskers
+    ctx.strokeStyle = 'rgba(200,230,255,.8)'; ctx.lineWidth = 1.2; for (const r of [6, 10]) { ctx.beginPath(); ctx.arc(66, 14, r, -0.9, 0.2); ctx.stroke(); }   // the hum, as little arcs
+  });
   cv('sm_barnacle_crab', 64, 48, ctx => {   // very crabby: raised open claws, eye stalks, an angry brow, jointed legs, a barnacled shell
     ctx.strokeStyle = '#5a3a2e'; ctx.lineWidth = 2.4;
     for (const sd of [-1, 1]) for (const [dx, dy] of [[10, 4], [14, 9], [16, 15]]) { ctx.beginPath(); ctx.moveTo(32 + sd * 10, 32 + dy * 0.3); ctx.lineTo(32 + sd * (dx + 8), 36 + dy * 0.6); ctx.lineTo(32 + sd * (dx + 12), 45); ctx.stroke(); }   // three jointed legs a side
