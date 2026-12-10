@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.26.9",
+   "name": "Yuhold Harbor and the Ironhewn",
+   "date": "2026-12-10",
+   "commit": "6691afa",
+   "summary": "A sea-cliff harbor with a pier and fish market, and the Ironhewn greatsword guild in Yuhold.",
+   "highlights": [
+    "A sea-cliff inlet with a quay, a pier and fishing",
+    "Harbor Master's Lodge and Cliffside Fish Market",
+    "The Ironhewn greatsword guild led by Sigrun Bjorn",
+    "Ironhewn Greatsword: hits everything in front of you and heals as you strike",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "harbor.jpg",
+    "harbor-phone.jpg",
+    "ironhewn-hall.jpg"
+   ]
+  },
+  {
    "version": "v0.26.8",
    "name": "Performance UI Changes, Melee Button, and Left Hand Mode",
    "date": "2026-12-10",

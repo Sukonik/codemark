@@ -3232,6 +3232,68 @@
      ]
     }
    }
+  },
+  {
+   "id": "sigrun_bjorn",
+   "role": "combat",
+   "roleLabel": "Ironhewn guild head",
+   "guild": "ironhewn",
+   "weapon": "ironhewn_blade",
+   "hit": 8,
+   "everyMs": 1600,
+   "join": "A greatsword wants a wide road. Walk with me and I will clear one.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "yuhold",
+     "text": "Heat is for smiths. We train in the cold. Come find me when your hands stop shaking."
+    },
+    {
+     "on": "night",
+     "text": "Night is when the endurance counts. Keep walking."
+    }
+   ],
+   "buffName": "Avalanche Crown",
+   "buffText": "an Ironhewn head at your side: slow, enormous swings that hit everything in front of you",
+   "guildNudge": "Join the Ironhewn at the hall in Yuhold, and I will walk with you. Bring some stamina.",
+   "talk": {
+    "join": [
+     "I laugh loudly because the sword is quiet.",
+     "Titles are paper. Endurance is the whole job.",
+     "I train in snow. It tells the truth about your feet.",
+     "A big sword forgives a small mistake and punishes a lazy one.",
+     "Swing from the hips and finish from the heart.",
+     "The Forgewrights made this blade. I only taught it manners.",
+     "Everyone in the Ironhewn has fallen over in the snow. That is how you know them.",
+     "Eat first, swing second, laugh third. In that order."
+    ],
+    "kinship": [
+     "You keep walking when it hurts. That is the whole guild, right there.",
+     "Friend. I will carry the front. You carry the laughing.",
+     "Come, I will show you the stance that stops an avalanche. It is mostly standing still.",
+     "You eat after the fight, not before. Good habit."
+    ],
+    "romance": [
+     "I swing big at everything but this. This I handle slowly.",
+     "Stand beside me in the cold. It is warmer than it sounds.",
+     "If I laugh too loudly, it is nerves. Pretend you did not notice.",
+     "I braided my hair for you. It took three tries and a sword.",
+     "Walk the cold stairs with me. I will not count them.",
+     "A sword that big is lonely. I stopped being lonely the day you arrived."
+    ],
+    "later": {
+     "any": [
+      "Steady.",
+      "Swing big."
+     ],
+     "kinship": [
+      "Friend. The cold is better with you."
+     ],
+     "romance": [
+      "Stay close."
+     ]
+    }
+   }
   }
  ],
  "dance": {

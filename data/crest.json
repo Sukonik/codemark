@@ -416,6 +416,17 @@
     "type": "parties",
     "count": 1
    }
+  },
+  {
+   "id": "combat:ironhewn",
+   "category": "combat",
+   "name": "Ironhewn Fighter",
+   "icon": "sword",
+   "description": "Join the Ironhewn in Yuhold.",
+   "when": {
+    "type": "guild",
+    "id": "ironhewn"
+   }
   }
  ],
  "box": {
