@@ -138,6 +138,7 @@ export function startHud() {
   $('btnQuestCompass').onclick = () => openQuestCompass(); refreshCompassButton();
   $('questCompassGuide').onclick = () => openQuestCompass();
   { const r = $('compassRibbon'); r.onclick = () => openQuestCompass(); r.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openQuestCompass(); } }; }
+  wireLocateButton(); { const tt = $('questTrack'); if (tt) tt.addEventListener('click', e => { const b = e.target.closest('[data-locate]'); if (b) { e.stopPropagation(); locate(b.dataset.locate); } }); }
   $('btnVehicle').onclick = () => { if (G.vehRiding()) { toast(G.vehDismount().msg, 'good'); refreshHud(); } else openMenu('vehicle'); };
   $('btnDog').onclick = () => UI.onDog && UI.onDog(); $('btnCat').onclick = () => UI.onCat && UI.onCat(); $('btnEagle').onclick = () => UI.onEagle && UI.onEagle();
   if (!window.__spellTimer) window.__spellTimer = setInterval(() => { if (G.S && !$('hud').hidden) { refreshSpellBar(); refreshCastBtn(); } }, 300);
@@ -157,6 +158,7 @@ export function refreshHud() {
   $('hudGold').textContent = S.gold + ' gold';
   $('btnTerm').hidden = $('btnPhone').hidden = !G.hasJumpDrive();   // the JumpDrive wakes both
   refreshWeaponIcon();
+  refreshLocateButton();
   { const vb = $('btnVehicle'); if (vb) { vb.hidden = !(G.S.prefs?.vehicleButton && G.vehOwned().length); vb.classList.toggle('on', G.vehRiding()); } }
   { const r = $('btnRide'); if (r) { r.hidden = false; r.classList.toggle('on', !!G.S.mounts?.riding); r.setAttribute('aria-pressed', !!G.S.mounts?.riding); }
     for (const [k, id] of [['dog', 'btnDog'], ['cat', 'btnCat'], ['eagle', 'btnEagle']]) { const d = $(id); if (d) { d.hidden = G.S.pets?.buttons?.[k] === false || (k !== 'dog' && !G.S.pets?.buttons?.[k]); d.classList.toggle('on', !!G.petOutId(k)); } } }
@@ -237,14 +239,20 @@ export function wireMusicPad() {
 export function refreshClock() { $('hudClock').innerHTML = `<span class="d">Day ${G.S.time.day}</span>${G.clock()}`; }
 export function refreshQuest() {
   const el = $('questTrackText'); if (!el || !G.S) return;
-  const active = G.D.quests.quests.find(q => G.S.quests[q.id] && !G.S.quests[q.id].done);
+  const live = G.D.quests.quests.filter(q => G.S.quests[q.id] && !G.S.quests[q.id].done), list = !!G.S.prefs?.questList, pin = id => locatePin(id);
+  const active = list ? null : live[0];
   // v0.15.4: open rescue jobs show here too
-  const jobs = Object.entries(G.S.rescues || {}).filter(([, st]) => st.state === 'active').map(([id]) => {
+  const jobItems = Object.entries(G.S.rescues || {}).filter(([, st]) => st.state === 'active').map(([id]) => {
     const r = G.rescueDef(id), left = G.captorsLeft(id);
-    return `<b>${esc(r.title)}</b>${left ? `${left} captor${left > 1 ? 's' : ''} left to deal with` : `The way is clear. Free ${esc(G.npcInfo(r.hostage).name.split(' ')[0])}.`}`;
+    return { id: 'rescue:' + id, title: r.title, text: left ? `${left} captor${left > 1 ? 's' : ''} left to deal with` : `The way is clear. Free ${G.npcInfo(r.hostage).name.split(' ')[0]}.` };
   });
-  el.hidden = !active && !jobs.length;
-  const html=(active ? `<b>${esc(active.title)}</b>${esc(active.steps[G.S.quests[active.id].step]?.text || 'Objective needs review')}` : '') + jobs.join('');
+  const jobs = jobItems.map(j => `<b>${esc(j.title)}${pin(j.id)}</b>${esc(j.text)}`);
+  el.hidden = !live.length && !jobItems.length;
+  let html;
+  if (list) {   // v0.26.2: numbered list, quest names always visible (Settings > Navigation)
+    const items = [...live.map(q => ({ id: 'quest:' + q.id, title: q.title, text: q.steps[G.S.quests[q.id].step]?.text || 'Objective needs review' })), ...jobItems];
+    html = `<ol class="qlist">${items.map((it, i) => `<li><span class="qn">${i + 1}.</span><span class="qb"><b>${esc(it.title)}</b>${esc(it.text)}</span>${pin(it.id)}</li>`).join('')}</ol>`;
+  } else html = (active ? `<b>${esc(active.title)}${pin('quest:' + active.id)}</b>${esc(active.steps[G.S.quests[active.id].step]?.text || 'Objective needs review')}` : '') + jobs.join('');
   if(el.innerHTML!==html)el.innerHTML=html;
   refreshCompassGuide();
 }
@@ -769,6 +777,7 @@ export function hotkey(r) {
   if (r.id === 'spellwheel') return openSpellWheel();
   if (/^spell[1-4]$/.test(r.id)) return UI.onCastSlot && UI.onCastSlot(+r.id.slice(5) - 1);
   if (r.id === 'map') return openMenu('map');
+  if (r.id === 'locate') return locateBest();
   if (r.id === 'ride') return UI.onRide && UI.onRide();
   if (r.id === 'enhance') return openEnhance();
   if (r.id === 'buffs') return openBuffs();
@@ -849,6 +858,40 @@ function compassNav(){ const n = G.S.compass || (G.S.compass = { guide: null, wa
 let compassRoute = null;   // session only: { key, route, aim } for the tracked target, set by the world scene
 export function setCompassRoute(r) { compassRoute = r; }
 export function compassTracked() { const n = G.S?.compass; return n?.guide ? n : null; }
+// ---- v0.26.2: Locate everywhere. One call starts the compass guide for a quest, rescue or mission. ----
+function locatePin(id) { return G.compassOn() ? `<button type="button" class="loc-pin r-btn r-btn--sm r-btn--outline" data-locate="${esc(id)}" aria-label="Locate" title="Locate">📍</button>` : ''; }
+export function locate(id, quiet) {
+  if (!G.compassOn()) { if (!quiet) toast('The Quest Compass is switched off in Menu > System > AddOns.'); return false; }
+  const row = compassRows().find(r => r.id === id) || compassRows().find(r => r.id === id.replace(/^available:/, 'quest:'));
+  const p = row?.points?.[0];
+  if (!row || !p) { if (!quiet) toast('That place is not on the map yet. Ask around.'); return false; }
+  setCompassGuide(row, p); toast('Locating: ' + row.title, 'good'); refreshLocateButton(); return true;
+}
+export function locateBest() {   // the 7 key and the floating pin: stop if guiding, else guide to the best objective, else open the Compass
+  if (!G.compassOn()) return toast('The Quest Compass is switched off in Menu > System > AddOns.');
+  const nav = compassNav();
+  if (nav.guide && nav.show) { nav.guide = null; refreshCompassGuide(); refreshLocateButton(); return toast('Guide stopped.'); }
+  const rows = compassRows().filter(r => r.type !== 'available' && r.points.length);
+  if (rows.length) return void locate(rows[0].id);
+  openQuestCompass();
+}
+export function offerLocate(id, title, why = 'accept') {   // a yes/no at the end of a talk. 'accept' follows locatePrompt (on), 'talk' follows locateDialog (off)
+  const pr = G.S.prefs || {}; if (!G.compassOn() || !(why === 'accept' ? pr.locatePrompt !== false : pr.locateDialog)) return;
+  const row = compassRows().find(r => r.id === id); if (!row?.points?.length) return;
+  setTimeout(() => ask('', `Show the way to "${title}"? The compass will guide you there.`, () => locate(id, true) && undefined, null, 'Locate it', 'Not now'), 60);
+}
+export function refreshLocateButton() {
+  const b = $('btnLocate'); if (!b || !G.S) return;
+  b.hidden = !(G.S.prefs?.locateButton && G.compassOn()); b.classList.toggle('on', !!(G.S.compass?.guide && G.S.compass.show));
+}
+function wireLocateButton() {
+  const b = $('btnLocate'); if (!b) return; let t = null, held = false;
+  const down = e => { e.preventDefault(); held = false; clearTimeout(t); t = setTimeout(() => { held = true; openQuestCompass(); }, 500); };
+  const up = e => { e.preventDefault(); clearTimeout(t); if (!held) locateBest(); held = false; };
+  b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', () => clearTimeout(t));
+  b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); locateBest(); } });
+  b.addEventListener('contextmenu', e => e.preventDefault());
+}
 function openQuestCompass(id = '') {
   if (!G.compassOn()) return toast('The Quest Compass is switched off in Menu > System > AddOns.');
   const nav=compassNav(),tracked=nav.guide?.kind==='objective'?nav.guide.id:'';
@@ -856,7 +899,7 @@ function openQuestCompass(id = '') {
   compassView={...compassView,filter:id.startsWith('available:')?'available':'active',map:'',selected:id,point:0,placing:false};
   openMenu('questCompass'); refreshCompassGuide();
 }
-function bindQuestJournal(body) { body.onclick=e=>{const b=e.target.closest('[data-qc-open]');if(b)openQuestCompass(b.dataset.qcOpen);}; }
+function bindQuestJournal(body) { body.onclick=e=>{const l=e.target.closest('[data-locate]');if(l){if(locate(l.dataset.locate))closeSheet();return;}const b=e.target.closest('[data-qc-open]');if(b)openQuestCompass(b.dataset.qcOpen);}; }
 function setCompassGuide(row,p){
   if(!row||!p)return;
   const nav=compassNav();nav.guide={kind:'objective',id:row.id,label:p.label,x:p.x,y:p.y};nav.show=true;refreshCompassGuide();
@@ -909,6 +952,7 @@ G.on(t=>{ if(t==='addon-settings'||t==='load'){ refreshCompassButton(); if(G.S)r
 export function refreshCompassGuide(){
   const el=$('questCompassGuide'),track=$('questTrack'),text=$('questTrackText');
   if(!el||!G.S)return;
+  refreshLocateButton();
   if(!G.compassOn()){ el.hidden=true; showRibbon(null); if(track&&text)track.hidden=text.hidden; return; }
   const nav=compassNav();let target=null;
   if(nav.guide){
@@ -1258,13 +1302,13 @@ function bindMarkBook(body) {
 
 const qTag = k => `<span class="qtag q-${k}">${{ prog: 'In progress', done: 'Complete', new: 'New' }[k]}</span>`;
 function questRows() {                                  // v0.20.3: every quest, job and bounty with a status
-  const S = G.S, out = { prog: [], done: [], new: [] }, add = (k, t, sm) => out[k].push(`<li class="row"><span class="grow"><b>${esc(t)} ${qTag(k)}</b><small>${sm}</small></span></li>`);
+  const S = G.S, out = { prog: [], done: [], new: [] }, add = (k, t, sm, id) => out[k].push(`<li class="row"><span class="grow"><b>${esc(t)} ${qTag(k)}</b><small>${sm}</small></span>${id && k !== 'done' ? locatePin(id) : ''}</li>`);
   for (const q of G.D.quests.quests) { const st = S.quests[q.id];
-    if (st) { st.done ? add('done', q.title, 'Complete') : add('prog', q.title, esc(q.steps[st.step]?.text || 'Objective needs review')); } else if (G.questAvailable(q)) add('new', q.title, esc(q.hint || 'Someone has something to ask.')); }
+    if (st) { st.done ? add('done', q.title, 'Complete') : add('prog', q.title, esc(q.steps[st.step]?.text || 'Objective needs review'), 'quest:' + q.id); } else if (G.questAvailable(q)) add('new', q.title, esc(q.hint || 'Someone has something to ask.'), 'available:' + q.id); }
   for (const f of G.D.followers.followers.filter(f => f.quest && S.followers.quests[f.quest.id])) { const st = S.followers.quests[f.quest.id], q = f.quest, nm = G.npcInfo(f.id).name;
     st.done ? add('done', q.title, 'Complete') : add('prog', q.title, st.step === 0 ? `${esc(nm)} has something to ask. Open Followers (F).` : st.step === 1 ? esc(q.clue) : `Take ${esc(q.itemName)} back to ${esc(nm.split(' ')[0])}.`); }
   for (const [id, st] of Object.entries(S.rescues || {})) { const r = G.rescueDef(id); if (!r) continue; const left = G.captorsLeft(id);
-    if (st.state === 'active') add('prog', r.title, `${esc(r.brief)}<br>${left ? left + ' captor' + (left > 1 ? 's' : '') + ' to deal with' : 'The way is clear. Go and free them.'}${r.base ? ` · Held at ${esc(G.baseDef(r.base)?.name || '')}` : ''}`);
+    if (st.state === 'active') add('prog', r.title, `${esc(r.brief)}<br>${left ? left + ' captor' + (left > 1 ? 's' : '') + ' to deal with' : 'The way is clear. Go and free them.'}${r.base ? ` · Held at ${esc(G.baseDef(r.base)?.name || '')}` : ''}`, 'rescue:' + id);
     else if (st.state === 'done') add('done', r.title, `${r.enslaved ? 'Freed' : 'Rescued'} on day ${st.day}`); }
   for (const b of G.basesTaken()) add('prog', 'Bounty: ' + b.name, `${esc(b.region)} · ${G.baseLeft(b.id)} of ${G.baseTotal(b.id)} guards left · pays ${b.bounty} gold on top of the prize`);
   for (const b of G.BS().bases) { const st = S.bases?.[b.id]; if (st?.clears) add('done', 'Cleared: ' + b.name, `Cleared ${st.clears} time${st.clears > 1 ? 's' : ''}${G.baseUp(b.id) ? '. The garrison is back.' : '. It is quiet for now.'}`); }
@@ -1993,6 +2037,12 @@ function renderSettings() {
     <li class="row"><span class="grow"><b>Vehicle button 🛞</b><small>Off by default. Adds a wheel button on screen once you own a vehicle: tap it to pick which bike, motorcycle or car to ride, and tap it again to get off.</small></span><label class="switch"><input type="checkbox" data-pref="vehicleButton" ${p.vehicleButton ? 'checked' : ''}> ${p.vehicleButton ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Intelligent maps 🧭</b><small>Off by default (regular maps). On, your town maps also use what your party and friends know: fighters mark enemy bases, a medic marks rest fires, and Ines and Kaia pencil in what they have found. Ask Ines in Saltby to explain.</small></span><label class="switch"><input type="checkbox" data-pref="intelligentMaps" ${p.intelligentMaps ? 'checked' : ''}> ${p.intelligentMaps ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Battery saver</b><small>Off by default. Caps the game at 30 frames per second and turns off the night glow, so phones stay cooler.</small></span><label class="switch"><input type="checkbox" data-pref="batterySaver" ${p.batterySaver ? 'checked' : ''}> ${p.batterySaver ? 'On' : 'Off'}</label></li></ul>
+    <h3 class="section">Navigation 📍</h3><ul class="list">
+    <li class="row"><span class="grow"><b>Locate pin button 📍</b><small>Off by default. Adds a pin button beside the action button. Tap it to be guided to your quest (tap again to stop). Hold it to open the Quest Compass. The 7 key does the same.</small></span><label class="switch"><input type="checkbox" data-pref="locateButton" ${p.locateButton ? 'checked' : ''}> ${p.locateButton ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Offer to locate new quests</b><small>On by default. When you take a quest, a yes or no asks if you want the compass to guide you there.</small></span><label class="switch"><input type="checkbox" data-pref="locatePrompt" ${p.locatePrompt ? 'checked' : ''}> ${p.locatePrompt ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Locate offer after talks</b><small>Off by default. After you talk to a quest giver or a hostage, a yes or no offers to locate where to go next.</small></span><label class="switch"><input type="checkbox" data-pref="locateDialog" ${p.locateDialog ? 'checked' : ''}> ${p.locateDialog ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Numbered quest list</b><small>Off by default. The quest card on screen lists every active quest as 1, 2, 3 with its name and a pin to locate it.</small></span><label class="switch"><input type="checkbox" data-pref="questList" ${p.questList ? 'checked' : ''}> ${p.questList ? 'On' : 'Off'}</label></li>
+    </ul>
     <h3 class="section">Screen</h3><ul class="list">
     <li class="row"><span class="grow"><b>Match screen resolution</b><small>On by default. Draws the game at your screen's real sharpness and re-matches when the screen changes, like when you mirror with AirPlay or cast. Off draws at standard sharpness.</small></span><label class="switch"><input type="checkbox" data-pref="matchScreen" ${p.matchScreen !== false ? 'checked' : ''}> ${p.matchScreen !== false ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Fit screen now</b><small>${screenStatus()}</small></span><button data-scr="fit">Fit</button></li>
@@ -2030,7 +2080,7 @@ function fsNote() {
   return V.isFullscreen() ? 'You are in full screen. Tap to leave it (Esc works on a keyboard).' : 'Hides the browser bars so the game fills the screen.';
 }
 function bindSettings(body) {
-  body.onchange = e => { const k = e.target.dataset.pref; if (!k) return; G.setPref(k, e.target.checked); V.refit(); renderSheet(); refreshHud(); };
+  body.onchange = e => { const k = e.target.dataset.pref; if (!k) return; G.setPref(k, e.target.checked); V.refit(); renderSheet(); refreshHud(); refreshQuest(); };
   body.onclick = e => { if (e.target.closest('[data-subreset]')) { G.resetSubs(); toast('Text style reset', 'good'); return renderSheet(); } const sb = e.target.closest('[data-subk]'); if (sb) { if (G.setSub(sb.dataset.subk, sb.dataset.subv)) renderSheet(); return; } const b = e.target.closest('[data-scr]'); if (!b) return; if (b.dataset.scr === 'fit') { V.refit(); renderSheet(); } else V.toggleFullscreen().then(() => setTimeout(renderSheet, 300)); };
 }
 
@@ -2045,7 +2095,7 @@ function bindRescueJobs(body) {
   const prev = body.onclick;
   body.onclick = e => {
     const t = e.target.closest('[data-btake]'); if (t) { if (G.baseTake(t.dataset.btake)) { toast(`Bounty taken: ${G.baseDef(t.dataset.btake).name}. It is in Menu > Quests.`, 'gold big'); refreshQuest(); } return renderSheet(); }
-    const b = e.target.closest('[data-rescue]'); if (b) { if (G.acceptRescue(b.dataset.rescue)) { toast(`Rescue job: ${G.rescueDef(b.dataset.rescue).title}`, 'gold big'); refreshQuest(); } return renderSheet(); } if (prev) prev(e); };
+    const b = e.target.closest('[data-rescue]'); if (b) { if (G.acceptRescue(b.dataset.rescue)) { toast(`Rescue job: ${G.rescueDef(b.dataset.rescue).title}`, 'gold big'); refreshQuest(); closeSheet(); offerLocate('rescue:' + b.dataset.rescue, G.rescueDef(b.dataset.rescue).title, 'accept'); return; } return renderSheet(); } if (prev) prev(e); };
 }
 // v0.20.3.4: Teahaven's tea house rumors, the Trade Elder's contracts and the standing page
 function teaRumorsTab() {

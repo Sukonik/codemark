@@ -4,7 +4,7 @@ import * as G from './state.js';
 import * as Maps from './maps.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, registerPerson, ensureWalk, registerActor, registerMob, registerAnimal } from './v6people.js';
-import { UI, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
+import { UI, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, offerLocate, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
@@ -1471,7 +1471,7 @@ export class WorldScene extends Phaser.Scene {
     if (n.id === G.LY().royal && G.lyDukeReady()) return dialog(this.awLines(n, G.LY().duke.lines.map(l => l.replace('{title}', G.LY().duke.titles[G.S.look?.gender === 'female' ? 'female' : 'male']))), () => { G.lyceriaDuke(); toast(`You are now ${G.dukeTitle()}`, 'gold big'); refreshHud(); });   // v0.19.0
     if (n.id === G.AW().smith?.npc && G.S.smith?.say) { const t = G.S.smith.say.replace(/^[^:]*: /, ''), w = G.S.smith.weapon; G.S.smith.say = ''; return dialog([[n.name, t]], () => { toast(`${w} forged for you`, 'gold big'); refreshHud(); }); }
     const gv = G.RS().rescues.find(r => r.giver === n.id && r.source === 'noble');
-    if (gv && !G.rescueState(gv.id)) return dialog(gv.intro.map(l => { const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; }), () => { if (G.acceptRescue(gv.id)) { toast(`Rescue job: ${gv.title}`, 'gold big'); refreshQuest && refreshQuest(); } });
+    if (gv && !G.rescueState(gv.id)) return dialog(gv.intro.map(l => { const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : [n.name, l]; }), () => { if (G.acceptRescue(gv.id)) { toast(`Rescue job: ${gv.title}`, 'gold big'); refreshQuest && refreshQuest(); offerLocate('rescue:' + gv.id, gv.title, 'accept'); } });
     if (n.id === G.TL().npc && G.bondKind(n.id) === 'romance' && G.mansionOwned() && !G.spouse() && !n.wedAsked) return this.nissaWedding(n);   // v0.16.6
     if (n.id === G.TL().npc && (G.dreamReady() || G.S.mansion?.stage === 2)) return this.nissaDream(n);   // v0.16.3: once romanced, her dream
     { const hc = G.houseCats().find(c => c.owner === n.id); if (hc) return this.catOwnerTalk(n, hc); }   // v0.18.4: ask a cat's owner about adopting
@@ -1650,7 +1650,7 @@ export class WorldScene extends Phaser.Scene {
   }
   rescueTalk(n) {                                                         // v0.15.1: free the hostage, then choose what they become
     const r = G.rescueDef(n.rescue), why = G.rescueWhy(r.id);
-    if (why) return dialog([[n.name, `Behind you! ${why}.`]]);
+    if (why) return dialog([[n.name, `Behind you! ${why}.`]], () => offerLocate('rescue:' + r.id, r.title, 'talk'));
     dialog((r.thanks || ['Thank you.']).map(l => [n.name, l]), () => UI.openRescue ? UI.openRescue(r.id) : null);
   }
 
@@ -1659,11 +1659,11 @@ export class WorldScene extends Phaser.Scene {
   chainTalk(n, q) {
     const st = G.S.quests[q.id];
     if (st?.done) return dialog(q.done);
-    if (!st) return dialog(q.steps[0].dialog, () => { G.acceptQuest(q); toast('New quest: ' + q.title, 'gold big'); refreshQuest(); });
+    if (!st) return dialog(q.steps[0].dialog, () => { G.acceptQuest(q); toast('New quest: ' + q.title, 'gold big'); refreshQuest(); offerLocate('quest:' + q.id, q.title, 'accept'); });
     const step = q.steps[st.step];
     if (!step) return;
-    if (step.wait) return dialog(step.again || [[n.name, step.text]]);
-    dialog(step.dialog, () => { const r = G.chainAdvance(q); if (r === 'done') { toast(`Quest complete: ${q.title}`, 'gold big'); refreshHud(); } if (r !== 'none') refreshQuest(); });
+    if (step.wait) return dialog(step.again || [[n.name, step.text]], () => offerLocate('quest:' + q.id, q.title, 'talk'));
+    dialog(step.dialog, () => { const r = G.chainAdvance(q); if (r === 'done') { toast(`Quest complete: ${q.title}`, 'gold big'); refreshHud(); } if (r !== 'none') refreshQuest(); if (r !== 'done') offerLocate('quest:' + q.id, q.title, 'talk'); });
   }
   questTalk(n) {
     const q = G.quest(n.quest); if (q.kind === 'chain') return this.chainTalk(n, q);
@@ -1680,7 +1680,7 @@ export class WorldScene extends Phaser.Scene {
 
   orenTalk() {
     const q = G.quest('mark_remembers'), S = G.S, st = S.quests[q.id];
-    if (!st) return dialog(q.steps[0].dialog, () => { S.quests[q.id] = { step: 1, done: false }; G.logEvent('Quest started: ' + q.title); toast('New quest: ' + q.title, 'gold big'); refreshQuest(); });
+    if (!st) return dialog(q.steps[0].dialog, () => { S.quests[q.id] = { step: 1, done: false }; G.logEvent('Quest started: ' + q.title); toast('New quest: ' + q.title, 'gold big'); refreshQuest(); offerLocate('quest:' + q.id, q.title, 'accept'); });
     if (st.done) return dialog([['Oren', 'Your mark is awake now. Use it well, House {house}.']]);
     if (st.step === 1) return dialog(q.steps[1].wait);
     if (st.step === 2) return dialog(q.steps[2].dialog, () => {
