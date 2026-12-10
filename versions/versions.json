@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.26.7",
+   "name": "Yuhold Springs",
+   "date": "2026-12-10",
+   "commit": "pending",
+   "summary": "Yuhold gets a hot-spring bathhouse, a black sand garden and a tea pavilion on its south shore.",
+   "highlights": [
+    "Cinder Steam Baths: rest, soak for mana, or a warm-floored guest room",
+    "The Black Sand Garden: sit among the red stones to restore mana",
+    "Ember Tea Pavilion: teas sold at a margin",
+    "A new street joins them to the stair road",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "black-sand-garden.jpg",
+    "baths-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.26.6.2",
    "name": "Greetings and Gifts",
    "date": "2026-12-10",

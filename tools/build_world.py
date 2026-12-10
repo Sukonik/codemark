@@ -1092,7 +1092,20 @@ AP_STALLS = [
     {"id": "ap_pastry", "name": "Lucia's Pastry Stall", "kind": "shop", "look": "leanto", "x": 236, "y": 525, "w": 3, "h": 2, "roof": "#e0a040", "door": [237, 527], "keeper": "Lucia Marron", "lines": ["Warm pastries under a cloth, and a queue that starts at dawn."]},
 ]
 buildings += AP_STALLS
-YH_LAMPS = [[x, y] for y in (516, 524, 532, 540, 546) for x in (229, 234)] + [[x, 529] for x in (179, 191, 203, 215)] + [[x, 541] for x in (179, 193, 206, 219, 232, 245)]
+# v0.26.7 Yuhold Springs (DRAFT): a bathhouse, a black sand garden and a tea pavilion on the quiet south shore of the Cinder Bridge, joined to the stair road by a street at y562.
+YH_SPRINGS = [
+    {"id": "yh_baths", "name": "Cinder Steam Baths", "kind": "shop", "look": "onsen", "x": 204, "y": 553, "w": 7, "h": 5, "roof": "#5a4a4a", "door": [207, 558],
+     "keeper": "The bathhouse keeper (DRAFT)", "lines": ["Steam rises off a basalt basin that the mountain keeps hot for free. Three pools sit at three temperatures, and a lava glow turns the steam copper.", "A sign in tidy script: Rinse first. The mountain is generous, not clean."]},
+    {"id": "yh_garden", "name": "The Black Sand Garden", "kind": "shop", "look": "sandgarden", "x": 214, "y": 555, "w": 6, "h": 3, "roof": "#2a2a30", "door": [216, 558],
+     "keeper": "The garden keeper (DRAFT)", "lines": ["Black sand raked into slow waves around five red stones. Nobody walks on it. The lava glow does the rest.", "A sign: Sit. Look until the stones become islands."]},
+    {"id": "yh_teahouse", "name": "Ember Tea Pavilion", "kind": "shop", "look": "sukiya", "x": 222, "y": 554, "w": 6, "h": 4, "roof": "#8a3a2a", "door": [224, 558],
+     "keeper": "The tea pavilion keeper (DRAFT)", "lines": ["A little open pavilion with a kettle that has never gone cold. The tea is hot, the floor is warmer."]},
+]
+for b in YH_SPRINGS:
+    crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, "%")
+crect(207, 559, 208, 562, ":"); crect(216, 559, 217, 562, ":"); crect(224, 559, 225, 562, ":"); crect(207, 562, 233, 562, ":")   # doors to the street, and the street to the stair road
+buildings += YH_SPRINGS
+YH_LAMPS = [[x, y] for y in (516, 524, 532, 540, 546) for x in (229, 234)] + [[206, 563], [218, 563], [226, 563]] + [[x, 529] for x in (179, 191, 203, 215)] + [[x, 541] for x in (179, 193, 206, 219, 232, 245)]
 # v0.25.1 Hammerdeep (DRAFT): the dwarf kingdom under Yuhold. The map grows south by 70 rows (below the dungeon blocks, so nothing moves), and the stair road
 # from Yuhold's Cinder Bridge goes down through the Deep Gate. '%' is basalt floor, ':' streets, 'P' plazas, '~' the deep lake.
 for _ in range(70): g.append(["H"] * W)
