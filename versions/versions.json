@@ -4,7 +4,7 @@
    "version": "v0.26.8",
    "name": "Performance UI Changes, Melee Button, and Left Hand Mode",
    "date": "2026-12-10",
-   "commit": "pending",
+   "commit": "b9f965c",
    "summary": "A separate sword melee button beside a smaller action button, a left-handed layout, and a cleaner phone screen.",
    "highlights": [
     "Combat button: tap to swing, hold to keep swinging (Settings > Buttons)",
