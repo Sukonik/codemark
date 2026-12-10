@@ -4,7 +4,7 @@
    "version": "v0.26",
    "name": "Speed Pass",
    "date": "2026-12-09",
-   "commit": "pending",
+   "commit": "82438d8",
    "summary": "Starting a game is about four times faster: townsfolk and animals are drawn only when you walk near them, on top of the lighter terrain and iPad mode.",
    "highlights": [
     "New game to first scene: about 14 s down to about 3 s in a software-rendered test browser; the world setup itself went from 11.5 s to 0.8 s",
