@@ -1,4 +1,5 @@
 // The world scene: terrain, props, people, slimes, light, and the action button.
+import { lite } from './viewport.js';
 import * as G from './state.js';
 import * as Maps from './maps.js';
 import { registerSprite } from '../sprite-studio/generator.js';
@@ -37,22 +38,22 @@ export class WorldScene extends Phaser.Scene {
     W.buildings.forEach(b => b.kind === 'base' ? makeBase(this, b, G.baseKind(b.base)) : makeBuilding(this, b));
 
     // terrain
-    // v0.25.5.1: the terrain is built in bands of 40 rows, only near the player (one 260 x 716 layer made ~186,000 tile objects and
+    // v0.25.5.1: the terrain is built in bands of 24 rows, only near the player (one 260 x 716 layer made ~186,000 tile objects and
     // iPad Safari killed the page). Bands farther than one away are destroyed and rebuilt when you come back.
-    this.terrain = new Map(); this.terrainAt = -1; this.BAND = 40;
+    this.terrain = new Map(); this.terrainAt = -1; this.BAND = 24;
     this.syncTerrain = (force) => {
       const py = Math.floor(G.S.pos.y / T) + this.oy, b0 = Math.max(0, Math.min(Math.floor((this.rows - 1) / this.BAND), Math.floor(py / this.BAND)));
       if (!force && b0 === this.terrainAt) return; this.terrainAt = b0;
-      for (const [b, l] of this.terrain) if (Math.abs(b - b0) > 1) { l.tilemap.destroy(); this.terrain.delete(b); }
+      for (const [b, l] of this.terrain) if (Math.abs(b - b0) > 1) { l.tilemap.destroy(); this.terrain.delete(b); for (const r of this.resBands.get(b) || []) if (r.s) { r.s.destroy(); r.s = null; } }
       for (let b = b0 - 1; b <= b0 + 1; b++) {
         const y0 = b * this.BAND; if (b < 0 || y0 >= this.rows || this.terrain.has(b)) continue;
         const data = ALLROWS.slice(y0, y0 + this.BAND).map(r => [...r].map(ch => TILE_INDEX[ch] ?? 0));
         const map = this.make.tilemap({ data, tileWidth: T, tileHeight: T });
         const layer = map.createLayer(0, map.addTilesetImage('tiles'), 0, (y0 - this.oy) * T).setDepth(-1e6);
         this.terrain.set(b, layer);
+        for (const r of this.resBands.get(b) || []) if (!r.s) this.showRes(r);
       }
     };
-    this.syncTerrain(true);
 
     // collision grid
     this.solid = new Uint8Array(this.cols * this.rows);
@@ -72,15 +73,25 @@ export class WorldScene extends Phaser.Scene {
     };
 
     // resources
-    this.res = new Map(); this.cut = new Set();
+    // v0.25.5.2: resources (trees, rocks, crops) are data until you are near them. Their pictures exist only in the bands around the player
+    // (the same 24-row bands as the terrain), which keeps ~15,000 image objects off phones and tablets.
+    this.res = new Map(); this.cut = new Set(); this.resBands = new Map(); this.resShown = new Set();
     ALLROWS.forEach((r, yy) => [...r].forEach((ch, x) => {
       const y = yy - this.oy;
       const cfg = D.items.resources[ch]; if (!cfg) return;
       const edge = Math.min(x, yy, this.cols - 1 - x, this.rows - 1 - yy) < 2;
-      const key = cfg.tex || (cfg.id === 'tree' ? 'tree' : cfg.id);
-      const s = (PLANT_FRAMES[key] ? this.add.image(x * T + T / 2, y * T + T, 'jplants', key) : this.add.image(x * T + T / 2, y * T + T, key)).setOrigin(0.5, cfg.id === 'tree' || cfg.tex ? 0.95 : 1).setDepth(y * T + T);
-      if (!edge) this.res.set((y + this.oy) * this.cols + x, { x, y, ch, cfg, s, down: 0 });
+      const e = { x, y, ch, cfg, s: null, down: 0 };
+      if (!edge) this.res.set((y + this.oy) * this.cols + x, e);
+      const b = Math.floor(yy / 24); let L = this.resBands.get(b); if (!L) this.resBands.set(b, L = []); L.push(e);
     }));
+    this.stumpTex = r => r.cfg.tex ? 'stump' : { tree: 'stump', jtree: 'stump', vine: 'stubble', bush: 'stubble', rock: 'rubble', wheat: 'stubble', apple_tree: 'stump', pear_tree: 'stump', grapevine: 'stubble', kiwi_vine: 'stubble' }[r.cfg.id];
+    this.showRes = (r) => {
+      const cfg = r.cfg, x = r.x, y = r.y, key = cfg.tex || (cfg.id === 'tree' ? 'tree' : cfg.id);
+      if (r.down) r.s = this.add.image(x * T + T / 2, y * T + T, this.stumpTex(r)).setOrigin(0.5, 1).setDepth(y * T + T);
+      else r.s = (PLANT_FRAMES[key] ? this.add.image(x * T + T / 2, y * T + T, 'jplants', key) : this.add.image(x * T + T / 2, y * T + T, key)).setOrigin(0.5, cfg.id === 'tree' || cfg.tex ? 0.95 : 1).setDepth(y * T + T);
+    };
+
+    this.syncTerrain(true);                                   // terrain bands and resource pictures near the player
 
     // land plots: stakes, work in progress, finished buildings
     this.plotObjs = []; this.plotDoors = []; this.braceUntil = 0; this.braceReduce = 0.5;
@@ -230,7 +241,7 @@ export class WorldScene extends Phaser.Scene {
   // RAM saver and battery saver (Settings). The battery saver caps the game at 30 frames per second.
   applyPrefs() {
     const pf = G.S.prefs; this.game.loop.targetFps = pf.batterySaver ? 30 : 60;
-    if (this.darkScale !== (pf.ramSaver ? 0.5 : 1)) this.buildDark();
+    if (this.darkScale !== (lite(pf) ? 0.5 : 1)) this.buildDark();
     this.darkKey = '';
   }
 
@@ -329,7 +340,7 @@ export class WorldScene extends Phaser.Scene {
 
   buildDark() {
     if (this.dark) this.dark.destroy();
-    const k = this.darkScale = G.S.prefs.ramSaver ? 0.5 : 1;
+    const k = this.darkScale = lite(G.S.prefs) ? 0.5 : 1;
     const z = this.cameras.main.zoom || 1;   // the overlay covers the part of the world you can see, so size it in world units
     this.dark = this.add.renderTexture(0, 0, Math.ceil((this.scale.width / z + 64) * k), Math.ceil((this.scale.height / z + 64) * k)).setOrigin(0).setScale(1 / k).setDepth(8000);
   }
@@ -546,7 +557,7 @@ export class WorldScene extends Phaser.Scene {
     if (!this.cut.size) return;                           // only the resources you have cut are checked, not every tree on the map
     for (const r of this.cut) {
       if (time > r.down) {
-        r.down = 0; this.cut.delete(r); (PLANT_FRAMES[r.cfg.id] ? r.s.setTexture('jplants', r.cfg.id) : r.s.setTexture(r.cfg.tex || r.cfg.id)).setOrigin(0.5, r.cfg.id === 'tree' || r.cfg.tex ? 0.95 : 1);
+        r.down = 0; this.cut.delete(r); if (r.s) (PLANT_FRAMES[r.cfg.id] ? r.s.setTexture('jplants', r.cfg.id) : r.s.setTexture(r.cfg.tex || r.cfg.id)).setOrigin(0.5, r.cfg.id === 'tree' || r.cfg.tex ? 0.95 : 1);
         if (SOLID.has(r.ch)) this.solid[(r.y + this.oy) * this.cols + r.x] = 1;
       }
     }

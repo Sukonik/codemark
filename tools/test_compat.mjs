@@ -1,0 +1,20 @@
+// v0.25.5.2 iPad and iPhone compatibility: iOS detection, the lite switch, the pref default, and old saves.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const set = (ua, platform, pts) => { Object.defineProperty(globalThis, 'navigator', { value: { userAgent: ua, platform, maxTouchPoints: pts }, configurable: true }); };
+const V = await import('../js/viewport.js');
+set('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)', 'iPhone', 5); assert.ok(V.isIOS(), 'iPhone');
+set('Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X)', 'iPad', 5); assert.ok(V.isIOS(), 'iPad');
+set('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 'MacIntel', 5); assert.ok(V.isIOS(), 'iPadOS reports a touch Mac');
+set('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 'MacIntel', 0); assert.ok(!V.isIOS(), 'a real Mac is not iOS');
+set('Mozilla/5.0 (Windows NT 10.0)', 'Win32', 0); assert.ok(!V.isIOS() && !V.lite({ compat: true }), 'desktop stays full quality');
+assert.ok(V.lite({ ramSaver: true }), 'RAM saver still works everywhere');
+set('Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X)', 'iPad', 5);
+assert.ok(V.lite({ compat: true }) && V.lite({}), 'iPad is lite by default'); assert.ok(!V.lite({ compat: false }), 'and the player can turn it off');
+const G = await import('../js/state.js');
+const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
+G.setData(Object.fromEntries(fs.readdirSync(new URL('../data/', import.meta.url)).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).map(f => [f === 'businesses' ? 'biz' : f, rd(f)])));
+globalThis.localStorage = { setItem() {}, getItem() { return null; } };
+const st = G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] }); assert.equal(st.prefs.compat, true, 'new games default to compatibility on');
+delete st.prefs.compat; G.setState(G.migrate(JSON.parse(JSON.stringify(st)))); assert.equal(G.S.prefs.compat, true, 'old saves get it');
+console.log('compat: 11 checks passed');

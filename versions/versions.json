@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "v0.25.5.2",
+   "name": "iPad Compatibility",
+   "date": "2026-12-09",
+   "commit": "pending",
+   "summary": "iPhone and iPad now start in a lighter mode, and the game draws trees, rocks and crops only near you, so Safari keeps the page alive.",
+   "highlights": [
+    "New setting: iPad and iPhone compatibility (on by default, does nothing on other devices): half-size drawing, no antialiasing, a lighter night overlay",
+    "Trees, rocks and crops are created only in the bands around you: about 1,400 picture objects instead of 15,000 away from towns, and about 6,400 at the busiest spawn",
+    "Terrain bands are now 24 rows",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "ipad-compat.jpg"
+   ]
+  },
+  {
    "version": "v0.25.5.1",
    "name": "Lighter Terrain",
    "date": "2026-12-09",
