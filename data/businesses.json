@@ -3252,6 +3252,45 @@
     }
    ],
    "proposed": true
+  },
+  "yh_fishmarket": {
+   "keeper": "The fishmonger (DRAFT)",
+   "greeting": "Fresh off the pier. Rods are lent for a few coins, and anything you catch, I will buy.",
+   "buys": [
+    "mackerel",
+    "snapper",
+    "blind_cavefish",
+    "pale_perch",
+    "glow_eel",
+    "moonscale_carp"
+   ],
+   "sells": [
+    {
+     "id": "buy_fishing_rod",
+     "name": "Fishing rod",
+     "price": 40,
+     "give": {
+      "fishing_rod": 1
+     }
+    },
+    {
+     "id": "buy_mackerel",
+     "name": "Mackerel",
+     "price": 8,
+     "give": {
+      "mackerel": 1
+     }
+    },
+    {
+     "id": "buy_snapper",
+     "name": "Red snapper",
+     "price": 17,
+     "give": {
+      "snapper": 1
+     }
+    }
+   ],
+   "proposed": true
   }
  },
  "investments": [

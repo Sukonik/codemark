@@ -410,7 +410,16 @@
    "name": "Ironhewn Greatsword",
    "family": "greatsword",
    "tier": "guild",
-   "buff": "lifesteal"
+   "guild": "ironhewn",
+   "guildName": "The Ironhewn",
+   "type": "Greatsword",
+   "buff": "lifesteal",
+   "color": "#b8c4d4",
+   "blurb": "Slow and enormous, forged by the Forgewrights and hardened in snow. It hits everything in front of you and heals you as you strike. DRAFT.",
+   "source": {
+    "kind": "join",
+    "ref": "ironhewn"
+   }
   },
   {
    "id": "cyan_fangs",
@@ -1338,7 +1347,7 @@
    "leader": "Sigrun Bjorn",
    "base": "Yuhold",
    "weapon": "greatsword",
-   "built": false
+   "built": true
   },
   {
    "id": "twinfangs",

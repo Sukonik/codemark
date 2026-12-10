@@ -6979,7 +6979,8 @@
       "weapon": "Greatsword",
       "base": "Yuhold",
       "leader": "Sigrun Bjorn",
-      "unique": "Trains in the snow, with blades forged by the Forgewrights."
+      "unique": "Trains in the snow, with blades forged by the Forgewrights.",
+      "built": true
     },
     {
       "name": "The Twin Fangs",

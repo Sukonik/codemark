@@ -1105,7 +1105,24 @@ for b in YH_SPRINGS:
     crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, "%")
 crect(207, 559, 208, 562, ":"); crect(216, 559, 217, 562, ":"); crect(224, 559, 225, 562, ":"); crect(207, 562, 233, 562, ":")   # doors to the street, and the street to the stair road
 buildings += YH_SPRINGS
-YH_LAMPS = [[x, y] for y in (516, 524, 532, 540, 546) for x in (229, 234)] + [[206, 563], [218, 563], [226, 563]] + [[x, 529] for x in (179, 191, 203, 215)] + [[x, 541] for x in (179, 193, 206, 219, 232, 245)]
+# v0.26.8 Yuhold Harbor and the Ironhewn (DRAFT). A sea-cliff inlet cut into the rock east of the stair road: a quay street at y564, a harbor master's lodge, a fish market and a pier over the water ('~' lets you fish).
+# The Ironhewn greatsword guild hall stands at the end of the guild row (x214 to 220), door to the Hammer Row.
+crect(247, 554, 258, 572, "~")                                   # the inlet, open to the sea beyond the cliff
+crect(233, 564, 245, 564, ":")                                   # the quay street, joined to the stair road
+crect(246, 563, 253, 565, "=")                                   # the pier
+YH_HARBOR = [
+    {"id": "yh_harbor_lodge", "name": "The Harbor Master's Lodge", "kind": "hall", "look": "slipway", "x": 234, "y": 556, "w": 6, "h": 4, "roof": "#4a6a8a", "door": [236, 560],
+     "keeper": "The harbor master (DRAFT)", "lines": ["A narrow lodge with a ship's bell over the door and a tide table chalked on a slate. Every window faces the water.", "The harbor master logs every boat that comes up the inlet, which is not many, and every one gets a name in the book."]},
+    {"id": "yh_fishmarket", "name": "Cliffside Fish Market", "kind": "shop", "look": "dockshed", "x": 241, "y": 556, "w": 5, "h": 4, "roof": "#5a7a6a", "door": [243, 560],
+     "keeper": "The fishmonger (DRAFT)", "lines": ["Crates of ice-packed catch and a cold stone counter. Gulls are not welcome and they come anyway.", "Rods for lending, fish for buying, and a pier that is open from first light."]},
+    {"id": "ironhewn_hall", "name": "The Ironhewn Hall", "kind": "guild", "guild": "ironhewn", "look": "ropeloft", "x": 214, "y": 521, "w": 7, "h": 4, "roof": "#9aa8b8", "door": [217, 525],
+     "keeper": "Sigrun Bjorn", "lines": ["A tall pale hall with a frost-white roof and a greatsword taller than the door leaned against the wall. The floor is scuffed in long arcs.", "The Ironhewn do not duel. A sign says: Swing big, finish it, and eat something afterwards."]},
+]
+for b in YH_HARBOR:
+    crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, "%")
+crect(236, 560, 237, 563, ":"); crect(243, 560, 244, 563, ":"); crect(217, 525, 218, 530, ":")   # door paths
+buildings += YH_HARBOR
+YH_LAMPS = [[x, y] for y in (516, 524, 532, 540, 546) for x in (229, 234)] + [[206, 563], [218, 563], [226, 563], [235, 565], [245, 565]] + [[x, 529] for x in (179, 191, 203, 215)] + [[x, 541] for x in (179, 193, 206, 219, 232, 245)]
 # v0.25.1 Hammerdeep (DRAFT): the dwarf kingdom under Yuhold. The map grows south by 70 rows (below the dungeon blocks, so nothing moves), and the stair road
 # from Yuhold's Cinder Bridge goes down through the Deep Gate. '%' is basalt floor, ':' streets, 'P' plazas, '~' the deep lake.
 for _ in range(70): g.append(["H"] * W)

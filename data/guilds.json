@@ -591,6 +591,28 @@
    "crest": "combat:thunderanvil",
    "weaponId": "thunder_anvil",
    "armoryLine": "Bolverk sets the Thunder Anvil on the bench between you. \"Lift it with your back, swing it with your mind. It rings when it is happy.\""
+  },
+  {
+   "id": "ironhewn",
+   "name": "The Ironhewn",
+   "kind": "combat",
+   "weapon": "Greatsword",
+   "leader": "Sigrun Bjorn",
+   "base": "Yuhold",
+   "blurb": "Greatsword fighters who train in the snow and respect endurance more than titles. They do not duel. They finish. DRAFT guild.",
+   "join": {
+    "gold": 190,
+    "skills": {
+     "melee": 8
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield the Ironhewn Greatsword (it heals you as you strike)",
+   "crest": "combat:ironhewn",
+   "weaponId": "ironhewn_blade",
+   "armoryLine": "Sigrun sets the Ironhewn Greatsword in your hands and steps back, grinning. \"It is taller than you. Do not let it know.\""
   }
  ],
  "ranks": [
