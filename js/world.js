@@ -928,7 +928,8 @@ export class WorldScene extends Phaser.Scene {
   act() {
     if (UI.busy()) return;
     if (this.time.now < this.webUntil) { this.webUntil -= 450; this.cooldown = 120; this.float(G.S.pos.x, G.S.pos.y - 50, 'tug', '#e8e8f4'); return; }   // tug at the web, or burn it
-    if (this.cooldown > 0 || !this.target) return;
+    if (!this.target) { if (G.S.prefs.actionStyle === 'sword') this.swing(); return; }   // v0.26.4: the sword button swings when there is nothing to use
+    if (this.cooldown > 0) return;
     const t = this.target;
     this.cooldown = 380;
     if (t.kind === 'slime') { this.cooldown = G.equippedWeapon().cooldown; return this.swing2(t.ref); }
