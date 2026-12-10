@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.26.4",
+   "name": "Action Button: Hand or Sword",
+   "date": "2026-12-10",
+   "commit": "pending",
+   "summary": "A Settings option turns the action button into a hand (interact) or a sword (melee) button.",
+   "highlights": [
+    "Settings > Action button: Default, Hand or Sword",
+    "Sword mode swings your weapon when nothing is in reach, and still talks, opens and gathers",
+    "Old saves keep the default look"
+   ],
+   "screenshots": [
+    "settings.jpg",
+    "sword.jpg",
+    "hand.jpg"
+   ]
+  },
+  {
    "version": "v0.26.3",
    "name": "Yuhold Housing II",
    "date": "2026-12-10",

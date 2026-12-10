@@ -424,3 +424,8 @@ table.books td:nth-child(n+2), table.books th:nth-child(n+2) { text-align: right
 .qlist li .qn{flex:0 0 auto;font-weight:800;color:#e8c15a}
 .qlist li .qb{flex:1 1 auto;min-width:0}
 .qlist .loc-pin{margin:0 0 0 auto;flex:0 0 auto}
+/* v0.26.4: action button icon (hand or sword) */
+.action.act-has-icon{display:grid;place-items:center;align-content:center;gap:0}
+.action.act-has-icon svg{width:34px;height:34px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.action.act-has-icon .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1;margin-top:-2px}
+.action.act-sword:disabled{opacity:1}
