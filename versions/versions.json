@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.27",
+   "name": "Plots, Farms, and Homes Updates for Performance, Builds and Ease of Access",
+   "date": "2026-12-10",
+   "commit": "pending",
+   "summary": "Fixes plots that could not be seen or built on, adds farm upgrades, a Your properties list and faster plot lookups.",
+   "highlights": [
+    "Fix: plots near a town border (like the Ashcombe Farmstead) can be bought, seen and built on",
+    "Your properties list at the top of the Plots tab",
+    "Finished plots fold away in the Build tab",
+    "Five farm upgrades: beehives, dairy shed, sheep pen, cheese cellar, barn loft",
+    "Faster plot, blueprint and upgrade lookups",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "properties-phone.jpg",
+    "properties-desktop.jpg"
+   ]
+  },
+  {
    "version": "v0.26.10",
    "name": "Castles",
    "date": "2026-12-10",

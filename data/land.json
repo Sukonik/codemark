@@ -1829,7 +1829,89 @@
    "income": 25,
    "guard": true,
    "blurb": "Quarters for a small garrison. Keeps trouble away, clears damage each dawn and earns 25 gold in tolls."
+  },
+  {
+   "id": "beehives",
+   "name": "Beehives",
+   "level": 1,
+   "price": 90,
+   "bps": [
+    "farmstead"
+   ],
+   "needs": {
+    "plank": 3
+   },
+   "gives": {
+    "honey": 1
+   },
+   "blurb": "Three hives at the edge of the orchard. A jar of honey every morning."
+  },
+  {
+   "id": "dairy_shed",
+   "name": "Dairy Shed",
+   "level": 2,
+   "price": 150,
+   "bps": [
+    "farmstead"
+   ],
+   "needs": {
+    "plank": 5,
+    "stone": 3
+   },
+   "gives": {
+    "milk": 2
+   },
+   "blurb": "A cool shed and two patient cows. Two pails of milk every morning."
+  },
+  {
+   "id": "sheep_pen",
+   "name": "Sheep Pen",
+   "level": 2,
+   "price": 140,
+   "bps": [
+    "farmstead"
+   ],
+   "needs": {
+    "plank": 4,
+    "logs": 3
+   },
+   "gives": {
+    "wool": 1
+   },
+   "blurb": "A stone-walled pen on the hill. A fleece of wool each morning."
+  },
+  {
+   "id": "cheese_cellar",
+   "name": "Cheese Cellar",
+   "level": 3,
+   "price": 260,
+   "bps": [
+    "farmstead"
+   ],
+   "needs": {
+    "stone": 8,
+    "plank": 4
+   },
+   "gives": {
+    "cheese": 1
+   },
+   "blurb": "A cave cellar that turns the milk into one good wheel of cheese a day."
+  },
+  {
+   "id": "barn_loft",
+   "name": "Barn Loft",
+   "level": 3,
+   "price": 280,
+   "bps": [
+    "farmstead"
+   ],
+   "needs": {
+    "plank": 8,
+    "logs": 4
+   },
+   "income": 12,
+   "blurb": "A hay loft the neighbors rent. 12 gold a morning."
   }
  ],
- "upgradeNote": "v0.26.5: Construction levels no longer block a build. They unlock upgrades: add-ons that make a finished building better. Castles also have room for the Castle Kitchen, the Great Hall and the Garrison Barracks (v0.26.10)."
+ "upgradeNote": "v0.26.5: Construction levels no longer block a build. They unlock upgrades: add-ons that make a finished building better. Farms have five of their own (Beehives, Dairy Shed, Sheep Pen, Cheese Cellar, Barn Loft). Castles also have room for the Castle Kitchen, the Great Hall and the Garrison Barracks."
 }

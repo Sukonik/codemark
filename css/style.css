@@ -447,3 +447,7 @@ body.lefty .spellbar{right:calc(12px + var(--sar));left:auto}
 .quest-track{position:absolute;padding-right:26px}
 .qt-x{position:absolute;top:2px;right:3px;width:22px;height:22px;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;color:#9aa39c;font-size:18px;line-height:20px;cursor:pointer}
 .qt-x:hover,.qt-x:active{color:#fff;background:#ffffff22}
+
+/* v0.26.11: finished plots fold away in the Build tab */
+details.plot-done{margin:6px 0;border:1px solid #ffffff1a;border-radius:10px;padding:6px 10px;background:#0d131066}
+details.plot-done>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:8px}
