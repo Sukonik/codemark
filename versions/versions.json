@@ -4,7 +4,7 @@
    "version": "v0.26.6.2",
    "name": "Greetings and Gifts",
    "date": "2026-12-10",
-   "commit": "pending",
+   "commit": "7fb1313",
    "summary": "Rescued people greet you when you find them again and leave a thank-you gift once a week.",
    "highlights": [
     "Talk to a rescued person where they stand",
