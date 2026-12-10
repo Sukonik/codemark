@@ -23,3 +23,15 @@ S = fresh(); free(S, 'saltby_navigator'); G.resolveRescue('saltby_navigator', { 
 // the world uses it
 assert.ok(src('js/world.js').includes('placeRescued(n)') && src('js/world.js').includes("type === 'crew'"));
 console.log('rescued: all checks passed');
+// v0.26.6.1: choose the town; the Staff list says where everyone is
+{
+  const fresh2 = () => { G.setState(G.newState('T', 'H', crest)); return G.S; };
+  const S2 = fresh2(); G.acceptRescue('saltby_navigator'); for (let i = 0; i < 20; i++) G.rescueKill('saltby_navigator');
+  assert.ok(G.rescueTowns().some(t => t.id === 'emberwell') && !G.rescueTowns().some(t => t.id === 'cairn'), 'only towns you know');
+  S2.discovered.push('cairn'); assert.ok(G.rescueTowns().some(t => t.id === 'cairn'));
+  assert.ok(G.resolveRescue('saltby_navigator', { role: 'safety', dest: 'cairn' }).ok);
+  const at2 = G.rescuedAt('isolde_marr'); assert.equal(at2.town, 'cairn', 'sent where the player chose'); assert.match(G.rescuedWhere('isolde_marr'), /Cairn/);
+  const S3 = fresh2(); G.acceptRescue('saltby_navigator'); for (let i = 0; i < 20; i++) G.rescueKill('saltby_navigator'); G.resolveRescue('saltby_navigator', { role: 'safety', dest: 'nowhere' });
+  assert.equal(G.rescuedAt('isolde_marr').town, 'saltby', 'a bad choice falls back to home'); assert.ok(src('js/ui.js').includes('Rescued and settled'));
+  console.log('rescued 6.1: all checks passed');
+}
