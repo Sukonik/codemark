@@ -4,7 +4,7 @@
    "version": "v0.26.2",
    "name": "Compass, Locate, Navigation Expanded",
    "date": "2026-12-10",
-   "commit": "pending",
+   "commit": "2a5888a",
    "summary": "Locate is now everywhere: pins on the quest card, Quests tab and rescues, the 7 key, an optional floating pin button, a Locate prompt when you accept a quest, and an optional numbered quest list.",
    "highlights": [
     "Locate pins (📍) on the quest card, the Quests tab and rescue jobs",
