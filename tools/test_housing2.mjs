@@ -8,7 +8,7 @@ globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 const H = rd('housing2'), L = rd('land'), items = new Set(rd('items').items.map(i => i.id)), npcs = rd('npcs').npcs;
 // data
-assert.equal(L.plots.filter(p => p.place === 'yuhold').length, 8, 'four old and four new plots in Yuhold');
+assert.equal(L.plots.filter(p => p.place === 'yuhold').length, 10, 'four old, four new and two castle plots in Yuhold');
 for (const s of H.sets) { assert.ok(s.price > 0 && s.comfort > 0); for (const k of [...Object.keys(s.needs), ...Object.keys(s.gives)]) assert.ok(items.has(k), 'item ' + k); }
 for (const n of H.neighbors) { const c = npcs.find(x => x.id === n.id); assert.ok(c?.proposed && c.needsFlag === n.flag, 'neighbor ' + n.id); for (const k of Object.keys(n.gift)) assert.ok(items.has(k), k); }
 for (const p of L.plots.filter(p => p.place === 'yuhold')) for (const q of L.plots.filter(q => q.place === 'yuhold' && q.id < p.id)) { const [a, b, c, d] = p.rect, [e, f, g, h] = q.rect; assert.ok(a + c <= e || e + g <= a || b + d <= f || f + h <= b, `${p.id} overlaps ${q.id}`); }
