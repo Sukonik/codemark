@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "v0.26.1",
+   "name": "Captors Count",
+   "date": "2026-12-09",
+   "commit": "5821ef8",
+   "summary": "Fixes rescue missions that would not complete: defeating the captors now counts again, so The Lost Navigator (and every other rescue) can be freed.",
+   "highlights": [
+    "Fixed: killing a rescue captor was not counted, so hostages kept saying 'N captors still stand' (a bug from v0.25.4.1)",
+    "Base garrison kills still counted; only captors posted at a rescue site were affected",
+    "A new test guards the line",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "navigator.jpg"
+   ]
+  },
+  {
    "version": "v0.26",
    "name": "Speed Pass",
    "date": "2026-12-09",

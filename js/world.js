@@ -1110,7 +1110,8 @@ export class WorldScene extends Phaser.Scene {
       this.tweens.killTweensOf(sl.s);
       this.tweens.add({ targets: sl.s, alpha: 0, scaleY: 0.2, duration: 220, onComplete: () => sl.s.destroy() });
       if (sl.covenant && this.time.now < sl.covenant) { const cv = G.covenantBind(sl.kind, sl.cfg); if (cv.ok) { toast(G.OR().covenant.bound.replace('{name}', cv.name), 'gold big'); } }   // v0.20.2: the Black Covenant
-      G.noteMob(sl.kind, 'kills'); G.countWeaponKill(sl.by); if (sl.cfg?.yield) toast(sl.cfg.yield, 'gold big');   // v0.25.4.1: Zevi yields, nobody dies if (sl.sp?.rescue) { G.rescueKill(sl.sp.rescue); if (G.rescueState(sl.sp.rescue)?.state === 'active' && !G.captorsLeft(sl.sp.rescue)) toast('The captors are down. Go and free the hostage.', 'gold big'); }
+      G.noteMob(sl.kind, 'kills'); G.countWeaponKill(sl.by); if (sl.cfg?.yield) toast(sl.cfg.yield, 'gold big');   // v0.25.4.1: Zevi yields, nobody dies
+      if (sl.sp?.rescue) { G.rescueKill(sl.sp.rescue); if (G.rescueState(sl.sp.rescue)?.state === 'active' && !G.captorsLeft(sl.sp.rescue)) toast('The captors are down. Go and free the hostage.', 'gold big'); }
       { const bid = sl.sp?.base || G.rescueDef(sl.sp?.rescue || '')?.base;   // v0.20.3: base guards and hostage captors are the same men
         if (bid) { if (sl.sp?.base) for (const r of G.baseLinked(bid)) if (G.rescueState(r.id)?.state === 'active') { G.rescueKill(r.id); if (!G.captorsLeft(r.id)) toast('The captors are down. Go and free the hostage.', 'gold big'); } G.baseKill(bid); } }
       if (sl.stolen?.length) { for (const id of sl.stolen) G.give(id, 1); this.float(sl.x, sl.y - 70, `+${sl.stolen.length} fruit back`, '#ffb36a'); sl.stolen = []; }
