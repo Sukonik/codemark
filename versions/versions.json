@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "v0.27.1",
+   "name": "Homes Show Their Upgrades",
+   "date": "2026-12-10",
+   "commit": "pending",
+   "summary": "Every home has an Upgrades tab listing what you added and what it pays.",
+   "highlights": [
+    "Upgrades tab in every home and castle",
+    "In place list with what each upgrade pays each morning",
+    "Add more upgrades from inside the home",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "home-upgrades.jpg"
+   ]
+  },
+  {
    "version": "v0.27",
    "name": "Plots, Farms, and Homes Updates for Performance, Builds and Ease of Access",
    "date": "2026-12-10",

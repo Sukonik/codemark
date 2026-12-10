@@ -1762,10 +1762,24 @@ function openConstruction(tab) {
 export function openPlotHome(plotId) {
   const p = G.S.land.plots[plotId], def = G.plotDef(plotId), bp = p && G.blueprint(p.bp);
   if (!bp) return;
-  if (bp.castle) return openCastle(def.name);
+  if (bp.castle) return openCastle(def.name, [upgradesTab(plotId)]);
   if (bp.income) return dialog([[def.name, `A roofed stall with a rented hand. It earns ${bp.income} gold every morning, paid when the day turns.`]]);
-  if (def.place === G.H2().place) return openSheet(def.name, [homeTab(), furnishTab(plotId), neighborsTab()]);   // v0.26.3: Yuhold homes
-  openHome(def.name);
+  const ups = upgradesTab(plotId);
+  if (def.place === G.H2().place) return openSheet(def.name, [homeTab(), ups, furnishTab(plotId), neighborsTab()]);   // v0.26.3: Yuhold homes
+  openSheet(def.name, [homeTab('Home', `${bp.name}. Rest here to heal and pass the time.`), ups]);   // v0.27.1: every home shows what you have added to it
+}
+// v0.27.1: what is added to this home, what it pays each morning, and what you can still add (the same upgrades as Construction > Build)
+function upgradesTab(plotId) {
+  return {
+    id: 'upg', label: 'Upgrades',
+    render: () => {
+      const have = G.plotUpgrades(plotId).map(G.upgradeDef).filter(Boolean), perk = u => [Object.entries(u.gives || {}).map(([k, n]) => `${n} ${G.item(k)?.name || k} each morning`).join(', '), u.income ? `${u.income} gold each morning` : '', u.guard ? 'keeps trouble away' : ''].filter(Boolean).join(' · ');
+      const gold = have.reduce((a, u) => a + (u.income || 0), 0);
+      return `<h3 class="section">In place (${have.length})</h3>${have.length ? `<ul class="list">${have.map(u => `<li class="row"><span class="grow"><b>${esc(u.name)}</b><small>${esc(perk(u) || u.blurb)}</small></span><span class="num">Added</span></li>`).join('')}</ul>${gold ? `<p class="note">Together they bring in ${gold} gold every morning, plus what they produce.</p>` : ''}` : '<p class="note">Nothing added yet. Pick an upgrade below.</p>'}
+        ${upgradeHtml(plotId)}`;
+    },
+    bind: body => body.onclick = e => { const up = e.target.closest('[data-up]'); if (!up) return; const [pl, id] = up.dataset.up.split('|'); if (G.upgradeBuy(pl, id)) { toast(`${G.upgradeDef(id).name} added`, 'good big'); refreshHud(); } else toast(G.upgradeWhy(pl, id), ''); renderSheet(); },
+  };
 }
 function furnishTab(plotId) {
   return {
@@ -1935,7 +1949,7 @@ function wardrobeTab() {
   };
 }
 // v0.16.5: a castle: the hall, the Horse Stable and the dog kennel
-export function openCastle(name) {
+export function openCastle(name, extra = []) {
   const C = G.CS(), c = () => G.S.castle;
   const stable = {
     id: 'st', label: 'Stable',
@@ -1951,7 +1965,7 @@ export function openCastle(name) {
     },
   };
   const dogs = dogsTab(b => b.castle);
-  const show = () => openSheet(name || 'Your Castle', [homeTab('Castle', 'Your castle. Rest here to heal, and shelter people you have rescued.'), stable, dogs]);
+  const show = () => openSheet(name || 'Your Castle', [homeTab('Castle', 'Your castle. Rest here to heal, and shelter people you have rescued.'), ...extra, stable, dogs]);
   if (c().dogPending) {
     const bs = C.dogs.breeds; return choose(name || 'Your Castle', C.dogs.prompt, bs.map(b => ({ id: b.id, label: `${b.name}: ${b.blurb.split('.')[0]}` })), id => { G.dogChoose(id); toast(`${G.breedDef(id).name} is yours`, 'gold big'); show(); });
   }

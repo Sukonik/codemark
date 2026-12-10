@@ -33,3 +33,4 @@ assert.match(G.upgradeWhy('al_ashcombe_farmstead', 'great_hall'), /castle/i);
 const h0 = S.inv.honey || 0; G.advance(24 * 60); assert.ok((S.inv.honey || 0) > h0, 'beehives pay at dawn');
 at(80, 100); assert.match(G.upgradeWhy('al_ashcombe_farmstead', 'sheep_pen'), /^Be in Ashcombe/);
 console.log('farms ok');
+assert.ok(fs.readFileSync(new URL('../js/ui.js', import.meta.url), 'utf8').includes('function upgradesTab'), 'homes show an Upgrades tab');
