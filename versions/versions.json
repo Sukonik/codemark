@@ -4,7 +4,7 @@
    "version": "v0.26.4",
    "name": "Action Button: Hand or Sword",
    "date": "2026-12-10",
-   "commit": "pending",
+   "commit": "d55e096",
    "summary": "A Settings option turns the action button into a hand (interact) or a sword (melee) button.",
    "highlights": [
     "Settings > Action button: Default, Hand or Sword",
