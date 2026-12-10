@@ -334,7 +334,7 @@ your current house.
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
 | **Latest** | | Always the newest build (currently v0.27.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
-| **v0.27.4** The Gate Isles: Maravel | 2026-12-10 | Maravel town, housing lots, Robot Guild. | [Play](https://sukonik.github.io/codemark/versions/v0.27.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.27.4/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
+| **v0.27.4** The Gate Isles: Maravel | 2026-12-10 | Maravel town, housing lots, Robot Guild. | [Play](https://sukonik.github.io/codemark/versions/v0.27.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.27.4/m/) | [source](https://github.com/Sukonik/codemark/commit/0503062) |
 | **v0.27.3** Sailing out of Yuhold Harbor | 2026-12-10 | Sea lane, harbor ferry and three sea mobs. | [Play](https://sukonik.github.io/codemark/versions/v0.27.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.27.3/m/) | [source](https://github.com/Sukonik/codemark/commit/33ef1db) |
 | **v0.27.2** Offsite Builders and Upgrade Art | 2026-12-10 | Offsite builders and in-world upgrade art. | [Play](https://sukonik.github.io/codemark/versions/v0.27.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.27.2/m/) | [source](https://github.com/Sukonik/codemark/commit/4c629de) |
 | **v0.27.1** Homes Show Their Upgrades | 2026-12-10 | Upgrades tab inside every home. | [Play](https://sukonik.github.io/codemark/versions/v0.27.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.27.1/m/) | [source](https://github.com/Sukonik/codemark/commit/29b487d) |
