@@ -36,6 +36,8 @@ bigger RPG and later an online world.
 
 ## What's new in the latest build
 
+**v0.26.1 Captors Count** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.26.1/) · [guide](#captors-count-v0261)) 2026-12-09. Captors Count (v0.26.1): fixes rescue missions that would not complete, such as The Lost Navigator.
+
 **v0.26 Speed Pass** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.26/) · [guide](#speed-pass-v026)) 2026-12-09. Speed Pass (v0.26): people, animals and plants are drawn only near you, so games start about four times faster.
 
 **v0.25.5.2 iPad Compatibility** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.25.5.2/) · [guide](#ipad-compatibility-v02552)) 2026-12-09. iPad Compatibility: a lighter mode for iPhone and iPad, and resources drawn only near you.
@@ -301,7 +303,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.26) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.26.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.26.1** Captors Count | 2026-12-09 | Fix: rescue captor kills count again. | [Play](https://sukonik.github.io/codemark/versions/v0.26.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.26** Speed Pass | 2026-12-09 | Lazy people, animals and plants; new game to first scene roughly four times faster. | [Play](https://sukonik.github.io/codemark/versions/v0.26/) | [Phone](https://sukonik.github.io/codemark/versions/v0.26/m/) | [source](https://github.com/Sukonik/codemark/commit/82438d8) |
 | **v0.25.5.2** iPad Compatibility | 2026-12-09 | iOS compatibility mode and lazy resource drawing for lower memory. | [Play](https://sukonik.github.io/codemark/versions/v0.25.5.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.25.5.2/m/) | [source](https://github.com/Sukonik/codemark/commit/8ae0ea2) |
 | **v0.25.5.1** Lighter Terrain | 2026-12-09 | Terrain built in bands near the player; fixes the iPad Safari crash. | [Play](https://sukonik.github.io/codemark/versions/v0.25.5.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.25.5.1/m/) | [source](https://github.com/Sukonik/codemark/commit/8ac43d8) |
@@ -1033,6 +1036,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Captors Count (v0.26.1)
+
+If a rescue was stuck on its captors, defeat them again: kills now count. Plan notes: docs/plans/v0.26-speed-pass.md.
 
 ## Speed Pass (v0.26)
 
@@ -1803,7 +1810,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.26). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.26.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
