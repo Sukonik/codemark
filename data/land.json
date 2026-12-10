@@ -1582,5 +1582,75 @@
   "Small boats to the island chains",
   "Fort and castle restoration",
   "Larger estates (Kingsreach later)"
- ]
+ ],
+ "upgrades": [
+  {
+   "id": "coop",
+   "name": "Chicken Coop",
+   "level": 1,
+   "price": 60,
+   "needs": {
+    "plank": 3,
+    "logs": 2
+   },
+   "gives": {
+    "egg": 2
+   },
+   "blurb": "A small coop behind the house. Two fresh eggs every morning."
+  },
+  {
+   "id": "workbench",
+   "name": "Workbench",
+   "level": 2,
+   "price": 100,
+   "needs": {
+    "plank": 4,
+    "nails": 2
+   },
+   "gives": {
+    "nails": 1
+   },
+   "blurb": "A sturdy bench by the wall. Leaves a few nails each morning."
+  },
+  {
+   "id": "cellar",
+   "name": "Cool Cellar",
+   "level": 2,
+   "price": 120,
+   "needs": {
+    "stone": 6,
+    "plank": 4
+   },
+   "gives": {
+    "ale": 1
+   },
+   "blurb": "A stone cellar that keeps a barrel of ale ready."
+  },
+  {
+   "id": "trophy",
+   "name": "Trophy Hall",
+   "level": 3,
+   "price": 300,
+   "needs": {
+    "plank": 8,
+    "stone": 8
+   },
+   "income": 10,
+   "blurb": "A hall for your trophies. Visitors leave 10 gold in tips every morning."
+  },
+  {
+   "id": "watchtower",
+   "name": "Watch Tower",
+   "level": 4,
+   "price": 500,
+   "needs": {
+    "stone": 12,
+    "plank": 8
+   },
+   "income": 15,
+   "guard": true,
+   "blurb": "A tower that keeps trouble away. Clears damage each dawn and earns 15 gold in tolls."
+  }
+ ],
+ "upgradeNote": "v0.26.5: Construction levels no longer block a build. They unlock upgrades: add-ons that make a finished building better."
 }

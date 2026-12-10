@@ -111,7 +111,7 @@ standIn('sa_shore'); assert.equal(G.placeNow(), 'saltby');
 S = fresh(); S.gold = 2000; S.flags.builderCharter = true; standIn('ca_shafthouse'); G.buyPlot('ca_shafthouse');
 assert.equal(S.land.plots.ca_shafthouse.damaged, true);
 assert.equal(G.chooseBlueprint('ca_shafthouse', 'cottage'), false); assert.equal(G.chooseBlueprint('ca_shafthouse', 'lodge'), true);
-G.give('logs', 5); assert.match(G.buildWhy('ca_shafthouse'), /level 2/);
+G.give('logs', 5); assert.doesNotMatch(G.buildWhy('ca_shafthouse'), /level/i, 'v0.26.5: Construction levels no longer block a build');
 S.skills.construction = 400; assert.equal(G.skillLevel('construction') >= 2, true);
 assert.equal(G.buildStage('ca_shafthouse'), true); assert.equal(G.buildWhy('ca_shafthouse') !== '', true);
 // working on a plot needs you to be in that town

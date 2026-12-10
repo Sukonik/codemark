@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.26.5",
+   "name": "Homes: Buy and Build",
+   "date": "2026-12-10",
+   "commit": "pending",
+   "summary": "Buy a plot and have it built in one step, hire builders to finish a started home, and Construction levels now unlock upgrades instead of blocking builds.",
+   "highlights": [
+    "Buy + build: pick a blueprint and the builders do every stage",
+    "Hire builders to finish any started home",
+    "Construction levels no longer block any building",
+    "Five upgrades unlocked by Construction level: coop, workbench, cellar, trophy hall, watch tower",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "buy-and-build.jpg",
+    "upgrades.jpg"
+   ]
+  },
+  {
    "version": "v0.26.4",
    "name": "Action Button: Hand or Sword",
    "date": "2026-12-10",

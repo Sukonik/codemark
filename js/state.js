@@ -1066,7 +1066,6 @@ export function buildWhy(id) {
   if (p.done) return 'Finished';
   if (placeNow() !== def.place) return 'Be in the town to work on this plot';
   const bp = blueprint(p.bp); if (!bp) return 'Choose a blueprint first';
-  if (skillLevel('construction') < bp.level) return `Needs Construction level ${bp.level}`;
   for (const [k, n] of Object.entries(stageNeeds(bp, p.stage))) if ((S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k}`;
   return '';
 }
@@ -1140,6 +1139,60 @@ function yuholdDawn() {   // neighbors move in as homes finish, leave a gift eve
   for (const p of yhHomes()) for (const id of furnishedSets(p.id)) for (const [k, v] of Object.entries(furnishSet(id)?.gives || {})) got[k] = (got[k] || 0) + v;
   for (const [k, v] of Object.entries(got)) give(k, v);
   if (Object.keys(got).length) logEvent('Your furnished homes stocked: ' + Object.entries(got).map(([k, v]) => `${v} ${item(k)?.name || k}`).join(', '));
+}
+
+// ---- v0.26.5: buy and build in one go, finish a build with gold, and upgrades (Construction levels unlock add-ons, never block a build) ----
+const gold1 = needs => Math.max(10, Math.ceil(Object.entries(needs).reduce((n, [k, v]) => n + (item(k)?.value || 4) * v, 0) * 1.25));
+export function autoCost(id, bpId) {   // gold to finish every remaining stage of a plot (bpId: a blueprint not yet chosen)
+  const p = S.land.plots[id], bp = blueprint(bpId || p?.bp); if (!bp) return 0;
+  let g = 0; for (let i = bpId ? 0 : p.stage; i < bp.stages.length; i++) g += gold1(stageNeeds(bp, i)); return g;
+}
+export function autoWhy(id) {
+  const p = S.land.plots[id], def = plotDef(id); if (!p || !def) return 'Not your plot';
+  if (p.done) return 'Finished'; if (!blueprint(p.bp)) return 'Choose a blueprint first';
+  if (placeNow() !== def.place) return 'Be in the town to work on this plot';
+  const g = autoCost(id); return S.gold < g ? `Needs ${g} gold` : '';
+}
+export function autoBuild(id) {
+  if (!S || autoWhy(id)) return false;
+  const p = S.land.plots[id], def = plotDef(id), bp = blueprint(p.bp); S.gold -= autoCost(id);
+  for (let i = p.stage; i < bp.stages.length; i++) { addXp('construction', bp.stages[i].xp); advance(Math.max(30, Math.round((bp.stages[i].minutes || 60) / 2))); }
+  p.stage = bp.stages.length; p.done = true; p.damaged = false;
+  logEvent(`${bp.restore ? 'Restored' : 'Built'} with hired builders: ${bp.name} on ${def.name}`); emit('gold'); emit('land'); checkDeeds(); autosave(); return true;
+}
+export function buyAndBuildWhy(plotId, bpId) {
+  const def = plotDef(plotId), bp = blueprint(bpId); if (!def || !bp || !blueprintsFor(def).some(b => b.id === bpId)) return 'That blueprint does not fit';
+  const w = plotWhy(def); if (w && !w.startsWith('Needs') ) return w;
+  const total = deal(def.price, 'property') + autoCost(plotId, bpId); return S.gold < total ? `Needs ${total} gold` : '';
+}
+export function buyAndBuild(plotId, bpId) {
+  if (!S || buyAndBuildWhy(plotId, bpId)) return false;
+  if (!buyPlot(plotId)) return false; if (!chooseBlueprint(plotId, bpId)) return false; return autoBuild(plotId);
+}
+export const upgradeDef = id => (D.land?.upgrades || []).find(u => u.id === id);
+export const plotUpgrades = id => S.land.plots[id]?.up || [];
+export function upgradeWhy(plotId, upId) {
+  const p = S.land.plots[plotId], u = upgradeDef(upId); if (!p?.done || !u) return 'Finish the building first';
+  if (plotUpgrades(plotId).includes(upId)) return 'Already added';
+  if (placeNow() !== plotDef(plotId).place) return 'Be in the town to work on this';
+  if (skillLevel('construction') < u.level) return `Needs Construction level ${u.level}`;
+  if (S.gold < u.price) return `Needs ${u.price} gold`;
+  for (const [k, n] of Object.entries(u.needs || {})) if ((S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k}`;
+  return '';
+}
+export function upgradeBuy(plotId, upId) {
+  if (!S || upgradeWhy(plotId, upId)) return false;
+  const u = upgradeDef(upId); S.gold -= u.price; for (const [k, n] of Object.entries(u.needs || {})) take(k, n);
+  (S.land.plots[plotId].up ||= []).push(upId); addXp('construction', 25 * u.level); advance(60);
+  logEvent(`Added ${u.name} to ${plotDef(plotId).name}`); emit('gold'); emit('land'); autosave(); return true;
+}
+function upgradeDawn() {
+  const got = {}; let g = 0;
+  for (const [id, p] of Object.entries(S.land.plots)) if (p.done) for (const uid of p.up || []) { const u = upgradeDef(uid); if (!u) continue;
+    for (const [k, n] of Object.entries(u.gives || {})) got[k] = (got[k] || 0) + n; g += u.income || 0; if (u.guard && p.damaged) p.damaged = false; }
+  for (const [k, n] of Object.entries(got)) give(k, n);
+  if (g) { S.gold += g; S.stats.earned += g; emit('gold'); }
+  if (g || Object.keys(got).length) logEvent('Your upgrades paid out: ' + [g ? `${g} gold` : '', ...Object.entries(got).map(([k, n]) => `${n} ${item(k)?.name || k}`)].filter(Boolean).join(', '));
 }
 // ---- v0.16.4: Cass's hunting lodge, and what a lodge puts on the table ----
 export const CA = () => D.tidelove?.cass || {};
@@ -1727,7 +1780,7 @@ function dawn() {
   if (marketOn()) logEvent(`Market Day on ${MK().place || 'the plaza'}: ${Math.round((MK().buy || 0) * 100)}% off at the stalls and ${Math.round((MK().sell || 0) * 100)}% more when you sell`);
   followerDawn();
   stallIncome();
-  lodgeGives();
+  lodgeGives(); upgradeDawn();
   smithDawn();
   orderDawn();
   householdGives();
