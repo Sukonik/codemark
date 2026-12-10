@@ -4,7 +4,7 @@
    "version": "v0.26.6.1",
    "name": "Choose the Town",
    "date": "2026-12-10",
-   "commit": "pending",
+   "commit": "a0e69b7",
    "summary": "Pick which town a rescued person settles in, and see where every rescued person is in People > Staff.",
    "highlights": [
     "Which town? picker when you send someone to safety",
