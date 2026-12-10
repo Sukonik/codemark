@@ -2143,10 +2143,20 @@ export class WorldScene extends Phaser.Scene {
 
   // ---------- world reacting ----------
   // Quest givers appear once their quest is available (Oren, then Georgy).
+  placeRescued(n) {   // v0.26.6: servants, stewards and thanes stand outside your property; people sent home stand in their town
+    const at = G.rescuedAt(n.id); if (!at) { n.s.setVisible(false); return; }
+    const key = JSON.stringify(at); if (n.rkey === key) { n.s.setVisible(true); return; }
+    let pt = null;
+    if (at.plot) { const def = G.plotDef(at.plot); if (def) { const [px, py, pw, ph] = def.rect, side = []; for (const ty of [py + ph - 1, py + ph - 2, py + 1]) for (const tx of [px + pw + 1, px - 2, px + pw + 2, px - 3]) if (this.free(tx * T + 16, ty * T + 20)) side.push({ x: tx * T + 16, y: ty * T + 20 });
+          const all = [...side, ...((this.homeSpotsCache ||= {})[at.plot] ||= this.homeSpots(def))], clear = all.filter(s => this.free(s.x, s.y + 2 * T) && this.free(s.x, s.y + T)), spots = clear.length ? clear : all, i = Math.max(0, this.npcs.filter(m => m.rescue && m.rkey && JSON.parse(m.rkey).plot === at.plot).length); pt = spots[i % Math.max(1, spots.length)]; if (pt) pt = { x: pt.x, y: pt.y + 8 }; } }
+    else if (at.tile) { for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [2, 0], [-2, 0], [1, 1], [-1, 1], [0, 2], [3, 0], [-3, 0]]) { const tx = at.tile[0] + dx, ty = at.tile[1] + dy; if (this.free(tx * T + 16, ty * T + 20) && !this.npcs.some(m => m !== n && m.s.visible && Math.hypot(m.s.x - (tx * T + 16), m.s.y - (ty * T + 28)) < 70)) { pt = { x: tx * T + 16, y: ty * T + 28 }; break; } } }
+    if (!pt) { n.s.setVisible(false); return; }
+    n.rkey = key; n.s.setPosition(pt.x, pt.y).setDepth(pt.y).setVisible(true); n.restAt = at.why || '';
+  }
   updateQuestNpcs() {
     for (const n of this.npcs) {
       if (n.needsFlag) { if (!G.partyIds().includes(n.id)) n.s.setVisible(!!G.S.flags[n.needsFlag]); continue; }   // v0.14.2: the Salt-Knight appears on the docks once he has pledged
-      if (n.rescue) { n.s.setVisible(G.rescueHostageVisible(n.rescue)); continue; }   // v0.15.1: hostages stand at their site while the job is open
+      if (n.rescue) { if (G.rescueHostageVisible(n.rescue)) { n.s.setVisible(true); continue; } this.placeRescued(n); continue; }   // v0.26.6: rescued people stay where you sent them   // v0.15.1: hostages stand at their site while the job is open
       if (!n.quest) continue;
       const q = G.quest(n.quest), S = G.S;
       const open = !!S.quests[q.id] || G.questAvailable(q);
@@ -2168,7 +2178,7 @@ export class WorldScene extends Phaser.Scene {
   onEvent(type, info) {
     const S = G.S;
     if (type === 'land' || type === 'load') this.drawPlots();
-    if (type === 'rescue') this.updateQuestNpcs();
+    if (type === 'rescue' || type === 'crew') this.updateQuestNpcs();
     if (type === 'quest-step') refreshQuest();
     if (type === 'bases' && info?.name) toast(`${info.name} cleared: ${info.gold + info.bounty} gold${Object.keys(info.items).length ? ' and ' + Object.entries(info.items).map(([k, n]) => `${n} ${G.item(k)?.name || k}`).join(', ') : ''}`, 'gold big');
     if (type === 'books' && info?.lines) {   // v0.20.1: one daily profit notification at dawn

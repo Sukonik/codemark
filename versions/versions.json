@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.26.6",
+   "name": "Rescued People Stay Visible",
+   "date": "2026-12-10",
+   "commit": "pending",
+   "summary": "Rescued people no longer vanish: servants, stewards and thanes stand outside your property, and people you send home stand in their town.",
+   "highlights": [
+    "Staying with you: they stand outside your property",
+    "Sent home or to safety: they stand in their home town (Isolde Marr in Saltby)",
+    "Talk to them where they stand",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "outside-property.jpg",
+    "in-saltby.jpg"
+   ]
+  },
+  {
    "version": "v0.26.5",
    "name": "Homes: Buy and Build",
    "date": "2026-12-10",
