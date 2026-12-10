@@ -84,7 +84,7 @@ const troll = G.enemyDef('troll'), sl = G.enemyDef('slime'); assert.equal(troll.
 S = fresh(); S.weapons.push('sword', 'axe', 'bow'); G.toggleFavorite('bow'); assert.deepEqual(G.wheelWeapons().slice(0, 1), ['bow']); assert.equal(G.toggleFavorite('trident'), false);
 S.weapons.push(...fams.slice(3)); S.equipped = fams[11]; G.equipWeapon(fams[11]); assert.ok(G.wheelWeapons().length <= 8 && G.wheelWeapons().includes(fams[11]), 'the wielded weapon is always on the wheel');
 // ---- savers and mining ----
-S = fresh(); assert.deepEqual(S.prefs, { compat: true, ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, intelligentMaps: false }, 'RAM saver and battery saver are both off by default');
+S = fresh(); assert.deepEqual(S.prefs, { compat: true, ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, intelligentMaps: false, locateButton: false, locateDialog: false, locatePrompt: true, questList: false }, 'RAM saver and battery saver are both off by default');
 assert.equal(G.setPref('batterySaver', true), true); assert.equal(S.prefs.batterySaver, true); assert.equal(G.setPref('nonsense', true), false);
 const rock = D.items.resources.R; assert.equal([].concat(rock.bonus).find(b => b.place === 'gloomwilds').item, 'buzzstone'); assert.equal(G.miningBonus(rock, () => 0), null, 'no buzzstones outside the Gloomwilds');
 D.world.places.push({ id: 'gloomwilds', rect: [0, 0, 3, 3] }); S.pos = { x: 40, y: 40 }; assert.equal(G.miningBonus(rock, () => 0), 'buzzstone'); assert.equal(G.miningBonus(rock, () => 0.99), null); D.world.places.pop();

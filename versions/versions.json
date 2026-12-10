@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.26.2",
+   "name": "Compass, Locate, Navigation Expanded",
+   "date": "2026-12-10",
+   "commit": "2a5888a",
+   "summary": "Locate is now everywhere: pins on the quest card, Quests tab and rescues, the 7 key, an optional floating pin button, a Locate prompt when you accept a quest, and an optional numbered quest list.",
+   "highlights": [
+    "Locate pins (📍) on the quest card, the Quests tab and rescue jobs",
+    "Hotkey 7: guide, stop, or open the Compass",
+    "Floating pin button beside the action button (Settings > Navigation, off by default)",
+    "Locate this quest? prompt when you accept one (on by default, can be turned off)",
+    "Optional Locate offer after talks, and a numbered quest list (both off by default)",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "tracker-pins.jpg",
+    "phone-pin-button.jpg",
+    "locate-prompt.jpg"
+   ]
+  },
+  {
    "version": "v0.26.1",
    "name": "Captors Count",
    "date": "2026-12-09",

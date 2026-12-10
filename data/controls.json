@@ -18,7 +18,8 @@
    "spell2": "Digit2",
    "spell3": "Digit3",
    "spell4": "Digit4",
-   "map": "KeyG"
+   "map": "KeyG",
+   "locate": "Digit7"
   },
   "slots": {
    "slotK": "terminal",
@@ -117,6 +118,11 @@
    "id": "map",
    "label": "Town map",
    "hint": "Open the map of the town you are in"
+  },
+  {
+   "id": "locate",
+   "label": "Locate",
+   "hint": "Guide to your tracked quest (press again to stop, or opens the Compass if nothing is tracked)"
   }
  ],
  "slotTargets": [
