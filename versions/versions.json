@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "v0.26.6.2",
+   "name": "Greetings and Gifts",
+   "date": "2026-12-10",
+   "commit": "7fb1313",
+   "summary": "Rescued people greet you when you find them again and leave a thank-you gift once a week.",
+   "highlights": [
+    "Talk to a rescued person where they stand",
+    "A greeting by name and place",
+    "A small thank-you gift every 7 days",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "greeting.jpg"
+   ]
+  },
+  {
    "version": "v0.26.6.1",
    "name": "Choose the Town",
    "date": "2026-12-10",

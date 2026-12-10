@@ -1327,5 +1327,23 @@
     }
    }
   }
+ },
+ "after": {
+  "_note": "v0.26.6.2 (DRAFT): what a rescued person says when you find them again, and the thank-you gift they leave every few days. {name} is their first name, {where} is where they stand now.",
+  "everyDays": 7,
+  "gifts": [
+   "bread",
+   "honey",
+   "egg",
+   "apple_tart"
+  ],
+  "greetings": [
+   "Good to see you, House {house}. I am still grateful. {where}.",
+   "{name} here. I told everyone who helped me. They did not believe it, so I told them again.",
+   "You came back. I was hoping you would. I saved you something.",
+   "Every morning I think of the road and then I think of you coming down it. Thank you, again.",
+   "Settled in nicely. It is quiet. Quiet is a gift when you have not had it."
+  ],
+  "giftLine": "They press something into your hands: {gift}."
  }
 }

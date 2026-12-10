@@ -1462,6 +1462,7 @@ export class WorldScene extends Phaser.Scene {
     if (m.gain) this.float(n.s.x, n.s.y - 44, `+${m.gain} ♥`, '#ff9db4');
     if (this.mapTalk(n)) return;
     if (n.rescue && G.rescueState(n.rescue)?.state === 'active') return this.rescueTalk(n);
+    if (n.rescue && G.rescueState(n.rescue)?.state === 'done' && n.s.visible) { const g = G.rescuedGreet(n.id); if (g) return dialog(g.lines.map(l => [n.name, l]), () => { if (g.gift) toast('A thank-you gift', 'good'); refreshHud && refreshHud(); }); }   // v0.26.6.2
     if (n.id === G.AW().king?.npc && G.kingStage()) return this.kingTalk(n);   // v0.18.6: the secret, the gifts and the titles
     if (n.id === G.AW().drive?.npc) return this.haleTalk(n);
     if (n.id === G.AW().cossacks?.npc) return this.ilyaTalk(n);
