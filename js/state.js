@@ -1759,6 +1759,18 @@ export function rescuedAt(npcId) {   // where a rescued person stands now: { plo
   }
   return null;
 }
+
+// ---- v0.26.6.2: rescued people greet you again, and leave a thank-you gift every few days (data/rescues.json "after") ----
+export function rescuedGreet(npcId) {
+  const rid = Object.keys(S.rescues || {}).find(id => rescueDef(id)?.hostage === npcId && S.rescues[id].state === 'done'), A = RS().after; if (!rid || !A) return null;
+  const r = rescueDef(rid), st = S.rescues[rid], n = npcInfo(npcId), first = (n?.name || '').split(' ')[0], where = rescuedWhere(npcId) || 'Safe and well';
+  const lines = [A.greetings[(st.greets = (st.greets || 0) + 1) % A.greetings.length].replace('{name}', first).replace('{house}', S.house).replace('{where}', where)];
+  if (S.time.day - (st.lastGift ?? -99) >= A.everyDays) {
+    const k = r.errand?.item || A.gifts[(S.time.day + rid.length) % A.gifts.length]; st.lastGift = S.time.day; give(k, 1);
+    lines.push(A.giftLine.replace('{gift}', `1 ${item(k)?.name || k}`)); logEvent(`${n?.name || npcId} left you a thank-you gift: ${item(k)?.name || k}`);
+  }
+  autosave(); return { lines, gift: lines.length > 1 };
+}
 export function produceVentures() {}   // v0.13.3: businesses now work once a day, at dawn (see ventureProduce), not every hour
 function ventureProduce() {   // each owned business turns what is on its shelves into goods, up to its batches a day
   for (const v of ownedVentures()) {

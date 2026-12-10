@@ -35,3 +35,12 @@ console.log('rescued: all checks passed');
   assert.equal(G.rescuedAt('isolde_marr').town, 'saltby', 'a bad choice falls back to home'); assert.ok(src('js/ui.js').includes('Rescued and settled'));
   console.log('rescued 6.1: all checks passed');
 }
+// v0.26.6.2: greetings and thank-you gifts
+{
+  G.setState(G.newState('T', 'H', crest)); const S4 = G.S; G.acceptRescue('saltby_navigator'); for (let i = 0; i < 20; i++) G.rescueKill('saltby_navigator'); G.resolveRescue('saltby_navigator', { role: 'safety' });
+  assert.equal(G.rescuedGreet('wynne'), null, 'someone who was not rescued has nothing to add');
+  const wool0 = S4.inv.wool || 0, a = G.rescuedGreet('isolde_marr'); assert.ok(a.gift && a.lines.length === 2 && !/\{/.test(a.lines.join(' ')), 'first visit: greeting and a gift'); assert.equal(S4.inv.wool, wool0 + 1, 'her errand item is the gift');
+  const b = G.rescuedGreet('isolde_marr'); assert.ok(!b.gift && b.lines.length === 1, 'no second gift the same week');
+  G.advance(24 * 60 * 7); assert.ok(G.rescuedGreet('isolde_marr').gift, 'a week later there is another');
+  console.log('rescued 6.2: all checks passed');
+}

@@ -1,0 +1,1656 @@
+{
+ "note": "Canon-draft. Plots, blueprints and prices are balance placeholders. Each plot is sold by a registry character. v0.13.3: plots no longer need a charter. Gideon Tolland's frontier deed (talk to him in Emberwell) is an enhancement: 10% off every build stage and the frontier blueprints.",
+ "plots": [
+  {
+   "id": "em_millrow",
+   "name": "Millrow Lot",
+   "place": "emberwell",
+   "rect": [
+    8,
+    31,
+    4,
+    3
+   ],
+   "size": "small",
+   "price": 240,
+   "seller": "Gideon Tolland",
+   "blurb": "A plain lot south of the brewery. Lord Tolland holds the Frontier charter and signs the deed."
+  },
+  {
+   "id": "em_riverside",
+   "name": "Riverside Parcel",
+   "place": "emberwell",
+   "rect": [
+    28,
+    28,
+    4,
+    4
+   ],
+   "size": "medium",
+   "price": 420,
+   "seller": "Gideon Tolland",
+   "blurb": "Flat ground by the river. Lady Fiona owns the land under the market and wants this left tidy."
+  },
+  {
+   "id": "sa_shore",
+   "name": "Shoreline Lot",
+   "place": "saltby",
+   "rect": [
+    110,
+    30,
+    3,
+    4
+   ],
+   "size": "small",
+   "price": 300,
+   "seller": "Bastien Rochefort",
+   "blurb": "Sandy ground by the water steps. Bastien's deed predates the dock records. No charter needed."
+  },
+  {
+   "id": "sa_tiderow",
+   "name": "Tide Row Lot",
+   "place": "saltby",
+   "rect": [
+    86,
+    31,
+    4,
+    3
+   ],
+   "size": "small",
+   "price": 260,
+   "seller": "Bastien Rochefort",
+   "blurb": "A quiet lot behind the Twin Fangs hall."
+  },
+  {
+   "id": "ca_hillside",
+   "name": "Hillside Lot",
+   "place": "cairn",
+   "rect": [
+    72,
+    63,
+    3,
+    3
+   ],
+   "size": "small",
+   "price": 280,
+   "seller": "Orrin Slate",
+   "blurb": "A shelf of level ground on the west slope."
+  },
+  {
+   "id": "ca_terrace",
+   "name": "Quarry Terrace",
+   "place": "cairn",
+   "rect": [
+    108,
+    62,
+    4,
+    3
+   ],
+   "size": "medium",
+   "price": 480,
+   "seller": "Orrin Slate",
+   "blurb": "A wide terrace cut by old quarrymen, with a view of the whole town."
+  },
+  {
+   "id": "ca_shafthouse",
+   "name": "Old Shaft House",
+   "place": "cairn",
+   "rect": [
+    106,
+    67,
+    4,
+    4
+   ],
+   "size": "medium",
+   "price": 360,
+   "seller": "Orrin Slate",
+   "damaged": true,
+   "blurb": "A collapsed hoist house on the east side. Cheap, because it is mostly roof on the ground. Restoration, not new building."
+  },
+  {
+   "id": "kr_westgate",
+   "name": "Westgate Parcel",
+   "place": "kingsreach",
+   "rect": [
+    72,
+    242,
+    4,
+    4
+   ],
+   "size": "medium",
+   "price": 650,
+   "seller": "Naomi Frost",
+   "requires": {
+    "standing": 10,
+    "hint": "Needs 10 standing in Aldermark. Help the Marches and the Alder Archive first."
+   },
+   "blurb": "Quiet ground inside the west wall. Naomi Frost writes the deed in plain words."
+  },
+  {
+   "id": "kr_orchard",
+   "name": "Orchard Row Lot",
+   "place": "kingsreach",
+   "rect": [
+    78,
+    258,
+    3,
+    3
+   ],
+   "size": "small",
+   "price": 420,
+   "seller": "Naomi Frost",
+   "requires": {
+    "standing": 10,
+    "hint": "Needs 10 standing in Aldermark. Help the Marches and the Alder Archive first."
+   },
+   "blurb": "A small lot with an old apple tree. The tree is included."
+  },
+  {
+   "id": "kr_fountain",
+   "name": "Fountain Court Parcel",
+   "place": "kingsreach",
+   "rect": [
+    134,
+    246,
+    4,
+    4
+   ],
+   "size": "medium",
+   "price": 720,
+   "seller": "Naomi Frost",
+   "requires": {
+    "standing": 10,
+    "hint": "Needs 10 standing in Aldermark. Help the Marches and the Alder Archive first."
+   },
+   "blurb": "A medium parcel on the east side of the square, close to the smithy."
+  },
+  {
+   "id": "kr_rookery",
+   "name": "Rookery Lot",
+   "place": "kingsreach",
+   "rect": [
+    140,
+    262,
+    3,
+    3
+   ],
+   "size": "small",
+   "price": 480,
+   "seller": "Naomi Frost",
+   "requires": {
+    "standing": 20,
+    "hint": "Needs 20 standing in Aldermark. Help the Marches and the Alder Archive first."
+   },
+   "blurb": "A high lot by the east wall, where the rooks nest. For those the Archive trusts."
+  },
+  {
+   "id": "al_silver_mansion",
+   "name": "The Silver Mansion",
+   "place": "ashcombe_fields",
+   "rect": [
+    114,
+    180,
+    7,
+    4
+   ],
+   "size": "estate",
+   "price": 4000,
+   "seller": "Nissa Tidelove",
+   "prebuilt": "silver_mansion",
+   "blurb": "A silver-roofed mansion on the king's road. Rest and sleep here, shelter people you rescue, and open the Silver Shop next door. A dream property, and a lot of gold."
+  },
+  {
+   "id": "al_hunting_lodge",
+   "name": "Wardwood Hunting Lodge",
+   "place": "wardwood_east",
+   "rect": [
+    128,
+    216,
+    7,
+    5
+   ],
+   "size": "medium",
+   "price": 900,
+   "seller": "Benedict Ashcombe",
+   "prebuilt": "hunting_lodge",
+   "blurb": "A timber lodge on the edge of the east Wardwood, deer trails right at the door. Benedict Ashcombe knows every one of them."
+  },
+  {
+   "id": "al_gateway_rowhouse",
+   "name": "Gateway Rowhouse",
+   "place": "gateway",
+   "rect": [
+    85,
+    174,
+    6,
+    4
+   ],
+   "size": "small",
+   "price": 600,
+   "seller": "Naomi Frost",
+   "prebuilt": "rowhouse",
+   "requires": {
+    "standing": 5,
+    "hint": "Needs 5 standing in Aldermark. Help the Marches and the Alder Archive first."
+   },
+   "blurb": "A narrow stone house a short walk from the Gateway market. Naomi Frost keeps the deed."
+  },
+  {
+   "id": "al_ashcombe_farmstead",
+   "name": "Ashcombe Farmstead",
+   "place": "ashcombe_fields",
+   "rect": [
+    115,
+    191,
+    7,
+    5
+   ],
+   "size": "medium",
+   "price": 1400,
+   "seller": "Imogen Ashcombe",
+   "prebuilt": "farmstead",
+   "requires": {
+    "standing": 10,
+    "hint": "Needs 10 standing in Aldermark. Help the Marches and the Alder Archive first."
+   },
+   "blurb": "A working farmstead with a barn roof and a well. Imogen Ashcombe will miss the view, and she says so."
+  },
+  {
+   "id": "al_officers_house",
+   "name": "Officer's House",
+   "place": "fort_dunmore",
+   "rect": [
+    112,
+    210,
+    6,
+    4
+   ],
+   "size": "medium",
+   "price": 1800,
+   "seller": "Warden Isaura Dunmore",
+   "prebuilt": "officers_house",
+   "requires": {
+    "standing": 10,
+    "hint": "Needs 10 standing in Aldermark. Help the Marches and the Alder Archive first."
+   },
+   "blurb": "A squared-off house inside the Fort Dunmore wall. The Warden signs it over to people she trusts."
+  },
+  {
+   "id": "kr_townhouse",
+   "name": "Kingsreach Townhouse",
+   "place": "kingsreach",
+   "rect": [
+    128,
+    233,
+    7,
+    5
+   ],
+   "size": "medium",
+   "price": 2200,
+   "seller": "Naomi Frost",
+   "prebuilt": "townhouse",
+   "requires": {
+    "standing": 15,
+    "hint": "Needs 15 standing in Aldermark."
+   },
+   "blurb": "Three storeys of grey stone in the royal city. Naomi Frost handles the paperwork."
+  },
+  {
+   "id": "al_hartwall_keep",
+   "name": "Hartwall Keep",
+   "place": "hartfield_ranch",
+   "rect": [
+    72,
+    182,
+    12,
+    6
+   ],
+   "size": "castle",
+   "price": 12000,
+   "seller": "Lady Thessaly Ravelle",
+   "prebuilt": "hartwall_keep",
+   "requires": {
+    "standing": 20,
+    "hint": "Needs 20 standing in Aldermark."
+   },
+   "blurb": "A small castle with a squat tower and a gatehouse, once a Hartfield border hold. Lady Thessaly Ravelle is willing to sell to someone who has earned it."
+  },
+  {
+   "id": "kr_stonecrown",
+   "name": "Stonecrown Castle",
+   "place": "kingsreach",
+   "rect": [
+    137,
+    236,
+    12,
+    6
+   ],
+   "size": "castle",
+   "price": 25000,
+   "seller": "King Aldric Valcrest",
+   "prebuilt": "stonecrown",
+   "requires": {
+    "standing": 30,
+    "hint": "Needs 30 standing in Aldermark. The king sells to friends of the crown."
+   },
+   "blurb": "A proper castle inside the Kingsreach wall, with two towers and a banner. King Aldric offers it only to those he calls friends."
+  },
+  {
+   "id": "al_wardwood_cabin",
+   "name": "Wardwood West Cabin",
+   "place": "wardwood_west",
+   "rect": [
+    59,
+    210,
+    6,
+    4
+   ],
+   "size": "small",
+   "price": 700,
+   "seller": "Benedict Ashcombe",
+   "prebuilt": "wardwood_cabin",
+   "blurb": "A snug log cabin in the west Wardwood, deep in game country. Benedict Ashcombe built it for a cousin who never came."
+  },
+  {
+   "id": "or_briar_lodge",
+   "name": "Briar Hollow Lodge",
+   "place": "orchard_road",
+   "rect": [
+    126,
+    303,
+    7,
+    5
+   ],
+   "size": "medium",
+   "price": 0,
+   "seller": "Rue Tallow",
+   "prebuilt": "hunting_lodge",
+   "grant": "banditsBeaten",
+   "blurb": "The bandits' old hunting lodge east of the Orchard Road, with hunting grounds all around it. Yours once the bandits are gone. A hunter's catch waits on the table each morning."
+  },
+  {
+   "id": "or_gold_mansion",
+   "name": "Gold Mansion",
+   "place": "orchard_road",
+   "rect": [
+    89,
+    285,
+    7,
+    4
+   ],
+   "size": "estate",
+   "price": 0,
+   "seller": "King Aldric Valcrest",
+   "prebuilt": "gold_mansion",
+   "grant": "goldMansion",
+   "blurb": "King Aldric's gift: a gold-roofed mansion near Applewick with its own fishing spring and hunting woods. Rest and sleep here, and it keeps a good table."
+  },
+  {
+   "id": "or_apple_fort",
+   "name": "Apple Fort",
+   "place": "orchard_road",
+   "rect": [
+    138,
+    301,
+    7,
+    5
+   ],
+   "size": "medium",
+   "price": 0,
+   "seller": "Rue Tallow",
+   "prebuilt": "apple_fort",
+   "grant": "rebelsBeaten",
+   "blurb": "The rebels' old stockade east of the Orchard Road, with its own apple orchard. Yours once the rebels are driven out and their prisoner is free. Apples wait on the table each morning."
+  },
+  {
+   "id": "ly_lamplight_townhouse",
+   "name": "Lamplight Townhouse",
+   "place": "lyceria",
+   "rect": [
+    122,
+    356,
+    4,
+    3
+   ],
+   "size": "small",
+   "price": 900,
+   "seller": "Saffi Morad",
+   "blurb": "A narrow townhouse on a lamplit street, small and cheap. Owning property in Lyceria draws the Order's eye, so choose with care."
+  },
+  {
+   "id": "ly_saffron_court",
+   "name": "Saffron Court",
+   "place": "lyceria",
+   "rect": [
+    122,
+    362,
+    6,
+    4
+   ],
+   "size": "medium",
+   "price": 2800,
+   "seller": "Saffi Morad",
+   "blurb": "A merchant's house with a courtyard and a shopfront. The Order's attention follows property here."
+  },
+  {
+   "id": "ly_fort",
+   "name": "The Lyceria Fort",
+   "place": "lyceria",
+   "rect": [
+    62,
+    356,
+    8,
+    6
+   ],
+   "size": "estate",
+   "price": 9000,
+   "seller": "Rasheed Sahrani",
+   "blurb": "An old frontier fort on the west wall. A big plot and a big price. The Order's attention follows property here."
+  },
+  {
+   "id": "ly_ninja_keep",
+   "name": "Ninja Keep",
+   "place": "lyceria",
+   "rect": [
+    136,
+    380,
+    7,
+    5
+   ],
+   "size": "medium",
+   "price": 0,
+   "seller": "Rasheed Sahrani",
+   "prebuilt": "ninja_keep",
+   "grant": "ninjaKeepFree",
+   "blurb": "A black-timbered keep on the east edge, held by ninjas. Yours once the ninjas are chased out."
+  },
+  {
+   "id": "ly_ninja_temple",
+   "name": "Ninja Temple",
+   "place": "lyceria",
+   "rect": [
+    138,
+    394,
+    6,
+    5
+   ],
+   "size": "medium",
+   "price": 0,
+   "seller": "Rasheed Sahrani",
+   "prebuilt": "ninja_temple",
+   "grant": "ninjaTempleFree",
+   "blurb": "A small temple behind the keep. Yours once the ninjas are chased out."
+  },
+  {
+   "id": "ly_lion_stronghold",
+   "name": "Lion Stronghold",
+   "place": "lyceria",
+   "rect": [
+    118,
+    418,
+    8,
+    5
+   ],
+   "size": "estate",
+   "price": 0,
+   "seller": "Rasheed Sahrani",
+   "prebuilt": "lion_stronghold",
+   "grant": "lionBeaten",
+   "blurb": "The bandits' stronghold in the south-east. Yours once the bandits are chased out."
+  },
+  {
+   "id": "ly_tiger_mansion",
+   "name": "Tiger Mansion",
+   "place": "lyceria",
+   "rect": [
+    62,
+    404,
+    8,
+    5
+   ],
+   "size": "estate",
+   "price": 0,
+   "seller": "Rasheed Sahrani",
+   "prebuilt": "tiger_mansion",
+   "grant": "tigerBeaten",
+   "blurb": "The cossacks' mansion on the far west edge. Yours once the cossacks are chased out."
+  },
+  {
+   "id": "ft_battery",
+   "name": "Tortuga Battery Site",
+   "place": "isla_tortuga",
+   "rect": [
+    211,
+    14,
+    5,
+    4
+   ],
+   "size": "medium",
+   "price": 1400,
+   "seller": "Livia Corsini",
+   "blurb": "A flat bluff with a view of every sail. Good ground for a fort. Nobody lives on Isla Tortuga but the crabs.",
+   "unique": true,
+   "marked": false
+  },
+  {
+   "id": "ch_hueso_house",
+   "name": "Hueso Beach Lot",
+   "place": "cayo_hueso",
+   "rect": [
+    235,
+    28,
+    5,
+    4
+   ],
+   "size": "medium",
+   "price": 1100,
+   "seller": "Livia Corsini",
+   "blurb": "Soft sand and a palm for shade. Build a house and call the whole cay yours.",
+   "unique": true,
+   "marked": false
+  },
+  {
+   "id": "ic_skull_fort",
+   "name": "Calavera Ridge",
+   "place": "isla_calavera",
+   "rect": [
+    247,
+    60,
+    5,
+    4
+   ],
+   "size": "medium",
+   "price": 1500,
+   "seller": "Livia Corsini",
+   "blurb": "A ridge shaped like a skull when the tide is high. A fort here sees the whole far sea.",
+   "unique": true,
+   "marked": false
+  },
+  {
+   "id": "cp_pearl_house",
+   "name": "Perla Lot",
+   "place": "cayo_perla",
+   "rect": [
+    221,
+    47,
+    3,
+    3
+   ],
+   "size": "small",
+   "price": 650,
+   "seller": "Livia Corsini",
+   "blurb": "A tiny cay with a bright white beach. A cottage fits, and not much else.",
+   "unique": true,
+   "marked": false
+  },
+  {
+   "id": "ir_rum_house",
+   "name": "Ron Lot",
+   "place": "isla_ron",
+   "rect": [
+    239,
+    83,
+    3,
+    3
+   ],
+   "size": "small",
+   "price": 650,
+   "seller": "Livia Corsini",
+   "blurb": "A tiny island with a palm grove and a barrel-shaped rock. Somebody once stashed rum here, they say.",
+   "unique": true,
+   "marked": false
+  },
+  {
+   "id": "rn_redoubt",
+   "name": "Black Rock Redoubt",
+   "place": "roca_negra",
+   "rect": [
+    211,
+    77,
+    3,
+    3
+   ],
+   "size": "small",
+   "price": 900,
+   "seller": "Livia Corsini",
+   "blurb": "A black rock with a flat crown. Room for a small fort with a big opinion.",
+   "unique": true,
+   "marked": false
+  },
+  {
+   "id": "vg_kessler_manor",
+   "name": "Gold Spark Manor Plot",
+   "place": "voltgard",
+   "rect": [
+    126,
+    488,
+    7,
+    4
+   ],
+   "size": "estate",
+   "price": 4500,
+   "seller": "Viktor Kessler",
+   "blurb": "A broad lot at the south end of the bright city, with room for a manor, a courtyard and a very long dining table. Viktor Kessler signs the deed."
+  },
+  {
+   "id": "yh_basalt_row_a",
+   "name": "Basalt Row Lot A",
+   "place": "yuhold",
+   "rect": [
+    153,
+    516,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 520,
+   "seller": "Marek Holtzen",
+   "blurb": "A small lot on warm basalt at the west end of Yuhold, steps from the Cobra hall. Marek Holtzen guarantees the origin of every stone."
+  },
+  {
+   "id": "yh_basalt_row_b",
+   "name": "Basalt Row Lot B",
+   "place": "yuhold",
+   "rect": [
+    153,
+    522,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 520,
+   "seller": "Marek Holtzen",
+   "blurb": "A twin to Lot A, one street down. The floor is warm all year."
+  },
+  {
+   "id": "yh_forge_terrace",
+   "name": "Forge Terrace",
+   "place": "yuhold",
+   "rect": [
+    156,
+    544,
+    6,
+    3
+   ],
+   "size": "medium",
+   "price": 1500,
+   "seller": "Aren Brannoch",
+   "blurb": "A terrace above the magma river, with the glow in every window. House Brannoch sells it to anyone who pays smiths fairly."
+  },
+  {
+   "id": "yh_sea_castle",
+   "name": "The Abandoned Sea Castle",
+   "place": "yuhold",
+   "rect": [
+    153,
+    555,
+    10,
+    6
+   ],
+   "size": "castle",
+   "price": 9000,
+   "seller": "Mei Yun",
+   "damaged": true,
+   "blurb": "Mei Yun designed it, the sea took its harbor and nobody has lived in it since. A very good staircase, and a view over the Magma Fields instead of the water. Restoration, not new building."
+  },
+  {
+   "id": "yh_slag_row_c",
+   "name": "Slag Row Lot C",
+   "place": "yuhold",
+   "rect": [
+    153,
+    528,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 540,
+   "seller": "Marek Holtzen",
+   "blurb": "The third of the basalt row lots. Close to the Slag Tap, which the seller calls a feature."
+  },
+  {
+   "id": "yh_lantern_loft",
+   "name": "Lantern Loft",
+   "place": "yuhold",
+   "rect": [
+    159,
+    516,
+    4,
+    4
+   ],
+   "size": "small",
+   "price": 560,
+   "seller": "Marek Holtzen",
+   "blurb": "A narrow lot by the plaza road. Haruka Mori says it is the best place in Yuhold to hang a lantern."
+  },
+  {
+   "id": "yh_anvil_terrace",
+   "name": "Anvil Terrace",
+   "place": "yuhold",
+   "rect": [
+    156,
+    538,
+    6,
+    3
+   ],
+   "size": "medium",
+   "price": 1450,
+   "seller": "Aren Brannoch",
+   "blurb": "A wide step above the street with room for a proper house and a long table."
+  },
+  {
+   "id": "yh_ember_court",
+   "name": "Ember Court",
+   "place": "yuhold",
+   "rect": [
+    153,
+    533,
+    6,
+    4
+   ],
+   "size": "medium",
+   "price": 1300,
+   "seller": "Aren Brannoch",
+   "blurb": "A courtyard lot. The neighbors will want to meet you, and the courtyard is where they will do it."
+  }
+ ],
+ "blueprints": [
+  {
+   "id": "cottage",
+   "name": "Cottage",
+   "sizes": [
+    "small",
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#7a5a3a",
+   "blurb": "A small home. Rest and sleep here, like your hall.",
+   "stages": [
+    {
+     "name": "Foundation",
+     "needs": {
+      "stone": 4,
+      "logs": 2
+     },
+     "xp": 30,
+     "minutes": 90
+    },
+    {
+     "name": "Frame",
+     "needs": {
+      "logs": 6,
+      "plank": 2
+     },
+     "xp": 40,
+     "minutes": 120
+    },
+    {
+     "name": "Roof and door",
+     "needs": {
+      "plank": 6,
+      "stone": 2
+     },
+     "xp": 60,
+     "minutes": 120
+    }
+   ]
+  },
+  {
+   "id": "stall",
+   "name": "Market Stall",
+   "sizes": [
+    "small",
+    "medium"
+   ],
+   "level": 1,
+   "income": 6,
+   "roof": "#b05a3a",
+   "blurb": "A roofed stall with a rented hand. Earns 6 gold every morning.",
+   "stages": [
+    {
+     "name": "Posts",
+     "needs": {
+      "logs": 4
+     },
+     "xp": 20,
+     "minutes": 60
+    },
+    {
+     "name": "Counter and awning",
+     "needs": {
+      "plank": 4,
+      "logs": 2
+     },
+     "xp": 35,
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "lodge",
+   "name": "Lodge",
+   "sizes": [
+    "medium"
+   ],
+   "level": 2,
+   "roof": "#6a6a72",
+   "restore": true,
+   "blurb": "Restore the Old Shaft House as a big stone lodge. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Clear the rubble",
+     "needs": {
+      "logs": 2
+     },
+     "xp": 25,
+     "minutes": 90
+    },
+    {
+     "name": "Shore up the walls",
+     "needs": {
+      "stone": 6,
+      "plank": 2
+     },
+     "xp": 50,
+     "minutes": 120
+    },
+    {
+     "name": "New roof",
+     "needs": {
+      "plank": 8,
+      "stone": 2
+     },
+     "xp": 70,
+     "minutes": 120
+    }
+   ]
+  },
+  {
+   "id": "frontier_stall",
+   "name": "Frontier Market Stall",
+   "sizes": [
+    "small",
+    "medium"
+   ],
+   "level": 2,
+   "income": 10,
+   "roof": "#6a6a72",
+   "blurb": "A stone-footed stall built to Lord Tolland's frontier pattern (unlocked when you speak with Gideon Tolland in Emberwell). Earns 10 gold every morning.",
+   "stages": [
+    {
+     "name": "Stone footing",
+     "needs": {
+      "stone": 4,
+      "logs": 2
+     },
+     "xp": 30,
+     "minutes": 90
+    },
+    {
+     "name": "Counter and awning",
+     "needs": {
+      "plank": 5,
+      "stone": 2
+     },
+     "xp": 45,
+     "minutes": 90
+    }
+   ],
+   "frontier": true
+  },
+  {
+   "id": "silver_mansion",
+   "name": "Silver Mansion",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#b8c0cc",
+   "blurb": "A grand house. Rest and sleep here, and shelter people you have rescued.",
+   "stages": [
+    {
+     "name": "Finished house",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "hunting_lodge",
+   "name": "Hunting Lodge",
+   "sizes": [
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#6b4a2e",
+   "blurb": "A timber lodge. Rest and sleep here, and a hunter's catch of venison and hides waits on the table each morning.",
+   "gives": {
+    "venison": 2,
+    "hide": 1
+   },
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "rowhouse",
+   "name": "Rowhouse",
+   "sizes": [
+    "small"
+   ],
+   "level": 1,
+   "roof": "#7a6a5a",
+   "blurb": "A narrow stone house. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "farmstead",
+   "name": "Farmstead",
+   "sizes": [
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#a05a3a",
+   "blurb": "A farmstead with a barn. Rest and sleep here, and the farm sends a few coins each morning.",
+   "income": 8,
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "officers_house",
+   "name": "Officer's House",
+   "sizes": [
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#5a6a82",
+   "blurb": "A squared-off house inside the fort wall. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "townhouse",
+   "name": "Townhouse",
+   "sizes": [
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#8a8f9a",
+   "blurb": "A tall grey townhouse. Rest and sleep here.",
+   "income": 12,
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "hartwall_keep",
+   "name": "Hartwall Keep",
+   "sizes": [
+    "castle"
+   ],
+   "level": 1,
+   "roof": "#5e6470",
+   "blurb": "A small castle. Rest and sleep here, and shelter people you have rescued. A Horse Stable and a kennel stand on the grounds.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ],
+   "castle": true
+  },
+  {
+   "id": "stonecrown",
+   "name": "Stonecrown Castle",
+   "sizes": [
+    "castle"
+   ],
+   "level": 1,
+   "roof": "#7a4a6a",
+   "blurb": "A proper castle with two towers. Rest and sleep here, and shelter people you have rescued. A Horse Stable and a kennel stand on the grounds.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ],
+   "castle": true
+  },
+  {
+   "id": "wardwood_cabin",
+   "name": "Wardwood Cabin",
+   "sizes": [
+    "small"
+   ],
+   "level": 1,
+   "roof": "#7a5a3a",
+   "blurb": "A log cabin. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "gold_mansion",
+   "name": "Gold Mansion",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#d4a63a",
+   "blurb": "A grand gold-roofed house with a fishing spring and hunting woods. Rest and sleep here, and shelter people you rescue. Venison and fish wait on the table each morning.",
+   "gives": {
+    "venison": 2,
+    "mackerel": 2
+   },
+   "stages": [
+    {
+     "name": "Finished house",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "apple_fort",
+   "name": "Apple Fort",
+   "sizes": [
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#a84a3a",
+   "blurb": "A timber stockade with an apple orchard behind it. Rest and sleep here. Apples wait on the table each morning.",
+   "gives": {
+    "apple": 4
+   },
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "ninja_keep",
+   "name": "Ninja Keep",
+   "sizes": [
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#2a2a3a",
+   "blurb": "A black-timbered keep with hidden doors. Rest and sleep here. A scout's catch waits each morning.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ],
+   "gives": {
+    "hide": 1
+   }
+  },
+  {
+   "id": "ninja_temple",
+   "name": "Ninja Temple",
+   "sizes": [
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#4a3a5a",
+   "blurb": "A quiet temple with a training yard. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "lion_stronghold",
+   "name": "Lion Stronghold",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#a8782a",
+   "blurb": "A stone stronghold under a lion banner. Rest and sleep here. Venison and hide wait on the table each morning.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ],
+   "gives": {
+    "venison": 2,
+    "hide": 1
+   }
+  },
+  {
+   "id": "tiger_mansion",
+   "name": "Tiger Mansion",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#c06a2a",
+   "blurb": "A striped-roof mansion with a long hall. Rest and sleep here. Wine waits on the table each morning.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ],
+   "gives": {
+    "wine": 1
+   }
+  },
+  {
+   "id": "tortuga_battery",
+   "name": "Tortuga Battery",
+   "sizes": [
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#6a6a72",
+   "site": "ft_battery",
+   "blurb": "A stone battery with a flag, a harbour wall and a cannon you will never fire. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Foundations",
+     "needs": {
+      "stone": 14,
+      "logs": 4
+     },
+     "xp": 60,
+     "minutes": 120
+    },
+    {
+     "name": "Walls",
+     "needs": {
+      "stone": 20,
+      "plank": 8
+     },
+     "xp": 90,
+     "minutes": 180
+    },
+    {
+     "name": "Battery and flag",
+     "needs": {
+      "stone": 10,
+      "plank": 12,
+      "logs": 6
+     },
+     "xp": 120,
+     "minutes": 180
+    }
+   ]
+  },
+  {
+   "id": "hueso_palm_house",
+   "name": "Hueso Palm House",
+   "sizes": [
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#c8a060",
+   "site": "ch_hueso_house",
+   "blurb": "A palm-thatch house on stilts with a hammock porch. Rest and sleep here, tide on both sides.",
+   "stages": [
+    {
+     "name": "Stilts",
+     "needs": {
+      "logs": 6,
+      "stone": 2
+     },
+     "xp": 40,
+     "minutes": 90
+    },
+    {
+     "name": "Frame and floor",
+     "needs": {
+      "logs": 6,
+      "plank": 8
+     },
+     "xp": 60,
+     "minutes": 120
+    },
+    {
+     "name": "Thatch roof",
+     "needs": {
+      "plank": 10,
+      "logs": 4
+     },
+     "xp": 80,
+     "minutes": 120
+    }
+   ]
+  },
+  {
+   "id": "calavera_skull_fort",
+   "name": "Calavera Skull Fort",
+   "sizes": [
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#8a8a92",
+   "site": "ic_skull_fort",
+   "blurb": "A white stone fort with a skull gate, built into the ridge. Rest and sleep here, under a very dramatic ceiling.",
+   "stages": [
+    {
+     "name": "Ridge cut",
+     "needs": {
+      "stone": 16,
+      "logs": 4
+     },
+     "xp": 70,
+     "minutes": 150
+    },
+    {
+     "name": "Skull gate",
+     "needs": {
+      "stone": 20,
+      "plank": 10
+     },
+     "xp": 100,
+     "minutes": 180
+    },
+    {
+     "name": "Ramparts",
+     "needs": {
+      "stone": 12,
+      "plank": 12,
+      "logs": 6
+     },
+     "xp": 130,
+     "minutes": 180
+    }
+   ]
+  },
+  {
+   "id": "perla_pearl_cottage",
+   "name": "Perla Pearl Cottage",
+   "sizes": [
+    "small"
+   ],
+   "level": 1,
+   "roof": "#e8e4d8",
+   "site": "cp_pearl_house",
+   "blurb": "A tiny white cottage with a pearl-shell roof. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Floor",
+     "needs": {
+      "logs": 4,
+      "stone": 2
+     },
+     "xp": 30,
+     "minutes": 60
+    },
+    {
+     "name": "Walls",
+     "needs": {
+      "plank": 8
+     },
+     "xp": 40,
+     "minutes": 90
+    },
+    {
+     "name": "Shell roof",
+     "needs": {
+      "plank": 6,
+      "logs": 3,
+      "gel": 4
+     },
+     "xp": 60,
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "ron_rum_shack",
+   "name": "Ron Rum Shack",
+   "sizes": [
+    "small"
+   ],
+   "level": 1,
+   "roof": "#7a4a2a",
+   "site": "ir_rum_house",
+   "blurb": "A barrel-shaped shack with a porch swing and a suspiciously heavy cellar door. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Barrel frame",
+     "needs": {
+      "logs": 8
+     },
+     "xp": 30,
+     "minutes": 60
+    },
+    {
+     "name": "Staves",
+     "needs": {
+      "plank": 8
+     },
+     "xp": 40,
+     "minutes": 90
+    },
+    {
+     "name": "Cellar and roof",
+     "needs": {
+      "plank": 6,
+      "stone": 3
+     },
+     "xp": 60,
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "black_rock_redoubt",
+   "name": "Black Rock Redoubt",
+   "sizes": [
+    "small"
+   ],
+   "level": 1,
+   "roof": "#3a3a44",
+   "site": "rn_redoubt",
+   "blurb": "A black stone redoubt on a black rock, with a flagpole and a lantern. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Rock-cut base",
+     "needs": {
+      "stone": 10,
+      "logs": 3
+     },
+     "xp": 50,
+     "minutes": 120
+    },
+    {
+     "name": "Walls",
+     "needs": {
+      "stone": 14,
+      "plank": 6
+     },
+     "xp": 70,
+     "minutes": 150
+    },
+    {
+     "name": "Flag and lantern",
+     "needs": {
+      "stone": 6,
+      "plank": 8
+     },
+     "xp": 90,
+     "minutes": 150
+    }
+   ]
+  },
+  {
+   "id": "spark_manor",
+   "name": "Gold Spark Manor",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#2a2a32",
+   "blurb": "A black-roofed manor with a gold spark over the door. Rest and sleep here, and shelter people you rescue. Hire servants at the Lamplight Inn and put them to work at home. Wine waits on the table each morning.",
+   "stages": [
+    {
+     "name": "Finished house",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ],
+   "gives": {
+    "wine": 1
+   }
+  },
+  {
+   "id": "basalt_cottage",
+   "name": "Basalt Cottage",
+   "sizes": [
+    "small",
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#4a4048",
+   "blurb": "A low cottage of warm black stone. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Foundation",
+     "needs": {
+      "stone": 6,
+      "logs": 2
+     },
+     "xp": 30,
+     "minutes": 90
+    },
+    {
+     "name": "Walls",
+     "needs": {
+      "stone": 8,
+      "plank": 4
+     },
+     "xp": 45,
+     "minutes": 120
+    },
+    {
+     "name": "Roof",
+     "needs": {
+      "plank": 6,
+      "ore": 2
+     },
+     "xp": 60,
+     "minutes": 120
+    }
+   ]
+  },
+  {
+   "id": "forge_lodge",
+   "name": "Forge Lodge",
+   "sizes": [
+    "medium"
+   ],
+   "level": 2,
+   "roof": "#a8402a",
+   "blurb": "A lodge with its own small forge fire, heated by the street. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Foundation",
+     "needs": {
+      "stone": 10,
+      "ore": 4
+     },
+     "xp": 50,
+     "minutes": 120
+    },
+    {
+     "name": "Hall",
+     "needs": {
+      "stone": 10,
+      "plank": 8
+     },
+     "xp": 80,
+     "minutes": 150
+    },
+    {
+     "name": "Forge and roof",
+     "needs": {
+      "ore": 8,
+      "plank": 8,
+      "dune_glass": 2
+     },
+     "xp": 110,
+     "minutes": 180
+    }
+   ]
+  },
+  {
+   "id": "sea_castle_restore",
+   "name": "Sea Castle",
+   "sizes": [
+    "castle"
+   ],
+   "level": 2,
+   "roof": "#5a6a8a",
+   "restore": true,
+   "castle": true,
+   "blurb": "Restore the Abandoned Sea Castle: clear the harbor rubble, shore up the towers and raise a new roof. Rest and sleep here, and shelter people you have rescued. A Horse Stable and a kennel stand on the grounds.",
+   "stages": [
+    {
+     "name": "Clear the rubble",
+     "needs": {
+      "logs": 6,
+      "stone": 8
+     },
+     "xp": 60,
+     "minutes": 150
+    },
+    {
+     "name": "Shore up the towers",
+     "needs": {
+      "stone": 24,
+      "plank": 10
+     },
+     "xp": 110,
+     "minutes": 210
+    },
+    {
+     "name": "New roof and gate",
+     "needs": {
+      "plank": 16,
+      "stone": 14,
+      "ore": 8
+     },
+     "xp": 150,
+     "minutes": 240
+    }
+   ]
+  }
+ ],
+ "planned": [
+  "Bridge sites over small rivers",
+  "Small boats to the island chains",
+  "Fort and castle restoration",
+  "Larger estates (Kingsreach later)"
+ ],
+ "upgrades": [
+  {
+   "id": "coop",
+   "name": "Chicken Coop",
+   "level": 1,
+   "price": 60,
+   "needs": {
+    "plank": 3,
+    "logs": 2
+   },
+   "gives": {
+    "egg": 2
+   },
+   "blurb": "A small coop behind the house. Two fresh eggs every morning."
+  },
+  {
+   "id": "workbench",
+   "name": "Workbench",
+   "level": 2,
+   "price": 100,
+   "needs": {
+    "plank": 4,
+    "nails": 2
+   },
+   "gives": {
+    "nails": 1
+   },
+   "blurb": "A sturdy bench by the wall. Leaves a few nails each morning."
+  },
+  {
+   "id": "cellar",
+   "name": "Cool Cellar",
+   "level": 2,
+   "price": 120,
+   "needs": {
+    "stone": 6,
+    "plank": 4
+   },
+   "gives": {
+    "ale": 1
+   },
+   "blurb": "A stone cellar that keeps a barrel of ale ready."
+  },
+  {
+   "id": "trophy",
+   "name": "Trophy Hall",
+   "level": 3,
+   "price": 300,
+   "needs": {
+    "plank": 8,
+    "stone": 8
+   },
+   "income": 10,
+   "blurb": "A hall for your trophies. Visitors leave 10 gold in tips every morning."
+  },
+  {
+   "id": "watchtower",
+   "name": "Watch Tower",
+   "level": 4,
+   "price": 500,
+   "needs": {
+    "stone": 12,
+    "plank": 8
+   },
+   "income": 15,
+   "guard": true,
+   "blurb": "A tower that keeps trouble away. Clears damage each dawn and earns 15 gold in tolls."
+  }
+ ],
+ "upgradeNote": "v0.26.5: Construction levels no longer block a build. They unlock upgrades: add-ons that make a finished building better."
+}

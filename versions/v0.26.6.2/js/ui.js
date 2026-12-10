@@ -1,0 +1,2479 @@
+// DOM interface: title, crest creator, HUD, dialog, and sheet panels.
+// The Phaser scene only draws the world; anything with text lives here.
+import * as G from './state.js';
+import { crestSVG, ICONS } from './crest.js';
+import * as C from './controls.js';
+import { runCommand } from './terminal.js';
+import { VERSION, VERSION_NAME, ARCHIVE, VERSIONS_URL } from './version.js';
+import { weaponIconURL } from './textures.js';
+import { itemIcon } from './itemart.js';
+import * as Music from './music.js';
+import * as Maps from './maps.js';
+import * as QC from './quest-compass.js';
+import * as V from './viewport.js';
+import { frame as v6frame } from '../sprite-studio/versions/v9/engine.js';
+import { initPress, wireTabs, dialogOpen, dialogClose } from './royal.js';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = (k, cls = '') => `<svg viewBox="0 0 100 100" class="${cls}" aria-hidden="true">${ICONS[k] || ''}</svg>`;
+const fill = t => String(t).replace(/\{house\}/g, G.S?.house || '').replace(/\{charge\}/g, (chargeName() || '').toLowerCase());
+const chargeName = () => G.D?.crest.charges.find(c => c.id === G.S?.crest.charge)?.name;
+
+export const UI = {
+  openRescue: id => openRescue(id),
+  openMansion: () => openMansion(),
+  joy: { x: 0, y: 0 },
+  onAction: null,
+  cast: null,   // set by the world: cast(id) -> lines
+  handlers: {},
+  busy() { return !$('dialog').hidden || !$('sheet').hidden || !$('wheel').hidden; },
+};
+
+// ---------- title ----------
+export function showTitle(save, h) {
+  UI.handlers = { ...UI.handlers, ...h };
+  $('title').hidden = false; $('creator').hidden = true; $('hud').hidden = true;
+  const demo = { shape: 'heater', division: 'per-bend', c1: '#b3262d', c2: '#1d1d22', charge: 'star', marks: [] };
+  $('titleCrest').innerHTML = crestSVG(save ? save.crest : demo, { size: 128 });
+  $('titleButtons').innerHTML =
+    (save ? `<button class="primary" id="tContinue">Continue House ${esc(save.house)}<small class="stamp">${esc(G.saveStamp(save))}</small></button>` : '') +
+    `<button class="${save ? 'ghost' : 'primary'}" id="tNew">Found a new house</button>` +
+    `<button class="ghost" id="tImport">Load a save file</button>` +
+    `<p class="note">Single-player slice. Your save stays in this browser, and you can export it as a packet file any time.</p>` +
+    `<p class="note version-note">${ARCHIVE ? 'Archived ' : ''}${esc(VERSION)} · ${esc(VERSION_NAME)} · <a href="${VERSIONS_URL}">All versions</a></p>`;
+  if (save) $('tContinue').onclick = () => h.onContinue(save);
+  $('tNew').onclick = () => { if (!save || confirmInline($('tNew'), 'Start over? Tap again.')) showCreator(h.onNew); };
+  $('tImport').onclick = () => $('importFile').click();
+  $('importFile').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { h.onContinue(await G.parseImport(await f.text())); } catch (err) { $('tImport').textContent = err.message; }
+  };
+}
+// A save arrived by link or code: offer it first on the title screen.
+export function offerShared(state, h, hasLocal) {
+  const b = document.createElement('button');
+  b.className = 'primary'; b.id = 'tShared';
+  b.textContent = `Load House ${state.house}, ${G.saveStamp(state)}, from the link`;
+  b.onclick = () => {
+    if (hasLocal && !confirmInline(b, 'This replaces the save on this device. Tap again.')) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    h.onLoad(state);
+  };
+  $('titleButtons').prepend(b);
+}
+function confirmInline(btn, msg) {
+  if (btn.dataset.armed) return true;
+  btn.dataset.armed = 1; btn.textContent = msg; return false;
+}
+
+// ---------- crest creator ----------
+export function showCreator(onDone) {
+  const C = G.D.crest;
+  $('title').hidden = true; $('creator').hidden = false;
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const crest = { shape: 'heater', division: 'per-pale', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
+  const chips = (el, arr, key) => {
+    $(el).innerHTML = arr.map(v => `<button type="button" data-v="${v}" aria-pressed="${crest[key] === v}">${v.replace('-', ' ')}</button>`).join('');
+    $(el).onclick = e => { const b = e.target.closest('button'); if (b) { crest[key] = b.dataset.v; render(); } };
+  };
+  const swatch = (el, key) => {
+    $(el).innerHTML = C.tinctures.map(t => `<button type="button" data-v="${t.hex}" title="${t.name}" aria-label="${t.name}" style="background:${t.hex}" aria-pressed="${crest[key] === t.hex}"></button>`).join('');
+    $(el).onclick = e => { const b = e.target.closest('button'); if (b) { crest[key] = b.dataset.v; render(); } };
+  };
+  function render() {
+    chips('optShape', C.shapes, 'shape'); chips('optDivision', C.divisions, 'division');
+    swatch('optC1', 'c1'); swatch('optC2', 'c2');
+    $('optCharge').innerHTML = C.charges.map(c => `<button type="button" data-v="${c.id}" title="${c.name}" aria-label="${c.name}" aria-pressed="${crest.charge === c.id}">${icon(c.id)}</button>`).join('');
+    $('optCharge').onclick = e => { const b = e.target.closest('button'); if (b) { crest.charge = b.dataset.v; render(); } };
+    $('crestPreview').innerHTML = crestSVG(crest, { size: 240, title: 'Your crest' });
+    const t = h => C.tinctures.find(x => x.hex === h)?.name || '';
+    const ch = C.charges.find(c => c.id === crest.charge).name;
+    $('crestBlazon').textContent = crest.division === 'plain'
+      ? `${t(crest.c1)}, a ${ch.toLowerCase()}.`
+      : `${t(crest.c1)} and ${t(crest.c2).toLowerCase()}, ${crest.division.replace('-', ' ')}, a ${ch.toLowerCase()}.`;
+  }
+  $('btnRandom').onclick = () => {
+    crest.shape = pick(C.shapes); crest.division = pick(C.divisions); crest.charge = pick(C.charges).id;
+    crest.c1 = pick(C.tinctures).hex; do { crest.c2 = pick(C.tinctures).hex; } while (crest.c2 === crest.c1);
+    render();
+  };
+  $('creatorForm').onsubmit = e => {
+    e.preventDefault();
+    const house = $('fHouse').value.trim() || 'Nameless', hero = $('fHero').value.trim() || 'Wanderer';
+    $('creator').hidden = true;
+    onDone(house, hero, { ...crest }, $('fOrigin').value);
+  };
+  render();
+}
+
+// ---------- HUD ----------
+let lumenTimer = 0;
+export function startHud() {
+  $('title').hidden = true; $('creator').hidden = true; $('hud').hidden = false;
+  const touch = document.body.classList.contains('mobile') || matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+  document.body.classList.toggle('touch', touch);
+  if (!$('keyhint')) {
+    const k = document.createElement('div'); k.id = 'keyhint'; k.className = 'keyhint';
+    $('hud').appendChild(k);
+  }
+  refreshHint();
+  initPress(); $('toasts').setAttribute('role', 'status');
+  $('btnMenu').onclick = () => { if (matchMedia('(max-width:640px)').matches) toggleQuick(); else openMenu('skills'); };
+  document.addEventListener('pointerdown', e => { if (!$('quickMenu').hidden && !e.target.closest('#quickMenu,#btnMenu')) closeQuick(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('quickMenu').hidden) { closeQuick(); $('btnMenu').focus(); } });
+  $('btnSave').onclick = () => openMenu('save');
+  $('btnTerm').onclick = () => openMenu('terminal');
+  $('btnPhone').onclick = () => openMenu('phone');
+  $('btnBoat').onclick = () => UI.handlers.onBoat && UI.handlers.onBoat();
+  $('sheetSave').onclick = () => openMenu('save');
+  $('hudCrest').onclick = () => openMenu('crest');
+  document.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => openMenu(b.dataset.tab); });
+  $('btnAction').onclick = () => UI.onAction && UI.onAction();
+  $('btnCast').onclick = () => UI.onCast && UI.onCast();
+  $('btnWeapon').onclick = () => openWheel();
+  document.querySelectorAll('[data-qi]').forEach(b => { b.onclick = () => openMenu(b.dataset.qi); });   // v0.12.7: backpack, weapons, magic
+  $('btnRide').onclick = () => (UI.onHorse || UI.onRide)();
+  $('btnMap').onclick = () => openMenu('map');
+  $('btnQuestCompass').onclick = () => openQuestCompass(); refreshCompassButton();
+  $('questCompassGuide').onclick = () => openQuestCompass();
+  { const r = $('compassRibbon'); r.onclick = () => openQuestCompass(); r.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openQuestCompass(); } }; }
+  wireLocateButton(); { const tt = $('questTrack'); if (tt) tt.addEventListener('click', e => { const b = e.target.closest('[data-locate]'); if (b) { e.stopPropagation(); locate(b.dataset.locate); } }); }
+  $('btnVehicle').onclick = () => { if (G.vehRiding()) { toast(G.vehDismount().msg, 'good'); refreshHud(); } else openMenu('vehicle'); };
+  $('btnDog').onclick = () => UI.onDog && UI.onDog(); $('btnCat').onclick = () => UI.onCat && UI.onCat(); $('btnEagle').onclick = () => UI.onEagle && UI.onEagle();
+  if (!window.__spellTimer) window.__spellTimer = setInterval(() => { if (G.S && !$('hud').hidden) { refreshSpellBar(); refreshCastBtn(); } }, 300);
+  G.on(t => { if (t === 'spell' || t === 'load') refreshSpellBar(); });
+  $('sheetClose').onclick = closeSheet;
+  $('sheet').onclick = e => { if (e.target.id === 'sheet') closeSheet(); };
+  $('dialog').onclick = () => advanceDialog();
+  setupJoystick(); wireMusicPad(); Music.arm();
+  refreshHud();
+}
+export function refreshHud() {
+  const S = G.S; if (!S) return;
+  $('hudCrest').innerHTML = crestSVG(S.crest, { size: 44 });
+  $('hudHouse').textContent = 'House ' + S.house;
+  $('hpBar').style.width = (100 * S.hp / S.maxHp) + '%';
+  $('hpText').textContent = `${Math.ceil(S.hp)} / ${S.maxHp}`;
+  $('hudGold').textContent = S.gold + ' gold';
+  $('btnTerm').hidden = $('btnPhone').hidden = !G.hasJumpDrive();   // the JumpDrive wakes both
+  refreshWeaponIcon();
+  refreshLocateButton();
+  if (!$('btnAction').dataset.styled || $('btnAction').dataset.styled !== actionStyle()) { $('btnAction').dataset.styled = actionStyle(); applyActionStyle(); }
+  { const vb = $('btnVehicle'); if (vb) { vb.hidden = !(G.S.prefs?.vehicleButton && G.vehOwned().length); vb.classList.toggle('on', G.vehRiding()); } }
+  { const r = $('btnRide'); if (r) { r.hidden = false; r.classList.toggle('on', !!G.S.mounts?.riding); r.setAttribute('aria-pressed', !!G.S.mounts?.riding); }
+    for (const [k, id] of [['dog', 'btnDog'], ['cat', 'btnCat'], ['eagle', 'btnEagle']]) { const d = $(id); if (d) { d.hidden = G.S.pets?.buttons?.[k] === false || (k !== 'dog' && !G.S.pets?.buttons?.[k]); d.classList.toggle('on', !!G.petOutId(k)); } } }
+  refreshClock();
+  refreshMana();
+  refreshQuest();
+}
+// v0.12.8: quick spell buttons. Tap to cast; the dark fill shows the cooldown and the small number is the mana cost.
+export function refreshSpellBar() {
+  const bar = $('spellBar'), S = G.S; if (!bar || !S) return;
+  const sp = G.spellSlots(), any = S.magic.known.length > 0; bar.hidden = !any; if (!any) { bar.innerHTML = ''; bar.dataset.sig = ''; return; }
+  const sc = Object.fromEntries(G.D.magic.schools.map(s => [s.id, s.color])), now = Date.now(), btns = !!S.prefs.spellButtons, sig = (btns ? sp.map(x => x ? x.id : '-').join(',') : 'wheel') + G.D.controls.actions.length;
+  if (bar.dataset.sig !== sig) {
+    bar.dataset.sig = sig;
+    bar.innerHTML = (btns ? sp : []).map((x, i) => x ? `<button class="sb" data-slot="${i}" style="--c:${sc[x.school] || '#fff'}" aria-label="Cast ${esc(x.name)} (key ${i + 1})" title="${esc(x.name)} (${i + 1})"><b>${esc(x.name.split(' ').filter(w => !/^(of|the|a)$/i.test(w)).map(w => w[0]).slice(0, 2).join('').toUpperCase())}</b><small>${x.mana}</small><i class="cd"></i></button>` : '').join('') + `<button class="sb wheelb" data-wheel aria-label="Magic wheel (${esc(C.keyLabel(S.controls.keys.spellwheel) || 'U')})" title="Magic wheel"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.200" fill="currentColor"/><path d="M12 3.500v4M12 16.500v4M3.500 12h4M16.500 12h4" stroke="currentColor" stroke-width="2"/></svg></button>`;
+    bar.onclick = e => { if (e.target.closest('[data-wheel]')) return openSpellWheel(); const b = e.target.closest('[data-slot]'); if (b && UI.onCastSlot) UI.onCastSlot(+b.dataset.slot); };
+    bar.onpointerdown = e => e.stopPropagation();
+  }
+  if (S.prefs.spellButtons) bar.querySelectorAll('.sb[data-slot]').forEach(b => { const x = sp[+b.dataset.slot], left = Math.max(0, (S.magic.cooldownUntil[x.id] || 0) - now), pct = left ? Math.min(100, 100 * left / (x.cooldown * 1000)) : 0;
+    b.querySelector('.cd').style.height = pct + '%'; b.classList.toggle('low', S.mana < x.mana); });
+}
+export function refreshMana() {
+  refreshSpellBar();
+  const b = $('btnCast'), S = G.S; if (!b || !S) return;
+  b.hidden = !S.magic.known.length || !S.flags.jumpDrive;
+  $('manaTxt').textContent = Math.floor(S.mana);
+  refreshCastBtn();
+}
+// v0.12.9: the cast button shows your Z spell. Red magic is fire (the default), white is a light sparkle, black is a diamond;
+// a few spells get their own icon. For a moment after any cast it shows the spell you used, pulses, and fills dark while it cools down.
+const CAST_ICONS = {
+  fire: ['#ffb36a', '<path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z" fill="currentColor"/>'],
+  spark: ['#fff6cf', '<path d="M12 2l2.200 7.800L22 12l-7.800 2.200L12 22l-2.200-7.800L2 12l7.800-2.200z" fill="currentColor"/><circle cx="19" cy="5" r="1.600" fill="currentColor"/>'],
+  diamond: ['#b48be0', '<path d="M12 2l8 10-8 10-8-10z" fill="#1c1228" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><path d="M12 6l4 6-4 6-4-6z" fill="currentColor" opacity=".55"/>'],
+  ice: ['#bfe9ff', '<path d="M12 2v20M3.300 7l17.400 10M3.300 17L20.700 7" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/>'],
+  water: ['#6ab8ff', '<path d="M12 2c4 5 7 8.500 7 12a7 7 0 0 1-14 0c0-3.500 3-7 7-12z" fill="currentColor"/>'],
+  bolt: ['#ffe46a', '<path d="M14 2L5 13.500h6L9 22l10-12.500h-6z" fill="currentColor"/>'],
+  steel: ['#cfd6de', '<path d="M12 2l3 3v10l-3 3-3-3V5z M9 18h6v2H9z" fill="currentColor"/>'],
+  heal: ['#8be08b', '<path d="M9.500 3h5v6.500H21v5h-6.500V21h-5v-6.500H3v-5h6.500z" fill="currentColor"/>'],
+  tech: ['#6ad0e8', '<rect x="5" y="5" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M9 9h6v6H9zM2 9h3M2 15h3M19 9h3M19 15h3" stroke="currentColor" stroke-width="2"/>'],
+};
+function castIconKind(sp) {
+  if (!sp) return 'fire';
+  if (sp.heal) return 'heal'; if (sp.id === 'red.iceshot') return 'ice'; if (sp.barrier) return 'water'; if (sp.zap) return 'bolt'; if (sp.steel) return 'steel';
+  return { white: 'spark', black: 'diamond', tech: 'tech' }[sp.school] || 'fire';
+}
+const castSeen = {}; let castFlash = { id: null, until: 0 };
+function refreshCastBtn() {
+  const b = $('btnCast'), S = G.S; if (!b || !S || b.hidden) return;
+  const now = Date.now(), cu = S.magic.cooldownUntil;
+  for (const id of Object.keys(cu)) { if ((cu[id] || 0) > (castSeen[id] || 0) && cu[id] > now) { if (castSeen[id] !== undefined) { castFlash = { id, until: now + 1300 }; b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); } } castSeen[id] = cu[id] || 0; }
+  const act = G.spell(S.magic.known.includes(S.magic.active) ? S.magic.active : S.magic.known[0]), shown = castFlash.until > now ? G.spell(castFlash.id) : act;
+  const kind = castIconKind(shown), sig = kind + (shown ? shown.id : '');
+  if (b.dataset.sig !== sig) {
+    b.dataset.sig = sig; const [col, svg] = CAST_ICONS[kind]; b.style.setProperty('--ic', col);
+    b.querySelector('svg').outerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${svg}</svg>`;
+    b.setAttribute('aria-label', `Cast ${shown ? shown.name : 'spell'}`);
+  }
+  const x = act, left = x ? Math.max(0, (cu[x.id] || 0) - now) : 0;
+  b.style.setProperty('--cd', (left && x ? Math.min(100, 100 * left / (x.cooldown * 1000)) : 0) + '%');
+  b.classList.toggle('low', !!x && S.mana < x.mana);
+}
+export function refreshMusicPad() {
+  if (!G.S) return; const m = G.S.music, on = m.on && G.S.audio.soundtrack !== false, l = G.S.familiar.lamp, t = Music.current();
+  const pl = $('mpPlay'); if (!pl) return;
+  pl.innerHTML = on ? '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.500l13 7.500-13 7.500z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+  pl.classList.toggle('off', !on); $('mpLamp').classList.toggle('on', l?.on !== false);
+  $('mpName').textContent = t ? t.name : ''; $('musicPad').title = t ? `Now playing: ${t.name} (${t.mood})` : '';
+}
+export function wireMusicPad() {
+  const q = id => $(id); if (!q('mpPlay')) return;
+  q('mpPlay').onclick = () => Music.toggle(); q('mpNext').onclick = () => Music.next(); q('mpPrev').onclick = () => Music.prev();
+  q('mpLamp').onclick = () => { const on = G.lampToggle(); toast(on ? 'Lumen: light on' : 'Lumen: light off'); refreshMusicPad(); };
+  for (const b of document.querySelectorAll('.mp-btn')) b.addEventListener('pointerdown', e => e.stopPropagation());
+  G.on(t => { if (t === 'music' || t === 'inv' || t === 'load' || t === 'addon-settings') refreshMusicPad(); });
+  refreshMusicPad();
+}
+export function refreshClock() { $('hudClock').innerHTML = `<span class="d">Day ${G.S.time.day}</span>${G.clock()}`; }
+export function refreshQuest() {
+  const el = $('questTrackText'); if (!el || !G.S) return;
+  const live = G.D.quests.quests.filter(q => G.S.quests[q.id] && !G.S.quests[q.id].done), list = !!G.S.prefs?.questList, pin = id => locatePin(id);
+  const active = list ? null : live[0];
+  // v0.15.4: open rescue jobs show here too
+  const jobItems = Object.entries(G.S.rescues || {}).filter(([, st]) => st.state === 'active').map(([id]) => {
+    const r = G.rescueDef(id), left = G.captorsLeft(id);
+    return { id: 'rescue:' + id, title: r.title, text: left ? `${left} captor${left > 1 ? 's' : ''} left to deal with` : `The way is clear. Free ${G.npcInfo(r.hostage).name.split(' ')[0]}.` };
+  });
+  const jobs = jobItems.map(j => `<b>${esc(j.title)}${pin(j.id)}</b>${esc(j.text)}`);
+  el.hidden = !live.length && !jobItems.length;
+  let html;
+  if (list) {   // v0.26.2: numbered list, quest names always visible (Settings > Navigation)
+    const items = [...live.map(q => ({ id: 'quest:' + q.id, title: q.title, text: q.steps[G.S.quests[q.id].step]?.text || 'Objective needs review' })), ...jobItems];
+    html = `<ol class="qlist">${items.map((it, i) => `<li><span class="qn">${i + 1}.</span><span class="qb"><b>${esc(it.title)}</b>${esc(it.text)}</span>${pin(it.id)}</li>`).join('')}</ol>`;
+  } else html = (active ? `<b>${esc(active.title)}${pin('quest:' + active.id)}</b>${esc(active.steps[G.S.quests[active.id].step]?.text || 'Objective needs review')}` : '') + jobs.join('');
+  if(el.innerHTML!==html)el.innerHTML=html;
+  refreshCompassGuide();
+}
+let lastAction = null, actionBtn = null;
+// v0.26.4: the action button can show a hand (interact) or a sword (melee: with nothing to use it swings your weapon). Settings > Controls.
+const ACT_ICON = { hand: '<path d="M8 12V5.500a1.500 1.500 0 0 1 3 0V11m0-1V4a1.500 1.500 0 0 1 3 0v6m0-4a1.500 1.500 0 0 1 3 0v6m0-3a1.500 1.500 0 0 1 3 0v6c0 4-2.500 7-6.500 7H12c-2.500 0-4-1.300-5.500-3.500L3.500 14.500a1.500 1.500 0 0 1 2.400-1.800L8 15" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>',
+  sword: '<path d="M14.500 3.500h6v6L10 20l-2-2zM7 15l-3.500 3.500 2 2L9 17M5 20l-2 2" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>' };
+export const actionStyle = () => G.S?.prefs?.actionStyle || 'default';
+export function applyActionStyle() {
+  const b = $('btnAction'); if (!b) return; const st = actionStyle();
+  let svg = b.querySelector('svg');
+  if (svg && b.dataset.sparkle == null) b.dataset.sparkle = svg.innerHTML;   // phone page: remember the sparkle
+  if (st === 'default') { if (svg && b.dataset.sparkle) svg.innerHTML = b.dataset.sparkle; else if (svg) svg.remove(); }
+  else { if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); b.insertBefore(svg, b.firstChild); } svg.innerHTML = ACT_ICON[st]; }
+  b.classList.toggle('act-has-icon', st !== 'default'); b.classList.toggle('act-sword', st === 'sword');
+  lastAction = undefined; setAction(lastLabel);
+}
+let lastLabel = null;
+export function setAction(label) {   // v0.23.5.6: the target scan calls this every 80 ms, so only touch the page when the label changes (no needless layout near doors and signs)
+  const l = label || null, sw = actionStyle() === 'sword'; if (l === lastAction && actionBtn) return; lastAction = l; lastLabel = l;
+  const b = actionBtn = $('btnAction');
+  b.disabled = !l && !sw; (b.querySelector('.lbl') || b).textContent = l || (sw ? 'Strike' : 'Act');
+}
+export function toast(msg, kind = '') {
+  const t = document.createElement('div');
+  t.className = 'toast ' + kind; t.textContent = msg;
+  $('toasts').appendChild(t);
+  while ($('toasts').children.length > 4) $('toasts').firstChild.remove();
+  setTimeout(() => t.remove(), kind.includes('big') ? 4200 : 2400);
+}
+// v0.21.1: follower and companion chatter appears like movie subtitles: black box, bright text, short, gone in a few seconds.
+// v0.21.2: the text colour and font are the player's choice (Settings > Subtitles); Lumen and the Salt-Knight are companions.
+// v0.21.3: ten Google Fonts (Inter first and the default); the same list also sets the menu text font. The Terminal keeps its own mono font.
+let subFontsLoaded = false;
+export function loadSubFonts() {   // the ten Google Fonts, fetched only when someone picks one or opens the settings
+  if (subFontsLoaded || typeof document === 'undefined') return; subFontsLoaded = true;
+  const fams = (G.SUBS().fonts || []).filter(f => f.google).map(f => 'family=' + f.google).join('&'); if (!fams) return;
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?${fams}&display=swap`; document.head.appendChild(l);
+}
+export function applyUiFont() {   // v0.21.3: menu and screen text font (Inter unless the player picked another); Cinzel headings and the Terminal stay as they are
+  if (typeof document === 'undefined' || !G.S) return; const f = G.uiFont(); if (f.google) loadSubFonts();
+  document.documentElement.style.setProperty('--ui-ff', `'${f.family}', Inter, system-ui, sans-serif`);
+}
+G.on(t => { if (t === 'subs' || t === 'load') { applyUiFont(); const b = $('subs'); if (b && G.S) styleSubs(b); } });
+function styleSubs(box) {
+  const f = G.subFont('follower'), c = G.subFont('companion'); if (f.google || c.google) loadSubFonts();
+  box.style.setProperty('--sub-sz', G.subSize()); box.classList.toggle('top', G.subPlace() === 'top');
+  box.style.setProperty('--sub-fc', G.subColor('follower')); box.style.setProperty('--sub-cc', G.subColor('companion'));
+  box.style.setProperty('--sub-ff', `'${f.family}', Inter, sans-serif`); box.style.setProperty('--sub-fs', f.scale || 1);
+  box.style.setProperty('--sub-cf', `'${c.family}', Inter, sans-serif`); box.style.setProperty('--sub-cs', c.scale || 1);
+}
+export function subtitle(name, text, opts = {}) {
+  const box = $('subs'); if (!box || !text) return;
+  styleSubs(box);
+  const el = document.createElement('div'); el.className = 'sub' + (opts.kind === 'companion' ? ' companion' : '');
+  if (name) { const b = document.createElement('b'); b.textContent = name + ': '; el.appendChild(b); }
+  el.appendChild(document.createTextNode(text)); box.appendChild(el);
+  while (box.children.length > 2) box.firstChild.remove();
+  const ms = Math.round(Math.min(8000, Math.max(3200, 2400 + text.length * 45, opts.ms || 0)) * G.subTime());   // v0.21.5: short, normal or long
+  setTimeout(() => el.classList.add('out'), ms - 450); setTimeout(() => el.remove(), ms);
+}
+export function lumen(msg, ms = 5200, force = false) {
+  if (!force && G.S?.companions && (G.S.companions.lumen?.talk || 'often') !== 'often') return;   // v0.14.5: Companions > Lumen > chatter
+  subtitle('Lumen', msg, { kind: 'companion', ms });   // v0.21.2: Lumen speaks in the same subtitle format, in his own light yellow
+}
+
+function setupJoystick() {
+  const joy = $('joy'), knob = joy.querySelector('.knob'), zone = $('touchzone');
+  let id = null;
+  const move = e => {
+    const r = joy.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    let dx = e.clientX - cx, dy = e.clientY - cy; const max = r.width / 2 - 10, d = Math.hypot(dx, dy);
+    if (d > max) { dx *= max / d; dy *= max / d; }
+    knob.style.transform = `translate(${dx}px,${dy}px)`;
+    UI.joy.x = dx / max; UI.joy.y = dy / max;
+  };
+  const end = e => {
+    if (e && e.pointerId !== id) return;
+    id = null; knob.style.transform = ''; UI.joy.x = UI.joy.y = 0;
+    joy.classList.remove('live'); joy.style.left = joy.style.top = joy.style.bottom = '';
+  };
+  const down = (e, floating) => {
+    if (id !== null) return;
+    id = e.pointerId; e.currentTarget.setPointerCapture(id); joy.classList.add('live');
+    if (floating) { // centre the stick where the thumb landed
+      const w = joy.offsetWidth, clamp = (v, max) => Math.max(w / 2 + 6, Math.min(max - w / 2 - 6, v)) - w / 2;
+      joy.style.left = clamp(e.clientX, innerWidth) + 'px';
+      joy.style.top = clamp(e.clientY, innerHeight) + 'px';
+      joy.style.bottom = 'auto';
+    }
+    move(e);
+  };
+  for (const [el, floating] of [[joy, false], [zone, true]]) {
+    if (!el) continue;
+    el.onpointerdown = e => down(e, floating);
+    el.onpointermove = e => { if (e.pointerId === id) move(e); };
+    el.onpointerup = el.onpointercancel = end;
+  }
+}
+
+// ---------- dialog ----------
+let dlg = null;
+export function dialog(lines, onDone) {
+  dlg = { lines: lines.map(([n, t]) => [fill(n), fill(t)]), i: 0, onDone };
+  $('dialog').hidden = false; showLine();
+}
+function showLine() {
+  const [n, t] = dlg.lines[dlg.i];
+  $('dlgName').textContent = n; $('dlgName').hidden = !n;
+  $('dlgText').textContent = t;
+}
+// v0.16.1: a dialog line with a Yes and a No (Nissa's promise, her tips)
+export function ask(name, text, onYes, onNo, yes = 'Yes', no = 'Not yet') {
+  dlg = { lines: [[fill(name), fill(text)]], i: 0, choice: true };
+  const d = $('dialog'); d.hidden = false; showLine();
+  let box = $('dlgChoices'); if (!box) { box = document.createElement('div'); box.id = 'dlgChoices'; box.className = 'dlg-choices'; d.appendChild(box); }
+  box.hidden = false; box.innerHTML = `<button class="primary" data-y="1">${esc(yes)}</button><button class="ghost" data-y="0">${esc(no)}</button>`;
+  d.querySelector('.dlg-next').hidden = true;
+  box.onclick = e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); dlg = null; d.hidden = true; box.hidden = true; d.querySelector('.dlg-next').hidden = false; (b.dataset.y === '1' ? onYes : onNo)?.(); };
+}
+// A dialog line with several buttons (Nissa's dream). options: [{ id, label }]; onPick gets the id
+export function choose(name, text, options, onPick) {
+  dlg = { lines: [[fill(name), fill(text)]], i: 0, choice: true };
+  const d = $('dialog'); d.hidden = false; showLine();
+  let box = $('dlgChoices'); if (!box) { box = document.createElement('div'); box.id = 'dlgChoices'; box.className = 'dlg-choices'; d.appendChild(box); }
+  box.hidden = false; box.innerHTML = options.map((o, i) => `<button class="${i === 0 ? 'primary' : 'ghost'}" data-pick="${esc(o.id)}">${esc(o.label)}</button>`).join('');
+  d.querySelector('.dlg-next').hidden = true;
+  box.onclick = e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); dlg = null; d.hidden = true; box.hidden = true; d.querySelector('.dlg-next').hidden = false; onPick(b.dataset.pick); };
+}
+export function advanceDialog() {
+  if (!dlg || dlg.choice) return;
+  dlg.i++;
+  if (dlg.i >= dlg.lines.length) { const d = dlg; dlg = null; $('dialog').hidden = true; d.onDone && d.onDone(); }
+  else showLine();
+}
+
+// v0.21.5: the visible height (it shrinks when a phone keyboard opens) so the Terminal never runs off the bottom
+const setVvh = () => document.documentElement.style.setProperty('--vvh', Math.round((window.visualViewport ? visualViewport.height : innerHeight)) + 'px');
+if (typeof window !== 'undefined') { setVvh(); addEventListener('resize', setVvh); if (window.visualViewport) visualViewport.addEventListener('resize', setVvh); }
+
+// ---------- sheets ----------
+let sheet = null;
+function openSheet(title, tabs, active, groups) {
+  const wasOpen = !!sheet;
+  sheet = { title, tabs, active: active || tabs[0].id, groups: groups || null, last: {} };
+  $('sheet').hidden = false; renderSheet();
+  if (!wasOpen) dialogOpen($('sheet'), document.querySelector('.sheet-card'), $('sheetTitle'), $('tab-' + sheet.active) || $('sheetClose'));
+}
+export function closeSheet() { closeWheel(); const was = !!sheet; sheet = null; $('sheet').hidden = true; if (was) dialogClose(); }
+export function renderSheet() {
+  if (!sheet) return;
+  const body = $('sheetBody'), keep = sheet.shown === sheet.active ? body.scrollTop : 0;   // same tab: keep your place
+  const tabFocus = $('sheetTabs').contains(document.activeElement), groupFocus = $('sheetGroups').contains(document.activeElement) ? document.activeElement.dataset.t : '';
+  // if a button in the body had focus, find it again after the re-render so keyboard users keep their place
+  const ae = document.activeElement, bodyKey = ae && body.contains(ae) && ae !== body ? [...ae.attributes].find(a => a.name.startsWith('data-')) : null;
+  $('sheetTitle').textContent = sheet.title;
+  // The main menu has two levels: a few groups, then the pages inside the open group. Nothing scrolls sideways.
+  const grp = sheet.groups && sheet.groups.find(g => g.pages.includes(sheet.active));
+  const vis = grp ? sheet.tabs.filter(t => grp.pages.includes(t.id)) : sheet.tabs;
+  $('sheetSave').hidden = $('sheetSaved').hidden = !sheet.groups;
+  if (sheet.groups) $('sheetSaved').textContent = G.savedAgo();
+  $('sheetGroups').hidden = !sheet.groups;
+  $('sheetTabs').classList.toggle('wrap', !!sheet.groups);
+  const activate = (id, focus) => { sheet.active = id; renderSheet(); if (focus) $('tab-' + id)?.focus(); };
+  if (sheet.groups) {
+    const gs = sheet.groups.filter(g => g.pages.some(p => sheet.tabs.some(t => t.id === p)));
+    $('sheetGroups').innerHTML = gs.map(g => `<button role="tab" data-t="g:${g.id}" aria-selected="${g === grp}">${g.label}</button>`).join('');
+    $('sheetGroups').onclick = e => { const b = e.target.closest('button'); if (b) pickGroup(b.dataset.t); };
+    const pickGroup = (gid, focus) => { const g = gs.find(x => 'g:' + x.id === gid); if (!g) return; if (grp) sheet.last[grp.id] = sheet.active; const ids = g.pages.filter(p => sheet.tabs.some(t => t.id === p)); activate(sheet.last[g.id] && ids.includes(sheet.last[g.id]) ? sheet.last[g.id] : ids[0], false); if (focus) $('tab-' + gid)?.focus(); };
+    wireTabs($('sheetGroups'), body, 'g:' + (grp ? grp.id : ''), pickGroup);
+  }
+  $('sheetTabs').innerHTML = vis.length > 1
+    ? vis.map(t => `<button role="tab" data-t="${t.id}" aria-selected="${t.id === sheet.active}">${t.tab || t.label}</button>`).join('') : '';
+  $('sheetTabs').onclick = e => { const b = e.target.closest('button'); if (b) activate(b.dataset.t); };
+  wireTabs($('sheetTabs'), body, sheet.active, activate);
+  const tab = sheet.tabs.find(t => t.id === sheet.active);
+  body.onchange = null;
+  body.innerHTML = tab.render();
+  tab.bind && tab.bind(body);
+  body.scrollTop = keep; sheet.shown = sheet.active;
+  const card = document.querySelector('.sheet-card'); card.classList.toggle('term-on', sheet.active === 'terminal'); card.classList.toggle('term-full', sheet.active === 'terminal' && termFull);
+  if (groupFocus) $('tab-g:' + (grp ? grp.id : ''))?.focus({ preventScroll: true });
+  else if (tabFocus) $('tab-' + sheet.active)?.focus({ preventScroll: true });
+  else if (bodyKey) (body.querySelector(`[${bodyKey.name}="${CSS.escape(bodyKey.value)}"]`) || body).focus({ preventScroll: true });
+}
+G.on(t => { if (['rescue','load','quest-step','quest-done','race','discover'].includes(t)) { if (G.S) refreshQuest(); if (sheet?.active === 'questCompass') renderSheet(); } });
+G.on(type => { if (sheet && !['terminal', 'controls'].includes(sheet.active) && ['gold', 'inv', 'xp', 'brewed', 'deed', 'crest-award', 'contract', 'manager', 'land', 'guild', 'followers'].includes(type)) renderSheet(); if (G.S) refreshHud(); });
+
+// ---------- menu ----------
+
+// The Boat button: only while you stand by water (or sail). On phones it also joins the quick menu.
+let boatBtn = { on: false, sailing: false };
+export function showBoatButton(on, sailing) {
+  if (boatBtn.on === on && boatBtn.sailing === sailing) return;
+  boatBtn = { on, sailing }; const b = $('btnBoat'); if (!b) return;
+  b.hidden = !on; b.setAttribute('aria-label', sailing ? 'Land the boat' : 'Boat'); b.classList.toggle('sailing', !!sailing);
+}
+// Phone quick menu: the Menu button drops a short list of the places you use most (the full menu is the last row).
+const quickItems = () => {
+  const jd = G.hasJumpDrive();
+  return [boatBtn.on && ['boat', boatBtn.sailing ? 'Land the boat' : 'Boat'], ['bag', 'Bag'], ['skills', 'Skills'], ['quests', 'Quests'], G.compassOn() && ['questCompass', 'Quest Compass'], G.followersOn() && ['followers', 'Followers'], ['music', 'Music'], ['lamp', 'Lamp'],
+    jd && ['phone', 'Phone'], jd && ['terminal', 'Terminal'], ['save', 'Save and Load'], ['settings', 'Settings']].filter(Boolean);
+};
+function closeQuick() { const q = $('quickMenu'); q.hidden = true; $('btnMenu').setAttribute('aria-expanded', 'false'); }
+function toggleQuick() {
+  const q = $('quickMenu');
+  if (!q.hidden) return closeQuick();
+  q.innerHTML = quickItems().map(([id, t]) => `<button role="menuitem" data-q="${id}">${t}</button>`).join('') + '<button role="menuitem" data-q="all" class="all">All menus</button>';
+  q.onclick = e => { const b = e.target.closest('[data-q]'); if (!b) return; closeQuick(); if (b.dataset.q === 'boat') return UI.handlers.onBoat && UI.handlers.onBoat(); openMenu(b.dataset.q === 'all' ? 'skills' : b.dataset.q); };
+  q.hidden = false; $('btnMenu').setAttribute('aria-expanded', 'true'); q.querySelector('button')?.focus();
+}
+// ---------- JumpDrive menus: Profile, Terminal, Phone, Companions ----------
+// v0.12.5: the six noble houses, read from flags the people's stages set (data/houses.json).
+function renderHouses() {
+  const hs = G.houseStatus();
+  if (!hs.length) return '<p class="empty">No houses known yet.</p>';
+  const done = hs.filter(h => h.quest.state === 'done').length;
+  return `<p>The old houses of Aldermark. Each has one favour to ask. ${done} of ${hs.length} done.</p><ul class="list">${hs.map(h => `<li class="row"><span class="grow"><b>${esc(h.name)}${h.honest ? ' (honest)' : ''}</b><small>${esc(h.crest)} · ${esc(h.who)}</small><br>
+    <small>${esc(h.quest.title)}: ${h.quest.state === 'done' ? 'done' : h.quest.state === 'active' ? 'in progress' : 'not started'}${h.quest.state === 'done' ? '' : ' · ' + esc(h.quest.hint)}</small>
+    ${h.curse ? `<br><small>Curse, ${esc(h.curse.name)}: ${h.curse.state === 'broken' ? 'broken' : h.curse.state === 'rite' ? 'rite worked, tell the family' : h.quest.state === 'unseen' ? 'unknown' : 'active'}</small>` : ''}</span></li>`).join('')}</ul>`;
+}
+function appearanceHtml() {
+  const L = G.S.look || {}, ld = G.lookData(), g = L.gender === 'female' ? 'female' : 'male', cur = G.heroRecipe() || {};
+  if (!ld.hairstyles) return '';
+  const chips = (k, list) => `<div class="chips">${list.map(v => `<button data-look="${k}" data-v="${v}" aria-pressed="${(L[k] || cur[k]) === v}">${v}</button>`).join('')}</div>`;
+  const sw = (k, list) => `<div class="swatches">${list.map(v => `<button data-look="${k}" data-v="${v}" style="background:${v}" aria-label="${k} ${v}" aria-pressed="${(L[k] || cur[k]) === v}"></button>`).join('')}</div>`;
+  return `<h3 class="section">Appearance</h3><p>Your look on the map. The default is a Sunblade base with no sword in hand, and your crest colours become your armour.</p>
+    <div class="chips">${['male', 'female'].map(v => `<button data-look="gender" data-v="${v}" aria-pressed="${g === v}">${v}</button>`).join('')}</div>
+    <p><b>Hair style</b></p>${chips('hairstyle', ld.hairstyles[g])}<p><b>Hair color</b></p>${sw('hair', ld.hair)}
+    <p><b>Skin</b></p>${sw('skin', ld.skin)}<p><b>Build</b></p>${chips('body', ld.bodies[g])}<p><b>Headwear</b></p>${chips('headwear', ld.headwear)}`;
+}
+function renderProfile() {
+  const S = G.S, p = S.profile, path = p.path ? G.pathInfo(p.path) : null;
+  const days = S.time.day, mins = Math.floor(S.stats.played / 60);
+  return `<div class="crest-page">${crestSVG(S.crest, { size: 120 })}<div><h3>${esc(S.hero)}</h3><p>House ${esc(S.house)}</p></div></div>
+    ${appearanceHtml()}
+    <h3 class="section">Earth origin</h3>
+    <p>Where you lived before. Optional, can be made up, and gives no bonus.</p>
+    <div class="btns"><input id="pCity" class="textin" maxlength="40" value="${esc(p.originCity)}" placeholder="Somewhere on Earth" autocomplete="off"><button class="ghost" id="pCitySave">Save</button></div>
+    <h3 class="section">Your path</h3>
+    <ul class="list"><li class="row"><span class="grow"><b>${path ? esc(path.name) : 'Undecided'}</b><small>${path ? esc(path.blurb) : 'The question comes after you have played a little. Nothing is locked either way.'}</small></span></li></ul>
+    <h3 class="section">Standing in Aldermark</h3>
+    <ul class="list"><li class="row"><span class="grow"><b>${esc(G.standingTitle())}</b><small>${G.standing()} standing. Earn it by helping the people of the Marches and the Alder Archive.</small></span></li></ul>
+    <h3 class="section">Statistics</h3>
+    <ul class="list"><li class="row"><span class="grow"><b>Day ${days}</b><small>${mins} minutes played · ${S.gold} gold · ${S.deeds.length} deeds</small></span></li></ul>`;
+}
+function bindProfile(body) {
+  body.onclick = e => {
+    const lk = e.target.closest('[data-look]'); if (lk) { G.setLook(lk.dataset.look, lk.dataset.v); return renderSheet(); }
+    if (!e.target.closest('#pCitySave')) return;
+    G.setOriginCity($('pCity').value); toast('Profile updated', 'good'); renderSheet();
+  };
+}
+
+let termLines = null, termHist = [], termPos = 0;
+const termBanner = () => ['CODEMARK TERMINAL v0.1', 'USB-C JumpDrive detected.', 'Mana interface: ONLINE', 'Internet connection: UNAVAILABLE', 'Type help.'].map(t => ({ t }));
+const termPrompt = () => (String(G.S.house).toLowerCase().replace(/[^a-z0-9]/g, '') || 'hero') + '@codemark ~ %';
+const termChips = () => {   // v0.21.5: two single-line rows you swipe sideways, so the spells are always one thumb away
+  const b = c => `<button type="button" data-cmd="${esc(c)}">${esc(c)}</button>`, sp = G.S.magic.entries.map(id => (G.S.magic.known.includes(id) ? 'cast ' : 'learn ') + id);
+  return `<div class="crow" aria-label="Commands">${['help', 'status', 'spells', 'clear'].map(b).join('')}</div>${sp.length ? `<div class="crow spellrow" aria-label="Spells"><span class="clabel">Spells</span>${sp.map(b).join('')}</div>` : ''}`;
+};
+let termFull = null;   // null until first opened: short screens (a phone on its side) start in full screen
+const termHtml = () => termLines.map(l => l.c ? `<div class="cmd"><span class="ps1">${esc(termPrompt())}</span> ${esc(l.t)}</div>` : `<div>${esc(l.t) || '&nbsp;'}</div>`).join('');
+function renderTerminal() {
+  if (!termLines) termLines = termBanner();
+  if (termFull === null) termFull = innerHeight < 560;
+  return `<div class="term"><div class="term-win">
+    <div class="term-bar"><i class="d r"></i><i class="d y"></i><i class="d g"></i><span>${esc(String(G.S.house).toLowerCase().replace(/[^a-z0-9]/g, '') || 'hero')} - codemark - 80x24</span><button type="button" class="tfull" id="termFull" aria-pressed="${termFull}" aria-label="${termFull ? 'Leave full screen terminal' : 'Full screen terminal'}">${termFull ? '\u2715' : '\u2922'}</button></div>
+    <div class="term-screen" id="termScreen"><div id="termOut" aria-live="polite">${termHtml()}</div></div>
+    <form id="termForm" class="termline" autocomplete="off"><span class="ps1">${esc(termPrompt())}</span><input id="termIn" maxlength="60" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal command"></form></div>
+    <div class="term-chips" id="termChips">${termChips()}</div></div>`;
+}
+// The terminal updates in place (no sheet re-render), so typing and running stay instant.
+function bindTerminal() {
+  const screen = $('termScreen'), out = $('termOut'), inp = $('termIn'), chips = $('termChips');
+  const down = () => { screen.scrollTop = screen.scrollHeight; };
+  const focus = () => { if (!matchMedia('(pointer: coarse)').matches) inp.focus({ preventScroll: true }); };
+  const run = text => {
+    termHist.push(text); termHist = termHist.slice(-40); termPos = termHist.length;
+    termLines.push({ t: text, c: 1 });
+    const r = runCommand(text, { cast: id => UI.cast ? UI.cast(id) : ['Casting needs the world open.'] });
+    if (r.clear) termLines = []; else termLines.push(...r.lines.map(t => ({ t })));
+    if (termLines.length > 120) termLines = termLines.slice(-120);
+    out.innerHTML = termHtml(); chips.innerHTML = termChips(); inp.value = ''; down(); focus();
+  };
+  $('termForm').onsubmit = e => { e.preventDefault(); const t = inp.value.trim(); if (t) run(t); };
+  inp.onkeydown = e => {
+    if (e.key === 'ArrowUp' && termHist.length) { e.preventDefault(); termPos = Math.max(0, termPos - 1); inp.value = termHist[termPos]; }
+    if (e.key === 'ArrowDown') { e.preventDefault(); termPos = Math.min(termHist.length, termPos + 1); inp.value = termHist[termPos] || ''; }
+    e.stopPropagation();
+  };
+  screen.onclick = e => { if (!window.getSelection().toString()) inp.focus({ preventScroll: true }); };
+  $('termFull').onclick = () => { termFull = !termFull; renderSheet(); };
+  chips.onwheel = e => { const r = e.target.closest('.crow'); if (r && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { r.scrollLeft += e.deltaY; e.preventDefault(); } };   // a mouse wheel scrolls the rows sideways
+  chips.onclick = e => { const b = e.target.closest('[data-cmd]'); if (!b) return; const c = b.dataset.cmd; if (/^(learn|cast) /.test(c) || true) run(c); };
+  down(); focus();
+}
+
+function renderPhone() {
+  const S = G.S;
+  return `<p>Your phone woke up with the JumpDrive. There is still no signal.</p><ul class="list">
+    <li class="row"><span class="grow"><b>Terminal</b><small>Spells and commands. It is also the button next to Save at the top.</small></span><button data-go="terminal" class="primary">Open</button></li>
+    <li class="row"><span class="grow"><b>Camera</b><small>Planned. Photos of the world.</small></span><span class="tag-planned">Planned</span></li>
+    <li class="row"><span class="grow"><b>Journal</b><small>${S.log.length} entries in your play log</small></span><button data-go="log">Open</button></li>
+    <li class="row"><span class="grow"><b>Save sharing</b><small>Send your save to another device by link, code or file</small></span><button data-go="save">Open</button></li>
+    <li class="row"><span class="grow"><b>Messages</b><small>No signal. Nobody to message yet.</small></span></li></ul>`;
+}
+function bindPhone(body) {
+  body.onclick = e => { const b = e.target.closest('[data-go]'); if (b) { sheet.active = b.dataset.go; renderSheet(); } };
+}
+
+// ---------- Followers (F): up to four, one at a time, three commands ----------
+let packSel = null;
+function renderPack(id) {
+  const S = G.S, p = G.packOf(id), n = G.npcInfo(id), w = G.packWeapon(id), first = n.name.split(' ')[0];
+  const theirs = Object.entries(p.items).map(([k, c]) => { const it = G.item(k); return `<li class="row">${ico(it)}<span class="grow"><b>${esc(it.name)}</b><small>× ${c} · yours for ${G.packBuyPrice(k)} gold</small></span><button class="ghost" data-a="ptake" data-id="${id}" data-item="${k}">Take</button><button data-a="pbuy" data-id="${id}" data-item="${k}">Buy</button></li>`; }).join('');
+  const mine = Object.entries(S.inv).filter(([k, c]) => c > 0 && G.item(k) && !G.item(k).quest).map(([k, c]) => { const it = G.item(k); return `<li class="row">${ico(it)}<span class="grow"><b>${esc(it.name)}</b><small>× ${c} · they pay ${G.packSellPrice(k)}</small></span><button class="ghost" data-a="pgive" data-id="${id}" data-item="${k}">Give</button><button data-a="psell" data-id="${id}" data-item="${k}">Sell</button></li>`; }).join('');
+  return `<button class="ghost" data-a="pback" data-id="${id}">Back to followers</button><h3 class="section">${esc(n.name)}'s pack</h3><p>${w ? `Carries a ${esc(w.name)}, sheathed in the pack. It does not show on screen; ${esc(first)} draws it when a fight starts.` : 'Carries no weapon.'}</p>
+    <p><b>${p.gold} gold</b> in the pack. You have ${S.gold}. <button class="ghost" data-a="pgold" data-id="${id}" data-n="10">Give 10</button><button class="ghost" data-a="pgold" data-id="${id}" data-n="-10">Take 10</button></p>
+    <h3 class="section">In the pack</h3><ul class="list">${theirs || '<li class="row"><small>Nothing but the weapon.</small></li>'}</ul><h3 class="section">From your backpack</h3><ul class="list">${mine || '<li class="row"><small>Your backpack is empty.</small></li>'}</ul>`;
+}
+function renderFollowers() {
+  if (packSel && G.partyIds().includes(packSel)) return renderPack(packSel); packSel = null;
+  const S = G.S, F = G.D.followers, party = G.partyIds(), dests = G.destinations();
+  const cards = G.followerList().map(def => {
+    const n = G.npcInfo(def.id), m = S.markbook.met[def.id], act = party.includes(def.id), wait = G.waitingAt(def.id);
+    const d = G.relDays(def.id), kind = G.bondKind(def.id), why = G.recruitWhy(def.id), st = G.questState(def.id);
+    const where = act ? 'Traveling with you' : wait ? 'Waiting at ' + (dests.find(x => x.id === wait)?.name || 'home') : m ? `At home in ${n.where}` : `In ${n.where}, not met yet`;
+    const badge = kind === 'romance' ? '<span class="r-badge love">Romance</span>' : kind === 'kinship' ? '<span class="r-badge kin">Kinship</span>' : '';
+    let h = `<li class="r-card fcard" data-f="${def.id}"><div class="fhead"><span class="fport" style="--c:${n.cloak};--s:${n.skin}">${esc(n.name[0])}</span><span class="grow"><b>${esc(n.name)}</b> ${badge}<small>${esc(def.roleLabel)}${def.guild ? ' · ' + esc(G.guildDef(def.guild).name) : ''}<br>${esc(where)}${m ? ` · affection ${m.affection}%` : ''}</small></span></div>`;
+    if (!m) return h + '</li>';
+    const bonus = kind === 'romance' ? F.romance.bonus : kind === 'kinship' ? F.kinship.bonus : 0;
+    h += `<p class="fmeta">Days together: <b>${d.actual}</b> · kinship ${d.kin}/${F.kinship.from} · romance ${d.rom}/${F.romance.from}${bonus ? ` · morning XP +${bonus}%` : ''}${(def.weapons || []).length > 1 ? ` · wielding <b>${esc(G.followerWeapon(def.id).name)}</b> (${G.followerWeapon(def.id).ranged ? 'ranged' : 'close up'})` : ''}</p>`;
+    h += '<div class="btns">';
+    h += act ? `<button class="ghost" disabled>In your party</button>` : `<button class="primary" data-a="join" data-id="${def.id}" ${why ? 'disabled' : ''}>Join Party</button>`;
+    h += `<select class="r-input" data-dest="${def.id}" aria-label="Property for ${esc(n.name)}" ${act ? '' : 'disabled'}>${dests.filter(x => !x.only || x.only === def.id).map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button class="ghost" data-a="send" data-id="${def.id}" ${act ? '' : 'disabled'}>Send to Property</button>`;
+    if (def.id === 'annastasia') h += `<button class="ghost" data-a="outfit" data-id="${def.id}">Outfit: ${esc((G.annaOutfits().find(o => o.id === S.anna.outfit) || {}).name || 'Blue gown')}</button>`;
+    if ((def.weapons || []).length > 1) { const nw = G.followerWeapons(def.id).find(x => x.id !== G.followerWeapon(def.id).id); h += `<button class="ghost" data-a="wswitch" data-id="${def.id}" ${act ? '' : 'disabled'}>Switch to ${esc(nw?.name || 'other')}</button>`; }
+    h += `<button class="ghost" data-a="talk" data-id="${def.id}" ${act && G.followerTalk() !== 'never' ? '' : 'disabled'}>Talk</button><button class="ghost" data-a="dance" data-id="${def.id}" ${act ? '' : 'disabled'}>Dance</button><button class="ghost" data-a="pack" data-id="${def.id}" ${act ? '' : 'disabled'}>Pack and trade</button><button class="ghost" data-a="book" data-id="${def.id}">MarkBook</button></div>`;
+    if (!act && why && !wait) h += `<p class="note">${esc(why)}</p>`;
+    // sealing and gifts (they must be with you)
+    if (act) {
+      const kw = G.offerWhy(def.id, 'kinship'), rw = G.offerWhy(def.id, 'romance'), rows = [];
+      if (!kind) rows.push(`<button class="ghost" data-a="kin" data-id="${def.id}" ${kw ? 'disabled' : ''}>Offer necklace</button>`);
+      if (kind !== 'romance') rows.push(`<button class="ghost" data-a="rom" data-id="${def.id}" ${rw ? 'disabled' : ''}>Offer ring</button>`);
+      for (const o of F.offers.filter(o => o.days && (S.inv[o.item] > 0))) rows.push(`<button class="ghost" data-a="gift" data-id="${def.id}" data-item="${o.item}" ${G.acceleratorWhy(def.id, o.item) ? 'disabled' : ''}>Give ${esc(o.name)} (${S.inv[o.item]})</button>`);
+      if (rows.length) h += `<div class="btns">${rows.join('')}</div>`;
+      const hint = !kind ? kw : kind === 'kinship' ? rw : '';
+      if (hint) h += `<p class="note">${esc(hint)}</p>`;
+    }
+    if (kind === 'romance') {
+      h += `<p class="note"><b>${esc(def.buffName)}:</b> ${esc(def.buffText)}</p>`;
+      if (def.id === 'ines') h += `<div class="btns"><button class="ghost" data-a="route" data-id="ines" ${act ? '' : 'disabled'}>Ask Ines for a route hint</button></div>`;
+      const q = def.quest;
+      if (st && q) {
+        h += `<div class="fquest"><b>${esc(q.title)}</b>`;
+        if (st.step === 0) h += `<small>${esc(q.accept)}</small><div class="btns"><button class="primary" data-a="qaccept" data-id="${def.id}">Accept the quest</button></div>`;
+        else if (st.step === 1) h += `<small>${esc(q.clue)}</small>`;
+        else if (st.step === 2) h += `<small>You have ${esc(q.itemName)}.</small><div class="btns"><button class="primary" data-a="qdone" data-id="${def.id}" ${act ? '' : 'disabled'}>Hand it over</button></div>${act ? '' : '<small>They must be with you.</small>'}`;
+        else h += `<small>Done. 150 gold and a keepsake, with thanks.</small><div class="btns"><button class="ghost" data-a="qscene" data-id="${def.id}">Replay the scene</button></div>`;
+        h += '</div>';
+      }
+    }
+    return h + '</li>';
+  }).join('');
+  const st = S.followers.settings || {}, opt = (list, cur, k) => list.map(o => `<button class="${o.id === cur ? 'primary' : 'ghost'}" data-fs="${k}" data-v="${o.id}" aria-pressed="${o.id === cur}">${esc(o.name)}</button>`).join('');
+  const settings = `<h3 class="section">Follower settings</h3><div class="r-card fcard"><b>How far behind you</b><div class="btns">${opt(F.distances, st.distance, 'distance')}</div><small>${esc((F.distances.find(d => d.id === st.distance) || {}).text || '')}</small>
+    <p><b>How much they talk</b></p><div class="btns">${opt(F.talkModes, st.talk, 'talk')}</div><small>${esc((F.talkModes.find(d => d.id === st.talk) || {}).text || '')}</small></div>`;
+  return `<p><b>Followers ${party.length}/${G.followerCap()}</b>. Join them one at a time. Fighters fight, medics heal and advisers give tips (Voltgard now has Bastian Krol, Magda Voss, Ilse Werner and Ingrid Falk). The two researchers do not travel together. Nobody here can die. People you freed who rise to Follower or Thane join this list (Menu > People > Staff). Press F any time.</p>
+    <p class="note">${esc(G.S.followers.bonus?.percent && G.bonusPercent() ? `Today's morning bonus: +${G.bonusPercent()}% XP.` : 'Sleep at an inn or your Hall with a bonded follower for a morning XP bonus (up to 20%).')}</p>
+    ${settings}<h3 class="section">Your followers</h3><ul class="list fcards">${cards}</ul>`;
+}
+function bindFollowers(body) {
+  body.onclick = e => {
+    const fs = e.target.closest('[data-fs]'); if (fs) { G.setFollowerSetting(fs.dataset.fs, fs.dataset.v); renderSheet(); return; }
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    const id = b.dataset.id, a = b.dataset.a, name = G.npcInfo(id).name.split(' ')[0];
+    if (a === 'pack') { packSel = id; renderSheet(); return; }
+    if (a === 'pback') { packSel = null; renderSheet(); return; }
+    if (a === 'pgold' || a === 'ptake' || a === 'pgive' || a === 'pbuy' || a === 'psell') { const it = b.dataset.item, nn = +b.dataset.n || 0;
+      const r = a === 'pgold' ? (nn > 0 ? G.packGive(id, 'gold', nn) : G.packTake(id, 'gold', -nn)) : a === 'ptake' ? G.packTake(id, it) : a === 'pgive' ? G.packGive(id, it) : a === 'pbuy' ? G.packBuy(id, it) : G.packSell(id, it);
+      toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); return; }
+    if (a === 'join') { if (G.joinParty(id)) toast(G.followerDef(id).join, 'good'); }
+    else if (a === 'send') { const dest = body.querySelector(`[data-dest="${id}"]`).value; G.sendToProperty(id, dest); toast(`${name} will wait outside. Join Party when you are back.`); }
+    else if (a === 'outfit') { const L = G.annaOutfits(), i = L.findIndex(o => o.id === G.S.anna.outfit); G.setAnnaOutfit(L[(i + 1) % L.length].id); toast(`Annastasia changes into the ${L[(i + 1) % L.length].name.toLowerCase()}.`, 'good'); renderSheet(); return; }
+    else if (a === 'wswitch') { const w = G.switchFollowerWeapon(id); if (w) toast(`${name} switches to the ${w.name}.`, 'good'); renderSheet(); return; }
+    else if (a === 'dance') { const why = UI.handlers.onDance(id); if (why) toast(why); else closeSheet(); }
+    else if (a === 'talk') { const l = G.followerChat(id); toast(l ? `${name}: ${l}` : `${name} has nothing to say.`, ''); return; }
+    else if (a === 'book') return openMenu('markbook');
+    else if (a === 'kin' || a === 'rom') { const r = G.offerBond(id, a === 'kin' ? 'kinship' : 'romance'); toast(r.msg, r.ok ? 'gold big' : ''); }
+    else if (a === 'gift') { const r = G.giveAccelerator(id, b.dataset.item); toast(r.msg, r.ok ? 'good' : ''); }
+    else if (a === 'route') { const tx = Math.floor(G.S.pos.x / 32), ty = Math.floor(G.S.pos.y / 32); toast(`Ines: ${G.placeNow() && /gloom/.test(G.placeNow()) ? G.campHint(tx, ty) : G.nearestChestHint(tx, ty)}`, 'good big'); }
+    else if (a === 'qaccept') { G.acceptRomanceQuest(id); toast('Quest started. Check the glowing spot.', 'good'); }
+    else if (a === 'qdone') { const q = G.completeRomanceQuest(id); if (q) { refreshHud(); closeSheet(); UI.handlers.onCutscene(q.cutscene); toast(`Quest complete: ${q.title}`, 'gold big'); return; } }
+    else if (a === 'qscene') { UI.handlers.onCutscene(G.romanceQuest(id).cutscene); return; }
+    refreshHud(); renderSheet();
+  };
+}
+
+let compSel = null;
+const EMO = { lumen: '💡', horse: '🐎', dog: '🐕', cat: '🐈', eagle: '🦅' };
+function renderCompanions() {
+  const S = G.S, jd = G.hasJumpDrive(), sel = compSel || (jd ? 'lumen' : 'horse'), cnt = { horse: `${G.stableHorses().length}/${G.HORSE_CAP()}`, dog: `${G.petList('dog').length}/${G.PET_CAP}`, cat: `${G.petList('cat').length}/${G.PET_CAP}`, eagle: `${G.petList('eagle').length}/${G.PET_CAP}` };
+  const badge = (k, name, c) => `<button class="comp-badge ${sel === k ? 'on' : ''}" data-comp="${k}" aria-pressed="${sel === k}" aria-label="${name}"><span class="circ"><span class="emo" aria-hidden="true">${EMO[k]}</span></span><small>${name}${c ? ' ' + c : ''}</small></button>`;
+  const badges = `<div class="comp-badges">${jd ? badge('lumen', S.familiar.name || 'Lumen', '') : ''}${badge('horse', 'Horse', cnt.horse)}${badge('dog', 'Dog', cnt.dog)}${badge('cat', 'Cat', cnt.cat)}${badge('eagle', 'Eagle', cnt.eagle)}</div><p class="note">Pets kept in all: ${G.petsOwned()}/${G.PET_CAP} (dogs, cats and eagles share the limit).</p>`;
+  return badges + (sel === 'lumen' && jd ? renderLumenCompanions() : sel === 'horse' ? horseCard() : petCard(sel === 'lumen' ? 'dog' : sel));
+}
+function horseCard() {
+  const S = G.S, h = G.horse(), nh = G.stableHorses().length;
+  return `<h3 class="section">Horse <small>${nh}/${G.HORSE_CAP()} owned</small></h3>${h ? `<ul class="list"><li class="row"><span class="grow"><b>${esc(h.name)}</b><small>${S.mounts.riding ? 'Riding' : G.horseKin() ? 'Follows you' : 'Needs more bond to follow'} · bond ${h.bond}/100</small></span><button data-pc="ride">${S.mounts.riding ? 'Dismount' : 'Mount'}</button></li></ul>
+      <form class="r-card" data-pc-form="horse"><label>Name <input class="r-input" id="pcHorse" maxlength="16" value="${esc(h.name)}"></label> <button class="ghost" type="submit">Rename</button></form>` : '<p class="empty">No horse yet. Hartfield Ranch has them.</p>'}`;
+}
+function petCard(kind) {
+  const S = G.S, id = G.petActive(kind), d = id && G.petDef(id), st = id ? G.petState(id) : '', pf = S.pets.dungeon, cap = G.PET_CAP, P = G.PETS();
+  const noun = kind[0].toUpperCase() + kind.slice(1), aggro = Math.round(((id && d?.traits?.aggro) ?? P.aggro?.[kind] ?? 1) * 100), on = S.pets.buttons?.[kind] !== false && (kind === 'dog' || S.pets.buttons?.[kind]);
+  const tr = id && d?.traits, trl = tr ? ` ${esc(d.blurb)} Hits for ${tr.hit}${tr.nightHit ? ' (more at night)' : ''} every ${(tr.everyMs / 1000).toFixed(1)}s${tr.game ? ' and hunts game too' : ''}.` : '';
+  const extra = trl + (kind === 'eagle' ? ' Eagles catch fish for you when you are near water and scout the area, then come back.' : kind === 'cat' ? ' Cats are the quietest company. Strays and house cats around town can be adopted.' : ' Dogs fetch drops and hunt for you.');
+  return `<h3 class="section">${noun} <small>${G.petList(kind).length}/${cap} owned</small></h3>${id ? `<ul class="list"><li class="row"><span class="grow"><b>${esc(G.petName(id))}</b><small>${esc(d.name)} · ${st}</small></span></li></ul>
+      <p><button class="${st === 'with you' ? 'primary' : 'ghost'}" data-pc="call" data-k="${kind}">Call</button> <button class="ghost" data-pc="wait" data-k="${kind}" ${st === 'with you' ? '' : 'disabled'}>Wait here</button> <button class="ghost" data-pc="camp" data-k="${kind}" ${st === 'at camp' ? 'disabled' : ''}>Send to camp</button>${kind === 'eagle' ? ` <button class="ghost" data-pc="fish">Catch a fish</button> <button class="ghost" data-pc="scout">Scout</button>` : ''}</p>
+      <p><b>When you enter a dungeon</b><br><button class="${pf === 'wait' ? 'primary' : 'ghost'}" data-pc="dun" data-v="wait" aria-pressed="${pf === 'wait'}">Wait at the entrance</button> <button class="${pf === 'along' ? 'primary' : 'ghost'}" data-pc="dun" data-v="along" aria-pressed="${pf === 'along'}">Come along</button></p>
+      <form class="r-card" data-pc-form="${kind}"><label>Name <input class="r-input" id="pcName" maxlength="16" value="${esc(G.petName(id))}"></label> <button class="ghost" type="submit">Rename</button></form>
+      <p class="note">Joins a fight about ${aggro} percent of the time.${extra} The ${kind} travels one at a time. Call it from the ${noun} button on the screen any time.</p>` : `<p class="empty">No ${kind} yet. ${kind === 'dog' ? 'The Dog Shop in Aldermark sells them, and a castle gives you one.' : kind === 'cat' ? 'The Cat Shop sells them, and strays can be adopted.' : 'The Bird Shop sells them.'}</p>`}
+    <p><button class="${on ? 'primary' : 'ghost'}" data-pc="btn" data-k="${kind}" aria-pressed="${!!on}">${on ? `${noun} button on the screen: on (tap to hide)` : `${noun} button on the screen: off (tap to show)`}</button></p>`;
+}
+function renderLumenCompanions() {
+  const S = G.S, F = G.D.familiar, form = F.forms?.[S.familiar.form];
+  const mems = (F.memories || []).filter(m => S.flags[m.flag]);
+  return `<ul class="list"><li class="row"><span class="orb"></span><span class="grow"><b>${esc(S.familiar.name)}</b><small>${S.flags.lumenOrigin ? 'LUMEN-FAMILIAR v1.0, made by Jonathan "Jon" Saphir' : 'A small light that follows you'}${form?.name ? ' · ' + esc(form.name) : ''}</small></span></li></ul>
+    ${compCard('lumen', S.familiar.name || 'Lumen', 'Light familiar')}${S.flags.saltKnightPledged ? compCard('salt_knight', 'The Salt-Knight', 'Pledged blade (DRAFT)') : ''}
+    <h3 class="section">Memories</h3>
+    ${mems.length ? `<ul class="list">${mems.map(m => `<li class="row"><span class="grow"><b>${esc(m.title)}</b><small>${esc(m.text)}</small></span></li>`).join('')}</ul>` : '<p class="empty">Lumen does not remember much yet.</p>'}
+    <h3 class="section">Form</h3><p>Lumen is a glowing orb. If you like, they can walk beside you in human form. The orb still gives the light and still switches on and off with the lamp.</p>
+    <p><button data-lamp="human" class="ghost" aria-pressed="${!!S.familiar.human}">${S.familiar.human ? 'Human form: on (tap for orb only)' : 'Human form: off (tap to turn on)'}</button></p>
+    <h3 class="section">Lamp</h3><p>Lumen's lamp has its own page now: Menu > Hero > Lamp.</p><p><button data-lamp="page" class="ghost">Open Lamp</button></p>
+    <h3 class="section">Followers</h3><p>Tova, Orrin, Ines and Kaia can travel with you. Press F, or open People > Followers.</p>`;
+}
+function compCard(id, name, role) {   // v0.14.5: show or hide, follow distance and chatter, the way Followers has them
+  const c = G.compCfg(id), F = G.D.followers, btn = (list, cur, k) => list.map(o => `<button class="${o.id === cur ? 'primary' : 'ghost'}" data-cs="${k}" data-id="${id}" data-v="${o.id}" aria-pressed="${o.id === cur}">${esc(o.name)}</button>`).join(' ');
+  return `<h3 class="section">${esc(name)} <small>${esc(role)}</small></h3>
+    <p><button class="${c.show !== false ? 'primary' : 'ghost'}" data-cs="show" data-id="${id}" data-v="${c.show !== false ? '0' : '1'}">${c.show !== false ? 'Showing (tap to hide)' : 'Hidden (tap to show)'}</button>${id === 'lumen' ? ' <small>Hidden still lights the way.</small>' : ''}</p>
+    <p><b>Follow distance</b><br>${btn(F.distances, c.distance, 'distance')}</p><p><b>Chatter</b><br>${btn(F.talkModes, c.talk, 'talk')}</p>`;
+}
+function lampHtml() {
+  const l = G.S.familiar.lamp, key = C.keyLabel(G.S.controls.keys.lamp) || 'unbound';
+  return `<p>${esc(G.D.familiar.lamp.intro.replace('Press L', 'Press ' + key))}</p><p><button data-lamp="toggle" class="primary">${l.on ? 'Light on (tap to switch off)' : 'Light off (tap to switch on)'}</button></p>
+    <ul class="list">${G.lampModes().map(m => { const known = l.known.includes(m.id), cur = l.mode === m.id;
+      return `<li class="row"><span class="grow"><b>${esc(m.name)}${cur ? ' (active)' : ''}</b><small>${known ? `Radius ${m.light}` : 'Lumen learns this in ' + esc(G.D.world.places.find(p => p.id === m.unlock)?.name || 'a town')}</small></span>${known && !cur ? `<button data-lamp="${m.id}">Use</button>` : ''}</li>`; }).join('')}</ul>`;
+}
+function renderLamp() {
+  const style = G.lampStyle();
+  return lampHtml() + `<h3 class="section">Light style</h3><ul class="list">
+    <li class="row"><span class="grow"><b>Classic${style === 'classic' ? ' (active)' : ''}</b><small>The original night light from the first versions: Lumen and you cut soft circles out of the dark. The modes above only change how far it reaches.</small></span><button data-lstyle="classic" ${style === 'classic' ? 'disabled' : ''}>Use</button></li>
+    <li class="row"><span class="grow"><b>Soft${style === 'soft' ? ' (active)' : ''}</b><small>A newer, stronger light centred on you, with a bright core.</small></span><button data-lstyle="soft" ${style === 'soft' ? 'disabled' : ''}>Use</button></li>
+    <li class="row"><span class="grow"><b>Simple${style === 'simple' ? ' (active)' : ''}</b><small>A flat shade with one warm glow on you. Steadier if the light ever flickers, jumps or looks cut off.</small></span><button data-lstyle="simple" ${style === 'simple' ? 'disabled' : ''}>Use</button></li></ul>
+    <p><button data-lamp="reset" class="ghost">Reset the light</button></p><p class="note">If the light ever sticks or drifts, Reset puts Lumen back beside you and redraws the night. Tell us what you saw so we can fix it for good.</p>`;
+}
+function bindLamp(body) {
+  body.onclick = e => { const b = e.target.closest('[data-lamp],[data-lstyle]'); if (!b) return;
+    if (b.dataset.lstyle) G.setLampStyle(b.dataset.lstyle);
+    else if (b.dataset.lamp === 'reset') { UI.handlers.onResetLight && UI.handlers.onResetLight(); toast('Lumen is back beside you', 'good'); }
+    else if (b.dataset.lamp === 'toggle') G.lampToggle(); else { G.S.familiar.lamp.mode = b.dataset.lamp; G.S.familiar.lamp.on = true; G.emit('inv'); G.autosave(); }
+    refreshMusicPad(); renderSheet(); };
+}
+function bindCompanions(body) {
+  body.onsubmit = e => { e.preventDefault(); const k = e.target.dataset.pcForm; if (k === 'horse') { if (G.renameHorse($('pcHorse').value)) toast('Renamed.', 'good'); } else if (G.renamePet(G.petActive(k), $('pcName').value)) toast('Renamed.', 'good'); renderSheet(); };
+  body.onclick = e => { const cb = e.target.closest('[data-comp]'); if (cb) { compSel = cb.dataset.comp; return renderSheet(); }
+    const pc = e.target.closest('[data-pc]'); if (pc) { const a = pc.dataset.pc, k = pc.dataset.k || 'dog', S = G.S, id = G.petActive(k);
+      if (a === 'ride') UI.onRide && UI.onRide(); else if (a === 'call') { G.petCall(id); toast(`${G.petName(id)} ${k === 'eagle' ? 'swoops in' : 'comes running'}.`, 'good'); }
+      else if (a === 'wait') { const p = UI.dogPos ? UI.dogPos(k) : S.pos; G.petWait(k, p.x, p.y); } else if (a === 'camp') G.petCamp(id); else if (a === 'dun') G.setDungeonPref(pc.dataset.v);
+      else if (a === 'btn') G.setPetButton(k, !(S.pets.buttons?.[k])); else if (a === 'fish') { closeSheet(); return UI.eagleFish && UI.eagleFish(); } else if (a === 'scout') { closeSheet(); return UI.eagleScout && UI.eagleScout(); }
+      refreshHud(); return renderSheet(); }
+ const cs = e.target.closest('[data-cs]'); if (cs) { G.setCompanion(cs.dataset.id, cs.dataset.cs, cs.dataset.cs === 'show' ? cs.dataset.v === '1' : cs.dataset.v); return renderSheet(); }
+    const b = e.target.closest('[data-lamp]'); if (!b) return;
+    if (b.dataset.lamp === 'page') return openMenu('lamp');
+    if (b.dataset.lamp === 'human') { G.setLumenHuman(!G.S.familiar.human); return renderSheet(); }
+    if (b.dataset.lamp === 'toggle') G.lampToggle(); else { G.S.familiar.lamp.mode = b.dataset.lamp; G.S.familiar.lamp.on = true; G.emit('inv'); G.autosave(); }
+    refreshMusicPad(); renderSheet(); };
+}
+
+// One-time Light/Dark question. Closing the sheet asks again later.
+export function openPathChoice() {
+  const A = G.D.alignment; G.deferPath();
+  openSheet(A.prompt.title, [{
+    id: 'c', label: 'Choice',
+    render: () => `<p>${esc(A.prompt.text)}</p><ul class="list">${A.paths.map(p => `<li class="row"><span class="grow"><b>${esc(p.name)}</b><small>${esc(p.blurb)}</small></span><button data-path="${p.id}">Choose</button></li>`).join('')}</ul><p>${esc(A.prompt.footnote)}</p>`,
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-path]'); if (b && G.choosePath(b.dataset.path)) { closeSheet(); toast(`You walk the ${G.pathInfo(b.dataset.path).name} path`, 'gold big'); } },
+  }]);
+}
+
+function renderBestiary() {
+  const E = G.D.items.enemies, B = G.S.bestiary || {}, ids = Object.keys(E).filter(k => !E[k].like || true);
+  const seen = ids.filter(k => B[k]?.seen).length;
+  const rows = ids.map(k => {
+    const e = G.enemyDef(k), r = B[k];
+    if (!r?.seen) return `<li class="row"><span class="grow"><b>???</b><small>Not seen yet</small></span></li>`;
+    const tr = G.mobTraits(e);
+    return `<li class="row"><span class="grow"><b>${esc(e.name)}</b> <span class="r-badge">${esc(G.enemyTierLabel(e.tier))}</span><br><small>Health ${e.hp} · hits for ${e.damage} · beaten ${r.kills} time${r.kills === 1 ? '' : 's'}${tr.length ? '<br>' + esc(tr.join(', ')) : ''}${e.jungle ? '<br>Lives in the Gloomwild' : e.sea ? '<br>Lives at sea' + (e.pirate ? ', in the wake of the ' + esc(G.boatDef(e.pirate)?.name || '') : '') : ''}</small></span></li>`;
+  }).join('');
+  return `<p>Everything you have met is written down here. Seen ${seen} of ${ids.length}.</p><ul class="list">${rows}</ul>`;
+}
+export function openInvest(id) {
+  const i = G.investments().find(x => x.id === id); if (!i) return;
+  openSheet(i.name, [{
+    id: 'i', label: 'Invest',
+    render: () => { const why = G.investWhy(id), done = G.invested(id); return `<p>${esc(i.blurb)}</p><p class="note">Cost ${i.cost} gold. You have ${G.S.gold}.</p><div class="btns">${done ? '<span class="r-badge">Backing them</span>' : `<button class="primary" data-inv="${id}" ${why ? 'disabled' : ''}>Invest ${i.cost} gold</button>`}</div>${!done && why ? `<small>${esc(why)}</small>` : ''}`; },
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-inv]'); if (!b) return; const r = G.invest(b.dataset.inv); if (r.ok) { closeSheet(); toast(r.msg, 'gold big'); dialog(i.thanks.map(l => [G.npcInfo(i.npc).name, l])); } },
+  }]);
+}
+
+export function refreshHint() { const k = $('keyhint'); if (k && G.S) k.textContent = C.hintText(); }
+
+// Eat the first food in the bag (shared by the Bag button and the hotkey).
+export function eatItem(id) {
+  const it = G.item(id), S = G.S;
+  if (!it?.use || !(S.inv[it.id] > 0)) return false;
+  const thirsty = it.use.water && G.inReach(Math.floor(S.pos.x / 32), Math.floor(S.pos.y / 32)) ? Math.max(0, G.waterCap() - (S.reach?.water ?? 60)) : 0;   // v0.24.1: coconuts and baobab pulp count as a drink in the desert
+  if (it.use.heal && !it.use.meal && S.hp >= S.maxHp && !thirsty) { toast('You are already at full health.'); return false; }
+  G.take(it.id, 1);
+  if (thirsty) S.reach.water = Math.min(G.waterCap(), S.reach.water + it.use.water);
+  if (it.use.heal) S.hp = Math.min(S.maxHp, S.hp + it.use.heal);
+  const m = it.use.meal && G.startMeal(it.use.meal), bonus = m ? ` · ${G.MEAL_LABEL[m.kind]} (${it.use.meal.minutes} min)` : '';
+  toast(it.use.heal ? `${it.name}: +${it.use.heal} health${bonus}` : `${it.name}${bonus}`, 'good'); refreshHud(); if (!$('sheet').hidden) renderSheet();
+  return true;
+}
+// Open a menu tab from a hotkey. JumpDrive tabs say so when locked.
+export function openTab(id) {
+  if (JUMPDRIVE_PAGES.includes(id) && !G.hasJumpDrive()) { toast('That needs a JumpDrive. Finish the traveler\'s quest first.'); return; }
+  openMenu(id);
+}
+export function hotkey(r) {
+  if (r.id === 'followers') return G.followersOn() ? openMenu('followers') : toast('Followers is switched off in Menu > System > AddOns.');
+  if (r.id === 'lamp') { const on = G.lampToggle(); return toast(on ? 'Lumen: light on' : 'Lumen: light off'); }
+  if (r.id === 'music') return Music.toggle();
+  if (r.id === 'build') return openConstruction();
+  if (r.id === 'wheel') return openWheel();
+  if (r.id === 'spellwheel') return openSpellWheel();
+  if (/^spell[1-4]$/.test(r.id)) return UI.onCastSlot && UI.onCastSlot(+r.id.slice(5) - 1);
+  if (r.id === 'map') return openMenu('map');
+  if (r.id === 'locate') return locateBest();
+  if (r.id === 'ride') return UI.onRide && UI.onRide();
+  if (r.id === 'enhance') return openEnhance();
+  if (r.id === 'buffs') return openBuffs();
+  if (r.id === 'slotK' || r.id === 'slotL') {
+    if (r.target === 'none') return;
+    if (r.target === 'eat') { const f = Object.keys(G.S.inv).find(k => G.S.inv[k] > 0 && G.item(k)?.use?.heal); return f ? eatItem(f) : toast('You have nothing to eat.'); }
+    return openTab(r.target);
+  }
+}
+
+// The main menu. Groups first, then the pages in each group (CodeMark Royal UI two-level tabs).
+// Adding a page is one line here; hotkeys and openTab read this same list.
+const MENU = [
+  { id: 'hero', label: 'Hero', pages: ['skills', 'crest', 'profile', 'music', 'lamp'] },
+  { id: 'gear', label: 'Backpack', pages: ['bag', 'equip'] },
+  { id: 'arms', label: 'Weapons', pages: ['weapons', 'enh', 'buffs'] },
+  { id: 'spells', label: 'Magic', pages: ['magic'] },
+  { id: 'quests', label: 'Quests', pages: ['quests', 'questCompass', 'jobs', 'story'] },
+  { id: 'status', label: 'Status', pages: ['status'] },
+  { id: 'world', label: 'World', pages: ['map', 'land', 'farm', 'guilds', 'houses', 'bestiary', 'log'] },
+  { id: 'business', label: 'Business', pages: ['books', 'reports', 'ventures'] },
+  { id: 'people', label: 'People', pages: ['followers', 'companions', 'staff', 'horse', 'vehicle', 'markbook'] },
+  { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
+  { id: 'save', label: 'Save', pages: ['save'] },
+  { id: 'system', label: 'System', pages: ['settings', 'controls', 'addons'] },
+];
+const JUMPDRIVE_PAGES = ['profile', 'terminal', 'phone'];
+export function openMenu(active) {
+  const jd = G.hasJumpDrive();
+  const pages = [
+    { id: 'skills', label: 'Skills', render: renderSkills },
+    { id: 'crest', label: 'Crests', render: renderCrest },
+    { id: 'profile', label: 'Profile', render: renderProfile, bind: bindProfile, on: jd },
+    { id: 'bag', label: 'Items', render: renderBag, bind: bindBag },
+    { id: 'equip', label: 'Gear', render: renderEquip, bind: bindEquip },
+    { id: 'weapons', label: 'Weapons', render: renderWeapons, bind: bindWeapons },
+    { id: 'magic', label: 'Spells', render: renderMagic, bind: bindMagic },
+    enhTab(), buffsTab(),
+    { id: 'quests', label: 'Quests', render: renderQuests, bind: bindQuestJournal },
+    { id: 'questCompass', label: 'Quest Compass', render: renderQuestCompass, bind: bindQuestCompass, on: G.compassOn() },
+    { id: 'jobs', label: 'Jobs and Bases', render: renderJobs, bind: bindJobs },
+    { id: 'story', label: 'Story', render: renderStory },
+    { id: 'status', label: 'Kingdom Status', render: renderStatus },
+    { id: 'map', label: 'Town Map', render: renderMap, bind: bindMap },
+    { id: 'land', label: 'Land', render: renderLand, bind: bindLand },
+    { id: 'farm', label: 'Farm', render: renderFarm, bind: bindFarm, on: G.ownsLand() },
+    { id: 'books', label: 'Daily Profits', render: renderBooks, on: bizOn() },
+    { id: 'reports', label: 'Reports', render: renderReports, on: bizOn() },
+    { id: 'ventures', label: 'Businesses', render: renderVentures, bind: ventureBind, on: G.ownedVentures().length > 0 || G.S.crew.length > 0 },
+    { id: 'guilds', label: 'Guilds', render: renderGuilds },
+    { id: 'houses', label: 'Houses', render: renderHouses },
+    { id: 'bestiary', label: 'Bestiary', render: renderBestiary },
+    { id: 'log', label: 'Log', render: renderLog },
+    { id: 'followers', label: 'Followers', render: renderFollowers, bind: bindFollowers, on: G.followersOn() },
+    { id: 'horse', label: 'Horse', render: renderHorse, bind: bindHorse, on: !!G.horse() },
+    { id: 'vehicle', label: 'Vehicle', render: renderVehicle, bind: bindVehicle, on: G.vehOwned().length > 0 },
+    { id: 'staff', label: 'Staff', render: renderStaff, bind: bindStaff, on: G.S.crew.length > 0 || Object.keys(G.S.rescues || {}).length > 0 },
+    { id: 'companions', label: 'Companions', render: renderCompanions, bind: bindCompanions, on: true },
+    { id: 'music', label: 'Music', render: renderMusic, bind: bindMusic },
+    { id: 'lamp', label: 'Lamp', render: renderLamp, bind: bindLamp },
+    { id: 'markbook', label: 'MarkBook', render: renderMarkBook, bind: bindMarkBook },
+    { id: 'phone', label: 'Phone', render: renderPhone, bind: bindPhone, on: jd },
+    { id: 'save', label: 'Save and Load', render: renderSave, bind: bindSave },
+    { id: 'settings', label: 'Settings', render: renderSettings, bind: bindSettings },
+    { id: 'controls', label: 'Controls', render: renderControls, bind: bindControls },
+    { id: 'addons', label: 'AddOns', render: renderAddons, bind: bindAddons },
+    { id: 'terminal', label: 'Terminal', render: renderTerminal, bind: bindTerminal, on: jd },
+  ].filter(p => p.on !== false);
+  openSheet('House ' + G.S.house, pages, pages.some(p => p.id === active) ? active : 'skills', MENU);
+}
+// v0.21.9 Town Map: a flat one-colour map of the town you are in, plus a Key (symbols and the places you have been).
+// Quest Compass is independent of intelligent-map perks. All targets are derived from current state.
+// Session-only guidance: never mutate a save or auto-move the player.
+let compassView = { filter:'active', map:'', selected:'', point:0, labels:true, placing:false };
+function compassRows() { return QC.objectives(G.D,G.S,G.questAvailable); }
+const COMPASS_MODES = [['minimal', 'Minimal', 'Just the direction and distance'], ['classic', 'Classic RPG', 'Ribbon, arrow and name (default)'], ['detailed', 'Detailed', 'Adds the place and the current step']];
+function compassNav(){ const n = G.S.compass || (G.S.compass = { guide: null, waypoint: null, show: true, mode: 'classic' }); if (!COMPASS_MODES.some(m => m[0] === n.mode)) n.mode = 'classic'; return n; }
+let compassRoute = null;   // session only: { key, route, aim } for the tracked target, set by the world scene
+export function setCompassRoute(r) { compassRoute = r; }
+export function compassTracked() { const n = G.S?.compass; return n?.guide ? n : null; }
+// ---- v0.26.2: Locate everywhere. One call starts the compass guide for a quest, rescue or mission. ----
+function locatePin(id) { return G.compassOn() ? `<button type="button" class="loc-pin r-btn r-btn--sm r-btn--outline" data-locate="${esc(id)}" aria-label="Locate" title="Locate">📍</button>` : ''; }
+export function locate(id, quiet) {
+  if (!G.compassOn()) { if (!quiet) toast('The Quest Compass is switched off in Menu > System > AddOns.'); return false; }
+  const row = compassRows().find(r => r.id === id) || compassRows().find(r => r.id === id.replace(/^available:/, 'quest:'));
+  const p = row?.points?.[0];
+  if (!row || !p) { if (!quiet) toast('That place is not on the map yet. Ask around.'); return false; }
+  setCompassGuide(row, p); toast('Locating: ' + row.title, 'good'); refreshLocateButton(); return true;
+}
+export function locateBest() {   // the 7 key and the floating pin: stop if guiding, else guide to the best objective, else open the Compass
+  if (!G.compassOn()) return toast('The Quest Compass is switched off in Menu > System > AddOns.');
+  const nav = compassNav();
+  if (nav.guide && nav.show) { nav.guide = null; refreshCompassGuide(); refreshLocateButton(); return toast('Guide stopped.'); }
+  const rows = compassRows().filter(r => r.type !== 'available' && r.points.length);
+  if (rows.length) return void locate(rows[0].id);
+  openQuestCompass();
+}
+export function offerLocate(id, title, why = 'accept') {   // a yes/no at the end of a talk. 'accept' follows locatePrompt (on), 'talk' follows locateDialog (off)
+  const pr = G.S.prefs || {}; if (!G.compassOn() || !(why === 'accept' ? pr.locatePrompt !== false : pr.locateDialog)) return;
+  const row = compassRows().find(r => r.id === id); if (!row?.points?.length) return;
+  setTimeout(() => ask('', `Show the way to "${title}"? The compass will guide you there.`, () => locate(id, true) && undefined, null, 'Locate it', 'Not now'), 60);
+}
+export function refreshLocateButton() {
+  const b = $('btnLocate'); if (!b || !G.S) return;
+  b.hidden = !(G.S.prefs?.locateButton && G.compassOn()); b.classList.toggle('on', !!(G.S.compass?.guide && G.S.compass.show));
+}
+function wireLocateButton() {
+  const b = $('btnLocate'); if (!b) return; let t = null, held = false;
+  const down = e => { e.preventDefault(); held = false; clearTimeout(t); t = setTimeout(() => { held = true; openQuestCompass(); }, 500); };
+  const up = e => { e.preventDefault(); clearTimeout(t); if (!held) locateBest(); held = false; };
+  b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', () => clearTimeout(t));
+  b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); locateBest(); } });
+  b.addEventListener('contextmenu', e => e.preventDefault());
+}
+function openQuestCompass(id = '') {
+  if (!G.compassOn()) return toast('The Quest Compass is switched off in Menu > System > AddOns.');
+  const nav=compassNav(),tracked=nav.guide?.kind==='objective'?nav.guide.id:'';
+  id=id||tracked;
+  compassView={...compassView,filter:id.startsWith('available:')?'available':'active',map:'',selected:id,point:0,placing:false};
+  openMenu('questCompass'); refreshCompassGuide();
+}
+function bindQuestJournal(body) { body.onclick=e=>{const l=e.target.closest('[data-locate]');if(l){if(locate(l.dataset.locate))closeSheet();return;}const b=e.target.closest('[data-qc-open]');if(b)openQuestCompass(b.dataset.qcOpen);}; }
+function setCompassGuide(row,p){
+  if(!row||!p)return;
+  const nav=compassNav();nav.guide={kind:'objective',id:row.id,label:p.label,x:p.x,y:p.y};nav.show=true;refreshCompassGuide();
+}
+// ---- v0.25.3.5: the horizontal compass ribbon (Classic RPG). Heading comes from the way you last walked; the arrow stays north-up. ----
+const RIB = { k: 1.5, half: 100 };   // pixels per degree, half the strip width
+const RIB_MARKS = [['N', 0], ['NE', 45], ['E', 90], ['SE', 135], ['S', 180], ['SW', 225], ['W', 270], ['NW', 315]];
+let ribHeading = 0, ribGoal = 0, ribDrawn = -999, ribState = null, ribAt = 0, ribArrow = 0;
+const turn = (a, b) => ((b - a + 540) % 360) - 180;
+export function setCompassHeading(deg) { ribGoal = (deg + 360) % 360; }
+export function tickCompassRibbon(now) {   // called from the scene; cheap, and only touches the page when the heading really moved
+  if (!ribState || now - ribAt < 90) return; ribAt = now;
+  const d = turn(ribHeading, ribGoal); if (Math.abs(d) < .4 && Math.abs(ribHeading - ribDrawn) < .4) return;
+  ribHeading = (ribHeading + (Math.abs(d) < 3 ? d : d * .35) + 360) % 360; drawRibbon();
+}
+function buildRibbon(el) {
+  const t = el.querySelector('.cr-track'); if (t.dataset.built) return; let h = '';
+  for (let tr = -1; tr <= 1; tr++) for (let d = 0; d < 360; d += 15) { const m = RIB_MARKS.find(x => x[1] === d); h += `<span class="cr-t${m ? ' m' + (m[0].length === 1 ? ' c' : '') : ''}" style="left:${(d + tr * 360) * RIB.k}px">${m ? m[0] : ''}</span>`; }
+  t.innerHTML = h; t.dataset.built = 1;
+}
+function drawRibbon() {
+  const el = $('compassRibbon'); if (!el || !ribState || el.hidden) return; ribDrawn = ribHeading;
+  el.querySelector('.cr-track').style.transform = `translateX(${(-ribHeading * RIB.k).toFixed(1)}px)`;
+  const mk = el.querySelector('.cr-mark'), rel = turn(ribHeading, ribState.degrees), lim = RIB.half - 26, px = Math.max(-lim, Math.min(lim, rel * RIB.k)), edge = Math.abs(rel * RIB.k) > lim;
+  mk.style.transform = `translateX(${px.toFixed(1)}px)`; mk.style.color = ribState.color; mk.classList.toggle('edge', edge); mk.dataset.side = edge ? (rel < 0 ? 'l' : 'r') : '';
+}
+function showRibbon(t) {   // t: { title, text, degrees, color, near, mode, detail } or null to hide
+  const el = $('compassRibbon'); if (!el) return;
+  if (!t) { el.hidden = true; ribState = null; updateCompassCard(null); return; }
+  buildRibbon(el); const was = el.hidden; el.hidden = false; ribState = t;
+  el.dataset.mode = t.mode || 'classic';
+  const key = t.title + '|' + t.text + '|' + t.detail; if (el.dataset.sig !== key) { el.dataset.sig = key; el.querySelector('.cr-text').textContent = t.text; el.querySelector('.cr-title').textContent = t.title; el.querySelector('.cr-detail').textContent = t.detail || ''; el.title = t.title + ': ' + t.text; }
+  ribArrow += turn(((ribArrow % 360) + 360) % 360, t.degrees); const a = el.querySelector('.cr-arrow'); a.style.transform = `rotate(${Math.round(ribArrow)}deg)`; a.style.color = t.color; el.classList.toggle('near', !!t.near);
+  if (was) ribDrawn = -999; drawRibbon();
+}
+function compassCardHtml(nav, guide) {
+  const modes = `<div class="btns" role="group" aria-label="Compass style">${COMPASS_MODES.map(([id, name, tip]) => `<button data-qc-mode="${id}" aria-pressed="${nav.mode === id}" title="${esc(tip)}">${esc(name)}</button>`).join('')}</div>`;
+  const body = guide ? `<svg class="qcc-arrow" data-qcc="arrow" viewBox="0 0 32 32" width="56" height="56" aria-hidden="true"><path d="M16 2 27 27 16 20 5 27Z" fill="currentColor" stroke="#fff" stroke-width="1.4"/></svg><div class="qcc-text"><b data-qcc="title"></b><span data-qcc="how"></span><small data-qcc="where"></small><small data-qcc="detail"></small></div>` : `<div class="qcc-text"><b>No destination tracked</b><small>Choose Track objective on a quest, rescue or mission below, or place a waypoint.</small></div>`;
+  return `<div class="qc-card" data-qc-card><div class="qcc-main">${body}</div>${modes}<p class="mapNote">${esc(COMPASS_MODES.find(m => m[0] === nav.mode)?.[2] || '')}. The small compass on screen follows this choice.</p></div>`;
+}
+let cardArrow = 0;
+function updateCompassCard(t) {
+  if (!t || sheet?.active !== 'questCompass') return; const c = document.querySelector('[data-qc-card]'); if (!c) return;
+  const set = (k, v) => { const e = c.querySelector(`[data-qcc="${k}"]`); if (e && e.textContent !== v) e.textContent = v; };
+  set('title', t.title); set('how', t.how); set('where', t.where); set('detail', t.detail);
+  const a = c.querySelector('[data-qcc="arrow"]'); if (a) { cardArrow += turn(((cardArrow % 360) + 360) % 360, t.degrees); a.style.transform = `rotate(${Math.round(cardArrow)}deg)`; a.style.color = t.color; }
+}
+export function refreshCompassButton(){ const b=$('btnQuestCompass'); if(b&&G.S)b.hidden=!G.compassOn(); }
+G.on(t=>{ if(t==='addon-settings'||t==='load'){ refreshCompassButton(); if(G.S)refreshCompassGuide(); } });
+export function refreshCompassGuide(){
+  const el=$('questCompassGuide'),track=$('questTrack'),text=$('questTrackText');
+  if(!el||!G.S)return;
+  refreshLocateButton();
+  if(!G.compassOn()){ el.hidden=true; showRibbon(null); if(track&&text)track.hidden=text.hidden; return; }
+  const nav=compassNav();let target=null;
+  if(nav.guide){
+    target=QC.guidanceTarget(G.D,G.S,nav.guide.kind==='objective'?compassRows():[],nav.guide);
+    if(!target)nav.guide=null;
+    else if(nav.guide.kind==='objective')nav.guide={kind:'objective',id:target.id,label:target.label,x:target.x,y:target.y};
+  }
+  const show=!!target&&nav.show;el.hidden=true;   // the old text panel gives way to the ribbon (it returns as Detailed mode in v0.25.3.6)
+  if(!show)showRibbon(null);
+  if(show){
+    const tk=target.x+','+target.y,r=compassRoute&&compassRoute.key===tk?compassRoute:null,aim=r?.route?.ok?QC.routeAim(r.route,G.S.pos):null;
+    const direct=QC.bearing(G.S.pos,target),b=aim&&!direct.near&&aim.left>1?QC.bearing(G.S.pos,aim.point):direct;
+    const how=aim&&aim.left>1?'by the way, ~'+aim.left+' tiles':r?.route&&!r.route.ok?'direct, '+(r.route.reason||'no walkable way found'):'direct, '+Math.ceil(direct.tiles)+' tiles';
+    const type=target.type==='waypoint'?'waypoint':target.type,msg=direct.near?(QC.ARRIVE[type]||'You are here.'):b.direction+' · '+how;
+    const short=direct.near?'You are here':b.direction+' · '+(aim&&aim.left>1?'~'+aim.left:Math.ceil(direct.tiles))+' tiles';
+    const row=nav.guide.kind==='objective'?compassRows().find(r=>r.id===target.id):null,detail=[target.label,row?.detail].filter(Boolean).join(' · ');
+    showRibbon({title:target.title,text:short,degrees:b.degrees,color:target.color,near:direct.near,mode:nav.mode,detail});
+    updateCompassCard({title:target.title,where:QC.locationText(G.D,target),how:direct.near?(QC.ARRIVE[type]||'You are here.'):b.direction+' · '+how,degrees:b.degrees,color:target.color,detail:row?.detail||''});
+  }
+  if(track&&text)track.hidden=el.hidden&&text.hidden;
+}
+function renderQuestCompass() {
+  const all=compassRows(),D=G.D,S=G.S,nav=compassNav(),views=QC.regions(D),current=QC.mapFor(D,{x:S.pos.x/32,y:S.pos.y/32});
+  const rows=all.filter(r=>compassView.filter==='all'||(compassView.filter==='active'?r.type!=='available':compassView.filter==='mission'?['bounty','companion'].includes(r.type):r.type===compassView.filter));
+  const selected=rows.find(r=>r.id===compassView.selected)||rows.find(r=>r.points.length)||null;
+  if(selected?.id!==compassView.selected)compassView.point=0;
+  compassView.selected=selected?.id||'';
+  const target=selected?.points[compassView.point]||selected?.points[0],guide=QC.guidanceTarget(D,S,all,nav.guide);
+  const view=views.find(v=>v.id===compassView.map)||(target?QC.mapFor(D,target):nav.waypoint?QC.mapFor(D,nav.waypoint):current);
+  const ids=new Set([view.id,current.id,...views.filter(v=>!v.id.startsWith('place:')).map(v=>v.id),...rows.flatMap(r=>r.points.map(p=>QC.mapFor(D,p).id)),...(S.discovered||[]).map(id=>'place:'+id)]);
+  if(nav.waypoint)ids.add(QC.mapFor(D,nav.waypoint).id);
+  const options=views.filter(v=>ids.has(v.id));
+  const filters=[['active','Active'],['all','All'],['quest','Quests'],['rescue','Rescues'],['mission','Missions'],['available','Available']];
+  const filterHtml=filters.map(([id,name])=>`<option value="${id}"${id===compassView.filter?' selected':''}>${name}</option>`).join('');
+  const pick=options.map(v=>`<option value="${esc(v.id)}"${v.id===view.id?' selected':''}>${v.town?'Town: ':v.id.startsWith('place:')?'Area: ':''}${esc(v.name)}</option>`).join('');
+  const legend=`<span class="qc-key"><i style="background:${QC.PLAYER_COLOR}"></i>You</span> <span class="qc-key"><i style="background:${QC.TYPES.quest.color}"></i>Quest</span> <span class="qc-key"><i style="background:${QC.TYPES.rescue.color}"></i>Rescue</span> <span class="qc-key"><i style="background:${QC.TYPES.bounty.color}"></i>Mission</span> <span class="qc-key"><i style="background:${QC.WAYPOINT_COLOR}"></i>Waypoint</span>`;
+  const list=rows.map(r=>`<li class="row"><span class="grow"><b><span style="color:${QC.TYPES[r.type].color}">◆</span> ${esc(r.title)}</b><small>${esc(r.detail)}${r.points.map(p=>'<br>'+esc(QC.locationText(D,p))).join('')||'<br>Location not mapped yet'}</small></span>${r.points.length?`<button data-qc-select="${esc(r.id)}" aria-pressed="${r.id===compassView.selected}">Locate</button>`:''}</li>`).join('');
+  const more=selected&&selected.points.length>1?`<p>Choose a destination:</p><div class="btns">${selected.points.map((p,i)=>`<button data-qc-point="${i}" aria-pressed="${i===compassView.point}">${esc(p.label)}</button>`).join('')}</div>`:'';
+  const tools=`<div class="btns"><button data-qc-place aria-pressed="${compassView.placing}">${compassView.placing?'Cancel placement':'Place waypoint'}</button><button data-qc-labels aria-pressed="${compassView.labels}">${compassView.labels?'Hide labels':'Show labels'}</button><button data-qc-off title="Hides the Compass button, menu page, map pins and arrow. Turn it back on in Menu > System > AddOns.">Turn Quest Compass off</button></div>`;
+  const waypoint=nav.waypoint?`<p><b>Personal waypoint</b><br>${esc(QC.locationText(D,nav.waypoint))}</p><div class="btns"><button data-qc-waypoint>Track waypoint</button><button data-qc-remove>Remove waypoint</button></div>`:'';
+  return compassCardHtml(nav,guide)+`<p>Tap a marker or choose Locate. Select Track to follow its current objective in game.</p><div class="mapTabs"><label>Filter <select data-qc-filter>${filterHtml}</select></label> <button data-qc-here>My location</button></div><label class="mapPick">Map <select data-qc-map>${pick}</select></label>${tools}${compassView.placing?'<p class="mapNote">Tap an exact map tile or enter coordinates below.</p>':''}<div class="mapBox qc-map-box${compassView.placing?' placing':''}" data-qc-view="${esc(view.id)}">${QC.mapSvg(D,S,view,rows,compassView.selected,{target:guide,waypoint:nav.waypoint,labels:compassView.labels,route:guide&&compassRoute&&compassRoute.key===guide.x+','+guide.y?compassRoute.route:null})}</div><div class="qc-legend">${legend}</div>${compassView.placing?`<div class="qc-coordinate"><label>Tile X <input type="number" data-qc-x min="${view.rect[0]}" max="${view.rect[2]}" step="1" value="${Math.floor(S.pos.x/32)}"></label><label>Tile Y <input type="number" data-qc-y min="${view.rect[1]}" max="${view.rect[3]}" step="1" value="${Math.floor(S.pos.y/32)}"></label><button data-qc-coordinate>Set waypoint</button></div>`:''}${selected?`<h4>${esc(selected.title)}</h4><p>${esc(selected.detail)}</p>${target?`<p><b>${esc(QC.locationText(D,target))}</b></p><div class="btns"><button data-qc-track>Track objective</button></div>`:''}`:''}${more}${waypoint}<h4>In-game compass</h4><div class="btns"><button data-qc-toggle aria-pressed="${nav.show}">${nav.show?'Hide in-game compass':'Show in-game compass'}</button>${guide?'<button data-qc-stop>Stop tracking</button>':''}</div><p class="mapNote">Arrow and dashed line show direct direction, not a safe or walkable route. Gates and terrain still apply.</p><h3 class="section">Objectives (${rows.length})</h3><ul class="list">${list||'<li class="empty">No objectives in this filter. Ask at an inn or quest board.</li>'}</ul>`;
+}
+function bindQuestCompass(body) {
+ const choosePin=(id,index=0,track=false)=>{const r=compassRows().find(r=>r.id===id);if(!r)return;compassView.selected=id;compassView.point=index;const p=r.points[index];if(p){compassView.map=QC.mapFor(G.D,p).id;if(track)setCompassGuide(r,p);}};
+ const place=p=>{if(!p){toast('Choose a valid map tile.');return;}const nav=compassNav();nav.waypoint=p;nav.guide={kind:'waypoint',point:p};nav.show=true;compassView.placing=false;refreshCompassGuide();renderSheet();};
+ body.onchange=e=>{if(e.target.matches('[data-qc-filter]')){compassView.filter=e.target.value;compassView.selected='';compassView.point=0;compassView.map='';renderSheet();}else if(e.target.matches('[data-qc-map]')){compassView.map=e.target.value;renderSheet();}};
+ body.onkeydown=e=>{const pin=e.target.closest('[data-qc-pin]');if(pin&&(e.key==='Enter'||e.key===' ')){e.preventDefault();choosePin(pin.dataset.qcPin,Number(pin.dataset.qcIndex),true);renderSheet();}};
+ body.onclick=e=>{
+  const nav=compassNav(),box=body.querySelector('[data-qc-view]'),view=QC.regions(G.D).find(v=>v.id===box?.dataset.qcView);
+  const svg=e.target.closest('svg.qc-map');
+  if(svg&&compassView.placing&&view){const matrix=svg.getScreenCTM();if(!matrix)return;const a=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());place(QC.waypointAt(G.D,view,a.x,a.y));return;}
+  const pin=e.target.closest('[data-qc-pin]');if(pin){choosePin(pin.dataset.qcPin,Number(pin.dataset.qcIndex),true);renderSheet();return;}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-qc-here'))compassView.map=QC.mapFor(G.D,{x:G.S.pos.x/32,y:G.S.pos.y/32}).id;
+  else if(b.dataset.qcSelect)choosePin(b.dataset.qcSelect,0,true);
+  else if(b.dataset.qcPoint!=null)choosePin(compassView.selected,Number(b.dataset.qcPoint),true);
+  else if(b.hasAttribute('data-qc-track')){const r=compassRows().find(r=>r.id===compassView.selected);setCompassGuide(r,r?.points[compassView.point]||r?.points[0]);closeSheet();return;}
+  else if(b.hasAttribute('data-qc-place'))compassView.placing=!compassView.placing;
+  else if(b.hasAttribute('data-qc-labels'))compassView.labels=!compassView.labels;
+  else if(b.hasAttribute('data-qc-coordinate')&&view){const x=body.querySelector('[data-qc-x]').valueAsNumber,y=body.querySelector('[data-qc-y]').valueAsNumber;if(!Number.isInteger(x)||!Number.isInteger(y)){toast('Enter whole tile coordinates.');return;}place(QC.waypointAt(G.D,view,(x-view.rect[0]+.5)*8,(y-view.rect[1]+.5)*8));return;}
+  else if(b.hasAttribute('data-qc-waypoint')&&nav.waypoint){nav.guide={kind:'waypoint',point:nav.waypoint};nav.show=true;}
+  else if(b.hasAttribute('data-qc-remove')){nav.waypoint=null;if(nav.guide?.kind==='waypoint')nav.guide=null;}
+  else if(b.hasAttribute('data-qc-off')){G.preferAddon('quest-compass',false);toast('Quest Compass is off. Turn it on again in Menu > System > AddOns.');closeSheet();return;}
+  else if(b.dataset.qcMode){nav.mode=b.dataset.qcMode;}
+  else if(b.hasAttribute('data-qc-toggle'))nav.show=!nav.show;
+  else if(b.hasAttribute('data-qc-stop'))nav.guide=null;
+  else return;
+  renderSheet();refreshCompassGuide();
+ };
+}
+
+let mapView = { town: '', tab: 'map' };
+function renderMap() {
+  const here = Maps.currentTown(), id = mapView.town && Maps.towns().some(t => t.id === mapView.town) ? mapView.town : here, known = Maps.knownTowns();
+  const tabs = `<div class="mapTabs" role="group" aria-label="Map view"><button class="r-btn r-btn--sm ${mapView.tab === 'map' ? 'r-btn--default' : 'r-btn--outline'}" data-mt="map">Map</button> <button class="r-btn r-btn--sm ${mapView.tab === 'key' ? 'r-btn--default' : 'r-btn--outline'}" data-mt="key">Key</button></div>`;
+  if (!id) return `<p class="empty">You have not found a town yet. Walk into one and its map opens here.</p>`;
+  const pick = known.length > 1 ? `<label class="mapPick">Town <select data-mtown>${known.map(t => `<option value="${t.id}"${t.id === id ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>` : '';
+  const c = Maps.contents(id), name = c.place.name;
+  if (mapView.tab === 'key') {
+    const used = new Set(c.blds.map(b => b.cat.id)), kinds = G.D.maps.kinds.filter(k => used.has(k.id)), pts = [...G.D.maps.points.filter(p => c.pts.some(q => q.type === p.id)), ...Maps.layers().filter(l => l.src !== 'bases' && c.pts.some(q => q.type === l.id))];
+    const legend = kinds.map(k => `<li class="row"><i class="mapSw" style="background:${k.color}"></i><span class="grow"><b>${esc(k.label)}</b></span></li>`).join('') + pts.map(p => `<li class="row"><i class="mapSw pt" style="background:${p.color}">${p.glyph}</i><span class="grow"><b>${esc(p.label)}</b></span></li>`).join('');
+    const nums = c.blds.map(b => `<li class="row"><i class="mapSw" style="background:${b.cat.color}">${b.n}</i><span class="grow"><b>${esc(b.name)}</b><small>${esc(b.cat.label)}${b.seen ? ' · you have been here' : ''}</small></span></li>`).join('');
+    const lay = Maps.layers(), been = known.map(t => esc(t.name)).join(', ');
+    const smart = G.S.prefs.intelligentMaps ? `<h4>Intelligent map</h4><ul class="list">${lay.map(l => `<li class="row"><i class="mapSw pt" style="background:${l.color}">${l.glyph}</i><span class="grow"><b>${esc(l.label)}</b><small>${esc(l.from)} (${l.how}): ${esc(l.why)}</small></span></li>`).join('') || '<li class="empty">Nothing extra yet. Travel with a fighter or a medic, or ask a friend like Ines or Kaia what they know.</li>'}</ul>` : `<p class="mapNote">Regular map. Ask Ines in Saltby about intelligent maps, or switch them on in Settings.</p>`;
+    return `${tabs}${pick}<h4>Key: ${esc(name)}</h4><ul class="list mapKey">${legend}<li class="row"><i class="mapSw you"></i><span class="grow"><b>You are here</b><small>Buildings with a dark outline are ones you have visited</small></span></li></ul><h4>Places in ${esc(name)}</h4><ul class="list">${nums || '<li class="empty">No buildings.</li>'}</ul>${smart}<h4>Towns you have been to</h4><p>${been || 'None yet.'}</p>`;
+  }
+  const seen = c.blds.filter(b => b.seen).length;
+  return `${tabs}${pick}<h4>${esc(name)}</h4><div class="mapBox">${Maps.svg(id)}</div><p class="mapNote">${c.blds.length} buildings, you have visited ${seen}. Tap Key for what the colours and numbers mean.</p>`;
+}
+function bindMap(body) {
+  body.onclick = e => { const t = e.target.closest('[data-mt]'); if (t) { mapView.tab = t.dataset.mt; renderSheet(); } };
+  body.onchange = e => { const s = e.target.closest('[data-mtown]'); if (s) { mapView.town = s.value; G.S.maps.last = s.value; renderSheet(); } };
+}
+function renderLand() {
+  const S = G.S, mine = Object.keys(S.land.plots).map(G.plotDef).filter(Boolean);
+  const rows = mine.map(def => { const p = S.land.plots[def.id], bp = G.blueprint(p.bp);
+    return `<li class="row"><span class="grow"><b>${esc(def.name)}</b><small>${p.done ? esc(bp.name) + ' finished' : bp ? `${esc(bp.name)}: stage ${p.stage + 1} of ${bp.stages.length}` : p.damaged ? 'Damaged, choose a restoration' : 'Empty plot'} · ${esc(G.D.world.places.find(x => x.id === def.place)?.name || '')}</small></span></li>`; }).join('');
+  return `<p>Construction level ${G.skillLevel('construction')}. Plots are sold in Emberwell, Saltby and Cairn.</p>${mine.length ? `<ul class="list">${rows}</ul>` : '<p class="empty">You own no land yet.</p>'}
+    <div class="btns"><button id="openBuild">Open Construction</button></div>`;
+}
+function bindLand(body) { body.onclick = e => { if (e.target.closest('#openBuild')) openConstruction(); }; }
+function renderGuilds() {
+  const S = G.S, rows = (G.D.guilds?.guilds || []).map(g => { const m = S.guilds[g.id];
+    return `<li class="row"><span class="grow"><b>${esc(g.name)}</b><small>${esc(g.leader)} · ${esc(g.base)} · ${esc(g.perkText)}</small></span>${m ? `<span class="num">Day ${m.joined}</span>` : '<span class="tag-planned">Not joined</span>'}</li>`; }).join('');
+  return `<p>Guilds sign you up at their halls. Walk to the door and press the action button.</p><ul class="list">${rows}</ul>`;
+}
+function renderAddons() {
+  const cards = (G.D.addons?.addons || []).map(a => {
+    const st = G.getAddonStatus(a.id);
+    return `<div class="addon-card"><div><h3>${String(a.number).padStart(2,'0')} · ${esc(a.name)}</h3><p>${esc(a.description)}</p><small>${esc(st.reason)}${st.requested && !a.implemented ? ' · Preference selected' : ''}</small></div><label class="addon-toggle"><input type="checkbox" data-addon="${esc(a.id)}" ${st.requested ? 'checked' : ''}><span>${a.implemented ? 'On' : 'Enable when available'}</span></label></div>`;
+  }).join('');
+  return `<h3 class="section">Optional world expansions</h3><p>Choose your AddOns for this save. This preview records preferences only; no guilds, quests or rewards activate until their gameplay is implemented.</p>${cards || '<p>No AddOns registered.</p>'}<h3 class="section">Audio preferences</h3><p>Independent of AddOns. Playback will use these preferences when implemented.</p><div class="addon-card"><label class="addon-toggle"><input type="checkbox" data-audio="soundtrack" ${G.S.audio.soundtrack ? 'checked' : ''}><span>Game soundtrack</span></label><label class="addon-toggle"><input type="checkbox" data-audio="performances" ${G.S.audio.performances ? 'checked' : ''}><span>Musical performances</span></label></div><p class="addon-feedback" role="status" aria-live="polite"></p>`;
+}
+function bindAddons(body) {
+  body.onchange = e => {
+    const el = e.target;
+    if (!el.matches('input[data-addon],input[data-audio]')) return;
+    const ok = el.dataset.addon ? G.preferAddon(el.dataset.addon, el.checked) : G.preferAudio(el.dataset.audio, el.checked);
+    renderSheet();
+    const msg = document.querySelector('.addon-feedback');
+    if (msg) msg.textContent = ok ? 'Preference saved.' : 'Local save unavailable; export a save packet to retain the change.';
+  };
+}
+
+let rebinding = null, ctlMsg = '';
+function renderControls() {
+  const c = G.S.controls;
+  const rows = C.actions().map(a => {
+    const code = c.keys[a.id];
+    const slot = a.slot ? `<select data-slot="${a.id}" aria-label="${esc(a.label)} action">${C.slotTargets().map(t => `<option value="${t.id}"${(c.slots[a.id] || 'none') === t.id ? ' selected' : ''}>${esc(t.label)}</option>`).join('')}</select>` : '';
+    const note = `<small>${esc(a.hint)}</small>`;
+    return `<li class="row"><span class="grow"><b>${esc(a.label)}</b>${note}${slot}</span><button class="keycap${rebinding === a.id ? ' listening' : ''}" data-rebind="${a.id}">${rebinding === a.id ? 'Press a key' : C.keyLabel(code)}</button></li>`;
+  }).join('');
+  return `<h3 class="section">Keyboard</h3><p>Tap a key button, then press the new key. Backspace clears it. Movement (WASD and arrows), Space, E, M and Esc stay fixed.</p>
+    <ul class="list">${rows}</ul><p class="addon-feedback" role="status" aria-live="polite">${esc(ctlMsg)}</p>
+    <button class="btn" id="ctlReset">Reset to defaults</button>
+    <h3 class="section">Touch</h3><p>Phones and iPads use the on-screen joystick and buttons. Custom touch layouts are planned.</p>`;
+}
+function bindControls(body) {
+  const redo = msg => { ctlMsg = msg || ''; rebinding = null; refreshHint(); renderSheet(); };
+  body.onclick = e => {
+    const b = e.target.closest('[data-rebind]');
+    if (b) { rebinding = b.dataset.rebind; ctlMsg = ''; renderSheet(); return; }
+    if (e.target.id === 'ctlReset') redo(C.resetControls().msg);
+  };
+  body.onchange = e => {
+    if (e.target.dataset.slot) redo(C.setSlot(e.target.dataset.slot, e.target.value).msg);
+  };
+}
+// A focused HUD button must never react to Space or Enter: those belong to Act. (This was opening the menu at random.)
+document.addEventListener('keydown', e => {
+  if (e.code !== 'Space' && e.code !== 'Enter' && e.code !== 'NumpadEnter') return;
+  const b = e.target.closest?.('button, a, [role="button"]');
+  if (b && !b.closest('#sheet, #dialog, #title, #creator')) { e.preventDefault(); b.blur(); }
+}, true);
+document.addEventListener('pointerup', e => { const b = e.target.closest?.('button'); if (b && !b.closest('#sheet, #dialog, #title, #creator')) setTimeout(() => b.blur(), 0); }, true);
+// While a key button is waiting, the next key press becomes the binding.
+document.addEventListener('keydown', e => {
+  if (!rebinding) return;
+  e.preventDefault(); e.stopPropagation();
+  if (e.code === 'Escape') { rebinding = null; ctlMsg = ''; renderSheet(); return; }
+  const r = C.setKey(rebinding, e.code);
+  ctlMsg = r.msg; if (r.ok) rebinding = null;
+  refreshHint(); renderSheet();
+}, true);
+
+function renderSkills() {
+  const by = {};
+  G.D.skills.skills.filter(s => !s.needsFlag || G.S.flags[s.needsFlag]).forEach(s => (by[s.category] ||= []).push(s));
+  return Object.entries(by).map(([cat, list]) => `<h3 class="section">${cat}</h3><ul class="list">` + list.map(s => {
+    if (s.planned) return `<li class="row planned"><span class="lvl">·</span><span class="grow"><b>${s.name}</b><small>${esc(s.blurb)}</small></span><span class="tag-planned">Planned</span></li>`;
+    const xp = G.S.skills[s.id], l = G.levelOf(xp), a = G.xpFor(l), b = G.xpFor(l + 1);
+    const pct = l >= G.D.skills.maxLevel ? 100 : Math.round(100 * (xp - a) / (b - a));
+    return `<li class="row"><span class="lvl">${l}</span><span class="grow"><b>${s.name}</b><small>${s.blurb} · ${xp} xp</small>
+      <div class="meter"><i style="width:${pct}%;background:${s.color}"></i></div></span></li>`;
+  }).join('') + '</ul>').join('') + `<p style="margin-top:14px">No classes. Every skill grows by doing it.</p>`;
+}
+function weaponLine(w) {
+  const bits = [`${w.damage} damage`, `${(w.cooldown / 1000).toFixed(2).replace(/0$/, '')}s swing`];
+  if (w.ranged) bits.push(`ranged (reach ${w.reach})`); else if (w.reach >= 62) bits.push('long reach');
+  if (w.mounted) bits.push(`${w.mounted}x power on horseback`); if (w.hunt) bits.push('bonus when hunting'); if (w.double && w.family === 'katana') bits.push(`${Math.round(w.double * 100)}% strikes twice`);
+  return bits.join(' · ');
+}
+const CATS = [['food', 'Food and drink'], ['fruit', 'Fruit'], ['veg', 'Vegetables'], ['grain', 'Grain'], ['meat', 'Meat'], ['hide', 'Hides and fur'], ['fish', 'Fish'], ['animal', 'Farm goods'], ['material', 'Materials'], ['tool', 'Tools'], ['tech', 'Tech'], ['quest', 'Quest items'], ['other', 'Other']];
+const catOf = it => it.quest ? 'quest' : (it.cat === 'drink' ? 'food' : it.cat) || (it.use ? 'food' : 'material');
+const ico = it => `<img class="ico" alt="" src="${itemIcon(it)}">`;
+function renderBag() {
+  const S = G.S, by = {};
+  for (const [id, n] of Object.entries(S.inv)) { const it = G.item(id); if (!it || n < 1) continue; (by[catOf(it)] ||= []).push([it, n]); }
+  const open = S.prefs.bagOpen ?? null;
+  const html = CATS.filter(([c]) => by[c]).map(([c, label]) => {
+    const list = by[c].sort((a, b) => a[0].name.localeCompare(b[0].name)), total = list.reduce((t, [, n]) => t + n, 0);
+    return `<details class="cat" data-cat="${c}" ${open === null || open === c ? 'open' : ''}><summary>${label}<small>${list.length} kind${list.length === 1 ? '' : 's'} · ${total}</small></summary><ul class="list">${list.map(([it, n]) =>
+      `<li class="row">${ico(it)}<span class="grow"><b>${esc(it.name)}</b><small>${it.opens ? esc(it.blurb || 'Quest item') : it.quest ? 'Quest item' : 'Worth ' + G.priceFor(it.id) + ' gold each'}${it.use?.heal ? ` · heals ${it.use.heal}` : ''}${it.use?.meal ? ` · ${G.MEAL_LABEL[it.use.meal.kind]} (${it.use.meal.minutes} min)` : ''}</small></span><span class="num">× ${n}</span>${it.use ? `<button data-use="${it.id}">${esc(it.use.label || 'Use')}</button>` : it.opens ? `<button data-opens="${it.id}">Use</button>` : ''}</li>`).join('')}</ul></details>`;
+  }).join('');
+  const k = id => C.keyLabel(S.controls.keys[id]);
+  return `<p class="note">Your backpack, sorted. Worn gear is on the Gear tab. Weapons have their own icon (the sword) and magic has the unicorn.</p>` + (html || `<p class="empty">Nothing yet. Chop a tree, harvest some wheat or plant a garden.</p>`);
+}
+function bindBag(body) {
+  body.onclick = e => {
+    const o = e.target.closest('[data-opens]'); if (o) { if (G.item(o.dataset.opens)?.opens === 'questCompass') openQuestCompass(); return; }   // v0.25.3.5: the Wayfinder's Compass opens the Quest Compass
+    const b = e.target.closest('[data-use]'); if (!b) return;
+    eatItem(b.dataset.use);
+  };
+}
+// ----- Gear: what you wear, by body part -----
+let eqOpen = null;
+const TIERS = () => G.D.weapons.tiers;
+function gearLine(g) {
+  const out = [];
+  if (g.defense) out.push(`blocks ${g.defense + G.enchantLevel(g.id) * (G.D.enchant?.per?.armor?.defense || 3)}%`);
+  for (const [k, v] of Object.entries(g.stat || {})) out.push(k === 'maxHp' ? `+${v} health` : k === 'damage' ? `+${v} damage` : k === 'filter' ? 'filters spore air' : `${k} ${v}`);
+  for (const sp of g.spells || []) out.push('teaches ' + (G.spell(sp)?.name || sp));
+  return out.join(' · ') || 'no bonus';
+}
+function renderEquip() {
+  const S = G.S, slots = G.gearSlots(), groups = [...new Set(slots.map(x => x.group))];
+  const own = G.D.gear.gear.filter(g => S.gearOwned.includes(g.id)).length, all = G.D.gear.gear.length;
+  const html = groups.map(gr => `<div class="slotgroup"><h4>${esc(gr)}</h4>` + slots.filter(x => x.group === gr).map(sl => {
+    const id = S.gear[sl.id], g = id && G.gearDef(id), t = g && TIERS()[g.tier || 'ok'];
+    const cands = S.gearOwned.map(G.gearDef).filter(c => c && (c.slot === sl.id || (c.slot === 'ring' && sl.ring)));
+    const pick = eqOpen === sl.id ? `<div class="pickrow">${cands.map(c => `<button class="${S.gear[sl.id] === c.id ? 'primary' : 'ghost'}" data-wear="${c.id}" data-into="${sl.id}">${esc(c.name)}</button>`).join('') || '<small>You do not own anything for this slot yet.</small>'}${g ? `<button class="ghost" data-unwear="${sl.id}">Take off</button>` : ''}</div>` : '';
+    return `<div class="slot ${g ? 'full' : ''}" ${g ? `style="--tier:${t.color}"` : ''}><span class="sl">${esc(sl.label)}</span><span class="grow">${g ? `<span class="dot" style="background:${g.color}"></span> <b>${esc(g.name)}</b>${g.tech ? ' <span class="tier-chip">Tech</span>' : ''}<br><small>${esc(gearLine(g))}</small>` : '<small>Empty</small>'}</span><button class="ghost" data-slot="${sl.id}" aria-expanded="${eqOpen === sl.id}">${cands.length ? 'Change' : 'View'}</button></div>${pick}`;
+  }).join('') + '</div>').join('');
+  return `<p>You own ${own} of ${all} pieces. Armor adds up across everything you wear (up to 80% blocked). Blacksmiths sell some; chests and kills drop the rest. Tech pieces are a 1% drop from kills.</p>${html}`;
+}
+function bindEquip(body) {
+  body.onclick = e => {
+    const el = e.target.closest('[data-slot],[data-wear],[data-unwear]'); if (!el) return;
+    if (el.dataset.slot) eqOpen = eqOpen === el.dataset.slot ? null : el.dataset.slot;
+    else if (el.dataset.wear) G.equipGear(el.dataset.wear, el.dataset.into);
+    else if (el.dataset.unwear) G.unequipGear(el.dataset.unwear);
+    refreshHud(); renderSheet();
+  };
+}
+// ----- Magic: the unicorn -----
+function renderMagic() {
+  const S = G.S, M = G.D.magic, known = S.magic.known, ent = S.magic.entries, sc = Object.fromEntries(M.schools.map(x => [x.id, x.color]));
+  if (!ent.length) return `<p class="empty">You have not found any magic yet. Learn your first spell in the Terminal, at a shrine, or from a piece of old tech.</p>`;
+  const act = known.includes(S.magic.active) ? S.magic.active : known[0], slots = G.spellSlots();
+  const bar = `<h3 class="section">Quick slots</h3><p class="note">Slotted spells are your favorites (★): they get touch buttons, keys (1 to 4 by default, rebindable in Controls) and sit first on the magic wheel (hold ${C.keyLabel(S.controls.keys.spellwheel) || 'U'}). On any learned spell, press a slot number to equip it.</p><div class="slotbar">${slots.map((x, i) => `<div class="qslot ${x ? 'full' : ''}" style="--c:${x ? sc[x.school] : '#555'}"><span class="n">${i + 1}</span><span class="grow">${x ? `<b>${esc(x.name)}</b><br><small>${x.mana} mana</small>` : '<small>Empty</small>'}</span>${x ? `<button class="ghost" data-sp="clear" data-i="${i}" aria-label="Clear slot ${i + 1}">×</button>` : ''}</div>`).join('')}</div>`;
+  return `<p>Mana <b>${Math.floor(S.mana)}</b> of ${M.mana.max}. ${C.keyLabel(S.controls.keys.magic)} casts your Z spell.</p>` + bar +
+    M.schools.map(s => { const list = M.spells.filter(sp => sp.school === s.id && ent.includes(sp.id)); if (!list.length) return '';
+      return `<h3 class="section">${esc(s.name)}</h3>` + list.map(sp => { const k = known.includes(sp.id), at = S.magic.slots.indexOf(sp.id);
+        return `<div class="spellcard"><span class="orbdot" style="background:${s.color}"></span><span class="grow"><b>${esc(sp.name)}</b>${at >= 0 ? ` <span class="tag-planned">★ Slot ${at + 1}</span>` : ''}${act === sp.id ? ' <span class="tag-planned">Z</span>' : ''}<br><small>${esc(sp.blurb || '')}<br>${sp.mana} mana · ${sp.cooldown}s cooldown${k ? '' : ' · not learned yet'}</small></span>
+          ${k ? `<span class="btns"><span class="eqrow" role="group" aria-label="Equip ${esc(sp.name)}">${[0, 1, 2, 3].map(i => `<button class="${at === i ? 'primary' : 'ghost'}" data-sp="slot" data-i="${i}" data-id="${sp.id}" aria-pressed="${at === i}">${i + 1}</button>`).join('')}</span><button class="ghost" data-sp="active" data-id="${sp.id}">Z</button><button data-sp="cast" data-id="${sp.id}">Cast</button></span>` : `<button data-sp="learn" data-id="${sp.id}">Learn</button>`}</div>`; }).join(''); }).join('');
+}
+function bindMagic(body) {
+  body.onclick = e => {
+    const b = e.target.closest('[data-sp]'); if (!b) return; const id = b.dataset.id, i = +b.dataset.i;
+    if (b.dataset.sp === 'active') { G.S.magic.active = id; toast(`${G.spell(id).name} is your Z spell.`, 'good'); }
+    else if (b.dataset.sp === 'slot') { const at = G.S.magic.slots.indexOf(id); G.setSpellSlot(i, at === i ? null : id); }
+    else if (b.dataset.sp === 'clear') G.setSpellSlot(i, null);
+    else if (b.dataset.sp === 'learn') { const r = G.learnSpell(id); toast(r === 'ok' ? `Learned ${G.spell(id).name}.` : 'You cannot learn that yet.', r === 'ok' ? 'good' : ''); }
+    else if (b.dataset.sp === 'cast') { closeSheet(); const lines = UI.cast ? UI.cast(id) : ['Not in the world right now.']; toast(lines[0] || '', ''); return; }
+    refreshHud(); refreshSpellBar(); renderSheet();
+  };
+}
+// ----- Farm: garden beds on your land -----
+function renderFarm() {
+  const S = G.S, C0 = G.D.crops, rows = G.beds(); if (!rows.length) return '<p class="empty">Buy a plot of land first.</p>';
+  const opts = C0.groups.map(g => `<optgroup label="${esc(g.label)}">${C0.crops.filter(c => c.group === g.id).map(c => `<option value="${c.id}">${esc(c.name)} · ${c.seed}g · ${c.days}d${c.regrow ? ' · regrows' : ''}</option>`).join('')}</optgroup>`).join('');
+  const byPlot = {}; rows.forEach(r => (byPlot[r.plot] ||= []).push(r));
+  const ready = rows.filter(r => G.bedReady(r.bed)).length;
+  return `<p>Farming level ${G.skillLevel('farming')}. Seeds cost gold and grow by the day. Fruit keeps giving after the first harvest.</p><div class="btns"><button class="primary" data-f="all" ${ready ? '' : 'disabled'}>Harvest all ready (${ready})</button><button class="ghost" data-f="waterall">Water every bed</button></div><p class="note">Watering a bed grows it a day closer, once a day per bed.${G.hasBloom() ? ' Your Bloom spell (Jon\'s thumb drive) does it for every bed at once.' : ' Hale Pruitt in Applewick has a spell that does it for the whole plot.'}</p>` +
+    Object.entries(byPlot).map(([plot, list]) => `<h3 class="section">${esc(G.plotDef(plot)?.name || plot)}</h3><ul class="list">${list.map(({ i, bed }) => {
+      if (!bed) return `<li class="row"><span class="grow"><b>Bed ${i + 1}</b><small>Empty</small></span><select class="r-input" data-sel="${plot}:${i}" aria-label="Crop for bed ${i + 1}">${opts}</select><button data-f="plant" data-plot="${plot}" data-i="${i}">Plant</button></li>`;
+      const c = G.cropDef(bed.crop), ok = G.bedReady(bed), left = G.bedDaysLeft(bed), pct = Math.round(100 * (1 - left / c.days));
+      return `<li class="row">${ico(G.item(c.id))}<span class="grow"><b>${esc(c.name)}</b><small>${ok ? 'Ready to harvest' : `${left} day${left === 1 ? '' : 's'} to go`}</small><div class="meter"><i style="width:${pct}%;background:#7fbf5a"></i></div></span>${ok ? `<button class="primary" data-f="harvest" data-plot="${plot}" data-i="${i}">Harvest</button>` : `<button class="ghost" data-f="water" data-plot="${plot}" data-i="${i}" ${bed.wetDay === S.time.day ? 'disabled' : ''}>${bed.wetDay === S.time.day ? 'Watered' : 'Water'}</button>`}</li>`; }).join('')}</ul>`).join('');
+}
+function bindFarm(body) {
+  body.onclick = e => {
+    const b = e.target.closest('[data-f]'); if (!b) return; let r;
+    if (b.dataset.f === 'plant') { const sel = body.querySelector(`[data-sel="${b.dataset.plot}:${b.dataset.i}"]`); r = G.plant(b.dataset.plot, +b.dataset.i, sel.value); }
+    else if (b.dataset.f === 'harvest') r = G.harvest(b.dataset.plot, +b.dataset.i);
+    else if (b.dataset.f === 'water') r = G.waterBed(b.dataset.plot, +b.dataset.i);
+    else if (b.dataset.f === 'waterall') { const n = G.waterAll(); r = { ok: !!n, msg: n ? `Watered ${n} bed${n === 1 ? '' : 's'}.` : 'Nothing needs water.' }; }
+    else { const got = G.harvestAll(), t = Object.entries(got).map(([k, n]) => `${n} ${G.item(k).name}`).join(', '); r = { ok: !!t, msg: t ? 'Harvested ' + t : 'Nothing is ready.' }; }
+    toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet();
+  };
+}
+// ----- Horse -----
+function renderHorse() {
+  const S = G.S, h = G.horse(), cfg = G.horseCfg(); if (!h) return '<p class="empty">You have no horse. Own some land, then press the action button next to a horse at Hartfield Ranch.</p>';
+  const food = (cfg.likes || []).map(id => `<button class="ghost" data-h="feed" data-id="${id}" ${S.inv[id] > 0 ? '' : 'disabled'}>Feed ${esc(G.item(id)?.name || id)} (${S.inv[id] || 0})</button>`).join('');
+  return `<h3 class="section">${esc(h.name)}</h3><p>${G.horseKin() ? `${esc(h.name)} is kin. They follow you when you are on foot.` : `Feed ${esc(h.name)} carrots or oats to grow closer. At bond ${cfg.kinBond} they become kin and follow you.`}</p>
+    <div class="meter"><i style="width:${h.bond}%;background:#e5849b"></i></div><small>Bond ${h.bond}/100 · fed ${h.fed.day === S.time.day ? h.fed.n : 0}/${cfg.feedPerDay} today</small>
+    <div class="btns"><button class="primary" data-h="ride">${S.mounts.riding ? 'Get off' : 'Ride'} (${C.keyLabel(S.controls.keys.ride) || 'R'})</button>${food}</div><p class="note">Riding is ${cfg.rideSpeed}x your walking speed. You cannot ride on a boat.</p>
+    <form class="r-card" data-hform><label>Name <input class="r-input" id="hName" maxlength="16" value="${esc(h.name)}"></label> <button class="ghost" type="submit">Rename</button></form>`;
+}
+function bindHorse(body) {
+  body.onclick = e => {
+    const b = e.target.closest('[data-h]'); if (!b) return;
+    if (b.dataset.h === 'feed') { const r = G.feedHorse(b.dataset.id); toast(r.msg, r.ok ? 'good' : ''); }
+    else if (b.dataset.h === 'ride') { UI.onRide && UI.onRide(); }
+    refreshHud(); renderSheet();
+  };
+  body.onsubmit = e => { e.preventDefault(); if (G.renameHorse($('hName').value)) toast('Renamed.', 'good'); renderSheet(); };
+}
+// ---------- MarkBook: the people you have met ----------
+let mbSel = null;
+const hearts = a => `<div class="meter"><i style="width:${a}%;background:#e5849b"></i></div>`;
+// MarkBook portraits: the head and shoulders cut from the same v6 sprite the world uses, so a person looks the same everywhere
+const faceCache = {};
+function portrait(id, px = 56) {
+  const key = id + px; if (key in faceCache) return faceCache[key];
+  let url = '';
+  try {
+    const rec = G.D?.sprites?.people?.[id]; if (!rec) return faceCache[key] = '';
+    const src = v6frame(rec, 'idle', 0), c = document.createElement('canvas'); c.width = c.height = px * 2;
+    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.fillStyle = '#e4dcc4'; x.beginPath(); x.arc(px, px, px, 0, 7); x.fill(); x.save(); x.clip();
+    const w = src.width, sx = w * .3, sy = w * .035, sw = w * .4; x.drawImage(src, sx, sy, sw, sw, 0, 0, px * 2, px * 2); x.restore(); url = c.toDataURL();
+  } catch { url = ''; }
+  return faceCache[key] = url;
+}
+const face = (id, px = 56, cls = 'mbface') => { const u = portrait(id, px); return u ? `<img class="${cls}" src="${u}" width="${px}" height="${px}" alt="">` : ''; };
+function renderMarkBook() {
+  const S = G.S, ids = Object.keys(S.markbook.met).filter(id => G.npcInfo(id));
+  if (mbSel && S.markbook.met[mbSel]) {
+    const n = G.npcInfo(mbSel), m = S.markbook.met[mbSel], left = Math.max(0, G.DAILY_CAP - (m.todayDay === S.time.day ? m.today : 0));
+    const gifts = G.giftable().map(k => { const it = G.item(k), liked = (n.likes || []).includes(k);
+      return `<li class="row"><span class="dot" style="background:${it.color}"></span><span class="grow"><b>${esc(it.name)}</b><small>You have ${S.inv[k]}${liked ? ' · ' + esc(n.name.split(' ')[0]) + ' likes this' : ''}</small></span><button data-gift="${k}" ${left ? '' : 'disabled'}>Give</button></li>`; }).join('');
+    const look = S.flags.markbookUpgrade
+      ? `<h3 class="section">Look tags</h3><p>Copy these into PixAI or any image generator. Nothing is sent anywhere by the game.</p><textarea id="mbTags" readonly rows="3">${esc(n.tags || '')}</textarea><div class="btns"><button class="ghost" id="mbCopy">Copy tags</button></div><p class="note">Portrait upload is planned.</p>`
+      : `<p class="note">Georgy can upgrade your MarkBook with the JumpDrive. Look tags unlock then.</p>`;
+    return `<button class="ghost" data-back>Back to the book</button><h3 class="section mbhead">${face(mbSel, 88, 'mbface big')}${esc(n.name)}</h3><p>${esc(n.role)} · ${esc(n.where)}${n.rank ? ' · ' + esc(n.rank) : ''}${n.visiting ? ' · visiting' : ''}${n.proposed ? ' · new draft character' : ''}</p><p>${esc(n.bio)}</p>
+      <ul class="list"><li class="row"><span class="grow"><b>${G.stageOf(m.affection)}</b><small>Affection ${m.affection}% · met on day ${m.first}, last seen day ${m.last}</small>${hearts(m.affection)}</span></li></ul>
+      <p class="note">Affection from talking and gifts is capped at ${G.DAILY_CAP} per person per day (${left} left today). High affection does not unlock romance or kinship by itself.</p>
+      <h3 class="section">Give a gift</h3><ul class="list">${gifts || '<li class="row"><span class="grow"><small>Nothing in your bag to give.</small></span></li>'}</ul><p class="addon-feedback" id="mbMsg" role="status"></p>${look}`;
+  }
+  const rows = ids.map(id => { const n = G.npcInfo(id), m = S.markbook.met[id];
+    return `<li class="row" data-mb="${id}" role="button" tabindex="0">${face(id)}<span class="grow"><b>${esc(n.name)}</b><small>${esc(n.role)} · ${esc(n.where)} · ${G.stageOf(m.affection)}</small>${hearts(m.affection)}</span><span class="num">${m.affection}%</span></li>`; }).join('');
+  return `<p>People you have actually met. Talk to someone to add them; ${ids.length} so far.</p>${rows ? `<ul class="list">${rows}</ul>` : '<p class="empty">Nobody yet. Talk to the people of Emberwell.</p>'}`;
+}
+function bindMarkBook(body) {
+  body.onclick = async e => {
+    const row = e.target.closest('[data-mb]'), back = e.target.closest('[data-back]'), gift = e.target.closest('[data-gift]');
+    if (row) { mbSel = row.dataset.mb; renderSheet(); }
+    else if (back) { mbSel = null; renderSheet(); }
+    else if (gift) { const r = G.giveGift(mbSel, gift.dataset.gift); renderSheet(); const m = $('mbMsg'); if (m) m.textContent = r.msg; }
+    else if (e.target.id === 'mbCopy') {
+      const t = $('mbTags'); try { await navigator.clipboard.writeText(t.value); e.target.textContent = 'Copied'; } catch { t.select(); e.target.textContent = 'Select and copy'; }
+    }
+  };
+  body.onkeydown = e => { const row = e.target.closest?.('[data-mb]'); if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); mbSel = row.dataset.mb; renderSheet(); } };
+}
+
+const qTag = k => `<span class="qtag q-${k}">${{ prog: 'In progress', done: 'Complete', new: 'New' }[k]}</span>`;
+function questRows() {                                  // v0.20.3: every quest, job and bounty with a status
+  const S = G.S, out = { prog: [], done: [], new: [] }, add = (k, t, sm, id) => out[k].push(`<li class="row"><span class="grow"><b>${esc(t)} ${qTag(k)}</b><small>${sm}</small></span>${id && k !== 'done' ? locatePin(id) : ''}</li>`);
+  for (const q of G.D.quests.quests) { const st = S.quests[q.id];
+    if (st) { st.done ? add('done', q.title, 'Complete') : add('prog', q.title, esc(q.steps[st.step]?.text || 'Objective needs review'), 'quest:' + q.id); } else if (G.questAvailable(q)) add('new', q.title, esc(q.hint || 'Someone has something to ask.'), 'available:' + q.id); }
+  for (const f of G.D.followers.followers.filter(f => f.quest && S.followers.quests[f.quest.id])) { const st = S.followers.quests[f.quest.id], q = f.quest, nm = G.npcInfo(f.id).name;
+    st.done ? add('done', q.title, 'Complete') : add('prog', q.title, st.step === 0 ? `${esc(nm)} has something to ask. Open Followers (F).` : st.step === 1 ? esc(q.clue) : `Take ${esc(q.itemName)} back to ${esc(nm.split(' ')[0])}.`); }
+  for (const [id, st] of Object.entries(S.rescues || {})) { const r = G.rescueDef(id); if (!r) continue; const left = G.captorsLeft(id);
+    if (st.state === 'active') add('prog', r.title, `${esc(r.brief)}<br>${left ? left + ' captor' + (left > 1 ? 's' : '') + ' to deal with' : 'The way is clear. Go and free them.'}${r.base ? ` · Held at ${esc(G.baseDef(r.base)?.name || '')}` : ''}`, 'rescue:' + id);
+    else if (st.state === 'done') add('done', r.title, `${r.enslaved ? 'Freed' : 'Rescued'} on day ${st.day}`); }
+  for (const b of G.basesTaken()) add('prog', 'Bounty: ' + b.name, `${esc(b.region)} · ${G.baseLeft(b.id)} of ${G.baseTotal(b.id)} guards left · pays ${b.bounty} gold on top of the prize`);
+  for (const b of G.BS().bases) { const st = S.bases?.[b.id]; if (st?.clears) add('done', 'Cleared: ' + b.name, `Cleared ${st.clears} time${st.clears > 1 ? 's' : ''}${G.baseUp(b.id) ? '. The garrison is back.' : '. It is quiet for now.'}`); }
+  return out;
+}
+function renderQuests() {
+  const q = questRows(), sec = (t, a) => a.length ? `<h3 class="section">${t}</h3><ul class="list">${a.join('')}</ul>` : '';
+  const sc = G.secretCount(), found = G.secretBoxes().filter(b => G.secretFound(b.id));
+  const treasure = `<h3 class="section">Secret treasure</h3><p>Purple plastic boxes are hidden in every large region. None are on any map. Lumen glows purple when you are close. Inns pass along rumors. Found: ${sc.found} of ${sc.total}.</p>${found.length ? `<ul class="list">${found.map(b => `<li class="row"><span class="grow"><b>${esc(G.D.world.places.find(p => p.id === b.place)?.name || b.place)}</b><small>Found on day ${G.S.secrets.found[b.id].day}</small></span></li>`).join('')}</ul>` : ''}`;
+  const none = !q.prog.length && !q.done.length && !q.new.length;
+  const recent = [...G.S.log].reverse().filter(e => /^(Rescue job|Rescued|Freed|Took the bounty|Cleared|Quest|Paid|Joined)/.test(e.text) || /quest|rescue|bounty|cleared/i.test(e.text)).slice(0, 12);
+  const logHtml = `<h3 class="section">Quest log</h3>${recent.length ? `<ul class="list">${recent.map(e => `<li class="row logrow"><span class="grow">${esc(e.text)}</span><small>Day ${e.day}</small></li>`).join('')}</ul>` : '<p class="empty">Nothing logged yet. Take a job at an inn or a quest board.</p>'}`;
+  return `<div class="btns"><button data-qc-open="">🧭 Quest Compass</button></div>` + (none ? `<p class="empty">No quests yet. Ask around at an inn, or read a quest board in town.</p>` : sec('In progress', q.prog) + sec('Available', q.new) + sec('Complete', q.done)) + logHtml + treasure;
+}
+function baseRow(b) {
+  const st = G.baseStatus(b.id), K = G.baseKind(b.id), P = b.prize || {}, tag = { open: 'new', fighting: 'prog', taken: 'prog', cleared: 'done' }[st];
+  const txt = st === 'cleared' ? 'Quiet for now' : st === 'fighting' ? 'Fighting' : st === 'taken' ? 'Bounty taken' : 'Open';
+  const tk = G.S.bases?.[b.id]?.taken, canTake = G.baseUp(b.id) && !tk && b.bounty;
+  return `<li class="row"><span class="grow"><b>${esc(b.name)} <span class="qtag q-${tag}">${txt}</span></b><small>${esc(K.name)} · ${esc(b.region)}${G.baseUp(b.id) ? ` · ${G.baseLeft(b.id)} guards` : ''} · prize ${P.gold || 0} gold${b.bounty ? ' + bounty ' + b.bounty : ''}</small></span>${canTake ? `<button data-btake="${b.id}">Take the bounty</button>` : ''}</li>`;
+}
+function renderJobs() {
+  const S = G.S, bases = G.BS().bases;
+  const byRegion = ['frontier', 'k1', 'k2'].map(k => ({ k, rows: bases.filter(b => b.kingdom === k || (k === 'k1' && b.kingdom === 'applewick')) }));
+  const names = { frontier: 'The Frontier', k1: 'Aldermark and Applewick', k2: 'Lyceria' };
+  const active = Object.entries(S.rescues || {}).filter(([, st]) => st.state === 'active');
+  return `<p>Hostage jobs, bounties and the enemy bases around the kingdoms. Bases come back after a few days, so you can clear them again for a smaller prize. Walk up to one and use Scout to see what holds it.</p>
+    <h3 class="section">Open jobs</h3>${active.length ? `<ul class="list">${active.map(([id]) => { const r = G.rescueDef(id), left = G.captorsLeft(id); return `<li class="row"><span class="grow"><b>${esc(r.title)} ${qTag('prog')}</b><small>${esc(r.brief)}${left ? ` · ${left} to deal with` : ' · The way is clear.'}</small></span></li>`; }).join('')}</ul>` : '<p class="empty">No hostage jobs open. Read the Rumors tab at an inn or the Quest board in town.</p>'}
+    ${byRegion.map(g => `<h3 class="section">${names[g.k]}</h3><ul class="list">${g.rows.map(baseRow).join('')}</ul>`).join('')}`;
+}
+function renderStory() {
+  const ch = G.storyChapters(), done = ch.filter(c => c.done).length, voices = G.storyVoices();
+  const row = c => `<li class="row"><span class="grow"><b>${esc(c.title)} <span class="qtag q-${c.done ? 'done' : 'new'}">${c.done ? 'Remembered' : 'Still ahead'}</span></b><small>${c.done ? esc(c.recap) : esc(c.hint || 'Not yet. Keep exploring.')}</small></span></li>`;
+  return `<p>Our story so far, kept in your own words. ${done} of ${ch.length} chapters are behind you. Everything here is DRAFT until it is reviewed.</p><ul class="list">${ch.map(row).join('')}</ul>
+    ${voices.length ? `<h3 class="section">What your followers say</h3><ul class="list">${voices.map(v => `<li class="row"><span class="grow"><b>${esc(v.name)}</b><small>${esc(v.text)}</small></span></li>`).join('')}</ul>` : ''}`;
+}
+function bindJobs(body) { body.onclick = e => { const b = e.target.closest('[data-btake]'); if (b && G.baseTake(b.dataset.btake)) { toast(`Bounty taken: ${G.baseDef(b.dataset.btake).name}`, 'gold big'); refreshQuest(); renderSheet(); } }; }
+const standTier = (tiers, v) => [...tiers].reverse().find(([min]) => v >= min)?.[1] || tiers[0][1];
+function renderStatus() {
+  const S = G.S, ST = G.D.status, em = S.emancipation || {};
+  const val = { folk: em.folk || 0, k1: S.kingdom?.standing || 0, k2: G.lyStanding() }, cards = ST.kingdoms.map(k => {
+    const tiers = k.tiersFrom === 'lyceria' ? G.LY().tiers : k.tiers, v = val[k.stand] ?? 0, noble = k.nobles ? em[k.nobles] || 0 : null;
+    let gate = '';
+    if (k.gate) { const open = !!S.flags[k.gate.flag], g = G.npcInfo(k.gate.guard), st = !open && g ? G.npcStage(g) : null, opens = !!st && (st.set || []).includes(k.gate.flag), talk = !!st && !opens && (st.set || []).length > 0, nm = esc(g?.name || 'The gate guard');
+      gate = `<div class="gatebox ${open ? 'open' : opens || talk ? 'ready' : 'shut'}"><b>${esc(k.gate.title)}: ${open ? 'open' : opens ? 'ready to open' : talk ? 'the guard wants a word' : 'shut'}</b><small>${open ? 'You can pass.' : opens ? `Talk to ${nm} at ${esc(k.gate.where)}. They will open it for you.` : talk ? `Talk to ${nm} at ${esc(k.gate.where)}. They have something to tell you first.` : `${nm} keeps it, at ${esc(k.gate.where)}. ${esc((st?.lines || [])[0] || '')}`}</small></div>`; }
+    const here = G.BS().bases.filter(b => (k.bases || []).includes(b.kingdom)), done = here.filter(b => S.bases?.[b.id]?.clears).length;
+    return `<div class="statuscard"><h3 class="section">${esc(k.name)}</h3><small>${esc(k.sub)}</small>
+      <ul class="list"><li class="row"><span class="grow"><b>${esc(k.label)}</b><small>${esc(standTier(tiers, v))}</small></span><span class="num">${v}</span></li>
+      ${noble !== null ? `<li class="row"><span class="grow"><b>Name with the nobles</b><small>Freeing people the nobles hold costs you here.</small></span><span class="num">${noble}</span></li>` : ''}
+      <li class="row"><span class="grow"><b>Enemy bases cleared</b><small>${esc(k.todo)}</small></span><span class="num">${done} of ${here.length}</span></li></ul>${gate}</div>`;
+  }).join('');
+  const order = S.order?.joined ? `<div class="statuscard"><h3 class="section">The BlackBeast Order</h3><ul class="list"><li class="row"><span class="grow"><b>Black Magic status</b><small>${esc(G.orderTitle())}</small></span><span class="num">${G.orderStatus()}</span></li></ul></div>` : '';
+  const title = G.dukeTitle(), cp = S.flags?.cossackPeace;
+  return `<p>Where you stand in each land, and what its gate guard is waiting for.${title ? ` You are ${esc(title)}.` : ''}</p>${cards}${order}
+    <div class="statuscard"><h3 class="section">Everywhere</h3><ul class="list"><li class="row"><span class="grow"><b>People freed or rescued</b></span><span class="num">${G.rescuesDone()}</span></li><li class="row"><span class="grow"><b>Enemy bases cleared</b><small>All clears, counting repeats</small></span><span class="num">${G.basesCleared()}</span></li>${cp ? '<li class="row"><span class="grow"><b>Peace with the cossacks</b><small>The riders stand down at the camps.</small></span><span class="num">Yes</span></li>' : ''}</ul></div>`;
+}
+function renderCrest() {
+  const S = G.S, cfg = G.D.crest.box, owned = new Set(S.crestBox.awards);
+  const known = new Set(cfg.awards.map(a => a.id));
+  const count = owned.size + S.crestBox.legacyMarks.length;
+  const badge = (a, got, detail) => `<li class="crest-badge ${got ? 'earned' : 'unearned'}"><span class="crest-badge-icon">${icon(a.icon)}</span><span class="crest-badge-copy"><b>${esc(a.name)}</b><small>${esc(detail)}</small><span class="crest-status">${got ? 'Earned' : a.future ? 'Future' : 'Not earned'}</span></span></li>`;
+  const groups = cfg.categories.map(c => {
+    const list = cfg.awards.filter(a => a.category === c.id);
+    const extras = c.id === 'legacy' ? [
+      ...S.crestBox.legacyMarks.map(mark => ({name: 'Legacy mark: ' + mark, icon: mark, description: 'Preserved from an earlier save.'})),
+      ...[...owned].filter(id => !known.has(id)).map(id => ({name: id, icon: 'star', description: 'Preserved award from an unrecognized catalog.'}))
+    ] : [];
+    if (c.id === 'legacy' && !extras.length) return '';
+    const earned = list.filter(a => owned.has(a.id)).length + extras.length;
+    return `<details class="crest-category" ${earned || c.id === 'skill' ? 'open' : ''}><summary><span>${esc(c.name)}</span><small>${earned} earned</small></summary><p>${esc(c.description)}</p>` +
+      (list.length || extras.length ? '<ul class="crest-badges">' + list.map(a => {
+        const got = owned.has(a.id), deed = G.D.crest.deeds.find(d => d.id === a.deed);
+        return badge(a, got, got || a.future ? a.description : deed ? hint(deed.when) : a.when ? hint(a.when) : a.description);
+      }).join('') + extras.map(a => badge(a, true, a.description)).join('') + '</ul>' : '<p class="crest-empty">No crests available in this category yet.</p>') + '</details>';
+  }).join('');
+  return `<h3 class="section">Primary Crest</h3><div class="crest-page">${crestSVG(S.crest, { size: 120 })}<div><h3>House ${esc(S.house)}</h3><p>Founded by ${esc(S.hero)}. Your house shield stays unchanged as you earn honors.</p></div></div>
+    <div class="crest-box-header"><span class="crest-box-symbol" aria-hidden="true">${icon('key')}</span><div><h3>Crest Box</h3><p>Always carried with you · ${count} earned</p></div></div>
+    <p>Collect crests as you train, explore and build your reputation. Your collection is permanent and travels with your save.</p>${groups}`;
+}
+function hint(w) {
+  switch (w.type) {
+    case 'owns': return 'Own the ' + w.id + '.';
+    case 'sold': return `Sell ${w.count} ${w.item} (${G.S.stats.sold[w.item] || 0} so far).`;
+    case 'skill': return `Reach ${w.skill} level ${w.level}.`;
+    case 'kills': return `Defeat ${w.count} ${w.enemy}s (${G.S.stats.kills[w.enemy] || 0} so far).`;
+    case 'weaponKills': { const wk = G.S.stats.weaponKills || {}; return w.families ? `Defeat ${w.count} foes with each of the bow, slingshot and throwing axe (${w.families.map(f => wk[f] || 0).join(' / ')}).` : `Defeat ${w.count} foes with the ${G.weaponDef(w.family)?.name?.toLowerCase() || w.family} (${wk[w.family] || 0} so far).`; }
+    case 'quest': return 'Finish a certain quest.';
+    case 'spell': return 'Learn the spell in your Terminal.';
+  }
+  return '';
+}
+function renderLog() {
+  const log = G.S.log;
+  if (!log.length) return '<p class="empty">Nothing yet.</p>';
+  const groups = new Map();
+  for (const e of [...log].reverse()) {
+    const d = new Date(e.at), key = d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(`<li class="row logrow"><span class="grow">${esc(e.text)}</span><small>Day ${e.day} · ${d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</small></li>`);
+  }
+  return `<p>Your play history, newest first, grouped by the real date. It travels with your save.</p>` +
+    [...groups].map(([k, rows]) => `<h3 class="section">${k}</h3><ul class="list">${rows.join('')}</ul>`).join('');
+}
+
+function renderSave() {
+  const S = G.S;
+  return `<div class="packet">
+    <div class="r-card savecard"><b>House ${esc(S.house)}</b><small>${esc(S.hero)} · ${esc(G.saveStamp())} · ${S.gold} gold · ${S.log.length} log entries</small>
+      <div class="btns"><button class="primary" id="pNow">Save now</button><button class="ghost" id="pDownload">Download file</button><button class="ghost" id="pSend">Send to my other device</button></div>
+      <p class="note" id="pMsg" role="status">${esc(G.savedAgo())}. The game also saves on its own every 20 seconds.</p></div>
+    <h3 class="section">Load</h3>
+    <div class="btns"><button class="primary" id="pFile">Load file</button><button class="ghost" id="pLoad">Load pasted save</button></div>
+    <textarea id="pText" placeholder="Paste a link, a code, or the text of a save file here." spellcheck="false"></textarea>
+    <details class="find"><summary>More ways to move your save</summary>
+      <div class="btns"><button class="ghost" id="pLink">Copy link</button><button class="ghost" id="pCode">Copy code</button><button class="ghost" id="pTitle">Title screen</button></div>
+      <p class="note">Your game autosaves in this browser. To move it to another device, send yourself a link by text or email, open it there, and tap Load. The link holds your whole save plus your latest log lines. The file keeps the full log.</p></details>
+  </div>`;
+}
+function bindSave() {
+  const msg = t => { $('pMsg').textContent = t; };
+  const link = async () => { G.autosave(); return G.transferLink(await G.encodeTransfer()); };
+  const copy = async (text, ok) => {
+    try { await navigator.clipboard.writeText(text); msg(ok); }
+    catch { $('pText').value = text; $('pText').select(); msg('Copy blocked here. The text is in the box below, select it and copy.'); }
+  };
+  $('pNow').onclick = () => { const ok = G.autosave(); msg(ok ? 'Saved just now. Your game is safe in this browser.' : 'This browser blocked saving. Use Download file.'); if (ok) { toast('Game saved', 'good'); $('sheetSaved').textContent = G.savedAgo(); } };
+  $('pSend').onclick = async () => {
+    const url = await link();
+    if (navigator.share) {
+      try { await navigator.share({ title: 'CODEMARK save', text: `CODEMARK: House ${G.S.house}, ${G.saveStamp()}. Open this link on your other device to load it.`, url }); return; }
+      catch (e) { if (e.name === 'AbortError') return; }
+    }
+    copy(url, 'Link copied. Paste it into a text or email to yourself.');
+  };
+  $('pLink').onclick = async () => copy(await link(), 'Link copied. Paste it into a text or email to yourself.');
+  $('pCode').onclick = async () => { G.autosave(); copy(await G.encodeTransfer(), 'Code copied. Paste it into the load box on the other device.'); };
+  $('pDownload').onclick = () => {
+    G.autosave();
+    try {
+      const text = JSON.stringify(G.toPacket(), null, 1), name = G.packetName();
+      const file = new File([text], name, { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      msg(`Saved ${name} (${Math.max(1, Math.round(text.length / 1024))} KB). Files can't go by text message; use the link for that.`);
+    } catch { msg('Downloads are blocked here. Use Copy link instead.'); }
+  };
+  const load = async text => { try { const st = await G.parseImport(text); UI.handlers.onLoad(st); G.logEvent('Save loaded from another device'); closeSheet(); } catch (e) { msg(e.message); } };
+  $('pLoad').onclick = () => load($('pText').value);
+  $('pFile').onclick = () => { $('importFile').onchange = async e => { const f = e.target.files[0]; if (f) load(await f.text()); }; $('importFile').click(); };
+  $('pTitle').onclick = () => { G.autosave(); closeSheet(); UI.handlers.onTitle(); };
+}
+
+// ---------- places ----------
+export function openShop(kind) {
+  const cfg = G.D.biz.shops[kind];
+  if (cfg.dogs) return openDogShop(kind);
+  if (cfg.pets) return openPetShop(kind, cfg.pets);
+  if (cfg.horses) return openHorseShop(kind);
+  if (cfg.vehicles) return openVehicleShop(kind);
+  if (cfg.boatyard) return openBoathouse(kind);
+  const b = G.D.world.buildings.find(x => x.id === kind);
+  if (cfg.beast && G.bfGreet(cfg.beast)) toast(`${G.bfTown(cfg.beast).elder} writes your name on the perch board`, 'good');
+  if (kind === 'th_pagoda' && G.thGreet()) toast('The Elder writes your name in the ledger', 'good');
+  openSheet(b.name, [{
+    id: 'shop', label: 'Trade',
+    render: () => {
+      const sellRows = cfg.buys.map(id => {
+        const n = G.S.inv[id] || 0, it = G.item(id), p = G.priceFor(id, kind);
+        return `<li class="row"><span class="dot" style="background:${it.color}"></span><span class="grow"><b>${it.name}</b><small>${p} gold each · you have ${n}</small></span>
+          <button data-sell="${id}" data-n="1" ${n ? '' : 'disabled'}>Sell 1</button><button data-sell="${id}" data-n="all" ${n ? '' : 'disabled'}>All</button></li>`;
+      }).join('');
+      const rel = G.innOffers(kind).map(o => `<li class="row"><span class="grow"><b>${o.name}</b><small>${o.price} gold · ${o.blurb}</small></span><button data-offer="${o.item}" ${G.S.gold >= o.price ? '' : 'disabled'}>Buy</button></li>`).join('');
+      const mkt = G.marketOn() && G.marketShop(kind);
+      const buyRows = cfg.sells.map(o => { const lock = G.thStandWhy(o), pr = G.stallDeal(o.price, kind); return `<li class="row"><span class="grow"><b>${o.name}</b><small>${pr} gold${mkt ? ' (Market Day)' : pr < o.price ? ' (Valcrest discount)' : ''}${lock ? ' · ' + esc(lock) : ''}</small></span><button data-buy="${o.id}" ${G.S.gold >= pr && !lock ? '' : 'disabled'}>Buy</button></li>`; }).join('');
+      return `${G.marketShop(kind) ? `<p class="note"><b>${G.marketOn() ? 'Market Day today!' : 'Market Day in ' + G.marketDaysLeft() + ' day' + (G.marketDaysLeft() === 1 ? '' : 's') + '.'}</b> ${G.marketOn() ? 'Stalls are cheaper and pay more.' : 'Every ' + G.MK().every + ' days the plaza stalls sell cheaper and pay more.'}</p>` : ''}<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>${cfg.buys.length ? `<h3 class="section">Sell</h3><ul class="list">${sellRows}</ul>` : ''}${rel ? `<h3 class="section">Gifts for your companions</h3><ul class="list">${rel}</ul>` : ''}${cfg.sells.length ? `<h3 class="section">Buy</h3><ul class="list">${buyRows}</ul>` : ''}
+        ${cfg.buys.length ? `<p style="margin-top:12px">Commerce level ${G.skillLevel('commerce')} adds ${3 * (G.skillLevel('commerce') - 1)}% to what you get.</p>` : ''}`;
+    },
+    bind: body => body.onclick = e => {
+      const s = e.target.closest('[data-sell]'), bb = e.target.closest('[data-buy]'), of = e.target.closest('[data-offer]');
+      if (of && G.buyOffer(kind, of.dataset.offer)) { toast(`Bought ${G.item(of.dataset.offer).name}`, 'good'); refreshHud(); renderSheet(); }
+      if (s) { const id = s.dataset.sell, n = s.dataset.n === 'all' ? G.S.inv[id] : 1; const g = G.sell(id, n, kind); if (g) { toast(`+${g} gold`, 'gold'); if (cfg.teahaven || cfg.perk || cfg.beast) renderSheet(); } G.checkDeeds(); }
+      if (bb) {
+        const o = cfg.sells.find(x => x.id === bb.dataset.buy);
+        if (!G.thStandWhy(o) && G.spend(G.stallDeal(o.price, kind))) {
+          if (o.give) Object.entries(o.give).forEach(([k, n]) => G.give(k, n));
+          if (o.heal) { G.S.hp = G.S.maxHp; toast('Fully healed', 'good'); }
+          refreshHud(); renderSheet();
+        }
+      }
+    },
+  }, ...(cfg.rooms ? [roomsTab(kind, cfg), rumorsTab(kind)] : []), ...(cfg.teaRumors ? [teaRumorsTab()] : []), ...(cfg.legends ? [legendsTab(cfg.legends)] : []), ...(cfg.contracts ? [contractsTab()] : []), ...(cfg.caravan ? [ledgerTab()] : []), ...(cfg.teahaven ? [standingTab()] : []), ...(cfg.beast ? [bfTab(cfg.beast)] : []), ...(G.RS().boards.includes(kind) ? [boardTab(kind)] : []), ...(cfg.kitchen ? [kitchenTab(cfg)] : []), ...(cfg.wardrobe ? [wardrobeTab()] : []), ...G.stationsAt(kind).map(st => craftTab(kind, st)), ...(G.venturesAt(kind).length ? [venturesTab(kind)] : []), ...(G.D.staff.shops.includes(kind) ? [crewTab(kind)] : [])], cfg.rooms && !cfg.buys.length && !cfg.sells.length ? 'rooms' : undefined);
+}
+// A blacksmith: every guild weapon for coin, and a note on which guild it belongs to.
+export function openForge(id) {
+  const cfg = G.D.biz.shops[id], b = G.D.world.buildings.find(x => x.id === id);
+  openSheet(b.name, [{
+    id: 'forge', label: 'Weapons',
+    render: () => {
+      const S = G.S;
+      const list = cfg.house ? G.houseWeapons(id) : G.weaponsOfTier('ok').filter(w => !w.shop);
+      const rows = list.map(w => {
+        const price = G.deal(w.price ?? w.shop?.price ?? 0, 'weapons'), own = S.weapons.includes(w.id), on = G.equippedWeapon().id === w.id, tc = cfg.house ? G.D.weapons.tiers[w.tier] : null;
+        const btn = on ? '<span class="tag-planned">Wielded</span>' : own ? `<button data-equip="${w.id}">Equip</button>` : `<button data-buyw="${w.id}" ${S.gold >= price ? '' : 'disabled'}>${price} gold</button>`;
+        const joined = S.guilds[w.guild] ? ' · you are a member' : '';
+        return `<li class="row"><span class="dot" style="background:${w.color}"></span><span class="grow"><b>${esc(w.name)}</b><small>${cfg.house ? `<span style="color:${tc.color}">${esc(tc.label)}</span>` : esc(w.guildName)}${joined} · ${esc(weaponLine(w))}<br>${esc(w.blurb)}</small></span>${btn}</li>`;
+      }).join('');
+      const armor = G.D.gear.gear.filter(g => g.price && !g.crafted && !g.fashion).map(g => {
+        const own = S.gearOwned.includes(g.id), on = S.gear[g.slot] === g.id;
+        const btn = on ? '<span class="tag-planned">Worn</span>' : own ? `<button data-wear="${g.id}">Wear</button>` : `<button data-buyg="${g.id}" ${S.gold >= G.deal(g.price, 'weapons') ? '' : 'disabled'}>${G.deal(g.price, 'weapons')} gold</button>`;
+        return `<li class="row"><span class="dot" style="background:${g.color}"></span><span class="grow"><b>${esc(g.name)}</b><small>${g.slot === 'mask' ? 'Mask · filters the spore air of the Gloomwild' : `Armor · blocks ${g.defense}% of damage`}</small></span>${btn}</li>`;
+      }).join('');
+      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>${cfg.focus === 'armor' ? '' : `<h3 class="section">Weapons</h3><ul class="list">${rows}</ul>`}${cfg.focus === 'weapons' ? '' : `<h3 class="section">Armor</h3><ul class="list">${armor}</ul>`}<p class="note">Better weapons, armor and jewelry are found in chests and dropped by enemies. Spend buzzstones at Enhancements (${C.keyLabel(G.S.controls.keys.enhance)}). A guild's perk works only while you wield that guild's own weapon. Equip from here or from your Bag.</p>`;
+    },
+    bind: body => body.onclick = e => {
+      const bw = e.target.closest('[data-buyw]'), eq = e.target.closest('[data-equip]'), bg = e.target.closest('[data-buyg]'), wr = e.target.closest('[data-wear]');
+      if (bg) { const r = G.buyGear(bg.dataset.buyg); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); }
+      if (wr) { G.equipGear(wr.dataset.wear); refreshHud(); renderSheet(); }
+      if (bw) { const r = G.buyWeapon(bw.dataset.buyw); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); }
+      if (eq) { G.equipWeapon(eq.dataset.equip); renderSheet(); }
+    },
+  }, ...G.stationsAt(id).map(st => craftTab(id, st))]);
+}
+function roomsTab(shopId, cfg) {
+  return {
+    id: 'rooms', label: 'Rooms',
+    render: () => `<p class="note">${cfg.rooms.some(r => r.kind === 'night') ? 'Beds, baths and chairs. Sleeping passes the night and your businesses keep working.' : 'Somewhere to soak and recover.'}</p><ul class="list">${cfg.rooms.map(r => {
+      const fee = G.roomFee(r), why = G.roomWhy(r);
+      return `<li class="row"><span class="grow"><b>${esc(r.name)}</b><small>${esc(r.blurb)}${why && !why.startsWith('Needs') ? `<br><i>${esc(why)}</i>` : ''}</small></span><button data-room="${r.id}" ${why ? 'disabled' : ''}>${fee ? fee + ' gold' : 'Free'}</button></li>`;
+    }).join('')}</ul>`,
+    bind: body => body.onclick = e => {
+      const b = e.target.closest('[data-room]'); if (!b) return;
+      const r = G.lodge(shopId, b.dataset.room);
+      if (!r.ok) return toast('You cannot take that room right now.');
+      refreshHud(); closeSheet(); UI.handlers.onSleep(r.full);
+      if (r.room.kind === 'bath') { refreshMana(); toast('Soaked and steaming. Mana restored.', 'good'); }
+    },
+  };
+}
+// v0.13.1: ventures (data/ventures.json). One card per business; the same card shows in the shop that sells the deed and in Menu > World > Businesses.
+function ventureCard(v) {
+  const S = G.S, b = S.ventures[v.id], [out] = Object.keys(v.makes), needs = Object.entries(v.needs).map(([k, n]) => `${n} ${G.item(k).name}`).join(', '), makes = Object.entries(v.makes).map(([k, n]) => `${n} ${G.item(k).name}`).join(', ');
+  if (!b) { const why = G.ventureWhy(v); return `<li class="row"><span class="grow"><b>${esc(v.name)}</b><small>${esc(v.blurb)}<br>Turns ${esc(needs)} into ${esc(makes)} each day at dawn (up to ${v.manager.batchesPerDay} batches), even while you are away.</small></span><button data-vbuy="${v.id}" ${why ? 'disabled' : ''}>${why ? esc(why.replace('Needs ', '').slice(0, 22)) : v.deed.cost + ' gold'}</button></li>`; }
+  const fast = b.upgrades.includes('oven'), have = Object.entries(v.needs).every(([k, n]) => (b.stock[k] || 0) >= n), full = b.out + v.makes[out] > v.capacity;
+  const status = full ? 'Idle: storeroom full' : have ? `Ready for dawn${fast ? ' (double batches)' : ''}` : 'Idle: needs ' + Object.keys(v.needs).filter(k => (b.stock[k] || 0) < v.needs[k]).map(k => G.item(k).name).join(', ');
+  const pct = have && !full ? 100 : 0, stock = Object.entries(v.needs).map(([k, n]) => `${G.item(k).name} ${b.stock[k] || 0}`).join(' · '), carry = Object.keys(v.needs).reduce((a, k) => a + (S.inv[k] || 0), 0);
+  const ups = v.upgrades.map(u => b.upgrades.includes(u.id) ? `<li class="row"><span class="grow"><b>${esc(u.name)}</b><small>${esc(u.desc)}</small></span><span class="num">Owned</span></li>` : `<li class="row"><span class="grow"><b>${esc(u.name)}</b><small>${esc(u.desc)}</small></span><button data-vup="${v.id}|${u.id}" ${S.gold >= u.cost ? '' : 'disabled'}>${u.cost} gold</button></li>`).join('');
+  const led = b.ledger ? ledgerText(b.ledger, G.item(out).name) : 'The first report arrives at dawn.';
+  return `<h3 class="section">${esc(v.name)}</h3><ul class="list">
+    <li class="row"><span class="grow"><b>${esc(status)}</b><div class="meter"><i style="width:${pct}%"></i></div><small>Stock: ${esc(stock)}</small></span></li>
+    ${v.choices ? `<li class="row"><span class="grow"><b>Sells</b><small>Choose what the shop makes. Changing it clears the shelves.</small></span><select data-vchoice="${v.id}" aria-label="What the shop sells">${v.choices.map(c => `<option value="${c.id}" ${c.id === v.choice ? 'selected' : ''}>${esc(c.label)}</option>`).join('')}</select></li>` : ''}
+    <li class="row"><span class="grow"><b>${esc(G.item(out).name)} ready</b><small>Holds ${v.capacity}</small></span><span class="num">${b.out}</span><button data-vtake="${v.id}" ${b.out ? '' : 'disabled'}>Take</button></li>
+    <li class="row"><span class="grow"><b>Stock the shelves</b><small>Puts what you carry (${esc(needs)} per batch) into the business</small></span><button data-vstock="${v.id}" ${carry ? '' : 'disabled'}>Stock</button></li>
+    <li class="row"><span class="grow"><b>Make by hand</b><small>One batch from your bag, +${v.handXp} ${esc(v.skill)} xp</small></span><button data-vhand="${v.id}">Make</button></li>${ups}
+    ${G.crewOf(v.id).length ? `<li class="row"><span class="grow"><b>On the payroll</b><small>${esc(G.crewOf(v.id).map(c => c.name + (c.kind === 'steward' ? ' (steward)' : '')).join(', '))}</small></span></li>` : ''}<li class="row"><span class="grow"><b>Hire a manager</b><small>Restocks, sells at dawn and keeps ${v.manager.cutPct}%. Commerce level ${G.skillLevel('commerce')} adds ${3 * (G.skillLevel('commerce') - 1)}% to the sale price.</small></span>${b.manager ? '<span class="num">Hired</span>' : `<button data-vhire="${v.id}|manager" ${S.gold >= v.manager.cost ? '' : 'disabled'}>${v.manager.cost} gold</button>`}</li>
+    <li class="row"><span class="grow"><b>Staff (${b.staff}/${v.staff.max})</b><small>Each hand raises the sale price ${v.staff.bonusPct}%. Needs a manager.</small></span>${b.staff >= v.staff.max ? '<span class="num">Full</span>' : `<button data-vhire="${v.id}|staff" ${b.manager && S.gold >= v.staff.cost ? '' : 'disabled'}>${v.staff.cost} gold</button>`}</li>
+    <li class="row"><span class="grow"><b>Daily report</b><small>${esc(led)}</small></span></li></ul>`;
+}
+function ventureBind(body, shopId) {
+  body.onchange = e => { const ch = e.target.closest('[data-vchoice]'); if (ch) { const r = G.setVentureChoice(ch.dataset.vchoice, ch.value); if (r.msg) toast(r.msg, r.ok ? 'good' : ''); renderSheet(); return; } const s = e.target.closest('[data-vassign]'); if (!s) return; const r = G.assignCrew(s.dataset.vassign, s.value); toast(r.msg, r.ok ? 'good' : ''); renderSheet(); };
+  body.onclick = e => {
+    const q = a => e.target.closest(`[data-${a}]`)?.dataset[a]; let r;
+    if (q('vbuy')) { r = G.buyVenture(q('vbuy')); toast(r.msg, r.ok ? 'gold big' : ''); }
+    else if (q('vstock')) { const n = G.ventureStock(q('vstock')); toast(n ? `${n} items onto the shelves` : 'Nothing to stock.'); }
+    else if (q('vtake')) { const n = G.ventureTake(q('vtake')); if (n) toast(`Took ${n}`, 'good'); }
+    else if (q('vhand')) { r = G.ventureHand(q('vhand')); toast(r.msg, r.ok ? 'good' : ''); }
+    else if (q('vup')) { const [id, up] = q('vup').split('|'); if (G.ventureUpgrade(id, up)) toast('Upgrade bought', 'gold'); }
+    else if (q('vcrew')) { r = G.hireCrew(shopId, q('vcrew')); toast(r.msg, r.ok ? 'gold big' : ''); }
+    else if (q('vfire')) { G.dismissCrew(q('vfire')); toast('They head on their way.'); }
+    else if (q('vhire')) { const [id, w] = q('vhire').split('|'); if (G.ventureHire(id, w)) toast(w === 'manager' ? 'Manager hired' : 'Staff hired', 'good'); }
+    else return;
+    refreshHud(); renderSheet();
+  };
+}
+// v0.13.2: servants and stewards. People you hire at inns; each one works at a business and is paid at dawn.
+function crewRows() {
+  const own = G.ownedVentures(), K = G.D.staff.kinds;
+  return G.S.crew.map(c => `<li class="row"><span class="grow"><b>${esc(c.name)}</b><small>${esc(K[c.kind].label)} · ${K[c.kind].wage} gold a day</small><select data-vassign="${c.id}" aria-label="Where ${esc(c.name)} works"><option value="">Waiting at home</option>${own.map(v => `<option value="${v.id}" ${c.assigned === v.id ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></span><button data-vfire="${c.id}">Let go</button></li>`).join('');
+}
+function crewTab(shopId) {
+  return { id: 'hire', label: 'Hire',
+    render: () => {
+      const K = G.D.staff.kinds, cs = G.crewCandidates(shopId), pay = G.crewWages();
+      return `<p class="note">People looking for work. A servant counts as staff at a business. A steward runs one like a manager but keeps only ${G.D.staff.stewardCutPct}%. Everyone is paid at dawn and leaves if you cannot pay. You pay ${pay} gold a day now (${G.S.crew.length}/${G.D.staff.max} hired).</p>
+        <ul class="list">${cs.length ? cs.map(c => `<li class="row"><span class="grow"><b>${esc(c.name)}</b><small>${esc(K[c.kind].label)} · ${K[c.kind].wage} gold a day<br>${esc(K[c.kind].blurb)}</small></span><button data-vcrew="${c.cid}" ${G.S.gold >= K[c.kind].hire && G.S.crew.length < G.D.staff.max ? '' : 'disabled'}>${K[c.kind].hire} gold</button></li>`).join('') : '<li class="row"><span class="grow"><small>Nobody new today. Check back tomorrow.</small></span></li>'}</ul>
+        ${G.S.crew.length ? `<h3 class="section">Your crew</h3><ul class="list">${crewRows()}</ul>` : ''}`;
+    },
+    bind: body => { ventureBind(body, shopId); } };
+}
+function venturesTab(shopId) {
+  return { id: 'ventures', label: 'Businesses',
+    render: () => `<p class="note">Buy a deed and the business works for you, even while you sleep. Stock it, hire a manager, and it sells at dawn.</p><ul class="list">${G.venturesAt(shopId).map(v => G.ventureOwned(v.id) ? '' : ventureCard(v)).join('')}</ul>${G.venturesAt(shopId).filter(v => G.ventureOwned(v.id)).map(ventureCard).join('')}`,
+    bind: ventureBind };
+}
+function renderVentures() {
+  const own = G.ownedVentures();
+  return own.length ? `<p class="note">Your businesses keep working while you travel. Managers sell and restock at dawn. Deeds are sold at the bakery, the Royal Market, Mara's Goods and the Saltby fish market.</p>${own.map(ventureCard).join('')}${G.S.crew.length ? `<h3 class="section">Your crew</h3><ul class="list">${crewRows()}</ul><p class="note">Wages are ${G.crewWages()} gold a day, paid at dawn. Hire people at inns.</p>` : '<p class="note">Inns have people looking for work: servants for your businesses and stewards to run them.</p>'}` : '<p class="note">You do not own a business yet. Deeds are sold at the bakery in Emberwell, Mara\'s Goods, the Saltby fish market and the Royal Market.</p>';
+}
+// v0.13: the hearth and anvil. Recipes live in data/recipes.json; this page lists what you can make here.
+function craftTab(shopId, st) {
+  return {
+    id: 'craft-' + st.id, label: st.name,
+    render: () => {
+      const lvl = G.skillLevel(st.skill), rows = G.recipesFor(st.id).map(r => {
+        const needs = Object.entries(r.needs).map(([k, n]) => `${n} ${G.item(k).name} (${G.S.inv[k] || 0})`).join(', ');
+        const made = r.weapon ? G.weaponDef(r.weapon).name + ' (weapon)' : r.gear ? G.gearDef(r.gear).name + ' (armor)' : Object.entries(r.makes).map(([k, n]) => `${n > 1 ? n + ' ' : ''}${G.item(k).name}${G.item(k).use?.heal ? ' heals ' + G.item(k).use.heal : ''}${G.item(k).use?.meal ? ', ' + G.MEAL_LABEL[G.item(k).use.meal.kind] : ''}`).join(', ');
+        const have = Object.entries(r.needs).every(([k, n]) => (G.S.inv[k] || 0) >= n), owned = (r.gear && G.S.gearOwned.includes(r.gear)) || (r.weapon && G.S.weapons.includes(r.weapon)), ok = have && lvl >= r.level && !owned;
+        return `<li class="row"><span class="grow"><b>${esc(r.name)}</b><small>Makes ${esc(made)}<br>${esc(needs)} · ${esc(st.skill)} level ${r.level}</small></span><button data-craft="${r.id}" ${ok ? '' : 'disabled'}>${owned ? 'Owned' : lvl < r.level ? 'Lv ' + r.level : 'Make'}</button></li>`;
+      }).join('');
+      return `<p class="note">${G.mealLeft() ? 'Active: ' + esc(G.MEAL_LABEL[G.mealNow().kind]) + ' for ' + G.mealLeft() + ' more minutes. ' : ''}${esc(st.blurb)} ${esc(st.skill[0].toUpperCase() + st.skill.slice(1))} level ${lvl}. Crops, meat and fish from your gardens and hunts all cook here; iron comes from mined ore.</p><ul class="list">${rows}</ul>`;
+    },
+    bind: body => body.onclick = e => {
+      const b = e.target.closest('[data-craft]'); if (!b) return;
+      const r = G.craft(b.dataset.craft, shopId); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet();
+    },
+  };
+}
+function kitchenTab(cfg) {
+  return {
+    id: 'kitchen', label: 'Kitchen',
+    render: () => {
+      const lvl = G.skillLevel('cooking');
+      const rows = cfg.kitchen.map(r => { const have = Object.entries(r.needs).every(([k, n]) => (G.S.inv[k] || 0) >= n);
+        const needs = Object.entries(r.needs).map(([k, n]) => `${n} ${G.item(k).name} (${G.S.inv[k] || 0})`).join(', ');
+        return `<li class="row"><span class="grow"><b>${esc(r.name)}</b><small>${esc(needs)} · cooking level ${r.level} · heals ${G.item(Object.keys(r.makes)[0]).use.heal}</small></span><button data-cook="${r.id}" ${have && lvl >= r.level ? '' : 'disabled'}>Cook</button></li>`; }).join('');
+      return `<p>${esc(cfg.keeper)}: “Bring me the fish and the salt. I'll show you the fire.”</p><p class="note">Cooking level ${lvl}. Meals heal when you eat them from the Bag, or with your hotkey.</p><ul class="list">${rows}</ul><p class="addon-feedback" id="cookMsg" role="status"></p>`;
+    },
+    bind: body => body.onclick = e => {
+      const b = e.target.closest('[data-cook]'); if (!b) return;
+      const r = G.cook(cfg.kitchen.find(x => x.id === b.dataset.cook)); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet();
+    },
+  };
+}
+
+function manageHtml(S, b, cfg) {
+  const m = cfg.manager, st = cfg.staff, l = b.ledger;
+  let h = '<h3 class="section">Management</h3><ul class="list">';
+  h += `<li class="row"><span class="grow"><b>${m.name}</b><small>${m.desc}</small></span>${b.manager ? '<span class="num">Hired</span>' : `<button id="bManager" ${S.gold >= m.cost ? '' : 'disabled'}>${m.cost} gold</button>`}</li>`;
+  h += `<li class="row"><span class="grow"><b>${st.name} (${b.staff}/${st.max})</b><small>${st.desc}</small></span>${b.staff >= st.max ? '<span class="num">Full</span>' : `<button id="bStaff" ${b.manager && S.gold >= st.cost ? '' : 'disabled'}>${st.cost} gold</button>`}</li>`;
+  if (b.manager) h += `<li class="row"><span class="grow"><b>Daily profits</b><small>${l ? esc(ledgerText(l, 'ale')) : 'The first report arrives at dawn.'}</small></span></li>`;
+  return h + '</ul>';
+}
+
+export function openBrewery() {
+  const cfg = G.D.biz.brewery;
+  openSheet(cfg.name, [{
+    id: 'b', label: 'Brewery',
+    render: () => {
+      const S = G.S, b = S.biz.brewery;
+      if (!S.owns.brewery) {
+        return `<p>${esc(cfg.seller)} wants ${cfg.cost} gold for the deed. Once it's yours, it turns ${cfg.input.grain} grain into ${cfg.output.ale} ale every in-game hour, even while you're out adventuring.</p>
+          <ul class="list"><li class="row"><span class="grow"><b>Deed to the Old Brewery</b><small>You have ${S.gold} gold</small></span><button id="bBuy" ${S.gold >= cfg.cost ? '' : 'disabled'}>Buy for ${cfg.cost}</button></li></ul>`;
+      }
+      const vats = b.upgrades.includes('vats') ? 2 : 1;
+      const pct = Math.round(100 * b.progress / cfg.minutesPerBatch);
+      const status = b.grain < cfg.input.grain ? 'Idle: needs grain' : b.ale >= cfg.capacity ? 'Idle: cellar full' : `Brewing (${vats} vat${vats > 1 ? 's' : ''})`;
+      return `<ul class="list">
+        <li class="row"><span class="grow"><b>${status}</b><div class="meter"><i style="width:${pct}%;background:#b5823a"></i></div></span></li>
+        <li class="row"><span class="dot" style="background:#d9b54a"></span><span class="grow"><b>Grain in the vats</b><small>You carry ${S.inv.grain || 0}</small></span><span class="num">${b.grain}</span><button id="bDeposit" ${S.inv.grain ? '' : 'disabled'}>Add all</button></li>
+        <li class="row"><span class="dot" style="background:#b5823a"></span><span class="grow"><b>Ale in the cellar</b><small>Holds ${cfg.capacity}</small></span><span class="num">${b.ale}</span><button id="bTake" ${b.ale ? '' : 'disabled'}>Take all</button></li>
+        <li class="row"><span class="grow"><b>Brew by hand</b><small>Uses ${cfg.input.grain} grain you carry, +${cfg.handBrewXp} brewing xp</small></span><button id="bHand" ${(S.inv.grain || 0) >= cfg.input.grain ? '' : 'disabled'}>Brew</button></li>
+        </ul><h3 class="section">Upgrades</h3><ul class="list">` +
+        cfg.upgrades.map(u => {
+          const has = b.upgrades.includes(u.id);
+          return `<li class="row"><span class="grow"><b>${u.name}</b><small>${u.desc}</small></span>${has ? '<span class="num">Owned</span>' : `<button data-up="${u.id}" ${S.gold >= u.cost ? '' : 'disabled'}>${u.cost} gold</button>`}</li>`;
+        }).join('') + '</ul>' + manageHtml(S, b, cfg);
+    },
+    bind: body => body.onclick = e => {
+      const S = G.S, b = S.biz.brewery, id = e.target.closest('button')?.id, up = e.target.closest('[data-up]');
+      if (id === 'bBuy' && G.spend(cfg.cost)) { S.owns.brewery = true; G.logEvent(`Bought the Old Brewery for ${cfg.cost} gold`); toast('The Old Brewery is yours', 'gold big'); UI.handlers.onOwned?.('brewery'); G.checkDeeds(); }
+      if (id === 'bDeposit') { const n = S.inv.grain || 0; G.take('grain', n); b.grain += n; toast(`${n} grain into the vats`); }
+      if (id === 'bTake') { G.give('ale', b.ale); toast(`Took ${b.ale} ale`); b.ale = 0; }
+      if (id === 'bHand' && G.take('grain', cfg.input.grain)) { G.give('ale', 1); G.addXp('brewing', cfg.handBrewXp); toast('+1 ale', 'good'); }
+      if (id === 'bManager' && !b.manager && G.spend(cfg.manager.cost)) { b.manager = true; G.logEvent(`Hired a brewery manager for ${cfg.manager.cost} gold`); toast('Your manager takes over the brewery', 'gold big'); }
+      if (id === 'bStaff' && b.manager && b.staff < cfg.staff.max && G.spend(cfg.staff.cost)) { b.staff++; G.logEvent(`Hired brewery staff (${b.staff}/${cfg.staff.max})`); toast(`Staff hired (${b.staff}/${cfg.staff.max})`, 'gold'); }
+      if (up) { const u = cfg.upgrades.find(x => x.id === up.dataset.up); if (G.spend(u.cost)) { b.upgrades.push(u.id); G.logEvent(`Bought: ${u.name}`); toast(u.name + ' bought', 'gold'); } }
+      renderSheet(); refreshHud();
+    },
+  }]);
+}
+
+
+// ---------- Construction: land plots, building and restoring (Cairn Update) ----------
+const needsText = (needs) => Object.entries(needs).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)} (${G.S.inv[k] || 0})`).join(', ');
+export function upgradeHtml(plotId) {   // v0.26.5: Construction levels unlock upgrades
+  const L = G.skillLevel('construction'), have = G.plotUpgrades(plotId);
+  return `<h4>Upgrades</h4><p class="note">Construction level ${L}. Higher levels unlock more upgrades. They never stop you from building.</p><ul class="list">${(G.D.land.upgrades || []).map(u => { const has = have.includes(u.id), why = has ? '' : G.upgradeWhy(plotId, u.id);
+    const perk = [Object.entries(u.gives || {}).map(([k, n]) => `${n} ${G.item(k)?.name || k} a day`).join(', '), u.income ? `${u.income} gold a day` : '', u.guard ? 'keeps trouble away' : ''].filter(Boolean).join(' · ');
+    return `<li class="row"><span class="grow"><b>${esc(u.name)}</b> <span class="tag-planned">Level ${u.level}</span><small>${esc(u.blurb)}<br>${esc(perk)} · ${u.price} gold, ${Object.entries(u.needs || {}).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)}`).join(', ')}</small>${why ? `<small class="note"><br>${esc(why)}</small>` : ''}</span>${has ? '<span class="num">Added</span>' : `<button data-up="${plotId}|${u.id}" ${why ? 'disabled' : ''}>Add</button>`}</li>`; }).join('')}</ul>`;
+}
+let bbPick = '';
+function bbList(def) {   // v0.26.5: buy the plot and have it built in one step
+  return `<li class="row bb"><span class="grow"><b>Buy ${esc(def.name)} and build it now</b><small>Hired builders finish every stage for a gold price (materials included). You still get the Construction xp.</small>
+    <ul class="list">${G.blueprintsFor(def).map(b => { const why = G.buyAndBuildWhy(def.id, b.id), total = G.deal(def.price, 'property') + G.autoCost(def.id, b.id);
+      return `<li class="row"><span class="grow"><b>${esc(b.name)}</b><small>${esc(b.blurb)} · ${b.stages.length} stages</small>${why ? `<small class="note">${esc(why)}</small>` : ''}</span><button data-bb="${def.id}|${b.id}" ${why ? 'disabled' : ''}>${total} gold</button></li>`; }).join('')}</ul></span></li>`;
+}
+function openConstruction(tab) {
+  if (!G.D.land) return;
+  const S = () => G.S, place = () => G.D.world.places.find(p => p.id === G.placeNow());
+  openSheet('Construction', [
+    { id: 'plots', label: 'Plots',
+      render: () => {
+        const here = G.plotsHere(), all = G.D.land.plots.filter(p => !here.includes(p));
+        const row = def => { const own = S().land.plots[def.id], why = G.plotWhy(def);
+          return `<li class="row"><span class="grow"><b>${esc(def.name)}</b><small>${esc(def.size)} plot${def.damaged ? ' · damaged, restore only' : ''} · sold by ${esc(def.seller)}<br>${esc(def.blurb)}${own ? '' : why && why !== `Needs ${def.price} gold` ? `<br><i>${esc(why)}</i>` : ''}</small></span>
+            ${own ? '<span class="num">Yours</span>' : def.grant ? '<span class="num">Prize</span>' : `<span class="btns" style="display:flex;gap:6px;flex-wrap:wrap"><button data-buy="${def.id}" ${why ? 'disabled' : ''}>Buy ${G.deal(def.price, 'property')}</button>${G.blueprintsFor(def).length ? `<button data-bbopen="${def.id}" ${why && !why.startsWith('Needs') ? 'disabled' : ''} aria-expanded="${bbPick === def.id}">Buy + build</button>` : ''}</span>`}</li>${!own && bbPick === def.id ? bbList(def) : ''}`; };
+        return `<p>${place() ? `You are in ${esc(place().name)}.` : 'You are out in the wilds. Plots are sold in town.'} Walk to a plot's stakes to see it. Construction level ${G.skillLevel('construction')}.</p>
+          ${here.length ? `<h3 class="section">Here</h3><ul class="list">${here.map(row).join('')}</ul>` : '<p class="note">No plots for sale in this spot.</p>'}
+          <h3 class="section">Elsewhere</h3><ul class="list">${all.map(row).join('')}</ul>
+          <p class="note">You can buy and build any plot right away. Gideon Tolland in Emberwell can give you his frontier deed: 10% off every build stage and more blueprints.</p>`;
+      },
+      bind: body => body.onclick = e => {
+        const o = e.target.closest('[data-bbopen]'); if (o) { bbPick = bbPick === o.dataset.bbopen ? '' : o.dataset.bbopen; return renderSheet(); }
+        const bb = e.target.closest('[data-bb]'); if (bb) { const [pl, bp] = bb.dataset.bb.split('|'); if (G.buyAndBuild(pl, bp)) { toast(`${G.blueprint(bp).name} built`, 'good big'); bbPick = ''; refreshHud(); } else toast(G.buyAndBuildWhy(pl, bp), ''); return renderSheet(); }
+        const b = e.target.closest('[data-buy]'); if (!b) return;
+        if (G.buyPlot(b.dataset.buy)) { toast('Plot bought. Open the Build tab.', 'good big'); refreshHud(); } else toast(G.plotWhy(G.plotDef(b.dataset.buy)), ''); renderSheet(); } },
+    { id: 'build', label: 'Build',
+      render: () => {
+        const mine = Object.keys(S().land.plots).map(G.plotDef).filter(Boolean);
+        if (!mine.length) return '<p>You own no land yet. Buy a plot on the Plots tab first.</p>';
+        return mine.map(def => { const p = S().land.plots[def.id], bp = G.blueprint(p.bp);
+          let inner;
+          if (p.done) inner = `<p><b>${esc(bp.name)}</b> is finished.${bp.income ? ` It earns ${bp.income} gold every morning.` : ' Walk to its door to rest.'}</p>${upgradeHtml(def.id)}`;
+          else if (!bp) inner = `<p>Choose a blueprint:</p><ul class="list">${G.blueprintsFor(def).map(b => `<li class="row"><span class="grow"><b>${esc(b.name)}</b><small>${esc(b.blurb)} · ${b.stages.length} stages · about ${G.autoCost(def.id, b.id)} gold if you hire builders</small></span><button data-bp="${def.id}|${b.id}">Choose</button></li>`).join('') || '<li class="row">Nothing fits this plot yet.</li>'}</ul>`;
+          else { const st = bp.stages[p.stage], why = G.buildWhy(def.id);
+            inner = `<p><b>${esc(bp.name)}</b>: stage ${p.stage + 1} of ${bp.stages.length}, ${esc(st.name)}.</p><p class="note">Needs ${needsText(G.stageNeeds(bp, p.stage))}.${G.guildPerk('buildDiscount') ? ' Stonebound discount applied.' : ''}</p>
+              <div class="btns"><button data-stage="${def.id}" ${why ? 'disabled' : ''}>Build ${esc(st.name)}</button><button data-auto="${def.id}" ${G.autoWhy(def.id) ? 'disabled' : ''} title="${esc(G.autoWhy(def.id))}">Hire builders to finish (${G.autoCost(def.id)} gold)</button></div>${why ? `<p class="note">${esc(why)}</p>` : ''}`; }
+          return `<h3 class="section">${esc(def.name)}${def.damaged && !p.done ? ' (damaged)' : ''}</h3>${inner}`; }).join('');
+      },
+      bind: body => body.onclick = e => {
+        const up = e.target.closest('[data-up]'); if (up) { const [pl, id] = up.dataset.up.split('|'); if (G.upgradeBuy(pl, id)) { toast(`${G.upgradeDef(id).name} added`, 'good big'); refreshHud(); } else toast(G.upgradeWhy(pl, id), ''); return renderSheet(); }
+        const au = e.target.closest('[data-auto]'); if (au) { if (G.autoBuild(au.dataset.auto)) { toast('The builders finished the job', 'good big'); refreshHud(); } return renderSheet(); }
+        const c = e.target.closest('[data-bp]'), b = e.target.closest('[data-stage]');
+        if (c) { const [pl, bp] = c.dataset.bp.split('|'); G.chooseBlueprint(pl, bp); renderSheet(); }
+        if (b) { const def = G.plotDef(b.dataset.stage), bp = G.blueprint(G.S.land.plots[def.id].bp); const done = G.buildStage(def.id);
+          if (done) { const p = G.S.land.plots[def.id]; toast(p.done ? `${bp.name} finished` : 'Stage complete', 'good big'); refreshHud(); } renderSheet(); }
+      } },
+    { id: 'planned', label: 'Planned', render: () => `<p>Construction grows over the next updates.</p><ul class="list">${G.D.land.planned.map(x => `<li class="row"><span class="grow"><b>${esc(x)}</b></span><span class="tag-planned">Planned</span></li>`).join('')}</ul>` },
+  ], tab);
+}
+export function openPlotHome(plotId) {
+  const p = G.S.land.plots[plotId], def = G.plotDef(plotId), bp = p && G.blueprint(p.bp);
+  if (!bp) return;
+  if (bp.castle) return openCastle(def.name);
+  if (bp.income) return dialog([[def.name, `A roofed stall with a rented hand. It earns ${bp.income} gold every morning, paid when the day turns.`]]);
+  if (def.place === G.H2().place) return openSheet(def.name, [homeTab(), furnishTab(plotId), neighborsTab()]);   // v0.26.3: Yuhold homes
+  openHome(def.name);
+}
+function furnishTab(plotId) {
+  return {
+    id: 'furnish', label: 'Furnish',
+    render: () => {
+      const own = G.furnishedSets(plotId), H = G.H2();
+      const rows = H.sets.map(s => { const has = own.includes(s.id), why = has ? '' : G.furnishWhy(plotId, s.id);
+        return `<li class="row"><span class="grow"><b>${esc(s.name)}</b><small>${esc(s.blurb)}<br>Comfort +${s.comfort} · ${Object.entries(s.needs || {}).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)}`).join(', ')} · ${G.deal(s.price, 'property')} gold</small>${why && !has ? `<small class="note">${esc(why)}</small>` : ''}</span>${has ? '<span class="num">In the home</span>' : `<button class="primary" data-furn="${s.id}" ${why ? 'disabled' : ''}>Furnish</button>`}</li>`; }).join('');
+      return `<p>Comfort in this home: <b>${G.plotComfort(plotId)}</b>. All Yuhold homes together: <b>${G.yhComfort()}</b>. Comfort is what makes a block party worth it.</p><ul class="list">${rows}</ul>`;
+    },
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-furn]'); if (!b) return; if (G.furnishBuy(plotId, b.dataset.furn)) { toast(`Furnished: ${G.furnishSet(b.dataset.furn).name}`, 'good big'); refreshHud(); } renderSheet(); },
+  };
+}
+function neighborsTab() {
+  return {
+    id: 'neighbors', label: 'Neighbors',
+    render: () => {
+      const H = G.H2(), P = H.party, Y = G.S.yuhold || {}, homes = G.yhHomes().length;
+      const rows = H.neighbors.map(n => { const info = G.npcInfo(n.id), here = G.S.flags[n.flag];
+        return `<li class="row"><span class="grow"><b>${esc(info?.name || n.id)}</b><small>${here ? esc(info?.role || 'Neighbor') + ' · lives nearby' : `Moves in when you have ${n.homes} finished home${n.homes > 1 ? 's' : ''} in Yuhold`}</small></span><span class="num">${here ? 'Moved in' : `${Math.min(homes, n.homes)} of ${n.homes}`}</span></li>`; }).join('');
+      const why = G.partyWhy();
+      return `<p>Finish homes in Yuhold and neighbors move in. Every third day they leave a small gift at your door.</p><ul class="list">${rows}</ul>
+        <h3 class="section">${esc(P.name)}</h3><p>${P.cost.gold} gold and ${P.cost.bread} bread. The street gives back ${P.goldPerNeighbor} gold per neighbor and ${P.goldPerComfort} per point of comfort, and your standing with the folk grows. Parties so far: <b>${Y.parties || 0}</b>.</p>
+        <button class="primary" id="hostParty" ${why ? 'disabled' : ''}>Host a block party</button>${why ? `<p class="note">${esc(why)}</p>` : ''}`;
+    },
+    bind: body => body.onclick = e => { if (!e.target.closest('#hostParty')) return; const r = G.hostParty(); if (r) { closeSheet(); dialog(r.lines.map(l => ['', l]), () => { toast(`Block party! The street gave ${r.back} gold`, 'gold big'); refreshHud(); }); } else renderSheet(); },
+  };
+}
+
+// ---------- Guilds ----------
+export function openGuild(id, bld) {
+  const g = G.guildDef(id); if (!g) return;
+  openSheet(g.name, [{
+    id: 'g', label: 'Guild',
+    render: () => {
+      const member = G.S.guilds[id], why = G.guildWhy(id), j = g.join || {};
+      const reqs = [j.gold ? `${j.gold} gold dues` : '', ...Object.entries(j.skills || {}).map(([k, v]) => `${G.D.skills.skills.find(x => x.id === k)?.name || k} level ${v}`), j.flag ? (j.hint || 'An introduction') : '', (j.discovered || []).length ? 'Visit ' + j.discovered.map(d => G.D.world.places.find(p => p.id === d)?.name || d).join(', ') : ''].filter(Boolean);
+      return `<p>${esc(g.blurb)}</p>
+        <ul class="list"><li class="row"><span class="grow"><b>${esc(g.leader)}</b><small>Head of the guild · ${esc(g.base)}${g.weapon ? ' · ' + esc(g.weapon) : ''}</small></span></li>
+        <li class="row"><span class="grow"><b>Perk</b><small>${esc(g.perkText)}</small></span></li>
+        <li class="row"><span class="grow"><b>${member ? 'Member' : 'To join'}</b><small>${member ? `Since day ${member.joined}` : esc(reqs.join(' · ') || 'Open to all')}</small></span>${member ? '<span class="num">' + esc(G.guildRank(id).name) + '</span>' : `<button id="gJoin" ${why ? 'disabled' : ''}>Join</button>`}</li></ul>
+        ${!member && why ? `<p class="note">${esc(why)}</p>` : ''}
+        ${(bld?.lines || []).map(l => `<p class="note">${esc(l)}</p>`).join('')}`;
+    },
+    bind: body => body.onclick = e => { if (e.target.closest('#gJoin')) { if (G.joinGuild(id)) { toast(`Welcome to ${g.name}`, 'good big'); refreshHud(); } renderSheet(); } },
+  }, {
+    id: 'board', label: 'Board',   // v0.21.6: guild jobs and your rank
+    render: () => {
+      const member = G.S.guilds[id]; if (!member) return `<p>Members get the guild board. Join the guild to see its jobs.</p>`;
+      const rk = G.guildRank(id), nx = G.guildNextRank(id), jobs = G.guildBoard(id);
+      return `<p>${esc(g.name)} · <b>${esc(rk.name)}</b> · ${G.guildJobs(id)} job${G.guildJobs(id) === 1 ? '' : 's'} done${nx ? ` · ${nx.jobs - G.guildJobs(id)} more for ${esc(nx.name)}` : ' · top rank'}</p>
+        <ul class="list">${jobs.map(j => { const why = G.guildJobWhy(id, j.id); return `<li class="row"><span class="grow"><b>${esc(j.title)}</b><small>Bring ${Object.entries(j.ask).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)}`).join(', ')} · pays ${G.guildPay(id, j)} gold${why ? ' · ' + esc(why) : ''}</small></span><button data-gjob="${j.id}" ${why ? 'disabled' : ''}>Hand in</button></li>`; }).join('')}</ul>
+        <p class="note">Each job counts toward your rank, and a higher rank pays a little more.${g.base === 'Lyceria' ? ' Every third job also earns a point of standing with the Lyceria royals.' : ''}</p>`;
+    },
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-gjob]'); if (!b) return; const r = G.doGuildJob(id, b.dataset.gjob); toast(r.msg, r.ok ? 'good big' : ''); refreshHud(); renderSheet(); },
+  }, ...(g.stage ? [stageTab()] : []), ...(g.weaponId ? [{
+    id: 'armory', label: 'Armory',
+    render: () => {
+      const w = G.weaponDef(g.weaponId), own = G.S.weapons.includes(g.weaponId), why = G.armoryWhy(id);
+      return `<p>${esc(own ? 'The ' + w.name + ' hangs in your kit. Equip it with Q.' : G.S.guilds[id] ? g.armoryLine || 'The guild weapon is yours to take.' : 'Members get the guild weapon. Join the guild to claim it.')}</p>
+        <ul class="list"><li class="row" style="--tier:${G.D.weapons.tiers.guild.color}">${wIcon(w)}<span class="grow"><b>${esc(w.name)}</b><span class="tier-chip">Guild</span><small>${esc(w.type)} · ${w.damage} damage<br>${esc(G.buffName(G.asBuff(w.buff)))}: ${esc(G.buffText(G.asBuff(w.buff)))}</small></span>
+        ${own ? '<span class="num">Owned</span>' : `<button class="primary" id="gTake" ${why ? 'disabled' : ''}>Take it</button>`}</li></ul>
+        ${why && !own ? `<p class="note">${esc(why)}</p>` : ''}`;
+    },
+    bind: body => body.onclick = e => { if (e.target.closest('#gTake')) { const r = G.takeGuildWeapon(id); if (r.ok) { toast(`You take the ${r.w.name}`, 'gold big'); refreshHud(); refreshWeaponIcon(); } renderSheet(); } },
+  }] : [])]);
+}
+
+const homeTab = (label = 'Hall', blurb = 'A small hall with a big future. Rest here to heal and pass the time. Your brewery keeps working while you sleep.') => ({
+    id: 'h', label,
+    render: () => {
+      const h = G.S.time.min / 60, evening = h >= 18 || h < 5;
+      return `<p>${esc(blurb)}</p>
+        <ul class="list">
+          <li class="row"><span class="grow"><b>Sleep until morning</b><small>${evening ? 'Heal fully and wake at 6 am' : 'Available after 6 pm'}</small></span><button id="hSleep" ${evening ? '' : 'disabled'}>Sleep</button></li>
+          <li class="row"><span class="grow"><b>Rest an hour</b><small>Heal fully</small></span><button id="hRest">Rest</button></li>
+        </ul>`;
+    },
+    bind: body => body.onclick = e => {
+      const id = e.target.closest('button')?.id;
+      if (id === 'hSleep') { closeSheet(); UI.handlers.onSleep(true); }
+      if (id === 'hRest') { closeSheet(); UI.handlers.onSleep(false); }
+    },
+});
+export function openHome(name) { openSheet(name || 'Your Hall', [homeTab()]); }
+
+// v0.17.1: dogs: the castle kennel (original breeds) and the Dog Shop (every breed) share this panel
+function dogsTab(forSale, atShop = false) {
+  const C = () => G.CS(), S = () => G.S;
+  return {
+    id: 'dg', label: 'Dogs',
+    render: () => {
+      const own = S().castle.dogs.map(id => G.breedDef(id)).filter(Boolean), homes = G.homesOwned();
+      const dot = b => `<span style="display:inline-block;width:.8em;height:.8em;border-radius:50%;background:${esc(b.color)};margin-right:.4em"></span>`;
+      const where = b => { const h = G.dogHome(b.id), cur = S().castle.dog === b.id ? 'me' : h || 'rest'; return `<select data-dw="${b.id}" aria-label="Where ${esc(b.name)} stays"><option value="me" ${cur === 'me' ? 'selected' : ''}>With you</option><option value="rest" ${cur === 'rest' ? 'selected' : ''}>Resting at the kennel</option>${homes.map(p => `<option value="${p.id}" ${cur === p.id ? 'selected' : ''}>Guards ${esc(p.name)}</option>`).join('')}</select>`; };
+      const mine = own.map(b => `<li class="row"><span class="grow"><b>${dot(b)}${esc(b.name)}</b><small>${esc(b.blurb)}</small>${where(b)}</span></li>`).join('') || '<li class="empty">No dogs yet.</li>';
+      const sale = (C().dogs?.breeds || []).filter(b => !own.includes(b) && forSale(b)).map(b => `<li class="row"><span class="grow"><b>${dot(b)}${esc(b.name)}</b><small>${esc(b.blurb)}</small></span><button data-a="buy" data-id="${b.id}" ${S().gold >= b.price ? '' : 'disabled'}>${b.price} gold</button></li>`).join('');
+      return `<p>${atShop ? esc(C().dogs.shop.keeper) + ': “' + esc(C().dogs.shop.greeting) + '”' : 'A companion dog follows you, goes for enemies, hunts wild game and fetches drops from the ground while you fight.'} One dog comes along at a time. ${esc(C().dogs.shop.home.replace('{gold}', C().dogs.homeGold))}</p>
+        <h3 class="section">Your dogs</h3><ul class="list">${mine}</ul>${sale ? `<h3 class="section">For sale</h3><ul class="list">${sale}</ul>` : ''}<p class="note" id="dgNote"></p>`;
+    },
+    bind: body => {
+      body.onchange = e => { const sel = e.target.closest('[data-dw]'); if (!sel) return; const id = sel.dataset.dw; if (sel.value === 'me') G.dogSet(id); else G.dogSend(id, sel.value === 'rest' ? null : sel.value); renderSheet(); refreshHud(); };
+      body.onclick = e => {
+        const b = e.target.closest('button'); if (!b || b.dataset.a !== 'buy') return;
+        const r = G.dogBuy(b.dataset.id, atShop); renderSheet(); const n = $('dgNote'); if (n) n.textContent = r.msg; refreshHud();
+      };
+    },
+  };
+}
+export function openDogShop(kind) {
+  const b = G.D.world.buildings.find(x => x.id === kind);
+  openSheet(b.name, [dogsTab(() => true, true)]);
+}
+// v0.18.5: Applewick Stables: ten horse coats, up to 6 horses, each with a name
+export function openHorseShop(id) {
+  const b = G.D.world.buildings.find(x => x.id === id), cfg = G.D.biz.shops[id];
+  openSheet(b.name, [{
+    id: 'hs', label: 'Horses',
+    render: () => {
+      const S = G.S, own = G.stableHorses(), nameOf = c => (G.horseCoats().find(x => x.id === c) || {}).name || c;
+      const dot = c => `<span style="display:inline-block;width:.8em;height:.8em;border-radius:50%;background:${esc((G.horseCoats().find(x => x.id === c) || {}).primary || '#8a5a3a')};margin-right:.4em"></span>`;
+      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><p>Horses kept: ${own.length}/${G.HORSE_CAP()}. The one you ride shows in People > Companions; the rest are boarded here and you can ride any of them from the horse button.</p>
+        <h3 class="section">Your horses</h3><ul class="list">${own.map((h, i) => `<li class="row"><span class="grow"><b>${dot(G.horseCoat(h))}${esc(h.name)}</b><small>${esc(nameOf(G.horseCoat(h)))}${i === 0 ? ' · the one you ride' : ''}</small><form data-hn="${i}"><input class="r-input" maxlength="16" value="${esc(h.name)}" aria-label="Name"> <button class="ghost" type="submit">Rename</button></form></span>${i === 0 ? '' : `<button data-ride="${i - 1}">Ride this one</button>`}</li>`).join('') || '<li class="empty">No horses yet.</li>'}</ul>
+        <h3 class="section">For sale</h3><ul class="list">${G.horseCoatsFor(id).map(c => `<li class="row"><span class="grow"><b>${dot(c.id)}${esc(c.name)}</b>${c.origin ? `<small>${esc(c.origin)}${c.desert ? ' · uses less water in the Reach' : ''}. ${esc(c.blurb || '')}</small>` : ''}</span><button data-hbuy="${c.id}" ${S.gold >= c.price && own.length < G.HORSE_CAP() ? '' : 'disabled'}>${c.price} gold</button></li>`).join('')}</ul><p class="note" id="hsNote"></p>`;
+    },
+    bind: body => {
+      body.onclick = e => { const bt = e.target.closest('[data-hbuy]'), rd = e.target.closest('[data-ride]'); if (bt) { const r = G.horseBuy(bt.dataset.hbuy); renderSheet(); const n = $('hsNote'); if (n) n.textContent = r.msg; refreshHud(); } else if (rd) { G.stableSwap(+rd.dataset.ride); renderSheet(); refreshHud(); } };
+      body.onsubmit = e => { e.preventDefault(); const f = e.target.closest('[data-hn]'); if (f && G.renameHorseAt(+f.dataset.hn, f.querySelector('input').value)) toast('Renamed.', 'good'); renderSheet(); };
+    },
+  }]);
+}
+// v0.18.4: the Cat Shop and the Bird Shop (cats and eagles share the 4-pet limit with dogs)
+export function openPetShop(id, kind) {
+  const b = G.D.world.buildings.find(x => x.id === id), cfg = G.D.biz.shops[id], noun = kind === 'eagle' ? 'eagle' : 'cat';
+  openSheet(b.name, [{
+    id: 'ps', label: kind === 'eagle' ? 'Eagles' : 'Cats',
+    render: () => {
+      const S = G.S, own = G.petList(kind), sale = G.petDefs(kind).filter(d => !d.wild && !own.includes(d.id));
+      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><p>Pets kept: ${G.petsOwned()}/${G.PET_CAP} (dogs, cats and eagles share the limit). One ${noun} travels with you at a time.</p>
+        <h3 class="section">Your ${noun}s</h3><ul class="list">${own.map(i => { const d = G.petDef(i); return `<li class="row"><span class="grow"><b>${esc(G.petName(i))}</b><small>${esc(d.name)} · ${G.petState(i)}</small></span></li>`; }).join('') || '<li class="empty">None yet.</li>'}</ul>
+        <h3 class="section">For sale</h3><ul class="list">${sale.map(d => `<li class="row"><span class="grow"><b>${esc(d.name)}</b><small>${esc(d.blurb)}</small></span><button data-buy="${d.id}" ${S.gold >= d.price ? '' : 'disabled'}>${d.price} gold</button></li>`).join('') || '<li class="empty">You have them all.</li>'}</ul><p class="note" id="psNote"></p>`;
+    },
+    bind: body => { body.onclick = e => { const bt = e.target.closest('[data-buy]'); if (!bt) return; const r = G.petBuy(kind, bt.dataset.buy); renderSheet(); const n = $('psNote'); if (n) n.textContent = r.msg; refreshHud(); }; },
+  }]);
+}
+// v0.16.6: the Silver Shop wardrobe: choose a piece and its design, wear it, and it shows on your hero
+function wardrobeTab() {
+  return {
+    id: 'wd', label: 'Wardrobe',
+    render: () => {
+      const S = G.S, open = G.wardrobeOpen();
+      return `<p>${open ? 'Pick a design, buy it, and wear it. What you wear shows on your hero, and each fashion piece worn adds 1 percent to what shops pay you (up to 6 percent). You are wearing ' + G.fashionWorn() + '.' : 'The wardrobe opens once you lease the Silver Shop (Businesses tab).'}</p><ul class="list">${G.fashionGear().map(g => {
+        const own = S.gearOwned.includes(g.id), on = Object.values(S.gear).includes(g.id), cur = (S.fashion || {})[g.id] || g.designs[0].id;
+        const sel = `<select data-fd="${g.id}" aria-label="Design for ${esc(g.name)}">${g.designs.map(d => `<option value="${d.id}" ${d.id === cur ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select>`;
+        const btn = on ? '<span class="tag-planned">Worn</span>' : own ? `<button data-fwear="${g.id}">Wear</button>` : `<button data-fbuy="${g.id}" ${open && S.gold >= g.price ? '' : 'disabled'}>${g.price} gold</button>`;
+        return `<li class="row"><span class="dot" style="background:${G.fashionColor(g.id)}"></span><span class="grow"><b>${esc(g.name)}</b><small>${esc(G.gearSlots().find(x => x.id === g.slot)?.label || g.slot)}${g.defense ? ` · blocks ${g.defense}%` : ''}</small>${sel}</span>${btn}</li>`;
+      }).join('')}</ul>`;
+    },
+    bind: body => {
+      body.onchange = e => { const sel = e.target.closest('[data-fd]'); if (sel) { if (G.S.gearOwned.includes(sel.dataset.fd)) G.setDesign(sel.dataset.fd, sel.value); else { (G.S.fashion ||= {})[sel.dataset.fd] = sel.value; } refreshHud(); renderSheet(); } };
+      body.onclick = e => {
+        const b = e.target.closest('[data-fbuy]'), w = e.target.closest('[data-fwear]');
+        if (b) { const sel = body.querySelector(`[data-fd="${b.dataset.fbuy}"]`); const r = G.buyFashion(b.dataset.fbuy, sel?.value); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); }
+        if (w) { G.equipGear(w.dataset.fwear); refreshHud(); renderSheet(); }
+      };
+    },
+  };
+}
+// v0.16.5: a castle: the hall, the Horse Stable and the dog kennel
+export function openCastle(name) {
+  const C = G.CS(), c = () => G.S.castle;
+  const stable = {
+    id: 'st', label: 'Stable',
+    render: () => {
+      const hs = G.stableHorses(), act = G.S.mounts.horse, max = C.stable?.max || 6;
+      return `<p>The Horse Stable keeps up to ${max} horses (${hs.length} now). The one you ride is marked; swap any other in.</p><ul class="list">${hs.map((h, i) => `<li class="row"><span class="grow"><b>${esc(h.name)}${h === act ? ' · riding' : ''}</b><small>Bond ${h.bond}</small></span>${h === act ? '' : `<button data-a="swap" data-i="${i - 1}">Ride</button>`}</li>`).join('') || '<li class="empty">No horses yet.</li>'}</ul>
+        ${hs.length < max ? `<p><button data-a="adopt">Adopt a horse (${G.horseCfg().adoptCost || 150} gold)</button></p>` : ''}<p class="note" id="stNote"></p>`;
+    },
+    bind: body => body.onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.a === 'swap') { G.stableSwap(+b.dataset.i); renderSheet(); }
+      if (b.dataset.a === 'adopt') { const r = G.stableAdopt(); renderSheet(); const n = $('stNote'); if (n) n.textContent = r.msg; refreshHud(); }
+    },
+  };
+  const dogs = dogsTab(b => b.castle);
+  const show = () => openSheet(name || 'Your Castle', [homeTab('Castle', 'Your castle. Rest here to heal, and shelter people you have rescued.'), stable, dogs]);
+  if (c().dogPending) {
+    const bs = C.dogs.breeds; return choose(name || 'Your Castle', C.dogs.prompt, bs.map(b => ({ id: b.id, label: `${b.name}: ${b.blurb.split('.')[0]}` })), id => { G.dogChoose(id); toast(`${G.breedDef(id).name} is yours`, 'gold big'); show(); });
+  }
+  show();
+}
+
+// ---------- weapons, wheel, enhancements, buffs, settings (Mobs 1 & Weapons 3) ----------
+const tierOf = w => G.D.weapons.tiers[w.tier];
+const wIcon = w => `<img class="wicon" alt="" src="${weaponIconURL(w)}">`;
+function weaponStats(w) {
+  const dmg = w.damage + (G.enchantLevel(w.id) * (G.D.enchant?.per?.weapon?.damage || 1));
+  const bits = [`${dmg} damage`, `${(w.cooldown / 1000).toFixed(2).replace(/0$/, '')}s swing`];
+  if (w.ranged) bits.push('ranged'); else if (w.reach >= 62) bits.push('long reach');
+  if (G.enchantLevel(w.id)) bits.push('+' + G.enchantLevel(w.id));
+  return bits.join(' · ') + G.fxLines(w).map(l => ' · ' + l).join('');
+}
+export function refreshWeaponIcon() {
+  const b = $('btnWeapon'), img = $('weaponIcon'); if (!b || !G.S) return;
+  const w = G.equippedWeapon(), src = weaponIconURL(w.id === 'fists' ? { ...w, type: 'fists', color: '#d9b38c' } : w);
+  if (img.getAttribute('src') !== src) img.src = src;
+  b.style.setProperty('--tier', (G.D.weapons.tiers[w.tier || 'ok']?.color) || '#9fa8a4');
+  b.title = w.name; b.setAttribute('aria-label', `Weapon wheel. Wielding ${w.name}`);
+}
+function renderWeapons() {
+  const S = G.S, tiers = G.D.weapons.tiers, order = tiers.order, cur = G.equippedWeapon();
+  const k = id => C.keyLabel(S.controls.keys[id]);
+  const head = `<div class="btns"><button data-open="enhance">Enhancements (${k('enhance')})</button><button data-open="buffs" class="ghost">Buffs (${k('buffs')})</button><button data-open="wheel" class="ghost">Weapon wheel (${k('wheel')})</button></div>`;
+  const owned = order.map(t => {
+    const list = S.weapons.map(G.weaponDef).filter(w => w && w.tier === t); if (!list.length) return '';
+    return `<h3 class="section">${esc(tiers[t].label)} weapons</h3><ul class="list">` + list.map(w => `<li class="row" style="--tier:${tiers[t].color}">${wIcon(w)}<span class="grow"><b>${esc(w.name)}</b><span class="tier-chip">${esc(tiers[t].label)}</span>${G.isNewWeapon(w.id) ? '<span class="tier-chip" style="background:#e8c15a">New</span>' : ''}<br><small>${esc(weaponStats(w))}${w.buff ? '<br>' + esc(G.buffName(typeof w.buff === 'string' ? { kind: w.buff } : w.buff) + ': ' + G.buffText(typeof w.buff === 'string' ? { kind: w.buff } : w.buff, G.enchantLevel(w.id))) : ''}</small></span><button class="fav ${S.favorites.includes(w.id) ? 'on' : ''}" data-fav="${w.id}" aria-label="Favorite ${esc(w.name)}">${S.favorites.includes(w.id) ? '★' : '☆'}</button>${cur.id === w.id ? '<span class="tag-planned">Wielded</span>' : `<button data-equip="${w.id}">Equip</button>`}</li>`).join('') + '</ul>';
+  }).join('');
+  const fists = `<ul class="list"><li class="row"><span class="grow"><b>Fists</b><small>${esc(weaponStats(G.FISTS()))}</small></span>${cur.id === 'fists' ? '<span class="tag-planned">Wielded</span>' : '<button data-equip="none">Bare hands</button>'}</li></ul>`;
+  const missing = order.map(t => {
+    const list = G.weaponsOfTier(t, true).filter(w => !S.weapons.includes(w.id)); if (!list.length) return '';
+    const src = w => w.source.kind === 'forge' ? `Sold at forges in Saltby and Cairn for ${w.price} gold` : w.source.kind === 'chest' ? 'Found in scattered chests (about 1 in 20)' : w.source.kind === 'shop' ? `Sold at Tidelove Blades in the Aldermark Gateway for ${w.shop?.price} gold` : w.source.kind === 'quest' ? esc(w.source.hint || 'A romance quest reward') : w.source.kind === 'join' ? `Join ${esc(G.D.guilds.guilds.find(g => g.id === w.source.ref)?.name || 'its guild')}` : 'Dropped by slimes and trolls (rare)';
+    return `<details class="find"><summary>${esc(tiers[t].label)} (${list.length} to find)</summary><ul class="list">${list.map(w => `<li class="row">${wIcon(w)}<span class="grow"><b>${esc(w.name)}</b><small>${src(w)}</small></span></li>`).join('')}</ul></details>`;
+  }).join('');
+  return head + owned + fists + `<p class="note">What you wear is on the Backpack's Gear tab.</p><h3 class="section">Find more weapons</h3>${missing}`;
+}
+function bindWeapons(body) {
+  body.onclick = e => {
+    const el = e.target.closest('[data-equip],[data-fav],[data-wear],[data-unwear],[data-open]'); if (!el) return;
+    if (el.dataset.equip !== undefined) G.equipWeapon(el.dataset.equip === 'none' ? null : el.dataset.equip);
+    else if (el.dataset.fav) G.toggleFavorite(el.dataset.fav);
+    else if (el.dataset.wear) G.equipGear(el.dataset.wear);
+    else if (el.dataset.unwear) G.unequipGear(el.dataset.unwear);
+    else if (el.dataset.open) { closeSheet(); return ({ enhance: openEnhance, buffs: openBuffs, wheel: openWheel })[el.dataset.open](); }
+    refreshHud(); renderSheet();
+  };
+}
+
+export const openEnhance = () => openMenu('enh');
+export const openBuffs = () => openMenu('buffs');
+const enhTab = () => ({
+    id: 'enh', label: 'Enhancements', tab: 'Enchant',
+    render: () => {
+      const S = G.S, stones = S.inv[G.D.enchant.item] || 0, tiers = G.D.weapons.tiers;
+      const rows = G.enchantable().map(({ id, kind, def }) => { const lv = G.enchantLevel(id), cap = G.enchantCap(def), why = G.enchantWhy(id), cost = G.enchantCost(id);
+        const gain = kind === 'weapon' ? `+${G.D.enchant.per.weapon.damage} damage` : kind === 'armor' ? `+${G.D.enchant.per.armor.defense}% blocked` : `+${G.D.enchant.per.jewelry.stat} to its bonus`;
+        return `<li class="row" style="--tier:${tiers[def.tier || 'ok'].color}">${kind === 'weapon' ? wIcon(def) : `<span class="dot" style="background:${def.color}"></span>`}<span class="grow"><b>${esc(def.name)}</b><span class="tier-chip">${esc(tiers[def.tier || 'ok'].label)}</span><br><small>Level ${lv} of ${cap}${lv < cap ? ` · next: ${gain}, ${cost} buzzstone${cost > 1 ? 's' : ''}` : ''}</small></span><button data-ench="${id}" ${why ? 'disabled' : ''}>${lv >= cap ? 'Max' : 'Enchant'}</button></li>`; }).join('');
+      return `<p>Buzzstones: <b>${stones}</b>. They drop from enemies, turn up in chests, and are mined (rarely) in the Gloomwilds.</p>${rows ? `<ul class="list">${rows}</ul>` : '<p class="empty">You own nothing to enchant yet. Buy a weapon at a forge.</p>'}<p class="note">Enchantments make weapons hit harder, armor block more and jewelry stronger, and they strengthen the buffs on the item too.</p>`;
+    },
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-ench]'); if (!b) return; const r = G.enchant(b.dataset.ench); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); },
+});
+const buffsTab = () => ({
+    id: 'buffs', label: 'Buffs',
+    render: () => {
+      const list = G.activeBuffs();
+      const rows = list.map(b => `<li class="row"><span class="grow"><b>${esc(b.name)}</b><small>${esc(b.text)}<br>From your ${esc(b.from)}${b.level ? ` (+${b.level})` : ''}</small></span></li>`).join('');
+      const armor = G.armorDefense();
+      return `${rows ? `<ul class="list">${rows}</ul>` : '<p class="empty">No buffs right now. Guild, epic and super weapons carry one, and so does most armor and jewelry.</p>'}<ul class="list"><li class="row"><span class="grow"><b>Armor</b><small>Blocks ${armor}% of damage</small></span></li><li class="row"><span class="grow"><b>Health</b><small>${G.S.maxHp} (20, +10 for each of your ${Object.keys(G.S.guilds).length} guild${Object.keys(G.S.guilds).length === 1 ? '' : 's'}${G.gearStat('maxHp') ? `, +${G.gearStat('maxHp')} from jewelry` : ''})</small></span></li></ul><p class="note">Buffs rise as you enchant the item that carries them.</p>`;
+    },
+});
+
+// The weapon wheel: hold the key and release on a slice, or tap it open and pick. Favorites first.
+let wheelSel = -1;
+export function openWheel() {
+  if (!$('wheel').hidden) return closeWheel();
+  if (!$('sheet').hidden || !$('dialog').hidden) return;
+  const ids = G.wheelWeapons(); if (!ids.length) return toast('No weapons yet. Blacksmiths in Saltby and Cairn sell them.');
+  const w = $('wheel'), tiers = G.D.weapons.tiers, cur = G.S.equipped;
+  w.innerHTML = `<div class="wheel-ring">${ids.map((id, i) => { const d = G.weaponDef(id);
+    return `<button class="wheel-slice ${id === cur ? 'cur' : ''} ${G.isNewWeapon(id) ? 'new' : ''}" data-w="${id}" data-i="${i}" style="--a:${Math.round(i * 360 / ids.length)}deg;--tier:${tiers[d.tier].color}" aria-label="${esc(d.name)}">${G.S.favorites.includes(id) ? '<span class="star">★</span>' : ''}<img alt="" src="${weaponIconURL(d)}"></button>`; }).join('')}<div class="wheel-mid" id="wheelMid"></div></div>`;
+  w.hidden = false; w._kind = 'weapon'; wheelSel = Math.max(0, ids.indexOf(cur));
+  const show = i => { wheelSel = i; const d = G.weaponDef(ids[i]); w.querySelectorAll('.wheel-slice').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); $('wheelMid').innerHTML = `<div><b>${esc(d.name)}</b><small>${esc(tiers[d.tier].label)} · ${esc(weaponStats(d))}</small></div>`; };
+  w._ids = ids; w._show = show; show(wheelSel);
+  w._at = Date.now(); w._hover = false;
+  w.onpointerover = e => { const b = e.target.closest('.wheel-slice'); if (b) { w._hover = true; show(+b.dataset.i); } };
+  w.onclick = e => { const b = e.target.closest('.wheel-slice'); if (b) { wheelPick(+b.dataset.i); } else if (e.target === w) closeWheel(); };
+}
+export function closeWheel() { const w = $('wheel'); if (w && !w.hidden) { w.hidden = true; w.innerHTML = ''; } }
+function wheelPick(i) {
+  const w = $('wheel'), id = w._ids?.[i], kind = w._kind; closeWheel(); if (!id) return;
+  if (kind === 'magic') { G.S.magic.active = id; toast(`${G.spell(id).name} is your Z spell.`, 'good'); refreshSpellBar(); return; }
+  if (G.equipWeapon(id)) { toast(`Wielding the ${G.weaponDef(id).name}`, 'good'); refreshHud(); }
+}
+export const wheelOpen = () => !$('wheel').hidden;
+export function wheelStep(d) { const w = $('wheel'); if (w.hidden) return; const n = w._ids.length; w._show((wheelSel + d + n) % n); }
+export function wheelConfirm() { if (!$('wheel').hidden) wheelPick(wheelSel); }
+export function wheelRelease() { const w = $('wheel'); if (!w.hidden && w._hover && Date.now() - w._at > 200) wheelPick(wheelSel); }   // hold the key, release over a slice to pick it; a quick tap leaves the wheel open
+// v0.12.9: the magic wheel (U). Same wheel as the weapons: hold, slide, release. A slice sets your Z spell.
+const SCHOOL_MARK = { red: 'Red', white: 'White', black: 'Black', tech: 'Tech' };
+const spellIconCache = {};
+export function spellIconURL(sp) {
+  const key = sp.id; if (spellIconCache[key]) return spellIconCache[key];
+  const sc = G.D.magic.schools.find(s => s.id === sp.school)?.color || '#fff', c = document.createElement('canvas'); c.width = c.height = 64;
+  const x = c.getContext('2d'); x.translate(32, 32); x.fillStyle = sc; x.strokeStyle = sc; x.lineWidth = 5; x.lineCap = x.lineJoin = 'round';
+  x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 3; x.shadowOffsetY = 2;
+  const kind = sp.heal ? 'heal' : sp.shot || sp.zap ? 'bolt' : sp.brace || sp.barrier || sp.steel ? 'shield' : sp.calm ? 'wave' : sp.radius ? 'burst' : sp.school === 'black' ? 'moon' : 'star';
+  if (kind === 'heal') { x.fillRect(-5, -20, 10, 40); x.fillRect(-20, -5, 40, 10); }
+  else if (kind === 'bolt') { x.beginPath(); x.moveTo(6, -24); x.lineTo(-12, 4); x.lineTo(0, 4); x.lineTo(-6, 24); x.lineTo(14, -6); x.lineTo(2, -6); x.closePath(); x.fill(); }
+  else if (kind === 'shield') { x.beginPath(); x.moveTo(0, -22); x.lineTo(19, -14); x.quadraticCurveTo(19, 12, 0, 24); x.quadraticCurveTo(-19, 12, -19, -14); x.closePath(); x.fill(); }
+  else if (kind === 'wave') { x.beginPath(); x.moveTo(-22, 0); x.quadraticCurveTo(-11, -16, 0, 0); x.quadraticCurveTo(11, 16, 22, 0); x.stroke(); x.beginPath(); x.moveTo(-22, 12); x.quadraticCurveTo(-11, -4, 0, 12); x.quadraticCurveTo(11, 28, 22, 12); x.stroke(); }
+  else if (kind === 'burst') { for (let k = 0; k < 8; k++) { x.save(); x.rotate(k * Math.PI / 4); x.beginPath(); x.moveTo(0, -10); x.lineTo(0, -23); x.stroke(); x.restore(); } x.beginPath(); x.arc(0, 0, 8, 0, 6.3); x.fill(); }
+  else if (kind === 'moon') { x.beginPath(); x.arc(0, 0, 20, 0.5, 5.8); x.arc(8, -3, 15, 5.4, 0.9, true); x.closePath(); x.fill(); }
+  else { x.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 9 : 22, a = k * Math.PI / 5 - Math.PI / 2; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.fill(); }
+  return spellIconCache[key] = c.toDataURL();
+}
+export function openSpellWheel() {
+  if (!$('wheel').hidden) return closeWheel();
+  if (!$('sheet').hidden || !$('dialog').hidden) return;
+  const ids = G.wheelSpells(); if (!ids.length) return toast('No spells yet. Learn one in the Terminal or at a shrine.');
+  const w = $('wheel'), M = G.D.magic, cur = G.S.magic.known.includes(G.S.magic.active) ? G.S.magic.active : G.S.magic.known[0];
+  w.innerHTML = `<div class="wheel-ring">${ids.map((id, i) => { const d = G.spell(id), sc = M.schools.find(s => s.id === d.school), at = G.S.magic.slots.indexOf(id);
+    return `<button class="wheel-slice ${id === cur ? 'cur' : ''}" data-w="${id}" data-i="${i}" style="--a:${Math.round(i * 360 / ids.length)}deg;--tier:${sc.color}" aria-label="${esc(d.name)} (${esc(sc.name)})">${at >= 0 ? '<span class="star">★</span>' : ''}<img class="spellimg" alt="" src="${spellIconURL(d)}"><i class="dot" style="background:${sc.color}"></i></button>`; }).join('')}<div class="wheel-mid" id="wheelMid"></div></div>`;
+  w.hidden = false; w._kind = 'magic';
+  const show = i => { wheelSel = i; const d = G.spell(ids[i]), sc = M.schools.find(s => s.id === d.school); w.querySelectorAll('.wheel-slice').forEach(b => b.classList.toggle('on', +b.dataset.i === i)); $('wheelMid').innerHTML = `<div><b>${esc(d.name)}</b><small>${esc(sc.name)} · ${d.mana} mana · ${d.cooldown}s</small></div>`; };
+  wheelSel = Math.max(0, ids.indexOf(cur)); w._ids = ids; w._show = show; show(wheelSel);
+  w._at = Date.now(); w._hover = false;
+  w.onpointerover = e => { const b = e.target.closest('.wheel-slice'); if (b) { w._hover = true; show(+b.dataset.i); } };
+  w.onclick = e => { const b = e.target.closest('.wheel-slice'); if (b) wheelPick(+b.dataset.i); else if (e.target === w) closeWheel(); };
+}
+
+function renderSettings() {
+  const p = G.S.prefs;
+  return `<h3 class="section">Performance</h3><ul class="list">
+    <li class="row"><span class="grow"><b>iPad and iPhone compatibility</b><small>On by default. On an iPhone or iPad it uses a smaller drawing size and less memory so Safari keeps the game running. It does nothing on other devices.</small></span><label class="switch"><input type="checkbox" data-pref="compat" ${p.compat !== false ? 'checked' : ''}> ${p.compat !== false ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>RAM saver</b><small>Off by default. Turn it on for a smaller drawing size and less memory use; the picture is a little softer. Good for older phones.</small></span><label class="switch"><input type="checkbox" data-pref="ramSaver" ${p.ramSaver ? 'checked' : ''}> ${p.ramSaver ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Spell buttons</b><small>Off by default. Shows your quick-slot spells as buttons on screen. The magic wheel (U) and keys 1 to 4 always work.</small></span><label class="switch"><input type="checkbox" data-pref="spellButtons" ${p.spellButtons ? 'checked' : ''}> ${p.spellButtons ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Vehicle button 🛞</b><small>Off by default. Adds a wheel button on screen once you own a vehicle: tap it to pick which bike, motorcycle or car to ride, and tap it again to get off.</small></span><label class="switch"><input type="checkbox" data-pref="vehicleButton" ${p.vehicleButton ? 'checked' : ''}> ${p.vehicleButton ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Intelligent maps 🧭</b><small>Off by default (regular maps). On, your town maps also use what your party and friends know: fighters mark enemy bases, a medic marks rest fires, and Ines and Kaia pencil in what they have found. Ask Ines in Saltby to explain.</small></span><label class="switch"><input type="checkbox" data-pref="intelligentMaps" ${p.intelligentMaps ? 'checked' : ''}> ${p.intelligentMaps ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Battery saver</b><small>Off by default. Caps the game at 30 frames per second and turns off the night glow, so phones stay cooler.</small></span><label class="switch"><input type="checkbox" data-pref="batterySaver" ${p.batterySaver ? 'checked' : ''}> ${p.batterySaver ? 'On' : 'Off'}</label></li></ul>
+    <h3 class="section">Action button</h3><ul class="list">
+    <li class="row"><span class="grow"><b>Action button icon</b><small>Default is the sparkle. Hand shows a hand for interacting. Sword turns it into a melee button: it still talks, opens and gathers, and when nothing is in reach it swings your weapon.</small><span class="btns" role="group" aria-label="Action button style" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${[['default', 'Default'], ['hand', '✋ Hand'], ['sword', '⚔️ Sword']].map(([v, n]) => `<button data-actstyle="${v}" style="${(p.actionStyle || 'default') === v ? '' : 'background:transparent;color:inherit;border:1px solid #5a6a5f'}" aria-pressed="${(p.actionStyle || 'default') === v}">${n}</button>`).join('')}</span></span></li>
+    </ul>
+    <h3 class="section">Navigation 📍</h3><ul class="list">
+    <li class="row"><span class="grow"><b>Locate pin button 📍</b><small>Off by default. Adds a pin button beside the action button. Tap it to be guided to your quest (tap again to stop). Hold it to open the Quest Compass. The 7 key does the same.</small></span><label class="switch"><input type="checkbox" data-pref="locateButton" ${p.locateButton ? 'checked' : ''}> ${p.locateButton ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Offer to locate new quests</b><small>On by default. When you take a quest, a yes or no asks if you want the compass to guide you there.</small></span><label class="switch"><input type="checkbox" data-pref="locatePrompt" ${p.locatePrompt ? 'checked' : ''}> ${p.locatePrompt ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Locate offer after talks</b><small>Off by default. After you talk to a quest giver or a hostage, a yes or no offers to locate where to go next.</small></span><label class="switch"><input type="checkbox" data-pref="locateDialog" ${p.locateDialog ? 'checked' : ''}> ${p.locateDialog ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Numbered quest list</b><small>Off by default. The quest card on screen lists every active quest as 1, 2, 3 with its name and a pin to locate it.</small></span><label class="switch"><input type="checkbox" data-pref="questList" ${p.questList ? 'checked' : ''}> ${p.questList ? 'On' : 'Off'}</label></li>
+    </ul>
+    <h3 class="section">Screen</h3><ul class="list">
+    <li class="row"><span class="grow"><b>Match screen resolution</b><small>On by default. Draws the game at your screen's real sharpness and re-matches when the screen changes, like when you mirror with AirPlay or cast. Off draws at standard sharpness.</small></span><label class="switch"><input type="checkbox" data-pref="matchScreen" ${p.matchScreen !== false ? 'checked' : ''}> ${p.matchScreen !== false ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Fit screen now</b><small>${screenStatus()}</small></span><button data-scr="fit">Fit</button></li>
+    <li class="row"><span class="grow"><b>Full screen</b><small>${fsNote()}</small></span><button data-scr="fs" ${V.fullscreenSupported() ? '' : 'disabled'}>${V.isFullscreen() ? 'Exit full screen' : 'Full screen'}</button></li></ul>
+    ${subtitleSettings()}
+    <p class="note">These are saved with this device's game. A change applies right away.</p>`;
+}
+function subtitleSettings() {   // v0.21.2: small sections, Follower Chat and Companion Chat, each with a colour and a font; v0.21.3 adds Menu Text (font only)
+  const SB = G.SUBS(), s = G.S.subs || SB.defaults; loadSubFonts();
+  const one = (kind, title, who, sample, cls) => {
+    const f = G.subFont(kind), vars = `--sub-fc:${G.subColor('follower')};--sub-cc:${G.subColor('companion')};--sub-ff:'${f.family}',sans-serif;--sub-fs:${f.scale || 1};--sub-cf:'${f.family}',sans-serif;--sub-cs:${f.scale || 1}`;
+    return `<h3 class="section">${title}</h3><p class="note">${who}</p>
+    <div class="subprev" style="${vars}"><div class="sub${cls}">${esc(sample)}</div></div>
+    <b>Colour</b><div class="chips swatch-chips" role="group" aria-label="${kind} chat colour">${SB.colors.map(c => `<button data-subk="${kind}" data-subv="${c.id}" aria-pressed="${s[kind] === c.id}"><i style="--c:${c.hex}"></i>${esc(c.name)}</button>`).join('')}</div>
+    <b>Font</b>${fontChips(kind + 'Font', s[kind + 'Font'], kind + ' chat font')}`;
+  };
+  const optChips = (key, cur, list, label) => `<div class="chips" role="group" aria-label="${label}">${list.map(x => `<button data-subk="${key}" data-subv="${x.id}" aria-pressed="${(cur || SB.defaults[key]) === x.id}">${esc(x.name)}</button>`).join('')}</div>`;
+  const fontChips = (key, cur, label) => `<div class="chips" role="group" aria-label="${label}">${SB.fonts.map(x => `<button data-subk="${key}" data-subv="${x.id}" aria-pressed="${(cur || 'default') === x.id}" style="font-family:'${x.family}',sans-serif;text-transform:none">${esc(x.name)}</button>`).join('')}</div>`;
+  return one('follower', 'Follower Chat Options', 'What your followers say as you travel.', SB.sample.follower, '') + one('companion', 'Companion Chat Options', 'What Lumen and the Salt-Knight say.', SB.sample.companion, ' companion')
+    + `<h3 class="section">Subtitle Display Options</h3><p class="note">How big follower and companion subtitles are, how long they stay, and where they sit on the screen.</p>
+    <b>Size</b>${optChips('size', s.size, SB.sizes, 'subtitle size')}<b>Time on screen</b>${optChips('time', s.time, SB.times, 'subtitle time')}<b>Position</b>${optChips('place', s.place, SB.places, 'subtitle position')}
+    <p><button type="button" class="ghost" data-subreset="1" style="border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:40px">Reset text style</button> <small>Puts every colour, font, size and position back to the defaults.</small></p>`
+    + `<h3 class="section">Menu Text Options</h3><p class="note">The font for menus, dialogue and the screen. Inter is the default. Headings and the Terminal keep their own looks.</p>` + fontChips('uiFont', s.uiFont, 'menu text font');
+}
+function screenStatus() {
+  const i = V.info(G.S.prefs);
+  const bits = [`Drawing ${i.W} by ${i.H} for a ${i.w} by ${i.h} view at ${i.dpr}x`];
+  if (i.changedRecently) bits.push('The screen just changed (mirroring or casting is likely), so it re-matched');
+  else if (i.external) bits.push('An extra display is connected');
+  bits.push('Browsers cannot name AirPlay directly, so this watches for the screen changing and re-matches each time');
+  return bits.join('. ') + '.';
+}
+function fsNote() {
+  if (!V.fullscreenSupported()) return V.standalone() ? 'You are already running as a home screen app, which is full screen.' : 'This browser has no full screen for web pages (iPhone Safari). Use Share > Add to Home Screen, then open CODEMARK from the icon for a full screen app.';
+  return V.isFullscreen() ? 'You are in full screen. Tap to leave it (Esc works on a keyboard).' : 'Hides the browser bars so the game fills the screen.';
+}
+function bindSettings(body) {
+  body.onchange = e => { const k = e.target.dataset.pref; if (!k) return; G.setPref(k, e.target.checked); V.refit(); renderSheet(); refreshHud(); refreshQuest(); };
+  body.onclick = e => { const as = e.target.closest('[data-actstyle]'); if (as) { G.setActionStyle(as.dataset.actstyle); applyActionStyle(); return renderSheet(); } if (e.target.closest('[data-subreset]')) { G.resetSubs(); toast('Text style reset', 'good'); return renderSheet(); } const sb = e.target.closest('[data-subk]'); if (sb) { if (G.setSub(sb.dataset.subk, sb.dataset.subv)) renderSheet(); return; } const b = e.target.closest('[data-scr]'); if (!b) return; if (b.dataset.scr === 'fit') { V.refit(); renderSheet(); } else V.toggleFullscreen().then(() => setTimeout(renderSheet, 300)); };
+}
+
+// ---------- v0.10: Music page, rumors, the pier, bards and the duet ----------
+function rescueRows(list) {
+  return list.map(r => `<li class="row"><span class="grow"><b>${esc(r.title)}</b><small>${esc(r.rumor || r.brief)}</small></span><button data-rescue="${r.id}" class="primary">Take the job</button></li>`).join('');
+}
+function bountyRows(list) {   // v0.20.3: enemy bases with a bounty and a prize, told at inns and posted on boards
+  return list.map(b => `<li class="row"><span class="grow"><b>${esc(b.name)}</b><small>${esc(b.rumor)} Bounty ${b.bounty} gold, prize ${b.prize?.gold || 0}.</small></span><button data-btake="${b.id}" class="primary">Take the bounty</button></li>`).join('');
+}
+function bindRescueJobs(body) {
+  const prev = body.onclick;
+  body.onclick = e => {
+    const t = e.target.closest('[data-btake]'); if (t) { if (G.baseTake(t.dataset.btake)) { toast(`Bounty taken: ${G.baseDef(t.dataset.btake).name}. It is in Menu > Quests.`, 'gold big'); refreshQuest(); } return renderSheet(); }
+    const b = e.target.closest('[data-rescue]'); if (b) { if (G.acceptRescue(b.dataset.rescue)) { toast(`Rescue job: ${G.rescueDef(b.dataset.rescue).title}`, 'gold big'); refreshQuest(); closeSheet(); offerLocate('rescue:' + b.dataset.rescue, G.rescueDef(b.dataset.rescue).title, 'accept'); return; } return renderSheet(); } if (prev) prev(e); };
+}
+// v0.20.3.4: Teahaven's tea house rumors, the Trade Elder's contracts and the standing page
+function teaRumorsTab() {
+  return { id: 'tea', label: 'Travelers', render: () => `<p>Travelers pass through the Heron Pond and leave their news on the cushions.</p><ul class="list">${G.thRumors().map(r => `<li class="row"><span class="grow"><small>${esc(r)}</small></span></li>`).join('')}</ul><p class="note">${esc(G.TH().gloomwood || '')}</p>` };
+}
+function legendsTab(which) {
+  const L0 = which === 'voltgard' ? G.D.jon.legend : G.TH().lore || { entries: [] }, L = { ...L0, entries: L0.entries.filter(e => !e.flag || G.S.flags[e.flag]) };   // v0.23.5: Voltgard's legends, some of them told only once you have met Jon
+  return { id: 'legends', label: 'Legends', render: () => `<p>${esc(L.intro || '')}</p><ul class="list">${L.entries.map(e => `<li class="row"><span class="grow"><b>${esc(e.title)}</b><small>${esc(e.text)}</small></span></li>`).join('')}</ul><p class="note">Folk tales as the Blue Goblins tell them. DRAFT.</p>` };
+}
+function contractsTab() {
+  return { id: 'contracts', label: 'Contracts', render: () => `<p>Guild contracts. Honest goods, paid on delivery. Each one can be filled again after ${G.TH().contractDays} days.</p><ul class="list">${G.TH().contracts.map(c => { const why = G.thContractWhy(c); return `<li class="row"><span class="grow"><b>${esc(c.n + ' ' + G.item(c.item).name)}</b><small>${esc(c.text)} Pays ${c.gold} gold and ${c.stand} standing.${why ? ' · ' + esc(why) : ''}</small></span><button data-deliver="${c.id}" ${why ? 'disabled' : ''}>Deliver</button></li>`; }).join('')}</ul>`,
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-deliver]'); if (b && G.thDeliver(b.dataset.deliver)) { toast('Delivered. The guild remembers.', 'gold big'); refreshHud(); renderSheet(); } } };
+}
+function bfTab(id) {   // v0.22: standing and requests for a beastfolk town
+  return { id: 'bf', label: 'Standing', render: () => { const t = G.bfTown(id), v = G.bfStanding(id), nx = G.bfNext(id);
+    const reqs = t.contracts.map(c => { const why = G.bfContractWhy(id, c); return `<li class="row"><span class="grow"><b>${esc(c.text)}</b><small>${c.n} ${esc(G.item(c.item).name)} for ${c.gold} gold and ${c.stand} standing${why ? ' · ' + esc(why) : ''}</small></span><button data-bfd="${c.id}" ${why ? 'disabled' : ''}>Deliver</button></li>`; }).join('');
+    return `<p><b>${esc(G.bfTier(id))}</b> · ${v} standing${nx ? ` · ${nx[0] - v} more for ${esc(nx[1])}` : ''}</p><p>${esc(t.perk.text)}</p><ul class="list">${t.tiers.map(([min, nm]) => `<li class="row"><span class="grow"><b>${esc(nm)}</b><small>${min} standing${v >= min ? ' · reached' : ''}</small></span></li>`).join('')}</ul><h3 class="section">Requests</h3><p>Honest goods, paid on delivery. Each can be filled again after ${t.contractDays} days.</p><ul class="list">${reqs}</ul>`; },
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-bfd]'); if (b && G.bfDeliver(id, b.dataset.bfd)) { toast('Delivered. The Eyrie remembers.', 'gold big'); refreshHud(); renderSheet(); } } };
+}
+function ledgerTab() {   // v0.24.2: the Sahrani trade ledger
+  return { id: 'ledger', label: 'Ledger', render: () => { const c = G.caravan(), nx = G.tradeNext(), t = G.tradeTier();
+    return `<p>${esc(c.blurb)}</p><p><b>${esc(c.tiers[t][1])}</b> · ${G.S.trade.earned} gold traded in ${G.S.trade.sales} sales · +${Math.round((c.base + c.perTier * t) * 100)}% on caravan goods${nx ? ` · ${nx[0]} more gold for ${esc(nx[1])}` : ''}</p><ul class="list">${c.tiers.map(([min, nm], i) => `<li class="row"><span class="grow"><b>${esc(nm)}</b><small>${min} gold traded · +${Math.round((c.base + c.perTier * i) * 100)}%${i <= t ? ' · reached' : ''}</small></span></li>`).join('')}</ul>`; } };
+}
+function standingTab() {
+  return { id: 'standing', label: 'Standing', render: () => { const v = G.thStanding(), nx = G.thNext(), P = G.TH().perk;
+    return `<p><b>${esc(G.thTier())}</b> · ${v} standing${nx ? ` · ${nx[0] - v} more for ${esc(nx[1])}` : ''}</p><ul class="list">${G.TH().tiers.map(([min, nm]) => `<li class="row"><span class="grow"><b>${esc(nm)}</b><small>${min} standing${v >= min ? ' · reached' : ''}</small></span></li>`).join('')}</ul><p class="note">${esc(P.text || '')}</p><p class="note">Fill contracts at the Pagoda, sell goods at Teahaven stalls, and clear the trade roads of raiders to raise it. Rare Guildhall stock opens as you rise. Clearing Snagwood comes in a later update.</p>`; } };
+}
+function rumorsTab(inn) {
+  return { id: 'rumors', label: 'Rumors', render: () => {
+    const open = G.secretRumors(), day = G.S.time.day, pick = open.length ? [open[day % open.length], open[(day + 3) % open.length]].filter((r, i, a) => a.findIndex(x => x.id === r.id) === i) : [], jobs = G.rescueOffers('inn', undefined, inn), bounties = G.baseOffers(inn, 'tell'), news = G.baseNews(inn);
+    return `<p>Overheard at the bar. Nobody agrees on the details.</p>${jobs.length ? `<h3 class="section">Someone needs help</h3><ul class="list">${rescueRows(jobs)}</ul>` : ''}${bounties.length ? `<h3 class="section">Trouble on the roads</h3><ul class="list">${bountyRows(bounties)}</ul>` : ''}${news.length ? `<h3 class="section">News</h3><ul class="list">${news.map(n => `<li class="row"><span class="grow"><small>${esc(n)}</small></span></li>`).join('')}</ul>` : ''}${pick.length ? `<h3 class="section">Odd talk</h3><ul class="list">${pick.map(r => `<li class="row"><span class="grow"><small>${esc(r.text)}</small></span></li>`).join('')}</ul>` : (jobs.length || bounties.length || news.length ? '' : '<p class="empty">No rumors tonight.</p>')}`;
+  }, bind: bindRescueJobs };
+}
+function boardTab(kind) {   // v0.15.1: the quest board, v0.20.3: in most towns, with bounties on the enemy bases nearby
+  return { id: 'wall', label: 'Quest board', render: () => { const jobs = G.rescueOffers('board'), bounties = G.baseOffers(kind, 'board');
+    return `<p>Notices pinned up by townsfolk and the watch. Bounties pay on top of whatever the base itself holds.</p>${jobs.length ? `<h3 class="section">Hostages</h3><ul class="list">${rescueRows(jobs)}</ul>` : ''}${bounties.length ? `<h3 class="section">Bounties</h3><ul class="list">${bountyRows(bounties)}</ul>` : ''}${jobs.length || bounties.length ? '' : '<p class="empty">Nothing new on the board today.</p>'}`; }, bind: bindRescueJobs };
+}
+// ---------- Staff (v0.15.1): servants, stewards (and later thanes), with a task dropdown ----------
+function renderStaff() {
+  const S = G.S, K = G.D.staff.kinds, roles = G.staffRoles(), tasks = G.staffTasks(), own = G.ownedVentures(), R = G.RS();
+  const rows = S.crew.map(c => {
+    const k = K[c.kind], work = c.assigned ? G.ventureDef(c.assigned)?.name : '';
+    return `<li class="row staffcard"><span class="grow"><b>${esc(c.name)}</b>${c.npc ? (c.freed ? ' (freed)' : ' (rescued)') : ''}<br><small>${esc(k.label)} · ${k.wage} gold a day${work ? ' · works at ' + esc(work) : ''}</small>
+      <label class="staffrow">Role <select data-srole="${c.id}">${roles.map(r => `<option value="${r.id}" ${c.kind === r.id ? 'selected' : ''} ${r.open && !G.promoteWhy(c, r.id) ? '' : 'disabled'}>${esc(r.name)}${!r.open ? ' (soon)' : G.promoteWhy(c, r.id) ? ' (' + esc(G.promoteWhy(c, r.id)) + ')' : ''}</option>`).join('')}</select></label>
+      ${c.npc && G.rescuedWhere(c.npc) ? `<small>Where: ${esc(G.rescuedWhere(c.npc))}</small><br>` : ''}
+      ${c.npc || c.freed ? `<small>Trust ${G.trustOf(c)}/100 · ${c.days || 0} days of service${c.title ? ' · titled' : ''}</small>` : ''}
+      ${c.kind === 'follower' || c.kind === 'thane' ? `<br><small>${G.partyIds().includes(c.npc) ? 'Travelling with you.' : c.kind === 'thane' ? 'At home: guards the hearth, brings in coin and raises your name with the townsfolk.' : 'At home.'} Send them out from People > Followers (Join Party).</small>` : ''}
+      ${c.freed ? `<label class="staffrow">Travels as <select data-sdis="${c.id}"><option value="1" ${c.disguise !== false ? 'selected' : ''}>A plain servant (hidden)</option><option value="0" ${c.disguise === false ? 'selected' : ''}>Openly (Aldermark nobles will notice)</option></select></label>` : ''}
+      ${(c.kind === 'steward' || c.kind === 'thane') && Object.keys(S.land.plots).length ? `<label class="staffrow">${c.kind === 'thane' ? 'Governs' : 'Tends'} <select data-shome="${c.id}"><option value="">Nothing</option>${Object.keys(S.land.plots).map(pid => `<option value="${pid}" ${c.home === pid ? 'selected' : ''}>${esc(G.plotDef(pid)?.name || pid)}</option>`).join('')}</select></label>` : ''}
+      ${c.kind === 'servant' ? `<label class="staffrow">Task <select data-stask="${c.id}">${tasks.map(t => `<option value="${t.id}" ${(c.task || 'rest') === t.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>` : ''}
+      ${own.length ? `<label class="staffrow">Business <select data-vassign="${c.id}"><option value="">None</option>${own.map(v => `<option value="${v.id}" ${c.assigned === v.id ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></label>` : ''}
+      ${c.kind === 'servant' && c.task && c.task !== 'rest' ? `<small>${esc(G.staffTask(c.task)?.text || '')}</small>` : ''}
+      ${(() => { const gifts = Object.keys(S.inv).filter(k => S.inv[k] > 0 && !G.giftWhy(c, k)); const e = G.errandOf(c); return `${gifts.length ? `<label class="staffrow">Gift <select data-sgift="${c.id}"><option value="">Choose a gift</option>${gifts.slice(0, 12).map(k => `<option value="${k}">${esc(G.item(k).name)}</option>`).join('')}</select></label>` : ''}${e && !c.errandDone ? `<small>${esc(e.text)}</small><button data-serr="${c.id}" ${G.errandWhy(c) ? 'disabled' : ''} title="${esc(G.errandWhy(c))}">${esc(e.name)}</button>` : ''}`; })()}</span>
+      <button data-vfire="${c.id}">Let go</button></li>`;
+  }).join('');
+  const jobs = Object.entries(S.rescues || {}).filter(([, st]) => st.state === 'active').map(([id]) => {
+    const r = G.rescueDef(id), left = G.captorsLeft(id), means = left ? G.rescueMeans(id) : [];
+    return `<li class="row"><span class="grow"><b>${esc(r.title)}</b>${r.enslaved ? ' <small>(held in bondage)</small>' : ''}<small>${esc(r.brief)}<br>${left ? left + ' captor' + (left > 1 ? 's' : '') + ' to deal with' : 'The way is clear. Go and free them.'}${means.map(m => '<br>' + esc(m.text)).join('')}</small></span>${means.map(m => `<button data-neg="${id}" data-means="${m.id}" ${G.meansWhy(id, m.id) ? 'disabled' : ''} title="${esc(G.meansWhy(id, m.id))}">${esc(m.name)}</button>`).join('')}</li>`;
+  }).join('');
+  const em = S.emancipation || {}, KG = G.EM().kingdoms || {};
+  const standing = em.freed || em.safe || em.k1 || em.k2 || em.folk ? `<h3 class="section">Emancipation</h3><p>Freed ${em.freed || 0} · sent to safety ${em.safe || 0}. Name with ${esc(KG.k1?.name || 'Aldermark')}'s nobles ${em.k1 || 0} · with ${esc(KG.k2?.name || 'Lyceria')} ${em.k2 || 0} · with townsfolk ${em.folk || 0}.</p>` : '';
+  return `<p><b>Staff ${S.crew.length}/${G.D.staff.max}</b> · wages today ${G.crewWages()} gold, paid at dawn. Servants do almost anything you ask. Stewards keep a business for you. Servants earn Trust (fair wages, time, gifts, errands) and can rise to steward. Hire people at inns, or rescue them.${S.order?.joined ? ` Black Magic status ${G.orderStatus()} (${esc(G.orderTitle())}). Bound hands cost half the wage.` : ''}</p>
+    ${S.crew.length ? `<ul class="list">${rows}</ul>` : '<p class="empty">Nobody on staff yet. Ask around at an inn, or find a rescue job.</p>'}
+    ${jobs ? `<h3 class="section">Rescue jobs</h3><ul class="list">${jobs}</ul>` : ''}
+    ${(() => { const out = Object.entries(S.rescues || {}).filter(([, st]) => st.state === 'done').map(([id]) => G.rescueDef(id)).filter(r => r && !S.crew.some(c => c.npc === r.hostage) && G.rescuedWhere(r.hostage)); return out.length ? `<h3 class="section">Rescued and settled</h3><ul class="list">${out.map(r => `<li class="row"><span class="grow"><b>${esc(G.npcInfo(r.hostage)?.name || r.hostage)}</b><small>${esc(G.rescuedWhere(r.hostage))}</small></span></li>`).join('')}</ul>` : ''; })()}
+    ${standing}
+    <details><summary>About service in Aldermark (DRAFT)</summary>${R.lore.map(l => `<p>${esc(l)}</p>`).join('')}</details>`;
+}
+function bindStaff(body) {
+  body.onchange = e => {
+    const r = e.target.closest('[data-srole]'), t = e.target.closest('[data-stask]'), v = e.target.closest('[data-vassign]'), h = e.target.closest('[data-shome]'), gf = e.target.closest('[data-sgift]'), dg = e.target.closest('[data-sdis]');
+    const res = dg ? G.setDisguise(dg.dataset.sdis, dg.value === '1') : r ? G.setCrewRole(r.dataset.srole, r.value) : t ? G.setCrewTask(t.dataset.stask, t.value) : v ? G.assignCrew(v.dataset.vassign, v.value) : h ? G.assignHome(h.dataset.shome, h.value) : gf && gf.value ? G.giftCrew(gf.dataset.sgift, gf.value) : null;
+    if (res && res.msg) toast(res.msg, res.ok ? 'good' : ''); renderSheet();
+  };
+  body.onclick = e => {
+    const f = e.target.closest('[data-vfire]'), n = e.target.closest('[data-neg]'), er = e.target.closest('[data-serr]');
+    if (f) { G.dismissCrew(f.dataset.vfire); toast('They head on their way.'); renderSheet(); }
+    if (n && G.useMeans(n.dataset.neg, n.dataset.means)) { toast('The way is clear. Go and free them.', 'gold big'); refreshHud(); renderSheet(); }
+    if (er) { const r = G.doErrand(er.dataset.serr); toast(r.msg, r.ok ? 'good' : ''); renderSheet(); }
+  };
+}
+// v0.16.3: saving toward the Silver Mansion with Nissa
+export function openMansion() {
+  const p = G.mansionDef(); if (!p) return;
+  openSheet('The Silver Mansion', [{
+    id: 'm', label: 'Savings',
+    render: () => {
+      const m = G.S.mansion, f = G.mansionFunds(), pct = Math.min(100, Math.round(f / p.price * 100));
+      if (G.mansionOwned()) return `<p>The Silver Mansion is yours and Nissa's. Rest and sleep there, shelter the people you free (${m.guests || 0} so far), and open the Silver Shop next door.</p>`;
+      return `<p>${esc(G.MN().fundsLine.replace('{funds}', f).replace('{price}', p.price))} Nissa adds ${G.MN().daily || 15} gold of her own each morning. You have ${G.S.gold} gold.</p><div class="meter"><i style="width:${pct}%"></i></div>
+        <div class="btns">${[100, 500, 1000].map(n => `<button class="ghost" data-give="${n}" ${G.S.gold >= 1 ? '' : 'disabled'}>Add ${n}</button>`).join('')}<button class="primary" data-give="${p.price}" ${G.S.gold >= 1 ? '' : 'disabled'}>Add all you can</button></div>
+        <p class="note">When the savings reach ${p.price} gold, the mansion is bought. You can also add gold in any amount, any day.</p>`;
+    },
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-give]'); if (!b) return; const r = G.mansionGive(+b.dataset.give);
+      if (!r.ok) toast(r.msg, ''); else if (r.done) { toast('The Silver Mansion is yours', 'gold big'); closeSheet(); } else toast(`Added ${r.added} gold`, 'good'); refreshHud(); renderSheet(); },
+  }]);
+}
+// The choice after a rescue: what do they become, and do you want the bond at its fullest
+export function openRescue(id) {
+  const r = G.rescueDef(id), n = G.npcInfo(r.hostage), K = G.EM().kingdoms || {}; let role = r.choices ? r.choices[0].id : 'role', bond = '';
+  let dest = '';   // v0.25.4.1: The Three Crowns pick a home (or the safe residence in Yuhold) when they do not join the party right away
+  const pickHome = () => { const homes = G.crownsHomes(), safe = G.CR().safe; if (!dest || ![...homes, safe].some(d => d?.id === dest)) dest = (homes[0] || safe)?.id || '';
+    const full = G.recruitWhy(r.hostage);
+    return `<h3 class="section">${role === 'recruit' && full ? 'No room in your party: choose where ' + esc(n.name.split(' ')[0]) + ' waits' : 'Where does ' + esc(n.name.split(' ')[0]) + ' wait?'}</h3><p class="note">${homes.length ? 'Any finished house, mansion, fort or castle you own works.' : 'You own no finished home yet, so she can wait at the guest hall in Yuhold.'} ${esc(n.name.split(' ')[0])} stays eligible to join you later whatever you pick.</p>
+      <p><select data-dest aria-label="Where she waits">${[...homes, ...(safe ? [safe] : [])].map(d => `<option value="${esc(d.id)}" ${d.id === dest ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select></p>`; };
+  let town = '';   // v0.26.6.1: where a person sent to safety settles (blank: their home town)
+  const townPick = () => { const ts = G.rescueTowns(); return `<h3 class="section">Which town?</h3><p class="note">${esc(n.name.split(' ')[0])} will be waiting there, and you can visit.</p><p><select data-town aria-label="Which town"><option value="">Their home town</option>${ts.map(t => `<option value="${esc(t.id)}" ${t.id === town ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></p>`; };
+  const done = () => { const res = G.resolveRescue(id, { role, bond: bond || null, dest: dest || town || null }); closeSheet(); toast(res.msg, res.ok ? 'gold big' : ''); refreshHud(); refreshQuest(); };
+  openSheet(`${r.enslaved ? 'Freed' : 'Rescued'}: ${n.name}`, [{
+    id: 'c', label: 'Choice',
+    render: () => `<p>${esc(r.brief)}${r.reward?.gold ? ` Reward: ${r.reward.gold} gold.` : ''}${r.enslaved ? ' The bond is gone for good: nobody can keep or assign them as enslaved again.' : ''} What now for ${esc(n.name.split(' ')[0])}?</p>
+      ${r.choices ? `<ul class="list">${r.choices.map(c => `<li class="row"><span class="grow"><b>${esc(c.name)}</b><small>${esc(c.text)}</small></span><button data-role="${c.id}" class="${role === c.id ? 'primary' : 'ghost'}">${role === c.id ? 'Chosen' : 'Choose'}</button></li>`).join('')}</ul>${r.crowns && (role === 'send' || (role === 'recruit' && G.recruitWhy(r.hostage))) ? pickHome() : ''}<p><button data-go="1" class="primary">Done</button></p>` : `<ul class="list"><li class="row"><span class="grow"><b>Offer a role</b><small>They join your household as a free, paid servant. Trust opens the way up: steward, follower, thane.</small></span><button data-role="role" class="${role === 'role' ? 'primary' : 'ghost'}">${role === 'role' ? 'Chosen' : 'Choose'}</button></li>
+      <li class="row"><span class="grow"><b>Send to safety</b><small>${r.enslaved ? `They go to ${esc(K.k2?.name || 'Lyceria')}, and your name rises there.` : 'They go home, safe.'}</small></span><button data-role="safety" class="${role === 'safety' ? 'primary' : 'ghost'}">${role === 'safety' ? 'Chosen' : 'Choose'}</button></li>
+      ${G.mansionOwned() && (G.S.mansion.guests || 0) < (G.MN().guestMax || 12) ? `<li class="row"><span class="grow"><b>Shelter at the Silver Mansion</b><small>A bed in your and Nissa's mansion on the king's road (${G.S.mansion.guests || 0} sheltered so far).${r.enslaved ? ' Your name rises in Lyceria too.' : ''}</small></span><button data-role="mansion" class="${role === 'mansion' ? 'primary' : 'ghost'}">${role === 'mansion' ? 'Chosen' : 'Choose'}</button></li>` : ''}
+      ${r.return ? `<li class="row"><span class="grow"><b>Return to their family</b><small>${esc(r.return.text)}</small></span><button data-role="return" class="${role === 'return' ? 'primary' : 'ghost'}">${role === 'return' ? 'Chosen' : 'Choose'}</button></li>` : ''}</ul>
+      ${(role === 'safety' || role === 'return') && !r.enslaved && !r.crowns ? townPick() : ''}
+      ${r.enslaved ? '<p class="note">Kinship and romance come with Trust, in time, never as a reward for a rescue.</p>' : `<h3 class="section">Bond (optional)</h3><p><button data-bond="" class="${!bond ? 'primary' : 'ghost'}">Leave it</button> <button data-bond="kinship" class="${bond === 'kinship' ? 'primary' : 'ghost'}">Max out kinship</button> <button data-bond="romance" class="${bond === 'romance' ? 'primary' : 'ghost'}">Max out romance</button></p>`}
+      <p><button data-go="1" class="primary">Done</button></p>`}`,
+    bind: body => { body.onchange = e => { const d = e.target.closest('[data-dest]'); if (d) dest = d.value; const tw = e.target.closest('[data-town]'); if (tw) town = tw.value; }; body.onclick = e => { const a = e.target.closest('[data-role]'), b = e.target.closest('[data-bond]'), g = e.target.closest('[data-go]');
+      if (a) { role = a.dataset.role; renderSheet(); } if (b) { bond = b.dataset.bond; renderSheet(); } if (g) done(); }; },
+  }]);
+}
+
+function renderMusic() {
+  const S = G.S, m = S.music, t = Music.current(), tracks = G.D.music.tracks, B = S.bards, on = m.on && S.audio.soundtrack !== false;
+  const bardsHtml = G.bardsOn() ? `<h3 class="section">Bards</h3><p>Music level ${G.skillLevel('music')}. Play duets with bards on the islands. The Ska Bard Guild in Port Marisol sells instruments.</p>
+    <ul class="list">${G.D.bards.instruments.filter(i => S.inv[i.id] > 0).map(i => `<li class="row"><span class="grow"><b>${esc(i.name)}${B.instrument === i.id ? ' (in hand)' : ''}</b><small>${esc(i.blurb)}</small></span>${B.instrument === i.id ? '' : `<button data-inst="${i.id}">Use</button>`}</li>`).join('') || '<li class="row"><small>No instrument yet. You can still hum along.</small></li>'}</ul>
+    <h3 class="section">Songs</h3>${B.songs.length ? `<ul class="list">${B.songs.map(id => { const so = G.D.bards.songs.find(x => x.id === id), act = G.songBuffLeft(); return `<li class="row"><span class="grow"><b>${esc(so.name)}</b><small>${esc(so.text)}${act && act.song.id === id ? ` · ${act.minutes} min left` : ''}</small></span><button data-song="${id}">Play</button></li>`; }).join('')}</ul>` : '<p class="empty">Play a good duet (70% or better) to learn songs.</p>'}` : '';
+  return `<ul class="list"><li class="row"><span class="grow"><b>${esc(t.name)}</b><small>${esc(t.mood)} · ${on ? 'playing' : 'paused'}</small></span>
+      <button data-mu="prev" aria-label="Previous track">Prev</button><button data-mu="toggle" class="primary">${on ? 'Pause' : 'Play'}</button><button data-mu="next" aria-label="Next track">Next</button></li></ul>
+    <p><label><input type="checkbox" data-mu="auto" ${m.auto ? 'checked' : ''}> Follow the scene (town, road, night, sea)</label></p>
+    <p><label>Volume <input type="range" min="0" max="100" value="${Math.round((m.volume ?? 1) * 100)}" data-mu="vol"></label></p>
+    <h3 class="section">Tracks</h3><ul class="list">${tracks.map(x => `<li class="row"><span class="grow"><b>${esc(x.name)}${x.id === t.id ? ' (now)' : ''}</b><small>${esc(x.mood)}</small></span><button data-mu="pick" data-id="${x.id}">Play</button></li>`).join('')}</ul>
+    <h3 class="section">Regional sounds</h3><ul class="list">${(G.D.music.regions || []).map(r => `<li class="row"><span class="grow"><b>${esc(r.name)}</b><small>${esc(r.style)}</small></span><span class="${r.status === 'playing' ? 'r-badge' : 'tag-planned'}">${r.status === 'playing' ? 'Playing' : 'Planned'}</span></li>`).join('')}</ul>
+    <p class="note">The soundtrack is made in your browser, so it costs no download. Turn it off any time in System > AddOns. Press ${esc(C.keyLabel(S.controls.keys.music) || 'the pad')} to pause.</p>${bardsHtml}`;
+}
+function bindMusic(body) {
+  body.onclick = e => {
+    const b = e.target.closest('[data-mu],[data-inst],[data-song]'); if (!b || b.dataset.mu === 'vol') return;
+    if (b.dataset.inst) G.equipInstrument(b.dataset.inst);
+    else if (b.dataset.song) { if (G.playSong(b.dataset.song)) toast(`Playing ${G.D.bards.songs.find(x => x.id === b.dataset.song).name}`, 'good'); }
+    else { const a = b.dataset.mu; if (a === 'prev') Music.prev(); else if (a === 'next') Music.next(); else if (a === 'toggle') Music.toggle(); else if (a === 'pick') Music.pick(b.dataset.id); else if (a === 'auto') Music.setAuto(b.checked); }
+    refreshMusicPad(); if (b.dataset.mu !== 'auto') renderSheet();
+  };
+  body.oninput = e => { const r = e.target.closest('[data-mu="vol"]'); if (r) Music.setVolume(r.value / 100); };
+}
+// v0.21.8: the boatyard is one tab, shown at the pier and inside the Saltby Boathouse
+function boatyardTab(shopId = 'saltby_boathouse') {
+  const list = () => G.boatsFor(shopId), cost = bt => [bt.price ? `${bt.price} gold` : '', ...Object.entries(bt.needs || {}).map(([k, n]) => `${n} ${G.item(k).name}`)].filter(Boolean).join(', ');
+  return {
+    id: 'yard', label: 'Boatyard',
+    render: () => `<p>${G.D.biz.shops[shopId]?.fleet ? 'Twelve unique pirate ships, sold nowhere else.' : 'Standard boats are sold in every boathouse. Boats marked <b>Local</b> are only sold here.'}</p><ul class="list">${list().map(bt => { const why = G.boatWhy(bt.id), own = G.S.boat.owned.includes(bt.id), use = G.activeBoat().id === bt.id;
+      return `<li class="row"><span class="grow"><b>${esc(bt.name)}${bt.town ? (G.D.biz.shops[shopId]?.fleet ? '' : ' (Local)') : ''}${use ? ' (in use)' : ''}</b><small>${esc(bt.blurb)}${bt.perk?.text ? '<br><i>' + esc(bt.perk.text) + '</i>' : ''}<br>Speed x${bt.speed}${bt.reduce ? `, soaks ${Math.round(bt.reduce * 100)}% of hits` : ''}<br>${esc(cost(bt))}${!own && why ? '<br>' + esc(why) : ''}</small></span>
+        ${own ? (use ? '' : `<button data-b="use" data-id="${bt.id}">Use</button>`) : `<button data-b="build" data-id="${bt.id}" ${why ? 'disabled' : ''}>${bt.price ? 'Buy' : 'Build'}</button>`}</li>`; }).join('')}</ul>`,
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return;
+      if (b.dataset.b === 'build' && G.buildBoat(b.dataset.id)) toast(`Got ${G.withThe(G.boatDef(b.dataset.id).name)}`, 'gold big'); else if (b.dataset.b === 'use') G.chooseBoat(b.dataset.id);
+      renderSheet(); },
+  };
+}
+export function openBoathouse(id) {
+  const b = G.D.world.buildings.find(x => x.id === id), cfg = G.D.biz.shops[id], tab = boatyardTab(id);
+  openSheet(b.name, [{ ...tab, render: () => `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p>` + tab.render() }]);
+}
+// The pier: fish, sail, or open the boatyard.
+export function openDock(dock, api) {
+  const rod = G.S.inv[G.D.items.fishing.rod] > 0;
+  const tabs = [{
+    id: 'pier', label: 'Pier',
+    render: () => `<p>${esc(G.D.boats.sailHint)}</p><ul class="list">
+      <li class="row"><span class="grow"><b>Fish</b><small>${rod ? 'Cast from the pier. Keep pressing the action button.' : 'You need a fishing rod from Calderon\'s Fish Market.'}</small></span><button data-d="fish" ${rod ? '' : 'disabled'}>Fish</button></li>
+      <li class="row"><span class="grow"><b>Sail</b><small>${esc(G.activeBoat().name)}: speed x${G.activeBoat().speed}${G.activeBoat().reduce ? `, soaks up ${Math.round(G.activeBoat().reduce * 100)}% of monster hits` : ''}</small></span><button data-d="sail" class="primary">Set sail</button></li></ul>
+      <p class="note">Beware the sea: Foamies by day, a Sea Serpent after 6 pm, the Giant Kraken from 3 pm near the sunken ship. Past the old edge the far sea has more: sharks, rays, sawfish and worse. Mermaids are peaceful unless you strike them.</p>`,
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; closeSheet(); if (b.dataset.d === 'fish') api.fish(); else api.sail(dock); },
+  }, boatyardTab()];
+  if (dock.shore) {   // from the shore: Sail, fish, and pick which boat you own to use. Building is done at a pier's boatyard.
+    tabs.length = 1; const base = tabs[0];
+    tabs[0] = { ...base, id: 'pier', label: 'Boat', render: () => base.render() + `<h3 class="section">Your boats</h3><ul class="list">${G.boatDefs().filter(bt => G.S.boat.owned.includes(bt.id)).map(bt => `<li class="row"><span class="grow"><b>${esc(bt.name)}${G.activeBoat().id === bt.id ? ' (in use)' : ''}</b><small>${esc(bt.blurb)}${bt.perk?.text ? '<br><i>' + esc(bt.perk.text) + '</i>' : ''}</small></span>${G.activeBoat().id === bt.id ? '' : `<button data-b="use" data-id="${bt.id}">Use</button>`}</li>`).join('')}</ul><p class="note">To build a bigger boat, visit the Boathouse next to the Saltby pier.</p>`,
+      bind: body => body.onclick = e => { const u = e.target.closest('[data-b]'); if (u) { G.chooseBoat(u.dataset.id); return renderSheet(); } const b = e.target.closest('[data-d]'); if (!b) return; closeSheet(); if (b.dataset.d === 'fish') api.fish(); else api.sail(dock); } };
+  }
+  openSheet(dock.name, tabs, 'pier');
+}
+// A bard: chat (their own lines, traits and Kraken fear) and the duet.
+export function openBard(id) {
+  const bd = G.bardDef(id), n = G.npcInfo(id), talk = G.D.bards.talk[id]; let li = 0;
+  openSheet(n.name, [{
+    id: 'chat', label: 'Chat',
+    render: () => { const night = G.hourNow() >= 15 || G.hourNow() < 6;
+      return `<p><b>${esc(n.role)}</b> · ${esc(n.where)}</p><p>“${esc(talk.lines[li % talk.lines.length])}”</p>${night && G.S.sea.krakenSeen ? `<p class="note">“${esc(talk.fear)}”</p>` : ''}
+        <ul class="list"><li class="row"><span class="grow"><b>Style</b><small>${esc(bd.tempo)} tempo (${bd.bpm} bpm) · plays ${esc(bd.instrument)} · ${esc(bd.mood)}</small></span></li>
+        <li class="row"><span class="grow"><b>Nerve</b><small>${'●'.repeat(bd.courage)}${'○'.repeat(5 - bd.courage)} around the Kraken</small></span></li>
+        <li class="row"><span class="grow"><b>Quirk</b><small>${esc(bd.quirk)}</small></span></li></ul><p><button data-c="next">Say something else</button></p>`; },
+    bind: body => body.onclick = e => { if (e.target.closest('[data-c]')) { li++; renderSheet(); } },
+  }, ...(G.bardsOn() || bd.always ? [{
+    id: 'duet', label: 'Duet',
+    render: () => { const su = G.duetSetup(id), ready = G.bardReady(id), best = G.S.bards.best[id];
+      return `<p>Play off-beat with ${esc(n.name.split(' ')[0])}. Tap Skank (or Space) when the needle crosses a marker.</p><ul class="list">
+        <li class="row"><span class="grow"><b>Tempo</b><small>${su.bpm} bpm · groove window ${su.windowMs} ms</small></span></li>
+        <li class="row"><span class="grow"><b>Instrument</b><small>${su.instrument ? esc(su.instrument.name) : 'None. You hum along (smaller tips).'}</small></span></li>
+        ${best ? `<li class="row"><span class="grow"><b>Best score</b><small>${best}%</small></span></li>` : ''}</ul>
+        <div id="duetArea"><p><button class="primary" id="duetGo" ${ready ? '' : 'disabled'}>${ready ? 'Start duet' : 'They need a break (come back later)'}</button></p></div>`; },
+    bind: body => { body.onclick = e => { if (e.target.closest('#duetGo')) startDuet(id, body.querySelector('#duetArea')); }; },
+  }] : [])]);
+}
+let duet = null;
+function startDuet(id, area) {
+  const su = G.duetSetup(id), beat = 60000 / su.bpm, N = su.beats, dur = N * beat, lead = 1200;
+  const marks = Array.from({ length: N }, (_, i) => ({ t: lead + i * beat + beat / 2, hit: null }));
+  area.innerHTML = `<div class="duet-lane" style="position:relative;height:46px;background:#0d1310;border:1px solid #ffffff22;border-radius:10px;overflow:hidden;margin:8px 0">
+    ${marks.map((m, i) => `<i data-m="${i}" style="position:absolute;top:8px;left:${(m.t / (lead + dur)) * 100}%;width:14px;height:30px;margin-left:-7px;border-radius:7px;background:#ffd36a;opacity:.85"></i>`).join('')}
+    <b id="duetNeedle" style="position:absolute;top:0;bottom:0;left:0;width:3px;background:#fff"></b></div>
+    <p><button class="primary" id="duetHit" style="width:100%;padding:16px;font-size:1.1em">Skank!</button></p><p id="duetMsg" class="note">Get ready...</p>`;
+  const t0 = performance.now(); let done = false, perfect = 0, good = 0;
+  const hit = () => {
+    if (done) return; const now = performance.now() - t0; Music.blip(660, 0.05);
+    let best = null, bd = 1e9; for (const m of marks) if (m.hit === null && Math.abs(m.t - now) < bd) { bd = Math.abs(m.t - now); best = m; }
+    if (!best || bd > su.windowMs * 1.6) { $('duetMsg').textContent = 'Off the groove'; return; }
+    best.hit = bd <= su.windowMs * 0.4 ? 'perfect' : bd <= su.windowMs ? 'good' : 'miss';
+    const el = area.querySelector(`[data-m="${marks.indexOf(best)}"]`); if (el) el.style.background = best.hit === 'perfect' ? '#7be07b' : best.hit === 'good' ? '#9fd8ee' : '#e0574a';
+    if (best.hit === 'perfect') perfect++; else if (best.hit === 'good') good++;
+    $('duetMsg').textContent = best.hit === 'perfect' ? 'Perfect!' : best.hit === 'good' ? 'Good' : 'Late';
+  };
+  const key = e => { if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); e.stopPropagation(); if (e.type === 'keydown' && !e.repeat) hit(); } };
+  const tick = () => {
+    if (done) return; const now = performance.now() - t0;
+    const nd = $('duetNeedle'); if (!nd) { stop(); return; }
+    nd.style.left = Math.min(100, now / (lead + dur) * 100) + '%';
+    if (now >= lead + dur + su.windowMs) { finish(); return; }
+    duet.raf = requestAnimationFrame(tick);
+  };
+  const stop = () => { done = true; cancelAnimationFrame(duet?.raf); document.removeEventListener('keydown', key, true); document.removeEventListener('keyup', key, true); };
+  const finish = () => {
+    stop(); const r = G.finishDuet(id, perfect, good, N); refreshHud();
+    area.innerHTML = `<h3 class="section">${Math.round(r.score * 100)}%</h3><p>${perfect} perfect, ${good} good, ${N - perfect - good} missed. Tips: ${r.tips} gold.${r.gain ? ` +${r.gain} ♥` : ''}</p>${r.learned ? `<p class="note">${esc(G.npcInfo(id).name.split(' ')[0])} taught you a song: <b>${esc(r.learned.name)}</b>. Play it from Hero > Music.</p>` : ''}<p><button id="duetDone">Done</button></p>`;
+    area.querySelector('#duetDone').onclick = () => renderSheet();
+  };
+  area.querySelector('#duetHit').onpointerdown = e => { e.preventDefault(); hit(); };
+  document.addEventListener('keydown', key, true); document.addEventListener('keyup', key, true);
+  duet = { raf: requestAnimationFrame(tick) };
+}
+// The Ska Bard Guild's Stage tab: instruments for sale.
+function stageTab() {
+  return { id: 'stage', label: 'Instruments', render: () => `<p>Maribel keeps the instruments on the back wall. Members only.</p><ul class="list">${G.D.bards.instruments.map(i => { const own = G.S.inv[i.id] > 0, why = own ? '' : G.S.guilds.ska_bards ? (G.skillLevel('music') < i.level ? `Music level ${i.level}` : G.S.gold < i.price ? `${i.price} gold` : '') : 'Members only';
+      return `<li class="row"><span class="grow"><b>${esc(i.name)}</b><small>${esc(i.blurb)} · ${i.price} gold${i.level > 1 ? ` · Music ${i.level}` : ''}</small></span>${own ? '<span class="num">Owned</span>' : `<button data-ins="${i.id}" ${why ? 'disabled' : ''}>${why ? esc(why) : 'Buy'}</button>`}</li>`; }).join('')}</ul>`,
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-ins]'); if (b) { const w = G.buyInstrument(b.dataset.ins); if (w) toast(w); else { toast('Bought ' + G.instrumentDef(b.dataset.ins).name, 'good'); refreshHud(); } renderSheet(); } } };
+}
+
+// ---- v0.20.1: Business menu: daily profit books and per-business reports ----
+const signed = n => (n >= 0 ? '+' : '') + n;
+export function ledgerText(l, what) {   // profit is what you sold minus the goods used; restocking is stock bought for tomorrow
+  const sold = l.made ? `sold ${l.made} ${what} for ${l.revenue}` : 'nothing sold yet';
+  const used = l.cost ? `, goods used ${l.cost}` : '', cut = l.cut ? `, manager's cut ${l.cut}` : '';
+  const stock = l.restock ? ` Stocked ${l.restock} gold of goods for tomorrow${l.made ? '' : ' (opening stock, not a loss)'}.` : '';
+  return `Day ${l.day}: ${sold}${used}${cut}. Profit ${signed(l.keep)} gold.${stock}`;
+}
+const bizOn = () => !!(G.S.owns.brewery || G.ownedVentures().length || G.bizReports().length || G.S.books?.days?.length);
+function renderBooks() {
+  const days = G.S.books?.days || [], d = days[days.length - 1];
+  if (!d) return '<p class="empty">No books yet. Your businesses report once a day, at dawn: a manager (or steward) sells the goods and the day\'s profit is written here. Backed investments and stalls show up too.</p>';
+  const row = l => `<tr><td>${esc(l.name)}</td><td>${l.kind === 'wages' ? '' : l.kind === 'business' ? l.revenue : l.revenue}</td><td>${l.cost ? '-' + l.cost : ''}${l.cut ? ' / -' + l.cut : ''}</td><td><b>${signed(l.profit)}</b></td></tr>`;
+  const hist = days.slice().reverse().slice(0, 7).map(x => `<li class="row"><span class="grow"><b>Day ${x.day}</b><small>${x.lines.filter(l => l.kind !== 'wages').map(l => esc(l.name) + ' ' + signed(l.profit)).join(' · ')}${x.wages ? ' · staff wages -' + x.wages : ''}</small></span><span class="num">${signed(x.net)}</span></li>`).join('');
+  const week = days.slice(-7), avg = Math.round(week.reduce((a, x) => a + x.net, 0) / week.length);
+  return `<h3 class="section">Day ${d.day}</h3><table class="books"><thead><tr><th>Business</th><th>Sold for</th><th>Goods / cut</th><th>Profit</th></tr></thead><tbody>${[...d.lines].sort((x, y) => (x.kind === 'wages') - (y.kind === 'wages')).map(row).join('')}</tbody></table>
+    <p><b>Net ${signed(d.net)} gold</b> (businesses ${signed(d.total)}${d.wages ? `, staff wages -${d.wages}` : ''}). Profit is what you sold minus the goods used. Stock bought for tomorrow is cash out now and is not counted as a loss.</p>
+    <h3 class="section">Recent days (average ${signed(avg)} a day)</h3><ul class="list">${hist}</ul>`;
+}
+function renderReports() {
+  const rs = G.bizReports(); if (!rs.length) return '<p class="empty">You do not own any business yet. Deeds are sold at shops across the frontier.</p>';
+  const one = r => {
+    const lastTxt = r.last ? `Last report: sold for ${r.last.revenue}, goods ${r.last.cost}${r.last.cut ? `, cut ${r.last.cut}` : ''}, profit ${signed(r.last.profit)}.` : 'No report yet (the first arrives at dawn).';
+    const avgTxt = r.avg === null ? '' : ` Average profit over recent days: ${signed(r.avg)} a day.`;
+    if (r.kind === 'business') return `<li class="row"><span class="grow"><b>${esc(r.name)}</b><small>Turns ${esc(r.needs)} into ${esc(r.makes)}. A batch costs ${r.cost} gold of goods and sells for about ${r.value} (margin ${signed(r.margin)}, ${signed(r.pct)}%).<br>${r.batches ? `Up to ${r.batches} batches a day${r.capacity ? ', holds ' + r.capacity : ''}. ` : ''}${r.manager ? 'Manager hired' : 'No manager yet: it does not sell while you are away'}${r.staffMax ? ` · staff ${r.staff}/${r.staffMax}` : ''}.<br>Shelves: ${esc(r.stock)} · ready: ${esc(r.ready)}.<br>${esc(lastTxt + avgTxt)}</small></span></li>`;
+    return `<li class="row"><span class="grow"><b>${esc(r.name)}</b><small>${r.kind === 'investment' ? 'An investment: it sends' : 'A stall: it earns'} ${r.daily} gold every dawn.<br>${esc(lastTxt + avgTxt)}</small></span></li>`;
+  };
+  const sec = (title, kind) => { const l = rs.filter(r => r.kind === kind); return l.length ? `<h3 class="section">${title}</h3><ul class="list">${l.map(one).join('')}</ul>` : ''; };
+  return sec('Shops and workshops', 'business') + sec('Stalls on your land', 'stall') + sec('Investments', 'investment');
+}
+
+// ---------- v0.21.7 The Three Brothers: the garage and the Vehicle menu ----------
+function vehDot(c) { return `<span style="display:inline-block;width:.8em;height:.8em;border-radius:50%;background:${esc(c)};margin-right:.4em;border:1px solid rgba(255,255,255,.35)"></span>`; }
+export function openVehicleShop(id) {
+  const b = G.D.world.buildings.find(x => x.id === id), V = G.VEH();
+  openSheet(b.name, [{
+    id: 'garage', label: 'Garage',
+    render: () => {
+      const S = G.S, owned = new Set(G.vehOwned().map(v => v.model));
+      const group = t => `<h3 class="section">${esc(t.icon)} ${esc(t.name)}s <small>${t.speed}x speed${t.reduce ? ', soaks ' + Math.round(t.reduce * 100) + '% of mob damage' : ''}</small></h3><p class="note">${esc(t.perk)}</p><ul class="list">${V.models.filter(m => m.type === t.id).map(m => `<li class="row"><span class="grow"><b>${vehDot(m.color)}${esc(m.name)}</b><small>${esc(m.note)}${owned.has(m.id) ? ' · you own one' : ''}</small></span><button data-vbuy="${m.id}" ${S.gold >= m.price ? '' : 'disabled'}>${m.price} gold</button></li>`).join('')}</ul>`;
+      return `<p>${esc(V.lines.greeting)}</p><p class="note">${esc(V.lines.fear)}</p>
+        ${V.types.map(group).join('')}
+        <p class="note">Every sale earns the garage a ${Math.round((V.shop.margin || 0.25) * 100)}% margin. Your sales so far: ${S.vehicles.sales}, worth ${S.vehicles.profit} gold of profit to the brothers. ${G.hasThumbDrive() ? "You carry Alex's Thumb Drive 99." : "Your first vehicle comes with Alex's Thumb Drive 99, free."}</p><p class="note" id="vsNote"></p>`;
+    },
+    bind: body => { body.onclick = e => { const bt = e.target.closest('[data-vbuy]'); if (!bt) return; const r = G.vehBuy(bt.dataset.vbuy); renderSheet(); const n = $('vsNote'); if (n) n.textContent = r.msg; if (r.ok) toast(r.first ? "Alex's Thumb Drive 99 is yours" : 'Vehicle bought', 'good'); refreshHud(); }; },
+  }]);
+}
+function renderVehicle() {
+  const S = G.S, V = G.VEH(), own = G.vehOwned(), act = S.vehicles.riding ? S.vehicles.active : null;
+  const card = v => {
+    const t = G.vehType(v.type), here = act === v.uid, drive = v.spot === 'drive';
+    return `<li class="row" style="display:block"><div style="display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap"><b>${vehDot(v.color)}${esc(v.name)}</b><small>${esc(t.name)} · ${t.speed}x · ${esc(G.vehPlace(v))}</small></div>
+      <form data-vn="${v.uid}" style="display:flex;gap:.4rem;margin:.5rem 0"><input class="r-input" style="flex:1;min-width:0" maxlength="16" value="${esc(v.name)}" aria-label="Name"> <button type="submit" style="flex:none">Name</button></form>
+      <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .6rem">${V.palette.map(c => `<button type="button" data-vc="${v.uid}:${c.color}" aria-label="${esc(c.name)}" title="${esc(c.name)}" style="flex:none;width:28px;height:28px;min-width:0;min-height:0;padding:0;border-radius:50%;background:${c.color};border:2px solid ${c.color.toLowerCase() === v.color.toLowerCase() ? '#fff' : 'rgba(255,255,255,.25)'}"></button>`).join('')}</div>
+      <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+        ${here ? `<button data-va="off:${v.uid}">Get off</button>` : `<button data-va="ride:${v.uid}">Ride</button>`}
+        ${drive ? `<button data-va="out:${v.uid}">Bring out</button>` : `<button data-va="park:${v.uid}">Park here</button>${S.vehicles.drive ? `<button data-va="store:${v.uid}">Store</button>` : ''}`}</div></li>`;
+  };
+  const sec = t => { const l = own.filter(v => v.type === t.id); return l.length ? `<h3 class="section">${esc(t.icon)} ${esc(t.name)}s</h3><ul class="list">${l.map(card).join('')}</ul>` : ''; };
+  return `<p>Pick what to ride, give it a name and a colour. You can park one within ${V.shop.homeRadius || 10} tiles of your own land${S.vehicles.drive ? ", or keep it in Alex's Thumb Drive 99 (" + G.vehStoredCount() + ' stored)' : ''}. ${S.vehicles.riding ? 'You are riding now.' : ''}</p>
+    ${V.types.map(sec).join('')}<p class="note">${esc(V.lines.driveNote)} The Vehicle button on screen is in Settings. Walk away from a parked vehicle and it stays where you left it.</p><p class="note" id="vhNote"></p>`;
+}
+function bindVehicle(body) {
+  const done = r => { renderSheet(); const n = $('vhNote'); if (n && r) n.textContent = r.msg; refreshHud(); };
+  body.onclick = e => {
+    const c = e.target.closest('[data-vc]'); if (c) { const [uid, col] = c.dataset.vc.split(':'); G.vehRecolor(+uid, col); return done(); }
+    const b = e.target.closest('[data-va]'); if (!b) return; const [a, uid] = b.dataset.va.split(':'); const id = +uid;
+    if (a === 'ride') return done(G.vehRide(id));
+    if (a === 'off') return done(G.vehDismount()); if (a === 'park') return done(G.vehPark(id)); if (a === 'store') return done(G.vehStore(id)); if (a === 'out') return done(G.vehBringOut(id));
+  };
+  body.onsubmit = e => { e.preventDefault(); const f = e.target.closest('[data-vn]'); if (f && G.vehRename(+f.dataset.vn, f.querySelector('input').value)) toast('Renamed.', 'good'); done(); };
+}
