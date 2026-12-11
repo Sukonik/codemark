@@ -1403,6 +1403,12 @@ world = {
         {"enemy": "phantom_jelly", "rect": [262, 553, 284, 646], "max": 2, "sea": True},   # v0.27.4: the strait to Maravel
         {"enemy": "bolt_triggerfish", "rect": [262, 580, 284, 646], "max": 2, "sea": True},
         {"enemy": "harmony_dugong", "rect": [262, 590, 290, 646], "max": 1, "sea": True},
+        {"enemy": "rift_hammerhead", "rect": [262, 552, 369, 566], "max": 2, "sea": True},   # v0.27.5: deep water around Maravel
+        {"enemy": "vortex_barracuda", "rect": [262, 552, 369, 566], "max": 3, "sea": True},
+        {"enemy": "cold_manta", "rect": [355, 568, 368, 646], "max": 2, "sea": True},
+        {"enemy": "aegis_sea_turtle", "rect": [355, 568, 368, 646], "max": 1, "sea": True},
+        {"enemy": "topaz_octopus", "rect": [262, 552, 330, 566], "max": 2, "sea": True},
+        {"enemy": "abyssal_eel", "rect": [355, 568, 368, 646], "max": 2, "sea": True},
         {"enemy": "blaze_leviathan", "rect": [225, 62, 259, 98], "max": 1, "sea": True},
         {"enemy": "vault_guardian", "rect": [172, 50, 196, 70], "max": 1, "sea": True, "ship": "sunken_ship"},
         {"enemy": "blood_sawfish", "rect": [125, 44, 140, 60], "max": 2, "sea": True},

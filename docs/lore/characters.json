@@ -7122,7 +7122,7 @@
         "who": "Head of the Robot Guild, age 24, from the Burning District.",
         "unique": "Robot Guild member and follower.",
         "design": {
-          "appearance": "Spiky hair, battle, none.",
+          "appearance": "Spiky hair, custom, none.",
           "signature": "none",
           "hook": "From the Burning District."
         },
@@ -7137,7 +7137,7 @@
         "who": "Boxer, Robot Guild, age 28, from the Gold Coast.",
         "unique": "Robot Guild member and follower.",
         "design": {
-          "appearance": "Waves hair, battle, none.",
+          "appearance": "Spiky hair, custom, none.",
           "signature": "none",
           "hook": "From the Gold Coast."
         },
@@ -7152,7 +7152,7 @@
         "who": "Fencer, Robot Guild, age 27, from the Rose Coast.",
         "unique": "Robot Guild member and follower.",
         "design": {
-          "appearance": "Slick hair, armor, estoc.",
+          "appearance": "Long hair, custom, estoc.",
           "signature": "estoc",
           "hook": "From the Rose Coast."
         },
@@ -7167,8 +7167,8 @@
         "who": "Mechanic, Robot Guild, age 23, from the Paper Isles.",
         "unique": "Robot Guild member and follower.",
         "design": {
-          "appearance": "Pixie hair, apron, none.",
-          "signature": "none",
+          "appearance": "Bob hair, custom, hammer.",
+          "signature": "hammer",
           "hook": "From the Paper Isles."
         },
         "setting": "Gate Isles",
@@ -7182,8 +7182,8 @@
         "who": "Pilot and medic, Robot Guild, age 22, from the Far East Shore.",
         "unique": "Robot Guild member and follower.",
         "design": {
-          "appearance": "Ponytail hair, battle, basket.",
-          "signature": "basket",
+          "appearance": "Bob hair, custom, herb.",
+          "signature": "herb",
           "hook": "From the Far East Shore."
         },
         "setting": "Gate Isles",
@@ -7197,7 +7197,7 @@
         "who": "Spear pilot, Robot Guild, age 26, from the Cold North.",
         "unique": "Robot Guild member and follower.",
         "design": {
-          "appearance": "Updo hair, battle, spear.",
+          "appearance": "Waves hair, custom, spear.",
           "signature": "spear",
           "hook": "From the Cold North."
         },

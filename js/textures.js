@@ -918,6 +918,53 @@ export function makeSeaMobs(scene) {
     eye(ctx, 56, 22, 1.8); ctx.strokeStyle = '#4a5a68'; ctx.lineWidth = 0.9; for (const y of [30, 32]) { ctx.beginPath(); ctx.moveTo(62, y); ctx.lineTo(68, y + 1); ctx.stroke(); }   // whiskers
     ctx.strokeStyle = 'rgba(200,230,255,.8)'; ctx.lineWidth = 1.2; for (const r of [6, 10]) { ctx.beginPath(); ctx.arc(66, 14, r, -0.9, 0.2); ctx.stroke(); }   // the hum, as little arcs
   });
+  // v0.27.5 deep water around Maravel
+  cv('sm_rift_hammerhead', 84, 52, ctx => {
+    cut(ctx, g => { g.moveTo(14, 28); g.lineTo(2, 12); g.lineTo(8, 28); g.lineTo(2, 44); g.closePath(); }, '#3a4a5c');                     // tail
+    cut(ctx, g => { g.moveTo(34, 18); g.lineTo(42, 2); g.lineTo(52, 18); g.closePath(); }, '#33414f');                                    // dorsal fin
+    cut(ctx, g => { g.ellipse(40, 28, 28, 12, 0, 0, 7); }, '#5a7088');
+    cut(ctx, g => { g.ellipse(42, 33, 20, 6, 0, 0, 7); }, '#d0dae4', 0.4);
+    cut(ctx, g => { g.moveTo(62, 14); g.lineTo(76, 10); g.lineTo(80, 14); g.lineTo(80, 42); g.lineTo(76, 46); g.lineTo(62, 42); g.closePath(); }, '#6a8098');   // the hammer
+    eye(ctx, 77, 15, 2.2); eye(ctx, 77, 41, 2.2);
+    ctx.strokeStyle = '#8ad8ff'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(70, 18); ctx.lineTo(66, 28); ctx.lineTo(71, 28); ctx.lineTo(67, 38); ctx.stroke();   // the rift glow
+  });
+  cv('sm_vortex_barracuda', 88, 36, ctx => {
+    cut(ctx, g => { g.moveTo(14, 18); g.lineTo(2, 4); g.lineTo(8, 18); g.lineTo(2, 32); g.closePath(); }, '#3a5a6a');
+    cut(ctx, g => { g.ellipse(46, 18, 34, 8, 0, 0, 7); }, '#9ab4c4');
+    scales(ctx, g => { g.ellipse(46, 18, 34, 8, 0, 0, 7); }, 46, 18, 34, 8, '#5a7888');
+    cut(ctx, g => { g.ellipse(48, 22, 26, 3.4, 0, 0, 7); }, '#e8f0f4', 0.4);
+    ctx.fillStyle = '#2a3a48'; for (const x of [30, 40, 50, 60]) { ctx.beginPath(); ctx.moveTo(x, 11); ctx.lineTo(x + 4, 11); ctx.lineTo(x + 2, 22); ctx.fill(); }   // the vortex stripes
+    cut(ctx, g => { g.moveTo(64, 14); g.lineTo(84, 17); g.lineTo(64, 21); g.closePath(); }, '#8aa4b4'); teeth(ctx, 66, 19, 5, 2); eye(ctx, 70, 15, 2);
+  });
+  cv('sm_cold_manta', 88, 56, ctx => {
+    cut(ctx, g => { g.moveTo(44, 46); g.lineTo(44, 56); g.lineTo(47, 56); g.lineTo(47, 44); g.closePath(); }, '#6a8aa8');
+    cut(ctx, g => { g.moveTo(44, 8); g.quadraticCurveTo(24, 6, 3, 30); g.quadraticCurveTo(26, 36, 44, 46); g.quadraticCurveTo(62, 36, 85, 30); g.quadraticCurveTo(64, 6, 44, 8); g.closePath(); }, '#9ad0ec');
+    cut(ctx, g => { g.moveTo(44, 14); g.quadraticCurveTo(30, 16, 18, 30); g.quadraticCurveTo(32, 34, 44, 40); g.quadraticCurveTo(56, 34, 70, 30); g.quadraticCurveTo(58, 16, 44, 14); g.closePath(); }, '#e8f6fc', 0.4);
+    eye(ctx, 36, 20, 1.8); eye(ctx, 52, 20, 1.8);
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.2; for (const [x, y] of [[20, 24], [66, 24], [44, 30]]) { ctx.beginPath(); ctx.moveTo(x - 3, y); ctx.lineTo(x + 3, y); ctx.moveTo(x, y - 3); ctx.lineTo(x, y + 3); ctx.stroke(); }   // frost sparkles
+  });
+  cv('sm_aegis_sea_turtle', 80, 56, ctx => {
+    for (const [x, y, a] of [[18, 14, -0.5], [62, 14, 0.5], [16, 44, 0.5], [64, 44, -0.5]]) cut(ctx, g => { g.ellipse(x, y, 11, 5, a, 0, 7); }, '#4a8a78');   // flippers
+    cut(ctx, g => { g.ellipse(40, 8, 7, 7, 0, 0, 7); }, '#5a9a88'); eye(ctx, 38, 6, 1.6); eye(ctx, 43, 6, 1.6);    // the head
+    cut(ctx, g => { g.ellipse(40, 30, 24, 20, 0, 0, 7); }, '#2f6a60');
+    cut(ctx, g => { g.ellipse(40, 30, 18, 14, 0, 0, 7); }, '#e0b43c', 0.6);                                                               // the aegis shield plate
+    ctx.strokeStyle = '#7a5a1a'; ctx.lineWidth = 1.2; for (const [x0, y0, x1, y1] of [[40, 16, 40, 44], [24, 30, 56, 30], [28, 20, 52, 40], [52, 20, 28, 40]]) { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
+    cut(ctx, g => { g.ellipse(40, 30, 5, 5, 0, 0, 7); }, '#4a8a78', 0.3);
+  });
+  cv('sm_topaz_octopus', 72, 64, ctx => {
+    ctx.lineWidth = 5; ctx.lineCap = 'round';
+    for (const [x, a] of [[14, -1], [24, -0.5], [34, 0], [44, 0.5], [54, 1]]) { ctx.strokeStyle = dark('#e0902a', 0.5); ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(36, 30); ctx.bezierCurveTo(x + a * 10, 44, x - a * 8, 52, x + a * 12, 60); ctx.stroke(); ctx.strokeStyle = '#e8a83a'; ctx.lineWidth = 4.6; ctx.stroke(); }
+    cut(ctx, g => { g.moveTo(10, 32); g.quadraticCurveTo(8, 2, 36, 2); g.quadraticCurveTo(64, 2, 62, 32); g.quadraticCurveTo(36, 40, 10, 32); g.closePath(); }, '#f0b84a');
+    ctx.fillStyle = 'rgba(255,240,170,.6)'; ctx.beginPath(); ctx.ellipse(26, 14, 8, 5, -0.4, 0, 7); ctx.fill();
+    eye(ctx, 27, 28, 2.6); eye(ctx, 45, 28, 2.6);
+    ctx.fillStyle = '#6a3a8a'; for (const [x, y] of [[22, 20], [36, 12], [48, 20]]) { ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill(); }          // ink-dark spots
+  });
+  cv('sm_abyssal_eel', 92, 40, ctx => {
+    const body = g => { g.moveTo(4, 24); g.bezierCurveTo(20, 4, 34, 36, 52, 20); g.bezierCurveTo(64, 10, 74, 14, 84, 18); g.lineTo(84, 28); g.bezierCurveTo(74, 24, 64, 28, 52, 32); g.bezierCurveTo(34, 46, 20, 16, 4, 28); g.closePath(); };
+    cut(ctx, body, '#2a2c4a');
+    ctx.strokeStyle = '#4af0e0'; ctx.lineWidth = 1.6; ctx.setLineDash([2, 5]); ctx.beginPath(); ctx.moveTo(8, 26); ctx.bezierCurveTo(22, 12, 34, 40, 52, 26); ctx.bezierCurveTo(64, 18, 74, 22, 82, 23); ctx.stroke(); ctx.setLineDash([]);   // glowing spots
+    cut(ctx, g => { g.ellipse(80, 22, 10, 7, 0, 0, 7); }, '#3a3c60'); eye(ctx, 82, 19, 2); teeth(ctx, 84, 25, 3, 1.8);
+  });
   cv('sm_barnacle_crab', 64, 48, ctx => {   // very crabby: raised open claws, eye stalks, an angry brow, jointed legs, a barnacled shell
     ctx.strokeStyle = '#5a3a2e'; ctx.lineWidth = 2.4;
     for (const sd of [-1, 1]) for (const [dx, dy] of [[10, 4], [14, 9], [16, 15]]) { ctx.beginPath(); ctx.moveTo(32 + sd * 10, 32 + dy * 0.3); ctx.lineTo(32 + sd * (dx + 8), 36 + dy * 0.6); ctx.lineTo(32 + sd * (dx + 12), 45); ctx.stroke(); }   // three jointed legs a side

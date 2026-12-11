@@ -1341,13 +1341,14 @@
    "type": "Power gauntlets",
    "buff": "stun",
    "color": "#e04a3a",
-   "blurb": "Steel gauntlets with a pilot's grip and a red palm plate. Slow, ringing punches that splash onto whatever stands close. Uses the hammer drawing until it gets its own art. DRAFT.",
+   "blurb": "Steel gauntlets with a pilot's grip and a red palm plate. Slow, ringing punches that splash onto whatever stands close. Fighting-without-a-weapon gloves: +30% melee damage. Uses the hammer drawing until it gets its own art. DRAFT.",
    "source": {
     "kind": "join",
     "ref": "robot_guild"
    },
    "cooldown": 560,
    "knock": 34,
+   "fists": 0.3,
    "fx": {
     "splash": {
      "r": 60,

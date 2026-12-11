@@ -3484,7 +3484,20 @@
   {
    "id": "rayna_kimura",
    "role": "advice",
-   "roleLabel": "Frame mechanic, repair advice",
+   "roleLabel": "Engineer, construction supplies",
+   "guild": "robot_guild",
+   "giveItem": "mechanic_pack",
+   "gather": {
+    "items": [
+     "logs",
+     "stone",
+     "plank",
+     "nails",
+     "bamboo"
+    ],
+    "n": 3
+   },
+   "guildNudge": "Join the Robot Guild at the Gantry in Maravel, and I will walk with you. Bring a spare wrench. I will bring the workshop.",
    "join": "I fix things that break and I warn you about things that will. Hold the lamp.",
    "advice": [
     {
@@ -3497,8 +3510,8 @@
      "text": "Never work on a frame at night. You will remember the wrong bolt in the morning."
     }
    ],
-   "buffName": "Mechanic's Ear",
-   "buffText": "a mechanic's ear: she hears trouble coming in your gear and your boat",
+   "buffName": "Field Workshop",
+   "buffText": "an engineer at your side: a pocket workshop in the Bag and a few building supplies gathered for you each morning",
    "talk": {
     "join": [
      "Rayna Kimura, mechanic. Every frame in this hangar has been taken apart by me and put back almost the same.",
@@ -3542,6 +3555,8 @@
    "id": "lina_beardsley",
    "role": "medic",
    "roleLabel": "Cheerful pilot and medic",
+   "guild": "robot_guild",
+   "guildNudge": "Join the Robot Guild at the Gantry in Maravel, and I will walk with you. Bring a smile. I have the bandages.",
    "heal": {
     "everyMs": 11000,
     "amount": 3

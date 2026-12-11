@@ -16,6 +16,7 @@ ns = {"__file__": str(R / "tools" / "build_anvil_plaza.py")}; exec(compile(src, 
 # ---------- items ----------
 ij = load("data/items.json"); I = ij["items"]
 for it in [
+ {"id": "mechanic_pack", "name": "Rayna's Field Workshop", "value": 0, "color": "#4aa8a0", "quest": True, "icon": "pile", "cat": "tool", "opens": "shop:rayna_pack", "blurb": "A compact mechanical backpack of building supplies. Use it to open Rayna's portable shop."},
  {"id": "black_tea", "name": "Island black tea", "value": 7, "color": "#8a4a2a", "use": {"heal": 10, "label": "Drink"}, "icon": "mug", "cat": "drink"},
  {"id": "cinnamon", "name": "Cinnamon bark", "value": 9, "color": "#b0703a", "icon": "pile", "cat": "material"},
  {"id": "coconut", "name": "Coconut", "value": 5, "color": "#8a6a3a", "use": {"heal": 7, "label": "Drink"}, "icon": "pile", "cat": "food"},
@@ -37,6 +38,10 @@ SH["mv_lagoon_inn"] = {"keeper": "Priya Nadarajah", "greeting": "Fish curry is r
   "buys": ["fish_curry", "mackerel", "snapper", "rice", "coconut", "cinnamon", "black_tea", "bread"],
   "sells": [{"id": "curry", "name": "Island fish curry (full heal)", "price": 10, "heal": 999}, {"id": "buy_coconut_drink", "name": "Fresh coconut", "price": 4, "give": {"coconut": 1}}, {"id": "buy_black_tea", "name": "Island black tea", "price": 8, "give": {"black_tea": 1}}],
   "rooms": [{"id": "rest", "name": "A cushion on the verandah", "kind": "rest", "fee": 3, "blurb": "Rest an hour and heal fully."}, {"id": "night", "name": "A room over the water", "kind": "night", "fee": 9, "after": 18, "blurb": "Sleep until 6 am. Open after 6 pm."}]}
+_v = {x["id"]: x["value"] for x in I}
+SH["rayna_pack"] = {"keeper": "Rayna Kimura", "name": "Rayna's Field Workshop", "portable": True, "proposed": True, "greeting": "Nails, planks, stone and bamboo, straight out of the pack. Do not tell the lumber yard.",
+  "buys": ["logs", "stone", "plank", "nails", "bamboo", "iron_bar"],
+  "sells": [{"id": "buy_" + k, "name": n, "price": max(2, round(_v[k] * 1.5)), "give": {k: 1}} for k, n in [("logs", "Logs"), ("stone", "Stone"), ("plank", "Planks"), ("nails", "Nails"), ("bamboo", "Bamboo"), ("iron_bar", "Iron bar")]]}
 save("data/businesses.json", bj)
 # ---------- housing along the water: two unique blueprints (offered only in Maravel) and ten plots ----------
 lj = load("data/land.json")
@@ -66,12 +71,12 @@ save("data/land.json", lj)
 gj = load("data/guilds.json")
 upsert(gj["guilds"], {"id": "robot_guild", "name": "The Robot Guild", "kind": "combat", "weapon": "Power gauntlets", "leader": "Damon Cash", "base": "Maravel",
   "blurb": "Six fighters from six homelands who pilot walking frames and settle everything in a circle on the practice floor. Fists first, frames second, manners always. DRAFT guild.",
-  "join": {"gold": 200, "skills": {"melee": 8}}, "perk": {"damage": 1}, "perkText": "+1 damage while you wear the Gantry Gauntlets (every blow rings through the target and hurts what stands close)",
+  "join": {"gold": 200, "skills": {"melee": 8}}, "perk": {"damage": 1}, "perkText": "+1 damage and +30% melee damage while you wear the Gantry Gauntlets, the guild's fighting-without-a-weapon gloves (every blow rings through the target and hurts what stands close)",
   "crest": "combat:robot_guild", "weaponId": "gantry_gauntlets", "armoryLine": "Damon slaps the Gantry Gauntlets into your hands. \"They are heavy until you stop being afraid of them. Then they are light. Stand in the circle.\"", "kingdom": 4})
 save("data/guilds.json", gj)
 wj = load("data/weapons.json")
 upsert(wj["weapons"], {"id": "gantry_gauntlets", "name": "Gantry Gauntlets", "family": "hammer", "tier": "guild", "guild": "robot_guild", "guildName": "The Robot Guild", "type": "Power gauntlets", "buff": "stun", "color": "#e04a3a",
-  "blurb": "Steel gauntlets with a pilot's grip and a red palm plate. Slow, ringing punches that splash onto whatever stands close. Uses the hammer drawing until it gets its own art. DRAFT.", "source": {"kind": "join", "ref": "robot_guild"}, "cooldown": 560, "knock": 34, "fx": {"splash": {"r": 60, "pct": 0.5}}})
+  "blurb": "Steel gauntlets with a pilot's grip and a red palm plate. Slow, ringing punches that splash onto whatever stands close. Fighting-without-a-weapon gloves: +30% melee damage. Uses the hammer drawing until it gets its own art. DRAFT.", "source": {"kind": "join", "ref": "robot_guild"}, "cooldown": 560, "knock": 34, "fists": 0.3, "fx": {"splash": {"r": 60, "pct": 0.5}}})
 save("data/weapons.json", wj)
 cj = load("data/crest.json")
 upsert(cj["deeds"], {"id": "combat:robot_guild", "category": "combat", "name": "Gantry Pilot", "icon": "hammer", "description": "Join the Robot Guild at the Gantry in Maravel.", "when": {"type": "guild", "id": "robot_guild"}})
@@ -105,14 +110,14 @@ FOL = [
    ["You hold the point steady. That is rarer than courage.", "Friend. I will guard your left, and your dignity.", "Come, I will teach you the lunge. Please do not look at the rose.", "You thanked the baker. A person of taste."],
    ["I spent years perfecting my poise. You undid it in a sentence.", "Walk with me on the terrace. I have rehearsed a speech. I will forget it.", "If my voice shakes, it is the breeze. A very personal breeze.", "I wrote you a poem. It is awful. I am delighted.", "Dance with me on the sand. I promise nothing, except attention.", "I took the cape off tonight. I thought you should see me as I am."],
    ["Poise.", "Point."], ["Friend. The cape is yours."], ["The rose was for you."])},
- {"id": "rayna_kimura", "role": "advice", "roleLabel": "Frame mechanic, repair advice", "join": "I fix things that break and I warn you about things that will. Hold the lamp.",
+ {"id": "rayna_kimura", "role": "advice", "roleLabel": "Engineer, construction supplies", "guild": "robot_guild", "giveItem": "mechanic_pack", "gather": {"items": ["logs", "stone", "plank", "nails", "bamboo"], "n": 3}, "guildNudge": NUDGE + "Bring a spare wrench. I will bring the workshop.", "join": "I fix things that break and I warn you about things that will. Hold the lamp.",
   "advice": [{"on": "place", "place": "maravel", "text": "The salt air eats iron. Rinse your gear in fresh water and the rust will find someone else."}, {"on": "night", "text": "Never work on a frame at night. You will remember the wrong bolt in the morning."}],
-  "buffName": "Mechanic's Ear", "buffText": "a mechanic's ear: she hears trouble coming in your gear and your boat",
+  "buffName": "Field Workshop", "buffText": "an engineer at your side: a pocket workshop in the Bag and a few building supplies gathered for you each morning",
   "talk": talk(["Rayna Kimura, mechanic. Every frame in this hangar has been taken apart by me and put back almost the same.", "A bolt is a promise to the next person who opens it.", "I keep a wrench behind my ear. It is not a style choice. It is a lack of pockets.", "The boys fight. I make sure they have something to fight with. It is a better job than it sounds.", "I can hear a loose rivet from across the hangar. I cannot hear when they are being nice.", "Grease is just oil that has made friends with your hands.", "A broken machine is not angry. It is only asking for attention.", "Salt air is lovely and lethal. I like places that are both."],
    ["You ask what is broken before you ask how to fix it. I like you.", "Friend. I will tune your boat for free. It will not be fast, it will be right.", "Come, I will show you the one bolt that matters. Do not tell Damon.", "You said thank you to the machine. I heard that."],
    ["I have fixed a thousand things. Looking at you, I do not know where to begin.", "Hold the lamp with me. It is the nicest thing anyone does here.", "If I smell of oil, it is because I came straight from the hangar. Mostly.", "I made you a small gear from brass. It does nothing. It is the best thing I have built.", "Stay while I finish. Then we can sit on the roof and watch the water.", "You made me want to leave a light on. That is not a mechanic's habit."],
    ["Rinse it.", "Mind the bolt."], ["Friend. Your boat is tuned."], ["The lamp stays lit."])},
- {"id": "lina_beardsley", "role": "medic", "roleLabel": "Cheerful pilot and medic", "heal": {"everyMs": 11000, "amount": 3},
+ {"id": "lina_beardsley", "role": "medic", "roleLabel": "Cheerful pilot and medic", "guild": "robot_guild", "guildNudge": NUDGE + "Bring a smile. I have the bandages.", "heal": {"everyMs": 11000, "amount": 3},
   "join": "I patch up pilots and I do it loudly. Walk with me, I will bring the cheer.",
   "advice": [{"on": "place", "place": "maravel", "text": "Drink the coconut water first, then the tea. The other way around is a mistake that I have made."}, {"on": "night", "text": "A song heals faster than a bandage. I recommend both."}],
   "buffName": "Sunny Patch", "buffText": "a cheerful medic: she patches you up now and then and hums while she does it",
@@ -169,29 +174,39 @@ P = [
  # the six Robot Guild members stand outside the Gantry
  ("damon_cash", "Damon Cash", "Head of the Robot Guild", "the Burning District", 24, 10, 337, 601,
   ["Damon Cash, the Robot Guild. Yes, I punch things. Yes, I also sweep the floor. The floor is the harder fight.", "The Gantry takes any fighter who can stand in a circle and not run out of it. The rest is training.", "Stand in the practice circle if you want. I will not hit you hard. I will hit you honestly."],
-  look("male", "athletic", "spiky", "none", "angular", "fierce", "battle", "none", "none", "forward lean", "scarf", "#d8402a", "#f0c030", "#5a1a1a", "#d8a07a", "#2a1a14", "#5a2a1a")),
+  look("male", "athletic", "spiky", "circlet", "angular", "fierce", "custom", "none", "rolled sleeve", "forward lean", "scarf", "#d8c8a0", "#c8323a", "#2a4a2a", "#e0a878", "#1c1a3a", "#6a2a1a")),
  ("chip_croc", "Chip Croc", "Boxer, Robot Guild", "the Gold Coast", 28, 11, 334, 602,
   ["Chip Croc. Heavyweight. I teach kids to box on the beach on Sundays, and they teach me to lose gracefully.", "I wear the gloves to bed. It is not a joke. It is the only way I sleep.", "Slip, step, smile. That is the whole style. The smile is the hard part."],
-  look("male", "broad", "waves", "none", "square", "confident", "battle", "none", "left pauldron", "grounded", "scarf", "#2a2a2a", "#d8302a", "#1a1a1a", "#5a3a28", "#1a1410", "#3a2a1a")),
+  look("male", "athletic", "spiky", "none", "angular", "confident", "custom", "none", "none", "grounded", "sash", "#c8322a", "#e8d050", "#3a2a6a", "#d89868", "#5a4aa8", "#3aa860")),
  ("george_dachamp", "George Dachamp", "Fencer, Robot Guild", "the Rose Coast", 27, 12, 340, 602,
   ["George Dachamp. A pleasure. I fence, I pilot and I try very hard not to be insufferable. The last one is the hardest.", "A cape is only worth wearing if it flows well. Mine flows magnificently, and I will not take questions.", "If you ever fence, begin with a bow. It is a small thing that wins a great many fights."],
-  look("male", "lean", "slick", "none", "angular", "confident", "armor", "estoc", "none", "graceful", "cape", "#2a4aa8", "#f0e0a0", "#14204a", "#e8c8a0", "#d8c060", "#4a6aa8")),
+  look("male", "lean", "long", "none", "angular", "confident", "custom", "estoc", "left pauldron", "graceful", "sash", "#c01830", "#2a6ac0", "#243a6a", "#e8c8a0", "#d8601a", "#7a4ac8")),
  ("rayna_kimura", "Rayna Kimura", "Mechanic, Robot Guild", "the Paper Isles", 23, 13, 343, 601,
   ["Rayna Kimura, mechanic. If it is broken, I will take it apart. If it is not broken, I will take it apart to make sure.", "The frames are impressive. The bolts are the secret. I keep the secret.", "Hold the lamp for me and you can have a cup of tea. The tea is horrible. The lamp is important."],
-  look("female", "lean", "pixie", "none", "round", "confident", "apron", "none", "rolled sleeve", "forward lean", "scarf", "#e87a3a", "#f0c860", "#5a2a1a", "#e8c8a0", "#2a1a14", "#3a2a1a")),
+  look("female", "lean", "bob", "circlet", "soft", "confident", "custom", "hammer", "slung pouch", "forward lean", "sash", "#4aa8a0", "#e8d050", "#243a6a", "#e8c0a0", "#7a2a1a", "#3a6ab8")),
  ("lina_beardsley", "Lina Beardsley", "Pilot and medic, Robot Guild", "the Far East Shore", 22, 14, 335, 605,
   ["Lina Beardsley! Medic, pilot and the loudest in the hangar. If you are hurt, I will bandage you and then sing about it.", "I have a coconut for everyone who frowns. Do not frown. I will run out.", "I miss noodles from home so badly that I sometimes pilot toward the smell. It is never the noodles. It is Priya's curry."],
-  look("female", "athletic", "ponytail", "none", "round", "smile", "battle", "basket", "none", "forward lean", "ribbon", "#e84a6a", "#f0d880", "#5a1a2a", "#e8c8a0", "#d8c060", "#4a6a8a")),
+  look("female", "athletic", "bob", "none", "soft", "smile", "custom", "herb", "left pauldron", "forward lean", "ribbon", "#2a5ab8", "#e8d050", "#1a2a5a", "#eec8a8", "#2ab8b0", "#3aa860")),
  ("natali_zabigov", "Natali Zabigov", "Spear pilot, Robot Guild", "the Cold North", 26, 15, 339, 605,
   ["Natali Zabigov. I do not smile in introductions. Take that as respect.", "A plan is a map with a bad temper. I draw three before breakfast.", "Damon charges. I plan. We are one reasonable pilot between us."],
-  look("female", "athletic", "updo", "hat", "angular", "calm", "battle", "spear", "none", "watchful", "scarf", "#5a2a6a", "#d8c8e8", "#2a1a3a", "#d8b8a0", "#5a3a28", "#6a4a8a")),
+  look("female", "athletic", "waves", "hat", "angular", "calm", "custom", "spear", "right pauldron", "watchful", "scarf", "#5a2a3a", "#c8322a", "#2a1a24", "#e8c8b0", "#2f8a4a", "#6a4ac8")),
 ]
+
+COSTUMES = {   # v0.27.5: made-to-measure outfits (sprite studio "custom" costumes), colors after the Mobile Fighter G Gundam looks
+ "damon_cash": {"top": "tunic", "shoulders": "covered", "sleeves": "long", "skirt": "none", "legs": "none", "boots": "short", "cloak": "none", "extras": ["bracers", "armlets"], "col": {"top": "#d8c8a0", "skirt": "#2a3a4a", "legs": "#2a3a4a", "boots": "#4a3220", "cloak": "#4a3220", "sleeves": "#2f6a2f", "trim": "#e0b43c"}},
+ "chip_croc": {"top": "tunic", "shoulders": "covered", "sleeves": "short", "skirt": "none", "legs": "none", "boots": "short", "cloak": "none", "extras": ["armlets", "bracers"], "col": {"top": "#c8322a", "skirt": "#2a2a3a", "legs": "#2a2a3a", "boots": "#2a2a3a", "cloak": "#2a2a3a", "sleeves": "#e8e0d0", "trim": "#e8d050"}},
+ "george_dachamp": {"top": "tunic", "shoulders": "covered", "sleeves": "long", "skirt": "none", "legs": "none", "boots": "tall", "cloak": "short", "extras": ["pauldron", "gems"], "col": {"top": "#c01830", "skirt": "#f4f0e4", "legs": "#f4f0e4", "boots": "#243a6a", "cloak": "#243a6a", "sleeves": "#f4f0e4", "trim": "#e0b43c"}},
+ "rayna_kimura": {"top": "tunic", "shoulders": "covered", "sleeves": "long", "skirt": "none", "legs": "none", "boots": "short", "cloak": "none", "extras": ["bracers", "quiver", "choker", "gems"], "col": {"top": "#4aa8a0", "skirt": "#d03a48", "legs": "#243a6a", "boots": "#4a3220", "cloak": "#4aa8a0", "sleeves": "#d03a48", "trim": "#e0b43c"}},
+ "lina_beardsley": {"top": "bodice", "shoulders": "covered", "sleeves": "long", "skirt": "none", "legs": "none", "boots": "tall", "cloak": "short", "extras": ["ribbon", "pauldron", "gems"], "col": {"top": "#c8202a", "skirt": "#2a5ab8", "legs": "#2a5ab8", "boots": "#f4f0e4", "cloak": "#f4f0e4", "sleeves": "#2a5ab8", "trim": "#e8d050"}},
+ "natali_zabigov": {"top": "tunic", "shoulders": "covered", "sleeves": "long", "skirt": "none", "legs": "none", "boots": "tall", "cloak": "none", "extras": ["pauldron", "bracers"], "col": {"top": "#5a2a3a", "skirt": "#5a2a3a", "legs": "#5a2a3a", "boots": "#3a1a1a", "cloak": "#5a2a3a", "sleeves": "#5a2a3a", "trim": "#c8322a"}},
+}
 nj = load("data/npcs.json"); N = nj["npcs"]; sj = load("data/sprites.json")
 for pid, name, role, home, age, k, x, y, lines, L in P:
     guild = pid in ("damon_cash", "chip_croc", "george_dachamp", "rayna_kimura", "lina_beardsley", "natali_zabigov")
     upsert(N, {"id": pid, "name": name, "x": x, "y": y, "cloak": L["primary"], "skin": L["skin"], "role": role, "where": "The Gantry, Maravel" if guild else "Maravel", "lines": lines, "proposed": True,
       "bio": f"{role}, from {home}. PROPOSED character, DRAFT lines." + (" One of the six Robot Guild members, inspired by the Mobile Fighter G Gundam cast; names are Nate's adaptations." if guild else ""), "likes": ["bread"], "tags": "original fantasy RPG Maravel character"})
     r = rec(pid, name, age, 28200 + k, L); r["kingdom"] = "Maravel (Gate Isles)"; r["variant"] = "exp1_maravel_" + pid
+    if pid in COSTUMES: r["outfit"] = "custom"; r["costume"] = COSTUMES[pid]
     sj["people"][pid] = r
 save("data/npcs.json", nj); save("data/sprites.json", sj)
 # ---------- trees: palms on the beach ----------

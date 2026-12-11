@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.27.5",
+   "name": "Deep Sea and Robot Guild Outfits",
+   "date": "2026-12-11",
+   "commit": "pending",
+   "summary": "Six deep-water sea creatures, new outfits for the Robot Guild, and all six can follow you.",
+   "highlights": [
+    "Rift Hammerhead, Vortex Barracuda, Cold Manta, Aegis Sea Turtle, Topaz Octopus, Abyssal Eel",
+    "Made-to-measure outfits for all six Robot Guild members",
+    "Damon's gauntlets: +30% melee damage",
+    "Rayna's Field Workshop shop and daily supplies",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "deep-sea-mobs.jpg",
+    "robot-guild-outfits.jpg"
+   ]
+  },
+  {
    "version": "v0.27.4",
    "name": "The Gate Isles: Maravel",
    "date": "2026-12-10",

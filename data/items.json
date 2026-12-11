@@ -1519,6 +1519,17 @@
    },
    "icon": "fish",
    "cat": "food"
+  },
+  {
+   "id": "mechanic_pack",
+   "name": "Rayna's Field Workshop",
+   "value": 0,
+   "color": "#4aa8a0",
+   "quest": true,
+   "icon": "pile",
+   "cat": "tool",
+   "opens": "shop:rayna_pack",
+   "blurb": "A compact mechanical backpack of building supplies. Use it to open Rayna's portable shop."
   }
  ],
  "fishing": {
@@ -4272,6 +4283,208 @@
     ]
    },
    "tier": "epic"
+  },
+  "rift_hammerhead": {
+   "cutout": true,
+   "sea": true,
+   "tier": "epic",
+   "name": "Rift Hammerhead",
+   "sprite": "sm_rift_hammerhead",
+   "scale": 0.7,
+   "hp": 34,
+   "damage": 12,
+   "speed": 54,
+   "xp": 160,
+   "aggro": 190,
+   "hitMs": 1700,
+   "stun": 800,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 60
+     },
+     {
+      "kind": "epic",
+      "w": 36
+     },
+     {
+      "kind": "super",
+      "w": 4
+     }
+    ]
+   },
+   "tip": "A Rift Hammerhead. It slams with its whole head and the blow rings your skull for a moment. Keep moving and strike from the side."
+  },
+  "vortex_barracuda": {
+   "cutout": true,
+   "sea": true,
+   "tier": "epic",
+   "name": "Vortex Barracuda",
+   "sprite": "sm_vortex_barracuda",
+   "scale": 0.65,
+   "hp": 22,
+   "damage": 8,
+   "speed": 82,
+   "xp": 130,
+   "aggro": 250,
+   "hitMs": 900,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 65
+     },
+     {
+      "kind": "epic",
+      "w": 33
+     },
+     {
+      "kind": "super",
+      "w": 2
+     }
+    ]
+   },
+   "tip": "A Vortex Barracuda. It is the fastest thing in these waters and it bites often, but it does not take much to put down."
+  },
+  "cold_manta": {
+   "cutout": true,
+   "sea": true,
+   "tier": "epic",
+   "name": "Cold Manta",
+   "sprite": "sm_cold_manta",
+   "scale": 0.7,
+   "hp": 28,
+   "damage": 8,
+   "speed": 50,
+   "xp": 140,
+   "aggro": 210,
+   "hitMs": 1500,
+   "chill": 3000,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 60
+     },
+     {
+      "kind": "epic",
+      "w": 36
+     },
+     {
+      "kind": "super",
+      "w": 4
+     }
+    ]
+   },
+   "tip": "A Cold Manta. Its touch chills you and slows your boat for a few seconds."
+  },
+  "aegis_sea_turtle": {
+   "cutout": true,
+   "sea": true,
+   "tier": "epic",
+   "name": "Aegis Sea Turtle",
+   "sprite": "sm_aegis_sea_turtle",
+   "scale": 0.7,
+   "hp": 70,
+   "damage": 4,
+   "speed": 22,
+   "xp": 90,
+   "aggro": 0,
+   "neutral": true,
+   "cause": "turtle",
+   "hitMs": 1800,
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 35
+     },
+     {
+      "kind": "epic",
+      "w": 45
+     },
+     {
+      "kind": "super",
+      "w": 20
+     }
+    ]
+   },
+   "tip": "An Aegis Sea Turtle. It carries a shell like a shield and ignores you unless you hit it. A hit one is worth the effort, and so is leaving it alone."
+  },
+  "topaz_octopus": {
+   "cutout": true,
+   "sea": true,
+   "tier": "epic",
+   "name": "Topaz Octopus",
+   "sprite": "sm_topaz_octopus",
+   "scale": 0.65,
+   "hp": 30,
+   "damage": 6,
+   "speed": 40,
+   "xp": 150,
+   "aggro": 170,
+   "hitMs": 1400,
+   "poison": 2,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 40
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   },
+   "tip": "A Topaz Octopus. Its ink is poison and it drifts just beyond reach. Wait for it to come in."
+  },
+  "abyssal_eel": {
+   "cutout": true,
+   "sea": true,
+   "tier": "epic",
+   "name": "Abyssal Eel",
+   "sprite": "sm_abyssal_eel",
+   "scale": 0.7,
+   "hp": 26,
+   "damage": 14,
+   "speed": 62,
+   "xp": 180,
+   "aggro": 200,
+   "hitMs": 1400,
+   "drain": 4,
+   "hours": [
+    18,
+    8
+   ],
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 55
+     },
+     {
+      "kind": "epic",
+      "w": 40
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   },
+   "tip": "An Abyssal Eel. It only surfaces after dark, and its bite drains your mana along with your health."
   }
  },
  "enemyTiers": {

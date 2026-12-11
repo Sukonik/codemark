@@ -631,7 +631,7 @@
    "perk": {
     "damage": 1
    },
-   "perkText": "+1 damage while you wear the Gantry Gauntlets (every blow rings through the target and hurts what stands close)",
+   "perkText": "+1 damage and +30% melee damage while you wear the Gantry Gauntlets, the guild's fighting-without-a-weapon gloves (every blow rings through the target and hurts what stands close)",
    "crest": "combat:robot_guild",
    "weaponId": "gantry_gauntlets",
    "armoryLine": "Damon slaps the Gantry Gauntlets into your hands. \"They are heavy until you stop being afraid of them. Then they are light. Stand in the circle.\"",
