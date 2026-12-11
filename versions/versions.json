@@ -4,7 +4,7 @@
    "version": "v0.29.4",
    "name": "The Enhanced MarkBook",
    "date": "2026-12-11",
-   "commit": "pending",
+   "commit": "02ec119",
    "summary": "Upload your own portraits, keep notes, browse a gallery and back everything up as a .markbook file. Stored in your browser, owned by you.",
    "highlights": [
     "Portraits for you and anyone you have met, saved in IndexedDB",
