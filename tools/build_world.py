@@ -1501,6 +1501,12 @@ world["spawns"] += [{"enemy": e, "rect": r, "max": n, "near": 700, **({"roam": r
     ("cinder_wyrm", _MF, 1, 6, None, 300), ("slag_golem", _DM, 1, 4, None, 300),
     ("magma_hound", _MF, 2, 10, [18, 6], 0), ("basalt_bear", _DM, 2, 0, None, 0), ("ember_ram", _MF, 2, 0, [6, 18], 0),
     ("magma_snake", _MF, 3, 0, None, 0), ("ember_goat", _MF, 3, 0, None, 0), ("ash_weasel", _DM, 3, 0, None, 0), ("magma_snake", _DM, 2, 0, None, 0)]]
+# ---- v0.28.5 Island land mobs: Maravel's beaches, paddies, groves and sunny stones. The town is not wild, so these rects are carved out as wildRects (streets and housing lots stay quiet).
+_ISL = [("coco_crab", [307, 624, 338, 630], 3, [6, 19]), ("coco_crab", [321, 570, 336, 576], 2, [6, 19]), ("eclipse_fox_bat", [326, 579, 336, 590], 2, [19, 5]),
+        ("mirage_heron", [338, 580, 354, 590], 2, [17, 9]), ("cinder_skink", [310, 613, 338, 621], 3, [7, 18])]
+world["spawns"] += [{"enemy": e, "rect": r, "max": n, "near": 700, "hours": h} for (e, r, n, h) in _ISL]
+for _pl in world["places"]:
+    if _pl["id"] == "maravel": _pl["wildRects"] = [r for (_e, r, _n, _h) in _ISL]
 world["rows"] = ["".join(r) for r in g]
 world["north"]["rows"] = ["".join(r) for r in north]
 world["treeChars"] = {c: [t, gr] for (t, gr), c in _chmap.items()}

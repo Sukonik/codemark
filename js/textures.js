@@ -1030,6 +1030,43 @@ export function makeSeaMobs(scene) {
     cut(ctx, g => { g.moveTo(60, 24); g.lineTo(84, 24); g.lineTo(84, 28); g.lineTo(60, 30); g.closePath(); }, '#d8d098', 0.4);
     ctx.fillStyle = '#3a4a1e'; for (let x = 22; x < 56; x += 7) { ctx.beginPath(); ctx.moveTo(x, 13); ctx.lineTo(x + 3, 7); ctx.lineTo(x + 6, 13); ctx.fill(); }
     eye(ctx, 62, 14, 2.4); teeth(ctx, 66, 26, 4, 1.8); ctx.fillStyle = 'rgba(90,130,60,.5)'; ctx.fillRect(0, 30, 88, 4); });
+  // v0.28.5 island land mobs (cut paper): a beach crab, a night-flying fox bat, a shimmering heron and a basking skink
+  cv('sm_coco_crab', 64, 44, ctx => {
+    ctx.strokeStyle = '#6a3a1e'; ctx.lineWidth = 2.4; for (const [x, d] of [[18, -1], [24, -1], [40, 1], [46, 1]]) { ctx.beginPath(); ctx.moveTo(x, 30); ctx.lineTo(x + d * 10, 36); ctx.lineTo(x + d * 14, 42); ctx.stroke(); }
+    for (const sx of [-1, 1]) { const cx = 32 + sx * 21; ctx.strokeStyle = '#c8602a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(32 + sx * 14, 24); ctx.lineTo(cx, 18); ctx.stroke();
+      cut(ctx, g => { g.ellipse(cx + sx * 2, 14, 7, 6.5, 0, 0, 7); }, '#d8703a'); cut(ctx, g => { g.moveTo(cx + sx * 2, 9); g.lineTo(cx + sx * 9, 3); g.lineTo(cx + sx * 8, 13); g.closePath(); }, '#e8844a'); }
+    cut(ctx, g => { g.ellipse(32, 28, 19, 12, 0, 0, 7); }, '#8a5a34');
+    ctx.strokeStyle = '#5a3a20'; ctx.lineWidth = 1; for (const x of [22, 32, 42]) { ctx.beginPath(); ctx.moveTo(x, 18); ctx.lineTo(x, 38); ctx.stroke(); }   // coconut ridges
+    for (const sx of [-1, 1]) { ctx.strokeStyle = '#6a3a1e'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(32 + sx * 5, 18); ctx.lineTo(32 + sx * 6, 12); ctx.stroke(); eye(ctx, 32 + sx * 6, 11, 1.9); }
+  });
+  cv('sm_eclipse_fox_bat', 76, 52, ctx => {
+    for (const sx of [-1, 1]) cut(ctx, g => { g.moveTo(38 + sx * 6, 24); g.quadraticCurveTo(38 + sx * 30, 2, 38 + sx * 36, 20); g.lineTo(38 + sx * 28, 24); g.lineTo(38 + sx * 26, 32); g.lineTo(38 + sx * 18, 28); g.lineTo(38 + sx * 12, 36); g.closePath(); }, '#3a2a5a');
+    cut(ctx, g => { g.ellipse(38, 32, 9, 12, 0, 0, 7); }, '#5a4a78');
+    ctx.fillStyle = '#f5e0a0'; ctx.beginPath(); ctx.arc(38, 34, 5, 0, 7); ctx.fill(); ctx.fillStyle = '#5a4a78'; ctx.beginPath(); ctx.arc(40.5, 33, 4.4, 0, 7); ctx.fill();   // the eclipse on its chest
+    for (const sx of [-1, 1]) cut(ctx, g => { g.moveTo(38 + sx * 3, 14); g.lineTo(38 + sx * 10, 3); g.lineTo(38 + sx * 9, 17); g.closePath(); }, '#5a4a78');
+    cut(ctx, g => { g.ellipse(38, 18, 9, 8, 0, 0, 7); }, '#7a6a98'); cut(ctx, g => { g.ellipse(38, 22, 4, 3, 0, 0, 7); }, '#d8c8e8', 0.4);
+    ctx.fillStyle = '#ffe070'; for (const sx of [-1, 1]) { ctx.beginPath(); ctx.arc(38 + sx * 4, 17, 1.8, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#2a1a3a'; ctx.beginPath(); ctx.arc(38, 22, 1.2, 0, 7); ctx.fill();
+  });
+  cv('sm_mirage_heron', 56, 76, ctx => {
+    ctx.strokeStyle = '#d8a860'; ctx.lineWidth = 2.4; for (const x of [26, 34]) { ctx.beginPath(); ctx.moveTo(x, 44); ctx.lineTo(x, 68); ctx.lineTo(x + (x < 30 ? -4 : 4), 72); ctx.stroke(); }
+    ctx.globalAlpha = 0.25; cut(ctx, g => { g.ellipse(36, 40, 16, 11, -0.2, 0, 7); }, '#c8e8f0'); ctx.globalAlpha = 1;                       // the shimmer
+    cut(ctx, g => { g.moveTo(14, 36); g.lineTo(2, 50); g.lineTo(18, 46); g.closePath(); }, '#7aa8b8');
+    cut(ctx, g => { g.ellipse(30, 38, 16, 11, -0.2, 0, 7); }, '#9ac8d8'); cut(ctx, g => { g.ellipse(28, 42, 9, 5, -0.2, 0, 7); }, '#d8eef4', 0.4);
+    ctx.strokeStyle = '#9ac8d8'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(40, 32); ctx.bezierCurveTo(52, 26, 30, 18, 42, 8); ctx.stroke();
+    cut(ctx, g => { g.ellipse(43, 8, 6, 5, 0, 0, 7); }, '#b8dce8');
+    cut(ctx, g => { g.moveTo(48, 6); g.lineTo(60, 10); g.lineTo(48, 11); g.closePath(); }, '#e8a030');
+    ctx.strokeStyle = '#4a7a8a'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(40, 4); ctx.lineTo(30, 0); ctx.moveTo(40, 5); ctx.lineTo(32, 6); ctx.stroke();   // crest plumes
+    eye(ctx, 44, 7, 1.7);
+  });
+  cv('sm_cinder_skink', 68, 32, ctx => {
+    ctx.strokeStyle = '#3a3236'; ctx.lineWidth = 2.6; for (const [x, y] of [[20, 20], [26, 20], [44, 20], [50, 20]]) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (x < 34 ? -4 : 4), y + 7); ctx.stroke(); }
+    cut(ctx, g => { g.moveTo(14, 16); g.quadraticCurveTo(2, 12, 2, 24); g.quadraticCurveTo(8, 18, 16, 22); g.closePath(); }, '#c8602a');   // the glowing tail
+    cut(ctx, g => { g.ellipse(34, 16, 22, 7.5, 0, 0, 7); }, '#3a3236');
+    ctx.fillStyle = '#ff8a3a'; for (const x of [22, 30, 38, 46]) { ctx.beginPath(); ctx.ellipse(x, 14, 2.6, 1.6, 0, 0, 7); ctx.fill(); }
+    cut(ctx, g => { g.ellipse(56, 15, 8, 5.5, 0, 0, 7); }, '#4a4246'); eye(ctx, 58, 13, 1.5);
+    ctx.strokeStyle = '#ff6a2a'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(63, 17); ctx.lineTo(67, 19); ctx.stroke();
+  });
 }
 export function makePaperBoss(scene) {   // The Rot Mother, drawn at 2x and shown at half size (scale 0.5 in data) so the edges stay smooth
   canvas(scene, 'rot_mother', 180, 170, (ctx, w, h) => {

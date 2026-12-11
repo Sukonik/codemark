@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.28.5",
+   "name": "Island Land Mobs",
+   "date": "2026-12-11",
+   "commit": "eaa61ac",
+   "summary": "Four new creatures for Maravel's beaches, groves, paddies and sunny stones: Coco Crab, Eclipse Fox Bat, Mirage Heron and Cinder Skink.",
+   "highlights": [
+    "Coco Crab: day, beach ambusher",
+    "Eclipse Fox Bat: night flyer, drains mana",
+    "Mirage Heron: dusk and dawn, spits water",
+    "Cinder Skink: sunny stones, darts and lunges",
+    "Four new drops and a first-sight tip each"
+   ],
+   "screenshots": [
+    "island-mobs.jpg"
+   ]
+  },
+  {
    "version": "v0.28.4",
    "name": "Sea 2 UI and Home Menu",
    "date": "2026-12-11",
