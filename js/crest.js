@@ -2,6 +2,8 @@
 // Everything here turns that data into SVG, so the same crest shows in menus,
 // on the HUD and on banners in the world.
 
+import { NEW_ICONS } from './crest_icons.js';
+
 export const SHAPES = {   // v0.28: twelve silhouettes in one 100 x 120 box; every charge fits every one
   heater: 'M10 8 H90 V55 C90 85 70 102 50 114 C30 102 10 85 10 55 Z',
   round:  'M50 10 A46 50 0 1 1 49.9 10 Z',
@@ -123,6 +125,7 @@ export const ICONS = {
   glyph: '<path d="M18 14 H82 M18 14 V56 H50 M50 30 V90 M50 72 L82 46 M50 72 L82 90" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
   power: '<path d="M50 6 V50 M28 20 A38 38 0 1 0 72 20" stroke="currentColor" stroke-width="10" stroke-linecap="round" fill="none"/>',
 };
+Object.assign(ICONS, NEW_ICONS);   // v0.28.3: the redrawn symbols replace the first-draft ones
 
 const lum = hex => { const n = parseInt(String(hex).slice(1), 16); return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255); };
 export function chargeColor(crest) {   // v0.28: light fields get dark ink (gold and silver kept their old result)
