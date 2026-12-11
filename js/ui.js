@@ -193,6 +193,12 @@ export function startHud() {
   setupJoystick(); wireMusicPad(); Music.arm();
   refreshHud();
 }
+export function setSeaChip(z, note = '') {   // v0.28.4: where you are on the water, and how hard it bites
+  const el = $('hudSea'); if (!el) return;
+  if (!z) { el.hidden = true; return; }
+  el.hidden = false; el.dataset.level = z.level; $('seaName').textContent = z.name;
+  $('seaLevel').textContent = `${'●'.repeat(z.level)}${'○'.repeat(3 - z.level)} ${z.levelName}${note ? ' · ' + note : ''}`;
+}
 export function refreshHud() {
   const S = G.S; if (!S) return;
   $('hudCrest').innerHTML = crestSVG(S.crest, { size: 44 });
@@ -2389,7 +2395,7 @@ export function openDock(dock, api) {
     id: 'pier', label: 'Pier',
     render: () => `<p>${esc(G.D.boats.sailHint)}</p><ul class="list">
       <li class="row"><span class="grow"><b>Fish</b><small>${rod ? 'Cast from the pier. Keep pressing the action button.' : 'You need a fishing rod from Calderon\'s Fish Market.'}</small></span><button data-d="fish" ${rod ? '' : 'disabled'}>Fish</button></li>
-      ${[].concat(dock.ferry?.to || []).map(tid => { const dd = (G.D.world.docks || []).find(x => x.id === tid); return `<li class="row"><span class="grow"><b>Harbor ferry</b><small>To ${esc(dd?.name || 'the far pier')}. A flat ${G.ferryFare()} gold, no boat needed.</small></span><button data-d="ferry" data-to="${esc(tid)}" ${G.S.gold >= G.ferryFare() && !G.S.boat.using ? '' : 'disabled'}>Ride</button></li>`; }).join('')}
+      ${[].concat(dock.ferry?.to || []).map(tid => { const dd = (G.D.world.docks || []).find(x => x.id === tid); return `<li class="row"><span class="grow"><b>Harbor ferry</b><small>To ${esc(dd?.name || 'the far pier')}. A flat ${G.ferryFare()} gold, no boat needed.${(() => { const z = dd?.launch && G.seaZoneAt(dd.launch[0], dd.launch[1]); return z ? ` Waters there: ${esc(z.name)}, ${esc(z.levelName.toLowerCase())}.` : ''; })()}</small></span><button data-d="ferry" data-to="${esc(tid)}" ${G.S.gold >= G.ferryFare() && !G.S.boat.using ? '' : 'disabled'}>Ride</button></li>`; }).join('')}
       <li class="row"><span class="grow"><b>Sail</b><small>${esc(G.activeBoat().name)}: speed x${G.activeBoat().speed}${G.activeBoat().reduce ? `, soaks up ${Math.round(G.activeBoat().reduce * 100)}% of monster hits` : ''}</small></span><button data-d="sail" class="primary">Set sail</button></li></ul>
       <p class="note">Beware the sea: Foamies by day, a Sea Serpent after 6 pm, the Giant Kraken from 3 pm near the sunken ship. Past the old edge the far sea has more: sharks, rays, sawfish and worse. Mermaids are peaceful unless you strike them.</p>`,
     bind: body => body.onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; closeSheet(); if (b.dataset.d === 'fish') api.fish(); else if (b.dataset.d === 'ferry') api.ferry(dock, b.dataset.to); else api.sail(dock); },

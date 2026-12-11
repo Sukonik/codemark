@@ -128,6 +128,7 @@ function defaults() {
     dungeons: { cleared: {}, day: {}, entered: {} },   // v0.14.1: boss dungeons (cleared[bossId] = true, day[bossId] = day it fell)
     mana: D.magic?.mana?.max ?? 100,
     discovered: [],
+    seaLog: [],   // v0.28.4: sea zones you have sailed into
     controls: structuredClone(D.controls?.defaults ?? { keys: {}, slots: {} }),
     deeds: [],
     crestBox: { awards: [], legacyMarks: [] },
@@ -587,6 +588,11 @@ export function wheelSpells() {   // starred (quick-slot) spells first, then the
   const z = known.includes(S.magic.active) ? S.magic.active : known[0]; if (z && !out.includes(z)) out[out.length - 1] = z;
   return out;
 }
+export function seaZoneAt(tx, ty) {   // v0.28.4: data/seazones.json, first match wins
+  const z = (D.seazones?.zones || []).find(q => tx >= q.rect[0] && tx <= q.rect[2] && ty >= q.rect[1] && ty <= q.rect[3]);
+  return z ? { ...z, levelName: D.seazones.levels[z.level] || '' } : null;
+}
+export function seaVisit(id) { if (S.seaLog.includes(id)) return false; S.seaLog.push(id); const z = D.seazones.zones.find(q => q.id === id); logEvent(`Sailed into ${z?.name || id}`); return true; }
 export const spellSlots = () => S.magic.slots.map(id => (id && S.magic.known.includes(id) ? spell(id) : null));
 export function discover(id) {
   const pl = D.world.places?.find(p => p.id === id);

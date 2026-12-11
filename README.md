@@ -50,6 +50,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.28.4 Sea 2 UI and Home Menu** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.28.4/) · [guide](#sea-2-ui-and-home-menu-v0284)) 2026-12-11. Sea 2 UI and Home Menu (v0.28.4): a sea chip with named zones and danger, plus a cleaner Home Menu.
+
 **v0.28.3.2 Found Your House 2.0, Cleaner Symbols** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.28.3.2/) · [guide](#found-your-house-2-0-cleaner-symbols-v02832)) 2026-12-11. Found Your House (v0.28.3.2): symbol buttons are cleaner, with no emoji on top.
 
 **v0.28.3.1 Found Your House 2.0, Responsive Pass** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.28.3.1/) · [guide](#found-your-house-2-0-responsive-pass-v02831)) 2026-12-11. Found Your House (v0.28.3.1): a responsive pass with larger previews and better tap targets.
@@ -361,7 +363,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.28.3.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.28.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.28.4** Sea 2 UI and Home Menu | 2026-12-11 | Sea zones and sea chip, ferry details, Home Menu cleanup. | [Play](https://sukonik.github.io/codemark/versions/v0.28.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.28.4/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.28.3.2** Found Your House 2.0, Cleaner Symbols | 2026-12-11 | Creator: emoji badges removed. | [Play](https://sukonik.github.io/codemark/versions/v0.28.3.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.28.3.2/m/) | [source](https://github.com/Sukonik/codemark/commit/e2eb42c) |
 | **v0.28.3.1** Found Your House 2.0, Responsive Pass | 2026-12-11 | Creator responsive pass. | [Play](https://sukonik.github.io/codemark/versions/v0.28.3.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.28.3.1/m/) | [source](https://github.com/Sukonik/codemark/commit/4ce3586) |
 | **v0.28.3** Found Your House 2.0, Redrawn Symbols | 2026-12-11 | 45 redrawn crest symbols. | [Play](https://sukonik.github.io/codemark/versions/v0.28.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.28.3/m/) | [source](https://github.com/Sukonik/codemark/commit/3b41b46) |
@@ -1116,6 +1119,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Sea 2 UI and Home Menu (v0.28.4)
+
+Take a boat near Maravel to see the sea chip. Notes: docs/plans/v0.28.4-sea-ui-home-menu.md.
 
 ## Found Your House 2.0, Cleaner Symbols (v0.28.3.2)
 
@@ -1978,7 +1985,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.28.3.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.28.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
