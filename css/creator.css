@@ -47,19 +47,14 @@
   .fyh-grid{grid-template-columns:1fr}
   .fyh-previews{grid-template-columns:1fr 1fr;gap:8px}
   .fyh-panel{padding:8px}.fyh-panel h3{font-size:12px;margin-bottom:4px}
-  #crestPreview svg{width:84px}.fyh-house{font-size:13px}#charPreview{width:96px}
+  #crestPreview svg{width:min(112px,34vw)}.fyh-house{font-size:13px}#charPreview{width:min(128px,36vw);height:auto;aspect-ratio:1}
   .blazon{font-size:12px;margin:4px 0 0}
   .fyh-char{padding:2px}
   .row-btns .primary,.row-btns .ghost{flex:1}
 }
 
-.fyh-more{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.fyh-more .fyh-btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c9a24a;background:#14201a;color:#f1e3bd;cursor:pointer}
-.fyh-more .fyh-search{flex:1 1 140px;min-width:0;min-height:44px}
-.fyh-sections{display:grid;gap:10px;max-height:340px;overflow:auto;padding-right:4px}
-.fyh-sec h4{margin:0 0 4px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#c9a24a}
-.fyh-det{grid-column:1/-1}.fyh-det summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#c9a24a}
-.fyh-detbody{display:contents}
+.fyh-pill{min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:560px) and (max-width:820px){#crestPreview svg{width:150px}#charPreview{width:170px}}
 
 /* v0.28.2: everything in line, nothing folds away */
 .tiles{display:flex;flex-wrap:wrap;gap:6px}
