@@ -103,6 +103,139 @@
     "gold": 260
    },
    "rumor": "Past the Deep Rot, in the south-east corner, a purple box is said to sit where the spore air is thickest. Bring a mask."
+  },
+  {
+   "id": "sb_giri",
+   "place": "ti_giri",
+   "x": 465,
+   "y": 593,
+   "reward": {
+    "gold": 140,
+    "items": {
+     "black_pearl": 1
+    }
+   },
+   "rumor": "Aishath says Zahir hid a box of his best finds on Giri Rock, under the flat stone in the middle of the isle."
+  },
+  {
+   "id": "sb_nolhi",
+   "place": "ti_nolhi",
+   "x": 425,
+   "y": 629,
+   "reward": {
+    "gold": 120,
+    "items": {
+     "pearl": 2,
+     "sea_glass": 3
+    }
+   },
+   "rumor": "Somewhere on Nolhi Cay, on the sheltered side of a fallen mast, a second box is said to sit waiting for someone who read the page."
+  },
+  {
+   "id": "sb_kuda",
+   "place": "ti_kuda",
+   "x": 421,
+   "y": 585,
+   "reward": {
+    "gold": 60,
+    "items": {
+     "conch_shell": 2
+    }
+   },
+   "rumor": "Behind the palms on Kuda Cay, a purple box holds the shells Zahir counted first."
+  },
+  {
+   "id": "sb_thila",
+   "place": "ti_thila",
+   "x": 435,
+   "y": 573,
+   "reward": {
+    "gold": 80,
+    "items": {
+     "pearl": 1
+    }
+   },
+   "rumor": "On Thila Reef Cay, up from the dive edge, Zahir left a box for divers who say thank you."
+  },
+  {
+   "id": "sb_faru",
+   "place": "ti_faru",
+   "x": 453,
+   "y": 583,
+   "reward": {
+    "gold": 90,
+    "items": {
+     "sea_glass": 3
+    }
+   },
+   "rumor": "On the far side of Faru Ring's pool, a purple box sits where the sand is the softest."
+  },
+  {
+   "id": "sb_hithi",
+   "place": "ti_hithi",
+   "x": 473,
+   "y": 611,
+   "reward": {
+    "gold": 70,
+    "items": {
+     "pearl": 1,
+     "conch_shell": 1
+    }
+   },
+   "rumor": "Hithi Cay is quiet, so a purple box there is easy to miss. Look where the ripples end."
+  },
+  {
+   "id": "sb_muli",
+   "place": "ti_muli",
+   "x": 461,
+   "y": 627,
+   "reward": {
+    "gold": 100,
+    "items": {
+     "pearl": 2
+    }
+   },
+   "rumor": "Muli Shoal, south edge, where the turtles nap: Zahir tucked a box into the sand."
+  },
+  {
+   "id": "sb_sandy",
+   "place": "ti_sandy",
+   "x": 411,
+   "y": 643,
+   "reward": {
+    "gold": 60,
+    "items": {
+     "sea_glass": 2
+    }
+   },
+   "rumor": "Sandy Kuda is tiny, but a purple box is buried at the high-tide line."
+  },
+  {
+   "id": "sb_velaa",
+   "place": "ti_velaa",
+   "x": 435,
+   "y": 607,
+   "reward": {
+    "gold": 75,
+    "items": {
+     "conch_shell": 2,
+     "sea_glass": 1
+    }
+   },
+   "rumor": "Follow Velaa Spit to its tip and look back toward the lighthouse. A purple box is there."
+  },
+  {
+   "id": "sb_dhoni",
+   "place": "ti_dhoni",
+   "x": 417,
+   "y": 613,
+   "reward": {
+    "gold": 110,
+    "items": {
+     "black_pearl": 1
+    }
+   },
+   "rumor": "On Dhoni Cay, close to the boatyard, Ibrahim says there is a box he is not allowed to mention."
   }
  ],
  "weapons": [

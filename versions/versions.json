@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.29.2",
+   "name": "Isle by Isle: Logbook and Hidden Boxes",
+   "date": "2026-12-11",
+   "commit": "56b914c",
+   "summary": "Every small isle gets a story page of the Diver's Logbook and a hidden purple box.",
+   "highlights": [
+    "Ten Logbook pages tell Zahir the Counter's story",
+    "Read all ten for a black pearl and 150 gold",
+    "A hidden purple box on every small isle, with rumors at the inns"
+   ],
+   "screenshots": [
+    "logbook-page.jpg",
+    "hidden-box.jpg",
+    "logbook-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.29.1",
    "name": "Shortcut Cabinet and the Pearl Trade",
    "date": "2026-12-11",

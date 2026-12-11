@@ -84,8 +84,8 @@ assert.ok(G.playSong('harbor_skank')); assert.equal(G.songBuff('sailSpeed'), 10)
 const poor = G.finishDuet('quill', 2, 2, 12); assert.ok(poor.score < 0.7 && !poor.learned);
 
 // ---- secret treasure ----
-S = fresh(); const B = G.secretBoxes(); assert.ok(B.length >= 6 && B.length <= 12);
-const perPlace = {}; for (const b of B) { perPlace[b.place] = (perPlace[b.place] || 0) + 1; assert.ok('.j'.includes(W.rows[b.y][b.x]), b.id + ' on grass or jungle floor'); }
+S = fresh(); const B = G.secretBoxes(); assert.ok(B.length >= 6 && B.length <= 20);
+const perPlace = {}; for (const b of B) { perPlace[b.place] = (perPlace[b.place] || 0) + 1; assert.ok('.jn'.includes(W.rows[b.y][b.x]), b.id + ' on grass, jungle floor or beach sand'); }
 for (const n of Object.values(perPlace)) assert.ok(n >= 1 && n <= D.treasure.perRegionMax, 'one or two boxes per region');
 for (const b of B) { for (const c of W.chests) assert.ok(Math.hypot(b.x - c.x, b.y - c.y) >= 3, b.id + ' near ' + c.id); for (const n of D.npcs.npcs) assert.ok(Math.hypot(b.x - n.x, b.y - n.y) >= 3, b.id + ' near ' + n.id); for (const d of W.buildings) assert.ok(!(b.x >= d.x - 1 && b.x <= d.x + d.w && b.y >= d.y - 1 && b.y <= d.y + d.h), b.id + ' inside ' + d.id); }
 const wpns = D.treasure.weapons; assert.equal(wpns.length, 8); for (const w of wpns) { assert.equal(w.unique, true); assert.ok(G.weaponDef(w.id)); assert.ok(!G.weaponsOfTier('super').some(x => x.id === w.id), w.id + ' never drops from chests'); }

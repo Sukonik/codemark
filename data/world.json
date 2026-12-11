@@ -5327,6 +5327,118 @@
    "y": 612
   }
  ],
+ "notes": [
+  {
+   "id": "note_ti_kuda",
+   "place": "ti_kuda",
+   "x": 416,
+   "y": 584,
+   "title": "A page of the Diver's Logbook",
+   "lines": [
+    "Page 1. Kuda Cay. 212 shells counted on the east beach before breakfast. Nobody asked me to count them. That is how you know it matters.",
+    "I leave this page weighted with a conch so the wind cannot read it first."
+   ]
+  },
+  {
+   "id": "note_ti_thila",
+   "place": "ti_thila",
+   "x": 430,
+   "y": 572,
+   "title": "A page of the Diver's Logbook",
+   "lines": [
+    "Page 2. Thila Reef Cay. The water drops away here like a held breath. Dive in the morning, when the light comes down in ropes.",
+    "A pearl lives in about one oyster in a thousand. I am not good at odds. I am good at mornings."
+   ]
+  },
+  {
+   "id": "note_ti_faru",
+   "place": "ti_faru",
+   "x": 443,
+   "y": 580,
+   "title": "A page of the Diver's Logbook",
+   "lines": [
+    "Page 3. Faru Ring. A circle of sand with a pool in the middle, and the pool is deeper than the sea around it. I dropped a line and ran out of line.",
+    "Whatever is down there, it is polite about it."
+   ]
+  },
+  {
+   "id": "note_ti_giri",
+   "place": "ti_giri",
+   "x": 460,
+   "y": 592,
+   "title": "A page of the Diver's Logbook",
+   "lines": [
+    "Page 4. Giri Rock. Gulls own this place. I pay rent in crumbs. They accepted the first payment and raised the price.",
+    "I hid something under the flat stone in the middle of the isle. Not treasure. A box of my best finds. You may need to look twice."
+   ]
+  },
+  {
+   "id": "note_ti_hithi",
+   "place": "ti_hithi",
+   "x": 468,
+   "y": 610,
+   "title": "A page of the Diver's Logbook",
+   "lines": [
+    "Page 5. Hithi Cay. The quietest isle. I came here to think and found out I had nothing to think about, which was a relief.",
+    "The tide leaves long ripples in the sand, like a page the sea is still writing."
+   ]
+  },
+  {
+   "id": "note_ti_muli",
+   "place": "ti_muli",
+   "x": 456,
+   "y": 626,
+   "title": "A page of the Diver's Logbook",
+   "lines": [
+    "Page 6. Muli Shoal. Too shallow for a boat and too deep for a nap. Dive from the north edge and mind the turtles. They have the right of way.",
+    "Black pearls hide here, the kind that need a steady hand and a little experience."
+   ]
+  },
+  {
+   "id": "note_ti_nolhi",
+   "place": "ti_nolhi",
+   "x": 420,
+   "y": 628,
+   "title": "A page of the Diver's Logbook",
+   "lines": [
+    "Page 7. Nolhi Cay. Palms, a fallen dhoni mast and a note from a fisher I never met: 'Thank you for the fish.' I wrote back. I hope the sea delivers.",
+    "My second box is under the mast. Look on the sheltered side."
+   ]
+  },
+  {
+   "id": "note_ti_sandy",
+   "place": "ti_sandy",
+   "x": 406,
+   "y": 642,
+   "title": "A page of the Diver's Logbook",
+   "lines": [
+    "Page 8. Sandy Kuda. The smallest isle. It is mostly a sandbar with opinions. I stood on it at low tide and felt like a lighthouse with no light.",
+    "Come at dusk. The whole lagoon turns the colour of the inside of a shell."
+   ]
+  },
+  {
+   "id": "note_ti_velaa",
+   "place": "ti_velaa",
+   "x": 430,
+   "y": 606,
+   "title": "A page of the Diver's Logbook",
+   "lines": [
+    "Page 9. Velaa Spit. A finger of sand pointing at the lighthouse, as if to say: that one, ask that one. Hassan Didi has been keeping the lamp since before I was counting.",
+    "He keeps my tea warm and does not ask where I have been."
+   ]
+  },
+  {
+   "id": "note_ti_dhoni",
+   "place": "ti_dhoni",
+   "x": 412,
+   "y": 612,
+   "title": "A page of the Diver's Logbook",
+   "lines": [
+    "Page 10. Dhoni Cay. Home. Ibrahim built my boat here and charged me in stories. I am good for the money, he says, but not for the stories.",
+    "If you have read all ten pages, you have walked the whole lagoon. Take the pearl I left for whoever does. Tell Aishath that Zahir is well, and still counting."
+   ]
+  }
+ ],
  "caches": [
   {
    "id": "cache_tova",

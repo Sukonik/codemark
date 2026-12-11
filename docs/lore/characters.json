@@ -7267,6 +7267,21 @@
         "kingdom": "The Twelve Isles",
         "design_status": "draft",
         "proposed": true
+      },
+      {
+        "name": "Zahir the Counter",
+        "where": "The Twelve Isles",
+        "who": "Wandering shell counter and pearl diver, age 61. Only met through his logbook pages.",
+        "unique": "Counts everything and writes it down.",
+        "design": {
+          "appearance": "Weathered, barefoot, a satchel of shells.",
+          "signature": "logbook",
+          "hook": "Left ten pages across the isles."
+        },
+        "setting": "The Twelve Isles",
+        "kingdom": "The Twelve Isles",
+        "design_status": "draft",
+        "proposed": true
       }
     ]
   },

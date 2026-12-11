@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>CODEMARK</title>
+<link rel="icon" href="docs/brand/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/royal.css">
+<link rel="stylesheet" href="css/creator.css">
+<script>
+// Phones and tablets (touch as the main input) get the mobile entry (same game). Add ?desktop to stay here.
+if (matchMedia('(pointer: coarse)').matches && !/[?&]desktop\b/.test(location.search)) location.replace('m/' + location.search + location.hash);
+</script>
+</head>
+<body>
+<div id="game"></div>
+
+<!-- Title + crest creator -->
+<section id="title" class="screen">
+  <div class="title-card">
+    <div id="titleCrest" class="title-crest"></div>
+    <h1>CODEMARK</h1>
+    <p class="tag">Found a house. Earn your marks.</p>
+    <div id="titleButtons" class="stack-btns">
+      <p class="loading">Loading the vale…</p>
+    </div>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </div>
+</section>
+
+<section id="creator" class="screen" hidden>
+  <div class="fyh">
+    <nav class="fyh-top" aria-label="Versions"><a id="lnkLatest" class="fyh-pill" href="./">Play latest version</a><a id="lnkVersions" class="fyh-pill" href="versions/">See version history</a></nav>
+    <header class="fyh-head"><p class="fyh-eyebrow">CODEMARK · EDITION I</p><h2>Found Your House</h2><p class="fyh-sub">Your identity. Your character. Your legacy.</p></header>
+    <div class="fyh-grid">
+      <aside class="fyh-previews" aria-label="Previews">
+        <section class="fyh-panel" aria-labelledby="pvShield"><h3 id="pvShield">Shield Preview</h3><div id="crestPreview"></div><p id="crestHouse" class="fyh-house"></p><p id="crestBlazon" class="blazon"></p></section>
+        <section class="fyh-panel" aria-labelledby="pvChar"><h3 id="pvChar">Character Preview</h3><div class="fyh-char"><canvas id="charPreview" width="224" height="224" role="img" aria-label="Your character as they will look in the game"></canvas></div><p class="blazon" id="charCaption">In-game art</p></section>
+      </aside>
+      <form id="creatorForm" class="fyh-form" autocomplete="off">
+        <fieldset class="fyh-sec"><legend>01 · Identity</legend>
+          <div class="fyh-ident">
+            <label>House name <input id="fHouse" maxlength="18" required value="Saphir"></label>
+            <label>Your name <input id="fHero" maxlength="16" required value="Nate"></label>
+            <label>Earth city of origin <small>(optional, can be made up)</small> <input id="fOrigin" maxlength="40" placeholder="Somewhere on Earth" autocomplete="off"></label>
+          </div>
+        </fieldset>
+        <fieldset class="fyh-sec"><legend>02 · Shield</legend><div id="optShape" class="tiles"></div></fieldset>
+        <fieldset class="fyh-sec"><legend>03 · Field division</legend><div id="optDivision" class="tiles"></div></fieldset>
+        <fieldset class="fyh-sec"><legend>04 · House colours</legend>
+          <p class="fyh-label">First colour</p><div id="optC1" class="swatches"></div>
+          <p class="fyh-label">Second colour</p><div id="optC2" class="swatches"></div>
+        </fieldset>
+        <fieldset class="fyh-sec"><legend>05 · Symbols</legend>
+          <div id="optCat" class="chips" role="group" aria-label="Symbol categories"></div>
+          <input id="symSearch" class="fyh-search" type="search" placeholder="Search symbols" aria-label="Search symbols">
+          <div id="optCharge" class="charges"></div>
+          <p id="symCount" class="fyh-label"></p>
+        </fieldset>
+        <fieldset class="fyh-sec"><legend>06 · Design your character</legend>
+          <div id="optGender" class="chips" role="group" aria-label="Starting character"></div>
+          <div id="optLook"></div>
+          <p class="fyh-label">You can edit your appearance again after your first quest.</p>
+        </fieldset>
+        <div class="row-btns">
+          <button type="button" id="btnRandom" class="ghost">Surprise me</button>
+          <details class="fyh-exp"><summary>Export</summary><div class="chips" id="exportRow"><button type="button" data-x="svg">Crest SVG</button><button type="button" data-x="png">Crest PNG</button><button type="button" data-x="txt">Description</button><button type="button" data-x="json">Profile JSON</button></div></details>
+          <button type="submit" class="primary">Enter Emberwell</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- HUD -->
+<div id="hud" hidden>
+  <div class="hud-left">
+    <button id="hudCrest" class="hud-crest" aria-label="Open crest"></button>
+    <div class="hud-stats">
+      <div id="hudHouse" class="hud-house"></div>
+      <div class="bar"><i id="hpBar"></i><span id="hpText"></span></div>
+      <div id="hudGold" class="gold"></div>
+    </div>
+  </div>
+  <div id="quickIcons" class="quick-icons" role="group" aria-label="Quick access">
+    <button id="qiBag" class="icon-btn qi" data-qi="bag" aria-label="Backpack: items and gear" title="Backpack"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M9 6.500V5a3 3 0 0 1 6 0v1.500 M7 6.500h10a2.500 2.500 0 0 1 2.500 2.500v10.500a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V9A2.500 2.500 0 0 1 7 6.500z M4.500 12.500h15 M9 16.500h6v5H9z" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+    <button id="qiArms" class="icon-btn qi" data-qi="weapons" aria-label="Weapons" title="Weapons"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2.500l2.200 3.200V15h-4.400V5.700z M6.500 15h11 M12 15v4.500 M9.500 21.500h5" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 6v8" stroke="currentColor" stroke-width="1" opacity=".5"/></svg></button>
+    <button id="qiMagic" class="icon-btn qi" data-qi="magic" aria-label="Magic" title="Magic"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M13.200 7L17.800 1.200 16.600 8.600z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/><path d="M4.500 22.500c-.6-6 .8-11 5.200-14.200l-.7-4 3 2.200c1.800-.4 3.400.3 4.600 1.800l2.800 4.200c.9 1.300.5 2.600-.7 3.100-1.200.4-2.400 0-3.400-.6-.9 1.600-1 3.500-1 7.500z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/><path d="M9.200 10.500C7.500 13 6.800 16 7 19.500" fill="none" stroke="#0d1310" stroke-width="1.300" stroke-linecap="round"/><circle cx="14.800" cy="10.800" r="1.100" fill="#0d1310"/></svg></button>
+    <button id="btnMap" class="icon-btn qi" aria-label="Town map (G)" title="Town map (G)"><span class="emo" aria-hidden="true">🗺️</span></button>
+    <button id="btnQuestCompass" class="icon-btn qi" aria-label="Quest Compass" title="Quest Compass"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8l-2.4 5.6L8 16l2.4-5.6z" fill="currentColor"/></svg></button>
+    <button id="btnRide" class="icon-btn qi" aria-label="Your horse" title="Horse" hidden><span class="emo" aria-hidden="true">🐎</span></button>
+    <button id="btnDog" class="icon-btn qi" aria-label="Your dog" title="Dog" hidden><span class="emo" aria-hidden="true">🐕</span></button>
+    <button id="btnCat" class="icon-btn qi" aria-label="Your cat" title="Cat" hidden><span class="emo" aria-hidden="true">🐈</span></button>
+    <button id="btnEagle" class="icon-btn qi" aria-label="Your eagle" title="Eagle" hidden><span class="emo" aria-hidden="true">🦅</span></button>
+    <button id="btnVehicle" class="icon-btn qi" aria-label="Your vehicle" title="Vehicle" hidden><span class="emo" aria-hidden="true">🛞</span></button>
+  </div>
+  <div class="hud-right">
+    <div id="musicPad" class="music-pad" role="group" aria-label="Music and lamp">
+      <button id="mpPrev" class="mp-btn" aria-label="Previous track"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 5v14M19 5L9 12l10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <button id="mpPlay" class="mp-btn" aria-label="Pause or play music"></button>
+      <button id="mpNext" class="mp-btn" aria-label="Next track"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M18 5v14M5 5l10 7-10 7z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <button id="mpLamp" class="mp-btn" aria-label="Lumen's lamp on or off"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span id="mpName" class="mp-name"></span>
+    </div>
+    <div id="hudClock" class="clock"></div>
+    <div id="hudSea" class="hud-sea" hidden aria-live="polite"><b id="seaName"></b><span id="seaLevel"></span></div>
+    <button id="btnBoat" class="icon-btn" aria-label="Boat" hidden><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 15h18l-2.500 4.500h-13z M12 3v10 M12 4l6 8h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+    <button id="btnPhone" class="icon-btn" aria-label="Phone" hidden><svg viewBox="0 0 24 24" width="22" height="22"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.500 18.500h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button id="btnTerm" class="icon-btn" aria-label="Terminal" hidden><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="4.500" width="18" height="15" rx="2.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10l3 2.500L7 15M12.500 15H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="btnSave" class="icon-btn" aria-label="Save and Load"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 4h11l3 3v13H5z M8 4v5h7V4 M8 20v-6h8v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+    <button id="btnMenu" class="icon-btn" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="quickMenu" class="quick-menu" role="menu" aria-label="Quick menu" hidden></div>
+  <div id="compassRibbon" class="cr" hidden role="button" tabindex="0" aria-label="Compass. Open the Quest Compass"><div class="cr-strip" aria-hidden="true"><div class="cr-track"></div><i class="cr-mark"></i><b class="cr-tick"></b></div><div class="cr-line"><svg class="cr-arrow" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><path d="M16 2 27 27 16 20 5 27Z" fill="currentColor" stroke="#fff" stroke-width="1.7"/></svg><span class="cr-text"></span></div><div class="cr-title"></div><div class="cr-detail"></div></div>
+  <div id="questTrack" class="quest-track" hidden><button id="questCompassGuide" class="qc-hud-guide" type="button" aria-label="Open Quest Compass" hidden><svg class="qc-arrow" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M16 2 27 27 16 20 5 27Z" fill="currentColor" stroke="#fff" stroke-width="1.7"/></svg><span><strong></strong><small></small></span></button><div id="questTrackText" hidden></div></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="lumen" class="lumen" hidden><span class="orb"></span><p></p></div>
+  <div id="subs" class="subs" aria-live="polite"></div>
+  <div id="joy" class="joy"><div class="knob"></div></div>
+  <button id="btnCast" class="castbtn" hidden aria-label="Cast Flamewheel"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z" fill="currentColor"/></svg><span id="manaTxt"></span></button>
+  <button id="btnWeapon" class="weaponbtn" aria-label="Weapon wheel (Q)"><img id="weaponIcon" alt=""></button>
+  <div id="spellBar" class="spellbar" role="group" aria-label="Quick spells" hidden></div>
+  <button id="btnLocate" class="locatebtn" hidden aria-label="Locate (7). Hold for the Compass" title="Locate (7). Hold for the Compass"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.800 7 12 7 12z" fill="currentColor" stroke="#fff" stroke-width="1.400" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.600" fill="#0d1310"/></svg></button>
+  <button id="btnCombat" class="combatbtn" hidden aria-label="Combat: swing your weapon (hold to keep swinging)" title="Combat (X)"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.500l2.300 3.300v9.700H9.700V5.800z"/><path d="M6.500 15.500h11M12 15.500v4M10 21.500h4"/></g></svg></button>
+  <button id="btnAction" class="action" disabled><span class="lbl">Act</span></button>
+</div>
+
+<!-- Weapon wheel -->
+<div id="wheel" class="wheel" hidden role="dialog" aria-label="Weapon wheel"></div>
+
+<!-- Dialog -->
+<div id="dialog" class="dialog" hidden>
+  <div id="dlgName" class="dlg-name"></div>
+  <p id="dlgText"></p>
+  <div class="dlg-next">Tap to continue</div>
+</div>
+
+<!-- Sheet panels -->
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-card">
+    <header>
+      <div class="sheet-head"><h2 id="sheetTitle"></h2><span id="sheetSaved" class="saved-ago" hidden></span></div>
+      <button id="sheetSave" class="r-btn r-btn--secondary r-btn--sm" hidden>Save / Load</button>
+      <button id="sheetClose" class="icon-btn" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <nav id="sheetGroups" class="tabs groups" hidden></nav>
+    <nav id="sheetTabs" class="tabs"></nav>
+    <div id="sheetBody" class="sheet-body"></div>
+  </div>
+</div>
+
+<script src="js/zoomguard.js"></script>
+<script src="js/uiscale.js"></script>
+<script src="lib/phaser.min.js"></script>
+<script type="module" src="js/main.js"></script>
+<a href="../../" style="position:fixed;z-index:99;top:calc(6px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#0d1310e6;color:#e8c15a;border:1px solid #e8c15a66;border-radius:999px;padding:4px 12px;font:600 12px/1.4 system-ui,sans-serif;text-decoration:none;white-space:nowrap">Archived v0.29.2 · Play latest ▸</a>
+</body>
+</html>

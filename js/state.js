@@ -136,6 +136,7 @@ function defaults() {
     audio: normalizeAudio({}),
     respawn: null,
     secrets: { found: {} },
+    isleNotes: [],   // v0.29.2: ids of the Diver's Logbook pages you have read
     bards: { instrument: null, songs: [], buff: null, cool: {}, played: 0, best: {} },
     boat: { owned: ['rowboat'], using: null, pick: null, at: null },
     sea: { krakenSeen: 0, mermaidTalks: 0 },
@@ -537,6 +538,16 @@ export function fishOnce(rnd = Math.random) {
   addXp('fishing', got ? f.xp : 3);
   if (!got) return { ok: true, item: null, msg: 'Nothing bites.' };
   give(got, 1); return { ok: true, item: got, msg: `Caught: ${item(got).name}` };
+}
+// v0.29.2 Diver's Logbook: ten pages on the isles (world.notes). Reading all of them pays out once.
+export const notesList = () => D.world.notes || [];
+export function readNote(id) {
+  const n = notesList().find(x => x.id === id); if (!n) return null;
+  const first = !S.isleNotes.includes(id); if (first) { S.isleNotes.push(id); logEvent(`Read a page of the Diver's Logbook (${S.isleNotes.length} of ${notesList().length})`); }
+  const done = S.isleNotes.length >= notesList().length; let reward = null;
+  if (first && done) { give('black_pearl', 1); S.gold += 150; S.stats.earned += 150; reward = 'A black pearl and 150 gold'; logEvent('Finished the Diver\'s Logbook'); emit('gold'); }
+  emit('inv'); autosave();
+  return { note: n, first, count: S.isleNotes.length, total: notesList().length, reward };
 }
 // v0.29.1 Pearl diving: stand by the water at a dive spot of the Twelve Isles (data/items.json "diving"). A mask helps; nothing is required.
 export const diveSpot = () => !!(D.items.diving && D.items.diving.places.includes(placeNow()));
