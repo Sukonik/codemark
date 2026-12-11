@@ -4,7 +4,7 @@
    "version": "v0.28.4",
    "name": "Sea 2 UI and Home Menu",
    "date": "2026-12-11",
-   "commit": "pending",
+   "commit": "1dea2a5",
    "summary": "Sea zones with a danger chip while sailing, ferry rows that describe the far waters, and a cleaner Home Menu.",
    "highlights": [
     "Sea chip: zone name, danger and chill while sailing",
