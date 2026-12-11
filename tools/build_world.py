@@ -1216,6 +1216,7 @@ for _id, _nm, _cx, _cy2, _rx, _ry, _k in TI:
     elif _rx >= 5: _blob(_cx, _cy2, _rx - 2, _ry - 1.5, ".", ph=_cx * 0.21)
 crect(380, 599, 384, 600, "=")                                   # Bodu Cay Pier (ferry from Maravel's east pier)
 crect(355, 599, 362, 600, "=")                                   # Maravel East Pier
+TI_CHESTS = [{"id": "ch_" + _id, "x": _cx + (5 if _id == "ti_faru" else 0), "y": _cy2} for (_id, _nm, _cx, _cy2, _rx, _ry, _k) in TI if _id not in ("ti_bodu", "ti_raa")]
 TI_BUILDINGS = [
     {"id": "ti_pearl_hut", "name": "The Pearl Diver's Hut", "kind": "shop", "look": "stilt", "x": 390, "y": 594, "w": 5, "h": 3, "roof": "#c8a050", "door": [392, 597],
      "keeper": "Aishath Naseem", "lines": ["A little hut on stilts with a drying rack of nets and a bowl of seawater in the doorway. Pearls the size of peas sit in the bowl, each one on a square of blue cloth.", "Aishath Naseem has dived this lagoon since she was nine. She will not tell you where the good oysters are, but she will tell you where they are not."]},
@@ -1340,6 +1341,7 @@ world = {
         *SEA_CHESTS,
         *FAR_CHESTS,
         *GLOOM_CHESTS,
+        *TI_CHESTS,   # v0.29.2: one on each of the ten smaller isles
     ],
     "caches": [   # romance quest search spots; each is far from doors, people, plots and chests (tools/test_spacing.mjs checks it)
         {"id": "cache_tova", "name": "Mine rubble", "x": 102, "y": 72},

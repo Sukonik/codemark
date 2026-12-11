@@ -29,3 +29,17 @@ for (const id of ['ti_pearl_hut', 'ti_reef_cafe']) { const s = D.biz.shops[id]; 
 assert.equal(G.seaZoneAt(420, 600).id, 'sz_lagoon'); assert.equal(G.seaZoneAt(374, 560).id, 'sz_outer_reef');
 assert.ok(W.spawns.some(s => s.enemy === 'harmony_dugong' && s.rect[0] >= 380), 'lagoon wildlife');
 console.log('twelve isles ok');
+
+// ---- v0.29.1 diving and v0.29.2 isle chests ----
+{
+  const { default: assertM } = await import('node:assert/strict');
+  const W2 = JSON.parse((await import('node:fs')).readFileSync(new URL('../data/world.json', import.meta.url)));
+  const items = JSON.parse((await import('node:fs')).readFileSync(new URL('../data/items.json', import.meta.url)));
+  const d = items.diving; assertM.ok(d && d.places.length >= 3, 'diving data');
+  for (const c of d.catch) assertM.ok(items.items.find(i => i.id === c.item), 'dive item ' + c.item);
+  assertM.ok(items.items.find(i => i.id === d.gear), 'dive gear');
+  for (const id of d.places) assertM.ok(W2.places.find(p => p.id === id), 'dive place ' + id);
+  const ch = W2.chests.filter(c => c.id.startsWith('ch_ti_')); assertM.equal(ch.length, 10, 'ten isle chests');
+  for (const c of ch) { const t = W2.rows[c.y][c.x]; assertM.ok('n.'.includes(t), `${c.id} on land, got ${t}`); }
+  console.log('diving and chests ok');
+}

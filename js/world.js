@@ -927,6 +927,11 @@ export class WorldScene extends Phaser.Scene {
       const cx = Math.floor(px / T), cy = Math.floor(py / T);
       for (let y = cy - 1; y <= cy + 1 && !best; y++) for (let x = cx - 1; x <= cx + 1; x++) if (G.tileAt(x, y) === '~') { best = { kind: 'oasis', label: G.S.reach.water >= G.waterCap() ? 'Water' : 'Drink', d: 0 }; break; }
     }
+    if (!best && !this.sailing && G.diveSpot()) {   // v0.29.1 pearl diving: stand next to the water at a dive spot
+      const cx = Math.floor(px / T), cy = Math.floor(py / T);
+      for (let y = cy - 1; y <= cy + 1 && !best; y++) for (let x = cx - 1; x <= cx + 1; x++) if (G.tileAt(x, y) === '~') { best = { kind: 'dive', label: 'Dive', d: 0 }; break; }
+      if (best) this.tip('dive', 'Dive for pearls here. A diver\'s mask from the Pearl Diver\'s Hut on Bodu Cay helps. Aishath buys what you find.');
+    }
     if (!best && G.S.inv[G.D.items.fishing.rod] > 0) {   // fishing: stand next to open water with a rod
       const cx = Math.floor(px / T), cy = Math.floor(py / T);
       for (let y = cy - 1; y <= cy + 1 && !best; y++) for (let x = cx - 1; x <= cx + 1; x++) if (G.tileAt(x, y) === '~') { best = { kind: 'water', label: 'Fish', d: 0 }; break; }
@@ -959,6 +964,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'sign') { const L = G.plotSign(t.ref); return dialog([['Signpost', L[0]], ['', L.slice(1).join(' ')]]); }
     if (t.kind === 'oasis') { if (G.reachDrink()) { toast(G.S.inv.waterskin > 0 ? 'You fill your waterskin from the oasis.' : 'You drink your fill. A Waterskin would let you carry more.', 'good'); refreshHud(); } else toast('You are already full of water.'); return; }
     if (t.kind === 'water') return this.fish();
+    if (t.kind === 'dive') return this.dive();
     if (t.kind === 'dock') return UI.handlers.onDock && UI.handlers.onDock(t.ref);
     if (t.kind === 'land') return this.land();
     if (t.kind === 'secret') return this.openSecretBox(t.ref);
@@ -1001,6 +1007,14 @@ export class WorldScene extends Phaser.Scene {
     refreshHud();
   }
 
+  dive() {
+    this.cooldown = G.D.items.diving.gapMs;
+    const S = G.S;
+    this.tweens.add({ targets: this.player, y: this.player.y + 5, duration: 220, yoyo: true });
+    const r = G.diveOnce();
+    this.float(S.pos.x, S.pos.y - 44, r.item ? `+1 ${G.item(r.item).name}` : r.msg, r.item ? (r.item === 'pearl' || r.item === 'black_pearl' ? '#f4f0e8' : '#9fd8ee') : '#ccc');
+    refreshHud();
+  }
   fish() {
     this.cooldown = G.D.items.fishing.gapMs;
     const S = G.S;

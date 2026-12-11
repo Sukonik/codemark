@@ -158,6 +158,8 @@ export function startHud() {
   document.body.classList.toggle('touch', touch);
   if (!$('keyhint')) {
     const k = document.createElement('div'); k.id = 'keyhint'; k.className = 'keyhint';
+    k.innerHTML = '<button type="button" class="cab-tab" data-cab="toggle" aria-expanded="true"><span class="cab-ico" aria-hidden="true">&#9000;</span><span class="cab-lbl">Shortcuts</span></button><span class="cab-body" id="cabBody"></span><button type="button" class="cab-x" data-cab="min" aria-label="Minimize shortcuts">&minus;</button><button type="button" class="cab-x" data-cab="closed" aria-label="Close shortcuts (reopen in System, Settings)">&times;</button>';
+    k.onclick = e => { const b = e.target.closest('[data-cab]'); if (!b) return; const v = b.dataset.cab; G.setCabinet(v === 'toggle' ? (G.cabinetMode() === 'open' ? 'min' : 'open') : v); refreshHint(); };
     $('hud').appendChild(k);
   }
   refreshHint();
@@ -806,7 +808,13 @@ export function openInvest(id) {
   }]);
 }
 
-export function refreshHint() { const k = $('keyhint'); if (k && G.S) k.textContent = C.hintText(); }
+export function refreshHint() {
+  const k = $('keyhint'); if (!k || !G.S) return;
+  const m = G.cabinetMode(); k.dataset.cab = m; k.hidden = m === 'closed';
+  const body = $('cabBody'); if (body) body.textContent = C.hintText();
+  const t = k.querySelector('.cab-tab'); if (t) t.setAttribute('aria-expanded', String(m === 'open'));
+}
+G.on(t => { if (t === 'prefs' || t === 'load') refreshHint(); });
 
 // Eat the first food in the bag (shared by the Bag button and the hotkey).
 export function eatItem(id) {
@@ -2172,6 +2180,8 @@ function renderSettings() {
     <li class="row"><span class="grow"><b>Locate offer after talks</b><small>Off by default. After you talk to a quest giver or a hostage, a yes or no offers to locate where to go next.</small></span><label class="switch"><input type="checkbox" data-pref="locateDialog" ${p.locateDialog ? 'checked' : ''}> ${p.locateDialog ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Numbered quest list</b><small>Off by default. The quest card on screen lists every active quest as 1, 2, 3 with its name and a pin to locate it.</small></span><label class="switch"><input type="checkbox" data-pref="questList" ${p.questList ? 'checked' : ''}> ${p.questList ? 'On' : 'Off'}</label></li>
     </ul>
+    <h3 class="section">Shortcut Cabinet</h3><ul class="list">
+    <li class="row"><span class="grow"><b>Shortcut Cabinet</b><small>The key list at the bottom of the screen (desktop). Open shows every key, Minimize keeps a small tab you can tap to pull it open like a drawer, Close hides it until you come back here.</small></span><span class="btns">${[['open','Open'],['min','Minimize'],['closed','Close']].map(([v,l]) => `<button data-cabset="${v}" class="${G.cabinetMode() === v ? 'primary' : 'ghost'}" aria-pressed="${G.cabinetMode() === v}">${l}</button>`).join('')}</span></li></ul>
     <h3 class="section">Screen</h3><ul class="list">
     <li class="row"><span class="grow"><b>Match screen resolution</b><small>On by default. Draws the game at your screen's real sharpness and re-matches when the screen changes, like when you mirror with AirPlay or cast. Off draws at standard sharpness.</small></span><label class="switch"><input type="checkbox" data-pref="matchScreen" ${p.matchScreen !== false ? 'checked' : ''}> ${p.matchScreen !== false ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Fit screen now</b><small>${screenStatus()}</small></span><button data-scr="fit">Fit</button></li>
@@ -2210,7 +2220,7 @@ function fsNote() {
 }
 function bindSettings(body) {
   body.onchange = e => { const k = e.target.dataset.pref; if (!k) return; G.setPref(k, e.target.checked); V.refit(); renderSheet(); refreshHud(); refreshQuest(); };
-  body.onclick = e => { if (e.target.closest('[data-subreset]')) { G.resetSubs(); toast('Text style reset', 'good'); return renderSheet(); } const sb = e.target.closest('[data-subk]'); if (sb) { if (G.setSub(sb.dataset.subk, sb.dataset.subv)) renderSheet(); return; } const b = e.target.closest('[data-scr]'); if (!b) return; if (b.dataset.scr === 'fit') { V.refit(); renderSheet(); } else V.toggleFullscreen().then(() => setTimeout(renderSheet, 300)); };
+  body.onclick = e => { const cb = e.target.closest('[data-cabset]'); if (cb) { G.setCabinet(cb.dataset.cabset); refreshHint(); return renderSheet(); } if (e.target.closest('[data-subreset]')) { G.resetSubs(); toast('Text style reset', 'good'); return renderSheet(); } const sb = e.target.closest('[data-subk]'); if (sb) { if (G.setSub(sb.dataset.subk, sb.dataset.subv)) renderSheet(); return; } const b = e.target.closest('[data-scr]'); if (!b) return; if (b.dataset.scr === 'fit') { V.refit(); renderSheet(); } else V.toggleFullscreen().then(() => setTimeout(renderSheet, 300)); };
 }
 
 // ---------- v0.10: Music page, rumors, the pier, bards and the duet ----------

@@ -21,12 +21,16 @@ for it in [{"id": "pearl", "name": "Lagoon pearl", "value": 55, "color": "#f0ece
            {"id": "conch_shell", "name": "Conch shell", "value": 14, "color": "#e8b890", "blurb": "Hold it to your ear and the sea says something polite.", "icon": "pile", "cat": "material"},
            {"id": "mas_huni", "name": "Mas huni", "value": 12, "color": "#e0a85a", "use": {"heal": 24, "label": "Eat"}, "blurb": "Smoked tuna, coconut, onion and chili with flatbread. Breakfast, lunch and the cure for most things.", "icon": "fish", "cat": "food"}]:
     upsert(I, it)
+upsert(I, {"id": "dive_mask", "name": "Diver's mask", "value": 40, "color": "#6ab8c8", "blurb": "Glass, rubber and a strap that has seen things. Helps you find pearls.", "icon": "gem", "cat": "tool"})
+upsert(I, {"id": "sea_glass", "name": "Sea glass", "value": 8, "color": "#8fd8c0", "blurb": "A bit of old bottle the sea has been polishing for years.", "icon": "gem", "cat": "treasure"})
+ij["diving"] = {"gear": "dive_mask", "gearBonus": 0.15, "xp": 12, "chance": 0.5, "gapMs": 1600, "places": ["ti_thila", "ti_faru", "ti_muli"],
+  "catch": [{"item": "conch_shell", "w": 40}, {"item": "sea_glass", "w": 22}, {"item": "pearl", "w": 26}, {"item": "black_pearl", "w": 7, "minLevel": 4}]}
 save("data/items.json", ij)
 # ---------- shops ----------
 bj = load("data/businesses.json"); SH = bj["shops"]
 SH["ti_pearl_hut"] = {"keeper": "Aishath Naseem", "greeting": "Pearls in the bowl, shells on the rack. Bring me what the lagoon gives you and I will tell you what it is worth.", "proposed": True,
-  "buys": ["pearl", "black_pearl", "conch_shell", "coconut", "mackerel", "snapper", "sea_salt"],
-  "sells": [{"id": "buy_conch", "name": "Conch shell", "price": 20, "give": {"conch_shell": 1}}, {"id": "buy_salt", "name": "Sea salt", "price": 9, "give": {"sea_salt": 1}}]}
+  "buys": ["pearl", "black_pearl", "conch_shell", "sea_glass", "coconut", "mackerel", "snapper", "sea_salt"],
+  "sells": [{"id": "buy_dive_mask", "name": "Diver's mask", "price": 60, "give": {"dive_mask": 1}}, {"id": "buy_conch", "name": "Conch shell", "price": 20, "give": {"conch_shell": 1}}, {"id": "buy_salt", "name": "Sea salt", "price": 9, "give": {"sea_salt": 1}}]}
 SH["ti_reef_cafe"] = {"keeper": "Mariyam Shifa", "greeting": "Tuna, coconut and flatbread. If you wanted something else, the boats were not cooperating.", "proposed": True,
   "buys": ["mas_huni", "mackerel", "snapper", "coconut", "rice", "black_tea", "bread"],
   "sells": [{"id": "buy_mas_huni", "name": "Mas huni", "price": 14, "give": {"mas_huni": 1}}, {"id": "buy_coconut", "name": "Fresh coconut", "price": 5, "give": {"coconut": 1}}, {"id": "buy_black_tea", "name": "Island black tea", "price": 8, "give": {"black_tea": 1}}],

@@ -50,6 +50,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.29.1 Shortcut Cabinet and the Pearl Trade** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.29.1/) · [guide](#shortcut-cabinet-and-the-pearl-trade-v0291)) 2026-12-11. v0.29.1: Shortcut Cabinet drawer, pearl diving and island chests.
+
 **v0.29 Ocean 2: The Twelve Isles** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.29/) · [guide](#ocean-2-the-twelve-isles-v029)) 2026-12-11. Ocean 2 (v0.29): the Twelve Isles, a ring of small isles east of Maravel, with a ferry, a village and a lagoon.
 
 **v0.28.5 Island Land Mobs** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.28.5/) · [guide](#island-land-mobs-v0285)) 2026-12-11. Island Land Mobs (v0.28.5): Coco Crab, Eclipse Fox Bat, Mirage Heron and Cinder Skink now live on Maravel's island.
@@ -367,7 +369,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.29) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.29.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.29.1** Shortcut Cabinet and the Pearl Trade | 2026-12-11 | Shortcut Cabinet, pearl diving, isle chests, ghost circle fix. | [Play](https://sukonik.github.io/codemark/versions/v0.29.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.29.1/m/) | [source](https://github.com/Sukonik/codemark/commit/f0f4dab) |
 | **v0.29** Ocean 2: The Twelve Isles | 2026-12-11 | The Twelve Isles: ring of isles, ferry, Bodu Cay village, lagoon. | [Play](https://sukonik.github.io/codemark/versions/v0.29/) | [Phone](https://sukonik.github.io/codemark/versions/v0.29/m/) | [source](https://github.com/Sukonik/codemark/commit/2154bf9) |
 | **v0.28.5** Island Land Mobs | 2026-12-11 | Four island land mobs with day and night habits. | [Play](https://sukonik.github.io/codemark/versions/v0.28.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.28.5/m/) | [source](https://github.com/Sukonik/codemark/commit/eaa61ac) |
 | **v0.28.4** Sea 2 UI and Home Menu | 2026-12-11 | Sea zones and sea chip, ferry details, Home Menu cleanup. | [Play](https://sukonik.github.io/codemark/versions/v0.28.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.28.4/m/) | [source](https://github.com/Sukonik/codemark/commit/1dea2a5) |
@@ -1125,6 +1128,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Shortcut Cabinet and the Pearl Trade (v0.29.1)
+
+Minimize or close the key list from its buttons or Menu > System > Settings. Dive at Thila Reef Cay, Faru Ring or Muli Shoal. Notes: docs/plans/v0.29.1-cabinet-and-pearls.md.
 
 ## Ocean 2: The Twelve Isles (v0.29)
 
@@ -1999,7 +2006,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.29). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.29.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

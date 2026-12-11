@@ -3549,12 +3549,21 @@
     "pearl",
     "black_pearl",
     "conch_shell",
+    "sea_glass",
     "coconut",
     "mackerel",
     "snapper",
     "sea_salt"
    ],
    "sells": [
+    {
+     "id": "buy_dive_mask",
+     "name": "Diver's mask",
+     "price": 60,
+     "give": {
+      "dive_mask": 1
+     }
+    },
     {
      "id": "buy_conch",
      "name": "Conch shell",
