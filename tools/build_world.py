@@ -1198,6 +1198,40 @@ MV_PADS = [(294, 602, 5, 4), (294, 608, 5, 4), (296, 640, 5, 4), (299, 645, 5, 4
 for _px, _py, _pw, _ph in MV_PADS:
     _py += _D
     crect(_px - 1, _py - 1, _px + _pw, _py + _ph + 1, "n")
+
+# ---- v0.29 TWELVE ISLES (DRAFT, Maldives inspired): the map grows 110 more columns east. A ring of twelve small isles round a calm lagoon, a ferry from Maravel's east pier, and a small hub village on Bodu Cay. ----
+EXT7 = 110
+for _yy, _row in enumerate(g):
+    _row.extend(("~" if 550 <= _yy < 649 else "H") * EXT7)
+for _r in north: _r.extend("T" * EXT7)
+W += EXT7
+TI = [   # id, name, cx, cy, rx, ry, kind
+    ("ti_bodu", "Bodu Cay", 396, 600, 12, 9, "hub"), ("ti_kuda", "Kuda Cay", 418, 584, 5, 4, "cay"), ("ti_thila", "Thila Reef Cay", 432, 572, 5, 4, "cay"),
+    ("ti_faru", "Faru Ring", 448, 580, 7, 5, "ring"), ("ti_giri", "Giri Rock", 462, 592, 5, 5, "cay"), ("ti_hithi", "Hithi Cay", 470, 610, 5, 4, "cay"),
+    ("ti_muli", "Muli Shoal", 458, 626, 6, 4, "cay"), ("ti_raa", "Raa Lantern", 440, 636, 6, 5, "lantern"), ("ti_nolhi", "Nolhi Cay", 422, 628, 5, 4, "cay"),
+    ("ti_sandy", "Sandy Kuda", 408, 642, 4, 3, "cay"), ("ti_velaa", "Velaa Spit", 432, 606, 4, 3, "cay"), ("ti_dhoni", "Dhoni Cay", 414, 612, 5, 4, "cay")]
+for _id, _nm, _cx, _cy2, _rx, _ry, _k in TI:
+    _blob(_cx, _cy2, _rx, _ry, "n", ph=_cx * 0.37)
+    if _k == "ring": _blob(_cx, _cy2, _rx - 3, _ry - 2, "~", ph=1.3)
+    elif _rx >= 5: _blob(_cx, _cy2, _rx - 2, _ry - 1.5, ".", ph=_cx * 0.21)
+crect(380, 599, 384, 600, "=")                                   # Bodu Cay Pier (ferry from Maravel's east pier)
+crect(355, 599, 362, 600, "=")                                   # Maravel East Pier
+TI_BUILDINGS = [
+    {"id": "ti_pearl_hut", "name": "The Pearl Diver's Hut", "kind": "shop", "look": "stilt", "x": 390, "y": 594, "w": 5, "h": 3, "roof": "#c8a050", "door": [392, 597],
+     "keeper": "Aishath Naseem", "lines": ["A little hut on stilts with a drying rack of nets and a bowl of seawater in the doorway. Pearls the size of peas sit in the bowl, each one on a square of blue cloth.", "Aishath Naseem has dived this lagoon since she was nine. She will not tell you where the good oysters are, but she will tell you where they are not."]},
+    {"id": "ti_boatyard", "name": "The Dhoni Boatyard", "kind": "hall", "look": "boathouse", "x": 398, "y": 594, "w": 7, "h": 4, "roof": "#8a5a3a", "door": [401, 598],
+     "keeper": "Ibrahim Rasheed", "lines": ["A long shed open to the water, with a half-built dhoni on the slip and ropes coiled like sleeping snakes. The hull planks are bent by steam and patience.", "Ibrahim Rasheed builds boats the old way, with coconut rope and no nails. He says nails are for people who do not trust the sea. He is not wrong."]},
+    {"id": "ti_reef_cafe", "name": "The Reef Cafe", "kind": "shop", "look": "quayhouse", "x": 390, "y": 603, "w": 7, "h": 4, "roof": "#2a8a9a", "door": [393, 607],
+     "keeper": "Mariyam Shifa", "lines": ["Tables on a deck over the lagoon, with a fish drying line and a chalkboard that only says: tuna. Everything else is a surprise.", "Mariyam Shifa serves what the boats bring in. The breakfast is a tuna and coconut mash with flatbread. Do not ask what it is called. Ask for more."]},
+    {"id": "ti_raa_light", "name": "The Raa Lantern", "kind": "hall", "look": "tower", "x": 438, "y": 631, "w": 4, "h": 4, "roof": "#f0ece0", "door": [440, 635],
+     "keeper": "Hassan Didi", "lines": ["A white tower on a spit of sand, with a red lamp room and a ladder that goes up and up. At night the beam sweeps the whole lagoon.", "Hassan Didi has kept the lamp lit for thirty years. He says the lagoon is calm because the lamp is always on. He knows that is not how it works. He keeps it lit anyway."]},
+]
+for b in TI_BUILDINGS:
+    crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, "%")
+    crect(b["door"][0], b["door"][1], b["door"][0], b["door"][1], ":")
+buildings += TI_BUILDINGS
+crect(392, 597, 392, 602, ":"); crect(392, 602, 401, 602, ":"); crect(385, 599, 401, 599, ":"); crect(401, 598, 401, 599, ":")   # little paths between the hut, cafe, boatyard and pier
+TI_LAMPS = [[386, 599], [392, 600], [400, 599], [440, 636]]
 for _x, _y in [(155, 616), (158, 620), (156, 626), (161, 632), (166, 628), (170, 618), (174, 634), (180, 628), (200, 630), (205, 618), (208, 634), (213, 626), (216, 618), (212, 636), (166, 612), (246, 636), (240, 632)]:
     g[_y][_x] = "Q"                                                  # v0.25.5: gem seams in the deep rock (Q: a rock on basalt)
 HD_BUILDINGS = [
@@ -1324,6 +1358,7 @@ world = {
         {"id": "barren_reach", "name": "The Barren Reach", "rect": BR, "wildRects": [[146, 476, 256, 506]]},
         {"id": "yuhold", "name": "Yuhold", "rect": YH},
         {"id": "maravel", "name": "Maravel", "rect": [286, 568, 354, 642]},   # v0.27.4
+        *[{"id": _id, "name": _nm, "rect": [_cx - _rx - 2, _cy2 - _ry - 2, _cx + _rx + 2, _cy2 + _ry + 2]} for (_id, _nm, _cx, _cy2, _rx, _ry, _k) in TI],   # v0.29: the Twelve Isles
         {"id": "hammerdeep", "name": "Hammerdeep", "rect": HD},
         {"id": "hawkfall", "name": "Hawkfall", "rect": HF},
         {"id": "foxhollow", "name": "Foxhollow", "rect": FH},             # before dustwind_plain               # before sunscar_ridge: placeOfTile returns the first match
@@ -1364,6 +1399,8 @@ world = {
         {"id": "yh_harbor_pier", "name": "Yuhold Harbor Pier", "rect": [246, 563, 253, 565], "launch": [254, 564], "ferry": {"to": "yh_gate_pier"}},   # v0.27.3
         {"id": "yh_gate_pier", "name": "The Gate Pier", "rect": [252, 634, 254, 638], "launch": [256, 636], "ferry": {"to": ["yh_harbor_pier", "mv_landing"]}},
         {"id": "mv_landing", "name": "Maravel Landing", "rect": [287, 599, 296, 600], "launch": [286, 599], "ferry": {"to": ["yh_gate_pier"]}},   # v0.27.4
+        {"id": "mv_east_pier", "name": "Maravel East Pier", "rect": [355, 599, 362, 600], "launch": [363, 599], "ferry": {"to": ["ti_pier"]}},   # v0.29
+        {"id": "ti_pier", "name": "Bodu Cay Pier", "rect": [380, 599, 384, 600], "launch": [379, 599], "ferry": {"to": ["mv_east_pier"]}},   # v0.29: the Twelve Isles
         {"id": "mv_fishers_dock", "name": "Fishers' Dock", "rect": [321, 631, 322, 640], "launch": [321, 641]},
     ],
     "sea": {
@@ -1371,7 +1408,7 @@ world = {
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *YH_PIER_LAMPS, *MV_LAMPS, *HD_LAMPS],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *YH_PIER_LAMPS, *MV_LAMPS, *HD_LAMPS, *TI_LAMPS],
     "fauna": FAUNA + OR_FAUNA + LY_FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 55, 31], "max": 7},
@@ -1403,6 +1440,8 @@ world = {
         {"enemy": "phantom_jelly", "rect": [262, 553, 284, 646], "max": 2, "sea": True},   # v0.27.4: the strait to Maravel
         {"enemy": "bolt_triggerfish", "rect": [262, 580, 284, 646], "max": 2, "sea": True},
         {"enemy": "harmony_dugong", "rect": [262, 590, 290, 646], "max": 1, "sea": True},
+        {"enemy": "harmony_dugong", "rect": [396, 578, 410, 588], "max": 2, "sea": True}, {"enemy": "phantom_jelly", "rect": [396, 614, 410, 624], "max": 2, "sea": True},   # v0.29: the calm lagoon
+        {"enemy": "topaz_octopus", "rect": [386, 556, 400, 566], "max": 2, "sea": True}, {"enemy": "vortex_barracuda", "rect": [386, 636, 400, 646], "max": 2, "sea": True}, {"enemy": "aegis_sea_turtle", "rect": [462, 576, 467, 581], "max": 2, "sea": True},   # v0.29: the outer reef
         {"enemy": "rift_hammerhead", "rect": [262, 552, 369, 566], "max": 2, "sea": True},   # v0.27.5: deep water around Maravel
         {"enemy": "vortex_barracuda", "rect": [262, 552, 369, 566], "max": 3, "sea": True},
         {"enemy": "cold_manta", "rect": [355, 568, 368, 646], "max": 2, "sea": True},

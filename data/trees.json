@@ -1219,7 +1219,19 @@
     "cayo_perla",
     "isla_ron",
     "roca_negra",
-    "maravel"
+    "maravel",
+    "ti_bodu",
+    "ti_kuda",
+    "ti_thila",
+    "ti_faru",
+    "ti_giri",
+    "ti_hithi",
+    "ti_muli",
+    "ti_raa",
+    "ti_nolhi",
+    "ti_sandy",
+    "ti_velaa",
+    "ti_dhoni"
    ],
    "mix": {
     "coconut_palm": 4,
@@ -1358,6 +1370,126 @@
     "banana_plant": 1,
     "beach_almond": 2,
     "mango_tree": 1
+   }
+  },
+  {
+   "place": "ti_bodu",
+   "on": "n",
+   "n": 14,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_kuda",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_thila",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_faru",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_giri",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_hithi",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_muli",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_raa",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_nolhi",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_sandy",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_velaa",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_dhoni",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
    }
   }
  ]

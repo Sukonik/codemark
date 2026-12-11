@@ -8421,6 +8421,90 @@
     "bread"
    ],
    "tags": "original fantasy RPG Maravel character"
+  },
+  {
+   "id": "aishath_naseem",
+   "name": "Aishath Naseem",
+   "x": 388,
+   "y": 597,
+   "cloak": "#2a8a9a",
+   "skin": "#8a5a38",
+   "role": "Pearl diver",
+   "where": "The Twelve Isles",
+   "lines": [
+    "Aishath Naseem. I dive for pearls. I have never found two alike and I have stopped expecting to.",
+    "The trick is the breath. You do not hold it. You lend it to the sea and the sea gives it back, a little sooner than you would like.",
+    "Bring me pearls and shells. The lagoon only gives to people who say thank you, and I keep the receipts."
+   ],
+   "proposed": true,
+   "bio": "Pearl diver, from Bodu Cay. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Twelve Isles character"
+  },
+  {
+   "id": "ibrahim_rasheed",
+   "name": "Ibrahim Rasheed",
+   "x": 405,
+   "y": 599,
+   "cloak": "#8a5a3a",
+   "skin": "#7a4a2e",
+   "role": "Dhoni boatbuilder",
+   "where": "The Twelve Isles",
+   "lines": [
+    "Ibrahim Rasheed. I build dhonis. No nails, only coconut rope and patience. The patience is the part people keep forgetting to bring.",
+    "A boat is a promise to the sea that you will be back. I make the promise strong.",
+    "The hull is the easy bit. The sail is where the arguing starts."
+   ],
+   "proposed": true,
+   "bio": "Dhoni boatbuilder, from Bodu Cay. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Twelve Isles character"
+  },
+  {
+   "id": "mariyam_shifa",
+   "name": "Mariyam Shifa",
+   "x": 397,
+   "y": 607,
+   "cloak": "#2a8a9a",
+   "skin": "#7a4a2e",
+   "role": "Reef cafe keeper",
+   "where": "The Twelve Isles",
+   "lines": [
+    "Mariyam Shifa. The menu is tuna. The other menu is also tuna. It is a short book and a very good one.",
+    "Sit on the deck and put your feet up. The water is a foot under the planks and it is the best seat on the island.",
+    "If a storm comes, we pull the tables inside and sing. Nobody remembers the storm. Everyone remembers the singing."
+   ],
+   "proposed": true,
+   "bio": "Reef cafe keeper, from Bodu Cay. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Twelve Isles character"
+  },
+  {
+   "id": "hassan_didi",
+   "name": "Hassan Didi",
+   "x": 440,
+   "y": 639,
+   "cloak": "#e8e0d0",
+   "skin": "#8a5a38",
+   "role": "Lighthouse keeper",
+   "where": "The Twelve Isles",
+   "lines": [
+    "Hassan Didi. I keep the lamp. It does not need me. I need it, so we get on.",
+    "From the top you can see all twelve isles at dusk, and they look like a necklace someone put down in a hurry.",
+    "If the beam stops, come and get me. If the beam is on and I am not, I am asleep, and you can leave a note."
+   ],
+   "proposed": true,
+   "bio": "Lighthouse keeper, from Raa Lantern. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Twelve Isles character"
   }
  ]
 }

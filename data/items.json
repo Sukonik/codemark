@@ -1558,6 +1558,46 @@
    "value": 18,
    "color": "#c8602a",
    "blurb": "A skink tail that still glows faintly. It grows back, so nobody minds."
+  },
+  {
+   "id": "pearl",
+   "name": "Lagoon pearl",
+   "value": 55,
+   "color": "#f0ece4",
+   "blurb": "A round, quiet pearl with a little blue in it.",
+   "icon": "gem",
+   "cat": "treasure"
+  },
+  {
+   "id": "black_pearl",
+   "name": "Black pearl",
+   "value": 120,
+   "color": "#3a3a48",
+   "blurb": "A dark pearl that holds a whole sunset in one corner.",
+   "icon": "gem",
+   "cat": "treasure"
+  },
+  {
+   "id": "conch_shell",
+   "name": "Conch shell",
+   "value": 14,
+   "color": "#e8b890",
+   "blurb": "Hold it to your ear and the sea says something polite.",
+   "icon": "pile",
+   "cat": "material"
+  },
+  {
+   "id": "mas_huni",
+   "name": "Mas huni",
+   "value": 12,
+   "color": "#e0a85a",
+   "use": {
+    "heal": 24,
+    "label": "Eat"
+   },
+   "blurb": "Smoked tuna, coconut, onion and chili with flatbread. Breakfast, lunch and the cure for most things.",
+   "icon": "fish",
+   "cat": "food"
   }
  ],
  "fishing": {

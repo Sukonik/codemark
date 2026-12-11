@@ -1,0 +1,3715 @@
+{
+ "brewery": {
+  "name": "Old Brewery",
+  "seller": "Bram, the retired brewer",
+  "cost": 60,
+  "input": {
+   "grain": 2
+  },
+  "output": {
+   "ale": 1
+  },
+  "minutesPerBatch": 60,
+  "capacity": 30,
+  "manager": {
+   "cost": 120,
+   "cutPct": 10,
+   "batchesPerDay": 8,
+   "name": "Hire a manager",
+   "desc": "Buys grain, runs the vats and sells the ale every dawn at market price. Takes 10% of the day's profit."
+  },
+  "staff": {
+   "cost": 50,
+   "max": 4,
+   "bonusPct": 10,
+   "name": "Hire staff",
+   "desc": "Each hand raises your sale price by 10%. Needs a manager. Up to 4."
+  },
+  "ownerXp": 5,
+  "handBrewXp": 20,
+  "upgrades": [
+   {
+    "id": "contract",
+    "name": "Tavern contract",
+    "cost": 40,
+    "desc": "Hilde buys every ale in your cellar at dawn, 6 gold each."
+   },
+   {
+    "id": "vats",
+    "name": "Second vat",
+    "cost": 80,
+    "desc": "Two batches brew at the same time."
+   }
+  ]
+ },
+ "shops": {
+  "store": {
+   "keeper": "Mara",
+   "greeting": "Logs, ore, grain, gel. If you dug it up, I'll buy it.",
+   "buys": [
+    "logs",
+    "ore",
+    "grain",
+    "gel",
+    "wine",
+    "cheese",
+    "smoked_meat",
+    "smoked_fish",
+    "produce_crate",
+    "trade_goods",
+    "cider",
+    "apple_tart",
+    "bread",
+    "hard_cider"
+   ],
+   "sells": [
+    {
+     "id": "grainsack",
+     "name": "Sack of grain (5)",
+     "price": 12,
+     "give": {
+      "grain": 5
+     }
+    },
+    {
+     "id": "buy_bread",
+     "name": "Farmhouse bread",
+     "price": 12,
+     "give": {
+      "bread": 1
+     }
+    }
+   ]
+  },
+  "saltby_market": {
+   "keeper": "Jarek",
+   "greeting": "Rope, tar, salt. The harbor buys what the hills dig up.",
+   "buys": [
+    "logs",
+    "ore",
+    "grain",
+    "gel",
+    "sea_salt",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart",
+    "iron_bar",
+    "nails",
+    "horseshoe",
+    "iron_pot",
+    "hinges",
+    "wine",
+    "cheese",
+    "smoked_meat",
+    "smoked_fish",
+    "produce_crate",
+    "trade_goods",
+    "cider",
+    "hard_cider"
+   ],
+   "sells": [
+    {
+     "id": "grainsack",
+     "name": "Sack of grain (5)",
+     "price": 14,
+     "give": {
+      "grain": 5
+     }
+    },
+    {
+     "id": "saltpinch",
+     "name": "Sea salt (3)",
+     "price": 15,
+     "give": {
+      "sea_salt": 3
+     }
+    }
+   ]
+  },
+  "saltby_fish": {
+   "keeper": "Mina",
+   "greeting": "Fresh from the nets. Bring me whatever you pull out of the harbor.",
+   "buys": [
+    "mackerel",
+    "snapper",
+    "old_boot",
+    "wine",
+    "cheese",
+    "smoked_meat",
+    "smoked_fish",
+    "produce_crate",
+    "trade_goods",
+    "cider",
+    "apple_tart",
+    "bread",
+    "hard_cider"
+   ],
+   "sells": [
+    {
+     "id": "buy_mackerel",
+     "name": "Mackerel",
+     "price": 8,
+     "give": {
+      "mackerel": 1
+     }
+    },
+    {
+     "id": "buy_smoked_fish",
+     "name": "Smoked fish",
+     "price": 16,
+     "give": {
+      "smoked_fish": 1
+     }
+    }
+   ]
+  },
+  "saltby_tavern": {
+   "keeper": "Dot",
+   "greeting": "Chowder's hot. Ale's cold. Bring me fish and salt and I'll cook it properly.",
+   "buys": [
+    "ale",
+    "sea_salt",
+    "grilled_mackerel",
+    "snapper_stew",
+    "salt_lemonade",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
+   ],
+   "sells": [
+    {
+     "id": "chowder",
+     "name": "Fish chowder (full heal)",
+     "price": 8,
+     "heal": 999
+    },
+    {
+     "id": "lemonade",
+     "name": "Salted lemonade (no booze)",
+     "price": 4,
+     "give": {
+      "salt_lemonade": 1
+     }
+    },
+    {
+     "id": "pint",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    },
+    {
+     "id": "fishpie",
+     "name": "Harbor fish pie (full heal)",
+     "price": 9,
+     "heal": 999
+    },
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
+    }
+   ],
+   "kitchen": [
+    {
+     "id": "grilled_mackerel",
+     "name": "Grilled mackerel",
+     "level": 1,
+     "xp": 14,
+     "needs": {
+      "mackerel": 1,
+      "sea_salt": 1
+     },
+     "makes": {
+      "grilled_mackerel": 1
+     }
+    },
+    {
+     "id": "snapper_stew",
+     "name": "Snapper stew",
+     "level": 3,
+     "xp": 26,
+     "needs": {
+      "snapper": 1,
+      "sea_salt": 1,
+      "grain": 1
+     },
+     "makes": {
+      "snapper_stew": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A stool by the window",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room over the harbor",
+     "kind": "night",
+     "fee": 8,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "tavern": {
+   "keeper": "Hilde",
+   "greeting": "Sit, eat, and if you've got ale to sell, I'm buying.",
+   "buys": [
+    "ale",
+    "cider",
+    "mead",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
+   ],
+   "sells": [
+    {
+     "id": "stew",
+     "name": "Hearty stew (full heal)",
+     "price": 5,
+     "heal": 999
+    },
+    {
+     "id": "pint",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    },
+    {
+     "id": "cider1",
+     "name": "Apple cider (no booze)",
+     "price": 3,
+     "give": {
+      "cider": 1
+     }
+    },
+    {
+     "id": "breakfast",
+     "name": "Hearty breakfast (full heal)",
+     "price": 6,
+     "heal": 999
+    },
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A chair by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A bed upstairs",
+     "kind": "night",
+     "fee": 8,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "cairn_yard": {
+   "keeper": "Orrin",
+   "greeting": "Stone and planks by the piece. The Yard is the Stonebound's, and the Stonebound pays its debts.",
+   "buys": [
+    "logs",
+    "ore",
+    "stone",
+    "plank"
+   ],
+   "sells": [
+    {
+     "id": "stone4",
+     "name": "Cut stone (4)",
+     "price": 26,
+     "give": {
+      "stone": 4
+     }
+    },
+    {
+     "id": "plank4",
+     "name": "Planks (4)",
+     "price": 22,
+     "give": {
+      "plank": 4
+     }
+    }
+   ]
+  },
+  "saltby_forge": {
+   "forge": true,
+   "keeper": "Jarek",
+   "greeting": "Every guild in the realm hangs its name on a blade. I make the blades. Bring coin."
+  },
+  "cairn_forge": {
+   "forge": true,
+   "keeper": "Dane",
+   "greeting": "Cairn steel takes a mean edge. Pick something and I will have it ready before you finish asking."
+  },
+  "cairn_tools": {
+   "keeper": "Dane",
+   "greeting": "Bring me a pick that can be mended. I'll tell you what a new one would have cost.",
+   "buys": [
+    "ore",
+    "logs",
+    "gel",
+    "stone"
+   ],
+   "sells": [
+    {
+     "id": "stone8",
+     "name": "Cut stone (8, second cut)",
+     "price": 44,
+     "give": {
+      "stone": 8
+     }
+    },
+    {
+     "id": "plank8",
+     "name": "Planks (8, reclaimed)",
+     "price": 38,
+     "give": {
+      "plank": 8
+     }
+    }
+   ]
+  },
+  "cairn_hive": {
+   "keeper": "Bo",
+   "greeting": "Mind the bees. They mind you back.",
+   "buys": [
+    "grain",
+    "honey",
+    "ale"
+   ],
+   "sells": [
+    {
+     "id": "honey1",
+     "name": "Amber honey",
+     "price": 12,
+     "give": {
+      "honey": 1
+     }
+    },
+    {
+     "id": "honey4",
+     "name": "Amber honey (4)",
+     "price": 42,
+     "give": {
+      "honey": 4
+     }
+    }
+   ]
+  },
+  "cairn_canteen": {
+   "keeper": "Mags",
+   "greeting": "Sit. Eat. Pay on the way out.",
+   "buys": [
+    "honey",
+    "miners_stew",
+    "grilled_mackerel",
+    "snapper_stew",
+    "shashlik",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
+   ],
+   "sells": [
+    {
+     "id": "feast",
+     "name": "Miner's feast (full heal)",
+     "price": 10,
+     "heal": 999
+    }
+   ],
+   "kitchen": [
+    {
+     "id": "miners_stew",
+     "name": "Miner's stew (batch of 2)",
+     "level": 2,
+     "xp": 24,
+     "needs": {
+      "grain": 2,
+      "sea_salt": 1
+     },
+     "makes": {
+      "miners_stew": 2
+     }
+    }
+   ]
+  },
+  "cairn_inn": {
+   "keeper": "Mags",
+   "greeting": "Rooms and drink for a hundred miners, and one more won't hurt. Miners pay less, but I won't ask who is a miner.",
+   "buys": [
+    "ale",
+    "mead",
+    "honey_tea",
+    "honey",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
+   ],
+   "sells": [
+    {
+     "id": "pint",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    },
+    {
+     "id": "mead1",
+     "name": "Honey mead",
+     "price": 6,
+     "give": {
+      "mead": 1
+     }
+    },
+    {
+     "id": "tea1",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "minerpie",
+     "name": "Miner's pie (full heal)",
+     "price": 10,
+     "heal": 999
+    },
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A bench by the stove",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A cot in the back",
+     "kind": "night",
+     "fee": 6,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "cairn_dorm": {
+   "keeper": "Orrin",
+   "greeting": "Bunks for the Stonebound. Members sleep free. Anyone else pays the upkeep.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "night",
+     "name": "A bunk in the dormitory",
+     "kind": "night",
+     "fee": 3,
+     "freeFor": "stonebound",
+     "after": 18,
+     "blurb": "Sleep until 6 am. Free for Stonebound members, 3 gold for anyone else."
+    }
+   ]
+  },
+  "saltby_baths": {
+   "keeper": "Pell",
+   "greeting": "The water is as warm as I can ask it to be. Salt scrub is extra, and by that I mean mandatory.",
+   "buys": [
+    "sea_salt"
+   ],
+   "sells": [
+    {
+     "id": "lemonade",
+     "name": "Salted lemonade (no booze)",
+     "price": 4,
+     "give": {
+      "salt_lemonade": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "bath",
+     "name": "A hot salt bath",
+     "kind": "bath",
+     "fee": 4,
+     "blurb": "Soak for an hour. Heals fully and restores your mana."
+    }
+   ]
+  },
+  "harborwatch": {
+   "keeper": "Tamsin",
+   "greeting": "Cots in the back are free for anyone the Watch does not want to talk to. The kettle is free too.",
+   "buys": [],
+   "sells": [
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A guard's cot",
+     "kind": "rest",
+     "fee": 0,
+     "free": true,
+     "blurb": "Rest an hour and heal fully. Free."
+    },
+    {
+     "id": "night",
+     "name": "The night cot",
+     "kind": "night",
+     "fee": 0,
+     "free": true,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Free. Open after 6 pm."
+    }
+   ]
+  },
+  "marisol_inn": {
+   "keeper": "Pearl",
+   "greeting": "Rooms by the water, stew by the stove. The mermaids sometimes hum along. Do not tip them.",
+   "buys": [
+    "ale",
+    "sea_salt",
+    "grilled_mackerel",
+    "snapper_stew",
+    "salt_lemonade",
+    "cider",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
+   ],
+   "sells": [
+    {
+     "id": "stew",
+     "name": "Harbor stew (full heal)",
+     "price": 9,
+     "heal": 999
+    },
+    {
+     "id": "lemonade",
+     "name": "Salted lemonade (no booze)",
+     "price": 4,
+     "give": {
+      "salt_lemonade": 1
+     }
+    },
+    {
+     "id": "pint",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    },
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
+    }
+   ],
+   "kitchen": [
+    {
+     "id": "grilled_mackerel",
+     "name": "Grilled mackerel",
+     "level": 1,
+     "xp": 14,
+     "needs": {
+      "mackerel": 1,
+      "sea_salt": 1
+     },
+     "makes": {
+      "grilled_mackerel": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A hammock by the window",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room over the water",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "marisol_forge": {
+   "forge": true,
+   "keeper": "Jarek's cousin Ottoline",
+   "greeting": "Saltglass blades, tempered in the tide. Bring coin and a story."
+  },
+  "gloom_outpost": {
+   "keeper": "Dr. Brightwater",
+   "greeting": "Welcome to the Outpost. Mind the specimens, wipe your boots, and do not feed the pixy. We are studying how the Gloomwild works, and so far the answer is 'angrily'.",
+   "buys": [
+    "gel",
+    "ore",
+    "logs"
+   ],
+   "sells": [
+    {
+     "id": "o_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "o_stew",
+     "name": "Field stew (full heal)",
+     "price": 9,
+     "heal": 999
+    },
+    {
+     "id": "o_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A hammock under the awning",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "The hammock loft, torches lit",
+     "kind": "night",
+     "fee": 5,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "gloom_hut": {
+   "keeper": "Fern",
+   "greeting": "Hey, friend. Sit. Soak. The spring's warm, the hammock's free of bugs, mostly, and nobody here is in a hurry. That is the whole business model.",
+   "buys": [
+    "honey",
+    "logs"
+   ],
+   "sells": [
+    {
+     "id": "f_tea",
+     "name": "Leaf tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "f_salve",
+     "name": "Green salve (full heal)",
+     "price": 10,
+     "heal": 999
+    },
+    {
+     "id": "f_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "bath",
+     "name": "The spring pool",
+     "kind": "bath",
+     "fee": 6,
+     "blurb": "A long soak. Restores your mana."
+    },
+    {
+     "id": "night",
+     "name": "A hammock by the torches",
+     "kind": "night",
+     "fee": 4,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "gateway_inn": {
+   "keeper": "Hob Tallowick",
+   "greeting": "Welcome to the Last Lantern. Everyone who made it through the Rot gets the first bowl free of questions.",
+   "buys": [
+    "honey",
+    "logs",
+    "gel",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
+   ],
+   "sells": [
+    {
+     "id": "gi_stew",
+     "name": "Road stew (full heal)",
+     "price": 9,
+     "heal": 999
+    },
+    {
+     "id": "gi_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "gi_ale",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot by the window",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room with a lantern",
+     "kind": "night",
+     "fee": 8,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    },
+    {
+     "id": "bath",
+     "name": "The gatehouse bath",
+     "kind": "bath",
+     "fee": 8,
+     "blurb": "A long soak. Restores your mana."
+    }
+   ]
+  },
+  "gateway_forge": {
+   "forge": true,
+   "keeper": "Wren Ashdown",
+   "greeting": "Rot-weave, spore charms and good steel. Everything here has survived the jungle, which is more than the last shipment did."
+  },
+  "dunmore_inn": {
+   "keeper": "Odo Brightwick",
+   "greeting": "Welcome to the Sleepless Hearth. We are open at every hour.",
+   "buys": [
+    "honey",
+    "logs",
+    "gel",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
+   ],
+   "sells": [
+    {
+     "id": "di_stew",
+     "name": "Warden's stew (full heal)",
+     "price": 10,
+     "heal": 999
+    },
+    {
+     "id": "di_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "di_ale",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot by the hearth",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A quiet room",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    },
+    {
+     "id": "bath",
+     "name": "The fort bath",
+     "kind": "bath",
+     "fee": 8,
+     "blurb": "A long soak. Restores your mana."
+    }
+   ]
+  },
+  "dunmore_forge": {
+   "forge": true,
+   "keeper": "Ysolde Cray",
+   "greeting": "Fort steel for people who never sleep. Everything here is oiled, sharp and ready for a long watch."
+  },
+  "kingsreach_inn": {
+   "keeper": "Tobias Rennick",
+   "greeting": "Welcome to the Crowned Stag. Sit anywhere that is not reserved for a Caddell.",
+   "buys": [
+    "honey",
+    "logs",
+    "gel",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
+   ],
+   "sells": [
+    {
+     "id": "ki_stew",
+     "name": "Stag stew (full heal)",
+     "price": 12,
+     "heal": 999
+    },
+    {
+     "id": "ki_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "ki_ale",
+     "name": "Pint of ale",
+     "price": 5,
+     "give": {
+      "ale": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A chair by the fire",
+     "kind": "rest",
+     "fee": 4,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room with a view",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    },
+    {
+     "id": "bath",
+     "name": "The royal bath",
+     "kind": "bath",
+     "fee": 10,
+     "blurb": "A long soak. Restores your mana."
+    }
+   ]
+  },
+  "kingsreach_forge": {
+   "forge": true,
+   "keeper": "Gwen Hartley",
+   "greeting": "Oathbound steel for people who swore something. Coats, charms and good blades, priced fairly."
+  },
+  "kingsreach_market": {
+   "keeper": "Corin Vale",
+   "greeting": "The Royal Market buys what Aldermark needs: honey, logs, grain and gel. Prices are the crown's, not mine.",
+   "buys": [
+    "honey",
+    "logs",
+    "grain",
+    "gel",
+    "ore",
+    "sea_salt",
+    "raw_meat",
+    "hide",
+    "fur",
+    "egg",
+    "milk",
+    "wool",
+    "feather",
+    "truffle",
+    "venison",
+    "rabbit_meat",
+    "rabbit_pelt",
+    "mink_pelt",
+    "fox_pelt",
+    "skunk_pelt",
+    "antler",
+    "oats",
+    "bulgur",
+    "spinach",
+    "arugula",
+    "radish",
+    "potato",
+    "tomato",
+    "kirby",
+    "onion",
+    "garlic",
+    "cabbage",
+    "beet",
+    "carrot",
+    "lettuce",
+    "kale",
+    "corn",
+    "pumpkin",
+    "eggplant",
+    "pinto_beans",
+    "snap_peas",
+    "black_beans",
+    "apple",
+    "plum",
+    "peach",
+    "pear",
+    "avocado",
+    "lime",
+    "lemon",
+    "grapes",
+    "strawberry",
+    "raspberry",
+    "blueberry",
+    "clementine",
+    "mandarin",
+    "navel_orange",
+    "grapefruit_red",
+    "grapefruit_white",
+    "pineapple",
+    "mango",
+    "papaya",
+    "coconut",
+    "rambutan",
+    "passionfruit",
+    "kiwi",
+    "banana_cavendish",
+    "banana_red",
+    "banana_nam_wah",
+    "banana_blue_java",
+    "banana_royal_orange",
+    "tamarind",
+    "lulo",
+    "jackfruit",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart",
+    "iron_bar",
+    "nails",
+    "horseshoe",
+    "iron_pot",
+    "hinges",
+    "wine",
+    "cheese",
+    "smoked_meat",
+    "smoked_fish",
+    "produce_crate",
+    "trade_goods",
+    "cider",
+    "hard_cider"
+   ],
+   "sells": [
+    {
+     "id": "buy_cheese",
+     "name": "Farm cheese",
+     "price": 20,
+     "give": {
+      "cheese": 1
+     }
+    },
+    {
+     "id": "buy_milk",
+     "name": "Milk",
+     "price": 8,
+     "give": {
+      "milk": 1
+     }
+    },
+    {
+     "id": "buy_cider",
+     "name": "Apple cider",
+     "price": 9,
+     "give": {
+      "cider": 1
+     }
+    }
+   ]
+  },
+  "bakery": {
+   "keeper": "the baker (DRAFT)",
+   "greeting": "Flour on everything. Buy the deed and the ovens are yours.",
+   "buys": [
+    "bread",
+    "apple_tart",
+    "grain",
+    "egg",
+    "milk"
+   ],
+   "sells": [
+    {
+     "id": "buy_bread",
+     "name": "Farmhouse bread",
+     "price": 12,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_apple_tart",
+     "name": "Apple tart",
+     "price": 20,
+     "give": {
+      "apple_tart": 1
+     }
+    },
+    {
+     "id": "buy_egg",
+     "name": "Egg",
+     "price": 5,
+     "give": {
+      "egg": 1
+     }
+    }
+   ]
+  },
+  "glens_smithy": {
+   "keeper": "Glen",
+   "proposed": true,
+   "greeting": "Glen's Smithy. Ore in, iron out. Bring me a bar and I'll show you the anvil.",
+   "buys": [
+    "ore",
+    "iron_bar",
+    "nails",
+    "hinges",
+    "horseshoe",
+    "iron_pot",
+    "logs"
+   ],
+   "sells": []
+  },
+  "igors_armor": {
+   "keeper": "Igor",
+   "proposed": true,
+   "focus": "armor",
+   "greeting": "Igor's Armor. Plate, mail and padding. Every piece fitted by hand."
+  },
+  "sams_weapons": {
+   "keeper": "Sam",
+   "proposed": true,
+   "focus": "weapons",
+   "greeting": "Sam's Weapons. Every guild's blade, honestly priced."
+  },
+  "tidelove_blades": {
+   "keeper": "Nissa Tidelove",
+   "proposed": true,
+   "focus": "weapons",
+   "house": true,
+   "greeting": "Tidelove Blades. Katanas and yumi from my family's forges, every one folded and finished by hand. Prices are fair, for what they are."
+  },
+  "silver_shop": {
+   "keeper": "The Silver Shop manager (DRAFT)",
+   "proposed": true,
+   "greeting": "Fresh from the loom. Choose what the shop makes, and it sells while you sleep.",
+   "buys": [
+    "plain_tunic",
+    "travel_cloak",
+    "noble_finery"
+   ],
+   "sells": [
+    {
+     "id": "buy_plain_tunic",
+     "name": "Plain tunic",
+     "price": 38,
+     "give": {
+      "plain_tunic": 1
+     }
+    },
+    {
+     "id": "buy_travel_cloak",
+     "name": "Traveller's cloak",
+     "price": 68,
+     "give": {
+      "travel_cloak": 1
+     }
+    },
+    {
+     "id": "buy_noble_finery",
+     "name": "Noble finery",
+     "price": 116,
+     "give": {
+      "noble_finery": 1
+     }
+    }
+   ],
+   "wardrobe": true
+  },
+  "dog_shop": {
+   "keeper": "Wick, the kennel keeper (DRAFT)",
+   "proposed": true,
+   "greeting": "Every dog here has been walked, fed and told a joke. Pick one and send it wherever it is needed.",
+   "buys": [],
+   "sells": [],
+   "dogs": true
+  },
+  "cat_shop": {
+   "keeper": "Marlow, the cat keeper (DRAFT)",
+   "proposed": true,
+   "greeting": "Every cat here chose to be here. Some chose you already. Take your time.",
+   "buys": [],
+   "sells": [],
+   "pets": "cat"
+  },
+  "bird_shop": {
+   "keeper": "Perrin, the falconer (DRAFT)",
+   "proposed": true,
+   "greeting": "Eagles do not belong to anyone. These ones simply agreed to fly with you. Mind the gloves.",
+   "buys": [],
+   "sells": [],
+   "pets": "eagle"
+  },
+  "windfall_inn": {
+   "keeper": "Rue Tallow (DRAFT)",
+   "greeting": "The Windfall Inn. The beds are soft, the cider is cold and nobody here counts the apples.",
+   "buys": [
+    "honey",
+    "logs",
+    "gel",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
+   ],
+   "sells": [
+    {
+     "id": "wi_cider",
+     "name": "Mug of cider",
+     "price": 4,
+     "give": {
+      "cider": 1
+     }
+    },
+    {
+     "id": "wi_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "wi_stew",
+     "name": "Orchard stew (full heal)",
+     "price": 10,
+     "heal": 999
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot by the hearth",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A quiet room",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    },
+    {
+     "id": "bath",
+     "name": "The cider-barrel bath",
+     "kind": "bath",
+     "fee": 8,
+     "blurb": "A long soak. Restores your mana."
+    }
+   ],
+   "proposed": true
+  },
+  "applewick_market": {
+   "keeper": "Dov Halloran (DRAFT)",
+   "greeting": "Apples, pears, grapes and kiwi, fresh off the Orchard Road. Bring me what you pick and I will pay a fair price.",
+   "buys": [
+    "honey",
+    "logs",
+    "grain",
+    "gel",
+    "ore",
+    "sea_salt",
+    "raw_meat",
+    "hide",
+    "fur",
+    "egg",
+    "milk",
+    "wool",
+    "feather",
+    "truffle",
+    "venison",
+    "rabbit_meat",
+    "rabbit_pelt",
+    "mink_pelt",
+    "fox_pelt",
+    "skunk_pelt",
+    "antler",
+    "oats",
+    "bulgur",
+    "spinach",
+    "arugula",
+    "radish",
+    "potato",
+    "tomato",
+    "kirby",
+    "onion",
+    "garlic",
+    "cabbage",
+    "beet",
+    "carrot",
+    "lettuce",
+    "kale",
+    "corn",
+    "pumpkin",
+    "eggplant",
+    "pinto_beans",
+    "snap_peas",
+    "black_beans",
+    "apple",
+    "plum",
+    "peach",
+    "pear",
+    "avocado",
+    "lime",
+    "lemon",
+    "grapes",
+    "strawberry",
+    "raspberry",
+    "blueberry",
+    "clementine",
+    "mandarin",
+    "navel_orange",
+    "grapefruit_red",
+    "grapefruit_white",
+    "pineapple",
+    "mango",
+    "papaya",
+    "coconut",
+    "rambutan",
+    "passionfruit",
+    "kiwi",
+    "banana_cavendish",
+    "banana_red",
+    "banana_nam_wah",
+    "banana_blue_java",
+    "banana_royal_orange",
+    "tamarind",
+    "lulo",
+    "jackfruit",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart",
+    "iron_bar",
+    "nails",
+    "horseshoe",
+    "iron_pot",
+    "hinges",
+    "wine",
+    "cheese",
+    "smoked_meat",
+    "smoked_fish",
+    "produce_crate",
+    "trade_goods",
+    "cider",
+    "hard_cider"
+   ],
+   "sells": [
+    {
+     "id": "am_apple",
+     "name": "Basket of apples (3)",
+     "price": 9,
+     "give": {
+      "apple": 3
+     }
+    },
+    {
+     "id": "am_pear",
+     "name": "Basket of pears (3)",
+     "price": 9,
+     "give": {
+      "pear": 3
+     }
+    },
+    {
+     "id": "am_grapes",
+     "name": "Bunch of grapes (3)",
+     "price": 12,
+     "give": {
+      "grapes": 3
+     }
+    },
+    {
+     "id": "am_kiwi",
+     "name": "Kiwi (3)",
+     "price": 15,
+     "give": {
+      "kiwi": 3
+     }
+    },
+    {
+     "id": "am_cider",
+     "name": "Jug of cider",
+     "price": 8,
+     "give": {
+      "cider": 1
+     }
+    },
+    {
+     "id": "am_tart",
+     "name": "Apple tart",
+     "price": 14,
+     "give": {
+      "apple_tart": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "applewick_kennel": {
+   "keeper": "Hester Bloom (DRAFT)",
+   "proposed": true,
+   "greeting": "Applewick dogs spend the day in an orchard. They are muddy, happy and ready to work.",
+   "buys": [],
+   "sells": [],
+   "dogs": true
+  },
+  "applewick_cattery": {
+   "keeper": "Juno Marsh (DRAFT)",
+   "proposed": true,
+   "greeting": "Orchard cats keep the mice out of the cider barrels. Pick a good one.",
+   "buys": [],
+   "sells": [],
+   "pets": "cat"
+  },
+  "applewick_aviary": {
+   "keeper": "Falk Ardene (DRAFT)",
+   "proposed": true,
+   "greeting": "The high orchard is eagle country. These ones will fly with you if you treat them fair.",
+   "buys": [],
+   "sells": [],
+   "pets": "eagle"
+  },
+  "applewick_stables": {
+   "keeper": "Bram Pike (DRAFT)",
+   "proposed": true,
+   "greeting": "Every horse here was raised on the ranch down the hill. Pick a coat you like and give it a name.",
+   "buys": [],
+   "sells": [],
+   "horses": true
+  },
+  "red_mansion": {
+   "keeper": "Ataman Ilya Voronin (DRAFT)",
+   "greeting": "Partners now, friend. Fresh goods from the steppe road, and I pay well for what grows on yours.",
+   "needsFlag": "cossackPeace",
+   "locked": "The Red Mansion is shut to you. The cossacks hold it, and the riders will not trade while their camp is at war with you.",
+   "buys": [
+    "apple",
+    "grapes",
+    "pear",
+    "kiwi",
+    "hide",
+    "venison",
+    "honey",
+    "wool",
+    "fur"
+   ],
+   "sells": [
+    {
+     "id": "rm_shashlik",
+     "name": "Shashlik",
+     "price": 18,
+     "give": {
+      "shashlik": 1
+     }
+    },
+    {
+     "id": "rm_wine",
+     "name": "Steppe Wine",
+     "price": 30,
+     "give": {
+      "wine": 1
+     }
+    },
+    {
+     "id": "rm_honey",
+     "name": "Steppe Honey",
+     "price": 12,
+     "give": {
+      "honey": 1
+     }
+    }
+   ]
+  },
+  "lamplit_cup": {
+   "keeper": "Adil Rahman",
+   "greeting": "The Lamplit Cup. Eat first, ask questions later.",
+   "buys": [
+    "honey",
+    "logs",
+    "gel",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
+   ],
+   "sells": [
+    {
+     "id": "wi_cider",
+     "name": "Mug of cider",
+     "price": 4,
+     "give": {
+      "cider": 1
+     }
+    },
+    {
+     "id": "wi_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "wi_stew",
+     "name": "Orchard stew (full heal)",
+     "price": 10,
+     "heal": 999
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot by the hearth",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A quiet room",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    },
+    {
+     "id": "bath",
+     "name": "The cider-barrel bath",
+     "kind": "bath",
+     "fee": 8,
+     "blurb": "A long soak. Restores your mana."
+    }
+   ],
+   "proposed": true
+  },
+  "frost_clinic": {
+   "keeper": "Farah Nouri",
+   "greeting": "The clinic is free. The honey is not, but it is cheap.",
+   "buys": [
+    "honey",
+    "honey_tea"
+   ],
+   "sells": [
+    {
+     "id": "fc_tea",
+     "name": "Clinic Honey Tea",
+     "price": 8,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "fc_honey",
+     "name": "Clinic Honey",
+     "price": 10,
+     "give": {
+      "honey": 1
+     }
+    }
+   ]
+  },
+  "lantern_market": {
+   "keeper": "Saffi Morad",
+   "greeting": "The Lantern Market. Everything priced, nothing hidden.",
+   "buys": [
+    "honey",
+    "logs",
+    "grain",
+    "ore",
+    "hide",
+    "fur",
+    "venison",
+    "wool",
+    "apple",
+    "grapes",
+    "pear",
+    "kiwi"
+   ],
+   "sells": [
+    {
+     "id": "lm_wine",
+     "name": "Steppe Wine",
+     "price": 30,
+     "give": {
+      "wine": 1
+     }
+    },
+    {
+     "id": "lm_shashlik",
+     "name": "Shashlik",
+     "price": 18,
+     "give": {
+      "shashlik": 1
+     }
+    },
+    {
+     "id": "lm_honey",
+     "name": "Honey",
+     "price": 12,
+     "give": {
+      "honey": 1
+     }
+    }
+   ]
+  },
+  "teahaven_teahouse": {
+   "keeper": "Sachi Ferncup (DRAFT)",
+   "greeting": "Welcome to the Heron Pond. Take off your boots, sit by the water and tell me where you have been. Travelers always know something.",
+   "buys": [
+    "green_tea",
+    "matcha",
+    "honey_tea",
+    "rice_ball",
+    "kiwi",
+    "kiwi_tart",
+    "bread",
+    "veggie_soup",
+    "genmaicha",
+    "hojicha",
+    "jons_blend",
+    "tea_mochi",
+    "sake",
+    "nigori_sake"
+   ],
+   "sells": [
+    {
+     "id": "th_green",
+     "name": "Green tea",
+     "price": 3,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "th_matcha",
+     "name": "Whisked matcha",
+     "price": 8,
+     "give": {
+      "matcha": 1
+     }
+    },
+    {
+     "id": "th_ball",
+     "name": "Rice ball",
+     "price": 4,
+     "give": {
+      "rice_ball": 1
+     }
+    },
+    {
+     "id": "th_set",
+     "name": "Pond-view supper (full heal)",
+     "price": 10,
+     "heal": 999
+    },
+    {
+     "id": "th_sake",
+     "name": "Warm sake",
+     "price": 5,
+     "give": {
+      "sake": 1
+     }
+    },
+    {
+     "id": "th_hoji",
+     "name": "Hojicha",
+     "price": 4,
+     "give": {
+      "hojicha": 1
+     }
+    },
+    {
+     "id": "th_gen",
+     "name": "Genmaicha",
+     "price": 5,
+     "give": {
+      "genmaicha": 1
+     }
+    },
+    {
+     "id": "th_mochi",
+     "name": "Tea mochi",
+     "price": 6,
+     "give": {
+      "tea_mochi": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cushion on the veranda",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A tatami room",
+     "kind": "night",
+     "fee": 8,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    },
+    {
+     "id": "bath",
+     "name": "The cedar bath",
+     "kind": "bath",
+     "fee": 8,
+     "blurb": "A long soak. Restores your mana."
+    }
+   ],
+   "teaRumors": true,
+   "proposed": true
+  },
+  "teahaven_tea": {
+   "keeper": "Haru Teadrop (DRAFT)",
+   "greeting": "Fresh leaves this morning. Smell that? That is a good week.",
+   "buys": [
+    "tea_leaves",
+    "green_tea",
+    "matcha",
+    "honey_tea",
+    "genmaicha",
+    "hojicha",
+    "jons_blend",
+    "tea_mochi"
+   ],
+   "sells": [
+    {
+     "id": "th_leaf",
+     "name": "Tea leaves (5)",
+     "price": 15,
+     "give": {
+      "tea_leaves": 5
+     }
+    },
+    {
+     "id": "th_cup",
+     "name": "Green tea",
+     "price": 3,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "th_hojicha",
+     "name": "Hojicha (3)",
+     "price": 11,
+     "give": {
+      "hojicha": 3
+     }
+    },
+    {
+     "id": "th_genmai",
+     "name": "Genmaicha (3)",
+     "price": 14,
+     "give": {
+      "genmaicha": 3
+     }
+    }
+   ],
+   "proposed": true,
+   "teahaven": true,
+   "perk": true
+  },
+  "teahaven_rice": {
+   "keeper": "Tomo Strawhat (DRAFT)",
+   "greeting": "Rice and grain, polished and counted. Do not touch the scale, please. It is shy.",
+   "buys": [
+    "rice",
+    "grain",
+    "rice_ball",
+    "bread"
+   ],
+   "sells": [
+    {
+     "id": "th_rice",
+     "name": "Rice (5)",
+     "price": 12,
+     "give": {
+      "rice": 5
+     }
+    },
+    {
+     "id": "th_grain",
+     "name": "Grain (5)",
+     "price": 14,
+     "give": {
+      "grain": 5
+     }
+    },
+    {
+     "id": "th_rball",
+     "name": "Rice ball",
+     "price": 4,
+     "give": {
+      "rice_ball": 1
+     }
+    }
+   ],
+   "proposed": true,
+   "perk": true
+  },
+  "teahaven_kiwi": {
+   "keeper": "Kiku Vinewick (DRAFT)",
+   "greeting": "Kiwi from the pergola, sweet this year. The vines argue about who grew the best one.",
+   "buys": [
+    "kiwi",
+    "kiwi_tart",
+    "fruit_plate",
+    "berry_jam"
+   ],
+   "sells": [
+    {
+     "id": "th_kiwi",
+     "name": "Kiwi (5)",
+     "price": 18,
+     "give": {
+      "kiwi": 5
+     }
+    },
+    {
+     "id": "th_tart",
+     "name": "Kiwi tart",
+     "price": 12,
+     "give": {
+      "kiwi_tart": 1
+     }
+    }
+   ],
+   "proposed": true,
+   "perk": true
+  },
+  "th_pagoda": {
+   "keeper": "Elder Oto Bluefen (DRAFT)",
+   "greeting": "Welcome to Teahaven, traveler. Good roads make good friends. The roads have been less good lately.",
+   "buys": [],
+   "sells": [],
+   "contracts": true,
+   "teahaven": true,
+   "proposed": true,
+   "legends": true
+  },
+  "th_guildhall": {
+   "keeper": "Ren Ledgerleaf (DRAFT)",
+   "greeting": "The Guildhall keeps one ledger, and your name is in it. How long your name is, is up to you.",
+   "buys": [
+    "tea_leaves",
+    "rice",
+    "kiwi",
+    "green_tea",
+    "matcha",
+    "sake",
+    "nigori_sake",
+    "alexs_reserve",
+    "genmaicha",
+    "hojicha"
+   ],
+   "sells": [
+    {
+     "id": "gh_set",
+     "name": "Blue-glaze tea set",
+     "price": 40,
+     "give": {
+      "tea_set": 1
+     },
+     "stand": 10
+    },
+    {
+     "id": "gh_matcha",
+     "name": "Matcha (3)",
+     "price": 45,
+     "give": {
+      "matcha": 3
+     },
+     "stand": 30
+    },
+    {
+     "id": "gh_crate",
+     "name": "Caravan crate: planks and stone",
+     "price": 90,
+     "give": {
+      "plank": 6,
+      "stone": 6
+     },
+     "stand": 60
+    },
+    {
+     "id": "gh_feast",
+     "name": "Guild banquet (full heal)",
+     "price": 12,
+     "heal": 999,
+     "stand": 100
+    },
+    {
+     "id": "gh_jons",
+     "name": "Jon's Easy Blend (2)",
+     "price": 40,
+     "give": {
+      "jons_blend": 2
+     },
+     "stand": 30
+    }
+   ],
+   "teahaven": true,
+   "perk": true,
+   "proposed": true
+  },
+  "th_onsen": {
+   "keeper": "Mizu Steamwick (DRAFT)",
+   "greeting": "The spring runs hot from the mountain and never asks for anything. I do, a little. Towels are by the door.",
+   "buys": [
+    "green_tea",
+    "rice_ball"
+   ],
+   "sells": [
+    {
+     "id": "on_tea",
+     "name": "Cold green tea",
+     "price": 3,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A stone bench by the steam",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "bath",
+     "name": "The moonsteam spring",
+     "kind": "bath",
+     "fee": 6,
+     "blurb": "A long soak under the steam. Restores your mana."
+    },
+    {
+     "id": "night",
+     "name": "A tatami room above the spring",
+     "kind": "night",
+     "fee": 8,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ],
+   "proposed": true
+  },
+  "th_sakagura": {
+   "keeper": "Toji Gen Kasumi (DRAFT)",
+   "greeting": "Fresh mountain sake, brewed on Master Alex's original formula. Very bold. Very clever. One cup makes you feel like a brilliant tactician. Three, and you start acting like a goober.",
+   "buys": [
+    "rice",
+    "sake",
+    "nigori_sake",
+    "alexs_reserve",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "sk_cup",
+     "name": "Cup of Teahaven sake",
+     "price": 5,
+     "give": {
+      "sake": 1
+     }
+    },
+    {
+     "id": "sk_nigori",
+     "name": "Cloudy nigori",
+     "price": 7,
+     "give": {
+      "nigori_sake": 1
+     }
+    },
+    {
+     "id": "sk_bottle",
+     "name": "Sake, a three-bottle crate",
+     "price": 13,
+     "give": {
+      "sake": 3
+     }
+    },
+    {
+     "id": "sk_res",
+     "name": "Alex's Reserve",
+     "price": 80,
+     "give": {
+      "alexs_reserve": 1
+     },
+     "stand": 60
+    }
+   ],
+   "teahaven": true,
+   "perk": true,
+   "legends": true,
+   "proposed": true
+  },
+  "three_brothers": {
+   "keeper": "Enzo (DRAFT)",
+   "proposed": true,
+   "greeting": "Welcome to the garage. Wheels, engines, whatever Alex drew on a napkin. We make it run.",
+   "buys": [],
+   "sells": [],
+   "vehicles": true
+  },
+  "saltby_boathouse": {
+   "keeper": "Nils Ottar",
+   "greeting": "Rope, tar and good oak. Tell me how far you mean to sail and I will build you something that gets you there. The little rowboat is for ponds. Ask about the Tidewell Gig and the Lantern Ketch, they are ours.",
+   "buys": [],
+   "sells": [],
+   "boatyard": true
+  },
+  "hawk_eyrie": {
+   "keeper": "Elder Tahira Vane (DRAFT)",
+   "greeting": "Welcome to Hawkfall, traveler. Sit, if you can sit still. We keep a perch board for guests.",
+   "buys": [],
+   "sells": [],
+   "beast": "hawkfall",
+   "proposed": true
+  },
+  "hawk_feather": {
+   "keeper": "Dalia Pennywing (DRAFT)",
+   "greeting": "Feathers, strings, and a fair price for both.",
+   "buys": [
+    "feather",
+    "hide",
+    "fur",
+    "venison",
+    "rabbit_pelt",
+    "fox_pelt",
+    "mink_pelt"
+   ],
+   "sells": [],
+   "beast": "hawkfall",
+   "proposed": true
+  },
+  "hawk_updraft": {
+   "keeper": "Marek Ashwing (DRAFT)",
+   "greeting": "The Updraft. Soup first, questions later.",
+   "buys": [
+    "honey",
+    "logs",
+    "gel",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
+   ],
+   "sells": [
+    {
+     "id": "wi_cider",
+     "name": "Mug of cider",
+     "price": 4,
+     "give": {
+      "cider": 1
+     }
+    },
+    {
+     "id": "wi_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "wi_stew",
+     "name": "Orchard stew (full heal)",
+     "price": 10,
+     "heal": 999
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot by the hearth",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A quiet room",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    },
+    {
+     "id": "bath",
+     "name": "The cider-barrel bath",
+     "kind": "bath",
+     "fee": 8,
+     "blurb": "A long soak. Restores your mana."
+    }
+   ],
+   "proposed": true,
+   "beast": "hawkfall"
+  },
+  "fox_moot": {
+   "keeper": "Elder Orsa Fennimore (DRAFT)",
+   "greeting": "Welcome to the hollow, traveler. Speak softly and the market will speak back.",
+   "buys": [],
+   "sells": [],
+   "beast": "foxhollow",
+   "proposed": true
+  },
+  "fox_fence": {
+   "keeper": "Fennec Rook (DRAFT)",
+   "greeting": "Pelts, hides, furs. Fair price, no questions.",
+   "buys": [
+    "fox_pelt",
+    "mink_pelt",
+    "rabbit_pelt",
+    "skunk_pelt",
+    "hide",
+    "fur",
+    "wool",
+    "feather"
+   ],
+   "sells": [],
+   "beast": "foxhollow",
+   "proposed": true
+  },
+  "fox_lanternburrow": {
+   "keeper": "Wick Tamsin (DRAFT)",
+   "greeting": "The Lantern Burrow. Chestnuts first, secrets later.",
+   "buys": [
+    "honey",
+    "logs",
+    "gel",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
+   ],
+   "sells": [
+    {
+     "id": "wi_cider",
+     "name": "Mug of cider",
+     "price": 4,
+     "give": {
+      "cider": 1
+     }
+    },
+    {
+     "id": "wi_tea",
+     "name": "Honey tea (no booze)",
+     "price": 3,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "wi_stew",
+     "name": "Orchard stew (full heal)",
+     "price": 10,
+     "heal": 999
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot by the hearth",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A quiet room",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    },
+    {
+     "id": "bath",
+     "name": "The cider-barrel bath",
+     "kind": "bath",
+     "fee": 8,
+     "blurb": "A long soak. Restores your mana."
+    }
+   ],
+   "proposed": true,
+   "beast": "foxhollow"
+  },
+  "marisol_boathouse": {
+   "keeper": "Cassia Veyra (DRAFT)",
+   "greeting": "Slip's open. Standard boats on the left, the Riddim Barge and the Mariner Dhow on the right. Mind the cradle.",
+   "buys": [],
+   "sells": [],
+   "boatyard": true,
+   "proposed": true
+  },
+  "brisa_boathouse": {
+   "keeper": "Ilario Brisa (DRAFT)",
+   "greeting": "Ribbons on the rail, a name from a bard. The catamaran is ours. The rest you can find anywhere.",
+   "buys": [],
+   "sells": [],
+   "boatyard": true,
+   "proposed": true
+  },
+  "coral_boathouse": {
+   "keeper": "Pua Kalani (DRAFT)",
+   "greeting": "Rope, tar, mango. The outrigger is ours and the pearl runner is ours. Everything else the sea sends.",
+   "buys": [],
+   "sells": [],
+   "boatyard": true,
+   "proposed": true
+  },
+  "gateway_boathouse": {
+   "keeper": "Orrin Dacre (DRAFT)",
+   "greeting": "Every hull gets inspected. Yours too. The wherry and the toll barge are Aldermark's own.",
+   "buys": [],
+   "sells": [],
+   "boatyard": true,
+   "proposed": true
+  },
+  "arsenale_yard": {
+   "keeper": "Zara Quillon (DRAFT)",
+   "greeting": "Twelve ships, twelve names, and not one of them an accident. Every hull on this island was named after a pirate, and every pirate would have wanted a refund.",
+   "buys": [],
+   "sells": [],
+   "boatyard": true,
+   "fleet": true,
+   "proposed": true
+  },
+  "arsenale_rialto": {
+   "keeper": "Tiberio Marin (DRAFT)",
+   "greeting": "Rope, plank, pitch and canvas. If it floats, I sell a part of it.",
+   "buys": [
+    "logs",
+    "plank",
+    "stone",
+    "gel"
+   ],
+   "sells": [
+    {
+     "id": "rialto_planks",
+     "name": "Planks (10)",
+     "price": 60,
+     "give": {
+      "plank": 10
+     }
+    },
+    {
+     "id": "rialto_logs",
+     "name": "Logs (10)",
+     "price": 45,
+     "give": {
+      "logs": 10
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "vg_lampworks": {
+   "keeper": "Lio Fenwick",
+   "greeting": "Every lamp in this room is a prototype of the one in your home someday. Take a copper bundle and build your own.",
+   "buys": [
+    "ore",
+    "gel"
+   ],
+   "sells": [
+    {
+     "id": "vg_ore",
+     "name": "Copper ore (10)",
+     "price": 70,
+     "give": {
+      "ore": 10
+     }
+    },
+    {
+     "id": "vg_gel",
+     "name": "Slime gel (10)",
+     "price": 55,
+     "give": {
+      "gel": 10
+     }
+    }
+   ]
+  },
+  "vg_kitchen": {
+   "keeper": "Odo Brisk",
+   "greeting": "Lightning cooks faster than fire and burns more evenly. Mostly.",
+   "buys": [
+    "ale",
+    "bread",
+    "veggie_soup",
+    "rabbit_stew",
+    "apple_tart"
+   ],
+   "sells": [
+    {
+     "id": "vg_stew",
+     "name": "Stormfired stew (full heal)",
+     "price": 11,
+     "heal": 999
+    },
+    {
+     "id": "vg_bread",
+     "name": "Flash-baked bread",
+     "price": 3,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "vg_ale",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    }
+   ]
+  },
+  "vg_inn": {
+   "keeper": "Wick",
+   "greeting": "Rooms with their own lamp and a stew that heats itself. Do not ask how. Staff wait by the stove if you need hands.",
+   "buys": [
+    "ale",
+    "sea_salt",
+    "grilled_mackerel",
+    "snapper_stew",
+    "salt_lemonade",
+    "cider",
+    "bread",
+    "veggie_soup",
+    "potato_mash",
+    "roast_venison",
+    "rabbit_stew",
+    "apple_tart",
+    "berry_jam",
+    "bean_chili",
+    "pumpkin_soup",
+    "stir_fry",
+    "fruit_plate",
+    "kiwi_tart"
+   ],
+   "sells": [
+    {
+     "id": "waterskin",
+     "name": "Waterskin (for the Barren Reach)",
+     "price": 30,
+     "give": {
+      "waterskin": 1
+     }
+    },
+    {
+     "id": "stew",
+     "name": "Lamplight stew (full heal)",
+     "price": 9,
+     "heal": 999
+    },
+    {
+     "id": "lemonade",
+     "name": "Salted lemonade (no booze)",
+     "price": 4,
+     "give": {
+      "salt_lemonade": 1
+     }
+    },
+    {
+     "id": "pint",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    },
+    {
+     "id": "c_logs",
+     "name": "Logs (5)",
+     "price": 25,
+     "give": {
+      "logs": 5
+     }
+    },
+    {
+     "id": "c_plank",
+     "name": "Planks (5)",
+     "price": 30,
+     "give": {
+      "plank": 5
+     }
+    },
+    {
+     "id": "c_stone",
+     "name": "Cut stone (5)",
+     "price": 35,
+     "give": {
+      "stone": 5
+     }
+    }
+   ],
+   "kitchen": [],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A bunk under the lamp",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room with its own lamp",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ],
+   "proposed": true,
+   "legends": "voltgard"
+  },
+  "vg_velvet": {
+   "keeper": "Helga Kessler",
+   "greeting": "The table is laid. Order what you like. The Society does not haggle, and it does not tip.",
+   "buys": [
+    "wine",
+    "apple_tart",
+    "roast_venison"
+   ],
+   "sells": [
+    {
+     "id": "velvet_dinner",
+     "name": "Society dinner (full heal)",
+     "price": 24,
+     "heal": 999
+    },
+    {
+     "id": "velvet_wine",
+     "name": "Velvet wine",
+     "price": 16,
+     "give": {
+      "wine": 1
+     }
+    }
+   ]
+  },
+  "br_oasis_inn": {
+   "keeper": "Ama Owusu",
+   "greeting": "Shade, water and a clean bed. The water is free to anyone who asks nicely. The beds are not.",
+   "buys": [
+    "ale",
+    "honey",
+    "bread",
+    "cider",
+    "salt_lemonade"
+   ],
+   "sells": [
+    {
+     "id": "waterskin",
+     "name": "Waterskin",
+     "price": 30,
+     "give": {
+      "waterskin": 1
+     }
+    },
+    {
+     "id": "stew",
+     "name": "Oasis stew (full heal)",
+     "price": 10,
+     "heal": 999
+    },
+    {
+     "id": "lemonade",
+     "name": "Salted lemonade (no booze)",
+     "price": 4,
+     "give": {
+      "salt_lemonade": 1
+     }
+    },
+    {
+     "id": "pint",
+     "name": "Pint of ale",
+     "price": 4,
+     "give": {
+      "ale": 1
+     }
+    }
+   ],
+   "kitchen": [],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot in the shade",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room cooled by the oasis",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ],
+   "proposed": true
+  },
+  "br_glassworks": {
+   "keeper": "Rosa Lindqvist",
+   "greeting": "Everything here was sand this morning. Mind the furnace, and mind your elbows.",
+   "buys": [
+    "dune_glass",
+    "glass_beads",
+    "glass_flask",
+    "sun_lantern",
+    "glass_fox",
+    "wind_chime",
+    "sunstone_lens"
+   ],
+   "sells": [
+    {
+     "id": "dune_glass",
+     "name": "Dune glass",
+     "price": 60,
+     "give": {
+      "dune_glass": 1
+     }
+    }
+   ],
+   "kitchen": [],
+   "proposed": true
+  },
+  "br_caravan": {
+   "keeper": "Tarek Basma",
+   "greeting": "Everything that grows has a price somewhere else. I carry it there and take a small cut of the difference. Sit, show me your cargo.",
+   "buys": [
+    "dates",
+    "gum_arabic",
+    "acacia_thorns",
+    "baobab_fruit",
+    "baobab_pulp",
+    "marula_fruit",
+    "nutmeg",
+    "mace",
+    "cacao_pods",
+    "coconuts",
+    "mangoes",
+    "bananas",
+    "silk_cotton",
+    "bark_tubes",
+    "yucca_fibers",
+    "seed_pods",
+    "sea_grapes",
+    "tropical_almonds",
+    "palm_fronds",
+    "dune_glass",
+    "glass_beads",
+    "glass_flask",
+    "sun_lantern",
+    "glass_fox",
+    "wind_chime",
+    "sunstone_lens"
+   ],
+   "sells": [
+    {
+     "id": "waterskin",
+     "name": "Waterskin",
+     "price": 30,
+     "give": {
+      "waterskin": 1
+     }
+    }
+   ],
+   "kitchen": [],
+   "caravan": true,
+   "proposed": true
+  },
+  "br_dune_stables": {
+   "keeper": "Nasrin Qadir (DRAFT)",
+   "proposed": true,
+   "greeting": "Camels and desert horses, all raised for sand and sun. They know where the shade is better than you do.",
+   "buys": [],
+   "sells": [],
+   "horses": true,
+   "region": "desert"
+  },
+  "kingsreach_stables": {
+   "keeper": "Hollis Wren (DRAFT)",
+   "proposed": true,
+   "greeting": "Four old European lines, kept pure for a hundred years. Treat them like the nobility they think they are.",
+   "buys": [],
+   "sells": [],
+   "horses": true,
+   "region": "europe"
+  },
+  "marisol_stables": {
+   "keeper": "Elena Marisol Ortiz (DRAFT)",
+   "proposed": true,
+   "greeting": "Paso horses and cattle horses from across the sea. Smooth gaits, good hearts, and no patience for a bad rider.",
+   "buys": [],
+   "sells": [],
+   "horses": true,
+   "region": "latin"
+  },
+  "yh_forge": {
+   "forge": true,
+   "keeper": "Jin Yun",
+   "greeting": "Free blades for commoners, fair prices for everyone else. Mind the sparks."
+  },
+  "hd_forge": {
+   "forge": true,
+   "keeper": "Durik Deepstone",
+   "greeting": "Dwarven steel, and I will tell you which ore it came from."
+  },
+  "hd_market": {
+   "keeper": "Ketta Deepstone",
+   "greeting": "Moss-lit prices, and a little bit of secret trade. What came up from the surface today?",
+   "buys": [
+    "ash_pelt",
+    "basalt_claw",
+    "cinder_scale",
+    "cut_amethyst",
+    "cut_diamond",
+    "cut_emerald",
+    "cut_ruby",
+    "cut_sapphire",
+    "dune_glass",
+    "ember_fang",
+    "ember_hair",
+    "ember_horn",
+    "glass_beads",
+    "logs",
+    "magma_scale",
+    "ore",
+    "slag_heart",
+    "stone"
+   ],
+   "sells": [
+    {
+     "id": "buy_deep_bread",
+     "name": "Flintbraid bread",
+     "price": 12,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_deep_ale",
+     "name": "Deep ale",
+     "price": 14,
+     "give": {
+      "ale": 1
+     }
+    }
+   ]
+  },
+  "ap_spice": {
+   "keeper": "Nneka Obuya",
+   "greeting": "Spice, salt and honey. Smell first, then decide.",
+   "buys": [
+    "honey",
+    "sea_salt",
+    "wool",
+    "truffle"
+   ],
+   "sells": [
+    {
+     "id": "buy_honey",
+     "name": "Amber honey",
+     "price": 13,
+     "give": {
+      "honey": 1
+     }
+    },
+    {
+     "id": "buy_sea_salt",
+     "name": "Sea salt",
+     "price": 10,
+     "give": {
+      "sea_salt": 1
+     }
+    }
+   ]
+  },
+  "ap_tea": {
+   "keeper": "Dorje Tashi",
+   "greeting": "Tea first, prices second. Sit.",
+   "buys": [
+    "tea_leaves",
+    "green_tea",
+    "wool",
+    "hide"
+   ],
+   "sells": [
+    {
+     "id": "buy_tea_leaves",
+     "name": "Tea leaves",
+     "price": 6,
+     "give": {
+      "tea_leaves": 1
+     }
+    },
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_honey_tea",
+     "name": "Honey tea",
+     "price": 8,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "buy_wool",
+     "name": "Wool",
+     "price": 7,
+     "give": {
+      "wool": 1
+     }
+    }
+   ]
+  },
+  "ap_lantern": {
+   "keeper": "Haruka Mori",
+   "greeting": "A lantern for every door, and a chime for the wind that never comes.",
+   "buys": [
+    "dune_glass",
+    "glass_beads",
+    "sun_lantern",
+    "wind_chime",
+    "bamboo"
+   ],
+   "sells": [
+    {
+     "id": "buy_sun_lantern",
+     "name": "Sun lantern",
+     "price": 266,
+     "give": {
+      "sun_lantern": 1
+     }
+    },
+    {
+     "id": "buy_wind_chime",
+     "name": "Wind chime",
+     "price": 462,
+     "give": {
+      "wind_chime": 1
+     }
+    },
+    {
+     "id": "buy_glass_beads",
+     "name": "Glass beads",
+     "price": 42,
+     "give": {
+      "glass_beads": 1
+     }
+    }
+   ]
+  },
+  "ap_pastry": {
+   "keeper": "Lucia Marron",
+   "greeting": "Warm, sweet and the last one in the tray. The next tray is warmer.",
+   "buys": [
+    "berry_jam",
+    "honey",
+    "egg",
+    "milk"
+   ],
+   "sells": [
+    {
+     "id": "buy_bread",
+     "name": "Farmhouse bread",
+     "price": 11,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_apple_tart",
+     "name": "Apple tart",
+     "price": 20,
+     "give": {
+      "apple_tart": 1
+     }
+    },
+    {
+     "id": "buy_honey_cake",
+     "name": "Honey cake",
+     "price": 31,
+     "give": {
+      "honey_cake": 1
+     }
+    },
+    {
+     "id": "buy_berry_jam",
+     "name": "Berry jam",
+     "price": 17,
+     "give": {
+      "berry_jam": 1
+     }
+    }
+   ]
+  },
+  "gem_cutters_hall": {
+   "keeper": "Gilda Deepstone",
+   "greeting": "Rough stone on the bench, a clean saw in your hand, and nobody talks until the cut is done.",
+   "buys": [
+    "rough_amethyst",
+    "cut_amethyst",
+    "rough_emerald",
+    "cut_emerald",
+    "rough_sapphire",
+    "cut_sapphire",
+    "rough_ruby",
+    "cut_ruby",
+    "rough_diamond",
+    "cut_diamond"
+   ],
+   "sells": [
+    {
+     "id": "buy_rough_amethyst",
+     "name": "Rough amethyst",
+     "price": 38,
+     "give": {
+      "rough_amethyst": 1
+     }
+    },
+    {
+     "id": "buy_rough_emerald",
+     "name": "Rough emerald",
+     "price": 70,
+     "give": {
+      "rough_emerald": 1
+     }
+    }
+   ]
+  },
+  "deep_lake_dock": {
+   "keeper": "Rolf Emberstone",
+   "greeting": "Rods for lending, bait for selling, and a pier that has never once been rushed.",
+   "buys": [
+    "blind_cavefish",
+    "pale_perch",
+    "glow_eel",
+    "moonscale_carp",
+    "mackerel",
+    "snapper"
+   ],
+   "sells": [
+    {
+     "id": "buy_cave_bait",
+     "name": "Cave bait",
+     "price": 6,
+     "give": {
+      "cave_bait": 1
+     }
+    },
+    {
+     "id": "buy_fishing_rod",
+     "name": "Fishing rod",
+     "price": 40,
+     "give": {
+      "fishing_rod": 1
+     }
+    }
+   ]
+  },
+  "yh_baths": {
+   "keeper": "The bathhouse keeper (DRAFT)",
+   "greeting": "The mountain heats it, I only keep it tidy. Towels by the door, and please rinse first.",
+   "buys": [
+    "green_tea",
+    "honey_tea"
+   ],
+   "sells": [
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A basalt bench by the steam",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "bath",
+     "name": "The ember-warmed basin",
+     "kind": "bath",
+     "fee": 6,
+     "blurb": "A long soak with the glow on the water. Restores your mana."
+    },
+    {
+     "id": "night",
+     "name": "A warm-floored guest room",
+     "kind": "night",
+     "fee": 8,
+     "after": 18,
+     "blurb": "Sleep until 6 am on a floor the mountain keeps warm. Open after 6 pm."
+    }
+   ],
+   "proposed": true
+  },
+  "yh_garden": {
+   "keeper": "The garden keeper (DRAFT)",
+   "greeting": "Sit anywhere that is not the sand. The stones will do the rest.",
+   "buys": [],
+   "sells": [],
+   "rooms": [
+    {
+     "id": "sit",
+     "name": "Sit among the stones",
+     "kind": "bath",
+     "fee": 3,
+     "blurb": "Watch the sand ripple in the lava glow until your head clears. Restores your mana."
+    }
+   ],
+   "proposed": true
+  },
+  "yh_teahouse": {
+   "keeper": "The tea pavilion keeper (DRAFT)",
+   "greeting": "Hot tea, warm floor. The kettle has never once gone cold, and I have stopped asking why.",
+   "buys": [
+    "tea_leaves",
+    "honey",
+    "green_tea"
+   ],
+   "sells": [
+    {
+     "id": "buy_honey_tea",
+     "name": "Honey tea",
+     "price": 8,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 10,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_tea_leaves",
+     "name": "Tea leaves",
+     "price": 6,
+     "give": {
+      "tea_leaves": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "yh_fishmarket": {
+   "keeper": "The fishmonger (DRAFT)",
+   "greeting": "Fresh off the pier. Rods are lent for a few coins, and anything you catch, I will buy.",
+   "buys": [
+    "mackerel",
+    "snapper",
+    "blind_cavefish",
+    "pale_perch",
+    "glow_eel",
+    "moonscale_carp"
+   ],
+   "sells": [
+    {
+     "id": "buy_fishing_rod",
+     "name": "Fishing rod",
+     "price": 40,
+     "give": {
+      "fishing_rod": 1
+     }
+    },
+    {
+     "id": "buy_mackerel",
+     "name": "Mackerel",
+     "price": 8,
+     "give": {
+      "mackerel": 1
+     }
+    },
+    {
+     "id": "buy_snapper",
+     "name": "Red snapper",
+     "price": 17,
+     "give": {
+      "snapper": 1
+     }
+    }
+   ],
+   "proposed": true
+  },
+  "mv_tea_terrace": {
+   "keeper": "Dilini Fernando",
+   "greeting": "Sit down, the kettle is on. Black tea, green tea, whatever the hills sent this week.",
+   "proposed": true,
+   "buys": [
+    "tea_leaves",
+    "black_tea",
+    "green_tea",
+    "honey_tea",
+    "cinnamon",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "buy_black_tea",
+     "name": "Island black tea",
+     "price": 9,
+     "give": {
+      "black_tea": 1
+     }
+    },
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 8,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_tea_leaves",
+     "name": "Tea leaves",
+     "price": 6,
+     "give": {
+      "tea_leaves": 1
+     }
+    }
+   ]
+  },
+  "mv_spice_market": {
+   "keeper": "Amara Jayasinghe",
+   "greeting": "Cinnamon from the hills, salt from the flats, coconuts from the tree behind you. Bring me anything that grew, and I will find it a home.",
+   "proposed": true,
+   "buys": [
+    "cinnamon",
+    "coconut",
+    "sea_salt",
+    "rice",
+    "bamboo",
+    "honey",
+    "tea_leaves"
+   ],
+   "sells": [
+    {
+     "id": "buy_cinnamon",
+     "name": "Cinnamon bark",
+     "price": 12,
+     "give": {
+      "cinnamon": 1
+     }
+    },
+    {
+     "id": "buy_coconut",
+     "name": "Coconut",
+     "price": 7,
+     "give": {
+      "coconut": 1
+     }
+    },
+    {
+     "id": "buy_rice",
+     "name": "Rice",
+     "price": 6,
+     "give": {
+      "rice": 1
+     }
+    },
+    {
+     "id": "buy_salt",
+     "name": "Sea salt",
+     "price": 9,
+     "give": {
+      "sea_salt": 1
+     }
+    }
+   ]
+  },
+  "mv_fishers_coop": {
+   "keeper": "Ravi Selvaraj",
+   "greeting": "The co-op buys fair and sells fresh. Rods are lent for a few coins, and the day's catch is on the board.",
+   "proposed": true,
+   "buys": [
+    "mackerel",
+    "snapper",
+    "blind_cavefish",
+    "pale_perch",
+    "glow_eel",
+    "moonscale_carp",
+    "sea_salt",
+    "smoked_fish"
+   ],
+   "sells": [
+    {
+     "id": "buy_fishing_rod",
+     "name": "Fishing rod",
+     "price": 40,
+     "give": {
+      "fishing_rod": 1
+     }
+    },
+    {
+     "id": "buy_mackerel",
+     "name": "Mackerel",
+     "price": 8,
+     "give": {
+      "mackerel": 1
+     }
+    },
+    {
+     "id": "buy_snapper",
+     "name": "Red snapper",
+     "price": 17,
+     "give": {
+      "snapper": 1
+     }
+    }
+   ]
+  },
+  "mv_lagoon_inn": {
+   "keeper": "Priya Nadarajah",
+   "greeting": "Fish curry is ready, the verandah is cool and there is a room over the water if you want one.",
+   "proposed": true,
+   "buys": [
+    "fish_curry",
+    "mackerel",
+    "snapper",
+    "rice",
+    "coconut",
+    "cinnamon",
+    "black_tea",
+    "bread"
+   ],
+   "sells": [
+    {
+     "id": "curry",
+     "name": "Island fish curry (full heal)",
+     "price": 10,
+     "heal": 999
+    },
+    {
+     "id": "buy_coconut_drink",
+     "name": "Fresh coconut",
+     "price": 4,
+     "give": {
+      "coconut": 1
+     }
+    },
+    {
+     "id": "buy_black_tea",
+     "name": "Island black tea",
+     "price": 8,
+     "give": {
+      "black_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cushion on the verandah",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room over the water",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "rayna_pack": {
+   "keeper": "Rayna Kimura",
+   "name": "Rayna's Field Workshop",
+   "portable": true,
+   "proposed": true,
+   "greeting": "Nails, planks, stone and bamboo, straight out of the pack. Do not tell the lumber yard.",
+   "buys": [
+    "logs",
+    "stone",
+    "plank",
+    "nails",
+    "bamboo",
+    "iron_bar"
+   ],
+   "sells": [
+    {
+     "id": "buy_logs",
+     "name": "Logs",
+     "price": 4,
+     "give": {
+      "logs": 1
+     }
+    },
+    {
+     "id": "buy_stone",
+     "name": "Stone",
+     "price": 8,
+     "give": {
+      "stone": 1
+     }
+    },
+    {
+     "id": "buy_plank",
+     "name": "Planks",
+     "price": 6,
+     "give": {
+      "plank": 1
+     }
+    },
+    {
+     "id": "buy_nails",
+     "name": "Nails",
+     "price": 8,
+     "give": {
+      "nails": 1
+     }
+    },
+    {
+     "id": "buy_bamboo",
+     "name": "Bamboo",
+     "price": 3,
+     "give": {
+      "bamboo": 1
+     }
+    },
+    {
+     "id": "buy_iron_bar",
+     "name": "Iron bar",
+     "price": 12,
+     "give": {
+      "iron_bar": 1
+     }
+    }
+   ]
+  },
+  "ti_pearl_hut": {
+   "keeper": "Aishath Naseem",
+   "greeting": "Pearls in the bowl, shells on the rack. Bring me what the lagoon gives you and I will tell you what it is worth.",
+   "proposed": true,
+   "buys": [
+    "pearl",
+    "black_pearl",
+    "conch_shell",
+    "coconut",
+    "mackerel",
+    "snapper",
+    "sea_salt"
+   ],
+   "sells": [
+    {
+     "id": "buy_conch",
+     "name": "Conch shell",
+     "price": 20,
+     "give": {
+      "conch_shell": 1
+     }
+    },
+    {
+     "id": "buy_salt",
+     "name": "Sea salt",
+     "price": 9,
+     "give": {
+      "sea_salt": 1
+     }
+    }
+   ]
+  },
+  "ti_reef_cafe": {
+   "keeper": "Mariyam Shifa",
+   "greeting": "Tuna, coconut and flatbread. If you wanted something else, the boats were not cooperating.",
+   "proposed": true,
+   "buys": [
+    "mas_huni",
+    "mackerel",
+    "snapper",
+    "coconut",
+    "rice",
+    "black_tea",
+    "bread"
+   ],
+   "sells": [
+    {
+     "id": "buy_mas_huni",
+     "name": "Mas huni",
+     "price": 14,
+     "give": {
+      "mas_huni": 1
+     }
+    },
+    {
+     "id": "buy_coconut",
+     "name": "Fresh coconut",
+     "price": 5,
+     "give": {
+      "coconut": 1
+     }
+    },
+    {
+     "id": "buy_black_tea",
+     "name": "Island black tea",
+     "price": 8,
+     "give": {
+      "black_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A hammock on the deck",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room over the lagoon",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  }
+ },
+ "investments": [
+  {
+   "id": "fern_garden",
+   "npc": "fern",
+   "name": "Fern's Leaf Garden",
+   "cost": 240,
+   "daily": 8,
+   "blurb": "Medical plants, grown deep in the Gloomwild. Back him with 240 gold and he sends you 8 gold every morning.",
+   "pitch": [
+    "Okay, so, I grow leaf that closes wounds and calms bellyaches. People pay. The trouble is, I need a second trellis and a rain barrel and some very patient dirt.",
+    "Back me with 240 gold and I will send you 8 gold every single morning. Not a loan. A friendship with a dividend."
+   ],
+   "thanks": [
+    "Whoa. Okay. You are officially my favourite person this week. The trellis is going up tomorrow.",
+    "Look for the coins at dawn. If a coin is ever late, it is because a monkey stole it, and I will personally apologise to you."
+   ],
+   "later": "The garden is doing great. Eight coins a day, like we said. Tell the leaf I said hi."
+  },
+  {
+   "id": "sahrani_caravan",
+   "npc": "tarek_basma",
+   "name": "The Sahrani Caravan",
+   "cost": 500,
+   "daily": 26,
+   "blurb": "A share in the Sahrani caravan through the Barren Reach. Back it with 500 gold and it pays 26 gold every morning.",
+   "pitch": [
+    "Every cart that leaves here comes back heavier. I need two more camels, a better tarp and a guard I can afford.",
+    "A share costs 500 gold. You get 26 gold every morning, rain or sand."
+   ],
+   "thanks": [
+    "Done. Your name goes on the ledger, in ink, which out here is a sign of respect.",
+    "Look for the coins at dawn. If the caravan is late, so are they."
+   ],
+   "later": "The caravan is in the black, and so are you. Twenty-six a day, as agreed."
+  },
+  {
+   "id": "rosa_glassworks",
+   "npc": "rosa_lindqvist",
+   "name": "Rosa's Glass Furnace",
+   "cost": 420,
+   "daily": 22,
+   "blurb": "A second furnace and a cart to carry glass to the caravan. Back Rosa with 420 gold and it pays 22 gold every morning.",
+   "pitch": [
+    "One furnace is one pair of lungs and one bad back. A second furnace and a boy to work the bellows and I could double what I sell.",
+    "Back me with 420 gold. I will send you 22 gold every morning, and the first fox that comes out perfect."
+   ],
+   "thanks": [
+    "Then it is done. The bellows boy starts tomorrow, and so does the second fire.",
+    "Look for the coins at dawn. If they are late, the glass is still cooling."
+   ],
+   "later": "The second furnace never goes cold. Twenty-two gold a day, as promised."
+  }
+ ],
+ "caravan": {
+  "shop": "br_caravan",
+  "base": 0.3,
+  "perTier": 0.05,
+  "tiers": [
+   [
+    0,
+    "Stranger"
+   ],
+   [
+    200,
+    "Known face"
+   ],
+   [
+    600,
+    "Regular"
+   ],
+   [
+    1500,
+    "Trusted partner"
+   ],
+   [
+    4000,
+    "Caravan friend"
+   ]
+  ],
+  "blurb": "Dates, spices, gum and glass fetch more here than anywhere else, and the more you trade, the better the rate."
+ }
+}
