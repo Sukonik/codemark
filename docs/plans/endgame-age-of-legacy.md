@@ -1,5 +1,7 @@
 # CODEMARK | EndGame: The Age of Legacy (planned discussion, DRAFT)
 
+> **Gate (Nate, v0.30):** Kingdom 8 and the isles around it (the Third Sea, Nanhai Island) cannot be reached until Kingdom 7 is beaten. Ferries, charts and rumors must not open a route earlier.
+
 **Edition 1, Simple RPG.** Status: planned endgame discussion for Cole. New storyline: **The Eighth Signal**. Nothing here is implemented. Names, spells, island placements and economics are proposals. Do not treat any of it as canon until Nate reviews it.
 
 Kingdom 7 concludes the original conflict. **Kingdom 8 begins the next adventure.** The player goes from an Earth-born adventurer trying to understand the world to an established figure with a house, influence, wealth, companions and a legacy.

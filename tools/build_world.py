@@ -1246,6 +1246,63 @@ for b in TI_BUILDINGS:
 buildings += TI_BUILDINGS
 crect(392, 597, 392, 602, ":"); crect(392, 602, 401, 602, ":"); crect(385, 599, 401, 599, ":"); crect(401, 598, 401, 599, ":")   # little paths between the hut, cafe, boatyard and pier
 TI_LAMPS = [[386, 599], [392, 600], [400, 599], [440, 636]]
+
+# ---- v0.30 LIENHOA (DRAFT, Vietnam inspired): the map grows 110 more columns east. A lantern town in a river delta: a lotus pond and pagoda, canals with bridges, rice terraces, a floating market, and a ferry from Hithi Cay. ----
+EXT8 = 110
+for _yy, _row in enumerate(g):
+    _row.extend(("~" if 550 <= _yy < 649 else "H") * EXT8)
+for _r in north: _r.extend("T" * EXT8)
+W += EXT8
+LH = (546, 600)
+_blob(LH[0], LH[1], 30, 28, "n"); _blob(LH[0], LH[1], 25, 23, ".", ph=0.8)      # the delta island: sand ring, green inside
+crect(476, 610, 483, 611, "=")                                                  # Hithi Cay East Pier
+crect(506, 610, 519, 611, "=")                                                  # Lienhoa Landing
+crect(519, 600, 574, 601, ":")                                                  # Lantern Street
+crect(519, 610, 574, 611, ":")                                                  # the south street
+crect(546, 586, 547, 626, ":")                                                  # the Lotus Avenue
+crect(538, 591, 555, 608, "P")                                                  # Lotus Square
+crect(546, 600, 547, 601, ":")
+crect(537, 583, 542, 589, "~"); crect(551, 583, 556, 589, "~")                  # the lotus ponds either side of the pagoda
+crect(520, 616, 574, 617, "~")                                                  # the long canal
+for _bx in (527, 546, 566): crect(_bx, 616, _bx + 1, 617, "=")                  # bridges over it (the avenue crosses at 546)
+crect(556, 582, 565, 590, "s")                                                  # rice terraces, north-east
+for _yy in range(583, 591, 2): crect(557, _yy, 564, _yy, "W")
+crect(546, 626, 547, 636, "=")                                                  # the boardwalk down to the floating market
+crect(530, 636, 563, 637, "=")                                                  # the floating market boardwalk
+LH_PADS = [(538, 619, 5, 4), (551, 619, 5, 4), (557, 619, 5, 4), (561, 612, 0, 0)][:3] + [(530, 578, 6, 5), (523, 584, 6, 5), (556, 577, 6, 4)]
+for _px, _py, _pw, _ph in LH_PADS:
+    for _yy in range(_py - 1, _py + _ph + 1):
+        for _xx in range(_px - 1, _px + _pw + 1):
+            if g[_yy][_xx] in "n.": g[_yy][_xx] = "."
+LH_BUILDINGS = [
+    {"id": "lh_ferry_house", "name": "Lienhoa Ferry House", "kind": "hall", "look": "quayhouse", "x": 521, "y": 595, "w": 6, "h": 5, "roof": "#3a6a8a", "door": [523, 600],
+     "keeper": "Tran Quoc Hung", "lines": ["A blue-roofed office at the head of the landing, with a ferry board chalked in two languages and a brass bell for latecomers. A paper lantern hangs in every window.", "Tran Quoc Hung writes down every boat. He says the delta has more boats than people and that only the people complain."]},
+    {"id": "lh_steam_pot", "name": "The Steam Pot", "kind": "shop", "look": "ochre", "x": 529, "y": 594, "w": 6, "h": 6, "roof": "#7a4a2a", "door": [531, 600],
+     "keeper": "Bui Thi Lan", "lines": ["A narrow ochre shophouse with a big pot on the step. The steam smells of star anise, ginger and charred onion before you can read the sign.", "Bui Thi Lan has made the broth since before sunrise. She says the secret is the first hour, and she will not say which hour that is."]},
+    {"id": "lh_lotus_pagoda", "name": "The Lotus Pillar Pagoda", "kind": "hall", "look": "lotus", "x": 543, "y": 584, "w": 7, "h": 6, "roof": "#c8402a", "door": [546, 590],
+     "keeper": "Thay Minh Tue", "lines": ["A small red-roofed shrine on a single stone pillar, standing in a pond of pink lotus. A stone path crosses the water to a bell and a bowl of incense.", "Thay Minh Tue keeps the pagoda. He says the lotus grows out of mud and never seems embarrassed about it."]},
+    {"id": "lh_egg_coffee", "name": "The Egg Coffee House", "kind": "shop", "look": "ochre", "x": 557, "y": 594, "w": 6, "h": 6, "roof": "#2a6a5a", "door": [559, 600],
+     "keeper": "Pham Minh Chau", "lines": ["A tall, slim shophouse with low stools on the pavement and a copper pot on every table. The whole street smells of dark coffee and sweet cream.", "Pham Minh Chau whisks the cream until it holds a spoon. He swears the recipe came from a winter with no milk and a great deal of imagination."]},
+    {"id": "lh_silk_lanterns", "name": "Silk and Lantern Works", "kind": "shop", "look": "ochre", "x": 565, "y": 593, "w": 7, "h": 7, "roof": "#8a3a2a", "door": [568, 600],
+     "keeper": "Le Thu Ha", "lines": ["A workshop ceiling hung with a hundred paper lanterns in every color, and a loom clacking at the back. The light in here is the color of a late afternoon that never ends.", "Le Thu Ha weaves the silk and folds the lanterns. She says a lantern is a wish with a wick."]},
+    {"id": "lh_puppet_theatre", "name": "The Water Puppet Theatre", "kind": "hall", "look": "boathouse", "x": 521, "y": 603, "w": 8, "h": 6, "roof": "#a8402a", "door": [524, 609],
+     "keeper": "Nguyen Hoang Yen", "lines": ["A pavilion standing in a shallow pond, with a painted gate and a curtain of bamboo. The puppets dance on the water and the puppeteers stand hidden waist-deep behind the screen.", "Nguyen Hoang Yen leads the troupe. The stories are old: a dragon, a fisher, a buffalo boy and a very smug fish. The fish always wins."]},
+    {"id": "lh_market_hall", "name": "Lienhoa Market Hall", "kind": "shop", "look": "ropeloft", "x": 534, "y": 604, "w": 7, "h": 6, "roof": "#c8a050", "door": [537, 610],
+     "keeper": "Vo Van Tam", "lines": ["A covered hall of baskets and sacks, with rice stacked to the rafters and a smell of fish sauce, lime and fresh herbs. Every stall has a scale and a stool.", "Vo Van Tam keeps the hall. He buys what the delta grows and sells what the delta needs, and he is never, ever, in a hurry."]},
+    {"id": "lh_baskets", "name": "The Net and Basket Cooperative", "kind": "hall", "look": "dockshed", "x": 554, "y": 604, "w": 7, "h": 6, "roof": "#3a6a8a", "door": [557, 610],
+     "keeper": "Dang Van Bao", "lines": ["A shed of woven baskets, fish traps and round coracle boats stacked on end. The weavers sit in a row, and a radio plays something slow.", "Dang Van Bao leads the weavers. He says a good basket knows exactly what it is carrying."]},
+    {"id": "lh_boat_fruit", "name": "The Fruit Boat", "kind": "shop", "look": "dockshed", "x": 532, "y": 632, "w": 6, "h": 4, "roof": "#c8802a", "door": [534, 636],
+     "keeper": "Ngo Thi Mai", "lines": ["A long wooden boat tied to the boardwalk, heaped with pineapple, lotus seed pods and green coconut. A pole at the bow holds up a sample of everything for sale.", "Ngo Thi Mai says the first rule of the floating market is that you can hear it before you see it. The second rule is bring small change."]},
+    {"id": "lh_boat_craft", "name": "The Conical Hat Boat", "kind": "shop", "look": "dockshed", "x": 555, "y": 632, "w": 6, "h": 4, "roof": "#8a6a3a", "door": [557, 636],
+     "keeper": "Hoang Van Khoa", "lines": ["A flat boat piled with woven hats, rice paper and bundled incense, shaded by a tilted cone of palm leaf. Everything on it is for sale and everything on it is also a little bit of an umbrella.", "Hoang Van Khoa trades hats for stories. He says the best price for a conical hat is a good argument."]},
+]
+for b in LH_BUILDINGS:
+    crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, "%")
+    crect(b["door"][0], b["door"][1], b["door"][0], b["door"][1], ":" if b["door"][1] < 628 else "=")
+buildings += LH_BUILDINGS
+crect(524, 609, 524, 610, ":")
+LH_CHESTS = [{"id": "ch_lienhoa_1", "x": 531, "y": 586}, {"id": "ch_lienhoa_2", "x": 570, "y": 606}]
+LH_LAMPS = [[x, 599] for x in (521, 527, 534, 541, 552, 558, 564, 572)] + [[x, 612] for x in (520, 530, 541, 553, 563, 573)] + [[545, y] for y in (590, 604, 614, 624)] + [[548, y] for y in (590, 604, 614, 624)] + [[512, 609], [483, 609], [534, 638], [545, 638], [557, 638]]
 for _x, _y in [(155, 616), (158, 620), (156, 626), (161, 632), (166, 628), (170, 618), (174, 634), (180, 628), (200, 630), (205, 618), (208, 634), (213, 626), (216, 618), (212, 636), (166, 612), (246, 636), (240, 632)]:
     g[_y][_x] = "Q"                                                  # v0.25.5: gem seams in the deep rock (Q: a rock on basalt)
 HD_BUILDINGS = [
@@ -1355,6 +1412,7 @@ world = {
         *FAR_CHESTS,
         *GLOOM_CHESTS,
         *TI_CHESTS,   # v0.29.2: one on each of the ten smaller isles
+        *LH_CHESTS,   # v0.30: two in Lienhoa
     ],
     "notes": TI_NOTES,   # v0.29.2: readable logbook pages
     "caches": [   # romance quest search spots; each is far from doors, people, plots and chests (tools/test_spacing.mjs checks it)
@@ -1374,6 +1432,7 @@ world = {
         {"id": "barren_reach", "name": "The Barren Reach", "rect": BR, "wildRects": [[146, 476, 256, 506]]},
         {"id": "yuhold", "name": "Yuhold", "rect": YH},
         {"id": "maravel", "name": "Maravel", "rect": [286, 568, 354, 642]},   # v0.27.4
+        {"id": "lienhoa", "name": "Lienhoa", "rect": [514, 570, 578, 640]},   # v0.30: the delta town (DRAFT, Vietnam inspired)
         *[{"id": _id, "name": _nm, "rect": [_cx - _rx - 2, _cy2 - _ry - 2, _cx + _rx + 2, _cy2 + _ry + 2]} for (_id, _nm, _cx, _cy2, _rx, _ry, _k) in TI],   # v0.29: the Twelve Isles
         {"id": "hammerdeep", "name": "Hammerdeep", "rect": HD},
         {"id": "hawkfall", "name": "Hawkfall", "rect": HF},
@@ -1416,7 +1475,10 @@ world = {
         {"id": "yh_gate_pier", "name": "The Gate Pier", "rect": [252, 634, 254, 638], "launch": [256, 636], "ferry": {"to": ["yh_harbor_pier", "mv_landing"]}},
         {"id": "mv_landing", "name": "Maravel Landing", "rect": [287, 599, 296, 600], "launch": [286, 599], "ferry": {"to": ["yh_gate_pier"]}},   # v0.27.4
         {"id": "mv_east_pier", "name": "Maravel East Pier", "rect": [355, 599, 362, 600], "launch": [363, 599], "ferry": {"to": ["ti_pier"]}},   # v0.29
-        {"id": "ti_pier", "name": "Bodu Cay Pier", "rect": [380, 599, 384, 600], "launch": [379, 599], "ferry": {"to": ["mv_east_pier"]}},   # v0.29: the Twelve Isles
+        {"id": "ti_pier", "name": "Bodu Cay Pier", "rect": [380, 599, 384, 600], "launch": [379, 599], "ferry": {"to": ["mv_east_pier", "ti_hithi_pier"]}},
+        {"id": "ti_hithi_pier", "name": "Hithi Cay East Pier", "rect": [477, 610, 483, 611], "launch": [484, 610], "ferry": {"to": ["ti_pier", "lh_landing"]}},   # v0.30
+        {"id": "lh_landing", "name": "Lienhoa Landing", "rect": [506, 610, 513, 611], "launch": [505, 610], "ferry": {"to": ["ti_hithi_pier"]}},   # v0.30: the delta town
+        {"id": "lh_floating_dock", "name": "Floating Market Dock", "rect": [546, 636, 547, 637], "launch": [546, 638]},   # v0.29: the Twelve Isles
         {"id": "mv_fishers_dock", "name": "Fishers' Dock", "rect": [321, 631, 322, 640], "launch": [321, 641]},
     ],
     "sea": {
@@ -1424,7 +1486,7 @@ world = {
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *YH_PIER_LAMPS, *MV_LAMPS, *HD_LAMPS, *TI_LAMPS],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *YH_PIER_LAMPS, *MV_LAMPS, *HD_LAMPS, *TI_LAMPS, *LH_LAMPS],
     "fauna": FAUNA + OR_FAUNA + LY_FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 55, 31], "max": 7},
@@ -1458,6 +1520,7 @@ world = {
         {"enemy": "harmony_dugong", "rect": [262, 590, 290, 646], "max": 1, "sea": True},
         {"enemy": "harmony_dugong", "rect": [396, 578, 410, 588], "max": 2, "sea": True}, {"enemy": "phantom_jelly", "rect": [396, 614, 410, 624], "max": 2, "sea": True},   # v0.29: the calm lagoon
         {"enemy": "topaz_octopus", "rect": [386, 556, 400, 566], "max": 2, "sea": True}, {"enemy": "vortex_barracuda", "rect": [386, 636, 400, 646], "max": 2, "sea": True}, {"enemy": "aegis_sea_turtle", "rect": [462, 576, 467, 581], "max": 2, "sea": True},   # v0.29: the outer reef
+        {"enemy": "harmony_dugong", "rect": [486, 586, 504, 600], "max": 2, "sea": True}, {"enemy": "aegis_sea_turtle", "rect": [486, 620, 504, 640], "max": 2, "sea": True}, {"enemy": "topaz_octopus", "rect": [490, 554, 574, 566], "max": 2, "sea": True}, {"enemy": "phantom_jelly", "rect": [580, 580, 588, 640], "max": 2, "sea": True},   # v0.30: the delta waters
         {"enemy": "rift_hammerhead", "rect": [262, 552, 369, 566], "max": 2, "sea": True},   # v0.27.5: deep water around Maravel
         {"enemy": "vortex_barracuda", "rect": [262, 552, 369, 566], "max": 3, "sea": True},
         {"enemy": "cold_manta", "rect": [355, 568, 368, 646], "max": 2, "sea": True},
@@ -1517,9 +1580,9 @@ for y in range(-NN, len(g)):
                 _set(x, y, _tc(_pick(b["mix"]), 8 if b["id"] in ("oasis", "arid") else _GROUND[c])); break
 _busy = [(b["x"] - 1, b["y"] - 1, b["x"] + b["w"], b["y"] + b["h"]) for b in buildings]
 _busy += [(b["door"][0] - 5, b["door"][1] - 1, b["door"][0] + 5, b["door"][1] + 6) for b in buildings if b.get("door")]   # keep every doorstep and base yard clear
-_busy += [(q["rect"][0] - 1, q["rect"][1] - 1, q["rect"][0] + q["rect"][2], q["rect"][1] + q["rect"][3]) for q in json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "land.json").read_text())["plots"] if q["place"] == "maravel"]   # v0.27.4: no palms on the housing lots
+_busy += [(q["rect"][0] - 1, q["rect"][1] - 1, q["rect"][0] + q["rect"][2], q["rect"][1] + q["rect"][3]) for q in json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "land.json").read_text())["plots"] if q["place"] in ("maravel", "lienhoa")]   # v0.27.4 (and v0.30): no palms on the housing lots
 _npcs = json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "npcs.json").read_text())["npcs"]
-_pts = [(n["x"], n["y"]) for n in _npcs if "x" in n and "y" in n] + [tuple(f) for f in world["fires"]] + [tuple(l) for l in world["lamps"]] + [(c["x"], c["y"]) for c in world["chests"]] + [(c["x"], c["y"]) for c in world["caches"]]
+_pts = [(n["x"], n["y"]) for n in _npcs if "x" in n and "y" in n] + [tuple(f) for f in world["fires"]] + [tuple(l) for l in world["lamps"]] + [(c["x"], c["y"]) for c in world["chests"]] + [(c["x"], c["y"]) for c in world["caches"]] + [(n["x"], n["y"]) for n in world["notes"]] + [(b["x"], b["y"]) for b in json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "treasure.json").read_text())["boxes"]]
 for gr in _TR["groves"]:
     r = _pl[gr["place"]]; on = gr["on"]; want = gr["n"]; tries = 0; planted = []
     while len(planted) < want and tries < 4000:

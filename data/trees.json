@@ -1231,7 +1231,8 @@
     "ti_nolhi",
     "ti_sandy",
     "ti_velaa",
-    "ti_dhoni"
+    "ti_dhoni",
+    "lienhoa"
    ],
    "mix": {
     "coconut_palm": 4,
@@ -1490,6 +1491,17 @@
     "coconut_palm": 6,
     "banana_plant": 1,
     "beach_almond": 2
+   }
+  },
+  {
+   "place": "lienhoa",
+   "on": "n",
+   "n": 24,
+   "mix": {
+    "coconut_palm": 5,
+    "banana_plant": 2,
+    "beach_almond": 1,
+    "mango_tree": 1
    }
   }
  ]

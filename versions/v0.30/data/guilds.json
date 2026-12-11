@@ -1,0 +1,745 @@
+{
+ "note": "Canon-draft. Names, leaders and bases come from docs/lore/characters.json. Perks and fees are placeholders.",
+ "guilds": [
+  {
+   "id": "stonebound",
+   "name": "The Stonebound",
+   "kind": "trade",
+   "leader": "Orrin Slate",
+   "base": "Cairn",
+   "blurb": "Builders, masons and miners. They build roads, houses and bridges.",
+   "join": {
+    "gold": 120,
+    "skills": {
+     "mining": 2
+    }
+   },
+   "perk": {
+    "buildDiscount": 0.2
+   },
+   "perkText": "20% off building materials",
+   "crest": "guild:stonebound"
+  },
+  {
+   "id": "redaxe",
+   "name": "The Red Axe",
+   "kind": "combat",
+   "weapon": "Axe",
+   "leader": "Tova Grimsdottir",
+   "base": "Cairn",
+   "blurb": "Woodcutters and miners who learned to fight with their tools.",
+   "join": {
+    "gold": 90,
+    "skills": {
+     "melee": 3
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield an axe (the Red Axe heals you as you strike)",
+   "crest": "combat:redaxe",
+   "weaponId": "red_axe",
+   "armoryLine": "Tova lifts the Red Axe off its pegs. \"Every member carries one. Yours has been waiting.\""
+  },
+  {
+   "id": "twinfangs",
+   "name": "The Twin Fangs",
+   "kind": "combat",
+   "weapon": "Dual blades",
+   "leader": "Kaia Marlowe",
+   "base": "Saltby",
+   "blurb": "Fast, dirty fighting learned on the docks.",
+   "join": {
+    "gold": 80,
+    "skills": {
+     "melee": 2
+    }
+   },
+   "perk": {
+    "doubleStrike": 0.15
+   },
+   "perkText": "15% extra chance to strike twice while you wield dual blades (Cyan Fangs can stun)",
+   "crest": "combat:twinfangs",
+   "weaponId": "cyan_fangs",
+   "armoryLine": "Kaia flips the Cyan Fangs across the counter, handle first. \"Don't drop them. They're faster than you.\""
+  },
+  {
+   "id": "wayfinders",
+   "name": "The Wayfinders",
+   "kind": "explorers",
+   "leader": "Ines Calloway",
+   "base": "Saltby",
+   "blurb": "They chart roads other people fear.",
+   "join": {
+    "gold": 60,
+    "discovered": [
+     "camp",
+     "saltby",
+     "cairn"
+    ],
+    "hint": "Visit Wayfarers' Rest, Saltby and Cairn first"
+   },
+   "perk": {},
+   "perkText": "Expedition maps arrive in a later update",
+   "crest": "guild:wayfinders"
+  },
+  {
+   "id": "ska_bards",
+   "name": "The Ska Bard Guild",
+   "kind": "bards",
+   "leader": "Maribel Riddim",
+   "base": "Port Marisol",
+   "blurb": "Horns, guitars and washboards. The guild teaches the off-beat, sells instruments, and sends bards to play for tips.",
+   "join": {
+    "gold": 80,
+    "skills": {},
+    "hint": "Open to anyone who can keep a beat"
+   },
+   "perk": {
+    "musicXp": 0.25
+   },
+   "perkText": "25% more Music XP",
+   "crest": "guild:ska_bards",
+   "stage": true
+  },
+  {
+   "id": "power_metal_bards",
+   "name": "The Power Metal Bard Guild",
+   "kind": "bards",
+   "leader": "Dagny Ironvoice",
+   "base": "Kingsreach",
+   "blurb": "Fast, loud and proud. The guild plays at the royal feasts and runs the Silver Lute Tournament with Rowan Valcrest. DRAFT guild.",
+   "join": {
+    "gold": 100,
+    "skills": {
+     "music": 1
+    },
+    "hint": "Needs a little Music skill and 100 gold"
+   },
+   "perk": {
+    "musicXp": 0.25
+   },
+   "perkText": "25% more Music XP",
+   "crest": "guild:power_metal_bards",
+   "stage": false
+  },
+  {
+   "id": "silveredge",
+   "name": "The Silver Edge",
+   "kind": "combat",
+   "weapon": "Sword",
+   "leader": "Valeria Stormcrest",
+   "base": "Kingsreach",
+   "blurb": "The most respected sword school in the seven kingdoms. Clean footwork, no showing off. DRAFT guild.",
+   "join": {
+    "gold": 150,
+    "skills": {
+     "melee": 5
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield a sword (the Silver Edge turns a blow aside)",
+   "crest": "combat:silveredge",
+   "weaponId": "silver_edge",
+   "armoryLine": "Valeria lifts the Silver Edge from its rack and turns it so the light runs down the blade. \"Do not show it off. Use it.\""
+  },
+  {
+   "id": "hawkline",
+   "name": "The Hawkline",
+   "kind": "combat",
+   "weapon": "Bow",
+   "leader": "Zainab Qadir",
+   "base": "Lyceria",
+   "blurb": "Archers who train against the desert wind. They keep the road and they do not miss twice. DRAFT guild.",
+   "join": {
+    "gold": 120,
+    "skills": {
+     "melee": 4
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield a bow (the Hawkline Bow brings luck)",
+   "crest": "combat:hawkline",
+   "weaponId": "hawkline_bow",
+   "armoryLine": "Zainab sets the Hawkline Bow in your hands and adjusts your grip without asking. \"Breathe out as you loose. The wind will do the rest.\""
+  },
+  {
+   "id": "quietknives",
+   "name": "The Quiet Knives",
+   "kind": "combat",
+   "weapon": "Dagger",
+   "leader": "Odessa Moreau",
+   "base": "Port Marisol",
+   "blurb": "Duelists, bodyguards and, some say, assassins. They are polite about it. DRAFT guild.",
+   "join": {
+    "gold": 110,
+    "skills": {
+     "melee": 4
+    }
+   },
+   "perk": {
+    "doubleStrike": 0.1,
+    "damage": 1
+   },
+   "perkText": "+1 damage and a 10% extra chance to strike twice while you wield a dagger (the Quiet Knife brings luck)",
+   "crest": "combat:quietknives",
+   "weaponId": "quiet_knife",
+   "armoryLine": "Odessa slides the Quiet Knife across the table without a sound. \"Members only. Please do not announce it.\""
+  },
+  {
+   "id": "lantern_exchange",
+   "name": "The Lantern Exchange",
+   "kind": "trade",
+   "leader": "Saffi Morad",
+   "base": "Lyceria",
+   "blurb": "Merchants and traders. They set the prices across the seven kingdoms, and the lantern seal opens any market. DRAFT guild.",
+   "join": {
+    "gold": 200,
+    "skills": {
+     "commerce": 4
+    }
+   },
+   "perk": {
+    "sellBonus": 0.1
+   },
+   "perkText": "10% better prices when you sell",
+   "crest": "guild:lantern_exchange"
+  },
+  {
+   "id": "brewers_hall",
+   "name": "The Brewers' Hall",
+   "kind": "trade",
+   "leader": "Gwen Barleycote",
+   "base": "Emberwell",
+   "blurb": "Brewers and vintners. Every licensed tavern buys through the hall, and your brewery can join. DRAFT guild.",
+   "join": {
+    "gold": 100,
+    "skills": {
+     "brewing": 3
+    }
+   },
+   "perk": {
+    "brewXp": 0.25
+   },
+   "perkText": "25% more Brewing XP",
+   "crest": "guild:brewers_hall"
+  },
+  {
+   "id": "longspear",
+   "name": "The Long Spear",
+   "kind": "combat",
+   "weapon": "Spear",
+   "leader": "Tariq Mansour",
+   "base": "Lyceria",
+   "blurb": "Caravan guards who fight in formation. This is their Lyceria hall, on the spice road; the old home hall in Barren Reach comes later. DRAFT guild.",
+   "join": {
+    "gold": 130,
+    "skills": {
+     "melee": 4
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield a spear (the Long Spear's thorns, and a steady shield wall)",
+   "crest": "combat:longspear",
+   "weaponId": "long_spear",
+   "armoryLine": "Tariq slides the Long Spear from the rack and sets its butt on the flagstones. \"Keep your feet under you. The spear does the talking.\"",
+   "board": [
+    {
+     "id": "tents",
+     "title": "Hides for caravan tents",
+     "ask": {
+      "hide": 5
+     },
+     "gold": 52
+    },
+    {
+     "id": "heads",
+     "title": "Iron bars for spear heads",
+     "ask": {
+      "iron_bar": 3
+     },
+     "gold": 46
+    },
+    {
+     "id": "rations",
+     "title": "Bread for the next convoy",
+     "ask": {
+      "bread": 4
+     },
+     "gold": 40
+    }
+   ]
+  },
+  {
+   "id": "sparkwands",
+   "name": "The Spark Wands",
+   "kind": "combat",
+   "weapon": "Wand",
+   "leader": "Vera Lindt",
+   "base": "Voltgard",
+   "blurb": "Duelists who cast faster than a sword can swing. Their main hall is in Voltgard, with an annex at the Arcanum in Lyceria. DRAFT guild.",
+   "join": {
+    "gold": 140,
+    "skills": {
+     "melee": 4
+    }
+   },
+   "perk": {
+    "doubleStrike": 0.15
+   },
+   "perkText": "15% chance to strike twice while you wield a wand (the Spark Wand's stun)",
+   "crest": "combat:sparkwands",
+   "weaponId": "spark_wand",
+   "armoryLine": "Vera spins the Spark Wand once across her knuckles and hands it over handle first. \"Draw faster than you think. Then draw faster than that.\"",
+   "board": [
+    {
+     "id": "gel",
+     "title": "Slime gel for the practice dummies",
+     "ask": {
+      "gel": 8
+     },
+     "gold": 34
+    },
+    {
+     "id": "stone",
+     "title": "A buzzstone to charge the wands",
+     "ask": {
+      "buzzstone": 1
+     },
+     "gold": 48
+    },
+    {
+     "id": "ore",
+     "title": "Copper ore for the coil winders",
+     "ask": {
+      "ore": 5
+     },
+     "gold": 38
+    },
+    {
+     "id": "coils",
+     "title": "Copper ore for the Kessler mill coils",
+     "ask": {
+      "ore": 8
+     },
+     "gold": 52
+    },
+    {
+     "id": "chalk",
+     "title": "Sea salt for the ward chalk",
+     "ask": {
+      "sea_salt": 3
+     },
+     "gold": 44
+    }
+   ]
+  },
+  {
+   "id": "saffron_table",
+   "name": "The Saffron Table",
+   "kind": "trade",
+   "leader": "Hadiya Rahim",
+   "base": "Lyceria",
+   "blurb": "The cooks of the spice market. They trade recipes, argue about cardamom and feed half the city. A proposed guild. DRAFT.",
+   "join": {
+    "gold": 110,
+    "skills": {
+     "cooking": 2
+    }
+   },
+   "perk": {
+    "cookXp": 0.25
+   },
+   "perkText": "25% more cooking experience",
+   "crest": "guild:saffron_table",
+   "board": [
+    {
+     "id": "chili",
+     "title": "Bean chili for the lunch rush",
+     "ask": {
+      "bean_chili": 2
+     },
+     "gold": 44
+    },
+    {
+     "id": "soup",
+     "title": "Pumpkin soup for the clinic",
+     "ask": {
+      "pumpkin_soup": 2
+     },
+     "gold": 46
+    },
+    {
+     "id": "honey",
+     "title": "Amber honey for the sweet table",
+     "ask": {
+      "honey": 3
+     },
+     "gold": 38
+    }
+   ]
+  },
+  {
+   "id": "gale",
+   "name": "The Gale Guild",
+   "kind": "combat",
+   "weapon": "Longsword",
+   "leader": "Ceci Veyrane",
+   "base": "Kingsreach",
+   "blurb": "Traditional swordsmen who fight like the wind: long reach, clean lines and a lot of enthusiasm. Their leader is new to the job and nobody minds. DRAFT guild.",
+   "join": {
+    "gold": 130,
+    "skills": {
+     "melee": 4
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield the Gale Longsword (every third swing throws a wind wave)",
+   "crest": "combat:gale",
+   "weaponId": "gale_longsword",
+   "armoryLine": "Ceci hands over the Gale Longsword and nearly drops her own. \"Sorry! Hold it like this. No, this. There. You look good.\"",
+   "kingdom": 1
+  },
+  {
+   "id": "monk",
+   "name": "The Monk Guild",
+   "kind": "combat",
+   "weapon": "Holy sword and shield",
+   "leader": "Dami Solvane",
+   "base": "Kingsreach",
+   "blurb": "Holy warriors who train in guarding first and striking second. Discipline, patience and a very straight back. DRAFT guild.",
+   "join": {
+    "gold": 130,
+    "skills": {
+     "melee": 4
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield the Dawn Sword (it mends a little with every blessing of the guild)",
+   "crest": "combat:monk",
+   "weaponId": "dawn_sword",
+   "armoryLine": "Dami lays the Dawn Sword across your palms and steps back. \"It is a promise, not a trophy. Keep it.\"",
+   "kingdom": 1
+  },
+  {
+   "id": "gator",
+   "name": "The Gator Guild",
+   "kind": "combat",
+   "weapon": "Dual pistols",
+   "leader": "Rev Kestrel",
+   "base": "Lyceria",
+   "blurb": "Mercenaries, bounty hunters and gunslingers. They fight loud, fast and for pay, and they keep their receipts. DRAFT guild.",
+   "join": {
+    "gold": 140,
+    "skills": {
+     "melee": 5
+    }
+   },
+   "perk": {
+    "doubleStrike": 0.15
+   },
+   "perkText": "15% chance to fire twice while you wield the Gator Twin Pistols (they can stun)",
+   "crest": "combat:gator",
+   "weaponId": "gator_twin_pistols",
+   "armoryLine": "Rev spins the Gator Twin Pistols, catches them and sets them on the counter. \"Don't point them at anyone you can't invoice.\"",
+   "kingdom": 2
+  },
+  {
+   "id": "titan",
+   "name": "The Titan Guild",
+   "kind": "combat",
+   "weapon": "Greatsword",
+   "leader": "Chris Ironvale",
+   "base": "Lyceria",
+   "blurb": "Heavy weapons and a very big frontline. They win by being the last ones standing, and they like to be seen doing it. DRAFT guild.",
+   "join": {
+    "gold": 160,
+    "skills": {
+     "melee": 6
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield the Titan Greatsword (it hits everything around you and thorns the rest)",
+   "crest": "combat:titan",
+   "weaponId": "titan_greatsword",
+   "armoryLine": "Chris lifts the Titan Greatsword in one hand and offers it to you with the other. \"Two hands for you. Try to look like it is easy.\"",
+   "kingdom": 2
+  },
+  {
+   "id": "tikkun",
+   "name": "The Tikkun Guild",
+   "kind": "combat",
+   "weapon": "Longbow",
+   "leader": "Jish Arclayne",
+   "base": "Voltgard",
+   "blurb": "Three founding members, one elite guild: archery, stealth, magic and tactics. They pick their recruits and they are never wrong twice. DRAFT guild.",
+   "join": {
+    "gold": 250,
+    "skills": {
+     "melee": 8
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield the Tikkun Longbow (its arrows pierce)",
+   "crest": "combat:tikkun",
+   "weaponId": "tikkun_longbow",
+   "armoryLine": "Jish places the Tikkun Longbow in your hands and adjusts your grip. \"You chose well. Make it look like we chose you.\"",
+   "kingdom": 3
+  },
+  {
+   "id": "cobra",
+   "name": "The Cobra Guild",
+   "kind": "combat",
+   "weapon": "Heavy sword",
+   "leader": "Asu Vexley",
+   "base": "Yuhold",
+   "blurb": "Independent fighters and unconventional warriors. They strike hard, strike first and answer to nobody. DRAFT guild.",
+   "join": {
+    "gold": 170,
+    "skills": {
+     "melee": 7
+    }
+   },
+   "perk": {
+    "doubleStrike": 0.1
+   },
+   "perkText": "10% chance to strike twice while you wield the Cobra Fang (it heals you as you strike)",
+   "crest": "combat:cobra",
+   "weaponId": "cobra_fang",
+   "armoryLine": "Asu tosses you the Cobra Fang without looking. \"Do not thank me. Just be hard to kill.\"",
+   "kingdom": 4
+  },
+  {
+   "id": "moon",
+   "name": "The Moon Guild",
+   "kind": "combat",
+   "weapon": "Wind-infused sword",
+   "leader": "Nora Valcrest",
+   "base": "Yuhold",
+   "blurb": "Royal knights and elite guards. Disciplined swordsmanship, wind in the blade and a commander who never raises her voice. DRAFT guild.",
+   "join": {
+    "gold": 200,
+    "skills": {
+     "melee": 8
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield the Moonwind Blade (every third swing throws a wind wave)",
+   "crest": "combat:moon",
+   "weaponId": "moonwind_blade",
+   "armoryLine": "Nora draws the Moonwind Blade an inch and lets the air move. \"Wind answers the steady. Be steady.\"",
+   "kingdom": 4
+  },
+  {
+   "id": "sandglass",
+   "name": "The Sandglass Guild",
+   "kind": "combat",
+   "weapon": "Glass scimitar",
+   "leader": "Zeyna Kessar",
+   "base": "Barren Reach",
+   "blurb": "Caravan wardens and dune scouts. They fight with glass-edged scimitars, read the wind like a ledger and never waste a drop of water. DRAFT guild.",
+   "join": {
+    "gold": 160,
+    "skills": {
+     "melee": 6
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield the Duneglass Scimitar (its cuts throw sand and slow the target)",
+   "crest": "combat:sandglass",
+   "weaponId": "dune_scimitar",
+   "armoryLine": "Zeyna slides the Duneglass Scimitar across the counter. \"Rosa blew the glass. I sharpened it. Do not lose it in the sand.\"",
+   "kingdom": 3
+  },
+  {
+   "id": "thunderanvil",
+   "name": "The Thunder Anvil",
+   "kind": "combat",
+   "weapon": "Warhammer",
+   "leader": "Bolverk Stonefist",
+   "base": "Hammerdeep",
+   "blurb": "Dwarf hammer fighters of the deep. They do not duel and they do not hurry. The last blow in the room is theirs. DRAFT guild.",
+   "join": {
+    "gold": 180,
+    "skills": {
+     "melee": 7
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield the Thunder Anvil (every blow rings out and hurts what stands close)",
+   "crest": "combat:thunderanvil",
+   "weaponId": "thunder_anvil",
+   "armoryLine": "Bolverk sets the Thunder Anvil on the bench between you. \"Lift it with your back, swing it with your mind. It rings when it is happy.\""
+  },
+  {
+   "id": "ironhewn",
+   "name": "The Ironhewn",
+   "kind": "combat",
+   "weapon": "Greatsword",
+   "leader": "Sigrun Bjorn",
+   "base": "Yuhold",
+   "blurb": "Greatsword fighters who train in the snow and respect endurance more than titles. They do not duel. They finish. DRAFT guild.",
+   "join": {
+    "gold": 190,
+    "skills": {
+     "melee": 8
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield the Ironhewn Greatsword (it heals you as you strike)",
+   "crest": "combat:ironhewn",
+   "weaponId": "ironhewn_blade",
+   "armoryLine": "Sigrun sets the Ironhewn Greatsword in your hands and steps back, grinning. \"It is taller than you. Do not let it know.\""
+  },
+  {
+   "id": "robot_guild",
+   "name": "The Robot Guild",
+   "kind": "combat",
+   "weapon": "Power gauntlets",
+   "leader": "Damon Cash",
+   "base": "Maravel",
+   "blurb": "Six fighters from six homelands who pilot walking frames and settle everything in a circle on the practice floor. Fists first, frames second, manners always. DRAFT guild.",
+   "join": {
+    "gold": 200,
+    "skills": {
+     "melee": 8
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage and +30% melee damage while you wear the Gantry Gauntlets, the guild's fighting-without-a-weapon gloves (every blow rings through the target and hurts what stands close)",
+   "crest": "combat:robot_guild",
+   "weaponId": "gantry_gauntlets",
+   "armoryLine": "Damon slaps the Gantry Gauntlets into your hands. \"They are heavy until you stop being afraid of them. Then they are light. Stand in the circle.\"",
+   "kingdom": 4
+  }
+ ],
+ "ranks": [
+  {
+   "id": "recruit",
+   "name": "Recruit",
+   "jobs": 0
+  },
+  {
+   "id": "member",
+   "name": "Member",
+   "jobs": 3
+  },
+  {
+   "id": "veteran",
+   "name": "Veteran",
+   "jobs": 8
+  },
+  {
+   "id": "captain",
+   "name": "Captain",
+   "jobs": 15
+  }
+ ],
+ "rankPay": 0.1,
+ "courtEvery": 3,
+ "boards": {
+  "combat": [
+   {
+    "id": "hides",
+    "title": "Hides for the armoury",
+    "ask": {
+     "hide": 4
+    },
+    "gold": 40
+   },
+   {
+    "id": "antlers",
+    "title": "Antlers for the trophy wall",
+    "ask": {
+     "antler": 3
+    },
+    "gold": 36
+   },
+   {
+    "id": "pelts",
+    "title": "Fox pelts for winter cloaks",
+    "ask": {
+     "fox_pelt": 3
+    },
+    "gold": 44
+   }
+  ],
+  "trade": [
+   {
+    "id": "grain",
+    "title": "Grain for the guild kitchen",
+    "ask": {
+     "grain": 10
+    },
+    "gold": 30
+   },
+   {
+    "id": "honey",
+    "title": "Amber honey for the hall",
+    "ask": {
+     "honey": 3
+    },
+    "gold": 34
+   },
+   {
+    "id": "iron",
+    "title": "Iron bars for the cart wrights",
+    "ask": {
+     "iron_bar": 4
+    },
+    "gold": 42
+   }
+  ],
+  "any": [
+   {
+    "id": "bread",
+    "title": "Farmhouse bread for the hall",
+    "ask": {
+     "bread": 2
+    },
+    "gold": 26
+   },
+   {
+    "id": "fish",
+    "title": "Mackerel for the supper pot",
+    "ask": {
+     "mackerel": 4
+    },
+    "gold": 30
+   },
+   {
+    "id": "wool",
+    "title": "Wool for the guild blankets",
+    "ask": {
+     "wool": 4
+    },
+    "gold": 28
+   }
+  ]
+ }
+}

@@ -3638,6 +3638,267 @@
      "blurb": "Sleep until 6 am. Open after 6 pm."
     }
    ]
+  },
+  "lh_steam_pot": {
+   "keeper": "Bui Thi Lan",
+   "greeting": "Sit anywhere there is a stool. The broth is hot and the noodles do not wait for anyone, not even you.",
+   "proposed": true,
+   "buys": [
+    "rice",
+    "egg",
+    "fish_sauce",
+    "mackerel",
+    "snapper",
+    "sea_salt",
+    "lotus_seed"
+   ],
+   "sells": [
+    {
+     "id": "buy_noodle_soup",
+     "name": "Rice noodle soup",
+     "price": 12,
+     "give": {
+      "noodle_soup": 1
+     }
+    },
+    {
+     "id": "buy_banh_mi",
+     "name": "Crusty banh mi",
+     "price": 8,
+     "give": {
+      "banh_mi": 1
+     }
+    },
+    {
+     "id": "buy_lotus_tea",
+     "name": "Lotus tea",
+     "price": 7,
+     "give": {
+      "lotus_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A stool by the window",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    }
+   ]
+  },
+  "lh_egg_coffee": {
+   "keeper": "Pham Minh Chau",
+   "greeting": "One egg coffee. Do not ask what is in it until you have finished. Then ask. I love explaining.",
+   "proposed": true,
+   "buys": [
+    "egg",
+    "honey",
+    "tea_leaves",
+    "coconut",
+    "black_tea",
+    "lotus_tea"
+   ],
+   "sells": [
+    {
+     "id": "buy_egg_coffee",
+     "name": "Egg coffee",
+     "price": 10,
+     "give": {
+      "egg_coffee": 1
+     }
+    },
+    {
+     "id": "buy_lotus_tea",
+     "name": "Lotus tea",
+     "price": 7,
+     "give": {
+      "lotus_tea": 1
+     }
+    },
+    {
+     "id": "buy_banh_mi",
+     "name": "Crusty banh mi",
+     "price": 8,
+     "give": {
+      "banh_mi": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "night",
+     "name": "A room above the shop",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "lh_silk_lanterns": {
+   "keeper": "Le Thu Ha",
+   "greeting": "Silk by the bolt, lanterns by the wish. Touch the silk. Everyone does. It is allowed.",
+   "proposed": true,
+   "buys": [
+    "silk_bolt",
+    "paper_lantern",
+    "conical_hat",
+    "wool",
+    "bamboo"
+   ],
+   "sells": [
+    {
+     "id": "buy_silk_bolt",
+     "name": "Bolt of silk",
+     "price": 60,
+     "give": {
+      "silk_bolt": 1
+     }
+    },
+    {
+     "id": "buy_paper_lantern",
+     "name": "Paper lantern",
+     "price": 24,
+     "give": {
+      "paper_lantern": 1
+     }
+    },
+    {
+     "id": "buy_conical_hat",
+     "name": "Conical hat",
+     "price": 26,
+     "give": {
+      "conical_hat": 1
+     }
+    }
+   ]
+  },
+  "lh_market_hall": {
+   "keeper": "Vo Van Tam",
+   "greeting": "Rice, salt, sauce and seeds. Bring me what the delta grows and I will pay a fair price. I have all day.",
+   "proposed": true,
+   "buys": [
+    "rice",
+    "fish_sauce",
+    "lotus_seed",
+    "egg",
+    "honey",
+    "sea_salt",
+    "mackerel",
+    "snapper",
+    "bamboo"
+   ],
+   "sells": [
+    {
+     "id": "buy_rice",
+     "name": "Rice",
+     "price": 6,
+     "give": {
+      "rice": 1
+     }
+    },
+    {
+     "id": "buy_fish_sauce",
+     "name": "Fish sauce",
+     "price": 9,
+     "give": {
+      "fish_sauce": 1
+     }
+    },
+    {
+     "id": "buy_lotus_seed",
+     "name": "Lotus seeds",
+     "price": 7,
+     "give": {
+      "lotus_seed": 1
+     }
+    },
+    {
+     "id": "buy_salt",
+     "name": "Sea salt",
+     "price": 9,
+     "give": {
+      "sea_salt": 1
+     }
+    }
+   ]
+  },
+  "lh_boat_fruit": {
+   "keeper": "Ngo Thi Mai",
+   "greeting": "Pineapple, dragon fruit, green coconut. Pick one. Bring small change. I will know if you did not.",
+   "proposed": true,
+   "buys": [
+    "pineapple",
+    "dragon_fruit",
+    "coconut",
+    "lotus_seed"
+   ],
+   "sells": [
+    {
+     "id": "buy_pineapple",
+     "name": "Pineapple",
+     "price": 8,
+     "give": {
+      "pineapple": 1
+     }
+    },
+    {
+     "id": "buy_dragon_fruit",
+     "name": "Dragon fruit",
+     "price": 12,
+     "give": {
+      "dragon_fruit": 1
+     }
+    },
+    {
+     "id": "buy_coconut",
+     "name": "Fresh coconut",
+     "price": 6,
+     "give": {
+      "coconut": 1
+     }
+    }
+   ]
+  },
+  "lh_boat_craft": {
+   "keeper": "Hoang Van Khoa",
+   "greeting": "A hat for a story, or a hat for coins. I prefer the story but the boat prefers the coins.",
+   "proposed": true,
+   "buys": [
+    "conical_hat",
+    "bamboo",
+    "silk_bolt",
+    "paper_lantern",
+    "lotus_seed"
+   ],
+   "sells": [
+    {
+     "id": "buy_conical_hat",
+     "name": "Conical hat",
+     "price": 26,
+     "give": {
+      "conical_hat": 1
+     }
+    },
+    {
+     "id": "buy_bamboo",
+     "name": "Bamboo",
+     "price": 6,
+     "give": {
+      "bamboo": 1
+     }
+    },
+    {
+     "id": "buy_paper_lantern",
+     "name": "Paper lantern",
+     "price": 24,
+     "give": {
+      "paper_lantern": 1
+     }
+    }
+   ]
   }
  },
  "investments": [

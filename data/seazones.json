@@ -55,6 +55,18 @@
    "blurb": "The open water around the ring. Turtles, octopus and barracuda, so keep your hull in shape."
   },
   {
+   "id": "sz_delta",
+   "name": "The Lotus Delta Waters",
+   "rect": [
+    484,
+    552,
+    589,
+    648
+   ],
+   "level": 2,
+   "blurb": "Warm, brown-green water full of boats and herons. Turtles, octopus and the odd jellyfish drift past the floating market."
+  },
+  {
    "id": "sz_strait",
    "name": "Yuhold Strait",
    "rect": [
