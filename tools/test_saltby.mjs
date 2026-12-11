@@ -12,7 +12,7 @@ const fresh = () => { G.setState(G.newState('Test', 'Hero', crest)); return G.S;
 const W = G.D.world;
 
 // map shape
-assert.equal(W.width, 480);   // v0.27.4: the Gate Isles added 110 columns on the east
+assert.equal(W.width, 590);   // v0.27.4: the Gate Isles added 110 columns on the east
  assert.equal(W.rows.length, W.height); assert.ok(W.rows.every(r => r.length === W.width));
 
 // walking from the spawn to every door and every NPC (trees, rocks, wheat, water and buildings block)

@@ -1616,6 +1616,129 @@
    "blurb": "A bit of old bottle the sea has been polishing for years.",
    "icon": "gem",
    "cat": "treasure"
+  },
+  {
+   "id": "noodle_soup",
+   "name": "Rice noodle soup",
+   "value": 9,
+   "color": "#e8c878",
+   "use": {
+    "heal": 28,
+    "label": "Eat"
+   },
+   "blurb": "Clear broth, rice noodles, herbs and lime. It tastes like someone has been up since four.",
+   "icon": "mug",
+   "cat": "food"
+  },
+  {
+   "id": "banh_mi",
+   "name": "Crusty banh mi",
+   "value": 6,
+   "color": "#d8a860",
+   "use": {
+    "heal": 20,
+    "label": "Eat"
+   },
+   "blurb": "A crackling roll stuffed with pickles, herbs and something savory. Eat it standing up.",
+   "icon": "pile",
+   "cat": "food"
+  },
+  {
+   "id": "egg_coffee",
+   "name": "Egg coffee",
+   "value": 8,
+   "color": "#c89a58",
+   "use": {
+    "heal": 14,
+    "label": "Drink"
+   },
+   "blurb": "Dark coffee under a cloud of whisked egg cream. It sounds wrong and it is not.",
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "lotus_tea",
+   "name": "Lotus tea",
+   "value": 6,
+   "color": "#e8c8d0",
+   "use": {
+    "heal": 12,
+    "label": "Drink"
+   },
+   "blurb": "Green tea scented overnight inside a lotus flower. Quiet in a cup.",
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "fish_sauce",
+   "name": "Fish sauce",
+   "value": 7,
+   "color": "#a8602a",
+   "blurb": "Amber, salty and bold. A little goes a very long way.",
+   "icon": "pile",
+   "cat": "material"
+  },
+  {
+   "id": "lotus_seed",
+   "name": "Lotus seeds",
+   "value": 5,
+   "color": "#e8e0c0",
+   "blurb": "Pale seeds from the pond. Good in soup, better in sweets.",
+   "icon": "pile",
+   "cat": "material"
+  },
+  {
+   "id": "silk_bolt",
+   "name": "Bolt of silk",
+   "value": 45,
+   "color": "#c8402a",
+   "blurb": "Soft, bright and woven by hand on the loom at the back of the shop.",
+   "icon": "pile",
+   "cat": "material"
+  },
+  {
+   "id": "paper_lantern",
+   "name": "Paper lantern",
+   "value": 18,
+   "color": "#f0a830",
+   "blurb": "Folded paper, thin bamboo and a wish for the wick.",
+   "icon": "pile",
+   "cat": "treasure"
+  },
+  {
+   "id": "conical_hat",
+   "name": "Conical hat",
+   "value": 20,
+   "color": "#d8b068",
+   "blurb": "A palm-leaf cone, light as a breath. Shade, rain cover and a very good bowl.",
+   "icon": "pile",
+   "cat": "treasure"
+  },
+  {
+   "id": "pineapple",
+   "name": "Pineapple",
+   "value": 6,
+   "color": "#e8c030",
+   "use": {
+    "heal": 10,
+    "label": "Eat"
+   },
+   "blurb": "Sweet enough to apologize for the spikes.",
+   "icon": "pile",
+   "cat": "food"
+  },
+  {
+   "id": "dragon_fruit",
+   "name": "Dragon fruit",
+   "value": 9,
+   "color": "#d8408a",
+   "use": {
+    "heal": 12,
+    "label": "Eat"
+   },
+   "blurb": "Bright pink outside, speckled white inside, and not nearly as fierce as it sounds.",
+   "icon": "pile",
+   "cat": "food"
   }
  ],
  "fishing": {

@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.30",
+   "name": "Lienhoa: the Lotus Delta",
+   "date": "2026-12-11",
+   "commit": "pending",
+   "summary": "A new Vietnam-inspired lantern town east of the Twelve Isles: canals, a lotus pagoda, rice terraces, a floating market and a ferry from Hithi Cay. All DRAFT.",
+   "highlights": [
+    "Lienhoa, a delta island with Lantern Street, canals, ponds and terraces",
+    "Ten buildings, eleven proposed people and six shops (noodles, egg coffee, silk, market, floating boats)",
+    "Two new unique house blueprints and six plots",
+    "Ferry from Hithi Cay, a floating market dock and a new sea zone"
+   ],
+   "screenshots": [
+    "lantern-street.jpg",
+    "floating-market.jpg",
+    "pagoda-ponds.jpg",
+    "phone-square.jpg"
+   ]
+  },
+  {
    "version": "v0.29.4",
    "name": "The Enhanced MarkBook",
    "date": "2026-12-11",

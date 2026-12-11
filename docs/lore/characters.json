@@ -7283,6 +7283,173 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Gate Isles: Lienhoa (proposed)": [
+      {
+        "name": "Tran Quoc Hung",
+        "where": "Lienhoa",
+        "who": "Ferry house clerk, age 52, from Lienhoa.",
+        "unique": "Lives and works in Lienhoa.",
+        "design": {
+          "appearance": "Short hair, coat, scroll.",
+          "signature": "scroll",
+          "hook": "From Lienhoa."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Bui Thi Lan",
+        "where": "Lienhoa",
+        "who": "Noodle cook, age 48, from Lienhoa.",
+        "unique": "Lives and works in Lienhoa.",
+        "design": {
+          "appearance": "Updo hair, apron, ladle.",
+          "signature": "ladle",
+          "hook": "From Lienhoa."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Pham Minh Chau",
+        "where": "Lienhoa",
+        "who": "Coffee house owner, age 39, from Lienhoa.",
+        "unique": "Lives and works in Lienhoa.",
+        "design": {
+          "appearance": "Short hair, tunic, mug.",
+          "signature": "mug",
+          "hook": "From Lienhoa."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Le Thu Ha",
+        "where": "Lienhoa",
+        "who": "Silk weaver and lantern maker, age 44, from Lienhoa.",
+        "unique": "Lives and works in Lienhoa.",
+        "design": {
+          "appearance": "Braid hair, dress, lantern.",
+          "signature": "lantern",
+          "hook": "From Lienhoa."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Thay Minh Tue",
+        "where": "Lienhoa",
+        "who": "Keeper of the Lotus Pillar, age 67, from Lienhoa.",
+        "unique": "Lives and works in Lienhoa.",
+        "design": {
+          "appearance": "Buzz hair, robe, scroll.",
+          "signature": "scroll",
+          "hook": "From Lienhoa."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Nguyen Hoang Yen",
+        "where": "Lienhoa",
+        "who": "Water puppet troupe leader, age 51, from Lienhoa.",
+        "unique": "Lives and works in Lienhoa.",
+        "design": {
+          "appearance": "Updo hair, robe, scroll.",
+          "signature": "scroll",
+          "hook": "From Lienhoa."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Vo Van Tam",
+        "where": "Lienhoa",
+        "who": "Market hall keeper, age 58, from Lienhoa.",
+        "unique": "Lives and works in Lienhoa.",
+        "design": {
+          "appearance": "Buzz hair, apron, basket.",
+          "signature": "basket",
+          "hook": "From Lienhoa."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Dang Van Bao",
+        "where": "Lienhoa",
+        "who": "Head weaver of the basket cooperative, age 46, from Lienhoa.",
+        "unique": "Lives and works in Lienhoa.",
+        "design": {
+          "appearance": "Short hair, tunic, basket.",
+          "signature": "basket",
+          "hook": "From Lienhoa."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ngo Thi Mai",
+        "where": "Lienhoa",
+        "who": "Fruit boat seller, age 36, from Lienhoa.",
+        "unique": "Lives and works in Lienhoa.",
+        "design": {
+          "appearance": "Braid hair, dress, basket.",
+          "signature": "basket",
+          "hook": "From Lienhoa."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Hoang Van Khoa",
+        "where": "Lienhoa",
+        "who": "Hat and paper seller, age 61, from Lienhoa.",
+        "unique": "Lives and works in Lienhoa.",
+        "design": {
+          "appearance": "Buzz hair, tunic, fish.",
+          "signature": "fish",
+          "hook": "From Lienhoa."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Hoang Thi Nga",
+        "where": "Lienhoa",
+        "who": "Land agent for Lienhoa, age 49, from Lienhoa.",
+        "unique": "Lives and works in Lienhoa.",
+        "design": {
+          "appearance": "Braid hair, coat, scroll.",
+          "signature": "scroll",
+          "hook": "From Lienhoa."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [

@@ -8505,6 +8505,237 @@
     "bread"
    ],
    "tags": "original fantasy RPG Twelve Isles character"
+  },
+  {
+   "id": "tran_quoc_hung",
+   "name": "Tran Quoc Hung",
+   "x": 523,
+   "y": 602,
+   "cloak": "#3a6a8a",
+   "skin": "#8a5a38",
+   "role": "Ferry house clerk",
+   "where": "Lienhoa",
+   "lines": [
+    "Tran Quoc Hung. I write down the boats. The delta has more boats than people and exactly the same number of opinions about them.",
+    "The ferry runs between the Twelve Isles and our landing. Forty gold, no haggling. I tried haggling once and the ferry left without me.",
+    "If you are lost, follow the lanterns. They all lead to the square, or to dinner. Both are good."
+   ],
+   "proposed": true,
+   "bio": "Ferry house clerk, from Lienhoa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lienhoa character"
+  },
+  {
+   "id": "bui_thi_lan",
+   "name": "Bui Thi Lan",
+   "x": 532,
+   "y": 602,
+   "cloak": "#7a4a2a",
+   "skin": "#8a5a38",
+   "role": "Noodle cook",
+   "where": "Lienhoa",
+   "lines": [
+    "Bui Thi Lan. The broth is the whole shop. The rest is a table and a smile.",
+    "Bring me eggs, rice and fish and I will turn them into breakfast. You will not even need to say please.",
+    "People ask for the recipe. I give them a bowl. It is the same thing, but warmer."
+   ],
+   "proposed": true,
+   "bio": "Noodle cook, from Lienhoa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lienhoa character"
+  },
+  {
+   "id": "pham_minh_chau",
+   "name": "Pham Minh Chau",
+   "x": 560,
+   "y": 602,
+   "cloak": "#2a6a5a",
+   "skin": "#8a5a38",
+   "role": "Coffee house owner",
+   "where": "Lienhoa",
+   "lines": [
+    "Pham Minh Chau. Egg coffee. Yes, egg. Trust me for exactly one cup.",
+    "Coffee in the morning, tea in the afternoon, and in between, I whisk. My wrist has opinions.",
+    "If you bring me honey, I will put it in something. I do not promise it will be a good idea, but it will be sweet."
+   ],
+   "proposed": true,
+   "bio": "Coffee house owner, from Lienhoa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lienhoa character"
+  },
+  {
+   "id": "le_thu_ha",
+   "name": "Le Thu Ha",
+   "x": 569,
+   "y": 602,
+   "cloak": "#8a3a2a",
+   "skin": "#8a5a38",
+   "role": "Silk weaver and lantern maker",
+   "where": "Lienhoa",
+   "lines": [
+    "Le Thu Ha. I weave and I fold. A lantern takes an hour and a wish takes the rest of the evening.",
+    "Silk comes off the loom a thread at a time. You cannot hurry it, and you would not want the kind of silk that let you.",
+    "Hold a lantern up to your face. See? Everyone looks kinder in lantern light. It is the whole reason I do this."
+   ],
+   "proposed": true,
+   "bio": "Silk weaver and lantern maker, from Lienhoa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lienhoa character"
+  },
+  {
+   "id": "thay_minh_tue",
+   "name": "Thay Minh Tue",
+   "x": 544,
+   "y": 593,
+   "cloak": "#c88a1a",
+   "skin": "#9a6a42",
+   "role": "Keeper of the Lotus Pillar",
+   "where": "Lienhoa",
+   "lines": [
+    "Thay Minh Tue. I keep the pagoda, the bell and the pond. The pond is the more difficult of the three.",
+    "A lotus grows out of mud and never seems embarrassed about it. I try to learn from that, a little more each season.",
+    "Ring the bell once, softly. It carries over the whole delta, and every boat hears it a little differently."
+   ],
+   "proposed": true,
+   "bio": "Keeper of the Lotus Pillar, from Lienhoa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lienhoa character"
+  },
+  {
+   "id": "nguyen_hoang_yen",
+   "name": "Nguyen Hoang Yen",
+   "x": 526,
+   "y": 612,
+   "cloak": "#a8402a",
+   "skin": "#8a5a38",
+   "role": "Water puppet troupe leader",
+   "where": "Lienhoa",
+   "lines": [
+    "Nguyen Hoang Yen. We make dragons dance on a pond. The puppeteers stand in the water to their waists, and not one of them has ever complained. They are very well paid in applause.",
+    "The stories are old. A dragon, a fisher, a buffalo boy and a very smug fish. The fish always wins, and it never gets less funny.",
+    "If you hear drums at dusk, come early. The front row gets splashed. It is considered an honor."
+   ],
+   "proposed": true,
+   "bio": "Water puppet troupe leader, from Lienhoa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lienhoa character"
+  },
+  {
+   "id": "vo_van_tam",
+   "name": "Vo Van Tam",
+   "x": 539,
+   "y": 612,
+   "cloak": "#c8a050",
+   "skin": "#7a4a2e",
+   "role": "Market hall keeper",
+   "where": "Lienhoa",
+   "lines": [
+    "Vo Van Tam. I keep the hall. Rice from the terraces, fish sauce from the barrels, seeds from the pond. All of it is fair.",
+    "A market is a conversation with a scale in the middle. Bring me what you have and we will talk about what it weighs.",
+    "The first stall opens at four, when the boats come in. By seven the shouting is the finest music in the delta."
+   ],
+   "proposed": true,
+   "bio": "Market hall keeper, from Lienhoa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lienhoa character"
+  },
+  {
+   "id": "dang_van_bao",
+   "name": "Dang Van Bao",
+   "x": 559,
+   "y": 612,
+   "cloak": "#3a6a8a",
+   "skin": "#7a4a2e",
+   "role": "Head weaver of the basket cooperative",
+   "where": "Lienhoa",
+   "lines": [
+    "Dang Van Bao. I lead the weavers. A good basket knows exactly what it is carrying, and a bad one finds out the hard way.",
+    "The round boats we make are called thung chai in the old tongue, and they spin in circles when you paddle them badly. You will paddle them badly. We all did.",
+    "Bamboo, always bamboo. If you have some, bring it. We never have enough and we will never say so."
+   ],
+   "proposed": true,
+   "bio": "Head weaver of the basket cooperative, from Lienhoa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lienhoa character"
+  },
+  {
+   "id": "ngo_thi_mai",
+   "name": "Ngo Thi Mai",
+   "x": 539,
+   "y": 637,
+   "cloak": "#c8802a",
+   "skin": "#8a5a38",
+   "role": "Fruit boat seller",
+   "where": "Lienhoa",
+   "lines": [
+    "Ngo Thi Mai. The first rule of the floating market is you hear it before you see it. The second is bring small change.",
+    "I sell what grows around the delta. Pineapple, dragon fruit, coconut. If I run out, I shout until a boat brings me more.",
+    "Wave at the boats. They wave back. It is how you know you are not in a dream."
+   ],
+   "proposed": true,
+   "bio": "Fruit boat seller, from Lienhoa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lienhoa character"
+  },
+  {
+   "id": "hoang_van_khoa",
+   "name": "Hoang Van Khoa",
+   "x": 552,
+   "y": 637,
+   "cloak": "#8a6a3a",
+   "skin": "#7a4a2e",
+   "role": "Hat and paper seller",
+   "where": "Lienhoa",
+   "lines": [
+    "Hoang Van Khoa. A hat for a story, or a hat for coins. I will take either, but the boat prefers the coins.",
+    "I have been up and down the delta forty years. The river changes every year. It does not tell me the plan.",
+    "The best price for a conical hat is a good argument. I have never lost one. Not once. Please try."
+   ],
+   "proposed": true,
+   "bio": "Hat and paper seller, from Lienhoa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lienhoa character"
+  },
+  {
+   "id": "hoang_thi_nga",
+   "name": "Hoang Thi Nga",
+   "x": 552,
+   "y": 602,
+   "cloak": "#2a6a5a",
+   "skin": "#8a5a38",
+   "role": "Land agent for Lienhoa",
+   "where": "Lienhoa",
+   "lines": [
+    "Hoang Thi Nga. I sell the lots on the canal, the shophouses by the pond and the farm on the terraces. All of them have a view and a story.",
+    "Stilt houses go on the canal and ochre shophouses go on the pond streets. Build either and the neighbors will bring you tea.",
+    "A shophouse is a shop below and a bed above. It is the tidiest idea a town ever had."
+   ],
+   "proposed": true,
+   "bio": "Land agent for Lienhoa, from Lienhoa. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lienhoa character"
   }
  ]
 }

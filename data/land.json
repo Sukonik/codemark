@@ -934,6 +934,96 @@
    "price": 900,
    "seller": "Malini Gunawardena",
    "blurb": "Farm land at the north end of the paddies, with a ditch of clean water and a barn to build. It pays a little rice money every morning."
+  },
+  {
+   "id": "lh_canal1",
+   "name": "Canal Lot 1",
+   "place": "lienhoa",
+   "rect": [
+    538,
+    619,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 480,
+   "seller": "Hoang Thi Nga",
+   "blurb": "On the south bank of the long canal, next to the avenue bridge. The boats go past all morning and wave."
+  },
+  {
+   "id": "lh_canal2",
+   "name": "Canal Lot 2",
+   "place": "lienhoa",
+   "rect": [
+    551,
+    619,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 500,
+   "seller": "Hoang Thi Nga",
+   "blurb": "A quiet bank on the east side of the avenue. Frogs sing here after the rain."
+  },
+  {
+   "id": "lh_canal3",
+   "name": "Canal Lot 3",
+   "place": "lienhoa",
+   "rect": [
+    557,
+    619,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 520,
+   "seller": "Hoang Thi Nga",
+   "blurb": "The last lot on the canal, where the delta opens out into the sea."
+  },
+  {
+   "id": "lh_house1",
+   "name": "Lotus Street Shophouse",
+   "place": "lienhoa",
+   "rect": [
+    530,
+    578,
+    6,
+    5
+   ],
+   "size": "medium",
+   "price": 1450,
+   "seller": "Hoang Thi Nga",
+   "blurb": "A tall narrow lot north of the pagoda pond. Ground floor for a shop, upper floor for a bed and a balcony."
+  },
+  {
+   "id": "lh_house2",
+   "name": "Ferry Hill Shophouse",
+   "place": "lienhoa",
+   "rect": [
+    523,
+    584,
+    6,
+    5
+   ],
+   "size": "medium",
+   "price": 1400,
+   "seller": "Hoang Thi Nga",
+   "blurb": "A lot by the water on the west side, with the ferry bell in the morning and no other noise."
+  },
+  {
+   "id": "lh_terrace_farm",
+   "name": "Terrace Farm",
+   "place": "lienhoa",
+   "rect": [
+    556,
+    577,
+    6,
+    4
+   ],
+   "size": "medium",
+   "price": 900,
+   "seller": "Hoang Thi Nga",
+   "blurb": "Farm land at the top of the rice terraces, with a ditch of clean water and a barn to build. It pays a little rice money every morning."
   }
  ],
  "blueprints": [
@@ -1940,6 +2030,94 @@
     },
     {
      "name": "Tiled roof and verandah",
+     "needs": {
+      "plank": 10,
+      "stone": 6,
+      "logs": 4
+     },
+     "xp": 110,
+     "minutes": 180
+    }
+   ]
+  },
+  {
+   "id": "lienhoa_stilt",
+   "name": "Canal Stilt House",
+   "sizes": [
+    "small",
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#7a5a3a",
+   "look": "stilt",
+   "places": [
+    "lienhoa"
+   ],
+   "blurb": "A thatched house on tall posts above the canal, with a plank porch and a boat tied at the step. Rest and sleep here with the water talking under the floor.",
+   "stages": [
+    {
+     "name": "Posts",
+     "needs": {
+      "logs": 6,
+      "stone": 2
+     },
+     "xp": 40,
+     "minutes": 90
+    },
+    {
+     "name": "Floor and walls",
+     "needs": {
+      "logs": 4,
+      "plank": 8
+     },
+     "xp": 60,
+     "minutes": 120
+    },
+    {
+     "name": "Thatch roof",
+     "needs": {
+      "plank": 8,
+      "logs": 4
+     },
+     "xp": 80,
+     "minutes": 120
+    }
+   ]
+  },
+  {
+   "id": "ochre_shophouse",
+   "name": "Ochre Shophouse",
+   "sizes": [
+    "medium"
+   ],
+   "level": 2,
+   "roof": "#7a4a2a",
+   "look": "ochre",
+   "places": [
+    "lienhoa"
+   ],
+   "blurb": "A narrow, tall house in warm yellow with green shutters, a tiled roof and a lantern over the door. Rest and sleep here, and sit on the step to watch the street go by.",
+   "stages": [
+    {
+     "name": "Foundation",
+     "needs": {
+      "stone": 10,
+      "logs": 4
+     },
+     "xp": 50,
+     "minutes": 120
+    },
+    {
+     "name": "Walls and shutters",
+     "needs": {
+      "stone": 8,
+      "plank": 10
+     },
+     "xp": 80,
+     "minutes": 150
+    },
+    {
+     "name": "Tile roof and lantern",
      "needs": {
       "plank": 10,
       "stone": 6,

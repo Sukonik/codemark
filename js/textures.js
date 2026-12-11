@@ -403,6 +403,25 @@ const JP = {
     ctx.fillStyle = '#2a2018'; ctx.fillRect(dx - 5, top + h * 0.36, 11, h * 0.22);
     ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(dx + 12, top + h * 0.58); ctx.lineTo(dx + 12, top + h); ctx.moveTo(dx + 20, top + h * 0.58); ctx.lineTo(dx + 20, top + h); for (let y = top + h * 0.66; y < top + h; y += 8) { ctx.moveTo(dx + 12, y); ctx.lineTo(dx + 20, y); } ctx.stroke();
   },
+  // v0.30 Lienhoa (Vietnam inspired, DRAFT): an ochre shophouse with green shutters and hanging lanterns, and a one-pillar lotus pagoda standing in its pond
+  ochre(ctx, b, w, h, ox, top, T, dx) {
+    ctx.fillStyle = '#e6bf56'; ctx.fillRect(ox + 2, top + h * 0.34, w - 4, h * 0.66);
+    ctx.fillStyle = 'rgba(110,70,20,.18)'; ctx.fillRect(ox + w - 12, top + h * 0.34, 10, h * 0.66);
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 6, top + h * 0.4); ctx.lineTo(ox + 8, top + 4); ctx.lineTo(ox + w - 8, top + 4); ctx.lineTo(ox + w + 6, top + h * 0.4); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(30,50,30,.35)'; ctx.lineWidth = 1; for (let y = top + 10; y < top + h * 0.38; y += 5) { ctx.beginPath(); ctx.moveTo(ox + (y - top) * 0.3, y); ctx.lineTo(ox + w - (y - top) * 0.3, y); ctx.stroke(); }
+    ctx.fillStyle = '#3f7a4a'; for (let x = ox + 10; x < ox + w - 18; x += 24) { ctx.fillRect(x, top + h * 0.48, 7, h * 0.22); ctx.fillRect(x + 11, top + h * 0.48, 7, h * 0.22); }
+    ctx.fillStyle = '#d8402a'; for (let x = ox + 14; x < ox + w - 8; x += 28) { ctx.beginPath(); ctx.ellipse(x, top + h * 0.42, 4, 5, 0, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#2a2018'; ctx.fillRect(dx - 8, top + h - 26, 18, 26); ctx.fillStyle = '#3f7a4a'; ctx.fillRect(dx - 12, top + h - 30, 26, 4);
+  },
+  lotus(ctx, b, w, h, ox, top, T, dx) {
+    ctx.fillStyle = 'rgba(70,150,170,.6)'; ctx.fillRect(ox, top + h * 0.7, w, h * 0.3);
+    ctx.fillStyle = '#e88aa8'; for (const x of [ox + 8, ox + 22, ox + w - 14, ox + w - 28]) { ctx.beginPath(); ctx.ellipse(x, top + h * 0.9, 6, 3, 0, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#b8b0a0'; ctx.fillRect(ox + w / 2 - 7, top + h * 0.5, 14, h * 0.4);
+    ctx.fillStyle = '#7a3a28'; ctx.fillRect(ox + w / 2 - 20, top + h * 0.34, 40, h * 0.18);
+    ctx.fillStyle = '#c8402a'; ctx.beginPath(); ctx.moveTo(ox + w / 2 - 30, top + h * 0.36); ctx.quadraticCurveTo(ox + w / 2 - 14, top + h * 0.34, ox + w / 2, top + h * 0.08); ctx.quadraticCurveTo(ox + w / 2 + 14, top + h * 0.34, ox + w / 2 + 30, top + h * 0.36); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#d9a933'; ctx.fillRect(ox + w / 2 - 2, top, 4, h * 0.1);
+    ctx.fillStyle = '#9a9488'; ctx.fillRect(dx - 10, top + h - 12, 22, 12); ctx.fillStyle = '#6a6458'; ctx.fillRect(dx - 6, top + h - 12, 14, 4);
+  },
   teahouse(ctx, b, w, h, ox, top, T, dx) {
     ctx.fillStyle = '#f0e6c8'; ctx.fillRect(ox + 4, top + h * 0.46, w - 8, h * 0.54);
     ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 6, top + h * 0.5); ctx.lineTo(ox + 4, top + h * 0.38); ctx.lineTo(ox + w - 4, top + h * 0.38); ctx.lineTo(ox + w + 6, top + h * 0.5); ctx.closePath(); ctx.fill();
@@ -550,7 +569,7 @@ export function makeBuilding(scene, b) {
       const ox = 4, top = 16, dx = ox + (b.door[0] - b.x) * T + 8;
       if (b.look !== 'sandgarden') { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(ox + 6, top + h - 4, w, 10); }
       JP[b.look](ctx, b, w, h, ox, top, T, dx);
-      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse', 'burrow', 'slipway', 'dockshed', 'ropeloft', 'quayhouse', 'forum', 'arsenal', 'voltmill', 'wardhall', 'velvet', 'dagoba', 'walawwa', 'stilt', 'teahouse', 'gantry'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
+      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse', 'burrow', 'slipway', 'dockshed', 'ropeloft', 'quayhouse', 'forum', 'arsenal', 'voltmill', 'wardhall', 'velvet', 'dagoba', 'walawwa', 'stilt', 'teahouse', 'gantry', 'ochre', 'lotus'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
     });
   }
   const T = 32, w = b.w * T, h = b.h * T, roofH = Math.round(h * 0.58);

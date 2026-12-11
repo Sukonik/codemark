@@ -60,7 +60,7 @@ G.giveGear('silver_ring'); assert.equal(S.maxHp, 30, 'ring +10 health'); G.unequ
 
 // ---- chests: 2 per town, rolled once, 1 in 20 is a super weapon ----
 const W = D.world, perPlace = {}; for (const c of W.chests) { const p = W.places.find(p => c.x >= p.rect[0] && c.x <= p.rect[2] && c.y >= p.rect[1] && c.y <= p.rect[3])?.id; perPlace[p] = (perPlace[p] || 0) + 1; }
-assert.deepEqual(perPlace, { emberwell: 2, saltby: 2, cairn: 2, isla_brisa: 4, cayo_coral: 4, port_marisol: 4, gloomwilds: 8, isla_tortuga: 1, cayo_hueso: 1, isla_calavera: 1, cayo_perla: 1, isla_ron: 1, roca_negra: 1, ti_kuda: 1, ti_thila: 1, ti_faru: 1, ti_giri: 1, ti_hithi: 1, ti_muli: 1, ti_nolhi: 1, ti_sandy: 1, ti_velaa: 1, ti_dhoni: 1 }, 'two chests per town, four per island, eight in the Gloomwild');
+assert.deepEqual(perPlace, { emberwell: 2, saltby: 2, cairn: 2, isla_brisa: 4, cayo_coral: 4, port_marisol: 4, gloomwilds: 8, isla_tortuga: 1, cayo_hueso: 1, isla_calavera: 1, cayo_perla: 1, isla_ron: 1, roca_negra: 1, ti_kuda: 1, ti_thila: 1, ti_faru: 1, ti_giri: 1, ti_hithi: 1, ti_muli: 1, ti_nolhi: 1, ti_sandy: 1, ti_velaa: 1, ti_dhoni: 1, lienhoa: 2 }, 'two chests per town, four per island, eight in the Gloomwild');
 S = fresh(); const rnd = seeded(7), id = W.chests[0].id; const first = G.openChest(id, rnd); assert.ok(first.label); assert.equal(G.openChest(id, rnd).already, true); assert.ok(S.chests[id]);
 G.setState(JSON.parse(JSON.stringify(S))); assert.equal(G.openChest(id).already, true, 'a reload does not reroll');
 let supers = 0, N = 20000; const r2 = seeded(42); for (let i = 0; i < N; i++) if (G.chestLoot(r2).tier === 'super') supers++;

@@ -236,6 +236,20 @@
     }
    },
    "rumor": "On Dhoni Cay, close to the boatyard, Ibrahim says there is a box he is not allowed to mention."
+  },
+  {
+   "id": "sb_lienhoa",
+   "place": "lienhoa",
+   "x": 535,
+   "y": 587,
+   "reward": {
+    "gold": 120,
+    "items": {
+     "lotus_seed": 3,
+     "paper_lantern": 1
+    }
+   },
+   "rumor": "Thay Minh Tue says a purple box rests on the west bank of the lotus pond, where the lilies are thickest."
   }
  ],
  "weapons": [

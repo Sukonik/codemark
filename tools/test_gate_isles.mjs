@@ -9,7 +9,7 @@ G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453
 const D = G.D, W = D.world, S = G.S, at = (x, y) => W.rows[y]?.[x];
 const SOLID = new Set(['~', 'T', 'R', 'H', 'J', 'V', 'A', 'Y', 'G', 'K', 'b']);
 // the map grew east and every row is the new width; the old map did not move
-assert.equal(W.width, 480); assert.ok(W.rows.every(r => r.length === 480) && W.north.rows.every(r => r.length === 480));   // v0.29 added 110 more
+assert.equal(W.width, 590); assert.ok(W.rows.every(r => r.length === 590) && W.north.rows.every(r => r.length === 590));   // v0.29 added 110 more
 assert.equal(at(252, 600), '~'); assert.equal(at(259, 600), '~', 'the lane opens into the strait'); assert.equal(at(250, 600), 'H');
 // every Maravel building has a free door, a free footprint tile row and a keeper; looks all have art
 const place = W.places.find(p => p.id === 'maravel'); assert.ok(place);
