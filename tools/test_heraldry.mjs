@@ -53,3 +53,20 @@ console.log('heraldry tests passed');
   for (const id of ids) { assert.ok(ICONS[id] === NEW_ICONS[id], id + ' uses the redrawn art'); assert.ok(!/NaN|undefined/.test(NEW_ICONS[id]), id + ' has clean numbers'); }
   console.log('redrawn symbols ok');
 }
+
+// v0.28.4: sea zones and the Home Menu
+{
+  const seaz = JSON.parse(fs.readFileSync(new URL('../data/seazones.json', import.meta.url)));
+  assert.ok(seaz.zones.length >= 4);
+  for (const z of seaz.zones) { assert.ok(z.name && z.blurb && seaz.levels[z.level], 'zone ' + z.id); assert.ok(!/—/.test(z.blurb + z.name), 'no em dashes'); assert.ok(z.rect[0] < z.rect[2] && z.rect[1] < z.rect[3]); }
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8') + fs.readFileSync(new URL('../m/index.html', import.meta.url), 'utf8');
+  assert.ok((html.match(/id="hudSea"/g) || []).length === 2, 'sea chip in both pages');
+  assert.ok(!/class="em"/.test(fs.readFileSync(new URL('../js/ui.js', import.meta.url), 'utf8')), 'no emoji badge on symbol buttons');
+  console.log('sea zones ok');
+}
+{
+  const z = G.seaZoneAt(300, 560); assert.equal(z.id, 'sz_rift'); assert.equal(z.levelName, 'Deep');
+  assert.equal(G.seaZoneAt(10, 10), null);
+  assert.equal(G.seaVisit('sz_rift'), true); assert.equal(G.seaVisit('sz_rift'), false); assert.ok(G.S.seaLog.includes('sz_rift'));
+  console.log('sea state ok');
+}
