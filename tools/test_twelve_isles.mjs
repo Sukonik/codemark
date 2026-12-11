@@ -7,7 +7,7 @@ G.setData(Object.fromEntries(fs.readdirSync(new URL('../data/', import.meta.url)
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] }));
 const D = G.D, W = D.world, S = G.S;
-assert.equal(W.width, 590); assert.ok(W.rows.every(r => r.length === 590), 'every row is 590 wide'); assert.equal(W.north.rows[0].length, 590);
+assert.equal(W.width, 700); assert.ok(W.rows.every(r => r.length === 700), 'every row is 700 wide'); assert.equal(W.north.rows[0].length, 700);
 const ti = W.places.filter(p => p.id.startsWith('ti_')); assert.equal(ti.length, 12, 'twelve isles');
 const SOLID = new Set(['^', '~', 'T', 'R', 'Q', 'H', 'J', 'V', 'A', 'Y', 'G', 'K', 'b']);
 const at = (x, y) => W.rows[y][x];

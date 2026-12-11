@@ -67,6 +67,30 @@
    "blurb": "Warm, brown-green water full of boats and herons. Turtles, octopus and the odd jellyfish drift past the floating market."
   },
   {
+   "id": "sz_tidegate",
+   "name": "The Tidegate Strait",
+   "rect": [
+    596,
+    552,
+    664,
+    648
+   ],
+   "level": 3,
+   "blurb": "Deep, busy water between the delta and the sea wall. Turtles, octopus and a patient harbor watch."
+  },
+  {
+   "id": "sz_coral_approach",
+   "name": "The Thalassor Approach",
+   "rect": [
+    668,
+    552,
+    699,
+    648
+   ],
+   "level": 3,
+   "blurb": "Beyond the chain. Bright reef, strong current and the first glimpse of the sea kingdom."
+  },
+  {
    "id": "sz_strait",
    "name": "Yuhold Strait",
    "rect": [

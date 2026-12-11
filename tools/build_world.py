@@ -1303,6 +1303,42 @@ buildings += LH_BUILDINGS
 crect(524, 609, 524, 610, ":")
 LH_CHESTS = [{"id": "ch_lienhoa_1", "x": 531, "y": 586}, {"id": "ch_lienhoa_2", "x": 570, "y": 606}]
 LH_LAMPS = [[x, 599] for x in (521, 527, 534, 541, 552, 558, 564, 572)] + [[x, 612] for x in (520, 530, 541, 553, 563, 573)] + [[545, y] for y in (590, 604, 614, 624)] + [[548, y] for y in (590, 604, 614, 624)] + [[512, 609], [483, 609], [534, 638], [545, 638], [557, 638]]
+
+# ---- v0.31 THE TIDEGATE (DRAFT, Indonesia inspired): the map grows 110 more columns east. A harbor island with customs and a lighthouse, a chained sea gate, and Coral Gate Landing beyond it. The link to Kingdom 5. ----
+EXT9 = 110
+for _yy, _row in enumerate(g):
+    _row.extend(("~" if 550 <= _yy < 649 else "H") * EXT9)
+for _r in north: _r.extend("T" * EXT9)
+W += EXT9
+TG = (624, 600)
+_blob(TG[0], TG[1], 22, 24, "n", ph=0.4); _blob(TG[0], TG[1], 17, 18, ".", ph=1.1)
+crect(575, 600, 586, 601, "=")                                                  # Lienhoa East Pier
+crect(594, 600, 604, 601, "=")                                                  # Tidegate Pier
+crect(603, 600, 644, 601, ":"); crect(603, 610, 644, 611, ":"); crect(623, 586, 624, 625, ":")   # the street, the south street, the stair avenue
+crect(664, 550, 667, 648, "H"); crect(664, 596, 667, 603, "~")                  # the sea wall of the Tidegate, with its one opening (the chain)
+_blob(686, 600, 9, 11, "n", ph=0.7); _blob(686, 600, 6, 8, ".", ph=0.3)         # Coral Gate Landing, beyond the gate
+crect(676, 600, 681, 601, "=")                                                  # Coral Gate Dock
+TG_BUILDINGS = [
+    {"id": "tg_harbor_office", "name": "The Harbor Master's Office", "kind": "hall", "look": "quayhouse", "x": 604, "y": 594, "w": 6, "h": 6, "roof": "#2a6a8a", "door": [606, 600],
+     "keeper": "Wayan Suryadi", "lines": ["A teak office over the quay with a wall of tide tables and a brass bell. A map of the east coast is pinned beside the door, with one corner held down by a very old teacup.", "Wayan Suryadi keeps the Tidegate. He says the chain is not there to keep people out. It is there to make sure someone knows who is coming in."]},
+    {"id": "tg_customs", "name": "Customs and Pearl Exchange", "kind": "shop", "look": "ropeloft", "x": 612, "y": 594, "w": 7, "h": 6, "roof": "#c8a050", "door": [615, 600],
+     "keeper": "Sari Lestari", "lines": ["A busy hall of scales, stamps and little velvet trays. Pearls, cloves and rolled cloth change hands under a hanging lamp with a very patient moth.", "Sari Lestari weighs everything and writes it down twice. She says honest scales make everyone friends, eventually."]},
+    {"id": "tg_lighthouse", "name": "The Tidegate Light", "kind": "hall", "look": "tower", "x": 622, "y": 594, "w": 5, "h": 6, "roof": "#f0ece0", "door": [624, 600],
+     "keeper": "Ketut Arimbawa", "lines": ["A white tower with a green lamp room, so ships from the east know this is the right gate and not the dangerous one. A ladder runs up inside, and every rung has a name scratched into it.", "Ketut Arimbawa lights the lamp at dusk and talks to it until dawn. It listens better than most people."]},
+    {"id": "tg_envoy", "name": "The Envoy's Pavilion", "kind": "hall", "look": "joglo", "x": 630, "y": 592, "w": 8, "h": 8, "roof": "#7a3a2a", "door": [633, 600],
+     "keeper": "Dewi Anggraini", "lines": ["An open timber pavilion under a tall stepped roof, with carved posts, a gold-leaf ceiling and a table laid with tea. A cushion is set out for every visitor, and the one at the head of the room is not for you.", "Dewi Anggraini speaks for Thalassor at the Tidegate. She says the sea is a long road and a short conversation."]},
+    {"id": "tg_inn", "name": "The Tidegate Inn", "kind": "shop", "look": "walawwa", "x": 606, "y": 604, "w": 7, "h": 6, "roof": "#8a3a2a", "door": [609, 610],
+     "keeper": "Bagus Pratama", "lines": ["A wide house with a pillared verandah, a courtyard of frangipani and a smell of fried rice that stops sailors in the street. Rooms open onto a view of the chain.", "Bagus Pratama keeps the inn. He feeds anyone who arrives at the gate, whether they are cleared or not."]},
+    {"id": "tg_coral_watch", "name": "The Coral Gate Watch", "kind": "hall", "look": "stilt", "x": 683, "y": 592, "w": 5, "h": 4, "roof": "#7a5a3a", "door": [685, 596],
+     "keeper": "Made Wirawan", "lines": ["A small watchhouse on stilts at the edge of the reef, with a flag of the sea kingdom snapping over it. The ladder is down, and a very polite lantern hangs by the door.", "Made Wirawan greets arrivals from the west. The coast beyond is Thalassor, and the next chapter of the road starts here."]},
+]
+for b in TG_BUILDINGS:
+    crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, "%")
+    crect(b["door"][0], b["door"][1], b["door"][0], b["door"][1], ":")
+buildings += TG_BUILDINGS
+crect(685, 596, 685, 600, ":"); crect(682, 600, 685, 600, ":")
+TG_CHESTS = [{"id": "ch_tidegate_1", "x": 611, "y": 587}, {"id": "ch_tidegate_2", "x": 638, "y": 616}]
+TG_LAMPS = [[x, 599] for x in (603, 611, 620, 628, 640)] + [[x, 612] for x in (604, 615, 628, 640)] + [[622, y] for y in (590, 606, 618)] + [[625, y] for y in (590, 606, 618)] + [[593, 599], [662, 594], [662, 605], [669, 594], [669, 605], [675, 599]]
 for _x, _y in [(155, 616), (158, 620), (156, 626), (161, 632), (166, 628), (170, 618), (174, 634), (180, 628), (200, 630), (205, 618), (208, 634), (213, 626), (216, 618), (212, 636), (166, 612), (246, 636), (240, 632)]:
     g[_y][_x] = "Q"                                                  # v0.25.5: gem seams in the deep rock (Q: a rock on basalt)
 HD_BUILDINGS = [
@@ -1398,7 +1434,8 @@ world = {
               {"id": "voltgard_gate", "name": "The Voltgard Ward Gate", "rect": [104, 446, 105, 446], "back": [104, 440], "flag": "voltgardOpen", "msg": "The Ward Gate hums shut. Warden Ilse Werner, just this side of it, runs a ward check on every visitor before she lets them into the bright city."},
               {"id": "velvet_gate", "name": "The Velvet Door", "rect": [132, 483, 133, 483], "back": [132, 486], "flag": "kesslerInvite", "msg": "A footman in plum livery blocks the door of the walled yard. 'Invitation only, I'm afraid.' Somebody in Voltgard hands out the codeword, if they like your manners."},
               {"id": "rebel_gate", "name": "The Number Door Passage", "rect": [104, 499, 105, 499], "back": [104, 496], "flag": "rebelCode", "msg": "A brass keypad blocks the passage to the back of the city. You need a number code. Somebody in Voltgard hands them out, quietly."},
-              {"id": "hawkfall_gate", "name": "The Hawkfall Pass", "rect": [149, 410, 151, 410], "back": [145, 410], "flag": "hawkfallOpen", "msg": "The pass to Hawkfall is watched. Warden Kessa Ardwin, just this side of it, lets in Hawkline archers and friends of the captives."}],   # v0.12: closed until your crest is registered
+              {"id": "hawkfall_gate", "name": "The Hawkfall Pass", "rect": [149, 410, 151, 410], "back": [145, 410], "flag": "hawkfallOpen", "msg": "The pass to Hawkfall is watched. Warden Kessa Ardwin, just this side of it, lets in Hawkline archers and friends of the captives."},   # v0.12: closed until your crest is registered
+              {"id": "tidegate", "name": "The Tidegate Chain", "rect": [664, 596, 667, 603], "back": [661, 600], "flag": "tidegateOpen", "msg": "A great chain is drawn across the Tidegate and a harbor boat turns you back. A sign reads: Passage to the Thalassor coast needs the Writ of the Tides. Ask at the Harbor Master's office."}],   # v0.31
     "tolls": [{"id": "gate_river", "name": "The Gate Toll", "rect": [174, 80, 177, 80], "gold": 15, "minutes": 240}],   # the sea road to the gateway costs a small toll
     "spore": [[GX0, EDGE_END + 1, GX1, GY1]],      # toxic air: slow poison unless you wear a Filter Mask (roads and camps are clear)
     "dungeons": dungeons,
@@ -1413,6 +1450,7 @@ world = {
         *GLOOM_CHESTS,
         *TI_CHESTS,   # v0.29.2: one on each of the ten smaller isles
         *LH_CHESTS,   # v0.30: two in Lienhoa
+        *TG_CHESTS,   # v0.31: two on the Tidegate
     ],
     "notes": TI_NOTES,   # v0.29.2: readable logbook pages
     "caches": [   # romance quest search spots; each is far from doors, people, plots and chests (tools/test_spacing.mjs checks it)
@@ -1432,7 +1470,9 @@ world = {
         {"id": "barren_reach", "name": "The Barren Reach", "rect": BR, "wildRects": [[146, 476, 256, 506]]},
         {"id": "yuhold", "name": "Yuhold", "rect": YH},
         {"id": "maravel", "name": "Maravel", "rect": [286, 568, 354, 642]},   # v0.27.4
-        {"id": "lienhoa", "name": "Lienhoa", "rect": [514, 570, 578, 640]},   # v0.30: the delta town (DRAFT, Vietnam inspired)
+        {"id": "lienhoa", "name": "Lienhoa", "rect": [514, 570, 578, 640]},
+        {"id": "tidegate", "name": "The Tidegate", "rect": [596, 574, 652, 626]},   # v0.31: harbor island and customs
+        {"id": "coral_gate", "name": "Coral Gate Landing", "rect": [674, 588, 698, 612]},   # v0.31: the first landfall of Kingdom 5   # v0.30: the delta town (DRAFT, Vietnam inspired)
         *[{"id": _id, "name": _nm, "rect": [_cx - _rx - 2, _cy2 - _ry - 2, _cx + _rx + 2, _cy2 + _ry + 2]} for (_id, _nm, _cx, _cy2, _rx, _ry, _k) in TI],   # v0.29: the Twelve Isles
         {"id": "hammerdeep", "name": "Hammerdeep", "rect": HD},
         {"id": "hawkfall", "name": "Hawkfall", "rect": HF},
@@ -1478,6 +1518,9 @@ world = {
         {"id": "ti_pier", "name": "Bodu Cay Pier", "rect": [380, 599, 384, 600], "launch": [379, 599], "ferry": {"to": ["mv_east_pier", "ti_hithi_pier"]}},
         {"id": "ti_hithi_pier", "name": "Hithi Cay East Pier", "rect": [477, 610, 483, 611], "launch": [484, 610], "ferry": {"to": ["ti_pier", "lh_landing"]}},   # v0.30
         {"id": "lh_landing", "name": "Lienhoa Landing", "rect": [506, 610, 513, 611], "launch": [505, 610], "ferry": {"to": ["ti_hithi_pier"]}},   # v0.30: the delta town
+        {"id": "lh_east_pier", "name": "Lienhoa East Pier", "rect": [578, 600, 586, 601], "launch": [587, 600], "ferry": {"to": ["tg_pier"]}},   # v0.31
+        {"id": "tg_pier", "name": "Tidegate Pier", "rect": [594, 600, 601, 601], "launch": [593, 600], "ferry": {"to": ["lh_east_pier"]}},   # v0.31: the link to Kingdom 5
+        {"id": "tg_coral_dock", "name": "Coral Gate Dock", "rect": [676, 600, 681, 601], "launch": [675, 600]},   # v0.31: beyond the gate
         {"id": "lh_floating_dock", "name": "Floating Market Dock", "rect": [546, 636, 547, 637], "launch": [546, 638]},   # v0.29: the Twelve Isles
         {"id": "mv_fishers_dock", "name": "Fishers' Dock", "rect": [321, 631, 322, 640], "launch": [321, 641]},
     ],
@@ -1486,7 +1529,7 @@ world = {
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *YH_PIER_LAMPS, *MV_LAMPS, *HD_LAMPS, *TI_LAMPS, *LH_LAMPS],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *YH_PIER_LAMPS, *MV_LAMPS, *HD_LAMPS, *TI_LAMPS, *LH_LAMPS, *TG_LAMPS],
     "fauna": FAUNA + OR_FAUNA + LY_FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 55, 31], "max": 7},
@@ -1521,6 +1564,7 @@ world = {
         {"enemy": "harmony_dugong", "rect": [396, 578, 410, 588], "max": 2, "sea": True}, {"enemy": "phantom_jelly", "rect": [396, 614, 410, 624], "max": 2, "sea": True},   # v0.29: the calm lagoon
         {"enemy": "topaz_octopus", "rect": [386, 556, 400, 566], "max": 2, "sea": True}, {"enemy": "vortex_barracuda", "rect": [386, 636, 400, 646], "max": 2, "sea": True}, {"enemy": "aegis_sea_turtle", "rect": [462, 576, 467, 581], "max": 2, "sea": True},   # v0.29: the outer reef
         {"enemy": "harmony_dugong", "rect": [486, 586, 504, 600], "max": 2, "sea": True}, {"enemy": "aegis_sea_turtle", "rect": [486, 620, 504, 640], "max": 2, "sea": True}, {"enemy": "topaz_octopus", "rect": [490, 554, 574, 566], "max": 2, "sea": True}, {"enemy": "phantom_jelly", "rect": [580, 580, 588, 640], "max": 2, "sea": True},   # v0.30: the delta waters
+        {"enemy": "aegis_sea_turtle", "rect": [596, 556, 660, 570], "max": 2, "sea": True}, {"enemy": "topaz_octopus", "rect": [596, 630, 660, 646], "max": 2, "sea": True}, {"enemy": "harmony_dugong", "rect": [668, 556, 698, 580], "max": 2, "sea": True}, {"enemy": "vortex_barracuda", "rect": [668, 620, 698, 646], "max": 2, "sea": True},   # v0.31: the strait and the approach
         {"enemy": "rift_hammerhead", "rect": [262, 552, 369, 566], "max": 2, "sea": True},   # v0.27.5: deep water around Maravel
         {"enemy": "vortex_barracuda", "rect": [262, 552, 369, 566], "max": 3, "sea": True},
         {"enemy": "cold_manta", "rect": [355, 568, 368, 646], "max": 2, "sea": True},

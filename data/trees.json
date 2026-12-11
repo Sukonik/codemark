@@ -1232,7 +1232,9 @@
     "ti_sandy",
     "ti_velaa",
     "ti_dhoni",
-    "lienhoa"
+    "lienhoa",
+    "tidegate",
+    "coral_gate"
    ],
    "mix": {
     "coconut_palm": 4,
@@ -1502,6 +1504,26 @@
     "banana_plant": 2,
     "beach_almond": 1,
     "mango_tree": 1
+   }
+  },
+  {
+   "place": "tidegate",
+   "on": "n",
+   "n": 18,
+   "mix": {
+    "coconut_palm": 5,
+    "banana_plant": 2,
+    "beach_almond": 1,
+    "mango_tree": 1
+   }
+  },
+  {
+   "place": "coral_gate",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 5,
+    "beach_almond": 2
    }
   }
  ]

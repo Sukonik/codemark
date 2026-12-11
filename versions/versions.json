@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.31",
+   "name": "The Link to Kingdom 5: the Tidegate",
+   "date": "2026-12-11",
+   "commit": "765000c",
+   "summary": "A harbor island and a chained sea gate east of Lienhoa open the road to Thalassor. Earn the Writ of the Tides with pearls, then sail through to Coral Gate Landing. All DRAFT.",
+   "highlights": [
+    "The Tidegate harbor island with customs, an inn, a lighthouse and the Envoy's Pavilion",
+    "A sea wall and chain gate that stop boats until you earn the Writ of the Tides",
+    "Two ways to earn it (three pearls or one black pearl), your choice",
+    "Coral Gate Landing, the first landfall of Kingdom 5, and a ferry from Lienhoa"
+   ],
+   "screenshots": [
+    "envoy-pavilion.jpg",
+    "chain-gate.jpg",
+    "coral-gate-landing.jpg",
+    "phone-gate.jpg"
+   ]
+  },
+  {
    "version": "v0.30.1",
    "name": "Fourteen New Crest Symbols",
    "date": "2026-12-11",

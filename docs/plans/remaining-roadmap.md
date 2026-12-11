@@ -21,7 +21,8 @@ v0.28.3 to v0.28.5 (symbols, Sea 2 UI, island mobs), v0.29 to v0.29.4 (Twelve Is
 |---|---|---|---|
 | 1 | v0.30 | **A Vietnam-inspired town** | Next town, on the Gate Isles side. Plan: [v0.30-vietnam-town.md](v0.30-vietnam-town.md) |
 | 2 | v0.30.1 | **BUILT:** the remaining 14 crest symbols (80 total) | [v0.30.1-crest-symbols.md](v0.30.1-crest-symbols.md) |
-| 3 | v0.31 to v0.33 | Link to Kingdom 5, Kingdom 5 first region (Indonesia inspired), diving and marine research, your own ship | Already in the roadmap |
+| 3 | v0.31 | **BUILT:** the link to Kingdom 5 (the Tidegate) | [v0.31-kingdom5-link.md](v0.31-kingdom5-link.md) |
+| 3b | v0.32 to v0.33 | Kingdom 5 first region (Indonesia inspired), diving and marine research, your own ship | Already in the roadmap |
 | 4 | later | Kingdom 6 (Philippines inspired), Kingdom 7 (Australia inspired, hidden) | EG-01 and EG-02 |
 | 5 | later | Hullamar and Newmara (Gate Isles, deferred) | |
 | 6 | later | The Living Archive: journals, atlas, bestiary, treasures, heraldry history, properties, house history | [issue 213](https://github.com/Sukonik/codemark/issues/213); stores already exist in the archive DB |

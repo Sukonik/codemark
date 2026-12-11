@@ -7450,6 +7450,98 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Gate Isles: The Tidegate (proposed)": [
+      {
+        "name": "Wayan Suryadi",
+        "where": "The Tidegate",
+        "who": "Harbor master of the Tidegate, age 56, from the Tidegate.",
+        "unique": "Lives and works at the Tidegate.",
+        "design": {
+          "appearance": "Buzz hair, coat, scroll.",
+          "signature": "scroll",
+          "hook": "From the Tidegate."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Sari Lestari",
+        "where": "The Tidegate",
+        "who": "Customs clerk and pearl broker, age 42, from the Tidegate.",
+        "unique": "Lives and works at the Tidegate.",
+        "design": {
+          "appearance": "Updo hair, coat, scroll.",
+          "signature": "scroll",
+          "hook": "From the Tidegate."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ketut Arimbawa",
+        "where": "The Tidegate",
+        "who": "Lighthouse keeper, age 63, from the Tidegate.",
+        "unique": "Lives and works at the Tidegate.",
+        "design": {
+          "appearance": "Short hair, robe, lantern.",
+          "signature": "lantern",
+          "hook": "From the Tidegate."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Dewi Anggraini",
+        "where": "The Tidegate",
+        "who": "Envoy of Thalassor, age 45, from Thalassor.",
+        "unique": "Lives and works at the Tidegate.",
+        "design": {
+          "appearance": "Updo hair, robe, scroll.",
+          "signature": "scroll",
+          "hook": "From Thalassor."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Bagus Pratama",
+        "where": "The Tidegate",
+        "who": "Innkeeper, age 51, from the Tidegate.",
+        "unique": "Lives and works at the Tidegate.",
+        "design": {
+          "appearance": "Buzz hair, apron, ladle.",
+          "signature": "ladle",
+          "hook": "From the Tidegate."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Made Wirawan",
+        "where": "Coral Gate Landing",
+        "who": "Watcher of Coral Gate Landing, age 34, from Thalassor.",
+        "unique": "Lives and works at the Tidegate.",
+        "design": {
+          "appearance": "Short hair, tunic, lantern.",
+          "signature": "lantern",
+          "hook": "From Thalassor."
+        },
+        "setting": "Gate Isles",
+        "kingdom": "Gate Isles",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [

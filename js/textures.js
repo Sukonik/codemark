@@ -422,6 +422,17 @@ const JP = {
     ctx.fillStyle = '#d9a933'; ctx.fillRect(ox + w / 2 - 2, top, 4, h * 0.1);
     ctx.fillStyle = '#9a9488'; ctx.fillRect(dx - 10, top + h - 12, 22, 12); ctx.fillStyle = '#6a6458'; ctx.fillRect(dx - 6, top + h - 12, 14, 4);
   },
+  // v0.31 The Tidegate (Indonesia inspired, DRAFT): a joglo pavilion, an open timber hall under a tall stepped roof on four carved posts
+  joglo(ctx, b, w, h, ox, top, T, dx) {
+    ctx.fillStyle = '#6a4a2e'; ctx.fillRect(ox + 4, top + h * 0.82, w - 8, h * 0.18);
+    ctx.fillStyle = '#3a2a1c'; ctx.fillRect(ox + 10, top + h * 0.5, w - 20, h * 0.34);
+    ctx.fillStyle = '#8a5a34'; for (const x of [ox + 12, ox + w * 0.36, ox + w * 0.62, ox + w - 18]) ctx.fillRect(x, top + h * 0.46, 6, h * 0.38);
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 8, top + h * 0.5); ctx.lineTo(ox + w * 0.14, top + h * 0.3); ctx.lineTo(ox + w * 0.86, top + h * 0.3); ctx.lineTo(ox + w + 8, top + h * 0.5); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#a86a3a'; ctx.beginPath(); ctx.moveTo(ox + w * 0.2, top + h * 0.3); ctx.lineTo(ox + w * 0.32, top + h * 0.14); ctx.lineTo(ox + w * 0.68, top + h * 0.14); ctx.lineTo(ox + w * 0.8, top + h * 0.3); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox + w * 0.32, top + h * 0.14); ctx.lineTo(ox + w / 2, top - 2); ctx.lineTo(ox + w * 0.68, top + h * 0.14); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#d9a933'; ctx.fillRect(ox + w / 2 - 2, top - 8, 4, 8);
+    ctx.fillStyle = '#2a2018'; ctx.fillRect(dx - 9, top + h - 26, 20, 26);
+  },
   teahouse(ctx, b, w, h, ox, top, T, dx) {
     ctx.fillStyle = '#f0e6c8'; ctx.fillRect(ox + 4, top + h * 0.46, w - 8, h * 0.54);
     ctx.fillStyle = b.roof; ctx.beginPath(); ctx.moveTo(ox - 6, top + h * 0.5); ctx.lineTo(ox + 4, top + h * 0.38); ctx.lineTo(ox + w - 4, top + h * 0.38); ctx.lineTo(ox + w + 6, top + h * 0.5); ctx.closePath(); ctx.fill();
@@ -569,7 +580,7 @@ export function makeBuilding(scene, b) {
       const ox = 4, top = 16, dx = ox + (b.door[0] - b.x) * T + 8;
       if (b.look !== 'sandgarden') { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(ox + 6, top + h - 4, w, 10); }
       JP[b.look](ctx, b, w, h, ox, top, T, dx);
-      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse', 'burrow', 'slipway', 'dockshed', 'ropeloft', 'quayhouse', 'forum', 'arsenal', 'voltmill', 'wardhall', 'velvet', 'dagoba', 'walawwa', 'stilt', 'teahouse', 'gantry', 'ochre', 'lotus'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
+      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse', 'burrow', 'slipway', 'dockshed', 'ropeloft', 'quayhouse', 'forum', 'arsenal', 'voltmill', 'wardhall', 'velvet', 'dagoba', 'walawwa', 'stilt', 'teahouse', 'gantry', 'ochre', 'lotus', 'joglo'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
     });
   }
   const T = 32, w = b.w * T, h = b.h * T, roofH = Math.round(h * 0.58);

@@ -250,6 +250,20 @@
     }
    },
    "rumor": "Thay Minh Tue says a purple box rests on the west bank of the lotus pond, where the lilies are thickest."
+  },
+  {
+   "id": "sb_tidegate",
+   "place": "tidegate",
+   "x": 620,
+   "y": 585,
+   "reward": {
+    "gold": 130,
+    "items": {
+     "clove": 3,
+     "batik_cloth": 1
+    }
+   },
+   "rumor": "Ketut says a purple box sits at the foot of the lighthouse stair, where the lamp's shadow falls at dusk."
   }
  ],
  "weapons": [
