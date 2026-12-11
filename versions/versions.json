@@ -4,7 +4,7 @@
    "version": "v0.28",
    "name": "Found Your House 2.0",
    "date": "2026-12-11",
-   "commit": "pending",
+   "commit": "d62b94b",
    "summary": "A unified house and character creator: 12 shields, 17 field divisions, 28 colours, 66 symbols and a starting character.",
    "highlights": [
     "One unified heraldry library",
