@@ -108,7 +108,7 @@ function defaults() {
     buffs: {},
     crowns: { claimed: false, title: '', favor: { yuhold: 0, houses: {} } },   // v0.25.4.1: The Three Crowns. Only the reward is stored here; rescued/eligible/recruited/housed are read from rescues, followers and waiting
     compass: { guide: null, waypoint: null, show: true, mode: 'classic' },   // v0.25.3.2: what the Quest Compass tracks, your own waypoint, and whether the arrow shows; mode is minimal, classic or detailed (v0.25.3.6)
-    prefs: { compat: true, ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, intelligentMaps: false, locateButton: false, locateDialog: false, locatePrompt: true, questList: false, combatButton: false, leftHanded: false },
+    prefs: { compat: true, ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, intelligentMaps: false, locateButton: false, locateDialog: false, locatePrompt: true, questList: false, combatButton: false, leftHanded: false, cabinet: 'open' },
     subs: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default', uiFont: 'default', size: 'normal', time: 'normal', place: 'bottom' },   // v0.21.2 (uiFont v0.21.3: the menu text font, Inter by default): chat subtitle colour and font for followers and for companions (data/subtitles.json)
     crafts: { made: {} },
     ventures: {},
@@ -538,6 +538,19 @@ export function fishOnce(rnd = Math.random) {
   if (!got) return { ok: true, item: null, msg: 'Nothing bites.' };
   give(got, 1); return { ok: true, item: got, msg: `Caught: ${item(got).name}` };
 }
+// v0.29.1 Pearl diving: stand by the water at a dive spot of the Twelve Isles (data/items.json "diving"). A mask helps; nothing is required.
+export const diveSpot = () => !!(D.items.diving && D.items.diving.places.includes(placeNow()));
+export function diveOnce(rnd = Math.random) {
+  const d = D.items.diving; if (!d) return { ok: false, msg: 'Nothing to dive for here.' };
+  const lvl = skillLevel('fishing'), gear = S.inv[d.gear] > 0 ? d.gearBonus : 0;
+  addXp('fishing', d.xp);
+  if (rnd() > Math.min(0.95, d.chance + 0.02 * (lvl - 1) + gear)) return { ok: true, item: null, msg: 'You come up with nothing but a good breath.' };
+  const pool = d.catch.filter(c => !c.minLevel || lvl >= c.minLevel);
+  let r = rnd() * pool.reduce((a, c) => a + c.w, 0), got = pool[pool.length - 1].item;
+  for (const c of pool) { r -= c.w; if (r <= 0) { got = c.item; break; } }
+  give(got, 1); if (got === 'pearl' || got === 'black_pearl') logEvent(`Dived up a ${item(got).name}`);
+  return { ok: true, item: got, msg: `Found: ${item(got).name}` };
+}
 export function cook(recipe) {
   if (skillLevel('cooking') < recipe.level) return { ok: false, msg: `Needs cooking level ${recipe.level}.` };
   for (const [k, n] of Object.entries(recipe.needs)) if ((S.inv[k] || 0) < n) return { ok: false, msg: `You need ${n} ${item(k).name}.` };
@@ -945,6 +958,10 @@ export function mapTell(id) {
   S.maps.told[id] = S.time?.day ?? 1; logEvent(`${npcInfo(id)?.name || id} updated your town maps`); autosave(); return inf.line;
 }
 export function setPref(k, v) { if (!(k in S.prefs)) return false; S.prefs[k] = !!v; emit('prefs', { k, v: !!v }); autosave(); return true; }
+
+// v0.29.1 Shortcut Cabinet: 'open' (full list), 'min' (small tab) or 'closed' (hidden, reopen in System > Settings)
+export const cabinetMode = () => ['open', 'min', 'closed'].includes(S.prefs?.cabinet) ? S.prefs.cabinet : 'open';
+export function setCabinet(m) { if (!['open', 'min', 'closed'].includes(m)) return false; S.prefs.cabinet = m; emit('prefs', { k: 'cabinet', v: m }); autosave(); return true; }
 
 // ----- chests (2 per town) and enemy drops -----
 export const chestsHere = () => (D.world.chests || []);

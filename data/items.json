@@ -1598,6 +1598,24 @@
    "blurb": "Smoked tuna, coconut, onion and chili with flatbread. Breakfast, lunch and the cure for most things.",
    "icon": "fish",
    "cat": "food"
+  },
+  {
+   "id": "dive_mask",
+   "name": "Diver's mask",
+   "value": 40,
+   "color": "#6ab8c8",
+   "blurb": "Glass, rubber and a strap that has seen things. Helps you find pearls.",
+   "icon": "gem",
+   "cat": "tool"
+  },
+  {
+   "id": "sea_glass",
+   "name": "Sea glass",
+   "value": 8,
+   "color": "#8fd8c0",
+   "blurb": "A bit of old bottle the sea has been polishing for years.",
+   "icon": "gem",
+   "cat": "treasure"
   }
  ],
  "fishing": {
@@ -4735,5 +4753,36 @@
   "epic": "Strong",
   "super": "Boss-class"
  },
- "mealNote": "v0.17.0. use.meal gives a timed buff: might (+damage), guard (+percent damage blocked), swift (+percent speed). One at a time; a new one replaces the old."
+ "mealNote": "v0.17.0. use.meal gives a timed buff: might (+damage), guard (+percent damage blocked), swift (+percent speed). One at a time; a new one replaces the old.",
+ "diving": {
+  "gear": "dive_mask",
+  "gearBonus": 0.15,
+  "xp": 12,
+  "chance": 0.5,
+  "gapMs": 1600,
+  "places": [
+   "ti_thila",
+   "ti_faru",
+   "ti_muli"
+  ],
+  "catch": [
+   {
+    "item": "conch_shell",
+    "w": 40
+   },
+   {
+    "item": "sea_glass",
+    "w": 22
+   },
+   {
+    "item": "pearl",
+    "w": 26
+   },
+   {
+    "item": "black_pearl",
+    "w": 7,
+    "minLevel": 4
+   }
+  ]
+ }
 }

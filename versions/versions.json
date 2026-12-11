@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.29.1",
+   "name": "Shortcut Cabinet and the Pearl Trade",
+   "date": "2026-12-11",
+   "commit": "pending",
+   "summary": "The key list becomes a drawer you can open, minimize or close, pearl diving comes to the Twelve Isles, and every small isle gets a chest.",
+   "highlights": [
+    "Shortcut Cabinet: open, minimize or close, also in System > Settings",
+    "Pearl diving at three dive spots, with an optional diver's mask",
+    "A chest on each of the ten smaller isles",
+    "Fixed the ghost circle on land"
+   ],
+   "screenshots": [
+    "cabinet-open.jpg",
+    "cabinet-minimized.jpg",
+    "cabinet-settings.jpg",
+    "dive.jpg"
+   ]
+  },
+  {
    "version": "v0.29",
    "name": "Ocean 2: The Twelve Isles",
    "date": "2026-12-11",
