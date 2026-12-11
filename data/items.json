@@ -1739,6 +1739,59 @@
    "blurb": "Bright pink outside, speckled white inside, and not nearly as fierce as it sounds.",
    "icon": "pile",
    "cat": "food"
+  },
+  {
+   "id": "nasi_goreng",
+   "name": "Nasi goreng",
+   "value": 10,
+   "color": "#c8803a",
+   "use": {
+    "heal": 30,
+    "label": "Eat"
+   },
+   "blurb": "Fried rice with sweet soy, shallots and a fried egg on top. A sailor's favorite.",
+   "icon": "pile",
+   "cat": "food"
+  },
+  {
+   "id": "teh_manis",
+   "name": "Sweet tea",
+   "value": 6,
+   "color": "#a8602a",
+   "use": {
+    "heal": 12,
+    "label": "Drink"
+   },
+   "blurb": "Strong black tea with a great deal of sugar. It is, technically, a hug.",
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "clove",
+   "name": "Cloves",
+   "value": 11,
+   "color": "#6a3a22",
+   "blurb": "Tiny dark nails of spice. The coast's oldest cargo.",
+   "icon": "pile",
+   "cat": "material"
+  },
+  {
+   "id": "nutmeg",
+   "name": "Nutmeg",
+   "value": 14,
+   "color": "#8a5a3a",
+   "blurb": "A hard brown seed that smells like a warm kitchen on a cold night.",
+   "icon": "pile",
+   "cat": "material"
+  },
+  {
+   "id": "batik_cloth",
+   "name": "Batik cloth",
+   "value": 40,
+   "color": "#3a4a8a",
+   "blurb": "Cloth dyed in patterns drawn with hot wax. Every pattern has a name and some have a rumor.",
+   "icon": "pile",
+   "cat": "treasure"
   }
  ],
  "fishing": {

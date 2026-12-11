@@ -10,7 +10,7 @@ G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453
 const D = G.D, W = D.world, S = G.S;
 const place = W.places.find(p => p.id === 'yuhold'); assert.ok(place && place.rect[1] > 509, 'Yuhold lies south of the Reach');
 const gate = W.gates.find(g => g.id === 'yuhold_gate'); assert.equal(gate.flag, 'yuholdOpen');
-for (const row of [W.rows[0]]) assert.equal(row.length, 590);   // v0.27.4: the Gate Isles added 110 columns on the east
+for (const row of [W.rows[0]]) assert.equal(row.length, 700);   // v0.27.4: the Gate Isles added 110 columns on the east
 
 // map: lava and basalt exist, are known tiles, and lava is solid
 assert.ok(SOLID.has('^') && !SOLID.has('%'));

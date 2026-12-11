@@ -2256,6 +2256,72 @@
      "rolfFriend": true
     }
    }
+  },
+  {
+   "id": "tidegate_writ",
+   "title": "The Writ of the Tides",
+   "giver": "wayan_suryadi",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "yuholdOpen"
+    }
+   ],
+   "hint": "Wayan Suryadi says the envoy at the Tidegate can open the chain, for a gift of pearls.",
+   "done": [
+    [
+     "Wayan",
+     "The chain is up and the sea road is open. Safe water, and mind the reef at the landing."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Wayan Suryadi out.",
+     "dialog": [
+      [
+       "Wayan",
+       "The chain across the gate is for counting. To cross it, you need the Writ of the Tides from the envoy, Dewi Anggraini. She is in the pavilion on the north street."
+      ],
+      [
+       "Wayan",
+       "The custom is a gift from the isles: three lagoon pearls, or one black pearl. Dive for them in the Twelve Isles, or buy them from the pearl hut. Either is welcome. Nobody asks which."
+      ]
+     ]
+    },
+    {
+     "text": "Give Dewi Anggraini three pearls, or one black pearl.",
+     "wait": {
+      "flag": "tidegateOpen"
+     },
+     "mapTargets": [
+      {
+       "npc": "dewi_anggraini"
+      }
+     ],
+     "again": [
+      [
+       "Dewi",
+       "A gift from the isles: three lagoon pearls, or one black pearl. Then I will write your Writ."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Wayan's farewell.",
+     "dialog": [
+      [
+       "Wayan",
+       "The Writ is in, the chain is lifting. Thalassor is on the other side. Go well."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 150,
+    "flags": {
+     "kingdom5Linked": true
+    }
+   }
   }
  ]
 }

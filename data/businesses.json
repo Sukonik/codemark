@@ -3899,6 +3899,105 @@
      }
     }
    ]
+  },
+  "tg_customs": {
+   "keeper": "Sari Lestari",
+   "greeting": "Pearls, cloves, cloth. Put them on the scale and we will both know what they are worth. I will write it down twice.",
+   "proposed": true,
+   "buys": [
+    "pearl",
+    "black_pearl",
+    "conch_shell",
+    "sea_glass",
+    "clove",
+    "nutmeg",
+    "batik_cloth",
+    "silk_bolt",
+    "paper_lantern"
+   ],
+   "sells": [
+    {
+     "id": "buy_clove",
+     "name": "Cloves",
+     "price": 14,
+     "give": {
+      "clove": 1
+     }
+    },
+    {
+     "id": "buy_nutmeg",
+     "name": "Nutmeg",
+     "price": 18,
+     "give": {
+      "nutmeg": 1
+     }
+    },
+    {
+     "id": "buy_batik",
+     "name": "Batik cloth",
+     "price": 52,
+     "give": {
+      "batik_cloth": 1
+     }
+    }
+   ]
+  },
+  "tg_inn": {
+   "keeper": "Bagus Pratama",
+   "greeting": "Fried rice, sweet tea and a bed over the water. In that order, or any order you like.",
+   "proposed": true,
+   "buys": [
+    "nasi_goreng",
+    "rice",
+    "egg",
+    "teh_manis",
+    "black_tea",
+    "clove",
+    "coconut"
+   ],
+   "sells": [
+    {
+     "id": "buy_nasi",
+     "name": "Nasi goreng",
+     "price": 12,
+     "give": {
+      "nasi_goreng": 1
+     }
+    },
+    {
+     "id": "buy_teh",
+     "name": "Sweet tea",
+     "price": 7,
+     "give": {
+      "teh_manis": 1
+     }
+    },
+    {
+     "id": "buy_coconut",
+     "name": "Fresh coconut",
+     "price": 6,
+     "give": {
+      "coconut": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A bench on the verandah",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room over the chain",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
   }
  },
  "investments": [

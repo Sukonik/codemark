@@ -8736,6 +8736,183 @@
     "bread"
    ],
    "tags": "original fantasy RPG Lienhoa character"
+  },
+  {
+   "id": "wayan_suryadi",
+   "name": "Wayan Suryadi",
+   "x": 607,
+   "y": 602,
+   "cloak": "#2a6a8a",
+   "skin": "#8a5a38",
+   "role": "Harbor master of the Tidegate",
+   "where": "The Tidegate",
+   "lines": [
+    "Wayan Suryadi, harbor master. The chain across the gate is for counting, not for keeping out. I like to know who is coming in. It is manners.",
+    "The coast beyond is Thalassor. To pass, you need the Writ of the Tides. The envoy hands it out, and she has opinions about gifts.",
+    "Take your time. The tide is in no hurry and neither is she."
+   ],
+   "proposed": true,
+   "bio": "Harbor master of the Tidegate, from the Tidegate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tidegate character",
+   "quest": "tidegate_writ"
+  },
+  {
+   "id": "sari_lestari",
+   "name": "Sari Lestari",
+   "x": 616,
+   "y": 602,
+   "cloak": "#c8a050",
+   "skin": "#8a5a38",
+   "role": "Customs clerk and pearl broker",
+   "where": "The Tidegate",
+   "lines": [
+    "Sari Lestari. I weigh, I stamp, I write it down twice. The second time is for the sea.",
+    "Pearls from the isles are in high demand along the coast. Cloves and cloth go the other way. We are a very small, very busy hinge.",
+    "Honest scales make friends of everybody, eventually. Eventually is the hard part."
+   ],
+   "proposed": true,
+   "bio": "Customs clerk and pearl broker, from the Tidegate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tidegate character"
+  },
+  {
+   "id": "ketut_arimbawa",
+   "name": "Ketut Arimbawa",
+   "x": 625,
+   "y": 602,
+   "cloak": "#2f6a4a",
+   "skin": "#7a4a2e",
+   "role": "Lighthouse keeper",
+   "where": "The Tidegate",
+   "lines": [
+    "Ketut Arimbawa. The lamp is green so the ships from the east know which gate is the right one. The wrong one has teeth.",
+    "I talk to the lamp at night. It does not answer, which is what I like most about it.",
+    "Every rung of the ladder has a name scratched on it. Some are sailors. Some are my children. Some, honestly, are complaints."
+   ],
+   "proposed": true,
+   "bio": "Lighthouse keeper, from the Tidegate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tidegate character"
+  },
+  {
+   "id": "dewi_anggraini",
+   "name": "Dewi Anggraini",
+   "x": 634,
+   "y": 602,
+   "cloak": "#7a3a2a",
+   "skin": "#8a5a38",
+   "role": "Envoy of Thalassor",
+   "where": "The Tidegate",
+   "lines": [
+    "Dewi Anggraini, speaking for Thalassor at the Tidegate. Welcome. The tea is hot and the cushion at the head of the room is not for you. Everything else is.",
+    "To cross the gate, a gift from the isles is the custom: three lagoon pearls, or one black pearl for a bolder hand. The pearls tell us you can dive, and that you honor the water.",
+    "Bring the gift, and I will write the Writ of the Tides myself. The chain will lift the same hour."
+   ],
+   "proposed": true,
+   "bio": "Envoy of Thalassor, from Thalassor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tidegate character",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "tidegateOpen"
+     ],
+     "atQuest": [
+      "tidegate_writ",
+      1
+     ],
+     "has": {
+      "pearl": 3
+     },
+     "take": {
+      "pearl": 3
+     },
+     "set": [
+      "tidegateOpen"
+     ],
+     "toast": "The Writ of the Tides",
+     "log": "House {house} earned the Writ of the Tides with a gift of pearls",
+     "lines": [
+      "Three lagoon pearls, round and quiet. The isles speak well of you. Here is your Writ of the Tides. The chain will lift within the hour. Safe water, and a good wind."
+     ]
+    },
+    {
+     "if": [],
+     "unless": [
+      "tidegateOpen"
+     ],
+     "atQuest": [
+      "tidegate_writ",
+      1
+     ],
+     "has": {
+      "black_pearl": 1
+     },
+     "take": {
+      "black_pearl": 1
+     },
+     "set": [
+      "tidegateOpen"
+     ],
+     "toast": "The Writ of the Tides",
+     "log": "House {house} earned the Writ of the Tides with a black pearl",
+     "lines": [
+      "A black pearl. That is a very bold gift, and a very old one. Here is your Writ of the Tides. The chain will lift within the hour. Safe water, and a good wind."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bagus_pratama",
+   "name": "Bagus Pratama",
+   "x": 610,
+   "y": 612,
+   "cloak": "#8a3a2a",
+   "skin": "#7a4a2e",
+   "role": "Innkeeper",
+   "where": "The Tidegate",
+   "lines": [
+    "Bagus Pratama. I feed everyone who arrives at the gate, cleared or not. A hungry sailor is the same trouble in any language.",
+    "The fried rice has a secret ingredient. It is patience, and also soy sauce.",
+    "If you hear the lamp creak at night, that is Ketut talking to it. Do not interrupt. It is a very good conversation."
+   ],
+   "proposed": true,
+   "bio": "Innkeeper, from the Tidegate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tidegate character"
+  },
+  {
+   "id": "made_wirawan",
+   "name": "Made Wirawan",
+   "x": 689,
+   "y": 598,
+   "cloak": "#7a5a3a",
+   "skin": "#8a5a38",
+   "role": "Watcher of Coral Gate Landing",
+   "where": "Coral Gate Landing",
+   "lines": [
+    "Made Wirawan. Welcome to the other side of the chain. The coast ahead is Thalassor, the first kingdom of the sea, and it has been waiting a while.",
+    "Nothing is built out here yet beyond this watchhouse and a very good view. The road opens soon. I am keeping the lantern lit.",
+    "Take your time looking around. The reef is shallow near the landing, and the dugongs are shy."
+   ],
+   "proposed": true,
+   "bio": "Watcher of Coral Gate Landing, from Thalassor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tidegate character"
   }
  ]
 }
