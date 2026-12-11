@@ -11,3 +11,6 @@ Polish from feedback: classic icons first, More icons sections with tags and sea
 
 ## v0.28.2
 Everything inline (no More sections), category tags with a Classic tab, emoji hints on symbols, exports (SVG, PNG, TXT, JSON) in the creator and Profile. Icon reference links added to the README.
+
+## v0.28.3
+The 45 newer symbols redrawn as cleaner silhouettes (js/crest_icons.js, tools/build_icons.py).

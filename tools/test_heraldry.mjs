@@ -44,3 +44,12 @@ console.log('heraldry tests passed');
   assert.equal(JSON.parse(houseJSON(C, o)).kind, 'codemark-house');
   console.log('exports ok');
 }
+
+// v0.28.3: redrawn symbols
+{
+  const { NEW_ICONS } = await import('../js/crest_icons.js');
+  const ids = Object.keys(NEW_ICONS);
+  assert.equal(ids.length, 45, 'forty-five redrawn symbols');
+  for (const id of ids) { assert.ok(ICONS[id] === NEW_ICONS[id], id + ' uses the redrawn art'); assert.ok(!/NaN|undefined/.test(NEW_ICONS[id]), id + ' has clean numbers'); }
+  console.log('redrawn symbols ok');
+}
