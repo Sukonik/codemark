@@ -2130,7 +2130,7 @@ Concept illustrations are proposed designs, not current gameplay screenshots. Th
 
 ## Roadmap
 
-**MarkBook track:** v0.29.3 Royal Style switch and MarkBook story beats, then v0.29.4 The Enhanced MarkBook (portraits, local image storage, gallery, `.markbook` backup). Plan and acceptance checklist: [docs/plans/v0.29.4-enhanced-markbook.md](docs/plans/v0.29.4-enhanced-markbook.md). Later: The Living Archive (journals, atlas, bestiary, heraldry, properties, house history). The world belongs to CodeMark; the MarkBook belongs to the player.
+**MarkBook track:** v0.29.3 Royal Style switch and MarkBook story beats, then v0.29.4 The Enhanced MarkBook (portraits, local image storage, gallery, `.markbook` backup). Plan and acceptance checklist: [docs/plans/v0.29.4-enhanced-markbook.md](docs/plans/v0.29.4-enhanced-markbook.md). What is left, in order, with the release and PR plan: [docs/plans/remaining-roadmap.md](docs/plans/remaining-roadmap.md). Endgame discussion (credits, Victory Crest, Mythic rewards, Jade Sea, Kingdom 8, the repeatable variant endgame): [docs/plans/endgame-age-of-legacy.md](docs/plans/endgame-age-of-legacy.md). Later: The Living Archive (journals, atlas, bestiary, heraldry, properties, house history). The world belongs to CodeMark; the MarkBook belongs to the player.
 
 Next releases (plan, see [the v0.21 path](docs/plans/v0.21-path.md)): v0.21.5 Read It Your Way and a Better Terminal, v0.21.6 Lyceria Guilds, v0.21.7 The Three Brothers, v0.22 and v0.22.1 the two Lyceria beastfolk towns, then Kingdom 3.
 
