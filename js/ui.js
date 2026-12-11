@@ -1,7 +1,7 @@
 // DOM interface: title, crest creator, HUD, dialog, and sheet panels.
 // The Phaser scene only draws the world; anything with text lives here.
 import * as G from './state.js';
-import { crestSVG, ICONS } from './crest.js';
+import { crestSVG, ICONS, SHAPES, FIELDS } from './crest.js';
 import * as C from './controls.js';
 import { runCommand } from './terminal.js';
 import { VERSION, VERSION_NAME, ARCHIVE, VERSIONS_URL } from './version.js';
@@ -67,33 +67,62 @@ function confirmInline(btn, msg) {
   btn.dataset.armed = 1; btn.textContent = msg; return false;
 }
 
-// ---------- crest creator ----------
+// ---------- Found Your House 2.0 (v0.28): one unified creator ----------
+const miniShape = (id, c1 = '#d8d2c0') => `<svg viewBox="0 0 100 120" aria-hidden="true"><path d="${SHAPES[id]}" fill="${c1}" stroke="#e8c15a" stroke-width="5"/></svg>`;
+const miniField = (id, c1, c2) => `<svg viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="120" fill="${c1}"/>${(FIELDS[id] || FIELDS.plain)(c2)}</svg>`;
+const label = id => id.replace(/-/g, ' ');
 export function showCreator(onDone) {
-  const C = G.D.crest;
+  const C = G.D.crest, LD = G.lookData();
   $('title').hidden = true; $('creator').hidden = false;
+  $('lnkLatest').href = ARCHIVE ? VERSIONS_URL + '../' : './'; $('lnkLatest').textContent = ARCHIVE ? 'Play latest version' : `Play latest version ${VERSION}`;
+  $('lnkVersions').href = VERSIONS_URL;
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const crest = { shape: 'heater', division: 'per-pale', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
-  const chips = (el, arr, key) => {
-    $(el).innerHTML = arr.map(v => `<button type="button" data-v="${v}" aria-pressed="${crest[key] === v}">${v.replace('-', ' ')}</button>`).join('');
-    $(el).onclick = e => { const b = e.target.closest('button'); if (b) { crest[key] = b.dataset.v; render(); } };
-  };
+  const look = { gender: 'male', hairstyle: '', hair: '', skin: '', body: '', headwear: '' };
+  let cat = 'All', q = '';
+  const bind = (el, fn) => { $(el).onclick = e => { const b = e.target.closest('button'); if (b) fn(b.dataset.v); }; };
   const swatch = (el, key) => {
-    $(el).innerHTML = C.tinctures.map(t => `<button type="button" data-v="${t.hex}" title="${t.name}" aria-label="${t.name}" style="background:${t.hex}" aria-pressed="${crest[key] === t.hex}"></button>`).join('');
-    $(el).onclick = e => { const b = e.target.closest('button'); if (b) { crest[key] = b.dataset.v; render(); } };
+    let h = '', last = '';
+    for (const t of C.tinctures) { if (t.group !== last) { h += `${last ? '</span>' : ''}<span class="grp" title="${t.group}">`; last = t.group; } h += `<button type="button" data-v="${t.hex}" title="${t.name}" aria-label="${t.name}" style="background:${t.hex}" aria-pressed="${crest[key] === t.hex}"></button>`; }
+    $(el).innerHTML = h + '</span>'; bind(el, v => { crest[key] = v; render(); });
   };
+  function drawChar() {
+    const rec = G.heroRecipeFor(look, crest, $('fHero').value || 'Hero'), cv = $('charPreview'); if (!rec) return;
+    try { const src = v6frame(rec, 'idle', 0), x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, cv.width, cv.height); } catch (e) { console.warn('preview failed', e); }
+  }
+  function drawSymbols() {
+    const list = C.charges.filter(c => (cat === 'All' || c.cat === cat) && (!q || (c.name + ' ' + c.tags.join(' ')).toLowerCase().includes(q)));
+    $('optCharge').innerHTML = list.map(c => `<button type="button" data-v="${c.id}" title="${c.name}" aria-label="${c.name}" aria-pressed="${crest.charge === c.id}">${icon(c.id)}</button>`).join('') || '<p class="fyh-label">No symbols match.</p>';
+    $('symCount').textContent = `${list.length} of ${C.charges.length} symbols`;
+  }
+  function lookRows() {
+    const g = look.gender, row = (k, label, vals, fmt) => `<p class="fyh-label">${label}</p><div class="chips" data-look="${k}">${vals.map(v => `<button type="button" data-v="${v}" aria-pressed="${(look[k] || '') === v}">${fmt(v)}</button>`).join('')}</div>`;
+    const sw = (k, label, vals) => `<p class="fyh-label">${label}</p><div class="swatches" data-look="${k}">${vals.map(v => `<button type="button" data-v="${v}" aria-label="${label} ${v}" style="background:${v}" aria-pressed="${look[k] === v}"></button>`).join('')}</div>`;
+    $('optLook').innerHTML = row('hairstyle', 'Hair style', ['', ...LD.hairstyles[g]], v => v || 'Default') + sw('hair', 'Hair colour', LD.hair) + sw('skin', 'Skin tone', LD.skin) + row('body', 'Build', ['', ...LD.bodies[g]], v => v || 'Default') + row('headwear', 'Headwear', LD.headwear, v => v);
+  }
   function render() {
-    chips('optShape', C.shapes, 'shape'); chips('optDivision', C.divisions, 'division');
+    $('optShape').innerHTML = C.shapes.map(v => `<button type="button" class="tile" data-v="${v}" aria-pressed="${crest.shape === v}" title="${label(v)}">${miniShape(v, crest.c1)}<span>${label(v)}</span></button>`).join(''); bind('optShape', v => { crest.shape = v; render(); });
+    $('optDivision').innerHTML = C.divisions.map(v => `<button type="button" class="tile" data-v="${v}" aria-pressed="${crest.division === v}" title="${label(v)}">${miniField(v, crest.c1, crest.c2)}<span>${label(v)}</span></button>`).join(''); bind('optDivision', v => { crest.division = v; render(); });
     swatch('optC1', 'c1'); swatch('optC2', 'c2');
-    $('optCharge').innerHTML = C.charges.map(c => `<button type="button" data-v="${c.id}" title="${c.name}" aria-label="${c.name}" aria-pressed="${crest.charge === c.id}">${icon(c.id)}</button>`).join('');
-    $('optCharge').onclick = e => { const b = e.target.closest('button'); if (b) { crest.charge = b.dataset.v; render(); } };
+    $('optCat').innerHTML = ['All', ...C.categories].map(v => `<button type="button" role="tab" data-v="${v}" aria-pressed="${cat === v}">${v}</button>`).join(''); bind('optCat', v => { cat = v; render(); });
+    drawSymbols(); bind('optCharge', v => { crest.charge = v; render(); });
+    $('optGender').innerHTML = ['male', 'female'].map(v => `<button type="button" data-v="${v}" aria-pressed="${look.gender === v}">${v === 'male' ? 'Male' : 'Female'}</button>`).join('');
+    lookRows();
     $('crestPreview').innerHTML = crestSVG(crest, { size: 240, title: 'Your crest' });
     const t = h => C.tinctures.find(x => x.hex === h)?.name || '';
     const ch = C.charges.find(c => c.id === crest.charge).name;
+    $('crestHouse').textContent = `House ${$('fHouse').value.trim() || 'Nameless'}`;
     $('crestBlazon').textContent = crest.division === 'plain'
       ? `${t(crest.c1)}, a ${ch.toLowerCase()}.`
-      : `${t(crest.c1)} and ${t(crest.c2).toLowerCase()}, ${crest.division.replace('-', ' ')}, a ${ch.toLowerCase()}.`;
+      : `${t(crest.c1)} and ${t(crest.c2).toLowerCase()}, ${label(crest.division)}, a ${ch.toLowerCase()}.`;
+    drawChar();
   }
-  $('btnRandom').onclick = () => {
+  bind('optGender', v => { Object.assign(look, { gender: v, hairstyle: '', body: '', headwear: '' }); render(); });
+  $('optLook').onclick = e => { const b = e.target.closest('button'), w = b && b.closest('[data-look]'); if (!b || !w) return; look[w.dataset.look] = b.dataset.v; lookRows(); drawChar(); };
+  $('symSearch').oninput = e => { q = e.target.value.trim().toLowerCase(); drawSymbols(); };
+  $('fHouse').oninput = () => { $('crestHouse').textContent = `House ${$('fHouse').value.trim() || 'Nameless'}`; };
+  $('fHero').oninput = () => drawChar();
+  $('btnRandom').onclick = () => {   // never touches the names or the city
     crest.shape = pick(C.shapes); crest.division = pick(C.divisions); crest.charge = pick(C.charges).id;
     crest.c1 = pick(C.tinctures).hex; do { crest.c2 = pick(C.tinctures).hex; } while (crest.c2 === crest.c1);
     render();
@@ -102,7 +131,7 @@ export function showCreator(onDone) {
     e.preventDefault();
     const house = $('fHouse').value.trim() || 'Nameless', hero = $('fHero').value.trim() || 'Wanderer';
     $('creator').hidden = true;
-    onDone(house, hero, { ...crest }, $('fOrigin').value);
+    onDone(house, hero, { ...crest }, $('fOrigin').value, { ...look });
   };
   render();
 }

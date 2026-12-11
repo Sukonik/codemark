@@ -3,84 +3,865 @@
   "heater",
   "round",
   "kite",
-  "banner"
+  "banner",
+  "tower",
+  "teardrop",
+  "pavise",
+  "ornate",
+  "oval",
+  "diamond",
+  "scalloped",
+  "hexagonal"
  ],
  "divisions": [
   "plain",
   "per-pale",
   "per-fess",
   "per-bend",
-  "quarterly"
+  "quarterly",
+  "per-bend-sinister",
+  "chevron",
+  "cross",
+  "saltire",
+  "chief",
+  "base",
+  "bordure",
+  "tierced",
+  "paly",
+  "barry",
+  "checkered",
+  "gyronny"
  ],
  "tinctures": [
   {
    "id": "gules",
    "name": "Crimson",
-   "hex": "#b3262d"
+   "hex": "#b3262d",
+   "group": "heraldic"
   },
   {
    "id": "azure",
    "name": "Blue",
-   "hex": "#2453a6"
+   "hex": "#2453a6",
+   "group": "heraldic"
   },
   {
    "id": "vert",
    "name": "Green",
-   "hex": "#2e7d4a"
+   "hex": "#2e7d4a",
+   "group": "heraldic"
   },
   {
    "id": "purpure",
    "name": "Purple",
-   "hex": "#6b3b8f"
+   "hex": "#6b3b8f",
+   "group": "heraldic"
   },
   {
    "id": "sable",
    "name": "Black",
-   "hex": "#1d1d22"
+   "hex": "#1d1d22",
+   "group": "heraldic"
   },
   {
    "id": "or",
    "name": "Gold",
-   "hex": "#d9a933"
+   "hex": "#d9a933",
+   "group": "heraldic"
   },
   {
    "id": "argent",
    "name": "Silver",
-   "hex": "#e9e7e1"
+   "hex": "#e9e7e1",
+   "group": "heraldic"
+  },
+  {
+   "id": "ruby",
+   "name": "Ruby",
+   "hex": "#8a1c3c",
+   "group": "jewel"
+  },
+  {
+   "id": "amber",
+   "name": "Amber",
+   "hex": "#e07a2a",
+   "group": "jewel"
+  },
+  {
+   "id": "emerald",
+   "name": "Emerald",
+   "hex": "#0f7a5a",
+   "group": "jewel"
+  },
+  {
+   "id": "teal",
+   "name": "Teal",
+   "hex": "#1f8a8c",
+   "group": "jewel"
+  },
+  {
+   "id": "sapphire",
+   "name": "Sapphire",
+   "hex": "#3a68c8",
+   "group": "jewel"
+  },
+  {
+   "id": "amethyst",
+   "name": "Amethyst",
+   "hex": "#a070d8",
+   "group": "jewel"
+  },
+  {
+   "id": "rosequartz",
+   "name": "Rose Quartz",
+   "hex": "#e888b0",
+   "group": "jewel"
+  },
+  {
+   "id": "bronze",
+   "name": "Bronze",
+   "hex": "#a8743a",
+   "group": "metal"
+  },
+  {
+   "id": "copper",
+   "name": "Copper",
+   "hex": "#b8602e",
+   "group": "metal"
+  },
+  {
+   "id": "steel",
+   "name": "Steel",
+   "hex": "#7a8694",
+   "group": "metal"
+  },
+  {
+   "id": "pewter",
+   "name": "Pewter",
+   "hex": "#9a9aa0",
+   "group": "metal"
+  },
+  {
+   "id": "umber",
+   "name": "Umber",
+   "hex": "#6a4a2e",
+   "group": "earth"
+  },
+  {
+   "id": "olive",
+   "name": "Olive",
+   "hex": "#6a7a2e",
+   "group": "earth"
+  },
+  {
+   "id": "moss",
+   "name": "Moss",
+   "hex": "#9ab050",
+   "group": "earth"
+  },
+  {
+   "id": "slate",
+   "name": "Slate",
+   "hex": "#4a5560",
+   "group": "earth"
+  },
+  {
+   "id": "sand",
+   "name": "Sand",
+   "hex": "#d8c08a",
+   "group": "earth"
+  },
+  {
+   "id": "sky",
+   "name": "Sky",
+   "hex": "#9cc4e8",
+   "group": "pastel"
+  },
+  {
+   "id": "mint",
+   "name": "Mint",
+   "hex": "#9ee0c0",
+   "group": "pastel"
+  },
+  {
+   "id": "lavender",
+   "name": "Lavender",
+   "hex": "#c8b0e8",
+   "group": "pastel"
+  },
+  {
+   "id": "blush",
+   "name": "Blush",
+   "hex": "#f0b8c0",
+   "group": "pastel"
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "hex": "#f0e0a0",
+   "group": "pastel"
   }
  ],
  "charges": [
   {
    "id": "hammer",
-   "name": "Hammer"
+   "name": "Hammer",
+   "cat": "Combat",
+   "tags": [
+    "combat",
+    "hammer"
+   ],
+   "introducedIn": "v0.1"
   },
   {
    "id": "star",
-   "name": "Star"
+   "name": "Star",
+   "cat": "Celestial",
+   "tags": [
+    "celestial",
+    "star"
+   ],
+   "introducedIn": "v0.1"
   },
   {
    "id": "wave",
-   "name": "Wave"
+   "name": "Wave",
+   "cat": "Nature",
+   "tags": [
+    "nature",
+    "wave"
+   ],
+   "introducedIn": "v0.1"
   },
   {
    "id": "tree",
-   "name": "Tree"
+   "name": "Tree",
+   "cat": "Nature",
+   "tags": [
+    "nature",
+    "tree"
+   ],
+   "introducedIn": "v0.1"
   },
   {
    "id": "flame",
-   "name": "Flame"
+   "name": "Flame",
+   "cat": "Magic",
+   "tags": [
+    "magic",
+    "flame"
+   ],
+   "introducedIn": "v0.1"
   },
   {
    "id": "key",
-   "name": "Key"
+   "name": "Key",
+   "cat": "Commerce",
+   "tags": [
+    "commerce",
+    "key"
+   ],
+   "introducedIn": "v0.1"
   },
   {
    "id": "crown",
-   "name": "Crown"
+   "name": "Crown",
+   "cat": "Royal",
+   "tags": [
+    "royal",
+    "crown"
+   ],
+   "introducedIn": "v0.1"
   },
   {
    "id": "eye",
-   "name": "Eye"
+   "name": "Eye",
+   "cat": "Magic",
+   "tags": [
+    "magic",
+    "eye"
+   ],
+   "introducedIn": "v0.1"
+  },
+  {
+   "id": "lion",
+   "name": "Lion",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "lion"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "wolf",
+   "name": "Wolf",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "wolf"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "eagle",
+   "name": "Eagle",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "eagle"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "stag",
+   "name": "Stag",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "stag"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "bear",
+   "name": "Bear",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "bear"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "fox",
+   "name": "Fox",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "fox"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "raven",
+   "name": "Raven",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "raven"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "dragon",
+   "name": "Dragon",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "dragon"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "horse",
+   "name": "Horse",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "horse"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "owl",
+   "name": "Owl",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "owl"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "leaf",
+   "name": "Leaf",
+   "cat": "Nature",
+   "tags": [
+    "nature",
+    "leaf"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "rose",
+   "name": "Rose",
+   "cat": "Nature",
+   "tags": [
+    "nature",
+    "rose"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "mountain",
+   "name": "Mountain",
+   "cat": "Nature",
+   "tags": [
+    "nature",
+    "mountain"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "feather",
+   "name": "Feather",
+   "cat": "Nature",
+   "tags": [
+    "nature",
+    "feather"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "flower",
+   "name": "Flower",
+   "cat": "Nature",
+   "tags": [
+    "nature",
+    "flower"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "wheat",
+   "name": "Wheat",
+   "cat": "Nature",
+   "tags": [
+    "nature",
+    "wheat"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "sun",
+   "name": "Sun",
+   "cat": "Celestial",
+   "tags": [
+    "celestial",
+    "sun"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "crescent",
+   "name": "Crescent",
+   "cat": "Celestial",
+   "tags": [
+    "celestial",
+    "crescent"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "moonstar",
+   "name": "Moon and Star",
+   "cat": "Celestial",
+   "tags": [
+    "celestial",
+    "moonstar"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "comet",
+   "name": "Comet",
+   "cat": "Celestial",
+   "tags": [
+    "celestial",
+    "comet"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "spark",
+   "name": "Spark",
+   "cat": "Celestial",
+   "tags": [
+    "celestial",
+    "spark"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "castle",
+   "name": "Castle",
+   "cat": "Royal",
+   "tags": [
+    "royal",
+    "castle"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "tower",
+   "name": "Tower",
+   "cat": "Royal",
+   "tags": [
+    "royal",
+    "tower"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "chalice",
+   "name": "Chalice",
+   "cat": "Royal",
+   "tags": [
+    "royal",
+    "chalice"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "sceptre",
+   "name": "Sceptre",
+   "cat": "Royal",
+   "tags": [
+    "royal",
+    "sceptre"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "fleur",
+   "name": "Fleur-de-lis",
+   "cat": "Royal",
+   "tags": [
+    "royal",
+    "fleur"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "sword",
+   "name": "Sword",
+   "cat": "Combat",
+   "tags": [
+    "combat",
+    "sword"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "axe",
+   "name": "Axe",
+   "cat": "Combat",
+   "tags": [
+    "combat",
+    "axe"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "spear",
+   "name": "Spear",
+   "cat": "Combat",
+   "tags": [
+    "combat",
+    "spear"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "bow",
+   "name": "Bow",
+   "cat": "Combat",
+   "tags": [
+    "combat",
+    "bow"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "shield",
+   "name": "Shield",
+   "cat": "Combat",
+   "tags": [
+    "combat",
+    "shield"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "arrow",
+   "name": "Arrow",
+   "cat": "Combat",
+   "tags": [
+    "combat",
+    "arrow"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "dagger",
+   "name": "Dagger",
+   "cat": "Combat",
+   "tags": [
+    "combat",
+    "dagger"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "trident",
+   "name": "Trident",
+   "cat": "Combat",
+   "tags": [
+    "combat",
+    "trident"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "lightning",
+   "name": "Lightning",
+   "cat": "Magic",
+   "tags": [
+    "magic",
+    "lightning"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "rune",
+   "name": "Rune",
+   "cat": "Magic",
+   "tags": [
+    "magic",
+    "rune"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "crystal",
+   "name": "Crystal",
+   "cat": "Magic",
+   "tags": [
+    "magic",
+    "crystal"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "orb",
+   "name": "Orb",
+   "cat": "Magic",
+   "tags": [
+    "magic",
+    "orb"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "knot",
+   "name": "Knot",
+   "cat": "Magic",
+   "tags": [
+    "magic",
+    "knot"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "wand",
+   "name": "Wand",
+   "cat": "Magic",
+   "tags": [
+    "magic",
+    "wand"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "staff",
+   "name": "Staff",
+   "cat": "Magic",
+   "tags": [
+    "magic",
+    "staff"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "coin",
+   "name": "Coin",
+   "cat": "Commerce",
+   "tags": [
+    "commerce",
+    "coin"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "anvil",
+   "name": "Anvil",
+   "cat": "Commerce",
+   "tags": [
+    "commerce",
+    "anvil"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "scales",
+   "name": "Scales",
+   "cat": "Commerce",
+   "tags": [
+    "commerce",
+    "scales"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "barrel",
+   "name": "Barrel",
+   "cat": "Commerce",
+   "tags": [
+    "commerce",
+    "barrel"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "anchor",
+   "name": "Anchor",
+   "cat": "Commerce",
+   "tags": [
+    "commerce",
+    "anchor"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "tankard",
+   "name": "Tankard",
+   "cat": "Commerce",
+   "tags": [
+    "commerce",
+    "tankard"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "pick",
+   "name": "Pickaxe",
+   "cat": "Commerce",
+   "tags": [
+    "commerce",
+    "pick"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "book",
+   "name": "Book",
+   "cat": "Knowledge",
+   "tags": [
+    "knowledge",
+    "book"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "compass",
+   "name": "Compass",
+   "cat": "Knowledge",
+   "tags": [
+    "knowledge",
+    "compass"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "quill",
+   "name": "Quill",
+   "cat": "Knowledge",
+   "tags": [
+    "knowledge",
+    "quill"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "scroll",
+   "name": "Scroll",
+   "cat": "Knowledge",
+   "tags": [
+    "knowledge",
+    "scroll"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "lantern",
+   "name": "Lantern",
+   "cat": "Knowledge",
+   "tags": [
+    "knowledge",
+    "lantern"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "circuit",
+   "name": "Circuit",
+   "cat": "Technology",
+   "tags": [
+    "technology",
+    "circuit"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "terminal",
+   "name": "Terminal",
+   "cat": "Technology",
+   "tags": [
+    "technology",
+    "terminal"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "chip",
+   "name": "Microchip",
+   "cat": "Technology",
+   "tags": [
+    "technology",
+    "chip"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "glyph",
+   "name": "Digital Rune",
+   "cat": "Technology",
+   "tags": [
+    "technology",
+    "glyph"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "power",
+   "name": "Power Symbol",
+   "cat": "Technology",
+   "tags": [
+    "technology",
+    "power"
+   ],
+   "introducedIn": "v0.28"
   }
  ],
  "deeds": [
@@ -1055,5 +1836,16 @@
     "deed": "crowns:demon"
    }
   ]
- }
+ },
+ "categories": [
+  "Animals",
+  "Nature",
+  "Celestial",
+  "Royal",
+  "Combat",
+  "Magic",
+  "Commerce",
+  "Knowledge",
+  "Technology"
+ ]
 }

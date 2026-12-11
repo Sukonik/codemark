@@ -226,8 +226,9 @@ export function migrate(s) {
   return s;
 }
 
-export function newState(house, hero, crest, city = '') {
+export function newState(house, hero, crest, city = '', look = null) {
   const st = { v: 1, rev: MIGRATIONS.length, house, hero, crest: { ...crest, marks: [] }, ...defaults() };
+  if (look) st.look = { ...st.look, ...look };   // v0.28: Found Your House picks the starting character
   st.profile.originCity = cleanCity(city);
   st.inv.compass = 1;   // v0.25.3.5: the Wayfinder's Compass is in every new bag
   st.log.push({ at: st.created, day: 1, text: `House ${house} founded by ${hero}` });
@@ -1981,6 +1982,14 @@ export function applyStage(st, n) {
 }
 // v0.12.4: your hero's look. data/sprites.json holds the two Sunblade bases; S.look holds your small changes. The crest colours become the armour colours.
 export const lookData = () => D.sprites?.look || {};
+// v0.28 Character DNA: one pure function turns the look and the crest into the hero recipe, for the creator preview and for the game alike.
+export function heroRecipeFor(look, crest, name) {
+  const base = D.sprites?.hero?.[look?.gender === 'female' ? 'female' : 'male']; if (!base) return null;
+  const r = JSON.parse(JSON.stringify(base)), L = look || {};
+  for (const k of ['hairstyle', 'hair', 'skin', 'body', 'headwear']) if (L[k]) r[k] = L[k];
+  r.primary = crest?.c1 || r.primary; r.accent = crest?.c2 && crest.c2 !== crest.c1 ? crest.c2 : r.accent; r.name = name || 'Hero'; r.prop = 'none';
+  return r;
+}
 export function heroRecipe() {
   const base = D.sprites?.hero?.[S.look?.gender === 'female' ? 'female' : 'male']; if (!base) return null;
   const r = JSON.parse(JSON.stringify(base)), L = S.look || {};

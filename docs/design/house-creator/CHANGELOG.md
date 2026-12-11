@@ -2,3 +2,6 @@
 
 - v1.0: original creator baseline, game v0.26.1.
 - v2.0 (2026-12-11, proposed): unified libraries, shared Character DNA, responsive editor, previews and export/MarkBook integration. Original chat artwork pending binary upload; editable SVG concepts included.
+
+## v0.28 (creator v2.0, slice 1)
+Unified heraldry library (12 shields, 17 fields, 28 colours, 66 symbols), new responsive layout, Male/Female starting character with look options, live in-game preview, version links. See [v0.28](v0.28/README.md).

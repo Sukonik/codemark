@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.28",
+   "name": "Found Your House 2.0",
+   "date": "2026-12-11",
+   "commit": "d62b94b",
+   "summary": "A unified house and character creator: 12 shields, 17 field divisions, 28 colours, 66 symbols and a starting character.",
+   "highlights": [
+    "One unified heraldry library",
+    "New responsive Found Your House layout",
+    "Male or Female starting character with live in-game preview",
+    "Play latest and version history links",
+    "Old saves and crests load untouched"
+   ],
+   "screenshots": [
+    "creator-desktop.jpg",
+    "symbols-colours.jpg",
+    "creator-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.27.5",
    "name": "Deep Sea and Robot Guild Outfits",
    "date": "2026-12-11",

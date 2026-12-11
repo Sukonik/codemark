@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/royal.css">
+<link rel="stylesheet" href="css/creator.css">
 <script>
 // Phones and tablets (touch as the main input) get the mobile entry (same game). Add ?desktop to stay here.
 if (matchMedia('(pointer: coarse)').matches && !/[?&]desktop\b/.test(location.search)) location.replace('m/' + location.search + location.hash);
@@ -32,26 +33,45 @@ if (matchMedia('(pointer: coarse)').matches && !/[?&]desktop\b/.test(location.se
 </section>
 
 <section id="creator" class="screen" hidden>
-  <div class="creator">
-    <div class="creator-preview">
-      <div id="crestPreview"></div>
-      <p id="crestBlazon" class="blazon"></p>
+  <div class="fyh">
+    <nav class="fyh-top" aria-label="Versions"><a id="lnkLatest" class="fyh-pill" href="./">Play latest version</a><a id="lnkVersions" class="fyh-pill" href="versions/">See version history</a></nav>
+    <header class="fyh-head"><p class="fyh-eyebrow">CODEMARK · EDITION I</p><h2>Found Your House</h2><p class="fyh-sub">Your identity. Your character. Your legacy.</p></header>
+    <div class="fyh-grid">
+      <aside class="fyh-previews" aria-label="Previews">
+        <section class="fyh-panel" aria-labelledby="pvShield"><h3 id="pvShield">Shield Preview</h3><div id="crestPreview"></div><p id="crestHouse" class="fyh-house"></p><p id="crestBlazon" class="blazon"></p></section>
+        <section class="fyh-panel" aria-labelledby="pvChar"><h3 id="pvChar">Character Preview</h3><div class="fyh-char"><canvas id="charPreview" width="224" height="224" role="img" aria-label="Your character as they will look in the game"></canvas></div><p class="blazon" id="charCaption">In-game art</p></section>
+      </aside>
+      <form id="creatorForm" class="fyh-form" autocomplete="off">
+        <fieldset class="fyh-sec"><legend>01 · Identity</legend>
+          <div class="fyh-ident">
+            <label>House name <input id="fHouse" maxlength="18" required value="Saphir"></label>
+            <label>Your name <input id="fHero" maxlength="16" required value="Nate"></label>
+            <label>Earth city of origin <small>(optional, can be made up)</small> <input id="fOrigin" maxlength="40" placeholder="Somewhere on Earth" autocomplete="off"></label>
+          </div>
+        </fieldset>
+        <fieldset class="fyh-sec"><legend>02 · Shield</legend><div id="optShape" class="tiles"></div></fieldset>
+        <fieldset class="fyh-sec"><legend>03 · Field division</legend><div id="optDivision" class="tiles"></div></fieldset>
+        <fieldset class="fyh-sec"><legend>04 · House colours</legend>
+          <p class="fyh-label">First colour</p><div id="optC1" class="swatches"></div>
+          <p class="fyh-label">Second colour</p><div id="optC2" class="swatches"></div>
+        </fieldset>
+        <fieldset class="fyh-sec"><legend>05 · Symbols</legend>
+          <div id="optCat" class="chips" role="tablist" aria-label="Symbol themes"></div>
+          <input id="symSearch" class="fyh-search" type="search" placeholder="Search symbols" aria-label="Search symbols">
+          <div id="optCharge" class="charges"></div>
+          <p id="symCount" class="fyh-label"></p>
+        </fieldset>
+        <fieldset class="fyh-sec"><legend>06 · Design your character</legend>
+          <div id="optGender" class="chips" role="group" aria-label="Starting character"></div>
+          <div id="optLook"></div>
+          <p class="fyh-label">You can edit your appearance again after your first quest.</p>
+        </fieldset>
+        <div class="row-btns">
+          <button type="button" id="btnRandom" class="ghost">Surprise me</button>
+          <button type="submit" class="primary">Enter Emberwell</button>
+        </div>
+      </form>
     </div>
-    <form id="creatorForm" class="creator-form" autocomplete="off">
-      <h2>Found your house</h2>
-      <label>House name <input id="fHouse" maxlength="18" required value="Saphir"></label>
-      <label>Your name <input id="fHero" maxlength="16" required value="Nate"></label>
-      <label>Earth city of origin <small>(optional, can be made up)</small> <input id="fOrigin" maxlength="40" placeholder="Somewhere on Earth" autocomplete="off"></label>
-      <fieldset><legend>Shield</legend><div id="optShape" class="chips"></div></fieldset>
-      <fieldset><legend>Division</legend><div id="optDivision" class="chips"></div></fieldset>
-      <fieldset><legend>First colour</legend><div id="optC1" class="swatches"></div></fieldset>
-      <fieldset><legend>Second colour</legend><div id="optC2" class="swatches"></div></fieldset>
-      <fieldset><legend>Charge</legend><div id="optCharge" class="charges"></div></fieldset>
-      <div class="row-btns">
-        <button type="button" id="btnRandom" class="ghost">Surprise me</button>
-        <button type="submit" class="primary">Enter Emberwell</button>
-      </div>
-    </form>
   </div>
 </section>
 

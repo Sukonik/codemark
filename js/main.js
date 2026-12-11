@@ -45,7 +45,7 @@ function title() {
 
 const handlers = {
   onContinue: s => start(s),
-  onNew: (house, hero, crest, city) => start(G.newState(house, hero, crest, city)),
+  onNew: (house, hero, crest, city, look) => start(G.newState(house, hero, crest, city, look)),
   onLoad: s => start(s),
   onTitle: title,
 };

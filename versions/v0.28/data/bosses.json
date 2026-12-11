@@ -1,0 +1,240 @@
+{
+ "_note": "DRAFT. v0.14 boss dungeons (Nate's brief). Names, numbers and lore are proposed until Nate reviews them. Each boss belongs to a dungeon built in tools/build_world.py. 'since' gates content by release so every version stays playable as shipped. meleeMult is how much ordinary melee hurts when the boss is not exposed.",
+ "bar": {
+  "color": "#c94a3a"
+ },
+ "bosses": [
+  {
+   "id": "salt_knight",
+   "name": "The Salt-Knight",
+   "dungeon": "drowned_quay",
+   "since": "v0.14.1",
+   "hp": 320,
+   "damage": 6,
+   "speed": 64,
+   "xp": 700,
+   "hitMs": 1200,
+   "meleeMult": 0.4,
+   "mechanic": "duel",
+   "art": "salt_knight",
+   "size": [
+    44,
+    54
+   ],
+   "duel": {
+    "waveEvery": 4200,
+    "waveRange": 230,
+    "waveDmg": 5,
+    "dashEvery": 6200,
+    "dashRange": 190,
+    "dashWindup": 520,
+    "dashMult": 3.2,
+    "dashDmg": 8,
+    "guardMs": 1600,
+    "openMs": 2200
+   },
+   "intro": [
+    [
+     "The Salt-Knight",
+     "You came down to the quay alone. Brave, or lost. Either way, draw."
+    ]
+   ],
+   "defeat": [
+    [
+     "The Salt-Knight",
+     "Well struck. The tide takes what it wants and you were the tide."
+    ]
+   ],
+   "gold": 150,
+   "respawnDays": 0,
+   "pledge": {
+    "since": "v0.14.2",
+    "lines": [
+     [
+      "The Salt-Knight",
+      "I died here once. I will not make a habit of it. My blade is yours, Commander."
+     ],
+     [
+      "",
+      "The Salt-Knight kneels on the dock and pledges his sword to you."
+     ]
+    ],
+    "npc": "salt_knight"
+   },
+   "drops": [
+    {
+     "since": "v0.14.2",
+     "gear": "brine_cloak"
+    },
+    {
+     "since": "v0.14.2",
+     "weapon": "tide_cleaver"
+    }
+   ]
+  },
+  {
+   "id": "rock_giant",
+   "name": "The Rock-Giant",
+   "dungeon": "bleak_stone_barrow",
+   "since": "v0.14.3",
+   "hp": 640,
+   "damage": 9,
+   "speed": 34,
+   "xp": 1100,
+   "hitMs": 2000,
+   "meleeMult": 0.12,
+   "mechanic": "eye",
+   "art": "rock_giant",
+   "size": [
+    110,
+    124
+   ],
+   "eye": {
+    "kneelMs": 5600,
+    "exposedMult": 1.4,
+    "eyeCdMs": 8000,
+    "slamEvery": 7000,
+    "slamWarn": 950,
+    "slamRadius": 120,
+    "slamDmg": 10,
+    "slamKnock": 80
+   },
+   "intro": [
+    [
+     "",
+     "Something vast shifts in the dark. A crystal eye in its chest catches the torchlight. Your blade will bounce off its legs. Aim for the eye."
+    ]
+   ],
+   "defeat": [
+    [
+     "",
+     "The Rock-Giant crumbles. The crystal in its chest goes dark."
+    ]
+   ],
+   "gold": 300,
+   "respawnDays": 7,
+   "drops": [
+    {
+     "since": "v0.14.3",
+     "gear": "earthshaker_gauntlets",
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "ash_golem",
+   "name": "The Ash-Golem",
+   "dungeon": "cinder_cavern",
+   "since": "v0.14.4",
+   "hp": 560,
+   "damage": 8,
+   "speed": 58,
+   "xp": 1000,
+   "hitMs": 1500,
+   "meleeMult": 0.05,
+   "mechanic": "breath",
+   "art": "ash_golem",
+   "size": [
+    104,
+    86
+   ],
+   "breath": {
+    "prowlMs": 5200,
+    "inhaleMs": 2600,
+    "stunMs": 6000,
+    "exposedMult": 1.8,
+    "exhaleMs": 1300,
+    "recoverMs": 1500,
+    "coneRange": 190,
+    "coneDmg": 9,
+    "bodyMult": 0.05
+   },
+   "intro": [
+    [
+     "",
+     "An obsidian hound with a molten core pads out of the ash. Its body shrugs off blows. Wait for it to inhale, then fill its jaws."
+    ]
+   ],
+   "defeat": [
+    [
+     "",
+     "The Ash-Golem cracks apart and the fire inside gutters out."
+    ]
+   ],
+   "gold": 260,
+   "respawnDays": 7,
+   "drops": [
+    {
+     "since": "v0.14.4",
+     "gear": "cinder_heart_lantern",
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "geode_colossus",
+   "name": "The Geode Colossus",
+   "dungeon": "gem_vault",
+   "since": "v0.25.5",
+   "flag": "vaultCleared",
+   "hp": 760,
+   "damage": 10,
+   "speed": 34,
+   "xp": 1600,
+   "hitMs": 2000,
+   "meleeMult": 0.1,
+   "mechanic": "eye",
+   "art": "geode_colossus",
+   "size": [
+    104,
+    118
+   ],
+   "eye": {
+    "kneelMs": 5200,
+    "exposedMult": 1.5,
+    "eyeCdMs": 7000,
+    "slamEvery": 6200,
+    "slamWarn": 900,
+    "slamRadius": 130,
+    "slamDmg": 11,
+    "slamKnock": 90
+   },
+   "intro": [
+    [
+     "",
+     "The wall of the vault moves. A boulder split open like a geode unfolds on two stone legs, with violet crystal teeth in its belly and one amethyst eye. Your blade will skid off the rock. Aim for the eye."
+    ]
+   ],
+   "defeat": [
+    [
+     "",
+     "The Geode Colossus folds in on itself. The amethyst eye drops free and rolls to your feet, still glowing."
+    ]
+   ],
+   "gold": 450,
+   "respawnDays": 7,
+   "drops": [
+    {
+     "since": "v0.25.5",
+     "gear": "colossus_heartstone",
+     "once": true
+    },
+    {
+     "since": "v0.25.5",
+     "item": "rough_sapphire",
+     "n": 2
+    },
+    {
+     "since": "v0.25.5",
+     "item": "rough_ruby",
+     "n": 1
+    },
+    {
+     "since": "v0.25.5",
+     "item": "rough_diamond",
+     "n": 1
+    }
+   ]
+  }
+ ]
+}
