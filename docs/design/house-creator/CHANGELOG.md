@@ -14,3 +14,6 @@ Everything inline (no More sections), category tags with a Classic tab, emoji hi
 
 ## v0.28.3
 The 45 newer symbols redrawn as cleaner silhouettes (js/crest_icons.js, tools/build_icons.py).
+
+## v0.28.3.1
+Responsive pass: bigger previews on phones and tablets, 44px tap area on the top links, dead styles removed.
