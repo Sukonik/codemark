@@ -1530,6 +1530,34 @@
    "cat": "tool",
    "opens": "shop:rayna_pack",
    "blurb": "A compact mechanical backpack of building supplies. Use it to open Rayna's portable shop."
+  },
+  {
+   "id": "coco_husk",
+   "name": "Coconut husk",
+   "value": 14,
+   "color": "#8a6a42",
+   "blurb": "A tough brown husk, good for rope and for scrubbing decks."
+  },
+  {
+   "id": "eclipse_wing",
+   "name": "Eclipse wing",
+   "value": 26,
+   "color": "#5a4a78",
+   "blurb": "A velvety wing that is dark in the middle and bright at the edge, like a moon mid-eclipse."
+  },
+  {
+   "id": "mirage_plume",
+   "name": "Mirage plume",
+   "value": 30,
+   "color": "#9ac8d8",
+   "blurb": "A long grey-blue feather. It looks a little further away than it is."
+  },
+  {
+   "id": "cinder_tail",
+   "name": "Cinder tail",
+   "value": 18,
+   "color": "#c8602a",
+   "blurb": "A skink tail that still glows faintly. It grows back, so nobody minds."
   }
  ],
  "fishing": {
@@ -4485,6 +4513,180 @@
     ]
    },
    "tip": "An Abyssal Eel. It only surfaces after dark, and its bite drains your mana along with your health."
+  },
+  "coco_crab": {
+   "cutout": true,
+   "desert": true,
+   "name": "Coco Crab",
+   "sprite": "sm_coco_crab",
+   "scale": 0.6,
+   "tier": "common",
+   "hp": 16,
+   "damage": 4,
+   "speed": 34,
+   "xp": 40,
+   "aggro": 0,
+   "hitMs": 1300,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 90
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "drop": "coco_husk",
+   "dropChance": 0.6,
+   "ambush": {
+    "trigger": 80,
+    "hideBeyond": 240
+   },
+   "lunge": {
+    "range": 80,
+    "windup": 260,
+    "ms": 320,
+    "mult": 3,
+    "cd": 3200
+   },
+   "hours": [
+    6,
+    19
+   ],
+   "tip": "A Coco Crab. It buries itself in the sand by day and pinches whatever walks past. Watch for the little claws before you step."
+  },
+  "eclipse_fox_bat": {
+   "cutout": true,
+   "desert": true,
+   "name": "Eclipse Fox Bat",
+   "sprite": "sm_eclipse_fox_bat",
+   "scale": 0.62,
+   "tier": "epic",
+   "hp": 14,
+   "damage": 3,
+   "speed": 86,
+   "xp": 90,
+   "aggro": 220,
+   "hitMs": 1000,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 25
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   },
+   "drop": "eclipse_wing",
+   "dropChance": 0.7,
+   "erratic": 0.9,
+   "drain": 2,
+   "hours": [
+    19,
+    5
+   ],
+   "tip": "An Eclipse Fox Bat. It only flies after dark, swoops in a zigzag and nips at your mana. Keep your back to a wall."
+  },
+  "mirage_heron": {
+   "cutout": true,
+   "desert": true,
+   "name": "Mirage Heron",
+   "sprite": "sm_mirage_heron",
+   "scale": 0.66,
+   "tier": "epic",
+   "hp": 26,
+   "damage": 5,
+   "speed": 42,
+   "xp": 110,
+   "aggro": 250,
+   "hitMs": 1500,
+   "drops": {
+    "every": 4,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 25
+     },
+     {
+      "kind": "epic",
+      "w": 70
+     },
+     {
+      "kind": "super",
+      "w": 5
+     }
+    ]
+   },
+   "drop": "mirage_plume",
+   "dropChance": 0.8,
+   "erratic": 0.4,
+   "spit": {
+    "range": 250,
+    "keep": 170,
+    "every": 2400,
+    "speed": 150,
+    "damage": 4,
+    "ttl": 1700
+   },
+   "hours": [
+    17,
+    9
+   ],
+   "tip": "A Mirage Heron. It waits in the shallows at dawn and dusk and spits jets of water from a distance. Close the gap and it loses its nerve."
+  },
+  "cinder_skink": {
+   "cutout": true,
+   "desert": true,
+   "name": "Cinder Skink",
+   "sprite": "sm_cinder_skink",
+   "scale": 0.55,
+   "tier": "common",
+   "hp": 11,
+   "damage": 3,
+   "speed": 64,
+   "xp": 36,
+   "aggro": 150,
+   "hitMs": 1100,
+   "drops": {
+    "every": 10,
+    "table": [
+     {
+      "kind": "ok",
+      "w": 90
+     },
+     {
+      "kind": "epic",
+      "w": 10
+     }
+    ]
+   },
+   "drop": "cinder_tail",
+   "dropChance": 0.6,
+   "erratic": 0.7,
+   "lunge": {
+    "range": 90,
+    "windup": 200,
+    "ms": 300,
+    "mult": 3,
+    "cd": 2800
+   },
+   "hours": [
+    7,
+    18
+   ],
+   "tip": "A Cinder Skink. It basks on warm stones and darts away when you get close. Quick hands and a short blade work best."
   }
  },
  "enemyTiers": {
