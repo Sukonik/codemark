@@ -376,6 +376,7 @@ export function joinParty(id) {
   if (recruitWhy(id)) return false;
   S.followers.party.push(id); delete S.followers.waiting[id]; rel(id);
   if (id === 'annastasia') { S.anna.bonus = true; S.anna.state = 'follower'; }   // v0.18.6: her name works for you from now on
+  const gi = followerDef(id)?.giveItem; if (gi && !S.inv[gi]) give(gi, 1);   // v0.27.5: Rayna brings her Field Workshop
   logEvent(`${npcInfo(id).name} joined you`); emit('followers'); checkDeeds(); autosave(); return true;
 }
 // Destinations for Send to Property: your Hall in Emberwell, and any finished building on your land.
@@ -475,6 +476,11 @@ function followerDawn() {
   const fb = S.followers, ids = fb.resting ? partyIds().filter(id => bondKind(id)) : [];
   const p = morningBonusFor(ids);
   fb.bonus = { day: S.time.day, percent: p, sources: p ? ids : [] }; fb.resting = false;
+  for (const id of partyIds()) {                                       // v0.27.5: a follower who gathers (Rayna) leaves building supplies in your bag each morning
+    const g = followerDef(id)?.gather; if (!g) continue;
+    const got = {}; for (let i = 0; i < (g.n || 2); i++) { const k = g.items[Math.floor(Math.random() * g.items.length)]; got[k] = (got[k] || 0) + 1; give(k, 1); }
+    logEvent(`${npcInfo(id).name} gathered ${Object.entries(got).map(([k, n]) => `${n} ${item(k).name.toLowerCase()}`).join(', ')} for you`);
+  }
   if (p) { logEvent(`Morning bonus: +${p}% XP today`); emit('followers'); }
 }
 export function bonusPercent() { const b = S.followers?.bonus; return b && b.day === S.time.day && followersOn() ? b.percent : 0; }
@@ -806,6 +812,7 @@ export function weaponDamage(rnd = Math.random, opts = {}) {
   const w = equippedWeapon();
   let d = w.damage + Math.floor(skillLevel('melee') / 3) + (rnd() < 0.5 ? 1 : 0) + guildPerk('damage') + gearStat('damage') + mealStat('might') + songBuff('damage') + (bondBuff('tova') && w.family === 'axe' ? 1 : 0);
   let crit = false;
+  if (w.fists) d = Math.round(d * (1 + w.fists));                                          // v0.27.5: the Gantry Gauntlets, +30% for fighting without a weapon
   if (w.crit && rnd() < w.crit) { d *= 2; crit = true; }
   if (w.mounted && S.mounts?.horse && S.mounts.riding) d = Math.round(d * w.mounted);     // v0.16.1: the Yumi hits twice as hard from horseback
   if (w.hunt && opts.hunt) d = Math.round(d * w.hunt);                                      // and better against game

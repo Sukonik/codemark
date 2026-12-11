@@ -7898,6 +7898,72 @@
    "sea": true
   },
   {
+   "enemy": "rift_hammerhead",
+   "rect": [
+    262,
+    552,
+    369,
+    566
+   ],
+   "max": 2,
+   "sea": true
+  },
+  {
+   "enemy": "vortex_barracuda",
+   "rect": [
+    262,
+    552,
+    369,
+    566
+   ],
+   "max": 3,
+   "sea": true
+  },
+  {
+   "enemy": "cold_manta",
+   "rect": [
+    355,
+    568,
+    368,
+    646
+   ],
+   "max": 2,
+   "sea": true
+  },
+  {
+   "enemy": "aegis_sea_turtle",
+   "rect": [
+    355,
+    568,
+    368,
+    646
+   ],
+   "max": 1,
+   "sea": true
+  },
+  {
+   "enemy": "topaz_octopus",
+   "rect": [
+    262,
+    552,
+    330,
+    566
+   ],
+   "max": 2,
+   "sea": true
+  },
+  {
+   "enemy": "abyssal_eel",
+   "rect": [
+    355,
+    568,
+    368,
+    646
+   ],
+   "max": 2,
+   "sea": true
+  },
+  {
    "enemy": "blaze_leviathan",
    "rect": [
     225,

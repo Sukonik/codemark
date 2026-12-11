@@ -1160,7 +1160,7 @@ function renderBag() {
 }
 function bindBag(body) {
   body.onclick = e => {
-    const o = e.target.closest('[data-opens]'); if (o) { if (G.item(o.dataset.opens)?.opens === 'questCompass') openQuestCompass(); return; }   // v0.25.3.5: the Wayfinder's Compass opens the Quest Compass
+    const o = e.target.closest('[data-opens]'); if (o) { const op = G.item(o.dataset.opens)?.opens; if (op === 'questCompass') openQuestCompass(); else if (op?.startsWith('shop:')) openShop(op.slice(5)); return; }   // v0.25.3.5: the Wayfinder's Compass opens the Quest Compass
     const b = e.target.closest('[data-use]'); if (!b) return;
     eatItem(b.dataset.use);
   };
@@ -1475,7 +1475,7 @@ export function openShop(kind) {
   if (cfg.horses) return openHorseShop(kind);
   if (cfg.vehicles) return openVehicleShop(kind);
   if (cfg.boatyard) return openBoathouse(kind);
-  const b = G.D.world.buildings.find(x => x.id === kind);
+  const b = G.D.world.buildings.find(x => x.id === kind) || { name: cfg.name || kind };   // v0.27.5: a portable shop has no building
   if (cfg.beast && G.bfGreet(cfg.beast)) toast(`${G.bfTown(cfg.beast).elder} writes your name on the perch board`, 'good');
   if (kind === 'th_pagoda' && G.thGreet()) toast('The Elder writes your name in the ledger', 'good');
   openSheet(b.name, [{

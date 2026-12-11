@@ -153,7 +153,7 @@ export class WorldScene extends Phaser.Scene {
     for (const [x0, y0, x1, y1] of W.spore || []) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (G.tileAt(x, y) !== ':' && !G.townOfTile(x, y)) this.spore[(y + this.oy) * this.cols + x] = 1;   // toxic tiles: the road and camps stay clear
     // the haze you can see: the dark spore floor (tile k) and a few drifting wisps that only exist while you stand in the spore air (cheap, no screen-size overlay)
     this.wisps = Array.from({ length: 10 }, () => this.add.image(0, 0, 'glow').setTint(0x8fe04a).setBlendMode('ADD').setScale(2.4).setDepth(8000).setAlpha(0.2).setVisible(false));
-    this.howlUntil = 0; this.webUntil = 0; this.stunUntil = 0; this.steelUntil = 0; this.barrier = null; this.sporeAcc = 0; this.poisonAcc = 0;
+    this.howlUntil = 0; this.webUntil = 0; this.stunUntil = 0; this.chillUntil = 0; this.steelUntil = 0; this.barrier = null; this.sporeAcc = 0; this.poisonAcc = 0;
     this.webImg = this.add.image(0, 0, 'web').setVisible(false).setDepth(7000).setAlpha(0.9);
     this.poisonPip = this.add.text(0, 0, '☠', { fontSize: '16px', color: '#9fe86a' }).setOrigin(0.5).setDepth(7001).setVisible(false);
     this.textures.exists('buzz') || makeBuzz(this);
@@ -404,7 +404,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.moving) setCompassHeading(Math.atan2(vx, -vy) * 180 / Math.PI);   // v0.25.3.5: the compass ribbon follows the way you walk
     tickCompassRibbon(time);
     if (this.moving) {
-      const spd = SPEED * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor());
+      const spd = SPEED * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.time.now < this.chillUntil ? 0.6 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor());
       if (this.time.now >= this.webUntil && this.time.now >= this.stunUntil) this.moveBody(S.pos, vx * spd * dt, vy * spd * dt);        // stuck in a web: you cannot walk
       if (Math.abs(vx) > 0.1) this.player.setFlipX(vx < 0);
     }
@@ -760,6 +760,7 @@ export class WorldScene extends Phaser.Scene {
     const th = G.buffTotal('thorns'); if (th) this.hurtSlime(sl, Math.max(1, Math.round(dmgIn * th / 100)));
     if (cfg.poison) { G.addPoison(cfg.poison); this.float(S.pos.x + 12, S.pos.y - 52, 'poisoned', '#9fe86a'); if (!S.tips.poisonWarn) { S.tips.poisonWarn = 1; lumen('Poison eats a little health every couple of seconds, but never the last point. A camp fire or any town clears it, and the Antidote buff softens it.', 8000); } }
     if (cfg.stun) { this.stunUntil = this.time.now + cfg.stun; this.float(S.pos.x - 14, S.pos.y - 62, 'stunned', '#bfe6ff'); }   // v0.27.3: the Phantom Jelly's sting
+    if (cfg.chill) { this.chillUntil = this.time.now + cfg.chill; this.float(S.pos.x - 14, S.pos.y - 62, 'chilled', '#bfe9ff'); }   // v0.27.5: the Cold Manta
     if (cfg.rebound) this.followerKnock(0.5);   // v0.27.3: the triggerfish's shock rebounds onto your companions
     if (cfg.thunder) { this.float(S.pos.x + 14, S.pos.y - 60, '⚡ shock', '#ffe46a'); this.cameras.main.flash(90, 255, 232, 120); }
     if ((sl.v6 || cfg.studio) && sl.s.anims) { sl.anim = 'attack'; sl.atkUntil = this.time.now + 420; sl.s.play((sl.v6 || cfg.studio.key) + ':attack', true); }
@@ -804,6 +805,7 @@ export class WorldScene extends Phaser.Scene {
     if (cfg.hours && !G.inHours(h, cfg.hours) && !sl.provoked) { this.removeMob(sl, i); return true; }
     if (d > (cfg.big ? 1400 : 1000)) { this.removeMob(sl, i); return true; }
     if (cfg.big && d < 520 && !S.sea.krakenSeen) { S.sea.krakenSeen = 1; lumen('That is the Giant Kraken. It hunts from 3 pm to 6 pm and goes quiet after, but never hit it unless you mean it. Bards fear it.', 8000); G.logEvent('Saw the Giant Kraken'); }
+    if (cfg.tip && d < 260 && !G.S.tips['tip_' + sl.kind]) { G.S.tips['tip_' + sl.kind] = 1; lumen(cfg.tip, 8000); }   // v0.27.5: deep-sea first sightings
     if (cfg.hum && d < 260 && !G.S.tips.dugongHum) { G.S.tips.dugongHum = 1; lumen('A Harmony Dugong. It hums a low chord that settles nervous sailors. It will not hurt you unless you hurt it, and it leaves good things behind.', 8000); }
     const kraken = cfg.calmFrom && G.inHours(h, [cfg.calmFrom, 6]) && !sl.provoked;     // the Kraken settles down after 6 pm unless provoked
     const hostile = !stunned && !calm && !kraken && (cfg.neutral ? sl.provoked : true);
@@ -1114,7 +1116,7 @@ export class WorldScene extends Phaser.Scene {
     if (sl.cfg.dboss) return bossHit(this, sl, dmg, src);
     const cfg = sl.cfg, S = G.S;
     sl.hurtAt = this.time.now; sl.hp -= dmg; if (sl.cfg.phase) { sl.s.setAlpha(0.25); this.time.delayedCall(450, () => sl.s.active && sl.s.setAlpha(1)); }   // v0.27.3: a Phantom Jelly flickers out of reality when struck
-     if (sl.cfg.neutral || sl.cfg.provokes) { sl.provoked = true; if (sl.cfg.neutral && !sl.cfg.hum && !G.S.tips.mermaidWarn) { G.S.tips.mermaidWarn = 1; lumen('Mermaids are peaceful until you hit them. If one knocks you out, it keeps part of your gold.', 7000); } }
+     if (sl.cfg.neutral || sl.cfg.provokes) { sl.provoked = true; if (sl.cfg.neutral && !sl.cfg.hum && !sl.cfg.tip && !G.S.tips.mermaidWarn) { G.S.tips.mermaidWarn = 1; lumen('Mermaids are peaceful until you hit them. If one knocks you out, it keeps part of your gold.', 7000); } }
     this.float(sl.x, sl.y - (sl.kind === 'troll' ? 44 : sl.cfg.big ? 70 : 26), '-' + dmg, '#fff');
     if (kx || ky) this.moveBody(sl, kx, ky);
     sl.s.setTintFill(0xffffff); this.time.delayedCall(90, () => { if (sl.s.active) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); } });

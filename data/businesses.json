@@ -3475,6 +3475,71 @@
      "blurb": "Sleep until 6 am. Open after 6 pm."
     }
    ]
+  },
+  "rayna_pack": {
+   "keeper": "Rayna Kimura",
+   "name": "Rayna's Field Workshop",
+   "portable": true,
+   "proposed": true,
+   "greeting": "Nails, planks, stone and bamboo, straight out of the pack. Do not tell the lumber yard.",
+   "buys": [
+    "logs",
+    "stone",
+    "plank",
+    "nails",
+    "bamboo",
+    "iron_bar"
+   ],
+   "sells": [
+    {
+     "id": "buy_logs",
+     "name": "Logs",
+     "price": 4,
+     "give": {
+      "logs": 1
+     }
+    },
+    {
+     "id": "buy_stone",
+     "name": "Stone",
+     "price": 8,
+     "give": {
+      "stone": 1
+     }
+    },
+    {
+     "id": "buy_plank",
+     "name": "Planks",
+     "price": 6,
+     "give": {
+      "plank": 1
+     }
+    },
+    {
+     "id": "buy_nails",
+     "name": "Nails",
+     "price": 8,
+     "give": {
+      "nails": 1
+     }
+    },
+    {
+     "id": "buy_bamboo",
+     "name": "Bamboo",
+     "price": 3,
+     "give": {
+      "bamboo": 1
+     }
+    },
+    {
+     "id": "buy_iron_bar",
+     "name": "Iron bar",
+     "price": 12,
+     "give": {
+      "iron_bar": 1
+     }
+    }
+   ]
   }
  },
  "investments": [
