@@ -1,10 +1,82 @@
 {
  "_note": "v0.28.4 Sea 2 UI (DRAFT names). First match wins, so the smaller deep rects come first. Rects are tiles [x0,y0,x1,y1]. Shown only while sailing.",
- "levels": { "1": "Calm", "2": "Watchful", "3": "Deep" },
+ "levels": {
+  "1": "Calm",
+  "2": "Watchful",
+  "3": "Deep"
+ },
  "zones": [
-  { "id": "sz_rift", "name": "The Rift", "rect": [262, 552, 369, 566], "level": 3, "blurb": "Hammerheads and eels. Sail it in daylight, with a strong hull." },
-  { "id": "sz_trench", "name": "The Eastern Trench", "rect": [355, 567, 368, 646], "level": 3, "blurb": "Dark water past Maravel's last reef. Mantas drift here and the cold slows a boat." },
-  { "id": "sz_strait", "name": "Yuhold Strait", "rect": [254, 560, 285, 640], "level": 1, "blurb": "The ferry lane between the harbor and the Gate Pier. Quiet most days." },
-  { "id": "sz_reef", "name": "Maravel Reef", "rect": [255, 566, 369, 646], "level": 2, "blurb": "Shallow water around the town. Barracuda, octopus and the odd turtle." }
+  {
+   "id": "sz_rift",
+   "name": "The Rift",
+   "rect": [
+    262,
+    552,
+    369,
+    566
+   ],
+   "level": 3,
+   "blurb": "Hammerheads and eels. Sail it in daylight, with a strong hull."
+  },
+  {
+   "id": "sz_trench",
+   "name": "The Eastern Trench",
+   "rect": [
+    355,
+    567,
+    368,
+    646
+   ],
+   "level": 3,
+   "blurb": "Dark water past Maravel's last reef. Mantas drift here and the cold slows a boat."
+  },
+  {
+   "id": "sz_lagoon",
+   "name": "Twelve Isles Lagoon",
+   "rect": [
+    388,
+    578,
+    456,
+    632
+   ],
+   "level": 1,
+   "blurb": "Calm water inside the ring. Dugongs hum here, and the lighthouse watches."
+  },
+  {
+   "id": "sz_outer_reef",
+   "name": "The Outer Reef",
+   "rect": [
+    370,
+    552,
+    478,
+    648
+   ],
+   "level": 2,
+   "blurb": "The open water around the ring. Turtles, octopus and barracuda, so keep your hull in shape."
+  },
+  {
+   "id": "sz_strait",
+   "name": "Yuhold Strait",
+   "rect": [
+    254,
+    560,
+    285,
+    640
+   ],
+   "level": 1,
+   "blurb": "The ferry lane between the harbor and the Gate Pier. Quiet most days."
+  },
+  {
+   "id": "sz_reef",
+   "name": "Maravel Reef",
+   "rect": [
+    255,
+    566,
+    369,
+    646
+   ],
+   "level": 2,
+   "blurb": "Shallow water around the town. Barracuda, octopus and the odd turtle."
+  }
  ]
 }

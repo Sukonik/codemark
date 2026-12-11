@@ -14,7 +14,7 @@ const W = G.D.world, tile = (x, y) => G.tileAt(x, y), NH = W.north.rows.length;
 const standIn = id => { const [x, y, w, h] = G.plotDef(id).rect; G.S.pos = { x: (x + 1) * 32 + 16, y: (y + 1) * 32 + 16 }; };
 
 // map: the hills road runs from Saltby's south road into Cairn, and the old map did not move
-assert.equal(W.width, 370);   // v0.27.4: the Gate Isles added 110 columns on the east
+assert.equal(W.width, 480);   // v0.27.4 Gate Isles +110 columns, v0.29 Twelve Isles +110
  assert.ok(W.height > 44); assert.ok(W.rows.every(r => r.length === W.width));
 assert.equal(W.rows[21][18], 'P'); assert.equal(W.buildings.find(b => b.id === 'store').x, 24); assert.equal(W.buildings.find(b => b.id === 'tavern').x, 8);   // Emberwell did not move; Saltby and Cairn were widened
 const solid = new Set('TRWb~H'), seen = new Set(), q = [[W.spawn[0], W.spawn[1]]];

@@ -3540,6 +3540,95 @@
      }
     }
    ]
+  },
+  "ti_pearl_hut": {
+   "keeper": "Aishath Naseem",
+   "greeting": "Pearls in the bowl, shells on the rack. Bring me what the lagoon gives you and I will tell you what it is worth.",
+   "proposed": true,
+   "buys": [
+    "pearl",
+    "black_pearl",
+    "conch_shell",
+    "coconut",
+    "mackerel",
+    "snapper",
+    "sea_salt"
+   ],
+   "sells": [
+    {
+     "id": "buy_conch",
+     "name": "Conch shell",
+     "price": 20,
+     "give": {
+      "conch_shell": 1
+     }
+    },
+    {
+     "id": "buy_salt",
+     "name": "Sea salt",
+     "price": 9,
+     "give": {
+      "sea_salt": 1
+     }
+    }
+   ]
+  },
+  "ti_reef_cafe": {
+   "keeper": "Mariyam Shifa",
+   "greeting": "Tuna, coconut and flatbread. If you wanted something else, the boats were not cooperating.",
+   "proposed": true,
+   "buys": [
+    "mas_huni",
+    "mackerel",
+    "snapper",
+    "coconut",
+    "rice",
+    "black_tea",
+    "bread"
+   ],
+   "sells": [
+    {
+     "id": "buy_mas_huni",
+     "name": "Mas huni",
+     "price": 14,
+     "give": {
+      "mas_huni": 1
+     }
+    },
+    {
+     "id": "buy_coconut",
+     "name": "Fresh coconut",
+     "price": 5,
+     "give": {
+      "coconut": 1
+     }
+    },
+    {
+     "id": "buy_black_tea",
+     "name": "Island black tea",
+     "price": 8,
+     "give": {
+      "black_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A hammock on the deck",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room over the lagoon",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
   }
  },
  "investments": [

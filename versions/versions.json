@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.29",
+   "name": "Ocean 2: The Twelve Isles",
+   "date": "2026-12-11",
+   "commit": "pending",
+   "summary": "A ring of twelve small isles east of Maravel, a new ferry, the Bodu Cay village, a lighthouse and a calm lagoon full of wildlife.",
+   "highlights": [
+    "Twelve named isles, each discovered as you reach it",
+    "Ferry from Maravel East Pier to Bodu Cay, 40 gold",
+    "Bodu Cay: pearl hut, boatyard, reef cafe",
+    "Raa Lantern lighthouse",
+    "Lagoon and outer reef sea zones with wildlife"
+   ],
+   "screenshots": [
+    "bodu-cay-desktop.jpg",
+    "lagoon-phone.jpg",
+    "bodu-cay-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.28.5",
    "name": "Island Land Mobs",
    "date": "2026-12-11",

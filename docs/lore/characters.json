@@ -7206,6 +7206,68 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "The Twelve Isles (proposed)": [
+      {
+        "name": "Aishath Naseem",
+        "where": "The Twelve Isles",
+        "who": "Pearl diver, age 38, from Bodu Cay.",
+        "unique": "Lives and works in the Twelve Isles.",
+        "design": {
+          "appearance": "Braid hair, apron, net.",
+          "signature": "net",
+          "hook": "From Bodu Cay."
+        },
+        "setting": "The Twelve Isles",
+        "kingdom": "The Twelve Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ibrahim Rasheed",
+        "where": "The Twelve Isles",
+        "who": "Dhoni boatbuilder, age 57, from Bodu Cay.",
+        "unique": "Lives and works in the Twelve Isles.",
+        "design": {
+          "appearance": "Buzz hair, tunic, hammer.",
+          "signature": "hammer",
+          "hook": "From Bodu Cay."
+        },
+        "setting": "The Twelve Isles",
+        "kingdom": "The Twelve Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Mariyam Shifa",
+        "where": "The Twelve Isles",
+        "who": "Reef cafe keeper, age 44, from Bodu Cay.",
+        "unique": "Lives and works in the Twelve Isles.",
+        "design": {
+          "appearance": "Updo hair, dress, ladle.",
+          "signature": "ladle",
+          "hook": "From Bodu Cay."
+        },
+        "setting": "The Twelve Isles",
+        "kingdom": "The Twelve Isles",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Hassan Didi",
+        "where": "The Twelve Isles",
+        "who": "Lighthouse keeper, age 66, from Raa Lantern.",
+        "unique": "Lives and works in the Twelve Isles.",
+        "design": {
+          "appearance": "Buzz hair, coat, lantern.",
+          "signature": "lantern",
+          "hook": "From Raa Lantern."
+        },
+        "setting": "The Twelve Isles",
+        "kingdom": "The Twelve Isles",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [
