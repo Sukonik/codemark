@@ -70,7 +70,7 @@ function defaults() {
     profile: { originCity: '', path: null, pathAt: null, askAfter: D.alignment?.askAfterSeconds ?? 300 },
     flags: {},
     magic: { entries: [], known: [], active: null, cooldownUntil: {}, slots: [null, null, null, null] },   // v0.12.8: four quick-cast slots
-    markbook: { met: {} },
+    markbook: { met: {}, lore: [] },   // v0.29.3: lore = ids of knowledge entries you have unlocked
     followers: { cap: 4, packs: {}, party: [], waiting: {}, wield: {}, said: {}, settings: { distance: 'snug', talk: 'often' }, bonus: { day: 0, percent: 0, sources: [] }, resting: false, quests: {} },
     land: { plots: {} },
     yuhold: { parties: 0, lastParty: -99 },
@@ -108,7 +108,7 @@ function defaults() {
     buffs: {},
     crowns: { claimed: false, title: '', favor: { yuhold: 0, houses: {} } },   // v0.25.4.1: The Three Crowns. Only the reward is stored here; rescued/eligible/recruited/housed are read from rescues, followers and waiting
     compass: { guide: null, waypoint: null, show: true, mode: 'classic' },   // v0.25.3.2: what the Quest Compass tracks, your own waypoint, and whether the arrow shows; mode is minimal, classic or detailed (v0.25.3.6)
-    prefs: { compat: true, ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, intelligentMaps: false, locateButton: false, locateDialog: false, locatePrompt: true, questList: false, combatButton: false, leftHanded: false, cabinet: 'open' },
+    prefs: { compat: true, ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, intelligentMaps: false, locateButton: false, locateDialog: false, locatePrompt: true, questList: false, combatButton: false, leftHanded: false, cabinet: 'open', royalStyle: 'papercraft' },
     subs: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default', uiFont: 'default', size: 'normal', time: 'normal', place: 'bottom' },   // v0.21.2 (uiFont v0.21.3: the menu text font, Inter by default): chat subtitle colour and font for followers and for companions (data/subtitles.json)
     crafts: { made: {} },
     ventures: {},
@@ -538,6 +538,36 @@ export function fishOnce(rnd = Math.random) {
   addXp('fishing', got ? f.xp : 3);
   if (!got) return { ok: true, item: null, msg: 'Nothing bites.' };
   give(got, 1); return { ok: true, item: got, msg: `Caught: ${item(got).name}` };
+}
+// ---------- v0.29.3 Royal Style, the unified character record and MarkBook knowledge ----------
+// Royal Anime (portraits, Profile, MarkBook) and Royal Papercraft (in-game art) read the same record. Switching only changes the look.
+export const royalStyle = () => S.prefs?.royalStyle === 'anime' ? 'anime' : 'papercraft';
+export function setRoyalStyle(m) { if (m !== 'anime' && m !== 'papercraft') return false; S.prefs.royalStyle = m; emit('prefs', { k: 'royalStyle', v: m }); autosave(); return true; }
+// One record for the player or any person: identity, look, standing and bonds, whatever style is showing.
+export function characterRecord(id) {
+  if (id === 'player' || !id) return { id: 'player', kind: 'player', name: S.hero, role: 'Head of House ' + S.house, house: S.house, look: S.look || {}, crest: S.crest, day: S.time.day, style: royalStyle() };
+  const n = npcInfo(id); if (!n) return null; const m = S.markbook.met[id] || null;
+  return { id, kind: 'person', name: n.name, role: n.role, where: n.where, bio: n.bio, tags: n.tags || '', proposed: !!n.proposed, met: !!m, affection: m?.affection || 0, stage: m ? stageOf(m.affection) : '', first: m?.first, last: m?.last, bond: bondKind(id), following: isActive(id), style: royalStyle() };
+}
+export const loreEntries = () => D.markbook?.entries || [];
+export const loreKnown = id => S.markbook.lore.includes(id);
+function loreMet(c) {
+  if (c.always) return true;
+  if (c.flag) return !!S.flags[c.flag];
+  if (c.metRole) { const re = new RegExp(c.metRole, 'i'); return Object.keys(S.markbook.met).some(id => re.test(npcInfo(id)?.role || '')); }
+  if (c.chests) return Object.keys(S.chests || {}).length >= c.chests;
+  if (c.guild) return Object.keys(S.guilds || {}).length > 0;
+  if (c.party) return partyIds().length >= c.party;
+  if (c.notes) return (S.isleNotes || []).length >= c.notes;
+  return false;
+}
+// Unlocks any entry whose trigger is now true. Returns the new ones (the caller shows the toasts).
+export function checkLore() {
+  if (!S?.markbook) return [];
+  const fresh = [];
+  for (const e of loreEntries()) if (!loreKnown(e.id) && loreMet(e.trigger)) { S.markbook.lore.push(e.id); fresh.push(e); if (!e.silent) logEvent(`MarkBook entry: ${e.title}`); }
+  if (fresh.length) { emit('lore', fresh); autosave(); }
+  return fresh;
 }
 // v0.29.2 Diver's Logbook: ten pages on the isles (world.notes). Reading all of them pays out once.
 export const notesList = () => D.world.notes || [];

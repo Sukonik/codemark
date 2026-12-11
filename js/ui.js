@@ -162,7 +162,7 @@ export function startHud() {
     k.onclick = e => { const b = e.target.closest('[data-cab]'); if (!b) return; const v = b.dataset.cab; G.setCabinet(v === 'toggle' ? (G.cabinetMode() === 'open' ? 'min' : 'open') : v); refreshHint(); };
     $('hud').appendChild(k);
   }
-  refreshHint();
+  refreshHint(); applyRoyalStyle(); G.checkLore(); setInterval(() => { if (G.S) G.checkLore(); }, 2500);
   initPress(); $('toasts').setAttribute('role', 'status');
   $('btnMenu').onclick = () => { if (matchMedia('(max-width:640px)').matches) toggleQuick(); else openMenu('skills'); };
   document.addEventListener('pointerdown', e => { if (!$('quickMenu').hidden && !e.target.closest('#quickMenu,#btnMenu')) closeQuick(); });
@@ -528,11 +528,13 @@ function appearanceHtml() {
     <p><b>Hair style</b></p>${chips('hairstyle', ld.hairstyles[g])}<p><b>Hair color</b></p>${sw('hair', ld.hair)}
     <p><b>Skin</b></p>${sw('skin', ld.skin)}<p><b>Build</b></p>${chips('body', ld.bodies[g])}<p><b>Headwear</b></p>${chips('headwear', ld.headwear)}`;
 }
+const styleChooser = () => { const cur = G.royalStyle(); return `<div class="btns" id="rsChoose">${[['anime', 'Royal Anime', 'Soft, smooth, storybook portraits.'], ['papercraft', 'Royal Papercraft', 'Crisp paper-cut art, like the game world.']].map(([v, n, t]) => `<button data-rs="${v}" class="${cur === v ? 'primary' : 'ghost'}" aria-pressed="${cur === v}" title="${esc(t)}">${n}</button>`).join('')}</div><small>Same character either way. Switching never changes your progress, portraits, relationships, equipment or discoveries.</small>`; };
 function renderProfile() {
   const S = G.S, p = S.profile, path = p.path ? G.pathInfo(p.path) : null;
   const days = S.time.day, mins = Math.floor(S.stats.played / 60);
   return `<div class="crest-page">${crestSVG(S.crest, { size: 120 })}<div><h3>${esc(S.hero)}</h3><p>House ${esc(S.house)}</p></div></div>
     ${appearanceHtml()}
+    <h3 class="section">Royal Style</h3>${styleChooser()}
     <h3 class="section">Export</h3><p>Take your house with you: the crest, a description and your profile.</p><div class="chips" id="profExport"><button data-x="svg">Crest SVG</button><button data-x="png">Crest PNG</button><button data-x="txt">Description</button><button data-x="json">Profile JSON</button></div>
     <h3 class="section">Earth origin</h3>
     <p>Where you lived before. Optional, can be made up, and gives no bonus.</p>
@@ -547,6 +549,7 @@ function renderProfile() {
 function bindProfile(body) {
   body.onclick = e => {
     const ex = e.target.closest('#profExport button'); if (ex) return runExport(ex.dataset.x, { house: G.S.house, hero: G.S.hero, crest: G.S.crest, look: G.S.look });
+    const rs = e.target.closest('[data-rs]'); if (rs) { G.setRoyalStyle(rs.dataset.rs); return renderSheet(); }
     const lk = e.target.closest('[data-look]'); if (lk) { G.setLook(lk.dataset.look, lk.dataset.v); return renderSheet(); }
     if (!e.target.closest('#pCitySave')) return;
     G.setOriginCity($('pCity').value); toast('Profile updated', 'good'); renderSheet();
@@ -808,6 +811,16 @@ export function openInvest(id) {
   }]);
 }
 
+// v0.29.3 Royal Style: one record, two looks. Only a body flag changes; nothing in the save is touched.
+export function applyRoyalStyle() { if (G.S) document.body.dataset.royal = G.royalStyle(); }
+export const illustrationSVG = (il, px = 72) => `<svg class="mbill" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${px}" height="${px}" role="img" aria-label="${esc(il.title)}"><rect width="100" height="100" rx="10" fill="${il.c1}"/><circle cx="50" cy="50" r="38" fill="${il.c2}" opacity=".22"/><g transform="translate(18 18) scale(.64)" color="${il.c2}" stroke="#00000055" stroke-width="3" paint-order="stroke">${ICONS[il.icon] || ''}</g><rect x="2" y="2" width="96" height="96" rx="9" fill="none" stroke="#e8c15a" stroke-width="2.5"/></svg>`;
+function onLore(list) {   // one calm toast pair, or a single summary when several arrive at once
+  const L = list.filter(e => !e.silent); if (!L.length) return;
+  if (L.length > 1) return toast(`${L.length} new MarkBook entries and illustrations. See People > MarkBook > Knowledge.`, 'gold');
+  toast(`New MarkBook Entry: ${L[0].title}`, 'gold'); setTimeout(() => toast(`New Illustration Unlocked: ${L[0].illustration.title}`, 'good'), 900);
+}
+G.on(t => { if (t === 'prefs' || t === 'load') applyRoyalStyle(); });
+G.on((t, info) => { if (t === 'lore') onLore(info); });
 export function refreshHint() {
   const k = $('keyhint'); if (!k || !G.S) return;
   const m = G.cabinetMode(); k.dataset.cab = m; k.hidden = m === 'closed';
@@ -1319,7 +1332,7 @@ function bindHorse(body) {
   body.onsubmit = e => { e.preventDefault(); if (G.renameHorse($('hName').value)) toast('Renamed.', 'good'); renderSheet(); };
 }
 // ---------- MarkBook: the people you have met ----------
-let mbSel = null;
+let mbSel = null, mbTab = 'people';
 const hearts = a => `<div class="meter"><i style="width:${a}%;background:#e5849b"></i></div>`;
 // MarkBook portraits: the head and shoulders cut from the same v6 sprite the world uses, so a person looks the same everywhere
 const faceCache = {};
@@ -1349,14 +1362,22 @@ function renderMarkBook() {
       <p class="note">Affection from talking and gifts is capped at ${G.DAILY_CAP} per person per day (${left} left today). High affection does not unlock romance or kinship by itself.</p>
       <h3 class="section">Give a gift</h3><ul class="list">${gifts || '<li class="row"><span class="grow"><small>Nothing in your bag to give.</small></span></li>'}</ul><p class="addon-feedback" id="mbMsg" role="status"></p>${look}`;
   }
+  const tabs = `<div class="btns mbtabs" role="tablist">${[['people', 'People'], ['knowledge', 'Knowledge']].map(([k, l]) => `<button role="tab" data-mbtab="${k}" class="${mbTab === k ? 'primary' : 'ghost'}" aria-selected="${mbTab === k}">${l}</button>`).join('')}</div>`;
+  if (mbTab === 'knowledge') {
+    const all = G.loreEntries(), known = all.filter(e => G.loreKnown(e.id));
+    return `${tabs}<p>${known.length} of ${all.length} entries recorded. Your MarkBook fills in as you meet people and find things. DRAFT lore.</p><ul class="list">${all.map(e => G.loreKnown(e.id)
+      ? `<li class="row mbknow">${illustrationSVG(e.illustration, 64)}<span class="grow"><b>${esc(e.title)}</b><small>${esc(e.text)}</small><small class="mbill-t">Illustration: ${esc(e.illustration.title)}</small></span></li>`
+      : `<li class="row mbknow locked"><span class="mbill locked" aria-hidden="true">?</span><span class="grow"><b>Not recorded yet</b><small>Keep exploring and meeting people.</small></span></li>`).join('')}</ul>`;
+  }
   const rows = ids.map(id => { const n = G.npcInfo(id), m = S.markbook.met[id];
     return `<li class="row" data-mb="${id}" role="button" tabindex="0">${face(id)}<span class="grow"><b>${esc(n.name)}</b><small>${esc(n.role)} · ${esc(n.where)} · ${G.stageOf(m.affection)}</small>${hearts(m.affection)}</span><span class="num">${m.affection}%</span></li>`; }).join('');
-  return `<p>People you have actually met. Talk to someone to add them; ${ids.length} so far.</p>${rows ? `<ul class="list">${rows}</ul>` : '<p class="empty">Nobody yet. Talk to the people of Emberwell.</p>'}`;
+  return `${tabs}<p>People you have actually met. Talk to someone to add them; ${ids.length} so far.</p>${rows ? `<ul class="list">${rows}</ul>` : '<p class="empty">Nobody yet. Talk to the people of Emberwell.</p>'}`;
 }
 function bindMarkBook(body) {
   body.onclick = async e => {
-    const row = e.target.closest('[data-mb]'), back = e.target.closest('[data-back]'), gift = e.target.closest('[data-gift]');
-    if (row) { mbSel = row.dataset.mb; renderSheet(); }
+    const row = e.target.closest('[data-mb]'), back = e.target.closest('[data-back]'), gift = e.target.closest('[data-gift]'), mt = e.target.closest('[data-mbtab]');
+    if (mt) { mbTab = mt.dataset.mbtab; mbSel = null; renderSheet(); }
+    else if (row) { mbSel = row.dataset.mb; renderSheet(); }
     else if (back) { mbSel = null; renderSheet(); }
     else if (gift) { const r = G.giveGift(mbSel, gift.dataset.gift); renderSheet(); const m = $('mbMsg'); if (m) m.textContent = r.msg; }
     else if (e.target.id === 'mbCopy') {
@@ -2180,6 +2201,7 @@ function renderSettings() {
     <li class="row"><span class="grow"><b>Locate offer after talks</b><small>Off by default. After you talk to a quest giver or a hostage, a yes or no offers to locate where to go next.</small></span><label class="switch"><input type="checkbox" data-pref="locateDialog" ${p.locateDialog ? 'checked' : ''}> ${p.locateDialog ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Numbered quest list</b><small>Off by default. The quest card on screen lists every active quest as 1, 2, 3 with its name and a pin to locate it.</small></span><label class="switch"><input type="checkbox" data-pref="questList" ${p.questList ? 'checked' : ''}> ${p.questList ? 'On' : 'Off'}</label></li>
     </ul>
+    <h3 class="section">Royal Style</h3><ul class="list"><li class="row"><span class="grow"><b>Anime or Papercraft</b>${styleChooser()}</span></li></ul>
     <h3 class="section">Shortcut Cabinet</h3><ul class="list">
     <li class="row"><span class="grow"><b>Shortcut Cabinet</b><small>The key list at the bottom of the screen (desktop). Open shows every key, Minimize keeps a small tab you can tap to pull it open like a drawer, Close hides it until you come back here.</small></span><span class="btns">${[['open','Open'],['min','Minimize'],['closed','Close']].map(([v,l]) => `<button data-cabset="${v}" class="${G.cabinetMode() === v ? 'primary' : 'ghost'}" aria-pressed="${G.cabinetMode() === v}">${l}</button>`).join('')}</span></li></ul>
     <h3 class="section">Screen</h3><ul class="list">
@@ -2220,7 +2242,7 @@ function fsNote() {
 }
 function bindSettings(body) {
   body.onchange = e => { const k = e.target.dataset.pref; if (!k) return; G.setPref(k, e.target.checked); V.refit(); renderSheet(); refreshHud(); refreshQuest(); };
-  body.onclick = e => { const cb = e.target.closest('[data-cabset]'); if (cb) { G.setCabinet(cb.dataset.cabset); refreshHint(); return renderSheet(); } if (e.target.closest('[data-subreset]')) { G.resetSubs(); toast('Text style reset', 'good'); return renderSheet(); } const sb = e.target.closest('[data-subk]'); if (sb) { if (G.setSub(sb.dataset.subk, sb.dataset.subv)) renderSheet(); return; } const b = e.target.closest('[data-scr]'); if (!b) return; if (b.dataset.scr === 'fit') { V.refit(); renderSheet(); } else V.toggleFullscreen().then(() => setTimeout(renderSheet, 300)); };
+  body.onclick = e => { const rsb = e.target.closest('[data-rs]'); if (rsb) { G.setRoyalStyle(rsb.dataset.rs); return renderSheet(); } const cb = e.target.closest('[data-cabset]'); if (cb) { G.setCabinet(cb.dataset.cabset); refreshHint(); return renderSheet(); } if (e.target.closest('[data-subreset]')) { G.resetSubs(); toast('Text style reset', 'good'); return renderSheet(); } const sb = e.target.closest('[data-subk]'); if (sb) { if (G.setSub(sb.dataset.subk, sb.dataset.subv)) renderSheet(); return; } const b = e.target.closest('[data-scr]'); if (!b) return; if (b.dataset.scr === 'fit') { V.refit(); renderSheet(); } else V.toggleFullscreen().then(() => setTimeout(renderSheet, 300)); };
 }
 
 // ---------- v0.10: Music page, rumors, the pier, bards and the duet ----------

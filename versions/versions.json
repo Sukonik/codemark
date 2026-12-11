@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.29.3",
+   "name": "Royal Style and MarkBook Stories",
+   "date": "2026-12-11",
+   "commit": "18e3a77",
+   "summary": "A Royal Anime / Royal Papercraft switch, one shared character record, and MarkBook story entries with illustration cards.",
+   "highlights": [
+    "Royal Anime / Papercraft switch in Profile and Settings",
+    "One character record for both styles",
+    "MarkBook Knowledge tab with nine DRAFT story entries",
+    "New MarkBook Entry and New Illustration Unlocked toasts"
+   ],
+   "screenshots": [
+    "knowledge.jpg",
+    "markbook-anime.jpg",
+    "toast.jpg"
+   ]
+  },
+  {
    "version": "v0.29.2",
    "name": "Isle by Isle: Logbook and Hidden Boxes",
    "date": "2026-12-11",
