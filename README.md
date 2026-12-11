@@ -50,6 +50,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.29.4 The Enhanced MarkBook** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.29.4/) · [guide](#the-enhanced-markbook-v0294)) 2026-12-11. v0.29.4: The Enhanced MarkBook with portraits, gallery and .markbook backup.
+
 **v0.29.3 Royal Style and MarkBook Stories** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.29.3/) · [guide](#royal-style-and-markbook-stories-v0293)) 2026-12-11. v0.29.3: Royal Style switch and MarkBook story entries.
 
 **v0.29.2 Isle by Isle: Logbook and Hidden Boxes** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.29.2/) · [guide](#isle-by-isle-logbook-and-hidden-boxes-v0292)) 2026-12-11. v0.29.2: the Diver's Logbook and ten hidden boxes across the Twelve Isles.
@@ -373,7 +375,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.29.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.29.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.29.4** The Enhanced MarkBook | 2026-12-11 | Enhanced MarkBook: portraits, gallery, notes, .markbook backup. | [Play](https://sukonik.github.io/codemark/versions/v0.29.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.29.4/m/) | [source](https://github.com/Sukonik/codemark/commit/02ec119) |
 | **v0.29.3** Royal Style and MarkBook Stories | 2026-12-11 | Royal Style switch, unified character record, MarkBook Knowledge tab. | [Play](https://sukonik.github.io/codemark/versions/v0.29.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.29.3/m/) | [source](https://github.com/Sukonik/codemark/commit/18e3a77) |
 | **v0.29.2** Isle by Isle: Logbook and Hidden Boxes | 2026-12-11 | Diver's Logbook pages and hidden boxes on all ten small isles. | [Play](https://sukonik.github.io/codemark/versions/v0.29.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.29.2/m/) | [source](https://github.com/Sukonik/codemark/commit/56b914c) |
 | **v0.29.1** Shortcut Cabinet and the Pearl Trade | 2026-12-11 | Shortcut Cabinet, pearl diving, isle chests, ghost circle fix. | [Play](https://sukonik.github.io/codemark/versions/v0.29.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.29.1/m/) | [source](https://github.com/Sukonik/codemark/commit/f0f4dab) |
@@ -1134,6 +1137,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## The Enhanced MarkBook (v0.29.4)
+
+Open People > MarkBook. Upload a portrait on a profile, browse the Gallery, and use Backup for .markbook files. Notes: docs/markbook-guide.md and docs/plans/v0.29.4-enhanced-markbook.md.
 
 ## Royal Style and MarkBook Stories (v0.29.3)
 
@@ -2020,7 +2027,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.29.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.29.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

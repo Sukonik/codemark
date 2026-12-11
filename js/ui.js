@@ -1,6 +1,8 @@
 // DOM interface: title, crest creator, HUD, dialog, and sheet panels.
 // The Phaser scene only draws the world; anything with text lives here.
 import { houseText, houseJSON } from './exportkit.js';
+import { Archive } from './archive.js';
+import { zipRead } from './zip.js';
 import * as G from './state.js';
 import { crestSVG, ICONS, SHAPES, FIELDS } from './crest.js';
 import * as C from './controls.js';
@@ -534,6 +536,7 @@ function renderProfile() {
   const days = S.time.day, mins = Math.floor(S.stats.played / 60);
   return `<div class="crest-page">${crestSVG(S.crest, { size: 120 })}<div><h3>${esc(S.hero)}</h3><p>House ${esc(S.house)}</p></div></div>
     ${appearanceHtml()}
+    <h3 class="section">Portrait and notes</h3><p>Upload your own portrait, keep notes and export your MarkBook from the MarkBook page.</p><div class="btns"><button class="ghost" id="profMb">Open my MarkBook profile</button></div>
     <h3 class="section">Royal Style</h3>${styleChooser()}
     <h3 class="section">Export</h3><p>Take your house with you: the crest, a description and your profile.</p><div class="chips" id="profExport"><button data-x="svg">Crest SVG</button><button data-x="png">Crest PNG</button><button data-x="txt">Description</button><button data-x="json">Profile JSON</button></div>
     <h3 class="section">Earth origin</h3>
@@ -549,6 +552,7 @@ function renderProfile() {
 function bindProfile(body) {
   body.onclick = e => {
     const ex = e.target.closest('#profExport button'); if (ex) return runExport(ex.dataset.x, { house: G.S.house, hero: G.S.hero, crest: G.S.crest, look: G.S.look });
+    if (e.target.id === 'profMb') { mbTab = 'people'; mbSel = 'player'; return openMenu('markbook'); }
     const rs = e.target.closest('[data-rs]'); if (rs) { G.setRoyalStyle(rs.dataset.rs); return renderSheet(); }
     const lk = e.target.closest('[data-look]'); if (lk) { G.setLook(lk.dataset.look, lk.dataset.v); return renderSheet(); }
     if (!e.target.closest('#pCitySave')) return;
@@ -1332,7 +1336,7 @@ function bindHorse(body) {
   body.onsubmit = e => { e.preventDefault(); if (G.renameHorse($('hName').value)) toast('Renamed.', 'good'); renderSheet(); };
 }
 // ---------- MarkBook: the people you have met ----------
-let mbSel = null, mbTab = 'people';
+let mbSel = null, mbTab = 'people', mbPage = 0, mbBackupMsg = '', mbUsage = null;
 const hearts = a => `<div class="meter"><i style="width:${a}%;background:#e5849b"></i></div>`;
 // MarkBook portraits: the head and shoulders cut from the same v6 sprite the world uses, so a person looks the same everywhere
 const faceCache = {};
@@ -1347,44 +1351,150 @@ function portrait(id, px = 56) {
   } catch { url = ''; }
   return faceCache[key] = url;
 }
-const face = (id, px = 56, cls = 'mbface') => { const u = portrait(id, px); return u ? `<img class="${cls}" src="${u}" width="${px}" height="${px}" alt="">` : ''; };
+const face = (id, px = 56, cls = 'mbface') => { const u = portrait(id, px); return u ? `<img class="${cls}" src="${u}" width="${px}" height="${px}" alt="" data-mbface="${id}" data-px="${px}">` : ''; };
+// v0.29.4: swap in the player's own artwork where there is an override. Thumbnails for lists, a bigger variant for the profile.
+async function hydrateFaces(root) {
+  try {
+    const all = await Archive.allOverrides(); if (!all || all.ok === false) return;
+    for (const el of root.querySelectorAll('[data-mbface]')) {
+      const o = all[el.dataset.mbface]; if (!o?.portrait) continue;
+      const u = await Archive.url(o.portrait, +el.dataset.px > 100 ? 'preview' : 'thumb'); if (!u || !el.isConnected) continue;
+      if (el.tagName === 'IMG') { el.src = u; el.classList.add('custom'); } else el.innerHTML = `<img class="mbport-img" src="${u}" alt="Your portrait">`;
+    }
+  } catch { /* the archive is optional; the official art stays */ }
+}
+const fmtBytes = n => n == null ? '?' : n > 1073741824 ? (n / 1073741824).toFixed(1) + ' GB' : n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+function describeCharacter(id) {   // a plain text description, made locally, for any image generator or your own notes
+  const r = G.characterRecord(id); if (!r) return '';
+  if (r.kind === 'player') { const l = r.look || {}; return `${r.name}, ${r.role}. ${[l.gender, l.hairstyle && l.hairstyle + ' hair', l.headwear].filter(Boolean).join(', ')}. Crest: ${r.crest?.charge || 'none'} on ${r.crest?.c1 || ''} and ${r.crest?.c2 || ''}.`; }
+  return `${r.name}, ${r.role}${r.where ? ', ' + r.where : ''}. ${r.bio || ''}${r.tags ? ' Look: ' + r.tags : ''}`.trim();
+}
+let mbMsg = '';
+function portraitPanel(owner) {
+  const official = owner === 'player' ? `<span class="mbport" data-mbface="player" data-px="200">${crestSVG(G.S.crest, { size: 120 })}</span>` : `<span class="mbport">${face(owner, 120, 'mbface big')}</span>`;
+  return `<div class="mbpanel"><div class="mbportrow">${official}<div class="grow"><div class="btns"><button id="mbUp" class="primary" data-owner="${owner}">Upload portrait</button><button class="ghost" id="mbHd" data-owner="${owner}">View HD</button><button class="ghost" id="mbRestore" data-owner="${owner}">Use official art</button></div><small>PNG, JPEG or WebP. Saved only in this browser. The original is kept if you keep originals on (see Backup). Nothing is sent anywhere.</small></div></div>
+    <input type="file" id="mbFile" accept="image/png,image/jpeg,image/webp" hidden><p class="addon-feedback" id="mbArc" role="status">${esc(mbMsg)}</p>
+    <h3 class="section">Your notes</h3><textarea id="mbNotes" rows="3" maxlength="4000" placeholder="Private notes, only in this browser."></textarea><div class="btns"><button class="ghost" id="mbNotesSave" data-owner="${owner}">Save notes</button></div>
+    <h3 class="section">Description</h3><textarea id="mbDesc" readonly rows="3">${esc(describeCharacter(owner))}</textarea><div class="btns"><button class="ghost" id="mbDescCopy">Copy description</button></div></div>`;
+}
+async function loadNotes(owner) { const o = await Archive.override(owner); const t = $('mbNotes'); if (t && o && o.ok !== false) t.value = o.notes || ''; }
+async function viewHD(owner) {
+  const o = await Archive.override(owner); const id = o?.portrait; if (!id) return toast('No custom portrait yet. Upload one first.');
+  const u = await Archive.url(id, 'hd'); if (!u) return toast('That picture could not be opened.');
+  const d = document.createElement('div'); d.className = 'mbhd'; d.innerHTML = `<button class="ghost" aria-label="Close picture">Close</button><img src="${u}" alt="Full size portrait">`;
+  d.onclick = () => { d.remove(); Archive.releaseUrls('hd'); }; document.body.appendChild(d);
+}
+async function uploadFor(owner, file) {
+  let keep = true; try { keep = localStorage.getItem('cmk-keep-originals') !== '0'; } catch { /* default on */ }
+  mbMsg = 'Saving your picture...'; const m = $('mbArc'); if (m) m.textContent = mbMsg;
+  const r = await Archive.addImage(file, { owner: owner || null, keepOriginal: keep });
+  mbMsg = r.ok ? (owner ? 'Portrait saved. It will still be here after a reload.' : 'Picture added to your gallery.') : r.msg;
+  G.logEvent(r.ok ? 'Added a picture to the MarkBook' : 'MarkBook picture was not saved'); renderSheet();
+}
+const GALLERY_PAGE = 24;
+let galleryCache = null;
+function galleryHtml() {
+  const list = galleryCache; if (!list) { refreshGallery(); return '<p>Opening your gallery...</p>'; }
+  const pages = Math.max(1, Math.ceil(list.length / GALLERY_PAGE)); mbPage = Math.min(mbPage, pages - 1);
+  const cells = list.slice(mbPage * GALLERY_PAGE, (mbPage + 1) * GALLERY_PAGE).map(i => `<li class="mbcell"><span class="mbthumb" data-img="${i.id}"></span><small>${esc(i.name.slice(0, 22))}</small><small>${i.w}x${i.h} · ${fmtBytes(i.bytes)}</small><span class="btns"><button class="ghost" data-gview="${i.id}">View</button><button class="ghost" data-gdel="${i.id}">Delete</button></span></li>`).join('');
+  return `<p>${list.length} picture${list.length === 1 ? '' : 's'} in your gallery. They live only in this browser until you export a .markbook.</p><div class="btns"><button class="primary" id="mbAdd">Add a picture</button></div><input type="file" id="mbFile" accept="image/png,image/jpeg,image/webp" hidden><p class="addon-feedback" id="mbArc" role="status">${esc(mbMsg)}</p>
+    ${list.length ? `<ul class="mbgrid">${cells}</ul><div class="btns"><button class="ghost" data-gpage="-1" ${mbPage ? '' : 'disabled'}>Back</button><span>Page ${mbPage + 1} of ${pages}</span><button class="ghost" data-gpage="1" ${mbPage < pages - 1 ? '' : 'disabled'}>Next</button></div>` : '<p class="empty">No pictures yet. Upload art for yourself or anyone you have met.</p>'}`;
+}
+async function refreshGallery() { const l = await Archive.listImages(); galleryCache = Array.isArray(l) ? l : []; if (!Array.isArray(l)) mbMsg = l.msg; if (sheet?.active === 'markbook') renderSheet(); }
+function backupHtml() {
+  if (!mbUsage) { Archive.usage().then(u => { mbUsage = u; if (sheet?.active === 'markbook') renderSheet(); }); }
+  const u = mbUsage, keep = (() => { try { return localStorage.getItem('cmk-keep-originals') !== '0'; } catch { return true; } })();
+  return `<p>Your MarkBook is yours. Save it as one file you can keep, move to another computer or share. Pictures go in the same file.</p>
+    <ul class="list"><li class="row"><span class="grow"><b>Storage</b><small>${u && u.ok ? `${u.images} picture${u.images === 1 ? '' : 's'}, ${fmtBytes(u.bytes)} used by the archive${u.quota ? ` · about ${fmtBytes(u.quota - (u.usage || 0))} free in this browser` : ''}` : 'Checking...'} · stored with ${Archive.backendKind === 'memory' ? 'temporary memory (this browser blocks IndexedDB)' : 'IndexedDB'}</small></span></li>
+    <li class="row"><span class="grow"><b>Keep original pictures</b><small>On: your upload is kept untouched next to the optimized copies. Off: only the optimized copies are kept, which saves space.</small></span><label class="switch"><input type="checkbox" id="mbKeep" ${keep ? 'checked' : ''}> ${keep ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Also include my game save</b><small>One file with your game and your MarkBook together. Leave it off for a smaller, art-only file.</small></span><label class="switch"><input type="checkbox" id="mbIncSave"> Off</label></li></ul>
+    <div class="btns"><button class="primary" id="mbExport">Export .markbook</button><button class="ghost" id="mbImport">Import .markbook</button></div><input type="file" id="mbImpFile" accept=".markbook,.zip,application/zip" hidden><p class="addon-feedback" id="mbBk" role="status">${esc(mbBackupMsg)}</p>
+    <p class="note">A .markbook file is a standard ZIP. Importing adds your pictures and notes back and never overwrites ones you already have. If the file holds a game save, you are asked before it is loaded.</p>`;
+}
+function mbRelationships() { const r = {}; for (const [id, m] of Object.entries(G.S.markbook.met)) r[id] = { affection: m.affection, stage: G.stageOf(m.affection), bond: G.bondKind(id), following: G.isActive(id), first: m.first, last: m.last }; return r; }
+async function mbHydrateGrid(root) { for (const el of root.querySelectorAll('[data-img]')) { const u = await Archive.url(el.dataset.img, 'thumb'); if (u && el.isConnected) el.innerHTML = `<img src="${u}" alt="">`; } }
 function renderMarkBook() {
   const S = G.S, ids = Object.keys(S.markbook.met).filter(id => G.npcInfo(id));
+  if (mbSel === 'player') {
+    return `<button class="ghost" data-back>Back to the book</button><h3 class="section mbhead">${esc(S.hero)}</h3><p>Head of House ${esc(S.house)} · Day ${S.time.day}</p>${portraitPanel('player')}`;
+  }
   if (mbSel && S.markbook.met[mbSel]) {
     const n = G.npcInfo(mbSel), m = S.markbook.met[mbSel], left = Math.max(0, G.DAILY_CAP - (m.todayDay === S.time.day ? m.today : 0));
     const gifts = G.giftable().map(k => { const it = G.item(k), liked = (n.likes || []).includes(k);
       return `<li class="row"><span class="dot" style="background:${it.color}"></span><span class="grow"><b>${esc(it.name)}</b><small>You have ${S.inv[k]}${liked ? ' · ' + esc(n.name.split(' ')[0]) + ' likes this' : ''}</small></span><button data-gift="${k}" ${left ? '' : 'disabled'}>Give</button></li>`; }).join('');
     const look = S.flags.markbookUpgrade
-      ? `<h3 class="section">Look tags</h3><p>Copy these into PixAI or any image generator. Nothing is sent anywhere by the game.</p><textarea id="mbTags" readonly rows="3">${esc(n.tags || '')}</textarea><div class="btns"><button class="ghost" id="mbCopy">Copy tags</button></div><p class="note">Portrait upload is planned.</p>`
+      ? `<h3 class="section">Look tags</h3><p>Copy these into PixAI or any image generator. Nothing is sent anywhere by the game.</p><textarea id="mbTags" readonly rows="3">${esc(n.tags || '')}</textarea><div class="btns"><button class="ghost" id="mbCopy">Copy tags</button></div>`
       : `<p class="note">Georgy can upgrade your MarkBook with the JumpDrive. Look tags unlock then.</p>`;
     return `<button class="ghost" data-back>Back to the book</button><h3 class="section mbhead">${face(mbSel, 88, 'mbface big')}${esc(n.name)}</h3><p>${esc(n.role)} · ${esc(n.where)}${n.rank ? ' · ' + esc(n.rank) : ''}${n.visiting ? ' · visiting' : ''}${n.proposed ? ' · new draft character' : ''}</p><p>${esc(n.bio)}</p>
       <ul class="list"><li class="row"><span class="grow"><b>${G.stageOf(m.affection)}</b><small>Affection ${m.affection}% · met on day ${m.first}, last seen day ${m.last}</small>${hearts(m.affection)}</span></li></ul>
       <p class="note">Affection from talking and gifts is capped at ${G.DAILY_CAP} per person per day (${left} left today). High affection does not unlock romance or kinship by itself.</p>
+      ${portraitPanel(mbSel)}
       <h3 class="section">Give a gift</h3><ul class="list">${gifts || '<li class="row"><span class="grow"><small>Nothing in your bag to give.</small></span></li>'}</ul><p class="addon-feedback" id="mbMsg" role="status"></p>${look}`;
   }
-  const tabs = `<div class="btns mbtabs" role="tablist">${[['people', 'People'], ['knowledge', 'Knowledge']].map(([k, l]) => `<button role="tab" data-mbtab="${k}" class="${mbTab === k ? 'primary' : 'ghost'}" aria-selected="${mbTab === k}">${l}</button>`).join('')}</div>`;
+  const tabs = `<div class="btns mbtabs" role="tablist">${[['people', 'People'], ['knowledge', 'Knowledge'], ['gallery', 'Gallery'], ['backup', 'Backup']].map(([k, l]) => `<button role="tab" data-mbtab="${k}" class="${mbTab === k ? 'primary' : 'ghost'}" aria-selected="${mbTab === k}">${l}</button>`).join('')}</div>`;
   if (mbTab === 'knowledge') {
     const all = G.loreEntries(), known = all.filter(e => G.loreKnown(e.id));
     return `${tabs}<p>${known.length} of ${all.length} entries recorded. Your MarkBook fills in as you meet people and find things. DRAFT lore.</p><ul class="list">${all.map(e => G.loreKnown(e.id)
       ? `<li class="row mbknow">${illustrationSVG(e.illustration, 64)}<span class="grow"><b>${esc(e.title)}</b><small>${esc(e.text)}</small><small class="mbill-t">Illustration: ${esc(e.illustration.title)}</small></span></li>`
       : `<li class="row mbknow locked"><span class="mbill locked" aria-hidden="true">?</span><span class="grow"><b>Not recorded yet</b><small>Keep exploring and meeting people.</small></span></li>`).join('')}</ul>`;
   }
+  if (mbTab === 'gallery') return `${tabs}${galleryHtml()}`;
+  if (mbTab === 'backup') return `${tabs}${backupHtml()}`;
+  const youRow = `<li class="row" data-mb="player" role="button" tabindex="0"><span class="mbface" data-mbface="player" data-px="56" style="display:inline-grid;place-items:center">${crestSVG(S.crest, { size: 38 })}</span><span class="grow"><b>${esc(S.hero)} (you)</b><small>House ${esc(S.house)} · your profile, portrait and notes</small></span></li>`;
   const rows = ids.map(id => { const n = G.npcInfo(id), m = S.markbook.met[id];
     return `<li class="row" data-mb="${id}" role="button" tabindex="0">${face(id)}<span class="grow"><b>${esc(n.name)}</b><small>${esc(n.role)} · ${esc(n.where)} · ${G.stageOf(m.affection)}</small>${hearts(m.affection)}</span><span class="num">${m.affection}%</span></li>`; }).join('');
-  return `${tabs}<p>People you have actually met. Talk to someone to add them; ${ids.length} so far.</p>${rows ? `<ul class="list">${rows}</ul>` : '<p class="empty">Nobody yet. Talk to the people of Emberwell.</p>'}`;
+  return `${tabs}<p>People you have actually met. Talk to someone to add them; ${ids.length} so far.</p><ul class="list">${youRow}${rows}</ul>${rows ? '' : '<p class="empty">Nobody else yet. Talk to the people of Emberwell.</p>'}`;
 }
 function bindMarkBook(body) {
+  const saved = e => { mbBackupMsg = ''; };
   body.onclick = async e => {
-    const row = e.target.closest('[data-mb]'), back = e.target.closest('[data-back]'), gift = e.target.closest('[data-gift]'), mt = e.target.closest('[data-mbtab]');
-    if (mt) { mbTab = mt.dataset.mbtab; mbSel = null; renderSheet(); }
-    else if (row) { mbSel = row.dataset.mb; renderSheet(); }
+    const t = e.target, row = t.closest('[data-mb]'), back = t.closest('[data-back]'), gift = t.closest('[data-gift]'), mt = t.closest('[data-mbtab]');
+    if (mt) { mbTab = mt.dataset.mbtab; mbSel = null; mbMsg = ''; if (mbTab === 'gallery') galleryCache = null; if (mbTab === 'backup') mbUsage = null; renderSheet(); }
+    else if (row) { mbSel = row.dataset.mb; mbMsg = ''; renderSheet(); }
     else if (back) { mbSel = null; renderSheet(); }
     else if (gift) { const r = G.giveGift(mbSel, gift.dataset.gift); renderSheet(); const m = $('mbMsg'); if (m) m.textContent = r.msg; }
-    else if (e.target.id === 'mbCopy') {
-      const t = $('mbTags'); try { await navigator.clipboard.writeText(t.value); e.target.textContent = 'Copied'; } catch { t.select(); e.target.textContent = 'Select and copy'; }
-    }
+    else if (t.id === 'mbCopy') { const x = $('mbTags'); try { await navigator.clipboard.writeText(x.value); t.textContent = 'Copied'; } catch { x.select(); t.textContent = 'Select and copy'; } }
+    else if (t.id === 'mbDescCopy') { const x = $('mbDesc'); try { await navigator.clipboard.writeText(x.value); t.textContent = 'Copied'; } catch { x.select(); t.textContent = 'Select and copy'; } }
+    else if (t.id === 'mbUp' || t.id === 'mbAdd') { const f = $('mbFile'); f.dataset.owner = t.id === 'mbUp' ? t.dataset.owner : ''; f.click(); }
+    else if (t.id === 'mbHd') viewHD(t.dataset.owner);
+    else if (t.id === 'mbRestore') { const r = await Archive.restoreOfficial(t.dataset.owner); mbMsg = r.ok === false ? r.msg : 'Back to the official art. Your uploaded picture is still in your gallery.'; renderSheet(); }
+    else if (t.id === 'mbNotesSave') { const r = await Archive.setNotes(t.dataset.owner, $('mbNotes').value); mbMsg = r.ok === false ? r.msg : 'Notes saved.'; const m = $('mbArc'); if (m) m.textContent = mbMsg; }
+    else if (t.closest('[data-gpage]')) { mbPage = Math.max(0, mbPage + +t.closest('[data-gpage]').dataset.gpage); renderSheet(); }
+    else if (t.closest('[data-gdel]')) { const id = t.closest('[data-gdel]').dataset.gdel; if (confirm('Delete this picture from your MarkBook? Portraits using it go back to the official art.')) { await Archive.deleteImage(id); galleryCache = null; renderSheet(); } }
+    else if (t.closest('[data-gview]')) { const id = t.closest('[data-gview]').dataset.gview, u = await Archive.url(id, 'hd'); if (u) { const d = document.createElement('div'); d.className = 'mbhd'; d.innerHTML = `<button class="ghost" aria-label="Close picture">Close</button><img src="${u}" alt="Full size picture">`; d.onclick = () => { d.remove(); Archive.releaseUrls('hd'); }; document.body.appendChild(d); } }
+    else if (t.id === 'mbExport') await mbExport();
+    else if (t.id === 'mbImport') { $('mbImpFile').click(); }
   };
+  body.onchange = async e => {
+    if (e.target.id === 'mbFile') { const file = e.target.files[0]; if (file) { await uploadFor(e.target.dataset.owner || null, file); if (mbTab === 'gallery') galleryCache = null; renderSheet(); } e.target.value = ''; return; }
+    if (e.target.id === 'mbImpFile') { const file = e.target.files[0]; if (file) await mbImport(file); e.target.value = ''; return; }
+    if (e.target.id === 'mbKeep') { try { localStorage.setItem('cmk-keep-originals', e.target.checked ? '1' : '0'); } catch { /* ignore */ } renderSheet(); } else if (e.target.id === 'mbIncSave') { e.target.parentElement.lastChild.textContent = e.target.checked ? ' On' : ' Off'; } };
   body.onkeydown = e => { const row = e.target.closest?.('[data-mb]'); if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); mbSel = row.dataset.mb; renderSheet(); } };
+  hydrateFaces(body); mbHydrateGrid(body); if (mbSel && $('mbNotes')) loadNotes(mbSel);
+}
+async function mbExport() {
+  const m = $('mbBk'); const say = t => { mbBackupMsg = t; if (m) m.textContent = t; };
+  try {
+    say('Packing your MarkBook...'); const S = G.S, inc = $('mbIncSave')?.checked, keep = $('mbKeep')?.checked !== false;
+    const r = await Archive.exportMarkbook({ includeOriginals: keep, savePacket: inc ? JSON.stringify(G.toPacket()) : null,
+      profile: { hero: S.hero, house: S.house, crest: S.crest, look: S.look, royalStyle: G.royalStyle(), day: S.time.day },
+      characters: Object.fromEntries(Object.keys(S.markbook.met).map(id => [id, { name: G.npcInfo(id)?.name, role: G.npcInfo(id)?.role, first: S.markbook.met[id].first, last: S.markbook.met[id].last }])),
+      relationships: mbRelationships(), discoveries: { places: S.discovered, seaZones: S.seaLog, isleNotes: S.isleNotes, lore: S.markbook.lore, secretBoxes: Object.keys(S.secrets?.found || {}) }, journal: S.log.slice(-500) });
+    if (r.ok === false) return say(r.msg);
+    const slug = S.house.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'house';
+    saveBlob(new Blob([r.bytes], { type: 'application/zip' }), `${slug}-day${S.time.day}.markbook`);
+    say(`Saved ${fmtBytes(r.bytes.length)} with ${r.manifest.images} picture${r.manifest.images === 1 ? '' : 's'}${r.manifest.includesSave ? ' and your game save' : ''}.`);
+  } catch (e) { say('The export did not work: ' + (e.message || 'unknown problem') + '. Your game is untouched.'); }
+}
+async function mbImport(file) {
+  const m = $('mbBk'); const say = t => { mbBackupMsg = t; if (m) m.textContent = t; };
+  try {
+    const rd = await Archive.readMarkbook(new Uint8Array(await file.arrayBuffer())); if (!rd.ok) return say(rd.msg);
+    const ap = await Archive.applyImport(rd); if (ap.ok === false) return say(ap.msg);
+    mbUsage = null; galleryCache = null; say(`Imported ${ap.images} new picture${ap.images === 1 ? '' : 's'}. Existing pictures and notes were kept.`);
+    if (rd.hasSave && confirm('This file also holds a game save. Load that save now? Your current game will be replaced by it. Cancel keeps your current game.')) { const st = await G.parseImport(rd.savePacket); UI.handlers.onLoad(st); G.logEvent('MarkBook file loaded with its save'); closeSheet(); return; }
+    renderSheet();
+  } catch (e) { say('That file could not be imported: ' + (e.message || 'unknown problem') + '. Nothing was changed.'); }
 }
 
 const qTag = k => `<span class="qtag q-${k}">${{ prog: 'In progress', done: 'Complete', new: 'New' }[k]}</span>`;
