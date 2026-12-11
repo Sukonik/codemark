@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.30.1 Fourteen New Crest Symbols** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.30.1/) · [guide](#fourteen-new-crest-symbols-v0301)) 2026-12-11. v0.30.1: fourteen new crest symbols (80 total).
+
 **v0.30 Lienhoa: the Lotus Delta** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.30/) · [guide](#lienhoa-the-lotus-delta-v030)) 2026-12-11. v0.30: Lienhoa, a Vietnam-inspired lantern town in a river delta, with a floating market.
 
 **v0.29.4 The Enhanced MarkBook** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.29.4/) · [guide](#the-enhanced-markbook-v0294)) 2026-12-11. v0.29.4: The Enhanced MarkBook with portraits, gallery and .markbook backup.
@@ -378,7 +380,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.30) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.30.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.30.1** Fourteen New Crest Symbols | 2026-12-11 | Crest symbols: 14 new (80 total), with sea and delta themes. | [Play](https://sukonik.github.io/codemark/versions/v0.30.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.30.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.30** Lienhoa: the Lotus Delta | 2026-12-11 | Lienhoa (Vietnam-inspired town): canals, lotus pagoda, floating market, ferry from Hithi Cay. | [Play](https://sukonik.github.io/codemark/versions/v0.30/) | [Phone](https://sukonik.github.io/codemark/versions/v0.30/m/) | [source](https://github.com/Sukonik/codemark/commit/746dabd) |
 | **v0.29.4** The Enhanced MarkBook | 2026-12-11 | Enhanced MarkBook: portraits, gallery, notes, .markbook backup. | [Play](https://sukonik.github.io/codemark/versions/v0.29.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.29.4/m/) | [source](https://github.com/Sukonik/codemark/commit/02ec119) |
 | **v0.29.3** Royal Style and MarkBook Stories | 2026-12-11 | Royal Style switch, unified character record, MarkBook Knowledge tab. | [Play](https://sukonik.github.io/codemark/versions/v0.29.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.29.3/m/) | [source](https://github.com/Sukonik/codemark/commit/18e3a77) |
@@ -1141,6 +1144,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Fourteen New Crest Symbols (v0.30.1)
+
+In the house creator, open Symbols and pick a category (Nature has lotus, palm, shell and bamboo). Notes: docs/plans/v0.30.1-crest-symbols.md.
 
 ## Lienhoa: the Lotus Delta (v0.30)
 
@@ -2035,7 +2042,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.30). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.30.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

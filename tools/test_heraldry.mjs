@@ -10,7 +10,7 @@ const D = G.D, W = D.world, S = G.S;
 // map: the lane is water from the inlet down to the Gate Pier, and both launches are water tiles
 import { crestSVG, ICONS, SHAPES, FIELDS } from '../js/crest.js';
 const C = D.crest;
-assert.ok(C.shapes.length >= 12 && C.divisions.length >= 17 && C.tinctures.length >= 28 && C.charges.length >= 60, 'library sizes');
+assert.ok(C.shapes.length >= 12 && C.divisions.length >= 17 && C.tinctures.length >= 28 && C.charges.length === 80, 'library sizes (80 symbols since v0.30.1)');
 // every original option and id survives, in its old place
 assert.deepEqual(C.shapes.slice(0, 4), ['heater', 'round', 'kite', 'banner']);
 assert.deepEqual(C.divisions.slice(0, 5), ['plain', 'per-pale', 'per-fess', 'per-bend', 'quarterly']);
@@ -49,7 +49,7 @@ console.log('heraldry tests passed');
 {
   const { NEW_ICONS } = await import('../js/crest_icons.js');
   const ids = Object.keys(NEW_ICONS);
-  assert.equal(ids.length, 45, 'forty-five redrawn symbols');
+  assert.equal(ids.length, 59, 'fifty-nine redrawn symbols (45 in v0.28.3, 14 in v0.30.1)');
   for (const id of ids) { assert.ok(ICONS[id] === NEW_ICONS[id], id + ' uses the redrawn art'); assert.ok(!/NaN|undefined/.test(NEW_ICONS[id]), id + ' has clean numbers'); }
   console.log('redrawn symbols ok');
 }

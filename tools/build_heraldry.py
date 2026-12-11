@@ -18,25 +18,26 @@ c["tinctures"] = [T("gules", "Crimson", "#b3262d", "heraldic"), T("azure", "Blue
   T("umber", "Umber", "#6a4a2e", "earth"), T("olive", "Olive", "#6a7a2e", "earth"), T("moss", "Moss", "#9ab050", "earth"), T("slate", "Slate", "#4a5560", "earth"),
   T("sand", "Sand", "#d8c08a", "earth"), T("sky", "Sky", "#9cc4e8", "pastel"), T("mint", "Mint", "#9ee0c0", "pastel"), T("lavender", "Lavender", "#c8b0e8", "pastel"),
   T("blush", "Blush", "#f0b8c0", "pastel"), T("butter", "Butter", "#f0e0a0", "pastel")]
-CAT = {"Animals": ["lion", "wolf", "eagle", "stag", "bear", "fox", "raven", "dragon", "horse", "owl"],
-  "Nature": ["tree", "leaf", "rose", "mountain", "wave", "feather", "flower", "wheat"],
+CAT = {"Animals": ["lion", "wolf", "eagle", "stag", "bear", "fox", "raven", "dragon", "horse", "owl", "dolphin", "turtle", "heron", "serpent"],
+  "Nature": ["tree", "leaf", "rose", "mountain", "wave", "feather", "flower", "wheat", "lotus", "palm", "shell", "bamboo"],
   "Celestial": ["star", "sun", "crescent", "moonstar", "comet", "spark"],
-  "Royal": ["crown", "castle", "tower", "chalice", "sceptre", "fleur"],
-  "Combat": ["hammer", "sword", "axe", "spear", "bow", "shield", "arrow", "dagger", "trident"],
+  "Royal": ["crown", "castle", "tower", "chalice", "sceptre", "fleur", "pagoda"],
+  "Combat": ["hammer", "sword", "axe", "spear", "bow", "shield", "arrow", "dagger", "trident", "mace"],
   "Magic": ["flame", "lightning", "rune", "eye", "crystal", "orb", "knot", "wand", "staff"],
-  "Commerce": ["key", "coin", "anvil", "scales", "barrel", "anchor", "tankard", "pick"],
-  "Knowledge": ["book", "compass", "quill", "scroll", "lantern"],
-  "Technology": ["circuit", "terminal", "chip", "glyph", "power"]}
+  "Commerce": ["key", "coin", "anvil", "scales", "barrel", "anchor", "tankard", "pick", "pearl", "boat"],
+  "Knowledge": ["book", "compass", "quill", "scroll", "lantern", "bell"],
+  "Technology": ["circuit", "terminal", "chip", "glyph", "power", "gear"]}
 EMOJI = {"hammer":"🔨","star":"⭐","wave":"🌊","tree":"🌲","flame":"🔥","key":"🔑","crown":"👑","eye":"👁️","lion":"🦁","wolf":"🐺","eagle":"🦅","stag":"🦌","bear":"🐻","fox":"🦊","raven":"🐦‍⬛","dragon":"🐉","horse":"🐴","owl":"🦉",
   "leaf":"🍃","rose":"🌹","mountain":"⛰️","feather":"🪶","flower":"🌸","wheat":"🌾","sun":"☀️","crescent":"🌙","moonstar":"☪️","comet":"☄️","spark":"✨","castle":"🏰","tower":"🗼","chalice":"🏆","sceptre":"🪄","fleur":"⚜️",
   "sword":"🗡️","axe":"🪓","spear":"🔱","bow":"🏹","shield":"🛡️","arrow":"➡️","dagger":"🔪","trident":"🔱","lightning":"⚡","rune":"ᚱ","crystal":"💎","orb":"🔮","knot":"🪢","wand":"🪄","staff":"🦯",
-  "coin":"🪙","anvil":"⚒️","scales":"⚖️","barrel":"🛢️","anchor":"⚓","tankard":"🍺","pick":"⛏️","book":"📖","compass":"🧭","quill":"🪶","scroll":"📜","lantern":"🏮","circuit":"🔌","terminal":"💻","chip":"🖥️","glyph":"🔣","power":"⏻"}
+  "coin":"🪙","anvil":"⚒️","scales":"⚖️","barrel":"🛢️","anchor":"⚓","tankard":"🍺","pick":"⛏️","book":"📖","compass":"🧭","quill":"🪶","scroll":"📜","lantern":"🏮","circuit":"🔌","terminal":"💻","chip":"🖥️","glyph":"🔣","power":"⏻","dolphin":"🐬","turtle":"🐢","heron":"🪿","serpent":"🐍","lotus":"🪷","palm":"🌴","shell":"🐚","bamboo":"🎍","pagoda":"🏯","mace":"🔨","pearl":"🦪","boat":"⛵","bell":"🔔","gear":"⚙️"}
+NEWER = ["dolphin", "turtle", "heron", "serpent", "lotus", "palm", "shell", "bamboo", "pagoda", "mace", "pearl", "boat", "bell", "gear"]   # v0.30.1
 NAME = {"moonstar": "Moon and Star", "fleur": "Fleur-de-lis", "wave": "Waves", "glyph": "Digital Rune", "chip": "Microchip", "power": "Power Symbol", "castle": "Castle", "sceptre": "Sceptre", "pick": "Pickaxe", "tankard": "Tankard"}
 old = {x["id"]: x for x in c["charges"]}
 ORIG = ["hammer", "star", "wave", "tree", "flame", "key", "crown", "eye"]
 cat_of = {i: k for k, v in CAT.items() for i in v}
 ids = ORIG + [i for v in CAT.values() for i in v if i not in ORIG]
-c["charges"] = [{"id": i, "name": old.get(i, {}).get("name") or NAME.get(i) or i.replace("-", " ").title(), "cat": cat_of[i], "emoji": EMOJI.get(i, ""), "tags": [cat_of[i].lower(), i], "introducedIn": "v0.1" if i in ORIG else "v0.28"} for i in ids]
+c["charges"] = [{"id": i, "name": old.get(i, {}).get("name") or NAME.get(i) or i.replace("-", " ").title(), "cat": cat_of[i], "emoji": EMOJI.get(i, ""), "tags": [cat_of[i].lower(), i], "introducedIn": "v0.1" if i in ORIG else ("v0.30.1" if i in NEWER else "v0.28")} for i in ids]
 c["categories"] = list(CAT)
 save("data/crest.json", c)
 A = load("data/archive.json")

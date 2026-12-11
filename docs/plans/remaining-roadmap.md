@@ -20,7 +20,7 @@ v0.28.3 to v0.28.5 (symbols, Sea 2 UI, island mobs), v0.29 to v0.29.4 (Twelve Is
 | # | Release | Slice | Notes |
 |---|---|---|---|
 | 1 | v0.30 | **A Vietnam-inspired town** | Next town, on the Gate Isles side. Plan: [v0.30-vietnam-town.md](v0.30-vietnam-town.md) |
-| 2 | v0.30.x | The remaining 14 crest symbols (to reach 80) | Same `tools/build_icons.py` pipeline |
+| 2 | v0.30.1 | **BUILT:** the remaining 14 crest symbols (80 total) | [v0.30.1-crest-symbols.md](v0.30.1-crest-symbols.md) |
 | 3 | v0.31 to v0.33 | Link to Kingdom 5, Kingdom 5 first region (Indonesia inspired), diving and marine research, your own ship | Already in the roadmap |
 | 4 | later | Kingdom 6 (Philippines inspired), Kingdom 7 (Australia inspired, hidden) | EG-01 and EG-02 |
 | 5 | later | Hullamar and Newmara (Gate Isles, deferred) | |
