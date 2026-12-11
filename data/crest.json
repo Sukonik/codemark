@@ -402,6 +402,50 @@
    "introducedIn": "v0.28"
   },
   {
+   "id": "dolphin",
+   "name": "Dolphin",
+   "cat": "Animals",
+   "emoji": "🐬",
+   "tags": [
+    "animals",
+    "dolphin"
+   ],
+   "introducedIn": "v0.30.1"
+  },
+  {
+   "id": "turtle",
+   "name": "Turtle",
+   "cat": "Animals",
+   "emoji": "🐢",
+   "tags": [
+    "animals",
+    "turtle"
+   ],
+   "introducedIn": "v0.30.1"
+  },
+  {
+   "id": "heron",
+   "name": "Heron",
+   "cat": "Animals",
+   "emoji": "🪿",
+   "tags": [
+    "animals",
+    "heron"
+   ],
+   "introducedIn": "v0.30.1"
+  },
+  {
+   "id": "serpent",
+   "name": "Serpent",
+   "cat": "Animals",
+   "emoji": "🐍",
+   "tags": [
+    "animals",
+    "serpent"
+   ],
+   "introducedIn": "v0.30.1"
+  },
+  {
    "id": "leaf",
    "name": "Leaf",
    "cat": "Nature",
@@ -466,6 +510,50 @@
     "wheat"
    ],
    "introducedIn": "v0.28"
+  },
+  {
+   "id": "lotus",
+   "name": "Lotus",
+   "cat": "Nature",
+   "emoji": "🪷",
+   "tags": [
+    "nature",
+    "lotus"
+   ],
+   "introducedIn": "v0.30.1"
+  },
+  {
+   "id": "palm",
+   "name": "Palm",
+   "cat": "Nature",
+   "emoji": "🌴",
+   "tags": [
+    "nature",
+    "palm"
+   ],
+   "introducedIn": "v0.30.1"
+  },
+  {
+   "id": "shell",
+   "name": "Shell",
+   "cat": "Nature",
+   "emoji": "🐚",
+   "tags": [
+    "nature",
+    "shell"
+   ],
+   "introducedIn": "v0.30.1"
+  },
+  {
+   "id": "bamboo",
+   "name": "Bamboo",
+   "cat": "Nature",
+   "emoji": "🎍",
+   "tags": [
+    "nature",
+    "bamboo"
+   ],
+   "introducedIn": "v0.30.1"
   },
   {
    "id": "sun",
@@ -578,6 +666,17 @@
    "introducedIn": "v0.28"
   },
   {
+   "id": "pagoda",
+   "name": "Pagoda",
+   "cat": "Royal",
+   "emoji": "🏯",
+   "tags": [
+    "royal",
+    "pagoda"
+   ],
+   "introducedIn": "v0.30.1"
+  },
+  {
    "id": "sword",
    "name": "Sword",
    "cat": "Combat",
@@ -664,6 +763,17 @@
     "trident"
    ],
    "introducedIn": "v0.28"
+  },
+  {
+   "id": "mace",
+   "name": "Mace",
+   "cat": "Combat",
+   "emoji": "🔨",
+   "tags": [
+    "combat",
+    "mace"
+   ],
+   "introducedIn": "v0.30.1"
   },
   {
    "id": "lightning",
@@ -820,6 +930,28 @@
    "introducedIn": "v0.28"
   },
   {
+   "id": "pearl",
+   "name": "Pearl",
+   "cat": "Commerce",
+   "emoji": "🦪",
+   "tags": [
+    "commerce",
+    "pearl"
+   ],
+   "introducedIn": "v0.30.1"
+  },
+  {
+   "id": "boat",
+   "name": "Boat",
+   "cat": "Commerce",
+   "emoji": "⛵",
+   "tags": [
+    "commerce",
+    "boat"
+   ],
+   "introducedIn": "v0.30.1"
+  },
+  {
    "id": "book",
    "name": "Book",
    "cat": "Knowledge",
@@ -875,6 +1007,17 @@
    "introducedIn": "v0.28"
   },
   {
+   "id": "bell",
+   "name": "Bell",
+   "cat": "Knowledge",
+   "emoji": "🔔",
+   "tags": [
+    "knowledge",
+    "bell"
+   ],
+   "introducedIn": "v0.30.1"
+  },
+  {
    "id": "circuit",
    "name": "Circuit",
    "cat": "Technology",
@@ -928,6 +1071,17 @@
     "power"
    ],
    "introducedIn": "v0.28"
+  },
+  {
+   "id": "gear",
+   "name": "Gear",
+   "cat": "Technology",
+   "emoji": "⚙️",
+   "tags": [
+    "technology",
+    "gear"
+   ],
+   "introducedIn": "v0.30.1"
   }
  ],
  "deeds": [

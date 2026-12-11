@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.30.1",
+   "name": "Fourteen New Crest Symbols",
+   "date": "2026-12-11",
+   "commit": "ae4fa9e",
+   "summary": "The house symbol library grows from 66 to 80: dolphin, turtle, heron, serpent, lotus, palm, shell, bamboo, pagoda, mace, pearl, boat, bell and gear. All DRAFT art.",
+   "highlights": [
+    "14 new symbols across Animals, Nature, Royal, Combat, Commerce, Knowledge and Technology",
+    "80 symbols in total, each with a history line in the archive",
+    "Old crests and saves are untouched"
+   ],
+   "screenshots": [
+    "symbols-nature.jpg",
+    "new-icons.jpg",
+    "phone-symbols.jpg"
+   ]
+  },
+  {
    "version": "v0.30",
    "name": "Lienhoa: the Lotus Delta",
    "date": "2026-12-11",
