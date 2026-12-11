@@ -4,7 +4,7 @@
    "version": "v0.28.3.1",
    "name": "Found Your House 2.0, Responsive Pass",
    "date": "2026-12-11",
-   "commit": "pending",
+   "commit": "4ce3586",
    "summary": "Bigger previews on phones and tablets, comfortable tap targets, checked at seven screen widths.",
    "highlights": [
     "Checked at 320 to 1920 wide",
