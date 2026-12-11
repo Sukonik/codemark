@@ -60,3 +60,16 @@
 .fyh-sec h4{margin:0 0 4px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#c9a24a}
 .fyh-det{grid-column:1/-1}.fyh-det summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#c9a24a}
 .fyh-detbody{display:contents}
+
+/* v0.28.2: everything in line, nothing folds away */
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tiles .tile{flex:0 0 64px;width:64px;min-height:44px;padding:4px}
+.tiles .tile svg{height:44px}
+.tiles .tile span{font-size:.62rem;line-height:1.1}
+.swatches{gap:6px}
+.swatches button{width:32px;height:32px;min-width:32px}
+@media(pointer:coarse){.swatches button{width:40px;height:40px}}
+.charges button{position:relative}
+.charges .em{position:absolute;right:1px;bottom:0;font-size:.8rem;font-style:normal;line-height:1;pointer-events:none;filter:drop-shadow(0 0 2px #000)}
+.fyh-search{width:100%;min-height:44px;margin:6px 0}
+.fyh-exp{margin-top:10px}.fyh-exp summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#c9a24a}

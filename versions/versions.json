@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.28.2",
+   "name": "Found Your House 2.0, Inline and Exports",
+   "date": "2026-12-11",
+   "commit": "a17a02d",
+   "summary": "Everything in line, symbol category tags with emoji hints, and crest, description and profile exports.",
+   "highlights": [
+    "Shields, patterns and colours fully inline",
+    "Symbol tags: Classic first, then categories, plus search",
+    "Emoji hints on every symbol",
+    "Export crest SVG and PNG, description TXT, profile JSON"
+   ],
+   "screenshots": [
+    "creator-desktop.jpg",
+    "creator-tablet.jpg",
+    "creator-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.28.1",
    "name": "Found Your House 2.0, Polish",
    "date": "2026-12-11",

@@ -33,3 +33,14 @@ const r = G.heroRecipeFor(f.look, f.crest, 'N'); assert.equal(r.primary, '#2453a
 // one library, no release labels in the player-facing text
 assert.ok(!/classic|modern/i.test(fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8').split('id="creator"')[1].split('</section>')[0]));
 console.log('heraldry tests passed');
+
+// v0.28.2: emoji hints and exports
+{
+  const { houseText, houseJSON } = await import('../js/exportkit.js');
+  const C = JSON.parse(fs.readFileSync(new URL('../data/crest.json', import.meta.url)));
+  for (const c of C.charges) assert.ok(c.emoji, 'emoji hint for ' + c.id);
+  const o = { house: 'Saphir', hero: 'Nate', crest: { shape: 'heater', division: 'per-pale', c1: '#2453a6', c2: '#d9a933', charge: 'lion', marks: [] }, look: { gender: 'female', hairstyle: 'bob', headwear: 'none' } };
+  assert.match(houseText(C, o), /House Saphir[\s\S]*Symbol: Lion[\s\S]*Tags:/);
+  assert.equal(JSON.parse(houseJSON(C, o)).kind, 'codemark-house');
+  console.log('exports ok');
+}

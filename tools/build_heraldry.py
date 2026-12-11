@@ -27,12 +27,16 @@ CAT = {"Animals": ["lion", "wolf", "eagle", "stag", "bear", "fox", "raven", "dra
   "Commerce": ["key", "coin", "anvil", "scales", "barrel", "anchor", "tankard", "pick"],
   "Knowledge": ["book", "compass", "quill", "scroll", "lantern"],
   "Technology": ["circuit", "terminal", "chip", "glyph", "power"]}
+EMOJI = {"hammer":"🔨","star":"⭐","wave":"🌊","tree":"🌲","flame":"🔥","key":"🔑","crown":"👑","eye":"👁️","lion":"🦁","wolf":"🐺","eagle":"🦅","stag":"🦌","bear":"🐻","fox":"🦊","raven":"🐦‍⬛","dragon":"🐉","horse":"🐴","owl":"🦉",
+  "leaf":"🍃","rose":"🌹","mountain":"⛰️","feather":"🪶","flower":"🌸","wheat":"🌾","sun":"☀️","crescent":"🌙","moonstar":"☪️","comet":"☄️","spark":"✨","castle":"🏰","tower":"🗼","chalice":"🏆","sceptre":"🪄","fleur":"⚜️",
+  "sword":"🗡️","axe":"🪓","spear":"🔱","bow":"🏹","shield":"🛡️","arrow":"➡️","dagger":"🔪","trident":"🔱","lightning":"⚡","rune":"ᚱ","crystal":"💎","orb":"🔮","knot":"🪢","wand":"🪄","staff":"🦯",
+  "coin":"🪙","anvil":"⚒️","scales":"⚖️","barrel":"🛢️","anchor":"⚓","tankard":"🍺","pick":"⛏️","book":"📖","compass":"🧭","quill":"🪶","scroll":"📜","lantern":"🏮","circuit":"🔌","terminal":"💻","chip":"🖥️","glyph":"🔣","power":"⏻"}
 NAME = {"moonstar": "Moon and Star", "fleur": "Fleur-de-lis", "wave": "Waves", "glyph": "Digital Rune", "chip": "Microchip", "power": "Power Symbol", "castle": "Castle", "sceptre": "Sceptre", "pick": "Pickaxe", "tankard": "Tankard"}
 old = {x["id"]: x for x in c["charges"]}
 ORIG = ["hammer", "star", "wave", "tree", "flame", "key", "crown", "eye"]
 cat_of = {i: k for k, v in CAT.items() for i in v}
 ids = ORIG + [i for v in CAT.values() for i in v if i not in ORIG]
-c["charges"] = [{"id": i, "name": old.get(i, {}).get("name") or NAME.get(i) or i.replace("-", " ").title(), "cat": cat_of[i], "tags": [cat_of[i].lower(), i], "introducedIn": "v0.1" if i in ORIG else "v0.28"} for i in ids]
+c["charges"] = [{"id": i, "name": old.get(i, {}).get("name") or NAME.get(i) or i.replace("-", " ").title(), "cat": cat_of[i], "emoji": EMOJI.get(i, ""), "tags": [cat_of[i].lower(), i], "introducedIn": "v0.1" if i in ORIG else "v0.28"} for i in ids]
 c["categories"] = list(CAT)
 save("data/crest.json", c)
 A = load("data/archive.json")
