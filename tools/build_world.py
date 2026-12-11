@@ -1217,6 +1217,19 @@ for _id, _nm, _cx, _cy2, _rx, _ry, _k in TI:
 crect(380, 599, 384, 600, "=")                                   # Bodu Cay Pier (ferry from Maravel's east pier)
 crect(355, 599, 362, 600, "=")                                   # Maravel East Pier
 TI_CHESTS = [{"id": "ch_" + _id, "x": _cx + (5 if _id == "ti_faru" else 0), "y": _cy2} for (_id, _nm, _cx, _cy2, _rx, _ry, _k) in TI if _id not in ("ti_bodu", "ti_raa")]
+TI_NOTE_TEXT = {   # v0.29.2: the Diver's Logbook, ten loose pages left on the isles by Zahir the Counter (a PROPOSED character, DRAFT)
+    "ti_kuda": ["Page 1. Kuda Cay. 212 shells counted on the east beach before breakfast. Nobody asked me to count them. That is how you know it matters.", "I leave this page weighted with a conch so the wind cannot read it first."],
+    "ti_thila": ["Page 2. Thila Reef Cay. The water drops away here like a held breath. Dive in the morning, when the light comes down in ropes.", "A pearl lives in about one oyster in a thousand. I am not good at odds. I am good at mornings."],
+    "ti_faru": ["Page 3. Faru Ring. A circle of sand with a pool in the middle, and the pool is deeper than the sea around it. I dropped a line and ran out of line.", "Whatever is down there, it is polite about it."],
+    "ti_giri": ["Page 4. Giri Rock. Gulls own this place. I pay rent in crumbs. They accepted the first payment and raised the price.", "I hid something under the flat stone in the middle of the isle. Not treasure. A box of my best finds. You may need to look twice."],
+    "ti_hithi": ["Page 5. Hithi Cay. The quietest isle. I came here to think and found out I had nothing to think about, which was a relief.", "The tide leaves long ripples in the sand, like a page the sea is still writing."],
+    "ti_muli": ["Page 6. Muli Shoal. Too shallow for a boat and too deep for a nap. Dive from the north edge and mind the turtles. They have the right of way.", "Black pearls hide here, the kind that need a steady hand and a little experience."],
+    "ti_nolhi": ["Page 7. Nolhi Cay. Palms, a fallen dhoni mast and a note from a fisher I never met: 'Thank you for the fish.' I wrote back. I hope the sea delivers.", "My second box is under the mast. Look on the sheltered side."],
+    "ti_sandy": ["Page 8. Sandy Kuda. The smallest isle. It is mostly a sandbar with opinions. I stood on it at low tide and felt like a lighthouse with no light.", "Come at dusk. The whole lagoon turns the colour of the inside of a shell."],
+    "ti_velaa": ["Page 9. Velaa Spit. A finger of sand pointing at the lighthouse, as if to say: that one, ask that one. Hassan Didi has been keeping the lamp since before I was counting.", "He keeps my tea warm and does not ask where I have been."],
+    "ti_dhoni": ["Page 10. Dhoni Cay. Home. Ibrahim built my boat here and charged me in stories. I am good for the money, he says, but not for the stories.", "If you have read all ten pages, you have walked the whole lagoon. Take the pearl I left for whoever does. Tell Aishath that Zahir is well, and still counting."],
+}
+TI_NOTES = [{"id": "note_" + _id, "place": _id, "x": _cx + (-5 if _id == "ti_faru" else -2), "y": _cy2, "title": "A page of the Diver's Logbook", "lines": TI_NOTE_TEXT[_id]} for (_id, _nm, _cx, _cy2, _rx, _ry, _k) in TI if _id in TI_NOTE_TEXT]
 TI_BUILDINGS = [
     {"id": "ti_pearl_hut", "name": "The Pearl Diver's Hut", "kind": "shop", "look": "stilt", "x": 390, "y": 594, "w": 5, "h": 3, "roof": "#c8a050", "door": [392, 597],
      "keeper": "Aishath Naseem", "lines": ["A little hut on stilts with a drying rack of nets and a bowl of seawater in the doorway. Pearls the size of peas sit in the bowl, each one on a square of blue cloth.", "Aishath Naseem has dived this lagoon since she was nine. She will not tell you where the good oysters are, but she will tell you where they are not."]},
@@ -1343,6 +1356,7 @@ world = {
         *GLOOM_CHESTS,
         *TI_CHESTS,   # v0.29.2: one on each of the ten smaller isles
     ],
+    "notes": TI_NOTES,   # v0.29.2: readable logbook pages
     "caches": [   # romance quest search spots; each is far from doors, people, plots and chests (tools/test_spacing.mjs checks it)
         {"id": "cache_tova", "name": "Mine rubble", "x": 102, "y": 72},
         {"id": "cache_orrin", "name": "Old hillside site", "x": 72, "y": 71},

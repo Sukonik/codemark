@@ -80,5 +80,24 @@ grp = ch["people"].setdefault("The Twelve Isles (proposed)", [])
 for pid, name, role, home, age, k, x, y, lines, L in P:
     upsert(grp, {"name": name, "where": "The Twelve Isles", "who": f"{role}, age {age}, from {home}.", "unique": "Lives and works in the Twelve Isles.",
       "design": {"appearance": f"{L['hairstyle'].capitalize()} hair, {L['outfit']}, {L['prop']}.", "signature": L["prop"], "hook": f"From {home}."}, "setting": "The Twelve Isles", "kingdom": "The Twelve Isles", "design_status": "draft", "proposed": True}, key="name")
+upsert(grp, {"name": "Zahir the Counter", "where": "The Twelve Isles", "who": "Wandering shell counter and pearl diver, age 61. Only met through his logbook pages.", "unique": "Counts everything and writes it down.",
+  "design": {"appearance": "Weathered, barefoot, a satchel of shells.", "signature": "logbook", "hook": "Left ten pages across the isles."}, "setting": "The Twelve Isles", "kingdom": "The Twelve Isles", "design_status": "draft", "proposed": True}, key="name")
 save("docs/lore/characters.json", ch, 2)
+# ---------- v0.29.2 hidden purple boxes (no unique weapon: those are one per large region) ----------
+tj2 = load("data/treasure.json"); B = tj2["boxes"]
+HID = {   # id: (x, y, reward, rumor)  one hidden purple box on every small isle
+ "ti_kuda": (421, 585, {"gold": 60, "items": {"conch_shell": 2}}, "Behind the palms on Kuda Cay, a purple box holds the shells Zahir counted first."),
+ "ti_thila": (435, 573, {"gold": 80, "items": {"pearl": 1}}, "On Thila Reef Cay, up from the dive edge, Zahir left a box for divers who say thank you."),
+ "ti_faru": (453, 583, {"gold": 90, "items": {"sea_glass": 3}}, "On the far side of Faru Ring's pool, a purple box sits where the sand is the softest."),
+ "ti_giri": (465, 593, {"gold": 140, "items": {"black_pearl": 1}}, "Aishath says Zahir hid a box of his best finds on Giri Rock, under the flat stone in the middle of the isle."),
+ "ti_hithi": (473, 611, {"gold": 70, "items": {"pearl": 1, "conch_shell": 1}}, "Hithi Cay is quiet, so a purple box there is easy to miss. Look where the ripples end."),
+ "ti_muli": (461, 627, {"gold": 100, "items": {"pearl": 2}}, "Muli Shoal, south edge, where the turtles nap: Zahir tucked a box into the sand."),
+ "ti_nolhi": (425, 629, {"gold": 120, "items": {"pearl": 2, "sea_glass": 3}}, "Somewhere on Nolhi Cay, on the sheltered side of a fallen mast, a second box is said to sit waiting for someone who read the page."),
+ "ti_sandy": (411, 643, {"gold": 60, "items": {"sea_glass": 2}}, "Sandy Kuda is tiny, but a purple box is buried at the high-tide line."),
+ "ti_velaa": (435, 607, {"gold": 75, "items": {"conch_shell": 2, "sea_glass": 1}}, "Follow Velaa Spit to its tip and look back toward the lighthouse. A purple box is there."),
+ "ti_dhoni": (417, 613, {"gold": 110, "items": {"black_pearl": 1}}, "On Dhoni Cay, close to the boatyard, Ibrahim says there is a box he is not allowed to mention."),
+}
+for pid, (x, y, rw, rumor) in HID.items():
+    upsert(B, {"id": "sb_" + pid[3:], "place": pid, "x": x, "y": y, "reward": rw, "rumor": rumor})
+save("data/treasure.json", tj2)
 print("twelve isles: 4 items, 2 shops, 2 sea zones,", len(P), "people,", len(ISLES), "isles")

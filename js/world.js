@@ -140,6 +140,7 @@ export class WorldScene extends Phaser.Scene {
       this.solid[(b.y + this.oy) * this.cols + b.x] = 1;
       return { ...b, s: this.add.image(b.x * T + 16, b.y * T + 30, G.secretFound(b.id) ? 'secret_box_open' : 'secret_box').setOrigin(0.5, 1).setDepth(b.y * T + 30) };
     });
+    for (const n of G.notesList()) this.add.image(n.x * T + 16, n.y * T + 30, 'sign_island').setOrigin(0.5, 1).setDepth(n.y * T + 30);   // v0.29.2 logbook pages
     this.pulse = this.add.image(0, 0, 'glow').setTint(0xb37ae8).setBlendMode('ADD').setScale(0.5).setDepth(6002).setAlpha(0);
     // the Gloomwild (v0.11): mark shrines, the visible spore haze, and runtime states (poison is saved; howl, web and the spell timers are not)
     this.markShrines = (W.markShrines || []).map(m => {
@@ -910,6 +911,7 @@ export class WorldScene extends Phaser.Scene {
     if (!best) dungeonTargets(this, consider, dist);
     if (!best) for (const b of G.D.world.buildings) if (b.kind === 'base') consider({ kind: 'base', ref: b, label: 'Scout' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 56);
     if (!best) for (const b of [...G.D.world.buildings.filter(x => x.kind !== 'base'), ...this.plotDoors]) consider({ kind: 'door', ref: b, label: 'Enter' }, dist(b.door[0] * T + 16, b.door[1] * T + 12), 38);
+    if (!best) for (const n of G.notesList()) consider({ kind: 'note', ref: n, label: 'Read' }, dist(n.x * T + 16, n.y * T + 16), 44);
     if (!best) for (const d of G.D.land?.plots || []) consider({ kind: 'sign', ref: d, label: 'Read' }, dist((d.rect[0]) * T + 16, (d.rect[1] + d.rect[3]) * T + 8), 40);
     if (!best) consider({ kind: 'shrine', label: 'Touch' }, dist(this.shrine.x, this.shrine.y + T + 8), 56);
     if (!best) for (const m of this.markShrines) consider({ kind: 'markshrine', ref: m, label: S.magic.known.includes(m.spell) ? 'Touch' : 'Learn' }, dist(m.x * T + T, (m.y + 2) * T + 8), 64);
@@ -961,6 +963,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'shrine') return this.touchShrine();
     if (t.kind === 'markshrine') return this.touchMark(t.ref);
     if (t.kind === 'base') return this.scoutBase(t.ref.base);
+    if (t.kind === 'note') { const r = G.readNote(t.ref.id); if (!r) return; const L = r.note.lines; dialog([[r.note.title + ` (${r.count} of ${r.total})`, L[0]], ['', L.slice(1).join(' ')]]); if (r.reward) { toast(`Logbook finished! ${r.reward}`, 'gold big'); refreshHud(); } return; }
     if (t.kind === 'sign') { const L = G.plotSign(t.ref); return dialog([['Signpost', L[0]], ['', L.slice(1).join(' ')]]); }
     if (t.kind === 'oasis') { if (G.reachDrink()) { toast(G.S.inv.waterskin > 0 ? 'You fill your waterskin from the oasis.' : 'You drink your fill. A Waterskin would let you carry more.', 'good'); refreshHud(); } else toast('You are already full of water.'); return; }
     if (t.kind === 'water') return this.fish();
