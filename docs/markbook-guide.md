@@ -41,3 +41,8 @@ Each discovered look has curated appearance, clothing, props, setting and style 
 ![Current Mara dialogue](screenshots/v0.2/mara.jpg)
 
 Existing v0.2 gameplay, not a MarkBook screenshot.
+
+## v0.29.3 Royal Style and Knowledge (DRAFT)
+- **Royal Style:** Profile and System > Settings have a Royal Anime / Royal Papercraft switch (`S.prefs.royalStyle`, default papercraft). It only changes how portraits and cards look. `G.characterRecord(id)` is the one record both styles read.
+- **Knowledge tab:** MarkBook > Knowledge lists story entries from `data/markbook.json` (built by `tools/build_markbook.py`). They unlock from discoveries: the JumpDrive upgrade, meeting a scholar, an artist or an archivist, a chest, a guild, a companion and the Diver's Logbook. Each also gives a small illustration card. Saved in `S.markbook.lore`.
+- Plan for the next release: [docs/plans/v0.29.4-enhanced-markbook.md](plans/v0.29.4-enhanced-markbook.md).
