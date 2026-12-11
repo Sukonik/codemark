@@ -10,6 +10,7 @@
   <a href="https://github.com/Sukonik/RubyPlotLab">Lore (RubyPlotLab)</a> ·
   <a href="#development-guide"><b>Development Guide</b></a> ·
   <a href="docs/concept-gallery.md">Concept Gallery</a> ·
+  <a href="#house-creator-design-archive"><b>House Creator</b></a> ·
   <a href="#design--development-resource-library"><b>Design Resources</b></a> ·
   <a href="https://sukonik.github.io/codemark/sprite-studio/"><b>Sprite Studio</b></a> ·
   <a href="#markbook-characters-and-relationships-v03-proposal"><b>MarkBook</b></a> ·
@@ -33,6 +34,19 @@ that earns while you're out adventuring.
 
 This is the **single-player slice**, a browser game built to grow into a
 bigger RPG and later an online world.
+
+## House Creator Design Archive
+
+[**Unified v2.0 handoff for Cole**](docs/design/house-creator/v2.0/README.md) · [Full visual archive](docs/design/house-creator/README.md) · [Changelog](docs/design/house-creator/CHANGELOG.md)
+
+| v1.0 · historical creator | v2.0 · proposed unified creator |
+|---|---|
+| [![Earlier historical crest creator screenshot](docs/screenshots/v0.1/crest-creator.jpg)](docs/design/house-creator/v1.0/README.md) | [![Unified creator concept](docs/design/house-creator/v2.0/layout.svg)](docs/design/house-creator/v2.0/README.md) |
+| Original design family; v0.26.1 baseline (earlier v0.1 screenshot shown). | Expanded heraldry, shared character editor, live previews and exports. |
+
+[![One Character DNA, multiple renderers](docs/design/house-creator/v2.0/character-dna.svg)](docs/design/house-creator/v2.0/README.md#5-character-dna-primary-architecture-reference)
+
+One character definition powers Royal Anime (Profile and MarkBook), Royal Papercraft (in-game art) and future 3D. Creator design versions are separate from game releases. Every later creator revision must appear here with visuals, description and archive link. Concepts are not shipped screenshots.
 
 ## What's new in the latest build
 
