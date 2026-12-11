@@ -17,3 +17,6 @@ The 45 newer symbols redrawn as cleaner silhouettes (js/crest_icons.js, tools/bu
 
 ## v0.28.3.1
 Responsive pass: bigger previews on phones and tablets, 44px tap area on the top links, dead styles removed.
+
+## v0.28.3.2
+Emoji badges removed from the symbol buttons (kept in the tooltip).

@@ -1,0 +1,100 @@
+{
+ "_note": "v0.26.3 Yuhold housing II (DRAFT). Neighbors move in when you have `homes` finished homes in Yuhold (they set the flag, and the NPC appears). A neighbor leaves a small gift every 3 days. Furnishing sets are bought per finished home, one of each. The block party needs neighbors and comfort.",
+ "place": "yuhold",
+ "neighbors": [
+  {
+   "id": "mirela_costa",
+   "flag": "yhNeighbor1",
+   "homes": 1,
+   "gift": {
+    "glass_beads": 1
+   }
+  },
+  {
+   "id": "hakon_ellefsen",
+   "flag": "yhNeighbor2",
+   "homes": 2,
+   "gift": {
+    "stone": 1
+   }
+  },
+  {
+   "id": "soraya_mehr",
+   "flag": "yhNeighbor3",
+   "homes": 3,
+   "gift": {
+    "nails": 1
+   }
+  },
+  {
+   "id": "tomas_okoro",
+   "flag": "yhNeighbor4",
+   "homes": 4,
+   "gift": {
+    "stone": 1,
+    "plank": 1
+   }
+  }
+ ],
+ "sets": [
+  {
+   "id": "forge_hearth",
+   "name": "Forge Hearth Set",
+   "blurb": "A basalt hearth with a warm iron grate. Leaves a few nails on the mantel every morning.",
+   "price": 220,
+   "needs": {
+    "iron_bar": 2,
+    "stone": 4
+   },
+   "comfort": 2,
+   "gives": {
+    "nails": 1
+   }
+  },
+  {
+   "id": "basalt_comfort",
+   "name": "Basalt Comfort Set",
+   "blurb": "Heated stone benches, wool throws and a kettle that is always on. A warm honey tea waits each morning.",
+   "price": 180,
+   "needs": {
+    "wool": 3,
+    "plank": 4
+   },
+   "comfort": 2,
+   "gives": {
+    "honey_tea": 1
+   }
+  },
+  {
+   "id": "lantern_gallery",
+   "name": "Lantern Gallery Set",
+   "blurb": "Paper lanterns along every wall. No daily gift, but it makes a party feel like one.",
+   "price": 260,
+   "needs": {
+    "sun_lantern": 2,
+    "plank": 2
+   },
+   "comfort": 3,
+   "gives": {}
+  }
+ ],
+ "party": {
+  "name": "Block Party",
+  "cost": {
+   "gold": 80,
+   "bread": 4
+  },
+  "cooldownDays": 5,
+  "minNeighbors": 2,
+  "minComfort": 4,
+  "goldPerNeighbor": 30,
+  "goldPerComfort": 10,
+  "standing": {
+   "folk": 2
+  },
+  "lines": [
+   "Lanterns up, tables out. Mirela brought glass cups, Hakon brought the coals and Tomas brought a very long ladle.",
+   "The whole street comes. Somebody starts singing and somebody else knows the harmony. It is the best noise Yuhold has made all year."
+  ]
+ }
+}
