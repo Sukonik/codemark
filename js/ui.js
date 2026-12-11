@@ -79,21 +79,33 @@ export function showCreator(onDone) {
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const crest = { shape: 'heater', division: 'per-pale', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
   const look = { gender: 'male', hairstyle: '', hair: '', skin: '', body: '', headwear: '' };
-  let cat = 'All', q = '';
+  let moreOpen = false, q = '', cat = '';   // cat '' = classic row only; the rest sit behind the menu and the search
+  const more = {};         // which 'More ...' groups are open
+  const CLASSIC = { shape: 4, division: 5, c: 7 };
   const bind = (el, fn) => { $(el).onclick = e => { const b = e.target.closest('button'); if (b) fn(b.dataset.v); }; };
-  const swatch = (el, key) => {
-    let h = '', last = '';
-    for (const t of C.tinctures) { if (t.group !== last) { h += `${last ? '</span>' : ''}<span class="grp" title="${t.group}">`; last = t.group; } h += `<button type="button" data-v="${t.hex}" title="${t.name}" aria-label="${t.name}" style="background:${t.hex}" aria-pressed="${crest[key] === t.hex}"></button>`; }
-    $(el).innerHTML = h + '</span>'; bind(el, v => { crest[key] = v; render(); });
+  const dot = (t, key) => `<button type="button" data-v="${t.hex}" title="${t.name}" aria-label="${t.name}" style="background:${t.hex}" aria-pressed="${crest[key] === t.hex}"></button>`;
+  const split = (arr, n, one, key, noun) => {   // the classic few in line, the rest folded away until asked for (open if your pick is in it)
+    const rest = arr.slice(n), isOpen = more[key] ?? rest.some(x => one(x, true));
+    return arr.slice(0, n).map(x => one(x)).join('') + (rest.length ? `<details class="fyh-det" data-k="${key}"${isOpen ? ' open' : ''}><summary>More ${noun} (${rest.length})</summary><div class="fyh-detbody">${rest.map(x => one(x)).join('')}</div></details>` : '');
   };
+  const swatch = (el, key) => { $(el).innerHTML = split(C.tinctures, CLASSIC.c, (t, probe) => probe ? crest[key] === t.hex : dot(t, key), el, 'colours'); bind(el, v => { crest[key] = v; render(); }); };
   function drawChar() {
     const rec = G.heroRecipeFor(look, crest, $('fHero').value || 'Hero'), cv = $('charPreview'); if (!rec) return;
     try { const src = v6frame(rec, 'idle', 0), x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, cv.width, cv.height); } catch (e) { console.warn('preview failed', e); }
   }
+  const symBtn = c => `<button type="button" data-v="${c.id}" title="${c.name}" aria-label="${c.name}" aria-pressed="${crest.charge === c.id}">${icon(c.id)}</button>`;
   function drawSymbols() {
-    const list = C.charges.filter(c => (cat === 'All' || c.cat === cat) && (!q || (c.name + ' ' + c.tags.join(' ')).toLowerCase().includes(q)));
-    $('optCharge').innerHTML = list.map(c => `<button type="button" data-v="${c.id}" title="${c.name}" aria-label="${c.name}" aria-pressed="${crest.charge === c.id}">${icon(c.id)}</button>`).join('') || '<p class="fyh-label">No symbols match.</p>';
-    $('symCount').textContent = `${list.length} of ${C.charges.length} symbols`;
+    const classic = C.charges.slice(0, 8), wide = matchMedia('(min-width:1100px)').matches;   // bigger screens fill the row out with a few more
+    const row = wide ? [...classic, ...['lion', 'dragon', 'sun', 'castle'].map(id => C.charges.find(c => c.id === id)).filter(Boolean)] : classic;
+    const picked = C.charges.find(c => c.id === crest.charge);
+    $('optCharge').innerHTML = row.map(symBtn).join('') + (picked && !row.includes(picked) ? symBtn(picked) : '');
+    const open = moreOpen || !!q; $('optMore').hidden = !open; $('symMoreBtn').setAttribute('aria-expanded', open); $('symMoreBtn').textContent = open && !q ? 'Fewer icons' : 'More icons';
+    const hit = c => (!cat || c.cat === cat) && (!q || (c.name + ' ' + c.tags.join(' ') + ' ' + c.cat).toLowerCase().includes(q));
+    const chips = `<div class="chips" role="group" aria-label="Icon categories">${['All', ...C.categories].map(v => `<button type="button" data-cat="${v}" aria-pressed="${(cat || 'All') === v}">${v}</button>`).join('')}</div>`;
+    $('optMore').innerHTML = chips + C.categories.map(cn => { const l = C.charges.filter(c => c.cat === cn && hit(c)); return l.length ? `<section class="fyh-sec"><h4>${cn}</h4><div class="charges">${l.map(symBtn).join('')}</div></section>` : ''; }).join('') || '<p class="fyh-label">No icons match.</p>';
+    $('optMore').querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { cat = b.dataset.cat === 'All' ? '' : b.dataset.cat; drawSymbols(); });
+    $('optMore').querySelectorAll('.charges button').forEach(b => b.onclick = () => { crest.charge = b.dataset.v; render(); });
+    $('symCount').textContent = open ? `${C.charges.length} icons in ${C.categories.length} sections` : '';
   }
   function lookRows() {
     const g = look.gender, row = (k, label, vals, fmt) => `<p class="fyh-label">${label}</p><div class="chips" data-look="${k}">${vals.map(v => `<button type="button" data-v="${v}" aria-pressed="${(look[k] || '') === v}">${fmt(v)}</button>`).join('')}</div>`;
@@ -101,11 +113,11 @@ export function showCreator(onDone) {
     $('optLook').innerHTML = row('hairstyle', 'Hair style', ['', ...LD.hairstyles[g]], v => v || 'Default') + sw('hair', 'Hair colour', LD.hair) + sw('skin', 'Skin tone', LD.skin) + row('body', 'Build', ['', ...LD.bodies[g]], v => v || 'Default') + row('headwear', 'Headwear', LD.headwear, v => v);
   }
   function render() {
-    $('optShape').innerHTML = C.shapes.map(v => `<button type="button" class="tile" data-v="${v}" aria-pressed="${crest.shape === v}" title="${label(v)}">${miniShape(v, crest.c1)}<span>${label(v)}</span></button>`).join(''); bind('optShape', v => { crest.shape = v; render(); });
-    $('optDivision').innerHTML = C.divisions.map(v => `<button type="button" class="tile" data-v="${v}" aria-pressed="${crest.division === v}" title="${label(v)}">${miniField(v, crest.c1, crest.c2)}<span>${label(v)}</span></button>`).join(''); bind('optDivision', v => { crest.division = v; render(); });
+    const tile = (v, svg, key) => `<button type="button" class="tile" data-v="${v}" aria-pressed="${crest[key] === v}" title="${label(v)}">${svg}<span>${label(v)}</span></button>`;
+    $('optShape').innerHTML = split(C.shapes, CLASSIC.shape, (v, probe) => probe ? crest.shape === v : tile(v, miniShape(v, crest.c1), 'shape'), 'optShape', 'shapes'); bind('optShape', v => { crest.shape = v; render(); });
+    $('optDivision').innerHTML = split(C.divisions, CLASSIC.division, (v, probe) => probe ? crest.division === v : tile(v, miniField(v, crest.c1, crest.c2), 'division'), 'optDivision', 'patterns'); bind('optDivision', v => { crest.division = v; render(); });
     swatch('optC1', 'c1'); swatch('optC2', 'c2');
-    $('optCat').innerHTML = ['All', ...C.categories].map(v => `<button type="button" role="tab" data-v="${v}" aria-pressed="${cat === v}">${v}</button>`).join(''); bind('optCat', v => { cat = v; render(); });
-    drawSymbols(); bind('optCharge', v => { crest.charge = v; render(); });
+    drawSymbols(); bind('optCharge', v => { crest.charge = v; render(); }); 
     $('optGender').innerHTML = ['male', 'female'].map(v => `<button type="button" data-v="${v}" aria-pressed="${look.gender === v}">${v === 'male' ? 'Male' : 'Female'}</button>`).join('');
     lookRows();
     $('crestPreview').innerHTML = crestSVG(crest, { size: 240, title: 'Your crest' });
@@ -120,6 +132,8 @@ export function showCreator(onDone) {
   bind('optGender', v => { Object.assign(look, { gender: v, hairstyle: '', body: '', headwear: '' }); render(); });
   $('optLook').onclick = e => { const b = e.target.closest('button'), w = b && b.closest('[data-look]'); if (!b || !w) return; look[w.dataset.look] = b.dataset.v; lookRows(); drawChar(); };
   $('symSearch').oninput = e => { q = e.target.value.trim().toLowerCase(); drawSymbols(); };
+  $('symMoreBtn').onclick = () => { moreOpen = !moreOpen; if (!moreOpen) { q = ''; $('symSearch').value = ''; } drawSymbols(); };
+  $('creatorForm').addEventListener('toggle', e => { const d = e.target.closest?.('details[data-k]'); if (d) more[d.dataset.k] = d.open; }, true);
   $('fHouse').oninput = () => { $('crestHouse').textContent = `House ${$('fHouse').value.trim() || 'Nameless'}`; };
   $('fHero').oninput = () => drawChar();
   $('btnRandom').onclick = () => {   // never touches the names or the city

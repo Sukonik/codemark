@@ -1,0 +1,1851 @@
+{
+ "shapes": [
+  "heater",
+  "round",
+  "kite",
+  "banner",
+  "tower",
+  "teardrop",
+  "pavise",
+  "ornate",
+  "oval",
+  "diamond",
+  "scalloped",
+  "hexagonal"
+ ],
+ "divisions": [
+  "plain",
+  "per-pale",
+  "per-fess",
+  "per-bend",
+  "quarterly",
+  "per-bend-sinister",
+  "chevron",
+  "cross",
+  "saltire",
+  "chief",
+  "base",
+  "bordure",
+  "tierced",
+  "paly",
+  "barry",
+  "checkered",
+  "gyronny"
+ ],
+ "tinctures": [
+  {
+   "id": "gules",
+   "name": "Crimson",
+   "hex": "#b3262d",
+   "group": "heraldic"
+  },
+  {
+   "id": "azure",
+   "name": "Blue",
+   "hex": "#2453a6",
+   "group": "heraldic"
+  },
+  {
+   "id": "vert",
+   "name": "Green",
+   "hex": "#2e7d4a",
+   "group": "heraldic"
+  },
+  {
+   "id": "purpure",
+   "name": "Purple",
+   "hex": "#6b3b8f",
+   "group": "heraldic"
+  },
+  {
+   "id": "sable",
+   "name": "Black",
+   "hex": "#1d1d22",
+   "group": "heraldic"
+  },
+  {
+   "id": "or",
+   "name": "Gold",
+   "hex": "#d9a933",
+   "group": "heraldic"
+  },
+  {
+   "id": "argent",
+   "name": "Silver",
+   "hex": "#e9e7e1",
+   "group": "heraldic"
+  },
+  {
+   "id": "ruby",
+   "name": "Ruby",
+   "hex": "#8a1c3c",
+   "group": "jewel"
+  },
+  {
+   "id": "amber",
+   "name": "Amber",
+   "hex": "#e07a2a",
+   "group": "jewel"
+  },
+  {
+   "id": "emerald",
+   "name": "Emerald",
+   "hex": "#0f7a5a",
+   "group": "jewel"
+  },
+  {
+   "id": "teal",
+   "name": "Teal",
+   "hex": "#1f8a8c",
+   "group": "jewel"
+  },
+  {
+   "id": "sapphire",
+   "name": "Sapphire",
+   "hex": "#3a68c8",
+   "group": "jewel"
+  },
+  {
+   "id": "amethyst",
+   "name": "Amethyst",
+   "hex": "#a070d8",
+   "group": "jewel"
+  },
+  {
+   "id": "rosequartz",
+   "name": "Rose Quartz",
+   "hex": "#e888b0",
+   "group": "jewel"
+  },
+  {
+   "id": "bronze",
+   "name": "Bronze",
+   "hex": "#a8743a",
+   "group": "metal"
+  },
+  {
+   "id": "copper",
+   "name": "Copper",
+   "hex": "#b8602e",
+   "group": "metal"
+  },
+  {
+   "id": "steel",
+   "name": "Steel",
+   "hex": "#7a8694",
+   "group": "metal"
+  },
+  {
+   "id": "pewter",
+   "name": "Pewter",
+   "hex": "#9a9aa0",
+   "group": "metal"
+  },
+  {
+   "id": "umber",
+   "name": "Umber",
+   "hex": "#6a4a2e",
+   "group": "earth"
+  },
+  {
+   "id": "olive",
+   "name": "Olive",
+   "hex": "#6a7a2e",
+   "group": "earth"
+  },
+  {
+   "id": "moss",
+   "name": "Moss",
+   "hex": "#9ab050",
+   "group": "earth"
+  },
+  {
+   "id": "slate",
+   "name": "Slate",
+   "hex": "#4a5560",
+   "group": "earth"
+  },
+  {
+   "id": "sand",
+   "name": "Sand",
+   "hex": "#d8c08a",
+   "group": "earth"
+  },
+  {
+   "id": "sky",
+   "name": "Sky",
+   "hex": "#9cc4e8",
+   "group": "pastel"
+  },
+  {
+   "id": "mint",
+   "name": "Mint",
+   "hex": "#9ee0c0",
+   "group": "pastel"
+  },
+  {
+   "id": "lavender",
+   "name": "Lavender",
+   "hex": "#c8b0e8",
+   "group": "pastel"
+  },
+  {
+   "id": "blush",
+   "name": "Blush",
+   "hex": "#f0b8c0",
+   "group": "pastel"
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "hex": "#f0e0a0",
+   "group": "pastel"
+  }
+ ],
+ "charges": [
+  {
+   "id": "hammer",
+   "name": "Hammer",
+   "cat": "Combat",
+   "tags": [
+    "combat",
+    "hammer"
+   ],
+   "introducedIn": "v0.1"
+  },
+  {
+   "id": "star",
+   "name": "Star",
+   "cat": "Celestial",
+   "tags": [
+    "celestial",
+    "star"
+   ],
+   "introducedIn": "v0.1"
+  },
+  {
+   "id": "wave",
+   "name": "Wave",
+   "cat": "Nature",
+   "tags": [
+    "nature",
+    "wave"
+   ],
+   "introducedIn": "v0.1"
+  },
+  {
+   "id": "tree",
+   "name": "Tree",
+   "cat": "Nature",
+   "tags": [
+    "nature",
+    "tree"
+   ],
+   "introducedIn": "v0.1"
+  },
+  {
+   "id": "flame",
+   "name": "Flame",
+   "cat": "Magic",
+   "tags": [
+    "magic",
+    "flame"
+   ],
+   "introducedIn": "v0.1"
+  },
+  {
+   "id": "key",
+   "name": "Key",
+   "cat": "Commerce",
+   "tags": [
+    "commerce",
+    "key"
+   ],
+   "introducedIn": "v0.1"
+  },
+  {
+   "id": "crown",
+   "name": "Crown",
+   "cat": "Royal",
+   "tags": [
+    "royal",
+    "crown"
+   ],
+   "introducedIn": "v0.1"
+  },
+  {
+   "id": "eye",
+   "name": "Eye",
+   "cat": "Magic",
+   "tags": [
+    "magic",
+    "eye"
+   ],
+   "introducedIn": "v0.1"
+  },
+  {
+   "id": "lion",
+   "name": "Lion",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "lion"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "wolf",
+   "name": "Wolf",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "wolf"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "eagle",
+   "name": "Eagle",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "eagle"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "stag",
+   "name": "Stag",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "stag"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "bear",
+   "name": "Bear",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "bear"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "fox",
+   "name": "Fox",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "fox"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "raven",
+   "name": "Raven",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "raven"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "dragon",
+   "name": "Dragon",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "dragon"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "horse",
+   "name": "Horse",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "horse"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "owl",
+   "name": "Owl",
+   "cat": "Animals",
+   "tags": [
+    "animals",
+    "owl"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "leaf",
+   "name": "Leaf",
+   "cat": "Nature",
+   "tags": [
+    "nature",
+    "leaf"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "rose",
+   "name": "Rose",
+   "cat": "Nature",
+   "tags": [
+    "nature",
+    "rose"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "mountain",
+   "name": "Mountain",
+   "cat": "Nature",
+   "tags": [
+    "nature",
+    "mountain"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "feather",
+   "name": "Feather",
+   "cat": "Nature",
+   "tags": [
+    "nature",
+    "feather"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "flower",
+   "name": "Flower",
+   "cat": "Nature",
+   "tags": [
+    "nature",
+    "flower"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "wheat",
+   "name": "Wheat",
+   "cat": "Nature",
+   "tags": [
+    "nature",
+    "wheat"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "sun",
+   "name": "Sun",
+   "cat": "Celestial",
+   "tags": [
+    "celestial",
+    "sun"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "crescent",
+   "name": "Crescent",
+   "cat": "Celestial",
+   "tags": [
+    "celestial",
+    "crescent"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "moonstar",
+   "name": "Moon and Star",
+   "cat": "Celestial",
+   "tags": [
+    "celestial",
+    "moonstar"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "comet",
+   "name": "Comet",
+   "cat": "Celestial",
+   "tags": [
+    "celestial",
+    "comet"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "spark",
+   "name": "Spark",
+   "cat": "Celestial",
+   "tags": [
+    "celestial",
+    "spark"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "castle",
+   "name": "Castle",
+   "cat": "Royal",
+   "tags": [
+    "royal",
+    "castle"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "tower",
+   "name": "Tower",
+   "cat": "Royal",
+   "tags": [
+    "royal",
+    "tower"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "chalice",
+   "name": "Chalice",
+   "cat": "Royal",
+   "tags": [
+    "royal",
+    "chalice"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "sceptre",
+   "name": "Sceptre",
+   "cat": "Royal",
+   "tags": [
+    "royal",
+    "sceptre"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "fleur",
+   "name": "Fleur-de-lis",
+   "cat": "Royal",
+   "tags": [
+    "royal",
+    "fleur"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "sword",
+   "name": "Sword",
+   "cat": "Combat",
+   "tags": [
+    "combat",
+    "sword"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "axe",
+   "name": "Axe",
+   "cat": "Combat",
+   "tags": [
+    "combat",
+    "axe"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "spear",
+   "name": "Spear",
+   "cat": "Combat",
+   "tags": [
+    "combat",
+    "spear"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "bow",
+   "name": "Bow",
+   "cat": "Combat",
+   "tags": [
+    "combat",
+    "bow"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "shield",
+   "name": "Shield",
+   "cat": "Combat",
+   "tags": [
+    "combat",
+    "shield"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "arrow",
+   "name": "Arrow",
+   "cat": "Combat",
+   "tags": [
+    "combat",
+    "arrow"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "dagger",
+   "name": "Dagger",
+   "cat": "Combat",
+   "tags": [
+    "combat",
+    "dagger"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "trident",
+   "name": "Trident",
+   "cat": "Combat",
+   "tags": [
+    "combat",
+    "trident"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "lightning",
+   "name": "Lightning",
+   "cat": "Magic",
+   "tags": [
+    "magic",
+    "lightning"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "rune",
+   "name": "Rune",
+   "cat": "Magic",
+   "tags": [
+    "magic",
+    "rune"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "crystal",
+   "name": "Crystal",
+   "cat": "Magic",
+   "tags": [
+    "magic",
+    "crystal"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "orb",
+   "name": "Orb",
+   "cat": "Magic",
+   "tags": [
+    "magic",
+    "orb"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "knot",
+   "name": "Knot",
+   "cat": "Magic",
+   "tags": [
+    "magic",
+    "knot"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "wand",
+   "name": "Wand",
+   "cat": "Magic",
+   "tags": [
+    "magic",
+    "wand"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "staff",
+   "name": "Staff",
+   "cat": "Magic",
+   "tags": [
+    "magic",
+    "staff"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "coin",
+   "name": "Coin",
+   "cat": "Commerce",
+   "tags": [
+    "commerce",
+    "coin"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "anvil",
+   "name": "Anvil",
+   "cat": "Commerce",
+   "tags": [
+    "commerce",
+    "anvil"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "scales",
+   "name": "Scales",
+   "cat": "Commerce",
+   "tags": [
+    "commerce",
+    "scales"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "barrel",
+   "name": "Barrel",
+   "cat": "Commerce",
+   "tags": [
+    "commerce",
+    "barrel"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "anchor",
+   "name": "Anchor",
+   "cat": "Commerce",
+   "tags": [
+    "commerce",
+    "anchor"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "tankard",
+   "name": "Tankard",
+   "cat": "Commerce",
+   "tags": [
+    "commerce",
+    "tankard"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "pick",
+   "name": "Pickaxe",
+   "cat": "Commerce",
+   "tags": [
+    "commerce",
+    "pick"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "book",
+   "name": "Book",
+   "cat": "Knowledge",
+   "tags": [
+    "knowledge",
+    "book"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "compass",
+   "name": "Compass",
+   "cat": "Knowledge",
+   "tags": [
+    "knowledge",
+    "compass"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "quill",
+   "name": "Quill",
+   "cat": "Knowledge",
+   "tags": [
+    "knowledge",
+    "quill"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "scroll",
+   "name": "Scroll",
+   "cat": "Knowledge",
+   "tags": [
+    "knowledge",
+    "scroll"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "lantern",
+   "name": "Lantern",
+   "cat": "Knowledge",
+   "tags": [
+    "knowledge",
+    "lantern"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "circuit",
+   "name": "Circuit",
+   "cat": "Technology",
+   "tags": [
+    "technology",
+    "circuit"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "terminal",
+   "name": "Terminal",
+   "cat": "Technology",
+   "tags": [
+    "technology",
+    "terminal"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "chip",
+   "name": "Microchip",
+   "cat": "Technology",
+   "tags": [
+    "technology",
+    "chip"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "glyph",
+   "name": "Digital Rune",
+   "cat": "Technology",
+   "tags": [
+    "technology",
+    "glyph"
+   ],
+   "introducedIn": "v0.28"
+  },
+  {
+   "id": "power",
+   "name": "Power Symbol",
+   "cat": "Technology",
+   "tags": [
+    "technology",
+    "power"
+   ],
+   "introducedIn": "v0.28"
+  }
+ ],
+ "deeds": [
+  {
+   "id": "landholder",
+   "name": "Landholder",
+   "mark": "tower",
+   "when": {
+    "type": "owns",
+    "id": "brewery"
+   },
+   "text": "You hold land in Emberwell."
+  },
+  {
+   "id": "brewer",
+   "name": "Master of the Vat",
+   "mark": "tankard",
+   "when": {
+    "type": "sold",
+    "item": "ale",
+    "count": 10
+   },
+   "text": "Ten ales sold under your name."
+  },
+  {
+   "id": "woodsman",
+   "name": "Woodsman",
+   "mark": "axe",
+   "when": {
+    "type": "skill",
+    "skill": "woodcutting",
+    "level": 5
+   },
+   "text": "The forest knows your axe."
+  },
+  {
+   "id": "delver",
+   "name": "Delver",
+   "mark": "pick",
+   "when": {
+    "type": "skill",
+    "skill": "mining",
+    "level": 5
+   },
+   "text": "Copper answers your pick."
+  },
+  {
+   "id": "slayer",
+   "name": "Slime Bane",
+   "mark": "sword",
+   "when": {
+    "type": "kills",
+    "enemy": "slime",
+    "count": 10
+   },
+   "text": "Ten slimes fallen."
+  },
+  {
+   "id": "awakened",
+   "name": "Awakened Mark",
+   "mark": "spark",
+   "when": {
+    "type": "quest",
+    "id": "mark_remembers"
+   },
+   "text": "The world remembers your mark."
+  },
+  {
+   "id": "archive_friend",
+   "name": "Friend of the Archive",
+   "mark": "tower",
+   "when": {
+    "type": "standing",
+    "min": 20
+   },
+   "text": "House Ashcombe trusts your name in the Alder Archive."
+  },
+  {
+   "id": "knighted",
+   "name": "Knight of the Oath",
+   "mark": "tower",
+   "when": {
+    "type": "flag",
+    "id": "knighted"
+   },
+   "text": "King Aldric knighted your house in Kingsreach."
+  },
+  {
+   "id": "combat:gale",
+   "category": "combat",
+   "name": "Gale Guild Fighter",
+   "icon": "sword",
+   "description": "Join the Gale Guild in Kingsreach.",
+   "when": {
+    "type": "guild",
+    "id": "gale"
+   }
+  },
+  {
+   "id": "combat:monk",
+   "category": "combat",
+   "name": "Monk Guild Fighter",
+   "icon": "shield",
+   "description": "Join the Monk Guild in Kingsreach.",
+   "when": {
+    "type": "guild",
+    "id": "monk"
+   }
+  },
+  {
+   "id": "combat:gator",
+   "category": "combat",
+   "name": "Gator Guild Fighter",
+   "icon": "dagger",
+   "description": "Join the Gator Guild in Lyceria.",
+   "when": {
+    "type": "guild",
+    "id": "gator"
+   }
+  },
+  {
+   "id": "combat:titan",
+   "category": "combat",
+   "name": "Titan Guild Fighter",
+   "icon": "hammer",
+   "description": "Join the Titan Guild in Lyceria.",
+   "when": {
+    "type": "guild",
+    "id": "titan"
+   }
+  },
+  {
+   "id": "combat:tikkun",
+   "category": "combat",
+   "name": "Tikkun Guild Fighter",
+   "icon": "bow",
+   "description": "Join the Tikkun Guild in Voltgard.",
+   "when": {
+    "type": "guild",
+    "id": "tikkun"
+   }
+  },
+  {
+   "id": "combat:cobra",
+   "category": "combat",
+   "name": "Cobra Guild Fighter",
+   "icon": "sword",
+   "description": "Join the Cobra Guild in Yuhold.",
+   "when": {
+    "type": "guild",
+    "id": "cobra"
+   }
+  },
+  {
+   "id": "combat:moon",
+   "category": "combat",
+   "name": "Moon Guild Fighter",
+   "icon": "sword",
+   "description": "Join the Moon Guild in Yuhold.",
+   "when": {
+    "type": "guild",
+    "id": "moon"
+   }
+  },
+  {
+   "id": "reach:rider",
+   "name": "Dune Rider",
+   "icon": "horse",
+   "description": "Finish both Dune Riders' routes.",
+   "when": {
+    "type": "flag",
+    "id": "duneRider"
+   }
+  },
+  {
+   "id": "reach:exile",
+   "name": "The Exile's Friend",
+   "icon": "sword",
+   "description": "Carry Darius Kane's letter and finish his errand.",
+   "when": {
+    "type": "quest",
+    "id": "darius_exile"
+   }
+  },
+  {
+   "id": "reach:steward",
+   "name": "Oasis Steward",
+   "icon": "bottle",
+   "description": "Help Ama Owusu find the pond's old secret.",
+   "when": {
+    "type": "flag",
+    "id": "oasisSteward"
+   }
+  },
+  {
+   "id": "yuhold:gate",
+   "name": "Down the South Gate",
+   "icon": "hammer",
+   "description": "Pass Ragnar Holt and descend into Yuhold.",
+   "when": {
+    "type": "flag",
+    "id": "yuholdOpen"
+   }
+  },
+  {
+   "id": "yuhold:forge",
+   "name": "Friend of the Forge",
+   "icon": "hammer",
+   "description": "Help King Haldor Yun and his son forge twelve blades.",
+   "when": {
+    "type": "flag",
+    "id": "forgeFriend"
+   }
+  },
+  {
+   "id": "hammerdeep:gate",
+   "name": "Under the Mountain",
+   "icon": "hammer",
+   "description": "Pass the Deep Gate into Hammerdeep.",
+   "when": {
+    "type": "flag",
+    "id": "hammerdeepOpen"
+   }
+  },
+  {
+   "id": "hammerdeep:friend",
+   "name": "Friend of the Deep",
+   "icon": "hammer",
+   "description": "Help Ketta Deepstone and Pavel Deepwell.",
+   "when": {
+    "type": "flag",
+    "id": "pavelFriend"
+   }
+  },
+  {
+   "id": "combat:sandglass",
+   "category": "combat",
+   "name": "Sandglass Guild Fighter",
+   "icon": "sword",
+   "description": "Join the Sandglass Guild in the Barren Reach.",
+   "when": {
+    "type": "guild",
+    "id": "sandglass"
+   }
+  },
+  {
+   "id": "combat:thunderanvil",
+   "category": "combat",
+   "name": "Thunder Anvil Fighter",
+   "icon": "hammer",
+   "description": "Join the Thunder Anvil in Hammerdeep.",
+   "when": {
+    "type": "guild",
+    "id": "thunderanvil"
+   }
+  },
+  {
+   "id": "crowns:restored",
+   "category": "royal",
+   "name": "The Three Crowns Restored",
+   "icon": "crown",
+   "description": "Complete the royal rescue campaign and collect King Haldor's rewards. No recruitment needed.",
+   "when": {
+    "type": "flag",
+    "id": "crownsPaid"
+   }
+  },
+  {
+   "id": "crowns:demon",
+   "category": "royal",
+   "name": "Three Crowns and a Demon",
+   "icon": "crown",
+   "description": "Have Peri, Tauri, Elin and Zevi in your active party at the same time.",
+   "when": {
+    "type": "party",
+    "ids": [
+     "peri_velshara",
+     "tauri_silverbough",
+     "elin_dawnflare",
+     "zevi_aetherveil"
+    ]
+   }
+  },
+  {
+   "id": "depths:vault",
+   "name": "Heart of the Vault",
+   "icon": "hammer",
+   "description": "Defeat the Geode Colossus in the Gem Vault.",
+   "when": {
+    "type": "flag",
+    "id": "vaultCleared"
+   }
+  },
+  {
+   "id": "depths:cutter",
+   "name": "A Steady Hand",
+   "icon": "hammer",
+   "description": "Reach gem cutting level 5.",
+   "when": {
+    "type": "skill",
+    "skill": "gemcutting",
+    "level": 5
+   }
+  },
+  {
+   "id": "depths:lake",
+   "name": "Moon on the Water",
+   "icon": "hammer",
+   "description": "Land a moonscale carp for Rolf Emberstone.",
+   "when": {
+    "type": "flag",
+    "id": "rolfFriend"
+   }
+  },
+  {
+   "id": "property:furnished",
+   "category": "property",
+   "name": "Home Comforts",
+   "icon": "pick",
+   "description": "Furnish a finished home in Yuhold with a set.",
+   "when": {
+    "type": "furnished",
+    "count": 1
+   }
+  },
+  {
+   "id": "property:good_neighbor",
+   "category": "property",
+   "name": "Good Neighbor",
+   "icon": "crown",
+   "description": "Host a block party for your Yuhold neighbors.",
+   "when": {
+    "type": "parties",
+    "count": 1
+   }
+  },
+  {
+   "id": "combat:ironhewn",
+   "category": "combat",
+   "name": "Ironhewn Fighter",
+   "icon": "sword",
+   "description": "Join the Ironhewn in Yuhold.",
+   "when": {
+    "type": "guild",
+    "id": "ironhewn"
+   }
+  },
+  {
+   "id": "combat:robot_guild",
+   "category": "combat",
+   "name": "Gantry Pilot",
+   "icon": "hammer",
+   "description": "Join the Robot Guild at the Gantry in Maravel.",
+   "when": {
+    "type": "guild",
+    "id": "robot_guild"
+   }
+  }
+ ],
+ "box": {
+  "name": "Crest Box",
+  "categories": [
+   {
+    "id": "skill",
+    "name": "Skill Crests",
+    "description": "Recognition of skill and professional mastery."
+   },
+   {
+    "id": "royal",
+    "name": "Royal Crests",
+    "description": "Honors conferred by a royal court."
+   },
+   {
+    "id": "guild",
+    "name": "Guild Crests",
+    "description": "Trade guild membership and distinction."
+   },
+   {
+    "id": "noble",
+    "name": "Noble Crests",
+    "description": "Recognition from nobles or independent titleholders."
+   },
+   {
+    "id": "combat",
+    "name": "Combat Crests",
+    "description": "Combat accomplishments and future weapon guild mastery."
+   },
+   {
+    "id": "mage",
+    "name": "Mage Crests",
+    "description": "Recognition of magical study and future spell mastery."
+   },
+   {
+    "id": "property",
+    "name": "Property Crests",
+    "description": "Land, stewardship and business achievements."
+   },
+   {
+    "id": "story",
+    "name": "Story Crests",
+    "description": "Story milestones and discoveries."
+   },
+   {
+    "id": "legacy",
+    "name": "Legacy Crests",
+    "description": "Unmatched historic marks retained from older saves."
+   }
+  ],
+  "awards": [
+   {
+    "id": "deed:landholder",
+    "category": "property",
+    "name": "Landholder",
+    "icon": "tower",
+    "description": "You hold land in Emberwell.",
+    "deed": "landholder"
+   },
+   {
+    "id": "deed:brewer",
+    "category": "skill",
+    "name": "Master of the Vat",
+    "icon": "tankard",
+    "description": "Ten ales sold under your name.",
+    "deed": "brewer"
+   },
+   {
+    "id": "deed:woodsman",
+    "category": "skill",
+    "name": "Woodsman",
+    "icon": "axe",
+    "description": "The forest knows your axe.",
+    "deed": "woodsman"
+   },
+   {
+    "id": "deed:delver",
+    "category": "skill",
+    "name": "Delver",
+    "icon": "pick",
+    "description": "Copper answers your pick.",
+    "deed": "delver"
+   },
+   {
+    "id": "deed:slayer",
+    "category": "combat",
+    "name": "Slime Bane",
+    "icon": "sword",
+    "description": "Ten slimes fallen.",
+    "deed": "slayer"
+   },
+   {
+    "id": "deed:awakened",
+    "category": "story",
+    "name": "Awakened Mark",
+    "icon": "spark",
+    "description": "The world remembers your mark.",
+    "deed": "awakened"
+   },
+   {
+    "id": "skill:melee-5",
+    "category": "skill",
+    "name": "Melee Adept",
+    "icon": "sword",
+    "description": "Reach level 5 in melee.",
+    "when": {
+     "type": "skill",
+     "skill": "melee",
+     "level": 5
+    }
+   },
+   {
+    "id": "skill:farming-5",
+    "category": "skill",
+    "name": "Harvest Hand",
+    "icon": "tree",
+    "description": "Reach level 5 in farming.",
+    "when": {
+     "type": "skill",
+     "skill": "farming",
+     "level": 5
+    }
+   },
+   {
+    "id": "skill:brewing-5",
+    "category": "skill",
+    "name": "Brewing Adept",
+    "icon": "tankard",
+    "description": "Reach level 5 in brewing.",
+    "when": {
+     "type": "skill",
+     "skill": "brewing",
+     "level": 5
+    }
+   },
+   {
+    "id": "skill:commerce-5",
+    "category": "skill",
+    "name": "Market Adept",
+    "icon": "key",
+    "description": "Reach level 5 in commerce.",
+    "when": {
+     "type": "skill",
+     "skill": "commerce",
+     "level": 5
+    }
+   },
+   {
+    "id": "mage:flamewheel",
+    "category": "mage",
+    "name": "Flamewheel Initiate",
+    "icon": "flame",
+    "description": "Learn the Flamewheel of Emberwell from Georgy's page.",
+    "when": {
+     "type": "spell",
+     "id": "red.flamewheel"
+    }
+   },
+   {
+    "id": "guild:stonebound",
+    "category": "guild",
+    "name": "Stonebound Mason",
+    "icon": "tower",
+    "description": "Join the Stonebound in Cairn.",
+    "when": {
+     "type": "guild",
+     "id": "stonebound"
+    }
+   },
+   {
+    "id": "guild:wayfinders",
+    "category": "guild",
+    "name": "Wayfinder",
+    "icon": "eye",
+    "description": "Join the Wayfinders in Saltby.",
+    "when": {
+     "type": "guild",
+     "id": "wayfinders"
+    }
+   },
+   {
+    "id": "combat:redaxe",
+    "category": "combat",
+    "name": "Red Axe Initiate",
+    "icon": "axe",
+    "description": "Join the Red Axe in Cairn.",
+    "when": {
+     "type": "guild",
+     "id": "redaxe"
+    }
+   },
+   {
+    "id": "combat:twinfangs",
+    "category": "combat",
+    "name": "Twin Fangs Recruit",
+    "icon": "sword",
+    "description": "Join the Twin Fangs in Saltby.",
+    "when": {
+     "type": "guild",
+     "id": "twinfangs"
+    }
+   },
+   {
+    "id": "property:plot",
+    "category": "property",
+    "name": "Plot Owner",
+    "icon": "tower",
+    "description": "Buy your first plot of land.",
+    "when": {
+     "type": "plots",
+     "count": 1
+    }
+   },
+   {
+    "id": "property:builder",
+    "category": "property",
+    "name": "Builder",
+    "icon": "pick",
+    "description": "Finish your first building or restoration.",
+    "when": {
+     "type": "built"
+    }
+   },
+   {
+    "id": "noble:tolland",
+    "category": "noble",
+    "name": "Known to House Tolland",
+    "icon": "crown",
+    "description": "Meet Lord Gideon Tolland of Emberwell Vale.",
+    "when": {
+     "type": "met",
+     "npc": "gideon"
+    }
+   },
+   {
+    "id": "weapon:sword",
+    "category": "combat",
+    "name": "Swordhand",
+    "icon": "sword",
+    "description": "Twenty-five foes fallen to the sword.",
+    "when": {
+     "type": "weaponKills",
+     "family": "sword",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:greatsword",
+    "category": "combat",
+    "name": "Greatblade",
+    "icon": "greatsword",
+    "description": "Twenty-five foes fallen to the greatsword.",
+    "when": {
+     "type": "weaponKills",
+     "family": "greatsword",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:dual_blades",
+    "category": "combat",
+    "name": "Twin Blades",
+    "icon": "blades",
+    "description": "Twenty-five foes fallen to dual blades.",
+    "when": {
+     "type": "weaponKills",
+     "family": "dual_blades",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:bow",
+    "category": "combat",
+    "name": "Bowman",
+    "icon": "bow",
+    "description": "Twenty-five foes fallen to the bow.",
+    "when": {
+     "type": "weaponKills",
+     "family": "bow",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:staff",
+    "category": "combat",
+    "name": "Staffbearer",
+    "icon": "staff",
+    "description": "Twenty-five foes fallen to the staff.",
+    "when": {
+     "type": "weaponKills",
+     "family": "staff",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:wand",
+    "category": "combat",
+    "name": "Sparkcaller",
+    "icon": "wand",
+    "description": "Twenty-five foes fallen to the wand.",
+    "when": {
+     "type": "weaponKills",
+     "family": "wand",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:spear",
+    "category": "combat",
+    "name": "Spearhead",
+    "icon": "spear",
+    "description": "Twenty-five foes fallen to the spear.",
+    "when": {
+     "type": "weaponKills",
+     "family": "spear",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:shield",
+    "category": "combat",
+    "name": "Shieldwall",
+    "icon": "shield",
+    "description": "Twenty-five foes fallen to the shield.",
+    "when": {
+     "type": "weaponKills",
+     "family": "shield",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:axe",
+    "category": "combat",
+    "name": "Axebearer",
+    "icon": "axe",
+    "description": "Twenty-five foes fallen to the axe.",
+    "when": {
+     "type": "weaponKills",
+     "family": "axe",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:hammer",
+    "category": "combat",
+    "name": "Hammerfall",
+    "icon": "hammer",
+    "description": "Twenty-five foes fallen to the hammer.",
+    "when": {
+     "type": "weaponKills",
+     "family": "hammer",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:dagger",
+    "category": "combat",
+    "name": "Quiet Hand",
+    "icon": "dagger",
+    "description": "Twenty-five foes fallen to the dagger.",
+    "when": {
+     "type": "weaponKills",
+     "family": "dagger",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:trident",
+    "category": "combat",
+    "name": "Tidehand",
+    "icon": "trident",
+    "description": "Twenty-five foes fallen to the trident.",
+    "when": {
+     "type": "weaponKills",
+     "family": "trident",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:slingshot",
+    "category": "combat",
+    "name": "Stone Slinger",
+    "icon": "slingshot",
+    "description": "Twenty-five foes fallen to the slingshot.",
+    "when": {
+     "type": "weaponKills",
+     "family": "slingshot",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:throwing_axe",
+    "category": "combat",
+    "name": "Axe Thrower",
+    "icon": "thrownaxe",
+    "description": "Twenty-five foes fallen to the throwing axe.",
+    "when": {
+     "type": "weaponKills",
+     "family": "throwing_axe",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:katana",
+    "category": "combat",
+    "name": "Quick Draw",
+    "icon": "sword",
+    "description": "Twenty-five foes fallen to the katana.",
+    "when": {
+     "type": "weaponKills",
+     "family": "katana",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:yumi",
+    "category": "combat",
+    "name": "Long Archer",
+    "icon": "bow",
+    "description": "Twenty-five foes fallen to the Yumi bow.",
+    "when": {
+     "type": "weaponKills",
+     "family": "yumi",
+     "count": 25
+    }
+   },
+   {
+    "id": "weapon:ranger",
+    "category": "combat",
+    "name": "Ranger",
+    "icon": "bow",
+    "description": "Twenty-five foes each to the bow, the slingshot and the throwing axe.",
+    "when": {
+     "type": "weaponKills",
+     "families": [
+      "bow",
+      "slingshot",
+      "throwing_axe"
+     ],
+     "count": 25
+    }
+   },
+   {
+    "id": "spell:red.iceshot",
+    "category": "mage",
+    "name": "Frost Marked",
+    "icon": "star",
+    "description": "Learned Ice Shot at the Frost Mark Shrine.",
+    "when": {
+     "type": "spell",
+     "id": "red.iceshot"
+    }
+   },
+   {
+    "id": "spell:red.waterbarrier",
+    "category": "mage",
+    "name": "Tide Marked",
+    "icon": "star",
+    "description": "Learned Water Barrier at the Tide Mark Shrine.",
+    "when": {
+     "type": "spell",
+     "id": "red.waterbarrier"
+    }
+   },
+   {
+    "id": "spell:red.thunderclap",
+    "category": "mage",
+    "name": "Storm Marked",
+    "icon": "star",
+    "description": "Learned Thunder Clap at the Storm Mark Shrine.",
+    "when": {
+     "type": "spell",
+     "id": "red.thunderclap"
+    }
+   },
+   {
+    "id": "spell:red.steelclaw",
+    "category": "mage",
+    "name": "Steel Marked",
+    "icon": "star",
+    "description": "Learned Steel Claw at the Steel Mark Shrine.",
+    "when": {
+     "type": "spell",
+     "id": "red.steelclaw"
+    }
+   },
+   {
+    "id": "spell:all_marks",
+    "category": "mage",
+    "name": "Four Marks",
+    "icon": "star",
+    "description": "Learned all four Gloomwild spells.",
+    "when": {
+     "type": "allSpells",
+     "ids": [
+      "red.iceshot",
+      "red.waterbarrier",
+      "red.thunderclap",
+      "red.steelclaw"
+     ]
+    }
+   },
+   {
+    "id": "deed:knighted",
+    "category": "royal",
+    "name": "Knight of the Oath",
+    "icon": "tower",
+    "description": "Knighted by King Aldric Valcrest after the drill, the duel and the oath ward.",
+    "deed": "knighted"
+   },
+   {
+    "id": "combat:silveredge",
+    "category": "combat",
+    "name": "Silver Edge Student",
+    "icon": "sword",
+    "description": "Join the Silver Edge in Kingsreach.",
+    "when": {
+     "type": "guild",
+     "id": "silveredge"
+    }
+   },
+   {
+    "id": "combat:hawkline",
+    "category": "combat",
+    "name": "Hawkline Archer",
+    "icon": "bow",
+    "description": "Join the Hawkline in Lyceria.",
+    "when": {
+     "type": "guild",
+     "id": "hawkline"
+    }
+   },
+   {
+    "id": "combat:quietknives",
+    "category": "combat",
+    "name": "Quiet Knife",
+    "icon": "sword",
+    "description": "Join the Quiet Knives in Port Marisol.",
+    "when": {
+     "type": "guild",
+     "id": "quietknives"
+    }
+   },
+   {
+    "id": "guild:lantern_exchange",
+    "category": "guild",
+    "name": "Lantern Exchange Trader",
+    "icon": "tower",
+    "description": "Join the Lantern Exchange in Lyceria.",
+    "when": {
+     "type": "guild",
+     "id": "lantern_exchange"
+    }
+   },
+   {
+    "id": "guild:brewers_hall",
+    "category": "guild",
+    "name": "Brewers' Hall Member",
+    "icon": "tower",
+    "description": "Join the Brewers' Hall in Emberwell.",
+    "when": {
+     "type": "guild",
+     "id": "brewers_hall"
+    }
+   },
+   {
+    "id": "combat:longspear",
+    "category": "combat",
+    "name": "Long Spear Guard",
+    "icon": "spear",
+    "description": "Join the Long Spear in Lyceria.",
+    "when": {
+     "type": "guild",
+     "id": "longspear"
+    }
+   },
+   {
+    "id": "combat:sparkwands",
+    "category": "combat",
+    "name": "Spark Wand Duelist",
+    "icon": "wand",
+    "description": "Join the Spark Wands in Lyceria.",
+    "when": {
+     "type": "guild",
+     "id": "sparkwands"
+    }
+   },
+   {
+    "id": "guild:saffron_table",
+    "category": "guild",
+    "name": "Saffron Table Cook",
+    "icon": "tankard",
+    "description": "Join the Saffron Table in Lyceria.",
+    "when": {
+     "type": "guild",
+     "id": "saffron_table"
+    }
+   },
+   {
+    "id": "deed:crowns:restored",
+    "category": "royal",
+    "name": "Crest of the Three Crowns",
+    "icon": "crown",
+    "description": "A legendary royal crest for rescuing the three royal elven heirs and defeating Zevi.",
+    "deed": "crowns:restored",
+    "legendary": true
+   },
+   {
+    "id": "deed:crowns:demon",
+    "category": "royal",
+    "name": "Three Crowns and a Demon",
+    "icon": "crown",
+    "description": "All four companions travel with you at once.",
+    "deed": "crowns:demon"
+   }
+  ]
+ },
+ "categories": [
+  "Animals",
+  "Nature",
+  "Celestial",
+  "Royal",
+  "Combat",
+  "Magic",
+  "Commerce",
+  "Knowledge",
+  "Technology"
+ ]
+}

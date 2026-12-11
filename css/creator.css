@@ -10,7 +10,8 @@
 .fyh-head h2{font-size:clamp(30px,6vw,46px);color:var(--gold);letter-spacing:.04em;margin:4px 0;text-transform:uppercase}
 .fyh-sub{margin:0;color:var(--mute);font-style:italic}
 .fyh-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
-.fyh-previews{display:grid;gap:14px;position:sticky;top:0}
+.fyh-previews{display:grid;gap:14px}
+@media(min-width:821px) and (min-height:760px){.fyh-previews{position:sticky;top:0;align-self:start}}
 .fyh-panel,.fyh-form{background:#0e1511;border:1px solid #e8c15a55;border-radius:16px;padding:14px;box-shadow:inset 0 0 0 3px #0003}
 .fyh-panel{text-align:center}
 .fyh-panel h3{font-size:15px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
@@ -44,10 +45,18 @@
 .charges button[aria-pressed=true]{background:var(--gold);color:#1c140a;border-color:var(--gold)}
 @media(max-width:820px){
   .fyh-grid{grid-template-columns:1fr}
-  .fyh-previews{grid-template-columns:1fr 1fr;position:sticky;top:0;z-index:3;gap:8px;background:linear-gradient(#0b100c 78%,#0b100c00);padding:4px 0 8px}
+  .fyh-previews{grid-template-columns:1fr 1fr;gap:8px}
   .fyh-panel{padding:8px}.fyh-panel h3{font-size:12px;margin-bottom:4px}
   #crestPreview svg{width:84px}.fyh-house{font-size:13px}#charPreview{width:96px}
   .blazon{font-size:12px;margin:4px 0 0}
   .fyh-char{padding:2px}
   .row-btns .primary,.row-btns .ghost{flex:1}
 }
+
+.fyh-more{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.fyh-more .fyh-btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #c9a24a;background:#14201a;color:#f1e3bd;cursor:pointer}
+.fyh-more .fyh-search{flex:1 1 140px;min-width:0;min-height:44px}
+.fyh-sections{display:grid;gap:10px;max-height:340px;overflow:auto;padding-right:4px}
+.fyh-sec h4{margin:0 0 4px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#c9a24a}
+.fyh-det{grid-column:1/-1}.fyh-det summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#c9a24a}
+.fyh-detbody{display:contents}

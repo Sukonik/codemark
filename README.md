@@ -50,6 +50,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.28.1 Found Your House 2.0, Polish** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.28.1/) · [guide](#found-your-house-2-0-polish-v0281)) 2026-12-11. Found Your House polish (v0.28.1): classic icons first, a More icons button with labeled sections, and non-overlapping previews.
+
 **v0.28 Found Your House 2.0** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.28/) · [guide](#found-your-house-2-0-v028)) 2026-12-11. Found Your House 2.0 (v0.28): a unified house and character creator with a much bigger heraldry library.
 
 **v0.27.5 Deep Sea and Robot Guild Outfits** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.27.5/) · [guide](#deep-sea-and-robot-guild-outfits-v0275)) 2026-12-11. Deep Sea and Robot Guild Outfits (v0.27.5): six deep-water creatures, new guild outfits and six followers.
@@ -351,7 +353,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.28) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.28.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.28.1** Found Your House 2.0, Polish | 2026-12-11 | Creator polish: compact classic-first rows, More icons sections, no overlap. | [Play](https://sukonik.github.io/codemark/versions/v0.28.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.28.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.28** Found Your House 2.0 | 2026-12-11 | Unified heraldry library, new creator layout, starting character. | [Play](https://sukonik.github.io/codemark/versions/v0.28/) | [Phone](https://sukonik.github.io/codemark/versions/v0.28/m/) | [source](https://github.com/Sukonik/codemark/commit/d62b94b) |
 | **v0.27.5** Deep Sea and Robot Guild Outfits | 2026-12-11 | Deep-sea mobs, guild outfits, guild followers. | [Play](https://sukonik.github.io/codemark/versions/v0.27.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.27.5/m/) | [source](https://github.com/Sukonik/codemark/commit/ef9c568) |
 | **v0.27.4** The Gate Isles: Maravel | 2026-12-10 | Maravel town, housing lots, Robot Guild. | [Play](https://sukonik.github.io/codemark/versions/v0.27.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.27.4/m/) | [source](https://github.com/Sukonik/codemark/commit/0503062) |
@@ -1101,6 +1104,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Found Your House 2.0, Polish (v0.28.1)
+
+Start a new house. Notes: docs/design/house-creator/v0.28.1/README.md.
 
 ## Found Your House 2.0 (v0.28)
 
@@ -1943,7 +1950,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.28). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.28.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
