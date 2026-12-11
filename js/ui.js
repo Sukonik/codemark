@@ -98,7 +98,7 @@ export function showCreator(onDone) {
     const rec = G.heroRecipeFor(look, crest, $('fHero').value || 'Hero'), cv = $('charPreview'); if (!rec) return;
     try { const src = v6frame(rec, 'idle', 0), x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, cv.width, cv.height); } catch (e) { console.warn('preview failed', e); }
   }
-  const symBtn = c => `<button type="button" data-v="${c.id}" title="${c.emoji ? c.emoji + ' ' : ''}${c.name}" aria-label="${c.name}" aria-pressed="${crest.charge === c.id}">${icon(c.id)}<i class="em" aria-hidden="true">${c.emoji || ''}</i></button>`;
+  const symBtn = c => `<button type="button" data-v="${c.id}" title="${c.emoji ? c.emoji + ' ' : ''}${c.name}" aria-label="${c.name}" aria-pressed="${crest.charge === c.id}">${icon(c.id)}</button>`;
   function drawSymbols() {
     const tags = ['Classic', 'All', ...C.categories];
     $('optCat').innerHTML = tags.map(v => `<button type="button" data-v="${v}" aria-pressed="${cat === v}">${v}</button>`).join('');

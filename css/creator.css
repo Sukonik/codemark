@@ -64,7 +64,5 @@
 .swatches{gap:6px}
 .swatches button{width:32px;height:32px;min-width:32px}
 @media(pointer:coarse){.swatches button{width:40px;height:40px}}
-.charges button{position:relative}
-.charges .em{position:absolute;right:1px;bottom:0;font-size:.8rem;font-style:normal;line-height:1;pointer-events:none;filter:drop-shadow(0 0 2px #000)}
 .fyh-search{width:100%;min-height:44px;margin:6px 0}
 .fyh-exp{margin-top:10px}.fyh-exp summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#c9a24a}
