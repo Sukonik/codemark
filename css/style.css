@@ -453,6 +453,7 @@ details.plot-done{margin:6px 0;border:1px solid #ffffff1a;border-radius:10px;pad
 details.plot-done>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:8px}
 
 /* v0.28.4: sea chip */
+.hud-sea[hidden]{display:none}
 .hud-sea{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 12px;min-height:40px;border-radius:12px;background:#0d1a22cc;border:1px solid #6fb3d8;color:#e8f4fb;font-size:12px;pointer-events:none;width:max-content;max-width:min(260px,36vw);text-align:center}
 @media(max-width:480px){.hud-sea{max-width:118px;font-size:11px;padding:4px 6px}.hud-sea b{font-size:12px}}
 .hud-sea b{font-size:13px}
