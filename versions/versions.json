@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.29.4",
+   "name": "The Enhanced MarkBook",
+   "date": "2026-12-11",
+   "commit": "pending",
+   "summary": "Upload your own portraits, keep notes, browse a gallery and back everything up as a .markbook file. Stored in your browser, owned by you.",
+   "highlights": [
+    "Portraits for you and anyone you have met, saved in IndexedDB",
+    "Thumbnail, preview, standard and Royal HD variants, never upscaled",
+    "Gallery with paging, notes and a copyable description",
+    "Export and import .markbook (ZIP), optionally with your game save"
+   ],
+   "screenshots": [
+    "character-profile.jpg",
+    "gallery.jpg",
+    "backup.jpg",
+    "phone-profile.jpg"
+   ]
+  },
+  {
    "version": "v0.29.3",
    "name": "Royal Style and MarkBook Stories",
    "date": "2026-12-11",
