@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.28.1",
+   "name": "Found Your House 2.0, Polish",
+   "date": "2026-12-11",
+   "commit": "772dbb6",
+   "summary": "Classic icons first, a More icons button with labeled sections, and previews that never overlap the form.",
+   "highlights": [
+    "Classic shields, patterns, colours and symbols in line",
+    "More icons button with labeled sections, tags and search",
+    "Previews never overlap other elements",
+    "Responsive at desktop, tablet and phone"
+   ],
+   "screenshots": [
+    "creator-desktop.jpg",
+    "creator-tablet.jpg",
+    "creator-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.28",
    "name": "Found Your House 2.0",
    "date": "2026-12-11",

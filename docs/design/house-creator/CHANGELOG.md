@@ -5,3 +5,6 @@
 
 ## v0.28 (creator v2.0, slice 1)
 Unified heraldry library (12 shields, 17 fields, 28 colours, 66 symbols), new responsive layout, Male/Female starting character with look options, live in-game preview, version links. See [v0.28](v0.28/README.md).
+
+## v0.28.1
+Polish from feedback: classic icons first, More icons sections with tags and search, previews never overlap, responsive at 1280, 820 and 390.
