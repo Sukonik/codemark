@@ -56,9 +56,9 @@ if (matchMedia('(pointer: coarse)').matches && !/[?&]desktop\b/.test(location.se
           <p class="fyh-label">Second colour</p><div id="optC2" class="swatches"></div>
         </fieldset>
         <fieldset class="fyh-sec"><legend>05 · Symbols</legend>
-          <div id="optCharge" class="charges" aria-label="Classic symbols"></div>
-          <div class="fyh-more"><button type="button" id="symMoreBtn" class="fyh-btn" aria-expanded="false" aria-controls="optMore">More icons</button><input id="symSearch" class="fyh-search" type="search" placeholder="Search icons" aria-label="Search icons"></div>
-          <div id="optMore" class="fyh-sections" hidden></div>
+          <div id="optCat" class="chips" role="group" aria-label="Symbol categories"></div>
+          <input id="symSearch" class="fyh-search" type="search" placeholder="Search symbols" aria-label="Search symbols">
+          <div id="optCharge" class="charges"></div>
           <p id="symCount" class="fyh-label"></p>
         </fieldset>
         <fieldset class="fyh-sec"><legend>06 · Design your character</legend>
@@ -68,6 +68,7 @@ if (matchMedia('(pointer: coarse)').matches && !/[?&]desktop\b/.test(location.se
         </fieldset>
         <div class="row-btns">
           <button type="button" id="btnRandom" class="ghost">Surprise me</button>
+          <details class="fyh-exp"><summary>Export</summary><div class="chips" id="exportRow"><button type="button" data-x="svg">Crest SVG</button><button type="button" data-x="png">Crest PNG</button><button type="button" data-x="txt">Description</button><button type="button" data-x="json">Profile JSON</button></div></details>
           <button type="submit" class="primary">Enter Emberwell</button>
         </div>
       </form>

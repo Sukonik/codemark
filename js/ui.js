@@ -1,5 +1,6 @@
 // DOM interface: title, crest creator, HUD, dialog, and sheet panels.
 // The Phaser scene only draws the world; anything with text lives here.
+import { houseText, houseJSON } from './exportkit.js';
 import * as G from './state.js';
 import { crestSVG, ICONS, SHAPES, FIELDS } from './crest.js';
 import * as C from './controls.js';
@@ -71,6 +72,16 @@ function confirmInline(btn, msg) {
 const miniShape = (id, c1 = '#d8d2c0') => `<svg viewBox="0 0 100 120" aria-hidden="true"><path d="${SHAPES[id]}" fill="${c1}" stroke="#e8c15a" stroke-width="5"/></svg>`;
 const miniField = (id, c1, c2) => `<svg viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="120" fill="${c1}"/>${(FIELDS[id] || FIELDS.plain)(c2)}</svg>`;
 const label = id => id.replace(/-/g, ' ');
+function runExport(kind, o) {
+  const C = G.D.crest, base = `codemark-${String(o.house).toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+  if (kind === 'svg') return saveBlob(new Blob([crestSVG(o.crest, { size: 512, title: 'House ' + o.house })], { type: 'image/svg+xml' }), base + '-crest.svg');
+  if (kind === 'txt') return saveBlob(new Blob([houseText(C, o)], { type: 'text/plain' }), base + '-house.txt');
+  if (kind === 'json') return saveBlob(new Blob([houseJSON(C, o)], { type: 'application/json' }), base + '-profile.json');
+  const img = new Image(), url = URL.createObjectURL(new Blob([crestSVG(o.crest, { size: 512, title: 'House ' + o.house })], { type: 'image/svg+xml' }));
+  img.onload = () => { const cv = document.createElement('canvas'); cv.width = cv.height = 512; cv.getContext('2d').drawImage(img, 0, 0, 512, 512); URL.revokeObjectURL(url); cv.toBlob(b => saveBlob(b, base + '-crest.png')); };
+  img.src = url;
+}
+function saveBlob(b, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Saved ' + name, 'good'); }
 export function showCreator(onDone) {
   const C = G.D.crest, LD = G.lookData();
   $('title').hidden = true; $('creator').hidden = false;
@@ -79,33 +90,23 @@ export function showCreator(onDone) {
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const crest = { shape: 'heater', division: 'per-pale', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
   const look = { gender: 'male', hairstyle: '', hair: '', skin: '', body: '', headwear: '' };
-  let moreOpen = false, q = '', cat = '';   // cat '' = classic row only; the rest sit behind the menu and the search
-  const more = {};         // which 'More ...' groups are open
-  const CLASSIC = { shape: 4, division: 5, c: 7 };
+  let q = '', cat = 'Classic';   // Classic = the original eight, in line first; the other tags are the categories
   const bind = (el, fn) => { $(el).onclick = e => { const b = e.target.closest('button'); if (b) fn(b.dataset.v); }; };
-  const dot = (t, key) => `<button type="button" data-v="${t.hex}" title="${t.name}" aria-label="${t.name}" style="background:${t.hex}" aria-pressed="${crest[key] === t.hex}"></button>`;
-  const split = (arr, n, one, key, noun) => {   // the classic few in line, the rest folded away until asked for (open if your pick is in it)
-    const rest = arr.slice(n), isOpen = more[key] ?? rest.some(x => one(x, true));
-    return arr.slice(0, n).map(x => one(x)).join('') + (rest.length ? `<details class="fyh-det" data-k="${key}"${isOpen ? ' open' : ''}><summary>More ${noun} (${rest.length})</summary><div class="fyh-detbody">${rest.map(x => one(x)).join('')}</div></details>` : '');
-  };
-  const swatch = (el, key) => { $(el).innerHTML = split(C.tinctures, CLASSIC.c, (t, probe) => probe ? crest[key] === t.hex : dot(t, key), el, 'colours'); bind(el, v => { crest[key] = v; render(); }); };
+  const dot = t => `<button type="button" data-v="${t.hex}" title="${t.name}" aria-label="${t.name}" style="background:${t.hex}" aria-pressed="false"></button>`;
+  const swatch = (el, key) => { $(el).innerHTML = C.tinctures.map(t => dot(t).replace('aria-pressed="false"', `aria-pressed="${crest[key] === t.hex}"`)).join(''); bind(el, v => { crest[key] = v; render(); }); };
   function drawChar() {
     const rec = G.heroRecipeFor(look, crest, $('fHero').value || 'Hero'), cv = $('charPreview'); if (!rec) return;
     try { const src = v6frame(rec, 'idle', 0), x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, cv.width, cv.height); } catch (e) { console.warn('preview failed', e); }
   }
-  const symBtn = c => `<button type="button" data-v="${c.id}" title="${c.name}" aria-label="${c.name}" aria-pressed="${crest.charge === c.id}">${icon(c.id)}</button>`;
+  const symBtn = c => `<button type="button" data-v="${c.id}" title="${c.emoji ? c.emoji + ' ' : ''}${c.name}" aria-label="${c.name}" aria-pressed="${crest.charge === c.id}">${icon(c.id)}<i class="em" aria-hidden="true">${c.emoji || ''}</i></button>`;
   function drawSymbols() {
-    const classic = C.charges.slice(0, 8), wide = matchMedia('(min-width:1100px)').matches;   // bigger screens fill the row out with a few more
-    const row = wide ? [...classic, ...['lion', 'dragon', 'sun', 'castle'].map(id => C.charges.find(c => c.id === id)).filter(Boolean)] : classic;
-    const picked = C.charges.find(c => c.id === crest.charge);
-    $('optCharge').innerHTML = row.map(symBtn).join('') + (picked && !row.includes(picked) ? symBtn(picked) : '');
-    const open = moreOpen || !!q; $('optMore').hidden = !open; $('symMoreBtn').setAttribute('aria-expanded', open); $('symMoreBtn').textContent = open && !q ? 'Fewer icons' : 'More icons';
-    const hit = c => (!cat || c.cat === cat) && (!q || (c.name + ' ' + c.tags.join(' ') + ' ' + c.cat).toLowerCase().includes(q));
-    const chips = `<div class="chips" role="group" aria-label="Icon categories">${['All', ...C.categories].map(v => `<button type="button" data-cat="${v}" aria-pressed="${(cat || 'All') === v}">${v}</button>`).join('')}</div>`;
-    $('optMore').innerHTML = chips + C.categories.map(cn => { const l = C.charges.filter(c => c.cat === cn && hit(c)); return l.length ? `<section class="fyh-sec"><h4>${cn}</h4><div class="charges">${l.map(symBtn).join('')}</div></section>` : ''; }).join('') || '<p class="fyh-label">No icons match.</p>';
-    $('optMore').querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { cat = b.dataset.cat === 'All' ? '' : b.dataset.cat; drawSymbols(); });
-    $('optMore').querySelectorAll('.charges button').forEach(b => b.onclick = () => { crest.charge = b.dataset.v; render(); });
-    $('symCount').textContent = open ? `${C.charges.length} icons in ${C.categories.length} sections` : '';
+    const tags = ['Classic', 'All', ...C.categories];
+    $('optCat').innerHTML = tags.map(v => `<button type="button" data-v="${v}" aria-pressed="${cat === v}">${v}</button>`).join('');
+    const hit = c => (cat === 'All' || cat === 'Classic' ? true : c.cat === cat) && (!q || (c.name + ' ' + c.tags.join(' ') + ' ' + c.cat).toLowerCase().includes(q));
+    let list = (cat === 'Classic' && !q ? C.charges.slice(0, 8) : C.charges.filter(hit));
+    const picked = C.charges.find(c => c.id === crest.charge); if (picked && !list.includes(picked) && !q) list = [picked, ...list];
+    $('optCharge').innerHTML = list.map(symBtn).join('') || '<p class="fyh-label">No symbols match.</p>';
+    $('symCount').textContent = `${list.length} of ${C.charges.length} symbols`;
   }
   function lookRows() {
     const g = look.gender, row = (k, label, vals, fmt) => `<p class="fyh-label">${label}</p><div class="chips" data-look="${k}">${vals.map(v => `<button type="button" data-v="${v}" aria-pressed="${(look[k] || '') === v}">${fmt(v)}</button>`).join('')}</div>`;
@@ -114,10 +115,10 @@ export function showCreator(onDone) {
   }
   function render() {
     const tile = (v, svg, key) => `<button type="button" class="tile" data-v="${v}" aria-pressed="${crest[key] === v}" title="${label(v)}">${svg}<span>${label(v)}</span></button>`;
-    $('optShape').innerHTML = split(C.shapes, CLASSIC.shape, (v, probe) => probe ? crest.shape === v : tile(v, miniShape(v, crest.c1), 'shape'), 'optShape', 'shapes'); bind('optShape', v => { crest.shape = v; render(); });
-    $('optDivision').innerHTML = split(C.divisions, CLASSIC.division, (v, probe) => probe ? crest.division === v : tile(v, miniField(v, crest.c1, crest.c2), 'division'), 'optDivision', 'patterns'); bind('optDivision', v => { crest.division = v; render(); });
+    $('optShape').innerHTML = C.shapes.map(v => tile(v, miniShape(v, crest.c1), 'shape')).join(''); bind('optShape', v => { crest.shape = v; render(); });
+    $('optDivision').innerHTML = C.divisions.map(v => tile(v, miniField(v, crest.c1, crest.c2), 'division')).join(''); bind('optDivision', v => { crest.division = v; render(); });
     swatch('optC1', 'c1'); swatch('optC2', 'c2');
-    drawSymbols(); bind('optCharge', v => { crest.charge = v; render(); }); 
+    drawSymbols(); bind('optCharge', v => { crest.charge = v; render(); }); bind('optCat', v => { cat = v; drawSymbols(); });
     $('optGender').innerHTML = ['male', 'female'].map(v => `<button type="button" data-v="${v}" aria-pressed="${look.gender === v}">${v === 'male' ? 'Male' : 'Female'}</button>`).join('');
     lookRows();
     $('crestPreview').innerHTML = crestSVG(crest, { size: 240, title: 'Your crest' });
@@ -131,9 +132,8 @@ export function showCreator(onDone) {
   }
   bind('optGender', v => { Object.assign(look, { gender: v, hairstyle: '', body: '', headwear: '' }); render(); });
   $('optLook').onclick = e => { const b = e.target.closest('button'), w = b && b.closest('[data-look]'); if (!b || !w) return; look[w.dataset.look] = b.dataset.v; lookRows(); drawChar(); };
-  $('symSearch').oninput = e => { q = e.target.value.trim().toLowerCase(); drawSymbols(); };
-  $('symMoreBtn').onclick = () => { moreOpen = !moreOpen; if (!moreOpen) { q = ''; $('symSearch').value = ''; } drawSymbols(); };
-  $('creatorForm').addEventListener('toggle', e => { const d = e.target.closest?.('details[data-k]'); if (d) more[d.dataset.k] = d.open; }, true);
+  $('symSearch').oninput = e => { q = e.target.value.trim().toLowerCase(); if (q && cat === 'Classic') cat = 'All'; drawSymbols(); };
+  $('exportRow').onclick = e => { const b = e.target.closest('button'); if (b) runExport(b.dataset.v || b.dataset.x, { house: $('fHouse').value.trim() || 'Nameless', hero: $('fHero').value.trim() || 'Hero', crest, look }); };
   $('fHouse').oninput = () => { $('crestHouse').textContent = `House ${$('fHouse').value.trim() || 'Nameless'}`; };
   $('fHero').oninput = () => drawChar();
   $('btnRandom').onclick = () => {   // never touches the names or the city
@@ -525,6 +525,7 @@ function renderProfile() {
   const days = S.time.day, mins = Math.floor(S.stats.played / 60);
   return `<div class="crest-page">${crestSVG(S.crest, { size: 120 })}<div><h3>${esc(S.hero)}</h3><p>House ${esc(S.house)}</p></div></div>
     ${appearanceHtml()}
+    <h3 class="section">Export</h3><p>Take your house with you: the crest, a description and your profile.</p><div class="chips" id="profExport"><button data-x="svg">Crest SVG</button><button data-x="png">Crest PNG</button><button data-x="txt">Description</button><button data-x="json">Profile JSON</button></div>
     <h3 class="section">Earth origin</h3>
     <p>Where you lived before. Optional, can be made up, and gives no bonus.</p>
     <div class="btns"><input id="pCity" class="textin" maxlength="40" value="${esc(p.originCity)}" placeholder="Somewhere on Earth" autocomplete="off"><button class="ghost" id="pCitySave">Save</button></div>
@@ -537,6 +538,7 @@ function renderProfile() {
 }
 function bindProfile(body) {
   body.onclick = e => {
+    const ex = e.target.closest('#profExport button'); if (ex) return runExport(ex.dataset.x, { house: G.S.house, hero: G.S.hero, crest: G.S.crest, look: G.S.look });
     const lk = e.target.closest('[data-look]'); if (lk) { G.setLook(lk.dataset.look, lk.dataset.v); return renderSheet(); }
     if (!e.target.closest('#pCitySave')) return;
     G.setOriginCity($('pCity').value); toast('Profile updated', 'good'); renderSheet();
