@@ -25,6 +25,12 @@ G.discover('kingsreach'); assert.ok(WM.labels().some(l => /Kingdom 1: Aldermark/
 assert.ok(WM.labels().some(l => l.unknown), 'the lands beyond the chart are hinted');
 assert.ok(WM.exploredPct() > 0 && WM.exploredPct() <= 100);
 S.pos.x = 50 * 32; S.pos.y = -20 * 32; assert.ok(WM.revealAround(50, -20), 'the north (negative y) can be revealed'); // Teahaven side
-// an old save with places already found opens them on first sight
-G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] })); delete G.S.worldmap; G.S.discovered = ['yuhold']; const mig = G.migrate ? G.migrate(JSON.parse(JSON.stringify(G.S))) : null;
+// v0.35.1 regional charts: items, shops, and what reading one does
+assert.equal(wm.atlas.length, 7);
+for (const a of wm.atlas) { const it = G.item('map_' + a.id); assert.ok(it && it.use.map === a.id && !/—/.test(it.blurb + a.name), a.id); assert.ok(a.price > 0 && a.rect.length === 4); for (const sid of a.sold) assert.ok(D.biz.shops[sid]?.sells.some(x => x.give['map_' + a.id]), a.id + ' sold in ' + sid); }
+assert.ok(S.worldmap.charts.length === 0 && Array.isArray(S.worldmap.charts));
+const f0 = S.worldmap.fog.split('1').length - 1, a1 = WM.readChart('aldermark'); assert.ok(a1 && WM.chartHas('aldermark')); assert.ok(S.worldmap.fog.split('1').length - 1 > f0, 'a chart opens its area');
+assert.ok(WM.markers().some(m => m.id === 'lyceria' || m.id === 'kingsreach' || m.id === 'gateway') , 'charted places show');
+assert.ok(WM.markers().filter(m => m.charted).every(m => !G.S.discovered.includes(m.id)), 'charted means not yet found');
+assert.ok(!WM.readChart('nope'));
 console.log('World Map tests passed.');

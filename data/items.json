@@ -2010,6 +2010,97 @@
    "icon": "mug",
    "cat": "drink",
    "blurb": "Fermented palm sap in a bladder-flask. Sweet, strong and not to be mentioned to the harbor master."
+  },
+  {
+   "id": "map_north_reach",
+   "name": "Chart of the Northern Reach",
+   "value": 0,
+   "color": "#d8c9a0",
+   "icon": "pile",
+   "cat": "other",
+   "use": {
+    "map": "north_reach",
+    "label": "Unfold"
+   },
+   "blurb": "A folded chart. Emberwell, Saltby, Cairn, Teahaven, the Gloomwilds and the northern isles. Unfold it to open this part of your World Map and see which places are worth finding."
+  },
+  {
+   "id": "map_aldermark",
+   "name": "Chart of Aldermark",
+   "value": 0,
+   "color": "#d8c9a0",
+   "icon": "pile",
+   "cat": "other",
+   "use": {
+    "map": "aldermark",
+    "label": "Unfold"
+   },
+   "blurb": "A folded chart. The Gateway, Fort Dunmore, the Marches and Kingsreach. Unfold it to open this part of your World Map and see which places are worth finding."
+  },
+  {
+   "id": "map_lyceria",
+   "name": "Chart of Lyceria",
+   "value": 0,
+   "color": "#d8c9a0",
+   "icon": "pile",
+   "cat": "other",
+   "use": {
+    "map": "lyceria",
+    "label": "Unfold"
+   },
+   "blurb": "A folded chart. Applewick, the Orchard Road and Lyceria. Unfold it to open this part of your World Map and see which places are worth finding."
+  },
+  {
+   "id": "map_voltgard",
+   "name": "Chart of Voltgard and the Barren Reach",
+   "value": 0,
+   "color": "#d8c9a0",
+   "icon": "pile",
+   "cat": "other",
+   "use": {
+    "map": "voltgard",
+    "label": "Unfold"
+   },
+   "blurb": "A folded chart. The city of light and the dry land beside it. Unfold it to open this part of your World Map and see which places are worth finding."
+  },
+  {
+   "id": "map_yuhold",
+   "name": "Chart of Yuhold and Hammerdeep",
+   "value": 0,
+   "color": "#d8c9a0",
+   "icon": "pile",
+   "cat": "other",
+   "use": {
+    "map": "yuhold",
+    "label": "Unfold"
+   },
+   "blurb": "A folded chart. The forge city and the mountain halls beneath it. Unfold it to open this part of your World Map and see which places are worth finding."
+  },
+  {
+   "id": "map_tidegate",
+   "name": "Chart of the Tidegate and the Tide Isles",
+   "value": 0,
+   "color": "#d8c9a0",
+   "icon": "pile",
+   "cat": "other",
+   "use": {
+    "map": "tidegate",
+    "label": "Unfold"
+   },
+   "blurb": "A folded chart. Maravel, the Tide Isles, Lienhoa and the Tidegate. Unfold it to open this part of your World Map and see which places are worth finding."
+  },
+  {
+   "id": "map_tirtana",
+   "name": "Chart of Tirtana and the Coral Reef",
+   "value": 0,
+   "color": "#d8c9a0",
+   "icon": "pile",
+   "cat": "other",
+   "use": {
+    "map": "tirtana",
+    "label": "Unfold"
+   },
+   "blurb": "A folded chart. The spice harbor, the Coral Wilds and Coral Square. Unfold it to open this part of your World Map and see which places are worth finding."
   }
  ],
  "fishing": {

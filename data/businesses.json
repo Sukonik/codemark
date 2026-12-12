@@ -78,6 +78,14 @@
      "give": {
       "bread": 1
      }
+    },
+    {
+     "id": "sell_map_north_reach",
+     "name": "Chart of the Northern Reach",
+     "price": 40,
+     "give": {
+      "map_north_reach": 1
+     }
     }
    ]
   },
@@ -1296,6 +1304,14 @@
      "give": {
       "cider": 1
      }
+    },
+    {
+     "id": "sell_map_aldermark",
+     "name": "Chart of Aldermark",
+     "price": 80,
+     "give": {
+      "map_aldermark": 1
+     }
     }
    ]
   },
@@ -1652,6 +1668,14 @@
      "give": {
       "apple_tart": 1
      }
+    },
+    {
+     "id": "sell_map_lyceria",
+     "name": "Chart of Lyceria",
+     "price": 100,
+     "give": {
+      "map_lyceria": 1
+     }
     }
    ],
    "proposed": true
@@ -1867,6 +1891,14 @@
      "price": 12,
      "give": {
       "honey": 1
+     }
+    },
+    {
+     "id": "sell_map_voltgard",
+     "name": "Chart of Voltgard and the Barren Reach",
+     "price": 120,
+     "give": {
+      "map_voltgard": 1
      }
     }
    ]
@@ -2938,6 +2970,14 @@
      "give": {
       "ale": 1
      }
+    },
+    {
+     "id": "sell_map_yuhold",
+     "name": "Chart of Yuhold and Hammerdeep",
+     "price": 140,
+     "give": {
+      "map_yuhold": 1
+     }
     }
    ]
   },
@@ -3375,6 +3415,14 @@
      "price": 9,
      "give": {
       "sea_salt": 1
+     }
+    },
+    {
+     "id": "sell_map_tidegate",
+     "name": "Chart of the Tidegate and the Tide Isles",
+     "price": 160,
+     "give": {
+      "map_tidegate": 1
      }
     }
    ]
@@ -3822,6 +3870,14 @@
      "give": {
       "sea_salt": 1
      }
+    },
+    {
+     "id": "sell_map_tidegate",
+     "name": "Chart of the Tidegate and the Tide Isles",
+     "price": 160,
+     "give": {
+      "map_tidegate": 1
+     }
     }
    ]
   },
@@ -4044,6 +4100,14 @@
      "price": 20,
      "give": {
       "vanilla_pod": 1
+     }
+    },
+    {
+     "id": "sell_map_tirtana",
+     "name": "Chart of Tirtana and the Coral Reef",
+     "price": 180,
+     "give": {
+      "map_tirtana": 1
      }
     }
    ]
@@ -4334,6 +4398,14 @@
      "price": 28,
      "give": {
       "sea_silk": 1
+     }
+    },
+    {
+     "id": "sell_map_tirtana",
+     "name": "Chart of Tirtana and the Coral Reef",
+     "price": 180,
+     "give": {
+      "map_tirtana": 1
      }
     }
    ]
