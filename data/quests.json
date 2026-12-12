@@ -2388,6 +2388,76 @@
      "tirtanaWelcomed": true
     }
    }
+  },
+  {
+   "id": "reef_welcome",
+   "title": "Down to the Reef",
+   "giver": "pak_dimas",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "kingdom5Linked"
+    }
+   ],
+   "hint": "Pak Dimas on the Tirtana shore hands out a diver's set and a key. Dive in, and reach Coral Square through the Coral Gate.",
+   "done": [
+    [
+     "Pak Dimas",
+     "You are in! I knew the reef would like you. Remember: polite, patient, and do not hit the clams."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Talk to Pak Dimas by the Tirtana shore.",
+     "dialog": [
+      [
+       "Pak Dimas",
+       "A whole town under the waves, and it is the friendliest one I know. Do not hit anything first and everything is polite."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Pak Dimas for a diver's set and a reef key, then dive from the east pier.",
+     "wait": {
+      "flag": "reefKitGiven"
+     },
+     "mapTargets": [
+      {
+       "npc": "pak_dimas"
+      }
+     ],
+     "again": [
+      [
+       "Pak Dimas",
+       "Talk to me properly and I will hand over a set and a key. Then take the pier to the east, stand at the end and press Dive."
+      ]
+     ]
+    },
+    {
+     "text": "Show the key to Sitti Aminah at the Coral Gate.",
+     "wait": {
+      "flag": "coralSquareOpen"
+     },
+     "mapTargets": [
+      {
+       "npc": "sitti_aminah"
+      }
+     ],
+     "again": [
+      [
+       "Pak Dimas",
+       "The gate is past the wilds, at the far east wall. Sitti Aminah keeps it. A coral key will do."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 150,
+    "flags": {
+     "reefWelcomed": true
+    }
+   }
   }
  ]
 }

@@ -203,7 +203,7 @@ export class WorldScene extends Phaser.Scene {
     // camera + darkness
     this.cameras.main.setBounds(0, -this.oy * T, this.cols * T, this.rows * T).startFollow(this.player, true, 0.15, 0.15);
     this.lightPool = Array.from({ length: 28 }, () => this.make.image({ key: 'light', add: false })); this.lightList = []; this.lightImg = this.make.image({ key: 'light', add: false });
-    this.buildDark();
+    this.buildDark(); this.tide = this.add.rectangle(0, 0, 5000, 5000, 0x1f7fb0, 1).setOrigin(0).setScrollFactor(0).setDepth(7900).setAlpha(0);   // v0.33: the underwater tint
     setupDungeons(this);
     this.scale.on('resize', this.onResize, this);
     this.onResize();
@@ -405,7 +405,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.moving) setCompassHeading(Math.atan2(vx, -vy) * 180 / Math.PI);   // v0.25.3.5: the compass ribbon follows the way you walk
     tickCompassRibbon(time);
     if (this.moving) {
-      const spd = SPEED * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.time.now < this.chillUntil ? 0.6 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor());
+      const spd = SPEED * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.time.now < this.chillUntil ? 0.6 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor()) * (G.underwater() && G.partyIds().includes('audina_thatch') ? 1.12 : 1);
       if (this.time.now >= this.webUntil && this.time.now >= this.stunUntil) this.moveBody(S.pos, vx * spd * dt, vy * spd * dt);        // stuck in a web: you cannot walk
       if (Math.abs(vx) > 0.1) this.player.setFlipX(vx < 0);
     }
@@ -678,7 +678,7 @@ export class WorldScene extends Phaser.Scene {
         if (sl.hp <= 0) continue;
       }
       if (sl.turnedUntil) { if (time < sl.turnedUntil) { this.turnedTick(sl, time, dt, d); continue; } sl.turnedUntil = 0; sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); }   // v0.20.2: Hollow Command wears off
-      const stunned = time < sl.stunUntil, calm = G.nowMin() < (sl.calmUntil || 0) || (cfg.jungle && cfg.tier === 'common' && G.songBuff('calmJungle') > 0), slow = time < (sl.slowUntil || 0) ? 0.4 : 1;
+      const stunned = time < sl.stunUntil, calm = G.nowMin() < (sl.calmUntil || 0) || (cfg.neutral && !sl.provoked) || (cfg.keyHunt && !(G.S.inv.coral_key > 0 || G.S.inv.scarlet_key > 0) && !sl.provoked) || (cfg.jungle && cfg.tier === 'common' && G.songBuff('calmJungle') > 0), slow = time < (sl.slowUntil || 0) ? 0.4 : 1;
       if (cfg.sea) { if (this.seaMob(sl, i, dt, time, delta, d, stunned, calm)) continue; else continue; }
       if (sl.shock && time >= sl.shock.next) { sl.shock.next = time + sl.shock.every; sl.shock.n--; this.float(sl.x, sl.y - 36, '⚡', '#ffe46a'); this.hurtSlime(sl, sl.shock.dmg); if (sl.shock.n <= 0) sl.shock = null; if (sl.hp <= 0) continue; }
       if (cfg.regen && sl.hp < cfg.hp && time - (sl.hurtAt || 0) > cfg.regen.idleMs && time > (sl.regenAt || 0)) { sl.regenAt = time + cfg.regen.every; sl.hp = Math.min(cfg.hp, sl.hp + cfg.regen.amount); this.float(sl.x, sl.y - 70, `+${cfg.regen.amount}`, '#8fe05a'); }
@@ -929,6 +929,11 @@ export class WorldScene extends Phaser.Scene {
       const cx = Math.floor(px / T), cy = Math.floor(py / T);
       for (let y = cy - 1; y <= cy + 1 && !best; y++) for (let x = cx - 1; x <= cx + 1; x++) if (G.tileAt(x, y) === '~') { best = { kind: 'oasis', label: G.S.reach.water >= G.waterCap() ? 'Water' : 'Drink', d: 0 }; break; }
     }
+    if (!best && !this.sailing) {   // v0.33 Coral Square: dive points on the shore and surface points underwater
+      const tx = Math.floor(px / T), ty = Math.floor(py / T), W = G.D.world, within = r => tx >= r[0] - 1 && tx <= r[2] + 1 && ty >= r[1] - 1 && ty <= r[3] + 1;
+      if (G.underwater()) { const sf = (W.surfaces || []).find(q => within(q.rect)); if (sf) best = { kind: 'surface', ref: sf, label: 'Surface', d: 0 }; }
+      else { const dv = (W.dives || []).find(q => within(q.rect)); if (dv) { best = { kind: 'diveIn', ref: dv, label: 'Dive', d: 0 }; this.tip('diveIn', G.diveGearOwned() ? 'A dive point. Your companions come along; pets and horses wait on the shore.' : 'A dive point. You need a diver\'s set first. Pak Dimas the snorkeler by the Tirtana shore hands one out.'); } }
+    }
     if (!best && !this.sailing && G.diveSpot()) {   // v0.29.1 pearl diving: stand next to the water at a dive spot
       const cx = Math.floor(px / T), cy = Math.floor(py / T);
       for (let y = cy - 1; y <= cy + 1 && !best; y++) for (let x = cx - 1; x <= cx + 1; x++) if (G.tileAt(x, y) === '~') { best = { kind: 'dive', label: 'Dive', d: 0 }; break; }
@@ -967,6 +972,11 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'sign') { const L = G.plotSign(t.ref); return dialog([['Signpost', L[0]], ['', L.slice(1).join(' ')]]); }
     if (t.kind === 'oasis') { if (G.reachDrink()) { toast(G.S.inv.waterskin > 0 ? 'You fill your waterskin from the oasis.' : 'You drink your fill. A Waterskin would let you carry more.', 'good'); refreshHud(); } else toast('You are already full of water.'); return; }
     if (t.kind === 'water') return this.fish();
+    if (t.kind === 'diveIn' || t.kind === 'surface') {
+      const r = t.kind === 'diveIn' ? G.diveIn(t.ref) : G.surfaceFrom(t.ref); toast(r.msg, r.ok ? 'good' : 'bad');
+      if (r.ok) { this.trail.length = 0; this.cooldown = 600; if (t.kind === 'diveIn' && (G.S.pets?.out || G.S.mounts?.horse)) toast('Your pets and horse wait on the shore.'); }
+      return;
+    }
     if (t.kind === 'dive') return this.dive();
     if (t.kind === 'dock') return UI.handlers.onDock && UI.handlers.onDock(t.ref);
     if (t.kind === 'land') return this.land();
@@ -1132,6 +1142,10 @@ export class WorldScene extends Phaser.Scene {
     if (sl.hp <= 0) return;
     if (sl.cfg.dboss) return bossHit(this, sl, dmg, src);
     const cfg = sl.cfg, S = G.S;
+    // v0.33 reef gimmicks that ignore raw stats: maxHit caps any single blow (heavy hitters gain nothing), thorns hooks a share of the blow back into you
+    const exposed = this.time.now < (sl.exposedUntil || 0);   // Seismic Ping cracks the armor
+    if (cfg.maxHit && !exposed && dmg > cfg.maxHit) { dmg = cfg.maxHit; this.float(sl.x, sl.y - 44, 'glances off', '#9fd8ee'); }
+    if (cfg.thorns && !exposed && dmg > 1) { const back = Math.max(1, Math.round(dmg * cfg.thorns)); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); refreshHud(); }
     sl.hurtAt = this.time.now; sl.hp -= dmg; if (sl.cfg.phase) { sl.s.setAlpha(0.25); this.time.delayedCall(450, () => sl.s.active && sl.s.setAlpha(1)); }   // v0.27.3: a Phantom Jelly flickers out of reality when struck
      if (sl.cfg.neutral || sl.cfg.provokes) { sl.provoked = true; if (sl.cfg.neutral && !sl.cfg.hum && !sl.cfg.tip && !G.S.tips.mermaidWarn) { G.S.tips.mermaidWarn = 1; lumen('Mermaids are peaceful until you hit them. If one knocks you out, it keeps part of your gold.', 7000); } }
     this.float(sl.x, sl.y - (sl.kind === 'troll' ? 44 : sl.cfg.big ? 70 : 26), '-' + dmg, '#fff');
@@ -1893,7 +1907,7 @@ export class WorldScene extends Phaser.Scene {
     }
   }
   updatePets(time) {                                                       // v0.18.4: the cat (lazy, 20% scrappy) and the eagle (flies, 60% fierce)
-    if (this.sailing) return; const S = G.S, P = G.PETS();
+    if (this.sailing || G.underwater()) return; const S = G.S, P = G.PETS();
     for (const k of ['cat', 'eagle']) {
       const id = G.petOutId(k); if (!id) continue; const sp = this.dogSprite(id); if (!sp) continue; const tr = G.petDef(id)?.traits, night = !G.inHours(G.hourNow(), [6, 19]), cfg = tr ? { ...P[k], hit: Math.round(tr.hit * (night && tr.nightHit ? tr.nightHit : 1)), everyMs: tr.everyMs, huntRange: tr.huntRange } : P[k];   // v0.24.6: wild cats bring their own traits
       if (sp.gx === undefined) { sp.gx = sp.visible ? sp.x : S.pos.x - 26; sp.gy = sp.visible ? sp.y : S.pos.y + 10; }
@@ -1948,7 +1962,7 @@ export class WorldScene extends Phaser.Scene {
   }
   updateDog(time) {                                                        // follows you, fights slimes, hunts wild animals and fetches drops
     const S = G.S, b = G.dogOut(); for (const [id, s] of Object.entries(this.dogS || {})) if ((!b || id !== b.id) && !G.petOutIds().includes(id) && !G.dogHome(id) && !G.dogSpot(id)) s.setVisible(false);
-    if (!b || this.sailing) return; const sp = this.dogSprite(b.id); if (!sp) return;
+    if (!b || this.sailing || G.underwater()) return; const sp = this.dogSprite(b.id); if (!sp) return;
     const cfg = G.CS().dogs, dt = Math.min(0.05, (time - (this.lastDt || time)) / 1000); this.lastDt = time;
     if (!sp.visible) sp.setPosition(S.pos.x - 20, S.pos.y + 6);
     if (Math.hypot(S.pos.x - sp.x, S.pos.y - sp.y) > 420) sp.setPosition(S.pos.x, S.pos.y);
@@ -2028,6 +2042,7 @@ export class WorldScene extends Phaser.Scene {
         if (n.wpn) n.wpn.setPosition(n.s.x + (n.s.flipX ? -15 : 15), n.s.y - 6).setDepth(n.s.y + 1).setVisible(shown).setFlipX(n.s.flipX);
         if (def.role === 'combat') this.followerFight(n, def, time);
         if (def.heal) this.followerHeal(n, def, time);
+        if (def.power) this.followerPower(n, def, time);
         this.followerBanter(n, def, time);
       } else {
         n.fstate0 = '';
@@ -2049,6 +2064,28 @@ export class WorldScene extends Phaser.Scene {
     const n = pool[Math.floor(Math.random() * pool.length)]; if (!n) return;
     n.downUntil = this.time.now + K.ms; this.float(n.s.x, n.s.y - 50, 'knocked out', '#ffb3a6');
     if (!G.S.tips.knockWarn) { G.S.tips.knockWarn = 1; lumen(`${n.name.split(' ')[0]} is knocked out. They never die: they get up at a camp, hut or town, or after a while.`, 7000); }
+  }
+  // v0.33 signature powers of the Thatch siblings (data: follower.power). Automatic, on a cooldown, no extra buttons.
+  followerPower(n, def, time) {
+    const p = def.power; if (n.downUntil || time < (n.powerAt || 0)) return;
+    const S = G.S, foes = r => this.slimes.filter(m => m.hp > 0 && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) < r && !(m.cfg.neutral && !m.provoked) && !m.cfg.sea === !this.sailing);
+    const ring = (x, y, col) => { const c = this.add.circle(x, y, 12).setStrokeStyle(3, col).setDepth(9000); this.tweens.add({ targets: c, scale: 7, alpha: 0, duration: 700, onComplete: () => c.destroy() }); };
+    if (p.kind === 'pulse') {                                            // Crystal Pulse: heals, clears poison; between fights it lights up the nearest unfound purple box
+      if (S.hp < S.maxHp * 0.75 || S.status?.poison > 0) {
+        n.powerAt = time + p.everyMs; G.curePoison(); S.hp = Math.min(S.maxHp, S.hp + p.amount); ring(S.pos.x, S.pos.y, 0x6ac8ff); this.float(S.pos.x, S.pos.y - 52, 'Crystal Pulse', '#8ad8ff'); refreshHud();
+      } else if (time > (n.glyphAt || 0)) {
+        n.glyphAt = time + 10000; let best = null, bd = 14 * T;
+        for (const b of this.secrets || []) { if (G.secretFound(b.id)) continue; const d = Math.hypot(b.x * T - S.pos.x, b.y * T - S.pos.y); if (d < bd) { bd = d; best = b; } }
+        if (best) { ring(best.x * T + 16, best.y * T + 16, 0x6ac8ff); this.float(best.x * T + 16, best.y * T - 20, 'glyph glows here', '#8ad8ff'); }
+      }
+    } else if (p.kind === 'dash') {                                       // Ketak Dash: a stone-fish drone stuns the nearest foe
+      const t = foes(180).sort((a, b) => Math.hypot(a.x - S.pos.x, a.y - S.pos.y) - Math.hypot(b.x - S.pos.x, b.y - S.pos.y))[0]; if (!t) return;
+      n.powerAt = time + p.everyMs; t.stunUntil = time + p.stunMs; t.s.setTint(0x8fb4ff); ring(t.x, t.y, 0xffe08a); this.float(t.x, t.y - 44, 'Ketak Dash', '#ffe08a');
+    } else if (p.kind === 'ping') {                                       // Seismic Ping: armored and spiny foes lose their armor for a few seconds; camouflaged lurkers show up
+      const t = foes(230).filter(m => m.cfg.maxHit || m.cfg.thorns || (m.cfg.aggro || 0) <= 48); if (!t.length) return;
+      n.powerAt = time + p.everyMs; ring(n.s.x, n.s.y, 0xc8a070);
+      for (const m of t) { m.exposedUntil = time + p.breakMs; this.float(m.x, m.y - 44, m.cfg.maxHit || m.cfg.thorns ? 'cracked' : '!', '#e8c890'); }
+    }
   }
   followerHeal(n, def, time) {
     if (n.downUntil) return;                                       // a medic patches you up now and then and clears poison
@@ -2248,6 +2285,7 @@ export class WorldScene extends Phaser.Scene {
 
   updateDark() {
     const inD = G.inDungeon(), dk = inD ? Math.max(G.darkness(), 0.9) : G.darkness(), cam = this.cameras.main, v = cam.worldView, pf = G.S.prefs;
+    if (this.tide) { const uw = G.underwater(), night = G.darkness() > 0.5; this.tide.setFillStyle(night ? 0x0a3a6a : 0x1f9fc0, 1).setAlpha(uw ? (night ? 0.42 : 0.3) : 0); }
     this.lamps.forEach(l => l.setAlpha(dk * 0.9));
     this.fires.forEach(f => f.glow.setAlpha(0.55 + dk * 0.35 + Math.sin(this.time.now / 120) * 0.05));
     const q = G.S.quests.mark_remembers;

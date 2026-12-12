@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.33 Coral Square** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.33/) · [guide](#coral-square-v033)) 2026-12-12. v0.33: dive from Tirtana into the Coral Wilds and Coral Square.
+
 **v0.32 Tirtana: the Spice Coast** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.32/) · [guide](#tirtana-the-spice-coast-v032)) 2026-12-12. v0.32: Tirtana, the first town of Kingdom 5, is open past the Tidegate.
 
 **v0.31.1 Gate Fix** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.31.1/) · [guide](#gate-fix-v0311)) 2026-12-11. v0.31.1: closed gates can no longer be slipped past by running at them twice.
@@ -386,7 +388,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.32) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.33) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.33** Coral Square | 2026-12-12 | Coral Square: diving, the Coral Wilds, an underwater town and the Thatch siblings. DRAFT. | [Play](https://sukonik.github.io/codemark/versions/v0.33/) | [Phone](https://sukonik.github.io/codemark/versions/v0.33/m/) | [source](https://github.com/Sukonik/codemark/commit/57a756d) |
 | **v0.32** Tirtana: the Spice Coast | 2026-12-12 | Tirtana: first Kingdom 5 town (spice, coffee, batik, joglo houses). DRAFT. | [Play](https://sukonik.github.io/codemark/versions/v0.32/) | [Phone](https://sukonik.github.io/codemark/versions/v0.32/m/) | [source](https://github.com/Sukonik/codemark/commit/abb25a5) |
 | **v0.31.1** Gate Fix | 2026-12-11 | Gate fix: closed gates always turn you back (reported by a player). | [Play](https://sukonik.github.io/codemark/versions/v0.31.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.31.1/m/) | [source](https://github.com/Sukonik/codemark/commit/4df77ff) |
 | **v0.31** The Link to Kingdom 5: the Tidegate | 2026-12-11 | Link to Kingdom 5: the Tidegate, the Writ of the Tides quest, Coral Gate Landing, ferry from Lienhoa. | [Play](https://sukonik.github.io/codemark/versions/v0.31/) | [Phone](https://sukonik.github.io/codemark/versions/v0.31/m/) | [source](https://github.com/Sukonik/codemark/commit/765000c) |
@@ -1153,6 +1156,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Coral Square (v0.33)
+
+Talk to Pak Dimas on the Tirtana shore for a diver's set and a key, dive from the east pier, and show the key to Sitti Aminah at the Coral Gate. Notes: docs/plans/v0.33-coral-square.md.
 
 ## Tirtana: the Spice Coast (v0.32)
 
@@ -2063,7 +2070,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.32). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.33). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

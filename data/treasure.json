@@ -278,6 +278,37 @@
     }
    },
    "rumor": "Gede says a purple box is buried on the south shore, where the first prahu ever built in Tirtana was pulled up and left to rest."
+  },
+  {
+   "id": "sb_reef_shore",
+   "place": "tirtana",
+   "x": 780,
+   "y": 598,
+   "reward": {
+    "gold": 80,
+    "items": {
+     "coral_key": 1,
+     "dive_set_kelp": 1
+    }
+   },
+   "rumor": "Pak Dimas says a purple chest sits half buried by the dive pier, left behind by a diver who got a better offer."
+  },
+  {
+   "id": "sb_scarlet_hoard",
+   "place": "coral_wilds",
+   "x": 846,
+   "y": 572,
+   "reward": {
+    "gold": 400,
+    "items": {
+     "scarlet_key": 1,
+     "pearl": 3,
+     "black_pearl": 1,
+     "cut_ruby": 1,
+     "cut_sapphire": 1
+    }
+   },
+   "rumor": "Bayu Arus says the giant scarlet octopus sleeps on a hoard at the north end of the wilds, and does not like to be woken."
   }
  ],
  "weapons": [

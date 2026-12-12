@@ -4122,6 +4122,22 @@
      "give": {
       "silk_bolt": 1
      }
+    },
+    {
+     "id": "dive_coral",
+     "name": "Coral-red diver's set",
+     "price": 130,
+     "give": {
+      "dive_set_coral": 1
+     }
+    },
+    {
+     "id": "dive_sunny",
+     "name": "Sunny-yellow diver's set",
+     "price": 130,
+     "give": {
+      "dive_set_sunny": 1
+     }
     }
    ]
   },
@@ -4209,6 +4225,296 @@
     {
      "id": "night",
      "name": "A room over the water",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "cs_pinisi_armory": {
+   "keeper": "Daeng Rahim",
+   "greeting": "Come aboard. Mind the mast, it hangs from the ceiling. Anything that holds air, I will mend.",
+   "proposed": true,
+   "buys": [
+    "coral_shard",
+    "sulfur_crystal",
+    "iron_bar",
+    "sea_fan"
+   ],
+   "sells": [
+    {
+     "id": "b1",
+     "name": "Coral-red diver's set",
+     "price": 120,
+     "give": {
+      "dive_set_coral": 1
+     }
+    },
+    {
+     "id": "b2",
+     "name": "Azure diver's set",
+     "price": 120,
+     "give": {
+      "dive_set_azure": 1
+     }
+    }
+   ]
+  },
+  "cs_warung_arus": {
+   "keeper": "Mbok Wati",
+   "greeting": "Sit, sit. Something hot first, questions after.",
+   "proposed": true,
+   "buys": [
+    "luminous_broth",
+    "jamu_tonic",
+    "palm_nectar",
+    "sulfur_crystal"
+   ],
+   "sells": [
+    {
+     "id": "b1",
+     "name": "Jamu tonic",
+     "price": 14,
+     "give": {
+      "jamu_tonic": 1
+     }
+    },
+    {
+     "id": "b2",
+     "name": "Luminous broth",
+     "price": 10,
+     "give": {
+      "luminous_broth": 1
+     }
+    },
+    {
+     "id": "b3",
+     "name": "Palm nectar",
+     "price": 9,
+     "give": {
+      "palm_nectar": 1
+     }
+    }
+   ]
+  },
+  "cs_pasar_terapung": {
+   "keeper": "Hajar Latif",
+   "greeting": "Pearls on the left canoe, silk in the middle, weights on the right. Do not lean.",
+   "proposed": true,
+   "buys": [
+    "pearl",
+    "black_pearl",
+    "sea_glass",
+    "sea_silk",
+    "sea_fan",
+    "conch_shell",
+    "coral_shard"
+   ],
+   "sells": [
+    {
+     "id": "b1",
+     "name": "Kelp-green diver's set",
+     "price": 120,
+     "give": {
+      "dive_set_kelp": 1
+     }
+    },
+    {
+     "id": "b2",
+     "name": "Sunny-yellow diver's set",
+     "price": 120,
+     "give": {
+      "dive_set_sunny": 1
+     }
+    },
+    {
+     "id": "b3",
+     "name": "Sea silk",
+     "price": 28,
+     "give": {
+      "sea_silk": 1
+     }
+    }
+   ]
+  },
+  "cs_balai_gamelan": {
+   "keeper": "Rangga Wibisono",
+   "greeting": "Quietly now. Listen to the third gong before you say anything.",
+   "proposed": true,
+   "buys": [
+    "sea_glass",
+    "conch_shell",
+    "sea_fan",
+    "coral_shard"
+   ],
+   "sells": [
+    {
+     "id": "b1",
+     "name": "Pearl-white diver's set",
+     "price": 130,
+     "give": {
+      "dive_set_pearl": 1
+     }
+    },
+    {
+     "id": "b2",
+     "name": "Ink-black diver's set",
+     "price": 130,
+     "give": {
+      "dive_set_ink": 1
+     }
+    },
+    {
+     "id": "b3",
+     "name": "Sea fan",
+     "price": 38,
+     "give": {
+      "sea_fan": 1
+     }
+    }
+   ]
+  },
+  "cs_anemone_inn": {
+   "keeper": "Ibu Marlina",
+   "greeting": "Welcome. The anemones said you were coming. They are rarely wrong.",
+   "proposed": true,
+   "buys": [
+    "jamu_tonic",
+    "luminous_broth",
+    "nasi_goreng",
+    "teh_manis"
+   ],
+   "sells": [
+    {
+     "id": "b1",
+     "name": "Luminous broth",
+     "price": 10,
+     "give": {
+      "luminous_broth": 1
+     }
+    },
+    {
+     "id": "b2",
+     "name": "Sweet tea",
+     "price": 7,
+     "give": {
+      "teh_manis": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A hammock in the garden",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room with a view of the reef",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "cs_tidepool_lodge": {
+   "keeper": "Pak Anwar",
+   "greeting": "A room, a pool and tea. In that order, or any other.",
+   "proposed": true,
+   "buys": [
+    "palm_nectar",
+    "luminous_broth",
+    "nasi_goreng",
+    "satay_skewer"
+   ],
+   "sells": [
+    {
+     "id": "b1",
+     "name": "Satay skewers",
+     "price": 11,
+     "give": {
+      "satay_skewer": 1
+     }
+    },
+    {
+     "id": "b2",
+     "name": "Palm nectar",
+     "price": 9,
+     "give": {
+      "palm_nectar": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A hammock in the garden",
+     "kind": "rest",
+     "fee": 4,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room with a view of the reef",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "cs_thatch_inn": {
+   "keeper": "Old Pell",
+   "greeting": "Come in out of the current. Beds upstairs, soup downstairs, and three young divers by the door who would love some company.",
+   "proposed": true,
+   "buys": [
+    "jamu_tonic",
+    "luminous_broth",
+    "nasi_goreng",
+    "satay_skewer",
+    "teh_manis"
+   ],
+   "sells": [
+    {
+     "id": "b1",
+     "name": "Luminous broth",
+     "price": 10,
+     "give": {
+      "luminous_broth": 1
+     }
+    },
+    {
+     "id": "b2",
+     "name": "Satay skewers",
+     "price": 11,
+     "give": {
+      "satay_skewer": 1
+     }
+    },
+    {
+     "id": "b3",
+     "name": "Sweet tea",
+     "price": 7,
+     "give": {
+      "teh_manis": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A hammock in the garden",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room with a view of the reef",
      "kind": "night",
      "fee": 10,
      "after": 18,

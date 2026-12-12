@@ -579,6 +579,16 @@ export function readNote(id) {
   emit('inv'); autosave();
   return { note: n, first, count: S.isleNotes.length, total: notesList().length, reward };
 }
+// v0.33 Coral Square: real diving. A dive point on the shore (world.dives) takes you under with a diver's set (any of six colors, data/items.json "diveGear"); a surface point brings you back. Followers dive with you, pets and horses wait on the shore.
+export const underwater = () => !!(D.world?.places || []).find(q => q.id === placeNow())?.underwater;
+export const diveGearOwned = () => Object.keys(D.items.diveGear?.sets || {}).find(id => S.inv[id] > 0) || null;
+export function diveIn(dv) {
+  if (!diveGearOwned()) return { ok: false, msg: D.items.diveGear?.need || 'You need a diver\'s set.' };
+  if (dv.flag && !S.flags[dv.flag]) return { ok: false, msg: dv.locked || 'Something stops you.' };
+  S.pos.x = dv.to[0] * 32 + 16; S.pos.y = dv.to[1] * 32 + 16; S.flags.divedOnce = true;
+  logEvent(`Dived at ${dv.name}`); return { ok: true, msg: dv.msg || 'You slip under the surface.' };
+}
+export function surfaceFrom(sf) { S.pos.x = sf.to[0] * 32 + 16; S.pos.y = sf.to[1] * 32 + 16; return { ok: true, msg: sf.msg || 'You break the surface and take a breath.' }; }
 // v0.29.1 Pearl diving: stand by the water at a dive spot of the Twelve Isles (data/items.json "diving"). A mask helps; nothing is required.
 export const diveSpot = () => !!(D.items.diving && D.items.diving.places.includes(placeNow()));
 export function diveOnce(rnd = Math.random) {
@@ -2036,6 +2046,7 @@ export function applyStage(st, n) {
   for (const [k, v] of Object.entries(st.xp || {})) addXp(k, v);
   for (const f of st.set || []) S.flags[f] = true;
   for (const [k, n] of Object.entries(st.take || {})) take(k, n);
+  for (const [k, n] of Object.entries(st.give || {})) give(k, n);   // v0.33: a stage can hand items over (the dive set and the shore key)
   if (st.gold) { S.gold += st.gold; emit('gold'); }
   if (st.weapon) giveWeapon(st.weapon, 'quest');
   if (st.spell) { if (!S.magic.entries.includes(st.spell)) S.magic.entries.push(st.spell); if (learnSpell(st.spell) === 'ok') { S.magic.active ||= st.spell; logEvent(`Learned ${spell(st.spell)?.name}`); } }   // v0.23: a teacher can teach a spell
