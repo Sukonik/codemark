@@ -515,3 +515,5 @@ body[data-royal="papercraft"] .mbface.big{border-radius:8px}
 .wmFull .wmWrap{max-width:none;flex:1;display:flex;flex-direction:column;min-height:0;color:#f1e8d0}
 .wmFull .wmScroll{max-height:none;flex:1;min-height:0}
 @media (max-width:480px){.wmMk{width:22px;height:22px}.wmTools .r-btn{padding:4px 8px}}
+
+.wmMk.charted{opacity:.7;border-style:dashed;background:#e9e0c8}

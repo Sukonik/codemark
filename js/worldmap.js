@@ -32,6 +32,13 @@ export function revealAround(tx, ty, r = cfg().reveal) {   // a round patch, so 
   }
   if (ch) commit(a); return ch;
 }
+export const atlas = () => cfg().atlas || [];
+export const chartHas = id => (G.S.worldmap?.charts || []).includes(id);
+export function readChart(id) {   // a regional map opens its area on the World Map and shows its places as charted
+  const a = atlas().find(x => x.id === id); if (!a) return null; if (!chartHas(id)) G.S.worldmap.charts.push(id);
+  revealRect(a.rect[0], a.rect[1], a.rect[2], a.rect[3]); return a;
+}
+const charted = (x, y) => atlas().some(a => chartHas(a.id) && x >= a.rect[0] && x <= a.rect[2] && y >= a.rect[1] && y <= a.rect[3]);
 export function syncDiscovered() {   // places you have already found open up (also fills in old saves the first time)
   const wm = G.S.worldmap, c = cfg(); let ch = false;
   for (const id of G.S.discovered || []) { const pl = (G.D.world.places || []).find(p => p.id === id); if (pl?.rect && (c.markers.some(m => m.id === id) || c.regions.some(r => r.place === id))) ch = revealRect(pl.rect[0] - 2, pl.rect[1] - 2, pl.rect[2] + 2, pl.rect[3] + 2) || ch; }
@@ -47,38 +54,60 @@ export function exploredPct() {
   const a = fogArr(), land = landCells(); let n = 0, t = 0; for (let i = 0; i < a.length; i++) if (land[i]) { t++; if (a[i]) n++; } return t ? Math.round(n / t * 100) : 0;
 }
 
-// ---- terrain: one colour per tile kind, sampled at 2 tiles per pixel ----
-const PAL = { '~': '#6fa8c8', n: '#5a9ab8', k: '#5a9ab8', '.': '#9cc77a', ',': '#b5cf86', ':': '#d8c9a0', P: '#d8c9a0', s: '#e3d3a0', W: '#e3d3a0', '=': '#96704a', '%': '#8a6a4a', '^': '#969692', R: '#969692', Q: '#969692', j: '#3f7a4a', J: '#3f7a4a', V: '#3f7a4a', B: '#3f7a4a', T: '#4f8a4f', A: '#9cc77a', Y: '#9cc77a', G: '#9cc77a', K: '#9cc77a', b: '#9cc77a', d: '#e3d3a0' };
-const PARCH = '#efe6cf', GHOST_LAND = '#d9d0b8', GHOST_SEA = '#c6d2cf';
-const SOFT = new Set(['.', ',', '~']);
-let terrain = null, ghost = null, land = null;
-function sampleChar(rows, x, y, s) {   // the most telling tile in an s x s block (roads, buildings and trees beat plain grass)
-  let best = null;
-  for (let dy = 0; dy < s; dy++) { const r = rows[y + dy]; if (!r) continue; for (let dx = 0; dx < s; dx++) { const c = r[x + dx]; if (c && c !== 'H' && PAL[c] && (best === null || (SOFT.has(best) && !SOFT.has(c)))) best = c; } }
-  return best;
+// ---- terrain: tiles are grouped into a few calm classes (sea, grass, forest, sand, rock, town), 4 tiles per pixel, then smoothed when scaled up ----
+const CLS = { '~': 1, n: 1, k: 1, '.': 2, ',': 2, A: 2, Y: 2, G: 2, K: 2, b: 2, T: 3, J: 3, V: 3, B: 3, j: 3, s: 4, W: 4, d: 4, '^': 5, R: 5, Q: 5, ':': 6, P: 6, '%': 6, '=': 6 };
+const WT = { ':': 3, P: 3, '%': 4, '=': 3, T: 2, J: 2, V: 2, B: 2, j: 2, '^': 2, R: 2, Q: 2 };   // roads, buildings, trees and rock count extra so they show through the grass
+const COL = [null, [118, 172, 202], [166, 204, 128], [92, 150, 92], [228, 213, 164], [156, 152, 144], [214, 190, 140]];
+const INK = [96, 78, 50];   // the coast line
+const GHOST_LAND = [222, 212, 188], GHOST_SEA = [206, 216, 214], PARCH = '#f0e7d0';
+let cls = null, terrain = null, ghost = null, land = null;
+function classify() {   // the calm class grid (no canvas needed, so tests can use it)
+  if (cls) return cls; const rows = mapRows(), W = G.D.world.width, H = rows.length, k = 4, cw = Math.ceil(W / k), ch = Math.ceil(H / k), s = cfg().scale;
+  const grid = new Uint8Array(cw * ch);
+  for (let cy = 0; cy < ch; cy++) for (let cx = 0; cx < cw; cx++) {
+    const n = [0, 0, 0, 0, 0, 0, 0]; let tot = 0;
+    for (let dy = 0; dy < k; dy++) { const r = rows[cy * k + dy]; if (!r) continue; for (let dx = 0; dx < k; dx++) { const c = r[cx * k + dx]; if (!c || c === 'H') continue; const q = CLS[c]; if (q) { n[q] += WT[c] || 1; tot++; } } }
+    if (tot < k * k * 0.3) continue;   // mostly wall: leave it as paper
+    let best = 2, bw = -1; for (let q = 1; q < 7; q++) if (n[q] > bw) { bw = n[q]; best = q; } grid[cy * cw + cx] = best;
+  }
+  return cls = grid;
 }
 function build() {
-  if (terrain) return; const W = G.D.world, rows = mapRows(), s = cfg().scale, pw = Math.ceil(W.width / s), ph = Math.ceil(rows.length / s);
-  const mk = () => { const c = document.createElement('canvas'); c.width = pw; c.height = ph; return c; };
-  terrain = mk(); ghost = mk(); const t = terrain.getContext('2d'), g = ghost.getContext('2d');
-  t.fillStyle = PARCH; t.fillRect(0, 0, pw, ph); g.fillStyle = PARCH; g.fillRect(0, 0, pw, ph);
-  for (let py = 0; py < ph; py++) for (let px = 0; px < pw; px++) {
-    const c = sampleChar(rows, px * s, py * s, s); if (!c) continue;
-    t.fillStyle = PAL[c]; t.fillRect(px, py, 1, 1);
-    g.fillStyle = c === '~' || c === 'n' || c === 'k' ? GHOST_SEA : GHOST_LAND; g.fillRect(px, py, 1, 1);
-  }
+  if (terrain) return; const grid = classify(), W = G.D.world.width, H = mapRows().length, k = 4, cw = Math.ceil(W / k), ch = Math.ceil(H / k), s = cfg().scale;
+  const paint = (col, coast) => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; const x = c.getContext('2d'), im = x.createImageData(cw, ch);
+    for (let i = 0; i < grid.length; i++) { const q = grid[i]; if (!q) continue; let rgb = col(q);
+      if (coast && q !== 1) { const cx = i % cw, cy = (i / cw) | 0; if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => { const j = (cy + b) * cw + cx + a; return cx + a >= 0 && cx + a < cw && cy + b >= 0 && cy + b < ch && grid[j] === 1; })) rgb = INK; }
+      im.data.set([rgb[0], rgb[1], rgb[2], 255], i * 4); }
+    x.putImageData(im, 0, 0); return c; };
+  const small = paint(q => COL[q], true), smallG = paint(q => (q === 1 ? GHOST_SEA : GHOST_LAND), false);
+  const up = src => { const c = document.createElement('canvas'); c.width = Math.ceil(W / s); c.height = Math.ceil(H / s); const x = c.getContext('2d'); x.fillStyle = PARCH; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, cw * k / s, ch * k / s); return c; };
+  terrain = up(small); ghost = up(smallG);
 }
 function landCells() {
-  if (land) return land; const c = cfg().cell, C = cols(), R = rowsN(), rows = mapRows(); land = new Uint8Array(C * R);
-  for (let cy = 0; cy < R; cy++) for (let cx = 0; cx < C; cx++) { let any = false; for (let y = cy * c; y < Math.min(rows.length, cy * c + c) && !any; y += 2) for (let x = cx * c; x < cx * c + c; x += 2) if (rows[y]?.[x] && rows[y][x] !== 'H' && rows[y][x] !== '~') { any = true; break; } land[cy * C + cx] = any ? 1 : 0; }
+  if (land) return land; classify(); const c = cfg().cell, C = cols(), R = rowsN(), k = 4, cw = Math.ceil(G.D.world.width / k); land = new Uint8Array(C * R);
+  for (let cy = 0; cy < R; cy++) for (let cx = 0; cx < C; cx++) { let any = 0; for (let y = Math.floor(cy * c / k); y < Math.ceil((cy * c + c) / k); y++) for (let x = Math.floor(cx * c / k); x < Math.ceil((cx * c + c) / k); x++) { const q = cls[y * cw + x]; if (q > 1) any = 1; } land[cy * C + cx] = any; }
   return land;
 }
-export function draw(canvas) {   // paints the fogged world onto a canvas of (world / scale) pixels
-  build(); const s = cfg().scale, c = cfg().cell, a = fogArr(), C = cols(), R = rowsN(), pw = terrain.width, ph = terrain.height;
+export function draw(canvas) {   // paints the fogged world onto a canvas of (world / scale) pixels; the fog edge is soft
+  build(); const a = fogArr(), C = cols(), R = rowsN(), pw = terrain.width, ph = terrain.height, s = cfg().scale;
   canvas.width = pw; canvas.height = ph; const x = canvas.getContext('2d'); x.drawImage(ghost, 0, 0);
-  const cs = c / s;
-  for (let cy = 0; cy < R; cy++) for (let cx = 0; cx < C; cx++) if (a[cy * C + cx]) x.drawImage(terrain, cx * cs, cy * cs, cs, cs, cx * cs, cy * cs, cs, cs);
-  x.strokeStyle = 'rgba(80,60,30,.55)'; x.lineWidth = 2; x.strokeRect(1, 1, pw - 2, ph - 2);   // the edge of the chart
+  const mk = document.createElement('canvas'); mk.width = C; mk.height = R; const mx = mk.getContext('2d'), im = mx.createImageData(C, R); for (let i = 0; i < a.length; i++) if (a[i]) im.data.set([255, 255, 255, 255], i * 4); mx.putImageData(im, 0, 0);
+  const t = document.createElement('canvas'); t.width = pw; t.height = ph; const tx = t.getContext('2d'); tx.drawImage(terrain, 0, 0);
+  tx.globalCompositeOperation = 'destination-in'; tx.imageSmoothingEnabled = true; tx.imageSmoothingQuality = 'high'; tx.drawImage(mk, 0, 0, C * cfg().cell / s, R * cfg().cell / s);
+  x.drawImage(t, 0, 0);
+  const g = x.createRadialGradient(pw / 2, ph / 2, Math.min(pw, ph) * 0.45, pw / 2, ph / 2, Math.max(pw, ph) * 0.75); g.addColorStop(0, 'rgba(120,90,40,0)'); g.addColorStop(1, 'rgba(120,90,40,.22)'); x.fillStyle = g; x.fillRect(0, 0, pw, ph);   // paper vignette
+  rose(x, pw * 0.8, ph * 0.2, Math.min(pw, ph) * 0.09); scaleBar(x, pw * 0.55, ph * 0.56, 100 / s);
+  x.strokeStyle = 'rgba(80,60,30,.7)'; x.lineWidth = 3; x.strokeRect(1.5, 1.5, pw - 3, ph - 3);
+}
+function rose(x, cx, cy, r) {   // a small compass rose in the empty corner: north is up
+  x.save(); x.translate(cx, cy); x.strokeStyle = 'rgba(96,78,50,.7)'; x.fillStyle = 'rgba(96,78,50,.55)'; x.lineWidth = 1.5;
+  x.beginPath(); x.arc(0, 0, r, 0, 7); x.stroke(); x.beginPath(); x.arc(0, 0, r * 0.82, 0, 7); x.stroke();
+  for (let i = 0; i < 4; i++) { x.save(); x.rotate(i * Math.PI / 2); x.beginPath(); x.moveTo(0, -r * 0.95); x.lineTo(r * 0.16, -r * 0.16); x.lineTo(0, 0); x.lineTo(-r * 0.16, -r * 0.16); x.closePath(); x.globalAlpha = i ? 0.45 : 0.9; x.fill(); x.restore(); }
+  x.font = `700 ${Math.round(r * 0.34)}px Georgia, serif`; x.textAlign = 'center'; x.fillStyle = 'rgba(96,78,50,.85)'; x.fillText('N', 0, -r * 1.06); x.restore();
+}
+function scaleBar(x, px, py, len) {   // 100 tiles
+  x.save(); x.strokeStyle = 'rgba(96,78,50,.7)'; x.fillStyle = 'rgba(96,78,50,.75)'; x.lineWidth = 2; x.beginPath(); x.moveTo(px, py); x.lineTo(px + len, py); x.moveTo(px, py - 4); x.lineTo(px, py + 4); x.moveTo(px + len, py - 4); x.lineTo(px + len, py + 4); x.stroke();
+  x.font = '600 11px Georgia, serif'; x.textAlign = 'center'; x.fillText('100 tiles', px + len / 2, py - 7); x.restore();
 }
 
 // ---- markers: shown once the place is found ----
@@ -88,14 +117,15 @@ const centre = pl => ({ x: Math.round((pl.rect[0] + pl.rect[2]) / 2), y: Math.ro
 export const found = id => id === 'emberwell' || (G.S.discovered || []).includes(id);
 export function markers() {   // what the map shows right now
   const c = cfg(), out = [];
-  for (const m of c.markers) { const pl = place(m.id); if (!pl || !found(m.id)) continue; const p = { x: m.x ?? centre(pl).x, y: m.y ?? centre(pl).y }; out.push({ ...m, name: pl.name, ...p, my: p.y + oy(), kindLabel: c.kinds[m.kind] || '' }); }
+  for (const m of c.markers) { const pl = place(m.id); if (!pl) continue; const p = { x: m.x ?? centre(pl).x, y: m.y ?? centre(pl).y }, f = found(m.id); if (!f && !charted(p.x, p.y)) continue; out.push({ ...m, name: pl.name, ...p, my: p.y + oy(), kindLabel: c.kinds[m.kind] || '', charted: !f }); }
   return out;
 }
 export function labels() {   // kingdom and region names: kingdoms are faint rumours until you find the seat
   const c = cfg(), out = [];
   for (const k of c.kingdoms) { const on = k.seat ? found(k.seat) : false; out.push({ text: on && c.kingdomNames[k.seat] ? `${k.text}: ${c.kingdomNames[k.seat]}` : k.text, x: k.x, y: k.y, my: k.y + oy(), on, unknown: !!k.unknown, kingdom: true }); }
-  for (const r of c.regions) { const pl = place(r.place); if (pl && found(r.place)) out.push({ text: pl.name, x: r.x, y: r.y, my: r.y + oy(), on: true }); }
+  for (const r of c.regions) { const pl = place(r.place); if (pl && (found(r.place) || charted(r.x, r.y))) out.push({ text: pl.name, x: r.x, y: r.y, my: r.y + oy(), on: true }); }
   return out;
 }
 export function youAt() { const y = Math.round(G.S.pos.y / 32); return { x: Math.round(G.S.pos.x / 32), y, my: y + oy() }; }
-export function counts() { const c = cfg(); const all = c.markers.length, got = c.markers.filter(m => found(m.id)).length; return { got, all, pct: exploredPct() }; }
+export function counts() { const c = cfg(); const all = c.markers.length, got = c.markers.filter(m => found(m.id)).length; // charted places are not counted as found
+   return { got, all, pct: exploredPct() }; }

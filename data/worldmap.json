@@ -46,197 +46,236 @@
   {
    "id": "emberwell",
    "icon": "flame",
-   "kind": "town"
+   "kind": "town",
+   "major": true
   },
   {
    "id": "saltby",
    "icon": "anchor",
-   "kind": "port"
+   "kind": "port",
+   "major": true
   },
   {
    "id": "cairn",
    "icon": "cairn",
-   "kind": "town"
+   "kind": "town",
+   "major": true
   },
   {
    "id": "arsenale",
    "icon": "anvil",
-   "kind": "town"
+   "kind": "town",
+   "major": false
   },
   {
    "id": "camp",
    "icon": "tent",
-   "kind": "camp"
+   "kind": "camp",
+   "major": false
   },
   {
    "id": "teahaven",
    "icon": "teacup",
-   "kind": "town"
+   "kind": "town",
+   "major": true
   },
   {
    "id": "bamboo_forest",
    "icon": "tree",
-   "kind": "wild"
+   "kind": "wild",
+   "major": false
   },
   {
    "id": "snagwood",
    "icon": "tree",
-   "kind": "wild"
+   "kind": "wild",
+   "major": false
   },
   {
    "id": "gloomwilds",
    "icon": "skull",
-   "kind": "dungeon"
+   "kind": "dungeon",
+   "major": true
   },
   {
    "id": "isla_brisa",
    "icon": "palm",
-   "kind": "island"
+   "kind": "island",
+   "major": false
   },
   {
    "id": "cayo_coral",
    "icon": "shell",
-   "kind": "island"
+   "kind": "island",
+   "major": false
   },
   {
    "id": "port_marisol",
    "icon": "ship",
-   "kind": "port"
+   "kind": "port",
+   "major": true
   },
   {
    "id": "isla_tortuga",
    "icon": "palm",
-   "kind": "island"
+   "kind": "island",
+   "major": false
   },
   {
    "id": "cayo_hueso",
    "icon": "skull",
-   "kind": "island"
+   "kind": "island",
+   "major": false
   },
   {
    "id": "isla_calavera",
    "icon": "skull",
-   "kind": "island"
+   "kind": "island",
+   "major": false
   },
   {
    "id": "cayo_perla",
    "icon": "shell",
-   "kind": "island"
+   "kind": "island",
+   "major": false
   },
   {
    "id": "isla_ron",
    "icon": "palm",
-   "kind": "island"
+   "kind": "island",
+   "major": false
   },
   {
    "id": "roca_negra",
    "icon": "mountain",
-   "kind": "island"
+   "kind": "island",
+   "major": false
   },
   {
    "id": "gateway",
    "icon": "arch",
-   "kind": "town"
+   "kind": "town",
+   "major": true
   },
   {
    "id": "alder_archive",
    "icon": "book",
-   "kind": "town"
+   "kind": "town",
+   "major": false
   },
   {
    "id": "fort_dunmore",
    "icon": "castle",
-   "kind": "town"
+   "kind": "town",
+   "major": true
   },
   {
    "id": "hartfield_ranch",
    "icon": "house",
-   "kind": "town"
+   "kind": "town",
+   "major": false
   },
   {
    "id": "kingsreach",
    "icon": "crown",
-   "kind": "kingdom"
+   "kind": "kingdom",
+   "major": true
   },
   {
    "id": "applewick",
    "icon": "apple",
-   "kind": "town"
+   "kind": "town",
+   "major": true
   },
   {
    "id": "hawkfall",
    "icon": "tower",
-   "kind": "town"
+   "kind": "town",
+   "major": false
   },
   {
    "id": "foxhollow",
    "icon": "house",
-   "kind": "town"
+   "kind": "town",
+   "major": false
   },
   {
    "id": "lyceria",
    "icon": "book",
-   "kind": "kingdom"
+   "kind": "kingdom",
+   "major": true
   },
   {
    "id": "voltgard",
    "icon": "bolt",
-   "kind": "kingdom"
+   "kind": "kingdom",
+   "major": true
   },
   {
    "id": "barren_reach",
    "icon": "sun",
-   "kind": "wild"
+   "kind": "wild",
+   "major": false
   },
   {
    "id": "yuhold",
    "icon": "anvil",
-   "kind": "kingdom"
+   "kind": "kingdom",
+   "major": true
   },
   {
    "id": "hammerdeep",
    "icon": "mountain",
-   "kind": "town"
+   "kind": "town",
+   "major": true
   },
   {
    "id": "maravel",
    "icon": "ship",
-   "kind": "port"
+   "kind": "port",
+   "major": true
   },
   {
    "id": "ti_bodu",
    "icon": "palm",
-   "kind": "island"
+   "kind": "island",
+   "major": false
   },
   {
    "id": "lienhoa",
    "icon": "lotus",
-   "kind": "town"
+   "kind": "town",
+   "major": true
   },
   {
    "id": "tidegate",
    "icon": "arch",
-   "kind": "kingdom"
+   "kind": "kingdom",
+   "major": true
   },
   {
    "id": "tirtana",
    "icon": "palm",
-   "kind": "town"
+   "kind": "town",
+   "major": true
   },
   {
    "id": "coral_gate",
    "icon": "arch",
-   "kind": "reef"
+   "kind": "reef",
+   "major": false
   },
   {
    "id": "coral_wilds",
    "icon": "shell",
-   "kind": "reef"
+   "kind": "reef",
+   "major": false
   },
   {
    "id": "coral_square",
    "icon": "fish",
-   "kind": "reef"
+   "kind": "reef",
+   "major": true
   }
  ],
  "kingdoms": [
@@ -320,6 +359,115 @@
    "place": "dustwind_plain",
    "x": 32,
    "y": 436
+  }
+ ],
+ "atlas": [
+  {
+   "id": "north_reach",
+   "name": "Chart of the Northern Reach",
+   "rect": [
+    0,
+    -45,
+    260,
+    150
+   ],
+   "price": 40,
+   "sold": [
+    "store"
+   ],
+   "blurb": "Emberwell, Saltby, Cairn, Teahaven, the Gloomwilds and the northern isles."
+  },
+  {
+   "id": "aldermark",
+   "name": "Chart of Aldermark",
+   "rect": [
+    0,
+    150,
+    215,
+    310
+   ],
+   "price": 80,
+   "sold": [
+    "kingsreach_market"
+   ],
+   "blurb": "The Gateway, Fort Dunmore, the Marches and Kingsreach."
+  },
+  {
+   "id": "lyceria",
+   "name": "Chart of Lyceria",
+   "rect": [
+    0,
+    300,
+    215,
+    450
+   ],
+   "price": 100,
+   "sold": [
+    "applewick_market"
+   ],
+   "blurb": "Applewick, the Orchard Road and Lyceria."
+  },
+  {
+   "id": "voltgard",
+   "name": "Chart of Voltgard and the Barren Reach",
+   "rect": [
+    0,
+    440,
+    320,
+    540
+   ],
+   "price": 120,
+   "sold": [
+    "lantern_market"
+   ],
+   "blurb": "The city of light and the dry land beside it."
+  },
+  {
+   "id": "yuhold",
+   "name": "Chart of Yuhold and Hammerdeep",
+   "rect": [
+    0,
+    535,
+    320,
+    676
+   ],
+   "price": 140,
+   "sold": [
+    "hd_market"
+   ],
+   "blurb": "The forge city and the mountain halls beneath it."
+  },
+  {
+   "id": "tidegate",
+   "name": "Chart of the Tidegate and the Tide Isles",
+   "rect": [
+    283,
+    540,
+    720,
+    676
+   ],
+   "price": 160,
+   "sold": [
+    "mv_spice_market",
+    "lh_market_hall"
+   ],
+   "blurb": "Maravel, the Tide Isles, Lienhoa and the Tidegate."
+  },
+  {
+   "id": "tirtana",
+   "name": "Chart of Tirtana and the Coral Reef",
+   "rect": [
+    720,
+    540,
+    920,
+    676
+   ],
+   "price": 180,
+   "sold": [
+    "tir_spice_exchange",
+    "cs_pasar_terapung"
+   ],
+   "blurb": "The spice harbor, the Coral Wilds and Coral Square."
   }
  ]
 }

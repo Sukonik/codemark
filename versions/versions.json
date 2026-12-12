@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.35.1",
+   "name": "Clean Map and Charts",
+   "date": "2026-12-12",
+   "commit": "pending",
+   "summary": "A cleaner, smoother World Map with a compass rose and scale, and seven regional charts you can buy in shops to open a whole area.",
+   "highlights": [
+    "Cleaner smoothed map with soft fog edges",
+    "Compass rose, scale bar, fewer icons at standard zoom",
+    "Seven regional charts sold in shops",
+    "Charted places show as dashed icons until visited"
+   ],
+   "screenshots": [
+    "clean-map-explorer-start.jpg",
+    "clean-map-with-charts.jpg",
+    "clean-map-zoomed.jpg",
+    "phone-clean-map.jpg"
+   ]
+  },
+  {
    "version": "v0.35",
    "name": "World Map",
    "date": "2026-12-12",
