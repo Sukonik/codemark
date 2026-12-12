@@ -7542,6 +7542,158 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Thalassor: Tirtana (proposed)": [
+      {
+        "name": "Gede Santika",
+        "where": "Tirtana",
+        "who": "Harbor master, age 54, from Tirtana.",
+        "unique": "Lives and works in Tirtana.",
+        "design": {
+          "appearance": "Short hair, coat, scroll.",
+          "signature": "scroll",
+          "hook": "From Tirtana."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ni Luh Purnama",
+        "where": "Tirtana",
+        "who": "Spice trader, age 46, from Tirtana.",
+        "unique": "Lives and works in Tirtana.",
+        "design": {
+          "appearance": "Braid hair, apron, basket.",
+          "signature": "basket",
+          "hook": "From Tirtana."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Agus Widodo",
+        "where": "Tirtana",
+        "who": "Coffee house owner, age 40, from Tirtana.",
+        "unique": "Lives and works in Tirtana.",
+        "design": {
+          "appearance": "Short hair, tunic, mug.",
+          "signature": "mug",
+          "hook": "From Tirtana."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ratna Sumarni",
+        "where": "Tirtana",
+        "who": "Batik artist, age 52, from Tirtana.",
+        "unique": "Lives and works in Tirtana.",
+        "design": {
+          "appearance": "Updo hair, dress, brush.",
+          "signature": "brush",
+          "hook": "From Tirtana."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Raden Hartono",
+        "where": "Tirtana",
+        "who": "Steward of the Raja's Pendopo, age 59, from Tirtana.",
+        "unique": "Lives and works in Tirtana.",
+        "design": {
+          "appearance": "Buzz hair, robe, scroll.",
+          "signature": "scroll",
+          "hook": "From Tirtana."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ibu Siti Rahayu",
+        "where": "Tirtana",
+        "who": "Innkeeper, age 58, from Tirtana.",
+        "unique": "Lives and works in Tirtana.",
+        "design": {
+          "appearance": "Updo hair, dress, ladle.",
+          "signature": "ladle",
+          "hook": "From Tirtana."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Kadek Sudarma",
+        "where": "Tirtana",
+        "who": "Jewel enchanter, age 48, from Tirtana.",
+        "unique": "Lives and works in Tirtana.",
+        "design": {
+          "appearance": "Short hair, tunic, hammer.",
+          "signature": "hammer",
+          "hook": "From Tirtana."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Joko Prasetyo",
+        "where": "Tirtana",
+        "who": "Prahu boatwright, age 56, from Tirtana.",
+        "unique": "Lives and works in Tirtana.",
+        "design": {
+          "appearance": "Buzz hair, tunic, hammer.",
+          "signature": "hammer",
+          "hook": "From Tirtana."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Laras Wulandari",
+        "where": "Tirtana",
+        "who": "Gamelan player, age 33, from Tirtana.",
+        "unique": "Lives and works in Tirtana.",
+        "design": {
+          "appearance": "Braid hair, dress, mallet.",
+          "signature": "mallet",
+          "hook": "From Tirtana."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Nyoman Sari",
+        "where": "Tirtana",
+        "who": "Land agent for Tirtana, age 47, from Tirtana.",
+        "unique": "Lives and works in Tirtana.",
+        "design": {
+          "appearance": "Braid hair, coat, scroll.",
+          "signature": "scroll",
+          "hook": "From Tirtana."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [

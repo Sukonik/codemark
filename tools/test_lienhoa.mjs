@@ -8,7 +8,7 @@ globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] }));
 const D = G.D, W = D.world, S = G.S;
 const tile = (x, y) => W.rows[y][x];
-assert.equal(W.width, 700); assert.ok(W.rows.every(r => r.length === 700));
+assert.equal(W.width, 810); assert.ok(W.rows.every(r => r.length === 810));
 const place = W.places.find(p => p.id === 'lienhoa'); assert.ok(place, 'lienhoa place');
 const B = W.buildings.filter(b => b.id.startsWith('lh_')); assert.equal(B.length, 10, 'ten buildings');
 for (const b of B) {

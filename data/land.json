@@ -1024,6 +1024,66 @@
    "price": 900,
    "seller": "Hoang Thi Nga",
    "blurb": "Farm land at the top of the rice terraces, with a ditch of clean water and a barn to build. It pays a little rice money every morning."
+  },
+  {
+   "id": "tr_stilt1",
+   "name": "Harbor Lot 1",
+   "place": "tirtana",
+   "rect": [
+    738,
+    620,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 500,
+   "seller": "Nyoman Sari",
+   "blurb": "A shallow bay on the south shore, where the fishing prahus line up at dawn."
+  },
+  {
+   "id": "tr_stilt2",
+   "name": "Harbor Lot 2",
+   "place": "tirtana",
+   "rect": [
+    752,
+    620,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 520,
+   "seller": "Nyoman Sari",
+   "blurb": "Next to the boatwrights, so you will always know what is being built and how well."
+  },
+  {
+   "id": "tr_joglo1",
+   "name": "Pendopo Hill Lot",
+   "place": "tirtana",
+   "rect": [
+    722,
+    582,
+    7,
+    5
+   ],
+   "size": "medium",
+   "price": 1500,
+   "seller": "Nyoman Sari",
+   "blurb": "A wide lot on the rise west of the Raja's Pendopo. The postholes are measured out already."
+  },
+  {
+   "id": "tr_joglo2",
+   "name": "Terrace View Lot",
+   "place": "tirtana",
+   "rect": [
+    755,
+    582,
+    7,
+    5
+   ],
+   "size": "medium",
+   "price": 1550,
+   "seller": "Nyoman Sari",
+   "blurb": "A lot looking east over the rice terraces. The evenings here come in gold."
   }
  ],
  "blueprints": [
@@ -2120,6 +2180,94 @@
      "name": "Tile roof and lantern",
      "needs": {
       "plank": 10,
+      "stone": 6,
+      "logs": 4
+     },
+     "xp": 110,
+     "minutes": 180
+    }
+   ]
+  },
+  {
+   "id": "tirtana_stilt",
+   "name": "Harbor Stilt House",
+   "sizes": [
+    "small",
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#8a5a3a",
+   "look": "stilt",
+   "places": [
+    "tirtana"
+   ],
+   "blurb": "A teak house on tall posts over the harbor, with a wide porch for drying nets and a ladder straight to your boat. Rest and sleep here with the tide for company.",
+   "stages": [
+    {
+     "name": "Posts",
+     "needs": {
+      "logs": 6,
+      "stone": 2
+     },
+     "xp": 40,
+     "minutes": 90
+    },
+    {
+     "name": "Floor and frame",
+     "needs": {
+      "logs": 4,
+      "plank": 8
+     },
+     "xp": 60,
+     "minutes": 120
+    },
+    {
+     "name": "Thatch roof",
+     "needs": {
+      "plank": 8,
+      "logs": 4
+     },
+     "xp": 80,
+     "minutes": 120
+    }
+   ]
+  },
+  {
+   "id": "joglo_house",
+   "name": "Joglo House",
+   "sizes": [
+    "medium"
+   ],
+   "level": 2,
+   "roof": "#6a3a2a",
+   "look": "joglo",
+   "places": [
+    "tirtana"
+   ],
+   "blurb": "A noble timber house under a tall stepped roof, with four carved posts at its heart and a deep verandah. Rest and sleep here, and receive guests in style.",
+   "stages": [
+    {
+     "name": "Foundation and posts",
+     "needs": {
+      "stone": 10,
+      "logs": 6
+     },
+     "xp": 50,
+     "minutes": 120
+    },
+    {
+     "name": "Frame and walls",
+     "needs": {
+      "logs": 6,
+      "plank": 10
+     },
+     "xp": 80,
+     "minutes": 150
+    },
+    {
+     "name": "Stepped roof",
+     "needs": {
+      "plank": 12,
       "stone": 6,
       "logs": 4
      },

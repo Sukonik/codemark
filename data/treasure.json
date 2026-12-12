@@ -264,6 +264,20 @@
     }
    },
    "rumor": "Ketut says a purple box sits at the foot of the lighthouse stair, where the lamp's shadow falls at dusk."
+  },
+  {
+   "id": "sb_tirtana",
+   "place": "tirtana",
+   "x": 724,
+   "y": 624,
+   "reward": {
+    "gold": 140,
+    "items": {
+     "vanilla_pod": 3,
+     "sandalwood": 1
+    }
+   },
+   "rumor": "Gede says a purple box is buried on the south shore, where the first prahu ever built in Tirtana was pulled up and left to rest."
   }
  ],
  "weapons": [

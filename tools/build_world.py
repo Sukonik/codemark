@@ -1339,6 +1339,50 @@ buildings += TG_BUILDINGS
 crect(685, 596, 685, 600, ":"); crect(682, 600, 685, 600, ":")
 TG_CHESTS = [{"id": "ch_tidegate_1", "x": 611, "y": 587}, {"id": "ch_tidegate_2", "x": 638, "y": 616}]
 TG_LAMPS = [[x, 599] for x in (603, 611, 620, 628, 640)] + [[x, 612] for x in (604, 615, 628, 640)] + [[622, y] for y in (590, 606, 618)] + [[625, y] for y in (590, 606, 618)] + [[593, 599], [662, 594], [662, 605], [669, 594], [669, 605], [675, 599]]
+
+# ---- v0.32 TIRTANA (DRAFT, Indonesia inspired): the map grows 110 more columns east. The first town of Kingdom 5 (Thalassor): joglo halls, a spice exchange, batik dye works, a jewel enchanters' hall and rice terraces, joined to Coral Gate Landing by a boardwalk. ----
+EXT10 = 110
+for _yy, _row in enumerate(g):
+    _row.extend(("~" if 550 <= _yy < 649 else "H") * EXT10)
+for _r in north: _r.extend("T" * EXT10)
+W += EXT10
+TH = (748, 600)
+_blob(TH[0], TH[1], 34, 30, "n", ph=0.9); _blob(TH[0], TH[1], 29, 25, ".", ph=1.7)
+crect(690, 600, 716, 601, "=")                                                  # the Kingdom 5 boardwalk from Coral Gate Landing
+crect(715, 600, 783, 601, ":"); crect(715, 612, 783, 613, ":"); crect(745, 588, 746, 628, ":")   # the street, the south street, the Raja's Avenue
+crect(736, 590, 755, 609, "P")                                                  # Pendopo Square
+crect(745, 600, 746, 601, ":")
+crect(765, 580, 777, 590, "s")                                                  # rice terraces, north-east
+for _yy in range(581, 591, 2): crect(766, _yy, 776, _yy, "W")
+TH_PADS = [(738, 620, 5, 4), (752, 620, 5, 4), (722, 582, 7, 5), (755, 582, 7, 5)]
+for _px, _py, _pw, _ph in TH_PADS:
+    for _yy in range(_py - 1, _py + _ph + 1):
+        for _xx in range(_px - 1, _px + _pw + 1):
+            if g[_yy][_xx] in "n.": g[_yy][_xx] = "."
+TH_BUILDINGS = [
+    {"id": "tir_harbor_house", "name": "Tirtana Harbor House", "kind": "hall", "look": "quayhouse", "x": 719, "y": 594, "w": 6, "h": 6, "roof": "#2a8a8a", "door": [721, 600],
+     "keeper": "Gede Santika", "lines": ["A teal-roofed office at the foot of the boardwalk, with a tide board in three scripts and a brass compass nailed to the doorpost. Spice crates are stacked waist high in the doorway.", "Gede Santika keeps the harbor book. He says Tirtana has welcomed ships since before it had a name, and that the name came later, mostly as an argument."]},
+    {"id": "tir_spice_exchange", "name": "The Spice Exchange", "kind": "shop", "look": "ropeloft", "x": 727, "y": 593, "w": 7, "h": 7, "roof": "#b8602e", "door": [730, 600],
+     "keeper": "Ni Luh Purnama", "lines": ["A tall loft of sacks and scales and little brass spoons. Cloves hang in bundles, vanilla pods lie in a bed of cloth and the whole room smells like the best part of a holiday.", "Ni Luh Purnama prices the coast's spice every morning. She says a good price is one that makes both sides a little unhappy and very well fed."]},
+    {"id": "tir_kopi_house", "name": "The Kopi House", "kind": "shop", "look": "teahouse", "x": 757, "y": 595, "w": 6, "h": 5, "roof": "#5a3a2a", "door": [759, 600],
+     "keeper": "Agus Widodo", "lines": ["A small terrace house with low tables, glass cups and a coal brazier going all day. Satay smoke drifts from the stall at the corner.", "Agus Widodo brews coffee thick enough to hold a spoon upright. He says you let the grounds settle, and so do your opinions."]},
+    {"id": "tir_batik_works", "name": "The Batik Dye Works", "kind": "shop", "look": "dockshed", "x": 765, "y": 594, "w": 7, "h": 6, "roof": "#3a4a8a", "door": [768, 600],
+     "keeper": "Ratna Sumarni", "lines": ["An open shed hung with long cloths drying on bamboo poles, blue and brown and white, patterned like water and flowers. A little copper pen sits on every bench, steaming with hot wax.", "Ratna Sumarni draws the patterns with wax and dips them in dye. She says a mistake is just a new pattern that nobody planned."]},
+    {"id": "tir_pendopo", "name": "The Raja's Pendopo", "kind": "hall", "look": "joglo", "x": 738, "y": 580, "w": 9, "h": 8, "roof": "#6a3a2a", "door": [742, 588],
+     "keeper": "Raden Hartono", "lines": ["A grand open pavilion under a stepped roof on carved teak posts, with a gamelan set waiting in the shade. Governors have been receiving guests here for as long as the posts have been dark.", "Raden Hartono is the steward. He sets the cushions, pours the tea and knows exactly who sits where. He says a pavilion is mostly a promise that the roof will be there."]},
+    {"id": "tir_inn", "name": "The Frangipani Inn", "kind": "shop", "look": "walawwa", "x": 721, "y": 606, "w": 7, "h": 6, "roof": "#a8402a", "door": [724, 612],
+     "keeper": "Ibu Siti Rahayu", "lines": ["A long pillared house around a courtyard of frangipani, with a verandah that catches every breeze. Rooms open onto the water.", "Ibu Siti Rahayu runs the inn. She says a guest is a relative who has not yet been fed."]},
+    {"id": "tir_jewel_hall", "name": "The Jewel Enchanters' Hall", "kind": "shop", "look": "joglo", "x": 730, "y": 604, "w": 8, "h": 8, "roof": "#8a2a4a", "door": [734, 612],
+     "keeper": "Kadek Sudarma", "lines": ["A joglo hall with silver filigree hung in the rafters like frozen rain. A row of workbenches faces the sea, and every bench has a lamp and a small velvet tray.", "Kadek Sudarma sets stones and sings to them while he works. He says Thalassor's best white magic is the kind you wear on your hand."]},
+    {"id": "tir_boatwrights", "name": "The Prahu Boatwrights", "kind": "hall", "look": "boathouse", "x": 760, "y": 606, "w": 8, "h": 6, "roof": "#7a5a3a", "door": [763, 612],
+     "keeper": "Joko Prasetyo", "lines": ["A long shed open to the water with a half-built prahu on the slip, her outrigger resting against the wall. The planks are joined with wooden pegs and nothing else.", "Joko Prasetyo builds boats for the fleet and makes it look like carpentry and feel like a conversation."]},
+]
+for b in TH_BUILDINGS:
+    crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, "%")
+    crect(b["door"][0], b["door"][1], b["door"][0], b["door"][1], ":")
+buildings += TH_BUILDINGS
+TH_CHESTS = [{"id": "ch_tirtana_1", "x": 726, "y": 590}, {"id": "ch_tirtana_2", "x": 772, "y": 618}]
+TH_LAMPS = [[x, 599] for x in (716, 723, 732, 740, 752, 760, 770, 780)] + [[x, 614] for x in (718, 730, 742, 754, 768, 780)] + [[744, y] for y in (590, 604, 618, 626)] + [[747, y] for y in (590, 604, 618, 626)] + [[694, 599], [702, 599], [710, 599]]
 for _x, _y in [(155, 616), (158, 620), (156, 626), (161, 632), (166, 628), (170, 618), (174, 634), (180, 628), (200, 630), (205, 618), (208, 634), (213, 626), (216, 618), (212, 636), (166, 612), (246, 636), (240, 632)]:
     g[_y][_x] = "Q"                                                  # v0.25.5: gem seams in the deep rock (Q: a rock on basalt)
 HD_BUILDINGS = [
@@ -1451,6 +1495,7 @@ world = {
         *TI_CHESTS,   # v0.29.2: one on each of the ten smaller isles
         *LH_CHESTS,   # v0.30: two in Lienhoa
         *TG_CHESTS,   # v0.31: two on the Tidegate
+        *TH_CHESTS,   # v0.32: two in Tirtana
     ],
     "notes": TI_NOTES,   # v0.29.2: readable logbook pages
     "caches": [   # romance quest search spots; each is far from doors, people, plots and chests (tools/test_spacing.mjs checks it)
@@ -1471,7 +1516,8 @@ world = {
         {"id": "yuhold", "name": "Yuhold", "rect": YH},
         {"id": "maravel", "name": "Maravel", "rect": [286, 568, 354, 642]},   # v0.27.4
         {"id": "lienhoa", "name": "Lienhoa", "rect": [514, 570, 578, 640]},
-        {"id": "tidegate", "name": "The Tidegate", "rect": [596, 574, 652, 626]},   # v0.31: harbor island and customs
+        {"id": "tidegate", "name": "The Tidegate", "rect": [596, 574, 652, 626]},
+        {"id": "tirtana", "name": "Tirtana", "rect": [712, 568, 786, 634]},   # v0.32: the first town of Kingdom 5 (DRAFT, Indonesia inspired)   # v0.31: harbor island and customs
         {"id": "coral_gate", "name": "Coral Gate Landing", "rect": [674, 588, 698, 612]},   # v0.31: the first landfall of Kingdom 5   # v0.30: the delta town (DRAFT, Vietnam inspired)
         *[{"id": _id, "name": _nm, "rect": [_cx - _rx - 2, _cy2 - _ry - 2, _cx + _rx + 2, _cy2 + _ry + 2]} for (_id, _nm, _cx, _cy2, _rx, _ry, _k) in TI],   # v0.29: the Twelve Isles
         {"id": "hammerdeep", "name": "Hammerdeep", "rect": HD},
@@ -1529,7 +1575,7 @@ world = {
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *YH_PIER_LAMPS, *MV_LAMPS, *HD_LAMPS, *TI_LAMPS, *LH_LAMPS, *TG_LAMPS],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *YH_PIER_LAMPS, *MV_LAMPS, *HD_LAMPS, *TI_LAMPS, *LH_LAMPS, *TG_LAMPS, *TH_LAMPS],
     "fauna": FAUNA + OR_FAUNA + LY_FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 55, 31], "max": 7},
@@ -1565,6 +1611,7 @@ world = {
         {"enemy": "topaz_octopus", "rect": [386, 556, 400, 566], "max": 2, "sea": True}, {"enemy": "vortex_barracuda", "rect": [386, 636, 400, 646], "max": 2, "sea": True}, {"enemy": "aegis_sea_turtle", "rect": [462, 576, 467, 581], "max": 2, "sea": True},   # v0.29: the outer reef
         {"enemy": "harmony_dugong", "rect": [486, 586, 504, 600], "max": 2, "sea": True}, {"enemy": "aegis_sea_turtle", "rect": [486, 620, 504, 640], "max": 2, "sea": True}, {"enemy": "topaz_octopus", "rect": [490, 554, 574, 566], "max": 2, "sea": True}, {"enemy": "phantom_jelly", "rect": [580, 580, 588, 640], "max": 2, "sea": True},   # v0.30: the delta waters
         {"enemy": "aegis_sea_turtle", "rect": [596, 556, 660, 570], "max": 2, "sea": True}, {"enemy": "topaz_octopus", "rect": [596, 630, 660, 646], "max": 2, "sea": True}, {"enemy": "harmony_dugong", "rect": [668, 556, 698, 580], "max": 2, "sea": True}, {"enemy": "vortex_barracuda", "rect": [668, 620, 698, 646], "max": 2, "sea": True},   # v0.31: the strait and the approach
+        {"enemy": "aegis_sea_turtle", "rect": [700, 556, 790, 568], "max": 2, "sea": True}, {"enemy": "topaz_octopus", "rect": [700, 634, 790, 646], "max": 2, "sea": True}, {"enemy": "harmony_dugong", "rect": [790, 580, 808, 620], "max": 2, "sea": True},   # v0.32: the spice coast waters
         {"enemy": "rift_hammerhead", "rect": [262, 552, 369, 566], "max": 2, "sea": True},   # v0.27.5: deep water around Maravel
         {"enemy": "vortex_barracuda", "rect": [262, 552, 369, 566], "max": 3, "sea": True},
         {"enemy": "cold_manta", "rect": [355, 568, 368, 646], "max": 2, "sea": True},

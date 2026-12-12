@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.32",
+   "name": "Tirtana: the Spice Coast",
+   "date": "2026-12-12",
+   "commit": "abb25a5",
+   "summary": "The first town of Kingdom 5 (Thalassor), past Coral Gate Landing: Tirtana, a spice-trade harbor with coffee, batik, silver filigree, joglo houses and prahu boats. All people and lore are DRAFT.",
+   "highlights": [
+    "New harbor town Tirtana with a plaza, rice terraces and a Raja's Pendopo",
+    "Five shops: Spice Exchange, Kopi House, Batik Dye Works, Jewel Hall and the Frangipani Inn",
+    "Seven new items, ten proposed people and the quest A Gift for the Raja's Table",
+    "Two new house designs (Harbor Stilt House, Joglo House) and four plots"
+   ],
+   "screenshots": [
+    "plaza.jpg",
+    "boatwrights.jpg"
+   ]
+  },
+  {
    "version": "v0.31.1",
    "name": "Gate Fix",
    "date": "2026-12-11",
