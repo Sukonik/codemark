@@ -4,7 +4,7 @@
    "version": "v0.33.3",
    "name": "Reef Performance",
    "date": "2026-12-12",
-   "commit": "pending",
+   "commit": "2e0abd8",
    "summary": "The reef mobs finally spawn in the Coral Wilds, at the right size, and the reef does less work each frame.",
    "highlights": [
     "Fix: reef mobs now spawn in the Coral Wilds",
