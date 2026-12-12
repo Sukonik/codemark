@@ -12,6 +12,7 @@ import { weaponIconURL } from './textures.js';
 import { itemIcon } from './itemart.js';
 import * as Music from './music.js';
 import * as Maps from './maps.js';
+import * as WM from './worldmap.js';
 import * as QC from './quest-compass.js';
 import * as V from './viewport.js';
 import { frame as v6frame } from '../sprite-studio/versions/v9/engine.js';
@@ -182,10 +183,13 @@ export function startHud() {
   $('btnWeapon').onclick = () => openWheel();
   document.querySelectorAll('[data-qi]').forEach(b => { b.onclick = () => openMenu(b.dataset.qi); });   // v0.12.7: backpack, weapons, magic
   $('btnRide').onclick = () => (UI.onHorse || UI.onRide)();
-  $('btnMap').onclick = () => openMenu('map');
+  $('btnMap').onclick = () => openMapChooser();
   $('btnQuestCompass').onclick = () => openQuestCompass(); refreshCompassButton();
   $('questCompassGuide').onclick = () => openQuestCompass();
-  { const r = $('compassRibbon'); r.onclick = () => openQuestCompass(); r.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openQuestCompass(); } }; }
+  { const r = $('compassRibbon'); let t = null, held = false;   // v0.35: tapping the compass works like the Locate pin (guide me, or stop); hold it for the Quest Compass
+    r.onpointerdown = e => { held = false; clearTimeout(t); t = setTimeout(() => { held = true; openQuestCompass(); }, 500); };
+    r.onpointerup = () => { clearTimeout(t); if (!held) locateBest(); held = false; }; r.onpointercancel = () => clearTimeout(t); r.onclick = null;
+    r.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); locateBest(); } }; }
   wireLocateButton(); { const tt = $('questTrack'); if (tt) tt.addEventListener('click', e => { if (e.target.closest('[data-qtx]')) { e.stopPropagation(); dismissedQuest = lastQuestHtml; refreshQuest(); refreshCompassGuide(); return; } const b = e.target.closest('[data-locate]'); if (b) { e.stopPropagation(); locate(b.dataset.locate); } }); }
   $('btnVehicle').onclick = () => { if (G.vehRiding()) { toast(G.vehDismount().msg, 'good'); refreshHud(); } else openMenu('vehicle'); };
   $('btnDog').onclick = () => UI.onDog && UI.onDog(); $('btnCat').onclick = () => UI.onCat && UI.onCat(); $('btnEagle').onclick = () => UI.onEagle && UI.onEagle(); if ($('btnFish')) $('btnFish').onclick = () => UI.onFish && UI.onFish();
@@ -859,7 +863,7 @@ export function hotkey(r) {
   if (r.id === 'wheel') return openWheel();
   if (r.id === 'spellwheel') return openSpellWheel();
   if (/^spell[1-4]$/.test(r.id)) return UI.onCastSlot && UI.onCastSlot(+r.id.slice(5) - 1);
-  if (r.id === 'map') return openMenu('map');
+  if (r.id === 'map') return openMapChooser();
   if (r.id === 'locate') return locateBest();
   if (r.id === 'ride') return UI.onRide && UI.onRide();
   if (r.id === 'enhance') return openEnhance();
@@ -880,7 +884,7 @@ const MENU = [
   { id: 'spells', label: 'Magic', pages: ['magic'] },
   { id: 'quests', label: 'Quests', pages: ['quests', 'questCompass', 'jobs', 'story'] },
   { id: 'status', label: 'Status', pages: ['status'] },
-  { id: 'world', label: 'World', pages: ['map', 'land', 'farm', 'guilds', 'houses', 'bestiary', 'log'] },
+  { id: 'world', label: 'World', pages: ['worldmap', 'map', 'land', 'farm', 'guilds', 'houses', 'bestiary', 'log'] },
   { id: 'business', label: 'Business', pages: ['books', 'reports', 'ventures'] },
   { id: 'people', label: 'People', pages: ['followers', 'companions', 'staff', 'horse', 'vehicle', 'markbook'] },
   { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
@@ -904,6 +908,7 @@ export function openMenu(active) {
     { id: 'jobs', label: 'Jobs and Bases', render: renderJobs, bind: bindJobs },
     { id: 'story', label: 'Story', render: renderStory },
     { id: 'status', label: 'Kingdom Status', render: renderStatus },
+    { id: 'worldmap', label: 'World Map', render: renderWorldMap, bind: bindWorldMap },
     { id: 'map', label: 'Town Map', render: renderMap, bind: bindMap },
     { id: 'land', label: 'Land', render: renderLand, bind: bindLand },
     { id: 'farm', label: 'Farm', render: renderFarm, bind: bindFarm, on: G.ownsLand() },
@@ -1107,6 +1112,59 @@ function bindQuestCompass(body) {
  };
 }
 
+
+// ---- v0.35: the Map button offers the World Map or the Town Map; the World Map has fog, discovery markers, a place marker and a full screen view ----
+export function openMapChooser() {
+  choose('Map', 'Which map would you like to open?', [{ id: 'world', label: 'World Map' }, { id: 'town', label: 'Town Map' }, { id: 'x', label: 'Never mind' }], id => { if (id === 'world') openMenu('worldmap'); else if (id === 'town') openMenu('map'); });
+}
+let wmView = { zoom: 1, placing: false, sel: '', key: false };
+let wmFull = null;   // the full screen overlay element, when open
+function wmHtml() {
+  WM.syncDiscovered(); const d = WM.dims(), nav = compassNav(), mk = WM.markers(), you = WM.youAt(), cnt = WM.counts(), pct = (v, t) => (v / t * 100).toFixed(2) + '%';
+  const sel = mk.find(m => m.id === wmView.sel), full = !!wmFull;
+  const tool = (a, label, on = false) => `<button class="r-btn r-btn--sm ${on ? 'r-btn--default' : 'r-btn--outline'}" data-wm="${a}" ${on ? 'aria-pressed="true"' : ''}>${label}</button>`;
+  const tools = `<div class="wmTools" role="group" aria-label="Map tools">${tool('zout', 'Zoom −')}${tool('zin', 'Zoom +')}${tool('me', 'Find me')}${tool('place', wmView.placing ? 'Cancel marker' : 'Place marker', wmView.placing)}${nav.waypoint ? tool('clear', 'Clear marker') : ''}${tool('full', full ? 'Standard map' : 'Full screen')}${full ? tool('close', 'Close') : ''}</div>`;
+  const lab = WM.labels().map(l => `<span class="wmLb${l.on ? ' on' : ''}${l.kingdom ? ' k' : ''}${l.unknown ? ' unk' : ''}" style="left:${pct(l.x, d.w)};top:${pct(l.my, d.h)}">${esc(l.text)}</span>`).join('');
+  const pins = mk.map(m => `<button class="wmMk k-${m.kind}${m.id === wmView.sel ? ' sel' : ''}" style="left:${pct(m.x, d.w)};top:${pct(m.my, d.h)}" data-wmk="${m.id}" aria-label="${esc(m.name)} (${esc(m.kindLabel)})" title="${esc(m.name)}">${WM.iconSvg(m.icon, 15)}</button>`).join('');
+  const wp = nav.waypoint ? `<span class="wmPin" style="left:${pct(nav.waypoint.x, d.w)};top:${pct(nav.waypoint.y + WM.oy(), d.h)}" title="Your marker">${WM.iconSvg('pin', 22)}</span>` : '';
+  const card = sel ? `<div class="wmCard"><span class="wmCardIc">${WM.iconSvg(sel.icon, 22)}</span><span class="grow"><b>${esc(sel.name)}</b><small>${esc(sel.kindLabel)}</small></span><button class="r-btn r-btn--sm r-btn--default" data-wm="guide">Guide me there</button></div>` : wmView.placing ? `<p class="wmNote">Tap the map to drop your marker. The compass will guide you to it.</p>` : `<p class="wmNote">Tap an icon for its name, or choose Place marker. Unexplored land shows as a pale outline, so you can see how far the world goes.</p>`;
+  const kinds = Object.entries(G.D.worldmap.kinds).map(([k, v]) => ({ k, v, list: mk.filter(m => m.kind === k) })).filter(g => g.list.length);
+  const key = `<details class="wmKey"${wmView.key ? ' open' : ''}><summary>Key and places found (${cnt.got} of ${cnt.all})</summary>${kinds.map(g => `<h4>${esc(g.v)}</h4><ul class="list">${g.list.map(m => `<li class="row"><i class="wmKi k-${m.kind}">${WM.iconSvg(m.icon, 14)}</i><span class="grow"><b>${esc(m.name)}</b></span></li>`).join('')}</ul>`).join('')}</details>`;
+  return `${tools}<div class="wmScroll"><div class="wmStage" style="width:${wmView.zoom * 100}%" data-wmstage><canvas class="wmCanvas" aria-label="World map"></canvas>${lab}${pins}${wp}<span class="wmYou" style="left:${pct(you.x, d.w)};top:${pct(you.my, d.h)}" title="You are here"></span></div></div>${card}<p class="wmNote">You have explored about ${cnt.pct}% of the charted land. Walk, sail and dive to clear the fog.</p>${key}`;
+}
+function renderWorldMap() { return `<div class="wmWrap">${wmHtml()}</div>`; }
+function bindWorldMap(body) { wmBind(body, () => renderSheet()); }
+function wmBind(root, redo) {
+  const cv = root.querySelector('.wmCanvas'); if (cv) WM.draw(cv);
+  const sc = root.querySelector('.wmScroll'); if (sc && wmView.keepScroll) { sc.scrollLeft = wmView.keepScroll[0]; sc.scrollTop = wmView.keepScroll[1]; wmView.keepScroll = null; }
+  const again = () => { const s = root.querySelector('.wmScroll'); if (s) wmView.keepScroll = [s.scrollLeft, s.scrollTop]; redo(); };
+  root.onclick = e => {
+    const mk = e.target.closest('[data-wmk]'); if (mk) { wmView.sel = mk.dataset.wmk; wmView.placing = false; return again(); }
+    const b = e.target.closest('[data-wm]');
+    if (b) {
+      const a = b.dataset.wm, nav = compassNav();
+      if (a === 'zin') wmView.zoom = Math.min(5, wmView.zoom + 1); else if (a === 'zout') wmView.zoom = Math.max(1, wmView.zoom - 1);
+      else if (a === 'place') wmView.placing = !wmView.placing;
+      else if (a === 'clear') { nav.waypoint = null; if (nav.guide?.kind === 'waypoint') nav.guide = null; refreshCompassGuide(); }
+      else if (a === 'guide') { const m = WM.markers().find(x => x.id === wmView.sel); if (m) { const p = { x: m.x, y: m.y, label: m.name }; nav.waypoint = p; nav.guide = { kind: 'waypoint', point: p }; nav.show = true; refreshCompassGuide(); toast(`Guiding you to ${m.name}.`, 'good'); } }
+      else if (a === 'full') { if (wmFull) return wmClose(); return wmOpenFull(); }
+      else if (a === 'close') return wmClose();
+      else if (a === 'me') { const s = root.querySelector('.wmScroll'), st = root.querySelector('.wmStage'), y = WM.youAt(), d = WM.dims(); if (s && st) { s.scrollLeft = st.clientWidth * y.x / d.w - s.clientWidth / 2; s.scrollTop = st.clientHeight * y.my / d.h - s.clientHeight / 2; } return; }
+      return again();
+    }
+    const st = e.target.closest('[data-wmstage]');
+    if (st && wmView.placing) {   // drop a marker where you tapped
+      const r = st.getBoundingClientRect(), d = WM.dims(), nav = compassNav(), p = { x: Math.max(0, Math.min(d.w - 1, Math.round((e.clientX - r.left) / r.width * d.w))), y: Math.max(-WM.oy(), Math.min(d.h - WM.oy() - 1, Math.round((e.clientY - r.top) / r.height * d.h) - WM.oy())), label: 'Map marker' };
+      nav.waypoint = p; nav.guide = { kind: 'waypoint', point: p }; nav.show = true; wmView.placing = false; refreshCompassGuide(); toast('Marker placed. The compass will guide you there.', 'good'); again();
+    }
+  };
+}
+function wmOpenFull() {
+  wmClose(true); const el = document.createElement('div'); el.id = 'wmFull'; el.className = 'wmFull'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'World map, full screen'); document.body.appendChild(el); wmFull = el;
+  const redo = () => { el.innerHTML = `<div class="wmWrap full">${wmHtml()}</div>`; wmBind(el, redo); }; redo();
+  el._esc = e => { if (e.key === 'Escape') { e.stopPropagation(); wmClose(); } }; document.addEventListener('keydown', el._esc, true);
+}
+function wmClose(quiet) { if (!wmFull) return; document.removeEventListener('keydown', wmFull._esc, true); wmFull.remove(); wmFull = null; if (!quiet) { try { renderSheet(); } catch {} } }
 let mapView = { town: '', tab: 'map' };
 function renderMap() {
   const here = Maps.currentTown(), id = mapView.town && Maps.towns().some(t => t.id === mapView.town) ? mapView.town : here, known = Maps.knownTowns();
