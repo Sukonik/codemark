@@ -1383,8 +1383,9 @@ export class WorldScene extends Phaser.Scene {
   checkGate() {                                                           // v0.12: a closed gate turns you back until its flag is set
     const S = G.S, tx = Math.floor(S.pos.x / T), ty = Math.floor(S.pos.y / T);
     const gt = (G.D.world.gates || []).find(g => !S.flags[g.flag] && tx >= g.rect[0] && tx <= g.rect[2] && ty >= g.rect[1] && ty <= g.rect[3]);
-    if (!gt || this.time.now < (this.gateAt || 0)) return;
-    this.gateAt = this.time.now + 1500; S.pos.x = gt.back[0] * T + 16; S.pos.y = gt.back[1] * T + 16; this.trail.length = 0; toast(gt.msg, 'bad big');
+    if (!gt) return;
+    S.pos.x = gt.back[0] * T + 16; S.pos.y = gt.back[1] * T + 16; this.trail.length = 0;       // v0.31.1: always turn you back, so a fast second run cannot slip through the gate
+    if (this.time.now >= (this.gateAt || 0)) { this.gateAt = this.time.now + 1500; toast(gt.msg, 'bad big'); }   // the cooldown only limits the message
   }
   checkToll() {                                                           // the river toll: pay, or the boat is turned back north
     const S = G.S, t = G.tollAt(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)); if (!t || this.time.now < (this.tollAt || 0)) return;
