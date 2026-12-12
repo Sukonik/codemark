@@ -33,4 +33,9 @@ const f0 = S.worldmap.fog.split('1').length - 1, a1 = WM.readChart('aldermark');
 assert.ok(WM.markers().some(m => m.id === 'lyceria' || m.id === 'kingsreach' || m.id === 'gateway') , 'charted places show');
 assert.ok(WM.markers().filter(m => m.charted).every(m => !G.S.discovered.includes(m.id)), 'charted means not yet found');
 assert.ok(!WM.readChart('nope'));
+// v0.35.2: the blue goblin village (Teahaven) is on the map, and the region inset follows you
+const th = wm.markers.find(m => m.id === 'teahaven'); assert.ok(th && th.kind === 'goblin' && wm.kinds.goblin === 'Blue goblin village' && wm.icons.goblin);
+G.discover('teahaven'); assert.ok(WM.markers().some(m => m.id === 'teahaven' && m.kind === 'goblin'));
+S.pos.x = 50 * 32; S.pos.y = -20 * 32; assert.equal(WM.regionName(), 'Teahaven'); const rw = WM.regionWindow(); assert.equal(rw.n, WM.REGION_HALF * 2); assert.ok(WM.regionMarkers().some(m => m.id === 'teahaven' && m.rx >= 0 && m.rx <= 100));
+S.pos.x = 600 * 32; S.pos.y = 200 * 32; assert.ok(/open land|Near/.test(WM.regionName()), 'empty square has a name');
 console.log('World Map tests passed.');
