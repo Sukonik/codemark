@@ -4,7 +4,7 @@
    "version": "v0.35",
    "name": "World Map",
    "date": "2026-12-12",
-   "commit": "pending",
+   "commit": "b6e09c8",
    "summary": "The Map button now offers a World Map or a Town Map. The World Map covers the whole chart under fog, grows as you explore, and marks each place you find with its own icon.",
    "highlights": [
     "Map button: World Map or Town Map",
