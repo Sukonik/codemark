@@ -5,7 +5,7 @@ import * as Maps from './maps.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, registerPerson, ensureWalk, registerActor, registerMob, registerAnimal } from './v6people.js';
 import { UI, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, setSeaChip, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, offerLocate, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
-import { makeTileset, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makeUpgradeArt, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
+import { makeTileset, makeFishPets, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makeUpgradeArt, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
 import * as C from './controls.js';
@@ -29,7 +29,7 @@ export class WorldScene extends Phaser.Scene {
     this.oy = NORTH.length; this.cols = W.width; this.rows = W.height + this.oy; const ALLROWS = [...NORTH, ...W.rows]; this.allRows = ALLROWS;
     this.cooldown = 0; this.minuteAcc = 0; this.saveAcc = 0; this.regenAcc = 0; this.spawnAcc = 0; this.lowHpAt = -1e9;
 
-    registerTreeChars(G.D.world.treeChars); makeTrees(this, G.D.trees?.trees); makeTileset(this); makeVehicles(this); makeUpgradeArt(this); makeProps(this); makeJungle(this); makeBeasts(this); makePaperBoss(this); makeMarkShrine(this);
+    registerTreeChars(G.D.world.treeChars); makeTrees(this, G.D.trees?.trees); makeTileset(this); makeFishPets(this, G.D.pets?.fishes); makeVehicles(this); makeUpgradeArt(this); makeProps(this); makeJungle(this); makeBeasts(this); makePaperBoss(this); makeMarkShrine(this);
     makePerson(this, 'hero', { cloak: S.crest.c1, trim: S.crest.c2 === S.crest.c1 ? '#e8c15a' : S.crest.c2 });
     this.v6 = {};                                       // v0.26: people are drawn the first time you walk near them (see upgradeNpc), not all 260 at launch
     this.v6recipe = id => D.sprites.people?.[id] || D.sprites.outfits?.[id];
@@ -234,7 +234,7 @@ export class WorldScene extends Phaser.Scene {
     UI.cast = id => this.castSpell(id).lines;
     UI.onRide = () => this.toggleRide();
     UI.onHorse = () => this.horseMenu();
-    UI.onDog = () => this.petMenu('dog'); UI.onCat = () => this.petMenu('cat'); UI.onEagle = () => this.petMenu('eagle'); UI.eagleFish = () => this.eagleFish(); UI.eagleScout = () => this.eagleScout();
+    UI.onDog = () => this.petMenu('dog'); UI.onCat = () => this.petMenu('cat'); UI.onEagle = () => this.petMenu('eagle'); UI.onFish = () => this.petMenu('fish'); UI.eagleFish = () => this.eagleFish(); UI.eagleScout = () => this.eagleScout();
     UI.dogPos = k => { const id = G.petOutId(k || 'dog'), sp = id && this.dogSprite(id); return sp ? { x: sp.gx ?? sp.x, y: sp.gy ?? sp.y } : { x: G.S.pos.x, y: G.S.pos.y }; };
     UI.handlers.onSleep = full => this.sleep(full);
     UI.handlers.onDock = dock => openDock(dock, { fish: () => { this.fishUntil = this.time.now + 90000; this.fish(); }, sail: d => this.startSail(d), ferry: (d, to) => this.ferryRide(d, to) });
@@ -429,7 +429,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateResources(time);
     this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); updateDungeons(this, time, delta);
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
-    this.updateFollowers(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateStrays(time); this.updateHomeDogs(time);
+    this.updateFollowers(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateFish(time); this.updateStrays(time); this.updateHomeDogs(time);
     this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.updateWalkers(time, delta);
     this.syncSprites(time);
@@ -1783,14 +1783,14 @@ export class WorldScene extends Phaser.Scene {
       id => { if (id === 'on' || id === 'off') this.toggleRide(); else if (id.startsWith('swap:')) { G.stableSwap(+id.slice(5)); toast(`${G.horse().name} is ready to ride.`, 'good'); refreshHud(); } else if (id === 'card') openMenu('companions'); });
   }
   petMenu(kind) {                                                       // v0.18.4: the dog, cat and eagle buttons: call, wait, camp, house (+ eagle fish and scout)
-    const S = G.S, own = G.petList(kind), noun = kind, shopIds = { dog: ['dog_shop', 'applewick_kennel'], cat: ['cat_shop', 'applewick_cattery'], eagle: ['bird_shop', 'applewick_aviary'] }[kind];
+    const S = G.S, own = G.petList(kind), noun = kind, shopIds = { dog: ['dog_shop', 'applewick_kennel'], cat: ['cat_shop', 'applewick_cattery'], eagle: ['bird_shop', 'applewick_aviary'], fish: ['cs_fish_shop'] }[kind];
     if (!own.length) { const n = G.nearestOf(shopIds); return dialog([[noun[0].toUpperCase() + noun.slice(1), `You do not have a${kind === 'eagle' ? 'n' : ''} ${noun} yet. ${n ? `The ${n.name} is ${n.tiles} steps ${n.dir === 'right here' ? 'from here' : 'to the ' + n.dir}. ` : ''}${kind === 'dog' ? 'A castle also gives you a free dog. ' : kind === 'cat' ? 'Strays and house cats can be adopted too. ' : ''}`.trim()]]); }
     const cur = G.petOutId(kind), opts = own.filter(id => id !== cur).map(id => ({ id: 'call:' + id, label: `Call ${G.petName(id)} (${G.petState(id)})` })), nm = cur && G.petName(cur);
     if (cur) opts.push({ id: 'wait', label: `${nm}: wait here` }, { id: 'camp', label: `${nm}: back to camp` }, { id: 'house', label: `${nm}: send to a house` });
     if (kind === 'eagle' && cur) opts.push({ id: 'fish', label: `${nm}: catch a fish` }, { id: 'scout', label: `${nm}: scout nearby` });
     opts.push({ id: 'card', label: `${noun[0].toUpperCase() + noun.slice(1)} settings` }, { id: 'x', label: 'Never mind' });
-    choose(noun[0].toUpperCase() + noun.slice(1), `${cur ? `${nm} is with you.` : `No ${noun} is with you.`} ${noun[0].toUpperCase() + noun.slice(1)}s owned: ${own.length}/${G.PET_CAP}. Call one and it comes straight to you.`, opts, id => {
-      if (id.startsWith('call:')) { const d = id.slice(5); G.petCall(d); const sp = this.dogSprite(d); if (sp) { sp.setPosition(S.pos.x - 24, S.pos.y + 6); sp.gx = sp.gy = undefined; } toast(`${G.petName(d)} ${kind === 'eagle' ? 'swoops in' : 'comes running'}.`, 'good'); }
+    choose(noun[0].toUpperCase() + noun.slice(1), `${cur ? `${nm} is with you.` : `No ${noun} is with you.`} ${noun[0].toUpperCase() + noun.slice(1)}${kind === 'fish' ? '' : 's'} owned: ${own.length}/${G.PET_CAP}. Call one and it comes straight to you.`, opts, id => {
+      if (id.startsWith('call:')) { const d = id.slice(5); G.petCall(d); const sp = this.dogSprite(d); if (sp) { sp.setPosition(S.pos.x - 24, S.pos.y + 6); sp.gx = sp.gy = undefined; } toast(`${G.petName(d)} ${kind === 'eagle' ? 'swoops in' : kind === 'fish' ? 'swims over' : 'comes running'}.`, 'good'); }
       else if (id === 'wait') { const sp = this.dogSprite(cur), gy = sp?.gy ?? sp?.y ?? S.pos.y; G.petWait(kind, sp?.gx ?? sp?.x ?? S.pos.x, gy); toast(`${nm} will wait here.`, 'good'); }
       else if (id === 'camp') { G.petCamp(cur); toast(`${nm} heads back to camp.`, 'good'); }
       else if (id === 'fish') return this.eagleFish();
@@ -2064,6 +2064,20 @@ export class WorldScene extends Phaser.Scene {
     const n = pool[Math.floor(Math.random() * pool.length)]; if (!n) return;
     n.downUntil = this.time.now + K.ms; this.float(n.s.x, n.s.y - 50, 'knocked out', '#ffb3a6');
     if (!G.S.tips.knockWarn) { G.S.tips.knockWarn = 1; lumen(`${n.name.split(' ')[0]} is knocked out. They never die: they get up at a camp, hut or town, or after a while.`, 7000); }
+  }
+  // v0.33.1 reef fish pets: one fish swims beside you underwater. Bold fish hit the nearest hostile foe, calm fish now and then find a reef good.
+  updateFish(time) {
+    const S = G.S, id = G.petOutId('fish'), show = !!id && G.fishOn() && G.underwater() && !this.sailing && !!this.textures.exists('fishpet_' + id);
+    if (!show) { if (this.fishSp) this.fishSp.setVisible(false); return; }
+    if (!this.fishSp || this.fishSp.fid !== id) { if (this.fishSp) this.fishSp.destroy(); this.fishSp = this.add.image(S.pos.x - 26, S.pos.y - 18, 'fishpet_' + id).setScale(0.7); this.fishSp.fid = id; }
+    const sp = this.fishSp, d = G.petDef(id), bob = Math.sin(time / 380) * 4, tx = S.pos.x - 26 + Math.cos(time / 1100) * 10, ty = S.pos.y - 22 + bob;
+    sp.setVisible(true).setPosition(sp.x + (tx - sp.x) * 0.08, sp.y + (ty - sp.y) * 0.08).setDepth(S.pos.y + 2).setFlipX(S.pos.x < sp.x);
+    if (d?.traits && time > (this.fishHitAt || 0)) {
+      let best = null, bd = 130; for (const m of this.slimes) { if (m.hp <= 0 || (m.cfg.neutral && !m.provoked) || !m.cfg.reef) continue; const q = Math.hypot(m.x - sp.x, m.y - sp.y); if (q < bd) { bd = q; best = m; } }
+      if (best) { this.fishHitAt = time + d.traits.everyMs; this.hitSrc = 'pet'; this.hurtSlime(best, d.traits.hit); this.float(sp.x, sp.y - 20, G.petName(id) + '!', '#8ad8ff'); }
+    } else if (d?.finds && time > (this.fishFindAt ||= time + 60000)) {
+      this.fishFindAt = time + 90000; const f = G.fishFind(id); if (f) { this.float(sp.x, sp.y - 24, `${G.petName(id)} found ${G.item(f)?.name || f}`, '#9fe8c8'); refreshHud(); }
+    }
   }
   // v0.33 signature powers of the Thatch siblings (data: follower.power). Automatic, on a cooldown, no extra buttons.
   followerPower(n, def, time) {

@@ -7995,6 +7995,21 @@
         "kingdom": "Thalassor",
         "design_status": "draft",
         "proposed": true
+      },
+      {
+        "name": "Nyi Ratih",
+        "where": "Coral Square",
+        "who": "Keeper of the Finwise Fish Shop, age 38.",
+        "unique": "Lives and works in Coral Square.",
+        "design": {
+          "appearance": "Braid hair, dress, basket.",
+          "signature": "basket",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
       }
     ]
   },

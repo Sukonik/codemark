@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.33.1",
+   "name": "Reef Fish Pets",
+   "date": "2026-12-12",
+   "commit": "18fa826",
+   "summary": "Optional fish companions from the new Finwise Fish Shop in Coral Square. Bold fish fight, calm fish fetch reef treasures, and the whole thing can be switched off in Settings.",
+   "highlights": [
+    "Finwise Fish Shop and keeper Nyi Ratih",
+    "Eight fish: bold fighters and calm finders",
+    "Fish button and menu built like the eagle companion",
+    "Shares the pet limit; toggle in Settings"
+   ],
+   "screenshots": [
+    "fish-companion.jpg",
+    "fish-menu-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.33",
    "name": "Coral Square",
    "date": "2026-12-12",
