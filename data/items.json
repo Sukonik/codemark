@@ -2101,6 +2101,42 @@
     "label": "Unfold"
    },
    "blurb": "A folded chart. The spice harbor, the Coral Wilds and Coral Square. Unfold it to open this part of your World Map and see which places are worth finding."
+  },
+  {
+   "id": "pilot_ribbon",
+   "name": "Pilot's ribbon",
+   "value": 70,
+   "color": "#2a7ad0",
+   "icon": "gem",
+   "cat": "treasure",
+   "blurb": "A blue silk ribbon the Current-Pilots tie to a diver they trust."
+  },
+  {
+   "id": "splicer_graft",
+   "name": "Splicer's graft",
+   "value": 70,
+   "color": "#e8806a",
+   "icon": "gem",
+   "cat": "treasure",
+   "blurb": "A living coral graft in a little glass tube. It will outlast you."
+  },
+  {
+   "id": "warden_pin",
+   "name": "Warden's pearl pin",
+   "value": 70,
+   "color": "#ece8e0",
+   "icon": "gem",
+   "cat": "treasure",
+   "blurb": "A pearl pin worn by the Pearl-Wardens. It means the clams like you."
+  },
+  {
+   "id": "tapper_lantern",
+   "name": "Tapper's vent lantern",
+   "value": 70,
+   "color": "#e8e040",
+   "icon": "gem",
+   "cat": "treasure",
+   "blurb": "A tiny lantern fed by a warm vent. It never goes out."
   }
  ],
  "fishing": {

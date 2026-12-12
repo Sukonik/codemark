@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.33.4 Reef Factions and Ketak Missions** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.33.4/) · [guide](#reef-factions-and-ketak-missions-v0334)) 2026-12-12. v0.33.4: Reef Factions and Ketak Missions. Befriend four reef factions, then take Oren Vale's three Ketak ranks to strengthen your guild followers.
+
 **v0.35.2 L-Shape Map** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.35.2/) · [guide](#l-shape-map-v0352)) 2026-12-12. v0.35.2: L-Shape Map. A Where you are inset fills the elbow of the chart, and the Blue Goblin village is back on the map.
 
 **v0.35.1 Clean Map and Charts** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.35.1/) · [guide](#clean-map-and-charts-v0351)) 2026-12-12. v0.35.1: Clean Map and Charts. The World Map is cleaner, and regional charts from shops open a whole area.
@@ -400,7 +402,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.35.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.33.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.33.4** Reef Factions and Ketak Missions | 2026-12-12 | Reef factions, Ketak Guild missions, stronger guild followers | [Play](https://sukonik.github.io/codemark/versions/v0.33.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.33.4/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.35.2** L-Shape Map | 2026-12-12 | L-shape World Map with a region inset; Blue Goblin village restored | [Play](https://sukonik.github.io/codemark/versions/v0.35.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.35.2/m/) | [source](https://github.com/Sukonik/codemark/commit/0a284a9) |
 | **v0.35.1** Clean Map and Charts | 2026-12-12 | Cleaner World Map and seven buyable regional charts | [Play](https://sukonik.github.io/codemark/versions/v0.35.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.35.1/m/) | [source](https://github.com/Sukonik/codemark/commit/6c6c2ae) |
 | **v0.35** World Map | 2026-12-12 | World Map: fog, discovery icons, place marker, full screen; Map button chooses World or Town; compass tap works like Locate | [Play](https://sukonik.github.io/codemark/versions/v0.35/) | [Phone](https://sukonik.github.io/codemark/versions/v0.35/m/) | [source](https://github.com/Sukonik/codemark/commit/b6e09c8) |
@@ -1174,6 +1177,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Reef Factions and Ketak Missions (v0.33.4)
+
+Reef factions, Ketak ranks.
 
 ## L-Shape Map (v0.35.2)
 
@@ -2112,7 +2119,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.35.2). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.33.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
