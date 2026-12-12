@@ -12,5 +12,8 @@ mob("bore_worm_bastion", "Bore-Worm Bastion", 70, 3, 8, 50, tier="epic", neutral
 mob("crown_spore_matriarch", "Crown-Spore Matriarch", 90, 7, 18, 160, tier="epic", aggro=100, thorns=0.3, stun=1200, hitMs=1700, drop="sulfur_crystal", dropChance=0.9, scale=1.0, blurb="A crown-of-thorns starfish that has swallowed a whole garden. Slow, spiky and rare.")
 mob("pistol_snapper_swarm", "Pistol-Snapper Swarm", 8, 3, 50, 18, aggro=130, pack=True, stun=800, hours=[6, 19], drop="coral_shard", dropChance=0.4, scale=0.55, blurb="Snapping shrimp in a crowd. Each snap is a tiny shock. Daytime only.")
 mob("nautilus_anchor_drifter", "Nautilus Anchor-Drifter", 55, 4, 14, 55, tier="epic", neutral=True, maxHit=4, drop="pearl", dropChance=0.6, scale=0.9, blurb="An ancient shelled drifter that holds its place in the current. Calm unless struck, and the shell takes the edge off hits.")
+# v0.33.3: reef sprites are drawn at 2x, so they were shown about twice too big next to people. Fit every reef mob once (the "fit" flag stops a second run from shrinking them again).
+for e in E.values():
+    if e.get("reef") and not e.get("fit"): e["scale"] = round(e.get("scale", 0.7) * 0.6, 2); e["fit"] = True
 (R / "data/items.json").write_text(json.dumps(ij, indent=1, ensure_ascii=False) + "\n")
-print("reef life: 6 mobs")
+print("reef life: 6 mobs, all reef mobs fitted")

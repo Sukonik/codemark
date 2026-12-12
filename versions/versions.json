@@ -1,6 +1,31 @@
 {
  "versions": [
   {
+   "version": "v0.33.3",
+   "name": "Reef Performance",
+   "date": "2026-12-12",
+   "commit": "pending",
+   "summary": "The reef mobs finally spawn in the Coral Wilds, at the right size, and the reef does less work each frame.",
+   "highlights": [
+    "Fix: reef mobs now spawn in the Coral Wilds",
+    "Reef mobs and pack mates drawn at the right size",
+    "Underwater tint and lamps updated only when needed",
+    "New town, follower and hunter screenshots"
+   ],
+   "screenshots": [
+    "square-day.jpg",
+    "square-north.jpg",
+    "square-south.jpg",
+    "square-night.jpg",
+    "wilds-followers.jpg",
+    "hunters-day.jpg",
+    "hunters-night.jpg",
+    "calm-guardians.jpg",
+    "reef-oddities.jpg",
+    "phone-wilds.jpg"
+   ]
+  },
+  {
    "version": "v0.33.2",
    "name": "Reef Life",
    "date": "2026-12-12",

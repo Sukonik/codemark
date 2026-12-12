@@ -7,7 +7,7 @@ G.setData(Object.fromEntries(fs.readdirSync(new URL('../data/', import.meta.url)
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] }));
 const D = G.D, W = D.world, S = G.S, tile = (x, y) => W.rows[y][x];
-assert.equal(W.width, 920);
+assert.equal(W.width, 920); assert.ok(W.places.find(p => p.id === 'coral_wilds').wild, 'reef mobs only spawn where the place is wild');
 for (const id of ['coral_wilds', 'coral_square']) assert.ok(W.places.find(p => p.id === id && p.underwater), id + ' is underwater');
 const B = W.buildings.filter(b => b.id.startsWith('cs_')); assert.equal(B.length, 13);
 for (const b of B) { assert.ok(b.keeper && b.lines.length === 2 && !/—/.test(b.lines.join('')), b.id); assert.ok(':'.includes(tile(b.door[0], b.door[1])), b.id + ' door on a path'); }

@@ -1434,7 +1434,7 @@ for _b in CS_BUILDINGS:
     elif _dy < 613: crect(_dx, _dy, _dx, 613, ":")
     else: crect(_dx, _dy, _dx, 630, ":")
 crect(813, 598, 816, 602, "n")
-CORAL_PLACES = [{"id": "coral_wilds", "name": "The Coral Wilds", "rect": [811, 553, 866, 647], "underwater": True},
+CORAL_PLACES = [{"id": "coral_wilds", "name": "The Coral Wilds", "rect": [811, 553, 866, 647], "underwater": True, "wild": True},
                 {"id": "coral_square", "name": "Coral Square", "rect": [870, 562, 918, 638], "underwater": True}]
 CORAL_GATE = {"id": "coral_gate_wall", "name": "The Coral Gate", "rect": [866, 596, 869, 603], "back": [864, 600], "flag": "coralSquareOpen", "msg": "The reef wall is shut. The Coral Gate warden will open it for a town key."}
 CORAL_DIVES = [{"id": "tirtana_dive", "name": "the Tirtana dive pier", "rect": [790, 606, 791, 607], "to": [814, 600], "msg": "You slip under. The Coral Wilds open below you."}]

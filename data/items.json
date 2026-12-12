@@ -5144,7 +5144,7 @@
    "name": "Bumphead Parrotfish",
    "sprite": "sm_reef_parrotfish",
    "cutout": true,
-   "scale": 0.8,
+   "scale": 0.48,
    "hp": 40,
    "damage": 3,
    "speed": 26,
@@ -5157,13 +5157,14 @@
    "maxHit": 3,
    "drop": "coral_shard",
    "dropChance": 0.8,
-   "blurb": "Calcified Behemoth: coral armor, so every blow glances for 3 at most."
+   "blurb": "Calcified Behemoth: coral armor, so every blow glances for 3 at most.",
+   "fit": true
   },
   "napoleon_wrasse": {
    "name": "Napoleon Wrasse",
    "sprite": "sm_napoleon_wrasse",
    "cutout": true,
-   "scale": 0.7,
+   "scale": 0.42,
    "hp": 28,
    "damage": 3,
    "speed": 30,
@@ -5174,13 +5175,14 @@
    "reef": true,
    "neutral": true,
    "drop": "sea_silk",
-   "dropChance": 0.4
+   "dropChance": 0.4,
+   "fit": true
   },
   "coral_trout": {
    "name": "Coral Trout",
    "sprite": "sm_coral_trout",
    "cutout": true,
-   "scale": 0.6,
+   "scale": 0.36,
    "hp": 10,
    "damage": 2,
    "speed": 34,
@@ -5191,13 +5193,14 @@
    "reef": true,
    "neutral": true,
    "drop": "coral_shard",
-   "dropChance": 0.5
+   "dropChance": 0.5,
+   "fit": true
   },
   "reef_manta": {
    "name": "Reef Manta",
    "sprite": "sm_reef_manta",
    "cutout": true,
-   "scale": 0.9,
+   "scale": 0.54,
    "hp": 34,
    "damage": 3,
    "speed": 28,
@@ -5209,13 +5212,14 @@
    "neutral": true,
    "drop": "sea_silk",
    "dropChance": 0.7,
-   "blurb": "A gentle filter-feeder. Leaves silk behind when it is treated kindly."
+   "blurb": "A gentle filter-feeder. Leaves silk behind when it is treated kindly.",
+   "fit": true
   },
   "giant_clam": {
    "name": "Tide-Gate Clam",
    "sprite": "sm_giant_clam",
    "cutout": true,
-   "scale": 0.7,
+   "scale": 0.42,
    "hp": 60,
    "damage": 2,
    "speed": 6,
@@ -5228,13 +5232,14 @@
    "maxHit": 2,
    "drop": "pearl",
    "dropChance": 0.9,
-   "blurb": "Slams shut against hard blows. Chip at it gently or leave it be."
+   "blurb": "Slams shut against hard blows. Chip at it gently or leave it be.",
+   "fit": true
   },
   "orangutan_crab": {
    "name": "Orangutan Crab",
    "sprite": "sm_orangutan_crab",
    "cutout": true,
-   "scale": 0.55,
+   "scale": 0.33,
    "hp": 9,
    "damage": 2,
    "speed": 30,
@@ -5245,13 +5250,14 @@
    "reef": true,
    "neutral": true,
    "drop": "sea_fan",
-   "dropChance": 0.2
+   "dropChance": 0.2,
+   "fit": true
   },
   "spine_veil_dancer": {
    "name": "Spine-Veil Dancer",
    "sprite": "sm_spine_veil_dancer",
    "cutout": true,
-   "scale": 0.7,
+   "scale": 0.42,
    "hp": 24,
    "damage": 5,
    "speed": 24,
@@ -5264,13 +5270,14 @@
    "thorns": 0.6,
    "drop": "sulfur_crystal",
    "dropChance": 0.3,
-   "blurb": "Lionfish halo: the harder you swing, the deeper the spines hook back."
+   "blurb": "Lionfish halo: the harder you swing, the deeper the spines hook back.",
+   "fit": true
   },
   "mirage_octopus": {
    "name": "Mirage Octopus",
    "sprite": "sm_mirage_octopus",
    "cutout": true,
-   "scale": 0.7,
+   "scale": 0.42,
    "hp": 30,
    "damage": 4,
    "speed": 28,
@@ -5283,13 +5290,14 @@
    "thorns": 0.5,
    "drop": "sea_silk",
    "dropChance": 0.5,
-   "blurb": "Mimic octopus: it hands your own blows back. Poke it lightly or leave it."
+   "blurb": "Mimic octopus: it hands your own blows back. Poke it lightly or leave it.",
+   "fit": true
   },
   "giant_trevally": {
    "name": "Giant Trevally",
    "sprite": "sm_giant_trevally",
    "cutout": true,
-   "scale": 0.7,
+   "scale": 0.42,
    "hp": 18,
    "damage": 6,
    "speed": 48,
@@ -5305,13 +5313,14 @@
    ],
    "drop": "coral_shard",
    "dropChance": 0.5,
-   "blurb": "Day hunter. Fast, silver, and out of the reef by dusk."
+   "blurb": "Day hunter. Fast, silver, and out of the reef by dusk.",
+   "fit": true
   },
   "great_barracuda": {
    "name": "Great Barracuda",
    "sprite": "sm_great_barracuda",
    "cutout": true,
-   "scale": 0.8,
+   "scale": 0.48,
    "hp": 22,
    "damage": 8,
    "speed": 52,
@@ -5326,13 +5335,14 @@
    ],
    "drop": "sea_silk",
    "dropChance": 0.5,
-   "blurb": "Night hunter. It prowls the open channels after dark."
+   "blurb": "Night hunter. It prowls the open channels after dark.",
+   "fit": true
   },
   "abyssal_krait": {
    "name": "Abyssal Krait",
    "sprite": "sm_abyssal_krait",
    "cutout": true,
-   "scale": 0.7,
+   "scale": 0.42,
    "hp": 14,
    "damage": 3,
    "speed": 30,
@@ -5348,13 +5358,14 @@
    "stun": 1800,
    "drop": "sulfur_crystal",
    "dropChance": 0.4,
-   "blurb": "Its bite numbs more than it hurts."
+   "blurb": "Its bite numbs more than it hurts.",
+   "fit": true
   },
   "ledge_lurker": {
    "name": "Ledge Lurker",
    "sprite": "sm_ledge_lurker",
    "cutout": true,
-   "scale": 0.8,
+   "scale": 0.48,
    "hp": 30,
    "damage": 3,
    "speed": 10,
@@ -5366,13 +5377,14 @@
    "stun": 1600,
    "drop": "sea_silk",
    "dropChance": 0.5,
-   "blurb": "Wobbegong: looks like the seabed until you step on it. Its bite pins you for a moment."
+   "blurb": "Wobbegong: looks like the seabed until you step on it. Its bite pins you for a moment.",
+   "fit": true
   },
   "cavitation_striker": {
    "name": "Cavitation Striker",
    "sprite": "sm_cavitation_striker",
    "cutout": true,
-   "scale": 0.7,
+   "scale": 0.42,
    "hp": 24,
    "damage": 10,
    "speed": 36,
@@ -5388,13 +5400,14 @@
    ],
    "drop": "sulfur_crystal",
    "dropChance": 0.5,
-   "blurb": "Mantis shrimp: a carapace that shrugs off heavy swings, with a punch to match."
+   "blurb": "Mantis shrimp: a carapace that shrugs off heavy swings, with a punch to match.",
+   "fit": true
   },
   "key_snatcher_crab": {
    "name": "Key-Snatcher Crab",
    "sprite": "sm_key_snatcher_crab",
    "cutout": true,
-   "scale": 0.7,
+   "scale": 0.42,
    "hp": 12,
    "damage": 3,
    "speed": 40,
@@ -5406,13 +5419,14 @@
    "keyHunt": true,
    "drop": "coral_shard",
    "dropChance": 0.6,
-   "blurb": "Only hunts divers who carry a reef key."
+   "blurb": "Only hunts divers who carry a reef key.",
+   "fit": true
   },
   "scarlet_octopus": {
    "name": "Giant Scarlet Octopus",
    "sprite": "sm_scarlet_octopus",
    "cutout": true,
-   "scale": 1.2,
+   "scale": 0.72,
    "hp": 120,
    "damage": 12,
    "speed": 34,
@@ -5441,13 +5455,14 @@
       "w": 60
      }
     ]
-   }
+   },
+   "fit": true
   },
   "current_weaver": {
    "name": "Current Weaver",
    "sprite": "sm_current_weaver",
    "cutout": true,
-   "scale": 0.7,
+   "scale": 0.42,
    "hp": 26,
    "damage": 5,
    "speed": 38,
@@ -5463,13 +5478,14 @@
    ],
    "drop": "sea_silk",
    "dropChance": 0.5,
-   "blurb": "A ribbon eel that braids the current around you. Its sting leaves you tangled for a moment. Daytime only."
+   "blurb": "A ribbon eel that braids the current around you. Its sting leaves you tangled for a moment. Daytime only.",
+   "fit": true
   },
   "siren_cuttlefish": {
    "name": "Siren Cuttlefish",
    "sprite": "sm_siren_cuttlefish",
    "cutout": true,
-   "scale": 0.7,
+   "scale": 0.42,
    "hp": 30,
    "damage": 4,
    "speed": 26,
@@ -5485,13 +5501,14 @@
    ],
    "drop": "pearl",
    "dropChance": 0.35,
-   "blurb": "At night it flashes slow colors that hold you still. Look away, or bring a friend."
+   "blurb": "At night it flashes slow colors that hold you still. Look away, or bring a friend.",
+   "fit": true
   },
   "bore_worm_bastion": {
    "name": "Bore-Worm Bastion",
    "sprite": "sm_bore_worm_bastion",
    "cutout": true,
-   "scale": 0.8,
+   "scale": 0.48,
    "hp": 70,
    "damage": 3,
    "speed": 8,
@@ -5505,13 +5522,14 @@
    "thorns": 0.3,
    "drop": "coral_shard",
    "dropChance": 0.9,
-   "blurb": "A tube-worm fortress. Blows bounce off its lime shell and a few spines hook back. Leave it be or chip gently."
+   "blurb": "A tube-worm fortress. Blows bounce off its lime shell and a few spines hook back. Leave it be or chip gently.",
+   "fit": true
   },
   "crown_spore_matriarch": {
    "name": "Crown-Spore Matriarch",
    "sprite": "sm_crown_spore_matriarch",
    "cutout": true,
-   "scale": 1.0,
+   "scale": 0.6,
    "hp": 90,
    "damage": 7,
    "speed": 18,
@@ -5524,13 +5542,14 @@
    "stun": 1200,
    "drop": "sulfur_crystal",
    "dropChance": 0.9,
-   "blurb": "A crown-of-thorns starfish that has swallowed a whole garden. Slow, spiky and rare."
+   "blurb": "A crown-of-thorns starfish that has swallowed a whole garden. Slow, spiky and rare.",
+   "fit": true
   },
   "pistol_snapper_swarm": {
    "name": "Pistol-Snapper Swarm",
    "sprite": "sm_pistol_snapper_swarm",
    "cutout": true,
-   "scale": 0.55,
+   "scale": 0.33,
    "hp": 8,
    "damage": 3,
    "speed": 50,
@@ -5547,13 +5566,14 @@
    ],
    "drop": "coral_shard",
    "dropChance": 0.4,
-   "blurb": "Snapping shrimp in a crowd. Each snap is a tiny shock. Daytime only."
+   "blurb": "Snapping shrimp in a crowd. Each snap is a tiny shock. Daytime only.",
+   "fit": true
   },
   "nautilus_anchor_drifter": {
    "name": "Nautilus Anchor-Drifter",
    "sprite": "sm_nautilus_anchor_drifter",
    "cutout": true,
-   "scale": 0.9,
+   "scale": 0.54,
    "hp": 55,
    "damage": 4,
    "speed": 14,
@@ -5566,7 +5586,8 @@
    "maxHit": 4,
    "drop": "pearl",
    "dropChance": 0.6,
-   "blurb": "An ancient shelled drifter that holds its place in the current. Calm unless struck, and the shell takes the edge off hits."
+   "blurb": "An ancient shelled drifter that holds its place in the current. Calm unless struck, and the shell takes the edge off hits.",
+   "fit": true
   }
  },
  "enemyTiers": {

@@ -655,7 +655,8 @@ export class WorldScene extends Phaser.Scene {
         if (cfg.ambush) s.setAlpha(0.5);
         if (cfg.pack) for (let k = 0; k < 2 && n + 1 + k < sp.max; k++) {                              // hounds arrive in packs of three
           const px = x + (k ? 26 : -26), py = y + 10; if (!this.free(px, py, 10, 8)) continue;
-          const m2 = this.mobSprite(sp.enemy, px, py, key, 0.9), s2 = m2.s;
+          const m2 = this.mobSprite(sp.enemy, px, py, key, 0.9); let s2 = m2.s;
+          if (!m2.v6 && !cfg.studio) { s2.destroy(); s2 = this.add.image(px, py, key).setOrigin(0.5, 0.9).setScale(cfg.scale || 1); }   // v0.33.3: pack mates are drawn like the leader (they used to come out at full size)
           this.slimes.push({ kind: sp.enemy, cfg, sp, x: px, y: py, s: s2, v6: m2.v6, face: m2.face, base: m2.v6 ? m2.base : undefined, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, packSide: k ? -1 : 1 });
         }
         break;
@@ -2299,9 +2300,12 @@ export class WorldScene extends Phaser.Scene {
 
   updateDark() {
     const inD = G.inDungeon(), dk = inD ? Math.max(G.darkness(), 0.9) : G.darkness(), cam = this.cameras.main, v = cam.worldView, pf = G.S.prefs;
-    if (this.tide) { const uw = G.underwater(), night = G.darkness() > 0.5; this.tide.setFillStyle(night ? 0x0a3a6a : 0x1f9fc0, 1).setAlpha(uw ? (night ? 0.42 : 0.3) : 0); }
-    this.lamps.forEach(l => l.setAlpha(dk * 0.9));
-    this.fires.forEach(f => f.glow.setAlpha(0.55 + dk * 0.35 + Math.sin(this.time.now / 120) * 0.05));
+    if (this.tide) {   // v0.33.3: the underwater tint is only touched when it changes
+      const uw = G.underwater(), night = G.darkness() > 0.5, tk = uw ? (night ? 2 : 1) : 0;
+      if (tk !== this.tideKey) { this.tideKey = tk; this.tide.setFillStyle(night ? 0x0a3a6a : 0x1f9fc0, 1).setAlpha(tk ? (night ? 0.42 : 0.3) : 0).setVisible(tk > 0); }
+    }
+    const lk = dk.toFixed(2); if (lk !== this.lampKey) { this.lampKey = lk; this.lamps.forEach(l => l.setAlpha(dk * 0.9)); }   // lamps only change with the darkness
+    if (this.fires.length) this.fires.forEach(f => f.glow.setAlpha(0.55 + dk * 0.35 + Math.sin(this.time.now / 120) * 0.05));
     const q = G.S.quests.mark_remembers;
     this.rune.setAlpha(q && !q.done && q.step === 1 ? dk * 0.9 : this.rune.alpha * 0.98);
     const lampOn = G.lampLight() > 0;
