@@ -4500,8 +4500,8 @@
   },
   {
    "id": "tir_boatwrights",
-   "name": "The Prahu Boatwrights",
-   "kind": "hall",
+   "name": "Joko's Yard",
+   "kind": "shop",
    "look": "boathouse",
    "x": 760,
    "y": 606,

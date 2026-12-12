@@ -2137,6 +2137,33 @@
    "icon": "gem",
    "cat": "treasure",
    "blurb": "A tiny lantern fed by a warm vent. It never goes out."
+  },
+  {
+   "id": "dive_fins",
+   "name": "Joko's swim fins",
+   "value": 90,
+   "color": "#3a8a9a",
+   "icon": "gem",
+   "cat": "treasure",
+   "blurb": "Teak-and-rubber fins fitted to your feet by a boatwright who says fins are just small boats."
+  },
+  {
+   "id": "breath_collar",
+   "name": "Marine breath collar",
+   "value": 90,
+   "color": "#e0a02a",
+   "icon": "gem",
+   "cat": "treasure",
+   "blurb": "A gill-weave collar tuned by the yard's research. Longer breath, better finds."
+  },
+  {
+   "id": "lamp_lens",
+   "name": "Deep lamp lens",
+   "value": 90,
+   "color": "#e8e040",
+   "icon": "gem",
+   "cat": "treasure",
+   "blurb": "A ground-glass lens that makes your reef lamp see farther down."
   }
  ],
  "fishing": {

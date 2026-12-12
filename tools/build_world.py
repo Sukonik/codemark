@@ -1374,7 +1374,7 @@ TH_BUILDINGS = [
      "keeper": "Ibu Siti Rahayu", "lines": ["A long pillared house around a courtyard of frangipani, with a verandah that catches every breeze. Rooms open onto the water.", "Ibu Siti Rahayu runs the inn. She says a guest is a relative who has not yet been fed."]},
     {"id": "tir_jewel_hall", "name": "The Jewel Enchanters' Hall", "kind": "shop", "look": "joglo", "x": 730, "y": 604, "w": 8, "h": 8, "roof": "#8a2a4a", "door": [734, 612],
      "keeper": "Kadek Sudarma", "lines": ["A joglo hall with silver filigree hung in the rafters like frozen rain. A row of workbenches faces the sea, and every bench has a lamp and a small velvet tray.", "Kadek Sudarma sets stones and sings to them while he works. He says Thalassor's best white magic is the kind you wear on your hand."]},
-    {"id": "tir_boatwrights", "name": "The Prahu Boatwrights", "kind": "hall", "look": "boathouse", "x": 760, "y": 606, "w": 8, "h": 6, "roof": "#7a5a3a", "door": [763, 612],
+    {"id": "tir_boatwrights", "name": "Joko's Yard", "kind": "shop", "look": "boathouse", "x": 760, "y": 606, "w": 8, "h": 6, "roof": "#7a5a3a", "door": [763, 612],
      "keeper": "Joko Prasetyo", "lines": ["A long shed open to the water with a half-built prahu on the slip, her outrigger resting against the wall. The planks are joined with wooden pegs and nothing else.", "Joko Prasetyo builds boats for the fleet and makes it look like carpentry and feel like a conversation."]},
 ]
 for b in TH_BUILDINGS:

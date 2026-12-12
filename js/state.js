@@ -596,7 +596,7 @@ export function diveOnce(rnd = Math.random) {
   const d = D.items.diving; if (!d) return { ok: false, msg: 'Nothing to dive for here.' };
   const lvl = skillLevel('fishing'), gear = S.inv[d.gear] > 0 ? d.gearBonus : 0;
   addXp('fishing', d.xp);
-  if (rnd() > Math.min(0.95, d.chance + 0.02 * (lvl - 1) + gear)) return { ok: true, item: null, msg: 'You come up with nothing but a good breath.' };
+  if (rnd() > Math.min(0.95, d.chance + 0.02 * (lvl - 1) + gear + 0.04 * diveUpgrades())) return { ok: true, item: null, msg: 'You come up with nothing but a good breath.' };
   const pool = d.catch.filter(c => !c.minLevel || lvl >= c.minLevel);
   let r = rnd() * pool.reduce((a, c) => a + c.w, 0), got = pool[pool.length - 1].item;
   for (const c of pool) { r -= c.w; if (r <= 0) { got = c.item; break; } }
@@ -3204,4 +3204,6 @@ export const thRumors = () => { const R = TH().rumors, d = S.time.day; return R.
 export const thStandWhy = o => o.stand && thStanding() < o.stand ? `Needs ${o.stand} Teahaven standing (${thTier(o.stand)})` : '';
 
 // v0.33.4: Ketak Guild rank (0 to 3) from the three missions; each rank sharpens the Thatch siblings' signature powers
+// v0.34 Joko's Yard: each Marine Research run (flags marineRank1..3) is a diving upgrade: faster swimming and luckier pearl dives
+export const diveUpgrades = () => [1, 2, 3].filter(i => S?.flags?.['marineRank' + i]).length;
 export const ketakRank = () => [1, 2, 3].filter(i => S?.flags?.['ketakRank' + i]).length;
