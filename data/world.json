@@ -10560,6 +10560,78 @@
    "max": 1
   },
   {
+   "enemy": "current_weaver",
+   "rect": [
+    812,
+    560,
+    862,
+    640
+   ],
+   "max": 3,
+   "hours": [
+    6,
+    19
+   ]
+  },
+  {
+   "enemy": "siren_cuttlefish",
+   "rect": [
+    812,
+    560,
+    862,
+    640
+   ],
+   "max": 3,
+   "hours": [
+    19,
+    6
+   ]
+  },
+  {
+   "enemy": "bore_worm_bastion",
+   "rect": [
+    814,
+    566,
+    860,
+    636
+   ],
+   "max": 3
+  },
+  {
+   "enemy": "crown_spore_matriarch",
+   "rect": [
+    836,
+    604,
+    860,
+    644
+   ],
+   "max": 1
+  },
+  {
+   "enemy": "pistol_snapper_swarm",
+   "rect": [
+    814,
+    560,
+    862,
+    640
+   ],
+   "max": 5,
+   "hours": [
+    6,
+    19
+   ]
+  },
+  {
+   "enemy": "nautilus_anchor_drifter",
+   "rect": [
+    814,
+    566,
+    860,
+    640
+   ],
+   "max": 2
+  },
+  {
    "enemy": "coral_trout",
    "rect": [
     872,

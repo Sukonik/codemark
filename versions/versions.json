@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "v0.33.2",
+   "name": "Reef Life",
+   "date": "2026-12-12",
+   "commit": "165024e",
+   "summary": "Six more reef creatures with their own tricks: day and night hunters, calm armored guardians, and a rare spiky matriarch.",
+   "highlights": [
+    "Current Weaver and Siren Cuttlefish (day and night hunters)",
+    "Bore-Worm Bastion and Nautilus Anchor-Drifter (calm, armored)",
+    "Crown-Spore Matriarch (rare)",
+    "Pistol-Snapper Swarm"
+   ],
+   "screenshots": [
+    "reef-life.jpg"
+   ]
+  },
+  {
    "version": "v0.33.1",
    "name": "Reef Fish Pets",
    "date": "2026-12-12",
