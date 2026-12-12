@@ -517,3 +517,9 @@ body[data-royal="papercraft"] .mbface.big{border-radius:8px}
 @media (max-width:480px){.wmMk{width:22px;height:22px}.wmTools .r-btn{padding:4px 8px}}
 
 .wmMk.charted{opacity:.7;border-style:dashed;background:#e9e0c8}
+
+.wmRegion{position:absolute;background:#f6edd4;border:2px solid #3a3226;border-radius:8px;padding:4px;box-shadow:0 2px 8px rgba(0,0,0,.35);line-height:1.2;z-index:2}
+.wmRegionHead{display:flex;justify-content:space-between;gap:6px;font:700 10px/1.2 Georgia,serif;color:#3a3226;padding:0 2px 3px;flex-wrap:wrap}.wmRegionHead span{font-weight:600;font-style:italic}
+.wmRegionBox{position:relative;aspect-ratio:1/1}.wmRegionCanvas{display:block;width:100%;height:100%;image-rendering:pixelated;border:1px solid #3a3226}
+.wmMk.sm{width:16px;height:16px;border-width:1.5px}.wmYou.sm{width:9px;height:9px;border-width:2px}
+.wmMk.k-goblin{background:#a8c8f0}

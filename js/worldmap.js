@@ -56,8 +56,10 @@ export function exploredPct() {
 
 // ---- terrain: tiles are grouped into a few calm classes (sea, grass, forest, sand, rock, town), 4 tiles per pixel, then smoothed when scaled up ----
 const CLS = { '~': 1, n: 1, k: 1, '.': 2, ',': 2, A: 2, Y: 2, G: 2, K: 2, b: 2, T: 3, J: 3, V: 3, B: 3, j: 3, s: 4, W: 4, d: 4, '^': 5, R: 5, Q: 5, ':': 6, P: 6, '%': 6, '=': 6 };
+let TCL = null;   // tree and coral letters from world.json treeChars: forest, or reef for coral and kelp
+const clsOf = c => { const q = CLS[c]; if (q) return q; if (!TCL) { TCL = {}; for (const [k, v] of Object.entries(G.D.world.treeChars || {})) TCL[k] = /^(coral|kelp)/.test(v[0]) ? 7 : 3; TCL.b = 3; } return TCL[c] || 0; };
 const WT = { ':': 3, P: 3, '%': 4, '=': 3, T: 2, J: 2, V: 2, B: 2, j: 2, '^': 2, R: 2, Q: 2 };   // roads, buildings, trees and rock count extra so they show through the grass
-const COL = [null, [118, 172, 202], [166, 204, 128], [92, 150, 92], [228, 213, 164], [156, 152, 144], [214, 190, 140]];
+const COL = [null, [118, 172, 202], [166, 204, 128], [92, 150, 92], [228, 213, 164], [156, 152, 144], [214, 190, 140], [96, 170, 160]];
 const INK = [96, 78, 50];   // the coast line
 const GHOST_LAND = [222, 212, 188], GHOST_SEA = [206, 216, 214], PARCH = '#f0e7d0';
 let cls = null, terrain = null, ghost = null, land = null;
@@ -65,10 +67,10 @@ function classify() {   // the calm class grid (no canvas needed, so tests can u
   if (cls) return cls; const rows = mapRows(), W = G.D.world.width, H = rows.length, k = 4, cw = Math.ceil(W / k), ch = Math.ceil(H / k), s = cfg().scale;
   const grid = new Uint8Array(cw * ch);
   for (let cy = 0; cy < ch; cy++) for (let cx = 0; cx < cw; cx++) {
-    const n = [0, 0, 0, 0, 0, 0, 0]; let tot = 0;
-    for (let dy = 0; dy < k; dy++) { const r = rows[cy * k + dy]; if (!r) continue; for (let dx = 0; dx < k; dx++) { const c = r[cx * k + dx]; if (!c || c === 'H') continue; const q = CLS[c]; if (q) { n[q] += WT[c] || 1; tot++; } } }
+    const n = [0, 0, 0, 0, 0, 0, 0, 0]; let tot = 0;
+    for (let dy = 0; dy < k; dy++) { const r = rows[cy * k + dy]; if (!r) continue; for (let dx = 0; dx < k; dx++) { const c = r[cx * k + dx]; if (!c || c === 'H') continue; const q = clsOf(c); if (q) { n[q] += (WT[c] || (q === 3 ? 2 : 1)); tot++; } } }
     if (tot < k * k * 0.3) continue;   // mostly wall: leave it as paper
-    let best = 2, bw = -1; for (let q = 1; q < 7; q++) if (n[q] > bw) { bw = n[q]; best = q; } grid[cy * cw + cx] = best;
+    let best = 2, bw = -1; for (let q = 1; q < 8; q++) if (n[q] > bw) { bw = n[q]; best = q; } grid[cy * cw + cx] = best;
   }
   return cls = grid;
 }
@@ -96,7 +98,7 @@ export function draw(canvas) {   // paints the fogged world onto a canvas of (wo
   tx.globalCompositeOperation = 'destination-in'; tx.imageSmoothingEnabled = true; tx.imageSmoothingQuality = 'high'; tx.drawImage(mk, 0, 0, C * cfg().cell / s, R * cfg().cell / s);
   x.drawImage(t, 0, 0);
   const g = x.createRadialGradient(pw / 2, ph / 2, Math.min(pw, ph) * 0.45, pw / 2, ph / 2, Math.max(pw, ph) * 0.75); g.addColorStop(0, 'rgba(120,90,40,0)'); g.addColorStop(1, 'rgba(120,90,40,.22)'); x.fillStyle = g; x.fillRect(0, 0, pw, ph);   // paper vignette
-  rose(x, pw * 0.8, ph * 0.2, Math.min(pw, ph) * 0.09); scaleBar(x, pw * 0.55, ph * 0.56, 100 / s);
+  rose(x, pw * 0.9, ph * 0.12, Math.min(pw, ph) * 0.07); scaleBar(x, pw * 0.74, ph * 0.84, 100 / s);
   x.strokeStyle = 'rgba(80,60,30,.7)'; x.lineWidth = 3; x.strokeRect(1.5, 1.5, pw - 3, ph - 3);
 }
 function rose(x, cx, cy, r) {   // a small compass rose in the empty corner: north is up
@@ -129,3 +131,22 @@ export function labels() {   // kingdom and region names: kingdoms are faint rum
 export function youAt() { const y = Math.round(G.S.pos.y / 32); return { x: Math.round(G.S.pos.x / 32), y, my: y + oy() }; }
 export function counts() { const c = cfg(); const all = c.markers.length, got = c.markers.filter(m => found(m.id)).length; // charted places are not counted as found
    return { got, all, pct: exploredPct() }; }
+
+// ---- the current region, drawn crisp from the tiles around you (it sits in the empty corner of the L-shaped chart) ----
+export const REGION_HALF = 56;
+export function regionWindow() { const y = G.S.pos.y / 32, x = G.S.pos.x / 32, h = REGION_HALF; return { x0: Math.round(x - h), y0: Math.round(y - h), n: h * 2 }; }
+export function regionName() { const pl = G.placeNow ? G.placeNow() : null; const id = typeof pl === 'string' ? pl : pl?.id; const d = (G.D.world.places || []).find(p => p.id === id); if (d) return d.name; let best = null, bd = 45; for (const q of G.D.world.places || []) { if (!q.rect) continue; const c = centre(q), dd = Math.hypot(c.x - G.S.pos.x / 32, c.y - G.S.pos.y / 32); if (dd < bd) { bd = dd; best = q; } } return best ? 'Near ' + best.name : 'The open land'; }
+export function drawRegion(canvas) {
+  classify(); const w = regionWindow(), rows = mapRows(), px = 3, a = fogArr(), C = cols(), c = cfg().cell, o = oy();
+  canvas.width = canvas.height = w.n * px; const x = canvas.getContext('2d'), im = x.createImageData(w.n, w.n);
+  for (let j = 0; j < w.n; j++) for (let i = 0; i < w.n; i++) {
+    const tx = w.x0 + i, ty = w.y0 + j + o, ch = rows[ty]?.[tx]; let rgb = [240, 231, 208];
+    if (ch && ch !== 'H' && tx >= 0) { const q = clsOf(ch); if (q) rgb = a[Math.floor(ty / c) * C + Math.floor(tx / c)] ? (q === 6 && ch === '%' ? [150, 112, 78] : COL[q]) : (q === 1 ? GHOST_SEA : GHOST_LAND); }
+    im.data.set([rgb[0], rgb[1], rgb[2], 255], (j * w.n + i) * 4);
+  }
+  const t = document.createElement('canvas'); t.width = t.height = w.n; t.getContext('2d').putImageData(im, 0, 0);
+  x.imageSmoothingEnabled = false; x.drawImage(t, 0, 0, w.n * px, w.n * px);
+}
+export function regionMarkers() {   // markers inside the window, as percentages of it
+  const w = regionWindow(); return markers().filter(m => m.x >= w.x0 && m.x < w.x0 + w.n && m.y >= w.y0 && m.y < w.y0 + w.n).map(m => ({ ...m, rx: (m.x - w.x0) / w.n * 100, ry: (m.y - w.y0) / w.n * 100 }));
+}
