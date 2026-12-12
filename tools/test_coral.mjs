@@ -9,7 +9,7 @@ G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453
 const D = G.D, W = D.world, S = G.S, tile = (x, y) => W.rows[y][x];
 assert.equal(W.width, 920);
 for (const id of ['coral_wilds', 'coral_square']) assert.ok(W.places.find(p => p.id === id && p.underwater), id + ' is underwater');
-const B = W.buildings.filter(b => b.id.startsWith('cs_')); assert.equal(B.length, 12);
+const B = W.buildings.filter(b => b.id.startsWith('cs_')); assert.equal(B.length, 13);
 for (const b of B) { assert.ok(b.keeper && b.lines.length === 2 && !/—/.test(b.lines.join('')), b.id); assert.ok(':'.includes(tile(b.door[0], b.door[1])), b.id + ' door on a path'); }
 for (const id of ['cs_pinisi_armory', 'cs_warung_arus', 'cs_pasar_terapung', 'cs_balai_gamelan', 'cs_anemone_inn', 'cs_tidepool_lodge', 'cs_thatch_inn']) { const s = D.biz.shops[id]; assert.ok(s && s.sells.length, id); for (const r of s.rooms || []) assert.ok(r.fee <= 10, id + ' room'); }
 // diving: a set is required, any of six colors works, and the pier and the surface point link up

@@ -91,7 +91,7 @@ function defaults() {
     gate: { tollUntil: 0, motherDown: 0, motherDrop: false },
     animals: { tended: {} },
     farm: { beds: {} },                  // v0.12.7: garden beds on your land, by plot
-    pets: { names: {}, spots: {}, last: null, dungeon: 'wait', cats: [], eagles: [], out: { cat: null, eagle: null }, lastBy: { cat: null, eagle: null }, buttons: { dog: true, cat: false, eagle: false }, petted: {}, adopted: {}, cd: {} },   // v0.18.0: pet names, where waiting pets are, dungeon preference
+    pets: { names: {}, spots: {}, last: null, dungeon: 'wait', cats: [], eagles: [], fishes: [], out: { cat: null, eagle: null, fish: null }, lastBy: { cat: null, eagle: null, fish: null }, buttons: { dog: true, cat: false, eagle: false, fish: false }, petted: {}, adopted: {}, cd: {} },   // v0.18.0: pet names, where waiting pets are, dungeon preference
     castle: { stable: false, horses: [], dogs: [], dog: null, dogPending: false, homes: {} },   // v0.16.5: the castle's stable and dogs
     wedding: { spouse: null, day: 0 },
     races: { best: {}, tier: {}, runs: 0 },   // v0.24.8: Dune Riders race times (best seconds, best tier index) and runs
@@ -108,7 +108,7 @@ function defaults() {
     buffs: {},
     crowns: { claimed: false, title: '', favor: { yuhold: 0, houses: {} } },   // v0.25.4.1: The Three Crowns. Only the reward is stored here; rescued/eligible/recruited/housed are read from rescues, followers and waiting
     compass: { guide: null, waypoint: null, show: true, mode: 'classic' },   // v0.25.3.2: what the Quest Compass tracks, your own waypoint, and whether the arrow shows; mode is minimal, classic or detailed (v0.25.3.6)
-    prefs: { compat: true, ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, intelligentMaps: false, locateButton: false, locateDialog: false, locatePrompt: true, questList: false, combatButton: false, leftHanded: false, cabinet: 'open', royalStyle: 'papercraft' },
+    prefs: { compat: true, ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, fishPets: true, intelligentMaps: false, locateButton: false, locateDialog: false, locatePrompt: true, questList: false, combatButton: false, leftHanded: false, cabinet: 'open', royalStyle: 'papercraft' },
     subs: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default', uiFont: 'default', size: 'normal', time: 'normal', place: 'bottom' },   // v0.21.2 (uiFont v0.21.3: the menu text font, Inter by default): chat subtitle colour and font for followers and for companions (data/subtitles.json)
     crafts: { made: {} },
     ventures: {},
@@ -2647,10 +2647,13 @@ export const dogOut = () => S.castle?.dog ? breedDef(S.castle.dog) : null;
 // v0.18.0: companion pets: names, wait, camp, call, shared cap
 export const PET_CAP = 4, HORSE_CAP = () => CS().stable?.max || 6;
 export const PETS = () => D.pets || {};
-const KINDS = ['dog', 'cat', 'eagle'];
-export const petKind = id => String(id).startsWith('cat_') ? 'cat' : String(id).startsWith('eagle_') ? 'eagle' : 'dog';
-export const petList = k => (k === 'dog' ? S.castle?.dogs : k === 'cat' ? S.pets?.cats : S.pets?.eagles) || [];
-export const petDefs = k => (k === 'dog' ? CS().dogs?.breeds : k === 'cat' ? PETS().cats : PETS().eagles) || [];
+const KINDS = ['dog', 'cat', 'eagle', 'fish'];
+export const petKind = id => String(id).startsWith('cat_') ? 'cat' : String(id).startsWith('eagle_') ? 'eagle' : String(id).startsWith('fish_') ? 'fish' : 'dog';
+export const petList = k => (k === 'dog' ? S.castle?.dogs : k === 'cat' ? S.pets?.cats : k === 'fish' ? S.pets?.fishes : S.pets?.eagles) || [];
+export const petDefs = k => (k === 'dog' ? CS().dogs?.breeds : k === 'cat' ? PETS().cats : k === 'fish' ? PETS().fishes : PETS().eagles) || [];
+// v0.33.1 Reef fish pets: optional (Menu > Settings), they swim with you underwater and rest at camp on land. Bold fish fight, calm fish find reef goods.
+export const fishOn = () => S?.prefs?.fishPets !== false;
+export function fishFind(id) { const d = petDef(id), f = d?.finds; if (!f) return null; give(f, 1); return f; }
 export const petDef = id => petDefs(petKind(id)).find(x => x.id === id);
 export const petOutId = k => (k === 'dog' ? S.castle?.dog : S.pets?.out?.[k]) || null;
 const setOut = (k, id) => { if (k === 'dog') S.castle.dog = id; else S.pets.out[k] = id; };

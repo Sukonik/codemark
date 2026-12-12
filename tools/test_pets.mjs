@@ -8,7 +8,7 @@ G.setData(Object.fromEntries(files.map(f => [f === 'businesses' ? 'biz' : f, rd(
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 G.setState(G.newState('T', 'H', crest)); const S = G.S;
-assert.equal(S.pets.dungeon, 'wait'); assert.deepEqual(S.pets.cats, []); assert.deepEqual(S.pets.buttons, { dog: true, cat: false, eagle: false }, 'cat and eagle buttons are off by default');
+assert.equal(S.pets.dungeon, 'wait'); assert.deepEqual(S.pets.cats, []); assert.deepEqual(S.pets.buttons, { dog: true, cat: false, eagle: false, fish: false }, 'cat and eagle buttons are off by default');
 // old save without pets still loads
 const old = JSON.parse(JSON.stringify(S)); delete old.pets; const m = G.migrate(old); assert.equal(m.pets.dungeon, 'wait');
 // counts and cap

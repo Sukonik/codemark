@@ -4521,6 +4521,14 @@
      "blurb": "Sleep until 6 am. Open after 6 pm."
     }
    ]
+  },
+  "cs_fish_shop": {
+   "keeper": "Nyi Ratih, the fish keeper (DRAFT)",
+   "proposed": true,
+   "greeting": "Welcome to Finwise. Every fish here has opinions. The bold ones will fight for you and the calm ones will fetch you little treasures. Take one home.",
+   "buys": [],
+   "sells": [],
+   "pets": "fish"
   }
  },
  "investments": [

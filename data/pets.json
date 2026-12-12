@@ -4,7 +4,8 @@
  "aggro": {
   "dog": 1.0,
   "eagle": 0.6,
-  "cat": 0.2
+  "cat": 0.2,
+  "fish": 0.5
  },
  "cat": {
   "hit": 3,
@@ -555,6 +556,108 @@
    "rare": 5,
    "wild": true,
    "line": "A golden cat that should not be here. It looks at you as if you might be the strange one."
+  }
+ ],
+ "fishes": [
+  {
+   "id": "fish_clownfish",
+   "name": "Clownfish",
+   "blurb": "Orange with white bands. Bold for its size and it hides in your sleeve.",
+   "price": 150,
+   "temper": "bold",
+   "color": "#f08a2a",
+   "fin": "#e06a1a",
+   "stripe": "#ffffff",
+   "traits": {
+    "hit": 2,
+    "everyMs": 1800
+   }
+  },
+  {
+   "id": "fish_blue_tang",
+   "name": "Blue tang",
+   "blurb": "A round blue fish with a yellow tail. Calm, curious and a good finder.",
+   "price": 220,
+   "temper": "calm",
+   "color": "#2a6ad8",
+   "fin": "#f0d040",
+   "stripe": "#1a3a8a",
+   "finds": "coral_shard"
+  },
+  {
+   "id": "fish_lionfish",
+   "name": "Lionfish",
+   "blurb": "Fanned red stripes and venom in every spine. It starts fights and finishes them.",
+   "price": 420,
+   "temper": "bold",
+   "color": "#c8402a",
+   "fin": "#e8a070",
+   "stripe": "#ffe8d0",
+   "traits": {
+    "hit": 4,
+    "everyMs": 1500
+   }
+  },
+  {
+   "id": "fish_pufferfish",
+   "name": "Pufferfish",
+   "blurb": "Round, spotted and surprised by everything. It puffs up and bumps foes away.",
+   "price": 300,
+   "temper": "bold",
+   "color": "#e8d090",
+   "fin": "#c8a860",
+   "stripe": "#8a6a3a",
+   "traits": {
+    "hit": 3,
+    "everyMs": 2000
+   }
+  },
+  {
+   "id": "fish_seahorse",
+   "name": "Seahorse",
+   "blurb": "A gentle gold seahorse. It collects sea silk from the current.",
+   "price": 360,
+   "temper": "calm",
+   "color": "#e8b83a",
+   "fin": "#f0d878",
+   "stripe": "#b8861a",
+   "finds": "sea_silk"
+  },
+  {
+   "id": "fish_mandarin",
+   "name": "Mandarin dragonet",
+   "blurb": "A tiny swirl of blue, orange and green. Quiet, and it finds sea fans.",
+   "price": 480,
+   "temper": "calm",
+   "color": "#3a8ad0",
+   "fin": "#f08a3a",
+   "stripe": "#3ac08a",
+   "finds": "sea_fan"
+  },
+  {
+   "id": "fish_moray",
+   "name": "Moray eel",
+   "blurb": "Long, green and always smiling with too many teeth. Very bold.",
+   "price": 600,
+   "temper": "bold",
+   "color": "#4a8a4a",
+   "fin": "#2a5a2a",
+   "stripe": "#c8d84a",
+   "traits": {
+    "hit": 5,
+    "everyMs": 1400
+   }
+  },
+  {
+   "id": "fish_cuttlefish",
+   "name": "Cuttlefish",
+   "blurb": "It changes color to match your mood. Calm, and it finds pearls.",
+   "price": 540,
+   "temper": "calm",
+   "color": "#b87ad8",
+   "fin": "#8a4ab0",
+   "stripe": "#f0c8f8",
+   "finds": "pearl"
   }
  ]
 }

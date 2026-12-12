@@ -9629,6 +9629,27 @@
     "bread"
    ],
    "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "nyi_ratih",
+   "name": "Nyi Ratih",
+   "x": 887,
+   "y": 598,
+   "cloak": "#3a9a8a",
+   "skin": "#8a5a38",
+   "role": "Keeper of the Finwise Fish Shop",
+   "where": "Coral Square",
+   "lines": [
+    "Nyi Ratih. I keep the fish. The bold ones fight for you and the calm ones fetch things.",
+    "A pet fish only swims with you underwater. Up on land it waits in a bowl, and it is quite happy there.",
+    "You can turn fish pets off in Settings if you prefer a quiet reef."
+   ],
+   "proposed": true,
+   "bio": "Keeper of the Finwise Fish Shop, Coral Square. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
   }
  ]
 }
