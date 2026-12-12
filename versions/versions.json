@@ -4,7 +4,7 @@
    "version": "v0.35.2",
    "name": "L-Shape Map",
    "date": "2026-12-12",
-   "commit": "pending",
+   "commit": "0a284a9",
    "summary": "The World Map follows the L shape of the world, with a Where you are inset in the empty square and the Blue Goblin village back on the chart.",
    "highlights": [
     "Where you are inset in the elbow of the L",
