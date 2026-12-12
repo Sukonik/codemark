@@ -4,7 +4,7 @@
    "version": "v0.31.1",
    "name": "Gate Fix",
    "date": "2026-12-11",
-   "commit": "pending",
+   "commit": "4df77ff",
    "summary": "Closed gates now turn you back every time. A fast second run at a gate could slip through during the message cooldown; that is fixed.",
    "highlights": [
     "Closed gates turn you back on every attempt",
