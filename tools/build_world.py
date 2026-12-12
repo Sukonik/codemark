@@ -1451,6 +1451,9 @@ CORAL_SPAWNS = [  # land mobs: the reef is peaceful unless you strike first; hun
     {"enemy": "abyssal_krait", "rect": [814, 604, 860, 644], "max": 3, "hours": [19, 6]}, {"enemy": "ledge_lurker", "rect": [814, 560, 860, 640], "max": 3},
     {"enemy": "cavitation_striker", "rect": [836, 600, 862, 644], "max": 2, "hours": [6, 19]}, {"enemy": "key_snatcher_crab", "rect": [814, 560, 862, 640], "max": 4},
     {"enemy": "scarlet_octopus", "rect": [836, 562, 856, 582], "max": 1},
+    {"enemy": "current_weaver", "rect": [812, 560, 862, 640], "max": 3, "hours": [6, 19]}, {"enemy": "siren_cuttlefish", "rect": [812, 560, 862, 640], "max": 3, "hours": [19, 6]},
+    {"enemy": "bore_worm_bastion", "rect": [814, 566, 860, 636], "max": 3}, {"enemy": "crown_spore_matriarch", "rect": [836, 604, 860, 644], "max": 1},
+    {"enemy": "pistol_snapper_swarm", "rect": [814, 560, 862, 640], "max": 5, "hours": [6, 19]}, {"enemy": "nautilus_anchor_drifter", "rect": [814, 566, 860, 640], "max": 2},
     {"enemy": "coral_trout", "rect": [872, 562, 916, 638], "max": 4}, {"enemy": "reef_manta", "rect": [872, 562, 916, 638], "max": 2}, {"enemy": "orangutan_crab", "rect": [872, 562, 916, 638], "max": 3}]
 for _x, _y in [(155, 616), (158, 620), (156, 626), (161, 632), (166, 628), (170, 618), (174, 634), (180, 628), (200, 630), (205, 618), (208, 634), (213, 626), (216, 618), (212, 636), (166, 612), (246, 636), (240, 632)]:
     g[_y][_x] = "Q"                                                  # v0.25.5: gem seams in the deep rock (Q: a rock on basalt)

@@ -26,7 +26,7 @@ assert.ok(D.world.gates.find(g => g.id === 'coral_gate_wall' && g.flag === 'cora
 for (const id of ['sb_reef_shore', 'sb_scarlet_hoard']) assert.ok(D.treasure.boxes.find(b => b.id === id), id);
 assert.ok(D.treasure.boxes.find(b => b.id === 'sb_scarlet_hoard').reward.items.scarlet_key);
 // mobs: peaceful unless struck, gimmicks are data, hunters keep hours or hunt key-bearers
-const mobs = Object.entries(D.items.enemies).filter(([, e]) => e.reef); assert.equal(mobs.length, 15);
+const mobs = Object.entries(D.items.enemies).filter(([, e]) => e.reef); assert.equal(mobs.length, 21);
 for (const [id, e] of mobs) assert.ok(e.sprite === 'sm_' + id && e.hp > 0, id);
 assert.ok(G.enemyDef('reef_parrotfish').neutral && G.enemyDef('reef_parrotfish').maxHit && G.enemyDef('mirage_octopus').thorns && G.enemyDef('key_snatcher_crab').keyHunt && G.enemyDef('great_barracuda').hours);
 assert.ok(G.enemyDef('scarlet_octopus').maxHit && G.enemyDef('scarlet_octopus').tier === 'super');
