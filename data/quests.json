@@ -2458,6 +2458,105 @@
      "reefWelcomed": true
     }
    }
+  },
+  {
+   "id": "ketak_missions",
+   "title": "Ketak Missions",
+   "giver": "oren_vale",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "coralSquareOpen"
+    }
+   ],
+   "hint": "Oren Vale at the Ketak Guild sets three missions. Each rank sharpens the Thatch siblings' powers when they travel with you.",
+   "done": [
+    [
+     "Oren Vale",
+     "Survey, Chart and Deep Dive. You are Ketak through and through."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Talk to Oren Vale at the Ketak Guild.",
+     "dialog": [
+      [
+       "Oren Vale",
+       "Three missions. Survey: bring 2 sea fans and 4 coral shards. Chart: bring 2 pearls and 3 sea silk, with the Current-Pilots and Coral-Splicers vouching for you. Deep Dive: bring 3 sulfur crystals and a black pearl, with the Vent-Tappers and Pearl-Wardens vouching."
+      ]
+     ]
+    },
+    {
+     "text": "Survey: bring Oren 2 sea fans and 4 coral shards.",
+     "wait": {
+      "flag": "ketakRank1"
+     },
+     "mapTargets": [
+      {
+       "npc": "oren_vale"
+      }
+     ],
+     "again": [
+      [
+       "Oren Vale",
+       "Two sea fans and four coral shards. Coral trees give shards, and fans turn up now and then."
+      ]
+     ]
+    },
+    {
+     "text": "Chart: befriend the Current-Pilots (Bayu Arus) and Coral-Splicers (Wulan Karang), then bring Oren 2 pearls and 3 sea silk.",
+     "wait": {
+      "flag": "ketakRank2"
+     },
+     "mapTargets": [
+      {
+       "npc": "bayu_arus"
+      },
+      {
+       "npc": "wulan_karang"
+      },
+      {
+       "npc": "oren_vale"
+      }
+     ],
+     "again": [
+      [
+       "Oren Vale",
+       "Get Bayu and Wulan on your side first. Then two pearls and three sea silk."
+      ]
+     ]
+    },
+    {
+     "text": "Deep Dive: befriend the Vent-Tappers (Dewa Bakti) and Pearl-Wardens (Ni Made Sekar), then bring Oren 3 sulfur crystals and a black pearl.",
+     "wait": {
+      "flag": "ketakRank3"
+     },
+     "mapTargets": [
+      {
+       "npc": "dewa_bakti"
+      },
+      {
+       "npc": "ni_made_sekar"
+      },
+      {
+       "npc": "oren_vale"
+      }
+     ],
+     "again": [
+      [
+       "Oren Vale",
+       "Dewa and Ni Made first. Then three sulfur crystals and a black pearl, the rarest of the lot."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 870,
+    "flags": {
+     "ketakMaster": true
+    }
+   }
   }
  ]
 }

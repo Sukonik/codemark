@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.33.4",
+   "name": "Reef Factions and Ketak Missions",
+   "date": "2026-12-12",
+   "commit": "e2cf5cd",
+   "summary": "Four reef factions (Pilots, Splicers, Wardens, Vent-Tappers) and three Ketak Guild ranks that make guild followers stronger.",
+   "highlights": [
+    "Four reef factions with hand-ins and friend rewards",
+    "New proposed NPC Dewa Bakti, a Vent-Tapper",
+    "Three Ketak Guild mission ranks from Oren Vale",
+    "Each rank strengthens guild follower powers",
+    "Quest pays 870 gold once"
+   ],
+   "screenshots": [
+    "dewa-bakti.jpg"
+   ]
+  },
+  {
    "version": "v0.35.2",
    "name": "L-Shape Map",
    "date": "2026-12-12",

@@ -9265,14 +9265,44 @@
    "lines": [
     "Bayu Arus, current-pilot. I read the riptides like you read a menu.",
     "Strong currents mean food and food means hunters. If you meet a hunter in the channel, let it pass, or go up.",
-    "I wear a collar, a belt and nothing else. Do not stare at the belt, it is shy."
+    "I wear a collar, a belt and nothing else. Do not stare at the belt, it is shy.",
+    "If you bring me 3 sea silk, I will weave you a pilot's ribbon and call you a friend of the Current-Pilots."
    ],
    "proposed": true,
    "bio": "Current-pilot, Coral Wilds. PROPOSED character, DRAFT lines.",
    "likes": [
     "bread"
    ],
-   "tags": "original fantasy RPG Coral Square character"
+   "tags": "original fantasy RPG Coral Square character",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "pilotsFriend"
+     ],
+     "has": {
+      "sea_silk": 3
+     },
+     "take": {
+      "sea_silk": 3
+     },
+     "set": [
+      "pilotsFriend"
+     ],
+     "give": {
+      "pilot_ribbon": 1
+     },
+     "gold": 90,
+     "xp": {
+      "fishing": 80
+     },
+     "toast": "A faction friend",
+     "log": "Became a friend of the Current-Pilots",
+     "lines": [
+      "Sea silk, and good stuff. The Current-Pilots are glad to know you. Wear this ribbon and the channels will treat you kindly."
+     ]
+    }
+   ]
   },
   {
    "id": "ni_made_sekar",
@@ -9286,14 +9316,44 @@
    "lines": [
     "Ni Made Sekar, pearl-warden. The giant clams know me by my humming.",
     "They shut on loud, heavy hands. They open for a patient one. A little light, a little music, a lot of waiting.",
-    "Never wedge anything in a clam's shell. Not even a very small anything."
+    "Never wedge anything in a clam's shell. Not even a very small anything.",
+    "Bring me 2 pearls, gently found, and the Pearl-Wardens will call you a friend."
    ],
    "proposed": true,
    "bio": "Pearl-warden, Coral Wilds. PROPOSED character, DRAFT lines.",
    "likes": [
     "bread"
    ],
-   "tags": "original fantasy RPG Coral Square character"
+   "tags": "original fantasy RPG Coral Square character",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "wardensFriend"
+     ],
+     "has": {
+      "pearl": 2
+     },
+     "take": {
+      "pearl": 2
+     },
+     "set": [
+      "wardensFriend"
+     ],
+     "give": {
+      "warden_pin": 1
+     },
+     "gold": 140,
+     "xp": {
+      "fishing": 90
+     },
+     "toast": "A faction friend",
+     "log": "Became a friend of the Pearl-Wardens",
+     "lines": [
+      "Two pearls, and not a clam harmed. I can tell by your hands. Take this pin. The Pearl-Wardens are glad of you."
+     ]
+    }
+   ]
   },
   {
    "id": "wulan_karang",
@@ -9307,14 +9367,46 @@
    "lines": [
     "Wulan Karang, coral-splicer. I grow the reef that grows the town.",
     "A good armor patch is half coral and half patience. I trade in shards and I pay fair.",
-    "Please do not pick the coral without asking. It is very small, but it is somebody's house."
+    "Please do not pick the coral without asking. It is very small, but it is somebody's house.",
+    "Bring me 4 coral shards and a sea fan and I will graft you a living keepsake and name you a friend of the Coral-Splicers."
    ],
    "proposed": true,
    "bio": "Coral-splicer, Coral Square. PROPOSED character, DRAFT lines.",
    "likes": [
     "bread"
    ],
-   "tags": "original fantasy RPG Coral Square character"
+   "tags": "original fantasy RPG Coral Square character",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "splicersFriend"
+     ],
+     "has": {
+      "coral_shard": 4,
+      "sea_fan": 1
+     },
+     "take": {
+      "coral_shard": 4,
+      "sea_fan": 1
+     },
+     "set": [
+      "splicersFriend"
+     ],
+     "give": {
+      "splicer_graft": 1
+     },
+     "gold": 110,
+     "xp": {
+      "fishing": 80
+     },
+     "toast": "A faction friend",
+     "log": "Became a friend of the Coral-Splicers",
+     "lines": [
+      "Four shards and a fan. Patient work. Here is a graft from my own nursery. The Coral-Splicers count you a friend."
+     ]
+    }
+   ]
   },
   {
    "id": "daeng_rahim",
@@ -9621,14 +9713,101 @@
    "lines": [
     "Oren Vale, Ketak Guild. We map the reef and train divers.",
     "Join the guild and the market pays you a little better.",
-    "The survey board is by the door."
+    "The survey board is by the door.",
+    "Ketak missions are three: Survey, Chart and Deep Dive. Each one sharpens the Thatch crew's signature moves."
    ],
    "proposed": true,
    "bio": "Leader of the Ketak Guild, Coral Square. PROPOSED character, DRAFT lines.",
    "likes": [
     "bread"
    ],
-   "tags": "original fantasy RPG Coral Square character"
+   "tags": "original fantasy RPG Coral Square character",
+   "quest": "ketak_missions",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "ketakRank1"
+     ],
+     "has": {
+      "sea_fan": 2,
+      "coral_shard": 4
+     },
+     "take": {
+      "sea_fan": 2,
+      "coral_shard": 4
+     },
+     "set": [
+      "ketakRank1"
+     ],
+     "xp": {
+      "fishing": 100
+     },
+     "toast": "Ketak rank 1: Survey",
+     "log": "Ketak Guild rank 1: Survey",
+     "lines": [
+      "Two fans and four shards, laid out neat. Survey done. Your Thatch crew's powers come back a little faster now."
+     ]
+    },
+    {
+     "if": [
+      "ketakRank1",
+      "pilotsFriend",
+      "splicersFriend"
+     ],
+     "unless": [
+      "ketakRank2"
+     ],
+     "has": {
+      "pearl": 2,
+      "sea_silk": 3
+     },
+     "take": {
+      "pearl": 2,
+      "sea_silk": 3
+     },
+     "set": [
+      "ketakRank2"
+     ],
+     "xp": {
+      "fishing": 150
+     },
+     "toast": "Ketak rank 2: Chart",
+     "log": "Ketak Guild rank 2: Chart",
+     "lines": [
+      "The Current-Pilots and the Splicers both vouch for you, and the pearls are perfect. Chart done. The crew's powers hit harder now."
+     ]
+    },
+    {
+     "if": [
+      "ketakRank2",
+      "tappersFriend",
+      "wardensFriend"
+     ],
+     "unless": [
+      "ketakRank3"
+     ],
+     "has": {
+      "sulfur_crystal": 3,
+      "black_pearl": 1
+     },
+     "take": {
+      "sulfur_crystal": 3,
+      "black_pearl": 1
+     },
+     "set": [
+      "ketakRank3"
+     ],
+     "xp": {
+      "fishing": 250
+     },
+     "toast": "Ketak rank 3: Deep Dive",
+     "log": "Ketak Guild rank 3: Deep Dive",
+     "lines": [
+      "The Vent-Tappers and the Wardens speak for you, and a black pearl besides. Deep Dive done. The whole Thatch crew is at its best now."
+     ]
+    }
+   ]
   },
   {
    "id": "nyi_ratih",
@@ -9646,6 +9825,56 @@
    ],
    "proposed": true,
    "bio": "Keeper of the Finwise Fish Shop, Coral Square. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "dewa_bakti",
+   "name": "Dewa Bakti",
+   "x": 914,
+   "y": 603,
+   "cloak": "#e0a02a",
+   "skin": "#8a5a38",
+   "role": "Vent-tapper",
+   "where": "Coral Square",
+   "lines": [
+    "Dewa Bakti, vent-tapper. I draw warm water and sulfur from the vents and sell it as comfort.",
+    "Bring me 3 sulfur crystals and the Vent-Tappers will name you a friend and give you a vent lantern.",
+    "Never stand over a vent when it sighs. It sighs hard."
+   ],
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "tappersFriend"
+     ],
+     "has": {
+      "sulfur_crystal": 3
+     },
+     "take": {
+      "sulfur_crystal": 3
+     },
+     "set": [
+      "tappersFriend"
+     ],
+     "give": {
+      "tapper_lantern": 1
+     },
+     "gold": 120,
+     "xp": {
+      "mining": 80
+     },
+     "toast": "A faction friend",
+     "log": "Became a friend of the Vent-Tappers",
+     "lines": [
+      "Three clean crystals. Good. Here is a lantern that runs on a vent. The Vent-Tappers count you a friend."
+     ]
+    }
+   ],
+   "proposed": true,
+   "bio": "Vent-tapper, Coral Square. PROPOSED character, DRAFT lines.",
    "likes": [
     "bread"
    ],

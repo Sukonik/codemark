@@ -3202,3 +3202,6 @@ export function thDeliver(id) {
 }
 export const thRumors = () => { const R = TH().rumors, d = S.time.day; return R.length ? [R[d % R.length], R[(d + 2) % R.length], R[(d + 5) % R.length]].filter((r, i, a) => a.indexOf(r) === i) : []; };
 export const thStandWhy = o => o.stand && thStanding() < o.stand ? `Needs ${o.stand} Teahaven standing (${thTier(o.stand)})` : '';
+
+// v0.33.4: Ketak Guild rank (0 to 3) from the three missions; each rank sharpens the Thatch siblings' signature powers
+export const ketakRank = () => [1, 2, 3].filter(i => S?.flags?.['ketakRank' + i]).length;

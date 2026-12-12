@@ -2083,7 +2083,8 @@ export class WorldScene extends Phaser.Scene {
   }
   // v0.33 signature powers of the Thatch siblings (data: follower.power). Automatic, on a cooldown, no extra buttons.
   followerPower(n, def, time) {
-    const p = def.power; if (n.downUntil || time < (n.powerAt || 0)) return;
+    const rk = G.ketakRank(), p0 = def.power, p = rk ? { ...p0, everyMs: Math.round(p0.everyMs * (1 - 0.12 * rk)), amount: Math.round((p0.amount || 0) * (1 + 0.25 * rk)), stunMs: Math.round((p0.stunMs || 0) * (1 + 0.25 * rk)), breakMs: Math.round((p0.breakMs || 0) * (1 + 0.25 * rk)) } : p0;   // v0.33.4: Ketak ranks
+    if (n.downUntil || time < (n.powerAt || 0)) return;
     const S = G.S, foes = r => this.slimes.filter(m => m.hp > 0 && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) < r && !(m.cfg.neutral && !m.provoked) && !m.cfg.sea === !this.sailing);
     const ring = (x, y, col) => { const c = this.add.circle(x, y, 12).setStrokeStyle(3, col).setDepth(9000); this.tweens.add({ targets: c, scale: 7, alpha: 0, duration: 700, onComplete: () => c.destroy() }); };
     if (p.kind === 'pulse') {                                            // Crystal Pulse: heals, clears poison; between fights it lights up the nearest unfound purple box

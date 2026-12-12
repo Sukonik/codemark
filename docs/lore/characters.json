@@ -8010,6 +8010,21 @@
         "kingdom": "Thalassor",
         "design_status": "draft",
         "proposed": true
+      },
+      {
+        "name": "Dewa Bakti",
+        "where": "Coral Square",
+        "who": "Vent-tapper, age 41.",
+        "unique": "Lives and works in Coral Square.",
+        "design": {
+          "appearance": "Short hair, tunic, scroll.",
+          "signature": "scroll",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
       }
     ]
   },
