@@ -7213,7 +7213,8 @@
     866,
     647
    ],
-   "underwater": true
+   "underwater": true,
+   "wild": true
   },
   {
    "id": "coral_square",
