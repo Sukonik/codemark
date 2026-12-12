@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.35",
+   "name": "World Map",
+   "date": "2026-12-12",
+   "commit": "pending",
+   "summary": "The Map button now offers a World Map or a Town Map. The World Map covers the whole chart under fog, grows as you explore, and marks each place you find with its own icon.",
+   "highlights": [
+    "Map button: World Map or Town Map",
+    "Fog of war with a pale outline so you can see the scale",
+    "Unique icon for every discovered place",
+    "Place marker, zoom, Find me and a full screen view",
+    "Tapping the compass now works like Locate"
+   ],
+   "screenshots": [
+    "map-chooser.jpg",
+    "world-map-start.jpg",
+    "world-map-full-screen.jpg",
+    "world-map-marker.jpg",
+    "phone-chooser.jpg",
+    "phone-world-map.jpg"
+   ]
+  },
+  {
    "version": "v0.33.3",
    "name": "Reef Performance",
    "date": "2026-12-12",
