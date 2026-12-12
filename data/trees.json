@@ -7,7 +7,8 @@
   "warm": "Warm temperate woodlands",
   "arid": "Arid deserts",
   "savanna": "Tropical savanna and dry tropics",
-  "rainforest": "Tropical rainforest and Caribbean islands"
+  "rainforest": "Tropical rainforest and Caribbean islands",
+  "reef": "Coral reef (underwater)"
  },
  "trees": [
   {
@@ -711,6 +712,132 @@
     {
      "item": "banana_leaves",
      "chance": 0.45
+    }
+   ]
+  },
+  {
+   "id": "coral_staghorn",
+   "name": "Staghorn coral",
+   "zone": "reef",
+   "shape": "spiky",
+   "trunk": "#e8604a",
+   "leaf": "#f08a6a",
+   "leaf2": "#ffb08a",
+   "fruit": null,
+   "item": "coral_shard",
+   "label": "Harvest",
+   "xp": 10,
+   "respawn": 40,
+   "chance": 0.6,
+   "drops": [
+    {
+     "item": "sea_fan",
+     "chance": 0.12
+    }
+   ]
+  },
+  {
+   "id": "coral_brain",
+   "name": "Brain coral",
+   "zone": "reef",
+   "shape": "round",
+   "trunk": "#c07a90",
+   "leaf": "#e8a0c0",
+   "leaf2": "#f4c8d8",
+   "fruit": null,
+   "item": "coral_shard",
+   "label": "Harvest",
+   "xp": 10,
+   "respawn": 40,
+   "chance": 0.6,
+   "drops": [
+    {
+     "item": "sea_fan",
+     "chance": 0.12
+    }
+   ]
+  },
+  {
+   "id": "coral_table",
+   "name": "Table coral",
+   "zone": "reef",
+   "shape": "flat",
+   "trunk": "#2a8aa0",
+   "leaf": "#58c0c8",
+   "leaf2": "#8adce0",
+   "fruit": null,
+   "item": "coral_shard",
+   "label": "Harvest",
+   "xp": 10,
+   "respawn": 40,
+   "chance": 0.6,
+   "drops": [
+    {
+     "item": "sea_fan",
+     "chance": 0.12
+    }
+   ]
+  },
+  {
+   "id": "coral_fan",
+   "name": "Sea fan coral",
+   "zone": "reef",
+   "shape": "blossom",
+   "trunk": "#6a3a9a",
+   "leaf": "#b060e0",
+   "leaf2": "#d89af0",
+   "fruit": "#f0d060",
+   "item": "coral_shard",
+   "label": "Harvest",
+   "xp": 10,
+   "respawn": 40,
+   "chance": 0.6,
+   "drops": [
+    {
+     "item": "sea_fan",
+     "chance": 0.12
+    }
+   ]
+  },
+  {
+   "id": "coral_bush",
+   "name": "Bush coral",
+   "zone": "reef",
+   "shape": "shrub",
+   "trunk": "#c07a20",
+   "leaf": "#f0a030",
+   "leaf2": "#f8c860",
+   "fruit": null,
+   "item": "coral_shard",
+   "label": "Harvest",
+   "xp": 10,
+   "respawn": 40,
+   "chance": 0.6,
+   "drops": [
+    {
+     "item": "sea_fan",
+     "chance": 0.12
+    }
+   ]
+  },
+  {
+   "id": "kelp_stalk",
+   "name": "Kelp stalk",
+   "zone": "reef",
+   "shape": "tall",
+   "trunk": "#2a6a3a",
+   "leaf": "#3a9a5a",
+   "leaf2": "#6ac07a",
+   "fruit": null,
+   "item": "coral_shard",
+   "label": "Harvest",
+   "xp": 10,
+   "respawn": 40,
+   "chance": 0.6,
+   "drops": [
+    {
+     "item": "sea_fan",
+     "chance": 0.12
     }
    ]
   }
@@ -1536,6 +1663,32 @@
     "banana_plant": 2,
     "beach_almond": 1,
     "mango_tree": 2
+   }
+  },
+  {
+   "place": "coral_wilds",
+   "on": "n",
+   "n": 150,
+   "mix": {
+    "coral_staghorn": 3,
+    "coral_brain": 3,
+    "coral_table": 2,
+    "coral_fan": 2,
+    "coral_bush": 3,
+    "kelp_stalk": 2
+   }
+  },
+  {
+   "place": "coral_square",
+   "on": "n",
+   "n": 90,
+   "mix": {
+    "coral_staghorn": 3,
+    "coral_brain": 3,
+    "coral_table": 2,
+    "coral_fan": 2,
+    "coral_bush": 3,
+    "kelp_stalk": 2
    }
   }
  ]

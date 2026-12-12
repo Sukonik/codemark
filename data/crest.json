@@ -1439,6 +1439,17 @@
     "type": "guild",
     "id": "robot_guild"
    }
+  },
+  {
+   "id": "combat:ketak",
+   "category": "combat",
+   "name": "Ketak Harpooner",
+   "icon": "shell",
+   "description": "Join the Ketak Guild in Coral Square.",
+   "when": {
+    "type": "guild",
+    "id": "ketak"
+   }
   }
  ],
  "box": {

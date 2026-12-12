@@ -1863,6 +1863,153 @@
    "blurb": "Fine silver wire wound into a lattice. It looks like lace and feels like a promise.",
    "icon": "gem",
    "cat": "treasure"
+  },
+  {
+   "id": "dive_set_coral",
+   "name": "Coral-red diver's set",
+   "value": 90,
+   "color": "#e0503a",
+   "icon": "pile",
+   "cat": "tool",
+   "blurb": "A gill-weave collar, hydro lenses, a swim-bladder belt and web-tendon cuffs, all in one second-skin set. Every color does the same job. Your companions share it, so one set dives the whole party."
+  },
+  {
+   "id": "dive_set_azure",
+   "name": "Azure diver's set",
+   "value": 90,
+   "color": "#2a7ad0",
+   "icon": "pile",
+   "cat": "tool",
+   "blurb": "A gill-weave collar, hydro lenses, a swim-bladder belt and web-tendon cuffs, all in one second-skin set. Every color does the same job. Your companions share it, so one set dives the whole party."
+  },
+  {
+   "id": "dive_set_kelp",
+   "name": "Kelp-green diver's set",
+   "value": 90,
+   "color": "#3a9a5a",
+   "icon": "pile",
+   "cat": "tool",
+   "blurb": "A gill-weave collar, hydro lenses, a swim-bladder belt and web-tendon cuffs, all in one second-skin set. Every color does the same job. Your companions share it, so one set dives the whole party."
+  },
+  {
+   "id": "dive_set_sunny",
+   "name": "Sunny-yellow diver's set",
+   "value": 90,
+   "color": "#e8c43a",
+   "icon": "pile",
+   "cat": "tool",
+   "blurb": "A gill-weave collar, hydro lenses, a swim-bladder belt and web-tendon cuffs, all in one second-skin set. Every color does the same job. Your companions share it, so one set dives the whole party."
+  },
+  {
+   "id": "dive_set_pearl",
+   "name": "Pearl-white diver's set",
+   "value": 90,
+   "color": "#ece8e0",
+   "icon": "pile",
+   "cat": "tool",
+   "blurb": "A gill-weave collar, hydro lenses, a swim-bladder belt and web-tendon cuffs, all in one second-skin set. Every color does the same job. Your companions share it, so one set dives the whole party."
+  },
+  {
+   "id": "dive_set_ink",
+   "name": "Ink-black diver's set",
+   "value": 90,
+   "color": "#2a2a36",
+   "icon": "pile",
+   "cat": "tool",
+   "blurb": "A gill-weave collar, hydro lenses, a swim-bladder belt and web-tendon cuffs, all in one second-skin set. Every color does the same job. Your companions share it, so one set dives the whole party."
+  },
+  {
+   "id": "coral_key",
+   "name": "Coral Square key",
+   "value": 0,
+   "color": "#e8806a",
+   "icon": "gem",
+   "cat": "other",
+   "blurb": "A key of pale, calcified coral. It opens the Coral Gate to Coral Square. The shore sells nothing like it and the reef gives out few."
+  },
+  {
+   "id": "scarlet_key",
+   "name": "Scarlet reef key",
+   "value": 0,
+   "color": "#c8302a",
+   "icon": "gem",
+   "cat": "other",
+   "blurb": "A rarer key, red as the octopus that guarded it. It opens the Coral Gate exactly as the plain key does, but it feels a good deal prouder."
+  },
+  {
+   "id": "coral_shard",
+   "name": "Coral shard",
+   "value": 9,
+   "color": "#e8806a",
+   "icon": "pile",
+   "cat": "material",
+   "blurb": "A bright piece of living reef, trimmed with care. Coral-splicers and armorers pay well for clean shards."
+  },
+  {
+   "id": "sea_silk",
+   "name": "Sea silk",
+   "value": 22,
+   "color": "#d8c8a0",
+   "icon": "pile",
+   "cat": "material",
+   "blurb": "Fine golden thread spun by shellfish and woven into nets that glow in lamplight."
+  },
+  {
+   "id": "sea_fan",
+   "name": "Sea fan",
+   "value": 30,
+   "color": "#b060e0",
+   "icon": "gem",
+   "cat": "treasure",
+   "blurb": "A lacy purple fan of coral, small enough to carry and too pretty to sell. People sell it anyway."
+  },
+  {
+   "id": "sulfur_crystal",
+   "name": "Sulfur crystal",
+   "value": 28,
+   "color": "#e8e040",
+   "icon": "gem",
+   "cat": "treasure",
+   "blurb": "Yellow crystals grown at a warm vent. They smell like a match and work like a spark."
+  },
+  {
+   "id": "jamu_tonic",
+   "name": "Jamu tonic",
+   "value": 14,
+   "color": "#d8a040",
+   "use": {
+    "heal": 40,
+    "label": "Drink"
+   },
+   "icon": "mug",
+   "cat": "drink",
+   "blurb": "Warm ginger and turmeric in a squeeze-gourd. It chases off the cold and the nervous."
+  },
+  {
+   "id": "luminous_broth",
+   "name": "Luminous broth",
+   "value": 10,
+   "color": "#8ae8c8",
+   "use": {
+    "heal": 24,
+    "label": "Drink"
+   },
+   "icon": "mug",
+   "cat": "drink",
+   "blurb": "A glowing fish broth that lights up your fingertips. Harmless, delicious and slightly smug."
+  },
+  {
+   "id": "palm_nectar",
+   "name": "Palm nectar",
+   "value": 8,
+   "color": "#e8d8a0",
+   "use": {
+    "heal": 16,
+    "label": "Drink"
+   },
+   "icon": "mug",
+   "cat": "drink",
+   "blurb": "Fermented palm sap in a bladder-flask. Sweet, strong and not to be mentioned to the harbor master."
   }
  ],
  "fishing": {
@@ -4992,6 +5139,309 @@
     18
    ],
    "tip": "A Cinder Skink. It basks on warm stones and darts away when you get close. Quick hands and a short blade work best."
+  },
+  "reef_parrotfish": {
+   "name": "Bumphead Parrotfish",
+   "sprite": "sm_reef_parrotfish",
+   "cutout": true,
+   "scale": 0.8,
+   "hp": 40,
+   "damage": 3,
+   "speed": 26,
+   "xp": 30,
+   "aggro": 0,
+   "hitMs": 1500,
+   "tier": "weak",
+   "reef": true,
+   "neutral": true,
+   "maxHit": 3,
+   "drop": "coral_shard",
+   "dropChance": 0.8,
+   "blurb": "Calcified Behemoth: coral armor, so every blow glances for 3 at most."
+  },
+  "napoleon_wrasse": {
+   "name": "Napoleon Wrasse",
+   "sprite": "sm_napoleon_wrasse",
+   "cutout": true,
+   "scale": 0.7,
+   "hp": 28,
+   "damage": 3,
+   "speed": 30,
+   "xp": 26,
+   "aggro": 0,
+   "hitMs": 1500,
+   "tier": "weak",
+   "reef": true,
+   "neutral": true,
+   "drop": "sea_silk",
+   "dropChance": 0.4
+  },
+  "coral_trout": {
+   "name": "Coral Trout",
+   "sprite": "sm_coral_trout",
+   "cutout": true,
+   "scale": 0.6,
+   "hp": 10,
+   "damage": 2,
+   "speed": 34,
+   "xp": 14,
+   "aggro": 0,
+   "hitMs": 1500,
+   "tier": "weak",
+   "reef": true,
+   "neutral": true,
+   "drop": "coral_shard",
+   "dropChance": 0.5
+  },
+  "reef_manta": {
+   "name": "Reef Manta",
+   "sprite": "sm_reef_manta",
+   "cutout": true,
+   "scale": 0.9,
+   "hp": 34,
+   "damage": 3,
+   "speed": 28,
+   "xp": 40,
+   "aggro": 0,
+   "hitMs": 1500,
+   "tier": "epic",
+   "reef": true,
+   "neutral": true,
+   "drop": "sea_silk",
+   "dropChance": 0.7,
+   "blurb": "A gentle filter-feeder. Leaves silk behind when it is treated kindly."
+  },
+  "giant_clam": {
+   "name": "Tide-Gate Clam",
+   "sprite": "sm_giant_clam",
+   "cutout": true,
+   "scale": 0.7,
+   "hp": 60,
+   "damage": 2,
+   "speed": 6,
+   "xp": 60,
+   "aggro": 0,
+   "hitMs": 1500,
+   "tier": "epic",
+   "reef": true,
+   "neutral": true,
+   "maxHit": 2,
+   "drop": "pearl",
+   "dropChance": 0.9,
+   "blurb": "Slams shut against hard blows. Chip at it gently or leave it be."
+  },
+  "orangutan_crab": {
+   "name": "Orangutan Crab",
+   "sprite": "sm_orangutan_crab",
+   "cutout": true,
+   "scale": 0.55,
+   "hp": 9,
+   "damage": 2,
+   "speed": 30,
+   "xp": 12,
+   "aggro": 0,
+   "hitMs": 1500,
+   "tier": "weak",
+   "reef": true,
+   "neutral": true,
+   "drop": "sea_fan",
+   "dropChance": 0.2
+  },
+  "spine_veil_dancer": {
+   "name": "Spine-Veil Dancer",
+   "sprite": "sm_spine_veil_dancer",
+   "cutout": true,
+   "scale": 0.7,
+   "hp": 24,
+   "damage": 5,
+   "speed": 24,
+   "xp": 45,
+   "aggro": 0,
+   "hitMs": 1500,
+   "tier": "epic",
+   "reef": true,
+   "neutral": true,
+   "thorns": 0.6,
+   "drop": "sulfur_crystal",
+   "dropChance": 0.3,
+   "blurb": "Lionfish halo: the harder you swing, the deeper the spines hook back."
+  },
+  "mirage_octopus": {
+   "name": "Mirage Octopus",
+   "sprite": "sm_mirage_octopus",
+   "cutout": true,
+   "scale": 0.7,
+   "hp": 30,
+   "damage": 4,
+   "speed": 28,
+   "xp": 50,
+   "aggro": 0,
+   "hitMs": 1500,
+   "tier": "epic",
+   "reef": true,
+   "neutral": true,
+   "thorns": 0.5,
+   "drop": "sea_silk",
+   "dropChance": 0.5,
+   "blurb": "Mimic octopus: it hands your own blows back. Poke it lightly or leave it."
+  },
+  "giant_trevally": {
+   "name": "Giant Trevally",
+   "sprite": "sm_giant_trevally",
+   "cutout": true,
+   "scale": 0.7,
+   "hp": 18,
+   "damage": 6,
+   "speed": 48,
+   "xp": 40,
+   "aggro": 150,
+   "hitMs": 1500,
+   "tier": "epic",
+   "reef": true,
+   "pack": true,
+   "hours": [
+    6,
+    19
+   ],
+   "drop": "coral_shard",
+   "dropChance": 0.5,
+   "blurb": "Day hunter. Fast, silver, and out of the reef by dusk."
+  },
+  "great_barracuda": {
+   "name": "Great Barracuda",
+   "sprite": "sm_great_barracuda",
+   "cutout": true,
+   "scale": 0.8,
+   "hp": 22,
+   "damage": 8,
+   "speed": 52,
+   "xp": 55,
+   "aggro": 160,
+   "hitMs": 1500,
+   "tier": "epic",
+   "reef": true,
+   "hours": [
+    19,
+    6
+   ],
+   "drop": "sea_silk",
+   "dropChance": 0.5,
+   "blurb": "Night hunter. It prowls the open channels after dark."
+  },
+  "abyssal_krait": {
+   "name": "Abyssal Krait",
+   "sprite": "sm_abyssal_krait",
+   "cutout": true,
+   "scale": 0.7,
+   "hp": 14,
+   "damage": 3,
+   "speed": 30,
+   "xp": 60,
+   "aggro": 120,
+   "hitMs": 1500,
+   "tier": "epic",
+   "reef": true,
+   "hours": [
+    19,
+    6
+   ],
+   "stun": 1800,
+   "drop": "sulfur_crystal",
+   "dropChance": 0.4,
+   "blurb": "Its bite numbs more than it hurts."
+  },
+  "ledge_lurker": {
+   "name": "Ledge Lurker",
+   "sprite": "sm_ledge_lurker",
+   "cutout": true,
+   "scale": 0.8,
+   "hp": 30,
+   "damage": 3,
+   "speed": 10,
+   "xp": 45,
+   "aggro": 48,
+   "hitMs": 1500,
+   "tier": "epic",
+   "reef": true,
+   "stun": 1600,
+   "drop": "sea_silk",
+   "dropChance": 0.5,
+   "blurb": "Wobbegong: looks like the seabed until you step on it. Its bite pins you for a moment."
+  },
+  "cavitation_striker": {
+   "name": "Cavitation Striker",
+   "sprite": "sm_cavitation_striker",
+   "cutout": true,
+   "scale": 0.7,
+   "hp": 24,
+   "damage": 10,
+   "speed": 36,
+   "xp": 70,
+   "aggro": 90,
+   "hitMs": 1500,
+   "tier": "epic",
+   "reef": true,
+   "maxHit": 2,
+   "hours": [
+    6,
+    19
+   ],
+   "drop": "sulfur_crystal",
+   "dropChance": 0.5,
+   "blurb": "Mantis shrimp: a carapace that shrugs off heavy swings, with a punch to match."
+  },
+  "key_snatcher_crab": {
+   "name": "Key-Snatcher Crab",
+   "sprite": "sm_key_snatcher_crab",
+   "cutout": true,
+   "scale": 0.7,
+   "hp": 12,
+   "damage": 3,
+   "speed": 40,
+   "xp": 30,
+   "aggro": 170,
+   "hitMs": 1500,
+   "tier": "epic",
+   "reef": true,
+   "keyHunt": true,
+   "drop": "coral_shard",
+   "dropChance": 0.6,
+   "blurb": "Only hunts divers who carry a reef key."
+  },
+  "scarlet_octopus": {
+   "name": "Giant Scarlet Octopus",
+   "sprite": "sm_scarlet_octopus",
+   "cutout": true,
+   "scale": 1.2,
+   "hp": 120,
+   "damage": 12,
+   "speed": 34,
+   "xp": 500,
+   "aggro": 220,
+   "hitMs": 1400,
+   "tier": "super",
+   "reef": true,
+   "reach": 60,
+   "maxHit": 8,
+   "thorns": 0.2,
+   "provokes": true,
+   "big": false,
+   "drop": "sea_fan",
+   "dropChance": 1.0,
+   "blurb": "Guards the scarlet key. It is tough rather than strong: no blow counts for more than 8, so patience beats a heavy sword.",
+   "drops": {
+    "every": 1,
+    "table": [
+     {
+      "kind": "super",
+      "w": 40
+     },
+     {
+      "kind": "epic",
+      "w": 60
+     }
+    ]
+   }
   }
  },
  "enemyTiers": {
@@ -5031,5 +5481,28 @@
     "minLevel": 4
    }
   ]
+ },
+ "diveGear": {
+  "need": "You need a diver's set. Pak Dimas by the Tirtana shore hands one out, and the shops sell all six colors.",
+  "sets": {
+   "dive_set_coral": {
+    "color": "#e0503a"
+   },
+   "dive_set_azure": {
+    "color": "#2a7ad0"
+   },
+   "dive_set_kelp": {
+    "color": "#3a9a5a"
+   },
+   "dive_set_sunny": {
+    "color": "#e8c43a"
+   },
+   "dive_set_pearl": {
+    "color": "#ece8e0"
+   },
+   "dive_set_ink": {
+    "color": "#2a2a36"
+   }
+  }
  }
 }

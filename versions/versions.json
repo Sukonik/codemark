@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.33",
+   "name": "Coral Square",
+   "date": "2026-12-12",
+   "commit": "pending",
+   "summary": "Real diving: dive from Tirtana's pier in any of six diver's sets, explore the peaceful Coral Wilds and enter Coral Square, an underwater town with twelve buildings, three recruitable siblings and the Ketak Guild. All lore is DRAFT.",
+   "highlights": [
+    "Dive points, six diver's sets and underwater tint; followers dive with you",
+    "The Coral Wilds: coral groves, 15 reef creatures and a Giant Scarlet Octopus guarding a rarer key",
+    "Coral Square: 4 shops, 3 inns, 5 halls, ordinary townsfolk and the Ketak Guild",
+    "The Thatch siblings: free followers outside the Thatch Inn, each with a signature power and the Ketak Throwing Harpoon from the guild next door"
+   ],
+   "screenshots": [
+    "coral-wilds.jpg",
+    "thatch-inn.jpg",
+    "square-night.jpg"
+   ]
+  },
+  {
    "version": "v0.32",
    "name": "Tirtana: the Spice Coast",
    "date": "2026-12-12",

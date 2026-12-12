@@ -636,6 +636,29 @@
    "weaponId": "gantry_gauntlets",
    "armoryLine": "Damon slaps the Gantry Gauntlets into your hands. \"They are heavy until you stop being afraid of them. Then they are light. Stand in the circle.\"",
    "kingdom": 4
+  },
+  {
+   "id": "ketak",
+   "name": "The Ketak Guild",
+   "kind": "combat",
+   "weapon": "Throwing harpoon",
+   "leader": "Oren Vale",
+   "base": "Coral Square",
+   "blurb": "Reef surveyors and divers who map the water and fight with a thrown harpoon on a line. They train the next crew right beside the Thatch Inn. DRAFT guild.",
+   "join": {
+    "gold": 150,
+    "skills": {
+     "fishing": 3
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield the Ketak Throwing Harpoon (it flies out and snaps back on its line, like a throwing axe)",
+   "crest": "combat:ketak",
+   "weaponId": "ketak_harpoon",
+   "armoryLine": "Oren hands you a Ketak Throwing Harpoon. \"Throw, and let the line bring it home. Every diver here carries one. Yours has been waiting.\"",
+   "kingdom": 5
   }
  ],
  "ranks": [

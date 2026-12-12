@@ -1355,6 +1355,22 @@
      "pct": 0.5
     }
    }
+  },
+  {
+   "id": "ketak_harpoon",
+   "name": "Ketak Throwing Harpoon",
+   "family": "throwing_axe",
+   "tier": "guild",
+   "guild": "ketak",
+   "guildName": "The Ketak Guild",
+   "type": "Throwing harpoon",
+   "buff": "luck",
+   "color": "#4aa8d8",
+   "blurb": "A barbed harpoon on a fine line. You throw it, it spins out, and the line snaps it back for a second, lighter hit. Used by the Thatch siblings. Uses the throwing axe drawing until it gets its own art. DRAFT.",
+   "source": {
+    "kind": "join",
+    "ref": "ketak"
+   }
   }
  ],
  "guilds": [

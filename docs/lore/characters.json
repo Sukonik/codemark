@@ -7694,6 +7694,308 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Thalassor: Coral Square (proposed)": [
+      {
+        "name": "Pak Dimas",
+        "where": "Tirtana",
+        "who": "Snorkeler and reef guide, age 28.",
+        "unique": "Lives and works in Tirtana.",
+        "design": {
+          "appearance": "Short hair, tunic, net.",
+          "signature": "net",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Sitti Aminah",
+        "where": "Coral Wilds",
+        "who": "Warden of the Coral Gate, age 50.",
+        "unique": "Lives and works in Coral Wilds.",
+        "design": {
+          "appearance": "Updo hair, robe, scroll.",
+          "signature": "scroll",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Bayu Arus",
+        "where": "Coral Wilds",
+        "who": "Current-pilot, age 31.",
+        "unique": "Lives and works in Coral Wilds.",
+        "design": {
+          "appearance": "Short hair, tunic, scroll.",
+          "signature": "scroll",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ni Made Sekar",
+        "where": "Coral Wilds",
+        "who": "Pearl-warden, age 44.",
+        "unique": "Lives and works in Coral Wilds.",
+        "design": {
+          "appearance": "Braid hair, dress, basket.",
+          "signature": "basket",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Wulan Karang",
+        "where": "Coral Square",
+        "who": "Coral-splicer, age 38.",
+        "unique": "Lives and works in Coral Square.",
+        "design": {
+          "appearance": "Braid hair, apron, hammer.",
+          "signature": "hammer",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Daeng Rahim",
+        "where": "Coral Square",
+        "who": "Pinisi armorer, age 55.",
+        "unique": "Lives and works in Coral Square.",
+        "design": {
+          "appearance": "Buzz hair, coat, hammer.",
+          "signature": "hammer",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Mbok Wati",
+        "where": "Coral Square",
+        "who": "Jamu seller, age 61.",
+        "unique": "Lives and works in Coral Square.",
+        "design": {
+          "appearance": "Updo hair, dress, ladle.",
+          "signature": "ladle",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Gusti Ayu",
+        "where": "Coral Square",
+        "who": "Host of the Inverted Bale, age 49.",
+        "unique": "Lives and works in Coral Square.",
+        "design": {
+          "appearance": "Updo hair, robe, scroll.",
+          "signature": "scroll",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Bu Lestari",
+        "where": "Coral Square",
+        "who": "Keeper of Taman Cahaya, age 57.",
+        "unique": "Lives and works in Coral Square.",
+        "design": {
+          "appearance": "Braid hair, dress, basket.",
+          "signature": "basket",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Hajar Latif",
+        "where": "Coral Square",
+        "who": "Floating-market trader, age 45.",
+        "unique": "Lives and works in Coral Square.",
+        "design": {
+          "appearance": "Braid hair, coat, scroll.",
+          "signature": "scroll",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Rangga Wibisono",
+        "where": "Coral Square",
+        "who": "Gamelan tuner, age 42.",
+        "unique": "Lives and works in Coral Square.",
+        "design": {
+          "appearance": "Short hair, tunic, mallet.",
+          "signature": "mallet",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ibu Marlina",
+        "where": "Coral Square",
+        "who": "Innkeeper of the Anemone Inn, age 52.",
+        "unique": "Lives and works in Coral Square.",
+        "design": {
+          "appearance": "Updo hair, dress, ladle.",
+          "signature": "ladle",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Pak Anwar",
+        "where": "Coral Square",
+        "who": "Innkeeper of the Tidepool Lodge, age 47.",
+        "unique": "Lives and works in Coral Square.",
+        "design": {
+          "appearance": "Buzz hair, tunic, ladle.",
+          "signature": "ladle",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Laksmi Dewi",
+        "where": "Coral Square",
+        "who": "Gamelan circle leader, age 36.",
+        "unique": "Lives and works in Coral Square.",
+        "design": {
+          "appearance": "Braid hair, dress, mallet.",
+          "signature": "mallet",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Arga Samudra",
+        "where": "Coral Square",
+        "who": "Keeper of Pos Jaga Selat, age 53.",
+        "unique": "Lives and works in Coral Square.",
+        "design": {
+          "appearance": "Buzz hair, coat, scroll.",
+          "signature": "scroll",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Lela Thatch",
+        "where": "Coral Square",
+        "who": "Crystal medic, age 21.",
+        "unique": "Lives and works in Coral Square.",
+        "design": {
+          "appearance": "Updo hair, dress, basket.",
+          "signature": "basket",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Audina Thatch",
+        "where": "Coral Square",
+        "who": "Harpoon diver, age 23.",
+        "unique": "Lives and works in Coral Square.",
+        "design": {
+          "appearance": "Braid hair, tunic, spear.",
+          "signature": "spear",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Manuel Thatch",
+        "where": "Coral Square",
+        "who": "Net-thrower, age 19.",
+        "unique": "Lives and works in Coral Square.",
+        "design": {
+          "appearance": "Short hair, tunic, net.",
+          "signature": "net",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Old Pell",
+        "where": "Coral Square",
+        "who": "Innkeeper of the Thatch Inn, age 63.",
+        "unique": "Lives and works in Coral Square.",
+        "design": {
+          "appearance": "Buzz hair, coat, ladle.",
+          "signature": "ladle",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Oren Vale",
+        "where": "Coral Square",
+        "who": "Leader of the Ketak Guild, age 46.",
+        "unique": "Lives and works in Coral Square.",
+        "design": {
+          "appearance": "Short hair, coat, scroll.",
+          "signature": "scroll",
+          "hook": "A reef-dweller."
+        },
+        "setting": "Thalassor",
+        "kingdom": "Thalassor",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [

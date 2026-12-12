@@ -1383,6 +1383,73 @@ for b in TH_BUILDINGS:
 buildings += TH_BUILDINGS
 TH_CHESTS = [{"id": "ch_tirtana_1", "x": 726, "y": 590}, {"id": "ch_tirtana_2", "x": 772, "y": 618}]
 TH_LAMPS = [[x, 599] for x in (716, 723, 732, 740, 752, 760, 770, 780)] + [[x, 614] for x in (718, 730, 742, 754, 768, 780)] + [[744, y] for y in (590, 604, 618, 626)] + [[747, y] for y in (590, 604, 618, 626)] + [[694, 599], [702, 599], [710, 599]]
+# ---------- v0.33 Coral Square (DRAFT): the underwater region east of Tirtana. Reached only by diving; walls close the surface sea. ----------
+EXT11 = 110
+for _yy, _row in enumerate(g):
+    _row.extend(("~" if 550 <= _yy < 649 else "H") * EXT11)
+for _r in north: _r.extend("T" * EXT11)
+W += EXT11
+crect(800, 550, 919, 648, "H")                                                   # the surface sea ends here; below it is the reef
+crect(784, 606, 791, 607, "=")                                                   # the dive pier on Tirtana's east shore
+_blob(838, 600, 26, 44, "n", ph=0.5)                                             # the Coral Wilds seabed
+crect(866, 556, 869, 644, "H"); crect(866, 596, 869, 603, "n")                   # the reef wall, with the Coral Gate
+_blob(893, 600, 25, 40, "n", ph=1.3)                                             # Coral Square seabed
+crect(868, 596, 872, 603, "n")
+crect(884, 592, 901, 608, "P"); crect(870, 600, 917, 601, ":"); crect(870, 613, 917, 614, ":"); crect(870, 630, 917, 631, ":"); crect(893, 572, 894, 634, ":")
+CS_BUILDINGS = [
+    {"id": "cs_pinisi_armory", "name": "The Floating Pinisi Armory", "kind": "shop", "look": "boathouse", "x": 872, "y": 582, "w": 8, "h": 7, "roof": "#7a4a2a", "door": [875, 589], "keeper": "Daeng Rahim",
+     "lines": ["The air-trapped hull of an old pinisi schooner, anchored under a reef ledge with its masts pointing at the floor. Racks of web-tendon cuffs and gill collars hang where the cargo used to be.", "Daeng Rahim keeps it. The hull still creaks when a current passes, and he says that means it is happy."]},
+    {"id": "cs_warung_arus", "name": "Warung Arus", "kind": "shop", "look": "teahouse", "x": 904, "y": 584, "w": 6, "h": 5, "roof": "#b8602e", "door": [906, 589], "keeper": "Mbok Wati",
+     "lines": ["A cozy counter over a warm vent, with pressure tubes hissing softly and squeeze-gourds lined up like little green bells. It smells of ginger, turmeric and tamarind.", "Mbok Wati pours jamu for everyone, the cold-blooded and the brave alike."]},
+    {"id": "cs_inverted_bale", "name": "The Inverted Bale", "kind": "hall", "look": "joglo", "x": 884, "y": 576, "w": 8, "h": 8, "roof": "#6a3a2a", "door": [888, 584], "keeper": "Gusti Ayu",
+     "lines": ["A bale pavilion with a high curved roof that traps a clear pocket of air. Divers sit on woven rattan above the waterline with their gill collars unclipped, swapping reef rumors in dry voices.", "Gusti Ayu hosts it. She asks for one rumor from every guest, and keeps a very good book of them."]},
+    {"id": "cs_taman_cahaya", "name": "Taman Cahaya", "kind": "hall", "look": "lotus", "x": 876, "y": 576, "w": 6, "h": 5, "roof": "#5a8a8a", "door": [880, 581], "keeper": "Bu Lestari",
+     "lines": ["A current-free coral nursery lit by glowing sponges and sea pens, with woven hammocks hung between the frames. Manta rays glide overhead and nobody is in a hurry.", "Bu Lestari tends the garden. She says the sponges glow brighter when you speak kindly to them, and that she has tested this."]},
+    {"id": "cs_thatch_inn", "name": "The Thatch Inn", "kind": "shop", "look": "walawwa", "x": 897, "y": 576, "w": 8, "h": 8, "roof": "#8a5a3a", "door": [900, 584], "keeper": "Old Pell",
+     "lines": ["The main inn of Coral Square, a wide house with a thatched roof that shrugs off the current. Divers come in wet and leave warm.", "Old Pell keeps the keys. Three young divers wait out front and will join you if you ask."]},
+    {"id": "cs_ketak_guild", "name": "The Ketak Guild", "kind": "guild", "guild": "ketak", "look": "tower", "x": 905, "y": 576, "w": 6, "h": 5, "roof": "#2a6a8a", "door": [910, 581], "keeper": "Oren Vale",
+     "lines": ["A narrow hall of charts and diving slates, right beside the Thatch Inn. The Ketak Guild maps the reef, trades finds and trains divers.", "Oren Vale leads it. The notice board is full of survey jobs."]},
+    {"id": "cs_pasar_terapung", "name": "Pasar Terapung", "kind": "shop", "look": "dockshed", "x": 873, "y": 621, "w": 9, "h": 7, "roof": "#2a6a8a", "door": [877, 628], "keeper": "Hajar Latif",
+     "lines": ["A floating market of tethered outrigger canoes hovering in a calm lagoon, every one piled with pearls, sea-silk nets and weights. The merchants barter from the decks.", "Hajar Latif runs the center canoe. She never raises her voice and has never lost a bargain."]},
+    {"id": "cs_balai_gamelan", "name": "Balai Gamelan", "kind": "shop", "look": "joglo", "x": 903, "y": 621, "w": 8, "h": 7, "roof": "#c8a050", "door": [906, 628], "keeper": "Rangga Wibisono",
+     "lines": ["An open bamboo and coral pavilion hung with bronze gongs and chimes. The notes carry through the water in long, slow rings and make your ribs hum.", "Rangga Wibisono tunes the whole place. He swears the gongs are happiest at dusk."]},
+    {"id": "cs_anemone_inn", "name": "The Anemone Inn", "kind": "shop", "look": "walawwa", "x": 883, "y": 620, "w": 7, "h": 8, "roof": "#a8402a", "door": [886, 628], "keeper": "Ibu Marlina",
+     "lines": ["A wide house with anemone gardens in every window, swaying gently in the current. The beds are hammocks and nobody has ever had a bad night.", "Ibu Marlina keeps the keys. She says the anemones tell her who is coming."]},
+    {"id": "cs_tidepool_lodge", "name": "The Tidepool Lodge", "kind": "shop", "look": "stilt", "x": 897, "y": 621, "w": 6, "h": 7, "roof": "#4a7a5a", "door": [899, 628], "keeper": "Pak Anwar",
+     "lines": ["A small lodge on coral stilts above a warm tidepool. The rooms are cozy, the tea is free and the pool is full of very polite crabs.", "Pak Anwar runs it with his daughter. They argue about everything except the guests."]},
+    {"id": "cs_gamelan_bowl", "name": "Batu Gamelan Amphitheater", "kind": "hall", "look": "dagoba", "x": 872, "y": 603, "w": 9, "h": 8, "roof": "#6a6a7a", "door": [876, 611], "keeper": "Laksmi Dewi",
+     "lines": ["A basalt bowl carved into the reef slope. When the bronze plays here the sound comes up through your boots and out through your teeth, four times as fast as it does on land.", "Laksmi Dewi leads the evening circle. Passing current-pilots always stop for one song and stay for three."]},
+    {"id": "cs_pos_jaga", "name": "Pos Jaga Selat", "kind": "hall", "look": "tower", "x": 905, "y": 603, "w": 7, "h": 8, "roof": "#7a5a3a", "door": [908, 611], "keeper": "Arga Samudra",
+     "lines": ["A stilted watchtower tavern at the edge of a roaring current channel, with a mission board by the door and a rack of bladder-flasks full of palm nectar.", "Arga Samudra keeps the board. Drift-race bets are settled on the porch, and he keeps the stakes in a very old jar."]},
+]
+for b in CS_BUILDINGS:
+    crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, "%")
+    crect(b["door"][0], b["door"][1], b["door"][0], b["door"][1], ":")
+buildings += CS_BUILDINGS
+for _b in CS_BUILDINGS:
+    _dx, _dy = _b["door"]
+    if _dy < 600: crect(_dx, _dy, _dx, 600, ":")
+    elif _dy < 613: crect(_dx, _dy, _dx, 613, ":")
+    else: crect(_dx, _dy, _dx, 630, ":")
+crect(813, 598, 816, 602, "n")
+CORAL_PLACES = [{"id": "coral_wilds", "name": "The Coral Wilds", "rect": [811, 553, 866, 647], "underwater": True},
+                {"id": "coral_square", "name": "Coral Square", "rect": [870, 562, 918, 638], "underwater": True}]
+CORAL_GATE = {"id": "coral_gate_wall", "name": "The Coral Gate", "rect": [866, 596, 869, 603], "back": [864, 600], "flag": "coralSquareOpen", "msg": "The reef wall is shut. The Coral Gate warden will open it for a town key."}
+CORAL_DIVES = [{"id": "tirtana_dive", "name": "the Tirtana dive pier", "rect": [790, 606, 791, 607], "to": [814, 600], "msg": "You slip under. The Coral Wilds open below you."}]
+CORAL_SURFACES = [{"id": "wilds_surface", "name": "Surface", "rect": [812, 598, 813, 602], "to": [789, 606], "msg": "You rise to the Tirtana pier and take a breath."}]
+CORAL_CHESTS = [{"id": "ch_wilds_1", "x": 826, "y": 572}, {"id": "ch_wilds_2", "x": 846, "y": 630}, {"id": "ch_wilds_3", "x": 830, "y": 612}, {"id": "ch_wilds_4", "x": 858, "y": 612},
+                {"id": "ch_square_1", "x": 873, "y": 598}, {"id": "ch_square_2", "x": 911, "y": 596}]
+CORAL_LAMPS = [[x, 599] for x in (874, 882, 904, 912)] + [[x, 615] for x in (874, 888, 900, 912)] + [[x, 629] for x in (880, 892, 908)] + [[816, 600], [826, 600], [838, 600], [850, 600], [863, 600]]
+CORAL_SPAWNS = [  # land mobs: the reef is peaceful unless you strike first; hunters keep to their hours or hunt key-bearers
+    {"enemy": "reef_parrotfish", "rect": [812, 560, 862, 640], "max": 5}, {"enemy": "napoleon_wrasse", "rect": [812, 560, 862, 640], "max": 3},
+    {"enemy": "coral_trout", "rect": [812, 560, 862, 640], "max": 6}, {"enemy": "reef_manta", "rect": [812, 560, 862, 640], "max": 3},
+    {"enemy": "giant_clam", "rect": [814, 566, 860, 636], "max": 5}, {"enemy": "orangutan_crab", "rect": [812, 560, 862, 640], "max": 4},
+    {"enemy": "spine_veil_dancer", "rect": [830, 560, 862, 600], "max": 3}, {"enemy": "mirage_octopus", "rect": [814, 600, 860, 644], "max": 2},
+    {"enemy": "giant_trevally", "rect": [812, 560, 862, 640], "max": 4, "hours": [6, 19]}, {"enemy": "great_barracuda", "rect": [812, 560, 862, 640], "max": 4, "hours": [19, 6]},
+    {"enemy": "abyssal_krait", "rect": [814, 604, 860, 644], "max": 3, "hours": [19, 6]}, {"enemy": "ledge_lurker", "rect": [814, 560, 860, 640], "max": 3},
+    {"enemy": "cavitation_striker", "rect": [836, 600, 862, 644], "max": 2, "hours": [6, 19]}, {"enemy": "key_snatcher_crab", "rect": [814, 560, 862, 640], "max": 4},
+    {"enemy": "scarlet_octopus", "rect": [836, 562, 856, 582], "max": 1},
+    {"enemy": "coral_trout", "rect": [872, 562, 916, 638], "max": 4}, {"enemy": "reef_manta", "rect": [872, 562, 916, 638], "max": 2}, {"enemy": "orangutan_crab", "rect": [872, 562, 916, 638], "max": 3}]
 for _x, _y in [(155, 616), (158, 620), (156, 626), (161, 632), (166, 628), (170, 618), (174, 634), (180, 628), (200, 630), (205, 618), (208, 634), (213, 626), (216, 618), (212, 636), (166, 612), (246, 636), (240, 632)]:
     g[_y][_x] = "Q"                                                  # v0.25.5: gem seams in the deep rock (Q: a rock on basalt)
 HD_BUILDINGS = [
@@ -1611,7 +1678,7 @@ world = {
         {"enemy": "topaz_octopus", "rect": [386, 556, 400, 566], "max": 2, "sea": True}, {"enemy": "vortex_barracuda", "rect": [386, 636, 400, 646], "max": 2, "sea": True}, {"enemy": "aegis_sea_turtle", "rect": [462, 576, 467, 581], "max": 2, "sea": True},   # v0.29: the outer reef
         {"enemy": "harmony_dugong", "rect": [486, 586, 504, 600], "max": 2, "sea": True}, {"enemy": "aegis_sea_turtle", "rect": [486, 620, 504, 640], "max": 2, "sea": True}, {"enemy": "topaz_octopus", "rect": [490, 554, 574, 566], "max": 2, "sea": True}, {"enemy": "phantom_jelly", "rect": [580, 580, 588, 640], "max": 2, "sea": True},   # v0.30: the delta waters
         {"enemy": "aegis_sea_turtle", "rect": [596, 556, 660, 570], "max": 2, "sea": True}, {"enemy": "topaz_octopus", "rect": [596, 630, 660, 646], "max": 2, "sea": True}, {"enemy": "harmony_dugong", "rect": [668, 556, 698, 580], "max": 2, "sea": True}, {"enemy": "vortex_barracuda", "rect": [668, 620, 698, 646], "max": 2, "sea": True},   # v0.31: the strait and the approach
-        {"enemy": "aegis_sea_turtle", "rect": [700, 556, 790, 568], "max": 2, "sea": True}, {"enemy": "topaz_octopus", "rect": [700, 634, 790, 646], "max": 2, "sea": True}, {"enemy": "harmony_dugong", "rect": [790, 580, 808, 620], "max": 2, "sea": True},   # v0.32: the spice coast waters
+        {"enemy": "aegis_sea_turtle", "rect": [700, 556, 790, 568], "max": 2, "sea": True}, {"enemy": "topaz_octopus", "rect": [700, 634, 790, 646], "max": 2, "sea": True}, {"enemy": "harmony_dugong", "rect": [792, 580, 799, 620], "max": 2, "sea": True},   # v0.32: the spice coast waters
         {"enemy": "rift_hammerhead", "rect": [262, 552, 369, 566], "max": 2, "sea": True},   # v0.27.5: deep water around Maravel
         {"enemy": "vortex_barracuda", "rect": [262, 552, 369, 566], "max": 3, "sea": True},
         {"enemy": "cold_manta", "rect": [355, 568, 368, 646], "max": 2, "sea": True},
@@ -1655,6 +1722,8 @@ def _tc(tid, gr):
     return _chmap[k]
 _rng = _r.Random(2401)
 def _pick(mix): return _rng.choices(list(mix), weights=list(mix.values()))[0]
+world["places"] += CORAL_PLACES; world["gates"].append(CORAL_GATE); world["dives"] = CORAL_DIVES; world["surfaces"] = CORAL_SURFACES
+world["chests"] += CORAL_CHESTS; world["lamps"] += CORAL_LAMPS; world["spawns"] += CORAL_SPAWNS
 _pl = {p["id"]: p["rect"] for p in world["places"]}
 NN = len(north)
 def _cell(x, y): return north[y + NN][x] if y < 0 else g[y][x]

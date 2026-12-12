@@ -9152,6 +9152,483 @@
     "bread"
    ],
    "tags": "original fantasy RPG Tirtana character"
+  },
+  {
+   "id": "pak_dimas",
+   "name": "Pak Dimas",
+   "x": 780,
+   "y": 604,
+   "cloak": "#2a7ad0",
+   "skin": "#8a5a38",
+   "role": "Snorkeler and reef guide",
+   "where": "Tirtana",
+   "lines": [
+    "Pak Dimas. I spend more time upside down than right side up and I regret nothing.",
+    "Take a set and take a key. The reef is the friendliest place I know, as long as you do not hit anything first. Everything is polite until it is hit.",
+    "Your companions come along and your pets wait on the shore. They will be fine. Probably eating."
+   ],
+   "proposed": true,
+   "bio": "Snorkeler and reef guide, Tirtana. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character",
+   "quest": "reef_welcome",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "reefKitGiven"
+     ],
+     "set": [
+      "reefKitGiven"
+     ],
+     "give": {
+      "dive_set_azure": 1,
+      "coral_key": 1
+     },
+     "toast": "A diver's set and a reef key",
+     "log": "Pak Dimas handed over a diver's set and a reef key",
+     "lines": [
+      "Here, an azure set and a coral key. The set is shared with your followers, so they can come down too. The key opens the Coral Gate in the Wilds.",
+      "Go to the end of the pier and press Dive. Be polite to everything. Hit nothing unless you mean it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sitti_aminah",
+   "name": "Sitti Aminah",
+   "x": 862,
+   "y": 600,
+   "cloak": "#3a8a8a",
+   "skin": "#8a5a38",
+   "role": "Warden of the Coral Gate",
+   "where": "Coral Wilds",
+   "lines": [
+    "Sitti Aminah, warden of the Coral Gate. The reef beyond is a town. Towns have doors, and doors have keys.",
+    "A plain coral key opens it. A scarlet one opens it too and impresses me more, but that is a matter of taste.",
+    "Past the gate, Coral Square. Take your time. Everyone there is on tide time."
+   ],
+   "proposed": true,
+   "bio": "Warden of the Coral Gate, Coral Wilds. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "coralSquareOpen"
+     ],
+     "has": {
+      "coral_key": 1
+     },
+     "set": [
+      "coralSquareOpen"
+     ],
+     "toast": "The Coral Gate opens",
+     "log": "The Coral Gate opened for {house}",
+     "lines": [
+      "A plain coral key. That will do nicely. The gate is open for you now, and it stays open. Welcome to Coral Square."
+     ]
+    },
+    {
+     "if": [],
+     "unless": [
+      "coralSquareOpen"
+     ],
+     "has": {
+      "scarlet_key": 1
+     },
+     "set": [
+      "coralSquareOpen"
+     ],
+     "toast": "The Coral Gate opens",
+     "log": "The Coral Gate opened with a scarlet key",
+     "lines": [
+      "A scarlet key. You took that from the big octopus, did you not? Good. The gate is open for you now, and it stays open."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bayu_arus",
+   "name": "Bayu Arus",
+   "x": 825,
+   "y": 592,
+   "cloak": "#e8c43a",
+   "skin": "#7a4a2e",
+   "role": "Current-pilot",
+   "where": "Coral Wilds",
+   "lines": [
+    "Bayu Arus, current-pilot. I read the riptides like you read a menu.",
+    "Strong currents mean food and food means hunters. If you meet a hunter in the channel, let it pass, or go up.",
+    "I wear a collar, a belt and nothing else. Do not stare at the belt, it is shy."
+   ],
+   "proposed": true,
+   "bio": "Current-pilot, Coral Wilds. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "ni_made_sekar",
+   "name": "Ni Made Sekar",
+   "x": 842,
+   "y": 618,
+   "cloak": "#e0503a",
+   "skin": "#8a5a38",
+   "role": "Pearl-warden",
+   "where": "Coral Wilds",
+   "lines": [
+    "Ni Made Sekar, pearl-warden. The giant clams know me by my humming.",
+    "They shut on loud, heavy hands. They open for a patient one. A little light, a little music, a lot of waiting.",
+    "Never wedge anything in a clam's shell. Not even a very small anything."
+   ],
+   "proposed": true,
+   "bio": "Pearl-warden, Coral Wilds. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "wulan_karang",
+   "name": "Wulan Karang",
+   "x": 890,
+   "y": 625,
+   "cloak": "#e8806a",
+   "skin": "#8a5a38",
+   "role": "Coral-splicer",
+   "where": "Coral Square",
+   "lines": [
+    "Wulan Karang, coral-splicer. I grow the reef that grows the town.",
+    "A good armor patch is half coral and half patience. I trade in shards and I pay fair.",
+    "Please do not pick the coral without asking. It is very small, but it is somebody's house."
+   ],
+   "proposed": true,
+   "bio": "Coral-splicer, Coral Square. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "daeng_rahim",
+   "name": "Daeng Rahim",
+   "x": 878,
+   "y": 597,
+   "cloak": "#7a4a2a",
+   "skin": "#7a4a2e",
+   "role": "Pinisi armorer",
+   "where": "Coral Square",
+   "lines": [
+    "Daeng Rahim. This hull crossed three seas the right way up and now it sits on its head. It does not mind.",
+    "Collars, cuffs and belts, mended while you wait. If it holds air I can fix it. If it holds water I can fix that too.",
+    "The first set is cheap. The tenth is a hobby."
+   ],
+   "proposed": true,
+   "bio": "Pinisi armorer, Coral Square. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "mbok_wati",
+   "name": "Mbok Wati",
+   "x": 907,
+   "y": 596,
+   "cloak": "#c8802a",
+   "skin": "#7a4a2e",
+   "role": "Jamu seller",
+   "where": "Coral Square",
+   "lines": [
+    "Mbok Wati. Ginger, turmeric, tamarind and a little bit of grandmother.",
+    "My tonic warms you through and a little past. It chases off numbness, nerves and bad news.",
+    "Sit. You look like you have been fighting the current. Everyone does."
+   ],
+   "proposed": true,
+   "bio": "Jamu seller, Coral Square. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "gusti_ayu",
+   "name": "Gusti Ayu",
+   "x": 891,
+   "y": 588,
+   "cloak": "#6a3a2a",
+   "skin": "#8a5a38",
+   "role": "Host of the Inverted Bale",
+   "where": "Coral Square",
+   "lines": [
+    "Gusti Ayu. I keep the air in the bale and the rumors in my book.",
+    "Everyone leaves a rumor. In return I leave you with a better one. It is how the Bale stays full.",
+    "Take off your collar, sit on the rattan and breathe real air for a bit. You have earned it."
+   ],
+   "proposed": true,
+   "bio": "Host of the Inverted Bale, Coral Square. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "bu_lestari",
+   "name": "Bu Lestari",
+   "x": 883,
+   "y": 587,
+   "cloak": "#5a8a8a",
+   "skin": "#7a4a2e",
+   "role": "Keeper of Taman Cahaya",
+   "where": "Coral Square",
+   "lines": [
+    "Bu Lestari. The sponges glow brighter when you speak kindly. I have tested this at length.",
+    "Rest in a hammock. The mantas come in the evenings, so be ready to wave.",
+    "Nobody runs in the garden. Not even the crabs."
+   ],
+   "proposed": true,
+   "bio": "Keeper of Taman Cahaya, Coral Square. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "hajar_latif",
+   "name": "Hajar Latif",
+   "x": 878,
+   "y": 617,
+   "cloak": "#2a6a8a",
+   "skin": "#8a5a38",
+   "role": "Floating-market trader",
+   "where": "Coral Square",
+   "lines": [
+    "Hajar Latif. Pearls, silk and weights. Never lean on a canoe unless you are buying it.",
+    "I buy everything the reef gives you and I pay in coin, which is rarer than pearls down here.",
+    "If a clam spits a pearl at you, that is a gift. If it spits at you twice, that is an opinion."
+   ],
+   "proposed": true,
+   "bio": "Floating-market trader, Coral Square. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "rangga_wibisono",
+   "name": "Rangga Wibisono",
+   "x": 907,
+   "y": 617,
+   "cloak": "#c8a050",
+   "skin": "#8a5a38",
+   "role": "Gamelan tuner",
+   "where": "Coral Square",
+   "lines": [
+    "Rangga Wibisono. Every gong in here is tuned to every other. Touch one and you have touched them all.",
+    "The water carries it four times faster than air. That means the music arrives before you finish deciding to listen.",
+    "I make sound-lures and quiet-charms for people who soothe the big shellfish. Come back with patience."
+   ],
+   "proposed": true,
+   "bio": "Gamelan tuner, Coral Square. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "ibu_marlina",
+   "name": "Ibu Marlina",
+   "x": 886,
+   "y": 617,
+   "cloak": "#a8402a",
+   "skin": "#7a4a2e",
+   "role": "Innkeeper of the Anemone Inn",
+   "where": "Coral Square",
+   "lines": [
+    "Ibu Marlina. The anemones told me you were coming. They said you were tired.",
+    "Everybody sleeps well here. The hammocks sway with the tide.",
+    "If you need a room after dark, the lodge is next door, and the crabs there are very polite."
+   ],
+   "proposed": true,
+   "bio": "Innkeeper of the Anemone Inn, Coral Square. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "pak_anwar",
+   "name": "Pak Anwar",
+   "x": 899,
+   "y": 617,
+   "cloak": "#4a7a5a",
+   "skin": "#7a4a2e",
+   "role": "Innkeeper of the Tidepool Lodge",
+   "where": "Coral Square",
+   "lines": [
+    "Pak Anwar. Rooms, tea and a very warm pool. My daughter handles the tea.",
+    "We argue about the best way to make rice. Everyone has an opinion. Nobody has a better rice.",
+    "The crabs in the pool are not for eating. They are for company."
+   ],
+   "proposed": true,
+   "bio": "Innkeeper of the Tidepool Lodge, Coral Square. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "laksmi_dewi",
+   "name": "Laksmi Dewi",
+   "x": 884,
+   "y": 606,
+   "cloak": "#c8a050",
+   "skin": "#8a5a38",
+   "role": "Gamelan circle leader",
+   "where": "Coral Square",
+   "lines": [
+    "Laksmi Dewi. Twelve players, one breath. That is the whole trick.",
+    "In water, the bronze answers before you finish striking it. You learn to play a little behind yourself.",
+    "Evening circle is at dusk. Come early and sit where you can feel the low gong."
+   ],
+   "proposed": true,
+   "bio": "Gamelan circle leader, Coral Square. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "arga_samudra",
+   "name": "Arga Samudra",
+   "x": 903,
+   "y": 606,
+   "cloak": "#7a5a3a",
+   "skin": "#7a4a2e",
+   "role": "Keeper of Pos Jaga Selat",
+   "where": "Coral Square",
+   "lines": [
+    "Arga Samudra. I watch the strait, mind the board and settle the bets.",
+    "The channel runs hard this time of year. Only current-pilots cross it and only fools race it.",
+    "The board has jobs. Most of them involve fetching things from places that do not want you to."
+   ],
+   "proposed": true,
+   "bio": "Keeper of Pos Jaga Selat, Coral Square. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "lela_thatch",
+   "name": "Lela Thatch",
+   "x": 897,
+   "y": 591,
+   "cloak": "#e0503a",
+   "skin": "#7a4a2e",
+   "role": "Crystal medic",
+   "where": "Coral Square",
+   "lines": [
+    "Lela Thatch. I patch people up. Divers, mostly. Crabs, sometimes.",
+    "Stay hydrated, even underwater. Especially underwater.",
+    "I carry a little blue crystal that hums when someone needs help."
+   ],
+   "proposed": true,
+   "bio": "Crystal medic, Coral Square. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "audina_thatch",
+   "name": "Audina Thatch",
+   "x": 903,
+   "y": 591,
+   "cloak": "#2a7ad0",
+   "skin": "#8a5a38",
+   "role": "Harpoon diver",
+   "where": "Coral Square",
+   "lines": [
+    "Audina Thatch. I throw a harpoon and I do not miss, mostly.",
+    "Need a diver? I am right here.",
+    "The reef is friendlier when you are in a group."
+   ],
+   "proposed": true,
+   "bio": "Harpoon diver, Coral Square. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "manuel_thatch",
+   "name": "Manuel Thatch",
+   "x": 898,
+   "y": 595,
+   "cloak": "#3a9a5a",
+   "skin": "#7a4a2e",
+   "role": "Net-thrower",
+   "where": "Coral Square",
+   "lines": [
+    "Manuel Thatch. I throw nets. Sometimes at fish.",
+    "I am the youngest, so I carry the heavy bag.",
+    "Where are we diving today?"
+   ],
+   "proposed": true,
+   "bio": "Net-thrower, Coral Square. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "old_pell",
+   "name": "Old Pell",
+   "x": 903,
+   "y": 586,
+   "cloak": "#8a5a3a",
+   "skin": "#7a4a2e",
+   "role": "Innkeeper of the Thatch Inn",
+   "where": "Coral Square",
+   "lines": [
+    "Old Pell. I keep the Thatch Inn warm and the soup hot.",
+    "The three out front are good kids. Take one along or all three."
+   ],
+   "proposed": true,
+   "bio": "Innkeeper of the Thatch Inn, Coral Square. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "oren_vale",
+   "name": "Oren Vale",
+   "x": 913,
+   "y": 588,
+   "cloak": "#2a6a8a",
+   "skin": "#8a5a38",
+   "role": "Leader of the Ketak Guild",
+   "where": "Coral Square",
+   "lines": [
+    "Oren Vale, Ketak Guild. We map the reef and train divers.",
+    "Join the guild and the market pays you a little better.",
+    "The survey board is by the door."
+   ],
+   "proposed": true,
+   "bio": "Leader of the Ketak Guild, Coral Square. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Coral Square character"
   }
  ]
 }

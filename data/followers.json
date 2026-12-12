@@ -3675,6 +3675,205 @@
      ]
     }
    }
+  },
+  {
+   "id": "lela_thatch",
+   "role": "combat",
+   "roleLabel": "Crystal medic and harpooner",
+   "join": "Hold still and I will patch you up. Then we go.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "coral_square",
+     "text": "Home turf. The inn is that way, and the guild is right next to it."
+    },
+    {
+     "on": "night",
+     "text": "The hunters come out at night down here. Stay close."
+    }
+   ],
+   "buffName": "Crystal Pulse",
+   "buffText": "a blue crystal at your side: it heals you and clears poison when you are hurt",
+   "talk": {
+    "join": [
+     "Eat something. Drink something. Then dive.",
+     "A scratch from coral heals slow, so clean it right away.",
+     "I keep sea salve in my belt. It smells terrible and works great.",
+     "Nothing here is out to get you unless you poke it first.",
+     "Count your breaths. Then count them again.",
+     "I like the manta rays. They never hurry.",
+     "My sister jokes that I worry. I do. It works.",
+     "Let me know if anything stings."
+    ],
+    "kinship": [
+     "You always say thank you. I notice.",
+     "Good job staying calm down there.",
+     "You are easy to patch up. Hold still, I mean.",
+     "A friend is someone who says when it hurts."
+    ],
+    "romance": [
+     "I keep checking that you are okay, and it is not only a medic thing anymore.",
+     "Stay close. I am happier when I can hear you breathe.",
+     "You are the best patient I have ever had. Please keep getting scratched, a little.",
+     "I saved the last warm jamu for you.",
+     "I think about you when the water is quiet.",
+     "Whatever happens, I am here."
+    ],
+    "later": {
+     "any": [
+      "Water first.",
+      "Slow breaths."
+     ],
+     "kinship": [
+      "You can lean on me, you know."
+     ],
+     "romance": [
+      "I keep checking that you are okay, and it is not only a medic thing anymore."
+     ]
+    }
+   },
+   "weapon": "ketak_harpoon",
+   "hit": 3,
+   "everyMs": 1400,
+   "heal": {
+    "everyMs": 14000,
+    "amount": 2
+   },
+   "power": {
+    "kind": "pulse",
+    "everyMs": 20000,
+    "amount": 8
+   }
+  },
+  {
+   "id": "audina_thatch",
+   "role": "combat",
+   "roleLabel": "Harpoon diver",
+   "join": "A harpoon and a good swim. I am in.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "coral_square",
+     "text": "Home turf. The inn is that way, and the guild is right next to it."
+    },
+    {
+     "on": "night",
+     "text": "The hunters come out at night down here. Stay close."
+    }
+   ],
+   "buffName": "Ketak Dash",
+   "buffText": "a harpoon diver at your side: she sends a stone-fish drone to stun whatever charges you",
+   "talk": {
+    "join": [
+     "The trick with a harpoon is patience. And a long arm.",
+     "I like the quiet down here. It is the best part.",
+     "Stay behind me if something big shows up.",
+     "The currents help you if you let them.",
+     "I never go in without my belt. Neither should you.",
+     "My brother carries the nets. I carry the attitude.",
+     "Fish are not afraid of me. That is the problem.",
+     "Ready when you are."
+    ],
+    "kinship": [
+     "You wait for me at the surface. Thanks for that.",
+     "You listen. Most people only nod.",
+     "Good swim today.",
+     "Friends share the last bubble."
+    ],
+    "romance": [
+     "I did not expect to like someone this much. It is a surprise and a good one.",
+     "Stay by me on the next dive. I mean on every dive.",
+     "You make the deep end feel shallow.",
+     "I wrote your name on my harpoon. Do not tell anyone.",
+     "Hold my hand, the current is strong. The current is not that strong. Hold it anyway.",
+     "Whatever is down there, I want to see it with you."
+    ],
+    "later": {
+     "any": [
+      "Easy now.",
+      "Left side is clear."
+     ],
+     "kinship": [
+      "Glad you are here."
+     ],
+     "romance": [
+      "I did not expect to like someone this much. It is a surprise and a good one."
+     ]
+    }
+   },
+   "weapon": "ketak_harpoon",
+   "hit": 5,
+   "everyMs": 1100,
+   "power": {
+    "kind": "dash",
+    "everyMs": 14000,
+    "stunMs": 1600
+   }
+  },
+  {
+   "id": "manuel_thatch",
+   "role": "combat",
+   "roleLabel": "Harpoon thrower",
+   "join": "I brought my harpoon and my nets. I hope that is useful.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "coral_square",
+     "text": "Home turf. The inn is that way, and the guild is right next to it."
+    },
+    {
+     "on": "night",
+     "text": "The hunters come out at night down here. Stay close."
+    }
+   ],
+   "buffName": "Seismic Ping",
+   "buffText": "a net-thrower at your side: his shockwave cracks armored foes so your blows count",
+   "talk": {
+    "join": [
+     "I am not the strongest, but I am the fastest to throw.",
+     "Nets are for tangling, not for hurting. Mostly.",
+     "I once caught a crab with my sleeve. It was embarrassing.",
+     "I carry the heavy bag. It is fine. I like it.",
+     "Please tell me where the big ones are before I walk past them.",
+     "Everyone here is friendly until you hit them.",
+     "My sisters say I talk a lot. I say they listen a lot.",
+     "Let us go, let us go."
+    ],
+    "kinship": [
+     "You carried my bag once. I will remember it.",
+     "You make me braver. Thank you.",
+     "Good teamwork today.",
+     "Friends share snacks."
+    ],
+    "romance": [
+     "I get nervous around you, in a good way.",
+     "I practiced what to say for an hour and now I forgot it.",
+     "You are brave, and you make me braver.",
+     "Can we dive together tomorrow too? And the day after?",
+     "I would throw every net I own for you.",
+     "Stay. Please. I like it when you are here."
+    ],
+    "later": {
+     "any": [
+      "Watch the left.",
+      "I have a net ready."
+     ],
+     "kinship": [
+      "Still with you."
+     ],
+     "romance": [
+      "I get nervous around you, in a good way."
+     ]
+    }
+   },
+   "weapon": "ketak_harpoon",
+   "hit": 4,
+   "everyMs": 1200,
+   "power": {
+    "kind": "ping",
+    "everyMs": 22000,
+    "breakMs": 5000
+   }
   }
  ],
  "dance": {
