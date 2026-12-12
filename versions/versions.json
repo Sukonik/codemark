@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.34",
+   "name": "Joko's Yard",
+   "date": "2026-12-12",
+   "commit": "d009bea",
+   "summary": "Joko Prasetyo's boatwrights in Tirtana become a boatyard with three local boats and a Marine Research chain that upgrades your diving.",
+   "highlights": [
+    "Joko's Yard boatyard in Tirtana with 3 local boats",
+    "Tirtana Prahu, Reef Tender and Research Ketch",
+    "Marine Research chain: three sample runs",
+    "Each run is a diving upgrade: faster swimming and luckier pearl dives",
+    "Quest pays 700 gold once"
+   ],
+   "screenshots": [
+    "joko-yard-tirtana.jpg",
+    "joko-marine-research.jpg",
+    "joko-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.33.4",
    "name": "Reef Factions and Ketak Missions",
    "date": "2026-12-12",

@@ -9102,14 +9102,106 @@
    "lines": [
     "Joko Prasetyo, boatwright. A prahu is joined with wooden pegs and nothing else. Nails rust. Wood remembers.",
     "The outrigger is the clever part. It keeps the boat honest and the sailors humble.",
-    "If you ever want your own boat, come and see me when the fleet is quiet. I build slowly and I build to last."
+    "If you ever want your own boat, come and see me when the fleet is quiet. I build slowly and I build to last.",
+    "I also run the yard's Marine Research. Three sample runs. Each one gives you a better kit for diving, and a faster, luckier swim."
    ],
    "proposed": true,
    "bio": "Prahu boatwright, from Tirtana. PROPOSED character, DRAFT lines.",
    "likes": [
     "bread"
    ],
-   "tags": "original fantasy RPG Tirtana character"
+   "tags": "original fantasy RPG Tirtana character",
+   "quest": "marine_research",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "marineRank1"
+     ],
+     "has": {
+      "coral_shard": 3,
+      "sea_fan": 1
+     },
+     "take": {
+      "coral_shard": 3,
+      "sea_fan": 1
+     },
+     "set": [
+      "marineRank1"
+     ],
+     "give": {
+      "dive_fins": 1
+     },
+     "xp": {
+      "fishing": 80
+     },
+     "toast": "Diving upgrade: swim fins",
+     "log": "Marine Research 1: swim fins",
+     "lines": [
+      "Three shards and a fan, clean and whole. Good samples. Here are fins I fitted myself. You will swim faster underwater."
+     ]
+    },
+    {
+     "if": [
+      "marineRank1"
+     ],
+     "unless": [
+      "marineRank2"
+     ],
+     "has": {
+      "sea_silk": 3,
+      "pearl": 1
+     },
+     "take": {
+      "sea_silk": 3,
+      "pearl": 1
+     },
+     "set": [
+      "marineRank2"
+     ],
+     "give": {
+      "breath_collar": 1
+     },
+     "xp": {
+      "fishing": 120
+     },
+     "toast": "Diving upgrade: breath collar",
+     "log": "Marine Research 2: breath collar",
+     "lines": [
+      "Silk and a pearl. The weave tells me a lot. Take this collar. Pearl dives will go your way a little more often."
+     ]
+    },
+    {
+     "if": [
+      "marineRank2"
+     ],
+     "unless": [
+      "marineRank3"
+     ],
+     "has": {
+      "sulfur_crystal": 2,
+      "black_pearl": 1
+     },
+     "take": {
+      "sulfur_crystal": 2,
+      "black_pearl": 1
+     },
+     "set": [
+      "marineRank3"
+     ],
+     "give": {
+      "lamp_lens": 1
+     },
+     "xp": {
+      "fishing": 200
+     },
+     "toast": "Diving upgrade: deep lamp lens",
+     "log": "Marine Research 3: deep lamp lens",
+     "lines": [
+      "Vent crystal and a black pearl. That is deep water work. The lens is yours. You swim faster and find more now. The research is done."
+     ]
+    }
+   ]
   },
   {
    "id": "laras_wulandari",

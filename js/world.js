@@ -406,7 +406,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.moving) setCompassHeading(Math.atan2(vx, -vy) * 180 / Math.PI);   // v0.25.3.5: the compass ribbon follows the way you walk
     tickCompassRibbon(time);
     if (this.moving) {
-      const spd = SPEED * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.time.now < this.chillUntil ? 0.6 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor()) * (G.underwater() && G.partyIds().includes('audina_thatch') ? 1.12 : 1);
+      const spd = SPEED * (this.sailing ? G.activeBoat().speed * (1 + G.songBuff('sailSpeed') / 100) : 1) * (this.time.now < this.howlUntil ? 0.85 : 1) * (this.time.now < this.chillUntil ? 0.6 : 1) * (this.sailing ? 1 : 1 + (G.gearStat('speed') + G.mealStat('swift')) / 100) * (this.sailing ? 1 : G.rideFactor()) * (G.underwater() && G.partyIds().includes('audina_thatch') ? 1.12 : 1) * (G.underwater() ? 1 + 0.06 * G.diveUpgrades() : 1);
       if (this.time.now >= this.webUntil && this.time.now >= this.stunUntil) this.moveBody(S.pos, vx * spd * dt, vy * spd * dt);        // stuck in a web: you cannot walk
       if (Math.abs(vx) > 0.1) this.player.setFlipX(vx < 0);
     }

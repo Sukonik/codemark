@@ -4601,6 +4601,14 @@
    "buys": [],
    "sells": [],
    "pets": "fish"
+  },
+  "tir_boatwrights": {
+   "keeper": "Joko Prasetyo (DRAFT)",
+   "proposed": true,
+   "greeting": "Come in out of the sun. Every boat here is pegged, not nailed. Tell me what you need to cross, and what you need to dive from.",
+   "buys": [],
+   "sells": [],
+   "boatyard": true
   }
  },
  "investments": [

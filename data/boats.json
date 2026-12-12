@@ -578,6 +578,69 @@
     }
    },
    "mob": "swamp_gator"
+  },
+  {
+   "id": "tirtana_prahu",
+   "name": "Tirtana Prahu",
+   "speed": 1.3,
+   "reduce": 0.2,
+   "blurb": "A pegged outrigger with a woven sail. Joko builds it slowly and it lasts.",
+   "needs": {
+    "logs": 14,
+    "plank": 12
+   },
+   "price": 0,
+   "town": "tir_boatwrights",
+   "art": {
+    "hull": "#8a5a30",
+    "trim": "#e8d098",
+    "shape": "oars"
+   }
+  },
+  {
+   "id": "reef_tender",
+   "name": "Reef Tender",
+   "speed": 1.2,
+   "reduce": 0.25,
+   "blurb": "A broad, steady boat for divers, with a rack for tanks and nets.",
+   "needs": null,
+   "price": 1800,
+   "town": "tir_boatwrights",
+   "perk": {
+    "text": "A steady deck for dive days. Soaks a quarter of hits."
+   },
+   "art": {
+    "hull": "#3a8a9a",
+    "trim": "#f0e0b0",
+    "shape": "oars"
+   }
+  },
+  {
+   "id": "research_ketch",
+   "name": "Research Ketch",
+   "speed": 1.15,
+   "reduce": 0.35,
+   "blurb": "Joko's pride: a two-mast ketch with a chart table and a specimen tank.",
+   "needs": {
+    "plank": 18,
+    "sea_silk": 4
+   },
+   "price": 3200,
+   "town": "tir_boatwrights",
+   "perk": {
+    "text": "Tough and well stocked. Sea monsters find it harder to rattle.",
+    "evade": 0.08,
+    "loot": 1.15
+   },
+   "art": {
+    "hull": "#2a5a7a",
+    "trim": "#e8d098",
+    "shape": "sail",
+    "flag": {
+     "bg": "#1a3a5a",
+     "fg": "#e8d098"
+    }
+   }
   }
  ],
  "sailHint": "Press the action button on the pier to sail. Land by pressing it again next to a beach or dock.",

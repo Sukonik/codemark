@@ -14,7 +14,7 @@ for (const id of yards) {
   assert.ok(G.D.world.buildings.find(b => b.id === id), id + ' is on the map');
   const list = G.boatsFor(id);
   assert.equal(list.filter(b => b.std).length, 5, id + ' sells the 5 standard boats');
-  assert.equal(list.filter(b => b.town === id).length, 2, id + ' has 2 unique boats');
+  assert.equal(list.filter(b => b.town === id).length, id === 'tir_boatwrights' ? 3 : 2, id + ' has its unique boats');   // Joko's Yard (v0.34) has 3
 }
 assert.equal(G.boatsFor('arsenale_yard').length, 12, 'the shipwright island sells 12 unique pirate ships');
 assert.ok(G.boatsFor('arsenale_yard').every(b => b.perk?.text && b.art.flag), 'each pirate ship has a perk and a flag');
