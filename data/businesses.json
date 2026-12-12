@@ -3998,6 +3998,223 @@
      "blurb": "Sleep until 6 am. Open after 6 pm."
     }
    ]
+  },
+  "tir_spice_exchange": {
+   "keeper": "Ni Luh Purnama",
+   "greeting": "Cloves, nutmeg, pepper, vanilla. Put what you have on the scale. I will give you a price that makes us both a little unhappy.",
+   "proposed": true,
+   "buys": [
+    "clove",
+    "nutmeg",
+    "black_pepper",
+    "vanilla_pod",
+    "sambal",
+    "sandalwood",
+    "sea_salt",
+    "rice"
+   ],
+   "sells": [
+    {
+     "id": "buy_clove",
+     "name": "Cloves",
+     "price": 14,
+     "give": {
+      "clove": 1
+     }
+    },
+    {
+     "id": "buy_nutmeg",
+     "name": "Nutmeg",
+     "price": 18,
+     "give": {
+      "nutmeg": 1
+     }
+    },
+    {
+     "id": "buy_pepper",
+     "name": "Black pepper",
+     "price": 15,
+     "give": {
+      "black_pepper": 1
+     }
+    },
+    {
+     "id": "buy_vanilla",
+     "name": "Vanilla pods",
+     "price": 20,
+     "give": {
+      "vanilla_pod": 1
+     }
+    }
+   ]
+  },
+  "tir_kopi_house": {
+   "keeper": "Agus Widodo",
+   "greeting": "Sit. Let the grounds settle. Everything else will settle too, if you give it a minute.",
+   "proposed": true,
+   "buys": [
+    "kopi_tubruk",
+    "satay_skewer",
+    "egg",
+    "coconut",
+    "teh_manis",
+    "sambal"
+   ],
+   "sells": [
+    {
+     "id": "buy_kopi",
+     "name": "Kopi tubruk",
+     "price": 9,
+     "give": {
+      "kopi_tubruk": 1
+     }
+    },
+    {
+     "id": "buy_satay",
+     "name": "Satay skewers",
+     "price": 11,
+     "give": {
+      "satay_skewer": 1
+     }
+    },
+    {
+     "id": "buy_sambal",
+     "name": "Sambal",
+     "price": 10,
+     "give": {
+      "sambal": 1
+     }
+    }
+   ]
+  },
+  "tir_batik_works": {
+   "keeper": "Ratna Sumarni",
+   "greeting": "Cloth, wax and dye. Touch the finished ones. The wet ones, please admire from a distance.",
+   "proposed": true,
+   "buys": [
+    "batik_cloth",
+    "silk_bolt",
+    "wool",
+    "sandalwood",
+    "paper_lantern"
+   ],
+   "sells": [
+    {
+     "id": "buy_batik",
+     "name": "Batik cloth",
+     "price": 50,
+     "give": {
+      "batik_cloth": 1
+     }
+    },
+    {
+     "id": "buy_sandalwood",
+     "name": "Sandalwood",
+     "price": 46,
+     "give": {
+      "sandalwood": 1
+     }
+    },
+    {
+     "id": "buy_silk",
+     "name": "Bolt of silk",
+     "price": 60,
+     "give": {
+      "silk_bolt": 1
+     }
+    }
+   ]
+  },
+  "tir_jewel_hall": {
+   "keeper": "Kadek Sudarma",
+   "greeting": "Silver, stones and a little song. Bring me a pearl and I will tell you what it wants to be.",
+   "proposed": true,
+   "buys": [
+    "pearl",
+    "black_pearl",
+    "sea_glass",
+    "conch_shell",
+    "cut_amethyst",
+    "cut_emerald",
+    "cut_sapphire",
+    "cut_ruby",
+    "filigree_ring"
+   ],
+   "sells": [
+    {
+     "id": "buy_filigree",
+     "name": "Silver filigree ring",
+     "price": 105,
+     "give": {
+      "filigree_ring": 1
+     }
+    },
+    {
+     "id": "buy_sea_glass",
+     "name": "Sea glass",
+     "price": 11,
+     "give": {
+      "sea_glass": 1
+     }
+    }
+   ]
+  },
+  "tir_inn": {
+   "keeper": "Ibu Siti Rahayu",
+   "greeting": "Come in, come in. You look hungry. Everybody looks hungry. It is the best compliment I know.",
+   "proposed": true,
+   "buys": [
+    "nasi_goreng",
+    "satay_skewer",
+    "rice",
+    "egg",
+    "kopi_tubruk",
+    "teh_manis",
+    "coconut"
+   ],
+   "sells": [
+    {
+     "id": "buy_nasi",
+     "name": "Nasi goreng",
+     "price": 12,
+     "give": {
+      "nasi_goreng": 1
+     }
+    },
+    {
+     "id": "buy_satay",
+     "name": "Satay skewers",
+     "price": 11,
+     "give": {
+      "satay_skewer": 1
+     }
+    },
+    {
+     "id": "buy_teh",
+     "name": "Sweet tea",
+     "price": 7,
+     "give": {
+      "teh_manis": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cushion in the courtyard",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room over the water",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
   }
  },
  "investments": [

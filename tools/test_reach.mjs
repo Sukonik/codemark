@@ -8,7 +8,7 @@ globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] }));
 const W = G.D.world, S = G.S;
 const BR = W.places.find(p => p.id === 'barren_reach'); assert.ok(BR, 'barren_reach place');
-assert.equal(W.rows.length, 676, 'Hammerdeep added 70 rows below the dungeons (v0.25.1)'); assert.equal(W.width, 700);   // v0.27.4: the Gate Isles added 110 columns on the east
+assert.equal(W.rows.length, 676, 'Hammerdeep added 70 rows below the dungeons (v0.25.1)'); assert.equal(W.width, 810);   // v0.27.4: the Gate Isles added 110 columns on the east
 
 for (const id of ['br_oasis_inn', 'br_glassworks', 'br_camp']) assert.ok(W.buildings.find(b => b.id === id), id);
 const gate = W.gates.find(g => g.id === 'reach_gate'); assert.equal(gate.flag, 'reachOpen');

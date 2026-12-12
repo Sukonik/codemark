@@ -1,0 +1,1542 @@
+{
+ "_note": "v0.24.1 More Trees and Plants (DRAFT). Every tree drops wood (or fibre) plus its own fruit or crafting items. Merged into the resources and items at load (js/state.js setData); Map characters are assigned by tools/build_world.py (one per tree and ground tile) and written to world.json as treeChars; the biomes and groves below say which tree grows where.",
+ "zones": {
+  "tundra": "Arctic and subarctic tundra",
+  "boreal": "Boreal forest (taiga)",
+  "cool": "Cool temperate and mountain forests",
+  "warm": "Warm temperate woodlands",
+  "arid": "Arid deserts",
+  "savanna": "Tropical savanna and dry tropics",
+  "rainforest": "Tropical rainforest and Caribbean islands"
+ },
+ "trees": [
+  {
+   "id": "dwarf_birch",
+   "name": "Dwarf birch",
+   "zone": "tundra",
+   "shape": "tall",
+   "trunk": "#d8d4c8",
+   "leaf": "#8a9a4a",
+   "leaf2": "#a8b45a",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "papery_bark",
+     "chance": 0.45
+    }
+   ]
+  },
+  {
+   "id": "arctic_willow",
+   "name": "Arctic willow",
+   "zone": "tundra",
+   "shape": "shrub",
+   "trunk": "#7a6a4a",
+   "leaf": "#7a9a6a",
+   "leaf2": "#9ab88a",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "medicinal_twigs",
+     "chance": 0.45
+    }
+   ]
+  },
+  {
+   "id": "mountain_alder",
+   "name": "Mountain alder",
+   "zone": "tundra",
+   "shape": "round",
+   "trunk": "#5a4a3a",
+   "leaf": "#4a6a3a",
+   "leaf2": "#6a8a4a",
+   "fruit": "#b07040",
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "alder_catkins",
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "cloudberry_tree",
+   "name": "Cloudberry shrub-tree",
+   "zone": "tundra",
+   "shape": "shrub",
+   "trunk": "#6a5036",
+   "leaf": "#5a7a3a",
+   "leaf2": "#7a9a4a",
+   "fruit": "#f0a030",
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "cloudberries",
+     "chance": 0.6
+    }
+   ]
+  },
+  {
+   "id": "sitka_spruce",
+   "name": "Sitka spruce",
+   "zone": "boreal",
+   "shape": "conifer",
+   "trunk": "#5a3e26",
+   "leaf": "#244a30",
+   "leaf2": "#2f6040",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "sticky_resin",
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "siberian_larch",
+   "name": "Siberian larch",
+   "zone": "boreal",
+   "shape": "conifer",
+   "trunk": "#6a4a30",
+   "leaf": "#6a8a3a",
+   "leaf2": "#8aa84a",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "tough_pinecones",
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "scots_pine",
+   "name": "Scots pine",
+   "zone": "boreal",
+   "shape": "conifer",
+   "trunk": "#8a5a38",
+   "leaf": "#2f5e34",
+   "leaf2": "#3f7444",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "pine_needles",
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "quaking_aspen",
+   "name": "Quaking aspen",
+   "zone": "boreal",
+   "shape": "tall",
+   "trunk": "#e8e4d8",
+   "leaf": "#8ab04a",
+   "leaf2": "#a8c85a",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "white_bark",
+     "chance": 0.45
+    }
+   ]
+  },
+  {
+   "id": "douglas_fir",
+   "name": "Douglas fir",
+   "zone": "cool",
+   "shape": "conifer",
+   "trunk": "#5a3a22",
+   "leaf": "#1f5a34",
+   "leaf2": "#2c7044",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "thick_sap",
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "sugar_maple",
+   "name": "Sugar maple",
+   "zone": "cool",
+   "shape": "round",
+   "trunk": "#6a4528",
+   "leaf": "#c0502a",
+   "leaf2": "#d8782e",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "maple_sap",
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "hinoki_cypress",
+   "name": "Japanese hinoki cypress",
+   "zone": "cool",
+   "shape": "conifer",
+   "trunk": "#8a4a30",
+   "leaf": "#3a7a48",
+   "leaf2": "#58985a",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "aromatic_oil",
+     "chance": 0.45
+    }
+   ]
+  },
+  {
+   "id": "wild_apple",
+   "name": "Wild apple tree",
+   "zone": "cool",
+   "shape": "round",
+   "trunk": "#5e3e24",
+   "leaf": "#3f7a32",
+   "leaf2": "#5a9a3e",
+   "fruit": "#d83a3a",
+   "item": "logs",
+   "label": "Pick",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "apple",
+     "chance": 0.6
+    }
+   ]
+  },
+  {
+   "id": "white_oak",
+   "name": "White oak",
+   "zone": "warm",
+   "shape": "round",
+   "trunk": "#6a4a2e",
+   "leaf": "#4a7a3a",
+   "leaf2": "#6a9a44",
+   "fruit": "#b08a4a",
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "acorns",
+     "chance": 0.55
+    }
+   ]
+  },
+  {
+   "id": "pecan_tree",
+   "name": "Pecan",
+   "zone": "warm",
+   "shape": "round",
+   "trunk": "#5a3e28",
+   "leaf": "#3a6a32",
+   "leaf2": "#58883e",
+   "fruit": "#8a5a30",
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "pecans",
+     "chance": 0.55
+    }
+   ]
+  },
+  {
+   "id": "cherry_blossom",
+   "name": "Cherry blossom (sakura)",
+   "zone": "warm",
+   "shape": "blossom",
+   "trunk": "#5a3a30",
+   "leaf": "#e8a0b8",
+   "leaf2": "#f4c4d0",
+   "fruit": "#c02a40",
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "sakura_petals",
+     "chance": 0.5
+    },
+    {
+     "item": "cherries",
+     "chance": 0.45
+    }
+   ]
+  },
+  {
+   "id": "fig_tree",
+   "name": "Fig tree",
+   "zone": "warm",
+   "shape": "round",
+   "trunk": "#7a6a50",
+   "leaf": "#4a7a3a",
+   "leaf2": "#6a9a44",
+   "fruit": "#7a3a6a",
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "figs",
+     "chance": 0.6
+    }
+   ]
+  },
+  {
+   "id": "quiver_tree",
+   "name": "Quiver tree",
+   "zone": "arid",
+   "shape": "spiky",
+   "trunk": "#c8a868",
+   "leaf": "#7a9a6a",
+   "leaf2": "#9ab88a",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "bark_tubes",
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "date_palm",
+   "name": "Date palm",
+   "zone": "arid",
+   "shape": "palm",
+   "trunk": "#8a6a3a",
+   "leaf": "#4a8a3a",
+   "leaf2": "#6aa84a",
+   "fruit": "#c07a28",
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "dates",
+     "chance": 0.6
+    }
+   ]
+  },
+  {
+   "id": "joshua_tree",
+   "name": "Joshua tree",
+   "zone": "arid",
+   "shape": "spiky",
+   "trunk": "#7a6a48",
+   "leaf": "#5a7a3a",
+   "leaf2": "#7a9a4a",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "yucca_fibers",
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "mesquite",
+   "name": "Mesquite",
+   "zone": "arid",
+   "shape": "flat",
+   "trunk": "#4a3a28",
+   "leaf": "#6a8a3a",
+   "leaf2": "#8aa84a",
+   "fruit": "#c8a050",
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "seed_pods",
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "baobab",
+   "name": "Baobab",
+   "zone": "savanna",
+   "shape": "baobab",
+   "trunk": "#8a7860",
+   "leaf": "#5a8a3a",
+   "leaf2": "#7aa84a",
+   "fruit": "#d8c898",
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "baobab_fruit",
+     "chance": 0.5
+    },
+    {
+     "item": "baobab_pulp",
+     "chance": 0.35
+    }
+   ]
+  },
+  {
+   "id": "acacia",
+   "name": "Acacia",
+   "zone": "savanna",
+   "shape": "flat",
+   "trunk": "#6a4a2e",
+   "leaf": "#6a8a2e",
+   "leaf2": "#8aa83e",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "gum_arabic",
+     "chance": 0.45
+    },
+    {
+     "item": "acacia_thorns",
+     "chance": 0.4
+    }
+   ]
+  },
+  {
+   "id": "marula_tree",
+   "name": "Marula tree",
+   "zone": "savanna",
+   "shape": "round",
+   "trunk": "#7a6a50",
+   "leaf": "#5a8a3a",
+   "leaf2": "#7aa84a",
+   "fruit": "#e8d060",
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "marula_fruit",
+     "chance": 0.6
+    }
+   ]
+  },
+  {
+   "id": "eucalyptus",
+   "name": "Eucalyptus",
+   "zone": "savanna",
+   "shape": "tall",
+   "trunk": "#c8c0a8",
+   "leaf": "#6a9a7a",
+   "leaf2": "#8ab89a",
+   "fruit": null,
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "eucalyptus_leaves",
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "sea_grape_tree",
+   "name": "Sea grape tree",
+   "zone": "rainforest",
+   "shape": "round",
+   "trunk": "#7a5a3a",
+   "leaf": "#3a7a3a",
+   "leaf2": "#5a9a44",
+   "fruit": "#6a2a7a",
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "sea_grapes",
+     "chance": 0.6
+    },
+    {
+     "item": "broad_leaves",
+     "chance": 0.4
+    }
+   ]
+  },
+  {
+   "id": "beach_almond",
+   "name": "Beach almond tree",
+   "zone": "rainforest",
+   "shape": "round",
+   "trunk": "#6a4a30",
+   "leaf": "#4a8a3a",
+   "leaf2": "#c0402a",
+   "fruit": "#a06a3a",
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "tropical_almonds",
+     "chance": 0.55
+    },
+    {
+     "item": "red_leaves",
+     "chance": 0.4
+    }
+   ]
+  },
+  {
+   "id": "nutmeg_tree",
+   "name": "Nutmeg tree",
+   "zone": "rainforest",
+   "shape": "round",
+   "trunk": "#5a4028",
+   "leaf": "#2f6a30",
+   "leaf2": "#4a8a3c",
+   "fruit": "#e8b84a",
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "nutmeg",
+     "chance": 0.5
+    },
+    {
+     "item": "mace",
+     "chance": 0.3
+    }
+   ]
+  },
+  {
+   "id": "mango_tree",
+   "name": "Mango tree",
+   "zone": "rainforest",
+   "shape": "round",
+   "trunk": "#5a3e24",
+   "leaf": "#2f6a2e",
+   "leaf2": "#4c8a3c",
+   "fruit": "#e8982a",
+   "item": "logs",
+   "label": "Pick",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "mangoes",
+     "chance": 0.6
+    }
+   ]
+  },
+  {
+   "id": "coconut_palm",
+   "name": "Coconut palm",
+   "zone": "rainforest",
+   "shape": "palm",
+   "trunk": "#9a7a4a",
+   "leaf": "#3a8a3a",
+   "leaf2": "#5aa84a",
+   "fruit": "#7a5a30",
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "coconuts",
+     "chance": 0.6
+    },
+    {
+     "item": "palm_fronds",
+     "chance": 0.45
+    }
+   ]
+  },
+  {
+   "id": "kapok_tree",
+   "name": "Kapok tree",
+   "zone": "rainforest",
+   "shape": "baobab",
+   "trunk": "#9a8a78",
+   "leaf": "#3a7a3a",
+   "leaf2": "#58984a",
+   "fruit": "#f0ece0",
+   "item": "logs",
+   "label": "Chop",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "silk_cotton",
+     "chance": 0.5
+    }
+   ]
+  },
+  {
+   "id": "cacao_tree",
+   "name": "Cacao tree",
+   "zone": "rainforest",
+   "shape": "round",
+   "trunk": "#5a3a24",
+   "leaf": "#2f6a2e",
+   "leaf2": "#4c8a3c",
+   "fruit": "#b8602a",
+   "item": "logs",
+   "label": "Pick",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "cacao_pods",
+     "chance": 0.6
+    }
+   ]
+  },
+  {
+   "id": "banana_plant",
+   "name": "Banana plant",
+   "zone": "rainforest",
+   "shape": "banana",
+   "trunk": "#8aa84a",
+   "leaf": "#4aa83a",
+   "leaf2": "#6ac04a",
+   "fruit": "#f0d040",
+   "item": "plant_fiber",
+   "label": "Pick",
+   "xp": 13,
+   "respawn": 50,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "bananas",
+     "chance": 0.6
+    },
+    {
+     "item": "banana_leaves",
+     "chance": 0.45
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "papery_bark",
+   "name": "Papery bark",
+   "value": 4,
+   "color": "#e8e0cc",
+   "cat": "craft",
+   "blurb": "Thin curls of birch bark. Good tinder, and it takes ink like a scroll."
+  },
+  {
+   "id": "medicinal_twigs",
+   "name": "Medicinal twigs",
+   "value": 6,
+   "color": "#a88a5a",
+   "cat": "craft",
+   "blurb": "Willow twigs that ease aches. Healers brew them.",
+   "use": {
+    "heal": 8,
+    "label": "Chew"
+   }
+  },
+  {
+   "id": "alder_catkins",
+   "name": "Alder catkins",
+   "value": 5,
+   "color": "#8a6a3a",
+   "cat": "craft",
+   "blurb": "Dangling catkins that dye cloth a warm brown."
+  },
+  {
+   "id": "cloudberries",
+   "name": "Cloudberries",
+   "value": 12,
+   "color": "#f0a030",
+   "cat": "food",
+   "blurb": "A rare amber berry from the cold north. It warms you from the inside.",
+   "use": {
+    "heal": 14,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "sticky_resin",
+   "name": "Sticky resin",
+   "value": 6,
+   "color": "#c89a3a",
+   "cat": "craft",
+   "blurb": "Spruce resin for torches and waterproofing."
+  },
+  {
+   "id": "tough_pinecones",
+   "name": "Tough pinecones",
+   "value": 3,
+   "color": "#8a6a44",
+   "cat": "craft",
+   "blurb": "Hard larch cones. They burn long and slow."
+  },
+  {
+   "id": "pine_needles",
+   "name": "Pine needles",
+   "value": 3,
+   "color": "#3f7444",
+   "cat": "craft",
+   "blurb": "Fresh needles for pine tea and for alchemy.",
+   "use": {
+    "heal": 5,
+    "label": "Steep"
+   }
+  },
+  {
+   "id": "white_bark",
+   "name": "White bark",
+   "value": 5,
+   "color": "#f0ece0",
+   "cat": "craft",
+   "blurb": "Pale, light bark. Shield makers like it."
+  },
+  {
+   "id": "thick_sap",
+   "name": "Thick sap",
+   "value": 5,
+   "color": "#d8a850",
+   "cat": "craft",
+   "blurb": "A sticky sap that works as glue."
+  },
+  {
+   "id": "maple_sap",
+   "name": "Maple sap",
+   "value": 6,
+   "color": "#d8b060",
+   "cat": "food",
+   "blurb": "Sweet sap for syrup and cooking.",
+   "use": {
+    "heal": 6,
+    "label": "Sip"
+   }
+  },
+  {
+   "id": "aromatic_oil",
+   "name": "Aromatic oil",
+   "value": 9,
+   "color": "#d8c88a",
+   "cat": "craft",
+   "blurb": "Fragrant cypress oil for incense and village building."
+  },
+  {
+   "id": "acorns",
+   "name": "Acorns",
+   "value": 2,
+   "color": "#a07a44",
+   "cat": "craft",
+   "blurb": "Feed for animals, or ground into flour."
+  },
+  {
+   "id": "pecans",
+   "name": "Pecans",
+   "value": 5,
+   "color": "#8a5a30",
+   "cat": "food",
+   "blurb": "Rich, buttery nuts.",
+   "use": {
+    "heal": 8,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "sakura_petals",
+   "name": "Sakura petals",
+   "value": 6,
+   "color": "#f4c4d0",
+   "cat": "craft",
+   "blurb": "Cherry blossom petals for alchemy and decoration."
+  },
+  {
+   "id": "cherries",
+   "name": "Cherries",
+   "value": 6,
+   "color": "#c02a40",
+   "cat": "food",
+   "blurb": "Bright, sweet cherries.",
+   "use": {
+    "heal": 9,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "figs",
+   "name": "Figs",
+   "value": 7,
+   "color": "#7a3a6a",
+   "cat": "food",
+   "blurb": "Soft, honeyed figs.",
+   "use": {
+    "heal": 10,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "bark_tubes",
+   "name": "Hollow bark tubes",
+   "value": 6,
+   "color": "#c8a868",
+   "cat": "craft",
+   "blurb": "Hollow quiver-tree bark, ready to become quivers and containers."
+  },
+  {
+   "id": "dates",
+   "name": "Dates",
+   "value": 8,
+   "color": "#c07a28",
+   "cat": "food",
+   "blurb": "Sweet desert dates. Great trail food, and they take the edge off thirst.",
+   "use": {
+    "heal": 12,
+    "water": 10,
+    "stamina": true,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "yucca_fibers",
+   "name": "Yucca fibers",
+   "value": 5,
+   "color": "#c8c08a",
+   "cat": "craft",
+   "blurb": "Tough fibers for rope and bowstrings."
+  },
+  {
+   "id": "seed_pods",
+   "name": "Mesquite seed pods",
+   "value": 4,
+   "color": "#c8a050",
+   "cat": "craft",
+   "blurb": "Sweet pods you can grind into flour.",
+   "use": {
+    "heal": 5,
+    "label": "Chew"
+   }
+  },
+  {
+   "id": "baobab_fruit",
+   "name": "Baobab fruit",
+   "value": 9,
+   "color": "#d8c898",
+   "cat": "food",
+   "blurb": "A hard-shelled fruit with a tart, chalky pulp.",
+   "use": {
+    "heal": 12,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "baobab_pulp",
+   "name": "Baobab pulp",
+   "value": 8,
+   "color": "#e8e0c0",
+   "cat": "food",
+   "blurb": "Water-rich pulp from a baobab trunk. In the desert it is as good as a drink.",
+   "use": {
+    "heal": 4,
+    "water": 40,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "gum_arabic",
+   "name": "Gum arabic",
+   "value": 8,
+   "color": "#e0c070",
+   "cat": "craft",
+   "blurb": "Acacia gum. Alchemists use it to bind mixtures."
+  },
+  {
+   "id": "acacia_thorns",
+   "name": "Acacia thorns",
+   "value": 3,
+   "color": "#8a7a4a",
+   "cat": "craft",
+   "blurb": "Long white thorns for traps and arrows."
+  },
+  {
+   "id": "marula_fruit",
+   "name": "Marula fruit",
+   "value": 8,
+   "color": "#e8d060",
+   "cat": "food",
+   "blurb": "Tart yellow fruit that ferments into a strong drink.",
+   "use": {
+    "heal": 10,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "eucalyptus_leaves",
+   "name": "Eucalyptus leaves",
+   "value": 5,
+   "color": "#8ab89a",
+   "cat": "craft",
+   "blurb": "Sharp, clean leaves for healing salves.",
+   "use": {
+    "heal": 7,
+    "label": "Rub on"
+   }
+  },
+  {
+   "id": "sea_grapes",
+   "name": "Sea grapes",
+   "value": 7,
+   "color": "#6a2a7a",
+   "cat": "food",
+   "blurb": "Little purple coastal grapes that make a good jam.",
+   "use": {
+    "heal": 9,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "broad_leaves",
+   "name": "Broad leaves",
+   "value": 2,
+   "color": "#3a7a3a",
+   "cat": "craft",
+   "blurb": "Big tough leaves. Wrap food in them, or write on them."
+  },
+  {
+   "id": "tropical_almonds",
+   "name": "Tropical almonds",
+   "value": 6,
+   "color": "#a06a3a",
+   "cat": "food",
+   "blurb": "Beach almonds, nutty and a little sweet.",
+   "use": {
+    "heal": 9,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "red_leaves",
+   "name": "Red leaves",
+   "value": 4,
+   "color": "#c0402a",
+   "cat": "craft",
+   "blurb": "Fallen red leaves for dye and tanning."
+  },
+  {
+   "id": "nutmeg",
+   "name": "Nutmeg",
+   "value": 18,
+   "color": "#8a5a30",
+   "cat": "craft",
+   "blurb": "A high-value spice seed. Traders pay well."
+  },
+  {
+   "id": "mace",
+   "name": "Mace",
+   "value": 20,
+   "color": "#c84a2a",
+   "cat": "craft",
+   "blurb": "The red lace around a nutmeg seed. Another spice for traders."
+  },
+  {
+   "id": "mangoes",
+   "name": "Mangoes",
+   "value": 9,
+   "color": "#e8982a",
+   "cat": "food",
+   "blurb": "Sweet, juicy mangoes.",
+   "use": {
+    "heal": 14,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "coconuts",
+   "name": "Coconuts",
+   "value": 8,
+   "color": "#7a5a30",
+   "cat": "food",
+   "blurb": "Crack one open for coconut water. It counts as a drink in the desert too.",
+   "use": {
+    "heal": 8,
+    "water": 30,
+    "label": "Drink"
+   }
+  },
+  {
+   "id": "palm_fronds",
+   "name": "Palm fronds",
+   "value": 3,
+   "color": "#5aa84a",
+   "cat": "craft",
+   "blurb": "Long fronds for thatch and roofing."
+  },
+  {
+   "id": "silk_cotton",
+   "name": "Silk cotton",
+   "value": 6,
+   "color": "#f0ece0",
+   "cat": "craft",
+   "blurb": "Fluffy kapok fibre for bedding and cloth."
+  },
+  {
+   "id": "cacao_pods",
+   "name": "Cacao pods",
+   "value": 12,
+   "color": "#b8602a",
+   "cat": "food",
+   "blurb": "Fat pods of cacao beans. A trade item, and a treat.",
+   "use": {
+    "heal": 6,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "bananas",
+   "name": "Bananas",
+   "value": 6,
+   "color": "#f0d040",
+   "cat": "food",
+   "blurb": "A sweet bunch of bananas.",
+   "use": {
+    "heal": 11,
+    "label": "Eat"
+   }
+  },
+  {
+   "id": "banana_leaves",
+   "name": "Banana leaves",
+   "value": 3,
+   "color": "#4aa83a",
+   "cat": "craft",
+   "blurb": "Big leaves for wrapping food."
+  },
+  {
+   "id": "plant_fiber",
+   "name": "Plant fiber",
+   "value": 3,
+   "color": "#8aa84a",
+   "cat": "craft",
+   "blurb": "Soft stem fibre from a banana plant."
+  }
+ ],
+ "biomes": [
+  {
+   "id": "western_fells",
+   "tile": "T",
+   "places": [
+    "western_fells"
+   ],
+   "mix": {
+    "dwarf_birch": 3,
+    "arctic_willow": 2,
+    "mountain_alder": 2,
+    "cloudberry_tree": 1
+   }
+  },
+  {
+   "id": "boreal",
+   "tile": "T",
+   "places": [
+    "eastern_downs",
+    "snagwood",
+    "snagwood_pass",
+    "eastern_heath"
+   ],
+   "mix": {
+    "sitka_spruce": 3,
+    "siberian_larch": 2,
+    "scots_pine": 3,
+    "quaking_aspen": 2
+   }
+  },
+  {
+   "id": "warm",
+   "tile": "T",
+   "places": [
+    "marches",
+    "wardwood_west",
+    "wardwood_east",
+    "alder_archive",
+    "hartfield_ranch",
+    "lyceria",
+    "orchard_road"
+   ],
+   "mix": {
+    "tree": 1,
+    "white_oak": 3,
+    "pecan_tree": 1,
+    "cherry_blossom": 1,
+    "fig_tree": 1
+   }
+  },
+  {
+   "id": "oasis",
+   "tile": "T",
+   "places": [
+    "barren_reach"
+   ],
+   "mix": {
+    "date_palm": 1
+   }
+  },
+  {
+   "id": "arid",
+   "tile": "T",
+   "places": [
+    "dustwind_plain",
+    "barren_reach"
+   ],
+   "mix": {
+    "quiver_tree": 2,
+    "joshua_tree": 2,
+    "mesquite": 2,
+    "date_palm": 1
+   }
+  },
+  {
+   "id": "savanna",
+   "tile": "T",
+   "places": [
+    "sunscar_ridge",
+    "western_steppe",
+    "hawkfall"
+   ],
+   "mix": {
+    "baobab": 1,
+    "acacia": 3,
+    "marula_tree": 2,
+    "eucalyptus": 2
+   }
+  },
+  {
+   "id": "islands",
+   "tile": "T",
+   "places": [
+    "isla_tortuga",
+    "cayo_hueso",
+    "isla_calavera",
+    "isla_brisa",
+    "cayo_coral",
+    "port_marisol",
+    "cayo_perla",
+    "isla_ron",
+    "roca_negra",
+    "maravel",
+    "ti_bodu",
+    "ti_kuda",
+    "ti_thila",
+    "ti_faru",
+    "ti_giri",
+    "ti_hithi",
+    "ti_muli",
+    "ti_raa",
+    "ti_nolhi",
+    "ti_sandy",
+    "ti_velaa",
+    "ti_dhoni",
+    "lienhoa",
+    "tidegate",
+    "coral_gate",
+    "tirtana"
+   ],
+   "mix": {
+    "coconut_palm": 4,
+    "sea_grape_tree": 3,
+    "beach_almond": 2,
+    "mango_tree": 1,
+    "banana_plant": 1,
+    "nutmeg_tree": 1,
+    "cacao_tree": 1,
+    "kapok_tree": 1
+   }
+  },
+  {
+   "id": "jungle",
+   "tile": "J",
+   "places": [
+    "gloomwilds"
+   ],
+   "mix": {
+    "jtree": 14,
+    "kapok_tree": 1,
+    "mango_tree": 1,
+    "cacao_tree": 1,
+    "nutmeg_tree": 1,
+    "banana_plant": 1
+   }
+  },
+  {
+   "id": "default",
+   "tile": "T",
+   "places": [],
+   "mix": {
+    "tree": 1,
+    "douglas_fir": 3,
+    "sugar_maple": 2,
+    "hinoki_cypress": 1,
+    "wild_apple": 1
+   }
+  }
+ ],
+ "groves": [
+  {
+   "place": "barren_reach",
+   "on": "n",
+   "n": 70,
+   "mix": {
+    "quiver_tree": 2,
+    "joshua_tree": 2,
+    "mesquite": 2,
+    "date_palm": 1
+   }
+  },
+  {
+   "place": "teahaven",
+   "on": ".",
+   "n": 14,
+   "mix": {
+    "cherry_blossom": 1
+   }
+  },
+  {
+   "place": "isla_brisa",
+   "on": "n",
+   "n": 10,
+   "mix": {
+    "coconut_palm": 3,
+    "sea_grape_tree": 2,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "cayo_coral",
+   "on": "n",
+   "n": 10,
+   "mix": {
+    "coconut_palm": 3,
+    "sea_grape_tree": 2,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "port_marisol",
+   "on": "n",
+   "n": 12,
+   "mix": {
+    "coconut_palm": 3,
+    "sea_grape_tree": 2,
+    "banana_plant": 1
+   }
+  },
+  {
+   "place": "isla_tortuga",
+   "on": "n",
+   "n": 10,
+   "mix": {
+    "coconut_palm": 3,
+    "mango_tree": 2,
+    "nutmeg_tree": 1
+   }
+  },
+  {
+   "place": "cayo_hueso",
+   "on": "n",
+   "n": 8,
+   "mix": {
+    "coconut_palm": 3,
+    "sea_grape_tree": 2,
+    "cacao_tree": 1
+   }
+  },
+  {
+   "place": "isla_calavera",
+   "on": "n",
+   "n": 8,
+   "mix": {
+    "coconut_palm": 3,
+    "beach_almond": 2,
+    "kapok_tree": 1
+   }
+  },
+  {
+   "place": "sunscar_ridge",
+   "on": ".",
+   "n": 18,
+   "mix": {
+    "baobab": 2,
+    "acacia": 3
+   }
+  },
+  {
+   "place": "maravel",
+   "on": "n",
+   "n": 26,
+   "mix": {
+    "coconut_palm": 5,
+    "banana_plant": 1,
+    "beach_almond": 2,
+    "mango_tree": 1
+   }
+  },
+  {
+   "place": "ti_bodu",
+   "on": "n",
+   "n": 14,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_kuda",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_thila",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_faru",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_giri",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_hithi",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_muli",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_raa",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_nolhi",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_sandy",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_velaa",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "ti_dhoni",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 6,
+    "banana_plant": 1,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "lienhoa",
+   "on": "n",
+   "n": 24,
+   "mix": {
+    "coconut_palm": 5,
+    "banana_plant": 2,
+    "beach_almond": 1,
+    "mango_tree": 1
+   }
+  },
+  {
+   "place": "tidegate",
+   "on": "n",
+   "n": 18,
+   "mix": {
+    "coconut_palm": 5,
+    "banana_plant": 2,
+    "beach_almond": 1,
+    "mango_tree": 1
+   }
+  },
+  {
+   "place": "coral_gate",
+   "on": "n",
+   "n": 6,
+   "mix": {
+    "coconut_palm": 5,
+    "beach_almond": 2
+   }
+  },
+  {
+   "place": "tirtana",
+   "on": "n",
+   "n": 26,
+   "mix": {
+    "coconut_palm": 5,
+    "banana_plant": 2,
+    "beach_almond": 1,
+    "mango_tree": 2
+   }
+  }
+ ]
+}

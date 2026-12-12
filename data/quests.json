@@ -2322,6 +2322,72 @@
      "kingdom5Linked": true
     }
    }
+  },
+  {
+   "id": "raja_table",
+   "title": "A Gift for the Raja's Table",
+   "giver": "raden_hartono",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "kingdom5Linked"
+    }
+   ],
+   "hint": "Raden Hartono, steward of the Raja's Pendopo in Tirtana, wants five cloves and three nutmegs for the Raja's tea.",
+   "done": [
+    [
+     "Raden",
+     "The Raja tasted it and said nothing. That is the highest praise this house gives. Welcome to Thalassor."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Raden Hartono out.",
+     "dialog": [
+      [
+       "Raden",
+       "The Raja takes tea in the Pendopo each evening. A gift for the table is the custom for a newcomer: five cloves and three nutmegs, no more and no less."
+      ],
+      [
+       "Raden",
+       "You can buy them at the Spice Exchange here, or at the customs hall at the Tidegate. Either will do. I will not ask which."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Raden Hartono five cloves and three nutmegs.",
+     "wait": {
+      "flag": "rajaTable"
+     },
+     "mapTargets": [
+      {
+       "npc": "raden_hartono"
+      }
+     ],
+     "again": [
+      [
+       "Raden",
+       "Five cloves and three nutmegs, for the Raja's tea. The Spice Exchange sells them, as does the customs hall at the Tidegate."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Raden's thanks.",
+     "dialog": [
+      [
+       "Raden",
+       "Tonight the Raja will taste the tea. I will let you know if there is a word. There will not be. That is how you will know."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 200,
+    "flags": {
+     "tirtanaWelcomed": true
+    }
+   }
   }
  ]
 }

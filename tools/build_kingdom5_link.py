@@ -51,7 +51,7 @@ P = [
   ["Bagus Pratama. I feed everyone who arrives at the gate, cleared or not. A hungry sailor is the same trouble in any language.", "The fried rice has a secret ingredient. It is patience, and also soy sauce.", "If you hear the lamp creak at night, that is Ketut talking to it. Do not interrupt. It is a very good conversation."],
   look("male", "stocky", "buzz", "none", "round", "warm", "apron", "ladle", "rolled sleeve", "grounded", "sash", "#8a3a2a", "#f0d890", "#2a1a14", "#7a4a2e", "#14100e", "#3a2418")),
  ("made_wirawan", "Made Wirawan", "Watcher of Coral Gate Landing", "Thalassor", 34, 5, 689, 598,
-  ["Made Wirawan. Welcome to the other side of the chain. The coast ahead is Thalassor, the first kingdom of the sea, and it has been waiting a while.", "Nothing is built out here yet beyond this watchhouse and a very good view. The road opens soon. I am keeping the lantern lit.", "Take your time looking around. The reef is shallow near the landing, and the dugongs are shy."],
+  ["Made Wirawan. Welcome to the other side of the chain. The coast ahead is Thalassor, the first kingdom of the sea, and it has been waiting a while.", "Follow the boardwalk east and you will reach Tirtana, our first harbor town. Spice, silk and a very good cup of coffee. I am keeping the lantern lit for whoever comes after you.", "Take your time looking around. The reef is shallow near the landing, and the dugongs are shy."],
   look("male", "athletic", "short", "none", "warm", "smile", "tunic", "lantern", "rolled sleeve", "graceful", "scarf", "#7a5a3a", "#f0e0a0", "#1a3a3a", "#8a5a38", "#14100e", "#3a2418")),
 ]
 nj = load("data/npcs.json"); N = nj["npcs"]; sj = load("data/sprites.json")

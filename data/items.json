@@ -1792,6 +1792,77 @@
    "blurb": "Cloth dyed in patterns drawn with hot wax. Every pattern has a name and some have a rumor.",
    "icon": "pile",
    "cat": "treasure"
+  },
+  {
+   "id": "satay_skewer",
+   "name": "Satay skewers",
+   "value": 9,
+   "color": "#b8703a",
+   "use": {
+    "heal": 26,
+    "label": "Eat"
+   },
+   "blurb": "Grilled meat on bamboo with a warm peanut sauce. Eat the first one before it cools, then admit you are on your third.",
+   "icon": "pile",
+   "cat": "food"
+  },
+  {
+   "id": "kopi_tubruk",
+   "name": "Kopi tubruk",
+   "value": 7,
+   "color": "#4a2a1a",
+   "use": {
+    "heal": 14,
+    "label": "Drink"
+   },
+   "blurb": "Coffee ground fine and steeped right in the glass. Let the grounds settle first. That is the whole trick.",
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "sambal",
+   "name": "Sambal",
+   "value": 8,
+   "color": "#c8302a",
+   "blurb": "Crushed chili, shallot and lime. A little on the side, a lot on the brave.",
+   "icon": "pile",
+   "cat": "material"
+  },
+  {
+   "id": "vanilla_pod",
+   "name": "Vanilla pods",
+   "value": 16,
+   "color": "#3a2a20",
+   "blurb": "Long dark pods that make the whole shelf smell like a very good dessert.",
+   "icon": "pile",
+   "cat": "material"
+  },
+  {
+   "id": "black_pepper",
+   "name": "Black pepper",
+   "value": 12,
+   "color": "#2a2a2e",
+   "blurb": "Peppercorns from the coast. They were once worth their weight in gold, and the spice sellers have not forgotten.",
+   "icon": "pile",
+   "cat": "material"
+  },
+  {
+   "id": "sandalwood",
+   "name": "Sandalwood",
+   "value": 38,
+   "color": "#c8a070",
+   "blurb": "Pale, sweet-smelling wood, carved into fans and beads. It keeps its scent for years.",
+   "icon": "pile",
+   "cat": "treasure"
+  },
+  {
+   "id": "filigree_ring",
+   "name": "Silver filigree ring",
+   "value": 80,
+   "color": "#d0d4dc",
+   "blurb": "Fine silver wire wound into a lattice. It looks like lace and feels like a promise.",
+   "icon": "gem",
+   "cat": "treasure"
   }
  ],
  "fishing": {

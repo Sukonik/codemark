@@ -8904,7 +8904,7 @@
    "where": "Coral Gate Landing",
    "lines": [
     "Made Wirawan. Welcome to the other side of the chain. The coast ahead is Thalassor, the first kingdom of the sea, and it has been waiting a while.",
-    "Nothing is built out here yet beyond this watchhouse and a very good view. The road opens soon. I am keeping the lantern lit.",
+    "Follow the boardwalk east and you will reach Tirtana, our first harbor town. Spice, silk and a very good cup of coffee. I am keeping the lantern lit for whoever comes after you.",
     "Take your time looking around. The reef is shallow near the landing, and the dugongs are shy."
    ],
    "proposed": true,
@@ -8913,6 +8913,245 @@
     "bread"
    ],
    "tags": "original fantasy RPG Tidegate character"
+  },
+  {
+   "id": "gede_santika",
+   "name": "Gede Santika",
+   "x": 722,
+   "y": 602,
+   "cloak": "#2a8a8a",
+   "skin": "#8a5a38",
+   "role": "Harbor master",
+   "where": "Tirtana",
+   "lines": [
+    "Gede Santika, harbor master. Tirtana welcomed ships before it had a name. The name came later, mostly as an argument.",
+    "Spice goes out and silk comes in. Pearls go in both directions and nobody can agree which way is profit.",
+    "If you want to know who is in port, ask me. If you want to know why, ask Ni Luh. She knows everyone's business and is polite about it."
+   ],
+   "proposed": true,
+   "bio": "Harbor master, from Tirtana. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tirtana character"
+  },
+  {
+   "id": "ni_luh_purnama",
+   "name": "Ni Luh Purnama",
+   "x": 731,
+   "y": 602,
+   "cloak": "#b8602e",
+   "skin": "#8a5a38",
+   "role": "Spice trader",
+   "where": "Tirtana",
+   "lines": [
+    "Ni Luh Purnama. Cloves, nutmeg, pepper, vanilla. Four words and a whole economy.",
+    "A fair price makes both sides a little unhappy and very well fed. I have not found a better recipe.",
+    "Bring me spice from the tidegate customs and I will tell you what the coast thinks of it. Usually that it is a little dry."
+   ],
+   "proposed": true,
+   "bio": "Spice trader, from Tirtana. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tirtana character"
+  },
+  {
+   "id": "agus_widodo",
+   "name": "Agus Widodo",
+   "x": 760,
+   "y": 602,
+   "cloak": "#5a3a2a",
+   "skin": "#8a5a38",
+   "role": "Coffee house owner",
+   "where": "Tirtana",
+   "lines": [
+    "Agus Widodo. Kopi tubruk. Grounds in the glass, hot water on top, and patience on the side.",
+    "Let it settle. That is all the advice I have, and it works for coffee, arguments and most mistakes.",
+    "The satay next door is not my business, but I send people there. We are neighbors in every sense that counts."
+   ],
+   "proposed": true,
+   "bio": "Coffee house owner, from Tirtana. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tirtana character"
+  },
+  {
+   "id": "ratna_sumarni",
+   "name": "Ratna Sumarni",
+   "x": 769,
+   "y": 602,
+   "cloak": "#3a4a8a",
+   "skin": "#8a5a38",
+   "role": "Batik artist",
+   "where": "Tirtana",
+   "lines": [
+    "Ratna Sumarni. I draw with hot wax, then I dye what is left. The patterns are the places the dye did not go. That is the whole secret.",
+    "Every pattern has a name. This one is rain on rice. That one is a crab who hates being photographed.",
+    "A mistake is just a new pattern nobody planned. Some of my best cloths were mistakes. I will deny it if you quote me."
+   ],
+   "proposed": true,
+   "bio": "Batik artist, from Tirtana. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tirtana character"
+  },
+  {
+   "id": "raden_hartono",
+   "name": "Raden Hartono",
+   "x": 743,
+   "y": 591,
+   "cloak": "#6a3a2a",
+   "skin": "#8a5a38",
+   "role": "Steward of the Raja's Pendopo",
+   "where": "Tirtana",
+   "lines": [
+    "Raden Hartono, steward of the Pendopo. I set the cushions, I pour the tea and I know exactly who sits where. It is the quietest power in the kingdom.",
+    "The Raja receives guests in this hall. Not every day, and not every guest. If you bring something worth a good story, I will see that the story gets to the right ears.",
+    "The Raja likes cloves and nutmeg in the tea, as a gesture. Five cloves, three nutmegs. I will not say who told you."
+   ],
+   "proposed": true,
+   "bio": "Steward of the Raja's Pendopo, from Tirtana. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tirtana character",
+   "quest": "raja_table",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "rajaTable"
+     ],
+     "atQuest": [
+      "raja_table",
+      1
+     ],
+     "has": {
+      "clove": 5,
+      "nutmeg": 3
+     },
+     "take": {
+      "clove": 5,
+      "nutmeg": 3
+     },
+     "set": [
+      "rajaTable"
+     ],
+     "toast": "A gift for the Raja's table",
+     "log": "House {house} brought spice for the Raja's table",
+     "lines": [
+      "Five cloves and three nutmegs, the exact count. The Raja will taste it tonight and say nothing, which is how you will know it was perfect. Thank you. The Pendopo remembers its friends."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ibu_siti_rahayu",
+   "name": "Ibu Siti Rahayu",
+   "x": 725,
+   "y": 614,
+   "cloak": "#a8402a",
+   "skin": "#7a4a2e",
+   "role": "Innkeeper",
+   "where": "Tirtana",
+   "lines": [
+    "Ibu Siti Rahayu. Come in. You look hungry. Everybody looks hungry. It is the best compliment I know.",
+    "A guest is a relative who has not yet been fed. I treat everyone like family, and I charge accordingly.",
+    "The frangipani blooms at night. It is the one time I let myself sit down."
+   ],
+   "proposed": true,
+   "bio": "Innkeeper, from Tirtana. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tirtana character"
+  },
+  {
+   "id": "kadek_sudarma",
+   "name": "Kadek Sudarma",
+   "x": 735,
+   "y": 614,
+   "cloak": "#8a2a4a",
+   "skin": "#8a5a38",
+   "role": "Jewel enchanter",
+   "where": "Tirtana",
+   "lines": [
+    "Kadek Sudarma. I set stones and I sing to them. Thalassor's best white magic is the kind you wear on your hand.",
+    "An enchantment is a favor you ask the world to remember. Silver remembers best, and a pearl never forgets.",
+    "Bring me a pearl and I will tell you what it wants to be. Sometimes it wants to be a pearl. I am not offended."
+   ],
+   "proposed": true,
+   "bio": "Jewel enchanter, from Tirtana. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tirtana character"
+  },
+  {
+   "id": "joko_prasetyo",
+   "name": "Joko Prasetyo",
+   "x": 764,
+   "y": 614,
+   "cloak": "#7a5a3a",
+   "skin": "#7a4a2e",
+   "role": "Prahu boatwright",
+   "where": "Tirtana",
+   "lines": [
+    "Joko Prasetyo, boatwright. A prahu is joined with wooden pegs and nothing else. Nails rust. Wood remembers.",
+    "The outrigger is the clever part. It keeps the boat honest and the sailors humble.",
+    "If you ever want your own boat, come and see me when the fleet is quiet. I build slowly and I build to last."
+   ],
+   "proposed": true,
+   "bio": "Prahu boatwright, from Tirtana. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tirtana character"
+  },
+  {
+   "id": "laras_wulandari",
+   "name": "Laras Wulandari",
+   "x": 741,
+   "y": 596,
+   "cloak": "#c8a050",
+   "skin": "#8a5a38",
+   "role": "Gamelan player",
+   "where": "Tirtana",
+   "lines": [
+    "Laras Wulandari. Gamelan. Bronze gongs, bronze keys, and twelve people who must all breathe at the same time.",
+    "No one plays it alone. If a gong sounds, the whole room answers. I love that. It is the opposite of a solo.",
+    "We play at dusk by the pendopo. Come early and sit where you can feel the low gong in your chest."
+   ],
+   "proposed": true,
+   "bio": "Gamelan player, from Tirtana. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tirtana character"
+  },
+  {
+   "id": "nyoman_sari",
+   "name": "Nyoman Sari",
+   "x": 748,
+   "y": 604,
+   "cloak": "#8a5a3a",
+   "skin": "#8a5a38",
+   "role": "Land agent for Tirtana",
+   "where": "Tirtana",
+   "lines": [
+    "Nyoman Sari. I sell the harbor lots and the hill lots. Stilt houses go on the bay and joglo houses go on the hill. A joglo needs four posts and four years of patience.",
+    "A joglo house has a high stepped roof. People say it lets the heat out and the dignity in. I say it is simply very beautiful.",
+    "Buy whichever lot you can see yourself waking up in. That is the only advice I charge nothing for."
+   ],
+   "proposed": true,
+   "bio": "Land agent for Tirtana, from Tirtana. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tirtana character"
   }
  ]
 }

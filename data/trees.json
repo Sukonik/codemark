@@ -1234,7 +1234,8 @@
     "ti_dhoni",
     "lienhoa",
     "tidegate",
-    "coral_gate"
+    "coral_gate",
+    "tirtana"
    ],
    "mix": {
     "coconut_palm": 4,
@@ -1524,6 +1525,17 @@
    "mix": {
     "coconut_palm": 5,
     "beach_almond": 2
+   }
+  },
+  {
+   "place": "tirtana",
+   "on": "n",
+   "n": 26,
+   "mix": {
+    "coconut_palm": 5,
+    "banana_plant": 2,
+    "beach_almond": 1,
+    "mango_tree": 2
    }
   }
  ]

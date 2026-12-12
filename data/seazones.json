@@ -91,6 +91,18 @@
    "blurb": "Beyond the chain. Bright reef, strong current and the first glimpse of the sea kingdom."
   },
   {
+   "id": "sz_spice_coast",
+   "name": "The Spice Coast Waters",
+   "rect": [
+    696,
+    552,
+    809,
+    648
+   ],
+   "level": 3,
+   "blurb": "Warm, green-blue water along Thalassor's first coast. Turtles in the shallows, octopus in the reefs and prahus everywhere."
+  },
+  {
    "id": "sz_strait",
    "name": "Yuhold Strait",
    "rect": [
