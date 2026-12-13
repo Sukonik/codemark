@@ -123,6 +123,37 @@ export function makeBossArt(scene, recipe, duels, people) {
     cut(c, g => { g.moveTo(284, 26); g.lineTo(300, 24); g.lineTo(298, 32); g.lineTo(284, 32); g.closePath(); }, '#ffd36a', .2); dot(c, 292, 28, 2, '#2a0a08');                                  // the gold eye
     for (const [x, y] of [[110, 76], [150, 70], [190, 72], [230, 82], [70, 96]]) cut(c, g => { g.moveTo(x - 6, y + 4); g.lineTo(x, y - 14); g.lineTo(x + 6, y + 4); g.closePath(); }, '#5a1614', .4);   // back spikes
   });
+  // The Old Kapre (v0.36.10): a huge shaggy bark-brown giant sitting in a balete tree's lap, with a glowing cigar ember on his chest.
+  cv(scene, 'boss_kapre', 240, 280, (c) => {
+    ell(c, 120, 268, 96, 10, 'rgba(10,14,24,.4)');
+    for (const x of [30, 70, 150, 190]) cut(c, g => { g.moveTo(x, 268); g.bezierCurveTo(x - 20, 240, x + 4, 220, x + 18, 214); g.lineTo(x + 30, 226); g.bezierCurveTo(x + 22, 250, x + 36, 262, x + 40, 268); g.closePath(); }, '#4a3a22', .8);   // balete roots
+    cut(c, g => { g.moveTo(58, 250); g.lineTo(62, 176); g.lineTo(102, 176); g.lineTo(106, 250); g.closePath(); }, '#4e3a28', .9);
+    cut(c, g => { g.moveTo(134, 250); g.lineTo(138, 176); g.lineTo(178, 176); g.lineTo(182, 250); g.closePath(); }, '#4e3a28', .9);                                          // legs
+    cut(c, g => { g.moveTo(40, 190); g.bezierCurveTo(22, 120, 46, 66, 84, 50); g.lineTo(156, 50); g.bezierCurveTo(194, 66, 218, 120, 200, 190); g.bezierCurveTo(160, 210, 80, 210, 40, 190); }, '#6a4e32', 1.4);   // torso
+    c.strokeStyle = '#3a2a18'; c.lineWidth = 3; for (let i = 0; i < 22; i++) { const x = 58 + (i * 37) % 130, y = 72 + (i * 23) % 100; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 8, y + 14); c.stroke(); }   // shaggy fur
+    cut(c, g => { g.moveTo(22, 206); g.bezierCurveTo(8, 140, 22, 104, 46, 96); g.lineTo(62, 190); g.closePath(); }, '#5a4228', 1);
+    cut(c, g => { g.moveTo(218, 206); g.bezierCurveTo(232, 140, 218, 104, 194, 96); g.lineTo(178, 190); g.closePath(); }, '#5a4228', 1);                                      // arms
+    cut(c, g => { g.ellipse(120, 44, 40, 32, 0, 0, 7); }, '#7a5a3a', 1.1); dot(c, 104, 40, 5, '#ffe9a0'); dot(c, 136, 40, 5, '#ffe9a0'); dot(c, 104, 41, 2, '#1a1008'); dot(c, 136, 41, 2, '#1a1008');   // head and eyes
+    cut(c, g => { g.moveTo(112, 62); g.lineTo(154, 66); g.lineTo(152, 72); g.lineTo(112, 68); g.closePath(); }, '#e8e0c8', .3);                                                // the cigar
+    const gl = c.createRadialGradient(120, 126, 4, 120, 126, 46); gl.addColorStop(0, '#ffffff'); gl.addColorStop(.3, '#ffa23a'); gl.addColorStop(1, 'rgba(255,90,0,0)'); c.fillStyle = gl; c.fillRect(66, 76, 108, 100);
+    cut(c, g => { g.moveTo(120, 100); g.lineTo(138, 126); g.lineTo(120, 152); g.lineTo(102, 126); g.closePath(); }, '#ffd08a', .5);                                              // the ember on his chest
+    for (const [x, y] of [[30, 70], [200, 76], [24, 170], [214, 160]]) { c.fillStyle = '#6a8a3a'; c.beginPath(); c.ellipse(x, y, 12, 5, 0.3, 0, 7); c.fill(); }                   // leaves
+  });
+  // The Tikbalang (v0.36.10): a tall horse-headed figure on long legs, a mane like windblown grass.
+  cv(scene, 'boss_tikbalang', 190, 260, (c) => {
+    ell(c, 95, 250, 70, 9, 'rgba(10,14,24,.4)');
+    cut(c, g => { g.moveTo(66, 248); g.lineTo(76, 140); g.lineTo(96, 140); g.lineTo(88, 248); g.closePath(); }, '#4a3a2e', .8);
+    cut(c, g => { g.moveTo(104, 248); g.lineTo(98, 140); g.lineTo(118, 140); g.lineTo(130, 248); g.closePath(); }, '#4a3a2e', .8);                                           // long legs
+    for (const x of [64, 104]) cut(c, g => { g.moveTo(x, 248); g.lineTo(x + 26, 248); g.lineTo(x + 22, 256); g.lineTo(x - 2, 256); g.closePath(); }, '#2a2218', .5);        // hooves
+    cut(c, g => { g.moveTo(58, 150); g.bezierCurveTo(48, 100, 66, 76, 96, 72); g.bezierCurveTo(130, 76, 146, 100, 136, 150); g.closePath(); }, '#7a5a42', 1.2);               // torso
+    cut(c, g => { g.moveTo(52, 138); g.bezierCurveTo(30, 112, 34, 84, 48, 76); g.lineTo(62, 108); g.closePath(); }, '#6a4e38', .9);
+    cut(c, g => { g.moveTo(142, 138); g.bezierCurveTo(164, 112, 160, 84, 146, 76); g.lineTo(132, 108); g.closePath(); }, '#6a4e38', .9);                                      // arms
+    cut(c, g => { g.moveTo(84, 74); g.lineTo(90, 30); g.bezierCurveTo(96, 8, 128, 6, 138, 26); g.lineTo(142, 50); g.bezierCurveTo(126, 56, 112, 70, 108, 76); g.closePath(); }, '#8a6a4e', 1.1);   // the horse head
+    cut(c, g => { g.moveTo(84, 28); g.lineTo(78, 6); g.lineTo(96, 20); g.closePath(); }, '#6a4e38', .5);                                                                       // ear
+    for (const [x, y, h] of [[88, 40, 34], [80, 56, 30], [78, 74, 26], [84, 90, 22]]) cut(c, g => { g.moveTo(x, y); g.lineTo(x - h, y + 8); g.lineTo(x - 4, y + 14); g.closePath(); }, '#d8c890', .4);   // mane
+    dot(c, 120, 32, 4, '#ffe9a0'); dot(c, 121, 32, 2, '#1a1008');                                                                                                               // the eye
+    cut(c, g => { g.rect(70, 112, 56, 10); }, '#d8c890', .5);                                                                                                                  // a grass-rope belt
+  });
   // The Geode Colossus (v0.25.5): a hunched boulder split open like a geode, violet crystal teeth in its belly and one amethyst eye.
   cv(scene, 'boss_geode_colossus', 208, 236, (c) => {
     ell(c, 104, 226, 80, 9, 'rgba(10,14,24,.4)');

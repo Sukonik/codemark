@@ -8561,6 +8561,38 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Shademere: the four dungeons (proposed)": [
+      {
+        "name": "The Old Kapre",
+        "where": "The Hollow Balete",
+        "who": "A giant who lives in a balete tree and smokes an ember. Folk-tale figure, our own version.",
+        "unique": "Wears his cigar like a lantern.",
+        "design": {
+          "appearance": "A huge shaggy figure, bark-brown, sitting in a tree's lap with a glowing ember on his chest.",
+          "signature": "The ember",
+          "hook": "Hit the ember with a ranged or magic attack to make him kneel."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "The Tikbalang",
+        "where": "The Wrong-Way Trail",
+        "who": "A horse-headed trickster who walks travelers in circles. Folk-tale figure, our own version.",
+        "unique": "Keeps the trail turning back on itself.",
+        "design": {
+          "appearance": "A tall horse-headed figure on long legs with a mane that looks like windblown grass.",
+          "signature": "The long-legged stride",
+          "hook": "A guard and dash duel: his guard drops right after a dash."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [

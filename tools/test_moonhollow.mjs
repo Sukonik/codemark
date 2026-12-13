@@ -13,7 +13,7 @@ const d = W.dungeons.find(x => x.id === 'moon_hollow'); assert.ok(d && d.name.in
 assert.equal(W.rows[d.entrance[1]][d.entrance[0]], '%', 'the door tile'); assert.equal(W.rows[d.entrance[1] - 1][d.entrance[0]], '=', 'reached by a plank spur');
 for (let x = 804; x <= 816; x++) assert.equal(W.rows[372][x], '=', 'spur to the boardwalk at x' + x);
 const sw = W.places.find(p => p.id === 'shademere_swamp'); assert.ok(d.entrance[0] >= sw.rect[0] && d.entrance[0] <= sw.rect[2] && d.entrance[1] >= sw.rect[1] && d.entrance[1] <= sw.rect[3], 'in the swamp');
-assert.ok(d.enter[1] >= 676 && W.height === 724, 'carved below everything else');
+assert.ok(d.enter[1] >= 676 && W.height === 782, 'carved below everything else');
 assert.ok(G.dungeonDef('moon_hollow') && G.bossOf('moon_hollow').id === 'bakunawa');
 const U = G.bossDef('urulok'); assert.ok(U.jonAfter && G.bossOf('urulok_hoard').id === 'urulok', 'Jon steps out after Urulok');
 // the boss: paper-cut art key, the jaws mechanic, a pearl that drops once
