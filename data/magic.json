@@ -36,7 +36,8 @@
    "damage": 20,
    "radius": 72,
    "cooldown": 8,
-   "blurb": "A ring of flame spins out from you and burns nearby enemies."
+   "blurb": "A ring of flame spins out from you and burns nearby enemies.",
+   "element": "fire"
   },
   {
    "id": "white.mend",
@@ -89,7 +90,8 @@
      "secs": 2.5
     }
    },
-   "blurb": "A shard of ice flies at the nearest foe. It hurts, and sometimes freezes them in place."
+   "blurb": "A shard of ice flies at the nearest foe. It hurts, and sometimes freezes them in place.",
+   "element": "ice"
   },
   {
    "id": "red.waterbarrier",
@@ -124,7 +126,8 @@
      "secs": 6
     }
    },
-   "blurb": "A bolt zaps the nearest foe over and over, and the crack of it scares nearby common foes away."
+   "blurb": "A bolt zaps the nearest foe over and over, and the crack of it scares nearby common foes away.",
+   "element": "lightning"
   },
   {
    "id": "red.steelclaw",
@@ -165,7 +168,8 @@
      "secs": 0
     }
    },
-   "blurb": "A thin red dot that burns a foe in range."
+   "blurb": "A thin red dot that burns a foe in range.",
+   "element": "light"
   },
   {
    "id": "tech.firewall",
@@ -178,7 +182,8 @@
     "reduce": 0.5
    },
    "cooldown": 30,
-   "blurb": "Blows hit half as hard for twenty-five seconds."
+   "blurb": "Blows hit half as hard for twenty-five seconds.",
+   "element": "fire"
   },
   {
    "id": "tech.pulse",
@@ -189,7 +194,8 @@
    "damage": 16,
    "radius": 96,
    "cooldown": 9,
-   "blurb": "A ring of noise that hurts every foe nearby."
+   "blurb": "A ring of noise that hurts every foe nearby.",
+   "element": "light"
   },
   {
    "id": "tech.surge",
@@ -206,7 +212,8 @@
      "secs": 0
     }
    },
-   "blurb": "A heavy bolt from the fastest drive. Hits hard from far away."
+   "blurb": "A heavy bolt from the fastest drive. Hits hard from far away.",
+   "element": "lightning"
   },
   {
    "id": "white.bloom",
@@ -229,7 +236,8 @@
     "range": 240,
     "secs": 6
    },
-   "blurb": "Black Magic of the BlackBeast Order. Your shadow reaches out and roots the nearest foe in place for a few seconds."
+   "blurb": "Black Magic of the BlackBeast Order. Your shadow reaches out and roots the nearest foe in place for a few seconds.",
+   "element": "dark"
   },
   {
    "id": "black.hollow",
@@ -274,7 +282,8 @@
      "secs": 5
     }
    },
-   "blurb": "Lightning from Voltgard's mills. A bolt arcs between you and the nearest foe again and again, and the crackle scares common foes."
+   "blurb": "Lightning from Voltgard's mills. A bolt arcs between you and the nearest foe again and again, and the crackle scares common foes.",
+   "element": "lightning"
   },
   {
    "id": "white.citylattice",
@@ -298,7 +307,8 @@
    "damage": 26,
    "radius": 96,
    "cooldown": 10,
-   "blurb": "Jon Saphir's own shock. A crack of city lightning bursts out from you and hits every foe close by. DRAFT lore."
+   "blurb": "Jon Saphir's own shock. A crack of city lightning bursts out from you and hits every foe close by. DRAFT lore.",
+   "element": "lightning"
   },
   {
    "id": "red.magmaburst",
@@ -309,7 +319,8 @@
    "cooldown": 18,
    "damage": 34,
    "radius": 110,
-   "blurb": "Magma from Yuhold's deep forges. A ring of molten rock bursts around you and hits everything close."
+   "blurb": "Magma from Yuhold's deep forges. A ring of molten rock bursts around you and hits everything close.",
+   "element": "fire"
   },
   {
    "id": "white.foundation",

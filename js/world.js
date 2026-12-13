@@ -646,7 +646,7 @@ export class WorldScene extends Phaser.Scene {
       if (sp.near && !cave) { const a = Math.random() * 6.28, r = 220 + Math.random() * (sp.near - 220); x = S.pos.x + Math.cos(a) * r; y = S.pos.y + Math.sin(a) * r; if (x < x0 * T || x > (x1 + 1) * T || y < y0 * T || y > (y1 + 1) * T) continue; }   // jungle mobs appear near you, not across the map
       const far = Phaser.Math.Distance.Between(x, y, S.pos.x, S.pos.y);
       if ((cfg.jungle || cfg.desert) && far > 1100) continue;
-      if (this.free(x, y, 10, 8) && far > (cave ? 60 : sp.enemy === 'slime' ? 220 : 120) && (sp.base || sp.rescue || !G.townOfTile(Math.floor(x / T), Math.floor(y / T)))) {   // v0.20.3: camps and bases sit inside named lands (the Orchard Road, Lyceria, the flanks), so their guards are exempt from the no-mobs-in-towns rule; this is why the old hostage camps never filled
+      if (this.free(x, y, 10, 8) && far > (cave ? 60 : sp.summon ? 30 : sp.enemy === 'slime' ? 220 : 120) && (sp.base || sp.rescue || sp.summon || !G.townOfTile(Math.floor(x / T), Math.floor(y / T)))) {   // v0.20.3: camps and bases sit inside named lands (the Orchard Road, Lyceria, the flanks), so their guards are exempt from the no-mobs-in-towns rule; this is why the old hostage camps never filled
         const key = cfg.sprite || (sp.enemy === 'troll' ? 'troll' : 'slime');
         let s, base = 1, v6 = null, face = 0;
         const mv = this.mobSprite(sp.enemy, x, y, key, 0.9); if (mv.v6) { s = mv.s.setAlpha(0); base = mv.base; v6 = mv.v6; face = mv.face; s.setScale(base); }
@@ -654,6 +654,7 @@ export class WorldScene extends Phaser.Scene {
         else { mv.s.destroy(); base = cfg.scale || 1; s = this.add.image(x, y, key).setOrigin(0.5, 0.9).setScale(base).setAlpha(0); }
         this.tweens.add({ targets: s, alpha: 1, duration: 500 });
         this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, v6, face, hp: Math.round(cfg.hp * (sp.power || 1)), hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, base, hidden: !!cfg.ambush, packSide: Math.random() < 0.5 ? 1 : -1 });
+        this.applyAdapt(this.slimes[this.slimes.length - 1], sp);
         if (cfg.ambush) s.setAlpha(0.5);
         if (cfg.pack) for (let k = 0; k < 2 && n + 1 + k < sp.max; k++) {                              // hounds arrive in packs of three
           const px = x + (k ? 26 : -26), py = y + 10; if (!this.free(px, py, 10, 8)) continue;
@@ -667,6 +668,7 @@ export class WorldScene extends Phaser.Scene {
   }
   updateSlimes(dt, time, delta) {
     const S = G.S;
+    if (this.adLabels?.size) for (const lb of this.adLabels) if (lb.owner.hp <= 0 || !this.slimes.includes(lb.owner)) { lb.destroy(); this.adLabels.delete(lb); }   // v0.36.3
     this.spawnAcc += delta;
     if (this.spawnAcc > 6000) { this.spawnAcc = 0; for (const sp of G.D.world.spawns) this.trySpawn(sp); this.spawnRescueCaptors(); this.spawnBaseGuards(); }
     for (let i = this.slimes.length - 1; i >= 0; i--) {
@@ -682,13 +684,14 @@ export class WorldScene extends Phaser.Scene {
       }
       if (sl.turnedUntil) { if (time < sl.turnedUntil) { this.turnedTick(sl, time, dt, d); continue; } sl.turnedUntil = 0; sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); }   // v0.20.2: Hollow Command wears off
       const stunned = time < sl.stunUntil, calm = G.nowMin() < (sl.calmUntil || 0) || (cfg.neutral && !sl.provoked) || (cfg.keyHunt && !(G.S.inv.coral_key > 0 || G.S.inv.scarlet_key > 0) && !sl.provoked) || (cfg.jungle && cfg.tier === 'common' && G.songBuff('calmJungle') > 0), slow = time < (sl.slowUntil || 0) ? 0.4 : 1;
+      if (sl.ad || sl.label) this.adaptTick(sl, time, dt, d);   // v0.36.3
       if (cfg.sea) { if (this.seaMob(sl, i, dt, time, delta, d, stunned, calm)) continue; else continue; }
       if (sl.shock && time >= sl.shock.next) { sl.shock.next = time + sl.shock.every; sl.shock.n--; this.float(sl.x, sl.y - 36, '⚡', '#ffe46a'); this.hurtSlime(sl, sl.shock.dmg); if (sl.shock.n <= 0) sl.shock = null; if (sl.hp <= 0) continue; }
       if (cfg.regen && sl.hp < cfg.hp && time - (sl.hurtAt || 0) > cfg.regen.idleMs && time > (sl.regenAt || 0)) { sl.regenAt = time + cfg.regen.every; sl.hp = Math.min(cfg.hp, sl.hp + cfg.regen.amount); this.float(sl.x, sl.y - 70, `+${cfg.regen.amount}`, '#8fe05a'); }
       if (d < 280 && !sl.noted) { sl.noted = true; G.noteMob(sl.kind, 'seen'); }
       if (sl.windUntil && time >= sl.windUntil) { sl.windUntil = 0; sl.lungeUntil = time + cfg.lunge.ms; }
       if (!stunned && !sl.leaving && !calm && (cfg.jungle || cfg.desert)) this.mobSkills(sl, cfg, d, time);
-      let spd = cfg.speed;
+      let spd = cfg.speed * (sl.ad?.mutations.includes('evasive') ? G.adaptConfig().mutations.evasive.speed : 1);
       if (stunned) { /* frozen */ }
       else if (sl.leaving) {
         const cave = sp.cave && G.D.world.caves.find(c => c.id === sp.cave);
@@ -751,7 +754,7 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S;
     const pk = this.sailing ? G.activeBoat().perk : null;   // v0.22.3: pirate ship perks
     if (pk?.evade && Math.random() < pk.evade) { this.float(this.player.x, this.player.y - 40, 'Dodged', '#9fe0ff'); return; }
-    let dmgIn = cfg.damage * G.damageTakenFactor();
+    let dmgIn = cfg.damage * G.damageTakenFactor() * (sl.dmgMul || 1);
     if (this.time.now < (this.braceUntil || 0)) dmgIn *= 1 - this.braceReduce;
     const blk = G.equippedWeapon().block || 0; if (blk) dmgIn *= 1 - blk;
     if (this.sailing) dmgIn *= 1 - G.activeBoat().reduce; else if (G.vehRiding()) dmgIn *= 1 - G.vehReduce();   // v0.21.7: the motorcycle and the car soak a share of mob damage
@@ -778,6 +781,54 @@ export class WorldScene extends Phaser.Scene {
     if (cfg.jungle) this.followerKnock();
     if (S.hp <= 0) { if (this.jonFight) jonLost(this); else this.faint(cfg.cause); }
   }
+  // ---------- v0.36.3 Adaptations: rolled once at spawn (data: items.json adaptations; rules: state.js adaptHit) ----------
+  applyAdapt(sl, sp) {
+    if (!sl) return;
+    sl.maxHp = sl.hp;
+    if (sp?.summon) { sl.minion = true; sl.hp = sl.maxHp = Math.max(1, Math.round(sl.cfg.hp * (G.adaptConfig()?.mutations.summoning.hp || 0.35))); return; }
+    const ad = G.rollAdaptation(sl.cfg); if (!ad) return;
+    const A = G.adaptConfig(); sl.ad = ad;
+    if (ad.mutations.includes('fortified')) { sl.hp = sl.maxHp = Math.round(sl.hp * A.mutations.fortified.hp); sl.dmgMul = A.mutations.fortified.damage; }
+    if (ad.mutations.includes('shielded')) sl.shield = sl.maxShield = Math.round(sl.maxHp * A.mutations.shielded.shield);
+    const col = parseInt(G.adaptColor(ad).slice(1), 16); sl.tint = col; sl.s.setTint(col);
+    const lb = this.add.text(sl.x, sl.y - 50, G.adaptLabel(ad), { fontFamily: 'Inter, sans-serif', fontSize: '10px', fontStyle: 'bold', color: G.adaptColor(ad), stroke: '#000', strokeThickness: 3 }).setOrigin(0.5, 1).setDepth(7000); lb.owner = sl; sl.label = lb;
+    (this.adLabels ||= new Set()).add(lb);
+  }
+  adaptTick(sl, time, dt, d) {
+    const ad = sl.ad, A = G.adaptConfig(), S = G.S; if (!ad || !A) return;
+    if (sl.label) { sl.label.setPosition(sl.x, sl.y - (sl.cfg.big ? 78 : 46)); sl.label.setAlpha(d < 420 ? 1 : 0.5); }
+    if (!sl.adNoted && d < 260) {
+      sl.adNoted = true;
+      if (!S.tips.adaptSeen) { S.tips.adaptSeen = 1; lumen(ad.element ? `That one is adapted: ${G.adaptLabel(ad)}. Elemental creatures shrug off most plain weapons. Try ${G.adaptWeakness(ad)} magic or a ${G.adaptWeakness(ad).split(' ')[0].toLowerCase()} weapon.` : `That one is adapted: ${G.adaptLabel(ad)}. Watch how it fights before you commit.`); }
+    }
+    if (sl.shield < (sl.maxShield || 0) && time - (sl.hurtAt || 0) > A.mutations.shielded.regenAfterMs) { sl.shield = sl.maxShield; this.float(sl.x, sl.y - 60, 'shield back', '#6ab8ff'); }
+    if (ad.mutations.includes('regenerative') && sl.hp < sl.maxHp && time - (sl.hurtAt || 0) > A.mutations.regenerative.idleMs) sl.hp = Math.min(sl.maxHp, sl.hp + sl.maxHp * A.mutations.regenerative.pctPerSec * dt);
+    if (ad.mutations.includes('summoning') && !sl.leaving && d < 320 && time > (sl.nextSummon || 0)) {
+      sl.nextSummon = time + A.mutations.summoning.everyMs;
+      if (this.slimes.filter(m => m.minion && m.owner === sl && m.hp > 0).length < A.mutations.summoning.max) {
+        const before = this.slimes.length; this.trySpawn({ enemy: sl.kind, rect: [Math.floor(sl.x / T) - 2, Math.floor(sl.y / T) - 2, Math.floor(sl.x / T) + 2, Math.floor(sl.y / T) + 2], max: 99, summon: true, hours: null, coolUntil: 0 });
+        if (this.slimes.length > before) { this.slimes[this.slimes.length - 1].owner = sl; this.float(sl.x, sl.y - 60, 'calls kin', '#e87ac8'); }
+      }
+    }
+  }
+  // Returns the damage that lands (0 means it was soaked, dodged, reflected or immune).
+  adaptDamage(sl, dmg, src) {
+    const A = G.adaptConfig(), ad = sl.ad, S = G.S, hit = src === 'melee' || src === 'ranged' || src === 'magic'; if (!A || !hit) return dmg;
+    const r = G.adaptHit(ad, src, src === 'melee' || src === 'ranged' || src === 'magic' ? this.hitEl : null);
+    if (r.note) this.float(sl.x, sl.y - 62, r.note, r.note === 'weak!' ? '#ffd36a' : '#9aa4b0');
+    if (r.mult <= 0) return 0;
+    dmg = Math.max(1, Math.round(dmg * r.mult));
+    if (ad.mutations.includes('evasive') && Math.random() < A.mutations.evasive.dodge) { this.float(sl.x, sl.y - 54, 'dodged', '#b07ae8'); return 0; }
+    if (ad.mutations.includes('reflective') && src === 'ranged' && Math.random() < A.mutations.reflective.chance) {
+      const back = Math.max(1, Math.round(dmg * A.mutations.reflective.back)); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); this.float(sl.x, sl.y - 54, 'reflected', '#e8f0ff'); refreshHud(); return 0;
+    }
+    if (sl.shield > 0) {
+      const k = src === 'magic' ? A.mutations.shielded.spellBreak : 1, amt = dmg * k;
+      if (amt <= sl.shield) { sl.shield -= amt; sl.hurtAt = this.time.now; this.float(sl.x, sl.y - 54, 'shield', '#6ab8ff'); return 0; }
+      dmg = Math.max(1, Math.round((amt - sl.shield) / k)); sl.shield = 0; this.float(sl.x, sl.y - 54, 'shield broken', '#6ab8ff');
+    }
+    return dmg;
+  }
   removeMob(sl, i = this.slimes.indexOf(sl)) { if (i >= 0) this.slimes.splice(i, 1); this.tweens.killTweensOf(sl.s); sl.s.destroy(); }
 
   // ---------- the sea: foamies, the sea serpent, mermaids and the Giant Kraken ----------
@@ -800,6 +851,7 @@ export class WorldScene extends Phaser.Scene {
       const sm = this.mobSprite(sp.enemy, x, y, cfg.sprite, cfg.big ? 0.8 : 0.85), s = sm.s.setAlpha(0); if (sm.v6) s.setScale(sm.base); else if (cfg.cutout) s.setScale((cfg.scale ?? 0.5) * (0.85 + Math.random() * 0.35));   // v0.22.5.1: each kind has its own size and no two are quite alike   // v0.22.5.1: cutouts are drawn at 2x
       this.tweens.add({ targets: s, alpha: 1, duration: 900 });
       this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, v6: sm.v6, face: sm.face, base: sm.v6 ? sm.base : undefined, hp: cfg.hp, hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, sea: true, calmUntil: 0, provoked: false });
+      this.applyAdapt(this.slimes[this.slimes.length - 1], sp);
       break;
     }
   }
@@ -1076,12 +1128,12 @@ export class WorldScene extends Phaser.Scene {
     if (w.ranged) this.shot(sl, w);
     if (hit.crit) this.float(sl.x, sl.y - 44, 'crit!', '#ffd36a');
     const k = w.knock || 14;
-    this.hitSrc = w.ranged ? 'ranged' : 'melee';
+    this.hitSrc = w.ranged ? 'ranged' : 'melee'; this.hitEl = G.hitElements(w);   // v0.36.3
     this.hurtSlime(sl, dmg, (sl.x - S.pos.x) / d * k, (sl.y - S.pos.y) / d * k);
     this.onHitBuffs(sl, dmg);
     this.weaponExtras(sl, w, dmg);
     if (w.fx) this.rangerFx(sl, w, dmg);
-    if (Math.random() < G.doubleChance() && sl.hp > 0) { this.float(sl.x + 10, sl.y - 40, 'twin', '#ffd36a'); this.hurtSlime(sl, Math.max(1, dmg - 1)); }    this.hitSrc = 'other';
+    if (Math.random() < G.doubleChance() && sl.hp > 0) { this.float(sl.x + 10, sl.y - 40, 'twin', '#ffd36a'); this.hurtSlime(sl, Math.max(1, dmg - 1)); }    this.hitSrc = 'other'; this.hitEl = null;
   }
   // v0.14.2 and v0.14.3: the Tide-Cleaver's water wave and the Earth-Shaker Gauntlets' shockwave
   weaponExtras(sl, w, dmg) {
@@ -1171,6 +1223,7 @@ export class WorldScene extends Phaser.Scene {
     if (sl.hp <= 0) return;
     if (sl.cfg.dboss) return bossHit(this, sl, dmg, src);
     const cfg = sl.cfg, S = G.S;
+    if (sl.ad) { dmg = this.adaptDamage(sl, dmg, src); if (dmg <= 0) return; }   // v0.36.3
     // v0.33 reef gimmicks that ignore raw stats: maxHit caps any single blow (heavy hitters gain nothing), thorns hooks a share of the blow back into you
     const exposed = this.time.now < (sl.exposedUntil || 0);   // Seismic Ping cracks the armor
     if (cfg.maxHit && !exposed && dmg > cfg.maxHit) { dmg = cfg.maxHit; this.float(sl.x, sl.y - 44, 'glances off', '#9fd8ee'); }
@@ -1194,12 +1247,12 @@ export class WorldScene extends Phaser.Scene {
       if (sl.sp?.respawnMin) sl.sp.coolUntil = G.nowMin() + sl.sp.respawnMin;
       if (this.sailing && cfg.sea && G.activeBoat().perk?.loot) { const g = Math.round(8 * G.activeBoat().perk.loot); S.gold += g; this.float(sl.x, sl.y - 50, `+${g} gold`, '#ffd36a'); }   // v0.22.3: loot grapples
       const k = S.stats.kills; k[sl.kind] = (k[sl.kind] || 0) + 1; if (cfg.like) k[cfg.like] = (k[cfg.like] || 0) + 1;   // orange slimes count as slimes too
-      G.addXp('melee', cfg.xp);
+      G.addXp('melee', sl.minion ? 0 : Math.round(cfg.xp * (sl.ad ? 1.5 : 1)));   // v0.36.3: adapted foes are worth half again, their summoned kin nothing
       if (cfg.drop && Math.random() < cfg.dropChance) { G.give(cfg.drop, 1); this.float(sl.x, sl.y - 40, '+1 Slime gel', '#a9e08f'); }
       if (cfg.guaranteed) {
         if (G.motherFalls()) { this.spawnDrop({ kind: 'weapon', tier: 'super', id: cfg.guaranteed.weapon }, sl.x, sl.y); toast('The Rot Mother falls. A super weapon!', 'good big'); lumen('The Rot Mother is down. Take what she left. The Gate road is calmer now, and Captain Voss will want to hear about it.', 9000); }
         else { const l2 = G.rollKillDrop(sl.kind); if (l2) this.spawnDrop(l2, sl.x, sl.y); toast('The Rot Mother falls again. She will return in time.', 'good'); }
-      } else { const loot = G.rollKillDrop(sl.kind); if (loot) this.spawnDrop(loot, sl.x, sl.y); }
+      } else if (!sl.minion) { const loot = G.rollKillDrop(sl.kind); if (loot) this.spawnDrop(loot, sl.x, sl.y); }
       G.checkDeeds();
     }
   }
@@ -1226,7 +1279,7 @@ export class WorldScene extends Phaser.Scene {
     const r = this.castSpell(id);
     if (!r.ok) toast(r.lines[0]);
   }
-  castSpell(id) { this.hitSrc = 'magic'; try { return this.castSpellInner(id); } finally { this.hitSrc = 'other'; } }
+  castSpell(id) { this.hitSrc = 'magic'; const el = G.spell(id)?.element; this.hitEl = el ? [el] : null; try { return this.castSpellInner(id); } finally { this.hitSrc = 'other'; this.hitEl = null; } }
   castSpellInner(id) {
     const r = tryCast(id);
     if (!r.ok) return r;

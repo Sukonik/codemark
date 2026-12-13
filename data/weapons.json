@@ -5582,6 +5582,436 @@
    "unique": true,
    "blurb": "A ring of pure power that spins out and comes back to your hand. One of a kind, and it blends light and dark.",
    "ranged": true
+  },
+  {
+   "id": "arcane_wand_water",
+   "name": "Tide Arcane Wand",
+   "family": "arcane_wand",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "water",
+   "rarity": "rare",
+   "color": "#3a9aff",
+   "fx": {
+    "slow": {
+     "secs": 2
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A slim wand that throws a bolt of its element. Its element is water.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_wand_earth",
+   "name": "Stone Arcane Wand",
+   "family": "arcane_wand",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "earth",
+   "rarity": "rare",
+   "color": "#b8884a",
+   "fx": {
+    "splash": {
+     "r": 44,
+     "pct": 0.4
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A slim wand that throws a bolt of its element. Its element is earth.",
+   "ranged": true
+  },
+  {
+   "id": "elemental_staff_water",
+   "name": "Tide Elemental Staff",
+   "family": "elemental_staff",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "water",
+   "rarity": "rare",
+   "color": "#3a9aff",
+   "fx": {
+    "slow": {
+     "secs": 2
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A tall staff with a bright head stone. Its element is water.",
+   "ranged": true
+  },
+  {
+   "id": "elemental_staff_earth",
+   "name": "Stone Elemental Staff",
+   "family": "elemental_staff",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "earth",
+   "rarity": "rare",
+   "color": "#b8884a",
+   "fx": {
+    "splash": {
+     "r": 44,
+     "pct": 0.4
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A tall staff with a bright head stone. Its element is earth.",
+   "ranged": true
+  },
+  {
+   "id": "spirit_orb_water",
+   "name": "Tide Spirit Orb",
+   "family": "spirit_orb",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "water",
+   "rarity": "rare",
+   "color": "#3a9aff",
+   "fx": {
+    "slow": {
+     "secs": 2
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A floating orb that follows your hand and hits what you point at. Its element is water.",
+   "ranged": true
+  },
+  {
+   "id": "spirit_orb_earth",
+   "name": "Stone Spirit Orb",
+   "family": "spirit_orb",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "earth",
+   "rarity": "rare",
+   "color": "#b8884a",
+   "fx": {
+    "splash": {
+     "r": 44,
+     "pct": 0.4
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A floating orb that follows your hand and hits what you point at. Its element is earth.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_tome_water",
+   "name": "Tide Arcane Tome",
+   "family": "arcane_tome",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "water",
+   "rarity": "rare",
+   "color": "#3a9aff",
+   "fx": {
+    "slow": {
+     "secs": 2
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A heavy book that casts straight off the page. Its element is water.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_tome_earth",
+   "name": "Stone Arcane Tome",
+   "family": "arcane_tome",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "earth",
+   "rarity": "rare",
+   "color": "#b8884a",
+   "fx": {
+    "splash": {
+     "r": 44,
+     "pct": 0.4
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A heavy book that casts straight off the page. Its element is earth.",
+   "ranged": true
+  },
+  {
+   "id": "rune_launcher_water",
+   "name": "Tide Rune Launcher",
+   "family": "rune_launcher",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "water",
+   "rarity": "epic",
+   "color": "#3a9aff",
+   "fx": {
+    "slow": {
+     "secs": 2
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A carved tube that fires a glowing rune. Its element is water.",
+   "ranged": true
+  },
+  {
+   "id": "rune_launcher_earth",
+   "name": "Stone Rune Launcher",
+   "family": "rune_launcher",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "earth",
+   "rarity": "epic",
+   "color": "#b8884a",
+   "fx": {
+    "splash": {
+     "r": 44,
+     "pct": 0.4
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A carved tube that fires a glowing rune. Its element is earth.",
+   "ranged": true
+  },
+  {
+   "id": "crystal_bow_water",
+   "name": "Tide Crystal Bow",
+   "family": "crystal_bow",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "water",
+   "rarity": "epic",
+   "color": "#3a9aff",
+   "fx": {
+    "slow": {
+     "secs": 2
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A bow of crystal that makes its own arrows out of light. Its element is water.",
+   "ranged": true
+  },
+  {
+   "id": "crystal_bow_earth",
+   "name": "Stone Crystal Bow",
+   "family": "crystal_bow",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "earth",
+   "rarity": "epic",
+   "color": "#b8884a",
+   "fx": {
+    "splash": {
+     "r": 44,
+     "pct": 0.4
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A bow of crystal that makes its own arrows out of light. Its element is earth.",
+   "ranged": true
+  },
+  {
+   "id": "mystic_gauntlet_water",
+   "name": "Tide Mystic Gauntlet",
+   "family": "mystic_gauntlet",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "water",
+   "rarity": "epic",
+   "color": "#3a9aff",
+   "fx": {
+    "slow": {
+     "secs": 2
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A glove that throws what you gather in your fist. Its element is water.",
+   "ranged": true
+  },
+  {
+   "id": "mystic_gauntlet_earth",
+   "name": "Stone Mystic Gauntlet",
+   "family": "mystic_gauntlet",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "earth",
+   "rarity": "epic",
+   "color": "#b8884a",
+   "fx": {
+    "splash": {
+     "r": 44,
+     "pct": 0.4
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A glove that throws what you gather in your fist. Its element is earth.",
+   "ranged": true
+  },
+  {
+   "id": "soul_lantern_water",
+   "name": "Tide Soul Lantern",
+   "family": "soul_lantern",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "water",
+   "rarity": "epic",
+   "color": "#3a9aff",
+   "fx": {
+    "slow": {
+     "secs": 2
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A lantern with a bright and restless light inside. Its element is water.",
+   "ranged": true
+  },
+  {
+   "id": "soul_lantern_earth",
+   "name": "Stone Soul Lantern",
+   "family": "soul_lantern",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "earth",
+   "rarity": "epic",
+   "color": "#b8884a",
+   "fx": {
+    "splash": {
+     "r": 44,
+     "pct": 0.4
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A lantern with a bright and restless light inside. Its element is earth.",
+   "ranged": true
+  },
+  {
+   "id": "spell_cannon_water",
+   "name": "Tide Spell Cannon",
+   "family": "spell_cannon",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "water",
+   "rarity": "epic",
+   "color": "#3a9aff",
+   "fx": {
+    "slow": {
+     "secs": 2
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A shoulder cannon that fires whole spells. Its element is water.",
+   "ranged": true
+  },
+  {
+   "id": "spell_cannon_earth",
+   "name": "Stone Spell Cannon",
+   "family": "spell_cannon",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "earth",
+   "rarity": "epic",
+   "color": "#b8884a",
+   "fx": {
+    "splash": {
+     "r": 44,
+     "pct": 0.4
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A shoulder cannon that fires whole spells. Its element is earth.",
+   "ranged": true
+  },
+  {
+   "id": "chakram_of_power_water",
+   "name": "Tide Chakram of Power",
+   "family": "chakram_of_power",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "water",
+   "rarity": "epic",
+   "color": "#3a9aff",
+   "fx": {
+    "slow": {
+     "secs": 2
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A ring of pure power that spins out and comes back to your hand. Its element is water.",
+   "ranged": true
+  },
+  {
+   "id": "chakram_of_power_earth",
+   "name": "Stone Chakram of Power",
+   "family": "chakram_of_power",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "earth",
+   "rarity": "epic",
+   "color": "#b8884a",
+   "fx": {
+    "splash": {
+     "r": 44,
+     "pct": 0.4
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A ring of pure power that spins out and comes back to your hand. Its element is earth.",
+   "ranged": true
   }
  ],
  "guilds": [

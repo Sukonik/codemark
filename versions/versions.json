@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.36.3",
+   "name": "Adaptations",
+   "date": "2026-12-12",
+   "commit": "0ac0055",
+   "summary": "30% of enemies now spawn adapted: seven mutations and eight elements, with a single matchup chart for every creature. Elemental foes resist plain weapons, and a few ignore them completely.",
+   "highlights": [
+    "30% of hostile spawns roll an Adaptation, once, when they spawn (never bosses or peaceful creatures)",
+    "Seven mutations: Armored, Shielded, Evasive, Regenerative, Fortified, Summoning, Reflective",
+    "Eight elements: Fire, Water, Ice, Lightning, Nature, Earth, Light, Dark, one chart for every creature",
+    "Elemental foes take a quarter damage from plain weapons; use a weapon or spell of their weakness for double",
+    "A few Exceptional foes have Absolute Physical Resistance: only elements hurt them",
+    "Four tiers: Adapted, Advanced (with element), Dual and Exceptional",
+    "Labels and color tints show what you are fighting, with weak, resisted and immune callouts",
+    "Adapted foes are worth 1.5 times the experience; summoned kin are worth none",
+    "New Water and Earth versions of every magic weapon, and element tags on the damage spells",
+    "Lumen explains the first adapted enemy you meet"
+   ],
+   "screenshots": [
+    "adapted-enemies-desktop.jpg",
+    "adapted-enemies-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.36.2",
    "name": "Kingdom 6: Shademere and Kawayan",
    "date": "2026-12-12",
