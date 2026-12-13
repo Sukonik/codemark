@@ -4118,6 +4118,1470 @@
    "pack": "ranged",
    "blurb": "A ring of pure power that spins out and comes back to your hand. A legendary one, tuned to dark.",
    "ranged": true
+  },
+  {
+   "id": "stormcall_kunai",
+   "name": "Stormcall Kunai",
+   "family": "kunai",
+   "tier": "epic",
+   "mult": 1.6,
+   "rarity": "epic",
+   "color": "#8ac8ff",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 80,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "Balanced throwing blades. A one of a kind make.",
+   "ranged": true
+  },
+  {
+   "id": "nightfang_kunai",
+   "name": "Nightfang Kunai",
+   "family": "kunai",
+   "tier": "super",
+   "mult": 2.2,
+   "rarity": "legendary",
+   "color": "#5a4a8a",
+   "fx": {
+    "chain": {
+     "n": 2,
+     "r": 90,
+     "pct": 0.7
+    },
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "Balanced throwing blades. Only a few were ever made.",
+   "ranged": true
+  },
+  {
+   "id": "emberthorn_darts",
+   "name": "Emberthorn Darts",
+   "family": "darts",
+   "tier": "epic",
+   "mult": 1.7,
+   "rarity": "epic",
+   "color": "#d8703a",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    },
+    "poison": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "Quick little darts. A one of a kind make.",
+   "ranged": true
+  },
+  {
+   "id": "hornet_swarm_darts",
+   "name": "Hornet Swarm Darts",
+   "family": "darts",
+   "tier": "super",
+   "mult": 2.2,
+   "rarity": "legendary",
+   "color": "#e8c030",
+   "fx": {
+    "multishot": {
+     "n": 3,
+     "pct": 0.5
+    },
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "Quick little darts. Only a few were ever made.",
+   "ranged": true
+  },
+  {
+   "id": "mangrove_blowgun",
+   "name": "Mangrove Blowgun",
+   "family": "blowgun",
+   "tier": "epic",
+   "mult": 1.7,
+   "rarity": "epic",
+   "color": "#5a8a4a",
+   "fx": {
+    "poison": {
+     "ticks": 5,
+     "dmg": 1
+    },
+    "slow": {
+     "secs": 2
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A hollow reed and a poisoned dart. A one of a kind make.",
+   "ranged": true
+  },
+  {
+   "id": "widowmaker_blowgun",
+   "name": "Widowmaker Blowgun",
+   "family": "blowgun",
+   "tier": "super",
+   "mult": 2.3,
+   "rarity": "legendary",
+   "color": "#3a3a3a",
+   "fx": {
+    "poison": {
+     "ticks": 6,
+     "dmg": 2
+    },
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A hollow reed and a poisoned dart. Only a few were ever made.",
+   "ranged": true
+  },
+  {
+   "id": "moonlit_stars",
+   "name": "Moonlit Stars",
+   "family": "ninja_stars",
+   "tier": "epic",
+   "mult": 1.6,
+   "rarity": "epic",
+   "color": "#c8d8f0",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 80,
+     "pct": 0.6
+    },
+    "slow": {
+     "secs": 2
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "Spinning stars that skip to a second foe. A one of a kind make.",
+   "ranged": true
+  },
+  {
+   "id": "eclipse_stars",
+   "name": "Eclipse Stars",
+   "family": "ninja_stars",
+   "tier": "super",
+   "mult": 2.2,
+   "rarity": "legendary",
+   "color": "#2a2a4a",
+   "fx": {
+    "chain": {
+     "n": 3,
+     "r": 100,
+     "pct": 0.7
+    },
+    "pierce": {
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "Spinning stars that skip to a second foe. Only a few were ever made.",
+   "ranged": true
+  },
+  {
+   "id": "kapok_boomerang",
+   "name": "Kapok Boomerang",
+   "family": "boomerang",
+   "tier": "epic",
+   "mult": 1.6,
+   "rarity": "epic",
+   "color": "#e8d8a8",
+   "fx": {
+    "return": {
+     "pct": 0.6
+    },
+    "slow": {
+     "secs": 2
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "Out and back, and it hits twice. A one of a kind make.",
+   "ranged": true
+  },
+  {
+   "id": "stormwing_boomerang",
+   "name": "Stormwing Boomerang",
+   "family": "boomerang",
+   "tier": "super",
+   "mult": 2.2,
+   "rarity": "legendary",
+   "color": "#7ab8e8",
+   "fx": {
+    "return": {
+     "pct": 0.8
+    },
+    "chain": {
+     "n": 2,
+     "r": 90,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "Out and back, and it hits twice. Only a few were ever made.",
+   "ranged": true
+  },
+  {
+   "id": "rampart_crossbow",
+   "name": "Rampart Crossbow",
+   "family": "crossbow",
+   "tier": "epic",
+   "mult": 1.7,
+   "rarity": "epic",
+   "color": "#8a8a8a",
+   "fx": {
+    "pierce": {
+     "pct": 0.7
+    },
+    "slow": {
+     "secs": 2
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A steady bolt for the nearest foe. A one of a kind make.",
+   "ranged": true
+  },
+  {
+   "id": "kingsbane_crossbow",
+   "name": "Kingsbane Crossbow",
+   "family": "crossbow",
+   "tier": "super",
+   "mult": 2.3,
+   "rarity": "legendary",
+   "color": "#c8a838",
+   "fx": {
+    "pierce": {
+     "pct": 0.9
+    },
+    "splash": {
+     "r": 56,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A steady bolt for the nearest foe. Only a few were ever made.",
+   "ranged": true
+  },
+  {
+   "id": "hawkeye_longbow",
+   "name": "Hawkeye Longbow",
+   "family": "longbow",
+   "tier": "epic",
+   "mult": 1.7,
+   "rarity": "epic",
+   "color": "#c89858",
+   "fx": {
+    "pierce": {
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "Tall, patient and long reaching. A one of a kind make.",
+   "ranged": true
+  },
+  {
+   "id": "dawnpiercer_longbow",
+   "name": "Dawnpiercer Longbow",
+   "family": "longbow",
+   "tier": "super",
+   "mult": 2.3,
+   "rarity": "legendary",
+   "color": "#ffd870",
+   "fx": {
+    "multishot": {
+     "n": 3,
+     "pct": 0.6
+    },
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "Tall, patient and long reaching. Only a few were ever made.",
+   "ranged": true
+  },
+  {
+   "id": "gale_repeater",
+   "name": "Gale Repeater",
+   "family": "repeating_crossbow",
+   "tier": "epic",
+   "mult": 1.6,
+   "rarity": "epic",
+   "color": "#a8c8a8",
+   "fx": {
+    "multishot": {
+     "n": 3,
+     "pct": 0.4
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A crank and a magazine of bolts. A one of a kind make.",
+   "ranged": true
+  },
+  {
+   "id": "hailstorm_repeater",
+   "name": "Hailstorm Repeater",
+   "family": "repeating_crossbow",
+   "tier": "super",
+   "mult": 2.2,
+   "rarity": "legendary",
+   "color": "#a8d8f0",
+   "fx": {
+    "multishot": {
+     "n": 4,
+     "pct": 0.5
+    },
+    "slow": {
+     "secs": 2
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A crank and a magazine of bolts. Only a few were ever made.",
+   "ranged": true
+  },
+  {
+   "id": "tidebreaker_harpoon",
+   "name": "Tidebreaker Harpoon",
+   "family": "harpoon_launcher",
+   "tier": "epic",
+   "mult": 1.7,
+   "rarity": "epic",
+   "color": "#4a8ab0",
+   "fx": {
+    "pierce": {
+     "pct": 0.8
+    },
+    "slow": {
+     "secs": 2
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A spring gun for big harpoons. A one of a kind make.",
+   "ranged": true
+  },
+  {
+   "id": "kraken_scourge",
+   "name": "Kraken Scourge",
+   "family": "harpoon_launcher",
+   "tier": "super",
+   "mult": 2.3,
+   "rarity": "legendary",
+   "color": "#3a6a5a",
+   "fx": {
+    "pierce": {
+     "pct": 0.9
+    },
+    "poison": {
+     "ticks": 5,
+     "dmg": 2
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A spring gun for big harpoons. Only a few were ever made.",
+   "ranged": true
+  },
+  {
+   "id": "duelists_pistol",
+   "name": "Duelist's Pistol",
+   "family": "pistol",
+   "tier": "epic",
+   "mult": 1.6,
+   "rarity": "epic",
+   "color": "#a89878",
+   "fx": {
+    "pierce": {
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A pistol shot at the nearest foe. A one of a kind make.",
+   "ranged": true
+  },
+  {
+   "id": "ember_sovereign_pistol",
+   "name": "Ember Sovereign",
+   "family": "pistol",
+   "tier": "super",
+   "mult": 2.2,
+   "rarity": "legendary",
+   "color": "#e86a2a",
+   "fx": {
+    "burn": {
+     "ticks": 4,
+     "dmg": 2
+    },
+    "pierce": {
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A pistol shot at the nearest foe. Only a few were ever made.",
+   "ranged": true
+  },
+  {
+   "id": "grenadier_musket",
+   "name": "Grenadier Musket",
+   "family": "musket",
+   "tier": "epic",
+   "mult": 1.7,
+   "rarity": "epic",
+   "color": "#9a7a4a",
+   "fx": {
+    "splash": {
+     "r": 50,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "Slow, loud and long ranged. A one of a kind make.",
+   "ranged": true
+  },
+  {
+   "id": "thunderline_musket",
+   "name": "Thunderline Musket",
+   "family": "musket",
+   "tier": "super",
+   "mult": 2.3,
+   "rarity": "legendary",
+   "color": "#6a8ae8",
+   "fx": {
+    "chain": {
+     "n": 2,
+     "r": 100,
+     "pct": 0.7
+    },
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "Slow, loud and long ranged. Only a few were ever made.",
+   "ranged": true
+  },
+  {
+   "id": "bulwark_hand_cannon",
+   "name": "Bulwark Hand Cannon",
+   "family": "hand_cannon",
+   "tier": "epic",
+   "mult": 1.6,
+   "rarity": "epic",
+   "color": "#6a6a7a",
+   "fx": {
+    "splash": {
+     "r": 60,
+     "pct": 0.5
+    },
+    "slow": {
+     "secs": 2
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A small cannon you carry. A one of a kind make.",
+   "ranged": true
+  },
+  {
+   "id": "worldsplitter",
+   "name": "Worldsplitter",
+   "family": "hand_cannon",
+   "tier": "super",
+   "mult": 2.3,
+   "rarity": "legendary",
+   "color": "#e84a3a",
+   "fx": {
+    "splash": {
+     "r": 76,
+     "pct": 0.7
+    },
+    "burn": {
+     "ticks": 4,
+     "dmg": 2
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A small cannon you carry. Only a few were ever made.",
+   "ranged": true
+  },
+  {
+   "id": "old_forge_abus",
+   "name": "Old Forge Abus",
+   "family": "abus_gun",
+   "tier": "epic",
+   "mult": 1.6,
+   "rarity": "epic",
+   "color": "#8a5a3a",
+   "fx": {
+    "pierce": {
+     "pct": 0.8
+    },
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A very long gun from a very old workshop. A one of a kind make.",
+   "ranged": true
+  },
+  {
+   "id": "abus_requiem",
+   "name": "Abus Requiem",
+   "family": "abus_gun",
+   "tier": "super",
+   "mult": 2.3,
+   "rarity": "legendary",
+   "color": "#5a3a8a",
+   "fx": {
+    "pierce": {
+     "pct": 0.95
+    },
+    "splash": {
+     "r": 64,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A very long gun from a very old workshop. Only a few were ever made.",
+   "ranged": true
+  },
+  {
+   "id": "frostburst_humbara",
+   "name": "Frostburst Humbara",
+   "family": "humbara",
+   "tier": "epic",
+   "mult": 1.7,
+   "rarity": "epic",
+   "color": "#9fd8ff",
+   "fx": {
+    "splash": {
+     "r": 60,
+     "pct": 0.6
+    },
+    "slow": {
+     "secs": 3
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A lobbed grenade. A one of a kind make.",
+   "ranged": true
+  },
+  {
+   "id": "cataclysm_humbara",
+   "name": "Cataclysm Humbara",
+   "family": "humbara",
+   "tier": "super",
+   "mult": 2.3,
+   "rarity": "legendary",
+   "color": "#e8502a",
+   "fx": {
+    "splash": {
+     "r": 80,
+     "pct": 0.8
+    },
+    "burn": {
+     "ticks": 4,
+     "dmg": 2
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A lobbed grenade. Only a few were ever made.",
+   "ranged": true
+  },
+  {
+   "id": "hearthfire_pot",
+   "name": "Hearthfire Pot",
+   "family": "fire_pot",
+   "tier": "epic",
+   "mult": 1.6,
+   "rarity": "epic",
+   "color": "#e8803a",
+   "fx": {
+    "burn": {
+     "ticks": 5,
+     "dmg": 1
+    },
+    "splash": {
+     "r": 50,
+     "pct": 0.4
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A clay pot of lamp oil. A one of a kind make.",
+   "ranged": true
+  },
+  {
+   "id": "phoenix_pot",
+   "name": "Phoenix Pot",
+   "family": "fire_pot",
+   "tier": "super",
+   "mult": 2.3,
+   "rarity": "legendary",
+   "color": "#ffb03a",
+   "fx": {
+    "burn": {
+     "ticks": 6,
+     "dmg": 2
+    },
+    "splash": {
+     "r": 70,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A clay pot of lamp oil. Only a few were ever made.",
+   "ranged": true
+  },
+  {
+   "id": "stinging_smoke_bomb",
+   "name": "Stinging Smoke Bomb",
+   "family": "smoke_bomb",
+   "tier": "epic",
+   "mult": 1.8,
+   "rarity": "epic",
+   "color": "#9aa86a",
+   "fx": {
+    "slow": {
+     "secs": 3
+    },
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A puff of thick smoke. A one of a kind make.",
+   "ranged": true
+  },
+  {
+   "id": "nightveil_bomb",
+   "name": "Nightveil Bomb",
+   "family": "smoke_bomb",
+   "tier": "super",
+   "mult": 2.4,
+   "rarity": "legendary",
+   "color": "#4a4a6a",
+   "fx": {
+    "slow": {
+     "secs": 5
+    },
+    "splash": {
+     "r": 72,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A puff of thick smoke. Only a few were ever made.",
+   "ranged": true
+  },
+  {
+   "id": "lotus_chakram",
+   "name": "Lotus Chakram",
+   "family": "returning_chakram",
+   "tier": "epic",
+   "mult": 1.7,
+   "rarity": "epic",
+   "color": "#e8a8c8",
+   "fx": {
+    "return": {
+     "pct": 0.7
+    },
+    "poison": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A bladed ring that flies out and spins back to you. A one of a kind make.",
+   "ranged": true
+  },
+  {
+   "id": "solstice_chakram",
+   "name": "Solstice Chakram",
+   "family": "returning_chakram",
+   "tier": "super",
+   "mult": 2.3,
+   "rarity": "legendary",
+   "color": "#ffe08a",
+   "fx": {
+    "return": {
+     "pct": 0.9
+    },
+    "burn": {
+     "ticks": 4,
+     "dmg": 2
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A bladed ring that flies out and spins back to you. Only a few were ever made.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_wand_ice_fire",
+   "name": "Steamveil Arcane Wand",
+   "family": "arcane_wand",
+   "tier": "epic",
+   "mult": 1.6,
+   "blend": [
+    "ice",
+    "fire"
+   ],
+   "rarity": "epic",
+   "color": "#c8e0f0",
+   "fx": {
+    "slow": {
+     "secs": 3
+    },
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A slim wand that throws a bolt of its element. It blends ice and fire.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_wand_unique",
+   "name": "Worldtree Heartwand",
+   "family": "arcane_wand",
+   "tier": "super",
+   "mult": 2.2,
+   "blend": [
+    "ice",
+    "fire"
+   ],
+   "rarity": "legendary",
+   "color": "#c8e0f0",
+   "fx": {
+    "slow": {
+     "secs": 3
+    },
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    },
+    "splash": {
+     "r": 60,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A slim wand that throws a bolt of its element. One of a kind, and it blends ice and fire.",
+   "ranged": true
+  },
+  {
+   "id": "elemental_staff_lightning_ice",
+   "name": "Stormfrost Elemental Staff",
+   "family": "elemental_staff",
+   "tier": "epic",
+   "mult": 1.6,
+   "blend": [
+    "lightning",
+    "ice"
+   ],
+   "rarity": "epic",
+   "color": "#a8d8ff",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    },
+    "slow": {
+     "secs": 3
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A tall staff with a bright head stone. It blends lightning and ice.",
+   "ranged": true
+  },
+  {
+   "id": "elemental_staff_unique",
+   "name": "Crown of the Storm Choir",
+   "family": "elemental_staff",
+   "tier": "super",
+   "mult": 2.2,
+   "blend": [
+    "lightning",
+    "ice"
+   ],
+   "rarity": "legendary",
+   "color": "#a8d8ff",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    },
+    "slow": {
+     "secs": 3
+    },
+    "splash": {
+     "r": 60,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A tall staff with a bright head stone. One of a kind, and it blends lightning and ice.",
+   "ranged": true
+  },
+  {
+   "id": "spirit_orb_fire_lightning",
+   "name": "Sunforge Spirit Orb",
+   "family": "spirit_orb",
+   "tier": "epic",
+   "mult": 1.6,
+   "blend": [
+    "fire",
+    "lightning"
+   ],
+   "rarity": "epic",
+   "color": "#ffb050",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    },
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A floating orb that follows your hand and hits what you point at. It blends fire and lightning.",
+   "ranged": true
+  },
+  {
+   "id": "spirit_orb_unique",
+   "name": "Orb of the Tidal Moon",
+   "family": "spirit_orb",
+   "tier": "super",
+   "mult": 2.2,
+   "blend": [
+    "fire",
+    "lightning"
+   ],
+   "rarity": "legendary",
+   "color": "#ffb050",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    },
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    },
+    "splash": {
+     "r": 60,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A floating orb that follows your hand and hits what you point at. One of a kind, and it blends fire and lightning.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_tome_nature_light",
+   "name": "Dawnbloom Arcane Tome",
+   "family": "arcane_tome",
+   "tier": "epic",
+   "mult": 1.6,
+   "blend": [
+    "nature",
+    "light"
+   ],
+   "rarity": "epic",
+   "color": "#b8f0a0",
+   "fx": {
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    },
+    "splash": {
+     "r": 50,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A heavy book that casts straight off the page. It blends nature and light.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_tome_unique",
+   "name": "Tome of Seven Seasons",
+   "family": "arcane_tome",
+   "tier": "super",
+   "mult": 2.2,
+   "blend": [
+    "nature",
+    "light"
+   ],
+   "rarity": "legendary",
+   "color": "#b8f0a0",
+   "fx": {
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    },
+    "splash": {
+     "r": 50,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A heavy book that casts straight off the page. One of a kind, and it blends nature and light.",
+   "ranged": true
+  },
+  {
+   "id": "rune_launcher_dark_ice",
+   "name": "Gravewind Rune Launcher",
+   "family": "rune_launcher",
+   "tier": "epic",
+   "mult": 1.6,
+   "blend": [
+    "dark",
+    "ice"
+   ],
+   "rarity": "epic",
+   "color": "#7a8ac8",
+   "fx": {
+    "pierce": {
+     "pct": 0.7
+    },
+    "slow": {
+     "secs": 3
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A carved tube that fires a glowing rune. It blends dark and ice.",
+   "ranged": true
+  },
+  {
+   "id": "rune_launcher_unique",
+   "name": "Rune of the Broken Sky",
+   "family": "rune_launcher",
+   "tier": "super",
+   "mult": 2.2,
+   "blend": [
+    "dark",
+    "ice"
+   ],
+   "rarity": "legendary",
+   "color": "#7a8ac8",
+   "fx": {
+    "pierce": {
+     "pct": 0.7
+    },
+    "slow": {
+     "secs": 3
+    },
+    "splash": {
+     "r": 60,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A carved tube that fires a glowing rune. One of a kind, and it blends dark and ice.",
+   "ranged": true
+  },
+  {
+   "id": "crystal_bow_fire_dark",
+   "name": "Cindershade Crystal Bow",
+   "family": "crystal_bow",
+   "tier": "epic",
+   "mult": 1.6,
+   "blend": [
+    "fire",
+    "dark"
+   ],
+   "rarity": "epic",
+   "color": "#c8502a",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    },
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A bow of crystal that makes its own arrows out of light. It blends fire and dark.",
+   "ranged": true
+  },
+  {
+   "id": "crystal_bow_unique",
+   "name": "Starfall Bow",
+   "family": "crystal_bow",
+   "tier": "super",
+   "mult": 2.2,
+   "blend": [
+    "fire",
+    "dark"
+   ],
+   "rarity": "legendary",
+   "color": "#c8502a",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    },
+    "pierce": {
+     "pct": 0.7
+    },
+    "splash": {
+     "r": 60,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A bow of crystal that makes its own arrows out of light. One of a kind, and it blends fire and dark.",
+   "ranged": true
+  },
+  {
+   "id": "mystic_gauntlet_light_lightning",
+   "name": "Halo-Spark Mystic Gauntlet",
+   "family": "mystic_gauntlet",
+   "tier": "epic",
+   "mult": 1.6,
+   "blend": [
+    "light",
+    "lightning"
+   ],
+   "rarity": "epic",
+   "color": "#fff0a0",
+   "fx": {
+    "splash": {
+     "r": 50,
+     "pct": 0.5
+    },
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A glove that throws what you gather in your fist. It blends light and lightning.",
+   "ranged": true
+  },
+  {
+   "id": "mystic_gauntlet_unique",
+   "name": "Gauntlet of the Quiet Sun",
+   "family": "mystic_gauntlet",
+   "tier": "super",
+   "mult": 2.2,
+   "blend": [
+    "light",
+    "lightning"
+   ],
+   "rarity": "legendary",
+   "color": "#fff0a0",
+   "fx": {
+    "splash": {
+     "r": 50,
+     "pct": 0.5
+    },
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A glove that throws what you gather in your fist. One of a kind, and it blends light and lightning.",
+   "ranged": true
+  },
+  {
+   "id": "soul_lantern_nature_dark",
+   "name": "Rotroot Soul Lantern",
+   "family": "soul_lantern",
+   "tier": "epic",
+   "mult": 1.6,
+   "blend": [
+    "nature",
+    "dark"
+   ],
+   "rarity": "epic",
+   "color": "#6a8a4a",
+   "fx": {
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    },
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A lantern with a bright and restless light inside. It blends nature and dark.",
+   "ranged": true
+  },
+  {
+   "id": "soul_lantern_unique",
+   "name": "Lantern of the Drowned Stars",
+   "family": "soul_lantern",
+   "tier": "super",
+   "mult": 2.2,
+   "blend": [
+    "nature",
+    "dark"
+   ],
+   "rarity": "legendary",
+   "color": "#6a8a4a",
+   "fx": {
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    },
+    "pierce": {
+     "pct": 0.7
+    },
+    "splash": {
+     "r": 60,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A lantern with a bright and restless light inside. One of a kind, and it blends nature and dark.",
+   "ranged": true
+  },
+  {
+   "id": "spell_cannon_fire_nature",
+   "name": "Wildfire Spell Cannon",
+   "family": "spell_cannon",
+   "tier": "epic",
+   "mult": 1.6,
+   "blend": [
+    "fire",
+    "nature"
+   ],
+   "rarity": "epic",
+   "color": "#e8702a",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    },
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A shoulder cannon that fires whole spells. It blends fire and nature.",
+   "ranged": true
+  },
+  {
+   "id": "spell_cannon_unique",
+   "name": "Cannon of Falling Heavens",
+   "family": "spell_cannon",
+   "tier": "super",
+   "mult": 2.2,
+   "blend": [
+    "fire",
+    "nature"
+   ],
+   "rarity": "legendary",
+   "color": "#e8702a",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    },
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    },
+    "splash": {
+     "r": 60,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A shoulder cannon that fires whole spells. One of a kind, and it blends fire and nature.",
+   "ranged": true
+  },
+  {
+   "id": "chakram_of_power_light_dark",
+   "name": "Eclipse Chakram of Power",
+   "family": "chakram_of_power",
+   "tier": "epic",
+   "mult": 1.6,
+   "blend": [
+    "light",
+    "dark"
+   ],
+   "rarity": "epic",
+   "color": "#b8a0f0",
+   "fx": {
+    "splash": {
+     "r": 50,
+     "pct": 0.5
+    },
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A ring of pure power that spins out and comes back to your hand. It blends light and dark.",
+   "ranged": true
+  },
+  {
+   "id": "chakram_of_power_unique",
+   "name": "Chakram of the Ninth Hour",
+   "family": "chakram_of_power",
+   "tier": "super",
+   "mult": 2.2,
+   "blend": [
+    "light",
+    "dark"
+   ],
+   "rarity": "legendary",
+   "color": "#b8a0f0",
+   "fx": {
+    "splash": {
+     "r": 50,
+     "pct": 0.5
+    },
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "unique": true,
+   "blurb": "A ring of pure power that spins out and comes back to your hand. One of a kind, and it blends light and dark.",
+   "ranged": true
   }
  ],
  "guilds": [

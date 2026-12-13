@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.36.1",
+   "name": "Unique Ranged Variants",
+   "date": "2026-12-12",
+   "commit": "pending",
+   "summary": "Every one of the 27 ranged weapon families now has its own unique Epic and Super version, 54 in all. Magic ones blend two elements.",
+   "highlights": [
+    "54 unique variants: one Epic and one Super for each of the 27 families",
+    "Physical uniques have their own names, colors and mixes of effects (Nightfang Kunai, Worldsplitter, Phoenix Pot, Kingsbane Crossbow)",
+    "Magic uniques blend two elements, like the Steamveil Wand (ice and fire), and each Super has its own name",
+    "The Weapons menu shows a Blend line for them",
+    "Power climbs with the variant: base, then Epic, then Super",
+    "Still no ammo or limits on any of them"
+   ],
+   "screenshots": [
+    "unique-variants-desktop.jpg",
+    "unique-variants-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.36",
    "name": "Ranged Weapons Pack",
    "date": "2026-12-12",

@@ -848,7 +848,8 @@ export function equippedWeapon() {
 export const weaponFx = w => w?.fx || null;
 export function fxLines(w) {
   const info = D.weapons?.fxInfo || {};
-  const el = w?.element ? [`Element: ${w.element[0].toUpperCase() + w.element.slice(1)}`] : [];   // v0.36: a magic weapon carries one element
+  const cap = e => e[0].toUpperCase() + e.slice(1);
+  const el = w?.element ? [`Element: ${cap(w.element)}`] : w?.blend ? [`Blend: ${w.blend.map(cap).join(' + ')}`] : [];   // v0.36.1: a unique magic weapon can blend two elements   // v0.36: a magic weapon carries one element
   return [...el, ...Object.entries(w?.fx || {}).map(([k, p]) => { const i = info[k]; if (!i) return ''; const q = { ...p, pct: Math.round((p.pct ?? 1) * 100) };
     return `${i.name}: ${i.text.replace(/\{(\w+)\}/g, (_, n) => q[n] ?? '')}`; }).filter(Boolean)];
 }
