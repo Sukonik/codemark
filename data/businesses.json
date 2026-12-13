@@ -4609,6 +4609,57 @@
    "buys": [],
    "sells": [],
    "boatyard": true
+  },
+  "cs_vent_spring": {
+   "keeper": "Dewa Bakti (DRAFT)",
+   "proposed": true,
+   "greeting": "Rinse first, then in you go. The vent runs warm all day. It sighs twice an hour. That is just the reef breathing.",
+   "buys": [
+    "kopi_tubruk",
+    "rice"
+   ],
+   "sells": [
+    {
+     "id": "vs_kopi",
+     "name": "Kopi tubruk",
+     "price": 5,
+     "give": {
+      "kopi_tubruk": 1
+     }
+    },
+    {
+     "id": "vs_coconut",
+     "name": "Cool coconut",
+     "price": 4,
+     "give": {
+      "coconut": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A warm coral ledge",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "bath",
+     "name": "The golden vent pool",
+     "kind": "bath",
+     "fee": 6,
+     "blurb": "A long soak in warm vent water. Restores your mana."
+    },
+    {
+     "id": "night",
+     "name": "A hammock above the pool",
+     "kind": "night",
+     "fee": 8,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
   }
  },
  "investments": [

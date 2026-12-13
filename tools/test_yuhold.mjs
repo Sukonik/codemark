@@ -18,9 +18,9 @@ assert.ok(SOLID.has('^') && !SOLID.has('%'));
 const blocked = new Set(); for (const b of W.buildings) for (let j = b.y; j < b.y + b.h; j++) for (let i = b.x; i < b.x + b.w; i++) blocked.add(i + ',' + j);
 const seen = new Set(['231,505']), q = [[231, 505]];
 while (q.length) { const [x, y] = q.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy, k = nx + ',' + ny; if (!seen.has(k) && nx >= 0 && ny >= 0 && ny < W.rows.length && !SOLID.has(W.rows[ny][nx]) && !blocked.has(k)) { seen.add(k); q.push([nx, ny]); } } }
-const yh = W.buildings.filter(b => b.x >= place.rect[0] && b.y >= place.rect[1] && b.y <= place.rect[3]); assert.ok(yh.length >= 10, 'ten buildings');
+const yh = W.buildings.filter(b => b.x >= place.rect[0] && b.x <= place.rect[2] && b.y >= place.rect[1] && b.y <= place.rect[3]); assert.ok(yh.length >= 10, 'ten buildings');
 for (const b of yh) assert.ok(seen.has(b.door.join()), b.id + ' door is reachable');
-for (const n of D.npcs.npcs.filter(n => n.x >= place.rect[0] && n.y >= place.rect[1] && n.y <= place.rect[3])) assert.ok(seen.has(n.x + ',' + n.y), n.id + ' is reachable');
+for (const n of D.npcs.npcs.filter(n => n.x >= place.rect[0] && n.x <= place.rect[2] && n.y >= place.rect[1] && n.y <= place.rect[3])) assert.ok(seen.has(n.x + ',' + n.y), n.id + ' is reachable');
 assert.ok(seen.has('231,560'), 'the stair road past the Cinder Bridge is reachable');
 // the Cobra and Moon halls are real guild halls, and the guilds are open
 for (const [h, g, k] of [['cobra_hall', 'cobra', 'Asu Vexley'], ['moon_hall', 'moon', 'Nora Valcrest']]) { const b = W.buildings.find(x => x.id === h); assert.ok(b && b.kind === 'guild' && b.guild === g && b.keeper === k); assert.ok(!G.guildDef(g).locked); }

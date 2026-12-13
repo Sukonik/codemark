@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.33.5",
+   "name": "Vent Spring and Coral Sand Garden",
+   "date": "2026-12-12",
+   "commit": "0cd0a30",
+   "summary": "Coral Square gets a vent-fed hot spring with rest, bath and night rooms, and a raked coral sand garden beside it.",
+   "highlights": [
+    "The Vent Spring: a hot spring with a rest ledge, a mana-restoring bath and a night hammock",
+    "The Coral Sand Garden: raked white coral sand around seven stones",
+    "Both sit on the main road at the north end of Coral Square",
+    "Dewa Bakti keeps the spring, Wulan Karang tends the garden"
+   ],
+   "screenshots": [
+    "vent-spring-and-sand-garden.jpg",
+    "vent-spring-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.35.3",
    "name": "Map Plan for Kingdoms 6 to 8",
    "date": "2026-12-12",

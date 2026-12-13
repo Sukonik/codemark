@@ -1,6 +1,6 @@
 // Which build this is. tools/snapshot_version.py rewrites this file inside
 // each archived copy in versions/<v>/ (ARCHIVE = true, VERSIONS_URL = '../').
-export const VERSION = 'v0.35.3';
-export const VERSION_NAME = 'Map Plan for Kingdoms 6 to 8';
+export const VERSION = 'v0.33.5';
+export const VERSION_NAME = 'Vent Spring and Coral Sand Garden';
 export const ARCHIVE = false;
 export const VERSIONS_URL = 'versions/';
