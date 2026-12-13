@@ -1,6 +1,7 @@
 // Urulok's visual effects (v0.36.13). Pure presentation: sparks, scale glints, smoke, flames, fireballs and magma tiles.
 // Attacks start at the right part of his body (mouth, eye, wings); numbers live in data/bosses.json (urulok.fx).
 import * as G from './state.js';
+import { calm } from './calm.js';
 
 const ADD = () => Phaser.BlendModes.ADD;
 const T = 32, MZ = 2;   // magma tiles are 2x2 floor tiles so they read at fight zoom
@@ -29,7 +30,7 @@ export function bodyPoints(sl, def, kx, ky, pose) {
 function live(sc) { return (sc.fxN = sc.fxN || 0); }
 // one short-lived particle; capped so a long fight never piles up objects
 export function puff(sc, x, y, o) {
-  if (live(sc) > 170) return null;
+  if (live(sc) > (calm() ? 70 : 170)) return null;
   sc.fxN++;
   const c = sc.add.circle(x, y, o.r || 4, o.col || 0xff8a2a, o.a == null ? 0.8 : o.a).setDepth(o.depth || 7002);
   if (o.add !== false) c.setBlendMode(ADD());
@@ -40,7 +41,7 @@ export function puff(sc, x, y, o) {
 // ---- always on: rising embers, scale glints on the chest, smoke from the nostrils ----
 export function ambient(sc, sl, def, st, time, dt, ph) {
   const fx = def.fx || {}, pt = sl.pt, rage = st.enraged ? 1.8 : 1, quiet = ph === 'stunned' ? 0.3 : 1;
-  if (!pt) return;
+  if (!pt || calm()) return;   // v0.36.21: calm motion skips the always-on embers, glints and nostril smoke
   // embers drift up off his back and wings
   if (Math.random() < dt * (fx.emberRate || 7) * rage * quiet) {
     const w = pt.wings.length ? pt.wings[Math.floor(Math.random() * pt.wings.length)] : pt.chest, ex = w[0] + (Math.random() - 0.5) * 120, ey = w[1] + Math.random() * 60;
@@ -182,6 +183,7 @@ export function clearFx(sc) {
 
 // victory: a fountain of gold coins and glints over where he fell
 export function victoryBurst(sc, x, y, n) {
+  if (calm()) n = Math.ceil(n / 3);
   for (let i = 0; i < n; i++) sc.time.delayedCall(i * 40, () => {
     const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.6, v = 90 + Math.random() * 170;
     puff(sc, x + (Math.random() - 0.5) * 80, y, { r: 3 + Math.random() * 3, col: Math.random() < 0.3 ? 0xfff3c0 : 0xffc83a, a: 1, vx: Math.cos(a) * v * 0.6, vy: Math.sin(a) * v + 90, ms: 1300 + Math.random() * 600, grow: 0.9, ease: 'Quad.easeOut' });
