@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.36.13",
+   "name": "Urulok Alive",
+   "date": "2026-12-13",
+   "commit": "121b5a5",
+   "summary": "Urulok moves and burns: glinting chest scales, drifting embers, nostril smoke, fireballs spat from his mouth that land as bonfires, a fire-breath jet, wing gusts, an eye beam, a dive with a shadow, and random magma tiles. The black-smoke overlay now actually shows.",
+   "highlights": [
+    "Chest scales glint, embers drift off the wings, smoke curls from the nostrils",
+    "Napalm is spat from the mouth and lands as small bonfires",
+    "Fire breath is a jet from the mouth; gaze is a beam from the eye; gusts leave from each wing",
+    "Dive: he lifts off, a shadow grows where he lands, dust on impact",
+    "Random magma tiles crack, erupt and linger; faster when he is enraged",
+    "Fixed: the black-smoke overlay never appeared before",
+    "No save changes"
+   ],
+   "screenshots": [
+    "urulok-animation-sheet.jpg",
+    "urulok-02-napalm.jpg",
+    "urulok-08-fire-breath.jpg",
+    "urulok-09-smoke.jpg"
+   ]
+  },
+  {
    "version": "v0.36.12",
    "name": "Urulok in Nate's Art",
    "date": "2026-12-13",

@@ -4,6 +4,7 @@ import * as G from './state.js';
 import { UI, toast, dialog, lumen, refreshHud } from './ui.js';
 import { makeBossArt } from './bossart.js';
 import { jonDown, jonAfterBoss } from './jon.js';
+import { bodyPoints, ambient, flame, flameJet, spit, wingGust, gazeBeam, diveShadow, dust, smokeBurst, magmaTick, clearFx } from './urulokfx.js';
 import { newBoss, bossHurt, bossStep, exposed } from './boss.js';
 
 const T = 32;
@@ -82,6 +83,7 @@ function spawnBoss(sc, d) {
 }
 export function removeBoss(sc) {
   const b = sc.dun?.boss; if (!b) return;
+  clearFx(sc);
   const i = sc.slimes.indexOf(b); if (i >= 0) sc.slimes.splice(i, 1);
   sc.tweens.killTweensOf(b.s); b.s.destroy(); for (const k of ['patch', 'eyeFx', 'mouthFx']) b[k]?.destroy(); sc.dun.boss = null;
 }
@@ -124,7 +126,7 @@ export function bossTick(sc, sl, time, dt, d) {
   if (r.vx || r.vy) { const sp = def.speed * r.mult * dt; sc.moveBody(sl, r.vx * sp, r.vy * sp); sl.s.setFlipX(r.vx < 0); }
   for (const a of r.acts) bossAct(sc, sl, def, a, time, ux, uy);
   const open = exposed(def, st, time), ph = st.phase;
-  sl.s.setPosition(sl.x, sl.y + (ph === 'knee' ? 12 : 0)).setDepth(sl.y).setDisplaySize(sl.w, sl.h * (ph === 'knee' ? 0.86 : 1));
+  sl.s.setPosition(sl.x, sl.y + (ph === 'knee' ? 12 : 0) - (sl.lift || 0)).setDepth(sl.y).setDisplaySize(sl.w, sl.h * (ph === 'knee' ? 0.86 : 1));
   if (sc.time.now - (sl.hurtAt || 0) > 120) {
     if (ph === 'windup' || ph === 'slamWarn' || ph === 'inhale' || ph === 'rear') sl.s.setTint(Math.floor(time / 110) % 2 ? 0xffe9a0 : 0xffffff);
     else if (open && !def.drake) sl.s.setTint(Math.floor(time / 200) % 2 ? 0x9fe8ff : 0xffffff);
@@ -135,12 +137,13 @@ export function bossTick(sc, sl, time, dt, d) {
     const flip = sl.s.flipX ? -1 : 1, rear = ph === 'rear', stun = ph === 'stunned', pulse = 0.55 + 0.45 * Math.sin(time / 90), br = Math.sin(time / 650);
     const kx = (rear ? 1.04 : 1) * (1 - 0.006 * br), ky = (rear ? 1.08 : 1) * (1 + 0.012 * br) * (ph === 'knee' ? 0.86 : 1);   // breathing; he rises up on his legs to roar
     sl.s.setDisplaySize(sl.w * kx, sl.h * ky);
-    const at = (f) => [sl.x + (f[0] - 0.5) * sl.w * kx * flip, sl.y - 0.92 * sl.h * ky + f[1] * sl.h * ky];
+    const pt = bodyPoints(sl, def, kx, ky), at = (f) => [pt.at(f)[0], pt.at(f)[1]];
     const glow = (k, w, h, col) => sl[k] || (sl[k] = sc.add.ellipse(0, 0, w, h, col, 0.5).setBlendMode(Phaser.BlendModes.ADD).setDepth(7001));
     const P = glow('patch', 40, 46, 0xffd56a), E = glow('eyeFx', 34, 22, 0xffa030), M = glow('mouthFx', 96, 70, 0xff8a2a);
     P.setPosition(...at(def.patch)); P.setFillStyle(stun ? 0x9fe8ff : 0xffd56a, rear ? 0.35 + 0.5 * pulse : stun ? 0.7 : 0.14 + 0.06 * Math.sin(time / 600)); P.setScale(rear ? 1.2 + 0.5 * pulse : stun ? 1.4 : 0.8);
     const rage = st.enraged ? 1 : 0, blink = Math.sin(time / 2300) > 0.97 ? 0 : 1;   // an occasional blink
     E.setPosition(...at(def.eye)); E.setAlpha((0.28 + 0.22 * Math.sin(time / 420) + 0.3 * rage + (rear ? 0.25 : 0)) * blink); E.setScale(1 + 0.4 * rage + (rear ? 0.3 : 0));
+    ambient(sc, sl, def, st, time, dt, ph); if (def.fx) magmaTick(sc, sl, def, st, time, arenaOf(sc.dun.bossDungeon));
     M.setPosition(...at(def.mouth)); M.setAlpha(0.12 + 0.1 * Math.sin(time / 380) + 0.25 * rage + (ph === 'rear' || ph === 'exhale' ? 0.45 : 0) + (ph === 'cast' ? 0.2 : 0)); M.setScale(1 + (ph === 'exhale' ? 0.7 : 0));
   }
 }
@@ -187,7 +190,8 @@ function bossAct(sc, sl, def, a, time, ux, uy) {
     case 'rise': sc.float(sl.x, sl.y - sl.h, 'it rises', '#ffffff'); break;
     case 'inhale': sc.float(sl.x, sl.y - sl.h, 'inhaling... hit its jaws!', '#ffd36a'); break;
     case 'breath': {
-      const cone = sc.add.triangle(sl.x, sl.y - 20, 0, 0, a.range * ux - a.range * uy * 0.5, a.range * uy + a.range * ux * 0.5, a.range * ux + a.range * uy * 0.5, a.range * uy - a.range * ux * 0.5, 0xff8a2a, 0.55).setOrigin(0, 0).setDepth(7000);
+      const o = def.drake && sl.pt ? sl.pt.mouth : [sl.x, sl.y - 20]; if (def.drake) { flameJet(sc, o, ux, uy, a.range, 1100); sc.cameras.main.shake(500, 0.004); }
+      const cone = sc.add.triangle(o[0], o[1], 0, 0, a.range * ux - a.range * uy * 0.5, a.range * uy + a.range * ux * 0.5, a.range * ux + a.range * uy * 0.5, a.range * uy - a.range * ux * 0.5, 0xff8a2a, 0.55).setOrigin(0, 0).setDepth(7000);
       sc.tweens.add({ targets: cone, alpha: 0, duration: 1100, onComplete: () => cone.destroy() });
       const dx = S.pos.x - sl.x, dy = S.pos.y - sl.y, dd = Math.hypot(dx, dy) || 1;
       if (dd < a.range && (dx * a.ux + dy * a.uy) / dd > 0.55) sc.hitPlayer(sl, { damage: Math.max(1, Math.round(a.dmg * water)), cause: 'boss' });
@@ -196,35 +200,41 @@ function bossAct(sc, sl, def, a, time, ux, uy) {
     case 'rear': sc.float(sl.x, sl.y - sl.h, 'he rears back, the patch is bare! Shoot it!', '#ffd36a'); sc.cameras.main.shake(300, 0.005); break;
     case 'smoke': {   // black smoke fills the arena and hides him for a while
       sc.float(sl.x, sl.y - sl.h, 'black smoke!', '#9aa4ab');
-      const cam = sc.cameras.main, ov = sc.add.rectangle(0, 0, cam.width, cam.height, 0x0c0a09, 0).setOrigin(0).setScrollFactor(0).setDepth(6900);
+      const cam = sc.cameras.main, ov = sc.add.rectangle(0, 0, cam.width / cam.zoom, cam.height / cam.zoom, 0x0c0a09, 1).setOrigin(0).setScrollFactor(0).setDepth(6900).setAlpha(0);   // fill alpha 1, fade with the object alpha (a fill alpha of 0 would never show)
       sc.tweens.add({ targets: ov, alpha: 0.6, duration: 600, yoyo: true, hold: a.hold, onComplete: () => ov.destroy() });
+      smokeBurst(sc, sl, 1400);
       break;
     }
-    case 'napalm': {   // a lane of lingering dragonfire toward you
+    case 'napalm': {   // he spits balls of dragonfire from his mouth; each lands as a burning patch with real flames
       sc.float(sl.x, sl.y - sl.h, 'DRAGONFIRE!', '#ff8a2a');
+      const mo = sl.pt?.mouth || [sl.x, sl.y - sl.h * 0.6];
       for (let i = 1; i <= a.pools; i++) {
         const px = sl.x + a.ux * i * a.gap + (i % 2 ? 10 : -10) * a.uy, py = sl.y + a.uy * i * a.gap - (i % 2 ? 10 : -10) * a.ux;
-        const f = sc.add.ellipse(px, py, 52, 30, 0xff7a1e, 0.6).setStrokeStyle(2, 0xffd36a).setDepth(6000); f.setScale(0.2);
-        sc.tweens.add({ targets: f, scale: 1, duration: 300 });
-        const ev = sc.time.addEvent({ delay: 450, loop: true, callback: () => { if (Math.hypot(S.pos.x - px, S.pos.y - 10 - py) < 34) sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); } });
-        sc.time.delayedCall(a.lastMs, () => { ev.remove(); sc.tweens.add({ targets: f, alpha: 0, duration: 400, onComplete: () => f.destroy() }); });
+        sc.time.delayedCall((i - 1) * 110, () => spit(sc, mo, px, py, 380, () => {
+          const f = sc.add.ellipse(px, py, 52, 30, 0xff7a1e, 0.5).setStrokeStyle(2, 0xffd36a).setDepth(6000); f.setScale(0.2);
+          sc.tweens.add({ targets: f, scale: 1, duration: 300 });
+          const kills = [flame(sc, px - 11, py + 5, 24), flame(sc, px + 13, py + 3, 20), flame(sc, px, py - 5, 30)];   // a small bonfire per patch
+          const ev = sc.time.addEvent({ delay: 450, loop: true, callback: () => { if (Math.hypot(S.pos.x - px, S.pos.y - 10 - py) < 34) sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); } });
+          sc.time.delayedCall(a.lastMs, () => { ev.remove(); kills.forEach(k => k()); sc.tweens.add({ targets: f, alpha: 0, duration: 400, onComplete: () => f.destroy() }); });
+        }));
       }
       break;
     }
-    case 'dive': {   // he leaves the ground: a ring marks where he lands
-      const tx = S.pos.x, ty = S.pos.y; sc.float(sl.x, sl.y - sl.h, 'DIVE! Move!', '#ffb060'); ring(sc, tx, ty, a.radius, 0xffb060, a.warn);
-      sl.s.setAlpha(0.3);
-      sc.time.delayedCall(a.warn, () => { ring(sc, tx, ty, a.radius, 0xffffff, 260); sc.cameras.main.shake(300, 0.012); if (sl.s.active) sl.s.setAlpha(1); if (Math.hypot(S.pos.x - tx, S.pos.y - ty) < a.radius) sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); });
+    case 'dive': {   // he beats up off the ground (his body rises), a shadow grows where he will land, dust and a ring on impact
+      const tx = S.pos.x, ty = S.pos.y; sc.float(sl.x, sl.y - sl.h, 'DIVE! Move!', '#ffb060'); ring(sc, tx, ty, a.radius, 0xffb060, a.warn); diveShadow(sc, tx, ty, a.radius, a.warn);
+      sc.tweens.add({ targets: sl, lift: 150, duration: 500, ease: 'Sine.easeOut' });
+      sc.time.delayedCall(a.warn - 160, () => sc.tweens.add({ targets: sl, lift: 0, duration: 160, ease: 'Quad.easeIn' }));
+      sc.time.delayedCall(a.warn, () => { ring(sc, tx, ty, a.radius, 0xffffff, 260); dust(sc, tx, ty, a.radius); sc.cameras.main.shake(300, 0.012); sl.lift = 0; if (Math.hypot(S.pos.x - tx, S.pos.y - ty) < a.radius) sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); });
       break;
     }
     case 'gust': {   // a hurricane of wing beats
-      sc.float(sl.x, sl.y - sl.h, 'wing gust!', '#cfe8ff'); ring(sc, sl.x, sl.y, a.radius, 0xcfe8ff, 700);
+      sc.float(sl.x, sl.y - sl.h, 'wing gust!', '#cfe8ff'); ring(sc, sl.x, sl.y, a.radius, 0xcfe8ff, 700); wingGust(sc, sl, a.radius);
       sc.time.delayedCall(500, () => { const dx = S.pos.x - sl.x, dy = S.pos.y - sl.y, dd = Math.hypot(dx, dy) || 1; if (dd < a.radius) { sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); sc.moveBody(S.pos, dx / dd * a.push, dy / dd * a.push); } });
       break;
     }
     case 'gaze': {   // Dragon-Spell: keep moving or the stare freezes you with fear
       sc.float(sl.x, sl.y - sl.h, 'Dragon-Spell: do not stand still!', '#ff6a6a'); ring(sc, sl.x, sl.y, a.range, 0xff4040, a.gazeMs);
-      const sx = S.pos.x, sy = S.pos.y;
+      const sx = S.pos.x, sy = S.pos.y; gazeBeam(sc, sl, sx, sy, a.gazeMs);
       sc.time.delayedCall(a.gazeMs, () => { if (Math.hypot(S.pos.x - sl.x, S.pos.y - sl.y) > a.range) return; if (Math.hypot(S.pos.x - sx, S.pos.y - sy) < 40) { sc.chillUntil = sc.time.now + a.fearMs; sc.float(S.pos.x - 14, S.pos.y - 62, 'frozen with fear', '#ff9a9a'); sc.cameras.main.flash(200, 255, 60, 60); } });
       break;
     }
@@ -252,6 +262,7 @@ function bossDown(sc, sl) {
   const i = sc.slimes.indexOf(sl); if (i >= 0) sc.slimes.splice(i, 1);
   sc.dun.boss = null; sc.tweens.killTweensOf(sl.s);
   sc.tweens.add({ targets: sl.s, alpha: 0, duration: def.mechanic === 'duel' ? 1200 : def.drake ? 1600 : 700, onComplete: () => { sl.s.destroy(); for (const k of ['patch', 'eyeFx', 'mouthFx']) sl[k]?.destroy(); } });
+  if (def.drake) clearFx(sc);
   if (def.drake) for (const k of ['patch', 'eyeFx', 'mouthFx']) if (sl[k]) sc.tweens.add({ targets: sl[k], alpha: 0, duration: 900 });   // his inner fire fades
   if (def.drake) sc.tweens.add({ targets: sl.s, y: sl.s.y + 26, scaleY: sl.s.scaleY * 0.92, duration: 1600 });   // the body lowers
   sc.cameras.main.flash(300, 255, 255, 255);

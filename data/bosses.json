@@ -321,7 +321,38 @@
     0.75,
     0.37
    ],
+   "nostril": [
+    0.79,
+    0.33
+   ],
+   "chest": [
+    0.64,
+    0.5,
+    0.08,
+    0.1
+   ],
+   "wings": [
+    [
+     0.47,
+     0.1
+    ],
+    [
+     0.3,
+     0.18
+    ]
+   ],
    "jonAfter": true,
+   "fx": {
+    "emberRate": 7,
+    "glintMs": 420,
+    "magmaEveryMs": 5200,
+    "magmaEnragedMs": 3400,
+    "magmaTiles": 3,
+    "magmaWarnMs": 1000,
+    "magmaDmg": 6,
+    "magmaLingerMs": 5000,
+    "magmaTickDmg": 2
+   },
    "drake": {
     "regenPerSec": 9,
     "prowlMs": 3600,
