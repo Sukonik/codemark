@@ -455,7 +455,7 @@ your current house.
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
 | **Latest** | | Always the newest build (currently v0.36.18) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
-| **v0.36.18** Mirage and Mirrors | 2026-12-13 | Urulok heat mirage and phantom copies | [Play](https://sukonik.github.io/codemark/versions/v0.36.18/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.18/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
+| **v0.36.18** Mirage and Mirrors | 2026-12-13 | Urulok heat mirage and phantom copies | [Play](https://sukonik.github.io/codemark/versions/v0.36.18/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.18/m/) | [source](https://github.com/Sukonik/codemark/commit/23eb3d8) |
 | **v0.36.17** Urulok in Motion | 2026-12-13 | Urulok battle poses plus claw strike and tail sweep | [Play](https://sukonik.github.io/codemark/versions/v0.36.17/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.17/m/) | [source](https://github.com/Sukonik/codemark/commit/31818f8) |
 | **v0.36.16** The Two Halves | 2026-12-13 | The Two Halves: Lit Lamp and Scriptorium lore quest | [Play](https://sukonik.github.io/codemark/versions/v0.36.16/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.16/m/) | [source](https://github.com/Sukonik/codemark/commit/2e8cd1e) |
 | **v0.36.15** The Marksman's Rack | 2026-12-13 | Marksman's Rack: daily ranged weapons at every forge | [Play](https://sukonik.github.io/codemark/versions/v0.36.15/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.15/m/) | [source](https://github.com/Sukonik/codemark/commit/b376475) |

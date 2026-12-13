@@ -4,7 +4,7 @@
    "version": "v0.36.18",
    "name": "Mirage and Mirrors",
    "date": "2026-12-13",
-   "commit": "pending",
+   "commit": "23eb3d8",
    "summary": "Urulok can now cast a heat mirage: two shimmering phantom copies for nine seconds. Only the real one casts a shadow and burns gold in the rear window. Shots at a copy are wasted.",
    "highlights": [
     "New attack: heat mirage with two phantom copies",
