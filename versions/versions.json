@@ -1,6 +1,21 @@
 {
  "versions": [
   {
+   "version": "v0.36.21",
+   "name": "Calm Motion",
+   "date": "2026-12-13",
+   "commit": "pending",
+   "summary": "The game now respects the reduce-motion setting: camera shakes and flashes turn off, Urulok's ambient embers and glints are skipped, and the victory coin shower shrinks. Telegraphs and hits still show. Also on with ?calm.",
+   "highlights": [
+    "Respects the system reduce-motion setting",
+    "No camera shakes or screen flashes in calm mode",
+    "Thinner particles and a smaller coin shower",
+    "Turn it on by hand with ?calm",
+    "No save changes"
+   ],
+   "screenshots": []
+  },
+  {
    "version": "v0.36.20",
    "name": "The Unlit Road",
    "date": "2026-12-13",
