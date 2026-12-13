@@ -213,7 +213,7 @@ function bossAct(sc, sl, def, a, time, ux, uy) {
         sc.time.delayedCall((i - 1) * 110, () => spit(sc, mo, px, py, 380, () => {
           const f = sc.add.ellipse(px, py, 52, 30, 0xff7a1e, 0.5).setStrokeStyle(2, 0xffd36a).setDepth(6000); f.setScale(0.2);
           sc.tweens.add({ targets: f, scale: 1, duration: 300 });
-          const kills = [flame(sc, px - 10, py + 4, 15), flame(sc, px + 11, py + 2, 12), flame(sc, px, py - 5, 18)];   // a small bonfire per patch
+          const kills = [flame(sc, px - 11, py + 5, 24), flame(sc, px + 13, py + 3, 20), flame(sc, px, py - 5, 30)];   // a small bonfire per patch
           const ev = sc.time.addEvent({ delay: 450, loop: true, callback: () => { if (Math.hypot(S.pos.x - px, S.pos.y - 10 - py) < 34) sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); } });
           sc.time.delayedCall(a.lastMs, () => { ev.remove(); kills.forEach(k => k()); sc.tweens.add({ targets: f, alpha: 0, duration: 400, onComplete: () => f.destroy() }); });
         }));

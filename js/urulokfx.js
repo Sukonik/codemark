@@ -3,7 +3,7 @@
 import * as G from './state.js';
 
 const ADD = () => Phaser.BlendModes.ADD;
-const T = 32;
+const T = 32, MZ = 2;   // magma tiles are 2x2 floor tiles so they read at fight zoom
 
 // body points in world space, flipped with him; set every tick by bodyPoints()
 export function bodyPoints(sl, def, kx, ky) {
@@ -37,7 +37,7 @@ export function ambient(sc, sl, def, st, time, dt, ph) {
   if (time > (sl.glintAt || 0)) {
     sl.glintAt = time + (fx.glintMs || 420) * (0.5 + Math.random()) * (ph === 'rear' ? 0.4 : 1);
     const ch = def.chest || [0.64, 0.5, 0.08, 0.1], g = pt.at([ch[0] + (Math.random() - 0.5) * 2 * ch[2], ch[1] + (Math.random() - 0.5) * 2 * ch[3]]);
-    const star = sc.add.star(g[0], g[1], 4, 1.2, 6.5, 0xfff1b0, 0.95).setBlendMode(ADD()).setDepth(7003).setScale(0.2).setAngle(Math.random() * 40);
+    const star = sc.add.star(g[0], g[1], 4, 1.8, 10, 0xfff1b0, 0.95).setBlendMode(ADD()).setDepth(7003).setScale(0.2).setAngle(Math.random() * 40);
     sc.tweens.add({ targets: star, scale: 1.1, alpha: 0, angle: star.angle + 35, duration: 480, onComplete: () => star.destroy() });
   }
   // a thin curl of smoke from the nostrils (more when he is angry or about to breathe)
@@ -58,10 +58,10 @@ export function flame(sc, x, y, size, depth) {
 
 // a stream of fire from the mouth along (ux,uy): dozens of fireballs spreading out, for the cone breath
 export function flameJet(sc, from, ux, uy, range, ms) {
-  const n = 34, ang = Math.atan2(uy, ux);
+  const n = 46, ang = Math.atan2(uy, ux);
   for (let i = 0; i < n; i++) {
     sc.time.delayedCall(i * (ms / n) * 0.5, () => {
-      const a = ang + (Math.random() - 0.5) * 0.9, d = range * (0.55 + Math.random() * 0.5), s = 5 + Math.random() * 6;
+      const a = ang + (Math.random() - 0.5) * 0.9, d = range * (0.55 + Math.random() * 0.5), s = 8 + Math.random() * 9;
       puff(sc, from[0], from[1], { r: s, col: Math.random() < 0.35 ? 0xffe28a : Math.random() < 0.6 ? 0xff8a2a : 0xff4a14, a: 0.9, vx: Math.cos(a) * d, vy: Math.sin(a) * d, ms: 520 + Math.random() * 300, grow: 1.9, ease: 'Quad.easeOut' });
     });
   }
@@ -127,15 +127,15 @@ export function magmaTick(sc, sl, def, st, time, arena) {
       // the first tile always cracks near you, the rest anywhere in the arena
       const px = i === 0 ? S.pos.x + (Math.random() - 0.5) * 120 : arena[0] + 40 + Math.random() * (arena[2] - arena[0] - 80);
       const py = i === 0 ? S.pos.y + (Math.random() - 0.5) * 100 : arena[1] + 40 + Math.random() * (arena[3] - arena[1] - 80);
-      const tx = Math.floor(Math.min(arena[2] - T, Math.max(arena[0], px)) / T) * T, ty = Math.floor(Math.min(arena[3] - T, Math.max(arena[1], py)) / T) * T;
+      const Q = T * MZ, tx = Math.floor(Math.min(arena[2] - Q, Math.max(arena[0], px)) / Q) * Q, ty = Math.floor(Math.min(arena[3] - Q, Math.max(arena[1], py)) / Q) * Q;
       if (M.tiles.some(t => t.x === tx && t.y === ty)) continue;
       makeMagma(sc, M, sl, fx, tx, ty);
     }
   }
 }
 function makeMagma(sc, M, sl, fx, tx, ty) {
-  const cx = tx + T / 2, cy = ty + T / 2, S = G.S;
-  const base = sc.add.rectangle(cx, cy, T - 2, T - 2, 0x2a0f08, 0.7).setStrokeStyle(2, 0xff5a1a).setDepth(5200);
+  const Q = T * MZ, cx = tx + Q / 2, cy = ty + Q / 2, S = G.S;
+  const base = sc.add.rectangle(cx, cy, Q - 2, Q - 2, 0x2a0f08, 0.7).setStrokeStyle(2, 0xff5a1a).setDepth(5200);
   const crack = sc.add.graphics().setDepth(5201).setBlendMode(ADD());
   const t = { x: tx, y: ty, base, crack, state: 'crack', objs: [base, crack], stops: [] };
   M.tiles.push(t);
@@ -143,17 +143,17 @@ function makeMagma(sc, M, sl, fx, tx, ty) {
   const pulse = sc.time.addEvent({ delay: 60, loop: true, callback: () => {
     if (t.state !== 'crack') return; const k = Math.min(1, (sc.time.now - t0) / fx.magmaWarnMs);
     crack.clear(); crack.lineStyle(2, 0xff7a2a, 0.3 + 0.6 * k * (0.6 + 0.4 * Math.sin(sc.time.now / 50)));
-    crack.lineBetween(tx + 4, ty + 6, cx, cy - 2); crack.lineBetween(cx, cy - 2, tx + T - 5, ty + 9); crack.lineBetween(cx, cy - 2, cx - 3, ty + T - 4); crack.lineBetween(cx, cy - 2, tx + T - 3, ty + T - 6);
+    crack.lineBetween(tx + 6, ty + 10, cx, cy - 3); crack.lineBetween(cx, cy - 3, tx + Q - 8, ty + 14); crack.lineBetween(cx, cy - 3, cx - 5, ty + Q - 6); crack.lineBetween(cx, cy - 3, tx + Q - 5, ty + Q - 10);
   } });
   t.stops.push(() => pulse.remove());
   const erupt = sc.time.delayedCall(fx.magmaWarnMs, () => {
     t.state = 'erupt'; crack.clear(); base.setFillStyle(0xff5a1a, 0.9).setStrokeStyle(2, 0xffe28a);
     sc.cameras.main.shake(120, 0.004);
     for (let k = 0; k < 10; k++) puff(sc, cx, cy, { r: 3 + Math.random() * 3, col: Math.random() < 0.4 ? 0xffe28a : 0xff7a1e, vx: (Math.random() - 0.5) * 70, vy: -50 - Math.random() * 70, ms: 700, grow: 0.4 });
-    const kill = flame(sc, cx, cy + 6, 20, 5300); t.stops.push(kill);
-    if (Math.hypot(S.pos.x - cx, S.pos.y - 10 - cy) < T * 0.7) sc.hitPlayer(sl, { damage: fx.magmaDmg, cause: 'boss' });
+    const kills = [flame(sc, cx - 12, cy + 8, 26, 5300), flame(sc, cx + 14, cy + 6, 22, 5300), flame(sc, cx, cy - 4, 32, 5300)]; kills.forEach(k => t.stops.push(k));
+    if (Math.hypot(S.pos.x - cx, S.pos.y - 10 - cy) < Q * 0.62) sc.hitPlayer(sl, { damage: fx.magmaDmg, cause: 'boss' });
     t.state = 'magma';
-    const burn = sc.time.addEvent({ delay: 500, loop: true, callback: () => { if (Math.hypot(S.pos.x - cx, S.pos.y - 10 - cy) < T * 0.6) sc.hitPlayer(sl, { damage: fx.magmaTickDmg, cause: 'boss' }); if (Math.random() < 0.5) puff(sc, cx + (Math.random() - 0.5) * 16, cy, { r: 2, col: 0xff9a3a, vy: -34, ms: 600 }); } });
+    const burn = sc.time.addEvent({ delay: 500, loop: true, callback: () => { if (Math.hypot(S.pos.x - cx, S.pos.y - 10 - cy) < Q * 0.56) sc.hitPlayer(sl, { damage: fx.magmaTickDmg, cause: 'boss' }); if (Math.random() < 0.5) puff(sc, cx + (Math.random() - 0.5) * 16, cy, { r: 2, col: 0xff9a3a, vy: -34, ms: 600 }); } });
     t.stops.push(() => burn.remove());
     sc.time.delayedCall(fx.magmaLingerMs, () => { t.state = 'cool'; t.stops.forEach(f => f()); sc.tweens.add({ targets: base, fillAlpha: 0, alpha: 0, duration: 700, onComplete: () => { base.destroy(); crack.destroy(); M.tiles.splice(M.tiles.indexOf(t), 1); } }); });
   });
