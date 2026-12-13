@@ -8544,6 +8544,23 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Shademere: Urulok's Hoard (proposed)": [
+      {
+        "name": "Urulok - The Great Fire Drake",
+        "where": "Urulok's Hoard, east of Lumot",
+        "who": "Kingdom 6's key boss: an enormous fire drake asleep on a hoard. Our own character.",
+        "unique": "Armored against everything but one bare patch, and he regenerates faster than you can hurt him.",
+        "design": {
+          "appearance": "A crimson drake the size of a hill, gold plates over a belly crusted with gems, one patch over his heart hidden by shifting gold.",
+          "signature": "The hidden patch and the gold eyes",
+          "hook": "Rears back to breathe: that 1.5 second window is the only one. A stun stops his regen."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [

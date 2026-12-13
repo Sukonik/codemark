@@ -119,13 +119,14 @@ export function updateDungeons(sc, time, delta) {
 export function bossTick(sc, sl, time, dt, d) {
   const S = G.S, def = sl.cfg.dboss, st = sl.bst; st.hp = sl.hp;
   const ux = d > 0 ? (S.pos.x - sl.x) / d : 0, uy = d > 0 ? (S.pos.y - sl.y) / d : 0;
+  if (def.drake && time >= st.stunUntil && sl.hp > 0) sl.hp = Math.min(def.hp, sl.hp + def.drake.regenPerSec * (st.enraged ? 1.5 : 1) * dt);   // Urulok mends faster than you can hurt him; only a stun stops it
   const r = bossStep(def, st, { dist: d, ux, uy }, time);
   if (r.vx || r.vy) { const sp = def.speed * r.mult * dt; sc.moveBody(sl, r.vx * sp, r.vy * sp); sl.s.setFlipX(r.vx < 0); }
   for (const a of r.acts) bossAct(sc, sl, def, a, time, ux, uy);
   const open = exposed(def, st, time), ph = st.phase;
   sl.s.setPosition(sl.x, sl.y + (ph === 'knee' ? 12 : 0)).setDepth(sl.y).setDisplaySize(sl.w, sl.h * (ph === 'knee' ? 0.86 : 1));
   if (sc.time.now - (sl.hurtAt || 0) > 120) {
-    if (ph === 'windup' || ph === 'slamWarn' || ph === 'inhale') sl.s.setTint(Math.floor(time / 110) % 2 ? 0xffe9a0 : 0xffffff);
+    if (ph === 'windup' || ph === 'slamWarn' || ph === 'inhale' || ph === 'rear') sl.s.setTint(Math.floor(time / 110) % 2 ? 0xffe9a0 : 0xffffff);
     else if (open) sl.s.setTint(Math.floor(time / 200) % 2 ? 0x9fe8ff : 0xffffff);
     else if (st.enraged) sl.s.setTint(0xffb0a0); else sl.s.clearTint();
   }
@@ -180,6 +181,41 @@ function bossAct(sc, sl, def, a, time, ux, uy) {
       if (dd < a.range && (dx * a.ux + dy * a.uy) / dd > 0.55) sc.hitPlayer(sl, { damage: Math.max(1, Math.round(a.dmg * water)), cause: 'boss' });
       break;
     }
+    case 'rear': sc.float(sl.x, sl.y - sl.h, 'he rears back, the patch is bare! Shoot it!', '#ffd36a'); sc.cameras.main.shake(300, 0.005); break;
+    case 'smoke': {   // black smoke fills the arena and hides him for a while
+      sc.float(sl.x, sl.y - sl.h, 'black smoke!', '#9aa4ab');
+      const cam = sc.cameras.main, ov = sc.add.rectangle(0, 0, cam.width, cam.height, 0x0c0a09, 0).setOrigin(0).setScrollFactor(0).setDepth(6900);
+      sc.tweens.add({ targets: ov, alpha: 0.6, duration: 600, yoyo: true, hold: a.hold, onComplete: () => ov.destroy() });
+      break;
+    }
+    case 'napalm': {   // a lane of lingering dragonfire toward you
+      sc.float(sl.x, sl.y - sl.h, 'DRAGONFIRE!', '#ff8a2a');
+      for (let i = 1; i <= a.pools; i++) {
+        const px = sl.x + a.ux * i * a.gap + (i % 2 ? 10 : -10) * a.uy, py = sl.y + a.uy * i * a.gap - (i % 2 ? 10 : -10) * a.ux;
+        const f = sc.add.ellipse(px, py, 52, 30, 0xff7a1e, 0.6).setStrokeStyle(2, 0xffd36a).setDepth(6000); f.setScale(0.2);
+        sc.tweens.add({ targets: f, scale: 1, duration: 300 });
+        const ev = sc.time.addEvent({ delay: 450, loop: true, callback: () => { if (Math.hypot(S.pos.x - px, S.pos.y - 10 - py) < 34) sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); } });
+        sc.time.delayedCall(a.lastMs, () => { ev.remove(); sc.tweens.add({ targets: f, alpha: 0, duration: 400, onComplete: () => f.destroy() }); });
+      }
+      break;
+    }
+    case 'dive': {   // he leaves the ground: a ring marks where he lands
+      const tx = S.pos.x, ty = S.pos.y; sc.float(sl.x, sl.y - sl.h, 'DIVE! Move!', '#ffb060'); ring(sc, tx, ty, a.radius, 0xffb060, a.warn);
+      sl.s.setAlpha(0.3);
+      sc.time.delayedCall(a.warn, () => { ring(sc, tx, ty, a.radius, 0xffffff, 260); sc.cameras.main.shake(300, 0.012); if (sl.s.active) sl.s.setAlpha(1); if (Math.hypot(S.pos.x - tx, S.pos.y - ty) < a.radius) sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); });
+      break;
+    }
+    case 'gust': {   // a hurricane of wing beats
+      sc.float(sl.x, sl.y - sl.h, 'wing gust!', '#cfe8ff'); ring(sc, sl.x, sl.y, a.radius, 0xcfe8ff, 700);
+      sc.time.delayedCall(500, () => { const dx = S.pos.x - sl.x, dy = S.pos.y - sl.y, dd = Math.hypot(dx, dy) || 1; if (dd < a.radius) { sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); sc.moveBody(S.pos, dx / dd * a.push, dy / dd * a.push); } });
+      break;
+    }
+    case 'gaze': {   // Dragon-Spell: keep moving or the stare freezes you with fear
+      sc.float(sl.x, sl.y - sl.h, 'Dragon-Spell: do not stand still!', '#ff6a6a'); ring(sc, sl.x, sl.y, a.range, 0xff4040, a.gazeMs);
+      const sx = S.pos.x, sy = S.pos.y;
+      sc.time.delayedCall(a.gazeMs, () => { if (Math.hypot(S.pos.x - sl.x, S.pos.y - sl.y) > a.range) return; if (Math.hypot(S.pos.x - sx, S.pos.y - sy) < 40) { sc.chillUntil = sc.time.now + a.fearMs; sc.float(S.pos.x - 14, S.pos.y - 62, 'frozen with fear', '#ff9a9a'); sc.cameras.main.flash(200, 255, 60, 60); } });
+      break;
+    }
     case 'recover': sc.float(sl.x, sl.y - sl.h, 'it shakes off the stun', '#ffffff'); break;
   }
 }
@@ -189,11 +225,12 @@ export function bossHit(sc, sl, dmg, src) {
   const def = sl.cfg.dboss, st = sl.bst, now = sc.time.now;
   const r = bossHurt(def, st, dmg, src || 'other', now);
   sl.hurtAt = now; sl.hp = Math.max(0, sl.hp - r.dmg); st.hp = sl.hp;
-  sc.float(sl.x, sl.y - sl.h, '-' + r.dmg + (r.dmg < dmg * 0.5 ? ' (resisted)' : ''), r.dmg < dmg * 0.5 ? '#9aa4ab' : '#fff');
+  sc.float(sl.x, sl.y - sl.h, '-' + r.dmg + (r.dmg === 0 ? ' (deflected)' : r.dmg < dmg * 0.5 ? ' (resisted)' : ''), r.dmg < dmg * 0.5 ? '#9aa4ab' : '#fff');
   sl.s.setTintFill(0xffffff); sc.time.delayedCall(90, () => { if (sl.s.active) sl.s.clearTint(); });
   for (const e of r.events) {
     if (e.t === 'kneel') { sc.float(sl.x, sl.y - sl.h - 14, 'the eye is struck!', '#9fe8ff'); sc.cameras.main.shake(220, 0.008); }
-    if (e.t === 'stunned') { sc.float(sl.x, sl.y - sl.h - 14, 'STUNNED - the core is open!', '#ffd36a'); sc.cameras.main.flash(160, 255, 200, 120); }
+    if (e.t === 'ricochet') { sc.float(G.S.pos.x, G.S.pos.y - 50, 'ricochet!', '#ffb0a0'); sc.hitPlayer(sl, { damage: e.dmg, cause: 'boss' }); }
+    if (e.t === 'stunned') { sc.float(sl.x, sl.y - sl.h - 14, def.mechanic === 'drake' ? 'STUNNED - his regen stops!' : 'STUNNED - the core is open!', '#ffd36a'); sc.cameras.main.flash(160, 255, 200, 120); }
   }
   if (sl.hp <= 0) { if (def.jon) jonDown(sc, sl); else bossDown(sc, sl); }
   return true;

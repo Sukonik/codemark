@@ -99,6 +99,30 @@ export function makeBossArt(scene, recipe, duels, people) {
     cut(c, g => { g.moveTo(166, 60); g.lineTo(150, 36); g.lineTo(170, 44); g.lineTo(164, 22); g.lineTo(184, 38); g.closePath(); }, '#4a6a80', .7);                                               // fin
     for (const [x, y] of [[24, 120], [60, 104], [120, 100], [196, 96]]) { c.fillStyle = '#4e6a3a'; c.beginPath(); c.ellipse(x, y, 12, 4, 0.3, 0, 7); c.fill(); }                                   // swamp moss
   });
+  // Urulok, the Great Fire Drake (v0.36.9): a crimson drake the size of a hill, gold plates over a gem-crusted belly, one patch over his heart hidden by shifting gold, eyes gold on the inside.
+  cv(scene, 'boss_urulok', 320, 244, (c) => {
+    ell(c, 160, 232, 132, 10, 'rgba(10,14,24,.45)');
+    cut(c, g => { g.moveTo(40, 200); g.bezierCurveTo(10, 186, -4, 150, 14, 116); g.bezierCurveTo(24, 150, 44, 160, 70, 156); g.closePath(); }, '#6e1d1a', 1);                                       // tail
+    cut(c, g => { g.moveTo(22, 196); g.lineTo(2, 190); g.lineTo(20, 176); g.closePath(); }, '#e0b43a', .6);                                                                                 // tail spade
+    cut(c, g => { g.moveTo(96, 120); g.bezierCurveTo(70, 40, 120, 6, 176, 12); g.bezierCurveTo(150, 40, 152, 76, 160, 110); g.closePath(); }, '#7e2420', 1.2);                              // back wing
+    cut(c, g => { g.moveTo(190, 112); g.bezierCurveTo(206, 34, 262, 8, 304, 40); g.bezierCurveTo(268, 58, 254, 84, 246, 116); g.closePath(); }, '#8f2a24', 1.2);                           // front wing
+    c.strokeStyle = '#4a100e'; c.lineWidth = 3; for (const [a, b, d, e] of [[112, 110, 92, 56], [136, 108, 142, 38], [210, 108, 232, 40], [232, 110, 282, 52]]) { c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); }   // wing bones
+    for (const x of [92, 134, 184, 226]) cut(c, g => { g.moveTo(x, 214); g.lineTo(x + 2, 168); g.lineTo(x + 30, 168); g.lineTo(x + 34, 214); g.closePath(); }, '#5a1614', .8);              // legs
+    for (const x of [90, 132, 182, 224]) for (let i = 0; i < 3; i++) cut(c, g => { g.moveTo(x + i * 10, 212); g.lineTo(x + i * 10 + 4, 226); g.lineTo(x + i * 10 + 8, 212); g.closePath(); }, '#e8d8a8', .3);   // claws
+    cut(c, g => { g.moveTo(40, 170); g.bezierCurveTo(30, 100, 80, 72, 150, 76); g.bezierCurveTo(222, 70, 270, 96, 268, 150); g.bezierCurveTo(240, 206, 100, 214, 40, 170); }, '#9a2a22', 1.4);          // body
+    c.strokeStyle = 'rgba(60,10,8,.55)'; c.lineWidth = 3; for (let y = 94; y < 160; y += 16) for (let x = 54 + (y % 32 ? 0 : 9); x < 250; x += 18) { c.beginPath(); c.arc(x, y, 8, 0, Math.PI); c.stroke(); }   // scales
+    cut(c, g => { g.moveTo(88, 176); g.bezierCurveTo(100, 200, 220, 204, 252, 168); g.bezierCurveTo(230, 150, 110, 150, 88, 176); }, '#e0b43a', 1);                                          // the gold belly plates
+    for (const [x, y, col] of [[112, 180, '#ff5a7a'], [140, 186, '#6fe0ff'], [168, 187, '#ffffff'], [196, 184, '#7fff9a'], [224, 176, '#ff5a7a'], [126, 172, '#c8a0ff'], [210, 170, '#6fe0ff']]) cut(c, g => { g.moveTo(x - 6, y); g.lineTo(x, y - 9); g.lineTo(x + 6, y); g.lineTo(x, y + 7); g.closePath(); }, col, .3);   // gems
+    cut(c, g => { g.ellipse(236, 130, 26, 22, -0.2, 0, 7); }, '#2a0a08', .6);                                                                                                               // the bare patch over his heart
+    const gl = c.createRadialGradient(236, 130, 2, 236, 130, 34); gl.addColorStop(0, 'rgba(255,230,140,.9)'); gl.addColorStop(.5, 'rgba(255,120,30,.5)'); gl.addColorStop(1, 'rgba(255,60,0,0)'); c.fillStyle = gl; c.fillRect(196, 94, 80, 72);
+    for (const [x, y, r] of [[222, 120, 14], [244, 118, 12], [232, 140, 13], [250, 136, 10]]) cut(c, g => { g.ellipse(x, y, r, r * .8, 0.4, 0, 7); }, '#e0b43a', .8);    // gold plates sliding over it
+    cut(c, g => { g.moveTo(236, 104); g.bezierCurveTo(260, 70, 270, 40, 276, 30); g.lineTo(296, 36); g.bezierCurveTo(290, 70, 280, 104, 264, 120); g.closePath(); }, '#9a2a22', 1.1);               // neck
+    cut(c, g => { g.moveTo(268, 20); g.bezierCurveTo(284, 4, 312, 12, 318, 34); g.lineTo(296, 50); g.lineTo(272, 44); g.closePath(); }, '#b03228', 1.3);                                   // head
+    cut(c, g => { g.moveTo(272, 24); g.lineTo(258, 2); g.lineTo(284, 14); g.closePath(); }, '#e8d8a8', .5); cut(c, g => { g.moveTo(290, 14); g.lineTo(290, -6); g.lineTo(304, 14); g.closePath(); }, '#e8d8a8', .5);   // horns
+    cut(c, g => { g.moveTo(278, 46); g.lineTo(312, 46); g.bezierCurveTo(314, 56, 296, 62, 282, 56); g.closePath(); }, '#7e2420', .9);                                                   // jaw
+    cut(c, g => { g.moveTo(284, 26); g.lineTo(300, 24); g.lineTo(298, 32); g.lineTo(284, 32); g.closePath(); }, '#ffd36a', .2); dot(c, 292, 28, 2, '#2a0a08');                                  // the gold eye
+    for (const [x, y] of [[110, 76], [150, 70], [190, 72], [230, 82], [70, 96]]) cut(c, g => { g.moveTo(x - 6, y + 4); g.lineTo(x, y - 14); g.lineTo(x + 6, y + 4); g.closePath(); }, '#5a1614', .4);   // back spikes
+  });
   // The Geode Colossus (v0.25.5): a hunched boulder split open like a geode, violet crystal teeth in its belly and one amethyst eye.
   cv(scene, 'boss_geode_colossus', 208, 236, (c) => {
     ell(c, 104, 226, 80, 9, 'rgba(10,14,24,.4)');

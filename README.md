@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.36.9 Urulok, the Great Fire Drake** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.36.9/) · [guide](#urulok-the-great-fire-drake-v0369)) 2026-12-13. v0.36.9: Urulok, the Great Fire Drake, Kingdom 6's key boss.
+
 **v0.36.8 The Moon-Drinker's Hollow** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.36.8/) · [guide](#the-moon-drinker-s-hollow-v0368)) 2026-12-13. v0.36.8: the Moon-Drinker's Hollow, the Bakunawa, and Jon Saphir's offer to team up.
 
 **v0.36.7 The Tea Party Roll** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.36.7/) · [guide](#the-tea-party-roll-v0367)) 2026-12-13. v0.36.7: the Roll of Seven, a rank board and deeds for the Tea Party Guild, with all seven in v6 art.
@@ -434,7 +436,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.36.8) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.36.9) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.36.9** Urulok, the Great Fire Drake | 2026-12-13 | Urulok the Great Fire Drake: deflecting scales, regen, stun window, Kingdom 6 key boss | [Play](https://sukonik.github.io/codemark/versions/v0.36.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.9/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.36.8** The Moon-Drinker's Hollow | 2026-12-13 | Shademere dungeon, the Bakunawa boss, Jon Saphir's gift and team-up choice | [Play](https://sukonik.github.io/codemark/versions/v0.36.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.8/m/) | [source](https://github.com/Sukonik/codemark/commit/71b16fd) |
 | **v0.36.7** The Tea Party Roll | 2026-12-13 | Tea Party Roll of Seven, rank board, deeds and v6 art for the seven members | [Play](https://sukonik.github.io/codemark/versions/v0.36.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.7/m/) | [source](https://github.com/Sukonik/codemark/commit/262883f) |
 | **v0.36.6** The Tea Party Guild | 2026-12-12 | The Tea Party Guild at Merienda Green (Kingdom 6 outer border): seven duel-recruited followers | [Play](https://sukonik.github.io/codemark/versions/v0.36.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.6/m/) | [source](https://github.com/Sukonik/codemark/commit/685e449) |
@@ -1225,6 +1228,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Urulok, the Great Fire Drake (v0.36.9)
+
+Urulok and his hoard.
 
 ## The Moon-Drinker's Hollow (v0.36.8)
 
@@ -2231,7 +2238,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.36.8). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.36.9). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

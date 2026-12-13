@@ -254,7 +254,6 @@
     150,
     112
    ],
-   "jonAfter": true,
    "breath": {
     "prowlMs": 5000,
     "inhaleMs": 2800,
@@ -288,6 +287,103 @@
     {
      "since": "v0.36.8",
      "gear": "moonwake_pearl",
+     "once": true
+    }
+   ]
+  },
+  {
+   "id": "urulok",
+   "name": "Urulok - The Great Fire Drake",
+   "dungeon": "urulok_hoard",
+   "since": "v0.36.9",
+   "flag": "urulokSlain",
+   "hp": 3200,
+   "damage": 11,
+   "speed": 55,
+   "xp": 4000,
+   "hitMs": 1500,
+   "meleeMult": 0,
+   "mechanic": "drake",
+   "art": "urulok",
+   "size": [
+    230,
+    176
+   ],
+   "jonAfter": true,
+   "drake": {
+    "regenPerSec": 9,
+    "prowlMs": 3600,
+    "rearEvery": 2,
+    "rearMs": 1500,
+    "stunMs": 5200,
+    "exposedMult": 1.6,
+    "ricochetDmg": 2,
+    "ricochetCdMs": 700,
+    "attacks": [
+     "napalm",
+     "dive",
+     "gust",
+     "gaze",
+     "smoke"
+    ],
+    "castMs": {
+     "napalm": 1800,
+     "dive": 1900,
+     "gust": 1200,
+     "gaze": 1900,
+     "smoke": 1500
+    },
+    "napalm": {
+     "pools": 6,
+     "gap": 46,
+     "dmg": 3,
+     "lastMs": 4500
+    },
+    "dive": {
+     "warn": 1200,
+     "radius": 84,
+     "dmg": 12
+    },
+    "gust": {
+     "radius": 230,
+     "push": 130,
+     "dmg": 4
+    },
+    "gaze": {
+     "range": 320,
+     "gazeMs": 1400,
+     "fearMs": 3000
+    },
+    "smoke": {
+     "hold": 4500
+    },
+    "breath": {
+     "range": 260,
+     "dmg": 12
+    }
+   },
+   "intro": [
+    [
+     "",
+     "The hoard glitters up to the rafters of the mountain. Then a hill of it stands up. Urulok opens one eye, gold on the inside, and the whole cavern gets a few degrees warmer."
+    ],
+    [
+     "",
+     "Every scale turns your shots aside, and he mends faster than you can hurt him. Wait for him to rear back and bare the patch over his heart, then land one clean ranged hit. A stun is the only thing that stops his mending."
+    ]
+   ],
+   "defeat": [
+    [
+     "",
+     "Urulok sinks onto his hoard with a sound like a forge being let go. The fire in his eyes goes down to coals, then to a gold warmth, then out. The scale over his heart comes loose in your hand, still warm."
+    ]
+   ],
+   "gold": 2400,
+   "respawnDays": 14,
+   "drops": [
+    {
+     "since": "v0.36.9",
+     "gear": "urulok_heartscale",
      "once": true
     }
    ]

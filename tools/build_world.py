@@ -1649,6 +1649,14 @@ MOON_HOLLOW = {"id": "moon_hollow", "name": "The Moon-Drinker's Hollow", "entran
                "traps": [{"kind": "blade", "x": 16, "y": 14, "axis": "x", "range": 1, "ms": 1800, "dmg": 3}, {"kind": "blade", "x": 16, "y": 10, "axis": "x", "range": 1, "ms": 1500, "dmg": 3}, {"kind": "blade", "x": 16, "y": 8, "axis": "x", "range": 1, "ms": 1300, "dmg": 3}],
                "torches": [(3, 15), (8, 15), (3, 19), (8, 19), (12, 17), (14, 12), (18, 12), (10, 3), (27, 3), (10, 10), (27, 10)]}
 dungeons.append(carve_dungeon(len(dungeons), MOON_HOLLOW, len(g) + 2))
+# v0.36.9 Urulok's Hoard (DRAFT): the Great Fire Drake's lair, a scorched rock-door east of Lumot's hill road. Carved last so no earlier row moves.
+crect(858, 316, 868, 322, ".")                                                # a cleared scorched yard
+crect(862, 317, 864, 319, "%")                                                # the rock-door (entrance is the middle of its top edge)
+URULOK = {"id": "urulok_hoard", "name": "Urulok's Hoard", "entrance": [863, 317], "pillars": [(11, 3), (11, 9), (26, 3), (26, 9), (16, 3), (21, 3), (16, 9), (21, 9)],
+          "glyphs": [(11, 3), (11, 9), (26, 3), (26, 9)],
+          "traps": [{"kind": "blade", "x": 16, "y": 14, "axis": "x", "range": 1, "ms": 1700, "dmg": 3}, {"kind": "blade", "x": 16, "y": 10, "axis": "x", "range": 1, "ms": 1400, "dmg": 3}],
+          "torches": [(3, 15), (8, 15), (3, 19), (8, 19), (12, 17), (14, 12), (18, 12), (10, 3), (27, 3), (10, 10), (27, 10)]}
+dungeons.append(carve_dungeon(len(dungeons), URULOK, len(g) + 2))
 H = len(g)
 
 world = {
