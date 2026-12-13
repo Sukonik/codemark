@@ -4,7 +4,7 @@
    "version": "v0.36.1",
    "name": "Unique Ranged Variants",
    "date": "2026-12-12",
-   "commit": "pending",
+   "commit": "3dc0502",
    "summary": "Every one of the 27 ranged weapon families now has its own unique Epic and Super version, 54 in all. Magic ones blend two elements.",
    "highlights": [
     "54 unique variants: one Epic and one Super for each of the 27 families",
