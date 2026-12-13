@@ -30,5 +30,22 @@
    "kind": "gear",
    "w": 20
   }
- ]
+ ],
+ "pack": {
+  "note": "v0.36: once Yuhold (Kingdom 4) is found, a chest or a kill can hold a distance weapon from the ranged pack. packChance is the share of chests; packDropChance the share of kills; quality picks the rarity by weight. Elite and boss kills use eliteQuality. Power never depends on the kingdom.",
+  "packChance": 0.22,
+  "packDropChance": 0.04,
+  "quality": {
+   "common": 52,
+   "uncommon": 28,
+   "rare": 12,
+   "epic": 6,
+   "legendary": 2
+  },
+  "eliteQuality": {
+   "rare": 30,
+   "epic": 50,
+   "legendary": 20
+  }
+ }
 }

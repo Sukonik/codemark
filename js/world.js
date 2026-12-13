@@ -36,7 +36,7 @@ export class WorldScene extends Phaser.Scene {
     this.v6recipe = id => D.sprites.people?.[id] || D.sprites.outfits?.[id];
     // v0.12.3: paper-cut people from Sprite Studio v6, with the old sprite as the fallback
     D.npcs.npcs.forEach(n => n.goblin ? makeGoblinPerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hat: n.hat, trim: n.trim }) : makePerson(this, 'npc_' + n.id, { cloak: n.cloak, skin: n.skin, hair: '#3b2a1e', stache: !!n.mustache }));
-    G.weaponsOfTier('ok').forEach(w => makeWeapon(this, w));
+    G.weaponsOfTier('ok', false, true).forEach(w => makeWeapon(this, w));
     makeCamp(this, W.tents || []);
     W.buildings.forEach(b => b.kind === 'base' ? makeBase(this, b, G.baseKind(b.base)) : makeBuilding(this, b));
 
@@ -1113,13 +1113,28 @@ export class WorldScene extends Phaser.Scene {
   }
   // A short bolt from you to the target, drawn for ranged weapons.
   shot(sl, w) {
-    const S = G.S;
-    if (w.thrown) {                                                  // a thrown axe spins out
-      const a = this.add.rectangle(S.pos.x, S.pos.y - 14, 10, 6, Phaser.Display.Color.HexStringToColor(w.color || '#c0503c').color).setDepth(7000);
+    const S = G.S, col = Phaser.Display.Color.HexStringToColor(w.color || '#ffffff').color, x0 = S.pos.x, y0 = S.pos.y - 14, st = w.shot || (w.thrown ? 'axe' : 'dot');
+    if (w.thrown && st === 'dot') {                                  // a thrown axe spins out
+      const a = this.add.rectangle(x0, y0, 10, 6, Phaser.Display.Color.HexStringToColor(w.color || '#c0503c').color).setDepth(7000);
       this.tweens.add({ targets: a, x: sl.x, y: sl.y - 10, angle: 540, duration: 150, onComplete: () => a.destroy() }); return;
     }
-    const c = this.add.circle(S.pos.x, S.pos.y - 14, 4, Phaser.Display.Color.HexStringToColor(w.color || '#ffffff').color).setDepth(7000);
-    this.tweens.add({ targets: c, x: sl.x, y: sl.y - 10, duration: 110, onComplete: () => c.destroy() });
+    // v0.36 ranged pack: every style flies once and is gone. No ammo, nothing to pick up.
+    if (st === 'grenade') {
+      const g = this.add.circle(x0, y0, 5, col).setDepth(7000), mid = { x: (x0 + sl.x) / 2, y: Math.min(y0, sl.y) - 34 };
+      this.tweens.add({ targets: g, x: mid.x, y: mid.y, duration: 120, ease: 'Sine.easeOut', onComplete: () => this.tweens.add({ targets: g, x: sl.x, y: sl.y - 10, duration: 130, ease: 'Sine.easeIn', onComplete: () => {
+        g.destroy(); const puff = this.add.circle(sl.x, sl.y - 10, 8, w.id.includes('smoke') ? 0xb8b8c0 : 0xffa040, 0.7).setDepth(7000); this.tweens.add({ targets: puff, radius: 34, alpha: 0, duration: 260, onComplete: () => puff.destroy() }); } }) });
+      return;
+    }
+    if (st === 'boomerang') {
+      const b = this.add.rectangle(x0, y0, 10, 4, col).setDepth(7000);
+      this.tweens.add({ targets: b, x: sl.x, y: sl.y - 10, angle: 720, duration: 140, onComplete: () => this.tweens.add({ targets: b, x: x0, y: y0, angle: 1440, duration: 140, onComplete: () => b.destroy() }) });
+      return;
+    }
+    const spec = { dart: [8, 2, 90, 0], star: [6, 6, 110, 720], bolt: [12, 3, 100, 0], bullet: [4, 4, 70, 0], orb: [0, 0, 130, 0], dot: [0, 0, 110, 0] }[st] || [0, 0, 110, 0];
+    const o = spec[0] ? this.add.rectangle(x0, y0, spec[0], spec[1], col).setDepth(7000) : this.add.circle(x0, y0, st === 'orb' ? 6 : 4, col).setDepth(7000);
+    if (spec[0] && st !== 'star') o.setRotation(Math.atan2(sl.y - 10 - y0, sl.x - x0));
+    if (st === 'orb') o.setAlpha(0.9);
+    this.tweens.add({ targets: o, x: sl.x, y: sl.y - 10, angle: spec[3] || o.angle, duration: spec[2], onComplete: () => o.destroy() });
   }
 
   // Ranger effects (v0.10.4): burn, pierce, multishot, chain, splash, slow and return. Each is a small extra hit or status on the target.
@@ -1127,6 +1142,7 @@ export class WorldScene extends Phaser.Scene {
     const fx = w.fx, S = G.S, near = (o, r) => this.slimes.filter(m => m !== o && m.hp > 0 && Math.hypot(m.x - o.x, m.y - o.y) <= r).sort((a, b) => Math.hypot(a.x - o.x, a.y - o.y) - Math.hypot(b.x - o.x, b.y - o.y));
     const part = (m, pct, tag) => { if (m.hp <= 0) return; m.by = w.family; this.float(m.x + 8, m.y - 44, tag, '#ffd36a'); this.hurtSlime(m, Math.max(1, Math.round(dmg * pct))); };
     if (fx.burn && sl.hp > 0) sl.burn = { n: fx.burn.ticks, dmg: fx.burn.dmg, next: this.time.now + 600 };
+    if (fx.poison && sl.hp > 0) { sl.burn = { n: fx.poison.ticks, dmg: fx.poison.dmg, next: this.time.now + 700 }; this.float(sl.x, sl.y - 52, 'poisoned', '#9ad86a'); }   // v0.36
     if (fx.slow && sl.hp > 0) { sl.slowUntil = this.time.now + fx.slow.secs * 1000; this.float(sl.x, sl.y - 52, 'slowed', '#b9c8ff'); }
     if (fx.multishot) {
       const others = this.slimes.filter(m => m !== sl && m.hp > 0 && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) <= w.reach).sort((a, b) => Math.hypot(a.x - S.pos.x, a.y - S.pos.y) - Math.hypot(b.x - S.pos.x, b.y - S.pos.y));

@@ -810,7 +810,9 @@ function wlist() {
   for (const r of recs) {
     const tier = r.tier || 'ok', base = fam(r.family || r.id) || r, mult = TIERS()[tier]?.mult || 1;
     const def = { ...base, ...r, tier, family: base.id, damage: tier === 'ok' ? base.damage : Math.ceil(base.damage * mult) };
+    if (r.mult) def.damage = Math.ceil(base.damage * r.mult);   // v0.36: pack variants set their own multiplier
     if (tier === 'super') { const epicD = Math.ceil(base.damage * (TIERS().epic?.mult || 1)); def.damage = Math.max(def.damage, epicD + (TIERS().minGap || 0)); }
+    if (r.pack) { def.pack = r.pack; def.ranged = true; def.shot = r.shot || base.shot; def.cooldown = r.cooldown || base.cooldown; def.reach = r.reach || base.reach; def.type = r.type || base.type; delete def.price; def.source = r.source || { kind: 'drop' }; }
     if (tier !== 'ok') { delete def.price; def.source = r.source || (tier === 'guild' ? { kind: 'join', ref: base.guild } : tier === 'super' ? { kind: 'chest' } : { kind: 'drop' }); }
     else def.source = r.source || { kind: 'forge' };
     wcache.set(def.id, def);
@@ -819,7 +821,17 @@ function wlist() {
 }
 export const weaponDef = id => wlist().get(id);
 // Unique weapons (quest rewards) are left out of chest and drop pools unless asked for.
-export const weaponsOfTier = (tier, withUnique = false) => [...wlist().values()].filter(w => w.tier === tier && (withUnique || !w.unique));
+export const weaponsOfTier = (tier, withUnique = false, withPack = false) => [...wlist().values()].filter(w => w.tier === tier && (withUnique || !w.unique) && (withPack || !w.pack));   // the ranged pack (v0.36) has its own rarity pools
+// v0.36 Ranged Weapons Pack: after Yuhold (Kingdom 4) is found, any pack weapon can turn up. Rarity and chest quality decide how often; the kingdom never decides power.
+export const RARITIES = () => D.weapons?.rarities?.order || ['common', 'uncommon', 'rare', 'epic', 'legendary'];
+export const rarityOf = w => w?.rarity || null;
+export const rangedPackOpen = () => !!(S?.discovered?.includes('yuhold') || S?.flags?.yuholdOpen);
+export const packWeapons = rarity => [...wlist().values()].filter(w => w.pack && w.rarity === rarity && !w.unique);
+export function rollPackWeapon(rnd = Math.random, weights = D.chests?.pack?.quality) {
+  if (!weights) return null; const order = RARITIES(); let q = pick(Object.entries(weights).map(([k, w]) => ({ k, w })), rnd).k, i = order.indexOf(q), l = packWeapons(q);
+  while (!l.length && i > 0) l = packWeapons(order[--i]);   // an empty rarity falls back to the next one down
+  return l.length ? { kind: 'weapon', tier: 'pack', rarity: q, id: l[Math.floor(rnd() * l.length)].id } : null;
+}
 export const FISTS = () => D.weapons?.fists || { id: 'fists', name: 'Fists', damage: 1, cooldown: 380, reach: 46 };
 export const enchantLevel = id => S.enchants?.[id] || 0;
 const equipCache = { id: undefined, lvl: -1, def: null };
@@ -836,8 +848,9 @@ export function equippedWeapon() {
 export const weaponFx = w => w?.fx || null;
 export function fxLines(w) {
   const info = D.weapons?.fxInfo || {};
-  return Object.entries(w?.fx || {}).map(([k, p]) => { const i = info[k]; if (!i) return ''; const q = { ...p, pct: Math.round((p.pct ?? 1) * 100) };
-    return `${i.name}: ${i.text.replace(/\{(\w+)\}/g, (_, n) => q[n] ?? '')}`; }).filter(Boolean);
+  const el = w?.element ? [`Element: ${w.element[0].toUpperCase() + w.element.slice(1)}`] : [];   // v0.36: a magic weapon carries one element
+  return [...el, ...Object.entries(w?.fx || {}).map(([k, p]) => { const i = info[k]; if (!i) return ''; const q = { ...p, pct: Math.round((p.pct ?? 1) * 100) };
+    return `${i.name}: ${i.text.replace(/\{(\w+)\}/g, (_, n) => q[n] ?? '')}`; }).filter(Boolean)];
 }
 // v0.10.5: kills are counted per weapon family (for the weapon badges in the Crest Box). Pass the family of the weapon that landed the blow.
 export function countWeaponKill(family) { if (!S || !family) return; const wk = (S.stats.weaponKills ||= {}); wk[family] = (wk[family] || 0) + 1; }
@@ -1092,6 +1105,7 @@ export function claimLoot(l) {
 }
 export function chestLoot(rnd = Math.random) {
   const c = D.chests || { superOneIn: 20, table: [] };
+  if (rangedPackOpen() && c.pack && rnd() < c.pack.packChance) { const l = rollPackWeapon(rnd); if (l) return l; }
   if (rnd() < 1 / c.superOneIn) { const l = weaponsOfTier('super'); return { kind: 'weapon', tier: 'super', id: l[Math.floor(rnd() * l.length)].id }; }
   return rollLoot(c.table, rnd);
 }
@@ -1122,6 +1136,7 @@ function rollKillDropOnce(enemyId, rnd) {
   S.dropPity = (S.dropPity || 0) + 1;
   const tech = D.gear?.techDrop || 0;   // v0.12.7: a rare piece of old tech (1%), on top of the usual drop
   if (tech && rnd() < tech * (1 + luckBonus())) { const l = (D.gear.gear || []).filter(g => g.tech); if (l.length) return { kind: 'gear', id: l[Math.floor(rnd() * l.length)].id, tech: true }; }
+  if (rangedPackOpen() && D.chests?.pack && rnd() < D.chests.pack.packDropChance * (1 + luckBonus())) { const el = enemyDef(enemyId)?.tier === 'super'; const l = rollPackWeapon(rnd, el ? D.chests.pack.eliteQuality : D.chests.pack.quality); if (l) return l; }   // v0.36
   const p = Math.min(1, (1 / d.every) * (1 + luckBonus()));
   if (!(S.dropPity >= d.every * 2.5 || rnd() < p)) return null;
   S.dropPity = 0;

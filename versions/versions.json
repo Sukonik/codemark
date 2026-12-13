@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.36",
+   "name": "Ranged Weapons Pack",
+   "date": "2026-12-12",
+   "commit": "1cf8b2b",
+   "summary": "27 new distance weapons (10 magic, 17 physical) with rarity from common to legendary, six elemental versions of every magic weapon, and loot that opens up after Kingdom 4. No ammo, anywhere.",
+   "highlights": [
+    "27 new weapon families: kunai, darts, blowgun, ninja stars, boomerang, crossbow, longbow, repeating crossbow, harpoon launcher, pistol, musket, hand cannon, Abus gun, humbara, fire pot, smoke bomb, returning chakram and ten magic weapons",
+    "Every weapon is a normal ranged weapon: no ammo and no limits, explosives included",
+    "Variants per weapon, for example Kunai, Iron Kunai, Reinforced Kunai, Legendary Kunai",
+    "Magic weapons come in Ice, Fire, Lightning, Nature, Light and Dark, one element each, plus a legendary version",
+    "Rarity (common to legendary) and chest quality decide how often they drop, never the kingdom",
+    "Any of them can drop once you have found Yuhold, Kingdom 4",
+    "Seven projectile styles: bolt, bullet, dart, star, orb, lobbed grenade and boomerang",
+    "Rarity chips and element lines in the Weapons menu"
+   ],
+   "screenshots": [
+    "ranged-weapon-icons.jpg",
+    "weapons-menu-rarity.jpg",
+    "projectiles.jpg",
+    "weapons-menu-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.35.4",
    "name": "Map Refinements",
    "date": "2026-12-12",
