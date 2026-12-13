@@ -4,7 +4,7 @@ import * as G from './state.js';
 import { UI, toast, dialog, lumen, refreshHud, banner } from './ui.js';
 import { makeBossArt, loadPoseArt } from './bossart.js';
 import { jonDown, jonAfterBoss } from './jon.js';
-import { poseKey, poseData, clawFan, tailSweep, victoryBurst, bodyPoints, ambient, flame, flameJet, spit, wingGust, gazeBeam, diveShadow, dust, smokeBurst, magmaTick, clearFx } from './urulokfx.js';
+import { mirageSpawn, popClone, mirageTick, realShadow, poseKey, poseData, clawFan, tailSweep, victoryBurst, bodyPoints, ambient, flame, flameJet, spit, wingGust, gazeBeam, diveShadow, dust, smokeBurst, magmaTick, clearFx } from './urulokfx.js';
 import { newBoss, bossHurt, bossStep, exposed } from './boss.js';
 
 const T = 32;
@@ -86,7 +86,7 @@ export function removeBoss(sc) {
   const b = sc.dun?.boss; if (!b) return;
   clearFx(sc);
   const i = sc.slimes.indexOf(b); if (i >= 0) sc.slimes.splice(i, 1);
-  sc.tweens.killTweensOf(b.s); b.s.destroy(); for (const k of ['patch', 'eyeFx', 'mouthFx']) b[k]?.destroy(); sc.dun.boss = null;
+  sc.tweens.killTweensOf(b.s); b.s.destroy(); for (const k of ['patch', 'eyeFx', 'mouthFx', 'shadow']) b[k]?.destroy(); sc.dun.boss = null;
 }
 
 // The Cinder-Heart Lantern's passive fire: in the dark, shadow mobs close to you burn.
@@ -120,7 +120,9 @@ export function updateDungeons(sc, time, delta) {
 
 // ---- the fight ----
 export function bossTick(sc, sl, time, dt, d) {
-  const S = G.S, def = sl.cfg.dboss, st = sl.bst; st.hp = sl.hp;
+  const S = G.S, def = sl.cfg.dboss, st = sl.bst;
+  if (def.mirage) return mirageTick(sc, sl, time, dt);   // v0.36.18: a phantom copy
+  st.hp = sl.hp;
   const ux = d > 0 ? (S.pos.x - sl.x) / d : 0, uy = d > 0 ? (S.pos.y - sl.y) / d : 0;
   if (def.drake && time >= st.stunUntil && sl.hp > 0) sl.hp = Math.min(def.hp, sl.hp + def.drake.regenPerSec * (st.enraged ? 1.5 : 1) * dt);   // Urulok mends faster than you can hurt him; only a stun stops it
   const r = bossStep(def, st, { dist: d, ux, uy }, time);
@@ -154,7 +156,7 @@ export function bossTick(sc, sl, time, dt, d) {
     P.setPosition(...at(pose.patch)); P.setFillStyle(stun ? 0x9fe8ff : 0xffd56a, rear ? 0.35 + 0.5 * pulse : stun ? 0.7 : 0.14 + 0.06 * Math.sin(time / 600)); P.setScale(rear ? 1.2 + 0.5 * pulse : stun ? 1.4 : 0.8);
     const rage = st.enraged ? 1 : 0, blink = Math.sin(time / 2300) > 0.97 ? 0 : 1;   // an occasional blink
     E.setPosition(...at(pose.eye)); E.setAlpha((key !== 'base' ? 0.6 : 1) * (0.28 + 0.22 * Math.sin(time / 420) + 0.3 * rage + (rear ? 0.25 : 0)) * blink); E.setScale(1 + 0.4 * rage + (rear ? 0.3 : 0));
-    ambient(sc, sl, def, st, time, dt, ph); if (def.fx) magmaTick(sc, sl, def, st, time, arenaOf(sc.dun.bossDungeon));
+    realShadow(sc, sl, pw); ambient(sc, sl, def, st, time, dt, ph); if (def.fx) magmaTick(sc, sl, def, st, time, arenaOf(sc.dun.bossDungeon));
     M.setPosition(...at(pose.mouth)); M.setAlpha((key !== 'base' ? 0.55 : 1) * (0.12 + 0.1 * Math.sin(time / 380) + 0.25 * rage + (ph === 'rear' || ph === 'exhale' ? 0.45 : 0) + (ph === 'cast' ? 0.2 : 0))); M.setScale(1 + (ph === 'exhale' ? 0.7 : 0));
   }
 }
@@ -231,6 +233,11 @@ function bossAct(sc, sl, def, a, time, ux, uy) {
       }
       break;
     }
+    case 'mirage': {   // v0.36.18 the heat mirage: two phantom copies for a few seconds; only the real one casts a shadow
+      sc.float(sl.x, sl.y - sl.h, 'the air shimmers... which one is real?', '#ffd0a0');
+      sc.time.delayedCall(a.ms * 0.5, () => { if (sl.hp > 0 && sc.dun.boss === sl) mirageSpawn(sc, sl, def, arenaOf(sc.dun.bossDungeon)); });
+      break;
+    }
     case 'claw': {   // v0.36.17 close attack: a fan in front of him fills in, then three slashes land
       sc.float(sl.x, sl.y - sl.h, 'CLAW!', '#ffb060');
       clawFan(sc, sl, a, (ang, half) => { const dx = S.pos.x - sl.x, dy = S.pos.y - 10 - sl.y, dd = Math.hypot(dx, dy) || 1, off = Math.abs(((Math.atan2(dy, dx) - ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI); sc.cameras.main.shake(160, 0.006); if (dd < a.range + 30 && off < half + 0.15) sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); });
@@ -266,6 +273,7 @@ function bossAct(sc, sl, def, a, time, ux, uy) {
 // Damage to a boss (called from hurtSlime). Returns true when the call was fully handled here.
 export function bossHit(sc, sl, dmg, src) {
   const def = sl.cfg.dboss, st = sl.bst, now = sc.time.now;
+  if (def.mirage) { popClone(sc, sl); return true; }   // v0.36.18: you shot a mirage
   const r = bossHurt(def, st, dmg, src || 'other', now);
   sl.hurtAt = now; sl.hp = Math.max(0, sl.hp - r.dmg); st.hp = sl.hp;
   sc.float(sl.x, sl.y - sl.h, '-' + r.dmg + (r.dmg === 0 ? ' (deflected)' : r.dmg < dmg * 0.5 ? ' (resisted)' : ''), r.dmg < dmg * 0.5 ? '#9aa4ab' : '#fff');
@@ -282,10 +290,10 @@ function bossDown(sc, sl) {
   const def = sl.cfg.dboss, S = G.S;
   const i = sc.slimes.indexOf(sl); if (i >= 0) sc.slimes.splice(i, 1);
   sc.dun.boss = null; sc.tweens.killTweensOf(sl.s);
-  sc.tweens.add({ targets: sl.s, alpha: 0, duration: def.mechanic === 'duel' ? 1200 : def.drake ? 1600 : 700, onComplete: () => { sl.s.destroy(); for (const k of ['patch', 'eyeFx', 'mouthFx']) sl[k]?.destroy(); } });
+  sc.tweens.add({ targets: sl.s, alpha: 0, duration: def.mechanic === 'duel' ? 1200 : def.drake ? 1600 : 700, onComplete: () => { sl.s.destroy(); for (const k of ['patch', 'eyeFx', 'mouthFx', 'shadow']) sl[k]?.destroy(); } });
   if (def.drake) clearFx(sc);
-  if (def.drake) for (const k of ['patch', 'eyeFx', 'mouthFx']) if (sl[k]) sc.tweens.add({ targets: sl[k], alpha: 0, duration: 900 });   // his inner fire fades
-  if (def.drake && def.poses?.rest && sc.textures.exists('boss_urulok_rest')) { sc.tweens.killTweensOf(sl.s); sl.s.setTexture('boss_urulok_rest').clearTint().setAlpha(1).setDisplaySize(def.poses.rest.size[0], def.poses.rest.size[1]); sc.tweens.add({ targets: sl.s, alpha: 0, delay: 3500, duration: 3200, onComplete: () => { sl.s.destroy(); for (const k of ['patch', 'eyeFx', 'mouthFx']) sl[k]?.destroy(); } }); }   // v0.36.17: he lies down and stays a while
+  if (def.drake) for (const k of ['patch', 'eyeFx', 'mouthFx', 'shadow']) if (sl[k]) sc.tweens.add({ targets: sl[k], alpha: 0, duration: 900 });   // his inner fire fades
+  if (def.drake && def.poses?.rest && sc.textures.exists('boss_urulok_rest')) { sc.tweens.killTweensOf(sl.s); sl.s.setTexture('boss_urulok_rest').clearTint().setAlpha(1).setDisplaySize(def.poses.rest.size[0], def.poses.rest.size[1]); sc.tweens.add({ targets: sl.s, alpha: 0, delay: 3500, duration: 3200, onComplete: () => { sl.s.destroy(); for (const k of ['patch', 'eyeFx', 'mouthFx', 'shadow']) sl[k]?.destroy(); } }); }   // v0.36.17: he lies down and stays a while
   else if (def.drake) sc.tweens.add({ targets: sl.s, y: sl.s.y + 26, scaleY: sl.s.scaleY * 0.92, duration: 1600 });   // the body lowers
   sc.cameras.main.flash(300, 255, 255, 255);
   if (def.victory) { banner(def.victory.banner, def.victory.sub); victoryBurst(sc, sl.x, sl.y - sl.h * 0.4, def.victory.coins || 40); sc.cameras.main.shake(700, 0.006); }   // v0.36.14

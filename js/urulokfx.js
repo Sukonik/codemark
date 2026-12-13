@@ -7,7 +7,7 @@ const T = 32, MZ = 2;   // magma tiles are 2x2 floor tiles so they read at fight
 
 // v0.36.17: the pose a phase uses (art/urulok_<pose>.webp, data/bosses.json urulok.poses). 'base' is the original art.
 export function poseKey(def, st, time, ph) {
-  const cast = { napalm: 'magma', gust: 'wing', gaze: 'guard', smoke: 'smoke', claw: 'claw', tail: 'tail' };
+  const cast = { mirage: 'guard', napalm: 'magma', gust: 'wing', gaze: 'guard', smoke: 'smoke', claw: 'claw', tail: 'tail' };
   if (ph === 'rear') return 'roar';
   if (ph === 'exhale') return 'breath';
   if (ph === 'stunned' || ph === 'recover') return 'smoke';
@@ -174,6 +174,7 @@ function makeMagma(sc, M, sl, fx, tx, ty) {
 }
 // stop everything (he is gone, defeated, or you ran away)
 export function clearFx(sc) {
+  for (const cl of [...(sc.clones || [])]) { const i = sc.slimes.indexOf(cl); if (i >= 0) sc.slimes.splice(i, 1); cl.fake?.destroy(); sc.tweens.killTweensOf(cl.s); cl.s.destroy(); } sc.clones = [];
   const M = sc.magma; if (!M) return;
   for (const t of M.tiles) { t.stops.forEach(f => f()); t.objs.forEach(o => o.destroy()); }
   sc.magma = null;
@@ -212,4 +213,48 @@ export function tailSweep(sc, sl, a, then) {
     dust(sc, sl.x, sl.y, a.radius);
     then && then();
   } });
+}
+
+// ---- heat mirage (v0.36.18): phantom copies that mimic him. Real targets for your aim; a shot at one pops it. ----
+const hazeUp = (sc, x, y, w) => puff(sc, x + (Math.random() - 0.5) * w, y, { r: 7, col: 0xffd9a0, a: 0.13, vx: (Math.random() - 0.5) * 16, vy: -50 - Math.random() * 40, ms: 1500, grow: 2.2, depth: 6400 });
+export function mirageSpawn(sc, boss, def, arena) {
+  const M = def.drake.mirage; if (!M || sc.clones?.length) return;
+  sc.clones = []; const S = G.S, now = sc.time.now;
+  for (let i = 0; i < M.clones; i++) {
+    let x = boss.x, y = boss.y;
+    for (let t = 0; t < 14; t++) {   // somewhere inside the arena, away from him and from you
+      const cx = arena[0] + 70 + Math.random() * (arena[2] - arena[0] - 140), cy = arena[1] + 90 + Math.random() * (arena[3] - arena[1] - 140);
+      if (Math.hypot(cx - boss.x, cy - boss.y) >= M.minFromBoss && Math.hypot(cx - S.pos.x, cy - S.pos.y) >= M.minFromPlayer) { x = cx; y = cy; break; }
+    }
+    const s = sc.add.image(x, y, boss.s.texture.key).setOrigin(0.5, 0.92).setFlipX(boss.s.flipX).setDisplaySize(boss.s.displayWidth, boss.s.displayHeight).setTint(0xffd0a0).setAlpha(0).setDepth(y);
+    sc.tweens.add({ targets: s, alpha: 0.5, duration: 500 });
+    const cl = { kind: 'urulok_mirage', cfg: { name: 'Mirage', tier: 'illusion', hp: 1, damage: 0, speed: 0, big: true, dboss: { mirage: true, name: 'Mirage' } }, sp: { dboss: true, rect: [0, 0, 0, 0] }, x, y, s, hp: 1, hitAt: 0, dir: 0, turn: 0, stunUntil: 0, tint: 0, base: 1, noted: true, w: boss.w, h: boss.h, bornAt: now, off: { dx: x - boss.x, dy: y - boss.y }, ph: Math.random() * 6 };
+    sc.slimes.push(cl); sc.clones.push(cl);
+    for (let k = 0; k < 8; k++) hazeUp(sc, x, y, 80);
+  }
+}
+const dropClone = (sc, cl) => { const i = sc.slimes.indexOf(cl); if (i >= 0) sc.slimes.splice(i, 1); const j = sc.clones?.indexOf(cl); if (j >= 0) sc.clones.splice(j, 1); cl.fake?.destroy(); sc.tweens.killTweensOf(cl.s); cl.hp = 0; };
+export function popClone(sc, cl) {
+  sc.float(cl.x, cl.y - cl.s.displayHeight, 'a mirage! (wasted shot)', '#ffd0a0');
+  for (let k = 0; k < 16; k++) puff(sc, cl.x + (Math.random() - 0.5) * 60, cl.y - Math.random() * 120, { r: 8, col: 0x5a5048, a: 0.5, add: false, vx: (Math.random() - 0.5) * 60, vy: -30 - Math.random() * 40, ms: 900, grow: 2.6, depth: 6900 });
+  const s = cl.s; dropClone(sc, cl); sc.tweens.add({ targets: s, alpha: 0, duration: 160, onComplete: () => s.destroy() });
+}
+export function mirageTick(sc, cl, time, dt) {
+  const D = sc.dun, boss = D?.boss, M = boss?.cfg.dboss.drake?.mirage;
+  if (!boss || !M || boss.hp <= 0 || time - cl.bornAt > M.ms) { const s = cl.s; dropClone(sc, cl); sc.tweens.add({ targets: s, alpha: 0, duration: 500, onComplete: () => s.destroy() }); return; }
+  const k = Math.min(1, dt * 2.2);   // drifts after him, a little behind, so it reads as an echo
+  cl.x += (boss.x + cl.off.dx - cl.x) * k; cl.y += (boss.y + cl.off.dy - cl.y) * k;
+  if (cl.s.texture.key !== boss.s.texture.key && sc.textures.exists(boss.s.texture.key)) cl.s.setTexture(boss.s.texture.key);
+  cl.s.setFlipX(boss.s.flipX).setDisplaySize(boss.s.displayWidth, boss.s.displayHeight).setPosition(cl.x + 2.5 * Math.sin(time / 70 + cl.ph), cl.y).setDepth(cl.y);
+  if (!cl.s.scene.tweens.isTweening(cl.s)) cl.s.setAlpha(0.38 + 0.14 * Math.sin(time / 120 + cl.ph));
+  if (Math.random() < dt * 9) hazeUp(sc, cl.x, cl.y, 120);
+  // in the rear window their chest patch flickers pale; only the real one burns solid gold
+  const rear = boss.bst?.phase === 'rear', c = boss.pt?.chest;
+  if (rear && c) { cl.fake ||= sc.add.ellipse(0, 0, 40, 46, 0xdff4ff, 0.4).setBlendMode(Phaser.BlendModes.ADD).setDepth(7001); cl.fake.setPosition(cl.x + (c[0] - boss.x), cl.y + (c[1] - boss.y)).setAlpha(0.18 + 0.3 * Math.abs(Math.sin(time / 55 + cl.ph))); }
+  else if (cl.fake) { cl.fake.destroy(); cl.fake = null; }
+}
+// the real one casts a shadow; the mirages never do
+export function realShadow(sc, sl, w) {
+  sl.shadow ||= sc.add.ellipse(0, 0, w * 0.7, 30, 0x000000, 0.34).setDepth(1);
+  sl.shadow.setPosition(sl.x, sl.y + 3).setDepth(Math.max(0, sl.y - 3));
 }
