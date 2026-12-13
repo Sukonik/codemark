@@ -22,6 +22,14 @@ ij["adaptations"] = {
   "fortified": {"name": "Fortified", "color": "#e8c038", "hp": 1.5, "damage": 1.25, "blurb": "Tougher and hits harder."},
   "summoning": {"name": "Summoning", "color": "#e87ac8", "everyMs": 9000, "max": 2, "hp": 0.35, "blurb": "Calls smaller kin to fight for it."},
   "reflective": {"name": "Reflective", "color": "#e8f0ff", "chance": 0.35, "back": 0.15, "blurb": "Throws some ranged attacks back at you."}},
+ "unique": {
+  "_doc": "Unique mutations (v0.36.5). Rare on ordinary adapted enemies (uniqueChance), and common on super-tier enemies (superUniqueChance), which also adapt more often (superChance). Dungeon bosses and the Rot Mother are not changed.",
+  "uniqueChance": 0.03, "superUniqueChance": 0.5, "superChance": 0.6,
+  "vampiric": {"name": "Vampiric", "color": "#c83a4a", "heal": 0.25, "blurb": "Heals a quarter of the damage it deals to you."},
+  "enraged": {"name": "Enraged", "color": "#ff5a2a", "below": 0.4, "speed": 1.4, "damage": 1.3, "blurb": "Below 40% health it goes berserk: faster and harder hitting."},
+  "thorned": {"name": "Thorned", "color": "#7ab84a", "back": 0.1, "blurb": "Melee attackers take a tenth of the damage they deal."},
+  "splitting": {"name": "Splitting", "color": "#d8a8e8", "below": 0.5, "count": 2, "hp": 0.35, "blurb": "At half health it splits off two smaller kin."},
+  "stalwart": {"name": "Stalwart", "color": "#c8a858", "cap": 0.15, "blurb": "No single hit can take more than 15% of its health."}},
  "elements": {
   "fire": {"name": "Fire", "color": "#ff7a3a", "weak": ["water"], "resist": ["nature", "light"], "immune": ["fire"]},
   "water": {"name": "Water", "color": "#3a9aff", "weak": ["lightning", "nature"], "resist": ["fire", "ice"], "immune": ["water"]},
@@ -52,6 +60,12 @@ ij["adaptations"]["lumen"] = {
   "fortified": "Fortified. Big, tough and annoyed. I do not know the science.",
   "summoning": "Summoning. It is probably going to call its friends. That is what I would do.",
   "reflective": "Reflective. Maybe it bounces things back? I would not throw anything you want to keep."},
+ "unique": {
+  "vampiric": "Vampiric. It probably drinks your health. I would say do not get hit, but that is the whole game.",
+  "enraged": "Enraged. I think it gets angrier when it is losing. Relatable, honestly.",
+  "thorned": "Thorned. My guess is hitting it up close hurts you back. Ranged might be kinder. Or I am wrong.",
+  "splitting": "Splitting. It is going to turn into several of itself. I would panic early and save time.",
+  "stalwart": "Stalwart. One huge hit will not do it. Many small ones, maybe. I am just a lamp."},
  "absolute": "That one shrugs off plain weapons completely. I have no idea why. Maybe it is the glow. Try an element, any element, and tell me what happens."}
 save("data/items.json", ij)
 mj = load("data/magic.json")

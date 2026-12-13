@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.36.5",
+   "name": "Bestiary and Unique Mutations",
+   "date": "2026-12-12",
+   "commit": "pending",
+   "summary": "A new Adaptations page in the Bestiary records what you have met, with Lumen guessing about the rest, and five unique mutations that are rare on ordinary foes and common on the toughest creatures.",
+   "highlights": [
+    "Bestiary > Adaptations: eight element cards, seven mutation cards, unique mutations and Absolute Physical Resistance",
+    "Cards fill in with real facts (weaknesses, resistances) once you have met that adaptation",
+    "Until then, Lumen's guess is shown instead",
+    "Five unique mutations: Vampiric, Enraged, Thorned, Splitting and Stalwart",
+    "Super-tier creatures adapt more often (60%) and carry a unique mutation half the time",
+    "Ordinary foes roll a unique mutation about 3% of the time",
+    "Unique foes get labels and tints like the others",
+    "Dungeon bosses and the Rot Mother are unchanged",
+    "Old saves load as they are; the log is a new field filled by defaults"
+   ],
+   "screenshots": [
+    "bestiary-adaptations-desktop.jpg",
+    "bestiary-adaptations-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.36.4",
    "name": "Kingdom 6: The Swamp and Lumot",
    "date": "2026-12-12",

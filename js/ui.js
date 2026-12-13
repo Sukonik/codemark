@@ -810,6 +810,20 @@ function renderBestiary() {
   }).join('');
   return `<p>Everything you have met is written down here. Seen ${seen} of ${ids.length}.</p><ul class="list">${rows}</ul>`;
 }
+// v0.36.5: the Bestiary's field notes on Adaptations. A card shows the real facts once you have met it; until then, Lumen's guess.
+function renderAdaptations() {
+  const A = G.adaptConfig(), L = G.S.adaptLog || {}; if (!A) return '<p>Nothing here yet.</p>';
+  const chip = (txt, col) => `<span class="r-badge" style="border-color:${col};color:${col}">${esc(txt)}</span>`, nm = id => A.elements[id].name;
+  const total = Object.keys(A.elements).length + Object.keys(A.mutations).length + Object.keys(A.unique).filter(k => typeof A.unique[k] === 'object').length;
+  const met = Object.keys(L).filter(k => k !== 'abs').length;
+  const card = (key, name, col, body, guess) => L[key] ? `<li class="row"><span class="grow">${chip(name, col)} <small>met ${L[key]} time${L[key] === 1 ? '' : 's'}</small><br><small>${body}</small></span></li>` : `<li class="row"><span class="grow"><b>???</b><br><small><i>Lumen guesses: ${esc(guess)}</i></small></span></li>`;
+  const els = Object.entries(A.elements).map(([id, e]) => card('e:' + id, e.name, e.color, `Weak to ${e.weak.map(nm).join(' and ')}. Resists ${e.resist.map(nm).join(' and ')}. Immune to ${nm(id)}. Plain weapons do a quarter damage.`, A.lumen.elements[id])).join('');
+  const muts = Object.entries(A.mutations).map(([id, m]) => card('m:' + id, m.name, m.color, esc(m.blurb), A.lumen.mutations[id])).join('');
+  const uni = Object.entries(A.unique).filter(([, u]) => typeof u === 'object').map(([id, u]) => card('u:' + id, u.name, u.color, esc(u.blurb) + ' <b>Unique.</b>', A.lumen.unique[id])).join('');
+  const abs = L.abs ? `<li class="row"><span class="grow">${chip('Absolute Physical Resistance', '#ff9d8f')} <small>met ${L.abs} time${L.abs === 1 ? '' : 's'}</small><br><small>Plain weapons do nothing. Only elements hurt it.</small></span></li>` : `<li class="row"><span class="grow"><b>???</b><br><small><i>Lumen guesses: ${esc(A.lumen.absolute)}</i></small></span></li>`;
+  return `<p>About ${Math.round(A.chance * 100)} in 100 foes are adapted. Weapons and spells with an element count as elemental, not plain. Met ${met} of ${total}.</p>
+    <h4>Elements</h4><ul class="list">${els}</ul><h4>Mutations</h4><ul class="list">${muts}</ul><h4>Unique mutations</h4><p><small>Rare, and common on the toughest creatures.</small></p><ul class="list">${uni}</ul><h4>Absolute</h4><ul class="list">${abs}</ul>`;
+}
 export function openInvest(id) {
   const i = G.investments().find(x => x.id === id); if (!i) return;
   openSheet(i.name, [{
@@ -885,7 +899,7 @@ const MENU = [
   { id: 'spells', label: 'Magic', pages: ['magic'] },
   { id: 'quests', label: 'Quests', pages: ['quests', 'questCompass', 'jobs', 'story'] },
   { id: 'status', label: 'Status', pages: ['status'] },
-  { id: 'world', label: 'World', pages: ['worldmap', 'map', 'land', 'farm', 'guilds', 'houses', 'bestiary', 'log'] },
+  { id: 'world', label: 'World', pages: ['worldmap', 'map', 'land', 'farm', 'guilds', 'houses', 'bestiary', 'adapt', 'log'] },
   { id: 'business', label: 'Business', pages: ['books', 'reports', 'ventures'] },
   { id: 'people', label: 'People', pages: ['followers', 'companions', 'staff', 'horse', 'vehicle', 'markbook'] },
   { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
@@ -919,6 +933,7 @@ export function openMenu(active) {
     { id: 'guilds', label: 'Guilds', render: renderGuilds },
     { id: 'houses', label: 'Houses', render: renderHouses },
     { id: 'bestiary', label: 'Bestiary', render: renderBestiary },
+    { id: 'adapt', label: 'Adaptations', render: renderAdaptations },
     { id: 'log', label: 'Log', render: renderLog },
     { id: 'followers', label: 'Followers', render: renderFollowers, bind: bindFollowers, on: G.followersOn() },
     { id: 'horse', label: 'Horse', render: renderHorse, bind: bindHorse, on: !!G.horse() },

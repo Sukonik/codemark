@@ -691,7 +691,7 @@ export class WorldScene extends Phaser.Scene {
       if (d < 280 && !sl.noted) { sl.noted = true; G.noteMob(sl.kind, 'seen'); }
       if (sl.windUntil && time >= sl.windUntil) { sl.windUntil = 0; sl.lungeUntil = time + cfg.lunge.ms; }
       if (!stunned && !sl.leaving && !calm && (cfg.jungle || cfg.desert)) this.mobSkills(sl, cfg, d, time);
-      let spd = cfg.speed * (sl.ad?.mutations.includes('evasive') ? G.adaptConfig().mutations.evasive.speed : 1);
+      let spd = cfg.speed * (sl.ad?.mutations.includes('evasive') ? G.adaptConfig().mutations.evasive.speed : 1) * (sl.enraged ? G.adaptConfig().unique.enraged.speed : 1);
       if (stunned) { /* frozen */ }
       else if (sl.leaving) {
         const cave = sp.cave && G.D.world.caves.find(c => c.id === sp.cave);
@@ -754,13 +754,14 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S;
     const pk = this.sailing ? G.activeBoat().perk : null;   // v0.22.3: pirate ship perks
     if (pk?.evade && Math.random() < pk.evade) { this.float(this.player.x, this.player.y - 40, 'Dodged', '#9fe0ff'); return; }
-    let dmgIn = cfg.damage * G.damageTakenFactor() * (sl.dmgMul || 1);
+    let dmgIn = cfg.damage * G.damageTakenFactor() * (sl.dmgMul || 1) * (sl.enraged ? G.adaptConfig().unique.enraged.damage : 1);
     if (this.time.now < (this.braceUntil || 0)) dmgIn *= 1 - this.braceReduce;
     const blk = G.equippedWeapon().block || 0; if (blk) dmgIn *= 1 - blk;
     if (this.sailing) dmgIn *= 1 - G.activeBoat().reduce; else if (G.vehRiding()) dmgIn *= 1 - G.vehReduce();   // v0.21.7: the motorcycle and the car soak a share of mob damage
     if (cfg.sea) dmgIn *= 1 - Math.min(0.8, G.gearStat('waterResist') / 100);   // v0.14.2: the Brine-Soaked Cloak eases water damage
     dmgIn = Math.max(1, Math.round(dmgIn));
     S.hp = Math.max(0, S.hp - dmgIn);
+    if (sl.ad?.unique === 'vampiric' && sl.hp > 0) { sl.hp = Math.min(sl.maxHp, sl.hp + dmgIn * G.adaptConfig().unique.vampiric.heal); this.float(sl.x, sl.y - 60, 'drains', '#c83a4a'); }   // v0.36.5
     this.cameras.main.shake(120, 0.004);
     this.player.setTint(0xff7766); this.time.delayedCall(140, () => this.player.clearTint());
     this.float(S.pos.x, S.pos.y - 40, '-' + dmgIn, '#ff9d8f');
@@ -798,16 +799,25 @@ export class WorldScene extends Phaser.Scene {
     const ad = sl.ad, A = G.adaptConfig(), S = G.S; if (!ad || !A) return;
     if (sl.label) { sl.label.setPosition(sl.x, sl.y - (sl.cfg.big ? 78 : 46)); sl.label.setAlpha(d < 420 ? 1 : 0.5); }
     if (!sl.adNoted && d < 260) {
-      sl.adNoted = true;                                                          // Lumen knows nothing about adaptations and guesses, for fun (data: adaptations.lumen)
+      sl.adNoted = true; G.noteAdapt(ad);                                         // v0.36.5: the Bestiary notes it. Lumen knows nothing about adaptations and guesses, for fun (data: adaptations.lumen)
       const L = A.lumen, seen = typeof S.tips.adaptSeen === 'object' && S.tips.adaptSeen ? S.tips.adaptSeen : (S.tips.adaptSeen = {})   /* v0.36.3 saves stored 1 here */, say = [];
       if (L && !seen.first) { seen.first = 1; say.push(L.first[Math.floor(Math.random() * L.first.length)]); }
-      for (const k of [ad.element && 'e:' + ad.element, ...ad.mutations.map(m => 'm:' + m), ad.absolute && 'abs']) {
+      for (const k of [ad.element && 'e:' + ad.element, ...ad.mutations.map(m => 'm:' + m), ad.unique && 'u:' + ad.unique, ad.absolute && 'abs']) {
         if (!k || seen[k] || say.length >= 2) continue; seen[k] = 1;
-        say.push(k === 'abs' ? L?.absolute : k[0] === 'e' ? L?.elements[k.slice(2)] : L?.mutations[k.slice(2)]);
+        say.push(k === 'abs' ? L?.absolute : k[0] === 'e' ? L?.elements[k.slice(2)] : k[0] === 'u' ? L?.unique[k.slice(2)] : L?.mutations[k.slice(2)]);
       }
       const line = say.filter(Boolean).join(' '); if (line) lumen(line, 9000);
     }
     if (sl.shield < (sl.maxShield || 0) && time - (sl.hurtAt || 0) > A.mutations.shielded.regenAfterMs) { sl.shield = sl.maxShield; this.float(sl.x, sl.y - 60, 'shield back', '#6ab8ff'); }
+    const U = A.unique;
+    if (ad.unique === 'enraged' && !sl.enraged && sl.hp > 0 && sl.hp <= sl.maxHp * U.enraged.below) { sl.enraged = true; this.float(sl.x, sl.y - 66, 'enraged!', '#ff5a2a'); this.cameras.main.shake(100, 0.003); }
+    if (ad.unique === 'splitting' && !sl.split && sl.hp > 0 && sl.hp <= sl.maxHp * U.splitting.below) {
+      sl.split = true; this.float(sl.x, sl.y - 66, 'splits!', '#d8a8e8');
+      for (let k = 0; k < U.splitting.count; k++) {
+        const before = this.slimes.length; this.trySpawn({ enemy: sl.kind, rect: [Math.floor(sl.x / T) - 2 + k, Math.floor(sl.y / T) - 2, Math.floor(sl.x / T) + 2 + k, Math.floor(sl.y / T) + 2], max: 99, summon: true, hours: null, coolUntil: 0 });
+        if (this.slimes.length > before) this.slimes[this.slimes.length - 1].owner = sl;
+      }
+    }
     if (ad.mutations.includes('regenerative') && sl.hp < sl.maxHp && time - (sl.hurtAt || 0) > A.mutations.regenerative.idleMs) sl.hp = Math.min(sl.maxHp, sl.hp + sl.maxHp * A.mutations.regenerative.pctPerSec * dt);
     if (ad.mutations.includes('summoning') && !sl.leaving && d < 320 && time > (sl.nextSummon || 0)) {
       sl.nextSummon = time + A.mutations.summoning.everyMs;
@@ -828,6 +838,8 @@ export class WorldScene extends Phaser.Scene {
     if (ad.mutations.includes('reflective') && src === 'ranged' && Math.random() < A.mutations.reflective.chance) {
       const back = Math.max(1, Math.round(dmg * A.mutations.reflective.back)); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); this.float(sl.x, sl.y - 54, 'reflected', '#e8f0ff'); refreshHud(); return 0;
     }
+    if (ad.unique === 'stalwart') { const cap = Math.max(1, Math.ceil(sl.maxHp * A.unique.stalwart.cap)); if (dmg > cap) { dmg = cap; this.float(sl.x, sl.y - 54, 'holds firm', '#c8a858'); } }
+    if (ad.unique === 'thorned' && src === 'melee') { const back = Math.max(1, Math.round(dmg * A.unique.thorned.back)); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); this.float(sl.x, sl.y - 54, 'thorns', '#7ab84a'); refreshHud(); }
     if (sl.shield > 0) {
       const k = src === 'magic' ? A.mutations.shielded.spellBreak : 1, amt = dmg * k;
       if (amt <= sl.shield) { sl.shield -= amt; sl.hurtAt = this.time.now; this.float(sl.x, sl.y - 54, 'shield', '#6ab8ff'); return 0; }
