@@ -5,11 +5,24 @@ import * as G from './state.js';
 const ADD = () => Phaser.BlendModes.ADD;
 const T = 32, MZ = 2;   // magma tiles are 2x2 floor tiles so they read at fight zoom
 
-// body points in world space, flipped with him; set every tick by bodyPoints()
-export function bodyPoints(sl, def, kx, ky) {
-  const flip = sl.s.flipX ? -1 : 1;
-  const at = (f) => [sl.x + (f[0] - 0.5) * sl.w * kx * flip, sl.y - (sl.lift || 0) - 0.92 * sl.h * ky + f[1] * sl.h * ky];
-  sl.pt = { at, mouth: at(def.mouth), eye: at(def.eye), nostril: at(def.nostril || def.mouth), chest: at(def.chest || def.patch), wings: (def.wings || []).map(at), flip };
+// v0.36.17: the pose a phase uses (art/urulok_<pose>.webp, data/bosses.json urulok.poses). 'base' is the original art.
+export function poseKey(def, st, time, ph) {
+  const cast = { napalm: 'magma', gust: 'wing', gaze: 'guard', smoke: 'smoke', claw: 'claw', tail: 'tail' };
+  if (ph === 'rear') return 'roar';
+  if (ph === 'exhale') return 'breath';
+  if (ph === 'stunned' || ph === 'recover') return 'smoke';
+  if (ph === 'cast') return st.cur === 'dive' ? (time - st.phaseAt < 500 ? 'crouch' : 'wing') : cast[st.cur] || 'base';
+  return st.enraged ? 'guard' : 'base';
+}
+export function poseData(def, key) {
+  const b = { size: def.size, eye: def.eye, mouth: def.mouth, patch: def.patch, chest: def.chest, wings: def.wings, nostril: def.nostril };
+  return key === 'base' || !def.poses?.[key] ? b : { ...b, chest: null, nostril: null, wings: null, ...def.poses[key] };
+}
+// body points in world space (for the current pose), flipped with him; set every tick
+export function bodyPoints(sl, def, kx, ky, pose) {
+  const flip = sl.s.flipX ? -1 : 1, pw = pose.size[0], ph = pose.size[1];
+  const at = (f) => [sl.x + (f[0] - 0.5) * pw * kx * flip, sl.y - (sl.lift || 0) - 0.92 * ph * ky + f[1] * ph * ky];
+  sl.pt = { at, mouth: at(pose.mouth), eye: at(pose.eye), nostril: at(pose.nostril || pose.mouth), chest: at(pose.chest || pose.patch), wings: (pose.wings || def.wings || []).map(at), flip };
   return sl.pt;
 }
 
@@ -172,4 +185,31 @@ export function victoryBurst(sc, x, y, n) {
     const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.6, v = 90 + Math.random() * 170;
     puff(sc, x + (Math.random() - 0.5) * 80, y, { r: 3 + Math.random() * 3, col: Math.random() < 0.3 ? 0xfff3c0 : 0xffc83a, a: 1, vx: Math.cos(a) * v * 0.6, vy: Math.sin(a) * v + 90, ms: 1300 + Math.random() * 600, grow: 0.9, ease: 'Quad.easeOut' });
   });
+}
+
+// ---- close attacks (v0.36.17) ----
+// claw strike: a fan in front of him fills in, then three gold slashes land
+export function clawFan(sc, sl, a, then) {
+  const ox = sl.x + a.ux * 40, oy = sl.y - 40, ang = Math.atan2(a.uy, a.ux), r = a.range, h = a.arc / 2;
+  const fan = sc.add.triangle(ox, oy, 0, 0, r * Math.cos(ang - h), r * Math.sin(ang - h), r * Math.cos(ang + h), r * Math.sin(ang + h), 0xff5a1a, 0.12).setOrigin(0, 0).setStrokeStyle(2, 0xffd36a).setDepth(7000);
+  sc.tweens.add({ targets: fan, fillAlpha: 0.5, duration: a.warn, onComplete: () => {
+    fan.destroy();
+    for (let i = -1; i <= 1; i++) { const g = sc.add.graphics().setDepth(7003).setBlendMode(ADD()); g.lineStyle(5, 0xffd36a, 0.95); const aa = ang + i * 0.28; g.lineBetween(ox + Math.cos(aa) * 20, oy + Math.sin(aa) * 20, ox + Math.cos(aa) * r, oy + Math.sin(aa) * r); sc.tweens.add({ targets: g, alpha: 0, duration: 260, onComplete: () => g.destroy() }); }
+    for (let k = 0; k < 10; k++) puff(sc, ox + Math.cos(ang) * r * 0.7, oy + Math.sin(ang) * r * 0.7, { r: 3, col: 0xffb347, vx: (Math.random() - 0.5) * 90, vy: (Math.random() - 0.5) * 60, ms: 420 });
+    then && then(ang, h);
+  } });
+}
+// tail sweep: a ring of fire marks his reach, then the tail lashes round it
+export function tailSweep(sc, sl, a, then) {
+  const ring = sc.add.circle(sl.x, sl.y - 10, 10, 0xff5a1a, 0.1).setStrokeStyle(2, 0xffd36a).setDepth(7000);
+  sc.tweens.add({ targets: ring, radius: a.radius, fillAlpha: 0.32, duration: a.warn, onComplete: () => {
+    ring.destroy();
+    const g = sc.add.graphics().setDepth(7003).setBlendMode(ADD()), t0 = sc.time.now;
+    const ev = sc.time.addEvent({ delay: 20, loop: true, callback: () => {
+      const k = (sc.time.now - t0) / 280; if (k >= 1) { ev.remove(); g.destroy(); return; }
+      g.clear(); g.lineStyle(6, 0xffe28a, 1 - k); g.beginPath(); g.arc(sl.x, sl.y - 10, a.radius * 0.92, k * Math.PI * 2 - 1.0, k * Math.PI * 2); g.strokePath();
+    } });
+    dust(sc, sl.x, sl.y, a.radius);
+    then && then();
+  } });
 }

@@ -2,9 +2,9 @@
 // boss rules from js/boss.js and data/bosses.json. Everything here is drawing and wiring; the rules are tested in Node.
 import * as G from './state.js';
 import { UI, toast, dialog, lumen, refreshHud, banner } from './ui.js';
-import { makeBossArt } from './bossart.js';
+import { makeBossArt, loadPoseArt } from './bossart.js';
 import { jonDown, jonAfterBoss } from './jon.js';
-import { victoryBurst, bodyPoints, ambient, flame, flameJet, spit, wingGust, gazeBeam, diveShadow, dust, smokeBurst, magmaTick, clearFx } from './urulokfx.js';
+import { poseKey, poseData, clawFan, tailSweep, victoryBurst, bodyPoints, ambient, flame, flameJet, spit, wingGust, gazeBeam, diveShadow, dust, smokeBurst, magmaTick, clearFx } from './urulokfx.js';
 import { newBoss, bossHurt, bossStep, exposed } from './boss.js';
 
 const T = 32;
@@ -78,6 +78,7 @@ function spawnBoss(sc, d) {
   sc.tweens.add({ targets: s, alpha: 1, duration: 700 });
   const cfg = { name: def.name, tier: 'boss', hp: def.hp, damage: def.damage, speed: def.speed, xp: def.xp, hitMs: def.hitMs, big: true, dboss: def };
   const sl = { kind: def.id, cfg, sp: { dboss: true, rect: [0, 0, 0, 0] }, x, y, s, hp: def.hp, hitAt: 0, dir: 0, turn: 0, stunUntil: 0, tint: 0, base: 1, bst: newBoss(def, sc.time.now), noted: true, w, h };
+  if (def.poses) loadPoseArt(sc, def);   // v0.36.17: the ten poses load when the fight starts, not at game start
   sc.slimes.push(sl); sc.dun.boss = sl; sc.dun.bossDungeon = d;
   if (!sc.dun.intro[def.id]) { sc.dun.intro[def.id] = true; dialog(def.intro); }
 }
@@ -130,21 +131,31 @@ export function bossTick(sc, sl, time, dt, d) {
   if (sc.time.now - (sl.hurtAt || 0) > 120) {
     if (ph === 'windup' || ph === 'slamWarn' || ph === 'inhale' || ph === 'rear') sl.s.setTint(Math.floor(time / 110) % 2 ? 0xffe9a0 : 0xffffff);
     else if (open && !def.drake) sl.s.setTint(Math.floor(time / 200) % 2 ? 0x9fe8ff : 0xffffff);
-    else if (st.enraged) sl.s.setTint(0xffb0a0); else sl.s.clearTint();
+    else if (st.enraged && !(def.poses && sl.poseKey && sl.poseKey !== 'base')) sl.s.setTint(0xffb0a0); else sl.s.clearTint();
   }
   sl.s.setAlpha(1);
   if (def.drake && def.patch) {   // v0.36.12 Urulok's real art, enhanced for play: breathing, a roar when he rears, pulsing eye, throat and heart-patch glows (all overlays, flipped with him)
     const flip = sl.s.flipX ? -1 : 1, rear = ph === 'rear', stun = ph === 'stunned', pulse = 0.55 + 0.45 * Math.sin(time / 90), br = Math.sin(time / 650);
     const kx = (rear ? 1.04 : 1) * (1 - 0.006 * br), ky = (rear ? 1.08 : 1) * (1 + 0.012 * br) * (ph === 'knee' ? 0.86 : 1);   // breathing; he rises up on his legs to roar
-    sl.s.setDisplaySize(sl.w * kx, sl.h * ky);
-    const pt = bodyPoints(sl, def, kx, ky), at = (f) => [pt.at(f)[0], pt.at(f)[1]];
+    // v0.36.17: each phase has its own pose (a texture swap with a quick cross-fade), falling back to the original art until the pose has loaded
+    let key = def.poses ? poseKey(def, st, time, ph) : 'base';
+    if (sl.forcePose && time < sl.forcePoseUntil) key = sl.forcePose;
+    if (key !== 'base' && !sc.textures.exists('boss_urulok_' + key)) key = 'base';
+    if (key !== sl.poseKey) {
+      if (sl.poseKey !== undefined && sc.textures.exists(sl.s.texture.key)) { const gh = sc.add.image(sl.s.x, sl.s.y, sl.s.texture.key).setOrigin(0.5, 0.92).setFlipX(sl.s.flipX).setDisplaySize(sl.s.displayWidth, sl.s.displayHeight).setDepth(sl.s.depth + 1); sc.tweens.add({ targets: gh, alpha: 0, duration: 140, onComplete: () => gh.destroy() }); }
+      sl.s.setTexture(key === 'base' ? 'boss_urulok' : 'boss_urulok_' + key); sl.poseKey = key;
+    }
+    const pose = poseData(def, key), pw = pose.size[0], pHt = pose.size[1];
+    sl.s.setDisplaySize(pw * kx, pHt * ky);
+    if (key !== 'base') sl.s.clearTint();
+    const pt = bodyPoints(sl, def, kx, ky, pose), at = (f) => [pt.at(f)[0], pt.at(f)[1]];
     const glow = (k, w, h, col) => sl[k] || (sl[k] = sc.add.ellipse(0, 0, w, h, col, 0.5).setBlendMode(Phaser.BlendModes.ADD).setDepth(7001));
     const P = glow('patch', 40, 46, 0xffd56a), E = glow('eyeFx', 34, 22, 0xffa030), M = glow('mouthFx', 96, 70, 0xff8a2a);
-    P.setPosition(...at(def.patch)); P.setFillStyle(stun ? 0x9fe8ff : 0xffd56a, rear ? 0.35 + 0.5 * pulse : stun ? 0.7 : 0.14 + 0.06 * Math.sin(time / 600)); P.setScale(rear ? 1.2 + 0.5 * pulse : stun ? 1.4 : 0.8);
+    P.setPosition(...at(pose.patch)); P.setFillStyle(stun ? 0x9fe8ff : 0xffd56a, rear ? 0.35 + 0.5 * pulse : stun ? 0.7 : 0.14 + 0.06 * Math.sin(time / 600)); P.setScale(rear ? 1.2 + 0.5 * pulse : stun ? 1.4 : 0.8);
     const rage = st.enraged ? 1 : 0, blink = Math.sin(time / 2300) > 0.97 ? 0 : 1;   // an occasional blink
-    E.setPosition(...at(def.eye)); E.setAlpha((0.28 + 0.22 * Math.sin(time / 420) + 0.3 * rage + (rear ? 0.25 : 0)) * blink); E.setScale(1 + 0.4 * rage + (rear ? 0.3 : 0));
+    E.setPosition(...at(pose.eye)); E.setAlpha((key !== 'base' ? 0.6 : 1) * (0.28 + 0.22 * Math.sin(time / 420) + 0.3 * rage + (rear ? 0.25 : 0)) * blink); E.setScale(1 + 0.4 * rage + (rear ? 0.3 : 0));
     ambient(sc, sl, def, st, time, dt, ph); if (def.fx) magmaTick(sc, sl, def, st, time, arenaOf(sc.dun.bossDungeon));
-    M.setPosition(...at(def.mouth)); M.setAlpha(0.12 + 0.1 * Math.sin(time / 380) + 0.25 * rage + (ph === 'rear' || ph === 'exhale' ? 0.45 : 0) + (ph === 'cast' ? 0.2 : 0)); M.setScale(1 + (ph === 'exhale' ? 0.7 : 0));
+    M.setPosition(...at(pose.mouth)); M.setAlpha((key !== 'base' ? 0.55 : 1) * (0.12 + 0.1 * Math.sin(time / 380) + 0.25 * rage + (ph === 'rear' || ph === 'exhale' ? 0.45 : 0) + (ph === 'cast' ? 0.2 : 0))); M.setScale(1 + (ph === 'exhale' ? 0.7 : 0));
   }
 }
 function ring(sc, x, y, r, col, ms) { const c = sc.add.circle(x, y, 8, col, 0.3).setStrokeStyle(2, 0xffffff).setDepth(7000); sc.tweens.add({ targets: c, radius: r, alpha: 0.05, duration: ms, onComplete: () => c.destroy() }); }
@@ -220,11 +231,21 @@ function bossAct(sc, sl, def, a, time, ux, uy) {
       }
       break;
     }
+    case 'claw': {   // v0.36.17 close attack: a fan in front of him fills in, then three slashes land
+      sc.float(sl.x, sl.y - sl.h, 'CLAW!', '#ffb060');
+      clawFan(sc, sl, a, (ang, half) => { const dx = S.pos.x - sl.x, dy = S.pos.y - 10 - sl.y, dd = Math.hypot(dx, dy) || 1, off = Math.abs(((Math.atan2(dy, dx) - ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI); sc.cameras.main.shake(160, 0.006); if (dd < a.range + 30 && off < half + 0.15) sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); });
+      break;
+    }
+    case 'tail': {   // v0.36.17 close attack: a ring marks his reach, then the tail lashes round
+      sc.float(sl.x, sl.y - sl.h, 'TAIL SWEEP!', '#ffb060');
+      tailSweep(sc, sl, a, () => { const dx = S.pos.x - sl.x, dy = S.pos.y - sl.y, dd = Math.hypot(dx, dy) || 1; sc.cameras.main.shake(220, 0.008); if (dd < a.radius) { sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); sc.moveBody(S.pos, dx / dd * a.push, dy / dd * a.push); } });
+      break;
+    }
     case 'dive': {   // he beats up off the ground (his body rises), a shadow grows where he will land, dust and a ring on impact
       const tx = S.pos.x, ty = S.pos.y; sc.float(sl.x, sl.y - sl.h, 'DIVE! Move!', '#ffb060'); ring(sc, tx, ty, a.radius, 0xffb060, a.warn); diveShadow(sc, tx, ty, a.radius, a.warn);
       sc.tweens.add({ targets: sl, lift: 150, duration: 500, ease: 'Sine.easeOut' });
       sc.time.delayedCall(a.warn - 160, () => sc.tweens.add({ targets: sl, lift: 0, duration: 160, ease: 'Quad.easeIn' }));
-      sc.time.delayedCall(a.warn, () => { ring(sc, tx, ty, a.radius, 0xffffff, 260); dust(sc, tx, ty, a.radius); sc.cameras.main.shake(300, 0.012); sl.lift = 0; if (Math.hypot(S.pos.x - tx, S.pos.y - ty) < a.radius) sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); });
+      sc.time.delayedCall(a.warn, () => { ring(sc, tx, ty, a.radius, 0xffffff, 260); dust(sc, tx, ty, a.radius); sc.cameras.main.shake(300, 0.012); sl.lift = 0; if (def.poses) { sl.forcePose = 'wing'; sl.forcePoseUntil = sc.time.now + 450; } if (Math.hypot(S.pos.x - tx, S.pos.y - ty) < a.radius) sc.hitPlayer(sl, { damage: a.dmg, cause: 'boss' }); });
       break;
     }
     case 'gust': {   // a hurricane of wing beats
@@ -264,7 +285,8 @@ function bossDown(sc, sl) {
   sc.tweens.add({ targets: sl.s, alpha: 0, duration: def.mechanic === 'duel' ? 1200 : def.drake ? 1600 : 700, onComplete: () => { sl.s.destroy(); for (const k of ['patch', 'eyeFx', 'mouthFx']) sl[k]?.destroy(); } });
   if (def.drake) clearFx(sc);
   if (def.drake) for (const k of ['patch', 'eyeFx', 'mouthFx']) if (sl[k]) sc.tweens.add({ targets: sl[k], alpha: 0, duration: 900 });   // his inner fire fades
-  if (def.drake) sc.tweens.add({ targets: sl.s, y: sl.s.y + 26, scaleY: sl.s.scaleY * 0.92, duration: 1600 });   // the body lowers
+  if (def.drake && def.poses?.rest && sc.textures.exists('boss_urulok_rest')) { sc.tweens.killTweensOf(sl.s); sl.s.setTexture('boss_urulok_rest').clearTint().setAlpha(1).setDisplaySize(def.poses.rest.size[0], def.poses.rest.size[1]); sc.tweens.add({ targets: sl.s, alpha: 0, delay: 3500, duration: 3200, onComplete: () => { sl.s.destroy(); for (const k of ['patch', 'eyeFx', 'mouthFx']) sl[k]?.destroy(); } }); }   // v0.36.17: he lies down and stays a while
+  else if (def.drake) sc.tweens.add({ targets: sl.s, y: sl.s.y + 26, scaleY: sl.s.scaleY * 0.92, duration: 1600 });   // the body lowers
   sc.cameras.main.flash(300, 255, 255, 255);
   if (def.victory) { banner(def.victory.banner, def.victory.sub); victoryBurst(sc, sl.x, sl.y - sl.h * 0.4, def.victory.coins || 40); sc.cameras.main.shake(700, 0.006); }   // v0.36.14
   G.addXp('melee', def.xp); G.noteMob?.(def.id, 'kills');

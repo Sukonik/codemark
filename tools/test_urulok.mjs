@@ -18,7 +18,11 @@ assert.ok(!bossHurt(U, newBoss(U, 0), 20, 'melee', 1000).events.length);
 // 3. the AI cycles attacks, then rears back for exactly the window; no ranged hit means he breathes
 st = newBoss(U, 0); let now = 0; const seen = new Set(), ctx = { dist: 120, ux: 1, uy: 0 }; let rear = 0, breath = 0;
 for (let i = 0; i < 6000; i++) { now += 50; for (const a of bossStep(U, st, ctx, now).acts) { seen.add(a.t); if (a.t === 'rear') rear++; if (a.t === 'breath') breath++; } }
-for (const a of ['napalm', 'dive', 'gust', 'gaze', 'smoke', 'rear', 'breath']) assert.ok(seen.has(a), 'he does ' + a);
+for (const a of ['napalm', 'dive', 'gust', 'gaze', 'smoke', 'rear', 'breath', 'claw', 'tail']) assert.ok(seen.has(a), 'he does ' + a);
+// v0.36.17: the close attacks (claw, tail) only come when you stand at his feet, and never starve the rear window
+{ const far = newBoss(U, 0), seenFar = new Set(); let nw = 0; for (let i = 0; i < 4000; i++) { nw += 50; for (const a of bossStep(U, far, { dist: 400, ux: 1, uy: 0 }, nw).acts) seenFar.add(a.t); } assert.ok(!seenFar.has('claw') && !seenFar.has('tail') && seenFar.has('rear'), 'far away: no close attacks');
+  assert.ok(U.drake.claw.dmg > 0 && U.drake.tail.radius > U.drake.close.range && U.drake.castMs.claw && U.drake.castMs.tail, 'close attack data');
+  for (const k of ['crouch', 'roar', 'guard', 'breath', 'magma', 'smoke', 'claw', 'wing', 'tail', 'rest']) { const P = U.poses[k]; assert.ok(P && P.size[0] > 200 && P.eye && P.mouth && P.patch, 'pose ' + k); assert.ok(fs.existsSync(new URL('../art/urulok_' + k + '.webp', import.meta.url)), 'art for ' + k); } }
 assert.ok(rear > 3 && breath === rear, 'every rear ends in a breath when nobody shoots the patch');
 // 4. shoot the patch in the window: stunned, then every hit counts; the stun ends
 st = newBoss(U, 0); now = 0; let guard = 0; while (st.phase !== 'rear' && guard++ < 5000) { now += 50; bossStep(U, st, ctx, now); }
@@ -38,4 +42,10 @@ for (const id of ['bakunawa', 'kapre', 'tikbalang']) { assert.ok(area('urulok') 
 assert.deepEqual(all.filter(b => b.jonAfter).map(b => b.id), ['urulok'], 'Jon meets you only after Urulok');
 const gear = JSON.parse(fs.readFileSync(new URL('../data/gear.json', import.meta.url), 'utf8')).gear; for (const id of ['moonwake_pearl', 'ember_cigar_band', 'wrongway_horseshoe', 'urulok_heartscale']) assert.ok(gear.find(g => g.id === id)?.unique, id);
 for (const id of ['hollow_balete', 'wrong_way_trail']) { const dd = W.dungeons.find(x => x.id === id); assert.ok(dd && W.rows[dd.entrance[1]][dd.entrance[0]] === '%' && W.rows[dd.entrance[1] - 1][dd.entrance[0]] === '.', id + ' door'); }
+// v0.36.17: which pose each phase uses
+{ const { poseKey, poseData } = await import('../js/urulokfx.js'); const q = (ph, o = {}) => poseKey(U, { phaseAt: 0, ...o }, 100, ph);
+  assert.equal(q('chase'), 'base'); assert.equal(q('chase', { enraged: true }), 'guard'); assert.equal(q('rear'), 'roar'); assert.equal(q('exhale'), 'breath'); assert.equal(q('stunned'), 'smoke');
+  assert.equal(q('cast', { cur: 'napalm' }), 'magma'); assert.equal(q('cast', { cur: 'gust' }), 'wing'); assert.equal(q('cast', { cur: 'smoke' }), 'smoke'); assert.equal(q('cast', { cur: 'claw' }), 'claw'); assert.equal(q('cast', { cur: 'tail' }), 'tail');
+  assert.equal(q('cast', { cur: 'dive' }), 'crouch'); assert.equal(poseKey(U, { phaseAt: 0, cur: 'dive' }, 900, 'cast'), 'wing', 'dive: crouch, then airborne');
+  assert.equal(poseData(U, 'base').size[0], 547); assert.deepEqual(poseData(U, 'roar').mouth, U.poses.roar.mouth); assert.ok(poseData(U, 'wing').wings.length === 2); }
 console.log('Urulok tests passed.');
