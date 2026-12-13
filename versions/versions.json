@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.36.11",
+   "name": "Urulok Redrawn",
+   "date": "2026-12-13",
+   "commit": "pending",
+   "summary": "Urulok, the Great Fire Drake, is redrawn in a layered torn-paper 2D style: hundreds of overlapping paper scales, gold belly plates, orange-edged wings and a glowing maw. Art only; the fight is unchanged.",
+   "highlights": [
+    "Urulok redrawn as layered torn paper with overlapping leaf scales",
+    "Gold throat and belly plates, gold horns and spikes, glowing maw and burning eye",
+    "Big wings with layered orange membranes",
+    "The glowing heart patch is still the weak spot",
+    "Bigger on screen: about three times a person",
+    "No fight, data or save changes"
+   ],
+   "screenshots": [
+    "urulok-art-sheet.jpg",
+    "urulok-fight-desktop.jpg",
+    "urulok-arena-desktop.jpg",
+    "urulok-stunned-desktop.jpg",
+    "urulok-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.36.10",
    "name": "Shademere's Four Bosses",
    "date": "2026-12-13",

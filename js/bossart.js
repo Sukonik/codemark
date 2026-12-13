@@ -21,6 +21,33 @@ function v6Figure(scene, key, rec) {
   if (!rec || scene.textures.exists(key)) return;
   try { const f = frame(rec, 'idle', 0), t = scene.textures.createCanvas(key, f.width, f.height); t.getContext().drawImage(f, 0, 0); t.refresh(); } catch (e) { console.warn('duel art failed', key, e); }
 }
+// v0.36.11 Layered torn-paper art: shingles of pointed paper leaves (scales), seeded so every run draws the same dragon.
+function seeded(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function leaf(c, x, y, L, W, ang, fill, edge = 'rgba(46,8,8,.5)') {
+  c.save(); c.translate(x, y); c.rotate(ang); c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(L * 0.42, -W, L, 0); c.quadraticCurveTo(L * 0.42, W, 0, 0); c.closePath();
+  c.fillStyle = fill; c.fill(); c.lineWidth = 1.1; c.strokeStyle = edge; c.stroke();
+  c.beginPath(); c.moveTo(L * 0.1, 0); c.lineTo(L * 0.78, 0); c.strokeStyle = 'rgba(255,236,190,.22)'; c.lineWidth = 1; c.stroke(); c.restore();
+}
+function shingle(c, path, box, o, rnd) {                       // a shape filled with overlapping leaves, top row first so lower rows overlap
+  c.save(); c.translate(2.5, 4.5); c.fillStyle = 'rgba(12,8,16,.34)'; c.beginPath(); path(c); c.fill(); c.restore();
+  c.save(); c.beginPath(); path(c); c.fillStyle = o.base; c.fill(); c.clip();
+  for (let y = box[1]; y < box[3]; y += o.step * 0.62) for (let x = box[0] + (Math.floor(y / o.step) % 2) * o.step / 2; x < box[2]; x += o.step) {
+    const jx = x + (rnd() - 0.5) * o.step * 0.7, jy = y + (rnd() - 0.5) * o.step * 0.5, k = 0.8 + rnd() * 0.45;
+    leaf(c, jx, jy, o.L * k, o.W * k, o.ang(jx, jy) + (rnd() - 0.5) * (o.spread ?? 0.5), o.pal[Math.floor(rnd() * o.pal.length)]);
+  }
+  c.restore(); c.save(); c.beginPath(); path(c); c.lineWidth = 2.2; c.strokeStyle = 'rgba(40,6,6,.55)'; c.stroke(); c.restore();
+}
+function along(c, pts, n, f) { const bz = (t, a, b, d, e) => { const u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * d + t * t * t * e; }; for (let i = 0; i <= n; i++) { const t = i / n, x = bz(t, pts[0], pts[2], pts[4], pts[6]), y = bz(t, pts[1], pts[3], pts[5], pts[7]), t2 = Math.min(1, t + 0.01), x2 = bz(t2, pts[0], pts[2], pts[4], pts[6]), y2 = bz(t2, pts[1], pts[3], pts[5], pts[7]); f(x, y, Math.atan2(y2 - y, x2 - x), t, i); } }
+
+function spline(pts, n = 8) { const out = []; for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[Math.max(i - 1, 0)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(i + 2, pts.length - 1)]; for (let k = 0; k < n; k++) { const t = k / n, t2 = t * t, t3 = t2 * t; out.push([0, 1].map(d => 0.5 * (2 * p1[d] + (-p0[d] + p2[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * t2 + (-p0[d] + 3 * p1[d] - 3 * p2[d] + p3[d]) * t3))); } } out.push(pts[pts.length - 1]); return out; }
+function limb(pts, ws, a = -1, b = 1) {                      // a tapering limb along a centerline; the -1 side is always the front (smaller x), so a front strip is limb(..., -1, -0.2)
+  const d = spline(pts), N = d.length, wAt = j => { const f = j / (N - 1) * (ws.length - 1), i = Math.min(ws.length - 2, Math.floor(f)); return ws[i] + (ws[i + 1] - ws[i]) * (f - i); };
+  const nr = d.map((p, j) => { const q = d[Math.min(N - 1, j + 1)], o = d[Math.max(0, j - 1)], dx = q[0] - o[0], dy = q[1] - o[1], l = Math.hypot(dx, dy) || 1; return [dy / l, -dx / l]; });
+  const off = (f, sg) => d.map((p, j) => [p[0] + sg * nr[j][0] * wAt(j) / 2 * f, p[1] + sg * nr[j][1] * wAt(j) / 2 * f]);
+  const sg = off(-1, 1).reduce((s, p) => s + p[0], 0) <= off(1, 1).reduce((s, p) => s + p[0], 0) ? 1 : -1, A = off(a, sg), B = off(b, sg);
+  const xs = [...A, ...B].map(p => p[0]), ys = [...A, ...B].map(p => p[1]);
+  return { path: (c) => { A.forEach((p, j) => j ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); for (let j = B.length - 1; j >= 0; j--) c.lineTo(B[j][0], B[j][1]); c.closePath(); }, box: [Math.min(...xs) - 6, Math.min(...ys) - 6, Math.max(...xs) + 6, Math.max(...ys) + 6] };
+}
 export function makeBossArt(scene, recipe, duels, people) {
   for (const d of Object.values(duels || {})) if (d?.def?.paper) v6Figure(scene, 'boss_' + d.def.art, people?.[d.npc]);
   // The Salt-Knight: a duelist only a little taller than you. Dark salt-crusted plate, a tattered blue sash, one curved blade.
@@ -99,29 +126,60 @@ export function makeBossArt(scene, recipe, duels, people) {
     cut(c, g => { g.moveTo(166, 60); g.lineTo(150, 36); g.lineTo(170, 44); g.lineTo(164, 22); g.lineTo(184, 38); g.closePath(); }, '#4a6a80', .7);                                               // fin
     for (const [x, y] of [[24, 120], [60, 104], [120, 100], [196, 96]]) { c.fillStyle = '#4e6a3a'; c.beginPath(); c.ellipse(x, y, 12, 4, 0.3, 0, 7); c.fill(); }                                   // swamp moss
   });
-  // Urulok, the Great Fire Drake (v0.36.9): a crimson drake the size of a hill, gold plates over a gem-crusted belly, one patch over his heart hidden by shifting gold, eyes gold on the inside.
-  cv(scene, 'boss_urulok', 320, 244, (c) => {
-    ell(c, 160, 232, 132, 10, 'rgba(10,14,24,.45)');
-    cut(c, g => { g.moveTo(40, 200); g.bezierCurveTo(10, 186, -4, 150, 14, 116); g.bezierCurveTo(24, 150, 44, 160, 70, 156); g.closePath(); }, '#6e1d1a', 1);                                       // tail
-    cut(c, g => { g.moveTo(22, 196); g.lineTo(2, 190); g.lineTo(20, 176); g.closePath(); }, '#e0b43a', .6);                                                                                 // tail spade
-    cut(c, g => { g.moveTo(96, 120); g.bezierCurveTo(70, 40, 120, 6, 176, 12); g.bezierCurveTo(150, 40, 152, 76, 160, 110); g.closePath(); }, '#7e2420', 1.2);                              // back wing
-    cut(c, g => { g.moveTo(190, 112); g.bezierCurveTo(206, 34, 262, 8, 304, 40); g.bezierCurveTo(268, 58, 254, 84, 246, 116); g.closePath(); }, '#8f2a24', 1.2);                           // front wing
-    c.strokeStyle = '#4a100e'; c.lineWidth = 3; for (const [a, b, d, e] of [[112, 110, 92, 56], [136, 108, 142, 38], [210, 108, 232, 40], [232, 110, 282, 52]]) { c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); }   // wing bones
-    for (const x of [92, 134, 184, 226]) cut(c, g => { g.moveTo(x, 214); g.lineTo(x + 2, 168); g.lineTo(x + 30, 168); g.lineTo(x + 34, 214); g.closePath(); }, '#5a1614', .8);              // legs
-    for (const x of [90, 132, 182, 224]) for (let i = 0; i < 3; i++) cut(c, g => { g.moveTo(x + i * 10, 212); g.lineTo(x + i * 10 + 4, 226); g.lineTo(x + i * 10 + 8, 212); g.closePath(); }, '#e8d8a8', .3);   // claws
-    cut(c, g => { g.moveTo(40, 170); g.bezierCurveTo(30, 100, 80, 72, 150, 76); g.bezierCurveTo(222, 70, 270, 96, 268, 150); g.bezierCurveTo(240, 206, 100, 214, 40, 170); }, '#9a2a22', 1.4);          // body
-    c.strokeStyle = 'rgba(60,10,8,.55)'; c.lineWidth = 3; for (let y = 94; y < 160; y += 16) for (let x = 54 + (y % 32 ? 0 : 9); x < 250; x += 18) { c.beginPath(); c.arc(x, y, 8, 0, Math.PI); c.stroke(); }   // scales
-    cut(c, g => { g.moveTo(88, 176); g.bezierCurveTo(100, 200, 220, 204, 252, 168); g.bezierCurveTo(230, 150, 110, 150, 88, 176); }, '#e0b43a', 1);                                          // the gold belly plates
-    for (const [x, y, col] of [[112, 180, '#ff5a7a'], [140, 186, '#6fe0ff'], [168, 187, '#ffffff'], [196, 184, '#7fff9a'], [224, 176, '#ff5a7a'], [126, 172, '#c8a0ff'], [210, 170, '#6fe0ff']]) cut(c, g => { g.moveTo(x - 6, y); g.lineTo(x, y - 9); g.lineTo(x + 6, y); g.lineTo(x, y + 7); g.closePath(); }, col, .3);   // gems
-    cut(c, g => { g.ellipse(236, 130, 26, 22, -0.2, 0, 7); }, '#2a0a08', .6);                                                                                                               // the bare patch over his heart
-    const gl = c.createRadialGradient(236, 130, 2, 236, 130, 34); gl.addColorStop(0, 'rgba(255,230,140,.9)'); gl.addColorStop(.5, 'rgba(255,120,30,.5)'); gl.addColorStop(1, 'rgba(255,60,0,0)'); c.fillStyle = gl; c.fillRect(196, 94, 80, 72);
-    for (const [x, y, r] of [[222, 120, 14], [244, 118, 12], [232, 140, 13], [250, 136, 10]]) cut(c, g => { g.ellipse(x, y, r, r * .8, 0.4, 0, 7); }, '#e0b43a', .8);    // gold plates sliding over it
-    cut(c, g => { g.moveTo(236, 104); g.bezierCurveTo(260, 70, 270, 40, 276, 30); g.lineTo(296, 36); g.bezierCurveTo(290, 70, 280, 104, 264, 120); g.closePath(); }, '#9a2a22', 1.1);               // neck
-    cut(c, g => { g.moveTo(268, 20); g.bezierCurveTo(284, 4, 312, 12, 318, 34); g.lineTo(296, 50); g.lineTo(272, 44); g.closePath(); }, '#b03228', 1.3);                                   // head
-    cut(c, g => { g.moveTo(272, 24); g.lineTo(258, 2); g.lineTo(284, 14); g.closePath(); }, '#e8d8a8', .5); cut(c, g => { g.moveTo(290, 14); g.lineTo(290, -6); g.lineTo(304, 14); g.closePath(); }, '#e8d8a8', .5);   // horns
-    cut(c, g => { g.moveTo(278, 46); g.lineTo(312, 46); g.bezierCurveTo(314, 56, 296, 62, 282, 56); g.closePath(); }, '#7e2420', .9);                                                   // jaw
-    cut(c, g => { g.moveTo(284, 26); g.lineTo(300, 24); g.lineTo(298, 32); g.lineTo(284, 32); g.closePath(); }, '#ffd36a', .2); dot(c, 292, 28, 2, '#2a0a08');                                  // the gold eye
-    for (const [x, y] of [[110, 76], [150, 70], [190, 72], [230, 82], [70, 96]]) cut(c, g => { g.moveTo(x - 6, y + 4); g.lineTo(x, y - 14); g.lineTo(x + 6, y + 4); g.closePath(); }, '#5a1614', .4);   // back spikes
+  // Urulok, the Great Fire Drake (v0.36.11, redrawn): layered torn paper, overlapping leaf scales, big orange-edged wings, a golden belly, a glowing maw. Drawn facing left, then mirrored so he faces right like the other bosses.
+  cv(scene, 'boss_urulok', 700, 470, (c, W, H) => {
+    const rnd = seeded(36011), RED = ['#b8322a', '#a62a22', '#c9452f', '#8f2420', '#d05a34', '#b02e26'], DARK = ['#7e1f1a', '#6f1a18', '#8c2520', '#5c1614'], GOLD = ['#f1c05a', '#e8a83e', '#f6d47e', '#d9962f', '#fbdc92'], ORG = '#f08a2a';
+    c.translate(W, 0); c.scale(-1, 1); c.translate(30, 0);   // mirrored: everything below is drawn facing left
+    ell(c, 330, 458, 290, 13, 'rgba(10,8,14,.5)');
+    const wing = (path, pivot, layers) => { layers.forEach(([col, k]) => { c.save(); c.translate(pivot[0] * (1 - k), pivot[1] * (1 - k)); c.scale(k, k); c.translate(2.5 / k, 4 / k); c.fillStyle = 'rgba(12,8,16,.3)'; c.beginPath(); path(c); c.fill(); c.translate(-2.5 / k, -4 / k); c.beginPath(); path(c); c.fillStyle = col; c.fill(); c.lineWidth = 1.6 / k; c.strokeStyle = 'rgba(255,225,170,.35)'; c.stroke(); c.restore(); }); };
+    const bones = (from, wrist, tips) => { for (const [x, y, bend] of tips) { c.beginPath(); c.moveTo(wrist[0], wrist[1]); c.quadraticCurveTo((wrist[0] + x) / 2 + bend[0], (wrist[1] + y) / 2 + bend[1], x, y); c.strokeStyle = '#5c1815'; c.lineWidth = 9; c.stroke(); c.strokeStyle = '#8f2d24'; c.lineWidth = 3; c.stroke(); } c.beginPath(); c.moveTo(from[0], from[1]); c.lineTo(wrist[0], wrist[1]); c.strokeStyle = '#5c1815'; c.lineWidth = 12; c.stroke(); c.strokeStyle = '#8f2d24'; c.lineWidth = 4.5; c.stroke(); };
+    // the far wing, behind the head
+    wing((cc) => { cc.moveTo(280, 196); cc.lineTo(150, 46); cc.quadraticCurveTo(84, 64, 36, 110); cc.quadraticCurveTo(54, 150, 30, 200); cc.quadraticCurveTo(76, 206, 70, 252); cc.quadraticCurveTo(116, 228, 132, 270); cc.quadraticCurveTo(170, 214, 226, 224); cc.closePath(); }, [190, 150], [[ORG, 1], ['#d9522a', 0.84], ['#a8281f', 0.66], ['#7a1d1a', 0.46]]);
+    bones([280, 196], [150, 46], [[36, 110, [16, -6]], [30, 200, [20, -20]], [70, 252, [26, -26]], [132, 270, [24, -20]]]);
+    leaf(c, 152, 50, 78, 20, -2.4, GOLD[0]); leaf(c, 152, 50, 58, 14, -2.0, GOLD[2]);
+    // the near wing, large and raised
+    wing((cc) => { cc.moveTo(350, 204); cc.lineTo(424, 38); cc.quadraticCurveTo(520, 40, 606, 76); cc.quadraticCurveTo(590, 116, 636, 160); cc.quadraticCurveTo(584, 170, 592, 226); cc.quadraticCurveTo(536, 206, 520, 262); cc.quadraticCurveTo(480, 204, 430, 214); cc.closePath(); }, [400, 140], [[ORG, 1], ['#d9522a', 0.86], ['#a8281f', 0.7], ['#7a1d1a', 0.52]]);
+    bones([350, 204], [424, 38], [[606, 76, [10, -30]], [636, 160, [10, -26]], [592, 226, [4, -18]], [520, 262, [-6, -20]]]);
+    leaf(c, 420, 44, 96, 24, -0.75, GOLD[0]); leaf(c, 420, 44, 72, 17, -0.45, GOLD[2]);
+    // the tail
+    const tl = limb([[440, 268], [520, 330], [590, 372], [640, 350], [632, 292]], [56, 44, 30, 18, 6]);
+    shingle(c, tl.path, tl.box, { base: '#6a1a16', pal: RED, step: 14, L: 28, W: 12, ang: () => 0.5, spread: 0.7 }, rnd);
+    { const td = spline([[440, 268], [520, 330], [590, 372], [640, 350], [632, 292]], 6), N = td.length; td.forEach((p, j) => { if (j % 3 || j > N - 4) return; const t = j / (N - 1), q = td[j + 2] || td[N - 1], a = Math.atan2(q[1] - p[1], q[0] - p[0]), w = 56 * (1 - t) + 6; leaf(c, p[0] + Math.sin(a) * w * 0.1, p[1] - Math.cos(a) * w * 0.1, 54 * (1 - t * 0.55), 15 * (1 - t * 0.4), a - 1.25, GOLD[j % GOLD.length]); }); }   // golden tail spikes, sitting on the upper edge
+    // the far legs (darker)
+    const claws = (x, y, k = 1) => { for (let i = 0; i < 4; i++) leaf(c, x + 8 - i * 11, y - 6, 40 * k, 13 * k, 2.3 + i * 0.28, GOLD[i % 2 ? 2 : 0]); };
+    for (const [pts, ws] of [[[[292, 282], [268, 338], [266, 392], [276, 428], [284, 450]], [60, 42, 28, 24, 28]], [[[360, 272], [350, 336], [340, 392], [350, 430], [358, 450]], [70, 46, 30, 24, 28]]]) { const l = limb(pts, ws); shingle(c, l.path, l.box, { base: '#5c1614', pal: DARK, step: 13, L: 26, W: 11, ang: () => 1.6, spread: 0.6 }, rnd); claws(pts[4][0], 452, 0.9); }
+    // the torso
+    const torso = (cc) => { cc.moveTo(196, 244); cc.bezierCurveTo(190, 172, 270, 160, 334, 170); cc.bezierCurveTo(410, 178, 472, 200, 470, 264); cc.bezierCurveTo(440, 324, 330, 334, 250, 324); cc.bezierCurveTo(210, 314, 196, 282, 196, 244); };
+    shingle(c, torso, [180, 150, 490, 345], { base: '#7a1d18', pal: RED, step: 17, L: 36, W: 16, ang: (x, y) => 0.5 + (y - 240) * 0.004, spread: 0.7 }, rnd);
+    along(c, [216, 160, 270, 170, 370, 172, 468, 230], 18, (x, y, a, t) => leaf(c, x, y + 6, 54 - t * 16, 16, a - 1.15, GOLD[Math.floor(rnd() * GOLD.length)]));   // the golden dorsal spikes
+    // the golden belly and chest
+    shingle(c, (cc) => { cc.moveTo(198, 236); cc.bezierCurveTo(194, 304, 250, 330, 330, 332); cc.bezierCurveTo(404, 330, 446, 304, 460, 274); cc.bezierCurveTo(400, 304, 300, 306, 252, 274); cc.bezierCurveTo(226, 258, 218, 244, 214, 214); cc.closePath(); }, [180, 200, 470, 340], { base: '#c8832a', pal: GOLD, step: 15, L: 30, W: 15, ang: () => 1.25, spread: 0.4 }, rnd);
+    // the near legs: a big haunch behind, a shoulder in front
+    for (const [pts, ws] of [[[[400, 252], [434, 322], [402, 386], [412, 430], [420, 450]], [104, 72, 40, 28, 32]], [[[246, 268], [214, 336], [198, 390], [212, 430], [224, 450]], [84, 56, 34, 26, 32]]]) { const l = limb(pts, ws); shingle(c, l.path, l.box, { base: '#7a1d18', pal: RED, step: 15, L: 30, W: 13, ang: () => 1.6, spread: 0.6 }, rnd); claws(pts[4][0], 452); }
+    // the neck, up to the head, with a golden throat
+    const nk = limb([[252, 262], [226, 196], [206, 146], [192, 114]], [100, 80, 64, 58]);
+    shingle(c, nk.path, nk.box, { base: '#7a1d18', pal: RED, step: 16, L: 34, W: 14, ang: () => 0.7, spread: 0.6 }, rnd);
+    const th = limb([[252, 262], [226, 196], [206, 146], [192, 114]], [100, 80, 64, 58], -1, -0.1);
+    shingle(c, th.path, th.box, { base: '#c8832a', pal: GOLD, step: 14, L: 28, W: 14, ang: () => 1.0, spread: 0.4 }, rnd);
+    // the bare patch over his heart, glowing under shifting gold plates
+    const g1 = c.createRadialGradient(236, 262, 2, 236, 262, 44); g1.addColorStop(0, 'rgba(255,248,200,.95)'); g1.addColorStop(.4, 'rgba(255,150,40,.6)'); g1.addColorStop(1, 'rgba(255,70,0,0)'); c.fillStyle = g1; c.fillRect(186, 214, 100, 100);
+    ell(c, 236, 262, 15, 18, '#3a0c08'); ell(c, 236, 262, 9, 12, '#ffcf6a');
+    for (const [x, y, a] of [[212, 246, 0.2], [226, 284, 1.0], [254, 254, -0.5]]) { leaf(c, x, y, 38, 15, a, GOLD[0]); leaf(c, x + 4, y, 26, 10, a, GOLD[2]); }
+    // the head: a long snout, an open glowing maw, gold horns and a frill of leaves
+    c.save(); c.translate(32, -44); c.scale(1.28, 1.28);
+    const g2 = c.createRadialGradient(54, 120, 2, 54, 120, 64); g2.addColorStop(0, 'rgba(255,250,200,1)'); g2.addColorStop(.35, 'rgba(255,170,40,.9)'); g2.addColorStop(1, 'rgba(255,80,0,0)'); c.fillStyle = g2; c.fillRect(-20, 50, 160, 140);
+    shingle(c, (cc) => { cc.moveTo(40, 138); cc.lineTo(136, 142); cc.bezierCurveTo(118, 168, 70, 174, 30, 160); cc.closePath(); }, [20, 130, 140, 178], { base: '#8c2520', pal: RED, step: 11, L: 22, W: 9, ang: () => 0.5, spread: 0.5 }, rnd);
+    shingle(c, (cc) => { cc.moveTo(24, 116); cc.bezierCurveTo(30, 90, 70, 66, 112, 62); cc.bezierCurveTo(140, 62, 150, 90, 142, 126); cc.lineTo(80, 124); cc.closePath(); }, [20, 56, 156, 132], { base: '#8c2520', pal: RED, step: 11, L: 24, W: 10, ang: () => 0.45, spread: 0.5 }, rnd);
+    for (const [x, y, L] of [[44, 128, 15], [58, 130, 17], [72, 131, 16], [90, 134, 14]]) leaf(c, x, y, L, 5, 1.85, '#fff1d0');   // lower fangs
+    for (const [x, y, L] of [[40, 116, 15], [56, 112, 17], [74, 114, 16]]) leaf(c, x, y, L, 5, 1.35, '#fff1d0');                   // upper fangs
+    dot(c, 84, 90, 7, '#ffb347'); dot(c, 84, 90, 3.4, '#fff4c0'); dot(c, 85, 91, 1.4, '#3a0c08');                                    // the burning eye
+    c.beginPath(); c.moveTo(62, 80); c.lineTo(104, 88); c.strokeStyle = '#4a0f0c'; c.lineWidth = 4; c.stroke();
+    leaf(c, 118, 70, 96, 20, -1.2, GOLD[0]); leaf(c, 118, 70, 74, 15, -0.95, GOLD[2]); leaf(c, 100, 66, 80, 16, -1.75, GOLD[1]); leaf(c, 100, 66, 58, 12, -1.5, GOLD[4]);   // horns
+    for (let i = 0; i < 14; i++) leaf(c, 126 + (i % 5) * 7, 76 + Math.floor(i / 5) * 18, 40 - (i % 3) * 5, 11, -0.35 + i * 0.1, i % 3 ? RED[(i * 2) % RED.length] : GOLD[i % GOLD.length]);   // the frill
+    for (const [x, y, ang] of [[8, 126, 3.2], [0, 112, 3.5], [10, 140, 2.9], [-2, 98, 3.6]]) leaf(c, x + 20, y, 26, 8, ang + 0.15, ORG, 'rgba(255,200,80,.5)');   // sparks of flame
+    c.restore();
+    // paper grain over everything
+    c.save(); c.globalCompositeOperation = 'source-atop'; for (let i = 0; i < 4000; i++) { c.fillStyle = i % 2 ? 'rgba(255,240,210,.07)' : 'rgba(40,6,6,.08)'; c.fillRect(rnd() * W - 30, rnd() * H, 2, 2); } c.restore();
   });
   // The Old Kapre (v0.36.10): a huge shaggy bark-brown giant sitting in a balete tree's lap, with a glowing cigar ember on his chest.
   cv(scene, 'boss_kapre', 240, 280, (c) => {
