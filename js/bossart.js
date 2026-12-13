@@ -16,7 +16,53 @@ function cut(c, path, fill, lift = 1) {
 }
 const dot = (c, x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
 
-export function makeBossArt(scene, recipe) {
+// v0.36.6 The Tea Party Guild: seven paper-cut duelists, one painter, a data spec each (data/jon.json duels[*].def.paper).
+function paperFigure(scene, key, a) {
+  cv(scene, key, 120, 150, (c) => {
+    const k = a.tall ? 0 : a.small ? 10 : 4;   // small figures sit lower on the sheet, tall ones fill it
+    ell(c, 58, 142, 30, 6, 'rgba(10,14,24,.35)');
+    cut(c, g => { g.rect(42, 100 + k, 12, 38 - k); }, '#2a2a34', .6); cut(c, g => { g.rect(62, 100 + k, 12, 38 - k); }, '#2a2a34', .6);
+    cut(c, g => { g.ellipse(46, 138, 12, 6, 0, 0, 7); }, '#14141c', .4); cut(c, g => { g.ellipse(68, 138, 12, 6, 0, 0, 7); }, '#14141c', .4);
+    if (a.cape) cut(c, g => { g.moveTo(34, 52); g.lineTo(18, 124); g.lineTo(58, 114); g.lineTo(98, 124); g.lineTo(82, 52); g.closePath(); }, a.cape, .8);
+    const body = {
+      robe: g => { g.moveTo(30, 126); g.bezierCurveTo(26, 90, 30, 60, 40, 48); g.lineTo(76, 48); g.bezierCurveTo(86, 60, 90, 90, 86, 126); g.closePath(); },
+      armor: g => { g.moveTo(24, 108); g.bezierCurveTo(20, 76, 26, 54, 36, 46); g.lineTo(80, 46); g.bezierCurveTo(92, 54, 96, 76, 92, 108); g.closePath(); },
+      dress: g => { g.moveTo(26, 126); g.bezierCurveTo(32, 98, 36, 70, 42, 48); g.lineTo(74, 48); g.bezierCurveTo(80, 70, 84, 98, 90, 126); g.closePath(); },
+      coat: g => { g.moveTo(30, 122); g.bezierCurveTo(26, 90, 30, 58, 40, 46); g.lineTo(76, 46); g.bezierCurveTo(86, 58, 90, 90, 86, 122); g.closePath(); },
+      jacket: g => { g.moveTo(32, 112 + k / 2); g.bezierCurveTo(28, 84, 30, 60, 40, 48 + k / 2); g.lineTo(76, 48 + k / 2); g.bezierCurveTo(86, 60, 88, 84, 84, 112 + k / 2); g.closePath(); }
+    }[a.coat] || (g => { g.rect(34, 48, 48, 66); });
+    cut(c, body, a.coatc, 1.1);
+    cut(c, g => { g.moveTo(34, 96); g.lineTo(82, 96); g.lineTo(84, 104); g.lineTo(32, 104); g.closePath(); }, a.trim, .7);                 // the trim band
+    c.strokeStyle = a.trim; c.lineWidth = 3; c.beginPath(); c.moveTo(58, 48); c.lineTo(58, 100); c.stroke();                                  // the front seam
+    cut(c, g => { g.ellipse(34, 58, 10, 9, 0, 0, 7); }, a.trim, .8); cut(c, g => { g.ellipse(82, 58, 10, 9, 0, 0, 7); }, a.trim, .8);        // shoulders
+    cut(c, g => { g.ellipse(58, 32, 16, 18, 0, 0, 7); }, a.skin, 1);
+    const hair = {
+      short: g => { g.moveTo(40, 34); g.bezierCurveTo(36, 8, 80, 8, 76, 34); g.lineTo(70, 24); g.bezierCurveTo(60, 18, 54, 18, 46, 24); g.closePath(); },
+      spiky: g => { g.moveTo(38, 36); g.lineTo(34, 8); g.lineTo(48, 22); g.lineTo(54, 2); g.lineTo(62, 22); g.lineTo(76, 6); g.lineTo(78, 36); g.lineTo(70, 22); g.lineTo(46, 22); g.closePath(); },
+      pixie: g => { g.moveTo(40, 38); g.bezierCurveTo(36, 12, 80, 10, 76, 38); g.lineTo(72, 26); g.lineTo(60, 20); g.lineTo(46, 28); g.closePath(); },
+      long: g => { g.moveTo(40, 34); g.bezierCurveTo(30, 6, 86, 6, 76, 34); g.lineTo(84, 78); g.lineTo(72, 70); g.lineTo(70, 30); g.lineTo(46, 30); g.lineTo(44, 70); g.lineTo(32, 78); g.closePath(); },
+      slick: g => { g.moveTo(40, 34); g.bezierCurveTo(34, 6, 84, 6, 76, 32); g.lineTo(70, 20); g.bezierCurveTo(58, 14, 50, 16, 44, 26); g.closePath(); },
+      ponytail: g => { g.moveTo(40, 34); g.bezierCurveTo(34, 8, 82, 8, 76, 34); g.lineTo(70, 22); g.lineTo(46, 22); g.closePath(); g.moveTo(76, 22); g.bezierCurveTo(104, 14, 100, 56, 86, 66); g.lineTo(84, 54); g.bezierCurveTo(92, 44, 90, 28, 76, 30); g.closePath(); },
+      bob: g => { g.moveTo(38, 38); g.bezierCurveTo(30, 8, 86, 8, 78, 38); g.lineTo(80, 54); g.lineTo(70, 46); g.lineTo(70, 28); g.lineTo(46, 28); g.lineTo(46, 46); g.lineTo(36, 54); g.closePath(); }
+    }[a.style] || (g => { g.ellipse(58, 22, 20, 12, 0, 0, 7); });
+    cut(c, hair, a.hair, .6);
+    dot(c, 52, 34, 2, '#1a1a22'); dot(c, 64, 34, 2, '#1a1a22');
+    if (a.glasses) { c.strokeStyle = '#202028'; c.lineWidth = 2; c.beginPath(); c.arc(52, 34, 5, 0, 7); c.moveTo(63, 34); c.arc(64, 34, 5, 0, 7); c.moveTo(57, 34); c.lineTo(59, 34); c.stroke(); }
+    if (a.scarf) { cut(c, g => { g.moveTo(44, 48); g.lineTo(72, 48); g.lineTo(76, 58); g.lineTo(78, 100); g.lineTo(70, 98); g.lineTo(68, 58); g.lineTo(46, 58); g.closePath(); }, a.scarf, .7); }
+    if (a.ribbon) { cut(c, g => { g.moveTo(44, 50); g.lineTo(58, 56); g.lineTo(72, 50); g.lineTo(72, 62); g.lineTo(58, 60); g.lineTo(44, 62); g.closePath(); }, a.ribbon, .6); }
+    const pc = a.propc, ln = (x1, y1, x2, y2, w, col) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
+    ln(92, 92, 108, 82, 6, 'rgba(12,14,24,.3)');
+    if (a.prop === 'wand') { ln(90, 92, 108, 76, 4, '#d8d8e4'); dot(c, 111, 74, 6, 'rgba(143,184,255,.45)'); dot(c, 111, 74, 3, pc); }
+    else if (a.prop === 'shield') { cut(c, g => { g.moveTo(88, 62); g.lineTo(112, 62); g.lineTo(112, 100); g.lineTo(100, 118); g.lineTo(88, 100); g.closePath(); }, pc, 1); ln(100, 66, 100, 112, 3, '#7a5a3a'); }
+    else if (a.prop === 'knives') { ln(88, 96, 110, 74, 4, pc); ln(90, 100, 112, 90, 4, pc); dot(c, 88, 96, 3, '#d03a3a'); }
+    else if (a.prop === 'staff') { ln(92, 126, 92, 36, 5, '#8a6a3a'); cut(c, g => { g.ellipse(92, 32, 9, 8, 0, 0, 7); }, pc, .8); dot(c, 92, 32, 3, '#fff6c8'); }
+    else if (a.prop === 'estoc') { ln(86, 100, 114, 36, 3, pc); ln(82, 98, 96, 104, 4, '#d8c070'); }
+    else if (a.prop === 'katana') { ln(88, 100, 114, 30, 4, pc); ln(84, 100, 94, 104, 5, '#e08030'); }
+    else if (a.prop === 'bow') { c.strokeStyle = pc; c.lineWidth = 4; c.beginPath(); c.arc(88, 76, 24, -1.1, 1.1); c.stroke(); ln(99, 54, 99, 98, 1.5, '#ffe8ff'); dot(c, 100, 44, 3, '#fff0a0'); }
+  });
+}
+export function makeBossArt(scene, recipe, duels) {
+  for (const d of Object.values(duels || {})) if (d?.def?.paper) paperFigure(scene, 'boss_' + d.def.art, d.def.paper);
   // The Salt-Knight: a duelist only a little taller than you. Dark salt-crusted plate, a tattered blue sash, one curved blade.
   cv(scene, 'boss_salt_knight', 120, 150, (c) => {
     ell(c, 56, 142, 34, 6, 'rgba(10,14,24,.35)');

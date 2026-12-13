@@ -8300,6 +8300,233 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Tea Party Guild (proposed)": [
+      {
+        "name": "Shir Mabini",
+        "where": "Merienda Green",
+        "who": "The Strategist of the Tea Party Guild, age 29, spellwriter.",
+        "unique": "Recruitable only after a fair 1-on-1 duel on the Green.",
+        "design": {
+          "appearance": "Short hair, robe, scroll.",
+          "signature": "Margin-Note Wand",
+          "hook": "Cold Plan: he telegraphs every shot as a bright line. Read the line, step off it, then strike when his plan breaks."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Nao Tolentino",
+        "where": "Merienda Green",
+        "who": "The Bulwark of the Tea Party Guild, age 34, gatekeeper.",
+        "unique": "Recruitable only after a fair 1-on-1 duel on the Green.",
+        "design": {
+          "appearance": "Spiky hair, armor, shield.",
+          "signature": "Gatepost Bulwark",
+          "hook": "Hold the Door: a huge guard and a ground slam that rings out around him. Stay out of the ring, and hit him when the dash leaves his guard down."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Aka Sinag",
+        "where": "Merienda Green",
+        "who": "The Quiet Step of the Tea Party Guild, age 21, courier.",
+        "unique": "Recruitable only after a fair 1-on-1 duel on the Green.",
+        "design": {
+          "appearance": "Pixie hair, leather, dagger.",
+          "signature": "Quiet Knife Pair",
+          "hook": "Quiet Step: she is the fastest in the guild. Short warnings, quick dashes and a window that closes fast. Do not chase. Wait for the dash to end."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Mari Lualhati",
+        "where": "Merienda Green",
+        "who": "The Hearth Healer of the Tea Party Guild, age 31, hearthkeeper.",
+        "unique": "Recruitable only after a fair 1-on-1 duel on the Green.",
+        "design": {
+          "appearance": "Long hair, vestal, staff.",
+          "signature": "Hearth-Warm Staff",
+          "hook": "Warm Cup: she throws little bolts of light, often, and heals back a quarter of her health when she is hurt badly. Burst her down before the second cup."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Will Mercado",
+        "where": "Merienda Green",
+        "who": "The Gentleman Blade of the Tea Party Guild, age 38, fencer.",
+        "unique": "Recruitable only after a fair 1-on-1 duel on the Green.",
+        "design": {
+          "appearance": "Slick hair, coat, estoc.",
+          "signature": "Gentleman's Estoc",
+          "hook": "Fair Fight: he announces every lunge with a long, slow bow, and leaves a very long opening afterward. The lunge hurts. Take the opening he gives you."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Kana Dizon",
+        "where": "Merienda Green",
+        "who": "The Bright Blade of the Tea Party Guild, age 26, swordmaiden.",
+        "unique": "Recruitable only after a fair 1-on-1 duel on the Green.",
+        "design": {
+          "appearance": "Ponytail hair, battle, sword.",
+          "signature": "Daybreak Katana",
+          "hook": "Daybreak: quick dashes, crescent waves and, when hurt, a fan of three light-blades. Brave and bright, and she gets faster the more you press."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Misa Lakandula",
+        "where": "Merienda Green",
+        "who": "The Songbird of the Tea Party Guild, age 19, songbird.",
+        "unique": "Recruitable only after a fair 1-on-1 duel on the Green.",
+        "design": {
+          "appearance": "Bob hair, dress, lute.",
+          "signature": "Encore Shortbow",
+          "hook": "Encore: a constant stream of notes and a fan of three bright bolts every few seconds. Move constantly. In the rests between phrases, strike."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ate Merced Valdez",
+        "where": "Merienda Green",
+        "who": "Innkeeper of the Merienda Inn, age 54.",
+        "unique": "Lives and works on Merienda Green.",
+        "design": {
+          "appearance": "Bun hair, apron.",
+          "signature": "ladle",
+          "hook": "Tea Party town."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Tito Manalo",
+        "where": "Merienda Green",
+        "who": "Pourer at the Long Table, age 47.",
+        "unique": "Lives and works on Merienda Green.",
+        "design": {
+          "appearance": "Buzz hair, apron.",
+          "signature": "mug",
+          "hook": "Tea Party town."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Pining Ocampo",
+        "where": "Merienda Green",
+        "who": "Tailor at the Costume Loft, age 40.",
+        "unique": "Lives and works on Merienda Green.",
+        "design": {
+          "appearance": "Updo hair, robe.",
+          "signature": "brush",
+          "hook": "Tea Party town."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Mang Ruben Castillo",
+        "where": "Merienda Green",
+        "who": "Steward of the Tea Party Guildhall, age 62.",
+        "unique": "Lives and works on Merienda Green.",
+        "design": {
+          "appearance": "Short hair, coat.",
+          "signature": "scroll",
+          "hook": "Tea Party town."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Lola Basyang",
+        "where": "Merienda Green",
+        "who": "Raker of the Quiet Sand Garden, age 77.",
+        "unique": "Lives and works on Merienda Green.",
+        "design": {
+          "appearance": "Bun hair, robe.",
+          "signature": "rake",
+          "hook": "Tea Party town."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Kuya Boyet Salazar",
+        "where": "Merienda Green",
+        "who": "Keeper of the Teapot Spring, age 45.",
+        "unique": "Lives and works on Merienda Green.",
+        "design": {
+          "appearance": "Short hair, tunic.",
+          "signature": "towel",
+          "hook": "Tea Party town."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Mareng Tess Gatchalian",
+        "where": "Merienda Green",
+        "who": "Trader at the Merienda Market, age 50.",
+        "unique": "Lives and works on Merienda Green.",
+        "design": {
+          "appearance": "Braid hair, apron.",
+          "signature": "basket",
+          "hook": "Tea Party town."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Binibining Sol Arceo",
+        "where": "Merienda Green",
+        "who": "Keeper of the Roll of Seven, age 35.",
+        "unique": "Lives and works on Merienda Green.",
+        "design": {
+          "appearance": "Braid hair, gown.",
+          "signature": "scroll",
+          "hook": "Tea Party town."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [

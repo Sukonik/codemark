@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.36.6",
+   "name": "The Tea Party Guild",
+   "date": "2026-12-12",
+   "commit": "pending",
+   "summary": "Merienda Green, a town on the outer border of Kingdom 6, is home to the Tea Party Guild: seven recruitable adventurers who each need their own 1-on-1 duel with a gimmick that fits their personality, and who keep that identity as followers.",
+   "highlights": [
+    "Merienda Green: eight buildings, the Duel Garden, a sand garden and a hot spring, two housing lots",
+    "Seven proposed members: Shir, Nao, Aka, Mari, Will, Kana and Misa",
+    "None join automatically: win each member's own duel on the Green to earn them as a follower",
+    "Seven different duel gimmicks (telegraphed beams, a door slam, the quiet step, a warm cup, a fair fight, daybreak, encore)",
+    "Each has a paper-cut figure, a signature weapon, and a follower power that matches their duel",
+    "Wins pay gold the first time and again on rematches; losing costs nothing",
+    "Original characters and lines; the Log Horizon inspiration is noted in docs only",
+    "Old saves load as they are; the new fields are data"
+   ],
+   "screenshots": [
+    "town-desktop.jpg",
+    "tea-party-seven.jpg",
+    "duel-ask-desktop.jpg",
+    "duel-shir-desktop.jpg",
+    "merienda-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.36.5",
    "name": "Bestiary and Unique Mutations",
    "date": "2026-12-12",

@@ -1740,6 +1740,16 @@
     "mango_tree": 3,
     "coconut_palm": 2
    }
+  },
+  {
+   "place": "merienda",
+   "on": ".",
+   "n": 24,
+   "mix": {
+    "mango_tree": 3,
+    "banana_plant": 3,
+    "coconut_palm": 2
+   }
   }
  ]
 }

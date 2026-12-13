@@ -6012,6 +6012,97 @@
    "pack": "ranged",
    "blurb": "A ring of pure power that spins out and comes back to your hand. Its element is earth.",
    "ranged": true
+  },
+  {
+   "id": "tp_margin_wand",
+   "name": "Margin-Note Wand",
+   "family": "wand",
+   "tier": "super",
+   "color": "#8fb8ff",
+   "unique": true,
+   "source": {
+    "kind": "follower",
+    "hint": "Carried by Shir Mabini of the Tea Party Guild, who joins you after a fair duel on Merienda Green"
+   },
+   "blurb": "A slim wand with a column of tiny notes etched down the shaft, each one crossed out except the last. Shir says the last one is the plan. DRAFT."
+  },
+  {
+   "id": "tp_gatepost",
+   "name": "Gatepost Bulwark",
+   "family": "shield",
+   "tier": "super",
+   "color": "#c8c8d0",
+   "unique": true,
+   "source": {
+    "kind": "follower",
+    "hint": "Carried by Nao Tolentino of the Tea Party Guild, who joins you after a fair duel on Merienda Green"
+   },
+   "blurb": "A shield cut from the post of a real gate, with the hinges still on. Nao says every gate he has stood in front of is in there somewhere. DRAFT."
+  },
+  {
+   "id": "tp_quiet_knives",
+   "name": "Quiet Knife Pair",
+   "family": "dual_blades",
+   "tier": "super",
+   "color": "#d8a0a0",
+   "unique": true,
+   "source": {
+    "kind": "follower",
+    "hint": "Carried by Aka Sinag of the Tea Party Guild, who joins you after a fair duel on Merienda Green"
+   },
+   "blurb": "Two slim blades with red cord on the grips. Aka says they have never made a noise she did not choose. DRAFT."
+  },
+  {
+   "id": "tp_hearth_staff",
+   "name": "Hearth-Warm Staff",
+   "family": "staff",
+   "tier": "super",
+   "color": "#e8c860",
+   "unique": true,
+   "source": {
+    "kind": "follower",
+    "hint": "Carried by Mari Lualhati of the Tea Party Guild, who joins you after a fair duel on Merienda Green"
+   },
+   "blurb": "A staff whose head is a small brass kettle that is always, somehow, just warm. Mari says it keeps the people near it that way too. DRAFT."
+  },
+  {
+   "id": "tp_gentle_estoc",
+   "name": "Gentleman's Estoc",
+   "family": "sword",
+   "tier": "super",
+   "color": "#e8e8f0",
+   "unique": true,
+   "source": {
+    "kind": "follower",
+    "hint": "Carried by Will Mercado of the Tea Party Guild, who joins you after a fair duel on Merienda Green"
+   },
+   "blurb": "A long thin blade with a tea-brown handle and a guard shaped like a teacup handle. Will says a blade should be as polite as it is sharp. DRAFT."
+  },
+  {
+   "id": "tp_daybreak",
+   "name": "Daybreak Katana",
+   "family": "katana",
+   "tier": "super",
+   "color": "#ffd890",
+   "unique": true,
+   "source": {
+    "kind": "follower",
+    "hint": "Carried by Kana Dizon of the Tea Party Guild, who joins you after a fair duel on Merienda Green"
+   },
+   "blurb": "A bright, light katana that catches the first sun of the morning, even at noon. Kana says it is the only blade that is happy to see her. DRAFT."
+  },
+  {
+   "id": "tp_encore_bow",
+   "name": "Encore Shortbow",
+   "family": "bow",
+   "tier": "super",
+   "color": "#f0d0ff",
+   "unique": true,
+   "source": {
+    "kind": "follower",
+    "hint": "Carried by Misa Lakandula of the Tea Party Guild, who joins you after a fair duel on Merienda Green"
+   },
+   "blurb": "A little bow strung with silver that hums a different note on every draw. Misa says it was only supposed to be an instrument. DRAFT."
   }
  ],
  "guilds": [
