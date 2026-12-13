@@ -4,7 +4,7 @@
    "version": "v0.36.17",
    "name": "Urulok in Motion",
    "date": "2026-12-13",
-   "commit": "pending",
+   "commit": "31818f8",
    "summary": "Urulok now changes pose with what he is doing: roaring when he rears, crouching before a dive, breathing fire, claw and tail swipes at his feet, and lying down when defeated. Two new telegraphed close attacks, the claw strike and the tail sweep.",
    "highlights": [
     "Ten battle poses swap in by phase with a quick cross-fade",
