@@ -92,14 +92,35 @@ function landCells() {
 }
 export function draw(canvas) {   // paints the fogged world onto a canvas of (world / scale) pixels; the fog edge is soft
   build(); const a = fogArr(), C = cols(), R = rowsN(), pw = terrain.width, ph = terrain.height, s = cfg().scale;
-  canvas.width = pw; canvas.height = ph; const x = canvas.getContext('2d'); x.drawImage(ghost, 0, 0);
+  canvas.width = pw; canvas.height = ph; const x = canvas.getContext('2d'); x.drawImage(ghost, 0, 0); planArt(x);
   const mk = document.createElement('canvas'); mk.width = C; mk.height = R; const mx = mk.getContext('2d'), im = mx.createImageData(C, R); for (let i = 0; i < a.length; i++) if (a[i]) im.data.set([255, 255, 255, 255], i * 4); mx.putImageData(im, 0, 0);
   const t = document.createElement('canvas'); t.width = pw; t.height = ph; const tx = t.getContext('2d'); tx.drawImage(terrain, 0, 0);
   tx.globalCompositeOperation = 'destination-in'; tx.imageSmoothingEnabled = true; tx.imageSmoothingQuality = 'high'; tx.drawImage(mk, 0, 0, C * cfg().cell / s, R * cfg().cell / s);
   x.drawImage(t, 0, 0);
   const g = x.createRadialGradient(pw / 2, ph / 2, Math.min(pw, ph) * 0.45, pw / 2, ph / 2, Math.max(pw, ph) * 0.75); g.addColorStop(0, 'rgba(120,90,40,0)'); g.addColorStop(1, 'rgba(120,90,40,.22)'); x.fillStyle = g; x.fillRect(0, 0, pw, ph);   // paper vignette
-  rose(x, pw * 0.9, ph * 0.12, Math.min(pw, ph) * 0.07); scaleBar(x, pw * 0.74, ph * 0.84, 100 / s);
+  rose(x, pw * 0.66, ph * 0.11, Math.min(pw, ph) * 0.07); scaleBar(x, pw * 0.74, ph * 0.84, 100 / s);
   x.strokeStyle = 'rgba(80,60,30,.7)'; x.lineWidth = 3; x.strokeRect(1.5, 1.5, pw - 3, ph - 3);
+}
+
+// v0.35.3: the chart holds space for the kingdoms still to come (data/worldmap.json "plan"). It is drawn as faint paper marks: dashed coasts for Kingdoms 6 and 7 on the east arm of the L, a dotted route north from Coral Square, and open water with far isles for the endgame.
+function planArt(x) {
+  const pl = cfg().plan; if (!pl) return; const s = cfg().scale, o = oy(), px = v => v / s, py = v => (v + o) / s, ink = 'rgba(96,78,50,';
+  x.save(); x.lineJoin = 'round';
+  for (const z of pl.zones || []) {
+    const [x0, y0, x1, y1] = z.rect; if (z.kind === 'far') continue;
+    const sea = z.kind === 'sea'; x.fillStyle = sea ? 'rgba(150,185,200,.16)' : 'rgba(214,190,140,.22)';
+    x.beginPath(); x.roundRect(px(x0), py(y0), px(x1 - x0), px(y1 - y0), sea ? 26 : 12); x.fill();
+    x.strokeStyle = ink + (sea ? '.22)' : '.34)'); x.lineWidth = 1.5; x.setLineDash(sea ? [2, 6] : [7, 5]); x.stroke();
+    if (sea) { x.setLineDash([]); x.strokeStyle = ink + '.14)'; x.lineWidth = 1;   // gentle wave ticks
+      for (let wy = y0 + 30; wy < y1 - 10; wy += 46) for (let wx = x0 + 24; wx < x1 - 20; wx += 58) { const ax = px(wx + ((wy / 46) % 2 ? 22 : 0)), ay = py(wy); x.beginPath(); x.moveTo(ax, ay); x.quadraticCurveTo(ax + 4, ay - 4, ax + 8, ay); x.quadraticCurveTo(ax + 12, ay + 4, ax + 16, ay); x.stroke(); } }
+  }
+  const far = (pl.zones || []).find(z => z.kind === 'far');
+  if (far) { const [x0, y0, x1, y1] = far.rect; x.setLineDash([3, 5]); x.strokeStyle = ink + '.3)'; x.fillStyle = 'rgba(190,176,140,.2)'; x.lineWidth = 1.5;
+    x.beginPath(); x.ellipse(px((x0 + x1) / 2), py((y0 + y1) / 2), px((x1 - x0) / 2), px((y1 - y0) / 2), 0, 0, 7); x.fill(); x.stroke(); }
+  x.setLineDash([]); x.fillStyle = ink + '.28)';
+  for (const [ix, iy] of pl.isles || []) { x.beginPath(); x.ellipse(px(ix), py(iy), 5, 3.4, 0.4, 0, 7); x.fill(); }
+  if (pl.route?.length) { x.setLineDash([2, 6]); x.strokeStyle = ink + '.5)'; x.lineWidth = 2; x.beginPath(); pl.route.forEach(([rx, ry], i) => i ? x.lineTo(px(rx), py(ry)) : x.moveTo(px(rx), py(ry))); x.stroke(); }
+  x.restore();
 }
 function rose(x, cx, cy, r) {   // a small compass rose in the empty corner: north is up
   x.save(); x.translate(cx, cy); x.strokeStyle = 'rgba(96,78,50,.7)'; x.fillStyle = 'rgba(96,78,50,.55)'; x.lineWidth = 1.5;
@@ -122,6 +143,7 @@ export function markers() {   // what the map shows right now
   for (const m of c.markers) { const pl = place(m.id); if (!pl) continue; const p = { x: m.x ?? centre(pl).x, y: m.y ?? centre(pl).y }, f = found(m.id); if (!f && !charted(p.x, p.y)) continue; out.push({ ...m, name: pl.name, ...p, my: p.y + oy(), kindLabel: c.kinds[m.kind] || '', charted: !f }); }
   return out;
 }
+export const inset = () => cfg().inset || { x: 400, y: 86, w: 360 };
 export function labels() {   // kingdom and region names: kingdoms are faint rumours until you find the seat
   const c = cfg(), out = [];
   for (const k of c.kingdoms) { const on = k.seat ? found(k.seat) : false; out.push({ text: on && c.kingdomNames[k.seat] ? `${k.text}: ${c.kingdomNames[k.seat]}` : k.text, x: k.x, y: k.y, my: k.y + oy(), on, unknown: !!k.unknown, kingdom: true }); }
