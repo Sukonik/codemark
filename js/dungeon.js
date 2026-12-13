@@ -83,7 +83,7 @@ function spawnBoss(sc, d) {
 export function removeBoss(sc) {
   const b = sc.dun?.boss; if (!b) return;
   const i = sc.slimes.indexOf(b); if (i >= 0) sc.slimes.splice(i, 1);
-  sc.tweens.killTweensOf(b.s); b.s.destroy(); sc.dun.boss = null;
+  sc.tweens.killTweensOf(b.s); b.s.destroy(); for (const k of ['patch', 'eyeFx', 'mouthFx']) b[k]?.destroy(); sc.dun.boss = null;
 }
 
 // The Cinder-Heart Lantern's passive fire: in the dark, shadow mobs close to you burn.
@@ -127,10 +127,22 @@ export function bossTick(sc, sl, time, dt, d) {
   sl.s.setPosition(sl.x, sl.y + (ph === 'knee' ? 12 : 0)).setDepth(sl.y).setDisplaySize(sl.w, sl.h * (ph === 'knee' ? 0.86 : 1));
   if (sc.time.now - (sl.hurtAt || 0) > 120) {
     if (ph === 'windup' || ph === 'slamWarn' || ph === 'inhale' || ph === 'rear') sl.s.setTint(Math.floor(time / 110) % 2 ? 0xffe9a0 : 0xffffff);
-    else if (open) sl.s.setTint(Math.floor(time / 200) % 2 ? 0x9fe8ff : 0xffffff);
+    else if (open && !def.drake) sl.s.setTint(Math.floor(time / 200) % 2 ? 0x9fe8ff : 0xffffff);
     else if (st.enraged) sl.s.setTint(0xffb0a0); else sl.s.clearTint();
   }
   sl.s.setAlpha(1);
+  if (def.drake && def.patch) {   // v0.36.12 Urulok's real art, enhanced for play: breathing, a roar when he rears, pulsing eye, throat and heart-patch glows (all overlays, flipped with him)
+    const flip = sl.s.flipX ? -1 : 1, rear = ph === 'rear', stun = ph === 'stunned', pulse = 0.55 + 0.45 * Math.sin(time / 90), br = Math.sin(time / 650);
+    const kx = (rear ? 1.04 : 1) * (1 - 0.006 * br), ky = (rear ? 1.08 : 1) * (1 + 0.012 * br) * (ph === 'knee' ? 0.86 : 1);   // breathing; he rises up on his legs to roar
+    sl.s.setDisplaySize(sl.w * kx, sl.h * ky);
+    const at = (f) => [sl.x + (f[0] - 0.5) * sl.w * kx * flip, sl.y - 0.92 * sl.h * ky + f[1] * sl.h * ky];
+    const glow = (k, w, h, col) => sl[k] || (sl[k] = sc.add.ellipse(0, 0, w, h, col, 0.5).setBlendMode(Phaser.BlendModes.ADD).setDepth(7001));
+    const P = glow('patch', 40, 46, 0xffd56a), E = glow('eyeFx', 34, 22, 0xffa030), M = glow('mouthFx', 96, 70, 0xff8a2a);
+    P.setPosition(...at(def.patch)); P.setFillStyle(stun ? 0x9fe8ff : 0xffd56a, rear ? 0.35 + 0.5 * pulse : stun ? 0.7 : 0.14 + 0.06 * Math.sin(time / 600)); P.setScale(rear ? 1.2 + 0.5 * pulse : stun ? 1.4 : 0.8);
+    const rage = st.enraged ? 1 : 0, blink = Math.sin(time / 2300) > 0.97 ? 0 : 1;   // an occasional blink
+    E.setPosition(...at(def.eye)); E.setAlpha((0.28 + 0.22 * Math.sin(time / 420) + 0.3 * rage + (rear ? 0.25 : 0)) * blink); E.setScale(1 + 0.4 * rage + (rear ? 0.3 : 0));
+    M.setPosition(...at(def.mouth)); M.setAlpha(0.12 + 0.1 * Math.sin(time / 380) + 0.25 * rage + (ph === 'rear' || ph === 'exhale' ? 0.45 : 0) + (ph === 'cast' ? 0.2 : 0)); M.setScale(1 + (ph === 'exhale' ? 0.7 : 0));
+  }
 }
 function ring(sc, x, y, r, col, ms) { const c = sc.add.circle(x, y, 8, col, 0.3).setStrokeStyle(2, 0xffffff).setDepth(7000); sc.tweens.add({ targets: c, radius: r, alpha: 0.05, duration: ms, onComplete: () => c.destroy() }); }
 function bossAct(sc, sl, def, a, time, ux, uy) {
@@ -239,7 +251,9 @@ function bossDown(sc, sl) {
   const def = sl.cfg.dboss, S = G.S;
   const i = sc.slimes.indexOf(sl); if (i >= 0) sc.slimes.splice(i, 1);
   sc.dun.boss = null; sc.tweens.killTweensOf(sl.s);
-  sc.tweens.add({ targets: sl.s, alpha: 0, duration: def.mechanic === 'duel' ? 1200 : 700, onComplete: () => sl.s.destroy() });
+  sc.tweens.add({ targets: sl.s, alpha: 0, duration: def.mechanic === 'duel' ? 1200 : def.drake ? 1600 : 700, onComplete: () => { sl.s.destroy(); for (const k of ['patch', 'eyeFx', 'mouthFx']) sl[k]?.destroy(); } });
+  if (def.drake) for (const k of ['patch', 'eyeFx', 'mouthFx']) if (sl[k]) sc.tweens.add({ targets: sl[k], alpha: 0, duration: 900 });   // his inner fire fades
+  if (def.drake) sc.tweens.add({ targets: sl.s, y: sl.s.y + 26, scaleY: sl.s.scaleY * 0.92, duration: 1600 });   // the body lowers
   sc.cameras.main.flash(300, 255, 255, 255);
   G.addXp('melee', def.xp); G.noteMob?.(def.id, 'kills');
   const res = G.bossWon(def.id);

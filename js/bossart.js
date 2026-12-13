@@ -48,6 +48,10 @@ function limb(pts, ws, a = -1, b = 1) {                      // a tapering limb 
   const xs = [...A, ...B].map(p => p[0]), ys = [...A, ...B].map(p => p[1]);
   return { path: (c) => { A.forEach((p, j) => j ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); for (let j = B.length - 1; j >= 0; j--) c.lineTo(B[j][0], B[j][1]); c.closePath(); }, box: [Math.min(...xs) - 6, Math.min(...ys) - 6, Math.max(...xs) + 6, Math.max(...ys) + 6] };
 }
+// v0.36.12 Urulok's real art: Nate's layered-paper dragon (art/urulok.webp, transparent, already facing right). The code-drawn dragon below stays as the fallback until the file loads.
+function loadFileArt(scene, key, url) {
+  const img = new Image(); img.onload = () => { try { if (scene.textures.exists(key)) scene.textures.remove(key); scene.textures.addImage(key, img); } catch (e) { console.warn('boss art swap failed', key, e); } }; img.src = url;
+}
 export function makeBossArt(scene, recipe, duels, people) {
   for (const d of Object.values(duels || {})) if (d?.def?.paper) v6Figure(scene, 'boss_' + d.def.art, people?.[d.npc]);
   // The Salt-Knight: a duelist only a little taller than you. Dark salt-crusted plate, a tattered blue sash, one curved blade.
@@ -227,6 +231,7 @@ export function makeBossArt(scene, recipe, duels, people) {
     cut(c, g => { g.moveTo(104, 78); g.lineTo(120, 102); g.lineTo(104, 126); g.lineTo(88, 102); g.closePath(); }, '#f0c8ff', .5);                         // the amethyst eye
     for (const [x, y, col] of [[40, 50, '#e0b0ff'], [172, 54, '#8fe0c8'], [18, 132, '#f08aa8'], [190, 120, '#e0b0ff'], [70, 38, '#8fd0ff']]) cut(c, g => { g.moveTo(x - 5, y + 8); g.lineTo(x, y - 10); g.lineTo(x + 5, y + 8); g.closePath(); }, col, .3);   // surface gems
   });
+  loadFileArt(scene, 'boss_urulok', 'art/urulok.webp');
   // A torch bracket flame, a blade trap, a valve wheel and lava.
   cv(scene, 'dun_blade', 40, 18, (c) => { c.fillStyle = '#9aa4ab'; c.beginPath(); c.moveTo(0, 9); c.lineTo(14, 1); c.lineTo(40, 9); c.lineTo(14, 17); c.closePath(); c.fill(); c.strokeStyle = '#3a4046'; c.lineWidth = 2; c.stroke(); c.fillStyle = '#5b3b22'; c.fillRect(0, 7, 6, 4); });
   cv(scene, 'dun_valve', 32, 32, (c) => { ell(c, 16, 16, 13, 13, '#6a5a3a'); ell(c, 16, 16, 9, 9, '#2a241a'); c.strokeStyle = '#c9a85a'; c.lineWidth = 3; for (let a = 0; a < 6.28; a += 1.57) { c.beginPath(); c.moveTo(16, 16); c.lineTo(16 + Math.cos(a) * 13, 16 + Math.sin(a) * 13); c.stroke(); } });
