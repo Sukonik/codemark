@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.36.17 Urulok in Motion** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.36.17/) · [guide](#urulok-in-motion-v03617)) 2026-12-13. v0.36.17: Urulok in Motion: ten poses, plus claw and tail attacks.
+
 **v0.36.16 The Two Halves** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.36.16/) · [guide](#the-two-halves-v03616)) 2026-12-13. v0.36.16: The Two Halves, a lore quest joining the Lit Lamp and the Drowned Scriptorium.
 
 **v0.36.15 The Marksman's Rack** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.36.15/) · [guide](#the-marksman-s-rack-v03615)) 2026-12-13. v0.36.15: Forges sell ranged weapons on a daily Marksman's Rack.
@@ -450,7 +452,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.36.16) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.36.17) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.36.17** Urulok in Motion | 2026-12-13 | Urulok battle poses plus claw strike and tail sweep | [Play](https://sukonik.github.io/codemark/versions/v0.36.17/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.17/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.36.16** The Two Halves | 2026-12-13 | The Two Halves: Lit Lamp and Scriptorium lore quest | [Play](https://sukonik.github.io/codemark/versions/v0.36.16/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.16/m/) | [source](https://github.com/Sukonik/codemark/commit/2e8cd1e) |
 | **v0.36.15** The Marksman's Rack | 2026-12-13 | Marksman's Rack: daily ranged weapons at every forge | [Play](https://sukonik.github.io/codemark/versions/v0.36.15/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.15/m/) | [source](https://github.com/Sukonik/codemark/commit/b376475) |
 | **v0.36.14** Urulok Victory | 2026-12-13 | Urulok victory banner, Jon encounter with replies, gift reveal and follower offer | [Play](https://sukonik.github.io/codemark/versions/v0.36.14/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.14/m/) | [source](https://github.com/Sukonik/codemark/commit/00561cf) |
@@ -1249,6 +1252,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Urulok in Motion (v0.36.17)
+
+Urulok's poses.
 
 ## The Two Halves (v0.36.16)
 
@@ -2287,7 +2294,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.36.16). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.36.17). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

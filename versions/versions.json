@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.36.17",
+   "name": "Urulok in Motion",
+   "date": "2026-12-13",
+   "commit": "pending",
+   "summary": "Urulok now changes pose with what he is doing: roaring when he rears, crouching before a dive, breathing fire, claw and tail swipes at his feet, and lying down when defeated. Two new telegraphed close attacks, the claw strike and the tail sweep.",
+   "highlights": [
+    "Ten battle poses swap in by phase with a quick cross-fade",
+    "New claw strike and tail sweep when you stand at his feet",
+    "Roar pose for the rear window; crouch then wing slam for the dive",
+    "Fire breath pose with the jet drawn separately",
+    "Defeated: he lies down on the hoard and fades",
+    "Poses load when the fight starts; no save changes"
+   ],
+   "screenshots": [
+    "urulok-pose-sheet.jpg",
+    "urulok-12-claw.jpg",
+    "urulok-13-tail.jpg",
+    "urulok-06-rear-roar.jpg",
+    "urulok-08-fire-breath.jpg",
+    "urulok-11-defeated.jpg"
+   ]
+  },
+  {
    "version": "v0.36.16",
    "name": "The Two Halves",
    "date": "2026-12-13",
