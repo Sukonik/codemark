@@ -139,6 +139,7 @@ function defaults() {
     secrets: { found: {} },
     isleNotes: [],   // v0.29.2: ids of the Diver's Logbook pages you have read
     bards: { instrument: null, songs: [], buff: null, cool: {}, played: 0, best: {} },
+    deepDive: {},   // v0.34.2: spot id -> the day it was last searched
     boat: { owned: ['rowboat'], using: null, pick: null, at: null, fits: [] },   // v0.34.1: fits are ship fittings bought at Joko's Yard
     sea: { krakenSeen: 0, mermaidTalks: 0 },
     music: { on: true, track: 'hearth', auto: true, volume: 1 },
@@ -3230,4 +3231,18 @@ export const thStandWhy = o => o.stand && thStanding() < o.stand ? `Needs ${o.st
 // v0.33.4: Ketak Guild rank (0 to 3) from the three missions; each rank sharpens the Thatch siblings' signature powers
 // v0.34 Joko's Yard: each Marine Research run (flags marineRank1..3) is a diving upgrade: faster swimming and luckier pearl dives
 export const diveUpgrades = () => [1, 2, 3].filter(i => S?.flags?.['marineRank' + i]).length;
+// v0.34.2 Deep dives: glowing spots in the Coral Wilds (data/items.json "deepDive"). One search per spot per day; mid and deep tiers need diving upgrades.
+export const deepSpots = () => D.items.deepDive?.spots || [];
+export const deepNeed = spot => D.items.deepDive.tiers[spot.tier]?.need || 0;
+export const deepReady = spot => S.deepDive?.[spot.id] !== S.time.day;
+export function deepSearch(spot, rnd = Math.random) {
+  const dd = D.items.deepDive; if (!dd) return { ok: false, msg: 'Nothing here.' };
+  if (diveUpgrades() < deepNeed(spot)) return { ok: false, msg: dd.needMsg };
+  if (!deepReady(spot)) return { ok: false, msg: 'You already searched here today. The current brings more tomorrow.' };
+  (S.deepDive ||= {})[spot.id] = S.time.day; addXp('fishing', dd.xp);
+  const pool = dd.tiers[spot.tier].catch; let r = rnd() * pool.reduce((a, c) => a + c.w, 0), got = pool[pool.length - 1].item;
+  for (const c of pool) { r -= c.w; if (r <= 0) { got = c.item; break; } }
+  give(got, 1); if (['black_pearl', 'abyss_pearl', 'vent_opal'].includes(got)) logEvent(`Found ${item(got).name} at ${spot.name}`);
+  emit('inv'); autosave(); return { ok: true, item: got, msg: `Found: ${item(got).name}` };
+}
 export const ketakRank = () => [1, 2, 3].filter(i => S?.flags?.['ketakRank' + i]).length;

@@ -137,6 +137,7 @@ export class WorldScene extends Phaser.Scene {
       this.add.image(po.x * T, po.y * T - 8, 'wreck').setOrigin(0).setDepth((po.y + po.h) * T);
     }
     this.boatImg = this.add.image(0, 0, 'boat_rowboat').setOrigin(0.5, 0.7).setVisible(false);
+    this.deepSpots = G.deepSpots().map(sp => ({ ...sp, s: this.add.image(sp.x * T + 16, sp.y * T + 20, 'glow').setBlendMode('ADD').setScale(0.9 + 0.15 * sp.tier).setTint([0x9fe8ff, 0x9fb8ff, 0xc89fff][sp.tier] || 0x9fe8ff).setDepth(5000).setVisible(false) }));   // v0.34.2
     this.secrets = G.secretBoxes().map(b => {
       this.solid[(b.y + this.oy) * this.cols + b.x] = 1;
       return { ...b, s: this.add.image(b.x * T + 16, b.y * T + 30, G.secretFound(b.id) ? 'secret_box_open' : 'secret_box').setOrigin(0.5, 1).setDepth(b.y * T + 30) };
@@ -435,7 +436,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateWalkers(time, delta);
     this.syncSprites(time);
     this.updateDark();
-    this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; WM.tick(); this.checkTips(); this.followerAdvice(); this.updateBoatButton(); this.updateCompassRoute(); refreshCompassGuide(); }
+    this.tipAcc = (this.tipAcc || 0) + delta; if (this.tipAcc > 500) { this.tipAcc = 0; WM.tick(); this.deepGlow(); this.checkTips(); this.followerAdvice(); this.updateBoatButton(); this.updateCompassRoute(); refreshCompassGuide(); }
   }
 
   buildHero() {                                                           // (re)draw the hero from G.heroRecipe(); returns a texture key, or null to keep the old sprite
@@ -900,6 +901,7 @@ export class WorldScene extends Phaser.Scene {
       else consider({ kind: 'slime', ref: sl, label: 'Attack' }, dist(sl.x, sl.y), Math.max(36, G.equippedWeapon().reach - 8));
     }
     for (const a of this.fauna) if (!a.hidden) consider({ kind: 'fauna', ref: a, label: a.def.kind === 'wild' ? 'Hunt' : (a.def.tend?.verb || 'Pet') }, dist(a.x, a.y), a.def.kind === 'wild' ? Math.max(34, G.equippedWeapon().reach - 8) : 40);
+    if (G.underwater() && !this.sailing) for (const sp of this.deepSpots || []) consider({ kind: 'deepspot', ref: sp, label: 'Search' }, dist(sp.x * T + 16, sp.y * T + 20), 44);   // v0.34.2
     for (const b of this.secrets) if (!G.secretFound(b.id)) consider({ kind: 'secret', ref: b, label: 'Open' }, dist(b.x * T + 16, b.y * T + 16), 46);
     if (this.sailing) { if (!best && this.landSpot()) best = { kind: 'land', label: 'Land', d: 0 }; }
     // Strangers must be met up close (TALK_FIRST). Once they are in your MarkBook the normal range applies (TALK_MET).
@@ -982,6 +984,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'dive') return this.dive();
     if (t.kind === 'dock') return UI.handlers.onDock && UI.handlers.onDock(t.ref);
     if (t.kind === 'land') return this.land();
+    if (t.kind === 'deepspot') return this.deepSearch(t.ref);
     if (t.kind === 'secret') return this.openSecretBox(t.ref);
     if (t.kind === 'mermaid') return this.mermaidTalk(t.ref);
     if (t.kind === 'dungeon' || t.kind === 'dungeonExit' || t.kind === 'valve') return useDungeonTarget(this, t);
@@ -1029,6 +1032,14 @@ export class WorldScene extends Phaser.Scene {
     const r = G.diveOnce();
     this.float(S.pos.x, S.pos.y - 44, r.item ? `+1 ${G.item(r.item).name}` : r.msg, r.item ? (r.item === 'pearl' || r.item === 'black_pearl' ? '#f4f0e8' : '#9fd8ee') : '#ccc');
     refreshHud();
+  }
+  deepGlow() {   // v0.34.2: spots glow only underwater, and dim once searched today
+    const uw = G.underwater(); for (const sp of this.deepSpots || []) { const on = uw && G.deepReady(sp); if (sp.s.visible !== on) sp.s.setVisible(on); if (on && !sp.tw) sp.tw = this.tweens.add({ targets: sp.s, alpha: { from: 0.6, to: 1 }, duration: 900, yoyo: true, repeat: -1 }); }
+  }
+  deepSearch(sp) {   // v0.34.2
+    this.cooldown = G.D.items.deepDive.gapMs; const r = G.deepSearch(sp);
+    if (r.ok) this.tweens.add({ targets: this.player, y: this.player.y + 5, duration: 220, yoyo: true });
+    this.float(G.S.pos.x, G.S.pos.y - 44, r.ok ? `+1 ${G.item(r.item).name}` : r.msg, r.ok ? '#f4f0e8' : '#ccc'); if (!r.ok) toast(r.msg, 'bad'); refreshHud();
   }
   fish() {
     this.cooldown = G.D.items.fishing.gapMs;
