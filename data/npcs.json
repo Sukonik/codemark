@@ -10816,6 +10816,69 @@
     "I am not hiding. I am just a person who happens to be shaped like a legend. It is very tiring.",
     "Whenever you are ready, press F. Or do not. I am enjoying the view."
    ]
+  },
+  {
+   "id": "lagring_sapa",
+   "name": "Lagring Sapa",
+   "x": 851,
+   "y": 316,
+   "cloak": "#4a7a5a",
+   "skin": "#8a5a38",
+   "role": "Pole-boat guide",
+   "where": "Lumot",
+   "lines": [
+    "Lagring Sapa. I pole a boat through water you cannot see the bottom of. It is mostly faith and a very long stick.",
+    "The swamp is quiet if you are. Most trouble is somebody splashing.",
+    "If you want to join the Swamp Guides, Kapitan Abiad is at the lodge. Join, and I will walk with you."
+   ],
+   "proposed": true,
+   "bio": "Pole-boat guide, a Swamp Guide from Lumot. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lumot character"
+  },
+  {
+   "id": "tonio_bakawan",
+   "name": "Tonio Bakawan",
+   "x": 857,
+   "y": 316,
+   "cloak": "#5a6a3a",
+   "skin": "#7a4a2e",
+   "role": "Gator wrangler",
+   "where": "Lumot",
+   "lines": [
+    "Tonio Bakawan. I talk to gators. They do not talk back, but they do listen, in their way.",
+    "Armor in the skin, fire in the blood. I have seen worse. Usually at family dinners.",
+    "Join the Swamp Guides at the lodge and I will come along. The gators will be thrilled."
+   ],
+   "proposed": true,
+   "bio": "Gator wrangler, a Swamp Guide from Lumot. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lumot character"
+  },
+  {
+   "id": "mina_dapo",
+   "name": "Mina Dapo",
+   "x": 863,
+   "y": 316,
+   "cloak": "#6a8a5a",
+   "skin": "#8a5a38",
+   "role": "Guild herb medic",
+   "where": "Lumot",
+   "lines": [
+    "Mina Dapo. I carry what Inay Dalisay brews, and a lot of bandage. Try not to need either.",
+    "Boardwalk rule one: if it hisses, it is not a friend. Rule two: see rule one.",
+    "Join the Swamp Guides and I will come along. Somebody has to carry the bandages."
+   ],
+   "proposed": true,
+   "bio": "Guild herb medic, a Swamp Guide from Lumot. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lumot character"
   }
  ]
 }

@@ -8299,6 +8299,51 @@
         "kingdom": "Shademere",
         "design_status": "draft",
         "proposed": true
+      },
+      {
+        "name": "Lagring Sapa",
+        "where": "Lumot",
+        "who": "Pole-boat guide, age 29, a Swamp Guide from Lumot.",
+        "unique": "Follows you once you join the Swamp Guides.",
+        "design": {
+          "appearance": "Braid hair, tunic, staff.",
+          "signature": "staff",
+          "hook": "A Swamp Guide of Lumot."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Tonio Bakawan",
+        "where": "Lumot",
+        "who": "Gator wrangler, age 41, a Swamp Guide from Lumot.",
+        "unique": "Follows you once you join the Swamp Guides.",
+        "design": {
+          "appearance": "Short hair, coat, rope.",
+          "signature": "rope",
+          "hook": "A Swamp Guide of Lumot."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Mina Dapo",
+        "where": "Lumot",
+        "who": "Guild herb medic, age 34, a Swamp Guide from Lumot.",
+        "unique": "Follows you once you join the Swamp Guides.",
+        "design": {
+          "appearance": "Updo hair, robe, basket.",
+          "signature": "basket",
+          "hook": "A Swamp Guide of Lumot."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
       }
     ],
     "Tea Party Guild (proposed)": [

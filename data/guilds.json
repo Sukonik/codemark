@@ -659,6 +659,29 @@
    "weaponId": "ketak_harpoon",
    "armoryLine": "Oren hands you a Ketak Throwing Harpoon. \"Throw, and let the line bring it home. Every diver here carries one. Yours has been waiting.\"",
    "kingdom": 5
+  },
+  {
+   "id": "swamp_guides",
+   "name": "The Swamp Guides",
+   "kind": "combat",
+   "weapon": "Gaff pole",
+   "leader": "Ramon Abiad",
+   "base": "Lumot",
+   "blurb": "Boardwalk wardens who lead travelers through the Shademere swamp and keep the gators honest. They fight with a long hooked gaff pole and a great deal of patience. DRAFT guild.",
+   "join": {
+    "gold": 140,
+    "skills": {
+     "melee": 4
+    }
+   },
+   "perk": {
+    "damage": 1
+   },
+   "perkText": "+1 damage while you wield the Guides' Gaff (a long reach, and the hook steadies you against a push)",
+   "crest": "combat:swamp_guides",
+   "weaponId": "guides_gaff",
+   "armoryLine": "Ramon lifts a long pole from the rack by the door. \"A gaff. The hook is for pulling things away from you. The pole is for keeping them there. Do not poke the swamp. Poke what comes out of it.\"",
+   "kingdom": 6
   }
  ],
  "ranks": [

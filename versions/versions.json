@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.36.19",
+   "name": "The Swamp Guides",
+   "date": "2026-12-13",
+   "commit": "3449462",
+   "summary": "Lumot's Swamp Guides' Lodge is now a guild. Join the Swamp Guides, take up the Guides' Gaff, and three new followers (a pole-boat guide, a gator wrangler and a herb medic) will walk with you.",
+   "highlights": [
+    "New guild: The Swamp Guides, led by Kapitan Ramon Abiad",
+    "The Guides' Gaff, a long hooked pole",
+    "Three new followers, unlocked by joining the guild alone",
+    "No save changes"
+   ],
+   "screenshots": [
+    "guild-desktop.jpg",
+    "guild-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.36.18",
    "name": "Mirage and Mirrors",
    "date": "2026-12-13",

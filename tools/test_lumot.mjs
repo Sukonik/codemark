@@ -19,7 +19,7 @@ let pools = 0, j = 0, trees = 0; for (let y = 344; y < 392; y++) for (let x = 73
 assert.ok(pools > 100 && j > 1500 && trees > 40, `swamp has pools ${pools}, floor ${j} and trees ${trees}`);
 for (let y = 337; y <= 391; y++) assert.equal(W.rows[y][815], '=', 'boardwalk at y' + y);
 // people, shops, quest, housing
-const P = N.filter(n => n.where === 'Lumot'); assert.equal(P.length, 9);
+const P = N.filter(n => n.where === 'Lumot'); assert.equal(P.length, 12);
 for (const n of P) assert.ok(n.proposed && n.lines.length >= 3 && !/—/.test(n.lines.join('')) && n.x >= lum.rect[0] && n.x <= lum.rect[2], n.id);
 for (const s of ['lm_post', 'lm_mask', 'lm_herbalist', 'lm_inn', 'lm_kapehan']) { const sh = biz.shops[s]; assert.ok(sh && sh.proposed, s); for (const g of sh.sells) assert.ok(Object.keys(g.give).every(i => ids.has(i)), s); }
 const rq = Q.find(x => x.id === 'rope_terraces'); assert.ok(rq && rq.appearsWhen.length && rq.reward.gold === 260); assert.equal(N.find(n => n.id === 'berting_ocampo').stages[0].has.abaca_rope, 6);
