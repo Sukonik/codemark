@@ -4,7 +4,7 @@
    "version": "v0.35.4",
    "name": "Map Refinements",
    "date": "2026-12-12",
-   "commit": "pending",
+   "commit": "f740bc1",
    "summary": "Tap the Where you are inset to enlarge it, and regions between places now get their names as the fog clears.",
    "highlights": [
     "Tap the inset to enlarge it and see a wider area, tap again to shrink",
