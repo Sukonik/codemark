@@ -1828,7 +1828,24 @@ export function openForge(id) {
       if (bw) { const r = G.buyWeapon(bw.dataset.buyw); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); }
       if (eq) { G.equipWeapon(eq.dataset.equip); renderSheet(); }
     },
-  }, ...G.stationsAt(id).map(st => craftTab(id, st))]);
+  }, ...(cfg.focus === 'armor' ? [] : [rackTab(id)]), ...G.stationsAt(id).map(st => craftTab(id, st))]);
+}
+// v0.36.15: the Marksman's Rack, daily stock of ranged pack weapons at every forge (data/weapons.json "rack")
+function rackTab(shopId) {
+  return {
+    id: 'rack', label: G.D.weapons.rack.title,
+    render: () => {
+      const R = G.D.weapons.rack, S = G.S; if (!G.rackOpen()) return `<p class="note">${esc(R.closed)}</p>`;
+      const rows = G.rackStock(shopId).map(it => {
+        const w = G.weaponDef(it.id), own = S.weapons.includes(it.id), price = G.deal(it.price, 'weapons');
+        const btn = own ? '<span class="tag-planned">Owned</span>' : `<button data-buyr="${it.id}" ${S.gold >= price ? '' : 'disabled'}>${price} gold</button>`;
+        const RR = G.D.weapons.rarities;
+        return `<li class="row">${wIcon(w)}<span class="grow"><b>${esc(w.name)}</b><span class="tier-chip" style="background:${RR.colors[it.rarity]};color:#111">${esc(RR.labels[it.rarity])}</span><br><small>${esc(weaponStats(w))}<br>${esc(w.blurb || '')}</small></span>${btn}</li>`;
+      }).join('');
+      return `<ul class="list">${rows}</ul><p class="note">${esc(R.note)}</p>`;
+    },
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-buyr]'); if (!b) return; const r = G.buyRack(shopId, b.dataset.buyr); toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); },
+  };
 }
 function roomsTab(shopId, cfg) {
   return {

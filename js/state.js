@@ -869,6 +869,27 @@ export function giveWeapon(id, how = 'found') {
   logEvent(`Got the ${w.name}`); emit('inv'); autosave();
   return { ok: true, dup: false, w };
 }
+// v0.36.15: the Marksman's Rack. Every forge stocks a few pack weapons that change each day (same stock for the whole day, never legendary).
+export const rackOpen = () => !!D.weapons?.rack && rangedPackOpen();
+export function rackStock(shopId, day = S.time.day) {
+  const R = D.weapons?.rack; if (!R) return [];
+  let h = 2166136261; for (const ch of `${shopId}:${day}`) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  const rnd = () => { h = (h + 0x6D2B79F5) >>> 0; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const out = [], seen = new Set();
+  for (let n = 0; n < R.size * 6 && out.length < R.size; n++) {
+    const q = pick(Object.entries(R.weights).map(([k, w]) => ({ k, w })), rnd).k, list = packWeapons(q); if (!list.length) continue;
+    const w = list[Math.floor(rnd() * list.length)]; if (seen.has(w.id)) continue; seen.add(w.id); out.push({ id: w.id, rarity: q, price: R.prices[q] });
+  }
+  return out;
+}
+export function buyRack(shopId, id) {
+  if (!rackOpen()) return { ok: false, msg: 'Nobody here stocks that yet.' };
+  const it = rackStock(shopId).find(x => x.id === id); if (!it) return { ok: false, msg: 'That is not on the rack today.' };
+  if (S.weapons.includes(id)) return { ok: false, msg: 'You already own it.' };
+  const price = deal(it.price, 'weapons'); if (S.gold < price) return { ok: false, msg: `Needs ${price} gold.` };
+  const w = weaponDef(id); S.gold -= price; giveWeapon(id, 'bought'); logEvent(`Bought a ${w.name.toLowerCase()} from the Marksman's Rack for ${price} gold`);
+  return { ok: true, msg: `You bought the ${w.name.toLowerCase()}.` };
+}
 export function buyWeapon(id) {
   const w = weaponDef(id);
   const price = deal(w?.price ?? w?.shop?.price ?? 0, 'weapons');   // v0.18.6: Annastasia's name

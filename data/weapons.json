@@ -6308,5 +6308,24 @@
    "epic": "Epic",
    "legendary": "Legendary"
   }
+ },
+ "rack": {
+  "title": "Marksman's Rack",
+  "size": 5,
+  "weights": {
+   "common": 50,
+   "uncommon": 30,
+   "rare": 15,
+   "epic": 5
+  },
+  "prices": {
+   "common": 160,
+   "uncommon": 420,
+   "rare": 1100,
+   "epic": 3200
+  },
+  "closed": "The smith has a rack of throwing and shooting gear, but nobody here knows what to do with it yet. Once you have found Yuhold, they will stock it.",
+  "note": "Stock changes every day and legendary pieces are never sold, only found. Power comes from the weapon, never the price.",
+  "empty": "You own everything on today's rack. Come back tomorrow."
  }
 }
