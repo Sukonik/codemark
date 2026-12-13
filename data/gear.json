@@ -1068,6 +1068,24 @@
     "hint": "The Geode Colossus, in the Gem Vault"
    },
    "blurb": "The amethyst eye of the Geode Colossus, still faintly lit. It lights the path in front of you. DRAFT."
+  },
+  {
+   "id": "moonwake_pearl",
+   "name": "Moonwake Pearl",
+   "slot": "neck",
+   "tier": "super",
+   "color": "#d8e8ff",
+   "defense": 5,
+   "stat": {
+    "maxHp": 28,
+    "light": 1
+   },
+   "unique": true,
+   "source": {
+    "kind": "boss",
+    "hint": "The Bakunawa, in the Moon-Drinker's Hollow"
+   },
+   "blurb": "A pearl the size of a thumb that the Bakunawa swallowed with the moon and kept. It glows a little brighter at night. DRAFT."
   }
  ],
  "slots": [

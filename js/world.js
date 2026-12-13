@@ -2205,6 +2205,10 @@ export class WorldScene extends Phaser.Scene {
       const t = foes(p.radius || 130); if (!t.length) return;
       n.powerAt = time + p.everyMs; ring(n.s.x, n.s.y, 0xe0c070); this.cameras.main.shake(120, 0.004); this.float(n.s.x, n.s.y - 50, 'Hold the Door', '#ffe0a0');
       for (const m of t) { m.stunUntil = time + p.stunMs; m.s.setTint(0xe0c070); }
+    } else if (p.kind === 'shock') {                                       // v0.36.8 Jon, Voltgard Shock: a ring of current that stings and stuns
+      const t = foes(p.radius || 120); if (!t.length) return;
+      n.powerAt = time + p.everyMs; ring(n.s.x, n.s.y, 0xffe45a); this.float(n.s.x, n.s.y - 50, 'Voltgard Shock', '#ffe45a');
+      for (const m of t) { m.by = null; m.stunUntil = time + p.stunMs; this.hurtSlime(m, p.amount); }
     } else if (p.kind === 'tea') {                                         // v0.36.6 Will, Gentleman's Rule: a quick cup between fights
       if (S.hp >= S.maxHp * 0.6 && !(S.status?.poison > 0)) return;
       n.powerAt = time + p.everyMs; G.curePoison(); S.hp = Math.min(S.maxHp, S.hp + p.amount); ring(S.pos.x, S.pos.y, 0xd8c070); this.float(S.pos.x, S.pos.y - 52, 'A cup, if you please', '#f0e0a0'); refreshHud();

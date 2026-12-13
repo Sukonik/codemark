@@ -6103,6 +6103,19 @@
     "hint": "Carried by Misa Lakandula of the Tea Party Guild, who joins you after a fair duel on Merienda Green"
    },
    "blurb": "A little bow strung with silver that hums a different note on every draw. Misa says it was only supposed to be an instrument. DRAFT."
+  },
+  {
+   "id": "jon_glyph_wand",
+   "name": "Cyan Glyph Wand",
+   "family": "wand",
+   "tier": "super",
+   "color": "#5fe6f2",
+   "unique": true,
+   "source": {
+    "kind": "follower",
+    "hint": "Carried by Jon Saphir, who joins you after the Bakunawa falls, if you say yes"
+   },
+   "blurb": "A slim wand with a glass case of cyan glyphs on the grip, so he can pretend it is only a wand. Jon says it is mostly a paperweight with ambitions. DRAFT."
   }
  ],
  "guilds": [

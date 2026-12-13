@@ -8527,6 +8527,23 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Shademere: Moon-Drinker's Hollow (proposed)": [
+      {
+        "name": "The Bakunawa",
+        "where": "The Moon-Drinker's Hollow",
+        "who": "Great serpent boss of Shademere, inspired by a folk-tale moon-eater. Our own version.",
+        "unique": "Eats the moon a little at a time.",
+        "design": {
+          "appearance": "A long silver-scaled serpent with a crescent of light in its jaws.",
+          "signature": "The crescent in its jaws",
+          "hook": "Inhales, then opens its jaws: shoot or throw into them."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [

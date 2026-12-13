@@ -3,7 +3,7 @@
 import * as G from './state.js';
 import { UI, toast, dialog, lumen, refreshHud } from './ui.js';
 import { makeBossArt } from './bossart.js';
-import { jonDown } from './jon.js';
+import { jonDown, jonAfterBoss } from './jon.js';
 import { newBoss, bossHurt, bossStep, exposed } from './boss.js';
 
 const T = 32;
@@ -213,5 +213,6 @@ function bossDown(sc, sl) {
     for (const l of res.loot) toast(l.dup ? `${l.name} (again): gold instead` : `Got the ${l.name}`, 'gold big');
     if (res.pledged) toast(res.joined ? `${G.npcInfo(def.pledge.npc).name} joins you. Menu > People > Followers.` : `${G.npcInfo(def.pledge.npc).name} waits for you on the Saltby docks.`, 'good big');
     refreshHud(); sc.updateQuestNpcs();
+    if (def.jonAfter) sc.time.delayedCall(700, () => jonAfterBoss(sc));   // v0.36.8: Jon Saphir steps out after the Bakunawa
   });
 }

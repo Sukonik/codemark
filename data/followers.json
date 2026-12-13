@@ -4348,6 +4348,73 @@
      ]
     }
    }
+  },
+  {
+   "id": "jon_saphir",
+   "role": "combat",
+   "roleLabel": "Wandering duelist",
+   "join": "Fine, fine, I am in. Let me tell the tabs. Okay, they are fine with it. Mostly. Tab seven is being dramatic.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "shademere_swamp",
+     "text": "Stay on the boardwalk. The swamp does not hate you. It is simply not paying attention."
+    },
+    {
+     "on": "night",
+     "text": "Night is when the lamps matter. I am very good with lamps. It is the only reason anyone tells stories about me."
+    }
+   ],
+   "buffName": "Voltgard Shock",
+   "buffText": "a wandering duelist at your side: he lets off a ring of current that stuns and stings every foe close to you",
+   "weapon": "jon_glyph_wand",
+   "hit": 5,
+   "everyMs": 1100,
+   "power": {
+    "kind": "shock",
+    "everyMs": 14000,
+    "amount": 8,
+    "stunMs": 1200,
+    "radius": 120
+   },
+   "talk": {
+    "join": [
+     "I am Jon. You know. You have seen the legends. Most of it is lighting.",
+     "I will take the left. Or the right. The tabs are voting.",
+     "Ace wants to burn things. Carl wants to rush. I want to eat. We will compromise on the order.",
+     "If I stand very still and look serious, enemies assume I have a plan.",
+     "I have a spare lantern. Take it. Do not tell Gia I gave it away, she is very protective.",
+     "Everything I know about swamps I learned in the last hour. Please do not test me.",
+     "I am happy to carry things, as long as it is a very small thing.",
+     "Ready when you are. Slightly early, if possible. Late is rude."
+    ],
+    "kinship": [
+     "You make the tabs quieter. All of them. I did not think that was possible.",
+     "I would have gone home a long time ago if I had a reason to. Now I have a few reasons.",
+     "Thanks for not asking me to be the legend. I am much better at being a person.",
+     "You are good company. Mason Jar Gun agrees, and he almost never agrees."
+    ],
+    "romance": [
+     "I rehearsed something to say and it fell out of my head. That has never happened.",
+     "When you laugh, the whole window of my mind goes quiet. It is very nice.",
+     "Walk with me, slowly. I would like to be unremarkable for an hour.",
+     "I have been a legend for a long time. I would like to be someone's person instead.",
+     "Julie thinks I am a fool for you. Julie is correct.",
+     "Stay. I will make it worth the trouble. I am extremely good at lamps."
+    ],
+    "later": {
+     "any": [
+      "Tab four is complaining again.",
+      "Mind the glyphs."
+     ],
+     "kinship": [
+      "Still here, still in."
+     ],
+     "romance": [
+      "I forgot what I was going to say. Again."
+     ]
+    }
+   }
   }
  ],
  "dance": {

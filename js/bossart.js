@@ -84,6 +84,21 @@ export function makeBossArt(scene, recipe, duels, people) {
     const gl = c.createRadialGradient(92, 82, 4, 92, 82, 44); gl.addColorStop(0, '#fff3c0'); gl.addColorStop(.35, '#ff9a2e'); gl.addColorStop(1, 'rgba(255,60,0,0)'); c.fillStyle = gl; c.fillRect(40, 36, 112, 100);
     c.strokeStyle = '#ff6a1e'; c.lineWidth = 3; for (const [a, b, d, e] of [[92, 82, 52, 62], [92, 82, 132, 58], [92, 82, 60, 110], [92, 82, 128, 112]]) { c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); }
   });
+  // The Bakunawa (v0.36.8): a long silver serpent coiled out of the roots, a crescent of moonlight caught in its open jaws.
+  cv(scene, 'boss_bakunawa', 240, 180, (c) => {
+    ell(c, 120, 170, 96, 9, 'rgba(10,14,24,.4)');
+    cut(c, g => { g.moveTo(20, 160); g.bezierCurveTo(10, 110, 50, 96, 84, 120); g.bezierCurveTo(112, 138, 140, 128, 150, 96); g.lineTo(176, 104); g.bezierCurveTo(160, 160, 100, 176, 20, 160); }, '#6f8fa0', 1.2);   // the long coil
+    cut(c, g => { g.moveTo(30, 152); g.bezierCurveTo(24, 118, 56, 108, 84, 128); g.bezierCurveTo(112, 146, 150, 140, 160, 108); g.lineTo(168, 112); g.bezierCurveTo(150, 152, 100, 164, 30, 152); }, '#8fb0c0', 1);
+    c.strokeStyle = 'rgba(40,70,90,.5)'; c.lineWidth = 3; for (let x = 36; x < 160; x += 14) { c.beginPath(); c.arc(x, 144 - Math.sin(x / 22) * 8, 6, 0, Math.PI); c.stroke(); }                      // scales
+    cut(c, g => { g.moveTo(150, 100); g.bezierCurveTo(150, 60, 160, 30, 188, 24); g.lineTo(206, 38); g.bezierCurveTo(186, 50, 184, 80, 176, 104); g.closePath(); }, '#6f8fa0', 1.1);             // the neck rising
+    cut(c, g => { g.moveTo(180, 22); g.bezierCurveTo(196, 4, 226, 8, 236, 26); g.lineTo(212, 40); g.lineTo(196, 36); g.closePath(); }, '#8fb0c0', 1.3);                                       // the upper jaw
+    cut(c, g => { g.moveTo(186, 44); g.lineTo(214, 48); g.bezierCurveTo(222, 58, 214, 66, 200, 62); g.closePath(); }, '#5a7888', .9);                                                           // the lower jaw
+    c.strokeStyle = '#f4f9ff'; c.lineWidth = 6; c.beginPath(); c.arc(206, 42, 15, 0.7, 5.6); c.stroke();                                                                                      // the crescent in its jaws
+    const gl = c.createRadialGradient(206, 42, 2, 206, 42, 34); gl.addColorStop(0, 'rgba(240,250,255,.8)'); gl.addColorStop(1, 'rgba(160,200,255,0)'); c.fillStyle = gl; c.fillRect(170, 8, 70, 70);
+    dot(c, 196, 20, 4, '#e8f4ff'); dot(c, 197, 20, 2, '#0a1018');                                                                                                                              // the eye
+    cut(c, g => { g.moveTo(166, 60); g.lineTo(150, 36); g.lineTo(170, 44); g.lineTo(164, 22); g.lineTo(184, 38); g.closePath(); }, '#4a6a80', .7);                                               // fin
+    for (const [x, y] of [[24, 120], [60, 104], [120, 100], [196, 96]]) { c.fillStyle = '#4e6a3a'; c.beginPath(); c.ellipse(x, y, 12, 4, 0.3, 0, 7); c.fill(); }                                   // swamp moss
+  });
   // The Geode Colossus (v0.25.5): a hunched boulder split open like a geode, violet crystal teeth in its belly and one amethyst eye.
   cv(scene, 'boss_geode_colossus', 208, 236, (c) => {
     ell(c, 104, 226, 80, 9, 'rgba(10,14,24,.4)');

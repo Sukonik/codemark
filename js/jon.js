@@ -107,3 +107,16 @@ function duelLost(sc, def) {
   const C = G.D.jon.duels[def.duelId], S = G.S, sl = stopFight(sc); if (!sl) return; S.hp = S.maxHp; refreshHud(); G.duelOutcome(def.duelId, false); busy = true;
   dialog(lines(C.loss, C.name), () => { duelEnd(sc, sl); busy = false; });
 }
+
+// v0.36.8 After the Bakunawa falls, Jon Saphir steps out of the roots: praise, a random unique super weapon, then yes, no or maybe.
+export function jonAfterBoss(sc) {
+  const S = G.S, K = G.D.jon?.k6, C = G.D.jon; if (!K || S.flags.jonK6 || busy) return;
+  const def = C.def, from = spot(S.pos, 6) || spot(S.pos, 4) || spot(S.pos, 3) || { x: S.pos.x + 3 * T, y: S.pos.y }, to = spot(S.pos, 2) || { x: S.pos.x + 40, y: S.pos.y };
+  busy = true;
+  const s = sc.add.image(from.x, from.y, 'boss_' + def.art).setOrigin(0.5, 0.88).setDisplaySize(def.size[0], def.size[1]).setDepth(from.y).setAlpha(0);
+  const name = K.name, finish = (sayLines, toastMsg) => dialog(lines(sayLines, name), () => { if (toastMsg) toast(toastMsg, 'good big'); refreshHud(); sc.updateQuestNpcs?.(); sc.tweens.add({ targets: s, alpha: 0, duration: 1200, onComplete: () => s.destroy() }); busy = false; });
+  const team = () => choose(name, K.ask, K.options, id => { const r = G.jonK6Team(id); if (r === 'yes') finish(K.yes, K.toastYes); else if (r === 'yesFull') finish(K.yesFull); else if (r === 'maybe') finish(K.maybe, K.toastMaybe); else finish(K.no); });
+  const gift = () => { const g = G.jonK6Gift(); dialog(lines(g.weapon ? K.gift : K.giftNone, name), () => { toast(g.weapon ? `Jon gives you the ${g.weapon.name}` : `+${g.gold} gold`, 'gold big'); refreshHud(); team(); }); };
+  sc.tweens.add({ targets: s, alpha: 1, duration: 500 });
+  sc.tweens.add({ targets: s, x: to.x, y: to.y, duration: 1500, onUpdate: () => { s.setDepth(s.y); s.setFlipX(s.x > S.pos.x); }, onComplete: () => dialog(lines(K.praise, name), gift) });
+}
