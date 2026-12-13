@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.36.20",
+   "name": "The Unlit Road",
+   "date": "2026-12-13",
+   "commit": "pending",
+   "summary": "Kingdom 6 now has its gate to the north and the story of how to reach Kingdom 7: carry the Lamplit Folio to Kapitan Ramon Abiad, then bring Warden Pia Lacson the folio, six coconuts and two lengths of rope to unbar the north gate onto the Unlit Road.",
+   "highlights": [
+    "New quest: The Unlit Road, from Kapitan Ramon Abiad in Lumot",
+    "New warden Pia Lacson and the north gate of Merienda Green",
+    "A shut gate turns you back and points you to Ramon",
+    "Jon Saphir's 'maybe' is teased at the gate",
+    "Kingdom 7 itself is still to come; no save changes"
+   ],
+   "screenshots": [
+    "gate-shut.jpg",
+    "warden.jpg"
+   ]
+  },
+  {
    "version": "v0.36.19",
    "name": "The Swamp Guides",
    "date": "2026-12-13",
