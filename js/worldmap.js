@@ -144,10 +144,12 @@ export function markers() {   // what the map shows right now
   return out;
 }
 export const inset = () => cfg().inset || { x: 400, y: 86, w: 360 };
+// v0.35.4: a region is named on the chart once the fog is cleared at its middle, so the gaps between places get names as you walk them
+export function revealedAt(tx, ty) { const c = cfg().cell, C = cols(); return !!fogArr()[Math.floor((ty + oy()) / c) * C + Math.floor(tx / c)]; }
 export function labels() {   // kingdom and region names: kingdoms are faint rumours until you find the seat
   const c = cfg(), out = [];
   for (const k of c.kingdoms) { const on = k.seat ? found(k.seat) : false; out.push({ text: on && c.kingdomNames[k.seat] ? `${k.text}: ${c.kingdomNames[k.seat]}` : k.text, x: k.x, y: k.y, my: k.y + oy(), on, unknown: !!k.unknown, kingdom: true }); }
-  for (const r of c.regions) { const pl = place(r.place); if (pl && (found(r.place) || charted(r.x, r.y))) out.push({ text: pl.name, x: r.x, y: r.y, my: r.y + oy(), on: true }); }
+  for (const r of c.regions) { const pl = place(r.place); if (pl && (found(r.place) || charted(r.x, r.y) || revealedAt(r.x, r.y))) out.push({ text: pl.name, x: r.x, y: r.y, my: r.y + oy(), on: true }); }
   return out;
 }
 export function youAt() { const y = Math.round(G.S.pos.y / 32); return { x: Math.round(G.S.pos.x / 32), y, my: y + oy() }; }
@@ -156,7 +158,9 @@ export function counts() { const c = cfg(); const all = c.markers.length, got = 
 
 // ---- the current region, drawn crisp from the tiles around you (it sits in the empty corner of the L-shaped chart) ----
 export const REGION_HALF = 56;
-export function regionWindow() { const y = G.S.pos.y / 32, x = G.S.pos.x / 32, h = REGION_HALF; return { x0: Math.round(x - h), y0: Math.round(y - h), n: h * 2 }; }
+let regionHalf = REGION_HALF;   // v0.35.4: tap the inset to enlarge it, and it shows a wider window
+export const setRegionBig = on => { regionHalf = on ? 96 : REGION_HALF; };
+export function regionWindow() { const y = G.S.pos.y / 32, x = G.S.pos.x / 32, h = regionHalf; return { x0: Math.round(x - h), y0: Math.round(y - h), n: h * 2 }; }
 export function regionName() { const pl = G.placeNow ? G.placeNow() : null; const id = typeof pl === 'string' ? pl : pl?.id; const d = (G.D.world.places || []).find(p => p.id === id); if (d) return d.name; let best = null, bd = 45; for (const q of G.D.world.places || []) { if (!q.rect) continue; const c = centre(q), dd = Math.hypot(c.x - G.S.pos.x / 32, c.y - G.S.pos.y / 32); if (dd < bd) { bd = dd; best = q; } } return best ? 'Near ' + best.name : 'The open land'; }
 export function drawRegion(canvas) {
   classify(); const w = regionWindow(), rows = mapRows(), px = 3, a = fogArr(), C = cols(), c = cfg().cell, o = oy();
