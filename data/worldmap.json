@@ -290,6 +290,18 @@
    "icon": "tree",
    "kind": "wild",
    "major": false
+  },
+  {
+   "id": "lumot",
+   "icon": "house",
+   "kind": "town",
+   "major": true
+  },
+  {
+   "id": "shademere_swamp",
+   "icon": "tree",
+   "kind": "wild",
+   "major": false
   }
  ],
  "kingdoms": [
@@ -327,7 +339,7 @@
    "text": "Kingdom 6",
    "seat": "kawayan",
    "x": 815,
-   "y": 395
+   "y": 380
   },
   {
    "text": "Kingdom 7",
@@ -544,9 +556,10 @@
    ],
    "price": 200,
    "sold": [
-    "kw_palengke"
+    "kw_palengke",
+    "lm_post"
    ],
-   "blurb": "The sea lane north, the gulf and Kawayan."
+   "blurb": "The sea lane north, the gulf, Kawayan, the swamp boardwalk and Lumot."
   }
  ],
  "plan": {
@@ -653,12 +666,16 @@
     452
    ],
    [
+    815,
+    340
+   ],
+   [
     830,
-    400
+    300
    ],
    [
     880,
-    300
+    240
    ],
    [
     860,

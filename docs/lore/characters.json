@@ -8163,6 +8163,143 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Shademere: Lumot (proposed)": [
+      {
+        "name": "Doray Villaflor",
+        "where": "Lumot",
+        "who": "Owner of the Lumot Trading Post, age 49, from Lumot.",
+        "unique": "Lives and works in Lumot.",
+        "design": {
+          "appearance": "Braid hair, apron, basket.",
+          "signature": "basket",
+          "hook": "From Lumot."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Berting Ocampo",
+        "where": "Lumot",
+        "who": "Keeper of the Rice Granary, age 61, from Lumot.",
+        "unique": "Lives and works in Lumot.",
+        "design": {
+          "appearance": "Buzz hair, tunic, scroll.",
+          "signature": "scroll",
+          "hook": "From Lumot."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Lando Makiling",
+        "where": "Lumot",
+        "who": "Festival mask carver, age 47, from Lumot.",
+        "unique": "Lives and works in Lumot.",
+        "design": {
+          "appearance": "Short hair, apron, hammer.",
+          "signature": "hammer",
+          "hook": "From Lumot."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Dalisay Soriano",
+        "where": "Lumot",
+        "who": "Herbalist, age 66, from Lumot.",
+        "unique": "Lives and works in Lumot.",
+        "design": {
+          "appearance": "Updo hair, robe, basket.",
+          "signature": "basket",
+          "hook": "From Lumot."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Carding Bayabas",
+        "where": "Lumot",
+        "who": "Innkeeper, age 52, from Lumot.",
+        "unique": "Lives and works in Lumot.",
+        "design": {
+          "appearance": "Short hair, tunic, ladle.",
+          "signature": "ladle",
+          "hook": "From Lumot."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Pilar Cabrera",
+        "where": "Lumot",
+        "who": "Keeper of the Bamboo Organ, age 43, from Lumot.",
+        "unique": "Lives and works in Lumot.",
+        "design": {
+          "appearance": "Braid hair, dress, mallet.",
+          "signature": "mallet",
+          "hook": "From Lumot."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ramon Abiad",
+        "where": "Lumot",
+        "who": "Kapitan of the Swamp Guides, age 56, from Lumot.",
+        "unique": "Lives and works in Lumot.",
+        "design": {
+          "appearance": "Short hair, coat, scroll.",
+          "signature": "scroll",
+          "hook": "From Lumot."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Pacita Dimagiba",
+        "where": "Lumot",
+        "who": "Kapehan owner, age 59, from Lumot.",
+        "unique": "Lives and works in Lumot.",
+        "design": {
+          "appearance": "Updo hair, apron, mug.",
+          "signature": "mug",
+          "hook": "From Lumot."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Sising Lacsamana",
+        "where": "Lumot",
+        "who": "Keeper of the Drowned Scriptorium, age 38, from Lumot.",
+        "unique": "Lives and works in Lumot.",
+        "design": {
+          "appearance": "Braid hair, robe, scroll.",
+          "signature": "scroll",
+          "hook": "From Lumot."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [

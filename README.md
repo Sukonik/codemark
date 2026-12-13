@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.36.4 Kingdom 6: The Swamp and Lumot** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.36.4/) · [guide](#kingdom-6-the-swamp-and-lumot-v0364)) 2026-12-12. v0.36.4: Kingdom 6 grows north. Cross the swamp boardwalk to Lumot, the hill town. Lumen guesses about adapted enemies.
+
 **v0.36.3 Adaptations** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.36.3/) · [guide](#adaptations-v0363)) 2026-12-12. v0.36.3: Adaptations. 30% of enemies spawn with mutations and elements. Elemental foes resist plain weapons: find their weakness.
 
 **v0.36.2 Kingdom 6: Shademere and Kawayan** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.36.2/) · [guide](#kingdom-6-shademere-and-kawayan-v0362)) 2026-12-12. v0.36.2: Kingdom 6 begins. Sail north from Tirtana to Shademere and the stilt town of Kawayan, with a hot spring and a sand garden.
@@ -424,7 +426,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.36.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.36.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.36.4** Kingdom 6: The Swamp and Lumot | 2026-12-12 | Kingdom 6: the Shademere swamp and Lumot (second slice), housing, Lumen guesses | [Play](https://sukonik.github.io/codemark/versions/v0.36.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.4/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.36.3** Adaptations | 2026-12-12 | Adaptations: 30% of enemies mutate, eight elements and a weakness chart, absolute physical resistance | [Play](https://sukonik.github.io/codemark/versions/v0.36.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.3/m/) | [source](https://github.com/Sukonik/codemark/commit/0ac0055) |
 | **v0.36.2** Kingdom 6: Shademere and Kawayan | 2026-12-12 | Kingdom 6: Shademere and Kawayan (first slice), sea lane, hot spring, sand garden | [Play](https://sukonik.github.io/codemark/versions/v0.36.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.2/m/) | [source](https://github.com/Sukonik/codemark/commit/5bb1939) |
 | **v0.36.1** Unique Ranged Variants | 2026-12-12 | Unique Ranged Variants: 54 unique Epic and Super weapons, blended elements | [Play](https://sukonik.github.io/codemark/versions/v0.36.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.1/m/) | [source](https://github.com/Sukonik/codemark/commit/3dc0502) |
@@ -1210,6 +1213,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Kingdom 6: The Swamp and Lumot (v0.36.4)
+
+Kingdom 6, second slice: the swamp and Lumot.
 
 ## Adaptations (v0.36.3)
 
@@ -2196,7 +2203,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.36.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.36.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

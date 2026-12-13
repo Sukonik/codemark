@@ -4887,6 +4887,178 @@
      "blurb": "Sleep until 6 am. Open after 6 pm."
     }
    ]
+  },
+  "lm_post": {
+   "keeper": "Doray Villaflor",
+   "proposed": true,
+   "greeting": "Rope, rice and dried fish. Put yours on the counter. I will give you a price that makes us both think we won.",
+   "buys": [
+    "abaca_rope",
+    "rice",
+    "calamansi",
+    "suman",
+    "wooden_mask",
+    "pina_cloth",
+    "bibingka",
+    "herbal_tonic"
+   ],
+   "sells": [
+    {
+     "id": "buy_rope",
+     "name": "Abaca rope",
+     "price": 14,
+     "give": {
+      "abaca_rope": 1
+     }
+    },
+    {
+     "id": "buy_bibingka",
+     "name": "Bibingka",
+     "price": 10,
+     "give": {
+      "bibingka": 1
+     }
+    },
+    {
+     "id": "buy_calamansi",
+     "name": "Calamansi",
+     "price": 6,
+     "give": {
+      "calamansi": 1
+     }
+    },
+    {
+     "id": "sell_map_shademere",
+     "name": "Chart of Shademere",
+     "price": 200,
+     "give": {
+      "map_shademere": 1
+     }
+    }
+   ]
+  },
+  "lm_mask": {
+   "keeper": "Lando Makiling",
+   "proposed": true,
+   "greeting": "Pick one up. If it looks back at you, it chose you. That is not my rule, it is the wood's.",
+   "buys": [
+    "wooden_mask",
+    "logs",
+    "plank"
+   ],
+   "sells": [
+    {
+     "id": "buy_mask",
+     "name": "Festival mask",
+     "price": 68,
+     "give": {
+      "wooden_mask": 1
+     }
+    }
+   ]
+  },
+  "lm_herbalist": {
+   "keeper": "Dalisay Soriano",
+   "proposed": true,
+   "greeting": "Sit. Tell me where it hurts, then tell me where it actually hurts.",
+   "buys": [
+    "herbal_tonic",
+    "calamansi",
+    "sea_salt"
+   ],
+   "sells": [
+    {
+     "id": "buy_tonic",
+     "name": "Herbal tonic",
+     "price": 22,
+     "give": {
+      "herbal_tonic": 1
+     }
+    },
+    {
+     "id": "buy_calamansi2",
+     "name": "Calamansi",
+     "price": 6,
+     "give": {
+      "calamansi": 1
+     }
+    }
+   ]
+  },
+  "lm_inn": {
+   "keeper": "Carding Bayabas",
+   "proposed": true,
+   "greeting": "A bed with a hill view. The sunrise comes free. I cannot turn it off.",
+   "buys": [
+    "adobo",
+    "sinigang",
+    "bibingka",
+    "rice"
+   ],
+   "sells": [
+    {
+     "id": "buy_sinigang",
+     "name": "Sinigang",
+     "price": 14,
+     "give": {
+      "sinigang": 1
+     }
+    },
+    {
+     "id": "buy_barako",
+     "name": "Barako coffee",
+     "price": 9,
+     "give": {
+      "kapeng_barako": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A mat by the window",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A bed facing the terraces",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "lm_kapehan": {
+   "keeper": "Pacita Dimagiba",
+   "proposed": true,
+   "greeting": "One cup. It will look like trouble. Drink it anyway.",
+   "buys": [
+    "kapeng_barako",
+    "bibingka",
+    "sinigang",
+    "coconut"
+   ],
+   "sells": [
+    {
+     "id": "buy_barako2",
+     "name": "Barako coffee",
+     "price": 9,
+     "give": {
+      "kapeng_barako": 1
+     }
+    },
+    {
+     "id": "buy_bibingka2",
+     "name": "Bibingka",
+     "price": 10,
+     "give": {
+      "bibingka": 1
+     }
+    }
+   ]
   }
  },
  "investments": [

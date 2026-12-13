@@ -2710,6 +2710,72 @@
      "kawayanWelcomed": true
     }
    }
+  },
+  {
+   "id": "rope_terraces",
+   "title": "Rope for the Terraces",
+   "giver": "berting_ocampo",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "day",
+     "day": 2
+    }
+   ],
+   "hint": "Berting Ocampo, keeper of the Rice Granary in Lumot, needs six lengths of abaca rope to re-lash the rice terraces. Kawayan's Palengke sells it.",
+   "done": [
+    [
+     "Berting",
+     "The lower steps are lashed and the rice is dry. Lumot owes you a bowl and a bed."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Berting Ocampo out.",
+     "dialog": [
+      [
+       "Berting",
+       "The terraces are held together by rope and a great deal of hope. The lashings are fraying. Six lengths of abaca rope will do it."
+      ],
+      [
+       "Berting",
+       "The Palengke in Kawayan sells it, and so does Doray at the Trading Post here. Either way is fine."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Berting Ocampo six lengths of abaca rope.",
+     "wait": {
+      "flag": "terraceRoped"
+     },
+     "mapTargets": [
+      {
+       "npc": "berting_ocampo"
+      }
+     ],
+     "again": [
+      [
+       "Berting",
+       "Six lengths of abaca rope. The Palengke in Kawayan sells it, and Doray's Trading Post up here does too."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Berting's thanks.",
+     "dialog": [
+      [
+       "Berting",
+       "Look at those steps. Tight as a drum. It will hold until the next big rain, and then we will do it again. That is farming."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 260,
+    "flags": {
+     "lumotWelcomed": true
+    }
+   }
   }
  ]
 }

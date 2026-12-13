@@ -10189,6 +10189,222 @@
     "bread"
    ],
    "tags": "original fantasy RPG Shademere character"
+  },
+  {
+   "id": "doray_villaflor",
+   "name": "Doray Villaflor",
+   "x": 783,
+   "y": 317,
+   "cloak": "#a8602a",
+   "skin": "#8a5a38",
+   "role": "Owner of the Lumot Trading Post",
+   "where": "Lumot",
+   "lines": [
+    "Doray Villaflor. I trade the swamp's goods for the lowlands' goods. Rope, rice and dried fish for tools, cloth and news.",
+    "A good swap leaves both people thinking they won. I have not met anyone who disagrees, mostly because they are busy counting.",
+    "If you carry rope up from Kawayan, the granary will thank you. Berting says the terraces are held up by rope and optimism."
+   ],
+   "proposed": true,
+   "bio": "Owner of the Lumot Trading Post, from Lumot. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lumot character"
+  },
+  {
+   "id": "berting_ocampo",
+   "name": "Berting Ocampo",
+   "x": 792,
+   "y": 317,
+   "cloak": "#8a6a3a",
+   "skin": "#7a4a2e",
+   "role": "Keeper of the Rice Granary",
+   "where": "Lumot",
+   "lines": [
+    "Berting Ocampo. I keep the harvest. Every bundle in that barn has been counted twice and sworn at once.",
+    "The terraces feed Lumot and the rope holds the terraces. When a lashing frays, a whole step slides. I would like fewer slides.",
+    "Six lengths of abaca rope, if you are going to Kawayan anyway. The Palengke sells it. I will make it worth your trip."
+   ],
+   "proposed": true,
+   "bio": "Keeper of the Rice Granary, from Lumot. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lumot character",
+   "quest": "rope_terraces",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "terraceRoped"
+     ],
+     "atQuest": [
+      "rope_terraces",
+      1
+     ],
+     "has": {
+      "abaca_rope": 6
+     },
+     "take": {
+      "abaca_rope": 6
+     },
+     "set": [
+      "terraceRoped"
+     ],
+     "toast": "The terraces are re-lashed",
+     "log": "House {house} brought rope up to the terraces of Lumot",
+     "lines": [
+      "Six lengths, tight and clean. We will lash the lower steps today. The hill thanks you, and it does not thank easily."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lando_makiling",
+   "name": "Lando Makiling",
+   "x": 801,
+   "y": 317,
+   "cloak": "#6a4a2a",
+   "skin": "#8a5a38",
+   "role": "Festival mask carver",
+   "where": "Lumot",
+   "lines": [
+    "Lando Makiling. I carve masks. You do not decide what the wood becomes. You listen and then you remove everything that is not that.",
+    "At the harvest festival everyone wears one. For one night the whole hill is somebody else. It is the best kind of honest.",
+    "That grumpy one on the end was meant to be a smile. The wood had other ideas. I have learned to respect it."
+   ],
+   "proposed": true,
+   "bio": "Festival mask carver, from Lumot. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lumot character"
+  },
+  {
+   "id": "dalisay_soriano",
+   "name": "Dalisay Soriano",
+   "x": 809,
+   "y": 317,
+   "cloak": "#4a6a3a",
+   "skin": "#8a5a38",
+   "role": "Herbalist",
+   "where": "Lumot",
+   "lines": [
+    "Inay Dalisay. The swamp is a pharmacy with bad manners. Everything you need is out there. It just does not want to be found.",
+    "Bark for the fever, leaf for the cut, root for the grief. The roots are slower, but they are honest.",
+    "I do not cure people. I make it easier for them to do it themselves. That is a different job and a better one."
+   ],
+   "proposed": true,
+   "bio": "Herbalist, from Lumot. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lumot character"
+  },
+  {
+   "id": "carding_bayabas",
+   "name": "Carding Bayabas",
+   "x": 824,
+   "y": 317,
+   "cloak": "#8a5a3a",
+   "skin": "#7a4a2e",
+   "role": "Innkeeper",
+   "where": "Lumot",
+   "lines": [
+    "Carding Bayabas. A bed with a hill view. The sunrise comes free. I have tried to turn it off.",
+    "The terraces look different every hour. Green at noon, gold at dusk, silver after rain. Guests stay one more night to see the next one.",
+    "If the night is cold, ask for the second blanket. If the night is warm, ask for the window. It is the same advice."
+   ],
+   "proposed": true,
+   "bio": "Innkeeper, from Lumot. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lumot character"
+  },
+  {
+   "id": "pilar_cabrera",
+   "name": "Pilar Cabrera",
+   "x": 833,
+   "y": 317,
+   "cloak": "#c8b868",
+   "skin": "#8a5a38",
+   "role": "Keeper of the Bamboo Organ",
+   "where": "Lumot",
+   "lines": [
+    "Pilar Cabrera. The organ is bamboo, every pipe cut by hand. It plays itself when it rains. I only help.",
+    "The wind has a favorite note. I have tuned the pipes to it, and it sings along. The hill would be very quiet without it.",
+    "Come when the weather turns. The whole hall hums. You will feel it in your teeth."
+   ],
+   "proposed": true,
+   "bio": "Keeper of the Bamboo Organ, from Lumot. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lumot character"
+  },
+  {
+   "id": "ramon_abiad",
+   "name": "Ramon Abiad",
+   "x": 843,
+   "y": 317,
+   "cloak": "#3a5a3a",
+   "skin": "#8a5a38",
+   "role": "Kapitan of the Swamp Guides",
+   "where": "Lumot",
+   "lines": [
+    "Kapitan Ramon Abiad. The swamp does not hate travelers. It is simply not paying attention. That is why we exist.",
+    "Stay on the boardwalk and you will meet nothing worse than a gator that wants to be left alone. Leave the boards and the swamp will become very interested.",
+    "Some creatures out there have changed. Armor in the skin, fire in the blood, a shine you do not like. Test them from a distance before you commit."
+   ],
+   "proposed": true,
+   "bio": "Kapitan of the Swamp Guides, from Lumot. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lumot character"
+  },
+  {
+   "id": "pacita_dimagiba",
+   "name": "Pacita Dimagiba",
+   "x": 793,
+   "y": 329,
+   "cloak": "#5a3a2a",
+   "skin": "#7a4a2e",
+   "role": "Kapehan owner",
+   "where": "Lumot",
+   "lines": [
+    "Aling Pacita. One cup. It will look like trouble and taste like a hug. Drink it anyway.",
+    "Barako is a hill coffee. It is strong, it is sour and it is not interested in your feelings. That is what makes it kind.",
+    "Sit on the bench and watch the terraces. If you can still see the bottom of the cup, I will pour another."
+   ],
+   "proposed": true,
+   "bio": "Kapehan owner, from Lumot. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lumot character"
+  },
+  {
+   "id": "sising_lacsamana",
+   "name": "Sising Lacsamana",
+   "x": 840,
+   "y": 329,
+   "cloak": "#3a4a4a",
+   "skin": "#8a5a38",
+   "role": "Keeper of the Drowned Scriptorium",
+   "where": "Lumot",
+   "lines": [
+    "Sising Lacsamana. The lower shelves are underwater and the upper shelves are the ones still allowed to be read. I am slowly negotiating the others back.",
+    "A traveler named Jon Saphir wrote to say he was coming for the old books. I told him the Lit Lamp in Kawayan keeps the dry half and I keep the wet half. He wrote back one word. 'Both.'",
+    "Some pages float. Some sink. The ones that float are usually the ones that wanted to be found."
+   ],
+   "proposed": true,
+   "bio": "Keeper of the Drowned Scriptorium, from Lumot. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Lumot character"
   }
  ]
 }
