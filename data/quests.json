@@ -2776,6 +2776,93 @@
      "lumotWelcomed": true
     }
    }
+  },
+  {
+   "id": "two_halves",
+   "title": "The Two Halves",
+   "giver": "sising_lacsamana",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "litLampFed"
+    },
+    {
+     "type": "flag",
+     "id": "urulokSlain"
+    }
+   ],
+   "hint": "Sising Lacsamana in Lumot wants to join the Scriptorium's wet pages with the dry ones the Lit Lamp keeps in Kawayan.",
+   "done": [
+    [
+     "Sising",
+     "A note arrived while we were reading. One word and a signature. 'Both. J.' I think he has known since the hill road. I choose to find that charming."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Sising Lacsamana out.",
+     "dialog": [
+      [
+       "Sising",
+       "Jon Saphir wrote to say he wanted the old books. I told him the lamp in Kawayan keeps the dry half and I keep the wet half. He wrote back one word. 'Both.' I have been thinking about that word."
+      ],
+      [
+       "Sising",
+       "You fed the lamp and you felled the beast that nobody could. Tala will give you the dry pages for that, and only for that. Ask her, then bring them here and we will see what the two halves say."
+      ]
+     ]
+    },
+    {
+     "text": "Ask Tala Mangubat for the dry half.",
+     "wait": {
+      "flag": "dryHalfGot"
+     },
+     "mapTargets": [
+      {
+       "npc": "tala_mangubat"
+      }
+     ],
+     "again": [
+      [
+       "Tala",
+       "The dry pages are for someone who fed the lamp and walked out of a dragon's hill. Come back when you have done both."
+      ]
+     ]
+    },
+    {
+     "text": "Bring the dry folio to Sising in Lumot.",
+     "wait": {
+      "flag": "halvesJoined"
+     },
+     "mapTargets": [
+      {
+       "npc": "sising_lacsamana"
+      }
+     ],
+     "again": [
+      [
+       "Sising",
+       "Bring me the dry folio from Kawayan. I will hold the wet pages flat."
+      ]
+     ]
+    },
+    {
+     "text": "Read the Lamplit Folio.",
+     "dialog": [
+      [
+       "Sising",
+       "Keep it. It is yours to carry, and it is only paper if nobody is reading it. If you ever stand next to a lamp again, open it."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 600,
+    "flags": {
+     "lampTrailDone": true
+    }
+   }
   }
  ]
 }
