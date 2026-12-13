@@ -28,4 +28,8 @@ let chestPack = 0; for (let i = 0; i < 2000; i++) { const l = G.chestLoot(rnd); 
 let elite = 0; for (let i = 0; i < 500; i++) { const l = G.rollPackWeapon(rnd, D.chests.pack.eliteQuality); if (['epic', 'legendary'].includes(G.weaponDef(l.id).rarity)) elite++; } assert.ok(elite > 300);
 // a found weapon is owned and equippable; repeats pay gold
 const id = 'pistol'; const r = G.giveWeapon(id); assert.ok(r.ok && S.weapons.includes(id)); S.equipped = id; assert.equal(G.equippedWeapon().id, id); assert.ok(G.equippedWeapon().ranged);
+// v0.36.1 unique variants: every family has its own Epic and Super, stronger than the common versions, and the magic ones blend two elements
+const uni = pack.filter(w => w.unique); assert.equal(uni.length, 54, 'a unique Epic and Super for all 27 families');
+for (const f of fams) { const u = uni.filter(w => G.weaponDef(w.id).family === f); assert.equal(u.length, 2, f + ' has two uniques'); assert.deepEqual(u.map(w => w.tier).sort(), ['epic', 'super']); const sup = u.find(w => w.tier === 'super'), epi = u.find(w => w.tier === 'epic'); assert.ok(G.weaponDef(sup.id).damage > G.weaponDef(epi.id).damage && G.weaponDef(epi.id).damage > G.weaponDef(f).damage, f + ' power climbs with the variant'); }
+for (const m of magic) { const w = G.weaponDef(m + '_unique'); assert.equal(w.blend.length, 2); assert.ok(G.fxLines(w)[0].startsWith('Blend: '), m); assert.ok(!w.element); }
 console.log('Ranged pack tests passed.');

@@ -85,6 +85,44 @@ for (fid, name, typ, dmg, cd, reach, shot, blurb, cls, legend) in MAGIC:
     el, adj, ecol, fx = ELEMENTS[["basic", "advanced", "grand"].index(cls) * 2 % 6 + (1 if cls == "grand" else 0)]
     base({"id": f"{fid}_legendary", "name": legend, "family": fid, "tier": "super", "mult": 1.9, "element": el, "rarity": "legendary", "color": ecol, "fx": {**fx, "splash": {"r": 56, "pct": 0.5}} if "splash" not in fx else fx,
           "source": {"kind": "chest"}, "pack": "ranged", "blurb": f"{blurb.split('.')[0]}. A legendary one, tuned to {el}."})
+# ---- v0.36.1 unique Epic and Super variants: one of each for every family, with their own name, colour and mix of effects. Same rule: power from the variant, never the kingdom. ----
+F = lambda **k: k
+UNI_PHYS = [  # family, (epic id, name, mult, fx, colour), (super id, name, mult, fx, colour)
+ ("kunai", ("stormcall_kunai", "Stormcall Kunai", 1.6, F(chain={"n": 1, "r": 80, "pct": 0.6}), "#8ac8ff"), ("nightfang_kunai", "Nightfang Kunai", 2.2, F(chain={"n": 2, "r": 90, "pct": 0.7}, poison={"ticks": 4, "dmg": 1}), "#5a4a8a")),
+ ("darts", ("emberthorn_darts", "Emberthorn Darts", 1.7, F(burn={"ticks": 3, "dmg": 1}, poison={"ticks": 3, "dmg": 1}), "#d8703a"), ("hornet_swarm_darts", "Hornet Swarm Darts", 2.2, F(multishot={"n": 3, "pct": 0.5}, poison={"ticks": 4, "dmg": 1}), "#e8c030")),
+ ("blowgun", ("mangrove_blowgun", "Mangrove Blowgun", 1.7, F(poison={"ticks": 5, "dmg": 1}, slow={"secs": 2}), "#5a8a4a"), ("widowmaker_blowgun", "Widowmaker Blowgun", 2.3, F(poison={"ticks": 6, "dmg": 2}, pierce={"pct": 0.7}), "#3a3a3a")),
+ ("ninja_stars", ("moonlit_stars", "Moonlit Stars", 1.6, F(chain={"n": 1, "r": 80, "pct": 0.6}, slow={"secs": 2}), "#c8d8f0"), ("eclipse_stars", "Eclipse Stars", 2.2, F(chain={"n": 3, "r": 100, "pct": 0.7}, pierce={"pct": 0.6}), "#2a2a4a")),
+ ("boomerang", ("kapok_boomerang", "Kapok Boomerang", 1.6, F(**{"return": {"pct": 0.6}}, slow={"secs": 2}), "#e8d8a8"), ("stormwing_boomerang", "Stormwing Boomerang", 2.2, F(**{"return": {"pct": 0.8}}, chain={"n": 2, "r": 90, "pct": 0.6}), "#7ab8e8")),
+ ("crossbow", ("rampart_crossbow", "Rampart Crossbow", 1.7, F(pierce={"pct": 0.7}, slow={"secs": 2}), "#8a8a8a"), ("kingsbane_crossbow", "Kingsbane Crossbow", 2.3, F(pierce={"pct": 0.9}, splash={"r": 56, "pct": 0.5}), "#c8a838")),
+ ("longbow", ("hawkeye_longbow", "Hawkeye Longbow", 1.7, F(pierce={"pct": 0.6}), "#c89858"), ("dawnpiercer_longbow", "Dawnpiercer Longbow", 2.3, F(multishot={"n": 3, "pct": 0.6}, burn={"ticks": 3, "dmg": 1}), "#ffd870")),
+ ("repeating_crossbow", ("gale_repeater", "Gale Repeater", 1.6, F(multishot={"n": 3, "pct": 0.4}), "#a8c8a8"), ("hailstorm_repeater", "Hailstorm Repeater", 2.2, F(multishot={"n": 4, "pct": 0.5}, slow={"secs": 2}), "#a8d8f0")),
+ ("harpoon_launcher", ("tidebreaker_harpoon", "Tidebreaker Harpoon", 1.7, F(pierce={"pct": 0.8}, slow={"secs": 2}), "#4a8ab0"), ("kraken_scourge", "Kraken Scourge", 2.3, F(pierce={"pct": 0.9}, poison={"ticks": 5, "dmg": 2}), "#3a6a5a")),
+ ("pistol", ("duelists_pistol", "Duelist's Pistol", 1.6, F(pierce={"pct": 0.5}), "#a89878"), ("ember_sovereign_pistol", "Ember Sovereign", 2.2, F(burn={"ticks": 4, "dmg": 2}, pierce={"pct": 0.6}), "#e86a2a")),
+ ("musket", ("grenadier_musket", "Grenadier Musket", 1.7, F(splash={"r": 50, "pct": 0.5}), "#9a7a4a"), ("thunderline_musket", "Thunderline Musket", 2.3, F(chain={"n": 2, "r": 100, "pct": 0.7}, pierce={"pct": 0.7}), "#6a8ae8")),
+ ("hand_cannon", ("bulwark_hand_cannon", "Bulwark Hand Cannon", 1.6, F(splash={"r": 60, "pct": 0.5}, slow={"secs": 2}), "#6a6a7a"), ("worldsplitter", "Worldsplitter", 2.3, F(splash={"r": 76, "pct": 0.7}, burn={"ticks": 4, "dmg": 2}), "#e84a3a")),
+ ("abus_gun", ("old_forge_abus", "Old Forge Abus", 1.6, F(pierce={"pct": 0.8}, burn={"ticks": 3, "dmg": 1}), "#8a5a3a"), ("abus_requiem", "Abus Requiem", 2.3, F(pierce={"pct": 0.95}, splash={"r": 64, "pct": 0.6}), "#5a3a8a")),
+ ("humbara", ("frostburst_humbara", "Frostburst Humbara", 1.7, F(splash={"r": 60, "pct": 0.6}, slow={"secs": 3}), "#9fd8ff"), ("cataclysm_humbara", "Cataclysm Humbara", 2.3, F(splash={"r": 80, "pct": 0.8}, burn={"ticks": 4, "dmg": 2}), "#e8502a")),
+ ("fire_pot", ("hearthfire_pot", "Hearthfire Pot", 1.6, F(burn={"ticks": 5, "dmg": 1}, splash={"r": 50, "pct": 0.4}), "#e8803a"), ("phoenix_pot", "Phoenix Pot", 2.3, F(burn={"ticks": 6, "dmg": 2}, splash={"r": 70, "pct": 0.6}), "#ffb03a")),
+ ("smoke_bomb", ("stinging_smoke_bomb", "Stinging Smoke Bomb", 1.8, F(slow={"secs": 3}, poison={"ticks": 4, "dmg": 1}), "#9aa86a"), ("nightveil_bomb", "Nightveil Bomb", 2.4, F(slow={"secs": 5}, splash={"r": 72, "pct": 0.6}), "#4a4a6a")),
+ ("returning_chakram", ("lotus_chakram", "Lotus Chakram", 1.7, F(**{"return": {"pct": 0.7}}, poison={"ticks": 3, "dmg": 1}), "#e8a8c8"), ("solstice_chakram", "Solstice Chakram", 2.3, F(**{"return": {"pct": 0.9}}, burn={"ticks": 4, "dmg": 2}), "#ffe08a")),
+]
+for fid, ep, su in UNI_PHYS:
+    fam = next(w for w in W if w["id"] == fid)
+    for (vid, vname, mult, fx, col), tier, rar in ((ep, "epic", "epic"), (su, "super", "legendary")):
+        base({"id": vid, "name": vname, "family": fid, "tier": tier, "mult": mult, "rarity": rar, "color": col, "fx": fx, "source": {"kind": "chest" if tier == "super" else "drop"}, "pack": "ranged", "unique": True,
+              "blurb": fam["blurb"].split(".")[0] + (". A one of a kind make." if tier == "epic" else ". Only a few were ever made.")})
+# magic: an Epic that blends two elements and a Super with its own name; neither is one single element
+BLENDS = [("ice", "fire", "Steamveil", "#c8e0f0"), ("lightning", "ice", "Stormfrost", "#a8d8ff"), ("fire", "lightning", "Sunforge", "#ffb050"), ("nature", "light", "Dawnbloom", "#b8f0a0"), ("dark", "ice", "Gravewind", "#7a8ac8"),
+          ("fire", "dark", "Cindershade", "#c8502a"), ("light", "lightning", "Halo-Spark", "#fff0a0"), ("nature", "dark", "Rotroot", "#6a8a4a"), ("fire", "nature", "Wildfire", "#e8702a"), ("light", "dark", "Eclipse", "#b8a0f0")]
+SUPERS = ["Worldtree Heartwand", "Crown of the Storm Choir", "Orb of the Tidal Moon", "Tome of Seven Seasons", "Rune of the Broken Sky", "Starfall Bow", "Gauntlet of the Quiet Sun", "Lantern of the Drowned Stars", "Cannon of Falling Heavens", "Chakram of the Ninth Hour"]
+EL = {e[0]: e for e in ELEMENTS}
+for (fid, name, typ, dmg, cd, reach, shot, blurb, cls, legend), (e1, e2, adj, col), sname in zip(MAGIC, BLENDS, SUPERS):
+    fx = {**EL[e1][3], **EL[e2][3]}
+    base({"id": f"{fid}_{e1}_{e2}", "name": f"{adj} {name}", "family": fid, "tier": "epic", "mult": 1.6, "blend": [e1, e2], "rarity": "epic", "color": col, "fx": fx, "source": {"kind": "drop"}, "pack": "ranged", "unique": True,
+          "blurb": f"{blurb.split('.')[0]}. It blends {e1} and {e2}."})
+    fx2 = {**fx, "splash": {"r": 60, "pct": 0.6}} if "splash" not in fx else fx
+    base({"id": f"{fid}_unique", "name": sname, "family": fid, "tier": "super", "mult": 2.2, "blend": [e1, e2], "rarity": "legendary", "color": col, "fx": fx2, "source": {"kind": "chest"}, "pack": "ranged", "unique": True,
+          "blurb": f"{blurb.split('.')[0]}. One of a kind, and it blends {e1} and {e2}."})
 wj["fxInfo"]["poison"] = {"name": "Poison", "text": "Poisons the target: {ticks} ticks of {dmg} damage."}
 wj["rarities"] = {"order": ["common", "uncommon", "rare", "epic", "legendary"], "colors": {"common": "#b8c0bc", "uncommon": "#7ad89a", "rare": "#6ab0f0", "epic": "#b07ae8", "legendary": "#ffb03a"}, "labels": {"common": "Common", "uncommon": "Uncommon", "rare": "Rare", "epic": "Epic", "legendary": "Legendary"}}
 save("data/weapons.json", wj)
