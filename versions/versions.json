@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.36.7",
+   "name": "The Tea Party Roll",
+   "date": "2026-12-13",
+   "commit": "pending",
+   "summary": "The Tea Party Guild gets a Roll of Seven page, a rank board with rewards, three deeds, and its seven members are redrawn in the same Royal Papercraft v6 art as the rest of the NPCs.",
+   "highlights": [
+    "World > Tea Party: the Roll of Seven with each member's v6 face, status, duel gimmick and follower power",
+    "Rank board: eight ranks by duels won, each with a claimable reward",
+    "Three deeds: A Seat at the Table, Half the Table, Tea for Seven",
+    "Members redrawn with Sprite Studio v6 (Royal Papercraft), a shared gold guild sash and varied poses",
+    "Sol Arceo and Mang Ruben offer to show the Roll",
+    "Old saves load as they are; ranks use flags"
+   ],
+   "screenshots": [
+    "tea-party-roster.jpg",
+    "merienda-green-desktop.jpg",
+    "guildhall-desktop.jpg",
+    "roll-of-seven-desktop.jpg",
+    "rank-board-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.36.6",
    "name": "The Tea Party Guild",
    "date": "2026-12-12",

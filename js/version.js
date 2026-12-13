@@ -1,6 +1,6 @@
 // Which build this is. tools/snapshot_version.py rewrites this file inside
 // each archived copy in versions/<v>/ (ARCHIVE = true, VERSIONS_URL = '../').
-export const VERSION = 'v0.36.6';
-export const VERSION_NAME = 'The Tea Party Guild';
+export const VERSION = 'v0.36.7';
+export const VERSION_NAME = 'The Tea Party Roll';
 export const ARCHIVE = false;
 export const VERSIONS_URL = 'versions/';
