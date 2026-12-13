@@ -42,3 +42,5 @@ The milestones EG-01 to EG-10 are not version numbers. A suggested mapping, to b
 | EG-04 The Age of Legacy | EndGame menu, credits, Victory Crest (uses the MarkBook and Crest Box) |
 | EG-05 Beyond the Known World | World Commissions and Echo Trials (see the variant discussion) |
 | EG-06 to EG-10 | Third Sea, Jade Sea islands, Nanhai Island, Kingdom 8, the Unclaimed Fortune |
+
+| Adaptations | built | v0.36.3, see [v0.36.3-adaptations.md](v0.36.3-adaptations.md). Next: boss variants, a bestiary page that lists weaknesses |

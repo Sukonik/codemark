@@ -52,7 +52,8 @@ PHYS = [
   [("twin_ring_chakram", "Twin-Ring Chakram", "rare", 1.35, "epic", {"return": {"pct": 0.6}}), ("sunblade_chakram", "Sunblade Chakram", "epic", 1.8, "super", {"return": {"pct": 0.8}, "burn": {"ticks": 3, "dmg": 1}})]),
 ]
 ELEMENTS = [("ice", "Frost", "#9fd8ff", {"slow": {"secs": 3}}), ("fire", "Flame", "#ff8a3a", {"burn": {"ticks": 3, "dmg": 1}}), ("lightning", "Storm", "#ffe46a", {"chain": {"n": 1, "r": 90, "pct": 0.6}}),
-            ("nature", "Thorn", "#7ad86a", {"poison": {"ticks": 4, "dmg": 1}}), ("light", "Radiant", "#fff2b0", {"splash": {"r": 50, "pct": 0.5}}), ("dark", "Shadow", "#8a5ad8", {"pierce": {"pct": 0.7}})]
+            ("nature", "Thorn", "#7ad86a", {"poison": {"ticks": 4, "dmg": 1}}), ("light", "Radiant", "#fff2b0", {"splash": {"r": 50, "pct": 0.5}}), ("dark", "Shadow", "#8a5ad8", {"pierce": {"pct": 0.7}}),
+            ("water", "Tide", "#3a9aff", {"slow": {"secs": 2}}), ("earth", "Stone", "#b8884a", {"splash": {"r": 44, "pct": 0.4}})]   # v0.36.3: water and earth join, for the elemental enemy chart
 # magic: id, name, type, damage, cooldown, reach, shot style, blurb, class (basic / advanced / grand), legendary name
 MAGIC = [
  ("arcane_wand", "Arcane Wand", "Arcane wand", 4, 400, 150, "orb", "A slim wand that throws a bolt of its element.", "basic", "Wand of the Archmage"),

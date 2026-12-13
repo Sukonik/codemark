@@ -3262,3 +3262,38 @@ export function deepSearch(spot, rnd = Math.random) {
   emit('inv'); autosave(); return { ok: true, item: got, msg: `Found: ${item(got).name}` };
 }
 export const ketakRank = () => [1, 2, 3].filter(i => S?.flags?.['ketakRank' + i]).length;
+
+// ---------- v0.36.3 Adaptations ----------
+// 30% of eligible hostile spawns roll one when they spawn (never again). One or two mutations and/or one element. The element chart is the same for every creature.
+// Elemental enemies resist physical weapons; a few have Absolute Physical Resistance. Data: items.json "adaptations".
+const AD = () => D.items?.adaptations;
+export const adaptConfig = () => AD() || null;
+export function adaptEligible(cfg) { return !!cfg && !cfg.dboss && !cfg.boss && !cfg.neutral && !cfg.guaranteed && !cfg.yield; }
+export function rollAdaptation(cfg, rnd = Math.random) {
+  const A = AD(); if (!A || !adaptEligible(cfg) || rnd() >= A.chance) return null;
+  const classes = Object.entries(A.classes), total = classes.reduce((n, [, c]) => n + c.weight, 0);
+  let r = rnd() * total, cls = classes[0];
+  for (const c of classes) { r -= c[1].weight; if (r < 0) { cls = c; break; } }
+  const pool = Object.keys(A.mutations).filter(m => !(m === 'summoning' && cfg.sea)), muts = [];
+  while (muts.length < cls[1].mutations && pool.length) muts.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
+  const els = Object.keys(A.elements), element = cls[1].element ? els[Math.floor(rnd() * els.length)] : null;
+  return { cls: cls[0], mutations: muts, element, absolute: !!(element && cls[1].absoluteChance && rnd() < cls[1].absoluteChance) };
+}
+// How much of a hit lands. src is 'melee', 'ranged' or 'magic' (anything else, such as burn ticks, is untouched); el is the hit's element or elements (a weapon or a spell), or null for plain physical damage.
+export function adaptHit(ad, src, el) {
+  const A = AD(); if (!ad || !A) return { mult: 1, note: null };
+  const els = el ? [].concat(el) : [], weapon = src === 'melee' || src === 'ranged';
+  let mult = 1, note = null;
+  if (ad.element && els.length) {
+    const e = A.elements[ad.element], ms = els.map(x => e.immune.includes(x) ? 0 : e.weak.includes(x) ? 2 : e.resist.includes(x) ? 0.5 : 1); mult = Math.max(...ms);   // a blend takes the better matchup
+    note = mult === 0 ? 'immune' : mult > 1 ? 'weak!' : mult < 1 ? 'resisted' : null;
+  } else if (!els.length && weapon) {
+    if (ad.element) { mult = ad.absolute ? 0 : A.physical.elemental; note = ad.absolute ? 'immune' : 'resisted'; }
+    if (ad.mutations.includes('armored')) { mult *= A.mutations.armored.physical; note = note || 'armored'; }
+  }
+  return { mult, note };
+}
+export const adaptLabel = ad => { const A = AD(); if (!ad || !A) return ''; const e = ad.element && A.elements[ad.element]; return [ad.absolute ? 'Absolute' : '', e?.name, ...ad.mutations.map(m => A.mutations[m].name)].filter(Boolean).join(' '); };
+export const adaptWeakness = ad => { const A = AD(); return ad?.element ? A.elements[ad.element].weak.map(w => A.elements[w].name).join(' or ') : ''; };
+export const adaptColor = ad => { const A = AD(); return ad?.element ? A.elements[ad.element].color : A.mutations[ad.mutations[0]]?.color || '#ffffff'; };
+export const hitElements = w => w ? (w.element ? [w.element] : w.blend || null) : null;
