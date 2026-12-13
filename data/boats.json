@@ -647,5 +647,48 @@
  "ferry": {
   "fare": 40,
   "note": "The harbor ferry runs between the Yuhold pier and the Gate Pier. A flat fare each way."
- }
+ },
+ "fittings": [
+  {
+   "id": "ironwood_keel",
+   "name": "Ironwood keel",
+   "blurb": "A straight, heavy keel that makes the boat hold its line.",
+   "speed": 0.04,
+   "price": 600,
+   "needs": {
+    "plank": 6
+   }
+  },
+  {
+   "id": "silk_sail",
+   "name": "Sea-silk sail",
+   "blurb": "Woven sea silk that catches the lightest breeze.",
+   "speed": 0.08,
+   "price": 500,
+   "needs": {
+    "sea_silk": 4
+   }
+  },
+  {
+   "id": "coral_plating",
+   "name": "Coral plating",
+   "blurb": "Living coral grafted along the hull. Teeth slide off it.",
+   "reduce": 0.08,
+   "price": 700,
+   "needs": {
+    "coral_shard": 6
+   }
+  },
+  {
+   "id": "outrigger_float",
+   "name": "Outrigger float",
+   "blurb": "A pegged float on a bamboo arm. Steadier in a swell and a touch quicker.",
+   "speed": 0.03,
+   "reduce": 0.05,
+   "price": 900,
+   "needs": {
+    "logs": 10
+   }
+  }
+ ]
 }
