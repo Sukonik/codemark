@@ -18,9 +18,8 @@ save("data/items.json", ij)
 nj = load("data/npcs.json"); N = nj["npcs"]
 def stage(npc, st):
     n = next(x for x in N if x["id"] == npc); L = n.setdefault("stages", [])
-    for i, x in enumerate(L):
-        if x.get("set") == st.get("set"): L[i] = st; return
-    L.insert(0, st)
+    L[:] = [x for x in L if x.get("set") != st.get("set")]   # appended after the existing stages so they keep their order
+    L.append(st)
 stage("tala_mangubat", {"if": ["litLampFed", "urulokSlain"], "unless": ["dryHalfGot"], "atQuest": ["two_halves", 1], "set": ["dryHalfGot"], "give": {"dry_folio": 1}, "toast": "Tala gives you the dry folio", "log": "House {house} was given the dry half of the Lamp Archive by Tala Mangubat",
   "lines": [["Tala", "Sising sent you. Of course she did. She has been waiting a long time to be right about something."], ["Tala", "These are the dry pages. The lamp has kept them since before my grandmother, and it only lets them out for someone who fed it and then walked out of a dragon's hill. You did both. Take them. Carefully. They are older than the building."]]})
 stage("sising_lacsamana", {"if": ["dryHalfGot"], "unless": ["halvesJoined"], "atQuest": ["two_halves", 2], "has": {"dry_folio": 1}, "take": {"dry_folio": 1}, "give": {"lamplit_folio": 1}, "set": ["halvesJoined"], "toast": "The two halves are joined", "log": "House {house} joined the two halves of the Lamp Archive in Lumot",

@@ -10037,6 +10037,32 @@
    "quest": "lit_lamp",
    "stages": [
     {
+     "if": [],
+     "unless": [
+      "litLampFed"
+     ],
+     "atQuest": [
+      "lit_lamp",
+      1
+     ],
+     "has": {
+      "coconut": 4,
+      "sea_glass": 1
+     },
+     "take": {
+      "coconut": 4,
+      "sea_glass": 1
+     },
+     "set": [
+      "litLampFed"
+     ],
+     "toast": "The Lit Lamp is fed",
+     "log": "House {house} fed the Lit Lamp in Kawayan",
+     "lines": [
+      "Four coconuts for the oil and a piece of sea glass for the lens. The lamp is not out, but it was getting tired. There. Watch it brighten. That is as close to a thank you as a lamp gets."
+     ]
+    },
+    {
      "if": [
       "litLampFed",
       "urulokSlain"
@@ -10065,32 +10091,6 @@
        "Tala",
        "These are the dry pages. The lamp has kept them since before my grandmother, and it only lets them out for someone who fed it and then walked out of a dragon's hill. You did both. Take them. Carefully. They are older than the building."
       ]
-     ]
-    },
-    {
-     "if": [],
-     "unless": [
-      "litLampFed"
-     ],
-     "atQuest": [
-      "lit_lamp",
-      1
-     ],
-     "has": {
-      "coconut": 4,
-      "sea_glass": 1
-     },
-     "take": {
-      "coconut": 4,
-      "sea_glass": 1
-     },
-     "set": [
-      "litLampFed"
-     ],
-     "toast": "The Lit Lamp is fed",
-     "log": "House {house} fed the Lit Lamp in Kawayan",
-     "lines": [
-      "Four coconuts for the oil and a piece of sea glass for the lens. The lamp is not out, but it was getting tired. There. Watch it brighten. That is as close to a thank you as a lamp gets."
      ]
     }
    ]
