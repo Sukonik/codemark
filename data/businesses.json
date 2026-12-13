@@ -4661,6 +4661,232 @@
      "blurb": "Sleep until 6 am. Open after 6 pm."
     }
    ]
+  },
+  "kw_palengke": {
+   "keeper": "Liway Sumulong",
+   "greeting": "Fish, rice, calamansi and rope. Put what you have on the table. I will tell you what it is worth, then we will both argue about it.",
+   "proposed": true,
+   "buys": [
+    "calamansi",
+    "abaca_rope",
+    "suman",
+    "rice",
+    "coconut",
+    "egg",
+    "sea_salt",
+    "pina_cloth",
+    "pearl"
+   ],
+   "sells": [
+    {
+     "id": "buy_calamansi",
+     "name": "Calamansi",
+     "price": 6,
+     "give": {
+      "calamansi": 1
+     }
+    },
+    {
+     "id": "buy_rope",
+     "name": "Abaca rope",
+     "price": 15,
+     "give": {
+      "abaca_rope": 1
+     }
+    },
+    {
+     "id": "buy_suman",
+     "name": "Suman",
+     "price": 8,
+     "give": {
+      "suman": 1
+     }
+    },
+    {
+     "id": "buy_coconut",
+     "name": "Fresh coconut",
+     "price": 6,
+     "give": {
+      "coconut": 1
+     }
+    },
+    {
+     "id": "sell_map_shademere",
+     "name": "Chart of Shademere",
+     "price": 200,
+     "give": {
+      "map_shademere": 1
+     }
+    }
+   ]
+  },
+  "kw_carinderia": {
+   "keeper": "Nena Bautista",
+   "greeting": "Three pots, three prices. Point at one. If you do not like it, the next one is better.",
+   "proposed": true,
+   "buys": [
+    "adobo",
+    "pancit",
+    "halo_halo",
+    "suman",
+    "rice",
+    "egg",
+    "calamansi"
+   ],
+   "sells": [
+    {
+     "id": "buy_adobo",
+     "name": "Chicken adobo",
+     "price": 13,
+     "give": {
+      "adobo": 1
+     }
+    },
+    {
+     "id": "buy_pancit",
+     "name": "Pancit",
+     "price": 11,
+     "give": {
+      "pancit": 1
+     }
+    },
+    {
+     "id": "buy_halo",
+     "name": "Halo-halo",
+     "price": 12,
+     "give": {
+      "halo_halo": 1
+     }
+    }
+   ]
+  },
+  "kw_inn": {
+   "keeper": "Bayani Cruzado",
+   "greeting": "A hammock, a ladder and a very long verandah. Take your boots off. The floor is cooler than it looks.",
+   "proposed": true,
+   "buys": [
+    "adobo",
+    "pancit",
+    "suman",
+    "rice",
+    "coconut"
+   ],
+   "sells": [
+    {
+     "id": "buy_suman2",
+     "name": "Suman",
+     "price": 8,
+     "give": {
+      "suman": 1
+     }
+    },
+    {
+     "id": "buy_coconut2",
+     "name": "Fresh coconut",
+     "price": 6,
+     "give": {
+      "coconut": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A hammock on the verandah",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A room above the water",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "kw_weavers": {
+   "keeper": "Marikit Lumbera",
+   "greeting": "Touch the finished ones. The ones on the loom, please admire from a distance. One breath too many and it is a different pattern.",
+   "proposed": true,
+   "buys": [
+    "pina_cloth",
+    "abaca_rope",
+    "silk_bolt",
+    "batik_cloth",
+    "wool"
+   ],
+   "sells": [
+    {
+     "id": "buy_pina",
+     "name": "Piña cloth",
+     "price": 72,
+     "give": {
+      "pina_cloth": 1
+     }
+    },
+    {
+     "id": "buy_rope2",
+     "name": "Abaca rope",
+     "price": 15,
+     "give": {
+      "abaca_rope": 1
+     }
+    }
+   ]
+  },
+  "kw_init_spring": {
+   "keeper": "Isko Malabanan",
+   "proposed": true,
+   "greeting": "Rinse first, then in you go. The mountain heats it. I only add the towels.",
+   "buys": [
+    "calamansi",
+    "halo_halo"
+   ],
+   "sells": [
+    {
+     "id": "is_calamansi",
+     "name": "Calamansi",
+     "price": 6,
+     "give": {
+      "calamansi": 1
+     }
+    },
+    {
+     "id": "is_halo",
+     "name": "Halo-halo",
+     "price": 12,
+     "give": {
+      "halo_halo": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A bench in the steam",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "bath",
+     "name": "The mineral pool",
+     "kind": "bath",
+     "fee": 6,
+     "blurb": "A long soak in the volcanic water. Restores your mana."
+    },
+    {
+     "id": "night",
+     "name": "A mat by the warm stones",
+     "kind": "night",
+     "fee": 8,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
   }
  },
  "investments": [

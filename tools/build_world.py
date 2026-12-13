@@ -1441,6 +1441,46 @@ crect(813, 598, 816, 602, "n")
 CORAL_PLACES = [{"id": "coral_wilds", "name": "The Coral Wilds", "rect": [811, 553, 866, 647], "underwater": True, "wild": True},
                 {"id": "coral_square", "name": "Coral Square", "rect": [870, 562, 918, 638], "underwater": True}]
 CORAL_GATE = {"id": "coral_gate_wall", "name": "The Coral Gate", "rect": [866, 596, 869, 603], "back": [864, 600], "flag": "coralSquareOpen", "msg": "The reef wall is shut. The Coral Gate warden will open it for a town key."}
+# ---------- v0.36.2 Shademere (DRAFT, Kingdom 6, Philippines inspired): a swamp-and-lagoon country north of Tirtana. A sea lane runs north from Tirtana's north pier into a gulf, and Kawayan, a stilt-and-boardwalk town, stands on its south shore. The rest of the arm (x 700-919, y 300-540) stays void for the next slices. ----------
+crect(746, 470, 774, 551, "~")                                                   # the sea lane north from Tirtana
+_blob(815, 448, 95, 55, "~")                                                     # the Shademere gulf
+_blob(815, 420, 72, 28, "n", ph=0.8); _blob(815, 420, 66, 23, ".", ph=1.6)       # the south shore of Shademere
+crect(748, 569, 749, 571, "=")                                                   # Tirtana's north pier
+crect(815, 443, 816, 453, "=")                                                   # Kawayan's pier
+crect(782, 432, 850, 433, ":"); crect(797, 418, 833, 419, ":"); crect(815, 419, 816, 442, ":")   # the street, the north street and the pier road
+crect(810, 434, 821, 441, "P")                                                   # the Plaza of Lamps
+SH_BUILDINGS = [
+    {"id": "kw_harbor_house", "name": "Kawayan Harbor House", "kind": "hall", "look": "quayhouse", "x": 782, "y": 426, "w": 6, "h": 6, "roof": "#2a7a6a", "door": [785, 432],
+     "keeper": "Tonyo Dimaculangan", "lines": ["A bamboo office on stilts at the foot of the pier, with a tide slate, a brass bell and a net hung to dry across the rail.", "Tonyo Dimaculangan keeps the harbor and counts every outrigger in and out. He says the gulf has a mood and he has learned to read it."]},
+    {"id": "kw_palengke", "name": "The Palengke", "kind": "shop", "look": "ropeloft", "x": 790, "y": 426, "w": 7, "h": 6, "roof": "#c8802a", "door": [793, 432],
+     "keeper": "Liway Sumulong", "lines": ["An open market under a patched awning. Baskets of calamansi, bangus on ice, bundles of abaca rope and a tray of sticky rice cakes wrapped in banana leaf.", "Liway Sumulong runs the stalls and knows every price in Kawayan. She will haggle with you for sport and charge the fair price either way."]},
+    {"id": "kw_lit_lamp", "name": "The Lit Lamp Archive", "kind": "hall", "look": "shoin", "x": 799, "y": 426, "w": 7, "h": 6, "roof": "#4a5a3a", "door": [802, 432],
+     "keeper": "Tala Mangubat", "lines": ["A low house of weathered boards with a single lamp that has not been out in living memory. Inside, shelf after shelf of old books, swollen with damp and kept anyway.", "Tala Mangubat keeps the lamp and the books. She says the swamp keeps everything, so someone should keep the swamp's notes."]},
+    {"id": "kw_inn", "name": "The Bahay Kubo Inn", "kind": "shop", "look": "stilt", "x": 806, "y": 426, "w": 6, "h": 6, "roof": "#8a6a3a", "door": [809, 432],
+     "keeper": "Bayani Cruzado", "lines": ["A cool nipa-thatch house on tall posts, with a wide verandah, hammocks and a ladder that creaks in a friendly way.", "Bayani Cruzado keeps the inn. He says a guest who is too tired to talk is the best kind, and a guest who talks is the second best."]},
+    {"id": "kw_carinderia", "name": "Aling Nena's Carinderia", "kind": "shop", "look": "teahouse", "x": 820, "y": 426, "w": 6, "h": 6, "roof": "#a8402a", "door": [823, 432],
+     "keeper": "Nena Bautista", "lines": ["A little food house with three big pots on the counter, a bench along the wall and a smell that pulls people in off the boardwalk.", "Aling Nena Bautista points at a pot and says what is in it. She says if you do not like the first one, the second is better, and the third is a secret."]},
+    {"id": "kw_weavers", "name": "The Piña Weavers", "kind": "shop", "look": "dockshed", "x": 828, "y": 426, "w": 7, "h": 6, "roof": "#c8b060", "door": [831, 432],
+     "keeper": "Marikit Lumbera", "lines": ["An open loom shed where fine pale cloth is woven from pineapple leaf fiber, so light it moves when anybody breathes.", "Marikit Lumbera weaves the piña. She says it takes a leaf, a week and a great deal of patience to make one sleeve."]},
+    {"id": "kw_init_spring", "name": "The Init Spring", "kind": "shop", "look": "onsen", "x": 797, "y": 411, "w": 7, "h": 7, "roof": "#7a6a5a", "door": [800, 418],
+     "keeper": "Isko Malabanan", "lines": ["A volcanic hot spring ringed with dark stones and wrapped in warm mist. The water is cloudy, mineral and just short of too hot.", "Isko Malabanan tends the pool. He says the mountain heats it and he only adds the towels."]},
+    {"id": "kw_balay", "name": "The Balay of the Datu", "kind": "hall", "look": "walawwa", "x": 805, "y": 411, "w": 8, "h": 7, "roof": "#6a3a2a", "door": [808, 418],
+     "keeper": "Hamin Salonga", "lines": ["A long timber house raised on carved posts, with a broad stair and a gong by the door. This is where Kawayan settles its arguments over food.", "Datu Hamin Salonga leads the town. He says a datu is just the person everybody complains to, politely, until something gets done."]},
+    {"id": "kw_sand_garden", "name": "The White Sand Garden", "kind": "hall", "look": "sandgarden", "x": 821, "y": 411, "w": 8, "h": 7, "roof": "#d8d0b8", "door": [824, 418],
+     "keeper": "Luningning Pastor", "lines": ["A court of pale sand raked into long tide lines around three black stones and one low frangipani. Everything about it is still on purpose.", "Luningning Pastor rakes the sand each dawn. She says the lines are the sea, the stones are the islands, and you are the weather."]},
+]
+for b in SH_BUILDINGS:
+    crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, "%")
+    crect(b["door"][0], b["door"][1], b["door"][0], b["door"][1], ":")
+buildings += SH_BUILDINGS
+SH_CHESTS = [{"id": "ch_kawayan_1", "x": 778, "y": 438}, {"id": "ch_kawayan_2", "x": 848, "y": 424}]
+SH_LAMPS = [[x, 431] for x in (784, 792, 801, 808, 822, 830, 842)] + [[x, 417] for x in (799, 807, 823, 831)] + [[814, y] for y in (422, 428, 438)] + [[817, y] for y in (422, 428, 438)]
+SH_PLACES = [{"id": "kawayan", "name": "Kawayan", "rect": [778, 406, 852, 456]}, {"id": "shademere_shore", "name": "The Shademere Shore", "rect": [744, 386, 888, 446], "wild": True}]
+SH_DOCKS = [{"id": "tir_north_pier", "name": "Tirtana North Pier", "rect": [748, 569, 749, 570], "launch": [748, 567], "ferry": {"to": "kw_pier"}},
+            {"id": "kw_pier", "name": "Kawayan Pier", "rect": [815, 450, 816, 452], "launch": [815, 455], "ferry": {"to": "tir_north_pier"}}]
+SH_SPAWNS = [{"enemy": "swamp_gator", "rect": [748, 390, 776, 440], "max": 3}, {"enemy": "swamp_gator", "rect": [852, 392, 884, 430], "max": 2}, {"enemy": "orangutan_crab", "rect": [746, 420, 776, 444], "max": 3},
+             {"enemy": "wild_boar", "rect": [852, 400, 884, 438], "max": 2}, {"enemy": "swamp_gator", "rect": [760, 388, 800, 404], "max": 1},
+             {"enemy": "aegis_sea_turtle", "rect": [748, 474, 772, 551], "max": 2, "sea": True}, {"enemy": "harmony_dugong", "rect": [770, 458, 860, 488], "max": 2, "sea": True}, {"enemy": "topaz_octopus", "rect": [748, 490, 772, 540], "max": 2, "sea": True}]
 CORAL_DIVES = [{"id": "tirtana_dive", "name": "the Tirtana dive pier", "rect": [790, 606, 791, 607], "to": [814, 600], "msg": "You slip under. The Coral Wilds open below you."}]
 CORAL_SURFACES = [{"id": "wilds_surface", "name": "Surface", "rect": [812, 598, 813, 602], "to": [789, 606], "msg": "You rise to the Tirtana pier and take a breath."}]
 CORAL_CHESTS = [{"id": "ch_wilds_1", "x": 826, "y": 572}, {"id": "ch_wilds_2", "x": 846, "y": 630}, {"id": "ch_wilds_3", "x": 830, "y": 612}, {"id": "ch_wilds_4", "x": 858, "y": 612},
@@ -1572,6 +1612,7 @@ world = {
         *LH_CHESTS,   # v0.30: two in Lienhoa
         *TG_CHESTS,   # v0.31: two on the Tidegate
         *TH_CHESTS,   # v0.32: two in Tirtana
+        *SH_CHESTS,   # v0.36.2: two in Kawayan
     ],
     "notes": TI_NOTES,   # v0.29.2: readable logbook pages
     "caches": [   # romance quest search spots; each is far from doors, people, plots and chests (tools/test_spacing.mjs checks it)
@@ -1593,6 +1634,7 @@ world = {
         {"id": "maravel", "name": "Maravel", "rect": [286, 568, 354, 642]},   # v0.27.4
         {"id": "lienhoa", "name": "Lienhoa", "rect": [514, 570, 578, 640]},
         {"id": "tidegate", "name": "The Tidegate", "rect": [596, 574, 652, 626]},
+        *SH_PLACES,   # v0.36.2: Shademere (Kingdom 6), before Tirtana: the first match wins
         {"id": "tirtana", "name": "Tirtana", "rect": [712, 568, 786, 634]},   # v0.32: the first town of Kingdom 5 (DRAFT, Indonesia inspired)   # v0.31: harbor island and customs
         {"id": "coral_gate", "name": "Coral Gate Landing", "rect": [674, 588, 698, 612]},   # v0.31: the first landfall of Kingdom 5   # v0.30: the delta town (DRAFT, Vietnam inspired)
         *[{"id": _id, "name": _nm, "rect": [_cx - _rx - 2, _cy2 - _ry - 2, _cx + _rx + 2, _cy2 + _ry + 2]} for (_id, _nm, _cx, _cy2, _rx, _ry, _k) in TI],   # v0.29: the Twelve Isles
@@ -1644,6 +1686,7 @@ world = {
         {"id": "tg_pier", "name": "Tidegate Pier", "rect": [594, 600, 601, 601], "launch": [593, 600], "ferry": {"to": ["lh_east_pier"]}},   # v0.31: the link to Kingdom 5
         {"id": "tg_coral_dock", "name": "Coral Gate Dock", "rect": [676, 600, 681, 601], "launch": [675, 600]},   # v0.31: beyond the gate
         {"id": "lh_floating_dock", "name": "Floating Market Dock", "rect": [546, 636, 547, 637], "launch": [546, 638]},   # v0.29: the Twelve Isles
+        *SH_DOCKS,   # v0.36.2
         {"id": "mv_fishers_dock", "name": "Fishers' Dock", "rect": [321, 631, 322, 640], "launch": [321, 641]},
     ],
     "sea": {
@@ -1651,7 +1694,7 @@ world = {
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *YH_PIER_LAMPS, *MV_LAMPS, *HD_LAMPS, *TI_LAMPS, *LH_LAMPS, *TG_LAMPS, *TH_LAMPS],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *YH_PIER_LAMPS, *MV_LAMPS, *HD_LAMPS, *TI_LAMPS, *LH_LAMPS, *TG_LAMPS, *TH_LAMPS, *SH_LAMPS],
     "fauna": FAUNA + OR_FAUNA + LY_FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 55, 31], "max": 7},
@@ -1732,7 +1775,7 @@ def _tc(tid, gr):
 _rng = _r.Random(2401)
 def _pick(mix): return _rng.choices(list(mix), weights=list(mix.values()))[0]
 world["places"] += CORAL_PLACES; world["gates"].append(CORAL_GATE); world["dives"] = CORAL_DIVES; world["surfaces"] = CORAL_SURFACES
-world["chests"] += CORAL_CHESTS; world["lamps"] += CORAL_LAMPS; world["spawns"] += CORAL_SPAWNS
+world["chests"] += CORAL_CHESTS; world["lamps"] += CORAL_LAMPS; world["spawns"] += CORAL_SPAWNS + SH_SPAWNS
 _pl = {p["id"]: p["rect"] for p in world["places"]}
 NN = len(north)
 def _cell(x, y): return north[y + NN][x] if y < 0 else g[y][x]

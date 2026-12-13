@@ -278,6 +278,18 @@
    "icon": "fish",
    "kind": "reef",
    "major": true
+  },
+  {
+   "id": "kawayan",
+   "icon": "palm",
+   "kind": "kingdom",
+   "major": true
+  },
+  {
+   "id": "shademere_shore",
+   "icon": "tree",
+   "kind": "wild",
+   "major": false
   }
  ],
  "kingdoms": [
@@ -313,10 +325,9 @@
   },
   {
    "text": "Kingdom 6",
-   "seat": null,
-   "x": 810,
-   "y": 420,
-   "unknown": true
+   "seat": "kawayan",
+   "x": 815,
+   "y": 395
   },
   {
    "text": "Kingdom 7",
@@ -339,7 +350,8 @@
   "lyceria": "Lyceria",
   "voltgard": "Voltgard",
   "yuhold": "Yuhold",
-  "tidegate": "The Tidegate"
+  "tidegate": "The Tidegate",
+  "kawayan": "Shademere"
  },
  "regions": [
   {
@@ -520,6 +532,21 @@
     "cs_pasar_terapung"
    ],
    "blurb": "The spice harbor, the Coral Wilds and Coral Square."
+  },
+  {
+   "id": "shademere",
+   "name": "Chart of Shademere",
+   "rect": [
+    700,
+    300,
+    920,
+    540
+   ],
+   "price": 200,
+   "sold": [
+    "kw_palengke"
+   ],
+   "blurb": "The sea lane north, the gulf and Kawayan."
   }
  ],
  "plan": {
@@ -614,16 +641,20 @@
   ],
   "route": [
    [
-    900,
-    590
+    748,
+    566
    ],
    [
-    900,
-    540
+    758,
+    500
    ],
    [
-    870,
-    420
+    815,
+    452
+   ],
+   [
+    830,
+    400
    ],
    [
     880,

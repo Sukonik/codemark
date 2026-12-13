@@ -2281,6 +2281,98 @@
    "icon": "gem",
    "cat": "treasure",
    "blurb": "A deep blue-black pearl from the trench. It is cold even in your warm hand."
+  },
+  {
+   "id": "adobo",
+   "name": "Chicken adobo",
+   "value": 11,
+   "color": "#6a3a22",
+   "use": {
+    "heal": 32,
+    "label": "Eat"
+   },
+   "blurb": "Chicken slow cooked in vinegar, soy, garlic and bay leaf. It tastes better the next day, so make extra.",
+   "icon": "pile",
+   "cat": "food"
+  },
+  {
+   "id": "pancit",
+   "name": "Pancit",
+   "value": 9,
+   "color": "#d8b060",
+   "use": {
+    "heal": 26,
+    "label": "Eat"
+   },
+   "blurb": "Stir fried noodles with vegetables and a squeeze of calamansi. Eaten at birthdays, for a long life.",
+   "icon": "pile",
+   "cat": "food"
+  },
+  {
+   "id": "halo_halo",
+   "name": "Halo-halo",
+   "value": 10,
+   "color": "#d8a8c8",
+   "use": {
+    "heal": 22,
+    "label": "Eat"
+   },
+   "blurb": "Shaved ice with sweet beans, fruit, jelly and milk. The name means mix-mix, and you really should.",
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "calamansi",
+   "name": "Calamansi",
+   "value": 5,
+   "color": "#c8d84a",
+   "blurb": "A tiny sour green citrus. Squeeze it on everything.",
+   "icon": "pile",
+   "cat": "material"
+  },
+  {
+   "id": "suman",
+   "name": "Suman",
+   "value": 6,
+   "color": "#e8e0b8",
+   "use": {
+    "heal": 14,
+    "label": "Eat"
+   },
+   "blurb": "Sticky rice steamed in banana leaf. It travels well and disappears fast.",
+   "icon": "pile",
+   "cat": "food"
+  },
+  {
+   "id": "abaca_rope",
+   "name": "Abaca rope",
+   "value": 12,
+   "color": "#b8985a",
+   "blurb": "Rope twisted from banana plant fiber. It is strong enough for a ship and soft enough for a hammock.",
+   "icon": "pile",
+   "cat": "material"
+  },
+  {
+   "id": "pina_cloth",
+   "name": "Piña cloth",
+   "value": 60,
+   "color": "#f0e8c8",
+   "blurb": "Fine pale cloth woven from pineapple leaf fiber. Light as breath and worn on the best days.",
+   "icon": "pile",
+   "cat": "treasure"
+  },
+  {
+   "id": "map_shademere",
+   "name": "Chart of Shademere",
+   "value": 0,
+   "color": "#d8c9a0",
+   "icon": "pile",
+   "cat": "other",
+   "use": {
+    "map": "shademere",
+    "label": "Unfold"
+   },
+   "blurb": "A folded chart. The sea lane north, the gulf and Kawayan. Unfold it to open this part of your World Map and see which places are worth finding."
   }
  ],
  "fishing": {

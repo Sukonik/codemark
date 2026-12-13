@@ -2644,6 +2644,72 @@
      "marineMaster": true
     }
    }
+  },
+  {
+   "id": "lit_lamp",
+   "title": "Oil for the Lit Lamp",
+   "giver": "tala_mangubat",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "day",
+     "day": 2
+    }
+   ],
+   "hint": "Tala Mangubat, keeper of the Lit Lamp in Kawayan, needs four coconuts and a piece of sea glass to keep the lamp burning.",
+   "done": [
+    [
+     "Tala",
+     "The lamp is brighter and the shelves are warmer. You are welcome in the Archive any hour. Welcome to Shademere."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Hear Tala Mangubat out.",
+     "dialog": [
+      [
+       "Tala",
+       "The lamp in this house has not been out since before my grandmother. It burns coconut oil, and the lens behind it is a piece of sea glass. Both are wearing thin."
+      ],
+      [
+       "Tala",
+       "Four coconuts and one piece of sea glass. The Palengke sells the coconuts and Tirtana's jewel hall sells the glass. Either way, I will not ask where you got them."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Tala Mangubat four coconuts and a piece of sea glass.",
+     "wait": {
+      "flag": "litLampFed"
+     },
+     "mapTargets": [
+      {
+       "npc": "tala_mangubat"
+      }
+     ],
+     "again": [
+      [
+       "Tala",
+       "Four coconuts and a piece of sea glass for the lamp. The Palengke sells coconuts, and the jewel hall in Tirtana sells the glass."
+      ]
+     ]
+    },
+    {
+     "text": "Hear Tala's thanks.",
+     "dialog": [
+      [
+       "Tala",
+       "Look at that. Brighter than it has been in years. A kingdom is a lot of people keeping small things lit. Thank you for keeping one."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 220,
+    "flags": {
+     "kawayanWelcomed": true
+    }
+   }
   }
  ]
 }

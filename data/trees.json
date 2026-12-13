@@ -1362,7 +1362,9 @@
     "lienhoa",
     "tidegate",
     "coral_gate",
-    "tirtana"
+    "tirtana",
+    "kawayan",
+    "shademere_shore"
    ],
    "mix": {
     "coconut_palm": 4,
@@ -1689,6 +1691,29 @@
     "coral_fan": 2,
     "coral_bush": 3,
     "kelp_stalk": 2
+   }
+  },
+  {
+   "place": "kawayan",
+   "on": ".",
+   "n": 40,
+   "mix": {
+    "coconut_palm": 4,
+    "banana_plant": 4,
+    "mango_tree": 3,
+    "beach_almond": 1
+   }
+  },
+  {
+   "place": "shademere_shore",
+   "on": ".",
+   "n": 150,
+   "mix": {
+    "coconut_palm": 3,
+    "banana_plant": 4,
+    "mango_tree": 3,
+    "sea_grape_tree": 2,
+    "kapok_tree": 2
    }
   }
  ]
