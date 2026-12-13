@@ -4,7 +4,7 @@
    "version": "v0.36.3",
    "name": "Adaptations",
    "date": "2026-12-12",
-   "commit": "pending",
+   "commit": "0ac0055",
    "summary": "30% of enemies now spawn adapted: seven mutations and eight elements, with a single matchup chart for every creature. Elemental foes resist plain weapons, and a few ignore them completely.",
    "highlights": [
     "30% of hostile spawns roll an Adaptation, once, when they spawn (never bosses or peaceful creatures)",
