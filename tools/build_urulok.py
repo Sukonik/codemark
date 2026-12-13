@@ -16,7 +16,7 @@ upsert(gj["gear"], {"id": "urulok_heartscale", "name": "Urulok's Heartscale", "s
 save("data/gear.json", gj)
 bs = load("data/bosses.json")
 upsert(bs["bosses"], {"id": "urulok", "name": "Urulok - The Great Fire Drake", "dungeon": "urulok_hoard", "since": "v0.36.9", "flag": "urulokSlain", "hp": 3200, "damage": 11, "speed": 55, "xp": 4000, "hitMs": 1500, "meleeMult": 0,
-  "mechanic": "drake", "art": "urulok", "size": [230, 176], "jonAfter": True,
+  "mechanic": "drake", "art": "urulok", "size": [470, 316], "jonAfter": True,
   "drake": {"regenPerSec": 9, "prowlMs": 3600, "rearEvery": 2, "rearMs": 1500, "stunMs": 5200, "exposedMult": 1.6, "ricochetDmg": 2, "ricochetCdMs": 700,
             "attacks": ["napalm", "dive", "gust", "gaze", "smoke"],
             "castMs": {"napalm": 1800, "dive": 1900, "gust": 1200, "gaze": 1900, "smoke": 1500},
