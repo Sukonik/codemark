@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.36.10",
+   "name": "Shademere's Four Bosses",
+   "date": "2026-12-13",
+   "commit": "fb22b78",
+   "summary": "Shademere now has four bosses in four dungeons: the Bakunawa, the Old Kapre, the Tikbalang and Urulok, whose Hoard is the largest dungeon. The three secondary bosses drop unique loot; Jon Saphir meets you only after Urulok falls.",
+   "highlights": [
+    "Four dungeons, four bosses: the Moon-Drinker's Hollow, the Hollow Balete, the Wrong-Way Trail and Urulok's Hoard",
+    "New bosses: the Old Kapre (hit the ember to make him kneel) and the Tikbalang (guard, dash, open)",
+    "Urulok's Hoard is the largest dungeon, with a huge arena and two hoard chambers",
+    "Each secondary boss drops a unique item; Urulok drops his Heartscale",
+    "Jon Saphir meets you only after Urulok falls",
+    "Old saves load as they are"
+   ],
+   "screenshots": [
+    "bakunawa-desktop.jpg",
+    "kapre-desktop.jpg",
+    "tikbalang-desktop.jpg",
+    "urulok-desktop.jpg",
+    "jon-after-urulok-desktop.jpg",
+    "kapre-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.36.9",
    "name": "Urulok, the Great Fire Drake",
    "date": "2026-12-13",

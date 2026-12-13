@@ -30,4 +30,12 @@ let t = now + 800; while (st.phase === 'stunned' && t < now + 800 + U.drake.stun
 const cycle = (U.drake.prowlMs * 3 + U.drake.castMs.napalm * 2 + U.drake.rearMs) / 1000; assert.ok(U.drake.regenPerSec * cycle > 60, 'regen outpaces idle chip damage');
 // 6. the hoard is a real lair: the shipped Jon check and loot
 assert.ok(JSON.parse(fs.readFileSync(new URL('../data/gear.json', import.meta.url), 'utf8')).gear.find(g => g.id === 'urulok_heartscale').unique);
+// 7. Shademere has four bosses in four dungeons; Urulok's is the largest; the others drop loot; only Urulok brings Jon
+const all = JSON.parse(fs.readFileSync(new URL('../data/bosses.json', import.meta.url), 'utf8')).bosses, K6 = ['bakunawa', 'kapre', 'tikbalang', 'urulok'];
+const six = all.filter(b => K6.includes(b.id)); assert.equal(six.length, 4);
+const area = id => { const a = W.dungeons.find(x => x.id === six.find(b => b.id === id).dungeon).arena; return (a[2] - a[0] + 1) * (a[3] - a[1] + 1); };
+for (const id of ['bakunawa', 'kapre', 'tikbalang']) { assert.ok(area('urulok') > area(id) * 2, 'the Hoard is the largest (' + id + ')'); assert.ok(six.find(b => b.id === id).drops.length && !six.find(b => b.id === id).jonAfter, id + ' drops loot, no Jon'); }
+assert.deepEqual(all.filter(b => b.jonAfter).map(b => b.id), ['urulok'], 'Jon meets you only after Urulok');
+const gear = JSON.parse(fs.readFileSync(new URL('../data/gear.json', import.meta.url), 'utf8')).gear; for (const id of ['moonwake_pearl', 'ember_cigar_band', 'wrongway_horseshoe', 'urulok_heartscale']) assert.ok(gear.find(g => g.id === id)?.unique, id);
+for (const id of ['hollow_balete', 'wrong_way_trail']) { const dd = W.dungeons.find(x => x.id === id); assert.ok(dd && W.rows[dd.entrance[1]][dd.entrance[0]] === '%' && W.rows[dd.entrance[1] - 1][dd.entrance[0]] === '.', id + ' door'); }
 console.log('Urulok tests passed.');

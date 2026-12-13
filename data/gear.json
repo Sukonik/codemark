@@ -1104,6 +1104,42 @@
     "hint": "Urulok, the Great Fire Drake, in Urulok's Hoard east of Lumot"
    },
    "blurb": "One gold-edged scale from the bare patch over a drake's heart. It is still warm. DRAFT."
+  },
+  {
+   "id": "ember_cigar_band",
+   "name": "Ember Cigar Band",
+   "slot": "ring",
+   "tier": "super",
+   "color": "#ff9a3a",
+   "defense": 3,
+   "stat": {
+    "maxHp": 22,
+    "light": 1
+   },
+   "unique": true,
+   "source": {
+    "kind": "boss",
+    "hint": "The Old Kapre, in the Hollow Balete"
+   },
+   "blurb": "A paper band, still glowing at the edge, that the Old Kapre wore on his cigar for two hundred years. It smells of smoke and mangoes. DRAFT."
+  },
+  {
+   "id": "wrongway_horseshoe",
+   "name": "Wrong-Way Horseshoe",
+   "slot": "feet",
+   "tier": "super",
+   "color": "#c8b08a",
+   "defense": 4,
+   "stat": {
+    "speed": 10,
+    "maxHp": 18
+   },
+   "unique": true,
+   "source": {
+    "kind": "boss",
+    "hint": "The Tikbalang, on the Wrong-Way Trail"
+   },
+   "blurb": "A horseshoe worn on the wrong foot. You walk faster in it and somehow never get lost. DRAFT."
   }
  ],
  "slots": [

@@ -951,18 +951,20 @@ BASE_FIRES = base_fires
 DUN_W = 30
 def carve_dungeon(i, spec, oy0=None):
     ox, oy = 10, (H + 2 + i * 24 if oy0 is None else oy0)                     # block origin; 24 rows each, 2 rows of rock between blocks
-    for _ in range(24): g.append(["H"] * W)
+    for _ in range(spec.get("rows", 24)): g.append(["H"] * W)
     def fl(x0, y0, x1, y1, ch="P"):
         for y in range(y0, y1 + 1):
             for x in range(x0, x1 + 1): g[oy + y][ox + x] = ch
     fl(2, 14, 9, 20)                                  # entry hall
     fl(10, 16, 16, 18)                                # corridor east
     fl(15, 6, 17, 18)                                 # corridor north (the trial)
-    fl(9, 1, 28, 11)                                  # boss arena
+    ax0, ay0, ax1, ay1 = spec.get("arena", (9, 1, 28, 11))                       # v0.36.10: the Hoard is the largest dungeon (bigger arena, side chambers)
+    fl(ax0, ay0, ax1, ay1)                            # boss arena
+    for (a, b, c2, e) in spec.get("extra", []): fl(a, b, c2, e)
     for (px, py) in spec["pillars"]: g[oy + py][ox + px] = "H"
     d = {"id": spec["id"], "name": spec["name"], "entrance": spec["entrance"],
-         "enter": [ox + 5, oy + 19], "exit": [ox + 5, oy + 20], "arena": [ox + 9, oy + 1, ox + 28, oy + 11], "bossAt": [ox + 19, oy + 5],
-         "arenaDoor": [ox + 16, oy + 11], "origin": [ox, oy],
+         "enter": [ox + 5, oy + 19], "exit": [ox + 5, oy + 20], "arena": [ox + ax0, oy + ay0, ox + ax1, oy + ay1], "bossAt": [ox + (ax0 + ax1 + 1) // 2, oy + ay0 + (ay1 - ay0) // 2 - 1],
+         "arenaDoor": [ox + 16, oy + ay1], "origin": [ox, oy],
          "torches": [[ox + a, oy + b] for a, b in spec["torches"]],
          "traps": [{**tr, "x": ox + tr["x"], "y": oy + tr["y"]} for tr in spec.get("traps", [])],
          "lava": [[ox + a, oy + b, ox + c, oy + dd] for a, b, c, dd in spec.get("lava", [])],
@@ -1649,13 +1651,27 @@ MOON_HOLLOW = {"id": "moon_hollow", "name": "The Moon-Drinker's Hollow", "entran
                "traps": [{"kind": "blade", "x": 16, "y": 14, "axis": "x", "range": 1, "ms": 1800, "dmg": 3}, {"kind": "blade", "x": 16, "y": 10, "axis": "x", "range": 1, "ms": 1500, "dmg": 3}, {"kind": "blade", "x": 16, "y": 8, "axis": "x", "range": 1, "ms": 1300, "dmg": 3}],
                "torches": [(3, 15), (8, 15), (3, 19), (8, 19), (12, 17), (14, 12), (18, 12), (10, 3), (27, 3), (10, 10), (27, 10)]}
 dungeons.append(carve_dungeon(len(dungeons), MOON_HOLLOW, len(g) + 2))
-# v0.36.9 Urulok's Hoard (DRAFT): the Great Fire Drake's lair, a scorched rock-door east of Lumot's hill road. Carved last so no earlier row moves.
+# v0.36.10 Shademere's four dungeons (DRAFT): the Moon-Drinker's Hollow (above), the Hollow Balete (Kapre), the Wrong-Way Trail (Tikbalang) and Urulok's Hoard, the largest. Carved last so no earlier row moves.
+crect(764, 404, 770, 409, ".")                                                # a cleared yard
+crect(766, 406, 768, 408, "%")                                                # the balete root-door (entrance is the middle of its top edge)
+BALETE = {"id": "hollow_balete", "name": "The Hollow Balete", "entrance": [767, 406], "pillars": [(13, 3), (13, 9), (24, 3), (24, 9), (19, 9), (19, 3)],
+          "glyphs": [(13, 3), (13, 9), (24, 3), (24, 9)], "traps": [{"kind": "blade", "x": 16, "y": 14, "axis": "x", "range": 1, "ms": 1700, "dmg": 3}, {"kind": "blade", "x": 16, "y": 9, "axis": "x", "range": 1, "ms": 1400, "dmg": 3}],
+          "torches": [(3, 15), (8, 15), (3, 19), (8, 19), (12, 17), (14, 12), (18, 12), (10, 3), (27, 3), (10, 10), (27, 10)]}
+dungeons.append(carve_dungeon(len(dungeons), BALETE, len(g) + 2))
+crect(836, 402, 842, 407, ".")                                                # a cleared yard
+crect(838, 404, 840, 406, "%")                                                # the crooked-trail door
+TIKBALANG = {"id": "wrong_way_trail", "name": "The Wrong-Way Trail", "entrance": [839, 404], "pillars": [(13, 3), (13, 9), (24, 3), (24, 9), (16, 6), (21, 6)],
+          "glyphs": [(13, 3), (24, 9)], "traps": [{"kind": "blade", "x": 16, "y": 14, "axis": "x", "range": 1, "ms": 1600, "dmg": 3}, {"kind": "blade", "x": 16, "y": 8, "axis": "x", "range": 1, "ms": 1300, "dmg": 3}],
+          "torches": [(3, 15), (8, 15), (3, 19), (8, 19), (12, 17), (14, 12), (18, 12), (10, 3), (27, 3), (10, 10), (27, 10)]}
+dungeons.append(carve_dungeon(len(dungeons), TIKBALANG, len(g) + 2))
+# v0.36.9/10 Urulok's Hoard (DRAFT): the Great Fire Drake's lair, the largest dungeon in Shademere: a scorched rock-door east of Lumot's hill road, a huge arena and two hoard chambers.
 crect(858, 316, 868, 322, ".")                                                # a cleared scorched yard
 crect(862, 317, 864, 319, "%")                                                # the rock-door (entrance is the middle of its top edge)
-URULOK = {"id": "urulok_hoard", "name": "Urulok's Hoard", "entrance": [863, 317], "pillars": [(11, 3), (11, 9), (26, 3), (26, 9), (16, 3), (21, 3), (16, 9), (21, 9)],
-          "glyphs": [(11, 3), (11, 9), (26, 3), (26, 9)],
+URULOK = {"id": "urulok_hoard", "name": "Urulok's Hoard", "entrance": [863, 317], "rows": 34, "arena": (12, 1, 42, 21), "extra": [(2, 2, 9, 9), (5, 10, 6, 13), (2, 23, 9, 30), (5, 21, 6, 22), (12, 24, 30, 30), (20, 22, 22, 23)],
+          "pillars": [(14, 3), (14, 19), (26, 3), (26, 19), (38, 3), (38, 19), (20, 7), (20, 15), (32, 7), (32, 15), (26, 11)],
+          "glyphs": [(14, 3), (14, 19), (38, 3), (38, 19)],
           "traps": [{"kind": "blade", "x": 16, "y": 14, "axis": "x", "range": 1, "ms": 1700, "dmg": 3}, {"kind": "blade", "x": 16, "y": 10, "axis": "x", "range": 1, "ms": 1400, "dmg": 3}],
-          "torches": [(3, 15), (8, 15), (3, 19), (8, 19), (12, 17), (14, 12), (18, 12), (10, 3), (27, 3), (10, 10), (27, 10)]}
+          "torches": [(3, 15), (8, 15), (3, 19), (8, 19), (12, 17), (14, 12), (18, 12), (4, 4), (8, 4), (4, 26), (8, 26), (16, 26), (26, 26), (13, 3), (13, 20), (27, 3), (27, 20), (41, 3), (41, 20)]}
 dungeons.append(carve_dungeon(len(dungeons), URULOK, len(g) + 2))
 H = len(g)
 
