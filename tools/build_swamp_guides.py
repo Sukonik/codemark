@@ -35,13 +35,13 @@ save("data/crest.json", cj)
 
 # id, name, role, age, seed k, x, y, lines, look
 P = [
- ("lagring_sapa", "Lagring Sapa", "Pole-boat guide", 29, 20, 845, 318,
+ ("lagring_sapa", "Lagring Sapa", "Pole-boat guide", 29, 20, 851, 316,
   ["Lagring Sapa. I pole a boat through water you cannot see the bottom of. It is mostly faith and a very long stick.", "The swamp is quiet if you are. Most trouble is somebody splashing.", "If you want to join the Swamp Guides, Kapitan Abiad is at the lodge. Join, and I will walk with you."],
   look("female", "athletic", "braid", "none", "calm", "smile", "tunic", "staff", "none", "graceful", "scarf", "#4a7a5a", "#e8e0b0", "#1a1a14", "#8a5a38", "#14100e", "#3a2a1a")),
- ("tonio_bakawan", "Tonio Bakawan", "Gator wrangler", 41, 21, 841, 318,
+ ("tonio_bakawan", "Tonio Bakawan", "Gator wrangler", 41, 21, 857, 316,
   ["Tonio Bakawan. I talk to gators. They do not talk back, but they do listen, in their way.", "Armor in the skin, fire in the blood. I have seen worse. Usually at family dinners.", "Join the Swamp Guides at the lodge and I will come along. The gators will be thrilled."],
   look("male", "stocky", "short", "none", "mature", "warm", "coat", "rope", "none", "grounded", "sash", "#5a6a3a", "#d8c890", "#2a1a14", "#7a4a2e", "#a8a8a8", "#3a2a1a")),
- ("mina_dapo", "Mina Dapo", "Guild herb medic", 34, 22, 846, 316,
+ ("mina_dapo", "Mina Dapo", "Guild herb medic", 34, 22, 863, 316,
   ["Mina Dapo. I carry what Inay Dalisay brews, and a lot of bandage. Try not to need either.", "Boardwalk rule one: if it hisses, it is not a friend. Rule two: see rule one.", "Join the Swamp Guides and I will come along. Somebody has to carry the bandages."],
   look("female", "lean", "updo", "none", "round", "calm", "robe", "basket", "none", "grounded", "sash", "#6a8a5a", "#f0e8c0", "#2a1a14", "#8a5a38", "#14100e", "#3a2418")),
 ]

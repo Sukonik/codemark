@@ -10820,8 +10820,8 @@
   {
    "id": "lagring_sapa",
    "name": "Lagring Sapa",
-   "x": 845,
-   "y": 318,
+   "x": 851,
+   "y": 316,
    "cloak": "#4a7a5a",
    "skin": "#8a5a38",
    "role": "Pole-boat guide",
@@ -10841,8 +10841,8 @@
   {
    "id": "tonio_bakawan",
    "name": "Tonio Bakawan",
-   "x": 841,
-   "y": 318,
+   "x": 857,
+   "y": 316,
    "cloak": "#5a6a3a",
    "skin": "#7a4a2e",
    "role": "Gator wrangler",
@@ -10862,7 +10862,7 @@
   {
    "id": "mina_dapo",
    "name": "Mina Dapo",
-   "x": 846,
+   "x": 863,
    "y": 316,
    "cloak": "#6a8a5a",
    "skin": "#8a5a38",
