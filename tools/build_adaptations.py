@@ -31,6 +31,28 @@ ij["adaptations"] = {
   "earth": {"name": "Earth", "color": "#b8884a", "weak": ["water", "nature"], "resist": ["lightning", "fire"], "immune": ["earth"]},
   "light": {"name": "Light", "color": "#fff2b0", "weak": ["dark"], "resist": ["lightning", "nature"], "immune": ["light"]},
   "dark": {"name": "Dark", "color": "#8a5ad8", "weak": ["light"], "resist": ["nature", "ice"], "immune": ["dark"]}}}
+ij["adaptations"]["lumen"] = {
+ "_doc": "Lumen's lines about adapted enemies. He admits he knows little about adaptations, mutations and magical resistances, and guesses for fun. first = the very first adapted enemy; each mutation and element has one guess, said the first time it is seen.",
+ "first": ["That one looks different. Honestly, I know almost nothing about adaptations, mutations or magical resistances. I am a lamp. But I will guess out loud, and you can ignore all of it.",
+           "Oh no, something about that one is off. I have no training in mutations or resistances. I am a very small lamp. Allow me some wild guesses."],
+ "elements": {
+  "fire": "Fire, I guess? My guess is it dislikes water. Or it likes water and that is the problem. I do not know.",
+  "water": "Water. My guess: lightning bothers it. Also my guess: it is wet. That one I am sure about.",
+  "ice": "Ice. I think fire helps? I am a lamp, so I am biased.",
+  "lightning": "Lightning. My guess is something with rocks or earth grounds it. I got that from a kettle once.",
+  "nature": "Nature. I would guess fire, because things that grow burn. Rude, but plausible.",
+  "earth": "Earth. Water, maybe? Mud is basically earth that gave up. That is my entire theory.",
+  "light": "Light. We are practically cousins. My guess is it hates the dark. So do I, honestly.",
+  "dark": "Dark. I would try light, obviously. Look at me. I am the expert on light."},
+ "mutations": {
+  "armored": "Armored. I guess hitting it with something sharp does less. Maybe magic goes around it? Do not quote me.",
+  "shielded": "Shielded. That glow is a barrier, I think. Spells might pop it faster. Or tickle it. Hard to say.",
+  "evasive": "Evasive. It looks like it will dodge. That is not a guess, that is just watching.",
+  "regenerative": "Regenerative. I think it heals if you give it a rest. So do not give it a rest. That is my best advice.",
+  "fortified": "Fortified. Big, tough and annoyed. I do not know the science.",
+  "summoning": "Summoning. It is probably going to call its friends. That is what I would do.",
+  "reflective": "Reflective. Maybe it bounces things back? I would not throw anything you want to keep."},
+ "absolute": "That one shrugs off plain weapons completely. I have no idea why. Maybe it is the glow. Try an element, any element, and tell me what happens."}
 save("data/items.json", ij)
 mj = load("data/magic.json")
 EL = {"red.flamewheel": "fire", "red.magmaburst": "fire", "tech.firewall": "fire", "red.iceshot": "ice", "red.thunderclap": "lightning", "red.stormcircuit": "lightning", "red.voltgardshock": "lightning",

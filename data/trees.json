@@ -1364,7 +1364,8 @@
     "coral_gate",
     "tirtana",
     "kawayan",
-    "shademere_shore"
+    "shademere_shore",
+    "lumot"
    ],
    "mix": {
     "coconut_palm": 4,
@@ -1402,6 +1403,20 @@
     "sugar_maple": 2,
     "hinoki_cypress": 1,
     "wild_apple": 1
+   }
+  },
+  {
+   "id": "swamp",
+   "tile": "J",
+   "places": [
+    "shademere_swamp"
+   ],
+   "mix": {
+    "mango_tree": 3,
+    "kapok_tree": 3,
+    "banana_plant": 2,
+    "cacao_tree": 1,
+    "nutmeg_tree": 1
    }
   }
  ],
@@ -1714,6 +1729,16 @@
     "mango_tree": 3,
     "sea_grape_tree": 2,
     "kapok_tree": 2
+   }
+  },
+  {
+   "place": "lumot",
+   "on": ".",
+   "n": 34,
+   "mix": {
+    "banana_plant": 4,
+    "mango_tree": 3,
+    "coconut_palm": 2
    }
   }
  ]

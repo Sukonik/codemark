@@ -1481,6 +1481,49 @@ SH_DOCKS = [{"id": "tir_north_pier", "name": "Tirtana North Pier", "rect": [748,
 SH_SPAWNS = [{"enemy": "swamp_gator", "rect": [748, 390, 776, 440], "max": 3}, {"enemy": "swamp_gator", "rect": [852, 392, 884, 430], "max": 2}, {"enemy": "orangutan_crab", "rect": [746, 420, 776, 444], "max": 3},
              {"enemy": "wild_boar", "rect": [852, 400, 884, 438], "max": 2}, {"enemy": "swamp_gator", "rect": [760, 388, 800, 404], "max": 1},
              {"enemy": "aegis_sea_turtle", "rect": [748, 474, 772, 551], "max": 2, "sea": True}, {"enemy": "harmony_dugong", "rect": [770, 458, 860, 488], "max": 2, "sea": True}, {"enemy": "topaz_octopus", "rect": [748, 490, 772, 540], "max": 2, "sea": True}]
+# ---------- v0.36.4 The Shademere swamp and Lumot (DRAFT): a boardwalk runs north from Kawayan through a mangrove swamp of jungle floor, pools and thick trees to Lumot, a hill town of rice terraces. ----------
+_blob(815, 366, 88, 26, "n", ph=0.4); _blob(815, 366, 84, 23, "j", ph=1.1)        # the swamp (jungle floor), joined to the south shore
+for _px, _py, _rx, _ry in [(780, 366, 9, 6), (850, 358, 10, 7), (798, 350, 7, 5), (838, 378, 8, 5), (768, 380, 6, 4), (866, 376, 6, 4)]: _blob(_px, _py, _rx, _ry, "~", ph=0.7)   # pools (a hunter can see across; nobody can wade)
+_rs = random.Random(3606)
+for _ in range(190):                                                              # thick mangrove and jungle trees: drawn as J, swapped for real trees by data/trees.json
+    _x, _y = _rs.randint(735, 895), _rs.randint(344, 391)
+    if abs(_x - 815.5) < 6 or g[_y][_x] != "j" or any(g[_y + dy][_x + dx] not in "jJ" for dx in (-1, 0, 1) for dy in (-1, 0, 1)): continue
+    g[_y][_x] = "J"
+_blob(815, 318, 64, 20, "n", ph=1.9); _blob(815, 318, 58, 16, ".", ph=0.2)        # Lumot's hill
+crect(815, 337, 816, 391, "=")                                                   # the swamp boardwalk
+crect(815, 392, 816, 417, ":"); crect(815, 314, 816, 336, ":")                   # the road on the shore and Lumot's spine
+crect(770, 314, 862, 315, ":"); crect(770, 326, 848, 327, ":")                   # the two streets
+crect(762, 316, 774, 332, "s")                                                   # rice terraces
+for _yy in range(317, 332, 2): crect(763, _yy, 773, _yy, "W")
+LM_BUILDINGS = [
+    {"id": "lm_post", "name": "Lumot Trading Post", "kind": "shop", "look": "ropeloft", "x": 780, "y": 308, "w": 7, "h": 6, "roof": "#a8602a", "door": [783, 314],
+     "keeper": "Doray Villaflor", "lines": ["A tall plank store with bundles of rope and dried fish on the rafters and a counter polished by a hundred years of elbows.", "Doray Villaflor trades everything the swamp makes for everything the lowlands brings. She says a good swap leaves both people thinking they won."]},
+    {"id": "lm_granary", "name": "The Rice Granary", "kind": "hall", "look": "longhouse", "x": 789, "y": 308, "w": 8, "h": 6, "roof": "#8a6a3a", "door": [792, 314],
+     "keeper": "Berting Ocampo", "lines": ["A long raised barn with rat guards on every post and a thatch roof that comes down to your shoulders. Inside, row on row of drying rice bundles.", "Berting Ocampo keeps the harvest. He says the terraces feed Lumot and the rope holds the terraces, so everybody is quietly in debt to the ropemakers."]},
+    {"id": "lm_mask", "name": "The Mask Carvers", "kind": "shop", "look": "dockshed", "x": 798, "y": 308, "w": 7, "h": 6, "roof": "#6a4a2a", "door": [801, 314],
+     "keeper": "Lando Makiling", "lines": ["An open workshop full of pale wood shavings and a wall of unfinished faces. Some are grinning, some are sleeping and one is clearly offended.", "Lando Makiling carves festival masks. He says you carve what the wood already has in it, and sometimes it has a complaint."]},
+    {"id": "lm_herbalist", "name": "The Herbalist's Hut", "kind": "shop", "look": "leanto", "x": 806, "y": 308, "w": 6, "h": 6, "roof": "#4a6a3a", "door": [809, 314],
+     "keeper": "Dalisay Soriano", "lines": ["A little house of woven walls under a garden roof, hung with bundles of leaves, roots and bark. Every jar has a label in three kinds of handwriting.", "Inay Dalisay Soriano heals with what grows here. She says the swamp is a pharmacy with bad manners."]},
+    {"id": "lm_inn", "name": "The Hillside Inn", "kind": "shop", "look": "stilt", "x": 821, "y": 308, "w": 7, "h": 6, "roof": "#8a5a3a", "door": [824, 314],
+     "keeper": "Carding Bayabas", "lines": ["A hill house on posts with a long window facing the terraces, so the beds catch the sunrise whether you want it or not.", "Carding Bayabas runs the inn. He says the view is the room and the bed is a bonus."]},
+    {"id": "lm_organ", "name": "The Bamboo Organ Hall", "kind": "hall", "look": "pagoda", "x": 830, "y": 308, "w": 8, "h": 6, "roof": "#c8b868", "door": [833, 314],
+     "keeper": "Pilar Cabrera", "lines": ["A gabled hall with a great organ of bamboo pipes along one wall. When the wind comes up the whole building hums a very low note.", "Pilar Cabrera tunes the pipes. She says the organ plays itself whenever it rains and she only helps."]},
+    {"id": "lm_lodge", "name": "The Swamp Guides' Lodge", "kind": "hall", "look": "lodge", "x": 840, "y": 308, "w": 7, "h": 6, "roof": "#3a5a3a", "door": [843, 314],
+     "keeper": "Ramon Abiad", "lines": ["A log lodge with a wall of hand-drawn swamp maps, a rack of poles and a very tired boardwalk lantern by the door.", "Kapitan Ramon Abiad leads the guides. He says the swamp does not hate travelers. It is simply not paying attention."]},
+    {"id": "lm_kapehan", "name": "Pacita's Kapehan", "kind": "shop", "look": "teahouse", "x": 790, "y": 320, "w": 6, "h": 6, "roof": "#5a3a2a", "door": [793, 326],
+     "keeper": "Pacita Dimagiba", "lines": ["A narrow coffee house on the terrace edge, with a charcoal stove, cracked cups and a long bench facing the hill.", "Aling Pacita Dimagiba brews strong barako coffee. She says it should look like trouble and taste like a hug."]},
+    {"id": "lm_scriptorium", "name": "The Drowned Scriptorium", "kind": "hall", "look": "shoin", "x": 836, "y": 320, "w": 8, "h": 6, "roof": "#3a4a4a", "door": [840, 326],
+     "keeper": "Sising Lacsamana", "lines": ["A stone-footed reading house whose lower shelves are always a hand's width underwater. The books on the upper shelves are the ones still allowed to be read.", "Sising Lacsamana keeps the damp library. She says the swamp took the old books and she is slowly negotiating them back."]},
+]
+for b in LM_BUILDINGS:
+    crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, "%")
+    crect(b["door"][0], b["door"][1], b["door"][0], b["door"][1], ":")
+buildings += LM_BUILDINGS
+LM_CHESTS = [{"id": "ch_swamp_1", "x": 790, "y": 372}, {"id": "ch_swamp_2", "x": 842, "y": 366}, {"id": "ch_swamp_3", "x": 770, "y": 358}, {"id": "ch_lumot_1", "x": 776, "y": 306}, {"id": "ch_lumot_2", "x": 862, "y": 322}]
+LM_LAMPS = [[x, 313] for x in (784, 793, 802, 810, 825, 834, 844)] + [[x, 325] for x in (794, 842)] + [[814, y] for y in (330, 336, 346, 358, 370, 382, 394, 406)] + [[817, y] for y in (330, 336, 346, 358, 370, 382, 394, 406)]
+LM_PLACES = [{"id": "lumot", "name": "Lumot", "rect": [758, 298, 872, 338]}, {"id": "shademere_swamp", "name": "The Shademere Swamp", "rect": [727, 340, 903, 395], "wild": True}]
+LM_SPAWNS = [{"enemy": "swamp_gator", "rect": [736, 344, 780, 388], "max": 4}, {"enemy": "swamp_gator", "rect": [852, 344, 892, 388], "max": 4}, {"enemy": "orangutan_crab", "rect": [740, 360, 790, 392], "max": 3},
+             {"enemy": "wild_boar", "rect": [850, 350, 892, 390], "max": 3}, {"enemy": "orangutan_crab", "rect": [846, 366, 892, 392], "max": 2}, {"enemy": "swamp_gator", "rect": [790, 372, 840, 392], "max": 2}]
 CORAL_DIVES = [{"id": "tirtana_dive", "name": "the Tirtana dive pier", "rect": [790, 606, 791, 607], "to": [814, 600], "msg": "You slip under. The Coral Wilds open below you."}]
 CORAL_SURFACES = [{"id": "wilds_surface", "name": "Surface", "rect": [812, 598, 813, 602], "to": [789, 606], "msg": "You rise to the Tirtana pier and take a breath."}]
 CORAL_CHESTS = [{"id": "ch_wilds_1", "x": 826, "y": 572}, {"id": "ch_wilds_2", "x": 846, "y": 630}, {"id": "ch_wilds_3", "x": 830, "y": 612}, {"id": "ch_wilds_4", "x": 858, "y": 612},
@@ -1613,6 +1656,7 @@ world = {
         *TG_CHESTS,   # v0.31: two on the Tidegate
         *TH_CHESTS,   # v0.32: two in Tirtana
         *SH_CHESTS,   # v0.36.2: two in Kawayan
+        *LM_CHESTS,   # v0.36.4: three in the swamp, two in Lumot
     ],
     "notes": TI_NOTES,   # v0.29.2: readable logbook pages
     "caches": [   # romance quest search spots; each is far from doors, people, plots and chests (tools/test_spacing.mjs checks it)
@@ -1634,6 +1678,7 @@ world = {
         {"id": "maravel", "name": "Maravel", "rect": [286, 568, 354, 642]},   # v0.27.4
         {"id": "lienhoa", "name": "Lienhoa", "rect": [514, 570, 578, 640]},
         {"id": "tidegate", "name": "The Tidegate", "rect": [596, 574, 652, 626]},
+        *LM_PLACES,   # v0.36.4: the swamp and Lumot sit before the shore (the first match wins)
         *SH_PLACES,   # v0.36.2: Shademere (Kingdom 6), before Tirtana: the first match wins
         {"id": "tirtana", "name": "Tirtana", "rect": [712, 568, 786, 634]},   # v0.32: the first town of Kingdom 5 (DRAFT, Indonesia inspired)   # v0.31: harbor island and customs
         {"id": "coral_gate", "name": "Coral Gate Landing", "rect": [674, 588, 698, 612]},   # v0.31: the first landfall of Kingdom 5   # v0.30: the delta town (DRAFT, Vietnam inspired)
@@ -1694,7 +1739,7 @@ world = {
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *YH_PIER_LAMPS, *MV_LAMPS, *HD_LAMPS, *TI_LAMPS, *LH_LAMPS, *TG_LAMPS, *TH_LAMPS, *SH_LAMPS],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *YH_PIER_LAMPS, *MV_LAMPS, *HD_LAMPS, *TI_LAMPS, *LH_LAMPS, *TG_LAMPS, *TH_LAMPS, *SH_LAMPS, *LM_LAMPS],
     "fauna": FAUNA + OR_FAUNA + LY_FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 55, 31], "max": 7},
@@ -1775,7 +1820,7 @@ def _tc(tid, gr):
 _rng = _r.Random(2401)
 def _pick(mix): return _rng.choices(list(mix), weights=list(mix.values()))[0]
 world["places"] += CORAL_PLACES; world["gates"].append(CORAL_GATE); world["dives"] = CORAL_DIVES; world["surfaces"] = CORAL_SURFACES
-world["chests"] += CORAL_CHESTS; world["lamps"] += CORAL_LAMPS; world["spawns"] += CORAL_SPAWNS + SH_SPAWNS
+world["chests"] += CORAL_CHESTS; world["lamps"] += CORAL_LAMPS; world["spawns"] += CORAL_SPAWNS + SH_SPAWNS + LM_SPAWNS
 _pl = {p["id"]: p["rect"] for p in world["places"]}
 NN = len(north)
 def _cell(x, y): return north[y + NN][x] if y < 0 else g[y][x]
@@ -1792,7 +1837,7 @@ for y in range(-NN, len(g)):
                 _set(x, y, _tc(_pick(b["mix"]), 8 if b["id"] in ("oasis", "arid") else _GROUND[c])); break
 _busy = [(b["x"] - 1, b["y"] - 1, b["x"] + b["w"], b["y"] + b["h"]) for b in buildings]
 _busy += [(b["door"][0] - 5, b["door"][1] - 1, b["door"][0] + 5, b["door"][1] + 6) for b in buildings if b.get("door")]   # keep every doorstep and base yard clear
-_busy += [(q["rect"][0] - 1, q["rect"][1] - 1, q["rect"][0] + q["rect"][2], q["rect"][1] + q["rect"][3]) for q in json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "land.json").read_text())["plots"] if q["place"] in ("maravel", "lienhoa")]   # v0.27.4 (and v0.30): no palms on the housing lots
+_busy += [(q["rect"][0] - 1, q["rect"][1] - 1, q["rect"][0] + q["rect"][2], q["rect"][1] + q["rect"][3]) for q in json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "land.json").read_text())["plots"] if q["place"] in ("maravel", "lienhoa", "kawayan", "lumot")]   # v0.27.4 (and v0.30): no palms on the housing lots
 _npcs = json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "npcs.json").read_text())["npcs"]
 _pts = [(n["x"], n["y"]) for n in _npcs if "x" in n and "y" in n] + [tuple(f) for f in world["fires"]] + [tuple(l) for l in world["lamps"]] + [(c["x"], c["y"]) for c in world["chests"]] + [(c["x"], c["y"]) for c in world["caches"]] + [(n["x"], n["y"]) for n in world["notes"]] + [(b["x"], b["y"]) for b in json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "treasure.json").read_text())["boxes"]]
 for gr in _TR["groves"]:

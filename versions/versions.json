@@ -1,6 +1,30 @@
 {
  "versions": [
   {
+   "version": "v0.36.4",
+   "name": "Kingdom 6: The Swamp and Lumot",
+   "date": "2026-12-12",
+   "commit": "969d760",
+   "summary": "Kingdom 6 grows north. A boardwalk crosses the Shademere swamp from Kawayan to Lumot, a hill town of rice terraces, with housing, a rope quest and Lumen guessing his way through adaptations.",
+   "highlights": [
+    "The Shademere swamp: jungle floor, pools, thick trees and swamp gators, crossed by a lamp-lit boardwalk",
+    "Lumot, a hill town of rice terraces with nine buildings",
+    "A bamboo organ hall, a mask carvers' workshop, an herbalist, a swamp guides' lodge and the Drowned Scriptorium",
+    "Nine new people (DRAFT, proposed) and the quest Rope for the Terraces",
+    "New foods and goods: bibingka, sinigang, barako coffee, herbal tonic, festival masks",
+    "Housing: Bahay Kubo and Bahay na Bato blueprints, with lots in Kawayan and Lumot",
+    "Five chests and two hidden boxes",
+    "Lumen admits he knows nothing about adaptations, mutations or resistances, and makes funny guesses",
+    "A Chart of Shademere sold in Lumot too"
+   ],
+   "screenshots": [
+    "swamp-boardwalk.jpg",
+    "lumot-hill.jpg",
+    "lumen-guesses.jpg",
+    "lumot-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.36.3",
    "name": "Adaptations",
    "date": "2026-12-12",

@@ -798,8 +798,14 @@ export class WorldScene extends Phaser.Scene {
     const ad = sl.ad, A = G.adaptConfig(), S = G.S; if (!ad || !A) return;
     if (sl.label) { sl.label.setPosition(sl.x, sl.y - (sl.cfg.big ? 78 : 46)); sl.label.setAlpha(d < 420 ? 1 : 0.5); }
     if (!sl.adNoted && d < 260) {
-      sl.adNoted = true;
-      if (!S.tips.adaptSeen) { S.tips.adaptSeen = 1; lumen(ad.element ? `That one is adapted: ${G.adaptLabel(ad)}. Elemental creatures shrug off most plain weapons. Try ${G.adaptWeakness(ad)} magic or a ${G.adaptWeakness(ad).split(' ')[0].toLowerCase()} weapon.` : `That one is adapted: ${G.adaptLabel(ad)}. Watch how it fights before you commit.`); }
+      sl.adNoted = true;                                                          // Lumen knows nothing about adaptations and guesses, for fun (data: adaptations.lumen)
+      const L = A.lumen, seen = typeof S.tips.adaptSeen === 'object' && S.tips.adaptSeen ? S.tips.adaptSeen : (S.tips.adaptSeen = {})   /* v0.36.3 saves stored 1 here */, say = [];
+      if (L && !seen.first) { seen.first = 1; say.push(L.first[Math.floor(Math.random() * L.first.length)]); }
+      for (const k of [ad.element && 'e:' + ad.element, ...ad.mutations.map(m => 'm:' + m), ad.absolute && 'abs']) {
+        if (!k || seen[k] || say.length >= 2) continue; seen[k] = 1;
+        say.push(k === 'abs' ? L?.absolute : k[0] === 'e' ? L?.elements[k.slice(2)] : L?.mutations[k.slice(2)]);
+      }
+      const line = say.filter(Boolean).join(' '); if (line) lumen(line, 9000);
     }
     if (sl.shield < (sl.maxShield || 0) && time - (sl.hurtAt || 0) > A.mutations.shielded.regenAfterMs) { sl.shield = sl.maxShield; this.float(sl.x, sl.y - 60, 'shield back', '#6ab8ff'); }
     if (ad.mutations.includes('regenerative') && sl.hp < sl.maxHp && time - (sl.hurtAt || 0) > A.mutations.regenerative.idleMs) sl.hp = Math.min(sl.maxHp, sl.hp + sl.maxHp * A.mutations.regenerative.pctPerSec * dt);

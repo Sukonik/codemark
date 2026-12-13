@@ -1084,6 +1084,66 @@
    "price": 1550,
    "seller": "Nyoman Sari",
    "blurb": "A lot looking east over the rice terraces. The evenings here come in gold."
+  },
+  {
+   "id": "kw_kubo1",
+   "name": "Shore Lot 1",
+   "place": "kawayan",
+   "rect": [
+    840,
+    434,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 540,
+   "seller": "Hamin Salonga",
+   "blurb": "A dry lot east of the plaza, a short walk from the pier."
+  },
+  {
+   "id": "kw_bato1",
+   "name": "Lantern Lot",
+   "place": "kawayan",
+   "rect": [
+    846,
+    426,
+    7,
+    5
+   ],
+   "size": "medium",
+   "price": 1600,
+   "seller": "Hamin Salonga",
+   "blurb": "A wide lot beside the weavers, with room for stone and timber both."
+  },
+  {
+   "id": "lm_kubo1",
+   "name": "Terrace Lot 1",
+   "place": "lumot",
+   "rect": [
+    850,
+    318,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 560,
+   "seller": "Hamin Salonga",
+   "blurb": "A small lot on the eastern step of the hill, with a long view of the terraces."
+  },
+  {
+   "id": "lm_bato1",
+   "name": "Hilltop Lot",
+   "place": "lumot",
+   "rect": [
+    850,
+    328,
+    7,
+    5
+   ],
+   "size": "medium",
+   "price": 1650,
+   "seller": "Hamin Salonga",
+   "blurb": "The best lot on the hill. The sunrise arrives here first."
   }
  ],
  "blueprints": [
@@ -2266,6 +2326,96 @@
     },
     {
      "name": "Stepped roof",
+     "needs": {
+      "plank": 12,
+      "stone": 6,
+      "logs": 4
+     },
+     "xp": 110,
+     "minutes": 180
+    }
+   ]
+  },
+  {
+   "id": "kubo_house",
+   "name": "Bahay Kubo",
+   "sizes": [
+    "small",
+    "medium"
+   ],
+   "level": 1,
+   "roof": "#c8a868",
+   "look": "stilt",
+   "places": [
+    "kawayan",
+    "lumot"
+   ],
+   "blurb": "A cool nipa-thatch house on posts, with a bamboo floor that lets the breeze through and a ladder you pull up at night. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Posts",
+     "needs": {
+      "logs": 6,
+      "stone": 2
+     },
+     "xp": 40,
+     "minutes": 90
+    },
+    {
+     "name": "Bamboo floor and walls",
+     "needs": {
+      "logs": 4,
+      "plank": 8
+     },
+     "xp": 60,
+     "minutes": 120
+    },
+    {
+     "name": "Thatch roof",
+     "needs": {
+      "plank": 8,
+      "logs": 4
+     },
+     "xp": 80,
+     "minutes": 120
+    }
+   ]
+  },
+  {
+   "id": "bato_house",
+   "name": "Bahay na Bato",
+   "sizes": [
+    "medium"
+   ],
+   "level": 2,
+   "roof": "#8a3a2a",
+   "look": "walawwa",
+   "places": [
+    "kawayan",
+    "lumot"
+   ],
+   "blurb": "A stone ground floor with a timber upper house above it, wide sliding windows and a tile roof. Cool in summer and calm in the rain. Rest and sleep here, and keep guests properly.",
+   "stages": [
+    {
+     "name": "Stone ground floor",
+     "needs": {
+      "stone": 12,
+      "logs": 4
+     },
+     "xp": 50,
+     "minutes": 120
+    },
+    {
+     "name": "Timber upper floor",
+     "needs": {
+      "logs": 6,
+      "plank": 10
+     },
+     "xp": 80,
+     "minutes": 150
+    },
+    {
+     "name": "Tile roof",
      "needs": {
       "plank": 12,
       "stone": 6,

@@ -323,6 +323,34 @@
     }
    },
    "rumor": "Tonyo says a purple box is buried on the east shore of Kawayan, where the first boat that ever found the gulf was pulled up and left."
+  },
+  {
+   "id": "sb_swamp",
+   "place": "shademere_swamp",
+   "x": 800,
+   "y": 374,
+   "reward": {
+    "gold": 190,
+    "items": {
+     "herbal_tonic": 2,
+     "abaca_rope": 2
+    }
+   },
+   "rumor": "Ramon says a purple box is half sunk on a dry hummock near the western pools, where a guide once rested and never came back for it."
+  },
+  {
+   "id": "sb_lumot",
+   "place": "lumot",
+   "x": 768,
+   "y": 310,
+   "reward": {
+    "gold": 170,
+    "items": {
+     "wooden_mask": 1,
+     "bibingka": 2
+    }
+   },
+   "rumor": "Lando says a purple box is buried at the west end of the hill, under the last tree before the terraces."
   }
  ],
  "weapons": [

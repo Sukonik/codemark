@@ -2372,7 +2372,68 @@
     "map": "shademere",
     "label": "Unfold"
    },
-   "blurb": "A folded chart. The sea lane north, the gulf and Kawayan. Unfold it to open this part of your World Map and see which places are worth finding."
+   "blurb": "A folded chart. The sea lane north, the gulf, Kawayan, the swamp boardwalk and Lumot. Unfold it to open this part of your World Map and see which places are worth finding."
+  },
+  {
+   "id": "bibingka",
+   "name": "Bibingka",
+   "value": 8,
+   "color": "#d8b878",
+   "use": {
+    "heal": 24,
+    "label": "Eat"
+   },
+   "blurb": "A rice cake baked between banana leaves with hot coals on top. Eat it warm, with a little salted egg.",
+   "icon": "pile",
+   "cat": "food"
+  },
+  {
+   "id": "sinigang",
+   "name": "Sinigang",
+   "value": 12,
+   "color": "#c8a050",
+   "use": {
+    "heal": 36,
+    "label": "Eat"
+   },
+   "blurb": "A sour tamarind broth with vegetables and fish. It is bright, it is brisk and it wakes you up from the inside.",
+   "icon": "pile",
+   "cat": "food"
+  },
+  {
+   "id": "kapeng_barako",
+   "name": "Barako coffee",
+   "value": 8,
+   "color": "#3a2418",
+   "use": {
+    "heal": 15,
+    "label": "Drink"
+   },
+   "blurb": "A strong, dark, slightly sour coffee from the hills. It should look like trouble and taste like a hug.",
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "herbal_tonic",
+   "name": "Herbal tonic",
+   "value": 18,
+   "color": "#5a8a4a",
+   "use": {
+    "heal": 45,
+    "label": "Drink"
+   },
+   "blurb": "Leaves, roots and bark steeped in swamp water that has been boiled twice. It tastes like a lawn. It works.",
+   "icon": "mug",
+   "cat": "drink"
+  },
+  {
+   "id": "wooden_mask",
+   "name": "Festival mask",
+   "value": 55,
+   "color": "#a8784a",
+   "blurb": "A carved wooden face, painted for the harvest festival. Every one is a little bit alive.",
+   "icon": "gem",
+   "cat": "treasure"
   }
  ],
  "fishing": {
@@ -6334,6 +6395,33 @@
      "dark"
     ]
    }
+  },
+  "lumen": {
+   "_doc": "Lumen's lines about adapted enemies. He admits he knows little about adaptations, mutations and magical resistances, and guesses for fun. first = the very first adapted enemy; each mutation and element has one guess, said the first time it is seen.",
+   "first": [
+    "That one looks different. Honestly, I know almost nothing about adaptations, mutations or magical resistances. I am a lamp. But I will guess out loud, and you can ignore all of it.",
+    "Oh no, something about that one is off. I have no training in mutations or resistances. I am a very small lamp. Allow me some wild guesses."
+   ],
+   "elements": {
+    "fire": "Fire, I guess? My guess is it dislikes water. Or it likes water and that is the problem. I do not know.",
+    "water": "Water. My guess: lightning bothers it. Also my guess: it is wet. That one I am sure about.",
+    "ice": "Ice. I think fire helps? I am a lamp, so I am biased.",
+    "lightning": "Lightning. My guess is something with rocks or earth grounds it. I got that from a kettle once.",
+    "nature": "Nature. I would guess fire, because things that grow burn. Rude, but plausible.",
+    "earth": "Earth. Water, maybe? Mud is basically earth that gave up. That is my entire theory.",
+    "light": "Light. We are practically cousins. My guess is it hates the dark. So do I, honestly.",
+    "dark": "Dark. I would try light, obviously. Look at me. I am the expert on light."
+   },
+   "mutations": {
+    "armored": "Armored. I guess hitting it with something sharp does less. Maybe magic goes around it? Do not quote me.",
+    "shielded": "Shielded. That glow is a barrier, I think. Spells might pop it faster. Or tickle it. Hard to say.",
+    "evasive": "Evasive. It looks like it will dodge. That is not a guess, that is just watching.",
+    "regenerative": "Regenerative. I think it heals if you give it a rest. So do not give it a rest. That is my best advice.",
+    "fortified": "Fortified. Big, tough and annoyed. I do not know the science.",
+    "summoning": "Summoning. It is probably going to call its friends. That is what I would do.",
+    "reflective": "Reflective. Maybe it bounces things back? I would not throw anything you want to keep."
+   },
+   "absolute": "That one shrugs off plain weapons completely. I have no idea why. Maybe it is the glow. Try an element, any element, and tell me what happens."
   }
  }
 }
