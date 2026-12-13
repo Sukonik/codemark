@@ -4,7 +4,7 @@
    "version": "v0.36.15",
    "name": "The Marksman's Rack",
    "date": "2026-12-13",
-   "commit": "pending",
+   "commit": "b376475",
    "summary": "Every weapon forge now sells ranged pack weapons on a Marksman's Rack: five pieces a day, priced by rarity, so anyone can buy a way to hit Urulok's weak patch. Legendary pieces stay found-only.",
    "highlights": [
     "New Marksman's Rack tab at every weapon forge",
