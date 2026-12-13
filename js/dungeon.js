@@ -196,7 +196,7 @@ function bossAct(sc, sl, def, a, time, ux, uy) {
     case 'rear': sc.float(sl.x, sl.y - sl.h, 'he rears back, the patch is bare! Shoot it!', '#ffd36a'); sc.cameras.main.shake(300, 0.005); break;
     case 'smoke': {   // black smoke fills the arena and hides him for a while
       sc.float(sl.x, sl.y - sl.h, 'black smoke!', '#9aa4ab');
-      const cam = sc.cameras.main, ov = sc.add.rectangle(0, 0, cam.width, cam.height, 0x0c0a09, 0).setOrigin(0).setScrollFactor(0).setDepth(6900);
+      const cam = sc.cameras.main, ov = sc.add.rectangle(0, 0, cam.width / cam.zoom, cam.height / cam.zoom, 0x0c0a09, 1).setOrigin(0).setScrollFactor(0).setDepth(6900).setAlpha(0);   // fill alpha 1, fade with the object alpha (a fill alpha of 0 would never show)
       sc.tweens.add({ targets: ov, alpha: 0.6, duration: 600, yoyo: true, hold: a.hold, onComplete: () => ov.destroy() });
       break;
     }
