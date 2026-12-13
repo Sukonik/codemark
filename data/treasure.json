@@ -309,6 +309,20 @@
     }
    },
    "rumor": "Bayu Arus says the giant scarlet octopus sleeps on a hoard at the north end of the wilds, and does not like to be woken."
+  },
+  {
+   "id": "sb_kawayan",
+   "place": "kawayan",
+   "x": 842,
+   "y": 440,
+   "reward": {
+    "gold": 160,
+    "items": {
+     "abaca_rope": 3,
+     "pina_cloth": 1
+    }
+   },
+   "rumor": "Tonyo says a purple box is buried on the east shore of Kawayan, where the first boat that ever found the gulf was pulled up and left."
   }
  ],
  "weapons": [

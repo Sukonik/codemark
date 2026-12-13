@@ -8026,6 +8026,143 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Shademere: Kawayan (proposed)": [
+      {
+        "name": "Tonyo Dimaculangan",
+        "where": "Kawayan",
+        "who": "Harbor master of Kawayan, age 55, from Kawayan.",
+        "unique": "Lives and works in Kawayan.",
+        "design": {
+          "appearance": "Buzz hair, coat, scroll.",
+          "signature": "scroll",
+          "hook": "From Kawayan."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Liway Sumulong",
+        "where": "Kawayan",
+        "who": "Palengke trader, age 44, from Kawayan.",
+        "unique": "Lives and works in Kawayan.",
+        "design": {
+          "appearance": "Braid hair, apron, basket.",
+          "signature": "basket",
+          "hook": "From Kawayan."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Tala Mangubat",
+        "where": "Kawayan",
+        "who": "Keeper of the Lit Lamp, age 67, from Kawayan.",
+        "unique": "Lives and works in Kawayan.",
+        "design": {
+          "appearance": "Updo hair, robe, lantern.",
+          "signature": "lantern",
+          "hook": "From Kawayan."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Bayani Cruzado",
+        "where": "Kawayan",
+        "who": "Innkeeper, age 50, from Kawayan.",
+        "unique": "Lives and works in Kawayan.",
+        "design": {
+          "appearance": "Short hair, tunic, ladle.",
+          "signature": "ladle",
+          "hook": "From Kawayan."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Nena Bautista",
+        "where": "Kawayan",
+        "who": "Carinderia owner, age 58, from Kawayan.",
+        "unique": "Lives and works in Kawayan.",
+        "design": {
+          "appearance": "Updo hair, apron, ladle.",
+          "signature": "ladle",
+          "hook": "From Kawayan."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Marikit Lumbera",
+        "where": "Kawayan",
+        "who": "Piña weaver, age 41, from Kawayan.",
+        "unique": "Lives and works in Kawayan.",
+        "design": {
+          "appearance": "Braid hair, dress, brush.",
+          "signature": "brush",
+          "hook": "From Kawayan."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Isko Malabanan",
+        "where": "Kawayan",
+        "who": "Keeper of the Init Spring, age 62, from Kawayan.",
+        "unique": "Lives and works in Kawayan.",
+        "design": {
+          "appearance": "Buzz hair, robe, towel.",
+          "signature": "towel",
+          "hook": "From Kawayan."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Hamin Salonga",
+        "where": "Kawayan",
+        "who": "Datu of Kawayan, age 60, from Kawayan.",
+        "unique": "Lives and works in Kawayan.",
+        "design": {
+          "appearance": "Short hair, robe, scroll.",
+          "signature": "scroll",
+          "hook": "From Kawayan."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Luningning Pastor",
+        "where": "Kawayan",
+        "who": "Raker of the White Sand Garden, age 36, from Kawayan.",
+        "unique": "Lives and works in Kawayan.",
+        "design": {
+          "appearance": "Updo hair, robe, rake.",
+          "signature": "rake",
+          "hook": "From Kawayan."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [

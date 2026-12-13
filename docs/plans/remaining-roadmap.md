@@ -23,7 +23,7 @@ v0.28.3 to v0.28.5 (symbols, Sea 2 UI, island mobs), v0.29 to v0.29.4 (Twelve Is
 | 2 | v0.30.1 | **BUILT:** the remaining 14 crest symbols (80 total) | [v0.30.1-crest-symbols.md](v0.30.1-crest-symbols.md) |
 | 3 | v0.31 | **BUILT:** the link to Kingdom 5 (the Tidegate) | [v0.31-kingdom5-link.md](v0.31-kingdom5-link.md) |
 | 3b | v0.32 to v0.35.3 | **BUILT:** Tirtana, Coral Square (diving, reef life, fish pets, factions, Ketak missions), Joko's Yard (boats, marine research), the World Map and its regional charts | [v0.32](v0.32-tirtana.md), [v0.33](v0.33-coral-square.md), [v0.34](v0.34-jokos-yard.md), [v0.35](v0.35-world-map.md) |
-| 4 | later | Kingdom 6 (Philippines inspired), Kingdom 7 (Australia inspired, hidden). Chart space is reserved on the east arm of the L: [v0.35.3-map-plan.md](v0.35.3-map-plan.md) | EG-01 and EG-02 |
+| 4 | in progress | Kingdom 6 Shademere (Philippines inspired; first slice v0.36.2, see [v0.36.2-kingdom-6-shademere.md](v0.36.2-kingdom-6-shademere.md)), Kingdom 7 (Australia inspired, hidden). Chart space is reserved on the east arm of the L: [v0.35.3-map-plan.md](v0.35.3-map-plan.md) | EG-01 and EG-02 |
 | 5 | later | Hullamar and Newmara (Gate Isles, deferred) | |
 | 6 | later | The Living Archive: journals, atlas, bestiary, treasures, heraldry history, properties, house history | [issue 213](https://github.com/Sukonik/codemark/issues/213); stores already exist in the archive DB |
 | 7 | later | OPFS for big media, worker image processing, MarkBook screenshots in the Phone gallery | |

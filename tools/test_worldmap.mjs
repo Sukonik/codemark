@@ -26,7 +26,7 @@ assert.ok(WM.labels().some(l => l.unknown), 'the lands beyond the chart are hint
 assert.ok(WM.exploredPct() > 0 && WM.exploredPct() <= 100);
 S.pos.x = 50 * 32; S.pos.y = -20 * 32; assert.ok(WM.revealAround(50, -20), 'the north (negative y) can be revealed'); // Teahaven side
 // v0.35.1 regional charts: items, shops, and what reading one does
-assert.equal(wm.atlas.length, 7);
+assert.equal(wm.atlas.length, 8);
 for (const a of wm.atlas) { const it = G.item('map_' + a.id); assert.ok(it && it.use.map === a.id && !/—/.test(it.blurb + a.name), a.id); assert.ok(a.price > 0 && a.rect.length === 4); for (const sid of a.sold) assert.ok(D.biz.shops[sid]?.sells.some(x => x.give['map_' + a.id]), a.id + ' sold in ' + sid); }
 assert.ok(S.worldmap.charts.length === 0 && Array.isArray(S.worldmap.charts));
 const f0 = S.worldmap.fog.split('1').length - 1, a1 = WM.readChart('aldermark'); assert.ok(a1 && WM.chartHas('aldermark')); assert.ok(S.worldmap.fog.split('1').length - 1 > f0, 'a chart opens its area');

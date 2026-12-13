@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.36.2",
+   "name": "Kingdom 6: Shademere and Kawayan",
+   "date": "2026-12-12",
+   "commit": "5bb1939",
+   "summary": "Kingdom 6 begins. A sea lane runs north from Tirtana to Shademere, a swamp and lagoon country inspired by the Philippines, and the stilt-and-boardwalk town of Kawayan.",
+   "highlights": [
+    "A sea lane north from Tirtana's new north pier, with a ferry both ways",
+    "Kawayan: nine buildings, a market, a carinderia, an inn, a piña weaving shed, a datu's hall and the Lit Lamp Archive",
+    "The Init Spring, a volcanic hot spring with rest, bath and night rooms",
+    "The White Sand Garden, a raked court of pale sand and black stones",
+    "Nine new people (all DRAFT, proposed) and the quest Oil for the Lit Lamp",
+    "New foods: adobo, pancit, halo-halo, suman, calamansi, plus abaca rope and piña cloth",
+    "A Chart of Shademere sold at the Palengke",
+    "Kingdom 6 appears on the World Map as Shademere",
+    "The rest of the east arm stays open for the next slices"
+   ],
+   "screenshots": [
+    "kawayan-plaza.jpg",
+    "sand-garden-street.jpg",
+    "kawayan-pier-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.36.1",
    "name": "Unique Ranged Variants",
    "date": "2026-12-12",

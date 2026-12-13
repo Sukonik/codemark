@@ -103,6 +103,18 @@
    "blurb": "Warm, green-blue water along Thalassor's first coast. Turtles in the shallows, octopus in the reefs and prahus everywhere."
   },
   {
+   "id": "sz_shademere_gulf",
+   "name": "The Shademere Gulf",
+   "rect": [
+    700,
+    400,
+    919,
+    551
+   ],
+   "level": 3,
+   "blurb": "A warm, green gulf with mangrove shores and a long blue lane south. Turtles, dugongs and the odd octopus in the reeds."
+  },
+  {
    "id": "sz_strait",
    "name": "Yuhold Strait",
    "rect": [

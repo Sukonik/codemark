@@ -9971,6 +9971,224 @@
     "bread"
    ],
    "tags": "original fantasy RPG Coral Square character"
+  },
+  {
+   "id": "tonyo_dimaculangan",
+   "name": "Tonyo Dimaculangan",
+   "x": 784,
+   "y": 436,
+   "cloak": "#2a7a6a",
+   "skin": "#8a5a38",
+   "role": "Harbor master of Kawayan",
+   "where": "Kawayan",
+   "lines": [
+    "Tonyo Dimaculangan, harbor master. Welcome to Shademere. The gulf is calm when it likes you. Today it likes you. I would not push it.",
+    "Boats come in from Tirtana all day. Pearls go south, rice and cloth come north. Nothing exciting, and that is exactly how I like a harbor.",
+    "The swamp is north and the open water is south. Stay on the boardwalk and you will meet nothing worse than a very rude heron."
+   ],
+   "proposed": true,
+   "bio": "Harbor master of Kawayan, from Kawayan. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Shademere character"
+  },
+  {
+   "id": "liway_sumulong",
+   "name": "Liway Sumulong",
+   "x": 792,
+   "y": 436,
+   "cloak": "#c8802a",
+   "skin": "#8a5a38",
+   "role": "Palengke trader",
+   "where": "Kawayan",
+   "lines": [
+    "Liway Sumulong. I run the market. Fish this morning, rope this afternoon and gossip all day. The gossip is free.",
+    "Calamansi on everything. I mean it. The first time you will think I am joking. The second time you will bring your own.",
+    "A fair price is one where nobody leaves the stall happy and nobody leaves the stall angry. I have worked on that for twenty years."
+   ],
+   "proposed": true,
+   "bio": "Palengke trader, from Kawayan. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Shademere character"
+  },
+  {
+   "id": "tala_mangubat",
+   "name": "Tala Mangubat",
+   "x": 803,
+   "y": 436,
+   "cloak": "#4a5a3a",
+   "skin": "#8a5a38",
+   "role": "Keeper of the Lit Lamp",
+   "where": "Kawayan",
+   "lines": [
+    "Tala Mangubat. I keep the lamp and the books. The lamp has not been out since before my grandmother. I do not ask it why.",
+    "The swamp keeps everything, so somebody should keep the swamp's notes. Old maps, old recipes, old arguments. They all end up here, a little damp.",
+    "A traveler named Jon Saphir said he would come this way for the old books. If you see him, tell him the third shelf is dry now. He will know what I mean."
+   ],
+   "proposed": true,
+   "bio": "Keeper of the Lit Lamp, from Kawayan. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Shademere character",
+   "quest": "lit_lamp",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "litLampFed"
+     ],
+     "atQuest": [
+      "lit_lamp",
+      1
+     ],
+     "has": {
+      "coconut": 4,
+      "sea_glass": 1
+     },
+     "take": {
+      "coconut": 4,
+      "sea_glass": 1
+     },
+     "set": [
+      "litLampFed"
+     ],
+     "toast": "The Lit Lamp is fed",
+     "log": "House {house} fed the Lit Lamp in Kawayan",
+     "lines": [
+      "Four coconuts for the oil and a piece of sea glass for the lens. The lamp is not out, but it was getting tired. There. Watch it brighten. That is as close to a thank you as a lamp gets."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bayani_cruzado",
+   "name": "Bayani Cruzado",
+   "x": 809,
+   "y": 437,
+   "cloak": "#8a6a3a",
+   "skin": "#7a4a2e",
+   "role": "Innkeeper",
+   "where": "Kawayan",
+   "lines": [
+    "Bayani Cruzado. A room, a hammock or a bench, all with a view of the gulf. The view costs nothing. It has no choice.",
+    "The ladder creaks. It is not broken. It is announcing you. That is a feature.",
+    "If the night is hot, take the verandah. If the night is wet, take the verandah anyway. The rain sounds like applause."
+   ],
+   "proposed": true,
+   "bio": "Innkeeper, from Kawayan. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Shademere character"
+  },
+  {
+   "id": "nena_bautista",
+   "name": "Nena Bautista",
+   "x": 823,
+   "y": 437,
+   "cloak": "#a8402a",
+   "skin": "#7a4a2e",
+   "role": "Carinderia owner",
+   "where": "Kawayan",
+   "lines": [
+    "Aling Nena. Three pots. Adobo, pancit and whatever Tuesday decided. Point and I will serve it.",
+    "Everyone in Kawayan eats here at least once a day. The ones who say they do not are lying, and I know which ones.",
+    "Vinegar and patience. That is adobo. The rest is a family argument about how much garlic."
+   ],
+   "proposed": true,
+   "bio": "Carinderia owner, from Kawayan. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Shademere character"
+  },
+  {
+   "id": "marikit_lumbera",
+   "name": "Marikit Lumbera",
+   "x": 832,
+   "y": 437,
+   "cloak": "#c8b060",
+   "skin": "#8a5a38",
+   "role": "Piña weaver",
+   "where": "Kawayan",
+   "lines": [
+    "Marikit Lumbera. I weave piña, which is cloth from pineapple leaves. Yes, really. No, it does not smell like fruit.",
+    "It takes a leaf, a week and a great deal of patience to make one sleeve. A shirt takes a month. A wedding dress takes a year and a few arguments.",
+    "The finest thread is so thin that I weave in the humid hours. Dry air snaps it. This is why Shademere is good for something."
+   ],
+   "proposed": true,
+   "bio": "Piña weaver, from Kawayan. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Shademere character"
+  },
+  {
+   "id": "isko_malabanan",
+   "name": "Isko Malabanan",
+   "x": 800,
+   "y": 422,
+   "cloak": "#7a6a5a",
+   "skin": "#7a4a2e",
+   "role": "Keeper of the Init Spring",
+   "where": "Kawayan",
+   "lines": [
+    "Isko Malabanan. The mountain heats the water. I only add the towels and a little advice, which is to get in slowly.",
+    "Init means hot. It is a very honest name. It does not say warm, it does not say pleasant. It says hot.",
+    "Soak for a while and the day gets smaller. I cannot say it fixes anything. It just makes everything a little farther away."
+   ],
+   "proposed": true,
+   "bio": "Keeper of the Init Spring, from Kawayan. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Shademere character"
+  },
+  {
+   "id": "hamin_salonga",
+   "name": "Hamin Salonga",
+   "x": 808,
+   "y": 422,
+   "cloak": "#6a3a2a",
+   "skin": "#8a5a38",
+   "role": "Datu of Kawayan",
+   "where": "Kawayan",
+   "lines": [
+    "Datu Hamin Salonga. A datu is the person everybody complains to, politely, until something gets done. I have been complained to for thirty years.",
+    "Kawayan is small and it argues about food. This is the best kind of town. The big arguments are about the weather, and nobody wins those.",
+    "Shademere has been quiet a long while. Quiet is good. But quiet places keep things, and you should ask the Lit Lamp what it has been keeping."
+   ],
+   "proposed": true,
+   "bio": "Datu of Kawayan, from Kawayan. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Shademere character"
+  },
+  {
+   "id": "luningning_pastor",
+   "name": "Luningning Pastor",
+   "x": 824,
+   "y": 422,
+   "cloak": "#d8d0b8",
+   "skin": "#8a5a38",
+   "role": "Raker of the White Sand Garden",
+   "where": "Kawayan",
+   "lines": [
+    "Luningning Pastor. I rake the sand at dawn. The lines are the sea, the stones are the islands and you are the weather.",
+    "It is not a game and it is not a chore. It is an hour where nothing needs fixing. Come early and sit on the low bench.",
+    "If you walk through the sand, I rake it again. I do not mind. That is the point. Things get walked through. Things get raked."
+   ],
+   "proposed": true,
+   "bio": "Raker of the White Sand Garden, from Kawayan. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Shademere character"
   }
  ]
 }
