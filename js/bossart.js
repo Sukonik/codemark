@@ -52,6 +52,10 @@ function limb(pts, ws, a = -1, b = 1) {                      // a tapering limb 
 function loadFileArt(scene, key, url) {
   const img = new Image(); img.onload = () => { try { if (scene.textures.exists(key)) scene.textures.remove(key); scene.textures.addImage(key, img); } catch (e) { console.warn('boss art swap failed', key, e); } }; img.src = url;
 }
+// v0.36.17: Urulok's battle poses (art/urulok_<pose>.webp), loaded when the fight starts; a missing file just keeps the base art
+export function loadPoseArt(scene, def) {
+  for (const k of Object.keys(def.poses || {})) { const key = 'boss_urulok_' + k; if (!scene.textures.exists(key)) loadFileArt(scene, key, 'art/urulok_' + k + '.webp'); }
+}
 export function makeBossArt(scene, recipe, duels, people) {
   for (const d of Object.values(duels || {})) if (d?.def?.paper) v6Figure(scene, 'boss_' + d.def.art, people?.[d.npc]);
   // The Salt-Knight: a duelist only a little taller than you. Dark salt-crusted plate, a tattered blue sash, one curved blade.

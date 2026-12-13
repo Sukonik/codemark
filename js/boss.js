@@ -92,11 +92,16 @@ export function bossStep(def, st, ctx, now) {
     const k = def.drake;
     if (st.phase === 'chase') {
       chase(70); bite(64, def.damage);
-      if (el >= k.prowlMs / rage) {
-        st.n = (st.n || 0) + 1;
+      st.nextClose ??= now + 2500;   // v0.36.17: stand at his feet and he swipes (claw) or sweeps (tail); both are telegraphed
+      if (k.close && !st.closeUsed && dist < k.close.range && now >= st.nextClose) {   // at most one close attack between main attacks, so the rear window always comes round
+        st.closeUsed = true;
+        const a = (st.closeN = (st.closeN || 0) + 1) % 2 ? 'claw' : 'tail'; st.castMs = k.castMs[a]; st.cur = a; st.nextClose = now + k.close.every / rage; setPhase(st, 'cast', now);
+        out.acts.push({ t: a, ux, uy, ms: st.castMs, ...(k[a] || {}) });
+      } else if (el >= k.prowlMs / rage) {
+        st.closeUsed = false; st.n = (st.n || 0) + 1;
         if (st.n % (k.rearEvery + 1) === 0) { setPhase(st, 'rear', now); out.acts.push({ t: 'rear', ms: k.rearMs }); }
         else {
-          const a = k.attacks[(st.k = (st.k || 0) + 1) % k.attacks.length]; st.castMs = k.castMs[a]; setPhase(st, 'cast', now);
+          const a = k.attacks[(st.k = (st.k || 0) + 1) % k.attacks.length]; st.castMs = k.castMs[a]; st.cur = a; setPhase(st, 'cast', now);
           out.acts.push({ t: a, ux, uy, ms: st.castMs, ...(k[a] || {}) });
         }
       }
