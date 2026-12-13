@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.35.3",
+   "name": "Map Plan for Kingdoms 6 to 8",
+   "date": "2026-12-12",
+   "commit": "c457eae",
+   "summary": "The World Map reserves space for Kingdoms 6 and 7 on the east arm of a U-shaped world, and open water in the middle for what comes after.",
+   "highlights": [
+    "The L grows into a U on the chart",
+    "Kingdom 6 and Kingdom 7 zones on the east arm with a dotted route from Coral Square",
+    "Unnamed open water in the middle, sealed until Kingdom 7 is beaten",
+    "Compass rose and region inset moved into the open water"
+   ],
+   "screenshots": [
+    "map-plan-full.jpg",
+    "map-plan-standard.jpg",
+    "map-plan-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.34",
    "name": "Joko's Yard",
    "date": "2026-12-12",

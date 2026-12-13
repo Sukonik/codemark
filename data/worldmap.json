@@ -312,11 +312,26 @@
    "y": 574
   },
   {
-   "text": "Kingdoms 6 and 7 lie beyond the chart",
+   "text": "Kingdom 6",
    "seat": null,
-   "x": 580,
-   "y": 455,
+   "x": 810,
+   "y": 420,
    "unknown": true
+  },
+  {
+   "text": "Kingdom 7",
+   "seat": null,
+   "x": 810,
+   "y": 150,
+   "unknown": true
+  },
+  {
+   "text": "Uncharted waters",
+   "seat": null,
+   "x": 480,
+   "y": 410,
+   "unknown": true,
+   "sea": true
   }
  ],
  "kingdomNames": {
@@ -471,5 +486,127 @@
    ],
    "blurb": "The spice harbor, the Coral Wilds and Coral Square."
   }
- ]
+ ],
+ "plan": {
+  "_doc": "Space held on the chart for the kingdoms still to be built (v0.35.3). Tile rects in map space (y can be negative). The L grows into a U: the south band turns north up the east side. Kingdom 6 sits above Coral Square and Kingdom 7 above it. The big square between the arms is open water with land for the endgame; it stays unnamed and unreachable until Kingdom 7 is beaten. The builders fill these rects later; nothing here changes the playable map.",
+  "zones": [
+   {
+    "id": "k6",
+    "rect": [
+     700,
+     300,
+     919,
+     540
+    ],
+    "kind": "land"
+   },
+   {
+    "id": "k7",
+    "rect": [
+     700,
+     -40,
+     919,
+     296
+    ],
+    "kind": "land"
+   },
+   {
+    "id": "deep",
+    "rect": [
+     250,
+     -40,
+     690,
+     540
+    ],
+    "kind": "sea"
+   },
+   {
+    "id": "k8",
+    "rect": [
+     340,
+     310,
+     640,
+     500
+    ],
+    "kind": "far"
+   }
+  ],
+  "isles": [
+   [
+    665,
+    200
+   ],
+   [
+    610,
+    270
+   ],
+   [
+    300,
+    330
+   ],
+   [
+    330,
+    470
+   ],
+   [
+    560,
+    500
+   ],
+   [
+    660,
+    380
+   ],
+   [
+    690,
+    470
+   ],
+   [
+    280,
+    200
+   ],
+   [
+    300,
+    90
+   ],
+   [
+    675,
+    40
+   ],
+   [
+    675,
+    130
+   ]
+  ],
+  "route": [
+   [
+    900,
+    590
+   ],
+   [
+    900,
+    540
+   ],
+   [
+    870,
+    420
+   ],
+   [
+    880,
+    300
+   ],
+   [
+    860,
+    150
+   ],
+   [
+    860,
+    -10
+   ]
+  ]
+ },
+ "inset": {
+  "x": 258,
+  "y": -28,
+  "w": 300
+ }
 }
