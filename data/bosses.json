@@ -351,7 +351,8 @@
     "magmaWarnMs": 1000,
     "magmaDmg": 6,
     "magmaLingerMs": 5000,
-    "magmaTickDmg": 2
+    "magmaTickDmg": 2,
+    "haze": true
    },
    "drake": {
     "regenPerSec": 9,
@@ -367,7 +368,8 @@
      "dive",
      "gust",
      "gaze",
-     "smoke"
+     "smoke",
+     "mirage"
     ],
     "castMs": {
      "napalm": 1800,
@@ -376,7 +378,8 @@
      "gaze": 1900,
      "smoke": 1500,
      "claw": 700,
-     "tail": 780
+     "tail": 780,
+     "mirage": 1700
     },
     "napalm": {
      "pools": 6,
@@ -421,6 +424,12 @@
      "warn": 520,
      "dmg": 8,
      "push": 70
+    },
+    "mirage": {
+     "clones": 2,
+     "ms": 9000,
+     "minFromBoss": 150,
+     "minFromPlayer": 90
     }
    },
    "intro": [
@@ -645,7 +654,7 @@
      ]
     }
    },
-   "posesNote": "DRAFT. Pose by phase: roar = rear window, breath = exhale, smoke = stunned/recover/smoke, guard = enraged idle/gaze, magma = napalm, crouch then wing = dive, wing = gust, claw/tail = close attacks, rest = defeated."
+   "posesNote": "DRAFT. Pose by phase: roar = rear window, breath = exhale, smoke = stunned/recover/smoke, guard = enraged idle/gaze, magma = napalm, crouch then wing = dive, wing = gust, claw/tail = close attacks, rest = defeated. Mirage uses the guard pose."
   },
   {
    "id": "kapre",

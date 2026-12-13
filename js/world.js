@@ -1509,7 +1509,7 @@ export class WorldScene extends Phaser.Scene {
     S.pos.y = (t.rect[1] - 3) * T + 16; this.trail.length = 0; toast(r.msg + ' The keeper turns you back.', 'bad big');
   }
   bossBar(time) {                                                         // a simple health bar for the Rot Mother while you are near her
-    const S = G.S, b = this.slimes.find(m => (m.cfg.boss || m.cfg.dboss) && m.hp > 0 && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) < 520);
+    const S = G.S, b = this.slimes.find(m => (m.cfg.boss || m.cfg.dboss) && !m.cfg.dboss?.mirage && m.hp > 0 && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) < 520);
     if (!b) { if (this.bossG) { this.bossG.setVisible(false); this.bossT.setVisible(false); } return; }
     if (!this.bossG) { this.bossG = this.add.graphics().setDepth(9000); this.bossT = this.add.text(0, 0, '', { fontFamily: 'Inter, sans-serif', fontSize: '13px', fontStyle: '700', color: '#f4efe0' }).setDepth(9001).setOrigin(0.5, 0); }
     // drawn in world units at the top of the view, so it stays put and stays sharp at any zoom or pixel ratio

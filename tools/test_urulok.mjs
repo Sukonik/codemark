@@ -18,7 +18,7 @@ assert.ok(!bossHurt(U, newBoss(U, 0), 20, 'melee', 1000).events.length);
 // 3. the AI cycles attacks, then rears back for exactly the window; no ranged hit means he breathes
 st = newBoss(U, 0); let now = 0; const seen = new Set(), ctx = { dist: 120, ux: 1, uy: 0 }; let rear = 0, breath = 0;
 for (let i = 0; i < 6000; i++) { now += 50; for (const a of bossStep(U, st, ctx, now).acts) { seen.add(a.t); if (a.t === 'rear') rear++; if (a.t === 'breath') breath++; } }
-for (const a of ['napalm', 'dive', 'gust', 'gaze', 'smoke', 'rear', 'breath', 'claw', 'tail']) assert.ok(seen.has(a), 'he does ' + a);
+for (const a of ['napalm', 'dive', 'gust', 'gaze', 'smoke', 'rear', 'breath', 'claw', 'tail', 'mirage']) assert.ok(seen.has(a), 'he does ' + a);
 // v0.36.17: the close attacks (claw, tail) only come when you stand at his feet, and never starve the rear window
 { const far = newBoss(U, 0), seenFar = new Set(); let nw = 0; for (let i = 0; i < 4000; i++) { nw += 50; for (const a of bossStep(U, far, { dist: 400, ux: 1, uy: 0 }, nw).acts) seenFar.add(a.t); } assert.ok(!seenFar.has('claw') && !seenFar.has('tail') && seenFar.has('rear'), 'far away: no close attacks');
   assert.ok(U.drake.claw.dmg > 0 && U.drake.tail.radius > U.drake.close.range && U.drake.castMs.claw && U.drake.castMs.tail, 'close attack data');
@@ -48,4 +48,7 @@ for (const id of ['hollow_balete', 'wrong_way_trail']) { const dd = W.dungeons.f
   assert.equal(q('cast', { cur: 'napalm' }), 'magma'); assert.equal(q('cast', { cur: 'gust' }), 'wing'); assert.equal(q('cast', { cur: 'smoke' }), 'smoke'); assert.equal(q('cast', { cur: 'claw' }), 'claw'); assert.equal(q('cast', { cur: 'tail' }), 'tail');
   assert.equal(q('cast', { cur: 'dive' }), 'crouch'); assert.equal(poseKey(U, { phaseAt: 0, cur: 'dive' }, 900, 'cast'), 'wing', 'dive: crouch, then airborne');
   assert.equal(poseData(U, 'base').size[0], 547); assert.deepEqual(poseData(U, 'roar').mouth, U.poses.roar.mouth); assert.ok(poseData(U, 'wing').wings.length === 2); }
+// v0.36.18: the heat mirage
+{ const M = U.drake.mirage; assert.ok(M && M.clones === 2 && M.ms >= 5000 && U.drake.castMs.mirage > 0 && U.drake.attacks.includes('mirage'), 'mirage data');
+  const { poseKey: pk } = await import('../js/urulokfx.js'); assert.equal(pk(U, { phaseAt: 0, cur: 'mirage' }, 100, 'cast'), 'guard'); }
 console.log('Urulok tests passed.');
