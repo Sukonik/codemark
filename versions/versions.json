@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.34.1",
+   "name": "Ship Fittings",
+   "date": "2026-12-12",
+   "commit": "pending",
+   "summary": "Joko's Yard sells four ship fittings that add speed and hit-soak to every boat you sail.",
+   "highlights": [
+    "Four fittings: ironwood keel, sea-silk sail, coral plating, outrigger float",
+    "Fittings apply to whichever boat you sail",
+    "Bought once with gold and materials",
+    "Old saves get an empty fittings list"
+   ],
+   "screenshots": [
+    "ship-fittings.jpg",
+    "ship-fittings-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.33.6",
    "name": "Reef Kitchen",
    "date": "2026-12-12",

@@ -21,9 +21,15 @@ BOATS = [
   "perk": {"text": "Tough and well stocked. Sea monsters find it harder to rattle.", "evade": 0.08, "loot": 1.15}, "art": {"hull": "#2a5a7a", "trim": "#e8d098", "shape": "sail", "flag": {"bg": "#1a3a5a", "fg": "#e8d098"}}},
 ]
 for b in BOATS: upsert(bj["boats"], b)
+FITS = [  # v0.34.1 ship fittings, bought at Joko's Yard
+ {"id": "ironwood_keel", "name": "Ironwood keel", "blurb": "A straight, heavy keel that makes the boat hold its line.", "speed": 0.04, "price": 600, "needs": {"plank": 6}},
+ {"id": "silk_sail", "name": "Sea-silk sail", "blurb": "Woven sea silk that catches the lightest breeze.", "speed": 0.08, "price": 500, "needs": {"sea_silk": 4}},
+ {"id": "coral_plating", "name": "Coral plating", "blurb": "Living coral grafted along the hull. Teeth slide off it.", "reduce": 0.08, "price": 700, "needs": {"coral_shard": 6}},
+ {"id": "outrigger_float", "name": "Outrigger float", "blurb": "A pegged float on a bamboo arm. Steadier in a swell and a touch quicker.", "speed": 0.03, "reduce": 0.05, "price": 900, "needs": {"logs": 10}}]
+bj["fittings"] = FITS
 save("data/boats.json", bj)
 bz = load("data/businesses.json")
-bz["shops"][SHOP] = {"keeper": "Joko Prasetyo (DRAFT)", "proposed": True, "greeting": "Come in out of the sun. Every boat here is pegged, not nailed. Tell me what you need to cross, and what you need to dive from.", "buys": [], "sells": [], "boatyard": True}
+bz["shops"][SHOP] = {"keeper": "Joko Prasetyo (DRAFT)", "proposed": True, "greeting": "Come in out of the sun. Every boat here is pegged, not nailed. Tell me what you need to cross, and what you need to dive from.", "buys": [], "sells": [], "boatyard": True, "fittings": True}
 save("data/businesses.json", bz)
 ij = load("data/items.json")
 for iid, name, col, bl in [("dive_fins", "Joko's swim fins", "#3a8a9a", "Teak-and-rubber fins fitted to your feet by a boatwright who says fins are just small boats."),

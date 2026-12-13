@@ -139,7 +139,7 @@ function defaults() {
     secrets: { found: {} },
     isleNotes: [],   // v0.29.2: ids of the Diver's Logbook pages you have read
     bards: { instrument: null, songs: [], buff: null, cool: {}, played: 0, best: {} },
-    boat: { owned: ['rowboat'], using: null, pick: null, at: null },
+    boat: { owned: ['rowboat'], using: null, pick: null, at: null, fits: [] },   // v0.34.1: fits are ship fittings bought at Joko's Yard
     sea: { krakenSeen: 0, mermaidTalks: 0 },
     music: { on: true, track: 'hearth', auto: true, volume: 1 },
     tips: {},
@@ -2373,7 +2373,31 @@ export function boatsFor(shopId) {
 }
 export const bestBoat = () => S.boat.owned.map(boatDef).filter(Boolean).sort((a, b) => b.speed - a.speed)[0];
 export function chooseBoat(id) { if (S.boat.owned.includes(id)) { S.boat.pick = id; emit('inv'); autosave(); } }
-export const activeBoat = () => boatDef(S.boat.using || S.boat.pick || D.boats?.default) || boatDefs()[0];
+// v0.34.1 Ship fittings (data/boats.json "fittings"): bought once at Joko's Yard, they add speed and hit-soak to whichever boat you sail. The merged boat is cached per boat and fit set.
+export const fittingDefs = () => D.boats?.fittings || [];
+export const fitOwned = id => !!S.boat.fits?.includes(id);
+export const fitBonus = () => fittingDefs().filter(f => fitOwned(f.id)).reduce((a, f) => ({ speed: a.speed + (f.speed || 0), reduce: a.reduce + (f.reduce || 0) }), { speed: 0, reduce: 0 });
+export function fitWhy(id) {
+  const f = fittingDefs().find(x => x.id === id); if (!f) return 'Not for sale';
+  if (fitOwned(id)) return 'Fitted';
+  for (const [k, n] of Object.entries(f.needs || {})) if ((S.inv[k] || 0) < n) return `Needs ${n} ${item(k)?.name || k} (you have ${S.inv[k] || 0})`;
+  if (f.price && S.gold < f.price) return `Costs ${f.price} gold (you have ${S.gold})`;
+  return '';
+}
+export function buyFitting(id) {
+  if (fitWhy(id)) return false; const f = fittingDefs().find(x => x.id === id);
+  for (const [k, n] of Object.entries(f.needs || {})) take(k, n);
+  if (f.price) spend(f.price);
+  (S.boat.fits ||= []).push(id); logEvent(`Fitted ${f.name} to your boats`); emit('inv'); autosave(); return true;
+}
+let fitCache = null;
+export const activeBoat = () => {
+  const b = boatDef(S.boat.using || S.boat.pick || D.boats?.default) || boatDefs()[0], fb = fitBonus();
+  if (!fb.speed && !fb.reduce) return b;
+  const key = b.id + '|' + (S.boat.fits || []).join(',');
+  if (!fitCache || fitCache.key !== key) fitCache = { key, boat: { ...b, speed: +(b.speed * (1 + fb.speed)).toFixed(3), reduce: Math.min(0.6, (b.reduce || 0) + fb.reduce) } };
+  return fitCache.boat;
+};
 export const nearDock = (px, py, pad = 1.2) => (D.world.docks || []).find(d => { const [x0, y0, x1, y1] = d.rect, tx = px / 32, ty = py / 32; return tx >= x0 - pad && tx <= x1 + 1 + pad && ty >= y0 - pad && ty <= y1 + 1 + pad; });
 export function learnMermaidSong() {
   if (S.magic.known.includes('white.hush')) return false;
