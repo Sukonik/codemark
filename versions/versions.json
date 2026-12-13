@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.34.2",
+   "name": "Deep Dives",
+   "date": "2026-12-12",
+   "commit": "pending",
+   "summary": "Six glowing dive spots in the Coral Wilds give one search a day, and the deeper ones need the diving upgrades from Joko Prasetyo.",
+   "highlights": [
+    "Six dive spots in the Coral Wilds: shallow, mid and deep",
+    "One search per spot per day",
+    "Mid spots need 1 diving upgrade, deep spots need all 3",
+    "Three new treasures: sunken coin, vent opal, abyss pearl",
+    "Old saves get an empty search log"
+   ],
+   "screenshots": [
+    "deep-dive-spot.jpg",
+    "deep-dive-search.jpg",
+    "deep-dive-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.34.1",
    "name": "Ship Fittings",
    "date": "2026-12-12",
