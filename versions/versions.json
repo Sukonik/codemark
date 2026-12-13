@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.36.9",
+   "name": "Urulok, the Great Fire Drake",
+   "date": "2026-12-13",
+   "commit": "2ff43e6",
+   "summary": "Kingdom 6 gets its key boss: Urulok, the Great Fire Drake, in Urulok's Hoard east of Lumot. His scales deflect every shot, he regenerates faster than you can hurt him, and only a stun stops it. Jon Saphir's gift and team-up offer now come after Urulok falls.",
+   "highlights": [
+    "Urulok's Hoard: a scorched rock-door east of Lumot",
+    "Scales deflect everything, ranged hits ricochet, and he regenerates; only a stun stops the regen",
+    "The 1.5 second rear-back window is the only opening for a precise ranged or magic hit",
+    "Napalm lanes, dive-bombs, wing gusts, the Dragon-Spell gaze and black smoke",
+    "Urulok's Heartscale drops once; Jon's gift and yes, no or maybe offer follow the fight",
+    "Old saves load as they are"
+   ],
+   "screenshots": [
+    "lair-door-desktop.jpg",
+    "urulok-desktop.jpg",
+    "urulok-attack-desktop.jpg",
+    "urulok-stunned-desktop.jpg",
+    "jon-after-urulok-desktop.jpg",
+    "urulok-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.36.8",
    "name": "The Moon-Drinker's Hollow",
    "date": "2026-12-13",

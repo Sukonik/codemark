@@ -18,7 +18,7 @@ upsert(gj["gear"], {"id": "moonwake_pearl", "name": "Moonwake Pearl", "slot": "n
 save("data/gear.json", gj)
 bs = load("data/bosses.json")
 upsert(bs["bosses"], {"id": "bakunawa", "name": "The Bakunawa", "dungeon": "moon_hollow", "since": "v0.36.8", "flag": "bakunawaSlain", "hp": 640, "damage": 9, "speed": 50, "xp": 1500, "hitMs": 1700, "meleeMult": 0.06,
-  "mechanic": "breath", "art": "bakunawa", "size": [150, 112], "jonAfter": True,
+  "mechanic": "breath", "art": "bakunawa", "size": [150, 112],
   "breath": {"prowlMs": 5000, "inhaleMs": 2800, "stunMs": 6200, "exposedMult": 1.8, "exhaleMs": 1300, "recoverMs": 1500, "coneRange": 200, "coneDmg": 9, "bodyMult": 0.06},
   "intro": [["", "The water in the hollow goes still and silver. Something very long uncoils from the roots, with a crescent of pale light caught in its open jaws. It is eating the moon again, a little at a time."], ["", "Its scales shrug off blows. Wait for it to inhale, then shoot or throw into its jaws."]],
   "defeat": [["", "The Bakunawa lets go of the moon. The crescent drifts up through the roots, bright and a little dented, and the great serpent sinks into the black water without a sound."]],
@@ -27,7 +27,7 @@ save("data/bosses.json", bs)
 # Jon's signature weapon (follower use only)
 wj = load("data/weapons.json")
 upsert(wj["weapons"], {"id": "jon_glyph_wand", "name": "Cyan Glyph Wand", "family": "wand", "tier": "super", "color": "#5fe6f2", "unique": True,
-  "source": {"kind": "follower", "hint": "Carried by Jon Saphir, who joins you after the Bakunawa falls, if you say yes"}, "blurb": "A slim wand with a glass case of cyan glyphs on the grip, so he can pretend it is only a wand. Jon says it is mostly a paperweight with ambitions. DRAFT."})
+  "source": {"kind": "follower", "hint": "Carried by Jon Saphir, who joins you after Urulok falls, if you say yes"}, "blurb": "A slim wand with a glass case of cyan glyphs on the grip, so he can pretend it is only a wand. Jon says it is mostly a paperweight with ambitions. DRAFT."})
 save("data/weapons.json", wj)
 # Jon as a person and follower (his v6 recipe from data/jon.json; he waits in Kawayan once he has said yes)
 jj = load("data/jon.json"); sj = load("data/sprites.json")
@@ -35,7 +35,7 @@ sj["people"]["jon_saphir"] = {**jj["recipe"], "name": "Jon Saphir", "variant": "
 save("data/sprites.json", sj)
 nj = load("data/npcs.json")
 upsert(nj["npcs"], {"id": "jon_saphir", "name": "Jon Saphir", "x": 818, "y": 436, "cloak": jj["recipe"]["primary"], "skin": jj["recipe"]["skin"], "needsFlag": "jonK6Yes", "proposed": True, "where": "Kawayan",
-  "role": "Wandering duelist (DRAFT)", "bio": "The traveler from the Voltgard stories, in blue armor and a midnight coat. Joins you in Kingdom 6 if you say yes after the Bakunawa. Existing character (data/jon.json), DRAFT lines here.", "likes": ["bread"], "tags": "original fantasy RPG Jon Saphir follower",
+  "role": "Wandering duelist (DRAFT)", "bio": "The traveler from the Voltgard stories, in blue armor and a midnight coat. Joins you in Kingdom 6 if you say yes after Urulok falls. Existing character (data/jon.json), DRAFT lines here.", "likes": ["bread"], "tags": "original fantasy RPG Jon Saphir follower",
   "lines": ["Tab three says hello. Tab one says it was never here. I am going to stand over here and think about whether the Palengke sells decent pastry.", "I am not hiding. I am just a person who happens to be shaped like a legend. It is very tiring.", "Whenever you are ready, press F. Or do not. I am enjoying the view."]})
 save("data/npcs.json", nj)
 fj = load("data/followers.json")
@@ -49,7 +49,7 @@ upsert(fj["followers"], {"id": "jon_saphir", "role": "combat", "roleLabel": "Wan
 save("data/followers.json", fj)
 # the encounter (data/jon.json k6)
 jj["k6"] = {"name": "Jon Saphir",
- "praise": [["Hold on. Do not stand up yet, you will tip over. That was a very large animal."], ["Jon Saphir, in case the voice did not give it away. I was coming down the boardwalk for the old books, and then the whole hollow went silver. I have been watching from the roots."], ["That was the Bakunawa. The old stories say it eats the moon and the moon always comes back a little smaller. You fixed a few centuries of that in about five minutes. I am genuinely impressed. Tab two is weeping."]],
+ "praise": [["Hold on. Do not stand up yet, you will tip over. That was a very large animal."], ["Jon Saphir, in case the voice did not give it away. I came up the hill road for the old books, and then the whole mountain went red. I have been watching from behind a rock. A very small rock."], ["That was Urulok. The Great Fire Drake. Nobody has ever felled him, he mends faster than you can hurt him, and you did it by shooting one bare patch in a window about the length of a sneeze. I am genuinely impressed. Tab two is weeping."]],
  "gift": ["Allow me. A great beast of Shademere does not fall without a prize. This was in my bag for exactly this sort of moment. I have no idea what it does yet. Take it."],
  "giftNone": ["I was going to give you a weapon, but you already own every one I was carrying. That is embarrassing for both of us. Here, take some coin. It is the same idea, but quieter."],
  "giftGold": 800,

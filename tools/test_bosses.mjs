@@ -17,10 +17,10 @@ assert.ok(verGE('v0.14.2', 'v0.14.1') && verGE('v0.14.1', 'v0.14.1') && !verGE('
 
 // ---- data ----
 const B = D.bosses.bosses, world = D.world, rows = world.rows;
-assert.deepEqual(B.map(b => b.id), ['salt_knight', 'rock_giant', 'ash_golem', 'geode_colossus', 'bakunawa']);
+assert.deepEqual(B.map(b => b.id), ['salt_knight', 'rock_giant', 'ash_golem', 'geode_colossus', 'bakunawa', 'urulok']);
 for (const b of B) {
   const d = world.dungeons.find(x => x.id === b.dungeon); assert.ok(d, b.id + ' dungeon');
-  assert.ok(b.hp >= 300 && b.meleeMult <= 0.4 && b.meleeMult > 0, b.id + ' tough, melee weak');
+  assert.ok(b.hp >= 300 && b.meleeMult <= 0.4 && (b.meleeMult > 0 || b.mechanic === 'drake'), b.id + ' tough, melee weak');
   for (const dr of b.drops || []) { if (dr.gear) assert.ok(G.gearDef(dr.gear)?.unique, dr.gear); if (dr.weapon) assert.ok(G.weaponDef(dr.weapon)?.unique, dr.weapon); }
 }
 assert.ok(G.gearDef('brine_cloak').slot === 'cape' && G.gearDef('earthshaker_gauntlets').slot === 'hands' && G.gearDef('cinder_heart_lantern').slot === 'ward');
@@ -43,7 +43,7 @@ function reach(from, to, blocked = () => false) {
 }
 const spawn = world.spawn;
 for (const d of world.dungeons) {
-  assert.ok(reach(d.id === 'moon_hollow' ? [815, 430] : spawn, [d.entrance[0], d.entrance[1] + 1]), d.id + ' door is reachable from the start (the Hollow: from Kawayan, across the sea)');
+  assert.ok(reach(['moon_hollow', 'urulok_hoard'].includes(d.id) ? [815, 430] : spawn, [d.entrance[0], d.entrance[1] + 1]), d.id + ' door is reachable from the start (the Hollow: from Kawayan, across the sea)');
   assert.ok(reach(d.enter, [d.bossAt[0], d.bossAt[1]]) && reach(d.enter, d.arenaDoor), d.id + ' arena is reachable from inside');
   assert.ok(!solid(d.enter[0], d.enter[1]) && !solid(d.bossAt[0], d.bossAt[1]));
   assert.equal(G.dungeonAtTile ? (G.setState(G.newState('T', 'H', crest)), G.dungeonAtTile(d.enter[0], d.enter[1])) : d.id, d.id);

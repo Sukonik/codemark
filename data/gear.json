@@ -1086,6 +1086,24 @@
     "hint": "The Bakunawa, in the Moon-Drinker's Hollow"
    },
    "blurb": "A pearl the size of a thumb that the Bakunawa swallowed with the moon and kept. It glows a little brighter at night. DRAFT."
+  },
+  {
+   "id": "urulok_heartscale",
+   "name": "Urulok's Heartscale",
+   "slot": "ward",
+   "tier": "super",
+   "color": "#ff8a2a",
+   "defense": 9,
+   "stat": {
+    "maxHp": 40,
+    "fireResist": 20
+   },
+   "unique": true,
+   "source": {
+    "kind": "boss",
+    "hint": "Urulok, the Great Fire Drake, in Urulok's Hoard east of Lumot"
+   },
+   "blurb": "One gold-edged scale from the bare patch over a drake's heart. It is still warm. DRAFT."
   }
  ],
  "slots": [

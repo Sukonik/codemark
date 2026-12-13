@@ -2,6 +2,7 @@
 // A boss is data in data/bosses.json. Ordinary melee barely hurts it; each boss has a weak point you have to open first.
 //   duel   (Salt-Knight): guards against blows, then drops his guard after a dash or a wave. Strike while he is open.
 //   eye    (Rock-Giant):  melee bounces off the legs; a ranged or magic hit on the crystal eye drops it to a knee for a short window.
+//   drake  (Urulok, v0.36.9): scales deflect everything and he regenerates; only a precise ranged or magic hit in the short rear-back window stuns him, and a stun is the only thing that stops the regen.
 //   breath (Ash-Golem):   body hits do almost nothing; shoot or throw into its open jaws while it inhales to stun it and show the core.
 const num = v => v.replace(/^v/, '').split('.').map(Number);
 export function verGE(a, b) {                      // is version a at least version b? ('v0.14.2' vs 'v0.14.1')
@@ -36,8 +37,13 @@ export function bossHurt(def, st, dmg, src, now) {
     if (now < st.stunUntil) m = b.exposedMult;
     else if (st.phase === 'inhale' && ranged) { st.stunUntil = now + b.stunMs; setPhase(st, 'stunned', now); events.push({ t: 'stunned', ms: b.stunMs }); m = 1; }
     else m = b.bodyMult;
+  } else if (def.mechanic === 'drake') {
+    const k = def.drake;
+    if (now < st.stunUntil) m = k.exposedMult;
+    else if (st.phase === 'rear' && ranged) { st.stunUntil = now + k.stunMs; setPhase(st, 'stunned', now); events.push({ t: 'stunned', ms: k.stunMs }); m = 1; }
+    else { m = 0; if (ranged && now >= (st.ricoAt || 0)) { st.ricoAt = now + k.ricochetCdMs; events.push({ t: 'ricochet', dmg: k.ricochetDmg }); } }
   } else m = 1;
-  return { dmg: Math.max(1, Math.round(dmg * m)), events };
+  return { dmg: m === 0 ? 0 : Math.max(1, Math.round(dmg * m)), events };
 }
 
 // One step of the boss's brain. ctx = { dist, ux, uy } (distance to you and the unit vector toward you). Returns { vx, vy, mult, acts: [...] }.
@@ -81,6 +87,29 @@ export function bossStep(def, st, ctx, now) {
       if (el >= e.slamWarn) { out.acts.push({ t: 'slam', radius: e.slamRadius, dmg: e.slamDmg, knock: e.slamKnock }); st.nextSlam = now + e.slamEvery / rage; setPhase(st, 'chase', now); }
     } else if (st.phase === 'knee') {
       if (now >= st.kneelUntil) { st.nextSlam = now + 1500; setPhase(st, 'chase', now); out.acts.push({ t: 'rise' }); }
+    }
+  } else if (def.mechanic === 'drake') {
+    const k = def.drake;
+    if (st.phase === 'chase') {
+      chase(70); bite(64, def.damage);
+      if (el >= k.prowlMs / rage) {
+        st.n = (st.n || 0) + 1;
+        if (st.n % (k.rearEvery + 1) === 0) { setPhase(st, 'rear', now); out.acts.push({ t: 'rear', ms: k.rearMs }); }
+        else {
+          const a = k.attacks[(st.k = (st.k || 0) + 1) % k.attacks.length]; st.castMs = k.castMs[a]; setPhase(st, 'cast', now);
+          out.acts.push({ t: a, ux, uy, ms: st.castMs, ...(k[a] || {}) });
+        }
+      }
+    } else if (st.phase === 'cast') {
+      if (el >= st.castMs) setPhase(st, 'chase', now);
+    } else if (st.phase === 'rear') {
+      if (el >= k.rearMs) { setPhase(st, 'exhale', now); out.acts.push({ t: 'breath', range: k.breath.range, dmg: k.breath.dmg, ux, uy }); }   // nobody hit the patch: he breathes instead
+    } else if (st.phase === 'exhale') {
+      if (el >= 1300) setPhase(st, 'recover', now);
+    } else if (st.phase === 'stunned') {
+      if (now >= st.stunUntil) { setPhase(st, 'recover', now); out.acts.push({ t: 'recover' }); }
+    } else if (st.phase === 'recover') {
+      if (el >= 1400) setPhase(st, 'chase', now);
     }
   } else if (def.mechanic === 'breath') {
     const b = def.breath;
