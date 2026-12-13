@@ -4,7 +4,7 @@
    "version": "v0.36.5",
    "name": "Bestiary and Unique Mutations",
    "date": "2026-12-12",
-   "commit": "pending",
+   "commit": "19c673a",
    "summary": "A new Adaptations page in the Bestiary records what you have met, with Lumen guessing about the rest, and five unique mutations that are rare on ordinary foes and common on the toughest creatures.",
    "highlights": [
     "Bestiary > Adaptations: eight element cards, seven mutation cards, unique mutations and Absolute Physical Resistance",
