@@ -5059,6 +5059,224 @@
      }
     }
    ]
+  },
+  "tp_inn": {
+   "keeper": "Ate Merced Valdez",
+   "proposed": true,
+   "greeting": "Beds, blankets, breakfast. Take your shoes off, the floor is the nicest part.",
+   "buys": [
+    "adobo",
+    "sinigang",
+    "bibingka",
+    "rice",
+    "hibiscus_tea",
+    "ube_cake"
+   ],
+   "sells": [
+    {
+     "id": "buy_bibingka3",
+     "name": "Bibingka",
+     "price": 10,
+     "give": {
+      "bibingka": 1
+     }
+    },
+    {
+     "id": "buy_hibiscus",
+     "name": "Hibiscus tea",
+     "price": 11,
+     "give": {
+      "hibiscus_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cushion by the window",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A bed with a ribbon on it",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "tp_teahouse": {
+   "keeper": "Tito Manalo",
+   "proposed": true,
+   "greeting": "Sit at the long table. Anywhere but the end. Nobody sits at the end alone.",
+   "buys": [
+    "green_tea",
+    "black_tea",
+    "honey_tea",
+    "lotus_tea",
+    "tea_mochi",
+    "hibiscus_tea",
+    "ube_cake"
+   ],
+   "sells": [
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 9,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_hibiscus2",
+     "name": "Hibiscus tea",
+     "price": 11,
+     "give": {
+      "hibiscus_tea": 1
+     }
+    },
+    {
+     "id": "buy_ube",
+     "name": "Ube cake",
+     "price": 18,
+     "give": {
+      "ube_cake": 1
+     }
+    },
+    {
+     "id": "buy_mochi",
+     "name": "Tea mochi",
+     "price": 12,
+     "give": {
+      "tea_mochi": 1
+     }
+    }
+   ]
+  },
+  "tp_loft": {
+   "keeper": "Pining Ocampo",
+   "proposed": true,
+   "greeting": "Touch nothing with jam on your hands. Everything else is fair game.",
+   "buys": [
+    "pina_cloth",
+    "silk_bolt",
+    "batik_cloth",
+    "wool",
+    "abaca_rope"
+   ],
+   "sells": [
+    {
+     "id": "buy_pina2",
+     "name": "Piña cloth",
+     "price": 74,
+     "give": {
+      "pina_cloth": 1
+     }
+    },
+    {
+     "id": "buy_wool2",
+     "name": "Wool",
+     "price": 16,
+     "give": {
+      "wool": 1
+     }
+    }
+   ]
+  },
+  "tp_spring": {
+   "keeper": "Kuya Boyet Salazar",
+   "proposed": true,
+   "greeting": "Rinse first, then in you go. The towels are on the left. The grudges stay on the right.",
+   "buys": [
+    "green_tea",
+    "calamansi"
+   ],
+   "sells": [
+    {
+     "id": "ts_green",
+     "name": "Green tea",
+     "price": 9,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "ts_cal",
+     "name": "Calamansi",
+     "price": 6,
+     "give": {
+      "calamansi": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A bench in the steam",
+     "kind": "rest",
+     "fee": 2,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "bath",
+     "name": "The teapot basin",
+     "kind": "bath",
+     "fee": 6,
+     "blurb": "A long soak in the copper teapot. Restores your mana."
+    },
+    {
+     "id": "night",
+     "name": "A mat by the warm stones",
+     "kind": "night",
+     "fee": 9,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "tp_market": {
+   "keeper": "Mareng Tess Gatchalian",
+   "proposed": true,
+   "greeting": "A box for the road? Everyone needs a box for the road. It says you are expected somewhere.",
+   "buys": [
+    "tea_set",
+    "honey_tea",
+    "green_tea",
+    "black_tea",
+    "rice",
+    "bibingka",
+    "suman",
+    "ube_cake"
+   ],
+   "sells": [
+    {
+     "id": "buy_merienda",
+     "name": "Merienda box",
+     "price": 40,
+     "give": {
+      "merienda_box": 1
+     }
+    },
+    {
+     "id": "buy_black_tea",
+     "name": "Black tea",
+     "price": 10,
+     "give": {
+      "black_tea": 1
+     }
+    },
+    {
+     "id": "buy_suman3",
+     "name": "Suman",
+     "price": 8,
+     "give": {
+      "suman": 1
+     }
+    }
+   ]
   }
  },
  "investments": [

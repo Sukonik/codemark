@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.36.6 The Tea Party Guild** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.36.6/) · [guide](#the-tea-party-guild-v0366)) 2026-12-12. v0.36.6: the Tea Party Guild at Merienda Green, seven adventurers who join only after a fair duel.
+
 **v0.36.5 Bestiary and Unique Mutations** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.36.5/) · [guide](#bestiary-and-unique-mutations-v0365)) 2026-12-12. v0.36.5: a Bestiary page for Adaptations, and five unique mutations for the toughest creatures.
 
 **v0.36.4 Kingdom 6: The Swamp and Lumot** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.36.4/) · [guide](#kingdom-6-the-swamp-and-lumot-v0364)) 2026-12-12. v0.36.4: Kingdom 6 grows north. Cross the swamp boardwalk to Lumot, the hill town. Lumen guesses about adapted enemies.
@@ -428,7 +430,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.36.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.36.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.36.6** The Tea Party Guild | 2026-12-12 | The Tea Party Guild at Merienda Green (Kingdom 6 outer border): seven duel-recruited followers | [Play](https://sukonik.github.io/codemark/versions/v0.36.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.6/m/) | [source](https://github.com/Sukonik/codemark/commit/685e449) |
 | **v0.36.5** Bestiary and Unique Mutations | 2026-12-12 | Bestiary page for Adaptations and five unique mutations (Vampiric, Enraged, Thorned, Splitting, Stalwart) | [Play](https://sukonik.github.io/codemark/versions/v0.36.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.5/m/) | [source](https://github.com/Sukonik/codemark/commit/19c673a) |
 | **v0.36.4** Kingdom 6: The Swamp and Lumot | 2026-12-12 | Kingdom 6: the Shademere swamp and Lumot (second slice), housing, Lumen guesses | [Play](https://sukonik.github.io/codemark/versions/v0.36.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.4/m/) | [source](https://github.com/Sukonik/codemark/commit/969d760) |
 | **v0.36.3** Adaptations | 2026-12-12 | Adaptations: 30% of enemies mutate, eight elements and a weakness chart, absolute physical resistance | [Play](https://sukonik.github.io/codemark/versions/v0.36.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.3/m/) | [source](https://github.com/Sukonik/codemark/commit/0ac0055) |
@@ -1216,6 +1219,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## The Tea Party Guild (v0.36.6)
+
+The Tea Party Guild: Merienda Green and the seven duels.
 
 ## Bestiary and Unique Mutations (v0.36.5)
 
@@ -2210,7 +2217,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.36.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.36.6). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

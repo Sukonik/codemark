@@ -2200,6 +2200,22 @@ export class WorldScene extends Phaser.Scene {
       const t = foes(230).filter(m => m.cfg.maxHit || m.cfg.thorns || (m.cfg.aggro || 0) <= 48); if (!t.length) return;
       n.powerAt = time + p.everyMs; ring(n.s.x, n.s.y, 0xc8a070);
       for (const m of t) { m.exposedUntil = time + p.breakMs; this.float(m.x, m.y - 44, m.cfg.maxHit || m.cfg.thorns ? 'cracked' : '!', '#e8c890'); }
+    } else if (p.kind === 'bulwark') {                                   // v0.36.6 Nao, Hold the Door: a slam that roots every foe close to you
+      const t = foes(p.radius || 130); if (!t.length) return;
+      n.powerAt = time + p.everyMs; ring(n.s.x, n.s.y, 0xe0c070); this.cameras.main.shake(120, 0.004); this.float(n.s.x, n.s.y - 50, 'Hold the Door', '#ffe0a0');
+      for (const m of t) { m.stunUntil = time + p.stunMs; m.s.setTint(0xe0c070); }
+    } else if (p.kind === 'tea') {                                         // v0.36.6 Will, Gentleman's Rule: a quick cup between fights
+      if (S.hp >= S.maxHp * 0.6 && !(S.status?.poison > 0)) return;
+      n.powerAt = time + p.everyMs; G.curePoison(); S.hp = Math.min(S.maxHp, S.hp + p.amount); ring(S.pos.x, S.pos.y, 0xd8c070); this.float(S.pos.x, S.pos.y - 52, 'A cup, if you please', '#f0e0a0'); refreshHud();
+    } else if (p.kind === 'flourish') {                                    // v0.36.6 Kana, Daybreak: a crescent through up to three foes
+      const t = foes(p.radius || 160).sort((a, b) => Math.hypot(a.x - S.pos.x, a.y - S.pos.y) - Math.hypot(b.x - S.pos.x, b.y - S.pos.y)).slice(0, p.count || 3); if (!t.length) return;
+      n.powerAt = time + p.everyMs; this.float(n.s.x, n.s.y - 50, 'Daybreak', '#ffd890');
+      for (const m of t) { m.by = null; ring(m.x, m.y, 0xffd890); this.hurtSlime(m, p.amount); }
+    } else if (p.kind === 'encore') {                                      // v0.36.6 Misa, Encore: the song holds every nearby foe for a moment and warms you a little
+      const t = foes(p.radius || 190); if (!t.length) return;
+      n.powerAt = time + p.everyMs; ring(n.s.x, n.s.y, 0xffc0e0); this.float(n.s.x, n.s.y - 50, 'Encore!', '#ffd0f0');
+      for (const m of t) { m.stunUntil = time + p.stunMs; m.s.setTint(0xffc0e0); }
+      S.hp = Math.min(S.maxHp, S.hp + (p.amount || 0)); refreshHud();
     }
   }
   followerHeal(n, def, time) {

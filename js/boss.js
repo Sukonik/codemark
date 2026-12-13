@@ -61,7 +61,7 @@ export function bossStep(def, st, ctx, now) {
         out.acts.push({ t: useful ? 'masonHit' : 'mason' }); if (useful) { st.openUntil = now + d.masonOpenMs; setPhase(st, 'open', now); }
       }
       else if (d.solarEvery && dist > 100 && dist < d.solarRange && now >= (st.nextSolar || (st.nextSolar = now + d.solarEvery))) { st.nextSolar = now + d.solarEvery / rage; out.acts.push({ t: 'solar', dmg: d.solarDmg, ux, uy, range: d.solarRange }); }
-      else if (st.enraged && d.stormEvery && dist > 90 && dist < d.waveRange && now >= (st.nextStorm || 0)) { st.nextStorm = now + d.stormEvery; out.acts.push({ t: 'storm', dmg: d.stormDmg, ux, uy }); }
+      else if ((st.enraged || d.stormAlways) && d.stormEvery && dist > 90 && dist < d.waveRange && now >= (st.nextStorm || 0)) { st.nextStorm = now + d.stormEvery; out.acts.push({ t: 'storm', dmg: d.stormDmg, ux, uy }); }
       else if (dist > 110 && dist < d.waveRange && now >= st.nextWave) { st.nextWave = now + d.waveEvery / rage; out.acts.push({ t: 'wave', dmg: d.waveDmg, range: d.waveRange, ux, uy }); }
     } else if (st.phase === 'windup') {
       if (el >= d.dashWindup) setPhase(st, 'dash', now);

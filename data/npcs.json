@@ -10405,6 +10405,324 @@
     "bread"
    ],
    "tags": "original fantasy RPG Lumot character"
+  },
+  {
+   "id": "ate_merced_valdez",
+   "name": "Ate Merced Valdez",
+   "x": 771,
+   "y": 273,
+   "cloak": "#b8704a",
+   "skin": "#c89068",
+   "role": "Innkeeper of the Merienda Inn",
+   "where": "Merienda Green",
+   "lines": [
+    "Ate Merced Valdez. Beds, blankets and breakfast. Everything else is up to you.",
+    "The Tea Party members stay here between trips. If you want to meet them, they are on the Green. If you want to beat them, bring a good night's sleep."
+   ],
+   "proposed": true,
+   "bio": "Innkeeper of the Merienda Inn. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tea Party Guild character"
+  },
+  {
+   "id": "tito_manalo",
+   "name": "Tito Manalo",
+   "x": 781,
+   "y": 273,
+   "cloak": "#a8483a",
+   "skin": "#c89068",
+   "role": "Pourer at the Long Table",
+   "where": "Merienda Green",
+   "lines": [
+    "Tito Manalo. I pour. I do not judge. Okay, I judge a little, but only the biscuits.",
+    "Nao eats four cakes before anyone else sits down. We have stopped calling it a problem. We call it a schedule."
+   ],
+   "proposed": true,
+   "bio": "Pourer at the Long Table. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tea Party Guild character"
+  },
+  {
+   "id": "pining_ocampo",
+   "name": "Pining Ocampo",
+   "x": 791,
+   "y": 273,
+   "cloak": "#8a5a8a",
+   "skin": "#d8b090",
+   "role": "Tailor at the Costume Loft",
+   "where": "Merienda Green",
+   "lines": [
+    "Pining Ocampo. I sew. Every outfit in the Tea Party came off my table. A few of them came off my table twice, because someone would not stop fidgeting. Nao.",
+    "An outfit is a first sentence. You say it before you open your mouth. I just help people make it a good one."
+   ],
+   "proposed": true,
+   "bio": "Tailor at the Costume Loft. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tea Party Guild character"
+  },
+  {
+   "id": "mang_ruben_castillo",
+   "name": "Mang Ruben Castillo",
+   "x": 805,
+   "y": 273,
+   "cloak": "#c8a050",
+   "skin": "#c89068",
+   "role": "Steward of the Tea Party Guildhall",
+   "where": "Merienda Green",
+   "lines": [
+    "Mang Ruben Castillo. I keep the Guildhall. Seven cushions, one long table, no tolerance for muddy boots.",
+    "The Tea Party does not sign people up. You are met, or you are not. Go out on the Green. Each of them will duel you one at a time. If they like how you fight, they will follow.",
+    "A duel here is not a fight for blood. It is a conversation. Everyone loses a few. Everyone remembers them."
+   ],
+   "proposed": true,
+   "bio": "Steward of the Tea Party Guildhall. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tea Party Guild character"
+  },
+  {
+   "id": "lola_basyang",
+   "name": "Lola Basyang",
+   "x": 826,
+   "y": 273,
+   "cloak": "#d8d0b8",
+   "skin": "#c89068",
+   "role": "Raker of the Quiet Sand Garden",
+   "where": "Merienda Green",
+   "lines": [
+    "Lola Basyang. I rake. It looks like nothing and it is the whole job.",
+    "A duel is just a loud way of sitting still. I have watched hundreds. The ones who win are the ones who stop trying to win and start paying attention.",
+    "Seven rocks, seven ripples. Do not step on the sand. The rocks are touchy."
+   ],
+   "proposed": true,
+   "bio": "Raker of the Quiet Sand Garden. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tea Party Guild character"
+  },
+  {
+   "id": "kuya_boyet_salazar",
+   "name": "Kuya Boyet Salazar",
+   "x": 836,
+   "y": 273,
+   "cloak": "#7a6a5a",
+   "skin": "#c89068",
+   "role": "Keeper of the Teapot Spring",
+   "where": "Merienda Green",
+   "lines": [
+    "Kuya Boyet Salazar. Rinse first. It is not a suggestion. It is a law of nature, like water going downhill.",
+    "Every duelist walks in stiff and walks out loose. The spring does that. I mostly hold the towels.",
+    "The water is hot, the tea is hotter. Try not to mix them up."
+   ],
+   "proposed": true,
+   "bio": "Keeper of the Teapot Spring. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tea Party Guild character"
+  },
+  {
+   "id": "mareng_tess_gatchalian",
+   "name": "Mareng Tess Gatchalian",
+   "x": 779,
+   "y": 289,
+   "cloak": "#c8802a",
+   "skin": "#c89068",
+   "role": "Trader at the Merienda Market",
+   "where": "Merienda Green",
+   "lines": [
+    "Mareng Tess Gatchalian. Snack boxes, tea tins, anything for a picnic in the middle of a long walk.",
+    "It is not about the food. It is about being expected. When someone packs your lunch they are saying: come back."
+   ],
+   "proposed": true,
+   "bio": "Trader at the Merienda Market. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tea Party Guild character"
+  },
+  {
+   "id": "sol_arceo",
+   "name": "Binibining Sol Arceo",
+   "x": 793,
+   "y": 289,
+   "cloak": "#3a4a5a",
+   "skin": "#d8b090",
+   "role": "Keeper of the Roll of Seven",
+   "where": "Merienda Green",
+   "lines": [
+    "Binibining Sol Arceo. I keep the Roll. Seven names, seven blank lines. Each fills in when someone is truly met.",
+    "I do not write the names. The scroll does. I just make sure the ink is not smudged.",
+    "Some people think the Roll is about the guild. It is about the people who walked in. I have been wrong about who stays, so many times."
+   ],
+   "proposed": true,
+   "bio": "Keeper of the Roll of Seven. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tea Party Guild character"
+  },
+  {
+   "id": "shir_mabini",
+   "name": "Shir Mabini",
+   "x": 772,
+   "y": 278,
+   "cloak": "#2a3a6a",
+   "skin": "#d8b090",
+   "role": "The Strategist of the Tea Party Guild",
+   "where": "Merienda Green",
+   "lines": [
+    "Shir Mabini. I plan things for the Tea Party. Nobody asked me to. I just could not sit through the alternative.",
+    "Everyone here has a style. Mine is to know what the style will be before the style does. It makes me very tiring at parties.",
+    "If you want me to come with you, you will have to beat me on the Green first. It is not a test. It is a conversation, and I only speak that dialect."
+   ],
+   "proposed": true,
+   "bio": "The Strategist of the Tea Party Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tea Party Guild character",
+   "tea_party": "shir"
+  },
+  {
+   "id": "nao_tolentino",
+   "name": "Nao Tolentino",
+   "x": 781,
+   "y": 278,
+   "cloak": "#7a5a3a",
+   "skin": "#c89068",
+   "role": "The Bulwark of the Tea Party Guild",
+   "where": "Merienda Green",
+   "lines": [
+    "Nao Tolentino! I stand in front of things. That is the whole job. It is the best job.",
+    "I am huge, I am loud, I laugh too much and I once ate an entire festival cake without sharing. The Tea Party let me stay anyway. That is the kind of guild it is.",
+    "You want me to come along? Beat me on the Green. I will not go easy. Going easy is rude to a wall."
+   ],
+   "proposed": true,
+   "bio": "The Bulwark of the Tea Party Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tea Party Guild character",
+   "tea_party": "nao"
+  },
+  {
+   "id": "aka_sinag",
+   "name": "Aka Sinag",
+   "x": 790,
+   "y": 278,
+   "cloak": "#2a2a30",
+   "skin": "#e0b890",
+   "role": "The Quiet Step of the Tea Party Guild",
+   "where": "Merienda Green",
+   "lines": [
+    "Aka Sinag. I carry messages. I am quick. People say I should talk more. I will think about it.",
+    "The Tea Party found me on a rooftop. I was supposed to be delivering a letter. I was eating the biscuit that came with it.",
+    "If you want me to join you, you have to beat me. I will not be nice about it, but I will be nice after."
+   ],
+   "proposed": true,
+   "bio": "The Quiet Step of the Tea Party Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tea Party Guild character",
+   "tea_party": "aka"
+  },
+  {
+   "id": "mari_lualhati",
+   "name": "Mari Lualhati",
+   "x": 799,
+   "y": 278,
+   "cloak": "#f0e8d8",
+   "skin": "#e8c0a0",
+   "role": "The Hearth Healer of the Tea Party Guild",
+   "where": "Merienda Green",
+   "lines": [
+    "Mari Lualhati. I look after the Tea Party. It is mostly tea. It is also mostly injuries. The ratio is better than you would think.",
+    "Everyone who walks into this guild sits down and drinks something warm before they say what is wrong. That is my rule and it has never lost.",
+    "If you want me to come with you, you have to beat me first. I know. I know! I am sorry! It is the rule and I am not clever enough to break it."
+   ],
+   "proposed": true,
+   "bio": "The Hearth Healer of the Tea Party Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tea Party Guild character",
+   "tea_party": "mari"
+  },
+  {
+   "id": "will_mercado",
+   "name": "Will Mercado",
+   "x": 808,
+   "y": 278,
+   "cloak": "#6a2a3a",
+   "skin": "#e0b890",
+   "role": "The Gentleman Blade of the Tea Party Guild",
+   "where": "Merienda Green",
+   "lines": [
+    "Will Mercado. Good day. I am a fencer. I am also, I am told, a great deal of trouble at dinner.",
+    "The Tea Party is the only company I have found where being exact is considered a kindness and not a flaw.",
+    "If you would like me to travel with you, you must win a duel on the Green first. I shall be fair. I am always fair. It is exhausting."
+   ],
+   "proposed": true,
+   "bio": "The Gentleman Blade of the Tea Party Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tea Party Guild character",
+   "tea_party": "will"
+  },
+  {
+   "id": "kana_dizon",
+   "name": "Kana Dizon",
+   "x": 817,
+   "y": 278,
+   "cloak": "#e8e0d0",
+   "skin": "#d8a880",
+   "role": "The Bright Blade of the Tea Party Guild",
+   "where": "Merienda Green",
+   "lines": [
+    "Kana Dizon! I fight, I run, I fight again. It is not a strategy. It is a personality.",
+    "The Tea Party took me in when I had a sword and no manners. Now I have a sword and some manners. It is an improvement.",
+    "You want to travel with me? Then duel me on the Green. Do not hold back. If you do, I will know."
+   ],
+   "proposed": true,
+   "bio": "The Bright Blade of the Tea Party Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tea Party Guild character",
+   "tea_party": "kana"
+  },
+  {
+   "id": "misa_lakandula",
+   "name": "Misa Lakandula",
+   "x": 826,
+   "y": 278,
+   "cloak": "#f090b0",
+   "skin": "#e8c0a0",
+   "role": "The Songbird of the Tea Party Guild",
+   "where": "Merienda Green",
+   "lines": [
+    "Misa Lakandula! I sing, I play, I make up songs about the people in this guild. Some of them are even flattering.",
+    "The Tea Party is the only place that has ever clapped for me when I was off key. Then they asked me to try again. That is the best kind of audience.",
+    "You want me to travel with you? Duel me on the Green! Do not be shy, I love an audience!"
+   ],
+   "proposed": true,
+   "bio": "The Songbird of the Tea Party Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Tea Party Guild character",
+   "tea_party": "misa"
   }
  ]
 }

@@ -1144,6 +1144,36 @@
    "price": 1650,
    "seller": "Hamin Salonga",
    "blurb": "The best lot on the hill. The sunrise arrives here first."
+  },
+  {
+   "id": "mg_kubo1",
+   "name": "Green Lot 1",
+   "place": "merienda",
+   "rect": [
+    848,
+    272,
+    5,
+    4
+   ],
+   "size": "small",
+   "price": 580,
+   "seller": "Hamin Salonga",
+   "blurb": "A small lot at the east end of the Green, close enough to hear the hall bell."
+  },
+  {
+   "id": "mg_bato1",
+   "name": "Teacup Lot",
+   "place": "merienda",
+   "rect": [
+    856,
+    274,
+    7,
+    5
+   ],
+   "size": "medium",
+   "price": 1700,
+   "seller": "Hamin Salonga",
+   "blurb": "A wide lot past the spring, with room for a long table and a good rumor."
   }
  ],
  "blueprints": [
@@ -2348,7 +2378,8 @@
    "look": "stilt",
    "places": [
     "kawayan",
-    "lumot"
+    "lumot",
+    "merienda"
    ],
    "blurb": "A cool nipa-thatch house on posts, with a bamboo floor that lets the breeze through and a ladder you pull up at night. Rest and sleep here.",
    "stages": [
@@ -2392,7 +2423,8 @@
    "look": "walawwa",
    "places": [
     "kawayan",
-    "lumot"
+    "lumot",
+    "merienda"
    ],
    "blurb": "A stone ground floor with a timber upper house above it, wide sliding windows and a tile roof. Cool in summer and calm in the rain. Rest and sleep here, and keep guests properly.",
    "stages": [

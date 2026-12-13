@@ -1524,6 +1524,35 @@ LM_LAMPS = [[x, 313] for x in (784, 793, 802, 810, 825, 834, 844)] + [[x, 325] f
 LM_PLACES = [{"id": "lumot", "name": "Lumot", "rect": [758, 298, 872, 338]}, {"id": "shademere_swamp", "name": "The Shademere Swamp", "rect": [727, 340, 903, 395], "wild": True}]
 LM_SPAWNS = [{"enemy": "swamp_gator", "rect": [736, 344, 780, 388], "max": 4}, {"enemy": "swamp_gator", "rect": [852, 344, 892, 388], "max": 4}, {"enemy": "orangutan_crab", "rect": [740, 360, 790, 392], "max": 3},
              {"enemy": "wild_boar", "rect": [850, 350, 892, 390], "max": 3}, {"enemy": "orangutan_crab", "rect": [846, 366, 892, 392], "max": 2}, {"enemy": "swamp_gator", "rect": [790, 372, 840, 392], "max": 2}]
+# ---------- v0.36.6 Merienda Green, home of the Tea Party Guild (DRAFT): a town on the outer (north) border of Kingdom 6, just beyond Lumot's hill. ----------
+_blob(815, 277, 74, 23, "n", ph=2.3); _blob(815, 277, 70, 20, ".", ph=0.9)          # the green, joined to Lumot's hill from the north
+crect(815, 290, 816, 313, ":")                                                    # the road down to Lumot
+crect(762, 270, 868, 270, ":"); crect(762, 286, 868, 286, ":")                     # the two streets
+crect(764, 271, 842, 279, "P")                                                    # the Duel Garden plaza
+TP_BUILDINGS = [
+    {"id": "tp_inn", "name": "The Merienda Inn", "kind": "shop", "look": "stilt", "x": 768, "y": 264, "w": 7, "h": 6, "roof": "#b8704a", "door": [771, 270],
+     "keeper": "Ate Merced Valdez", "lines": ["A pretty inn with window boxes and a ribbon over every bed. The beds are made so tightly that you feel a little rude getting into them.", "Ate Merced Valdez runs the inn. She says every guest is a guest of the Tea Party until they prove otherwise, and nobody has managed to prove otherwise yet."]},
+    {"id": "tp_teahouse", "name": "The Long Table", "kind": "shop", "look": "teahouse", "x": 778, "y": 264, "w": 7, "h": 6, "roof": "#a8483a", "door": [781, 270],
+     "keeper": "Tito Manalo", "lines": ["A teahouse with one very long table under a striped awning. Nobody is allowed to sit at the end by themselves.", "Tito Manalo pours the tea. He says tea is only an excuse, and that cake is the excuse for the excuse."]},
+    {"id": "tp_loft", "name": "The Costume Loft", "kind": "shop", "look": "velvet", "x": 788, "y": 264, "w": 7, "h": 6, "roof": "#8a5a8a", "door": [791, 270],
+     "keeper": "Pining Ocampo", "lines": ["A loft of ribbons, mismatched gloves and capes on hooks. Every outfit in the Tea Party was sewn or altered here, and every one of them argued about it.", "Pining Ocampo says a good outfit is a first sentence. The member then has to live up to it."]},
+    {"id": "tp_hall", "name": "The Tea Party Guildhall", "kind": "hall", "look": "pagoda", "x": 800, "y": 264, "w": 11, "h": 6, "roof": "#c8a050", "door": [805, 270],
+     "keeper": "Mang Ruben Castillo", "lines": ["A wide, warm hall with seven cushions around a low table. Each cushion has a little mark stitched on it. One is a ledger, one is a door, one is a bird.", "A chalkboard by the stairs says: no one joins by signing. You join by being met. Win a fair duel on the Green and you will be heard."]},
+    {"id": "tp_sand", "name": "The Quiet Sand Garden", "kind": "hall", "look": "sandgarden", "x": 823, "y": 264, "w": 8, "h": 6, "roof": "#d8d0b8", "door": [826, 270],
+     "keeper": "Lola Basyang", "lines": ["A raked garden behind a low wall. Seven rocks stand in the sand, each with its own ripple, and the pattern changes when the wind changes its mind.", "Lola Basyang rakes it. She says a duel is just a very noisy way of sitting still."]},
+    {"id": "tp_spring", "name": "The Teapot Spring", "kind": "shop", "look": "onsen", "x": 833, "y": 264, "w": 7, "h": 6, "roof": "#7a6a5a", "door": [836, 270],
+     "keeper": "Kuya Boyet Salazar", "lines": ["A hot spring in a steaming copper basin shaped like a teapot, with a bench, a bucket and a sign that says Rinse First (It Is Not A Suggestion).", "Kuya Boyet Salazar tends the water. He says everyone leaves a duel stiff and a spring is the only honest apology."]},
+    {"id": "tp_market", "name": "The Merienda Market", "kind": "shop", "look": "ropeloft", "x": 776, "y": 280, "w": 7, "h": 6, "roof": "#c8802a", "door": [779, 286],
+     "keeper": "Mareng Tess Gatchalian", "lines": ["A market stall grown into a shop, selling snack boxes, tea tins and everything you would want for a picnic in the middle of a very long journey.", "Mareng Tess Gatchalian sells by the box. She says it is not about the food. It is about being expected."]},
+    {"id": "tp_registry", "name": "The Roll of Seven", "kind": "hall", "look": "shoin", "x": 790, "y": 280, "w": 8, "h": 6, "roof": "#3a4a5a", "door": [793, 286],
+     "keeper": "Binibining Sol Arceo", "lines": ["A quiet record room with a long scroll on the wall. It has seven names and a lot of empty space beside each one.", "The scroll fills in when someone is truly met. The Tea Party does not collect names. They collect the people who stay."]},
+]
+for b in TP_BUILDINGS:
+    crect(b["x"], b["y"], b["x"] + b["w"] - 1, b["y"] + b["h"] - 1, "%")
+    crect(b["door"][0], b["door"][1], b["door"][0], b["door"][1], ":")
+buildings += TP_BUILDINGS
+TP_LAMPS = [[x, 270] for x in (766, 776, 786, 797, 812, 822, 832, 842, 850)] + [[x, 286] for x in (774, 788, 800, 812, 826, 840)] + [[815, y] for y in (292, 298, 304, 310)] + [[818, y] for y in (292, 298, 304, 310)]
+TP_PLACES = [{"id": "merienda", "name": "Merienda Green", "rect": [750, 252, 882, 297]}]
 CORAL_DIVES = [{"id": "tirtana_dive", "name": "the Tirtana dive pier", "rect": [790, 606, 791, 607], "to": [814, 600], "msg": "You slip under. The Coral Wilds open below you."}]
 CORAL_SURFACES = [{"id": "wilds_surface", "name": "Surface", "rect": [812, 598, 813, 602], "to": [789, 606], "msg": "You rise to the Tirtana pier and take a breath."}]
 CORAL_CHESTS = [{"id": "ch_wilds_1", "x": 826, "y": 572}, {"id": "ch_wilds_2", "x": 846, "y": 630}, {"id": "ch_wilds_3", "x": 830, "y": 612}, {"id": "ch_wilds_4", "x": 858, "y": 612},
@@ -1678,6 +1707,7 @@ world = {
         {"id": "maravel", "name": "Maravel", "rect": [286, 568, 354, 642]},   # v0.27.4
         {"id": "lienhoa", "name": "Lienhoa", "rect": [514, 570, 578, 640]},
         {"id": "tidegate", "name": "The Tidegate", "rect": [596, 574, 652, 626]},
+        *TP_PLACES,   # v0.36.6: Merienda Green (Tea Party Guild)
         *LM_PLACES,   # v0.36.4: the swamp and Lumot sit before the shore (the first match wins)
         *SH_PLACES,   # v0.36.2: Shademere (Kingdom 6), before Tirtana: the first match wins
         {"id": "tirtana", "name": "Tirtana", "rect": [712, 568, 786, 634]},   # v0.32: the first town of Kingdom 5 (DRAFT, Indonesia inspired)   # v0.31: harbor island and customs
@@ -1739,7 +1769,7 @@ world = {
         "sunken_ship": {"x": 181, "y": 58, "w": 6, "h": 3, "center": [184, 60]},
         "lagoon": [162, 34, 190, 46],
     },
-    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *YH_PIER_LAMPS, *MV_LAMPS, *HD_LAMPS, *TI_LAMPS, *LH_LAMPS, *TG_LAMPS, *TH_LAMPS, *SH_LAMPS, *LM_LAMPS],
+    "lamps": [[13, 19], [23, 19], [13, 23], [23, 23], [10, 18], [26, 18], [11, 29], [26, 28], [90, 19], [98, 19], [90, 23], [98, 23], [84, 19], [90, 19], [97, 19], [105, 19], [112, 18], [85, 31], [99, 30], [106, 30], [114, 21], [94, 34], [94, 51], [74, 57], [80, 57], [87, 57], [99, 57], [106, 57], [113, 57], [88, 57], [100, 57], [77, 72], [84, 72], [99, 72], *HUT_LAMPS, *GATE_LAMPS, *MARCH_LAMPS, *CAP_LAMPS, *OR_LAMPS, *LY_LAMPS, *TH_LAMPS, *HF_LAMPS, *FH_LAMPS, *VG_LAMPS, *YH_LAMPS, *YH_PIER_LAMPS, *MV_LAMPS, *HD_LAMPS, *TI_LAMPS, *LH_LAMPS, *TG_LAMPS, *TH_LAMPS, *SH_LAMPS, *LM_LAMPS, *TP_LAMPS],
     "fauna": FAUNA + OR_FAUNA + LY_FAUNA,
     "spawns": [
         {"enemy": "slime", "rect": [40, 11, 55, 31], "max": 7},
@@ -1837,7 +1867,7 @@ for y in range(-NN, len(g)):
                 _set(x, y, _tc(_pick(b["mix"]), 8 if b["id"] in ("oasis", "arid") else _GROUND[c])); break
 _busy = [(b["x"] - 1, b["y"] - 1, b["x"] + b["w"], b["y"] + b["h"]) for b in buildings]
 _busy += [(b["door"][0] - 5, b["door"][1] - 1, b["door"][0] + 5, b["door"][1] + 6) for b in buildings if b.get("door")]   # keep every doorstep and base yard clear
-_busy += [(q["rect"][0] - 1, q["rect"][1] - 1, q["rect"][0] + q["rect"][2], q["rect"][1] + q["rect"][3]) for q in json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "land.json").read_text())["plots"] if q["place"] in ("maravel", "lienhoa", "kawayan", "lumot")]   # v0.27.4 (and v0.30): no palms on the housing lots
+_busy += [(q["rect"][0] - 1, q["rect"][1] - 1, q["rect"][0] + q["rect"][2], q["rect"][1] + q["rect"][3]) for q in json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "land.json").read_text())["plots"] if q["place"] in ("maravel", "lienhoa", "kawayan", "lumot", "merienda")]   # v0.27.4 (and v0.30): no palms on the housing lots
 _npcs = json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "npcs.json").read_text())["npcs"]
 _pts = [(n["x"], n["y"]) for n in _npcs if "x" in n and "y" in n] + [tuple(f) for f in world["fires"]] + [tuple(l) for l in world["lamps"]] + [(c["x"], c["y"]) for c in world["chests"]] + [(c["x"], c["y"]) for c in world["caches"]] + [(n["x"], n["y"]) for n in world["notes"]] + [(b["x"], b["y"]) for b in json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "treasure.json").read_text())["boxes"]]
 for gr in _TR["groves"]:

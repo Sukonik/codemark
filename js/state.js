@@ -369,6 +369,7 @@ export function recruitWhy(id) {             // why this person cannot join righ
   const f = followerDef(id), n = npcInfo(id);
   if (!followersOn()) return 'Followers is switched off in AddOns';
   if (!f || !n) return 'Not a follower';
+  if (f.duel && !S.flags['duel_' + f.duel]) return `Win ${npcInfo(id).name.split(' ')[0]}'s duel on Merienda Green first`;   // v0.36.6: the Tea Party Guild joins after a fair duel, not a quest
   if (f.rescue && S.rescues?.[f.rescue]?.state !== 'done') return 'Free them first';   // v0.18.6
   if (!S.markbook.met[id]) return 'You have not met them yet';
   if (f.guild && !S.guilds[f.guild]) return `Join the ${guildDef(f.guild)?.name || 'guild'} first`;   // v0.14.6: guild people follow once you are a member; no trial or quest gate
@@ -2194,7 +2195,7 @@ export function duelReady(id) { const D1 = D.jon?.duels?.[id], d = S.jon.duels[i
 export function duelOutcome(id, win) {       // a win pays (more the first time), a loss costs nothing; either way the next duel is a day away
   const C = D.jon.duels[id], d = S.jon.duels[id] ||= { wins: 0, losses: 0, nextDay: 0 }; let gold = 0;
   if (win) { d.wins++; gold = d.wins === 1 ? C.gold.first : C.gold.again; S.gold += gold; S.stats.earned += gold; emit('gold'); S.flags['duel_' + id] = true; } else d.losses++;
-  d.nextDay = S.time.day + C.cooldownDays; logEvent(win ? `Won a wand duel against ${C.name}` : `Lost a wand duel to ${C.name}`); checkDeeds(); autosave(); return gold;
+  d.nextDay = S.time.day + C.cooldownDays; logEvent(win ? (C.logWin || `Won a wand duel against ${C.name}`) : (C.logLoss || `Lost a wand duel to ${C.name}`)); checkDeeds(); autosave(); return gold;
 }
 export function jonFriend(yes) { const J = S.jon; J.friend = !!yes; J.friendAsked = true; S.flags[yes ? 'jonFriend' : 'jonRival'] = true; logEvent(yes ? 'Jon Saphir is a friend' : 'Jon Saphir is a friendly rival'); autosave(); }
 

@@ -3874,6 +3874,480 @@
     "everyMs": 22000,
     "breakMs": 5000
    }
+  },
+  {
+   "id": "shir_mabini",
+   "role": "combat",
+   "roleLabel": "Spellwriter",
+   "duel": "shir",
+   "teaParty": true,
+   "join": "I have read the route. We should leave by the north gate. I will tell you why on the way, or I will forget.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "merienda",
+     "text": "The Green is lovely. It is also where I lose every argument about biscuits."
+    },
+    {
+     "on": "night",
+     "text": "Night plans are the best plans. They have fewer witnesses."
+    }
+   ],
+   "buffName": "Cold Plan",
+   "buffText": "a strategist at your side: his notes mark armored and spiny foes so they lose their armor for a few seconds",
+   "weapon": "tp_margin_wand",
+   "hit": 3,
+   "everyMs": 1300,
+   "power": {
+    "kind": "ping",
+    "everyMs": 24000,
+    "breakMs": 6000
+   },
+   "talk": {
+    "join": [
+     "I wrote down our route. It is wrong, but it is neatly wrong.",
+     "I plan ahead so that nobody else has to. Then someone does something clever and I rewrite it.",
+     "My tea is always cold by the time I remember it. It is a tradition now.",
+     "Never stand between me and a clear line of sight. I will be polite about it. Once.",
+     "The others say I overthink. I say I think the right amount and the world acts surprised.",
+     "If the plan fails, we will call it a draft. That is all it ever was.",
+     "I like having someone to disagree with. It sharpens the pencil.",
+     "Ready when you are. I have already been ready for ten minutes."
+    ],
+    "kinship": [
+     "You listen before you answer. That is rarer than courage.",
+     "I changed the plan for you. I do not do that for people I am only polite to.",
+     "Thank you for not asking me to be fast. I am only ever fast when I am afraid.",
+     "You are in the margins of every plan now. It is crowded and I do not mind."
+    ],
+    "romance": [
+     "I wrote your name in the corner of the map. I crossed it out. I wrote it again.",
+     "I cannot predict you, and I find that I do not want to.",
+     "When you laugh the plan stops mattering. I would like to hear it a great deal more.",
+     "Walk with me. No route. I forgot to make one, for once.",
+     "I am a very careful person. I would like to be careless with you.",
+     "Stay with me. That is not a plan. It is simply the thing I want."
+    ],
+    "later": {
+     "any": [
+      "The line of sight is clear.",
+      "I have it written down."
+     ],
+     "kinship": [
+      "Still going the way you are."
+     ],
+     "romance": [
+      "I wrote you into the margin again."
+     ]
+    }
+   }
+  },
+  {
+   "id": "nao_tolentino",
+   "role": "combat",
+   "roleLabel": "Gatekeeper",
+   "duel": "nao",
+   "teaParty": true,
+   "join": "I will carry the heavy things and stand in front of the scary ones. That is a good trade! Lead on!",
+   "advice": [
+    {
+     "on": "place",
+     "place": "merienda",
+     "text": "Home! Go on, have some cake. Tito will pretend he did not see."
+    },
+    {
+     "on": "night",
+     "text": "Night is easy. I just stand in the dark and look big."
+    }
+   ],
+   "buffName": "Hold the Door",
+   "buffText": "a laughing wall at your side: he slams his shield and every foe near you is rooted for a moment",
+   "weapon": "tp_gatepost",
+   "hit": 5,
+   "everyMs": 1300,
+   "power": {
+    "kind": "bulwark",
+    "everyMs": 18000,
+    "stunMs": 1400,
+    "radius": 130
+   },
+   "talk": {
+    "join": [
+     "I am the wall, you are the sword. We cannot lose. Unless you leave me alone, then it is mostly a wall.",
+     "I am very loud. I am working on it. I am not working on it very hard.",
+     "Stand behind me when you can. If you cannot, stand beside me. Never in front.",
+     "I once held a door for a whole afternoon. It was a good afternoon.",
+     "I carry everything. I like it. It means I am always needed.",
+     "You are doing well! I am not saying that to be nice! Okay, a little!",
+     "Cake after this. I am deciding what kind. It is serious.",
+     "Let us go! I will lead from the back! Fine, I will lead from the front!"
+    ],
+    "kinship": [
+     "You trust me at your back. That feels like a medal, and I do not even like medals.",
+     "I am proud of you! I am going to be loud about it. Sorry. No I am not.",
+     "You are my favorite person to stand in front of.",
+     "I would hold any door for you. Any. Even the heavy ones."
+    ],
+    "romance": [
+     "I get quiet around you. It is scary. Everyone is worried.",
+     "I would stand in any storm for you. I would also complain a lot, but I would stand.",
+     "You make my chest loud. I did not know that could happen.",
+     "Come here. No reason. I just want a wall to have a door in it.",
+     "I am a very large man and I am nervous. Please be nice to that.",
+     "Stay. I will hold the whole house up if I have to."
+    ],
+    "later": {
+     "any": [
+      "Behind me!",
+      "I have the door."
+     ],
+     "kinship": [
+      "Right beside you."
+     ],
+     "romance": [
+      "My chest is loud again."
+     ]
+    }
+   }
+  },
+  {
+   "id": "aka_sinag",
+   "role": "combat",
+   "roleLabel": "Courier",
+   "duel": "aka",
+   "teaParty": true,
+   "join": "Fine. I will go with you. I will not talk much. I will be around, though. Always around.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "merienda",
+     "text": "Do not tell Tito where I hide the biscuits. Please."
+    },
+    {
+     "on": "night",
+     "text": "I like night. Everyone else gets quiet and I get to be the quietest."
+    }
+   ],
+   "buffName": "Quiet Step",
+   "buffText": "a courier at your side: she vanishes behind whatever charges you and leaves it stunned",
+   "weapon": "tp_quiet_knives",
+   "hit": 3,
+   "everyMs": 800,
+   "power": {
+    "kind": "dash",
+    "everyMs": 12000,
+    "stunMs": 1700
+   },
+   "talk": {
+    "join": [
+     "I am not great with people. I am great with rooftops.",
+     "If you see a shadow move, it is me. Say hello. Quietly.",
+     "I do not like crowds. I like you, so far. That is a lot, from me.",
+     "I am small. That is my advantage. People do not look down.",
+     "Do not follow me. Walk beside me. It is faster.",
+     "I do not like being thanked. But you can do it once, if you like.",
+     "I stole a biscuit for the road. Want half?",
+     "I will be ahead. Do not worry. I will be back before you notice I left."
+    ],
+    "kinship": [
+     "You do not ask me to talk. I like that. I will talk a little anyway.",
+     "You noticed when I was gone. Nobody notices that.",
+     "Okay. You are all right. Do not tell the others I said so.",
+     "I would take a knife for you. Do not make me say it twice."
+    ],
+    "romance": [
+     "You stand close and I do not run. I am surprised too.",
+     "I keep checking where you are. It is not a habit. It is a thing.",
+     "I like the way you walk. It is loud, and it is the nicest sound.",
+     "Do not say anything. Just walk next to me. Like that.",
+     "I get nervous around you. A fox does not get nervous. I am a very strange fox.",
+     "I am staying. Do not say anything. Just let me."
+    ],
+    "later": {
+     "any": [
+      "Behind you.",
+      "I am here."
+     ],
+     "kinship": [
+      "Still beside you."
+     ],
+     "romance": [
+      "I checked. You are there."
+     ]
+    }
+   }
+  },
+  {
+   "id": "mari_lualhati",
+   "role": "combat",
+   "roleLabel": "Hearthkeeper",
+   "duel": "mari",
+   "teaParty": true,
+   "join": "I packed tea and bandages. They are in the same bag. Please do not ask which is which.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "merienda",
+     "text": "Home. Eat something. I am serious. Eat."
+    },
+    {
+     "on": "night",
+     "text": "Night is when people forget to eat. I will remember for both of us."
+    }
+   ],
+   "buffName": "Warm Cup",
+   "buffText": "a healer at your side: her kettle-staff warms you when you are hurt and clears poison",
+   "weapon": "tp_hearth_staff",
+   "hit": 2,
+   "everyMs": 1500,
+   "power": {
+    "kind": "pulse",
+    "everyMs": 15000,
+    "amount": 9
+   },
+   "talk": {
+    "join": [
+     "I will keep a kettle warm for you. That is a promise and also a threat.",
+     "If you are hurt, say so. Do not be brave about it. Be accurate.",
+     "I brought extra socks. Everyone needs extra socks.",
+     "You are doing very well. Have you eaten?",
+     "I am a healer. That means I am the last one standing, usually, and also the first to be annoyed about it.",
+     "Tea first. Then the dragon. In that order.",
+     "Do not hide your wounds. Hiding is not brave. It is rude to me.",
+     "Let us go! I will carry the biscuits."
+    ],
+    "kinship": [
+     "You said thank you without being asked. I am keeping that one.",
+     "I stopped worrying about you at some point. I started trusting you. I did not notice when.",
+     "You can lean on me. I mean it. I am sturdier than I look.",
+     "Sit down. Rest a moment. You are allowed."
+    ],
+    "romance": [
+     "I worry about you more than is healthy. I am a healer. I know.",
+     "Your hands are cold again. Give them here.",
+     "I like it when you are quiet near me. It means you feel safe.",
+     "I would heal you a thousand times. I would also scold you each time.",
+     "Come sit with me. Not for tea. Just to sit.",
+     "Stay. Please. I would like to keep you warm for as long as you allow."
+    ],
+    "later": {
+     "any": [
+      "Hold still a moment.",
+      "Eat something."
+     ],
+     "kinship": [
+      "You can lean on me."
+     ],
+     "romance": [
+      "Your hands. Give them here."
+     ]
+    }
+   }
+  },
+  {
+   "id": "will_mercado",
+   "role": "combat",
+   "roleLabel": "Fencer",
+   "duel": "will",
+   "teaParty": true,
+   "join": "Delighted. I shall carry the tea, the blade and my objections. Not necessarily in that order.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "merienda",
+     "text": "It is good to be home. The tea here is almost correct."
+    },
+    {
+     "on": "night",
+     "text": "Night, in my experience, is the polite hour for villains. Do keep your guard up."
+    }
+   ],
+   "buffName": "Gentleman's Rule",
+   "buffText": "a gentleman at your side: he pours a quick cup between fights, healing a little and clearing poison",
+   "weapon": "tp_gentle_estoc",
+   "hit": 5,
+   "everyMs": 1100,
+   "power": {
+    "kind": "tea",
+    "everyMs": 36000,
+    "amount": 12
+   },
+   "talk": {
+    "join": [
+     "A gentleman is never early, never late and never loses his tea. I have a flask.",
+     "I am very particular about my cuffs. I will be very particular about your safety, too.",
+     "I shall take the front, if you do not object. Posture is half of the defense.",
+     "Please do not call it fussy. It is exact.",
+     "I have fought a great many people. I remember perhaps four of them. You are on the list.",
+     "Always announce your lunge. It is the mark of a civilized fighter.",
+     "I am told I sound like a book. I did not ask to be one.",
+     "Shall we? The road waits, and it is dreadfully punctual."
+    ],
+    "kinship": [
+     "You are a fine companion. I have not said that of anyone in years.",
+     "I find I do not mind your silence. A rare thing.",
+     "May I say it was a pleasure to fight beside you? Thank you.",
+     "I will not forget this road. That is no small admission."
+    ],
+    "romance": [
+     "I am out of practice at this. I never had much practice at this.",
+     "I find I straighten my cuffs whenever you look at me. It is embarrassing.",
+     "May I walk beside you? On the side nearer the road, as is proper.",
+     "I would announce every one of my feelings first, as a courtesy. Let me work up to it.",
+     "You have undone a lifetime of manners in me. I am delighted.",
+     "Stay, if you will. I have nothing clever to say. I only want you here."
+    ],
+    "later": {
+     "any": [
+      "En garde.",
+      "On your left, if you please."
+     ],
+     "kinship": [
+      "A pleasure, as ever."
+     ],
+     "romance": [
+      "My cuffs are crooked again. That is your doing."
+     ]
+    }
+   }
+  },
+  {
+   "id": "kana_dizon",
+   "role": "combat",
+   "roleLabel": "Swordmaiden",
+   "duel": "kana",
+   "teaParty": true,
+   "join": "Sword, sandals and a lot of enthusiasm. That is everything I own. Let us go!",
+   "advice": [
+    {
+     "on": "place",
+     "place": "merienda",
+     "text": "Home! Race you to the cake!"
+    },
+    {
+     "on": "night",
+     "text": "Night makes the stars brighter. Also the monsters. Equal trade."
+    }
+   ],
+   "buffName": "Daybreak",
+   "buffText": "a bright blade at your side: she flares a crescent through up to three nearby foes",
+   "weapon": "tp_daybreak",
+   "hit": 5,
+   "everyMs": 1000,
+   "power": {
+    "kind": "flourish",
+    "everyMs": 15000,
+    "amount": 10,
+    "count": 3,
+    "radius": 170
+   },
+   "talk": {
+    "join": [
+     "Let me go first! No, wait, you go first. No, me! Okay!",
+     "I get so excited before a fight. It is embarrassing and also useful.",
+     "You can tell me to slow down. I will not, but you can.",
+     "Sunrise is my favorite. It is a fight the world wins every day.",
+     "I am not afraid. Okay, I am a little afraid. It makes me faster.",
+     "Wanna see a thing? I can cut an apple in the air. Probably.",
+     "I like being with people who are good at things. It makes me better.",
+     "Adventure! Adventure! I will not say it again. Adventure!"
+    ],
+    "kinship": [
+     "You make fights more fun. I did not know that was possible.",
+     "I like it when you laugh. I will do things to make you laugh. Dumb things.",
+     "Thanks for waiting for me when I ran ahead.",
+     "You are my best friend this month. It might even last till next."
+    ],
+    "romance": [
+     "My heart is doing the thing it does before a fight. But you are not a fight.",
+     "Look at me. No. Do not. Okay, look.",
+     "I would fight a hundred days if it meant a hundred evenings with you.",
+     "Race me to the hill. If I win you owe me a hand to hold.",
+     "I am bad at saying things. This is me saying one.",
+     "Stay. Not for a duel. Just stay."
+    ],
+    "later": {
+     "any": [
+      "Watch this!",
+      "Ready!"
+     ],
+     "kinship": [
+      "Race you."
+     ],
+     "romance": [
+      "My heart is racing again."
+     ]
+    }
+   }
+  },
+  {
+   "id": "misa_lakandula",
+   "role": "combat",
+   "roleLabel": "Songbird",
+   "duel": "misa",
+   "teaParty": true,
+   "join": "I wrote you a theme song already. It is not very good yet. It will get better as we travel!",
+   "advice": [
+    {
+     "on": "place",
+     "place": "merienda",
+     "text": "Home! The acoustics in the hall are the best. Sing something!"
+    },
+    {
+     "on": "night",
+     "text": "Night is for quiet songs. And for jumping when something moves in the dark."
+    }
+   ],
+   "buffName": "Encore",
+   "buffText": "a singer at your side: her song stuns every foe near you for a moment and warms you up a little",
+   "weapon": "tp_encore_bow",
+   "hit": 3,
+   "everyMs": 1200,
+   "power": {
+    "kind": "encore",
+    "everyMs": 26000,
+    "stunMs": 1000,
+    "amount": 4,
+    "radius": 190
+   },
+   "talk": {
+    "join": [
+     "I hum when I am nervous. If I stop humming, worry.",
+     "Every road has a song. I will find yours.",
+     "I will sing quietly if you ask. I will sing loudly if you forget to ask.",
+     "Is that a monster? I wrote a song for monsters. It is not kind.",
+     "Do you like this one? No? How about this one? No? Okay, that one.",
+     "I get lonely when it is quiet. Is it okay if I talk? A lot?",
+     "Ready! I have been ready since the verse.",
+     "Let us go! The next verse is on the road!"
+    ],
+    "kinship": [
+     "You hummed along. Did you notice? I noticed.",
+     "I wrote a new verse about you. Do not worry. It is flattering. Mostly.",
+     "You are the best audience I have had. Please stay in the front row.",
+     "I will remember this trip forever. And I will make everyone else remember it, too."
+    ],
+    "romance": [
+     "I wrote a song and I cannot sing it. Every line is you.",
+     "I lose my place in the melody when you look at me. I like it.",
+     "Dance with me? Even if there is no music? I will hum.",
+     "I have a hundred songs and not one that says this right.",
+     "Do not clap. Just stay. That is all the applause I need.",
+     "Stay. I will write the rest of the song with you in it."
+    ],
+    "later": {
+     "any": [
+      "La la la, keep going.",
+      "I have the beat."
+     ],
+     "kinship": [
+      "Front row, as ever."
+     ],
+     "romance": [
+      "That one was for you."
+     ]
+    }
+   }
   }
  ],
  "dance": {

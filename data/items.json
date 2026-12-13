@@ -2372,7 +2372,7 @@
     "map": "shademere",
     "label": "Unfold"
    },
-   "blurb": "A folded chart. The sea lane north, the gulf, Kawayan, the swamp boardwalk and Lumot. Unfold it to open this part of your World Map and see which places are worth finding."
+   "blurb": "A folded chart. The sea lane north, the gulf, Kawayan, the swamp boardwalk, Lumot and Merienda Green on the outer border. Unfold it to open this part of your World Map and see which places are worth finding."
   },
   {
    "id": "bibingka",
@@ -2434,6 +2434,45 @@
    "blurb": "A carved wooden face, painted for the harvest festival. Every one is a little bit alive.",
    "icon": "gem",
    "cat": "treasure"
+  },
+  {
+   "id": "hibiscus_tea",
+   "name": "Hibiscus tea",
+   "value": 9,
+   "color": "#b0304a",
+   "use": {
+    "heal": 22,
+    "label": "Drink"
+   },
+   "blurb": "A ruby-red tea, tart and bright, served hot with a slice of calamansi. It stains the cup and improves the mood.",
+   "icon": "pile",
+   "cat": "food"
+  },
+  {
+   "id": "ube_cake",
+   "name": "Ube cake",
+   "value": 14,
+   "color": "#8a5aa8",
+   "use": {
+    "heal": 36,
+    "label": "Eat"
+   },
+   "blurb": "A soft purple cake with a thin cream top. Nao eats four before anyone else has sat down.",
+   "icon": "pile",
+   "cat": "food"
+  },
+  {
+   "id": "merienda_box",
+   "name": "Merienda box",
+   "value": 30,
+   "color": "#d8a860",
+   "use": {
+    "heal": 52,
+    "label": "Eat"
+   },
+   "blurb": "A box of snacks, a little tea and a napkin with a note. The note says: come back.",
+   "icon": "pile",
+   "cat": "food"
   }
  ],
  "fishing": {

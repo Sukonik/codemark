@@ -302,6 +302,12 @@
    "icon": "tree",
    "kind": "wild",
    "major": false
+  },
+  {
+   "id": "merienda",
+   "icon": "house",
+   "kind": "town",
+   "major": true
   }
  ],
  "kingdoms": [
@@ -550,7 +556,7 @@
    "name": "Chart of Shademere",
    "rect": [
     700,
-    300,
+    252,
     920,
     540
    ],
@@ -559,7 +565,7 @@
     "kw_palengke",
     "lm_post"
    ],
-   "blurb": "The sea lane north, the gulf, Kawayan, the swamp boardwalk and Lumot."
+   "blurb": "The sea lane north, the gulf, Kawayan, the swamp boardwalk, Lumot and Merienda Green on the outer border."
   }
  ],
  "plan": {
@@ -569,7 +575,7 @@
     "id": "k6",
     "rect": [
      700,
-     300,
+     252,
      919,
      540
     ],
@@ -581,7 +587,7 @@
      700,
      -40,
      919,
-     296
+     248
     ],
     "kind": "land"
    },
@@ -670,12 +676,12 @@
     340
    ],
    [
-    830,
-    300
+    815,
+    270
    ],
    [
     880,
-    240
+    215
    ],
    [
     860,
