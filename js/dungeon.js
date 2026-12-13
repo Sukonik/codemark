@@ -1,10 +1,10 @@
 // v0.14.1 Dungeons and boss fights for the world scene. Geometry comes from world.json dungeons[] (built by tools/build_world.py),
 // boss rules from js/boss.js and data/bosses.json. Everything here is drawing and wiring; the rules are tested in Node.
 import * as G from './state.js';
-import { UI, toast, dialog, lumen, refreshHud } from './ui.js';
+import { UI, toast, dialog, lumen, refreshHud, banner } from './ui.js';
 import { makeBossArt } from './bossart.js';
 import { jonDown, jonAfterBoss } from './jon.js';
-import { bodyPoints, ambient, flame, flameJet, spit, wingGust, gazeBeam, diveShadow, dust, smokeBurst, magmaTick, clearFx } from './urulokfx.js';
+import { victoryBurst, bodyPoints, ambient, flame, flameJet, spit, wingGust, gazeBeam, diveShadow, dust, smokeBurst, magmaTick, clearFx } from './urulokfx.js';
 import { newBoss, bossHurt, bossStep, exposed } from './boss.js';
 
 const T = 32;
@@ -266,6 +266,7 @@ function bossDown(sc, sl) {
   if (def.drake) for (const k of ['patch', 'eyeFx', 'mouthFx']) if (sl[k]) sc.tweens.add({ targets: sl[k], alpha: 0, duration: 900 });   // his inner fire fades
   if (def.drake) sc.tweens.add({ targets: sl.s, y: sl.s.y + 26, scaleY: sl.s.scaleY * 0.92, duration: 1600 });   // the body lowers
   sc.cameras.main.flash(300, 255, 255, 255);
+  if (def.victory) { banner(def.victory.banner, def.victory.sub); victoryBurst(sc, sl.x, sl.y - sl.h * 0.4, def.victory.coins || 40); sc.cameras.main.shake(700, 0.006); }   // v0.36.14
   G.addXp('melee', def.xp); G.noteMob?.(def.id, 'kills');
   const res = G.bossWon(def.id);
   const lines = [...(def.defeat || [])];

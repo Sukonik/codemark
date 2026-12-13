@@ -114,9 +114,10 @@ export function jonAfterBoss(sc) {
   const def = C.def, from = spot(S.pos, 6) || spot(S.pos, 4) || spot(S.pos, 3) || { x: S.pos.x + 3 * T, y: S.pos.y }, to = spot(S.pos, 2) || { x: S.pos.x + 40, y: S.pos.y };
   busy = true;
   const s = sc.add.image(from.x, from.y, 'boss_' + def.art).setOrigin(0.5, 0.88).setDisplaySize(def.size[0], def.size[1]).setDepth(from.y).setAlpha(0);
-  const name = K.name, finish = (sayLines, toastMsg) => dialog(lines(sayLines, name), () => { if (toastMsg) toast(toastMsg, 'good big'); refreshHud(); sc.updateQuestNpcs?.(); sc.tweens.add({ targets: s, alpha: 0, duration: 1200, onComplete: () => s.destroy() }); busy = false; });
-  const team = () => choose(name, K.ask, K.options, id => { const r = G.jonK6Team(id); if (r === 'yes') finish(K.yes, K.toastYes); else if (r === 'yesFull') finish(K.yesFull); else if (r === 'maybe') finish(K.maybe, K.toastMaybe); else finish(K.no); });
-  const gift = () => { const g = G.jonK6Gift(); dialog(lines(g.weapon ? K.gift : K.giftNone, name), () => { toast(g.weapon ? `Jon gives you the ${g.weapon.name}` : `+${g.gold} gold`, 'gold big'); refreshHud(); team(); }); };
+  const name = K.name, finish = (sayLines, toastMsg, beside) => dialog(lines(sayLines, name), () => { if (toastMsg) toast(toastMsg, 'good big'); if (beside) sc.float(s.x, s.y - 90, beside, '#ffe9a0'); refreshHud(); sc.updateQuestNpcs?.(); sc.tweens.add({ targets: s, alpha: 0, duration: 1200, delay: beside ? 1400 : 0, onComplete: () => s.destroy() }); busy = false; });
+  const team = () => dialog(lines(K.kit || [], name), () => choose(name, K.ask, K.options, id => { const r = G.jonK6Team(id); if (r === 'yes') finish(K.yes, K.toastYes, K.yesBeside); else if (r === 'yesFull') finish(K.yesFull); else if (r === 'maybe') finish(K.maybe, K.toastMaybe); else finish(K.no); }));
+  const gift = () => { const g = G.jonK6Gift(); dialog(lines(g.weapon ? K.gift : K.giftNone, name), () => { toast(g.weapon ? `Jon gives you the ${g.weapon.name}` : `+${g.gold} gold`, 'gold big'); refreshHud(); const show = g.weapon && K.giftShow ? [['', K.giftShow.replace('{weapon}', g.weapon.name).replace('{family}', g.weapon.family).replace('{buff}', g.weapon.buff || 'something odd')]] : []; dialog(show.length ? show : lines(['Take care of it.'], name), team); }); };
+  const reply = () => K.replies ? choose(name, K.replyAsk, K.replies, id => dialog(lines(K.replies.find(r => r.id === id).say, name), gift)) : gift();
   sc.tweens.add({ targets: s, alpha: 1, duration: 500 });
-  sc.tweens.add({ targets: s, x: to.x, y: to.y, duration: 1500, onUpdate: () => { s.setDepth(s.y); s.setFlipX(s.x > S.pos.x); }, onComplete: () => dialog(lines(K.praise, name), gift) });
+  sc.tweens.add({ targets: s, x: to.x, y: to.y, duration: 1500, onUpdate: () => { s.setDepth(s.y); s.setFlipX(s.x > S.pos.x); }, onComplete: () => dialog(lines(K.praise, name), reply) });
 }

@@ -428,7 +428,7 @@ export function choose(name, text, options, onPick) {
   dlg = { lines: [[fill(name), fill(text)]], i: 0, choice: true };
   const d = $('dialog'); d.hidden = false; showLine();
   let box = $('dlgChoices'); if (!box) { box = document.createElement('div'); box.id = 'dlgChoices'; box.className = 'dlg-choices'; d.appendChild(box); }
-  box.hidden = false; box.innerHTML = options.map((o, i) => `<button class="${i === 0 ? 'primary' : 'ghost'}" data-pick="${esc(o.id)}">${esc(o.label)}</button>`).join('');
+  box.hidden = false; box.innerHTML = options.map((o, i) => `<button class="${i === 0 ? 'primary' : 'ghost'}" data-pick="${esc(o.id)}">${esc(o.label)}${o.sub ? `<small class="dlg-sub">${esc(o.sub)}</small>` : ''}</button>`).join('');
   d.querySelector('.dlg-next').hidden = true;
   box.onclick = e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); dlg = null; d.hidden = true; box.hidden = true; d.querySelector('.dlg-next').hidden = false; onPick(b.dataset.pick); };
 }
@@ -2789,4 +2789,10 @@ function bindVehicle(body) {
     if (a === 'off') return done(G.vehDismount()); if (a === 'park') return done(G.vehPark(id)); if (a === 'store') return done(G.vehStore(id)); if (a === 'out') return done(G.vehBringOut(id));
   };
   body.onsubmit = e => { e.preventDefault(); const f = e.target.closest('[data-vn]'); if (f && G.vehRename(+f.dataset.vn, f.querySelector('input').value)) toast('Renamed.', 'good'); done(); };
+}
+
+// v0.36.14: a big victory banner (title and a line under it) that fades on its own
+export function banner(title, sub) {
+  const b = document.createElement('div'); b.className = 'victory-banner'; b.innerHTML = `<div class="vb-title">${esc(title)}</div>${sub ? `<div class="vb-sub">${esc(sub)}</div>` : ''}`;
+  document.body.appendChild(b); setTimeout(() => b.classList.add('out'), 2600); setTimeout(() => b.remove(), 3600);
 }

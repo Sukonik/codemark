@@ -1160,15 +1160,18 @@
   "options": [
    {
     "id": "yes",
-    "label": "Yes, travel with me"
+    "label": "Yes, travel with me",
+    "sub": "He joins your party. Press F to command him."
    },
    {
     "id": "no",
-    "label": "No, I travel alone"
+    "label": "No, I travel alone",
+    "sub": "He stays unaligned. No hard feelings."
    },
    {
     "id": "maybe",
-    "label": "Maybe, ask me again"
+    "label": "Maybe, ask me again",
+    "sub": "He will meet you again in Kingdom 7."
    }
   ],
   "yes": [
@@ -1187,6 +1190,42 @@
   "logNo": "Jon Saphir said goodbye and travels alone",
   "logMaybe": "Jon Saphir will meet you again in Kingdom 7",
   "toastYes": "Jon Saphir joins you. Menu > People > Followers.",
-  "toastMaybe": "Jon will meet you again in Kingdom 7."
+  "toastMaybe": "Jon will meet you again in Kingdom 7.",
+  "replyAsk": "He is grinning at you, and he is clearly waiting for a reply.",
+  "replies": [
+   {
+    "id": "thanks",
+    "label": "Thanks. It was a close one.",
+    "say": [
+     "Close is the right word. I counted the window. One and a half seconds, and you spent about one of them aiming. I would have used all of them to panic."
+    ]
+   },
+   {
+    "id": "rock",
+    "label": "You hid behind a rock?",
+    "say": [
+     "A small rock. A strategic rock. I will not be taking questions about the rock. Although, in my defence, it did get very warm."
+    ]
+   },
+   {
+    "id": "books",
+    "label": "What old books?",
+    "say": [
+     "The Scriptorium in Lumot keeps a shelf nobody dusts, and a lit lamp in Kawayan that nobody can explain. I think they are the same story, told in two places. I will tell you once I understand it. Tab four has opinions."
+    ]
+   }
+  ],
+  "giftShow": "You got the {weapon}: a super tier {family} with a {buff} edge. Check the weapon wheel (Q) to equip it.",
+  "kit": [
+   "Here is my offer, so you can say yes with open eyes. I carry a net, a notebook and a wand that cracks the air in a ring. If a beast is armored, the crack stuns its guard and your hits count again. I also talk a great deal. You can mute that in the follower menu."
+  ],
+  "yesBeside": "Jon falls into step beside you like he has done it for years. He has not.",
+  "victory": {
+   "banner": "URULOK IS FELLED",
+   "sub": "The hoard is yours.",
+   "lines": [
+    "The fires in the mountain go out one at a time. Somewhere behind a very small rock, someone starts clapping."
+   ]
+  }
  }
 }
