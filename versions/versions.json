@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.33.6",
+   "name": "Reef Kitchen",
+   "date": "2026-12-12",
+   "commit": "a4aafec",
+   "summary": "Three Coral Square shops get a hearth and five reef dishes, each with a timed meal buff.",
+   "highlights": [
+    "Hearth at Warung Arus, The Thatch Inn and The Anemone Inn",
+    "Five reef dishes: coconut rice, salt-grilled mackerel, sambal snapper, reef stew, pearl congee",
+    "Each dish heals and gives a timed buff",
+    "Cooking levels 3 to 9"
+   ],
+   "screenshots": [
+    "reef-kitchen-hearth.jpg",
+    "reef-kitchen-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.33.5",
    "name": "Vent Spring and Coral Sand Garden",
    "date": "2026-12-12",

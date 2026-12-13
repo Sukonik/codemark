@@ -13,7 +13,10 @@
     "marisol_inn",
     "gateway_inn",
     "dunmore_inn",
-    "kingsreach_inn"
+    "kingsreach_inn",
+    "cs_warung_arus",
+    "cs_thatch_inn",
+    "cs_anemone_inn"
    ]
   },
   "anvil": {
@@ -866,6 +869,78 @@
    "makes": {},
    "gear": "diamond_pendant",
    "xp": 145
+  },
+  {
+   "id": "r_nasi_kelapa",
+   "station": "hearth",
+   "name": "Coconut rice",
+   "level": 3,
+   "needs": {
+    "rice": 2,
+    "coconut": 1
+   },
+   "makes": {
+    "nasi_kelapa": 1
+   },
+   "xp": 16
+  },
+  {
+   "id": "r_salt_mackerel",
+   "station": "hearth",
+   "name": "Salt-grilled mackerel",
+   "level": 4,
+   "needs": {
+    "mackerel": 1,
+    "sea_salt": 1
+   },
+   "makes": {
+    "salt_mackerel": 1
+   },
+   "xp": 18
+  },
+  {
+   "id": "r_sambal_snapper",
+   "station": "hearth",
+   "name": "Sambal snapper",
+   "level": 6,
+   "needs": {
+    "snapper": 1,
+    "sambal": 1
+   },
+   "makes": {
+    "sambal_snapper": 1
+   },
+   "xp": 28
+  },
+  {
+   "id": "r_reef_stew",
+   "station": "hearth",
+   "name": "Reef stew",
+   "level": 7,
+   "needs": {
+    "mackerel": 1,
+    "coconut": 1,
+    "sambal": 1
+   },
+   "makes": {
+    "reef_stew": 1
+   },
+   "xp": 34
+  },
+  {
+   "id": "r_pearl_congee",
+   "station": "hearth",
+   "name": "Pearl congee",
+   "level": 9,
+   "needs": {
+    "rice": 3,
+    "pearl": 1,
+    "sea_salt": 1
+   },
+   "makes": {
+    "pearl_congee": 1
+   },
+   "xp": 48
   }
  ]
 }
