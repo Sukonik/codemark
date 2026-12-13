@@ -44,6 +44,18 @@ assert.equal(G.recruitWhy(NPC.shir), '', 'joins after the duel'); assert.ok(G.jo
 assert.ok(!G.duelReady('shir'), 'a day between rematches');
 assert.ok(G.recruitWhy(NPC.nao), 'the others still wait for their own duel');
 const w = G.followerWeapon(NPC.shir); assert.equal(w.id, 'tp_margin_wand');
+// ---- v0.36.7 the Roll of Seven, the rank board and the deeds ----
+const T = G.teaParty(); assert.ok(T && T.ranks.length === 8 && T.ranks[7].wins === 7 && T.keepers.includes('sol_arceo'));
+assert.doesNotMatch(JSON.stringify(T), /[\u2013\u2014]/, 'no dashes in the board');
+assert.equal(G.teaMembers().length, 7); assert.equal(G.teaWins(), 1); assert.equal(G.teaRank(), 1);
+assert.equal(G.teaStatus('shir'), 'party'); assert.equal(G.teaStatus('nao'), 'met');
+assert.ok(G.S.deeds.includes('tea:first'), 'first duel earns A Seat at the Table'); assert.ok(!G.S.deeds.includes('tea:four'));
+assert.ok(G.teaClaimable(1) && !G.teaClaimable(2) && !G.teaClaimable(0)); const g1 = G.S.gold; assert.equal(G.teaClaim(1).name, 'Guest of the Table'); assert.equal(G.S.gold, g1 + 100); assert.ok(!G.teaClaimable(1), 'claimed once'); assert.equal(G.teaClaim(1), null);
+for (const id of ['nao', 'aka', 'mari']) G.duelOutcome(id, true);
+assert.equal(G.teaRank(), 4); assert.ok(G.S.deeds.includes('tea:four')); assert.ok(!G.S.deeds.includes('combat:tea_party'));
+for (const id of ['will', 'kana', 'misa']) G.duelOutcome(id, true);
+assert.equal(G.teaRank(), 7); assert.ok(G.S.deeds.includes('combat:tea_party'), 'Tea for Seven'); assert.ok(G.teaClaimable(7)); G.teaClaim(7);
+assert.equal(G.teaStatus('misa'), 'won');
 // ---- the new duel rules: Aka and Misa throw their fans without being enraged ----
 for (const id of ['aka', 'misa']) { const def = J[id].def, st = newBoss(def, 0); let storms = 0; for (let t = 0; t < 20000 && storms === 0; t += 100) { const r = bossStep(def, st, { dist: 150, ux: 1, uy: 0 }, t); storms += r.acts.filter(a => a.t === 'storm').length; } assert.ok(storms > 0 && !st.enraged, id + ' storm before the rage'); }
 { const def = J.shir.def, st = newBoss(def, 0); let solar = 0; for (let t = 0; t < 12000; t += 100) solar += bossStep(def, st, { dist: 200, ux: 1, uy: 0 }, t).acts.filter(a => a.t === 'solar').length; assert.ok(solar >= 1, 'Shir telegraphs beams'); }

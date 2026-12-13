@@ -50,7 +50,10 @@ def add_person(pid, name, role, age, k, x, y, lines, L, extra=None):
     r = rec(pid, name, age, 36700 + k, L); r["kingdom"] = "Merienda Green (Shademere)"; r["variant"] = "exp1_teaparty_" + pid
     sj["people"][pid] = r
 for P in LOCALS: add_person(P["id"], P["name"], P["role"], P["age"], P["k"], P["x"], P["y"], P["lines"], P["look"])
+def named(pid):   # the seven are named characters: the same 64x64 Royal Papercraft v6 build as Jon Saphir
+    r = sj["people"][pid]; r["preset"].update(canvas_size="64x64", head_to_body_ratio="1:5", animation_frames={"idle": 6, "walk": 8, "action": 8}); r["border"] = True
 for k, m in enumerate(M): add_person(m["npc"], m["name"], f'{m["role"]} of the Tea Party Guild', m["age"], 20 + k, m["x"], m["y"], m["npclines"], m["look"], {"tea_party": m["id"]})
+for m in M: named(m["npc"])
 save("data/npcs.json", nj); save("data/sprites.json", sj)
 # signature weapons
 wj = load("data/weapons.json")
@@ -76,7 +79,7 @@ for m in M:
     hp, dmg, spd, xp, hitMs = d.pop("hp"), d.pop("damage"), d.pop("speed"), d.pop("xp"), d.pop("hitMs"); d.pop("healPct", None) if d.get("healPct") == 0.0 else None
     d["ai"] = ai
     jj["duels"][m["id"]] = {"npc": m["npc"], "name": m["name"], "gimmick": m["gimmick"], "teaParty": True,
-        "def": {"id": m["npc"], "name": m["name"], "jon": True, "duel": d, "art": "tp_" + m["id"], "paper": m["art"], "size": [44, 56] if not m["art"].get("small") else [40, 50], "hp": hp, "damage": dmg, "speed": spd, "xp": xp, "hitMs": hitMs, "meleeMult": 0.5, "mechanic": "duel", "duelId": m["id"]},
+        "def": {"id": m["npc"], "name": m["name"], "jon": True, "duel": d, "art": "tp_" + m["id"], "paper": m["art"], "size": [64, 64], "hp": hp, "damage": dmg, "speed": spd, "xp": xp, "hitMs": hitMs, "meleeMult": 0.5, "mechanic": "duel", "duelId": m["id"]},
         "gold": m["gold"], "cooldownDays": 1, "ask": m["ask"], "yes": m["yes"], "no": m["no"], "start": m["start"], "win": m["win"], "winFirst": m["winFirst"], "loss": m["loss"], "flee": m["flee"], "busy": m["busy"],
         "logWin": m["logWin"], "logLoss": m["logLoss"]}
 save("data/jon.json", jj)
@@ -114,4 +117,25 @@ for m in M:
 for P in LOCALS:
     upsert(grp, {"name": P["name"], "where": "Merienda Green", "who": f'{P["role"]}, age {P["age"]}.', "unique": "Lives and works on Merienda Green.", "design": {"appearance": f"{P['look']['hairstyle'].capitalize()} hair, {P['look']['outfit']}.", "signature": P["look"]["prop"], "hook": "Tea Party town."}, "setting": "Shademere", "kingdom": "Shademere", "design_status": "draft", "proposed": True}, key="name")
 save("docs/lore/characters.json", ch, 2)
+# v0.36.7 the rank board, the Roll of Seven and the deeds (data only; state is flags)
+jj = load("data/jon.json")
+jj["teaParty"] = {"keepers": ["sol_arceo", "mang_ruben_castillo"], "name": "The Tea Party Guild", "town": "Merienda Green",
+  "blurb": "Seven adventurers, one long table. Nobody joins by signing. Each of them is met in a fair duel on the Green, and each signs the Roll when they decide you are worth the road.",
+  "ranks": [
+   {"wins": 0, "name": "Visitor", "blurb": "You have found the Green. Say hello to someone."},
+   {"wins": 1, "name": "Guest of the Table", "blurb": "One cushion has your name on it now.", "reward": {"gold": 100, "items": {"hibiscus_tea": 2}}},
+   {"wins": 2, "name": "Tablemate", "blurb": "You are expected at tea.", "reward": {"gold": 150, "items": {"merienda_box": 2}}},
+   {"wins": 3, "name": "Regular", "blurb": "Tito sets your cup out before you ask.", "reward": {"gold": 200, "items": {"ube_cake": 3}}},
+   {"wins": 4, "name": "Fellow of the Green", "blurb": "More than half of them have decided about you.", "reward": {"gold": 300, "items": {"hibiscus_tea": 4}}},
+   {"wins": 5, "name": "Keeper of a Cushion", "blurb": "Five names on the Roll. The hall is warmer when you walk in.", "reward": {"gold": 400, "items": {"merienda_box": 3}}},
+   {"wins": 6, "name": "Nearly Seven", "blurb": "One cushion left. Everyone has an opinion about whose.", "reward": {"gold": 500, "items": {"ube_cake": 5}}},
+   {"wins": 7, "name": "The Seventh Cushion", "blurb": "Seven names, one long table, and a place for you at the end of it. Nobody sits at the end alone.", "reward": {"gold": 1000, "items": {"merienda_box": 5}}}],
+  "hints": {"unmet": "Somewhere on the Green. Say hello first.", "met": "Challenge them on the Green. Win a fair duel and they will think about it.", "tried": "You have seen their style. Come back tomorrow and try again.", "won": "The Roll is signed. Press F when you are ready to travel together.", "waiting": "Signed, and waiting at home until you call.", "party": "Traveling with you."}}
+save("data/jon.json", jj)
+cj = load("data/crest.json")
+for d in [{"id": "tea:first", "category": "combat", "name": "A Seat at the Table", "icon": "chalice", "description": "Win your first duel on Merienda Green and sign the Roll of Seven.", "when": {"type": "duels", "ids": [m["id"] for m in M], "count": 1}},
+          {"id": "tea:four", "category": "combat", "name": "Half the Table", "icon": "lantern", "description": "Win four Tea Party duels.", "when": {"type": "duels", "ids": [m["id"] for m in M], "count": 4}},
+          {"id": "combat:tea_party", "category": "combat", "name": "Tea for Seven", "icon": "chalice", "description": "Win all seven Tea Party duels. The Roll of Seven is complete.", "when": {"type": "duels", "ids": [m["id"] for m in M], "count": 7}}]:
+    upsert(cj["deeds"], d)
+save("data/crest.json", cj)
 print("tea party: 7 members (duels, followers, weapons), 8 townspeople, 5 shops, 3 items, 2 lots")

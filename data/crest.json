@@ -1450,6 +1450,66 @@
     "type": "guild",
     "id": "ketak"
    }
+  },
+  {
+   "id": "tea:first",
+   "category": "combat",
+   "name": "A Seat at the Table",
+   "icon": "chalice",
+   "description": "Win your first duel on Merienda Green and sign the Roll of Seven.",
+   "when": {
+    "type": "duels",
+    "ids": [
+     "shir",
+     "nao",
+     "aka",
+     "mari",
+     "will",
+     "kana",
+     "misa"
+    ],
+    "count": 1
+   }
+  },
+  {
+   "id": "tea:four",
+   "category": "combat",
+   "name": "Half the Table",
+   "icon": "lantern",
+   "description": "Win four Tea Party duels.",
+   "when": {
+    "type": "duels",
+    "ids": [
+     "shir",
+     "nao",
+     "aka",
+     "mari",
+     "will",
+     "kana",
+     "misa"
+    ],
+    "count": 4
+   }
+  },
+  {
+   "id": "combat:tea_party",
+   "category": "combat",
+   "name": "Tea for Seven",
+   "icon": "chalice",
+   "description": "Win all seven Tea Party duels. The Roll of Seven is complete.",
+   "when": {
+    "type": "duels",
+    "ids": [
+     "shir",
+     "nao",
+     "aka",
+     "mari",
+     "will",
+     "kana",
+     "misa"
+    ],
+    "count": 7
+   }
   }
  ],
  "box": {

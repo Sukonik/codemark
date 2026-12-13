@@ -824,6 +824,32 @@ function renderAdaptations() {
   return `<p>About ${Math.round(A.chance * 100)} in 100 foes are adapted. Weapons and spells with an element count as elemental, not plain. Met ${met} of ${total}.</p>
     <h4>Elements</h4><ul class="list">${els}</ul><h4>Mutations</h4><ul class="list">${muts}</ul><h4>Unique mutations</h4><p><small>Rare, and common on the toughest creatures.</small></p><ul class="list">${uni}</ul><h4>Absolute</h4><ul class="list">${abs}</ul>`;
 }
+// v0.36.7 The Tea Party Guild: the rank board and the Roll of Seven (data: jon.json teaParty; Sprite Studio v6 faces from the duel art)
+const tpFace = {};
+function teaFace(npc) {
+  if (tpFace[npc]) return tpFace[npc];
+  try { const sc = window.CODEMARK_GAME?.()?.scene?.scenes?.find(x => x.slimes), tx = sc?.textures?.get('boss_tp_' + npc.split('_')[0]); const src = tx?.getSourceImage?.(); if (src) { const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d'); g.drawImage(src, 0, 0); const px = g.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0; for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (px[(y * c.width + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    const w = x1 - x0 + 1, h = y1 - y0 + 1, o = document.createElement('canvas'); o.width = w; o.height = h; o.getContext('2d').drawImage(c, x0, y0, w, h, 0, 0, w, h); return (tpFace[npc] = o.toDataURL()); } } catch (e) { /* the card still works without a face */ }
+  return '';
+}
+function renderTeaParty() {
+  const T = G.teaParty(); if (!T) return '<p>Nothing here yet.</p>';
+  const wins = G.teaWins(), rk = G.teaRank(), cur = T.ranks[rk], nxt = T.ranks[rk + 1], mem = G.teaMembers(), found = (G.S.discovered || []).includes('merienda');
+  const stat = { unmet: ['Not met', '#9aa6b2'], met: ['Met', '#9fd0ff'], tried: ['Tried', '#ffd88a'], won: ['Signed', '#8fe0a0'], waiting: ['Signed, at home', '#8fe0a0'], party: ['With you', '#ffe08a'] };
+  const ladder = T.ranks.map((x, i) => { const got = i <= rk, claim = G.teaClaimable(i), done = x.reward && G.S.flags['tpRank_' + i];
+    const rw = x.reward ? `${x.reward.gold} gold${Object.entries(x.reward.items || {}).map(([k, n]) => `, ${n} ${esc(G.item(k)?.name || k)}`).join('')}` : 'No reward';
+    return `<li class="row"><span class="grow"><b style="${got ? '' : 'opacity:.55'}">${i + 1}. ${esc(x.name)}</b> <small>${x.wins} duel${x.wins === 1 ? '' : 's'}</small><br><small>${esc(x.blurb)}${x.reward ? ' Reward: ' + rw + '.' : ''}</small></span>${claim ? `<button class="r-btn primary" data-tpclaim="${i}">Claim</button>` : done ? '<span class="r-badge">Claimed</span>' : ''}</li>`; }).join('');
+  const cards = mem.map(m => { const st = G.teaStatus(m.id), [lab, col] = stat[st], won = st === 'won' || st === 'waiting' || st === 'party', seen = won || st === 'tried', f = m.follower, face = teaFace(m.npc);
+    return `<li class="row"><span style="width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:12px;background:${won ? 'rgba(232,200,104,.18)' : 'rgba(255,255,255,.06)'};border:1px solid ${won ? '#e8c868' : 'rgba(255,255,255,.15)'}">${face ? `<img src="${face}" alt="" style="max-width:52px;max-height:52px;image-rendering:pixelated;${st === 'unmet' ? 'filter:brightness(0) opacity(.5)' : ''}">` : ''}</span>
+      <span class="grow"><b>${st === 'unmet' ? '???' : esc(m.name)}</b> ${f ? `<small>${esc(f.roleLabel)}</small>` : ''} <span class="r-badge" style="border-color:${col};color:${col}">${lab}</span><br>
+      <small>${esc(T.hints[st])}</small>${seen ? `<br><small><span style="font-weight:700">Duel:</span> ${esc(m.gimmick)}</small>` : ''}${won ? `<br><small><span style="font-weight:700">${esc(f.buffName)}:</span> ${esc(f.buffText)}. Carries the ${esc(m.weapon?.name || 'signature weapon')}.</small>` : ''}</span></li>`; }).join('');
+  return `<p>${esc(T.blurb)}</p>${found ? '' : '<p><small>Find Merienda Green on the north border of Kingdom 6 to begin.</small></p>'}
+    <h4>Rank: ${esc(cur.name)}</h4><p><small>${wins} of 7 on the Roll.${nxt ? ` Next: ${esc(nxt.name)} at ${nxt.wins} duel${nxt.wins === 1 ? '' : 's'}.` : ' Nothing left to earn but the tea.'}</small></p>
+    <h4>The Roll of Seven</h4><ul class="list">${cards}</ul><h4>Rank board</h4><ul class="list">${ladder}</ul>`;
+}
+function bindTeaParty(body) {
+  body.onclick = e => { const b = e.target.closest('[data-tpclaim]'); if (!b) return; const x = G.teaClaim(+b.dataset.tpclaim); if (x) { toast(`Rank reward: ${x.name}`, 'gold big'); refreshHud(); renderSheet(); } };
+}
 export function openInvest(id) {
   const i = G.investments().find(x => x.id === id); if (!i) return;
   openSheet(i.name, [{
@@ -899,7 +925,7 @@ const MENU = [
   { id: 'spells', label: 'Magic', pages: ['magic'] },
   { id: 'quests', label: 'Quests', pages: ['quests', 'questCompass', 'jobs', 'story'] },
   { id: 'status', label: 'Status', pages: ['status'] },
-  { id: 'world', label: 'World', pages: ['worldmap', 'map', 'land', 'farm', 'guilds', 'houses', 'bestiary', 'adapt', 'log'] },
+  { id: 'world', label: 'World', pages: ['worldmap', 'map', 'land', 'farm', 'guilds', 'teaparty', 'houses', 'bestiary', 'adapt', 'log'] },
   { id: 'business', label: 'Business', pages: ['books', 'reports', 'ventures'] },
   { id: 'people', label: 'People', pages: ['followers', 'companions', 'staff', 'horse', 'vehicle', 'markbook'] },
   { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
@@ -931,6 +957,7 @@ export function openMenu(active) {
     { id: 'reports', label: 'Reports', render: renderReports, on: bizOn() },
     { id: 'ventures', label: 'Businesses', render: renderVentures, bind: ventureBind, on: G.ownedVentures().length > 0 || G.S.crew.length > 0 },
     { id: 'guilds', label: 'Guilds', render: renderGuilds },
+    { id: 'teaparty', label: 'Tea Party', render: renderTeaParty, bind: bindTeaParty, on: (G.S.discovered || []).includes('merienda') || G.teaWins() > 0 },
     { id: 'houses', label: 'Houses', render: renderHouses },
     { id: 'bestiary', label: 'Bestiary', render: renderBestiary },
     { id: 'adapt', label: 'Adaptations', render: renderAdaptations },

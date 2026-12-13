@@ -2020,6 +2020,7 @@ export function met(c) {
     case 'met': return !!S.markbook.met[c.npc];
     case 'standing': return (S.kingdom?.standing || 0) >= c.min;
     case 'flag': return !!S.flags[c.id];
+    case 'duels': return (c.ids || []).filter(i => S.flags['duel_' + i]).length >= (c.count || (c.ids || []).length);   // v0.36.7: Tea Party duels won
     case 'discovered': return (S.discovered || []).includes(c.id);   // v0.21.4: a place you have found
   }
   return false;
@@ -3304,3 +3305,23 @@ export const adaptColor = ad => { const A = AD(); return ad?.element ? A.element
 // v0.36.5: the Bestiary's field notes. Keys: e:<element>, m:<mutation>, u:<unique>, abs. Written the first time one is seen.
 export function noteAdapt(ad) { if (!ad) return; const L = (S.adaptLog ||= {}); for (const k of [ad.element && 'e:' + ad.element, ...ad.mutations.map(m => 'm:' + m), ad.unique && 'u:' + ad.unique, ad.absolute && 'abs']) if (k) L[k] = (L[k] || 0) + 1; }
 export const hitElements = w => w ? (w.element ? [w.element] : w.blend || null) : null;
+
+// ---------- v0.36.7 The Tea Party Guild: the Roll of Seven and the rank board (data: jon.json teaParty; state: flags only) ----------
+export const teaParty = () => D.jon?.teaParty || null;
+export const teaMembers = () => Object.entries(D.jon?.duels || {}).filter(([, d]) => d.teaParty).map(([id, d]) => ({ id, npc: d.npc, name: d.name, gimmick: d.gimmick, weapon: weaponDef(followerDef(d.npc)?.weapon), follower: followerDef(d.npc) }));
+export function teaStatus(id) {              // unmet, met, tried (lost at least once), won, party or waiting
+  const d = D.jon.duels[id]; if (!d) return 'unmet';
+  if (isActive(d.npc)) return 'party';
+  if (S.flags['duel_' + id]) return S.followers.waiting?.[d.npc] ? 'waiting' : 'won';
+  if (S.jon.duels[id]?.losses) return 'tried';
+  return S.markbook.met[d.npc] ? 'met' : 'unmet';
+}
+export const teaWins = () => teaMembers().filter(m => S.flags['duel_' + m.id]).length;
+export function teaRank() { const T = teaParty(), w = teaWins(); let r = 0; (T?.ranks || []).forEach((x, i) => { if (w >= x.wins) r = i; }); return r; }
+export const teaClaimable = i => { const x = teaParty()?.ranks?.[i]; return !!x && x.reward && teaWins() >= x.wins && !S.flags['tpRank_' + i]; };
+export function teaClaim(i) {
+  if (!teaClaimable(i)) return null; const x = teaParty().ranks[i], r = x.reward;
+  S.flags['tpRank_' + i] = true; if (r.gold) { S.gold += r.gold; S.stats.earned += r.gold; emit('gold'); }
+  for (const [id, n] of Object.entries(r.items || {})) give(id, n);
+  logEvent(`Tea Party rank: ${x.name}`); checkDeeds(); autosave(); return x;
+}

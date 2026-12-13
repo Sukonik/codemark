@@ -101,7 +101,7 @@ function duelEnd(sc, sl) { sl.s.destroy(); if (sc.duelNpc) { sc.duelNpc.s.setVis
 function duelDown(sc, sl, def) {
   const C = G.D.jon.duels[def.duelId], S = G.S, first = !(S.jon.duels[def.duelId]?.wins); stopFight(sc); sc.cameras.main.flash(250, 255, 255, 255); G.addXp('melee', def.xp);
   const gold = G.duelOutcome(def.duelId, true); busy = true;
-  dialog(lines(first ? C.winFirst : C.win, C.name), () => { toast(`+${gold} gold`, 'gold big'); refreshHud(); duelEnd(sc, sl); busy = false; });
+  dialog(lines(first ? C.winFirst : C.win, C.name), () => { toast(`+${gold} gold`, 'gold big'); if (C.teaParty && first) toast(`The Roll of Seven: ${C.name} signs`, 'good'); refreshHud(); duelEnd(sc, sl); busy = false; });
 }
 function duelLost(sc, def) {
   const C = G.D.jon.duels[def.duelId], S = G.S, sl = stopFight(sc); if (!sl) return; S.hp = S.maxHp; refreshHud(); G.duelOutcome(def.duelId, false); busy = true;

@@ -315,8 +315,8 @@
      "propc": "#8fb8ff"
     },
     "size": [
-     44,
-     56
+     64,
+     64
     ],
     "hp": 330,
     "damage": 4,
@@ -415,8 +415,8 @@
      "cape": "#9a3a2a"
     },
     "size": [
-     44,
-     56
+     64,
+     64
     ],
     "hp": 500,
     "damage": 6,
@@ -514,8 +514,8 @@
      "small": true
     },
     "size": [
-     40,
-     50
+     64,
+     64
     ],
     "hp": 290,
     "damage": 5,
@@ -613,8 +613,8 @@
      "ribbon": "#8fd0a0"
     },
     "size": [
-     44,
-     56
+     64,
+     64
     ],
     "hp": 360,
     "damage": 3,
@@ -705,8 +705,8 @@
      "tall": true
     },
     "size": [
-     44,
-     56
+     64,
+     64
     ],
     "hp": 390,
     "damage": 5,
@@ -802,8 +802,8 @@
      "ribbon": "#e08030"
     },
     "size": [
-     44,
-     56
+     64,
+     64
     ],
     "hp": 410,
     "damage": 5,
@@ -900,8 +900,8 @@
      "ribbon": "#fff0a0"
     },
     "size": [
-     44,
-     56
+     64,
+     64
     ],
     "hp": 350,
     "damage": 4,
@@ -1034,5 +1034,106 @@
   "And when I am done here, I am going back to Shademere, kingdom six. The swamp country, east and south. Old books, and a conversation I owe somebody.",
   "Look for the one lamp in the swamp that is still lit. Come find me there if the plaza gets too quiet."
  ],
- "destinationLog": "Jon Saphir is heading to Shademere, kingdom six: the one lit lamp in the swamp"
+ "destinationLog": "Jon Saphir is heading to Shademere, kingdom six: the one lit lamp in the swamp",
+ "teaParty": {
+  "keepers": [
+   "sol_arceo",
+   "mang_ruben_castillo"
+  ],
+  "name": "The Tea Party Guild",
+  "town": "Merienda Green",
+  "blurb": "Seven adventurers, one long table. Nobody joins by signing. Each of them is met in a fair duel on the Green, and each signs the Roll when they decide you are worth the road.",
+  "ranks": [
+   {
+    "wins": 0,
+    "name": "Visitor",
+    "blurb": "You have found the Green. Say hello to someone."
+   },
+   {
+    "wins": 1,
+    "name": "Guest of the Table",
+    "blurb": "One cushion has your name on it now.",
+    "reward": {
+     "gold": 100,
+     "items": {
+      "hibiscus_tea": 2
+     }
+    }
+   },
+   {
+    "wins": 2,
+    "name": "Tablemate",
+    "blurb": "You are expected at tea.",
+    "reward": {
+     "gold": 150,
+     "items": {
+      "merienda_box": 2
+     }
+    }
+   },
+   {
+    "wins": 3,
+    "name": "Regular",
+    "blurb": "Tito sets your cup out before you ask.",
+    "reward": {
+     "gold": 200,
+     "items": {
+      "ube_cake": 3
+     }
+    }
+   },
+   {
+    "wins": 4,
+    "name": "Fellow of the Green",
+    "blurb": "More than half of them have decided about you.",
+    "reward": {
+     "gold": 300,
+     "items": {
+      "hibiscus_tea": 4
+     }
+    }
+   },
+   {
+    "wins": 5,
+    "name": "Keeper of a Cushion",
+    "blurb": "Five names on the Roll. The hall is warmer when you walk in.",
+    "reward": {
+     "gold": 400,
+     "items": {
+      "merienda_box": 3
+     }
+    }
+   },
+   {
+    "wins": 6,
+    "name": "Nearly Seven",
+    "blurb": "One cushion left. Everyone has an opinion about whose.",
+    "reward": {
+     "gold": 500,
+     "items": {
+      "ube_cake": 5
+     }
+    }
+   },
+   {
+    "wins": 7,
+    "name": "The Seventh Cushion",
+    "blurb": "Seven names, one long table, and a place for you at the end of it. Nobody sits at the end alone.",
+    "reward": {
+     "gold": 1000,
+     "items": {
+      "merienda_box": 5
+     }
+    }
+   }
+  ],
+  "hints": {
+   "unmet": "Somewhere on the Green. Say hello first.",
+   "met": "Challenge them on the Green. Win a fair duel and they will think about it.",
+   "tried": "You have seen their style. Come back tomorrow and try again.",
+   "won": "The Roll is signed. Press F when you are ready to travel together.",
+   "waiting": "Signed, and waiting at home until you call.",
+   "party": "Traveling with you."
+  }
+ }
 }
