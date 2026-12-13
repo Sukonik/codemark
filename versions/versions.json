@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.36.15",
+   "name": "The Marksman's Rack",
+   "date": "2026-12-13",
+   "commit": "b376475",
+   "summary": "Every weapon forge now sells ranged pack weapons on a Marksman's Rack: five pieces a day, priced by rarity, so anyone can buy a way to hit Urulok's weak patch. Legendary pieces stay found-only.",
+   "highlights": [
+    "New Marksman's Rack tab at every weapon forge",
+    "Five ranged pack weapons a day, different at each forge",
+    "Common 160, uncommon 420, rare 1100, epic 3200 gold; legendary is never sold",
+    "Opens once Yuhold has been found",
+    "No save changes"
+   ],
+   "screenshots": [
+    "01-rack.jpg",
+    "02-bought.jpg",
+    "03-phone.jpg"
+   ]
+  },
+  {
    "version": "v0.36.14",
    "name": "Urulok Victory",
    "date": "2026-12-13",
