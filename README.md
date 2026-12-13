@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.36.12 Urulok in Nate's Art** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.36.12/) · [guide](#urulok-in-nate-s-art-v03612)) 2026-12-13. v0.36.12: Urulok in the supplied layered-paper art, with breathing, roar and glow overlays.
+
 **v0.36.11 Urulok Redrawn** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.36.11/) · [guide](#urulok-redrawn-v03611)) 2026-12-13. v0.36.11: Urulok redrawn in a layered torn-paper 2D style.
 
 **v0.36.10 Shademere's Four Bosses** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.36.10/) · [guide](#shademere-s-four-bosses-v03610)) 2026-12-13. v0.36.10: Shademere's four bosses and four dungeons, with Urulok's Hoard the largest.
@@ -440,7 +442,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.36.11) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.36.12) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.36.12** Urulok in Nate's Art | 2026-12-13 | Urulok real art at 350 px with breathing, roar and glow overlays | [Play](https://sukonik.github.io/codemark/versions/v0.36.12/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.12/m/) | [source](https://github.com/Sukonik/codemark/commit/5346967) |
 | **v0.36.11** Urulok Redrawn | 2026-12-13 | Urulok redrawn: layered torn-paper 2D art | [Play](https://sukonik.github.io/codemark/versions/v0.36.11/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.11/m/) | [source](https://github.com/Sukonik/codemark/commit/8a633d6) |
 | **v0.36.10** Shademere's Four Bosses | 2026-12-13 | Shademere four dungeons and bosses (Kapre, Tikbalang added), Urulok's Hoard largest | [Play](https://sukonik.github.io/codemark/versions/v0.36.10/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.10/m/) | [source](https://github.com/Sukonik/codemark/commit/fb22b78) |
 | **v0.36.9** Urulok, the Great Fire Drake | 2026-12-13 | Urulok the Great Fire Drake: deflecting scales, regen, stun window, Kingdom 6 key boss | [Play](https://sukonik.github.io/codemark/versions/v0.36.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.9/m/) | [source](https://github.com/Sukonik/codemark/commit/2ff43e6) |
@@ -1234,6 +1237,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Urulok in Nate's Art (v0.36.12)
+
+Urulok's real art.
 
 ## Urulok Redrawn (v0.36.11)
 
@@ -2252,7 +2259,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.36.11). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.36.12). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

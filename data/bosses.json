@@ -306,8 +306,20 @@
    "mechanic": "drake",
    "art": "urulok",
    "size": [
-    470,
-    316
+    547,
+    350
+   ],
+   "patch": [
+    0.665,
+    0.53
+   ],
+   "eye": [
+    0.734,
+    0.276
+   ],
+   "mouth": [
+    0.75,
+    0.37
    ],
    "jonAfter": true,
    "drake": {
