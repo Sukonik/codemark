@@ -2863,6 +2863,72 @@
      "lampTrailDone": true
     }
    }
+  },
+  {
+   "id": "unlit_road",
+   "title": "The Unlit Road",
+   "giver": "ramon_abiad",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lampTrailDone"
+    }
+   ],
+   "hint": "Kapitan Ramon Abiad in Lumot knows what the Lamplit Folio points to: the Unlit Road, north of Merienda Green. The way to Kingdom 7.",
+   "done": [
+    [
+     "Ramon",
+     "Past the gate already? Good. Lumot will keep the lamp. You go and find out what is at the end of the road."
+    ]
+   ],
+   "steps": [
+    {
+     "text": "Show Kapitan Ramon Abiad the Lamplit Folio.",
+     "dialog": [
+      [
+       "Ramon",
+       "The Lamplit Folio. Sising wrote to me about it. It points to a road of lamps that the old guides cut, north of the Tea Party green. Nobody has lit them in my lifetime."
+      ],
+      [
+       "Ramon",
+       "The gate at the top of Merienda Green is shut. Warden Pia Lacson has the bar. Bring her the folio, six coconuts for lamp oil and two lengths of abaca rope for the line. I will tell her you are coming."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Pia Lacson the folio, six coconuts and two lengths of abaca rope at the north gate of Merienda Green.",
+     "wait": {
+      "flag": "k7RoadOpen"
+     },
+     "mapTargets": [
+      {
+       "npc": "pia_lacson"
+      }
+     ],
+     "again": [
+      [
+       "Ramon",
+       "Pia keeps the gate at the north edge of Merienda Green. The folio, six coconuts, two lengths of rope. The Palengke in Kawayan sells the rope and the coconuts."
+      ]
+     ]
+    },
+    {
+     "text": "Look north.",
+     "dialog": [
+      [
+       "Pia",
+       "There it is. The Unlit Road. It runs north into a dry, wide country, and past that it is a story. It is DRAFT, so write your own."
+      ]
+     ]
+    }
+   ],
+   "reward": {
+    "gold": 800,
+    "flags": {
+     "unlitRoadDone": true
+    }
+   }
   }
  ]
 }

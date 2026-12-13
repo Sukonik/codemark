@@ -1442,6 +1442,7 @@ for _b in CS_BUILDINGS:
 crect(813, 598, 816, 602, "n")
 CORAL_PLACES = [{"id": "coral_wilds", "name": "The Coral Wilds", "rect": [811, 553, 866, 647], "underwater": True, "wild": True},
                 {"id": "coral_square", "name": "Coral Square", "rect": [870, 562, 918, 638], "underwater": True}]
+UNLIT_GATE = {"id": "unlit_road_gate", "name": "The North Gate", "rect": [750, 257, 882, 257], "back": [818, 262], "flag": "k7RoadOpen", "msg": "The north gate of Merienda Green is barred. Warden Pia Lacson, just this side of it, opens it only for guides' blessing and the Lamplit Folio. Kapitan Ramon Abiad in Lumot starts that road."}   # v0.36.20: the Unlit Road, the way to Kingdom 7 (not built yet)
 CORAL_GATE = {"id": "coral_gate_wall", "name": "The Coral Gate", "rect": [866, 596, 869, 603], "back": [864, 600], "flag": "coralSquareOpen", "msg": "The reef wall is shut. The Coral Gate warden will open it for a town key."}
 # ---------- v0.36.2 Shademere (DRAFT, Kingdom 6, Philippines inspired): a swamp-and-lagoon country north of Tirtana. A sea lane runs north from Tirtana's north pier into a gulf, and Kawayan, a stilt-and-boardwalk town, stands on its south shore. The rest of the arm (x 700-919, y 300-540) stays void for the next slices. ----------
 crect(746, 470, 774, 551, "~")                                                   # the sea lane north from Tirtana
@@ -1882,7 +1883,7 @@ def _tc(tid, gr):
     return _chmap[k]
 _rng = _r.Random(2401)
 def _pick(mix): return _rng.choices(list(mix), weights=list(mix.values()))[0]
-world["places"] += CORAL_PLACES; world["gates"].append(CORAL_GATE); world["dives"] = CORAL_DIVES; world["surfaces"] = CORAL_SURFACES
+world["places"] += CORAL_PLACES; world["gates"].append(CORAL_GATE); world["gates"].append(UNLIT_GATE); world["dives"] = CORAL_DIVES; world["surfaces"] = CORAL_SURFACES
 world["chests"] += CORAL_CHESTS; world["lamps"] += CORAL_LAMPS; world["spawns"] += CORAL_SPAWNS + SH_SPAWNS + LM_SPAWNS
 _pl = {p["id"]: p["rect"] for p in world["places"]}
 NN = len(north)

@@ -8344,6 +8344,21 @@
         "kingdom": "Shademere",
         "design_status": "draft",
         "proposed": true
+      },
+      {
+        "name": "Pia Lacson",
+        "where": "Merienda Green",
+        "who": "Warden of the North Gate, age 37, from Merienda Green.",
+        "unique": "Keeps the gate onto the Unlit Road, the way to Kingdom 7.",
+        "design": {
+          "appearance": "Braided hair, a plain coat and scarf, a lantern.",
+          "signature": "lantern",
+          "hook": "Will not open the gate for the merely curious."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
       }
     ],
     "Tea Party Guild (proposed)": [
