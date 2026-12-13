@@ -1,4 +1,5 @@
 // The world scene: terrain, props, people, slimes, light, and the action button.
+import { calmCamera } from './calm.js';
 import { lite } from './viewport.js';
 import * as G from './state.js';
 import * as Maps from './maps.js';
@@ -25,6 +26,7 @@ export class WorldScene extends Phaser.Scene {
   constructor() { super('world'); }
 
   create() {
+    calmCamera(this.cameras.main);   // v0.36.21: reduced motion turns off shakes and flashes
     const D = G.D, S = G.S, W = D.world;
     const NORTH = W.north?.rows || [];   // v0.21.6.1: land above row 0 (rows y = -N .. -1). Every old coordinate stays the same; oy is the offset into the grids.
     this.oy = NORTH.length; this.cols = W.width; this.rows = W.height + this.oy; const ALLROWS = [...NORTH, ...W.rows]; this.allRows = ALLROWS;
