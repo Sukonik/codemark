@@ -36,3 +36,7 @@ S = fresh(); assert.equal(G.jonK6Team('no'), 'no'); assert.ok(!G.partyIds().incl
 S = fresh(); assert.equal(G.jonK6Team('maybe'), 'maybe'); assert.ok(!G.partyIds().includes('jon_saphir') && S.flags.jonK6 === 'maybe' && S.flags.jonK7Meet && !S.flags.jonK6Yes);
 const N = rd('data/npcs.json').npcs.find(n => n.id === 'jon_saphir'); assert.ok(N && N.needsFlag === 'jonK6Yes' && rd('data/sprites.json').people.jon_saphir.name === N.name);
 console.log('Moon-Drinker\'s Hollow tests passed.');
+// v0.36.14: the victory and the longer Jon encounter (data only)
+{ const K2 = rd('data/jon.json').k6, U2 = rd('data/bosses.json').bosses.find(b => b.id === 'urulok');
+  assert.ok(K2.replies.length === 3 && K2.replies.every(r => r.id && r.label && r.say.length) && K2.kit.length && K2.giftShow.includes('{weapon}') && K2.options.every(o => o.sub) && U2.victory.banner && U2.victory.coins > 0, 'victory and Jon reply data');
+  assert.ok(!JSON.stringify(K2).includes('—'), 'no em dashes in Jon lines'); console.log('victory data ok'); }

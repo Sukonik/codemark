@@ -165,3 +165,11 @@ export function clearFx(sc) {
   for (const t of M.tiles) { t.stops.forEach(f => f()); t.objs.forEach(o => o.destroy()); }
   sc.magma = null;
 }
+
+// victory: a fountain of gold coins and glints over where he fell
+export function victoryBurst(sc, x, y, n) {
+  for (let i = 0; i < n; i++) sc.time.delayedCall(i * 40, () => {
+    const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.6, v = 90 + Math.random() * 170;
+    puff(sc, x + (Math.random() - 0.5) * 80, y, { r: 3 + Math.random() * 3, col: Math.random() < 0.3 ? 0xfff3c0 : 0xffc83a, a: 1, vx: Math.cos(a) * v * 0.6, vy: Math.sin(a) * v + 90, ms: 1300 + Math.random() * 600, grow: 0.9, ease: 'Quad.easeOut' });
+  });
+}

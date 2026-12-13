@@ -429,7 +429,12 @@
      "gear": "urulok_heartscale",
      "once": true
     }
-   ]
+   ],
+   "victory": {
+    "banner": "URULOK IS FELLED",
+    "sub": "The hoard is yours.",
+    "coins": 46
+   }
   },
   {
    "id": "kapre",
