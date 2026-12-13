@@ -10061,6 +10061,37 @@
      "lines": [
       "Four coconuts for the oil and a piece of sea glass for the lens. The lamp is not out, but it was getting tired. There. Watch it brighten. That is as close to a thank you as a lamp gets."
      ]
+    },
+    {
+     "if": [
+      "litLampFed",
+      "urulokSlain"
+     ],
+     "unless": [
+      "dryHalfGot"
+     ],
+     "atQuest": [
+      "two_halves",
+      1
+     ],
+     "set": [
+      "dryHalfGot"
+     ],
+     "give": {
+      "dry_folio": 1
+     },
+     "toast": "Tala gives you the dry folio",
+     "log": "House {house} was given the dry half of the Lamp Archive by Tala Mangubat",
+     "lines": [
+      [
+       "Tala",
+       "Sising sent you. Of course she did. She has been waiting a long time to be right about something."
+      ],
+      [
+       "Tala",
+       "These are the dry pages. The lamp has kept them since before my grandmother, and it only lets them out for someone who fed it and then walked out of a dragon's hill. You did both. Take them. Carefully. They are older than the building."
+      ]
+     ]
     }
    ]
   },
@@ -10404,7 +10435,47 @@
    "likes": [
     "bread"
    ],
-   "tags": "original fantasy RPG Lumot character"
+   "tags": "original fantasy RPG Lumot character",
+   "stages": [
+    {
+     "if": [
+      "dryHalfGot"
+     ],
+     "unless": [
+      "halvesJoined"
+     ],
+     "atQuest": [
+      "two_halves",
+      2
+     ],
+     "has": {
+      "dry_folio": 1
+     },
+     "take": {
+      "dry_folio": 1
+     },
+     "give": {
+      "lamplit_folio": 1
+     },
+     "set": [
+      "halvesJoined"
+     ],
+     "toast": "The two halves are joined",
+     "log": "House {house} joined the two halves of the Lamp Archive in Lumot",
+     "lines": [
+      [
+       "Sising",
+       "Dry half, from the lamp. Wet half, from me. Hold the pages flat for me. There."
+      ],
+      [
+       "Sising",
+       "Look at that. The ink comes up where the lamp touched it. It is a keeper's roll. Every name on it tended a light for someone out in the dark. The lamp in Kawayan. The drowned shelf here. And near the bottom, a smudge that I think was once a very long line of fire."
+      ]
+     ],
+     "history": false
+    }
+   ],
+   "quest": "two_halves"
   },
   {
    "id": "ate_merced_valdez",

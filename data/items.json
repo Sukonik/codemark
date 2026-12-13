@@ -2473,6 +2473,24 @@
    "blurb": "A box of snacks, a little tea and a napkin with a note. The note says: come back.",
    "icon": "pile",
    "cat": "food"
+  },
+  {
+   "id": "dry_folio",
+   "name": "Dry folio",
+   "value": 0,
+   "color": "#d8c79a",
+   "blurb": "Pages the Lit Lamp has kept dry for a very long time. They smell of coconut oil and warm glass.",
+   "icon": "feather",
+   "cat": "other"
+  },
+  {
+   "id": "lamplit_folio",
+   "name": "Lamplit Folio",
+   "value": 400,
+   "color": "#e8c15a",
+   "blurb": "A dry half and a wet half, finally bound together. The ink brightens when a lamp is near. DRAFT lore.",
+   "icon": "feather",
+   "cat": "treasure"
   }
  ],
  "fishing": {

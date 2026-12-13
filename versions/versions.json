@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.36.16",
+   "name": "The Two Halves",
+   "date": "2026-12-13",
+   "commit": "2e8cd1e",
+   "summary": "The Lit Lamp and Drowned Scriptorium lore trail Jon hinted at: after feeding the lamp and felling Urulok, Sising Lacsamana asks you to join the lamp's dry pages with her wet ones.",
+   "highlights": [
+    "New quest The Two Halves, from Sising Lacsamana in Lumot",
+    "Tala Mangubat gives you the dry folio in Kawayan",
+    "Sising joins the halves into the Lamplit Folio",
+    "Ends with a note from Jon Saphir; reward 600 gold",
+    "Optional; nothing is locked behind it",
+    "No save changes"
+   ],
+   "screenshots": [
+    "01-quest.jpg"
+   ]
+  },
+  {
    "version": "v0.36.15",
    "name": "The Marksman's Rack",
    "date": "2026-12-13",
