@@ -88,6 +88,7 @@ function defaults() {
     invest: {},
     trade: { earned: 0, sales: 0 },   // v0.24.2: the Sahrani caravan ledger
     bestiary: {},
+    adaptLog: {},   // v0.36.5: adaptations you have met (Bestiary > Adaptations)
     gate: { tollUntil: 0, motherDown: 0, motherDrop: false },
     animals: { tended: {} },
     farm: { beds: {} },                  // v0.12.7: garden beds on your land, by plot
@@ -3270,15 +3271,18 @@ const AD = () => D.items?.adaptations;
 export const adaptConfig = () => AD() || null;
 export function adaptEligible(cfg) { return !!cfg && !cfg.dboss && !cfg.boss && !cfg.neutral && !cfg.guaranteed && !cfg.yield; }
 export function rollAdaptation(cfg, rnd = Math.random) {
-  const A = AD(); if (!A || !adaptEligible(cfg) || rnd() >= A.chance) return null;
+  const A = AD(); if (!A || !adaptEligible(cfg)) return null;
+  const U = A.unique, sup = cfg.tier === 'super', uniq = U && rnd() < (sup ? U.superUniqueChance : U.uniqueChance) ? pickUnique(U, rnd) : null;
+  if (rnd() >= (sup && U ? U.superChance : A.chance)) return uniq ? { cls: 'unique', mutations: [], element: null, absolute: false, unique: uniq } : null;
   const classes = Object.entries(A.classes), total = classes.reduce((n, [, c]) => n + c.weight, 0);
   let r = rnd() * total, cls = classes[0];
   for (const c of classes) { r -= c[1].weight; if (r < 0) { cls = c; break; } }
   const pool = Object.keys(A.mutations).filter(m => !(m === 'summoning' && cfg.sea)), muts = [];
   while (muts.length < cls[1].mutations && pool.length) muts.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
   const els = Object.keys(A.elements), element = cls[1].element ? els[Math.floor(rnd() * els.length)] : null;
-  return { cls: cls[0], mutations: muts, element, absolute: !!(element && cls[1].absoluteChance && rnd() < cls[1].absoluteChance) };
+  return { cls: cls[0], mutations: muts, element, absolute: !!(element && cls[1].absoluteChance && rnd() < cls[1].absoluteChance), ...(uniq ? { unique: uniq } : {}) };
 }
+const pickUnique = (U, rnd) => { const ks = Object.keys(U).filter(k => U[k] && typeof U[k] === 'object'); return ks[Math.floor(rnd() * ks.length)]; };
 // How much of a hit lands. src is 'melee', 'ranged' or 'magic' (anything else, such as burn ticks, is untouched); el is the hit's element or elements (a weapon or a spell), or null for plain physical damage.
 export function adaptHit(ad, src, el) {
   const A = AD(); if (!ad || !A) return { mult: 1, note: null };
@@ -3293,7 +3297,9 @@ export function adaptHit(ad, src, el) {
   }
   return { mult, note };
 }
-export const adaptLabel = ad => { const A = AD(); if (!ad || !A) return ''; const e = ad.element && A.elements[ad.element]; return [ad.absolute ? 'Absolute' : '', e?.name, ...ad.mutations.map(m => A.mutations[m].name)].filter(Boolean).join(' '); };
+export const adaptLabel = ad => { const A = AD(); if (!ad || !A) return ''; const e = ad.element && A.elements[ad.element]; return [ad.absolute ? 'Absolute' : '', e?.name, ...ad.mutations.map(m => A.mutations[m].name), ad.unique && A.unique[ad.unique].name].filter(Boolean).join(' '); };
 export const adaptWeakness = ad => { const A = AD(); return ad?.element ? A.elements[ad.element].weak.map(w => A.elements[w].name).join(' or ') : ''; };
-export const adaptColor = ad => { const A = AD(); return ad?.element ? A.elements[ad.element].color : A.mutations[ad.mutations[0]]?.color || '#ffffff'; };
+export const adaptColor = ad => { const A = AD(); return ad?.element ? A.elements[ad.element].color : A.mutations[ad.mutations[0]]?.color || (ad?.unique && A.unique[ad.unique].color) || '#ffffff'; };
+// v0.36.5: the Bestiary's field notes. Keys: e:<element>, m:<mutation>, u:<unique>, abs. Written the first time one is seen.
+export function noteAdapt(ad) { if (!ad) return; const L = (S.adaptLog ||= {}); for (const k of [ad.element && 'e:' + ad.element, ...ad.mutations.map(m => 'm:' + m), ad.unique && 'u:' + ad.unique, ad.absolute && 'abs']) if (k) L[k] = (L[k] || 0) + 1; }
 export const hitElements = w => w ? (w.element ? [w.element] : w.blend || null) : null;
