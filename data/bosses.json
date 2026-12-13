@@ -235,6 +235,62 @@
      "n": 1
     }
    ]
+  },
+  {
+   "id": "bakunawa",
+   "name": "The Bakunawa",
+   "dungeon": "moon_hollow",
+   "since": "v0.36.8",
+   "flag": "bakunawaSlain",
+   "hp": 640,
+   "damage": 9,
+   "speed": 50,
+   "xp": 1500,
+   "hitMs": 1700,
+   "meleeMult": 0.06,
+   "mechanic": "breath",
+   "art": "bakunawa",
+   "size": [
+    150,
+    112
+   ],
+   "jonAfter": true,
+   "breath": {
+    "prowlMs": 5000,
+    "inhaleMs": 2800,
+    "stunMs": 6200,
+    "exposedMult": 1.8,
+    "exhaleMs": 1300,
+    "recoverMs": 1500,
+    "coneRange": 200,
+    "coneDmg": 9,
+    "bodyMult": 0.06
+   },
+   "intro": [
+    [
+     "",
+     "The water in the hollow goes still and silver. Something very long uncoils from the roots, with a crescent of pale light caught in its open jaws. It is eating the moon again, a little at a time."
+    ],
+    [
+     "",
+     "Its scales shrug off blows. Wait for it to inhale, then shoot or throw into its jaws."
+    ]
+   ],
+   "defeat": [
+    [
+     "",
+     "The Bakunawa lets go of the moon. The crescent drifts up through the roots, bright and a little dented, and the great serpent sinks into the black water without a sound."
+    ]
+   ],
+   "gold": 520,
+   "respawnDays": 7,
+   "drops": [
+    {
+     "since": "v0.36.8",
+     "gear": "moonwake_pearl",
+     "once": true
+    }
+   ]
   }
  ]
 }

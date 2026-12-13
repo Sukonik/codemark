@@ -1135,5 +1135,58 @@
    "waiting": "Signed, and waiting at home until you call.",
    "party": "Traveling with you."
   }
+ },
+ "k6": {
+  "name": "Jon Saphir",
+  "praise": [
+   [
+    "Hold on. Do not stand up yet, you will tip over. That was a very large animal."
+   ],
+   [
+    "Jon Saphir, in case the voice did not give it away. I was coming down the boardwalk for the old books, and then the whole hollow went silver. I have been watching from the roots."
+   ],
+   [
+    "That was the Bakunawa. The old stories say it eats the moon and the moon always comes back a little smaller. You fixed a few centuries of that in about five minutes. I am genuinely impressed. Tab two is weeping."
+   ]
+  ],
+  "gift": [
+   "Allow me. A great beast of Shademere does not fall without a prize. This was in my bag for exactly this sort of moment. I have no idea what it does yet. Take it."
+  ],
+  "giftNone": [
+   "I was going to give you a weapon, but you already own every one I was carrying. That is embarrassing for both of us. Here, take some coin. It is the same idea, but quieter."
+  ],
+  "giftGold": 800,
+  "ask": "One more thing. I travel alone because it is easier to be the legend that way. But you have a good rhythm. Would you like some company?",
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes, travel with me"
+   },
+   {
+    "id": "no",
+    "label": "No, I travel alone"
+   },
+   {
+    "id": "maybe",
+    "label": "Maybe, ask me again"
+   }
+  ],
+  "yes": [
+   "Then I am in. Press F and I will be on the list. Tab three wants a nickname. I will tell you which one later."
+  ],
+  "yesFull": [
+   "Then I am in. Your party is full right now, so I will wait in Kawayan. Open a seat and speak to me there. Press F once I am yours."
+  ],
+  "no": [
+   "Fair. That is fair. I understand a rhythm of one. The offer is gone, but the friendship is not. If you see a man in a midnight coat, wave."
+  ],
+  "maybe": [
+   "That is the most honest answer anyone has given me all year. I will see you in Kingdom 7. I am told it is bigger. I am told a lot of things."
+  ],
+  "logYes": "Jon Saphir joined you in Kingdom 6",
+  "logNo": "Jon Saphir said goodbye and travels alone",
+  "logMaybe": "Jon Saphir will meet you again in Kingdom 7",
+  "toastYes": "Jon Saphir joins you. Menu > People > Followers.",
+  "toastMaybe": "Jon will meet you again in Kingdom 7."
  }
 }

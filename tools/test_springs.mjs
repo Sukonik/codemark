@@ -14,5 +14,5 @@ for (const id of ids) {
 }
 for (const a of ids) for (const c of ids) if (a < c) { const p = W.buildings.find(x => x.id === a), q = W.buildings.find(x => x.id === c); assert.ok(p.x + p.w + 1 <= q.x || q.x + q.w + 1 <= p.x || p.y + p.h + 1 <= q.y || q.y + q.h + 1 <= p.y, `${a} and ${c} do not touch`); }
 assert.ok(B.shops.yh_baths.rooms.some(r => r.kind === 'night') && B.shops.yh_baths.rooms.some(r => r.kind === 'bath') && B.shops.yh_garden.rooms.some(r => r.kind === 'bath'));
-assert.equal(W.rows.length, 676, 'the map did not grow');
+assert.equal(W.rows.length, 700, 'the map did not grow');
 console.log('springs: all checks passed');

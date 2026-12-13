@@ -3325,3 +3325,16 @@ export function teaClaim(i) {
   for (const [id, n] of Object.entries(r.items || {})) give(id, n);
   logEvent(`Tea Party rank: ${x.name}`); checkDeeds(); autosave(); return x;
 }
+
+// ---------- v0.36.8 Jon Saphir after the Bakunawa: a random unique super weapon, then yes (follower), no (alone) or maybe (Kingdom 7) ----------
+export function jonK6Gift(rnd = Math.random) {
+  const K = D.jon.k6, pool = D.weapons.weapons.filter(w => w.unique && w.tier === 'super' && w.source?.kind !== 'follower' && !S.weapons.includes(w.id));
+  if (!pool.length) { S.gold += K.giftGold; S.stats.earned += K.giftGold; emit('gold'); return { gold: K.giftGold }; }
+  const w = pool[Math.floor(rnd() * pool.length)]; giveWeapon(w.id, 'found'); return { weapon: w };
+}
+export function jonK6Team(choice) {          // returns 'yes', 'yesFull', 'no' or 'maybe'
+  const K = D.jon.k6; S.flags.jonK6 = choice;
+  if (choice === 'yes') { S.flags.jonK6Yes = true; S.jon.friend = true; S.jon.friendAsked = true; meet('jon_saphir'); const joined = joinParty('jon_saphir'); logEvent(K.logYes); autosave(); return joined ? 'yes' : 'yesFull'; }
+  if (choice === 'maybe') { S.flags.jonK7Meet = true; logEvent(K.logMaybe); } else logEvent(K.logNo);
+  autosave(); return choice;
+}

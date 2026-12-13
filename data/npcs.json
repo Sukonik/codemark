@@ -10723,6 +10723,28 @@
    ],
    "tags": "original fantasy RPG Tea Party Guild character",
    "tea_party": "misa"
+  },
+  {
+   "id": "jon_saphir",
+   "name": "Jon Saphir",
+   "x": 818,
+   "y": 436,
+   "cloak": "#0e1dc4",
+   "skin": "#dba376",
+   "needsFlag": "jonK6Yes",
+   "proposed": true,
+   "where": "Kawayan",
+   "role": "Wandering duelist (DRAFT)",
+   "bio": "The traveler from the Voltgard stories, in blue armor and a midnight coat. Joins you in Kingdom 6 if you say yes after the Bakunawa. Existing character (data/jon.json), DRAFT lines here.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Jon Saphir follower",
+   "lines": [
+    "Tab three says hello. Tab one says it was never here. I am going to stand over here and think about whether the Palengke sells decent pastry.",
+    "I am not hiding. I am just a person who happens to be shaped like a legend. It is very tiring.",
+    "Whenever you are ready, press F. Or do not. I am enjoying the view."
+   ]
   }
  ]
 }

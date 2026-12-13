@@ -15,7 +15,7 @@ while (q.length) { const [x, y] = q.pop(); for (const [dx, dy] of [[1, 0], [-1, 
 assert.ok(seen.has(c.launch[1] * W.width + c.launch[0]), 'the lane reaches Kawayan');
 for (const d of [a, c]) assert.equal(W.rows[d.launch[1]][d.launch[0]], '~', d.id + ' launches from water');
 // people, shops, quest
-const P = N.filter(n => n.where === 'Kawayan'); assert.equal(P.length, 9);
+const P = N.filter(n => n.where === 'Kawayan' && !n.needsFlag); assert.equal(P.length, 9);
 for (const n of P) { assert.ok(n.proposed && n.lines.length >= 3 && !/—/.test(n.lines.join('')), n.id + ' is proposed with lines'); assert.ok(n.x >= kaw.rect[0] && n.x <= kaw.rect[2], n.id + ' is in town'); }
 for (const s of ['kw_palengke', 'kw_carinderia', 'kw_inn', 'kw_weavers', 'kw_init_spring']) { const sh = biz.shops[s]; assert.ok(sh && sh.proposed, s); for (const g of sh.sells) assert.ok(Object.keys(g.give).every(i => ids.has(i)), s + ' sells real items'); }
 assert.equal(biz.shops.kw_init_spring.rooms.length, 3, 'the spring has rest, bath and night');

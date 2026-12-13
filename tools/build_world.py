@@ -1640,6 +1640,15 @@ for _yy in range(624, 627):
     for _xx in range(189, 192): g[_yy][_xx] = "%"
 _gv_oy = len(g) + 2
 dungeons.append(carve_dungeon(len(dungeons), GEM_VAULT, _gv_oy))
+# v0.36.8 The Moon-Drinker's Hollow (DRAFT): Shademere's first dungeon, a mangrove undercroft in the swamp west of the boardwalk. Carved last so no earlier row moves.
+crect(801, 368, 807, 377, "j")                                                # a cleared yard (the swamp trees stay away from the door)
+crect(804, 372, 814, 372, "=")                                               # a plank spur off the boardwalk
+crect(803, 373, 805, 375, "%")                                               # the root-door (entrance is the middle of its top edge)
+MOON_HOLLOW = {"id": "moon_hollow", "name": "The Moon-Drinker's Hollow", "entrance": [804, 373], "pillars": [(13, 3), (13, 9), (24, 3), (24, 9), (19, 9), (19, 3), (16, 6)],
+               "glyphs": [(13, 3), (13, 9), (24, 3), (24, 9)],
+               "traps": [{"kind": "blade", "x": 16, "y": 14, "axis": "x", "range": 1, "ms": 1800, "dmg": 3}, {"kind": "blade", "x": 16, "y": 10, "axis": "x", "range": 1, "ms": 1500, "dmg": 3}, {"kind": "blade", "x": 16, "y": 8, "axis": "x", "range": 1, "ms": 1300, "dmg": 3}],
+               "torches": [(3, 15), (8, 15), (3, 19), (8, 19), (12, 17), (14, 12), (18, 12), (10, 3), (27, 3), (10, 10), (27, 10)]}
+dungeons.append(carve_dungeon(len(dungeons), MOON_HOLLOW, len(g) + 2))
 H = len(g)
 
 world = {
