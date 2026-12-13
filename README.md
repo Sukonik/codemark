@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.33.6 Reef Kitchen** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.33.6/) · [guide](#reef-kitchen-v0336)) 2026-12-12. v0.33.6: Reef Kitchen. Cook coconut rice, sambal snapper, reef stew and more at the Coral Square hearths.
+
 **v0.33.5 Vent Spring and Coral Sand Garden** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.33.5/) · [guide](#vent-spring-and-coral-sand-garden-v0335)) 2026-12-12. v0.33.5: Vent Spring and Coral Sand Garden. Soak in a warm vent pool in Coral Square, then walk the sand garden.
 
 **v0.35.3 Map Plan for Kingdoms 6 to 8** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.35.3/) · [guide](#map-plan-for-kingdoms-6-to-8-v0353)) 2026-12-12. v0.35.3: Map Plan. The World Map now has room for Kingdoms 6 and 7, and uncharted waters beyond.
@@ -408,7 +410,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.33.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.33.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.33.6** Reef Kitchen | 2026-12-12 | Reef Kitchen: hearths and five reef dishes in Coral Square | [Play](https://sukonik.github.io/codemark/versions/v0.33.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.33.6/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.33.5** Vent Spring and Coral Sand Garden | 2026-12-12 | Vent Spring (hot spring) and Coral Sand Garden in Coral Square | [Play](https://sukonik.github.io/codemark/versions/v0.33.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.33.5/m/) | [source](https://github.com/Sukonik/codemark/commit/0cd0a30) |
 | **v0.35.3** Map Plan for Kingdoms 6 to 8 | 2026-12-12 | World Map space reserved for Kingdoms 6 and 7 and the sealed sea | [Play](https://sukonik.github.io/codemark/versions/v0.35.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.35.3/m/) | [source](https://github.com/Sukonik/codemark/commit/c457eae) |
 | **v0.34** Joko's Yard | 2026-12-12 | Joko's Yard boatyard, Marine Research, diving upgrades | [Play](https://sukonik.github.io/codemark/versions/v0.34/) | [Phone](https://sukonik.github.io/codemark/versions/v0.34/m/) | [source](https://github.com/Sukonik/codemark/commit/d009bea) |
@@ -1186,6 +1189,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Reef Kitchen (v0.33.6)
+
+Reef Kitchen recipes.
 
 ## Vent Spring and Coral Sand Garden (v0.33.5)
 
@@ -2140,7 +2147,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.33.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.33.6). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

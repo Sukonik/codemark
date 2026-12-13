@@ -2164,6 +2164,96 @@
    "icon": "gem",
    "cat": "treasure",
    "blurb": "A ground-glass lens that makes your reef lamp see farther down."
+  },
+  {
+   "id": "nasi_kelapa",
+   "name": "Coconut rice",
+   "value": 14,
+   "color": "#f0e8d0",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 24,
+    "label": "Eat",
+    "meal": {
+     "kind": "swift",
+     "amount": 6,
+     "minutes": 15
+    }
+   },
+   "blurb": "Rice steamed in coconut milk. Light, sweet and quick on the feet."
+  },
+  {
+   "id": "salt_mackerel",
+   "name": "Salt-grilled mackerel",
+   "value": 16,
+   "color": "#c8b890",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 28,
+    "label": "Eat",
+    "meal": {
+     "kind": "guard",
+     "amount": 5,
+     "minutes": 15
+    }
+   },
+   "blurb": "Mackerel grilled over coconut husk with a crust of sea salt."
+  },
+  {
+   "id": "sambal_snapper",
+   "name": "Sambal snapper",
+   "value": 26,
+   "color": "#d04a2a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 36,
+    "label": "Eat",
+    "meal": {
+     "kind": "might",
+     "amount": 4,
+     "minutes": 15
+    }
+   },
+   "blurb": "Whole snapper under a hot red sambal. Eat slowly. You will want to run, and you will not be able to."
+  },
+  {
+   "id": "reef_stew",
+   "name": "Reef stew",
+   "value": 30,
+   "color": "#c89a5a",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 40,
+    "label": "Eat",
+    "meal": {
+     "kind": "guard",
+     "amount": 7,
+     "minutes": 20
+    }
+   },
+   "blurb": "Mackerel, coconut and sambal simmered in a clay pot until the broth goes gold."
+  },
+  {
+   "id": "pearl_congee",
+   "name": "Pearl congee",
+   "value": 46,
+   "color": "#f4f0e4",
+   "icon": "bowl",
+   "cat": "food",
+   "use": {
+    "heal": 52,
+    "label": "Eat",
+    "meal": {
+     "kind": "might",
+     "amount": 6,
+     "minutes": 20
+    }
+   },
+   "blurb": "Slow rice porridge finished with crushed sea salt and a shaving of pearl shell. Fit for a Ketak guildmaster."
   }
  ],
  "fishing": {
