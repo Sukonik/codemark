@@ -4,7 +4,7 @@
    "version": "v0.36.12",
    "name": "Urulok in Nate's Art",
    "date": "2026-12-13",
-   "commit": "pending",
+   "commit": "5346967",
    "summary": "Urulok, the Great Fire Drake, now uses the layered-paper dragon art at 350 px tall, with gameplay overlays: breathing, a roar when he rears back, a burning eye, a throat glow and the heart-patch glow.",
    "highlights": [
     "Urulok uses the supplied layered-paper dragon art, transparent and sized to 350 px tall",
