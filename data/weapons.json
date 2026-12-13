@@ -1371,6 +1371,2753 @@
     "kind": "join",
     "ref": "ketak"
    }
+  },
+  {
+   "id": "kunai",
+   "name": "Kunai Blades",
+   "type": "Kunai",
+   "damage": 3,
+   "cooldown": 220,
+   "reach": 100,
+   "color": "#8a98a8",
+   "shot": "dart",
+   "blurb": "Balanced throwing blades. Fast and light.",
+   "tier": "ok",
+   "rarity": "common",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "iron_kunai",
+   "name": "Iron Kunai",
+   "family": "kunai",
+   "tier": "epic",
+   "mult": 1.2,
+   "rarity": "uncommon",
+   "color": "#8a98a8",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "Balanced throwing blades. A better made one.",
+   "ranged": true
+  },
+  {
+   "id": "reinforced_kunai",
+   "name": "Reinforced Kunai",
+   "family": "kunai",
+   "tier": "epic",
+   "mult": 1.5,
+   "rarity": "rare",
+   "color": "#8a98a8",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "Balanced throwing blades. A better made one.",
+   "ranged": true
+  },
+  {
+   "id": "legendary_kunai",
+   "name": "Legendary Kunai",
+   "family": "kunai",
+   "tier": "super",
+   "mult": 1.9,
+   "rarity": "legendary",
+   "color": "#8a98a8",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "Balanced throwing blades. A better made one.",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 80,
+     "pct": 0.6
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "darts",
+   "name": "Darts",
+   "type": "Darts",
+   "damage": 2,
+   "cooldown": 200,
+   "reach": 100,
+   "color": "#c8a060",
+   "shot": "dart",
+   "blurb": "Quick little darts. They add up.",
+   "tier": "ok",
+   "rarity": "common",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "steel_darts",
+   "name": "Steel Darts",
+   "family": "darts",
+   "tier": "epic",
+   "mult": 1.3,
+   "rarity": "uncommon",
+   "color": "#c8a060",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "Quick little darts. A better made one.",
+   "ranged": true
+  },
+  {
+   "id": "barbed_darts",
+   "name": "Barbed Darts",
+   "family": "darts",
+   "tier": "epic",
+   "mult": 1.6,
+   "rarity": "rare",
+   "color": "#c8a060",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "Quick little darts. A better made one.",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "blowgun",
+   "name": "Blowgun",
+   "type": "Blowgun",
+   "damage": 2,
+   "cooldown": 350,
+   "reach": 150,
+   "color": "#7a8a4a",
+   "shot": "dart",
+   "blurb": "A hollow reed and a poisoned dart. Quiet and patient.",
+   "tier": "ok",
+   "rarity": "uncommon",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "venom_blowgun",
+   "name": "Venom Blowgun",
+   "family": "blowgun",
+   "tier": "epic",
+   "mult": 1.4,
+   "rarity": "rare",
+   "color": "#7a8a4a",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A hollow reed and a poisoned dart. A better made one.",
+   "fx": {
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "viper_blowgun",
+   "name": "Viper Blowgun",
+   "family": "blowgun",
+   "tier": "super",
+   "mult": 1.8,
+   "rarity": "epic",
+   "color": "#7a8a4a",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A hollow reed and a poisoned dart. A better made one.",
+   "fx": {
+    "poison": {
+     "ticks": 5,
+     "dmg": 2
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "ninja_stars",
+   "name": "Ninja Stars",
+   "type": "Shuriken",
+   "damage": 3,
+   "cooldown": 260,
+   "reach": 110,
+   "color": "#9aa4b0",
+   "shot": "star",
+   "blurb": "Spinning stars that skip to a second foe.",
+   "tier": "ok",
+   "rarity": "uncommon",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "shadow_stars",
+   "name": "Shadow Stars",
+   "family": "ninja_stars",
+   "tier": "epic",
+   "mult": 1.3,
+   "rarity": "rare",
+   "color": "#9aa4b0",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "Spinning stars that skip to a second foe. A better made one.",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 80,
+     "pct": 0.6
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "void_stars",
+   "name": "Void Stars",
+   "family": "ninja_stars",
+   "tier": "super",
+   "mult": 1.7,
+   "rarity": "epic",
+   "color": "#9aa4b0",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "Spinning stars that skip to a second foe. A better made one.",
+   "fx": {
+    "chain": {
+     "n": 2,
+     "r": 90,
+     "pct": 0.6
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "boomerang",
+   "name": "Boomerang",
+   "type": "Boomerang",
+   "damage": 4,
+   "cooldown": 500,
+   "reach": 110,
+   "color": "#b88a4a",
+   "shot": "boomerang",
+   "blurb": "Out and back, and it hits twice.",
+   "tier": "ok",
+   "rarity": "uncommon",
+   "source": {
+    "kind": "drop"
+   },
+   "thrown": true,
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "ironwood_boomerang",
+   "name": "Ironwood Boomerang",
+   "family": "boomerang",
+   "tier": "epic",
+   "mult": 1.35,
+   "rarity": "rare",
+   "color": "#b88a4a",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "Out and back, and it hits twice. A better made one.",
+   "fx": {
+    "return": {
+     "pct": 0.5
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "skyreaper",
+   "name": "Skyreaper",
+   "family": "boomerang",
+   "tier": "super",
+   "mult": 1.75,
+   "rarity": "epic",
+   "color": "#b88a4a",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "Out and back, and it hits twice. A better made one.",
+   "fx": {
+    "return": {
+     "pct": 0.7
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "crossbow",
+   "name": "Crossbow",
+   "type": "Crossbow",
+   "damage": 6,
+   "cooldown": 700,
+   "reach": 180,
+   "color": "#8a6a3a",
+   "shot": "bolt",
+   "blurb": "A steady bolt for the nearest foe. No winding limit, no ammo.",
+   "tier": "ok",
+   "rarity": "common",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "heavy_crossbow",
+   "name": "Heavy Crossbow",
+   "family": "crossbow",
+   "tier": "epic",
+   "mult": 1.3,
+   "rarity": "uncommon",
+   "color": "#8a6a3a",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A steady bolt for the nearest foe. A better made one.",
+   "fx": {
+    "pierce": {
+     "pct": 0.6
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "marksman_crossbow",
+   "name": "Marksman Crossbow",
+   "family": "crossbow",
+   "tier": "epic",
+   "mult": 1.6,
+   "rarity": "rare",
+   "color": "#8a6a3a",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A steady bolt for the nearest foe. A better made one.",
+   "fx": {
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "longbow",
+   "name": "Longbow",
+   "type": "Longbow",
+   "damage": 5,
+   "cooldown": 480,
+   "reach": 220,
+   "color": "#a8784a",
+   "shot": "bolt",
+   "blurb": "Tall, patient and long reaching.",
+   "tier": "ok",
+   "rarity": "uncommon",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "yew_longbow",
+   "name": "Yew Longbow",
+   "family": "longbow",
+   "tier": "epic",
+   "mult": 1.3,
+   "rarity": "rare",
+   "color": "#a8784a",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "Tall, patient and long reaching. A better made one.",
+   "ranged": true
+  },
+  {
+   "id": "windrunner_longbow",
+   "name": "Windrunner Longbow",
+   "family": "longbow",
+   "tier": "super",
+   "mult": 1.7,
+   "rarity": "epic",
+   "color": "#a8784a",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "Tall, patient and long reaching. A better made one.",
+   "fx": {
+    "multishot": {
+     "n": 2,
+     "pct": 0.6
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "repeating_crossbow",
+   "name": "Repeating Crossbow",
+   "type": "Repeater",
+   "damage": 3,
+   "cooldown": 260,
+   "reach": 170,
+   "color": "#7a5a32",
+   "shot": "bolt",
+   "blurb": "A crank and a magazine of bolts. Never needs reloading.",
+   "tier": "ok",
+   "rarity": "rare",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "heavy_repeater",
+   "name": "Heavy Repeater",
+   "family": "repeating_crossbow",
+   "tier": "epic",
+   "mult": 1.5,
+   "rarity": "epic",
+   "color": "#7a5a32",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A crank and a magazine of bolts. A better made one.",
+   "fx": {
+    "multishot": {
+     "n": 2,
+     "pct": 0.5
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "harpoon_launcher",
+   "name": "Harpoon Launcher",
+   "type": "Harpoon",
+   "damage": 8,
+   "cooldown": 900,
+   "reach": 140,
+   "color": "#5a7a8a",
+   "shot": "bolt",
+   "blurb": "A spring gun for big harpoons. They go right through.",
+   "tier": "ok",
+   "rarity": "rare",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "whalers_launcher",
+   "name": "Whaler's Launcher",
+   "family": "harpoon_launcher",
+   "tier": "epic",
+   "mult": 1.4,
+   "rarity": "epic",
+   "color": "#5a7a8a",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A spring gun for big harpoons. A better made one.",
+   "fx": {
+    "pierce": {
+     "pct": 0.8
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "leviathan_harpoon",
+   "name": "Leviathan Harpoon",
+   "family": "harpoon_launcher",
+   "tier": "super",
+   "mult": 1.9,
+   "rarity": "legendary",
+   "color": "#5a7a8a",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A spring gun for big harpoons. A better made one.",
+   "fx": {
+    "pierce": {
+     "pct": 0.9
+    },
+    "slow": {
+     "secs": 2
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "pistol",
+   "name": "Pistol",
+   "type": "Pistol",
+   "damage": 7,
+   "cooldown": 600,
+   "reach": 150,
+   "color": "#6a6a72",
+   "shot": "bullet",
+   "blurb": "A pistol shot at the nearest foe. No powder to count.",
+   "tier": "ok",
+   "rarity": "rare",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "flintlock_pistol",
+   "name": "Flintlock Pistol",
+   "family": "pistol",
+   "tier": "epic",
+   "mult": 1.2,
+   "rarity": "rare",
+   "color": "#6a6a72",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A pistol shot at the nearest foe. A better made one.",
+   "ranged": true
+  },
+  {
+   "id": "engraved_pistol",
+   "name": "Engraved Pistol",
+   "family": "pistol",
+   "tier": "super",
+   "mult": 1.6,
+   "rarity": "epic",
+   "color": "#6a6a72",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A pistol shot at the nearest foe. A better made one.",
+   "ranged": true
+  },
+  {
+   "id": "musket",
+   "name": "Musket",
+   "type": "Musket",
+   "damage": 9,
+   "cooldown": 900,
+   "reach": 200,
+   "color": "#7a5a3a",
+   "shot": "bullet",
+   "blurb": "Slow, loud and long ranged.",
+   "tier": "ok",
+   "rarity": "rare",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "hunting_musket",
+   "name": "Hunting Musket",
+   "family": "musket",
+   "tier": "epic",
+   "mult": 1.25,
+   "rarity": "rare",
+   "color": "#7a5a3a",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "Slow, loud and long ranged. A better made one.",
+   "ranged": true
+  },
+  {
+   "id": "long_range_musket",
+   "name": "Long-Range Musket",
+   "family": "musket",
+   "tier": "super",
+   "mult": 1.6,
+   "rarity": "epic",
+   "color": "#7a5a3a",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "Slow, loud and long ranged. A better made one.",
+   "fx": {
+    "pierce": {
+     "pct": 0.6
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "hand_cannon",
+   "name": "Hand Cannon",
+   "type": "Hand cannon",
+   "damage": 12,
+   "cooldown": 1300,
+   "reach": 140,
+   "color": "#4a4a52",
+   "shot": "bullet",
+   "blurb": "A small cannon you carry. The blast hits everything close to the target.",
+   "tier": "ok",
+   "rarity": "epic",
+   "source": {
+    "kind": "drop"
+   },
+   "knock": 30,
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "siege_hand_cannon",
+   "name": "Siege Hand Cannon",
+   "family": "hand_cannon",
+   "tier": "epic",
+   "mult": 1.3,
+   "rarity": "epic",
+   "color": "#4a4a52",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A small cannon you carry. A better made one.",
+   "fx": {
+    "splash": {
+     "r": 56,
+     "pct": 0.5
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "dragon_hand_cannon",
+   "name": "Dragon Hand Cannon",
+   "family": "hand_cannon",
+   "tier": "super",
+   "mult": 1.75,
+   "rarity": "legendary",
+   "color": "#4a4a52",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A small cannon you carry. A better made one.",
+   "fx": {
+    "splash": {
+     "r": 64,
+     "pct": 0.6
+    },
+    "burn": {
+     "ticks": 3,
+     "dmg": 2
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "abus_gun",
+   "name": "Abus Gun",
+   "type": "Abus gun",
+   "damage": 14,
+   "cooldown": 1500,
+   "reach": 220,
+   "color": "#3a3a48",
+   "shot": "bullet",
+   "blurb": "A very long gun from a very old workshop. Shots punch through.",
+   "tier": "ok",
+   "rarity": "epic",
+   "source": {
+    "kind": "drop"
+   },
+   "knock": 34,
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "abus_mk2",
+   "name": "Abus Gun Mk II",
+   "family": "abus_gun",
+   "tier": "super",
+   "mult": 1.4,
+   "rarity": "legendary",
+   "color": "#3a3a48",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A very long gun from a very old workshop. A better made one.",
+   "fx": {
+    "pierce": {
+     "pct": 0.8
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "abus_last_word",
+   "name": "Abus, the Last Word",
+   "family": "abus_gun",
+   "tier": "super",
+   "mult": 1.8,
+   "rarity": "legendary",
+   "color": "#3a3a48",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A very long gun from a very old workshop. A better made one.",
+   "fx": {
+    "pierce": {
+     "pct": 0.9
+    },
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "humbara",
+   "name": "Humbara",
+   "type": "Grenade",
+   "damage": 6,
+   "cooldown": 900,
+   "reach": 120,
+   "color": "#6a7a3a",
+   "shot": "grenade",
+   "blurb": "A lobbed grenade. The blast hurts everything close. Plenty more where it came from.",
+   "tier": "ok",
+   "rarity": "uncommon",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "sticky_humbara",
+   "name": "Sticky Humbara",
+   "family": "humbara",
+   "tier": "epic",
+   "mult": 1.3,
+   "rarity": "rare",
+   "color": "#6a7a3a",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A lobbed grenade. A better made one.",
+   "fx": {
+    "splash": {
+     "r": 56,
+     "pct": 0.6
+    },
+    "slow": {
+     "secs": 2
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "thunder_humbara",
+   "name": "Thunder Humbara",
+   "family": "humbara",
+   "tier": "super",
+   "mult": 1.7,
+   "rarity": "epic",
+   "color": "#6a7a3a",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A lobbed grenade. A better made one.",
+   "fx": {
+    "splash": {
+     "r": 70,
+     "pct": 0.7
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "fire_pot",
+   "name": "Fire Pot",
+   "type": "Fire pot",
+   "damage": 5,
+   "cooldown": 800,
+   "reach": 110,
+   "color": "#c8602a",
+   "shot": "grenade",
+   "blurb": "A clay pot of lamp oil. It breaks and burns.",
+   "tier": "ok",
+   "rarity": "common",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "oil_fire_pot",
+   "name": "Oil Fire Pot",
+   "family": "fire_pot",
+   "tier": "epic",
+   "mult": 1.3,
+   "rarity": "uncommon",
+   "color": "#c8602a",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A clay pot of lamp oil. A better made one.",
+   "fx": {
+    "burn": {
+     "ticks": 4,
+     "dmg": 1
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "dragonfire_pot",
+   "name": "Dragonfire Pot",
+   "family": "fire_pot",
+   "tier": "epic",
+   "mult": 1.7,
+   "rarity": "rare",
+   "color": "#c8602a",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A clay pot of lamp oil. A better made one.",
+   "fx": {
+    "burn": {
+     "ticks": 5,
+     "dmg": 2
+    },
+    "splash": {
+     "r": 56,
+     "pct": 0.5
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "smoke_bomb",
+   "name": "Smoke Bomb",
+   "type": "Smoke bomb",
+   "damage": 2,
+   "cooldown": 1000,
+   "reach": 120,
+   "color": "#8a8a90",
+   "shot": "grenade",
+   "blurb": "A puff of thick smoke. Foes stumble about in it.",
+   "tier": "ok",
+   "rarity": "uncommon",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "choking_smoke_bomb",
+   "name": "Choking Smoke Bomb",
+   "family": "smoke_bomb",
+   "tier": "epic",
+   "mult": 1.5,
+   "rarity": "rare",
+   "color": "#8a8a90",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A puff of thick smoke. A better made one.",
+   "fx": {
+    "slow": {
+     "secs": 3
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "shadow_smoke_bomb",
+   "name": "Shadow Smoke Bomb",
+   "family": "smoke_bomb",
+   "tier": "super",
+   "mult": 2.0,
+   "rarity": "epic",
+   "color": "#8a8a90",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A puff of thick smoke. A better made one.",
+   "fx": {
+    "slow": {
+     "secs": 4
+    },
+    "splash": {
+     "r": 60,
+     "pct": 0.5
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "returning_chakram",
+   "name": "Returning Chakram",
+   "type": "Chakram",
+   "damage": 5,
+   "cooldown": 520,
+   "reach": 120,
+   "color": "#c8b060",
+   "shot": "boomerang",
+   "blurb": "A bladed ring that flies out and spins back to you.",
+   "tier": "ok",
+   "rarity": "uncommon",
+   "source": {
+    "kind": "drop"
+   },
+   "thrown": true,
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "twin_ring_chakram",
+   "name": "Twin-Ring Chakram",
+   "family": "returning_chakram",
+   "tier": "epic",
+   "mult": 1.35,
+   "rarity": "rare",
+   "color": "#c8b060",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A bladed ring that flies out and spins back to you. A better made one.",
+   "fx": {
+    "return": {
+     "pct": 0.6
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "sunblade_chakram",
+   "name": "Sunblade Chakram",
+   "family": "returning_chakram",
+   "tier": "super",
+   "mult": 1.8,
+   "rarity": "epic",
+   "color": "#c8b060",
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A bladed ring that flies out and spins back to you. A better made one.",
+   "fx": {
+    "return": {
+     "pct": 0.8
+    },
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "ranged": true
+  },
+  {
+   "id": "arcane_wand",
+   "name": "Arcane Wand",
+   "type": "Arcane wand",
+   "damage": 4,
+   "cooldown": 400,
+   "reach": 150,
+   "color": "#b8a8e8",
+   "shot": "orb",
+   "blurb": "A slim wand that throws a bolt of its element. This plain one has no element yet.",
+   "tier": "ok",
+   "rarity": "uncommon",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "arcane_wand_ice",
+   "name": "Frost Arcane Wand",
+   "family": "arcane_wand",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "ice",
+   "rarity": "uncommon",
+   "color": "#9fd8ff",
+   "fx": {
+    "slow": {
+     "secs": 3
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A slim wand that throws a bolt of its element. Its element is ice.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_wand_fire",
+   "name": "Flame Arcane Wand",
+   "family": "arcane_wand",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "fire",
+   "rarity": "uncommon",
+   "color": "#ff8a3a",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A slim wand that throws a bolt of its element. Its element is fire.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_wand_lightning",
+   "name": "Storm Arcane Wand",
+   "family": "arcane_wand",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "lightning",
+   "rarity": "uncommon",
+   "color": "#ffe46a",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A slim wand that throws a bolt of its element. Its element is lightning.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_wand_nature",
+   "name": "Thorn Arcane Wand",
+   "family": "arcane_wand",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "nature",
+   "rarity": "uncommon",
+   "color": "#7ad86a",
+   "fx": {
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A slim wand that throws a bolt of its element. Its element is nature.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_wand_light",
+   "name": "Radiant Arcane Wand",
+   "family": "arcane_wand",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "light",
+   "rarity": "rare",
+   "color": "#fff2b0",
+   "fx": {
+    "splash": {
+     "r": 50,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A slim wand that throws a bolt of its element. Its element is light.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_wand_dark",
+   "name": "Shadow Arcane Wand",
+   "family": "arcane_wand",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "dark",
+   "rarity": "rare",
+   "color": "#8a5ad8",
+   "fx": {
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A slim wand that throws a bolt of its element. Its element is dark.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_wand_legendary",
+   "name": "Wand of the Archmage",
+   "family": "arcane_wand",
+   "tier": "super",
+   "mult": 1.9,
+   "element": "ice",
+   "rarity": "legendary",
+   "color": "#9fd8ff",
+   "fx": {
+    "slow": {
+     "secs": 3
+    },
+    "splash": {
+     "r": 56,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "blurb": "A slim wand that throws a bolt of its element. A legendary one, tuned to ice.",
+   "ranged": true
+  },
+  {
+   "id": "elemental_staff",
+   "name": "Elemental Staff",
+   "type": "Elemental staff",
+   "damage": 5,
+   "cooldown": 500,
+   "reach": 150,
+   "color": "#b8a8e8",
+   "shot": "orb",
+   "blurb": "A tall staff with a bright head stone. This plain one has no element yet.",
+   "tier": "ok",
+   "rarity": "uncommon",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "elemental_staff_ice",
+   "name": "Frost Elemental Staff",
+   "family": "elemental_staff",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "ice",
+   "rarity": "uncommon",
+   "color": "#9fd8ff",
+   "fx": {
+    "slow": {
+     "secs": 3
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A tall staff with a bright head stone. Its element is ice.",
+   "ranged": true
+  },
+  {
+   "id": "elemental_staff_fire",
+   "name": "Flame Elemental Staff",
+   "family": "elemental_staff",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "fire",
+   "rarity": "uncommon",
+   "color": "#ff8a3a",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A tall staff with a bright head stone. Its element is fire.",
+   "ranged": true
+  },
+  {
+   "id": "elemental_staff_lightning",
+   "name": "Storm Elemental Staff",
+   "family": "elemental_staff",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "lightning",
+   "rarity": "uncommon",
+   "color": "#ffe46a",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A tall staff with a bright head stone. Its element is lightning.",
+   "ranged": true
+  },
+  {
+   "id": "elemental_staff_nature",
+   "name": "Thorn Elemental Staff",
+   "family": "elemental_staff",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "nature",
+   "rarity": "uncommon",
+   "color": "#7ad86a",
+   "fx": {
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A tall staff with a bright head stone. Its element is nature.",
+   "ranged": true
+  },
+  {
+   "id": "elemental_staff_light",
+   "name": "Radiant Elemental Staff",
+   "family": "elemental_staff",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "light",
+   "rarity": "rare",
+   "color": "#fff2b0",
+   "fx": {
+    "splash": {
+     "r": 50,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A tall staff with a bright head stone. Its element is light.",
+   "ranged": true
+  },
+  {
+   "id": "elemental_staff_dark",
+   "name": "Shadow Elemental Staff",
+   "family": "elemental_staff",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "dark",
+   "rarity": "rare",
+   "color": "#8a5ad8",
+   "fx": {
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A tall staff with a bright head stone. Its element is dark.",
+   "ranged": true
+  },
+  {
+   "id": "elemental_staff_legendary",
+   "name": "Staff of the First Spring",
+   "family": "elemental_staff",
+   "tier": "super",
+   "mult": 1.9,
+   "element": "ice",
+   "rarity": "legendary",
+   "color": "#9fd8ff",
+   "fx": {
+    "slow": {
+     "secs": 3
+    },
+    "splash": {
+     "r": 56,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "blurb": "A tall staff with a bright head stone. A legendary one, tuned to ice.",
+   "ranged": true
+  },
+  {
+   "id": "spirit_orb",
+   "name": "Spirit Orb",
+   "type": "Spirit orb",
+   "damage": 4,
+   "cooldown": 380,
+   "reach": 140,
+   "color": "#b8a8e8",
+   "shot": "orb",
+   "blurb": "A floating orb that follows your hand and hits what you point at. This plain one has no element yet.",
+   "tier": "ok",
+   "rarity": "uncommon",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "spirit_orb_ice",
+   "name": "Frost Spirit Orb",
+   "family": "spirit_orb",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "ice",
+   "rarity": "uncommon",
+   "color": "#9fd8ff",
+   "fx": {
+    "slow": {
+     "secs": 3
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A floating orb that follows your hand and hits what you point at. Its element is ice.",
+   "ranged": true
+  },
+  {
+   "id": "spirit_orb_fire",
+   "name": "Flame Spirit Orb",
+   "family": "spirit_orb",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "fire",
+   "rarity": "uncommon",
+   "color": "#ff8a3a",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A floating orb that follows your hand and hits what you point at. Its element is fire.",
+   "ranged": true
+  },
+  {
+   "id": "spirit_orb_lightning",
+   "name": "Storm Spirit Orb",
+   "family": "spirit_orb",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "lightning",
+   "rarity": "uncommon",
+   "color": "#ffe46a",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A floating orb that follows your hand and hits what you point at. Its element is lightning.",
+   "ranged": true
+  },
+  {
+   "id": "spirit_orb_nature",
+   "name": "Thorn Spirit Orb",
+   "family": "spirit_orb",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "nature",
+   "rarity": "uncommon",
+   "color": "#7ad86a",
+   "fx": {
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A floating orb that follows your hand and hits what you point at. Its element is nature.",
+   "ranged": true
+  },
+  {
+   "id": "spirit_orb_light",
+   "name": "Radiant Spirit Orb",
+   "family": "spirit_orb",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "light",
+   "rarity": "rare",
+   "color": "#fff2b0",
+   "fx": {
+    "splash": {
+     "r": 50,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A floating orb that follows your hand and hits what you point at. Its element is light.",
+   "ranged": true
+  },
+  {
+   "id": "spirit_orb_dark",
+   "name": "Shadow Spirit Orb",
+   "family": "spirit_orb",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "dark",
+   "rarity": "rare",
+   "color": "#8a5ad8",
+   "fx": {
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A floating orb that follows your hand and hits what you point at. Its element is dark.",
+   "ranged": true
+  },
+  {
+   "id": "spirit_orb_legendary",
+   "name": "Orb of Ten Thousand Voices",
+   "family": "spirit_orb",
+   "tier": "super",
+   "mult": 1.9,
+   "element": "ice",
+   "rarity": "legendary",
+   "color": "#9fd8ff",
+   "fx": {
+    "slow": {
+     "secs": 3
+    },
+    "splash": {
+     "r": 56,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "blurb": "A floating orb that follows your hand and hits what you point at. A legendary one, tuned to ice.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_tome",
+   "name": "Arcane Tome",
+   "type": "Arcane tome",
+   "damage": 5,
+   "cooldown": 480,
+   "reach": 150,
+   "color": "#b8a8e8",
+   "shot": "orb",
+   "blurb": "A heavy book that casts straight off the page. This plain one has no element yet.",
+   "tier": "ok",
+   "rarity": "uncommon",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "arcane_tome_ice",
+   "name": "Frost Arcane Tome",
+   "family": "arcane_tome",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "ice",
+   "rarity": "uncommon",
+   "color": "#9fd8ff",
+   "fx": {
+    "slow": {
+     "secs": 3
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A heavy book that casts straight off the page. Its element is ice.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_tome_fire",
+   "name": "Flame Arcane Tome",
+   "family": "arcane_tome",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "fire",
+   "rarity": "uncommon",
+   "color": "#ff8a3a",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A heavy book that casts straight off the page. Its element is fire.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_tome_lightning",
+   "name": "Storm Arcane Tome",
+   "family": "arcane_tome",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "lightning",
+   "rarity": "uncommon",
+   "color": "#ffe46a",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A heavy book that casts straight off the page. Its element is lightning.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_tome_nature",
+   "name": "Thorn Arcane Tome",
+   "family": "arcane_tome",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "nature",
+   "rarity": "uncommon",
+   "color": "#7ad86a",
+   "fx": {
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A heavy book that casts straight off the page. Its element is nature.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_tome_light",
+   "name": "Radiant Arcane Tome",
+   "family": "arcane_tome",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "light",
+   "rarity": "rare",
+   "color": "#fff2b0",
+   "fx": {
+    "splash": {
+     "r": 50,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A heavy book that casts straight off the page. Its element is light.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_tome_dark",
+   "name": "Shadow Arcane Tome",
+   "family": "arcane_tome",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "dark",
+   "rarity": "rare",
+   "color": "#8a5ad8",
+   "fx": {
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A heavy book that casts straight off the page. Its element is dark.",
+   "ranged": true
+  },
+  {
+   "id": "arcane_tome_legendary",
+   "name": "The Unwritten Tome",
+   "family": "arcane_tome",
+   "tier": "super",
+   "mult": 1.9,
+   "element": "ice",
+   "rarity": "legendary",
+   "color": "#9fd8ff",
+   "fx": {
+    "slow": {
+     "secs": 3
+    },
+    "splash": {
+     "r": 56,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "blurb": "A heavy book that casts straight off the page. A legendary one, tuned to ice.",
+   "ranged": true
+  },
+  {
+   "id": "rune_launcher",
+   "name": "Rune Launcher",
+   "type": "Rune launcher",
+   "damage": 6,
+   "cooldown": 700,
+   "reach": 170,
+   "color": "#b8a8e8",
+   "shot": "orb",
+   "blurb": "A carved tube that fires a glowing rune. It bursts on the target. This plain one has no element yet.",
+   "tier": "ok",
+   "rarity": "rare",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "rune_launcher_ice",
+   "name": "Frost Rune Launcher",
+   "family": "rune_launcher",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "ice",
+   "rarity": "rare",
+   "color": "#9fd8ff",
+   "fx": {
+    "slow": {
+     "secs": 3
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A carved tube that fires a glowing rune. Its element is ice.",
+   "ranged": true
+  },
+  {
+   "id": "rune_launcher_fire",
+   "name": "Flame Rune Launcher",
+   "family": "rune_launcher",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "fire",
+   "rarity": "rare",
+   "color": "#ff8a3a",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A carved tube that fires a glowing rune. Its element is fire.",
+   "ranged": true
+  },
+  {
+   "id": "rune_launcher_lightning",
+   "name": "Storm Rune Launcher",
+   "family": "rune_launcher",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "lightning",
+   "rarity": "rare",
+   "color": "#ffe46a",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A carved tube that fires a glowing rune. Its element is lightning.",
+   "ranged": true
+  },
+  {
+   "id": "rune_launcher_nature",
+   "name": "Thorn Rune Launcher",
+   "family": "rune_launcher",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "nature",
+   "rarity": "rare",
+   "color": "#7ad86a",
+   "fx": {
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A carved tube that fires a glowing rune. Its element is nature.",
+   "ranged": true
+  },
+  {
+   "id": "rune_launcher_light",
+   "name": "Radiant Rune Launcher",
+   "family": "rune_launcher",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "light",
+   "rarity": "epic",
+   "color": "#fff2b0",
+   "fx": {
+    "splash": {
+     "r": 50,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A carved tube that fires a glowing rune. Its element is light.",
+   "ranged": true
+  },
+  {
+   "id": "rune_launcher_dark",
+   "name": "Shadow Rune Launcher",
+   "family": "rune_launcher",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "dark",
+   "rarity": "epic",
+   "color": "#8a5ad8",
+   "fx": {
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A carved tube that fires a glowing rune. Its element is dark.",
+   "ranged": true
+  },
+  {
+   "id": "rune_launcher_legendary",
+   "name": "Runebreaker",
+   "family": "rune_launcher",
+   "tier": "super",
+   "mult": 1.9,
+   "element": "lightning",
+   "rarity": "legendary",
+   "color": "#ffe46a",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    },
+    "splash": {
+     "r": 56,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "blurb": "A carved tube that fires a glowing rune. A legendary one, tuned to lightning.",
+   "ranged": true
+  },
+  {
+   "id": "crystal_bow",
+   "name": "Crystal Bow",
+   "type": "Crystal bow",
+   "damage": 5,
+   "cooldown": 450,
+   "reach": 190,
+   "color": "#b8a8e8",
+   "shot": "bolt",
+   "blurb": "A bow of crystal that makes its own arrows out of light. This plain one has no element yet.",
+   "tier": "ok",
+   "rarity": "rare",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "crystal_bow_ice",
+   "name": "Frost Crystal Bow",
+   "family": "crystal_bow",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "ice",
+   "rarity": "rare",
+   "color": "#9fd8ff",
+   "fx": {
+    "slow": {
+     "secs": 3
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A bow of crystal that makes its own arrows out of light. Its element is ice.",
+   "ranged": true
+  },
+  {
+   "id": "crystal_bow_fire",
+   "name": "Flame Crystal Bow",
+   "family": "crystal_bow",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "fire",
+   "rarity": "rare",
+   "color": "#ff8a3a",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A bow of crystal that makes its own arrows out of light. Its element is fire.",
+   "ranged": true
+  },
+  {
+   "id": "crystal_bow_lightning",
+   "name": "Storm Crystal Bow",
+   "family": "crystal_bow",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "lightning",
+   "rarity": "rare",
+   "color": "#ffe46a",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A bow of crystal that makes its own arrows out of light. Its element is lightning.",
+   "ranged": true
+  },
+  {
+   "id": "crystal_bow_nature",
+   "name": "Thorn Crystal Bow",
+   "family": "crystal_bow",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "nature",
+   "rarity": "rare",
+   "color": "#7ad86a",
+   "fx": {
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A bow of crystal that makes its own arrows out of light. Its element is nature.",
+   "ranged": true
+  },
+  {
+   "id": "crystal_bow_light",
+   "name": "Radiant Crystal Bow",
+   "family": "crystal_bow",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "light",
+   "rarity": "epic",
+   "color": "#fff2b0",
+   "fx": {
+    "splash": {
+     "r": 50,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A bow of crystal that makes its own arrows out of light. Its element is light.",
+   "ranged": true
+  },
+  {
+   "id": "crystal_bow_dark",
+   "name": "Shadow Crystal Bow",
+   "family": "crystal_bow",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "dark",
+   "rarity": "epic",
+   "color": "#8a5ad8",
+   "fx": {
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A bow of crystal that makes its own arrows out of light. Its element is dark.",
+   "ranged": true
+  },
+  {
+   "id": "crystal_bow_legendary",
+   "name": "Prism Bow of Dawn",
+   "family": "crystal_bow",
+   "tier": "super",
+   "mult": 1.9,
+   "element": "lightning",
+   "rarity": "legendary",
+   "color": "#ffe46a",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    },
+    "splash": {
+     "r": 56,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "blurb": "A bow of crystal that makes its own arrows out of light. A legendary one, tuned to lightning.",
+   "ranged": true
+  },
+  {
+   "id": "mystic_gauntlet",
+   "name": "Mystic Gauntlet",
+   "type": "Mystic gauntlet",
+   "damage": 6,
+   "cooldown": 460,
+   "reach": 110,
+   "color": "#b8a8e8",
+   "shot": "orb",
+   "blurb": "A glove that throws what you gather in your fist. This plain one has no element yet.",
+   "tier": "ok",
+   "rarity": "rare",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "mystic_gauntlet_ice",
+   "name": "Frost Mystic Gauntlet",
+   "family": "mystic_gauntlet",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "ice",
+   "rarity": "rare",
+   "color": "#9fd8ff",
+   "fx": {
+    "slow": {
+     "secs": 3
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A glove that throws what you gather in your fist. Its element is ice.",
+   "ranged": true
+  },
+  {
+   "id": "mystic_gauntlet_fire",
+   "name": "Flame Mystic Gauntlet",
+   "family": "mystic_gauntlet",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "fire",
+   "rarity": "rare",
+   "color": "#ff8a3a",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A glove that throws what you gather in your fist. Its element is fire.",
+   "ranged": true
+  },
+  {
+   "id": "mystic_gauntlet_lightning",
+   "name": "Storm Mystic Gauntlet",
+   "family": "mystic_gauntlet",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "lightning",
+   "rarity": "rare",
+   "color": "#ffe46a",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A glove that throws what you gather in your fist. Its element is lightning.",
+   "ranged": true
+  },
+  {
+   "id": "mystic_gauntlet_nature",
+   "name": "Thorn Mystic Gauntlet",
+   "family": "mystic_gauntlet",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "nature",
+   "rarity": "rare",
+   "color": "#7ad86a",
+   "fx": {
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A glove that throws what you gather in your fist. Its element is nature.",
+   "ranged": true
+  },
+  {
+   "id": "mystic_gauntlet_light",
+   "name": "Radiant Mystic Gauntlet",
+   "family": "mystic_gauntlet",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "light",
+   "rarity": "epic",
+   "color": "#fff2b0",
+   "fx": {
+    "splash": {
+     "r": 50,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A glove that throws what you gather in your fist. Its element is light.",
+   "ranged": true
+  },
+  {
+   "id": "mystic_gauntlet_dark",
+   "name": "Shadow Mystic Gauntlet",
+   "family": "mystic_gauntlet",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "dark",
+   "rarity": "epic",
+   "color": "#8a5ad8",
+   "fx": {
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A glove that throws what you gather in your fist. Its element is dark.",
+   "ranged": true
+  },
+  {
+   "id": "mystic_gauntlet_legendary",
+   "name": "Gauntlet of the Hundred Hands",
+   "family": "mystic_gauntlet",
+   "tier": "super",
+   "mult": 1.9,
+   "element": "lightning",
+   "rarity": "legendary",
+   "color": "#ffe46a",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    },
+    "splash": {
+     "r": 56,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "blurb": "A glove that throws what you gather in your fist. A legendary one, tuned to lightning.",
+   "ranged": true
+  },
+  {
+   "id": "soul_lantern",
+   "name": "Soul Lantern",
+   "type": "Soul lantern",
+   "damage": 4,
+   "cooldown": 420,
+   "reach": 140,
+   "color": "#b8a8e8",
+   "shot": "orb",
+   "blurb": "A lantern with a bright and restless light inside. This plain one has no element yet.",
+   "tier": "ok",
+   "rarity": "rare",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "soul_lantern_ice",
+   "name": "Frost Soul Lantern",
+   "family": "soul_lantern",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "ice",
+   "rarity": "rare",
+   "color": "#9fd8ff",
+   "fx": {
+    "slow": {
+     "secs": 3
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A lantern with a bright and restless light inside. Its element is ice.",
+   "ranged": true
+  },
+  {
+   "id": "soul_lantern_fire",
+   "name": "Flame Soul Lantern",
+   "family": "soul_lantern",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "fire",
+   "rarity": "rare",
+   "color": "#ff8a3a",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A lantern with a bright and restless light inside. Its element is fire.",
+   "ranged": true
+  },
+  {
+   "id": "soul_lantern_lightning",
+   "name": "Storm Soul Lantern",
+   "family": "soul_lantern",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "lightning",
+   "rarity": "rare",
+   "color": "#ffe46a",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A lantern with a bright and restless light inside. Its element is lightning.",
+   "ranged": true
+  },
+  {
+   "id": "soul_lantern_nature",
+   "name": "Thorn Soul Lantern",
+   "family": "soul_lantern",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "nature",
+   "rarity": "rare",
+   "color": "#7ad86a",
+   "fx": {
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A lantern with a bright and restless light inside. Its element is nature.",
+   "ranged": true
+  },
+  {
+   "id": "soul_lantern_light",
+   "name": "Radiant Soul Lantern",
+   "family": "soul_lantern",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "light",
+   "rarity": "epic",
+   "color": "#fff2b0",
+   "fx": {
+    "splash": {
+     "r": 50,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A lantern with a bright and restless light inside. Its element is light.",
+   "ranged": true
+  },
+  {
+   "id": "soul_lantern_dark",
+   "name": "Shadow Soul Lantern",
+   "family": "soul_lantern",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "dark",
+   "rarity": "epic",
+   "color": "#8a5ad8",
+   "fx": {
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A lantern with a bright and restless light inside. Its element is dark.",
+   "ranged": true
+  },
+  {
+   "id": "soul_lantern_legendary",
+   "name": "Lantern of the Last Light",
+   "family": "soul_lantern",
+   "tier": "super",
+   "mult": 1.9,
+   "element": "lightning",
+   "rarity": "legendary",
+   "color": "#ffe46a",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    },
+    "splash": {
+     "r": 56,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "blurb": "A lantern with a bright and restless light inside. A legendary one, tuned to lightning.",
+   "ranged": true
+  },
+  {
+   "id": "spell_cannon",
+   "name": "Spell Cannon",
+   "type": "Spell cannon",
+   "damage": 9,
+   "cooldown": 1100,
+   "reach": 190,
+   "color": "#b8a8e8",
+   "shot": "orb",
+   "blurb": "A shoulder cannon that fires whole spells. The blast spreads. This plain one has no element yet.",
+   "tier": "ok",
+   "rarity": "epic",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "spell_cannon_ice",
+   "name": "Frost Spell Cannon",
+   "family": "spell_cannon",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "ice",
+   "rarity": "epic",
+   "color": "#9fd8ff",
+   "fx": {
+    "slow": {
+     "secs": 3
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A shoulder cannon that fires whole spells. Its element is ice.",
+   "ranged": true
+  },
+  {
+   "id": "spell_cannon_fire",
+   "name": "Flame Spell Cannon",
+   "family": "spell_cannon",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "fire",
+   "rarity": "epic",
+   "color": "#ff8a3a",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A shoulder cannon that fires whole spells. Its element is fire.",
+   "ranged": true
+  },
+  {
+   "id": "spell_cannon_lightning",
+   "name": "Storm Spell Cannon",
+   "family": "spell_cannon",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "lightning",
+   "rarity": "epic",
+   "color": "#ffe46a",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A shoulder cannon that fires whole spells. Its element is lightning.",
+   "ranged": true
+  },
+  {
+   "id": "spell_cannon_nature",
+   "name": "Thorn Spell Cannon",
+   "family": "spell_cannon",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "nature",
+   "rarity": "epic",
+   "color": "#7ad86a",
+   "fx": {
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A shoulder cannon that fires whole spells. Its element is nature.",
+   "ranged": true
+  },
+  {
+   "id": "spell_cannon_light",
+   "name": "Radiant Spell Cannon",
+   "family": "spell_cannon",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "light",
+   "rarity": "epic",
+   "color": "#fff2b0",
+   "fx": {
+    "splash": {
+     "r": 50,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A shoulder cannon that fires whole spells. Its element is light.",
+   "ranged": true
+  },
+  {
+   "id": "spell_cannon_dark",
+   "name": "Shadow Spell Cannon",
+   "family": "spell_cannon",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "dark",
+   "rarity": "epic",
+   "color": "#8a5ad8",
+   "fx": {
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A shoulder cannon that fires whole spells. Its element is dark.",
+   "ranged": true
+  },
+  {
+   "id": "spell_cannon_legendary",
+   "name": "Cannon of Unmaking",
+   "family": "spell_cannon",
+   "tier": "super",
+   "mult": 1.9,
+   "element": "dark",
+   "rarity": "legendary",
+   "color": "#8a5ad8",
+   "fx": {
+    "pierce": {
+     "pct": 0.7
+    },
+    "splash": {
+     "r": 56,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "blurb": "A shoulder cannon that fires whole spells. A legendary one, tuned to dark.",
+   "ranged": true
+  },
+  {
+   "id": "chakram_of_power",
+   "name": "Chakram of Power",
+   "type": "Power chakram",
+   "damage": 5,
+   "cooldown": 500,
+   "reach": 120,
+   "color": "#b8a8e8",
+   "shot": "boomerang",
+   "blurb": "A ring of pure power that spins out and comes back to your hand. This plain one has no element yet.",
+   "tier": "ok",
+   "rarity": "epic",
+   "source": {
+    "kind": "drop"
+   },
+   "ranged": true,
+   "pack": "ranged"
+  },
+  {
+   "id": "chakram_of_power_ice",
+   "name": "Frost Chakram of Power",
+   "family": "chakram_of_power",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "ice",
+   "rarity": "epic",
+   "color": "#9fd8ff",
+   "fx": {
+    "slow": {
+     "secs": 3
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A ring of pure power that spins out and comes back to your hand. Its element is ice.",
+   "ranged": true
+  },
+  {
+   "id": "chakram_of_power_fire",
+   "name": "Flame Chakram of Power",
+   "family": "chakram_of_power",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "fire",
+   "rarity": "epic",
+   "color": "#ff8a3a",
+   "fx": {
+    "burn": {
+     "ticks": 3,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A ring of pure power that spins out and comes back to your hand. Its element is fire.",
+   "ranged": true
+  },
+  {
+   "id": "chakram_of_power_lightning",
+   "name": "Storm Chakram of Power",
+   "family": "chakram_of_power",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "lightning",
+   "rarity": "epic",
+   "color": "#ffe46a",
+   "fx": {
+    "chain": {
+     "n": 1,
+     "r": 90,
+     "pct": 0.6
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A ring of pure power that spins out and comes back to your hand. Its element is lightning.",
+   "ranged": true
+  },
+  {
+   "id": "chakram_of_power_nature",
+   "name": "Thorn Chakram of Power",
+   "family": "chakram_of_power",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "nature",
+   "rarity": "epic",
+   "color": "#7ad86a",
+   "fx": {
+    "poison": {
+     "ticks": 4,
+     "dmg": 1
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A ring of pure power that spins out and comes back to your hand. Its element is nature.",
+   "ranged": true
+  },
+  {
+   "id": "chakram_of_power_light",
+   "name": "Radiant Chakram of Power",
+   "family": "chakram_of_power",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "light",
+   "rarity": "epic",
+   "color": "#fff2b0",
+   "fx": {
+    "splash": {
+     "r": 50,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A ring of pure power that spins out and comes back to your hand. Its element is light.",
+   "ranged": true
+  },
+  {
+   "id": "chakram_of_power_dark",
+   "name": "Shadow Chakram of Power",
+   "family": "chakram_of_power",
+   "tier": "ok",
+   "mult": 1.15,
+   "element": "dark",
+   "rarity": "epic",
+   "color": "#8a5ad8",
+   "fx": {
+    "pierce": {
+     "pct": 0.7
+    }
+   },
+   "source": {
+    "kind": "drop"
+   },
+   "pack": "ranged",
+   "blurb": "A ring of pure power that spins out and comes back to your hand. Its element is dark.",
+   "ranged": true
+  },
+  {
+   "id": "chakram_of_power_legendary",
+   "name": "The Eternal Ring",
+   "family": "chakram_of_power",
+   "tier": "super",
+   "mult": 1.9,
+   "element": "dark",
+   "rarity": "legendary",
+   "color": "#8a5ad8",
+   "fx": {
+    "pierce": {
+     "pct": 0.7
+    },
+    "splash": {
+     "r": 56,
+     "pct": 0.5
+    }
+   },
+   "source": {
+    "kind": "chest"
+   },
+   "pack": "ranged",
+   "blurb": "A ring of pure power that spins out and comes back to your hand. A legendary one, tuned to dark.",
+   "ranged": true
   }
  ],
  "guilds": [
@@ -1535,6 +4282,33 @@
   "return": {
    "name": "Return",
    "text": "Comes back for a second hit of {pct}% damage."
+  },
+  "poison": {
+   "name": "Poison",
+   "text": "Poisons the target: {ticks} ticks of {dmg} damage."
+  }
+ },
+ "rarities": {
+  "order": [
+   "common",
+   "uncommon",
+   "rare",
+   "epic",
+   "legendary"
+  ],
+  "colors": {
+   "common": "#b8c0bc",
+   "uncommon": "#7ad89a",
+   "rare": "#6ab0f0",
+   "epic": "#b07ae8",
+   "legendary": "#ffb03a"
+  },
+  "labels": {
+   "common": "Common",
+   "uncommon": "Uncommon",
+   "rare": "Rare",
+   "epic": "Epic",
+   "legendary": "Legendary"
   }
  }
 }

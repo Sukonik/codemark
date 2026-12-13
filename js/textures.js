@@ -186,6 +186,36 @@ export function makePerson(scene, key, { cloak, trim = '#e8c15a', skin = '#d9a77
 
 // Weapon sprites: small, drawn in code, one per weapon family (see data/weapons.json). The same drawing feeds the
 // Phaser texture (leaders, ground drops) and the DOM icons (HUD, wheel, menus), so each shape exists once.
+// v0.36 Ranged Weapons Pack: one small drawing per type (20 x 28 canvas). Magic weapons are tinted by their element colour.
+const PACK_SHAPES = {
+  kunai: (c, col, L, w) => { L(6, 24, 6, 7, col, 2); L(14, 24, 14, 7, col, 2); circle(c, 6, 26, 2, '#2a2a30'); circle(c, 14, 26, 2, '#2a2a30'); },
+  darts: (c, col, L, w) => { L(10, 24, 10, 6, col, 1.5); L(7, 24, 10, 20, '#d85a5a', 2); L(13, 24, 10, 20, '#d85a5a', 2); },
+  blowgun: (c, col, L, w) => { L(3, 24, 17, 6, '#8a9a5a', 4); L(3, 24, 17, 6, '#c8d89a', 1.2); circle(c, 17, 6, 2, '#d85a5a'); },
+  shuriken: (c, col, L, w) => { c.fillStyle = col; c.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r = i % 2 ? 4 : 10; c.lineTo(10 + r * Math.cos(a), 14 + r * Math.sin(a)); } c.fill(); circle(c, 10, 14, 2, '#222'); },
+  boomerang: (c, col, L, w) => { c.strokeStyle = col; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(3, 6); c.quadraticCurveTo(3, 24, 17, 22); c.stroke(); },
+  crossbow: (c, col, L, w) => { L(10, 26, 10, 6, w, 3); c.strokeStyle = col; c.lineWidth = 2.4; c.beginPath(); c.moveTo(2, 10); c.quadraticCurveTo(10, 2, 18, 10); c.stroke(); L(2, 10, 18, 10, '#ddd', 1); L(10, 10, 10, 3, col, 1.6); },
+  longbow: (c, col, L, w) => { c.strokeStyle = w; c.lineWidth = 2.4; c.beginPath(); c.arc(2, 14, 14, -1.25, 1.25); c.stroke(); L(9, 1, 9, 27, '#ddd', 1); L(3, 14, 17, 14, col, 1.4); },
+  repeater: (c, col, L, w) => { L(10, 26, 10, 8, w, 3); c.strokeStyle = col; c.lineWidth = 2.2; c.beginPath(); c.moveTo(3, 12); c.quadraticCurveTo(10, 4, 17, 12); c.stroke(); c.fillStyle = '#5a4a32'; c.fillRect(7, 14, 6, 8); L(3, 12, 17, 12, '#ddd', 1); },
+  harpoon: (c, col, L, w) => { L(3, 24, 14, 10, '#5a5a62', 4); L(14, 10, 18, 4, col, 2.4); c.fillStyle = col; c.beginPath(); c.moveTo(19, 2); c.lineTo(15, 8); c.lineTo(19, 8); c.fill(); },
+  pistol: (c, col, L, w) => { L(4, 12, 16, 12, '#4a4a52', 5); L(8, 14, 6, 24, '#7a5a3a', 5); c.fillStyle = col; c.fillRect(14, 10, 4, 3); },
+  musket: (c, col, L, w) => { L(2, 25, 18, 5, '#5a5a62', 2.4); L(2, 25, 8, 20, '#7a5a3a', 4.4); L(8, 20, 12, 17, '#7a5a3a', 2.4); },
+  'hand cannon': (c, col, L, w) => { L(3, 16, 17, 12, '#3a3a42', 7); L(6, 17, 5, 25, '#7a5a3a', 5); circle(c, 17, 12, 3.4, '#15151a'); },
+  'abus gun': (c, col, L, w) => { L(1, 17, 19, 10, '#3a3a48', 4.4); L(1, 17, 6, 24, '#6a4a2a', 5); L(10, 14, 10, 8, col, 1.6); circle(c, 19, 10, 2, '#a8a8b8'); },
+  grenade: (c, col, L, w) => { circle(c, 10, 17, 8, col); L(10, 9, 10, 3, '#7a7a80', 3); L(10, 3, 14, 2, '#d85a2a', 1.6); },
+  'fire pot': (c, col, L, w) => { c.fillStyle = col; c.beginPath(); c.arc(10, 18, 8, 0, Math.PI * 2); c.fill(); c.fillStyle = '#e8c15a'; c.beginPath(); c.moveTo(10, 3); c.lineTo(14, 10); c.lineTo(6, 10); c.fill(); L(6, 11, 14, 11, '#6a3a1a', 3); },
+  'smoke bomb': (c, col, L, w) => { circle(c, 10, 18, 7, '#4a4a52'); circle(c, 7, 8, 4, '#b8b8c0'); circle(c, 13, 6, 4, '#c8c8d0'); circle(c, 10, 11, 3, '#a8a8b0'); },
+  chakram: (c, col, L, w) => { c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.arc(10, 14, 8, 0, 7); c.stroke(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; L(10 + 8 * Math.cos(a), 14 + 8 * Math.sin(a), 10 + 11 * Math.cos(a), 14 + 11 * Math.sin(a), col, 2); } },
+  'power chakram': (c, col, L, w) => { c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.arc(10, 14, 8, 0, 7); c.stroke(); circle(c, 10, 14, 3, col); },
+  'arcane wand': (c, col, L, w) => { L(5, 25, 14, 6, '#6a4a2a', 2.4); circle(c, 15, 5, 3.4, col); },
+  'elemental staff': (c, col, L, w) => { L(10, 27, 10, 8, '#6a4a2a', 3); circle(c, 10, 6, 5, col); circle(c, 10, 6, 2, '#fff'); },
+  'spirit orb': (c, col, L, w) => { circle(c, 10, 14, 8, col); circle(c, 10, 14, 4, '#fff'); },
+  'arcane tome': (c, col, L, w) => { c.fillStyle = '#5a3a2a'; c.fillRect(3, 6, 14, 18); c.fillStyle = col; c.fillRect(5, 8, 10, 14); L(10, 8, 10, 22, '#2a1a12', 1.6); },
+  'rune launcher': (c, col, L, w) => { L(2, 22, 18, 10, '#5a5a62', 6); L(3, 22, 17, 11, col, 1.6); circle(c, 18, 10, 3, col); },
+  'crystal bow': (c, col, L, w) => { c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.arc(3, 14, 12, -1.2, 1.2); c.stroke(); L(10, 3, 10, 25, '#eef', 1); },
+  'mystic gauntlet': (c, col, L, w) => { c.fillStyle = '#5a5a68'; c.fillRect(4, 10, 12, 14); c.fillStyle = col; c.fillRect(6, 4, 3, 8); c.fillRect(10, 3, 3, 9); c.fillRect(14, 5, 3, 7); circle(c, 10, 17, 3, col); },
+  'soul lantern': (c, col, L, w) => { L(10, 2, 10, 6, '#7a7a82', 2); c.fillStyle = '#3a3a42'; c.fillRect(5, 6, 10, 3); c.fillRect(5, 22, 10, 3); circle(c, 10, 15, 6, col); circle(c, 10, 15, 3, '#fff'); },
+  'spell cannon': (c, col, L, w) => { L(2, 20, 17, 10, '#3a3a48', 8); circle(c, 17, 10, 4, col); L(5, 22, 5, 26, '#7a5a3a', 4); },
+};
 function drawWeapon(ctx, w) {
   const col = w.color || '#ccc', wood = '#7a5a34';
   const line = (x1, y1, x2, y2, c, lw) => { ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
@@ -203,13 +233,14 @@ function drawWeapon(ctx, w) {
   else if (t === 'spear' || t === 'trident') { line(10, 27, 10, 4, wood, 2); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(13, 8); ctx.lineTo(7, 8); ctx.fill(); if (t === 'trident') { line(5, 3, 5, 9, col, 2); line(15, 3, 15, 9, col, 2); line(5, 9, 15, 9, col, 2); } }
   else if (t === 'shield') { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(3, 5); ctx.lineTo(17, 5); ctx.lineTo(17, 15); ctx.lineTo(10, 25); ctx.lineTo(3, 15); ctx.fill(); line(10, 6, 10, 22, '#e8c15a', 2); }
   else if (t === 'dagger') { line(10, 24, 10, 10, col, 3); line(6, 24, 14, 24, wood, 2); }
+  else if (PACK_SHAPES[t]) PACK_SHAPES[t](ctx, col, line, wood);              // v0.36 ranged pack
   else { line(10, 25, 10, 3, col, 3); line(5, 20, 15, 20, wood, 3); }          // sword, greatsword
 }
 export function makeWeapon(scene, w) { canvas(scene, 'wpn_' + w.id, 20, 28, ctx => drawWeapon(ctx, w)); }
 // DOM icon for the HUD, the wheel and the menus. Drawn once per family and kept as a small data URL.
 const iconCache = new Map();
 export function weaponIconURL(w) {
-  const key = w.family || w.id; if (iconCache.has(key)) return iconCache.get(key);
+  const key = (w.family || w.id) + (w.element || ''); if (iconCache.has(key)) return iconCache.get(key);
   let url = '';
   try { const c = document.createElement('canvas'); c.width = 20; c.height = 28; drawWeapon(c.getContext('2d'), w); url = c.toDataURL(); } catch { /* no canvas: the icon stays blank */ }
   iconCache.set(key, url); return url;
