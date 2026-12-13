@@ -376,6 +376,41 @@
    "place": "dustwind_plain",
    "x": 32,
    "y": 436
+  },
+  {
+   "place": "orchard_road",
+   "x": 104,
+   "y": 313
+  },
+  {
+   "place": "ashcombe_fields",
+   "x": 126,
+   "y": 188
+  },
+  {
+   "place": "wardwood_west",
+   "x": 66,
+   "y": 214
+  },
+  {
+   "place": "wardwood_east",
+   "x": 138,
+   "y": 214
+  },
+  {
+   "place": "cairn_lane",
+   "x": 52,
+   "y": 61
+  },
+  {
+   "place": "gloomwilds",
+   "x": 97,
+   "y": 111
+  },
+  {
+   "place": "coral_wilds",
+   "x": 838,
+   "y": 600
   }
  ],
  "atlas": [
