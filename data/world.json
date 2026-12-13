@@ -5228,7 +5228,8 @@
   {
    "id": "lm_lodge",
    "name": "The Swamp Guides' Lodge",
-   "kind": "hall",
+   "kind": "guild",
+   "guild": "swamp_guides",
    "look": "lodge",
    "x": 840,
    "y": 308,

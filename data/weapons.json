@@ -6116,6 +6116,22 @@
     "hint": "Carried by Jon Saphir, who joins you after Urulok falls, if you say yes"
    },
    "blurb": "A slim wand with a glass case of cyan glyphs on the grip, so he can pretend it is only a wand. Jon says it is mostly a paperweight with ambitions. DRAFT."
+  },
+  {
+   "id": "guides_gaff",
+   "name": "Guides' Gaff",
+   "family": "spear",
+   "tier": "guild",
+   "guild": "swamp_guides",
+   "guildName": "The Swamp Guides",
+   "type": "Gaff pole",
+   "buff": "thorns",
+   "color": "#6a8a4a",
+   "blurb": "A long hooked pole of swamp-cured bamboo, worn smooth where a hundred guides have held it. It reaches well past a spear. Uses the spear drawing until it gets its own art. DRAFT.",
+   "source": {
+    "kind": "join",
+    "ref": "swamp_guides"
+   }
   }
  ],
  "guilds": [

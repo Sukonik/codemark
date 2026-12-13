@@ -4415,6 +4415,211 @@
      ]
     }
    }
+  },
+  {
+   "id": "lagring_sapa",
+   "role": "combat",
+   "roleLabel": "Pole-boat guide",
+   "guild": "swamp_guides",
+   "weapon": "guides_gaff",
+   "hit": 5,
+   "everyMs": 1100,
+   "join": "Pole in hand, mind on the water. Let us go.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "shademere_swamp",
+     "text": "Boards under your feet, always. The water is for looking at."
+    },
+    {
+     "on": "night",
+     "text": "Night swamp is just day swamp with the lamps turned down. Keep a light close."
+    }
+   ],
+   "buffName": "Pole Vault",
+   "buffText": "a pole-boat guide at your side: she vaults in and sweeps the pole round to stun whatever charges you",
+   "guildNudge": "Join the Swamp Guides in Lumot first.",
+   "talk": {
+    "join": [
+     "You walk like you are afraid of puddles. Walk like you own the boardwalk. It helps.",
+     "A good pole feels like an extra arm. Mine feels like an extra opinion.",
+     "I once poled a goat across the gulf. It was rude the whole way.",
+     "Listen for the frogs. When they stop, so should you.",
+     "Slow is fast in a swamp.",
+     "My mother said the water remembers everyone. I try to be memorable and polite.",
+     "Ready when you are.",
+     "Left side, boards are good."
+    ],
+    "kinship": [
+     "You wait for me at the turns. Thank you.",
+     "You ask before you step. Good habit.",
+     "A friend is someone who does not splash.",
+     "We make a decent crew, you and me."
+    ],
+    "romance": [
+     "I keep looking back to check you are there. Not for the swamp. For me.",
+     "Stay in my boat. I mean any boat. Every boat.",
+     "You make the quiet feel like company.",
+     "I carved your name in the pole, low down where no one looks.",
+     "If the water rises, I will carry you. I am stronger than I look.",
+     "Whatever the swamp has, I want to meet it with you."
+    ],
+    "later": {
+     "any": [
+      "Easy steps.",
+      "Boards ahead."
+     ],
+     "kinship": [
+      "Still with you."
+     ],
+     "romance": [
+      "I keep looking back to check you are there. Not for the swamp. For me."
+     ]
+    }
+   },
+   "power": {
+    "kind": "dash",
+    "everyMs": 15000,
+    "stunMs": 1500
+   }
+  },
+  {
+   "id": "tonio_bakawan",
+   "role": "combat",
+   "roleLabel": "Gator wrangler",
+   "guild": "swamp_guides",
+   "weapon": "guides_gaff",
+   "hit": 6,
+   "everyMs": 1300,
+   "join": "Gators, I understand. People, I am learning. I am in.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "shademere_swamp",
+     "text": "Boards under your feet, always. The water is for looking at."
+    },
+    {
+     "on": "night",
+     "text": "Night swamp is just day swamp with the lamps turned down. Keep a light close."
+    }
+   ],
+   "buffName": "Gator Whistle",
+   "buffText": "a gator wrangler at your side: his whistle cracks armored hides so your blows count",
+   "guildNudge": "Join the Swamp Guides in Lumot first.",
+   "talk": {
+    "join": [
+     "Never turn your back on a gator. Or a cousin at a wedding.",
+     "I whistle, they pay attention. That is the whole trick.",
+     "The armored ones just need a sharper reminder. I give them one.",
+     "I smell like swamp. I have stopped noticing. You should too.",
+     "A gator is patient. Be more patient.",
+     "My nephew wants to be a wrangler. I told him to try cooking.",
+     "Do not hover. I work better with some elbow room.",
+     "Ready."
+    ],
+    "kinship": [
+     "You do not flinch. I like that.",
+     "Friends share the last piece of dried fish.",
+     "You listen when I explain the gators. Most just nod.",
+     "Good steps today."
+    ],
+    "romance": [
+     "I am not a talker. I talk to you anyway. That is how I know.",
+     "Stay close. The gators like you. I like you more.",
+     "I would face the whole swamp for a walk with you.",
+     "You are the first thing in years that made me forget the whistle.",
+     "Do not tell the gators. They will get jealous.",
+     "Whatever comes, I am next to you."
+    ],
+    "later": {
+     "any": [
+      "Watch the water.",
+      "Hide on that one is thick."
+     ],
+     "kinship": [
+      "Glad you came."
+     ],
+     "romance": [
+      "I am not a talker. I talk to you anyway. That is how I know."
+     ]
+    }
+   },
+   "power": {
+    "kind": "ping",
+    "everyMs": 22000,
+    "breakMs": 5000
+   }
+  },
+  {
+   "id": "mina_dapo",
+   "role": "combat",
+   "roleLabel": "Guild herb medic",
+   "guild": "swamp_guides",
+   "weapon": "guides_gaff",
+   "hit": 3,
+   "everyMs": 1500,
+   "join": "Hold still, I have leaves. Then we go.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "shademere_swamp",
+     "text": "Boards under your feet, always. The water is for looking at."
+    },
+    {
+     "on": "night",
+     "text": "Night swamp is just day swamp with the lamps turned down. Keep a light close."
+    }
+   ],
+   "buffName": "Marsh Salve",
+   "buffText": "a herb medic at your side: she mends you and clears poison when you are hurt",
+   "guildNudge": "Join the Swamp Guides in Lumot first.",
+   "talk": {
+    "join": [
+     "Eat something green. I mean it.",
+     "Swamp cuts go bad quickly. Come to me early.",
+     "Every jar in my pack has a label. Half are correct.",
+     "Nothing out here is cruel. It is just hungry.",
+     "Boil the water twice. Then boil it again.",
+     "I patch up guides and gators, though never at the same time.",
+     "Tell me if anything stings.",
+     "Ready when you are."
+    ],
+    "kinship": [
+     "You say thank you every time. I notice.",
+     "Good job staying calm.",
+     "A friend sits with you while the bandage sets.",
+     "You are easy to patch up. Hold still, I mean."
+    ],
+    "romance": [
+     "I check on you more than the job needs. I am not going to stop.",
+     "Stay close. I sleep better when I know where you are.",
+     "You are my favorite patient. Please be careful anyway.",
+     "I saved the last warm tonic for you.",
+     "When it is quiet I think of you. It is very quiet here.",
+     "Whatever happens, I am here."
+    ],
+    "later": {
+     "any": [
+      "Breathe slowly.",
+      "Drink some water."
+     ],
+     "kinship": [
+      "Right behind you."
+     ],
+     "romance": [
+      "I check on you more than the job needs. I am not going to stop."
+     ]
+    }
+   },
+   "heal": {
+    "everyMs": 14000,
+    "amount": 2
+   },
+   "power": {
+    "kind": "pulse",
+    "everyMs": 20000,
+    "amount": 8
+   }
   }
  ],
  "dance": {

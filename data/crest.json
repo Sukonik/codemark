@@ -1510,6 +1510,17 @@
     ],
     "count": 7
    }
+  },
+  {
+   "id": "combat:swamp_guides",
+   "category": "combat",
+   "name": "Boardwalk Warden",
+   "icon": "lantern",
+   "description": "Join the Swamp Guides in Lumot.",
+   "when": {
+    "type": "guild",
+    "id": "swamp_guides"
+   }
   }
  ],
  "box": {
