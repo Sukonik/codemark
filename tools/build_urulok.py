@@ -16,7 +16,8 @@ upsert(gj["gear"], {"id": "urulok_heartscale", "name": "Urulok's Heartscale", "s
 save("data/gear.json", gj)
 bs = load("data/bosses.json")
 upsert(bs["bosses"], {"id": "urulok", "name": "Urulok - The Great Fire Drake", "dungeon": "urulok_hoard", "since": "v0.36.9", "flag": "urulokSlain", "hp": 3200, "damage": 11, "speed": 55, "xp": 4000, "hitMs": 1500, "meleeMult": 0,
-  "mechanic": "drake", "art": "urulok", "size": [547, 350], "patch": [0.665, 0.53], "eye": [0.734, 0.276], "mouth": [0.75, 0.37], "jonAfter": True,
+  "mechanic": "drake", "art": "urulok", "size": [547, 350], "patch": [0.665, 0.53], "eye": [0.734, 0.276], "mouth": [0.75, 0.37], "nostril": [0.79, 0.33], "chest": [0.64, 0.5, 0.08, 0.1], "wings": [[0.47, 0.1], [0.3, 0.18]], "jonAfter": True,
+  "fx": {"emberRate": 7, "glintMs": 420, "magmaEveryMs": 5200, "magmaEnragedMs": 3400, "magmaTiles": 3, "magmaWarnMs": 1000, "magmaDmg": 6, "magmaLingerMs": 5000, "magmaTickDmg": 2},
   "drake": {"regenPerSec": 9, "prowlMs": 3600, "rearEvery": 2, "rearMs": 1500, "stunMs": 5200, "exposedMult": 1.6, "ricochetDmg": 2, "ricochetCdMs": 700,
             "attacks": ["napalm", "dive", "gust", "gaze", "smoke"],
             "castMs": {"napalm": 1800, "dive": 1900, "gust": 1200, "gaze": 1900, "smoke": 1500},
