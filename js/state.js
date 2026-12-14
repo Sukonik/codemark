@@ -275,6 +275,26 @@ export function questWaitCheck() {
 }
 // Applies a finished quest's reward exactly once (safe to call twice).
 // v0.25.3.3: the two chain moves the world scene makes, shared so tests play the same code the game runs.
+// ---- v0.37.0 Oriomark: the sealed road. Four seals cross the Unlit Road (world.gates k7_seal1..4, flags k7Lit1..4); each opens when you relight the lamp post just south of it (world.lampPosts). ----
+export const lampPostDef = id => (D.world.lampPosts || []).find(l => l.id === id);
+export const roadLit = n => !!S.flags['k7Lit' + n];
+export function relightLamp(id) {                                       // 'ok' | 'lit' | 'nofolio' | 'none'
+  const l = lampPostDef(id); if (!l) return 'none';
+  if (S.flags[l.flag]) return 'lit';
+  if (!(S.inv.lamplit_folio > 0)) return 'nofolio';
+  S.flags[l.flag] = true; logEvent(`House ${S.house} relit ${l.name} on the Unlit Road`); emit('road'); autosave(); return 'ok';
+}
+// Alex can re-seal the road at story milestones. Never behind you (a seal you have already crossed stays open), never after the bypass or the final resolution.
+export function resealRoad(fromN = 1) {
+  if (S.flags.k7Bypass || S.flags.k7Resolved) return 0;
+  const ty = Math.floor(S.pos.y / 32); let n = 0;
+  (D.world.gates || []).filter(g => /^k7_seal\d$/.test(g.id)).forEach((g, i) => { if (i + 1 >= fromN && S.flags[g.flag] && ty > g.rect[1]) { S.flags[g.flag] = false; n++; } });
+  if (n) { logEvent('The Unlit Road went dark again behind you.'); emit('road'); autosave(); }
+  return n;
+}
+// Once the lair is open the road stays open for good: every seal lifts and re-sealing stops.
+export function openRoadBypass() { for (const g of (D.world.gates || [])) if (/^k7_seal\d$/.test(g.id)) S.flags[g.flag] = true; S.flags.k7Bypass = true; emit('road'); autosave(); }
+
 export function acceptQuest(q) { S.quests[q.id] = { step: 1, done: false }; logEvent('Quest started: ' + q.title); questWaitCheck(); emit('quest-step'); return S.quests[q.id]; }
 export function chainAdvance(q) {   // 'step' when the chain moved on, 'done' when the last conversation finished it, 'none' otherwise
   const st = S.quests?.[q.id]; if (!st || st.done || !q.steps[st.step] || q.steps[st.step].wait) return 'none';

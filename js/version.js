@@ -1,6 +1,6 @@
 // Which build this is. tools/snapshot_version.py rewrites this file inside
 // each archived copy in versions/<v>/ (ARCHIVE = true, VERSIONS_URL = '../').
-export const VERSION = 'v0.36.21';
-export const VERSION_NAME = 'Calm Motion';
+export const VERSION = 'v0.37.0';
+export const VERSION_NAME = 'Oriomark: The Sealed Road';
 export const ARCHIVE = false;
 export const VERSIONS_URL = 'versions/';
