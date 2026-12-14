@@ -38,6 +38,10 @@ INH = [  # inheritable vacant family homes: id, name, place, look, roof, size, r
  ("inh_yuhold", "Stonetower House", "yuhold", "c_albania", "#5a5a62", 7, 6, "grandfather", "an Albanian stone tower house, whitewashed above a heavy base"),
  ("inh_tirtana", "Bellgate Townhouse", "tirtana", "c_montenegro", "#b8603a", 8, 5, "aunt", "a Montenegrin stone townhouse with a terracotta roof and a tiny bell tower"),
 ]
+for b_ in [b for b in W["buildings"] if b["id"].startswith("estate_")] + [dict(x=p["rect"][0], y=p["rect"][1], w=p["rect"][2], h=p["rect"][3], id=p["id"]) for p in LJ["plots"] if p["id"].startswith("inh_")]:
+    if not any(b_["x"] >= pr["rect"][0] and pr["id"] == "yuhold" and b_["x"] <= pr["rect"][2] for pr in W["places"]):   # undo an earlier run's footprint (Yuhold floor is already floor)
+        for j in range(b_["y"], b_["y"] + b_["h"]):
+            for i in range(b_["x"], b_["x"] + b_["w"]): rows[j + N0][i] = "."
 W["buildings"] = [b for b in W["buildings"] if not b["id"].startswith(("estate_", "inherit_"))]
 LJ["plots"] = [p for p in LJ["plots"] if not p["id"].startswith("inh_")]; LJ["blueprints"] = [b for b in LJ["blueprints"] if not b["id"].startswith("inh_")]
 for r_ in range(len(rows)):   # undo earlier estate stamps so this stays re-runnable
@@ -52,11 +56,12 @@ def free(x, y, ww, hh, place):
     if not all(ok_tile(tile(i, j), place) or tile(i, j) in ":nP%" for j in range(y - 1, y + hh + 2) for i in range(x - 1, x + ww + 1)): return False
     if not all(tile(i, y + hh) in ".,:nP%" for i in range(x + ww // 2 - 1, x + ww // 2 + 2)): return False
     return True
-def find(place, ww, hh, near=None):
+def find(place, ww, hh, near=None, inside=False):
     x0, y0, x1, y1 = PLACE[place]["rect"]; cx, cy = near or ((x0 + x1) // 2, (y0 + y1) // 2)
     best = None
-    for y in range(y0 - 14, y1 - hh + 14):
-        for x in range(x0 - 14, x1 - ww + 14):
+    m = 0 if inside else (14 if place == "kawayan" else 6)
+    for y in range(y0 - m, y1 - hh + m + (1 if inside else 0)):
+        for x in range(x0 - m, x1 - ww + m + (1 if inside else 0)):
             if free(x, y, ww, hh, place):
                 d = math.hypot(x + ww / 2 - cx, y + hh / 2 - cy)
                 if best is None or d < best[0]: best = (d, x, y)
@@ -77,9 +82,9 @@ for mid, (place, look, roof, ww, hh, note) in EST.items():
 # the four family homes
 houses = [h for h in PJ["houses"] if not h["plot"].startswith("inh_")]
 for k, (pid, name, place, look, roof, ww, hh, rel, note) in enumerate(INH):
-    x, y = find(place, ww, hh); stamp(x, y, ww, hh, place)
+    x, y = find(place, ww, hh, inside=True); stamp(x, y, ww, hh, place)
     LJ["blueprints"].append({"id": pid, "name": name, "sizes": ["estate"], "level": 1, "roof": roof, "look": look, "places": [place], "blurb": f"A vacant family home, {note}. Rest and sleep here.", "stages": [{"name": "Moved in", "needs": {}, "xp": 0, "minutes": 0}]})
-    LJ["plots"].append({"id": pid, "name": name, "place": place, "rect": [x, y, ww, hh], "size": "estate", "price": 0, "seller": "The Golden Society", "prebuilt": pid, "grant": f"deedInherit{k + 1}", "showBuilt": True, "vacantLine": f"{name}. Shutters closed and dust on the step. {note.capitalize()}. The deed is held by the family, and the family gives it to those they trust.", "blurb": f"A vacant family home, {note}."})
+    LJ["plots"].append({"id": pid, "name": name, "place": place, "rect": [x, y, ww, hh], "size": "estate", "price": 0, "seller": ["Cora Kestrel", "Kira Kingswell", "Gina Castellan", "Priya Chandara"][k], "prebuilt": pid, "grant": f"deedInherit{k + 1}", "showBuilt": True, "vacantLine": f"{name}. Shutters closed and dust on the step. {note.capitalize()}. The deed is held by the family, and the family gives it to those they trust.", "blurb": f"A vacant family home, {note}."})
     houses.append({"plot": pid, "deed": f"deedInherit{k + 1}", "kingdom": [1, 3, 4, 5][k], "for": "golden", "occupants": []})
     EJ.setdefault("inherit", [])
     print(pid, x, y)

@@ -17,7 +17,7 @@ assert.ok(C.dogs.breeds.length >= 9, 'more breeds'); const cols = new Set();
 for (const b of C.dogs.breeds) { assert.ok(b.price > 0 && b.blurb && b.color); const a = D.sprites.animals[b.id]; assert.ok(a && /^dog(_|$)/.test(a.recipe.variant), b.id + ' sprite'); cols.add(a.recipe.primary + a.recipe.accent); assert.doesNotMatch(b.blurb, /[–—]/); }
 assert.equal(cols.size, C.dogs.breeds.length, 'each breed has its own look');
 // six homes besides the mansion
-const homes = D.land.plots.filter(p => p.prebuilt && !/castle|keep|stonecrown|mansion/i.test(p.prebuilt) && C.dogs.homePlaces.includes(p.place)); assert.equal(homes.length, 6, 'six homes besides the mansion and castles');
+const homes = D.land.plots.filter(p => p.prebuilt && !p.id.startsWith('inh_') && !/castle|keep|stonecrown|mansion/i.test(p.prebuilt) && C.dogs.homePlaces.includes(p.place)); assert.equal(homes.length, 6, 'six homes besides the mansion and castles');
 // buy at the shop, no castle needed
 assert.ok(!G.dogBuy('collie').ok, 'only at the shop'); S.gold = 5000; assert.ok(!G.dogBuy('akita').ok, 'castle breeds need the castle kennel');
 assert.ok(G.dogBuy('collie', true).ok && !G.dogBuy('collie', true).ok); assert.ok(G.dogBuy('akita', true).ok, 'the shop sells every breed'); assert.equal(S.castle.dog, 'collie', 'first dog comes along');
