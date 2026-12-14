@@ -489,7 +489,7 @@ export function renderSheet() {
   else if (bodyKey) (body.querySelector(`[${bodyKey.name}="${CSS.escape(bodyKey.value)}"]`) || body).focus({ preventScroll: true });
 }
 G.on(t => { if (['rescue','load','quest-step','quest-done','race','discover'].includes(t)) { if (G.S) refreshQuest(); if (sheet?.active === 'questCompass') renderSheet(); } });
-G.on(type => { if (sheet && !['terminal', 'controls'].includes(sheet.active) && ['gold', 'inv', 'xp', 'brewed', 'deed', 'crest-award', 'contract', 'manager', 'land', 'guild', 'followers'].includes(type)) renderSheet(); if (G.S) refreshHud(); });
+G.on(type => { if (sheet && !['terminal', 'controls'].includes(sheet.active) && ['gold', 'inv', 'xp', 'brewed', 'deed', 'crest-award', 'contract', 'manager', 'land', 'guild', 'followers', 'estate'].includes(type)) renderSheet(); if (G.S) refreshHud(); });
 
 // ---------- menu ----------
 
@@ -926,7 +926,7 @@ const MENU = [
   { id: 'quests', label: 'Quests', pages: ['quests', 'questCompass', 'jobs', 'story'] },
   { id: 'status', label: 'Status', pages: ['status'] },
   { id: 'world', label: 'World', pages: ['worldmap', 'map', 'land', 'farm', 'guilds', 'teaparty', 'houses', 'bestiary', 'adapt', 'log'] },
-  { id: 'business', label: 'Business', pages: ['books', 'reports', 'ventures'] },
+  { id: 'business', label: 'Business', pages: ['books', 'reports', 'ventures', 'estates'] },
   { id: 'people', label: 'People', pages: ['followers', 'companions', 'staff', 'horse', 'vehicle', 'markbook'] },
   { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
   { id: 'save', label: 'Save', pages: ['save'] },
@@ -956,6 +956,7 @@ export function openMenu(active) {
     { id: 'books', label: 'Daily Profits', render: renderBooks, on: bizOn() },
     { id: 'reports', label: 'Reports', render: renderReports, on: bizOn() },
     { id: 'ventures', label: 'Businesses', render: renderVentures, bind: ventureBind, on: G.ownedVentures().length > 0 || G.S.crew.length > 0 },
+    { id: 'estates', label: 'Estates', render: renderEstates, bind: bindEstates, on: G.estateIds().length > 0 },
     { id: 'guilds', label: 'Guilds', render: renderGuilds },
     { id: 'teaparty', label: 'Tea Party', render: renderTeaParty, bind: bindTeaParty, on: (G.S.discovered || []).includes('merienda') || G.teaWins() > 0 },
     { id: 'houses', label: 'Houses', render: renderHouses },
@@ -2753,6 +2754,38 @@ function renderBooks() {
   return `<h3 class="section">Day ${d.day}</h3><table class="books"><thead><tr><th>Business</th><th>Sold for</th><th>Goods / cut</th><th>Profit</th></tr></thead><tbody>${[...d.lines].sort((x, y) => (x.kind === 'wages') - (y.kind === 'wages')).map(row).join('')}</tbody></table>
     <p><b>Net ${signed(d.net)} gold</b> (businesses ${signed(d.total)}${d.wages ? `, staff wages -${d.wages}` : ''}). Profit is what you sold minus the goods used. Stock bought for tomorrow is cash out now and is not counted as a loss.</p>
     <h3 class="section">Recent days (average ${signed(avg)} a day)</h3><ul class="list">${hist}</ul>`;
+}
+// v0.37.4: Golden Society estates. Property directory, ledger, banner, shop, sleep and assign.
+function estateCard(c) {
+  const bn = G.estateBanners(), cur = bn.find(b => b.id === c.banner) || bn[0], near = G.estateNear(c.id);
+  const party = G.partyIds(), led = c.ledger.slice(-7).reverse().map(l => `<li><span>Day ${l.day}</span><b>+${l.gold}</b><small>${l.customers} customers</small></li>`).join('');
+  const waiting = Object.entries(G.S.followers.waiting).filter(([, d]) => d === 'estate:' + c.id).map(([f]) => G.npcInfo(f)?.name).filter(Boolean);
+  return `<section class="estate" style="border-left:6px solid ${esc(cur.color)}"><h3 class="section">${esc(c.estate)}</h3>
+    <p class="note">Managed by ${esc(c.manager)} · Kingdom ${c.kingdom} · <b>Operating</b><br>${esc(c.text)}</p>
+    <ul class="list">
+      <li class="row"><span class="grow"><b>Today</b><small>${c.today.day ? `${c.today.customers} customers` : 'The first report arrives at dawn'} · pays ${c.range[0]} to ${c.range[1]} a day</small></span><span class="num">${c.today.day ? '+' + c.today.gold : '0'}</span></li>
+      <li class="row"><span class="grow"><b>Lifetime earnings</b><small>${c.customers} customers served in all</small></span><span class="num">${c.lifetime}</span></li>
+      <li class="row"><span class="grow"><b>Private bedroom</b><small>${near ? 'Sleep until morning or rest for an hour. You wake fully healed.' : 'Travel to this estate\'s town to use the bed.'}</small></span><button data-esleep="1" ${near ? '' : 'disabled'}>Sleep</button><button class="ghost" data-erest="1" ${near ? '' : 'disabled'}>Rest</button></li>
+      <li class="row"><span class="grow"><b>Visit shop</b><small>${esc(c.wareName)}, exclusive to this estate</small></span><button data-ebuy="${c.id}" ${G.S.gold >= c.price ? '' : 'disabled'}>${c.price} gold</button></li>
+      <li class="row"><span class="grow"><b>Assign followers</b><small>${waiting.length ? 'Waiting here: ' + esc(waiting.join(', ')) : 'Send a traveling follower to wait here.'}</small>${party.length ? `<select data-eassign="${c.id}" aria-label="Follower to send">${party.map(f => `<option value="${f}">${esc(G.npcInfo(f)?.name || f)}</option>`).join('')}</select>` : ''}</span>${party.length ? `<button data-esend="${c.id}">Send</button>` : ''}</li>
+      <li class="row"><span class="grow"><b>Banner</b><small>${esc(cur.name)}</small></span><select data-ebanner="${c.id}" aria-label="Banner color">${bn.map(b => `<option value="${b.id}" ${b.id === c.banner ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select></li>
+    </ul>
+    <details><summary>Business ledger (last ${c.ledger.length} days)</summary><ul class="ledger">${led || '<li>No days recorded yet.</li>'}</ul></details></section>`;
+}
+function renderEstates() {
+  const cs = G.estateCards(), per = cs.reduce((a, c) => a + (c.range[0] + c.range[1]) / 2, 0), life = cs.reduce((a, c) => a + c.lifetime, 0);
+  if (!cs.length) return '<p class="empty">No estates yet. Golden Society members give you the deed to their estate when they join you.</p>';
+  return `<p class="note"><b>Property directory</b>: ${cs.length} of 16 estates. They earn about ${Math.round(per)} gold a day together (${life} so far), even while their owners travel. The morning commerce report lands in your Log and Daily Profits.</p>${cs.map(estateCard).join('')}`;
+}
+function bindEstates(body) {
+  body.onchange = e => { const b = e.target.closest('[data-ebanner]'); if (b) { G.estateBanner(b.dataset.ebanner, b.value); renderSheet(); } };
+  body.onclick = e => {
+    const q = a => e.target.closest(`[data-${a}]`)?.dataset[a];
+    if (q('esleep')) { closeSheet(); UI.handlers.onSleep(true); }
+    else if (q('erest')) { closeSheet(); UI.handlers.onSleep(false); }
+    else if (q('ebuy')) { const r = G.estateBuy(q('ebuy')); toast(r.msg, r.ok ? 'gold' : ''); refreshHud(); renderSheet(); }
+    else if (q('esend')) { const id = q('esend'), sel = body.querySelector(`[data-eassign="${id}"]`); if (sel && G.sendToProperty(sel.value, 'estate:' + id)) { toast(`${G.npcInfo(sel.value).name} will wait at ${G.estateDef(id).estate}.`, 'good'); renderSheet(); } }
+  };
 }
 function renderReports() {
   const rs = G.bizReports(); if (!rs.length) return '<p class="empty">You do not own any business yet. Deeds are sold at shops across the frontier.</p>';

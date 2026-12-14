@@ -4620,6 +4620,524 @@
     "everyMs": 20000,
     "amount": 8
    }
+  },
+  {
+   "id": "gia_rosavelle",
+   "role": "advice",
+   "roleLabel": "Estate and trade advice",
+   "society": true,
+   "join": "Rosegold Manor is open to you. Come see the showroom, and bring someone worth dressing.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Rosegold Manor is not far if you want a proper bed tonight."
+    }
+   ],
+   "buffName": "Golden Society Estate",
+   "buffText": "Your deed to Rosegold Manor pays 40 to 65 gold a day, even when Gia travels",
+   "talk": {
+    "join": [
+     "Thank you for the trust. Rosegold Manor is open to you now, and its income is yours whether I am traveling or not.",
+     "Luxury fashion & jewelry is how I earn my keep. You do not owe me anything for it.",
+     "Sleep at my estate any night you like. The bed is made."
+    ],
+    "kinship": [
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+    ],
+    "romance": [
+     "Twenty days. I did not expect to feel this settled. Stay close."
+    ],
+    "later": [
+     "Rosegold Manor is running well. Check the ledger when you are in a mood for good news.",
+     "Ask me about the shop if you want something nobody else sells."
+    ]
+   }
+  },
+  {
+   "id": "bella_kingsley",
+   "role": "advice",
+   "roleLabel": "Estate and trade advice",
+   "society": true,
+   "join": "Music pays for itself when the room is full. Join me and I will fill the palace.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Golden Crown Palace is not far if you want a proper bed tonight."
+    }
+   ],
+   "buffName": "Golden Society Estate",
+   "buffText": "Your deed to Golden Crown Palace pays 75 to 110 gold a day, even when Bella travels",
+   "talk": {
+    "join": [
+     "Thank you for the trust. Golden Crown Palace is open to you now, and its income is yours whether I am traveling or not.",
+     "Music & entertainment is how I earn my keep. You do not owe me anything for it.",
+     "Sleep at my estate any night you like. The bed is made."
+    ],
+    "kinship": [
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+    ],
+    "romance": [
+     "Twenty days. I did not expect to feel this settled. Stay close."
+    ],
+    "later": [
+     "Golden Crown Palace is running well. Check the ledger when you are in a mood for good news.",
+     "Ask me about the shop if you want something nobody else sells."
+    ]
+   }
+  },
+  {
+   "id": "jenna_larkwood",
+   "role": "advice",
+   "roleLabel": "Estate and trade advice",
+   "society": true,
+   "join": "A good house has a good stage. Mine is yours, any night you want it.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Larkwood Estate is not far if you want a proper bed tonight."
+    }
+   ],
+   "buffName": "Golden Society Estate",
+   "buffText": "Your deed to Larkwood Estate pays 25 to 45 gold a day, even when Jenna travels",
+   "talk": {
+    "join": [
+     "Thank you for the trust. Larkwood Estate is open to you now, and its income is yours whether I am traveling or not.",
+     "Theatre & entertainment is how I earn my keep. You do not owe me anything for it.",
+     "Sleep at my estate any night you like. The bed is made."
+    ],
+    "kinship": [
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+    ],
+    "romance": [
+     "Twenty days. I did not expect to feel this settled. Stay close."
+    ],
+    "later": [
+     "Larkwood Estate is running well. Check the ledger when you are in a mood for good news.",
+     "Ask me about the shop if you want something nobody else sells."
+    ]
+   }
+  },
+  {
+   "id": "rena_hartwell",
+   "role": "advice",
+   "roleLabel": "Estate and trade advice",
+   "society": true,
+   "join": "I run a grand inn and a tidy ledger. You will want both on your side.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Hartwell Grand Inn is not far if you want a proper bed tonight."
+    }
+   ],
+   "buffName": "Golden Society Estate",
+   "buffText": "Your deed to Hartwell Grand Inn pays 35 to 55 gold a day, even when Rena travels",
+   "talk": {
+    "join": [
+     "Thank you for the trust. Hartwell Grand Inn is open to you now, and its income is yours whether I am traveling or not.",
+     "Theatre & hospitality is how I earn my keep. You do not owe me anything for it.",
+     "Sleep at my estate any night you like. The bed is made."
+    ],
+    "kinship": [
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+    ],
+    "romance": [
+     "Twenty days. I did not expect to feel this settled. Stay close."
+    ],
+    "later": [
+     "Hartwell Grand Inn is running well. Check the ledger when you are in a mood for good news.",
+     "Ask me about the shop if you want something nobody else sells."
+    ]
+   }
+  },
+  {
+   "id": "cora_kestrel",
+   "role": "advice",
+   "roleLabel": "Estate and trade advice",
+   "society": true,
+   "join": "Collectors talk, and I listen. Let me show you what the market is quietly chasing.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Kestrel House is not far if you want a proper bed tonight."
+    }
+   ],
+   "buffName": "Golden Society Estate",
+   "buffText": "Your deed to Kestrel House pays 25 to 45 gold a day, even when Cora travels",
+   "talk": {
+    "join": [
+     "Thank you for the trust. Kestrel House is open to you now, and its income is yours whether I am traveling or not.",
+     "Collectibles & merchandise is how I earn my keep. You do not owe me anything for it.",
+     "Sleep at my estate any night you like. The bed is made."
+    ],
+    "kinship": [
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+    ],
+    "romance": [
+     "Twenty days. I did not expect to feel this settled. Stay close."
+    ],
+    "later": [
+     "Kestrel House is running well. Check the ledger when you are in a mood for good news.",
+     "Ask me about the shop if you want something nobody else sells."
+    ]
+   }
+  },
+  {
+   "id": "mya_thalia_storm",
+   "role": "advice",
+   "roleLabel": "Estate and trade advice",
+   "society": true,
+   "join": "Stormhall is loud on purpose. Bring your boots, we have a show to run.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Stormhall Mansion is not far if you want a proper bed tonight."
+    }
+   ],
+   "buffName": "Golden Society Estate",
+   "buffText": "Your deed to Stormhall Mansion pays 50 to 80 gold a day, even when Mya travels",
+   "talk": {
+    "join": [
+     "Thank you for the trust. Stormhall Mansion is open to you now, and its income is yours whether I am traveling or not.",
+     "Music & performance is how I earn my keep. You do not owe me anything for it.",
+     "Sleep at my estate any night you like. The bed is made."
+    ],
+    "kinship": [
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+    ],
+    "romance": [
+     "Twenty days. I did not expect to feel this settled. Stay close."
+    ],
+    "later": [
+     "Stormhall Mansion is running well. Check the ledger when you are in a mood for good news.",
+     "Ask me about the shop if you want something nobody else sells."
+    ]
+   }
+  },
+  {
+   "id": "vera_highgarden",
+   "role": "advice",
+   "roleLabel": "Estate and trade advice",
+   "society": true,
+   "join": "Moonflower Villa is quiet in the evenings. Come and rest between your roads.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Moonflower Villa is not far if you want a proper bed tonight."
+    }
+   ],
+   "buffName": "Golden Society Estate",
+   "buffText": "Your deed to Moonflower Villa pays 30 to 50 gold a day, even when Vera travels",
+   "talk": {
+    "join": [
+     "Thank you for the trust. Moonflower Villa is open to you now, and its income is yours whether I am traveling or not.",
+     "Music & enchanted fashion is how I earn my keep. You do not owe me anything for it.",
+     "Sleep at my estate any night you like. The bed is made."
+    ],
+    "kinship": [
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+    ],
+    "romance": [
+     "Twenty days. I did not expect to feel this settled. Stay close."
+    ],
+    "later": [
+     "Moonflower Villa is running well. Check the ledger when you are in a mood for good news.",
+     "Ask me about the shop if you want something nobody else sells."
+    ]
+   }
+  },
+  {
+   "id": "stella_highgarden",
+   "role": "advice",
+   "roleLabel": "Estate and trade advice",
+   "society": true,
+   "join": "Starflower House has a spare room and a very good mirror. Welcome.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Starflower House is not far if you want a proper bed tonight."
+    }
+   ],
+   "buffName": "Golden Society Estate",
+   "buffText": "Your deed to Starflower House pays 20 to 40 gold a day, even when Stella travels",
+   "talk": {
+    "join": [
+     "Thank you for the trust. Starflower House is open to you now, and its income is yours whether I am traveling or not.",
+     "Beauty & accessories is how I earn my keep. You do not owe me anything for it.",
+     "Sleep at my estate any night you like. The bed is made."
+    ],
+    "kinship": [
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+    ],
+    "romance": [
+     "Twenty days. I did not expect to feel this settled. Stay close."
+    ],
+    "later": [
+     "Starflower House is running well. Check the ledger when you are in a mood for good news.",
+     "Ask me about the shop if you want something nobody else sells."
+    ]
+   }
+  },
+  {
+   "id": "gina_castellan",
+   "role": "combat",
+   "roleLabel": "Fist and blade combat",
+   "society": true,
+   "join": "Ironheart Keep has an arena and an honest wall. I will fight beside you.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Ironheart Keep is not far if you want a proper bed tonight."
+    }
+   ],
+   "buffName": "Golden Society Estate",
+   "buffText": "Your deed to Ironheart Keep pays 35 to 60 gold a day, even when Gina travels",
+   "talk": {
+    "join": [
+     "Thank you for the trust. Ironheart Keep is open to you now, and its income is yours whether I am traveling or not.",
+     "Combat equipment & training is how I earn my keep. You do not owe me anything for it.",
+     "Sleep at my estate any night you like. The bed is made."
+    ],
+    "kinship": [
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+    ],
+    "romance": [
+     "Twenty days. I did not expect to feel this settled. Stay close."
+    ],
+    "later": [
+     "Ironheart Keep is running well. Check the ledger when you are in a mood for good news.",
+     "Ask me about the shop if you want something nobody else sells."
+    ]
+   },
+   "weapon": "dagger",
+   "hit": 3,
+   "everyMs": 1300
+  },
+  {
+   "id": "priya_chandara",
+   "role": "advice",
+   "roleLabel": "Estate and trade advice",
+   "society": true,
+   "join": "Silk, scent and a very good eye for people. The palace is yours to use.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Chandara Silk Palace is not far if you want a proper bed tonight."
+    }
+   ],
+   "buffName": "Golden Society Estate",
+   "buffText": "Your deed to Chandara Silk Palace pays 50 to 85 gold a day, even when Priya travels",
+   "talk": {
+    "join": [
+     "Thank you for the trust. Chandara Silk Palace is open to you now, and its income is yours whether I am traveling or not.",
+     "Luxury textiles & perfumes is how I earn my keep. You do not owe me anything for it.",
+     "Sleep at my estate any night you like. The bed is made."
+    ],
+    "kinship": [
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+    ],
+    "romance": [
+     "Twenty days. I did not expect to feel this settled. Stay close."
+    ],
+    "later": [
+     "Chandara Silk Palace is running well. Check the ledger when you are in a mood for good news.",
+     "Ask me about the shop if you want something nobody else sells."
+    ]
+   }
+  },
+  {
+   "id": "kira_kingswell",
+   "role": "advice",
+   "roleLabel": "Estate and trade advice",
+   "society": true,
+   "join": "Kingswell makes fashion for the whole kingdom. I make time for friends. Come in.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Kingswell Grand Estate is not far if you want a proper bed tonight."
+    }
+   ],
+   "buffName": "Golden Society Estate",
+   "buffText": "Your deed to Kingswell Grand Estate pays 80 to 120 gold a day, even when Kira travels",
+   "talk": {
+    "join": [
+     "Thank you for the trust. Kingswell Grand Estate is open to you now, and its income is yours whether I am traveling or not.",
+     "Luxury fashion empire is how I earn my keep. You do not owe me anything for it.",
+     "Sleep at my estate any night you like. The bed is made."
+    ],
+    "kinship": [
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+    ],
+    "romance": [
+     "Twenty days. I did not expect to feel this settled. Stay close."
+    ],
+    "later": [
+     "Kingswell Grand Estate is running well. Check the ledger when you are in a mood for good news.",
+     "Ask me about the shop if you want something nobody else sells."
+    ]
+   }
+  },
+  {
+   "id": "klea_kingswell",
+   "role": "advice",
+   "roleLabel": "Estate and trade advice",
+   "society": true,
+   "join": "Strength comes from rest as much as work. Golden Strength Manor does both.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Golden Strength Manor is not far if you want a proper bed tonight."
+    }
+   ],
+   "buffName": "Golden Society Estate",
+   "buffText": "Your deed to Golden Strength Manor pays 40 to 65 gold a day, even when Klea travels",
+   "talk": {
+    "join": [
+     "Thank you for the trust. Golden Strength Manor is open to you now, and its income is yours whether I am traveling or not.",
+     "Fitness & wellness is how I earn my keep. You do not owe me anything for it.",
+     "Sleep at my estate any night you like. The bed is made."
+    ],
+    "kinship": [
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+    ],
+    "romance": [
+     "Twenty days. I did not expect to feel this settled. Stay close."
+    ],
+    "later": [
+     "Golden Strength Manor is running well. Check the ledger when you are in a mood for good news.",
+     "Ask me about the shop if you want something nobody else sells."
+    ]
+   }
+  },
+  {
+   "id": "kora_kingswell",
+   "role": "advice",
+   "roleLabel": "Estate and trade advice",
+   "society": true,
+   "join": "I grow what I serve. Emerald Sanctuary has a table waiting for you.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Emerald Sanctuary is not far if you want a proper bed tonight."
+    }
+   ],
+   "buffName": "Golden Society Estate",
+   "buffText": "Your deed to Emerald Sanctuary pays 40 to 70 gold a day, even when Kora travels",
+   "talk": {
+    "join": [
+     "Thank you for the trust. Emerald Sanctuary is open to you now, and its income is yours whether I am traveling or not.",
+     "Herbal wellness & luxury food is how I earn my keep. You do not owe me anything for it.",
+     "Sleep at my estate any night you like. The bed is made."
+    ],
+    "kinship": [
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+    ],
+    "romance": [
+     "Twenty days. I did not expect to feel this settled. Stay close."
+    ],
+    "later": [
+     "Emerald Sanctuary is running well. Check the ledger when you are in a mood for good news.",
+     "Ask me about the shop if you want something nobody else sells."
+    ]
+   }
+  },
+  {
+   "id": "madi_bellrose",
+   "role": "advice",
+   "roleLabel": "Estate and trade advice",
+   "society": true,
+   "join": "Bellrose Villa has music and a bed that is better than it looks. Stay a while.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Bellrose Villa is not far if you want a proper bed tonight."
+    }
+   ],
+   "buffName": "Golden Society Estate",
+   "buffText": "Your deed to Bellrose Villa pays 25 to 50 gold a day, even when Madi travels",
+   "talk": {
+    "join": [
+     "Thank you for the trust. Bellrose Villa is open to you now, and its income is yours whether I am traveling or not.",
+     "Music & cosmetics is how I earn my keep. You do not owe me anything for it.",
+     "Sleep at my estate any night you like. The bed is made."
+    ],
+    "kinship": [
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+    ],
+    "romance": [
+     "Twenty days. I did not expect to feel this settled. Stay close."
+    ],
+    "later": [
+     "Bellrose Villa is running well. Check the ledger when you are in a mood for good news.",
+     "Ask me about the shop if you want something nobody else sells."
+    ]
+   }
+  },
+  {
+   "id": "gala_goldshield",
+   "role": "combat",
+   "roleLabel": "Fist and blade combat",
+   "society": true,
+   "join": "Sunshield Citadel has the best armor and horses I can find. I ride with you.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Sunshield Citadel is not far if you want a proper bed tonight."
+    }
+   ],
+   "buffName": "Golden Society Estate",
+   "buffText": "Your deed to Sunshield Citadel pays 45 to 75 gold a day, even when Gala travels",
+   "talk": {
+    "join": [
+     "Thank you for the trust. Sunshield Citadel is open to you now, and its income is yours whether I am traveling or not.",
+     "Fine armor & equestrian goods is how I earn my keep. You do not owe me anything for it.",
+     "Sleep at my estate any night you like. The bed is made."
+    ],
+    "kinship": [
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+    ],
+    "romance": [
+     "Twenty days. I did not expect to feel this settled. Stay close."
+    ],
+    "later": [
+     "Sunshield Citadel is running well. Check the ledger when you are in a mood for good news.",
+     "Ask me about the shop if you want something nobody else sells."
+    ]
+   },
+   "weapon": "sword",
+   "hit": 3,
+   "everyMs": 1300
+  },
+  {
+   "id": "dara_lyravale",
+   "role": "advice",
+   "roleLabel": "Estate and trade advice",
+   "society": true,
+   "join": "I sing, I trade, I travel. Azure Rhythm is home, but the road is better with company.",
+   "advice": [
+    {
+     "on": "night",
+     "text": "Azure Rhythm Estate is not far if you want a proper bed tonight."
+    }
+   ],
+   "buffName": "Golden Society Estate",
+   "buffText": "Your deed to Azure Rhythm Estate pays 55 to 85 gold a day, even when Dara travels",
+   "talk": {
+    "join": [
+     "Thank you for the trust. Azure Rhythm Estate is open to you now, and its income is yours whether I am traveling or not.",
+     "Music & international fashion is how I earn my keep. You do not owe me anything for it.",
+     "Sleep at my estate any night you like. The bed is made."
+    ],
+    "kinship": [
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+    ],
+    "romance": [
+     "Twenty days. I did not expect to feel this settled. Stay close."
+    ],
+    "later": [
+     "Azure Rhythm Estate is running well. Check the ledger when you are in a mood for good news.",
+     "Ask me about the shop if you want something nobody else sells."
+    ]
+   }
   }
  ],
  "dance": {

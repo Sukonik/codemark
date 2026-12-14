@@ -2136,6 +2136,28 @@
     "icon": "crown",
     "description": "All four companions travel with you at once.",
     "deed": "crowns:demon"
+   },
+   {
+    "id": "society:golden",
+    "category": "noble",
+    "name": "Golden Society Crest",
+    "icon": "star",
+    "description": "Recruit your first Golden Society member and take the deed to their estate.",
+    "when": {
+     "type": "estates",
+     "count": 1
+    }
+   },
+   {
+    "id": "society:sovereign",
+    "category": "noble",
+    "name": "Golden Sovereign Crest",
+    "icon": "crown",
+    "description": "All 16 Golden Society members recruited and all 16 estates held.",
+    "when": {
+     "type": "estates",
+     "count": 16
+    }
    }
   ]
  },
