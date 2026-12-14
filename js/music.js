@@ -16,12 +16,23 @@ export function parseBar(str) {                                         // "2 . 
   }
   return out;
 }
-export function pickTrack(tracks, ctx) {                                // ctx: {place, night, sea, deep}
+export function pickTrack(tracks, ctx) {                                // ctx: {place, night, sea, deep, riding, themes}
   const by = id => tracks.find(t => t.id === id) || tracks[0];
   if (ctx.deep) return by('abyss');
   if (ctx.sea) return by('tide');
-  if (ctx.night) return by('lullaby');
-  return tracks.find(t => t.place === ctx.place) || by('road');
+  const night = !!ctx.night, fits = tracks.filter(t => t.places?.includes(ctx.place) && (!t.when || (t.when === 'night') === night));   // v0.37.3: places lists, day or night
+  if (fits.length) return fits[0];
+  const old = tracks.find(t => t.place === ctx.place), open = !old || old.id === 'road';                    // open country has no tune of its own
+  if (ctx.riding && open) { const r = tracks.find(t => t.riding === (night ? 'night' : 'day')); if (r) return r; }
+  if (night) return by('lullaby');
+  if (old && !(old.id === 'road' && ctx.themes?.length)) return old;
+  if (ctx.themes?.length) return by(ctx.themes[0]);                                                          // a travelling companion's own theme
+  return by('road');
+}
+/** v0.37.3: which voices hit on a 16-step slot of a kit ("x" hit, "o" soft hit). Pure, for tests. */
+export function kitHits(kit, s) {
+  const hit = k => { const t = String(kit[k] || '').trim().split(/\s+/)[s]; return t === 'x' ? 1 : t === 'o' ? 0.5 : 0; };
+  return { kick: hit('kick'), snare: hit('snare'), hat: hit('hat'), tom: hit('tom') };
 }
 
 let ac = null, master = null, timer = null, cur = null, step = 0, nextT = 0, started = false;
@@ -48,12 +59,67 @@ function hat(t, vol) {
   const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
   s.buffer = b; f.type = 'highpass'; f.frequency.value = 6500; g.gain.value = vol; s.connect(f); f.connect(g); g.connect(master); s.start(t);
 }
+function noise(t, dur, vol, type, freq, q = 1) {
+  const len = Math.max(64, Math.floor(ac.sampleRate * dur)), b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  src.buffer = b; f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.value = vol; src.connect(f); f.connect(g); g.connect(master); src.start(t);
+}
+function kick(t, vol) {
+  const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24); o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.28);
+}
+function tomHit(t, hz, vol) {
+  const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(hz, t); o.frequency.exponentialRampToValueAtTime(hz * 0.6, t + 0.16);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2); o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.24);
+}
+function supersaw(hz, t, dur, vol) {                                    // three detuned saws through a low-pass: the euphoric lead
+  const f = ac.createBiquadFilter(), g = ac.createGain(); f.type = 'lowpass'; f.frequency.value = 2600; g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.08, dur)); f.connect(g); g.connect(master);
+  for (const dt of [-9, 0, 9]) { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz; o.detune.value = dt; o.connect(f); o.start(t); o.stop(t + dur + 0.05); }
+}
+function vox(hz, t, dur, vol) {                                         // an "ooh": a saw through a vowel-ish band with slow vibrato
+  const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain(), l = ac.createOscillator(), lg = ac.createGain();
+  o.type = 'sawtooth'; o.frequency.value = hz; f.type = 'bandpass'; f.frequency.value = 760; f.Q.value = 3; l.frequency.value = 5.2; lg.gain.value = hz * 0.012;
+  l.connect(lg); lg.connect(o.frequency); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.12); g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.2, dur));
+  o.connect(f); f.connect(g); g.connect(master); o.start(t); l.start(t); o.stop(t + dur + 0.05); l.stop(t + dur + 0.05);
+}
+function bassSaw(hz, t, dur, vol) {
+  const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = hz; f.type = 'lowpass'; f.frequency.value = 420;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.06, dur)); o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+}
+function sfx(kinds, t) {                                               // nature and night sounds, sparse and random
+  if (kinds.includes('rain') && Math.random() < 0.28) noise(t, 0.03, 0.012, 'highpass', 8500);
+  if (kinds.includes('birds') && Math.random() < 0.025) { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; const f0 = 2400 + Math.random() * 1600;
+    o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * 1.5, t + 0.09); g.gain.setValueAtTime(0.02, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12); o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.14); }
+  if (kinds.includes('howler') && Math.random() < 0.004) { const o = ac.createOscillator(), g = ac.createGain(), l = ac.createOscillator(), lg = ac.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(190, t);
+    o.frequency.exponentialRampToValueAtTime(120, t + 1.4); l.frequency.value = 7; lg.gain.value = 6; l.connect(lg); lg.connect(o.frequency); const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 500;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.03, t + 0.3); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.5); o.connect(f); f.connect(g); g.connect(master); o.start(t); l.start(t); o.stop(t + 1.6); l.stop(t + 1.6); }
+  if (kinds.includes('sweep') && Math.random() < 0.006) noise(t, 0.9, 0.02, 'bandpass', 1400 + Math.random() * 2000, 4);
+}
+function kitStep(c, bar, s, t, stepDur, m, root) {                      // v0.37.3: the electronic styles (trance, jungle, space, drive), all from the track's "kit"
+  const k = c.kit, h = kitHits(k, s);
+  if (h.kick) kick(t, 0.6 * (h.kick === 1 ? 1 : 0.6));
+  if (h.snare) noise(t, 0.13, 0.12 * (h.snare === 1 ? 1 : 0.6), 'bandpass', 1900, 0.8);
+  if (h.hat) hat(t, 0.06 * (h.hat === 1 ? 1 : 0.6));
+  if (h.tom) tomHit(t, 180 + (bar % 2) * 40, 0.22 * (h.tom === 1 ? 1 : 0.6));
+  if (k.bass === 'offbeat' && s % 4 === 2) bassSaw(midiHz(m(root) - 24), t, stepDur * 3, 0.34);
+  else if (k.bass === 'pulse' && s % 2 === 0) bassSaw(midiHz(m(root) - 24 + (s % 8 === 6 ? 7 : 0)), t, stepDur * 1.6, 0.3);
+  else if (k.bass === 'roll' && s % 2 === 1) bassSaw(midiHz(m(root) - 24 + (s % 4 === 3 ? 12 : 0)), t, stepDur * 1.2, 0.26);
+  if (k.pad && s === 0) for (const d of [root, root + 2, root + 4]) tone('sine', midiHz(m(d)), t, stepDur * 15, 0.07);
+  if (k.arp && s % (k.arpEvery || 1) === 0) { const i = Math.floor(s / (k.arpEvery || 1)); const d = root + k.arp[i % k.arp.length]; tone('triangle', midiHz(m(d) + 12), t, stepDur * 0.9, 0.05); }
+  const note = parseBar(c.melody[bar % c.melody.length])[s];
+  if (note) { const hz = midiHz(m(note.deg) + 12), dur = stepDur * (note.len + 0.4);
+    if (k.lead === 'saw') supersaw(hz, t, dur, 0.07); else if (k.lead === 'vox') vox(hz, t, dur, 0.09); else tone('triangle', hz * 2, t, Math.min(dur, stepDur * 2.2), 0.11); }
+  if (k.sfx) sfx(k.sfx, t);
+}
 function schedule() {
   if (!ac || !cur || !canPlay()) return;
   const modes = G.D.music.modes, stepDur = 60 / cur.bpm / 4;
   while (nextT < ac.currentTime + 0.25) {
     const bar = Math.floor(step / 16) % cur.prog.length, s = step % 16, root = cur.prog[bar];
     const swing = (s % 2 ? cur.swing * stepDur : 0), t = nextT + swing;
+    if (cur.kit) { kitStep(cur, Math.floor(step / 16), s, t, stepDur, d => noteMidi(cur, modes, d), root); nextT += stepDur; step++; continue; }
     const m = (d) => noteMidi(cur, modes, d), ska = cur.style === 'ska';
     // bass: root on 1 and 3 (ska: walking on the beats)
     if (s % 8 === 0 || (ska && s % 4 === 0)) tone('triangle', midiHz(m(root) - 12 + (ska && s % 8 === 4 ? 7 : 0)), t, stepDur * (ska ? 3 : 7), 0.5);

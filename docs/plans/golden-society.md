@@ -51,6 +51,7 @@ Outcomes: Alex wins, ban stays unless negotiated. Jon wins, restrictions may lif
 ## Build order (each its own release, manager-update pattern)
 
 1. Roster, data and Royal Anime reference portraits (v0.37.2, this release).
+1b. In-game presence (v0.37.3): all 16 stand in their kingdoms as proposed NPCs with Royal Papercraft v9 custom costumes.
 2. Estate engine: deed, property directory, daily income and commerce report, ledger, sleep and rest, assign followers (one estate as the pilot).
 3. Kingdom 1 and 2 members and estates (Cora, Madi, Jenna, Rena, Vera, Stella).
 4. Kingdom 3 (Gia, Kira, Klea, Kora), then Kingdom 4 (Gina, Gala, combat), Kingdom 5 (Priya), Kingdom 6 (Bella, Mya, Dara).

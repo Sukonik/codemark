@@ -1612,7 +1612,7 @@ export class WorldScene extends Phaser.Scene {
     Maps.visit();
     const k1 = G.k1Watch(); if (k1) toast(k1);
     const hr = G.S.time.min / 60;
-    Music.follow({ place: G.placeNow(), night: hr >= 20 || hr < 5, sea: !!this.sailing, deep: !!this.sailing && this.nearKraken });
+    Music.follow({ place: G.placeNow(), night: hr >= 20 || hr < 5, sea: !!this.sailing, deep: !!this.sailing && this.nearKraken, riding: !!(G.S.mounts?.riding && G.S.mounts.horse), themes: G.partyIds().map(id => G.D.music?.themes?.[id]).filter(Boolean) });
     const fresh = G.lampLearn(); for (const m of fresh) { toast(`Lumen learned: ${m.name}`, 'gold big'); lumen(m.learn, 7000); }
   }
 
