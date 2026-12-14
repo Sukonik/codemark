@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.38.12",
+   "name": "Pets at Sea",
+   "date": "2026-12-14",
+   "commit": "446a19b",
+   "summary": "Fish companions are now a Settings opt-in. At sea, your dog and cat ride along quietly in the boat, and your eagle flies above you and returns more often.",
+   "highlights": [
+    "Fish companions off by default (Settings)",
+    "Dogs and cats ride quietly in boats",
+    "Eagles fly above you at sea and can still fight",
+    "Old saves: fish stay on only if you own one"
+   ],
+   "screenshots": [
+    "sail-pets.jpg",
+    "phone-sail-pets.jpg"
+   ]
+  },
+  {
    "version": "v0.38.11",
    "name": "Pet Limits",
    "date": "2026-12-14",

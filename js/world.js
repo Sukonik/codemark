@@ -2030,20 +2030,26 @@ export class WorldScene extends Phaser.Scene {
       const kk = w.x + ',' + w.y; if (sp.safeKey !== kk) { sp.safeKey = kk; sp.safeAt = this.safeSpot(w.x, w.y); } const q = sp.safeAt; sp.setPosition(q.x, q.y).setDepth(q.y).setVisible(true); if (sp.anims?.currentAnim?.key !== sp.hk + ':idle') sp.play(sp.hk + ':idle', true);
     }
   }
+  boatPassenger(sp, time, slot) {                                         // v0.38.12: a dog or cat sits in the boat and does nothing
+    const S = G.S, x = S.pos.x + (slot ? 14 : -14), y = S.pos.y + 6;
+    sp.gx = x; sp.gy = y; sp.setPosition(x, y - 4 + Math.sin(time / 420 + slot) * 1.2).setDepth(S.pos.y + 2).setVisible(true);
+    const idle = sp.hk + ':idle'; if (sp.anims?.currentAnim?.key !== idle && this.anims.exists(idle)) sp.play(idle);
+  }
   updatePets(time) {                                                       // v0.18.4: the cat (lazy, 20% scrappy) and the eagle (flies, 60% fierce)
-    if (this.sailing || G.underwater()) return; const S = G.S, P = G.PETS();
+    if (G.underwater()) return; const S = G.S, P = G.PETS();
     for (const k of ['cat', 'eagle']) {
-      const id = G.petOutId(k); if (!id) continue; const sp = this.dogSprite(id); if (!sp) continue; const tr = G.petDef(id)?.traits, night = !G.inHours(G.hourNow(), [6, 19]), cfg = tr ? { ...P[k], hit: Math.round(tr.hit * (night && tr.nightHit ? tr.nightHit : 1)), everyMs: tr.everyMs, huntRange: tr.huntRange } : P[k];   // v0.24.6: wild cats bring their own traits
+      const id = G.petOutId(k); if (!id) continue; const sp = this.dogSprite(id); if (!sp) continue;
+      /* v0.38.12: cats sit quietly in the boat */ if (this.sailing && k === 'cat') { this.boatPassenger(sp, time, 1); continue; } const tr = G.petDef(id)?.traits, night = !G.inHours(G.hourNow(), [6, 19]), cfg = tr ? { ...P[k], hit: Math.round(tr.hit * (night && tr.nightHit ? tr.nightHit : 1)), everyMs: tr.everyMs, huntRange: tr.huntRange } : P[k];   // v0.24.6: wild cats bring their own traits
       if (sp.gx === undefined) { sp.gx = sp.visible ? sp.x : S.pos.x - 26; sp.gy = sp.visible ? sp.y : S.pos.y + 10; }
       const dt = Math.min(0.05, (time - (sp.lt || time)) / 1000); sp.lt = time;
-      if (Math.hypot(S.pos.x - sp.gx, S.pos.y - sp.gy) > 520) { sp.gx = S.pos.x; sp.gy = S.pos.y; }
+      if (Math.hypot(S.pos.x - sp.gx, S.pos.y - sp.gy) > (this.sailing ? 260 : 520)) { sp.gx = S.pos.x; sp.gy = S.pos.y; }
       if (time > (sp.decideAt || 0)) { sp.decideAt = time + 3500; sp.engage = Math.random() < (tr?.aggro ?? P.aggro[k]); }    // how often it joins a fight
-      let tgt = null, tx, ty, mode = 'follow', bd = cfg.huntRange;
-      if (sp.scoutUntil > this.time.now) { const a = sp.scoutDir || 0; tx = S.pos.x + Math.cos(a) * (sp.fishing ? 0 : 240); ty = S.pos.y + Math.sin(a) * (sp.fishing ? 0 : 240); mode = 'scout'; if (sp.fishing) { tx = S.pos.x + 30; ty = S.pos.y; } } else {
+      let tgt = null, tx, ty, mode = 'follow', bd = this.sailing ? Math.min(cfg.huntRange, 200) : cfg.huntRange;   // at sea the eagle hunts closer and returns to you more often
+      if (!this.sailing && sp.scoutUntil > this.time.now) { const a = sp.scoutDir || 0; tx = S.pos.x + Math.cos(a) * (sp.fishing ? 0 : 240); ty = S.pos.y + Math.sin(a) * (sp.fishing ? 0 : 240); mode = 'scout'; if (sp.fishing) { tx = S.pos.x + 30; ty = S.pos.y; } } else {
         sp.fishing = false;
         if (sp.engage) {
           for (const sl of this.slimes) { if (sl.hp <= 0) continue; const d = Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y); if (d < bd) { bd = d; tgt = sl; } }
-          if (tgt) mode = 'slime'; else if (k === 'eagle' || tr?.game) { for (const a of this.fauna) { if (a.def.tend || a.hp <= 0) continue; const d = Math.hypot(a.x - S.pos.x, a.y - S.pos.y); if (d < bd) { bd = d; tgt = a; } } if (tgt) mode = 'game'; }
+          if (tgt) mode = 'slime'; else if (!this.sailing && (k === 'eagle' || tr?.game)) { for (const a of this.fauna) { if (a.def.tend || a.hp <= 0) continue; const d = Math.hypot(a.x - S.pos.x, a.y - S.pos.y); if (d < bd) { bd = d; tgt = a; } } if (tgt) mode = 'game'; }
         }
         if (tgt) { tx = tgt.x; ty = tgt.y; } else { const p = this.trailAt((G.partyIds().length + (k === 'cat' ? 3.4 : 3)) * G.followerGap()); tx = p.x + (k === 'cat' ? -12 : 14); ty = p.y + (k === 'cat' ? 10 : -6); }
       }
@@ -2086,7 +2092,8 @@ export class WorldScene extends Phaser.Scene {
   }
   updateDog(time) {                                                        // follows you, fights slimes, hunts wild animals and fetches drops
     const S = G.S, b = G.dogOut(); for (const [id, s] of Object.entries(this.dogS || {})) if ((!b || id !== b.id) && !G.petOutIds().includes(id) && !G.dogHome(id) && !G.dogSpot(id)) s.setVisible(false);
-    if (!b || this.sailing || G.underwater()) return; const sp = this.dogSprite(b.id); if (!sp) return;
+    if (!b || G.underwater()) return; const sp = this.dogSprite(b.id); if (!sp) return;
+    if (this.sailing) { this.boatPassenger(sp, time, 0); return; }   // v0.38.12: dogs ride along quietly
     const cfg = G.CS().dogs, dt = Math.min(0.05, (time - (this.lastDt || time)) / 1000); this.lastDt = time;
     if (!sp.visible) sp.setPosition(S.pos.x - 20, S.pos.y + 6);
     if (Math.hypot(S.pos.x - sp.x, S.pos.y - sp.y) > 420) sp.setPosition(S.pos.x, S.pos.y);
