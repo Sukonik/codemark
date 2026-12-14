@@ -12,11 +12,11 @@ for (const f of fishes) { assert.ok(f.id.startsWith('fish_') && f.price > 0 && f
 assert.ok(fishes.some(f => f.temper === 'bold') && fishes.some(f => f.temper === 'calm'), 'some bold, some calm');
 assert.equal(D.biz.shops.cs_fish_shop.pets, 'fish'); assert.ok(W.buildings.find(b => b.id === 'cs_fish_shop'));
 assert.ok(D.npcs.npcs.find(n => n.id === 'nyi_ratih' && n.proposed));
-assert.ok(S.prefs.fishPets === true && S.pets.fishes.length === 0 && 'fish' in S.pets.out);
+assert.ok(S.prefs.fishPets === false && S.pets.fishes.length === 0 && 'fish' in S.pets.out);
 S.gold = 5000; let r = G.petBuy('fish', 'fish_clownfish'); assert.ok(r.ok, r.msg); assert.equal(G.petOutId('fish'), 'fish_clownfish'); assert.equal(G.petKind('fish_clownfish'), 'fish');
 assert.ok(!G.petBuy('fish', 'fish_clownfish').ok, 'already owned');
 G.petBuy('fish', 'fish_blue_tang'); assert.equal(G.petOutId('fish'), 'fish_clownfish', 'second fish waits');
 assert.ok(G.petCall('fish_blue_tang')); assert.equal(G.petOutId('fish'), 'fish_blue_tang');
 const before = S.inv.coral_shard || 0; assert.equal(G.fishFind('fish_blue_tang'), 'coral_shard'); assert.equal(S.inv.coral_shard, before + 1);
-assert.ok(G.fishOn()); G.setPref('fishPets', false); assert.ok(!G.fishOn()); G.setPref('fishPets', true); assert.ok(G.fishOn());
+assert.ok(!G.fishOn()); G.setPref('fishPets', true); assert.ok(G.fishOn()); G.setPref('fishPets', false); assert.ok(!G.fishOn()); G.setPref('fishPets', true);
 console.log('Fish pet tests passed.');
