@@ -6132,6 +6132,36 @@
     "kind": "join",
     "ref": "swamp_guides"
    }
+  },
+  {
+   "id": "tranter_revolver",
+   "name": "Tranter Revolver",
+   "family": "pistol",
+   "tier": "super",
+   "buff": "luck",
+   "color": "#4a4a52",
+   "blurb": "A long-barrelled outlaw revolver with a worn walnut grip. Outlaw's Poise: foes who are people, like bandits and captors, drop 5 extra gold when you finish them. DRAFT.",
+   "humGold": 5,
+   "source": {
+    "kind": "quest",
+    "hint": "The Unclaimed Fortune, Kingdom 7"
+   },
+   "unique": true
+  },
+  {
+   "id": "blacksmith_knife",
+   "name": "Blacksmith Knife",
+   "family": "dagger",
+   "tier": "super",
+   "buff": "resist",
+   "color": "#8a8a92",
+   "blurb": "A short, heavy knife forged from a farrier's rasp. Ironclad Grit: armored, spiny and shielded foes take half again as much damage. DRAFT.",
+   "armorBonus": 0.5,
+   "source": {
+    "kind": "quest",
+    "hint": "The Unclaimed Fortune, Kingdom 7"
+   },
+   "unique": true
   }
  ],
  "guilds": [

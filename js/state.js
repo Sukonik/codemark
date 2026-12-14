@@ -2984,6 +2984,14 @@ export function k7Verdict(who, kind) {   // the beaten one's fate: 'follow' (ret
   S.flags[who + 'Banished'] = true; S.flags[who + 'Gone'] = true; k.done = 'banish'; logEvent(`${who === 'alex' ? 'Alex' : 'Jon'} was sent to a house of their own`); autosave(); return 'ok';
 }
 export const k7DeedFlag = who => who === 'alex' ? 'deedTigerLily' : 'deedOrangeColonial';
+// v0.38.17 The Unclaimed Fortune: turning down what the rival offers (gold or a deed) leaves a hidden cache in the lair; opening it opens the Eighth Signal Gate
+export function k7Refuse() { if (!S || S.flags.k7Refused) return false; S.flags.k7Refused = true; logEvent('You turned down the reward'); emit('flags'); return true; }
+export function k7CacheOpen() {
+  if (!S?.flags.k7Refused || S.flags.k7CacheOpened) return false;
+  S.flags.k7CacheOpened = true; S.flags.k8Open = true;
+  const a = giveWeapon('tranter_revolver'), b = giveWeapon('blacksmith_knife'); give('banknote_stack', 1); give('bank_deed', 1);
+  logEvent('Found The Unclaimed Fortune: a revolver, a knife, a banknote stack and a bank deed'); logEvent('The Eighth Signal Gate opened'); emit('inv'); checkDeeds(); autosave(); return { a, b };
+}
 export function k7Prize() { const g = D.k7story.after.prize; S.gold += g; S.stats.earned += g; emit('gold'); return g; }
 // v0.38.9 The Sovereign path: peace (treaty or reconciliation) or the Duel they settle themselves
 export function k7Gold(n) { S.gold += n; S.stats.earned += n; emit('gold'); return n; }

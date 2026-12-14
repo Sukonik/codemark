@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.38.17",
+   "name": "The Unclaimed Fortune",
+   "date": "2026-12-14",
+   "commit": "1883933",
+   "summary": "Turn down the reward from the rival you beat in Kingdom 7, and an outlaw's cache turns up in the lair: two weapons, a stack of banknotes and a bank deed. Opening it unlocks a gate toward Kingdom 8.",
+   "highlights": [
+    "Refuse any reward from Alex or Jon to learn of the cache",
+    "Tranter Revolver and Blacksmith Knife, with their own perks",
+    "Banknote Stack and a bank deed, kept for Kingdom 8",
+    "The Eighth Signal Gate opens, with a landing on uncharted water",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "refused-hint.jpg",
+    "cache-open.jpg",
+    "gate-tunnel.jpg",
+    "landing.jpg",
+    "phone-cache-open.jpg"
+   ]
+  },
+  {
    "version": "v0.38.16",
    "name": "Living Estates",
    "date": "2026-12-14",
