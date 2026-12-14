@@ -4,7 +4,7 @@
    "version": "v0.37.4",
    "name": "The Estates",
    "date": "2026-12-14",
-   "commit": "pending",
+   "commit": "767aae7",
    "summary": "The Golden Society engine. All 16 members can now join you (no romance needed) and each hands you the deed to their estate. Estates pay gold every morning even while their owner travels, with a ledger, an exclusive shop item, a private bedroom, banners and a new Menu > Business > Estates directory. Gia and Stella have new looks.",
    "highlights": [
     "16 Golden Society members are recruitable followers",
