@@ -15,7 +15,7 @@ import * as Music from './music.js';
 import { jonWatch, jonLost, duelTalk } from './jon.js';
 import { k7Talk, k7React } from './k7story.js';
 import { goldenInherit } from './inherit.js';
-import { residentTalk } from './household.js';
+import { residentTalk, residentActivity } from './household.js';
 import { openCache, cacheArt } from './cache.js';
 import { updateHomeArt, homeTargets, homeDoor, useHomeFeature } from './interior.js';
 import { setupDungeons, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
@@ -2200,9 +2200,11 @@ export class WorldScene extends Phaser.Scene {
           n.fstate = want; const spot = slot ? { x: slot.x, y: slot.y } : wait ? this.waitSpot(n.id) : null;   // v0.38.16: residents inside follow the day
           const x = spot ? spot.x : n.x * T + 16, y = spot ? spot.y : n.y * T + 28;   // a lost property sends them home
           n.s.setPosition(x, y).setDepth(y); if (n.wpn) n.wpn.setPosition(x + 15, y - 6).setDepth(y + 1);
+          n.act = slot ? residentActivity(n.id) : null; n.s.setAngle(n.act?.verb === 'sleeping' ? 85 : 0);   // v0.38.18
           if (!spot) this.updateQuestNpcs(); else n.s.setVisible(true);
         }
         if (n.wpn) n.wpn.setVisible(n.s.visible);
+        if (n.act && time > (n.fxAt || 0) && Math.hypot(n.s.x - S.pos.x, n.s.y - S.pos.y) < 520) { n.fxAt = time + 3200 + (n.id.length % 5) * 400; this.float(n.s.x, n.s.y - 44, n.act.sym, '#ffe9a0'); }
       }
     }
   }

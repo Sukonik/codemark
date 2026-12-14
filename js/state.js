@@ -3534,6 +3534,7 @@ function estateDawn() {
   }
   if (n) { logEvent(`Morning commerce report: ${n} estate${n > 1 ? 's' : ''} earned ${sum} gold`); emit('gold'); emit('estate-report', { n, sum }); }
 }
+export const estateList = () => Object.entries(ED().members).map(([id, d]) => ({ id, estate: d.estate, kingdom: d.kingdom, owned: estateOwned(id), owner: npcInfo(id)?.name || id, text: d.text, country: d.country || '', range: d.gold }));   // v0.38.18: all sixteen, owned or not
 export function estateCards() {
   return estateIds().map(id => {
     const e = S.estates.owned[id], d = estateDef(id), n = npcInfo(id);
