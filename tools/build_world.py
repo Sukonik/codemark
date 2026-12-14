@@ -1678,12 +1678,12 @@ for _ in range(7): _oblob(_RH.randint(842, 884), _RH.randint(108, 142), _RH.rand
 RH_PLACES = [{"id": i_, "name": n_, "rect": r_} for i_, n_, r_ in RH_REGIONS]
 RH_CHESTS = [{"id": "ch_rh_1", "x": 760, "y": 40}, {"id": "ch_rh_2", "x": 870, "y": 66}, {"id": "ch_rh_3", "x": 838, "y": 128}, {"id": "ch_rh_4", "x": 790, "y": 186}, {"id": "ch_rh_5", "x": 856, "y": 24}, {"id": "ch_rh_6", "x": 806, "y": 90}]
 for _c in RH_CHESTS: _orect(_c["x"], _c["y"], _c["x"], _c["y"], ".")
-RH_SPAWNS = [{"enemy": "bone_vulture", "rect": [722, 12, 806, 52], "max": 3}, {"enemy": "shadow_cat", "rect": [722, 12, 806, 52], "max": 3, "hours": [19, 6]}, {"enemy": "ash_weasel", "rect": [722, 12, 806, 52], "max": 3},
-             {"enemy": "argali_ram", "rect": [830, 55, 892, 100], "max": 3}, {"enemy": "ember_goat", "rect": [830, 55, 892, 100], "max": 4}, {"enemy": "death_worm", "rect": [830, 55, 892, 100], "max": 1},
-             {"enemy": "mirage_heron", "rect": [836, 102, 892, 146], "max": 3}, {"enemy": "coco_crab", "rect": [836, 102, 892, 146], "max": 4}, {"enemy": "dune_wraith", "rect": [836, 102, 892, 146], "max": 1, "hours": [19, 6]},
-             {"enemy": "cinder_skink", "rect": [722, 164, 858, 205], "max": 5}, {"enemy": "sand_jerboa", "rect": [722, 164, 858, 205], "max": 4}, {"enemy": "gobi_bear", "rect": [722, 164, 858, 205], "max": 1},
-             {"enemy": "magma_hound", "rect": [784, 80, 812, 130], "max": 3}, {"enemy": "basalt_bear", "rect": [784, 80, 812, 130], "max": 2}, {"enemy": "slag_golem", "rect": [784, 80, 812, 130], "max": 1},
-             {"enemy": "eclipse_fox_bat", "rect": [835, 5, 890, 28], "max": 3, "hours": [19, 6]}, {"enemy": "saxaul_treant", "rect": [835, 5, 890, 28], "max": 1}, {"enemy": "snow_leopard", "rect": [835, 5, 890, 28], "max": 0}]
+RH_SPAWNS = [{"enemy": "bone_vulture", "rect": [722, 12, 806, 52], "max": 3}, {"enemy": "wild_boar", "rect": [722, 12, 806, 52], "max": 3}, {"enemy": "dune_viper", "rect": [722, 12, 806, 52], "max": 3},
+             {"enemy": "argali_ram", "rect": [830, 55, 892, 100], "max": 3}, {"enemy": "wild_boar", "rect": [830, 55, 892, 100], "max": 4}, {"enemy": "sand_stalker", "rect": [830, 55, 892, 100], "max": 2},
+             {"enemy": "dune_viper", "rect": [836, 102, 892, 146], "max": 3}, {"enemy": "jungle_dog", "rect": [836, 102, 892, 146], "max": 4}, {"enemy": "vine_lurker", "rect": [836, 102, 892, 146], "max": 2},
+             {"enemy": "sand_jerboa", "rect": [722, 164, 858, 205], "max": 5}, {"enemy": "sand_jerboa", "rect": [722, 164, 858, 205], "max": 4}, {"enemy": "gobi_bear", "rect": [722, 164, 858, 205], "max": 1},
+             {"enemy": "thornback_boar", "rect": [784, 80, 812, 130], "max": 3}, {"enemy": "dire_wolf", "rect": [784, 80, 812, 130], "max": 2}, {"enemy": "rot_hound", "rect": [784, 80, 812, 130], "max": 2},
+             {"enemy": "saber_cat", "rect": [835, 5, 890, 28], "max": 2, "hours": [19, 6]}, {"enemy": "saxaul_treant", "rect": [835, 5, 890, 28], "max": 1}, {"enemy": "snow_leopard", "rect": [835, 5, 890, 28], "max": 0}]
 RH_SPAWNS = [s_ for s_ in RH_SPAWNS if s_["max"] > 0]
 ORIO_PLACES[:0] = RH_PLACES                                                     # regions first (towns are listed ahead of these, so a town wins inside its own rect)
 ORIO_SPAWNS += RH_SPAWNS
@@ -2014,7 +2014,8 @@ def _tc(tid, gr):
     if k not in _chmap: _chmap[k] = _pool.pop(0)
     return _chmap[k]
 _rng = _r.Random(2401)
-def _pick(mix): return _rng.choices(list(mix), weights=list(mix.values()))[0]
+_rhrng = _r.Random(3839)                              # v0.38.2: the Red Heart picks its trees from its own RNG so no later grove moves
+def _pick(mix, rng=None): return (rng or _rng).choices(list(mix), weights=list(mix.values()))[0]
 world["places"] += CORAL_PLACES; world["gates"].append(CORAL_GATE); world["gates"].append(UNLIT_GATE); world["gates"] += ORIO_SEALS + [ORIO_LAIR_GATE]; world["lampPosts"] = ORIO_POSTS; world["dives"] = CORAL_DIVES; world["surfaces"] = CORAL_SURFACES
 world["chests"] += CORAL_CHESTS + RH_CHESTS; world["lamps"] += CORAL_LAMPS + OT_LAMPS; world["spawns"] += CORAL_SPAWNS + SH_SPAWNS + LM_SPAWNS + ORIO_SPAWNS
 _pl = {p["id"]: p["rect"] for p in world["places"]}
@@ -2036,7 +2037,7 @@ for y in range(-NN, len(g)):
             continue
         for b in _TR["biomes"]:
             if b["tile"] == c and (not b["places"] or any(_in(pid, x, y) for pid in b["places"])):
-                _set(x, y, _tc(_pick(b["mix"]), 8 if b["id"] in ("oasis", "arid") else _GROUND[c])); break
+                _set(x, y, _tc(_pick(b["mix"], _rhrng if b["id"].startswith("red_heart") else None), 8 if b["id"] in ("oasis", "arid") else _GROUND[c])); break
 _busy = [(b["x"] - 1, b["y"] - 1, b["x"] + b["w"], b["y"] + b["h"]) for b in buildings]
 _busy += [(b["door"][0] - 5, b["door"][1] - 1, b["door"][0] + 5, b["door"][1] + 6) for b in buildings if b.get("door")]   # keep every doorstep and base yard clear
 _busy += [(q["rect"][0] - 1, q["rect"][1] - 1, q["rect"][0] + q["rect"][2], q["rect"][1] + q["rect"][3]) for q in json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "land.json").read_text())["plots"] if q["place"] in ("maravel", "lienhoa", "kawayan", "lumot", "merienda")]   # v0.27.4 (and v0.30): no palms on the housing lots
