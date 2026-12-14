@@ -8,8 +8,8 @@ const lum = W.places.find(p => p.id === 'lumot'), swamp = W.places.find(p => p.i
 const B = W.buildings.filter(b => b.id.startsWith('lm_')); assert.equal(B.length, 9, 'nine buildings in Lumot');
 for (const b of B) { assert.ok(b.door[0] >= lum.rect[0] && b.door[0] <= lum.rect[2] && b.door[1] >= lum.rect[1] && b.door[1] <= lum.rect[3], b.id + ' in Lumot'); assert.equal(W.rows[b.door[1]][b.door[0]], ':'); assert.ok(!/—/.test(b.lines.join(''))); }
 // a walker can go from Kawayan's plaza up the boardwalk to Lumot's spine (trees and pools block)
-const SOLID = new Set('^~TRQHJVAYGKb'), tc = Object.keys(W.treeChars), rowsAt = (x, y) => W.rows[y][x];
-const ok = (x, y) => { const c = rowsAt(x, y); return !SOLID.has(c) && !tc.includes(c); };
+const SOLID = new Set('^~TRQHJVAYGKb'), tc = Object.keys(W.treeChars), rowsAt = (x, y) => W.rows[y]?.[x];
+const ok = (x, y) => { const c = rowsAt(x, y); return c !== undefined && !SOLID.has(c) && !tc.includes(c); };
 const seen = new Set([430 * W.width + 815]), q = [[815, 430]];
 while (q.length) { const [x, y] = q.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy, k = ny * W.width + nx; if (seen.has(k) || !ok(nx, ny)) continue; seen.add(k); q.push([nx, ny]); } }
 for (const [x, y] of [[815, 325], [815, 380], [808, 317], [843, 317]]) assert.ok(seen.has(y * W.width + x), `reachable on foot: ${x},${y}`);

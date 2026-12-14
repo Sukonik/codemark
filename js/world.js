@@ -154,6 +154,15 @@ export class WorldScene extends Phaser.Scene {
       const glow = this.add.image(m.x * T + T, (m.y + 2) * T - 34, 'mark_glow').setTint(col).setBlendMode('ADD').setDepth(5001).setAlpha(0.6);
       return { ...m, img, glow };
     });
+    // v0.37.0 Oriomark: lamp posts on the sealed road, dark until you relight them
+    this.lampPosts = (W.lampPosts || []).map(m => {
+      this.solid[(m.y + this.oy) * this.cols + m.x] = 1;
+      const img = this.add.image(m.x * T + T / 2, (m.y + 1) * T + 4, 'shrine').setOrigin(0.5, 1).setScale(0.55).setDepth((m.y + 1) * T);
+      const glow = this.add.image(m.x * T + T / 2, m.y * T - 8, 'mark_glow').setTint(Phaser.Display.Color.HexStringToColor(m.tint).color).setBlendMode('ADD').setDepth(5001);
+      return { ...m, img, glow };
+    });
+    this.paintLampPosts = () => { for (const m of this.lampPosts) { const on = !!G.S.flags[m.flag]; m.img.setTint(on ? 0xffe9a8 : 0x3a3a48); m.glow.setAlpha(on ? 0.9 : 0); } };
+    this.paintLampPosts();
     this.spore = new Uint8Array(this.cols * this.rows);
     for (const [x0, y0, x1, y1] of W.spore || []) for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (G.tileAt(x, y) !== ':' && !G.townOfTile(x, y)) this.spore[(y + this.oy) * this.cols + x] = 1;   // toxic tiles: the road and camps stay clear
     // the haze you can see: the dark spore floor (tile k) and a few drifting wisps that only exist while you stand in the spore air (cheap, no screen-size overlay)
@@ -248,7 +257,7 @@ export class WorldScene extends Phaser.Scene {
     UI.handlers.onCutscene = cs => this.cutscene(cs);
     UI.handlers.onOwned = id => { this.makeBanner(id); this.loadCrest(); this.tip('owned'); };
 
-    this.off = G.on((type, info) => { if (type === 'prefs') this.applyPrefs(); this.onEvent(type, info); });
+    this.off = G.on((type, info) => { if (type === 'prefs') this.applyPrefs(); if (type === 'road') this.paintLampPosts?.(); this.onEvent(type, info); });
     this.events.once('shutdown', () => { this.off(); this.scale.off('resize', this.onResize, this); });
 
     this.applyPrefs();
@@ -990,6 +999,7 @@ export class WorldScene extends Phaser.Scene {
     if (!best) for (const n of G.notesList()) consider({ kind: 'note', ref: n, label: 'Read' }, dist(n.x * T + 16, n.y * T + 16), 44);
     if (!best) for (const d of G.D.land?.plots || []) consider({ kind: 'sign', ref: d, label: 'Read' }, dist((d.rect[0]) * T + 16, (d.rect[1] + d.rect[3]) * T + 8), 40);
     if (!best) consider({ kind: 'shrine', label: 'Touch' }, dist(this.shrine.x, this.shrine.y + T + 8), 56);
+    if (!best) for (const m of this.lampPosts || []) consider({ kind: 'lamppost', ref: m, label: S.flags[m.flag] ? 'Lit' : 'Relight' }, dist(m.x * T + T / 2, (m.y + 1) * T), 56);
     if (!best) for (const m of this.markShrines) consider({ kind: 'markshrine', ref: m, label: S.magic.known.includes(m.spell) ? 'Touch' : 'Learn' }, dist(m.x * T + T, (m.y + 2) * T + 8), 64);
     if (!best) {
       const cx = Math.floor(px / T), cy = Math.floor(py / T);
@@ -1043,6 +1053,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'npc') return this.talk(t.ref);
     if (t.kind === 'shrine') return this.touchShrine();
     if (t.kind === 'markshrine') return this.touchMark(t.ref);
+    if (t.kind === 'lamppost') return this.touchLamp(t.ref);
     if (t.kind === 'base') return this.scoutBase(t.ref.base);
     if (t.kind === 'note') { const r = G.readNote(t.ref.id); if (!r) return; const L = r.note.lines; dialog([[r.note.title + ` (${r.count} of ${r.total})`, L[0]], ['', L.slice(1).join(' ')]]); if (r.reward) { toast(`Logbook finished! ${r.reward}`, 'gold big'); refreshHud(); } return; }
     if (t.kind === 'sign') { const L = G.plotSign(t.ref); return dialog([['Signpost', L[0]], ['', L.slice(1).join(' ')]]); }
@@ -1537,6 +1548,12 @@ export class WorldScene extends Phaser.Scene {
       if (S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + b.cfg.heal); this.float(S.pos.x, S.pos.y - 44, '+' + b.cfg.heal, '#9fe0ff'); refreshHud(); }
       for (const m of [...this.slimes]) if (m.hp > 0 && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) <= b.cfg.radius + 10) { m.by = null; this.float(m.x, m.y - 40, 'splash', '#9fe8ff'); this.hurtSlime(m, b.cfg.damage); }
     }
+  }
+  touchLamp(m) {                                                          // v0.37.0: relight a post on the sealed road
+    const r = G.relightLamp(m.id);
+    if (r === 'ok') { this.tweens.add({ targets: m.glow, scale: 2.2, duration: 700, yoyo: true }); dialog([[m.name, 'You open the Lamplit Folio beside the post. The margin lines up with the iron cap, the oil catches, and a small steady light comes on. Far up the road, something goes quiet.'], ['', 'The dark span across the road ahead has lifted. You can go on.']]); }
+    else if (r === 'lit') dialog([[m.name, 'The lamp burns small and steady. The way ahead is open.']]);
+    else dialog([[m.name, 'A cold iron post with a cap that does not quite fit. Whoever made it left a page for this. The Lamplit Folio would know how to light it.']]);
   }
   touchMark(m) {
     const sp = G.spell(m.spell), r = G.learnShrine(m.id);

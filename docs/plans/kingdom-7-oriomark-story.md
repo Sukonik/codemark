@@ -1,0 +1,66 @@
+# Kingdom 7 (Oriomark): the road, the space, the turning point (planned, DRAFT)
+
+DRAFT until Nate reviews it. Nothing here is built. Names, towns and numbers are proposals. Kingdom 7 is Australia inspired and hidden (chart rect 700, -40, 919, 248; see v0.35.3-map-plan.md). The character registry (`docs/lore/characters.json`) lists Alexander "Alex" under Oriomark, with his AI Max. **Kingdom 8 and its isles stay locked until Kingdom 7 is beaten** (see endgame-age-of-legacy.md). Written from Nate's notes of 2026-12-14.
+
+## 1. The path: the Unlit Road
+- Built in v0.36.20: the north gate of Merienda Green opens with the Lamplit Folio, six coconuts and two lengths of rope.
+- **Alex seals the way.** He runs his tech in secret and rarely leaves his walls, so he keeps the road shut or unusable. **Jon struggles to relight the path to Alex.** The player is inadvertently helping him by lighting it too.
+- Lit lamps change the land (swamp green, dry grass, ochre, red dust) and the music thins. Jon's "maybe" (`jonK7Meet`) pays off on the road.
+- Sealed stretches (to design): a dark span that needs relighting before it can be walked, so the road reads as something Alex can undo.
+
+## 2. The space after: Oriomark
+- **Four small, unique towns** and a **fairly vast, biodiverse, unique central kingdom**.
+  - Two towns border the sea and reefs. The water there is coastal level, not a diving area.
+  - Two towns sit past **the Bush Wilds**, a section just off to the side of the central kingdom.
+- **Mobs:** Kingdom 7 has **twice as many adapted mobs**. The Bush Wilds also hold mutated mobs. Near the towns, mobs are rarer because of Alex's AIs.
+- **Alex's AIs:** every one of the four towns is protected by his unique AIs (variants of his existing ones, with new Russian-like names, all proposed). They guard townsfolk from mobs that stray near town. The two towns beyond the Bush Wilds get the newest AIs.
+- **People:** the towns love Alex and say even demonfolk treat them well. Some gentler demonfolk and elves live here. **No dwarves.**
+- **Alex's lair:** a walled, large castle. It is the only place he can be found. It is a dungeon about twice as large as any before, and it is **fairly easy to reach him**. Jon waits in the shadows to see what you do.
+- Inspiration notes for builders (links go only here): rock-hewn hot spring, salt-pan sand garden, stilt-pier lighthouse for the coastal towns. All art, names and lines are our own.
+
+## 3. The turning point: Alex's offer
+Alex offers to bring you in on his endeavor: bridge the human world you came from and this one, and bring his sentient-AI tech to the human world as guards for NPCs and people. He wants to end warring governments and rule the earth with his AI to build a "Pax Romana" for the modern world.
+
+| You say | What happens |
+|---|---|
+| **Join him** | Alex becomes your follower (he accepts you). **Jon then appears and fights both of you.** |
+| **No** | Jon appears and offers to help you defeat Alex. **Jon becomes your follower** and fights beside you against Alex. |
+
+After the fight, the defeated foe offers a prize and you may refuse (the cycle from endgame-age-of-legacy.md sections 6 to 9: follower choice, Mythic offer, the "Neither" path and the unexpected chest).
+
+## 4. Defeating either of them
+Defeating Jon or Alex gives two choices: **make them a follower** or **banish them**. Banished, they take shelter elsewhere:
+- **Banish Alex:** he moves to Kingdom 1 and a new residence appears, the **Tiger Lily Mansion** (new; the existing Tiger Mansion is in Lyceria).
+- **Banish Jon:** he moves to Kingdom 2 and takes the **Orange Colonial House** (new).
+- Each can be found outside their house.
+- **Making one a follower earns you a land deed for one of these houses.**
+
+## 5. Decisions (Nate, 2026-12-14)
+1. **The Sovereign path (Neither).** Decline Alex's offer, then decline Jon's offer of help. If you keep refusing allegiance, new dialogue opens and you can **negotiate between them** instead of fighting. Three outcomes:
+   - **Peace Resolution I:** a formal treaty. Both keep their positions and agree to peaceful coexistence.
+   - **Peace Resolution II:** a cooperative reconciliation. Both are positive, with distinct results and rewards (to design later).
+   - **The Duel:** negotiations fail, or you let them settle it by combat. You spectate and the winner is random. The winner then asks you to decide the loser's fate: **banishment** (their Kingdom 1 or 2 house) or an **alternative punishment** (a new, smaller property in **Kingdom 5**, a gentler sentence).
+   The Sovereign ending is a real third path that rewards diplomacy, not just refusing to take part.
+2. **Deeds.** Alex: Tiger Lily Mansion (Kingdom 1). Jon: Orange Colonial House (Kingdom 2). The alternative punishment: a small new house in Kingdom 5. A follower's deed matches that follower. The player may refuse a property reward.
+3. **Spells to reach Alex.** Keep the Shademere and Oriomark spells as the requirement for the lair. Once met and the lair is unlocked, it stays unlocked.
+4. **Houses.** Built during the Kingdom 7 cycle, before the final encounter. They may exist in the world early, but ownership, occupancy and access depend on the story choices. The small Kingdom 5 house is prepared before the Sovereign ending.
+5. **After Alex is banished.** All four towns keep their AI guards (including the newer ones past the Bush Wilds) and the adapted mobs stay. Townsfolk and guards acknowledge the outcome in conditional dialogue (sadness, concern, hope the player treats him kindly). His legacy stays. Similar lines for the peace endings and for Alex as a follower.
+6. **Re-sealing the road.** Alex can re-seal sections while the story is unresolved, but only at **story milestones**, never while you are inside a section. A **permanent bypass** unlocks once the lair is accessible, and re-sealing stops after the final resolution.
+
+## 6. Tazmara (Tasmania inspired, planned for later)
+A large island with a town, ringed by unique coastal sea, with freshwater (rivers, lakes) of its own. It has **double the hunting animals** and a small number of unique mobs. Name: **Tazmara**. Inspired by Tasmania (our own names and art only). It stays unbuilt for now; the "fifth island" placement is still to confirm (a large island off Oriomark's coast, kept clear of Kingdom 8's locked water). Roster (proposed names, working list):
+- **Hunting animals (20):** Bonecrusher Fiend, Duskfang Stalker, Shadowpelt Prowler, Striped Mireviper, Rustscale Adder, Galeclaw Raptor, Ironrump Digger, Brushfoot Hopper, Redneck Bounder, Highland Strider, Rootnose Snuffler, Mossback Bettong, Spirequill Curler, Venomspur Bill, Brushtail Canopy-Thief, Coilgrip Glider, Barrow-Claw Lobster, Blotchscale Skink, Night-Cackle Crow, Tidewaddle Diver.
+- **Fantasy jungle mobs (8):** Fernback Goliath, Thylacine Phantom, Mire-Spore Toad, Sassafras Strangler, Gloomwing Foxbat, Barrow-Wight Wyrm, Cairn-Shell Tortoise, Wisp-Tail Glimmer.
+- Tiers and sizes to assign later: Common, Elite, Boss, at 200%, 60%, 50% and 30% as noted.
+
+## 7. Approved development order
+1. Oriomark world map and sealed road mechanics (**first release, v0.37.0**).
+2. Four surrounding towns and their AI guards.
+3. The Bush Wilds, adapted mobs and environmental features.
+4. The vast central kingdom.
+5. Alex's expanded dungeon and lair.
+6. New properties and conditional occupancy (Tiger Lily Mansion, Orange Colonial House, the Kingdom 5 house).
+7. Alex and Jon's encounters, follower options and final battles.
+8. Sovereign path, treaty negotiations, duel and alternative punishment.
+9. Post-ending dialogue, world-state changes and reward integration.
+Tazmara slots in after the central kingdom (its own slices). The goal: three equally meaningful story directions, allegiance to Alex, allegiance to Jon, or an independent Sovereign resolution.

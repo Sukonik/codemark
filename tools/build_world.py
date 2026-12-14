@@ -1556,6 +1556,56 @@ for b in TP_BUILDINGS:
 buildings += TP_BUILDINGS
 TP_LAMPS = [[x, 270] for x in (766, 776, 786, 797, 812, 822, 832, 842, 850)] + [[x, 286] for x in (774, 788, 800, 812, 826, 840)] + [[815, y] for y in (292, 298, 304, 310)] + [[818, y] for y in (292, 298, 304, 310)]
 TP_PLACES = [{"id": "merienda", "name": "Merienda Green", "rect": [750, 252, 882, 297]}]
+# ---------- v0.37.0 Oriomark, Kingdom 7 (DRAFT, Australia inspired, hidden): the Unlit Road and the sealed road. Chart rect [700, -40, 919, 248] (v0.35.3). ----------
+# The road runs straight north from Merienda Green's north gate (y257) through a corridor, then a vast red-dust kingdom, to Alex's walled lair at the top. Four seals cross it; each is opened by relighting the lamp post just south of it (world.lampPosts, flag k7LitN).
+# Slice 1 is terrain, the road, the seals and the lair's front gate only. The four towns, the Bush Wilds mobs, the lair dungeon and the story come in later slices (docs/plans/kingdom-7-oriomark-story.md). Own RNG, so nothing built before or after moves.
+_OR = random.Random(7007)
+def _orect(x0, y0, x1, y1, ch):
+    for yy in range(y0, y1 + 1):
+        for xx in range(x0, x1 + 1):
+            if 0 <= xx < W and -NORTH_H <= yy < len(g): g[yy][xx] = ch
+def _oblob(cx, cy, rx, ry, ch, ph=0.0):
+    for yy in range(int(cy - ry * 1.2), int(cy + ry * 1.2) + 1):
+        for xx in range(int(cx - rx * 1.2), int(cx + rx * 1.2) + 1):
+            a = _m.atan2((yy - cy) / ry, (xx - cx) / rx); k = 1 + 0.07 * _m.sin(3 * a + ph) + 0.05 * _m.sin(5 * a + 1 + ph)
+            if (((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2) <= k * k and 0 <= xx < W and -NORTH_H <= yy < len(g): g[yy][xx] = ch
+_K7_OLD = {(xx, yy): north[yy + NORTH_H][xx] for yy in range(-NORTH_H, 0) for xx in range(700, 920) if north[yy + NORTH_H][xx] in ("T", "J")}   # the old tree tiles this overwrites: the tree re-skin below still burns their picks, so no other tree moves
+_orect(700, -40, 919, 251, "H")                                   # start from solid rock (this also clears the old desert strip above row 0)
+_orect(790, 214, 842, 255, "n"); _orect(794, 214, 838, 255, ".")  # the corridor: the first mile of the Unlit Road
+_oblob(810, 100, 105, 128, "n", ph=1.1); _oblob(810, 100, 98, 120, ".", ph=2.0)   # the vast red-dust kingdom, with scrub inside it
+for _ in range(34):                                                # dark scrub patches
+    _oblob(_OR.randint(725, 895), _OR.randint(-8, 205), _OR.randint(5, 13), _OR.randint(4, 10), ",", ph=_OR.random() * 6)
+for _ in range(16):                                                # red dust flats
+    _oblob(_OR.randint(725, 895), _OR.randint(-8, 205), _OR.randint(6, 15), _OR.randint(5, 11), "n", ph=_OR.random() * 6)
+for _cx, _cy2, _rx, _ry in [(770, 175, 6, 5), (855, 120, 5, 4), (790, 52, 7, 5), (840, 28, 6, 4), (760, 8, 5, 4)]:
+    _oblob(_cx, _cy2, _rx + 2, _ry + 2, "n"); _oblob(_cx, _cy2, _rx, _ry, "~")   # freshwater billabongs, with a sandy rim
+for _cx, _cy2, _rx, _ry in [(800, 160, 5, 7), (845, 190, 6, 5), (775, 70, 6, 8), (860, 60, 5, 6), (815, 15, 6, 5)]:
+    _oblob(_cx, _cy2, _rx, _ry, "H", ph=_OR.random() * 6)         # rock outcrops
+_oblob(742, 108, 38, 50, "j", ph=0.7)                              # the Bush Wilds, off to the west side
+_orect(898, -12, 919, 205, "~"); _orect(892, -12, 897, 205, "n")   # the east coast: beach, then shallow sea and reef (not a diving sea)
+_orect(704, -20, 780, 6, "n")                                      # the dry ground behind the Wilds, where the inland towns will go
+_orect(815, -9, 816, 256, ":")                                     # the road, from Merienda Green's north gate to the lair
+_orect(784, -38, 848, -10, "H"); _orect(788, -35, 844, -14, "P")   # the walled lair: wall ring and the court inside
+_orect(813, -13, 818, -10, ":")                                    # the lair's front gate gap
+ORIO_POSTS = [{"id": "k7_lamp1", "name": "The First Lamp Post", "x": 812, "y": 233, "flag": "k7Lit1", "tint": "#e0b050"},
+              {"id": "k7_lamp2", "name": "The Second Lamp Post", "x": 812, "y": 201, "flag": "k7Lit2", "tint": "#e0b050"},
+              {"id": "k7_lamp3", "name": "The Third Lamp Post", "x": 812, "y": 145, "flag": "k7Lit3", "tint": "#e0b050"},
+              {"id": "k7_lamp4", "name": "The Fourth Lamp Post", "x": 812, "y": 89, "flag": "k7Lit4", "tint": "#e0b050"}]
+for _p in ORIO_POSTS: g[_p["y"]][_p["x"]] = "."
+ORIO_SEALS = [{"id": f"k7_seal{i + 1}", "name": f"Seal {i + 1} of the Unlit Road", "rect": [700, _y, 919, _y], "back": [816, _y + 4], "flag": f"k7Lit{i + 1}",
+               "msg": "The road is sealed here. Something has laid a dark span across it. Relight the lamp post just behind you with the Lamplit Folio and the way will open."}
+              for i, _y in enumerate((228, 196, 140, 84))]
+ORIO_LAIR_GATE = {"id": "k7_lair_gate", "name": "The Lair Gate", "rect": [813, -12, 818, -12], "back": [816, -8], "flag": "k7LairOpen",
+                  "msg": "The walls of the lair stand shut. A quiet hum comes from behind them. The spells of Shademere and Oriomark are said to open it."}
+ORIO_PLACES = [{"id": "unlit_road", "name": "The Unlit Road", "rect": [700, 197, 919, 251], "wild": True},
+               {"id": "oriomark_lair", "name": "Alex's Lair", "rect": [780, -40, 852, -10]},
+               {"id": "bush_wilds", "name": "The Bush Wilds", "rect": [700, 58, 782, 160], "wild": True},
+               {"id": "oriomark_coast", "name": "The Oriomark Coast", "rect": [880, -12, 919, 196], "wild": True},
+               {"id": "oriomark", "name": "Oriomark", "rect": [700, -40, 919, 196], "wild": True}]
+ORIO_SPAWNS = [{"enemy": "sand_jerboa", "rect": [794, 214, 838, 250], "max": 3}, {"enemy": "dune_viper", "rect": [794, 214, 838, 250], "max": 2},
+               {"enemy": "dune_viper", "rect": [720, 100, 880, 190], "max": 4}, {"enemy": "wild_boar", "rect": [720, 100, 880, 190], "max": 3},
+               {"enemy": "thornback_boar", "rect": [706, 62, 780, 158], "max": 4}, {"enemy": "jungle_dog", "rect": [706, 62, 780, 158], "max": 3},
+               {"enemy": "dire_wolf", "rect": [720, -6, 880, 80], "max": 3}, {"enemy": "sand_stalker", "rect": [720, -6, 880, 80], "max": 3}]
 CORAL_DIVES = [{"id": "tirtana_dive", "name": "the Tirtana dive pier", "rect": [790, 606, 791, 607], "to": [814, 600], "msg": "You slip under. The Coral Wilds open below you."}]
 CORAL_SURFACES = [{"id": "wilds_surface", "name": "Surface", "rect": [812, 598, 813, 602], "to": [789, 606], "msg": "You rise to the Tirtana pier and take a breath."}]
 CORAL_CHESTS = [{"id": "ch_wilds_1", "x": 826, "y": 572}, {"id": "ch_wilds_2", "x": 846, "y": 630}, {"id": "ch_wilds_3", "x": 830, "y": 612}, {"id": "ch_wilds_4", "x": 858, "y": 612},
@@ -1741,6 +1791,7 @@ world = {
         {"id": "maravel", "name": "Maravel", "rect": [286, 568, 354, 642]},   # v0.27.4
         {"id": "lienhoa", "name": "Lienhoa", "rect": [514, 570, 578, 640]},
         {"id": "tidegate", "name": "The Tidegate", "rect": [596, 574, 652, 626]},
+        *ORIO_PLACES,   # v0.37.0: Oriomark (Kingdom 7), north of Merienda Green
         *TP_PLACES,   # v0.36.6: Merienda Green (Tea Party Guild)
         *LM_PLACES,   # v0.36.4: the swamp and Lumot sit before the shore (the first match wins)
         *SH_PLACES,   # v0.36.2: Shademere (Kingdom 6), before Tirtana: the first match wins
@@ -1883,8 +1934,8 @@ def _tc(tid, gr):
     return _chmap[k]
 _rng = _r.Random(2401)
 def _pick(mix): return _rng.choices(list(mix), weights=list(mix.values()))[0]
-world["places"] += CORAL_PLACES; world["gates"].append(CORAL_GATE); world["gates"].append(UNLIT_GATE); world["dives"] = CORAL_DIVES; world["surfaces"] = CORAL_SURFACES
-world["chests"] += CORAL_CHESTS; world["lamps"] += CORAL_LAMPS; world["spawns"] += CORAL_SPAWNS + SH_SPAWNS + LM_SPAWNS
+world["places"] += CORAL_PLACES; world["gates"].append(CORAL_GATE); world["gates"].append(UNLIT_GATE); world["gates"] += ORIO_SEALS + [ORIO_LAIR_GATE]; world["lampPosts"] = ORIO_POSTS; world["dives"] = CORAL_DIVES; world["surfaces"] = CORAL_SURFACES
+world["chests"] += CORAL_CHESTS; world["lamps"] += CORAL_LAMPS; world["spawns"] += CORAL_SPAWNS + SH_SPAWNS + LM_SPAWNS + ORIO_SPAWNS
 _pl = {p["id"]: p["rect"] for p in world["places"]}
 NN = len(north)
 def _cell(x, y): return north[y + NN][x] if y < 0 else g[y][x]
@@ -1895,7 +1946,13 @@ def _in(pid, x, y): r = _pl.get(pid); return bool(r) and r[0] <= x <= r[2] and r
 for y in range(-NN, len(g)):
     for x in range(W):
         c = _cell(x, y)
-        if c not in ("T", "J"): continue
+        if c not in ("T", "J"):
+            c0 = _K7_OLD.get((x, y))
+            if c0:                                              # v0.37.0: a tree tile Oriomark overwrote; take the same pick it used to take
+                for b in _TR["biomes"]:
+                    if b["tile"] == c0 and (not b["places"] or any(_in(pid, x, y) for pid in b["places"])):
+                        _tc(_pick(b["mix"]), 8 if b["id"] in ("oasis", "arid") else _GROUND[c0]); break
+            continue
         for b in _TR["biomes"]:
             if b["tile"] == c and (not b["places"] or any(_in(pid, x, y) for pid in b["places"])):
                 _set(x, y, _tc(_pick(b["mix"]), 8 if b["id"] in ("oasis", "arid") else _GROUND[c])); break
@@ -1948,6 +2005,10 @@ for _pl in world["places"]:
     if _pl["id"] == "maravel": _pl["wildRects"] = [r for (_e, r, _n, _h) in _ISL]
 world["rows"] = ["".join(r) for r in g]
 world["north"]["rows"] = ["".join(r) for r in north]
+# v0.37.0: the Bush Wilds' trees go in after the re-skin loop above, with Oriomark's own RNG, so they do not shift any other tree's pick
+for _y in range(60, 160):
+    for _x in range(704, 782):
+        if g[_y][_x] == "j" and _OR.random() < 0.16 and not (813 <= _x <= 818): g[_y][_x] = "J"
 world["treeChars"] = {c: [t, gr] for (t, gr), c in _chmap.items()}
 print("trees: re-skinned,", len(_chmap), "tree/ground characters")
 out = pathlib.Path(__file__).resolve().parent.parent / "data" / "world.json"
