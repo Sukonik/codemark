@@ -397,8 +397,8 @@
   {
    "id": "sb_hc_arch",
    "place": "hollowrock_canyon",
-   "x": 724,
-   "y": -28,
+   "x": 708,
+   "y": -30,
    "reward": {
     "gold": 280,
     "items": {

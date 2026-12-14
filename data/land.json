@@ -1176,7 +1176,7 @@
    "blurb": "A wide lot past the spring, with room for a long table and a good rumor."
   },
   {
-   "id": "ca_farm_tract",
+   "id": "rr_farm_tract",
    "name": "Rimrock Farmland Tract",
    "place": "rimrock_outpost",
    "rect": [
@@ -1192,12 +1192,12 @@
    "blurb": "A broad, level tract of red soil at the foot of the canyon, watered by a seep in the rock. Eighteen garden beds instead of six. Nothing is built on it yet, which is the point."
   },
   {
-   "id": "ca_homestead",
+   "id": "rr_homestead",
    "name": "The Rimrock Homestead",
    "place": "rimrock_outpost",
    "rect": [
     764,
-    -36,
+    -35,
     8,
     5
    ],
@@ -2498,7 +2498,7 @@
    ],
    "level": 1,
    "roof": "#b8603a",
-   "look": "lodge",
+   "look": "ochre",
    "places": [
     "rimrock_outpost"
    ],

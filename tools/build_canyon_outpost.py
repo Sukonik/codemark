@@ -16,19 +16,19 @@ ns = {"__file__": str(R / "tools" / "build_anvil_plaza.py")}; exec(compile(src, 
 bj = load("data/businesses.json"); IT = {i["id"] for i in load("data/items.json")["items"]}
 sells = [("smoked_meat", 15, "Smoked meat"), ("bread", 10, "Bread"), ("cheese", 17, "Cheese"), ("miners_stew", 13, "Miner's stew"), ("cider", 8, "Cider")]
 for i, _, _ in sells: assert i in IT, i
-bj["shops"]["ca_inn"] = {"keeper": "Abel Thornwick", "proposed": True, "greeting": "Stew is on, the fire is warm and the beds are dry. Hunters eat first.", "buys": ["smoked_meat", "bread", "cheese", "miners_stew", "cider", "honey"],
+bj["shops"]["rr_inn"] = {"keeper": "Abel Thornwick", "proposed": True, "greeting": "Stew is on, the fire is warm and the beds are dry. Hunters eat first.", "buys": ["smoked_meat", "bread", "cheese", "miners_stew", "cider", "honey"],
   "sells": [{"id": "buy_" + i, "name": n, "price": p, "give": {i: 1}} for i, p, n in sells],
   "rooms": [{"id": "rest", "name": "A bench by the fire", "kind": "rest", "fee": 3, "blurb": "Rest an hour and heal fully."}, {"id": "night", "name": "A bunk in the rock", "kind": "night", "fee": 10, "after": 18, "blurb": "Sleep until 6 am. Open after 6 pm."}]}
 save("data/businesses.json", bj)
 # ---------- land: a farmland tract and a vacant large home ----------
 lj = load("data/land.json")
-upsert(lj["blueprints"], {"id": "canyon_homestead", "name": "Rimrock Homestead", "sizes": ["estate"], "level": 1, "roof": "#b8603a", "look": "lodge", "places": ["rimrock_outpost"], "gives": {"smoked_meat": 1},
+upsert(lj["blueprints"], {"id": "canyon_homestead", "name": "Rimrock Homestead", "sizes": ["estate"], "level": 1, "roof": "#b8603a", "look": "ochre", "places": ["rimrock_outpost"], "gives": {"smoked_meat": 1},
   "blurb": "A big stone-and-timber home under the tall red rock, with a deep porch, a long table and room for a crowd. Rest and sleep here. Smoked meat waits in the larder each morning.",
   "stages": [{"name": "Moved in", "needs": {}, "xp": 0, "minutes": 0}]})
 S = "Cormac Bellweather"
-upsert(lj["plots"], {"id": "ca_farm_tract", "name": "Rimrock Farmland Tract", "place": "rimrock_outpost", "rect": [746, -36, 12, 5], "size": "medium", "price": 1800, "seller": S, "beds": 18,
+upsert(lj["plots"], {"id": "rr_farm_tract", "name": "Rimrock Farmland Tract", "place": "rimrock_outpost", "rect": [746, -36, 12, 5], "size": "medium", "price": 1800, "seller": S, "beds": 18,
   "blurb": "A broad, level tract of red soil at the foot of the canyon, watered by a seep in the rock. Eighteen garden beds instead of six. Nothing is built on it yet, which is the point."})
-upsert(lj["plots"], {"id": "ca_homestead", "name": "The Rimrock Homestead", "place": "rimrock_outpost", "rect": [764, -36, 8, 5], "size": "estate", "price": 3600, "seller": S, "prebuilt": "canyon_homestead",
+upsert(lj["plots"], {"id": "rr_homestead", "name": "The Rimrock Homestead", "place": "rimrock_outpost", "rect": [764, -35, 8, 5], "size": "estate", "price": 3600, "seller": S, "prebuilt": "canyon_homestead",
   "blurb": "A vacant large home the last hunting company left behind. The roof is sound, the table is huge and the view is the tallest rock for a hundred miles."})
 save("data/land.json", lj)
 # ---------- people ----------
@@ -58,7 +58,7 @@ for pid, name, role, age, x, y, lines, Lk in P:
 save("docs/lore/characters.json", ch, 2)
 # ---------- hidden box, music, adaptations ----------
 tj = load("data/treasure.json")
-upsert(tj["boxes"], {"id": "sb_hc_arch", "place": "hollowrock_canyon", "x": 724, "y": -28, "reward": {"gold": 280, "items": {"smoked_meat": 3, "pearl": 1}}, "rumor": "Pippa says a purple box is wedged between two tall stones in the west end, where the wind makes a note when it blows."})
+upsert(tj["boxes"], {"id": "sb_hc_arch", "place": "hollowrock_canyon", "x": 708, "y": -30, "reward": {"gold": 280, "items": {"smoked_meat": 3, "pearl": 1}}, "rumor": "Pippa says a purple box is wedged between two tall stones in the west end, where the wind makes a note when it blows."})
 save("data/treasure.json", tj)
 mj = load("data/music.json")
 for t in mj["tracks"]:

@@ -92,3 +92,11 @@ Six named regions (each shows a Discovered toast), built by `tools/build_world.p
 - **Ember Rock** (centre-west): a great red outcrop. Thornback boars, dire wolves, rot hounds.
 - Six chests and three hidden boxes. Every region keeps Penumbra and doubles adaptations.
 - Still to come: real red-dust ground tiles (the interior still reads green), wildlife that is Australia-inspired but our own, camps and landmarks, a billabong sand garden and a rock-hewn hot spring to find.
+
+## 11. Built: Hollowrock Canyon and the Rimrock Outpost (v0.38.3, DRAFT)
+A semi-wild hunting canyon north-west of the lair, between Wattle Hollow's street and the lair wall. Tall stone formations (towers and wide mesas in the spirit of a deep sandstone canyon, our own shapes and names; inspiration link lives only here: https://www.google.com/search?q=kings+canyon+rock+formations).
+- **Hollowrock Canyon** (wild, doubled adaptations, Penumbra): rock towers and domes, a footpath that keeps the west lane open, wild boars, dune vipers, sand stalkers, bone vultures, argali rams and one dire wolf by night. Two chests and one hidden box.
+- **Rimrock Outpost** (calm, half adaptations) at the east end: a small inn (rooms, stew, smoked meat), the Hunters' Notice Hall, and a road down to Wattle Hollow.
+- **One farmland tract** (Rimrock Farmland Tract, 1800 gold, 18 garden beds, built from scratch) and **one vacant large home** (The Rimrock Homestead, 3600 gold, comes built). Both sold by Cormac Bellweather.
+- Proposed people (DRAFT): Cormac Bellweather, Pippa Strand, Abel Thornwick.
+- Next: Alex's expanded lair, entered through a door like any dungeon.

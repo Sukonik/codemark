@@ -1691,18 +1691,19 @@ ORIO_SPAWNS += RH_SPAWNS
 _HC = random.Random(3840)
 _orect(706, -38, 778, -18, "n")                                                   # the canyon floor
 _orect(706, -40, 778, -39, "H"); _orect(779, -40, 779, -18, "H")                  # the north rim and the lair side
-for _ in range(34):                                                              # tall stone formations: towers, domes and wide mesas, thick in the wild west end
+for _ in range(14):                                                              # tall stone formations: towers, domes and wide mesas, thick in the wild west end
     _fx = _HC.randint(708, 742); _fy = _HC.randint(-37, -20)
     if _HC.random() < 0.55: _oblob(_fx, _fy, _HC.randint(2, 3), _HC.randint(4, 6), "H", ph=_HC.random() * 6)        # a tall tower
     else: _oblob(_fx, _fy, _HC.randint(4, 6), _HC.randint(2, 3), "H", ph=_HC.random() * 6)                          # a wide dome or mesa
-for _fx, _fy in [(746, -38), (758, -38), (770, -38), (748, -19), (772, -19), (744, -30)]: _oblob(_fx, _fy, 2, 3, "H", ph=_HC.random() * 6)   # a few formations frame the outpost
+for _fx, _fy in [(746, -38), (758, -38), (770, -38), (748, -19), (772, -19)]: _oblob(_fx, _fy, 2, 3, "H", ph=_HC.random() * 6)   # a few formations frame the outpost
 _orect(744, -37, 778, -20, "n")                                                   # the outpost flat is kept clear
+_orect(706, -23, 709, -17, "n")                                                     # a footpath keeps the west lane open
 for _fx, _fy in [(746, -38), (758, -38), (770, -38)]: _oblob(_fx, _fy, 2, 2, "H", ph=_HC.random() * 6)
 _orect(744, -22, 778, -22, ":"); _orect(777, -22, 777, -6, ":")                 # the outpost street, and the road down to Wattle Hollow's street
 HC_BUILDINGS = [
-  {"id": "ca_inn", "name": "The Rimrock Outpost Inn", "kind": "shop", "look": "lodge", "x": 748, "y": -28, "w": 6, "h": 4, "roof": "#a8603a", "door": [751, -24], "keeper": "Abel Thornwick",
+  {"id": "rr_inn", "name": "The Rimrock Outpost Inn", "kind": "shop", "look": "lodge", "x": 748, "y": -28, "w": 6, "h": 4, "roof": "#a8603a", "door": [751, -24], "keeper": "Abel Thornwick",
    "lines": ["A small stone-and-timber inn at the mouth of the canyon, with a lantern on a long pole and a very good view of the tall rock.", "Abel Thornwick keeps the beds and the fire. He says hunters come in at dusk with their stories, and the stories get taller than the rock by midnight."]},
-  {"id": "ca_notice", "name": "The Hunters' Notice Hall", "kind": "hall", "look": "ropeloft", "x": 757, "y": -28, "w": 5, "h": 4, "roof": "#7a5a3a", "door": [759, -24],
+  {"id": "rr_notice", "name": "The Hunters' Notice Hall", "kind": "hall", "look": "ropeloft", "x": 757, "y": -28, "w": 5, "h": 4, "roof": "#7a5a3a", "door": [759, -24],
    "keeper": "Ranger Pippa Strand", "lines": ["A one-room hall with a wall of pinned notes: tracks seen, hunters lost and found, and the best shade for an afternoon.", "Pippa Strand guides the hunting parties. She says the canyon is a good teacher: the stone never lies, and the tracks only lie a little."]}]
 for _b in HC_BUILDINGS:
     _orect(_b["x"], _b["y"], _b["x"] + _b["w"] - 1, _b["y"] + _b["h"] - 1, "%"); _orect(_b["door"][0], _b["door"][1], _b["door"][0], _b["door"][1] + 1, ":")
