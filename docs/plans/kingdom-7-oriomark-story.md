@@ -35,18 +35,32 @@ Defeating Jon or Alex gives two choices: **make them a follower** or **banish th
 - Each can be found outside their house.
 - **Making one a follower earns you a land deed for one of these houses.**
 
-## 5. Open questions (for Nate)
-1. In the **Join** branch you fight Jon with Alex beside you. In **No** you fight Alex with Jon. The endgame doc has a third path, **Neither** (Sovereign). How does it start here: decline Alex and decline Jon, then face both?
-2. Which deed goes with which follower: Alex's follower deed is the Tiger Lily Mansion and Jon's the Orange Colonial House, or can the player pick?
-3. The registry says reaching Alex "takes spells from Shademere and Oriomark". Keep that as the gate to the lair, or is the lair simply open once you arrive?
-4. Where are Tiger Lily Mansion (Kingdom 1) and Orange Colonial House (Kingdom 2) built: new plots on existing towns (builder change) or as part of the K7 release?
-5. If Alex is banished and the AIs lose him, do the four towns keep their AI guards, and does the mob count change?
-6. Sealed road stretches: how often does Alex re-seal, and do you want a safe way to bypass it once the lair is open?
+## 5. Decisions (Nate, 2026-12-14)
+1. **The Sovereign path (Neither).** Decline Alex's offer, then decline Jon's offer of help. If you keep refusing allegiance, new dialogue opens and you can **negotiate between them** instead of fighting. Three outcomes:
+   - **Peace Resolution I:** a formal treaty. Both keep their positions and agree to peaceful coexistence.
+   - **Peace Resolution II:** a cooperative reconciliation. Both are positive, with distinct results and rewards (to design later).
+   - **The Duel:** negotiations fail, or you let them settle it by combat. You spectate and the winner is random. The winner then asks you to decide the loser's fate: **banishment** (their Kingdom 1 or 2 house) or an **alternative punishment** (a new, smaller property in **Kingdom 5**, a gentler sentence).
+   The Sovereign ending is a real third path that rewards diplomacy, not just refusing to take part.
+2. **Deeds.** Alex: Tiger Lily Mansion (Kingdom 1). Jon: Orange Colonial House (Kingdom 2). The alternative punishment: a small new house in Kingdom 5. A follower's deed matches that follower. The player may refuse a property reward.
+3. **Spells to reach Alex.** Keep the Shademere and Oriomark spells as the requirement for the lair. Once met and the lair is unlocked, it stays unlocked.
+4. **Houses.** Built during the Kingdom 7 cycle, before the final encounter. They may exist in the world early, but ownership, occupancy and access depend on the story choices. The small Kingdom 5 house is prepared before the Sovereign ending.
+5. **After Alex is banished.** All four towns keep their AI guards (including the newer ones past the Bush Wilds) and the adapted mobs stay. Townsfolk and guards acknowledge the outcome in conditional dialogue (sadness, concern, hope the player treats him kindly). His legacy stays. Similar lines for the peace endings and for Alex as a follower.
+6. **Re-sealing the road.** Alex can re-seal sections while the story is unresolved, but only at **story milestones**, never while you are inside a section. A **permanent bypass** unlocks once the lair is accessible, and re-sealing stops after the final resolution.
 
-## 6. Proposed release order (each by the manager-update pattern, no save breaks)
-1. Oriomark map and the sealed road (builder only, chart rect filled, Bush Wilds, central kingdom).
-2. The four towns and Alex's AIs (proposed names).
-3. The Bush Wilds and the doubled adapted mobs.
-4. Alex's lair (dungeon, about twice the size of earlier ones, easy to reach).
-5. The turning point: Alex's offer, Jon's entrance, both fights, prizes, banishing, houses and deeds.
-6. Jon on the road, Alex's AI cameos and the Eighth Signal tease (no Kingdom 8 route).
+## 6. Tazmara (Tasmania inspired, planned for later)
+A large island with a town, ringed by unique coastal sea, with freshwater (rivers, lakes) of its own. It has **double the hunting animals** and a small number of unique mobs. Name: **Tazmara**. Inspired by Tasmania (our own names and art only). It stays unbuilt for now; the "fifth island" placement is still to confirm (a large island off Oriomark's coast, kept clear of Kingdom 8's locked water). Roster (proposed names, working list):
+- **Hunting animals (20):** Bonecrusher Fiend, Duskfang Stalker, Shadowpelt Prowler, Striped Mireviper, Rustscale Adder, Galeclaw Raptor, Ironrump Digger, Brushfoot Hopper, Redneck Bounder, Highland Strider, Rootnose Snuffler, Mossback Bettong, Spirequill Curler, Venomspur Bill, Brushtail Canopy-Thief, Coilgrip Glider, Barrow-Claw Lobster, Blotchscale Skink, Night-Cackle Crow, Tidewaddle Diver.
+- **Fantasy jungle mobs (8):** Fernback Goliath, Thylacine Phantom, Mire-Spore Toad, Sassafras Strangler, Gloomwing Foxbat, Barrow-Wight Wyrm, Cairn-Shell Tortoise, Wisp-Tail Glimmer.
+- Tiers and sizes to assign later: Common, Elite, Boss, at 200%, 60%, 50% and 30% as noted.
+
+## 7. Approved development order
+1. Oriomark world map and sealed road mechanics (**first release, v0.37.0**).
+2. Four surrounding towns and their AI guards.
+3. The Bush Wilds, adapted mobs and environmental features.
+4. The vast central kingdom.
+5. Alex's expanded dungeon and lair.
+6. New properties and conditional occupancy (Tiger Lily Mansion, Orange Colonial House, the Kingdom 5 house).
+7. Alex and Jon's encounters, follower options and final battles.
+8. Sovereign path, treaty negotiations, duel and alternative punishment.
+9. Post-ending dialogue, world-state changes and reward integration.
+Tazmara slots in after the central kingdom (its own slices). The goal: three equally meaningful story directions, allegiance to Alex, allegiance to Jon, or an independent Sovereign resolution.
