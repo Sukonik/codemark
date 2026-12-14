@@ -396,5 +396,50 @@
     "jon": "I won. I am trying to be a good winner. It is harder than it looks."
    }
   }
+ },
+ "react": {
+  "_note": "DRAFT town reactions after the lair. Guards are Alex's AI units; folk are innkeepers. Heard once each.",
+  "guard": {
+   "follower": [
+    "Alex travels with you now. I felt the whole watch go quiet, then steady. We will keep our posts until he says otherwise.",
+    "If he walks beside you, then his work is in good hands. I will keep the shore."
+   ],
+   "banished": [
+    "Alex is gone from the lair. I keep my post, but my routes feel longer. He built us to watch, and I think he wanted to be watched over too.",
+    "Some of us are sad. Some of us are worried. I am trying to be hopeful, which is a harder setting."
+   ],
+   "treaty": [
+    "There is a treaty now. Alex keeps the lair and Jon keeps his freedom. I did not know a patrol could feel lighter, but mine does.",
+    "Peace on paper is still peace. We will be the part of it that walks the roads."
+   ],
+   "reconcile": [
+    "They talked. Actually talked. The whole watch heard about it before sundown.",
+    "If Alex and Jon can speak, I can stand my post without bracing. Thank you for that."
+   ],
+   "jonout": [
+    "Jon is gone from the lair, and Alex is quieter than he was. We keep watch, and we keep what he built."
+   ]
+  },
+  "folk": {
+   "follower": [
+    "I heard Alex walks with you now. Odd thing to say out loud. The guards seem calmer for it.",
+    "Whatever he was, he looks less lonely lately, from what I hear."
+   ],
+   "banished": [
+    "They say Alex is gone from the lair. The roads feel quieter, and I am not sure whether to be glad.",
+    "His guards still keep the peace, which says something about how he made them."
+   ],
+   "treaty": [
+    "A treaty, I hear. Paper is not much, but the guards stopped looking over their shoulders.",
+    "Peace holds better when both sides signed it. Good work, traveler."
+   ],
+   "reconcile": [
+    "Word is the two of them made up. Travelers will tell you anything, but this one I believe.",
+    "The inn was loud last night with it. The good kind of loud."
+   ],
+   "jonout": [
+    "Jon left the lair, they say. Hard to know who to feel for. I hope he finds a quiet place."
+   ]
+  }
  }
 }

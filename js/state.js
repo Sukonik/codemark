@@ -64,7 +64,7 @@ function defaults() {
     pos: { x: sx * 32 + 16, y: sy * 32 + 16 },
     owns: {},
     biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null, used: 0 } },
-    k7story: { stage: 'start' },   // v0.38.6: the meeting in Alex's Lair ('start', 'refused', 'join', 'help', 'sovereign')
+    k7story: { stage: 'start', heard: {} },   // v0.38.6: the meeting in Alex's Lair ('start', 'refused', 'join', 'help', 'sovereign')
     estates: { owned: {} },   // v0.37.4: Golden Society estates, {since, lifetime, customers, ledger[], today, banner, visits}
     books: { days: [] },   // v0.20.1: daily profit books, last 14 days
     quests: {},

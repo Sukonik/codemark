@@ -13,7 +13,7 @@ import { tryCast } from './terminal.js';
 import * as C from './controls.js';
 import * as Music from './music.js';
 import { jonWatch, jonLost, duelTalk } from './jon.js';
-import { k7Talk } from './k7story.js';
+import { k7Talk, k7React } from './k7story.js';
 import { setupDungeons, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
 
 const T = 32;
@@ -1657,7 +1657,8 @@ export class WorldScene extends Phaser.Scene {
     const fd = G.followerDef(n.id);
     if (fd?.guildNudge && fd.guild && !G.S.guilds[fd.guild] && !n.nudged && !G.npcQuestAction(n)) { n.nudged = true; return dialog([[n.name, fd.guildNudge]]); }   // v0.14.7: they say it themselves
     if (G.teaParty()?.keepers.includes(n.id)) return ask(n.name, n.id === 'sol_arceo' ? 'Would you like to see the Roll of Seven?' : 'Care to see the Roll and the rank board?', () => openMenu('teaparty'), () => dialog([[n.name, n.lines[0]]]), 'Show me', 'Just visiting');   // v0.36.7
-    if (k7Talk(this, n)) return;   // v0.38.6: Alex and Jon in the lair
+    if (k7Talk(this, n)) return;
+    if (k7React(this, n)) return;   // v0.38.10   // v0.38.6: Alex and Jon in the lair
     if (duelTalk(this, n)) return;   // v0.23.5: wand duels
     if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
     if (G.bardDef(n.id) && (G.bardsOn() || G.bardDef(n.id).always) && !G.partyIds().includes(n.id)) return openBard(n.id);
