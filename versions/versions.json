@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.38.16",
+   "name": "Living Estates",
+   "date": "2026-12-14",
+   "commit": "e44de0a",
+   "summary": "Followers can live at your homes. Assign them inside or outside from the Property page, find them in the parlor or the bedroom dee44de0a on the hour, and bring them back into the party when you need them.",
+   "highlights": [
+    "Residents for all 20 homes, inside or outside",
+    "Property page (key 9) assigns, moves and recalls residents",
+    "A simple daily routine inside the homes",
+    "Residents never count toward the party of four",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "property-residents.jpg",
+    "resident-parlor.jpg",
+    "resident-bedroom.jpg",
+    "phone-property-residents.jpg"
+   ]
+  },
+  {
    "version": "v0.38.15",
    "name": "Estate Interiors",
    "date": "2026-12-14",

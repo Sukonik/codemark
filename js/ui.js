@@ -516,11 +516,28 @@ function toggleQuick() {
 }
 // ---------- JumpDrive menus: Profile, Terminal, Phone, Companions ----------
 // v0.12.5: the six noble houses, read from flags the people's stages set (data/houses.json).
-function renderProperty() {                                  // v0.38.15: Menu > Property (hotkey 9)
+function residentsHtml(p) {                                    // v0.38.16: who lives at this home, and who could
+  const h = G.homeOfDest(p.dest); if (!h) return '';
+  const cap = G.homeCap(h), rs = G.residentsOf(h), cands = G.residentCandidates(h), n = w => rs.filter(r => r.where === w).length;
+  const row = r => `<li class="row"><span class="grow"><b>${esc(r.name)}</b> <small>lives ${r.where === 'in' ? 'inside' : 'outside'}</small></span><button data-hjoin="${esc(r.id)}">Rejoin party</button><button data-hmove="${esc(r.id)}|${esc(p.dest)}|${r.where === 'in' ? 'out' : 'in'}">Move ${r.where === 'in' ? 'outside' : 'inside'}</button></li>`;
+  const opt = c => `<option value="${esc(c.id)}">${esc(c.name)}${c.at ? ' (waiting elsewhere)' : ' (in your party)'}</option>`;
+  return `<div class="note"><b>Residents</b> · inside ${n('in')}/${cap.in} · outside ${n('out')}/${cap.out}. Residents do not count toward your party of ${G.followerCap()}.</div>
+  ${rs.length ? `<ul class="list">${rs.map(row).join('')}</ul>` : '<p class="empty">Nobody lives here yet.</p>'}
+  ${cands.length ? `<div class="row"><select data-hpick="${esc(p.dest)}">${cands.map(opt).join('')}</select><button data-hassign="${esc(p.dest)}|in">Live inside</button><button data-hassign="${esc(p.dest)}|out">Live outside</button></div>` : '<p class="note">Recruit followers to invite them to live here.</p>'}`;
+}
+function renderProperty() {                                  // v0.38.15: Menu > Property (hotkey 9). v0.38.16: residents
   const ps = G.propertyList(); if (!ps.length) return '<p class="empty">You do not own any land or homes yet. Buy a plot at a Plot Board, or earn a deed. Your Hall is always yours.</p>';
   const lo = ps.reduce((a, p) => a + p.gold[0], 0), hi = ps.reduce((a, p) => a + p.gold[1], 0), kinds = { land: 'Land', home: 'Home', castle: 'Castle', estate: 'Estate' };
   return `<p class="note"><b>${ps.length}</b> propert${ps.length === 1 ? 'y' : 'ies'}. Together they pay <b>${lo === hi ? lo : lo + ' to ' + hi}</b> gold every morning. Walk up to a home's front door to go inside, rest or sleep.</p>
-  <ul class="list">${ps.map(p => `<li class="row"><span class="grow"><b>${esc(p.name)}</b> <small>${kinds[p.kind]} · ${esc(p.where)} · ${esc(p.status)}</small><br><small>${p.gold[1] ? `Earns ${p.gold[0] === p.gold[1] ? p.gold[0] : p.gold[0] + ' to ' + p.gold[1]} gold a day` : 'No gold income'}${Object.keys(p.items).length ? ' · ' + Object.entries(p.items).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)}`).join(', ') + ' a day' : ''}${p.beds ? ` · ${p.beds} garden beds` : ''}${p.ups ? ` · ${p.ups} upgrade${p.ups === 1 ? '' : 's'}` : ''}${p.lifetime ? ` · ${p.lifetime} gold earned so far` : ''}${p.home ? ' · has an interior to explore' : ''}</small></span></li>`).join('')}</ul>`;
+  <ul class="list">${ps.map(p => `<li class="row" style="flex-wrap:wrap"><span class="grow"><b>${esc(p.name)}</b> <small>${kinds[p.kind]} · ${esc(p.where)} · ${esc(p.status)}</small><br><small>${p.gold[1] ? `Earns ${p.gold[0] === p.gold[1] ? p.gold[0] : p.gold[0] + ' to ' + p.gold[1]} gold a day` : 'No gold income'}${Object.keys(p.items).length ? ' · ' + Object.entries(p.items).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)}`).join(', ') + ' a day' : ''}${p.beds ? ` · ${p.beds} garden beds` : ''}${p.ups ? ` · ${p.ups} upgrade${p.ups === 1 ? '' : 's'}` : ''}${p.lifetime ? ` · ${p.lifetime} gold earned so far` : ''}${p.home ? ' · has an interior to explore' : ''}</small></span>${p.home ? `<div style="flex-basis:100%">${residentsHtml(p)}</div>` : ''}</li>`).join('')}</ul>`;
+}
+function bindProperty(body) {
+  body.onclick = e => {
+    const q = a => e.target.closest(`[data-${a}]`)?.dataset[a], say = r => { toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); };
+    if (q('hjoin')) say(G.residentRejoin(q('hjoin')));
+    else if (q('hmove')) { const [id, dest, where] = q('hmove').split('|'); say(G.householdAssign(id, G.homeOfDest(dest), where)); }
+    else if (q('hassign')) { const [dest, where] = q('hassign').split('|'), sel = body.querySelector(`[data-hpick="${dest}"]`); if (sel) say(G.householdAssign(sel.value, G.homeOfDest(dest), where)); }
+  };
 }
 function renderHouses() {
   const hs = G.houseStatus();
@@ -967,7 +984,7 @@ export function openMenu(active) {
     { id: 'estates', label: 'Estates', render: renderEstates, bind: bindEstates, on: G.estateIds().length > 0 },
     { id: 'guilds', label: 'Guilds', render: renderGuilds },
     { id: 'teaparty', label: 'Tea Party', render: renderTeaParty, bind: bindTeaParty, on: (G.S.discovered || []).includes('merienda') || G.teaWins() > 0 },
-    { id: 'property', label: 'Property', render: renderProperty },
+    { id: 'property', label: 'Property', render: renderProperty, bind: bindProperty },
     { id: 'houses', label: 'Houses', render: renderHouses },
     { id: 'bestiary', label: 'Bestiary', render: renderBestiary },
     { id: 'adapt', label: 'Adaptations', render: renderAdaptations },
