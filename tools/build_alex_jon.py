@@ -95,5 +95,35 @@ story["after"] = {
  "prizeAsk": "Before I go. I have a little gold put away from the experiments. Five hundred. It is not an apology. It is a start of one.", "prizeYes": "Take it", "prizeNo": "Keep it",
  "prize": 500,
  "done": {"follow": {"alex": "I am with you. Let us go be useful.", "jon": "Tab three is ready. So am I."}, "banish": {"alex": "Tiger Lily Mansion. I will see you there, if you like.", "jon": "Orange Colonial House. Come by."}}}
+# v0.38.9 The Sovereign Path: decline both, then negotiate (Peace Resolution I or II) or let them settle it (the Duel).
+for nid, nm, flag, rid, lines in [
+  ("alex_haven", "Alex", "alexSentenced", "alex_oriomark", ["Haven House. A small house with a garden. It is a gentler sentence than I deserve, and I know it.", "I am learning to grow beans. They are very straightforward. I respect them enormously.", "Thank you for choosing mercy. I will try to earn it, one bean at a time."]),
+  ("jon_haven", "Jon Saphir", "jonSentenced", "jon_saphir", ["Haven House, by the Tidegate. Small, quiet, and a very good view of boats. The tabs are calmer here.", "It is not a punishment if you stop thinking of it as one. I am working on that.", "Thank you for the garden. I will not waste it."])]:
+    r = PLOT["tg_haven_house"]; x, y = r[0] + r[2] // 2 + (2 if nid == "alex_haven" else -2), r[1] + r[3] + 2
+    upsert(nj["npcs"], {"id": nid, "name": nm, "x": x, "y": y, "cloak": "#18121f" if nid == "alex_haven" else "#0e1dc4", "skin": "#d8b090" if nid == "alex_haven" else "#dba376", "role": "Serving a gentle sentence (DRAFT)", "where": "The Tidegate Haven House", "still": True, "needsFlag": flag, "lines": lines,
+      "bio": f"{nm}, at the Tidegate Haven House after the lair. Story character, DRAFT lines.", "likes": ["bread"], "tags": "original fantasy RPG Kingdom 7 sentence"})
+    base = sj["people"][rid]; r2 = json.loads(json.dumps(base)); r2["seed"] = base["seed"] + 13; sj["people"][nid] = r2
+save("data/npcs.json", nj); save("data/sprites.json", sj)
+story["sov"] = {
+ "ask": "Neither of you has my sword. So let us talk. The three of us, with nobody swinging anything. How do you want to settle this?",
+ "peace1": "Peace Resolution I: a treaty", "peace1Sub": "Both keep their places. A formal peace, signed and kept.",
+ "peace2": "Peace Resolution II: reconciliation", "peace2Sub": "A warmer peace. Needs Jon to count you as a friend.",
+ "duel": "The Duel", "duelSub": "Let them settle it themselves. You watch. The winner is not up to you.",
+ "talk": ["Fine. I will go first. I took more than I should have, and I called it usefulness.", "And I will go second. I hid in the dark for an hour and called it a strategy. Neither of us was kind about it.", "So. Here is what I propose. Say it slowly and we will both listen."],
+ "treaty": ["Then it is a treaty. Alex keeps his lair and his work, and promises to keep the mobs outside the towns calm.", "Jon keeps his freedom and promises to stop poking at the work. We will write it down. We will both sign it. Slowly, and politely.", "Done. That is a very strange sensation. I think it is called peace."],
+ "treatyPrize": "The treaty comes with a purse from both of them. One thousand gold, for being the one who stopped the quarrel.",
+ "reconcile": ["Then let us try something harder. Alex, say the real thing. Jon, hear it. No tabs. No terminals.", "I was lonely. I made guards because I did not want to be alone, and then I did not know how to stop.", "And I was angry because I had no one to be angry with. I am sorry. Truly. I will help you fix what is loose.", "Well. That was the most honest conversation I have had in a year. I think we are friends. Or on the way."],
+ "reconcileFail": ["I want to believe that. I really do. But there is too much between us, and Jon does not yet count you as a friend.", "Talk is not going to get there. Let them settle it, then. The way they were always going to."],
+ "reconcilePrize": "Alex and Jon each give you a gift from the lair. Five hundred gold, with thanks.",
+ "joinAsk": {"alex": "Would you let me travel with you? I would like to see the places I only ever read about.", "jon": "And me? I would like to see how the work is going. From the outside, for once."}, "joinYes": "Yes, come", "joinNo": "Stay here for now",
+ "duelIntro": ["Then let them settle it. Stand back. This is not yours to stop.", "Jon! Alex! Whenever you are ready. No one is holding either of you back."],
+ "duelRounds": ["Hot Reload! Jon blinks and it blows past.", "Carl's Boost! Jon crosses the floor in a flash.", "Recursion! Alex splits a spell in two.", "Ace's Fireburst! The arena lights up.", "Feature Creep! Alex's guards creep closer.", "Unbounded Loop! Jon is caught for a moment."],
+ "duelEnd": {"alex": ["Alex stands. Jon kneels, breathing hard, and laughs a little.", "Alex says: I win. And I am not at all sure that is good news."], "jon": ["Jon stands. Alex sits down on the floor and says something quiet.", "Jon says: I win. I would rather not have."]},
+ "fateAsk": {"alex": "I won. Now you decide what happens to Jon. Banish him to a house of his own in Lyceria, or choose a gentler sentence in Kingdom 5?", "jon": "I won. Now you decide what happens to Alex. Banish him to a house of his own in Aldermark, or choose a gentler sentence in Kingdom 5?"},
+ "banish": "Banish them", "banishSub": "A house of their own, far from here.", "sentence": "A gentler sentence", "sentenceSub": "The small Haven House at the Tidegate, in Kingdom 5.",
+ "fateSay": {"banish": {"alex": ["Orange Colonial House, in Lyceria. A fine house. A fine, quiet, very far house. Thank you for being fair."], "jon": ["Tiger Lily Mansion, in Aldermark. A fine house. A fine, quiet, very far house. Thank you for being fair."]},
+            "sentence": {"alex": ["The Haven House, by the Tidegate. Small, and it has a garden. Thank you for being kind."], "jon": ["The Haven House, by the Tidegate. Small, and it has a garden. Thank you for being kind."]}},
+ "winPrizeAsk": "Before I forget, a small reward for being the one who decided. Three hundred gold. Take it or leave it.", "winPrize": 300,
+ "done": {"peace1": {"alex": "The treaty holds. The towns are calm. I am keeping my end, I promise.", "jon": "Treaty is signed. I am keeping my end. Tab two has opinions, but it is signing anyway."}, "peace2": {"alex": "We are friends, I think. It is a strange thing to be good at.", "jon": "Friends. The tabs approve. Mostly."}, "duel": {"alex": "I won. I have been trying to be a good winner. Please tell me if I am failing.", "jon": "I won. I am trying to be a good winner. It is harder than it looks."}}}
 save("data/k7story.json", story)
 print("alex and jon: 2 npcs, 2 recipes, meeting script")

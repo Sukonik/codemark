@@ -46,4 +46,16 @@ S.k7story = { stage: 'help' }; assert.ok(G.k7Won('alex')); assert.equal(S.k7stor
   assert.equal(G.k7Verdict('jon', 'follow'), 'ok'); assert.ok(G.partyIds().includes('jon_saphir') && G.partyIds().includes('alex_oriomark')); assert.equal(S2.k7story.done, 'follow');
   assert.ok(G.awardDeed(G.k7DeedFlag('jon')) && S2.land.plots.ly_orange_colonial.done); assert.deepEqual(G.houseOccupants('ly_orange_colonial'), []);
 }
+// v0.38.9 the Sovereign path
+{ const V = C.sov; assert.ok(!/[–—]/.test(JSON.stringify(V)) && V.winPrize > 0);
+  for (const k of ['talk', 'treaty', 'reconcile', 'reconcileFail', 'duelIntro', 'duelRounds']) assert.ok(V[k].length >= 2, k);
+  for (const w of ['alex', 'jon']) assert.ok(V.duelEnd[w].length >= 2 && V.fateAsk[w] && V.joinAsk[w] && V.fateSay.banish[w] && V.fateSay.sentence[w] && V.done.peace1[w] && V.done.peace2[w] && V.done.duel[w]);
+  for (const id of ['alex_haven', 'jon_haven']) { const n = D.npcs.npcs.find(q => q.id === id); assert.ok(n && n.needsFlag && rd('sprites').people[id]); }
+  const fresh = st => { G.setState(G.newState('T', 'H', crest)); G.k7Decide(st); return G.S; };
+  let S3 = fresh('sovereign'); assert.equal(G.k7Peace('peace2'), 'fail', 'reconciliation needs Jon as a friend'); assert.ok(!S3.k7story.done);
+  assert.equal(G.k7Peace('peace1'), 'ok'); assert.equal(S3.k7story.done, 'peace1'); assert.ok(S3.flags.k7Peace1 && S3.flags.jonGone); const g = S3.gold; G.k7Gold(1000); assert.equal(S3.gold, g + 1000);
+  S3 = fresh('sovereign'); S3.jon.friend = true; assert.equal(G.k7Peace('peace2'), 'ok'); assert.ok(S3.flags.k7Peace2 && !S3.flags.jonGone);
+  S3 = fresh('sovereign'); assert.equal(G.k7DuelWin('alex'), 'jon'); assert.equal(G.k7Fate('banish'), 'jon'); assert.ok(S3.flags.jonBanished && S3.flags.jonGone && S3.k7story.done === 'duel'); assert.deepEqual(G.houseOccupants('ly_orange_colonial'), ['jon_exile']);
+  S3 = fresh('sovereign'); G.k7DuelWin('jon'); assert.equal(G.k7Fate('sentence'), 'alex'); assert.ok(S3.flags.alexSentenced); assert.deepEqual(G.houseOccupants('tg_haven_house'), ['alex_haven']);
+}
 console.log('Alex and Jon meeting tests passed.');

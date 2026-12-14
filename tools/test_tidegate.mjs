@@ -30,7 +30,7 @@ G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453
 G.S.flags.yuholdOpen = true; G.acceptQuest(q); G.S.inv.black_pearl = 1; st = G.npcStage(env); assert.ok(st && st.has.black_pearl === 1); G.applyStage(st, env); assert.ok(G.S.flags.tidegateOpen && !(G.S.inv.black_pearl > 0));
 G.questWaitCheck(); assert.equal(G.S.quests.tidegate_writ.step, 2, 'the chain moved on');
 // people and text
-const people = D.npcs.npcs.filter(n => /Tidegate|Coral Gate/.test(n.where)); assert.equal(people.length, 6);
+const people = D.npcs.npcs.filter(n => /Tidegate|Coral Gate/.test(n.where) && !/_haven$/.test(n.id)); assert.equal(people.length, 6);
 for (const n of people) { assert.ok(n.proposed && n.lines.length === 3 && !/—/.test(n.lines.join('')), n.id); assert.ok('.,:Pn='.includes(tile(n.x, n.y)), n.id + ' on open ground'); }
 assert.equal(rd('docs/lore/characters.json').people['Gate Isles: The Tidegate (proposed)'].length, 6);
 assert.ok(D.seazones.zones.some(z => z.id === 'sz_tidegate') && D.seazones.zones.some(z => z.id === 'sz_coral_approach'));

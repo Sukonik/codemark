@@ -2931,6 +2931,18 @@ export function k7Verdict(who, kind) {   // the beaten one's fate: 'follow' (ret
 }
 export const k7DeedFlag = who => who === 'alex' ? 'deedTigerLily' : 'deedOrangeColonial';
 export function k7Prize() { const g = D.k7story.after.prize; S.gold += g; S.stats.earned += g; emit('gold'); return g; }
+// v0.38.9 The Sovereign path: peace (treaty or reconciliation) or the Duel they settle themselves
+export function k7Gold(n) { S.gold += n; S.stats.earned += n; emit('gold'); return n; }
+export function k7Peace(kind) {   // 'peace1' (treaty) or 'peace2' (reconciliation, needs Jon as a friend); a failed reconciliation returns 'fail'
+  const k = S.k7story ||= { stage: 'start' }; if (kind === 'peace2' && !S.jon?.friend) return 'fail';
+  k.done = kind; S.flags[kind === 'peace1' ? 'k7Peace1' : 'k7Peace2'] = true; if (kind === 'peace1') S.flags.jonGone = true;
+  logEvent(kind === 'peace1' ? 'Signed the Treaty of Oriomark between Alex and Jon' : 'Alex and Jon reconciled'); autosave(); return 'ok';
+}
+export function k7DuelWin(winner) { const k = S.k7story ||= { stage: 'start' }; k.winner = winner; S.flags.jonGone = true; logEvent(`${winner === 'alex' ? 'Alex' : 'Jon'} won the duel with ${winner === 'alex' ? 'Jon' : 'Alex'}`); autosave(); return winner === 'alex' ? 'jon' : 'alex'; }
+export function k7Fate(kind) {   // the winner asks what happens to the loser: 'banish' (their Kingdom 1 or 2 house) or 'sentence' (the Kingdom 5 Haven House)
+  const k = S.k7story, loser = k.winner === 'alex' ? 'jon' : 'alex'; S.flags[loser + (kind === 'banish' ? 'Banished' : 'Sentenced')] = true; S.flags[loser + 'Gone'] = true; k.done = 'duel';
+  logEvent(`${loser === 'alex' ? 'Alex' : 'Jon'} was ${kind === 'banish' ? 'sent to a house of their own' : 'given a gentler sentence at the Tidegate'}`); autosave(); return loser;
+}
 // v0.38.5 Kingdom 7 properties (data/properties.json, DRAFT): deeds are prizes, and a house is occupied only while its story rule holds.
 export const PR = () => D.properties || { houses: [] };
 export const whenOk = w => !w || ((w.flags || []).every(f => !!S.flags[f]) && !(w.notFlags || []).some(f => !!S.flags[f]));
