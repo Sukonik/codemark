@@ -4,8 +4,8 @@
    "version": "v0.38.10",
    "name": "After the Lair",
    "date": "2026-12-14",
-   "commit": "pending",
-   "summary": "The towns notice. Alex's guards and the innkeepers each say one line about how the lair ended: sad, worried, hopeful or relieved, depending on what you chose.",
+   "commit": "fc88c23",
+   "summary": "The towns notice. Alex's guards and the innkeepers each say one line about how the lair ended: sad, worried, hopeful or relieved, defc88c23 on what you chose.",
    "highlights": [
     "Guards and innkeepers react to your choice",
     "One line each, heard once",
