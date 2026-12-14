@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.38.18",
+   "name": "Household Life",
+   "date": "2026-12-14",
+   "commit": "pending",
+   "summary": "Residents now go about their day: sleeping at night, eating in the parlor, practicing in their estate's themed room. They greet you when you come home. The Estates page has a dropdown with all 16 estates.",
+   "highlights": [
+    "Residents sleep, eat, read and practice by the hour",
+    "A welcome when you come home",
+    "Estates page dropdown lists all 16 estates",
+    "No save changes"
+   ],
+   "screenshots": [
+    "resident-activity.jpg",
+    "resident-talk.jpg",
+    "estates-dropdown.jpg",
+    "phone-estates-dropdown.jpg"
+   ]
+  },
+  {
    "version": "v0.38.17",
    "name": "The Unclaimed Fortune",
    "date": "2026-12-14",
