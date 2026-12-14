@@ -1257,6 +1257,82 @@
    "prebuilt": "haven_house",
    "grant": "deedHavenHouse",
    "blurb": "A small, plain house by the Tidegate. A gentler place to be sent, with a garden and a view of the water."
+  },
+  {
+   "id": "inh_kingsreach",
+   "name": "Gablehouse on Guildrow",
+   "place": "kingsreach",
+   "rect": [
+    91,
+    223,
+    8,
+    5
+   ],
+   "size": "estate",
+   "price": 0,
+   "seller": "The Golden Society",
+   "prebuilt": "inh_kingsreach",
+   "grant": "deedInherit1",
+   "showBuilt": true,
+   "vacantLine": "Gablehouse on Guildrow. Shutters closed and dust on the step. A belgian guild house in brick and gold with a curved gable. The deed is held by the family, and the family gives it to those they trust.",
+   "blurb": "A vacant family home, a Belgian guild house in brick and gold with a curved gable."
+  },
+  {
+   "id": "inh_voltgard",
+   "name": "Arcade Court",
+   "place": "voltgard",
+   "rect": [
+    126,
+    464,
+    9,
+    5
+   ],
+   "size": "estate",
+   "price": 0,
+   "seller": "The Golden Society",
+   "prebuilt": "inh_voltgard",
+   "grant": "deedInherit2",
+   "showBuilt": true,
+   "vacantLine": "Arcade Court. Shutters closed and dust on the step. A cypriot stone courtyard house with a cool arcade. The deed is held by the family, and the family gives it to those they trust.",
+   "blurb": "A vacant family home, a Cypriot stone courtyard house with a cool arcade."
+  },
+  {
+   "id": "inh_yuhold",
+   "name": "Stonetower House",
+   "place": "yuhold",
+   "rect": [
+    205,
+    563,
+    7,
+    6
+   ],
+   "size": "estate",
+   "price": 0,
+   "seller": "The Golden Society",
+   "prebuilt": "inh_yuhold",
+   "grant": "deedInherit3",
+   "showBuilt": true,
+   "vacantLine": "Stonetower House. Shutters closed and dust on the step. An albanian stone tower house, whitewashed above a heavy base. The deed is held by the family, and the family gives it to those they trust.",
+   "blurb": "A vacant family home, an Albanian stone tower house, whitewashed above a heavy base."
+  },
+  {
+   "id": "inh_tirtana",
+   "name": "Bellgate Townhouse",
+   "place": "tirtana",
+   "rect": [
+    743,
+    573,
+    8,
+    5
+   ],
+   "size": "estate",
+   "price": 0,
+   "seller": "The Golden Society",
+   "prebuilt": "inh_tirtana",
+   "grant": "deedInherit4",
+   "showBuilt": true,
+   "vacantLine": "Bellgate Townhouse. Shutters closed and dust on the step. A montenegrin stone townhouse with a terracotta roof and a tiny bell tower. The deed is held by the family, and the family gives it to those they trust.",
+   "blurb": "A vacant family home, a Montenegrin stone townhouse with a terracotta roof and a tiny bell tower."
   }
  ],
  "blueprints": [
@@ -2631,6 +2707,94 @@
    "stages": [
     {
      "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "inh_kingsreach",
+   "name": "Gablehouse on Guildrow",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#4a4a5a",
+   "look": "c_belgium",
+   "places": [
+    "kingsreach"
+   ],
+   "blurb": "A vacant family home, a Belgian guild house in brick and gold with a curved gable. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Moved in",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "inh_voltgard",
+   "name": "Arcade Court",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#b8603a",
+   "look": "c_cyprus",
+   "places": [
+    "voltgard"
+   ],
+   "blurb": "A vacant family home, a Cypriot stone courtyard house with a cool arcade. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Moved in",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "inh_yuhold",
+   "name": "Stonetower House",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#5a5a62",
+   "look": "c_albania",
+   "places": [
+    "yuhold"
+   ],
+   "blurb": "A vacant family home, an Albanian stone tower house, whitewashed above a heavy base. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Moved in",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "inh_tirtana",
+   "name": "Bellgate Townhouse",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#b8603a",
+   "look": "c_montenegro",
+   "places": [
+    "tirtana"
+   ],
+   "blurb": "A vacant family home, a Montenegrin stone townhouse with a terracotta roof and a tiny bell tower. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Moved in",
      "needs": {},
      "xp": 0,
      "minutes": 0

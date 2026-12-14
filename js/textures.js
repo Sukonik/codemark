@@ -1,3 +1,4 @@
+import { ESTATE_LOOKS } from './estates.js';
 // All art is drawn in code for now, so the prototype needs no asset files.
 // Swap any of these for real sprites later by loading an image under the same key.
 
@@ -591,6 +592,7 @@ const JP = {
     ctx.fillStyle = '#f0e8d4'; ctx.fillRect(dx - 2, top + h - 30, 20, 30); ctx.fillStyle = '#b8402a'; for (let i = 0; i < 3; i++) ctx.fillRect(dx + i * 6, top + h - 30, 5, 20); ctx.fillStyle = '#f0e8d4'; ctx.fillRect(dx + 2, top + h - 24, 3, 3);   // noren
   },
 };
+Object.assign(JP, ESTATE_LOOKS);   // v0.38.14: country estate looks (js/estates.js)
 // Blue goblin townsfolk: built on the goober goblin's body (same 30x36 frame, round head, long ears) but gentler: kind eyes, a smile, a kimono and a hat. They talk; they do not fight.
 export function makeGoblinPerson(scene, key, { cloak, trim = '#e8c15a', skin = '#4a9ad0', hat = 'kasa' }) {
   canvas(scene, key, 30, 46, (ctx) => {
@@ -621,7 +623,7 @@ export function makeBuilding(scene, b) {
       const ox = 4, top = 16, dx = ox + (b.door[0] - b.x) * T + 8;
       if (b.look !== 'sandgarden') { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fillRect(ox + 6, top + h - 4, w, 10); }
       JP[b.look](ctx, b, w, h, ox, top, T, dx);
-      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse', 'burrow', 'slipway', 'dockshed', 'ropeloft', 'quayhouse', 'forum', 'arsenal', 'voltmill', 'wardhall', 'velvet', 'dagoba', 'walawwa', 'stilt', 'teahouse', 'gantry', 'ochre', 'lotus', 'joglo'].includes(b.look)) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
+      if (!['sandgarden', 'onsen', 'sukiya', 'pagoda', 'boathouse', 'burrow', 'slipway', 'dockshed', 'ropeloft', 'quayhouse', 'forum', 'arsenal', 'voltmill', 'wardhall', 'velvet', 'dagoba', 'walawwa', 'stilt', 'teahouse', 'gantry', 'ochre', 'lotus', 'joglo'].includes(b.look) && !b.look.startsWith('c_')) { ctx.fillStyle = '#4a3020'; ctx.fillRect(dx, top + h - 22, 16, 22); }
     });
   }
   const T = 32, w = b.w * T, h = b.h * T, roofH = Math.round(h * 0.58);

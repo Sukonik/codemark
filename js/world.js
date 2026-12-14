@@ -14,6 +14,7 @@ import * as C from './controls.js';
 import * as Music from './music.js';
 import { jonWatch, jonLost, duelTalk } from './jon.js';
 import { k7Talk, k7React } from './k7story.js';
+import { goldenInherit } from './inherit.js';
 import { setupDungeons, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
 
 const T = 32;
@@ -1079,6 +1080,8 @@ export class WorldScene extends Phaser.Scene {
       else if (k === 'blacksmith') openForge(t.ref.id);
       else if (k === 'guild') openGuild(t.ref.guild, t.ref);
       else if (k === 'plot') openPlotHome(t.ref.plot);
+      else if (k === 'hall' && t.ref.estate) this.estateDoor(t.ref);
+      else if (k === 'vacant') dialog([['Notice', t.ref.line]]);
       else if (k === 'hall') dialog((t.ref.openFlag && G.S.flags[t.ref.openFlag] && t.ref.openLines || t.ref.lines).map(l => [t.ref.keeper, l]));
       else if (k === 'brewery') openBrewery();
       else if (k === 'home') openHome();
@@ -1573,16 +1576,16 @@ export class WorldScene extends Phaser.Scene {
     for (const def of defs) {
       const [x, y, w, h] = def.rect, own = S.land?.plots[def.id];
       keep(this.add.image(x * T + 16, (y + h) * T + 34, own ? 'sign_own' : def.marked === false ? 'sign_island' : 'sign').setOrigin(0.5, 1).setDepth((y + h) * T + 34));
-      for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.solid[(j + this.oy) * this.cols + i] = own?.done ? 1 : 0;
+      for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) this.solid[(j + this.oy) * this.cols + i] = own?.done || def.showBuilt ? 1 : 0;
       const g = keep(this.add.graphics().setDepth(y * T + 2));
-      if (own?.done) {
-        const bp = G.blueprint(own.bp), b = { id: 'plot_' + def.id, x, y, w, h, roof: bp.roof, look: bp.look, door: [x + Math.floor(w / 2), y + h] };
+      if (own?.done || def.showBuilt) {
+        const bp = G.blueprint(own?.bp || def.prebuilt), b = { id: 'plot_' + def.id, x, y, w, h, roof: bp.roof, look: bp.look, door: [x + Math.floor(w / 2), y + h] };
         makeBuilding(this, b);
         keep(this.add.image(x * T - 4, y * T - 16, 'bld_' + b.id).setOrigin(0).setDepth((y + h) * T));
-        this.plotDoors.push({ id: b.id, door: b.door, kind: 'plot', plot: def.id });
+        this.plotDoors.push(own?.done ? { id: b.id, door: b.door, kind: 'plot', plot: def.id } : { id: b.id, door: b.door, kind: 'vacant', line: def.vacantLine });
         // v0.27.2: every upgrade you add stands next to the house (decor, never in the way)
         const slots = [[x + w, y + h - 1], [x - 1, y + h - 1], [x + w, y + h - 3], [x - 1, y + h - 3], [x + w, y + 1], [x - 1, y + 1], [x + w - 2, y + h], [x + 2, y + h], [x + w + 1, y + h - 2], [x - 2, y + h - 2], [x + w + 1, y + 1], [x - 2, y + 1]];
-        (own.up || []).forEach((uid, i) => { const sl = slots[i % slots.length]; if (this.textures.exists('upg_' + uid)) keep(this.add.image(sl[0] * T + 16, (sl[1] + 1) * T + 4, 'upg_' + uid).setOrigin(0.5, 1).setDepth((sl[1] + 1) * T + 4)); });
+        (own?.up || []).forEach((uid, i) => { const sl = slots[i % slots.length]; if (this.textures.exists('upg_' + uid)) keep(this.add.image(sl[0] * T + 16, (sl[1] + 1) * T + 4, 'upg_' + uid).setOrigin(0.5, 1).setDepth((sl[1] + 1) * T + 4)); });
         continue;
       }
       const owned = !!own, col = owned ? 0xe8c15a : 0xcfd8e0;
@@ -1658,6 +1661,7 @@ export class WorldScene extends Phaser.Scene {
     if (fd?.guildNudge && fd.guild && !G.S.guilds[fd.guild] && !n.nudged && !G.npcQuestAction(n)) { n.nudged = true; return dialog([[n.name, fd.guildNudge]]); }   // v0.14.7: they say it themselves
     if (G.teaParty()?.keepers.includes(n.id)) return ask(n.name, n.id === 'sol_arceo' ? 'Would you like to see the Roll of Seven?' : 'Care to see the Roll and the rank board?', () => openMenu('teaparty'), () => dialog([[n.name, n.lines[0]]]), 'Show me', 'Just visiting');   // v0.36.7
     if (k7Talk(this, n)) return;
+    if (goldenInherit(this, n)) return;   // v0.38.14
     if (k7React(this, n)) return;   // v0.38.10   // v0.38.6: Alex and Jon in the lair
     if (duelTalk(this, n)) return;   // v0.23.5: wand duels
     if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
@@ -2029,6 +2033,10 @@ export class WorldScene extends Phaser.Scene {
       if (Math.hypot(w.x - S.pos.x, w.y - S.pos.y) > 900) { sp.setVisible(false); continue; }
       const kk = w.x + ',' + w.y; if (sp.safeKey !== kk) { sp.safeKey = kk; sp.safeAt = this.safeSpot(w.x, w.y); } const q = sp.safeAt; sp.setPosition(q.x, q.y).setDepth(q.y).setVisible(true); if (sp.anims?.currentAnim?.key !== sp.hk + ':idle') sp.play(sp.hk + ':idle', true);
     }
+  }
+  estateDoor(b) {                                                          // v0.38.14: a Golden Society estate on the street
+    if (G.estateOwned(b.estate)) return dialog([[b.keeper, `Welcome to ${b.name}. The books, the bed and the shop are in your Estates page.`]], () => openMenu('estates'));
+    dialog(b.lines.map(l => [b.keeper, l]));
   }
   boatPassenger(sp, time, slot) {                                         // v0.38.12: a dog or cat sits in the boat and does nothing
     const S = G.S, x = S.pos.x + (slot ? 14 : -14), y = S.pos.y + 6;

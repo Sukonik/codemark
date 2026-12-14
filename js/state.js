@@ -65,7 +65,7 @@ function defaults() {
     owns: {},
     biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null, used: 0 } },
     k7story: { stage: 'start', heard: {} },   // v0.38.6: the meeting in Alex's Lair ('start', 'refused', 'join', 'help', 'sovereign')
-    estates: { owned: {} },   // v0.37.4: Golden Society estates, {since, lifetime, customers, ledger[], today, banner, visits}
+    estates: { owned: {}, inherit: {} },   // v0.37.4: Golden Society estates, {since, lifetime, customers, ledger[], today, banner, visits}
     books: { days: [] },   // v0.20.1: daily profit books, last 14 days
     quests: {},
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
@@ -3490,7 +3490,8 @@ export function estateBuy(id) {                       // exclusive merchandise: 
   if (!spend(d.price)) return { ok: false, msg: `You need ${d.price} gold` };
   give(d.ware, 1); e.visits++; logEvent(`Bought ${d.wareName} at ${d.estate}`); autosave(); return { ok: true, msg: `${d.wareName} bought for ${d.price} gold.` };
 }
-export function estateNear(id) {                      // the private bedroom is usable when you stand in the estate's town (within 14 tiles of its door)
+export function estateNear(id) {                      // the private bedroom is usable when you stand within 14 tiles of the estate's door (v0.38.14: the building on the street)
   const n = npcInfo(id); if (!n || !S.estates?.owned[id]) return false;
-  return Math.hypot(S.pos.x / 32 - n.x, S.pos.y / 32 - n.y) <= 14;
+  const b = D.world?.buildings?.find(x => x.estate === id), tx = b ? b.door[0] : n.x, ty = b ? b.door[1] : n.y;
+  return Math.hypot(S.pos.x / 32 - tx, S.pos.y / 32 - ty) <= 14;
 }

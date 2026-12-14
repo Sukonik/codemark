@@ -46,7 +46,9 @@
    "price": 180,
    "wareName": "Rosegold Charm Bracelet",
    "text": "A Mediterranean-inspired mansion with fountains, flowering gardens, a jewelry showroom, luxury bedroom and private dressing room.",
-   "banner": "gold"
+   "banner": "gold",
+   "look": "c_spain",
+   "country": "a white Spanish hacienda with a red tile roof and a little bell gable"
   },
   "bella_kingsley": {
    "estate": "Golden Crown Palace",
@@ -59,7 +61,9 @@
    "price": 300,
    "wareName": "Golden Crown Music Box",
    "text": "A grand musical estate featuring a performance hall, recording chamber, musical academy, royal bedroom and guest accommodations.",
-   "banner": "emerald"
+   "banner": "emerald",
+   "look": "c_hungary",
+   "country": "a Hungarian secession palace in cream and gold with a green glazed roof"
   },
   "jenna_larkwood": {
    "estate": "Larkwood Estate",
@@ -72,7 +76,9 @@
    "price": 110,
    "wareName": "Larkwood Playbill Set",
    "text": "A comfortable woodland manor with a small theatre, library, fireplace, spacious bedroom and surrounding forest gardens.",
-   "banner": "rose"
+   "banner": "rose",
+   "look": "c_germany",
+   "country": "a German half-timbered house under a high red roof, with flower boxes"
   },
   "rena_hartwell": {
    "estate": "Hartwell Grand Inn",
@@ -85,7 +91,9 @@
    "price": 120,
    "wareName": "Hartwell Grand Supper Hamper",
    "text": "An upscale inn with a restaurant, comedy theatre, private owner suite and commercially rentable guest rooms.",
-   "banner": "azure"
+   "banner": "azure",
+   "look": "c_austria",
+   "country": "an Austrian Tyrolean inn with carved wooden balconies under a wide low roof"
   },
   "cora_kestrel": {
    "estate": "Kestrel House",
@@ -98,7 +106,9 @@
    "price": 100,
    "wareName": "Kestrel Collector Pin",
    "text": "A fashionable townhouse with a collectibles shop, rare-item display room, private bedroom and decorative rooftop terrace.",
-   "banner": "silver"
+   "banner": "silver",
+   "look": "c_uk",
+   "country": "an English Tudor house with dark timber, steep gables and brick chimneys"
   },
   "mya_thalia_storm": {
    "estate": "Stormhall Mansion",
@@ -111,7 +121,9 @@
    "price": 170,
    "wareName": "Stormhall Tour Pennant",
    "text": "A luxurious entertainment residence featuring a dance hall, outdoor stage, rehearsal chamber, private suite and celebratory bonfires.",
-   "banner": "plum"
+   "banner": "plum",
+   "look": "c_switzerland",
+   "country": "a Swiss alpine chalet with a very wide roof and carved balconies"
   },
   "vera_highgarden": {
    "estate": "Moonflower Villa",
@@ -124,7 +136,9 @@
    "price": 130,
    "wareName": "Moonflower Silk Scarf",
    "text": "An enchanted residence with a music chamber, moonlit garden, magical clothing boutique, cozy bedroom and outdoor relaxation area.",
-   "banner": "gold"
+   "banner": "gold",
+   "look": "c_italy",
+   "country": "an Italian terracotta villa with an arched loggia and cypresses"
   },
   "stella_highgarden": {
    "estate": "Starflower House",
@@ -137,7 +151,9 @@
    "price": 90,
    "wareName": "Starflower Hair Comb",
    "text": "A charming luxury cottage with a beauty boutique, accessories workshop, private bedroom and flower-filled courtyard.",
-   "banner": "emerald"
+   "banner": "emerald",
+   "look": "c_netherlands",
+   "country": "a tall Dutch canal house in brick with a stepped gable"
   },
   "gina_castellan": {
    "estate": "Ironheart Keep",
@@ -150,7 +166,9 @@
    "price": 140,
    "wareName": "Ironheart Training Wraps",
    "text": "A fortified manor featuring a private combat arena, equipment forge, weapons showroom, sleeping quarters and defensive walls.",
-   "banner": "rose"
+   "banner": "rose",
+   "look": "c_poland",
+   "country": "a Polish brick-gothic keep with stepped gables and a copper spire"
   },
   "priya_chandara": {
    "estate": "Chandara Silk Palace",
@@ -163,7 +181,9 @@
    "price": 240,
    "wareName": "Chandara Silk Perfume",
    "text": "An ornate palace with textile workshops, a perfume laboratory, botanical gardens, shaded courtyards and luxurious private chambers.",
-   "banner": "azure"
+   "banner": "azure",
+   "look": "c_portugal",
+   "country": "a Portuguese palace covered in blue and white azulejo tiles"
   },
   "kira_kingswell": {
    "estate": "Kingswell Grand Estate",
@@ -176,7 +196,9 @@
    "price": 380,
    "wareName": "Kingswell Couture Handbag",
    "text": "A magnificent mansion with luxury fashion headquarters, multiple bedroom suites, private pools, gardens and an exclusive clothing showroom.",
-   "banner": "silver"
+   "banner": "silver",
+   "look": "c_czech",
+   "country": "a pastel Czech baroque palace with a central pediment and mansard wings"
   },
   "klea_kingswell": {
    "estate": "Golden Strength Manor",
@@ -189,7 +211,9 @@
    "price": 150,
    "wareName": "Golden Strength Tonic Set",
    "text": "An upscale wellness estate with training facilities, exercise equipment, private baths, garden paths and spacious sleeping quarters.",
-   "banner": "plum"
+   "banner": "plum",
+   "look": "c_greece",
+   "country": "a whitewashed Greek house with blue domes"
   },
   "kora_kingswell": {
    "estate": "Emerald Sanctuary",
@@ -202,7 +226,9 @@
    "price": 140,
    "wareName": "Emerald Herbal Tea Tin",
    "text": "A luxurious botanical retreat with private hot springs, herbal gardens, organic food production, an alchemy workshop and peaceful sleeping chambers.",
-   "banner": "gold"
+   "banner": "gold",
+   "look": "c_ireland",
+   "country": "an Irish thatched farmhouse with a green door"
   },
   "madi_bellrose": {
    "estate": "Bellrose Villa",
@@ -215,7 +241,9 @@
    "price": 110,
    "wareName": "Bellrose Rouge Compact",
    "text": "An artistic villa featuring a music studio, cosmetics boutique, rose garden, private bedroom and intimate performance space.",
-   "banner": "emerald"
+   "banner": "emerald",
+   "look": "c_france",
+   "country": "a French shuttered chateau with a blue mansard roof and little dormers"
   },
   "gala_goldshield": {
    "estate": "Sunshield Citadel",
@@ -228,7 +256,9 @@
    "price": 220,
    "wareName": "Sunshield Saddle Blanket",
    "text": "A fortified luxury estate with horse stables, an equestrian arena, fine armor workshops, ornamental gardens and private royal chambers.",
-   "banner": "rose"
+   "banner": "rose",
+   "look": "c_croatia",
+   "country": "a Dalmatian stone citadel with orange tiles and a bell tower"
   },
   "dara_lyravale": {
    "estate": "Azure Rhythm Estate",
@@ -241,7 +271,43 @@
    "price": 200,
    "wareName": "Azure Rhythm Travel Silk",
    "text": "A glamorous coastal residence with a musical pavilion, international fashion boutique, ocean-view bedrooms and outdoor entertainment facilities.",
-   "banner": "azure"
+   "banner": "azure",
+   "look": "c_malta",
+   "country": "a Maltese limestone house with closed azure balconies and a flat roof"
   }
- }
+ },
+ "inherit": [
+  {
+   "plot": "inh_kingsreach",
+   "name": "Gablehouse on Guildrow",
+   "deed": "deedInherit1",
+   "place": "kingsreach",
+   "relative": "uncle",
+   "look": "c_belgium"
+  },
+  {
+   "plot": "inh_voltgard",
+   "name": "Arcade Court",
+   "deed": "deedInherit2",
+   "place": "voltgard",
+   "relative": "grandmother",
+   "look": "c_cyprus"
+  },
+  {
+   "plot": "inh_yuhold",
+   "name": "Stonetower House",
+   "deed": "deedInherit3",
+   "place": "yuhold",
+   "relative": "grandfather",
+   "look": "c_albania"
+  },
+  {
+   "plot": "inh_tirtana",
+   "name": "Bellgate Townhouse",
+   "deed": "deedInherit4",
+   "place": "tirtana",
+   "relative": "aunt",
+   "look": "c_montenegro"
+  }
+ ]
 }

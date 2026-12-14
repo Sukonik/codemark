@@ -19,7 +19,7 @@ for (const m of D.golden.members) {
   assert.ok(G.npcInfo(m.id)?.proposed, m.id + ' npc is proposed');
   assert.ok(!/—|–/.test(JSON.stringify(f.talk) + f.join), m.id + ' no em dashes');
 }
-assert.deepEqual(S.estates, { owned: {} });
+assert.deepEqual(S.estates, { owned: {}, inherit: {} });
 
 // recruiting needs no romance and no quest, and hands you the deed
 G.meet('gia_rosavelle'); assert.equal(G.recruitWhy('gia_rosavelle'), '');
@@ -68,4 +68,11 @@ assert.ok(got >= min && got <= max * 2, `16 estates pay ${got}`);
 // saves: an old save with no estates fills in, a new one round-trips
 const old = JSON.parse(JSON.stringify(S)); delete old.estates;
 const loaded = G.migrate ? G.migrate(old) : old; assert.ok(loaded.estates && loaded.estates.owned);
+// v0.38.14: estates on the street and the four family homes
+{
+  const Dd = G.D, st = [...new Set(Object.values(Dd.estates.members).map(m => m.look))]; assert.equal(st.length, 16, 'sixteen different country looks');
+  for (const id of Object.keys(Dd.estates.members)) { const b = rd('world').buildings.find(x => x.estate === id); assert.ok(b && b.look.startsWith('c_') && b.name === Dd.estates.members[id].estate, id); }
+  assert.equal(Dd.estates.inherit.length, 4);
+  for (const h of Dd.estates.inherit) { const p = rd('land').plots.find(x => x.id === h.plot); assert.ok(p && p.showBuilt && p.prebuilt === h.plot && rd('land').blueprints.find(x => x.id === h.plot).look.startsWith('c_')); assert.ok(rd('properties').houses.some(x => x.plot === h.plot && x.deed === h.deed)); }
+}
 console.log('Estate tests passed.');
