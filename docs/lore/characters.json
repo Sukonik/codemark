@@ -8683,6 +8683,248 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "The Golden Society (proposed)": [
+      {
+        "name": "Gia Rosavelle",
+        "where": "Kingdom 3",
+        "who": "Luxury fashion & jewelry. Owner of Rosegold Manor. Glamorous, confident, affectionate and commercially ambitious.",
+        "unique": "A Golden Society member: recruit her and receive the deed to her estate.",
+        "design": {
+          "appearance": "Long, thick, nearly black brunette hair, straight with a center part or in a sleek ponytail. Warm olive complexion, dark brown almond eyes, thick arched eyebrows, prominent cheekbones, full lips. Medium height, curvy hourglass figure, athletic legs.",
+          "signature": "Emerald, black, ivory and gold fitted dresses, elaborate jewelry, luxurious handbags and fashionable footwear.",
+          "hook": "40 to 65 gold a day from Rosegold Manor."
+        },
+        "setting": "Kingdom 3",
+        "kingdom": "Kingdom 3",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Bella Kingsley",
+        "where": "Kingdom 6",
+        "who": "Music & entertainment. Owner of Golden Crown Palace. Regal, disciplined, charismatic and commanding.",
+        "unique": "A Golden Society member: recruit her and receive the deed to her estate.",
+        "design": {
+          "appearance": "Warm golden-brown complexion, long voluminous honey-blonde hair with darker roots, brown eyes, oval face, high cheekbones, softly arched eyebrows, full lips. Medium-tall, shapely hourglass, strong dancer's physique.",
+          "signature": "Gold, white and royal purple fitted gowns, jeweled bodices, ornamental crowns and elaborate performance accessories.",
+          "hook": "75 to 110 gold a day from Golden Crown Palace."
+        },
+        "setting": "Kingdom 6",
+        "kingdom": "Kingdom 6",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Jenna Larkwood",
+        "where": "Kingdom 2",
+        "who": "Theatre & entertainment. Owner of Larkwood Estate. Humorous, approachable, adventurous and outspoken. Friendly with Jon.",
+        "unique": "A Golden Society member: recruit her and receive the deed to her estate.",
+        "design": {
+          "appearance": "Long light blonde hair with darker roots, worn loose in natural waves. Fair complexion, pale blue eyes with slightly hooded lids, softly rounded face, prominent cheeks, full lips. Medium-tall, naturally curvy and athletic.",
+          "signature": "Blue, cream and forest-green dresses, comfortable boots, casual adventuring clothes and understated jewelry.",
+          "hook": "25 to 45 gold a day from Larkwood Estate."
+        },
+        "setting": "Kingdom 2",
+        "kingdom": "Kingdom 2",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Rena Hartwell",
+        "where": "Kingdom 2",
+        "who": "Theatre & hospitality. Owner of Hartwell Grand Inn. Witty, welcoming, socially intelligent and independent.",
+        "unique": "A Golden Society member: recruit her and receive the deed to her estate.",
+        "design": {
+          "appearance": "Rich warm-brown complexion, glossy black hair shoulder-length or longer, expressive dark brown almond eyes, high cheekbones, softly elongated oval face, full lips and a distinctive wide smile. Medium height, graceful, slender yet shapely.",
+          "signature": "Burgundy, black and gold evening dresses, refined earrings, decorative shawls and elegant theatrical garments.",
+          "hook": "35 to 55 gold a day from Hartwell Grand Inn."
+        },
+        "setting": "Kingdom 2",
+        "kingdom": "Kingdom 2",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Cora Kestrel",
+        "where": "Kingdom 1",
+        "who": "Collectibles & merchandise. Owner of Kestrel House. Playful, entrepreneurial, sociable and occasionally mischievous.",
+        "unique": "A Golden Society member: recruit her and receive the deed to her estate.",
+        "design": {
+          "appearance": "Very long straight golden-blonde hair with darker roots, pale blue eyes, fair lightly tanned complexion, softly oval face, small nose, prominent cheekbones, full lips. Petite to medium height, distinctly curvy.",
+          "signature": "Lavender, pink, white and black fashionable fitted outfits, short fantasy dresses, decorative boots and collectible accessories.",
+          "hook": "25 to 45 gold a day from Kestrel House."
+        },
+        "setting": "Kingdom 1",
+        "kingdom": "Kingdom 1",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Mya Thalia Storm",
+        "where": "Kingdom 6",
+        "who": "Music & performance. Owner of Stormhall Mansion. Energetic, fearless, competitive and expressive.",
+        "unique": "A Golden Society member: recruit her and receive the deed to her estate.",
+        "design": {
+          "appearance": "Very tall, rich golden-brown complexion, long flowing jet-black hair, dark brown almond eyes, pronounced cheekbones, full lips and sharply defined eyebrows. Powerful, voluptuous hourglass with long athletic legs.",
+          "signature": "Crimson, black and gold fitted performance attire, thigh-high boots, ornamental belts and bold jewelry.",
+          "hook": "50 to 80 gold a day from Stormhall Mansion."
+        },
+        "setting": "Kingdom 6",
+        "kingdom": "Kingdom 6",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Vera Highgarden",
+        "where": "Kingdom 2",
+        "who": "Music & enchanted fashion. Owner of Moonflower Villa. Artistic, affectionate, free-spirited and curious. Friendly with Jon.",
+        "unique": "A Golden Society member: recruit her and receive the deed to her estate.",
+        "design": {
+          "appearance": "Thick, long, dark brown to black hair in loose waves. Warm golden-tan complexion, large dark brown almond eyes, thick eyebrows, rounded cheeks, softly heart-shaped face, full lips. Short, petite, compact and naturally curvy.",
+          "signature": "Deep purple, midnight blue and burgundy bohemian dresses, flowing skirts, layered necklaces, floral jewelry and enchanted accessories.",
+          "hook": "30 to 50 gold a day from Moonflower Villa."
+        },
+        "setting": "Kingdom 2",
+        "kingdom": "Kingdom 2",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Stella Highgarden",
+        "where": "Kingdom 2",
+        "who": "Beauty & accessories. Owner of Starflower House. Cheerful, fashionable, friendly and imaginative. Vera's younger adult sister. Also friendly with Jon.",
+        "unique": "A Golden Society member: recruit her and receive the deed to her estate.",
+        "design": {
+          "appearance": "Long thick chocolate-brown hair, straight or softly waved with a center part. Warm tan complexion, dark brown almond eyes, prominent eyebrows, full lips, oval-to-heart face. Petite to medium height, shapely. Clearly resembles her older sister.",
+          "signature": "Rose pink, cream and pastel-blue fitted clothing, fashionable handbags, decorative jewelry and contemporary fantasy accessories.",
+          "hook": "20 to 40 gold a day from Starflower House."
+        },
+        "setting": "Kingdom 2",
+        "kingdom": "Kingdom 2",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Gina Castellan",
+        "where": "Kingdom 4",
+        "who": "Combat equipment & training. Owner of Ironheart Keep. Protective, courageous, competitive and straightforward.",
+        "unique": "A Golden Society member: recruit her and receive the deed to her estate.",
+        "design": {
+          "appearance": "Long thick dark brown hair, deep brown eyes, lightly tanned complexion, broad oval face, strong jawline, prominent cheeks, full lips. Medium-tall, broad shoulders, muscular arms, powerful legs. Formidable, not a slender swordswoman. Combat eligible: close range, grappling and heavy strikes.",
+          "signature": "Black leather, silver armor, crimson accents, sleeveless training garments, combat boots and reinforced gloves.",
+          "hook": "35 to 60 gold a day from Ironheart Keep."
+        },
+        "setting": "Kingdom 4",
+        "kingdom": "Kingdom 4",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Priya Chandara",
+        "where": "Kingdom 5",
+        "who": "Luxury textiles & perfumes. Owner of Chandara Silk Palace. Sophisticated, diplomatic, intelligent and ambitious.",
+        "unique": "A Golden Society member: recruit her and receive the deed to her estate.",
+        "design": {
+          "appearance": "Long voluminous dark brown hair in sweeping waves. Rich golden-brown complexion, large dark brown almond eyes, thick eyebrows, sculpted oval face, prominent cheekbones, full lips. Medium height, elegant, curvy hourglass.",
+          "signature": "Teal, ruby, saffron and gold silk garments, ornate embroidery, elaborate gemstone jewelry and flowing ceremonial attire.",
+          "hook": "50 to 85 gold a day from Chandara Silk Palace."
+        },
+        "setting": "Kingdom 5",
+        "kingdom": "Kingdom 5",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Kira Kingswell",
+        "where": "Kingdom 3",
+        "who": "Luxury fashion empire. Owner of Kingswell Grand Estate. Ambitious, calculating, charismatic and highly business-oriented.",
+        "unique": "A Golden Society member: recruit her and receive the deed to her estate.",
+        "design": {
+          "appearance": "Very long sleek jet-black hair with a precise center part. Warm olive complexion, dark brown almond eyes, thick sculpted eyebrows, sharply contoured oval face, prominent cheekbones, refined nose, full lips. Short to medium, pronounced hourglass silhouette.",
+          "signature": "Ivory, beige, black and gold fitted luxury garments, sophisticated jewelry, form-fitting gowns and fashionable boots.",
+          "hook": "80 to 120 gold a day from Kingswell Grand Estate."
+        },
+        "setting": "Kingdom 3",
+        "kingdom": "Kingdom 3",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Klea Kingswell",
+        "where": "Kingdom 3",
+        "who": "Fitness & wellness. Owner of Golden Strength Manor. Outspoken, loyal, humorous and competitive. Likes Alex; distrusts Jon.",
+        "unique": "A Golden Society member: recruit her and receive the deed to her estate.",
+        "design": {
+          "appearance": "Tall, noticeably taller than both her sisters. Long thick honey-blonde to platinum hair with darker roots, hazel-green eyes, warm lightly tanned complexion, high cheekbones, full lips, more elongated face. Long legs, toned waist, curvy athletic hourglass.",
+          "signature": "Bronze, cream and black fitted athletic clothing, fashionable training attire, elegant dresses and gold accessories.",
+          "hook": "40 to 65 gold a day from Golden Strength Manor."
+        },
+        "setting": "Kingdom 3",
+        "kingdom": "Kingdom 3",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Kora Kingswell",
+        "where": "Kingdom 3",
+        "who": "Herbal wellness & luxury food. Owner of Emerald Sanctuary. Independent, selective, relaxed and devoted to wellness. Intrigued by Alex; dislikes Jon.",
+        "unique": "A Golden Society member: recruit her and receive the deed to her estate.",
+        "design": {
+          "appearance": "Glossy straight jet-black hair, long and center-parted, with an optional shoulder-length look. Warm olive complexion, dark brown almond eyes, thick eyebrows, defined cheeks, full lips. The shortest of the sisters, compact, petite and naturally curvy.",
+          "signature": "Dark green, black and cream garments, fitted dresses, botanical accessories and understated luxury jewelry.",
+          "hook": "40 to 70 gold a day from Emerald Sanctuary."
+        },
+        "setting": "Kingdom 3",
+        "kingdom": "Kingdom 3",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Madi Bellrose",
+        "where": "Kingdom 1",
+        "who": "Music & cosmetics. Owner of Bellrose Villa. Creative, charming, introspective and expressive.",
+        "unique": "A Golden Society member: recruit her and receive the deed to her estate.",
+        "design": {
+          "appearance": "Very long thick chocolate-brown hair with a center part and soft waves. Light olive complexion, striking hazel-green eyes with slightly upturned outer corners, thick dark eyebrows, heart-shaped face, small refined nose, full lips. Medium height, slender but shapely, narrow waist.",
+          "signature": "Rose pink, black, white and silver fitted performance clothing, fashionable short dresses, elegant boots and delicate jewelry.",
+          "hook": "25 to 50 gold a day from Bellrose Villa."
+        },
+        "setting": "Kingdom 1",
+        "kingdom": "Kingdom 1",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Gala Goldshield",
+        "where": "Kingdom 4",
+        "who": "Fine armor & equestrian goods. Owner of Sunshield Citadel. Noble, composed, courageous and diplomatic.",
+        "unique": "A Golden Society member: recruit her and receive the deed to her estate.",
+        "design": {
+          "appearance": "Tall and statuesque, with long dark brunette hair, warm olive complexion, dark brown almond eyes, naturally thick eyebrows, elongated oval face, prominent cheekbones, defined jawline and a distinctive broad smile. Slender athletic physique, long legs, toned shoulders. Combat eligible: swordsmanship, shields and defense.",
+          "signature": "White, gold and burgundy ceremonial armor, fitted warrior garments, elegant capes, ornamental shields and equestrian attire.",
+          "hook": "45 to 75 gold a day from Sunshield Citadel."
+        },
+        "setting": "Kingdom 4",
+        "kingdom": "Kingdom 4",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Dara Lyravale",
+        "where": "Kingdom 6",
+        "who": "Music & international fashion. Owner of Azure Rhythm Estate. Adventurous, sophisticated, independent and socially confident.",
+        "unique": "A Golden Society member: recruit her and receive the deed to her estate.",
+        "design": {
+          "appearance": "Long straight dark brown to nearly black hair, usually center-parted, with an optional deep burgundy look. Light olive complexion, brown eyes, exceptionally thick dark eyebrows, prominent cheekbones, defined jawline, oval face, full lips. Tall, long-legged, slender athletic, model-like posture.",
+          "signature": "Cobalt blue, black and silver fitted performance attire, fashionable boots, metallic jewelry and celestial accessories.",
+          "hook": "55 to 85 gold a day from Azure Rhythm Estate."
+        },
+        "setting": "Kingdom 6",
+        "kingdom": "Kingdom 6",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [
