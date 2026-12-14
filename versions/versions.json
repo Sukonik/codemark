@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.37.1",
+   "name": "The Spells of the Two Kingdoms",
+   "date": "2026-12-14",
+   "commit": "pending",
+   "summary": "Two Kingdom 6 mages, Mayumi in Kawayan and Hari in Lumot, now teach the Shademere and Oriomark spells for free: Swamp Salve, Lantern Flare, Dust Devil and Billabong Ward. Each lesson gives a note you can reread from the Backpack, and Lumen remembers them too. Knowing spells from both lands opens Alex's lair gate for good.",
+   "highlights": [
+    "Four new spells taught free by two Kingdom 6 mages",
+    "Rereadable notes with a Read button in the Backpack",
+    "Lumen remembers each spell",
+    "Alex's lair gate opens once you know both lands' spells",
+    "No save changes"
+   ],
+   "screenshots": [
+    "01-mayumi-teaches.jpg",
+    "02-bag-note.jpg",
+    "03-note-read.jpg"
+   ]
+  },
+  {
    "version": "v0.37.0",
    "name": "Oriomark: The Sealed Road",
    "date": "2026-12-14",

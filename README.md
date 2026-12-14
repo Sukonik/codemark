@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.37.1 The Spells of the Two Kingdoms** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.37.1/) · [guide](#the-spells-of-the-two-kingdoms-v0371)) 2026-12-14. v0.37.1: learn the Shademere and Oriomark spells from Kingdom 6 mages; notes and Lumen remember.
+
 **v0.37.0 Oriomark: The Sealed Road** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.37.0/) · [guide](#oriomark-the-sealed-road-v0370)) 2026-12-14. v0.37.0: Oriomark: the Unlit Road, four seals and the first look at Kingdom 7.
 
 **v0.36.21 Calm Motion** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.36.21/) · [guide](#calm-motion-v03621)) 2026-12-13. v0.36.21: Calm Motion: reduce-motion support.
@@ -462,7 +464,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.37.0) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.37.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.37.1** The Spells of the Two Kingdoms | 2026-12-14 | Oriomark (Kingdom 7): Kingdom 6 spells, notes, Lumen memories, lair gate | [Play](https://sukonik.github.io/codemark/versions/v0.37.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.37.1/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.37.0** Oriomark: The Sealed Road | 2026-12-14 | Oriomark (Kingdom 7) slice 1: terrain, the sealed road and lamp posts | [Play](https://sukonik.github.io/codemark/versions/v0.37.0/) | [Phone](https://sukonik.github.io/codemark/versions/v0.37.0/m/) | [source](https://github.com/Sukonik/codemark/commit/7903555) |
 | **v0.36.21** Calm Motion | 2026-12-13 | Calm Motion: reduce-motion support (no shakes or flashes) | [Play](https://sukonik.github.io/codemark/versions/v0.36.21/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.21/m/) | [source](https://github.com/Sukonik/codemark/commit/3f61846) |
 | **v0.36.20** The Unlit Road | 2026-12-13 | Kingdom 6 north gate, the Unlit Road quest and the way to Kingdom 7 | [Play](https://sukonik.github.io/codemark/versions/v0.36.20/) | [Phone](https://sukonik.github.io/codemark/versions/v0.36.20/m/) | [source](https://github.com/Sukonik/codemark/commit/7de78e9) |
@@ -1267,6 +1270,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## The Spells of the Two Kingdoms (v0.37.1)
+
+The spells of the two kingdoms.
 
 ## Oriomark: The Sealed Road (v0.37.0)
 
@@ -2329,7 +2336,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.37.0). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.37.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
