@@ -1,6 +1,7 @@
 // DOM interface: title, crest creator, HUD, dialog, and sheet panels.
 // The Phaser scene only draws the world; anything with text lives here.
 import { houseText, houseJSON } from './exportkit.js';
+import { vehiclePreview } from './vehart.js';
 import { Archive } from './archive.js';
 import { zipRead } from './zip.js';
 import * as G from './state.js';
@@ -2831,6 +2832,9 @@ function renderReports() {
 }
 
 // ---------- v0.21.7 The Three Brothers: the garage and the Vehicle menu ----------
+function vehPic(model, color, w = 84) {                         // v0.38.19: a small picture of the model in its paint, drawn from the game's own art
+  try { const sc = window.CODEMARK_GAME?.()?.scene?.scenes?.find(x => x.slimes); const url = sc && model ? vehiclePreview(sc, model, color) : ''; return url ? `<img src="${url}" alt="" width="${w}" style="image-rendering:pixelated;flex:none;margin-right:.6em">` : ''; } catch { return ''; }
+}
 function vehDot(c) { return `<span style="display:inline-block;width:.8em;height:.8em;border-radius:50%;background:${esc(c)};margin-right:.4em;border:1px solid rgba(255,255,255,.35)"></span>`; }
 export function openVehicleShop(id) {
   const b = G.D.world.buildings.find(x => x.id === id), V = G.VEH();
@@ -2838,7 +2842,7 @@ export function openVehicleShop(id) {
     id: 'garage', label: 'Garage',
     render: () => {
       const S = G.S, owned = new Set(G.vehOwned().map(v => v.model));
-      const group = t => `<h3 class="section">${esc(t.icon)} ${esc(t.name)}s <small>${t.speed}x speed${t.reduce ? ', soaks ' + Math.round(t.reduce * 100) + '% of mob damage' : ''}</small></h3><p class="note">${esc(t.perk)}</p><ul class="list">${V.models.filter(m => m.type === t.id).map(m => `<li class="row"><span class="grow"><b>${vehDot(m.color)}${esc(m.name)}</b><small>${esc(m.note)}${owned.has(m.id) ? ' · you own one' : ''}</small></span><button data-vbuy="${m.id}" ${S.gold >= m.price ? '' : 'disabled'}>${m.price} gold</button></li>`).join('')}</ul>`;
+      const group = t => `<h3 class="section">${esc(t.icon)} ${esc(t.name)}s <small>${t.speed}x speed${t.reduce ? ', soaks ' + Math.round(t.reduce * 100) + '% of mob damage' : ''}</small></h3><p class="note">${esc(t.perk)}</p><ul class="list">${V.models.filter(m => m.type === t.id).map(m => `<li class="row">${vehPic(m.id, m.color)}<span class="grow"><b>${vehDot(m.color)}${esc(m.name)}</b><small>${esc(m.note)}${owned.has(m.id) ? ' · you own one' : ''}</small></span><button data-vbuy="${m.id}" ${S.gold >= m.price ? '' : 'disabled'}>${m.price} gold</button></li>`).join('')}</ul>`;
       return `<p>${esc(V.lines.greeting)}</p><p class="note">${esc(V.lines.fear)}</p>
         ${V.types.map(group).join('')}
         <p class="note">Every sale earns the garage a ${Math.round((V.shop.margin || 0.25) * 100)}% margin. Your sales so far: ${S.vehicles.sales}, worth ${S.vehicles.profit} gold of profit to the brothers. ${G.hasThumbDrive() ? "You carry Alex's Thumb Drive 99." : "Your first vehicle comes with Alex's Thumb Drive 99, free."}</p><p class="note" id="vsNote"></p>`;
@@ -2850,7 +2854,7 @@ function renderVehicle() {
   const S = G.S, V = G.VEH(), own = G.vehOwned(), act = S.vehicles.riding ? S.vehicles.active : null;
   const card = v => {
     const t = G.vehType(v.type), here = act === v.uid, drive = v.spot === 'drive';
-    return `<li class="row" style="display:block"><div style="display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap"><b>${vehDot(v.color)}${esc(v.name)}</b><small>${esc(t.name)} · ${t.speed}x · ${esc(G.vehPlace(v))}</small></div>
+    return `<li class="row" style="display:block"><div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">${vehPic(v.model, v.color, 96)}<b>${vehDot(v.color)}${esc(v.name)}</b><small>${esc(t.name)} · ${t.speed}x · ${esc(G.vehPlace(v))}</small></div>
       <form data-vn="${v.uid}" style="display:flex;gap:.4rem;margin:.5rem 0"><input class="r-input" style="flex:1;min-width:0" maxlength="16" value="${esc(v.name)}" aria-label="Name"> <button type="submit" style="flex:none">Name</button></form>
       <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .6rem">${V.palette.map(c => `<button type="button" data-vc="${v.uid}:${c.color}" aria-label="${esc(c.name)}" title="${esc(c.name)}" style="flex:none;width:28px;height:28px;min-width:0;min-height:0;padding:0;border-radius:50%;background:${c.color};border:2px solid ${c.color.toLowerCase() === v.color.toLowerCase() ? '#fff' : 'rgba(255,255,255,.25)'}"></button>`).join('')}</div>
       <div style="display:flex;gap:.4rem;flex-wrap:wrap">

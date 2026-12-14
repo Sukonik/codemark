@@ -17,6 +17,7 @@ import { k7Talk, k7React } from './k7story.js';
 import { goldenInherit } from './inherit.js';
 import { residentTalk, residentActivity } from './household.js';
 import { openCache, cacheArt } from './cache.js';
+import { makeVehicleArt } from './vehart.js';
 import { updateHomeArt, homeTargets, homeDoor, useHomeFeature } from './interior.js';
 import { setupDungeons, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
 
@@ -37,7 +38,7 @@ export class WorldScene extends Phaser.Scene {
     this.oy = NORTH.length; this.cols = W.width; this.rows = W.height + this.oy; const ALLROWS = [...NORTH, ...W.rows]; this.allRows = ALLROWS;
     this.cooldown = 0; this.minuteAcc = 0; this.saveAcc = 0; this.regenAcc = 0; this.spawnAcc = 0; this.lowHpAt = -1e9;
 
-    registerTreeChars(G.D.world.treeChars); makeTrees(this, G.D.trees?.trees); makeTileset(this); makeFishPets(this, G.D.pets?.fishes); makeVehicles(this); makeUpgradeArt(this); makeProps(this); makeJungle(this); makeBeasts(this); makePaperBoss(this); makeMarkShrine(this);
+    registerTreeChars(G.D.world.treeChars); makeTrees(this, G.D.trees?.trees); makeTileset(this); makeFishPets(this, G.D.pets?.fishes); makeVehicles(this); makeVehicleArt(this, G.D.vehicles?.models || []); makeUpgradeArt(this); makeProps(this); makeJungle(this); makeBeasts(this); makePaperBoss(this); makeMarkShrine(this);
     makePerson(this, 'hero', { cloak: S.crest.c1, trim: S.crest.c2 === S.crest.c1 ? '#e8c15a' : S.crest.c2 });
     this.v6 = {};                                       // v0.26: people are drawn the first time you walk near them (see upgradeNpc), not all 260 at launch
     this.v6recipe = id => D.sprites.people?.[id] || D.sprites.outfits?.[id];
@@ -1973,12 +1974,15 @@ export class WorldScene extends Phaser.Scene {
       const t = G.vehType(v.type), riding = V.riding && V.active === v.uid, parked = v.spot && v.spot !== 'drive' && !G.inDungeon();
       if (!riding && !parked) continue;
       seen.add(v.uid);
-      let sp = this.vehS[v.uid]; if (!sp) { sp = this.vehS[v.uid] = this.add.image(0, 0, t.sprite).setOrigin(0.5, 0.85); }
-      sp.setTexture(t.sprite).setTint(Phaser.Display.Color.HexStringToColor(v.color).color).setVisible(true);
+      const own = v.model && this.textures.exists(`veh_${v.model}_b`), tex = own ? `veh_${v.model}_b` : t.sprite;   // v0.38.19: each model has its own drawing (a tinted body and an untinted detail layer)
+      let sp = this.vehS[v.uid]; if (!sp) { sp = this.vehS[v.uid] = this.add.image(0, 0, tex).setOrigin(0.5, 0.85); }
+      sp.setTexture(tex).setTint(Phaser.Display.Color.HexStringToColor(v.color).color).setVisible(true);
+      this.vehD ||= {}; let dt = this.vehD[v.uid]; if (own) { if (!dt) dt = this.vehD[v.uid] = this.add.image(0, 0, `veh_${v.model}_d`).setOrigin(0.5, 0.85); dt.setTexture(`veh_${v.model}_d`).setVisible(true); } else if (dt) dt.setVisible(false);
       if (riding) { sp.setPosition(S.pos.x, S.pos.y + 4).setDepth(S.pos.y).setFlipX(this.player.flipX ? true : false); sp.y += this.moving ? Math.sin(time / 60) * 0.8 : 0; }
       else sp.setPosition(v.spot.x * T + 16, v.spot.y * T + 28).setDepth(v.spot.y * T + 28).setFlipX(false);
+      if (dt && own) dt.setPosition(sp.x, sp.y).setDepth(sp.depth + 0.5).setFlipX(sp.flipX);
     }
-    for (const [uid, sp] of Object.entries(this.vehS)) if (!seen.has(+uid)) sp.setVisible(false);
+    for (const [uid, sp] of Object.entries(this.vehS)) if (!seen.has(+uid)) { sp.setVisible(false); this.vehD?.[uid]?.setVisible(false); }
   }
   updateHorse(time) {
     const S = G.S, h = G.horse(); if (!h) { if (this.horseS) this.horseS.setVisible(false); return; }
