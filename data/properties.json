@@ -58,6 +58,34 @@
      }
     }
    ]
+  },
+  {
+   "plot": "inh_kingsreach",
+   "deed": "deedInherit1",
+   "kingdom": 1,
+   "for": "golden",
+   "occupants": []
+  },
+  {
+   "plot": "inh_voltgard",
+   "deed": "deedInherit2",
+   "kingdom": 3,
+   "for": "golden",
+   "occupants": []
+  },
+  {
+   "plot": "inh_yuhold",
+   "deed": "deedInherit3",
+   "kingdom": 4,
+   "for": "golden",
+   "occupants": []
+  },
+  {
+   "plot": "inh_tirtana",
+   "deed": "deedInherit4",
+   "kingdom": 5,
+   "for": "golden",
+   "occupants": []
   }
  ]
 }

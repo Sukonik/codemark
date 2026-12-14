@@ -8,9 +8,9 @@ globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 G.setState(G.newState('T', 'H', crest)); const S = G.S, D = G.D;
 const W = D.world, N0 = W.north.rows.length, rows = [...W.north.rows, ...W.rows], tile = (x, y) => rows[y + N0]?.[x];
-const P = D.properties; assert.equal(P.houses.length, 3);
+const P = D.properties; assert.equal(P.houses.filter(h => !h.plot.startsWith('inh_')).length, 3);
 const want = { al_tiger_lily: ['deedTigerLily', 1], ly_orange_colonial: ['deedOrangeColonial', 2], tg_haven_house: ['deedHavenHouse', 5] };
-for (const h of P.houses) {
+for (const h of P.houses.filter(x => !x.plot.startsWith('inh_'))) {
   const def = G.plotDef(h.plot); assert.ok(def, h.plot); assert.equal(def.grant, h.deed); assert.equal(h.deed, want[h.plot][0]); assert.equal(h.kingdom, want[h.plot][1]);
   assert.ok(def.prebuilt && G.blueprint(def.prebuilt), 'comes built'); assert.ok(G.plotWhy(def).startsWith('Not for sale'));
   for (let y = def.rect[1]; y < def.rect[1] + def.rect[3]; y++) for (let x = def.rect[0]; x < def.rect[0] + def.rect[2]; x++) assert.ok('.,'.includes(tile(x, y)), `${h.plot} ground ${x},${y}`);

@@ -40,7 +40,7 @@ for (let a = 0; a < plots.length; a++) for (let b = a + 1; b < plots.length; b++
 const stilt = plots.find(p => p.id === 'ml_stilt_nw1'), manor = plots.find(p => p.id === 'ml_walawwa_e1'), farm = plots.find(p => p.id === 'ml_paddy_farm');
 assert.ok(G.blueprintsFor(stilt).some(b => b.id === 'maravel_stilt') && G.blueprintsFor(manor).some(b => b.id === 'walawwa_house') && G.blueprintsFor(farm).some(b => b.id === 'farmstead'));
 const other = D.land.plots.find(p => p.place === 'emberwell' && p.size === 'small'); assert.ok(!G.blueprintsFor(other).some(b => b.id === 'maravel_stilt'), 'Maravel designs are not offered elsewhere');
-for (const b of D.land.blueprints.filter(b => b.look)) assert.ok(new RegExp(`\\n  ${b.look}\\(ctx, b, w, h`).test(tex), b.look);
+for (const b of D.land.blueprints.filter(b => b.look)) assert.ok(b.look.startsWith('c_') ? fs.readFileSync(new URL('../js/estates.js', import.meta.url), 'utf8').includes('  ' + b.look + ':') : new RegExp(`\\n  ${b.look}\\(ctx, b, w, h`).test(tex), b.look);
 // the Robot Guild: a guild, a weapon, a deed, six members (four fighters need the membership, never a quest)
 const g = G.guildDef('robot_guild'); assert.ok(g && g.kind === 'combat' && g.leader === 'Damon Cash' && g.base === 'Maravel' && g.weaponId === 'gantry_gauntlets');
 assert.ok(mv.find(b => b.guild === 'robot_guild' && b.keeper === 'Damon Cash')); const w = G.weaponDef('gantry_gauntlets'); assert.ok(w && w.guild === 'robot_guild' && w.source.ref === 'robot_guild');
