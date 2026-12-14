@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.38.9 The Sovereign Path** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.38.9/) · [guide](#the-sovereign-path-v0389)) 2026-12-14. v0.38.9: the Sovereign path.
+
 **v0.38.8 The Aftermath** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.38.8/) · [guide](#the-aftermath-v0388)) 2026-12-14. v0.38.8: the aftermath of the duels.
 
 **v0.38.7 The Duels** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.38.7/) · [guide](#the-duels-v0387)) 2026-12-14. v0.38.7: the duels with Alex and Jon.
@@ -488,7 +490,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.38.8) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.38.9) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.38.9** The Sovereign Path | 2026-12-14 | The Sovereign Path: Peace Resolution I and II, and the Duel | [Play](https://sukonik.github.io/codemark/versions/v0.38.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.9/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.38.8** The Aftermath | 2026-12-14 | The Aftermath: followers, banishment, deeds and exile residents | [Play](https://sukonik.github.io/codemark/versions/v0.38.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.8/m/) | [source](https://github.com/Sukonik/codemark/commit/59976da) |
 | **v0.38.7** The Duels | 2026-12-14 | The Duels: the fights with Alex and Jon | [Play](https://sukonik.github.io/codemark/versions/v0.38.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.7/m/) | [source](https://github.com/Sukonik/codemark/commit/0959835) |
 | **v0.38.6** The Meeting | 2026-12-14 | The Meeting: Alex's offer and Jon's help in the lair | [Play](https://sukonik.github.io/codemark/versions/v0.38.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.6/m/) | [source](https://github.com/Sukonik/codemark/commit/e06c93f) |
@@ -1306,6 +1309,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## The Sovereign Path (v0.38.9)
+
+The Sovereign Path.
 
 ## The Aftermath (v0.38.8)
 
@@ -2420,7 +2427,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.38.8). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.38.9). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
