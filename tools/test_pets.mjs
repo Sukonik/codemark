@@ -14,7 +14,7 @@ const old = JSON.parse(JSON.stringify(S)); delete old.pets; const m = G.migrate(
 // counts and cap
 assert.equal(G.PET_CAP, 4); assert.equal(G.HORSE_CAP(), 6); assert.equal(G.petsOwned(), 0);
 S.gold = 99999; for (const id of ['collie', 'beagle', 'labrador', 'husky']) assert.ok(G.dogBuy(id, true).ok, id);
-assert.equal(G.petsOwned(), 4); assert.ok(!G.dogBuy('akita', true).ok && /4 pets/.test(G.dogBuy('akita', true).msg), 'cap of 4');
+assert.equal(G.petsOwned(), 4); assert.ok(!G.dogBuy('akita', true).ok && /4 dogs/.test(G.dogBuy('akita', true).msg), 'cap of 4 dogs'); assert.ok(G.petBuy('cat', 'cat_bengal').ok && G.petBuy('eagle', 'eagle_bald').ok, 'other kinds have their own cap'); G.petRelease('cat_bengal'); G.petRelease('eagle_bald');
 // names
 assert.equal(G.dogName('collie'), 'Collie'); assert.ok(G.renameDog('collie', '  Rex ')); assert.equal(G.dogName('collie'), 'Rex'); assert.ok(!G.renameDog('akita', 'x'), 'not owned'); assert.ok(!G.renameDog('collie', ''));
 // call, wait, camp
@@ -43,7 +43,7 @@ assert.ok(P.aggro.dog === 1 && P.aggro.eagle === 0.6 && P.aggro.cat === 0.2);
 G.setState(G.newState('T', 'H', crest)); const T2 = G.S; T2.gold = 99999;
 assert.ok(G.petBuy('cat', 'cat_bengal').ok && T2.pets.out.cat === 'cat_bengal' && G.petKind('cat_bengal') === 'cat');
 assert.ok(G.petBuy('eagle', 'eagle_bald').ok && G.petBuy('cat', 'cat_siamese').ok && G.dogBuy('collie', true).ok);
-assert.equal(G.petsOwned(), 4); assert.ok(!G.petBuy('eagle', 'eagle_golden').ok && !G.petBuy('cat', 'cat_persian').ok && !G.dogBuy('beagle', true).ok, 'the cap is shared by all three');
+assert.equal(G.petsOwned(), 4); assert.equal(G.petsOwned('cat'), 2); assert.ok(G.petBuy('eagle', 'eagle_golden').ok && G.petBuy('cat', 'cat_persian').ok && G.dogBuy('beagle', true).ok, 'each kind has its own cap of 4'); G.petRelease('eagle_golden'); G.petRelease('cat_persian'); G.petRelease('beagle');
 assert.ok(G.renamePet('eagle_bald', 'Liberty') && G.petName('eagle_bald') === 'Liberty');
 G.petWait('eagle', 50, 60); assert.equal(G.petState('eagle_bald'), 'waiting'); assert.equal(G.petsWaiting().length, 1); G.petCall('eagle_bald'); assert.equal(G.petOutId('eagle'), 'eagle_bald');
 G.petCamp('cat_bengal'); assert.equal(G.petState('cat_bengal'), 'at camp'); assert.equal(G.petOutId('dog'), 'collie');
@@ -55,7 +55,7 @@ G.petRelease('cat_bengal'); G.petRelease('cat_siamese'); assert.equal(G.petsOwne
 const st = P.strays[0], hc = P.houseCats[0]; assert.ok(G.strays().length === P.strays.length + P.wildCats.length);
 let r = G.catAdopt(hc, true); assert.ok(!r.ok && /not used to you/.test(r.msg), 'house cats need trust and the owner'); for (let i = 0; i < P.petNeed; i++) G.catPet(hc);
 r = G.catAdopt(hc, true); assert.ok(r.ok && G.petHas(hc.breed) && G.petName(hc.breed) === hc.name && G.houseCats().length === P.houseCats.length - 1);
-r = G.catAdopt(st, false); assert.ok(r.ok && G.petHas(st.breed)); assert.equal(G.petsOwned(), 4); assert.ok(!G.catAdopt(P.strays[1], false).ok, 'cap');
+r = G.catAdopt(st, false); assert.ok(r.ok && G.petHas(st.breed)); assert.equal(G.petsOwned('cat'), 2); for (const id of ['cat_bengal', 'cat_siamese']) G.petBuy('cat', id); assert.equal(G.petsOwned('cat'), 4); assert.ok(!G.catAdopt(P.strays[1], false).ok, 'cap of 4 cats');
 // shops exist, owners are proposed NPCs, spots are on open ground
 for (const [id, kind] of [['cat_shop', 'cat'], ['bird_shop', 'eagle']]) { const b = G.D.world.buildings.find(x => x.id === id); assert.ok(b && G.D.biz.shops[id].pets === kind); assert.ok('.P'.includes(G.D.world.rows[b.door[1]][b.door[0]]), id + ' door'); for (const o of G.D.world.buildings) if (o.id !== id) assert.ok(b.x + b.w < o.x || o.x + o.w < b.x || b.y + b.h < o.y || o.y + o.h < b.y, id + ' overlaps ' + o.id); }
 for (const c of [...P.strays, ...P.houseCats]) assert.ok('.Pn'.includes(G.D.world.rows[c.y][c.x]), c.id + ' stands on open ground');

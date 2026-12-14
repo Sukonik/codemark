@@ -714,7 +714,7 @@ const EMO = { lumen: '💡', horse: '🐎', dog: '🐕', cat: '🐈', eagle: '�
 function renderCompanions() {
   const S = G.S, jd = G.hasJumpDrive(), sel = compSel || (jd ? 'lumen' : 'horse'), cnt = { horse: `${G.stableHorses().length}/${G.HORSE_CAP()}`, dog: `${G.petList('dog').length}/${G.PET_CAP}`, cat: `${G.petList('cat').length}/${G.PET_CAP}`, eagle: `${G.petList('eagle').length}/${G.PET_CAP}`, fish: `${G.petList('fish').length}/${G.PET_CAP}` };
   const badge = (k, name, c) => `<button class="comp-badge ${sel === k ? 'on' : ''}" data-comp="${k}" aria-pressed="${sel === k}" aria-label="${name}"><span class="circ"><span class="emo" aria-hidden="true">${EMO[k]}</span></span><small>${name}${c ? ' ' + c : ''}</small></button>`;
-  const badges = `<div class="comp-badges">${jd ? badge('lumen', S.familiar.name || 'Lumen', '') : ''}${badge('horse', 'Horse', cnt.horse)}${badge('dog', 'Dog', cnt.dog)}${badge('cat', 'Cat', cnt.cat)}${badge('eagle', 'Eagle', cnt.eagle)}${G.fishOn() ? badge('fish', 'Fish', cnt.fish) : ''}</div><p class="note">Pets kept in all: ${G.petsOwned()}/${G.PET_CAP} (dogs, cats, eagles and fish share the limit).</p>`;
+  const badges = `<div class="comp-badges">${jd ? badge('lumen', S.familiar.name || 'Lumen', '') : ''}${badge('horse', 'Horse', cnt.horse)}${badge('dog', 'Dog', cnt.dog)}${badge('cat', 'Cat', cnt.cat)}${badge('eagle', 'Eagle', cnt.eagle)}${G.fishOn() ? badge('fish', 'Fish', cnt.fish) : ''}</div><p class="note">You can keep ${G.PET_CAP} of each kind of pet (dogs, cats, eagles, fish) and ${G.HORSE_CAP()} horses. One of each kind travels with you at a time.</p>`;
   return badges + (sel === 'lumen' && jd ? renderLumenCompanions() : sel === 'horse' ? horseCard() : petCard(sel === 'lumen' ? 'dog' : sel));
 }
 function horseCard() {
@@ -2232,7 +2232,7 @@ export function openPetShop(id, kind) {
     id: 'ps', label: kind === 'eagle' ? 'Eagles' : kind === 'fish' ? 'Fish' : 'Cats',
     render: () => {
       const S = G.S, own = G.petList(kind), sale = G.petDefs(kind).filter(d => !d.wild && !own.includes(d.id));
-      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><p>Pets kept: ${G.petsOwned()}/${G.PET_CAP} (dogs, cats, eagles and fish share the limit). One ${noun} travels with you at a time.</p>
+      return `<p>${esc(cfg.keeper)}: “${esc(cfg.greeting)}”</p><p>${noun[0].toUpperCase() + noun.slice(1)}s kept: ${G.petsOwned(kind)}/${G.PET_CAP} (each kind has its own limit). One ${noun} travels with you at a time.</p>
         <h3 class="section">Your ${noun}s</h3><ul class="list">${own.map(i => { const d = G.petDef(i); return `<li class="row"><span class="grow"><b>${esc(G.petName(i))}</b><small>${esc(d.name)} · ${G.petState(i)}</small></span></li>`; }).join('') || '<li class="empty">None yet.</li>'}</ul>
         <h3 class="section">For sale</h3><ul class="list">${sale.map(d => `<li class="row"><span class="grow"><b>${esc(d.name)}</b><small>${esc(d.blurb)}</small></span><button data-buy="${d.id}" ${S.gold >= d.price ? '' : 'disabled'}>${d.price} gold</button></li>`).join('') || '<li class="empty">You have them all.</li>'}</ul><p class="note" id="psNote"></p>`;
     },
