@@ -16,7 +16,8 @@ assert.equal(D.npcs.npcs.find(n => n.id === 'ramon_abiad').quest, 'unlit_road');
 const q = D.quests.quests.find(x => x.id === 'unlit_road'); assert.ok(q && q.appearsWhen[0].id === 'lampTrailDone');
 assert.ok(!/[—–]/.test(JSON.stringify([q, pia])), 'no em dashes');
 // Kingdom 8 stays locked
-assert.ok(!D.world.gates.some(g => /k8|kingdom8/i.test(g.id + g.flag)), 'no Kingdom 8 gate opens here');
+assert.ok(D.world.gates.filter(g => /k8|kingdom8/i.test(g.id + g.flag)).every(g => g.id === 'k8_gateway' && g.flag === 'k8Open'), 'the only Kingdom 8 gate is the Eighth Signal Gate (v0.38.17), opened by the Unclaimed Fortune');
+assert.equal(fs.readFileSync(new URL('../js/state.js', import.meta.url), 'utf8').match(/flags\.k8Open = true/g).length, 1, 'k8Open is set in exactly one place');
 // play it
 assert.equal(G.npcStage(pia)?.set, undefined, 'warden has nothing for you at the start');
 G.acceptQuest(q); assert.equal(S.quests.unlit_road.step, 1);

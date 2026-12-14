@@ -137,6 +137,18 @@
    ],
    "level": 2,
    "blurb": "Shallow water around the town. Barracuda, octopus and the odd turtle."
+  },
+  {
+   "id": "sz_uncharted",
+   "name": "Uncharted waters",
+   "rect": [
+    600,
+    30,
+    689,
+    56
+   ],
+   "level": 1,
+   "blurb": "Calm, dark water in a hollow of rock. Nobody has charted what lies past it yet."
   }
  ]
 }

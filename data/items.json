@@ -2711,6 +2711,26 @@
    "icon": "gem",
    "cat": "trade",
    "blurb": "Exclusive to Azure Rhythm Estate."
+  },
+  {
+   "id": "banknote_stack",
+   "name": "Banknote Stack",
+   "value": 0,
+   "color": "#8ab86a",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "A thick bundle of old banknotes tied with twine, from banks that no longer print them. It cannot be sold or dropped. A banker somewhere may recognize it. DRAFT."
+  },
+  {
+   "id": "bank_deed",
+   "name": "Equity Statement of Bank Ownership",
+   "value": 0,
+   "color": "#c9a24a",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "A deed stamped in three languages: whoever holds the Banknote Stack owns a controlling share of a bank. The bank is not in this kingdom. DRAFT."
   }
  ],
  "fishing": {

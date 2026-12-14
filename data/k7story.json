@@ -514,5 +514,21 @@
    "gala_goldshield",
    "dara_lyravale"
   ]
+ },
+ "cache": {
+  "x": 841,
+  "y": -34,
+  "name": "The Unclaimed Fortune",
+  "hint": [
+   "You do not want the gold. Then I will tell you something I have told no one. The old outlaws who built this hollow kept a cache for whoever turned down every prize.",
+   "It is in the far northeast corner of my courtyard, under a loose flagstone. Go and look. I will not follow you."
+  ],
+  "surprise": "You refused me? Nobody refuses me. Fine. That is exactly the sort of person it was left for.",
+  "open": [
+   "The flagstone lifts. Under it, a long iron-bound chest with a note: FOR THE ONE WHO TURNED THE REWARD DOWN.",
+   "Inside: a Tranter Revolver, a Blacksmith Knife, a thick Banknote Stack and an Equity Statement of Bank Ownership.",
+   "Far away, deep in the rock to the west, something rumbles. The Eighth Signal Gate has opened."
+  ],
+  "empty": "The chest is open and empty now. The note inside says: SPEND IT WELL."
  }
 }

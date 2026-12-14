@@ -16,6 +16,7 @@ import { jonWatch, jonLost, duelTalk } from './jon.js';
 import { k7Talk, k7React } from './k7story.js';
 import { goldenInherit } from './inherit.js';
 import { residentTalk } from './household.js';
+import { openCache, cacheArt } from './cache.js';
 import { updateHomeArt, homeTargets, homeDoor, useHomeFeature } from './interior.js';
 import { setupDungeons, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
 
@@ -447,7 +448,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); updateDungeons(this, time, delta);
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
     this.updateFollowers(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateFish(time); this.updateStrays(time); this.updateHomeDogs(time);
-    updateHomeArt(this); this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
+    updateHomeArt(this); cacheArt(this); this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.updateWalkers(time, delta);
     this.syncSprites(time);
     this.updateDark();
@@ -981,6 +982,7 @@ export class WorldScene extends Phaser.Scene {
     let best = null;
     const consider = (t, d, max) => { if (d <= max && (!best || d < best.d)) best = { ...t, d }; };
     for (const ht of homeTargets(this)) consider({ kind: 'homeFeat', ref: ht, label: ht.f.label }, dist(ht.x, ht.y), 44);   // v0.38.15
+    { const ca = G.D.k7story?.cache; if (ca && S.flags.k7Refused) consider({ kind: 'k7cache', label: S.flags.k7CacheOpened ? 'Look' : 'Open' }, dist(ca.x * T + 16, ca.y * T + 16), 46); }   // v0.38.17
     for (const c of this.chests) if (!S.chests[c.id]) consider({ kind: 'chest', ref: c, label: 'Open' }, dist(c.x * T + 16, c.y * T + 16), 46);
     for (const sl of this.slimes) {
       if (sl.cfg.talk && !sl.provoked) consider({ kind: 'mermaid', ref: sl, label: 'Talk' }, dist(sl.x, sl.y), 70);
@@ -1056,6 +1058,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'race') return this.raceAction(t.ref);
     if (t.kind === 'res') return this.gather(t.ref);
     if (t.kind === 'homeFeat') return useHomeFeature(this, t.ref);
+    if (t.kind === 'k7cache') return openCache(this);
     if (t.kind === 'npc') return this.talk(t.ref);
     if (t.kind === 'shrine') return this.touchShrine();
     if (t.kind === 'markshrine') return this.touchMark(t.ref);
@@ -1265,6 +1268,7 @@ export class WorldScene extends Phaser.Scene {
     if (sl.ad) { dmg = this.adaptDamage(sl, dmg, src); if (dmg <= 0) return; }   // v0.36.3
     // v0.33 reef gimmicks that ignore raw stats: maxHit caps any single blow (heavy hitters gain nothing), thorns hooks a share of the blow back into you
     const exposed = this.time.now < (sl.exposedUntil || 0);   // Seismic Ping cracks the armor
+    { const wp = G.equippedWeapon(); if (wp.armorBonus && (sl.cfg.maxHit || sl.cfg.thorns || sl.cfg.armored)) dmg = Math.ceil(dmg * (1 + wp.armorBonus)); }   // v0.38.17: Ironclad Grit
     if (cfg.maxHit && !exposed && dmg > cfg.maxHit) { dmg = cfg.maxHit; this.float(sl.x, sl.y - 44, 'glances off', '#9fd8ee'); }
     if (cfg.thorns && !exposed && dmg > 1) { const back = Math.max(1, Math.round(dmg * cfg.thorns)); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); refreshHud(); }
     sl.hurtAt = this.time.now; sl.hp -= dmg; if (sl.cfg.phase) { sl.s.setAlpha(0.25); this.time.delayedCall(450, () => sl.s.active && sl.s.setAlpha(1)); }   // v0.27.3: a Phantom Jelly flickers out of reality when struck
@@ -1284,6 +1288,7 @@ export class WorldScene extends Phaser.Scene {
       if (sl.stolen?.length) { for (const id of sl.stolen) G.give(id, 1); this.float(sl.x, sl.y - 70, `+${sl.stolen.length} fruit back`, '#ffb36a'); sl.stolen = []; }
       if (sl.pilfered) { S.gold += sl.pilfered; this.float(sl.x, sl.y - 58, `+${sl.pilfered} gold back`, '#ffd36a'); }
       if (sl.sp?.respawnMin) sl.sp.coolUntil = G.nowMin() + sl.sp.respawnMin;
+      { const wp = G.equippedWeapon(); if (wp.humGold && (sl.sp?.base || sl.sp?.rescue || cfg.hum)) { S.gold += wp.humGold; this.float(sl.x, sl.y - 50, `+${wp.humGold} gold`, '#ffd36a'); } }   // v0.38.17: Outlaw's Poise
       if (this.sailing && cfg.sea && G.activeBoat().perk?.loot) { const g = Math.round(8 * G.activeBoat().perk.loot); S.gold += g; this.float(sl.x, sl.y - 50, `+${g} gold`, '#ffd36a'); }   // v0.22.3: loot grapples
       const k = S.stats.kills; k[sl.kind] = (k[sl.kind] || 0) + 1; if (cfg.like) k[cfg.like] = (k[cfg.like] || 0) + 1;   // orange slimes count as slimes too
       G.addXp('melee', sl.minion ? 0 : Math.round(cfg.xp * (sl.ad ? 1.5 : 1)));   // v0.36.3: adapted foes are worth half again, their summoned kin nothing

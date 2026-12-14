@@ -6,6 +6,9 @@ import { startFight, stopFight } from './jon.js';
 const T = 32;
 let busy = false;
 const lines = (arr, who) => arr.map(t => [who, t]);
+function refused(name, next) {                 // v0.38.17: turning down what the rival offers leaves a hidden cache (js/cache.js)
+  return () => { if (!G.k7Refuse()) return next(); const ca = G.D.k7story.cache; dialog([[name, ca.surprise], ...lines(ca.hint, name)], next); };
+}
 const jonNpc = sc => sc.npcs.find(n => n.id === 'jon_lair');
 
 function jonSteps(sc, say, done) {            // Jon leaves the shadows and walks up to you
@@ -66,10 +69,10 @@ export function allyTick(sc) {                 // the ally mends you every few s
 }
 function k7Verdict(sc, who) {                // the beaten one asks what happens to them
   const C = G.D.k7story, A = C.after, P = who === 'alex' ? C.alex : C.jon; if (busy) return; busy = true; const end = () => { busy = false; sc.updateQuestNpcs(); };
-  const prize = (yes, no) => ask(P.name, A.prizeAsk, () => { toast(`+${G.k7Prize()} gold`, 'gold big'); refreshHud(); yes(); }, no, A.prizeYes, A.prizeNo);
+  const prize = (yes, no) => ask(P.name, A.prizeAsk, () => { toast(`+${G.k7Prize()} gold`, 'gold big'); refreshHud(); yes(); }, refused(P.name, no), A.prizeYes, A.prizeNo);
   choose(P.name, A.ask[who], [{ id: 'follow', label: A.follow, sub: A.followSub }, { id: 'banish', label: A.banish, sub: A.banishSub }], id => {
     const r = G.k7Verdict(who, id); if (r === 'full') return dialog([[P.name, A.full]], end);
-    if (id === 'follow') dialog(lines(A.followSay[who], P.name), () => ask(P.name, A.deedAsk[who], () => { G.awardDeed(G.k7DeedFlag(who)); toast('You now own a house', 'gold big'); end(); }, () => { G.refuseDeed(G.k7DeedFlag(who)); end(); }, A.deedYes, A.deedNo));
+    if (id === 'follow') dialog(lines(A.followSay[who], P.name), () => ask(P.name, A.deedAsk[who], () => { G.awardDeed(G.k7DeedFlag(who)); toast('You now own a house', 'gold big'); end(); }, () => { G.refuseDeed(G.k7DeedFlag(who)); refused(P.name, end)(); }, A.deedYes, A.deedNo));
     else dialog(lines(A.banishSay[who], P.name), () => prize(end, end));
   });
 }
@@ -91,7 +94,7 @@ function duelScene(sc, end) {                  // you watch; the winner is rando
       G.k7DuelWin(winner); const lname = loser === a ? C.alex.name : C.jon.name;
       choose(win === a ? C.alex.name : C.jon.name, V.fateAsk[winner], [{ id: 'banish', label: V.banish, sub: V.banishSub }, { id: 'sentence', label: V.sentence, sub: V.sentenceSub }], kind => {
         G.k7Fate(kind); loser.s.setAngle(0); j.s.setPosition(home.x, home.y); a.s.setPosition(ax, ay);
-        dialog(lines(V.fateSay[kind][winner], lname), () => ask(win === a ? C.alex.name : C.jon.name, V.winPrizeAsk, () => { toast(`+${G.k7Gold(V.winPrize)} gold`, 'gold big'); refreshHud(); end(); }, end, C.after.prizeYes, C.after.prizeNo));
+        dialog(lines(V.fateSay[kind][winner], lname), () => ask(win === a ? C.alex.name : C.jon.name, V.winPrizeAsk, () => { toast(`+${G.k7Gold(V.winPrize)} gold`, 'gold big'); refreshHud(); end(); }, refused(win === a ? C.alex.name : C.jon.name, end), C.after.prizeYes, C.after.prizeNo));
       });
     });
   });
@@ -99,7 +102,7 @@ function duelScene(sc, end) {                  // you watch; the winner is rando
 function k7Sov(sc, fromId) {
   const C = G.D.k7story, V = C.sov, name = fromId === 'alex_oriomark' ? C.alex.name : C.jon.name; if (busy) return; busy = true;
   const end = () => { busy = false; sc.updateQuestNpcs(); };
-  const prize = (text, amt, next) => ask(name, text, () => { toast(`+${G.k7Gold(amt)} gold`, 'gold big'); refreshHud(); next(); }, next, C.after.prizeYes, C.after.prizeNo);
+  const prize = (text, amt, next) => ask(name, text, () => { toast(`+${G.k7Gold(amt)} gold`, 'gold big'); refreshHud(); next(); }, refused(name, next), C.after.prizeYes, C.after.prizeNo);
   const joins = who => ask(who === 'alex' ? C.alex.name : C.jon.name, V.joinAsk[who], () => { G.k7Ally(who); sc.updateQuestNpcs(); who === 'alex' ? joins('jon') : end(); }, () => who === 'alex' ? joins('jon') : end(), V.joinYes, V.joinNo);
   choose(name, V.ask, [{ id: 'peace1', label: V.peace1, sub: V.peace1Sub }, { id: 'peace2', label: V.peace2, sub: V.peace2Sub }, { id: 'duel', label: V.duel, sub: V.duelSub }], id => {
     if (id === 'duel') return dialog(lines(V.duelIntro, name), () => duelScene(sc, end));
