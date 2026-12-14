@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.38.0",
+   "name": "Oriomark Towns",
+   "date": "2026-12-14",
+   "commit": "9a4ddab",
+   "summary": "Kingdom 7 gets its four towns. Redshore and Bluepier sit on the coast; Ironbark Rest and Wattle Hollow lie past the Bush Wilds. Each has five buildings (sand gardens, a hot spring, a lighthouse, inns and shops), four residents and two of Alex's AI guards with Russian-like names. Estate page layout polished.",
+   "highlights": [
+    "Four new towns with five buildings each and spurs to the Unlit Road",
+    "24 proposed residents: people, gentle demonfolk and elves (no dwarves)",
+    "Eight AI guards (Dozor, Strazh, Shchit, Mayak) protect the towns; stray wolves no longer spawn nearby",
+    "Eight shops, two inns and a hot spring with beds",
+    "No save changes"
+   ],
+   "screenshots": [
+    "redshore.jpg",
+    "bluepier.jpg",
+    "ironbark.jpg",
+    "wattle.jpg",
+    "bluepier-phone.jpg",
+    "estates-phone-bottom.jpg"
+   ]
+  },
+  {
    "version": "v0.37.4",
    "name": "The Estates",
    "date": "2026-12-14",

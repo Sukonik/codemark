@@ -2770,7 +2770,7 @@ function estateCard(c) {
       <li class="row"><span class="grow"><b>Assign followers</b><small>${waiting.length ? 'Waiting here: ' + esc(waiting.join(', ')) : 'Send a traveling follower to wait here.'}</small>${party.length ? `<select data-eassign="${c.id}" aria-label="Follower to send">${party.map(f => `<option value="${f}">${esc(G.npcInfo(f)?.name || f)}</option>`).join('')}</select>` : ''}</span>${party.length ? `<button data-esend="${c.id}">Send</button>` : ''}</li>
       <li class="row"><span class="grow"><b>Banner</b><small>${esc(cur.name)}</small></span><select data-ebanner="${c.id}" aria-label="Banner color">${bn.map(b => `<option value="${b.id}" ${b.id === c.banner ? 'selected' : ''}>${esc(b.name)}</option>`).join('')}</select></li>
     </ul>
-    <details><summary>Business ledger (last ${c.ledger.length} days)</summary><ul class="ledger">${led || '<li>No days recorded yet.</li>'}</ul></details></section>`;
+    <details><summary>Business ledger${c.ledger.length ? ` (last ${c.ledger.length} day${c.ledger.length > 1 ? 's' : ''})` : ''}</summary><ul class="ledger">${led || '<li>No days recorded yet.</li>'}</ul></details></section>`;
 }
 function renderEstates() {
   const cs = G.estateCards(), per = cs.reduce((a, c) => a + (c.range[0] + c.range[1]) / 2, 0), life = cs.reduce((a, c) => a + c.lifetime, 0);

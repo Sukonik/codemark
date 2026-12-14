@@ -1606,6 +1606,50 @@ ORIO_SPAWNS = [{"enemy": "sand_jerboa", "rect": [794, 214, 838, 250], "max": 3},
                {"enemy": "dune_viper", "rect": [720, 100, 880, 190], "max": 4}, {"enemy": "wild_boar", "rect": [720, 100, 880, 190], "max": 3},
                {"enemy": "thornback_boar", "rect": [706, 62, 780, 158], "max": 4}, {"enemy": "jungle_dog", "rect": [706, 62, 780, 158], "max": 3},
                {"enemy": "dire_wolf", "rect": [720, -6, 880, 80], "max": 3}, {"enemy": "sand_stalker", "rect": [720, -6, 880, 80], "max": 3}]
+# ---------- v0.38.0 Oriomark's four towns (DRAFT): two on the coast, two past the Bush Wilds. Alex's AIs guard them; their keepers and people come from tools/build_oriomark_towns.py ----------
+# Each town is a row of five buildings above one street, with a spur road back to the Unlit Road. Redshore sits between Seals 2 and 3, Bluepier and the two inland towns past Seal 4.
+OT_TOWNS = [  # id, name, ox, oy, buildings (suffix, name, kind, look, roof, keeper, lines)
+ ("redshore", "Redshore", 860, 150, [
+  ("lighthouse", "The Stilt-Pier Lighthouse", "hall", "tower", "#b8402a", "Keeper Odalys Pryce", ["A white and red lighthouse on tall legs at the end of the pier. The lamp turns slowly and the whole town sleeps better for it.", "Odalys Pryce keeps the light. She says Alex's AI guards cover the land, but the sea has only her."]),
+  ("saltgarden", "The Salt Pan Garden", "hall", "sandgarden", "#e4d4b4", "Rake-Keeper Imre Dunmore", ["A garden of raked white salt and red sand, with stones set out like islands. Nobody is allowed to walk on it, and everybody wants to.", "Imre Dunmore rakes it every dawn. He says it is the only job where tidy is the whole point."]),
+  ("provisions", "Redshore Provisions", "shop", "quayhouse", "#9a6a3a", "Ness Calloway", ["A pier-side shop of salt fish, rope, rusks and tinned peaches that have never once been opened by mistake.", "Ness Calloway sells to every boat that ties up. She says the town loves Alex, and that Alex's guards are very good at carrying crates."]),
+  ("tidewatch", "The Tidewatch Inn", "shop", "boathouse", "#3f6a8a", "Hollis Marrow", ["An inn built out over the shallows, with a bed that rocks very slightly when the tide turns.", "Hollis Marrow keeps the rooms. He says the demonfolk who stay here are the best guests, because they tip in advance."]),
+  ("dockwatch", "The Dozor Dock", "hall", "ropeloft", "#6a7a8a", "Dozor Katya", ["A tidy dock office with a charging cradle and a single comfortable chair. The sign says AI guards welcome, and nobody has ever pointed out that the sign is for them.", "Dozor Katya says each guard learns a town by walking it. This one has walked Redshore four thousand times, and it still notices new gulls."])]),
+ ("bluepier", "Bluepier", 860, 34, [
+  ("pierhall", "The Bluepier Exchange", "shop", "quayhouse", "#3a6a9a", "Quill Atherton", ["A wide trading hall on the pier, with a chalkboard of prices that changes every time a boat comes in.", "Quill Atherton runs the exchange. She says the reef water here is shallow and kind, and she would like to keep it that way."]),
+  ("reefwatch", "The Reef Watch", "hall", "perch", "#4a8a8a", "Warden Bram Ostler", ["A watch tower of driftwood with a brass spyglass and a very detailed chart of every sandbar.", "Bram Ostler counts the boats in and the boats out. He says they always match, and he is a little proud and a little suspicious about it."]),
+  ("kelpkitchen", "The Kelp and Ember Kitchen", "shop", "teahouse", "#a8483a", "Marit Sloane", ["A smoky kitchen that grills whatever the nets bring in and serves it on flat bread with a sour green relish.", "Marit Sloane cooks. She says the gentle demonfolk who live here helped her build the fire pit, and it has never once gone out."]),
+  ("lanternworks", "The Lantern Works", "hall", "velvet", "#8a5a8a", "Ilsa Wyndham", ["Glass lanterns hang from every beam, each one tinted a different shade of blue. At dusk the whole pier glows.", "Ilsa Wyndham is an elf who came here to learn glass. She says the sea light bends in ways no forest ever taught her."]),
+  ("strazhpost", "The Strazh Post", "hall", "fort", "#5a6a7a", "Strazh Misha", ["A small guard post with a roof of solar glass. Everything inside is spotless, which is easy when the staff does not eat.", "Strazh Misha says Alex sends new software every season. The new Misha is a little braver, and a little more polite."])]),
+ ("ironbark", "Ironbark Rest", 706, -14, [
+  ("hotspring", "The Ironbark Hot Spring", "shop", "onsen", "#7a6a5a", "Soak-Keeper Dorian Vale", ["A hot spring cut into the red rock, with a rim of smooth stones and a roof of bark shingles. The water is the color of weak tea and works like magic.", "Dorian Vale is a gentle demonfolk who keeps the springs. He says Alex lets his people live here in peace, and the town has never forgotten it."]),
+  ("barklodge", "The Ironbark Lodge", "shop", "lodge", "#6a4a2a", "Josephine Tarrant", ["A long lodge of dark bark logs, with a bed for everyone and a fire that is always the right size.", "Josephine Tarrant keeps the lodge. She says the town sleeps soundly because the guards never do."]),
+  ("timberyard", "The Ironbark Timber Yard", "hall", "ropeloft", "#8a6a3a", "Foreman Callum Reeve", ["A yard of stacked red timber, with a saw that sings and a cat that sleeps on the warm stacks.", "Callum Reeve says Ironbark is slow to cut and slower to burn. The town is built like the tree: stubborn and kind."]),
+  ("coolcellar", "The Stone Cooler", "hall", "burrow", "#5a5a5a", "Wren Ashcombe", ["A cellar dug into the cliff, cool even at noon. Barrels, cheeses and one very proud jar of something nobody has named.", "Wren Ashcombe is an elf who brews. She says the cellar was a gift from the cliff, and she has been thanking it ever since."]),
+  ("shchitpost", "The Shchit Watch House", "hall", "fort", "#4a5a6a", "Shchit Vanya", ["A watch house with the newest of Alex's AI guards, quieter and smoother than the older models.", "Shchit Vanya says the Bush Wilds are close, but the line of lamps and shields holds. It is proud of that line."])]),
+ ("wattle", "Wattle Hollow", 744, -14, [
+  ("sandgarden", "The Wattle Sand Garden", "hall", "sandgarden", "#d8c8a4", "Gardener Fenn Hartley", ["A garden of red sand raked in long curves around three tall stones. The marks change with the wind, and nobody rakes the same pattern twice.", "Fenn Hartley rakes the garden. He says it is not about the pattern. It is about the quiet it makes in your head."]),
+  ("teahall", "The Elders' Tea Hall", "shop", "teahouse", "#a87a3a", "Auntie Bridie Lowe", ["A low hall with a long table and a pot that is never empty. The wattle blossom in the cups is gold and a little sweet.", "Bridie Lowe pours. She says the elves and the demonfolk and the people all argue here, and she wouldn't have it any other way."]),
+  ("hollowinn", "The Hollow Inn", "shop", "leanto", "#7a5a3a", "Tobias Merrin", ["A cozy inn dug half into a hill, with round windows and a door too short for tall travelers.", "Tobias Merrin keeps the inn. He says the Hollow loves Alex because Alex sent guards, not walls."]),
+  ("seedlibrary", "The Seed Library", "hall", "shoin", "#3a5a4a", "Librarian Thessaly Brook", ["Shelves of paper envelopes, each one labeled in neat handwriting and holding a different seed. You can borrow a seed. You are asked to return one.", "Thessaly Brook is an elf who collects seeds. She says half of the red-dust flowers around here began in this library."]),
+  ("mayakpost", "The Mayak Beacon House", "hall", "tower", "#8a8a9a", "Mayak Zhenya", ["A beacon house with a tall white mast. The newest AI guards charge here, and the mast hums when they do.", "Mayak Zhenya says the mast lights up when a mob strays near town. The guards walk out. The mob usually walks away."])]),
+]
+OT_PLACES = []; OT_LAMPS = []; OT_BUILDINGS = []
+for _id, _nm, _ox, _oy, _bs in OT_TOWNS:
+    _orect(_ox - 1, _oy - 1, _ox + 32, _oy + 13, "n")                 # the town floor
+    _orect(_ox, _oy + 8, _ox + 31, _oy + 8, ":")                       # the street
+    for _k, (_sfx, _bn, _kind, _look, _roof, _keeper, _lines) in enumerate(_bs):
+        _bx = _ox + 1 + _k * 6
+        _b = {"id": f"ot_{_id}_{_sfx}", "name": _bn, "kind": _kind, "look": _look, "x": _bx, "y": _oy + 2, "w": 5, "h": 4, "roof": _roof, "door": [_bx + 2, _oy + 6], "keeper": _keeper, "lines": _lines}
+        _orect(_bx, _oy + 2, _bx + 4, _oy + 5, "%"); _orect(_bx + 2, _oy + 6, _bx + 2, _oy + 7, ":")
+        OT_BUILDINGS.append(_b)
+    OT_LAMPS += [[_ox + 4 + 8 * _j, _oy + 9] for _j in range(4)]
+    OT_PLACES.append({"id": _id, "name": _nm, "rect": [_ox - 1, _oy - 1, _ox + 32, _oy + 13]})
+_orect(817, 158, 859, 158, ":"); _orect(817, 42, 859, 42, ":")                 # the coast spurs
+_orect(706, -6, 814, -6, ":")                                                   # the inland spur, past the Bush Wilds
+buildings += OT_BUILDINGS
+ORIO_PLACES[:0] = OT_PLACES                                                     # towns first, so they win over the wide Oriomark rect
+ORIO_SPAWNS[:] = [x if x["enemy"] not in ("dire_wolf", "sand_stalker") else {**x, "rect": [790, 12, 856, 80]} for x in ORIO_SPAWNS]   # fewer strays near the towns
 CORAL_DIVES = [{"id": "tirtana_dive", "name": "the Tirtana dive pier", "rect": [790, 606, 791, 607], "to": [814, 600], "msg": "You slip under. The Coral Wilds open below you."}]
 CORAL_SURFACES = [{"id": "wilds_surface", "name": "Surface", "rect": [812, 598, 813, 602], "to": [789, 606], "msg": "You rise to the Tirtana pier and take a breath."}]
 CORAL_CHESTS = [{"id": "ch_wilds_1", "x": 826, "y": 572}, {"id": "ch_wilds_2", "x": 846, "y": 630}, {"id": "ch_wilds_3", "x": 830, "y": 612}, {"id": "ch_wilds_4", "x": 858, "y": 612},
@@ -1935,7 +1979,7 @@ def _tc(tid, gr):
 _rng = _r.Random(2401)
 def _pick(mix): return _rng.choices(list(mix), weights=list(mix.values()))[0]
 world["places"] += CORAL_PLACES; world["gates"].append(CORAL_GATE); world["gates"].append(UNLIT_GATE); world["gates"] += ORIO_SEALS + [ORIO_LAIR_GATE]; world["lampPosts"] = ORIO_POSTS; world["dives"] = CORAL_DIVES; world["surfaces"] = CORAL_SURFACES
-world["chests"] += CORAL_CHESTS; world["lamps"] += CORAL_LAMPS; world["spawns"] += CORAL_SPAWNS + SH_SPAWNS + LM_SPAWNS + ORIO_SPAWNS
+world["chests"] += CORAL_CHESTS; world["lamps"] += CORAL_LAMPS + OT_LAMPS; world["spawns"] += CORAL_SPAWNS + SH_SPAWNS + LM_SPAWNS + ORIO_SPAWNS
 _pl = {p["id"]: p["rect"] for p in world["places"]}
 NN = len(north)
 def _cell(x, y): return north[y + NN][x] if y < 0 else g[y][x]
