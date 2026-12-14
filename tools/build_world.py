@@ -1687,6 +1687,33 @@ RH_SPAWNS = [{"enemy": "bone_vulture", "rect": [722, 12, 806, 52], "max": 3}, {"
 RH_SPAWNS = [s_ for s_ in RH_SPAWNS if s_["max"] > 0]
 ORIO_PLACES[:0] = RH_PLACES                                                     # regions first (towns are listed ahead of these, so a town wins inside its own rect)
 ORIO_SPAWNS += RH_SPAWNS
+# ---------- v0.38.3 Hollowrock Canyon (DRAFT): a semi-wild hunting canyon with tall stone formations (Kings Canyon style, our own), north-west of the lair. A small outpost inn, a farmland tract and a vacant large home sit at its east end. Own RNG, painted last in Oriomark. ----------
+_HC = random.Random(3840)
+_orect(706, -38, 778, -18, "n")                                                   # the canyon floor
+_orect(706, -40, 778, -39, "H"); _orect(779, -40, 779, -18, "H")                  # the north rim and the lair side
+for _ in range(14):                                                              # tall stone formations: towers, domes and wide mesas, thick in the wild west end
+    _fx = _HC.randint(708, 742); _fy = _HC.randint(-37, -20)
+    if _HC.random() < 0.55: _oblob(_fx, _fy, _HC.randint(2, 3), _HC.randint(4, 6), "H", ph=_HC.random() * 6)        # a tall tower
+    else: _oblob(_fx, _fy, _HC.randint(4, 6), _HC.randint(2, 3), "H", ph=_HC.random() * 6)                          # a wide dome or mesa
+for _fx, _fy in [(746, -38), (758, -38), (770, -38), (748, -19), (772, -19)]: _oblob(_fx, _fy, 2, 3, "H", ph=_HC.random() * 6)   # a few formations frame the outpost
+_orect(744, -37, 778, -20, "n")                                                   # the outpost flat is kept clear
+_orect(706, -23, 709, -17, "n")                                                     # a footpath keeps the west lane open
+for _fx, _fy in [(746, -38), (758, -38), (770, -38)]: _oblob(_fx, _fy, 2, 2, "H", ph=_HC.random() * 6)
+_orect(744, -22, 778, -22, ":"); _orect(777, -22, 777, -6, ":")                 # the outpost street, and the road down to Wattle Hollow's street
+HC_BUILDINGS = [
+  {"id": "rr_inn", "name": "The Rimrock Outpost Inn", "kind": "shop", "look": "lodge", "x": 748, "y": -28, "w": 6, "h": 4, "roof": "#a8603a", "door": [751, -24], "keeper": "Abel Thornwick",
+   "lines": ["A small stone-and-timber inn at the mouth of the canyon, with a lantern on a long pole and a very good view of the tall rock.", "Abel Thornwick keeps the beds and the fire. He says hunters come in at dusk with their stories, and the stories get taller than the rock by midnight."]},
+  {"id": "rr_notice", "name": "The Hunters' Notice Hall", "kind": "hall", "look": "ropeloft", "x": 757, "y": -28, "w": 5, "h": 4, "roof": "#7a5a3a", "door": [759, -24],
+   "keeper": "Ranger Pippa Strand", "lines": ["A one-room hall with a wall of pinned notes: tracks seen, hunters lost and found, and the best shade for an afternoon.", "Pippa Strand guides the hunting parties. She says the canyon is a good teacher: the stone never lies, and the tracks only lie a little."]}]
+for _b in HC_BUILDINGS:
+    _orect(_b["x"], _b["y"], _b["x"] + _b["w"] - 1, _b["y"] + _b["h"] - 1, "%"); _orect(_b["door"][0], _b["door"][1], _b["door"][0], _b["door"][1] + 1, ":")
+buildings += HC_BUILDINGS
+HC_PLACES = [{"id": "rimrock_outpost", "name": "Rimrock Outpost", "rect": [744, -38, 779, -18]}, {"id": "hollowrock_canyon", "name": "Hollowrock Canyon", "rect": [704, -40, 779, -17], "wild": True}]
+HC_CHESTS = [{"id": "ch_hc_1", "x": 716, "y": -22}, {"id": "ch_hc_2", "x": 733, "y": -34}]
+for _c in HC_CHESTS: _orect(_c["x"] - 1, _c["y"] - 1, _c["x"] + 1, _c["y"] + 1, "n")
+HC_SPAWNS = [{"enemy": "wild_boar", "rect": [706, -38, 742, -18], "max": 3}, {"enemy": "dune_viper", "rect": [706, -38, 742, -18], "max": 3}, {"enemy": "sand_stalker", "rect": [706, -38, 742, -18], "max": 2},
+             {"enemy": "bone_vulture", "rect": [706, -38, 742, -18], "max": 3}, {"enemy": "argali_ram", "rect": [706, -38, 742, -18], "max": 2}, {"enemy": "dire_wolf", "rect": [706, -38, 742, -18], "max": 1, "hours": [19, 6]}]
+ORIO_PLACES[:0] = HC_PLACES; ORIO_SPAWNS += HC_SPAWNS
 CORAL_DIVES = [{"id": "tirtana_dive", "name": "the Tirtana dive pier", "rect": [790, 606, 791, 607], "to": [814, 600], "msg": "You slip under. The Coral Wilds open below you."}]
 CORAL_SURFACES = [{"id": "wilds_surface", "name": "Surface", "rect": [812, 598, 813, 602], "to": [789, 606], "msg": "You rise to the Tirtana pier and take a breath."}]
 CORAL_CHESTS = [{"id": "ch_wilds_1", "x": 826, "y": 572}, {"id": "ch_wilds_2", "x": 846, "y": 630}, {"id": "ch_wilds_3", "x": 830, "y": 612}, {"id": "ch_wilds_4", "x": 858, "y": 612},
@@ -2017,7 +2044,7 @@ _rng = _r.Random(2401)
 _rhrng = _r.Random(3839)                              # v0.38.2: the Red Heart picks its trees from its own RNG so no later grove moves
 def _pick(mix, rng=None): return (rng or _rng).choices(list(mix), weights=list(mix.values()))[0]
 world["places"] += CORAL_PLACES; world["gates"].append(CORAL_GATE); world["gates"].append(UNLIT_GATE); world["gates"] += ORIO_SEALS + [ORIO_LAIR_GATE]; world["lampPosts"] = ORIO_POSTS; world["dives"] = CORAL_DIVES; world["surfaces"] = CORAL_SURFACES
-world["chests"] += CORAL_CHESTS + RH_CHESTS; world["lamps"] += CORAL_LAMPS + OT_LAMPS; world["spawns"] += CORAL_SPAWNS + SH_SPAWNS + LM_SPAWNS + ORIO_SPAWNS
+world["chests"] += CORAL_CHESTS + RH_CHESTS + HC_CHESTS; world["lamps"] += CORAL_LAMPS + OT_LAMPS; world["spawns"] += CORAL_SPAWNS + SH_SPAWNS + LM_SPAWNS + ORIO_SPAWNS
 _pl = {p["id"]: p["rect"] for p in world["places"]}
 NN = len(north)
 def _cell(x, y): return north[y + NN][x] if y < 0 else g[y][x]

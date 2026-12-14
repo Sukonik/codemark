@@ -6800,6 +6800,12 @@
    },
    "ember_rock": {
     "mult": 2
+   },
+   "hollowrock_canyon": {
+    "mult": 2
+   },
+   "rimrock_outpost": {
+    "mult": 0.5
    }
   }
  }

@@ -9286,6 +9286,51 @@
         "kingdom": "Oriomark (Kingdom 7)",
         "design_status": "draft",
         "proposed": true
+      },
+      {
+        "name": "Cormac Bellweather",
+        "where": "Rimrock Outpost",
+        "who": "Land agent for Rimrock Outpost, age 49.",
+        "unique": "Lives and works at Rimrock Outpost, Hollowrock Canyon.",
+        "design": {
+          "appearance": "Swept hair, coat, scroll.",
+          "signature": "scroll",
+          "hook": "Hollowrock Canyon."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Pippa Strand",
+        "where": "Rimrock Outpost",
+        "who": "Ranger and hunting guide, age 34.",
+        "unique": "Lives and works at Rimrock Outpost, Hollowrock Canyon.",
+        "design": {
+          "appearance": "Ponytail hair, leather, bow.",
+          "signature": "bow",
+          "hook": "Hollowrock Canyon."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Abel Thornwick",
+        "where": "Rimrock Outpost",
+        "who": "Innkeeper at Rimrock Outpost, age 58.",
+        "unique": "Lives and works at Rimrock Outpost, Hollowrock Canyon.",
+        "design": {
+          "appearance": "Buzz hair, apron, ladle.",
+          "signature": "ladle",
+          "hook": "Hollowrock Canyon."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
       }
     ]
   },
