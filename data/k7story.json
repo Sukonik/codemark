@@ -441,5 +441,78 @@
     "Jon left the lair, they say. Hard to know who to feel for. I hope he finds a quiet place."
    ]
   }
+ },
+ "golden": {
+  "_note": "DRAFT. Golden Society members react once to how the lair ended. Politics shape lines only, never recruitment, Kinship or Romance.",
+  "stance": {
+   "kira_kingswell": "fan",
+   "klea_kingswell": "fan",
+   "kora_kingswell": "fan",
+   "vera_highgarden": "jon",
+   "stella_highgarden": "jon",
+   "jenna_larkwood": "jon",
+   "bella_kingsley": "ban"
+  },
+  "lines": {
+   "fan": {
+    "alexWon": "Alex held his ground. I am not shocked. Whether the ban on our kind stays is another matter, and I will watch how he handles it.",
+    "jonWon": "Jon took the day, I hear. I will be polite about it. I would still like to know what Alex thinks of us now.",
+    "treaty": "A treaty. Fair enough. If the commercial freedoms are real, I may finally see Kingdom 7 for myself.",
+    "reconcile": "They made peace between themselves. I always thought Alex was more tired than cruel.",
+    "follower": "Alex travels with you now? Then he is among friends, and I am happy for him. Tell him a Kingswell sends her regards.",
+    "banished": "Banished. I am disappointed, and I will say so to anyone who asks. Still, my door is open to you, and to him if he calls.",
+    "sentenced": "Alex has a house in Kingdom 5 now? Close enough for a letter, far enough for peace. I will write to him."
+   },
+   "jon": {
+    "alexWon": "Alex won, so the ban stands unless someone talks him around. I am not giving up on that.",
+    "jonWon": "Jon won! If the restrictions lift, I will be among the first to cross. Thank you for standing where you stood.",
+    "treaty": "Commercial freedoms inside a treaty. That is more than I hoped for, and I will take it.",
+    "reconcile": "Jon and Alex talking again is good news. Maybe the road stays lit now.",
+    "follower": "I am a little surprised, and a little pleased. People can change, and so can the road.",
+    "banished": "It is sad how it ended for Alex. I never wished him gone, only reasonable.",
+    "sentenced": "A gentler sentence in Kingdom 5. That sounds like you, kind and a bit stubborn."
+   },
+   "ban": {
+    "alexWon": "The ban stays, then. I said it was wrong before and I say it now. Business should not need a king's blessing.",
+    "jonWon": "The ban is up for review. Good. Let the music cross the border.",
+    "treaty": "Finally, something in writing. I will hold everyone to it, myself included.",
+    "reconcile": "They shook on it, I hear. I will believe it when the songs can travel there.",
+    "follower": "You brought Alex along? Well. Let him hear the whole show then.",
+    "banished": "A pity for him, but the ban dies with his lair. I will play louder for it.",
+    "sentenced": "Alex in Kingdom 5, living quietly. I can work with a quiet neighbor."
+   },
+   "neutral": {
+    "alexWon": "I heard about the lair. Alex won, and the road stays his to keep. I keep my business out of other people's quarrels.",
+    "jonWon": "They say Jon came out ahead. I will wait and see what changes for us.",
+    "treaty": "A treaty is good for trade. I will drink to that.",
+    "reconcile": "Two old friends made up. That is the best news I have had all season.",
+    "follower": "Alex is a traveling companion now. What a turn of events.",
+    "banished": "They say Alex is banished. I hope he finds somewhere to be useful.",
+    "sentenced": "Alex has a small home in Kingdom 5 now, I hear. I wish him well there."
+   }
+  },
+  "kingswellSentenced": {
+   "kira_kingswell": "Alex at Tidegate Haven. I will send him a gift basket and a very polite letter, and he will pretend to hate both.",
+   "klea_kingswell": "Kingdom 5 will do him good. Sea air, early walks. I will send a training plan he will ignore.",
+   "kora_kingswell": "I am sending him a tea from the Emerald Sanctuary. It is calming, and he is not."
+  },
+  "members": [
+   "gia_rosavelle",
+   "bella_kingsley",
+   "jenna_larkwood",
+   "rena_hartwell",
+   "cora_kestrel",
+   "mya_thalia_storm",
+   "vera_highgarden",
+   "stella_highgarden",
+   "gina_castellan",
+   "priya_chandara",
+   "kira_kingswell",
+   "klea_kingswell",
+   "kora_kingswell",
+   "madi_bellrose",
+   "gala_goldshield",
+   "dara_lyravale"
+  ]
  }
 }

@@ -57,3 +57,6 @@ Outcomes: Alex wins, ban stays unless negotiated. Jon wins, restrictions may lif
 4. Kingdom 3 (Gia, Kira, Klea, Kora), then Kingdom 4 (Gina, Gala, combat), Kingdom 5 (Priya), Kingdom 6 (Bella, Mya, Dara).
 5. MarkBook profiles, crests, Kinship and Romance lines, Kingdom 7 reactions.
 6. Golden Voices tie into the music update (their themes), see the next release.
+
+## Built: Kingdom 7 reactions (v0.38.13, DRAFT)
+All 16 members say one line, once, about how the lair ended (Alex won, Jon won, treaty, reconciliation, Alex as follower, banished, sentenced). Stances: Kira, Klea and Kora admire Alex; Vera, Stella and Jenna are friendly with Jon; Bella opposes the ban; the rest are neutral. The Kingswells get unique lines when Alex lives at Tidegate Haven. Politics shape lines only. Data `k7story.golden`; code `k7Golden` in `js/k7story.js`. Still to come: estate buildings and interiors, MarkBook profiles, Kinship and Romance extras.
