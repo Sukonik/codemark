@@ -65,6 +65,7 @@ function defaults() {
     owns: {},
     biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null, used: 0 } },
     k7story: { stage: 'start', heard: {} },   // v0.38.6: the meeting in Alex's Lair ('start', 'refused', 'join', 'help', 'sovereign')
+    rings: { daily: 0, weekly: 0, weeklyA: 0, envoy: null, standing: {}, elemental: { on: false, kind: 'fire' } },   // v0.38.21: signature rings (data/ringperks.json)
     household: { where: {} },   // v0.38.16 Living Estates: which followers live inside ('in') or outside ('out') the homes they wait at
     estates: { owned: {}, inherit: {}, warmed: {} },   // v0.37.4: Golden Society estates, {since, lifetime, customers, ledger[], today, banner, visits}
     books: { days: [] },   // v0.20.1: daily profit books, last 14 days
@@ -978,7 +979,7 @@ export function activeBuffs() {
 }
 export function buffTotal(kind) { let t = 0; for (const b of activeBuffs()) if (b.kind === kind) t += b.v; return t; }
 export const stunChance = () => { const b = activeBuffs().find(x => x.kind === 'stun'); return b ? (b.chance ?? BK('stun').chance ?? 20) / 100 : 0; };
-export const luckBonus = () => buffTotal('luck') / 100;
+export const luckBonus = () => buffTotal('luck') / 100 + perkVal('fortune', 'luck', 0);
 export const damageTakenFactor = () => (1 - armorDefense() / 100) * (1 - (buffTotal('resist') + buffTotal('oathWard')) / 100);
 
 // ----- gear (armor and jewelry) -----
@@ -1156,7 +1157,7 @@ export function claimLoot(l) {
   if (l.kind === 'weapon') { const r = giveWeapon(l.id); return { ...l, ...r, label: r.dup ? `${weaponDef(l.id).name} again: +${r.gold} gold` : `Found: ${weaponDef(l.id).name}` }; }
   if (l.kind === 'gear') { const r = giveGear(l.id); return { ...l, ...r, label: r.dup ? `${gearDef(l.id).name} again: +${r.gold} gold` : `Found: ${gearDef(l.id).name}` }; }
   if (l.kind === 'item') { give(l.id, l.n); return { ...l, label: `+${l.n} ${item(l.id).name}` }; }
-  S.gold += l.n; emit('gold'); return { ...l, label: `+${l.n} gold` };
+  const gn = l.n * coinMult(); S.gold += gn; emit('gold'); return { ...l, n: gn, label: `+${gn} gold${gn > l.n ? ' (ring)' : ''}` };
 }
 export function chestLoot(rnd = Math.random) {
   const c = D.chests || { superOneIn: 20, table: [] };
@@ -1185,7 +1186,7 @@ export function rollKillDrop(enemyId, rnd = Math.random) {
   const one = rollKillDropOnce(enemyId, rnd), extra = lootRoll();   // v0.25.4.1: Fortunebough gives a 20% chance of one more roll
   return one || (extra && rnd() < extra ? rollKillDropOnce(enemyId, rnd) : null);
 }
-export const lootRoll = () => equippedWeapon().lootRoll || 0;
+export const lootRoll = () => (equippedWeapon().lootRoll || 0) + perkVal('regen_drops', 'drops', 0) + perkVal('fortune', 'drops', 0);
 function rollKillDropOnce(enemyId, rnd) {
   const d = enemyDef(enemyId)?.drops; if (!d) return null;
   S.dropPity = (S.dropPity || 0) + 1;
@@ -1989,7 +1990,7 @@ function investIncome() {
 function dawn() {
   if (marketOn()) logEvent(`Market Day on ${MK().place || 'the plaza'}: ${Math.round((MK().buy || 0) * 100)}% off at the stalls and ${Math.round((MK().sell || 0) * 100)}% more when you sell`);
   followerDawn();
-  estateDawn();
+  estateDawn(); ringDawn();
   stallIncome();
   lodgeGives(); upgradeDawn();
   smithDawn();
@@ -2255,6 +2256,39 @@ export function residentSlot(id) {                          // where a resident 
 export const interiors = () => D.interiors?.homes || [];   // v0.38.15: estate interiors, blocks at the bottom of the map
 export const homeAt = (tx, ty) => { for (const h of interiors()) { const [ox, oy] = h.origin; if (tx >= ox && tx < ox + h.size[0] && ty >= oy && ty < oy + h.size[1]) return h; } return null; };
 export const inHome = () => !!S && !!homeAt(Math.floor(S.pos.x / 32), Math.floor(S.pos.y / 32));
+// ---------- Signature rings (v0.38.21): each Golden Society romance quest ends in a ring with +21 health and a perk of its own (data/ringperks.json) ----------
+export const RP = () => D.ringperks || {};
+export const ringPerkIds = () => wornIds().map(id => gearDef(id)?.perk).filter(Boolean);
+export const hasPerk = p => !!S && ringPerkIds().includes(p);
+export const perkVal = (p, k, d = 0) => hasPerk(p) ? (RP()[p]?.[k] ?? d) : d;
+export const manaCost = sp => Math.max(1, Math.ceil(sp.mana * (hasPerk('mp_half') ? RP().mp_half.mult : 1)));
+export const coinMult = () => hasPerk('coin3') ? RP().coin3.mult : 1;
+export const ringsOwned = () => (D.gear?.gear || []).filter(g => g.perk && S.gearOwned.includes(g.id));
+export const KINGDOMS = [[1, 'Aldermark'], [2, 'Lyceria'], [3, 'Voltgard'], [4, 'Yuhold'], [5, 'Tirtana'], [6, 'Merienda Green and Kawayan'], [7, 'Oriomark']];
+export function elementalSet(on, kind) { const E = S.rings.elemental; if (on !== undefined) E.on = !!on; if (kind && ['fire', 'electric', 'ice'].includes(kind)) E.kind = kind; autosave(); return E; }
+export function envoyWhy(k) {
+  const g = (D.gear?.gear || []).find(x => x.perk === 'envoy' && S.gearOwned.includes(x.id)); if (!g) return 'You do not have that ring.';
+  if (S.rings.envoy) return `${npcInfo(S.rings.envoy.who)?.name || 'She'} is already away. She returns on day ${S.rings.envoy.back}.`;
+  if (!isActive(g.member)) return `${npcInfo(g.member)?.name || 'She'} has to be traveling with you.`;
+  if (!KINGDOMS.some(([n]) => n === k)) return 'Pick a kingdom.'; return '';
+}
+export function envoySend(k) {
+  const why = envoyWhy(k); if (why) return { ok: false, msg: why };
+  const g = (D.gear?.gear || []).find(x => x.perk === 'envoy'), n = npcInfo(g.member);
+  S.followers.party = S.followers.party.filter(x => x !== g.member); delete S.followers.waiting[g.member]; S.flags['away_' + g.member] = true;
+  S.rings.envoy = { who: g.member, kingdom: k, back: S.time.day + RP().envoy.days };
+  logEvent(`${n.name} left for ${KINGDOMS.find(x => x[0] === k)[1]} to speak for you`); emit('followers'); autosave();
+  return { ok: true, msg: `${n.name} sets out for ${KINGDOMS.find(x => x[0] === k)[1]}. She is back in ${RP().envoy.days} days.` };
+}
+const pickOne = list => list[Math.floor(Math.random() * list.length)];
+function ringDawn() {                                           // daily and weekly gifts, and the envoy coming home
+  if (!S.rings) return;
+  const R = S.rings, day = S.time.day, P = RP();
+  if (R.envoy && day >= R.envoy.back) { const e = R.envoy; R.standing[e.kingdom] = (R.standing[e.kingdom] || 0) + P.envoy.standing; delete S.flags['away_' + e.who]; R.envoy = null; logEvent(`${npcInfo(e.who).name} came home. Your standing in ${KINGDOMS.find(x => x[0] === e.kingdom)[1]} rose by ${P.envoy.standing}`); emit('followers'); }
+  if (hasPerk('daily_clothes') && R.daily !== day) { R.daily = day; const pool = (D.gear?.gear || []).filter(g => g.fashion && !S.gearOwned.includes(g.id)), g = pool.length ? pickOne(pool) : pickOne((D.gear?.gear || []).filter(x => x.fashion)); if (g) { const r = giveGear(g.id); logEvent(r.dup ? `Stella's ring found nothing new to wear: +${r.gold} gold` : `Stella's ring left you a new outfit: ${g.name}`); } }
+  if (hasPerk('weekly_weapon') && day - R.weekly >= P.weekly_weapon.days) { R.weekly = day; const w = pickOne([...weaponsOfTier('epic'), ...weaponsOfTier('super')]); if (w) { const r = giveWeapon(w.id, 'ring'); logEvent(r.dup ? `Cora's ring found a weapon you already own: +${r.gold} gold` : `Cora's ring brought you the ${w.name}`); } }
+  if (hasPerk('weekly_armor') && day - R.weeklyA >= P.weekly_armor.days) { R.weeklyA = day; const a = pickOne((D.gear?.gear || []).filter(g => g.slot === 'armor' && g.defense && !g.unique)); if (a) { const r = giveGear(a.id); logEvent(r.dup ? `Gala's ring found armor you already own: +${r.gold} gold` : `Gala's ring brought you ${a.name}`); } }
+}
 export const homeFor = (estate, plot) => interiors().find(h => (estate && h.estate === estate) || (plot && h.plot === plot)) || null;
 export const inDungeon = () => !!S && !!dungeonAtTile(Math.floor(S.pos.x / 32), Math.floor(S.pos.y / 32));
 export function bossReady(id) {                  // can the fight start (never beaten, or it has returned)?
@@ -3525,7 +3559,8 @@ function estateDawn() {
   let sum = 0, n = 0;
   for (const [id, e] of Object.entries(S.estates.owned)) {
     const d = estateDef(id); if (!d) continue;
-    const gold = rnd(d.gold[0], d.gold[1]), customers = rnd(Math.max(3, Math.round(gold / 6)), Math.max(6, Math.round(gold / 3)));
+    let gold = rnd(d.gold[0], d.gold[1]), customers = rnd(Math.max(3, Math.round(gold / 6)), Math.max(6, Math.round(gold / 3)));
+    const gold0 = gold, mult = perkVal('estate2', 'mult', 1); gold = Math.round(gold0 * mult);   // v0.38.21: Kira's ring doubles every estate
     S.gold += gold; S.stats.earned += gold; e.lifetime += gold; e.customers += customers;
     e.today = { day: S.time.day, gold, customers };
     e.ledger.push({ day: S.time.day, gold, customers }); if (e.ledger.length > (ED().ledgerDays || 14)) e.ledger.splice(0, e.ledger.length - (ED().ledgerDays || 14));

@@ -4672,6 +4672,37 @@
       "The estate feels brighter when you are on the guest list."
      ]
     }
+   },
+   "quest": {
+    "id": "romance_gs_gia_rosavelle",
+    "title": "The Emerald She Never Sold",
+    "cache": "cache_gs_gia_rosavelle",
+    "item": "gsq_gia_rosavelle",
+    "itemName": "The first emerald",
+    "accept": "My first sale was a cut emerald to a stranger. He paid, then returned it the next day. 'Keep it,' he said. 'It likes you.' I buried it under a fountain. I think it is time to dig it up.",
+    "clue": "Dig under the dry fountain in the old square of Voltgard.",
+    "found": "Wrapped in blue silk: an uncut emerald with a note in a stranger's hand: it likes you.",
+    "reward": {
+     "gold": 250,
+     "gear": "ring_gs_gia_rosavelle"
+    },
+    "cutscene": {
+     "title": "Rosegold Signet",
+     "lines": [
+      [
+       "Gia",
+       "He was right. It did like me. It brought me a whole career."
+      ],
+      [
+       "Gia",
+       "A jeweller learns two things. Gold is patient, and people are not."
+      ],
+      [
+       "Gia",
+       "Wear this. Every coin you find will think it has been found by someone who deserves it."
+      ]
+     ]
+    }
    }
   },
   {
@@ -4723,6 +4754,37 @@
      ],
      "romance": [
       "The estate feels brighter when you are on the guest list."
+     ]
+    }
+   },
+   "quest": {
+    "id": "romance_gs_bella_kingsley",
+    "title": "The First Note",
+    "cache": "cache_gs_bella_kingsley",
+    "item": "gsq_bella_kingsley",
+    "itemName": "Bella's first song sheet",
+    "accept": "The first song I ever wrote was one note held for far too long. I left the sheet at an old bandstand before I knew it mattered. I want to hear that note again.",
+    "clue": "Search the abandoned bandstand near Merienda Green.",
+    "found": "Behind a loose board: one sheet, one note, an enormous fermata and a coffee ring.",
+    "reward": {
+     "gold": 250,
+     "gear": "ring_gs_bella_kingsley"
+    },
+    "cutscene": {
+     "title": "Crown-Note Ring",
+     "lines": [
+      [
+       "Bella",
+       "One note. It was the loudest thing I ever wrote."
+      ],
+      [
+       "Bella",
+       "Everybody says the crown is the hard part. It is not. Holding a note while a crowd waits is the hard part."
+      ],
+      [
+       "Bella",
+       "I made you a ring out of that sheet's last good silver. Sing it when you need a room to go quiet."
+      ]
      ]
     }
    }
@@ -4778,6 +4840,37 @@
       "The estate feels brighter when you are on the guest list."
      ]
     }
+   },
+   "quest": {
+    "id": "romance_gs_jenna_larkwood",
+    "title": "The Missing Spotlight Lens",
+    "cache": "cache_gs_jenna_larkwood",
+    "item": "gsq_jenna_larkwood",
+    "itemName": "The stage lens",
+    "accept": "The first lens I ever used for stage light is lost. It was glass from a broken bottle, polished by hand. I left it on an old stage in the woods after our last audience, which was a squirrel. I miss that squirrel.",
+    "clue": "Search the old woodland stage near Lyceria.",
+    "found": "On the boards of the old stage: a round of green glass, and a very small acorn arranged like a ticket.",
+    "reward": {
+     "gold": 250,
+     "gear": "ring_gs_jenna_larkwood"
+    },
+    "cutscene": {
+     "title": "Larkwood Stagelight",
+     "lines": [
+      [
+       "Jenna",
+       "The squirrel left a ticket stub. That is the sweetest review I ever got."
+      ],
+      [
+       "Jenna",
+       "Every performance is the same. Someone stands in light, and someone else decides to watch."
+      ],
+      [
+       "Jenna",
+       "Take the Larkwood Stagelight. Wherever you walk, the light will find you first."
+      ]
+     ]
+    }
    }
   },
   {
@@ -4829,6 +4922,37 @@
      ],
      "romance": [
       "The estate feels brighter when you are on the guest list."
+     ]
+    }
+   },
+   "quest": {
+    "id": "romance_gs_rena_hartwell",
+    "title": "The Pot That Started It",
+    "cache": "cache_gs_rena_hartwell",
+    "item": "gsq_rena_hartwell",
+    "itemName": "Granny Hartwell's soup pot",
+    "accept": "Everything I serve started in one iron pot. My gran's. The spring flood took it from the washhouse years ago and I never stopped looking. Would you look with me?",
+    "clue": "Search the old washhouse by the river, behind Lyceria's inns.",
+    "found": "Under the silt: a dented iron pot, still with a ladle fused to the bottom.",
+    "reward": {
+     "gold": 250,
+     "gear": "ring_gs_rena_hartwell"
+    },
+    "cutscene": {
+     "title": "Hearthstone Ring",
+     "lines": [
+      [
+       "Rena",
+       "Look at that. Fifty years of soup in a single dent."
+      ],
+      [
+       "Rena",
+       "I always said the inn was hospitality. It was never hospitality. It was her, in the pot, feeding strangers."
+      ],
+      [
+       "Rena",
+       "Take this ring. It will keep you warm when I cannot. And it still tastes like her soup, if you hold it close."
+      ]
      ]
     }
    }
@@ -4884,6 +5008,37 @@
       "The estate feels brighter when you are on the guest list."
      ]
     }
+   },
+   "quest": {
+    "id": "romance_gs_cora_kestrel",
+    "title": "The Third Shelf",
+    "cache": "cache_gs_cora_kestrel",
+    "item": "gsq_cora_kestrel",
+    "itemName": "The thing that bit",
+    "accept": "Remember I told you not to touch the third shelf? Well, something got out. It is in a burrow on the hillside by now. I would like it back before it bites someone important.",
+    "clue": "Search the burrow on the hillside outside Kingsreach.",
+    "found": "Curled in the dirt: a small brass automaton, snoring. It does not bite when it sleeps.",
+    "reward": {
+     "gold": 250,
+     "gear": "ring_gs_cora_kestrel"
+    },
+    "cutscene": {
+     "title": "Curator's Ring",
+     "lines": [
+      [
+       "Cora",
+       "Of course. It is a clockwork hedgehog. It only bites when I forget to wind it."
+      ],
+      [
+       "Cora",
+       "Everything I collect is a story waiting for someone to ask. You asked."
+      ],
+      [
+       "Cora",
+       "I will keep an eye out for weapons that deserve a story. This ring will bring you a new one every week."
+      ]
+     ]
+    }
    }
   },
   {
@@ -4935,6 +5090,37 @@
      ],
      "romance": [
       "The estate feels brighter when you are on the guest list."
+     ]
+    }
+   },
+   "quest": {
+    "id": "romance_gs_mya_thalia_storm",
+    "title": "The Storm Drum",
+    "cache": "cache_gs_mya_thalia_storm",
+    "item": "gsq_mya_thalia_storm",
+    "itemName": "The storm drumskin",
+    "accept": "I made my first drum from a storm-soaked goat hide. It split in the first minute, which is the only reason I learned to hit harder. I left the skin at the hilltop stone. Come and fetch it with me.",
+    "clue": "Search the standing stone on the hilltop above Merienda Green.",
+    "found": "Hung over the stone: a split drumskin, painted with lightning in three colours.",
+    "reward": {
+     "gold": 250,
+     "gear": "ring_gs_mya_thalia_storm"
+    },
+    "cutscene": {
+     "title": "Stormheart Band",
+     "lines": [
+      [
+       "Mya",
+       "Split in a minute. I was so proud."
+      ],
+      [
+       "Mya",
+       "Nobody sits down in my hall. That is the rule, and it started here."
+      ],
+      [
+       "Mya",
+       "Take the Stormheart Band. It beats a little in your chest. It will keep you standing."
+      ]
      ]
     }
    }
@@ -4990,6 +5176,37 @@
       "The estate feels brighter when you are on the guest list."
      ]
     }
+   },
+   "quest": {
+    "id": "romance_gs_vera_highgarden",
+    "title": "The Moonthread Spool",
+    "cache": "cache_gs_vera_highgarden",
+    "item": "gsq_vera_highgarden",
+    "itemName": "A spool of moonthread",
+    "accept": "I sewed my first spell into a hem. The thread was moonlight, and I lost the spool at a lily pond. I have been a little less magical ever since. Will you find it?",
+    "clue": "Search the lily pond edge where the reeds lean, in Lyceria's gardens.",
+    "found": "Among the reeds: a spool wound with thread that glows if you do not look at it directly.",
+    "reward": {
+     "gold": 250,
+     "gear": "ring_gs_vera_highgarden"
+    },
+    "cutscene": {
+     "title": "Moonflower Band",
+     "lines": [
+      [
+       "Vera",
+       "There it is. It still hums. Please do not ask me what the hum means."
+      ],
+      [
+       "Vera",
+       "Magic is thrifty if you let it be. The first stitch costs everything and the second costs half."
+      ],
+      [
+       "Vera",
+       "This ring is the second stitch. Cast freely. I will always have more thread."
+      ]
+     ]
+    }
    }
   },
   {
@@ -5041,6 +5258,37 @@
      ],
      "romance": [
       "The estate feels brighter when you are on the guest list."
+     ]
+    }
+   },
+   "quest": {
+    "id": "romance_gs_stella_highgarden",
+    "title": "The Starflower Pin",
+    "cache": "cache_gs_stella_highgarden",
+    "item": "gsq_stella_highgarden",
+    "itemName": "Stella's first pin",
+    "accept": "My very first accessory was a pin shaped like a starflower. I lost it at a festival, in the crowd, and I cried all the way home. I think it ended up at the old wishing well. Please?",
+    "clue": "Search the old wishing well in Lyceria's market lane.",
+    "found": "Wedged between two stones: a tiny silver pin, bent a little, still shining.",
+    "reward": {
+     "gold": 250,
+     "gear": "ring_gs_stella_highgarden"
+    },
+    "cutscene": {
+     "title": "Starflower Ring",
+     "lines": [
+      [
+       "Stella",
+       "Bent. It was always bent. That is why I loved it."
+      ],
+      [
+       "Stella",
+       "Vera says I accessorize because I cannot sing. Vera is wrong. Accessories are how I sing."
+      ],
+      [
+       "Stella",
+       "Wear this ring. A new piece of clothing will find you each morning. Do not ask where from. Stars have their ways."
+      ]
      ]
     }
    }
@@ -5099,7 +5347,38 @@
    },
    "weapon": "dagger",
    "hit": 3,
-   "everyMs": 1300
+   "everyMs": 1300,
+   "quest": {
+    "id": "romance_gs_gina_castellan",
+    "title": "Gerald's Brother",
+    "cache": "cache_gs_gina_castellan",
+    "item": "gsq_gina_castellan",
+    "itemName": "The dented gauntlet",
+    "accept": "I trained against a dummy named Gerald. Before Gerald there was a gauntlet, an old one, from my first sparring partner. We buried it in the arena pit after the last match. I would like to dig it up.",
+    "clue": "Dig in the sand pit beside the arena in Yuhold.",
+    "found": "Under two feet of sand: a heavy gauntlet, a note in the palm: 'Hit me again.'",
+    "reward": {
+     "gold": 250,
+     "gear": "ring_gs_gina_castellan"
+    },
+    "cutscene": {
+     "title": "Ironheart Band",
+     "lines": [
+      [
+       "Gina",
+       "Hit me again. That was the whole philosophy."
+      ],
+      [
+       "Gina",
+       "You do not need to win every fight. You need the other person to know they were in one."
+      ],
+      [
+       "Gina",
+       "Take the Ironheart Band. Weak things will leave you alone. If they do not, hit them."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "priya_chandara",
@@ -5150,6 +5429,37 @@
      ],
      "romance": [
       "The estate feels brighter when you are on the guest list."
+     ]
+    }
+   },
+   "quest": {
+    "id": "romance_gs_priya_chandara",
+    "title": "The Silk Road Letter",
+    "cache": "cache_gs_priya_chandara",
+    "item": "gsq_priya_chandara",
+    "itemName": "The mentor's letter",
+    "accept": "My mentor wrote to me from three kingdoms away. The caravan carrying her last letter never arrived. The trunk is somewhere on the road. I need to know what she said.",
+    "clue": "Search the lost caravan trunk on the road beside Tirtana.",
+    "found": "Inside a silk-lined trunk: a letter with a perfume that smells like rain on warm stone.",
+    "reward": {
+     "gold": 250,
+     "gear": "ring_gs_priya_chandara"
+    },
+    "cutscene": {
+     "title": "Envoy Ring of Chandara",
+     "lines": [
+      [
+       "Priya",
+       "She says: trade is diplomacy with better snacks."
+      ],
+      [
+       "Priya",
+       "She also says: send someone you trust to listen, and be ready to hear what they bring back."
+      ],
+      [
+       "Priya",
+       "I am that someone for you now. Take this ring. Send me where you need to be heard, and I will return in two days."
+      ]
      ]
     }
    }
@@ -5205,6 +5515,37 @@
       "The estate feels brighter when you are on the guest list."
      ]
     }
+   },
+   "quest": {
+    "id": "romance_gs_kira_kingswell",
+    "title": "The Ledger of Ledgers",
+    "cache": "cache_gs_kira_kingswell",
+    "item": "gsq_kira_kingswell",
+    "itemName": "Kira's first ledger",
+    "accept": "I do not tell people this, but my first fortune started in a secondhand ledger. I hid it under a bridge so my sisters would stop teasing me about it. I want it back. Come with me?",
+    "clue": "Search under the old stone bridge outside Voltgard.",
+    "found": "Wrapped in oilcloth: a ledger with one entry, in a child's hand: 'Profit, one button.'",
+    "reward": {
+     "gold": 250,
+     "gear": "ring_gs_kira_kingswell"
+    },
+    "cutscene": {
+     "title": "Kingswell Seal",
+     "lines": [
+      [
+       "Kira",
+       "One button. I sold one button and I knew."
+      ],
+      [
+       "Kira",
+       "Ambition is not about wanting more. It is wanting the next honest entry."
+      ],
+      [
+       "Kira",
+       "Take the seal. Every estate you hold will keep the books the way I do: generously, and with no mercy for waste."
+      ]
+     ]
+    }
    }
   },
   {
@@ -5256,6 +5597,37 @@
      ],
      "romance": [
       "The estate feels brighter when you are on the guest list."
+     ]
+    }
+   },
+   "quest": {
+    "id": "romance_gs_klea_kingswell",
+    "title": "The Gong Mallet",
+    "cache": "cache_gs_klea_kingswell",
+    "item": "gsq_klea_kingswell",
+    "itemName": "The gong mallet",
+    "accept": "I trained for my first mountain run with a gong mallet in my belt. I do not remember why. I dropped it on the overlook and did not go back. Come and run with me?",
+    "clue": "Search the mountain overlook above Voltgard.",
+    "found": "Lodged in a crack: a heavy mallet with a head wrapped in red felt.",
+    "reward": {
+     "gold": 250,
+     "gear": "ring_gs_klea_kingswell"
+    },
+    "cutscene": {
+     "title": "Golden Strength Band",
+     "lines": [
+      [
+       "Klea",
+       "There. I wrote my first training plan on this thing. In chalk."
+      ],
+      [
+       "Klea",
+       "Speed is not about the legs. It is about not stopping to be afraid."
+      ],
+      [
+       "Klea",
+       "This ring will help. It will run with you whenever you start, and it hates a lazy walk."
+      ]
      ]
     }
    }
@@ -5311,6 +5683,37 @@
       "The estate feels brighter when you are on the guest list."
      ]
     }
+   },
+   "quest": {
+    "id": "romance_gs_kora_kingswell",
+    "title": "The Seed Jar",
+    "cache": "cache_gs_kora_kingswell",
+    "item": "gsq_kora_kingswell",
+    "itemName": "Mother's seed jar",
+    "accept": "My mother kept herb seeds in a jar by the window. When I left home I buried it by a hot spring, thinking I would come back. I never did. Come with me and we will see if anything grew.",
+    "clue": "Search the garden by the hot spring in Voltgard.",
+    "found": "In the warm soil: a clay jar, and around it a ring of herbs that should not grow this far north.",
+    "reward": {
+     "gold": 250,
+     "gear": "ring_gs_kora_kingswell"
+    },
+    "cutscene": {
+     "title": "Emerald Signet of Embers",
+     "lines": [
+      [
+       "Kora",
+       "Thyme. Rosemary. Sage. All of it, still here, still angry about the cold."
+      ],
+      [
+       "Kora",
+       "Things survive if you bury them with love and forget them with hope."
+      ],
+      [
+       "Kora",
+       "This ring keeps a little spirit of the spring. Choose fire, lightning or ice. It will follow you like a good dog."
+      ]
+     ]
+    }
    }
   },
   {
@@ -5362,6 +5765,37 @@
      ],
      "romance": [
       "The estate feels brighter when you are on the guest list."
+     ]
+    }
+   },
+   "quest": {
+    "id": "romance_gs_madi_bellrose",
+    "title": "The Rose-Garden Songbook",
+    "cache": "cache_gs_madi_bellrose",
+    "item": "gsq_madi_bellrose",
+    "itemName": "The rose-garden songbook",
+    "accept": "I keep a songbook behind the rose wall. Every song I never finished is in it. I think I want to finish one. Will you help me find it before the roses take it back?",
+    "clue": "Search behind the rose wall in Kingsreach.",
+    "found": "Behind the thorns: a small book, swollen from rain, every page with a rose pressed between.",
+    "reward": {
+     "gold": 250,
+     "gear": "ring_gs_madi_bellrose"
+    },
+    "cutscene": {
+     "title": "Bellrose Charm",
+     "lines": [
+      [
+       "Madi",
+       "Look at all those unfinished songs. I never wanted to finish them. I wanted to keep them like roses."
+      ],
+      [
+       "Madi",
+       "The best things you save are the ones that are not yet done."
+      ],
+      [
+       "Madi",
+       "Take the charm. Luck leans toward people who have unfinished songs."
+      ]
      ]
     }
    }
@@ -5420,7 +5854,38 @@
    },
    "weapon": "sword",
    "hit": 3,
-   "everyMs": 1300
+   "everyMs": 1300,
+   "quest": {
+    "id": "romance_gs_gala_goldshield",
+    "title": "The Dented Shield",
+    "cache": "cache_gs_gala_goldshield",
+    "item": "gsq_gala_goldshield",
+    "itemName": "Gala's first shield",
+    "accept": "My first shield had a dent. I can tell you the day, the horse, the opponent. I left it on the old tourney field when I outgrew it. I would like it home, if you would help me look.",
+    "clue": "Search the old tourney field beyond Yuhold's north gate.",
+    "found": "Half buried in the dirt: a small round shield with a dent the shape of a horseshoe.",
+    "reward": {
+     "gold": 250,
+     "gear": "ring_gs_gala_goldshield"
+    },
+    "cutscene": {
+     "title": "Sunshield Band",
+     "lines": [
+      [
+       "Gala",
+       "A horseshoe. Of course. It kicked me. We became friends."
+      ],
+      [
+       "Gala",
+       "A shield is not a wall. It is a conversation about where the blow lands."
+      ],
+      [
+       "Gala",
+       "Take the Sunshield Band. It will arm you each week, and it knows exactly where to stand."
+      ]
+     ]
+    }
+   }
   },
   {
    "id": "dara_lyravale",
@@ -5471,6 +5936,37 @@
      ],
      "romance": [
       "The estate feels brighter when you are on the guest list."
+     ]
+    }
+   },
+   "quest": {
+    "id": "romance_gs_dara_lyravale",
+    "title": "The Chart of Three Seas",
+    "cache": "cache_gs_dara_lyravale",
+    "item": "gsq_dara_lyravale",
+    "itemName": "Dara's travel chart",
+    "accept": "I draw a chart for every place I leave. The first chart I ever made was of three seas, and I left it in the lighthouse base before I knew the sea would take me anywhere. I would like to look at it again.",
+    "clue": "Search the base of the old lighthouse near Kawayan.",
+    "found": "Behind a loose stone: a chart on oiled paper, three seas, a tiny ship drawn in every corner.",
+    "reward": {
+     "gold": 250,
+     "gear": "ring_gs_dara_lyravale"
+    },
+    "cutscene": {
+     "title": "Azure Compass Ring",
+     "lines": [
+      [
+       "Dara",
+       "Three seas, and I drew a ship in every one. I was a very optimistic child."
+      ],
+      [
+       "Dara",
+       "The sea teaches you one thing. There is always more of what you need, if you gather it carefully."
+      ],
+      [
+       "Dara",
+       "Take the Azure Compass Ring. When you gather, you will find a little more than you expected."
+      ]
      ]
     }
    }

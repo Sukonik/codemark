@@ -1140,6 +1140,240 @@
     "hint": "The Tikbalang, on the Wrong-Way Trail"
    },
    "blurb": "A horseshoe worn on the wrong foot. You walk faster in it and somehow never get lost. DRAFT."
+  },
+  {
+   "id": "ring_gs_rena_hartwell",
+   "name": "Hearthstone Ring",
+   "slot": "ring",
+   "tier": "super",
+   "stat": {
+    "maxHp": 21
+   },
+   "color": "#d98a4a",
+   "unique": true,
+   "perk": "regen_drops",
+   "member": "rena_hartwell",
+   "blurb": "Rena's signature ring. +21 health. Warm as a kitchen at dusk. You mend twice as fast, and foes leave a little more behind. DRAFT."
+  },
+  {
+   "id": "ring_gs_bella_kingsley",
+   "name": "Crown-Note Ring",
+   "slot": "ring",
+   "tier": "super",
+   "stat": {
+    "maxHp": 21
+   },
+   "color": "#e8c870",
+   "unique": true,
+   "perk": "vocal_blast",
+   "member": "bella_kingsley",
+   "blurb": "Bella's signature ring. +21 health. A ring that sings. It teaches you the Vocal Blast, a Red Magic note that hurts and stuns. DRAFT.",
+   "spells": [
+    "red.vocalblast"
+   ]
+  },
+  {
+   "id": "ring_gs_gia_rosavelle",
+   "name": "Rosegold Signet",
+   "slot": "ring",
+   "tier": "super",
+   "stat": {
+    "maxHp": 21
+   },
+   "color": "#e8b04a",
+   "unique": true,
+   "perk": "coin3",
+   "member": "gia_rosavelle",
+   "blurb": "Gia's signature ring. +21 health. Luck follows a good jeweller. Coin you find is worth three times as much. DRAFT."
+  },
+  {
+   "id": "ring_gs_vera_highgarden",
+   "name": "Moonflower Band",
+   "slot": "ring",
+   "tier": "super",
+   "stat": {
+    "maxHp": 21
+   },
+   "color": "#b8a8ff",
+   "unique": true,
+   "perk": "mp_half",
+   "member": "vera_highgarden",
+   "blurb": "Vera's signature ring. +21 health. Thread of moonlight, woven into a ring. Your spells cost half as much mana. DRAFT."
+  },
+  {
+   "id": "ring_gs_kira_kingswell",
+   "name": "Kingswell Seal",
+   "slot": "ring",
+   "tier": "super",
+   "stat": {
+    "maxHp": 21
+   },
+   "color": "#d86a8a",
+   "unique": true,
+   "perk": "estate2",
+   "member": "kira_kingswell",
+   "blurb": "Kira's signature ring. +21 health. A signet that sets the books to shine. Every one of your estates pays double. DRAFT."
+  },
+  {
+   "id": "ring_gs_priya_chandara",
+   "name": "Envoy Ring of Chandara",
+   "slot": "ring",
+   "tier": "super",
+   "stat": {
+    "maxHp": 21
+   },
+   "color": "#c88aff",
+   "unique": true,
+   "perk": "envoy",
+   "member": "priya_chandara",
+   "blurb": "Priya's signature ring. +21 health. A ring that opens doors. You can send Priya to speak for you in any kingdom. She returns after two days. DRAFT."
+  },
+  {
+   "id": "ring_gs_cora_kestrel",
+   "name": "Curator's Ring",
+   "slot": "ring",
+   "tier": "super",
+   "stat": {
+    "maxHp": 21,
+    "damage": 6
+   },
+   "color": "#e8b06a",
+   "unique": true,
+   "perk": "weekly_weapon",
+   "member": "cora_kestrel",
+   "blurb": "Cora's signature ring. +21 health. A collector's ring. Each week it brings you a weapon of Epic rank or better, and it adds 6 strength. DRAFT."
+  },
+  {
+   "id": "ring_gs_stella_highgarden",
+   "name": "Starflower Ring",
+   "slot": "ring",
+   "tier": "super",
+   "stat": {
+    "maxHp": 21
+   },
+   "color": "#9ad0ff",
+   "unique": true,
+   "perk": "daily_clothes",
+   "member": "stella_highgarden",
+   "blurb": "Stella's signature ring. +21 health. A tiny star that stitches. Every morning a new piece of clothing finds its way to you. DRAFT."
+  },
+  {
+   "id": "ring_gs_gala_goldshield",
+   "name": "Sunshield Band",
+   "slot": "ring",
+   "tier": "super",
+   "stat": {
+    "maxHp": 21
+   },
+   "color": "#f0c860",
+   "unique": true,
+   "perk": "weekly_armor",
+   "member": "gala_goldshield",
+   "blurb": "Gala's signature ring. +21 health. A band that remembers every blow. +5 defense, and a new piece of armor reaches you each week. DRAFT.",
+   "defense": 5
+  },
+  {
+   "id": "ring_gs_gina_castellan",
+   "name": "Ironheart Band",
+   "slot": "ring",
+   "tier": "super",
+   "stat": {
+    "maxHp": 21
+   },
+   "color": "#9aa8b8",
+   "unique": true,
+   "perk": "calm",
+   "member": "gina_castellan",
+   "blurb": "Gina's signature ring. +21 health. A ring of old iron. +8 defense, and weak common monsters will not trouble you unless you strike first. DRAFT.",
+   "defense": 8
+  },
+  {
+   "id": "ring_gs_kora_kingswell",
+   "name": "Emerald Signet of Embers",
+   "slot": "ring",
+   "tier": "super",
+   "stat": {
+    "maxHp": 21
+   },
+   "color": "#5ad08a",
+   "unique": true,
+   "perk": "elemental",
+   "member": "kora_kingswell",
+   "blurb": "Kora's signature ring. +21 health. A ring that wakes a little elemental spirit. It follows you like a dog and fights for you. You can switch it on or off, and pick fire, lightning or ice. DRAFT."
+  },
+  {
+   "id": "ring_gs_klea_kingswell",
+   "name": "Golden Strength Band",
+   "slot": "ring",
+   "tier": "super",
+   "stat": {
+    "maxHp": 21,
+    "speed": 18
+   },
+   "color": "#ffd36a",
+   "unique": true,
+   "perk": "fleet",
+   "member": "klea_kingswell",
+   "blurb": "Klea's signature ring. +21 health. A band that loves a morning run. You move 18 percent faster. DRAFT."
+  },
+  {
+   "id": "ring_gs_jenna_larkwood",
+   "name": "Larkwood Stagelight",
+   "slot": "ring",
+   "tier": "super",
+   "stat": {
+    "maxHp": 21,
+    "light": 60
+   },
+   "color": "#ffe9a0",
+   "unique": true,
+   "perk": "lantern",
+   "member": "jenna_larkwood",
+   "blurb": "Jenna's signature ring. +21 health. A ring with a spotlight in it. The world lights up around you by 60 percent. DRAFT."
+  },
+  {
+   "id": "ring_gs_madi_bellrose",
+   "name": "Bellrose Charm",
+   "slot": "ring",
+   "tier": "super",
+   "stat": {
+    "maxHp": 21
+   },
+   "color": "#ff9ab8",
+   "unique": true,
+   "perk": "fortune",
+   "member": "madi_bellrose",
+   "blurb": "Madi's signature ring. +21 health. A charm of pressed roses. Luck leans your way, and foes drop a little more. DRAFT."
+  },
+  {
+   "id": "ring_gs_dara_lyravale",
+   "name": "Azure Compass Ring",
+   "slot": "ring",
+   "tier": "super",
+   "stat": {
+    "maxHp": 21
+   },
+   "color": "#7ac8ff",
+   "unique": true,
+   "perk": "gatherer",
+   "member": "dara_lyravale",
+   "blurb": "Dara's signature ring. +21 health. A ring that points at the useful thing. When you gather, you get one extra. DRAFT."
+  },
+  {
+   "id": "ring_gs_mya_thalia_storm",
+   "name": "Stormheart Band",
+   "slot": "ring",
+   "tier": "super",
+   "stat": {
+    "maxHp": 21,
+    "damage": 4
+   },
+   "color": "#8a8aa8",
+   "unique": true,
+   "perk": "stormheart",
+   "member": "mya_thalia_storm",
+   "blurb": "Mya's signature ring. +21 health. A band of storm-grey iron. +4 damage and +6 defense, and a pulse in your chest. DRAFT.",
+   "defense": 6
   }
  ],
  "slots": [

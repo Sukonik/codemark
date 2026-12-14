@@ -11093,7 +11093,8 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Golden Society character"
+   "tags": "original fantasy RPG Golden Society character",
+   "hideFlag": "away_gia_rosavelle"
   },
   {
    "id": "bella_kingsley",
@@ -11114,7 +11115,8 @@
    "likes": [
     "honey"
    ],
-   "tags": "original fantasy RPG Golden Society character"
+   "tags": "original fantasy RPG Golden Society character",
+   "hideFlag": "away_bella_kingsley"
   },
   {
    "id": "jenna_larkwood",
@@ -11135,7 +11137,8 @@
    "likes": [
     "apple_tart"
    ],
-   "tags": "original fantasy RPG Golden Society character"
+   "tags": "original fantasy RPG Golden Society character",
+   "hideFlag": "away_jenna_larkwood"
   },
   {
    "id": "rena_hartwell",
@@ -11156,7 +11159,8 @@
    "likes": [
     "wine"
    ],
-   "tags": "original fantasy RPG Golden Society character"
+   "tags": "original fantasy RPG Golden Society character",
+   "hideFlag": "away_rena_hartwell"
   },
   {
    "id": "cora_kestrel",
@@ -11177,7 +11181,8 @@
    "likes": [
     "honey_cake"
    ],
-   "tags": "original fantasy RPG Golden Society character"
+   "tags": "original fantasy RPG Golden Society character",
+   "hideFlag": "away_cora_kestrel"
   },
   {
    "id": "mya_thalia_storm",
@@ -11198,7 +11203,8 @@
    "likes": [
     "sea_salt"
    ],
-   "tags": "original fantasy RPG Golden Society character"
+   "tags": "original fantasy RPG Golden Society character",
+   "hideFlag": "away_mya_thalia_storm"
   },
   {
    "id": "vera_highgarden",
@@ -11219,7 +11225,8 @@
    "likes": [
     "honey_tea"
    ],
-   "tags": "original fantasy RPG Golden Society character"
+   "tags": "original fantasy RPG Golden Society character",
+   "hideFlag": "away_vera_highgarden"
   },
   {
    "id": "stella_highgarden",
@@ -11240,7 +11247,8 @@
    "likes": [
     "honey_cake"
    ],
-   "tags": "original fantasy RPG Golden Society character"
+   "tags": "original fantasy RPG Golden Society character",
+   "hideFlag": "away_stella_highgarden"
   },
   {
    "id": "gina_castellan",
@@ -11261,7 +11269,8 @@
    "likes": [
     "miners_stew"
    ],
-   "tags": "original fantasy RPG Golden Society character"
+   "tags": "original fantasy RPG Golden Society character",
+   "hideFlag": "away_gina_castellan"
   },
   {
    "id": "priya_chandara",
@@ -11282,7 +11291,8 @@
    "likes": [
     "rice_ball"
    ],
-   "tags": "original fantasy RPG Golden Society character"
+   "tags": "original fantasy RPG Golden Society character",
+   "hideFlag": "away_priya_chandara"
   },
   {
    "id": "kira_kingswell",
@@ -11303,7 +11313,8 @@
    "likes": [
     "cider"
    ],
-   "tags": "original fantasy RPG Golden Society character"
+   "tags": "original fantasy RPG Golden Society character",
+   "hideFlag": "away_kira_kingswell"
   },
   {
    "id": "klea_kingswell",
@@ -11324,7 +11335,8 @@
    "likes": [
     "fruit_plate"
    ],
-   "tags": "original fantasy RPG Golden Society character"
+   "tags": "original fantasy RPG Golden Society character",
+   "hideFlag": "away_klea_kingswell"
   },
   {
    "id": "kora_kingswell",
@@ -11345,7 +11357,8 @@
    "likes": [
     "matcha"
    ],
-   "tags": "original fantasy RPG Golden Society character"
+   "tags": "original fantasy RPG Golden Society character",
+   "hideFlag": "away_kora_kingswell"
   },
   {
    "id": "madi_bellrose",
@@ -11366,7 +11379,8 @@
    "likes": [
     "honey"
    ],
-   "tags": "original fantasy RPG Golden Society character"
+   "tags": "original fantasy RPG Golden Society character",
+   "hideFlag": "away_madi_bellrose"
   },
   {
    "id": "gala_goldshield",
@@ -11387,7 +11401,8 @@
    "likes": [
     "apple"
    ],
-   "tags": "original fantasy RPG Golden Society character"
+   "tags": "original fantasy RPG Golden Society character",
+   "hideFlag": "away_gala_goldshield"
   },
   {
    "id": "dara_lyravale",
@@ -11408,7 +11423,8 @@
    "likes": [
     "grilled_mackerel"
    ],
-   "tags": "original fantasy RPG Golden Society character"
+   "tags": "original fantasy RPG Golden Society character",
+   "hideFlag": "away_dara_lyravale"
   },
   {
    "id": "sal_whitlock",
