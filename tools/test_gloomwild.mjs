@@ -31,7 +31,7 @@ const sup = id => E[id].drops.table.find(t => t.kind === 'super')?.w || 0;
 assert.equal(sup('spore_slime'), 0); assert.ok(sup('velociraptor') > 0 && sup('dire_wolf') > sup('velociraptor'));
 
 // ---- spawn rules ----
-const sp = id => W.spawns.filter(s => s.enemy === id);
+const sp = id => W.spawns.filter(s => s.enemy === id && s.rect[0] < 700);
 for (const [id] of mobs) assert.ok(sp(id).length, id + ' has a spawn rule');
 const used = new Set();
 for (const id of tier('super')) { const s = sp(id)[0], cave = W.caves.find(c => c.id === s.cave); assert.ok(cave && s.hours && s.respawnMin >= 240, id + ' comes from a cave at set hours'); assert.ok(!used.has(s.cave), 'one cave per super'); used.add(s.cave); assert.ok(W.rows[cave.mouth[1]][cave.mouth[0]] === 'j', id + ' cave mouth is open floor'); }

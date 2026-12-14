@@ -1569,6 +1569,7 @@ def _oblob(cx, cy, rx, ry, ch, ph=0.0):
         for xx in range(int(cx - rx * 1.2), int(cx + rx * 1.2) + 1):
             a = _m.atan2((yy - cy) / ry, (xx - cx) / rx); k = 1 + 0.07 * _m.sin(3 * a + ph) + 0.05 * _m.sin(5 * a + 1 + ph)
             if (((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2) <= k * k and 0 <= xx < W and -NORTH_H <= yy < len(g): g[yy][xx] = ch
+_K7_OLD = {(xx, yy): north[yy + NORTH_H][xx] for yy in range(-NORTH_H, 0) for xx in range(700, 920) if north[yy + NORTH_H][xx] in ("T", "J")}   # the old tree tiles this overwrites: the tree re-skin below still burns their picks, so no other tree moves
 _orect(700, -40, 919, 251, "H")                                   # start from solid rock (this also clears the old desert strip above row 0)
 _orect(790, 214, 842, 255, "n"); _orect(794, 214, 838, 255, ".")  # the corridor: the first mile of the Unlit Road
 _oblob(810, 100, 105, 128, "n", ph=1.1); _oblob(810, 100, 98, 120, ".", ph=2.0)   # the vast red-dust kingdom, with scrub inside it
@@ -1581,9 +1582,6 @@ for _cx, _cy2, _rx, _ry in [(770, 175, 6, 5), (855, 120, 5, 4), (790, 52, 7, 5),
 for _cx, _cy2, _rx, _ry in [(800, 160, 5, 7), (845, 190, 6, 5), (775, 70, 6, 8), (860, 60, 5, 6), (815, 15, 6, 5)]:
     _oblob(_cx, _cy2, _rx, _ry, "H", ph=_OR.random() * 6)         # rock outcrops
 _oblob(742, 108, 38, 50, "j", ph=0.7)                              # the Bush Wilds, off to the west side
-for _y in range(60, 160):
-    for _x in range(704, 782):
-        if g[_y][_x] == "j" and _OR.random() < 0.16: g[_y][_x] = "J"
 _orect(898, -12, 919, 205, "~"); _orect(892, -12, 897, 205, "n")   # the east coast: beach, then shallow sea and reef (not a diving sea)
 _orect(704, -20, 780, 6, "n")                                      # the dry ground behind the Wilds, where the inland towns will go
 _orect(815, -9, 816, 256, ":")                                     # the road, from Merienda Green's north gate to the lair
@@ -1948,7 +1946,13 @@ def _in(pid, x, y): r = _pl.get(pid); return bool(r) and r[0] <= x <= r[2] and r
 for y in range(-NN, len(g)):
     for x in range(W):
         c = _cell(x, y)
-        if c not in ("T", "J"): continue
+        if c not in ("T", "J"):
+            c0 = _K7_OLD.get((x, y))
+            if c0:                                              # v0.37.0: a tree tile Oriomark overwrote; take the same pick it used to take
+                for b in _TR["biomes"]:
+                    if b["tile"] == c0 and (not b["places"] or any(_in(pid, x, y) for pid in b["places"])):
+                        _tc(_pick(b["mix"]), 8 if b["id"] in ("oasis", "arid") else _GROUND[c0]); break
+            continue
         for b in _TR["biomes"]:
             if b["tile"] == c and (not b["places"] or any(_in(pid, x, y) for pid in b["places"])):
                 _set(x, y, _tc(_pick(b["mix"]), 8 if b["id"] in ("oasis", "arid") else _GROUND[c])); break
@@ -2001,6 +2005,10 @@ for _pl in world["places"]:
     if _pl["id"] == "maravel": _pl["wildRects"] = [r for (_e, r, _n, _h) in _ISL]
 world["rows"] = ["".join(r) for r in g]
 world["north"]["rows"] = ["".join(r) for r in north]
+# v0.37.0: the Bush Wilds' trees go in after the re-skin loop above, with Oriomark's own RNG, so they do not shift any other tree's pick
+for _y in range(60, 160):
+    for _x in range(704, 782):
+        if g[_y][_x] == "j" and _OR.random() < 0.16 and not (813 <= _x <= 818): g[_y][_x] = "J"
 world["treeChars"] = {c: [t, gr] for (t, gr), c in _chmap.items()}
 print("trees: re-skinned,", len(_chmap), "tree/ground characters")
 out = pathlib.Path(__file__).resolve().parent.parent / "data" / "world.json"
