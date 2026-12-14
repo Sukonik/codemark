@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.38.3",
+   "name": "Hollowrock Canyon",
+   "date": "2026-12-14",
+   "commit": "pending",
+   "summary": "A semi-wild hunting canyon of tall stone formations near Alex's lair, with the Rimrock Outpost at its east end: a small inn, a hunters' hall, one tract of purchasable farmland (18 garden beds) and a vacant large home you can buy.",
+   "highlights": [
+    "Hollowrock Canyon: rock towers, mesas, hunters, two chests, a hidden box",
+    "Rimrock Outpost with an inn and a hunters' hall",
+    "One farmland tract and one vacant large home for sale",
+    "No save changes (new plot field `beds`)"
+   ],
+   "screenshots": [
+    "canyon-west.jpg",
+    "canyon-spires.jpg",
+    "rimrock-outpost.jpg",
+    "farm-and-homestead.jpg",
+    "phone-outpost.jpg"
+   ]
+  },
+  {
    "version": "v0.38.2",
    "name": "The Red Heart",
    "date": "2026-12-14",
