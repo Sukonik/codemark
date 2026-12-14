@@ -11913,6 +11913,69 @@
     "bread"
    ],
    "tags": "original fantasy RPG Oriomark character"
+  },
+  {
+   "id": "cormac_bellweather",
+   "name": "Cormac Bellweather",
+   "x": 758,
+   "y": -20,
+   "cloak": "#8a5a3a",
+   "skin": "#c89068",
+   "role": "Land agent for Rimrock Outpost",
+   "where": "Rimrock Outpost",
+   "lines": [
+    "Cormac Bellweather, land agent. I sell the farmland tract and the big house next to it. Both are honest dirt and honest stone.",
+    "The tract has a seep in the rock that never dries. Eighteen beds instead of six. A farmer would weep at the price, and then pay it.",
+    "The Homestead was left by a hunting company that moved on in a hurry. The larder still smells of smoke, and the table seats twenty."
+   ],
+   "proposed": true,
+   "bio": "Land agent for Rimrock Outpost. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Oriomark character"
+  },
+  {
+   "id": "pippa_strand",
+   "name": "Pippa Strand",
+   "x": 767,
+   "y": -20,
+   "cloak": "#6a5a3a",
+   "skin": "#c89068",
+   "role": "Ranger and hunting guide",
+   "where": "Rimrock Outpost",
+   "lines": [
+    "Pippa Strand, ranger. I guide hunting parties through the canyon. The rule is simple: look up, then look down, then look up again.",
+    "The tall stones throw long shadows. Things hide in them. Mostly boars, sometimes worse. Mutations run thick in the west end.",
+    "Alex's guards do not patrol the canyon. They say the rock is its own guard. I think they are a little afraid of heights."
+   ],
+   "proposed": true,
+   "bio": "Ranger and hunting guide. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Oriomark character"
+  },
+  {
+   "id": "abel_thornwick",
+   "name": "Abel Thornwick",
+   "x": 752,
+   "y": -20,
+   "cloak": "#7a4a2a",
+   "skin": "#c89068",
+   "role": "Innkeeper at Rimrock Outpost",
+   "where": "Rimrock Outpost",
+   "lines": [
+    "Abel Thornwick. I keep the inn. It is small on purpose. Big inns get loud, and loud scares the game.",
+    "Hunters come in at dusk and the stories get taller than the rock by midnight. I charge extra for the tall ones.",
+    "If you hear a howl from the west end, bolt the door. If you hear nothing at all, bolt it twice."
+   ],
+   "proposed": true,
+   "bio": "Innkeeper at Rimrock Outpost. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Oriomark character"
   }
  ]
 }

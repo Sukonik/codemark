@@ -5650,6 +5650,78 @@
      "blurb": "Sleep until 6 am. Open after 6 pm."
     }
    ]
+  },
+  "ca_inn": {
+   "keeper": "Abel Thornwick",
+   "proposed": true,
+   "greeting": "Stew is on, the fire is warm and the beds are dry. Hunters eat first.",
+   "buys": [
+    "smoked_meat",
+    "bread",
+    "cheese",
+    "miners_stew",
+    "cider",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "buy_smoked_meat",
+     "name": "Smoked meat",
+     "price": 15,
+     "give": {
+      "smoked_meat": 1
+     }
+    },
+    {
+     "id": "buy_bread",
+     "name": "Bread",
+     "price": 10,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_cheese",
+     "name": "Cheese",
+     "price": 17,
+     "give": {
+      "cheese": 1
+     }
+    },
+    {
+     "id": "buy_miners_stew",
+     "name": "Miner's stew",
+     "price": 13,
+     "give": {
+      "miners_stew": 1
+     }
+    },
+    {
+     "id": "buy_cider",
+     "name": "Cider",
+     "price": 8,
+     "give": {
+      "cider": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A bench by the fire",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A bunk in the rock",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
   }
  },
  "investments": [

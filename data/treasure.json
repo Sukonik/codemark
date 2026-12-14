@@ -393,6 +393,20 @@
     }
    },
    "rumor": "At the dry end of the gorge, past the last rock pool, a purple box waits in the shade."
+  },
+  {
+   "id": "sb_hc_arch",
+   "place": "hollowrock_canyon",
+   "x": 724,
+   "y": -28,
+   "reward": {
+    "gold": 280,
+    "items": {
+     "smoked_meat": 3,
+     "pearl": 1
+    }
+   },
+   "rumor": "Pippa says a purple box is wedged between two tall stones in the west end, where the wind makes a note when it blows."
   }
  ],
  "weapons": [

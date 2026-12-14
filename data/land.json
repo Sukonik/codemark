@@ -1174,6 +1174,38 @@
    "price": 1700,
    "seller": "Hamin Salonga",
    "blurb": "A wide lot past the spring, with room for a long table and a good rumor."
+  },
+  {
+   "id": "ca_farm_tract",
+   "name": "Rimrock Farmland Tract",
+   "place": "rimrock_outpost",
+   "rect": [
+    746,
+    -36,
+    12,
+    5
+   ],
+   "size": "medium",
+   "price": 1800,
+   "seller": "Cormac Bellweather",
+   "beds": 18,
+   "blurb": "A broad, level tract of red soil at the foot of the canyon, watered by a seep in the rock. Eighteen garden beds instead of six. Nothing is built on it yet, which is the point."
+  },
+  {
+   "id": "ca_homestead",
+   "name": "The Rimrock Homestead",
+   "place": "rimrock_outpost",
+   "rect": [
+    764,
+    -36,
+    8,
+    5
+   ],
+   "size": "estate",
+   "price": 3600,
+   "seller": "Cormac Bellweather",
+   "prebuilt": "canyon_homestead",
+   "blurb": "A vacant large home the last hunting company left behind. The roof is sound, the table is huge and the view is the tallest rock for a hundred miles."
   }
  ],
  "blueprints": [
@@ -2455,6 +2487,31 @@
      },
      "xp": 110,
      "minutes": 180
+    }
+   ]
+  },
+  {
+   "id": "canyon_homestead",
+   "name": "Rimrock Homestead",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#b8603a",
+   "look": "lodge",
+   "places": [
+    "rimrock_outpost"
+   ],
+   "gives": {
+    "smoked_meat": 1
+   },
+   "blurb": "A big stone-and-timber home under the tall red rock, with a deep porch, a long table and room for a crowd. Rest and sleep here. Smoked meat waits in the larder each morning.",
+   "stages": [
+    {
+     "name": "Moved in",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
     }
    ]
   }

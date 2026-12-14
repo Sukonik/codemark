@@ -2586,8 +2586,9 @@ export function packSell(id, it) {           // you sell one to them, from their
 // ----- garden beds (Farm tab): plant on land you own, harvest when ready -----
 export const cropDef = id => (D.crops?.crops || []).find(c => c.id === id);
 export function beds() {
-  const n = D.crops?.bedsPerPlot || 6, out = [];
-  for (const plot of Object.keys(S.land.plots)) { const row = (S.farm.beds[plot] ||= []); while (row.length < n) row.push(null); row.length = Math.max(row.length, n); row.forEach((b, i) => out.push({ plot, i, bed: b })); }
+  const base = D.crops?.bedsPerPlot || 6, out = [];
+  for (const plot of Object.keys(S.land.plots)) { const n = plotDef(plot)?.beds || base;   // v0.38.3: a farmland tract has more beds (land.json plot.beds)
+    const row = (S.farm.beds[plot] ||= []); while (row.length < n) row.push(null); row.length = Math.max(row.length, n); row.forEach((b, i) => out.push({ plot, i, bed: b })); }
   return out;
 }
 export const bedReady = b => !!b && S.time.day - b.day + (b.bonus || 0) >= cropDef(b.crop).days;   // v0.18.6: watering and Bloom add days
