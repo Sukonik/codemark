@@ -516,6 +516,12 @@ function toggleQuick() {
 }
 // ---------- JumpDrive menus: Profile, Terminal, Phone, Companions ----------
 // v0.12.5: the six noble houses, read from flags the people's stages set (data/houses.json).
+function renderProperty() {                                  // v0.38.15: Menu > Property (hotkey 9)
+  const ps = G.propertyList(); if (!ps.length) return '<p class="empty">You do not own any land or homes yet. Buy a plot at a Plot Board, or earn a deed. Your Hall is always yours.</p>';
+  const lo = ps.reduce((a, p) => a + p.gold[0], 0), hi = ps.reduce((a, p) => a + p.gold[1], 0), kinds = { land: 'Land', home: 'Home', castle: 'Castle', estate: 'Estate' };
+  return `<p class="note"><b>${ps.length}</b> propert${ps.length === 1 ? 'y' : 'ies'}. Together they pay <b>${lo === hi ? lo : lo + ' to ' + hi}</b> gold every morning. Walk up to a home's front door to go inside, rest or sleep.</p>
+  <ul class="list">${ps.map(p => `<li class="row"><span class="grow"><b>${esc(p.name)}</b> <small>${kinds[p.kind]} · ${esc(p.where)} · ${esc(p.status)}</small><br><small>${p.gold[1] ? `Earns ${p.gold[0] === p.gold[1] ? p.gold[0] : p.gold[0] + ' to ' + p.gold[1]} gold a day` : 'No gold income'}${Object.keys(p.items).length ? ' · ' + Object.entries(p.items).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)}`).join(', ') + ' a day' : ''}${p.beds ? ` · ${p.beds} garden beds` : ''}${p.ups ? ` · ${p.ups} upgrade${p.ups === 1 ? '' : 's'}` : ''}${p.lifetime ? ` · ${p.lifetime} gold earned so far` : ''}${p.home ? ' · has an interior to explore' : ''}</small></span></li>`).join('')}</ul>`;
+}
 function renderHouses() {
   const hs = G.houseStatus();
   if (!hs.length) return '<p class="empty">No houses known yet.</p>';
@@ -905,6 +911,7 @@ export function hotkey(r) {
   if (r.id === 'spellwheel') return openSpellWheel();
   if (/^spell[1-4]$/.test(r.id)) return UI.onCastSlot && UI.onCastSlot(+r.id.slice(5) - 1);
   if (r.id === 'map') return openMapChooser();
+  if (r.id === 'property') return openMenu('property');
   if (r.id === 'locate') return locateBest();
   if (r.id === 'ride') return UI.onRide && UI.onRide();
   if (r.id === 'enhance') return openEnhance();
@@ -926,6 +933,7 @@ const MENU = [
   { id: 'quests', label: 'Quests', pages: ['quests', 'questCompass', 'jobs', 'story'] },
   { id: 'status', label: 'Status', pages: ['status'] },
   { id: 'world', label: 'World', pages: ['worldmap', 'map', 'land', 'farm', 'guilds', 'teaparty', 'houses', 'bestiary', 'adapt', 'log'] },
+  { id: 'property', label: 'Property', pages: ['property'] },
   { id: 'business', label: 'Business', pages: ['books', 'reports', 'ventures', 'estates'] },
   { id: 'people', label: 'People', pages: ['followers', 'companions', 'staff', 'horse', 'vehicle', 'markbook'] },
   { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
@@ -959,6 +967,7 @@ export function openMenu(active) {
     { id: 'estates', label: 'Estates', render: renderEstates, bind: bindEstates, on: G.estateIds().length > 0 },
     { id: 'guilds', label: 'Guilds', render: renderGuilds },
     { id: 'teaparty', label: 'Tea Party', render: renderTeaParty, bind: bindTeaParty, on: (G.S.discovered || []).includes('merienda') || G.teaWins() > 0 },
+    { id: 'property', label: 'Property', render: renderProperty },
     { id: 'houses', label: 'Houses', render: renderHouses },
     { id: 'bestiary', label: 'Bestiary', render: renderBestiary },
     { id: 'adapt', label: 'Adaptations', render: renderAdaptations },

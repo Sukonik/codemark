@@ -15,6 +15,7 @@ import * as Music from './music.js';
 import { jonWatch, jonLost, duelTalk } from './jon.js';
 import { k7Talk, k7React } from './k7story.js';
 import { goldenInherit } from './inherit.js';
+import { updateHomeArt, homeTargets, homeDoor, useHomeFeature } from './interior.js';
 import { setupDungeons, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
 
 const T = 32;
@@ -445,7 +446,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); updateDungeons(this, time, delta);
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
     this.updateFollowers(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateFish(time); this.updateStrays(time); this.updateHomeDogs(time);
-    this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
+    updateHomeArt(this); this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.updateWalkers(time, delta);
     this.syncSprites(time);
     this.updateDark();
@@ -978,6 +979,7 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S, px = S.pos.x, py = S.pos.y, dist = (x, y) => Math.hypot(x - px, y - py);
     let best = null;
     const consider = (t, d, max) => { if (d <= max && (!best || d < best.d)) best = { ...t, d }; };
+    for (const ht of homeTargets(this)) consider({ kind: 'homeFeat', ref: ht, label: ht.f.label }, dist(ht.x, ht.y), 44);   // v0.38.15
     for (const c of this.chests) if (!S.chests[c.id]) consider({ kind: 'chest', ref: c, label: 'Open' }, dist(c.x * T + 16, c.y * T + 16), 46);
     for (const sl of this.slimes) {
       if (sl.cfg.talk && !sl.provoked) consider({ kind: 'mermaid', ref: sl, label: 'Talk' }, dist(sl.x, sl.y), 70);
@@ -1052,6 +1054,7 @@ export class WorldScene extends Phaser.Scene {
     if (t.kind === 'cache') return this.searchCache(t.ref);
     if (t.kind === 'race') return this.raceAction(t.ref);
     if (t.kind === 'res') return this.gather(t.ref);
+    if (t.kind === 'homeFeat') return useHomeFeature(this, t.ref);
     if (t.kind === 'npc') return this.talk(t.ref);
     if (t.kind === 'shrine') return this.touchShrine();
     if (t.kind === 'markshrine') return this.touchMark(t.ref);
@@ -1079,7 +1082,7 @@ export class WorldScene extends Phaser.Scene {
       else if (k === 'store' || k === 'tavern' || k === 'shop') { const sc = G.D.biz?.shops?.[t.ref.id]; if (sc?.needsFlag && !G.S.flags[sc.needsFlag]) return toast(sc.locked || 'Closed to you for now.', ''); openShop(t.ref.id); }
       else if (k === 'blacksmith') openForge(t.ref.id);
       else if (k === 'guild') openGuild(t.ref.guild, t.ref);
-      else if (k === 'plot') openPlotHome(t.ref.plot);
+      else if (k === 'plot') { const hm = G.homeFor(null, t.ref.plot); if (hm) homeDoor(this, hm, { label: 'Home menu', run: () => openPlotHome(t.ref.plot) }); else openPlotHome(t.ref.plot); }
       else if (k === 'hall' && t.ref.estate) this.estateDoor(t.ref);
       else if (k === 'vacant') dialog([['Notice', t.ref.line]]);
       else if (k === 'hall') dialog((t.ref.openFlag && G.S.flags[t.ref.openFlag] && t.ref.openLines || t.ref.lines).map(l => [t.ref.keeper, l]));
@@ -2035,7 +2038,7 @@ export class WorldScene extends Phaser.Scene {
     }
   }
   estateDoor(b) {                                                          // v0.38.14: a Golden Society estate on the street
-    if (G.estateOwned(b.estate)) return dialog([[b.keeper, `Welcome to ${b.name}. The books, the bed and the shop are in your Estates page.`]], () => openMenu('estates'));
+    if (G.estateOwned(b.estate)) { const hm = G.homeFor(b.estate); if (hm) return homeDoor(this, hm, { label: 'Estates page', run: () => openMenu('estates') }); return dialog([[b.keeper, `Welcome to ${b.name}. The books, the bed and the shop are in your Estates page.`]], () => openMenu('estates')); }
     dialog(b.lines.map(l => [b.keeper, l]));
   }
   boatPassenger(sp, time, slot) {                                         // v0.38.12: a dog or cat sits in the boat and does nothing
@@ -2460,7 +2463,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   updateDark() {
-    const inD = G.inDungeon(), dk = inD ? Math.max(G.darkness(), 0.9) : G.darkness(), cam = this.cameras.main, v = cam.worldView, pf = G.S.prefs;
+    const inD = G.inDungeon(), dk = G.inHome() ? 0.06 : inD ? Math.max(G.darkness(), 0.9) : G.darkness(), cam = this.cameras.main, v = cam.worldView, pf = G.S.prefs;
     if (this.tide) {   // v0.33.3: the underwater tint is only touched when it changes
       const uw = G.underwater(), night = G.darkness() > 0.5, tk = uw ? (night ? 2 : 1) : 0;
       if (tk !== this.tideKey) { this.tideKey = tk; this.tide.setFillStyle(night ? 0x0a3a6a : 0x1f9fc0, 1).setAlpha(tk ? (night ? 0.42 : 0.3) : 0).setVisible(tk > 0); }

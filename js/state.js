@@ -65,7 +65,7 @@ function defaults() {
     owns: {},
     biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null, used: 0 } },
     k7story: { stage: 'start', heard: {} },   // v0.38.6: the meeting in Alex's Lair ('start', 'refused', 'join', 'help', 'sovereign')
-    estates: { owned: {}, inherit: {} },   // v0.37.4: Golden Society estates, {since, lifetime, customers, ledger[], today, banner, visits}
+    estates: { owned: {}, inherit: {}, warmed: {} },   // v0.37.4: Golden Society estates, {since, lifetime, customers, ledger[], today, banner, visits}
     books: { days: [] },   // v0.20.1: daily profit books, last 14 days
     quests: {},
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
@@ -2205,6 +2205,21 @@ export function dungeonAtTile(tx, ty) {          // which dungeon block a tile b
   for (const d of D.world.dungeons || []) { const [ox, oy] = d.origin; if (tx >= ox && tx < ox + (d.size?.[0] || 30) && ty >= oy && ty < oy + (d.size?.[1] || 22)) return d.id; }
   return null;
 }
+export function propertyList() {                            // v0.38.15: everything you own that is a home, plot or estate, and what it earns each morning
+  const out = [], pn = id => D.world.places.find(p => p.id === id)?.name || id;
+  for (const [id, p] of Object.entries(S.land?.plots || {})) {
+    const def = plotDef(id); if (!def) continue; const bp = p.bp && blueprint(p.bp), up = (p.up || []).map(upgradeDef).filter(Boolean);
+    const gold = (bp?.income || 0) + up.reduce((a, u) => a + (u.income || 0), 0), items = {};
+    for (const src of [bp?.gives, ...up.map(u => u.gives)]) for (const [k, n] of Object.entries(src || {})) items[k] = (items[k] || 0) + n;
+    out.push({ kind: !bp ? 'land' : bp.castle ? 'castle' : 'home', id, name: def.name, where: pn(def.place), status: p.done ? 'Built' : bp ? 'Being built' : 'Bare land', gold: [gold, gold], items, beds: def.beds || 0, ups: up.length, home: homeFor(null, id)?.id || null });
+  }
+  for (const id of estateIds()) { const d = estateDef(id), e = S.estates.owned[id]; out.push({ kind: 'estate', id, name: d.estate, where: `Kingdom ${d.kingdom}`, status: 'Golden Society estate', gold: d.gold, items: {}, lifetime: e.lifetime || 0, home: homeFor(id)?.id || null }); }
+  return out;
+}
+export const interiors = () => D.interiors?.homes || [];   // v0.38.15: estate interiors, blocks at the bottom of the map
+export const homeAt = (tx, ty) => { for (const h of interiors()) { const [ox, oy] = h.origin; if (tx >= ox && tx < ox + h.size[0] && ty >= oy && ty < oy + h.size[1]) return h; } return null; };
+export const inHome = () => !!S && !!homeAt(Math.floor(S.pos.x / 32), Math.floor(S.pos.y / 32));
+export const homeFor = (estate, plot) => interiors().find(h => (estate && h.estate === estate) || (plot && h.plot === plot)) || null;
 export const inDungeon = () => !!S && !!dungeonAtTile(Math.floor(S.pos.x / 32), Math.floor(S.pos.y / 32));
 export function bossReady(id) {                  // can the fight start (never beaten, or it has returned)?
   const b = bossDef(id); if (!b) return false;
