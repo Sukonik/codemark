@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.38.13",
+   "name": "Golden Reactions",
+   "date": "2026-12-14",
+   "commit": "ad6c028",
+   "summary": "The Golden Society hears how the lair ended. Each of the 16 members says one line, shaped by who they admire, from Kira's loyalty to Bella's stand against the ban.",
+   "highlights": [
+    "All 16 Golden Society members react once",
+    "Stances: Alex fans, Jon friends, ban opponent, neutral",
+    "Kingswells have unique lines when Alex lives at Tidegate Haven",
+    "No save changes"
+   ],
+   "screenshots": [
+    "kira-banished.jpg",
+    "vera-treaty.jpg",
+    "phone-kira-banished.jpg"
+   ]
+  },
+  {
    "version": "v0.38.12",
    "name": "Pets at Sea",
    "date": "2026-12-14",

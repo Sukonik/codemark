@@ -120,7 +120,25 @@ function k7Outcome() {
   if (F.jonBanished || F.jonSentenced) return 'jonout';
   return null;
 }
+function k7GoldenOutcome() {
+  const K = G.S.k7story, F = G.S.flags; if (!K || (!K.done && !K.result)) return null;
+  if (G.partyIds().includes('alex_oriomark')) return 'follower';
+  if (F.alexSentenced) return 'sentenced';
+  if (F.alexBanished) return 'banished';
+  if (K.done === 'peace1') return 'treaty';
+  if (K.done === 'peace2') return 'reconcile';
+  if (K.done === 'duel') return K.winner === 'jon' ? 'jonWon' : 'alexWon';
+  if (K.result) return K.result === 'jon' ? 'jonWon' : 'alexWon';
+  return null;
+}
+export function k7Golden(sc, n) {               // v0.38.13: the Golden Society reacts once
+  const C = G.D.k7story?.golden, K = G.S.k7story; if (!C || !K || !C.members.includes(n.id)) return false;
+  const out = k7GoldenOutcome(), key = 'g_' + n.id; if (!out || K.heard?.[key]) return false;
+  const st = C.stance[n.id] || 'neutral', line = (out === 'sentenced' && C.kingswellSentenced[n.id]) || C.lines[st][out]; if (!line) return false;
+  (K.heard ||= {})[key] = out; dialog([[n.name, line]]); return true;
+}
 export function k7React(sc, n) {                // v0.38.10: guards and innkeepers react once to how the lair ended
+  if (k7Golden(sc, n)) return true;
   const R = G.D.k7story?.react, K = G.S.k7story; if (!R || !K) return false;
   const kind = /AI guard/.test(n.role || '') ? 'guard' : n.role === 'Innkeeper' ? 'folk' : null; if (!kind) return false;
   const out = k7Outcome(); if (!out || K.heard?.[n.id]) return false;

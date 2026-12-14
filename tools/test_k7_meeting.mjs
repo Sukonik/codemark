@@ -59,4 +59,5 @@ S.k7story = { stage: 'help' }; assert.ok(G.k7Won('alex')); assert.equal(S.k7stor
   S3 = fresh('sovereign'); G.k7DuelWin('jon'); assert.equal(G.k7Fate('sentence'), 'alex'); assert.ok(S3.flags.alexSentenced); assert.deepEqual(G.houseOccupants('tg_haven_house'), ['alex_haven']);
 }
 { const R = D.k7story.react; for (const k of ['guard','folk']) for (const o of ['follower','banished','treaty','reconcile','jonout']) { assert.ok(R[k][o]?.length >= 1, k + o); assert.ok(!/—/.test(R[k][o].join(''))); } }
+{ const Gd = D.k7story.golden; assert.equal(Gd.members.length, 16); for (const m of Gd.members) assert.ok(D.npcs.npcs.some(n => n.id === m), m); for (const st of ['fan','jon','ban','neutral']) for (const o of ['alexWon','jonWon','treaty','reconcile','follower','banished','sentenced']) { assert.ok(Gd.lines[st][o], st + o); assert.ok(!/—/.test(Gd.lines[st][o])); } for (const id in Gd.stance) assert.ok(Gd.members.includes(id)); }
 console.log('Alex and Jon meeting tests passed.');
