@@ -4639,18 +4639,39 @@
     "join": [
      "Thank you for the trust. Rosegold Manor is open to you now, and its income is yours whether I am traveling or not.",
      "Luxury fashion & jewelry is how I earn my keep. You do not owe me anything for it.",
-     "Sleep at my estate any night you like. The bed is made."
+     "Sleep at my estate any night you like. The bed is made.",
+     "I travel light, but I notice everything. Ask me what I think of a town and I will tell you honestly.",
+     "If the ledger ever looks thin, tell me. I would rather fix it early than apologize late.",
+     "A good name takes years to build and one bad deal to lose. Let us keep ours clean.",
+     "People call me Gia and they usually mean it kindly. You can too.",
+     "Lead on. I have a good feeling about this road."
     ],
     "kinship": [
-     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone.",
+     "I keep a chair at the estate for you. Nobody else is allowed to sit in it.",
+     "Friends tell each other the truth. So here it is: you are better at this than you think.",
+     "If you ever need a quiet room, a hot meal or a loan, my door is open."
     ],
     "romance": [
-     "Twenty days. I did not expect to feel this settled. Stay close."
+     "Twenty days. I did not expect to feel this settled. Stay close.",
+     "I used to measure a day by what it earned. Now I measure it by who was in it.",
+     "I could manage three estates and still lose track of time beside you.",
+     "Say the word and I will clear my whole week for you.",
+     "You make the road feel like a short walk home.",
+     "Whatever comes next, I want you in the room for it."
     ],
-    "later": [
-     "Rosegold Manor is running well. Check the ledger when you are in a mood for good news.",
-     "Ask me about the shop if you want something nobody else sells."
-    ]
+    "later": {
+     "any": [
+      "Rosegold Manor is running well. Check the ledger when you are in the mood for good news.",
+      "Ask me about the shop if you want something nobody else sells."
+     ],
+     "kinship": [
+      "I told the staff you are family. They set an extra place for you."
+     ],
+     "romance": [
+      "The estate feels brighter when you are on the guest list."
+     ]
+    }
    }
   },
   {
@@ -4671,18 +4692,39 @@
     "join": [
      "Thank you for the trust. Golden Crown Palace is open to you now, and its income is yours whether I am traveling or not.",
      "Music & entertainment is how I earn my keep. You do not owe me anything for it.",
-     "Sleep at my estate any night you like. The bed is made."
+     "Sleep at my estate any night you like. The bed is made.",
+     "I travel light, but I notice everything. Ask me what I think of a town and I will tell you honestly.",
+     "If the ledger ever looks thin, tell me. I would rather fix it early than apologize late.",
+     "A good name takes years to build and one bad deal to lose. Let us keep ours clean.",
+     "People call me Bella and they usually mean it kindly. You can too.",
+     "Lead on. I have a good feeling about this road."
     ],
     "kinship": [
-     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone.",
+     "I keep a chair at the estate for you. Nobody else is allowed to sit in it.",
+     "Friends tell each other the truth. So here it is: you are better at this than you think.",
+     "If you ever need a quiet room, a hot meal or a loan, my door is open."
     ],
     "romance": [
-     "Twenty days. I did not expect to feel this settled. Stay close."
+     "Twenty days. I did not expect to feel this settled. Stay close.",
+     "I used to measure a day by what it earned. Now I measure it by who was in it.",
+     "I could manage three estates and still lose track of time beside you.",
+     "Say the word and I will clear my whole week for you.",
+     "You make the road feel like a short walk home.",
+     "Whatever comes next, I want you in the room for it."
     ],
-    "later": [
-     "Golden Crown Palace is running well. Check the ledger when you are in a mood for good news.",
-     "Ask me about the shop if you want something nobody else sells."
-    ]
+    "later": {
+     "any": [
+      "Golden Crown Palace is running well. Check the ledger when you are in the mood for good news.",
+      "Ask me about the shop if you want something nobody else sells."
+     ],
+     "kinship": [
+      "I told the staff you are family. They set an extra place for you."
+     ],
+     "romance": [
+      "The estate feels brighter when you are on the guest list."
+     ]
+    }
    }
   },
   {
@@ -4703,18 +4745,39 @@
     "join": [
      "Thank you for the trust. Larkwood Estate is open to you now, and its income is yours whether I am traveling or not.",
      "Theatre & entertainment is how I earn my keep. You do not owe me anything for it.",
-     "Sleep at my estate any night you like. The bed is made."
+     "Sleep at my estate any night you like. The bed is made.",
+     "I travel light, but I notice everything. Ask me what I think of a town and I will tell you honestly.",
+     "If the ledger ever looks thin, tell me. I would rather fix it early than apologize late.",
+     "A good name takes years to build and one bad deal to lose. Let us keep ours clean.",
+     "People call me Jenna and they usually mean it kindly. You can too.",
+     "Lead on. I have a good feeling about this road."
     ],
     "kinship": [
-     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone.",
+     "I keep a chair at the estate for you. Nobody else is allowed to sit in it.",
+     "Friends tell each other the truth. So here it is: you are better at this than you think.",
+     "If you ever need a quiet room, a hot meal or a loan, my door is open."
     ],
     "romance": [
-     "Twenty days. I did not expect to feel this settled. Stay close."
+     "Twenty days. I did not expect to feel this settled. Stay close.",
+     "I used to measure a day by what it earned. Now I measure it by who was in it.",
+     "I could manage three estates and still lose track of time beside you.",
+     "Say the word and I will clear my whole week for you.",
+     "You make the road feel like a short walk home.",
+     "Whatever comes next, I want you in the room for it."
     ],
-    "later": [
-     "Larkwood Estate is running well. Check the ledger when you are in a mood for good news.",
-     "Ask me about the shop if you want something nobody else sells."
-    ]
+    "later": {
+     "any": [
+      "Larkwood Estate is running well. Check the ledger when you are in the mood for good news.",
+      "Ask me about the shop if you want something nobody else sells."
+     ],
+     "kinship": [
+      "I told the staff you are family. They set an extra place for you."
+     ],
+     "romance": [
+      "The estate feels brighter when you are on the guest list."
+     ]
+    }
    }
   },
   {
@@ -4735,18 +4798,39 @@
     "join": [
      "Thank you for the trust. Hartwell Grand Inn is open to you now, and its income is yours whether I am traveling or not.",
      "Theatre & hospitality is how I earn my keep. You do not owe me anything for it.",
-     "Sleep at my estate any night you like. The bed is made."
+     "Sleep at my estate any night you like. The bed is made.",
+     "I travel light, but I notice everything. Ask me what I think of a town and I will tell you honestly.",
+     "If the ledger ever looks thin, tell me. I would rather fix it early than apologize late.",
+     "A good name takes years to build and one bad deal to lose. Let us keep ours clean.",
+     "People call me Rena and they usually mean it kindly. You can too.",
+     "Lead on. I have a good feeling about this road."
     ],
     "kinship": [
-     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone.",
+     "I keep a chair at the estate for you. Nobody else is allowed to sit in it.",
+     "Friends tell each other the truth. So here it is: you are better at this than you think.",
+     "If you ever need a quiet room, a hot meal or a loan, my door is open."
     ],
     "romance": [
-     "Twenty days. I did not expect to feel this settled. Stay close."
+     "Twenty days. I did not expect to feel this settled. Stay close.",
+     "I used to measure a day by what it earned. Now I measure it by who was in it.",
+     "I could manage three estates and still lose track of time beside you.",
+     "Say the word and I will clear my whole week for you.",
+     "You make the road feel like a short walk home.",
+     "Whatever comes next, I want you in the room for it."
     ],
-    "later": [
-     "Hartwell Grand Inn is running well. Check the ledger when you are in a mood for good news.",
-     "Ask me about the shop if you want something nobody else sells."
-    ]
+    "later": {
+     "any": [
+      "Hartwell Grand Inn is running well. Check the ledger when you are in the mood for good news.",
+      "Ask me about the shop if you want something nobody else sells."
+     ],
+     "kinship": [
+      "I told the staff you are family. They set an extra place for you."
+     ],
+     "romance": [
+      "The estate feels brighter when you are on the guest list."
+     ]
+    }
    }
   },
   {
@@ -4767,18 +4851,39 @@
     "join": [
      "Thank you for the trust. Kestrel House is open to you now, and its income is yours whether I am traveling or not.",
      "Collectibles & merchandise is how I earn my keep. You do not owe me anything for it.",
-     "Sleep at my estate any night you like. The bed is made."
+     "Sleep at my estate any night you like. The bed is made.",
+     "I travel light, but I notice everything. Ask me what I think of a town and I will tell you honestly.",
+     "If the ledger ever looks thin, tell me. I would rather fix it early than apologize late.",
+     "A good name takes years to build and one bad deal to lose. Let us keep ours clean.",
+     "People call me Cora and they usually mean it kindly. You can too.",
+     "Lead on. I have a good feeling about this road."
     ],
     "kinship": [
-     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone.",
+     "I keep a chair at the estate for you. Nobody else is allowed to sit in it.",
+     "Friends tell each other the truth. So here it is: you are better at this than you think.",
+     "If you ever need a quiet room, a hot meal or a loan, my door is open."
     ],
     "romance": [
-     "Twenty days. I did not expect to feel this settled. Stay close."
+     "Twenty days. I did not expect to feel this settled. Stay close.",
+     "I used to measure a day by what it earned. Now I measure it by who was in it.",
+     "I could manage three estates and still lose track of time beside you.",
+     "Say the word and I will clear my whole week for you.",
+     "You make the road feel like a short walk home.",
+     "Whatever comes next, I want you in the room for it."
     ],
-    "later": [
-     "Kestrel House is running well. Check the ledger when you are in a mood for good news.",
-     "Ask me about the shop if you want something nobody else sells."
-    ]
+    "later": {
+     "any": [
+      "Kestrel House is running well. Check the ledger when you are in the mood for good news.",
+      "Ask me about the shop if you want something nobody else sells."
+     ],
+     "kinship": [
+      "I told the staff you are family. They set an extra place for you."
+     ],
+     "romance": [
+      "The estate feels brighter when you are on the guest list."
+     ]
+    }
    }
   },
   {
@@ -4799,18 +4904,39 @@
     "join": [
      "Thank you for the trust. Stormhall Mansion is open to you now, and its income is yours whether I am traveling or not.",
      "Music & performance is how I earn my keep. You do not owe me anything for it.",
-     "Sleep at my estate any night you like. The bed is made."
+     "Sleep at my estate any night you like. The bed is made.",
+     "I travel light, but I notice everything. Ask me what I think of a town and I will tell you honestly.",
+     "If the ledger ever looks thin, tell me. I would rather fix it early than apologize late.",
+     "A good name takes years to build and one bad deal to lose. Let us keep ours clean.",
+     "People call me Mya and they usually mean it kindly. You can too.",
+     "Lead on. I have a good feeling about this road."
     ],
     "kinship": [
-     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone.",
+     "I keep a chair at the estate for you. Nobody else is allowed to sit in it.",
+     "Friends tell each other the truth. So here it is: you are better at this than you think.",
+     "If you ever need a quiet room, a hot meal or a loan, my door is open."
     ],
     "romance": [
-     "Twenty days. I did not expect to feel this settled. Stay close."
+     "Twenty days. I did not expect to feel this settled. Stay close.",
+     "I used to measure a day by what it earned. Now I measure it by who was in it.",
+     "I could manage three estates and still lose track of time beside you.",
+     "Say the word and I will clear my whole week for you.",
+     "You make the road feel like a short walk home.",
+     "Whatever comes next, I want you in the room for it."
     ],
-    "later": [
-     "Stormhall Mansion is running well. Check the ledger when you are in a mood for good news.",
-     "Ask me about the shop if you want something nobody else sells."
-    ]
+    "later": {
+     "any": [
+      "Stormhall Mansion is running well. Check the ledger when you are in the mood for good news.",
+      "Ask me about the shop if you want something nobody else sells."
+     ],
+     "kinship": [
+      "I told the staff you are family. They set an extra place for you."
+     ],
+     "romance": [
+      "The estate feels brighter when you are on the guest list."
+     ]
+    }
    }
   },
   {
@@ -4831,18 +4957,39 @@
     "join": [
      "Thank you for the trust. Moonflower Villa is open to you now, and its income is yours whether I am traveling or not.",
      "Music & enchanted fashion is how I earn my keep. You do not owe me anything for it.",
-     "Sleep at my estate any night you like. The bed is made."
+     "Sleep at my estate any night you like. The bed is made.",
+     "I travel light, but I notice everything. Ask me what I think of a town and I will tell you honestly.",
+     "If the ledger ever looks thin, tell me. I would rather fix it early than apologize late.",
+     "A good name takes years to build and one bad deal to lose. Let us keep ours clean.",
+     "People call me Vera and they usually mean it kindly. You can too.",
+     "Lead on. I have a good feeling about this road."
     ],
     "kinship": [
-     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone.",
+     "I keep a chair at the estate for you. Nobody else is allowed to sit in it.",
+     "Friends tell each other the truth. So here it is: you are better at this than you think.",
+     "If you ever need a quiet room, a hot meal or a loan, my door is open."
     ],
     "romance": [
-     "Twenty days. I did not expect to feel this settled. Stay close."
+     "Twenty days. I did not expect to feel this settled. Stay close.",
+     "I used to measure a day by what it earned. Now I measure it by who was in it.",
+     "I could manage three estates and still lose track of time beside you.",
+     "Say the word and I will clear my whole week for you.",
+     "You make the road feel like a short walk home.",
+     "Whatever comes next, I want you in the room for it."
     ],
-    "later": [
-     "Moonflower Villa is running well. Check the ledger when you are in a mood for good news.",
-     "Ask me about the shop if you want something nobody else sells."
-    ]
+    "later": {
+     "any": [
+      "Moonflower Villa is running well. Check the ledger when you are in the mood for good news.",
+      "Ask me about the shop if you want something nobody else sells."
+     ],
+     "kinship": [
+      "I told the staff you are family. They set an extra place for you."
+     ],
+     "romance": [
+      "The estate feels brighter when you are on the guest list."
+     ]
+    }
    }
   },
   {
@@ -4863,18 +5010,39 @@
     "join": [
      "Thank you for the trust. Starflower House is open to you now, and its income is yours whether I am traveling or not.",
      "Beauty & accessories is how I earn my keep. You do not owe me anything for it.",
-     "Sleep at my estate any night you like. The bed is made."
+     "Sleep at my estate any night you like. The bed is made.",
+     "I travel light, but I notice everything. Ask me what I think of a town and I will tell you honestly.",
+     "If the ledger ever looks thin, tell me. I would rather fix it early than apologize late.",
+     "A good name takes years to build and one bad deal to lose. Let us keep ours clean.",
+     "People call me Stella and they usually mean it kindly. You can too.",
+     "Lead on. I have a good feeling about this road."
     ],
     "kinship": [
-     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone.",
+     "I keep a chair at the estate for you. Nobody else is allowed to sit in it.",
+     "Friends tell each other the truth. So here it is: you are better at this than you think.",
+     "If you ever need a quiet room, a hot meal or a loan, my door is open."
     ],
     "romance": [
-     "Twenty days. I did not expect to feel this settled. Stay close."
+     "Twenty days. I did not expect to feel this settled. Stay close.",
+     "I used to measure a day by what it earned. Now I measure it by who was in it.",
+     "I could manage three estates and still lose track of time beside you.",
+     "Say the word and I will clear my whole week for you.",
+     "You make the road feel like a short walk home.",
+     "Whatever comes next, I want you in the room for it."
     ],
-    "later": [
-     "Starflower House is running well. Check the ledger when you are in a mood for good news.",
-     "Ask me about the shop if you want something nobody else sells."
-    ]
+    "later": {
+     "any": [
+      "Starflower House is running well. Check the ledger when you are in the mood for good news.",
+      "Ask me about the shop if you want something nobody else sells."
+     ],
+     "kinship": [
+      "I told the staff you are family. They set an extra place for you."
+     ],
+     "romance": [
+      "The estate feels brighter when you are on the guest list."
+     ]
+    }
    }
   },
   {
@@ -4895,18 +5063,39 @@
     "join": [
      "Thank you for the trust. Ironheart Keep is open to you now, and its income is yours whether I am traveling or not.",
      "Combat equipment & training is how I earn my keep. You do not owe me anything for it.",
-     "Sleep at my estate any night you like. The bed is made."
+     "Sleep at my estate any night you like. The bed is made.",
+     "I travel light, but I notice everything. Ask me what I think of a town and I will tell you honestly.",
+     "If the ledger ever looks thin, tell me. I would rather fix it early than apologize late.",
+     "A good name takes years to build and one bad deal to lose. Let us keep ours clean.",
+     "People call me Gina and they usually mean it kindly. You can too.",
+     "Lead on. I have a good feeling about this road."
     ],
     "kinship": [
-     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone.",
+     "I keep a chair at the estate for you. Nobody else is allowed to sit in it.",
+     "Friends tell each other the truth. So here it is: you are better at this than you think.",
+     "If you ever need a quiet room, a hot meal or a loan, my door is open."
     ],
     "romance": [
-     "Twenty days. I did not expect to feel this settled. Stay close."
+     "Twenty days. I did not expect to feel this settled. Stay close.",
+     "I used to measure a day by what it earned. Now I measure it by who was in it.",
+     "I could manage three estates and still lose track of time beside you.",
+     "Say the word and I will clear my whole week for you.",
+     "You make the road feel like a short walk home.",
+     "Whatever comes next, I want you in the room for it."
     ],
-    "later": [
-     "Ironheart Keep is running well. Check the ledger when you are in a mood for good news.",
-     "Ask me about the shop if you want something nobody else sells."
-    ]
+    "later": {
+     "any": [
+      "Ironheart Keep is running well. Check the ledger when you are in the mood for good news.",
+      "Ask me about the shop if you want something nobody else sells."
+     ],
+     "kinship": [
+      "I told the staff you are family. They set an extra place for you."
+     ],
+     "romance": [
+      "The estate feels brighter when you are on the guest list."
+     ]
+    }
    },
    "weapon": "dagger",
    "hit": 3,
@@ -4930,18 +5119,39 @@
     "join": [
      "Thank you for the trust. Chandara Silk Palace is open to you now, and its income is yours whether I am traveling or not.",
      "Luxury textiles & perfumes is how I earn my keep. You do not owe me anything for it.",
-     "Sleep at my estate any night you like. The bed is made."
+     "Sleep at my estate any night you like. The bed is made.",
+     "I travel light, but I notice everything. Ask me what I think of a town and I will tell you honestly.",
+     "If the ledger ever looks thin, tell me. I would rather fix it early than apologize late.",
+     "A good name takes years to build and one bad deal to lose. Let us keep ours clean.",
+     "People call me Priya and they usually mean it kindly. You can too.",
+     "Lead on. I have a good feeling about this road."
     ],
     "kinship": [
-     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone.",
+     "I keep a chair at the estate for you. Nobody else is allowed to sit in it.",
+     "Friends tell each other the truth. So here it is: you are better at this than you think.",
+     "If you ever need a quiet room, a hot meal or a loan, my door is open."
     ],
     "romance": [
-     "Twenty days. I did not expect to feel this settled. Stay close."
+     "Twenty days. I did not expect to feel this settled. Stay close.",
+     "I used to measure a day by what it earned. Now I measure it by who was in it.",
+     "I could manage three estates and still lose track of time beside you.",
+     "Say the word and I will clear my whole week for you.",
+     "You make the road feel like a short walk home.",
+     "Whatever comes next, I want you in the room for it."
     ],
-    "later": [
-     "Chandara Silk Palace is running well. Check the ledger when you are in a mood for good news.",
-     "Ask me about the shop if you want something nobody else sells."
-    ]
+    "later": {
+     "any": [
+      "Chandara Silk Palace is running well. Check the ledger when you are in the mood for good news.",
+      "Ask me about the shop if you want something nobody else sells."
+     ],
+     "kinship": [
+      "I told the staff you are family. They set an extra place for you."
+     ],
+     "romance": [
+      "The estate feels brighter when you are on the guest list."
+     ]
+    }
    }
   },
   {
@@ -4962,18 +5172,39 @@
     "join": [
      "Thank you for the trust. Kingswell Grand Estate is open to you now, and its income is yours whether I am traveling or not.",
      "Luxury fashion empire is how I earn my keep. You do not owe me anything for it.",
-     "Sleep at my estate any night you like. The bed is made."
+     "Sleep at my estate any night you like. The bed is made.",
+     "I travel light, but I notice everything. Ask me what I think of a town and I will tell you honestly.",
+     "If the ledger ever looks thin, tell me. I would rather fix it early than apologize late.",
+     "A good name takes years to build and one bad deal to lose. Let us keep ours clean.",
+     "People call me Kira and they usually mean it kindly. You can too.",
+     "Lead on. I have a good feeling about this road."
     ],
     "kinship": [
-     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone.",
+     "I keep a chair at the estate for you. Nobody else is allowed to sit in it.",
+     "Friends tell each other the truth. So here it is: you are better at this than you think.",
+     "If you ever need a quiet room, a hot meal or a loan, my door is open."
     ],
     "romance": [
-     "Twenty days. I did not expect to feel this settled. Stay close."
+     "Twenty days. I did not expect to feel this settled. Stay close.",
+     "I used to measure a day by what it earned. Now I measure it by who was in it.",
+     "I could manage three estates and still lose track of time beside you.",
+     "Say the word and I will clear my whole week for you.",
+     "You make the road feel like a short walk home.",
+     "Whatever comes next, I want you in the room for it."
     ],
-    "later": [
-     "Kingswell Grand Estate is running well. Check the ledger when you are in a mood for good news.",
-     "Ask me about the shop if you want something nobody else sells."
-    ]
+    "later": {
+     "any": [
+      "Kingswell Grand Estate is running well. Check the ledger when you are in the mood for good news.",
+      "Ask me about the shop if you want something nobody else sells."
+     ],
+     "kinship": [
+      "I told the staff you are family. They set an extra place for you."
+     ],
+     "romance": [
+      "The estate feels brighter when you are on the guest list."
+     ]
+    }
    }
   },
   {
@@ -4994,18 +5225,39 @@
     "join": [
      "Thank you for the trust. Golden Strength Manor is open to you now, and its income is yours whether I am traveling or not.",
      "Fitness & wellness is how I earn my keep. You do not owe me anything for it.",
-     "Sleep at my estate any night you like. The bed is made."
+     "Sleep at my estate any night you like. The bed is made.",
+     "I travel light, but I notice everything. Ask me what I think of a town and I will tell you honestly.",
+     "If the ledger ever looks thin, tell me. I would rather fix it early than apologize late.",
+     "A good name takes years to build and one bad deal to lose. Let us keep ours clean.",
+     "People call me Klea and they usually mean it kindly. You can too.",
+     "Lead on. I have a good feeling about this road."
     ],
     "kinship": [
-     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone.",
+     "I keep a chair at the estate for you. Nobody else is allowed to sit in it.",
+     "Friends tell each other the truth. So here it is: you are better at this than you think.",
+     "If you ever need a quiet room, a hot meal or a loan, my door is open."
     ],
     "romance": [
-     "Twenty days. I did not expect to feel this settled. Stay close."
+     "Twenty days. I did not expect to feel this settled. Stay close.",
+     "I used to measure a day by what it earned. Now I measure it by who was in it.",
+     "I could manage three estates and still lose track of time beside you.",
+     "Say the word and I will clear my whole week for you.",
+     "You make the road feel like a short walk home.",
+     "Whatever comes next, I want you in the room for it."
     ],
-    "later": [
-     "Golden Strength Manor is running well. Check the ledger when you are in a mood for good news.",
-     "Ask me about the shop if you want something nobody else sells."
-    ]
+    "later": {
+     "any": [
+      "Golden Strength Manor is running well. Check the ledger when you are in the mood for good news.",
+      "Ask me about the shop if you want something nobody else sells."
+     ],
+     "kinship": [
+      "I told the staff you are family. They set an extra place for you."
+     ],
+     "romance": [
+      "The estate feels brighter when you are on the guest list."
+     ]
+    }
    }
   },
   {
@@ -5026,18 +5278,39 @@
     "join": [
      "Thank you for the trust. Emerald Sanctuary is open to you now, and its income is yours whether I am traveling or not.",
      "Herbal wellness & luxury food is how I earn my keep. You do not owe me anything for it.",
-     "Sleep at my estate any night you like. The bed is made."
+     "Sleep at my estate any night you like. The bed is made.",
+     "I travel light, but I notice everything. Ask me what I think of a town and I will tell you honestly.",
+     "If the ledger ever looks thin, tell me. I would rather fix it early than apologize late.",
+     "A good name takes years to build and one bad deal to lose. Let us keep ours clean.",
+     "People call me Kora and they usually mean it kindly. You can too.",
+     "Lead on. I have a good feeling about this road."
     ],
     "kinship": [
-     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone.",
+     "I keep a chair at the estate for you. Nobody else is allowed to sit in it.",
+     "Friends tell each other the truth. So here it is: you are better at this than you think.",
+     "If you ever need a quiet room, a hot meal or a loan, my door is open."
     ],
     "romance": [
-     "Twenty days. I did not expect to feel this settled. Stay close."
+     "Twenty days. I did not expect to feel this settled. Stay close.",
+     "I used to measure a day by what it earned. Now I measure it by who was in it.",
+     "I could manage three estates and still lose track of time beside you.",
+     "Say the word and I will clear my whole week for you.",
+     "You make the road feel like a short walk home.",
+     "Whatever comes next, I want you in the room for it."
     ],
-    "later": [
-     "Emerald Sanctuary is running well. Check the ledger when you are in a mood for good news.",
-     "Ask me about the shop if you want something nobody else sells."
-    ]
+    "later": {
+     "any": [
+      "Emerald Sanctuary is running well. Check the ledger when you are in the mood for good news.",
+      "Ask me about the shop if you want something nobody else sells."
+     ],
+     "kinship": [
+      "I told the staff you are family. They set an extra place for you."
+     ],
+     "romance": [
+      "The estate feels brighter when you are on the guest list."
+     ]
+    }
    }
   },
   {
@@ -5058,18 +5331,39 @@
     "join": [
      "Thank you for the trust. Bellrose Villa is open to you now, and its income is yours whether I am traveling or not.",
      "Music & cosmetics is how I earn my keep. You do not owe me anything for it.",
-     "Sleep at my estate any night you like. The bed is made."
+     "Sleep at my estate any night you like. The bed is made.",
+     "I travel light, but I notice everything. Ask me what I think of a town and I will tell you honestly.",
+     "If the ledger ever looks thin, tell me. I would rather fix it early than apologize late.",
+     "A good name takes years to build and one bad deal to lose. Let us keep ours clean.",
+     "People call me Madi and they usually mean it kindly. You can too.",
+     "Lead on. I have a good feeling about this road."
     ],
     "kinship": [
-     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone.",
+     "I keep a chair at the estate for you. Nobody else is allowed to sit in it.",
+     "Friends tell each other the truth. So here it is: you are better at this than you think.",
+     "If you ever need a quiet room, a hot meal or a loan, my door is open."
     ],
     "romance": [
-     "Twenty days. I did not expect to feel this settled. Stay close."
+     "Twenty days. I did not expect to feel this settled. Stay close.",
+     "I used to measure a day by what it earned. Now I measure it by who was in it.",
+     "I could manage three estates and still lose track of time beside you.",
+     "Say the word and I will clear my whole week for you.",
+     "You make the road feel like a short walk home.",
+     "Whatever comes next, I want you in the room for it."
     ],
-    "later": [
-     "Bellrose Villa is running well. Check the ledger when you are in a mood for good news.",
-     "Ask me about the shop if you want something nobody else sells."
-    ]
+    "later": {
+     "any": [
+      "Bellrose Villa is running well. Check the ledger when you are in the mood for good news.",
+      "Ask me about the shop if you want something nobody else sells."
+     ],
+     "kinship": [
+      "I told the staff you are family. They set an extra place for you."
+     ],
+     "romance": [
+      "The estate feels brighter when you are on the guest list."
+     ]
+    }
    }
   },
   {
@@ -5090,18 +5384,39 @@
     "join": [
      "Thank you for the trust. Sunshield Citadel is open to you now, and its income is yours whether I am traveling or not.",
      "Fine armor & equestrian goods is how I earn my keep. You do not owe me anything for it.",
-     "Sleep at my estate any night you like. The bed is made."
+     "Sleep at my estate any night you like. The bed is made.",
+     "I travel light, but I notice everything. Ask me what I think of a town and I will tell you honestly.",
+     "If the ledger ever looks thin, tell me. I would rather fix it early than apologize late.",
+     "A good name takes years to build and one bad deal to lose. Let us keep ours clean.",
+     "People call me Gala and they usually mean it kindly. You can too.",
+     "Lead on. I have a good feeling about this road."
     ],
     "kinship": [
-     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone.",
+     "I keep a chair at the estate for you. Nobody else is allowed to sit in it.",
+     "Friends tell each other the truth. So here it is: you are better at this than you think.",
+     "If you ever need a quiet room, a hot meal or a loan, my door is open."
     ],
     "romance": [
-     "Twenty days. I did not expect to feel this settled. Stay close."
+     "Twenty days. I did not expect to feel this settled. Stay close.",
+     "I used to measure a day by what it earned. Now I measure it by who was in it.",
+     "I could manage three estates and still lose track of time beside you.",
+     "Say the word and I will clear my whole week for you.",
+     "You make the road feel like a short walk home.",
+     "Whatever comes next, I want you in the room for it."
     ],
-    "later": [
-     "Sunshield Citadel is running well. Check the ledger when you are in a mood for good news.",
-     "Ask me about the shop if you want something nobody else sells."
-    ]
+    "later": {
+     "any": [
+      "Sunshield Citadel is running well. Check the ledger when you are in the mood for good news.",
+      "Ask me about the shop if you want something nobody else sells."
+     ],
+     "kinship": [
+      "I told the staff you are family. They set an extra place for you."
+     ],
+     "romance": [
+      "The estate feels brighter when you are on the guest list."
+     ]
+    }
    },
    "weapon": "sword",
    "hit": 3,
@@ -5125,18 +5440,39 @@
     "join": [
      "Thank you for the trust. Azure Rhythm Estate is open to you now, and its income is yours whether I am traveling or not.",
      "Music & international fashion is how I earn my keep. You do not owe me anything for it.",
-     "Sleep at my estate any night you like. The bed is made."
+     "Sleep at my estate any night you like. The bed is made.",
+     "I travel light, but I notice everything. Ask me what I think of a town and I will tell you honestly.",
+     "If the ledger ever looks thin, tell me. I would rather fix it early than apologize late.",
+     "A good name takes years to build and one bad deal to lose. Let us keep ours clean.",
+     "People call me Dara and they usually mean it kindly. You can too.",
+     "Lead on. I have a good feeling about this road."
     ],
     "kinship": [
-     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."
+     "Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone.",
+     "I keep a chair at the estate for you. Nobody else is allowed to sit in it.",
+     "Friends tell each other the truth. So here it is: you are better at this than you think.",
+     "If you ever need a quiet room, a hot meal or a loan, my door is open."
     ],
     "romance": [
-     "Twenty days. I did not expect to feel this settled. Stay close."
+     "Twenty days. I did not expect to feel this settled. Stay close.",
+     "I used to measure a day by what it earned. Now I measure it by who was in it.",
+     "I could manage three estates and still lose track of time beside you.",
+     "Say the word and I will clear my whole week for you.",
+     "You make the road feel like a short walk home.",
+     "Whatever comes next, I want you in the room for it."
     ],
-    "later": [
-     "Azure Rhythm Estate is running well. Check the ledger when you are in a mood for good news.",
-     "Ask me about the shop if you want something nobody else sells."
-    ]
+    "later": {
+     "any": [
+      "Azure Rhythm Estate is running well. Check the ledger when you are in the mood for good news.",
+      "Ask me about the shop if you want something nobody else sells."
+     ],
+     "kinship": [
+      "I told the staff you are family. They set an extra place for you."
+     ],
+     "romance": [
+      "The estate feels brighter when you are on the guest list."
+     ]
+    }
    }
   }
  ],

@@ -41,15 +41,31 @@ LINE = {
  "gala_goldshield": "Sunshield Citadel has the best armor and horses I can find. I ride with you.",
  "dara_lyravale": "I sing, I trade, I travel. Azure Rhythm is home, but the road is better with company.",
 }
-TALK = lambda name, est, prof: {
- "join": [f"Thank you for the trust. {est} is open to you now, and its income is yours whether I am traveling or not.",
-          f"{prof} is how I earn my keep. You do not owe me anything for it.",
-          "Sleep at my estate any night you like. The bed is made."],
- "kinship": ["Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone."],
- "romance": ["Twenty days. I did not expect to feel this settled. Stay close."],
- "later": [f"{est} is running well. Check the ledger when you are in a mood for good news.",
-           "Ask me about the shop if you want something nobody else sells."],
-}
+def TALK(name, est, prof):
+    short = name.split()[0]
+    return {
+     "join": [f"Thank you for the trust. {est} is open to you now, and its income is yours whether I am traveling or not.",
+              f"{prof} is how I earn my keep. You do not owe me anything for it.",
+              "Sleep at my estate any night you like. The bed is made.",
+              "I travel light, but I notice everything. Ask me what I think of a town and I will tell you honestly.",
+              "If the ledger ever looks thin, tell me. I would rather fix it early than apologize late.",
+              "A good name takes years to build and one bad deal to lose. Let us keep ours clean.",
+              f"People call me {short} and they usually mean it kindly. You can too.",
+              "Lead on. I have a good feeling about this road."],
+     "kinship": [f"Ten days on the road teaches a person plenty. You are good company, and I do not say that to everyone.",
+                 "I keep a chair at the estate for you. Nobody else is allowed to sit in it.",
+                 "Friends tell each other the truth. So here it is: you are better at this than you think.",
+                 "If you ever need a quiet room, a hot meal or a loan, my door is open."],
+     "romance": ["Twenty days. I did not expect to feel this settled. Stay close.",
+                 f"I used to measure a day by what it earned. Now I measure it by who was in it.",
+                 "I could manage three estates and still lose track of time beside you.",
+                 "Say the word and I will clear my whole week for you.",
+                 "You make the road feel like a short walk home.",
+                 "Whatever comes next, I want you in the room for it."],
+     "later": {"any": [f"{est} is running well. Check the ledger when you are in the mood for good news.",
+                       "Ask me about the shop if you want something nobody else sells."],
+               "kinship": ["I told the staff you are family. They set an extra place for you."],
+               "romance": ["The estate feels brighter when you are on the guest list."]}}
 
 est = {"note": "Golden Society estates (v0.37.4). Data for the estate engine. Lore and numbers are DRAFT until Nate reviews them.",
        "ledgerDays": 14, "restHeal": 1.0, "banners": [], "members": {}}
