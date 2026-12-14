@@ -1,0 +1,63 @@
+{
+ "_note": "v0.38.5 (DRAFT): houses the Kingdom 7 story fills. The deed flag grants the plot (awardDeed). Occupants appear outside their house only while their `when` rule holds.",
+ "houses": [
+  {
+   "plot": "al_tiger_lily",
+   "deed": "deedTigerLily",
+   "kingdom": 1,
+   "for": "alex",
+   "occupants": [
+    {
+     "npc": "alex_exile",
+     "when": {
+      "flags": [
+       "alexBanished"
+      ]
+     },
+     "note": "Alex lives here once banished"
+    }
+   ]
+  },
+  {
+   "plot": "ly_orange_colonial",
+   "deed": "deedOrangeColonial",
+   "kingdom": 2,
+   "for": "jon",
+   "occupants": [
+    {
+     "npc": "jon_exile",
+     "when": {
+      "flags": [
+       "jonBanished"
+      ]
+     },
+     "note": "Jon lives here once banished"
+    }
+   ]
+  },
+  {
+   "plot": "tg_haven_house",
+   "deed": "deedHavenHouse",
+   "kingdom": 5,
+   "for": "either",
+   "occupants": [
+    {
+     "npc": "alex_haven",
+     "when": {
+      "flags": [
+       "alexSentenced"
+      ]
+     }
+    },
+    {
+     "npc": "jon_haven",
+     "when": {
+      "flags": [
+       "jonSentenced"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
