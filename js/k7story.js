@@ -110,6 +110,23 @@ function k7Sov(sc, fromId) {
     });
   });
 }
+function k7Outcome() {
+  const K = G.S.k7story, F = G.S.flags;
+  if (!K || (!K.done && !K.result)) return null;
+  if (G.partyIds().includes('alex_oriomark')) return 'follower';
+  if (F.alexBanished || F.alexSentenced) return 'banished';
+  if (K.done === 'peace1') return 'treaty';
+  if (K.done === 'peace2') return 'reconcile';
+  if (F.jonBanished || F.jonSentenced) return 'jonout';
+  return null;
+}
+export function k7React(sc, n) {                // v0.38.10: guards and innkeepers react once to how the lair ended
+  const R = G.D.k7story?.react, K = G.S.k7story; if (!R || !K) return false;
+  const kind = /AI guard/.test(n.role || '') ? 'guard' : n.role === 'Innkeeper' ? 'folk' : null; if (!kind) return false;
+  const out = k7Outcome(); if (!out || K.heard?.[n.id]) return false;
+  const pool = R[kind][out]; if (!pool) return false;
+  (K.heard ||= {})[n.id] = out; dialog([[n.name, pool[(n.id.length + out.length) % pool.length]]]); return true;
+}
 export function k7Talk(sc, n) {               // returns true when it took over the conversation
   if (n.id !== 'alex_oriomark' && n.id !== 'jon_lair') return false;
   const C = G.D.k7story, st = G.k7stage(), who = n.id === 'alex_oriomark' ? C.alex : C.jon;

@@ -18,7 +18,7 @@ const C = D.k7story; const all = JSON.stringify(C); assert.ok(!/[–—]/.test(a
 for (const k of ['meet', 'joinSay', 'noSay']) assert.ok(C.alex[k].length >= 2); for (const k of ['step', 'yesSay', 'declineSay', 'joinWarn']) assert.ok(C.jon[k].length >= 2);
 for (const k of ['join', 'help', 'sovereign']) { assert.ok(C.alex.ready[k]); assert.ok(C.jon.ready[k]); }
 // state: new games start at 'start'; the choices set the stage and a flag; old saves get the field from defaults
-assert.equal(G.k7stage(), 'start'); assert.deepEqual(S.k7story, { stage: 'start' });
+assert.equal(G.k7stage(), 'start'); assert.deepEqual(S.k7story, { stage: 'start', heard: {} });
 G.k7Decide('refused'); assert.equal(G.k7stage(), 'refused'); G.k7Decide('help'); assert.equal(G.k7stage(), 'help'); assert.ok(S.flags.k7Stage_help);
 G.k7Decide('sovereign'); assert.equal(G.k7stage(), 'sovereign'); G.k7Decide('join'); assert.equal(G.k7stage(), 'join');
 // the lair is a walk-in dungeon, so the meeting can happen
@@ -58,4 +58,5 @@ S.k7story = { stage: 'help' }; assert.ok(G.k7Won('alex')); assert.equal(S.k7stor
   S3 = fresh('sovereign'); assert.equal(G.k7DuelWin('alex'), 'jon'); assert.equal(G.k7Fate('banish'), 'jon'); assert.ok(S3.flags.jonBanished && S3.flags.jonGone && S3.k7story.done === 'duel'); assert.deepEqual(G.houseOccupants('ly_orange_colonial'), ['jon_exile']);
   S3 = fresh('sovereign'); G.k7DuelWin('jon'); assert.equal(G.k7Fate('sentence'), 'alex'); assert.ok(S3.flags.alexSentenced); assert.deepEqual(G.houseOccupants('tg_haven_house'), ['alex_haven']);
 }
+{ const R = D.k7story.react; for (const k of ['guard','folk']) for (const o of ['follower','banished','treaty','reconcile','jonout']) { assert.ok(R[k][o]?.length >= 1, k + o); assert.ok(!/—/.test(R[k][o].join(''))); } }
 console.log('Alex and Jon meeting tests passed.');

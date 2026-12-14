@@ -135,3 +135,7 @@ Encounter slices: **v0.38.6 The Meeting** (built), **v0.38.7 The Duels** (Jon vs
 - If reconciliation is tried without Jon's friendship it fails and they fall into the Duel. After the Duel the winner asks you to decide the loser's fate: **Banish** (Orange Colonial House for Jon, Tiger Lily Mansion for Alex) or **A gentler sentence** (the Tidegate Haven House in Kingdom 5, with `alex_haven` and `jon_haven` standing outside). The winner offers a 300 gold reward.
 - State: `S.k7story.done` is `peace1`, `peace2` or `duel`, with `winner` for the Duel; flags `k7Peace1`, `k7Peace2`, `alexSentenced`, `jonSentenced`. Code: `k7Peace`, `k7DuelWin`, `k7Fate`, `k7Gold` in `js/state.js` and `k7Sov`, `duelScene` in `js/k7story.js`. Scripts: `data/k7story.json` (`sov`).
 - Still to come: town and guard reactions (v0.38.10); Peace rewards beyond gold (crests, unique items) when you decide.
+
+## 18. Built: After the Lair (v0.38.10, DRAFT)
+- Once the lair story ends (Alex as follower, Alex banished or sentenced, Peace I or II, or Jon leaving), each of Alex's AI guards and every innkeeper says one reaction line the next time you talk to them (sad, worried, hopeful, relieved). Tracked in `S.k7story.heard`. Lines live in `data/k7story.json` under `react`. Alex's legacy stays: all four towns keep their AI guards.
+- Still to come: seal and Kingdom 8 gating, bigger town changes (decor, festival) if you want them.
