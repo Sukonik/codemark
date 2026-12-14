@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.38.8",
+   "name": "The Aftermath",
+   "date": "2026-12-14",
+   "commit": "pending",
+   "summary": "The duels now have consequences. The one you beat asks what happens next: travel with you, or go to a house of their own. Alex is a follower you can recruit. Followers offer you the deed to their house, and banished ones live outside it.",
+   "highlights": [
+    "Keep them as a follower, or send them to their house",
+    "Alex joins as a new follower",
+    "Take or refuse the deed, and the prize",
+    "Banished Alex and Jon stand outside their exile houses"
+   ],
+   "screenshots": [
+    "verdict.jpg",
+    "deed-offer.jpg",
+    "alex-at-tiger-lily.jpg",
+    "jon-at-orange-colonial.jpg",
+    "phone-verdict.jpg"
+   ]
+  },
+  {
    "version": "v0.38.7",
    "name": "The Duels",
    "date": "2026-12-14",
