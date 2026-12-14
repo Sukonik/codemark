@@ -515,7 +515,7 @@ your current house.
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
 | **Latest** | | Always the newest build (currently v0.38.21) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
-| **v0.38.21** Signature Rings | 2026-12-14 | Signature Rings: 16 romance quests and rings | [Play](https://sukonik.github.io/codemark/versions/v0.38.21/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.21/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
+| **v0.38.21** Signature Rings | 2026-12-14 | Signature Rings: 16 romance quests and rings | [Play](https://sukonik.github.io/codemark/versions/v0.38.21/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.21/m/) | [source](https://github.com/Sukonik/codemark/commit/7e9cb5c) |
 | **v0.38.20** Proper Rides | 2026-12-14 | Proper Rides: seated riders and sleek HD vehicle art | [Play](https://sukonik.github.io/codemark/versions/v0.38.20/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.20/m/) | [source](https://github.com/Sukonik/codemark/commit/2a5d455) |
 | **v0.38.19** Garage Art | 2026-12-14 | Garage Art: 18 redrawn bikes, motorcycles and cars | [Play](https://sukonik.github.io/codemark/versions/v0.38.19/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.19/m/) | [source](https://github.com/Sukonik/codemark/commit/73229df) |
 | **v0.38.18** Household Life | 2026-12-14 | Household Life: resident activities and the Estates dropdown | [Play](https://sukonik.github.io/codemark/versions/v0.38.18/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.18/m/) | [source](https://github.com/Sukonik/codemark/commit/8b934b5) |
