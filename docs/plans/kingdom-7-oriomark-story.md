@@ -74,3 +74,10 @@ Names, people and lines are proposals. All 24 residents are `proposed: true`. No
 - Each town has six people: four residents (some gentle demonfolk and elves) and two of Alex's AI guards, variants of Max with Russian-like names (Dozor Katya and Borya, Strazh Misha and Tanya, Shchit Vanya and Lyova, Mayak Zhenya and Sasha). The two inland towns have the newest AIs.
 - Eight shops (two inns, a hot spring with beds), spurs to the Unlit Road, lamps, Penumbra music. Stray wolves and stalkers no longer spawn in the towns.
 - Still to come: plots and housing, town quests, the Bush Wilds mutated mobs, the central kingdom.
+
+## 9. Built: the Bush Wilds and adapted mobs (v0.38.1, DRAFT)
+- Kingdom 7 doubles the share of creatures that adapt (30 to 60 percent): the Unlit Road, the central kingdom, the coast and Alex's lair.
+- The Bush Wilds mutate most: 85 percent adapt, and most are dual or exceptional (two mutations, often an element). More hunters live there: rot hounds, vine lurkers, saber cats by night and velociraptors by day.
+- Alex's four towns are calmer (half the usual rate).
+- Data: `items.json` `adaptations.regions` (built by `tools/build_bush_wilds.py`); the rule is `rollAdaptation(cfg, rnd, place)`.
+- Still to come: Bush Wilds environmental features (dense bush that hides sight lines, mud wallows, spore glow), unique mutated creatures with their own art.

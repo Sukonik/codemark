@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.38.1",
+   "name": "The Bush Wilds",
+   "date": "2026-12-14",
+   "commit": "7a94252",
+   "summary": "Kingdom 7's creatures adapt twice as often, and the Bush Wilds mutate most: 85 percent adapt, mostly with two mutations and often an element. More hunters prowl the Wilds (rot hounds, vine lurkers, saber cats, velociraptors). Alex's towns are calmer.",
+   "highlights": [
+    "Kingdom 7 doubles adaptation chance (30 to 60 percent)",
+    "Bush Wilds: 85 percent adapt, mostly dual or exceptional",
+    "Four new hunters in the Wilds",
+    "Towns are calmer (half rate)",
+    "No save changes"
+   ],
+   "screenshots": [
+    "bush-wilds.jpg"
+   ]
+  },
+  {
    "version": "v0.38.0",
    "name": "Oriomark Towns",
    "date": "2026-12-14",

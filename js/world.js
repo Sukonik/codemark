@@ -798,7 +798,7 @@ export class WorldScene extends Phaser.Scene {
     if (!sl) return;
     sl.maxHp = sl.hp;
     if (sp?.summon) { sl.minion = true; sl.hp = sl.maxHp = Math.max(1, Math.round(sl.cfg.hp * (G.adaptConfig()?.mutations.summoning.hp || 0.35))); return; }
-    const ad = G.rollAdaptation(sl.cfg); if (!ad) return;
+    const ad = G.rollAdaptation(sl.cfg, Math.random, G.placeOfTile(Math.floor(sl.x / T), Math.floor(sl.y / T))); if (!ad) return;
     const A = G.adaptConfig(); sl.ad = ad;
     if (ad.mutations.includes('fortified')) { sl.hp = sl.maxHp = Math.round(sl.hp * A.mutations.fortified.hp); sl.dmgMul = A.mutations.fortified.damage; }
     if (ad.mutations.includes('shielded')) sl.shield = sl.maxShield = Math.round(sl.maxHp * A.mutations.shielded.shield);
