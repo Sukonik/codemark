@@ -75,4 +75,5 @@ const loaded = G.migrate ? G.migrate(old) : old; assert.ok(loaded.estates && loa
   assert.equal(Dd.estates.inherit.length, 4);
   for (const h of Dd.estates.inherit) { const p = rd('land').plots.find(x => x.id === h.plot); assert.ok(p && p.showBuilt && p.prebuilt === h.plot && rd('land').blueprints.find(x => x.id === h.plot).look.startsWith('c_')); assert.ok(rd('properties').houses.some(x => x.plot === h.plot && x.deed === h.deed)); }
 }
+{ const all = G.estateList(); assert.equal(all.length, 16); assert.ok(all.every(e => e.estate && e.kingdom && e.owner), 'every estate can be listed in the dropdown'); }
 console.log('Estate tests passed.');

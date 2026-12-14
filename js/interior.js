@@ -124,6 +124,7 @@ export function homeTargets(sc) {
 export function enterHome(sc, h) {
   const S = G.S; S.pos.x = h.enter[0] * T; S.pos.y = h.enter[1] * T; sc.cameras.main.flash(250, 12, 10, 8); sc.trail.length = 0; sc.refollow();
   toast(h.name, 'gold big'); G.logEvent(`Went inside ${h.name}`); G.autosave();
+  const who = G.residentsOf(h).find(r => r.where === 'in'); if (who) { setTimeout(() => toast(`${who.name.split(' ')[0]}: Welcome home!`, 'good'), 600); }
 }
 export function leaveHome(sc, h) {
   const S = G.S; S.pos.x = h.out[0] * T + 16; S.pos.y = (h.out[1] + 1) * T; sc.cameras.main.flash(250, 240, 230, 200); sc.trail.length = 0; sc.refollow(); G.autosave();

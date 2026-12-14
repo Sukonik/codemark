@@ -981,7 +981,7 @@ export function openMenu(active) {
     { id: 'books', label: 'Daily Profits', render: renderBooks, on: bizOn() },
     { id: 'reports', label: 'Reports', render: renderReports, on: bizOn() },
     { id: 'ventures', label: 'Businesses', render: renderVentures, bind: ventureBind, on: G.ownedVentures().length > 0 || G.S.crew.length > 0 },
-    { id: 'estates', label: 'Estates', render: renderEstates, bind: bindEstates, on: G.estateIds().length > 0 },
+    { id: 'estates', label: 'Estates', render: renderEstates, bind: bindEstates, on: true },
     { id: 'guilds', label: 'Guilds', render: renderGuilds },
     { id: 'teaparty', label: 'Tea Party', render: renderTeaParty, bind: bindTeaParty, on: (G.S.discovered || []).includes('merienda') || G.teaWins() > 0 },
     { id: 'property', label: 'Property', render: renderProperty, bind: bindProperty },
@@ -2798,13 +2798,18 @@ function estateCard(c) {
     </ul>
     <details><summary>Business ledger${c.ledger.length ? ` (last ${c.ledger.length} day${c.ledger.length > 1 ? 's' : ''})` : ''}</summary><ul class="ledger">${led || '<li>No days recorded yet.</li>'}</ul></details></section>`;
 }
+let estSel = null;                                            // v0.38.18: the estate shown on the Estates page
 function renderEstates() {
-  const cs = G.estateCards(), per = cs.reduce((a, c) => a + (c.range[0] + c.range[1]) / 2, 0), life = cs.reduce((a, c) => a + c.lifetime, 0);
-  if (!cs.length) return '<p class="empty">No estates yet. Golden Society members give you the deed to their estate when they join you.</p>';
-  return `<p class="note"><b>Property directory</b>: ${cs.length} of 16 estates. They earn about ${Math.round(per)} gold a day together (${life} so far), even while their owners travel. The morning commerce report lands in your Log and Daily Profits.</p>${cs.map(estateCard).join('')}`;
+  const all = G.estateList(), cs = G.estateCards(), per = cs.reduce((a, c) => a + (c.range[0] + c.range[1]) / 2, 0), life = cs.reduce((a, c) => a + c.lifetime, 0);
+  if (!estSel || !all.some(e => e.id === estSel)) estSel = (all.find(e => e.owned) || all[0]).id;
+  const cur = all.find(e => e.id === estSel), card = cs.find(c => c.id === estSel);
+  const opts = all.map(e => `<option value="${esc(e.id)}" ${e.id === estSel ? 'selected' : ''}>${esc(e.estate)} · Kingdom ${e.kingdom}${e.owned ? '' : ' (not yet yours)'}</option>`).join('');
+  const body = card ? estateCard(card) : `<section class="estate"><h3 class="section">${esc(cur.estate)}</h3><p class="note">Kingdom ${cur.kingdom} · home of ${esc(cur.owner)} · pays ${cur.range[0]} to ${cur.range[1]} gold a day once it is yours.<br>${esc(cur.text)}${cur.country ? `<br>Built as ${esc(cur.country)}.` : ''}</p><p class="empty">${esc(cur.owner)} hands you the deed when they join you. Find them in their home town.</p></section>`;
+  return `<p class="note"><b>Property directory</b>: ${cs.length} of 16 estates. ${cs.length ? `They earn about ${Math.round(per)} gold a day together (${life} so far), even while their owners travel. The morning commerce report lands in your Log and Daily Profits.` : 'Golden Society members give you the deed to their estate when they join you.'}</p>
+  <label class="row"><span class="grow"><b>Estate</b></span><select data-estsel aria-label="Choose an estate">${opts}</select></label>${body}`;
 }
 function bindEstates(body) {
-  body.onchange = e => { const b = e.target.closest('[data-ebanner]'); if (b) { G.estateBanner(b.dataset.ebanner, b.value); renderSheet(); } };
+  body.onchange = e => { const sel = e.target.closest('[data-estsel]'); if (sel) { estSel = sel.value; renderSheet(); return; } const b = e.target.closest('[data-ebanner]'); if (b) { G.estateBanner(b.dataset.ebanner, b.value); renderSheet(); } };
   body.onclick = e => {
     const q = a => e.target.closest(`[data-${a}]`)?.dataset[a];
     if (q('esleep')) { closeSheet(); UI.handlers.onSleep(true); }
