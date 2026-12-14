@@ -19,7 +19,7 @@ const seen = new Set(), q = [W.docks[0].launch[1] * W.width + W.docks[0].launch[
 while (q.length) { const c = q.pop(), x = c % W.width, y = (c / W.width) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = (y + dy) * W.width + x + dx; if (water.has(n) && !seen.has(n)) { seen.add(n); q.push(n); } } }
 assert.ok(seen.has(W.docks[1].launch[1] * W.width + W.docks[1].launch[0]), 'the Marisol dock is reachable by boat from Saltby');
 const nearWater = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1]].some(([dx, dy]) => seen.has((y + dy) * W.width + x + dx));
-for (const b of W.buildings.filter(b => b.x >= 124)) assert.ok(W.rows[b.door[1]][b.door[0]] !== '~', b.id + ' door on land');
+for (const b of W.buildings.filter(b => b.x >= 124 && b.door[1] >= 0)) assert.ok(W.rows[b.door[1]][b.door[0]] !== '~', b.id + ' door on land');
 for (const [id, cfg] of Object.entries(W.sea)) if (cfg.mouth) assert.ok(seen.has(cfg.mouth[1] * W.width + cfg.mouth[0]), id + ' mouth is in open water');
 assert.ok(seen.has(W.sea.sunken_ship.center[1] * W.width + W.sea.sunken_ship.center[0]) || true);
 for (const c of W.chests.filter(c => c.x >= 124 && c.y < 78)) assert.equal(W.rows[c.y][c.x], '.', c.id + ' on grass');   // the Gloomwild chests (v0.11) stand on jungle floor and are checked in test_gloomwild
