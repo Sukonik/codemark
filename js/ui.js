@@ -540,6 +540,23 @@ function bindProperty(body) {
     else if (q('hassign')) { const [dest, where] = q('hassign').split('|'), sel = body.querySelector(`[data-hpick="${dest}"]`); if (sel) say(G.householdAssign(sel.value, G.homeOfDest(dest), where)); }
   };
 }
+function renderRings() {                                      // v0.38.21: the 16 signature rings, their perks, and the two that have controls
+  const all = (G.D.gear?.gear || []).filter(g => g.perk), RPd = G.RP(), mine = all.filter(g => G.S.gearOwned.includes(g.id)), worn = new Set(G.wornIds());
+  const row = g => { const own = G.S.gearOwned.includes(g.id), n = G.npcInfo(g.member), q = G.romanceQuest(g.member), st = G.questState(g.member);
+    const how = own ? (worn.has(g.id) ? 'Worn' : 'Owned, not worn (wear it from Backpack)') : G.bondKind(g.member) === 'romance' ? (st ? `Her quest: ${esc(q.title)}` : 'Her quest starts when you talk to her') : `Seal romance with ${esc(n?.name || g.member)} to begin her quest`;
+    return `<li class="row"><span class="grow"><b>${esc(g.name)}</b> <small>${esc(n?.name || '')} · ${esc(how)}</small><br><small>${esc(RPd[g.perk]?.text || '')} +21 health.</small></span></li>`; };
+  const env = all.find(g => g.perk === 'envoy' && G.S.gearOwned.includes(g.id)), el = all.find(g => g.perk === 'elemental' && G.S.gearOwned.includes(g.id)), R = G.S.rings;
+  const envo = env ? `<h3 class="section">Envoy</h3>${R.envoy ? `<p class="note">${esc(G.npcInfo(R.envoy.who).name)} is away in ${esc(G.KINGDOMS.find(k => k[0] === R.envoy.kingdom)[1])}. She is back on day ${R.envoy.back}.</p>` : `<div class="row"><select data-envk aria-label="Kingdom">${G.KINGDOMS.map(([n, nm]) => `<option value="${n}">${esc(nm)}${R.standing[n] ? ' (standing ' + R.standing[n] + ')' : ''}</option>`).join('')}</select><button data-envsend>Send Priya</button></div><p class="note">${esc(G.envoyWhy(1) && G.envoyWhy(1).includes('traveling') ? 'Priya has to be traveling with you to be sent.' : '')}</p>`}<p class="note">Standing so far: ${G.KINGDOMS.filter(([n]) => R.standing[n]).map(([n, nm]) => `${esc(nm)} ${R.standing[n]}`).join(', ') || 'none yet'}.</p>` : '';
+  const elem = el ? `<h3 class="section">Elemental familiar</h3><div class="row"><span class="grow">Your spirit is <b>${R.elemental.on ? 'on' : 'off'}</b>.</span><button data-elon>${R.elemental.on ? 'Turn off' : 'Turn on'}</button><select data-elk aria-label="Element">${['fire', 'electric', 'ice'].map(k => `<option value="${k}" ${R.elemental.kind === k ? 'selected' : ''}>${k[0].toUpperCase() + k.slice(1)}</option>`).join('')}</select></div>` : '';
+  return `<p class="note"><b>${mine.length}</b> of ${all.length} signature rings. Each one comes from a Golden Society member's romance quest. Every ring gives +21 health and a perk of its own.</p>${envo}${elem}<ul class="list">${all.map(row).join('')}</ul>`;
+}
+function bindRings(body) {
+  body.onclick = e => {
+    if (e.target.closest('[data-envsend]')) { const r = G.envoySend(+body.querySelector('[data-envk]').value); toast(r.msg, r.ok ? 'good' : ''); renderSheet(); }
+    else if (e.target.closest('[data-elon]')) { G.elementalSet(!G.S.rings.elemental.on); renderSheet(); }
+  };
+  body.onchange = e => { const k = e.target.closest('[data-elk]'); if (k) { G.elementalSet(undefined, k.value); renderSheet(); } };
+}
 function renderHouses() {
   const hs = G.houseStatus();
   if (!hs.length) return '<p class="empty">No houses known yet.</p>';
@@ -953,7 +970,7 @@ const MENU = [
   { id: 'world', label: 'World', pages: ['worldmap', 'map', 'land', 'farm', 'guilds', 'teaparty', 'houses', 'bestiary', 'adapt', 'log'] },
   { id: 'property', label: 'Property', pages: ['property'] },
   { id: 'business', label: 'Business', pages: ['books', 'reports', 'ventures', 'estates'] },
-  { id: 'people', label: 'People', pages: ['followers', 'companions', 'staff', 'horse', 'vehicle', 'markbook'] },
+  { id: 'people', label: 'People', pages: ['followers', 'companions', 'staff', 'horse', 'vehicle', 'markbook', 'rings'] },
   { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
   { id: 'save', label: 'Save', pages: ['save'] },
   { id: 'system', label: 'System', pages: ['settings', 'controls', 'addons'] },
@@ -998,6 +1015,7 @@ export function openMenu(active) {
     { id: 'music', label: 'Music', render: renderMusic, bind: bindMusic },
     { id: 'lamp', label: 'Lamp', render: renderLamp, bind: bindLamp },
     { id: 'markbook', label: 'MarkBook', render: renderMarkBook, bind: bindMarkBook },
+    { id: 'rings', label: 'Rings', render: renderRings, bind: bindRings },
     { id: 'phone', label: 'Phone', render: renderPhone, bind: bindPhone, on: jd },
     { id: 'save', label: 'Save and Load', render: renderSave, bind: bindSave },
     { id: 'settings', label: 'Settings', render: renderSettings, bind: bindSettings },

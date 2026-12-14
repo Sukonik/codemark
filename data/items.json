@@ -2731,6 +2731,166 @@
    "icon": "pile",
    "cat": "quest",
    "blurb": "A deed stamped in three languages: whoever holds the Banknote Stack owns a controlling share of a bank. The bank is not in this kingdom. DRAFT."
+  },
+  {
+   "id": "gsq_rena_hartwell",
+   "name": "Granny Hartwell's soup pot",
+   "value": 0,
+   "color": "#d98a4a",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "Rena's keepsake. Bring it to her. DRAFT."
+  },
+  {
+   "id": "gsq_bella_kingsley",
+   "name": "Bella's first song sheet",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "Bella's keepsake. Bring it to her. DRAFT."
+  },
+  {
+   "id": "gsq_gia_rosavelle",
+   "name": "The first emerald",
+   "value": 0,
+   "color": "#e8b04a",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "Gia's keepsake. Bring it to her. DRAFT."
+  },
+  {
+   "id": "gsq_vera_highgarden",
+   "name": "A spool of moonthread",
+   "value": 0,
+   "color": "#b8a8ff",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "Vera's keepsake. Bring it to her. DRAFT."
+  },
+  {
+   "id": "gsq_kira_kingswell",
+   "name": "Kira's first ledger",
+   "value": 0,
+   "color": "#d86a8a",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "Kira's keepsake. Bring it to her. DRAFT."
+  },
+  {
+   "id": "gsq_priya_chandara",
+   "name": "The mentor's letter",
+   "value": 0,
+   "color": "#c88aff",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "Priya's keepsake. Bring it to her. DRAFT."
+  },
+  {
+   "id": "gsq_cora_kestrel",
+   "name": "The thing that bit",
+   "value": 0,
+   "color": "#e8b06a",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "Cora's keepsake. Bring it to her. DRAFT."
+  },
+  {
+   "id": "gsq_stella_highgarden",
+   "name": "Stella's first pin",
+   "value": 0,
+   "color": "#9ad0ff",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "Stella's keepsake. Bring it to her. DRAFT."
+  },
+  {
+   "id": "gsq_gala_goldshield",
+   "name": "Gala's first shield",
+   "value": 0,
+   "color": "#f0c860",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "Gala's keepsake. Bring it to her. DRAFT."
+  },
+  {
+   "id": "gsq_gina_castellan",
+   "name": "The dented gauntlet",
+   "value": 0,
+   "color": "#9aa8b8",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "Gina's keepsake. Bring it to her. DRAFT."
+  },
+  {
+   "id": "gsq_kora_kingswell",
+   "name": "Mother's seed jar",
+   "value": 0,
+   "color": "#5ad08a",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "Kora's keepsake. Bring it to her. DRAFT."
+  },
+  {
+   "id": "gsq_klea_kingswell",
+   "name": "The gong mallet",
+   "value": 0,
+   "color": "#ffd36a",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "Klea's keepsake. Bring it to her. DRAFT."
+  },
+  {
+   "id": "gsq_jenna_larkwood",
+   "name": "The stage lens",
+   "value": 0,
+   "color": "#ffe9a0",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "Jenna's keepsake. Bring it to her. DRAFT."
+  },
+  {
+   "id": "gsq_madi_bellrose",
+   "name": "The rose-garden songbook",
+   "value": 0,
+   "color": "#ff9ab8",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "Madi's keepsake. Bring it to her. DRAFT."
+  },
+  {
+   "id": "gsq_dara_lyravale",
+   "name": "Dara's travel chart",
+   "value": 0,
+   "color": "#7ac8ff",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "Dara's keepsake. Bring it to her. DRAFT."
+  },
+  {
+   "id": "gsq_mya_thalia_storm",
+   "name": "The storm drumskin",
+   "value": 0,
+   "color": "#8a8aa8",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "Mya's keepsake. Bring it to her. DRAFT."
   }
  ],
  "fishing": {

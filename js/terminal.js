@@ -62,7 +62,7 @@ export function tryCast(id, now = Date.now()) {
   if (!S.magic.known.includes(id)) return { ok: false, lines: [`You have not learned ${sp.name}.`] };
   const wait = (S.magic.cooldownUntil[id] || 0) - now;
   if (wait > 0) return { ok: false, lines: [`${sp.name} is cooling down (${Math.ceil(wait / 1000)}s).`] };
-  if (S.mana < sp.mana) return { ok: false, lines: [`Not enough mana (${Math.floor(S.mana)} of ${sp.mana}).`] };
-  S.mana -= sp.mana; S.magic.cooldownUntil[id] = now + sp.cooldown * 1000;
+  const cost = G.manaCost(sp); if (S.mana < cost) return { ok: false, lines: [`Not enough mana (${Math.floor(S.mana)} of ${cost}).`] };
+  S.mana -= cost; S.magic.cooldownUntil[id] = now + sp.cooldown * 1000;
   return { ok: true, spell: sp, lines: [`EXECUTION SUCCESS: ${sp.name}`] };
 }

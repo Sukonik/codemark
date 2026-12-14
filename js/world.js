@@ -17,6 +17,7 @@ import { k7Talk, k7React } from './k7story.js';
 import { goldenInherit } from './inherit.js';
 import { residentTalk, residentActivity } from './household.js';
 import { openCache, cacheArt } from './cache.js';
+import { updateElemental } from './elemental.js';
 import { makeVehicleArt, SEAT, VEHICLE_SIZE, VEHICLE_SCALE } from './vehart.js';
 import { updateHomeArt, homeTargets, homeDoor, useHomeFeature } from './interior.js';
 import { setupDungeons, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
@@ -440,7 +441,7 @@ export class WorldScene extends Phaser.Scene {
       this.checkPlaces(); this.hazards(); jonWatch(this);
       if (G.pathDue() && !this.slimes.some(sl => Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) < 260)) openPathChoice();
       this.regenAcc += secs;
-      if (this.regenAcc >= 4 / (1 + G.songBuff('regen') / 100) && S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + 1); this.regenAcc = 0; refreshHud(); }
+      if (this.regenAcc >= 4 / ((1 + G.songBuff('regen') / 100) * G.perkVal('regen_drops', 'regen', 1) || 1) && S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + 1); this.regenAcc = 0; refreshHud(); }
     }
     this.saveAcc += delta;
     if (this.saveAcc > 20000) { this.saveAcc = 0; G.autosave(); }
@@ -449,7 +450,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); updateDungeons(this, time, delta);
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
     this.updateFollowers(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateFish(time); this.updateStrays(time); this.updateHomeDogs(time);
-    updateHomeArt(this); cacheArt(this); this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
+    updateHomeArt(this); cacheArt(this); updateElemental(this, time); this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
     this.updateWalkers(time, delta);
     this.syncSprites(time);
     this.updateDark();
@@ -712,7 +713,7 @@ export class WorldScene extends Phaser.Scene {
         if (sl.hp <= 0) continue;
       }
       if (sl.turnedUntil) { if (time < sl.turnedUntil) { this.turnedTick(sl, time, dt, d); continue; } sl.turnedUntil = 0; sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); }   // v0.20.2: Hollow Command wears off
-      const stunned = time < sl.stunUntil, calm = G.nowMin() < (sl.calmUntil || 0) || (cfg.neutral && !sl.provoked) || (cfg.keyHunt && !(G.S.inv.coral_key > 0 || G.S.inv.scarlet_key > 0) && !sl.provoked) || (cfg.jungle && cfg.tier === 'common' && G.songBuff('calmJungle') > 0), slow = time < (sl.slowUntil || 0) ? 0.4 : 1;
+      const stunned = time < sl.stunUntil, calm = G.nowMin() < (sl.calmUntil || 0) || (cfg.neutral && !sl.provoked) || (cfg.keyHunt && !(G.S.inv.coral_key > 0 || G.S.inv.scarlet_key > 0) && !sl.provoked) || (cfg.jungle && cfg.tier === 'common' && G.songBuff('calmJungle') > 0) || (!sl.provoked && !cfg.dboss && G.hasPerk('calm') && (G.RP().calm.tiers || []).includes(cfg.tier)), slow = time < (sl.slowUntil || 0) ? 0.4 : 1;
       if (sl.ad || sl.label) this.adaptTick(sl, time, dt, d);   // v0.36.3
       if (cfg.sea) { if (this.seaMob(sl, i, dt, time, delta, d, stunned, calm)) continue; else continue; }
       if (sl.shock && time >= sl.shock.next) { sl.shock.next = time + sl.shock.every; sl.shock.n--; this.float(sl.x, sl.y - 36, '⚡', '#ffe46a'); this.hurtSlime(sl, sl.shock.dmg); if (sl.shock.n <= 0) sl.shock = null; if (sl.hp <= 0) continue; }
@@ -1161,9 +1162,9 @@ export class WorldScene extends Phaser.Scene {
     const lvl = G.skillLevel(r.cfg.skill);
     this.tweens.add({ targets: r.s, x: r.s.x + 2, duration: 40, yoyo: true, repeat: 1 });
     if (Math.random() > Math.min(0.95, r.cfg.chance + 0.03 * (lvl - 1) + G.weaponGather(r.cfg.skill))) { this.float(r.s.x, r.s.y - 30, 'miss', '#ccc'); return; }
-    G.give(r.cfg.item, 1);
+    const gx = 1 + G.perkVal('gatherer', 'extra', 0); G.give(r.cfg.item, gx);
     G.addXp(r.cfg.skill, r.cfg.xp);
-    this.float(r.s.x, r.s.y - 34, `+1 ${G.item(r.cfg.item).name}`, '#f3e3a8');
+    this.float(r.s.x, r.s.y - 34, `+${gx} ${G.item(r.cfg.item).name}`, '#f3e3a8');
     const bonus = G.miningBonus(r.cfg); if (bonus) { G.give(bonus, 1); this.float(r.s.x, r.s.y - 52, `+1 ${G.item(bonus).name}`, '#e8c01a'); }
     r.down = this.time.now + r.cfg.respawn * 1000; this.cut.add(r);
     for (const d of r.cfg.drops || []) if (Math.random() < d.chance) { G.give(d.item, 1); this.float(r.s.x + 10, r.s.y - 52, `+1 ${G.item(d.item).name}`, '#9fe08a'); }   // v0.24.1: fruit and crafting items
@@ -1341,7 +1342,7 @@ export class WorldScene extends Phaser.Scene {
     const r = tryCast(id);
     if (!r.ok) return r;
     const S = G.S, sp = r.spell;
-    const refund = () => { S.mana = Math.min(G.D.magic.mana.max, S.mana + sp.mana); S.magic.cooldownUntil[id] = 0; refreshMana(); };
+    const refund = () => { S.mana = Math.min(G.D.magic.mana.max, S.mana + G.manaCost(sp)); S.magic.cooldownUntil[id] = 0; refreshMana(); };
     const nearest = range => { let best = null, bd = range; for (const m of this.slimes) { if (m.hp <= 0 || m.cfg.neutral && !m.provoked || time0(m)) continue; const d = Math.hypot(m.x - S.pos.x, m.y - S.pos.y); if (d < bd) { bd = d; best = m; } } return best; };
     const time0 = m => (m.turnedUntil || 0) > this.time.now;   // v0.20.2: a foe fighting for you is not a target
     if (sp.tether || sp.hollow || sp.covenant) {   // v0.20.2: Black Magic of the BlackBeast Order
@@ -1430,7 +1431,7 @@ export class WorldScene extends Phaser.Scene {
     const ring = this.add.circle(S.pos.x, S.pos.y - 8, 12, 0xff8a30, 0.35).setStrokeStyle(4, 0xffd36a).setDepth(7000);
     this.tweens.add({ targets: ring, radius: sp.radius, alpha: 0, duration: 420, onComplete: () => ring.destroy() });
     let hit = 0;
-    for (const sl of [...this.slimes]) if (Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) <= sp.radius) { sl.by = null; this.hurtSlime(sl, sp.damage); hit++; }
+    for (const sl of [...this.slimes]) if (Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) <= sp.radius) { sl.by = null; this.hurtSlime(sl, sp.damage); hit++; if (sp.stunSecs && sl.hp > 0 && !sl.cfg.dboss) { sl.stunUntil = this.time.now + sp.stunSecs * 1000; this.float(sl.x, sl.y - 50, 'stunned', '#ffd36a'); } }
     G.logEvent(`Cast ${sp.name}` + (hit ? ` (hit ${hit})` : ''));
     refreshMana();
     return { ...r, lines: [...r.lines, hit ? `Enemies hit: ${hit}` : 'No enemies in range.'] };

@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.38.21",
+   "name": "Signature Rings",
+   "date": "2026-12-14",
+   "commit": "7e9cb5c",
+   "summary": "Each of the 16 Golden Society members has a romance quest that ends in her signature ring: +21 health and a perk of its own, from doubled estate income to an elemental familiar.",
+   "highlights": [
+    "16 romance quests with a hidden keepsake each",
+    "16 signature rings, +21 health and a unique perk each",
+    "A Rings page in Menu > People",
+    "An elemental familiar, an envoy, weekly weapons and armor, daily outfits and more",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "rings-page.jpg",
+    "elemental.jpg",
+    "phone-rings-page.jpg"
+   ]
+  },
+  {
    "version": "v0.38.20",
    "name": "Proper Rides",
    "date": "2026-12-14",

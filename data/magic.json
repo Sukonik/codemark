@@ -394,6 +394,18 @@
     "radius": 62
    },
    "blurb": "A ring of still water circles you for fourteen seconds. It mends you a little and splashes foes that step too close. A road spell from the dry country. DRAFT lore."
+  },
+  {
+   "id": "red.vocalblast",
+   "school": "red",
+   "tier": 1,
+   "name": "Vocal Blast",
+   "mana": 14,
+   "damage": 16,
+   "radius": 104,
+   "cooldown": 7,
+   "stunSecs": 2,
+   "blurb": "A note so loud it rattles every foe near you and stuns them for a moment. From Bella's Crown-Note Ring. DRAFT."
   }
  ],
  "mana": {

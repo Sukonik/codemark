@@ -15,7 +15,7 @@ assert.equal(ids.length, 16);
 for (const m of D.golden.members) {
   const f = G.followerDef(m.id), e = G.estateDef(m.id), it = G.item(e?.ware);
   assert.ok(f && f.society, m.id + ' follower'); assert.ok(e, m.id + ' estate'); assert.ok(it, m.id + ' ware exists');
-  assert.deepEqual(e.gold, m.gold); assert.ok(!f.guild && !f.duel && !f.rescue && !f.quest, m.id + ' has no gate');
+  assert.deepEqual(e.gold, m.gold); assert.ok(!f.guild && !f.duel && !f.rescue, m.id + ' has no gate');
   assert.ok(G.npcInfo(m.id)?.proposed, m.id + ' npc is proposed');
   assert.ok(!/—|–/.test(JSON.stringify(f.talk) + f.join), m.id + ' no em dashes');
 }

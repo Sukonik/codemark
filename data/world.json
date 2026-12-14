@@ -8759,6 +8759,102 @@
    "name": "East dock edge",
    "x": 116,
    "y": 22
+  },
+  {
+   "id": "cache_gs_rena_hartwell",
+   "name": "Old washhouse by the river",
+   "x": 116,
+   "y": 435
+  },
+  {
+   "id": "cache_gs_bella_kingsley",
+   "name": "Abandoned bandstand",
+   "x": 823,
+   "y": 252
+  },
+  {
+   "id": "cache_gs_gia_rosavelle",
+   "name": "Fountain in the old square",
+   "x": 116,
+   "y": 496
+  },
+  {
+   "id": "cache_gs_vera_highgarden",
+   "name": "Lily pond at midnight",
+   "x": 107,
+   "y": 408
+  },
+  {
+   "id": "cache_gs_kira_kingswell",
+   "name": "Under the old bridge",
+   "x": 98,
+   "y": 483
+  },
+  {
+   "id": "cache_gs_priya_chandara",
+   "name": "Lost caravan trunk",
+   "x": 741,
+   "y": 616
+  },
+  {
+   "id": "cache_gs_cora_kestrel",
+   "name": "Hillside burrow",
+   "x": 75,
+   "y": 227
+  },
+  {
+   "id": "cache_gs_stella_highgarden",
+   "name": "Old wishing well",
+   "x": 95,
+   "y": 404
+  },
+  {
+   "id": "cache_gs_gala_goldshield",
+   "name": "Old tourney field",
+   "x": 184,
+   "y": 572
+  },
+  {
+   "id": "cache_gs_gina_castellan",
+   "name": "Arena sand pit",
+   "x": 187,
+   "y": 566
+  },
+  {
+   "id": "cache_gs_kora_kingswell",
+   "name": "Hot spring garden",
+   "x": 72,
+   "y": 476
+  },
+  {
+   "id": "cache_gs_klea_kingswell",
+   "name": "Mountain overlook",
+   "x": 102,
+   "y": 474
+  },
+  {
+   "id": "cache_gs_jenna_larkwood",
+   "name": "Old woodland stage",
+   "x": 93,
+   "y": 391
+  },
+  {
+   "id": "cache_gs_madi_bellrose",
+   "name": "Rose wall corner",
+   "x": 89,
+   "y": 253
+  },
+  {
+   "id": "cache_gs_dara_lyravale",
+   "name": "Lighthouse base",
+   "x": 818,
+   "y": 406
+  },
+  {
+   "id": "cache_gs_mya_thalia_storm",
+   "name": "Hilltop standing stone",
+   "x": 825,
+   "y": 282
   }
  ],
  "fires": [
