@@ -495,7 +495,7 @@ your current house.
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
 | **Latest** | | Always the newest build (currently v0.38.11) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
-| **v0.38.11** Pet Limits | 2026-12-14 | Pet Limits: 4 of each pet kind, 6 horses | [Play](https://sukonik.github.io/codemark/versions/v0.38.11/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.11/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
+| **v0.38.11** Pet Limits | 2026-12-14 | Pet Limits: 4 of each pet kind, 6 horses | [Play](https://sukonik.github.io/codemark/versions/v0.38.11/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.11/m/) | [source](https://github.com/Sukonik/codemark/commit/ac66cf8) |
 | **v0.38.10** After the Lair | 2026-12-14 | After the Lair: town reactions to the ending | [Play](https://sukonik.github.io/codemark/versions/v0.38.10/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.10/m/) | [source](https://github.com/Sukonik/codemark/commit/fc88c23) |
 | **v0.38.9** The Sovereign Path | 2026-12-14 | The Sovereign Path: Peace Resolution I and II, and the Duel | [Play](https://sukonik.github.io/codemark/versions/v0.38.9/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.9/m/) | [source](https://github.com/Sukonik/codemark/commit/897cecc) |
 | **v0.38.8** The Aftermath | 2026-12-14 | The Aftermath: followers, banishment, deeds and exile residents | [Play](https://sukonik.github.io/codemark/versions/v0.38.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.8/m/) | [source](https://github.com/Sukonik/codemark/commit/59976da) |

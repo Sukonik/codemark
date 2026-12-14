@@ -4,7 +4,7 @@
    "version": "v0.38.11",
    "name": "Pet Limits",
    "date": "2026-12-14",
-   "commit": "pending",
+   "commit": "ac66cf8",
    "summary": "Pet limits fixed: you can keep 4 of each kind (dogs, cats, eagles, fish) and 6 horses. One of each kind still travels with you.",
    "highlights": [
     "4 dogs, 4 cats, 4 eagles, 4 fish, 6 horses",
