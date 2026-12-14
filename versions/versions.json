@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.38.20",
+   "name": "Proper Rides",
+   "date": "2026-12-14",
+   "commit": "2a5d455",
+   "summary": "Riders now sit instead of standing on their rides: in the saddle on bikes, motorcycles and horses, and behind the glass in cars. All 18 vehicles are redrawn sleeker at double resolution.",
+   "highlights": [
+    "Riders sit on bikes, motorcycles and horses, and show through the glass in cars",
+    "18 vehicles redrawn: sleeker curves, shading, alloys and glass",
+    "Shop and Vehicle page previews use the new art",
+    "No save changes"
+   ],
+   "screenshots": [
+    "ride-coupe.jpg",
+    "ride-moto.jpg",
+    "ride-bike.jpg",
+    "ride-horse.jpg",
+    "ride-royal.jpg",
+    "shop-previews.jpg",
+    "phone-ride-moto.jpg"
+   ]
+  },
+  {
    "version": "v0.38.19",
    "name": "Garage Art",
    "date": "2026-12-14",

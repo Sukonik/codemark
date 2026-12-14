@@ -17,7 +17,7 @@ import { k7Talk, k7React } from './k7story.js';
 import { goldenInherit } from './inherit.js';
 import { residentTalk, residentActivity } from './household.js';
 import { openCache, cacheArt } from './cache.js';
-import { makeVehicleArt } from './vehart.js';
+import { makeVehicleArt, SEAT, VEHICLE_SIZE, VEHICLE_SCALE } from './vehart.js';
 import { updateHomeArt, homeTargets, homeDoor, useHomeFeature } from './interior.js';
 import { setupDungeons, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
 
@@ -572,10 +572,22 @@ export class WorldScene extends Phaser.Scene {
       w.lx = sp.x; w.ly = sp.y;
     }
   }
+  seatRider(riding, bob) {                                                   // v0.38.20 Proper rides: hide the rider's legs, lower them into the seat and tuck them behind the handlebars or the glass
+    const pl = this.player, S = G.S;
+    if (!riding) { if (this.riderCrop) { pl.setCrop(); this.riderCrop = false; } return; }
+    const vr = G.vehRiding(), v = vr && S.vehicles.owned.find(o => o.uid === S.vehicles.active), cfg = vr ? SEAT[v?.type] : SEAT.horse; if (!cfg) return;
+    const fh = pl.frame.height, fw = pl.frame.width, ch = Math.round(fh * cfg.frac), sc = pl.scaleY, flip = pl.flipX;
+    let seatY, dx = 0;
+    if (vr) { const H = VEHICLE_SIZE[v.type]?.[1] || 40; seatY = (S.pos.y + 4) - 0.85 * H + cfg.y; dx = flip ? -cfg.dx : cfg.dx; }
+    else { seatY = S.pos.y - 25; dx = flip ? 3 : -3; }
+    pl.setCrop(0, 0, fw, ch); this.riderCrop = true;
+    pl.setPosition(S.pos.x + dx, seatY + (pl.originY * fh - ch) * sc - bob * 0.5).setDepth(S.pos.y + (vr ? 0.2 : 1));
+  }
   syncSprites(time) {
     const S = G.S, bob = this.moving ? Math.abs(Math.sin(time / 90)) * 2.5 : 0;
     const riding = !!((S.mounts.riding && S.mounts.horse) || G.vehRiding()) && !this.sailing;
     this.player.setPosition(S.pos.x, S.pos.y - bob - (riding ? (G.vehRiding() ? 9 : 13) : 0)).setDepth(S.pos.y + (riding ? 1 : 0));
+    this.seatRider(riding, bob);   // v0.38.20: riders sit in the saddle instead of standing on the ride
     const lg = G.followerGap('lumen') - 17, lsh = G.compShown('lumen');   // v0.14.5: Lumen's follow distance (13 to 47 px) and show/hide
     let tx = S.pos.x + (this.player.flipX ? 13 + lg : -13 - lg), ty = S.pos.y - 36 + Math.sin(time / 380) * 3;   // hovers close at the shoulder
     if (this.lumenH) {                                                   // human form: walks beside you, with the glow above their head
@@ -1976,8 +1988,8 @@ export class WorldScene extends Phaser.Scene {
       seen.add(v.uid);
       const own = v.model && this.textures.exists(`veh_${v.model}_b`), tex = own ? `veh_${v.model}_b` : t.sprite;   // v0.38.19: each model has its own drawing (a tinted body and an untinted detail layer)
       let sp = this.vehS[v.uid]; if (!sp) { sp = this.vehS[v.uid] = this.add.image(0, 0, tex).setOrigin(0.5, 0.85); }
-      sp.setTexture(tex).setTint(Phaser.Display.Color.HexStringToColor(v.color).color).setVisible(true);
-      this.vehD ||= {}; let dt = this.vehD[v.uid]; if (own) { if (!dt) dt = this.vehD[v.uid] = this.add.image(0, 0, `veh_${v.model}_d`).setOrigin(0.5, 0.85); dt.setTexture(`veh_${v.model}_d`).setVisible(true); } else if (dt) dt.setVisible(false);
+      sp.setTexture(tex).setTint(Phaser.Display.Color.HexStringToColor(v.color).color).setScale(own ? 1 / VEHICLE_SCALE : 1).setVisible(true);
+      this.vehD ||= {}; let dt = this.vehD[v.uid]; if (own) { if (!dt) dt = this.vehD[v.uid] = this.add.image(0, 0, `veh_${v.model}_d`).setOrigin(0.5, 0.85); dt.setTexture(`veh_${v.model}_d`).setScale(1 / VEHICLE_SCALE).setVisible(true); } else if (dt) dt.setVisible(false);
       if (riding) { sp.setPosition(S.pos.x, S.pos.y + 4).setDepth(S.pos.y).setFlipX(this.player.flipX ? true : false); sp.y += this.moving ? Math.sin(time / 60) * 0.8 : 0; }
       else sp.setPosition(v.spot.x * T + 16, v.spot.y * T + 28).setDepth(v.spot.y * T + 28).setFlipX(false);
       if (dt && own) dt.setPosition(sp.x, sp.y).setDepth(sp.depth + 0.5).setFlipX(sp.flipX);
