@@ -30,4 +30,20 @@ for (const [who, P] of [['alex', C.alex], ['jon', C.jon]]) {
 }
 assert.equal(C.alex.def.art, 'tp_alex'); assert.ok(C.alex.def.paper && C.alex.def.paper.coatc); assert.ok(C.fight.ally.everyMs >= 3000 && C.fight.ally.yourHealth > 0);
 S.k7story = { stage: 'help' }; assert.ok(G.k7Won('alex')); assert.equal(S.k7story.result, 'alex'); assert.ok(S.flags.k7Won_alex);
+// v0.38.8 the aftermath: followers, the verdict, deeds, exile residents
+{ const A = C.after; assert.ok(!/[–—]/.test(JSON.stringify(A)) && A.prize > 0);
+  for (const who of ['alex', 'jon']) { assert.ok(A.ask[who] && A.followSay[who].length >= 2 && A.banishSay[who].length >= 2 && A.deedAsk[who] && A.done.follow[who] && A.done.banish[who]); }
+  assert.ok(G.followerDef('alex_oriomark'), 'Alex is a follower'); assert.ok(G.followerDef('jon_saphir'));
+  const ex = id => D.npcs.npcs.find(n => n.id === id), ph = id => rd('land').plots.find(p => p.id === id);
+  assert.equal(ex('alex_exile').needsFlag, 'alexBanished'); assert.equal(ex('jon_exile').needsFlag, 'jonBanished'); assert.ok(ph('al_tiger_lily') && ph('ly_orange_colonial'));
+  for (const id of ['alex_exile', 'jon_exile']) assert.ok(rd('sprites').people[id], id + ' art');
+  // help path: Jon joins, Alex is beaten and is sent away: Tiger Lily Mansion is his
+  G.setState(G.newState('T', 'H', crest)); let S2 = G.S; G.k7Decide('help'); assert.ok(G.k7Ally('jon')); assert.ok(G.partyIds().includes('jon_saphir')); assert.ok(S2.flags.jonGone);
+  G.k7Won('alex'); assert.equal(G.k7Verdict('alex', 'banish'), 'ok'); assert.ok(S2.flags.alexBanished && S2.k7story.done === 'banish'); assert.deepEqual(G.houseOccupants('al_tiger_lily'), ['alex_exile']);
+  const g0 = S2.gold; assert.equal(G.k7Prize(), 500); assert.equal(S2.gold, g0 + 500);
+  // join path: Alex joins, Jon is beaten and keeps you company; the deed can be taken or refused
+  G.setState(G.newState('T', 'H', crest)); S2 = G.S; G.k7Decide('join'); assert.ok(G.k7Ally('alex')); G.k7Won('jon');
+  assert.equal(G.k7Verdict('jon', 'follow'), 'ok'); assert.ok(G.partyIds().includes('jon_saphir') && G.partyIds().includes('alex_oriomark')); assert.equal(S2.k7story.done, 'follow');
+  assert.ok(G.awardDeed(G.k7DeedFlag('jon')) && S2.land.plots.ly_orange_colonial.done); assert.deepEqual(G.houseOccupants('ly_orange_colonial'), []);
+}
 console.log('Alex and Jon meeting tests passed.');

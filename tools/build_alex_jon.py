@@ -62,5 +62,38 @@ story["fight"] = {
  "lossAlex": ["Careful. I did say I would try to win. Rest, and we can go again.", "Nobody here is trying to hurt you. Mostly."],
  "flee": "You step away from the duel. They wait for you.",
  "after": {"jon": "I yield. Let us talk when you are ready.", "alex": "I yield. Let us talk when you are ready."}}
+# v0.38.8 The Aftermath: Alex as a follower, the exile residents beside their houses, and the choice scripts.
+fj = load("data/followers.json"); jf = next(x for x in fj["followers"] if x["id"] == "jon_saphir")
+alex_f = {"id": "alex_oriomark", "role": "combat", "roleLabel": "Recursive Architect",
+  "join": "Fine. I will come. Do not tell the guards I said yes so quickly. I have a reputation for being difficult.",
+  "advice": [{"on": "place", "place": "unlit_road", "text": "The lamps along this road were mine. I would like to apologise to every one of them in person."}, {"on": "night", "text": "Night is when the experiments run best. Nobody is watching, and nothing should explode. Nothing should."}],
+  "buffName": "Recursive Ward", "buffText": "a recursive architect at your side: he rewrites trouble before it lands, stunning and stinging every foe close to you",
+  "weapon": "arcane_wand_dark", "hit": 5, "everyMs": 1100, "power": {"kind": "shock", "everyMs": 15000, "amount": 8, "stunMs": 1200, "radius": 120},
+  "talk": {"join": ["I will take the front. I am told that is where the person who caused the problem should stand.", "My guards will be confused. They are very good at confusion. It is mostly what they do.", "I have a spare lantern. It lights things that are not supposed to be lit. Use it carefully.", "If I stand very still and mutter, I am working. If I stand very still and say nothing, I am sulking.", "I keep a list of apologies. It is long. You are on it, near the top, for the seals.", "Do you eat? I never did, properly. Moscow had good soup. I would like to remember what that was like.", "I am happy to carry things, as long as the thing is a theory.", "Ready when you are. A little early, if possible. Late is how experiments get out."],
+   "kinship": ["You did not need to forgive me. You did anyway. I am still working out the arithmetic.", "I used to think usefulness meant being needed. Walking with you, I think it means being welcome.", "Thank you for not making me the villain. I was very ready to be the villain.", "You are good company. The terminal halo agrees, and it almost never agrees."],
+   "romance": ["I rehearsed something to say and it was very efficient. It also fell out of my head.", "When you laugh, every open process in my mind goes quiet. It is a good quiet.", "Walk with me, slowly. I would like to be unhurried for an hour.", "I have spent years making things useful. I would like to be somebody's person instead.", "Jon says I am hopeless around you. Jon is correct, and I would thank him if it did not make him smug.", "Stay. I will make it worth the trouble. I am extremely good at soup, now."],
+   "later": {"any": ["The lamps are all lit. Do you know how long that took?", "Mind the glyphs."], "kinship": ["Still here, still glad."], "romance": ["I forgot what I was going to say. Again."]}}}
+fj["followers"] = [x for x in fj["followers"] if x["id"] != "alex_oriomark"] + [alex_f]; save("data/followers.json", fj)
+LD = load("data/land.json"); PLOT = {p["id"]: p["rect"] for p in LD["plots"]}
+def door(pid, dx): r = PLOT[pid]; return r[0] + r[2] // 2 + dx, r[1] + r[3] + 2
+for nid, nm, flag, pid, rid, lines in [
+  ("alex_exile", "Alex", "alexBanished", "al_tiger_lily", "alex_oriomark", ["I live here now. It is a lovely house, and I am a poor guest in my own life.", "The tiger lilies were here before me. I am trying to learn from them. They are very good at doing one thing well.", "Thank you for not making it worse. I know you could have."]),
+  ("jon_exile", "Jon Saphir", "jonBanished", "ly_orange_colonial", "jon_saphir", ["So this is the Orange Colonial House. The tabs are voting on the curtains.", "I am keeping a low profile. It is my best skill, and it has never been tested like this.", "Do come by. Nobody ever does, and the tea is very good."])]:
+    x, y = door(pid, 2)
+    upsert(nj["npcs"], {"id": nid, "name": nm, "x": x, "y": y, "cloak": "#18121f" if nid == "alex_exile" else "#0e1dc4", "skin": "#d8b090" if nid == "alex_exile" else "#dba376", "role": "Living in exile (DRAFT)", "where": "Their exile house", "still": True, "needsFlag": flag, "lines": lines,
+      "bio": f"{nm}, living at their exile house after the lair. Story character, DRAFT lines.", "likes": ["bread"], "tags": "original fantasy RPG Kingdom 7 exile"})
+    base = sj["people"][rid]; r2 = json.loads(json.dumps(base)); r2["seed"] = base["seed"] + 11; sj["people"][nid] = r2
+save("data/npcs.json", nj); save("data/sprites.json", sj)
+story["after"] = {
+ "ask": {"alex": "I am beaten. Fairly. Now you decide what I am. Keep me at your side, or send me away. I will not fight either answer.", "jon": "I yield. You win. So what happens to me? Travel with you, or somewhere quiet and far from this?"},
+ "follow": "Keep them at your side", "followSub": "They join your party.", "banish": "Send them away", "banishSub": "They go to a house of their own, far from Oriomark.",
+ "followSay": {"alex": ["Then I will walk with you. I will try to be useful in the ways that matter, and not only the clever ones.", "I should say thank you. I will say it more than once."], "jon": ["Huh. Okay. I will come. I am keeping the tabs on a short leash, I promise.", "Tab five says thank you. Tab five has never said thank you."]},
+ "banishSay": {"alex": ["Tiger Lily Mansion. In Aldermark. I have never had a house with a name before.", "I will be there if you want to find me. I will not come looking. That is the deal, and I will keep it."], "jon": ["Orange Colonial House, in Lyceria. A colonial house. I am going to be very dignified about this.", "If you ever want a duel or a cup of tea, I am home. Mostly the tea."]},
+ "full": "Your party is full. Free a spot and talk to them again.",
+ "deedAsk": {"alex": "One more thing. The deed to the Tiger Lily Mansion. I built it for whoever the lair's keeper turned out to be. It is yours if you want it.", "jon": "And there is a deed to the Orange Colonial House. I would rather you had it. Take it, or leave it, I will not be offended."},
+ "deedYes": "Take the deed", "deedNo": "Leave it",
+ "prizeAsk": "Before I go. I have a little gold put away from the experiments. Five hundred. It is not an apology. It is a start of one.", "prizeYes": "Take it", "prizeNo": "Keep it",
+ "prize": 500,
+ "done": {"follow": {"alex": "I am with you. Let us go be useful.", "jon": "Tab three is ready. So am I."}, "banish": {"alex": "Tiger Lily Mansion. I will see you there, if you like.", "jon": "Orange Colonial House. Come by."}}}
 save("data/k7story.json", story)
 print("alex and jon: 2 npcs, 2 recipes, meeting script")

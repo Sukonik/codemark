@@ -123,3 +123,9 @@ Encounter slices: **v0.38.6 The Meeting** (built), **v0.38.7 The Duels** (Jon vs
 - Both fighters use the existing duel engine (`js/jon.js` `startFight`), flagged `story: 'alex' | 'jon'`. Alex has paper-cut art from his own person recipe (`tp_alex`) and his own attack names (Recursion, Hot Reload, Unbounded Loop, Feature Creep). Defs live in `data/k7story.json`, built by `tools/build_alex_jon.py`.
 - Win: they yield and `S.k7story.result` becomes `alex` or `jon` (flag `k7Won_<who>`). What happens to the loser (follower or banish, prizes, deeds) is v0.38.8.
 - Decline-both (`sovereign`) has no duel; its talks arrive in v0.38.9.
+
+## 16. Built: The Aftermath (v0.38.8, DRAFT)
+- The one you stood with becomes your follower at the choice (Alex, new follower entry `alex_oriomark`; or Jon, the existing `jon_saphir`). The beaten one then asks what happens: **Keep them at your side** (they join; if the party is full they wait and you can ask again) or **Send them away**.
+- Follower: you are offered the deed to their house (Tiger Lily Mansion for Alex, Orange Colonial House for Jon). Accept or refuse. Banished: they go to that house, stand outside it (`alex_exile`, `jon_exile`) and the house shows them as its occupant; they offer 500 gold, which you may refuse.
+- State: `S.k7story.done` is `follow` or `banish`; flags `alexBanished`/`jonBanished`, `alexGone`/`jonGone`, `k7Follower_<who>`. Code: `k7Verdict`, `k7Ally`, `k7Prize` in `js/state.js`; scripts in `data/k7story.json` (`after`); builder `tools/build_alex_jon.py`.
+- Still to come: the Sovereign path (v0.38.9), town and guard reactions (v0.38.10).

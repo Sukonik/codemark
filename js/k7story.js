@@ -24,12 +24,12 @@ export function k7Meeting(sc) {
   dialog(lines(A.meet, A.name), () => choose(A.name, A.ask, [{ id: 'join', label: A.join, sub: A.joinSub }, { id: 'no', label: A.no, sub: A.noSub }], id => {
     S.flags.k7Met = true;
     if (id === 'join') {
-      G.k7Decide('join'); toast('You stand with Alex', 'gold big');
+      G.k7Decide('join'); G.k7Ally('alex'); toast('You stand with Alex', 'gold big');
       dialog(lines(A.joinSay, A.name), () => jonSteps(sc, d => dialog(lines(J.joinWarn, J.name), d), () => { jonHome(sc); end(); }));
     } else {
       G.k7Decide('refused');
       dialog(lines(A.noSay, A.name), () => jonSteps(sc, d => dialog(lines(J.step, J.name), () => choose(J.name, J.ask, [{ id: 'help', label: J.yes, sub: J.yesSub }, { id: 'sovereign', label: J.decline, sub: J.declineSub }], pick => {
-        G.k7Decide(pick); toast(pick === 'help' ? 'You stand with Jon' : 'You stand with no one', 'gold big');
+        G.k7Decide(pick); if (pick === 'help') G.k7Ally('jon'); toast(pick === 'help' ? 'You stand with Jon' : 'You stand with no one', 'gold big');
         dialog(lines(pick === 'help' ? J.yesSay : J.declineSay, J.name), d);
       })), () => { jonHome(sc); end(); }));
     }
@@ -64,11 +64,22 @@ export function allyTick(sc) {                 // the ally mends you every few s
   if (now < (sc.allyAt || 0) || S.hp >= S.maxHp) return; sc.allyAt = now + F.everyMs; S.hp = Math.min(S.maxHp, S.hp + F.yourHealth);
   sc.float(S.pos.x, S.pos.y - 50, '+' + F.yourHealth, '#9fe8ff'); refreshHud();
 }
+function k7Verdict(sc, who) {                // the beaten one asks what happens to them
+  const C = G.D.k7story, A = C.after, P = who === 'alex' ? C.alex : C.jon; if (busy) return; busy = true; const end = () => { busy = false; sc.updateQuestNpcs(); };
+  const prize = (yes, no) => ask(P.name, A.prizeAsk, () => { toast(`+${G.k7Prize()} gold`, 'gold big'); refreshHud(); yes(); }, no, A.prizeYes, A.prizeNo);
+  choose(P.name, A.ask[who], [{ id: 'follow', label: A.follow, sub: A.followSub }, { id: 'banish', label: A.banish, sub: A.banishSub }], id => {
+    const r = G.k7Verdict(who, id); if (r === 'full') return dialog([[P.name, A.full]], end);
+    if (id === 'follow') dialog(lines(A.followSay[who], P.name), () => ask(P.name, A.deedAsk[who], () => { G.awardDeed(G.k7DeedFlag(who)); toast('You now own a house', 'gold big'); end(); }, () => { G.refuseDeed(G.k7DeedFlag(who)); end(); }, A.deedYes, A.deedNo));
+    else dialog(lines(A.banishSay[who], P.name), () => prize(end, end));
+  });
+}
 export function k7Talk(sc, n) {               // returns true when it took over the conversation
   if (n.id !== 'alex_oriomark' && n.id !== 'jon_lair') return false;
   const C = G.D.k7story, st = G.k7stage(), who = n.id === 'alex_oriomark' ? C.alex : C.jon;
   if (st === 'start') return k7Meeting(sc) || true;
-  if (G.S.k7story.result) { dialog([[who.name, G.D.k7story.fight.after[n.id === 'alex_oriomark' ? 'alex' : 'jon']]]); return true; }
+  const K = G.S.k7story; if (K.done) return false;
+  if (K.result && ((K.result === 'alex' && n.id === 'alex_oriomark') || (K.result === 'jon' && n.id === 'jon_lair'))) { k7Verdict(sc, K.result); return true; }
+  if (K.result) return false;   // the one who stood with you is an ordinary follower now
   if ((st === 'join' && n.id === 'jon_lair') || (st === 'help' && n.id === 'alex_oriomark')) { k7Fight(sc, n.id === 'alex_oriomark' ? 'alex' : 'jon'); return true; }
   const key = st === 'refused' ? 'help' : st; dialog([[who.name, who.ready[key] || who.ready.help]]); return true;
 }

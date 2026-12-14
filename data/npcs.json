@@ -12018,6 +12018,50 @@
     "bread"
    ],
    "tags": "original fantasy RPG Jon Saphir Kingdom 7"
+  },
+  {
+   "id": "alex_exile",
+   "name": "Alex",
+   "x": 147,
+   "y": 252,
+   "cloak": "#18121f",
+   "skin": "#d8b090",
+   "role": "Living in exile (DRAFT)",
+   "where": "Their exile house",
+   "still": true,
+   "needsFlag": "alexBanished",
+   "lines": [
+    "I live here now. It is a lovely house, and I am a poor guest in my own life.",
+    "The tiger lilies were here before me. I am trying to learn from them. They are very good at doing one thing well.",
+    "Thank you for not making it worse. I know you could have."
+   ],
+   "bio": "Alex, living at their exile house after the lair. Story character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Kingdom 7 exile"
+  },
+  {
+   "id": "jon_exile",
+   "name": "Jon Saphir",
+   "x": 101,
+   "y": 415,
+   "cloak": "#0e1dc4",
+   "skin": "#dba376",
+   "role": "Living in exile (DRAFT)",
+   "where": "Their exile house",
+   "still": true,
+   "needsFlag": "jonBanished",
+   "lines": [
+    "So this is the Orange Colonial House. The tabs are voting on the curtains.",
+    "I am keeping a low profile. It is my best skill, and it has never been tested like this.",
+    "Do come by. Nobody ever does, and the tea is very good."
+   ],
+   "bio": "Jon Saphir, living at their exile house after the lair. Story character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Kingdom 7 exile"
   }
  ]
 }
