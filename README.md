@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.38.16 Living Estates** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.38.16/) · [guide](#living-estates-v03816)) 2026-12-14. v0.38.16: your followers can live at home.
+
 **v0.38.15 Estate Interiors** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.38.15/) · [guide](#estate-interiors-v03815)) 2026-12-14. v0.38.15: go inside the Golden estates.
 
 **v0.38.14 Golden Estates** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.38.14/) · [guide](#golden-estates-v03814)) 2026-12-14. v0.38.14: the Golden estates stand in the world.
@@ -502,7 +504,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.38.15) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.38.16) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.38.16** Living Estates | 2026-12-14 | Living Estates: residents at the 20 homes | [Play](https://sukonik.github.io/codemark/versions/v0.38.16/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.16/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.38.15** Estate Interiors | 2026-12-14 | Estate Interiors: walk-in homes and the Property page (key 9) | [Play](https://sukonik.github.io/codemark/versions/v0.38.15/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.15/m/) | [source](https://github.com/Sukonik/codemark/commit/e8148e9) |
 | **v0.38.14** Golden Estates | 2026-12-14 | Golden Estates: 16 country-style estates and 4 family homes | [Play](https://sukonik.github.io/codemark/versions/v0.38.14/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.14/m/) | [source](https://github.com/Sukonik/codemark/commit/4165348) |
 | **v0.38.13** Golden Reactions | 2026-12-14 | Golden Reactions: Society members react to the lair's ending | [Play](https://sukonik.github.io/codemark/versions/v0.38.13/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.13/m/) | [source](https://github.com/Sukonik/codemark/commit/ad6c028) |
@@ -1327,6 +1330,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Living Estates (v0.38.16)
+
+Living estates.
 
 ## Estate Interiors (v0.38.15)
 
@@ -2469,7 +2476,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.38.15). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.38.16). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
