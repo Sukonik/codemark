@@ -6,6 +6,7 @@ import { makeBossArt, loadPoseArt } from './bossart.js';
 import { jonDown, jonAfterBoss } from './jon.js';
 import { mirageSpawn, popClone, mirageTick, realShadow, poseKey, poseData, clawFan, tailSweep, victoryBurst, bodyPoints, ambient, flame, flameJet, spit, wingGust, gazeBeam, diveShadow, dust, smokeBurst, magmaTick, clearFx } from './urulokfx.js';
 import { newBoss, bossHurt, bossStep, exposed } from './boss.js';
+import { k7Enter } from './k7story.js';
 
 const T = 32;
 const hex = s => parseInt(s.replace('#', ''), 16);
@@ -115,6 +116,7 @@ export function updateDungeons(sc, time, delta) {
   // the boss wakes when you step into its arena
   const d = D.defs.find(x => x.id === here);
   if (d && !D.boss && G.bossReady(G.bossOf(d.id)?.id) && inRect(S.pos.x, S.pos.y, arenaOf(d))) spawnBoss(sc, d);
+  if (d && d.id === 'alex_lair' && inRect(S.pos.x, S.pos.y, arenaOf(d))) k7Enter(sc);   // v0.38.6: Alex waits in the arena
   if (D.boss && !inRect(S.pos.x, S.pos.y, [arenaOf(D.bossDungeon)[0] - 160, arenaOf(D.bossDungeon)[1] - 160, arenaOf(D.bossDungeon)[2] + 160, arenaOf(D.bossDungeon)[3] + 160])) removeBoss(sc);   // you ran away: it goes back to sleep at full health
 }
 

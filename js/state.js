@@ -64,6 +64,7 @@ function defaults() {
     pos: { x: sx * 32 + 16, y: sy * 32 + 16 },
     owns: {},
     biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null, used: 0 } },
+    k7story: { stage: 'start' },   // v0.38.6: the meeting in Alex's Lair ('start', 'refused', 'join', 'help', 'sovereign')
     estates: { owned: {} },   // v0.37.4: Golden Society estates, {since, lifetime, customers, ledger[], today, banner, visits}
     books: { days: [] },   // v0.20.1: daily profit books, last 14 days
     quests: {},
@@ -2906,6 +2907,11 @@ export function grantPlot(id) {   // a plot that is a gift or a prize: the bandi
   const bp = def.prebuilt && blueprint(def.prebuilt);
   S.land.plots[id] = { since: S.time.day, bp: def.prebuilt || null, stage: bp ? bp.stages.length : 0, done: !!bp, damaged: false };
   logEvent(`${def.name} is yours`); emit('land'); checkDeeds(); autosave(); return true;
+}
+export const k7stage = () => S.k7story?.stage || 'start';
+export function k7Decide(id) {   // v0.38.6: the choices in Alex's Lair
+  const k = S.k7story ||= { stage: 'start' }; k.stage = id; S.flags['k7Stage_' + id] = true;
+  logEvent({ join: 'Stood with Alex in his lair', refused: 'Turned down Alex in his lair', help: 'Stood with Jon against Alex', sovereign: 'Turned down both Alex and Jon' }[id] || 'Met Alex'); autosave(); return true;
 }
 // v0.38.5 Kingdom 7 properties (data/properties.json, DRAFT): deeds are prizes, and a house is occupied only while its story rule holds.
 export const PR = () => D.properties || { houses: [] };

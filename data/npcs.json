@@ -11976,6 +11976,48 @@
     "bread"
    ],
    "tags": "original fantasy RPG Oriomark character"
+  },
+  {
+   "id": "alex_oriomark",
+   "name": "Alex",
+   "x": 47,
+   "y": 795,
+   "cloak": "#1a1226",
+   "skin": "#d8b090",
+   "role": "The man from Moscow",
+   "where": "Alex's Lair",
+   "still": true,
+   "hideFlag": "alexGone",
+   "lines": [
+    "You made it. Good. I was starting to think the spells were too hard.",
+    "Sit anywhere that is not a pillar. The pillars are load-bearing and I am attached to them."
+   ],
+   "bio": "Alex, who came here on purpose to make AI more useful. Story character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Alex Kingdom 7"
+  },
+  {
+   "id": "jon_lair",
+   "name": "Jon Saphir",
+   "x": 81,
+   "y": 791,
+   "cloak": "#0e1dc4",
+   "skin": "#dba376",
+   "role": "Waiting in the shadows",
+   "where": "Alex's Lair",
+   "still": true,
+   "needsFlag": "k7Met",
+   "hideFlag": "jonGone",
+   "lines": [
+    "Tab three says hello. I am keeping out of the light on purpose. It is a whole strategy."
+   ],
+   "bio": "Jon Saphir, waiting in the lair's shadows. Existing character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Jon Saphir Kingdom 7"
   }
  ]
 }
