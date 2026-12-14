@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.38.19",
+   "name": "Garage Art",
+   "date": "2026-12-14",
+   "commit": "73229df",
+   "summary": "The Three Brothers' bikes, motorcycles and cars finally look like themselves: 18 hand-drawn models with baskets, racks, chrome, crests and fins, and pictures in the shop and on the Vehicle page.",
+   "highlights": [
+    "18 models, each with its own drawing",
+    "Paint colour still applies; chrome, glass and tyres stay true",
+    "Pictures in the shop and on the Vehicle page",
+    "No save changes"
+   ],
+   "screenshots": [
+    "garage-lot.jpg",
+    "shop-previews.jpg",
+    "vehicle-page.jpg",
+    "riding-royal.jpg",
+    "phone-shop-previews.jpg"
+   ]
+  },
+  {
    "version": "v0.38.18",
    "name": "Household Life",
    "date": "2026-12-14",
