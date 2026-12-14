@@ -2431,6 +2431,8 @@ export class WorldScene extends Phaser.Scene {
     if (type === 'crest-award' && !info.deed) toast(`Crest Box: ${info.name} earned`, 'gold big');
     if (type === 'manager') toast(info.keep >= 0 ? `Dawn report: you kept ${info.keep} gold from the brewery.` : `Dawn report: the brewery restocked grain for ${-info.keep} gold.`, 'gold big');
     if (type === 'invest') toast(`Dawn: your investments paid ${info.gold} gold.`, 'gold big');
+    if (type === 'estate') toast(`Deed received: ${info.estate} (${info.total} of 16 estates)`, 'gold big');
+    if (type === 'estate-report') toast(`Morning commerce report: ${info.n} estate${info.n > 1 ? 's' : ''} earned ${info.sum} gold.`, 'gold big');
     if (type === 'contract') toast(`Dawn: Hilde paid ${info.gold} gold for ${info.ale} ale.`, 'gold big');
     if (type === 'quest-done') this.updateQuestNpcs();
     if (type === 'look') this.applyLook();

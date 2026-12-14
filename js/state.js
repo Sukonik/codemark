@@ -64,6 +64,7 @@ function defaults() {
     pos: { x: sx * 32 + 16, y: sy * 32 + 16 },
     owns: {},
     biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null, used: 0 } },
+    estates: { owned: {} },   // v0.37.4: Golden Society estates, {since, lifetime, customers, ledger[], today, banner, visits}
     books: { days: [] },   // v0.20.1: daily profit books, last 14 days
     quests: {},
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
@@ -408,7 +409,7 @@ export function joinParty(id) {
   S.followers.party.push(id); delete S.followers.waiting[id]; rel(id);
   if (id === 'annastasia') { S.anna.bonus = true; S.anna.state = 'follower'; }   // v0.18.6: her name works for you from now on
   const gi = followerDef(id)?.giveItem; if (gi && !S.inv[gi]) give(gi, 1);   // v0.27.5: Rayna brings her Field Workshop
-  logEvent(`${npcInfo(id).name} joined you`); emit('followers'); checkDeeds(); autosave(); return true;
+  logEvent(`${npcInfo(id).name} joined you`); grantEstate(id); emit('followers'); checkDeeds(); autosave(); return true;
 }
 // Destinations for Send to Property: your Hall in Emberwell, and any finished building on your land.
 export function destinations() {
@@ -417,6 +418,7 @@ export function destinations() {
     const def = plotDef(pid); if (def && p.done) out.push({ id: pid, name: `${def.name} (${blueprint(p.bp)?.name || 'building'})`, x: def.rect[0] + Math.floor(def.rect[2] / 2), y: def.rect[1] + def.rect[3] });
   }
   if (S.anna?.state && AW().court) out.push(AW().court);   // v0.18.6: Annastasia can wait at her father's court
+  for (const [id, def] of Object.entries(ED().members)) if (S.estates?.owned[id]) { const n = npcInfo(id), t = n && [Math.floor(n.x), Math.floor(n.y)]; if (t) out.push({ id: 'estate:' + id, name: def.estate, x: t[0], y: t[1] }); }   // v0.37.4: an estate is a place a follower can wait
   if (crownsOpen() && CR().safe) out.push(CR().safe);   // v0.25.4.1: the designated safe residence in Yuhold, when no property is free
   return out;
 }
@@ -1982,6 +1984,7 @@ function investIncome() {
 function dawn() {
   if (marketOn()) logEvent(`Market Day on ${MK().place || 'the plaza'}: ${Math.round((MK().buy || 0) * 100)}% off at the stalls and ${Math.round((MK().sell || 0) * 100)}% more when you sell`);
   followerDawn();
+  estateDawn();
   stallIncome();
   lodgeGives(); upgradeDawn();
   smithDawn();
@@ -2057,6 +2060,7 @@ export function met(c) {
     case 'spell': return S.magic.known.includes(c.id);
     case 'allSpells': return (c.ids || []).every(id => S.magic.known.includes(id));
     case 'guild': return !!S.guilds[c.id];
+    case 'estates': return Object.keys(S.estates?.owned || {}).length >= c.count;   // v0.37.4
     case 'party': return (c.ids || []).every(isActive);   // v0.25.4.1: everyone in the list is in your active party at once
     case 'plots': return Object.keys(S.land.plots).length >= c.count;
     case 'furnished': return Object.values(S.land.plots).reduce((n, p) => n + (p.furnish?.length || 0), 0) >= c.count;   // v0.26.3
@@ -3382,4 +3386,54 @@ export function jonK6Team(choice) {          // returns 'yes', 'yesFull', 'no' o
   if (choice === 'yes') { S.flags.jonK6Yes = true; S.jon.friend = true; S.jon.friendAsked = true; meet('jon_saphir'); const joined = joinParty('jon_saphir'); logEvent(K.logYes); autosave(); return joined ? 'yes' : 'yesFull'; }
   if (choice === 'maybe') { S.flags.jonK7Meet = true; logEvent(K.logMaybe); } else logEvent(K.logNo);
   autosave(); return choice;
+}
+
+// ---------- Golden Society estates (v0.37.4) ----------
+// Recruiting a member (no romance needed) hands you the deed to their estate. The estate earns gold every morning
+// whether or not that member travels with you. Numbers and wares live in data/estates.json; the roster in data/golden_society.json.
+const ED = () => D.estates || { members: {}, banners: [], ledgerDays: 14 };
+export const estateDef = id => ED().members[id] || null;
+export const estateBanners = () => ED().banners;
+export const estateIds = () => Object.keys(S?.estates?.owned || {});
+export const estateOwned = id => !!S?.estates?.owned[id];
+export function grantEstate(id) {
+  const d = estateDef(id); if (!d || !S.estates || S.estates.owned[id]) return false;
+  const total = Object.keys(S.estates.owned).length + 1;
+  S.estates.owned[id] = { since: S.time.day, lifetime: 0, customers: 0, visits: 0, ledger: [], today: { day: 0, gold: 0, customers: 0 }, banner: d.banner };
+  logEvent(`${npcInfo(id).name} gave you the deed to ${d.estate} (${total} of 16). It pays ${d.gold[0]} to ${d.gold[1]} gold a day`);
+  emit('estate', { id, estate: d.estate, total }); checkDeeds(); checkSkillCrests(); return true;
+}
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function estateDawn() {
+  if (!S.estates) return;
+  let sum = 0, n = 0;
+  for (const [id, e] of Object.entries(S.estates.owned)) {
+    const d = estateDef(id); if (!d) continue;
+    const gold = rnd(d.gold[0], d.gold[1]), customers = rnd(Math.max(3, Math.round(gold / 6)), Math.max(6, Math.round(gold / 3)));
+    S.gold += gold; S.stats.earned += gold; e.lifetime += gold; e.customers += customers;
+    e.today = { day: S.time.day, gold, customers };
+    e.ledger.push({ day: S.time.day, gold, customers }); if (e.ledger.length > (ED().ledgerDays || 14)) e.ledger.splice(0, e.ledger.length - (ED().ledgerDays || 14));
+    book({ id: 'estate:' + id, kind: 'business', name: d.estate, made: customers, item: 'customers', revenue: gold, cost: 0, restock: 0, cut: 0, profit: gold });
+    sum += gold; n++;
+  }
+  if (n) { logEvent(`Morning commerce report: ${n} estate${n > 1 ? 's' : ''} earned ${sum} gold`); emit('gold'); emit('estate-report', { n, sum }); }
+}
+export function estateCards() {
+  return estateIds().map(id => {
+    const e = S.estates.owned[id], d = estateDef(id), n = npcInfo(id);
+    return { id, estate: d.estate, manager: n?.name || id, prof: n?.role || '', kingdom: d.kingdom, text: d.text, range: d.gold, today: e.today, lifetime: e.lifetime, customers: e.customers, ledger: e.ledger, banner: e.banner, ware: d.ware, wareName: d.wareName, price: d.price, visits: e.visits };
+  });
+}
+export function estateBanner(id, b) {
+  const e = S.estates?.owned[id]; if (!e || !estateBanners().some(x => x.id === b)) return false;
+  e.banner = b; autosave(); emit('estate'); return true;
+}
+export function estateBuy(id) {                       // exclusive merchandise: bought at the estate shop, sold on at half price elsewhere
+  const e = S.estates?.owned[id], d = estateDef(id); if (!e || !d) return { ok: false, msg: 'You do not hold that estate yet' };
+  if (!spend(d.price)) return { ok: false, msg: `You need ${d.price} gold` };
+  give(d.ware, 1); e.visits++; logEvent(`Bought ${d.wareName} at ${d.estate}`); autosave(); return { ok: true, msg: `${d.wareName} bought for ${d.price} gold.` };
+}
+export function estateNear(id) {                      // the private bedroom is usable when you stand in the estate's town (within 14 tiles of its door)
+  const n = npcInfo(id); if (!n || !S.estates?.owned[id]) return false;
+  return Math.hypot(S.pos.x / 32 - n.x, S.pos.y / 32 - n.y) <= 14;
 }

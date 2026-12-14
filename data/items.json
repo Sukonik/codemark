@@ -2567,6 +2567,150 @@
     ],
     "spell": "white.billabong"
    }
+  },
+  {
+   "id": "gs_gia",
+   "name": "Rosegold Charm Bracelet",
+   "value": 90,
+   "color": "#d8b04a",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Rosegold Manor."
+  },
+  {
+   "id": "gs_bella",
+   "name": "Golden Crown Music Box",
+   "value": 150,
+   "color": "#e0b84a",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Golden Crown Palace."
+  },
+  {
+   "id": "gs_jenna",
+   "name": "Larkwood Playbill Set",
+   "value": 55,
+   "color": "#2f6a45",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Larkwood Estate."
+  },
+  {
+   "id": "gs_rena",
+   "name": "Hartwell Grand Supper Hamper",
+   "value": 60,
+   "color": "#d8b04a",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Hartwell Grand Inn."
+  },
+  {
+   "id": "gs_cora",
+   "name": "Kestrel Collector Pin",
+   "value": 50,
+   "color": "#1c1820",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Kestrel House."
+  },
+  {
+   "id": "gs_mya",
+   "name": "Stormhall Tour Pennant",
+   "value": 85,
+   "color": "#e0b040",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Stormhall Mansion."
+  },
+  {
+   "id": "gs_vera",
+   "name": "Moonflower Silk Scarf",
+   "value": 65,
+   "color": "#7a1f35",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Moonflower Villa."
+  },
+  {
+   "id": "gs_stella",
+   "name": "Starflower Hair Comb",
+   "value": 45,
+   "color": "#9ac0e8",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Starflower House."
+  },
+  {
+   "id": "gs_gina",
+   "name": "Ironheart Training Wraps",
+   "value": 70,
+   "color": "#b3202e",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Ironheart Keep."
+  },
+  {
+   "id": "gs_priya",
+   "name": "Chandara Silk Perfume",
+   "value": 120,
+   "color": "#e8b83a",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Chandara Silk Palace."
+  },
+  {
+   "id": "gs_kira",
+   "name": "Kingswell Couture Handbag",
+   "value": 190,
+   "color": "#d6aa44",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Kingswell Grand Estate."
+  },
+  {
+   "id": "gs_klea",
+   "name": "Golden Strength Tonic Set",
+   "value": 75,
+   "color": "#1a1514",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Golden Strength Manor."
+  },
+  {
+   "id": "gs_kora",
+   "name": "Emerald Herbal Tea Tin",
+   "value": 70,
+   "color": "#f0e6cc",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Emerald Sanctuary."
+  },
+  {
+   "id": "gs_madi",
+   "name": "Bellrose Rouge Compact",
+   "value": 55,
+   "color": "#d6dae4",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Bellrose Villa."
+  },
+  {
+   "id": "gs_gala",
+   "name": "Sunshield Saddle Blanket",
+   "value": 110,
+   "color": "#7a1f35",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Sunshield Citadel."
+  },
+  {
+   "id": "gs_dara",
+   "name": "Azure Rhythm Travel Silk",
+   "value": 100,
+   "color": "#c8ccd8",
+   "icon": "gem",
+   "cat": "trade",
+   "blurb": "Exclusive to Azure Rhythm Estate."
   }
  ],
  "fishing": {

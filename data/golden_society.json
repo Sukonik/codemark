@@ -66,7 +66,7 @@
    "estate": "Rosegold Manor",
    "estateText": "A Mediterranean-inspired mansion with fountains, flowering gardens, a jewelry showroom, luxury bedroom and private dressing room.",
    "personality": "Glamorous, confident, affectionate and commercially ambitious.",
-   "wardrobe": "Emerald, black, ivory and gold fitted dresses, elaborate jewelry, luxurious handbags and fashionable footwear.",
+   "wardrobe": "A fitted dark grey top, a short emerald skirt, ivory and gold accents, elaborate jewelry, luxurious handbags and fashionable footwear.",
    "physical": "Long, thick, nearly black brunette hair, straight with a center part or in a sleek ponytail. Warm olive complexion, dark brown almond eyes, thick arched eyebrows, prominent cheekbones, full lips. Medium height, curvy hourglass figure, athletic legs.",
    "look": {
     "skin": "#d2a070",
@@ -88,8 +88,8 @@
     "lip": "#a8404a",
     "smile": 0,
     "fit": [
+     "#3a3d44",
      "#0f6b52",
-     "#f3ead2",
      "#d8b04a"
     ],
     "neck": "scoop",
@@ -450,7 +450,7 @@
    "estate": "Starflower House",
    "estateText": "A charming luxury cottage with a beauty boutique, accessories workshop, private bedroom and flower-filled courtyard.",
    "personality": "Cheerful, fashionable, friendly and imaginative. Vera's younger adult sister. Also friendly with Jon.",
-   "wardrobe": "Rose pink, cream and pastel-blue fitted clothing, fashionable handbags, decorative jewelry and contemporary fantasy accessories.",
+   "wardrobe": "Mostly white and silver fitted clothing with touches of light blue and red, fashionable handbags, decorative jewelry and contemporary fantasy accessories.",
    "physical": "Long thick chocolate-brown hair, straight or softly waved with a center part. Warm tan complexion, dark brown almond eyes, prominent eyebrows, full lips, oval-to-heart face. Petite to medium height, shapely. Clearly resembles her older sister.",
    "look": {
     "skin": "#c58c60",
@@ -472,8 +472,8 @@
     "lip": "#c0506a",
     "smile": 1,
     "fit": [
-     "#e88aa8",
-     "#f6ecdc",
+     "#f4f6fa",
+     "#c4ccd8",
      "#9ac0e8"
     ],
     "neck": "scoop",
@@ -486,7 +486,7 @@
     "build": "Shapely, petite to medium"
    },
    "props": [
-    "#e88aa8",
+    "#c4ccd8",
     "#9ac0e8"
    ],
    "proposed": true,

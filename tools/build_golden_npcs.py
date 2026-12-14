@@ -65,14 +65,14 @@ OVR = {
 }
 def C(*a, **col): return dict(zip(('top', 'shoulders', 'sleeves', 'skirt', 'legs', 'boots', 'cloak', 'extras'), a), col=col)
 COST = {
- "gia_rosavelle": C("robe", "one", "none", "long", "none", "short", "none", ["pendant", "gems", "choker"], top="#0f6b52", skirt="#0f6b52", legs="#f3ead2", boots="#f3ead2", cloak="#1a1311", sleeves="#0f6b52", trim="#d8b04a"),
+ "gia_rosavelle": C("corset", "one", "detached", "overskirt", "stockings", "short", "none", ["pendant", "gems", "choker"], top="#3a3d44", skirt="#0f6b52", legs="#f3ead2", boots="#3a3d44", cloak="#1a1311", sleeves="#0f6b52", trim="#d8b04a"),
  "bella_kingsley": C("corset", "bare", "detached", "overskirt", "none", "tall", "none", ["gems", "ruffles", "pendant"], top="#e0b84a", skirt="#6a2f9a", legs="#6a2f9a", boots="#6a2f9a", cloak="#6a2f9a", sleeves="#f6efe0", trim="#e0b84a"),
  "jenna_larkwood": C("tunic", "covered", "long", "overskirt", "none", "short", "short", ["pendant", "ribbon"], top="#3f7aa8", skirt="#2f6a45", legs="#f4ecd8", boots="#6a4a2a", cloak="#2f6a45", sleeves="#f4ecd8", trim="#f4ecd8"),
  "rena_hartwell": C("robe", "bare", "detached", "long", "none", "short", "short", ["choker", "gems"], top="#7a1f35", skirt="#7a1f35", legs="#1a1416", boots="#1a1416", cloak="#d8b04a", sleeves="#1a1416", trim="#d8b04a"),
  "cora_kestrel": C("bodice", "bare", "detached", "mini", "stockings", "short", "none", ["ribbon", "ruffles", "flower"], top="#a98ad8", skirt="#f8f0f4", legs="#1c1820", boots="#f2a0c0", cloak="#a98ad8", sleeves="#f2a0c0", trim="#1c1820"),
  "mya_thalia_storm": C("corset", "bare", "detached", "mini", "thighhigh", "tall", "none", ["armlets", "gems", "choker"], top="#a3162e", skirt="#15101a", legs="#15101a", boots="#15101a", cloak="#a3162e", sleeves="#e0b040", trim="#e0b040"),
  "vera_highgarden": C("robe", "covered", "long", "long", "none", "short", "none", ["flower", "pendant", "ruffles"], top="#4b2a7a", skirt="#1b2250", legs="#7a1f35", boots="#5a3a22", cloak="#1b2250", sleeves="#7a1f35", trim="#e8b8f0"),
- "stella_highgarden": C("bodice", "bare", "short", "overskirt", "none", "short", "none", ["ribbon", "pendant", "gems"], top="#e88aa8", skirt="#f6ecdc", legs="#f6ecdc", boots="#9ac0e8", cloak="#9ac0e8", sleeves="#9ac0e8", trim="#9ac0e8"),
+ "stella_highgarden": C("bodice", "bare", "short", "overskirt", "none", "short", "none", ["ribbon", "pendant", "gems"], top="#f4f6fa", skirt="#c4ccd8", legs="#f4f6fa", boots="#b3202e", cloak="#c4ccd8", sleeves="#9ac0e8", trim="#aeb6c6"),
  "gina_castellan": C("tunic", "covered", "none", "none", "none", "tall", "none", ["pauldron", "bracers", "armlets"], top="#17141a", skirt="#17141a", legs="#17141a", boots="#2a2a32", cloak="#b3202e", sleeves="#17141a", trim="#b3202e"),
  "priya_chandara": C("robe", "one", "long", "long", "none", "short", "short", ["gems", "pendant", "armlets"], top="#0e7c86", skirt="#b3243e", legs="#e8b83a", boots="#e8b83a", cloak="#e8b83a", sleeves="#e8b83a", trim="#f4d870"),
  "kira_kingswell": C("corset", "bare", "none", "long", "none", "tall", "none", ["choker", "gems", "pendant"], top="#efe3c8", skirt="#1a1517", legs="#1a1517", boots="#1a1517", cloak="#d8c8a8", sleeves="#efe3c8", trim="#d6aa44"),

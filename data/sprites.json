@@ -17845,7 +17845,7 @@
    "asymmetry": "off-center brooch",
    "pose": "graceful",
    "flow": "sash",
-   "primary": "#0f6b52",
+   "primary": "#3a3d44",
    "accent": "#d8b04a",
    "shade": "#1a1418",
    "skin": "#d2a070",
@@ -17860,7 +17860,7 @@
     "outline_style": "Selective Colored (Sel-Out)",
     "palette_max_colors": 20,
     "shading_technique": "Soft Hue-Shifted",
-    "primary_silhouette_hook": "long hair, none, custom robe costume with pendant, gems",
+    "primary_silhouette_hook": "long hair, none, custom corset costume with pendant, gems",
     "animation_frames": {
      "idle": 4,
      "walk": 6,
@@ -17875,11 +17875,11 @@
    "age_inferred": true,
    "kingdom": "Kingdom 3 (Golden Society)",
    "costume": {
-    "top": "robe",
+    "top": "corset",
     "shoulders": "one",
-    "sleeves": "none",
-    "skirt": "long",
-    "legs": "none",
+    "sleeves": "detached",
+    "skirt": "overskirt",
+    "legs": "stockings",
     "boots": "short",
     "cloak": "none",
     "extras": [
@@ -17888,10 +17888,10 @@
      "choker"
     ],
     "col": {
-     "top": "#0f6b52",
+     "top": "#3a3d44",
      "skirt": "#0f6b52",
      "legs": "#f3ead2",
-     "boots": "#f3ead2",
+     "boots": "#3a3d44",
      "cloak": "#1a1311",
      "sleeves": "#0f6b52",
      "trim": "#d8b04a"
@@ -18340,7 +18340,7 @@
    "asymmetry": "slung pouch",
    "pose": "contrapposto",
    "flow": "ribbon",
-   "primary": "#e88aa8",
+   "primary": "#f4f6fa",
    "accent": "#9ac0e8",
    "shade": "#1a1418",
    "skin": "#c58c60",
@@ -18383,13 +18383,13 @@
      "gems"
     ],
     "col": {
-     "top": "#e88aa8",
-     "skirt": "#f6ecdc",
-     "legs": "#f6ecdc",
-     "boots": "#9ac0e8",
-     "cloak": "#9ac0e8",
+     "top": "#f4f6fa",
+     "skirt": "#c4ccd8",
+     "legs": "#f4f6fa",
+     "boots": "#b3202e",
+     "cloak": "#c4ccd8",
      "sleeves": "#9ac0e8",
-     "trim": "#9ac0e8"
+     "trim": "#aeb6c6"
     }
    }
   },
