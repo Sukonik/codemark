@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.37.2",
+   "name": "The Golden Society",
+   "date": "2026-12-14",
+   "commit": "pending",
+   "summary": "The Golden Society roster lands as data and art: 16 original socialites across Kingdoms 1 to 6, each with a business, a furnished estate and a daily income range, plus a Royal Anime reference portrait for every member and a full design handoff. Followers, estates and income arrive kingdom by kingdom in later releases.",
+   "highlights": [
+    "16 Golden Society members with estates, income and politics in data",
+    "A Royal Anime reference portrait for each member",
+    "Design handoff and build order in docs/plans/golden-society.md",
+    "Roster registered as proposed characters",
+    "No save changes"
+   ],
+   "screenshots": [
+    "01-golden-society-sheet.jpg",
+    "02-voices-and-roses.jpg"
+   ]
+  },
+  {
    "version": "v0.37.1",
    "name": "The Spells of the Two Kingdoms",
    "date": "2026-12-14",
