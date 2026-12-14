@@ -15,6 +15,7 @@ import * as Music from './music.js';
 import { jonWatch, jonLost, duelTalk } from './jon.js';
 import { k7Talk, k7React } from './k7story.js';
 import { goldenInherit } from './inherit.js';
+import { residentTalk } from './household.js';
 import { updateHomeArt, homeTargets, homeDoor, useHomeFeature } from './interior.js';
 import { setupDungeons, dungeonTargets, useDungeonTarget, bossTick, bossHit, updateDungeons } from './dungeon.js';
 
@@ -1665,6 +1666,7 @@ export class WorldScene extends Phaser.Scene {
     if (G.teaParty()?.keepers.includes(n.id)) return ask(n.name, n.id === 'sol_arceo' ? 'Would you like to see the Roll of Seven?' : 'Care to see the Roll and the rank board?', () => openMenu('teaparty'), () => dialog([[n.name, n.lines[0]]]), 'Show me', 'Just visiting');   // v0.36.7
     if (k7Talk(this, n)) return;
     if (goldenInherit(this, n)) return;   // v0.38.14
+    if (residentTalk(this, n)) return;   // v0.38.16
     if (k7React(this, n)) return;   // v0.38.10   // v0.38.6: Alex and Jon in the lair
     if (duelTalk(this, n)) return;   // v0.23.5: wand duels
     if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
@@ -2188,9 +2190,9 @@ export class WorldScene extends Phaser.Scene {
         this.followerBanter(n, def, time);
       } else {
         n.fstate0 = '';
-        const wait = G.waitingAt(n.id), want = wait ? 'wait:' + wait : 'home';
+        const wait = G.waitingAt(n.id), slot = wait ? G.residentSlot(n.id) : null, want = wait ? 'wait:' + wait + (slot ? ':in:' + slot.room + ':' + Math.floor(G.S.time.min / 180) : '') : 'home';
         if (n.fstate !== want) {
-          n.fstate = want; const spot = wait ? this.waitSpot(n.id) : null;
+          n.fstate = want; const spot = slot ? { x: slot.x, y: slot.y } : wait ? this.waitSpot(n.id) : null;   // v0.38.16: residents inside follow the day
           const x = spot ? spot.x : n.x * T + 16, y = spot ? spot.y : n.y * T + 28;   // a lost property sends them home
           n.s.setPosition(x, y).setDepth(y); if (n.wpn) n.wpn.setPosition(x + 15, y - 6).setDepth(y + 1);
           if (!spot) this.updateQuestNpcs(); else n.s.setVisible(true);

@@ -65,6 +65,7 @@ function defaults() {
     owns: {},
     biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null, used: 0 } },
     k7story: { stage: 'start', heard: {} },   // v0.38.6: the meeting in Alex's Lair ('start', 'refused', 'join', 'help', 'sovereign')
+    household: { where: {} },   // v0.38.16 Living Estates: which followers live inside ('in') or outside ('out') the homes they wait at
     estates: { owned: {}, inherit: {}, warmed: {} },   // v0.37.4: Golden Society estates, {since, lifetime, customers, ledger[], today, banner, visits}
     books: { days: [] },   // v0.20.1: daily profit books, last 14 days
     quests: {},
@@ -410,7 +411,7 @@ export function recruitWhy(id) {             // why this person cannot join righ
 }
 export function joinParty(id) {
   if (recruitWhy(id)) return false;
-  S.followers.party.push(id); delete S.followers.waiting[id]; rel(id);
+  S.followers.party.push(id); delete S.followers.waiting[id]; if (S.household) delete S.household.where[id]; rel(id);
   if (id === 'annastasia') { S.anna.bonus = true; S.anna.state = 'follower'; }   // v0.18.6: her name works for you from now on
   const gi = followerDef(id)?.giveItem; if (gi && !S.inv[gi]) give(gi, 1);   // v0.27.5: Rayna brings her Field Workshop
   logEvent(`${npcInfo(id).name} joined you`); grantEstate(id); emit('followers'); checkDeeds(); autosave(); return true;
@@ -422,7 +423,7 @@ export function destinations() {
     const def = plotDef(pid); if (def && p.done) out.push({ id: pid, name: `${def.name} (${blueprint(p.bp)?.name || 'building'})`, x: def.rect[0] + Math.floor(def.rect[2] / 2), y: def.rect[1] + def.rect[3] });
   }
   if (S.anna?.state && AW().court) out.push(AW().court);   // v0.18.6: Annastasia can wait at her father's court
-  for (const [id, def] of Object.entries(ED().members)) if (S.estates?.owned[id]) { const n = npcInfo(id), t = n && [Math.floor(n.x), Math.floor(n.y)]; if (t) out.push({ id: 'estate:' + id, name: def.estate, x: t[0], y: t[1] }); }   // v0.37.4: an estate is a place a follower can wait
+  for (const [id, def] of Object.entries(ED().members)) if (S.estates?.owned[id]) { const n = npcInfo(id), eb = D.world?.buildings?.find(b => b.estate === id), t = eb ? [eb.door[0], eb.door[1] + 1] : n && [Math.floor(n.x), Math.floor(n.y)]; if (t) out.push({ id: 'estate:' + id, name: def.estate, x: t[0], y: t[1] }); }   // v0.37.4: an estate is a place a follower can wait
   if (crownsOpen() && CR().safe) out.push(CR().safe);   // v0.25.4.1: the designated safe residence in Yuhold, when no property is free
   return out;
 }
@@ -430,7 +431,7 @@ export function sendToProperty(id, destId) {
   if (!isActive(id)) return false;
   const d = destinations().find(x => x.id === destId) || destinations()[0];
   S.followers.party = S.followers.party.filter(x => x !== id);
-  S.followers.waiting[id] = d.id;
+  S.followers.waiting[id] = d.id; if (S.household) delete S.household.where[id];
   logEvent(`${npcInfo(id).name} went to wait at ${d.name}`); emit('followers'); autosave(); return true;
 }
 export function waitingSpot(id) {            // tile where a waiting follower stands, or null if their property is gone
@@ -2211,10 +2212,45 @@ export function propertyList() {                            // v0.38.15: everyth
     const def = plotDef(id); if (!def) continue; const bp = p.bp && blueprint(p.bp), up = (p.up || []).map(upgradeDef).filter(Boolean);
     const gold = (bp?.income || 0) + up.reduce((a, u) => a + (u.income || 0), 0), items = {};
     for (const src of [bp?.gives, ...up.map(u => u.gives)]) for (const [k, n] of Object.entries(src || {})) items[k] = (items[k] || 0) + n;
-    out.push({ kind: !bp ? 'land' : bp.castle ? 'castle' : 'home', id, name: def.name, where: pn(def.place), status: p.done ? 'Built' : bp ? 'Being built' : 'Bare land', gold: [gold, gold], items, beds: def.beds || 0, ups: up.length, home: homeFor(null, id)?.id || null });
+    out.push({ kind: !bp ? 'land' : bp.castle ? 'castle' : 'home', id, name: def.name, where: pn(def.place), status: p.done ? 'Built' : bp ? 'Being built' : 'Bare land', gold: [gold, gold], items, beds: def.beds || 0, ups: up.length, dest: id, home: homeFor(null, id)?.id || null });
   }
-  for (const id of estateIds()) { const d = estateDef(id), e = S.estates.owned[id]; out.push({ kind: 'estate', id, name: d.estate, where: `Kingdom ${d.kingdom}`, status: 'Golden Society estate', gold: d.gold, items: {}, lifetime: e.lifetime || 0, home: homeFor(id)?.id || null }); }
+  for (const id of estateIds()) { const d = estateDef(id), e = S.estates.owned[id]; out.push({ kind: 'estate', dest: 'estate:' + id, id, name: d.estate, where: `Kingdom ${d.kingdom}`, status: 'Golden Society estate', gold: d.gold, items: {}, lifetime: e.lifetime || 0, home: homeFor(id)?.id || null }); }
   return out;
+}
+// ---------- Living Estates (v0.38.16): followers who live at a home with an interior, inside or outside ----------
+export const HOME_CAP = { estate: { in: 10, out: 5 }, family: { in: 5, out: 3 } };
+export const homeDest = h => h.estate ? 'estate:' + h.estate : h.plot;
+export const homeCap = h => h.estate ? HOME_CAP.estate : HOME_CAP.family;
+export const homeOfDest = d => d ? (String(d).startsWith('estate:') ? homeFor(String(d).slice(7)) : homeFor(null, d)) : null;
+export const residentWhere = id => S.household?.where?.[id] === 'in' ? 'in' : 'out';
+export const residentsOf = h => Object.entries(S.followers.waiting).filter(([, d]) => d === homeDest(h)).map(([id]) => ({ id, name: npcInfo(id)?.name || id, where: residentWhere(id) })).sort((a, b) => a.id < b.id ? -1 : 1);
+export const homeOwned = h => h.estate ? estateOwned(h.estate) : !!S.land?.plots?.[h.plot]?.done;
+export function residentCandidates(h) {                      // followers you have recruited, in the party or waiting somewhere, who do not already live here
+  const ids = new Set([...S.followers.party, ...Object.keys(S.followers.waiting)]);
+  return [...ids].filter(id => followerDef(id) && npcInfo(id) && S.followers.waiting[id] !== homeDest(h)).map(id => ({ id, name: npcInfo(id).name, at: S.followers.waiting[id] || null }));
+}
+export function householdAssign(id, h, where) {
+  if (!homeOwned(h)) return { ok: false, msg: 'You do not own that home yet.' };
+  if (!followerDef(id) || !npcInfo(id)) return { ok: false, msg: 'They cannot live there.' };
+  if (!S.followers.party.includes(id) && !S.followers.waiting[id]) return { ok: false, msg: 'They have to join you first.' };
+  where = where === 'in' ? 'in' : 'out'; const cap = homeCap(h)[where];
+  if (residentsOf(h).filter(r => r.where === where && r.id !== id).length >= cap) return { ok: false, msg: `${h.name} has no more room ${where === 'in' ? 'inside' : 'outside'} (${cap} at most).` };
+  S.followers.party = S.followers.party.filter(x => x !== id); S.followers.waiting[id] = homeDest(h); S.household.where[id] = where;
+  logEvent(`${npcInfo(id).name} moved ${where === 'in' ? 'into' : 'to live at'} ${h.name}`); emit('followers'); autosave();
+  return { ok: true, msg: `${npcInfo(id).name} now lives ${where === 'in' ? 'inside' : 'outside'} at ${h.name}.` };
+}
+export function residentRejoin(id) {
+  const why = recruitWhy(id); if (why && !(S.followers.waiting[id] && why === 'Already with you')) return { ok: false, msg: why };
+  if (!joinParty(id)) return { ok: false, msg: recruitWhy(id) || 'They cannot join right now.' }; delete S.household.where[id]; return { ok: true, msg: `${npcInfo(id).name} rejoined the party.` };
+}
+const HOURS = [[22, 'Bedroom'], [19, 'Parlor'], [17, 'Front hall'], [14, 'theme'], [12, 'Parlor'], [9, 'theme'], [6, 'Parlor'], [0, 'Bedroom']];
+export function residentSlot(id) {                          // where a resident living inside stands at this hour: bedroom at night, parlor at meals, the themed room by day
+  const d = S.followers.waiting[id], h = S.household?.where?.[id] === 'in' ? homeOfDest(d) : null; if (!h) return null;
+  const hr = Math.floor((S.time.min % 1440) / 60), name = HOURS.find(([from]) => hr >= from)[1], room = name === 'theme' ? h.rooms[2] : h.rooms.find(r => r.name === name);
+  const [x0, y0, x1, y1] = room.rect, [ox, oy] = h.origin, tiles = [];
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (D.world.rows[oy + y][ox + x] !== 'H' && (x + y) % 2 === 0) tiles.push([x, y]);
+  const mates = residentsOf(h).filter(r => r.where === 'in').map(r => r.id), i = Math.max(0, mates.indexOf(id)), t = tiles[(i * 3 + Math.floor(hr / 3)) % tiles.length];
+  return { home: h, room: room.name, x: (ox + t[0]) * 32 + 16, y: (oy + t[1]) * 32 + 24 };
 }
 export const interiors = () => D.interiors?.homes || [];   // v0.38.15: estate interiors, blocks at the bottom of the map
 export const homeAt = (tx, ty) => { for (const h of interiors()) { const [ox, oy] = h.origin; if (tx >= ox && tx < ox + h.size[0] && ty >= oy && ty < oy + h.size[1]) return h; } return null; };
