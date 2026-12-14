@@ -3321,11 +3321,14 @@ export const ketakRank = () => [1, 2, 3].filter(i => S?.flags?.['ketakRank' + i]
 const AD = () => D.items?.adaptations;
 export const adaptConfig = () => AD() || null;
 export function adaptEligible(cfg) { return !!cfg && !cfg.dboss && !cfg.boss && !cfg.neutral && !cfg.guaranteed && !cfg.yield; }
-export function rollAdaptation(cfg, rnd = Math.random) {
+// v0.38.1: regions change how often and how hard creatures adapt (data: adaptations.regions). Kingdom 7 doubles the chance, the Bush Wilds mutate most, and the towns are calmer.
+export function adaptRegion(place) { const R = AD()?.regions; return (R && place && R[place]) || null; }
+export function rollAdaptation(cfg, rnd = Math.random, place = null) {
   const A = AD(); if (!A || !adaptEligible(cfg)) return null;
+  const rg = adaptRegion(place), chance = rg ? (rg.chance ?? Math.min(0.95, A.chance * (rg.mult || 1))) : A.chance;
   const U = A.unique, sup = cfg.tier === 'super', uniq = U && rnd() < (sup ? U.superUniqueChance : U.uniqueChance) ? pickUnique(U, rnd) : null;
-  if (rnd() >= (sup && U ? U.superChance : A.chance)) return uniq ? { cls: 'unique', mutations: [], element: null, absolute: false, unique: uniq } : null;
-  const classes = Object.entries(A.classes), total = classes.reduce((n, [, c]) => n + c.weight, 0);
+  if (rnd() >= (sup && U ? Math.max(U.superChance, chance) : chance)) return uniq ? { cls: 'unique', mutations: [], element: null, absolute: false, unique: uniq } : null;
+  const classes = Object.entries(A.classes).map(([k, c]) => [k, rg?.weights?.[k] != null ? { ...c, weight: rg.weights[k] } : c]), total = classes.reduce((n, [, c]) => n + c.weight, 0);
   let r = rnd() * total, cls = classes[0];
   for (const c of classes) { r -= c[1].weight; if (r < 0) { cls = c; break; } }
   const pool = Object.keys(A.mutations).filter(m => !(m === 'summoning' && cfg.sea)), muts = [];

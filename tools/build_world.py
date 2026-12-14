@@ -1649,6 +1649,8 @@ _orect(817, 158, 859, 158, ":"); _orect(817, 42, 859, 42, ":")                 #
 _orect(706, -6, 814, -6, ":")                                                   # the inland spur, past the Bush Wilds
 buildings += OT_BUILDINGS
 ORIO_PLACES[:0] = OT_PLACES                                                     # towns first, so they win over the wide Oriomark rect
+ORIO_SPAWNS += [{"enemy": "rot_hound", "rect": [706, 62, 780, 158], "max": 4}, {"enemy": "vine_lurker", "rect": [706, 62, 780, 158], "max": 3},   # v0.38.1: the Bush Wilds hold more, and they mutate (data/items.json adaptations.regions)
+                {"enemy": "saber_cat", "rect": [706, 62, 780, 158], "max": 2, "hours": [19, 6]}, {"enemy": "velociraptor", "rect": [706, 62, 780, 158], "max": 2, "hours": [6, 19]}]
 ORIO_SPAWNS[:] = [x if x["enemy"] not in ("dire_wolf", "sand_stalker") else {**x, "rect": [790, 12, 856, 80]} for x in ORIO_SPAWNS]   # fewer strays near the towns
 CORAL_DIVES = [{"id": "tirtana_dive", "name": "the Tirtana dive pier", "rect": [790, 606, 791, 607], "to": [814, 600], "msg": "You slip under. The Coral Wilds open below you."}]
 CORAL_SURFACES = [{"id": "wilds_surface", "name": "Surface", "rect": [812, 598, 813, 602], "to": [789, 606], "msg": "You rise to the Tirtana pier and take a breath."}]

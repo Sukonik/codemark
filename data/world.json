@@ -13121,6 +13121,54 @@
    "max": 3
   },
   {
+   "enemy": "rot_hound",
+   "rect": [
+    706,
+    62,
+    780,
+    158
+   ],
+   "max": 4
+  },
+  {
+   "enemy": "vine_lurker",
+   "rect": [
+    706,
+    62,
+    780,
+    158
+   ],
+   "max": 3
+  },
+  {
+   "enemy": "saber_cat",
+   "rect": [
+    706,
+    62,
+    780,
+    158
+   ],
+   "max": 2,
+   "hours": [
+    19,
+    6
+   ]
+  },
+  {
+   "enemy": "velociraptor",
+   "rect": [
+    706,
+    62,
+    780,
+    158
+   ],
+   "max": 2,
+   "hours": [
+    6,
+    19
+   ]
+  },
+  {
    "enemy": "death_worm",
    "rect": [
     200,
