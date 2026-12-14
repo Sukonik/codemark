@@ -1652,6 +1652,41 @@ ORIO_PLACES[:0] = OT_PLACES                                                     
 ORIO_SPAWNS += [{"enemy": "rot_hound", "rect": [706, 62, 780, 158], "max": 4}, {"enemy": "vine_lurker", "rect": [706, 62, 780, 158], "max": 3},   # v0.38.1: the Bush Wilds hold more, and they mutate (data/items.json adaptations.regions)
                 {"enemy": "saber_cat", "rect": [706, 62, 780, 158], "max": 2, "hours": [19, 6]}, {"enemy": "velociraptor", "rect": [706, 62, 780, 158], "max": 2, "hours": [6, 19]}]
 ORIO_SPAWNS[:] = [x if x["enemy"] not in ("dire_wolf", "sand_stalker") else {**x, "rect": [790, 12, 856, 80]} for x in ORIO_SPAWNS]   # fewer strays near the towns
+# ---------- v0.38.2 The Red Heart (DRAFT): the central kingdom's six regions. Own RNG, painted after the towns so nothing earlier moves. Trees are re-skinned by place later (data/trees.json biomes, built by tools/build_red_heart.py) ----------
+_RH = random.Random(3838)
+RH_REGIONS = [("ghost_gum_woods", "The Ghost Gum Woods", [722, 12, 806, 52]), ("sandstone_gorge", "The Sandstone Gorge", [835, 5, 890, 28]), ("boab_plain", "The Boab Plain", [830, 55, 892, 100]),
+              ("billabong_reach", "Billabong Reach", [836, 102, 892, 146]), ("spinifex_flats", "The Spinifex Flats", [722, 164, 858, 205]), ("ember_rock", "Ember Rock", [784, 80, 812, 130])]
+_RHR = {k: r for k, _, r in RH_REGIONS}
+def _rh_trees(key, n, avoid=()):
+    x0, y0, x1, y1 = _RHR[key]; placed = 0
+    for _ in range(n * 12):
+        if placed >= n: break
+        xx, yy = _RH.randint(x0, x1), _RH.randint(y0, y1)
+        if abs(xx - 815.5) < 4 or any(a[0] - 3 <= xx <= a[2] + 3 and a[1] - 3 <= yy <= a[3] + 3 for a in avoid): continue
+        if _tile(xx, yy) in (".", ","): _orect(xx, yy, xx, yy, "T"); placed += 1
+def _tile(x, y):
+    return g[y][x] if -NORTH_H <= y < len(g) else "H"
+_TOWN_RECTS = [p["rect"] for p in OT_PLACES]
+_rh_trees("ghost_gum_woods", 120, _TOWN_RECTS); _rh_trees("boab_plain", 34, _TOWN_RECTS); _rh_trees("billabong_reach", 40, _TOWN_RECTS); _rh_trees("spinifex_flats", 30, _TOWN_RECTS); _rh_trees("sandstone_gorge", 26, _TOWN_RECTS)
+_oblob(798, 105, 12, 9, "n"); _oblob(798, 105, 9, 7, "H", ph=0.4); _orect(792, 111, 794, 113, "n")        # Ember Rock: a great red outcrop with a sandy skirt
+_orect(838, 12, 888, 13, "H"); _orect(838, 21, 888, 22, "H"); _orect(838, 14, 888, 20, "n")             # the Sandstone Gorge: two long walls and a dusty floor
+for _cx in (850, 866, 880): _oblob(_cx, 17, 3, 2, "~")                                                   # the rock pools along the floor
+_orect(836, 17, 838, 17, "n"); _orect(889, 17, 890, 17, "n")                                              # the gorge mouths
+_oblob(745, 190, 14, 7, "n"); _oblob(745, 190, 11, 5, "~")                                                # a pale salt lake among the flats
+for _ in range(10): _oblob(_RH.randint(730, 850), _RH.randint(170, 200), _RH.randint(5, 9), _RH.randint(3, 6), ",", ph=_RH.random() * 6)   # spinifex tufts
+for _ in range(7): _oblob(_RH.randint(842, 884), _RH.randint(108, 142), _RH.randint(3, 5), _RH.randint(2, 4), "~")                       # reed-ringed billabongs
+RH_PLACES = [{"id": i_, "name": n_, "rect": r_} for i_, n_, r_ in RH_REGIONS]
+RH_CHESTS = [{"id": "ch_rh_1", "x": 760, "y": 40}, {"id": "ch_rh_2", "x": 870, "y": 66}, {"id": "ch_rh_3", "x": 838, "y": 128}, {"id": "ch_rh_4", "x": 790, "y": 186}, {"id": "ch_rh_5", "x": 856, "y": 24}, {"id": "ch_rh_6", "x": 806, "y": 90}]
+for _c in RH_CHESTS: _orect(_c["x"], _c["y"], _c["x"], _c["y"], ".")
+RH_SPAWNS = [{"enemy": "bone_vulture", "rect": [722, 12, 806, 52], "max": 3}, {"enemy": "shadow_cat", "rect": [722, 12, 806, 52], "max": 3, "hours": [19, 6]}, {"enemy": "ash_weasel", "rect": [722, 12, 806, 52], "max": 3},
+             {"enemy": "argali_ram", "rect": [830, 55, 892, 100], "max": 3}, {"enemy": "ember_goat", "rect": [830, 55, 892, 100], "max": 4}, {"enemy": "death_worm", "rect": [830, 55, 892, 100], "max": 1},
+             {"enemy": "mirage_heron", "rect": [836, 102, 892, 146], "max": 3}, {"enemy": "coco_crab", "rect": [836, 102, 892, 146], "max": 4}, {"enemy": "dune_wraith", "rect": [836, 102, 892, 146], "max": 1, "hours": [19, 6]},
+             {"enemy": "cinder_skink", "rect": [722, 164, 858, 205], "max": 5}, {"enemy": "sand_jerboa", "rect": [722, 164, 858, 205], "max": 4}, {"enemy": "gobi_bear", "rect": [722, 164, 858, 205], "max": 1},
+             {"enemy": "magma_hound", "rect": [784, 80, 812, 130], "max": 3}, {"enemy": "basalt_bear", "rect": [784, 80, 812, 130], "max": 2}, {"enemy": "slag_golem", "rect": [784, 80, 812, 130], "max": 1},
+             {"enemy": "eclipse_fox_bat", "rect": [835, 5, 890, 28], "max": 3, "hours": [19, 6]}, {"enemy": "saxaul_treant", "rect": [835, 5, 890, 28], "max": 1}, {"enemy": "snow_leopard", "rect": [835, 5, 890, 28], "max": 0}]
+RH_SPAWNS = [s_ for s_ in RH_SPAWNS if s_["max"] > 0]
+ORIO_PLACES[:0] = RH_PLACES                                                     # regions first (towns are listed ahead of these, so a town wins inside its own rect)
+ORIO_SPAWNS += RH_SPAWNS
 CORAL_DIVES = [{"id": "tirtana_dive", "name": "the Tirtana dive pier", "rect": [790, 606, 791, 607], "to": [814, 600], "msg": "You slip under. The Coral Wilds open below you."}]
 CORAL_SURFACES = [{"id": "wilds_surface", "name": "Surface", "rect": [812, 598, 813, 602], "to": [789, 606], "msg": "You rise to the Tirtana pier and take a breath."}]
 CORAL_CHESTS = [{"id": "ch_wilds_1", "x": 826, "y": 572}, {"id": "ch_wilds_2", "x": 846, "y": 630}, {"id": "ch_wilds_3", "x": 830, "y": 612}, {"id": "ch_wilds_4", "x": 858, "y": 612},
@@ -1981,7 +2016,7 @@ def _tc(tid, gr):
 _rng = _r.Random(2401)
 def _pick(mix): return _rng.choices(list(mix), weights=list(mix.values()))[0]
 world["places"] += CORAL_PLACES; world["gates"].append(CORAL_GATE); world["gates"].append(UNLIT_GATE); world["gates"] += ORIO_SEALS + [ORIO_LAIR_GATE]; world["lampPosts"] = ORIO_POSTS; world["dives"] = CORAL_DIVES; world["surfaces"] = CORAL_SURFACES
-world["chests"] += CORAL_CHESTS; world["lamps"] += CORAL_LAMPS + OT_LAMPS; world["spawns"] += CORAL_SPAWNS + SH_SPAWNS + LM_SPAWNS + ORIO_SPAWNS
+world["chests"] += CORAL_CHESTS + RH_CHESTS; world["lamps"] += CORAL_LAMPS + OT_LAMPS; world["spawns"] += CORAL_SPAWNS + SH_SPAWNS + LM_SPAWNS + ORIO_SPAWNS
 _pl = {p["id"]: p["rect"] for p in world["places"]}
 NN = len(north)
 def _cell(x, y): return north[y + NN][x] if y < 0 else g[y][x]

@@ -6782,6 +6782,24 @@
    },
    "wattle": {
     "mult": 0.5
+   },
+   "ghost_gum_woods": {
+    "mult": 2
+   },
+   "sandstone_gorge": {
+    "mult": 2
+   },
+   "boab_plain": {
+    "mult": 2
+   },
+   "billabong_reach": {
+    "mult": 2
+   },
+   "spinifex_flats": {
+    "mult": 2
+   },
+   "ember_rock": {
+    "mult": 2
    }
   }
  }
