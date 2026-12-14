@@ -5474,6 +5474,73 @@
      ]
     }
    }
+  },
+  {
+   "id": "alex_oriomark",
+   "role": "combat",
+   "roleLabel": "Recursive Architect",
+   "join": "Fine. I will come. Do not tell the guards I said yes so quickly. I have a reputation for being difficult.",
+   "advice": [
+    {
+     "on": "place",
+     "place": "unlit_road",
+     "text": "The lamps along this road were mine. I would like to apologise to every one of them in person."
+    },
+    {
+     "on": "night",
+     "text": "Night is when the experiments run best. Nobody is watching, and nothing should explode. Nothing should."
+    }
+   ],
+   "buffName": "Recursive Ward",
+   "buffText": "a recursive architect at your side: he rewrites trouble before it lands, stunning and stinging every foe close to you",
+   "weapon": "arcane_wand_dark",
+   "hit": 5,
+   "everyMs": 1100,
+   "power": {
+    "kind": "shock",
+    "everyMs": 15000,
+    "amount": 8,
+    "stunMs": 1200,
+    "radius": 120
+   },
+   "talk": {
+    "join": [
+     "I will take the front. I am told that is where the person who caused the problem should stand.",
+     "My guards will be confused. They are very good at confusion. It is mostly what they do.",
+     "I have a spare lantern. It lights things that are not supposed to be lit. Use it carefully.",
+     "If I stand very still and mutter, I am working. If I stand very still and say nothing, I am sulking.",
+     "I keep a list of apologies. It is long. You are on it, near the top, for the seals.",
+     "Do you eat? I never did, properly. Moscow had good soup. I would like to remember what that was like.",
+     "I am happy to carry things, as long as the thing is a theory.",
+     "Ready when you are. A little early, if possible. Late is how experiments get out."
+    ],
+    "kinship": [
+     "You did not need to forgive me. You did anyway. I am still working out the arithmetic.",
+     "I used to think usefulness meant being needed. Walking with you, I think it means being welcome.",
+     "Thank you for not making me the villain. I was very ready to be the villain.",
+     "You are good company. The terminal halo agrees, and it almost never agrees."
+    ],
+    "romance": [
+     "I rehearsed something to say and it was very efficient. It also fell out of my head.",
+     "When you laugh, every open process in my mind goes quiet. It is a good quiet.",
+     "Walk with me, slowly. I would like to be unhurried for an hour.",
+     "I have spent years making things useful. I would like to be somebody's person instead.",
+     "Jon says I am hopeless around you. Jon is correct, and I would thank him if it did not make him smug.",
+     "Stay. I will make it worth the trouble. I am extremely good at soup, now."
+    ],
+    "later": {
+     "any": [
+      "The lamps are all lit. Do you know how long that took?",
+      "Mind the glyphs."
+     ],
+     "kinship": [
+      "Still here, still glad."
+     ],
+     "romance": [
+      "I forgot what I was going to say. Again."
+     ]
+    }
+   }
   }
  ],
  "dance": {

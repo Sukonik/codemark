@@ -2917,6 +2917,20 @@ export function k7Won(who) {   // v0.38.7: the duel is won; what happens to the 
   const k = S.k7story ||= { stage: 'start' }; k.result = who; S.flags['k7Won_' + who] = true;
   logEvent(who === 'alex' ? 'Beat Alex in a duel' : 'Beat Jon in a duel'); autosave(); return true;
 }
+const K7ID = { alex: 'alex_oriomark', jon: 'jon_saphir' };
+export function k7Ally(who) {   // v0.38.8: the one you stood with travels with you (Jon's lair self steps aside)
+  meet(K7ID[who]); if (who === 'jon') S.flags.jonGone = true; return isActive(K7ID[who]) || joinParty(K7ID[who]);
+}
+export function k7Verdict(who, kind) {   // the beaten one's fate: 'follow' (returns 'full' when the party has no room) or 'banish'
+  const k = S.k7story ||= { stage: 'start' }, id = K7ID[who];
+  if (kind === 'follow') {
+    meet(id); if (who === 'jon') S.flags.jonGone = true; if (!isActive(id) && !joinParty(id)) return 'full';
+    k.done = 'follow'; S.flags['k7Follower_' + who] = true; logEvent(`${npcInfo(id).name} came with you after the lair`); autosave(); return 'ok';
+  }
+  S.flags[who + 'Banished'] = true; S.flags[who + 'Gone'] = true; k.done = 'banish'; logEvent(`${who === 'alex' ? 'Alex' : 'Jon'} was sent to a house of their own`); autosave(); return 'ok';
+}
+export const k7DeedFlag = who => who === 'alex' ? 'deedTigerLily' : 'deedOrangeColonial';
+export function k7Prize() { const g = D.k7story.after.prize; S.gold += g; S.stats.earned += g; emit('gold'); return g; }
 // v0.38.5 Kingdom 7 properties (data/properties.json, DRAFT): deeds are prizes, and a house is occupied only while its story rule holds.
 export const PR = () => D.properties || { houses: [] };
 export const whenOk = w => !w || ((w.flags || []).every(f => !!S.flags[f]) && !(w.notFlags || []).some(f => !!S.flags[f]));

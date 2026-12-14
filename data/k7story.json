@@ -244,5 +244,56 @@
    "jon": "I yield. Let us talk when you are ready.",
    "alex": "I yield. Let us talk when you are ready."
   }
+ },
+ "after": {
+  "ask": {
+   "alex": "I am beaten. Fairly. Now you decide what I am. Keep me at your side, or send me away. I will not fight either answer.",
+   "jon": "I yield. You win. So what happens to me? Travel with you, or somewhere quiet and far from this?"
+  },
+  "follow": "Keep them at your side",
+  "followSub": "They join your party.",
+  "banish": "Send them away",
+  "banishSub": "They go to a house of their own, far from Oriomark.",
+  "followSay": {
+   "alex": [
+    "Then I will walk with you. I will try to be useful in the ways that matter, and not only the clever ones.",
+    "I should say thank you. I will say it more than once."
+   ],
+   "jon": [
+    "Huh. Okay. I will come. I am keeping the tabs on a short leash, I promise.",
+    "Tab five says thank you. Tab five has never said thank you."
+   ]
+  },
+  "banishSay": {
+   "alex": [
+    "Tiger Lily Mansion. In Aldermark. I have never had a house with a name before.",
+    "I will be there if you want to find me. I will not come looking. That is the deal, and I will keep it."
+   ],
+   "jon": [
+    "Orange Colonial House, in Lyceria. A colonial house. I am going to be very dignified about this.",
+    "If you ever want a duel or a cup of tea, I am home. Mostly the tea."
+   ]
+  },
+  "full": "Your party is full. Free a spot and talk to them again.",
+  "deedAsk": {
+   "alex": "One more thing. The deed to the Tiger Lily Mansion. I built it for whoever the lair's keeper turned out to be. It is yours if you want it.",
+   "jon": "And there is a deed to the Orange Colonial House. I would rather you had it. Take it, or leave it, I will not be offended."
+  },
+  "deedYes": "Take the deed",
+  "deedNo": "Leave it",
+  "prizeAsk": "Before I go. I have a little gold put away from the experiments. Five hundred. It is not an apology. It is a start of one.",
+  "prizeYes": "Take it",
+  "prizeNo": "Keep it",
+  "prize": 500,
+  "done": {
+   "follow": {
+    "alex": "I am with you. Let us go be useful.",
+    "jon": "Tab three is ready. So am I."
+   },
+   "banish": {
+    "alex": "Tiger Lily Mansion. I will see you there, if you like.",
+    "jon": "Orange Colonial House. Come by."
+   }
+  }
  }
 }
