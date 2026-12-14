@@ -1,0 +1,58 @@
+# The Golden Society (DRAFT, proposed characters)
+
+Socialites and High Society: 16 original characters across Kingdoms 1 to 6, each with a fortune, a business and a furnished estate. Wealth, influence, affection, legacy.
+Data: `data/golden_society.json`. Portraits: `docs/art/golden-society/index.html` (Royal Anime reference busts, drawn in code, one SVG each). Lore stays DRAFT until Nate reviews it.
+
+## Rules (from the handoff)
+
+- Recruiting a member grants the deed to her furnished, habitable estate. No romance needed, no repairs, no Construction AddOn.
+- Each estate earns daily gold from NPC customers, even while the member travels or lives elsewhere. A morning commerce report credits it.
+- Rest, sleep, assign followers, visit the shop, business ledger, change banner. Estates list in the property directory.
+- Normal friendship, Kinship (day 10, 10% morning EXP, Silver Kin Necklace 40 gold) and Romance (day 20, 20% morning EXP, Gold Union Ring 100 gold). One spouse at a time still applies.
+- Active party stays at four followers. Gina Castellan and Gala Goldshield can fight.
+- Followers are never locked behind quests. Recruitment is normal follower recruitment.
+- Crests: Golden Society Crest (first member and first estate), Golden Sovereign Crest (all 16 and all 16 estates).
+- All income is subject to balancing against the existing economy. Total 670 to 1,100 gold a day when all 16 are owned.
+
+## Roster
+
+| Member | Profession | K | Gold/day | Estate |
+|---|---|---|---|---|
+| Gia Rosavelle | Luxury fashion and jewelry | 3 | 40-65 | Rosegold Manor |
+| Bella Kingsley | Music and entertainment | 6 | 75-110 | Golden Crown Palace |
+| Jenna Larkwood | Theatre and entertainment | 2 | 25-45 | Larkwood Estate |
+| Rena Hartwell | Theatre and hospitality | 2 | 35-55 | Hartwell Grand Inn |
+| Cora Kestrel | Collectibles and merchandise | 1 | 25-45 | Kestrel House |
+| Mya Thalia Storm | Music and performance | 6 | 50-80 | Stormhall Mansion |
+| Vera Highgarden | Music and enchanted fashion | 2 | 30-50 | Moonflower Villa |
+| Stella Highgarden | Beauty and accessories | 2 | 20-40 | Starflower House |
+| Gina Castellan | Combat equipment and training | 4 | 35-60 | Ironheart Keep |
+| Priya Chandara | Luxury textiles and perfumes | 5 | 50-85 | Chandara Silk Palace |
+| Kira Kingswell | Luxury fashion empire | 3 | 80-120 | Kingswell Grand Estate |
+| Klea Kingswell | Fitness and wellness | 3 | 40-65 | Golden Strength Manor |
+| Kora Kingswell | Herbal wellness and luxury food | 3 | 40-70 | Emerald Sanctuary |
+| Madi Bellrose | Music and cosmetics | 1 | 25-50 | Bellrose Villa |
+| Gala Goldshield | Fine armor and equestrian goods | 4 | 45-75 | Sunshield Citadel |
+| Dara Lyravale | Music and international fashion | 6 | 55-85 | Azure Rhythm Estate |
+
+Per kingdom: K1 50-95, K2 110-190, K3 200-320, K4 80-135, K5 50-85, K6 180-275.
+Groups: the Golden Voices (Bella, Mya, Madi, Dara), the Kingswell sisters (Kira tallest curves, Klea tallest, Kora shortest), the Highgarden sisters (Vera bohemian, Stella contemporary), the Iron Roses (Gina muscular, Gala lean and statuesque; never the same body model).
+
+## Art rules
+
+Distinct faces, hair, eyes, complexion, body type and relative height for every member. Family resemblance for sisters. Original fantasy wardrobes. Transparent backgrounds for game assets. Asset package per member: Royal Anime and Royal Papercraft portraits, ~80px overworld sprite, follower animations (idle, walk, rest, dance), estate exterior and interiors, deed icon, business emblem, MarkBook profile, design sheet. Combat animations for Gina and Gala. The reference busts here are quick stand-ins, not final art. Looks are art-direction targets, not measurements. Check likeness and publicity rights before any commercial release.
+
+## Kingdom 7 politics
+
+Alex has barred the Golden Society from Kingdom 7: their fortunes and popularity challenge his authority. Some like him anyway. Politics shape dialogue, quests and reactions, never recruitment, Kinship or Romance.
+Kira admires Alex, dislikes Jon. Klea likes Alex, distrusts Jon. Kora finds Alex intriguing, dislikes Jon. Vera, Stella and Jenna are friendly with Jon. Bella opposes the ban. The rest are neutral until quests develop them.
+Outcomes: Alex wins, ban stays unless negotiated. Jon wins, restrictions may lift. Peace treaty, commercial freedoms join the settlement. Sovereign ending, the player decides. Alex in Kingdom 5, the Kingswells get unique lines about his new home. Alex banished, they are disappointed but stay recruitable.
+
+## Build order (each its own release, manager-update pattern)
+
+1. Roster, data and Royal Anime reference portraits (v0.37.2, this release).
+2. Estate engine: deed, property directory, daily income and commerce report, ledger, sleep and rest, assign followers (one estate as the pilot).
+3. Kingdom 1 and 2 members and estates (Cora, Madi, Jenna, Rena, Vera, Stella).
+4. Kingdom 3 (Gia, Kira, Klea, Kora), then Kingdom 4 (Gina, Gala, combat), Kingdom 5 (Priya), Kingdom 6 (Bella, Mya, Dara).
+5. MarkBook profiles, crests, Kinship and Romance lines, Kingdom 7 reactions.
+6. Golden Voices tie into the music update (their themes), see the next release.
