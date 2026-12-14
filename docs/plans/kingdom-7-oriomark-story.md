@@ -81,3 +81,14 @@ Names, people and lines are proposals. All 24 residents are `proposed: true`. No
 - Alex's four towns are calmer (half the usual rate).
 - Data: `items.json` `adaptations.regions` (built by `tools/build_bush_wilds.py`); the rule is `rollAdaptation(cfg, rnd, place)`.
 - Still to come: Bush Wilds environmental features (dense bush that hides sight lines, mud wallows, spore glow), unique mutated creatures with their own art.
+
+## 10. Built: the Red Heart, the central kingdom (v0.38.2, DRAFT)
+Six named regions (each shows a Discovered toast), built by `tools/build_world.py` (terrain, places, spawns, chests) and `tools/build_red_heart.py` (trees, hidden boxes, music, adaptations):
+- **The Ghost Gum Woods** (north-west): pale eucalyptus and acacia. Bone vultures, wild boars, dune vipers.
+- **The Sandstone Gorge** (north-east): two long walls, a dusty floor and three rock pools. Saber cats by night, a saxaul treant.
+- **The Boab Plain** (east): great boab trees. Argali rams, wild boars, sand stalkers.
+- **Billabong Reach** (east, south of the plain): reed-ringed billabongs. Dune vipers, jungle dogs, vine lurkers.
+- **The Spinifex Flats** (south-west): tufted dry ground and a pale salt lake. Sand jerboas and one gobi bear.
+- **Ember Rock** (centre-west): a great red outcrop. Thornback boars, dire wolves, rot hounds.
+- Six chests and three hidden boxes. Every region keeps Penumbra and doubles adaptations.
+- Still to come: real red-dust ground tiles (the interior still reads green), wildlife that is Australia-inspired but our own, camps and landmarks, a billabong sand garden and a rock-hewn hot spring to find.

@@ -351,6 +351,48 @@
     }
    },
    "rumor": "Lando says a purple box is buried at the west end of the hill, under the last tree before the terraces."
+  },
+  {
+   "id": "sb_rh_gum",
+   "place": "ghost_gum_woods",
+   "x": 748,
+   "y": 30,
+   "reward": {
+    "gold": 220,
+    "items": {
+     "eucalyptus_leaves": 4,
+     "honey": 2
+    }
+   },
+   "rumor": "A purple box is said to be buried under the widest ghost gum in the north-west woods, where the bark is pale as bone."
+  },
+  {
+   "id": "sb_rh_ember",
+   "place": "ember_rock",
+   "x": 790,
+   "y": 112,
+   "reward": {
+    "gold": 260,
+    "items": {
+     "pearl": 1,
+     "sea_glass": 2
+    }
+   },
+   "rumor": "Travelers say the red rock holds one cold spot at its south foot. Something purple is buried there."
+  },
+  {
+   "id": "sb_rh_pool",
+   "place": "sandstone_gorge",
+   "x": 861,
+   "y": 16,
+   "reward": {
+    "gold": 240,
+    "items": {
+     "cheese": 3,
+     "wine": 1
+    }
+   },
+   "rumor": "At the dry end of the gorge, past the last rock pool, a purple box waits in the shade."
   }
  ],
  "weapons": [

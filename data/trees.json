@@ -1394,6 +1394,45 @@
    }
   },
   {
+   "id": "red_heart_gums",
+   "tile": "T",
+   "places": [
+    "ghost_gum_woods",
+    "billabong_reach"
+   ],
+   "mix": {
+    "eucalyptus": 5,
+    "acacia": 2
+   }
+  },
+  {
+   "id": "red_heart_boab",
+   "tile": "T",
+   "places": [
+    "boab_plain"
+   ],
+   "mix": {
+    "baobab": 3,
+    "acacia": 2,
+    "eucalyptus": 1
+   }
+  },
+  {
+   "id": "red_heart_dry",
+   "tile": "T",
+   "places": [
+    "sandstone_gorge",
+    "spinifex_flats",
+    "ember_rock"
+   ],
+   "mix": {
+    "mesquite": 2,
+    "joshua_tree": 2,
+    "quiver_tree": 1,
+    "acacia": 2
+   }
+  },
+  {
    "id": "default",
    "tile": "T",
    "places": [],

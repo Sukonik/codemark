@@ -458,7 +458,13 @@
     "redshore",
     "bluepier",
     "ironbark",
-    "wattle"
+    "wattle",
+    "ghost_gum_woods",
+    "sandstone_gorge",
+    "boab_plain",
+    "billabong_reach",
+    "spinifex_flats",
+    "ember_rock"
    ],
    "bpm": 126,
    "mode": "minor",
