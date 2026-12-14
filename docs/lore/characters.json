@@ -8359,6 +8359,36 @@
         "kingdom": "Shademere",
         "design_status": "draft",
         "proposed": true
+      },
+      {
+        "name": "Mayumi Dalangin",
+        "where": "Kawayan",
+        "who": "Swamp lantern-mage, age 41, from Kawayan.",
+        "unique": "Teaches the Shademere and Oriomark road spells for free.",
+        "design": {
+          "appearance": "Braid hair, robe, lantern.",
+          "signature": "lantern",
+          "hook": "Writes a note for every lesson."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Hari Dimasalang",
+        "where": "Lumot",
+        "who": "Road-mage, age 47, from Lumot.",
+        "unique": "Teaches the Shademere and Oriomark road spells for free.",
+        "design": {
+          "appearance": "Short hair, coat, scroll.",
+          "signature": "scroll",
+          "hook": "Writes a note for every lesson."
+        },
+        "setting": "Shademere",
+        "kingdom": "Shademere",
+        "design_status": "draft",
+        "proposed": true
       }
     ],
     "Tea Party Guild (proposed)": [

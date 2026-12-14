@@ -2491,6 +2491,82 @@
    "blurb": "A dry half and a wet half, finally bound together. The ink brightens when a lamp is near. DRAFT lore.",
    "icon": "feather",
    "cat": "treasure"
+  },
+  {
+   "id": "note_swamp_salve",
+   "name": "Mayumi's note: Swamp Salve",
+   "value": 0,
+   "color": "#e8d8a0",
+   "icon": "feather",
+   "cat": "other",
+   "opens": "note",
+   "blurb": "A folded note on how to use a spell you were taught. Read it any time.",
+   "note": {
+    "title": "Mayumi's note: Swamp Salve",
+    "lines": [
+     "Swamp Salve is a heal. Cast it with Z when it is your active spell, or put it in a quick slot (1 to 4) or on the magic wheel (Q).",
+     "It costs 22 mana, heals 20 and takes 8 seconds to come back. Mana comes back at one a second, so keep a little in reserve.",
+     "It beats Mend of the Tide for size and costs a little more. Use it between fights, not in the middle of one."
+    ],
+    "spell": "white.swampsalve"
+   }
+  },
+  {
+   "id": "note_lantern_flare",
+   "name": "Mayumi's note: Lantern Flare",
+   "value": 0,
+   "color": "#e8d8a0",
+   "icon": "feather",
+   "cat": "other",
+   "opens": "note",
+   "blurb": "A folded note on how to use a spell you were taught. Read it any time.",
+   "note": {
+    "title": "Mayumi's note: Lantern Flare",
+    "lines": [
+     "Lantern Flare is a burst around you. Cast it with Z, a quick slot or the magic wheel.",
+     "It costs 24 mana, hits every foe within about three tiles for 28 and takes 11 seconds to come back.",
+     "Stand still, let them come, then flare. It works best when you are surrounded, and badly when you are not."
+    ],
+    "spell": "red.lanternflare"
+   }
+  },
+  {
+   "id": "note_dust_devil",
+   "name": "Hari's note: Dust Devil",
+   "value": 0,
+   "color": "#e8d8a0",
+   "icon": "feather",
+   "cat": "other",
+   "opens": "note",
+   "blurb": "A folded note on how to use a spell you were taught. Read it any time.",
+   "note": {
+    "title": "Hari's note: Dust Devil",
+    "lines": [
+     "Dust Devil is a shot. Cast it with Z, a quick slot or the magic wheel. It flies at the nearest foe in range.",
+     "It costs 26 mana, reaches about nine tiles, hits for 13 and sometimes (one time in four) blinds the foe for two seconds.",
+     "Good for the dry country, where things come at you in a straight line."
+    ],
+    "spell": "red.dustdevil"
+   }
+  },
+  {
+   "id": "note_billabong_ward",
+   "name": "Hari's note: Billabong Ward",
+   "value": 0,
+   "color": "#e8d8a0",
+   "icon": "feather",
+   "cat": "other",
+   "opens": "note",
+   "blurb": "A folded note on how to use a spell you were taught. Read it any time.",
+   "note": {
+    "title": "Hari's note: Billabong Ward",
+    "lines": [
+     "Billabong Ward is a ring of water that stays with you for 14 seconds. It mends you a little every second and a half and splashes anything that steps close.",
+     "It costs 28 mana and takes 40 seconds to come back, so cast it at the start of a hard fight, not the end.",
+     "Remember: a quiet pool is the safest thing in the dry country. Be the quiet pool."
+    ],
+    "spell": "white.billabong"
+   }
   }
  ],
  "fishing": {
