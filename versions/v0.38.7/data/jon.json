@@ -1,0 +1,1231 @@
+{
+ "_note": "DRAFT. v0.23.3 first encounter with Jon Saphir (a story character in docs/lore/characters.json). Nothing here is canon until Nate reviews it. No serious repercussions either way.",
+ "since": "v0.23.3",
+ "center": [
+  104,
+  466
+ ],
+ "radius": 6,
+ "cityRect": [
+  70,
+  452,
+  140,
+  509
+ ],
+ "fleeDistance": 900,
+ "courier": {
+  "npc": "mira_tal",
+  "name": "Mira Tal",
+  "lines": [
+   "You there, new face. Quick rumor, free of charge: Jon Saphir might be passing through Voltgard.",
+   "Yes, that Jon Saphir. The one in half the stories. Probably nothing. He never stays anywhere long, and half this city would pay to see his coat.",
+   "You do not have to go looking. If he wants to find you, he will. I have a parcel to run. Mind the lamps."
+  ]
+ },
+ "def": {
+  "id": "jon_saphir",
+  "name": "Jon Saphir",
+  "jon": true,
+  "art": "jon_saphir",
+  "size": [
+   42,
+   42
+  ],
+  "hp": 420,
+  "damage": 5,
+  "speed": 72,
+  "xp": 600,
+  "hitMs": 1100,
+  "meleeMult": 0.45,
+  "mechanic": "duel",
+  "duel": {
+   "waveEvery": 3000,
+   "waveRange": 260,
+   "waveDmg": 4,
+   "dashEvery": 5600,
+   "dashRange": 200,
+   "dashWindup": 480,
+   "dashMult": 3.4,
+   "dashDmg": 7,
+   "guardMs": 1500,
+   "openMs": 2400,
+   "stormEvery": 4200,
+   "stormDmg": 3,
+   "ai": {
+    "wave": {
+     "name": "Ace's Fireburst",
+     "color": "#ff9a5a"
+    },
+    "windup": {
+     "name": "Carl's Boost",
+     "color": "#7fd6ff"
+    },
+    "open": {
+     "name": "Carl lost the thread! OPEN",
+     "color": "#9fe8ff"
+    },
+    "mason": {
+     "name": "Mason Jar Gun... jammed",
+     "color": "#c9c9d6"
+    },
+    "masonHit": {
+     "name": "Mason Jar Gun hit something! OPEN",
+     "color": "#9fff9f"
+    },
+    "storm": {
+     "name": "Jake's Grape Attack",
+     "color": "#b060e0"
+    },
+    "solar": {
+     "name": "Gia's Solar Ray",
+     "color": "#ffe070"
+    },
+    "enrage": {
+     "name": "Julie's Circle of Rejuvenation",
+     "color": "#8fffa0"
+    },
+    "shock": {
+     "name": "Voltgard Shock",
+     "color": "#ffe45a"
+    }
+   },
+   "masonEvery": 9000,
+   "masonOpenMs": 1800,
+   "solarEvery": 7500,
+   "solarDmg": 6,
+   "solarRange": 300,
+   "healPct": 0.1,
+   "shockEvery": 6500,
+   "shockRadius": 96,
+   "shockDmg": 6,
+   "shockWindup": 650
+  }
+ },
+ "gold": {
+  "first": 1500,
+  "rematch": 400
+ },
+ "name": "Jon Saphir",
+ "meet": [
+  [
+   "Hold on. You, with the crest."
+  ],
+  [
+   "You walk through this city like you are reading it. Not the lamps. The doors, the corners, the wires. I like that."
+  ],
+  [
+   "I am Jon. Do not make a face, I know what they say about me. Most of it is lighting."
+  ],
+  [
+   "I would like to see how you fight. A friendly bout. Nothing bet on it but a little pride. Interested?"
+  ]
+ ],
+ "again": [
+  [
+   "Back in the plaza. Good. Ready for another round?"
+  ]
+ ],
+ "askNow": "Fight me now?",
+ "yesNow": "Yes, let's fight",
+ "later": "Not right now",
+ "dueNow": "Time. Ready to fight?",
+ "schedule": {
+  "ask": "Then pick a time. I will find you wherever you are, as long as it is on solid ground.",
+  "options": [
+   {
+    "id": "hour",
+    "label": "In one hour",
+    "minutes": 60
+   },
+   {
+    "id": "dusk",
+    "label": "At 6 pm",
+    "clock": 1080
+   },
+   {
+    "id": "noon",
+    "label": "Tomorrow at noon",
+    "clock": 720,
+    "nextDay": true
+   },
+   {
+    "id": "never",
+    "label": "Another time, I will come find you",
+    "minutes": 0
+   }
+  ],
+  "set": [
+   "Done. I will be there. Do not eat a big lunch.",
+   "Fine. Then I will be around, as people like me always are, until I am not."
+  ],
+  "leave": "Jon nods and walks off into the crowd. You lose him at the first lamp post."
+ },
+ "start": [
+  "Good. No tricks. First one to say stop loses. Draw."
+ ],
+ "win": [
+  [
+   "Ha! That was clean. Your footwork needs work and your nerve does not."
+  ],
+  [
+   "Take this. It is not a prize, it is a debt. I always pay a debt."
+  ]
+ ],
+ "loss": [
+  [
+   "Not today. That is all it was. Not today."
+  ],
+  [
+   "Eat something decent, train a little, and come find me in the plaza again. I will keep an eye out. Rematches are the good part."
+  ]
+ ],
+ "flee": [
+  [
+   "Running off? Fair enough. The offer stands. Come back to the plaza when you are ready."
+  ]
+ ],
+ "friend": {
+  "ask": "One more thing. Friends? No obligations. I just like knowing who is out there.",
+  "yes": "Yes, friends",
+  "no": "Not yet",
+  "yesLine": "Friends, then. Do not tell anyone. I have a reputation for being a legend and it takes a lot of upkeep.",
+  "noLine": "Fair. Rivals, then. That is friendlier than it sounds."
+ },
+ "farewell": [
+  "I am heading east and south, toward Shademere. The swamp country, kingdom six. They keep old books there and I owe somebody a conversation.",
+  "If you ever get that far, look for the one lamp in the swamp that is still lit. Safe travels."
+ ],
+ "leave": "Jon walks off and the crowd closes behind him.",
+ "duels": {
+  "vera": {
+   "npc": "vera_lindt",
+   "guild": "sparkwands",
+   "name": "Vera Lindt",
+   "def": {
+    "id": "vera_lindt",
+    "name": "Vera Lindt",
+    "jon": true,
+    "duel": {
+     "waveEvery": 2300,
+     "waveRange": 280,
+     "waveDmg": 4,
+     "dashEvery": 5000,
+     "dashRange": 220,
+     "dashWindup": 380,
+     "dashMult": 3.8,
+     "dashDmg": 6,
+     "guardMs": 1300,
+     "openMs": 2000
+    },
+    "art": "vera_lindt",
+    "size": [
+     44,
+     56
+    ],
+    "hp": 360,
+    "damage": 5,
+    "speed": 86,
+    "xp": 450,
+    "hitMs": 950,
+    "meleeMult": 0.5,
+    "mechanic": "duel",
+    "duelId": "vera"
+   },
+   "gold": {
+    "first": 300,
+    "again": 90
+   },
+   "cooldownDays": 1,
+   "ask": "Wand duel? First to drop the other's guard wins. No hard feelings either way.",
+   "yes": "Draw",
+   "no": "Not today",
+   "start": [
+    "On three. One. Two. I already drew. Sorry."
+   ],
+   "win": [
+    "Huh. You found the gap after the dash. Nobody finds the gap.",
+    "That was a clean beat. Take this. Come back tomorrow if you want to see if it was luck."
+   ],
+   "winFirst": [
+    "You beat my draw. That has not happened before. Not once. I need a moment, and then I need to practice.",
+    "The Hall will hear about it. Quietly. We do not gloat. We just stop pretending."
+   ],
+   "loss": [
+    "Zero beat. That is the whole trick. Come back tomorrow and try again, a little slower in the head and a little faster in the hand."
+   ],
+   "flee": "Vera lowers her wand. The duel is off.",
+   "busy": "Not here with trouble around. Clear it first."
+  },
+  "shir": {
+   "npc": "shir_mabini",
+   "name": "Shir Mabini",
+   "gimmick": "Cold Plan: he telegraphs every shot as a bright line. Read the line, step off it, then strike when his plan breaks.",
+   "teaParty": true,
+   "def": {
+    "id": "shir_mabini",
+    "name": "Shir Mabini",
+    "jon": true,
+    "duel": {
+     "dashEvery": 6800,
+     "dashRange": 200,
+     "dashWindup": 800,
+     "dashMult": 3.0,
+     "dashDmg": 5,
+     "waveEvery": 3000,
+     "waveRange": 300,
+     "waveDmg": 4,
+     "guardMs": 1500,
+     "openMs": 2500,
+     "solarEvery": 4200,
+     "solarRange": 330,
+     "solarDmg": 5,
+     "ai": {
+      "solar": {
+       "name": "Margin Note",
+       "color": "#9fd0ff"
+      },
+      "windup": {
+       "name": "Step Three",
+       "color": "#b8c8ff"
+      },
+      "open": {
+       "name": "Plan Broken",
+       "color": "#9fe8ff"
+      },
+      "enrage": {
+       "name": "Plan B",
+       "color": "#ffd88a"
+      },
+      "wave": {
+       "name": "Footnote",
+       "color": "#9fd0ff"
+      }
+     }
+    },
+    "art": "tp_shir",
+    "paper": {
+     "coat": "robe",
+     "coatc": "#2a3a6a",
+     "trim": "#c8d8f0",
+     "hair": "#1a1a24",
+     "skin": "#d8b090",
+     "style": "short",
+     "glasses": true,
+     "prop": "wand",
+     "propc": "#8fb8ff"
+    },
+    "size": [
+     64,
+     64
+    ],
+    "hp": 330,
+    "damage": 4,
+    "speed": 82,
+    "xp": 420,
+    "hitMs": 1100,
+    "meleeMult": 0.5,
+    "mechanic": "duel",
+    "duelId": "shir"
+   },
+   "gold": {
+    "first": 260,
+    "again": 80
+   },
+   "cooldownDays": 1,
+   "ask": "A duel? Fine. I have already won it on paper. Let us see how the paper does.",
+   "yes": "Draw",
+   "no": "Not now",
+   "start": [
+    "Rules. One: no one is hurt past a bruise. Two: I do not explain my plans. Three: I have a plan."
+   ],
+   "win": [
+    "Hm. You were not on the page. That is rude of you, and also the best thing that has happened to me this week.",
+    "Come back whenever you like. I will have written a better plan by then. I will still lose, I think. I like that."
+   ],
+   "winFirst": [
+    "You were not in my plan. Nobody has ever not been in my plan.",
+    "Fine. I am reading the margin now. It says: this one is worth following. I am going to follow you for a while, if you will have me. Press F when you are ready."
+   ],
+   "loss": [
+    "Plan holds. Come back when you have a plan of your own. Even a bad one counts. I will not tell anyone."
+   ],
+   "flee": "Shir lowers the wand and crosses a line out. The duel is off.",
+   "busy": "Not with trouble about. I plan badly under pressure.",
+   "logWin": "Won the duel on Merienda Green against Shir Mabini",
+   "logLoss": "Lost the duel on Merienda Green to Shir Mabini"
+  },
+  "nao": {
+   "npc": "nao_tolentino",
+   "name": "Nao Tolentino",
+   "gimmick": "Hold the Door: a huge guard and a ground slam that rings out around him. Stay out of the ring, and hit him when the dash leaves his guard down.",
+   "teaParty": true,
+   "def": {
+    "id": "nao_tolentino",
+    "name": "Nao Tolentino",
+    "jon": true,
+    "duel": {
+     "dashEvery": 7200,
+     "dashRange": 190,
+     "dashWindup": 620,
+     "dashMult": 2.5,
+     "dashDmg": 8,
+     "waveEvery": 3600,
+     "waveRange": 240,
+     "waveDmg": 5,
+     "guardMs": 1900,
+     "openMs": 1700,
+     "shockEvery": 3200,
+     "shockRadius": 96,
+     "shockDmg": 7,
+     "shockWindup": 700,
+     "healPct": 0.18,
+     "ai": {
+      "shock": {
+       "name": "Door Slam",
+       "color": "#ffd890"
+      },
+      "windup": {
+       "name": "Hold!",
+       "color": "#ffe0a0"
+      },
+      "open": {
+       "name": "Guard Down",
+       "color": "#9fe8ff"
+      },
+      "enrage": {
+       "name": "Second Wind",
+       "color": "#ffb080"
+      },
+      "wave": {
+       "name": "Shield Toss",
+       "color": "#ffd890"
+      }
+     }
+    },
+    "art": "tp_nao",
+    "paper": {
+     "coat": "armor",
+     "coatc": "#7a5a3a",
+     "trim": "#e0c070",
+     "hair": "#5a2a1a",
+     "skin": "#c89068",
+     "style": "spiky",
+     "prop": "shield",
+     "propc": "#c8c8d0",
+     "cape": "#9a3a2a"
+    },
+    "size": [
+     64,
+     64
+    ],
+    "hp": 500,
+    "damage": 6,
+    "speed": 68,
+    "xp": 520,
+    "hitMs": 1250,
+    "meleeMult": 0.5,
+    "mechanic": "duel",
+    "duelId": "nao"
+   },
+   "gold": {
+    "first": 280,
+    "again": 90
+   },
+   "cooldownDays": 1,
+   "ask": "Duel? Ha! Yes. Come on. I do not hit hard, I just do not move, and it feels the same.",
+   "yes": "Come at me",
+   "no": "Later",
+   "start": [
+    "Behind me is a door. Nothing is getting through. Come on, try something clever."
+   ],
+   "win": [
+    "Ha! Ha! You got around me! Nobody gets around me, I am a wall! That was a good one!",
+    "Come back and do it again. I will pretend to be better next time."
+   ],
+   "winFirst": [
+    "You got through the door. HA! I have been guarding that door for eleven years!",
+    "I like you. I like you a lot. If you want a wall at your back, I am a very good wall. Ask me when you are ready. Press F."
+   ],
+   "loss": [
+    "Door held. Do not feel bad. It is a very good door. Try again tomorrow, and bring a different idea."
+   ],
+   "flee": "Nao grounds his shield and laughs. The duel is off.",
+   "busy": "Not now. If something breaks through while I am swinging, I will never forgive myself.",
+   "logWin": "Won the duel on Merienda Green against Nao Tolentino",
+   "logLoss": "Lost the duel on Merienda Green to Nao Tolentino"
+  },
+  "aka": {
+   "npc": "aka_sinag",
+   "name": "Aka Sinag",
+   "gimmick": "Quiet Step: she is the fastest in the guild. Short warnings, quick dashes and a window that closes fast. Do not chase. Wait for the dash to end.",
+   "teaParty": true,
+   "def": {
+    "id": "aka_sinag",
+    "name": "Aka Sinag",
+    "jon": true,
+    "duel": {
+     "dashEvery": 2700,
+     "dashRange": 230,
+     "dashWindup": 260,
+     "dashMult": 5.2,
+     "dashDmg": 5,
+     "waveEvery": 3600,
+     "waveRange": 260,
+     "waveDmg": 3,
+     "guardMs": 900,
+     "openMs": 1150,
+     "stormEvery": 4200,
+     "stormDmg": 3,
+     "stormAlways": true,
+     "ai": {
+      "windup": {
+       "name": "Gone",
+       "color": "#ffb0b0"
+      },
+      "open": {
+       "name": "Too Slow",
+       "color": "#9fe8ff"
+      },
+      "enrage": {
+       "name": "Three Knives",
+       "color": "#ff7a7a"
+      },
+      "storm": {
+       "name": "Three Knives",
+       "color": "#ff9a9a"
+      },
+      "wave": {
+       "name": "Thrown",
+       "color": "#e8c0c0"
+      }
+     }
+    },
+    "art": "tp_aka",
+    "paper": {
+     "coat": "jacket",
+     "coatc": "#2a2a30",
+     "trim": "#d03a3a",
+     "hair": "#1a1418",
+     "skin": "#e0b890",
+     "style": "pixie",
+     "prop": "knives",
+     "propc": "#d8a0a0",
+     "scarf": "#d03a3a",
+     "small": true
+    },
+    "size": [
+     64,
+     64
+    ],
+    "hp": 290,
+    "damage": 5,
+    "speed": 124,
+    "xp": 440,
+    "hitMs": 800,
+    "meleeMult": 0.5,
+    "mechanic": "duel",
+    "duelId": "aka"
+   },
+   "gold": {
+    "first": 240,
+    "again": 75
+   },
+   "cooldownDays": 1,
+   "ask": "You want to duel me. Okay. Blink and I will be behind you. So do not blink.",
+   "yes": "Do not blink",
+   "no": "Maybe later",
+   "start": [
+    "Three. Two. I am already behind you."
+   ],
+   "win": [
+    "Oh. You waited. Nobody waits. They all chase.",
+    "That was good. Come again. I am going to be so annoyed and so happy."
+   ],
+   "winFirst": [
+    "You waited for me and I came to you. That is not a trick. That is just... being patient.",
+    "Okay. I am coming with you. Do not make it weird. Press F when you want me."
+   ],
+   "loss": [
+    "Slow. Come back when you have stopped chasing me. Nobody catches the fox by running."
+   ],
+   "flee": "Aka vanishes and reappears on a rooftop. The duel is off.",
+   "busy": "Not now. Something is moving that I do not like.",
+   "logWin": "Won the duel on Merienda Green against Aka Sinag",
+   "logLoss": "Lost the duel on Merienda Green to Aka Sinag"
+  },
+  "mari": {
+   "npc": "mari_lualhati",
+   "name": "Mari Lualhati",
+   "gimmick": "Warm Cup: she throws little bolts of light, often, and heals back a quarter of her health when she is hurt badly. Burst her down before the second cup.",
+   "teaParty": true,
+   "def": {
+    "id": "mari_lualhati",
+    "name": "Mari Lualhati",
+    "jon": true,
+    "duel": {
+     "dashEvery": 7800,
+     "dashRange": 180,
+     "dashWindup": 700,
+     "dashMult": 2.6,
+     "dashDmg": 4,
+     "waveEvery": 1700,
+     "waveRange": 300,
+     "waveDmg": 3,
+     "guardMs": 1500,
+     "openMs": 2700,
+     "solarEvery": 5200,
+     "solarRange": 320,
+     "solarDmg": 4,
+     "healPct": 0.28,
+     "ai": {
+      "wave": {
+       "name": "Soft Light",
+       "color": "#fff0b0"
+      },
+      "solar": {
+       "name": "Warm Beam",
+       "color": "#ffe8a0"
+      },
+      "windup": {
+       "name": "Steeping",
+       "color": "#c8f0c0"
+      },
+      "open": {
+       "name": "Kettle Down",
+       "color": "#9fe8ff"
+      },
+      "enrage": {
+       "name": "Second Cup",
+       "color": "#a8f0b8"
+      }
+     }
+    },
+    "art": "tp_mari",
+    "paper": {
+     "coat": "dress",
+     "coatc": "#f0e8d8",
+     "trim": "#8fd0a0",
+     "hair": "#c89a5a",
+     "skin": "#e8c0a0",
+     "style": "long",
+     "prop": "staff",
+     "propc": "#e8c860",
+     "ribbon": "#8fd0a0"
+    },
+    "size": [
+     64,
+     64
+    ],
+    "hp": 360,
+    "damage": 3,
+    "speed": 84,
+    "xp": 430,
+    "hitMs": 1200,
+    "meleeMult": 0.5,
+    "mechanic": "duel",
+    "duelId": "mari"
+   },
+   "gold": {
+    "first": 250,
+    "again": 80
+   },
+   "cooldownDays": 1,
+   "ask": "A duel? Oh, I would be glad to. Just promise you will have tea with me after. Win or lose.",
+   "yes": "I promise",
+   "no": "After tea",
+   "start": [
+    "Ready? Okay. Do not worry. I only hit the shins."
+   ],
+   "win": [
+    "Oh! That was good. Sit, sit. Tea. You earned it. I will not take no.",
+    "Come back tomorrow if you like. I will be here. I am always here. That is the whole point of me."
+   ],
+   "winFirst": [
+    "Oh, you did it. You really did. Sit down for a moment, I want to look at you. Hold still.",
+    "There. Fixed a little. If you will have me, I would like to come along and keep fixing. Press F when you are ready."
+   ],
+   "loss": [
+    "Oh dear. Sit. Let me look at that. You will win. I can tell. You have the face for it."
+   ],
+   "flee": "Mari sets down her staff and pours a cup. The duel is off.",
+   "busy": "Not here, please. Someone could get hurt who is not part of the game.",
+   "logWin": "Won the duel on Merienda Green against Mari Lualhati",
+   "logLoss": "Lost the duel on Merienda Green to Mari Lualhati"
+  },
+  "will": {
+   "npc": "will_mercado",
+   "name": "Will Mercado",
+   "gimmick": "Fair Fight: he announces every lunge with a long, slow bow, and leaves a very long opening afterward. The lunge hurts. Take the opening he gives you.",
+   "teaParty": true,
+   "def": {
+    "id": "will_mercado",
+    "name": "Will Mercado",
+    "jon": true,
+    "duel": {
+     "dashEvery": 5200,
+     "dashRange": 210,
+     "dashWindup": 950,
+     "dashMult": 3.4,
+     "dashDmg": 9,
+     "waveEvery": 3000,
+     "waveRange": 270,
+     "waveDmg": 4,
+     "guardMs": 1700,
+     "openMs": 3100,
+     "ai": {
+      "windup": {
+       "name": "En Garde",
+       "color": "#ffe8b0"
+      },
+      "open": {
+       "name": "Touche",
+       "color": "#9fe8ff"
+      },
+      "enrage": {
+       "name": "Quite Enough",
+       "color": "#ffb0a0"
+      },
+      "wave": {
+       "name": "Riposte",
+       "color": "#f0e0b0"
+      }
+     }
+    },
+    "art": "tp_will",
+    "paper": {
+     "coat": "coat",
+     "coatc": "#6a2a3a",
+     "trim": "#d8c070",
+     "hair": "#e0c880",
+     "skin": "#e0b890",
+     "style": "slick",
+     "prop": "estoc",
+     "propc": "#e8e8f0",
+     "cape": "#6a2a3a",
+     "tall": true
+    },
+    "size": [
+     64,
+     64
+    ],
+    "hp": 390,
+    "damage": 5,
+    "speed": 88,
+    "xp": 480,
+    "hitMs": 1000,
+    "meleeMult": 0.5,
+    "mechanic": "duel",
+    "duelId": "will"
+   },
+   "gold": {
+    "first": 300,
+    "again": 95
+   },
+   "cooldownDays": 1,
+   "ask": "A duel. Excellent. I shall be gentle, I shall be fair and I shall announce everything. That is only manners.",
+   "yes": "En garde",
+   "no": "Another time",
+   "start": [
+    "En garde. I shall give notice before every lunge. Do not take it for weakness. Take it for confidence."
+   ],
+   "win": [
+    "Touche. Splendidly done. I shall not make excuses. I never do. It is the only vice I have given up.",
+    "Come again whenever you like. I will be on the Green, practicing my bow."
+   ],
+   "winFirst": [
+    "Touche, indeed. I gave you every chance to fail and you declined each one. I am impressed, and it takes a good deal.",
+    "I should be honored to accompany you. A gentleman travels where the company is worth the road. Press F when you are ready."
+   ],
+   "loss": [
+    "A fair result. Take tea, regroup and return. A fair fight is never lost. It is only postponed."
+   ],
+   "flee": "Will bows and sheathes his estoc. The duel is off.",
+   "busy": "Not while something unfriendly lurks nearby. A duel is a courtesy. We shall not be rude to the monsters by distracting them.",
+   "logWin": "Won the duel on Merienda Green against Will Mercado",
+   "logLoss": "Lost the duel on Merienda Green to Will Mercado"
+  },
+  "kana": {
+   "npc": "kana_dizon",
+   "name": "Kana Dizon",
+   "gimmick": "Daybreak: quick dashes, crescent waves and, when hurt, a fan of three light-blades. Brave and bright, and she gets faster the more you press.",
+   "teaParty": true,
+   "def": {
+    "id": "kana_dizon",
+    "name": "Kana Dizon",
+    "jon": true,
+    "duel": {
+     "dashEvery": 3300,
+     "dashRange": 230,
+     "dashWindup": 420,
+     "dashMult": 4.3,
+     "dashDmg": 6,
+     "waveEvery": 1900,
+     "waveRange": 280,
+     "waveDmg": 5,
+     "guardMs": 1100,
+     "openMs": 1600,
+     "stormEvery": 3800,
+     "stormDmg": 5,
+     "ai": {
+      "windup": {
+       "name": "Sunrise",
+       "color": "#ffe0a0"
+      },
+      "open": {
+       "name": "Dusk",
+       "color": "#9fe8ff"
+      },
+      "enrage": {
+       "name": "Second Sun",
+       "color": "#ffb060"
+      },
+      "storm": {
+       "name": "Daybreak",
+       "color": "#ffd890"
+      },
+      "wave": {
+       "name": "Crescent",
+       "color": "#ffe8b0"
+      }
+     }
+    },
+    "art": "tp_kana",
+    "paper": {
+     "coat": "jacket",
+     "coatc": "#e8e0d0",
+     "trim": "#e08030",
+     "hair": "#3a1a14",
+     "skin": "#d8a880",
+     "style": "ponytail",
+     "prop": "katana",
+     "propc": "#ffd890",
+     "ribbon": "#e08030"
+    },
+    "size": [
+     64,
+     64
+    ],
+    "hp": 410,
+    "damage": 5,
+    "speed": 106,
+    "xp": 500,
+    "hitMs": 900,
+    "meleeMult": 0.5,
+    "mechanic": "duel",
+    "duelId": "kana"
+   },
+   "gold": {
+    "first": 270,
+    "again": 85
+   },
+   "cooldownDays": 1,
+   "ask": "Duel? Yes! Yes yes yes! I have been waiting all morning. Finally someone with good timing.",
+   "yes": "Let us go",
+   "no": "Soon",
+   "start": [
+    "Three, two, go! No wait, I said go, I did not say stop!"
+   ],
+   "win": [
+    "Oh that was GOOD! Oh I want to do that again! Please, again, tomorrow, any time!",
+    "You are fast. I am faster. Today you were more. I am thrilled and also a little annoyed."
+   ],
+   "winFirst": [
+    "That was the best fight I have had in a year! You are stubborn and quick and good! I want you on my side!",
+    "Come with me? No wait, I will come with you. Same thing. Press F and I am yours!"
+   ],
+   "loss": [
+    "Ha! Almost! That is the best loss I have seen in weeks. Come back tomorrow and almost again."
+   ],
+   "flee": "Kana laughs and sheathes her katana. The duel is off.",
+   "busy": "Not yet! Something is lurking and it is rude to fight with one eye on it!",
+   "logWin": "Won the duel on Merienda Green against Kana Dizon",
+   "logLoss": "Lost the duel on Merienda Green to Kana Dizon"
+  },
+  "misa": {
+   "npc": "misa_lakandula",
+   "name": "Misa Lakandula",
+   "gimmick": "Encore: a constant stream of notes and a fan of three bright bolts every few seconds. Move constantly. In the rests between phrases, strike.",
+   "teaParty": true,
+   "def": {
+    "id": "misa_lakandula",
+    "name": "Misa Lakandula",
+    "jon": true,
+    "duel": {
+     "dashEvery": 6200,
+     "dashRange": 210,
+     "dashWindup": 520,
+     "dashMult": 3.2,
+     "dashDmg": 5,
+     "waveEvery": 1500,
+     "waveRange": 310,
+     "waveDmg": 3,
+     "guardMs": 1000,
+     "openMs": 2000,
+     "stormEvery": 3000,
+     "stormDmg": 3,
+     "stormAlways": true,
+     "ai": {
+      "wave": {
+       "name": "Note",
+       "color": "#ffd0f0"
+      },
+      "storm": {
+       "name": "Encore",
+       "color": "#ffe0ff"
+      },
+      "windup": {
+       "name": "Crescendo",
+       "color": "#ffc0e0"
+      },
+      "open": {
+       "name": "Rest",
+       "color": "#9fe8ff"
+      },
+      "enrage": {
+       "name": "Finale",
+       "color": "#ffa0d0"
+      }
+     }
+    },
+    "art": "tp_misa",
+    "paper": {
+     "coat": "dress",
+     "coatc": "#f090b0",
+     "trim": "#fff0a0",
+     "hair": "#a060d0",
+     "skin": "#e8c0a0",
+     "style": "bob",
+     "prop": "bow",
+     "propc": "#f0d0ff",
+     "ribbon": "#fff0a0"
+    },
+    "size": [
+     64,
+     64
+    ],
+    "hp": 350,
+    "damage": 4,
+    "speed": 96,
+    "xp": 450,
+    "hitMs": 1000,
+    "meleeMult": 0.5,
+    "mechanic": "duel",
+    "duelId": "misa"
+   },
+   "gold": {
+    "first": 250,
+    "again": 80
+   },
+   "cooldownDays": 1,
+   "ask": "A duel! It is basically a duet, right? You step, I step, you hit, I miss. Dramatic!",
+   "yes": "Take the stage",
+   "no": "Intermission",
+   "start": [
+    "One, two, a one two three four! I will keep time. You keep up!"
+   ],
+   "win": [
+    "Oh!!! You hit the rest! Nobody hits the rest! That was the best part and I did not even plan it!",
+    "Encore! Encore! Come back tomorrow! I will write a song about it!"
+   ],
+   "winFirst": [
+    "I lost my own song! I lost a verse! That is fine, that is great, it means I can write a new one!",
+    "I want to play for you. I mean, with you. I mean, I would like to come along. Press F and I will sing!"
+   ],
+   "loss": [
+    "Aww. Almost the final chorus! Come back tomorrow and we will take it from the top."
+   ],
+   "flee": "Misa strums a soft chord and bows. The duel is off.",
+   "busy": "Not now! Something nearby is out of tune and I cannot concentrate!",
+   "logWin": "Won the duel on Merienda Green against Misa Lakandula",
+   "logLoss": "Lost the duel on Merienda Green to Misa Lakandula"
+  }
+ },
+ "legend": {
+  "_note": "DRAFT. Voltgard folk tales told at the Lamplight Inn. Nothing here is canon until Nate reviews it.",
+  "intro": "Voltgard tells stories about a traveler the way other cities tell stories about their founders. Each version is a little more lit.",
+  "entries": [
+   {
+    "id": "lamp",
+    "title": "The Man Who Fixed One Lamp",
+    "text": "Long before the wards, a stranger in a midnight coat repaired a single street lamp for a woman who could not pay. The lamp has never gone out. The woman, they say, is still alive. She will tell you she does not remember his name."
+   },
+   {
+    "id": "case",
+    "title": "The Case on the High Shelf",
+    "text": "The king keeps a glass case of cyan glyphs he cannot read. The Lightguard says it is a relic. The inventors say it is a program. The king says it is a very good paperweight."
+   },
+   {
+    "id": "silver",
+    "title": "Silver in the Hair",
+    "text": "Every child in Voltgard knows he had silver in his dark hair, even in the oldest stories. Nobody in Voltgard has ever agreed on his age. Most agree he did not want to be anyone's hero."
+   },
+   {
+    "id": "bout",
+    "title": "The Plaza Bout",
+    "text": "They say he challenges new travelers to a friendly bout in Lamp Plaza, and that it never goes the way the traveler expects. The winners get gold. The losers get advice. Both get a friend, if they want one.",
+    "flag": "jonFight"
+   },
+   {
+    "id": "swamp",
+    "title": "Where the Lamp Is Still Lit",
+    "text": "He is said to be heading for the swamp country, and to be looking for one lamp that was never put out. Nobody in Voltgard has gone to check.",
+    "flag": "jonBeaten"
+   }
+  ]
+ },
+ "recipe": {
+  "version": 6,
+  "category": "npc",
+  "variant": "base_boss_wandering_jonathan_jon_saphir",
+  "name": "Jonathan \"Jon\" Saphir",
+  "seed": 42041578,
+  "gender": "male",
+  "species": "human",
+  "body": "broad",
+  "hairstyle": "swept",
+  "headwear": "glasses",
+  "face": "angular",
+  "expression": "smile",
+  "outfit": "armor",
+  "prop": "none",
+  "asymmetry": "off-center brooch",
+  "pose": "contrapposto",
+  "flow": "coat hem",
+  "primary": "#0e1dc4",
+  "accent": "#5fe6f2",
+  "skin": "#dba376",
+  "hair": "#032644",
+  "border": true,
+  "preset": {
+   "preset_name": "base_boss_wandering_jonathan_jon_saphir",
+   "canvas_size": "64x64",
+   "perspective": "Top-Down 3/4",
+   "head_to_body_ratio": "1:5",
+   "outline_style": "Selective Colored (Sel-Out)",
+   "palette_max_colors": 26,
+   "shading_technique": "Soft Hue-Shifted",
+   "primary_silhouette_hook": "swept hair and glasses + armor with off-center brooch + contrapposto and flowing coat hem",
+   "animation_frames": {
+    "idle": 6,
+    "walk": 8,
+    "action": 8
+   },
+   "release_scope": "base",
+   "evolves_from": null,
+   "has_inferred_details": true
+  },
+  "age": 33,
+  "age_group": "Working adult",
+  "age_inferred": true,
+  "kingdom": "Wandering",
+  "shade": "#334b53",
+  "tech_note": "Kept his official royal-anime design (blue armor, swept hair, coat hem); only added glasses and a cyan brooch and trim to read tech forward."
+ },
+ "_ai_note": "DRAFT. Jon's browser tabs are characters, and each battle power belongs to one of them (personalities from Nate's brief). Ace's Fireburst is a bolt. Carl's Boost is a fast dash, and Carl loses the thread and leaves Jon open. Mason Jar Gun usually jams, but every fourth shot is accidentally brilliant and opens Jon up. Jake's Grape Attack is a three-bolt volley once Jon is losing. Gia's Solar Ray is a telegraphed beam. Julie's Circle of Rejuvenation heals Jon a little when he is in trouble.",
+ "teach": {
+  "spell": "red.voltgardshock",
+  "lines": [
+   "One more thing. That shock I hit you with is mine, from long before the tabs. Voltgard Shock.",
+   "Here. Watch how the current moves, and it is yours. Do not aim it at friends."
+  ],
+  "toast": "Jon taught you Voltgard Shock"
+ },
+ "farewellLoss": [
+  "And when I am done here, I am going back to Shademere, kingdom six. The swamp country, east and south. Old books, and a conversation I owe somebody.",
+  "Look for the one lamp in the swamp that is still lit. Come find me there if the plaza gets too quiet."
+ ],
+ "destinationLog": "Jon Saphir is heading to Shademere, kingdom six: the one lit lamp in the swamp",
+ "teaParty": {
+  "keepers": [
+   "sol_arceo",
+   "mang_ruben_castillo"
+  ],
+  "name": "The Tea Party Guild",
+  "town": "Merienda Green",
+  "blurb": "Seven adventurers, one long table. Nobody joins by signing. Each of them is met in a fair duel on the Green, and each signs the Roll when they decide you are worth the road.",
+  "ranks": [
+   {
+    "wins": 0,
+    "name": "Visitor",
+    "blurb": "You have found the Green. Say hello to someone."
+   },
+   {
+    "wins": 1,
+    "name": "Guest of the Table",
+    "blurb": "One cushion has your name on it now.",
+    "reward": {
+     "gold": 100,
+     "items": {
+      "hibiscus_tea": 2
+     }
+    }
+   },
+   {
+    "wins": 2,
+    "name": "Tablemate",
+    "blurb": "You are expected at tea.",
+    "reward": {
+     "gold": 150,
+     "items": {
+      "merienda_box": 2
+     }
+    }
+   },
+   {
+    "wins": 3,
+    "name": "Regular",
+    "blurb": "Tito sets your cup out before you ask.",
+    "reward": {
+     "gold": 200,
+     "items": {
+      "ube_cake": 3
+     }
+    }
+   },
+   {
+    "wins": 4,
+    "name": "Fellow of the Green",
+    "blurb": "More than half of them have decided about you.",
+    "reward": {
+     "gold": 300,
+     "items": {
+      "hibiscus_tea": 4
+     }
+    }
+   },
+   {
+    "wins": 5,
+    "name": "Keeper of a Cushion",
+    "blurb": "Five names on the Roll. The hall is warmer when you walk in.",
+    "reward": {
+     "gold": 400,
+     "items": {
+      "merienda_box": 3
+     }
+    }
+   },
+   {
+    "wins": 6,
+    "name": "Nearly Seven",
+    "blurb": "One cushion left. Everyone has an opinion about whose.",
+    "reward": {
+     "gold": 500,
+     "items": {
+      "ube_cake": 5
+     }
+    }
+   },
+   {
+    "wins": 7,
+    "name": "The Seventh Cushion",
+    "blurb": "Seven names, one long table, and a place for you at the end of it. Nobody sits at the end alone.",
+    "reward": {
+     "gold": 1000,
+     "items": {
+      "merienda_box": 5
+     }
+    }
+   }
+  ],
+  "hints": {
+   "unmet": "Somewhere on the Green. Say hello first.",
+   "met": "Challenge them on the Green. Win a fair duel and they will think about it.",
+   "tried": "You have seen their style. Come back tomorrow and try again.",
+   "won": "The Roll is signed. Press F when you are ready to travel together.",
+   "waiting": "Signed, and waiting at home until you call.",
+   "party": "Traveling with you."
+  }
+ },
+ "k6": {
+  "name": "Jon Saphir",
+  "praise": [
+   [
+    "Hold on. Do not stand up yet, you will tip over. That was a very large animal."
+   ],
+   [
+    "Jon Saphir, in case the voice did not give it away. I came up the hill road for the old books, and then the whole mountain went red. I have been watching from behind a rock. A very small rock."
+   ],
+   [
+    "That was Urulok. The Great Fire Drake. Nobody has ever felled him, he mends faster than you can hurt him, and you did it by shooting one bare patch in a window about the length of a sneeze. I am genuinely impressed. Tab two is weeping."
+   ]
+  ],
+  "gift": [
+   "Allow me. A great beast of Shademere does not fall without a prize. This was in my bag for exactly this sort of moment. I have no idea what it does yet. Take it."
+  ],
+  "giftNone": [
+   "I was going to give you a weapon, but you already own every one I was carrying. That is embarrassing for both of us. Here, take some coin. It is the same idea, but quieter."
+  ],
+  "giftGold": 800,
+  "ask": "One more thing. I travel alone because it is easier to be the legend that way. But you have a good rhythm. Would you like some company?",
+  "options": [
+   {
+    "id": "yes",
+    "label": "Yes, travel with me",
+    "sub": "He joins your party. Press F to command him."
+   },
+   {
+    "id": "no",
+    "label": "No, I travel alone",
+    "sub": "He stays unaligned. No hard feelings."
+   },
+   {
+    "id": "maybe",
+    "label": "Maybe, ask me again",
+    "sub": "He will meet you again in Kingdom 7."
+   }
+  ],
+  "yes": [
+   "Then I am in. Press F and I will be on the list. Tab three wants a nickname. I will tell you which one later."
+  ],
+  "yesFull": [
+   "Then I am in. Your party is full right now, so I will wait in Kawayan. Open a seat and speak to me there. Press F once I am yours."
+  ],
+  "no": [
+   "Fair. That is fair. I understand a rhythm of one. The offer is gone, but the friendship is not. If you see a man in a midnight coat, wave."
+  ],
+  "maybe": [
+   "That is the most honest answer anyone has given me all year. I will see you in Kingdom 7. I am told it is bigger. I am told a lot of things."
+  ],
+  "logYes": "Jon Saphir joined you in Kingdom 6",
+  "logNo": "Jon Saphir said goodbye and travels alone",
+  "logMaybe": "Jon Saphir will meet you again in Kingdom 7",
+  "toastYes": "Jon Saphir joins you. Menu > People > Followers.",
+  "toastMaybe": "Jon will meet you again in Kingdom 7.",
+  "replyAsk": "He is grinning at you, and he is clearly waiting for a reply.",
+  "replies": [
+   {
+    "id": "thanks",
+    "label": "Thanks. It was a close one.",
+    "say": [
+     "Close is the right word. I counted the window. One and a half seconds, and you spent about one of them aiming. I would have used all of them to panic."
+    ]
+   },
+   {
+    "id": "rock",
+    "label": "You hid behind a rock?",
+    "say": [
+     "A small rock. A strategic rock. I will not be taking questions about the rock. Although, in my defence, it did get very warm."
+    ]
+   },
+   {
+    "id": "books",
+    "label": "What old books?",
+    "say": [
+     "The Scriptorium in Lumot keeps a shelf nobody dusts, and a lit lamp in Kawayan that nobody can explain. I think they are the same story, told in two places. I will tell you once I understand it. Tab four has opinions."
+    ]
+   }
+  ],
+  "giftShow": "You got the {weapon}: a super tier {family} with a {buff} edge. Check the weapon wheel (Q) to equip it.",
+  "kit": [
+   "Here is my offer, so you can say yes with open eyes. I carry a net, a notebook and a wand that cracks the air in a ring. If a beast is armored, the crack stuns its guard and your hits count again. I also talk a great deal. You can mute that in the follower menu."
+  ],
+  "yesBeside": "Jon falls into step beside you like he has done it for years. He has not.",
+  "victory": {
+   "banner": "URULOK IS FELLED",
+   "sub": "The hoard is yours.",
+   "lines": [
+    "The fires in the mountain go out one at a time. Somewhere behind a very small rock, someone starts clapping."
+   ]
+  }
+ }
+}

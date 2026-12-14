@@ -2913,6 +2913,10 @@ export function k7Decide(id) {   // v0.38.6: the choices in Alex's Lair
   const k = S.k7story ||= { stage: 'start' }; k.stage = id; S.flags['k7Stage_' + id] = true;
   logEvent({ join: 'Stood with Alex in his lair', refused: 'Turned down Alex in his lair', help: 'Stood with Jon against Alex', sovereign: 'Turned down both Alex and Jon' }[id] || 'Met Alex'); autosave(); return true;
 }
+export function k7Won(who) {   // v0.38.7: the duel is won; what happens to the loser is the next slice
+  const k = S.k7story ||= { stage: 'start' }; k.result = who; S.flags['k7Won_' + who] = true;
+  logEvent(who === 'alex' ? 'Beat Alex in a duel' : 'Beat Jon in a duel'); autosave(); return true;
+}
 // v0.38.5 Kingdom 7 properties (data/properties.json, DRAFT): deeds are prizes, and a house is occupied only while its story rule holds.
 export const PR = () => D.properties || { houses: [] };
 export const whenOk = w => !w || ((w.flags || []).every(f => !!S.flags[f]) && !(w.notFlags || []).some(f => !!S.flags[f]));
