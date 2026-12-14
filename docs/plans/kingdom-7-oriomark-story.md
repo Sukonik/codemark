@@ -100,3 +100,9 @@ A semi-wild hunting canyon north-west of the lair, between Wattle Hollow's stree
 - **One farmland tract** (Rimrock Farmland Tract, 1800 gold, 18 garden beds, built from scratch) and **one vacant large home** (The Rimrock Homestead, 3600 gold, comes built). Both sold by Cormac Bellweather.
 - Proposed people (DRAFT): Cormac Bellweather, Pippa Strand, Abel Thornwick.
 - Next: Alex's expanded lair, entered through a door like any dungeon.
+
+## 12. Built: Alex's Lair, the expanded dungeon (v0.38.4, DRAFT)
+- A rock-door in the north wall of the lair courtyard (behind the lair gate and its two-spell lock) leads into a walk-in dungeon: over twice the floor of Urulok's Hoard (about 2,500 tiles).
+- The road to Alex is short and straight: entry hall, corridor east, corridor north, into the great arena (about 40 steps). Around it: west wing chambers, a south-west chamber, a long south hall, two east wings, and Jon's shadow alcove in the north-east, deeper than Alex.
+- No fight or dialogue yet. Data marks `alex` and `jon` sit in `world.json` `dungeons[].marks` for the encounter slice. `walkIn: true` lets a dungeon open without a boss.
+- Next: properties and conditional occupancy, then the Alex and Jon encounters.

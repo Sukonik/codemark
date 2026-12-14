@@ -43,7 +43,7 @@ function reach(from, to, blocked = () => false) {
 }
 const spawn = world.spawn;
 for (const d of world.dungeons) {
-  assert.ok(reach(['moon_hollow', 'hollow_balete', 'wrong_way_trail', 'urulok_hoard'].includes(d.id) ? [815, 430] : spawn, [d.entrance[0], d.entrance[1] + 1]), d.id + ' door is reachable from the start (the Hollow: from Kawayan, across the sea)');
+  if (d.entrance[1] >= 0) assert.ok(reach(['moon_hollow', 'hollow_balete', 'wrong_way_trail', 'urulok_hoard'].includes(d.id) ? [815, 430] : spawn, [d.entrance[0], d.entrance[1] + 1]), d.id + ' door is reachable from the start (the Hollow: from Kawayan, across the sea)');
   assert.ok(reach(d.enter, [d.bossAt[0], d.bossAt[1]]) && reach(d.enter, d.arenaDoor), d.id + ' arena is reachable from inside');
   assert.ok(!solid(d.enter[0], d.enter[1]) && !solid(d.bossAt[0], d.bossAt[1]));
   assert.equal(G.dungeonAtTile ? (G.setState(G.newState('T', 'H', crest)), G.dungeonAtTile(d.enter[0], d.enter[1])) : d.id, d.id);

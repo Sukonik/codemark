@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.38.4",
+   "name": "Alex's Lair",
+   "date": "2026-12-14",
+   "commit": "1489d6f",
+   "summary": "Alex's lair is now a real dungeon. A rock-door in the lair courtyard leads into a huge torchlit complex, over twice the size of any before, with a short straight road to the great arena and Jon's shadow alcove beyond it.",
+   "highlights": [
+    "Enter Alex's Lair through a door like any dungeon",
+    "Over twice the floor of Urulok's Hoard",
+    "A short, easy road to Alex; Jon waits deeper in the shadows",
+    "Encounters come in a later slice; no save changes"
+   ],
+   "screenshots": [
+    "lair-door.jpg",
+    "lair-hall.jpg",
+    "lair-arena.jpg",
+    "lair-alcove.jpg",
+    "phone-lair.jpg"
+   ]
+  },
+  {
    "version": "v0.38.3",
    "name": "Hollowrock Canyon",
    "date": "2026-12-14",

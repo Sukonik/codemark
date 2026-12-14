@@ -17,7 +17,7 @@ export function setupDungeons(sc) {
   for (const d of ds) {
     const [ex, ey] = d.entrance;
     sc.add.image(ex * T + 16, (ey + 1) * T, 'dun_door').setOrigin(0.5, 1).setDepth((ey + 1) * T);
-    sc.solid[ey * sc.cols + ex] = 1;
+    sc.solid[(ey + sc.oy) * sc.cols + ex] = 1;
     sc.dun.doors.push({ d, x: ex * T + 16, y: (ey + 1) * T + 10 });
     const [xx, xy] = d.exit; sc.add.image(xx * T + 16, xy * T + 16, 'dun_exit').setDepth(xy * T);
     sc.dun.exits.push({ d, x: xx * T + 16, y: xy * T - 6 });
