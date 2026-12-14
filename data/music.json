@@ -454,7 +454,11 @@
     "oriomark",
     "oriomark_coast",
     "bush_wilds",
-    "oriomark_lair"
+    "oriomark_lair",
+    "redshore",
+    "bluepier",
+    "ironbark",
+    "wattle"
    ],
    "bpm": 126,
    "mode": "minor",

@@ -64,3 +64,13 @@ A large island with a town, ringed by unique coastal sea, with freshwater (river
 8. Sovereign path, treaty negotiations, duel and alternative punishment.
 9. Post-ending dialogue, world-state changes and reward integration.
 Tazmara slots in after the central kingdom (its own slices). The goal: three equally meaningful story directions, allegiance to Alex, allegiance to Jon, or an independent Sovereign resolution.
+
+## 8. Built: the four towns (v0.38.0, DRAFT)
+Names, people and lines are proposals. All 24 residents are `proposed: true`. No dwarves.
+- **Redshore** (coast, south, between Seals 2 and 3): stilt-pier lighthouse, salt-pan sand garden, provisions, the Tidewatch Inn, the Dozor Dock.
+- **Bluepier** (coast, north, past Seal 4): exchange, reef watch, the Kelp and Ember Kitchen, lantern works, the Strazh Post.
+- **Ironbark Rest** (inland, past the Bush Wilds): rock-hewn hot spring, lodge, timber yard, stone cooler, the Shchit Watch House.
+- **Wattle Hollow** (inland): wattle sand garden, tea hall, the Hollow Inn, seed library, the Mayak Beacon House.
+- Each town has six people: four residents (some gentle demonfolk and elves) and two of Alex's AI guards, variants of Max with Russian-like names (Dozor Katya and Borya, Strazh Misha and Tanya, Shchit Vanya and Lyova, Mayak Zhenya and Sasha). The two inland towns have the newest AIs.
+- Eight shops (two inns, a hot spring with beds), spurs to the Unlit Road, lamps, Penumbra music. Stray wolves and stalkers no longer spawn in the towns.
+- Still to come: plots and housing, town quests, the Bush Wilds mutated mobs, the central kingdom.

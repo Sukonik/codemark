@@ -8925,6 +8925,368 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Oriomark towns (proposed)": [
+      {
+        "name": "Sal Whitlock",
+        "where": "Redshore",
+        "who": "Salt raker, human.",
+        "unique": "Lives and works in Redshore.",
+        "design": {
+          "appearance": "Buzz hair, apron, basket.",
+          "signature": "basket",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Tamsin Reed",
+        "where": "Redshore",
+        "who": "Net mender, human.",
+        "unique": "Lives and works in Redshore.",
+        "design": {
+          "appearance": "Braid hair, leather, satchel.",
+          "signature": "satchel",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Rhosyn Vail",
+        "where": "Redshore",
+        "who": "Pier singer (demonfolk), demonfolk.",
+        "unique": "Lives and works in Redshore.",
+        "design": {
+          "appearance": "Long hair, vestal, lute.",
+          "signature": "lute",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Hugh Penrose",
+        "where": "Redshore",
+        "who": "Lighthouse apprentice, human.",
+        "unique": "Lives and works in Redshore.",
+        "design": {
+          "appearance": "Swept hair, tunic, book.",
+          "signature": "book",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Dozor Katya",
+        "where": "Redshore",
+        "who": "Alex's AI guard, an AI variant of Max made by Alex.",
+        "unique": "Lives and works in Redshore.",
+        "design": {
+          "appearance": "Ponytail hair, aether, shield.",
+          "signature": "shield",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Dozor Borya",
+        "where": "Redshore",
+        "who": "Alex's AI guard, an AI variant of Max made by Alex.",
+        "unique": "Lives and works in Redshore.",
+        "design": {
+          "appearance": "Buzz hair, aether, spear.",
+          "signature": "spear",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Odette Gray",
+        "where": "Bluepier",
+        "who": "Chandler, human.",
+        "unique": "Lives and works in Bluepier.",
+        "design": {
+          "appearance": "Bob hair, apron, herb.",
+          "signature": "herb",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Joss Harker",
+        "where": "Bluepier",
+        "who": "Boat caller, human.",
+        "unique": "Lives and works in Bluepier.",
+        "design": {
+          "appearance": "Waves hair, coat, fish.",
+          "signature": "fish",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Liora Ashby",
+        "where": "Bluepier",
+        "who": "Glassblower (elf), elf.",
+        "unique": "Lives and works in Bluepier.",
+        "design": {
+          "appearance": "Long hair, robe, wand.",
+          "signature": "wand",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Garrick Noon",
+        "where": "Bluepier",
+        "who": "Net weigher (demonfolk), demonfolk.",
+        "unique": "Lives and works in Bluepier.",
+        "design": {
+          "appearance": "Spiky hair, leather, hammer.",
+          "signature": "hammer",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Strazh Misha",
+        "where": "Bluepier",
+        "who": "Alex's AI guard, an AI variant of Max made by Alex.",
+        "unique": "Lives and works in Bluepier.",
+        "design": {
+          "appearance": "Swept hair, aether, sword.",
+          "signature": "sword",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Strazh Tanya",
+        "where": "Bluepier",
+        "who": "Alex's AI guard, an AI variant of Max made by Alex.",
+        "unique": "Lives and works in Bluepier.",
+        "design": {
+          "appearance": "Bob hair, aether, staff.",
+          "signature": "staff",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ambrose Quill",
+        "where": "Ironbark Rest",
+        "who": "Hot spring tender, human.",
+        "unique": "Lives and works in Ironbark Rest.",
+        "design": {
+          "appearance": "Buzz hair, robe, staff.",
+          "signature": "staff",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ravenna Dusk",
+        "where": "Ironbark Rest",
+        "who": "Bark carver (demonfolk), demonfolk.",
+        "unique": "Lives and works in Ironbark Rest.",
+        "design": {
+          "appearance": "Ponytail hair, leather, dagger.",
+          "signature": "dagger",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Felix Orrow",
+        "where": "Ironbark Rest",
+        "who": "Timber hauler, human.",
+        "unique": "Lives and works in Ironbark Rest.",
+        "design": {
+          "appearance": "Spiky hair, tunic, axe.",
+          "signature": "axe",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Sorrel Vane",
+        "where": "Ironbark Rest",
+        "who": "Herbalist (elf), elf.",
+        "unique": "Lives and works in Ironbark Rest.",
+        "design": {
+          "appearance": "Braid hair, robe, herb.",
+          "signature": "herb",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Shchit Vanya",
+        "where": "Ironbark Rest",
+        "who": "Alex's AI guard, an AI variant of Max made by Alex.",
+        "unique": "Lives and works in Ironbark Rest.",
+        "design": {
+          "appearance": "Buzz hair, aether, shield.",
+          "signature": "shield",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Shchit Lyova",
+        "where": "Ironbark Rest",
+        "who": "Alex's AI guard, an AI variant of Max made by Alex.",
+        "unique": "Lives and works in Ironbark Rest.",
+        "design": {
+          "appearance": "Swept hair, aether, spear.",
+          "signature": "spear",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Hettie Moon",
+        "where": "Wattle Hollow",
+        "who": "Sand gardener, human.",
+        "unique": "Lives and works in Wattle Hollow.",
+        "design": {
+          "appearance": "Bob hair, vestal, scroll.",
+          "signature": "scroll",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Lucan Hale",
+        "where": "Wattle Hollow",
+        "who": "Wattle tea picker, human.",
+        "unique": "Lives and works in Wattle Hollow.",
+        "design": {
+          "appearance": "Waves hair, tunic, basket.",
+          "signature": "basket",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Mara Oakhollow",
+        "where": "Wattle Hollow",
+        "who": "Seed trader (elf), elf.",
+        "unique": "Lives and works in Wattle Hollow.",
+        "design": {
+          "appearance": "Long hair, robe, satchel.",
+          "signature": "satchel",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Evander Ash",
+        "where": "Wattle Hollow",
+        "who": "Inn cook (demonfolk), demonfolk.",
+        "unique": "Lives and works in Wattle Hollow.",
+        "design": {
+          "appearance": "Spiky hair, apron, ladle.",
+          "signature": "ladle",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Mayak Zhenya",
+        "where": "Wattle Hollow",
+        "who": "Alex's AI guard, an AI variant of Max made by Alex.",
+        "unique": "Lives and works in Wattle Hollow.",
+        "design": {
+          "appearance": "Ponytail hair, aether, wand.",
+          "signature": "wand",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Mayak Sasha",
+        "where": "Wattle Hollow",
+        "who": "Alex's AI guard, an AI variant of Max made by Alex.",
+        "unique": "Lives and works in Wattle Hollow.",
+        "design": {
+          "appearance": "Swept hair, aether, staff.",
+          "signature": "staff",
+          "hook": "Part of Oriomark's four towns."
+        },
+        "setting": "Oriomark",
+        "kingdom": "Oriomark (Kingdom 7)",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [

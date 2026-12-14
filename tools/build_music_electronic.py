@@ -29,7 +29,7 @@ T = [
   melody=["4 ~ ~ ~ 5 ~ ~ ~ 7 ~ ~ ~ 9 ~ ~ ~", "8 ~ ~ ~ 7 ~ ~ ~ 5 ~ ~ ~ 4 ~ ~ ~", "5 ~ ~ ~ 7 ~ ~ ~ 9 ~ ~ ~ 11 ~ ~ ~", "9 ~ ~ ~ 7 ~ ~ ~ 4 ~ ~ ~ . . . ."],
   kit=kit(FOUR, BACK, OFF, "", bass="offbeat", pad=True, arp=[0, 4, 7, 4], arpEvery=1, lead="vox"),
   style_note="Uplifting trance: steady four on the floor, a hypnotic arpeggio and a sung 'ooh' lead."),
- dict(id="penumbra", name="Penumbra", mood="Space, eclipse", places=["unlit_road", "oriomark", "oriomark_coast", "bush_wilds", "oriomark_lair"], bpm=126, mode="minor", root=47, style="electronic", swing=0, prog=[0, 5, 3, 4, 0, 5, 6, 4],
+ dict(id="penumbra", name="Penumbra", mood="Space, eclipse", places=["unlit_road", "oriomark", "oriomark_coast", "bush_wilds", "oriomark_lair", "redshore", "bluepier", "ironbark", "wattle"], bpm=126, mode="minor", root=47, style="electronic", swing=0, prog=[0, 5, 3, 4, 0, 5, 6, 4],
   melody=["0 ~ ~ ~ ~ ~ ~ ~ 2 ~ ~ ~ ~ ~ ~ ~", "3 ~ ~ ~ ~ ~ ~ ~ 2 ~ ~ ~ 0 ~ ~ ~", "0 ~ ~ ~ ~ ~ ~ ~ 4 ~ ~ ~ ~ ~ ~ ~", "3 ~ ~ ~ 2 ~ ~ ~ 0 ~ ~ ~ . . . ."],
   kit=kit("x . . . . . . . x . . . . . . .", "", ". . o . . . . . . . o . . . . .", "", bass="pulse", pad=True, arp=[0, 7, 4, 7], arpEvery=2, lead="vox"),
   style_note="Slow, hypnotic and a little cold: the road toward Alex's walls."),

@@ -5277,6 +5277,379 @@
      }
     }
    ]
+  },
+  "ot_redshore_provisions": {
+   "keeper": "Ness Calloway",
+   "proposed": true,
+   "greeting": "Salt fish, rusks and rope-ends. If it floats, I sell it. If it sinks, I buy it back.",
+   "buys": [
+    "smoked_fish",
+    "sea_salt",
+    "bread",
+    "grilled_mackerel",
+    "conch_shell",
+    "sea_glass",
+    "pearl"
+   ],
+   "sells": [
+    {
+     "id": "buy_smoked_fish",
+     "name": "Smoked fish",
+     "price": 14,
+     "give": {
+      "smoked_fish": 1
+     }
+    },
+    {
+     "id": "buy_bread",
+     "name": "Bread",
+     "price": 10,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_sea_salt",
+     "name": "Sea salt",
+     "price": 9,
+     "give": {
+      "sea_salt": 1
+     }
+    },
+    {
+     "id": "buy_grilled_mackerel",
+     "name": "Grilled mackerel",
+     "price": 15,
+     "give": {
+      "grilled_mackerel": 1
+     }
+    }
+   ]
+  },
+  "ot_redshore_tidewatch": {
+   "keeper": "Hollis Marrow",
+   "proposed": true,
+   "greeting": "A room over the water, a cushion by the window, and a kettle that is always warm.",
+   "buys": [
+    "honey_tea",
+    "bread",
+    "rice_ball",
+    "cider"
+   ],
+   "sells": [
+    {
+     "id": "buy_honey_tea",
+     "name": "Honey tea",
+     "price": 8,
+     "give": {
+      "honey_tea": 1
+     }
+    },
+    {
+     "id": "buy_rice_ball",
+     "name": "Rice ball",
+     "price": 11,
+     "give": {
+      "rice_ball": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cushion by the window",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A quiet room",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "ot_bluepier_pierhall": {
+   "keeper": "Quill Atherton",
+   "proposed": true,
+   "greeting": "Prices are on the board. The board is right. The board is always right, and it is always changing.",
+   "buys": [
+    "pearl",
+    "sea_glass",
+    "conch_shell",
+    "smoked_fish",
+    "sea_salt",
+    "produce_crate",
+    "cheese"
+   ],
+   "sells": [
+    {
+     "id": "buy_sea_glass",
+     "name": "Sea glass",
+     "price": 11,
+     "give": {
+      "sea_glass": 1
+     }
+    },
+    {
+     "id": "buy_conch_shell",
+     "name": "Conch shell",
+     "price": 18,
+     "give": {
+      "conch_shell": 1
+     }
+    },
+    {
+     "id": "buy_sea_salt",
+     "name": "Sea salt",
+     "price": 9,
+     "give": {
+      "sea_salt": 1
+     }
+    }
+   ]
+  },
+  "ot_bluepier_kelpkitchen": {
+   "keeper": "Marit Sloane",
+   "proposed": true,
+   "greeting": "Grilled, flat-breaded and relished. Pick one and sit on the pier.",
+   "buys": [
+    "grilled_mackerel",
+    "smoked_fish",
+    "bread",
+    "fruit_plate",
+    "cider"
+   ],
+   "sells": [
+    {
+     "id": "buy_grilled_mackerel",
+     "name": "Grilled mackerel",
+     "price": 15,
+     "give": {
+      "grilled_mackerel": 1
+     }
+    },
+    {
+     "id": "buy_fruit_plate",
+     "name": "Fruit plate",
+     "price": 14,
+     "give": {
+      "fruit_plate": 1
+     }
+    },
+    {
+     "id": "buy_cider",
+     "name": "Cider",
+     "price": 8,
+     "give": {
+      "cider": 1
+     }
+    }
+   ]
+  },
+  "ot_ironbark_hotspring": {
+   "keeper": "Dorian Vale",
+   "proposed": true,
+   "greeting": "The water is the color of weak tea and it fixes nearly everything. Come in slowly.",
+   "buys": [
+    "green_tea",
+    "honey_tea",
+    "rice_ball"
+   ],
+   "sells": [
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 9,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_rice_ball",
+     "name": "Rice ball",
+     "price": 11,
+     "give": {
+      "rice_ball": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A soak in the hot spring",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A bunk by the spring",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "ot_ironbark_barklodge": {
+   "keeper": "Josephine Tarrant",
+   "proposed": true,
+   "greeting": "A bed for everyone and a fire that is always the right size.",
+   "buys": [
+    "miners_stew",
+    "bread",
+    "cheese",
+    "cider"
+   ],
+   "sells": [
+    {
+     "id": "buy_miners_stew",
+     "name": "Miner's stew",
+     "price": 13,
+     "give": {
+      "miners_stew": 1
+     }
+    },
+    {
+     "id": "buy_bread",
+     "name": "Bread",
+     "price": 10,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_cheese",
+     "name": "Cheese",
+     "price": 17,
+     "give": {
+      "cheese": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cushion by the window",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A quiet room",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
+  },
+  "ot_wattle_teahall": {
+   "keeper": "Auntie Bridie Lowe",
+   "proposed": true,
+   "greeting": "Sit anywhere but the end. The pot is never empty, and neither is the plate.",
+   "buys": [
+    "black_tea",
+    "green_tea",
+    "honey_tea",
+    "honey_cake",
+    "apple_tart",
+    "honey"
+   ],
+   "sells": [
+    {
+     "id": "buy_black_tea",
+     "name": "Black tea",
+     "price": 9,
+     "give": {
+      "black_tea": 1
+     }
+    },
+    {
+     "id": "buy_honey_cake",
+     "name": "Honey cake",
+     "price": 26,
+     "give": {
+      "honey_cake": 1
+     }
+    },
+    {
+     "id": "buy_apple_tart",
+     "name": "Apple tart",
+     "price": 17,
+     "give": {
+      "apple_tart": 1
+     }
+    },
+    {
+     "id": "buy_honey",
+     "name": "Honey",
+     "price": 12,
+     "give": {
+      "honey": 1
+     }
+    }
+   ]
+  },
+  "ot_wattle_hollowinn": {
+   "keeper": "Tobias Merrin",
+   "proposed": true,
+   "greeting": "Mind the door. It was made for shorter travelers, and it has opinions.",
+   "buys": [
+    "bread",
+    "cheese",
+    "honey",
+    "cider",
+    "hard_cider"
+   ],
+   "sells": [
+    {
+     "id": "buy_bread",
+     "name": "Bread",
+     "price": 10,
+     "give": {
+      "bread": 1
+     }
+    },
+    {
+     "id": "buy_cider",
+     "name": "Cider",
+     "price": 8,
+     "give": {
+      "cider": 1
+     }
+    },
+    {
+     "id": "buy_honey",
+     "name": "Honey",
+     "price": 12,
+     "give": {
+      "honey": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cushion by the window",
+     "kind": "rest",
+     "fee": 3,
+     "blurb": "Rest an hour and heal fully."
+    },
+    {
+     "id": "night",
+     "name": "A quiet room",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "blurb": "Sleep until 6 am. Open after 6 pm."
+    }
+   ]
   }
  },
  "investments": [
