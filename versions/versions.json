@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.38.10",
+   "name": "After the Lair",
+   "date": "2026-12-14",
+   "commit": "pending",
+   "summary": "The towns notice. Alex's guards and the innkeepers each say one line about how the lair ended: sad, worried, hopeful or relieved, depending on what you chose.",
+   "highlights": [
+    "Guards and innkeepers react to your choice",
+    "One line each, heard once",
+    "Alex's guards stay on duty",
+    "No save changes"
+   ],
+   "screenshots": [
+    "guard-banished.jpg",
+    "phone-guard-banished.jpg"
+   ]
+  },
+  {
    "version": "v0.38.9",
    "name": "The Sovereign Path",
    "date": "2026-12-14",
