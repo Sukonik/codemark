@@ -2907,6 +2907,20 @@ export function grantPlot(id) {   // a plot that is a gift or a prize: the bandi
   S.land.plots[id] = { since: S.time.day, bp: def.prebuilt || null, stage: bp ? bp.stages.length : 0, done: !!bp, damaged: false };
   logEvent(`${def.name} is yours`); emit('land'); checkDeeds(); autosave(); return true;
 }
+// v0.38.5 Kingdom 7 properties (data/properties.json, DRAFT): deeds are prizes, and a house is occupied only while its story rule holds.
+export const PR = () => D.properties || { houses: [] };
+export const whenOk = w => !w || ((w.flags || []).every(f => !!S.flags[f]) && !(w.notFlags || []).some(f => !!S.flags[f]));
+export const houseDef = plotId => PR().houses.find(h => h.plot === plotId);
+export const houseOccupants = plotId => (houseDef(plotId)?.occupants || []).filter(o => whenOk(o.when)).map(o => o.npc);
+export function awardDeed(deedFlag) {   // the story hands out a deed; the player may refuse it (refuseDeed), and then nothing is granted
+  const h = PR().houses.find(x => x.deed === deedFlag); if (!S || !h || S.flags[deedFlag + 'Refused']) return false;
+  S.flags[deedFlag] = true; return grantPlot(h.plot);
+}
+export function refuseDeed(deedFlag) { if (!S || S.flags[deedFlag]) return false; S.flags[deedFlag + 'Refused'] = true; logEvent('You refused a deed'); return true; }
+export function houseNote(plotId) {   // a line for the Construction page: who lives here right now
+  const h = houseDef(plotId); if (!h) return '';
+  const who = houseOccupants(plotId); return who.length ? `Occupied: ${who.map(id => D.npcs?.npcs?.find(n => n.id === id)?.name || id).join(', ')}` : 'Empty for now';
+}
 // price helpers: Annastasia's name and a royal title both take a little off
 export const annaDisc = kind => { const A = AW(), a = S?.anna || {}; return Math.min(0.5, (a.bonus ? A.discount?.[kind] || 0 : 0) + (a.royal ? A.king?.royalBonus?.[kind] || 0 : 0) + (S?.lyceria?.duke ? LY().duke?.bonus?.[kind] || 0 : 0) + orderDisc(kind)); };
 // v0.25.4: Market Day on Anvil Plaza (data/market.json): every few days the stalls sell a little cheaper and buy a little dearer

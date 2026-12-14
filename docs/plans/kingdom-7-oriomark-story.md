@@ -106,3 +106,9 @@ A semi-wild hunting canyon north-west of the lair, between Wattle Hollow's stree
 - The road to Alex is short and straight: entry hall, corridor east, corridor north, into the great arena (about 40 steps). Around it: west wing chambers, a south-west chamber, a long south hall, two east wings, and Jon's shadow alcove in the north-east, deeper than Alex.
 - No fight or dialogue yet. Data marks `alex` and `jon` sit in `world.json` `dungeons[].marks` for the encounter slice. `walkIn: true` lets a dungeon open without a boss.
 - Next: properties and conditional occupancy, then the Alex and Jon encounters.
+
+## 13. Built: the exile houses (v0.38.5, DRAFT)
+- Three prize houses, never for sale, built by `tools/build_properties.py` onto open ground: **Tiger Lily Mansion** (Kingdom 1, Kingsreach, estate), **Orange Colonial House** (Kingdom 2, Lyceria, estate) and the **Tidegate Haven House** (Kingdom 5, small, the gentler sentence).
+- Deeds: `awardDeed('deedTigerLily' | 'deedOrangeColonial' | 'deedHavenHouse')` grants the finished house; `refuseDeed(flag)` lets the player say no (nothing granted, stays refused). The encounter slice calls these.
+- Occupancy: `data/properties.json` lists who lives where and the story flags that fill each house (`alexBanished`, `jonBanished`, `alexSentenced`, `jonSentenced`). `houseOccupants` and `houseNote` read it; the Construction page shows "Empty for now" or "Occupied: name".
+- Alex and Jon's resident NPCs (`alex_exile`, `jon_exile`) are added with the encounters slice, with their art. Next: the Alex and Jon encounters.
