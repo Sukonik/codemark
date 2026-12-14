@@ -19,7 +19,7 @@ for (const m of D.golden.members) {
   assert.ok(G.npcInfo(m.id)?.proposed, m.id + ' npc is proposed');
   assert.ok(!/—|–/.test(JSON.stringify(f.talk) + f.join), m.id + ' no em dashes');
 }
-assert.deepEqual(S.estates, { owned: {}, inherit: {} });
+assert.deepEqual(S.estates, { owned: {}, inherit: {}, warmed: {} });
 
 // recruiting needs no romance and no quest, and hands you the deed
 G.meet('gia_rosavelle'); assert.equal(G.recruitWhy('gia_rosavelle'), '');

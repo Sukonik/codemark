@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.38.15",
+   "name": "Estate Interiors",
+   "date": "2026-12-14",
+   "commit": "e8148e9",
+   "summary": "Walk into the Golden Society estates and the four family homes. Each interior is painted in its exterior's colours and style, with a bed, a hearth, notes and a themed room. A new Property page (key 9) lists everything you own and what it earns.",
+   "highlights": [
+    "Enter Home through the front door of all 20 homes, and leave by the same door",
+    "Interiors match each home's country style",
+    "Bed, hearth, drawer and a themed room in every home",
+    "Menu > Property (key 9): homes, land, estates and daily revenue",
+    "Old saves load untouched"
+   ],
+   "screenshots": [
+    "int-priya.jpg",
+    "int-cora.jpg",
+    "int-klea.jpg",
+    "int-gina.jpg",
+    "int-bedroom.jpg",
+    "property-menu.jpg",
+    "phone-int-priya.jpg"
+   ]
+  },
+  {
    "version": "v0.38.14",
    "name": "Golden Estates",
    "date": "2026-12-14",
