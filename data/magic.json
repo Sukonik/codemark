@@ -334,6 +334,66 @@
     "reduce": 0.55
    },
    "blurb": "Construction magic from Yuhold's builders. The ground firms up under you and turns away more than half of every blow for thirty seconds."
+  },
+  {
+   "id": "white.swampsalve",
+   "school": "white",
+   "tier": 2,
+   "land": "shademere",
+   "name": "Swamp Salve",
+   "mana": 22,
+   "heal": 20,
+   "cooldown": 8,
+   "blurb": "Herb magic from Kawayan. A warm green light closes wounds faster than Mend of the Tide. DRAFT lore."
+  },
+  {
+   "id": "red.lanternflare",
+   "school": "red",
+   "tier": 2,
+   "land": "shademere",
+   "name": "Lantern Flare",
+   "mana": 24,
+   "damage": 28,
+   "radius": 104,
+   "cooldown": 11,
+   "element": "light",
+   "blurb": "A flash of lamplight bursts out of you and hits every foe close by. The Lit Lamp keepers taught it to the guides. DRAFT lore."
+  },
+  {
+   "id": "red.dustdevil",
+   "school": "red",
+   "tier": 3,
+   "land": "oriomark",
+   "name": "Dust Devil",
+   "mana": 26,
+   "cooldown": 9,
+   "shot": {
+    "range": 280,
+    "damage": 13,
+    "freeze": {
+     "chance": 0.25,
+     "secs": 2
+    }
+   },
+   "element": "earth",
+   "blurb": "A spinning whirl of red dust flies at the nearest foe. It hurts, and sometimes blinds them in place. Guides carried it back from the Unlit Road. DRAFT lore."
+  },
+  {
+   "id": "white.billabong",
+   "school": "white",
+   "tier": 3,
+   "land": "oriomark",
+   "name": "Billabong Ward",
+   "mana": 28,
+   "cooldown": 40,
+   "barrier": {
+    "seconds": 14,
+    "every": 1.5,
+    "heal": 2,
+    "damage": 2,
+    "radius": 62
+   },
+   "blurb": "A ring of still water circles you for fourteen seconds. It mends you a little and splashes foes that step too close. A road spell from the dry country. DRAFT lore."
   }
  ],
  "mana": {

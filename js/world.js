@@ -1511,6 +1511,7 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S, tx = Math.floor(S.pos.x / T), ty = Math.floor(S.pos.y / T);
     const gt = (G.D.world.gates || []).find(g => !S.flags[g.flag] && tx >= g.rect[0] && tx <= g.rect[2] && ty >= g.rect[1] && ty <= g.rect[3]);
     if (!gt) return;
+    if (gt.needSpells && G.lairReady() && G.openLair()) { toast('The lair gate opens. The spells of two kingdoms answer it.', 'good big'); return; }   // v0.37.1
     S.pos.x = gt.back[0] * T + 16; S.pos.y = gt.back[1] * T + 16; this.trail.length = 0;       // v0.31.1: always turn you back, so a fast second run cannot slip through the gate
     if (this.time.now >= (this.gateAt || 0)) { this.gateAt = this.time.now + 1500; toast(gt.msg, 'bad big'); }   // the cooldown only limits the message
   }

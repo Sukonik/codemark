@@ -10951,6 +10951,128 @@
      ]
     }
    ]
+  },
+  {
+   "id": "mayumi_dalangin",
+   "name": "Mayumi Dalangin",
+   "x": 806,
+   "y": 440,
+   "cloak": "#3a6a5a",
+   "skin": "#8a5a38",
+   "role": "Swamp lantern-mage",
+   "where": "Kawayan",
+   "lines": [
+    "Mayumi Dalangin. I teach the lamp-and-herb magic of Kawayan. It is mostly patience with a little fire in it.",
+    "Two lessons, both free. Everyone who walks the boardwalk should know how to close a wound and how to throw a little light.",
+    "Come back if you lose a note. I will write another. I write very small."
+   ],
+   "proposed": true,
+   "bio": "Swamp lantern-mage, from Kawayan. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Shademere mage",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "mayumiSalve"
+     ],
+     "spell": "white.swampsalve",
+     "set": [
+      "mayumiSalve"
+     ],
+     "give": {
+      "note_swamp_salve": 1
+     },
+     "toast": "Learned Swamp Salve",
+     "log": "{house} was taught Swamp Salve by Mayumi Dalangin",
+     "lines": [
+      "Swamp Salve first. Cup your hands, think of green, and let the warmth out. There. It works better than it looks.",
+      "I wrote it all down for you. Open the note in your bag whenever you forget. Lumen will remember it too, he listens more than he lets on."
+     ]
+    },
+    {
+     "if": [],
+     "unless": [
+      "mayumiFlare"
+     ],
+     "spell": "red.lanternflare",
+     "set": [
+      "mayumiFlare"
+     ],
+     "give": {
+      "note_lantern_flare": 1
+     },
+     "toast": "Learned Lantern Flare",
+     "log": "{house} was taught Lantern Flare by Mayumi Dalangin",
+     "lines": [
+      "Now Lantern Flare. It is the lamp, turned all the way up for a moment. Close your eyes first. You will forget, and it will be worth it.",
+      "Another note for the bag. Both are free. A lamp keeper never charges for light."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hari_dimasalang",
+   "name": "Hari Dimasalang",
+   "x": 806,
+   "y": 330,
+   "cloak": "#8a5a3a",
+   "skin": "#8a5a38",
+   "role": "Road-mage",
+   "where": "Lumot",
+   "lines": [
+    "Hari Dimasalang. I teach the road magic, the kind the guides brought back from the Unlit Road. Dust and water, mostly.",
+    "Free, both of them. The road will want you to know them, and so will whoever is at the end of it.",
+    "I have never been past the second lamp. I teach what the guides told me. They were very particular."
+   ],
+   "proposed": true,
+   "bio": "Road-mage, from Lumot. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Shademere mage",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "hariDust"
+     ],
+     "spell": "red.dustdevil",
+     "set": [
+      "hariDust"
+     ],
+     "give": {
+      "note_dust_devil": 1
+     },
+     "toast": "Learned Dust Devil",
+     "log": "{house} was taught Dust Devil by Hari Dimasalang",
+     "lines": [
+      "Dust Devil. Hold out one hand, palm flat, and turn it as if you were stirring tea. The dust will do the rest. Do not stir the tea indoors.",
+      "I wrote the notes in my own bad hand. Read them from your bag any time. Lumen has already taken notes of his own."
+     ]
+    },
+    {
+     "if": [],
+     "unless": [
+      "hariBillabong"
+     ],
+     "spell": "white.billabong",
+     "set": [
+      "hariBillabong"
+     ],
+     "give": {
+      "note_billabong_ward": 1
+     },
+     "toast": "Learned Billabong Ward",
+     "log": "{house} was taught Billabong Ward by Hari Dimasalang",
+     "lines": [
+      "Billabong Ward. Think of a pool at noon, so still the sky sits in it. Let that stillness stand around you.",
+      "The note is in your bag. And one more thing, from me: whatever waits at the end of the road, a still pool beats a loud one."
+     ]
+    }
+   ]
   }
  ]
 }

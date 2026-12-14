@@ -25,6 +25,30 @@
    "flag": "lumenOrigin",
    "title": "Left behind",
    "text": "Georgy says a man named Jon made you and lost you by accident. You do not remember crossing over."
+  },
+  {
+   "id": "lumen-salve",
+   "flag": "mayumiSalve",
+   "title": "Swamp Salve",
+   "text": "Mayumi taught you Swamp Salve and I wrote it down. Cup your hands, think of green. It heals 20 and takes 8 seconds to come back."
+  },
+  {
+   "id": "lumen-flare",
+   "flag": "mayumiFlare",
+   "title": "Lantern Flare",
+   "text": "Lantern Flare is the lamp turned all the way up for a moment. I like it. I am a little jealous. It hits everything close by for 28."
+  },
+  {
+   "id": "lumen-dust",
+   "flag": "hariDust",
+   "title": "Dust Devil",
+   "text": "Hari's Dust Devil: stir the air with one flat hand. It flies at the nearest foe, hurts a bit and sometimes blinds them. I will remember the stirring."
+  },
+  {
+   "id": "lumen-pool",
+   "flag": "hariBillabong",
+   "title": "Billabong Ward",
+   "text": "Billabong Ward is a quiet pool that stays with you for 14 seconds. I think I understand it. It is how I feel when you are asleep."
   }
  ],
  "lamp": {

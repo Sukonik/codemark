@@ -284,6 +284,10 @@ export function relightLamp(id) {                                       // 'ok' 
   if (!(S.inv.lamplit_folio > 0)) return 'nofolio';
   S.flags[l.flag] = true; logEvent(`House ${S.house} relit ${l.name} on the Unlit Road`); emit('road'); autosave(); return 'ok';
 }
+// The lair gate opens for a traveler who knows one spell of Shademere and one of Oriomark (data/magic.json "land"). It opens once, then stays open, and lifts the road's seals for good.
+export const landSpellKnown = land => (D.magic?.spells || []).some(sp => sp.land === land && S.magic.known.includes(sp.id));
+export const lairReady = () => landSpellKnown('shademere') && landSpellKnown('oriomark');
+export function openLair() { if (S.flags.k7LairOpen) return false; S.flags.k7LairOpen = true; logEvent(`The lair gate opened for House ${S.house}`); openRoadBypass(); return true; }
 // Alex can re-seal the road at story milestones. Never behind you (a seal you have already crossed stays open), never after the bypass or the final resolution.
 export function resealRoad(fromN = 1) {
   if (S.flags.k7Bypass || S.flags.k7Resolved) return 0;

@@ -1595,8 +1595,8 @@ for _p in ORIO_POSTS: g[_p["y"]][_p["x"]] = "."
 ORIO_SEALS = [{"id": f"k7_seal{i + 1}", "name": f"Seal {i + 1} of the Unlit Road", "rect": [700, _y, 919, _y], "back": [816, _y + 4], "flag": f"k7Lit{i + 1}",
                "msg": "The road is sealed here. Something has laid a dark span across it. Relight the lamp post just behind you with the Lamplit Folio and the way will open."}
               for i, _y in enumerate((228, 196, 140, 84))]
-ORIO_LAIR_GATE = {"id": "k7_lair_gate", "name": "The Lair Gate", "rect": [813, -12, 818, -12], "back": [816, -8], "flag": "k7LairOpen",
-                  "msg": "The walls of the lair stand shut. A quiet hum comes from behind them. The spells of Shademere and Oriomark are said to open it."}
+ORIO_LAIR_GATE = {"id": "k7_lair_gate", "name": "The Lair Gate", "rect": [813, -12, 818, -12], "back": [816, -8], "flag": "k7LairOpen", "needSpells": ["shademere", "oriomark"],
+                  "msg": "The walls of the lair stand shut. A quiet hum comes from behind them. The spells of Shademere and Oriomark are said to open it. Mayumi Dalangin in Kawayan and Hari Dimasalang in Lumot teach them."}
 ORIO_PLACES = [{"id": "unlit_road", "name": "The Unlit Road", "rect": [700, 197, 919, 251], "wild": True},
                {"id": "oriomark_lair", "name": "Alex's Lair", "rect": [780, -40, 852, -10]},
                {"id": "bush_wilds", "name": "The Bush Wilds", "rect": [700, 58, 782, 160], "wild": True},

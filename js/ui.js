@@ -1332,14 +1332,14 @@ function renderBag() {
   const html = CATS.filter(([c]) => by[c]).map(([c, label]) => {
     const list = by[c].sort((a, b) => a[0].name.localeCompare(b[0].name)), total = list.reduce((t, [, n]) => t + n, 0);
     return `<details class="cat" data-cat="${c}" ${open === null || open === c ? 'open' : ''}><summary>${label}<small>${list.length} kind${list.length === 1 ? '' : 's'} · ${total}</small></summary><ul class="list">${list.map(([it, n]) =>
-      `<li class="row">${ico(it)}<span class="grow"><b>${esc(it.name)}</b><small>${it.opens ? esc(it.blurb || 'Quest item') : it.quest ? 'Quest item' : 'Worth ' + G.priceFor(it.id) + ' gold each'}${it.use?.heal ? ` · heals ${it.use.heal}` : ''}${it.use?.meal ? ` · ${G.MEAL_LABEL[it.use.meal.kind]} (${it.use.meal.minutes} min)` : ''}</small></span><span class="num">× ${n}</span>${it.use ? `<button data-use="${it.id}">${esc(it.use.label || 'Use')}</button>` : it.opens ? `<button data-opens="${it.id}">Use</button>` : ''}</li>`).join('')}</ul></details>`;
+      `<li class="row">${ico(it)}<span class="grow"><b>${esc(it.name)}</b><small>${it.opens ? esc(it.blurb || 'Quest item') : it.quest ? 'Quest item' : 'Worth ' + G.priceFor(it.id) + ' gold each'}${it.use?.heal ? ` · heals ${it.use.heal}` : ''}${it.use?.meal ? ` · ${G.MEAL_LABEL[it.use.meal.kind]} (${it.use.meal.minutes} min)` : ''}</small></span><span class="num">× ${n}</span>${it.use ? `<button data-use="${it.id}">${esc(it.use.label || 'Use')}</button>` : it.opens ? `<button data-opens="${it.id}">${it.opens === 'note' ? 'Read' : 'Use'}</button>` : ''}</li>`).join('')}</ul></details>`;
   }).join('');
   const k = id => C.keyLabel(S.controls.keys[id]);
   return `<p class="note">Your backpack, sorted. Worn gear is on the Gear tab. Weapons have their own icon (the sword) and magic has the unicorn.</p>` + (html || `<p class="empty">Nothing yet. Chop a tree, harvest some wheat or plant a garden.</p>`);
 }
 function bindBag(body) {
   body.onclick = e => {
-    const o = e.target.closest('[data-opens]'); if (o) { const op = G.item(o.dataset.opens)?.opens; if (op === 'questCompass') openQuestCompass(); else if (op?.startsWith('shop:')) openShop(op.slice(5)); return; }   // v0.25.3.5: the Wayfinder's Compass opens the Quest Compass
+    const o = e.target.closest('[data-opens]'); if (o) { const itm = G.item(o.dataset.opens), op = itm?.opens; if (op === 'note') { closeSheet(); dialog(itm.note.lines.map((l, i) => [i ? '' : itm.note.title, l])); return; } if (op === 'questCompass') openQuestCompass(); else if (op?.startsWith('shop:')) openShop(op.slice(5)); return; }   // v0.25.3.5: the Wayfinder's Compass opens the Quest Compass
     const b = e.target.closest('[data-use]'); if (!b) return;
     eatItem(b.dataset.use);
   };
