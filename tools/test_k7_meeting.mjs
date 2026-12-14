@@ -23,4 +23,11 @@ G.k7Decide('refused'); assert.equal(G.k7stage(), 'refused'); G.k7Decide('help');
 G.k7Decide('sovereign'); assert.equal(G.k7stage(), 'sovereign'); G.k7Decide('join'); assert.equal(G.k7stage(), 'join');
 // the lair is a walk-in dungeon, so the meeting can happen
 assert.ok(G.dungeonDef('alex_lair'));
+// v0.38.7 the duels: both fighters are real duel defs flagged for the story, Alex has paper-cut art and the ally mends you
+for (const [who, P] of [['alex', C.alex], ['jon', C.jon]]) {
+  const df = P.def; assert.equal(df.story, who); assert.equal(df.mechanic, 'duel'); assert.ok(df.jon && df.hp >= 500 && df.xp > 0 && df.size.length === 2 && df.duel.waveEvery > 0 && df.duel.ai.open.name);
+  assert.ok(C.fight['start' + (who === 'alex' ? 'Alex' : 'Jon')].length >= 2 && C.fight['win' + (who === 'alex' ? 'Alex' : 'Jon')].length >= 2 && C.fight['loss' + (who === 'alex' ? 'Alex' : 'Jon')].length >= 2);
+}
+assert.equal(C.alex.def.art, 'tp_alex'); assert.ok(C.alex.def.paper && C.alex.def.paper.coatc); assert.ok(C.fight.ally.everyMs >= 3000 && C.fight.ally.yourHealth > 0);
+S.k7story = { stage: 'help' }; assert.ok(G.k7Won('alex')); assert.equal(S.k7story.result, 'alex'); assert.ok(S.flags.k7Won_alex);
 console.log('Alex and Jon meeting tests passed.');

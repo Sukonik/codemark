@@ -117,3 +117,9 @@ A semi-wild hunting canyon north-west of the lair, between Wattle Hollow's stree
 Encounter slices: **v0.38.6 The Meeting** (built), **v0.38.7 The Duels** (Jon vs you and Alex, or Alex vs you and Jon), **v0.38.8 The Aftermath** (follower or banish, prizes, deeds, the exile residents), **v0.38.9 The Sovereign Path** (Peace Resolution I and II, the Duel), **v0.38.10 After the Lair** (conditional town and guard dialogue).
 - Built now: stepping into the arena (or talking to Alex) starts the meeting. Alex's offer: Join him, or No. After No, Jon steps out of the shadows and offers help: Fight beside Jon, or Decline both. Stage is saved in `S.k7story.stage` (`join`, `help`, `sovereign`); Alex and Jon then say what they are waiting for.
 - Data: `data/k7story.json`. NPCs `alex_oriomark` and `jon_lair` (Jon is hidden until the meeting; `needsFlag` and the new `hideFlag` handle visibility). Script and art recipe: `tools/build_alex_jon.py`. Logic: `js/k7story.js`. Test: `tools/test_k7_meeting.mjs`.
+
+## 15. Built: The Duels (v0.38.7, DRAFT)
+- After you choose a side, talk to the one you chose against: **Join Alex** means talk to Jon (he fights you with Alex mending you); **Fight beside Jon** means talk to Alex (he fights you with Jon mending you). Say "Let us go" and the duel starts. Losing costs nothing and you can retry; walking away ends it.
+- Both fighters use the existing duel engine (`js/jon.js` `startFight`), flagged `story: 'alex' | 'jon'`. Alex has paper-cut art from his own person recipe (`tp_alex`) and his own attack names (Recursion, Hot Reload, Unbounded Loop, Feature Creep). Defs live in `data/k7story.json`, built by `tools/build_alex_jon.py`.
+- Win: they yield and `S.k7story.result` becomes `alex` or `jon` (flag `k7Won_<who>`). What happens to the loser (follower or banish, prizes, deeds) is v0.38.8.
+- Decline-both (`sovereign`) has no duel; its talks arrive in v0.38.9.

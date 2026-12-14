@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v0.38.6 Alex and Jon in the lair (DRAFT): the two NPCs, their art recipes and the meeting script (data/k7story.json). Idempotent.
+"""v0.38.6/7 Alex and Jon in the lair (DRAFT): the two NPCs, their art recipes and the meeting script (data/k7story.json). Idempotent.
 Run after tools/build_world.py (positions come from the alex_lair dungeon marks). Lines are DRAFT until Nate reviews them. No em dashes."""
 import json, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
@@ -42,5 +42,25 @@ story = {"_note": "v0.38.6 (DRAFT): the meeting in Alex's Lair. The choices set 
   "declineSay": ["Huh. You said no to both of us. That has not happened before.", "I do not know what to do with that. Let me think. We could talk, actually. The three of us, with no one swinging anything."],
   "joinWarn": ["Oh no. You said yes to him. I was hoping you would not.", "I am going to have to take both of you on. I want you to know I feel terrible about it, and I am going to do it anyway."],
   "ready": {"join": "I am ready when you are. I am not happy about it, but I am ready.", "help": "Stay close. He is slippery. Let me know when you want to start.", "sovereign": "Take your time. I would honestly prefer a conversation."}}}
+# v0.38.7 The Duels: Alex's fight def (paper-cut art from his recipe) and Jon's story def. The ally mends you while the fight lasts.
+J0 = load("data/jon.json")
+alex_duel = {"dashEvery": 4300, "dashRange": 220, "dashWindup": 620, "dashMult": 3.6, "dashDmg": 7, "waveEvery": 2600, "waveRange": 270, "waveDmg": 5, "guardMs": 1400, "openMs": 2100, "stormEvery": 4600, "stormDmg": 4,
+  "ai": {"windup": {"name": "Recursion", "color": "#c8a0ff"}, "open": {"name": "Stack overflow! OPEN", "color": "#9fe8ff"}, "enrage": {"name": "Unbounded Loop", "color": "#ff9ad0"}, "storm": {"name": "Feature Creep", "color": "#b894f0"}, "wave": {"name": "Hot Reload", "color": "#d8c0ff"}}}
+story["alex"]["def"] = {"id": "alex_oriomark", "name": "Alex", "jon": True, "story": "alex", "art": "tp_alex",
+  "paper": {"coat": "coat", "coatc": "#18121f", "trim": "#a060f0", "hair": "#16121a", "skin": "#d8b090", "style": "slick", "prop": "estoc", "propc": "#c8a8ff", "cape": "#18121f", "tall": True},
+  "size": [64, 64], "hp": 720, "damage": 6, "speed": 96, "xp": 900, "hitMs": 1000, "meleeMult": 0.45, "mechanic": "duel", "duel": alex_duel}
+jd = json.loads(json.dumps(J0["def"])); jd.update({"story": "jon", "hp": 640, "xp": 900, "id": "jon_saphir"}); jd.pop("duelId", None)
+story["jon"]["def"] = jd
+story["fight"] = {
+ "askJon": "Ready? Say the word and I start. I will try to make it look hard for your sake.", "askAlex": "Whenever you are ready. I would like to win, but I would like you to enjoy it more.", "go": "Let us go", "wait": "Not yet",
+ "ally": {"alex": "Alex mends you from across the arena", "jon": "Jon mends you from across the arena", "yourHealth": 2, "everyMs": 6000},
+ "startJon": ["Right. I am sorry in advance. Do try not to take it personally.", "Alex, stay back. Let them come to me."],
+ "startAlex": ["Good. I will go easy for the first minute. After that I make no promises.", "Jon, stay back. You have your lecture ready, I can tell."],
+ "winJon": ["Okay. Okay! That was properly good. I yield.", "Give me a moment to breathe. We will sort out what happens next."],
+ "winAlex": ["Ha. Ha! Yes. That is what happens when I run out of clever things to say.", "I yield. Give me a moment, and we will talk about what comes next."],
+ "lossJon": ["Easy. You went down. Nobody is hurt. Get up, we can try again.", "I did warn you I would take it seriously."],
+ "lossAlex": ["Careful. I did say I would try to win. Rest, and we can go again.", "Nobody here is trying to hurt you. Mostly."],
+ "flee": "You step away from the duel. They wait for you.",
+ "after": {"jon": "I yield. Let us talk when you are ready.", "alex": "I yield. Let us talk when you are ready."}}
 save("data/k7story.json", story)
 print("alex and jon: 2 npcs, 2 recipes, meeting script")

@@ -3,6 +3,7 @@
 import * as G from './state.js';
 import { UI, dialog, ask, choose, toast, refreshHud } from './ui.js';
 import { newBoss } from './boss.js';
+import { storyDown, storyLost, storyEnd, allyTick } from './k7story.js';
 // jonWatch, jonDown, jonLost and jonEnd run the scene; duelTalk starts a wand duel from a conversation
 const T = 32;
 let busy = false, readyAt = 0;   // readyAt: after the courier, Jon waits a little so it feels like later
@@ -17,7 +18,7 @@ function spot(from, dist) {                 // a free spot some tiles from a poi
 
 export function jonWatch(sc) {              // called once a second from the world scene
   const S = G.S, J = S.jon, C = G.D.jon; if (!J || !C) return;
-  if (sc.jonFight) { if (Math.hypot(sc.jonFight.x - S.pos.x, sc.jonFight.y - S.pos.y) > C.fleeDistance) jonEnd(sc, 'flee'); return; }
+  if (sc.jonFight) { allyTick(sc); if (Math.hypot(sc.jonFight.x - S.pos.x, sc.jonFight.y - S.pos.y) > C.fleeDistance) jonEnd(sc, 'flee'); return; }
   if (busy || UI.busy() || sc.sailing || G.inDungeon() || S.hp <= 0 || near(sc, 260)) return;
   const tx = S.pos.x / T, ty = S.pos.y / T, [x0, y0, x1, y1] = C.cityRect;
   if (!J.courier) { if (tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1) courier(sc); return; }
@@ -56,13 +57,13 @@ function talk(sc, s, mode) {
   dialog(lines(mode === 'again' ? C.again : C.meet, name), offer);
 }
 
-function startFight(sc, s, def = G.D.jon.def) {
+export function startFight(sc, s, def = G.D.jon.def) {
   const S = G.S, x = s.x, y = s.y;
   const cfg = { name: def.name, tier: 'boss', hp: def.hp, damage: def.damage, speed: def.speed, xp: def.xp, hitMs: def.hitMs, big: true, dboss: def };
   const sl = { kind: def.id, cfg, sp: { dboss: true, rect: [0, 0, 0, 0] }, x, y, s, hp: def.hp, hitAt: 0, dir: 0, turn: 0, stunUntil: 0, tint: 0, base: 1, bst: newBoss(def, sc.time.now), noted: true, w: def.size[0], h: def.size[1] };
   sc.slimes.push(sl); sc.jonFight = sl; busy = false;
 }
-function stopFight(sc) { const sl = sc.jonFight; if (!sl) return null; const i = sc.slimes.indexOf(sl); if (i >= 0) sc.slimes.splice(i, 1); sc.tweens.killTweensOf(sl.s); sc.jonFight = null; sl.s.clearTint(); sl.s.setAlpha(1); return sl; }
+export function stopFight(sc) { const sl = sc.jonFight; if (!sl) return null; const i = sc.slimes.indexOf(sl); if (i >= 0) sc.slimes.splice(i, 1); sc.tweens.killTweensOf(sl.s); sc.jonFight = null; sl.s.clearTint(); sl.s.setAlpha(1); return sl; }
 
 function after(sc, s, win) {                // friendship and the goodbye, the same either way
   const C = G.D.jon, J = G.S.jon, name = C.name;
@@ -72,16 +73,16 @@ function after(sc, s, win) {                // friendship and the goodbye, the s
   ask(name, C.friend.ask, () => { G.jonFriend(true); dialog([[name, C.friend.yesLine]], bye); }, () => { G.jonFriend(false); dialog([[name, C.friend.noLine]], bye); }, C.friend.yes, C.friend.no);
 }
 export function jonDown(sc, sl) {           // you won
-  if (!sc.jonFight) return; const C = G.D.jon, S = G.S, dd = sl.cfg.dboss; if (dd.duelId) return duelDown(sc, sl, dd); stopFight(sc); sc.cameras.main.flash(250, 255, 255, 255); G.addXp('melee', C.def.xp);
+  if (!sc.jonFight) return; const C = G.D.jon, S = G.S, dd = sl.cfg.dboss; if (dd.story) return storyDown(sc, sl); if (dd.duelId) return duelDown(sc, sl, dd); stopFight(sc); sc.cameras.main.flash(250, 255, 255, 255); G.addXp('melee', C.def.xp);
   busy = true; const had = G.S.magic.known.includes(C.teach?.spell), gold = G.jonOutcome(true), taught = !!C.teach && !had && G.S.magic.known.includes(C.teach.spell);
   dialog(lines(taught ? [...C.win, C.teach.lines] : C.win, C.name), () => { toast(`+${gold} gold`, 'gold big'); if (taught) toast(C.teach.toast); refreshHud(); after(sc, sl.s, true); });
 }
 export function jonLost(sc) {               // you were knocked out: no penalty, he just encourages you
-  const C = G.D.jon, S = G.S, dd = sc.jonFight?.cfg.dboss; if (dd?.duelId) return duelLost(sc, dd); const sl = stopFight(sc); if (!sl) return; S.hp = S.maxHp; refreshHud(); G.jonOutcome(false); busy = true;
+  const C = G.D.jon, S = G.S, dd = sc.jonFight?.cfg.dboss; if (dd?.story) return storyLost(sc); if (dd?.duelId) return duelLost(sc, dd); const sl = stopFight(sc); if (!sl) return; S.hp = S.maxHp; refreshHud(); G.jonOutcome(false); busy = true;
   dialog(lines(C.loss, C.name), () => after(sc, sl.s, false));
 }
 export function jonEnd(sc, why) {           // you ran off: it is not counted
-  const C = G.D.jon, dd = sc.jonFight?.cfg.dboss, sl = stopFight(sc); if (!sl) return; busy = false; if (dd?.duelId) { duelEnd(sc, sl); toast(G.D.jon.duels[dd.duelId].flee, 'good'); return; } sl.s.destroy(); G.S.jon.nextDay = G.S.time.day;
+  const C = G.D.jon, dd = sc.jonFight?.cfg.dboss, sl = stopFight(sc); if (!sl) return; busy = false; if (dd?.story) return storyEnd(sc, sl); if (dd?.duelId) { duelEnd(sc, sl); toast(G.D.jon.duels[dd.duelId].flee, 'good'); return; } sl.s.destroy(); G.S.jon.nextDay = G.S.time.day;
   toast(C.flee[0][0], 'good');
 }
 
