@@ -73,11 +73,53 @@ function k7Verdict(sc, who) {                // the beaten one asks what happens
     else dialog(lines(A.banishSay[who], P.name), () => prize(end, end));
   });
 }
+// ---- v0.38.9 The Sovereign path ----
+function duelScene(sc, end) {                  // you watch; the winner is random
+  const C = G.D.k7story, V = C.sov, a = npcOf(sc, 'alex'), j = npcOf(sc, 'jon'); if (!a || !j) return end();
+  sc.ensureNpcArt('alex_oriomark'); sc.ensureNpcArt('jon_lair'); const ax = a.s.x, ay = a.s.y; j.s.setVisible(true);
+  const home = { x: j.s.x, y: j.s.y }, rnd = sc.k7Rng || Math.random, rounds = 6, T0 = 700;
+  sc.tweens.add({ targets: j.s, x: ax + 3 * T, y: ay, duration: 900, onUpdate: () => j.s.setDepth(j.s.y) });
+  for (let i = 0; i < rounds; i++) sc.time.delayedCall(1200 + i * T0 * 2, () => {
+    const att = i % 2 ? j : a, def = i % 2 ? a : j, dir = def.s.x > att.s.x ? 1 : -1;
+    sc.float(att.s.x, att.s.y - 70, V.duelRounds[i % V.duelRounds.length].split('!')[0] + '!', '#ffe9a0'); sc.cameras.main.shake(180, 0.006);
+    sc.tweens.add({ targets: att.s, x: att.s.x + dir * 26, duration: 160, yoyo: true });
+  });
+  sc.time.delayedCall(1200 + rounds * T0 * 2 + 400, () => {
+    const winner = rnd() < 0.5 ? 'alex' : 'jon', loser = winner === 'alex' ? j : a, win = winner === 'alex' ? a : j;
+    sc.tweens.add({ targets: loser.s, angle: 80, duration: 500 }); sc.cameras.main.flash(250, 255, 255, 255);
+    dialog(lines(V.duelEnd[winner], win === a ? C.alex.name : C.jon.name), () => {
+      G.k7DuelWin(winner); const lname = loser === a ? C.alex.name : C.jon.name;
+      choose(win === a ? C.alex.name : C.jon.name, V.fateAsk[winner], [{ id: 'banish', label: V.banish, sub: V.banishSub }, { id: 'sentence', label: V.sentence, sub: V.sentenceSub }], kind => {
+        G.k7Fate(kind); loser.s.setAngle(0); j.s.setPosition(home.x, home.y); a.s.setPosition(ax, ay);
+        dialog(lines(V.fateSay[kind][winner], lname), () => ask(win === a ? C.alex.name : C.jon.name, V.winPrizeAsk, () => { toast(`+${G.k7Gold(V.winPrize)} gold`, 'gold big'); refreshHud(); end(); }, end, C.after.prizeYes, C.after.prizeNo));
+      });
+    });
+  });
+}
+function k7Sov(sc, fromId) {
+  const C = G.D.k7story, V = C.sov, name = fromId === 'alex_oriomark' ? C.alex.name : C.jon.name; if (busy) return; busy = true;
+  const end = () => { busy = false; sc.updateQuestNpcs(); };
+  const prize = (text, amt, next) => ask(name, text, () => { toast(`+${G.k7Gold(amt)} gold`, 'gold big'); refreshHud(); next(); }, next, C.after.prizeYes, C.after.prizeNo);
+  const joins = who => ask(who === 'alex' ? C.alex.name : C.jon.name, V.joinAsk[who], () => { G.k7Ally(who); sc.updateQuestNpcs(); who === 'alex' ? joins('jon') : end(); }, () => who === 'alex' ? joins('jon') : end(), V.joinYes, V.joinNo);
+  choose(name, V.ask, [{ id: 'peace1', label: V.peace1, sub: V.peace1Sub }, { id: 'peace2', label: V.peace2, sub: V.peace2Sub }, { id: 'duel', label: V.duel, sub: V.duelSub }], id => {
+    if (id === 'duel') return dialog(lines(V.duelIntro, name), () => duelScene(sc, end));
+    dialog(lines(V.talk, name), () => {
+      if (id === 'peace1') return dialog(lines(V.treaty, name), () => { G.k7Peace('peace1'); toast('The Treaty of Oriomark', 'gold big'); prize(V.treatyPrize, 1000, end); });
+      if (G.k7Peace('peace2') === 'fail') return dialog(lines(V.reconcileFail, name), () => duelScene(sc, end));
+      toast('Alex and Jon reconcile', 'gold big'); dialog(lines(V.reconcile, name), () => prize(V.reconcilePrize, 500, () => joins('alex')));
+    });
+  });
+}
 export function k7Talk(sc, n) {               // returns true when it took over the conversation
   if (n.id !== 'alex_oriomark' && n.id !== 'jon_lair') return false;
   const C = G.D.k7story, st = G.k7stage(), who = n.id === 'alex_oriomark' ? C.alex : C.jon;
   if (st === 'start') return k7Meeting(sc) || true;
-  const K = G.S.k7story; if (K.done) return false;
+  const K = G.S.k7story;
+  if (st === 'sovereign') {
+    if (!K.done) { k7Sov(sc, n.id); return true; }
+    const w = n.id === 'alex_oriomark' ? 'alex' : 'jon', line = C.sov.done[K.done]?.[K.done === 'duel' && K.winner !== w ? '' : w]; if (line && !G.isActive(n.id)) { dialog([[who.name, line]]); return true; } return false;
+  }
+  if (K.done) return false;
   if (K.result && ((K.result === 'alex' && n.id === 'alex_oriomark') || (K.result === 'jon' && n.id === 'jon_lair'))) { k7Verdict(sc, K.result); return true; }
   if (K.result) return false;   // the one who stood with you is an ordinary follower now
   if ((st === 'join' && n.id === 'jon_lair') || (st === 'help' && n.id === 'alex_oriomark')) { k7Fight(sc, n.id === 'alex_oriomark' ? 'alex' : 'jon'); return true; }

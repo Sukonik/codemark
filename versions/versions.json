@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.38.9",
+   "name": "The Sovereign Path",
+   "date": "2026-12-14",
+   "commit": "897cecc",
+   "summary": "You can refuse both of them. Then you talk: a formal treaty, a warmer reconciliation, or the Duel, where Alex and Jon settle it themselves and you decide the loser's fate. A third path that rewards diplomacy.",
+   "highlights": [
+    "Decline both, then choose a treaty, a reconciliation or the Duel",
+    "Watch the Duel; the winner is random and you decide the loser's fate",
+    "Banish to Kingdom 1 or 2, or a gentler sentence in Kingdom 5",
+    "No save changes"
+   ],
+   "screenshots": [
+    "sovereign-choice.jpg",
+    "duel-spectate.jpg",
+    "fate-choice.jpg",
+    "fate-said.jpg",
+    "phone-sovereign-choice.jpg"
+   ]
+  },
+  {
    "version": "v0.38.8",
    "name": "The Aftermath",
    "date": "2026-12-14",

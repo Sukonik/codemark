@@ -129,3 +129,9 @@ Encounter slices: **v0.38.6 The Meeting** (built), **v0.38.7 The Duels** (Jon vs
 - Follower: you are offered the deed to their house (Tiger Lily Mansion for Alex, Orange Colonial House for Jon). Accept or refuse. Banished: they go to that house, stand outside it (`alex_exile`, `jon_exile`) and the house shows them as its occupant; they offer 500 gold, which you may refuse.
 - State: `S.k7story.done` is `follow` or `banish`; flags `alexBanished`/`jonBanished`, `alexGone`/`jonGone`, `k7Follower_<who>`. Code: `k7Verdict`, `k7Ally`, `k7Prize` in `js/state.js`; scripts in `data/k7story.json` (`after`); builder `tools/build_alex_jon.py`.
 - Still to come: the Sovereign path (v0.38.9), town and guard reactions (v0.38.10).
+
+## 17. Built: The Sovereign Path (v0.38.9, DRAFT)
+- Decline Alex, then decline Jon's help. Talk to either and choose: **Peace Resolution I** (a treaty: Alex keeps the lair, Jon stays free; a 1,000 gold purse you may refuse), **Peace Resolution II** (reconciliation, needs Jon as a friend; a 500 gold gift and each may offer to travel with you), or **The Duel** (you watch, the winner is random).
+- If reconciliation is tried without Jon's friendship it fails and they fall into the Duel. After the Duel the winner asks you to decide the loser's fate: **Banish** (Orange Colonial House for Jon, Tiger Lily Mansion for Alex) or **A gentler sentence** (the Tidegate Haven House in Kingdom 5, with `alex_haven` and `jon_haven` standing outside). The winner offers a 300 gold reward.
+- State: `S.k7story.done` is `peace1`, `peace2` or `duel`, with `winner` for the Duel; flags `k7Peace1`, `k7Peace2`, `alexSentenced`, `jonSentenced`. Code: `k7Peace`, `k7DuelWin`, `k7Fate`, `k7Gold` in `js/state.js` and `k7Sov`, `duelScene` in `js/k7story.js`. Scripts: `data/k7story.json` (`sov`).
+- Still to come: town and guard reactions (v0.38.10); Peace rewards beyond gold (crests, unique items) when you decide.

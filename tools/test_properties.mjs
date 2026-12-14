@@ -19,7 +19,7 @@ for (const h of P.houses) {
 // the story hands out a deed; occupancy follows the flags
 assert.equal(G.houseNote('al_tiger_lily'), 'Empty for now');
 S.flags.alexBanished = true; assert.deepEqual(G.houseOccupants('al_tiger_lily'), ['alex_exile']); assert.deepEqual(G.houseOccupants('tg_haven_house'), []);
-S.flags.alexSentenced = true; assert.deepEqual(G.houseOccupants('tg_haven_house'), ['alex_exile']);
+S.flags.alexSentenced = true; assert.deepEqual(G.houseOccupants('tg_haven_house'), ['alex_haven']);
 assert.ok(G.awardDeed('deedTigerLily') && S.land.plots.al_tiger_lily.done, 'deed grants a built house'); assert.ok(!G.awardDeed('deedTigerLily'), 'only once');
 // refusing a deed grants nothing, and stays refused
 assert.ok(G.refuseDeed('deedOrangeColonial')); assert.ok(!G.awardDeed('deedOrangeColonial') && !S.land.plots.ly_orange_colonial);

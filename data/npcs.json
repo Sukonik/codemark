@@ -12062,6 +12062,50 @@
     "bread"
    ],
    "tags": "original fantasy RPG Kingdom 7 exile"
+  },
+  {
+   "id": "alex_haven",
+   "name": "Alex",
+   "x": 620,
+   "y": 592,
+   "cloak": "#18121f",
+   "skin": "#d8b090",
+   "role": "Serving a gentle sentence (DRAFT)",
+   "where": "The Tidegate Haven House",
+   "still": true,
+   "needsFlag": "alexSentenced",
+   "lines": [
+    "Haven House. A small house with a garden. It is a gentler sentence than I deserve, and I know it.",
+    "I am learning to grow beans. They are very straightforward. I respect them enormously.",
+    "Thank you for choosing mercy. I will try to earn it, one bean at a time."
+   ],
+   "bio": "Alex, at the Tidegate Haven House after the lair. Story character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Kingdom 7 sentence"
+  },
+  {
+   "id": "jon_haven",
+   "name": "Jon Saphir",
+   "x": 616,
+   "y": 592,
+   "cloak": "#0e1dc4",
+   "skin": "#dba376",
+   "role": "Serving a gentle sentence (DRAFT)",
+   "where": "The Tidegate Haven House",
+   "still": true,
+   "needsFlag": "jonSentenced",
+   "lines": [
+    "Haven House, by the Tidegate. Small, quiet, and a very good view of boats. The tabs are calmer here.",
+    "It is not a punishment if you stop thinking of it as one. I am working on that.",
+    "Thank you for the garden. I will not waste it."
+   ],
+   "bio": "Jon Saphir, at the Tidegate Haven House after the lair. Story character, DRAFT lines.",
+   "likes": [
+    "bread"
+   ],
+   "tags": "original fantasy RPG Kingdom 7 sentence"
   }
  ]
 }

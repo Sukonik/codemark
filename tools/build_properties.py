@@ -13,7 +13,7 @@ land["blueprints"] = [b for b in land["blueprints"] if b["id"] not in ("tiger_li
 taken = [(b["x"] - 2, b["y"] - 2, b["x"] + b["w"] + 2, b["y"] + b["h"] + 2) for b in w["buildings"]] + [(p["rect"][0] - 2, p["rect"][1] - 2, p["rect"][0] + p["rect"][2] + 2, p["rect"][1] + p["rect"][3] + 2) for p in land["plots"]]
 def free(x, y, ww, hh):
     if any(not (x + ww - 1 < a or x > c or y + hh - 1 < b or y > d) for a, b, c, d in taken): return False
-    if any(abs(n["x"] - (x + ww / 2)) < ww / 2 + 3 and abs(n["y"] - (y + hh / 2)) < hh / 2 + 3 for n in npcs["npcs"]): return False
+    if any(abs(n["x"] - (x + ww / 2)) < ww / 2 + 3 and abs(n["y"] - (y + hh / 2)) < hh / 2 + 3 for n in npcs["npcs"] if not n["id"].endswith(("_exile", "_haven"))): return False
     if any(x - 2 <= c["x"] <= x + ww + 1 and y - 2 <= c["y"] <= y + hh + 2 for c in w["chests"]): return False
     return all(tile(i, j) in ".," for j in range(y - 1, y + hh + 3) for i in range(x - 1, x + ww + 1))
 def roadside(x, y, ww, hh):   # a road within 6 tiles of the door
@@ -45,4 +45,4 @@ sv("properties", {"_note": "v0.38.5 (DRAFT): houses the Kingdom 7 story fills. T
  "houses": [
   {"plot": "al_tiger_lily", "deed": "deedTigerLily", "kingdom": 1, "for": "alex", "occupants": [{"npc": "alex_exile", "when": {"flags": ["alexBanished"]}, "note": "Alex lives here once banished"}]},
   {"plot": "ly_orange_colonial", "deed": "deedOrangeColonial", "kingdom": 2, "for": "jon", "occupants": [{"npc": "jon_exile", "when": {"flags": ["jonBanished"]}, "note": "Jon lives here once banished"}]},
-  {"plot": "tg_haven_house", "deed": "deedHavenHouse", "kingdom": 5, "for": "either", "occupants": [{"npc": "alex_exile", "when": {"flags": ["alexSentenced"]}}, {"npc": "jon_exile", "when": {"flags": ["jonSentenced"]}}]}]})
+  {"plot": "tg_haven_house", "deed": "deedHavenHouse", "kingdom": 5, "for": "either", "occupants": [{"npc": "alex_haven", "when": {"flags": ["alexSentenced"]}}, {"npc": "jon_haven", "when": {"flags": ["jonSentenced"]}}]}]})

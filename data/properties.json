@@ -42,7 +42,7 @@
    "for": "either",
    "occupants": [
     {
-     "npc": "alex_exile",
+     "npc": "alex_haven",
      "when": {
       "flags": [
        "alexSentenced"
@@ -50,7 +50,7 @@
      }
     },
     {
-     "npc": "jon_exile",
+     "npc": "jon_haven",
      "when": {
       "flags": [
        "jonSentenced"
