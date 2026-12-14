@@ -395,7 +395,7 @@
   ],
   "askNo": "{name} is not used to you yet. Pet {name} a few times and ask me again.",
   "askYes": "Look at that. {name} has chosen you. Take {name}, and be good to {name}.",
-  "full": "You already keep {cap} pets. Send one to a new home first.",
+  "full": "You already keep {cap} cats. Send one to a new home first.",
   "have": "You already have a {breed}.",
   "strayAdopt": "{name} follows you home. A stray no more.",
   "wildNo": "{name} keeps a careful distance. Pet {name} a few more times and see.",

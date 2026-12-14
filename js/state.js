@@ -2754,7 +2754,7 @@ export const petDef = id => petDefs(petKind(id)).find(x => x.id === id);
 export const petOutId = k => (k === 'dog' ? S.castle?.dog : S.pets?.out?.[k]) || null;
 const setOut = (k, id) => { if (k === 'dog') S.castle.dog = id; else S.pets.out[k] = id; };
 export const petOutIds = () => KINDS.map(petOutId).filter(Boolean);
-export const petsOwned = () => KINDS.reduce((n, k) => n + petList(k).length, 0);
+export const petsOwned = k => k ? petList(k).length : KINDS.reduce((n, x) => n + petList(x).length, 0);   // v0.38.11: the cap of 4 is per kind (4 dogs, 4 cats, 4 eagles, 4 fish; horses have their own 6)
 export const petHas = id => petList(petKind(id)).includes(id);
 export const petName = id => S.pets?.names?.[id] || petDef(id)?.name || id;
 export const dogName = petName;
@@ -2788,7 +2788,7 @@ export const dogsWaiting = petsWaiting;
 export function petBuy(k, id) {        // cats and eagles come from their shops
   const d = petDefs(k).find(x => x.id === id); if (!d) return { ok: false, msg: 'No such pet.' };
   if (petHas(id)) return { ok: false, msg: 'Already yours.' };
-  if (petsOwned() >= PET_CAP) return { ok: false, msg: `You can keep ${PET_CAP} pets. Send one to a new home first.` };
+  if (petsOwned(k) >= PET_CAP) return { ok: false, msg: `You can keep ${PET_CAP} of each kind of pet (${k === 'fish' ? 'fish' : k + 's'} are full). Send one to a new home first.` };
   if (!spend(d.price)) return { ok: false, msg: `${d.name} costs ${d.price} gold.` };
   petList(k).push(id); if (!petOutId(k)) { setOut(k, id); markLast(k, id); } logEvent(`${d.name} joins you`); emit('dogs'); autosave(); return { ok: true, msg: `${d.name} is yours.` };
 }
@@ -2805,7 +2805,7 @@ export function catAdopt(c, house) {
   if (c.wild && (S.pets.petted[c.id] || 0) < (c.petNeed || PETS().petNeed || 3)) return { ok: false, msg: f(L.wildNo) };
   if (house && (S.pets.petted[c.id] || 0) < (PETS().petNeed || 3)) return { ok: false, msg: f(L.askNo) };
   if (petHas(c.breed)) return { ok: false, msg: f(L.have) };
-  if (petsOwned() >= PET_CAP) return { ok: false, msg: f(L.full) };
+  if (petsOwned('cat') >= PET_CAP) return { ok: false, msg: f(L.full) };
   S.pets.cats.push(c.breed); S.pets.names[c.breed] = c.name; S.pets.adopted[c.id] = true; if (!petOutId('cat')) { S.pets.out.cat = c.breed; S.pets.lastBy.cat = c.breed; }
   logEvent(`${c.name} the ${petDef(c.breed)?.name || 'cat'} joins you`); emit('dogs'); autosave(); return { ok: true, msg: f(c.wild ? L.wildYes : house ? L.askYes : L.strayAdopt) };
 }
@@ -2836,7 +2836,7 @@ export function dogBuy(id, atShop = false) {   // castle breeds can be adopted a
   const b = breedDef(id); if (!b) return { ok: false, msg: 'No such dog.' };
   if (!atShop && !(b.castle && S.castle.stable)) return { ok: false, msg: b.castle ? 'You need a castle first.' : 'Find that breed at the Dog Shop in Aldermark.' };
   if (S.castle.dogs.includes(id)) return { ok: false, msg: 'Already yours.' };
-  if (petsOwned() >= PET_CAP) return { ok: false, msg: `You can keep ${PET_CAP} pets. Send one to a new home first.` };
+  if (petsOwned('dog') >= PET_CAP) return { ok: false, msg: `You can keep ${PET_CAP} dogs. Send one to a new home first.` };
   const cost = b.price || CS().dogs?.kennelCost || 250; if (!spend(cost)) return { ok: false, msg: `${b.name} costs ${cost} gold.` };
   S.castle.dogs.push(id); if (!S.castle.dog) S.castle.dog = id; logEvent(`${b.name} joins your dogs`); emit('dogs'); autosave(); return { ok: true, msg: `${b.name} is yours.` };
 }
