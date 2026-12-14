@@ -11073,6 +11073,342 @@
      ]
     }
    ]
+  },
+  {
+   "id": "gia_rosavelle",
+   "name": "Gia Rosavelle",
+   "x": 106,
+   "y": 479,
+   "cloak": "#0f6b52",
+   "skin": "#d2a070",
+   "role": "Luxury fashion & jewelry",
+   "where": "Voltgard",
+   "lines": [
+    "Gia Rosavelle. Jewelry and fashion, Rosegold Manor if you ever want to see the fountains. Emerald suits almost everyone, which is why I sell so much of it.",
+    "A good necklace is a conversation you wear. Mine are mostly gossip.",
+    "Come by the showroom. Looking is free. Leaving empty handed is very rare."
+   ],
+   "proposed": true,
+   "bio": "Luxury fashion & jewelry, owner of Rosegold Manor in Kingdom 3. A Golden Society member. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Golden Society character"
+  },
+  {
+   "id": "bella_kingsley",
+   "name": "Bella Kingsley",
+   "x": 816,
+   "y": 269,
+   "cloak": "#6a2f9a",
+   "skin": "#b8844f",
+   "role": "Music & entertainment",
+   "where": "Merienda Green",
+   "lines": [
+    "Bella Kingsley. Yes, the crown is real, and no, I will not take it off for a photograph. Music is discipline first and glory second.",
+    "The Golden Crown Palace has a recording chamber and a long waiting list. You might skip it if you hum well.",
+    "Alex wants to tell the Golden Society where we may live. I have opinions about that. Several. In harmony."
+   ],
+   "proposed": true,
+   "bio": "Music & entertainment, owner of Golden Crown Palace in Kingdom 6. A Golden Society member. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "original fantasy RPG Golden Society character"
+  },
+  {
+   "id": "jenna_larkwood",
+   "name": "Jenna Larkwood",
+   "x": 103,
+   "y": 393,
+   "cloak": "#3f7aa8",
+   "skin": "#f0d2bb",
+   "role": "Theatre & entertainment",
+   "where": "Lyceria, the Arcanum",
+   "lines": [
+    "Jenna Larkwood. I run a small theatre in the woods. The audience is mostly squirrels, but they never heckle.",
+    "I am friends with Jon, if you were wondering. He once laughed so hard at my comedy that he fell off a chair.",
+    "Do you act? Everyone acts a little. I just charge for it."
+   ],
+   "proposed": true,
+   "bio": "Theatre & entertainment, owner of Larkwood Estate in Kingdom 2. A Golden Society member. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "apple_tart"
+   ],
+   "tags": "original fantasy RPG Golden Society character"
+  },
+  {
+   "id": "rena_hartwell",
+   "name": "Rena Hartwell",
+   "x": 106,
+   "y": 395,
+   "cloak": "#7a1f35",
+   "skin": "#8b583a",
+   "role": "Theatre & hospitality",
+   "where": "Lyceria, the Arcanum",
+   "lines": [
+    "Rena Hartwell. I keep the Grand Inn, and the comedy room in the back. The beds are soft and the jokes are firm.",
+    "Hospitality is mostly listening. The rest is soup.",
+    "If you are tired of the road, there is a room with your name on it. If it is not, I will paint it on."
+   ],
+   "proposed": true,
+   "bio": "Theatre & hospitality, owner of Hartwell Grand Inn in Kingdom 2. A Golden Society member. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "wine"
+   ],
+   "tags": "original fantasy RPG Golden Society character"
+  },
+  {
+   "id": "cora_kestrel",
+   "name": "Cora Kestrel",
+   "x": 108,
+   "y": 235,
+   "cloak": "#a98ad8",
+   "skin": "#ecc8a6",
+   "role": "Collectibles & merchandise",
+   "where": "Kingsreach",
+   "lines": [
+    "Cora Kestrel. Collectibles! If you have it, I want to see it. If you do not, I probably have one.",
+    "I keep a rare-item room at Kestrel House. Do not touch the third shelf. It bites.",
+    "Everything on the roof terrace is for sale except the view. And the cat."
+   ],
+   "proposed": true,
+   "bio": "Collectibles & merchandise, owner of Kestrel House in Kingdom 1. A Golden Society member. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "honey_cake"
+   ],
+   "tags": "original fantasy RPG Golden Society character"
+  },
+  {
+   "id": "mya_thalia_storm",
+   "name": "Mya Thalia Storm",
+   "x": 812,
+   "y": 269,
+   "cloak": "#a3162e",
+   "skin": "#a8703f",
+   "role": "Music & performance",
+   "where": "Merienda Green",
+   "lines": [
+    "Mya Thalia Storm. Stormhall has a stage, a bonfire and a rule that nobody sits down. Keep up.",
+    "I dance like I fight. Loud, fast and with a very good boot.",
+    "Bella says I take up the whole stage. She is right. It is a big stage, and I am a big sound."
+   ],
+   "proposed": true,
+   "bio": "Music & performance, owner of Stormhall Mansion in Kingdom 6. A Golden Society member. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "sea_salt"
+   ],
+   "tags": "original fantasy RPG Golden Society character"
+  },
+  {
+   "id": "vera_highgarden",
+   "name": "Vera Highgarden",
+   "x": 106,
+   "y": 391,
+   "cloak": "#4b2a7a",
+   "skin": "#c89466",
+   "role": "Music & enchanted fashion",
+   "where": "Lyceria, the Arcanum",
+   "lines": [
+    "Vera Highgarden. I sing, I sew and I stitch a little magic into the hems. Please do not ask me to define the little.",
+    "Moonflower Villa gets its best light after dark. So do I, honestly.",
+    "My sister Stella is somewhere around here with a handbag and a plan. Say hi from me."
+   ],
+   "proposed": true,
+   "bio": "Music & enchanted fashion, owner of Moonflower Villa in Kingdom 2. A Golden Society member. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "honey_tea"
+   ],
+   "tags": "original fantasy RPG Golden Society character"
+  },
+  {
+   "id": "stella_highgarden",
+   "name": "Stella Highgarden",
+   "x": 103,
+   "y": 397,
+   "cloak": "#e88aa8",
+   "skin": "#c58c60",
+   "role": "Beauty & accessories",
+   "where": "Lyceria, the Arcanum",
+   "lines": [
+    "Stella Highgarden. Beauty and accessories. Everything I make is small, shiny and secretly very practical.",
+    "Vera is my big sister. She sings, I accessorize. Between us we are nearly one whole person.",
+    "Jon is a friend of ours. Honestly, someone should buy him a better hat."
+   ],
+   "proposed": true,
+   "bio": "Beauty & accessories, owner of Starflower House in Kingdom 2. A Golden Society member. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "honey_cake"
+   ],
+   "tags": "original fantasy RPG Golden Society character"
+  },
+  {
+   "id": "gina_castellan",
+   "name": "Gina Castellan",
+   "x": 200,
+   "y": 543,
+   "cloak": "#17141a",
+   "skin": "#d0a074",
+   "role": "Combat equipment & training",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "Gina Castellan. Ironheart Keep has an arena, a forge and a very honest wall. I fight close, I fight hard and I do not enjoy being underestimated.",
+    "A good grapple ends an argument faster than a speech. I have tried both.",
+    "If you want to spar, ask nicely. If you want to lose, ask rudely."
+   ],
+   "proposed": true,
+   "bio": "Combat equipment & training, owner of Ironheart Keep in Kingdom 4. A Golden Society member. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "miners_stew"
+   ],
+   "tags": "original fantasy RPG Golden Society character"
+  },
+  {
+   "id": "priya_chandara",
+   "name": "Priya Chandara",
+   "x": 756,
+   "y": 602,
+   "cloak": "#0e7c86",
+   "skin": "#b07a4c",
+   "role": "Luxury textiles & perfumes",
+   "where": "Tirtana",
+   "lines": [
+    "Priya Chandara. Silk and scent, from the Chandara Palace. A good perfume should arrive five seconds before you and leave five minutes after.",
+    "My weavers say a pattern is only a promise the thread keeps. I hire the ones who keep it.",
+    "Trade is diplomacy with receipts. Stay and I will show you."
+   ],
+   "proposed": true,
+   "bio": "Luxury textiles & perfumes, owner of Chandara Silk Palace in Kingdom 5. A Golden Society member. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "rice_ball"
+   ],
+   "tags": "original fantasy RPG Golden Society character"
+  },
+  {
+   "id": "kira_kingswell",
+   "name": "Kira Kingswell",
+   "x": 103,
+   "y": 481,
+   "cloak": "#efe3c8",
+   "skin": "#d4a375",
+   "role": "Luxury fashion empire",
+   "where": "Voltgard",
+   "lines": [
+    "Kira Kingswell. Fashion, and the money that follows it. I like ambition, in a person or a hemline.",
+    "People say Alex is a rebel. I think he is simply early. I would not tell Jon that.",
+    "Kingswell Grand Estate has more bedrooms than I have opinions. Close, though."
+   ],
+   "proposed": true,
+   "bio": "Luxury fashion empire, owner of Kingswell Grand Estate in Kingdom 3. A Golden Society member. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "cider"
+   ],
+   "tags": "original fantasy RPG Golden Society character"
+  },
+  {
+   "id": "klea_kingswell",
+   "name": "Klea Kingswell",
+   "x": 103,
+   "y": 477,
+   "cloak": "#b4793a",
+   "skin": "#dcae82",
+   "role": "Fitness & wellness",
+   "where": "Voltgard",
+   "lines": [
+    "Klea Kingswell. Wellness, training, laughing at my sister Kira when she says rest is a strategy. Rest is a strategy. I just do not like losing to her.",
+    "Golden Strength Manor has baths, weights and a very rude gong. I like Alex. Do not tell my sisters I said that, they already know.",
+    "Stand up straight. Breathe. Now do it again, but meaner."
+   ],
+   "proposed": true,
+   "bio": "Fitness & wellness, owner of Golden Strength Manor in Kingdom 3. A Golden Society member. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "fruit_plate"
+   ],
+   "tags": "original fantasy RPG Golden Society character"
+  },
+  {
+   "id": "kora_kingswell",
+   "name": "Kora Kingswell",
+   "x": 106,
+   "y": 483,
+   "cloak": "#1f5a3a",
+   "skin": "#d0a072",
+   "role": "Herbal wellness & luxury food",
+   "where": "Voltgard",
+   "lines": [
+    "Kora Kingswell. Herbs, food and hot springs. I am the short one, and I am the one who can cook.",
+    "Emerald Sanctuary is quiet on purpose. If you must talk, talk about soup.",
+    "Alex is interesting. Jon was rude about my kale. I remember these things."
+   ],
+   "proposed": true,
+   "bio": "Herbal wellness & luxury food, owner of Emerald Sanctuary in Kingdom 3. A Golden Society member. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "matcha"
+   ],
+   "tags": "original fantasy RPG Golden Society character"
+  },
+  {
+   "id": "madi_bellrose",
+   "name": "Madi Bellrose",
+   "x": 112,
+   "y": 235,
+   "cloak": "#e87aa0",
+   "skin": "#e2bc92",
+   "role": "Music & cosmetics",
+   "where": "Kingsreach",
+   "lines": [
+    "Madi Bellrose. I write songs and I sell the lipstick that goes with them. Both are made in the rose garden.",
+    "Bellrose Villa has a tiny stage for friends. Tiny is the point. Big rooms swallow the quiet parts.",
+    "If you write something, show me. I will tell you the truth, gently, with chords."
+   ],
+   "proposed": true,
+   "bio": "Music & cosmetics, owner of Bellrose Villa in Kingdom 1. A Golden Society member. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "honey"
+   ],
+   "tags": "original fantasy RPG Golden Society character"
+  },
+  {
+   "id": "gala_goldshield",
+   "name": "Gala Goldshield",
+   "x": 197,
+   "y": 541,
+   "cloak": "#f4eddc",
+   "skin": "#d3a272",
+   "role": "Fine armor & equestrian goods",
+   "where": "Anvil Plaza, Yuhold",
+   "lines": [
+    "Gala Goldshield. Armor, shields and horses, in that order, most days. Sunshield Citadel has stables you could get lost in.",
+    "A shield is not a wall. It is a conversation about where the blow lands.",
+    "Gina and I train together. She hits harder. I outlast her. We are both fine with the arrangement."
+   ],
+   "proposed": true,
+   "bio": "Fine armor & equestrian goods, owner of Sunshield Citadel in Kingdom 4. A Golden Society member. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "apple"
+   ],
+   "tags": "original fantasy RPG Golden Society character"
+  },
+  {
+   "id": "dara_lyravale",
+   "name": "Dara Lyravale",
+   "x": 814,
+   "y": 431,
+   "cloak": "#1d4fa8",
+   "skin": "#dfb68c",
+   "role": "Music & international fashion",
+   "where": "Kawayan",
+   "lines": [
+    "Dara Lyravale. Music, fashion from three continents and a house with a view of the sea. Azure Rhythm has a pavilion with excellent echo.",
+    "I travel a lot. I always come back to the water. It never asks me to explain myself.",
+    "The stars on my jewelry are not decoration. They are directions."
+   ],
+   "proposed": true,
+   "bio": "Music & international fashion, owner of Azure Rhythm Estate in Kingdom 6. A Golden Society member. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "grilled_mackerel"
+   ],
+   "tags": "original fantasy RPG Golden Society character"
   }
  ]
 }

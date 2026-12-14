@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.37.3",
+   "name": "The Society Arrives, New Sounds",
+   "date": "2026-12-14",
+   "commit": "48f6997",
+   "summary": "Two parts. Socialites and High Society: all 16 Golden Society members now stand in their home kingdoms as Royal Papercraft figures with their own custom costumes. Music: eight new generated electronic tracks (fast jungle, night jungle, space trance, retro travel) with new drum, bass, supersaw and nature-sound voices, and Golden Voice themes ready for when they join you.",
+   "highlights": [
+    "16 Golden Society members in game, each with a distinctive custom costume",
+    "Eight new electronic tracks: Tribal Rush, Jaguar Hour, Night Canopy, Howler Moon, Lunar Drift, Penumbra, Neon Highway, Midnight Radio",
+    "Tracks follow place, night and horseback",
+    "Companion themes for the Golden Voices (live when they become followers)",
+    "No save changes"
+   ],
+   "screenshots": [
+    "00-golden-society-in-game.jpg",
+    "bella_kingsley.jpg",
+    "mya_thalia_storm.jpg",
+    "gina_castellan.jpg",
+    "gala_goldshield.jpg"
+   ]
+  },
+  {
    "version": "v0.37.2",
    "name": "The Golden Society",
    "date": "2026-12-14",

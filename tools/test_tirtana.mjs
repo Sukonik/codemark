@@ -14,7 +14,7 @@ assert.ok(W.places.some(p => p.id === 'tirtana'), 'tirtana place');
 for (const id of ['tir_spice_exchange', 'tir_kopi_house', 'tir_batik_works', 'tir_jewel_hall', 'tir_inn']) { const s = D.biz.shops[id]; assert.ok(s && s.sells.length && s.buys.length, id + ' shop'); for (const r of s.rooms || []) assert.ok(r.fee <= 10, id + ' room fee'); }
 for (const id of ['tr_stilt1', 'tr_stilt2', 'tr_joglo1', 'tr_joglo2']) assert.ok(D.land.plots.find(p => p.id === id && p.place === 'tirtana'), id);
 for (const id of ['tirtana_stilt', 'joglo_house']) assert.ok(D.land.blueprints.find(b => b.id === id), id);
-const people = D.npcs.npcs.filter(n => n.where === 'Tirtana'); assert.equal(people.length, 11);
+const people = D.npcs.npcs.filter(n => n.where === 'Tirtana'); assert.equal(people.length, 12);
 for (const n of people) { assert.ok(n.proposed && n.lines.length >= 3 && !/—/.test(n.lines.join('')), n.id); assert.ok(W.rows[n.y][n.x] !== '~', n.id + ' on land'); }
 // the Raja's table quest: needs the Tidegate link, five cloves and three nutmegs, paid once
 const q = D.quests.quests.find(z => z.id === 'raja_table'); assert.ok(q && q.giver === 'raden_hartono');

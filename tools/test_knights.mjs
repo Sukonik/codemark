@@ -17,7 +17,7 @@ const P = D.sprites.people; assert.equal(Object.keys(P).length, D.npcs.npcs.leng
 for (const n of D.npcs.npcs) { const r = P[n.id]; assert.ok(r, n.id + ' has a v6 recipe'); const x = normalizeRecipe(r); assert.ok(isHuman(x) && x.preset.animation_frames.idle >= 1 && x.version === 6, n.id);
   assert.ok(['male', 'female'].includes(r.gender), n.id + ' reads as male or female'); assert.equal(r.name, n.name);
   if (r.gender === 'male') { assert.ok((n.id === 'george_dachamp' || !['long', 'ponytail', 'braid'].includes(r.hairstyle)) && r.face !== 'soft', n.id + ' masculine'); }
-  else { assert.ok(!['buzz', 'spiky', 'swept'].includes(r.hairstyle) && r.body !== 'broad' && r.body !== 'hunched', n.id + ' feminine'); } }
+  else { assert.ok(!['buzz', 'spiky', 'swept'].includes(r.hairstyle) && (r.body !== 'broad' || n.id === 'gina_castellan') && r.body !== 'hunched', n.id + ' feminine'); } }
 assert.ok(Object.values(P).filter(r => r.gender === 'male').length >= 20 && Object.values(P).filter(r => r.gender === 'female').length >= 20, 'both genders are well covered');
 assert.equal(new Set(Object.values(P).map(r => r.seed)).size, Object.keys(P).length, 'every person has their own seed');
 // ---- the map ----
