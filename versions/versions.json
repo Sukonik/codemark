@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.38.14",
+   "name": "Golden Estates",
+   "date": "2026-12-14",
+   "commit": "pending",
+   "summary": "The Golden Society's 16 estates now stand in their towns, each in a different European country home style. Four vacant family homes can be inherited when your bond with a member is at its top.",
+   "highlights": [
+    "16 estates built in 16 country styles",
+    "Doors open the Estates page once you hold the deed",
+    "4 inheritable family homes (Belgium, Cyprus, Albania, Montenegro)",
+    "No save changes"
+   ],
+   "screenshots": [
+    "estate-gia.jpg",
+    "estate-rena.jpg",
+    "estate-priya.jpg",
+    "estate-dara.jpg",
+    "family-home.jpg",
+    "phone-estate-gia.jpg"
+   ]
+  },
+  {
    "version": "v0.38.13",
    "name": "Golden Reactions",
    "date": "2026-12-14",
