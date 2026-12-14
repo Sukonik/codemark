@@ -4,7 +4,7 @@
    "version": "v0.38.18",
    "name": "Household Life",
    "date": "2026-12-14",
-   "commit": "pending",
+   "commit": "8b934b5",
    "summary": "Residents now go about their day: sleeping at night, eating in the parlor, practicing in their estate's themed room. They greet you when you come home. The Estates page has a dropdown with all 16 estates.",
    "highlights": [
     "Residents sleep, eat, read and practice by the hour",
