@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.38.2",
+   "name": "The Red Heart",
+   "date": "2026-12-14",
+   "commit": "pending",
+   "summary": "Kingdom 7's vast central kingdom gets six regions: the Ghost Gum Woods, the Sandstone Gorge, the Boab Plain, Billabong Reach, the Spinifex Flats and Ember Rock. Each has its own trees, hunters, chests and music, plus three hidden boxes.",
+   "highlights": [
+    "Six named regions with their own trees (ghost gums, boabs, acacias)",
+    "Region hunters, six chests, three hidden boxes",
+    "Adaptations doubled throughout",
+    "No save changes"
+   ],
+   "screenshots": [
+    "ghost-gum-woods.jpg",
+    "sandstone-gorge.jpg",
+    "boab-plain.jpg",
+    "billabong-reach.jpg",
+    "spinifex-flats.jpg",
+    "ember-rock.jpg"
+   ]
+  },
+  {
    "version": "v0.38.1",
    "name": "The Bush Wilds",
    "date": "2026-12-14",
