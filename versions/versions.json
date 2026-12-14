@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.38.5",
+   "name": "The Exile Houses",
+   "date": "2026-12-14",
+   "commit": "pending",
+   "summary": "Three houses wait for Kingdom 7's story to fill them: the Tiger Lily Mansion in Kingdom 1, the Orange Colonial House in Kingdom 2 and a small Haven House at the Tidegate in Kingdom 5. They are prizes, not for sale, and who lives in them will follow the story.",
+   "highlights": [
+    "Tiger Lily Mansion, Orange Colonial House and the Tidegate Haven House",
+    "Deeds are prizes you can accept or refuse",
+    "Houses show who lives there, or that they are empty",
+    "No save changes"
+   ],
+   "screenshots": [
+    "tiger-lily-mansion.jpg",
+    "orange-colonial-house.jpg",
+    "haven-house.jpg",
+    "construction-houses.jpg",
+    "phone-tiger-lily.jpg"
+   ]
+  },
+  {
    "version": "v0.38.4",
    "name": "Alex's Lair",
    "date": "2026-12-14",

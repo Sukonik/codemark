@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.38.5 The Exile Houses** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.38.5/) · [guide](#the-exile-houses-v0385)) 2026-12-14. v0.38.5: the exile houses.
+
 **v0.38.4 Alex's Lair** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.38.4/) · [guide](#alex-s-lair-v0384)) 2026-12-14. v0.38.4: Alex's Lair dungeon.
 
 **v0.38.3 Hollowrock Canyon** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.38.3/) · [guide](#hollowrock-canyon-v0383)) 2026-12-14. v0.38.3: Hollowrock Canyon and the Rimrock Outpost.
@@ -480,7 +482,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.38.4) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.38.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.38.5** The Exile Houses | 2026-12-14 | The Exile Houses: three prize houses with story-driven occupancy | [Play](https://sukonik.github.io/codemark/versions/v0.38.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.5/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.38.4** Alex's Lair | 2026-12-14 | Alex's Lair: the expanded lair dungeon, entered by a door | [Play](https://sukonik.github.io/codemark/versions/v0.38.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.4/m/) | [source](https://github.com/Sukonik/codemark/commit/1489d6f) |
 | **v0.38.3** Hollowrock Canyon | 2026-12-14 | Hollowrock Canyon: a hunting canyon, an outpost inn, farmland and a large home | [Play](https://sukonik.github.io/codemark/versions/v0.38.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.3/m/) | [source](https://github.com/Sukonik/codemark/commit/02ed21b) |
 | **v0.38.2** The Red Heart | 2026-12-14 | The Red Heart: Kingdom 7's six central regions | [Play](https://sukonik.github.io/codemark/versions/v0.38.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.2/m/) | [source](https://github.com/Sukonik/codemark/commit/5edd5a3) |
@@ -1294,6 +1297,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## The Exile Houses (v0.38.5)
+
+The Exile Houses.
 
 ## Alex's Lair (v0.38.4)
 
@@ -2392,7 +2399,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.38.4). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.38.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
