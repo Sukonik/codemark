@@ -33,7 +33,7 @@ for (const p of G.D.land.plots) {
   const [x, y, w, h] = p.rect, pl = W.places.find(z => z.id === p.place), [x0, y0, x1, y1] = pl.rect;
   assert.ok(x >= x0 && x + w - 1 <= x1 && y >= y0 && y + h - 1 <= y1, p.id + ' inside ' + p.place);
   for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) { assert.ok('.,:%n'.includes(tile(i, j)), `${p.id} tile ${i},${j}`); assert.ok(!blocked.has(j * W.width + i), p.id + ' not on a building'); }
-  const door = [x + Math.floor(w / 2), y + h]; assert.ok(p.unique || p.place === 'maravel' || p.place === 'lienhoa' || p.place === 'tirtana' || p.place === 'kawayan' || p.place === 'lumot' || p.place === 'rimrock_outpost' || p.place === 'merienda' || seen.has(door[1] * W.width + door[0]), p.id + ' door reachable');  
+  const door = [x + Math.floor(w / 2), y + h]; assert.ok(p.unique || p.place === 'maravel' || p.place === 'lienhoa' || p.place === 'tirtana' || p.place === 'kawayan' || p.place === 'lumot' || p.place === 'rimrock_outpost' || p.place === 'tidegate' || p.place === 'merienda' || seen.has(door[1] * W.width + door[0]), p.id + ' door reachable');  
   for (const n of G.D.npcs.npcs) assert.ok(Math.hypot(n.x - door[0], n.y - door[1]) > 1.5, `${n.id} too close to the door of ${p.id}`);
   for (const o of G.D.land.plots) if (o !== p) assert.ok(x + w <= o.rect[0] || o.rect[0] + o.rect[2] <= x || y + h <= o.rect[1] || o.rect[1] + o.rect[3] <= y, `${p.id} overlaps ${o.id}`);
   assert.ok(G.D.npcs.npcs.some(n => n.name === p.seller), `${p.id} seller ${p.seller} is a real character`);

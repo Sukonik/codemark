@@ -1206,6 +1206,57 @@
    "seller": "Cormac Bellweather",
    "prebuilt": "canyon_homestead",
    "blurb": "A vacant large home the last hunting company left behind. The roof is sound, the table is huge and the view is the tallest rock for a hundred miles."
+  },
+  {
+   "id": "al_tiger_lily",
+   "name": "Tiger Lily Mansion",
+   "place": "kingsreach",
+   "rect": [
+    141,
+    245,
+    8,
+    5
+   ],
+   "size": "estate",
+   "price": 0,
+   "seller": "Naomi Frost",
+   "prebuilt": "tiger_lily_mansion",
+   "grant": "deedTigerLily",
+   "blurb": "A long mansion with an orange-gold roof, set among tiger lilies. Built for the lord of Oriomark's exile, whoever that turns out to be."
+  },
+  {
+   "id": "ly_orange_colonial",
+   "name": "Orange Colonial House",
+   "place": "lyceria",
+   "rect": [
+    96,
+    408,
+    7,
+    5
+   ],
+   "size": "estate",
+   "price": 0,
+   "seller": "Rasheed Sahrani",
+   "prebuilt": "orange_colonial",
+   "grant": "deedOrangeColonial",
+   "blurb": "A wide colonial house with a deep orange roof and a shaded veranda. Built for a quiet life after a loud one."
+  },
+  {
+   "id": "tg_haven_house",
+   "name": "The Tidegate Haven House",
+   "place": "tidegate",
+   "rect": [
+    615,
+    586,
+    6,
+    4
+   ],
+   "size": "small",
+   "price": 0,
+   "seller": "Wayan Suryadi",
+   "prebuilt": "haven_house",
+   "grant": "deedHavenHouse",
+   "blurb": "A small, plain house by the Tidegate. A gentler place to be sent, with a garden and a view of the water."
   }
  ],
  "blueprints": [
@@ -2509,6 +2560,77 @@
    "stages": [
     {
      "name": "Moved in",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ]
+  },
+  {
+   "id": "tiger_lily_mansion",
+   "name": "Tiger Lily Mansion",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#d8702c",
+   "places": [
+    "kingsreach"
+   ],
+   "look": "ochre",
+   "blurb": "A long mansion with an orange-gold roof, set among tiger lilies. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ],
+   "gives": {
+    "wine": 1
+   }
+  },
+  {
+   "id": "orange_colonial",
+   "name": "Orange Colonial House",
+   "sizes": [
+    "estate"
+   ],
+   "level": 1,
+   "roof": "#e08a30",
+   "places": [
+    "lyceria"
+   ],
+   "look": "ochre",
+   "blurb": "A wide colonial house with a deep orange roof and a shaded veranda. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Finished building",
+     "needs": {},
+     "xp": 0,
+     "minutes": 0
+    }
+   ],
+   "gives": {
+    "bread": 1
+   }
+  },
+  {
+   "id": "haven_house",
+   "name": "The Tidegate Haven House",
+   "sizes": [
+    "small"
+   ],
+   "level": 1,
+   "roof": "#8a7a5a",
+   "places": [
+    "tidegate"
+   ],
+   "blurb": "A small, plain house by the Tidegate. Rest and sleep here.",
+   "stages": [
+    {
+     "name": "Finished building",
      "needs": {},
      "xp": 0,
      "minutes": 0

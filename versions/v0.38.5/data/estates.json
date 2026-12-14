@@ -1,0 +1,247 @@
+{
+ "note": "Golden Society estates (v0.37.4). Data for the estate engine. Lore and numbers are DRAFT until Nate reviews them.",
+ "ledgerDays": 14,
+ "restHeal": 1.0,
+ "banners": [
+  {
+   "id": "gold",
+   "name": "Gold and Ivory",
+   "color": "#d8b04a"
+  },
+  {
+   "id": "emerald",
+   "name": "Emerald",
+   "color": "#0f6b52"
+  },
+  {
+   "id": "rose",
+   "name": "Rose",
+   "color": "#c9577a"
+  },
+  {
+   "id": "azure",
+   "name": "Azure",
+   "color": "#3a78c8"
+  },
+  {
+   "id": "silver",
+   "name": "Silver Moon",
+   "color": "#c4ccd8"
+  },
+  {
+   "id": "plum",
+   "name": "Plum",
+   "color": "#6b3a7a"
+  }
+ ],
+ "members": {
+  "gia_rosavelle": {
+   "estate": "Rosegold Manor",
+   "kingdom": 3,
+   "gold": [
+    40,
+    65
+   ],
+   "ware": "gs_gia",
+   "price": 180,
+   "wareName": "Rosegold Charm Bracelet",
+   "text": "A Mediterranean-inspired mansion with fountains, flowering gardens, a jewelry showroom, luxury bedroom and private dressing room.",
+   "banner": "gold"
+  },
+  "bella_kingsley": {
+   "estate": "Golden Crown Palace",
+   "kingdom": 6,
+   "gold": [
+    75,
+    110
+   ],
+   "ware": "gs_bella",
+   "price": 300,
+   "wareName": "Golden Crown Music Box",
+   "text": "A grand musical estate featuring a performance hall, recording chamber, musical academy, royal bedroom and guest accommodations.",
+   "banner": "emerald"
+  },
+  "jenna_larkwood": {
+   "estate": "Larkwood Estate",
+   "kingdom": 2,
+   "gold": [
+    25,
+    45
+   ],
+   "ware": "gs_jenna",
+   "price": 110,
+   "wareName": "Larkwood Playbill Set",
+   "text": "A comfortable woodland manor with a small theatre, library, fireplace, spacious bedroom and surrounding forest gardens.",
+   "banner": "rose"
+  },
+  "rena_hartwell": {
+   "estate": "Hartwell Grand Inn",
+   "kingdom": 2,
+   "gold": [
+    35,
+    55
+   ],
+   "ware": "gs_rena",
+   "price": 120,
+   "wareName": "Hartwell Grand Supper Hamper",
+   "text": "An upscale inn with a restaurant, comedy theatre, private owner suite and commercially rentable guest rooms.",
+   "banner": "azure"
+  },
+  "cora_kestrel": {
+   "estate": "Kestrel House",
+   "kingdom": 1,
+   "gold": [
+    25,
+    45
+   ],
+   "ware": "gs_cora",
+   "price": 100,
+   "wareName": "Kestrel Collector Pin",
+   "text": "A fashionable townhouse with a collectibles shop, rare-item display room, private bedroom and decorative rooftop terrace.",
+   "banner": "silver"
+  },
+  "mya_thalia_storm": {
+   "estate": "Stormhall Mansion",
+   "kingdom": 6,
+   "gold": [
+    50,
+    80
+   ],
+   "ware": "gs_mya",
+   "price": 170,
+   "wareName": "Stormhall Tour Pennant",
+   "text": "A luxurious entertainment residence featuring a dance hall, outdoor stage, rehearsal chamber, private suite and celebratory bonfires.",
+   "banner": "plum"
+  },
+  "vera_highgarden": {
+   "estate": "Moonflower Villa",
+   "kingdom": 2,
+   "gold": [
+    30,
+    50
+   ],
+   "ware": "gs_vera",
+   "price": 130,
+   "wareName": "Moonflower Silk Scarf",
+   "text": "An enchanted residence with a music chamber, moonlit garden, magical clothing boutique, cozy bedroom and outdoor relaxation area.",
+   "banner": "gold"
+  },
+  "stella_highgarden": {
+   "estate": "Starflower House",
+   "kingdom": 2,
+   "gold": [
+    20,
+    40
+   ],
+   "ware": "gs_stella",
+   "price": 90,
+   "wareName": "Starflower Hair Comb",
+   "text": "A charming luxury cottage with a beauty boutique, accessories workshop, private bedroom and flower-filled courtyard.",
+   "banner": "emerald"
+  },
+  "gina_castellan": {
+   "estate": "Ironheart Keep",
+   "kingdom": 4,
+   "gold": [
+    35,
+    60
+   ],
+   "ware": "gs_gina",
+   "price": 140,
+   "wareName": "Ironheart Training Wraps",
+   "text": "A fortified manor featuring a private combat arena, equipment forge, weapons showroom, sleeping quarters and defensive walls.",
+   "banner": "rose"
+  },
+  "priya_chandara": {
+   "estate": "Chandara Silk Palace",
+   "kingdom": 5,
+   "gold": [
+    50,
+    85
+   ],
+   "ware": "gs_priya",
+   "price": 240,
+   "wareName": "Chandara Silk Perfume",
+   "text": "An ornate palace with textile workshops, a perfume laboratory, botanical gardens, shaded courtyards and luxurious private chambers.",
+   "banner": "azure"
+  },
+  "kira_kingswell": {
+   "estate": "Kingswell Grand Estate",
+   "kingdom": 3,
+   "gold": [
+    80,
+    120
+   ],
+   "ware": "gs_kira",
+   "price": 380,
+   "wareName": "Kingswell Couture Handbag",
+   "text": "A magnificent mansion with luxury fashion headquarters, multiple bedroom suites, private pools, gardens and an exclusive clothing showroom.",
+   "banner": "silver"
+  },
+  "klea_kingswell": {
+   "estate": "Golden Strength Manor",
+   "kingdom": 3,
+   "gold": [
+    40,
+    65
+   ],
+   "ware": "gs_klea",
+   "price": 150,
+   "wareName": "Golden Strength Tonic Set",
+   "text": "An upscale wellness estate with training facilities, exercise equipment, private baths, garden paths and spacious sleeping quarters.",
+   "banner": "plum"
+  },
+  "kora_kingswell": {
+   "estate": "Emerald Sanctuary",
+   "kingdom": 3,
+   "gold": [
+    40,
+    70
+   ],
+   "ware": "gs_kora",
+   "price": 140,
+   "wareName": "Emerald Herbal Tea Tin",
+   "text": "A luxurious botanical retreat with private hot springs, herbal gardens, organic food production, an alchemy workshop and peaceful sleeping chambers.",
+   "banner": "gold"
+  },
+  "madi_bellrose": {
+   "estate": "Bellrose Villa",
+   "kingdom": 1,
+   "gold": [
+    25,
+    50
+   ],
+   "ware": "gs_madi",
+   "price": 110,
+   "wareName": "Bellrose Rouge Compact",
+   "text": "An artistic villa featuring a music studio, cosmetics boutique, rose garden, private bedroom and intimate performance space.",
+   "banner": "emerald"
+  },
+  "gala_goldshield": {
+   "estate": "Sunshield Citadel",
+   "kingdom": 4,
+   "gold": [
+    45,
+    75
+   ],
+   "ware": "gs_gala",
+   "price": 220,
+   "wareName": "Sunshield Saddle Blanket",
+   "text": "A fortified luxury estate with horse stables, an equestrian arena, fine armor workshops, ornamental gardens and private royal chambers.",
+   "banner": "rose"
+  },
+  "dara_lyravale": {
+   "estate": "Azure Rhythm Estate",
+   "kingdom": 6,
+   "gold": [
+    55,
+    85
+   ],
+   "ware": "gs_dara",
+   "price": 200,
+   "wareName": "Azure Rhythm Travel Silk",
+   "text": "A glamorous coastal residence with a musical pavilion, international fashion boutique, ocean-view bedrooms and outdoor entertainment facilities.",
+   "banner": "azure"
+  }
+ }
+}
