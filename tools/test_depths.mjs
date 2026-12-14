@@ -10,7 +10,7 @@ const D = G.D, S = G.S; let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; 
 const W = D.world;
 // the vault is carved after every other row, so nothing moved
 const v = W.dungeons.find(d => d.id === 'gem_vault'); ok(v && v.origin[1] > 640, 'the vault sits below Hammerdeep');
-ok(W.dungeons.length === 8 && G.dungeonDef('gem_vault') && G.bossOf('gem_vault').id === 'geode_colossus', 'boss and dungeon linked');
+ok(W.dungeons.length === 9 && G.dungeonDef('gem_vault') && G.bossOf('gem_vault').id === 'geode_colossus', 'boss and dungeon linked');
 const row = (x, y) => W.rows[y][x]; ok(row(...v.enter) === 'P' && row(...v.exit) === 'P', 'the vault floor is open');
 ok(['%', ':'].includes(row(v.entrance[0], v.entrance[1] + 1)) || row(v.entrance[0], v.entrance[1] + 1) === '%', 'the door has floor in front');
 const b = G.bossOf('gem_vault'); ok(b.mechanic === 'eye' && b.eye.exposedMult > 1 && b.since === 'v0.25.5' && b.art === 'geode_colossus', 'an eye boss with paper-cut art');

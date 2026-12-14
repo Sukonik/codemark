@@ -42,5 +42,5 @@ for (const n of [2, 3, 4]) S.flags['k7Lit' + n] = true; S.pos.y = (seals[3].rect
 assert.equal(G.resealRoad(1), 0, 'nothing ahead of you to seal'); assert.ok(S.flags.k7Lit4);
 S.flags.k7Lit3 = false; S.pos.y = 250 * 32; G.openRoadBypass(); assert.ok(S.flags.k7Lit3 && S.flags.k7Bypass); assert.equal(G.resealRoad(1), 0, 'no re-sealing after the bypass');
 // the old map did not move
-assert.equal(W.width, 920); assert.equal(W.rows.length, 782); assert.equal(G.D.world.gates.find(g => g.id === 'unlit_road_gate').flag, 'k7RoadOpen');
+assert.equal(W.width, 920); assert.equal(W.rows.length, 830); assert.equal(G.D.world.gates.find(g => g.id === 'unlit_road_gate').flag, 'k7RoadOpen');
 console.log('Oriomark tests passed (' + seen.size + ' walkable tiles).');

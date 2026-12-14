@@ -971,6 +971,9 @@ def carve_dungeon(i, spec, oy0=None):
          "valve": [ox + spec["valve"][0], oy + spec["valve"][1]] if spec.get("valve") else None,
          "pillarGlyphs": [[ox + a, oy + b] for a, b in spec.get("glyphs", [])],
          "chest": [ox + 26, oy + 2]}
+    if spec.get("walkIn"): d["walkIn"] = True                                  # v0.38.4: a dungeon with no boss fight yet (Alex's lair); the encounters come in a later slice
+    if spec.get("size"): d["size"] = spec["size"]                              # blocks wider or taller than 30 x 22 report their real size
+    if spec.get("marks"): d["marks"] = {k: [ox + a, oy + b] for k, (a, b) in spec["marks"].items()}
     return d
 def surface_door(ex, ey):                            # a cleared yard in front of the door and a path to the nearest road
     for y in range(ey - 1, ey + 3):
@@ -1832,6 +1835,16 @@ URULOK = {"id": "urulok_hoard", "name": "Urulok's Hoard", "entrance": [863, 317]
           "traps": [{"kind": "blade", "x": 16, "y": 14, "axis": "x", "range": 1, "ms": 1700, "dmg": 3}, {"kind": "blade", "x": 16, "y": 10, "axis": "x", "range": 1, "ms": 1400, "dmg": 3}],
           "torches": [(3, 15), (8, 15), (3, 19), (8, 19), (12, 17), (14, 12), (18, 12), (4, 4), (8, 4), (4, 26), (8, 26), (16, 26), (26, 26), (13, 3), (13, 20), (27, 3), (27, 20), (41, 3), (41, 20)]}
 dungeons.append(carve_dungeon(len(dungeons), URULOK, len(g) + 2))
+# v0.38.4 Alex's Lair (DRAFT): the expanded lair dungeon, entered by a rock-door in the lair courtyard like any dungeon. Over twice the floor of Urulok's Hoard, but the road to Alex is short and straight.
+_orect(814, -33, 816, -31, "%")                                               # the rock-door in the north wall of the lair courtyard (entrance is the middle of its top edge)
+ALEX_LAIR = {"id": "alex_lair", "name": "Alex's Lair", "entrance": [815, -33], "rows": 48, "walkIn": True, "size": [78, 44],
+             "arena": (12, 1, 62, 23),
+             "extra": [(2, 2, 9, 9), (5, 10, 6, 13), (2, 23, 9, 34), (5, 21, 6, 22), (36, 24, 38, 26), (12, 27, 62, 40), (10, 28, 11, 30), (63, 6, 65, 8), (66, 2, 76, 12), (63, 18, 65, 20), (66, 16, 76, 30), (63, 33, 65, 35), (66, 32, 76, 42)],
+             "pillars": [(20, 4), (20, 20), (30, 4), (30, 20), (44, 4), (44, 20), (54, 4), (54, 20), (37, 8), (37, 14), (24, 12), (50, 12), (24, 32), (36, 32), (48, 32), (60, 32)],
+             "glyphs": [(20, 4), (20, 20), (54, 4), (54, 20)],
+             "marks": {"alex": (37, 11), "jon": (71, 7)},
+             "torches": [(3, 15), (8, 15), (3, 19), (8, 19), (12, 17), (14, 12), (18, 12), (4, 4), (8, 4), (4, 30), (8, 30), (16, 4), (26, 4), (40, 4), (50, 4), (60, 4), (16, 22), (26, 22), (48, 22), (60, 22), (68, 4), (74, 4), (68, 18), (74, 28), (68, 34), (74, 40), (20, 29), (36, 29), (52, 29), (60, 39)]}
+dungeons.append(carve_dungeon(len(dungeons), ALEX_LAIR, len(g) + 2))
 H = len(g)
 
 world = {

@@ -2194,11 +2194,11 @@ export function questAvailable(q) {
 // ---------- v0.14.1: boss dungeons (data/bosses.json, geometry in world.json dungeons[]) ----------
 export const bossDefs = () => (D.bosses?.bosses || []).filter(b => bossLive(b, VERSION));
 export const bossDef = id => bossDefs().find(b => b.id === id);
-export const dungeonDefs = () => (D.world.dungeons || []).filter(d => bossDefs().some(b => b.dungeon === d.id));
+export const dungeonDefs = () => (D.world.dungeons || []).filter(d => d.walkIn || bossDefs().some(b => b.dungeon === d.id));   // v0.38.4: a walk-in dungeon (Alex's Lair) has no boss fight yet
 export const dungeonDef = id => dungeonDefs().find(d => d.id === id);
 export const bossOf = dungeonId => bossDefs().find(b => b.dungeon === dungeonId);
 export function dungeonAtTile(tx, ty) {          // which dungeon block a tile belongs to (the blocks are 30 wide and 22 tall)
-  for (const d of D.world.dungeons || []) { const [ox, oy] = d.origin; if (tx >= ox && tx < ox + 30 && ty >= oy && ty < oy + 22) return d.id; }
+  for (const d of D.world.dungeons || []) { const [ox, oy] = d.origin; if (tx >= ox && tx < ox + (d.size?.[0] || 30) && ty >= oy && ty < oy + (d.size?.[1] || 22)) return d.id; }
   return null;
 }
 export const inDungeon = () => !!S && !!dungeonAtTile(Math.floor(S.pos.x / 32), Math.floor(S.pos.y / 32));
