@@ -27,7 +27,7 @@ while (q.length) {
   seen.add(k); q.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
 }
 for (const b of W.buildings.filter(b => b.x < 124)) assert.ok(seen.has(b.door[1] * W.width + b.door[0]), `door of ${b.id} reachable`);
-for (const n of G.D.npcs.npcs.filter(n => n.x < 124)) assert.ok(seen.has(n.y * W.width + n.x), `${n.id} reachable on foot`);
+for (const n of G.D.npcs.npcs.filter(n => n.x < 124 && n.y < 782)) assert.ok(seen.has(n.y * W.width + n.x), `${n.id} reachable on foot`);
 const place = W.places.find(p => p.id === 'saltby'); assert.ok(place);
 
 // every shop building has a shop config

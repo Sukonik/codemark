@@ -112,3 +112,8 @@ A semi-wild hunting canyon north-west of the lair, between Wattle Hollow's stree
 - Deeds: `awardDeed('deedTigerLily' | 'deedOrangeColonial' | 'deedHavenHouse')` grants the finished house; `refuseDeed(flag)` lets the player say no (nothing granted, stays refused). The encounter slice calls these.
 - Occupancy: `data/properties.json` lists who lives where and the story flags that fill each house (`alexBanished`, `jonBanished`, `alexSentenced`, `jonSentenced`). `houseOccupants` and `houseNote` read it; the Construction page shows "Empty for now" or "Occupied: name".
 - Alex and Jon's resident NPCs (`alex_exile`, `jon_exile`) are added with the encounters slice, with their art. Next: the Alex and Jon encounters.
+
+## 14. Encounter roadmap and v0.38.6 The Meeting (DRAFT)
+Encounter slices: **v0.38.6 The Meeting** (built), **v0.38.7 The Duels** (Jon vs you and Alex, or Alex vs you and Jon), **v0.38.8 The Aftermath** (follower or banish, prizes, deeds, the exile residents), **v0.38.9 The Sovereign Path** (Peace Resolution I and II, the Duel), **v0.38.10 After the Lair** (conditional town and guard dialogue).
+- Built now: stepping into the arena (or talking to Alex) starts the meeting. Alex's offer: Join him, or No. After No, Jon steps out of the shadows and offers help: Fight beside Jon, or Decline both. Stage is saved in `S.k7story.stage` (`join`, `help`, `sovereign`); Alex and Jon then say what they are waiting for.
+- Data: `data/k7story.json`. NPCs `alex_oriomark` and `jon_lair` (Jon is hidden until the meeting; `needsFlag` and the new `hideFlag` handle visibility). Script and art recipe: `tools/build_alex_jon.py`. Logic: `js/k7story.js`. Test: `tools/test_k7_meeting.mjs`.

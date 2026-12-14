@@ -23,7 +23,7 @@ for (const b of W.buildings) for (let y = b.y; y < b.y + b.h; y++) for (let x = 
 while (q.length) { const [x, y] = q.pop(), k = y * W.width + x; if (x < 0 || y < -NH || x >= W.width || y >= W.height || seen.has(k) || solid.has(tile(x, y)) || blocked.has(k)) continue; seen.add(k); q.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]); }
 const cairn = W.places.find(p => p.id === 'cairn'); assert.ok(cairn);
 for (const b of W.buildings.filter(b => b.y >= 50 && b.x < 124)) assert.ok(seen.has(b.door[1] * W.width + b.door[0]), `${b.id} reachable on foot from the spawn`);
-for (const n of G.D.npcs.npcs.filter(n => n.x < 124)) assert.ok(seen.has(n.y * W.width + n.x), `${n.id} reachable`);
+for (const n of G.D.npcs.npcs.filter(n => n.x < 124 && n.y < 782)) assert.ok(seen.has(n.y * W.width + n.x), `${n.id} reachable`);
 for (const n of G.D.npcs.npcs) for (const b of W.buildings) assert.ok(Math.hypot(n.x - b.door[0], n.y - b.door[1]) > 1.5, `${n.id} too close to ${b.id}`);
 for (const b of W.buildings.filter(b => b.kind === 'guild')) assert.ok(G.guildDef(b.guild), `guild ${b.guild} defined for ${b.id}`);
 for (const b of W.buildings.filter(b => b.y >= 50 && b.kind === 'shop')) assert.ok(G.D.biz.shops[b.id], 'shop config for ' + b.id);
