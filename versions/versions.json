@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.38.30",
+   "name": "The Jade Sea",
+   "date": "2026-12-14",
+   "commit": "pending",
+   "summary": "Kingdom 8 begins. Behind the Eighth Signal Gate a huge sea opens: three named waters and four small isles to explore by boat, each with a chest.",
+   "highlights": [
+    "A big new sea behind the Eighth Signal Gate",
+    "Three named waters: the Gate Waters, the Jade Reef, the Third Sea",
+    "Four isles: Crescent Reef, Jade Horseshoe, Pearl Haven, Emerald Cay",
+    "A chest on every isle",
+    "The rest of Kingdom 8 is planned in kingdom-8-jade.md"
+   ],
+   "screenshots": [
+    "gate-waters.jpg",
+    "crescent-reef.jpg",
+    "pearl-haven.jpg",
+    "emerald-cay.jpg",
+    "phone-crescent-reef.jpg"
+   ]
+  },
+  {
    "version": "v0.38.29",
    "name": "Golden MarkBook",
    "date": "2026-12-14",
