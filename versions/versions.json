@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.39.3.1",
+   "name": "Transporter places",
+   "date": "2026-12-15",
+   "commit": "pending",
+   "summary": "It is just the Transporter now. Estates, owned properties and any bed you have slept in are stops on a new Your places tab, and it works from a boat.",
+   "highlights": [
+    "Renamed to the Transporter",
+    "Your places tab: properties you own and beds you have slept in",
+    "Works from a boat",
+    "Inns stay the main list"
+   ],
+   "screenshots": [
+    "inns-tab.jpg",
+    "your-places.jpg",
+    "arrived.jpg",
+    "phone-your-places.jpg"
+   ]
+  },
+  {
    "version": "v0.39.3",
    "name": "Inn Transporter",
    "date": "2026-12-15",
