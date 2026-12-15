@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.39.3.3",
+   "name": "Travel watches",
+   "date": "2026-12-15",
+   "commit": "pending",
+   "summary": "Two very rare drops widen the Transporter: the Digital Bio-Based Watch adds a Markets tab, and the 8 Digit Calculator Resin Watch lets you favorite one spot on the ground and travel back to it.",
+   "highlights": [
+    "Digital Bio-Based Watch: travel to markets you have visited",
+    "8 Digit Calculator Resin Watch: one favorite spot",
+    "Very rare wild drops, with a safety net",
+    "Tabs appear when you find the watches"
+   ],
+   "screenshots": [
+    "bag-watches.jpg",
+    "markets.jpg",
+    "favorite-empty.jpg",
+    "favorite-set.jpg",
+    "phone-markets.jpg"
+   ]
+  },
+  {
    "version": "v0.39.3.2",
    "name": "USB-C Traveler Thumb Drive",
    "date": "2026-12-15",
