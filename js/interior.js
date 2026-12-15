@@ -124,6 +124,7 @@ function drawWeaponAt(scene, c, wid, cx, cy) {                                  
 function drawPlaque(c, key, cx, cy, S) {
   R(c, 'rgba(0,0,0,.25)', cx - 12, cy - 9, 25, 22); R(c, '#c8a04a', cx - 12, cy - 11, 24, 22); R(c, '#2a1c10', cx - 10, cy - 9, 20, 18); const [k, id] = key.split(':');
   if (k === 'f') { const n = G.npcInfo(id), col = n?.cloak || S.acc; R(c, col, cx - 8, cy - 7, 16, 14); O(c, n?.skin || '#e8c8a0', cx, cy - 2, 4.6, 4.6); c.fillStyle = col; c.beginPath(); c.arc(cx, cy + 9, 7, Math.PI, 0); c.fill(); c.fillStyle = '#fff'; c.font = 'bold 8px sans-serif'; c.textAlign = 'center'; c.fillText((n?.name || '?')[0], cx, cy - 0.4); }
+  else if (k === 'b') { R(c, '#5a3a22', cx - 6, cy + 6, 12, 3); R(c, '#d8a83a', cx - 1.4, cy + 1, 2.8, 6); c.fillStyle = '#e8c870'; c.beginPath(); c.moveTo(cx - 7, cy - 7); c.lineTo(cx + 7, cy - 7); c.quadraticCurveTo(cx + 7, cy + 2, cx, cy + 2); c.quadraticCurveTo(cx - 7, cy + 2, cx - 7, cy - 7); c.fill(); L(c, '#e8c870', 1.6, [[cx - 7, cy - 5], [cx - 10, cy - 2], [cx - 6, cy]]); L(c, '#e8c870', 1.6, [[cx + 7, cy - 5], [cx + 10, cy - 2], [cx + 6, cy]]); O(c, '#fff0b8', cx - 2, cy - 4, 1.6, 2.4); }
   else if (k === 'k') { O(c, '#e8c870', cx, cy, 5, 5); O(c, '#fff0b8', cx - 1.4, cy - 1.4, 1.8, 1.8); L(c, '#b88a2a', 1, [[cx - 5, cy + 6], [cx + 5, cy + 6]]); }
   else if (k === 'c') { O(c, '#e8c870', cx, cy, 6.4, 6.4); O(c, '#b88a2a', cx, cy, 4.2, 4.2); c.fillStyle = '#f6e090'; c.beginPath(); for (let i = 0; i < 5; i++) { const a = -1.57 + i * 1.2566; c.lineTo(cx + Math.cos(a) * 3.4, cy + Math.sin(a) * 3.4); c.lineTo(cx + Math.cos(a + 0.628) * 1.4, cy + Math.sin(a + 0.628) * 1.4); } c.fill(); }
   else { c.fillStyle = G.S.crest?.c1 || S.acc; c.beginPath(); c.moveTo(cx - 6, cy - 6); c.lineTo(cx + 6, cy - 6); c.lineTo(cx + 6, cy + 2); c.lineTo(cx, cy + 8); c.lineTo(cx - 6, cy + 2); c.fill(); R(c, G.S.crest?.c2 || S.trim, cx - 1.4, cy - 5, 2.8, 11); }
@@ -164,7 +165,7 @@ export function enterHome(sc, h) {
 }
 function playEvent(h) {                                                    // v0.38.26: whatever has been waiting for you here
   const p = G.pendingEvent(); if (!p || p.h.id !== h.id || !G.homeAt(Math.floor(G.S.pos.x / T), Math.floor(G.S.pos.y / T))) return;
-  const who = p.who ? G.npcInfo(p.who)?.name.split(' ')[0] : 'Someone', say = l => l.replace(/\{r\}/g, who), ask0 = p.e.ask;
+  const who = p.who ? G.npcInfo(p.who)?.name.split(' ')[0] : 'Someone', say = l => l.replace(/\{r\}/g, who).replace(/\{boss\}/g, G.bossDef?.(p.boss)?.name || 'the great beast'), ask0 = p.e.ask;
   if (ask0) { if (!(G.S.inv[ask0.item] >= ask0.n)) return; return ask(p.e.name, say(ask0.text), () => { G.take(ask0.item, ask0.n); dialog([[p.e.name, say(ask0.yes)]], () => { const r = G.eventFinish(true); toast(r.msg || p.e.name, 'good big'); refreshHud(); }); }, () => dialog([[p.e.name, say(ask0.no)]], () => { G.eventFinish(false); }), 'Yes, happily', 'Not now'); }
   dialog(p.e.lines.map(l => [p.e.name, say(l)]), () => { const r = G.eventFinish(true); toast(`${p.e.name}${r.msg ? ': ' + r.msg : ''}`, 'gold big'); refreshHud(); });
 }

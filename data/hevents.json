@@ -199,6 +199,36 @@
     "aff": 6,
     "gold": 30
    }
+  },
+  {
+   "id": "victory",
+   "name": "A victory celebration",
+   "w": 0,
+   "need": {
+    "residents": 1
+   },
+   "lines": [
+    "The whole house is waiting in the hall. {r} raises a cup. 'To the one who brought down {boss}!'",
+    "Somebody has strung bunting across the stairs. Somebody else has baked, rather a lot. You are the guest of honour and you did not even have to dress up."
+   ],
+   "reward": {
+    "heal": 1.0,
+    "aff": 3,
+    "xp": [
+     "stewardship",
+     30
+    ],
+    "item": [
+     [
+      "honey",
+      2
+     ],
+     [
+      "cider",
+      2
+     ]
+    ]
+   }
   }
  ]
 }

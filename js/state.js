@@ -66,7 +66,7 @@ function defaults() {
     biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null, used: 0 } },
     k7story: { stage: 'start', heard: {} },   // v0.38.6: the meeting in Alex's Lair ('start', 'refused', 'join', 'help', 'sovereign')
     rings: { daily: 0, weekly: 0, weeklyA: 0, envoy: null, standing: {}, elemental: { on: false, kind: 'fire' } },   // v0.38.21: signature rings (data/ringperks.json)
-    household: { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {}, bond: {}, job: {}, culture: {}, event: { last: 0, pending: null } },   // v0.38.16 residents; v0.38.22 activity, furniture, weapon mounts, memory plaques   // v0.38.16 Living Estates: which followers live inside ('in') or outside ('out') the homes they wait at
+    household: { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {}, bond: {}, job: {}, culture: {}, event: { last: 0, pending: null, seen: null } },   // v0.38.16 residents; v0.38.22 activity, furniture, weapon mounts, memory plaques   // v0.38.16 Living Estates: which followers live inside ('in') or outside ('out') the homes they wait at
     estates: { owned: {}, inherit: {}, warmed: {} },   // v0.37.4: Golden Society estates, {since, lifetime, customers, ledger[], today, banner, visits}
     books: { days: [] },   // v0.20.1: daily profit books, last 14 days
     quests: {},
@@ -2327,6 +2327,10 @@ export function eventWho(h, ev) {                              // the resident w
 }
 function eventDawn() {
   const E = HH().event, day = S.time.day; if (E.pending && day - E.pending.day > HEV().expireDays) E.pending = null;
+  const cleared = Object.keys(S.dungeons?.cleared || {}).filter(k => S.dungeons.cleared[k]); if (!E.seen) E.seen = cleared.slice();   // old saves start from what they already beat
+  const won = cleared.find(k => !E.seen.includes(k)); if (won) {                  // a boss fell since last time: the household celebrates (it jumps the queue)
+    E.seen.push(won); const h = interiors().find(x => homeOwned(x) && residentsOf(x).length), ev = HEV().events.find(e => e.id === 'victory');
+    if (h && ev && E.pending?.ev !== 'victory') { const r = residentsOf(h)[0]; E.pending = { home: h.id, ev: 'victory', who: r.id, day, boss: won }; logEvent(`Something is happening at ${h.name}: ${ev.name}`); emit('followers'); return; } }
   if (E.pending || day - E.last < HEV().everyDays || Math.random() > HEV().chance) return;
   const opts = []; for (const h of interiors()) if (homeOwned(h) && residentsOf(h).length) for (const ev of HEV().events) { const who = eventWho(h, ev); if (who !== null) for (let i = 0; i < ev.w; i++) opts.push({ home: h.id, ev: ev.id, who }); }
   if (!opts.length) return; const o = opts[Math.floor(Math.random() * opts.length)]; E.pending = { ...o, day };
@@ -2382,6 +2386,7 @@ export function mountSet(h, i, weaponId) {                     // a weapon on a 
 export function memoryOptions() {                              // what can hang on the memory wall: followers you know, crests you earned, and your own crest
   const out = [], seen = new Set(); for (const id of [...S.followers.party, ...Object.keys(S.followers.waiting), ...Object.keys(S.markbook.met)]) { if (seen.has(id) || !followerDef(id) || !npcInfo(id)) continue; seen.add(id); out.push({ key: 'f:' + id, name: npcInfo(id).name, kind: 'portrait' }); }
   for (const id of S.crestBox.awards || []) out.push({ key: 'c:' + id, name: crestAward(id)?.name || id, kind: 'crest' });
+  for (const id of Object.keys(S.dungeons?.cleared || {})) if (S.dungeons.cleared[id]) { const b = bossDef(id); if (b) out.push({ key: 'b:' + id, name: `Trophy: ${b.name}`, kind: 'trophy' }); }
   for (const k of keepsakesOwned()) out.push({ key: 'k:' + k.id, name: k.name, kind: 'keepsake' });
   out.push({ key: 'h:house', name: `House ${S.house}`, kind: 'house' }); return out;
 }

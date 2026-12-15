@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as G from '../js/state.js';
 const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
-G.setData(Object.fromEntries(['world', 'skills', 'items', 'crops', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea', 'golden_society', 'estates', 'interiors', 'properties', 'furniture', 'bonds', 'occupations', 'culture', 'hevents'].map(f => [f === 'businesses' ? 'biz' : f === 'golden_society' ? 'golden' : f, rd(f)])));
+G.setData(Object.fromEntries(['world', 'skills', 'items', 'crops', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea', 'golden_society', 'estates', 'interiors', 'properties', 'furniture', 'bonds', 'occupations', 'culture', 'hevents', 'bosses'].map(f => [f === 'businesses' ? 'biz' : f === 'golden_society' ? 'golden' : f, rd(f)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 G.setState(G.newState('T', 'H', crest)); const S = G.S, D = G.D;
-assert.deepEqual(S.household, { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {}, bond: {}, job: {}, culture: {}, event: { last: 0, pending: null } });
+assert.deepEqual(S.household, { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {}, bond: {}, job: {}, culture: {}, event: { last: 0, pending: null, seen: null } });
 const old = JSON.parse(JSON.stringify(S)); delete old.household; assert.deepEqual(G.migrate(old).household.where, {}, 'old saves get the field');
 const h = G.homeFor('gia_rosavelle'); assert.ok(h); assert.equal(G.homeCap(h).in, 10); assert.equal(G.homeDest(h), 'estate:gia_rosavelle');
 assert.ok(!G.householdAssign('gia_rosavelle', h, 'in').ok, 'a home you do not own');
@@ -65,4 +65,8 @@ for (const o of G.BONDS().activities) for (const k of Object.values(o.say)) for 
   const p = G.pendingEvent(); assert.ok(p && p.h.id === h.id, 'an event is waiting at the home that has residents'); const gold0 = S.gold, hp0 = S.hp; const r = G.eventFinish(true); assert.ok(r && !G.pendingEvent() && S.household.event.last === S.time.day);
   S.time.day += 1; Math.random = () => 0.1; S.time.min = 5 * 60 + 50; G.advance(20); Math.random = orig; assert.ok(!G.pendingEvent(), 'not again for a few days'); S.time.day += 3; Math.random = () => 0.1; S.time.min = 5 * 60 + 50; G.advance(20); Math.random = orig; assert.ok(G.pendingEvent(), 'a new one after three days');
   S.household.event.pending.day -= 10; S.time.day += 0; G.eventFinish(false); assert.ok(!G.pendingEvent()); }
+// v0.38.27 trophies and the victory celebration
+{ const h = G.homeFor('gia_rosavelle'); S.household.event = { last: 0, pending: null, seen: null }; S.time.day = 60; S.time.min = 5 * 60 + 50; G.advance(20); assert.ok(Array.isArray(S.household.event.seen), 'old saves start from what they already beat');
+  S.dungeons.cleared.salt_knight = true; S.time.day += 1; S.time.min = 5 * 60 + 50; G.advance(20); const p = G.pendingEvent(); assert.ok(p && p.e.id === 'victory' && p.boss === 'salt_knight', 'a boss victory is celebrated');
+  assert.ok(G.memoryOptions().some(o => o.key === 'b:salt_knight'), 'the boss trophy can hang on the wall'); assert.ok(G.memorySet(h, 4, 'b:salt_knight').ok); G.eventFinish(true); }
 console.log('Household tests passed.');
