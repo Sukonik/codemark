@@ -7,6 +7,7 @@ R = pathlib.Path(__file__).resolve().parent.parent
 def load(p): return json.loads((R / p).read_text())
 def save(p, o, ind=1): (R / p).write_text(json.dumps(o, indent=ind, ensure_ascii=False) + "\n")
 W, EJ, LJ, NJ = load("data/world.json"), load("data/estates.json"), load("data/land.json"), load("data/npcs.json")
+CUL = load("data/culture.json")["activities"]
 BASE_H = 830
 rows = [list(r) for r in W["rows"][:BASE_H]]; WIDTH = W["width"]
 BW, BH = 26, 17
@@ -72,6 +73,10 @@ for i, (hid, member, plot) in enumerate(HOMES):
                 for xx in range(f["x"], f["x"] + f["w"]):
                     if 0 < xx < 25 and 0 < yy < 16: rows[oy + yy][ox + xx] = "H"
     feats = [dict(kind=k, x=x, y=y, label=l, lines=ex) for k, x, y, l, ex in CFEAT + ufeat] + [dict(kind="door", x=12.5, y=15.4, label="Leave", lines=None)]
+    if key in CUL:                                                    # v0.38.25: the home's own activity, on an open tile of the themed room
+        sol = {(xx, yy) for f in furn if f["solid"] for yy in range(f["y"], f["y"] + f["h"]) for xx in range(f["x"], f["x"] + f["w"])}
+        cand = [(x, y) for y in range(5, 8) for x in range(18, 25) if (x, y) not in sol and rows[oy + y][ox + x] == "P" and all(abs(f["x"] - (x + 0.5)) >= 1.5 or abs(f["y"] - (y + 0.5)) >= 1.5 for f in feats)]
+        cx, cy = cand[len(cand) // 2]; feats.append(dict(kind="culture", x=cx, y=cy, label=CUL[key]["label"], lines=None))
     # v0.38.22: decor slots on open floor (cosmetic, never blocking), six weapon mounts on the parlor and themed-room walls, six memory plaques on the hall wall
     solid = {(xx, yy) for f in furn if f["solid"] for yy in range(f["y"], f["y"] + f["h"]) for xx in range(f["x"], f["x"] + f["w"])}
     near_feat = lambda x, y: any(abs(f["x"] - (x + 0.5)) < 1.6 and abs(f["y"] - (y + 0.5)) < 1.6 for f in feats)

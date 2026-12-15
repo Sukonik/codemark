@@ -66,7 +66,7 @@ function defaults() {
     biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null, used: 0 } },
     k7story: { stage: 'start', heard: {} },   // v0.38.6: the meeting in Alex's Lair ('start', 'refused', 'join', 'help', 'sovereign')
     rings: { daily: 0, weekly: 0, weeklyA: 0, envoy: null, standing: {}, elemental: { on: false, kind: 'fire' } },   // v0.38.21: signature rings (data/ringperks.json)
-    household: { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {}, bond: {}, job: {} },   // v0.38.16 residents; v0.38.22 activity, furniture, weapon mounts, memory plaques   // v0.38.16 Living Estates: which followers live inside ('in') or outside ('out') the homes they wait at
+    household: { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {}, bond: {}, job: {}, culture: {} },   // v0.38.16 residents; v0.38.22 activity, furniture, weapon mounts, memory plaques   // v0.38.16 Living Estates: which followers live inside ('in') or outside ('out') the homes they wait at
     estates: { owned: {}, inherit: {}, warmed: {} },   // v0.37.4: Golden Society estates, {since, lifetime, customers, ledger[], today, banner, visits}
     books: { days: [] },   // v0.20.1: daily profit books, last 14 days
     quests: {},
@@ -2317,6 +2317,17 @@ function occDawn() {
       else if (j.id === 'stable' && S.mounts.horse) { const hs = S.mounts.horse; hs.fed = { day: S.time.day, n: horseCfg().feedPerDay || 3 }; hs.bond = Math.min(100, hs.bond + j.bond); rep.push(`${first} fed ${hs.name}`); } } }
   if (rep.length) logEvent('Household report: ' + rep.join(', ')); emit('followers');
 }
+// ---------- Cultural estate activities (v0.38.25): each home's own thing to do in its themed room, once a day ----------
+export const CULT = () => D.culture?.activities || {};
+export const cultureDef = h => CULT()[h.estate || h.plot] || null;
+export function cultureWhy(h) { const a = cultureDef(h); if (!a) return 'Nothing to do here.'; if (!homeOwned(h)) return 'Not yet yours.'; if (HH().culture[h.id] === S.time.day) return 'You have done that today.'; return ''; }
+export function cultureDo(h) {
+  const why = cultureWhy(h); if (why) return { ok: false, msg: why }; const a = cultureDef(h); HH().culture[h.id] = S.time.day;
+  addXp(a.skill, a.xp); if (a.heal) S.hp = Math.min(S.maxHp, S.hp + Math.round(S.maxHp * a.heal));
+  const K = a.keepsake, first = !(S.inv[K.id] > 0); if (first) give(K.id, 1);
+  logEvent(`${a.label} at ${h.name}`); emit('inv'); autosave(); return { ok: true, a, first, msg: `${a.label}: +${a.xp} ${a.skill} experience${first ? `, and a keepsake: ${K.name}` : ''}` };
+}
+export const keepsakesOwned = () => Object.values(CULT()).map(a => a.keepsake).filter(k => S.inv[k.id] > 0);
 // ---------- Furniture, weapon displays and the Hall of Memories (v0.38.22) ----------
 export const FURN = () => D.furniture || { items: [], comfort: {}, refund: 0.5 };
 export const furnItem = id => FURN().items.find(i => i.id === id) || null;
@@ -2345,6 +2356,7 @@ export function mountSet(h, i, weaponId) {                     // a weapon on a 
 export function memoryOptions() {                              // what can hang on the memory wall: followers you know, crests you earned, and your own crest
   const out = [], seen = new Set(); for (const id of [...S.followers.party, ...Object.keys(S.followers.waiting), ...Object.keys(S.markbook.met)]) { if (seen.has(id) || !followerDef(id) || !npcInfo(id)) continue; seen.add(id); out.push({ key: 'f:' + id, name: npcInfo(id).name, kind: 'portrait' }); }
   for (const id of S.crestBox.awards || []) out.push({ key: 'c:' + id, name: crestAward(id)?.name || id, kind: 'crest' });
+  for (const k of keepsakesOwned()) out.push({ key: 'k:' + k.id, name: k.name, kind: 'keepsake' });
   out.push({ key: 'h:house', name: `House ${S.house}`, kind: 'house' }); return out;
 }
 export function memorySet(h, i, key) {

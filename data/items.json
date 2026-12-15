@@ -2891,6 +2891,206 @@
    "icon": "pile",
    "cat": "quest",
    "blurb": "Mya's keepsake. Bring it to her. DRAFT."
+  },
+  {
+   "id": "ks_cora_kestrel",
+   "name": "Brass hedgehog key",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A key that winds something small and loyal. DRAFT."
+  },
+  {
+   "id": "ks_madi_bellrose",
+   "name": "Rose-pressed verse",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A single verse, pressed between two petals. DRAFT."
+  },
+  {
+   "id": "ks_jenna_larkwood",
+   "name": "Squirrel's ticket stub",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "An acorn cap with a tiny ticket punched in it. DRAFT."
+  },
+  {
+   "id": "ks_rena_hartwell",
+   "name": "Rena's soup ladle charm",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A silver ladle no longer than your thumb. DRAFT."
+  },
+  {
+   "id": "ks_vera_highgarden",
+   "name": "Spool of moonthread",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A tiny spool that hums if you look away. DRAFT."
+  },
+  {
+   "id": "ks_stella_highgarden",
+   "name": "Bent starflower pin",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A tiny silver pin, bent just enough to be loved. DRAFT."
+  },
+  {
+   "id": "ks_gia_rosavelle",
+   "name": "Emerald sliver",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A sliver of green glass-bright stone, polished and almost weightless. DRAFT."
+  },
+  {
+   "id": "ks_kira_kingswell",
+   "name": "Page from the button ledger",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A single ledger page: 'Profit, one button.' DRAFT."
+  },
+  {
+   "id": "ks_klea_kingswell",
+   "name": "Gong mallet charm",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A small felt-wrapped bead on a cord. DRAFT."
+  },
+  {
+   "id": "ks_kora_kingswell",
+   "name": "Thyme sachet",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A cotton pouch that smells like a warm kitchen. DRAFT."
+  },
+  {
+   "id": "ks_gina_castellan",
+   "name": "Dented gauntlet",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A child-sized gauntlet with the palm worn smooth. DRAFT."
+  },
+  {
+   "id": "ks_gala_goldshield",
+   "name": "Horseshoe dent token",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A small horseshoe-shaped dent pressed in gold. DRAFT."
+  },
+  {
+   "id": "ks_priya_chandara",
+   "name": "Silk swatch",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A palm-sized square, sunrise-orange fading to midnight blue. DRAFT."
+  },
+  {
+   "id": "ks_bella_kingsley",
+   "name": "Silver microphone pin",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A pin shaped like a tiny microphone. DRAFT."
+  },
+  {
+   "id": "ks_mya_thalia_storm",
+   "name": "Chip of storm drum",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A fragment of drumskin with lightning painted in three colours. DRAFT."
+  },
+  {
+   "id": "ks_dara_lyravale",
+   "name": "Scrap of the chart of three seas",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A torn corner with a tiny ship drawn in it. DRAFT."
+  },
+  {
+   "id": "ks_inh_kingsreach",
+   "name": "Pressed letter",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A letter folded small, the ribbon still blue. DRAFT."
+  },
+  {
+   "id": "ks_inh_voltgard",
+   "name": "Lemon-tree seed",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A single seed, warm from the sun. DRAFT."
+  },
+  {
+   "id": "ks_inh_yuhold",
+   "name": "Tower bead",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A numbered glass bead, number seven. DRAFT."
+  },
+  {
+   "id": "ks_inh_tirtana",
+   "name": "Tiny bronze bell",
+   "value": 0,
+   "color": "#e8c870",
+   "quest": true,
+   "icon": "gem",
+   "cat": "keepsake",
+   "blurb": "A bronze bell the size of a thimble. DRAFT."
   }
  ],
  "fishing": {
