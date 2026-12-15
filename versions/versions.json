@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.39.2",
+   "name": "Kingdom of Jade",
+   "date": "2026-12-15",
+   "commit": "pending",
+   "summary": "Kingdom 8 mainland: tea highlands, rice paddies, karst towers, a bamboo forest and four more manors to buy, each with a retiring owner and field hands who stay.",
+   "highlights": [
+    "The Kingdom of Jade countryside with a landing, roads, rivers and bridges",
+    "Tea terraces, paddies, karst towers and a bamboo hunting forest",
+    "Four manors from 5400 to 8000 gold",
+    "Owners retire and every field hand stays on",
+    "Four more estate sites reserved for wineries, a ranch and an apiary"
+   ],
+   "screenshots": [
+    "landing.jpg",
+    "jadeleaf-manor.jpg",
+    "karst-and-river.jpg",
+    "owner-sale.jpg",
+    "phone-jadeleaf-manor.jpg"
+   ]
+  },
+  {
    "version": "v0.39.1.2",
    "name": "Companion homes",
    "date": "2026-12-15",
