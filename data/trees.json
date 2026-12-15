@@ -840,6 +840,27 @@
      "chance": 0.12
     }
    ]
+  },
+  {
+   "id": "bamboo_grove",
+   "name": "Bamboo grove",
+   "zone": "warm",
+   "shape": "bamboo",
+   "trunk": "#6a9a4a",
+   "leaf": "#7ab85a",
+   "leaf2": "#a8d878",
+   "fruit": null,
+   "item": "logs",
+   "label": "Cut",
+   "xp": 13,
+   "respawn": 40,
+   "chance": 0.6,
+   "drops": [
+    {
+     "item": "bamboo",
+     "chance": 0.45
+    }
+   ]
   }
  ],
  "items": [

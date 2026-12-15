@@ -14,7 +14,7 @@ let S = fresh(); const D = G.D, shapes = new Set(iconShapes());
 
 // ---- data ----
 const want = ['bakery', 'pastry', 'cider_mill', 'winery', 'cheese_shop', 'produce_market', 'meats_market', 'seafood_market', 'general_store', 'silver_shop'];
-assert.deepEqual(G.ventureDefs().map(v => v.id), want);
+assert.deepEqual(G.ventureDefs().filter(v => !v.fieldHands).map(v => v.id), want);
 for (const v of G.ventureDefs()) {
   assert.ok(D.biz.shops[v.deed.shop], 'deed shop exists: ' + v.id);
   for (const k of Object.keys(v.needs)) assert.ok(G.item(k), `${v.id} needs ${k}`);

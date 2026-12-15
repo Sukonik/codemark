@@ -1445,7 +1445,7 @@ export function takeGuildWeapon(id) {
 // ---------- inns, baths, dorms and cots (Rest & Land Update) ----------
 // Rooms are data: a shop config can carry rooms[] with kind rest, night or bath.
 export const roomsOf = shopId => D.biz.shops[shopId]?.rooms || [];
-export function roomFee(room) { return room.free || (room.freeFor && S.guilds[room.freeFor]) ? 0 : room.fee; }
+export function roomFee(room) { return room.free || (room.freeFor && S.guilds[room.freeFor]) || (room.freeWith && S.ventures?.[room.freeWith]) ? 0 : room.fee; }   // v0.39.1: a manor's own owner sleeps free
 export const isTrollTime = () => { const h = S.time.min / 60; return h >= 18 || h < 6; };
 export const isEvening = () => { const h = S.time.min / 60; return h >= 18 || h < 5; };
 export function roomWhy(room) {
@@ -1458,7 +1458,7 @@ export function lodge(shopId, roomId) {
   const room = roomsOf(shopId).find(r => r.id === roomId);
   if (!S || !room || roomWhy(room)) return { ok: false };
   const fee = roomFee(room); S.gold -= fee;
-  if (room.kind === 'bath') S.mana = D.magic?.mana?.max ?? 100;
+  if (room.kind === 'bath' || room.manaFull) S.mana = D.magic?.mana?.max ?? 100;   // v0.39.1: manor beds restore mana too
   logEvent(`${room.name}${fee ? ` (${fee} gold)` : ' (free)'}`);
   emit('gold');
   return { ok: true, full: room.kind === 'night', fee, room };
@@ -1948,7 +1948,7 @@ function ventureDawn() {   // a manager sells the stock at the market price (Com
   let moved = false;
   for (const v of ownedVentures()) {
     const b = S.ventures[v.id], stew = stewardOf(v.id); if (!b.manager && !stew) continue;
-    const [out] = Object.keys(v.makes), made = b.out, staff = Math.min(b.staff + handsAt(v.id), v.staff.max), cutPct = b.manager ? v.manager.cutPct : D.staff.stewardCutPct;
+    const [out] = Object.keys(v.makes), made = b.out, staff = Math.min(b.staff + handsAt(v.id) + (v.fieldHands || 0), v.staff.max), hw = (v.fieldHands || 0) * (v.handWage ?? 6), cutPct = b.manager ? v.manager.cutPct : D.staff.stewardCutPct;
     const revenue = Math.round(made * item(out).value * (1 + v.staff.bonusPct / 100 * staff) * commerceBonus());
     b.out = 0; if (made) S.stats.sold[out] = (S.stats.sold[out] || 0) + made;
     const used = b.used || 0; b.used = 0;
@@ -1960,9 +1960,9 @@ function ventureDawn() {   // a manager sells the stock at the market price (Com
       for (const [k, m] of missing) b.stock[k] = (b.stock[k] || 0) + m;
     }
     // v0.20.1: profit is what you sold minus the goods used to make it. Restocking is stock bought for tomorrow (cash out now, not a loss).
-    const profit = revenue - used, cut = profit > 0 ? Math.round(profit * cutPct / 100) : 0, keep = profit - cut;
-    S.gold += revenue - restock - cut; S.stats.earned += Math.max(0, revenue - cut); moved = true;
-    if (made || used || restock) { b.ledger = { day: S.time.day, made, revenue, cost: used, restock, cut, keep }; book({ id: v.id, kind: 'business', name: v.name, made, item: item(out).name, revenue, cost: used, restock, cut, profit: keep }); }
+    const profit = revenue - used - hw, cut = profit > 0 ? Math.round(profit * cutPct / 100) : 0, keep = profit - cut;   // v0.39.1: the field hands of an established farm are paid out of the sales
+    S.gold += revenue - restock - cut - hw; S.stats.earned += Math.max(0, revenue - cut - hw); moved = true;
+    if (made || used || restock) { b.ledger = { day: S.time.day, made, revenue, cost: used + hw, restock, cut, keep }; book({ id: v.id, kind: 'business', name: v.name, made, item: item(out).name, revenue, cost: used + hw, restock, cut, profit: keep }); }
   }
   if (moved) { emit('gold'); emit('ventures'); }
 }

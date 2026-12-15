@@ -424,6 +424,262 @@
    },
    "upgrades": [],
    "blurb": "A fashion shop in the building next to the Silver Mansion. Choose what it sells. Hire a manager and it earns well over a brewery."
+  },
+  {
+   "id": "golden_pineapple",
+   "name": "Golden Pineapple Estate",
+   "skill": "farming",
+   "seller": "Kaimana Reyes-Hale",
+   "deed": {
+    "shop": "mn_golden_pineapple",
+    "cost": 7800
+   },
+   "choices": [
+    {
+     "id": "pineapple",
+     "label": "Pineapple",
+     "needs": {},
+     "makes": {
+      "pineapple": 3
+     }
+    },
+    {
+     "id": "passion_fruit",
+     "label": "Passion fruit",
+     "needs": {},
+     "makes": {
+      "passion_fruit": 2
+     }
+    },
+    {
+     "id": "long_beans",
+     "label": "Long beans",
+     "needs": {},
+     "makes": {
+      "long_beans": 4
+     }
+    }
+   ],
+   "needs": {},
+   "makes": {
+    "pineapple": 3
+   },
+   "minutes": 120,
+   "capacity": 36,
+   "xp": 6,
+   "handXp": 14,
+   "fieldHands": 5,
+   "handWage": 6,
+   "estDaily": 186,
+   "manager": {
+    "cost": 300,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 60,
+    "max": 7,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second harvest",
+     "cost": 900,
+     "desc": "A second planting cycle: twice the harvests a day."
+    }
+   ],
+   "blurb": "An established estate on Sunmere Isle. The owner is ready to retire and the 5 field hands stay on. Fields of pineapple, passion fruit, long beans."
+  },
+  {
+   "id": "passion_valley",
+   "name": "Passion Valley Manor",
+   "skill": "farming",
+   "seller": "Dalu Okpara-Wen",
+   "deed": {
+    "shop": "mn_passion_valley",
+    "cost": 5600
+   },
+   "choices": [
+    {
+     "id": "passion_fruit",
+     "label": "Passion fruit",
+     "needs": {},
+     "makes": {
+      "passion_fruit": 2
+     }
+    },
+    {
+     "id": "kiwi",
+     "label": "Kiwi",
+     "needs": {},
+     "makes": {
+      "kiwi": 3
+     }
+    },
+    {
+     "id": "pineapple",
+     "label": "Pineapple",
+     "needs": {},
+     "makes": {
+      "pineapple": 2
+     }
+    }
+   ],
+   "needs": {},
+   "makes": {
+    "passion_fruit": 2
+   },
+   "minutes": 120,
+   "capacity": 24,
+   "xp": 6,
+   "handXp": 14,
+   "fieldHands": 3,
+   "handWage": 6,
+   "estDaily": 148,
+   "manager": {
+    "cost": 300,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 60,
+    "max": 5,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second harvest",
+     "cost": 900,
+     "desc": "A second planting cycle: twice the harvests a day."
+    }
+   ],
+   "blurb": "An established estate on Sunmere Isle. The owner is ready to retire and the 3 field hands stay on. Fields of passion fruit, kiwi, pineapple."
+  },
+  {
+   "id": "crimson_hibiscus",
+   "name": "Crimson Hibiscus Manor",
+   "skill": "farming",
+   "seller": "Lehua Quan",
+   "deed": {
+    "shop": "mn_crimson_hibiscus",
+    "cost": 5000
+   },
+   "choices": [
+    {
+     "id": "hibiscus",
+     "label": "Hibiscus flowers",
+     "needs": {},
+     "makes": {
+      "hibiscus": 3
+     }
+    },
+    {
+     "id": "green_tea",
+     "label": "Green tea",
+     "needs": {},
+     "makes": {
+      "green_tea": 2
+     }
+    }
+   ],
+   "needs": {},
+   "makes": {
+    "hibiscus": 3
+   },
+   "minutes": 120,
+   "capacity": 36,
+   "xp": 6,
+   "handXp": 14,
+   "fieldHands": 2,
+   "handWage": 6,
+   "estDaily": 132,
+   "manager": {
+    "cost": 300,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 60,
+    "max": 4,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second harvest",
+     "cost": 900,
+     "desc": "A second planting cycle: twice the harvests a day."
+    }
+   ],
+   "blurb": "An established estate on Sunmere Isle. The owner is ready to retire and the 2 field hands stay on. Fields of hibiscus flowers, green tea."
+  },
+  {
+   "id": "mandarin_coast",
+   "name": "Mandarin Coast Estate",
+   "skill": "farming",
+   "seller": "Bao Tideman",
+   "deed": {
+    "shop": "mn_mandarin_coast",
+    "cost": 6800
+   },
+   "choices": [
+    {
+     "id": "mandarin",
+     "label": "Mandarins",
+     "needs": {},
+     "makes": {
+      "mandarin": 3
+     }
+    },
+    {
+     "id": "passion_fruit",
+     "label": "Passion fruit",
+     "needs": {},
+     "makes": {
+      "passion_fruit": 2
+     }
+    },
+    {
+     "id": "asian_pear",
+     "label": "Asian pears",
+     "needs": {},
+     "makes": {
+      "asian_pear": 2
+     }
+    }
+   ],
+   "needs": {},
+   "makes": {
+    "mandarin": 3
+   },
+   "minutes": 120,
+   "capacity": 36,
+   "xp": 6,
+   "handXp": 14,
+   "fieldHands": 4,
+   "handWage": 6,
+   "estDaily": 178,
+   "manager": {
+    "cost": 300,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 60,
+    "max": 6,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second harvest",
+     "cost": 900,
+     "desc": "A second planting cycle: twice the harvests a day."
+    }
+   ],
+   "blurb": "An established estate on Sunmere Isle. The owner is ready to retire and the 4 field hands stay on. Fields of mandarins, passion fruit, asian pears."
   }
  ]
 }

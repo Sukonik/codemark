@@ -43,6 +43,13 @@ const PAINT = {
     cut(c, p => { p.moveTo(2, 30); p.lineTo(-6, 22); p.lineTo(-4, 38); p.closePath(); }, '#2a6a58', 0.6); cut(c, p => { p.moveTo(62, 30); p.lineTo(70, 22); p.lineTo(68, 38); p.closePath(); }, '#2a6a58', 0.6);
     dot(c, 24, 34, 3, '#ffe9a0'); dot(c, 40, 34, 3, '#ffe9a0'); dot(c, 24, 34, 1.2, '#10202a'); dot(c, 40, 34, 1.2, '#10202a');
   },
+  mist_deer(c) {   // v0.38.34: a land animal of the Jade Heartland, same paper-cut style
+    cut(c, p => { p.moveTo(14, 20); p.quadraticCurveTo(30, 12, 46, 20); p.quadraticCurveTo(50, 30, 44, 32); p.quadraticCurveTo(30, 36, 16, 32); p.quadraticCurveTo(10, 28, 14, 20); }, '#b89868');
+    for (const x of [18, 24, 38, 44]) cut(c, p => { p.rect(x, 30, 3, 14); }, '#8a6a42', 0.5);
+    cut(c, p => { p.moveTo(42, 20); p.lineTo(50, 8); p.lineTo(58, 12); p.lineTo(56, 22); p.lineTo(46, 26); p.closePath(); }, '#c8a878');
+    c.strokeStyle = '#6a4a2a'; c.lineWidth = 1.6; for (const [x, y] of [[50, 8], [55, 11]]) { c.beginPath(); c.moveTo(x, y); c.lineTo(x - 3, y - 7); c.lineTo(x - 6, y - 6); c.moveTo(x - 3, y - 7); c.lineTo(x - 1, y - 11); c.stroke(); }
+    for (const [x, y] of [[24, 22], [30, 25], [36, 21], [20, 27]]) dot(c, x, y, 1.5, '#fff1d0'); dot(c, 54, 14, 1.4, '#1a1a20'); dot(c, 58, 16, 1.2, '#3a2a20'); dot(c, 13, 22, 3, '#f4ecd8');
+  },
 };
 export const JADE_MOBS = Object.keys(PAINT);
 export function makeJadeMobs(scene) {

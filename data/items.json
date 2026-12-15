@@ -3091,6 +3091,69 @@
    "icon": "gem",
    "cat": "keepsake",
    "blurb": "A bronze bell the size of a thimble. DRAFT."
+  },
+  {
+   "id": "cabbage",
+   "name": "Cabbage",
+   "value": 4,
+   "color": "#a8d070",
+   "icon": "leaf",
+   "cat": "crop",
+   "blurb": "Cabbage, grown on the estates of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "soybeans",
+   "name": "Soybeans",
+   "value": 3,
+   "color": "#c8b060",
+   "icon": "pile",
+   "cat": "crop",
+   "blurb": "Soybeans, grown on the estates of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "long_beans",
+   "name": "Long beans",
+   "value": 4,
+   "color": "#5a9a3a",
+   "icon": "leaf",
+   "cat": "crop",
+   "blurb": "Long beans, grown on the estates of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "passion_fruit",
+   "name": "Passion fruit",
+   "value": 8,
+   "color": "#7a3a8a",
+   "icon": "pile",
+   "cat": "crop",
+   "blurb": "Passion fruit, grown on the estates of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "mandarin",
+   "name": "Mandarins",
+   "value": 6,
+   "color": "#f0902a",
+   "icon": "pile",
+   "cat": "crop",
+   "blurb": "Mandarins, grown on the estates of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "asian_pear",
+   "name": "Asian pears",
+   "value": 7,
+   "color": "#d8c860",
+   "icon": "pile",
+   "cat": "crop",
+   "blurb": "Asian pears, grown on the estates of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "hibiscus",
+   "name": "Hibiscus flowers",
+   "value": 5,
+   "color": "#c82a4a",
+   "icon": "leaf",
+   "cat": "crop",
+   "blurb": "Hibiscus flowers, grown on the estates of Kingdom 8. DRAFT."
   }
  ],
  "fishing": {
@@ -6841,6 +6904,23 @@
     ]
    },
    "tip": "A Tide Warden, a jade-shelled guardian of the Third Sea. Slow, tough and worth the trouble."
+  },
+  "mist_deer": {
+   "cutout": true,
+   "tier": "weak",
+   "name": "Mist Deer",
+   "sprite": "sm_mist_deer",
+   "scale": 0.5,
+   "hp": 14,
+   "damage": 0,
+   "speed": 40,
+   "xp": 14,
+   "aggro": 0,
+   "neutral": true,
+   "hitMs": 1800,
+   "drop": "venison",
+   "dropChance": 0.7,
+   "tip": "A Mist Deer of the Jade Heartland. It never starts a fight, and it is fast when scared. Venison and the odd antler, if you hunt it."
   }
  },
  "enemyTiers": {

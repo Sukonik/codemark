@@ -5722,6 +5722,229 @@
      "blurb": "Sleep until 6 am. Open after 6 pm."
     }
    ]
+  },
+  "mn_golden_pineapple": {
+   "keeper": "Kaimana Reyes-Hale",
+   "greeting": "Welcome to Golden Pineapple Estate. Mind the dog, and take your boots off for the beds.",
+   "buys": [
+    "grain",
+    "honey",
+    "logs",
+    "long_beans",
+    "passion_fruit",
+    "pineapple"
+   ],
+   "sells": [
+    {
+     "id": "buy_pineapple",
+     "name": "Pineapple",
+     "price": 12,
+     "give": {
+      "pineapple": 1
+     }
+    },
+    {
+     "id": "buy_passion_fruit",
+     "name": "Passion fruit",
+     "price": 16,
+     "give": {
+      "passion_fruit": 1
+     }
+    },
+    {
+     "id": "buy_long_beans",
+     "name": "Long beans",
+     "price": 8,
+     "give": {
+      "long_beans": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot on the veranda",
+     "kind": "rest",
+     "fee": 4,
+     "freeWith": "golden_pineapple",
+     "blurb": "Rest an hour and heal fully. Free for the owner."
+    },
+    {
+     "id": "night",
+     "name": "The farmhouse bed",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "freeWith": "golden_pineapple",
+     "manaFull": true,
+     "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
+    }
+   ]
+  },
+  "mn_passion_valley": {
+   "keeper": "Dalu Okpara-Wen",
+   "greeting": "Welcome to Passion Valley Manor. Mind the dog, and take your boots off for the beds.",
+   "buys": [
+    "grain",
+    "honey",
+    "kiwi",
+    "logs",
+    "passion_fruit",
+    "pineapple"
+   ],
+   "sells": [
+    {
+     "id": "buy_passion_fruit",
+     "name": "Passion fruit",
+     "price": 16,
+     "give": {
+      "passion_fruit": 1
+     }
+    },
+    {
+     "id": "buy_kiwi",
+     "name": "Kiwi",
+     "price": 10,
+     "give": {
+      "kiwi": 1
+     }
+    },
+    {
+     "id": "buy_pineapple",
+     "name": "Pineapple",
+     "price": 12,
+     "give": {
+      "pineapple": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot on the veranda",
+     "kind": "rest",
+     "fee": 4,
+     "freeWith": "passion_valley",
+     "blurb": "Rest an hour and heal fully. Free for the owner."
+    },
+    {
+     "id": "night",
+     "name": "The farmhouse bed",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "freeWith": "passion_valley",
+     "manaFull": true,
+     "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
+    }
+   ]
+  },
+  "mn_crimson_hibiscus": {
+   "keeper": "Lehua Quan",
+   "greeting": "Welcome to Crimson Hibiscus Manor. Mind the dog, and take your boots off for the beds.",
+   "buys": [
+    "grain",
+    "green_tea",
+    "hibiscus",
+    "honey",
+    "logs"
+   ],
+   "sells": [
+    {
+     "id": "buy_hibiscus",
+     "name": "Hibiscus flowers",
+     "price": 10,
+     "give": {
+      "hibiscus": 1
+     }
+    },
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 14,
+     "give": {
+      "green_tea": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot on the veranda",
+     "kind": "rest",
+     "fee": 4,
+     "freeWith": "crimson_hibiscus",
+     "blurb": "Rest an hour and heal fully. Free for the owner."
+    },
+    {
+     "id": "night",
+     "name": "The farmhouse bed",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "freeWith": "crimson_hibiscus",
+     "manaFull": true,
+     "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
+    }
+   ]
+  },
+  "mn_mandarin_coast": {
+   "keeper": "Bao Tideman",
+   "greeting": "Welcome to Mandarin Coast Estate. Mind the dog, and take your boots off for the beds.",
+   "buys": [
+    "asian_pear",
+    "grain",
+    "honey",
+    "logs",
+    "mandarin",
+    "passion_fruit"
+   ],
+   "sells": [
+    {
+     "id": "buy_mandarin",
+     "name": "Mandarins",
+     "price": 12,
+     "give": {
+      "mandarin": 1
+     }
+    },
+    {
+     "id": "buy_passion_fruit",
+     "name": "Passion fruit",
+     "price": 16,
+     "give": {
+      "passion_fruit": 1
+     }
+    },
+    {
+     "id": "buy_asian_pear",
+     "name": "Asian pears",
+     "price": 14,
+     "give": {
+      "asian_pear": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot on the veranda",
+     "kind": "rest",
+     "fee": 4,
+     "freeWith": "mandarin_coast",
+     "blurb": "Rest an hour and heal fully. Free for the owner."
+    },
+    {
+     "id": "night",
+     "name": "The farmhouse bed",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "freeWith": "mandarin_coast",
+     "manaFull": true,
+     "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
+    }
+   ]
   }
  },
  "investments": [
