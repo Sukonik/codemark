@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.39.3 Inn Transporter** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.39.3/) · [guide](#inn-transporter-v0393)) 2026-12-15. v0.39.3: Inn Transporter.
+
 **v0.39.2.1 World Map and the Reef** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.39.2.1/) · [guide](#world-map-and-the-reef-v03921)) 2026-12-15. v0.39.2.1: World Map and the Reef.
 
 **v0.39.2 Kingdom of Jade** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.39.2/) · [guide](#kingdom-of-jade-v0392)) 2026-12-15. v0.39.2: The Kingdom of Jade.
@@ -548,7 +550,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.39.2.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.39.3) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.39.3** Inn Transporter | 2026-12-15 | Inn Transporter: fast travel to inns you have visited, with clues for the rest | [Play](https://sukonik.github.io/codemark/versions/v0.39.3/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.3/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.39.2.1** World Map and the Reef | 2026-12-15 | World Map and the Reef: better map controls and a way to the underwater city | [Play](https://sukonik.github.io/codemark/versions/v0.39.2.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.2.1/m/) | [source](https://github.com/Sukonik/codemark/commit/b67358b) |
 | **v0.39.2** Kingdom of Jade | 2026-12-15 | Kingdom of Jade: Kingdom 8 mainland countryside and four manors | [Play](https://sukonik.github.io/codemark/versions/v0.39.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.2/m/) | [source](https://github.com/Sukonik/codemark/commit/e531806) |
 | **v0.39.1.2** Companion homes | 2026-12-15 | Companion homes: send dogs, cats and eagles to any property, with simpler buttons | [Play](https://sukonik.github.io/codemark/versions/v0.39.1.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.1.2/m/) | [source](https://github.com/Sukonik/codemark/commit/56bc98a) |
@@ -1396,6 +1399,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Inn Transporter (v0.39.3)
+
+Inn Transporter.
 
 ## World Map and the Reef (v0.39.2.1)
 
@@ -2630,7 +2637,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.39.2.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.39.3). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
