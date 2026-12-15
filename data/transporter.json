@@ -1,5 +1,5 @@
 {
- "_note": "v0.39.3 (DRAFT). The Transporter: given when you reach Kingdom 4 (Yuhold). It takes you to an inn in any town you have visited, in any kingdom you have reached. Inns in towns you have not visited show greyed. Kingdoms you have not reached show locked. Add an inn here, not in code. Each kingdom has a clue for how to reach it. Towns you have not visited in a reached kingdom show how far away they are and can be guided to.",
+ "_note": "v0.39.3 (DRAFT). The Transporter: given when you reach Kingdom 4 (Yuhold). It takes you to an inn in any town you have visited, in any kingdom you have reached. Inns in towns you have not visited show greyed. Kingdoms you have not reached show locked. Add an inn here, not in code. Each kingdom has a clue for how to reach it. Towns you have not visited in a reached kingdom show how far away they are and can be guided to. Two rare wild drops add tabs: the Digital Bio-Based Watch (Markets) and the 8 Digit Calculator Resin Watch (one favorite spot).",
  "item": "inn_transporter",
  "grantWhenDiscovered": "yuhold",
  "minutes": 30,
@@ -202,6 +202,134 @@
     }
    ],
    "clue": "Kapitan Ramon Abiad in Lumot starts the Unlit Road. Warden Pia Lacson at the north gate of Merienda Green opens it for the guides' blessing and the Lamplit Folio."
+  },
+  {
+   "id": "k8",
+   "name": "Kingdom 8: The Jade Sea",
+   "seat": "nanhai",
+   "hideUntilReached": true,
+   "clue": "Beyond the Eighth Signal Gate.",
+   "inns": []
   }
- ]
+ ],
+ "markets": [
+  {
+   "shop": "store",
+   "town": "Emberwell",
+   "place": "emberwell",
+   "region": "frontier"
+  },
+  {
+   "shop": "saltby_market",
+   "town": "Saltby",
+   "place": "saltby",
+   "region": "frontier"
+  },
+  {
+   "shop": "saltby_fish",
+   "town": "Saltby",
+   "place": "saltby",
+   "region": "frontier"
+  },
+  {
+   "shop": "kingsreach_market",
+   "town": "Kingsreach",
+   "place": "kingsreach",
+   "region": "k1"
+  },
+  {
+   "shop": "applewick_market",
+   "town": "Applewick",
+   "place": "applewick",
+   "region": "k2"
+  },
+  {
+   "shop": "lantern_market",
+   "town": "Lyceria",
+   "place": "lyceria",
+   "region": "k2"
+  },
+  {
+   "shop": "hd_market",
+   "town": "Hammerdeep",
+   "place": "hammerdeep",
+   "region": "k4"
+  },
+  {
+   "shop": "ap_spice",
+   "town": "Yuhold",
+   "place": "yuhold",
+   "region": "k4"
+  },
+  {
+   "shop": "yh_fishmarket",
+   "town": "Yuhold",
+   "place": "yuhold",
+   "region": "k4"
+  },
+  {
+   "shop": "mv_spice_market",
+   "town": "Maravel",
+   "place": "maravel",
+   "region": "k5"
+  },
+  {
+   "shop": "lh_market_hall",
+   "town": "Lienhoa",
+   "place": "lienhoa",
+   "region": "k5"
+  },
+  {
+   "shop": "tg_customs",
+   "town": "The Tidegate",
+   "place": "tidegate",
+   "region": "k5"
+  },
+  {
+   "shop": "tir_spice_exchange",
+   "town": "Tirtana",
+   "place": "tirtana",
+   "region": "k5"
+  },
+  {
+   "shop": "lm_post",
+   "town": "Lumot",
+   "place": "lumot",
+   "region": "k6"
+  },
+  {
+   "shop": "tp_market",
+   "town": "Merienda Green",
+   "place": "merienda",
+   "region": "k7"
+  },
+  {
+   "shop": "ot_bluepier_pierhall",
+   "town": "Bluepier",
+   "place": "bluepier",
+   "region": "k7"
+  },
+  {
+   "shop": "nh_forum",
+   "town": "Nanhai",
+   "place": "nanhai",
+   "region": "k8"
+  }
+ ],
+ "watches": {
+  "market": {
+   "item": "bio_watch"
+  },
+  "favorite": {
+   "item": "calc_watch"
+  },
+  "dropOdds": 260,
+  "pity": 700,
+  "tierMult": {
+   "weak": 1,
+   "common": 1,
+   "epic": 3,
+   "super": 6
+  }
+ }
 }

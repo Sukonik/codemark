@@ -24,6 +24,8 @@ function stem(ctx, x, y, c = '#5a3b22') { ctx.strokeStyle = c; ctx.lineWidth = 2
 function leafAt(ctx, x, y, rot, c = GREEN) { sheet(ctx, ell(x, y, 5, 2.4, rot), c, { hi: false }); }
 
 const SHAPES = {
+  watch(ctx, c) { sheet(ctx, poly([[12, 2], [20, 2], [20, 30], [12, 30]]), '#4a5a52'); sheet(ctx, circ(16, 16, 8.5), '#dfe6e2'); sheet(ctx, circ(16, 16, 6.2), '#1f2e28', { hi: false }); sheet(ctx, poly([[15, 11], [17, 11], [17, 17], [15, 17]]), c, { hi: false }); sheet(ctx, poly([[16, 15], [21, 15], [21, 17], [16, 17]]), c, { hi: false }); },   // v0.39.3.3: the Digital Bio-Based Watch
+  watchcalc(ctx, c) { sheet(ctx, poly([[11, 2], [21, 2], [21, 30], [11, 30]]), '#b8862a'); sheet(ctx, poly([[7, 9], [25, 9], [25, 23], [7, 23]]), c); sheet(ctx, poly([[9, 11], [23, 11], [23, 14], [9, 14]]), '#2a3a2a', { hi: false }); for (const x of [10, 14, 18, 22]) for (const y of [16, 19.5]) sheet(ctx, circ(x, y, 1.3), '#5a3b22', { hi: false }); },   // the 8 Digit Calculator Resin Watch
   drive(ctx, c) { sheet(ctx, poly([[10, 12], [22, 12], [22, 28], [10, 28]]), c); sheet(ctx, poly([[12, 4], [20, 4], [20, 12], [12, 12]]), '#c9ced6', { hi: false }); sheet(ctx, circ(14.2, 7.6, 1.1), '#2a3040', { hi: false }); sheet(ctx, circ(17.8, 7.6, 1.1), '#2a3040', { hi: false }); sheet(ctx, poly([[13, 19], [19, 19], [19, 24], [13, 24]]), '#7ad0e8', { hi: false }); },   // v0.39.3.2: the USB-C Traveler Thumb Drive
   round(ctx, c) { sheet(ctx, circ(16, 18, 10.5), c); stem(ctx, 16, 8); leafAt(ctx, 21, 8, -0.5); },
   pear(ctx, c) { sheet(ctx, ell(16, 22, 9, 8), c); sheet(ctx, ell(16, 12, 5.5, 6.5), c, { hi: false }); stem(ctx, 16, 7); leafAt(ctx, 21, 7, -0.4); },
