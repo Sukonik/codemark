@@ -321,7 +321,7 @@ html[data-ui="desktop"] #hud,html[data-ui="large"] #hud,html[data-ui="tv"] #hud{
 .staffrow{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:.9em}
 .staffrow select{flex:1;min-width:0}
 
-.dlg-choices{display:flex;gap:10px;margin-top:10px;justify-content:flex-end}.dlg-choices[hidden]{display:none}
+.dlg-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}.dlg-choices button{min-width:0;overflow-wrap:anywhere;text-align:center;align-items:center;justify-content:center;padding:10px 8px;line-height:1.2}.dlg-choices[hidden]{display:none}
 
 /* v0.18.3: the four pet buttons use the 🐎 🐕 🐈 🦅 glyphs as white silhouettes; dog, cat and eagle use their own emoji the same way (no redrawn art) */
 .quick-icons .qi .emo{font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;font-size:24px;line-height:1;filter:brightness(0) invert(1);opacity:.95}
@@ -524,7 +524,7 @@ body[data-royal="papercraft"] .mbface.big{border-radius:8px}
 .wmMk.sm{width:16px;height:16px;border-width:1.5px}.wmYou.sm{width:9px;height:9px;border-width:2px}
 .wmMk.k-goblin{background:#a8c8f0}
 
-.dlg-choices button{display:flex;flex-direction:column;align-items:flex-start;text-align:left}.dlg-sub{font-size:.72em;opacity:.75;font-weight:400;margin-top:2px}
+.dlg-choices button{display:flex;flex-direction:column;align-items:center;text-align:center}.dlg-sub{font-size:.72em;opacity:.75;font-weight:400;margin-top:2px}
 .victory-banner{position:fixed;left:0;right:0;top:34%;text-align:center;z-index:9000;pointer-events:none;animation:vbIn .7s ease-out both;transition:opacity 1s}.victory-banner.out{opacity:0}
 .vb-title{font:700 clamp(26px,6vw,54px)/1.1 Georgia,serif;letter-spacing:.12em;color:#ffe9a0;text-shadow:0 0 18px #ff8a2a,0 2px 0 #3a1a08}.vb-sub{margin-top:8px;font:italic clamp(14px,2.6vw,20px) Georgia,serif;color:#fff1d0;text-shadow:0 1px 4px #000}
 @keyframes vbIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
