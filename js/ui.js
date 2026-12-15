@@ -517,10 +517,23 @@ function toggleQuick() {
 }
 // ---------- JumpDrive menus: Profile, Terminal, Phone, Companions ----------
 // v0.12.5: the six noble houses, read from flags the people's stages set (data/houses.json).
+let furnOpen = new Set();                                      // which Furnish and display sections stay open between redraws
+function furnishHtml(p) {                                      // v0.38.22: furniture slots, the weapon wall and the memory wall of one home
+  const h = G.homeOfDest(p.dest); if (!h || !G.homeOwned(h)) return '';
+  const st = G.homeStats(h), items = G.FURN().items, dec = G.S.household.decor[h.id] || {}, wp = G.S.household.weapons[h.id] || [], mem = G.S.household.memories[h.id] || [];
+  const det = (k, title, body) => `<details data-dk="${esc(h.id + k)}" ${furnOpen.has(h.id + k) ? 'open' : ''}><summary>${title}</summary>${body}</details>`;
+  const fopt = cur => `<option value="">Empty</option>${items.map(i => `<option value="${esc(i.id)}" ${i.id === cur ? 'selected' : ''}>${esc(i.name)} (${i.price} gold)</option>`).join('')}`;
+  const rooms = h.rooms.map((r, ri) => { const sl = h.slots.filter(x => x.room === ri); return sl.length ? det('r' + ri, `${esc(r.name)} · ${sl.filter(x => dec[x.id]).length} of ${sl.length} spots`, sl.map((x, k) => `<div class="row"><span class="grow">Spot ${k + 1}</span><select class="r-input" data-fslot="${esc(h.id)}|${esc(x.id)}" aria-label="Spot ${k + 1}">${fopt(dec[x.id])}</select></div>`).join('')) : ''; }).join('');
+  const owned = G.S.weapons.map(id => G.weaponDef(id)).filter(Boolean).sort((a, b) => a.name < b.name ? -1 : 1), wopt = cur => `<option value="">Empty</option>${owned.map(w => `<option value="${esc(w.id)}" ${w.id === cur ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}`;
+  const wall = det('w', `Weapon wall · ${wp.filter(Boolean).length} of ${h.mounts.length}`, `<p class="note">A displayed weapon stays yours. It is shown, never moved or copied, and can hang in one place at a time.</p>${h.mounts.map((m, i) => `<div class="row"><span class="grow">Mount ${i + 1}</span><select class="r-input" data-wmount="${esc(h.id)}|${i}" aria-label="Weapon mount ${i + 1}">${wopt(wp[i])}</select></div>`).join('')}`);
+  const mo = G.memoryOptions(), mopt = cur => `<option value="">Empty</option>${mo.map(o => `<option value="${esc(o.key)}" ${o.key === cur ? 'selected' : ''}>${esc(o.name)}</option>`).join('')}`;
+  const hall = det('m', `Hall of Memories · ${mem.filter(Boolean).length} of ${h.plaques.length}`, `<p class="note">Portraits of people you know, crests you earned and your house, on the hall wall.</p>${h.plaques.map((m, i) => `<div class="row"><span class="grow">Frame ${i + 1}</span><select class="r-input" data-mplaque="${esc(h.id)}|${i}" aria-label="Frame ${i + 1}">${mopt(mem[i])}</select></div>`).join('')}`);
+  return `<details class="furn" data-dk="${esc(h.id)}f" ${furnOpen.has(h.id + 'f') ? 'open' : ''}><summary><b>Furnish and display</b> · Comfort ${st.comfort} · Prestige ${st.prestige}</summary><p class="note">Furniture is bought with gold and placed in a spot. Selling one back returns half. Go inside to see it.</p>${rooms}${wall}${hall}</details>`;
+}
 function residentsHtml(p) {                                    // v0.38.16: who lives at this home, and who could
   const h = G.homeOfDest(p.dest); if (!h) return '';
   const cap = G.homeCap(h), rs = G.residentsOf(h), cands = G.residentCandidates(h), n = w => rs.filter(r => r.where === w).length;
-  const row = r => `<li class="row"><span class="grow"><b>${esc(r.name)}</b> <small>lives ${r.where === 'in' ? 'inside' : 'outside'}</small></span><button data-hjoin="${esc(r.id)}">Rejoin party</button><button data-hmove="${esc(r.id)}|${esc(p.dest)}|${r.where === 'in' ? 'out' : 'in'}">Move ${r.where === 'in' ? 'outside' : 'inside'}</button></li>`;
+  const row = r => `<li class="row"><span class="grow"><b>${esc(r.name)}</b> <small>lives ${r.where === 'in' ? 'inside' : 'outside'}</small></span><button data-hjoin="${esc(r.id)}">Rejoin party</button><button data-hmove="${esc(r.id)}|${esc(p.dest)}|${r.where === 'in' ? 'out' : 'in'}">Move ${r.where === 'in' ? 'outside' : 'inside'}</button>${r.where === 'in' ? `<select class="r-input" data-hact="${esc(r.id)}" aria-label="Activity for ${esc(r.name)}"><option value="">Activity: by the hour</option>${Object.entries(G.ACTS).map(([k, a]) => `<option value="${k}" ${G.S.household.activity[r.id] === k ? 'selected' : ''}>${esc(a.label)}</option>`).join('')}</select>` : ''}</li>`;
   const opt = c => `<option value="${esc(c.id)}">${esc(c.name)}${c.at ? ' (waiting elsewhere)' : ' (in your party)'}</option>`;
   return `<div class="note"><b>Residents</b> · inside ${n('in')}/${cap.in} · outside ${n('out')}/${cap.out}. Residents do not count toward your party of ${G.followerCap()}.</div>
   ${rs.length ? `<ul class="list">${rs.map(row).join('')}</ul>` : '<p class="empty">Nobody lives here yet.</p>'}
@@ -530,9 +543,17 @@ function renderProperty() {                                  // v0.38.15: Menu >
   const ps = G.propertyList(); if (!ps.length) return '<p class="empty">You do not own any land or homes yet. Buy a plot at a Plot Board, or earn a deed. Your Hall is always yours.</p>';
   const lo = ps.reduce((a, p) => a + p.gold[0], 0), hi = ps.reduce((a, p) => a + p.gold[1], 0), kinds = { land: 'Land', home: 'Home', castle: 'Castle', estate: 'Estate' };
   return `<p class="note"><b>${ps.length}</b> propert${ps.length === 1 ? 'y' : 'ies'}. Together they pay <b>${lo === hi ? lo : lo + ' to ' + hi}</b> gold every morning. Walk up to a home's front door to go inside, rest or sleep.</p>
-  <ul class="list">${ps.map(p => `<li class="row" style="flex-wrap:wrap"><span class="grow"><b>${esc(p.name)}</b> <small>${kinds[p.kind]} · ${esc(p.where)} · ${esc(p.status)}</small><br><small>${p.gold[1] ? `Earns ${p.gold[0] === p.gold[1] ? p.gold[0] : p.gold[0] + ' to ' + p.gold[1]} gold a day` : 'No gold income'}${Object.keys(p.items).length ? ' · ' + Object.entries(p.items).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)}`).join(', ') + ' a day' : ''}${p.beds ? ` · ${p.beds} garden beds` : ''}${p.ups ? ` · ${p.ups} upgrade${p.ups === 1 ? '' : 's'}` : ''}${p.lifetime ? ` · ${p.lifetime} gold earned so far` : ''}${p.home ? ' · has an interior to explore' : ''}</small></span>${p.home ? `<div style="flex-basis:100%">${residentsHtml(p)}</div>` : ''}</li>`).join('')}</ul>`;
+  <ul class="list">${ps.map(p => `<li class="row" style="flex-wrap:wrap"><span class="grow"><b>${esc(p.name)}</b> <small>${kinds[p.kind]} · ${esc(p.where)} · ${esc(p.status)}</small><br><small>${p.gold[1] ? `Earns ${p.gold[0] === p.gold[1] ? p.gold[0] : p.gold[0] + ' to ' + p.gold[1]} gold a day` : 'No gold income'}${Object.keys(p.items).length ? ' · ' + Object.entries(p.items).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)}`).join(', ') + ' a day' : ''}${p.beds ? ` · ${p.beds} garden beds` : ''}${p.ups ? ` · ${p.ups} upgrade${p.ups === 1 ? '' : 's'}` : ''}${p.lifetime ? ` · ${p.lifetime} gold earned so far` : ''}${p.home ? ' · has an interior to explore' : ''}</small></span>${p.home ? `<div style="flex-basis:100%">${residentsHtml(p)}${furnishHtml(p)}</div>` : ''}</li>`).join('')}</ul>`;
 }
 function bindProperty(body) {
+  body.addEventListener('toggle', e => { const k = e.target.dataset?.dk; if (k) { e.target.open ? furnOpen.add(k) : furnOpen.delete(k); } }, true);
+  body.onchange = e => {
+    const t = e.target, say = r => { toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); }, h = id => G.interiors().find(x => x.id === id);
+    if (t.dataset.fslot !== undefined) { const [hid, slot] = t.dataset.fslot.split('|'); say(t.value ? G.furnPlace(h(hid), slot, t.value) : G.furnRemove(h(hid), slot)); }
+    else if (t.dataset.wmount !== undefined) { const [hid, i] = t.dataset.wmount.split('|'); say(G.mountSet(h(hid), +i, t.value || null)); }
+    else if (t.dataset.mplaque !== undefined) { const [hid, i] = t.dataset.mplaque.split('|'); say(G.memorySet(h(hid), +i, t.value || null)); }
+    else if (t.dataset.hact !== undefined) { G.residentActSet(t.dataset.hact, t.value || null); renderSheet(); }
+  };
   body.onclick = e => {
     const q = a => e.target.closest(`[data-${a}]`)?.dataset[a], say = r => { toast(r.msg, r.ok ? 'good' : ''); refreshHud(); renderSheet(); };
     if (q('hjoin')) say(G.residentRejoin(q('hjoin')));

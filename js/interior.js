@@ -4,6 +4,7 @@
 import * as G from './state.js';
 import { UI, dialog, choose, toast, refreshHud, openMenu } from './ui.js';
 import { ESTATE_STYLE } from './estates.js';
+import { makeWeapon } from './textures.js';
 const T = 32;
 // floor and wall dressing by exterior style: [floor colour, second floor colour, pattern, wainscot]
 const DRESS = {
@@ -17,6 +18,8 @@ const DRESS = {
 };
 const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16), c = i => Math.max(0, Math.min(255, Math.round(((n >> i) & 255) * f))); return `rgb(${c(16)},${c(8)},${c(0)})`; };
 const R = (c, col, x, y, w, h) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+const O = (c, col, x, y, rx, ry) => { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); c.fill(); };
+const L = (c, col, w, pts) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (const p of pts.slice(1)) c.lineTo(p[0], p[1]); c.stroke(); };
 const wallAt = (x, y) => {                                   // the shell, as laid out by the builder
   if (x < 1 || x > 24 || y < 0 || y > 15) return !(y === 16 && (x === 12 || x === 13));
   if (y === 0) return true;
@@ -101,21 +104,53 @@ const P = {   // furniture painters: (ctx, x, y, w, h, S) in pixels
   bowl(c, x, y, w, h, S) { c.fillStyle = '#b87a3a'; c.beginPath(); c.ellipse(x + 16, y + 20, 11, 7, 0, 0, 7); c.fill(); c.fillStyle = '#6a3a1a'; c.beginPath(); c.ellipse(x + 16, y + 19, 8, 4, 0, 0, 7); c.fill(); },
   bell(c, x, y, w, h, S) { R(c, '#5a3a22', x + 6, y + 2, w - 12, 5); c.fillStyle = '#d8a83a'; c.beginPath(); c.arc(x + w / 2, y + 18, 9, Math.PI, 0); c.fill(); R(c, '#d8a83a', x + w / 2 - 9, y + 18, 18, 4); },
 };
+Object.assign(P, {   // v0.38.22 furniture and decorations
+  armchair(c, x, y, w, h, S) { R(c, 'rgba(0,0,0,.18)', x + 5, y + 24, 22, 5); R(c, shade(S.acc, .62), x + 5, y + 8, 22, 18); R(c, S.acc, x + 8, y + 12, 16, 12); R(c, shade(S.acc, .5), x + 4, y + 12, 5, 14); R(c, shade(S.acc, .5), x + 23, y + 12, 5, 14); R(c, '#4a3220', x + 7, y + 26, 3, 3); R(c, '#4a3220', x + 22, y + 26, 3, 3); },
+  painting(c, x, y, w, h, S) { R(c, '#c8a04a', x + 4, y + 5, 24, 20); R(c, '#e8dcc0', x + 7, y + 8, 18, 14); R(c, '#7ab0d8', x + 7, y + 8, 18, 7); R(c, '#5a8a4a', x + 7, y + 15, 18, 7); O(c, '#f4d870', x + 20, y + 11, 2.6, 2.6); },
+  vase(c, x, y, w, h, S) { c.fillStyle = S.acc; c.beginPath(); c.moveTo(x + 11, y + 28); c.quadraticCurveTo(x + 7, y + 18, x + 12, y + 14); c.lineTo(x + 20, y + 14); c.quadraticCurveTo(x + 25, y + 18, x + 21, y + 28); c.fill(); for (const [dx, dy, col] of [[16, 8, '#e86a8a'], [11, 11, '#f0c04a'], [21, 11, '#f4efe4']]) O(c, col, x + dx, y + dy, 3.4, 3.4); R(c, '#3a7a3a', x + 15.4, y + 9, 1.4, 6); },
+  statue(c, x, y, w, h, S) { R(c, '#9a9488', x + 8, y + 22, 16, 6); R(c, '#d8d4c8', x + 11, y + 8, 10, 15); O(c, '#e8e4d8', x + 16, y + 6, 4.4, 4.4); R(c, '#c8c4b8', x + 7, y + 12, 5, 3); R(c, '#c8c4b8', x + 20, y + 12, 5, 3); },
+  clock(c, x, y, w, h, S) { R(c, '#5a3a22', x + 9, y + 2, 14, 28); R(c, '#7a5230', x + 11, y + 4, 10, 8); O(c, '#f4efe2', x + 16, y + 8, 3.6, 3.6); L(c, '#2a2a30', 0.9, [[x + 16, y + 8], [x + 16, y + 5.6]]); L(c, '#2a2a30', 0.9, [[x + 16, y + 8], [x + 18, y + 9]]); R(c, '#3a2412', x + 12, y + 14, 8, 13); O(c, '#d8a83a', x + 16, y + 22, 2.4, 2.4); },
+  banner(c, x, y, w, h, S) { R(c, '#5a3a22', x + 6, y + 3, 20, 2.4); c.fillStyle = S.acc; c.beginPath(); c.moveTo(x + 8, y + 5); c.lineTo(x + 24, y + 5); c.lineTo(x + 24, y + 22); c.lineTo(x + 16, y + 27); c.lineTo(x + 8, y + 22); c.fill(); R(c, S.trim, x + 14, y + 9, 4, 8); R(c, S.trim, x + 11, y + 12, 10, 3); },
+  candles(c, x, y, w, h, S) { R(c, '#4a3a22', x + 14, y + 14, 3, 14); R(c, '#4a3a22', x + 9, y + 26, 14, 2.4); for (const dx of [10, 16, 22]) { R(c, '#f4efe2', x + dx - 1, y + 9, 3, 8); O(c, '#ffd36a', x + dx + 0.5, y + 7, 1.8, 2.8); O(c, 'rgba(255,214,106,.28)', x + dx + 0.5, y + 8, 6, 6); } L(c, '#4a3a22', 1.4, [[x + 10, y + 17], [x + 22, y + 17]]); },
+  chandelier(c, x, y, w, h, S) { L(c, '#4a3a22', 1, [[x + 16, y], [x + 16, y + 7]]); L(c, '#d8a83a', 2.2, [[x + 5, y + 10], [x + 27, y + 10]]); for (const dx of [6, 12, 20, 26]) { R(c, '#f4efe2', x + dx - 1, y + 5, 2.4, 5); O(c, '#ffd36a', x + dx, y + 4, 1.6, 2.4); } O(c, 'rgba(255,214,106,.22)', x + 16, y + 9, 16, 12); },
+  tree(c, x, y, w, h, S) { R(c, '#8a5a38', x + 10, y + 21, 12, 8); R(c, '#5a3a22', x + 14.4, y + 11, 3.4, 11); for (const [dx, dy, r] of [[16, 8, 8], [10, 12, 6], [22, 12, 6]]) O(c, '#3a8a3a', x + dx, y + dy, r, r); },
+  flowers(c, x, y, w, h, S) { R(c, '#6a4a2c', x + 4, y + 20, 24, 8); R(c, '#4a3220', x + 4, y + 20, 24, 2); for (let i = 0; i < 6; i++) { R(c, '#3a7a3a', x + 7 + i * 3.4, y + 13, 1.2, 8); O(c, ['#e86a8a', '#f0c04a', '#f4efe2', '#b88aff', '#ff9a5a', '#8ad0ff'][i], x + 7.6 + i * 3.4, y + 12, 2.4, 2.4); } },
+});
+function drawWeaponAt(scene, c, wid, cx, cy) {                                  // the weapon's own picture, on a small wooden mount
+  const w = G.weaponDef(wid); if (!w) return; const key = 'wpn_' + w.id; if (!scene.textures.exists(key)) makeWeapon(scene, w);
+  R(c, 'rgba(0,0,0,.25)', cx - 12, cy + 6, 24, 6); R(c, '#5a3a22', cx - 11, cy + 3, 22, 4); R(c, '#7a5230', cx - 11, cy + 3, 22, 1.4); R(c, '#e8c870', cx - 10, cy + 5, 2, 2); R(c, '#e8c870', cx + 8, cy + 5, 2, 2);
+  try { const img = scene.textures.get(key).getSourceImage(); c.save(); c.translate(cx, cy - 9); c.rotate(-0.5); c.drawImage(img, -10, -14, 20, 28); c.restore(); } catch (e) { /* the picture is optional */ }
+}
+function drawPlaque(c, key, cx, cy, S) {
+  R(c, 'rgba(0,0,0,.25)', cx - 12, cy - 9, 25, 22); R(c, '#c8a04a', cx - 12, cy - 11, 24, 22); R(c, '#2a1c10', cx - 10, cy - 9, 20, 18); const [k, id] = key.split(':');
+  if (k === 'f') { const n = G.npcInfo(id), col = n?.cloak || S.acc; R(c, col, cx - 8, cy - 7, 16, 14); O(c, n?.skin || '#e8c8a0', cx, cy - 2, 4.6, 4.6); c.fillStyle = col; c.beginPath(); c.arc(cx, cy + 9, 7, Math.PI, 0); c.fill(); c.fillStyle = '#fff'; c.font = 'bold 8px sans-serif'; c.textAlign = 'center'; c.fillText((n?.name || '?')[0], cx, cy - 0.4); }
+  else if (k === 'c') { O(c, '#e8c870', cx, cy, 6.4, 6.4); O(c, '#b88a2a', cx, cy, 4.2, 4.2); c.fillStyle = '#f6e090'; c.beginPath(); for (let i = 0; i < 5; i++) { const a = -1.57 + i * 1.2566; c.lineTo(cx + Math.cos(a) * 3.4, cy + Math.sin(a) * 3.4); c.lineTo(cx + Math.cos(a + 0.628) * 1.4, cy + Math.sin(a + 0.628) * 1.4); } c.fill(); }
+  else { c.fillStyle = G.S.crest?.c1 || S.acc; c.beginPath(); c.moveTo(cx - 6, cy - 6); c.lineTo(cx + 6, cy - 6); c.lineTo(cx + 6, cy + 2); c.lineTo(cx, cy + 8); c.lineTo(cx - 6, cy + 2); c.fill(); R(c, G.S.crest?.c2 || S.trim, cx - 1.4, cy - 5, 2.8, 11); }
+  c.textAlign = 'start';
+}
+function paintExtras(scene, c, home, S) {                                      // furniture, weapons and memories, in that order
+  const dec = G.S.household?.decor?.[home.id] || {};
+  for (const sl of home.slots || []) { const id = dec[sl.id], it = id && G.furnItem(id); if (it) (P[it.paint] || P.chest)(c, sl.x * T, sl.y * T, T, T, it.color ? { ...S, acc: it.color } : S); }
+  (G.S.household?.weapons?.[home.id] || []).forEach((wid, i) => { const m = home.mounts[i]; if (wid && m) drawWeaponAt(scene, c, wid, m[0] * T + 16, m[1] * T + 24); });
+  (G.S.household?.memories?.[home.id] || []).forEach((key, i) => { const m = home.plaques[i]; if (key && m) drawPlaque(c, key, m[0] * T + 16, m[1] * T + 11, S); });
+}
 export function paintHome(scene, home) {
-  const S = ESTATE_STYLE[home.look], th = DRESS[S.k] || DRESS.tudor, key = 'int_' + home.id; if (scene.textures.exists(key)) return key;
+  const S = ESTATE_STYLE[home.look], th = DRESS[S.k] || DRESS.tudor, key = homeKey(home); if (scene.textures.exists(key)) return key;
   const ct = scene.textures.createCanvas(key, home.size[0] * T, home.size[1] * T), c = ct.getContext('2d'); c.imageSmoothingEnabled = false;
   R(c, shade(S.wall, .6), 0, 0, home.size[0] * T, home.size[1] * T);
   paintFloor(c, th, S); paintWalls(c, th, S);
   for (const f of home.furniture) (P[f.t] || P.chest)(c, f.x * T, f.y * T, f.w * T, f.h * T, S);
+  paintExtras(scene, c, home, S);
   const dx = 12 * T;                                                       // the front door, with a mat, in the bottom wall
   R(c, S.trim, dx - 4, 15 * T, 2 * T + 8, T + 2); R(c, S.acc, dx + 2, 15 * T + 6, 2 * T - 4, T - 6); c.fillStyle = S.acc; c.beginPath(); c.arc(dx + T, 15 * T + 8, T - 2, Math.PI, 0); c.fill(); R(c, 'rgba(0,0,0,.25)', dx + 2, 15 * T + 6, 3, T - 6); R(c, '#e8c870', dx + 2 * T - 10, 16 * T - 6, 4, 4);
   R(c, S.trim, dx - 2, 15 * T + T - 6, 2 * T + 4, 6);
   ct.refresh(); return key;
 }
+const homeKey = h => `int_${h.id}_${G.S.household?.ver?.[h.id] || 0}`;
 export function updateHomeArt(sc) {                                         // the painted room is only on stage while you are inside
   const S = G.S, h = G.homeAt(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T));
-  if (sc.homeArt && (!h || sc.homeArt.id !== h.id)) { sc.homeArt.img.destroy(); sc.homeArt = null; }
-  if (h && !sc.homeArt) { const key = paintHome(sc, h); sc.homeArt = { id: h.id, img: sc.add.image(h.origin[0] * T, h.origin[1] * T, key).setOrigin(0).setDepth(2) }; }
+  if (sc.homeArt && (!h || sc.homeArt.key !== homeKey(h))) { sc.homeArt.img.destroy(); if (sc.textures.exists(sc.homeArt.key)) sc.textures.remove(sc.homeArt.key); sc.homeArt = null; }
+  if (h && !sc.homeArt) { const key = paintHome(sc, h); sc.homeArt = { id: h.id, key, img: sc.add.image(h.origin[0] * T, h.origin[1] * T, key).setOrigin(0).setDepth(2) }; }
 }
 export function homeTargets(sc) {
   const S = G.S, h = G.homeAt(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)); if (!h) return [];
