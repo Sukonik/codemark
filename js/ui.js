@@ -532,8 +532,9 @@ function furnishHtml(p) {                                      // v0.38.22: furn
 }
 function residentsHtml(p) {                                    // v0.38.16: who lives at this home, and who could
   const h = G.homeOfDest(p.dest); if (!h) return '';
+  const jobsFor = r => `<select class="r-input" data-hjob="${esc(r.id)}" aria-label="Job for ${esc(r.name)}"><option value="">Job: none</option>${G.OCC().jobs.filter(j => !G.jobFit(r.id, j.id, h)).map(j => `<option value="${j.id}" ${G.S.household.job[r.id] === j.id ? 'selected' : ''}>${esc(j.name)}</option>`).join('')}</select>`;
   const cap = G.homeCap(h), rs = G.residentsOf(h), cands = G.residentCandidates(h), n = w => rs.filter(r => r.where === w).length;
-  const row = r => `<li class="row"><span class="grow"><b>${esc(r.name)}</b> <small>lives ${r.where === 'in' ? 'inside' : 'outside'}</small></span><button data-hjoin="${esc(r.id)}">Rejoin party</button><button data-hmove="${esc(r.id)}|${esc(p.dest)}|${r.where === 'in' ? 'out' : 'in'}">Move ${r.where === 'in' ? 'outside' : 'inside'}</button>${r.where === 'in' ? `<select class="r-input" data-hact="${esc(r.id)}" aria-label="Activity for ${esc(r.name)}"><option value="">Activity: by the hour</option>${Object.entries(G.ACTS).map(([k, a]) => `<option value="${k}" ${G.S.household.activity[r.id] === k ? 'selected' : ''}>${esc(a.label)}</option>`).join('')}</select>` : ''}</li>`;
+  const row = r => `<li class="row" style="flex-wrap:wrap;gap:.4rem"><span class="grow" style="flex-basis:100%"><b>${esc(r.name)}</b> <small>lives ${r.where === 'in' ? 'inside' : 'outside'}${G.jobOf(r.id) ? ' · ' + esc(G.jobOf(r.id).name) + ': ' + esc(G.jobOf(r.id).text) : ''}</small></span>${jobsFor(r)}<button data-hjoin="${esc(r.id)}">Rejoin party</button><button data-hmove="${esc(r.id)}|${esc(p.dest)}|${r.where === 'in' ? 'out' : 'in'}">Move ${r.where === 'in' ? 'outside' : 'inside'}</button>${r.where === 'in' ? `<select class="r-input" data-hact="${esc(r.id)}" aria-label="Activity for ${esc(r.name)}"><option value="">Activity: by the hour</option>${Object.entries(G.ACTS).map(([k, a]) => `<option value="${k}" ${G.S.household.activity[r.id] === k ? 'selected' : ''}>${esc(a.label)}</option>`).join('')}</select>` : ''}</li>`;
   const opt = c => `<option value="${esc(c.id)}">${esc(c.name)}${c.at ? ' (waiting elsewhere)' : ' (in your party)'}</option>`;
   return `<div class="note"><b>Residents</b> · inside ${n('in')}/${cap.in} · outside ${n('out')}/${cap.out}. Residents do not count toward your party of ${G.followerCap()}.</div>
   ${rs.length ? `<ul class="list">${rs.map(row).join('')}</ul>` : '<p class="empty">Nobody lives here yet.</p>'}
@@ -552,6 +553,7 @@ function bindProperty(body) {
     if (t.dataset.fslot !== undefined) { const [hid, slot] = t.dataset.fslot.split('|'); say(t.value ? G.furnPlace(h(hid), slot, t.value) : G.furnRemove(h(hid), slot)); }
     else if (t.dataset.wmount !== undefined) { const [hid, i] = t.dataset.wmount.split('|'); say(G.mountSet(h(hid), +i, t.value || null)); }
     else if (t.dataset.mplaque !== undefined) { const [hid, i] = t.dataset.mplaque.split('|'); say(G.memorySet(h(hid), +i, t.value || null)); }
+    else if (t.dataset.hjob !== undefined) { say(G.jobSet(t.dataset.hjob, t.value || null)); }
     else if (t.dataset.hact !== undefined) { G.residentActSet(t.dataset.hact, t.value || null); renderSheet(); }
   };
   body.onclick = e => {

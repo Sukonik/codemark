@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as G from '../js/state.js';
 const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
-G.setData(Object.fromEntries(['world', 'skills', 'items', 'crops', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea', 'golden_society', 'estates', 'interiors', 'properties', 'furniture', 'bonds'].map(f => [f === 'businesses' ? 'biz' : f === 'golden_society' ? 'golden' : f, rd(f)])));
+G.setData(Object.fromEntries(['world', 'skills', 'items', 'crops', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea', 'golden_society', 'estates', 'interiors', 'properties', 'furniture', 'bonds', 'occupations'].map(f => [f === 'businesses' ? 'biz' : f === 'golden_society' ? 'golden' : f, rd(f)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 G.setState(G.newState('T', 'H', crest)); const S = G.S, D = G.D;
-assert.deepEqual(S.household, { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {}, bond: {} });
+assert.deepEqual(S.household, { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {}, bond: {}, job: {} });
 const old = JSON.parse(JSON.stringify(S)); delete old.household; assert.deepEqual(G.migrate(old).household.where, {}, 'old saves get the field');
 const h = G.homeFor('gia_rosavelle'); assert.ok(h); assert.equal(G.homeCap(h).in, 10); assert.equal(G.homeDest(h), 'estate:gia_rosavelle');
 assert.ok(!G.householdAssign('gia_rosavelle', h, 'in').ok, 'a home you do not own');
@@ -45,4 +45,12 @@ assert.ok(!G.bondDo('kora_kingswell', 'cook').ok, 'once a day each'); assert.ok(
 assert.ok(!G.bondDo('kora_kingswell', 'read').ok, 'three a day at most'); S.time.day += 1; assert.ok(G.bondDo('kora_kingswell', 'read').ok, 'a new day');
 G.rel('kora_kingswell').bond.romance = true; S.time.min = 18 * 60; assert.ok(G.bondOptions('kora_kingswell').find(o => o.id === 'dance').ok); assert.ok(!G.bondOptions('kora_kingswell').find(o => o.id === 'sunset').ok, 'the sunset is for the garden, outside');
 for (const o of G.BONDS().activities) for (const k of Object.values(o.say)) for (const l of k) assert.ok(!/—/.test(l), o.id);
+// v0.38.24 occupations
+{ const h = G.homeFor('gia_rosavelle'); S.followers.waiting.kora_kingswell = 'estate:gia_rosavelle'; S.household.where.kora_kingswell = 'in';
+  assert.ok(G.jobFit('kora_kingswell', 'steward', h) === '' && G.jobFit('kora_kingswell', 'guard', h) !== '', 'a guard has to be a fighter');
+  assert.ok(G.jobSet('kora_kingswell', 'steward').ok); assert.equal(G.stewardMult('gia_rosavelle'), 1.1);
+  S.followers.waiting.klea_kingswell = 'estate:gia_rosavelle'; S.household.where.klea_kingswell = 'in'; assert.ok(!G.jobSet('klea_kingswell', 'steward').ok, 'one steward per home');
+  assert.ok(G.jobSet('klea_kingswell', 'cook').ok); S.inv.grain = 5; S.time.day += 1; S.time.min = 5 * 60 + 50; G.advance(20); assert.equal(S.inv.grain, 3); assert.equal(S.inv.bread, 2, 'grain became bread, and no more');
+  assert.ok(G.jobSet('klea_kingswell', null).ok && !G.jobOf('klea_kingswell')); assert.ok(!G.jobSet('gia_rosavelle', 'cook').ok, 'only residents');
+  for (const j of G.OCC().jobs) assert.ok(!/—/.test(j.text)); }
 console.log('Household tests passed.');
