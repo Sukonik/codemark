@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.38.33",
+   "name": "Jade Sea Life",
+   "date": "2026-12-15",
+   "commit": "pending",
+   "summary": "Six new creatures live in the Jade Sea: koi, glass prawns, lantern rays, jade crabs, whisper eels and the Tide Warden. Each zone has its own residents.",
+   "highlights": [
+    "Six new sea mobs, painted in code",
+    "Whisper Eels surface after dark and drain a little mana",
+    "The Tide Warden guards the deep west waters",
+    "Jade Koi are gentle until you hit them"
+   ],
+   "screenshots": [
+    "shallows.jpg",
+    "deep.jpg",
+    "phone-shallows.jpg"
+   ]
+  },
+  {
    "version": "v0.38.32",
    "name": "Nanhai Island",
    "date": "2026-12-14",
