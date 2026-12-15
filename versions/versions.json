@@ -4,7 +4,7 @@
    "version": "v0.39.1.1",
    "name": "Rosegold exit fix",
    "date": "2026-12-15",
-   "commit": "pending",
+   "commit": "84b4a42",
    "summary": "Fixes the bug where leaving Rosegold Manor stuck you to a tile until you reloaded.",
    "highlights": [
     "Leaving Rosegold Manor no longer freezes you",
