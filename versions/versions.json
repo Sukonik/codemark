@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.38.32",
+   "name": "Nanhai Island",
+   "date": "2026-12-14",
+   "commit": "5f9b13d",
+   "summary": "The gateway island of the Jade Sea: a harbor town with a marketplace, a bank, tea gardens, a maritime guild, a mountain temple, a spa and six new people. The Bank Manager notices the papers from the Unclaimed Fortune.",
+   "highlights": [
+    "A harbor town with twelve buildings and a sail-in pier",
+    "Six new people, including the Bank Manager",
+    "The Bank Manager recognizes the Banknote Stack and the bank deed",
+    "Spa and sand garden retreats on the shore"
+   ],
+   "screenshots": [
+    "harbor-sail.jpg",
+    "harbor-road.jpg",
+    "plaza.jpg",
+    "bank.jpg",
+    "tea-gardens.jpg",
+    "mountain-temple.jpg",
+    "phone-plaza.jpg"
+   ]
+  },
+  {
    "version": "v0.38.31",
    "name": "Jade Isles",
    "date": "2026-12-14",

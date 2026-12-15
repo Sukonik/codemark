@@ -12122,6 +12122,158 @@
     "bread"
    ],
    "tags": "original fantasy RPG Kingdom 7 sentence"
+  },
+  {
+   "id": "yun_seren",
+   "name": "Yun Seren",
+   "x": 499,
+   "y": 243,
+   "cloak": "#2a6a8a",
+   "skin": "#d8a878",
+   "role": "Harbor Master of Nanhai",
+   "where": "Nanhai Island",
+   "lines": [
+    "Yun Seren, Harbor Master. Welcome to Nanhai. Everything that comes into the Jade Sea comes through my book, and the book is never wrong. It is occasionally late.",
+    "The ten small isles are yours to wander. Do not take the cat from Whisper Cay. It will take you back.",
+    "The mainland needs a stamp. The stamp needs a conversation. The conversation needs tea. I recommend the tea."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Harbor Master of Nanhai. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Jade Sea character"
+  },
+  {
+   "id": "tao_ferris",
+   "name": "Tao Ferris",
+   "x": 515,
+   "y": 220,
+   "cloak": "#c8402a",
+   "skin": "#d8a878",
+   "role": "Market Warden",
+   "where": "Nanhai Island",
+   "lines": [
+    "Tao Ferris, Market Warden. I keep the peace in the Grand Marketplace. The peace is loud, but it is peace.",
+    "Silk on the left, tea on the right, porcelain in the middle, and a parrot at the very back that no one claims.",
+    "If someone offers you a price that sounds too good, thank them and keep walking. If they follow you, shout my name."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Market Warden. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Jade Sea character"
+  },
+  {
+   "id": "lian_quill",
+   "name": "Lian Quill",
+   "x": 495,
+   "y": 230,
+   "cloak": "#3a4a5a",
+   "skin": "#d8a878",
+   "role": "Manager of the Nanhai Exchange Bank",
+   "where": "Nanhai Island",
+   "lines": [
+    "Lian Quill, Manager of the Exchange Bank. Please wipe your boots. The ledgers do not mind, but I do.",
+    "We hold coin, deeds and the occasional promise. Promises earn the least interest and the most visits.",
+    "If you ever come into old paper, from banks that no longer print it, bring it to me. I have a particular fondness for the old kind."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Manager of the Nanhai Exchange Bank. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Jade Sea character",
+   "stages": [
+    {
+     "has": {
+      "bank_deed": 1,
+      "banknote_stack": 1
+     },
+     "unless": [
+      "nanhaiBankSeen"
+     ],
+     "set": [
+      "nanhaiBankSeen"
+     ],
+     "lines": [
+      "Lian Quill lifts her eyes from the ledger. 'Forgive me. Is that a Banknote Stack? And an Equity Statement stamped in three languages?'",
+      "'I have only seen these twice. Once in a museum, once in a nightmare. You are carrying a controlling share of a bank.'",
+      "'Not this bank, not yet. But the Jade banking houses will want a word. Keep the papers close. Come back when you are ready to talk about it properly.'"
+     ],
+     "toast": "The Bank Manager recognized your papers"
+    }
+   ]
+  },
+  {
+   "id": "oro_haji",
+   "name": "Oro Haji",
+   "x": 533,
+   "y": 230,
+   "cloak": "#3a7a5a",
+   "skin": "#d8a878",
+   "role": "Tea Master of the Tea Gardens",
+   "where": "Nanhai Island",
+   "lines": [
+    "Oro Haji, Tea Master. Sit. The first steep is for you. The second is for the hour. The third I save for the argument you will have with the person next to you.",
+    "Every row on that hill has a name, a harvest and an enemy. They are all my favourite.",
+    "Tea is slow on purpose. Hurry it and it forgets what it came to say."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Tea Master of the Tea Gardens. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Jade Sea character"
+  },
+  {
+   "id": "bo_vesper",
+   "name": "Bo Vesper",
+   "x": 496,
+   "y": 218,
+   "cloak": "#2a5a8a",
+   "skin": "#d8a878",
+   "role": "Clerk of the Maritime Guild",
+   "where": "Nanhai Island",
+   "lines": [
+    "Bo Vesper, Guild Clerk. If it floats, I keep a form for it. If it sinks, I keep two.",
+    "The Guild sets the lanes, checks the hulls and rings the storm bell. You can sign the book here. Merchants sign twice, and the second signature is the one I check.",
+    "Charts are on the long table. Please do not draw on them, however good the sea looks."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Clerk of the Maritime Guild. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Jade Sea character"
+  },
+  {
+   "id": "sun_ae_marrow",
+   "name": "Sun-Ae Marrow",
+   "x": 511,
+   "y": 214,
+   "cloak": "#a8323a",
+   "skin": "#d8a878",
+   "role": "Keeper of the Mountain Temple",
+   "where": "Nanhai Island",
+   "lines": [
+    "Sun-Ae Marrow, Keeper of the Temple. We ring the bell once for every ship still at sea. It has been a long season.",
+    "Do not worry about what you believe. We only ask whether you are hungry, tired, or lost. Two of the three we can fix before breakfast.",
+    "On the clearest mornings you can see the mainland from the top step. It is a long smudge, and it looks back."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Mountain Temple. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Jade Sea character"
   }
  ]
 }

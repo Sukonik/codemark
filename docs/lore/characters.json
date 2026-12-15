@@ -9332,6 +9332,98 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Kingdom 8: Nanhai (proposed)": [
+      {
+        "name": "Yun Seren",
+        "where": "Nanhai Island",
+        "who": "Harbor Master of Nanhai, age 52.",
+        "unique": "Lives and works on Nanhai Island, the gateway to Kingdom 8.",
+        "design": {
+          "appearance": "Swept hair, coat, scroll.",
+          "signature": "scroll",
+          "hook": "Nanhai Island."
+        },
+        "setting": "The Jade Sea",
+        "kingdom": "Jade Sea (Kingdom 8)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Tao Ferris",
+        "where": "Nanhai Island",
+        "who": "Market Warden, age 41.",
+        "unique": "Lives and works on Nanhai Island, the gateway to Kingdom 8.",
+        "design": {
+          "appearance": "Ponytail hair, leather, basket.",
+          "signature": "basket",
+          "hook": "Nanhai Island."
+        },
+        "setting": "The Jade Sea",
+        "kingdom": "Jade Sea (Kingdom 8)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Lian Quill",
+        "where": "Nanhai Island",
+        "who": "Manager of the Nanhai Exchange Bank, age 49.",
+        "unique": "Lives and works on Nanhai Island, the gateway to Kingdom 8.",
+        "design": {
+          "appearance": "Bob hair, gown, scroll.",
+          "signature": "scroll",
+          "hook": "Nanhai Island."
+        },
+        "setting": "The Jade Sea",
+        "kingdom": "Jade Sea (Kingdom 8)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Oro Haji",
+        "where": "Nanhai Island",
+        "who": "Tea Master of the Tea Gardens, age 66.",
+        "unique": "Lives and works on Nanhai Island, the gateway to Kingdom 8.",
+        "design": {
+          "appearance": "Buzz hair, apron, ladle.",
+          "signature": "ladle",
+          "hook": "Nanhai Island."
+        },
+        "setting": "The Jade Sea",
+        "kingdom": "Jade Sea (Kingdom 8)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Bo Vesper",
+        "where": "Nanhai Island",
+        "who": "Clerk of the Maritime Guild, age 34.",
+        "unique": "Lives and works on Nanhai Island, the gateway to Kingdom 8.",
+        "design": {
+          "appearance": "Slick hair, coat, scroll.",
+          "signature": "scroll",
+          "hook": "Nanhai Island."
+        },
+        "setting": "The Jade Sea",
+        "kingdom": "Jade Sea (Kingdom 8)",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Sun-Ae Marrow",
+        "where": "Nanhai Island",
+        "who": "Keeper of the Mountain Temple, age 58.",
+        "unique": "Lives and works on Nanhai Island, the gateway to Kingdom 8.",
+        "design": {
+          "appearance": "Braid hair, gown, herb.",
+          "signature": "herb",
+          "hook": "Nanhai Island."
+        },
+        "setting": "The Jade Sea",
+        "kingdom": "Jade Sea (Kingdom 8)",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [
