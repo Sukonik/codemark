@@ -135,12 +135,12 @@ function scaleBar(x, px, py, len) {   // 100 tiles
 
 // ---- markers: shown once the place is found ----
 export const iconSvg = (id, size = 20, stroke = 'currentColor') => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${esc(cfg().icons[id] || cfg().icons.pin)}"/></svg>`;
-const place = id => (G.D.world.places || []).find(p => p.id === id);
+const place = id => (G.D.world.places || []).find(p => p.id === id) || (G.D.world.dives || []).find(p => p.id === id);   // v0.39.2.1: a dive pier can be a map marker too
 const centre = pl => ({ x: Math.round((pl.rect[0] + pl.rect[2]) / 2), y: Math.round((pl.rect[1] + pl.rect[3]) / 2) });
 export const found = id => id === 'emberwell' || (G.S.discovered || []).includes(id);
-export function markers() {   // what the map shows right now
+export function markers() {   // what the map shows right now (v0.39.2.1: a marker can carry showIf, a place that, once found, puts it on the map: the Tirtana dive pier)
   const c = cfg(), out = [];
-  for (const m of c.markers) { const pl = place(m.id); if (!pl) continue; const p = { x: m.x ?? centre(pl).x, y: m.y ?? centre(pl).y }, f = found(m.id); if (!f && !charted(p.x, p.y)) continue; out.push({ ...m, name: pl.name, ...p, my: p.y + oy(), kindLabel: c.kinds[m.kind] || '', charted: !f }); }
+  for (const m of c.markers) { if (m.hideIf && (found(m.hideIf) || G.S.flags?.coralSquareOpen)) continue; const pl = place(m.place || m.id); if (!pl) continue; const p = { x: m.x ?? centre(pl).x, y: m.y ?? centre(pl).y }, f = found(m.id), hint = !!((m.showWith && G.S.quests?.[m.showWith]) || (m.showIf && found(m.showIf)) || m.always); if (!f && !hint && !charted(p.x, p.y)) continue;  out.push({ ...m, name: m.name || pl.name, ...p, my: p.y + oy(), kindLabel: c.kinds[m.kind] || '', charted: !f && !hint }); }
   return out;
 }
 export const inset = () => cfg().inset || { x: 400, y: 86, w: 360 };
@@ -153,7 +153,7 @@ export function labels() {   // kingdom and region names: kingdoms are faint rum
   return out;
 }
 export function youAt() { const y = Math.round(G.S.pos.y / 32); return { x: Math.round(G.S.pos.x / 32), y, my: y + oy() }; }
-export function counts() { const c = cfg(); const all = c.markers.length, got = c.markers.filter(m => found(m.id)).length; // charted places are not counted as found
+export function counts() { const c = cfg(); const real = c.markers.filter(m => !m.always), all = real.length, got = real.filter(m => found(m.id)).length; // charted places are not counted as found
    return { got, all, pct: exploredPct() }; }
 
 // ---- the current region, drawn crisp from the tiles around you (it sits in the empty corner of the L-shaped chart) ----

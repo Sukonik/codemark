@@ -9,7 +9,7 @@ G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453
 const D = G.D, W = D.world, S = G.S, tile = (x, y) => W.rows[y][x];
 import * as WM from '../js/worldmap.js';
 const wm = D.worldmap; assert.ok(wm && wm.cell > 0 && wm.markers.length >= 30);
-for (const m of wm.markers) { assert.ok(W.places.find(p => p.id === m.id), 'place ' + m.id); assert.ok(wm.icons[m.icon], 'icon ' + m.icon); assert.ok(wm.kinds[m.kind], 'kind ' + m.kind); }
+for (const m of wm.markers) { assert.ok(W.places.find(p => p.id === (m.place || m.id)) || (W.dives || []).find(d => d.id === m.id), 'place ' + m.id); assert.ok(wm.icons[m.icon], 'icon ' + m.icon); assert.ok(wm.kinds[m.kind], 'kind ' + m.kind); }
 for (const r of wm.regions) assert.ok(W.places.find(p => p.id === r.place), r.place);
 assert.ok(wm.icons.pin && !/—/.test(JSON.stringify(wm.kinds)));
 assert.equal(S.worldmap.fog, ''); assert.equal(S.worldmap.init, false);
