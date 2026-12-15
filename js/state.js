@@ -66,7 +66,7 @@ function defaults() {
     biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null, used: 0 } },
     k7story: { stage: 'start', heard: {} },   // v0.38.6: the meeting in Alex's Lair ('start', 'refused', 'join', 'help', 'sovereign')
     rings: { daily: 0, weekly: 0, weeklyA: 0, envoy: null, standing: {}, elemental: { on: false, kind: 'fire' } },   // v0.38.21: signature rings (data/ringperks.json)
-    household: { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {}, bond: {}, job: {}, culture: {}, event: { last: 0, pending: null, seen: null } },   // v0.38.16 residents; v0.38.22 activity, furniture, weapon mounts, memory plaques   // v0.38.16 Living Estates: which followers live inside ('in') or outside ('out') the homes they wait at
+    household: { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {}, bond: {}, job: {}, culture: {}, overheard: {}, event: { last: 0, pending: null, seen: null } },   // v0.38.16 residents; v0.38.22 activity, furniture, weapon mounts, memory plaques   // v0.38.16 Living Estates: which followers live inside ('in') or outside ('out') the homes they wait at
     estates: { owned: {}, inherit: {}, warmed: {} },   // v0.37.4: Golden Society estates, {since, lifetime, customers, ledger[], today, banner, visits}
     books: { days: [] },   // v0.20.1: daily profit books, last 14 days
     quests: {},
@@ -2320,7 +2320,7 @@ function occDawn() {
 // ---------- Household events (v0.38.26): small things that happen at your homes; one waits for you every few days ----------
 export const HEV = () => D.hevents || { events: [], everyDays: 3, expireDays: 6, chance: 0.6 };
 export function eventWho(h, ev) {                              // the resident who fits an event, or null when it cannot happen here
-  const n = ev.need || {}, rs = residentsOf(h); if (n.residents && rs.length < n.residents) return null; if (n.estates && estateIds().length < n.estates) return null;
+  const n = ev.need || {}, rs = residentsOf(h); if (n.group) { const grp = n.group === 'sisters' ? ['The Kingswell sisters', 'The Highgarden sisters'] : [n.group], mem = grp.flatMap(g => D.golden?.groups?.[g] || []); return rs.filter(r => mem.includes(r.id)).length >= n.n ? rs.find(r => mem.includes(r.id)).id : null; } if (n.residents && rs.length < n.residents) return null; if (n.estates && estateIds().length < n.estates) return null;
   const by = f => rs.find(r => f(r.id)); let who = rs[0] || null;
   if (n.bonded) who = by(id => bondKind(id)); if (n.romance) who = by(id => bondKind(id) === 'romance'); if (n.fighter) who = by(id => followerDef(id)?.role === 'combat');
   if (n.bard) who = by(id => HH().job[id] === 'bard' || OCC().bardIds.includes(id) || bardDef(id)); if (n.estates) who = who || rs[0] || null; return who ? who.id : (n.estates ? '' : null);
@@ -2346,6 +2346,12 @@ export function eventFinish(accepted = true) {             // applies the reward
   if (R.item) { const [id, n] = R.item[Math.floor(Math.random() * R.item.length)]; give(id, n); parts.push(`+${n} ${item(id).name}`); }
   if (R.gold) { S.gold += R.gold; emit('gold'); parts.push(`+${R.gold} gold`); }
   logEvent(`${p.e.name} at ${p.h.name}`); emit('inv'); autosave(); return { msg: parts.join(', '), parts };
+}
+export function overhear(h, id) {                           // v0.38.28: two group-mates who live in the same home chat while you are there
+  const gs = D.golden?.groups || {}, g = Object.keys(gs).find(k => gs[k].includes(id)); if (!g) return null;
+  const mates = residentsOf(h).filter(r => r.id !== id && gs[g].includes(r.id)); if (!mates.length) return null;
+  const day = S.time.day, seen = (HH().overheard ||= {}); if (seen[h.id] === day) return null; const pool = D.goldenbonds?.overhear?.[g]; if (!pool?.length) return null;
+  seen[h.id] = day; return pool[(day + id.length) % pool.length];
 }
 // ---------- Cultural estate activities (v0.38.25): each home's own thing to do in its themed room, once a day ----------
 export const CULT = () => D.culture?.activities || {};
@@ -2604,7 +2610,8 @@ export function followerPool(id) {          // the lines they may say right now:
   const bond = bondKind(id);
   const L = t.later && relDays(id).actual >= (D.followers.laterAfterDays ?? 3) ? t.later : null;   // a few extra lines once you have travelled together a while
   const path = S.profile?.path === 'light' ? t.pathLight : S.profile?.path === 'dark' ? t.pathDark : null;   // v0.14.2: Light and Dark path quips
-  return [...t.join, ...(path || []), ...(bond ? t.kinship : []), ...(bond === 'romance' ? t.romance : []),
+  const gb = D.goldenbonds, gm = gb?.members?.[id], dd = relDays(id), deepK = gm && bond && dd.kin >= gb.kinshipAt, deepR = gm && bond === 'romance' && dd.rom >= gb.romanceAt;   // v0.38.28
+  return [...t.join, ...(path || []), ...(bond ? t.kinship : []), ...(bond === 'romance' ? t.romance : []), ...(deepK ? gm.kinship2 : []), ...(deepR ? gm.romance2 : []),
     ...(L ? [...L.any, ...(bond ? L.kinship : []), ...(bond === 'romance' ? L.romance : [])] : [])];
 }
 // v0.10.3: follower settings (distance and how much they talk) live in S.followers.settings

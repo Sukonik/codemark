@@ -30,9 +30,10 @@ function timeTogether(n) {                                // v0.38.23: a few sma
 }
 export function residentTalk(sc, n) {
   const d = G.waitingAt(n.id), h = G.homeOfDest(d); if (!h || !G.followerDef(n.id)) return false;
-  const pool = GREET[part(Math.floor((G.S.time.min % 1440) / 60))], line = pool[(n.id.length + G.S.time.day) % pool.length], first = n.name.split(' ')[0], where = G.residentWhere(n.id);
+  const ov = G.overhear(h, n.id), pool = GREET[part(Math.floor((G.S.time.min % 1440) / 60))], line = pool[(n.id.length + G.S.time.day) % pool.length], first = n.name.split(' ')[0], where = G.residentWhere(n.id);
   const act = G.residentWhere(n.id) === 'in' ? residentActivity(n.id) : null;
-  dialog(act ? (act.verb === 'sleeping' ? [['', `${first} is asleep.`], [n.name, 'Mm? Oh. Welcome back. Five more minutes, then breakfast.']] : [['', `${first} is ${act.verb}.`], [n.name, line]]) : [[n.name, line]], () => choose(n.name, `${first} lives ${where === 'in' ? 'inside' : 'outside'} at ${h.name}.`, [{ id: 'time', label: 'Spend time together', sub: 'Meals, a dance, the hearth, a walk. A few a day.' }, { id: 'join', label: 'Rejoin the party' }, { id: 'x', label: 'Stay here' }], id => {
+  const body = act ? (act.verb === 'sleeping' ? [['', `${first} is asleep.`], [n.name, 'Mm? Oh. Welcome back. Five more minutes, then breakfast.']] : [['', `${first} is ${act.verb}.`], [n.name, line]]) : [[n.name, line]];
+  dialog(ov ? [['', 'You overhear them talking.'], ...ov, ...body] : body, () => choose(n.name, `${first} lives ${where === 'in' ? 'inside' : 'outside'} at ${h.name}.`, [{ id: 'time', label: 'Spend time together', sub: 'Meals, a dance, the hearth, a walk. A few a day.' }, { id: 'join', label: 'Rejoin the party' }, { id: 'x', label: 'Stay here' }], id => {
     if (id === 'time') return timeTogether(n);
     if (id !== 'join') return; const r = G.residentRejoin(n.id); toast(r.msg, r.ok ? 'good' : ''); refreshHud();
   }));
