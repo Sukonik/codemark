@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.39.1",
+   "name": "Sunmere Isle",
+   "date": "2026-12-15",
+   "commit": "72def2d",
+   "summary": "The large tropical island of the Jade Sea, with four established manors to buy. Each owner is outside doing a chore and ready to retire, and every field hand stays on.",
+   "highlights": [
+    "Sunmere Isle: forests, lakes, a river, a hunting wood and a harbor",
+    "Four manors from 5000 to 7800 gold with owners who retire",
+    "Two to five field hands stay on whoever owns the estate",
+    "Farmhouse beds and cots, free for the owner, with mana restored",
+    "New crops: passion fruit, mandarins, Asian pears, hibiscus, cabbage, soybeans, long beans"
+   ],
+   "screenshots": [
+    "pineapple-manor.jpg",
+    "hibiscus-manor.jpg",
+    "owner-sale.jpg",
+    "phone-hibiscus-manor.jpg"
+   ]
+  },
+  {
    "version": "v0.38.33",
    "name": "Jade Sea Life",
    "date": "2026-12-15",

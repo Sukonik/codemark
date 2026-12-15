@@ -405,7 +405,9 @@
    "mood": "Space trance",
    "places": [
     "voltgard",
-    "nanhai"
+    "nanhai",
+    "sunmere",
+    "sunmere_mistwood"
    ],
    "bpm": 134,
    "mode": "mixolydian",

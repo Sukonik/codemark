@@ -15,6 +15,7 @@ import * as Music from './music.js';
 import { jonWatch, jonLost, duelTalk } from './jon.js';
 import { k7Talk, k7React } from './k7story.js';
 import { goldenInherit } from './inherit.js';
+import { manorTalk } from './manors.js';
 import { residentTalk, residentActivity } from './household.js';
 import { openCache, cacheArt } from './cache.js';
 import { makeJadeMobs } from './jademobs.js';
@@ -408,6 +409,7 @@ export class WorldScene extends Phaser.Scene {
 
   // ---------- main loop ----------
   update(time, delta) {
+    if (time > (this._actAt || 0)) { this._actAt = time + 4200; const P = G.S.pos; for (const n of this.npcs) if (n.act && n.s.visible && Math.abs(n.s.x - P.x) < 280 && Math.abs(n.s.y - P.y) < 230) this.float(n.s.x, n.s.y - 56, n.act, '#f4eed8'); }   // v0.39.1: owners and field hands show what they are doing
     if (this.syncTerrain) this.syncTerrain();
     if (this.upgradeNearNpcs && time > (this.npcTick || 0)) { this.npcTick = time + 350; this.upgradeNearNpcs(); this.spawnFaunaNear(); }
     const S = G.S, dt = Math.min(delta, 50) / 1000;
@@ -1684,6 +1686,7 @@ export class WorldScene extends Phaser.Scene {
     const fd = G.followerDef(n.id);
     if (fd?.guildNudge && fd.guild && !G.S.guilds[fd.guild] && !n.nudged && !G.npcQuestAction(n)) { n.nudged = true; return dialog([[n.name, fd.guildNudge]]); }   // v0.14.7: they say it themselves
     if (G.teaParty()?.keepers.includes(n.id)) return ask(n.name, n.id === 'sol_arceo' ? 'Would you like to see the Roll of Seven?' : 'Care to see the Roll and the rank board?', () => openMenu('teaparty'), () => dialog([[n.name, n.lines[0]]]), 'Show me', 'Just visiting');   // v0.36.7
+    if (manorTalk(this, n)) return;   // v0.39.1
     if (k7Talk(this, n)) return;
     if (goldenInherit(this, n)) return;   // v0.38.14
     if (residentTalk(this, n)) return;   // v0.38.16

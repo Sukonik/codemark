@@ -9424,6 +9424,278 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Kingdom 8: estates (proposed)": [
+      {
+        "name": "Kaimana Reyes-Hale",
+        "where": "Sunmere Isle",
+        "who": "Owner of Golden Pineapple Estate, age 66.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Braid hair, leather, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Kofi Fairweather",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Golden Pineapple Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Swept hair, coat, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Fen Khan",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Golden Pineapple Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Swept hair, apron, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Bree Fairweather",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Golden Pineapple Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Braid hair, leather, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Teo Ferreira",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Golden Pineapple Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, apron, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Lina Lindqvist",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Golden Pineapple Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Buzz hair, apron, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Dalu Okpara-Wen",
+        "where": "Sunmere Isle",
+        "who": "Owner of Passion Valley Manor, age 61.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, coat, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Isa Haru",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Passion Valley Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bob hair, leather, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Kofi Rook",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Passion Valley Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Slick hair, coat, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Isa Bellamy",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Passion Valley Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Braid hair, dress, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Lehua Quan",
+        "where": "Sunmere Isle",
+        "who": "Owner of Crimson Hibiscus Manor, age 58.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bob hair, dress, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Kofi Pell",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Crimson Hibiscus Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Ponytail hair, leather, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ming Loomis",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Crimson Hibiscus Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Slick hair, leather, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Bao Tideman",
+        "where": "Sunmere Isle",
+        "who": "Owner of Mandarin Coast Estate, age 69.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Slick hair, coat, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ilan Abara",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Mandarin Coast Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Slick hair, leather, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Mirai Abara",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Mandarin Coast Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, dress, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Anahi Sato",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Mandarin Coast Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, apron, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Lina Ferreira",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Mandarin Coast Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Slick hair, apron, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [

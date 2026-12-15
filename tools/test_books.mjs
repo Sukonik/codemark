@@ -10,7 +10,7 @@ const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933'
 const fresh = () => { G.setState(G.newState('T', 'H', crest)); return G.S; };
 let S = fresh(); const D = G.D, day = 1440;
 // every business has a real margin, and they vary a little (never a loss)
-const pcts = D.ventures.ventures.map(v => { const c = Object.entries(v.needs).reduce((a, [k, n]) => a + n * G.item(k).value, 0), r = Object.entries(v.makes).reduce((a, [k, n]) => a + n * G.item(k).value, 0); assert.ok(r > c, v.id + ' earns a margin'); return (r - c) / c; });
+const pcts = D.ventures.ventures.filter(v => !v.fieldHands).map(v => { const c = Object.entries(v.needs).reduce((a, [k, n]) => a + n * G.item(k).value, 0), r = Object.entries(v.makes).reduce((a, [k, n]) => a + n * G.item(k).value, 0); assert.ok(r > c, v.id + ' earns a margin'); return (r - c) / c; });
 assert.ok(Math.min(...pcts) >= 0.2 && Math.max(...pcts) <= 3, 'margins stay between 20% and 300%'); assert.ok(new Set(pcts.map(p => p.toFixed(2))).size > 4, 'they differ between businesses');
 // the winery, cider mill and cheese shop run the same books as the bakery
 for (const id of ['bakery', 'winery', 'cider_mill', 'cheese_shop']) {

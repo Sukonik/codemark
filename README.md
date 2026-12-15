@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.39.1 Sunmere Isle** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.39.1/) · [guide](#sunmere-isle-v0391)) 2026-12-15. v0.39.1: Sunmere Isle and its manors.
+
 **v0.38.33 Jade Sea Life** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.38.33/) · [guide](#jade-sea-life-v03833)) 2026-12-15. v0.38.33: Jade Sea Life.
 
 **v0.38.32 Nanhai Island** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.38.32/) · [guide](#nanhai-island-v03832)) 2026-12-14. v0.38.32: Nanhai Island, the gateway to Kingdom 8.
@@ -538,7 +540,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.38.33) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.39.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.39.1** Sunmere Isle | 2026-12-15 | Sunmere Isle: the large tropical island and four established manors | [Play](https://sukonik.github.io/codemark/versions/v0.39.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.1/m/) | [source](https://github.com/Sukonik/codemark/commit/72def2d) |
 | **v0.38.33** Jade Sea Life | 2026-12-15 | Jade Sea Life: six new creatures across the three Jade Sea zones | [Play](https://sukonik.github.io/codemark/versions/v0.38.33/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.33/m/) | [source](https://github.com/Sukonik/codemark/commit/42c911f) |
 | **v0.38.32** Nanhai Island | 2026-12-14 | Nanhai Island: the harbor town at the gateway of Kingdom 8 | [Play](https://sukonik.github.io/codemark/versions/v0.38.32/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.32/m/) | [source](https://github.com/Sukonik/codemark/commit/5f9b13d) |
 | **v0.38.31** Jade Isles | 2026-12-14 | Jade Isles: six more isles with a shrine, a sand garden and a hot spring | [Play](https://sukonik.github.io/codemark/versions/v0.38.31/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.31/m/) | [source](https://github.com/Sukonik/codemark/commit/db838c2) |
@@ -1381,6 +1384,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Sunmere Isle (v0.39.1)
+
+Sunmere Isle.
 
 ## Jade Sea Life (v0.38.33)
 
@@ -2595,7 +2602,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.38.33). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.39.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

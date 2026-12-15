@@ -1943,21 +1943,21 @@ function roomsTab(shopId, cfg) {
       const r = G.lodge(shopId, b.dataset.room);
       if (!r.ok) return toast('You cannot take that room right now.');
       refreshHud(); closeSheet(); UI.handlers.onSleep(r.full);
-      if (r.room.kind === 'bath') { refreshMana(); toast('Soaked and steaming. Mana restored.', 'good'); }
+      if (r.room.kind === 'bath') { refreshMana(); toast('Soaked and steaming. Mana restored.', 'good'); } else if (r.room.manaFull) { refreshMana(); toast('A proper rest. Mana restored.', 'good'); }
     },
   };
 }
 // v0.13.1: ventures (data/ventures.json). One card per business; the same card shows in the shop that sells the deed and in Menu > World > Businesses.
 function ventureCard(v) {
   const S = G.S, b = S.ventures[v.id], [out] = Object.keys(v.makes), needs = Object.entries(v.needs).map(([k, n]) => `${n} ${G.item(k).name}`).join(', '), makes = Object.entries(v.makes).map(([k, n]) => `${n} ${G.item(k).name}`).join(', ');
-  if (!b) { const why = G.ventureWhy(v); return `<li class="row"><span class="grow"><b>${esc(v.name)}</b><small>${esc(v.blurb)}<br>Turns ${esc(needs)} into ${esc(makes)} each day at dawn (up to ${v.manager.batchesPerDay} batches), even while you are away.</small></span><button data-vbuy="${v.id}" ${why ? 'disabled' : ''}>${why ? esc(why.replace('Needs ', '').slice(0, 22)) : v.deed.cost + ' gold'}</button></li>`; }
+  if (!b) { const why = G.ventureWhy(v); return `<li class="row"><span class="grow"><b>${esc(v.name)}</b><small>${esc(v.blurb)}<br>${needs ? `Turns ${esc(needs)} into ${esc(makes)}` : `Grows ${esc(makes)}`} each day at dawn (up to ${v.manager.batchesPerDay} batches), even while you are away.${v.fieldHands ? `<br>${v.fieldHands} field hands stay on when you buy (wages come out of the sales).` : ''}</small></span><button data-vbuy="${v.id}" ${why ? 'disabled' : ''}>${why ? esc(why.replace('Needs ', '').slice(0, 22)) : v.deed.cost + ' gold'}</button></li>`; }
   const fast = b.upgrades.includes('oven'), have = Object.entries(v.needs).every(([k, n]) => (b.stock[k] || 0) >= n), full = b.out + v.makes[out] > v.capacity;
   const status = full ? 'Idle: storeroom full' : have ? `Ready for dawn${fast ? ' (double batches)' : ''}` : 'Idle: needs ' + Object.keys(v.needs).filter(k => (b.stock[k] || 0) < v.needs[k]).map(k => G.item(k).name).join(', ');
   const pct = have && !full ? 100 : 0, stock = Object.entries(v.needs).map(([k, n]) => `${G.item(k).name} ${b.stock[k] || 0}`).join(' · '), carry = Object.keys(v.needs).reduce((a, k) => a + (S.inv[k] || 0), 0);
   const ups = v.upgrades.map(u => b.upgrades.includes(u.id) ? `<li class="row"><span class="grow"><b>${esc(u.name)}</b><small>${esc(u.desc)}</small></span><span class="num">Owned</span></li>` : `<li class="row"><span class="grow"><b>${esc(u.name)}</b><small>${esc(u.desc)}</small></span><button data-vup="${v.id}|${u.id}" ${S.gold >= u.cost ? '' : 'disabled'}>${u.cost} gold</button></li>`).join('');
   const led = b.ledger ? ledgerText(b.ledger, G.item(out).name) : 'The first report arrives at dawn.';
   return `<h3 class="section">${esc(v.name)}</h3><ul class="list">
-    <li class="row"><span class="grow"><b>${esc(status)}</b><div class="meter"><i style="width:${pct}%"></i></div><small>Stock: ${esc(stock)}</small></span></li>
+    <li class="row"><span class="grow"><b>${esc(status)}</b><div class="meter"><i style="width:${pct}%"></i></div><small>${stock ? 'Stock: ' + esc(stock) : 'Fields: ' + esc(Object.keys(v.makes).map(k => G.item(k).name).join(', '))}${v.fieldHands ? ' · ' + v.fieldHands + ' field hands' : ''}</small></span></li>
     ${v.choices ? `<li class="row"><span class="grow"><b>Sells</b><small>Choose what the shop makes. Changing it clears the shelves.</small></span><select data-vchoice="${v.id}" aria-label="What the shop sells">${v.choices.map(c => `<option value="${c.id}" ${c.id === v.choice ? 'selected' : ''}>${esc(c.label)}</option>`).join('')}</select></li>` : ''}
     <li class="row"><span class="grow"><b>${esc(G.item(out).name)} ready</b><small>Holds ${v.capacity}</small></span><span class="num">${b.out}</span><button data-vtake="${v.id}" ${b.out ? '' : 'disabled'}>Take</button></li>
     <li class="row"><span class="grow"><b>Stock the shelves</b><small>Puts what you carry (${esc(needs)} per batch) into the business</small></span><button data-vstock="${v.id}" ${carry ? '' : 'disabled'}>Stock</button></li>

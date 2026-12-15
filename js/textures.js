@@ -15,8 +15,8 @@ function canvas(scene, key, w, h, draw) {
 function ellipse(ctx, x, y, rx, ry, fill) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); }
 function circle(ctx, x, y, r, fill) { ellipse(ctx, x, y, r, r, fill); }
 
-export const TILE_INDEX = { '.': 0, ',': 1, ':': 2, 'P': 3, '~': 4, '=': 5, 's': 6, 'H': 7, 'n': 8, 'j': 9, 'k': 10, 'T': 0, 'R': 1, 'Q': 11, 'W': 6, 'J': 9, 'V': 9, 'B': 9, 'A': 0, 'Y': 0, 'G': 0, 'K': 0, 'b': 0, '%': 11, '^': 12 };   // %: basalt floor and ^: lava (v0.25 Yuhold); j: jungle floor (v0.11); J, V, B stand on it
-export const SOLID = new Set(['^', '~', 'T', 'R', 'Q', 'H', 'J', 'V', 'A', 'Y', 'G', 'K', 'b']);   // v0.18.5: apple, pear, grape and kiwi plants are solid too
+export const TILE_INDEX = { '.': 0, ',': 1, ':': 2, 'P': 3, '~': 4, '=': 5, 's': 6, 'H': 7, 'n': 8, 'j': 9, 'k': 10, 'T': 0, 'R': 1, 'Q': 11, 'W': 6, 'J': 9, 'V': 9, 'B': 9, 'A': 0, 'Y': 0, 'G': 0, 'K': 0, 'b': 0, '%': 11, '^': 12, 'ρ': 13, 'τ': 14, 'κ': 15 };   // %: basalt floor and ^: lava (v0.25 Yuhold); j: jungle floor (v0.11); J, V, B stand on it
+export const SOLID = new Set(['κ', '^', '~', 'T', 'R', 'Q', 'H', 'J', 'V', 'A', 'Y', 'G', 'K', 'b']);   // v0.18.5: apple, pear, grape and kiwi plants are solid too
 
 // v0.33.1 reef fish companions: one small paper-cut fish per entry in data/pets.json "fishes" (color, fin, stripe)
 export function makeFishPets(scene, list) {
@@ -30,7 +30,7 @@ export function makeFishPets(scene, list) {
 }
 export function makeTileset(scene) {
   const T = 32;
-  canvas(scene, 'tiles', T * 13, T, (ctx) => {
+  canvas(scene, 'tiles', T * 16, T, (ctx) => {
     const r = rng(11);
     const speckle = (ox, base, dots, n) => {
       ctx.fillStyle = base; ctx.fillRect(ox, 0, T, T);
@@ -66,6 +66,14 @@ export function makeTileset(scene) {
     speckle(T * 11, '#4a4048', ['#5a4f58', '#3c333c', '#6a5a60', '#352c34'], 30);                                // basalt floor (v0.25 Yuhold)
     speckle(T * 12, '#c8400f', ['#ff8a1c', '#e0560f', '#ffcc3a', '#8a2a0a'], 40);                               // lava (v0.25 Yuhold): solid, glowing
     speckle(T * 10, '#2e5026', ['#3d6a2c', '#243e1f', '#6a9a34', '#7ab83a', '#4a3a5a'], 44);                          // dark Deep Rot floor (v0.11)
+    // v0.38.34 Jade Heartland: flooded paddy (walkable), tea terrace (walkable) and karst limestone (solid)
+    ctx.fillStyle = '#7aa85a'; ctx.fillRect(T * 13, 0, T, T);
+    ctx.fillStyle = '#9ccbc0'; for (let y = 4; y < T; y += 8) { ctx.fillRect(T * 13 + 2, y, T - 4, 4); } ctx.fillStyle = '#5f9a4a'; for (let x = 6; x < T; x += 8) ctx.fillRect(T * 13 + x, 0, 2, T);
+    ctx.fillStyle = '#4f8a3a'; ctx.fillRect(T * 14, 0, T, T);
+    for (let y = 0; y < T; y += 8) { ctx.fillStyle = y % 16 ? '#5e9a44' : '#3f7a30'; ctx.fillRect(T * 14, y, T, 6); ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(T * 14, y + 6, T, 2); }
+    speckle(T * 15, '#b9bfae', ['#cdd2c2', '#a2a99a', '#8d9a84', '#7a9a62'], 30);
+    ctx.fillStyle = 'rgba(0,0,0,.16)'; [[2, 8, 20, 3], [10, 22, 20, 3]].forEach(([x, y, w, h]) => ctx.fillRect(T * 15 + x, y, w, h));
+    ctx.fillStyle = 'rgba(90,140,70,.45)'; ctx.fillRect(T * 15, 0, T, 4);
   });
 }
 
@@ -824,6 +832,7 @@ export function makeTrees(scene, trees) {
     palm: (c, t) => { for (let a = 0; a < 7; a++) { const ang = -Math.PI + a * (Math.PI / 6); c.strokeStyle = a % 2 ? t.leaf : t.leaf2; c.lineWidth = 4; c.beginPath(); c.moveTo(24, 16); c.quadraticCurveTo(24 + Math.cos(ang) * 12, 6 + Math.sin(ang) * 10, 24 + Math.cos(ang) * 19, 14 + Math.sin(ang) * 4 + 6); c.stroke(); } },
     flat: (c, t) => { ellipse(c, 22, 18, 20, 7, t.leaf); ellipse(c, 14, 15, 11, 5, t.leaf2); ellipse(c, 31, 14, 10, 5, t.leaf2); },
     baobab: (c, t) => { ellipse(c, 22, 10, 18, 7, t.leaf); ellipse(c, 12, 8, 8, 5, t.leaf2); ellipse(c, 32, 8, 8, 5, t.leaf2); },
+    bamboo: (c, t) => { for (const [x, h] of [[12, 40], [19, 46], [26, 38], [33, 44]]) { c.fillStyle = t.leaf; c.fillRect(x, 50 - h, 4, h); c.fillStyle = t.leaf2; for (let y = 50 - h + 6; y < 50; y += 9) c.fillRect(x - 1, y, 6, 2); ellipse(c, x + 2, 50 - h, 6, 3, t.leaf2); } },
     banana: (c, t) => { for (const [x, y, rx, ry] of [[10, 18, 10, 4], [34, 18, 10, 4], [14, 8, 11, 4], [30, 8, 11, 4], [22, 3, 4, 8]]) ellipse(c, x, y, rx, ry, t.leaf); ellipse(c, 22, 18, 5, 5, t.leaf2); },
   };
   for (const t of trees || []) canvas(scene, 'tree_' + t.id, 44, 56, (ctx) => {
