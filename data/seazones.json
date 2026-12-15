@@ -185,6 +185,42 @@
    ],
    "level": 3,
    "blurb": "Dark open water to the west. Nobody has charted past here. DRAFT."
+  },
+  {
+   "id": "sz_jade_north",
+   "name": "The Pale Shoals",
+   "rect": [
+    440,
+    14,
+    599,
+    79
+   ],
+   "level": 2,
+   "blurb": "Shallow, pale water over white sand. Easy to run aground, easy to find a good anchorage. DRAFT."
+  },
+  {
+   "id": "sz_jade_east",
+   "name": "The Lantern Shallows",
+   "rect": [
+    600,
+    57,
+    689,
+    298
+   ],
+   "level": 2,
+   "blurb": "A warm strip of water along the eastern coast, where the lantern light carries. DRAFT."
+  },
+  {
+   "id": "sz_jade_south",
+   "name": "The Whisper Deeps",
+   "rect": [
+    440,
+    261,
+    599,
+    298
+   ],
+   "level": 3,
+   "blurb": "Deep and oddly quiet. Boats here speak in low voices. DRAFT."
   }
  ]
 }

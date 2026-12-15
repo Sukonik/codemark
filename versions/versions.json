@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.38.31",
+   "name": "Jade Isles",
+   "date": "2026-12-14",
+   "commit": "db838c2",
+   "summary": "Six more isles in the Jade Sea, each with a building of its own: a red pagoda shrine, a stilt boathouse, a teahouse, a lotus pavilion, a raked sand garden and a hot spring.",
+   "highlights": [
+    "Six new isles: Crimson Cross, Longwater Reef, Twinwake Reef, Discovery Reef, Lantern Island, Whisper Cay",
+    "A pagoda, boathouse, teahouse, lotus pavilion, sand garden and hot spring",
+    "A chest on every isle and three more named waters"
+   ],
+   "screenshots": [
+    "crimson-cross.jpg",
+    "longwater-boathouse.jpg",
+    "twinwake-teahouse.jpg",
+    "discovery-pavilion.jpg",
+    "lantern-garden.jpg",
+    "whisper-spring.jpg",
+    "phone-whisper-spring.jpg"
+   ]
+  },
+  {
    "version": "v0.38.30",
    "name": "The Jade Sea",
    "date": "2026-12-14",
