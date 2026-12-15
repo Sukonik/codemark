@@ -229,6 +229,54 @@
      ]
     ]
    }
+  },
+  {
+   "id": "voices",
+   "name": "The Golden Voices rehearse",
+   "w": 2,
+   "need": {
+    "group": "The Golden Voices",
+    "n": 2
+   },
+   "lines": [
+    "Two of the Golden Voices have found the parlor piano, and then a third song, and then an audience.",
+    "The harmonies are better than they have any right to be. The house stops to listen."
+   ],
+   "reward": {
+    "xp": [
+     "music",
+     40
+    ],
+    "heal": 0.3,
+    "aff": 2
+   }
+  },
+  {
+   "id": "sisters",
+   "name": "Sisters at supper",
+   "w": 2,
+   "need": {
+    "group": "sisters",
+    "n": 2
+   },
+   "lines": [
+    "The sisters are at the table with a very long argument and an even longer dinner.",
+    "You are, as usual, asked to settle it. You eat more soup and say 'both of you are right'. It works, somehow."
+   ],
+   "reward": {
+    "heal": 0.5,
+    "aff": 3,
+    "item": [
+     [
+      "bread",
+      2
+     ],
+     [
+      "honey",
+      1
+     ]
+    ]
+   }
   }
  ]
 }

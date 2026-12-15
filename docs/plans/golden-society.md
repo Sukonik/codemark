@@ -93,3 +93,6 @@ Every few days, when someone lives at one of your homes, something small is set 
 
 ## Built: Trophies and Victory Celebrations (v0.38.27, DRAFT)
 Beat a boss and, the next morning, the household throws a victory celebration at the first of your homes with someone living there (it jumps the queue of household events): a scene, a feast, healing, affection, a little Stewardship experience and food. Every boss you have beaten also becomes a trophy you can hang in the Hall of Memories (Property > Furnish and display > Hall of Memories). Old saves start from the bosses they already beat, so nothing is celebrated twice. Urulok's trophy is a plain gold cup: his art stays his own.
+
+## Built: Golden Bonds (v0.38.28, DRAFT)
+A deeper tier of lines for all 16 members: three more kinship lines after 40 days of kinship and three more romance lines after 60 days of romance (96 new lines, data `golden_bonds.json`, joined to the existing talk pool). When two group-mates (the Kingswell sisters, the Highgarden sisters, the Golden Voices, the Iron Roses) live in the same home, you sometimes overhear a short exchange when you talk to one of them (once a day per home). Two new household events: The Golden Voices rehearse and Sisters at supper. Politics still shape lines only.

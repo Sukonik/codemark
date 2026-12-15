@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.38.28",
+   "name": "Golden Bonds",
+   "date": "2026-12-14",
+   "commit": "5ae736e",
+   "summary": "The Golden Society grows closer: deeper kinship and romance lines for all 16 members, sisters and bandmates chatting when they live under one roof, and two new household events.",
+   "highlights": [
+    "96 new kinship and romance lines for the 16 members",
+    "Overheard scenes between sisters and bandmates",
+    "Two new events: the Golden Voices and Sisters at supper"
+   ],
+   "screenshots": [
+    "overhear-1.jpg",
+    "overhear-2.jpg",
+    "phone-overhear-2.jpg"
+   ]
+  },
+  {
    "version": "v0.38.27",
    "name": "Trophies",
    "date": "2026-12-14",
