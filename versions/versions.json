@@ -4,7 +4,7 @@
    "version": "v0.39.2.1",
    "name": "World Map and the Reef",
    "date": "2026-12-15",
-   "commit": "pending",
+   "commit": "b67358b",
    "summary": "A friendlier World Map (floating zoom, find me, drag and pinch), a rumor marker and Lumen hint that lead you to the underwater city, and a clear Tidegate path.",
    "highlights": [
     "Floating zoom and Find me buttons, wheel, drag and pinch zoom",
