@@ -71,9 +71,11 @@ export function makeTileset(scene) {
     ctx.fillStyle = '#9ccbc0'; for (let y = 4; y < T; y += 8) { ctx.fillRect(T * 13 + 2, y, T - 4, 4); } ctx.fillStyle = '#5f9a4a'; for (let x = 6; x < T; x += 8) ctx.fillRect(T * 13 + x, 0, 2, T);
     ctx.fillStyle = '#4f8a3a'; ctx.fillRect(T * 14, 0, T, T);
     for (let y = 0; y < T; y += 8) { ctx.fillStyle = y % 16 ? '#5e9a44' : '#3f7a30'; ctx.fillRect(T * 14, y, T, 6); ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fillRect(T * 14, y + 6, T, 2); }
-    speckle(T * 15, '#b9bfae', ['#cdd2c2', '#a2a99a', '#8d9a84', '#7a9a62'], 30);
-    ctx.fillStyle = 'rgba(0,0,0,.16)'; [[2, 8, 20, 3], [10, 22, 20, 3]].forEach(([x, y, w, h]) => ctx.fillRect(T * 15 + x, y, w, h));
-    ctx.fillStyle = 'rgba(90,140,70,.45)'; ctx.fillRect(T * 15, 0, T, 4);
+    ctx.fillStyle = '#9fa89a'; ctx.fillRect(T * 15, 0, T, T);                                                   // karst: a limestone tower, vertical striations, dark crevices and moss
+    for (let i = 0; i < 8; i++) { ctx.fillStyle = i % 2 ? '#b8c0b0' : '#8c9688'; ctx.fillRect(T * 15 + i * 4, 0, 3, T); }
+    ctx.fillStyle = '#5c685a'; for (const [x, y, h] of [[5, 2, 12], [14, 10, 16], [23, 4, 14], [9, 20, 10]]) ctx.fillRect(T * 15 + x, y, 2, h);
+    ctx.fillStyle = 'rgba(80,130,60,.7)'; for (const [x, y, w] of [[0, 0, 14], [16, 1, 16], [4, 26, 12], [20, 24, 10]]) ctx.fillRect(T * 15 + x, y, w, 3);
+    ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fillRect(T * 15, 0, 3, T);
   });
 }
 

@@ -9432,7 +9432,7 @@
         "who": "Owner of Golden Pineapple Estate, age 66.",
         "unique": "Works on an established estate in Kingdom 8's countryside.",
         "design": {
-          "appearance": "Braid hair, leather, basket.",
+          "appearance": "Ponytail hair, leather, basket.",
           "signature": "basket",
           "hook": "An estate that changes owners and keeps its people."
         },
@@ -9522,7 +9522,7 @@
         "who": "Owner of Passion Valley Manor, age 61.",
         "unique": "Works on an established estate in Kingdom 8's countryside.",
         "design": {
-          "appearance": "Short hair, coat, ladle.",
+          "appearance": "Buzz hair, coat, ladle.",
           "signature": "ladle",
           "hook": "An estate that changes owners and keeps its people."
         },
@@ -9582,8 +9582,8 @@
         "who": "Owner of Crimson Hibiscus Manor, age 58.",
         "unique": "Works on an established estate in Kingdom 8's countryside.",
         "design": {
-          "appearance": "Bob hair, dress, basket.",
-          "signature": "basket",
+          "appearance": "Short hair, apron, herb.",
+          "signature": "herb",
           "hook": "An estate that changes owners and keeps its people."
         },
         "setting": "Kingdom 8",
@@ -9627,8 +9627,8 @@
         "who": "Owner of Mandarin Coast Estate, age 69.",
         "unique": "Works on an established estate in Kingdom 8's countryside.",
         "design": {
-          "appearance": "Slick hair, coat, basket.",
-          "signature": "basket",
+          "appearance": "Slick hair, leather, ladle.",
+          "signature": "ladle",
           "hook": "An estate that changes owners and keeps its people."
         },
         "setting": "Kingdom 8",
@@ -9653,12 +9653,12 @@
       },
       {
         "name": "Mirai Abara",
-        "where": "Sunmere Isle",
-        "who": "Field hand at Mandarin Coast Estate.",
+        "where": "Kingdom 8",
+        "who": "Field hand at Golden Harvest Manor.",
         "unique": "Works on an established estate in Kingdom 8's countryside.",
         "design": {
-          "appearance": "Short hair, dress, ladle.",
-          "signature": "ladle",
+          "appearance": "Ponytail hair, dress, satchel.",
+          "signature": "satchel",
           "hook": "An estate that changes owners and keeps its people."
         },
         "setting": "Kingdom 8",
@@ -9689,6 +9689,801 @@
         "design": {
           "appearance": "Slick hair, apron, basket.",
           "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Master Liang Tao",
+        "where": "Kingdom 8",
+        "who": "Owner of Jadeleaf Manor, age 71.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, leather, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Kalani Bellamy",
+        "where": "Kingdom 8",
+        "who": "Field hand at Jadeleaf Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Ponytail hair, dress, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Teo Anwar",
+        "where": "Kingdom 8",
+        "who": "Field hand at Jadeleaf Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Swept hair, leather, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Anahi Lindqvist",
+        "where": "Kingdom 8",
+        "who": "Field hand at Jadeleaf Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Ponytail hair, apron, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Mirai Moreau",
+        "where": "Kingdom 8",
+        "who": "Field hand at Jadeleaf Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, dress, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Madame Ilse Quan",
+        "where": "Kingdom 8",
+        "who": "Owner of Silver Blossom Manor, age 62.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bun hair, apron, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ming Lindqvist",
+        "where": "Kingdom 8",
+        "who": "Field hand at Silver Blossom Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Braid hair, dress, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Tomas Lindqvist",
+        "where": "Kingdom 8",
+        "who": "Field hand at Silver Blossom Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Braid hair, dress, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Kito Quill",
+        "where": "Kingdom 8",
+        "who": "Field hand at Silver Blossom Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Swept hair, coat, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Fen Fairweather",
+        "where": "Kingdom 8",
+        "who": "Field hand at Silver Blossom Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Swept hair, coat, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Dowager Suyin Hale",
+        "where": "Kingdom 8",
+        "who": "Owner of Golden Harvest Manor, age 64.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, leather, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ryo Tanaka",
+        "where": "Kingdom 8",
+        "who": "Field hand at Golden Harvest Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Buzz hair, apron, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Pia Fairweather",
+        "where": "Kingdom 8",
+        "who": "Field hand at Golden Harvest Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Swept hair, coat, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Hoku Pell",
+        "where": "Kingdom 8",
+        "who": "Field hand at Golden Harvest Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Ponytail hair, apron, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Joss Lindqvist",
+        "where": "Kingdom 8",
+        "who": "Field hand at Golden Harvest Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bob hair, apron, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Maile Bellamy",
+        "where": "Kingdom 8",
+        "who": "Field hand at Golden Harvest Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Braid hair, apron, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Old Teo Abara",
+        "where": "Kingdom 8",
+        "who": "Owner of Emerald Fields Manor, age 68.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Slick hair, leather, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Oren Tanaka",
+        "where": "Kingdom 8",
+        "who": "Field hand at Emerald Fields Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Buzz hair, apron, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Mirai Ferreira",
+        "where": "Kingdom 8",
+        "who": "Field hand at Emerald Fields Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bob hair, apron, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Elio Moreau",
+        "where": "Kingdom 8",
+        "who": "Field hand at Emerald Fields Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Braid hair, apron, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Maile Abara",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Golden Pineapple Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Ponytail hair, apron, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Kalani Rook",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Golden Pineapple Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bun hair, dress, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Mirai Khan",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Golden Pineapple Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Slick hair, apron, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Noa Haru",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Golden Pineapple Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Slick hair, coat, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Noa Quill",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Golden Pineapple Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Swept hair, coat, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Zuri Quill",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Passion Valley Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Ponytail hair, leather, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ravi Sato",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Passion Valley Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Slick hair, coat, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ilan Okoye",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Passion Valley Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Swept hair, leather, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Wen Quill",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Crimson Hibiscus Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bob hair, dress, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Bree Ferreira",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Crimson Hibiscus Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Slick hair, apron, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Pia Okoye",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Mandarin Coast Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, apron, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Zuri Fairweather",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Mandarin Coast Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Swept hair, apron, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Tomas Tidewater",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Mandarin Coast Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Ponytail hair, apron, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Bree Sato",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Mandarin Coast Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, coat, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Oren Delacroix",
+        "where": "Kingdom 8",
+        "who": "Field hand at Jadeleaf Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Ponytail hair, leather, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ryo Ferreira",
+        "where": "Kingdom 8",
+        "who": "Field hand at Jadeleaf Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bob hair, leather, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Tavi Anwar",
+        "where": "Kingdom 8",
+        "who": "Field hand at Jadeleaf Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, coat, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Wen Wu",
+        "where": "Kingdom 8",
+        "who": "Field hand at Jadeleaf Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Swept hair, apron, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Joss Delacroix",
+        "where": "Kingdom 8",
+        "who": "Field hand at Silver Blossom Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Braid hair, leather, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Joss Khan",
+        "where": "Kingdom 8",
+        "who": "Field hand at Silver Blossom Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Swept hair, leather, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Noa Bellamy",
+        "where": "Kingdom 8",
+        "who": "Field hand at Silver Blossom Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, leather, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Kalani Tidewater",
+        "where": "Kingdom 8",
+        "who": "Field hand at Silver Blossom Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bun hair, apron, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Joss Loomis",
+        "where": "Kingdom 8",
+        "who": "Field hand at Golden Harvest Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Ponytail hair, apron, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Hoku Tanaka",
+        "where": "Kingdom 8",
+        "who": "Field hand at Golden Harvest Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, apron, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Suki Quill",
+        "where": "Kingdom 8",
+        "who": "Field hand at Golden Harvest Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Slick hair, apron, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Teo Wu",
+        "where": "Kingdom 8",
+        "who": "Field hand at Golden Harvest Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Buzz hair, coat, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Tomas Anwar",
+        "where": "Kingdom 8",
+        "who": "Field hand at Golden Harvest Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, apron, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Teo Haru",
+        "where": "Kingdom 8",
+        "who": "Field hand at Emerald Fields Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Swept hair, coat, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Kito Haru",
+        "where": "Kingdom 8",
+        "who": "Field hand at Emerald Fields Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bob hair, apron, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Maile Tanaka",
+        "where": "Kingdom 8",
+        "who": "Field hand at Emerald Fields Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bob hair, apron, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Wen Ferreira",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Golden Pineapple Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bob hair, dress, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Teo Quill",
+        "where": "Sunmere Isle",
+        "who": "Field hand at Golden Pineapple Estate.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Swept hair, coat, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ilan Tanaka",
+        "where": "Kingdom 8",
+        "who": "Field hand at Golden Harvest Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, apron, satchel.",
+          "signature": "satchel",
           "hook": "An estate that changes owners and keeps its people."
         },
         "setting": "Kingdom 8",
