@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.39.3",
+   "name": "Inn Transporter",
+   "date": "2026-12-15",
+   "commit": "d8d492d",
+   "summary": "Fast travel to any inn you have visited, once you have reached Kingdom 4. A plane button you can turn on or off in System, clues for places you have not reached, and a guide to ones you have not visited.",
+   "highlights": [
+    "The Inn Transporter arrives when you reach Kingdom 4",
+    "A plane button on screen, switchable in System",
+    "Visited inns travel; unvisited ones show distance and a Guide me button",
+    "Unreached kingdoms show a clue for how to get there",
+    "Not usable at sea, underwater or in a fight"
+   ],
+   "screenshots": [
+    "received.jpg",
+    "panel.jpg",
+    "locked.jpg",
+    "arrived.jpg",
+    "phone-panel.jpg"
+   ]
+  },
+  {
    "version": "v0.39.2.1",
    "name": "World Map and the Reef",
    "date": "2026-12-15",

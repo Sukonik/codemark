@@ -193,7 +193,7 @@ export function startHud() {
     r.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); locateBest(); } }; }
   wireLocateButton(); { const tt = $('questTrack'); if (tt) tt.addEventListener('click', e => { if (e.target.closest('[data-qtx]')) { e.stopPropagation(); dismissedQuest = lastQuestHtml; refreshQuest(); refreshCompassGuide(); return; } const b = e.target.closest('[data-locate]'); if (b) { e.stopPropagation(); locate(b.dataset.locate); } }); }
   $('btnVehicle').onclick = () => { if (G.vehRiding()) { toast(G.vehDismount().msg, 'good'); refreshHud(); } else openMenu('vehicle'); };
-  $('btnDog').onclick = () => UI.onDog && UI.onDog(); $('btnCat').onclick = () => UI.onCat && UI.onCat(); $('btnEagle').onclick = () => UI.onEagle && UI.onEagle(); if ($('btnFish')) $('btnFish').onclick = () => UI.onFish && UI.onFish();
+  if ($('btnTransport')) $('btnTransport').onclick = () => openTransporter(); $('btnDog').onclick = () => UI.onDog && UI.onDog(); $('btnCat').onclick = () => UI.onCat && UI.onCat(); $('btnEagle').onclick = () => UI.onEagle && UI.onEagle(); if ($('btnFish')) $('btnFish').onclick = () => UI.onFish && UI.onFish();
   if (!window.__spellTimer) window.__spellTimer = setInterval(() => { if (G.S && !$('hud').hidden) { refreshSpellBar(); refreshCastBtn(); } }, 300);
   G.on(t => { if (t === 'spell' || t === 'load') refreshSpellBar(); });
   $('sheetClose').onclick = closeSheet;
@@ -219,6 +219,7 @@ export function refreshHud() {
   refreshWeaponIcon();
   refreshLocateButton();
   { const p = G.S.prefs || {}; $('btnCombat').hidden = !p.combatButton; document.body.classList.toggle('has-combat', !!p.combatButton); document.body.classList.toggle('lefty', !!p.leftHanded); }   // v0.26.4.1
+  { const tb = $('btnTransport'); if (tb) tb.hidden = !(G.S.prefs?.transportButton !== false && G.transporterOwned()); }   // v0.39.3
   { const vb = $('btnVehicle'); if (vb) { vb.hidden = !(G.S.prefs?.vehicleButton && G.vehOwned().length); vb.classList.toggle('on', G.vehRiding()); } }
   { const r = $('btnRide'); if (r) { r.hidden = false; r.classList.toggle('on', !!G.S.mounts?.riding); r.setAttribute('aria-pressed', !!G.S.mounts?.riding); }
     for (const [k, id] of [['dog', 'btnDog'], ['cat', 'btnCat'], ['eagle', 'btnEagle'], ['fish', 'btnFish']]) { const d = $(id); if (d) { d.hidden = (k === 'fish' && !G.fishOn()) || G.S.pets?.buttons?.[k] === false || (k !== 'dog' && !G.S.pets?.buttons?.[k]); d.classList.toggle('on', !!G.petOutId(k)); } } }
@@ -1236,7 +1237,7 @@ function wmHtml() {
   WM.syncDiscovered(); const d = WM.dims(), nav = compassNav(), mk = WM.markers(), you = WM.youAt(), cnt = WM.counts(), pct = (v, t) => (v / t * 100).toFixed(2) + '%';
   const sel = mk.find(m => m.id === wmView.sel), full = !!wmFull;
   const tool = (a, label, on = false) => `<button class="r-btn r-btn--sm ${on ? 'r-btn--default' : 'r-btn--outline'}" data-wm="${a}" ${on ? 'aria-pressed="true"' : ''}>${label}</button>`;
-  const tools = `<div class="wmTools" role="group" aria-label="Map tools">${tool('zout', 'Zoom −')}<span class="wmZ" aria-live="polite">${wmView.zoom}×</span>${tool('zin', 'Zoom +')}${tool('me', 'Find me')}${tool('place', wmView.placing ? 'Cancel marker' : 'Place marker', wmView.placing)}${nav.waypoint ? tool('clear', 'Clear marker') : ''}${tool('full', full ? 'Standard map' : 'Full screen')}${full ? tool('close', 'Close') : ''}</div>`;
+  const tools = `<div class="wmTools" role="group" aria-label="Map tools">${tool('zout', 'Zoom −')}<span class="wmZ" aria-live="polite">${wmView.zoom}×</span>${tool('zin', 'Zoom +')}${tool('me', 'Find me')}${G.transporterOwned() ? tool('transport', '✈️ Transporter') : ''}${tool('place', wmView.placing ? 'Cancel marker' : 'Place marker', wmView.placing)}${nav.waypoint ? tool('clear', 'Clear marker') : ''}${tool('full', full ? 'Standard map' : 'Full screen')}${full ? tool('close', 'Close') : ''}</div>`;
   const lab = WM.labels().map(l => `<span class="wmLb${l.on ? ' on' : ''}${l.kingdom ? ' k' : ''}${l.unknown ? ' unk' : ''}" style="left:${pct(l.x, d.w)};top:${pct(l.my, d.h)}">${esc(l.text)}</span>`).join('');
   const pins = mk.filter(m => m.major || wmView.zoom >= 2 || m.id === wmView.sel).map(m => `<button class="wmMk k-${m.kind}${m.charted ? ' charted' : ''}${m.id === wmView.sel ? ' sel' : ''}" style="left:${pct(m.x, d.w)};top:${pct(m.my, d.h)}" data-wmk="${m.id}" aria-label="${esc(m.name)} (${esc(m.kindLabel)})" title="${esc(m.name)}">${WM.iconSvg(m.icon, 15)}</button>`).join('');
   const wp = nav.waypoint ? `<span class="wmPin" style="left:${pct(nav.waypoint.x, d.w)};top:${pct(nav.waypoint.y + WM.oy(), d.h)}" title="Your marker">${WM.iconSvg('pin', 22)}</span>` : '';
@@ -1287,6 +1288,7 @@ function wmBind(root, redo) {
     if (b) {
       const a = b.dataset.wm, nav = compassNav();
       if (a === 'zin' || a === 'zout') { zoomBy(root, a === 'zin' ? 1 : -1); return again(); }
+      else if (a === 'transport') { if (wmFull) wmClose(true); openTransporter(); return; }
       else if (a === 'place') wmView.placing = !wmView.placing;
       else if (a === 'clear') { nav.waypoint = null; if (nav.guide?.kind === 'waypoint') nav.guide = null; refreshCompassGuide(); }
       else if (a === 'guide') { const m = WM.markers().find(x => x.id === wmView.sel); if (m) { const p = { x: m.x, y: m.y, label: m.name }; nav.waypoint = p; nav.guide = { kind: 'waypoint', point: p }; nav.show = true; refreshCompassGuide(); toast(`Guiding you to ${m.name}.`, 'good'); } }
@@ -2315,6 +2317,20 @@ function dogsTab(forSale, atShop = false) {
     },
   };
 }
+// v0.39.3 the Inn Transporter: one list, a kingdom at a time. Visited towns travel; towns you have not visited are greyed; kingdoms you have not reached are locked.
+export function openTransporter() {
+  if (!G.transporterOwned()) return toast('You do not have the Inn Transporter yet. You receive it when you reach Kingdom 4.');
+  openSheet('Inn Transporter', [{
+    id: 'tp', label: 'Travel',
+    render: () => `<p class="note">Pick an inn you have visited and the Transporter takes you there (about 30 minutes pass). It will not work at sea, underwater or in a fight.</p>${G.transporterList().map(r => r.reached
+      ? `<h3 class="section">${esc(r.name)}</h3><ul class="list">${r.inns.map(i => `<li class="row"><span class="grow"><b>${esc(i.name)}</b><small>${esc(i.town)}${i.visited ? '' : ` · not visited yet. About ${i.dist} steps to the ${esc(i.dir)}.`}</small></span>${i.visited ? `<button data-tp="${esc(i.shop)}">Travel</button>` : `<button class="ghost" data-tg="${esc(i.shop)}">Guide me</button>`}</li>`).join('')}</ul>`
+      : `<h3 class="section">${esc(r.name.split(':')[0])}</h3><ul class="list"><li class="row"><span class="grow"><b>Not reached yet</b><small>${esc(r.clue || 'The Transporter only works in kingdoms you have reached.')}</small></span><button disabled>Locked</button></li></ul>`).join('')}`,
+    bind: body => body.onclick = e => {
+      const g = e.target.closest('[data-tg]'); if (g) { const i = G.transporterList().flatMap(r => r.inns).find(x => x.shop === g.dataset.tg); if (i?.door) { const nav = compassNav(), pt = { x: i.door[0], y: i.door[1] + 1, label: i.name }; nav.waypoint = pt; nav.guide = { kind: 'waypoint', point: pt }; nav.show = true; refreshCompassGuide(); closeSheet(); toast(`The compass will guide you to ${i.name}.`, 'good'); } return; }
+      const b = e.target.closest('[data-tp]'); if (!b || b.disabled) return; closeSheet(); UI.onTransport && UI.onTransport(b.dataset.tp);
+    },
+  }]);
+}
 export function openDogShop(kind) {
   const b = G.D.world.buildings.find(x => x.id === kind);
   openSheet(b.name, [dogsTab(() => true, true)]);
@@ -2540,6 +2556,7 @@ function renderSettings() {
     <li class="row"><span class="grow"><b>Left-handed layout</b><small>Off by default. Flips the bottom controls: the stick moves to the right and the action, combat and weapon buttons move to the left.</small></span><label class="switch"><input type="checkbox" data-pref="leftHanded" ${p.leftHanded ? 'checked' : ''}> ${p.leftHanded ? 'On' : 'Off'}</label></li>
     </ul>
     <h3 class="section">Navigation 📍</h3><ul class="list">
+    <li class="row"><span class="grow"><b>Transporter button ✈️</b><small>On by default once you own the Inn Transporter (you receive it when you reach Kingdom 4). Shows a button on screen that takes you to an inn in a town you have visited. Turn it off here if you would rather keep the screen clean; the World Map and the Menu still open it.</small></span><label class="switch"><input type="checkbox" data-pref="transportButton" ${p.transportButton !== false ? 'checked' : ''}> ${p.transportButton !== false ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Locate pin button 📍</b><small>Off by default. Adds a pin button beside the action button. Tap it to be guided to your quest (tap again to stop). Hold it to open the Quest Compass. The 7 key does the same.</small></span><label class="switch"><input type="checkbox" data-pref="locateButton" ${p.locateButton ? 'checked' : ''}> ${p.locateButton ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Offer to locate new quests</b><small>On by default. When you take a quest, a yes or no asks if you want the compass to guide you there.</small></span><label class="switch"><input type="checkbox" data-pref="locatePrompt" ${p.locatePrompt ? 'checked' : ''}> ${p.locatePrompt ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Locate offer after talks</b><small>Off by default. After you talk to a quest giver or a hostage, a yes or no offers to locate where to go next.</small></span><label class="switch"><input type="checkbox" data-pref="locateDialog" ${p.locateDialog ? 'checked' : ''}> ${p.locateDialog ? 'On' : 'Off'}</label></li>

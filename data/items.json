@@ -3154,6 +3154,16 @@
    "icon": "leaf",
    "cat": "crop",
    "blurb": "Hibiscus flowers, grown on the estates of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "inn_transporter",
+   "name": "Inn Transporter",
+   "value": 0,
+   "color": "#7ad0e8",
+   "quest": true,
+   "icon": "pile",
+   "cat": "quest",
+   "blurb": "A palm-sized brass disc that hums when you reach for it. Press its button and pick an inn you have visited: it takes you there. Only works in kingdoms you have reached. It cannot be sold or dropped. DRAFT."
   }
  ],
  "fishing": {
