@@ -96,3 +96,6 @@ Beat a boss and, the next morning, the household throws a victory celebration at
 
 ## Built: Golden Bonds (v0.38.28, DRAFT)
 A deeper tier of lines for all 16 members: three more kinship lines after 40 days of kinship and three more romance lines after 60 days of romance (96 new lines, data `golden_bonds.json`, joined to the existing talk pool). When two group-mates (the Kingswell sisters, the Highgarden sisters, the Golden Voices, the Iron Roses) live in the same home, you sometimes overhear a short exchange when you talk to one of them (once a day per home). Two new household events: The Golden Voices rehearse and Sisters at supper. Politics still shape lines only.
+
+## Built: Golden MarkBook (v0.38.29, DRAFT)
+MarkBook gets a Golden Society tab: how many of the 16 you have met, own the estates of and wear the rings of, grouped as the Golden Voices, the Kingswell sisters, the Highgarden sisters, the Iron Roses and the rest, with a status line for each. Each member's page gains a Golden Society block: her estate (and what it pays), the country style it is built as, where she lives now, her bond and days, her group and mates, her signature ring and perk, her romance quest progress, her keepsake and her Kingdom 7 politics. Code `goldenProfile`, `goldenRoll` in `js/state.js`, `goldenCard`, `goldenTab` in `js/ui.js`.

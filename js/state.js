@@ -2364,6 +2364,20 @@ export function cultureDo(h) {
   logEvent(`${a.label} at ${h.name}`); emit('inv'); autosave(); return { ok: true, a, first, msg: `${a.label}: +${a.xp} ${a.skill} experience${first ? `, and a keepsake: ${K.name}` : ''}` };
 }
 export const keepsakesOwned = () => Object.values(CULT()).map(a => a.keepsake).filter(k => S.inv[k.id] > 0);
+
+// ---------- Golden Society profile (v0.38.29): one card per member for the MarkBook ----------
+export function goldenProfile(id) {
+  const ed = estateDef(id), gm = (D.golden?.members || []).find(m => m.id === id); if (!ed || !gm) return null;
+  const ring = (D.gear?.gear || []).find(g => g.member === id), q = followerDef(id)?.quest, qs = q && S.followers.quests[q.id];
+  const grp = Object.entries(D.golden?.groups || {}).find(([, ids]) => ids.includes(id)), h = homeFor(id), dest = S.followers.waiting[id];
+  const lives = isActive(id) ? 'Traveling with you' : dest && homeOfDest(dest) ? `Lives at ${homeOfDest(dest).name} (${residentWhere(id) === 'in' ? 'inside' : 'outside'})` : dest ? 'Waiting at one of your properties' : 'At home in her town';
+  const kin = bondKind(id), d = relDays(id), cult = h && cultureDef(h);
+  return { id, name: gm.name, prof: gm.prof, estate: ed.estate, kingdom: ed.kingdom, owned: estateOwned(id), income: ed.gold, country: ed.country || '', group: grp ? grp[0] : '', mates: grp ? grp[1].filter(x => x !== id) : [], politics: gm.politics || '',
+    ring: ring ? { name: ring.name, perk: D.ringperks?.[ring.perk]?.text || '', owned: S.gearOwned.includes(ring.id), worn: wornIds().includes(ring.id) } : null,
+    quest: !q ? 'none' : qs?.done ? 'done' : qs ? (qs.step >= 2 ? 'Bring it back to her' : qs.step === 1 ? 'Find the keepsake' : 'Ask her about it') : 'Starts when you seal romance',
+    keepsake: cult ? { name: cult.keepsake.name, owned: S.inv[cult.keepsake.id] > 0 } : null, lives, bond: kin ? `${kin === 'romance' ? 'Romance' : 'Kinship'} (${kin === 'romance' ? d.rom : d.kin} days)` : 'No bond yet', met: !!S.markbook.met[id] };
+}
+export const goldenRoll = () => (D.golden?.members || []).map(m => goldenProfile(m.id)).filter(Boolean);
 // ---------- Furniture, weapon displays and the Hall of Memories (v0.38.22) ----------
 export const FURN = () => D.furniture || { items: [], comfort: {}, refund: 0.5 };
 export const furnItem = id => FURN().items.find(i => i.id === id) || null;

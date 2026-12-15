@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.38.29",
+   "name": "Golden MarkBook",
+   "date": "2026-12-14",
+   "commit": "c64a937",
+   "summary": "The MarkBook gets a Golden Society tab and a profile block for each of the 16 members: estate, ring, quest, keepsake, group, politics and where she lives.",
+   "highlights": [
+    "A Golden Society tab with your progress",
+    "A profile block on every member's page",
+    "Estate, ring, quest, keepsake, group and politics in one place"
+   ],
+   "screenshots": [
+    "golden-tab.jpg",
+    "golden-profile.jpg",
+    "phone-golden-tab.jpg"
+   ]
+  },
+  {
    "version": "v0.38.28",
    "name": "Golden Bonds",
    "date": "2026-12-14",

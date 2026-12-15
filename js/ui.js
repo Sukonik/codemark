@@ -1585,6 +1585,19 @@ function backupHtml() {
 }
 function mbRelationships() { const r = {}; for (const [id, m] of Object.entries(G.S.markbook.met)) r[id] = { affection: m.affection, stage: G.stageOf(m.affection), bond: G.bondKind(id), following: G.isActive(id), first: m.first, last: m.last }; return r; }
 async function mbHydrateGrid(root) { for (const el of root.querySelectorAll('[data-img]')) { const u = await Archive.url(el.dataset.img, 'thumb'); if (u && el.isConnected) el.innerHTML = `<img src="${u}" alt="">`; } }
+
+function goldenCard(id) {                                      // v0.38.29: the Golden Society block on a member's MarkBook page
+  const p = G.goldenProfile(id); if (!p) return '';
+  const row = (k, v) => `<li class="row"><span class="grow"><small>${k}</small><br><b>${v}</b></span></li>`;
+  return `<h3 class="section">Golden Society</h3><ul class="list">${row('Estate', `${esc(p.estate)} · Kingdom ${p.kingdom} · ${p.owned ? 'yours, pays ' + p.income[0] + ' to ' + p.income[1] + ' a day' : 'not yet yours'}`)}${p.country ? row('Built as', esc(p.country)) : ''}
+    ${row('Where she is', esc(p.lives))}${row('Bond', esc(p.bond))}${p.group ? row('Group', `${esc(p.group)}${p.mates.length ? ' with ' + p.mates.map(m => esc(G.npcInfo(m)?.name.split(' ')[0] || m)).join(', ') : ''}`) : ''}
+    ${p.ring ? row('Signature ring', `${esc(p.ring.name)} (${p.ring.worn ? 'worn' : p.ring.owned ? 'owned' : 'not yet'}) · ${esc(p.ring.perk)}`) : ''}${row('Her quest', esc(p.quest))}${p.keepsake ? row('Keepsake', `${esc(p.keepsake.name)} ${p.keepsake.owned ? '(collected)' : '(find it at her estate activity)'}`) : ''}${p.politics ? row('Kingdom 7 politics', esc(p.politics)) : ''}</ul>`;
+}
+function goldenTab() {
+  const roll = G.goldenRoll(), met = roll.filter(p => p.met).length, rings = roll.filter(p => p.ring?.owned).length, estates = roll.filter(p => p.owned).length;
+  const groups = ['The Golden Voices', 'The Kingswell sisters', 'The Highgarden sisters', 'The Iron Roses', ''];
+  return `<p><b>${met}</b> of 16 met · <b>${estates}</b> estates · <b>${rings}</b> signature rings. Tap a name to open her page.</p>${groups.map(g => { const ms = roll.filter(p => p.group === g); if (!ms.length) return ''; return `<h3 class="section">${esc(g || 'Also of the Society')}</h3><ul class="list">${ms.map(p => `<li class="row" data-mb="${p.id}" role="button" tabindex="0">${p.met ? face(p.id) : '<span class="mbface" aria-hidden="true">?</span>'}<span class="grow"><b>${esc(p.name)}</b><small>${esc(p.prof)} · ${esc(p.bond)}</small><small>${p.owned ? 'Estate ' : ''}${p.ring?.owned ? '· Ring ' : ''}${p.keepsake?.owned ? '· Keepsake' : ''}</small></span></li>`).join('')}</ul>`; }).join('')}`;
+}
 function renderMarkBook() {
   const S = G.S, ids = Object.keys(S.markbook.met).filter(id => G.npcInfo(id));
   if (mbSel === 'player') {
@@ -1600,16 +1613,18 @@ function renderMarkBook() {
     return `<button class="ghost" data-back>Back to the book</button><h3 class="section mbhead">${face(mbSel, 88, 'mbface big')}${esc(n.name)}</h3><p>${esc(n.role)} · ${esc(n.where)}${n.rank ? ' · ' + esc(n.rank) : ''}${n.visiting ? ' · visiting' : ''}${n.proposed ? ' · new draft character' : ''}</p><p>${esc(n.bio)}</p>
       <ul class="list"><li class="row"><span class="grow"><b>${G.stageOf(m.affection)}</b><small>Affection ${m.affection}% · met on day ${m.first}, last seen day ${m.last}</small>${hearts(m.affection)}</span></li></ul>
       <p class="note">Affection from talking and gifts is capped at ${G.DAILY_CAP} per person per day (${left} left today). High affection does not unlock romance or kinship by itself.</p>
+      ${goldenCard(mbSel)}
       ${portraitPanel(mbSel)}
       <h3 class="section">Give a gift</h3><ul class="list">${gifts || '<li class="row"><span class="grow"><small>Nothing in your bag to give.</small></span></li>'}</ul><p class="addon-feedback" id="mbMsg" role="status"></p>${look}`;
   }
-  const tabs = `<div class="btns mbtabs" role="tablist">${[['people', 'People'], ['knowledge', 'Knowledge'], ['gallery', 'Gallery'], ['backup', 'Backup']].map(([k, l]) => `<button role="tab" data-mbtab="${k}" class="${mbTab === k ? 'primary' : 'ghost'}" aria-selected="${mbTab === k}">${l}</button>`).join('')}</div>`;
+  const tabs = `<div class="btns mbtabs" role="tablist">${[['people', 'People'], ['golden', 'Golden Society'], ['knowledge', 'Knowledge'], ['gallery', 'Gallery'], ['backup', 'Backup']].map(([k, l]) => `<button role="tab" data-mbtab="${k}" class="${mbTab === k ? 'primary' : 'ghost'}" aria-selected="${mbTab === k}">${l}</button>`).join('')}</div>`;
   if (mbTab === 'knowledge') {
     const all = G.loreEntries(), known = all.filter(e => G.loreKnown(e.id));
     return `${tabs}<p>${known.length} of ${all.length} entries recorded. Your MarkBook fills in as you meet people and find things. DRAFT lore.</p><ul class="list">${all.map(e => G.loreKnown(e.id)
       ? `<li class="row mbknow">${illustrationSVG(e.illustration, 64)}<span class="grow"><b>${esc(e.title)}</b><small>${esc(e.text)}</small><small class="mbill-t">Illustration: ${esc(e.illustration.title)}</small></span></li>`
       : `<li class="row mbknow locked"><span class="mbill locked" aria-hidden="true">?</span><span class="grow"><b>Not recorded yet</b><small>Keep exploring and meeting people.</small></span></li>`).join('')}</ul>`;
   }
+  if (mbTab === 'golden') return `${tabs}${goldenTab()}`;
   if (mbTab === 'gallery') return `${tabs}${galleryHtml()}`;
   if (mbTab === 'backup') return `${tabs}${backupHtml()}`;
   const youRow = `<li class="row" data-mb="player" role="button" tabindex="0"><span class="mbface" data-mbface="player" data-px="56" style="display:inline-grid;place-items:center">${crestSVG(S.crest, { size: 38 })}</span><span class="grow"><b>${esc(S.hero)} (you)</b><small>House ${esc(S.house)} · your profile, portrait and notes</small></span></li>`;
