@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.39.2.1",
+   "name": "World Map and the Reef",
+   "date": "2026-12-15",
+   "commit": "pending",
+   "summary": "A friendlier World Map (floating zoom, find me, drag and pinch), a rumor marker and Lumen hint that lead you to the underwater city, and a clear Tidegate path.",
+   "highlights": [
+    "Floating zoom and Find me buttons, wheel, drag and pinch zoom",
+    "The map opens centred on you with a clear You tag",
+    "A rumor marker and Lumen hint point to the underwater city",
+    "The Tirtana dive pier is marked and the compass leads to it",
+    "The Tidegate sign says exactly how to get the Writ"
+   ],
+   "screenshots": [
+    "map-fresh-open.jpg",
+    "map-rumor.jpg",
+    "rumor-lumen.jpg",
+    "rumor-locate.jpg",
+    "phone-map-find-me.jpg"
+   ]
+  },
+  {
    "version": "v0.39.2",
    "name": "Kingdom of Jade",
    "date": "2026-12-15",
