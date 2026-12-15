@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.38.27 Trophies** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.38.27/) · [guide](#trophies-v03827)) 2026-12-14. v0.38.27: celebrate your victories at home.
+
 **v0.38.26 Household Events** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.38.26/) · [guide](#household-events-v03826)) 2026-12-14. v0.38.26: life at home gets surprises.
 
 **v0.38.25 Cultural Estates** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.38.25/) · [guide](#cultural-estates-v03825)) 2026-12-14. v0.38.25: every home has its own activity.
@@ -524,7 +526,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.38.26) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.38.27) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.38.27** Trophies | 2026-12-14 | Trophies: victory celebrations and boss trophies | [Play](https://sukonik.github.io/codemark/versions/v0.38.27/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.27/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.38.26** Household Events | 2026-12-14 | Household Events: welcomes, dinners, visitors and anniversaries | [Play](https://sukonik.github.io/codemark/versions/v0.38.26/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.26/m/) | [source](https://github.com/Sukonik/codemark/commit/d0a15df) |
 | **v0.38.25** Cultural Estates | 2026-12-14 | Cultural Estates: 20 unique home activities and keepsakes | [Play](https://sukonik.github.io/codemark/versions/v0.38.25/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.25/m/) | [source](https://github.com/Sukonik/codemark/commit/a356807) |
 | **v0.38.24** Occupations | 2026-12-14 | Occupations: stewards, cooks, gardeners, guards and more | [Play](https://sukonik.github.io/codemark/versions/v0.38.24/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.24/m/) | [source](https://github.com/Sukonik/codemark/commit/1c5c721) |
@@ -1360,6 +1363,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Trophies (v0.38.27)
+
+Trophies.
 
 ## Household Events (v0.38.26)
 
@@ -2546,7 +2553,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.38.26). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.38.27). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

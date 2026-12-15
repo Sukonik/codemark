@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.38.27",
+   "name": "Trophies",
+   "date": "2026-12-14",
+   "commit": "pending",
+   "summary": "Win a big fight and your household throws a victory celebration. Every boss you beat becomes a trophy for the Hall of Memories.",
+   "highlights": [
+    "A victory celebration the morning after each boss",
+    "Boss trophies for the memory wall",
+    "Old saves are not flooded with old celebrations"
+   ],
+   "screenshots": [
+    "victory-celebration.jpg",
+    "trophy-wall.jpg",
+    "phone-victory-celebration.jpg"
+   ]
+  },
+  {
    "version": "v0.38.26",
    "name": "Household Events",
    "date": "2026-12-14",
