@@ -1941,18 +1941,27 @@ export class WorldScene extends Phaser.Scene {
   petMenu(kind) {                                                       // v0.18.4: the dog, cat and eagle buttons: call, wait, camp, house (+ eagle fish and scout)
     const S = G.S, own = G.petList(kind), noun = kind, shopIds = { dog: ['dog_shop', 'applewick_kennel'], cat: ['cat_shop', 'applewick_cattery'], eagle: ['bird_shop', 'applewick_aviary'], fish: ['cs_fish_shop'] }[kind];
     if (!own.length) { const n = G.nearestOf(shopIds); return dialog([[noun[0].toUpperCase() + noun.slice(1), `You do not have a${kind === 'eagle' ? 'n' : ''} ${noun} yet. ${n ? `The ${n.name} is ${n.tiles} steps ${n.dir === 'right here' ? 'from here' : 'to the ' + n.dir}. ` : ''}${kind === 'dog' ? 'A castle also gives you a free dog. ' : kind === 'cat' ? 'Strays and house cats can be adopted too. ' : ''}`.trim()]]); }
-    const cur = G.petOutId(kind), opts = own.filter(id => id !== cur).map(id => ({ id: 'call:' + id, label: `Call ${G.petName(id)} (${G.petState(id)})` })), nm = cur && G.petName(cur);
-    if (cur) opts.push({ id: 'wait', label: `${nm}: wait here` }, { id: 'camp', label: `${nm}: back to camp` }, { id: 'house', label: `${nm}: send to a house` });
-    if (kind === 'eagle' && cur) opts.push({ id: 'fish', label: `${nm}: catch a fish` }, { id: 'scout', label: `${nm}: scout nearby` });
-    opts.push({ id: 'card', label: `${noun[0].toUpperCase() + noun.slice(1)} settings` }, { id: 'x', label: 'Never mind' });
-    choose(noun[0].toUpperCase() + noun.slice(1), `${cur ? `${nm} is with you.` : `No ${noun} is with you.`} ${noun[0].toUpperCase() + noun.slice(1)}${kind === 'fish' ? '' : 's'} owned: ${own.length}/${G.PET_CAP}. Call one and it comes straight to you.`, opts, id => {
-      if (id.startsWith('call:')) { const d = id.slice(5); G.petCall(d); const sp = this.dogSprite(d); if (sp) { sp.setPosition(S.pos.x - 24, S.pos.y + 6); sp.gx = sp.gy = undefined; } toast(`${G.petName(d)} ${kind === 'eagle' ? 'swoops in' : kind === 'fish' ? 'swims over' : 'comes running'}.`, 'good'); }
-      else if (id === 'wait') { const sp = this.dogSprite(cur), gy = sp?.gy ?? sp?.y ?? S.pos.y; G.petWait(kind, sp?.gx ?? sp?.x ?? S.pos.x, gy); toast(`${nm} will wait here.`, 'good'); }
+    const cur = G.petOutId(kind), nm = cur && G.petName(cur), Noun = noun[0].toUpperCase() + noun.slice(1), call = d => { G.petCall(d); const sp = this.dogSprite(d); if (sp) { sp.setPosition(S.pos.x - 24, S.pos.y + 6); sp.gx = sp.gy = undefined; } toast(`${G.petName(d)} ${kind === 'eagle' ? 'swoops in' : kind === 'fish' ? 'swims over' : 'comes running'}.`, 'good'); refreshHud(); };
+    // v0.39.1.2: a short menu (Call, Stay, Send, Camp, and the eagle's two jobs). Long lists page five at a time.
+    const pageOf = (title, text, items, pick, pg = 0) => { const rows = items.slice(pg * 5, pg * 5 + 5), more = items.length > (pg + 1) * 5; choose(title, text, [...rows, ...(more ? [{ id: '__more', label: 'More', sub: `${items.length - (pg + 1) * 5} left` }] : []), { id: '__x', label: 'Cancel' }], id => id === '__more' ? pageOf(title, text, items, pick, pg + 1) : id === '__x' ? null : pick(id)); };
+    const sendTo = () => {
+      const places = G.petPlaces(); if (!places.length) return toast('You do not own a property to send a companion to yet.');
+      pageOf('Send to property', `Where should ${nm} stay?`, places.map(p => ({ id: p.id, label: p.name, sub: p.inside ? 'Inside or out front' : 'Out front' })), pid => {
+        const place = places.find(p => p.id === pid), done = inside => { if (G.dogSend(cur, pid, inside)) toast(`${nm} ${inside ? 'is inside' : 'waits out front'} at ${place.name}.`, 'good'); refreshHud(); };
+        if (!place.inside) return done(false);
+        choose(place.name, `Should ${nm} wait out front or inside?`, [{ id: 'out', label: 'Out front' }, { id: 'in', label: 'Inside' }, { id: '__x', label: 'Cancel' }], w => { if (w !== '__x') done(w === 'in'); });
+      });
+    };
+    const callMenu = () => { if (own.length === 1 && own[0] !== cur) return call(own[0]); pageOf(`Call a ${noun}`, 'Who should come to you?', own.filter(id => id !== cur).map(id => ({ id, label: G.petName(id), sub: G.petState(id) })), call); };
+    const opts = [{ id: 'call', label: cur ? 'Switch' : 'Call' }, ...(cur ? [{ id: 'wait', label: 'Stay here' }, { id: 'send', label: 'Send to property' }, { id: 'camp', label: 'Back to camp' }] : []),
+      ...(kind === 'eagle' && cur ? [{ id: 'fish', label: 'Catch a fish' }, { id: 'scout', label: 'Scout' }] : []), { id: 'card', label: 'Settings' }, { id: '__x', label: 'Close' }];
+    choose(Noun, `${cur ? `${nm} is with you.` : `No ${noun} is out.`} ${own.length} of ${G.PET_CAP} owned.`, opts, id => {
+      if (id === 'call') return callMenu();
+      if (id === 'send') return sendTo();
+      if (id === 'wait') { const sp = this.dogSprite(cur), gy = sp?.gy ?? sp?.y ?? S.pos.y; G.petWait(kind, sp?.gx ?? sp?.x ?? S.pos.x, gy); toast(`${nm} will wait here.`, 'good'); }
       else if (id === 'camp') { G.petCamp(cur); toast(`${nm} heads back to camp.`, 'good'); }
       else if (id === 'fish') return this.eagleFish();
       else if (id === 'scout') return this.eagleScout();
-      else if (id === 'house') { const hs = G.homesOwned(); if (!hs.length) return toast('You do not own a house to send a pet to yet.');
-        choose('Which house?', `Where should ${nm} stay?`, hs.map(p => ({ id: p.id, label: p.name || p.id })).concat([{ id: 'x', label: 'Never mind' }]), pid => { if (pid !== 'x' && G.dogSend(cur, pid)) toast(`${nm} waits by the house.`, 'good'); refreshHud(); }); return; }
       else if (id === 'card') openMenu('companions');
       refreshHud();
     });
@@ -2039,23 +2048,50 @@ export class WorldScene extends Phaser.Scene {
     return { x: px, y: py };
   }
   // v0.19.1: followers sent to a property stand on clear ground in front of it, like pets (never on the sign or under the roof), where you can see them
-  waitSpot(id) {
-    const wid = G.waitingAt(id), dest = G.destinations().find(d => d.id === wid); if (!dest) return null;
-    const def = G.plotDef(wid), mates = Object.entries(G.S.followers.waiting).filter(([, w]) => w === wid).map(([k]) => k).sort(), i = Math.max(0, mates.indexOf(id)) + (def ? G.dogsAtHome().filter(d => d.plot === wid).length : 0);
-    let spots = [];
-    if (def) spots = (this.homeSpotsCache ||= {})[wid] ||= this.homeSpots(def);
-    else { const seen = new Set(); for (const [dx, dy] of [[0, 1], [1, 1], [-1, 1], [0, 2], [2, 1], [-2, 1], [1, 2], [-1, 2], [2, 2], [-2, 2]]) { const tx = dest.x + dx, ty = dest.y + dy; if (this.free(tx * T + 16, ty * T + 20)) spots.push({ x: tx * T + 16, y: ty * T + 20 }); } }
-    const pt = spots.length ? spots[i % spots.length] : { x: dest.x * T + 16, y: (dest.y + 1) * T + 20 };
-    return { x: pt.x, y: pt.y + 8 };
+  // v0.39.1.2: one set of spots in front of any property you own, shared by followers and pets so nobody stands on anybody
+  destSpots(destId) {
+    const cache = this.homeSpotsCache ||= {}; if (cache[destId]) return cache[destId];
+    const def = G.plotDef(destId); if (def) return cache[destId] = this.homeSpots(def);
+    const dest = G.destinations().find(d => d.id === destId), spots = [];
+    if (dest) for (const [dx, dy] of [[0, 1], [2, 1], [-2, 1], [4, 1], [-4, 1], [0, 3], [2, 3], [-2, 3], [4, 3], [-4, 3], [6, 1], [-6, 1], [6, 3], [-6, 3]]) { const tx = dest.x + dx, ty = dest.y + dy; if (this.free(tx * T + 16, ty * T + 20)) spots.push({ x: tx * T + 16, y: ty * T + 20 }); }
+    return cache[destId] = spots;
   }
-  updateHomeDogs(time) {                                                  // v0.17.1: dogs you sent to a house wait by its door
-    const list = G.dogsAtHome(), S = G.S; const per = {};
+  destMates(destId) {
+    const f = Object.entries(G.S.followers.waiting).filter(([, w]) => w === destId).map(([k]) => k).sort(), p = G.dogsAtHome().filter(d => d.plot === destId && !G.petInside(d.id)).map(d => d.id).sort();
+    return [...f, ...p];
+  }
+  destPoint(destId, id) {
+    const spots = this.destSpots(destId), i = Math.max(0, this.destMates(destId).indexOf(id)), dest = G.destinations().find(d => d.id === destId), def = G.plotDef(destId);
+    return spots.length ? spots[i % spots.length] : { x: (def ? def.rect[0] + def.rect[2] / 2 : dest?.x ?? 0) * T, y: (def ? def.rect[1] + def.rect[3] + 1 : (dest?.y ?? 0) + 1) * T + 20 };
+  }
+  indoorSpots(hm) {                                                       // open floor in the big room, never under furniture, spread two tiles apart
+    const cache = this.indoorCache ||= {}; if (cache[hm.id]) return cache[hm.id];
+    const room = hm.rooms[hm.rooms.length - 1].rect, [ox, oy] = hm.origin, cx = (room[0] + room[2]) / 2, cy = (room[1] + room[3]) / 2, blocked = (x, y) => hm.furniture.some(f => f.solid && x >= f.x && x < f.x + f.w && y >= f.y && y < f.y + f.h), cand = [];
+    for (let y = room[1]; y <= room[3]; y++) for (let x = room[0]; x <= room[2]; x++) if (!blocked(x, y) && this.free((ox + x) * T + 16, (oy + y) * T + 20)) cand.push([x, y]);
+    cand.sort((a, b) => Math.hypot(a[0] - cx, a[1] - cy) - Math.hypot(b[0] - cx, b[1] - cy));
+    const out = []; for (const [x, y] of cand) if (out.every(q => Math.hypot(q.tx - x, q.ty - y) >= 2.5)) out.push({ tx: x, ty: y, x: (ox + x) * T + 16, y: (oy + y) * T + 20 });
+    return cache[hm.id] = out;
+  }
+  waitSpot(id) {
+    const wid = G.waitingAt(id); if (!wid || !G.destinations().find(d => d.id === wid)) return null;
+    const pt = this.destPoint(wid, id); return { x: pt.x, y: pt.y + 8 };
+  }
+  updateHomeDogs(time) {                                                  // v0.17.1: dogs you sent to a house wait by its door; v0.39.1.2: any companion, any property, outside or inside
+    const list = G.dogsAtHome(), S = G.S, here = G.homeAt(Math.floor(S.pos.x / T), Math.floor(S.pos.y / T)), inRank = {};
     for (const { id, plot } of list) {
-      const def = G.plotDef(plot); if (!def) continue; const sp = this.dogSprite(id); if (!sp) continue;
-      const i = per[plot] = (per[plot] ?? -1) + 1, spots = (this.homeSpotsCache ||= {})[plot] ||= this.homeSpots(def), pt = spots[i % Math.max(1, spots.length)] || { x: (def.rect[0] + def.rect[2] / 2) * T, y: (def.rect[1] + def.rect[3] + 1) * T + 20 }, tx = pt.x, ty = pt.y;
+      const sp = this.dogSprite(id); if (!sp) continue;
+      const hm = G.petInside(id) ? G.homeOfDest(plot) : null; let tx, ty, i = 0;
+      if (hm) {
+        if (here?.id !== hm.id) { sp.setVisible(false); sp.homed = false; continue; }          // inside pets are only drawn while you are in that home
+        const r = inRank[hm.id] = (inRank[hm.id] ?? -1) + 1, spots = this.indoorSpots(hm), pt = spots.length ? spots[r % spots.length] : { x: (hm.origin[0] + hm.enter[0]) * T, y: (hm.origin[1] + hm.enter[1]) * T };
+        i = r; tx = pt.x + Math.sin(time / 1900 + r * 2.1) * 12; ty = pt.y + Math.cos(time / 2300 + r * 1.7) * 6;
+      } else {
+        if (here) { sp.setVisible(false); continue; }
+        const pt = this.destPoint(plot, id); i = this.destMates(plot).indexOf(id); tx = pt.x + Math.sin(time / 2100 + i * 1.9) * 9; ty = pt.y + Math.cos(time / 2700 + i * 1.3) * 3;
+      }
       if (Math.hypot(tx - S.pos.x, ty - S.pos.y) > 900) { sp.setVisible(false); continue; }
       if (!sp.homed) { sp.setPosition(tx, ty); sp.homed = true; }
-      sp.setPosition(tx, ty + Math.sin(time / 600 + i) * 1.5).setDepth(ty).setVisible(true); sp.setFlipX(i % 2 === 0);
+      sp.setFlipX(Math.cos(time / 2100 + i * 1.9) > 0); sp.setPosition(tx, ty).setDepth(ty).setVisible(true);
       if (sp.anims?.currentAnim?.key !== sp.hk + ':idle') sp.play(sp.hk + ':idle', true);
     }
     for (const [id, sp] of Object.entries(this.dogS || {})) if (!G.dogHome(id)) sp.homed = false;

@@ -96,7 +96,7 @@ function defaults() {
     gate: { tollUntil: 0, motherDown: 0, motherDrop: false },
     animals: { tended: {} },
     farm: { beds: {} },                  // v0.12.7: garden beds on your land, by plot
-    pets: { names: {}, spots: {}, last: null, dungeon: 'wait', cats: [], eagles: [], fishes: [], out: { cat: null, eagle: null, fish: null }, lastBy: { cat: null, eagle: null, fish: null }, buttons: { dog: true, cat: false, eagle: false, fish: false }, petted: {}, adopted: {}, cd: {} },   // v0.18.0: pet names, where waiting pets are, dungeon preference
+    pets: { names: {}, spots: {}, last: null, dungeon: 'wait', cats: [], eagles: [], fishes: [], out: { cat: null, eagle: null, fish: null }, lastBy: { cat: null, eagle: null, fish: null }, buttons: { dog: true, cat: false, eagle: false, fish: false }, inside: {}, petted: {}, adopted: {}, cd: {} },   // v0.18.0: pet names, where waiting pets are, dungeon preference
     castle: { stable: false, horses: [], dogs: [], dog: null, dogPending: false, homes: {} },   // v0.16.5: the castle's stable and dogs
     wedding: { spouse: null, day: 0 },
     races: { best: {}, tier: {}, runs: 0 },   // v0.24.8: Dune Riders race times (best seconds, best tier index) and runs
@@ -425,6 +425,7 @@ export function destinations() {
   }
   if (S.anna?.state && AW().court) out.push(AW().court);   // v0.18.6: Annastasia can wait at her father's court
   for (const [id, def] of Object.entries(ED().members)) if (S.estates?.owned[id]) { const n = npcInfo(id), eb = D.world?.buildings?.find(b => b.estate === id), t = eb ? [eb.door[0], eb.door[1] + 1] : n && [Math.floor(n.x), Math.floor(n.y)]; if (t) out.push({ id: 'estate:' + id, name: def.estate, x: t[0], y: t[1] }); }   // v0.37.4: an estate is a place a follower can wait
+  for (const v of D.ventures?.ventures || []) if (v.fieldHands && S.ventures?.[v.id]) { const mb = D.world?.buildings?.find(b => b.id === v.deed?.shop); if (mb) out.push({ id: 'manor:' + v.id, name: v.name, x: mb.door[0], y: mb.door[1] + 1 }); }   // v0.39.1.2: an owned manor is a place a companion can wait
   if (crownsOpen() && CR().safe) out.push(CR().safe);   // v0.25.4.1: the designated safe residence in Yuhold, when no property is free
   return out;
 }
@@ -3102,17 +3103,21 @@ export function dogSet(id) {      // bring one dog along (null leaves them all b
 }
 // v0.17.1: send a dog to guard any house you own in Aldermark
 export const dogHome = id => S.castle?.homes?.[id] || null;
-export const homesOwned = () => (D.land?.plots || []).filter(p => S.land.plots[p.id]?.done && (CS().dogs?.homePlaces || []).includes(p.place) && blueprint(S.land.plots[p.id].bp));
-export function dogSend(id, plotId) {
+// v0.39.1.2: a companion (dog, cat or eagle) can be sent to ANY property you own: halls, built plots, Golden Society estates and manors. They wait out front (or inside, when the home has an interior).
+const shortName = n => String(n).replace(/\s*\(.*\)\s*$/, '');
+export const petPlaces = () => destinations().filter(d => d.id !== FD().home.id && d.id !== AW().court?.id && d.id !== CR().safe?.id).map(d => ({ id: d.id, name: shortName(d.name), inside: !!homeOfDest(d.id) }));
+export const homesOwned = petPlaces;
+export const petInside = id => !!S.pets?.inside?.[id];
+export function dogSend(id, destId, inside = false) {
   if (!petHas(id)) return false;
-  if (plotId && !homesOwned().some(p => p.id === plotId)) return false;
-  if (petOutId(petKind(id)) === id) setOut(petKind(id), null); delete S.pets.spots[id];
-  if (plotId) S.castle.homes[id] = plotId; else delete S.castle.homes[id];
+  if (destId && !petPlaces().some(p => p.id === destId)) return false;
+  if (petOutId(petKind(id)) === id) setOut(petKind(id), null); delete S.pets.spots[id]; S.pets.inside ||= {};
+  if (destId) { S.castle.homes[id] = destId; if (inside && homeOfDest(destId)) S.pets.inside[id] = true; else delete S.pets.inside[id]; } else { delete S.castle.homes[id]; delete S.pets.inside[id]; }
   emit('dogs'); autosave(); return true;
 }
-export const dogsAtHome = () => Object.entries(S.castle?.homes || {}).filter(([id, pid]) => petHas(id) && S.land.plots[pid]?.done).map(([id, pid]) => ({ id, plot: pid }));
+export const dogsAtHome = () => { if (!Object.keys(S.castle?.homes || {}).length) return []; const ok = new Set(petPlaces().map(p => p.id)); return Object.entries(S.castle?.homes || {}).filter(([id, pid]) => petHas(id) && ok.has(pid)).map(([id, pid]) => ({ id, plot: pid })); };
 export function dogHomeGives() {
-  const g = CS().dogs?.homeGold || 0, list = dogsAtHome(); if (!g || !list.length) return;
+  const g = CS().dogs?.homeGold || 0, list = dogsAtHome().filter(d => S.land.plots[d.plot]?.done); if (!g || !list.length) return;
   const t = g * list.length; S.gold += t; S.stats.earned += t; emit('gold'); logEvent(`Your guard dogs earned ${t} gold for your houses`);
 }
 export const spouse = () => S.wedding?.spouse || null;
