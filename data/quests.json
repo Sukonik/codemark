@@ -2286,17 +2286,30 @@
       [
        "Wayan",
        "The custom is a gift from the isles: three lagoon pearls, or one black pearl. Dive for them in the Twelve Isles, or buy them from the pearl hut. Either is welcome. Nobody asks which."
+      ],
+      [
+       "Wayan",
+       "The pearl dives are at Thila Reef Cay, Faru Ring and Muli Shoal in the Twelve Isles, the green islands in the water band west of here. Sail out from any pier, stand on the shore by the water and press Act to dive. Your World Map marks the spots."
       ]
      ]
     },
     {
-     "text": "Give Dewi Anggraini three pearls, or one black pearl.",
+     "text": "Give Dewi Anggraini three lagoon pearls or one black pearl. Dive for pearls at Thila Reef Cay, Faru Ring or Muli Shoal in the Twelve Isles (sail there, stand on the shore by the water, press Act).",
      "wait": {
       "flag": "tidegateOpen"
      },
      "mapTargets": [
       {
        "npc": "dewi_anggraini"
+      },
+      {
+       "place": "ti_thila"
+      },
+      {
+       "place": "ti_faru"
+      },
+      {
+       "place": "ti_muli"
       }
      ],
      "again": [
@@ -2418,13 +2431,16 @@
      ]
     },
     {
-     "text": "Ask Pak Dimas for a diver's set and a reef key, then dive from the east pier.",
+     "text": "Ask Pak Dimas for a diver's set and a reef key, then dive from the Tirtana dive pier on the east shore (it is marked on your World Map and the compass will guide you).",
      "wait": {
       "flag": "reefKitGiven"
      },
      "mapTargets": [
       {
        "npc": "pak_dimas"
+      },
+      {
+       "dive": "tirtana_dive"
       }
      ],
      "again": [

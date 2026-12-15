@@ -1634,6 +1634,12 @@ export class WorldScene extends Phaser.Scene {
       const [x0, y0, x1, y1] = pl.rect;
       if (tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1 && G.discover(pl.id) && pl.id !== 'emberwell') toast(`Discovered: ${pl.name}`, 'gold big');
     }
+    for (const r of G.D.worldmap?.rumors || []) {   // v0.39.2.1: passing a rumored place sets a flag, Lumen speaks, and the compass can lead you to the quest that starts there
+      if (S.flags[r.flag] || (r.needsFlag && !S.flags[r.needsFlag]) || (r.skipIfFlag && S.flags[r.skipIfFlag]) || Math.hypot(tx - r.x, ty - r.y) > r.r) continue;
+      S.flags[r.flag] = true; G.logEvent('Heard a rumor: ' + r.title);
+      r.lines.forEach((l, i) => setTimeout(() => lumen(l, 6000, true), i * 3200));
+      setTimeout(() => offerLocate((S.quests[r.quest] ? 'quest:' : 'available:') + r.quest, r.title), r.lines.length * 3200 + 400);
+    }
     if (this.sailing) {   // v0.28.4: the sea chip and the first-visit toast
       const z = G.seaZoneAt(Math.floor(tx), Math.floor(ty));
       setSeaChip(z, this.time.now < this.chillUntil ? 'chilled' : '');

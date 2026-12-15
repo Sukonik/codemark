@@ -13,7 +13,9 @@
   "dungeon": "Dark place",
   "region": "Region",
   "reef": "Reef",
-  "goblin": "Blue goblin village"
+  "goblin": "Blue goblin village",
+  "dive": "Dive spot",
+  "rumor": "Rumor"
  },
  "icons": {
   "flame": "M12 2c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z",
@@ -42,7 +44,9 @@
   "fish": "M3 12c4-6 12-6 15 0-3 6-11 6-15 0zM18 12l4-4v8zM8 11h.01",
   "compass": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z",
   "pin": "M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
-  "goblin": "M12 5c-4 0-7 3-7 7s3 7 7 7 7-3 7-7-3-7-7-7zM5 9 1.5 6M19 9l3.5-3M9 11h.01M15 11h.01M9 15c1.5 1 4.5 1 6 0"
+  "goblin": "M12 5c-4 0-7 3-7 7s3 7 7 7 7-3 7-7-3-7-7-7zM5 9 1.5 6M19 9l3.5-3M9 11h.01M15 11h.01M9 15c1.5 1 4.5 1 6 0",
+  "pearl": "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM8.5 10a3.5 3.5 0 0 1 3-2.5",
+  "question": "M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 17.5v.1"
  },
  "markers": [
   {
@@ -308,6 +312,26 @@
    "icon": "house",
    "kind": "town",
    "major": true
+  },
+  {
+   "id": "tirtana_dive",
+   "icon": "pearl",
+   "kind": "dive",
+   "major": true,
+   "name": "Dive pier: Coral Wilds and the underwater city",
+   "showIf": "tirtana"
+  },
+  {
+   "id": "coral_rumor",
+   "place": "coral_wilds",
+   "x": 862,
+   "y": 600,
+   "icon": "question",
+   "kind": "rumor",
+   "major": true,
+   "name": "Rumor: a city beneath the sea",
+   "always": true,
+   "hideIf": "coral_square"
   }
  ],
  "kingdoms": [
@@ -697,5 +721,23 @@
   "x": 258,
   "y": -28,
   "w": 300
- }
+ },
+ "rumors": [
+  {
+   "id": "coral_rumor",
+   "x": 835,
+   "y": 600,
+   "r": 70,
+   "flag": "coralRumorHeard",
+   "needsFlag": "kingdom5Linked",
+   "skipIfFlag": "coralSquareOpen",
+   "quest": "reef_welcome",
+   "title": "Down to the Reef",
+   "lines": [
+    "Hold still. Do you feel that hum? Something under this water is humming back.",
+    "Rumor says there is a whole city beneath the sea out here, with lamps and streets. The divers on the Tirtana shore would know the way down.",
+    "I put it on your map. Pak Dimas by the shore can set you up with a diver's set."
+   ]
+  }
+ ]
 }
