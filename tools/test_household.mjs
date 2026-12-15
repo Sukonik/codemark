@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as G from '../js/state.js';
 const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f + '.json', import.meta.url), 'utf8'));
-G.setData(Object.fromEntries(['world', 'skills', 'items', 'crops', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea', 'golden_society', 'estates', 'interiors', 'properties', 'furniture', 'bonds', 'occupations', 'culture'].map(f => [f === 'businesses' ? 'biz' : f === 'golden_society' ? 'golden' : f, rd(f)])));
+G.setData(Object.fromEntries(['world', 'skills', 'items', 'crops', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea', 'golden_society', 'estates', 'interiors', 'properties', 'furniture', 'bonds', 'occupations', 'culture', 'hevents'].map(f => [f === 'businesses' ? 'biz' : f === 'golden_society' ? 'golden' : f, rd(f)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
 G.setState(G.newState('T', 'H', crest)); const S = G.S, D = G.D;
-assert.deepEqual(S.household, { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {}, bond: {}, job: {}, culture: {} });
+assert.deepEqual(S.household, { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {}, bond: {}, job: {}, culture: {}, event: { last: 0, pending: null } });
 const old = JSON.parse(JSON.stringify(S)); delete old.household; assert.deepEqual(G.migrate(old).household.where, {}, 'old saves get the field');
 const h = G.homeFor('gia_rosavelle'); assert.ok(h); assert.equal(G.homeCap(h).in, 10); assert.equal(G.homeDest(h), 'estate:gia_rosavelle');
 assert.ok(!G.householdAssign('gia_rosavelle', h, 'in').ok, 'a home you do not own');
@@ -59,4 +59,10 @@ for (const o of G.BONDS().activities) for (const k of Object.values(o.say)) for 
   const x0 = S.skills?.gemcutting?.xp ?? 0; const r = G.cultureDo(h); assert.ok(r.ok && r.first && S.inv[a.keepsake.id] === 1); assert.ok(!G.cultureDo(h).ok, 'once a day'); S.time.day += 1; const r2 = G.cultureDo(h); assert.ok(r2.ok && !r2.first && S.inv[a.keepsake.id] === 1, 'one keepsake only');
   assert.ok(G.memoryOptions().some(o => o.key === 'k:' + a.keepsake.id), 'keepsakes hang on the memory wall'); assert.ok(G.memorySet(h, 3, 'k:' + a.keepsake.id).ok);
   for (const v of Object.values(D2.culture.activities)) for (const t of [v.intro, v.result, v.label, v.keepsake.blurb]) assert.ok(!/—/.test(t)); }
+// v0.38.26 household events
+{ const h = G.homeFor('gia_rosavelle'); for (const ev of G.HEV().events) { for (const t of [ev.name, ...ev.lines, ev.ask?.text, ev.ask?.yes, ev.ask?.no].filter(Boolean)) assert.ok(!/—/.test(t), ev.id); }
+  S.followers.waiting.kora_kingswell = 'estate:gia_rosavelle'; S.household.where.kora_kingswell = 'in'; S.household.event = { last: 0, pending: null }; const orig = Math.random; Math.random = () => 0.1; S.time.day = 20; S.time.min = 5 * 60 + 50; G.advance(20); Math.random = orig;
+  const p = G.pendingEvent(); assert.ok(p && p.h.id === h.id, 'an event is waiting at the home that has residents'); const gold0 = S.gold, hp0 = S.hp; const r = G.eventFinish(true); assert.ok(r && !G.pendingEvent() && S.household.event.last === S.time.day);
+  S.time.day += 1; Math.random = () => 0.1; S.time.min = 5 * 60 + 50; G.advance(20); Math.random = orig; assert.ok(!G.pendingEvent(), 'not again for a few days'); S.time.day += 3; Math.random = () => 0.1; S.time.min = 5 * 60 + 50; G.advance(20); Math.random = orig; assert.ok(G.pendingEvent(), 'a new one after three days');
+  S.household.event.pending.day -= 10; S.time.day += 0; G.eventFinish(false); assert.ok(!G.pendingEvent()); }
 console.log('Household tests passed.');

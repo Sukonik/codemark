@@ -542,8 +542,8 @@ function residentsHtml(p) {                                    // v0.38.16: who 
 }
 function renderProperty() {                                  // v0.38.15: Menu > Property (hotkey 9). v0.38.16: residents
   const ps = G.propertyList(); if (!ps.length) return '<p class="empty">You do not own any land or homes yet. Buy a plot at a Plot Board, or earn a deed. Your Hall is always yours.</p>';
-  const lo = ps.reduce((a, p) => a + p.gold[0], 0), hi = ps.reduce((a, p) => a + p.gold[1], 0), kinds = { land: 'Land', home: 'Home', castle: 'Castle', estate: 'Estate' };
-  return `<p class="note"><b>${ps.length}</b> propert${ps.length === 1 ? 'y' : 'ies'}. Together they pay <b>${lo === hi ? lo : lo + ' to ' + hi}</b> gold every morning. Walk up to a home's front door to go inside, rest or sleep.</p>
+  const lo = ps.reduce((a, p) => a + p.gold[0], 0), hi = ps.reduce((a, p) => a + p.gold[1], 0), kinds = { land: 'Land', home: 'Home', castle: 'Castle', estate: 'Estate' }, ev = G.pendingEvent();
+  return `<p class="note"><b>${ps.length}</b> propert${ps.length === 1 ? 'y' : 'ies'}. Together they pay <b>${lo === hi ? lo : lo + ' to ' + hi}</b> gold every morning. Walk up to a home's front door to go inside, rest or sleep.${ev ? ` <b>Something is happening at ${esc(ev.h.name)}: ${esc(ev.e.name)}.</b> Go inside to see.` : ''}</p>
   <ul class="list">${ps.map(p => `<li class="row" style="flex-wrap:wrap"><span class="grow"><b>${esc(p.name)}</b> <small>${kinds[p.kind]} · ${esc(p.where)} · ${esc(p.status)}</small><br><small>${p.gold[1] ? `Earns ${p.gold[0] === p.gold[1] ? p.gold[0] : p.gold[0] + ' to ' + p.gold[1]} gold a day` : 'No gold income'}${Object.keys(p.items).length ? ' · ' + Object.entries(p.items).map(([k, n]) => `${n} ${esc(G.item(k)?.name || k)}`).join(', ') + ' a day' : ''}${p.beds ? ` · ${p.beds} garden beds` : ''}${p.ups ? ` · ${p.ups} upgrade${p.ups === 1 ? '' : 's'}` : ''}${p.lifetime ? ` · ${p.lifetime} gold earned so far` : ''}${p.home ? ' · has an interior to explore' : ''}</small></span>${p.home ? `<div style="flex-basis:100%">${residentsHtml(p)}${furnishHtml(p)}</div>` : ''}</li>`).join('')}</ul>`;
 }
 function bindProperty(body) {
