@@ -4,7 +4,7 @@
    "version": "v0.39.1.2",
    "name": "Companion homes",
    "date": "2026-12-15",
-   "commit": "pending",
+   "commit": "56bc98a",
    "summary": "Dogs, cats and eagles can be sent to any property you own, out front or inside, and the companion buttons are simpler and no longer leak text.",
    "highlights": [
     "Send companions to any owned property: plots, estates and manors",
