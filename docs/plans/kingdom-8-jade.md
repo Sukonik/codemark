@@ -3,7 +3,7 @@ DRAFT until Nate reviews it. Source: `endgame-age-of-legacy.md` sections 10 and 
 
 ## Build order
 1. **The Jade Sea (v0.38.30, built).** The sealed rock square west of Kingdom 7 becomes a sea basin of about 360 by 290 tiles behind the gate, with three named zones (the Gate Waters, the Jade Reef, the Third Sea) and four of the ten small isles: Crescent Reef, Jade Horseshoe, Pearl Haven and Emerald Cay, each with a chest. Builder `tools/build_jade_sea.py` (after `build_eighth_gate.py`).
-2. The other six small isles (Crimson Cross, Longwater Reef, Twinwake Reef, Discovery Reef, Lantern Island, Whisper Cay), each with its own small feature, sand garden or hot spring.
+2. **The other six small isles (v0.38.31, built).** Crimson Cross (a red pagoda shrine), Longwater Reef (a stilt boathouse), Twinwake Reef (a teahouse on twin isles), Discovery Reef (a lotus pavilion on an atoll), Lantern Island (a raked sand garden) and Whisper Cay (a hot spring). Each has a chest and a three-line signpost; three more named waters (the Pale Shoals, the Lantern Shallows, the Whisper Deeps). Builder `tools/build_jade_isles.py`.
 3. Sea life and mobs for the three zones, and sailing hazards.
 4. **Nanhai Island**, the gateway island (Central Harbor, Grand Marketplace, Botanical District, Tea Gardens, Maritime Guild, Bank, Residential District, Mountain Temple, Coastal Resorts). Players must visit Nanhai before the mainland.
 5. The Eighth Signal story beat (the JumpDrive finds the evidence).
