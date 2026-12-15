@@ -1,6 +1,24 @@
 {
  "versions": [
   {
+   "version": "v0.39.3.2",
+   "name": "USB-C Traveler Thumb Drive",
+   "date": "2026-12-15",
+   "commit": "pending",
+   "summary": "The Transporter now comes on a USB-C Traveler Thumb Drive that appears in your bag at Kingdom 4 (or straight away if you are already past it). Use it to open the Transporter.",
+   "highlights": [
+    "The USB-C Traveler Thumb Drive item with its own icon",
+    "Arrives at Kingdom 4, or at once if you are already past it",
+    "Use it from the bag to open the Transporter"
+   ],
+   "screenshots": [
+    "received.jpg",
+    "bag.jpg",
+    "opens-transporter.jpg",
+    "phone-bag.jpg"
+   ]
+  },
+  {
    "version": "v0.39.3.1",
    "name": "Transporter places",
    "date": "2026-12-15",
