@@ -27,6 +27,10 @@ M = {  # site id: owner, hands, look, roof, crops (first is the default), activi
  "golden_pineapple": dict(owner=("Kaimana Reyes-Hale", "female", 66), look="walawwa", roof="#c8902a", crops=["pineapple", "passion_fruit", "long_beans"], act="counts the pineapples", theme="pineapple rows", place="Sunmere Isle"),
  "passion_valley": dict(owner=("Dalu Okpara-Wen", "male", 61), look="joglo", roof="#7a3a8a", crops=["passion_fruit", "kiwi", "pineapple"], act="ties up the passion vines", theme="passion vines", place="Sunmere Isle"),
  "crimson_hibiscus": dict(owner=("Lehua Quan", "female", 58), look="ochre", roof="#c82a4a", crops=["hibiscus", "green_tea"], act="picks hibiscus blooms", theme="hibiscus hedges", place="Sunmere Isle"),
+ "jadeleaf": dict(owner=("Master Liang Tao", "male", 71), look="sukiya", roof="#3a7a5a", crops=["green_tea", "bamboo"], act="inspects the tea leaves", theme="tea terraces", place="Kingdom 8"),
+ "silver_blossom": dict(owner=("Madame Ilse Quan", "female", 62), look="teahouse", roof="#b8b8d0", crops=["asian_pear", "kiwi", "mandarin"], act="prunes a pear tree", theme="blossom orchards", place="Kingdom 8"),
+ "golden_harvest": dict(owner=("Dowager Suyin Hale", "female", 64), look="longhouse", roof="#c8a030", crops=["rice", "cabbage", "soybeans"], act="walks the paddy edges", theme="rice paddies", place="Kingdom 8"),
+ "emerald_fields": dict(owner=("Old Teo Abara", "male", 68), look="shoin", roof="#3a8a4a", crops=["soybeans", "long_beans", "cabbage"], act="ties up the bean poles", theme="bean fields", place="Kingdom 8"),
  "mandarin_coast": dict(owner=("Bao Tideman", "male", 69), look="shoin", roof="#e07a2a", crops=["mandarin", "passion_fruit", "asian_pear"], act="sorts mandarins", theme="mandarin terraces", place="Sunmere Isle"),
 }
 FIRST = ["Anahi", "Tomas", "Wen", "Kofi", "Maile", "Ravi", "Suki", "Dao", "Lina", "Hoku", "Mirai", "Joss", "Pia", "Teo", "Nami", "Oren", "Zuri", "Kalani", "Bree", "Ilan", "Yara", "Ming", "Soa", "Tavi", "Elio", "Noa", "Ryo", "Fen", "Isa", "Kito"]
@@ -40,14 +44,15 @@ def hand_look(gender):
 used = set(); people = []
 def free_tile(rect, tiles, avoid):
     x0, y0, x1, y1 = rect
-    for _ in range(200):
+    for _ in range(1500):
         x, y = rng.randint(x0, x1), rng.randint(y0, y1)
-        if g.get(x, y) in tiles and all(math.hypot(x - a, y - b) >= 4.5 for a, b in avoid): return (x, y)
+        if g.get(x, y) in tiles and all(math.hypot(x - a, y - b) >= 3.6 for a, b in avoid): return (x, y)
     return None
 W["buildings"] = [b for b in W["buildings"] if not b["id"].startswith("mn_") and not b["id"].startswith("ms_")]
 for site in HL["sites"]:
     sid = site["id"]
     if sid not in M or site["kind"] != "manor": continue
+    rng.seed("manor-" + sid)                                       # each estate has its own stable cast
     m = M[sid]; x, y, w, h = site["rect"]; name = site["name"]; hands = site["hands"]; price = site["price"]; crop0 = m["crops"][0]
     shop = "mn_" + sid; bx, by, bw, bh = x + 2, y + 3, 8, 5
     for j in range(by, by + bh):
@@ -88,7 +93,7 @@ for site in HL["sites"]:
            "sold": [f"Then it is yours. The keys are on the hook by the door, and the {hands} hands are in the fields.", "I will not go far. I will sit in the shade over there and criticise your pruning. Come and tell me how it is going.", "Thank you. Truly."],
            "retired": [f"I sit and watch the {m['theme']} grow. It is much more pleasant than the work.", "Your pruning is fine. A little more to the left. No, the other left.", "Some mornings I wander back to the farmhouse and forget it is not mine. The hands pretend not to notice."],
            "bio": f"Owner of {name}, ready to retire. PROPOSED character, DRAFT lines.", "likes": ["green_tea"], "tags": "original fantasy RPG Kingdom 8 character"}
-    upsert(NJ["npcs"], npc); r = rec(pid, oname, oage, 52000 + len(people), L); r["kingdom"] = "Kingdom 8 (Sunmere Isle)"; r["variant"] = "exp1_manor_" + pid; r["species"] = "human"; SJ["people"][pid] = r
+    upsert(NJ["npcs"], npc); r = rec(pid, oname, oage, 52000 + len(people), L); r["kingdom"] = "Kingdom 8 (" + m["place"] + ")"; r["variant"] = "exp1_manor_" + pid; r["species"] = "human"; SJ["people"][pid] = r
     people.append((oname, f"Owner of {name}, age {oage}.", m["place"], L))
     avoid = [(ox, oy), tuple(door), (sx + 2, sy + 3)]; fx0 = x + w // 2 + 2
     for k in range(hands):
@@ -100,7 +105,7 @@ for site in HL["sites"]:
               f"Whoever owns {name}, I am staying. The rows know my hands. {'The new owner has been fair so far.' if False else 'That is the arrangement.'}", "The best part of the day is the hour before the sun is high, when everything smells of green."]
         upsert(NJ["npcs"], {"id": hid, "name": hn, "x": t[0], "y": t[1], "cloak": HL_["primary"], "skin": HL_["skin"], "role": f"Field hand at {name}", "where": m["place"], "lines": hl, "proposed": True, "still": True, "act": act, "hand": sid,
                             "bio": f"Field hand at {name}. PROPOSED character, DRAFT lines.", "likes": ["green_tea"], "tags": "original fantasy RPG Kingdom 8 character"})
-        rr = rec(hid, hn, 24 + (k * 7 + len(sid)) % 30, 53000 + len(people), HL_); rr["kingdom"] = "Kingdom 8 (Sunmere Isle)"; rr["variant"] = "exp1_manor_" + hid; rr["species"] = "human"; SJ["people"][hid] = rr
+        rr = rec(hid, hn, 24 + (k * 7 + len(sid)) % 30, 53000 + len(people), HL_); rr["kingdom"] = "Kingdom 8 (" + m["place"] + ")"; rr["variant"] = "exp1_manor_" + hid; rr["species"] = "human"; SJ["people"][hid] = rr
         people.append((hn, f"Field hand at {name}.", m["place"], HL_))
 g.save(); W = g.W
 save("data/world.json", W); save("data/items.json", IT); save("data/businesses.json", BZ); save("data/ventures.json", VN); save("data/npcs.json", NJ); save("data/sprites.json", SJ)

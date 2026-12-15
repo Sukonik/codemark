@@ -12320,15 +12320,15 @@
   },
   {
    "id": "mh_golden_pineapple_1",
-   "name": "Kofi Fairweather",
-   "x": 370,
-   "y": 183,
+   "name": "Maile Abara",
+   "x": 360,
+   "y": 184,
    "cloak": "#a85a3a",
    "skin": "#7a4a2e",
    "role": "Field hand at Golden Pineapple Estate",
    "where": "Sunmere Isle",
    "lines": [
-    "Kofi Fairweather, field hand. Pineapple are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Maile Abara, field hand. Pineapple are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
     "Whoever owns Golden Pineapple Estate, I am staying. The rows know my hands. That is the arrangement.",
     "The best part of the day is the hour before the sun is high, when everything smells of green."
    ],
@@ -12344,15 +12344,15 @@
   },
   {
    "id": "mh_golden_pineapple_2",
-   "name": "Fen Khan",
-   "x": 366,
-   "y": 190,
-   "cloak": "#a85a3a",
-   "skin": "#a87848",
+   "name": "Kalani Rook",
+   "x": 364,
+   "y": 187,
+   "cloak": "#4a8a4a",
+   "skin": "#d8a878",
    "role": "Field hand at Golden Pineapple Estate",
    "where": "Sunmere Isle",
    "lines": [
-    "Fen Khan, field hand. Pineapple are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Kalani Rook, field hand. Pineapple are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
     "Whoever owns Golden Pineapple Estate, I am staying. The rows know my hands. That is the arrangement.",
     "The best part of the day is the hour before the sun is high, when everything smells of green."
    ],
@@ -12368,15 +12368,15 @@
   },
   {
    "id": "mh_golden_pineapple_3",
-   "name": "Bree Fairweather",
-   "x": 361,
-   "y": 186,
-   "cloak": "#8a6a3a",
+   "name": "Mirai Khan",
+   "x": 368,
+   "y": 189,
+   "cloak": "#3a7a8a",
    "skin": "#7a4a2e",
    "role": "Field hand at Golden Pineapple Estate",
    "where": "Sunmere Isle",
    "lines": [
-    "Bree Fairweather, field hand. Pineapple are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Mirai Khan, field hand. Pineapple are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
     "Whoever owns Golden Pineapple Estate, I am staying. The rows know my hands. That is the arrangement.",
     "The best part of the day is the hour before the sun is high, when everything smells of green."
    ],
@@ -12392,15 +12392,15 @@
   },
   {
    "id": "mh_golden_pineapple_4",
-   "name": "Teo Ferreira",
-   "x": 372,
-   "y": 188,
-   "cloak": "#a85a3a",
-   "skin": "#7a4a2e",
+   "name": "Wen Ferreira",
+   "x": 366,
+   "y": 183,
+   "cloak": "#4a8a4a",
+   "skin": "#c89068",
    "role": "Field hand at Golden Pineapple Estate",
    "where": "Sunmere Isle",
    "lines": [
-    "Teo Ferreira, field hand. Pineapple are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Wen Ferreira, field hand. Pineapple are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
     "Whoever owns Golden Pineapple Estate, I am staying. The rows know my hands. That is the arrangement.",
     "The best part of the day is the hour before the sun is high, when everything smells of green."
    ],
@@ -12416,15 +12416,15 @@
   },
   {
    "id": "mh_golden_pineapple_5",
-   "name": "Lina Lindqvist",
-   "x": 360,
-   "y": 191,
-   "cloak": "#8a6a3a",
-   "skin": "#d8a878",
+   "name": "Teo Quill",
+   "x": 372,
+   "y": 190,
+   "cloak": "#4a8a4a",
+   "skin": "#c89068",
    "role": "Field hand at Golden Pineapple Estate",
    "where": "Sunmere Isle",
    "lines": [
-    "Lina Lindqvist, field hand. Pineapple are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Teo Quill, field hand. Pineapple are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
     "Whoever owns Golden Pineapple Estate, I am staying. The rows know my hands. That is the arrangement.",
     "The best part of the day is the hour before the sun is high, when everything smells of green."
    ],
@@ -12444,7 +12444,7 @@
    "x": 410,
    "y": 189,
    "cloak": "#7a3a8a",
-   "skin": "#a87848",
+   "skin": "#7a4a2e",
    "role": "Owner of Passion Valley Manor",
    "where": "Sunmere Isle",
    "lines": [
@@ -12483,15 +12483,15 @@
   },
   {
    "id": "mh_passion_valley_1",
-   "name": "Isa Haru",
-   "x": 428,
-   "y": 191,
-   "cloak": "#4a8a4a",
-   "skin": "#7a4a2e",
+   "name": "Zuri Quill",
+   "x": 429,
+   "y": 189,
+   "cloak": "#8a6a3a",
+   "skin": "#a87848",
    "role": "Field hand at Passion Valley Manor",
    "where": "Sunmere Isle",
    "lines": [
-    "Isa Haru, field hand. Passion fruit are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Zuri Quill, field hand. Passion fruit are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
     "Whoever owns Passion Valley Manor, I am staying. The rows know my hands. That is the arrangement.",
     "The best part of the day is the hour before the sun is high, when everything smells of green."
    ],
@@ -12507,15 +12507,15 @@
   },
   {
    "id": "mh_passion_valley_2",
-   "name": "Kofi Rook",
+   "name": "Ravi Sato",
    "x": 424,
-   "y": 184,
-   "cloak": "#4a8a4a",
+   "y": 183,
+   "cloak": "#3a7a8a",
    "skin": "#a87848",
    "role": "Field hand at Passion Valley Manor",
    "where": "Sunmere Isle",
    "lines": [
-    "Kofi Rook, field hand. Passion fruit are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Ravi Sato, field hand. Passion fruit are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
     "Whoever owns Passion Valley Manor, I am staying. The rows know my hands. That is the arrangement.",
     "The best part of the day is the hour before the sun is high, when everything smells of green."
    ],
@@ -12531,15 +12531,15 @@
   },
   {
    "id": "mh_passion_valley_3",
-   "name": "Isa Bellamy",
-   "x": 423,
-   "y": 190,
-   "cloak": "#3a7a8a",
-   "skin": "#c89068",
+   "name": "Ilan Okoye",
+   "x": 424,
+   "y": 189,
+   "cloak": "#a85a3a",
+   "skin": "#a87848",
    "role": "Field hand at Passion Valley Manor",
    "where": "Sunmere Isle",
    "lines": [
-    "Isa Bellamy, field hand. Passion fruit are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Ilan Okoye, field hand. Passion fruit are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
     "Whoever owns Passion Valley Manor, I am staying. The rows know my hands. That is the arrangement.",
     "The best part of the day is the hour before the sun is high, when everything smells of green."
    ],
@@ -12598,15 +12598,15 @@
   },
   {
    "id": "mh_crimson_hibiscus_1",
-   "name": "Kofi Pell",
-   "x": 360,
-   "y": 219,
+   "name": "Wen Quill",
+   "x": 370,
+   "y": 213,
    "cloak": "#4a8a4a",
-   "skin": "#d8a878",
+   "skin": "#a87848",
    "role": "Field hand at Crimson Hibiscus Manor",
    "where": "Sunmere Isle",
    "lines": [
-    "Kofi Pell, field hand. Hibiscus flowers are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Wen Quill, field hand. Hibiscus flowers are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
     "Whoever owns Crimson Hibiscus Manor, I am staying. The rows know my hands. That is the arrangement.",
     "The best part of the day is the hour before the sun is high, when everything smells of green."
    ],
@@ -12622,15 +12622,15 @@
   },
   {
    "id": "mh_crimson_hibiscus_2",
-   "name": "Ming Loomis",
-   "x": 364,
+   "name": "Bree Ferreira",
+   "x": 358,
    "y": 211,
-   "cloak": "#a85a3a",
-   "skin": "#c89068",
+   "cloak": "#4a8a4a",
+   "skin": "#a87848",
    "role": "Field hand at Crimson Hibiscus Manor",
    "where": "Sunmere Isle",
    "lines": [
-    "Ming Loomis, field hand. Hibiscus flowers are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Bree Ferreira, field hand. Hibiscus flowers are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
     "Whoever owns Crimson Hibiscus Manor, I am staying. The rows know my hands. That is the arrangement.",
     "The best part of the day is the hour before the sun is high, when everything smells of green."
    ],
@@ -12650,7 +12650,7 @@
    "x": 348,
    "y": 249,
    "cloak": "#e07a2a",
-   "skin": "#d8a878",
+   "skin": "#7a4a2e",
    "role": "Owner of Mandarin Coast Estate",
    "where": "Sunmere Isle",
    "lines": [
@@ -12689,15 +12689,15 @@
   },
   {
    "id": "mh_mandarin_coast_1",
-   "name": "Ilan Abara",
-   "x": 369,
-   "y": 243,
+   "name": "Pia Okoye",
+   "x": 359,
+   "y": 250,
    "cloak": "#3a7a8a",
-   "skin": "#c89068",
+   "skin": "#a87848",
    "role": "Field hand at Mandarin Coast Estate",
    "where": "Sunmere Isle",
    "lines": [
-    "Ilan Abara, field hand. Mandarins are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Pia Okoye, field hand. Mandarins are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
     "Whoever owns Mandarin Coast Estate, I am staying. The rows know my hands. That is the arrangement.",
     "The best part of the day is the hour before the sun is high, when everything smells of green."
    ],
@@ -12713,15 +12713,15 @@
   },
   {
    "id": "mh_mandarin_coast_2",
-   "name": "Mirai Abara",
-   "x": 361,
-   "y": 244,
+   "name": "Zuri Fairweather",
+   "x": 366,
+   "y": 251,
    "cloak": "#8a6a3a",
-   "skin": "#a87848",
+   "skin": "#7a4a2e",
    "role": "Field hand at Mandarin Coast Estate",
    "where": "Sunmere Isle",
    "lines": [
-    "Mirai Abara, field hand. Mandarins are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Zuri Fairweather, field hand. Mandarins are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
     "Whoever owns Mandarin Coast Estate, I am staying. The rows know my hands. That is the arrangement.",
     "The best part of the day is the hour before the sun is high, when everything smells of green."
    ],
@@ -12737,15 +12737,15 @@
   },
   {
    "id": "mh_mandarin_coast_3",
-   "name": "Anahi Sato",
-   "x": 359,
-   "y": 249,
+   "name": "Tomas Tidewater",
+   "x": 358,
+   "y": 244,
    "cloak": "#a85a3a",
-   "skin": "#d8a878",
+   "skin": "#7a4a2e",
    "role": "Field hand at Mandarin Coast Estate",
    "where": "Sunmere Isle",
    "lines": [
-    "Anahi Sato, field hand. Mandarins are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Tomas Tidewater, field hand. Mandarins are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
     "Whoever owns Mandarin Coast Estate, I am staying. The rows know my hands. That is the arrangement.",
     "The best part of the day is the hour before the sun is high, when everything smells of green."
    ],
@@ -12761,15 +12761,15 @@
   },
   {
    "id": "mh_mandarin_coast_4",
-   "name": "Lina Ferreira",
-   "x": 368,
-   "y": 249,
-   "cloak": "#a85a3a",
-   "skin": "#a87848",
+   "name": "Bree Sato",
+   "x": 365,
+   "y": 246,
+   "cloak": "#8a6a3a",
+   "skin": "#7a4a2e",
    "role": "Field hand at Mandarin Coast Estate",
    "where": "Sunmere Isle",
    "lines": [
-    "Lina Ferreira, field hand. Mandarins are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Bree Sato, field hand. Mandarins are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
     "Whoever owns Mandarin Coast Estate, I am staying. The rows know my hands. That is the arrangement.",
     "The best part of the day is the hour before the sun is high, when everything smells of green."
    ],
@@ -12778,6 +12778,562 @@
    "act": "carries a basket",
    "hand": "mandarin_coast",
    "bio": "Field hand at Mandarin Coast Estate. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mo_jadeleaf",
+   "name": "Master Liang Tao",
+   "x": 354,
+   "y": 337,
+   "cloak": "#3a7a5a",
+   "skin": "#7a4a2e",
+   "role": "Owner of Jadeleaf Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Master Liang Tao. Forty years I have worked these tea terraces. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am not tired of the work. I am tired of the stairs. There is a difference, and my doctor does not accept it.",
+    "The 4 hands know the fields better than I do now. Whoever takes over would be wise to listen to them."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "inspects the tea leaves",
+   "manor": "jadeleaf",
+   "pitch": [
+    "Master Liang Tao. Forty years I have worked these tea terraces. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am ready to retire, and I would like the place to go to someone who will keep the 4 hands on. They stay either way. That is the one thing I will not bargain about."
+   ],
+   "workers": [
+    "There are 4 of them, and each one has a row they would defend with their life. They stay on whoever owns the estate.",
+    "They are paid out of the sales, a fair wage, and they get the harvest feast. Treat them well and you will never hear a word of complaint."
+   ],
+   "later": "Of course. I will be here, doing the same chore I have done every morning for forty years.",
+   "sold": [
+    "Then it is yours. The keys are on the hook by the door, and the 4 hands are in the fields.",
+    "I will not go far. I will sit in the shade over there and criticise your pruning. Come and tell me how it is going.",
+    "Thank you. Truly."
+   ],
+   "retired": [
+    "I sit and watch the tea terraces grow. It is much more pleasant than the work.",
+    "Your pruning is fine. A little more to the left. No, the other left.",
+    "Some mornings I wander back to the farmhouse and forget it is not mine. The hands pretend not to notice."
+   ],
+   "bio": "Owner of Jadeleaf Manor, ready to retire. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_jadeleaf_1",
+   "name": "Oren Delacroix",
+   "x": 376,
+   "y": 337,
+   "cloak": "#a85a3a",
+   "skin": "#7a4a2e",
+   "role": "Field hand at Jadeleaf Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Oren Delacroix, field hand. Green tea are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Jadeleaf Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "weeds a row",
+   "hand": "jadeleaf",
+   "bio": "Field hand at Jadeleaf Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_jadeleaf_2",
+   "name": "Ryo Ferreira",
+   "x": 366,
+   "y": 333,
+   "cloak": "#3a7a8a",
+   "skin": "#a87848",
+   "role": "Field hand at Jadeleaf Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Ryo Ferreira, field hand. Green tea are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Jadeleaf Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "carries a basket",
+   "hand": "jadeleaf",
+   "bio": "Field hand at Jadeleaf Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_jadeleaf_3",
+   "name": "Tavi Anwar",
+   "x": 373,
+   "y": 330,
+   "cloak": "#a85a3a",
+   "skin": "#a87848",
+   "role": "Field hand at Jadeleaf Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Tavi Anwar, field hand. Green tea are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Jadeleaf Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "checks the leaves",
+   "hand": "jadeleaf",
+   "bio": "Field hand at Jadeleaf Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_jadeleaf_4",
+   "name": "Wen Wu",
+   "x": 370,
+   "y": 333,
+   "cloak": "#8a6a3a",
+   "skin": "#7a4a2e",
+   "role": "Field hand at Jadeleaf Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Wen Wu, field hand. Green tea are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Jadeleaf Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "waters the beds",
+   "hand": "jadeleaf",
+   "bio": "Field hand at Jadeleaf Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mo_silver_blossom",
+   "name": "Madame Ilse Quan",
+   "x": 354,
+   "y": 395,
+   "cloak": "#b8b8d0",
+   "skin": "#c89068",
+   "role": "Owner of Silver Blossom Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Madame Ilse Quan. Forty years I have worked these blossom orchards. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am not tired of the work. I am tired of the stairs. There is a difference, and my doctor does not accept it.",
+    "The 4 hands know the fields better than I do now. Whoever takes over would be wise to listen to them."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "prunes a pear tree",
+   "manor": "silver_blossom",
+   "pitch": [
+    "Madame Ilse Quan. Forty years I have worked these blossom orchards. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am ready to retire, and I would like the place to go to someone who will keep the 4 hands on. They stay either way. That is the one thing I will not bargain about."
+   ],
+   "workers": [
+    "There are 4 of them, and each one has a row they would defend with their life. They stay on whoever owns the estate.",
+    "They are paid out of the sales, a fair wage, and they get the harvest feast. Treat them well and you will never hear a word of complaint."
+   ],
+   "later": "Of course. I will be here, doing the same chore I have done every morning for forty years.",
+   "sold": [
+    "Then it is yours. The keys are on the hook by the door, and the 4 hands are in the fields.",
+    "I will not go far. I will sit in the shade over there and criticise your pruning. Come and tell me how it is going.",
+    "Thank you. Truly."
+   ],
+   "retired": [
+    "I sit and watch the blossom orchards grow. It is much more pleasant than the work.",
+    "Your pruning is fine. A little more to the left. No, the other left.",
+    "Some mornings I wander back to the farmhouse and forget it is not mine. The hands pretend not to notice."
+   ],
+   "bio": "Owner of Silver Blossom Manor, ready to retire. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_silver_blossom_1",
+   "name": "Joss Delacroix",
+   "x": 365,
+   "y": 396,
+   "cloak": "#3a7a8a",
+   "skin": "#7a4a2e",
+   "role": "Field hand at Silver Blossom Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Joss Delacroix, field hand. Asian pears are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Silver Blossom Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "sharpens a hoe",
+   "hand": "silver_blossom",
+   "bio": "Field hand at Silver Blossom Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_silver_blossom_2",
+   "name": "Joss Khan",
+   "x": 376,
+   "y": 396,
+   "cloak": "#a85a3a",
+   "skin": "#a87848",
+   "role": "Field hand at Silver Blossom Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Joss Khan, field hand. Asian pears are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Silver Blossom Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "stacks crates",
+   "hand": "silver_blossom",
+   "bio": "Field hand at Silver Blossom Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_silver_blossom_3",
+   "name": "Noa Bellamy",
+   "x": 371,
+   "y": 393,
+   "cloak": "#8a6a3a",
+   "skin": "#c89068",
+   "role": "Field hand at Silver Blossom Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Noa Bellamy, field hand. Asian pears are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Silver Blossom Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "weeds a row",
+   "hand": "silver_blossom",
+   "bio": "Field hand at Silver Blossom Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_silver_blossom_4",
+   "name": "Kalani Tidewater",
+   "x": 375,
+   "y": 392,
+   "cloak": "#3a7a8a",
+   "skin": "#a87848",
+   "role": "Field hand at Silver Blossom Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Kalani Tidewater, field hand. Asian pears are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Silver Blossom Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "carries a basket",
+   "hand": "silver_blossom",
+   "bio": "Field hand at Silver Blossom Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mo_golden_harvest",
+   "name": "Dowager Suyin Hale",
+   "x": 592,
+   "y": 337,
+   "cloak": "#c8a030",
+   "skin": "#c89068",
+   "role": "Owner of Golden Harvest Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Dowager Suyin Hale. Forty years I have worked these rice paddies. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am not tired of the work. I am tired of the stairs. There is a difference, and my doctor does not accept it.",
+    "The 5 hands know the fields better than I do now. Whoever takes over would be wise to listen to them."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "walks the paddy edges",
+   "manor": "golden_harvest",
+   "pitch": [
+    "Dowager Suyin Hale. Forty years I have worked these rice paddies. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am ready to retire, and I would like the place to go to someone who will keep the 5 hands on. They stay either way. That is the one thing I will not bargain about."
+   ],
+   "workers": [
+    "There are 5 of them, and each one has a row they would defend with their life. They stay on whoever owns the estate.",
+    "They are paid out of the sales, a fair wage, and they get the harvest feast. Treat them well and you will never hear a word of complaint."
+   ],
+   "later": "Of course. I will be here, doing the same chore I have done every morning for forty years.",
+   "sold": [
+    "Then it is yours. The keys are on the hook by the door, and the 5 hands are in the fields.",
+    "I will not go far. I will sit in the shade over there and criticise your pruning. Come and tell me how it is going.",
+    "Thank you. Truly."
+   ],
+   "retired": [
+    "I sit and watch the rice paddies grow. It is much more pleasant than the work.",
+    "Your pruning is fine. A little more to the left. No, the other left.",
+    "Some mornings I wander back to the farmhouse and forget it is not mine. The hands pretend not to notice."
+   ],
+   "bio": "Owner of Golden Harvest Manor, ready to retire. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_golden_harvest_1",
+   "name": "Joss Loomis",
+   "x": 610,
+   "y": 339,
+   "cloak": "#3a7a8a",
+   "skin": "#a87848",
+   "role": "Field hand at Golden Harvest Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Joss Loomis, field hand. Rice are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Golden Harvest Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "sharpens a hoe",
+   "hand": "golden_harvest",
+   "bio": "Field hand at Golden Harvest Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_golden_harvest_2",
+   "name": "Hoku Tanaka",
+   "x": 603,
+   "y": 335,
+   "cloak": "#8a6a3a",
+   "skin": "#c89068",
+   "role": "Field hand at Golden Harvest Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Hoku Tanaka, field hand. Rice are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Golden Harvest Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "stacks crates",
+   "hand": "golden_harvest",
+   "bio": "Field hand at Golden Harvest Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_golden_harvest_3",
+   "name": "Suki Quill",
+   "x": 605,
+   "y": 331,
+   "cloak": "#3a7a8a",
+   "skin": "#a87848",
+   "role": "Field hand at Golden Harvest Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Suki Quill, field hand. Rice are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Golden Harvest Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "weeds a row",
+   "hand": "golden_harvest",
+   "bio": "Field hand at Golden Harvest Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_golden_harvest_4",
+   "name": "Ilan Tanaka",
+   "x": 608,
+   "y": 333,
+   "cloak": "#3a7a8a",
+   "skin": "#7a4a2e",
+   "role": "Field hand at Golden Harvest Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Ilan Tanaka, field hand. Rice are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Golden Harvest Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "carries a basket",
+   "hand": "golden_harvest",
+   "bio": "Field hand at Golden Harvest Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_golden_harvest_5",
+   "name": "Mirai Abara",
+   "x": 604,
+   "y": 339,
+   "cloak": "#3a7a8a",
+   "skin": "#c89068",
+   "role": "Field hand at Golden Harvest Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Mirai Abara, field hand. Rice are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Golden Harvest Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "checks the leaves",
+   "hand": "golden_harvest",
+   "bio": "Field hand at Golden Harvest Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mo_emerald_fields",
+   "name": "Old Teo Abara",
+   "x": 592,
+   "y": 395,
+   "cloak": "#3a8a4a",
+   "skin": "#d8a878",
+   "role": "Owner of Emerald Fields Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Old Teo Abara. Forty years I have worked these bean fields. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am not tired of the work. I am tired of the stairs. There is a difference, and my doctor does not accept it.",
+    "The 3 hands know the fields better than I do now. Whoever takes over would be wise to listen to them."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "ties up the bean poles",
+   "manor": "emerald_fields",
+   "pitch": [
+    "Old Teo Abara. Forty years I have worked these bean fields. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am ready to retire, and I would like the place to go to someone who will keep the 3 hands on. They stay either way. That is the one thing I will not bargain about."
+   ],
+   "workers": [
+    "There are 3 of them, and each one has a row they would defend with their life. They stay on whoever owns the estate.",
+    "They are paid out of the sales, a fair wage, and they get the harvest feast. Treat them well and you will never hear a word of complaint."
+   ],
+   "later": "Of course. I will be here, doing the same chore I have done every morning for forty years.",
+   "sold": [
+    "Then it is yours. The keys are on the hook by the door, and the 3 hands are in the fields.",
+    "I will not go far. I will sit in the shade over there and criticise your pruning. Come and tell me how it is going.",
+    "Thank you. Truly."
+   ],
+   "retired": [
+    "I sit and watch the bean fields grow. It is much more pleasant than the work.",
+    "Your pruning is fine. A little more to the left. No, the other left.",
+    "Some mornings I wander back to the farmhouse and forget it is not mine. The hands pretend not to notice."
+   ],
+   "bio": "Owner of Emerald Fields Manor, ready to retire. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_emerald_fields_1",
+   "name": "Teo Haru",
+   "x": 608,
+   "y": 392,
+   "cloak": "#3a7a8a",
+   "skin": "#d8a878",
+   "role": "Field hand at Emerald Fields Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Teo Haru, field hand. Soybeans are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Emerald Fields Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "sharpens a hoe",
+   "hand": "emerald_fields",
+   "bio": "Field hand at Emerald Fields Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_emerald_fields_2",
+   "name": "Kito Haru",
+   "x": 614,
+   "y": 395,
+   "cloak": "#a85a3a",
+   "skin": "#c89068",
+   "role": "Field hand at Emerald Fields Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Kito Haru, field hand. Soybeans are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Emerald Fields Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "stacks crates",
+   "hand": "emerald_fields",
+   "bio": "Field hand at Emerald Fields Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_emerald_fields_3",
+   "name": "Maile Tanaka",
+   "x": 608,
+   "y": 396,
+   "cloak": "#3a7a8a",
+   "skin": "#c89068",
+   "role": "Field hand at Emerald Fields Manor",
+   "where": "Kingdom 8",
+   "lines": [
+    "Maile Tanaka, field hand. Soybeans are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Emerald Fields Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "weeds a row",
+   "hand": "emerald_fields",
+   "bio": "Field hand at Emerald Fields Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],

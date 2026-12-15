@@ -680,6 +680,262 @@
     }
    ],
    "blurb": "An established estate on Sunmere Isle. The owner is ready to retire and the 4 field hands stay on. Fields of mandarins, passion fruit, asian pears."
+  },
+  {
+   "id": "jadeleaf",
+   "name": "Jadeleaf Manor",
+   "skill": "farming",
+   "seller": "Master Liang Tao",
+   "deed": {
+    "shop": "mn_jadeleaf",
+    "cost": 6400
+   },
+   "choices": [
+    {
+     "id": "green_tea",
+     "label": "Green tea",
+     "needs": {},
+     "makes": {
+      "green_tea": 2
+     }
+    },
+    {
+     "id": "bamboo",
+     "label": "Bamboo",
+     "needs": {},
+     "makes": {
+      "bamboo": 7
+     }
+    }
+   ],
+   "needs": {},
+   "makes": {
+    "green_tea": 2
+   },
+   "minutes": 120,
+   "capacity": 24,
+   "xp": 6,
+   "handXp": 14,
+   "fieldHands": 4,
+   "handWage": 6,
+   "estDaily": 133,
+   "manager": {
+    "cost": 300,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 60,
+    "max": 6,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second harvest",
+     "cost": 900,
+     "desc": "A second planting cycle: twice the harvests a day."
+    }
+   ],
+   "blurb": "An established estate on Kingdom 8. The owner is ready to retire and the 4 field hands stay on. Fields of green tea, bamboo."
+  },
+  {
+   "id": "silver_blossom",
+   "name": "Silver Blossom Manor",
+   "skill": "farming",
+   "seller": "Madame Ilse Quan",
+   "deed": {
+    "shop": "mn_silver_blossom",
+    "cost": 6600
+   },
+   "choices": [
+    {
+     "id": "asian_pear",
+     "label": "Asian pears",
+     "needs": {},
+     "makes": {
+      "asian_pear": 2
+     }
+    },
+    {
+     "id": "kiwi",
+     "label": "Kiwi",
+     "needs": {},
+     "makes": {
+      "kiwi": 3
+     }
+    },
+    {
+     "id": "mandarin",
+     "label": "Mandarins",
+     "needs": {},
+     "makes": {
+      "mandarin": 3
+     }
+    }
+   ],
+   "needs": {},
+   "makes": {
+    "asian_pear": 2
+   },
+   "minutes": 120,
+   "capacity": 24,
+   "xp": 6,
+   "handXp": 14,
+   "fieldHands": 4,
+   "handWage": 6,
+   "estDaily": 133,
+   "manager": {
+    "cost": 300,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 60,
+    "max": 6,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second harvest",
+     "cost": 900,
+     "desc": "A second planting cycle: twice the harvests a day."
+    }
+   ],
+   "blurb": "An established estate on Kingdom 8. The owner is ready to retire and the 4 field hands stay on. Fields of asian pears, kiwi, mandarins."
+  },
+  {
+   "id": "golden_harvest",
+   "name": "Golden Harvest Manor",
+   "skill": "farming",
+   "seller": "Dowager Suyin Hale",
+   "deed": {
+    "shop": "mn_golden_harvest",
+    "cost": 8000
+   },
+   "choices": [
+    {
+     "id": "rice",
+     "label": "Rice",
+     "needs": {},
+     "makes": {
+      "rice": 5
+     }
+    },
+    {
+     "id": "cabbage",
+     "label": "Cabbage",
+     "needs": {},
+     "makes": {
+      "cabbage": 4
+     }
+    },
+    {
+     "id": "soybeans",
+     "label": "Soybeans",
+     "needs": {},
+     "makes": {
+      "soybeans": 5
+     }
+    }
+   ],
+   "needs": {},
+   "makes": {
+    "rice": 5
+   },
+   "minutes": 120,
+   "capacity": 60,
+   "xp": 6,
+   "handXp": 14,
+   "fieldHands": 5,
+   "handWage": 6,
+   "estDaily": 150,
+   "manager": {
+    "cost": 300,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 60,
+    "max": 7,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second harvest",
+     "cost": 900,
+     "desc": "A second planting cycle: twice the harvests a day."
+    }
+   ],
+   "blurb": "An established estate on Kingdom 8. The owner is ready to retire and the 5 field hands stay on. Fields of rice, cabbage, soybeans."
+  },
+  {
+   "id": "emerald_fields",
+   "name": "Emerald Fields Manor",
+   "skill": "farming",
+   "seller": "Old Teo Abara",
+   "deed": {
+    "shop": "mn_emerald_fields",
+    "cost": 5400
+   },
+   "choices": [
+    {
+     "id": "soybeans",
+     "label": "Soybeans",
+     "needs": {},
+     "makes": {
+      "soybeans": 4
+     }
+    },
+    {
+     "id": "long_beans",
+     "label": "Long beans",
+     "needs": {},
+     "makes": {
+      "long_beans": 3
+     }
+    },
+    {
+     "id": "cabbage",
+     "label": "Cabbage",
+     "needs": {},
+     "makes": {
+      "cabbage": 3
+     }
+    }
+   ],
+   "needs": {},
+   "makes": {
+    "soybeans": 4
+   },
+   "minutes": 120,
+   "capacity": 48,
+   "xp": 6,
+   "handXp": 14,
+   "fieldHands": 3,
+   "handWage": 6,
+   "estDaily": 107,
+   "manager": {
+    "cost": 300,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 60,
+    "max": 5,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second harvest",
+     "cost": 900,
+     "desc": "A second planting cycle: twice the harvests a day."
+    }
+   ],
+   "blurb": "An established estate on Kingdom 8. The owner is ready to retire and the 3 field hands stay on. Fields of soybeans, long beans, cabbage."
   }
  ]
 }

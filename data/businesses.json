@@ -5945,6 +5945,229 @@
      "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
     }
    ]
+  },
+  "mn_jadeleaf": {
+   "keeper": "Master Liang Tao",
+   "greeting": "Welcome to Jadeleaf Manor. Mind the dog, and take your boots off for the beds.",
+   "buys": [
+    "bamboo",
+    "grain",
+    "green_tea",
+    "honey",
+    "logs"
+   ],
+   "sells": [
+    {
+     "id": "buy_green_tea",
+     "name": "Green tea",
+     "price": 14,
+     "give": {
+      "green_tea": 1
+     }
+    },
+    {
+     "id": "buy_bamboo",
+     "name": "Bamboo",
+     "price": 4,
+     "give": {
+      "bamboo": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot on the veranda",
+     "kind": "rest",
+     "fee": 4,
+     "freeWith": "jadeleaf",
+     "blurb": "Rest an hour and heal fully. Free for the owner."
+    },
+    {
+     "id": "night",
+     "name": "The farmhouse bed",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "freeWith": "jadeleaf",
+     "manaFull": true,
+     "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
+    }
+   ]
+  },
+  "mn_silver_blossom": {
+   "keeper": "Madame Ilse Quan",
+   "greeting": "Welcome to Silver Blossom Manor. Mind the dog, and take your boots off for the beds.",
+   "buys": [
+    "asian_pear",
+    "grain",
+    "honey",
+    "kiwi",
+    "logs",
+    "mandarin"
+   ],
+   "sells": [
+    {
+     "id": "buy_asian_pear",
+     "name": "Asian pears",
+     "price": 14,
+     "give": {
+      "asian_pear": 1
+     }
+    },
+    {
+     "id": "buy_kiwi",
+     "name": "Kiwi",
+     "price": 10,
+     "give": {
+      "kiwi": 1
+     }
+    },
+    {
+     "id": "buy_mandarin",
+     "name": "Mandarins",
+     "price": 12,
+     "give": {
+      "mandarin": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot on the veranda",
+     "kind": "rest",
+     "fee": 4,
+     "freeWith": "silver_blossom",
+     "blurb": "Rest an hour and heal fully. Free for the owner."
+    },
+    {
+     "id": "night",
+     "name": "The farmhouse bed",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "freeWith": "silver_blossom",
+     "manaFull": true,
+     "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
+    }
+   ]
+  },
+  "mn_golden_harvest": {
+   "keeper": "Dowager Suyin Hale",
+   "greeting": "Welcome to Golden Harvest Manor. Mind the dog, and take your boots off for the beds.",
+   "buys": [
+    "cabbage",
+    "grain",
+    "honey",
+    "logs",
+    "rice",
+    "soybeans"
+   ],
+   "sells": [
+    {
+     "id": "buy_rice",
+     "name": "Rice",
+     "price": 6,
+     "give": {
+      "rice": 1
+     }
+    },
+    {
+     "id": "buy_cabbage",
+     "name": "Cabbage",
+     "price": 8,
+     "give": {
+      "cabbage": 1
+     }
+    },
+    {
+     "id": "buy_soybeans",
+     "name": "Soybeans",
+     "price": 6,
+     "give": {
+      "soybeans": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot on the veranda",
+     "kind": "rest",
+     "fee": 4,
+     "freeWith": "golden_harvest",
+     "blurb": "Rest an hour and heal fully. Free for the owner."
+    },
+    {
+     "id": "night",
+     "name": "The farmhouse bed",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "freeWith": "golden_harvest",
+     "manaFull": true,
+     "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
+    }
+   ]
+  },
+  "mn_emerald_fields": {
+   "keeper": "Old Teo Abara",
+   "greeting": "Welcome to Emerald Fields Manor. Mind the dog, and take your boots off for the beds.",
+   "buys": [
+    "cabbage",
+    "grain",
+    "honey",
+    "logs",
+    "long_beans",
+    "soybeans"
+   ],
+   "sells": [
+    {
+     "id": "buy_soybeans",
+     "name": "Soybeans",
+     "price": 6,
+     "give": {
+      "soybeans": 1
+     }
+    },
+    {
+     "id": "buy_long_beans",
+     "name": "Long beans",
+     "price": 8,
+     "give": {
+      "long_beans": 1
+     }
+    },
+    {
+     "id": "buy_cabbage",
+     "name": "Cabbage",
+     "price": 8,
+     "give": {
+      "cabbage": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot on the veranda",
+     "kind": "rest",
+     "fee": 4,
+     "freeWith": "emerald_fields",
+     "blurb": "Rest an hour and heal fully. Free for the owner."
+    },
+    {
+     "id": "night",
+     "name": "The farmhouse bed",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "freeWith": "emerald_fields",
+     "manaFull": true,
+     "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
+    }
+   ]
   }
  },
  "investments": [

@@ -21,7 +21,7 @@ Manor prices run 5000 to 8000 gold, varying with size.
 |---|---|---|
 | v0.38.30 to .33 | The Eighth Signal: Jade Sea, isles, Nanhai, sea life | shipped |
 | v0.39.1 | Sunmere Isle (Tropical Frontier): the large island, harbor, forests, rivers, hunting wood, four island manors with owners and field hands | this build |
-| v0.39.2 | Kingdom of Jade: the mainland (tea highlands, karst, bamboo, paddies), four mainland manors | planned |
+| v0.39.2 | Kingdom of Jade: the mainland (tea highlands, karst, bamboo, paddies), four mainland manors | this build |
 | v0.39.3 | The Retirement Update: kinship with retired owners, visits, The Last Harvest quest | planned |
 | v0.39.4 | Wine Country: four wineries, regional wines, ingredient transfers | planned |
 | v0.39.5 | Honey and Pastures: two apiaries (pollination bonus), two cattle ranches | planned |
