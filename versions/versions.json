@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.38.26",
+   "name": "Household Events",
+   "date": "2026-12-14",
+   "commit": "pending",
+   "summary": "Things happen at home: a welcome back, a special dinner, a merchant at the gate, a musical evening, an anniversary. One waits for you every few days, and walking in plays the scene.",
+   "highlights": [
+    "Nine kinds of household events",
+    "They wait until you walk in",
+    "Small rewards, never required",
+    "The Log and the Property page tell you where"
+   ],
+   "screenshots": [
+    "property-news.jpg",
+    "event-scene.jpg",
+    "event-reward.jpg",
+    "event-request.jpg",
+    "phone-event-scene.jpg"
+   ]
+  },
+  {
    "version": "v0.38.25",
    "name": "Cultural Estates",
    "date": "2026-12-14",
