@@ -24,6 +24,7 @@ function stem(ctx, x, y, c = '#5a3b22') { ctx.strokeStyle = c; ctx.lineWidth = 2
 function leafAt(ctx, x, y, rot, c = GREEN) { sheet(ctx, ell(x, y, 5, 2.4, rot), c, { hi: false }); }
 
 const SHAPES = {
+  drive(ctx, c) { sheet(ctx, poly([[10, 12], [22, 12], [22, 28], [10, 28]]), c); sheet(ctx, poly([[12, 4], [20, 4], [20, 12], [12, 12]]), '#c9ced6', { hi: false }); sheet(ctx, circ(14.2, 7.6, 1.1), '#2a3040', { hi: false }); sheet(ctx, circ(17.8, 7.6, 1.1), '#2a3040', { hi: false }); sheet(ctx, poly([[13, 19], [19, 19], [19, 24], [13, 24]]), '#7ad0e8', { hi: false }); },   // v0.39.3.2: the USB-C Traveler Thumb Drive
   round(ctx, c) { sheet(ctx, circ(16, 18, 10.5), c); stem(ctx, 16, 8); leafAt(ctx, 21, 8, -0.5); },
   pear(ctx, c) { sheet(ctx, ell(16, 22, 9, 8), c); sheet(ctx, ell(16, 12, 5.5, 6.5), c, { hi: false }); stem(ctx, 16, 7); leafAt(ctx, 21, 7, -0.4); },
   lemon(ctx, c) { sheet(ctx, ell(16, 17, 12.5, 8.5, -0.3), c); sheet(ctx, circ(4.4, 20.4, 2), c, { hi: false }); sheet(ctx, circ(27.6, 13.6, 2), c, { hi: false }); },

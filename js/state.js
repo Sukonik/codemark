@@ -424,7 +424,7 @@ const TRN = () => D.transporter || { regions: [], minutes: 30, item: 'inn_transp
 export const transporterOwned = () => !!S?.inv?.[TRN().item];
 export function transporterCheck() {   // the disc arrives the first time you have reached Kingdom 4 (and for old saves that already have)
   const t = D.transporter; if (!t || !S || S.flags.transporterGiven || !S.discovered.includes(t.grantWhenDiscovered)) return false;
-  S.flags.transporterGiven = true; give(t.item, 1); logEvent('Received the Transporter'); emit('transporter'); autosave(); return true;
+  S.flags.transporterGiven = true; give(t.item, 1); logEvent('Received the USB-C Traveler Thumb Drive (the Transporter)'); emit('transporter'); autosave(); return true;
 }
 const regionReached = r => !r.seat || S.discovered.includes(r.seat) || (r.id === 'k7' && !!S.flags.k7RoadOpen);
 export function transporterList() {
@@ -439,7 +439,7 @@ export function transporterSleeps() {
 // v0.39.3.1: every property you own is a stop too (your hall, built plots, Golden Society estates, manors); you step out in front of the door
 export const transporterProps = () => !transporterOwned() ? [] : destinations().filter(d => d.id !== AW().court?.id && d.id !== CR().safe?.id).map(d => ({ id: 'prop:' + d.id, name: shortName(d.name), door: [d.x, d.y] }));
 export function transporterWhy(shop) {
-  if (!transporterOwned()) return 'You do not have the Transporter.';
+  if (!transporterOwned()) return 'You do not have the USB-C Traveler Thumb Drive.';
   if (String(shop).startsWith('prop:')) return transporterProps().some(p => p.id === shop) ? '' : 'You no longer own that property.';
   if (transporterSleeps().some(p => p.shop === shop)) return '';
   const r = transporterList().find(x => x.inns.some(i => i.shop === shop)), i = r?.inns.find(x => x.shop === shop);
