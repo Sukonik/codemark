@@ -149,6 +149,42 @@
    ],
    "level": 1,
    "blurb": "Calm, dark water in a hollow of rock. Nobody has charted what lies past it yet."
+  },
+  {
+   "id": "sz_jade_gate",
+   "name": "The Gate Waters",
+   "rect": [
+    600,
+    30,
+    689,
+    56
+   ],
+   "level": 1,
+   "blurb": "Still water behind the Eighth Signal Gate. Safe enough to learn the tide."
+  },
+  {
+   "id": "sz_jade_reef",
+   "name": "The Jade Reef",
+   "rect": [
+    440,
+    80,
+    599,
+    260
+   ],
+   "level": 2,
+   "blurb": "Green shallows, coral heads and four small isles. DRAFT."
+  },
+  {
+   "id": "sz_jade_deep",
+   "name": "The Third Sea",
+   "rect": [
+    335,
+    14,
+    439,
+    298
+   ],
+   "level": 3,
+   "blurb": "Dark open water to the west. Nobody has charted past here. DRAFT."
   }
  ]
 }
