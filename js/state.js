@@ -66,7 +66,7 @@ function defaults() {
     biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null, used: 0 } },
     k7story: { stage: 'start', heard: {} },   // v0.38.6: the meeting in Alex's Lair ('start', 'refused', 'join', 'help', 'sovereign')
     rings: { daily: 0, weekly: 0, weeklyA: 0, envoy: null, standing: {}, elemental: { on: false, kind: 'fire' } },   // v0.38.21: signature rings (data/ringperks.json)
-    household: { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {}, bond: {} },   // v0.38.16 residents; v0.38.22 activity, furniture, weapon mounts, memory plaques   // v0.38.16 Living Estates: which followers live inside ('in') or outside ('out') the homes they wait at
+    household: { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {}, bond: {}, job: {} },   // v0.38.16 residents; v0.38.22 activity, furniture, weapon mounts, memory plaques   // v0.38.16 Living Estates: which followers live inside ('in') or outside ('out') the homes they wait at
     estates: { owned: {}, inherit: {}, warmed: {} },   // v0.37.4: Golden Society estates, {since, lifetime, customers, ledger[], today, banner, visits}
     books: { days: [] },   // v0.20.1: daily profit books, last 14 days
     quests: {},
@@ -1990,7 +1990,7 @@ function investIncome() {
 function dawn() {
   if (marketOn()) logEvent(`Market Day on ${MK().place || 'the plaza'}: ${Math.round((MK().buy || 0) * 100)}% off at the stalls and ${Math.round((MK().sell || 0) * 100)}% more when you sell`);
   followerDawn();
-  estateDawn(); ringDawn();
+  estateDawn(); occDawn(); ringDawn();
   stallIncome();
   lodgeGives(); upgradeDawn();
   smithDawn();
@@ -2285,6 +2285,38 @@ export function bondDo(id, actId) {
   logEvent(`${o.label.replace(/ \(.*$/, '')} with ${n.name}`); emit('followers'); autosave();
   return { ok: true, msg: `${first}: +${gain} affection`, lines, gain, kind };
 }
+// ---------- Household occupations (v0.38.24): people at your homes can hold a job. Output only reuses existing rules ----------
+export const OCC = () => D.occupations || { jobs: [], bardIds: [] };
+export const jobDef = id => OCC().jobs.find(j => j.id === id) || null;
+export const jobOf = id => jobDef(HH().job[id]);
+export function jobFit(id, jobId, h) {                                   // can this person do this job at this home? returns '' or the reason
+  const j = jobDef(jobId), f = followerDef(id); if (!j || !f) return 'No such job.';
+  if (j.estatesOnly && !h.estate) return 'Only at a Golden Society estate.';
+  if (j.fit.includes('bard') && !(OCC().bardIds.includes(id) || bardDef(id))) return 'Not a performer.';
+  if (!j.fit.includes('any') && !j.fit.includes('bard') && !j.fit.includes(f.role)) return `Not suited (${f.roleLabel || f.role}).`;
+  return '';
+}
+export function jobSet(id, jobId) {
+  const dest = S.followers.waiting[id], h = homeOfDest(dest); if (!h || !homeOwned(h)) return { ok: false, msg: 'They have to live at one of your homes.' };
+  if (!jobId) { delete HH().job[id]; autosave(); return { ok: true, msg: 'No job now.' }; }
+  const why = jobFit(id, jobId, h); if (why) return { ok: false, msg: why };
+  const taken = residentsOf(h).find(r => r.id !== id && HH().job[r.id] === jobId); if (taken) return { ok: false, msg: `${taken.name} already is the ${jobDef(jobId).name.toLowerCase()} here.` };
+  HH().job[id] = jobId; logEvent(`${npcInfo(id).name} became ${h.name}'s ${jobDef(jobId).name.toLowerCase()}`); autosave(); return { ok: true, msg: `${npcInfo(id).name} is now the ${jobDef(jobId).name.toLowerCase()}.` };
+}
+export const jobHolder = (h, jobId) => residentsOf(h).find(r => HH().job[r.id] === jobId) || null;
+export const stewardMult = estateId => { const h = homeFor(estateId); return h && jobHolder(h, 'steward') ? jobDef('steward').mult : 1; };
+function occDawn() {
+  if (!S.household) return; const rep = [];
+  for (const h of interiors()) { if (!homeOwned(h)) continue;
+    for (const r of residentsOf(h)) { const j = jobOf(r.id); if (!j) continue; const first = r.name.split(' ')[0];
+      if (j.id === 'cook') { const n = Math.min(j.grain, S.inv.grain || 0); if (n > 0) { take('grain', n); give('bread', n); rep.push(`${first} baked ${n} bread`); } }
+      else if (j.id === 'gardener') { const n = waterAll(); if (n) rep.push(`${first} watered ${n} bed${n > 1 ? 's' : ''}`); }
+      else if (j.id === 'guard') { let n = 0; for (const p of Object.values(S.land.plots)) if (p.damaged) { p.damaged = false; n++; } rep.push(n ? `${first} repaired ${n} building${n > 1 ? 's' : ''}` : `${first} kept watch: all quiet`); }
+      else if (j.id === 'librarian') { addXp('stewardship', j.xp); rep.push(`${first} sorted the records`); }
+      else if (j.id === 'bard') { for (const o of residentsOf(h)) { const m = S.markbook.met[o.id]; if (m) m.affection = Math.min(100, m.affection + j.aff); } rep.push(`${first} played for the house`); }
+      else if (j.id === 'stable' && S.mounts.horse) { const hs = S.mounts.horse; hs.fed = { day: S.time.day, n: horseCfg().feedPerDay || 3 }; hs.bond = Math.min(100, hs.bond + j.bond); rep.push(`${first} fed ${hs.name}`); } } }
+  if (rep.length) logEvent('Household report: ' + rep.join(', ')); emit('followers');
+}
 // ---------- Furniture, weapon displays and the Hall of Memories (v0.38.22) ----------
 export const FURN = () => D.furniture || { items: [], comfort: {}, refund: 0.5 };
 export const furnItem = id => FURN().items.find(i => i.id === id) || null;
@@ -2322,6 +2354,7 @@ export function memorySet(h, i, key) {
 }
 export function homeStats(h) {                                 // Comfort comes from furniture, Prestige from what is on show
   const C = FURN().comfort, dec = HH().decor[h.id] || {}; let comfort = 0; for (const id of Object.values(dec)) comfort += C[furnItem(id)?.cat] || 0;
+  comfort += residentsOf(h).reduce((a, r) => a + (jobOf(r.id)?.comfort || 0), 0);
   const prestige = 5 * (HH().weapons[h.id] || []).filter(Boolean).length + 5 * (HH().memories[h.id] || []).filter(Boolean).length + Math.floor(comfort / 4);
   return { comfort, prestige, items: Object.keys(dec).length };
 }
@@ -3632,7 +3665,7 @@ function estateDawn() {
   for (const [id, e] of Object.entries(S.estates.owned)) {
     const d = estateDef(id); if (!d) continue;
     let gold = rnd(d.gold[0], d.gold[1]), customers = rnd(Math.max(3, Math.round(gold / 6)), Math.max(6, Math.round(gold / 3)));
-    const gold0 = gold, mult = perkVal('estate2', 'mult', 1); gold = Math.round(gold0 * mult);   // v0.38.21: Kira's ring doubles every estate
+    const gold0 = gold, mult = perkVal('estate2', 'mult', 1) * stewardMult(id); gold = Math.round(gold0 * mult);   // v0.38.21: Kira's ring doubles every estate
     S.gold += gold; S.stats.earned += gold; e.lifetime += gold; e.customers += customers;
     e.today = { day: S.time.day, gold, customers };
     e.ledger.push({ day: S.time.day, gold, customers }); if (e.ledger.length > (ED().ledgerDays || 14)) e.ledger.splice(0, e.ledger.length - (ED().ledgerDays || 14));

@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.38.24 Occupations** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.38.24/) · [guide](#occupations-v03824)) 2026-12-14. v0.38.24: jobs for your household.
+
 **v0.38.23 Household Bonds** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.38.23/) · [guide](#household-bonds-v03823)) 2026-12-14. v0.38.23: time together at home.
 
 **v0.38.22 Furnish and Display** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.38.22/) · [guide](#furnish-and-display-v03822)) 2026-12-14. v0.38.22: furnish your homes and show off your collection.
@@ -518,7 +520,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.38.23) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.38.24) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.38.24** Occupations | 2026-12-14 | Occupations: stewards, cooks, gardeners, guards and more | [Play](https://sukonik.github.io/codemark/versions/v0.38.24/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.24/m/) | [source](https://github.com/Sukonik/codemark/commit/1c5c721) |
 | **v0.38.23** Household Bonds | 2026-12-14 | Household Bonds: meals, dances and quiet evenings with residents | [Play](https://sukonik.github.io/codemark/versions/v0.38.23/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.23/m/) | [source](https://github.com/Sukonik/codemark/commit/36aa634) |
 | **v0.38.22** Furnish and Display | 2026-12-14 | Furnish and Display: furniture, weapon wall, Hall of Memories, strolling residents | [Play](https://sukonik.github.io/codemark/versions/v0.38.22/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.22/m/) | [source](https://github.com/Sukonik/codemark/commit/df7c92b) |
 | **v0.38.21** Signature Rings | 2026-12-14 | Signature Rings: 16 romance quests and rings | [Play](https://sukonik.github.io/codemark/versions/v0.38.21/) | [Phone](https://sukonik.github.io/codemark/versions/v0.38.21/m/) | [source](https://github.com/Sukonik/codemark/commit/7e9cb5c) |
@@ -1351,6 +1354,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Occupations (v0.38.24)
+
+Household occupations.
 
 ## Household Bonds (v0.38.23)
 
@@ -2525,7 +2532,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.38.23). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.38.24). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
