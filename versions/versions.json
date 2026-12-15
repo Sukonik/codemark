@@ -4,7 +4,7 @@
    "version": "v0.39.3",
    "name": "Inn Transporter",
    "date": "2026-12-15",
-   "commit": "pending",
+   "commit": "d8d492d",
    "summary": "Fast travel to any inn you have visited, once you have reached Kingdom 4. A plane button you can turn on or off in System, clues for places you have not reached, and a guide to ones you have not visited.",
    "highlights": [
     "The Inn Transporter arrives when you reach Kingdom 4",
