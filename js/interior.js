@@ -170,7 +170,10 @@ function playEvent(h) {                                                    // v0
   dialog(p.e.lines.map(l => [p.e.name, say(l)]), () => { const r = G.eventFinish(true); toast(`${p.e.name}${r.msg ? ': ' + r.msg : ''}`, 'gold big'); refreshHud(); });
 }
 export function leaveHome(sc, h) {
-  const S = G.S; S.pos.x = h.out[0] * T + 16; S.pos.y = (h.out[1] + 1) * T; sc.cameras.main.flash(250, 240, 230, 200); sc.trail.length = 0; sc.refollow(); G.autosave();
+  const S = G.S, open = (x, y) => !sc.solid[(y + sc.oy) * sc.cols + x];
+  // v0.39.1.1: stand in the middle of a free tile at or below the front door. (The old spot was one tile below the door at the tile's edge: at Rosegold Manor that is inside the workshop wall next door, so nothing could move until a reload.)
+  const spot = [[h.out[0], h.out[1] + 1], [h.out[0], h.out[1]], [h.out[0], h.out[1] - 1], [h.out[0] - 1, h.out[1] + 1], [h.out[0] + 1, h.out[1] + 1]].find(([x, y]) => open(x, y)) || [h.out[0], h.out[1] + 1];
+  S.pos.x = spot[0] * T + 16; S.pos.y = spot[1] * T + 16; sc.cameras.main.flash(250, 240, 230, 200); sc.trail.length = 0; sc.refollow(); sc.nudgePlayerOut?.(); G.autosave();
 }
 export function homeDoor(sc, h, extra) {                                    // the front door, seen from the street
   const opts = [{ id: 'in', label: 'Enter Home' }, { id: 'sleep', label: 'Sleep until morning' }, { id: 'rest', label: 'Rest an hour' }, ...(extra ? [{ id: 'menu', label: extra.label }] : []), { id: 'x', label: 'Not now' }];
