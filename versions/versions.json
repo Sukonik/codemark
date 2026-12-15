@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.38.23",
+   "name": "Household Bonds",
+   "date": "2026-12-14",
+   "commit": "36aa634",
+   "summary": "Spend time with the people living at your homes: meals, a dance, the hearth, a garden walk, training and a sunset. It builds the kinship and romance you already have, a few times a day.",
+   "highlights": [
+    "Spend time together with any resident",
+    "Romance-only dances and sunsets",
+    "Easy activities for friends too",
+    "Limited each day so it stays special",
+    "No new meter, no save breakage"
+   ],
+   "screenshots": [
+    "time-together-menu.jpg",
+    "activities.jpg",
+    "dance.jpg",
+    "phone-activities.jpg"
+   ]
+  },
+  {
    "version": "v0.38.22",
    "name": "Furnish and Display",
    "date": "2026-12-14",

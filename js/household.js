@@ -20,11 +20,20 @@ export function residentActivity(id) {
   const [verb, sym] = ROOM_ACT[sl.room] || ['looking through old things', '✦']; return { verb, sym };
 }
 const part = hr => hr >= 22 || hr < 5 ? 'night' : hr < 11 ? 'morning' : hr < 17 ? 'day' : 'evening';
+function timeTogether(n) {                                // v0.38.23: a few small things to do with someone who lives here
+  const opts = G.bondOptions(n.id), first = n.name.split(' ')[0], ok = opts.filter(o => o.ok), left = opts.filter(o => !o.ok && o.why !== 'Romance only' && o.why !== 'For fighters');
+  if (!ok.length) return dialog([[n.name, `Not right now. ${left.length ? left[0].label + ': ' + left[0].why.toLowerCase() + '.' : 'Maybe tomorrow.'}`]]);
+  choose(n.name, `What would you like to do with ${first}?`, [...ok.slice(0, 5).map(o => ({ id: o.id, label: o.label })), { id: 'x', label: 'Another time' }], id => {
+    if (id === 'x') return; const r = G.bondDo(n.id, id); if (!r.ok) return toast(r.msg, '');
+    dialog(r.lines.map(l => [n.name, l]), () => { toast(r.msg, 'good'); refreshHud(); });
+  });
+}
 export function residentTalk(sc, n) {
   const d = G.waitingAt(n.id), h = G.homeOfDest(d); if (!h || !G.followerDef(n.id)) return false;
   const pool = GREET[part(Math.floor((G.S.time.min % 1440) / 60))], line = pool[(n.id.length + G.S.time.day) % pool.length], first = n.name.split(' ')[0], where = G.residentWhere(n.id);
   const act = G.residentWhere(n.id) === 'in' ? residentActivity(n.id) : null;
-  dialog(act ? (act.verb === 'sleeping' ? [['', `${first} is asleep.`], [n.name, 'Mm? Oh. Welcome back. Five more minutes, then breakfast.']] : [['', `${first} is ${act.verb}.`], [n.name, line]]) : [[n.name, line]], () => choose(n.name, `${first} lives ${where === 'in' ? 'inside' : 'outside'} at ${h.name}.`, [{ id: 'join', label: 'Rejoin the party' }, { id: 'x', label: 'Stay here' }], id => {
+  dialog(act ? (act.verb === 'sleeping' ? [['', `${first} is asleep.`], [n.name, 'Mm? Oh. Welcome back. Five more minutes, then breakfast.']] : [['', `${first} is ${act.verb}.`], [n.name, line]]) : [[n.name, line]], () => choose(n.name, `${first} lives ${where === 'in' ? 'inside' : 'outside'} at ${h.name}.`, [{ id: 'time', label: 'Spend time together', sub: 'Meals, a dance, the hearth, a walk. A few a day.' }, { id: 'join', label: 'Rejoin the party' }, { id: 'x', label: 'Stay here' }], id => {
+    if (id === 'time') return timeTogether(n);
     if (id !== 'join') return; const r = G.residentRejoin(n.id); toast(r.msg, r.ok ? 'good' : ''); refreshHud();
   }));
   return true;

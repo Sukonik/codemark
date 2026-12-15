@@ -66,7 +66,7 @@ function defaults() {
     biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null, used: 0 } },
     k7story: { stage: 'start', heard: {} },   // v0.38.6: the meeting in Alex's Lair ('start', 'refused', 'join', 'help', 'sovereign')
     rings: { daily: 0, weekly: 0, weeklyA: 0, envoy: null, standing: {}, elemental: { on: false, kind: 'fire' } },   // v0.38.21: signature rings (data/ringperks.json)
-    household: { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {} },   // v0.38.16 residents; v0.38.22 activity, furniture, weapon mounts, memory plaques   // v0.38.16 Living Estates: which followers live inside ('in') or outside ('out') the homes they wait at
+    household: { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {}, bond: {} },   // v0.38.16 residents; v0.38.22 activity, furniture, weapon mounts, memory plaques   // v0.38.16 Living Estates: which followers live inside ('in') or outside ('out') the homes they wait at
     estates: { owned: {}, inherit: {}, warmed: {} },   // v0.37.4: Golden Society estates, {since, lifetime, customers, ledger[], today, banner, visits}
     books: { days: [] },   // v0.20.1: daily profit books, last 14 days
     quests: {},
@@ -2256,6 +2256,34 @@ export function residentSlot(id) {                          // where a resident 
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (D.world.rows[oy + y][ox + x] !== 'H' && (x + y) % 2 === 0) tiles.push([x, y]);
   const mates = residentsOf(h).filter(r => r.where === 'in').map(r => r.id), i = Math.max(0, mates.indexOf(id)), t = tiles[(i * 3 + Math.floor(hr / 3)) % tiles.length];
   return { home: h, room: room.name, x: (ox + t[0]) * 32 + 16, y: (oy + t[1]) * 32 + 24 };
+}
+// ---------- Household bonds (v0.38.23): time together with someone who lives at your home. Extends the existing kinship and romance meter; no new meter ----------
+export const BONDS = () => D.bonds || { activities: [], dailyEach: 1, dailyMax: 3 };
+const bondDay = id => { const b = (HH().bond[id] ||= { day: 0, done: [] }); if (b.day !== S.time.day) { b.day = S.time.day; b.done = []; } return b; };
+export function bondOptions(id) {
+  const kind = bondKind(id) || 'friend', hr = Math.floor((S.time.min % 1440) / 60), B = BONDS(), done = bondDay(id).done, where = residentWhere(id);
+  return B.activities.map(a => {
+    let why = '';
+    if (a.bond === 'romance' && kind !== 'romance') why = 'Romance only';
+    else if (a.role && followerDef(id)?.role !== a.role) why = 'For fighters';
+    else if (hr < a.hours[0] || hr >= a.hours[1]) why = `Best between ${a.hours[0]}:00 and ${a.hours[1] % 24}:00`;
+    else if (a.outdoors && where !== 'out') why = 'Needs the garden (outside residents)';
+    else if (done.includes(a.id)) why = 'Done today';
+    else if (done.length >= B.dailyMax) why = 'Enough for one day';
+    else if (a.cost && S.gold < a.cost) why = `Needs ${a.cost} gold`;
+    return { ...a, ok: !why, why };
+  });
+}
+export function bondDo(id, actId) {
+  const o = bondOptions(id).find(a => a.id === actId); if (!o) return { ok: false, msg: 'No such activity.' }; if (!o.ok) return { ok: false, msg: o.why };
+  const m = rel(id); if (!m) return { ok: false, msg: 'You have not met them.' }; const kind = bondKind(id) || 'friend', n = npcInfo(id), first = n.name.split(' ')[0];
+  if (o.cost) { S.gold -= o.cost; emit('gold'); } bondDay(id).done.push(actId);
+  const before = m.affection; m.affection = Math.min(100, m.affection + o.aff); const gain = m.affection - before; m.travel.actualDays += 0;
+  if (o.skill) addXp(o.skill, o.xp || 10); if (kind !== 'friend') addXp(kind, 12);
+  if (o.heal) S.hp = Math.min(S.maxHp, S.hp + Math.round(S.maxHp * o.heal));
+  const pool = o.say[kind] || o.say.romance || Object.values(o.say)[0], lines = pool.map(l => l.replace(/\{n\}/g, first));
+  logEvent(`${o.label.replace(/ \(.*$/, '')} with ${n.name}`); emit('followers'); autosave();
+  return { ok: true, msg: `${first}: +${gain} affection`, lines, gain, kind };
 }
 // ---------- Furniture, weapon displays and the Hall of Memories (v0.38.22) ----------
 export const FURN = () => D.furniture || { items: [], comfort: {}, refund: 0.5 };
