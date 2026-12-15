@@ -1,6 +1,26 @@
 {
  "versions": [
   {
+   "version": "v0.38.25",
+   "name": "Cultural Estates",
+   "date": "2026-12-14",
+   "commit": "pending",
+   "summary": "Each of the 20 homes has its own thing to do in its themed room: a showroom, a loom, a recording chamber, a sparring mat. Do it once a day for a little experience and a keepsake for your Hall of Memories.",
+   "highlights": [
+    "20 unique activities, one per home",
+    "A keepsake to collect from each",
+    "Keepsakes hang on the Hall of Memories wall",
+    "A little skill experience and healing each day"
+   ],
+   "screenshots": [
+    "showroom-activity.jpg",
+    "activity-intro.jpg",
+    "activity-result.jpg",
+    "keepsakes-wall.jpg",
+    "phone-activity-intro.jpg"
+   ]
+  },
+  {
    "version": "v0.38.24",
    "name": "Occupations",
    "date": "2026-12-14",
