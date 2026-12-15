@@ -1,4 +1,4 @@
-// v0.39.3 the Inn Transporter: data, the grant at Kingdom 4, visited and reached rules, travel passes time.
+// v0.39.3 the Transporter: data, the grant at Kingdom 4, visited and reached rules, travel passes time.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as G from '../js/state.js';
@@ -7,7 +7,7 @@ const T = rd('data/transporter.json'), W = rd('data/world.json'), B = rd('data/b
 assert.ok(T.regions.length >= 8 && T.regions[0].id === 'frontier' && !T.regions[0].seat);
 let n = 0; for (const r of T.regions) for (const i of r.inns) { n++; assert.ok(W.buildings.find(b => b.id === i.shop), i.shop); assert.ok(W.places.find(p => p.id === i.place), i.place); assert.ok(B[i.shop].rooms.some(x => x.kind === 'night'), i.shop + ' has a bed'); assert.ok(!['coral_square', 'coral_wilds'].includes(i.place), 'nothing underwater'); }
 assert.ok(n >= 24);
-G.setData({ ...Object.fromEntries(['world', 'skills', 'items', 'crops', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea', 'ventures', 'staff', 'recipes', 'market', 'transporter'].map(f => { try { return [f === 'businesses' ? 'biz' : f, rd('data/' + f + '.json')]; } catch { return [f, {}]; } })) });
+G.setData({ ...Object.fromEntries(['world', 'skills', 'items', 'crops', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea', 'ventures', 'staff', 'recipes', 'market', 'transporter', 'estates', 'interiors', 'pets'].map(f => { try { return [f === 'businesses' ? 'biz' : f, rd('data/' + f + '.json')]; } catch { return [f, {}]; } })) });
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] })); const S = G.S;
 assert.ok(!G.transporterOwned() && !G.transporterCheck(), 'not before Kingdom 4');
@@ -20,7 +20,19 @@ assert.equal(G.transporterWhy('kingsreach_inn'), '', 'visited and reached'); ass
 S.discovered.push('tirtana'); assert.ok(G.transporterWhy('tir_inn').includes('not reached'), 'visiting a town does not open an unreached kingdom');
 const t0 = S.time.min + S.time.day * 1440, r = G.transporterGo('kingsreach_inn'); assert.ok(r.ok && r.inn.door && r.msg.includes('Crowned Stag'));
 assert.ok(S.time.min + S.time.day * 1440 - t0 >= 30, 'time passes'); assert.ok(!G.transporterGo('tir_inn').ok);
-const ui = fs.readFileSync(new URL('../js/ui.js', import.meta.url), 'utf8'); assert.ok(ui.includes('transportButton') && ui.includes('openTransporter'));
+// v0.39.3.1: your properties are stops too
+assert.equal(G.transporterProps().length, 1, 'only your hall at first'); assert.ok(G.transporterGo(G.transporterProps()[0].id).ok, 'the hall is a stop');
+S.gold = 99999;
+const D0 = G.D.ventures?.ventures?.find(v => v.fieldHands); if (D0) { G.buyVenture(D0.id); assert.ok(G.transporterProps().some(p => p.id === 'prop:manor:' + D0.id), 'a manor is a stop'); const go = G.transporterGo('prop:manor:' + D0.id); assert.ok(go.ok && go.inn.door.length === 2, 'travel to the manor'); }
+S.estates.owned.gia_rosavelle = { since: 1 }; assert.ok(G.transporterProps().some(p => p.id === 'prop:estate:gia_rosavelle' && p.name === 'Rosegold Manor'), 'a Golden Society estate is a stop');
+assert.ok(!G.transporterGo('prop:estate:nowhere').ok, 'not a property you own');
+// v0.39.3.1: any bed you have slept in is a stop (inns stay on the main list)
+assert.deepEqual(G.transporterSleeps(), [], 'nothing slept yet');
+const dorm = Object.entries(G.D.biz.shops).find(([id, c]) => id === 'cairn_dorm'); const room = dorm[1].rooms.find(r => r.kind === 'night'); S.gold = 999; S.time.min = 20 * 60; assert.ok(G.lodge('cairn_dorm', room.id).ok, 'sleep in the dormitory');
+assert.ok(S.slept.cairn_dorm >= 0 && G.transporterSleeps().some(p => p.shop === 'cairn_dorm'), 'a bed you slept in is a stop'); assert.ok(G.transporterGo('cairn_dorm').ok, 'travel to it');
+assert.ok(!G.transporterSleeps().some(p => p.shop === 'cairn_inn'), 'inns are not repeated'); assert.ok(!G.transporterGo('harborwatch').ok, 'a bed you have not slept in is not a stop');
+const ui = fs.readFileSync(new URL('../js/ui.js', import.meta.url), 'utf8'); assert.ok(ui.includes('transportButton') && ui.includes('openTransporter') && ui.includes("label: 'Your places'"));
+assert.ok(!/Inn Transporter/.test(ui + fs.readFileSync(new URL('../js/world.js', import.meta.url), 'utf8') + fs.readFileSync(new URL('../js/state.js', import.meta.url), 'utf8')), 'it is just the Transporter');
 for (const f of ['index.html', 'm/index.html']) assert.ok(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8').includes('id="btnTransport"'), f);
 assert.ok(!/—/.test(JSON.stringify(rd('data/transporter.json'))));
 console.log('Transporter tests passed.');

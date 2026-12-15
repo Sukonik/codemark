@@ -1,5 +1,5 @@
 {
- "_note": "v0.39.3 (DRAFT). The Inn Transporter: given when you reach Kingdom 4 (Yuhold). It takes you to an inn in any town you have visited, in any kingdom you have reached. Inns in towns you have not visited show greyed. Kingdoms you have not reached show locked. Add an inn here, not in code. Each kingdom has a clue for how to reach it. Towns you have not visited in a reached kingdom show how far away they are and can be guided to.",
+ "_note": "v0.39.3 (DRAFT). The Transporter: given when you reach Kingdom 4 (Yuhold). It takes you to an inn in any town you have visited, in any kingdom you have reached. Inns in towns you have not visited show greyed. Kingdoms you have not reached show locked. Add an inn here, not in code. Each kingdom has a clue for how to reach it. Towns you have not visited in a reached kingdom show how far away they are and can be guided to.",
  "item": "inn_transporter",
  "grantWhenDiscovered": "yuhold",
  "minutes": 30,

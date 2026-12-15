@@ -71,6 +71,7 @@ function defaults() {
     books: { days: [] },   // v0.20.1: daily profit books, last 14 days
     quests: {},
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
+    slept: {},   // v0.39.3.1: shop id -> the day you last slept there (the Transporter can take you back to any bed you have used)
     profile: { originCity: '', path: null, pathAt: null, askAfter: D.alignment?.askAfterSeconds ?? 300 },
     flags: {},
     magic: { entries: [], known: [], active: null, cooldownUntil: {}, slots: [null, null, null, null] },   // v0.12.8: four quick-cast slots
@@ -418,27 +419,36 @@ export function joinParty(id) {
   logEvent(`${npcInfo(id).name} joined you`); grantEstate(id); emit('followers'); checkDeeds(); autosave(); return true;
 }
 // Destinations for Send to Property: your Hall in Emberwell, and any finished building on your land.
-// ---------- v0.39.3 the Inn Transporter (data/transporter.json): a button that takes you to an inn in a town you have visited, in a kingdom you have reached ----------
+// ---------- v0.39.3 the Transporter (data/transporter.json): a button that takes you to an inn in a town you have visited, in a kingdom you have reached ----------
 const TRN = () => D.transporter || { regions: [], minutes: 30, item: 'inn_transporter' };
 export const transporterOwned = () => !!S?.inv?.[TRN().item];
 export function transporterCheck() {   // the disc arrives the first time you have reached Kingdom 4 (and for old saves that already have)
   const t = D.transporter; if (!t || !S || S.flags.transporterGiven || !S.discovered.includes(t.grantWhenDiscovered)) return false;
-  S.flags.transporterGiven = true; give(t.item, 1); logEvent('Received the Inn Transporter'); emit('transporter'); autosave(); return true;
+  S.flags.transporterGiven = true; give(t.item, 1); logEvent('Received the Transporter'); emit('transporter'); autosave(); return true;
 }
 const regionReached = r => !r.seat || S.discovered.includes(r.seat) || (r.id === 'k7' && !!S.flags.k7RoadOpen);
 export function transporterList() {
   const px = S.pos.x / 32, py = S.pos.y / 32, way = (x, y) => { const dx = x - px, dy = y - py, d = Math.round(Math.hypot(dx, dy)); return { dist: d, dir: (dy < -Math.abs(dx) * .5 ? 'north' : dy > Math.abs(dx) * .5 ? 'south' : '') + (dx > Math.abs(dy) * .5 ? 'east' : dx < -Math.abs(dy) * .5 ? 'west' : '') || 'right here' }; };
   return TRN().regions.map(r => ({ id: r.id, name: r.name, clue: r.clue || '', reached: regionReached(r), inns: r.inns.map(i => { const b = D.world.buildings.find(x => x.id === i.shop), visited = S.discovered.includes(i.place) || i.place === 'emberwell'; return { ...i, name: b?.name || i.town, door: b?.door, visited, ...(!visited && b ? way(b.door[0], b.door[1]) : {}) }; }) }));   // v0.39.3: places you have not been show how far and which way
 }
+// v0.39.3.1: any building with a bed is a stop once you have slept there (inns are the main list, so they are left out here)
+export function transporterSleeps() {
+  if (!transporterOwned()) return []; const inns = new Set(TRN().regions.flatMap(r => r.inns.map(i => i.shop)));
+  return Object.keys(S.slept || {}).filter(id => !inns.has(id) && roomsOf(id).some(r => r.kind === 'night')).map(id => { const b = D.world.buildings.find(x => x.id === id); return b ? { shop: id, name: b.name, door: b.door, town: placeOfTile(b.door[0], b.door[1]) ? (D.world.places.find(p => p.id === placeOfTile(b.door[0], b.door[1]))?.name || '') : '' } : null; }).filter(Boolean);
+}
+// v0.39.3.1: every property you own is a stop too (your hall, built plots, Golden Society estates, manors); you step out in front of the door
+export const transporterProps = () => !transporterOwned() ? [] : destinations().filter(d => d.id !== AW().court?.id && d.id !== CR().safe?.id).map(d => ({ id: 'prop:' + d.id, name: shortName(d.name), door: [d.x, d.y] }));
 export function transporterWhy(shop) {
-  if (!transporterOwned()) return 'You do not have the Inn Transporter.';
+  if (!transporterOwned()) return 'You do not have the Transporter.';
+  if (String(shop).startsWith('prop:')) return transporterProps().some(p => p.id === shop) ? '' : 'You no longer own that property.';
+  if (transporterSleeps().some(p => p.shop === shop)) return '';
   const r = transporterList().find(x => x.inns.some(i => i.shop === shop)), i = r?.inns.find(x => x.shop === shop);
   if (!i) return 'No such inn.'; if (!r.reached) return `You have not reached ${r.name.split(':')[0]} yet.`; if (!i.visited) return `You have not visited ${i.town} yet.`; return '';
 }
 export function transporterGo(shop) {   // the scene moves you; this checks the rules, passes the time and writes the log
   const why = transporterWhy(shop); if (why) return { ok: false, msg: why };
-  const i = transporterList().flatMap(r => r.inns).find(x => x.shop === shop); advance(TRN().minutes); logEvent(`Used the Inn Transporter to reach ${i.name}`); S.stats.transports = (S.stats.transports || 0) + 1; autosave();
-  return { ok: true, inn: i, msg: `You step out at ${i.name} in ${i.town}.` };
+  const i = String(shop).startsWith('prop:') ? (p => ({ ...p, town: 'your property' }))(transporterProps().find(x => x.id === shop)) : transporterSleeps().find(x => x.shop === shop) || transporterList().flatMap(r => r.inns).find(x => x.shop === shop); advance(TRN().minutes); logEvent(`Used the Transporter to reach ${i.name}`); S.stats.transports = (S.stats.transports || 0) + 1; autosave();
+  return { ok: true, inn: i, msg: shop.startsWith?.('prop:') ? `You step out at ${i.name}.` : `You step out at ${i.name} in ${i.town}.` };
 }
 export function destinations() {
   const h = FD().home, out = [{ id: h.id, name: h.name, x: h.x, y: h.y }];
@@ -1480,7 +1490,7 @@ export function roomWhy(room) {
 export function lodge(shopId, roomId) {
   const room = roomsOf(shopId).find(r => r.id === roomId);
   if (!S || !room || roomWhy(room)) return { ok: false };
-  const fee = roomFee(room); S.gold -= fee;
+  const fee = roomFee(room); S.gold -= fee; if (room.kind === 'night') { S.slept ||= {}; S.slept[shopId] = S.time.day; }
   if (room.kind === 'bath' || room.manaFull) S.mana = D.magic?.mana?.max ?? 100;   // v0.39.1: manor beds restore mana too
   logEvent(`${room.name}${fee ? ` (${fee} gold)` : ' (free)'}`);
   emit('gold');

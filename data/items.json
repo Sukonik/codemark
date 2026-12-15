@@ -3157,13 +3157,13 @@
   },
   {
    "id": "inn_transporter",
-   "name": "Inn Transporter",
+   "name": "Transporter",
    "value": 0,
    "color": "#7ad0e8",
    "quest": true,
    "icon": "pile",
    "cat": "quest",
-   "blurb": "A palm-sized brass disc that hums when you reach for it. Press its button and pick an inn you have visited: it takes you there. Only works in kingdoms you have reached. It cannot be sold or dropped. DRAFT."
+   "blurb": "A palm-sized brass disc that hums when you reach for it. Press its button and pick an inn, or any bed you have slept in or own: it takes you there. Only works in kingdoms you have reached. It cannot be sold or dropped. DRAFT."
   }
  ],
  "fishing": {

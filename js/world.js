@@ -1634,7 +1634,7 @@ export class WorldScene extends Phaser.Scene {
       const [x0, y0, x1, y1] = pl.rect;
       if (tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1 && G.discover(pl.id) && pl.id !== 'emberwell') toast(`Discovered: ${pl.name}`, 'gold big');
     }
-    if (G.transporterCheck()) { toast('You received the Inn Transporter', 'gold big'); setTimeout(() => lumen('Look at that: a little brass disc that hums. It takes you to any inn you have visited, in any kingdom you have reached. Tap the plane button, or find it on your World Map.', 7000, true), 1800); refreshHud(); }   // v0.39.3
+    if (G.transporterCheck()) { toast('You received the Transporter', 'gold big'); setTimeout(() => lumen('Look at that: a little brass disc that hums. It takes you to any inn you have visited, in any kingdom you have reached. Tap the plane button, or find it on your World Map.', 7000, true), 1800); refreshHud(); }   // v0.39.3
     for (const r of G.D.worldmap?.rumors || []) {   // v0.39.2.1: passing a rumored place sets a flag, Lumen speaks, and the compass can lead you to the quest that starts there
       if (S.flags[r.flag] || (r.needsFlag && !S.flags[r.needsFlag]) || (r.skipIfFlag && S.flags[r.skipIfFlag]) || Math.hypot(tx - r.x, ty - r.y) > r.r) continue;
       S.flags[r.flag] = true; G.logEvent('Heard a rumor: ' + r.title);
@@ -1945,14 +1945,13 @@ export class WorldScene extends Phaser.Scene {
       { id: riding ? 'off' : 'on', label: riding ? 'Dismount' : 'Mount' }, ...others, { id: 'card', label: 'Horse settings' }, { id: 'x', label: 'Never mind' }],
       id => { if (id === 'on' || id === 'off') this.toggleRide(); else if (id.startsWith('swap:')) { G.stableSwap(+id.slice(5)); toast(`${G.horse().name} is ready to ride.`, 'good'); refreshHud(); } else if (id === 'card') openMenu('companions'); });
   }
-  transportTo(shop) {                                                    // v0.39.3 the Inn Transporter: the rules are in state.js, the move is here
+  transportTo(shop) {                                                    // v0.39.3 the Transporter: the rules are in state.js, the move is here
     const S = G.S;
-    if (this.sailing) return toast('The Transporter does not work at sea. Land first.');
     if (['coral_wilds', 'coral_square'].includes(G.placeNow())) return toast('The Transporter does not work underwater. Surface first.');
     if (this.slimes.some(m => m.hp > 0 && !m.cfg.neutral && !m.sea && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) < 300)) return toast('Not in the middle of a fight. Get clear of the danger first.');
     const r = G.transporterGo(shop); if (!r.ok) return toast(r.msg);
-    const d = r.inn.door; this.cameras.main.fadeOut(260, 10, 30, 50);
-    this.time.delayedCall(300, () => { S.pos.x = d[0] * T + 16; S.pos.y = (d[1] + 1) * T + 16; this.trail.length = 0; this.refollow(); this.nudgePlayerOut(); this.cameras.main.fadeIn(350, 10, 30, 50); toast(r.msg, 'good big'); refreshHud(); });
+    const d = r.inn.door, wasSailing = this.sailing; this.cameras.main.fadeOut(260, 10, 30, 50);
+    this.time.delayedCall(300, () => { if (wasSailing) { this.landBoat(true); setSeaChip(null, ''); } S.pos.x = d[0] * T + 16; S.pos.y = (d[1] + 1) * T + 16; this.trail.length = 0; this.refollow(); this.nudgePlayerOut(); this.cameras.main.fadeIn(350, 10, 30, 50); toast(r.msg, 'good big'); refreshHud(); });
   }
   petMenu(kind) {                                                       // v0.18.4: the dog, cat and eagle buttons: call, wait, camp, house (+ eagle fish and scout)
     const S = G.S, own = G.petList(kind), noun = kind, shopIds = { dog: ['dog_shop', 'applewick_kennel'], cat: ['cat_shop', 'applewick_cattery'], eagle: ['bird_shop', 'applewick_aviary'], fish: ['cs_fish_shop'] }[kind];
