@@ -2,7 +2,7 @@
 // (data/interiors.json, built by tools/build_estate_interiors.py). The room is painted here in the colours and style of the home's exterior
 // (js/estates.js ESTATE_STYLE). Features: a bed (sleep or rest), a hearth (a warm-up once a day), a drawer (a few coins, once), notes, and the door.
 import * as G from './state.js';
-import { UI, dialog, choose, toast, refreshHud, openMenu } from './ui.js';
+import { UI, dialog, ask, choose, toast, refreshHud, openMenu } from './ui.js';
 import { ESTATE_STYLE } from './estates.js';
 import { makeWeapon } from './textures.js';
 const T = 32;
@@ -159,8 +159,14 @@ export function homeTargets(sc) {
 }
 export function enterHome(sc, h) {
   const S = G.S; S.pos.x = h.enter[0] * T; S.pos.y = h.enter[1] * T; sc.cameras.main.flash(250, 12, 10, 8); sc.trail.length = 0; sc.refollow();
-  toast(h.name, 'gold big'); G.logEvent(`Went inside ${h.name}`); G.autosave();
+  toast(h.name, 'gold big'); G.logEvent(`Went inside ${h.name}`); G.autosave(); setTimeout(() => playEvent(h), 1400);
   const who = G.residentsOf(h).find(r => r.where === 'in'); if (who) { setTimeout(() => toast(`${who.name.split(' ')[0]}: Welcome home!`, 'good'), 600); }
+}
+function playEvent(h) {                                                    // v0.38.26: whatever has been waiting for you here
+  const p = G.pendingEvent(); if (!p || p.h.id !== h.id || !G.homeAt(Math.floor(G.S.pos.x / T), Math.floor(G.S.pos.y / T))) return;
+  const who = p.who ? G.npcInfo(p.who)?.name.split(' ')[0] : 'Someone', say = l => l.replace(/\{r\}/g, who), ask0 = p.e.ask;
+  if (ask0) { if (!(G.S.inv[ask0.item] >= ask0.n)) return; return ask(p.e.name, say(ask0.text), () => { G.take(ask0.item, ask0.n); dialog([[p.e.name, say(ask0.yes)]], () => { const r = G.eventFinish(true); toast(r.msg || p.e.name, 'good big'); refreshHud(); }); }, () => dialog([[p.e.name, say(ask0.no)]], () => { G.eventFinish(false); }), 'Yes, happily', 'Not now'); }
+  dialog(p.e.lines.map(l => [p.e.name, say(l)]), () => { const r = G.eventFinish(true); toast(`${p.e.name}${r.msg ? ': ' + r.msg : ''}`, 'gold big'); refreshHud(); });
 }
 export function leaveHome(sc, h) {
   const S = G.S; S.pos.x = h.out[0] * T + 16; S.pos.y = (h.out[1] + 1) * T; sc.cameras.main.flash(250, 240, 230, 200); sc.trail.length = 0; sc.refollow(); G.autosave();

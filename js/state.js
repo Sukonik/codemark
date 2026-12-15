@@ -66,7 +66,7 @@ function defaults() {
     biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null, used: 0 } },
     k7story: { stage: 'start', heard: {} },   // v0.38.6: the meeting in Alex's Lair ('start', 'refused', 'join', 'help', 'sovereign')
     rings: { daily: 0, weekly: 0, weeklyA: 0, envoy: null, standing: {}, elemental: { on: false, kind: 'fire' } },   // v0.38.21: signature rings (data/ringperks.json)
-    household: { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {}, bond: {}, job: {}, culture: {} },   // v0.38.16 residents; v0.38.22 activity, furniture, weapon mounts, memory plaques   // v0.38.16 Living Estates: which followers live inside ('in') or outside ('out') the homes they wait at
+    household: { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {}, bond: {}, job: {}, culture: {}, event: { last: 0, pending: null } },   // v0.38.16 residents; v0.38.22 activity, furniture, weapon mounts, memory plaques   // v0.38.16 Living Estates: which followers live inside ('in') or outside ('out') the homes they wait at
     estates: { owned: {}, inherit: {}, warmed: {} },   // v0.37.4: Golden Society estates, {since, lifetime, customers, ledger[], today, banner, visits}
     books: { days: [] },   // v0.20.1: daily profit books, last 14 days
     quests: {},
@@ -1990,7 +1990,7 @@ function investIncome() {
 function dawn() {
   if (marketOn()) logEvent(`Market Day on ${MK().place || 'the plaza'}: ${Math.round((MK().buy || 0) * 100)}% off at the stalls and ${Math.round((MK().sell || 0) * 100)}% more when you sell`);
   followerDawn();
-  estateDawn(); occDawn(); ringDawn();
+  estateDawn(); occDawn(); eventDawn(); ringDawn();
   stallIncome();
   lodgeGives(); upgradeDawn();
   smithDawn();
@@ -2316,6 +2316,32 @@ function occDawn() {
       else if (j.id === 'bard') { for (const o of residentsOf(h)) { const m = S.markbook.met[o.id]; if (m) m.affection = Math.min(100, m.affection + j.aff); } rep.push(`${first} played for the house`); }
       else if (j.id === 'stable' && S.mounts.horse) { const hs = S.mounts.horse; hs.fed = { day: S.time.day, n: horseCfg().feedPerDay || 3 }; hs.bond = Math.min(100, hs.bond + j.bond); rep.push(`${first} fed ${hs.name}`); } } }
   if (rep.length) logEvent('Household report: ' + rep.join(', ')); emit('followers');
+}
+// ---------- Household events (v0.38.26): small things that happen at your homes; one waits for you every few days ----------
+export const HEV = () => D.hevents || { events: [], everyDays: 3, expireDays: 6, chance: 0.6 };
+export function eventWho(h, ev) {                              // the resident who fits an event, or null when it cannot happen here
+  const n = ev.need || {}, rs = residentsOf(h); if (n.residents && rs.length < n.residents) return null; if (n.estates && estateIds().length < n.estates) return null;
+  const by = f => rs.find(r => f(r.id)); let who = rs[0] || null;
+  if (n.bonded) who = by(id => bondKind(id)); if (n.romance) who = by(id => bondKind(id) === 'romance'); if (n.fighter) who = by(id => followerDef(id)?.role === 'combat');
+  if (n.bard) who = by(id => HH().job[id] === 'bard' || OCC().bardIds.includes(id) || bardDef(id)); if (n.estates) who = who || rs[0] || null; return who ? who.id : (n.estates ? '' : null);
+}
+function eventDawn() {
+  const E = HH().event, day = S.time.day; if (E.pending && day - E.pending.day > HEV().expireDays) E.pending = null;
+  if (E.pending || day - E.last < HEV().everyDays || Math.random() > HEV().chance) return;
+  const opts = []; for (const h of interiors()) if (homeOwned(h) && residentsOf(h).length) for (const ev of HEV().events) { const who = eventWho(h, ev); if (who !== null) for (let i = 0; i < ev.w; i++) opts.push({ home: h.id, ev: ev.id, who }); }
+  if (!opts.length) return; const o = opts[Math.floor(Math.random() * opts.length)]; E.pending = { ...o, day };
+  logEvent(`Something is happening at ${interiors().find(h => h.id === o.home).name}: ${HEV().events.find(e => e.id === o.ev).name}`); emit('followers');
+}
+export const pendingEvent = () => { const p = HH().event.pending; if (!p) return null; const h = interiors().find(x => x.id === p.home), ev = HEV().events.find(e => e.id === p.ev); return h && ev ? { ...p, h, e: ev } : null; };
+export function eventFinish(accepted = true) {             // applies the reward and clears the event; returns a short summary
+  const p = pendingEvent(); if (!p) return null; const E = HH().event, R = p.e.reward || {}, parts = [];
+  E.pending = null; E.last = S.time.day; if (!accepted) return { msg: '', parts };
+  if (R.heal) { S.hp = Math.min(S.maxHp, S.hp + Math.round(S.maxHp * R.heal)); parts.push('refreshed'); }
+  if (R.aff && p.who && S.markbook.met[p.who]) { const m = S.markbook.met[p.who]; m.affection = Math.min(100, m.affection + R.aff); parts.push(`+${R.aff} affection`); }
+  if (R.xp) { addXp(R.xp[0], R.xp[1]); parts.push(`+${R.xp[1]} ${R.xp[0]}`); }
+  if (R.item) { const [id, n] = R.item[Math.floor(Math.random() * R.item.length)]; give(id, n); parts.push(`+${n} ${item(id).name}`); }
+  if (R.gold) { S.gold += R.gold; emit('gold'); parts.push(`+${R.gold} gold`); }
+  logEvent(`${p.e.name} at ${p.h.name}`); emit('inv'); autosave(); return { msg: parts.join(', '), parts };
 }
 // ---------- Cultural estate activities (v0.38.25): each home's own thing to do in its themed room, once a day ----------
 export const CULT = () => D.culture?.activities || {};
