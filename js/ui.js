@@ -2317,18 +2317,25 @@ function dogsTab(forSale, atShop = false) {
     },
   };
 }
-// v0.39.3 the Inn Transporter: one list, a kingdom at a time. Visited towns travel; towns you have not visited are greyed; kingdoms you have not reached are locked.
+// v0.39.3 the Transporter: one list, a kingdom at a time. Visited towns travel; towns you have not visited are greyed; kingdoms you have not reached are locked.
 export function openTransporter() {
-  if (!G.transporterOwned()) return toast('You do not have the Inn Transporter yet. You receive it when you reach Kingdom 4.');
-  openSheet('Inn Transporter', [{
-    id: 'tp', label: 'Travel',
-    render: () => `<p class="note">Pick an inn you have visited and the Transporter takes you there (about 30 minutes pass). It will not work at sea, underwater or in a fight.</p>${G.transporterList().map(r => r.reached
-      ? `<h3 class="section">${esc(r.name)}</h3><ul class="list">${r.inns.map(i => `<li class="row"><span class="grow"><b>${esc(i.name)}</b><small>${esc(i.town)}${i.visited ? '' : ` · not visited yet. About ${i.dist} steps to the ${esc(i.dir)}.`}</small></span>${i.visited ? `<button data-tp="${esc(i.shop)}">Travel</button>` : `<button class="ghost" data-tg="${esc(i.shop)}">Guide me</button>`}</li>`).join('')}</ul>`
+  if (!G.transporterOwned()) return toast('You do not have the Transporter yet. You receive it when you reach Kingdom 4.');
+  const go = (body, fn) => body.onclick = e => {
+    const g = e.target.closest('[data-tg]'); if (g) { const i = G.transporterList().flatMap(r => r.inns).find(x => x.shop === g.dataset.tg); if (i?.door) { const nav = compassNav(), pt = { x: i.door[0], y: i.door[1] + 1, label: i.name }; nav.waypoint = pt; nav.guide = { kind: 'waypoint', point: pt }; nav.show = true; refreshCompassGuide(); closeSheet(); toast(`The compass will guide you to ${i.name}.`, 'good'); } return; }
+    const b = e.target.closest('[data-tp]'); if (!b || b.disabled) return; closeSheet(); UI.onTransport && UI.onTransport(b.dataset.tp);
+  };
+  const row = (id, name, sub, label = 'Travel', attr = 'data-tp') => `<li class="row"><span class="grow"><b>${esc(name)}</b><small>${esc(sub)}</small></span><button ${label === 'Guide me' ? 'class="ghost" ' : ''}${attr}="${esc(id)}">${label}</button></li>`;
+  openSheet('Transporter', [{
+    id: 'tp', label: 'Inns',
+    render: () => `<p class="note">Pick an inn you have visited and the Transporter takes you there (about 30 minutes pass). It works from a boat too (the boat goes back in your bag), but not underwater or in a fight. Your own properties and other beds you have slept in are on the next tab.</p>${G.transporterList().map(r => r.reached
+      ? `<h3 class="section">${esc(r.name)}</h3><ul class="list">${r.inns.map(i => row(i.visited ? i.shop : i.shop, i.name, i.visited ? i.town : `${i.town} · not visited yet. About ${i.dist} steps to the ${i.dir}.`, i.visited ? 'Travel' : 'Guide me', i.visited ? 'data-tp' : 'data-tg')).join('')}</ul>`
       : `<h3 class="section">${esc(r.name.split(':')[0])}</h3><ul class="list"><li class="row"><span class="grow"><b>Not reached yet</b><small>${esc(r.clue || 'The Transporter only works in kingdoms you have reached.')}</small></span><button disabled>Locked</button></li></ul>`).join('')}`,
-    bind: body => body.onclick = e => {
-      const g = e.target.closest('[data-tg]'); if (g) { const i = G.transporterList().flatMap(r => r.inns).find(x => x.shop === g.dataset.tg); if (i?.door) { const nav = compassNav(), pt = { x: i.door[0], y: i.door[1] + 1, label: i.name }; nav.waypoint = pt; nav.guide = { kind: 'waypoint', point: pt }; nav.show = true; refreshCompassGuide(); closeSheet(); toast(`The compass will guide you to ${i.name}.`, 'good'); } return; }
-      const b = e.target.closest('[data-tp]'); if (!b || b.disabled) return; closeSheet(); UI.onTransport && UI.onTransport(b.dataset.tp);
-    },
+    bind: body => go(body),
+  }, {
+    id: 'tpp', label: 'Your places',
+    render: () => { const ps = G.transporterProps(), sl = G.transporterSleeps();
+      return `<p class="note">Any property you own, and any bed you have slept in, is a stop. You step out at the front door.</p><h3 class="section">Your properties (${ps.length})</h3><ul class="list">${ps.map(p => row(p.id, p.name, 'You own it')).join('') || '<li class="empty">None yet.</li>'}</ul><h3 class="section">Beds you have slept in (${sl.length})</h3><ul class="list">${sl.map(p => row(p.shop, p.name, p.town || 'Slept here before')).join('') || '<li class="empty">Sleep in a bed (a room, a cabin, a farmhouse) and it will show up here.</li>'}</ul>`; },
+    bind: body => go(body),
   }]);
 }
 export function openDogShop(kind) {
@@ -2556,7 +2563,7 @@ function renderSettings() {
     <li class="row"><span class="grow"><b>Left-handed layout</b><small>Off by default. Flips the bottom controls: the stick moves to the right and the action, combat and weapon buttons move to the left.</small></span><label class="switch"><input type="checkbox" data-pref="leftHanded" ${p.leftHanded ? 'checked' : ''}> ${p.leftHanded ? 'On' : 'Off'}</label></li>
     </ul>
     <h3 class="section">Navigation 📍</h3><ul class="list">
-    <li class="row"><span class="grow"><b>Transporter button ✈️</b><small>On by default once you own the Inn Transporter (you receive it when you reach Kingdom 4). Shows a button on screen that takes you to an inn in a town you have visited. Turn it off here if you would rather keep the screen clean; the World Map and the Menu still open it.</small></span><label class="switch"><input type="checkbox" data-pref="transportButton" ${p.transportButton !== false ? 'checked' : ''}> ${p.transportButton !== false ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Transporter button ✈️</b><small>On by default once you own the Transporter (you receive it when you reach Kingdom 4). Shows a button on screen that takes you to an inn in a town you have visited. Turn it off here if you would rather keep the screen clean; the World Map and the Menu still open it.</small></span><label class="switch"><input type="checkbox" data-pref="transportButton" ${p.transportButton !== false ? 'checked' : ''}> ${p.transportButton !== false ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Locate pin button 📍</b><small>Off by default. Adds a pin button beside the action button. Tap it to be guided to your quest (tap again to stop). Hold it to open the Quest Compass. The 7 key does the same.</small></span><label class="switch"><input type="checkbox" data-pref="locateButton" ${p.locateButton ? 'checked' : ''}> ${p.locateButton ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Offer to locate new quests</b><small>On by default. When you take a quest, a yes or no asks if you want the compass to guide you there.</small></span><label class="switch"><input type="checkbox" data-pref="locatePrompt" ${p.locatePrompt ? 'checked' : ''}> ${p.locatePrompt ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Locate offer after talks</b><small>Off by default. After you talk to a quest giver or a hostage, a yes or no offers to locate where to go next.</small></span><label class="switch"><input type="checkbox" data-pref="locateDialog" ${p.locateDialog ? 'checked' : ''}> ${p.locateDialog ? 'On' : 'Off'}</label></li>
