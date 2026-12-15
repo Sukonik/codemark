@@ -15266,6 +15266,72 @@
     7,
     18
    ]
+  },
+  {
+   "enemy": "jade_koi",
+   "rect": [
+    605,
+    32,
+    684,
+    54
+   ],
+   "max": 3,
+   "sea": true
+  },
+  {
+   "enemy": "glass_prawn",
+   "rect": [
+    445,
+    18,
+    595,
+    76
+   ],
+   "max": 4,
+   "sea": true
+  },
+  {
+   "enemy": "lantern_ray",
+   "rect": [
+    605,
+    60,
+    688,
+    296
+   ],
+   "max": 3,
+   "sea": true
+  },
+  {
+   "enemy": "jade_crab",
+   "rect": [
+    445,
+    82,
+    598,
+    256
+   ],
+   "max": 3,
+   "sea": true
+  },
+  {
+   "enemy": "whisper_eel",
+   "rect": [
+    445,
+    263,
+    595,
+    296
+   ],
+   "max": 2,
+   "sea": true
+  },
+  {
+   "enemy": "tide_warden",
+   "rect": [
+    400,
+    205,
+    436,
+    285
+   ],
+   "max": 2,
+   "sea": true
   }
  ],
  "lampPosts": [
