@@ -4,7 +4,7 @@
    "version": "v0.38.24",
    "name": "Occupations",
    "date": "2026-12-14",
-   "commit": "pending",
+   "commit": "1c5c721",
    "summary": "Give the people living at your homes a job: steward, cook, gardener, guard, librarian, bard, stable keeper or housekeeper. They help each morning and the Log tells you what they did.",
    "highlights": [
     "Eight household jobs with suitability checks",
