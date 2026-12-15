@@ -66,7 +66,7 @@ function defaults() {
     biz: { brewery: { grain: 0, ale: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null, used: 0 } },
     k7story: { stage: 'start', heard: {} },   // v0.38.6: the meeting in Alex's Lair ('start', 'refused', 'join', 'help', 'sovereign')
     rings: { daily: 0, weekly: 0, weeklyA: 0, envoy: null, standing: {}, elemental: { on: false, kind: 'fire' } },   // v0.38.21: signature rings (data/ringperks.json)
-    household: { where: {} },   // v0.38.16 Living Estates: which followers live inside ('in') or outside ('out') the homes they wait at
+    household: { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {} },   // v0.38.16 residents; v0.38.22 activity, furniture, weapon mounts, memory plaques   // v0.38.16 Living Estates: which followers live inside ('in') or outside ('out') the homes they wait at
     estates: { owned: {}, inherit: {}, warmed: {} },   // v0.37.4: Golden Society estates, {since, lifetime, customers, ledger[], today, banner, visits}
     books: { days: [] },   // v0.20.1: daily profit books, last 14 days
     quests: {},
@@ -2244,14 +2244,58 @@ export function residentRejoin(id) {
   const why = recruitWhy(id); if (why && !(S.followers.waiting[id] && why === 'Already with you')) return { ok: false, msg: why };
   if (!joinParty(id)) return { ok: false, msg: recruitWhy(id) || 'They cannot join right now.' }; delete S.household.where[id]; return { ok: true, msg: `${npcInfo(id).name} rejoined the party.` };
 }
+// v0.38.22: a resident can be given an activity of their own; 'auto' follows the hour
+export const ACTS = { sit: { room: 'Parlor', verb: 'sitting on the sofa', sym: '♥', label: 'Sit and relax' }, read: { room: 'Front hall', verb: 'reading', sym: '✎', label: 'Read' }, cook: { room: 'Parlor', verb: 'cooking by the hearth', sym: '♨', label: 'Cook' }, train: { room: 'theme', verb: 'training', sym: '⚔', label: 'Train' }, nap: { room: 'Bedroom', verb: 'napping', sym: 'z', label: 'Nap' } };
+export const residentAct = id => ACTS[S.household?.activity?.[id]] || null;
+export function residentActSet(id, a) { if (!S.household) return false; if (a && ACTS[a]) S.household.activity[id] = a; else delete S.household.activity[id]; autosave(); return true; }
 const HOURS = [[22, 'Bedroom'], [19, 'Parlor'], [17, 'Front hall'], [14, 'theme'], [12, 'Parlor'], [9, 'theme'], [6, 'Parlor'], [0, 'Bedroom']];
 export function residentSlot(id) {                          // where a resident living inside stands at this hour: bedroom at night, parlor at meals, the themed room by day
   const d = S.followers.waiting[id], h = S.household?.where?.[id] === 'in' ? homeOfDest(d) : null; if (!h) return null;
-  const hr = Math.floor((S.time.min % 1440) / 60), name = HOURS.find(([from]) => hr >= from)[1], room = name === 'theme' ? h.rooms[2] : h.rooms.find(r => r.name === name);
+  const hr = Math.floor((S.time.min % 1440) / 60), chosen = residentAct(id), name = chosen ? chosen.room : HOURS.find(([from]) => hr >= from)[1], room = name === 'theme' ? h.rooms[2] : h.rooms.find(r => r.name === name);
   const [x0, y0, x1, y1] = room.rect, [ox, oy] = h.origin, tiles = [];
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (D.world.rows[oy + y][ox + x] !== 'H' && (x + y) % 2 === 0) tiles.push([x, y]);
   const mates = residentsOf(h).filter(r => r.where === 'in').map(r => r.id), i = Math.max(0, mates.indexOf(id)), t = tiles[(i * 3 + Math.floor(hr / 3)) % tiles.length];
   return { home: h, room: room.name, x: (ox + t[0]) * 32 + 16, y: (oy + t[1]) * 32 + 24 };
+}
+// ---------- Furniture, weapon displays and the Hall of Memories (v0.38.22) ----------
+export const FURN = () => D.furniture || { items: [], comfort: {}, refund: 0.5 };
+export const furnItem = id => FURN().items.find(i => i.id === id) || null;
+const HH = () => (S.household ||= { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {} });
+const furnBump = h => { const v = HH().ver; v[h.id] = (v[h.id] || 0) + 1; emit('furnish'); autosave(); };
+export const decorAt = (h, slot) => HH().decor[h.id]?.[slot] || null;
+export function furnPlace(h, slot, itemId) {
+  if (!homeOwned(h)) return { ok: false, msg: 'You do not own that home yet.' };
+  if (!h.slots.some(x => x.id === slot)) return { ok: false, msg: 'No such spot.' };
+  const it = furnItem(itemId); if (!it) return { ok: false, msg: 'No such item.' };
+  const dec = (HH().decor[h.id] ||= {}), old = dec[slot], refund = old ? Math.round(furnItem(old).price * FURN().refund) : 0;
+  if (S.gold + refund < it.price) return { ok: false, msg: `${it.name} costs ${it.price} gold.` };
+  S.gold += refund - it.price; dec[slot] = itemId; logEvent(`Placed ${it.name} in ${h.name}`); emit('gold'); furnBump(h);
+  return { ok: true, msg: `${it.name} placed.` };
+}
+export function furnRemove(h, slot) {
+  const dec = HH().decor[h.id], old = dec?.[slot]; if (!old) return { ok: false, msg: 'Nothing there.' };
+  const back = Math.round(furnItem(old).price * FURN().refund); delete dec[slot]; S.gold += back; emit('gold'); furnBump(h); return { ok: true, msg: `${furnItem(old).name} sold back for ${back} gold.` };
+}
+export function mountSet(h, i, weaponId) {                     // a weapon on a wall mount stays your weapon: it is only shown, never moved or copied
+  if (!homeOwned(h) || i < 0 || i >= h.mounts.length) return { ok: false, msg: 'No such mount.' };
+  const W = HH().weapons; for (const [hid, arr] of Object.entries(W)) arr.forEach((id, k) => { if (weaponId && id === weaponId) arr[k] = null; });   // one place at a time
+  const arr = (W[h.id] ||= Array(h.mounts.length).fill(null)); if (weaponId && !S.weapons.includes(weaponId)) return { ok: false, msg: 'You do not own that weapon.' };
+  arr[i] = weaponId || null; for (const hm of interiors()) if (W[hm.id]) furnBump(hm); return { ok: true, msg: weaponId ? `${weaponDef(weaponId).name} is on the wall.` : 'The mount is empty.' };
+}
+export function memoryOptions() {                              // what can hang on the memory wall: followers you know, crests you earned, and your own crest
+  const out = [], seen = new Set(); for (const id of [...S.followers.party, ...Object.keys(S.followers.waiting), ...Object.keys(S.markbook.met)]) { if (seen.has(id) || !followerDef(id) || !npcInfo(id)) continue; seen.add(id); out.push({ key: 'f:' + id, name: npcInfo(id).name, kind: 'portrait' }); }
+  for (const id of S.crestBox.awards || []) out.push({ key: 'c:' + id, name: crestAward(id)?.name || id, kind: 'crest' });
+  out.push({ key: 'h:house', name: `House ${S.house}`, kind: 'house' }); return out;
+}
+export function memorySet(h, i, key) {
+  if (!homeOwned(h) || i < 0 || i >= h.plaques.length) return { ok: false, msg: 'No such spot.' };
+  if (key && !memoryOptions().some(o => o.key === key)) return { ok: false, msg: 'Not something you have.' };
+  const M = (HH().memories[h.id] ||= Array(h.plaques.length).fill(null)); M[i] = key || null; furnBump(h); return { ok: true, msg: key ? 'Hung on the wall.' : 'Taken down.' };
+}
+export function homeStats(h) {                                 // Comfort comes from furniture, Prestige from what is on show
+  const C = FURN().comfort, dec = HH().decor[h.id] || {}; let comfort = 0; for (const id of Object.values(dec)) comfort += C[furnItem(id)?.cat] || 0;
+  const prestige = 5 * (HH().weapons[h.id] || []).filter(Boolean).length + 5 * (HH().memories[h.id] || []).filter(Boolean).length + Math.floor(comfort / 4);
+  return { comfort, prestige, items: Object.keys(dec).length };
 }
 export const interiors = () => D.interiors?.homes || [];   // v0.38.15: estate interiors, blocks at the bottom of the map
 export const homeAt = (tx, ty) => { for (const h of interiors()) { const [ox, oy] = h.origin; if (tx >= ox && tx < ox + h.size[0] && ty >= oy && ty < oy + h.size[1]) return h; } return null; };

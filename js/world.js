@@ -2217,8 +2217,12 @@ export class WorldScene extends Phaser.Scene {
           n.fstate = want; const spot = slot ? { x: slot.x, y: slot.y } : wait ? this.waitSpot(n.id) : null;   // v0.38.16: residents inside follow the day
           const x = spot ? spot.x : n.x * T + 16, y = spot ? spot.y : n.y * T + 28;   // a lost property sends them home
           n.s.setPosition(x, y).setDepth(y); if (n.wpn) n.wpn.setPosition(x + 15, y - 6).setDepth(y + 1);
-          n.act = slot ? residentActivity(n.id) : null; n.s.setAngle(n.act?.verb === 'sleeping' ? 85 : 0);   // v0.38.18
+          n.act = slot ? residentActivity(n.id) : null; n.s.setAngle(n.act?.verb === 'sleeping' || n.act?.verb === 'napping' ? 85 : 0); n.wTarget = null;   // v0.38.18
           if (!spot) this.updateQuestNpcs(); else n.s.setVisible(true);
+        }
+        if (slot && n.s.visible && n.act && n.act.verb !== 'sleeping' && n.act.verb !== 'napping') {                       // v0.38.22: residents stroll around their spot instead of standing still
+          if (!n.wTarget || time > (n.wNext || 0)) { n.wNext = time + 3500 + Math.random() * 5000; const x = slot.x + (Math.random() - 0.5) * 120, y = slot.y + (Math.random() - 0.5) * 70, tx = Math.floor(x / T), ty = Math.floor((y - 8) / T), h0 = slot.home, row = G.D.world.rows[ty]; n.wTarget = row && row[tx] && row[tx] !== 'H' && tx > h0.origin[0] && tx < h0.origin[0] + h0.size[0] - 1 && ty > h0.origin[1] && ty < h0.origin[1] + h0.size[1] - 1 ? { x, y } : null; }
+          if (n.wTarget) { const dx = n.wTarget.x - n.s.x, dy = n.wTarget.y - n.s.y, d = Math.hypot(dx, dy); if (d > 2) { const m = Math.min(d, 30 * dt); n.s.x += dx / d * m; n.s.y += dy / d * m; n.s.setFlipX(dx < 0).setDepth(n.s.y); if (n.wpn) n.wpn.setPosition(n.s.x + 15, n.s.y - 6).setDepth(n.s.y + 1); } }
         }
         if (n.wpn) n.wpn.setVisible(n.s.visible);
         if (n.act && time > (n.fxAt || 0) && Math.hypot(n.s.x - S.pos.x, n.s.y - S.pos.y) < 520) { n.fxAt = time + 3200 + (n.id.length % 5) * 400; this.float(n.s.x, n.s.y - 44, n.act.sym, '#ffe9a0'); }

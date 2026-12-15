@@ -72,7 +72,16 @@ for i, (hid, member, plot) in enumerate(HOMES):
                 for xx in range(f["x"], f["x"] + f["w"]):
                     if 0 < xx < 25 and 0 < yy < 16: rows[oy + yy][ox + xx] = "H"
     feats = [dict(kind=k, x=x, y=y, label=l, lines=ex) for k, x, y, l, ex in CFEAT + ufeat] + [dict(kind="door", x=12.5, y=15.4, label="Leave", lines=None)]
-    homes.append(dict(id=hid, name=label, look=look, estate=member, plot=plot, origin=[ox, oy], size=[BW, BH], enter=[ox + 12.5, oy + 14.2], door=[ox + 12.5, oy + 15.6], out=out,
+    # v0.38.22: decor slots on open floor (cosmetic, never blocking), six weapon mounts on the parlor and themed-room walls, six memory plaques on the hall wall
+    solid = {(xx, yy) for f in furn if f["solid"] for yy in range(f["y"], f["y"] + f["h"]) for xx in range(f["x"], f["x"] + f["w"])}
+    near_feat = lambda x, y: any(abs(f["x"] - (x + 0.5)) < 1.6 and abs(f["y"] - (y + 0.5)) < 1.6 for f in feats)
+    gaps = {(4, 9), (5, 9), (12, 9), (13, 9), (20, 9), (21, 9), (9, 4), (9, 5), (17, 4), (17, 5)}
+    slots = []
+    for ri, (rx0, ry0, rx1, ry1) in enumerate([(1, 1, 8, 8), (10, 1, 16, 8), (18, 1, 24, 8), (1, 10, 24, 15)]):
+        for y in range(ry0, ry1 + 1):
+            for x in range(rx0, rx1 + 1):
+                if (x - rx0) % 3 == 1 and (y - ry0) % 3 == 1 and (x, y) not in solid and not near_feat(x, y) and rows[oy + y][ox + x] == "P" and (x, y) not in gaps: slots.append(dict(id=f"s{len(slots)}", x=x, y=y, room=ri))
+    homes.append(dict(slots=slots, mounts=[[11, 0], [13, 0], [15, 0], [19, 0], [21, 0], [23, 0]], plaques=[[2, 9], [7, 9], [10, 9], [15, 9], [18, 9], [23, 9]], id=hid, name=label, look=look, estate=member, plot=plot, origin=[ox, oy], size=[BW, BH], enter=[ox + 12.5, oy + 14.2], door=[ox + 12.5, oy + 15.6], out=out,
                       rooms=[dict(name="Bedroom", rect=[1, 1, 8, 8]), dict(name="Parlor", rect=[10, 1, 16, 8]), dict(name=name, rect=[18, 1, 24, 8]), dict(name="Front hall", rect=[1, 10, 24, 15])], furniture=furn, features=feats))
     print(hid, ox, oy)
 W["rows"] = ["".join(r) for r in rows]; W["height"] = len(rows)
