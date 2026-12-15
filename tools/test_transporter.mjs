@@ -1,0 +1,26 @@
+// v0.39.3 the Inn Transporter: data, the grant at Kingdom 4, visited and reached rules, travel passes time.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import * as G from '../js/state.js';
+const rd = f => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
+const T = rd('data/transporter.json'), W = rd('data/world.json'), B = rd('data/businesses.json').shops;
+assert.ok(T.regions.length >= 8 && T.regions[0].id === 'frontier' && !T.regions[0].seat);
+let n = 0; for (const r of T.regions) for (const i of r.inns) { n++; assert.ok(W.buildings.find(b => b.id === i.shop), i.shop); assert.ok(W.places.find(p => p.id === i.place), i.place); assert.ok(B[i.shop].rooms.some(x => x.kind === 'night'), i.shop + ' has a bed'); assert.ok(!['coral_square', 'coral_wilds'].includes(i.place), 'nothing underwater'); }
+assert.ok(n >= 24);
+G.setData({ ...Object.fromEntries(['world', 'skills', 'items', 'crops', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea', 'ventures', 'staff', 'recipes', 'market', 'transporter'].map(f => { try { return [f === 'businesses' ? 'biz' : f, rd('data/' + f + '.json')]; } catch { return [f, {}]; } })) });
+globalThis.localStorage = { setItem() {}, getItem() { return null; } };
+G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] })); const S = G.S;
+assert.ok(!G.transporterOwned() && !G.transporterCheck(), 'not before Kingdom 4');
+assert.ok(G.transporterWhy('dunmore_inn').includes('do not have'));
+S.discovered.push('kingsreach', 'saltby', 'yuhold'); assert.ok(G.transporterCheck() && G.transporterOwned() && !G.transporterCheck(), 'granted once');
+const L = G.transporterList(); assert.ok(L[0].reached && L.find(r => r.id === 'k1').reached && L.find(r => r.id === 'k4').reached && !L.find(r => r.id === 'k5').reached && !L.find(r => r.id === 'k7').reached);
+for (const r of L.filter(r => r.id !== 'frontier')) assert.ok(r.clue.length > 30 && !/—/.test(r.clue), r.id + ' has a clue for how to reach it');
+const dun = L.find(r => r.id === 'k1').inns.find(i => i.shop === 'dunmore_inn'); assert.ok(dun.dist > 0 && dun.dir, 'an unvisited town shows how far and which way');
+assert.equal(G.transporterWhy('kingsreach_inn'), '', 'visited and reached'); assert.ok(G.transporterWhy('dunmore_inn').includes('not visited'), 'reached but not visited'); assert.ok(G.transporterWhy('tir_inn').includes('not reached'), 'kingdom not reached');
+S.discovered.push('tirtana'); assert.ok(G.transporterWhy('tir_inn').includes('not reached'), 'visiting a town does not open an unreached kingdom');
+const t0 = S.time.min + S.time.day * 1440, r = G.transporterGo('kingsreach_inn'); assert.ok(r.ok && r.inn.door && r.msg.includes('Crowned Stag'));
+assert.ok(S.time.min + S.time.day * 1440 - t0 >= 30, 'time passes'); assert.ok(!G.transporterGo('tir_inn').ok);
+const ui = fs.readFileSync(new URL('../js/ui.js', import.meta.url), 'utf8'); assert.ok(ui.includes('transportButton') && ui.includes('openTransporter'));
+for (const f of ['index.html', 'm/index.html']) assert.ok(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8').includes('id="btnTransport"'), f);
+assert.ok(!/—/.test(JSON.stringify(rd('data/transporter.json'))));
+console.log('Transporter tests passed.');

@@ -114,7 +114,7 @@ function defaults() {
     buffs: {},
     crowns: { claimed: false, title: '', favor: { yuhold: 0, houses: {} } },   // v0.25.4.1: The Three Crowns. Only the reward is stored here; rescued/eligible/recruited/housed are read from rescues, followers and waiting
     compass: { guide: null, waypoint: null, show: true, mode: 'classic' },   // v0.25.3.2: what the Quest Compass tracks, your own waypoint, and whether the arrow shows; mode is minimal, classic or detailed (v0.25.3.6)
-    prefs: { compat: true, ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, fishPets: false, intelligentMaps: false, locateButton: false, locateDialog: false, locatePrompt: true, questList: false, combatButton: false, leftHanded: false, cabinet: 'open', royalStyle: 'papercraft' },
+    prefs: { compat: true, ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, transportButton: true, fishPets: false, intelligentMaps: false, locateButton: false, locateDialog: false, locatePrompt: true, questList: false, combatButton: false, leftHanded: false, cabinet: 'open', royalStyle: 'papercraft' },
     subs: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default', uiFont: 'default', size: 'normal', time: 'normal', place: 'bottom' },   // v0.21.2 (uiFont v0.21.3: the menu text font, Inter by default): chat subtitle colour and font for followers and for companions (data/subtitles.json)
     crafts: { made: {} },
     ventures: {},
@@ -418,6 +418,28 @@ export function joinParty(id) {
   logEvent(`${npcInfo(id).name} joined you`); grantEstate(id); emit('followers'); checkDeeds(); autosave(); return true;
 }
 // Destinations for Send to Property: your Hall in Emberwell, and any finished building on your land.
+// ---------- v0.39.3 the Inn Transporter (data/transporter.json): a button that takes you to an inn in a town you have visited, in a kingdom you have reached ----------
+const TRN = () => D.transporter || { regions: [], minutes: 30, item: 'inn_transporter' };
+export const transporterOwned = () => !!S?.inv?.[TRN().item];
+export function transporterCheck() {   // the disc arrives the first time you have reached Kingdom 4 (and for old saves that already have)
+  const t = D.transporter; if (!t || !S || S.flags.transporterGiven || !S.discovered.includes(t.grantWhenDiscovered)) return false;
+  S.flags.transporterGiven = true; give(t.item, 1); logEvent('Received the Inn Transporter'); emit('transporter'); autosave(); return true;
+}
+const regionReached = r => !r.seat || S.discovered.includes(r.seat) || (r.id === 'k7' && !!S.flags.k7RoadOpen);
+export function transporterList() {
+  const px = S.pos.x / 32, py = S.pos.y / 32, way = (x, y) => { const dx = x - px, dy = y - py, d = Math.round(Math.hypot(dx, dy)); return { dist: d, dir: (dy < -Math.abs(dx) * .5 ? 'north' : dy > Math.abs(dx) * .5 ? 'south' : '') + (dx > Math.abs(dy) * .5 ? 'east' : dx < -Math.abs(dy) * .5 ? 'west' : '') || 'right here' }; };
+  return TRN().regions.map(r => ({ id: r.id, name: r.name, clue: r.clue || '', reached: regionReached(r), inns: r.inns.map(i => { const b = D.world.buildings.find(x => x.id === i.shop), visited = S.discovered.includes(i.place) || i.place === 'emberwell'; return { ...i, name: b?.name || i.town, door: b?.door, visited, ...(!visited && b ? way(b.door[0], b.door[1]) : {}) }; }) }));   // v0.39.3: places you have not been show how far and which way
+}
+export function transporterWhy(shop) {
+  if (!transporterOwned()) return 'You do not have the Inn Transporter.';
+  const r = transporterList().find(x => x.inns.some(i => i.shop === shop)), i = r?.inns.find(x => x.shop === shop);
+  if (!i) return 'No such inn.'; if (!r.reached) return `You have not reached ${r.name.split(':')[0]} yet.`; if (!i.visited) return `You have not visited ${i.town} yet.`; return '';
+}
+export function transporterGo(shop) {   // the scene moves you; this checks the rules, passes the time and writes the log
+  const why = transporterWhy(shop); if (why) return { ok: false, msg: why };
+  const i = transporterList().flatMap(r => r.inns).find(x => x.shop === shop); advance(TRN().minutes); logEvent(`Used the Inn Transporter to reach ${i.name}`); S.stats.transports = (S.stats.transports || 0) + 1; autosave();
+  return { ok: true, inn: i, msg: `You step out at ${i.name} in ${i.town}.` };
+}
 export function destinations() {
   const h = FD().home, out = [{ id: h.id, name: h.name, x: h.x, y: h.y }];
   for (const [pid, p] of Object.entries(S.land.plots)) {
