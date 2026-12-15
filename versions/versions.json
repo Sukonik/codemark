@@ -1,6 +1,25 @@
 {
  "versions": [
   {
+   "version": "v0.39.1.2",
+   "name": "Companion homes",
+   "date": "2026-12-15",
+   "commit": "pending",
+   "summary": "Dogs, cats and eagles can be sent to any property you own, out front or inside, and the companion buttons are simpler and no longer leak text.",
+   "highlights": [
+    "Send companions to any owned property: plots, estates and manors",
+    "Out front or inside, spread out and never stacked",
+    "A short call menu with Call, Stay, Send, Camp",
+    "Dialog buttons wrap cleanly"
+   ],
+   "screenshots": [
+    "menu.jpg",
+    "estate-front.jpg",
+    "inside.jpg",
+    "phone-menu.jpg"
+   ]
+  },
+  {
    "version": "v0.39.1.1",
    "name": "Rosegold exit fix",
    "date": "2026-12-15",
