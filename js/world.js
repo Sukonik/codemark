@@ -5,7 +5,7 @@ import * as G from './state.js';
 import * as Maps from './maps.js';
 import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, registerPerson, ensureWalk, registerActor, registerMob, registerAnimal } from './v6people.js';
-import { UI, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, setSeaChip, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, offerLocate, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
+import { UI, openTransporter, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, setSeaChip, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, offerLocate, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import * as WM from './worldmap.js';
 import { makeTileset, makeFishPets, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makeUpgradeArt, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
 import { crestDataURI } from './crest.js';
@@ -256,7 +256,7 @@ export class WorldScene extends Phaser.Scene {
     UI.cast = id => this.castSpell(id).lines;
     UI.onRide = () => this.toggleRide();
     UI.onHorse = () => this.horseMenu();
-    UI.onTransport = shop => this.transportTo(shop); UI.onDog = () => this.petMenu('dog'); UI.onCat = () => this.petMenu('cat'); UI.onEagle = () => this.petMenu('eagle'); UI.onFish = () => this.petMenu('fish'); UI.eagleFish = () => this.eagleFish(); UI.eagleScout = () => this.eagleScout();
+    UI.onTransport = shop => this.transportTo(shop); UI.onTransportFav = () => this.transportTo('favorite'); UI.onSetFavorite = () => this.setFavoriteHere(); UI.onDog = () => this.petMenu('dog'); UI.onCat = () => this.petMenu('cat'); UI.onEagle = () => this.petMenu('eagle'); UI.onFish = () => this.petMenu('fish'); UI.eagleFish = () => this.eagleFish(); UI.eagleScout = () => this.eagleScout();
     UI.dogPos = k => { const id = G.petOutId(k || 'dog'), sp = id && this.dogSprite(id); return sp ? { x: sp.gx ?? sp.x, y: sp.gy ?? sp.y } : { x: G.S.pos.x, y: G.S.pos.y }; };
     UI.handlers.onSleep = full => this.sleep(full);
     UI.handlers.onDock = dock => openDock(dock, { fish: () => { this.fishUntil = this.time.now + 90000; this.fish(); }, sail: d => this.startSail(d), ferry: (d, to) => this.ferryRide(d, to) });
@@ -1310,6 +1310,7 @@ export class WorldScene extends Phaser.Scene {
       const k = S.stats.kills; k[sl.kind] = (k[sl.kind] || 0) + 1; if (cfg.like) k[cfg.like] = (k[cfg.like] || 0) + 1;   // orange slimes count as slimes too
       G.addXp('melee', sl.minion ? 0 : Math.round(cfg.xp * (sl.ad ? 1.5 : 1)));   // v0.36.3: adapted foes are worth half again, their summoned kin nothing
       if (cfg.drop && Math.random() < cfg.dropChance) { G.give(cfg.drop, 1); this.float(sl.x, sl.y - 40, '+1 Slime gel', '#a9e08f'); }
+      { const wd = G.watchDrop(cfg); if (wd) { toast(`Found: ${wd.name}`, 'gold big'); this.float(sl.x, sl.y - 62, wd.name, '#7fe0c0'); setTimeout(() => lumen(wd.id === 'bio_watch' ? 'A watch, just lying in the drop. It hums like the Transporter does. Check the new Markets tab.' : 'A chunky little watch with eight-digit keys, in the drop. Stand somewhere you love, open the Transporter and favorite the spot.', 7000, true), 1600); } }   // v0.39.3.3: the two rare watches
       if (cfg.guaranteed) {
         if (G.motherFalls()) { this.spawnDrop({ kind: 'weapon', tier: 'super', id: cfg.guaranteed.weapon }, sl.x, sl.y); toast('The Rot Mother falls. A super weapon!', 'good big'); lumen('The Rot Mother is down. Take what she left. The Gate road is calmer now, and Captain Voss will want to hear about it.', 9000); }
         else { const l2 = G.rollKillDrop(sl.kind); if (l2) this.spawnDrop(l2, sl.x, sl.y); toast('The Rot Mother falls again. She will return in time.', 'good'); }
@@ -1945,12 +1946,20 @@ export class WorldScene extends Phaser.Scene {
       { id: riding ? 'off' : 'on', label: riding ? 'Dismount' : 'Mount' }, ...others, { id: 'card', label: 'Horse settings' }, { id: 'x', label: 'Never mind' }],
       id => { if (id === 'on' || id === 'off') this.toggleRide(); else if (id.startsWith('swap:')) { G.stableSwap(+id.slice(5)); toast(`${G.horse().name} is ready to ride.`, 'good'); refreshHud(); } else if (id === 'card') openMenu('companions'); });
   }
+  setFavoriteHere() {                                                    // v0.39.3.3 the 8 Digit Calculator Resin Watch: favorite the ground you are standing on
+    const S = G.S, tx = Math.floor(S.pos.x / T), ty = Math.floor(S.pos.y / T);
+    if (this.sailing) return toast('Step ashore first. A favorite spot has to be on the ground.');
+    if (['coral_wilds', 'coral_square'].includes(G.placeNow()) || G.inHome()) return toast('Not here. Pick a spot out in the open.');
+    if (!this.free(tx * T + 16, ty * T + 20)) return toast('That tile is blocked. Step onto open ground.');
+    const pid = G.placeNow(), pl = pid && G.D.world.places.find(p => p.id === pid), label = pl ? `${pl.name} (tile ${tx}, ${ty})` : `The open ground (tile ${tx}, ${ty})`;
+    if (G.setFavorite(tx, ty, label)) { toast('Favorite spot saved.', 'gold big'); openTransporter('fav'); }
+  }
   transportTo(shop) {                                                    // v0.39.3 the Transporter: the rules are in state.js, the move is here
     const S = G.S;
     if (['coral_wilds', 'coral_square'].includes(G.placeNow())) return toast('The Transporter does not work underwater. Surface first.');
     if (this.slimes.some(m => m.hp > 0 && !m.cfg.neutral && !m.sea && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) < 300)) return toast('Not in the middle of a fight. Get clear of the danger first.');
-    const r = G.transporterGo(shop); if (!r.ok) return toast(r.msg);
-    const d = r.inn.door, wasSailing = this.sailing; this.cameras.main.fadeOut(260, 10, 30, 50);
+    const fav = shop === 'favorite', r = fav ? G.transporterGoFavorite() : G.transporterGo(shop); if (!r.ok) return toast(r.msg);
+    const d = fav ? [r.at.x, r.at.y - 1] : r.inn.door, wasSailing = this.sailing; this.cameras.main.fadeOut(260, 10, 30, 50);
     this.time.delayedCall(300, () => { if (wasSailing) { this.landBoat(true); setSeaChip(null, ''); } S.pos.x = d[0] * T + 16; S.pos.y = (d[1] + 1) * T + 16; this.trail.length = 0; this.refollow(); this.nudgePlayerOut(); this.cameras.main.fadeIn(350, 10, 30, 50); toast(r.msg, 'good big'); refreshHud(); });
   }
   petMenu(kind) {                                                       // v0.18.4: the dog, cat and eagle buttons: call, wait, camp, house (+ eagle fish and scout)

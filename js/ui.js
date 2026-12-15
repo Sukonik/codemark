@@ -2318,7 +2318,7 @@ function dogsTab(forSale, atShop = false) {
   };
 }
 // v0.39.3 the Transporter: one list, a kingdom at a time. Visited towns travel; towns you have not visited are greyed; kingdoms you have not reached are locked.
-export function openTransporter() {
+export function openTransporter(active) {
   if (!G.transporterOwned()) return toast('You do not have the USB-C Traveler Thumb Drive yet. It arrives in your bag when you reach Kingdom 4.');
   const go = (body, fn) => body.onclick = e => {
     const g = e.target.closest('[data-tg]'); if (g) { const i = G.transporterList().flatMap(r => r.inns).find(x => x.shop === g.dataset.tg); if (i?.door) { const nav = compassNav(), pt = { x: i.door[0], y: i.door[1] + 1, label: i.name }; nav.waypoint = pt; nav.guide = { kind: 'waypoint', point: pt }; nav.show = true; refreshCompassGuide(); closeSheet(); toast(`The compass will guide you to ${i.name}.`, 'good'); } return; }
@@ -2336,7 +2336,17 @@ export function openTransporter() {
     render: () => { const ps = G.transporterProps(), sl = G.transporterSleeps();
       return `<p class="note">Any property you own, and any bed you have slept in, is a stop. You step out at the front door.</p><h3 class="section">Your properties (${ps.length})</h3><ul class="list">${ps.map(p => row(p.id, p.name, 'You own it')).join('') || '<li class="empty">None yet.</li>'}</ul><h3 class="section">Beds you have slept in (${sl.length})</h3><ul class="list">${sl.map(p => row(p.shop, p.name, p.town || 'Slept here before')).join('') || '<li class="empty">Sleep in a bed (a room, a cabin, a farmhouse) and it will show up here.</li>'}</ul>`; },
     bind: body => go(body),
-  }]);
+  }, ...(G.hasMarketWatch() ? [{
+    id: 'tpm', label: 'Markets',
+    render: () => { const ms = G.transporterMarkets(), by = {}; for (const m of ms) (by[m.region] ||= []).push(m); const names = Object.fromEntries(G.transporterList().map(r => [r.id, r.name]));
+      return `<p class="note">The Digital Bio-Based Watch adds every market, stall and trading hall in the towns you have visited.</p>${Object.entries(by).map(([r, list]) => `<h3 class="section">${esc(names[r] || r)}</h3><ul class="list">${list.map(m => row(m.shop, m.name, m.town)).join('')}</ul>`).join('') || '<li class="empty">Visit a town with a market and it will show up here.</li>'}`; },
+    bind: body => go(body),
+  }] : []), ...(G.hasFavWatch() ? [{
+    id: 'fav', label: 'Favorite',
+    render: () => { const f = G.favoriteSpot();
+      return `<p class="note">The 8 Digit Calculator Resin Watch remembers one favorite spot. Stand on open ground, press Favorite this spot, and you can come back to it from here any time. A new favorite replaces the old one.</p><ul class="list">${f ? `<li class="row"><span class="grow"><b>${esc(f.label)}</b><small>Your favorite spot</small></span><button data-tfav="go">Travel</button></li>` : '<li class="empty">No favorite spot yet.</li>'}<li class="row"><span class="grow"><b>Favorite this spot</b><small>The ground you are standing on right now</small></span><button class="ghost" data-tfav="set">Favorite</button></li></ul>`; },
+    bind: body => body.onclick = e => { const b = e.target.closest('[data-tfav]'); if (!b) return; closeSheet(); if (b.dataset.tfav === 'go') UI.onTransportFav && UI.onTransportFav(); else UI.onSetFavorite && UI.onSetFavorite(); },
+  }] : [])], active);
 }
 export function openDogShop(kind) {
   const b = G.D.world.buildings.find(x => x.id === kind);

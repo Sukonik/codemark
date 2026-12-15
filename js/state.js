@@ -71,7 +71,8 @@ function defaults() {
     books: { days: [] },   // v0.20.1: daily profit books, last 14 days
     quests: {},
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
-    slept: {},   // v0.39.3.1: shop id -> the day you last slept there (the Transporter can take you back to any bed you have used)
+    slept: {},
+    favorite: null,   // v0.39.3.3: the one favorite spot of the 8 Digit Calculator Resin Watch: { x, y, label }   // v0.39.3.1: shop id -> the day you last slept there (the Transporter can take you back to any bed you have used)
     profile: { originCity: '', path: null, pathAt: null, askAfter: D.alignment?.askAfterSeconds ?? 300 },
     flags: {},
     magic: { entries: [], known: [], active: null, cooldownUntil: {}, slots: [null, null, null, null] },   // v0.12.8: four quick-cast slots
@@ -429,7 +430,29 @@ export function transporterCheck() {   // the disc arrives the first time you ha
 const regionReached = r => !r.seat || S.discovered.includes(r.seat) || (r.id === 'k7' && !!S.flags.k7RoadOpen);
 export function transporterList() {
   const px = S.pos.x / 32, py = S.pos.y / 32, way = (x, y) => { const dx = x - px, dy = y - py, d = Math.round(Math.hypot(dx, dy)); return { dist: d, dir: (dy < -Math.abs(dx) * .5 ? 'north' : dy > Math.abs(dx) * .5 ? 'south' : '') + (dx > Math.abs(dy) * .5 ? 'east' : dx < -Math.abs(dy) * .5 ? 'west' : '') || 'right here' }; };
-  return TRN().regions.map(r => ({ id: r.id, name: r.name, clue: r.clue || '', reached: regionReached(r), inns: r.inns.map(i => { const b = D.world.buildings.find(x => x.id === i.shop), visited = S.discovered.includes(i.place) || i.place === 'emberwell'; return { ...i, name: b?.name || i.town, door: b?.door, visited, ...(!visited && b ? way(b.door[0], b.door[1]) : {}) }; }) }));   // v0.39.3: places you have not been show how far and which way
+  return TRN().regions.filter(r => !r.hideUntilReached || regionReached(r)).map(r => ({ id: r.id, name: r.name, clue: r.clue || '', reached: regionReached(r), inns: r.inns.map(i => { const b = D.world.buildings.find(x => x.id === i.shop), visited = S.discovered.includes(i.place) || i.place === 'emberwell'; return { ...i, name: b?.name || i.town, door: b?.door, visited, ...(!visited && b ? way(b.door[0], b.door[1]) : {}) }; }) }));   // v0.39.3: places you have not been show how far and which way
+}
+// ---------- v0.39.3.3 two rare wild drops widen the Transporter: the Digital Bio-Based Watch (market buildings) and the 8 Digit Calculator Resin Watch (one favorite spot) ----------
+const WCH = () => D.transporter?.watches || {};
+export const hasMarketWatch = () => !!S?.inv?.[WCH().market?.item];
+export const hasFavWatch = () => !!S?.inv?.[WCH().favorite?.item];
+export function watchDrop(cfg) {   // called on every kill; once you own the Transporter, a very small chance (with a safety net) to find the watches
+  const w = WCH(); if (!w.dropOdds || !transporterOwned()) return null;
+  S.stats.watchKills = (S.stats.watchKills || 0) + 1;
+  const left = [w.market.item, w.favorite.item].filter(id => !S.inv[id]); if (!left.length) return null;
+  const odds = w.dropOdds / (w.tierMult?.[cfg?.tier] || 1), hit = Math.random() * odds < 1 || S.stats.watchKills >= w.pity;
+  if (!hit) return null; const id = left[Math.floor(Math.random() * left.length)]; S.stats.watchKills = 0; give(id, 1); logEvent(`Found the ${item(id).name}`); emit('transporter'); autosave(); return item(id);
+}
+export function transporterMarkets() {
+  if (!transporterOwned() || !hasMarketWatch()) return [];
+  const R = transporterList();
+  return (D.transporter.markets || []).map(m => { const r = R.find(x => x.id === m.region), b = D.world.buildings.find(x => x.id === m.shop), visited = S.discovered.includes(m.place) || m.place === 'emberwell'; return { ...m, name: b?.name || m.town, door: b?.door, reached: !!r?.reached, visited }; }).filter(m => m.reached && m.visited && m.door);
+}
+export function favoriteSpot() { return hasFavWatch() ? S.favorite || null : null; }
+export function setFavorite(tx, ty, label) { if (!hasFavWatch()) return false; S.favorite = { x: tx, y: ty, label }; logEvent(`Favorited a spot: ${label}`); emit('transporter'); autosave(); return true; }
+export function transporterGoFavorite() {
+  const f = favoriteSpot(); if (!f) return { ok: false, msg: 'No favorite spot yet.' };
+  advance(TRN().minutes); logEvent(`Used the Transporter to return to ${f.label}`); S.stats.transports = (S.stats.transports || 0) + 1; autosave(); return { ok: true, at: f, msg: `You step out at ${f.label}.` };
 }
 // v0.39.3.1: any building with a bed is a stop once you have slept there (inns are the main list, so they are left out here)
 export function transporterSleeps() {
@@ -441,13 +464,13 @@ export const transporterProps = () => !transporterOwned() ? [] : destinations().
 export function transporterWhy(shop) {
   if (!transporterOwned()) return 'You do not have the USB-C Traveler Thumb Drive.';
   if (String(shop).startsWith('prop:')) return transporterProps().some(p => p.id === shop) ? '' : 'You no longer own that property.';
-  if (transporterSleeps().some(p => p.shop === shop)) return '';
+  if (transporterSleeps().some(p => p.shop === shop) || transporterMarkets().some(p => p.shop === shop)) return '';
   const r = transporterList().find(x => x.inns.some(i => i.shop === shop)), i = r?.inns.find(x => x.shop === shop);
   if (!i) return 'No such inn.'; if (!r.reached) return `You have not reached ${r.name.split(':')[0]} yet.`; if (!i.visited) return `You have not visited ${i.town} yet.`; return '';
 }
 export function transporterGo(shop) {   // the scene moves you; this checks the rules, passes the time and writes the log
   const why = transporterWhy(shop); if (why) return { ok: false, msg: why };
-  const i = String(shop).startsWith('prop:') ? (p => ({ ...p, town: 'your property' }))(transporterProps().find(x => x.id === shop)) : transporterSleeps().find(x => x.shop === shop) || transporterList().flatMap(r => r.inns).find(x => x.shop === shop); advance(TRN().minutes); logEvent(`Used the Transporter to reach ${i.name}`); S.stats.transports = (S.stats.transports || 0) + 1; autosave();
+  const i = String(shop).startsWith('prop:') ? (p => ({ ...p, town: 'your property' }))(transporterProps().find(x => x.id === shop)) : transporterSleeps().find(x => x.shop === shop) || transporterMarkets().find(x => x.shop === shop) || transporterList().flatMap(r => r.inns).find(x => x.shop === shop); advance(TRN().minutes); logEvent(`Used the Transporter to reach ${i.name}`); S.stats.transports = (S.stats.transports || 0) + 1; autosave();
   return { ok: true, inn: i, msg: shop.startsWith?.('prop:') ? `You step out at ${i.name}.` : `You step out at ${i.name} in ${i.town}.` };
 }
 export function destinations() {
