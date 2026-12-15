@@ -1439,7 +1439,7 @@ function renderBag() {
 }
 function bindBag(body) {
   body.onclick = e => {
-    const o = e.target.closest('[data-opens]'); if (o) { const itm = G.item(o.dataset.opens), op = itm?.opens; if (op === 'note') { closeSheet(); dialog(itm.note.lines.map((l, i) => [i ? '' : itm.note.title, l])); return; } if (op === 'questCompass') openQuestCompass(); else if (op?.startsWith('shop:')) openShop(op.slice(5)); return; }   // v0.25.3.5: the Wayfinder's Compass opens the Quest Compass
+    const o = e.target.closest('[data-opens]'); if (o) { const itm = G.item(o.dataset.opens), op = itm?.opens; if (op === 'note') { closeSheet(); dialog(itm.note.lines.map((l, i) => [i ? '' : itm.note.title, l])); return; } if (op === 'questCompass') openQuestCompass(); else if (op === 'transporter') { closeSheet(); openTransporter(); } else if (op?.startsWith('shop:')) openShop(op.slice(5)); return; }   // v0.25.3.5: the Wayfinder's Compass opens the Quest Compass
     const b = e.target.closest('[data-use]'); if (!b) return;
     eatItem(b.dataset.use);
   };
@@ -2319,7 +2319,7 @@ function dogsTab(forSale, atShop = false) {
 }
 // v0.39.3 the Transporter: one list, a kingdom at a time. Visited towns travel; towns you have not visited are greyed; kingdoms you have not reached are locked.
 export function openTransporter() {
-  if (!G.transporterOwned()) return toast('You do not have the Transporter yet. You receive it when you reach Kingdom 4.');
+  if (!G.transporterOwned()) return toast('You do not have the USB-C Traveler Thumb Drive yet. It arrives in your bag when you reach Kingdom 4.');
   const go = (body, fn) => body.onclick = e => {
     const g = e.target.closest('[data-tg]'); if (g) { const i = G.transporterList().flatMap(r => r.inns).find(x => x.shop === g.dataset.tg); if (i?.door) { const nav = compassNav(), pt = { x: i.door[0], y: i.door[1] + 1, label: i.name }; nav.waypoint = pt; nav.guide = { kind: 'waypoint', point: pt }; nav.show = true; refreshCompassGuide(); closeSheet(); toast(`The compass will guide you to ${i.name}.`, 'good'); } return; }
     const b = e.target.closest('[data-tp]'); if (!b || b.disabled) return; closeSheet(); UI.onTransport && UI.onTransport(b.dataset.tp);
@@ -2563,7 +2563,7 @@ function renderSettings() {
     <li class="row"><span class="grow"><b>Left-handed layout</b><small>Off by default. Flips the bottom controls: the stick moves to the right and the action, combat and weapon buttons move to the left.</small></span><label class="switch"><input type="checkbox" data-pref="leftHanded" ${p.leftHanded ? 'checked' : ''}> ${p.leftHanded ? 'On' : 'Off'}</label></li>
     </ul>
     <h3 class="section">Navigation 📍</h3><ul class="list">
-    <li class="row"><span class="grow"><b>Transporter button ✈️</b><small>On by default once you own the Transporter (you receive it when you reach Kingdom 4). Shows a button on screen that takes you to an inn in a town you have visited. Turn it off here if you would rather keep the screen clean; the World Map and the Menu still open it.</small></span><label class="switch"><input type="checkbox" data-pref="transportButton" ${p.transportButton !== false ? 'checked' : ''}> ${p.transportButton !== false ? 'On' : 'Off'}</label></li>
+    <li class="row"><span class="grow"><b>Transporter button ✈️</b><small>On by default once you own the USB-C Traveler Thumb Drive, which carries the Transporter (it arrives in your bag when you reach Kingdom 4, or right away if you are already past it). Shows a button on screen that takes you to an inn in a town you have visited. Turn it off here if you would rather keep the screen clean; the World Map and the Menu still open it.</small></span><label class="switch"><input type="checkbox" data-pref="transportButton" ${p.transportButton !== false ? 'checked' : ''}> ${p.transportButton !== false ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Locate pin button 📍</b><small>Off by default. Adds a pin button beside the action button. Tap it to be guided to your quest (tap again to stop). Hold it to open the Quest Compass. The 7 key does the same.</small></span><label class="switch"><input type="checkbox" data-pref="locateButton" ${p.locateButton ? 'checked' : ''}> ${p.locateButton ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Offer to locate new quests</b><small>On by default. When you take a quest, a yes or no asks if you want the compass to guide you there.</small></span><label class="switch"><input type="checkbox" data-pref="locatePrompt" ${p.locatePrompt ? 'checked' : ''}> ${p.locatePrompt ? 'On' : 'Off'}</label></li>
     <li class="row"><span class="grow"><b>Locate offer after talks</b><small>Off by default. After you talk to a quest giver or a hostage, a yes or no offers to locate where to go next.</small></span><label class="switch"><input type="checkbox" data-pref="locateDialog" ${p.locateDialog ? 'checked' : ''}> ${p.locateDialog ? 'On' : 'Off'}</label></li>

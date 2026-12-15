@@ -1634,7 +1634,7 @@ export class WorldScene extends Phaser.Scene {
       const [x0, y0, x1, y1] = pl.rect;
       if (tx >= x0 && tx <= x1 && ty >= y0 && ty <= y1 && G.discover(pl.id) && pl.id !== 'emberwell') toast(`Discovered: ${pl.name}`, 'gold big');
     }
-    if (G.transporterCheck()) { toast('You received the Transporter', 'gold big'); setTimeout(() => lumen('Look at that: a little brass disc that hums. It takes you to any inn you have visited, in any kingdom you have reached. Tap the plane button, or find it on your World Map.', 7000, true), 1800); refreshHud(); }   // v0.39.3
+    if (G.transporterCheck()) { toast('You received the USB-C Traveler Thumb Drive', 'gold big'); setTimeout(() => lumen('Look at that: a USB-C thumb drive, of all things, and it hums. It carries the Transporter: it takes you to any inn or bed you know, in any kingdom you have reached. Tap the plane button, or find it on your World Map.', 8000, true), 1800); refreshHud(); }   // v0.39.3
     for (const r of G.D.worldmap?.rumors || []) {   // v0.39.2.1: passing a rumored place sets a flag, Lumen speaks, and the compass can lead you to the quest that starts there
       if (S.flags[r.flag] || (r.needsFlag && !S.flags[r.needsFlag]) || (r.skipIfFlag && S.flags[r.skipIfFlag]) || Math.hypot(tx - r.x, ty - r.y) > r.r) continue;
       S.flags[r.flag] = true; G.logEvent('Heard a rumor: ' + r.title);

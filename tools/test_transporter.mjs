@@ -11,7 +11,7 @@ G.setData({ ...Object.fromEntries(['world', 'skills', 'items', 'crops', 'busines
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 G.setState(G.newState('T', 'H', { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] })); const S = G.S;
 assert.ok(!G.transporterOwned() && !G.transporterCheck(), 'not before Kingdom 4');
-assert.ok(G.transporterWhy('dunmore_inn').includes('do not have'));
+assert.ok(G.transporterWhy('dunmore_inn').includes('do not have')); assert.equal(G.item('inn_transporter').name, 'USB-C Traveler Thumb Drive'); assert.ok(G.item('inn_transporter').quest, 'a key item: not sold or dropped');
 S.discovered.push('kingsreach', 'saltby', 'yuhold'); assert.ok(G.transporterCheck() && G.transporterOwned() && !G.transporterCheck(), 'granted once');
 const L = G.transporterList(); assert.ok(L[0].reached && L.find(r => r.id === 'k1').reached && L.find(r => r.id === 'k4').reached && !L.find(r => r.id === 'k5').reached && !L.find(r => r.id === 'k7').reached);
 for (const r of L.filter(r => r.id !== 'frontier')) assert.ok(r.clue.length > 30 && !/—/.test(r.clue), r.id + ' has a clue for how to reach it');

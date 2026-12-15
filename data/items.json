@@ -3157,13 +3157,14 @@
   },
   {
    "id": "inn_transporter",
-   "name": "Transporter",
+   "name": "USB-C Traveler Thumb Drive",
    "value": 0,
-   "color": "#7ad0e8",
+   "color": "#9aa8bc",
    "quest": true,
-   "icon": "pile",
+   "icon": "drive",
    "cat": "quest",
-   "blurb": "A palm-sized brass disc that hums when you reach for it. Press its button and pick an inn, or any bed you have slept in or own: it takes you there. Only works in kingdoms you have reached. It cannot be sold or dropped. DRAFT."
+   "blurb": "A slim silver thumb drive with a USB-C plug and a faint glow. It carries the Transporter: press the plane button and pick an inn, or any bed you have slept in or own, and it takes you there. Only works in kingdoms you have reached. It cannot be sold or dropped. DRAFT.",
+   "opens": "transporter"
   }
  ],
  "fishing": {
