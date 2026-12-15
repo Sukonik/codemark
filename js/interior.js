@@ -124,6 +124,7 @@ function drawWeaponAt(scene, c, wid, cx, cy) {                                  
 function drawPlaque(c, key, cx, cy, S) {
   R(c, 'rgba(0,0,0,.25)', cx - 12, cy - 9, 25, 22); R(c, '#c8a04a', cx - 12, cy - 11, 24, 22); R(c, '#2a1c10', cx - 10, cy - 9, 20, 18); const [k, id] = key.split(':');
   if (k === 'f') { const n = G.npcInfo(id), col = n?.cloak || S.acc; R(c, col, cx - 8, cy - 7, 16, 14); O(c, n?.skin || '#e8c8a0', cx, cy - 2, 4.6, 4.6); c.fillStyle = col; c.beginPath(); c.arc(cx, cy + 9, 7, Math.PI, 0); c.fill(); c.fillStyle = '#fff'; c.font = 'bold 8px sans-serif'; c.textAlign = 'center'; c.fillText((n?.name || '?')[0], cx, cy - 0.4); }
+  else if (k === 'k') { O(c, '#e8c870', cx, cy, 5, 5); O(c, '#fff0b8', cx - 1.4, cy - 1.4, 1.8, 1.8); L(c, '#b88a2a', 1, [[cx - 5, cy + 6], [cx + 5, cy + 6]]); }
   else if (k === 'c') { O(c, '#e8c870', cx, cy, 6.4, 6.4); O(c, '#b88a2a', cx, cy, 4.2, 4.2); c.fillStyle = '#f6e090'; c.beginPath(); for (let i = 0; i < 5; i++) { const a = -1.57 + i * 1.2566; c.lineTo(cx + Math.cos(a) * 3.4, cy + Math.sin(a) * 3.4); c.lineTo(cx + Math.cos(a + 0.628) * 1.4, cy + Math.sin(a + 0.628) * 1.4); } c.fill(); }
   else { c.fillStyle = G.S.crest?.c1 || S.acc; c.beginPath(); c.moveTo(cx - 6, cy - 6); c.lineTo(cx + 6, cy - 6); c.lineTo(cx + 6, cy + 2); c.lineTo(cx, cy + 8); c.lineTo(cx - 6, cy + 2); c.fill(); R(c, G.S.crest?.c2 || S.trim, cx - 1.4, cy - 5, 2.8, 11); }
   c.textAlign = 'start';
@@ -171,6 +172,7 @@ export function homeDoor(sc, h, extra) {                                    // t
 export function useHomeFeature(sc, t) {
   const { home: h, f } = t, S = G.S;
   if (f.kind === 'door') return leaveHome(sc, h);
+  if (f.kind === 'culture') { const a = G.cultureDef(h), why = G.cultureWhy(h); if (!a) return; if (why) return dialog([[f.label, why]]); return dialog([[f.label, a.intro]], () => { const r = G.cultureDo(h); if (!r.ok) return toast(r.msg, ''); dialog([[f.label, a.result]], () => { toast(r.msg, 'gold big'); refreshHud(); }); }); }
   if (f.kind === 'bed') return choose(h.name, 'A made bed with clean sheets.', [{ id: 'sleep', label: 'Sleep until morning' }, { id: 'rest', label: 'Rest an hour' }, { id: 'x', label: 'Not now' }], id => { if (id === 'sleep') UI.handlers.onSleep(true); else if (id === 'rest') UI.handlers.onSleep(false); });
   if (f.kind === 'hearth') { const w = S.estates.warmed ||= {}; if (w[h.id] === S.time.day) return dialog([['Hearth', 'The fire is low and warm. You have already warmed up here today.']]); w[h.id] = S.time.day; S.hp = S.maxHp; toast('You warm up by the fire. Fully healed.', 'good big'); refreshHud(); return; }
   if (f.kind === 'loot') { const k = 'homeLoot_' + h.id; if (S.flags[k]) return dialog([['Drawer', 'Empty now, apart from a dried flower.']]); S.flags[k] = true; const g = 20 + (h.id.length * 7) % 41; S.gold += g; toast(`A few coins in the drawer: +${g} gold`, 'gold big'); refreshHud(); return; }
