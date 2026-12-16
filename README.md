@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.39.6 Honey and Pastures** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.39.6/) · [guide](#honey-and-pastures-v0396)) 2026-12-16. v0.39.6: Honey and Pastures.
+
 **v0.39.5 Wine Country** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.39.5/) · [guide](#wine-country-v0395)) 2026-12-16. v0.39.5: Wine Country.
 
 **v0.39.4.1 Eagle sea flight** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.39.4.1/) · [guide](#eagle-sea-flight-v03941)) 2026-12-16. v0.39.4.1: Eagle sea flight.
@@ -562,7 +564,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.39.5) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.39.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.39.6** Honey and Pastures | 2026-12-16 | Honey and Pastures: two apiaries, two ranches and pollination | [Play](https://sukonik.github.io/codemark/versions/v0.39.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.6/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.39.5** Wine Country | 2026-12-16 | Wine Country: four regional wineries and the farm to winery chain | [Play](https://sukonik.github.io/codemark/versions/v0.39.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.5/m/) | [source](https://github.com/Sukonik/codemark/commit/12cc8a6) |
 | **v0.39.4.1** Eagle sea flight | 2026-12-16 | Eagle sea flight: a simple glide over the boat | [Play](https://sukonik.github.io/codemark/versions/v0.39.4.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.4.1/m/) | [source](https://github.com/Sukonik/codemark/commit/82f0199) |
 | **v0.39.4** The Retirement Update | 2026-12-16 | The Retirement Update: retired owners, kinship and The Last Harvest | [Play](https://sukonik.github.io/codemark/versions/v0.39.4/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.4/m/) | [source](https://github.com/Sukonik/codemark/commit/cd8c2a9) |
@@ -1417,6 +1420,10 @@ All names, numbers and characters in this section are **DRAFT** until Nate revie
 ## Mobs 2 (v0.11.2)
 
 All of this is **DRAFT** until Nate reviews it. Every mob has a tier: Weak (slimes), Common, Strong and Boss-class. Four new Strong mobs live in the Gloomwild: the **Vine Lurker** (sits still, looks like a plant, ambushes and roots you; tug free with the action button), the **Rot Hound** (hunts in packs of three, circles, then dashes), the **Mire Archer** (keeps its distance and spits slow globs you can step out of) and the **Bog Troll** (heavy, stomps, heals if you leave it alone). Jungle hits can knock out your fighting or medic followers for a while. They never die: they get up at a camp, hut or town. Open **Menu > World > Bestiary** to see what you have met and beaten.
+
+## Honey and Pastures (v0.39.6)
+
+Honey and Pastures.
 
 ## Wine Country (v0.39.5)
 
@@ -2679,7 +2686,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.39.5). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.39.6). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|
