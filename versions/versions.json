@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.39.6",
+   "name": "Honey and Pastures",
+   "date": "2026-12-16",
+   "commit": "b7a2552",
+   "summary": "Two apiaries and two cattle ranches to buy, with honey, beeswax, milk, cheese and butter. Your bees pollinate nearby fruit estates for a fifth more fruit.",
+   "highlights": [
+    "Two apiaries from 5000 gold and two cattle ranches from 7200",
+    "Floral, hibiscus and tropical blossom honeys, beeswax, milk, cheese and butter",
+    "Bees add a fifth to the fruit of the estates they serve",
+    "Same retirement, hands and Last Harvest rules as every estate"
+   ],
+   "screenshots": [
+    "golden-blossom-apiary.jpg",
+    "green-valley-ranch.jpg",
+    "highland-cattle-manor.jpg",
+    "apiary-card.jpg",
+    "pollinated-farm.jpg",
+    "phone-apiary-card.jpg"
+   ]
+  },
+  {
    "version": "v0.39.5",
    "name": "Wine Country",
    "date": "2026-12-16",

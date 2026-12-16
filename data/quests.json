@@ -2980,7 +2980,7 @@
       ],
       [
        "Kaimana Reyes-Hale",
-       "Bring me six baskets of pineapple and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six {unit} of pineapple and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -2997,7 +2997,7 @@
      "again": [
       [
        "Kaimana Reyes-Hale",
-       "Six baskets of pineapple. The farmhouse shop sells them if the fields cannot spare any."
+       "Six {unit} of pineapple. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3037,7 +3037,7 @@
       ],
       [
        "Dalu Okpara-Wen",
-       "Bring me six baskets of passion fruit and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six {unit} of passion fruit and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3054,7 +3054,7 @@
      "again": [
       [
        "Dalu Okpara-Wen",
-       "Six baskets of passion fruit. The farmhouse shop sells them if the fields cannot spare any."
+       "Six {unit} of passion fruit. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3094,7 +3094,7 @@
       ],
       [
        "Lehua Quan",
-       "Bring me six baskets of hibiscus flowers and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six {unit} of hibiscus flowers and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3111,7 +3111,7 @@
      "again": [
       [
        "Lehua Quan",
-       "Six baskets of hibiscus flowers. The farmhouse shop sells them if the fields cannot spare any."
+       "Six {unit} of hibiscus flowers. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3151,7 +3151,7 @@
       ],
       [
        "Captain Raul Pemberton",
-       "Bring me six baskets of pineapple and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six {unit} of pineapple and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3168,7 +3168,7 @@
      "again": [
       [
        "Captain Raul Pemberton",
-       "Six baskets of pineapple. The farmhouse shop sells them if the fields cannot spare any."
+       "Six {unit} of pineapple. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3208,7 +3208,7 @@
       ],
       [
        "Bao Tideman",
-       "Bring me six baskets of mandarins and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six {unit} of mandarins and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3225,7 +3225,7 @@
      "again": [
       [
        "Bao Tideman",
-       "Six baskets of mandarins. The farmhouse shop sells them if the fields cannot spare any."
+       "Six {unit} of mandarins. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3265,7 +3265,7 @@
       ],
       [
        "Dame Hibiki Alvarado",
-       "Bring me six baskets of passion fruit and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six {unit} of passion fruit and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3282,7 +3282,121 @@
      "again": [
       [
        "Dame Hibiki Alvarado",
-       "Six baskets of passion fruit. The farmhouse shop sells them if the fields cannot spare any."
+       "Six {unit} of passion fruit. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_tropical_honey",
+   "title": "The Last Harvest: Tropical Honey Farm",
+   "giver": "mo_tropical_honey",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_tropical_honey"
+    }
+   ],
+   "hint": "Uncle Maka Dellacroix would like one last harvest before retiring from Tropical Honey Farm. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Uncle Maka Dellacroix",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_tropical_honey": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Uncle Maka Dellacroix out about one last harvest.",
+     "dialog": [
+      [
+       "Uncle Maka Dellacroix",
+       "Every year I bring in the tropical hives and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Uncle Maka Dellacroix",
+       "Bring me six jars of hibiscus honey and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Uncle Maka Dellacroix six hibiscus honey for the last harvest.",
+     "wait": {
+      "flag": "lhDone_tropical_honey"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_tropical_honey"
+      }
+     ],
+     "again": [
+      [
+       "Uncle Maka Dellacroix",
+       "Six jars of hibiscus honey. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_highland_cattle",
+   "title": "The Last Harvest: Highland Cattle Manor",
+   "giver": "mo_highland_cattle",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_highland_cattle"
+    }
+   ],
+   "hint": "Old Hamish Strand would like one last harvest before retiring from Highland Cattle Manor. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Old Hamish Strand",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_highland_cattle": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Old Hamish Strand out about one last harvest.",
+     "dialog": [
+      [
+       "Old Hamish Strand",
+       "Every year I bring in the highland pastures and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Old Hamish Strand",
+       "Bring me six pails of premium highland milk and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Old Hamish Strand six premium highland milk for the last harvest.",
+     "wait": {
+      "flag": "lhDone_highland_cattle"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_highland_cattle"
+      }
+     ],
+     "again": [
+      [
+       "Old Hamish Strand",
+       "Six pails of premium highland milk. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3322,7 +3436,7 @@
       ],
       [
        "Master Liang Tao",
-       "Bring me six baskets of green tea and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six {unit} of green tea and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3339,7 +3453,7 @@
      "again": [
       [
        "Master Liang Tao",
-       "Six baskets of green tea. The farmhouse shop sells them if the fields cannot spare any."
+       "Six {unit} of green tea. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3379,7 +3493,7 @@
       ],
       [
        "Madame Ilse Quan",
-       "Bring me six baskets of asian pears and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six {unit} of asian pears and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3396,7 +3510,7 @@
      "again": [
       [
        "Madame Ilse Quan",
-       "Six baskets of asian pears. The farmhouse shop sells them if the fields cannot spare any."
+       "Six {unit} of asian pears. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3436,7 +3550,7 @@
       ],
       [
        "Elder Takumi Reyes",
-       "Bring me six baskets of rice and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six {unit} of rice and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3453,7 +3567,64 @@
      "again": [
       [
        "Elder Takumi Reyes",
-       "Six baskets of rice. The farmhouse shop sells them if the fields cannot spare any."
+       "Six {unit} of rice. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_green_valley_ranch",
+   "title": "The Last Harvest: Green Valley Cattle Ranch",
+   "giver": "mo_green_valley_ranch",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_green_valley_ranch"
+    }
+   ],
+   "hint": "Rancher Gudrun Alder would like one last harvest before retiring from Green Valley Cattle Ranch. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Rancher Gudrun Alder",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_green_valley_ranch": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Rancher Gudrun Alder out about one last harvest.",
+     "dialog": [
+      [
+       "Rancher Gudrun Alder",
+       "Every year I bring in the green pastures and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Rancher Gudrun Alder",
+       "Bring me six pails of milk and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Rancher Gudrun Alder six milk for the last harvest.",
+     "wait": {
+      "flag": "lhDone_green_valley_ranch"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_green_valley_ranch"
+      }
+     ],
+     "again": [
+      [
+       "Rancher Gudrun Alder",
+       "Six pails of milk. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3493,7 +3664,7 @@
       ],
       [
        "Dowager Suyin Hale",
-       "Bring me six baskets of rice and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six {unit} of rice and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3510,7 +3681,7 @@
      "again": [
       [
        "Dowager Suyin Hale",
-       "Six baskets of rice. The farmhouse shop sells them if the fields cannot spare any."
+       "Six {unit} of rice. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3550,7 +3721,7 @@
       ],
       [
        "Old Teo Abara",
-       "Bring me six baskets of soybeans and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six {unit} of soybeans and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3567,7 +3738,7 @@
      "again": [
       [
        "Old Teo Abara",
-       "Six baskets of soybeans. The farmhouse shop sells them if the fields cannot spare any."
+       "Six {unit} of soybeans. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3607,7 +3778,7 @@
       ],
       [
        "Madame Calla Brightwater",
-       "Bring me six baskets of asian pears and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+       "Bring me six {unit} of asian pears and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
       ]
      ]
     },
@@ -3624,7 +3795,64 @@
      "again": [
       [
        "Madame Calla Brightwater",
-       "Six baskets of asian pears. The farmhouse shop sells them if the fields cannot spare any."
+       "Six {unit} of asian pears. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_golden_blossom_apiary",
+   "title": "The Last Harvest: Golden Blossom Apiary",
+   "giver": "mo_golden_blossom_apiary",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_golden_blossom_apiary"
+    }
+   ],
+   "hint": "Auntie Fenmei Rook would like one last harvest before retiring from Golden Blossom Apiary. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Auntie Fenmei Rook",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_golden_blossom_apiary": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Auntie Fenmei Rook out about one last harvest.",
+     "dialog": [
+      [
+       "Auntie Fenmei Rook",
+       "Every year I bring in the blossom hives and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Auntie Fenmei Rook",
+       "Bring me six jars of floral honey and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Auntie Fenmei Rook six floral honey for the last harvest.",
+     "wait": {
+      "flag": "lhDone_golden_blossom_apiary"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_golden_blossom_apiary"
+      }
+     ],
+     "again": [
+      [
+       "Auntie Fenmei Rook",
+       "Six jars of floral honey. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }

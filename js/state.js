@@ -2012,6 +2012,8 @@ export function rescuedGreet(npcId) {
   autosave(); return { lines, gift: lines.length > 1 };
 }
 export function produceVentures() {}   // v0.13.3: businesses now work once a day, at dawn (see ventureProduce), not every hour
+const isFruit = id => !!item(id)?.fruit;
+export const pollinatedBy = id => ownedVentures().find(a => a.pollinates?.includes(id)) || null;   // v0.39.6
 function ventureProduce() {   // each owned business turns what is on its shelves into goods, up to its batches a day
   for (const v of ownedVentures()) {
     const b = S.ventures[v.id], [out] = Object.keys(v.makes), per = v.makes[out];
@@ -2020,6 +2022,10 @@ function ventureProduce() {   // each owned business turns what is on its shelve
     for (let i = 0, max = Math.floor(v.manager.batchesPerDay * ventureSpeed(v)); i < max && can(); i++) {
       for (const [k, n] of Object.entries(v.needs)) { b.stock[k] -= n; b.used = (b.used || 0) + n * item(k).value; }   // v0.20.1: what was actually used up
       b.out += per; made++; addXp(v.skill, v.xp);
+    }
+    if (made && isFruit(out)) {   // v0.39.6: an apiary of yours that pollinates this estate adds a fifth to the fruit it grows
+      const bees = ownedVentures().find(a => a.pollinates?.includes(v.id));
+      if (bees) { const add = made * per * 0.2 + (b.pf || 0), n = Math.min(Math.floor(add), Math.max(0, v.capacity - b.out)); b.out += n; b.pf = add - Math.floor(add); }
     }
     b.progress = 0; if (made) emit('ventures');
   }
