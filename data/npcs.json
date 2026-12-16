@@ -12316,7 +12316,63 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "retireSpot": [
+    353,
+    189
+   ],
+   "visitSpot": [
+    356,
+    188
+   ],
+   "retiredAct": "sips tea on the bench",
+   "tea": [
+    "Kaimana pours two cups. 'Sit. The farm runs fine without us for an hour.'",
+    "You talk about the pineapple rows, the weather and nothing important. The tea goes cold and neither of you minds."
+   ],
+   "tips": [
+    "A good pineapple year starts in the soil, not the calendar. Ask the hands which row is sulking.",
+    "Pay the hands on time and on good days, a little early. Nothing grows faster than loyalty.",
+    "Do not sell the whole crop on the first day of a rumor. Sell the second day, when everyone has calmed down."
+   ],
+   "family": [
+    "Kaimana sets the cup down. 'I never had many visitors, before you.'",
+    "'This farm kept me company for forty years. Now you do. If you will have an old farmer for family, I would be glad.'",
+    "They squeeze your hand. 'Come by whenever. The bench is yours too.'"
+   ],
+   "gifts": {
+    "3": "Kaimana presses a basket of pineapple into your hands. 'From the best row. Do not tell the hands.'",
+    "7": "Kaimana slips you a small purse. 'A retirement gift is supposed to go the other way, but I insist.'",
+    "12": "Kaimana says quietly, 'The hands tell me the pineapple rows look better than they have in years. Your estate earns a little extra, now: that is my blessing.'"
+   },
+   "quest": "last_harvest_golden_pineapple",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "lhDone_golden_pineapple"
+     ],
+     "atQuest": [
+      "last_harvest_golden_pineapple",
+      1
+     ],
+     "has": {
+      "pineapple": 6
+     },
+     "take": {
+      "pineapple": 6
+     },
+     "set": [
+      "lhDone_golden_pineapple"
+     ],
+     "toast": "The last harvest",
+     "log": "Helped Kaimana Reyes-Hale bring in a last harvest",
+     "lines": [
+      "Six baskets of pineapple, and still warm from the sun. Kaimana turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "'I knew I could not leave the place on a poor note. If you buy Golden Pineapple Estate, I will take ten percent off the price. It is the least I can do.'"
+     ]
+    }
+   ]
   },
   {
    "id": "mh_golden_pineapple_1",
@@ -12479,7 +12535,63 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "retireSpot": [
+    413,
+    189
+   ],
+   "visitSpot": [
+    416,
+    188
+   ],
+   "retiredAct": "sips tea on the bench",
+   "tea": [
+    "Dalu pours two cups. 'Sit. The farm runs fine without us for an hour.'",
+    "You talk about the passion vines, the weather and nothing important. The tea goes cold and neither of you minds."
+   ],
+   "tips": [
+    "A good passion fruit year starts in the soil, not the calendar. Ask the hands which row is sulking.",
+    "Pay the hands on time and on good days, a little early. Nothing grows faster than loyalty.",
+    "Do not sell the whole crop on the first day of a rumor. Sell the second day, when everyone has calmed down."
+   ],
+   "family": [
+    "Dalu sets the cup down. 'I never had many visitors, before you.'",
+    "'This farm kept me company for forty years. Now you do. If you will have an old farmer for family, I would be glad.'",
+    "They squeeze your hand. 'Come by whenever. The bench is yours too.'"
+   ],
+   "gifts": {
+    "3": "Dalu presses a basket of passion fruit into your hands. 'From the best row. Do not tell the hands.'",
+    "7": "Dalu slips you a small purse. 'A retirement gift is supposed to go the other way, but I insist.'",
+    "12": "Dalu says quietly, 'The hands tell me the passion vines look better than they have in years. Your estate earns a little extra, now: that is my blessing.'"
+   },
+   "quest": "last_harvest_passion_valley",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "lhDone_passion_valley"
+     ],
+     "atQuest": [
+      "last_harvest_passion_valley",
+      1
+     ],
+     "has": {
+      "passion_fruit": 6
+     },
+     "take": {
+      "passion_fruit": 6
+     },
+     "set": [
+      "lhDone_passion_valley"
+     ],
+     "toast": "The last harvest",
+     "log": "Helped Dalu Okpara-Wen bring in a last harvest",
+     "lines": [
+      "Six baskets of passion fruit, and still warm from the sun. Dalu turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "'I knew I could not leave the place on a poor note. If you buy Passion Valley Manor, I will take ten percent off the price. It is the least I can do.'"
+     ]
+    }
+   ]
   },
   {
    "id": "mh_passion_valley_1",
@@ -12594,7 +12706,63 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "retireSpot": [
+    351,
+    217
+   ],
+   "visitSpot": [
+    354,
+    216
+   ],
+   "retiredAct": "sips tea on the bench",
+   "tea": [
+    "Lehua pours two cups. 'Sit. The farm runs fine without us for an hour.'",
+    "You talk about the hibiscus hedges, the weather and nothing important. The tea goes cold and neither of you minds."
+   ],
+   "tips": [
+    "A good hibiscus flowers year starts in the soil, not the calendar. Ask the hands which row is sulking.",
+    "Pay the hands on time and on good days, a little early. Nothing grows faster than loyalty.",
+    "Do not sell the whole crop on the first day of a rumor. Sell the second day, when everyone has calmed down."
+   ],
+   "family": [
+    "Lehua sets the cup down. 'I never had many visitors, before you.'",
+    "'This farm kept me company for forty years. Now you do. If you will have an old farmer for family, I would be glad.'",
+    "They squeeze your hand. 'Come by whenever. The bench is yours too.'"
+   ],
+   "gifts": {
+    "3": "Lehua presses a basket of hibiscus flowers into your hands. 'From the best row. Do not tell the hands.'",
+    "7": "Lehua slips you a small purse. 'A retirement gift is supposed to go the other way, but I insist.'",
+    "12": "Lehua says quietly, 'The hands tell me the hibiscus hedges look better than they have in years. Your estate earns a little extra, now: that is my blessing.'"
+   },
+   "quest": "last_harvest_crimson_hibiscus",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "lhDone_crimson_hibiscus"
+     ],
+     "atQuest": [
+      "last_harvest_crimson_hibiscus",
+      1
+     ],
+     "has": {
+      "hibiscus": 6
+     },
+     "take": {
+      "hibiscus": 6
+     },
+     "set": [
+      "lhDone_crimson_hibiscus"
+     ],
+     "toast": "The last harvest",
+     "log": "Helped Lehua Quan bring in a last harvest",
+     "lines": [
+      "Six baskets of hibiscus flowers, and still warm from the sun. Lehua turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "'I knew I could not leave the place on a poor note. If you buy Crimson Hibiscus Manor, I will take ten percent off the price. It is the least I can do.'"
+     ]
+    }
+   ]
   },
   {
    "id": "mh_crimson_hibiscus_1",
@@ -12685,7 +12853,63 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "retireSpot": [
+    351,
+    249
+   ],
+   "visitSpot": [
+    354,
+    248
+   ],
+   "retiredAct": "sips tea on the bench",
+   "tea": [
+    "Bao pours two cups. 'Sit. The farm runs fine without us for an hour.'",
+    "You talk about the mandarin terraces, the weather and nothing important. The tea goes cold and neither of you minds."
+   ],
+   "tips": [
+    "A good mandarins year starts in the soil, not the calendar. Ask the hands which row is sulking.",
+    "Pay the hands on time and on good days, a little early. Nothing grows faster than loyalty.",
+    "Do not sell the whole crop on the first day of a rumor. Sell the second day, when everyone has calmed down."
+   ],
+   "family": [
+    "Bao sets the cup down. 'I never had many visitors, before you.'",
+    "'This farm kept me company for forty years. Now you do. If you will have an old farmer for family, I would be glad.'",
+    "They squeeze your hand. 'Come by whenever. The bench is yours too.'"
+   ],
+   "gifts": {
+    "3": "Bao presses a basket of mandarins into your hands. 'From the best row. Do not tell the hands.'",
+    "7": "Bao slips you a small purse. 'A retirement gift is supposed to go the other way, but I insist.'",
+    "12": "Bao says quietly, 'The hands tell me the mandarin terraces look better than they have in years. Your estate earns a little extra, now: that is my blessing.'"
+   },
+   "quest": "last_harvest_mandarin_coast",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "lhDone_mandarin_coast"
+     ],
+     "atQuest": [
+      "last_harvest_mandarin_coast",
+      1
+     ],
+     "has": {
+      "mandarin": 6
+     },
+     "take": {
+      "mandarin": 6
+     },
+     "set": [
+      "lhDone_mandarin_coast"
+     ],
+     "toast": "The last harvest",
+     "log": "Helped Bao Tideman bring in a last harvest",
+     "lines": [
+      "Six baskets of mandarins, and still warm from the sun. Bao turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "'I knew I could not leave the place on a poor note. If you buy Mandarin Coast Estate, I will take ten percent off the price. It is the least I can do.'"
+     ]
+    }
+   ]
   },
   {
    "id": "mh_mandarin_coast_1",
@@ -12824,7 +13048,63 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "retireSpot": [
+    357,
+    337
+   ],
+   "visitSpot": [
+    360,
+    336
+   ],
+   "retiredAct": "sips tea on the bench",
+   "tea": [
+    "Liang pours two cups. 'Sit. The farm runs fine without us for an hour.'",
+    "You talk about the tea terraces, the weather and nothing important. The tea goes cold and neither of you minds."
+   ],
+   "tips": [
+    "A good green tea year starts in the soil, not the calendar. Ask the hands which row is sulking.",
+    "Pay the hands on time and on good days, a little early. Nothing grows faster than loyalty.",
+    "Do not sell the whole crop on the first day of a rumor. Sell the second day, when everyone has calmed down."
+   ],
+   "family": [
+    "Liang sets the cup down. 'I never had many visitors, before you.'",
+    "'This farm kept me company for forty years. Now you do. If you will have an old farmer for family, I would be glad.'",
+    "They squeeze your hand. 'Come by whenever. The bench is yours too.'"
+   ],
+   "gifts": {
+    "3": "Liang presses a basket of green tea into your hands. 'From the best row. Do not tell the hands.'",
+    "7": "Liang slips you a small purse. 'A retirement gift is supposed to go the other way, but I insist.'",
+    "12": "Liang says quietly, 'The hands tell me the tea terraces look better than they have in years. Your estate earns a little extra, now: that is my blessing.'"
+   },
+   "quest": "last_harvest_jadeleaf",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "lhDone_jadeleaf"
+     ],
+     "atQuest": [
+      "last_harvest_jadeleaf",
+      1
+     ],
+     "has": {
+      "green_tea": 6
+     },
+     "take": {
+      "green_tea": 6
+     },
+     "set": [
+      "lhDone_jadeleaf"
+     ],
+     "toast": "The last harvest",
+     "log": "Helped Master Liang Tao bring in a last harvest",
+     "lines": [
+      "Six baskets of green tea, and still warm from the sun. Liang turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "'I knew I could not leave the place on a poor note. If you buy Jadeleaf Manor, I will take ten percent off the price. It is the least I can do.'"
+     ]
+    }
+   ]
   },
   {
    "id": "mh_jadeleaf_1",
@@ -12963,7 +13243,63 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "retireSpot": [
+    357,
+    395
+   ],
+   "visitSpot": [
+    360,
+    394
+   ],
+   "retiredAct": "sips tea on the bench",
+   "tea": [
+    "Ilse pours two cups. 'Sit. The farm runs fine without us for an hour.'",
+    "You talk about the blossom orchards, the weather and nothing important. The tea goes cold and neither of you minds."
+   ],
+   "tips": [
+    "A good asian pears year starts in the soil, not the calendar. Ask the hands which row is sulking.",
+    "Pay the hands on time and on good days, a little early. Nothing grows faster than loyalty.",
+    "Do not sell the whole crop on the first day of a rumor. Sell the second day, when everyone has calmed down."
+   ],
+   "family": [
+    "Ilse sets the cup down. 'I never had many visitors, before you.'",
+    "'This farm kept me company for forty years. Now you do. If you will have an old farmer for family, I would be glad.'",
+    "They squeeze your hand. 'Come by whenever. The bench is yours too.'"
+   ],
+   "gifts": {
+    "3": "Ilse presses a basket of asian pears into your hands. 'From the best row. Do not tell the hands.'",
+    "7": "Ilse slips you a small purse. 'A retirement gift is supposed to go the other way, but I insist.'",
+    "12": "Ilse says quietly, 'The hands tell me the blossom orchards look better than they have in years. Your estate earns a little extra, now: that is my blessing.'"
+   },
+   "quest": "last_harvest_silver_blossom",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "lhDone_silver_blossom"
+     ],
+     "atQuest": [
+      "last_harvest_silver_blossom",
+      1
+     ],
+     "has": {
+      "asian_pear": 6
+     },
+     "take": {
+      "asian_pear": 6
+     },
+     "set": [
+      "lhDone_silver_blossom"
+     ],
+     "toast": "The last harvest",
+     "log": "Helped Madame Ilse Quan bring in a last harvest",
+     "lines": [
+      "Six baskets of asian pears, and still warm from the sun. Ilse turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "'I knew I could not leave the place on a poor note. If you buy Silver Blossom Manor, I will take ten percent off the price. It is the least I can do.'"
+     ]
+    }
+   ]
   },
   {
    "id": "mh_silver_blossom_1",
@@ -13102,7 +13438,63 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "retireSpot": [
+    595,
+    337
+   ],
+   "visitSpot": [
+    598,
+    336
+   ],
+   "retiredAct": "sips tea on the bench",
+   "tea": [
+    "Suyin pours two cups. 'Sit. The farm runs fine without us for an hour.'",
+    "You talk about the rice paddies, the weather and nothing important. The tea goes cold and neither of you minds."
+   ],
+   "tips": [
+    "A good rice year starts in the soil, not the calendar. Ask the hands which row is sulking.",
+    "Pay the hands on time and on good days, a little early. Nothing grows faster than loyalty.",
+    "Do not sell the whole crop on the first day of a rumor. Sell the second day, when everyone has calmed down."
+   ],
+   "family": [
+    "Suyin sets the cup down. 'I never had many visitors, before you.'",
+    "'This farm kept me company for forty years. Now you do. If you will have an old farmer for family, I would be glad.'",
+    "They squeeze your hand. 'Come by whenever. The bench is yours too.'"
+   ],
+   "gifts": {
+    "3": "Suyin presses a basket of rice into your hands. 'From the best row. Do not tell the hands.'",
+    "7": "Suyin slips you a small purse. 'A retirement gift is supposed to go the other way, but I insist.'",
+    "12": "Suyin says quietly, 'The hands tell me the rice paddies look better than they have in years. Your estate earns a little extra, now: that is my blessing.'"
+   },
+   "quest": "last_harvest_golden_harvest",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "lhDone_golden_harvest"
+     ],
+     "atQuest": [
+      "last_harvest_golden_harvest",
+      1
+     ],
+     "has": {
+      "rice": 6
+     },
+     "take": {
+      "rice": 6
+     },
+     "set": [
+      "lhDone_golden_harvest"
+     ],
+     "toast": "The last harvest",
+     "log": "Helped Dowager Suyin Hale bring in a last harvest",
+     "lines": [
+      "Six baskets of rice, and still warm from the sun. Suyin turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "'I knew I could not leave the place on a poor note. If you buy Golden Harvest Manor, I will take ten percent off the price. It is the least I can do.'"
+     ]
+    }
+   ]
   },
   {
    "id": "mh_golden_harvest_1",
@@ -13265,7 +13657,63 @@
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "retireSpot": [
+    595,
+    395
+   ],
+   "visitSpot": [
+    598,
+    394
+   ],
+   "retiredAct": "sips tea on the bench",
+   "tea": [
+    "Teo pours two cups. 'Sit. The farm runs fine without us for an hour.'",
+    "You talk about the bean fields, the weather and nothing important. The tea goes cold and neither of you minds."
+   ],
+   "tips": [
+    "A good soybeans year starts in the soil, not the calendar. Ask the hands which row is sulking.",
+    "Pay the hands on time and on good days, a little early. Nothing grows faster than loyalty.",
+    "Do not sell the whole crop on the first day of a rumor. Sell the second day, when everyone has calmed down."
+   ],
+   "family": [
+    "Teo sets the cup down. 'I never had many visitors, before you.'",
+    "'This farm kept me company for forty years. Now you do. If you will have an old farmer for family, I would be glad.'",
+    "They squeeze your hand. 'Come by whenever. The bench is yours too.'"
+   ],
+   "gifts": {
+    "3": "Teo presses a basket of soybeans into your hands. 'From the best row. Do not tell the hands.'",
+    "7": "Teo slips you a small purse. 'A retirement gift is supposed to go the other way, but I insist.'",
+    "12": "Teo says quietly, 'The hands tell me the bean fields look better than they have in years. Your estate earns a little extra, now: that is my blessing.'"
+   },
+   "quest": "last_harvest_emerald_fields",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "lhDone_emerald_fields"
+     ],
+     "atQuest": [
+      "last_harvest_emerald_fields",
+      1
+     ],
+     "has": {
+      "soybeans": 6
+     },
+     "take": {
+      "soybeans": 6
+     },
+     "set": [
+      "lhDone_emerald_fields"
+     ],
+     "toast": "The last harvest",
+     "log": "Helped Old Teo Abara bring in a last harvest",
+     "lines": [
+      "Six baskets of soybeans, and still warm from the sun. Teo turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "'I knew I could not leave the place on a poor note. If you buy Emerald Fields Manor, I will take ten percent off the price. It is the least I can do.'"
+     ]
+    }
+   ]
   },
   {
    "id": "mh_emerald_fields_1",

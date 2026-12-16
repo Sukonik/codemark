@@ -72,6 +72,7 @@ function defaults() {
     quests: {},
     stats: { sold: {}, kills: {}, weaponKills: {}, earned: 0, played: 0 },
     slept: {},
+    manors: {},   // v0.39.4: per estate, the retired owner's tea days (S.manors[estate] = { tea: lastDay, teas: n, gifts: [3, 7] })
     favorite: null,   // v0.39.3.3: the one favorite spot of the 8 Digit Calculator Resin Watch: { x, y, label }   // v0.39.3.1: shop id -> the day you last slept there (the Transporter can take you back to any bed you have used)
     profile: { originCity: '', path: null, pathAt: null, askAfter: D.alignment?.askAfterSeconds ?? 300 },
     flags: {},
@@ -432,6 +433,26 @@ export function transporterList() {
   const px = S.pos.x / 32, py = S.pos.y / 32, way = (x, y) => { const dx = x - px, dy = y - py, d = Math.round(Math.hypot(dx, dy)); return { dist: d, dir: (dy < -Math.abs(dx) * .5 ? 'north' : dy > Math.abs(dx) * .5 ? 'south' : '') + (dx > Math.abs(dy) * .5 ? 'east' : dx < -Math.abs(dy) * .5 ? 'west' : '') || 'right here' }; };
   return TRN().regions.filter(r => !r.hideUntilReached || regionReached(r)).map(r => ({ id: r.id, name: r.name, clue: r.clue || '', reached: regionReached(r), inns: r.inns.map(i => { const b = D.world.buildings.find(x => x.id === i.shop), visited = S.discovered.includes(i.place) || i.place === 'emberwell'; return { ...i, name: b?.name || i.town, door: b?.door, visited, ...(!visited && b ? way(b.door[0], b.door[1]) : {}) }; }) }));   // v0.39.3: places you have not been show how far and which way
 }
+// ---------- v0.39.4 the Retirement Update: kinship with the owners who retired ----------
+const retiredOwner = id => (D.npcs.npcs.find(n => n.id === id) || {}).manor;
+export function manorTea(id) {   // tea with a retired owner: once a day, small affection, a kinship skill bump, and gifts at 3, 7 and 12 teas
+  const n = npcInfo(id), est = n?.manor; if (!est || !S.ventures[est]) return { ok: false, msg: 'They are not retired yet.' };
+  const rec = (S.manors[est] ||= { tea: 0, teas: 0, gifts: [] }); if (rec.tea === S.time.day) return { ok: false, msg: 'tea-done' };
+  const m = S.markbook.met[id]; if (m) { fresh(m, id); bump(m, 6); } rec.tea = S.time.day; rec.teas++; addXp('kinship', 8);
+  const out = { ok: true, teas: rec.teas, gift: null }, v = ventureDef(est);
+  for (const [at, kind] of [[3, 'crop'], [7, 'gold'], [12, 'blessing']]) if (rec.teas >= at && !rec.gifts.includes(at)) {
+    rec.gifts.push(at); out.gift = { at, line: n.gifts?.[String(at)] };
+    if (kind === 'crop') give(Object.keys(v.makes)[0], 5); else if (kind === 'gold') { S.gold += 150; emit('gold'); } else S.flags['elder_' + est] = true;
+    logEvent(`${n.name} gave you a retirement gift`); break;
+  }
+  emit('markbook'); autosave(); return out;
+}
+export const manorKinEligible = id => { const m = S.markbook.met[id], n = npcInfo(id); return !!(n?.manor && S.ventures[n.manor] && m && m.affection >= 40 && !m.bond?.kinship); };
+export function manorKin(id) { const m = rel(id); if (!m || !manorKinEligible(id)) return false; m.bond.kinship = true; m.bond.kinshipDay = S.time.day; logEvent(`${npcInfo(id).name} became family`); emit('markbook'); autosave(); return true; }
+export function manorReport(est) {
+  const b = S.ventures[est]; if (!b) return null; const l = b.ledger; return l ? { day: l.day, made: l.made, revenue: l.revenue, keep: l.keep, manager: !!b.manager } : { none: true, manager: !!b.manager };
+}
+export const manorVisitDay = () => S.time.day % 4 === 0 && S.time.min >= 9 * 60 && S.time.min < 17 * 60;
 // ---------- v0.39.3.3 two rare wild drops widen the Transporter: the Digital Bio-Based Watch (market buildings) and the 8 Digit Calculator Resin Watch (one favorite spot) ----------
 const WCH = () => D.transporter?.watches || {};
 export const hasMarketWatch = () => !!S?.inv?.[WCH().market?.item];
@@ -1612,19 +1633,21 @@ export const ownedVentures = () => ventureDefs().filter(v => S.ventures[v.id]);
 export const venturesAt = shopId => ventureDefs().filter(v => v.deed.shop === shopId);
 const ventureSpeed = v => S.ventures[v.id].upgrades.includes('oven') ? 2 : 1;
 export const commerceBonus = () => 1 + 0.03 * (skillLevel('commerce') - 1);
+// v0.39.4: The Last Harvest takes ten percent off an estate; the retired owner's blessing (twelve teas) adds five percent to its sales
+export const ventureCost = v => Math.round(v.deed.cost * (S?.flags?.['lastHarvest_' + v.id] ? 0.9 : 1));
 export function ventureWhy(v) {
   if (S.ventures[v.id]) return 'Owned';
   if (v.deed.requires && !S.ventures[v.deed.requires]) return `Needs the ${ventureDef(v.deed.requires).name} first`;
   if (v.deed.plot && !S.land.plots[v.deed.plot]) return `Needs ${plotDef(v.deed.plot)?.name || 'the property'} first`;
-  if (S.gold < v.deed.cost) return `Needs ${v.deed.cost} gold`;
+  if (S.gold < ventureCost(v)) return `Needs ${ventureCost(v)} gold`;
   return '';
 }
 export function buyVenture(id) {
   const v = ventureDef(id); if (!v) return { ok: false, msg: 'Unknown business.' };
   const why = ventureWhy(v); if (why) return { ok: false, msg: why + '.' };
-  S.gold -= v.deed.cost; emit('gold');
+  S.gold -= ventureCost(v); emit('gold');
   S.ventures[id] = { stock: {}, out: 0, progress: 0, upgrades: [], manager: false, staff: 0, ledger: null, used: 0 };
-  logEvent(`Bought ${v.name} for ${v.deed.cost} gold`); emit('ventures'); autosave();
+  logEvent(`Bought ${v.name} for ${ventureCost(v)} gold`); emit('ventures'); autosave();
   return { ok: true, msg: `${v.name} is yours.` };
 }
 export function ventureStock(id) {       // put every input you carry into the business
@@ -2005,7 +2028,7 @@ function ventureDawn() {   // a manager sells the stock at the market price (Com
   for (const v of ownedVentures()) {
     const b = S.ventures[v.id], stew = stewardOf(v.id); if (!b.manager && !stew) continue;
     const [out] = Object.keys(v.makes), made = b.out, staff = Math.min(b.staff + handsAt(v.id) + (v.fieldHands || 0), v.staff.max), hw = (v.fieldHands || 0) * (v.handWage ?? 6), cutPct = b.manager ? v.manager.cutPct : D.staff.stewardCutPct;
-    const revenue = Math.round(made * item(out).value * (1 + v.staff.bonusPct / 100 * staff) * commerceBonus());
+    const revenue = Math.round(made * item(out).value * (1 + v.staff.bonusPct / 100 * staff) * commerceBonus() * (S.flags['elder_' + v.id] ? 1.05 : 1));
     b.out = 0; if (made) S.stats.sold[out] = (S.stats.sold[out] || 0) + made;
     const used = b.used || 0; b.used = 0;
     const batches = v.manager.batchesPerDay * ventureSpeed(v); let restock = 0, budget = S.gold + revenue;

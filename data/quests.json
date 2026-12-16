@@ -2945,6 +2945,462 @@
      "unlitRoadDone": true
     }
    }
+  },
+  {
+   "id": "last_harvest_golden_pineapple",
+   "title": "The Last Harvest: Golden Pineapple Estate",
+   "giver": "mo_golden_pineapple",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_golden_pineapple"
+    }
+   ],
+   "hint": "Kaimana Reyes-Hale would like one last harvest before retiring from Golden Pineapple Estate. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Kaimana Reyes-Hale",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_golden_pineapple": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Kaimana Reyes-Hale out about one last harvest.",
+     "dialog": [
+      [
+       "Kaimana Reyes-Hale",
+       "Every year I bring in the pineapple rows and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Kaimana Reyes-Hale",
+       "Bring me six baskets of pineapple and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Kaimana Reyes-Hale six pineapple for the last harvest.",
+     "wait": {
+      "flag": "lhDone_golden_pineapple"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_golden_pineapple"
+      }
+     ],
+     "again": [
+      [
+       "Kaimana Reyes-Hale",
+       "Six baskets of pineapple. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_passion_valley",
+   "title": "The Last Harvest: Passion Valley Manor",
+   "giver": "mo_passion_valley",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_passion_valley"
+    }
+   ],
+   "hint": "Dalu Okpara-Wen would like one last harvest before retiring from Passion Valley Manor. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Dalu Okpara-Wen",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_passion_valley": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Dalu Okpara-Wen out about one last harvest.",
+     "dialog": [
+      [
+       "Dalu Okpara-Wen",
+       "Every year I bring in the passion vines and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Dalu Okpara-Wen",
+       "Bring me six baskets of passion fruit and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Dalu Okpara-Wen six passion fruit for the last harvest.",
+     "wait": {
+      "flag": "lhDone_passion_valley"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_passion_valley"
+      }
+     ],
+     "again": [
+      [
+       "Dalu Okpara-Wen",
+       "Six baskets of passion fruit. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_crimson_hibiscus",
+   "title": "The Last Harvest: Crimson Hibiscus Manor",
+   "giver": "mo_crimson_hibiscus",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_crimson_hibiscus"
+    }
+   ],
+   "hint": "Lehua Quan would like one last harvest before retiring from Crimson Hibiscus Manor. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Lehua Quan",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_crimson_hibiscus": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Lehua Quan out about one last harvest.",
+     "dialog": [
+      [
+       "Lehua Quan",
+       "Every year I bring in the hibiscus hedges and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Lehua Quan",
+       "Bring me six baskets of hibiscus flowers and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Lehua Quan six hibiscus flowers for the last harvest.",
+     "wait": {
+      "flag": "lhDone_crimson_hibiscus"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_crimson_hibiscus"
+      }
+     ],
+     "again": [
+      [
+       "Lehua Quan",
+       "Six baskets of hibiscus flowers. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_mandarin_coast",
+   "title": "The Last Harvest: Mandarin Coast Estate",
+   "giver": "mo_mandarin_coast",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_mandarin_coast"
+    }
+   ],
+   "hint": "Bao Tideman would like one last harvest before retiring from Mandarin Coast Estate. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Bao Tideman",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_mandarin_coast": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Bao Tideman out about one last harvest.",
+     "dialog": [
+      [
+       "Bao Tideman",
+       "Every year I bring in the mandarin terraces and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Bao Tideman",
+       "Bring me six baskets of mandarins and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Bao Tideman six mandarins for the last harvest.",
+     "wait": {
+      "flag": "lhDone_mandarin_coast"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_mandarin_coast"
+      }
+     ],
+     "again": [
+      [
+       "Bao Tideman",
+       "Six baskets of mandarins. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_jadeleaf",
+   "title": "The Last Harvest: Jadeleaf Manor",
+   "giver": "mo_jadeleaf",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_jadeleaf"
+    }
+   ],
+   "hint": "Master Liang Tao would like one last harvest before retiring from Jadeleaf Manor. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Master Liang Tao",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_jadeleaf": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Master Liang Tao out about one last harvest.",
+     "dialog": [
+      [
+       "Master Liang Tao",
+       "Every year I bring in the tea terraces and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Master Liang Tao",
+       "Bring me six baskets of green tea and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Master Liang Tao six green tea for the last harvest.",
+     "wait": {
+      "flag": "lhDone_jadeleaf"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_jadeleaf"
+      }
+     ],
+     "again": [
+      [
+       "Master Liang Tao",
+       "Six baskets of green tea. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_silver_blossom",
+   "title": "The Last Harvest: Silver Blossom Manor",
+   "giver": "mo_silver_blossom",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_silver_blossom"
+    }
+   ],
+   "hint": "Madame Ilse Quan would like one last harvest before retiring from Silver Blossom Manor. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Madame Ilse Quan",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_silver_blossom": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Madame Ilse Quan out about one last harvest.",
+     "dialog": [
+      [
+       "Madame Ilse Quan",
+       "Every year I bring in the blossom orchards and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Madame Ilse Quan",
+       "Bring me six baskets of asian pears and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Madame Ilse Quan six asian pears for the last harvest.",
+     "wait": {
+      "flag": "lhDone_silver_blossom"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_silver_blossom"
+      }
+     ],
+     "again": [
+      [
+       "Madame Ilse Quan",
+       "Six baskets of asian pears. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_golden_harvest",
+   "title": "The Last Harvest: Golden Harvest Manor",
+   "giver": "mo_golden_harvest",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_golden_harvest"
+    }
+   ],
+   "hint": "Dowager Suyin Hale would like one last harvest before retiring from Golden Harvest Manor. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Dowager Suyin Hale",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_golden_harvest": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Dowager Suyin Hale out about one last harvest.",
+     "dialog": [
+      [
+       "Dowager Suyin Hale",
+       "Every year I bring in the rice paddies and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Dowager Suyin Hale",
+       "Bring me six baskets of rice and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Dowager Suyin Hale six rice for the last harvest.",
+     "wait": {
+      "flag": "lhDone_golden_harvest"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_golden_harvest"
+      }
+     ],
+     "again": [
+      [
+       "Dowager Suyin Hale",
+       "Six baskets of rice. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_emerald_fields",
+   "title": "The Last Harvest: Emerald Fields Manor",
+   "giver": "mo_emerald_fields",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_emerald_fields"
+    }
+   ],
+   "hint": "Old Teo Abara would like one last harvest before retiring from Emerald Fields Manor. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Old Teo Abara",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_emerald_fields": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Old Teo Abara out about one last harvest.",
+     "dialog": [
+      [
+       "Old Teo Abara",
+       "Every year I bring in the bean fields and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Old Teo Abara",
+       "Bring me six baskets of soybeans and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Old Teo Abara six soybeans for the last harvest.",
+     "wait": {
+      "flag": "lhDone_emerald_fields"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_emerald_fields"
+      }
+     ],
+     "again": [
+      [
+       "Old Teo Abara",
+       "Six baskets of soybeans. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }
