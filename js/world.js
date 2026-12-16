@@ -2158,9 +2158,12 @@ export class WorldScene extends Phaser.Scene {
           for (const sl of this.slimes) { if (sl.hp <= 0) continue; const d = Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y); if (d < bd) { bd = d; tgt = sl; } }
           if (tgt) mode = 'slime'; else if (!this.sailing && (k === 'eagle' || tr?.game)) { for (const a of this.fauna) { if (a.def.tend || a.hp <= 0) continue; const d = Math.hypot(a.x - S.pos.x, a.y - S.pos.y); if (d < bd) { bd = d; tgt = a; } } if (tgt) mode = 'game'; }
         }
-        if (tgt) { tx = tgt.x; ty = tgt.y; } else { const p = this.trailAt((G.partyIds().length + (k === 'cat' ? 3.4 : 3)) * G.followerGap()); tx = p.x + (k === 'cat' ? -12 : 14); ty = p.y + (k === 'cat' ? 10 : -6); }
+        if (tgt && this.sailing && Math.hypot(tgt.x - S.pos.x, tgt.y - S.pos.y) > 170) { tgt = null; mode = 'follow'; }   // v0.39.4.1: at sea the eagle only takes foes close to the boat, so it never chases off across the water
+        if (tgt) { tx = tgt.x; ty = tgt.y; }
+        else if (this.sailing && k === 'eagle') { const a = time / 1700; tx = S.pos.x + Math.cos(a) * 70; ty = S.pos.y - 18 + Math.sin(a) * 28; }   // and otherwise glides in a slow loop over the boat
+        else { const p = this.trailAt((G.partyIds().length + (k === 'cat' ? 3.4 : 3)) * G.followerGap()); tx = p.x + (k === 'cat' ? -12 : 14); ty = p.y + (k === 'cat' ? 10 : -6); }
       }
-      const dx = tx - sp.gx, dy = ty - sp.gy, d = Math.hypot(dx, dy), stop = mode === 'follow' ? (k === 'cat' ? 18 : 10) : 22; let moved = false;
+      const dx = tx - sp.gx, dy = ty - sp.gy, d = Math.hypot(dx, dy), stop = mode === 'follow' ? (k === 'cat' ? 18 : (this.sailing && k === 'eagle' ? 3 : 10)) : 22; let moved = false;
       if (d > stop) { const sp2 = SPEED * (k === 'eagle' ? 1.7 : (tr?.speed ?? 1) * (mode === 'follow' ? 1.05 : 1.5)), m = Math.min(d, Math.min(sp2, d * 6) * dt); sp.gx += dx / d * m; sp.gy += dy / d * m; moved = true; if (Math.abs(dx) > 2) sp.setFlipX(dx > 0); }
       const hover = k === 'eagle' ? cfg.hover + Math.sin(time / 260) * 4 : 0;
       sp.setPosition(sp.gx, sp.gy - hover).setDepth(sp.gy + (k === 'eagle' ? 120 : 0)).setVisible(true); this.horseFace(sp, moved || k === 'eagle');
