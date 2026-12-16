@@ -93,6 +93,29 @@ for site in HL["sites"]:
            "sold": [f"Then it is yours. The keys are on the hook by the door, and the {hands} hands are in the fields.", "I will not go far. I will sit in the shade over there and criticise your pruning. Come and tell me how it is going.", "Thank you. Truly."],
            "retired": [f"I sit and watch the {m['theme']} grow. It is much more pleasant than the work.", "Your pruning is fine. A little more to the left. No, the other left.", "Some mornings I wander back to the farmhouse and forget it is not mine. The hands pretend not to notice."],
            "bio": f"Owner of {name}, ready to retire. PROPOSED character, DRAFT lines.", "likes": ["green_tea"], "tags": "original fantasy RPG Kingdom 8 character"}
+    # v0.39.4 the Retirement Update: where they sit once retired, where they stroll on visit days, what they say, and The Last Harvest
+    def open_near(cx, cy):
+        for rr in range(0, 7):
+            for dy in range(-rr, rr + 1):
+                for dx in range(-rr, rr + 1):
+                    if g.get(cx + dx, cy + dy) == "." and all(g.get(cx + dx + i, cy + dy + j) in ".,:τρ" for i in (-1, 0, 1) for j in (-1, 0, 1)): return [cx + dx, cy + dy]
+        return [cx, cy]
+    crop0n = next(i["name"] for i in IT["items"] if i["id"] == crop0).lower(); first = oname.split()[0] if not oname.split()[0] in ("Master", "Madame", "Dowager", "Old") else oname.split()[1]
+    npc.update({"retireSpot": open_near(door[0] + 5, door[1] + 1), "visitSpot": open_near(sx + 2, sy + 4), "retiredAct": "sips tea on the bench",
+        "tea": [f"{first} pours two cups. 'Sit. The farm runs fine without us for an hour.'", f"You talk about the {m['theme']}, the weather and nothing important. The tea goes cold and neither of you minds."],
+        "tips": [f"A good {crop0n} year starts in the soil, not the calendar. Ask the hands which row is sulking.", "Pay the hands on time and on good days, a little early. Nothing grows faster than loyalty.", "Do not sell the whole crop on the first day of a rumor. Sell the second day, when everyone has calmed down."],
+        "family": [f"{first} sets the cup down. 'I never had many visitors, before you.'", "'This farm kept me company for forty years. Now you do. If you will have an old farmer for family, I would be glad.'", "They squeeze your hand. 'Come by whenever. The bench is yours too.'"],
+        "gifts": {"3": f"{first} presses a basket of {crop0n} into your hands. 'From the best row. Do not tell the hands.'", "7": f"{first} slips you a small purse. 'A retirement gift is supposed to go the other way, but I insist.'", "12": f"{first} says quietly, 'The hands tell me the {m['theme']} look better than they have in years. Your estate earns a little extra, now: that is my blessing.'"}})
+    lh = "last_harvest_" + sid
+    npc["quest"] = lh
+    npc["stages"] = [{"if": [], "unless": ["lhDone_" + sid], "atQuest": [lh, 1], "has": {crop0: 6}, "take": {crop0: 6}, "set": ["lhDone_" + sid], "toast": "The last harvest", "log": f"Helped {oname} bring in a last harvest",
+        "lines": [f"Six baskets of {crop0n}, and still warm from the sun. {first} turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'", f"'I knew I could not leave the place on a poor note. If you buy {name}, I will take ten percent off the price. It is the least I can do.'"]}]
+    QZ = load("data/quests.json")
+    quest = {"id": lh, "title": f"The Last Harvest: {name}", "giver": pid, "kind": "chain", "appearsWhen": [{"type": "flag", "id": "lhOpen_" + sid}], "hint": f"{oname} would like one last harvest before retiring from {name}. Optional: it takes ten percent off the price.",
+        "done": [[oname, "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."]], "reward": {"gold": 120, "flags": {"lastHarvest_" + sid: True}},
+        "steps": [{"text": f"Hear {oname} out about one last harvest.", "dialog": [[oname, f"Every year I bring in the {m['theme']} and every year I think it is the last. This time it really is. I would like to do it properly."], [oname, f"Bring me six baskets of {crop0n} and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."]]},
+                  {"text": f"Bring {oname} six {crop0n} for the last harvest.", "wait": {"flag": "lhDone_" + sid}, "mapTargets": [{"npc": pid}], "again": [[oname, f"Six baskets of {crop0n}. The farmhouse shop sells them if the fields cannot spare any."]]}]}
+    QZ["quests"] = [x for x in QZ["quests"] if x["id"] != lh] + [quest]; save("data/quests.json", QZ)
     upsert(NJ["npcs"], npc); r = rec(pid, oname, oage, 52000 + len(people), L); r["kingdom"] = "Kingdom 8 (" + m["place"] + ")"; r["variant"] = "exp1_manor_" + pid; r["species"] = "human"; SJ["people"][pid] = r
     people.append((oname, f"Owner of {name}, age {oage}.", m["place"], L))
     avoid = [(ox, oy), tuple(door), (sx + 2, sy + 3)]; fx0 = x + w // 2 + 2

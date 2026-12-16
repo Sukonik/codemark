@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.39.4",
+   "name": "The Retirement Update",
+   "date": "2026-12-16",
+   "commit": "cd8c2a9",
+   "summary": "Retired estate owners stay in the world: they sit on a bench, visit their old harvest, share tea and become family. Each owner has an optional Last Harvest errand worth ten percent off the estate.",
+   "highlights": [
+    "The Last Harvest: an optional errand for ten percent off",
+    "Retired owners sit on a bench and visit on every fourth day",
+    "Tea, farm reports, advice and gifts at 3, 7 and 12 teas",
+    "The owner can become family when you are close",
+    "Applies to all eight estates"
+   ],
+   "screenshots": [
+    "owner-menu.jpg",
+    "last-harvest-offer.jpg",
+    "retired-bench.jpg",
+    "retired-menu.jpg",
+    "tea.jpg",
+    "phone-owner-menu.jpg"
+   ]
+  },
+  {
    "version": "v0.39.3.3",
    "name": "Travel watches",
    "date": "2026-12-15",

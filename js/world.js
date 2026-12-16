@@ -409,6 +409,14 @@ export class WorldScene extends Phaser.Scene {
 
   // ---------- main loop ----------
   update(time, delta) {
+    if (time > (this._retAt || 0)) {   // v0.39.4: retired owners sit on their bench, and stroll to the storehouse on visit days
+      this._retAt = time + 600;
+      for (const n of this.npcs) if (n.manor && G.ventureOwned(n.manor) && n.retireSpot) {
+        const sp = G.manorVisitDay() ? n.visitSpot : n.retireSpot, tx = sp[0] * T + 16, ty = sp[1] * T + 28, dx = tx - n.s.x, dy = ty - n.s.y, d = Math.hypot(dx, dy);
+        n.act = G.manorVisitDay() ? 'checks on the harvest' : n.retiredAct; n.rx = tx; n.ry = ty; if (d > 220) { n.s.x = tx; n.s.y = ty; }
+      }
+    }
+    for (const n of this.npcs) if (n.rx !== undefined) { const dx = n.rx - n.s.x, dy = n.ry - n.s.y, d = Math.hypot(dx, dy); if (d > 1) { const st = Math.min(d, 36 * (delta / 1000)); n.s.x += dx / d * st; n.s.y += dy / d * st; n.s.setDepth(n.s.y); } }
     if (time > (this._actAt || 0)) { this._actAt = time + 4200; const P = G.S.pos; for (const n of this.npcs) if (n.act && n.s.visible && Math.abs(n.s.x - P.x) < 280 && Math.abs(n.s.y - P.y) < 230) this.float(n.s.x, n.s.y - 56, n.act, '#f4eed8'); }   // v0.39.1: owners and field hands show what they are doing
     if (this.syncTerrain) this.syncTerrain();
     if (this.upgradeNearNpcs && time > (this.npcTick || 0)) { this.npcTick = time + 350; this.upgradeNearNpcs(); this.spawnFaunaNear(); }
