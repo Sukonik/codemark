@@ -2793,6 +2793,8 @@ Concept illustrations are proposed designs, not current gameplay screenshots. Th
 
 Next releases (plan, see [the v0.21 path](docs/plans/v0.21-path.md)): v0.21.5 Read It Your Way and a Better Terminal, v0.21.6 Lyceria Guilds, v0.21.7 The Three Brothers, v0.22 and v0.22.1 the two Lyceria beastfolk towns, then Kingdom 3.
 
+**Kingdom 9 (planned, DRAFT):** the Platinum Society, sixteen personalities on a Taiwan-inspired island of prestige and paradise, v0.40.0 to v0.40.12. Plan: [docs/plans/kingdom-9-platinum-society.md](docs/plans/kingdom-9-platinum-society.md). Kingdom 8 continues first: [docs/plans/lands-of-prosperity.md](docs/plans/lands-of-prosperity.md).
+
 1. **More slice**: smithing, cooking, a second business, NPC hiring, a second region.
 2. **Better story**: more quests built from the RubyPlotLab lore.
 3. **Real art**: sprite sheets in place of the drawn textures.
