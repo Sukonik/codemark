@@ -1,0 +1,309 @@
+{
+ "_note": "DRAFT. v0.39.1. Estate sites of Kingdom 8 and its large island. Manor prices run 5000 to 8000 by size (Nate's note). Built by tools/build_sunmere.py and tools/build_jade_countryside.py.",
+ "sites": [
+  {
+   "id": "golden_pineapple",
+   "name": "Golden Pineapple Estate",
+   "kind": "manor",
+   "region": "sunmere",
+   "rect": [
+    342,
+    180,
+    32,
+    14
+   ],
+   "door": [
+    348,
+    188
+   ],
+   "crop": "pineapple",
+   "hands": 5,
+   "price": 7800
+  },
+  {
+   "id": "passion_valley",
+   "name": "Passion Valley Manor",
+   "kind": "manor",
+   "region": "sunmere",
+   "rect": [
+    402,
+    180,
+    32,
+    14
+   ],
+   "door": [
+    408,
+    188
+   ],
+   "crop": "passion",
+   "hands": 3,
+   "price": 5600
+  },
+  {
+   "id": "crimson_hibiscus",
+   "name": "Crimson Hibiscus Manor",
+   "kind": "manor",
+   "region": "sunmere",
+   "rect": [
+    340,
+    208,
+    32,
+    14
+   ],
+   "door": [
+    346,
+    216
+   ],
+   "crop": "hibiscus",
+   "hands": 2,
+   "price": 5000
+  },
+  {
+   "id": "sunset_winery",
+   "name": "Sunset Coast Winery",
+   "kind": "winery",
+   "region": "sunmere",
+   "rect": [
+    406,
+    208,
+    32,
+    14
+   ],
+   "door": [
+    412,
+    216
+   ],
+   "crop": "pineapple",
+   "hands": 3,
+   "price": 8400
+  },
+  {
+   "id": "mandarin_coast",
+   "name": "Mandarin Coast Estate",
+   "kind": "manor",
+   "region": "sunmere",
+   "rect": [
+    340,
+    240,
+    32,
+    14
+   ],
+   "door": [
+    346,
+    248
+   ],
+   "crop": "mandarin",
+   "hands": 4,
+   "price": 6800
+  },
+  {
+   "id": "crimson_flower_winery",
+   "name": "Crimson Flower Winery",
+   "kind": "winery",
+   "region": "sunmere",
+   "rect": [
+    406,
+    240,
+    32,
+    14
+   ],
+   "door": [
+    412,
+    248
+   ],
+   "crop": "passion",
+   "hands": 3,
+   "price": 8800
+  },
+  {
+   "id": "tropical_honey",
+   "name": "Tropical Honey Farm",
+   "kind": "apiary",
+   "region": "sunmere",
+   "rect": [
+    376,
+    250,
+    26,
+    12
+   ],
+   "door": [
+    382,
+    258
+   ],
+   "crop": "hibiscus",
+   "hands": 2,
+   "price": null
+  },
+  {
+   "id": "highland_cattle",
+   "name": "Highland Cattle Manor",
+   "kind": "ranch",
+   "region": "sunmere",
+   "rect": [
+    376,
+    176,
+    28,
+    14
+   ],
+   "door": [
+    382,
+    184
+   ],
+   "crop": "pasture",
+   "hands": 3,
+   "price": null
+  },
+  {
+   "id": "jadeleaf",
+   "name": "Jadeleaf Manor",
+   "kind": "manor",
+   "region": "jade",
+   "rect": [
+    346,
+    328,
+    32,
+    14
+   ],
+   "door": [
+    352,
+    336
+   ],
+   "crop": "tea",
+   "hands": 4,
+   "price": 6400
+  },
+  {
+   "id": "silver_blossom",
+   "name": "Silver Blossom Manor",
+   "kind": "manor",
+   "region": "jade",
+   "rect": [
+    346,
+    386,
+    32,
+    14
+   ],
+   "door": [
+    352,
+    394
+   ],
+   "crop": "orchard",
+   "hands": 4,
+   "price": 6600
+  },
+  {
+   "id": "imperial_rice_winery",
+   "name": "Imperial Rice Winery",
+   "kind": "winery",
+   "region": "jade",
+   "rect": [
+    346,
+    444,
+    32,
+    14
+   ],
+   "door": [
+    352,
+    452
+   ],
+   "crop": "rice",
+   "hands": 3,
+   "price": 7200
+  },
+  {
+   "id": "green_valley_ranch",
+   "name": "Green Valley Cattle Ranch",
+   "kind": "ranch",
+   "region": "jade",
+   "rect": [
+    346,
+    492,
+    32,
+    14
+   ],
+   "door": [
+    352,
+    500
+   ],
+   "crop": "pasture",
+   "hands": 3,
+   "price": null
+  },
+  {
+   "id": "golden_harvest",
+   "name": "Golden Harvest Manor",
+   "kind": "manor",
+   "region": "jade",
+   "rect": [
+    584,
+    328,
+    32,
+    14
+   ],
+   "door": [
+    590,
+    336
+   ],
+   "crop": "rice",
+   "hands": 5,
+   "price": 8000
+  },
+  {
+   "id": "emerald_fields",
+   "name": "Emerald Fields Manor",
+   "kind": "manor",
+   "region": "jade",
+   "rect": [
+    584,
+    386,
+    32,
+    14
+   ],
+   "door": [
+    590,
+    394
+   ],
+   "crop": "veg",
+   "hands": 3,
+   "price": 5400
+  },
+  {
+   "id": "silver_orchard_winery",
+   "name": "Silver Orchard Winery",
+   "kind": "winery",
+   "region": "jade",
+   "rect": [
+    584,
+    444,
+    32,
+    14
+   ],
+   "door": [
+    590,
+    452
+   ],
+   "crop": "orchard",
+   "hands": 3,
+   "price": 7800
+  },
+  {
+   "id": "golden_blossom_apiary",
+   "name": "Golden Blossom Apiary",
+   "kind": "apiary",
+   "region": "jade",
+   "rect": [
+    584,
+    492,
+    32,
+    14
+   ],
+   "door": [
+    590,
+    500
+   ],
+   "crop": "flowers",
+   "hands": 2,
+   "price": null
+  }
+ ]
+}
