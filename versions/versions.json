@@ -4,7 +4,7 @@
    "version": "v0.39.4.1",
    "name": "Eagle sea flight",
    "date": "2026-12-16",
-   "commit": "pending",
+   "commit": "82f0199",
    "summary": "Eagles now glide in a slow loop over the boat at sea and only attack foes close to it, instead of strafing around randomly.",
    "highlights": [
     "A simple glide over the boat at sea",
