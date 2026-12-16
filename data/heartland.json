@@ -132,7 +132,7 @@
    ],
    "crop": "hibiscus",
    "hands": 2,
-   "price": null
+   "price": 5400
   },
   {
    "id": "highland_cattle",
@@ -151,7 +151,7 @@
    ],
    "crop": "pasture",
    "hands": 3,
-   "price": null
+   "price": 7600
   },
   {
    "id": "jadeleaf",
@@ -227,7 +227,7 @@
    ],
    "crop": "pasture",
    "hands": 3,
-   "price": null
+   "price": 7200
   },
   {
    "id": "golden_harvest",
@@ -303,7 +303,7 @@
    ],
    "crop": "flowers",
    "hands": 2,
-   "price": null
+   "price": 5000
   }
  ]
 }

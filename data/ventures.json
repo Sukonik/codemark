@@ -481,6 +481,7 @@
     "max": 7,
     "bonusPct": 10
    },
+   "pollinates": [],
    "upgrades": [
     {
      "id": "oven",
@@ -547,6 +548,7 @@
     "max": 5,
     "bonusPct": 10
    },
+   "pollinates": [],
    "upgrades": [
     {
      "id": "oven",
@@ -605,6 +607,7 @@
     "max": 4,
     "bonusPct": 10
    },
+   "pollinates": [],
    "upgrades": [
     {
      "id": "oven",
@@ -671,6 +674,7 @@
     "max": 6,
     "bonusPct": 10
    },
+   "pollinates": [],
    "upgrades": [
     {
      "id": "oven",
@@ -729,6 +733,7 @@
     "max": 6,
     "bonusPct": 10
    },
+   "pollinates": [],
    "upgrades": [
     {
      "id": "oven",
@@ -795,6 +800,7 @@
     "max": 6,
     "bonusPct": 10
    },
+   "pollinates": [],
    "upgrades": [
     {
      "id": "oven",
@@ -861,6 +867,7 @@
     "max": 7,
     "bonusPct": 10
    },
+   "pollinates": [],
    "upgrades": [
     {
      "id": "oven",
@@ -927,6 +934,7 @@
     "max": 5,
     "bonusPct": 10
    },
+   "pollinates": [],
    "upgrades": [
     {
      "id": "oven",
@@ -991,6 +999,7 @@
     "max": 5,
     "bonusPct": 10
    },
+   "pollinates": [],
    "upgrades": [
     {
      "id": "oven",
@@ -1055,6 +1064,7 @@
     "max": 5,
     "bonusPct": 10
    },
+   "pollinates": [],
    "upgrades": [
     {
      "id": "oven",
@@ -1119,6 +1129,7 @@
     "max": 5,
     "bonusPct": 10
    },
+   "pollinates": [],
    "upgrades": [
     {
      "id": "oven",
@@ -1184,6 +1195,7 @@
     "max": 5,
     "bonusPct": 10
    },
+   "pollinates": [],
    "upgrades": [
     {
      "id": "oven",
@@ -1193,6 +1205,281 @@
     }
    ],
    "blurb": "A regional winery on Sunmere Isle. The owner is ready to retire and the 3 cellar hands stay on. Makes Pineapple Wine, Tropical Gold Reserve from the harvests of the estates (send a farm's harvest here, or let a managed farm supply it at dawn)."
+  },
+  {
+   "id": "tropical_honey",
+   "name": "Tropical Honey Farm",
+   "skill": "farming",
+   "seller": "Uncle Maka Dellacroix",
+   "deed": {
+    "shop": "mn_tropical_honey",
+    "cost": 5400
+   },
+   "choices": [
+    {
+     "id": "hibiscus_honey",
+     "label": "Hibiscus honey",
+     "needs": {},
+     "makes": {
+      "hibiscus_honey": 1
+     }
+    },
+    {
+     "id": "tropical_blossom_honey",
+     "label": "Tropical blossom honey",
+     "needs": {},
+     "makes": {
+      "tropical_blossom_honey": 1
+     }
+    },
+    {
+     "id": "beeswax",
+     "label": "Beeswax",
+     "needs": {},
+     "makes": {
+      "beeswax": 2
+     }
+    }
+   ],
+   "needs": {},
+   "makes": {
+    "hibiscus_honey": 1
+   },
+   "minutes": 120,
+   "capacity": 12,
+   "xp": 6,
+   "handXp": 14,
+   "fieldHands": 2,
+   "handWage": 6,
+   "estDaily": 142,
+   "manager": {
+    "cost": 300,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 60,
+    "max": 4,
+    "bonusPct": 10
+   },
+   "pollinates": [
+    "passion_valley",
+    "mandarin_coast",
+    "crimson_hibiscus",
+    "golden_pineapple"
+   ],
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second hive yard",
+     "cost": 900,
+     "desc": "Twice the honey a day: more hives in a second yard."
+    }
+   ],
+   "blurb": "An established estate on Sunmere Isle. The owner is ready to retire and the 2 field hands stay on. Fields of hibiscus honey, tropical blossom honey, beeswax."
+  },
+  {
+   "id": "highland_cattle",
+   "name": "Highland Cattle Manor",
+   "skill": "farming",
+   "seller": "Old Hamish Strand",
+   "deed": {
+    "shop": "mn_highland_cattle",
+    "cost": 7600
+   },
+   "choices": [
+    {
+     "id": "premium_milk",
+     "label": "Premium highland milk",
+     "needs": {},
+     "makes": {
+      "premium_milk": 2
+     }
+    },
+    {
+     "id": "butter",
+     "label": "Butter",
+     "needs": {},
+     "makes": {
+      "butter": 2
+     }
+    },
+    {
+     "id": "cheese",
+     "label": "Farm cheese",
+     "needs": {},
+     "makes": {
+      "cheese": 2
+     }
+    }
+   ],
+   "needs": {},
+   "makes": {
+    "premium_milk": 2
+   },
+   "minutes": 120,
+   "capacity": 24,
+   "xp": 6,
+   "handXp": 14,
+   "fieldHands": 3,
+   "handWage": 6,
+   "estDaily": 169,
+   "manager": {
+    "cost": 300,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 60,
+    "max": 5,
+    "bonusPct": 10
+   },
+   "pollinates": [],
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second herd",
+     "cost": 900,
+     "desc": "A second herd: twice the output a day."
+    }
+   ],
+   "blurb": "An established estate on Sunmere Isle. The owner is ready to retire and the 3 field hands stay on. Fields of premium highland milk, butter, farm cheese."
+  },
+  {
+   "id": "green_valley_ranch",
+   "name": "Green Valley Cattle Ranch",
+   "skill": "farming",
+   "seller": "Rancher Gudrun Alder",
+   "deed": {
+    "shop": "mn_green_valley_ranch",
+    "cost": 7200
+   },
+   "choices": [
+    {
+     "id": "milk",
+     "label": "Milk",
+     "needs": {},
+     "makes": {
+      "milk": 3
+     }
+    },
+    {
+     "id": "cheese",
+     "label": "Farm cheese",
+     "needs": {},
+     "makes": {
+      "cheese": 2
+     }
+    },
+    {
+     "id": "butter",
+     "label": "Butter",
+     "needs": {},
+     "makes": {
+      "butter": 2
+     }
+    }
+   ],
+   "needs": {},
+   "makes": {
+    "milk": 3
+   },
+   "minutes": 120,
+   "capacity": 36,
+   "xp": 6,
+   "handXp": 14,
+   "fieldHands": 3,
+   "handWage": 6,
+   "estDaily": 138,
+   "manager": {
+    "cost": 300,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 60,
+    "max": 5,
+    "bonusPct": 10
+   },
+   "pollinates": [],
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second herd",
+     "cost": 900,
+     "desc": "A second herd: twice the output a day."
+    }
+   ],
+   "blurb": "An established estate on Kingdom 8. The owner is ready to retire and the 3 field hands stay on. Fields of milk, farm cheese, butter."
+  },
+  {
+   "id": "golden_blossom_apiary",
+   "name": "Golden Blossom Apiary",
+   "skill": "farming",
+   "seller": "Auntie Fenmei Rook",
+   "deed": {
+    "shop": "mn_golden_blossom_apiary",
+    "cost": 5000
+   },
+   "choices": [
+    {
+     "id": "floral_honey",
+     "label": "Floral honey",
+     "needs": {},
+     "makes": {
+      "floral_honey": 1
+     }
+    },
+    {
+     "id": "honey",
+     "label": "Amber honey",
+     "needs": {},
+     "makes": {
+      "honey": 2
+     }
+    },
+    {
+     "id": "beeswax",
+     "label": "Beeswax",
+     "needs": {},
+     "makes": {
+      "beeswax": 2
+     }
+    }
+   ],
+   "needs": {},
+   "makes": {
+    "floral_honey": 1
+   },
+   "minutes": 120,
+   "capacity": 12,
+   "xp": 6,
+   "handXp": 14,
+   "fieldHands": 2,
+   "handWage": 6,
+   "estDaily": 132,
+   "manager": {
+    "cost": 300,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 60,
+    "max": 4,
+    "bonusPct": 10
+   },
+   "pollinates": [
+    "silver_blossom"
+   ],
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second hive yard",
+     "cost": 900,
+     "desc": "Twice the honey a day: more hives in a second yard."
+    }
+   ],
+   "blurb": "An established estate on Kingdom 8. The owner is ready to retire and the 2 field hands stay on. Fields of floral honey, amber honey, beeswax."
   }
  ]
 }

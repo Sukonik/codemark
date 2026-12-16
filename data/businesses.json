@@ -6395,6 +6395,237 @@
      "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
     }
    ]
+  },
+  "mn_tropical_honey": {
+   "keeper": "Uncle Maka Dellacroix",
+   "greeting": "Welcome to Tropical Honey Farm. Mind the dog, and take your boots off for the beds.",
+   "buys": [
+    "beeswax",
+    "grain",
+    "hibiscus_honey",
+    "honey",
+    "logs",
+    "tropical_blossom_honey"
+   ],
+   "sells": [
+    {
+     "id": "buy_hibiscus_honey",
+     "name": "Hibiscus honey",
+     "price": 32,
+     "give": {
+      "hibiscus_honey": 1
+     }
+    },
+    {
+     "id": "buy_tropical_blossom_honey",
+     "name": "Tropical blossom honey",
+     "price": 36,
+     "give": {
+      "tropical_blossom_honey": 1
+     }
+    },
+    {
+     "id": "buy_beeswax",
+     "name": "Beeswax",
+     "price": 14,
+     "give": {
+      "beeswax": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot on the veranda",
+     "kind": "rest",
+     "fee": 4,
+     "freeWith": "tropical_honey",
+     "blurb": "Rest an hour and heal fully. Free for the owner."
+    },
+    {
+     "id": "night",
+     "name": "The farmhouse bed",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "freeWith": "tropical_honey",
+     "manaFull": true,
+     "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
+    }
+   ]
+  },
+  "mn_highland_cattle": {
+   "keeper": "Old Hamish Strand",
+   "greeting": "Welcome to Highland Cattle Manor. Mind the dog, and take your boots off for the beds.",
+   "buys": [
+    "butter",
+    "cheese",
+    "grain",
+    "honey",
+    "logs",
+    "premium_milk"
+   ],
+   "sells": [
+    {
+     "id": "buy_premium_milk",
+     "name": "Premium highland milk",
+     "price": 18,
+     "give": {
+      "premium_milk": 1
+     }
+    },
+    {
+     "id": "buy_butter",
+     "name": "Butter",
+     "price": 20,
+     "give": {
+      "butter": 1
+     }
+    },
+    {
+     "id": "buy_cheese",
+     "name": "Farm cheese",
+     "price": 28,
+     "give": {
+      "cheese": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot on the veranda",
+     "kind": "rest",
+     "fee": 4,
+     "freeWith": "highland_cattle",
+     "blurb": "Rest an hour and heal fully. Free for the owner."
+    },
+    {
+     "id": "night",
+     "name": "The farmhouse bed",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "freeWith": "highland_cattle",
+     "manaFull": true,
+     "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
+    }
+   ]
+  },
+  "mn_green_valley_ranch": {
+   "keeper": "Rancher Gudrun Alder",
+   "greeting": "Welcome to Green Valley Cattle Ranch. Mind the dog, and take your boots off for the beds.",
+   "buys": [
+    "butter",
+    "cheese",
+    "grain",
+    "honey",
+    "logs",
+    "milk"
+   ],
+   "sells": [
+    {
+     "id": "buy_milk",
+     "name": "Milk",
+     "price": 10,
+     "give": {
+      "milk": 1
+     }
+    },
+    {
+     "id": "buy_cheese",
+     "name": "Farm cheese",
+     "price": 28,
+     "give": {
+      "cheese": 1
+     }
+    },
+    {
+     "id": "buy_butter",
+     "name": "Butter",
+     "price": 20,
+     "give": {
+      "butter": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot on the veranda",
+     "kind": "rest",
+     "fee": 4,
+     "freeWith": "green_valley_ranch",
+     "blurb": "Rest an hour and heal fully. Free for the owner."
+    },
+    {
+     "id": "night",
+     "name": "The farmhouse bed",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "freeWith": "green_valley_ranch",
+     "manaFull": true,
+     "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
+    }
+   ]
+  },
+  "mn_golden_blossom_apiary": {
+   "keeper": "Auntie Fenmei Rook",
+   "greeting": "Welcome to Golden Blossom Apiary. Mind the dog, and take your boots off for the beds.",
+   "buys": [
+    "beeswax",
+    "floral_honey",
+    "grain",
+    "honey",
+    "logs"
+   ],
+   "sells": [
+    {
+     "id": "buy_floral_honey",
+     "name": "Floral honey",
+     "price": 30,
+     "give": {
+      "floral_honey": 1
+     }
+    },
+    {
+     "id": "buy_honey",
+     "name": "Amber honey",
+     "price": 18,
+     "give": {
+      "honey": 1
+     }
+    },
+    {
+     "id": "buy_beeswax",
+     "name": "Beeswax",
+     "price": 14,
+     "give": {
+      "beeswax": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot on the veranda",
+     "kind": "rest",
+     "fee": 4,
+     "freeWith": "golden_blossom_apiary",
+     "blurb": "Rest an hour and heal fully. Free for the owner."
+    },
+    {
+     "id": "night",
+     "name": "The farmhouse bed",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "freeWith": "golden_blossom_apiary",
+     "manaFull": true,
+     "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
+    }
+   ]
   }
  },
  "investments": [

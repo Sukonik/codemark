@@ -967,7 +967,8 @@
     "label": "Eat"
    },
    "icon": "pile",
-   "cat": "food"
+   "cat": "food",
+   "fruit": true
   },
   {
    "id": "tea_set",
@@ -1725,7 +1726,8 @@
    },
    "blurb": "Sweet enough to apologize for the spikes.",
    "icon": "pile",
-   "cat": "food"
+   "cat": "food",
+   "fruit": true
   },
   {
    "id": "dragon_fruit",
@@ -3126,7 +3128,8 @@
    "color": "#7a3a8a",
    "icon": "pile",
    "cat": "crop",
-   "blurb": "Passion fruit, grown on the estates of Kingdom 8. DRAFT."
+   "blurb": "Passion fruit, grown on the estates of Kingdom 8. DRAFT.",
+   "fruit": true
   },
   {
    "id": "mandarin",
@@ -3135,7 +3138,8 @@
    "color": "#f0902a",
    "icon": "pile",
    "cat": "crop",
-   "blurb": "Mandarins, grown on the estates of Kingdom 8. DRAFT."
+   "blurb": "Mandarins, grown on the estates of Kingdom 8. DRAFT.",
+   "fruit": true
   },
   {
    "id": "asian_pear",
@@ -3144,7 +3148,8 @@
    "color": "#d8c860",
    "icon": "pile",
    "cat": "crop",
-   "blurb": "Asian pears, grown on the estates of Kingdom 8. DRAFT."
+   "blurb": "Asian pears, grown on the estates of Kingdom 8. DRAFT.",
+   "fruit": true
   },
   {
    "id": "hibiscus",
@@ -3153,7 +3158,8 @@
    "color": "#c82a4a",
    "icon": "leaf",
    "cat": "crop",
-   "blurb": "Hibiscus flowers, grown on the estates of Kingdom 8. DRAFT."
+   "blurb": "Hibiscus flowers, grown on the estates of Kingdom 8. DRAFT.",
+   "fruit": true
   },
   {
    "id": "inn_transporter",
@@ -3289,6 +3295,60 @@
     "label": "Drink"
    },
    "blurb": "Tropical Gold Reserve, from Sunset Coast Winery. A regional wine of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "beeswax",
+   "name": "Beeswax",
+   "value": 7,
+   "color": "#e8d070",
+   "icon": "pile",
+   "cat": "crop",
+   "blurb": "Beeswax, grown on the estates of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "floral_honey",
+   "name": "Floral honey",
+   "value": 15,
+   "color": "#e8a830",
+   "icon": "jar",
+   "cat": "crop",
+   "blurb": "Floral honey, grown on the estates of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "hibiscus_honey",
+   "name": "Hibiscus honey",
+   "value": 16,
+   "color": "#c85a4a",
+   "icon": "jar",
+   "cat": "crop",
+   "blurb": "Hibiscus honey, grown on the estates of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "tropical_blossom_honey",
+   "name": "Tropical blossom honey",
+   "value": 18,
+   "color": "#f0b020",
+   "icon": "jar",
+   "cat": "crop",
+   "blurb": "Tropical blossom honey, grown on the estates of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "value": 10,
+   "color": "#f0e080",
+   "icon": "jar",
+   "cat": "crop",
+   "blurb": "Butter, grown on the estates of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "premium_milk",
+   "name": "Premium highland milk",
+   "value": 9,
+   "color": "#f4f4ec",
+   "icon": "bottle",
+   "cat": "crop",
+   "blurb": "Premium highland milk, grown on the estates of Kingdom 8. DRAFT."
   }
  ],
  "fishing": {

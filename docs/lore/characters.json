@@ -10044,11 +10044,11 @@
       {
         "name": "Noa Haru",
         "where": "Sunmere Isle",
-        "who": "Field hand at Golden Pineapple Estate.",
+        "who": "Ranch hand at Highland Cattle Manor.",
         "unique": "Works on an established estate in Kingdom 8's countryside.",
         "design": {
-          "appearance": "Slick hair, coat, satchel.",
-          "signature": "satchel",
+          "appearance": "Ponytail hair, dress, basket.",
+          "signature": "basket",
           "hook": "An estate that changes owners and keeps its people."
         },
         "setting": "Kingdom 8",
@@ -10583,12 +10583,12 @@
       },
       {
         "name": "Ilan Fairweather",
-        "where": "Kingdom 8",
-        "who": "Cellar hand at Imperial Rice Winery.",
+        "where": "Sunmere Isle",
+        "who": "Beekeeper at Tropical Honey Farm.",
         "unique": "Works on an established estate in Kingdom 8's countryside.",
         "design": {
-          "appearance": "Ponytail hair, leather, basket.",
-          "signature": "basket",
+          "appearance": "Ponytail hair, apron, satchel.",
+          "signature": "satchel",
           "hook": "An estate that changes owners and keeps its people."
         },
         "setting": "Kingdom 8",
@@ -10709,6 +10709,201 @@
         "design": {
           "appearance": "Short hair, coat, ladle.",
           "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Uncle Maka Dellacroix",
+        "where": "Sunmere Isle",
+        "who": "Owner of Tropical Honey Farm, age 64.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Slick hair, apron, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ryo Sato",
+        "where": "Sunmere Isle",
+        "who": "Beekeeper at Tropical Honey Farm.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bun hair, leather, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Old Hamish Strand",
+        "where": "Sunmere Isle",
+        "who": "Owner of Highland Cattle Manor, age 70.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Swept hair, leather, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Tavi Fairweather",
+        "where": "Sunmere Isle",
+        "who": "Ranch hand at Highland Cattle Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Buzz hair, leather, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Soa Rook",
+        "where": "Sunmere Isle",
+        "who": "Ranch hand at Highland Cattle Manor.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Ponytail hair, apron, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Zuri Rook",
+        "where": "Kingdom 8",
+        "who": "Cellar hand at Imperial Rice Winery.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bob hair, leather, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Rancher Gudrun Alder",
+        "where": "Kingdom 8",
+        "who": "Owner of Green Valley Cattle Ranch, age 65.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bun hair, apron, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Wen Okoye",
+        "where": "Kingdom 8",
+        "who": "Ranch hand at Green Valley Cattle Ranch.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, coat, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Oren Haru",
+        "where": "Kingdom 8",
+        "who": "Ranch hand at Green Valley Cattle Ranch.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Braid hair, leather, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Teo Moreau",
+        "where": "Kingdom 8",
+        "who": "Ranch hand at Green Valley Cattle Ranch.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bob hair, apron, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Auntie Fenmei Rook",
+        "where": "Kingdom 8",
+        "who": "Owner of Golden Blossom Apiary, age 67.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bun hair, leather, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ryo Quill",
+        "where": "Kingdom 8",
+        "who": "Beekeeper at Golden Blossom Apiary.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Ponytail hair, leather, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Zuri Haru",
+        "where": "Kingdom 8",
+        "who": "Beekeeper at Golden Blossom Apiary.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bob hair, dress, basket.",
+          "signature": "basket",
           "hook": "An estate that changes owners and keeps its people."
         },
         "setting": "Kingdom 8",

@@ -12368,7 +12368,7 @@
      "toast": "The last harvest",
      "log": "Helped Kaimana Reyes-Hale bring in a last harvest",
      "lines": [
-      "Six baskets of pineapple, and still warm from the sun. Kaimana turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "Six {unit} of pineapple, and still warm from the sun. Kaimana turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
       "'I knew I could not leave the place on a poor note. If you buy Golden Pineapple Estate, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
@@ -12390,7 +12390,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "weeds a row",
+   "act": "carries a basket",
    "hand": "golden_pineapple",
    "bio": "Field hand at Golden Pineapple Estate. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -12414,7 +12414,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "carries a basket",
+   "act": "checks the leaves",
    "hand": "golden_pineapple",
    "bio": "Field hand at Golden Pineapple Estate. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -12438,7 +12438,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "checks the leaves",
+   "act": "waters the beds",
    "hand": "golden_pineapple",
    "bio": "Field hand at Golden Pineapple Estate. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -12462,7 +12462,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "waters the beds",
+   "act": "ties the stakes",
    "hand": "golden_pineapple",
    "bio": "Field hand at Golden Pineapple Estate. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -12486,7 +12486,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "ties the stakes",
+   "act": "weeds a row",
    "hand": "golden_pineapple",
    "bio": "Field hand at Golden Pineapple Estate. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -12587,7 +12587,7 @@
      "toast": "The last harvest",
      "log": "Helped Dalu Okpara-Wen bring in a last harvest",
      "lines": [
-      "Six baskets of passion fruit, and still warm from the sun. Dalu turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "Six {unit} of passion fruit, and still warm from the sun. Dalu turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
       "'I knew I could not leave the place on a poor note. If you buy Passion Valley Manor, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
@@ -12609,7 +12609,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "sharpens a hoe",
+   "act": "ties the stakes",
    "hand": "passion_valley",
    "bio": "Field hand at Passion Valley Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -12633,7 +12633,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "stacks crates",
+   "act": "weeds a row",
    "hand": "passion_valley",
    "bio": "Field hand at Passion Valley Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -12657,7 +12657,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "weeds a row",
+   "act": "carries a basket",
    "hand": "passion_valley",
    "bio": "Field hand at Passion Valley Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -12758,7 +12758,7 @@
      "toast": "The last harvest",
      "log": "Helped Lehua Quan bring in a last harvest",
      "lines": [
-      "Six baskets of hibiscus flowers, and still warm from the sun. Lehua turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "Six {unit} of hibiscus flowers, and still warm from the sun. Lehua turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
       "'I knew I could not leave the place on a poor note. If you buy Crimson Hibiscus Manor, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
@@ -12780,7 +12780,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "weeds a row",
+   "act": "carries a basket",
    "hand": "crimson_hibiscus",
    "bio": "Field hand at Crimson Hibiscus Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -12804,7 +12804,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "carries a basket",
+   "act": "checks the leaves",
    "hand": "crimson_hibiscus",
    "bio": "Field hand at Crimson Hibiscus Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -12905,7 +12905,7 @@
      "toast": "The last harvest",
      "log": "Helped Bao Tideman bring in a last harvest",
      "lines": [
-      "Six baskets of mandarins, and still warm from the sun. Bao turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "Six {unit} of mandarins, and still warm from the sun. Bao turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
       "'I knew I could not leave the place on a poor note. If you buy Mandarin Coast Estate, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
@@ -12927,7 +12927,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "sharpens a hoe",
+   "act": "ties the stakes",
    "hand": "mandarin_coast",
    "bio": "Field hand at Mandarin Coast Estate. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -12951,7 +12951,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "stacks crates",
+   "act": "weeds a row",
    "hand": "mandarin_coast",
    "bio": "Field hand at Mandarin Coast Estate. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -12975,7 +12975,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "weeds a row",
+   "act": "carries a basket",
    "hand": "mandarin_coast",
    "bio": "Field hand at Mandarin Coast Estate. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -12999,7 +12999,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "carries a basket",
+   "act": "checks the leaves",
    "hand": "mandarin_coast",
    "bio": "Field hand at Mandarin Coast Estate. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13100,7 +13100,7 @@
      "toast": "The last harvest",
      "log": "Helped Master Liang Tao bring in a last harvest",
      "lines": [
-      "Six baskets of green tea, and still warm from the sun. Liang turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "Six {unit} of green tea, and still warm from the sun. Liang turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
       "'I knew I could not leave the place on a poor note. If you buy Jadeleaf Manor, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
@@ -13122,7 +13122,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "weeds a row",
+   "act": "waters the beds",
    "hand": "jadeleaf",
    "bio": "Field hand at Jadeleaf Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13146,7 +13146,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "carries a basket",
+   "act": "ties the stakes",
    "hand": "jadeleaf",
    "bio": "Field hand at Jadeleaf Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13170,7 +13170,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "checks the leaves",
+   "act": "weeds a row",
    "hand": "jadeleaf",
    "bio": "Field hand at Jadeleaf Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13194,7 +13194,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "waters the beds",
+   "act": "carries a basket",
    "hand": "jadeleaf",
    "bio": "Field hand at Jadeleaf Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13295,7 +13295,7 @@
      "toast": "The last harvest",
      "log": "Helped Madame Ilse Quan bring in a last harvest",
      "lines": [
-      "Six baskets of asian pears, and still warm from the sun. Ilse turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "Six {unit} of asian pears, and still warm from the sun. Ilse turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
       "'I knew I could not leave the place on a poor note. If you buy Silver Blossom Manor, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
@@ -13317,7 +13317,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "sharpens a hoe",
+   "act": "ties the stakes",
    "hand": "silver_blossom",
    "bio": "Field hand at Silver Blossom Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13341,7 +13341,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "stacks crates",
+   "act": "weeds a row",
    "hand": "silver_blossom",
    "bio": "Field hand at Silver Blossom Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13365,7 +13365,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "weeds a row",
+   "act": "carries a basket",
    "hand": "silver_blossom",
    "bio": "Field hand at Silver Blossom Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13389,7 +13389,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "carries a basket",
+   "act": "checks the leaves",
    "hand": "silver_blossom",
    "bio": "Field hand at Silver Blossom Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13490,7 +13490,7 @@
      "toast": "The last harvest",
      "log": "Helped Dowager Suyin Hale bring in a last harvest",
      "lines": [
-      "Six baskets of rice, and still warm from the sun. Suyin turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "Six {unit} of rice, and still warm from the sun. Suyin turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
       "'I knew I could not leave the place on a poor note. If you buy Golden Harvest Manor, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
@@ -13512,7 +13512,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "sharpens a hoe",
+   "act": "ties the stakes",
    "hand": "golden_harvest",
    "bio": "Field hand at Golden Harvest Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13536,7 +13536,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "stacks crates",
+   "act": "weeds a row",
    "hand": "golden_harvest",
    "bio": "Field hand at Golden Harvest Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13560,7 +13560,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "weeds a row",
+   "act": "carries a basket",
    "hand": "golden_harvest",
    "bio": "Field hand at Golden Harvest Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13584,7 +13584,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "carries a basket",
+   "act": "checks the leaves",
    "hand": "golden_harvest",
    "bio": "Field hand at Golden Harvest Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13608,7 +13608,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "checks the leaves",
+   "act": "waters the beds",
    "hand": "golden_harvest",
    "bio": "Field hand at Golden Harvest Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13709,7 +13709,7 @@
      "toast": "The last harvest",
      "log": "Helped Old Teo Abara bring in a last harvest",
      "lines": [
-      "Six baskets of soybeans, and still warm from the sun. Teo turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "Six {unit} of soybeans, and still warm from the sun. Teo turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
       "'I knew I could not leave the place on a poor note. If you buy Emerald Fields Manor, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
@@ -13731,7 +13731,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "sharpens a hoe",
+   "act": "ties the stakes",
    "hand": "emerald_fields",
    "bio": "Field hand at Emerald Fields Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13755,7 +13755,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "stacks crates",
+   "act": "weeds a row",
    "hand": "emerald_fields",
    "bio": "Field hand at Emerald Fields Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13779,7 +13779,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "weeds a row",
+   "act": "carries a basket",
    "hand": "emerald_fields",
    "bio": "Field hand at Emerald Fields Manor. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13880,7 +13880,7 @@
      "toast": "The last harvest",
      "log": "Helped Dame Hibiki Alvarado bring in a last harvest",
      "lines": [
-      "Six baskets of passion fruit, and still warm from the sun. Dame turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "Six {unit} of passion fruit, and still warm from the sun. Dame turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
       "'I knew I could not leave the place on a poor note. If you buy Crimson Flower Winery, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
@@ -13902,7 +13902,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "stirs the must",
+   "act": "tastes a cask",
    "hand": "crimson_flower_winery",
    "bio": "Cellar hand at Crimson Flower Winery. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13926,7 +13926,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "labels a case",
+   "act": "checks the bungs",
    "hand": "crimson_flower_winery",
    "bio": "Cellar hand at Crimson Flower Winery. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -13950,7 +13950,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "sweeps the cellar",
+   "act": "polishes bottles",
    "hand": "crimson_flower_winery",
    "bio": "Cellar hand at Crimson Flower Winery. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -14051,7 +14051,7 @@
      "toast": "The last harvest",
      "log": "Helped Elder Takumi Reyes bring in a last harvest",
      "lines": [
-      "Six baskets of rice, and still warm from the sun. Elder turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "Six {unit} of rice, and still warm from the sun. Elder turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
       "'I knew I could not leave the place on a poor note. If you buy Imperial Rice Winery, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
@@ -14073,7 +14073,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "hauls crates",
+   "act": "rolls a barrel",
    "hand": "imperial_rice_winery",
    "bio": "Cellar hand at Imperial Rice Winery. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -14083,21 +14083,21 @@
   },
   {
    "id": "mh_imperial_rice_winery_2",
-   "name": "Ilan Fairweather",
-   "x": 372,
-   "y": 451,
+   "name": "Zuri Rook",
+   "x": 367,
+   "y": 453,
    "cloak": "#4a8a4a",
    "skin": "#c89068",
    "role": "Cellar hand at Imperial Rice Winery",
    "where": "Kingdom 8",
    "lines": [
-    "Ilan Fairweather, field hand. Golden rice wine are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Zuri Rook, field hand. Golden rice wine are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
     "Whoever owns Imperial Rice Winery, I am staying. The rows know my hands. That is the arrangement.",
     "The best part of the day is the hour before the sun is high, when everything smells of green."
    ],
    "proposed": true,
    "still": true,
-   "act": "stirs the must",
+   "act": "tastes a cask",
    "hand": "imperial_rice_winery",
    "bio": "Cellar hand at Imperial Rice Winery. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -14121,7 +14121,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "labels a case",
+   "act": "checks the bungs",
    "hand": "imperial_rice_winery",
    "bio": "Cellar hand at Imperial Rice Winery. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -14222,7 +14222,7 @@
      "toast": "The last harvest",
      "log": "Helped Madame Calla Brightwater bring in a last harvest",
      "lines": [
-      "Six baskets of asian pears, and still warm from the sun. Calla turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "Six {unit} of asian pears, and still warm from the sun. Calla turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
       "'I knew I could not leave the place on a poor note. If you buy Silver Orchard Winery, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
@@ -14244,7 +14244,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "stirs the must",
+   "act": "tastes a cask",
    "hand": "silver_orchard_winery",
    "bio": "Cellar hand at Silver Orchard Winery. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -14268,7 +14268,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "labels a case",
+   "act": "checks the bungs",
    "hand": "silver_orchard_winery",
    "bio": "Cellar hand at Silver Orchard Winery. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -14292,7 +14292,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "sweeps the cellar",
+   "act": "polishes bottles",
    "hand": "silver_orchard_winery",
    "bio": "Cellar hand at Silver Orchard Winery. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -14393,7 +14393,7 @@
      "toast": "The last harvest",
      "log": "Helped Captain Raul Pemberton bring in a last harvest",
      "lines": [
-      "Six baskets of pineapple, and still warm from the sun. Captain turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "Six {unit} of pineapple, and still warm from the sun. Captain turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
       "'I knew I could not leave the place on a poor note. If you buy Sunset Coast Winery, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
@@ -14415,7 +14415,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "stirs the must",
+   "act": "polishes bottles",
    "hand": "sunset_winery",
    "bio": "Cellar hand at Sunset Coast Winery. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -14439,7 +14439,7 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "labels a case",
+   "act": "hauls crates",
    "hand": "sunset_winery",
    "bio": "Cellar hand at Sunset Coast Winery. PROPOSED character, DRAFT lines.",
    "likes": [
@@ -14463,9 +14463,645 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "sweeps the cellar",
+   "act": "rolls a barrel",
    "hand": "sunset_winery",
    "bio": "Cellar hand at Sunset Coast Winery. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mo_tropical_honey",
+   "name": "Uncle Maka Dellacroix",
+   "x": 384,
+   "y": 259,
+   "cloak": "#c88a28",
+   "skin": "#d8a878",
+   "role": "Owner of Tropical Honey Farm",
+   "where": "Sunmere Isle",
+   "lines": [
+    "Uncle Maka Dellacroix. Forty years I have worked these tropical hives. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am not tired of the work. I am tired of the stairs. There is a difference, and my doctor does not accept it.",
+    "The 2 hands know the fields better than I do now. Whoever takes over would be wise to listen to them."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "checks the hibiscus hives",
+   "manor": "tropical_honey",
+   "pitch": [
+    "Uncle Maka Dellacroix. Forty years I have worked these tropical hives. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am ready to retire, and I would like the place to go to someone who will keep the 2 hands on. They stay either way. That is the one thing I will not bargain about."
+   ],
+   "workers": [
+    "There are 2 of them, and each one has a row they would defend with their life. They stay on whoever owns the estate.",
+    "They are paid out of the sales, a fair wage, and they get the harvest feast. Treat them well and you will never hear a word of complaint."
+   ],
+   "later": "Of course. I will be here, doing the same chore I have done every morning for forty years.",
+   "sold": [
+    "Then it is yours. The keys are on the hook by the door, and the 2 hands are in the fields.",
+    "I will not go far. I will sit in the shade over there and criticise your pruning. Come and tell me how it is going.",
+    "Thank you. Truly."
+   ],
+   "retired": [
+    "I sit and watch the tropical hives grow. It is much more pleasant than the work.",
+    "Your pruning is fine. A little more to the left. No, the other left.",
+    "Some mornings I wander back to the farmhouse and forget it is not mine. The hands pretend not to notice."
+   ],
+   "bio": "Owner of Tropical Honey Farm, ready to retire. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "retireSpot": [
+    387,
+    259
+   ],
+   "visitSpot": [
+    390,
+    258
+   ],
+   "retiredAct": "sips tea on the bench",
+   "tea": [
+    "Uncle pours two cups. 'Sit. The farm runs fine without us for an hour.'",
+    "You talk about the tropical hives, the weather and nothing important. The tea goes cold and neither of you minds."
+   ],
+   "tips": [
+    "A good hibiscus honey year starts in the soil, not the calendar. Ask the hands which row is sulking.",
+    "Pay the hands on time and on good days, a little early. Nothing grows faster than loyalty.",
+    "Do not sell the whole crop on the first day of a rumor. Sell the second day, when everyone has calmed down."
+   ],
+   "family": [
+    "Uncle sets the cup down. 'I never had many visitors, before you.'",
+    "'This farm kept me company for forty years. Now you do. If you will have an old farmer for family, I would be glad.'",
+    "They squeeze your hand. 'Come by whenever. The bench is yours too.'"
+   ],
+   "gifts": {
+    "3": "Uncle presses a jar of hibiscus honey into your hands. 'From the best row. Do not tell the hands.'",
+    "7": "Uncle slips you a small purse. 'A retirement gift is supposed to go the other way, but I insist.'",
+    "12": "Uncle says quietly, 'The hands tell me the tropical hives look better than they have in years. Your estate earns a little extra, now: that is my blessing.'"
+   },
+   "quest": "last_harvest_tropical_honey",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "lhDone_tropical_honey"
+     ],
+     "atQuest": [
+      "last_harvest_tropical_honey",
+      1
+     ],
+     "has": {
+      "hibiscus_honey": 6
+     },
+     "take": {
+      "hibiscus_honey": 6
+     },
+     "set": [
+      "lhDone_tropical_honey"
+     ],
+     "toast": "The last harvest",
+     "log": "Helped Uncle Maka Dellacroix bring in a last harvest",
+     "lines": [
+      "Six jars of hibiscus honey, and still warm from the sun. Uncle turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "'I knew I could not leave the place on a poor note. If you buy Tropical Honey Farm, I will take ten percent off the price. It is the least I can do.'"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mh_tropical_honey_1",
+   "name": "Ryo Sato",
+   "x": 398,
+   "y": 253,
+   "cloak": "#3a7a8a",
+   "skin": "#a87848",
+   "role": "Beekeeper at Tropical Honey Farm",
+   "where": "Sunmere Isle",
+   "lines": [
+    "Ryo Sato, field hand. Hibiscus honey are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Tropical Honey Farm, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "carries a super",
+   "hand": "tropical_honey",
+   "bio": "Beekeeper at Tropical Honey Farm. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_tropical_honey_2",
+   "name": "Ilan Fairweather",
+   "x": 394,
+   "y": 259,
+   "cloak": "#8a6a3a",
+   "skin": "#7a4a2e",
+   "role": "Beekeeper at Tropical Honey Farm",
+   "where": "Sunmere Isle",
+   "lines": [
+    "Ilan Fairweather, field hand. Hibiscus honey are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Tropical Honey Farm, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "tends a hive",
+   "hand": "tropical_honey",
+   "bio": "Beekeeper at Tropical Honey Farm. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mo_highland_cattle",
+   "name": "Old Hamish Strand",
+   "x": 384,
+   "y": 185,
+   "cloak": "#7a6a4a",
+   "skin": "#c89068",
+   "role": "Owner of Highland Cattle Manor",
+   "where": "Sunmere Isle",
+   "lines": [
+    "Old Hamish Strand. Forty years I have worked these highland pastures. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am not tired of the work. I am tired of the stairs. There is a difference, and my doctor does not accept it.",
+    "The 3 hands know the fields better than I do now. Whoever takes over would be wise to listen to them."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "counts the herd",
+   "manor": "highland_cattle",
+   "pitch": [
+    "Old Hamish Strand. Forty years I have worked these highland pastures. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am ready to retire, and I would like the place to go to someone who will keep the 3 hands on. They stay either way. That is the one thing I will not bargain about."
+   ],
+   "workers": [
+    "There are 3 of them, and each one has a row they would defend with their life. They stay on whoever owns the estate.",
+    "They are paid out of the sales, a fair wage, and they get the harvest feast. Treat them well and you will never hear a word of complaint."
+   ],
+   "later": "Of course. I will be here, doing the same chore I have done every morning for forty years.",
+   "sold": [
+    "Then it is yours. The keys are on the hook by the door, and the 3 hands are in the fields.",
+    "I will not go far. I will sit in the shade over there and criticise your pruning. Come and tell me how it is going.",
+    "Thank you. Truly."
+   ],
+   "retired": [
+    "I sit and watch the highland pastures grow. It is much more pleasant than the work.",
+    "Your pruning is fine. A little more to the left. No, the other left.",
+    "Some mornings I wander back to the farmhouse and forget it is not mine. The hands pretend not to notice."
+   ],
+   "bio": "Owner of Highland Cattle Manor, ready to retire. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "retireSpot": [
+    387,
+    185
+   ],
+   "visitSpot": [
+    390,
+    184
+   ],
+   "retiredAct": "sips tea on the bench",
+   "tea": [
+    "Hamish pours two cups. 'Sit. The farm runs fine without us for an hour.'",
+    "You talk about the highland pastures, the weather and nothing important. The tea goes cold and neither of you minds."
+   ],
+   "tips": [
+    "A good premium highland milk year starts in the soil, not the calendar. Ask the hands which row is sulking.",
+    "Pay the hands on time and on good days, a little early. Nothing grows faster than loyalty.",
+    "Do not sell the whole crop on the first day of a rumor. Sell the second day, when everyone has calmed down."
+   ],
+   "family": [
+    "Hamish sets the cup down. 'I never had many visitors, before you.'",
+    "'This farm kept me company for forty years. Now you do. If you will have an old farmer for family, I would be glad.'",
+    "They squeeze your hand. 'Come by whenever. The bench is yours too.'"
+   ],
+   "gifts": {
+    "3": "Hamish presses a pail of premium highland milk into your hands. 'From the best row. Do not tell the hands.'",
+    "7": "Hamish slips you a small purse. 'A retirement gift is supposed to go the other way, but I insist.'",
+    "12": "Hamish says quietly, 'The hands tell me the highland pastures look better than they have in years. Your estate earns a little extra, now: that is my blessing.'"
+   },
+   "quest": "last_harvest_highland_cattle",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "lhDone_highland_cattle"
+     ],
+     "atQuest": [
+      "last_harvest_highland_cattle",
+      1
+     ],
+     "has": {
+      "premium_milk": 6
+     },
+     "take": {
+      "premium_milk": 6
+     },
+     "set": [
+      "lhDone_highland_cattle"
+     ],
+     "toast": "The last harvest",
+     "log": "Helped Old Hamish Strand bring in a last harvest",
+     "lines": [
+      "Six pails of premium highland milk, and still warm from the sun. Hamish turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "'I knew I could not leave the place on a poor note. If you buy Highland Cattle Manor, I will take ten percent off the price. It is the least I can do.'"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mh_highland_cattle_1",
+   "name": "Tavi Fairweather",
+   "x": 402,
+   "y": 181,
+   "cloak": "#8a6a3a",
+   "skin": "#a87848",
+   "role": "Ranch hand at Highland Cattle Manor",
+   "where": "Sunmere Isle",
+   "lines": [
+    "Tavi Fairweather, field hand. Premium highland milk are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Highland Cattle Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "brushes a calf",
+   "hand": "highland_cattle",
+   "bio": "Ranch hand at Highland Cattle Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_highland_cattle_2",
+   "name": "Soa Rook",
+   "x": 396,
+   "y": 179,
+   "cloak": "#8a6a3a",
+   "skin": "#d8a878",
+   "role": "Ranch hand at Highland Cattle Manor",
+   "where": "Sunmere Isle",
+   "lines": [
+    "Soa Rook, field hand. Premium highland milk are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Highland Cattle Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "forks hay",
+   "hand": "highland_cattle",
+   "bio": "Ranch hand at Highland Cattle Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_highland_cattle_3",
+   "name": "Noa Haru",
+   "x": 392,
+   "y": 179,
+   "cloak": "#4a8a4a",
+   "skin": "#7a4a2e",
+   "role": "Ranch hand at Highland Cattle Manor",
+   "where": "Sunmere Isle",
+   "lines": [
+    "Noa Haru, field hand. Premium highland milk are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Highland Cattle Manor, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "mends the fence",
+   "hand": "highland_cattle",
+   "bio": "Ranch hand at Highland Cattle Manor. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mo_green_valley_ranch",
+   "name": "Rancher Gudrun Alder",
+   "x": 354,
+   "y": 501,
+   "cloak": "#5a8a4a",
+   "skin": "#c89068",
+   "role": "Owner of Green Valley Cattle Ranch",
+   "where": "Kingdom 8",
+   "lines": [
+    "Rancher Gudrun Alder. Forty years I have worked these green pastures. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am not tired of the work. I am tired of the stairs. There is a difference, and my doctor does not accept it.",
+    "The 3 hands know the fields better than I do now. Whoever takes over would be wise to listen to them."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "brushes a calf",
+   "manor": "green_valley_ranch",
+   "pitch": [
+    "Rancher Gudrun Alder. Forty years I have worked these green pastures. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am ready to retire, and I would like the place to go to someone who will keep the 3 hands on. They stay either way. That is the one thing I will not bargain about."
+   ],
+   "workers": [
+    "There are 3 of them, and each one has a row they would defend with their life. They stay on whoever owns the estate.",
+    "They are paid out of the sales, a fair wage, and they get the harvest feast. Treat them well and you will never hear a word of complaint."
+   ],
+   "later": "Of course. I will be here, doing the same chore I have done every morning for forty years.",
+   "sold": [
+    "Then it is yours. The keys are on the hook by the door, and the 3 hands are in the fields.",
+    "I will not go far. I will sit in the shade over there and criticise your pruning. Come and tell me how it is going.",
+    "Thank you. Truly."
+   ],
+   "retired": [
+    "I sit and watch the green pastures grow. It is much more pleasant than the work.",
+    "Your pruning is fine. A little more to the left. No, the other left.",
+    "Some mornings I wander back to the farmhouse and forget it is not mine. The hands pretend not to notice."
+   ],
+   "bio": "Owner of Green Valley Cattle Ranch, ready to retire. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "retireSpot": [
+    357,
+    501
+   ],
+   "visitSpot": [
+    360,
+    500
+   ],
+   "retiredAct": "sips tea on the bench",
+   "tea": [
+    "Rancher pours two cups. 'Sit. The farm runs fine without us for an hour.'",
+    "You talk about the green pastures, the weather and nothing important. The tea goes cold and neither of you minds."
+   ],
+   "tips": [
+    "A good milk year starts in the soil, not the calendar. Ask the hands which row is sulking.",
+    "Pay the hands on time and on good days, a little early. Nothing grows faster than loyalty.",
+    "Do not sell the whole crop on the first day of a rumor. Sell the second day, when everyone has calmed down."
+   ],
+   "family": [
+    "Rancher sets the cup down. 'I never had many visitors, before you.'",
+    "'This farm kept me company for forty years. Now you do. If you will have an old farmer for family, I would be glad.'",
+    "They squeeze your hand. 'Come by whenever. The bench is yours too.'"
+   ],
+   "gifts": {
+    "3": "Rancher presses a pail of milk into your hands. 'From the best row. Do not tell the hands.'",
+    "7": "Rancher slips you a small purse. 'A retirement gift is supposed to go the other way, but I insist.'",
+    "12": "Rancher says quietly, 'The hands tell me the green pastures look better than they have in years. Your estate earns a little extra, now: that is my blessing.'"
+   },
+   "quest": "last_harvest_green_valley_ranch",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "lhDone_green_valley_ranch"
+     ],
+     "atQuest": [
+      "last_harvest_green_valley_ranch",
+      1
+     ],
+     "has": {
+      "milk": 6
+     },
+     "take": {
+      "milk": 6
+     },
+     "set": [
+      "lhDone_green_valley_ranch"
+     ],
+     "toast": "The last harvest",
+     "log": "Helped Rancher Gudrun Alder bring in a last harvest",
+     "lines": [
+      "Six pails of milk, and still warm from the sun. Rancher turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "'I knew I could not leave the place on a poor note. If you buy Green Valley Cattle Ranch, I will take ten percent off the price. It is the least I can do.'"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mh_green_valley_ranch_1",
+   "name": "Wen Okoye",
+   "x": 369,
+   "y": 500,
+   "cloak": "#4a8a4a",
+   "skin": "#a87848",
+   "role": "Ranch hand at Green Valley Cattle Ranch",
+   "where": "Kingdom 8",
+   "lines": [
+    "Wen Okoye, field hand. Milk are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Green Valley Cattle Ranch, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "milks a cow",
+   "hand": "green_valley_ranch",
+   "bio": "Ranch hand at Green Valley Cattle Ranch. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_green_valley_ranch_2",
+   "name": "Oren Haru",
+   "x": 371,
+   "y": 495,
+   "cloak": "#8a6a3a",
+   "skin": "#7a4a2e",
+   "role": "Ranch hand at Green Valley Cattle Ranch",
+   "where": "Kingdom 8",
+   "lines": [
+    "Oren Haru, field hand. Milk are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Green Valley Cattle Ranch, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "feeds the herd",
+   "hand": "green_valley_ranch",
+   "bio": "Ranch hand at Green Valley Cattle Ranch. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_green_valley_ranch_3",
+   "name": "Teo Moreau",
+   "x": 376,
+   "y": 502,
+   "cloak": "#4a8a4a",
+   "skin": "#7a4a2e",
+   "role": "Ranch hand at Green Valley Cattle Ranch",
+   "where": "Kingdom 8",
+   "lines": [
+    "Teo Moreau, field hand. Milk are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Green Valley Cattle Ranch, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "brushes a calf",
+   "hand": "green_valley_ranch",
+   "bio": "Ranch hand at Green Valley Cattle Ranch. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mo_golden_blossom_apiary",
+   "name": "Auntie Fenmei Rook",
+   "x": 592,
+   "y": 501,
+   "cloak": "#d8a830",
+   "skin": "#a87848",
+   "role": "Owner of Golden Blossom Apiary",
+   "where": "Kingdom 8",
+   "lines": [
+    "Auntie Fenmei Rook. Forty years I have worked these blossom hives. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am not tired of the work. I am tired of the stairs. There is a difference, and my doctor does not accept it.",
+    "The 2 hands know the fields better than I do now. Whoever takes over would be wise to listen to them."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "smokes the hives",
+   "manor": "golden_blossom_apiary",
+   "pitch": [
+    "Auntie Fenmei Rook. Forty years I have worked these blossom hives. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am ready to retire, and I would like the place to go to someone who will keep the 2 hands on. They stay either way. That is the one thing I will not bargain about."
+   ],
+   "workers": [
+    "There are 2 of them, and each one has a row they would defend with their life. They stay on whoever owns the estate.",
+    "They are paid out of the sales, a fair wage, and they get the harvest feast. Treat them well and you will never hear a word of complaint."
+   ],
+   "later": "Of course. I will be here, doing the same chore I have done every morning for forty years.",
+   "sold": [
+    "Then it is yours. The keys are on the hook by the door, and the 2 hands are in the fields.",
+    "I will not go far. I will sit in the shade over there and criticise your pruning. Come and tell me how it is going.",
+    "Thank you. Truly."
+   ],
+   "retired": [
+    "I sit and watch the blossom hives grow. It is much more pleasant than the work.",
+    "Your pruning is fine. A little more to the left. No, the other left.",
+    "Some mornings I wander back to the farmhouse and forget it is not mine. The hands pretend not to notice."
+   ],
+   "bio": "Owner of Golden Blossom Apiary, ready to retire. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "retireSpot": [
+    595,
+    501
+   ],
+   "visitSpot": [
+    598,
+    500
+   ],
+   "retiredAct": "sips tea on the bench",
+   "tea": [
+    "Auntie pours two cups. 'Sit. The farm runs fine without us for an hour.'",
+    "You talk about the blossom hives, the weather and nothing important. The tea goes cold and neither of you minds."
+   ],
+   "tips": [
+    "A good floral honey year starts in the soil, not the calendar. Ask the hands which row is sulking.",
+    "Pay the hands on time and on good days, a little early. Nothing grows faster than loyalty.",
+    "Do not sell the whole crop on the first day of a rumor. Sell the second day, when everyone has calmed down."
+   ],
+   "family": [
+    "Auntie sets the cup down. 'I never had many visitors, before you.'",
+    "'This farm kept me company for forty years. Now you do. If you will have an old farmer for family, I would be glad.'",
+    "They squeeze your hand. 'Come by whenever. The bench is yours too.'"
+   ],
+   "gifts": {
+    "3": "Auntie presses a jar of floral honey into your hands. 'From the best row. Do not tell the hands.'",
+    "7": "Auntie slips you a small purse. 'A retirement gift is supposed to go the other way, but I insist.'",
+    "12": "Auntie says quietly, 'The hands tell me the blossom hives look better than they have in years. Your estate earns a little extra, now: that is my blessing.'"
+   },
+   "quest": "last_harvest_golden_blossom_apiary",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "lhDone_golden_blossom_apiary"
+     ],
+     "atQuest": [
+      "last_harvest_golden_blossom_apiary",
+      1
+     ],
+     "has": {
+      "floral_honey": 6
+     },
+     "take": {
+      "floral_honey": 6
+     },
+     "set": [
+      "lhDone_golden_blossom_apiary"
+     ],
+     "toast": "The last harvest",
+     "log": "Helped Auntie Fenmei Rook bring in a last harvest",
+     "lines": [
+      "Six jars of floral honey, and still warm from the sun. Auntie turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "'I knew I could not leave the place on a poor note. If you buy Golden Blossom Apiary, I will take ten percent off the price. It is the least I can do.'"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mh_golden_blossom_apiary_1",
+   "name": "Ryo Quill",
+   "x": 606,
+   "y": 500,
+   "cloak": "#8a6a3a",
+   "skin": "#a87848",
+   "role": "Beekeeper at Golden Blossom Apiary",
+   "where": "Kingdom 8",
+   "lines": [
+    "Ryo Quill, field hand. Floral honey are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Golden Blossom Apiary, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "smokes the frames",
+   "hand": "golden_blossom_apiary",
+   "bio": "Beekeeper at Golden Blossom Apiary. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_golden_blossom_apiary_2",
+   "name": "Zuri Haru",
+   "x": 610,
+   "y": 499,
+   "cloak": "#8a6a3a",
+   "skin": "#d8a878",
+   "role": "Beekeeper at Golden Blossom Apiary",
+   "where": "Kingdom 8",
+   "lines": [
+    "Zuri Haru, field hand. Floral honey are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Golden Blossom Apiary, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "checks the comb",
+   "hand": "golden_blossom_apiary",
+   "bio": "Beekeeper at Golden Blossom Apiary. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
