@@ -6168,6 +6168,233 @@
      "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
     }
    ]
+  },
+  "mn_crimson_flower_winery": {
+   "keeper": "Dame Hibiki Alvarado",
+   "greeting": "Welcome to Crimson Flower Winery. Taste first, buy second, and mind the barrels.",
+   "buys": [
+    "grain",
+    "hibiscus",
+    "honey",
+    "logs",
+    "passion_fruit"
+   ],
+   "sells": [
+    {
+     "id": "buy_passion_fruit_wine",
+     "name": "Passion Fruit Wine",
+     "price": 76,
+     "give": {
+      "passion_fruit_wine": 1
+     }
+    },
+    {
+     "id": "buy_hibiscus_reserve",
+     "name": "Hibiscus Reserve",
+     "price": 76,
+     "give": {
+      "hibiscus_reserve": 1
+     }
+    },
+    {
+     "id": "buy_passion_fruit",
+     "name": "Passion fruit",
+     "price": 16,
+     "give": {
+      "passion_fruit": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot on the veranda",
+     "kind": "rest",
+     "fee": 4,
+     "freeWith": "crimson_flower_winery",
+     "blurb": "Rest an hour and heal fully. Free for the owner."
+    },
+    {
+     "id": "night",
+     "name": "The farmhouse bed",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "freeWith": "crimson_flower_winery",
+     "manaFull": true,
+     "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
+    }
+   ]
+  },
+  "mn_imperial_rice_winery": {
+   "keeper": "Elder Takumi Reyes",
+   "greeting": "Welcome to Imperial Rice Winery. Taste first, buy second, and mind the barrels.",
+   "buys": [
+    "grain",
+    "honey",
+    "logs",
+    "rice"
+   ],
+   "sells": [
+    {
+     "id": "buy_golden_rice_wine",
+     "name": "Golden Rice Wine",
+     "price": 46,
+     "give": {
+      "golden_rice_wine": 1
+     }
+    },
+    {
+     "id": "buy_imperial_reserve",
+     "name": "Imperial Reserve",
+     "price": 64,
+     "give": {
+      "imperial_reserve": 1
+     }
+    },
+    {
+     "id": "buy_rice",
+     "name": "Rice",
+     "price": 6,
+     "give": {
+      "rice": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot on the veranda",
+     "kind": "rest",
+     "fee": 4,
+     "freeWith": "imperial_rice_winery",
+     "blurb": "Rest an hour and heal fully. Free for the owner."
+    },
+    {
+     "id": "night",
+     "name": "The farmhouse bed",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "freeWith": "imperial_rice_winery",
+     "manaFull": true,
+     "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
+    }
+   ]
+  },
+  "mn_silver_orchard_winery": {
+   "keeper": "Madame Calla Brightwater",
+   "greeting": "Welcome to Silver Orchard Winery. Taste first, buy second, and mind the barrels.",
+   "buys": [
+    "asian_pear",
+    "grain",
+    "honey",
+    "logs",
+    "mandarin"
+   ],
+   "sells": [
+    {
+     "id": "buy_asian_pear_wine",
+     "name": "Asian Pear Wine",
+     "price": 66,
+     "give": {
+      "asian_pear_wine": 1
+     }
+    },
+    {
+     "id": "buy_mandarin_blossom_wine",
+     "name": "Mandarin Blossom Wine",
+     "price": 62,
+     "give": {
+      "mandarin_blossom_wine": 1
+     }
+    },
+    {
+     "id": "buy_asian_pear",
+     "name": "Asian pears",
+     "price": 14,
+     "give": {
+      "asian_pear": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot on the veranda",
+     "kind": "rest",
+     "fee": 4,
+     "freeWith": "silver_orchard_winery",
+     "blurb": "Rest an hour and heal fully. Free for the owner."
+    },
+    {
+     "id": "night",
+     "name": "The farmhouse bed",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "freeWith": "silver_orchard_winery",
+     "manaFull": true,
+     "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
+    }
+   ]
+  },
+  "mn_sunset_winery": {
+   "keeper": "Captain Raul Pemberton",
+   "greeting": "Welcome to Sunset Coast Winery. Taste first, buy second, and mind the barrels.",
+   "buys": [
+    "grain",
+    "honey",
+    "logs",
+    "passion_fruit",
+    "pineapple"
+   ],
+   "sells": [
+    {
+     "id": "buy_pineapple_wine",
+     "name": "Pineapple Wine",
+     "price": 64,
+     "give": {
+      "pineapple_wine": 1
+     }
+    },
+    {
+     "id": "buy_tropical_gold_reserve",
+     "name": "Tropical Gold Reserve",
+     "price": 110,
+     "give": {
+      "tropical_gold_reserve": 1
+     }
+    },
+    {
+     "id": "buy_pineapple",
+     "name": "Pineapple",
+     "price": 12,
+     "give": {
+      "pineapple": 1
+     }
+    }
+   ],
+   "rooms": [
+    {
+     "id": "rest",
+     "name": "A cot on the veranda",
+     "kind": "rest",
+     "fee": 4,
+     "freeWith": "sunset_winery",
+     "blurb": "Rest an hour and heal fully. Free for the owner."
+    },
+    {
+     "id": "night",
+     "name": "The farmhouse bed",
+     "kind": "night",
+     "fee": 10,
+     "after": 18,
+     "freeWith": "sunset_winery",
+     "manaFull": true,
+     "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."
+    }
+   ]
   }
  },
  "investments": [

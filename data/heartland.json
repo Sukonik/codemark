@@ -75,7 +75,7 @@
    ],
    "crop": "pineapple",
    "hands": 3,
-   "price": null
+   "price": 8400
   },
   {
    "id": "mandarin_coast",
@@ -113,7 +113,7 @@
    ],
    "crop": "passion",
    "hands": 3,
-   "price": null
+   "price": 8800
   },
   {
    "id": "tropical_honey",
@@ -208,7 +208,7 @@
    ],
    "crop": "rice",
    "hands": 3,
-   "price": null
+   "price": 7200
   },
   {
    "id": "green_valley_ranch",
@@ -284,7 +284,7 @@
    ],
    "crop": "orchard",
    "hands": 3,
-   "price": null
+   "price": 7800
   },
   {
    "id": "golden_blossom_apiary",

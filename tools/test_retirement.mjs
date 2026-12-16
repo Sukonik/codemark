@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import * as G from '../js/state.js';
 const rd = f => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 const N = rd('data/npcs.json').npcs, Q = rd('data/quests.json').quests;
-const owners = N.filter(n => n.manor); assert.equal(owners.length, 8);
+const owners = N.filter(n => n.manor); assert.equal(owners.length, 12);
 for (const o of owners) {
   assert.ok(Q.find(q => q.id === 'last_harvest_' + o.manor && q.giver === o.id && q.reward.flags['lastHarvest_' + o.manor]), o.id + ' has The Last Harvest');
   assert.ok(o.retireSpot?.length === 2 && o.visitSpot?.length === 2 && o.tea.length === 2 && o.tips.length === 3 && o.family.length === 3 && o.gifts['3'] && o.gifts['7'] && o.gifts['12'] && o.stages[0].atQuest[0] === 'last_harvest_' + o.manor);

@@ -9504,11 +9504,11 @@
       {
         "name": "Lina Lindqvist",
         "where": "Sunmere Isle",
-        "who": "Field hand at Golden Pineapple Estate.",
+        "who": "Cellar hand at Sunset Coast Winery.",
         "unique": "Works on an established estate in Kingdom 8's countryside.",
         "design": {
-          "appearance": "Buzz hair, apron, herb.",
-          "signature": "herb",
+          "appearance": "Braid hair, dress, basket.",
+          "signature": "basket",
           "hook": "An estate that changes owners and keeps its people."
         },
         "setting": "Kingdom 8",
@@ -10484,6 +10484,231 @@
         "design": {
           "appearance": "Short hair, apron, satchel.",
           "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Dame Hibiki Alvarado",
+        "where": "Sunmere Isle",
+        "who": "Owner of Crimson Flower Winery, age 60.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, leather, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Hoku Tidewater",
+        "where": "Sunmere Isle",
+        "who": "Cellar hand at Crimson Flower Winery.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bun hair, dress, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ming Wu",
+        "where": "Sunmere Isle",
+        "who": "Cellar hand at Crimson Flower Winery.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Braid hair, dress, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ilan Loomis",
+        "where": "Sunmere Isle",
+        "who": "Cellar hand at Crimson Flower Winery.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bob hair, apron, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Elder Takumi Reyes",
+        "where": "Kingdom 8",
+        "who": "Owner of Imperial Rice Winery, age 74.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, apron, ladle.",
+          "signature": "ladle",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Teo Lindqvist",
+        "where": "Kingdom 8",
+        "who": "Cellar hand at Imperial Rice Winery.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, leather, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Ilan Fairweather",
+        "where": "Kingdom 8",
+        "who": "Cellar hand at Imperial Rice Winery.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Ponytail hair, leather, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Kalani Anwar",
+        "where": "Kingdom 8",
+        "who": "Cellar hand at Imperial Rice Winery.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Buzz hair, leather, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Madame Calla Brightwater",
+        "where": "Kingdom 8",
+        "who": "Owner of Silver Orchard Winery, age 66.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Bun hair, dress, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Elio Ferreira",
+        "where": "Kingdom 8",
+        "who": "Cellar hand at Silver Orchard Winery.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, apron, satchel.",
+          "signature": "satchel",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Zuri Tidewater",
+        "where": "Kingdom 8",
+        "who": "Cellar hand at Silver Orchard Winery.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Swept hair, coat, basket.",
+          "signature": "basket",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Hoku Sato",
+        "where": "Kingdom 8",
+        "who": "Cellar hand at Silver Orchard Winery.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, apron, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Captain Raul Pemberton",
+        "where": "Sunmere Isle",
+        "who": "Owner of Sunset Coast Winery, age 63.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, coat, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Tomas Tanaka",
+        "where": "Sunmere Isle",
+        "who": "Cellar hand at Sunset Coast Winery.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Slick hair, coat, herb.",
+          "signature": "herb",
+          "hook": "An estate that changes owners and keeps its people."
+        },
+        "setting": "Kingdom 8",
+        "kingdom": "Kingdom 8",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Pia Wu",
+        "where": "Sunmere Isle",
+        "who": "Cellar hand at Sunset Coast Winery.",
+        "unique": "Works on an established estate in Kingdom 8's countryside.",
+        "design": {
+          "appearance": "Short hair, coat, ladle.",
+          "signature": "ladle",
           "hook": "An estate that changes owners and keeps its people."
         },
         "setting": "Kingdom 8",
