@@ -31,10 +31,15 @@ M = {  # site id: owner, hands, look, roof, crops (first is the default), activi
  "silver_blossom": dict(owner=("Madame Ilse Quan", "female", 62), look="teahouse", roof="#b8b8d0", crops=["asian_pear", "kiwi", "mandarin"], act="prunes a pear tree", theme="blossom orchards", place="Kingdom 8"),
  "golden_harvest": dict(owner=("Dowager Suyin Hale", "female", 64), look="longhouse", roof="#c8a030", crops=["rice", "cabbage", "soybeans"], act="walks the paddy edges", theme="rice paddies", place="Kingdom 8"),
  "emerald_fields": dict(owner=("Old Teo Abara", "male", 68), look="shoin", roof="#3a8a4a", crops=["soybeans", "long_beans", "cabbage"], act="ties up the bean poles", theme="bean fields", place="Kingdom 8"),
+ "imperial_rice_winery": dict(kind="winery", price=7200, owner=("Elder Takumi Reyes", "male", 74), look="sakagura", roof="#c8b078", act="tastes the new rice wine", theme="rice cellars", place="Kingdom 8", wines=[("golden_rice_wine", "Golden Rice Wine", {"rice": 3}, "#e8c860"), ("imperial_reserve", "Imperial Reserve", {"rice": 7}, "#c89030")]),
+ "silver_orchard_winery": dict(kind="winery", price=7800, owner=("Madame Calla Brightwater", "female", 66), look="machiya", roof="#9aa8c0", act="checks the pear barrels", theme="orchard casks", place="Kingdom 8", wines=[("asian_pear_wine", "Asian Pear Wine", {"asian_pear": 3}, "#d8d890"), ("mandarin_blossom_wine", "Mandarin Blossom Wine", {"mandarin": 3}, "#f0a040")]),
+ "sunset_winery": dict(kind="winery", price=8400, owner=("Captain Raul Pemberton", "male", 63), look="stilt", roof="#e0703a", act="watches the sunset barrels", theme="sunset terraces", place="Sunmere Isle", wines=[("pineapple_wine", "Pineapple Wine", {"pineapple": 3}, "#f0d040"), ("tropical_gold_reserve", "Tropical Gold Reserve", {"pineapple": 4, "passion_fruit": 3}, "#e8a820")]),
+ "crimson_flower_winery": dict(kind="winery", price=8800, owner=("Dame Hibiki Alvarado", "female", 60), look="lotus", roof="#b82a4a", act="arranges hibiscus petals", theme="flower presses", place="Sunmere Isle", wines=[("passion_fruit_wine", "Passion Fruit Wine", {"passion_fruit": 3}, "#a04a9a"), ("hibiscus_reserve", "Hibiscus Reserve", {"hibiscus": 5}, "#c82a4a")]),
  "mandarin_coast": dict(owner=("Bao Tideman", "male", 69), look="shoin", roof="#e07a2a", crops=["mandarin", "passion_fruit", "asian_pear"], act="sorts mandarins", theme="mandarin terraces", place="Sunmere Isle"),
 }
 FIRST = ["Anahi", "Tomas", "Wen", "Kofi", "Maile", "Ravi", "Suki", "Dao", "Lina", "Hoku", "Mirai", "Joss", "Pia", "Teo", "Nami", "Oren", "Zuri", "Kalani", "Bree", "Ilan", "Yara", "Ming", "Soa", "Tavi", "Elio", "Noa", "Ryo", "Fen", "Isa", "Kito"]
 LAST = ["Marsh", "Tidewater", "Loomis", "Pell", "Anwar", "Delacroix", "Wu", "Fairweather", "Okoye", "Sato", "Bellamy", "Rook", "Tanaka", "Quill", "Moreau", "Haru", "Lindqvist", "Abara", "Ferreira", "Khan"]
+WACT = ["rolls a barrel", "tastes a cask", "checks the bungs", "polishes bottles", "hauls crates", "stirs the must", "labels a case", "sweeps the cellar"]
 HACT = ["weeds a row", "carries a basket", "checks the leaves", "waters the beds", "ties the stakes", "hums to the crops", "sharpens a hoe", "stacks crates"]
 rng = random.Random(391)
 def hand_look(gender):
@@ -51,9 +56,11 @@ def free_tile(rect, tiles, avoid):
 W["buildings"] = [b for b in W["buildings"] if not b["id"].startswith("mn_") and not b["id"].startswith("ms_")]
 for site in HL["sites"]:
     sid = site["id"]
-    if sid not in M or site["kind"] != "manor": continue
+    if sid not in M or site["kind"] not in ("manor", "winery"): continue
     rng.seed("manor-" + sid)                                       # each estate has its own stable cast
-    m = M[sid]; x, y, w, h = site["rect"]; name = site["name"]; hands = site["hands"]; price = site["price"]; crop0 = m["crops"][0]
+    m = M[sid]; x, y, w, h = site["rect"]; name = site["name"]; hands = site["hands"]; wine = m.get("kind") == "winery"
+    if wine: m["crops"] = list(dict.fromkeys(k for wn in m["wines"] for k in wn[2])); site["price"] = m["price"]
+    price = site["price"]; crop0 = m["crops"][0]
     shop = "mn_" + sid; bx, by, bw, bh = x + 2, y + 3, 8, 5
     for j in range(by, by + bh):
         for i in range(bx, bx + bw): g.put(i, j, "%")
@@ -62,20 +69,30 @@ for site in HL["sites"]:
     sx, sy = x + 12, y + 4
     for j in range(sy, sy + 3):
         for i in range(sx, sx + 5): g.put(i, j, "%")
-    W["buildings"].append({"id": "ms_" + sid, "name": name + " Storehouse", "kind": "hall", "look": "leanto", "x": sx, "y": sy, "w": 5, "h": 3, "roof": "#8a6a3a", "door": [sx + 2, sy + 3], "keeper": "Crate stack",
+    W["buildings"].append({"id": "ms_" + sid, "name": name + (" Cellar" if wine else " Storehouse"), "kind": "hall", "look": "leanto", "x": sx, "y": sy, "w": 5, "h": 3, "roof": "#8a6a3a", "door": [sx + 2, sy + 3], "keeper": "Crate stack",
         "lines": [f"Sacks, crates and baskets of {', '.join(IT_N.lower() for IT_N in [next(i['name'] for i in IT['items'] if i['id'] == c) for c in m['crops']])}, stacked to the beams.", "A tally board by the door has a tidy column for every harvest this year.", f"The hands of {name} keep this place swept, and it shows."]})
     # the business: a venture on the brewery rules; output is set so a full crew pays the deed back in about 55 days (after wages)
-    mult = 1 + 0.10 * hands; target = price / 55 + hands * 6; choices = []
-    for c in m["crops"]:
-        per = max(1, math.ceil(target / (8 * mult * val[c]))); choices.append({"id": c, "label": next(i["name"] for i in IT["items"] if i["id"] == c), "needs": {}, "makes": {c: per}})
-    first = choices[0]; est = round(8 * first["makes"][crop0] * val[crop0] * mult - hands * 6)
-    V = {"id": sid, "name": name, "skill": "farming", "seller": m["owner"][0], "deed": {"shop": shop, "cost": price}, "choices": choices, "needs": {}, "makes": first["makes"], "minutes": 120, "capacity": first["makes"][crop0] * 12, "xp": 6, "handXp": 14,
+    mult = 1 + 0.10 * hands; target = price / (50 if wine else 55) + hands * 6; choices = []
+    if wine:   # a winery turns what the farms grow into wine; the wine's price is set so a full cellar pays the deed back in about 50 days (ingredients bought, wages paid)
+        for wid, wname, needs, wcol in m["wines"]:
+            cost = sum(val[k] * n for k, n in needs.items()); wv = math.ceil((target + 8 * cost) / (8 * mult)); val[wid] = wv
+            if wid not in {i["id"] for i in IT["items"]}: IT["items"].append({"id": wid, "name": wname, "value": wv, "color": wcol, "icon": "bottle", "cat": "drink", "use": {"heal": 10, "label": "Drink"}, "blurb": f"{wname}, from {name}. A regional wine of Kingdom 8. DRAFT."})
+            else: next(i for i in IT["items"] if i["id"] == wid)["value"] = wv
+            choices.append({"id": wid, "label": wname, "needs": dict(needs), "makes": {wid: 1}})
+        first = choices[0]; est = round(8 * val[first["makes"] and list(first["makes"])[0]] * mult - 8 * sum(val[k] * n for k, n in first["needs"].items()) - hands * 6)
+    else:
+        for c in m["crops"]:
+            per = max(1, math.ceil(target / (8 * mult * val[c]))); choices.append({"id": c, "label": next(i["name"] for i in IT["items"] if i["id"] == c), "needs": {}, "makes": {c: per}})
+        first = choices[0]; est = round(8 * first["makes"][crop0] * val[crop0] * mult - hands * 6)
+    out0 = list(first["makes"])[0]
+    V = {"id": sid, "name": name, "skill": "brewing" if wine else "farming", "seller": m["owner"][0], "deed": {"shop": shop, "cost": price}, "choices": choices, "needs": first["needs"], "makes": first["makes"], "minutes": 120, "capacity": first["makes"][out0] * 12, "xp": 6, "handXp": 14,
          "fieldHands": hands, "handWage": 6, "estDaily": est, "manager": {"cost": 300, "cutPct": 10, "batchesPerDay": 8}, "staff": {"cost": 60, "max": hands + 2, "bonusPct": 10},
-         "upgrades": [{"id": "oven", "name": "Second harvest", "cost": 900, "desc": "A second planting cycle: twice the harvests a day."}],
-         "blurb": f"An established estate on {m['place']}. The owner is ready to retire and the {hands} field hands stay on. Fields of {', '.join(c['label'].lower() for c in choices)}."}
+         "upgrades": [{"id": "oven", "name": "Second cask room" if wine else "Second harvest", "cost": 1000 if wine else 900, "desc": "Twice the casks a day." if wine else "A second planting cycle: twice the harvests a day."}],
+         "blurb": (f"A regional winery on {m['place']}. The owner is ready to retire and the {hands} cellar hands stay on. Makes {', '.join(c['label'] for c in choices)} from the harvests of the estates (send a farm's harvest here, or let a managed farm supply it at dawn)." if wine else f"An established estate on {m['place']}. The owner is ready to retire and the {hands} field hands stay on. Fields of {', '.join(c['label'].lower() for c in choices)}.")}
     upsert(VN["ventures"], V)
     buys = sorted(set(m["crops"]) | {"honey", "logs", "grain"}); sells = [{"id": "buy_" + c, "name": next(i["name"] for i in IT["items"] if i["id"] == c), "price": val[c] * 2, "give": {c: 1}} for c in m["crops"]]
-    BZ["shops"][shop] = {"keeper": m["owner"][0], "greeting": f"Welcome to {name}. Mind the dog, and take your boots off for the beds.", "buys": buys, "sells": sells,
+    if wine: sells = [{"id": "buy_" + wid, "name": wname, "price": val[wid] * 2, "give": {wid: 1}} for wid, wname, _, _ in m["wines"]] + sells[:1]
+    BZ["shops"][shop] = {"keeper": m["owner"][0], "greeting": f"Welcome to {name}. " + ("Taste first, buy second, and mind the barrels." if wine else "Mind the dog, and take your boots off for the beds."), "buys": buys, "sells": sells,
         "rooms": [{"id": "rest", "name": "A cot on the veranda", "kind": "rest", "fee": 4, "freeWith": sid, "blurb": "Rest an hour and heal fully. Free for the owner."},
                   {"id": "night", "name": "The farmhouse bed", "kind": "night", "fee": 10, "after": 18, "freeWith": sid, "manaFull": True, "blurb": "Sleep until 6 am, heal fully and wake with your mana restored. Free for the owner. Open after 6 pm."}]}
     # the owner outside, then the field hands in the rows
@@ -123,15 +140,15 @@ for site in HL["sites"]:
         hg = rng.choice(["female", "male"]); hn = f"{rng.choice(FIRST)} {rng.choice(LAST)}"
         while hn in used: hn = f"{rng.choice(FIRST)} {rng.choice(LAST)}"
         used.add(hn); hid = f"mh_{sid}_{k + 1}"; t = free_tile((fx0, y + 2, x + w - 2, y + h - 3), "τρ.", avoid) or (fx0, y + 2 + k); avoid.append(t)
-        HL_ = hand_look(hg); act = HACT[(k + len(sid)) % len(HACT)]
+        HL_ = hand_look(hg); act = (WACT if wine else HACT)[(k + len(sid)) % len(HACT)]
         hl = [f"{hn}, field hand. {crops_txt.split(',')[0].capitalize()} are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
               f"Whoever owns {name}, I am staying. The rows know my hands. {'The new owner has been fair so far.' if False else 'That is the arrangement.'}", "The best part of the day is the hour before the sun is high, when everything smells of green."]
-        upsert(NJ["npcs"], {"id": hid, "name": hn, "x": t[0], "y": t[1], "cloak": HL_["primary"], "skin": HL_["skin"], "role": f"Field hand at {name}", "where": m["place"], "lines": hl, "proposed": True, "still": True, "act": act, "hand": sid,
-                            "bio": f"Field hand at {name}. PROPOSED character, DRAFT lines.", "likes": ["green_tea"], "tags": "original fantasy RPG Kingdom 8 character"})
+        upsert(NJ["npcs"], {"id": hid, "name": hn, "x": t[0], "y": t[1], "cloak": HL_["primary"], "skin": HL_["skin"], "role": ("Cellar hand at " if wine else "Field hand at ") + name, "where": m["place"], "lines": hl, "proposed": True, "still": True, "act": act, "hand": sid,
+                            "bio": ("Cellar hand at " if wine else "Field hand at ") + name + ". PROPOSED character, DRAFT lines.", "likes": ["green_tea"], "tags": "original fantasy RPG Kingdom 8 character"})
         rr = rec(hid, hn, 24 + (k * 7 + len(sid)) % 30, 53000 + len(people), HL_); rr["kingdom"] = "Kingdom 8 (" + m["place"] + ")"; rr["variant"] = "exp1_manor_" + hid; rr["species"] = "human"; SJ["people"][hid] = rr
-        people.append((hn, f"Field hand at {name}.", m["place"], HL_))
+        people.append((hn, ("Cellar hand at " if wine else "Field hand at ") + name + ".", m["place"], HL_))
 g.save(); W = g.W
-save("data/world.json", W); save("data/items.json", IT); save("data/businesses.json", BZ); save("data/ventures.json", VN); save("data/npcs.json", NJ); save("data/sprites.json", SJ)
+save("data/world.json", W); save("data/heartland.json", HL); save("data/items.json", IT); save("data/businesses.json", BZ); save("data/ventures.json", VN); save("data/npcs.json", NJ); save("data/sprites.json", SJ)
 grp = CH["people"].setdefault("Kingdom 8: estates (proposed)", [])
 for nm, who, place, L in people:
     upsert(grp, {"name": nm, "where": place, "who": who, "unique": "Works on an established estate in Kingdom 8's countryside.", "design": {"appearance": f"{L['hairstyle'].capitalize()} hair, {L['outfit']}, {L['prop']}.", "signature": L["prop"], "hook": "An estate that changes owners and keeps its people."}, "setting": "Kingdom 8", "kingdom": "Kingdom 8", "design_status": "draft", "proposed": True}, key="name")

@@ -3185,6 +3185,110 @@
    "icon": "watchcalc",
    "cat": "quest",
    "blurb": "A chunky resin watch with an eight-digit calculator and rubber keys. A very rare drop from creatures in the wild. While you carry it, your Transporter gains a Favorite tab: mark the ground you stand on, and travel back to it any time. It cannot be sold or dropped. DRAFT."
+  },
+  {
+   "id": "passion_fruit_wine",
+   "name": "Passion Fruit Wine",
+   "value": 38,
+   "color": "#a04a9a",
+   "icon": "bottle",
+   "cat": "drink",
+   "use": {
+    "heal": 10,
+    "label": "Drink"
+   },
+   "blurb": "Passion Fruit Wine, from Crimson Flower Winery. A regional wine of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "hibiscus_reserve",
+   "name": "Hibiscus Reserve",
+   "value": 38,
+   "color": "#c82a4a",
+   "icon": "bottle",
+   "cat": "drink",
+   "use": {
+    "heal": 10,
+    "label": "Drink"
+   },
+   "blurb": "Hibiscus Reserve, from Crimson Flower Winery. A regional wine of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "golden_rice_wine",
+   "name": "Golden Rice Wine",
+   "value": 23,
+   "color": "#e8c860",
+   "icon": "bottle",
+   "cat": "drink",
+   "use": {
+    "heal": 10,
+    "label": "Drink"
+   },
+   "blurb": "Golden Rice Wine, from Imperial Rice Winery. A regional wine of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "imperial_reserve",
+   "name": "Imperial Reserve",
+   "value": 32,
+   "color": "#c89030",
+   "icon": "bottle",
+   "cat": "drink",
+   "use": {
+    "heal": 10,
+    "label": "Drink"
+   },
+   "blurb": "Imperial Reserve, from Imperial Rice Winery. A regional wine of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "asian_pear_wine",
+   "name": "Asian Pear Wine",
+   "value": 33,
+   "color": "#d8d890",
+   "icon": "bottle",
+   "cat": "drink",
+   "use": {
+    "heal": 10,
+    "label": "Drink"
+   },
+   "blurb": "Asian Pear Wine, from Silver Orchard Winery. A regional wine of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "mandarin_blossom_wine",
+   "name": "Mandarin Blossom Wine",
+   "value": 31,
+   "color": "#f0a040",
+   "icon": "bottle",
+   "cat": "drink",
+   "use": {
+    "heal": 10,
+    "label": "Drink"
+   },
+   "blurb": "Mandarin Blossom Wine, from Silver Orchard Winery. A regional wine of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "pineapple_wine",
+   "name": "Pineapple Wine",
+   "value": 32,
+   "color": "#f0d040",
+   "icon": "bottle",
+   "cat": "drink",
+   "use": {
+    "heal": 10,
+    "label": "Drink"
+   },
+   "blurb": "Pineapple Wine, from Sunset Coast Winery. A regional wine of Kingdom 8. DRAFT."
+  },
+  {
+   "id": "tropical_gold_reserve",
+   "name": "Tropical Gold Reserve",
+   "value": 55,
+   "color": "#e8a820",
+   "icon": "bottle",
+   "cat": "drink",
+   "use": {
+    "heal": 10,
+    "label": "Drink"
+   },
+   "blurb": "Tropical Gold Reserve, from Sunset Coast Winery. A regional wine of Kingdom 8. DRAFT."
   }
  ],
  "fishing": {

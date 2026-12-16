@@ -13786,6 +13786,690 @@
     "green_tea"
    ],
    "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mo_crimson_flower_winery",
+   "name": "Dame Hibiki Alvarado",
+   "x": 414,
+   "y": 249,
+   "cloak": "#b82a4a",
+   "skin": "#7a4a2e",
+   "role": "Owner of Crimson Flower Winery",
+   "where": "Sunmere Isle",
+   "lines": [
+    "Dame Hibiki Alvarado. Forty years I have worked these flower presses. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am not tired of the work. I am tired of the stairs. There is a difference, and my doctor does not accept it.",
+    "The 3 hands know the fields better than I do now. Whoever takes over would be wise to listen to them."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "arranges hibiscus petals",
+   "manor": "crimson_flower_winery",
+   "pitch": [
+    "Dame Hibiki Alvarado. Forty years I have worked these flower presses. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am ready to retire, and I would like the place to go to someone who will keep the 3 hands on. They stay either way. That is the one thing I will not bargain about."
+   ],
+   "workers": [
+    "There are 3 of them, and each one has a row they would defend with their life. They stay on whoever owns the estate.",
+    "They are paid out of the sales, a fair wage, and they get the harvest feast. Treat them well and you will never hear a word of complaint."
+   ],
+   "later": "Of course. I will be here, doing the same chore I have done every morning for forty years.",
+   "sold": [
+    "Then it is yours. The keys are on the hook by the door, and the 3 hands are in the fields.",
+    "I will not go far. I will sit in the shade over there and criticise your pruning. Come and tell me how it is going.",
+    "Thank you. Truly."
+   ],
+   "retired": [
+    "I sit and watch the flower presses grow. It is much more pleasant than the work.",
+    "Your pruning is fine. A little more to the left. No, the other left.",
+    "Some mornings I wander back to the farmhouse and forget it is not mine. The hands pretend not to notice."
+   ],
+   "bio": "Owner of Crimson Flower Winery, ready to retire. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "retireSpot": [
+    417,
+    249
+   ],
+   "visitSpot": [
+    420,
+    248
+   ],
+   "retiredAct": "sips tea on the bench",
+   "tea": [
+    "Dame pours two cups. 'Sit. The farm runs fine without us for an hour.'",
+    "You talk about the flower presses, the weather and nothing important. The tea goes cold and neither of you minds."
+   ],
+   "tips": [
+    "A good passion fruit year starts in the soil, not the calendar. Ask the hands which row is sulking.",
+    "Pay the hands on time and on good days, a little early. Nothing grows faster than loyalty.",
+    "Do not sell the whole crop on the first day of a rumor. Sell the second day, when everyone has calmed down."
+   ],
+   "family": [
+    "Dame sets the cup down. 'I never had many visitors, before you.'",
+    "'This farm kept me company for forty years. Now you do. If you will have an old farmer for family, I would be glad.'",
+    "They squeeze your hand. 'Come by whenever. The bench is yours too.'"
+   ],
+   "gifts": {
+    "3": "Dame presses a basket of passion fruit into your hands. 'From the best row. Do not tell the hands.'",
+    "7": "Dame slips you a small purse. 'A retirement gift is supposed to go the other way, but I insist.'",
+    "12": "Dame says quietly, 'The hands tell me the flower presses look better than they have in years. Your estate earns a little extra, now: that is my blessing.'"
+   },
+   "quest": "last_harvest_crimson_flower_winery",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "lhDone_crimson_flower_winery"
+     ],
+     "atQuest": [
+      "last_harvest_crimson_flower_winery",
+      1
+     ],
+     "has": {
+      "passion_fruit": 6
+     },
+     "take": {
+      "passion_fruit": 6
+     },
+     "set": [
+      "lhDone_crimson_flower_winery"
+     ],
+     "toast": "The last harvest",
+     "log": "Helped Dame Hibiki Alvarado bring in a last harvest",
+     "lines": [
+      "Six baskets of passion fruit, and still warm from the sun. Dame turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "'I knew I could not leave the place on a poor note. If you buy Crimson Flower Winery, I will take ten percent off the price. It is the least I can do.'"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mh_crimson_flower_winery_1",
+   "name": "Hoku Tidewater",
+   "x": 430,
+   "y": 248,
+   "cloak": "#a85a3a",
+   "skin": "#c89068",
+   "role": "Cellar hand at Crimson Flower Winery",
+   "where": "Sunmere Isle",
+   "lines": [
+    "Hoku Tidewater, field hand. Passion fruit wine are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Crimson Flower Winery, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "stirs the must",
+   "hand": "crimson_flower_winery",
+   "bio": "Cellar hand at Crimson Flower Winery. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_crimson_flower_winery_2",
+   "name": "Ming Wu",
+   "x": 436,
+   "y": 251,
+   "cloak": "#a85a3a",
+   "skin": "#a87848",
+   "role": "Cellar hand at Crimson Flower Winery",
+   "where": "Sunmere Isle",
+   "lines": [
+    "Ming Wu, field hand. Passion fruit wine are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Crimson Flower Winery, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "labels a case",
+   "hand": "crimson_flower_winery",
+   "bio": "Cellar hand at Crimson Flower Winery. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_crimson_flower_winery_3",
+   "name": "Ilan Loomis",
+   "x": 429,
+   "y": 243,
+   "cloak": "#a85a3a",
+   "skin": "#a87848",
+   "role": "Cellar hand at Crimson Flower Winery",
+   "where": "Sunmere Isle",
+   "lines": [
+    "Ilan Loomis, field hand. Passion fruit wine are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Crimson Flower Winery, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "sweeps the cellar",
+   "hand": "crimson_flower_winery",
+   "bio": "Cellar hand at Crimson Flower Winery. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mo_imperial_rice_winery",
+   "name": "Elder Takumi Reyes",
+   "x": 354,
+   "y": 453,
+   "cloak": "#c8b078",
+   "skin": "#a87848",
+   "role": "Owner of Imperial Rice Winery",
+   "where": "Kingdom 8",
+   "lines": [
+    "Elder Takumi Reyes. Forty years I have worked these rice cellars. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am not tired of the work. I am tired of the stairs. There is a difference, and my doctor does not accept it.",
+    "The 3 hands know the fields better than I do now. Whoever takes over would be wise to listen to them."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "tastes the new rice wine",
+   "manor": "imperial_rice_winery",
+   "pitch": [
+    "Elder Takumi Reyes. Forty years I have worked these rice cellars. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am ready to retire, and I would like the place to go to someone who will keep the 3 hands on. They stay either way. That is the one thing I will not bargain about."
+   ],
+   "workers": [
+    "There are 3 of them, and each one has a row they would defend with their life. They stay on whoever owns the estate.",
+    "They are paid out of the sales, a fair wage, and they get the harvest feast. Treat them well and you will never hear a word of complaint."
+   ],
+   "later": "Of course. I will be here, doing the same chore I have done every morning for forty years.",
+   "sold": [
+    "Then it is yours. The keys are on the hook by the door, and the 3 hands are in the fields.",
+    "I will not go far. I will sit in the shade over there and criticise your pruning. Come and tell me how it is going.",
+    "Thank you. Truly."
+   ],
+   "retired": [
+    "I sit and watch the rice cellars grow. It is much more pleasant than the work.",
+    "Your pruning is fine. A little more to the left. No, the other left.",
+    "Some mornings I wander back to the farmhouse and forget it is not mine. The hands pretend not to notice."
+   ],
+   "bio": "Owner of Imperial Rice Winery, ready to retire. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "retireSpot": [
+    357,
+    453
+   ],
+   "visitSpot": [
+    360,
+    452
+   ],
+   "retiredAct": "sips tea on the bench",
+   "tea": [
+    "Elder pours two cups. 'Sit. The farm runs fine without us for an hour.'",
+    "You talk about the rice cellars, the weather and nothing important. The tea goes cold and neither of you minds."
+   ],
+   "tips": [
+    "A good rice year starts in the soil, not the calendar. Ask the hands which row is sulking.",
+    "Pay the hands on time and on good days, a little early. Nothing grows faster than loyalty.",
+    "Do not sell the whole crop on the first day of a rumor. Sell the second day, when everyone has calmed down."
+   ],
+   "family": [
+    "Elder sets the cup down. 'I never had many visitors, before you.'",
+    "'This farm kept me company for forty years. Now you do. If you will have an old farmer for family, I would be glad.'",
+    "They squeeze your hand. 'Come by whenever. The bench is yours too.'"
+   ],
+   "gifts": {
+    "3": "Elder presses a basket of rice into your hands. 'From the best row. Do not tell the hands.'",
+    "7": "Elder slips you a small purse. 'A retirement gift is supposed to go the other way, but I insist.'",
+    "12": "Elder says quietly, 'The hands tell me the rice cellars look better than they have in years. Your estate earns a little extra, now: that is my blessing.'"
+   },
+   "quest": "last_harvest_imperial_rice_winery",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "lhDone_imperial_rice_winery"
+     ],
+     "atQuest": [
+      "last_harvest_imperial_rice_winery",
+      1
+     ],
+     "has": {
+      "rice": 6
+     },
+     "take": {
+      "rice": 6
+     },
+     "set": [
+      "lhDone_imperial_rice_winery"
+     ],
+     "toast": "The last harvest",
+     "log": "Helped Elder Takumi Reyes bring in a last harvest",
+     "lines": [
+      "Six baskets of rice, and still warm from the sun. Elder turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "'I knew I could not leave the place on a poor note. If you buy Imperial Rice Winery, I will take ten percent off the price. It is the least I can do.'"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mh_imperial_rice_winery_1",
+   "name": "Teo Lindqvist",
+   "x": 369,
+   "y": 448,
+   "cloak": "#a85a3a",
+   "skin": "#c89068",
+   "role": "Cellar hand at Imperial Rice Winery",
+   "where": "Kingdom 8",
+   "lines": [
+    "Teo Lindqvist, field hand. Golden rice wine are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Imperial Rice Winery, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "hauls crates",
+   "hand": "imperial_rice_winery",
+   "bio": "Cellar hand at Imperial Rice Winery. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_imperial_rice_winery_2",
+   "name": "Ilan Fairweather",
+   "x": 372,
+   "y": 451,
+   "cloak": "#4a8a4a",
+   "skin": "#c89068",
+   "role": "Cellar hand at Imperial Rice Winery",
+   "where": "Kingdom 8",
+   "lines": [
+    "Ilan Fairweather, field hand. Golden rice wine are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Imperial Rice Winery, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "stirs the must",
+   "hand": "imperial_rice_winery",
+   "bio": "Cellar hand at Imperial Rice Winery. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_imperial_rice_winery_3",
+   "name": "Kalani Anwar",
+   "x": 374,
+   "y": 454,
+   "cloak": "#3a7a8a",
+   "skin": "#d8a878",
+   "role": "Cellar hand at Imperial Rice Winery",
+   "where": "Kingdom 8",
+   "lines": [
+    "Kalani Anwar, field hand. Golden rice wine are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Imperial Rice Winery, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "labels a case",
+   "hand": "imperial_rice_winery",
+   "bio": "Cellar hand at Imperial Rice Winery. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mo_silver_orchard_winery",
+   "name": "Madame Calla Brightwater",
+   "x": 592,
+   "y": 453,
+   "cloak": "#9aa8c0",
+   "skin": "#a87848",
+   "role": "Owner of Silver Orchard Winery",
+   "where": "Kingdom 8",
+   "lines": [
+    "Madame Calla Brightwater. Forty years I have worked these orchard casks. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am not tired of the work. I am tired of the stairs. There is a difference, and my doctor does not accept it.",
+    "The 3 hands know the fields better than I do now. Whoever takes over would be wise to listen to them."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "checks the pear barrels",
+   "manor": "silver_orchard_winery",
+   "pitch": [
+    "Madame Calla Brightwater. Forty years I have worked these orchard casks. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am ready to retire, and I would like the place to go to someone who will keep the 3 hands on. They stay either way. That is the one thing I will not bargain about."
+   ],
+   "workers": [
+    "There are 3 of them, and each one has a row they would defend with their life. They stay on whoever owns the estate.",
+    "They are paid out of the sales, a fair wage, and they get the harvest feast. Treat them well and you will never hear a word of complaint."
+   ],
+   "later": "Of course. I will be here, doing the same chore I have done every morning for forty years.",
+   "sold": [
+    "Then it is yours. The keys are on the hook by the door, and the 3 hands are in the fields.",
+    "I will not go far. I will sit in the shade over there and criticise your pruning. Come and tell me how it is going.",
+    "Thank you. Truly."
+   ],
+   "retired": [
+    "I sit and watch the orchard casks grow. It is much more pleasant than the work.",
+    "Your pruning is fine. A little more to the left. No, the other left.",
+    "Some mornings I wander back to the farmhouse and forget it is not mine. The hands pretend not to notice."
+   ],
+   "bio": "Owner of Silver Orchard Winery, ready to retire. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "retireSpot": [
+    595,
+    453
+   ],
+   "visitSpot": [
+    598,
+    452
+   ],
+   "retiredAct": "sips tea on the bench",
+   "tea": [
+    "Calla pours two cups. 'Sit. The farm runs fine without us for an hour.'",
+    "You talk about the orchard casks, the weather and nothing important. The tea goes cold and neither of you minds."
+   ],
+   "tips": [
+    "A good asian pears year starts in the soil, not the calendar. Ask the hands which row is sulking.",
+    "Pay the hands on time and on good days, a little early. Nothing grows faster than loyalty.",
+    "Do not sell the whole crop on the first day of a rumor. Sell the second day, when everyone has calmed down."
+   ],
+   "family": [
+    "Calla sets the cup down. 'I never had many visitors, before you.'",
+    "'This farm kept me company for forty years. Now you do. If you will have an old farmer for family, I would be glad.'",
+    "They squeeze your hand. 'Come by whenever. The bench is yours too.'"
+   ],
+   "gifts": {
+    "3": "Calla presses a basket of asian pears into your hands. 'From the best row. Do not tell the hands.'",
+    "7": "Calla slips you a small purse. 'A retirement gift is supposed to go the other way, but I insist.'",
+    "12": "Calla says quietly, 'The hands tell me the orchard casks look better than they have in years. Your estate earns a little extra, now: that is my blessing.'"
+   },
+   "quest": "last_harvest_silver_orchard_winery",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "lhDone_silver_orchard_winery"
+     ],
+     "atQuest": [
+      "last_harvest_silver_orchard_winery",
+      1
+     ],
+     "has": {
+      "asian_pear": 6
+     },
+     "take": {
+      "asian_pear": 6
+     },
+     "set": [
+      "lhDone_silver_orchard_winery"
+     ],
+     "toast": "The last harvest",
+     "log": "Helped Madame Calla Brightwater bring in a last harvest",
+     "lines": [
+      "Six baskets of asian pears, and still warm from the sun. Calla turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "'I knew I could not leave the place on a poor note. If you buy Silver Orchard Winery, I will take ten percent off the price. It is the least I can do.'"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mh_silver_orchard_winery_1",
+   "name": "Elio Ferreira",
+   "x": 609,
+   "y": 455,
+   "cloak": "#8a6a3a",
+   "skin": "#d8a878",
+   "role": "Cellar hand at Silver Orchard Winery",
+   "where": "Kingdom 8",
+   "lines": [
+    "Elio Ferreira, field hand. Asian pear wine are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Silver Orchard Winery, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "stirs the must",
+   "hand": "silver_orchard_winery",
+   "bio": "Cellar hand at Silver Orchard Winery. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_silver_orchard_winery_2",
+   "name": "Zuri Tidewater",
+   "x": 602,
+   "y": 451,
+   "cloak": "#8a6a3a",
+   "skin": "#7a4a2e",
+   "role": "Cellar hand at Silver Orchard Winery",
+   "where": "Kingdom 8",
+   "lines": [
+    "Zuri Tidewater, field hand. Asian pear wine are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Silver Orchard Winery, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "labels a case",
+   "hand": "silver_orchard_winery",
+   "bio": "Cellar hand at Silver Orchard Winery. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_silver_orchard_winery_3",
+   "name": "Hoku Sato",
+   "x": 609,
+   "y": 450,
+   "cloak": "#4a8a4a",
+   "skin": "#d8a878",
+   "role": "Cellar hand at Silver Orchard Winery",
+   "where": "Kingdom 8",
+   "lines": [
+    "Hoku Sato, field hand. Asian pear wine are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Silver Orchard Winery, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "sweeps the cellar",
+   "hand": "silver_orchard_winery",
+   "bio": "Cellar hand at Silver Orchard Winery. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mo_sunset_winery",
+   "name": "Captain Raul Pemberton",
+   "x": 414,
+   "y": 217,
+   "cloak": "#e0703a",
+   "skin": "#7a4a2e",
+   "role": "Owner of Sunset Coast Winery",
+   "where": "Sunmere Isle",
+   "lines": [
+    "Captain Raul Pemberton. Forty years I have worked these sunset terraces. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am not tired of the work. I am tired of the stairs. There is a difference, and my doctor does not accept it.",
+    "The 3 hands know the fields better than I do now. Whoever takes over would be wise to listen to them."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "watches the sunset barrels",
+   "manor": "sunset_winery",
+   "pitch": [
+    "Captain Raul Pemberton. Forty years I have worked these sunset terraces. The ground and I have an understanding, and it is mostly my knees that pay for it.",
+    "I am ready to retire, and I would like the place to go to someone who will keep the 3 hands on. They stay either way. That is the one thing I will not bargain about."
+   ],
+   "workers": [
+    "There are 3 of them, and each one has a row they would defend with their life. They stay on whoever owns the estate.",
+    "They are paid out of the sales, a fair wage, and they get the harvest feast. Treat them well and you will never hear a word of complaint."
+   ],
+   "later": "Of course. I will be here, doing the same chore I have done every morning for forty years.",
+   "sold": [
+    "Then it is yours. The keys are on the hook by the door, and the 3 hands are in the fields.",
+    "I will not go far. I will sit in the shade over there and criticise your pruning. Come and tell me how it is going.",
+    "Thank you. Truly."
+   ],
+   "retired": [
+    "I sit and watch the sunset terraces grow. It is much more pleasant than the work.",
+    "Your pruning is fine. A little more to the left. No, the other left.",
+    "Some mornings I wander back to the farmhouse and forget it is not mine. The hands pretend not to notice."
+   ],
+   "bio": "Owner of Sunset Coast Winery, ready to retire. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "retireSpot": [
+    417,
+    217
+   ],
+   "visitSpot": [
+    420,
+    216
+   ],
+   "retiredAct": "sips tea on the bench",
+   "tea": [
+    "Captain pours two cups. 'Sit. The farm runs fine without us for an hour.'",
+    "You talk about the sunset terraces, the weather and nothing important. The tea goes cold and neither of you minds."
+   ],
+   "tips": [
+    "A good pineapple year starts in the soil, not the calendar. Ask the hands which row is sulking.",
+    "Pay the hands on time and on good days, a little early. Nothing grows faster than loyalty.",
+    "Do not sell the whole crop on the first day of a rumor. Sell the second day, when everyone has calmed down."
+   ],
+   "family": [
+    "Captain sets the cup down. 'I never had many visitors, before you.'",
+    "'This farm kept me company for forty years. Now you do. If you will have an old farmer for family, I would be glad.'",
+    "They squeeze your hand. 'Come by whenever. The bench is yours too.'"
+   ],
+   "gifts": {
+    "3": "Captain presses a basket of pineapple into your hands. 'From the best row. Do not tell the hands.'",
+    "7": "Captain slips you a small purse. 'A retirement gift is supposed to go the other way, but I insist.'",
+    "12": "Captain says quietly, 'The hands tell me the sunset terraces look better than they have in years. Your estate earns a little extra, now: that is my blessing.'"
+   },
+   "quest": "last_harvest_sunset_winery",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "lhDone_sunset_winery"
+     ],
+     "atQuest": [
+      "last_harvest_sunset_winery",
+      1
+     ],
+     "has": {
+      "pineapple": 6
+     },
+     "take": {
+      "pineapple": 6
+     },
+     "set": [
+      "lhDone_sunset_winery"
+     ],
+     "toast": "The last harvest",
+     "log": "Helped Captain Raul Pemberton bring in a last harvest",
+     "lines": [
+      "Six baskets of pineapple, and still warm from the sun. Captain turns one over in their hands. 'That is a good harvest. Thank you for letting an old farmer have one more.'",
+      "'I knew I could not leave the place on a poor note. If you buy Sunset Coast Winery, I will take ten percent off the price. It is the least I can do.'"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mh_sunset_winery_1",
+   "name": "Tomas Tanaka",
+   "x": 427,
+   "y": 212,
+   "cloak": "#3a7a8a",
+   "skin": "#7a4a2e",
+   "role": "Cellar hand at Sunset Coast Winery",
+   "where": "Sunmere Isle",
+   "lines": [
+    "Tomas Tanaka, field hand. Pineapple wine are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Sunset Coast Winery, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "stirs the must",
+   "hand": "sunset_winery",
+   "bio": "Cellar hand at Sunset Coast Winery. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_sunset_winery_2",
+   "name": "Lina Lindqvist",
+   "x": 431,
+   "y": 213,
+   "cloak": "#a85a3a",
+   "skin": "#a87848",
+   "role": "Cellar hand at Sunset Coast Winery",
+   "where": "Sunmere Isle",
+   "lines": [
+    "Lina Lindqvist, field hand. Pineapple wine are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Sunset Coast Winery, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "labels a case",
+   "hand": "sunset_winery",
+   "bio": "Cellar hand at Sunset Coast Winery. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
+  },
+  {
+   "id": "mh_sunset_winery_3",
+   "name": "Pia Wu",
+   "x": 428,
+   "y": 218,
+   "cloak": "#a85a3a",
+   "skin": "#a87848",
+   "role": "Cellar hand at Sunset Coast Winery",
+   "where": "Sunmere Isle",
+   "lines": [
+    "Pia Wu, field hand. Pineapple wine are mine this season. Ask me anything about the soil, and then ask me again, because I like explaining it.",
+    "Whoever owns Sunset Coast Winery, I am staying. The rows know my hands. That is the arrangement.",
+    "The best part of the day is the hour before the sun is high, when everything smells of green."
+   ],
+   "proposed": true,
+   "still": true,
+   "act": "sweeps the cellar",
+   "hand": "sunset_winery",
+   "bio": "Cellar hand at Sunset Coast Winery. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 8 character"
   }
  ]
 }

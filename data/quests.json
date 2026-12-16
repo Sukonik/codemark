@@ -3118,6 +3118,63 @@
    ]
   },
   {
+   "id": "last_harvest_sunset_winery",
+   "title": "The Last Harvest: Sunset Coast Winery",
+   "giver": "mo_sunset_winery",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_sunset_winery"
+    }
+   ],
+   "hint": "Captain Raul Pemberton would like one last harvest before retiring from Sunset Coast Winery. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Captain Raul Pemberton",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_sunset_winery": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Captain Raul Pemberton out about one last harvest.",
+     "dialog": [
+      [
+       "Captain Raul Pemberton",
+       "Every year I bring in the sunset terraces and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Captain Raul Pemberton",
+       "Bring me six baskets of pineapple and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Captain Raul Pemberton six pineapple for the last harvest.",
+     "wait": {
+      "flag": "lhDone_sunset_winery"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_sunset_winery"
+      }
+     ],
+     "again": [
+      [
+       "Captain Raul Pemberton",
+       "Six baskets of pineapple. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "last_harvest_mandarin_coast",
    "title": "The Last Harvest: Mandarin Coast Estate",
    "giver": "mo_mandarin_coast",
@@ -3169,6 +3226,63 @@
       [
        "Bao Tideman",
        "Six baskets of mandarins. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_crimson_flower_winery",
+   "title": "The Last Harvest: Crimson Flower Winery",
+   "giver": "mo_crimson_flower_winery",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_crimson_flower_winery"
+    }
+   ],
+   "hint": "Dame Hibiki Alvarado would like one last harvest before retiring from Crimson Flower Winery. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Dame Hibiki Alvarado",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_crimson_flower_winery": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Dame Hibiki Alvarado out about one last harvest.",
+     "dialog": [
+      [
+       "Dame Hibiki Alvarado",
+       "Every year I bring in the flower presses and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Dame Hibiki Alvarado",
+       "Bring me six baskets of passion fruit and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Dame Hibiki Alvarado six passion fruit for the last harvest.",
+     "wait": {
+      "flag": "lhDone_crimson_flower_winery"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_crimson_flower_winery"
+      }
+     ],
+     "again": [
+      [
+       "Dame Hibiki Alvarado",
+       "Six baskets of passion fruit. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }
@@ -3289,6 +3403,63 @@
    ]
   },
   {
+   "id": "last_harvest_imperial_rice_winery",
+   "title": "The Last Harvest: Imperial Rice Winery",
+   "giver": "mo_imperial_rice_winery",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_imperial_rice_winery"
+    }
+   ],
+   "hint": "Elder Takumi Reyes would like one last harvest before retiring from Imperial Rice Winery. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Elder Takumi Reyes",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_imperial_rice_winery": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Elder Takumi Reyes out about one last harvest.",
+     "dialog": [
+      [
+       "Elder Takumi Reyes",
+       "Every year I bring in the rice cellars and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Elder Takumi Reyes",
+       "Bring me six baskets of rice and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Elder Takumi Reyes six rice for the last harvest.",
+     "wait": {
+      "flag": "lhDone_imperial_rice_winery"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_imperial_rice_winery"
+      }
+     ],
+     "again": [
+      [
+       "Elder Takumi Reyes",
+       "Six baskets of rice. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "id": "last_harvest_golden_harvest",
    "title": "The Last Harvest: Golden Harvest Manor",
    "giver": "mo_golden_harvest",
@@ -3397,6 +3568,63 @@
       [
        "Old Teo Abara",
        "Six baskets of soybeans. The farmhouse shop sells them if the fields cannot spare any."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_harvest_silver_orchard_winery",
+   "title": "The Last Harvest: Silver Orchard Winery",
+   "giver": "mo_silver_orchard_winery",
+   "kind": "chain",
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "lhOpen_silver_orchard_winery"
+    }
+   ],
+   "hint": "Madame Calla Brightwater would like one last harvest before retiring from Silver Orchard Winery. Optional: it takes ten percent off the price.",
+   "done": [
+    [
+     "Madame Calla Brightwater",
+     "A good last harvest. The estate is in good hands, whoever buys it. If it is you, it comes cheaper."
+    ]
+   ],
+   "reward": {
+    "gold": 120,
+    "flags": {
+     "lastHarvest_silver_orchard_winery": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear Madame Calla Brightwater out about one last harvest.",
+     "dialog": [
+      [
+       "Madame Calla Brightwater",
+       "Every year I bring in the orchard casks and every year I think it is the last. This time it really is. I would like to do it properly."
+      ],
+      [
+       "Madame Calla Brightwater",
+       "Bring me six baskets of asian pears and I will call it a harvest. Buy them at the farmhouse shop or the market, I will not ask where they came from."
+      ]
+     ]
+    },
+    {
+     "text": "Bring Madame Calla Brightwater six asian pears for the last harvest.",
+     "wait": {
+      "flag": "lhDone_silver_orchard_winery"
+     },
+     "mapTargets": [
+      {
+       "npc": "mo_silver_orchard_winery"
+      }
+     ],
+     "again": [
+      [
+       "Madame Calla Brightwater",
+       "Six baskets of asian pears. The farmhouse shop sells them if the fields cannot spare any."
       ]
      ]
     }

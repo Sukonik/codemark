@@ -1661,6 +1661,7 @@ export function ventureTake(id) {
 }
 export function ventureHand(id) {        // make one batch yourself from what you carry
   const v = ventureDef(id), b = S.ventures[id]; if (!b) return { ok: false, msg: 'You do not own this.' };
+  if (!Object.keys(v.needs).length) return { ok: false, msg: 'The fields grow on their own. Hire a manager or take the harvest from the storeroom.' };   // v0.39.5: a farm cannot be hand-made from nothing
   for (const [k, n] of Object.entries(v.needs)) if ((S.inv[k] || 0) < n) return { ok: false, msg: `You need ${n} ${item(k).name}.` };
   for (const [k, n] of Object.entries(v.needs)) take(k, n);
   for (const [k, n] of Object.entries(v.makes)) give(k, n);
@@ -2023,8 +2024,27 @@ function ventureProduce() {   // each owned business turns what is on its shelve
     b.progress = 0; if (made) emit('ventures');
   }
 }
+// ---------- v0.39.5 Wine Country: a winery turns the harvests of your farms into regional wines. Send a farm's harvest across by hand, or let a managed farm supply a winery at dawn ----------
+const isFarm = v => !!v.fieldHands && !Object.keys(v.needs).length;
+export const wineriesNeeding = item => ownedVentures().filter(w => !isFarm(w) && w.needs[item]);
+export function ventureSend(farmId) {
+  const v = ventureDef(farmId), b = S.ventures[farmId]; if (!b || !isFarm(v)) return { ok: false, msg: 'Nothing to send.' };
+  const k = Object.keys(v.makes)[0], w = wineriesNeeding(k)[0]; if (!b.out) return { ok: false, msg: 'The storeroom is empty.' }; if (!w) return { ok: false, msg: `None of your wineries uses ${item(k).name.toLowerCase()}.` };
+  const t = b.out; S.ventures[w.id].stock[k] = (S.ventures[w.id].stock[k] || 0) + t; b.out = 0; logEvent(`Sent ${t} ${item(k).name} from ${v.name} to ${w.name}`); emit('ventures'); autosave();
+  return { ok: true, msg: `Sent ${t} ${item(k).name.toLowerCase()} to ${w.name}.` };
+}
+function ventureSupply() {   // at dawn, a managed farm first tops up the wineries that use its crop; only the rest is sold
+  for (const f of ownedVentures()) {
+    const b = S.ventures[f.id]; if (!isFarm(f) || !b.out || (!b.manager && !stewardOf(f.id))) continue;
+    const k = Object.keys(f.makes)[0];
+    for (const w of wineriesNeeding(k)) {
+      const wb = S.ventures[w.id], want = Math.max(0, w.manager.batchesPerDay * ventureSpeed(w) * w.needs[k] - (wb.stock[k] || 0)), t = Math.min(b.out, want); if (!t) continue;
+      b.out -= t; wb.stock[k] = (wb.stock[k] || 0) + t; logEvent(`${f.name} supplied ${t} ${item(k).name.toLowerCase()} to ${w.name}`);
+    }
+  }
+}
 function ventureDawn() {   // a manager sells the stock at the market price (Commerce and staff raise it), restocks, and keeps a cut
-  let moved = false;
+  let moved = false; ventureSupply();
   for (const v of ownedVentures()) {
     const b = S.ventures[v.id], stew = stewardOf(v.id); if (!b.manager && !stew) continue;
     const [out] = Object.keys(v.makes), made = b.out, staff = Math.min(b.staff + handsAt(v.id) + (v.fieldHands || 0), v.staff.max), hw = (v.fieldHands || 0) * (v.handWage ?? 6), cutPct = b.manager ? v.manager.cutPct : D.staff.stewardCutPct;

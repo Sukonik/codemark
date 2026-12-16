@@ -936,6 +936,263 @@
     }
    ],
    "blurb": "An established estate on Kingdom 8. The owner is ready to retire and the 3 field hands stay on. Fields of soybeans, long beans, cabbage."
+  },
+  {
+   "id": "crimson_flower_winery",
+   "name": "Crimson Flower Winery",
+   "skill": "brewing",
+   "seller": "Dame Hibiki Alvarado",
+   "deed": {
+    "shop": "mn_crimson_flower_winery",
+    "cost": 8800
+   },
+   "choices": [
+    {
+     "id": "passion_fruit_wine",
+     "label": "Passion Fruit Wine",
+     "needs": {
+      "passion_fruit": 3
+     },
+     "makes": {
+      "passion_fruit_wine": 1
+     }
+    },
+    {
+     "id": "hibiscus_reserve",
+     "label": "Hibiscus Reserve",
+     "needs": {
+      "hibiscus": 5
+     },
+     "makes": {
+      "hibiscus_reserve": 1
+     }
+    }
+   ],
+   "needs": {
+    "passion_fruit": 3
+   },
+   "makes": {
+    "passion_fruit_wine": 1
+   },
+   "minutes": 120,
+   "capacity": 12,
+   "xp": 6,
+   "handXp": 14,
+   "fieldHands": 3,
+   "handWage": 6,
+   "estDaily": 185,
+   "manager": {
+    "cost": 300,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 60,
+    "max": 5,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second cask room",
+     "cost": 1000,
+     "desc": "Twice the casks a day."
+    }
+   ],
+   "blurb": "A regional winery on Sunmere Isle. The owner is ready to retire and the 3 cellar hands stay on. Makes Passion Fruit Wine, Hibiscus Reserve from the harvests of the estates (send a farm's harvest here, or let a managed farm supply it at dawn)."
+  },
+  {
+   "id": "imperial_rice_winery",
+   "name": "Imperial Rice Winery",
+   "skill": "brewing",
+   "seller": "Elder Takumi Reyes",
+   "deed": {
+    "shop": "mn_imperial_rice_winery",
+    "cost": 7200
+   },
+   "choices": [
+    {
+     "id": "golden_rice_wine",
+     "label": "Golden Rice Wine",
+     "needs": {
+      "rice": 3
+     },
+     "makes": {
+      "golden_rice_wine": 1
+     }
+    },
+    {
+     "id": "imperial_reserve",
+     "label": "Imperial Reserve",
+     "needs": {
+      "rice": 7
+     },
+     "makes": {
+      "imperial_reserve": 1
+     }
+    }
+   ],
+   "needs": {
+    "rice": 3
+   },
+   "makes": {
+    "golden_rice_wine": 1
+   },
+   "minutes": 120,
+   "capacity": 12,
+   "xp": 6,
+   "handXp": 14,
+   "fieldHands": 3,
+   "handWage": 6,
+   "estDaily": 149,
+   "manager": {
+    "cost": 300,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 60,
+    "max": 5,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second cask room",
+     "cost": 1000,
+     "desc": "Twice the casks a day."
+    }
+   ],
+   "blurb": "A regional winery on Kingdom 8. The owner is ready to retire and the 3 cellar hands stay on. Makes Golden Rice Wine, Imperial Reserve from the harvests of the estates (send a farm's harvest here, or let a managed farm supply it at dawn)."
+  },
+  {
+   "id": "silver_orchard_winery",
+   "name": "Silver Orchard Winery",
+   "skill": "brewing",
+   "seller": "Madame Calla Brightwater",
+   "deed": {
+    "shop": "mn_silver_orchard_winery",
+    "cost": 7800
+   },
+   "choices": [
+    {
+     "id": "asian_pear_wine",
+     "label": "Asian Pear Wine",
+     "needs": {
+      "asian_pear": 3
+     },
+     "makes": {
+      "asian_pear_wine": 1
+     }
+    },
+    {
+     "id": "mandarin_blossom_wine",
+     "label": "Mandarin Blossom Wine",
+     "needs": {
+      "mandarin": 3
+     },
+     "makes": {
+      "mandarin_blossom_wine": 1
+     }
+    }
+   ],
+   "needs": {
+    "asian_pear": 3
+   },
+   "makes": {
+    "asian_pear_wine": 1
+   },
+   "minutes": 120,
+   "capacity": 12,
+   "xp": 6,
+   "handXp": 14,
+   "fieldHands": 3,
+   "handWage": 6,
+   "estDaily": 157,
+   "manager": {
+    "cost": 300,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 60,
+    "max": 5,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second cask room",
+     "cost": 1000,
+     "desc": "Twice the casks a day."
+    }
+   ],
+   "blurb": "A regional winery on Kingdom 8. The owner is ready to retire and the 3 cellar hands stay on. Makes Asian Pear Wine, Mandarin Blossom Wine from the harvests of the estates (send a farm's harvest here, or let a managed farm supply it at dawn)."
+  },
+  {
+   "id": "sunset_winery",
+   "name": "Sunset Coast Winery",
+   "skill": "brewing",
+   "seller": "Captain Raul Pemberton",
+   "deed": {
+    "shop": "mn_sunset_winery",
+    "cost": 8400
+   },
+   "choices": [
+    {
+     "id": "pineapple_wine",
+     "label": "Pineapple Wine",
+     "needs": {
+      "pineapple": 3
+     },
+     "makes": {
+      "pineapple_wine": 1
+     }
+    },
+    {
+     "id": "tropical_gold_reserve",
+     "label": "Tropical Gold Reserve",
+     "needs": {
+      "pineapple": 4,
+      "passion_fruit": 3
+     },
+     "makes": {
+      "tropical_gold_reserve": 1
+     }
+    }
+   ],
+   "needs": {
+    "pineapple": 3
+   },
+   "makes": {
+    "pineapple_wine": 1
+   },
+   "minutes": 120,
+   "capacity": 12,
+   "xp": 6,
+   "handXp": 14,
+   "fieldHands": 3,
+   "handWage": 6,
+   "estDaily": 171,
+   "manager": {
+    "cost": 300,
+    "cutPct": 10,
+    "batchesPerDay": 8
+   },
+   "staff": {
+    "cost": 60,
+    "max": 5,
+    "bonusPct": 10
+   },
+   "upgrades": [
+    {
+     "id": "oven",
+     "name": "Second cask room",
+     "cost": 1000,
+     "desc": "Twice the casks a day."
+    }
+   ],
+   "blurb": "A regional winery on Sunmere Isle. The owner is ready to retire and the 3 cellar hands stay on. Makes Pineapple Wine, Tropical Gold Reserve from the harvests of the estates (send a farm's harvest here, or let a managed farm supply it at dawn)."
   }
  ]
 }
