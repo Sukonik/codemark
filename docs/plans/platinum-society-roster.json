@@ -1,0 +1,199 @@
+{
+  "status": "draft_only_not_loaded_by_game",
+  "version": "v0.39.6",
+  "society": "Platinum Society",
+  "members": [
+    {
+      "id": "jon_timber",
+      "name": "Jon Timber",
+      "region": "Sunmere Isle",
+      "estate": "Timber Grove Apiary",
+      "type": "apiary",
+      "products": [
+        "Wildflower honey",
+        "beeswax"
+      ],
+      "workers": 4,
+      "ownership": "purchase",
+      "followerEligible": true,
+      "combatEligible": false,
+      "canon": "draft"
+    },
+    {
+      "id": "sean_carnival",
+      "name": "Sean Carnival",
+      "region": "Kingdom 8",
+      "estate": "Carnival Grand Ranch",
+      "type": "ranch",
+      "products": [
+        "Milk",
+        "butter",
+        "cheese"
+      ],
+      "workers": 5,
+      "ownership": "purchase",
+      "followerEligible": true,
+      "combatEligible": false,
+      "canon": "draft"
+    },
+    {
+      "id": "pat_fishman",
+      "name": "Pat Fishman",
+      "region": "Sunmere Isle",
+      "estate": "Silver Tide Fishery",
+      "type": "fishery",
+      "products": [
+        "Fish",
+        "seafood"
+      ],
+      "workers": 3,
+      "ownership": "purchase",
+      "followerEligible": true,
+      "combatEligible": false,
+      "canon": "draft"
+    },
+    {
+      "id": "gene_bowman",
+      "name": "Gene Bowman",
+      "region": "Kingdom 8",
+      "estate": "Bowman Highland Ranch",
+      "type": "ranch",
+      "products": [
+        "Premium milk",
+        "cheese"
+      ],
+      "workers": 4,
+      "ownership": "purchase",
+      "followerEligible": true,
+      "combatEligible": false,
+      "canon": "draft"
+    },
+    {
+      "id": "nako_gold",
+      "name": "Nako Gold",
+      "region": "Kingdom 8",
+      "estate": "Goldleaf Manor",
+      "type": "apiary",
+      "products": [
+        "Tea blossom honey",
+        "beeswax"
+      ],
+      "workers": 5,
+      "ownership": "purchase",
+      "followerEligible": true,
+      "combatEligible": false,
+      "canon": "draft"
+    },
+    {
+      "id": "hank_bushman",
+      "name": "Hank Bushman",
+      "region": "Sunmere Isle",
+      "estate": "Bushman Woodland Estate",
+      "type": "woodland",
+      "products": [
+        "Timber",
+        "herbs",
+        "wild honey"
+      ],
+      "workers": 3,
+      "ownership": "purchase",
+      "followerEligible": true,
+      "combatEligible": false,
+      "canon": "draft"
+    },
+    {
+      "id": "harold_scoot",
+      "name": "Harold Scoot",
+      "region": "Kingdom 8",
+      "estate": "Thunderhoof Ranch",
+      "type": "ranch",
+      "products": [
+        "Milk",
+        "butter"
+      ],
+      "workers": 4,
+      "ownership": "purchase",
+      "followerEligible": true,
+      "combatEligible": false,
+      "canon": "draft"
+    },
+    {
+      "id": "benji_goldman",
+      "name": "Benji Goldman",
+      "region": "Sunmere Isle",
+      "estate": "Gold Coast Apiary",
+      "type": "apiary",
+      "products": [
+        "Hibiscus honey",
+        "tropical honey"
+      ],
+      "workers": 3,
+      "ownership": "purchase",
+      "followerEligible": true,
+      "combatEligible": false,
+      "canon": "draft"
+    },
+    {
+      "id": "willow_moonvale",
+      "name": "Willow Moonvale",
+      "region": "Kingdom 8",
+      "estate": "Moonvale Botanical Manor",
+      "type": "herbs",
+      "products": [
+        "Herbs",
+        "flowers",
+        "tea"
+      ],
+      "workers": 2,
+      "ownership": "purchase",
+      "followerEligible": true,
+      "combatEligible": false,
+      "canon": "draft"
+    },
+    {
+      "id": "dahlia_felina",
+      "name": "Dahlia Felina",
+      "region": "Sunmere Isle",
+      "estate": "Velvet Blossom Apiary",
+      "type": "apiary",
+      "products": [
+        "Floral honey",
+        "beeswax"
+      ],
+      "workers": 3,
+      "ownership": "purchase",
+      "followerEligible": true,
+      "combatEligible": false,
+      "canon": "draft"
+    },
+    {
+      "id": "lottie_crown",
+      "name": "Lottie Crown",
+      "region": "Kingdom 8",
+      "estate": "Crown Silk Estate",
+      "type": "silk",
+      "products": [
+        "Silk",
+        "fabric"
+      ],
+      "workers": 4,
+      "ownership": "purchase",
+      "followerEligible": true,
+      "combatEligible": false,
+      "canon": "draft"
+    }
+  ],
+  "reservedSlots": [
+    12,
+    13,
+    14,
+    15
+  ],
+  "rules": {
+    "maxActiveFollowers": 4,
+    "ownershipIndependentOfRomance": true,
+    "staffRetained": true,
+    "restAndSleep": true,
+    "bankQuestIndependent": true
+  }
+}
