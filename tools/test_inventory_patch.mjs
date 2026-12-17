@@ -42,3 +42,5 @@ fresh(); G.acceptQuest(road); G.S.inv.coconuts=104; G.S.inv.abaca_rope=2; G.S.in
 const stage=G.npcStage(pia); assert.ok(stage?.set.includes('k7RoadOpen')); assert.equal(G.applyStage(stage,pia),true);
 assert.equal(G.S.inv.coconuts,98); assert.equal(G.S.inv.lamplit_folio,1); assert.ok(G.S.flags.k7RoadOpen);
 console.log('Coconut aliases and Kingdom 7 gate regression passed.');
+
+fresh(); G.S.inv.mango=2; G.S.inv.mangoes=3; assert.equal(G.questMaterialCount('mango'),5); assert.ok(G.takeQuestMaterial('mango',4)); assert.equal(G.questMaterialCount('mangoes'),1); assert.equal(catOf(G.item('mangoes')),'fruit');
