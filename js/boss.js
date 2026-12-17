@@ -1,3 +1,4 @@
+import { drakeAttack } from './difficulty.js';
 // v0.14.1 Boss rules (pure, no Phaser, so they can be tested in Node). The world scene (js/dungeon.js) draws what these say.
 // A boss is data in data/bosses.json. Ordinary melee barely hurts it; each boss has a weak point you have to open first.
 //   duel   (Salt-Knight): guards against blows, then drops his guard after a dash or a wave. Strike while he is open.
@@ -113,9 +114,9 @@ export function bossStep(def, st, ctx, now) {
         st.closeUsed = false; st.n = (st.n || 0) + 1;
         if (!k.rearIntervalMs && st.n % (k.rearEvery + 1) === 0) { setPhase(st, 'rear', now); out.acts.push({ t: 'rear', ms: k.rearMs }); }
         else {
-          const a = k.attacks[(st.k || 0) % k.attacks.length];
+          const a = drakeAttack(k,st,ctx,now);
           if (k.rearIntervalMs && now + k.castMs[a] >= st.nextRear) { setPhase(st, 'chase', now); return out; }
-          st.k = (st.k || 0) + 1; st.castMs = k.castMs[a]; st.cur = a; setPhase(st, 'cast', now);
+          st.k = (st.k || 0) + 1; st.lastTactical=a; st.castMs = k.castMs[a]; st.cur = a; setPhase(st, 'cast', now);
           out.acts.push({ t: a, ux, uy, ms: st.castMs, ...(k[a] || {}) });
         }
       }

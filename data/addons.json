@@ -33,6 +33,17 @@
    "implemented": true,
    "dependencies": [],
    "conflicts": []
+  },
+  {
+   "id": "enemy-intelligence",
+   "number": 4,
+   "name": "Real Battles: Enemy Intelligence",
+   "description": "Optional tactical land enemies: flanking, ranged spacing, wounded retreats and adaptive Urulok attacks. Independent of difficulty. More boss intelligence will be added in later builds.",
+   "version": "0.39.7.3",
+   "defaultEnabled": false,
+   "implemented": true,
+   "dependencies": [],
+   "conflicts": []
   }
  ]
 }

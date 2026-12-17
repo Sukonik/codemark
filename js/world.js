@@ -1,3 +1,4 @@
+import { combatLocked, pursuit } from './difficulty.js';
 import { drakePhaseLabel, drakePriority, weaponElements } from './boss.js';
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import { calmCamera } from './calm.js';
@@ -260,6 +261,7 @@ export class WorldScene extends Phaser.Scene {
     UI.onTransport = shop => this.transportTo(shop); UI.onTransportFav = () => this.transportTo('favorite'); UI.onSetFavorite = () => this.setFavoriteHere(); UI.onDog = () => this.petMenu('dog'); UI.onCat = () => this.petMenu('cat'); UI.onEagle = () => this.petMenu('eagle'); UI.onFish = () => this.petMenu('fish'); UI.eagleFish = () => this.eagleFish(); UI.eagleScout = () => this.eagleScout();
     UI.dogPos = k => { const id = G.petOutId(k || 'dog'), sp = id && this.dogSprite(id); return sp ? { x: sp.gx ?? sp.x, y: sp.gy ?? sp.y } : { x: G.S.pos.x, y: G.S.pos.y }; };
     UI.handlers.onSleep = full => this.sleep(full);
+    UI.handlers.combatLocked = () => combatLocked({boss:!!this.dun?.boss,duel:!!this.jonFight,now:this.time.now,lastCombat:this.lastCombatAt??-Infinity});
     UI.handlers.onDock = dock => openDock(dock, { fish: () => { this.fishUntil = this.time.now + 90000; this.fish(); }, sail: d => this.startSail(d), ferry: (d, to) => this.ferryRide(d, to) });
     UI.handlers.onDance = id => this.dance(id);
     UI.handlers.onBoat = () => this.boatButton();
@@ -709,7 +711,7 @@ export class WorldScene extends Phaser.Scene {
     }
   }
   updateSlimes(dt, time, delta) {
-    const S = G.S;
+    const S = G.S, intel=G.intelligenceOn();
     if (this.adLabels?.size) for (const lb of this.adLabels) if (lb.owner.hp <= 0 || !this.slimes.includes(lb.owner)) { lb.destroy(); this.adLabels.delete(lb); }   // v0.36.3
     this.spawnAcc += delta;
     if (this.spawnAcc > 6000) { this.spawnAcc = 0; for (const sp of G.D.world.spawns) this.trySpawn(sp); this.spawnRescueCaptors(); this.spawnBaseGuards(); }
@@ -757,14 +759,15 @@ export class WorldScene extends Phaser.Scene {
         else if (time < (sl.lungeUntil || 0)) { vx = sl.lx; vy = sl.ly; spd *= cfg.lunge.mult; }                     // the dash runs straight along its locked line
         else if (!calm && d < aggro && can && !out && cfg.spit) {                                         // archers keep their distance and strafe while they spit
           const tx = (S.pos.x - sl.x) / d, ty = (S.pos.y - sl.y) / d;
-          if (d < cfg.spit.keep) { vx = -tx; vy = -ty; } else if (d > cfg.spit.range * 0.9) { vx = tx; vy = ty; } else { vx = -ty * sl.packSide * 0.5; vy = tx * sl.packSide * 0.5; }
+          if(intel){[vx,vy]=pursuit(tx,ty,d,sl.packSide||1,sl.hp/(sl.maxHp||cfg.hp),true);}
+          else if (d < cfg.spit.keep) { vx = -tx; vy = -ty; } else if (d > cfg.spit.range * 0.9) { vx = tx; vy = ty; } else { vx = -ty * sl.packSide * 0.5; vy = tx * sl.packSide * 0.5; }
         }
         else if (!calm && d < aggro && can && !out && cfg.pack) {                                          // hounds circle, spread apart, then dash in
           const tx = (S.pos.x - sl.x) / d, ty = (S.pos.y - sl.y) / d, near = d < cfg.pack.keep + 50;
           vx = tx * (near ? 0.1 : 0.7) - ty * sl.packSide * 0.8; vy = ty * (near ? 0.1 : 0.7) + tx * sl.packSide * 0.8;
           for (const o of this.slimes) if (o !== sl && o.kind === sl.kind) { const od = Math.hypot(o.x - sl.x, o.y - sl.y); if (od > 0 && od < cfg.pack.spread) { vx += (sl.x - o.x) / od * 1.4; vy += (sl.y - o.y) / od * 1.4; } }
         }
-        else if (!calm && d < aggro && can && !out) { vx = (S.pos.x - sl.x) / d; vy = (S.pos.y - sl.y) / d; if (cfg.erratic) { const a = time / 230 + sl.x * 0.37; vx += Math.cos(a) * cfg.erratic; vy += Math.sin(a * 1.3) * cfg.erratic; } }
+        else if (!calm && d < aggro && can && !out) { vx = (S.pos.x - sl.x) / (d||1); vy = (S.pos.y - sl.y) / (d||1); if(intel){[vx,vy]=pursuit(vx,vy,d,sl.packSide||1,sl.hp/(sl.maxHp||cfg.hp));} if (cfg.erratic) { const a = time / 230 + sl.x * 0.37; vx += Math.cos(a) * cfg.erratic; vy += Math.sin(a * 1.3) * cfg.erratic; } }
         else if (out) { const mx = (x0 + x1 + 1) * T / 2, my = (y0 + y1 + 1) * T / 2, dm = Math.hypot(mx - sl.x, my - sl.y) || 1; vx = (mx - sl.x) / dm * 0.6; vy = (my - sl.y) / dm * 0.6; }
         else {
           sl.turn -= delta;
@@ -802,7 +805,8 @@ export class WorldScene extends Phaser.Scene {
     const S = G.S;
     const pk = this.sailing ? G.activeBoat().perk : null;   // v0.22.3: pirate ship perks
     if (pk?.evade && Math.random() < pk.evade) { this.float(this.player.x, this.player.y - 40, 'Dodged', '#9fe0ff'); return; }
-    let dmgIn = cfg.damage * G.damageTakenFactor() * (sl.dmgMul || 1) * (sl.enraged ? G.adaptConfig().unique.enraged.damage : 1);
+    if(cfg.cause!=='trap'&&cfg.cause!=='lava')this.lastCombatAt=this.time.now;
+    let dmgIn = cfg.damage * G.enemyDamageMultiplier(cfg.cause) * G.damageTakenFactor() * (sl.dmgMul || 1) * (sl.enraged ? G.adaptConfig().unique.enraged.damage : 1);
     if (this.time.now < (this.braceUntil || 0)) dmgIn *= 1 - this.braceReduce;
     const blk = G.equippedWeapon().block || 0; if (blk) dmgIn *= 1 - blk;
     if (this.sailing) dmgIn *= 1 - G.activeBoat().reduce; else if (G.vehRiding()) dmgIn *= 1 - G.vehReduce();   // v0.21.7: the motorcycle and the car soak a share of mob damage
@@ -884,10 +888,10 @@ export class WorldScene extends Phaser.Scene {
     dmg = Math.max(1, Math.round(dmg * r.mult));
     if (ad.mutations.includes('evasive') && Math.random() < A.mutations.evasive.dodge) { this.float(sl.x, sl.y - 54, 'dodged', '#b07ae8'); return 0; }
     if (ad.mutations.includes('reflective') && src === 'ranged' && Math.random() < A.mutations.reflective.chance) {
-      const back = Math.max(1, Math.round(dmg * A.mutations.reflective.back)); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); this.float(sl.x, sl.y - 54, 'reflected', '#e8f0ff'); refreshHud(); return 0;
+      const back = Math.max(1, Math.round(dmg * A.mutations.reflective.back * G.enemyDamageMultiplier())); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); this.float(sl.x, sl.y - 54, 'reflected', '#e8f0ff'); refreshHud(); return 0;
     }
     if (ad.unique === 'stalwart') { const cap = Math.max(1, Math.ceil(sl.maxHp * A.unique.stalwart.cap)); if (dmg > cap) { dmg = cap; this.float(sl.x, sl.y - 54, 'holds firm', '#c8a858'); } }
-    if (ad.unique === 'thorned' && src === 'melee') { const back = Math.max(1, Math.round(dmg * A.unique.thorned.back)); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); this.float(sl.x, sl.y - 54, 'thorns', '#7ab84a'); refreshHud(); }
+    if (ad.unique === 'thorned' && src === 'melee') { const back = Math.max(1, Math.round(dmg * A.unique.thorned.back * G.enemyDamageMultiplier())); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); this.float(sl.x, sl.y - 54, 'thorns', '#7ab84a'); refreshHud(); }
     if (sl.shield > 0) {
       const k = src === 'magic' ? A.mutations.shielded.spellBreak : 1, amt = dmg * k;
       if (amt <= sl.shield) { sl.shield -= amt; sl.hurtAt = this.time.now; this.float(sl.x, sl.y - 54, 'shield', '#6ab8ff'); return 0; }
@@ -1295,6 +1299,7 @@ export class WorldScene extends Phaser.Scene {
   // Shared by melee and spells so kills, drops and xp are counted one way.
   hurtSlime(sl, dmg, kx = 0, ky = 0, src = this.hitSrc, elements = (src==='melee'||src==='ranged'||src==='magic') ? this.hitEl : null) {
     if (sl.hp <= 0) return;
+    this.lastCombatAt=this.time.now;
     if (sl.cfg.dboss) return bossHit(this, sl, dmg, src, elements);
     const cfg = sl.cfg, S = G.S;
     if (sl.ad) { dmg = this.adaptDamage(sl, dmg, src); if (dmg <= 0) return; }   // v0.36.3
@@ -1302,7 +1307,7 @@ export class WorldScene extends Phaser.Scene {
     const exposed = this.time.now < (sl.exposedUntil || 0);   // Seismic Ping cracks the armor
     { const wp = G.equippedWeapon(); if (wp.armorBonus && (sl.cfg.maxHit || sl.cfg.thorns || sl.cfg.armored)) dmg = Math.ceil(dmg * (1 + wp.armorBonus)); }   // v0.38.17: Ironclad Grit
     if (cfg.maxHit && !exposed && dmg > cfg.maxHit) { dmg = cfg.maxHit; this.float(sl.x, sl.y - 44, 'glances off', '#9fd8ee'); }
-    if (cfg.thorns && !exposed && dmg > 1) { const back = Math.max(1, Math.round(dmg * cfg.thorns)); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); refreshHud(); }
+    if (cfg.thorns && !exposed && dmg > 1) { const back = Math.max(1, Math.round(dmg * cfg.thorns * G.enemyDamageMultiplier())); S.hp = Math.max(1, S.hp - back); this.float(S.pos.x, S.pos.y - 40, '-' + back, '#ff9d8f'); refreshHud(); }
     sl.hurtAt = this.time.now; sl.hp -= dmg; if (sl.cfg.phase) { sl.s.setAlpha(0.25); this.time.delayedCall(450, () => sl.s.active && sl.s.setAlpha(1)); }   // v0.27.3: a Phantom Jelly flickers out of reality when struck
      if (sl.cfg.neutral || sl.cfg.provokes) { sl.provoked = true; if (sl.cfg.neutral && !sl.cfg.hum && !sl.cfg.tip && !G.S.tips.mermaidWarn) { G.S.tips.mermaidWarn = 1; lumen('Mermaids are peaceful until you hit them. If one knocks you out, it keeps part of your gold.', 7000); } }
     this.float(sl.x, sl.y - (sl.kind === 'troll' ? 44 : sl.cfg.big ? 70 : 26), '-' + dmg, '#fff');

@@ -1,3 +1,4 @@
+import { normalizeDifficulty, damageMultiplier } from './difficulty.js';
 import { questItemIds, questItemCount } from './inventory.js';
 // Game state + rules that don't depend on rendering.
 // The whole save is one plain object, which is also the Packet format.
@@ -118,7 +119,7 @@ function defaults() {
     buffs: {},
     crowns: { claimed: false, title: '', favor: { yuhold: 0, houses: {} } },   // v0.25.4.1: The Three Crowns. Only the reward is stored here; rescued/eligible/recruited/housed are read from rescues, followers and waiting
     compass: { guide: null, waypoint: null, show: true, mode: 'classic' },   // v0.25.3.2: what the Quest Compass tracks, your own waypoint, and whether the arrow shows; mode is minimal, classic or detailed (v0.25.3.6)
-    prefs: { compat: true, ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, transportButton: true, fishPets: false, intelligentMaps: false, locateButton: false, locateDialog: false, locatePrompt: true, questList: false, combatButton: false, leftHanded: false, cabinet: 'open', royalStyle: 'papercraft' },
+    prefs: { difficulty: 'normal', compat: true, ramSaver: false, batterySaver: false, spellButtons: false, matchScreen: true, vehicleButton: false, transportButton: true, fishPets: false, intelligentMaps: false, locateButton: false, locateDialog: false, locatePrompt: true, questList: false, combatButton: false, leftHanded: false, cabinet: 'open', royalStyle: 'papercraft' },
     subs: { follower: 'yellow', companion: 'lightyellow', followerFont: 'default', companionFont: 'default', uiFont: 'default', size: 'normal', time: 'normal', place: 'bottom' },   // v0.21.2 (uiFont v0.21.3: the menu text font, Inter by default): chat subtitle colour and font for followers and for companions (data/subtitles.json)
     crafts: { made: {} },
     ventures: {},
@@ -235,6 +236,7 @@ const MIGRATIONS = [
 export function migrate(s) {
   fill(s, defaults());
   s.addons = normalizeAddons(s.addons, D.addons || { addons: [] });
+  s.prefs.difficulty = normalizeDifficulty(s.prefs.difficulty);
   s.audio = normalizeAudio(s.audio);
   if (!Array.isArray(s.crest.marks)) s.crest.marks = [];
   for (let r = s.rev || 0; r < MIGRATIONS.length; r++) MIGRATIONS[r](s);
@@ -1185,7 +1187,7 @@ export function mapTell(id) {
   const inf = mapIntel().informants[id]; if (!inf || !S.prefs.intelligentMaps || S.maps.told[id]) return null;
   S.maps.told[id] = S.time?.day ?? 1; logEvent(`${npcInfo(id)?.name || id} updated your town maps`); autosave(); return inf.line;
 }
-export function setPref(k, v) { if (!(k in S.prefs)) return false; S.prefs[k] = !!v; emit('prefs', { k, v: !!v }); autosave(); return true; }
+export function setPref(k, v) { if (k === 'difficulty' || !(k in S.prefs)) return false; S.prefs[k] = !!v; emit('prefs', { k, v: !!v }); autosave(); return true; }
 
 // v0.29.1 Shortcut Cabinet: 'open' (full list), 'min' (small tab) or 'closed' (hidden, reopen in System > Settings)
 export const cabinetMode = () => ['open', 'min', 'closed'].includes(S.prefs?.cabinet) ? S.prefs.cabinet : 'open';
@@ -3898,3 +3900,8 @@ export function estateNear(id) {                      // the private bedroom is 
   const b = D.world?.buildings?.find(x => x.estate === id), tx = b ? b.door[0] : n.x, ty = b ? b.door[1] : n.y;
   return Math.hypot(S.pos.x / 32 - tx, S.pos.y / 32 - ty) <= 14;
 }
+
+export const difficultyMode=()=>normalizeDifficulty(S?.prefs?.difficulty);
+export const enemyDamageMultiplier=cause=>damageMultiplier(difficultyMode(),cause);
+export const intelligenceOn=()=>!!S&&getAddonStatus('enemy-intelligence').eligible;
+export function setDifficulty(mode,locked=false){if(!S||locked||!['normal','hard','extreme'].includes(mode))return false;S.prefs.difficulty=mode;emit('prefs',{k:'difficulty',v:mode});autosave();return true;}
