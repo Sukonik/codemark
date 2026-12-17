@@ -28,7 +28,7 @@ next(x for x in N if x["id"] == "sising_lacsamana")["quest"] = "two_halves"
 save("data/npcs.json", nj)
 
 qj = load("data/quests.json")
-upsert(qj["quests"], {"id": "two_halves", "title": "The Two Halves", "giver": "sising_lacsamana", "kind": "chain", "appearsWhen": [{"type": "flag", "id": "litLampFed"}, {"type": "flag", "id": "urulokSlain"}],
+upsert(qj["quests"], {"id": "two_halves", "title": "The Two Halves", "giver": "sising_lacsamana", "kind": "chain", "requiresAll": True, "appearsWhen": [{"type": "flag", "id": "litLampFed"}, {"type": "flag", "id": "urulokSlain"}],
   "hint": "Sising Lacsamana in Lumot wants to join the Scriptorium's wet pages with the dry ones the Lit Lamp keeps in Kawayan.",
   "done": [["Sising", "A note arrived while we were reading. One word and a signature. 'Both. J.' I think he has known since the hill road. I choose to find that charming."]],
   "steps": [

@@ -1711,6 +1711,8 @@ export class WorldScene extends Phaser.Scene {
     if (G.followerDef(n.id) && !G.recruitWhy(n.id)) this.tip('follow_' + n.id, `${n.name.split(' ')[0]} is ready to travel with you. Press F.`);
     if (G.bardDef(n.id) && (G.bardsOn() || G.bardDef(n.id).always) && !G.partyIds().includes(n.id)) return openBard(n.id);
     if (G.partyIds().includes(n.id) && !G.npcQuestAction(n)) { const l = G.followerLine(n.id); if (l) return dialog([[n.name, l]]); }
+    // The lamp hand-in shows actual inventory counts and finishes in one interaction.
+    if (n.id === 'tala_mangubat' && n.quest === 'lit_lamp' && !G.S.quests.lit_lamp?.done && (G.S.quests.lit_lamp || G.questAvailable(G.quest('lit_lamp')))) return this.litLampTalk(n);
     const stage = G.npcStage(n);
     if (stage) return dialog(G.stageLines(stage).map(l => Array.isArray(l) ? l : [n.name, l]), () => { G.applyStage(stage, n); if (stage.toast) toast(stage.toast, 'gold big'); refreshHud(); });
     if (n.quest === 'mark_remembers') return this.orenTalk(n);
@@ -1884,6 +1886,21 @@ export class WorldScene extends Phaser.Scene {
 
   // One-conversation quests (kind: "talk"): the dialog plays, then the reward applies once.
   // v0.21.4: chain quests. Talk to the giver to start, do the work, talk again to finish. A step with wait.flag moves by itself.
+  litLampTalk(n) {
+    const q=G.quest('lit_lamp'), L=()=>G.litLampStatus();
+    const handIn=()=>{
+      const s=L();
+      if (s.fed || s.ready) return dialog([[n.name,'I have everything I need. The lamp will burn brighter now.']],()=>{
+        const result=G.finishLitLamp();
+        if (result==='completed') toast('The Lit Lamp is fed. Quest complete: Oil for the Lit Lamp. +220 gold','gold big');
+        else if (result==='missing') toast('The required materials are no longer in your Backpack.');
+        refreshQuest(); refreshHud();
+      });
+      return dialog([[n.name,`Your Backpack: coconuts ${s.coconut}/4, sea glass ${s.glass}/1. ${s.coconut<4?'Coconuts are sold at the Palengke. ':''}${s.glass<1?'Sea glass is sold at the Jewel Hall in Tirtana.':''}`]],()=>offerLocate('quest:'+q.id,q.title,'talk'));
+    };
+    if (!G.S.quests[q.id]) return dialog(q.steps[0].dialog,()=>{G.acceptQuest(q); refreshQuest(); handIn();});
+    return handIn();
+  }
   chainTalk(n, q) {
     const st = G.S.quests[q.id];
     if (st?.done) return dialog(q.done);

@@ -1,3 +1,4 @@
+import { CATS, inventoryGroups, questRequirements, itemTags } from './inventory.js';
 // DOM interface: title, crest creator, HUD, dialog, and sheet panels.
 // The Phaser scene only draws the world; anything with text lives here.
 import { houseText, houseJSON } from './exportkit.js';
@@ -1422,17 +1423,13 @@ function weaponLine(w) {
   if (w.mounted) bits.push(`${w.mounted}x power on horseback`); if (w.hunt) bits.push('bonus when hunting'); if (w.double && w.family === 'katana') bits.push(`${Math.round(w.double * 100)}% strikes twice`);
   return bits.join(' · ');
 }
-const CATS = [['food', 'Food and drink'], ['fruit', 'Fruit'], ['veg', 'Vegetables'], ['grain', 'Grain'], ['meat', 'Meat'], ['hide', 'Hides and fur'], ['fish', 'Fish'], ['animal', 'Farm goods'], ['material', 'Materials'], ['tool', 'Tools'], ['tech', 'Tech'], ['quest', 'Quest items'], ['other', 'Other']];
-const catOf = it => it.quest ? 'quest' : (it.cat === 'drink' ? 'food' : it.cat) || (it.use ? 'food' : 'material');
 const ico = it => `<img class="ico" alt="" src="${itemIcon(it)}">`;
 function renderBag() {
-  const S = G.S, by = {};
-  for (const [id, n] of Object.entries(S.inv)) { const it = G.item(id); if (!it || n < 1) continue; (by[catOf(it)] ||= []).push([it, n]); }
-  const open = S.prefs.bagOpen ?? null;
+  const S = G.S, by = inventoryGroups(S.inv, G.item), required = questRequirements(G.D,S);
   const html = CATS.filter(([c]) => by[c]).map(([c, label]) => {
     const list = by[c].sort((a, b) => a[0].name.localeCompare(b[0].name)), total = list.reduce((t, [, n]) => t + n, 0);
-    return `<details class="cat" data-cat="${c}" ${open === null || open === c ? 'open' : ''}><summary>${label}<small>${list.length} kind${list.length === 1 ? '' : 's'} · ${total}</small></summary><ul class="list">${list.map(([it, n]) =>
-      `<li class="row">${ico(it)}<span class="grow"><b>${esc(it.name)}</b><small>${it.opens ? esc(it.blurb || 'Quest item') : it.quest ? 'Quest item' : 'Worth ' + G.priceFor(it.id) + ' gold each'}${it.use?.heal ? ` · heals ${it.use.heal}` : ''}${it.use?.meal ? ` · ${G.MEAL_LABEL[it.use.meal.kind]} (${it.use.meal.minutes} min)` : ''}</small></span><span class="num">× ${n}</span>${it.use ? `<button data-use="${it.id}">${esc(it.use.label || 'Use')}</button>` : it.opens ? `<button data-opens="${it.id}">${it.opens === 'note' ? 'Read' : 'Use'}</button>` : ''}</li>`).join('')}</ul></details>`;
+    return `<details class="cat" data-cat="${c}" open><summary>${label}<small>${list.length} kind${list.length === 1 ? '' : 's'} · ${total}</small></summary><ul class="list">${list.map(([it, n]) =>
+      `<li class="row">${it.unknown ? '' : ico(it)}<span class="grow"><b>${esc(it.name)}</b>${itemTags(it,required.get(it.id)).map(t=>` <span class="qtag">${esc(t)}</span>`).join('')}<small>${it.unknown ? 'Unrecognized saved item (retained)' : it.opens ? esc(it.blurb || 'Quest item') : it.quest ? 'Quest item' : 'Worth ' + G.priceFor(it.id) + ' gold each'}${it.use?.heal ? ` · heals ${it.use.heal}` : ''}${it.use?.meal ? ` · ${G.MEAL_LABEL[it.use.meal.kind]} (${it.use.meal.minutes} min)` : ''}${(required.get(it.id)||[]).map(r=>` · ${esc(r.quest)}: ${n}/${r.count}`).join('')}</small></span><span class="num">× ${n}</span>${it.use ? `<button data-use="${it.id}">${esc(it.use.label || 'Use')}</button>` : it.opens ? `<button data-opens="${it.id}">${it.opens === 'note' ? 'Read' : 'Use'}</button>` : ''}</li>`).join('')}</ul></details>`;
   }).join('');
   const k = id => C.keyLabel(S.controls.keys[id]);
   return `<p class="note">Your backpack, sorted. Worn gear is on the Gear tab. Weapons have their own icon (the sword) and magic has the unicorn.</p>` + (html || `<p class="empty">Nothing yet. Chop a tree, harvest some wheat or plant a garden.</p>`);

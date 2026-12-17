@@ -51,6 +51,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.39.7 Inventory Patch 60+ Items, Treasure and Quest Items** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.39.7/) · [guide](docs/plans/v0.39.7-inventory-patch.md)) 2026-12-17. Fixes hidden inventory categories and simplifies Oil for the Lit Lamp.
+
 **v0.39.6 Honey and Pastures** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.39.6/) · [guide](#honey-and-pastures-v0396)) 2026-12-16. v0.39.6: Honey and Pastures.
 
 **v0.39.5 Wine Country** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.39.5/) · [guide](#wine-country-v0395)) 2026-12-16. v0.39.5: Wine Country.
@@ -564,7 +566,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.39.6) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.39.7) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.39.7** Inventory Patch 60+ Items, Treasure and Quest Items | 2026-12-17 | Inventory visibility, quest tags and Lit Lamp hand-in | [Play](https://sukonik.github.io/codemark/versions/v0.39.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.7/m/) | [source](https://github.com/Sukonik/codemark/commit/cb229d0f622b17c921d92ba45007c27b57f02ba0) |
 | **v0.39.6** Honey and Pastures | 2026-12-16 | Honey and Pastures: two apiaries, two ranches and pollination | [Play](https://sukonik.github.io/codemark/versions/v0.39.6/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.6/m/) | [source](https://github.com/Sukonik/codemark/commit/b7a2552) |
 | **v0.39.5** Wine Country | 2026-12-16 | Wine Country: four regional wineries and the farm to winery chain | [Play](https://sukonik.github.io/codemark/versions/v0.39.5/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.5/m/) | [source](https://github.com/Sukonik/codemark/commit/12cc8a6) |
 | **v0.39.4.1** Eagle sea flight | 2026-12-16 | Eagle sea flight: a simple glide over the boat | [Play](https://sukonik.github.io/codemark/versions/v0.39.4.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.4.1/m/) | [source](https://github.com/Sukonik/codemark/commit/82f0199) |
