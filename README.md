@@ -36,6 +36,12 @@ that earns while you're out adventuring.
 This is the **single-player slice**, a browser game built to grow into a
 bigger RPG and later an online world.
 
+## v0.39.7.3 · Real Battles II: The World Bites Back
+
+Difficulty Modes, Enemy Intelligence AddOns and Making CODEMARK Life Hard >:)
+
+[Release notes](docs/plans/v0.39.7.3-real-battles-ii.md) · [Desktop](https://sukonik.github.io/codemark/versions/v0.39.7.3/) · [Mobile](https://sukonik.github.io/codemark/versions/v0.39.7.3/m/)
+
 ## House Creator Design Archive
 
 [**Unified v2.0 handoff for Cole**](docs/design/house-creator/v2.0/README.md) · [Full visual archive](docs/design/house-creator/README.md) · [Changelog](docs/design/house-creator/CHANGELOG.md)
