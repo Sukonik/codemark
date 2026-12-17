@@ -1,6 +1,21 @@
 {
  "versions": [
   {
+   "version": "v0.39.7.1",
+   "name": "Quest Inventory Sync Hotfix",
+   "date": "2026-12-17",
+   "commit": "ab87e28",
+   "summary": "Harvested and purchased coconuts now both satisfy Tala and the Kingdom 7 gate.",
+   "highlights": [
+    "Accepts both coconut IDs and mixed stacks",
+    "Preserves prices, healing and existing save quantities",
+    "Quest tags and combined counts on both coconut types",
+    "Regression for 108 coconuts and 13 Sea Glass"
+   ],
+   "screenshots": [],
+   "mobile": true
+  },
+  {
    "version": "v0.39.7",
    "name": "Inventory Patch 60+ Items, Treasure and Quest Items",
    "date": "2026-12-17",
