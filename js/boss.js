@@ -114,7 +114,7 @@ export function bossStep(def, st, ctx, now) {
         if (!k.rearIntervalMs && st.n % (k.rearEvery + 1) === 0) { setPhase(st, 'rear', now); out.acts.push({ t: 'rear', ms: k.rearMs }); }
         else {
           const a = k.attacks[(st.k || 0) % k.attacks.length];
-          if (k.rearIntervalMs && now + k.castMs[a] >= st.nextRear) return out;
+          if (k.rearIntervalMs && now + k.castMs[a] >= st.nextRear) { setPhase(st, 'chase', now); return out; }
           st.k = (st.k || 0) + 1; st.castMs = k.castMs[a]; st.cur = a; setPhase(st, 'cast', now);
           out.acts.push({ t: a, ux, uy, ms: st.castMs, ...(k[a] || {}) });
         }
@@ -122,7 +122,7 @@ export function bossStep(def, st, ctx, now) {
     } else if (st.phase === 'cast') {
       if (el >= st.castMs) setPhase(st, 'chase', now);
     } else if (st.phase === 'rear') {
-      if (el >= k.rearMs) { if(k.rearIntervalMs) st.nextRear=now+k.rearIntervalMs; setPhase(st, 'exhale', now); out.acts.push({ t: 'breath', range: k.breath.range, dmg: k.breath.dmg, ux, uy }); }   // nobody hit the patch: he breathes instead
+      if (el >= k.rearMs) { if(k.rearIntervalMs) st.nextRear=now+k.rearIntervalMs+1300+(k.recoverMs??1400); setPhase(st, 'exhale', now); out.acts.push({ t: 'breath', range: k.breath.range, dmg: k.breath.dmg, ux, uy }); }   // nobody hit the patch: he breathes instead
     } else if (st.phase === 'exhale') {
       if (el >= 1300) setPhase(st, 'recover', now);
     } else if (st.phase === 'stunned') {
