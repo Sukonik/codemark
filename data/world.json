@@ -8949,6 +8949,10 @@
    "chest": [
     36,
     752
+   ],
+   "size": [
+    44,
+    34
    ]
   },
   {
@@ -16155,6 +16159,46 @@
   }
  ],
  "treeChars": {
+  "0": [
+   "marula_tree",
+   0
+  ],
+  "1": [
+   "quiver_tree",
+   8
+  ],
+  "2": [
+   "mesquite",
+   8
+  ],
+  "3": [
+   "date_palm",
+   8
+  ],
+  "4": [
+   "joshua_tree",
+   8
+  ],
+  "5": [
+   "sea_grape_tree",
+   8
+  ],
+  "6": [
+   "coconut_palm",
+   8
+  ],
+  "7": [
+   "beach_almond",
+   8
+  ],
+  "8": [
+   "banana_plant",
+   8
+  ],
+  "9": [
+   "mango_tree",
+   8
+  ],
   "a": [
    "hinoki_cypress",
    0
@@ -16290,46 +16334,6 @@
   "Z": [
    "cherry_blossom",
    0
-  ],
-  "0": [
-   "marula_tree",
-   0
-  ],
-  "1": [
-   "quiver_tree",
-   8
-  ],
-  "2": [
-   "mesquite",
-   8
-  ],
-  "3": [
-   "date_palm",
-   8
-  ],
-  "4": [
-   "joshua_tree",
-   8
-  ],
-  "5": [
-   "sea_grape_tree",
-   8
-  ],
-  "6": [
-   "coconut_palm",
-   8
-  ],
-  "7": [
-   "beach_almond",
-   8
-  ],
-  "8": [
-   "banana_plant",
-   8
-  ],
-  "9": [
-   "mango_tree",
-   8
   ],
   "α": [
    "nutmeg_tree",

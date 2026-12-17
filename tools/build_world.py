@@ -1829,7 +1829,7 @@ dungeons.append(carve_dungeon(len(dungeons), TIKBALANG, len(g) + 2))
 # v0.36.9/10 Urulok's Hoard (DRAFT): the Great Fire Drake's lair, the largest dungeon in Shademere: a scorched rock-door east of Lumot's hill road, a huge arena and two hoard chambers.
 crect(858, 316, 868, 322, ".")                                                # a cleared scorched yard
 crect(862, 317, 864, 319, "%")                                                # the rock-door (entrance is the middle of its top edge)
-URULOK = {"id": "urulok_hoard", "name": "Urulok's Hoard", "entrance": [863, 317], "rows": 34, "arena": (12, 1, 42, 21), "extra": [(2, 2, 9, 9), (5, 10, 6, 13), (2, 23, 9, 30), (5, 21, 6, 22), (12, 24, 30, 30), (20, 22, 22, 23)],
+URULOK = {"id": "urulok_hoard", "name": "Urulok's Hoard", "entrance": [863, 317], "rows": 34, "size": [44, 34], "arena": (12, 1, 42, 21), "extra": [(2, 2, 9, 9), (5, 10, 6, 13), (2, 23, 9, 30), (5, 21, 6, 22), (12, 24, 30, 30), (20, 22, 22, 23)],
           "pillars": [(14, 3), (14, 19), (26, 3), (26, 19), (38, 3), (38, 19), (20, 7), (20, 15), (32, 7), (32, 15), (26, 11)],
           "glyphs": [(14, 3), (14, 19), (38, 3), (38, 19)],
           "traps": [{"kind": "blade", "x": 16, "y": 14, "axis": "x", "range": 1, "ms": 1700, "dmg": 3}, {"kind": "blade", "x": 16, "y": 10, "axis": "x", "range": 1, "ms": 1400, "dmg": 3}],

@@ -302,7 +302,7 @@
    "speed": 55,
    "xp": 4000,
    "hitMs": 1500,
-   "meleeMult": 0,
+   "meleeMult": 0.1,
    "mechanic": "drake",
    "art": "urulok",
    "size": [
@@ -355,13 +355,13 @@
     "haze": true
    },
    "drake": {
-    "regenPerSec": 9,
-    "prowlMs": 3600,
+    "regenPerSec": 2,
+    "prowlMs": 1000,
     "rearEvery": 2,
-    "rearMs": 1500,
-    "stunMs": 5200,
-    "exposedMult": 1.6,
-    "ricochetDmg": 2,
+    "rearMs": 4000,
+    "stunMs": 8000,
+    "exposedMult": 2.25,
+    "ricochetDmg": 1,
     "ricochetCdMs": 700,
     "attacks": [
      "napalm",
@@ -427,10 +427,15 @@
     },
     "mirage": {
      "clones": 2,
-     "ms": 9000,
+     "ms": 7000,
      "minFromBoss": 150,
      "minFromPlayer": 90
-    }
+    },
+    "bodyMult": 0.1,
+    "rearBodyMult": 0.5,
+    "rearIntervalMs": 5000,
+    "recoverMs": 600,
+    "fireAbsorb": 1
    },
    "intro": [
     [
@@ -439,7 +444,11 @@
     ],
     [
      "",
-     "Every scale turns your shots aside, and he mends faster than you can hurt him. Wait for him to rear back and bare the patch over his heart, then land one clean ranged hit. A stun is the only thing that stops his mending."
+     "His scales blunt your blows, but they can be hurt. When his heart shines gold, attack with a ranged weapon or non-fire magic to stun him. Every weapon hits harder while he is stunned, and his healing stops."
+    ],
+    [
+     "Urulok",
+     "Fire? Ha! You would feed a fire drake with his own element?"
     ]
    ],
    "defeat": [
