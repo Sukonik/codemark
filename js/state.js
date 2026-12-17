@@ -1,3 +1,4 @@
+import { questItemIds, questItemCount } from './inventory.js';
 // Game state + rules that don't depend on rendering.
 // The whole save is one plain object, which is also the Packet format.
 
@@ -311,7 +312,7 @@ export function openRoadBypass() { for (const g of (D.world.gates || [])) if (/^
 
 // v0.39.7: a single, checked hand-in; the legacy stage stays for data compatibility.
 export function litLampStatus() {
-  const st=S.quests?.lit_lamp, coconut=Number(S.inv.coconut)||0, glass=Number(S.inv.sea_glass)||0;
+  const st=S.quests?.lit_lamp, coconut=questMaterialCount('coconut'), glass=Number(S.inv.sea_glass)||0;
   return {coconut,glass,done:!!st?.done,fed:!!S.flags.litLampFed,ready:coconut>=4&&glass>=1};
 }
 export function finishLitLamp() {
@@ -320,7 +321,7 @@ export function finishLitLamp() {
   if (st.done) return 'done';
   if (!status.fed) {
     if (!status.ready || st.step!==1) return 'missing';
-    take('coconut',4); take('sea_glass',1);
+    takeQuestMaterial('coconut',4); take('sea_glass',1);
     S.flags.litLampFed=true;
     logEvent('House '+S.house+' fed the Lit Lamp in Kawayan');
   }
@@ -840,6 +841,16 @@ export function give(id, n = 1) { S.inv[id] = (S.inv[id] || 0) + n; emit('inv');
 export function take(id, n = 1) {
   if ((S.inv[id] || 0) < n) return false;
   S.inv[id] -= n; if (!S.inv[id]) delete S.inv[id]; emit('inv'); return true;
+}
+export function questMaterialCount(id) { return questItemCount(S.inv,id); }
+export function takeQuestMaterial(id,n) {
+  if (questMaterialCount(id)<n) return false;
+  for (const k of questItemIds(id)) {
+    const count=Math.min(n,Math.max(0,Number(S.inv[k])||0));
+    if(count>0) { take(k,count); n-=count; }
+    if(n===0) break;
+  }
+  return n===0;
 }
 export function spend(g) { if (S.gold < g) return false; S.gold -= g; emit('gold'); return true; }
 export function priceFor(id, shop) {
@@ -2226,7 +2237,7 @@ export function npcQuestAction(n) {
   const step = q.steps?.[st.step];
   return !!step && !step.wait;
 }
-export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => (S.inv[k] || 0) >= v) && (st.minStanding || 0) <= (S.kingdom?.standing || 0) && (st.minKills || 0) <= totalKills() && (st.minRescues || 0) <= rescuesDone() && (!st.guild || !!S.guilds[st.guild]) && (st.party || []).every(isActive) && (!st.atQuest || (S.quests[st.atQuest[0]] && !S.quests[st.atQuest[0]].done && S.quests[st.atQuest[0]].step === st.atQuest[1])) && Object.entries(st.minBeast || {}).every(([k, v]) => bfStanding(k) >= v) && Object.entries(st.minBest || {}).every(([k, v]) => (S.bards?.best?.[k] || 0) >= v) && (!st.minAffection || (S.markbook.met[n.id]?.affection || 0) >= st.minAffection) && Object.entries(st.minSkill || {}).every(([k, v]) => skillLevel(k) >= v));
+export const npcStage = n => (n?.stages || []).find(st => (st.if || []).every(f => S.flags[f]) && !(st.unless || []).some(f => S.flags[f]) && Object.entries(st.has || {}).every(([k, v]) => questMaterialCount(k) >= v) && (st.minStanding || 0) <= (S.kingdom?.standing || 0) && (st.minKills || 0) <= totalKills() && (st.minRescues || 0) <= rescuesDone() && (!st.guild || !!S.guilds[st.guild]) && (st.party || []).every(isActive) && (!st.atQuest || (S.quests[st.atQuest[0]] && !S.quests[st.atQuest[0]].done && S.quests[st.atQuest[0]].step === st.atQuest[1])) && Object.entries(st.minBeast || {}).every(([k, v]) => bfStanding(k) >= v) && Object.entries(st.minBest || {}).every(([k, v]) => (S.bards?.best?.[k] || 0) >= v) && (!st.minAffection || (S.markbook.met[n.id]?.affection || 0) >= st.minAffection) && Object.entries(st.minSkill || {}).every(([k, v]) => skillLevel(k) >= v));
 export const totalKills = () => Object.values(S.stats.kills || {}).reduce((a, b) => a + b, 0);
 export const fillName = t => String(t).replace(/\{house\}/g, S.house || '').replace(/\{charge\}/g, 'crest');
 // v0.12.1: the Alder Archive reads your crest's history out of data/archive.json
@@ -2240,11 +2251,12 @@ export const standing = () => S.kingdom?.standing || 0;
 export const standingTitle = () => S?.crowns?.claimed && S.crowns.title ? `${standingTitleBase()}, ${S.crowns.title}` : standingTitleBase();
 const standingTitleBase = () => dukeTitle() ? dukeTitle() : S.flags?.knighted ? 'Knight of the Oath' : (D.archive?.titles || []).find(([min]) => standing() >= min)?.[1] || 'Stranger to Aldermark';
 export function applyStage(st, n) {
+  if (Object.entries(st.take || {}).some(([k,v])=>questMaterialCount(k)<v)) return false;
   if (n && st.bond) { const m = rel(n.id); if (m) { m.bond[st.bond] = true; m.bond[st.bond + 'Day'] = S.time.day; } }
   if (n && st.affection) { const m = S.markbook.met[n.id]; if (m) m.affection = Math.min(100, m.affection + st.affection); }
   for (const [k, v] of Object.entries(st.xp || {})) addXp(k, v);
   for (const f of st.set || []) S.flags[f] = true;
-  for (const [k, n] of Object.entries(st.take || {})) take(k, n);
+  for (const [k, n] of Object.entries(st.take || {})) takeQuestMaterial(k, n);
   for (const [k, n] of Object.entries(st.give || {})) give(k, n);   // v0.33: a stage can hand items over (the dive set and the shore key)
   if (st.gold) { S.gold += st.gold; emit('gold'); }
   if (st.weapon) giveWeapon(st.weapon, 'quest');
@@ -2252,7 +2264,7 @@ export function applyStage(st, n) {
   if (st.standing) { S.kingdom ||= { standing: 0 }; S.kingdom.standing = Math.min(100, S.kingdom.standing + st.standing); }
   if (st.log) logEvent(fillName(st.log));
   if (st.crowns) claimCrowns();
-  questWaitCheck(); checkDeeds(); autosave();
+  questWaitCheck(); checkDeeds(); autosave(); return true;
 }
 // v0.12.4: your hero's look. data/sprites.json holds the two Sunblade bases; S.look holds your small changes. The crest colours become the armour colours.
 export const lookData = () => D.sprites?.look || {};
