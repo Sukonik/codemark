@@ -2878,7 +2878,8 @@
     "flags": {
      "lampTrailDone": true
     }
-   }
+   },
+   "requiresAll": true
   },
   {
    "id": "unlit_road",

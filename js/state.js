@@ -309,6 +309,24 @@ export function resealRoad(fromN = 1) {
 // Once the lair is open the road stays open for good: every seal lifts and re-sealing stops.
 export function openRoadBypass() { for (const g of (D.world.gates || [])) if (/^k7_seal\d$/.test(g.id)) S.flags[g.flag] = true; S.flags.k7Bypass = true; emit('road'); autosave(); }
 
+// v0.39.7: a single, checked hand-in; the legacy stage stays for data compatibility.
+export function litLampStatus() {
+  const st=S.quests?.lit_lamp, coconut=Number(S.inv.coconut)||0, glass=Number(S.inv.sea_glass)||0;
+  return {coconut,glass,done:!!st?.done,fed:!!S.flags.litLampFed,ready:coconut>=4&&glass>=1};
+}
+export function finishLitLamp() {
+  const q=quest('lit_lamp'), st=S.quests?.lit_lamp, status=litLampStatus();
+  if (!q || !st) return 'not-started';
+  if (st.done) return 'done';
+  if (!status.fed) {
+    if (!status.ready || st.step!==1) return 'missing';
+    take('coconut',4); take('sea_glass',1);
+    S.flags.litLampFed=true;
+    logEvent('House '+S.house+' fed the Lit Lamp in Kawayan');
+  }
+  completeQuest(q); return 'completed';
+}
+
 export function acceptQuest(q) { S.quests[q.id] = { step: 1, done: false }; logEvent('Quest started: ' + q.title); questWaitCheck(); emit('quest-step'); return S.quests[q.id]; }
 export function chainAdvance(q) {   // 'step' when the chain moved on, 'done' when the last conversation finished it, 'none' otherwise
   const st = S.quests?.[q.id]; if (!st || st.done || !q.steps[st.step] || q.steps[st.step].wait) return 'none';
@@ -2298,7 +2316,7 @@ export const quest = id => D.quests.quests.find(q => q.id === id);
 export function questAvailable(q) {
   const st = S.quests[q.id];
   if (st) return !st.done;
-  return q.appearsWhen.some(met);
+  return q.requiresAll ? q.appearsWhen.every(met) : q.appearsWhen.some(met);
 }
 
 
