@@ -1,6 +1,21 @@
 {
  "versions": [
   {
+   "version": "v0.39.7",
+   "name": "Inventory Patch 60+ Items, Treasure and Quest Items",
+   "date": "2026-12-17",
+   "commit": "cb229d0",
+   "summary": "Restores visibility of 60 hidden item definitions, adds labeled inventory categories and quest-purpose tags, and simplifies Tala's Lit Lamp hand-in.",
+   "highlights": [
+    "Treasures, trade goods, crops, gifts and keepsakes have visible sections",
+    "All owned items appear by default; future categories fall back to Other",
+    "Quest item and Essential labels preserve natural item categories and multiple uses",
+    "Tala shows actual material counts and completes the quest in one hand-in; The Two Halves requires both prerequisites"
+   ],
+   "screenshots": [],
+   "mobile": true
+  },
+  {
    "version": "v0.39.6",
    "name": "Honey and Pastures",
    "date": "2026-12-16",
