@@ -21,3 +21,4 @@ jobs:
       - run: node tools/test_saves.mjs
       - run: node --check js/boss.js && node --check js/dungeon.js && node --check js/quest-compass.js
       - run: node tools/test_urulok.mjs
+      - run: node --check js/difficulty.js && node tools/test_difficulty.mjs

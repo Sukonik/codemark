@@ -1,6 +1,21 @@
 {
  "versions": [
   {
+   "version": "v0.39.7.3",
+   "name": "Real Battles II: The World Bites Back",
+   "date": "2026-12-17",
+   "commit": "c7d4323",
+   "summary": "Difficulty Modes, Enemy Intelligence AddOns and Making CODEMARK Life Hard. Normal 1x, Hard 2x, Extreme 4x; optional tactical behavior.",
+   "highlights": [
+    "System > Difficulty: exclusive Normal, Hard and Extreme modes",
+    "AddOn 04: Enemy Intelligence, independent and off by default",
+    "Land enemies flank, space and retreat; Urulok chooses tactical attacks",
+    "Existing HP, rewards, story, saves and Urulok heart openings preserved"
+   ],
+   "screenshots": [],
+   "mobile": true
+  },
+  {
    "version": "v0.39.7.2",
    "name": "Urulok - Boss Balance Update - Real Battles",
    "date": "2026-12-17",

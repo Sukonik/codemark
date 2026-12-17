@@ -128,7 +128,7 @@ export function bossTick(sc, sl, time, dt, d) {
   st.hp = sl.hp;
   const ux = d > 0 ? (S.pos.x - sl.x) / d : 0, uy = d > 0 ? (S.pos.y - sl.y) / d : 0;
   if (def.drake && time >= st.stunUntil && st.phase !== 'rear' && sl.hp > 0) sl.hp = Math.min(def.hp, sl.hp + def.drake.regenPerSec * (st.enraged ? 1.5 : 1) * dt);   // Urulok mends faster than you can hurt him; only a stun stops it
-  const r = bossStep(def, st, { dist: d, ux, uy }, time);
+  const r = bossStep(def, st, { dist: d, ux, uy, intelligent:G.intelligenceOn() }, time);
   if (r.vx || r.vy) { const sp = def.speed * r.mult * dt; sc.moveBody(sl, r.vx * sp, r.vy * sp); if(def.drake){const a=arenaOf(sc.dun.bossDungeon);sl.x=Math.max(a[0]+16,Math.min(a[2]-16,sl.x));sl.y=Math.max(a[1]+16,Math.min(a[3]-16,sl.y));} sl.s.setFlipX(r.vx < 0); }
   for (const a of r.acts) bossAct(sc, sl, def, a, time, ux, uy);
   const open = exposed(def, st, time), ph = st.phase;

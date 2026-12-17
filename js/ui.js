@@ -998,7 +998,7 @@ const MENU = [
   { id: 'people', label: 'People', pages: ['followers', 'companions', 'staff', 'horse', 'vehicle', 'markbook', 'rings'] },
   { id: 'drive', label: 'JumpDrive', pages: ['terminal', 'phone'] },
   { id: 'save', label: 'Save', pages: ['save'] },
-  { id: 'system', label: 'System', pages: ['settings', 'controls', 'addons'] },
+  { id: 'system', label: 'System', pages: ['settings', 'controls', 'addons', 'difficulty'] },
 ];
 const JUMPDRIVE_PAGES = ['profile', 'terminal', 'phone'];
 export function openMenu(active) {
@@ -1046,6 +1046,7 @@ export function openMenu(active) {
     { id: 'settings', label: 'Settings', render: renderSettings, bind: bindSettings },
     { id: 'controls', label: 'Controls', render: renderControls, bind: bindControls },
     { id: 'addons', label: 'AddOns', render: renderAddons, bind: bindAddons },
+    { id: 'difficulty', label: 'Difficulty', render: renderDifficulty, bind: bindDifficulty },
     { id: 'terminal', label: 'Terminal', render: renderTerminal, bind: bindTerminal, on: jd },
   ].filter(p => p.on !== false);
   openSheet('House ' + G.S.house, pages, pages.some(p => p.id === active) ? active : 'skills', MENU);
@@ -1349,14 +1350,15 @@ function renderGuilds() {
 function renderAddons() {
   const cards = (G.D.addons?.addons || []).map(a => {
     const st = G.getAddonStatus(a.id);
-    return `<div class="addon-card"><div><h3>${String(a.number).padStart(2,'0')} · ${esc(a.name)}</h3><p>${esc(a.description)}</p><small>${esc(st.reason)}${st.requested && !a.implemented ? ' · Preference selected' : ''}</small></div><label class="addon-toggle"><input type="checkbox" data-addon="${esc(a.id)}" ${st.requested ? 'checked' : ''}><span>${a.implemented ? 'On' : 'Enable when available'}</span></label></div>`;
+    return `<div class="addon-card"><div><h3>${String(a.number).padStart(2,'0')} · ${esc(a.name)}</h3><p>${esc(a.description)}</p><small>${esc(st.reason)}${st.requested && !a.implemented ? ' · Preference selected' : ''}</small></div><label class="addon-toggle"><input type="checkbox" data-addon="${esc(a.id)}" ${st.requested ? 'checked' : ''}><span>${a.implemented ? (st.requested ? 'On' : 'Off') : 'Enable when available'}</span></label></div>`;
   }).join('');
-  return `<h3 class="section">Optional world expansions</h3><p>Choose your AddOns for this save. This preview records preferences only; no guilds, quests or rewards activate until their gameplay is implemented.</p>${cards || '<p>No AddOns registered.</p>'}<h3 class="section">Audio preferences</h3><p>Independent of AddOns. Playback will use these preferences when implemented.</p><div class="addon-card"><label class="addon-toggle"><input type="checkbox" data-audio="soundtrack" ${G.S.audio.soundtrack ? 'checked' : ''}><span>Game soundtrack</span></label><label class="addon-toggle"><input type="checkbox" data-audio="performances" ${G.S.audio.performances ? 'checked' : ''}><span>Musical performances</span></label></div><p class="addon-feedback" role="status" aria-live="polite"></p>`;
+  return `<h3 class="section">Optional world expansions</h3><p>Choose your AddOns for this save. Implemented expansions take effect when enabled; packs in development only record preferences.</p>${cards || '<p>No AddOns registered.</p>'}<h3 class="section">Audio preferences</h3><p>Independent of AddOns. Playback will use these preferences when implemented.</p><div class="addon-card"><label class="addon-toggle"><input type="checkbox" data-audio="soundtrack" ${G.S.audio.soundtrack ? 'checked' : ''}><span>Game soundtrack</span></label><label class="addon-toggle"><input type="checkbox" data-audio="performances" ${G.S.audio.performances ? 'checked' : ''}><span>Musical performances</span></label></div><p class="addon-feedback" role="status" aria-live="polite"></p>`;
 }
 function bindAddons(body) {
   body.onchange = e => {
     const el = e.target;
     if (!el.matches('input[data-addon],input[data-audio]')) return;
+    if(el.dataset.addon==='enemy-intelligence' && UI.handlers.combatLocked?.()){renderSheet();toast('Finish combat before changing enemy intelligence.');return;}
     const ok = el.dataset.addon ? G.preferAddon(el.dataset.addon, el.checked) : G.preferAudio(el.dataset.audio, el.checked);
     renderSheet();
     const msg = document.querySelector('.addon-feedback');
@@ -3001,4 +3003,14 @@ function bindVehicle(body) {
 export function banner(title, sub) {
   const b = document.createElement('div'); b.className = 'victory-banner'; b.innerHTML = `<div class="vb-title">${esc(title)}</div>${sub ? `<div class="vb-sub">${esc(sub)}</div>` : ''}`;
   document.body.appendChild(b); setTimeout(() => b.classList.add('out'), 2600); setTimeout(() => b.remove(), 3600);
+}
+
+function renderDifficulty(){
+ const mode=G.difficultyMode(), locked=UI.handlers.combatLocked?.()||false;
+ const choices=[['normal','Normal',1,'The original CODEMARK experience.'],['hard','Hard',2,'Enemies inflict twice their normal damage.'],['extreme','Extreme',4,'Enemies inflict four times their normal damage. Prepare carefully.']];
+ return '<h3 class="section">Combat difficulty</h3><p>Choose your challenge. Enemy health, rewards and story access stay unchanged. Enemy Intelligence is independent in AddOns.</p>'+choices.map(([id,label,m,desc])=>'<div class="addon-card"><div><h3>'+label+' · '+m+'× damage</h3><p>'+desc+'</p></div><label class="addon-toggle"><input type="radio" name="combat-difficulty" data-difficulty="'+id+'" '+(mode===id?'checked ':'')+(locked?'disabled':'')+'><span>'+(mode===id?'Active':'Select')+'</span></label></div>').join('')+'<p class="note">'+(locked?'Combat in progress. Finish the encounter or move to safety before changing modes.':'Change modes any time outside combat. Settings are saved in your Packet.')+'</p><p>Enemy Intelligence: '+(G.intelligenceOn()?'On':'Off')+'</p><button data-difficulty-addons>Open AddOns</button>';
+}
+function bindDifficulty(body){
+ body.onchange=e=>{const mode=e.target.dataset.difficulty;if(!mode)return;if(!G.setDifficulty(mode,UI.handlers.combatLocked?.()))toast('Finish combat before changing difficulty.');else toast('Difficulty: '+mode);renderSheet();};
+ body.querySelector('[data-difficulty-addons]')?.addEventListener('click',()=>openMenu('addons'));
 }
