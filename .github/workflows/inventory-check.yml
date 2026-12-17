@@ -17,4 +17,5 @@ jobs:
       - run: node --check js/ui.js && node --check js/world.js && node --check js/state.js
       - run: node tools/test_inventory_patch.mjs
       - run: node tools/test_lamptrail.mjs
+      - run: node tools/test_unlitroad.mjs
       - run: node tools/test_saves.mjs

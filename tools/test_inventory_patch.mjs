@@ -27,3 +27,18 @@ assert.equal(G.questAvailable(halves),false); G.S.flags.urulokSlain=true; assert
 fresh(); G.S.flags.urulokSlain=true; assert.equal(G.questAvailable(halves),false);
 G.acceptQuest(lamp); G.S.flags.litLampFed=true; G.questWaitCheck(); const g=G.S.gold; assert.equal(G.finishLitLamp(),'completed'); assert.equal(G.S.gold,g+220);
 console.log('Inventory categories, quest tags, lamp hand-in and old stage recovery passed.');
+
+fresh(); G.acceptQuest(lamp); G.S.inv.coconuts=108; G.S.inv.sea_glass=13;
+assert.equal(G.litLampStatus().coconut,108);
+assert.equal(catOf(G.item('coconuts')),'fruit');
+assert.ok(itemTags(G.item('coconuts'),questRequirements(G.D,G.S).get('coconuts')).includes('Quest item'));
+assert.equal(G.finishLitLamp(),'completed'); assert.equal(G.S.inv.coconuts,104); assert.equal(G.S.inv.sea_glass,12);
+fresh(); G.acceptQuest(lamp); G.S.inv.coconut=2; G.S.inv.coconuts=2; G.S.inv.sea_glass=1;
+assert.equal(G.finishLitLamp(),'completed'); assert.equal(G.questMaterialCount('coconut'),0);
+fresh(); G.acceptQuest(lamp); G.S.inv.coconuts=3; G.S.inv.coconut=0; G.S.inv.sea_glass=13;
+assert.equal(G.finishLitLamp(),'missing'); assert.equal(G.S.inv.coconuts,3); assert.equal(G.S.inv.sea_glass,13);
+const road=G.quest('unlit_road'), pia=G.npcInfo('pia_lacson');
+fresh(); G.acceptQuest(road); G.S.inv.coconuts=104; G.S.inv.abaca_rope=2; G.S.inv.lamplit_folio=1;
+const stage=G.npcStage(pia); assert.ok(stage?.set.includes('k7RoadOpen')); assert.equal(G.applyStage(stage,pia),true);
+assert.equal(G.S.inv.coconuts,98); assert.equal(G.S.inv.lamplit_folio,1); assert.ok(G.S.flags.k7RoadOpen);
+console.log('Coconut aliases and Kingdom 7 gate regression passed.');

@@ -1714,7 +1714,7 @@ export class WorldScene extends Phaser.Scene {
     // The lamp hand-in shows actual inventory counts and finishes in one interaction.
     if (n.id === 'tala_mangubat' && n.quest === 'lit_lamp' && !G.S.quests.lit_lamp?.done && (G.S.quests.lit_lamp || G.questAvailable(G.quest('lit_lamp')))) return this.litLampTalk(n);
     const stage = G.npcStage(n);
-    if (stage) return dialog(G.stageLines(stage).map(l => Array.isArray(l) ? l : [n.name, l]), () => { G.applyStage(stage, n); if (stage.toast) toast(stage.toast, 'gold big'); refreshHud(); });
+    if (stage) return dialog(G.stageLines(stage).map(l => Array.isArray(l) ? l : [n.name, l]), () => { if (G.applyStage(stage, n) === false) return toast('Required materials are no longer in your Backpack.'); if (stage.toast) toast(stage.toast, 'gold big'); refreshHud(); });
     if (n.quest === 'mark_remembers') return this.orenTalk(n);
     if (n.quest && (G.S.quests[n.quest] || G.questAvailable(G.quest(n.quest)))) return this.questTalk(n);
     const inv = G.investmentFor(n.id);
