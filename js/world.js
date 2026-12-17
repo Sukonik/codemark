@@ -716,7 +716,13 @@ export class WorldScene extends Phaser.Scene {
     for (let i = this.slimes.length - 1; i >= 0; i--) {
       const sl = this.slimes[i], cfg = sl.cfg, sp = sl.sp;
       const d = Phaser.Math.Distance.Between(sl.x, sl.y, S.pos.x, S.pos.y);
-      if (cfg.dboss) { bossTick(this, sl, time, dt, d); continue; }                       // v0.14.1: dungeon bosses think for themselves (js/dungeon.js)
+      if (cfg.dboss) {
+        if(cfg.dboss.drake) {
+          if(sl.burn && time>=sl.burn.next){const burn=sl.burn;burn.next=time+600;burn.n--;this.hurtSlime(sl,burn.dmg,0,0,'other',[burn.element||'fire']);if(burn.n<=0)sl.burn=null;}
+          if(sl.hp>0 && sl.shock && time>=sl.shock.next){const shock=sl.shock;shock.next=time+shock.every;shock.n--;this.hurtSlime(sl,shock.dmg,0,0,'magic',['lightning']);if(shock.n<=0)sl.shock=null;}
+        }
+        if(sl.hp>0)bossTick(this,sl,time,dt,d);continue;
+      }                       // v0.14.1: dungeon bosses think for themselves (js/dungeon.js)
       if ((cfg.jungle || sp.near) && d > 1100) { this.removeMob(sl, i); continue; }                 // far behind you: gone, so the Rot stays cheap
       if (sp.night ? !G.isTrollTime() : (sp.hours && !G.inHours(G.hourNow(), sp.hours))) sl.leaving = true;   // out of hours: back to the cave
       let vx = 0, vy = 0;
@@ -1198,7 +1204,7 @@ export class WorldScene extends Phaser.Scene {
     const k = w.knock || 14;
     this.hitSrc = w.ranged ? 'ranged' : 'melee'; this.hitEl = weaponElements(w);   // v0.36.3
     this.hurtSlime(sl, dmg, (sl.x - S.pos.x) / d * k, (sl.y - S.pos.y) / d * k);
-    this.onHitBuffs(sl, dmg);
+    if (!sl.cfg.dboss?.drake || !weaponElements(w).includes('fire')) this.onHitBuffs(sl, dmg);
     this.weaponExtras(sl, w, dmg);
     if (w.fx) this.rangerFx(sl, w, dmg);
     if (Math.random() < G.doubleChance() && sl.hp > 0) { this.float(sl.x + 10, sl.y - 40, 'twin', '#ffd36a'); this.hurtSlime(sl, Math.max(1, dmg - 1)); }    this.hitSrc = 'other'; this.hitEl = null;

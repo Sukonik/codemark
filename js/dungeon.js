@@ -86,7 +86,7 @@ function spawnBoss(sc, d) {
 export function removeBoss(sc) {
   const b = sc.dun?.boss; if (!b) return;
   clearFx(sc);
-  const i = sc.slimes.indexOf(b); if (i >= 0) sc.slimes.splice(i, 1);
+  b.hp=0; const i = sc.slimes.indexOf(b); if (i >= 0) sc.slimes.splice(i, 1);
   sc.tweens.killTweensOf(b.s); b.s.destroy(); for (const k of ['patch', 'eyeFx', 'mouthFx', 'shadow']) b[k]?.destroy(); sc.dun.boss = null;
 }
 
@@ -213,7 +213,7 @@ function bossAct(sc, sl, def, a, time, ux, uy) {
       if (dd < a.range && (dx * a.ux + dy * a.uy) / dd > 0.55) sc.hitPlayer(sl, { damage: Math.max(1, Math.round(a.dmg * water)), cause: 'boss' });
       break;
     }
-    case 'rear': if(def.drake) for(const cl of [...(sc.clones||[])]) popClone(sc,cl); sc.float(sl.x, sl.y - sl.h, 'he rears back, the patch is bare! Shoot it!', '#ffd36a'); sc.cameras.main.shake(300, 0.005); break;
+    case 'rear': if(def.drake) for(const cl of [...(sc.clones||[])]) popClone(sc,cl); sc.float(sl.x, sl.y - sl.h, 'Heart exposed! Use non-fire ranged attacks or magic!', '#ffd36a'); sc.cameras.main.shake(300, 0.005); break;
     case 'smoke': {   // black smoke fills the arena and hides him for a while
       sc.float(sl.x, sl.y - sl.h, 'black smoke!', '#9aa4ab');
       const cam = sc.cameras.main, ov = sc.add.rectangle(0, 0, cam.width / cam.zoom, cam.height / cam.zoom, 0x0c0a09, 1).setOrigin(0).setScrollFactor(0).setDepth(6900).setAlpha(0);   // fill alpha 1, fade with the object alpha (a fill alpha of 0 would never show)
