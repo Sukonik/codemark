@@ -18,7 +18,7 @@ export function newBoss(def, now = 0) {
 const setPhase = (st, p, now) => { st.phase = p; st.phaseAt = now; st.did = {}; };
 
 // Damage the boss takes. src is 'melee', 'ranged', 'magic' or 'other'. Returns { dmg, events: [...] }.
-export function bossHurt(def, st, dmg, src, now) {
+export function bossHurt(def, st, dmg, src, now, elements = []) {
   const events = []; let m;
   const ranged = src === 'ranged' || src === 'magic';
   if (def.mechanic === 'duel') {
@@ -39,11 +39,17 @@ export function bossHurt(def, st, dmg, src, now) {
     else m = b.bodyMult;
   } else if (def.mechanic === 'drake') {
     const k = def.drake;
+    if (k.fireAbsorb && elements?.includes('fire')) {
+      const share=1/new Set(elements).size;
+      const heal=Math.max(1,Math.round(dmg*share*k.fireAbsorb));
+      if(share===1) return {dmg:0,heal,events:[{t:'fireAbsorb'}]};
+      dmg*=1-share; events.push({t:'fireAbsorb',heal});
+    }
     if (now < st.stunUntil) m = k.exposedMult;
     else if (st.phase === 'rear' && ranged) { st.stunUntil = now + k.stunMs; setPhase(st, 'stunned', now); events.push({ t: 'stunned', ms: k.stunMs }); m = 1; }
-    else { m = 0; if (ranged && now >= (st.ricoAt || 0)) { st.ricoAt = now + k.ricochetCdMs; events.push({ t: 'ricochet', dmg: k.ricochetDmg }); } }
+    else { m = st.phase === 'rear' ? (k.rearBodyMult ?? k.bodyMult ?? 0) : (k.bodyMult ?? 0); if (ranged && st.phase !== 'rear' && k.ricochetDmg > 0 && now >= (st.ricoAt || 0)) { st.ricoAt = now + k.ricochetCdMs; events.push({ t: 'ricochet', dmg: k.ricochetDmg }); } }
   } else m = 1;
-  return { dmg: m === 0 ? 0 : Math.max(1, Math.round(dmg * m)), events };
+  return { dmg: m === 0 ? 0 : Math.max(1, Math.round(dmg * m)), heal:events.find(e=>e.t==='fireAbsorb')?.heal||0, events };
 }
 
 // One step of the boss's brain. ctx = { dist, ux, uy } (distance to you and the unit vector toward you). Returns { vx, vy, mult, acts: [...] }.
@@ -90,31 +96,39 @@ export function bossStep(def, st, ctx, now) {
     }
   } else if (def.mechanic === 'drake') {
     const k = def.drake;
+    if (k.rearIntervalMs) {
+      st.nextRear ??= st.phaseAt + k.rearIntervalMs;
+      if (st.phase === 'chase' && now >= st.nextRear) {
+        setPhase(st, 'rear', now); out.acts.push({t:'rear',ms:k.rearMs}); return out;
+      }
+    }
     if (st.phase === 'chase') {
       chase(70); bite(64, def.damage);
       st.nextClose ??= now + 2500;   // v0.36.17: stand at his feet and he swipes (claw) or sweeps (tail); both are telegraphed
-      if (k.close && !st.closeUsed && dist < k.close.range && now >= st.nextClose) {   // at most one close attack between main attacks, so the rear window always comes round
+      if (k.close && !st.closeUsed && dist < k.close.range && now >= st.nextClose && (!k.rearIntervalMs || now + Math.max(k.castMs.claw,k.castMs.tail) < st.nextRear)) {   // at most one close attack between main attacks, so the rear window always comes round
         st.closeUsed = true;
         const a = (st.closeN = (st.closeN || 0) + 1) % 2 ? 'claw' : 'tail'; st.castMs = k.castMs[a]; st.cur = a; st.nextClose = now + k.close.every / rage; setPhase(st, 'cast', now);
         out.acts.push({ t: a, ux, uy, ms: st.castMs, ...(k[a] || {}) });
       } else if (el >= k.prowlMs / rage) {
         st.closeUsed = false; st.n = (st.n || 0) + 1;
-        if (st.n % (k.rearEvery + 1) === 0) { setPhase(st, 'rear', now); out.acts.push({ t: 'rear', ms: k.rearMs }); }
+        if (!k.rearIntervalMs && st.n % (k.rearEvery + 1) === 0) { setPhase(st, 'rear', now); out.acts.push({ t: 'rear', ms: k.rearMs }); }
         else {
-          const a = k.attacks[(st.k = (st.k || 0) + 1) % k.attacks.length]; st.castMs = k.castMs[a]; st.cur = a; setPhase(st, 'cast', now);
+          const a = k.attacks[(st.k || 0) % k.attacks.length];
+          if (k.rearIntervalMs && now + k.castMs[a] >= st.nextRear) return out;
+          st.k = (st.k || 0) + 1; st.castMs = k.castMs[a]; st.cur = a; setPhase(st, 'cast', now);
           out.acts.push({ t: a, ux, uy, ms: st.castMs, ...(k[a] || {}) });
         }
       }
     } else if (st.phase === 'cast') {
       if (el >= st.castMs) setPhase(st, 'chase', now);
     } else if (st.phase === 'rear') {
-      if (el >= k.rearMs) { setPhase(st, 'exhale', now); out.acts.push({ t: 'breath', range: k.breath.range, dmg: k.breath.dmg, ux, uy }); }   // nobody hit the patch: he breathes instead
+      if (el >= k.rearMs) { if(k.rearIntervalMs) st.nextRear=now+k.rearIntervalMs; setPhase(st, 'exhale', now); out.acts.push({ t: 'breath', range: k.breath.range, dmg: k.breath.dmg, ux, uy }); }   // nobody hit the patch: he breathes instead
     } else if (st.phase === 'exhale') {
       if (el >= 1300) setPhase(st, 'recover', now);
     } else if (st.phase === 'stunned') {
-      if (now >= st.stunUntil) { setPhase(st, 'recover', now); out.acts.push({ t: 'recover' }); }
+      if (now >= st.stunUntil) { if(k.rearIntervalMs) st.nextRear=st.stunUntil+k.rearIntervalMs; setPhase(st, 'recover', now); out.acts.push({ t: 'recover' }); }
     } else if (st.phase === 'recover') {
-      if (el >= 1400) setPhase(st, 'chase', now);
+      if (el >= (k.recoverMs ?? 1400)) setPhase(st, 'chase', now);
     }
   } else if (def.mechanic === 'breath') {
     const b = def.breath;
@@ -134,3 +148,7 @@ export function bossStep(def, st, ctx, now) {
   return out;
 }
 export const exposed = (def, st, now) => def.mechanic === 'duel' ? now < st.openUntil : def.mechanic === 'eye' ? now < st.kneelUntil : now < st.stunUntil;
+
+export const drakePhaseLabel = (def,st,now) => now < st.stunUntil ? 'STUNNED · '+Math.ceil((st.stunUntil-now)/1000)+'s · attack!' : st.phase==='rear' ? 'HEART EXPOSED · '+Math.max(0,Math.ceil((st.phaseAt+def.drake.rearMs-now)/1000))+'s · ranged / magic' : 'SCALES · '+Math.round((def.drake.bodyMult||0)*100)+'% damage';
+export const drakePriority = m => m?.cfg?.dboss?.mechanic==='drake' && m.hp>0 && m.bst?.phase==='rear' ? -1 : 0;
+export const weaponElements = w => w?.element ? [w.element] : w?.blend?.length ? w.blend : w?.family==='fire_pot'||w?.id==='fire_pot' ? ['fire'] : [];

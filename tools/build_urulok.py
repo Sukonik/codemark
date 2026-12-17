@@ -15,15 +15,15 @@ upsert(gj["gear"], {"id": "urulok_heartscale", "name": "Urulok's Heartscale", "s
   "source": {"kind": "boss", "hint": "Urulok, the Great Fire Drake, in Urulok's Hoard east of Lumot"}, "blurb": "One gold-edged scale from the bare patch over a drake's heart. It is still warm. DRAFT."})
 save("data/gear.json", gj)
 bs = load("data/bosses.json")
-upsert(bs["bosses"], {"id": "urulok", "name": "Urulok - The Great Fire Drake", "dungeon": "urulok_hoard", "since": "v0.36.9", "flag": "urulokSlain", "hp": 3200, "damage": 11, "speed": 55, "xp": 4000, "hitMs": 1500, "meleeMult": 0,
+upsert(bs["bosses"], {"id": "urulok", "name": "Urulok - The Great Fire Drake", "dungeon": "urulok_hoard", "since": "v0.36.9", "flag": "urulokSlain", "hp": 3200, "damage": 11, "speed": 55, "xp": 4000, "hitMs": 1500, "meleeMult": 0.1,
   "mechanic": "drake", "art": "urulok", "size": [547, 350], "patch": [0.665, 0.53], "eye": [0.734, 0.276], "mouth": [0.75, 0.37], "nostril": [0.79, 0.33], "chest": [0.64, 0.5, 0.08, 0.1], "wings": [[0.47, 0.1], [0.3, 0.18]], "jonAfter": True,
   "fx": {"emberRate": 7, "glintMs": 420, "magmaEveryMs": 5200, "magmaEnragedMs": 3400, "magmaTiles": 3, "magmaWarnMs": 1000, "magmaDmg": 6, "magmaLingerMs": 5000, "magmaTickDmg": 2},
-  "drake": {"regenPerSec": 9, "prowlMs": 3600, "rearEvery": 2, "rearMs": 1500, "stunMs": 5200, "exposedMult": 1.6, "ricochetDmg": 2, "ricochetCdMs": 700,
+  "drake": {"regenPerSec": 2, "prowlMs": 1000, "rearEvery": 2, "rearIntervalMs": 5000, "rearMs": 4000, "stunMs": 8000, "exposedMult": 2.25, "bodyMult": 0.1, "rearBodyMult": 0.5, "fireAbsorb": 1, "recoverMs": 600, "ricochetDmg": 1, "ricochetCdMs": 700,
             "attacks": ["napalm", "dive", "gust", "gaze", "smoke"],
             "castMs": {"napalm": 1800, "dive": 1900, "gust": 1200, "gaze": 1900, "smoke": 1500},
             "napalm": {"pools": 6, "gap": 46, "dmg": 3, "lastMs": 4500}, "dive": {"warn": 1200, "radius": 84, "dmg": 12}, "gust": {"radius": 230, "push": 130, "dmg": 4},
             "gaze": {"range": 320, "gazeMs": 1400, "fearMs": 3000}, "smoke": {"hold": 4500}, "breath": {"range": 260, "dmg": 12}},
-  "intro": [["", "The hoard glitters up to the rafters of the mountain. Then a hill of it stands up. Urulok opens one eye, gold on the inside, and the whole cavern gets a few degrees warmer."], ["", "Every scale turns your shots aside, and he mends faster than you can hurt him. Wait for him to rear back and bare the patch over his heart, then land one clean ranged hit. A stun is the only thing that stops his mending."]],
+  "intro": [["", "The hoard glitters up to the rafters of the mountain. Then a hill of it stands up. Urulok opens one eye, gold on the inside, and the whole cavern gets a few degrees warmer."], ["", "His scales blunt your blows. Use non-fire ranged weapons or magic when his heart opens. Fire feeds him."]],
   "defeat": [["", "Urulok sinks onto his hoard with a sound like a forge being let go. The fire in his eyes goes down to coals, then to a gold warmth, then out. The scale over his heart comes loose in your hand, still warm."]],
   "gold": 2400, "respawnDays": 14, "drops": [{"since": "v0.36.9", "gear": "urulok_heartscale", "once": True}]})
 save("data/bosses.json", bs)

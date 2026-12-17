@@ -19,3 +19,5 @@ jobs:
       - run: node tools/test_lamptrail.mjs
       - run: node tools/test_unlitroad.mjs
       - run: node tools/test_saves.mjs
+      - run: node --check js/boss.js && node --check js/dungeon.js && node --check js/quest-compass.js
+      - run: node tools/test_urulok.mjs

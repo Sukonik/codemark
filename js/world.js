@@ -1,3 +1,4 @@
+import { drakePhaseLabel, drakePriority, weaponElements } from './boss.js';
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import { calmCamera } from './calm.js';
 import { lite } from './viewport.js';
@@ -720,14 +721,14 @@ export class WorldScene extends Phaser.Scene {
       if (sp.night ? !G.isTrollTime() : (sp.hours && !G.inHours(G.hourNow(), sp.hours))) sl.leaving = true;   // out of hours: back to the cave
       let vx = 0, vy = 0;
       if (sl.burn && time >= sl.burn.next) {                                      // ranger fx: burn ticks
-        sl.burn.next = time + 600; sl.burn.n--; this.float(sl.x, sl.y - 36, '🔥', '#ff9a4a'); this.hurtSlime(sl, sl.burn.dmg); if (sl.burn.n <= 0) sl.burn = null;
+        sl.burn.next = time + 600; sl.burn.n--; this.float(sl.x, sl.y - 36, '🔥', '#ff9a4a'); this.hurtSlime(sl, sl.burn.dmg,0,0,'other',[sl.burn.element||'fire']); if (sl.burn.n <= 0) sl.burn = null;
         if (sl.hp <= 0) continue;
       }
       if (sl.turnedUntil) { if (time < sl.turnedUntil) { this.turnedTick(sl, time, dt, d); continue; } sl.turnedUntil = 0; sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); }   // v0.20.2: Hollow Command wears off
       const stunned = time < sl.stunUntil, calm = G.nowMin() < (sl.calmUntil || 0) || (cfg.neutral && !sl.provoked) || (cfg.keyHunt && !(G.S.inv.coral_key > 0 || G.S.inv.scarlet_key > 0) && !sl.provoked) || (cfg.jungle && cfg.tier === 'common' && G.songBuff('calmJungle') > 0) || (!sl.provoked && !cfg.dboss && G.hasPerk('calm') && (G.RP().calm.tiers || []).includes(cfg.tier)), slow = time < (sl.slowUntil || 0) ? 0.4 : 1;
       if (sl.ad || sl.label) this.adaptTick(sl, time, dt, d);   // v0.36.3
       if (cfg.sea) { if (this.seaMob(sl, i, dt, time, delta, d, stunned, calm)) continue; else continue; }
-      if (sl.shock && time >= sl.shock.next) { sl.shock.next = time + sl.shock.every; sl.shock.n--; this.float(sl.x, sl.y - 36, '⚡', '#ffe46a'); this.hurtSlime(sl, sl.shock.dmg); if (sl.shock.n <= 0) sl.shock = null; if (sl.hp <= 0) continue; }
+      if (sl.shock && time >= sl.shock.next) { sl.shock.next = time + sl.shock.every; sl.shock.n--; this.float(sl.x, sl.y - 36, '⚡', '#ffe46a'); this.hurtSlime(sl, sl.shock.dmg,0,0,'magic',['lightning']); if (sl.shock.n <= 0) sl.shock = null; if (sl.hp <= 0) continue; }
       if (cfg.regen && sl.hp < cfg.hp && time - (sl.hurtAt || 0) > cfg.regen.idleMs && time > (sl.regenAt || 0)) { sl.regenAt = time + cfg.regen.every; sl.hp = Math.min(cfg.hp, sl.hp + cfg.regen.amount); this.float(sl.x, sl.y - 70, `+${cfg.regen.amount}`, '#8fe05a'); }
       if (d < 280 && !sl.noted) { sl.noted = true; G.noteMob(sl.kind, 'seen'); }
       if (sl.windUntil && time >= sl.windUntil) { sl.windUntil = 0; sl.lungeUntil = time + cfg.lunge.ms; }
@@ -1187,7 +1188,7 @@ export class WorldScene extends Phaser.Scene {
     const w = G.equippedWeapon(), S = G.S, d = Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) || 1;
     const hit = G.weaponDamage(); let dmg = hit.dmg;
     if (this.time.now < this.howlUntil) dmg = Math.max(1, Math.round(dmg * 0.75));            // the wolf's howl: you hit softer for a while
-    if (this.time.now < this.steelUntil) { const st = G.spell('red.steelclaw').steel; dmg = Math.max(1, Math.round(dmg * (1 + (sl.cfg.tier === 'super' ? st.bossBonus : st.bonus)))); this.float(sl.x - 10, sl.y - 50, 'pierce', '#d6dde6'); }
+    if (this.time.now < this.steelUntil) { const st = G.spell('red.steelclaw').steel; dmg = Math.max(1, Math.round(dmg * (1 + ((sl.cfg.tier === 'super' || sl.cfg.dboss?.mechanic === 'drake') ? st.bossBonus : st.bonus)))); this.float(sl.x - 10, sl.y - 50, 'pierce', '#d6dde6'); }
     if (w.fx?.burn && this.time.now < this.webUntil) { this.webUntil = 0; this.float(S.pos.x, S.pos.y - 50, 'burned free', '#ffb060'); }
     sl.by = w.family;                                              // the kill goes to this weapon's badge
     this.player.setFlipX(sl.x < S.pos.x);
@@ -1195,7 +1196,7 @@ export class WorldScene extends Phaser.Scene {
     if (w.ranged) this.shot(sl, w);
     if (hit.crit) this.float(sl.x, sl.y - 44, 'crit!', '#ffd36a');
     const k = w.knock || 14;
-    this.hitSrc = w.ranged ? 'ranged' : 'melee'; this.hitEl = G.hitElements(w);   // v0.36.3
+    this.hitSrc = w.ranged ? 'ranged' : 'melee'; this.hitEl = weaponElements(w);   // v0.36.3
     this.hurtSlime(sl, dmg, (sl.x - S.pos.x) / d * k, (sl.y - S.pos.y) / d * k);
     this.onHitBuffs(sl, dmg);
     this.weaponExtras(sl, w, dmg);
@@ -1225,7 +1226,7 @@ export class WorldScene extends Phaser.Scene {
   onHitBuffs(sl, dmg) {
     const S = G.S, heal = G.buffTotal('heal') + Math.floor(dmg * G.buffTotal('lifesteal') / 100);
     if (heal > 0 && S.hp < S.maxHp) { S.hp = Math.min(S.maxHp, S.hp + heal); this.float(S.pos.x, S.pos.y - 44, '+' + heal, '#8fe8a0'); refreshHud(); }
-    if (sl.hp > 0 && Math.random() < G.stunChance()) {
+    if (sl.hp > 0 && !sl.cfg.dboss && Math.random() < G.stunChance()) {
       const secs = G.activeBuffs().find(b => b.kind === 'stun').v;
       sl.stunUntil = this.time.now + secs * 1000; this.float(sl.x, sl.y - 50, 'stunned', '#8fb4ff');
     }
@@ -1260,8 +1261,8 @@ export class WorldScene extends Phaser.Scene {
   rangerFx(sl, w, dmg) {
     const fx = w.fx, S = G.S, near = (o, r) => this.slimes.filter(m => m !== o && m.hp > 0 && Math.hypot(m.x - o.x, m.y - o.y) <= r).sort((a, b) => Math.hypot(a.x - o.x, a.y - o.y) - Math.hypot(b.x - o.x, b.y - o.y));
     const part = (m, pct, tag) => { if (m.hp <= 0) return; m.by = w.family; this.float(m.x + 8, m.y - 44, tag, '#ffd36a'); this.hurtSlime(m, Math.max(1, Math.round(dmg * pct))); };
-    if (fx.burn && sl.hp > 0) sl.burn = { n: fx.burn.ticks, dmg: fx.burn.dmg, next: this.time.now + 600 };
-    if (fx.poison && sl.hp > 0) { sl.burn = { n: fx.poison.ticks, dmg: fx.poison.dmg, next: this.time.now + 700 }; this.float(sl.x, sl.y - 52, 'poisoned', '#9ad86a'); }   // v0.36
+    if (fx.burn && sl.hp > 0) sl.burn = { n: fx.burn.ticks, dmg: fx.burn.dmg, element:'fire', next: this.time.now + 600 };
+    if (fx.poison && sl.hp > 0) { sl.burn = { n: fx.poison.ticks, dmg: fx.poison.dmg, element:'poison', next: this.time.now + 700 }; this.float(sl.x, sl.y - 52, 'poisoned', '#9ad86a'); }   // v0.36
     if (fx.slow && sl.hp > 0) { sl.slowUntil = this.time.now + fx.slow.secs * 1000; this.float(sl.x, sl.y - 52, 'slowed', '#b9c8ff'); }
     if (fx.multishot) {
       const others = this.slimes.filter(m => m !== sl && m.hp > 0 && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) <= w.reach).sort((a, b) => Math.hypot(a.x - S.pos.x, a.y - S.pos.y) - Math.hypot(b.x - S.pos.x, b.y - S.pos.y));
@@ -1282,13 +1283,13 @@ export class WorldScene extends Phaser.Scene {
       const ring = this.add.circle(sl.x, sl.y - 6, 8, 0xffd36a, 0.35).setStrokeStyle(2, 0xffffff).setDepth(7000); this.tweens.add({ targets: ring, radius: fx.splash.r, alpha: 0, duration: 260, onComplete: () => ring.destroy() });
       for (const m of near(sl, fx.splash.r)) part(m, fx.splash.pct, 'splash');
     }
-    if (fx.return) this.time.delayedCall(300, () => { if (sl.hp > 0) { this.float(sl.x, sl.y - 44, 'return', '#ffd36a'); this.hurtSlime(sl, Math.max(1, Math.round(dmg * fx.return.pct))); } });
+    if (fx.return) this.time.delayedCall(300, () => { if (sl.hp > 0) { this.float(sl.x, sl.y - 44, 'return', '#ffd36a'); this.hurtSlime(sl, Math.max(1, Math.round(dmg * fx.return.pct)),0,0,w.ranged?'ranged':'melee',weaponElements(w)); } });
   }
 
   // Shared by melee and spells so kills, drops and xp are counted one way.
-  hurtSlime(sl, dmg, kx = 0, ky = 0, src = this.hitSrc) {
+  hurtSlime(sl, dmg, kx = 0, ky = 0, src = this.hitSrc, elements = (src==='melee'||src==='ranged'||src==='magic') ? this.hitEl : null) {
     if (sl.hp <= 0) return;
-    if (sl.cfg.dboss) return bossHit(this, sl, dmg, src);
+    if (sl.cfg.dboss) return bossHit(this, sl, dmg, src, elements);
     const cfg = sl.cfg, S = G.S;
     if (sl.ad) { dmg = this.adaptDamage(sl, dmg, src); if (dmg <= 0) return; }   // v0.36.3
     // v0.33 reef gimmicks that ignore raw stats: maxHit caps any single blow (heavy hitters gain nothing), thorns hooks a share of the blow back into you
@@ -1334,7 +1335,7 @@ export class WorldScene extends Phaser.Scene {
   swing() {
     if (this.cooldown > 0) return;
     const S = G.S, w = G.equippedWeapon();
-    const inReach = this.slimes.map(sl => ({ sl, d: Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) })).filter(o => o.d <= w.reach).sort((a, b) => a.d - b.d);
+    const inReach = this.slimes.map(sl => ({ sl, d: Math.hypot(sl.x - S.pos.x, sl.y - S.pos.y) })).filter(o => o.sl.hp > 0 && o.d <= w.reach).sort((a, b) => (w.ranged ? drakePriority(a.sl)-drakePriority(b.sl) : 0) || a.d - b.d);
     this.cooldown = w.cooldown;
     if (!inReach.length) { this.float(S.pos.x, S.pos.y - 40, w.ranged ? 'no target' : 'swish', '#ddd'); return; }
     if (w.hitAll) inReach.forEach(o => this.attack(o.sl)); else this.attack(inReach[0].sl);
@@ -1355,7 +1356,7 @@ export class WorldScene extends Phaser.Scene {
     if (!r.ok) return r;
     const S = G.S, sp = r.spell;
     const refund = () => { S.mana = Math.min(G.D.magic.mana.max, S.mana + G.manaCost(sp)); S.magic.cooldownUntil[id] = 0; refreshMana(); };
-    const nearest = range => { let best = null, bd = range; for (const m of this.slimes) { if (m.hp <= 0 || m.cfg.neutral && !m.provoked || time0(m)) continue; const d = Math.hypot(m.x - S.pos.x, m.y - S.pos.y); if (d < bd) { bd = d; best = m; } } return best; };
+    const nearest = range => { let best = null, bd = range; for (const m of this.slimes) { if (m.hp <= 0 || m.cfg.neutral && !m.provoked || time0(m)) continue; const d = Math.hypot(m.x - S.pos.x, m.y - S.pos.y); if (d <= range && (best === null || drakePriority(m)<drakePriority(best) || (drakePriority(m)===drakePriority(best) && d<bd))) { bd = d; best = m; } } return best; };
     const time0 = m => (m.turnedUntil || 0) > this.time.now;   // v0.20.2: a foe fighting for you is not a target
     if (sp.tether || sp.hollow || sp.covenant) {   // v0.20.2: Black Magic of the BlackBeast Order
       const cfg = sp.tether || sp.hollow || sp.covenant, t = nearest(cfg.range);
@@ -1381,7 +1382,7 @@ export class WorldScene extends Phaser.Scene {
       const c = this.add.circle(S.pos.x, S.pos.y - 14, 5, 0xbfe9ff).setStrokeStyle(2, 0xffffff).setDepth(7000);
       this.tweens.add({ targets: c, x: t.x, y: t.y - 10, duration: 160, onComplete: () => c.destroy() });
       t.by = null; this.hurtSlime(t, sp.shot.damage);
-      let froze = false; if (t.hp > 0 && Math.random() < sp.shot.freeze.chance) { t.stunUntil = this.time.now + sp.shot.freeze.secs * 1000; this.float(t.x, t.y - 52, 'frozen', '#bfe9ff'); froze = true; }
+      let froze = false; if (t.hp > 0 && !t.cfg.dboss && Math.random() < sp.shot.freeze.chance) { t.stunUntil = this.time.now + sp.shot.freeze.secs * 1000; this.float(t.x, t.y - 52, 'frozen', '#bfe9ff'); froze = true; }
       G.logEvent(`Cast ${sp.name}`); refreshMana();
       return { ...r, lines: [...r.lines, froze ? 'The shard hits and freezes the foe.' : 'The shard hits.'] };
     }
@@ -1562,13 +1563,13 @@ export class WorldScene extends Phaser.Scene {
     S.pos.y = (t.rect[1] - 3) * T + 16; this.trail.length = 0; toast(r.msg + ' The keeper turns you back.', 'bad big');
   }
   bossBar(time) {                                                         // a simple health bar for the Rot Mother while you are near her
-    const S = G.S, b = this.slimes.find(m => (m.cfg.boss || m.cfg.dboss) && !m.cfg.dboss?.mirage && m.hp > 0 && Math.hypot(m.x - S.pos.x, m.y - S.pos.y) < 520);
+    const S = G.S, b = this.slimes.find(m => (m.cfg.boss || m.cfg.dboss) && !m.cfg.dboss?.mirage && m.hp > 0 && (m.cfg.dboss?.drake || Math.hypot(m.x - S.pos.x, m.y - S.pos.y) < 520));
     if (!b) { if (this.bossG) { this.bossG.setVisible(false); this.bossT.setVisible(false); } return; }
     if (!this.bossG) { this.bossG = this.add.graphics().setDepth(9000); this.bossT = this.add.text(0, 0, '', { fontFamily: 'Inter, sans-serif', fontSize: '13px', fontStyle: '700', color: '#f4efe0' }).setDepth(9001).setOrigin(0.5, 0); }
     // drawn in world units at the top of the view, so it stays put and stays sharp at any zoom or pixel ratio
     const cam = this.cameras.main, v = cam.worldView, z = this.baseZoom || 1, w = Math.min(320, v.width * z - 40) / z, x = v.x + (v.width - w) / 2, y = v.y + 84 / z;
     this.bossG.setVisible(true).clear().fillStyle(0x0d1310, 0.8).fillRoundedRect(x - 3 / z, y - 3 / z, w + 6 / z, 16 / z, 6 / z).fillStyle(0x8fb04a, 1).fillRoundedRect(x, y, w * Math.max(0, b.hp / b.cfg.hp), 10 / z, 4 / z);
-    this.bossT.setVisible(true).setText(b.cfg.name).setScale(1 / z).setResolution(cam.zoom).setPosition(v.x + v.width / 2, y + 14 / z);
+    this.bossT.setVisible(true).setText(b.cfg.dboss?.drake ? [b.cfg.name, Math.ceil(b.hp)+' / '+b.cfg.hp+' HP · '+drakePhaseLabel(b.cfg.dboss,b.bst,time)] : b.cfg.name).setScale(1 / z).setResolution(cam.zoom).setPosition(v.x + v.width / 2, y + 14 / z);
   }
   updateGlobs(dt, time) {
     const gl = this.globs; if (!gl || !gl.length) return; const S = G.S;
@@ -2402,9 +2403,9 @@ export class WorldScene extends Phaser.Scene {
     n.hitAt = time + def.everyMs * (fw?.ranged ? 1.2 : 1);
     if (fw?.ranged) { const c = this.add.circle(n.s.x, n.s.y - 14, 3.5, Phaser.Display.Color.HexStringToColor(fw.color || '#ffffff').color).setDepth(7000); this.tweens.add({ targets: c, x: best.x, y: best.y - 10, duration: 120, onComplete: () => c.destroy() }); }
     best.by = null;                                                // a follower's kill is not yours
-    const h = G.followerDamage(n.id); this.hurtSlime(best, h.dmg);
+    const h = G.followerDamage(n.id); this.hurtSlime(best, h.dmg,0,0,fw?.ranged?'ranged':'melee',weaponElements(fw)); if(best.cfg.dboss?.drake && fw?.fx?.burn && best.hp>0) this.hurtSlime(best,fw.fx.burn.dmg,0,0,'other',['fire']);
     if (h.crit) this.float(n.s.x, n.s.y - 50, 'crit!', '#ffd36a');
-    if (def.twin && best.hp > 0) this.time.delayedCall(120, () => { if (best.hp > 0) this.hurtSlime(best, G.followerDamage(n.id).dmg); });
+    if (def.twin && best.hp > 0) this.time.delayedCall(120, () => { if (best.hp > 0) this.hurtSlime(best, G.followerDamage(n.id).dmg,0,0,fw?.ranged?'ranged':'melee',weaponElements(fw)); });
     this.tweens.add({ targets: n.s, y: n.s.y - 4, duration: 80, yoyo: true });
     this.tweens.add({ targets: n.s, angle: n.s.flipX ? -9 : 9, duration: 90, yoyo: true });   // a quick lunge instead of a floating blade
   }

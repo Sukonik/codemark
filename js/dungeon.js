@@ -104,7 +104,8 @@ export function updateDungeons(sc, time, delta) {
   const cool = time < D.coolUntil;
   for (const l of D.lava) { l.r.setFillStyle(cool ? 0x5d5a55 : 0xff5a1a, cool ? 1 : 0.85); l.gl.setAlpha(cool ? 0 : 0.18 + 0.12 * Math.sin(time / 260 + l.rect[0])); }
   for (const g of D.glyphs) g.setAngle(time / 40 % 360);
-  if (!here) { if (D.boss) removeBoss(sc); return; }
+  if (D.boss && D.bossDungeon?.id !== here) removeBoss(sc);
+  if (!here) return;
   // blade traps swing across the corridor
   for (const b of D.blades) {
     if (b.id !== here) continue; const ph = Math.sin(time / b.tr.ms * Math.PI * 2 + b.cx);
@@ -117,7 +118,7 @@ export function updateDungeons(sc, time, delta) {
   const d = D.defs.find(x => x.id === here);
   if (d && !D.boss && G.bossReady(G.bossOf(d.id)?.id) && inRect(S.pos.x, S.pos.y, arenaOf(d))) spawnBoss(sc, d);
   if (d && d.id === 'alex_lair' && inRect(S.pos.x, S.pos.y, arenaOf(d))) k7Enter(sc);   // v0.38.6: Alex waits in the arena
-  if (D.boss && !inRect(S.pos.x, S.pos.y, [arenaOf(D.bossDungeon)[0] - 160, arenaOf(D.bossDungeon)[1] - 160, arenaOf(D.bossDungeon)[2] + 160, arenaOf(D.bossDungeon)[3] + 160])) removeBoss(sc);   // you ran away: it goes back to sleep at full health
+  if (D.boss && !D.boss.cfg.dboss.drake && !inRect(S.pos.x, S.pos.y, [arenaOf(D.bossDungeon)[0] - 160, arenaOf(D.bossDungeon)[1] - 160, arenaOf(D.bossDungeon)[2] + 160, arenaOf(D.bossDungeon)[3] + 160])) removeBoss(sc);   // you ran away: it goes back to sleep at full health
 }
 
 // ---- the fight ----
@@ -126,9 +127,9 @@ export function bossTick(sc, sl, time, dt, d) {
   if (def.mirage) return mirageTick(sc, sl, time, dt);   // v0.36.18: a phantom copy
   st.hp = sl.hp;
   const ux = d > 0 ? (S.pos.x - sl.x) / d : 0, uy = d > 0 ? (S.pos.y - sl.y) / d : 0;
-  if (def.drake && time >= st.stunUntil && sl.hp > 0) sl.hp = Math.min(def.hp, sl.hp + def.drake.regenPerSec * (st.enraged ? 1.5 : 1) * dt);   // Urulok mends faster than you can hurt him; only a stun stops it
+  if (def.drake && time >= st.stunUntil && st.phase !== 'rear' && sl.hp > 0) sl.hp = Math.min(def.hp, sl.hp + def.drake.regenPerSec * (st.enraged ? 1.5 : 1) * dt);   // Urulok mends faster than you can hurt him; only a stun stops it
   const r = bossStep(def, st, { dist: d, ux, uy }, time);
-  if (r.vx || r.vy) { const sp = def.speed * r.mult * dt; sc.moveBody(sl, r.vx * sp, r.vy * sp); sl.s.setFlipX(r.vx < 0); }
+  if (r.vx || r.vy) { const sp = def.speed * r.mult * dt; sc.moveBody(sl, r.vx * sp, r.vy * sp); if(def.drake){const a=arenaOf(sc.dun.bossDungeon);sl.x=Math.max(a[0]+16,Math.min(a[2]-16,sl.x));sl.y=Math.max(a[1]+16,Math.min(a[3]-16,sl.y));} sl.s.setFlipX(r.vx < 0); }
   for (const a of r.acts) bossAct(sc, sl, def, a, time, ux, uy);
   const open = exposed(def, st, time), ph = st.phase;
   sl.s.setPosition(sl.x, sl.y + (ph === 'knee' ? 12 : 0) - (sl.lift || 0)).setDepth(sl.y).setDisplaySize(sl.w, sl.h * (ph === 'knee' ? 0.86 : 1));
@@ -212,7 +213,7 @@ function bossAct(sc, sl, def, a, time, ux, uy) {
       if (dd < a.range && (dx * a.ux + dy * a.uy) / dd > 0.55) sc.hitPlayer(sl, { damage: Math.max(1, Math.round(a.dmg * water)), cause: 'boss' });
       break;
     }
-    case 'rear': sc.float(sl.x, sl.y - sl.h, 'he rears back, the patch is bare! Shoot it!', '#ffd36a'); sc.cameras.main.shake(300, 0.005); break;
+    case 'rear': if(def.drake) for(const cl of [...(sc.clones||[])]) popClone(sc,cl); sc.float(sl.x, sl.y - sl.h, 'he rears back, the patch is bare! Shoot it!', '#ffd36a'); sc.cameras.main.shake(300, 0.005); break;
     case 'smoke': {   // black smoke fills the arena and hides him for a while
       sc.float(sl.x, sl.y - sl.h, 'black smoke!', '#9aa4ab');
       const cam = sc.cameras.main, ov = sc.add.rectangle(0, 0, cam.width / cam.zoom, cam.height / cam.zoom, 0x0c0a09, 1).setOrigin(0).setScrollFactor(0).setDepth(6900).setAlpha(0);   // fill alpha 1, fade with the object alpha (a fill alpha of 0 would never show)
@@ -273,11 +274,12 @@ function bossAct(sc, sl, def, a, time, ux, uy) {
 }
 
 // Damage to a boss (called from hurtSlime). Returns true when the call was fully handled here.
-export function bossHit(sc, sl, dmg, src) {
+export function bossHit(sc, sl, dmg, src, elements) {
   const def = sl.cfg.dboss, st = sl.bst, now = sc.time.now;
   if (def.mirage) { popClone(sc, sl); return true; }   // v0.36.18: you shot a mirage
-  const r = bossHurt(def, st, dmg, src || 'other', now);
-  sl.hurtAt = now; sl.hp = Math.max(0, sl.hp - r.dmg); st.hp = sl.hp;
+  const r = bossHurt(def, st, dmg, src || 'other', now, elements);
+  sl.hurtAt = now; const heal=Math.min(r.heal||0,Math.max(0,def.hp-sl.hp)); sl.hp = Math.max(0, Math.min(def.hp,sl.hp+heal-r.dmg)); st.hp = sl.hp;
+  if(r.events.some(e=>e.t==='fireAbsorb')) { sc.float(sl.x,sl.y-sl.h-28,heal?'+'+Math.round(heal)+' HP · FIRE ABSORBED':'FIRE ABSORBED','#8fe8a0'); if(now>=(st.laughAt||0)){st.laughAt=now+4000; sc.float(sl.x,sl.y-sl.h-52,'HA HA HA! Your fire feeds me!','#ffb04a');} if(!r.dmg)return true; }
   sc.float(sl.x, sl.y - sl.h, '-' + r.dmg + (r.dmg === 0 ? ' (deflected)' : r.dmg < dmg * 0.5 ? ' (resisted)' : ''), r.dmg < dmg * 0.5 ? '#9aa4ab' : '#fff');
   sl.s.setTintFill(0xffffff); sc.time.delayedCall(90, () => { if (sl.s.active) sl.s.clearTint(); });
   for (const e of r.events) {
