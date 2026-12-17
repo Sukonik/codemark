@@ -1,6 +1,22 @@
 {
  "versions": [
   {
+   "version": "v0.39.7.2",
+   "name": "Urulok - Boss Balance Update - Real Battles",
+   "date": "2026-12-17",
+   "commit": "deed1a3",
+   "summary": "V3 Strategic Urulok with 3200 HP, frequent heart openings, fire absorption, stable arena and a Quest Compass objective.",
+   "highlights": [
+    "10% protected damage, 4-second heart opening and 8-second stun",
+    "Five-second target between stun and next opening; reduced regeneration",
+    "Fire heals the drake and triggers a laugh",
+    "Corrected 44 x 34 Hoard bounds and persistent encounter",
+    "The Great Fire Drake compass objective and phase countdown"
+   ],
+   "screenshots": [],
+   "mobile": true
+  },
+  {
    "version": "v0.39.7.1",
    "name": "Coconuts Patch Dupe Items, Treasure and Quest Items",
    "date": "2026-12-17",
