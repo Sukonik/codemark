@@ -1,6 +1,6 @@
 # CODEMARK AddOn System
 
-[Back to README](../../README.md#addons-optional-world-expansions-planned) · [01 Bards & Music](01-bards-and-music.md) · [02 Followers & Household](02-followers-and-household.md) · [Registry](registry.json)
+[Back to README](../project-reference.md#addons-optional-world-expansions-planned) · [01 Bards & Music](01-bards-and-music.md) · [02 Followers & Household](02-followers-and-household.md) · [Registry](registry.json)
 
 **Development foundation:** the v0.3 branch includes `data/addons.json`, `js/addons.js`, a Menu > AddOns preference panel, additive save fields and regression tests. The design registry below remains draft; no optional gameplay is activated. The eligibility resolver handles dependencies/conflicts but is not a world lifecycle engine. Real pack handlers and safe transition guards are required before a pack ships. AddOns are first-party, declarative content expansions rather than arbitrary mods. Keep them optional and compatible with the same world, save packets and future 3D client.
 

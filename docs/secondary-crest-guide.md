@@ -1,6 +1,6 @@
 # CODEMARK | Secondary Crest and banner allegiance
 
-[Back to README](../README.md#secondary-crest-and-banner-allegiance-planned) · [MarkBook](markbook-guide.md)
+[Back to README](project-reference.md#secondary-crest-and-banner-allegiance-planned) · [MarkBook](markbook-guide.md)
 
 **Draft feature contract.** The original crest creator and house identity are not replaced.
 
