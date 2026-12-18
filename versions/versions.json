@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.39.7.4.1",
+   "name": "Estate life: crops, hives and cattle",
+   "date": "2026-12-18",
+   "commit": "pending",
+   "summary": "The estates now show what they grow: orchards, vines, pineapple rows, tea, beehives and cattle. The floating chore text is gone; people tell you what they are doing when you ask.",
+   "highlights": [
+    "Fields show their crops: mandarins, pears, kiwi, passion fruit, pineapples, tea, hibiscus, beans",
+    "Rows of beehives at the apiaries and cattle on the ranches",
+    "No more floating chore text",
+    "Ask the hands what they are working on"
+   ],
+   "screenshots": [
+    "pineapple-rows.jpg",
+    "mandarin-orchard.jpg",
+    "tea-bushes.jpg",
+    "beehives.jpg",
+    "cattle.jpg",
+    "hand-doing.jpg",
+    "phone-beehives.jpg"
+   ]
+  },
+  {
    "version": "v0.39.7.4",
    "name": "The Entourage: Followers II 👑",
    "date": "2026-12-18",
