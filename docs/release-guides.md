@@ -4,6 +4,10 @@
 
 One short guide per release, newest first. Release notes are in [RELEASES.md](RELEASES.md).
 
+## Living Wilds (v0.39.8.1)
+
+Living Wilds.
+
 ## The Eighth Signal: Roads to Jade (v0.39.8)
 
 Whispers Beyond the Western Wall gives a second way through the Eighth Signal Gate, and The Eighth Signal quest marks the road to Jade in gold. See [the plan](plans/v0.39.8-roads-to-jade.md).
