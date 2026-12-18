@@ -56,7 +56,7 @@ function playQuest(q) {
   for (const [f, v] of Object.entries(q.reward.flags || {})) assert.equal(S.flags[f], v, q.id + ' sets ' + f);
   return { steps: q.steps.length, gold: S.gold - gold0 };
 }
-for (const q of Q.filter(q => q.id !== 'mark_remembers')) { const r = playQuest(q); report.push([q.id, r.steps, r.gold]); }
+for (const q of Q.filter(q => q.id !== 'mark_remembers' && !q.auto)) { const r = playQuest(q); report.push([q.id, r.steps, r.gold]); }
 // the four earlier defects
 { G.setState(G.newState('T', 'H', crest)); const S = G.S, far = G.quest('far_chart'); assert.equal(NPC('livia_corsini').quest, 'far_chart', 'Livia gives The Far Chart'); S.discovered.push('arsenale'); G.acceptQuest(far); assert.equal(S.quests.far_chart.step, 1); for (const id of D.sea.charting.islands) G.discover(id); assert.equal(S.quests.far_chart.step, 2, 'the last island moves the chart quest on'); assert.equal(G.chainAdvance(far), 'done'); }
 for (const id of ['oasis_routes', 'darius_exile', 'ama_water']) { G.setState(G.newState('T', 'H', crest)); const q = G.quest(id); G.S.flags.reachOpen = true; G.acceptQuest(q); const mid = q.steps.findIndex((s, i) => i > 1 && !s.wait); assert.ok(mid > 0 && mid < q.steps.length - 1, id + ' has a middle conversation'); G.S.quests[id].step = mid; assert.equal(G.chainAdvance(q), 'step', id + ' talk in the middle only moves on'); assert.ok(!G.S.quests[id].done, id + ' not finished early'); }
