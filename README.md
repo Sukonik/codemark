@@ -36,6 +36,20 @@ that earns while you're out adventuring.
 This is the **single-player slice**, a browser game built to grow into a
 bigger RPG and later an online world.
 
+## v0.39.7.4 · The Entourage: Followers II 👑
+
+Expanded follower capacity, Kinship and Romance experience, and save-compatible retroactive progression.
+
+- Optional Entourage AddOn, enabled by default: six base followers; unlock 8, 10 and 12 at 40, 90 and 140 earned skill levels.
+- Four followers recommended for everyday travel; existing companions, bonds and properties are preserved.
+- Kinship and Romance are active skills; recorded travel days, gifts and completed bonds receive one-time XP credit.
+
+[Release notes](docs/plans/v0.39.7.4-entourage.md) · [Desktop](https://sukonik.github.io/codemark/versions/v0.39.7.4/) · [Mobile](https://sukonik.github.io/codemark/versions/v0.39.7.4/m/)
+
+### Next: v0.39.7.5 · Real Battles III: The Art of War ⚔️ (planned)
+
+[Development issue #326](https://github.com/Sukonik/codemark/issues/326) · Optional enemy intelligence expansions; not yet released.
+
 ## v0.39.7.3 · Real Battles II: The World Bites Back
 
 Difficulty Modes, Enemy Intelligence AddOns and Making CODEMARK Life Hard >:)

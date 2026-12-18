@@ -1,6 +1,21 @@
 {
  "versions": [
   {
+   "version": "v0.39.7.4",
+   "name": "The Entourage: Followers II 👑",
+   "date": "2026-12-18",
+   "commit": "13e2f5a",
+   "summary": "Optional expanded follower capacity, active Kinship and Romance skills, and retroactive relationship experience for existing saves.",
+   "highlights": [
+    "6 base slots, then 8, 10 and 12 through earned skill levels",
+    "Preserves follower relationships, properties and quest progress",
+    "Relationship skill meters and one-time save migration",
+    "Four followers recommended; classic four-slot cap available in AddOns"
+   ],
+   "screenshots": [],
+   "mobile": true
+  },
+  {
    "version": "v0.39.7.3",
    "name": "Real Battles II: The World Bites Back",
    "date": "2026-12-17",
