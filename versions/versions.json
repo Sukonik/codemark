@@ -1,6 +1,27 @@
 {
  "versions": [
   {
+   "version": "v0.39.8",
+   "name": "The Eighth Signal: Roads to Jade",
+   "date": "2026-12-18",
+   "commit": "pending",
+   "summary": "A second road to Kingdom 8 for everyone who took Alex's or Jon's reward, plus a gold-marked quest, The Eighth Signal, that points you to the gate, the landing, Nanhai and the Kingdom of Jade.",
+   "highlights": [
+    "Whispers Beyond the Western Wall opens the Eighth Signal Gate without the Unclaimed Fortune",
+    "The Eighth Signal quest with gold compass and World Map pins",
+    "Works on old saves, nothing lost or replayed",
+    "Three new Kingdom 7 keepers (proposed)"
+   ],
+   "screenshots": [
+    "eighth-signal-starts.jpg",
+    "world-map-gold-pins.jpg",
+    "tobias-talk.jpg",
+    "quest-list.jpg",
+    "phone-eighth-signal.jpg",
+    "phone-world-map.jpg"
+   ]
+  },
+  {
    "version": "v0.39.7.4.1",
    "name": "Estate life: crops, hives and cattle",
    "date": "2026-12-18",
