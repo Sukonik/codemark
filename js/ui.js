@@ -687,7 +687,7 @@ function bindPhone(body) {
   body.onclick = e => { const b = e.target.closest('[data-go]'); if (b) { sheet.active = b.dataset.go; renderSheet(); } };
 }
 
-// ---------- Followers (F): up to four, one at a time, three commands ----------
+// ---------- Followers (F): expandable party, existing relationship rules ----------
 let packSel = null;
 function renderPack(id) {
   const S = G.S, p = G.packOf(id), n = G.npcInfo(id), w = G.packWeapon(id), first = n.name.split(' ')[0];
@@ -708,14 +708,14 @@ function renderFollowers() {
     let h = `<li class="r-card fcard" data-f="${def.id}"><div class="fhead"><span class="fport" style="--c:${n.cloak};--s:${n.skin}">${esc(n.name[0])}</span><span class="grow"><b>${esc(n.name)}</b> ${badge}<small>${esc(def.roleLabel)}${def.guild ? ' · ' + esc(G.guildDef(def.guild).name) : ''}<br>${esc(where)}${m ? ` · affection ${m.affection}%` : ''}</small></span></div>`;
     if (!m) return h + '</li>';
     const bonus = kind === 'romance' ? F.romance.bonus : kind === 'kinship' ? F.kinship.bonus : 0;
-    h += `<p class="fmeta">Days together: <b>${d.actual}</b> · kinship ${d.kin}/${F.kinship.from} · romance ${d.rom}/${F.romance.from}${bonus ? ` · morning XP +${bonus}%` : ''}${(def.weapons || []).length > 1 ? ` · wielding <b>${esc(G.followerWeapon(def.id).name)}</b> (${G.followerWeapon(def.id).ranged ? 'ranged' : 'close up'})` : ''}</p>`;
+    h += `<p class="fmeta">Days together: <b>${d.actual}</b> · Kinship ${kind ? 'bonded' : Math.min(d.kin, F.kinship.from) + '/' + F.kinship.from + ' days'} · Romance ${kind === 'romance' ? 'bonded' : Math.min(d.rom, F.romance.from) + '/' + F.romance.from + ' days'}${bonus ? ` · morning XP +${bonus}%` : ''}${(def.weapons || []).length > 1 ? ` · wielding <b>${esc(G.followerWeapon(def.id).name)}</b> (${G.followerWeapon(def.id).ranged ? 'ranged' : 'close up'})` : ''}</p>`;
     h += '<div class="btns">';
     h += act ? `<button class="ghost" disabled>In your party</button>` : `<button class="primary" data-a="join" data-id="${def.id}" ${why ? 'disabled' : ''}>Join Party</button>`;
     h += `<select class="r-input" data-dest="${def.id}" aria-label="Property for ${esc(n.name)}" ${act ? '' : 'disabled'}>${dests.filter(x => !x.only || x.only === def.id).map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button class="ghost" data-a="send" data-id="${def.id}" ${act ? '' : 'disabled'}>Send to Property</button>`;
     if (def.id === 'annastasia') h += `<button class="ghost" data-a="outfit" data-id="${def.id}">Outfit: ${esc((G.annaOutfits().find(o => o.id === S.anna.outfit) || {}).name || 'Blue gown')}</button>`;
     if ((def.weapons || []).length > 1) { const nw = G.followerWeapons(def.id).find(x => x.id !== G.followerWeapon(def.id).id); h += `<button class="ghost" data-a="wswitch" data-id="${def.id}" ${act ? '' : 'disabled'}>Switch to ${esc(nw?.name || 'other')}</button>`; }
     h += `<button class="ghost" data-a="talk" data-id="${def.id}" ${act && G.followerTalk() !== 'never' ? '' : 'disabled'}>Talk</button><button class="ghost" data-a="dance" data-id="${def.id}" ${act ? '' : 'disabled'}>Dance</button><button class="ghost" data-a="pack" data-id="${def.id}" ${act ? '' : 'disabled'}>Pack and trade</button><button class="ghost" data-a="book" data-id="${def.id}">MarkBook</button></div>`;
-    if (!act && why && !wait) h += `<p class="note">${esc(why)}</p>`;
+    if (!act && why) h += `<p class="note">${esc(why)}</p>`;
     // sealing and gifts (they must be with you)
     if (act) {
       const kw = G.offerWhy(def.id, 'kinship'), rw = G.offerWhy(def.id, 'romance'), rows = [];
@@ -744,7 +744,22 @@ function renderFollowers() {
   const st = S.followers.settings || {}, opt = (list, cur, k) => list.map(o => `<button class="${o.id === cur ? 'primary' : 'ghost'}" data-fs="${k}" data-v="${o.id}" aria-pressed="${o.id === cur}">${esc(o.name)}</button>`).join('');
   const settings = `<h3 class="section">Follower settings</h3><div class="r-card fcard"><b>How far behind you</b><div class="btns">${opt(F.distances, st.distance, 'distance')}</div><small>${esc((F.distances.find(d => d.id === st.distance) || {}).text || '')}</small>
     <p><b>How much they talk</b></p><div class="btns">${opt(F.talkModes, st.talk, 'talk')}</div><small>${esc((F.talkModes.find(d => d.id === st.talk) || {}).text || '')}</small></div>`;
-  return `<p><b>Followers ${party.length}/${G.followerCap()}</b>. Join them one at a time. Fighters fight, medics heal and advisers give tips (Voltgard now has Bastian Krol, Magda Voss, Ilse Werner and Ingrid Falk). The two researchers do not travel together. Nobody here can die. People you freed who rise to Follower or Thane join this list (Menu > People > Staff). Press F any time.</p>
+  const cap = G.followerCap(), progress = G.followerProgress(), expanded = G.entourageOn();
+  const skill = (id, name, color) => {
+    const xp = S.skills[id] || 0, lv = G.levelOf(xp), lo = G.xpFor(lv), hi = G.xpFor(lv + 1);
+    const pct = lv >= G.D.skills.maxLevel ? 100 : Math.max(0, Math.min(100, Math.round((xp - lo) * 100 / (hi - lo))));
+    return `<li class="row"><span class="lvl">${lv}</span><span class="grow"><b>${name}</b><small>${xp.toLocaleString()} XP · ${lv >= G.D.skills.maxLevel ? 'Max level' : (hi - xp).toLocaleString() + ' XP to next level'}</small><div class="meter"><i style="width:${pct}%;background:${color}"></i></div></span></li>`;
+  };
+  const next = progress.next;
+  return `<h3 class="section">The Entourage: Followers II 👑</h3>
+    <div class="r-card fcard"><b>Followers ${party.length}/${cap}</b><small>${Math.max(0, cap - party.length)} open slots · ${progress.levels} earned skill levels</small>
+    <div class="meter"><i style="width:${Math.min(100, Math.round(party.length * 100 / cap))}%;background:#d7b85e"></i></div>
+    <p class="note">${expanded ? (next ? 'Next unlock: ' + next.cap + ' followers at ' + next.levels + ' earned skill levels (' + (next.levels - progress.levels) + ' remaining).' : 'Maximum capacity unlocked: 12 followers.') : 'Classic capacity. Turn on The Entourage in System > AddOns to unlock more.'}</p>
+    ${party.length > cap ? '<p class="note">Your existing followers are safe. Send some to a property before recruiting more.</p>' : ''}
+    <p class="note"><b>Recommended party: 4.</b> Larger groups are welcome, but four is recommended for clearer combat, navigation and performance.</p></div>
+    <h3 class="section">Relationship experience</h3><ul class="list">${skill('kinship', 'Kinship', '#8fbf7a')}${skill('romance', 'Romance', '#d67a9a')}</ul>
+    <p class="note">Each full day together earns 10 Kinship XP and 5 Romance XP. Friendship gifts, romantic gifts, sealed bonds and household activities also build experience. Existing relationship days and sealed bonds count. XP does not replace the necklace, ring or existing relationship requirements.</p>
+    <p class="note">Fighters fight, medics heal and advisers give tips. Followers cannot die. The two researchers do not travel together. Recruit eligible people individually, or send them to your properties. People you freed who become Followers or Thanes appear here (People > Staff). Press F to open this menu.</p>
     <p class="note">${esc(G.S.followers.bonus?.percent && G.bonusPercent() ? `Today's morning bonus: +${G.bonusPercent()}% XP.` : 'Sleep at an inn or your Hall with a bonded follower for a morning XP bonus (up to 20%).')}</p>
     ${settings}<h3 class="section">Your followers</h3><ul class="list fcards">${cards}</ul>`;
 }

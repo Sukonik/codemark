@@ -76,16 +76,14 @@
    "name": "Kinship",
    "category": "Social",
    "color": "#8fbf7a",
-   "blurb": "Friendships and alliances. Planned.",
-   "planned": true
+   "blurb": "Grow through days traveling together, friendship gifts, kinship ceremonies and household activities."
   },
   {
    "id": "romance",
    "name": "Romance",
    "category": "Social",
    "color": "#d67a9a",
-   "blurb": "Relationships with eligible adult characters. Planned.",
-   "planned": true
+   "blurb": "Grow through days traveling together, romantic gifts, union ceremonies and household activities. Existing bond requirements still apply."
   },
   {
    "id": "music",

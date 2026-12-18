@@ -16,7 +16,7 @@
    "id": "followers-and-household",
    "number": 2,
    "name": "Followers & Household",
-   "description": "Recruit up to four guild leaders as followers, build kinship or romance, and send them to wait at your properties. Stewards and servants come later.",
+   "description": "Recruit followers, build kinship or romance, and send companions to wait at your properties. Classic capacity is four; The Entourage expands it.",
    "version": "0.9.0",
    "defaultEnabled": true,
    "implemented": true,
@@ -43,6 +43,19 @@
    "defaultEnabled": false,
    "implemented": true,
    "dependencies": [],
+   "conflicts": []
+  },
+  {
+   "id": "the-entourage",
+   "number": 5,
+   "name": "The Entourage: Followers II 👑",
+   "description": "Expand your active party from 4 to 6, then unlock 8, 10 and 12 followers through earned skill levels. Four is recommended for everyday travel. Turning this off preserves existing followers and bonds.",
+   "version": "0.39.7.3.1",
+   "defaultEnabled": true,
+   "implemented": true,
+   "dependencies": [
+    "followers-and-household"
+   ],
    "conflicts": []
   }
  ]
