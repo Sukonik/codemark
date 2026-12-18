@@ -13878,6 +13878,1410 @@
     503
    ],
    "max": 5
+  },
+  {
+   "zone": "lw_sunmere_1",
+   "animal": "rabbit",
+   "rect": [
+    423,
+    230,
+    430,
+    235
+   ],
+   "max": 2,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_1",
+   "animal": "gazelle",
+   "rect": [
+    423,
+    230,
+    430,
+    235
+   ],
+   "max": 2,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_1",
+   "animal": "galah_cockatoo",
+   "rect": [
+    423,
+    230,
+    430,
+    235
+   ],
+   "max": 1,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_2",
+   "animal": "deer",
+   "rect": [
+    399,
+    230,
+    406,
+    235
+   ],
+   "max": 2,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_2",
+   "animal": "galah_cockatoo",
+   "rect": [
+    399,
+    230,
+    406,
+    235
+   ],
+   "max": 2,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_2",
+   "animal": "rabbit",
+   "rect": [
+    399,
+    230,
+    406,
+    235
+   ],
+   "max": 1,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_3",
+   "animal": "rabbit",
+   "rect": [
+    393,
+    212,
+    400,
+    217
+   ],
+   "max": 2,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_3",
+   "animal": "gazelle",
+   "rect": [
+    393,
+    212,
+    400,
+    217
+   ],
+   "max": 2,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_3",
+   "animal": "galah_cockatoo",
+   "rect": [
+    393,
+    212,
+    400,
+    217
+   ],
+   "max": 1,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_4",
+   "animal": "mink",
+   "rect": [
+    384,
+    209,
+    391,
+    214
+   ],
+   "max": 2,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_4",
+   "animal": "deer",
+   "rect": [
+    384,
+    209,
+    391,
+    214
+   ],
+   "max": 1,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_4",
+   "animal": "skunk",
+   "rect": [
+    384,
+    209,
+    391,
+    214
+   ],
+   "max": 1,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_4",
+   "animal": "galah_cockatoo",
+   "rect": [
+    384,
+    209,
+    391,
+    214
+   ],
+   "max": 1,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_5",
+   "animal": "mink",
+   "rect": [
+    390,
+    230,
+    397,
+    235
+   ],
+   "max": 2,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_5",
+   "animal": "deer",
+   "rect": [
+    390,
+    230,
+    397,
+    235
+   ],
+   "max": 1,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_5",
+   "animal": "skunk",
+   "rect": [
+    390,
+    230,
+    397,
+    235
+   ],
+   "max": 1,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_5",
+   "animal": "galah_cockatoo",
+   "rect": [
+    390,
+    230,
+    397,
+    235
+   ],
+   "max": 1,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_6",
+   "animal": "deer",
+   "rect": [
+    393,
+    206,
+    400,
+    211
+   ],
+   "max": 2,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_6",
+   "animal": "rabbit",
+   "rect": [
+    393,
+    206,
+    400,
+    211
+   ],
+   "max": 2,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_6",
+   "animal": "fox",
+   "rect": [
+    393,
+    206,
+    400,
+    211
+   ],
+   "max": 1,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_7",
+   "animal": "mink",
+   "rect": [
+    387,
+    239,
+    394,
+    244
+   ],
+   "max": 2,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_7",
+   "animal": "deer",
+   "rect": [
+    387,
+    239,
+    394,
+    244
+   ],
+   "max": 1,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_7",
+   "animal": "skunk",
+   "rect": [
+    387,
+    239,
+    394,
+    244
+   ],
+   "max": 1,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_7",
+   "animal": "galah_cockatoo",
+   "rect": [
+    387,
+    239,
+    394,
+    244
+   ],
+   "max": 1,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_8",
+   "animal": "mink",
+   "rect": [
+    432,
+    227,
+    439,
+    232
+   ],
+   "max": 2,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_8",
+   "animal": "deer",
+   "rect": [
+    432,
+    227,
+    439,
+    232
+   ],
+   "max": 1,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_8",
+   "animal": "skunk",
+   "rect": [
+    432,
+    227,
+    439,
+    232
+   ],
+   "max": 1,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_8",
+   "animal": "galah_cockatoo",
+   "rect": [
+    432,
+    227,
+    439,
+    232
+   ],
+   "max": 1,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_9",
+   "animal": "deer",
+   "rect": [
+    384,
+    215,
+    391,
+    220
+   ],
+   "max": 2,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_9",
+   "animal": "rabbit",
+   "rect": [
+    384,
+    215,
+    391,
+    220
+   ],
+   "max": 2,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_9",
+   "animal": "fox",
+   "rect": [
+    384,
+    215,
+    391,
+    220
+   ],
+   "max": 1,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_10",
+   "animal": "deer",
+   "rect": [
+    408,
+    230,
+    415,
+    235
+   ],
+   "max": 2,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_10",
+   "animal": "rabbit",
+   "rect": [
+    408,
+    230,
+    415,
+    235
+   ],
+   "max": 2,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_sunmere_10",
+   "animal": "fox",
+   "rect": [
+    408,
+    230,
+    415,
+    235
+   ],
+   "max": 1,
+   "region": "sunmere"
+  },
+  {
+   "zone": "lw_jade_1",
+   "animal": "deer",
+   "rect": [
+    613,
+    472,
+    623,
+    480
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_1",
+   "animal": "galah_cockatoo",
+   "rect": [
+    613,
+    472,
+    623,
+    480
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_1",
+   "animal": "rabbit",
+   "rect": [
+    613,
+    472,
+    623,
+    480
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_2",
+   "animal": "rabbit",
+   "rect": [
+    511,
+    511,
+    521,
+    519
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_2",
+   "animal": "gazelle",
+   "rect": [
+    511,
+    511,
+    521,
+    519
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_2",
+   "animal": "galah_cockatoo",
+   "rect": [
+    511,
+    511,
+    521,
+    519
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_3",
+   "animal": "deer",
+   "rect": [
+    541,
+    376,
+    551,
+    384
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_3",
+   "animal": "rabbit",
+   "rect": [
+    541,
+    376,
+    551,
+    384
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_3",
+   "animal": "fox",
+   "rect": [
+    541,
+    376,
+    551,
+    384
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_4",
+   "animal": "deer",
+   "rect": [
+    421,
+    403,
+    431,
+    411
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_4",
+   "animal": "galah_cockatoo",
+   "rect": [
+    421,
+    403,
+    431,
+    411
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_4",
+   "animal": "rabbit",
+   "rect": [
+    421,
+    403,
+    431,
+    411
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_5",
+   "animal": "mink",
+   "rect": [
+    523,
+    487,
+    533,
+    495
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_5",
+   "animal": "deer",
+   "rect": [
+    523,
+    487,
+    533,
+    495
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_5",
+   "animal": "skunk",
+   "rect": [
+    523,
+    487,
+    533,
+    495
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_5",
+   "animal": "galah_cockatoo",
+   "rect": [
+    523,
+    487,
+    533,
+    495
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_6",
+   "animal": "deer",
+   "rect": [
+    535,
+    361,
+    545,
+    369
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_6",
+   "animal": "galah_cockatoo",
+   "rect": [
+    535,
+    361,
+    545,
+    369
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_6",
+   "animal": "rabbit",
+   "rect": [
+    535,
+    361,
+    545,
+    369
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_7",
+   "animal": "mink",
+   "rect": [
+    559,
+    334,
+    569,
+    342
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_7",
+   "animal": "deer",
+   "rect": [
+    559,
+    334,
+    569,
+    342
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_7",
+   "animal": "skunk",
+   "rect": [
+    559,
+    334,
+    569,
+    342
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_7",
+   "animal": "galah_cockatoo",
+   "rect": [
+    559,
+    334,
+    569,
+    342
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_8",
+   "animal": "deer",
+   "rect": [
+    412,
+    361,
+    422,
+    369
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_8",
+   "animal": "galah_cockatoo",
+   "rect": [
+    412,
+    361,
+    422,
+    369
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_8",
+   "animal": "rabbit",
+   "rect": [
+    412,
+    361,
+    422,
+    369
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_9",
+   "animal": "mink",
+   "rect": [
+    442,
+    313,
+    452,
+    321
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_9",
+   "animal": "deer",
+   "rect": [
+    442,
+    313,
+    452,
+    321
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_9",
+   "animal": "skunk",
+   "rect": [
+    442,
+    313,
+    452,
+    321
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_9",
+   "animal": "galah_cockatoo",
+   "rect": [
+    442,
+    313,
+    452,
+    321
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_10",
+   "animal": "mink",
+   "rect": [
+    358,
+    469,
+    368,
+    477
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_10",
+   "animal": "deer",
+   "rect": [
+    358,
+    469,
+    368,
+    477
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_10",
+   "animal": "skunk",
+   "rect": [
+    358,
+    469,
+    368,
+    477
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_10",
+   "animal": "galah_cockatoo",
+   "rect": [
+    358,
+    469,
+    368,
+    477
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_11",
+   "animal": "rabbit",
+   "rect": [
+    400,
+    436,
+    410,
+    444
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_11",
+   "animal": "gazelle",
+   "rect": [
+    400,
+    436,
+    410,
+    444
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_11",
+   "animal": "galah_cockatoo",
+   "rect": [
+    400,
+    436,
+    410,
+    444
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_12",
+   "animal": "rabbit",
+   "rect": [
+    514,
+    367,
+    524,
+    375
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_12",
+   "animal": "gazelle",
+   "rect": [
+    514,
+    367,
+    524,
+    375
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_12",
+   "animal": "galah_cockatoo",
+   "rect": [
+    514,
+    367,
+    524,
+    375
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_13",
+   "animal": "rabbit",
+   "rect": [
+    466,
+    361,
+    476,
+    369
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_13",
+   "animal": "gazelle",
+   "rect": [
+    466,
+    361,
+    476,
+    369
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_13",
+   "animal": "galah_cockatoo",
+   "rect": [
+    466,
+    361,
+    476,
+    369
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_14",
+   "animal": "rabbit",
+   "rect": [
+    535,
+    325,
+    545,
+    333
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_14",
+   "animal": "gazelle",
+   "rect": [
+    535,
+    325,
+    545,
+    333
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_14",
+   "animal": "galah_cockatoo",
+   "rect": [
+    535,
+    325,
+    545,
+    333
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_15",
+   "animal": "mink",
+   "rect": [
+    634,
+    421,
+    644,
+    429
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_15",
+   "animal": "deer",
+   "rect": [
+    634,
+    421,
+    644,
+    429
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_15",
+   "animal": "skunk",
+   "rect": [
+    634,
+    421,
+    644,
+    429
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_15",
+   "animal": "galah_cockatoo",
+   "rect": [
+    634,
+    421,
+    644,
+    429
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_16",
+   "animal": "rabbit",
+   "rect": [
+    514,
+    376,
+    524,
+    384
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_16",
+   "animal": "gazelle",
+   "rect": [
+    514,
+    376,
+    524,
+    384
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_16",
+   "animal": "galah_cockatoo",
+   "rect": [
+    514,
+    376,
+    524,
+    384
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_17",
+   "animal": "deer",
+   "rect": [
+    460,
+    442,
+    470,
+    450
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_17",
+   "animal": "rabbit",
+   "rect": [
+    460,
+    442,
+    470,
+    450
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_17",
+   "animal": "fox",
+   "rect": [
+    460,
+    442,
+    470,
+    450
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_18",
+   "animal": "mink",
+   "rect": [
+    505,
+    478,
+    515,
+    486
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_18",
+   "animal": "deer",
+   "rect": [
+    505,
+    478,
+    515,
+    486
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_18",
+   "animal": "skunk",
+   "rect": [
+    505,
+    478,
+    515,
+    486
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_18",
+   "animal": "galah_cockatoo",
+   "rect": [
+    505,
+    478,
+    515,
+    486
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_19",
+   "animal": "mink",
+   "rect": [
+    370,
+    469,
+    380,
+    477
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_19",
+   "animal": "deer",
+   "rect": [
+    370,
+    469,
+    380,
+    477
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_19",
+   "animal": "skunk",
+   "rect": [
+    370,
+    469,
+    380,
+    477
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_19",
+   "animal": "galah_cockatoo",
+   "rect": [
+    370,
+    469,
+    380,
+    477
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_20",
+   "animal": "deer",
+   "rect": [
+    502,
+    412,
+    512,
+    420
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_20",
+   "animal": "galah_cockatoo",
+   "rect": [
+    502,
+    412,
+    512,
+    420
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_20",
+   "animal": "rabbit",
+   "rect": [
+    502,
+    412,
+    512,
+    420
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_21",
+   "animal": "deer",
+   "rect": [
+    328,
+    421,
+    338,
+    429
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_21",
+   "animal": "galah_cockatoo",
+   "rect": [
+    328,
+    421,
+    338,
+    429
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_21",
+   "animal": "rabbit",
+   "rect": [
+    328,
+    421,
+    338,
+    429
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_22",
+   "animal": "deer",
+   "rect": [
+    514,
+    316,
+    524,
+    324
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_22",
+   "animal": "galah_cockatoo",
+   "rect": [
+    514,
+    316,
+    524,
+    324
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_22",
+   "animal": "rabbit",
+   "rect": [
+    514,
+    316,
+    524,
+    324
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_23",
+   "animal": "deer",
+   "rect": [
+    442,
+    361,
+    452,
+    369
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_23",
+   "animal": "rabbit",
+   "rect": [
+    442,
+    361,
+    452,
+    369
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_23",
+   "animal": "fox",
+   "rect": [
+    442,
+    361,
+    452,
+    369
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_24",
+   "animal": "mink",
+   "rect": [
+    361,
+    427,
+    371,
+    435
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_24",
+   "animal": "deer",
+   "rect": [
+    361,
+    427,
+    371,
+    435
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_24",
+   "animal": "skunk",
+   "rect": [
+    361,
+    427,
+    371,
+    435
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_24",
+   "animal": "galah_cockatoo",
+   "rect": [
+    361,
+    427,
+    371,
+    435
+   ],
+   "max": 1,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_25",
+   "animal": "deer",
+   "rect": [
+    397,
+    361,
+    407,
+    369
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_25",
+   "animal": "rabbit",
+   "rect": [
+    397,
+    361,
+    407,
+    369
+   ],
+   "max": 2,
+   "region": "jade"
+  },
+  {
+   "zone": "lw_jade_25",
+   "animal": "fox",
+   "rect": [
+    397,
+    361,
+    407,
+    369
+   ],
+   "max": 1,
+   "region": "jade"
   }
  ],
  "spawns": [
