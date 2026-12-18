@@ -33,3 +33,24 @@ G.setState(legacy); assert.equal(G.S.skills.kinship,60); assert.equal(G.S.skills
 G.setState(G.migrate(G.S)); assert.equal(G.S.skills.kinship,60,'backfill only once');
 assert.equal(G.partyIds().length,6);
 console.log('Entourage state integration OK');
+
+// Exercise every capacity tier through state, not just the pure helper.
+G.setState(G.newState('T', 'H', crest));
+const ids = G.D.skills.skills.map(s => s.id);
+for (const [points, cap] of [[0,6],[40,8],[90,10],[140,12]]) {
+  let remaining = points;
+  for (const id of ids) { const earned = Math.min(19, remaining); G.S.skills[id] = G.xpFor(earned + 1); remaining -= earned; }
+  assert.equal(G.followerCap(), cap);
+  for (const def of G.followerList()) {
+    if (G.partyIds().length === cap) break;
+    if (def.guild || def.rescue || def.duel || def.promise || def.exclusive) continue;
+    G.meet(def.id);
+    G.joinParty(def.id);
+  }
+  assert.equal(G.partyIds().length, cap);
+  const spare = G.followerList().find(f => !G.isActive(f.id) && !f.guild && !f.rescue && !f.duel && !f.promise && !f.exclusive);
+  G.meet(spare.id); assert.match(G.recruitWhy(spare.id), /full/);
+  assert.equal(G.joinParty(spare.id), false);
+}
+assert.ok(G.sendToProperty(G.partyIds()[0], 'home')); assert.equal(G.partyIds().length,11);
+console.log('All capacity tiers, hard limits and rotation OK');
