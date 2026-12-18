@@ -33,7 +33,7 @@ Live: https://sukonik.github.io/codemark/ · Lore: https://github.com/Sukonik/Ru
   release: bump `js/version.js`, run the save test, run
   `python3 tools/snapshot_version.py <v> --name "<name>"`, fill in
   `versions/versions.json`, add screenshots to `docs/screenshots/<v>/`, add the
-  row to the README versions table (Source = the release commit link), then push.
+  row to the versions table in `docs/RELEASES.md` (Source = the release commit link; the README only names the current release between its `<!--latest-->` markers), then push.
   Tags are optional; this environment can't push them, so link commits.
 - **No dependencies beyond `lib/phaser.min.js`.** Keep it static files. Tailwind, shadcn/ui and Base UI need React or a build step, so CodeMark Royal UI borrows their ideas in plain CSS and JS instead (`docs/royal-ui.md`).
 - **Characters come from `docs/lore/characters.json`.** Use registry names and roles for NPCs; mark any new character `proposed: true` in `data/npcs.json` and list it in the guide.

@@ -4,7 +4,7 @@ A standing daily job (5:40 pm Eastern) that ships one slice of the next planned 
 
 ## How a place gets in the queue
 1. Write a plan doc in `docs/plans/` with a "Release split" table (one row per release) and "Schedule rules".
-2. Add a row to the README roadmap.
+2. Add a row to the roadmap in the README and the release table in docs/RELEASES.md.
 3. The job finds the next unbuilt slice by comparing the plans and roadmap with `js/version.js` and `versions/versions.json` on `main`, in version order.
 
 ## Each firing
