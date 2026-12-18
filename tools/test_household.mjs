@@ -6,7 +6,7 @@ const rd = f => JSON.parse(fs.readFileSync(new URL('../data/' + f + '.json', imp
 G.setData(Object.fromEntries(['world', 'skills', 'items', 'crops', 'businesses', 'crest', 'quests', 'npcs', 'familiar', 'magic', 'alignment', 'controls', 'addons', 'land', 'guilds', 'weapons', 'buffs', 'enchant', 'gear', 'chests', 'followers', 'music', 'boats', 'bards', 'treasure', 'sea', 'golden_society', 'estates', 'interiors', 'properties', 'furniture', 'bonds', 'occupations', 'culture', 'hevents', 'bosses', 'golden_bonds'].map(f => [f === 'businesses' ? 'biz' : f === 'golden_society' ? 'golden' : f === 'golden_bonds' ? 'goldenbonds' : f, rd(f)])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
-G.setState(G.newState('T', 'H', crest)); const S = G.S, D = G.D;
+G.setState(G.newState('T', 'H', crest)); const S = G.S, D = G.D; G.preferAddon('the-entourage', false);   // these rules are the classic four-follower party; The Entourage (v0.39.7.4) is on by default and raises the cap to 6
 assert.deepEqual(S.household, { where: {}, activity: {}, decor: {}, weapons: {}, memories: {}, ver: {}, bond: {}, job: {}, culture: {}, overheard: {}, event: { last: 0, pending: null, seen: null } });
 const old = JSON.parse(JSON.stringify(S)); delete old.household; assert.deepEqual(G.migrate(old).household.where, {}, 'old saves get the field');
 const h = G.homeFor('gia_rosavelle'); assert.ok(h); assert.equal(G.homeCap(h).in, 10); assert.equal(G.homeDest(h), 'estate:gia_rosavelle');

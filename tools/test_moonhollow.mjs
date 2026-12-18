@@ -7,7 +7,7 @@ const rd = f => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 
 G.setData(Object.fromEntries(fs.readdirSync(new URL('../data/', import.meta.url)).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).map(f => [f === 'businesses' ? 'biz' : f, rd('data/' + f + '.json')])));
 globalThis.localStorage = { setItem() {}, getItem() { return null; } };
 const W = rd('data/world.json'), crest = { shape: 'heater', division: 'plain', c1: '#2453a6', c2: '#d9a933', charge: 'hammer', marks: [] };
-const fresh = () => { G.setState(G.newState('T', 'H', crest)); return G.S; };
+const fresh = () => { G.setState(G.newState('T', 'H', crest)); G.preferAddon('the-entourage', false); return G.S; };   // the classic four-follower party; The Entourage is on by default and raises the cap to 6
 // the dungeon: a root-door off a plank spur in the swamp, west of the boardwalk
 const d = W.dungeons.find(x => x.id === 'moon_hollow'); assert.ok(d && d.name.includes('Moon-Drinker'));
 assert.equal(W.rows[d.entrance[1]][d.entrance[0]], '%', 'the door tile'); assert.equal(W.rows[d.entrance[1] - 1][d.entrance[0]], '=', 'reached by a plank spur');
