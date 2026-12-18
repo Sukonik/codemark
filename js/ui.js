@@ -750,13 +750,16 @@ function renderFollowers() {
     const pct = lv >= G.D.skills.maxLevel ? 100 : Math.max(0, Math.min(100, Math.round((xp - lo) * 100 / (hi - lo))));
     return `<li class="row"><span class="lvl">${lv}</span><span class="grow"><b>${name}</b><small>${xp.toLocaleString()} XP · ${lv >= G.D.skills.maxLevel ? 'Max level' : (hi - xp).toLocaleString() + ' XP to next level'}</small><div class="meter"><i style="width:${pct}%;background:${color}"></i></div></span></li>`;
   };
-  const next = progress.next;
+  const next = progress.next, available = Math.max(0, cap - party.length);
+  const slotLabel = party.length > cap ? 'Over capacity by ' + (party.length - cap) : available === 0 ? 'Party full' : available + (available === 1 ? ' slot available' : ' slots available');
   return `<h3 class="section">The Entourage: Followers II 👑</h3>
-    <div class="r-card fcard"><b>Followers ${party.length}/${cap}</b><small>${Math.max(0, cap - party.length)} open slots · ${progress.levels} earned skill levels</small>
-    <div class="meter"><i style="width:${Math.min(100, Math.round(party.length * 100 / cap))}%;background:#d7b85e"></i></div>
-    <p class="note">${expanded ? (next ? 'Next unlock: ' + next.cap + ' followers at ' + next.levels + ' earned skill levels (' + (next.levels - progress.levels) + ' remaining).' : 'Maximum capacity unlocked: 12 followers.') : 'Classic capacity. Turn on The Entourage in System > AddOns to unlock more.'}</p>
-    ${party.length > cap ? '<p class="note">Your existing followers are safe. Send some to a property before recruiting more.</p>' : ''}
-    <p class="note"><b>Recommended party: 4.</b> Larger groups are welcome, but four is recommended for clearer combat, navigation and performance.</p></div>
+    <div class="r-card fcard">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px"><b>Followers ${party.length} / ${cap}</b><small>${slotLabel}</small></div>
+      <div class="meter" role="meter" aria-label="Active follower capacity" aria-valuemin="0" aria-valuemax="${cap}" aria-valuenow="${Math.min(cap, party.length)}"><i style="width:${Math.min(100, Math.round(party.length * 100 / cap))}%;background:#d7b85e"></i></div>
+      <div style="display:block;margin-top:8px"><small style="display:block">${progress.levels} skill levels earned</small><p class="note" style="margin:4px 0 0">${expanded ? (next ? 'Next unlock: ' + next.cap + ' followers · ' + (next.levels - progress.levels) + ' more skill levels.' : 'Maximum capacity unlocked') : 'Classic capacity · Enable The Entourage in System > AddOns.'}</p></div>
+      ${party.length > cap ? '<p class="note">Your followers are safe. Send some to a property before recruiting more.</p>' : ''}
+      <p class="note" style="margin-bottom:0"><b>Travel tip:</b> Four followers are recommended for easier navigation and combat.</p>
+    </div>
     <h3 class="section">Relationship experience</h3><ul class="list">${skill('kinship', 'Kinship', '#8fbf7a')}${skill('romance', 'Romance', '#d67a9a')}</ul>
     <p class="note">Each full day together earns 10 Kinship XP and 5 Romance XP. Friendship gifts, romantic gifts, sealed bonds and household activities also build experience. Existing relationship days and sealed bonds count. XP does not replace the necklace, ring or existing relationship requirements.</p>
     <p class="note">Fighters fight, medics heal and advisers give tips. Followers cannot die. The two researchers do not travel together. Recruit eligible people individually, or send them to your properties. People you freed who become Followers or Thanes appear here (People > Staff). Press F to open this menu.</p>
