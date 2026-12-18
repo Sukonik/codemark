@@ -835,6 +835,10 @@ export function makeTrees(scene, trees) {
     flat: (c, t) => { ellipse(c, 22, 18, 20, 7, t.leaf); ellipse(c, 14, 15, 11, 5, t.leaf2); ellipse(c, 31, 14, 10, 5, t.leaf2); },
     baobab: (c, t) => { ellipse(c, 22, 10, 18, 7, t.leaf); ellipse(c, 12, 8, 8, 5, t.leaf2); ellipse(c, 32, 8, 8, 5, t.leaf2); },
     bamboo: (c, t) => { for (const [x, h] of [[12, 40], [19, 46], [26, 38], [33, 44]]) { c.fillStyle = t.leaf; c.fillRect(x, 50 - h, 4, h); c.fillStyle = t.leaf2; for (let y = 50 - h + 6; y < 50; y += 9) c.fillRect(x - 1, y, 6, 2); ellipse(c, x + 2, 50 - h, 6, 3, t.leaf2); } },
+    hive: (c, t) => { for (const y of [38, 26]) { c.fillStyle = '#f4e4b0'; c.fillRect(10, y, 24, 11); c.fillStyle = '#d8b860'; c.fillRect(10, y + 4, 24, 2); c.fillStyle = '#8a6a3a'; c.fillRect(8, y - 2, 28, 3); c.fillStyle = '#3a2a18'; c.fillRect(18, y + 7, 8, 2); } c.fillStyle = '#6a4a2a'; c.fillRect(11, 49, 4, 3); c.fillRect(29, 49, 4, 3); c.fillStyle = '#2a2018'; for (const [x, y] of [[8, 22], [36, 30], [30, 16]]) { ellipse(c, x, y, 2.2, 1.6, '#f0c020'); c.fillRect(x - 1, y - 1, 1, 2); } },
+    trellis: (c, t) => { c.strokeStyle = t.trunk; c.lineWidth = 3; for (const x of [6, 38]) { c.beginPath(); c.moveTo(x, 50); c.lineTo(x, 12); c.stroke(); } c.lineWidth = 1; for (const y of [16, 26, 36]) { c.beginPath(); c.moveTo(6, y); c.lineTo(38, y); c.stroke(); } for (let x = 9; x <= 35; x += 6) { ellipse(c, x, 18 + (x % 12), 5.5, 4, t.leaf); ellipse(c, x + 2, 30 + (x % 8), 4.5, 3.5, t.leaf2); } if (t.fruit) for (const [x, y] of [[12, 26], [24, 34], [32, 24], [18, 40], [28, 44]]) ellipse(c, x, y, 3, 3.6, t.fruit); },
+    pineapple: (c, t) => { for (const [x, y, w] of [[12, 40, 8], [32, 40, 8], [22, 44, 9]]) { c.fillStyle = t.leaf; c.beginPath(); c.moveTo(22, 44); c.lineTo(x - w, y - 12); c.lineTo(x, y + 4); c.fill(); } ellipse(c, 22, 34, 8.5, 11, t.fruit); c.strokeStyle = 'rgba(120,70,10,.55)'; c.lineWidth = 1; for (let i = -8; i <= 8; i += 5) { c.beginPath(); c.moveTo(22 + i, 24); c.lineTo(22 + i + 6, 44); c.moveTo(22 + i, 44); c.lineTo(22 + i + 6, 24); c.stroke(); } c.fillStyle = t.leaf2; for (const [x, w] of [[22, 4], [17, 3], [27, 3]]) { c.beginPath(); c.moveTo(x - w, 25); c.lineTo(x, 8 + Math.abs(22 - x) * 1.5); c.lineTo(x + w, 25); c.fill(); } },
+    cabbage: (c, t) => { ellipse(c, 22, 42, 14, 8, t.leaf); ellipse(c, 14, 40, 8, 6, t.leaf2); ellipse(c, 30, 40, 8, 6, t.leaf2); ellipse(c, 22, 38, 8, 6, t.leaf); ellipse(c, 22, 36, 4.5, 3.5, '#d4eca8'); },
     banana: (c, t) => { for (const [x, y, rx, ry] of [[10, 18, 10, 4], [34, 18, 10, 4], [14, 8, 11, 4], [30, 8, 11, 4], [22, 3, 4, 8]]) ellipse(c, x, y, rx, ry, t.leaf); ellipse(c, 22, 18, 5, 5, t.leaf2); },
   };
   for (const t of trees || []) canvas(scene, 'tree_' + t.id, 44, 56, (ctx) => {
@@ -843,7 +847,7 @@ export function makeTrees(scene, trees) {
     ctx.fillStyle = t.trunk;
     if (t.shape === 'palm') { ctx.beginPath(); ctx.moveTo(21, 50); ctx.quadraticCurveTo(26, 34, 24, 16); ctx.lineTo(28, 16); ctx.quadraticCurveTo(30, 34, 26, 50); ctx.fill(); }
     else if (wide) { ctx.beginPath(); ctx.moveTo(12, 50); ctx.quadraticCurveTo(15, 30, 17, 10); ctx.lineTo(27, 10); ctx.quadraticCurveTo(29, 30, 32, 50); ctx.fill(); }
-    else if (t.shape !== 'spiky') ctx.fillRect(19, trunkTop, 6, 50 - trunkTop);
+    else if (!['spiky', 'hive', 'trellis', 'pineapple', 'cabbage'].includes(t.shape)) ctx.fillRect(19, trunkTop, 6, 50 - trunkTop);   // v0.39.7.4.1: crop and hive shapes carry no tree trunk
     (shapes[t.shape] || shapes.round)(ctx, t);
     if (t.fruit) [[12, 18], [24, 12], [30, 22], [20, 26], [15, 26]].forEach(([x, y], i) => { if (t.shape === 'conifer' || t.shape === 'spiky' || t.shape === 'flat' && i > 2) return; ellipse(ctx, x, Math.min(y + (t.shape === 'baobab' ? -6 : t.shape === 'palm' ? -4 : 0), 40), 2.6, 2.6, t.fruit); });
   });

@@ -12291,7 +12291,6 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "counts the pineapples",
    "manor": "golden_pineapple",
    "pitch": [
     "Kaimana Reyes-Hale. Forty years I have worked these pineapple rows. The ground and I have an understanding, and it is mostly my knees that pay for it.",
@@ -12372,6 +12371,10 @@
       "'I knew I could not leave the place on a poor note. If you buy Golden Pineapple Estate, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
+   ],
+   "doing": [
+    "Counting the pineapples. I do it every morning and they never come out the same.",
+    "Sipping tea. It's the hardest job I have ever had, and I'm very good at it."
    ]
   },
   {
@@ -12390,13 +12393,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "carries a basket",
    "hand": "golden_pineapple",
    "bio": "Field hand at Golden Pineapple Estate. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Hauling baskets to the storehouse. The heavy ones are always the last ones."
+   ]
   },
   {
    "id": "mh_golden_pineapple_2",
@@ -12414,13 +12419,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "checks the leaves",
    "hand": "golden_pineapple",
    "bio": "Field hand at Golden Pineapple Estate. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Checking the leaves for spots and bugs. Catch it early and it never becomes a story."
+   ]
   },
   {
    "id": "mh_golden_pineapple_3",
@@ -12438,13 +12445,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "waters the beds",
    "hand": "golden_pineapple",
    "bio": "Field hand at Golden Pineapple Estate. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Watering the beds. Too much and they sulk, too little and they sulk louder."
+   ]
   },
   {
    "id": "mh_golden_pineapple_4",
@@ -12462,13 +12471,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "ties the stakes",
    "hand": "golden_pineapple",
    "bio": "Field hand at Golden Pineapple Estate. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Tying stakes. A plant that leans today is a plant on the ground tomorrow."
+   ]
   },
   {
    "id": "mh_golden_pineapple_5",
@@ -12486,13 +12497,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "weeds a row",
    "hand": "golden_pineapple",
    "bio": "Field hand at Golden Pineapple Estate. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "I'm weeding the rows. Weeds don't announce themselves, so I go looking."
+   ]
   },
   {
    "id": "mo_passion_valley",
@@ -12510,7 +12523,6 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "ties up the passion vines",
    "manor": "passion_valley",
    "pitch": [
     "Dalu Okpara-Wen. Forty years I have worked these passion vines. The ground and I have an understanding, and it is mostly my knees that pay for it.",
@@ -12591,6 +12603,10 @@
       "'I knew I could not leave the place on a poor note. If you buy Passion Valley Manor, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
+   ],
+   "doing": [
+    "Tying up the passion vines before they tie up me.",
+    "Sipping tea. It's the hardest job I have ever had, and I'm very good at it."
    ]
   },
   {
@@ -12609,13 +12625,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "ties the stakes",
    "hand": "passion_valley",
    "bio": "Field hand at Passion Valley Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Tying stakes. A plant that leans today is a plant on the ground tomorrow."
+   ]
   },
   {
    "id": "mh_passion_valley_2",
@@ -12633,13 +12651,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "weeds a row",
    "hand": "passion_valley",
    "bio": "Field hand at Passion Valley Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "I'm weeding the rows. Weeds don't announce themselves, so I go looking."
+   ]
   },
   {
    "id": "mh_passion_valley_3",
@@ -12657,13 +12677,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "carries a basket",
    "hand": "passion_valley",
    "bio": "Field hand at Passion Valley Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Hauling baskets to the storehouse. The heavy ones are always the last ones."
+   ]
   },
   {
    "id": "mo_crimson_hibiscus",
@@ -12681,7 +12703,6 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "picks hibiscus blooms",
    "manor": "crimson_hibiscus",
    "pitch": [
     "Lehua Quan. Forty years I have worked these hibiscus hedges. The ground and I have an understanding, and it is mostly my knees that pay for it.",
@@ -12762,6 +12783,10 @@
       "'I knew I could not leave the place on a poor note. If you buy Crimson Hibiscus Manor, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
+   ],
+   "doing": [
+    "Picking hibiscus blooms while the dew is still on them.",
+    "Sipping tea. It's the hardest job I have ever had, and I'm very good at it."
    ]
   },
   {
@@ -12780,13 +12805,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "carries a basket",
    "hand": "crimson_hibiscus",
    "bio": "Field hand at Crimson Hibiscus Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Hauling baskets to the storehouse. The heavy ones are always the last ones."
+   ]
   },
   {
    "id": "mh_crimson_hibiscus_2",
@@ -12804,13 +12831,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "checks the leaves",
    "hand": "crimson_hibiscus",
    "bio": "Field hand at Crimson Hibiscus Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Checking the leaves for spots and bugs. Catch it early and it never becomes a story."
+   ]
   },
   {
    "id": "mo_mandarin_coast",
@@ -12828,7 +12857,6 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "sorts mandarins",
    "manor": "mandarin_coast",
    "pitch": [
     "Bao Tideman. Forty years I have worked these mandarin terraces. The ground and I have an understanding, and it is mostly my knees that pay for it.",
@@ -12909,6 +12937,10 @@
       "'I knew I could not leave the place on a poor note. If you buy Mandarin Coast Estate, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
+   ],
+   "doing": [
+    "Sorting mandarins: the sweet ones for the market, the odd ones for me.",
+    "Sipping tea. It's the hardest job I have ever had, and I'm very good at it."
    ]
   },
   {
@@ -12927,13 +12959,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "ties the stakes",
    "hand": "mandarin_coast",
    "bio": "Field hand at Mandarin Coast Estate. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Tying stakes. A plant that leans today is a plant on the ground tomorrow."
+   ]
   },
   {
    "id": "mh_mandarin_coast_2",
@@ -12951,13 +12985,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "weeds a row",
    "hand": "mandarin_coast",
    "bio": "Field hand at Mandarin Coast Estate. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "I'm weeding the rows. Weeds don't announce themselves, so I go looking."
+   ]
   },
   {
    "id": "mh_mandarin_coast_3",
@@ -12975,13 +13011,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "carries a basket",
    "hand": "mandarin_coast",
    "bio": "Field hand at Mandarin Coast Estate. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Hauling baskets to the storehouse. The heavy ones are always the last ones."
+   ]
   },
   {
    "id": "mh_mandarin_coast_4",
@@ -12999,13 +13037,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "checks the leaves",
    "hand": "mandarin_coast",
    "bio": "Field hand at Mandarin Coast Estate. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Checking the leaves for spots and bugs. Catch it early and it never becomes a story."
+   ]
   },
   {
    "id": "mo_jadeleaf",
@@ -13023,7 +13063,6 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "inspects the tea leaves",
    "manor": "jadeleaf",
    "pitch": [
     "Master Liang Tao. Forty years I have worked these tea terraces. The ground and I have an understanding, and it is mostly my knees that pay for it.",
@@ -13104,6 +13143,10 @@
       "'I knew I could not leave the place on a poor note. If you buy Jadeleaf Manor, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
+   ],
+   "doing": [
+    "Inspecting the tea leaves. One bad leaf is a lecture, ten is a disaster.",
+    "Sipping tea. It's the hardest job I have ever had, and I'm very good at it."
    ]
   },
   {
@@ -13122,13 +13165,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "waters the beds",
    "hand": "jadeleaf",
    "bio": "Field hand at Jadeleaf Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Watering the beds. Too much and they sulk, too little and they sulk louder."
+   ]
   },
   {
    "id": "mh_jadeleaf_2",
@@ -13146,13 +13191,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "ties the stakes",
    "hand": "jadeleaf",
    "bio": "Field hand at Jadeleaf Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Tying stakes. A plant that leans today is a plant on the ground tomorrow."
+   ]
   },
   {
    "id": "mh_jadeleaf_3",
@@ -13170,13 +13217,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "weeds a row",
    "hand": "jadeleaf",
    "bio": "Field hand at Jadeleaf Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "I'm weeding the rows. Weeds don't announce themselves, so I go looking."
+   ]
   },
   {
    "id": "mh_jadeleaf_4",
@@ -13194,13 +13243,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "carries a basket",
    "hand": "jadeleaf",
    "bio": "Field hand at Jadeleaf Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Hauling baskets to the storehouse. The heavy ones are always the last ones."
+   ]
   },
   {
    "id": "mo_silver_blossom",
@@ -13218,7 +13269,6 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "prunes a pear tree",
    "manor": "silver_blossom",
    "pitch": [
     "Madame Ilse Quan. Forty years I have worked these blossom orchards. The ground and I have an understanding, and it is mostly my knees that pay for it.",
@@ -13299,6 +13349,10 @@
       "'I knew I could not leave the place on a poor note. If you buy Silver Blossom Manor, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
+   ],
+   "doing": [
+    "Pruning a pear tree. You cut so the light gets in.",
+    "Sipping tea. It's the hardest job I have ever had, and I'm very good at it."
    ]
   },
   {
@@ -13317,13 +13371,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "ties the stakes",
    "hand": "silver_blossom",
    "bio": "Field hand at Silver Blossom Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Tying stakes. A plant that leans today is a plant on the ground tomorrow."
+   ]
   },
   {
    "id": "mh_silver_blossom_2",
@@ -13341,13 +13397,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "weeds a row",
    "hand": "silver_blossom",
    "bio": "Field hand at Silver Blossom Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "I'm weeding the rows. Weeds don't announce themselves, so I go looking."
+   ]
   },
   {
    "id": "mh_silver_blossom_3",
@@ -13365,13 +13423,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "carries a basket",
    "hand": "silver_blossom",
    "bio": "Field hand at Silver Blossom Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Hauling baskets to the storehouse. The heavy ones are always the last ones."
+   ]
   },
   {
    "id": "mh_silver_blossom_4",
@@ -13389,13 +13449,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "checks the leaves",
    "hand": "silver_blossom",
    "bio": "Field hand at Silver Blossom Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Checking the leaves for spots and bugs. Catch it early and it never becomes a story."
+   ]
   },
   {
    "id": "mo_golden_harvest",
@@ -13413,7 +13475,6 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "walks the paddy edges",
    "manor": "golden_harvest",
    "pitch": [
     "Dowager Suyin Hale. Forty years I have worked these rice paddies. The ground and I have an understanding, and it is mostly my knees that pay for it.",
@@ -13494,6 +13555,10 @@
       "'I knew I could not leave the place on a poor note. If you buy Golden Harvest Manor, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
+   ],
+   "doing": [
+    "Walking the paddy edges to check the water. Rice likes its feet wet and its head dry.",
+    "Sipping tea. It's the hardest job I have ever had, and I'm very good at it."
    ]
   },
   {
@@ -13512,13 +13577,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "ties the stakes",
    "hand": "golden_harvest",
    "bio": "Field hand at Golden Harvest Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Tying stakes. A plant that leans today is a plant on the ground tomorrow."
+   ]
   },
   {
    "id": "mh_golden_harvest_2",
@@ -13536,13 +13603,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "weeds a row",
    "hand": "golden_harvest",
    "bio": "Field hand at Golden Harvest Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "I'm weeding the rows. Weeds don't announce themselves, so I go looking."
+   ]
   },
   {
    "id": "mh_golden_harvest_3",
@@ -13560,13 +13629,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "carries a basket",
    "hand": "golden_harvest",
    "bio": "Field hand at Golden Harvest Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Hauling baskets to the storehouse. The heavy ones are always the last ones."
+   ]
   },
   {
    "id": "mh_golden_harvest_4",
@@ -13584,13 +13655,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "checks the leaves",
    "hand": "golden_harvest",
    "bio": "Field hand at Golden Harvest Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Checking the leaves for spots and bugs. Catch it early and it never becomes a story."
+   ]
   },
   {
    "id": "mh_golden_harvest_5",
@@ -13608,13 +13681,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "waters the beds",
    "hand": "golden_harvest",
    "bio": "Field hand at Golden Harvest Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Watering the beds. Too much and they sulk, too little and they sulk louder."
+   ]
   },
   {
    "id": "mo_emerald_fields",
@@ -13632,7 +13707,6 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "ties up the bean poles",
    "manor": "emerald_fields",
    "pitch": [
     "Old Teo Abara. Forty years I have worked these bean fields. The ground and I have an understanding, and it is mostly my knees that pay for it.",
@@ -13713,6 +13787,10 @@
       "'I knew I could not leave the place on a poor note. If you buy Emerald Fields Manor, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
+   ],
+   "doing": [
+    "Tying up the bean poles. The beans climb faster than I do.",
+    "Sipping tea. It's the hardest job I have ever had, and I'm very good at it."
    ]
   },
   {
@@ -13731,13 +13809,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "ties the stakes",
    "hand": "emerald_fields",
    "bio": "Field hand at Emerald Fields Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Tying stakes. A plant that leans today is a plant on the ground tomorrow."
+   ]
   },
   {
    "id": "mh_emerald_fields_2",
@@ -13755,13 +13835,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "weeds a row",
    "hand": "emerald_fields",
    "bio": "Field hand at Emerald Fields Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "I'm weeding the rows. Weeds don't announce themselves, so I go looking."
+   ]
   },
   {
    "id": "mh_emerald_fields_3",
@@ -13779,13 +13861,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "carries a basket",
    "hand": "emerald_fields",
    "bio": "Field hand at Emerald Fields Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Hauling baskets to the storehouse. The heavy ones are always the last ones."
+   ]
   },
   {
    "id": "mo_crimson_flower_winery",
@@ -13803,7 +13887,6 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "arranges hibiscus petals",
    "manor": "crimson_flower_winery",
    "pitch": [
     "Dame Hibiki Alvarado. Forty years I have worked these flower presses. The ground and I have an understanding, and it is mostly my knees that pay for it.",
@@ -13884,6 +13967,10 @@
       "'I knew I could not leave the place on a poor note. If you buy Crimson Flower Winery, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
+   ],
+   "doing": [
+    "Arranging hibiscus petals for the press.",
+    "Sipping tea. It's the hardest job I have ever had, and I'm very good at it."
    ]
   },
   {
@@ -13902,13 +13989,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "tastes a cask",
    "hand": "crimson_flower_winery",
    "bio": "Cellar hand at Crimson Flower Winery. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Tasting a cask. It's work. I'm told."
+   ]
   },
   {
    "id": "mh_crimson_flower_winery_2",
@@ -13926,13 +14015,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "checks the bungs",
    "hand": "crimson_flower_winery",
    "bio": "Cellar hand at Crimson Flower Winery. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Checking the bungs so nothing leaks, sours or escapes."
+   ]
   },
   {
    "id": "mh_crimson_flower_winery_3",
@@ -13950,13 +14041,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "polishes bottles",
    "hand": "crimson_flower_winery",
    "bio": "Cellar hand at Crimson Flower Winery. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Polishing bottles. The wine is half the product and the glass is the other half."
+   ]
   },
   {
    "id": "mo_imperial_rice_winery",
@@ -13974,7 +14067,6 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "tastes the new rice wine",
    "manor": "imperial_rice_winery",
    "pitch": [
     "Elder Takumi Reyes. Forty years I have worked these rice cellars. The ground and I have an understanding, and it is mostly my knees that pay for it.",
@@ -14055,6 +14147,10 @@
       "'I knew I could not leave the place on a poor note. If you buy Imperial Rice Winery, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
+   ],
+   "doing": [
+    "Tasting the new rice wine. Strictly for quality.",
+    "Sipping tea. It's the hardest job I have ever had, and I'm very good at it."
    ]
   },
   {
@@ -14073,13 +14169,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "rolls a barrel",
    "hand": "imperial_rice_winery",
    "bio": "Cellar hand at Imperial Rice Winery. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Rolling barrels to the cool end of the cellar."
+   ]
   },
   {
    "id": "mh_imperial_rice_winery_2",
@@ -14097,13 +14195,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "tastes a cask",
    "hand": "imperial_rice_winery",
    "bio": "Cellar hand at Imperial Rice Winery. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Tasting a cask. It's work. I'm told."
+   ]
   },
   {
    "id": "mh_imperial_rice_winery_3",
@@ -14121,13 +14221,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "checks the bungs",
    "hand": "imperial_rice_winery",
    "bio": "Cellar hand at Imperial Rice Winery. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Checking the bungs so nothing leaks, sours or escapes."
+   ]
   },
   {
    "id": "mo_silver_orchard_winery",
@@ -14145,7 +14247,6 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "checks the pear barrels",
    "manor": "silver_orchard_winery",
    "pitch": [
     "Madame Calla Brightwater. Forty years I have worked these orchard casks. The ground and I have an understanding, and it is mostly my knees that pay for it.",
@@ -14226,6 +14327,10 @@
       "'I knew I could not leave the place on a poor note. If you buy Silver Orchard Winery, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
+   ],
+   "doing": [
+    "Checking the pear barrels. They tell you things if you put your ear to them.",
+    "Sipping tea. It's the hardest job I have ever had, and I'm very good at it."
    ]
   },
   {
@@ -14244,13 +14349,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "tastes a cask",
    "hand": "silver_orchard_winery",
    "bio": "Cellar hand at Silver Orchard Winery. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Tasting a cask. It's work. I'm told."
+   ]
   },
   {
    "id": "mh_silver_orchard_winery_2",
@@ -14268,13 +14375,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "checks the bungs",
    "hand": "silver_orchard_winery",
    "bio": "Cellar hand at Silver Orchard Winery. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Checking the bungs so nothing leaks, sours or escapes."
+   ]
   },
   {
    "id": "mh_silver_orchard_winery_3",
@@ -14292,13 +14401,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "polishes bottles",
    "hand": "silver_orchard_winery",
    "bio": "Cellar hand at Silver Orchard Winery. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Polishing bottles. The wine is half the product and the glass is the other half."
+   ]
   },
   {
    "id": "mo_sunset_winery",
@@ -14316,7 +14427,6 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "watches the sunset barrels",
    "manor": "sunset_winery",
    "pitch": [
     "Captain Raul Pemberton. Forty years I have worked these sunset terraces. The ground and I have an understanding, and it is mostly my knees that pay for it.",
@@ -14397,6 +14507,10 @@
       "'I knew I could not leave the place on a poor note. If you buy Sunset Coast Winery, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
+   ],
+   "doing": [
+    "Watching the barrels catch the sunset. Some things should not be hurried.",
+    "Sipping tea. It's the hardest job I have ever had, and I'm very good at it."
    ]
   },
   {
@@ -14415,13 +14529,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "polishes bottles",
    "hand": "sunset_winery",
    "bio": "Cellar hand at Sunset Coast Winery. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Polishing bottles. The wine is half the product and the glass is the other half."
+   ]
   },
   {
    "id": "mh_sunset_winery_2",
@@ -14439,13 +14555,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "hauls crates",
    "hand": "sunset_winery",
    "bio": "Cellar hand at Sunset Coast Winery. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Hauling crates from the press room."
+   ]
   },
   {
    "id": "mh_sunset_winery_3",
@@ -14463,13 +14581,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "rolls a barrel",
    "hand": "sunset_winery",
    "bio": "Cellar hand at Sunset Coast Winery. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Rolling barrels to the cool end of the cellar."
+   ]
   },
   {
    "id": "mo_tropical_honey",
@@ -14487,7 +14607,6 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "checks the hibiscus hives",
    "manor": "tropical_honey",
    "pitch": [
     "Uncle Maka Dellacroix. Forty years I have worked these tropical hives. The ground and I have an understanding, and it is mostly my knees that pay for it.",
@@ -14568,6 +14687,10 @@
       "'I knew I could not leave the place on a poor note. If you buy Tropical Honey Farm, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
+   ],
+   "doing": [
+    "Checking the hibiscus hives. The honey comes out pink some years.",
+    "Sipping tea. It's the hardest job I have ever had, and I'm very good at it."
    ]
   },
   {
@@ -14586,13 +14709,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "carries a super",
    "hand": "tropical_honey",
    "bio": "Beekeeper at Tropical Honey Farm. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Carrying a super, which is the box of honey frames. It is heavier than it looks."
+   ]
   },
   {
    "id": "mh_tropical_honey_2",
@@ -14610,13 +14735,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "tends a hive",
    "hand": "tropical_honey",
    "bio": "Beekeeper at Tropical Honey Farm. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Tending the hive: a little smoke, slow hands, and nobody gets stung. Mostly."
+   ]
   },
   {
    "id": "mo_highland_cattle",
@@ -14634,7 +14761,6 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "counts the herd",
    "manor": "highland_cattle",
    "pitch": [
     "Old Hamish Strand. Forty years I have worked these highland pastures. The ground and I have an understanding, and it is mostly my knees that pay for it.",
@@ -14715,6 +14841,10 @@
       "'I knew I could not leave the place on a poor note. If you buy Highland Cattle Manor, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
+   ],
+   "doing": [
+    "Counting the herd. It comes out right about half the time.",
+    "Sipping tea. It's the hardest job I have ever had, and I'm very good at it."
    ]
   },
   {
@@ -14733,13 +14863,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "brushes a calf",
    "hand": "highland_cattle",
    "bio": "Ranch hand at Highland Cattle Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Brushing a calf. They like it more than they admit."
+   ]
   },
   {
    "id": "mh_highland_cattle_2",
@@ -14757,13 +14889,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "forks hay",
    "hand": "highland_cattle",
    "bio": "Ranch hand at Highland Cattle Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Forking hay for the herd."
+   ]
   },
   {
    "id": "mh_highland_cattle_3",
@@ -14781,13 +14915,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "mends the fence",
    "hand": "highland_cattle",
    "bio": "Ranch hand at Highland Cattle Manor. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Mending the fence. The cows test it every day."
+   ]
   },
   {
    "id": "mo_green_valley_ranch",
@@ -14805,7 +14941,6 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "brushes a calf",
    "manor": "green_valley_ranch",
    "pitch": [
     "Rancher Gudrun Alder. Forty years I have worked these green pastures. The ground and I have an understanding, and it is mostly my knees that pay for it.",
@@ -14886,6 +15021,10 @@
       "'I knew I could not leave the place on a poor note. If you buy Green Valley Cattle Ranch, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
+   ],
+   "doing": [
+    "Brushing a calf. They like it more than they admit.",
+    "Sipping tea. It's the hardest job I have ever had, and I'm very good at it."
    ]
   },
   {
@@ -14904,13 +15043,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "milks a cow",
    "hand": "green_valley_ranch",
    "bio": "Ranch hand at Green Valley Cattle Ranch. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Milking. Two hands, a stool and a very patient cow."
+   ]
   },
   {
    "id": "mh_green_valley_ranch_2",
@@ -14928,13 +15069,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "feeds the herd",
    "hand": "green_valley_ranch",
    "bio": "Ranch hand at Green Valley Cattle Ranch. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Feeding the herd. They count the buckets."
+   ]
   },
   {
    "id": "mh_green_valley_ranch_3",
@@ -14952,13 +15095,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "brushes a calf",
    "hand": "green_valley_ranch",
    "bio": "Ranch hand at Green Valley Cattle Ranch. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Brushing a calf. They like it more than they admit."
+   ]
   },
   {
    "id": "mo_golden_blossom_apiary",
@@ -14976,7 +15121,6 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "smokes the hives",
    "manor": "golden_blossom_apiary",
    "pitch": [
     "Auntie Fenmei Rook. Forty years I have worked these blossom hives. The ground and I have an understanding, and it is mostly my knees that pay for it.",
@@ -15057,6 +15201,10 @@
       "'I knew I could not leave the place on a poor note. If you buy Golden Blossom Apiary, I will take ten percent off the price. It is the least I can do.'"
      ]
     }
+   ],
+   "doing": [
+    "Smoking the hives. Calm bees, calm morning.",
+    "Sipping tea. It's the hardest job I have ever had, and I'm very good at it."
    ]
   },
   {
@@ -15075,13 +15223,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "smokes the frames",
    "hand": "golden_blossom_apiary",
    "bio": "Beekeeper at Golden Blossom Apiary. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Smoking the frames so the bees stay calm while I work."
+   ]
   },
   {
    "id": "mh_golden_blossom_apiary_2",
@@ -15099,13 +15249,15 @@
    ],
    "proposed": true,
    "still": true,
-   "act": "checks the comb",
    "hand": "golden_blossom_apiary",
    "bio": "Beekeeper at Golden Blossom Apiary. PROPOSED character, DRAFT lines.",
    "likes": [
     "green_tea"
    ],
-   "tags": "original fantasy RPG Kingdom 8 character"
+   "tags": "original fantasy RPG Kingdom 8 character",
+   "doing": [
+    "Checking the comb. Capped honey is ready, uncapped honey is patience."
+   ]
   }
  ]
 }

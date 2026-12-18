@@ -3,7 +3,16 @@
 import * as G from './state.js';
 import { dialog, choose, toast, refreshHud } from './ui.js';
 const crops = v => Object.keys(v.makes).map(k => G.item(k).name.toLowerCase());
+function handTalk(sc, n) {   // v0.39.7.4.1: what they are doing is told when you ask, never floated over their heads
+  const hello = n.lines[(n.i = ((n.i ?? -1) + 1) % n.lines.length)], L = a => a.map(t => [n.name, t]);
+  choose(n.name, hello, [{ id: 'doing', label: 'What are you working on?' }, { id: 'chat', label: 'Chat' }, { id: 'bye', label: 'Goodbye' }], id => {
+    if (id === 'doing') return dialog(L(n.doing || ['Just getting on with the day.']));
+    if (id === 'chat') return dialog(L([n.lines[(n.i = ((n.i ?? -1) + 1) % n.lines.length)]]));
+  });
+  return true;
+}
 export function manorTalk(sc, n) {
+  if (n.hand) return handTalk(sc, n);
   if (!n.manor) return false;
   const v = G.ventureDefs().find(x => x.id === n.manor); if (!v) return false;
   const L = a => a.map(t => [n.name, t]);
@@ -26,7 +35,7 @@ export function manorTalk(sc, n) {
       dialog(L(n.sold), () => { toast(`${v.name} is yours. ${n.name} has retired.`, 'gold big'); refreshHud(); });
     });
   };
-  dialog(L(n.pitch), again); return true;
+  dialog(L([n.pitch[0], ...(n.doing?.slice(0, 1) || []), ...n.pitch.slice(1)]), again); return true;
 }
 function retiredTalk(sc, n, v, L) {
   const G2 = G, rec = G2.S.manors?.[v.id], teas = rec?.teas || 0;
