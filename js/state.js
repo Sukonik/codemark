@@ -4,6 +4,7 @@ import { questItemIds, questItemCount } from './inventory.js';
 // The whole save is one plain object, which is also the Packet format.
 
 import { VERSION } from './version.js';
+import { ENTOURAGE_ID, entourageProgress, relationshipCredit, relationshipDelta, backfillRelationshipXp } from './entourage.js';
 import { objectives as qcObjectives, guidanceTarget as qcGuidance } from './quest-compass.js';
 import { live as bossLive } from './boss.js';
 import { normalizeAddons, normalizeAudio, addonStatus, setAddonPreference } from './addons.js';
@@ -232,6 +233,9 @@ const MIGRATIONS = [
   s => { // v0.38.12: reef fish pets are opt-in; keep them on only for players who already own a fish
     if (s.prefs && s.prefs.fishPets !== false && !(s.pets?.fishes?.length)) s.prefs.fishPets = false;
   },
+  s => { // Followers II: one-time, evidence-based relationship skill credit for existing saves.
+    backfillRelationshipXp(s);
+  },
 ];
 export function migrate(s) {
   fill(s, defaults());
@@ -404,7 +408,17 @@ export function compassTarget() {   // the tracked destination as a tile, or nul
 }
 export const compassOn = () => !!S && getAddonStatus('quest-compass').eligible;   // v0.25.3.1: the Quest Compass is an AddOn, on by default
 export const followersOn = () => !!S && getAddonStatus(FD().addon).eligible;
-export const followerCap = () => Math.max(1, Math.min(4, S.followers.cap || FD().cap || 4));
+export const entourageOn = () => followersOn() && getAddonStatus(ENTOURAGE_ID).eligible;
+export const followerProgress = () => entourageProgress(D.skills.skills.map(s => s.id), skillLevel);
+export const followerCap = () => {
+  const legacy = Math.max(1, Math.min(4, S.followers.cap || FD().cap || 4));
+  if (legacy < 4 || !entourageOn()) return legacy;
+  return followerProgress().cap;
+};
+function awardRelationshipXp(m, before) {
+  const delta = relationshipDelta(m, before);
+  for (const k of ['kinship', 'romance']) if (delta[k]) addXp(k, delta[k]);
+}
 export const partyIds = () => followersOn() ? S.followers.party.filter(id => followerDef(id)) : [];
 export const isActive = id => partyIds().includes(id);
 export const waitingAt = id => S.followers.waiting[id] || null;
@@ -469,7 +483,7 @@ export function manorTea(id) {   // tea with a retired owner: once a day, small 
   emit('markbook'); autosave(); return out;
 }
 export const manorKinEligible = id => { const m = S.markbook.met[id], n = npcInfo(id); return !!(n?.manor && S.ventures[n.manor] && m && m.affection >= 40 && !m.bond?.kinship); };
-export function manorKin(id) { const m = rel(id); if (!m || !manorKinEligible(id)) return false; m.bond.kinship = true; m.bond.kinshipDay = S.time.day; logEvent(`${npcInfo(id).name} became family`); emit('markbook'); autosave(); return true; }
+export function manorKin(id) { const m = rel(id); if (!m || !manorKinEligible(id)) return false; const before = relationshipCredit(m); m.bond.kinship = true; m.bond.kinshipDay = S.time.day; awardRelationshipXp(m, before); logEvent(`${npcInfo(id).name} became family`); emit('markbook'); autosave(); return true; }
 export function manorReport(est) {
   const b = S.ventures[est]; if (!b) return null; const l = b.ledger; return l ? { day: l.day, made: l.made, revenue: l.revenue, keep: l.keep, manager: !!b.manager } : { none: true, manager: !!b.manager };
 }
@@ -542,11 +556,15 @@ const partyIdOrder = id => followerList().findIndex(f => f.id === id);
 // Time together: one point per full day (1,440 minutes) traveling with you. Waiting at a property does not count.
 function followerTime(step) {
   if (!followersOn()) return;
+  const gains = { kinship: 0, romance: 0 };
   for (const id of S.followers.party) {
     const m = rel(id); if (!m) continue;
     m.travel.partialMinutes += step;
+    const before = relationshipCredit(m);
     while (m.travel.partialMinutes >= FD().minutesPerDay) { m.travel.partialMinutes -= FD().minutesPerDay; m.travel.actualDays++; }
+    const d = relationshipDelta(m, before); gains.kinship += d.kinship; gains.romance += d.romance;
   }
+  for (const k of ['kinship', 'romance']) if (gains[k]) addXp(k, gains[k]);
 }
 export function offerWhy(id, kind) {         // why the necklace or ring cannot be offered now
   const f = FD(), m = rel(id), d = relDays(id);
@@ -565,6 +583,7 @@ export function offerWhy(id, kind) {         // why the necklace or ring cannot 
 export function offerBond(id, kind) {
   if (offerWhy(id, kind)) return { ok: false, msg: offerWhy(id, kind) };
   const f = FD(), m = rel(id), n = npcInfo(id), def = followerDef(id);
+  const before = relationshipCredit(m);
   take(kind === 'kinship' ? f.kinship.item : f.romance.item, 1);
   if (kind === 'kinship') { m.bond.kinship = true; m.bond.kinshipDay = S.time.day; logEvent(`Kinship sealed with ${n.name}`); }
   else {
@@ -572,6 +591,7 @@ export function offerBond(id, kind) {
     if (def.quest) S.followers.quests[def.quest.id] = S.followers.quests[def.quest.id] || { step: 0, done: false, claimed: false };
     logEvent(`Romance sealed with ${n.name}`);
   }
+  awardRelationshipXp(m, before);
   emit('followers'); checkDeeds(); autosave();
   return { ok: true, msg: kind === 'kinship' ? `${n.name} wears the necklace. You are kin.` : `${n.name} takes the ring. ${def.buffName}: ${def.buffText}.` };
 }
@@ -588,9 +608,11 @@ export function acceleratorWhy(id, itemId) {
 export function giveAccelerator(id, itemId) {
   const why = acceleratorWhy(id, itemId); if (why) return { ok: false, msg: why };
   const o = FD().offers.find(x => x.item === itemId), m = rel(id);
+  const before = relationshipCredit(m);
   take(itemId, 1);
   if (o.kind === 'kinship') m.travel.kinshipGiftDays = Math.min(m.travel.kinshipGiftDays + o.days, FD().kinship.to);
   else m.travel.romanceGiftDays += o.days;
+  awardRelationshipXp(m, before);
   m.travel.lastGiftDay = S.time.day; logEvent(`Gave ${item(itemId).name} to ${npcInfo(id).name}`);
   emit('followers'); autosave(); return { ok: true, msg: `${npcInfo(id).name} smiles. +${o.days} ${o.kind} days.` };
 }
@@ -1951,9 +1973,11 @@ export function rescueKill(id) { const st = rescueState(id); if (st && st.state 
 export const rescueHostageVisible = id => { const st = rescueState(id); return !!st && st.state === 'active'; };
 export function maxBond(id, kind) {   // max out kinship or romance on completion
   meet(id); const m = rel(id), f = FD(); if (!m) return false;
+  const before = relationshipCredit(m);
   if (kind === 'kinship') { m.travel.kinshipGiftDays = Math.max(m.travel.kinshipGiftDays, f.kinship.to); m.bond.kinship = true; m.bond.kinshipDay = S.time.day; }
   else if (kind === 'romance') { m.travel.romanceGiftDays = Math.max(m.travel.romanceGiftDays, 100); m.travel.kinshipGiftDays = Math.max(m.travel.kinshipGiftDays, f.kinship.to); m.bond.kinship = true; m.bond.romance = true; m.bond.romanceDay = S.time.day; m.affection = 100; }
   else return false;
+  awardRelationshipXp(m, before);
   logEvent(`${kind === 'romance' ? 'Romance' : 'Kinship'} with ${npcInfo(id).name} is at its fullest`); return true;
 }
 // Free the hostage (captors dealt with) and choose: { role: 'servant'|'steward'|'return', bond: 'kinship'|'romance'|null }
