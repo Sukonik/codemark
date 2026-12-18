@@ -54,6 +54,8 @@ Rumors of Platinum (talk to Kingdom 8 locals two or three times) -> Across the S
 ## 5. Implementation notes
 Royal Anime busts, Royal Papercraft sprites (about 80 px), individual vocabularies, 16 furnished estates with working businesses, all independently recruitable under existing follower rules, Kinship and optional Romance, daily profits, staff and partnerships, more workable land, hunting, fishing, gathering and photography, original musical themes per genre, Platinum Society and Platinum Sovereign crests.
 
+See also: [The Heraldic Accord](kingdom-9-heraldic-accord.md), the dynastic alliance, crest and Nine Kingdoms Covenant extension (v0.40.10 to v0.40.14).
+
 ## 6. Proposed releases
 v0.40.0 Finding the Platinum Society, v0.40.1 Kingdom 9: Island of Platinum, v0.40.2 Jade Highlands and Island Wildlife, v0.40.3 Eight Gentlemen, v0.40.4 Eight Ladies, v0.40.5 Platinum Manors, v0.40.6 Platinum Interiors and Living Estates, v0.40.7 Platinum Pets, v0.40.8 The Caribbean Trio, v0.40.9 Platinum Business Partnerships, v0.40.10 Platinum Bonds and Signature Rewards, v0.40.11 Platinum Nights, v0.40.12 Platinum Sovereign. Kingdom 9 becomes the ultimate luxury lifestyle destination.
 
