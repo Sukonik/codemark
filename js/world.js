@@ -1656,10 +1656,12 @@ export class WorldScene extends Phaser.Scene {
     }
     if (G.transporterCheck()) { toast('You received the USB-C Traveler Thumb Drive', 'gold big'); setTimeout(() => lumen('Look at that: a USB-C thumb drive, of all things, and it hums. It carries the Transporter: it takes you to any inn or bed you know, in any kingdom you have reached. Tap the plane button, or find it on your World Map.', 8000, true), 1800); refreshHud(); }   // v0.39.3
     for (const r of G.D.worldmap?.rumors || []) {   // v0.39.2.1: passing a rumored place sets a flag, Lumen speaks, and the compass can lead you to the quest that starts there
-      if (S.flags[r.flag] || (r.needsFlag && !S.flags[r.needsFlag]) || (r.skipIfFlag && S.flags[r.skipIfFlag]) || Math.hypot(tx - r.x, ty - r.y) > r.r) continue;
-      S.flags[r.flag] = true; G.logEvent('Heard a rumor: ' + r.title);
-      r.lines.forEach((l, i) => setTimeout(() => lumen(l, 6000, true), i * 3200));
-      setTimeout(() => offerLocate((S.quests[r.quest] ? 'quest:' : 'available:') + r.quest, r.title), r.lines.length * 3200 + 400);
+      if (S.flags[r.flag] || (r.needsFlag && !S.flags[r.needsFlag]) || (r.skipIfFlag && S.flags[r.skipIfFlag]) || (r.needsQuest && !S.quests[r.needsQuest]) || Math.hypot(tx - r.x, ty - r.y) > r.r) continue;
+      S.flags[r.flag] = true; if (r.title) G.logEvent('Heard a rumor: ' + r.title);
+      if (r.start && !S.quests[r.start] && G.quest(r.start)) { G.acceptQuest(G.quest(r.start)); toast('New quest: ' + G.quest(r.start).title, 'gold big'); refreshQuest(); }   // v0.39.8: some places start a quest by themselves (The Eighth Signal)
+      G.questWaitCheck(); const ls = r.lines || [];
+      ls.forEach((l, i) => setTimeout(() => lumen(l, 6000, true), i * 3200));
+      if (r.quest && ls.length) setTimeout(() => offerLocate((S.quests[r.quest] ? 'quest:' : 'available:') + r.quest, r.title), ls.length * 3200 + 400);
     }
     if (this.sailing) {   // v0.28.4: the sea chip and the first-visit toast
       const z = G.seaZoneAt(Math.floor(tx), Math.floor(ty));

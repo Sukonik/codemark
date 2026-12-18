@@ -11739,7 +11739,27 @@
    "likes": [
     "bread"
    ],
-   "tags": "original fantasy RPG Oriomark character"
+   "tags": "original fantasy RPG Oriomark character",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "wbSignal"
+     ],
+     "atQuest": [
+      "whispers_western_wall",
+      2
+     ],
+     "set": [
+      "wbSignal"
+     ],
+     "lines": [
+      "Felix Orrow wipes his hands on his apron. 'Red timber goes where the road goes, and the road goes west to a wall. I have hauled to it. There is a draught in the rock that tastes of salt.'",
+      "'Ask the beacon. It knows more than I do, and it does not talk back.'"
+     ],
+     "toast": "An Unanswered Signal"
+    }
+   ]
   },
   {
    "id": "sorrel_vane",
@@ -11781,7 +11801,46 @@
    "likes": [
     "bread"
    ],
-   "tags": "original fantasy RPG Oriomark character"
+   "tags": "original fantasy RPG Oriomark character",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "wbSignal"
+     ],
+     "atQuest": [
+      "whispers_western_wall",
+      2
+     ],
+     "set": [
+      "wbSignal"
+     ],
+     "lines": [
+      "Shchit Vanya stands very straight. 'I check the wall at night. There is a place in the rock where the lamps lean toward it, as if the light wants out.'",
+      "'A tunnel. Sealed from this side. I think a signal is trying to open it from the other.'"
+     ],
+     "toast": "An Unanswered Signal"
+    },
+    {
+     "if": [],
+     "unless": [
+      "wbPassage"
+     ],
+     "atQuest": [
+      "whispers_western_wall",
+      4
+     ],
+     "set": [
+      "k8Open",
+      "wbPassage"
+     ],
+     "toast": "The Western Passage is open",
+     "lines": [
+      "Shchit Vanya turns toward the wall. 'The beacon at Wattle answered. The lamps are leaning the right way now.'",
+      "'I can open the Eighth Signal Gate. The tunnel runs west to the water. Take the stair at the end, and mind the first step. It is a long one.'"
+     ]
+    }
+   ]
   },
   {
    "id": "shchit_lyova",
@@ -11907,7 +11966,53 @@
    "likes": [
     "bread"
    ],
-   "tags": "original fantasy RPG Oriomark character"
+   "tags": "original fantasy RPG Oriomark character",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "wbSignal"
+     ],
+     "atQuest": [
+      "whispers_western_wall",
+      2
+     ],
+     "set": [
+      "wbSignal"
+     ],
+     "lines": [
+      "Mayak Zhenya's mast hums, lower and slower than usual. 'You are asking about the west. I have been listening to it for a long time.'",
+      "'A signal. Old. It does not come from here. It comes through the rock from a station nobody has answered in a hundred years. I can hear it. I just do not have the parts to answer.'"
+     ],
+     "toast": "An Unanswered Signal"
+    },
+    {
+     "if": [],
+     "unless": [
+      "wbPass"
+     ],
+     "atQuest": [
+      "whispers_western_wall",
+      3
+     ],
+     "has": {
+      "ore": 4,
+      "logs": 4
+     },
+     "take": {
+      "ore": 4,
+      "logs": 4
+     },
+     "set": [
+      "wbPass"
+     ],
+     "toast": "The Eighth Signal Pass",
+     "lines": [
+      "Four ore, four logs. Mayak Zhenya turns them over with a careful hand. 'That is enough to rebuild the lower coil. Stand back.'",
+      "The mast flares white and then settles into a clear, steady note. 'There. It is answering. The Watch House at Ironbark Rest keeps the way to the wall. Tell Shchit Vanya the pass is ready.'"
+     ]
+    }
+   ]
   },
   {
    "id": "mayak_sasha",
@@ -15257,6 +15362,92 @@
    "tags": "original fantasy RPG Kingdom 8 character",
    "doing": [
     "Checking the comb. Capped honey is ready, uncapped honey is patience."
+   ]
+  },
+  {
+   "id": "tobias_merrin",
+   "name": "Tobias Merrin",
+   "x": 759,
+   "y": -5,
+   "cloak": "#7a5a3a",
+   "skin": "#c89068",
+   "role": "Keeper of the Hollow Inn",
+   "where": "Kingdom 7",
+   "lines": [
+    "Tobias Merrin. Mind the door, it was built for people who sit. The Hollow Inn has the warmest hill in the whole west.",
+    "Folk who come in off the Unlit Road ask about the sea. Nobody here has seen it. But the old maps all agree there is one, past the Western Wall."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Hollow Inn. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 7 character",
+   "quest": "whispers_western_wall"
+  },
+  {
+   "id": "josephine_tarrant",
+   "name": "Josephine Tarrant",
+   "x": 715,
+   "y": -5,
+   "cloak": "#6a4a2a",
+   "skin": "#a87848",
+   "role": "Keeper of the Ironbark Lodge",
+   "where": "Kingdom 7",
+   "lines": [
+    "Josephine Tarrant. The lodge is bark and good intentions, and so far both are holding. Have a bed, have a stew, have an opinion.",
+    "The haulers talk about the west wall. They say the wind comes through the rock at night with salt on it. I never believed them. I do now."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Keeper of the Ironbark Lodge. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 7 character",
+   "quest": "whispers_western_wall"
+  },
+  {
+   "id": "thessaly_brook",
+   "name": "Thessaly Brook",
+   "x": 762,
+   "y": -5,
+   "cloak": "#3a5a4a",
+   "skin": "#e8c8a8",
+   "role": "Librarian of the Seed Library",
+   "where": "Kingdom 7",
+   "lines": [
+    "Thessaly Brook, librarian. I collect seeds, and the stories that come wrapped around them. Borrow one. Return one. That is the whole religion.",
+    "Half the red-dust flowers around here began in this library. The other half began in a survey nobody reads."
+   ],
+   "proposed": true,
+   "still": true,
+   "bio": "Librarian of the Seed Library. PROPOSED character, DRAFT lines.",
+   "likes": [
+    "green_tea"
+   ],
+   "tags": "original fantasy RPG Kingdom 7 character",
+   "stages": [
+    {
+     "if": [],
+     "unless": [
+      "wbSurvey"
+     ],
+     "atQuest": [
+      "whispers_western_wall",
+      1
+     ],
+     "set": [
+      "wbSurvey"
+     ],
+     "lines": [
+      "Thessaly pulls a long, flat envelope from the bottom shelf. 'The Forgotten Survey. Nobody has opened it in a century.'",
+      "'It is a coastline. A real one, west of here, behind the rock. The surveyors drew a signal station on it and wrote one word: unanswered.'",
+      "'If you want to know who is still sending, ask the beacon house at Wattle Hollow, or the watch at Ironbark Rest. They hear things.'"
+     ],
+     "toast": "The Forgotten Survey"
+    }
    ]
   }
  ]

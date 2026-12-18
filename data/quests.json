@@ -3858,6 +3858,296 @@
      ]
     }
    ]
+  },
+  {
+   "id": "whispers_western_wall",
+   "title": "Whispers Beyond the Western Wall",
+   "giver": "tobias_merrin",
+   "kind": "chain",
+   "mapPin": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "k7RoadOpen"
+    },
+    {
+     "type": "notFlag",
+     "id": "k8Open"
+    }
+   ],
+   "requiresAll": true,
+   "hint": "Tobias Merrin at the Hollow Inn or Josephine Tarrant at the Ironbark Lodge have heard talk of a sea behind the Western Wall. A second way through the Eighth Signal Gate, for anyone who never found the Unclaimed Fortune.",
+   "done": [
+    [
+     "Shchit Vanya",
+     "The gate is open. The sea is waiting at the end of the tunnel."
+    ]
+   ],
+   "reward": {
+    "gold": 350,
+    "flags": {
+     "wbDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "Hear the rumors of the western sea.",
+     "dialog": [
+      [
+       "Rumors",
+       "Folk at the inn and the lodge keep returning to the same story: a sea behind the Western Wall, a signal nobody answers, and a gate in the rock that has never opened."
+      ],
+      [
+       "Rumors",
+       "The old survey is in the Seed Library. Start there. The Hollow Inn and the Ironbark Lodge are happy to point you."
+      ]
+     ]
+    },
+    {
+     "text": "Visit Thessaly Brook at the Seed Library to learn about the old western coastline.",
+     "wait": {
+      "flag": "wbSurvey"
+     },
+     "mapTargets": [
+      {
+       "npc": "thessaly_brook"
+      }
+     ],
+     "again": [
+      [
+       "Thessaly Brook",
+       "The Forgotten Survey is on the bottom shelf. Ask, and I will find it."
+      ]
+     ]
+    },
+    {
+     "text": "Investigate the unanswered signal with Mayak Zhenya, Shchit Vanya or Felix Orrow.",
+     "wait": {
+      "flag": "wbSignal"
+     },
+     "mapTargets": [
+      {
+       "npc": "mayak_zhenya"
+      },
+      {
+       "npc": "shchit_vanya"
+      },
+      {
+       "npc": "felix_orrow"
+      }
+     ],
+     "again": [
+      [
+       "Rumors",
+       "The beacon house at Wattle Hollow, the Watch House at Ironbark Rest and the hauler Felix Orrow all hear the west wall at night. Any of them will talk."
+      ]
+     ]
+    },
+    {
+     "text": "Repair the beacon: bring Mayak Zhenya four ore and four logs.",
+     "wait": {
+      "flag": "wbPass"
+     },
+     "mapTargets": [
+      {
+       "npc": "mayak_zhenya"
+      }
+     ],
+     "again": [
+      [
+       "Mayak Zhenya",
+       "Four ore and four logs rebuild the lower coil. Then the mast can answer."
+      ]
+     ]
+    },
+    {
+     "text": "Tell Shchit Vanya the pass is ready, and the Eighth Signal Gate opens.",
+     "wait": {
+      "flag": "k8Open"
+     },
+     "mapTargets": [
+      {
+       "npc": "shchit_vanya"
+      },
+      {
+       "xy": [
+        708,
+        41
+       ],
+       "name": "The Eighth Signal Gate"
+      }
+     ],
+     "again": [
+      [
+       "Shchit Vanya",
+       "Say the word, and I will open the gate."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eighth_signal",
+   "title": "The Eighth Signal",
+   "giver": "tobias_merrin",
+   "kind": "chain",
+   "mapPin": true,
+   "auto": true,
+   "appearsWhen": [
+    {
+     "type": "flag",
+     "id": "eighthSignalHeard"
+    }
+   ],
+   "hint": "Follow the road to the sea: the Eighth Signal Gate, the landing, Nanhai Island and the Kingdom of Jade.",
+   "done": [
+    [
+     "Lumen",
+     "You crossed the whole Jade Sea. Nanhai, Sunmere and the Kingdom of Jade are all yours to wander."
+    ]
+   ],
+   "reward": {
+    "gold": 300,
+    "flags": {
+     "eighthSignalDone": true
+    }
+   },
+   "steps": [
+    {
+     "text": "A new road.",
+     "dialog": [
+      [
+       "Lumen",
+       "A road to the sea."
+      ]
+     ]
+    },
+    {
+     "text": "Find the Eighth Signal Gate in the west wall of Kingdom 7.",
+     "wait": {
+      "flag": "k8GateFound"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        708,
+        41
+       ],
+       "name": "The Eighth Signal Gate"
+      }
+     ],
+     "again": [
+      [
+       "Lumen",
+       "The gate is in the west rock wall, a short way from the end of the Unlit Road. Follow the gold marker."
+      ]
+     ]
+    },
+    {
+     "text": "Open the Eighth Signal Gate: claim the Unclaimed Fortune in Alex's Lair, or follow the Whispers Beyond the Western Wall.",
+     "wait": {
+      "flag": "k8Open"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        708,
+        41
+       ],
+       "name": "The Eighth Signal Gate"
+      },
+      {
+       "npc": "tobias_merrin"
+      },
+      {
+       "npc": "josephine_tarrant"
+      },
+      {
+       "xy": [
+        815,
+        -33
+       ],
+       "name": "Alex's Lair"
+      }
+     ],
+     "again": [
+      [
+       "Lumen",
+       "Two ways to open it: the hidden cache in Alex's Lair if you turned down the reward, or the whispers the Hollow Inn and the Ironbark Lodge have heard."
+      ]
+     ]
+    },
+    {
+     "text": "Reach Eighth Signal Landing, where a boat can launch into the Jade Sea.",
+     "wait": {
+      "flag": "k8LandingSeen"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        686,
+        41
+       ],
+       "name": "Eighth Signal Landing"
+      }
+     ],
+     "again": [
+      [
+       "Lumen",
+       "Through the tunnel and down the stair. The landing is where you can launch a boat."
+      ]
+     ]
+    },
+    {
+     "text": "Cross the Jade Sea to Nanhai Island.",
+     "wait": {
+      "flag": "disc_nanhai"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        510,
+        256
+       ],
+       "name": "Nanhai Harbor"
+      }
+     ],
+     "again": [
+      [
+       "Lumen",
+       "Sail south and west across the Jade Sea. Nanhai Island has the harbor town."
+      ]
+     ]
+    },
+    {
+     "text": "Discover the Kingdom of Jade on the mainland. (Sunmere Isle, the big tropical island, is worth a visit on the way.)",
+     "wait": {
+      "flag": "disc_kjade"
+     },
+     "mapTargets": [
+      {
+       "xy": [
+        484,
+        298
+       ],
+       "name": "Jade Landing"
+      },
+      {
+       "xy": [
+        459,
+        223
+       ],
+       "name": "Sunmere Harbor (optional)"
+      }
+     ],
+     "again": [
+      [
+       "Lumen",
+       "The Kingdom of Jade is the mainland to the south of Nanhai. The landing is at the north end of its central road."
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

@@ -46,7 +46,8 @@
   "pin": "M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
   "goblin": "M12 5c-4 0-7 3-7 7s3 7 7 7 7-3 7-7-3-7-7-7zM5 9 1.5 6M19 9l3.5-3M9 11h.01M15 11h.01M9 15c1.5 1 4.5 1 6 0",
   "pearl": "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM8.5 10a3.5 3.5 0 0 1 3-2.5",
-  "question": "M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 17.5v.1"
+  "question": "M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 17.5v.1",
+  "star": "M12 2.5l2.9 6.2 6.8.8-5 4.6 1.4 6.7-6.1-3.4-6.1 3.4 1.4-6.7-5-4.6 6.8-.8z"
  },
  "markers": [
   {
@@ -738,6 +739,50 @@
     "Rumor says there is a whole city beneath the sea out here, with lamps and streets. The divers on the Tirtana shore would know the way down.",
     "I put it on your map. Pak Dimas by the shore can set you up with a diver's set."
    ]
+  },
+  {
+   "id": "eighth_signal_wattle",
+   "x": 759,
+   "y": -6,
+   "flag": "eighthSignalHeard",
+   "needsFlag": "k7RoadOpen",
+   "start": "eighth_signal",
+   "quest": "eighth_signal",
+   "title": "The Eighth Signal",
+   "r": 22,
+   "lines": [
+    "Hold on. There is a signal in the rock, and the folk here all talk about a sea behind the Western Wall.",
+    "I do not think it is a coincidence. I marked the gate on your compass, and the quest list: follow the gold marker."
+   ]
+  },
+  {
+   "id": "eighth_signal_ironbark",
+   "x": 718,
+   "y": -6,
+   "flag": "eighthSignalHeard",
+   "needsFlag": "k7RoadOpen",
+   "start": "eighth_signal",
+   "quest": "eighth_signal",
+   "title": "The Eighth Signal",
+   "r": 22,
+   "lines": [
+    "Hold on. There is a signal in the rock, and the folk here all talk about a sea behind the Western Wall.",
+    "I do not think it is a coincidence. I marked the gate on your compass, and the quest list: follow the gold marker."
+   ]
+  },
+  {
+   "id": "eighth_gate_sight",
+   "x": 708,
+   "y": 41,
+   "r": 12,
+   "flag": "k8GateFound"
+  },
+  {
+   "id": "eighth_landing_sight",
+   "x": 687,
+   "y": 41,
+   "r": 6,
+   "flag": "k8LandingSeen"
   }
  ]
 }

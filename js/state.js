@@ -287,6 +287,8 @@ export const hasJumpDrive = () => !!S?.flags.jumpDrive;
 // v0.21.4: chain quests (kind "chain") have several steps. A step with a `wait.flag` moves on by itself when that flag is set (for example when a base is cleared).
 export function questWaitCheck() {
   let moved = false;
+  for (const id of ['nanhai', 'sunmere', 'kjade']) if (S.discovered?.includes(id)) S.flags['disc_' + id] = true;
+  if (S.flags.k8Open) S.flags.k8GateFound = true; if (S.flags.disc_nanhai || S.discovered?.some(p => p.startsWith('jh_'))) S.flags.k8LandingSeen = true;   // v0.39.8: places you have already found count for The Eighth Signal, even from old saves
   for (const q of D.quests?.quests || []) {
     const st = S.quests?.[q.id]; if (!st || st.done || q.kind !== 'chain') continue;
     while (q.steps[st.step]?.wait && S.flags[q.steps[st.step].wait.flag]) { st.step++; moved = true; }
@@ -824,6 +826,7 @@ export function discover(id) {
   const pl = D.world.places?.find(p => p.id === id);
   if (!pl || S.discovered.includes(id)) return false;
   S.discovered.push(id); logEvent(`Discovered ${pl.name}`); emit('discover', pl);
+  if (['nanhai', 'sunmere', 'kjade'].includes(id)) questWaitCheck();
   const ch = D.sea?.charting;   // v0.22.4: discover every far island and the charting flag is set (data/sea.json)
   if (ch && ch.islands.includes(id) && ch.islands.every(i => S.discovered.includes(i))) { S.flags[ch.flag] = true; logEvent('The far sea is charted'); questWaitCheck(); }
   return true;
@@ -2249,6 +2252,7 @@ export function met(c) {
     case 'met': return !!S.markbook.met[c.npc];
     case 'standing': return (S.kingdom?.standing || 0) >= c.min;
     case 'flag': return !!S.flags[c.id];
+    case 'notFlag': return !S.flags[c.id];   // v0.39.8: a quest that is only offered while a flag is still unset
     case 'duels': return (c.ids || []).filter(i => S.flags['duel_' + i]).length >= (c.count || (c.ids || []).length);   // v0.36.7: Tea Party duels won
     case 'discovered': return (S.discovered || []).includes(c.id);   // v0.21.4: a place you have found
   }

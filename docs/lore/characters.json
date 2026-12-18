@@ -10911,6 +10911,53 @@
         "design_status": "draft",
         "proposed": true
       }
+    ],
+    "Kingdom 7 keepers (proposed)": [
+      {
+        "name": "Tobias Merrin",
+        "where": "Kingdom 7",
+        "who": "Keeper of the Hollow Inn, age 54.",
+        "unique": "Keeper of a Kingdom 7 building who knows the story of the western sea.",
+        "design": {
+          "appearance": "Short hair, apron, ladle.",
+          "signature": "ladle",
+          "hook": "The Whispers Beyond the Western Wall."
+        },
+        "setting": "Kingdom 7",
+        "kingdom": "Kingdom 7",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Josephine Tarrant",
+        "where": "Kingdom 7",
+        "who": "Keeper of the Ironbark Lodge, age 49.",
+        "unique": "Keeper of a Kingdom 7 building who knows the story of the western sea.",
+        "design": {
+          "appearance": "Braid hair, apron, basket.",
+          "signature": "basket",
+          "hook": "The Whispers Beyond the Western Wall."
+        },
+        "setting": "Kingdom 7",
+        "kingdom": "Kingdom 7",
+        "design_status": "draft",
+        "proposed": true
+      },
+      {
+        "name": "Thessaly Brook",
+        "where": "Kingdom 7",
+        "who": "Librarian of the Seed Library, age 61.",
+        "unique": "Keeper of a Kingdom 7 building who knows the story of the western sea.",
+        "design": {
+          "appearance": "Bun hair, robe, herb.",
+          "signature": "herb",
+          "hook": "The Whispers Beyond the Western Wall."
+        },
+        "setting": "Kingdom 7",
+        "kingdom": "Kingdom 7",
+        "design_status": "draft",
+        "proposed": true
+      }
     ]
   },
   "combat_guilds": [
