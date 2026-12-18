@@ -24,8 +24,18 @@ G.setState(G.newState('T', 'H', crest)); assert.equal(G.followerCap(),6);
 for (const g of ['redaxe','stonebound','wayfinders','twinfangs']) G.S.guilds[g] = {joined:1};
 for (const id of ['tova','orrin','ines','kaia','alex_oriomark','jon_saphir']) { G.meet(id); assert.ok(G.joinParty(id), id); }
 assert.equal(G.partyIds().length,6);
-G.preferAddon('the-entourage',false); assert.equal(G.followerCap(),4); assert.equal(G.partyIds().length,6);
-G.preferAddon('the-entourage',true); assert.equal(G.followerCap(),6);
+assert.match(G.addonChangeWhy('the-entourage',false), /Send 2 followers/);
+assert.equal(G.preferAddon('the-entourage',false),false); assert.equal(G.followerCap(),6); assert.equal(G.partyIds().length,6);
+assert.equal(G.S.addons.preferences['the-entourage'],true);
+// Preserve companions from saves made before the strict toggle guard.
+const oversized = structuredClone(G.S); oversized.addons.preferences['the-entourage'] = false;
+G.setState(oversized); assert.equal(G.S.addons.preferences['the-entourage'],true); assert.equal(G.partyIds().length,6);
+for (const id of ['alex_oriomark','jon_saphir']) assert.ok(G.sendToProperty(id,'home'));
+assert.equal(G.addonChangeWhy('the-entourage',false),'');
+assert.ok(G.preferAddon('the-entourage',false)); assert.equal(G.followerCap(),4); assert.equal(G.partyIds().length,4);
+assert.match(G.recruitWhy('jon_saphir'),/full/); assert.equal(G.joinParty('jon_saphir'),false);
+assert.ok(G.preferAddon('the-entourage',true)); assert.equal(G.followerCap(),6);
+for (const id of ['alex_oriomark','jon_saphir']) assert.ok(G.joinParty(id));
 G.advance(1440); assert.equal(G.S.skills.kinship,60); assert.equal(G.S.skills.romance,30);
 const saved = G.toPacket(); G.setState(G.fromPacket(saved)); assert.equal(G.S.skills.kinship,60);
 const legacy = structuredClone(G.S); legacy.rev--; legacy.skills.kinship = 0; legacy.skills.romance = 0;

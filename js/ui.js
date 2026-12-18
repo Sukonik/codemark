@@ -1368,7 +1368,7 @@ function renderGuilds() {
 function renderAddons() {
   const cards = (G.D.addons?.addons || []).map(a => {
     const st = G.getAddonStatus(a.id);
-    return `<div class="addon-card"><div><h3>${String(a.number).padStart(2,'0')} · ${esc(a.name)}</h3><p>${esc(a.description)}</p><small>${esc(st.reason)}${st.requested && !a.implemented ? ' · Preference selected' : ''}</small></div><label class="addon-toggle"><input type="checkbox" data-addon="${esc(a.id)}" ${st.requested ? 'checked' : ''}><span>${a.implemented ? (st.requested ? 'On' : 'Off') : 'Enable when available'}</span></label></div>`;
+    return `<div class="addon-card"><div><h3>${String(a.number).padStart(2,'0')} · ${esc(a.name)}</h3><p>${esc(a.description)}</p>${Array.isArray(a.instructions) && a.instructions.length ? `<ul style="margin:8px 0 12px;padding-left:1.3em;list-style:disc;line-height:1.5">${a.instructions.map(t => `<li style="margin:.35em 0">${esc(t)}</li>`).join('')}</ul>` : ''}<small>${esc(st.reason)}${st.requested && !a.implemented ? ' · Preference selected' : ''}</small></div><label class="addon-toggle"><input type="checkbox" data-addon="${esc(a.id)}" ${st.requested ? 'checked' : ''}><span>${a.implemented ? (st.requested ? 'On' : 'Off') : 'Enable when available'}</span></label></div>`;
   }).join('');
   return `<h3 class="section">Optional world expansions</h3><p>Choose your AddOns for this save. Implemented expansions take effect when enabled; packs in development only record preferences.</p>${cards || '<p>No AddOns registered.</p>'}<h3 class="section">Audio preferences</h3><p>Independent of AddOns. Playback will use these preferences when implemented.</p><div class="addon-card"><label class="addon-toggle"><input type="checkbox" data-audio="soundtrack" ${G.S.audio.soundtrack ? 'checked' : ''}><span>Game soundtrack</span></label><label class="addon-toggle"><input type="checkbox" data-audio="performances" ${G.S.audio.performances ? 'checked' : ''}><span>Musical performances</span></label></div><p class="addon-feedback" role="status" aria-live="polite"></p>`;
 }
@@ -1377,6 +1377,8 @@ function bindAddons(body) {
     const el = e.target;
     if (!el.matches('input[data-addon],input[data-audio]')) return;
     if(el.dataset.addon==='enemy-intelligence' && UI.handlers.combatLocked?.()){renderSheet();toast('Finish combat before changing enemy intelligence.');return;}
+    const blocked = el.dataset.addon && G.addonChangeWhy(el.dataset.addon, el.checked);
+    if (blocked) { renderSheet(); toast(blocked); const msg = document.querySelector('.addon-feedback'); if (msg) msg.textContent = blocked; return; }
     const ok = el.dataset.addon ? G.preferAddon(el.dataset.addon, el.checked) : G.preferAudio(el.dataset.audio, el.checked);
     renderSheet();
     const msg = document.querySelector('.addon-feedback');

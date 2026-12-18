@@ -240,6 +240,12 @@ const MIGRATIONS = [
 export function migrate(s) {
   fill(s, defaults());
   s.addons = normalizeAddons(s.addons, D.addons || { addons: [] });
+  // Earlier Entourage builds allowed switching it off with an oversized party.
+  // Restore the expansion in those saves instead of dismissing companions.
+  if (D.addons?.addons?.some(a => a.id === ENTOURAGE_ID) &&
+      s.followers.party.length > 4 && s.addons.preferences[ENTOURAGE_ID] === false) {
+    s.addons.preferences[ENTOURAGE_ID] = true;
+  }
   s.prefs.difficulty = normalizeDifficulty(s.prefs.difficulty);
   s.audio = normalizeAudio(s.audio);
   if (!Array.isArray(s.crest.marks)) s.crest.marks = [];
@@ -825,7 +831,15 @@ export function discover(id) {
 
 // ---------- optional content preferences ----------
 export function getAddonStatus(id) { return addonStatus(D.addons || { addons: [] }, S?.addons, id); }
+export function addonChangeWhy(id, value) {
+  if (id === ENTOURAGE_ID && value === false && S?.followers?.party?.length > 4) {
+    const excess = S.followers.party.length - 4;
+    return `Send ${excess} ${excess === 1 ? 'follower' : 'followers'} to a property before turning off The Entourage. Classic parties allow four.`;
+  }
+  return '';
+}
 export function preferAddon(id, value) {
+  if (addonChangeWhy(id, value)) return false;
   if (!S || !setAddonPreference(D.addons || { addons: [] }, S.addons, id, value)) return false;
   emit('addon-settings', { id, value });
   return autosave();
