@@ -71,6 +71,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.39.7.4.1 Estate life: crops, hives and cattle** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.39.7.4.1/) · [guide](#estate-life-crops-hives-and-cattle-v039741)) 2026-12-18. v0.39.7.4.1: Estate life.
+
 **v0.39.7.2 Urulok - Boss Balance Update - Real Battles** ([guide](docs/plans/v0.39.7.2-real-battles.md)). V3 Strategic, 3200 HP, fire absorption and arena stability.
 
 **v0.39.7.1 Coconuts Patch Dupe Items, Treasure and Quest Items** ([guide](docs/plans/v0.39.7.1-quest-inventory-sync.md)) 2026-12-17. Both coconut IDs satisfy quest requirements.
@@ -590,7 +592,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.39.7.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.39.7.4.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.39.7.4.1** Estate life: crops, hives and cattle | 2026-12-18 | Estate life: crops, hives and cattle in the fields, and chore talk on request | [Play](https://sukonik.github.io/codemark/versions/v0.39.7.4.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.7.4.1/m/) | [source](https://github.com/Sukonik/codemark/commit/a3fc7e1) |
 | **v0.39.7.2** Urulok - Boss Balance Update - Real Battles | 2026-12-17 | Strategic dragon combat and fire absorption | [Play](https://sukonik.github.io/codemark/versions/v0.39.7.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.7.2/m/) | [source](https://github.com/Sukonik/codemark/commit/deed1a373b30cae5049553fbdac3b52d457d10ab) |
 | **v0.39.7.1** Coconuts Patch Dupe Items, Treasure and Quest Items | 2026-12-17 | Coconut quest compatibility | [Play](https://sukonik.github.io/codemark/versions/v0.39.7.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.7.1/m/) | [source](https://github.com/Sukonik/codemark/commit/ab87e28e8cab9abf95d025613f332bfe7a3aae0a) |
 | **v0.39.7** Inventory Patch 60+ Items, Treasure and Quest Items | 2026-12-17 | Inventory visibility, quest tags and Lit Lamp hand-in | [Play](https://sukonik.github.io/codemark/versions/v0.39.7/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.7/m/) | [source](https://github.com/Sukonik/codemark/commit/cb229d0f622b17c921d92ba45007c27b57f02ba0) |
@@ -2715,7 +2718,7 @@ Once Georgy gives you the JumpDrive, two buttons appear in the top bar next to S
 
 ## Planned release sequence
 
-The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.39.6). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
+The [playable versions page](https://sukonik.github.io/codemark/versions/) records shipped archives only (v0.1 to v0.39.7.4.1). The table below is the development roadmap. v0.3 shipped as *Two Towns Update & Georgy* with Saltby included; the MarkBook and secondary heraldry groundwork from its original scope move to later versions. One draft PR per version, with smaller commits inside it; build and review in order, then rebase/update later branches before implementation. Do not freeze or publish a version until its acceptance gates pass.
 
 | Version | Working title | Proposed scope | Draft PR |
 |---|---|---|---|

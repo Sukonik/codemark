@@ -861,6 +861,252 @@
      "chance": 0.45
     }
    ]
+  },
+  {
+   "id": "mandarin_tree",
+   "name": "Mandarin tree",
+   "zone": "warm",
+   "shape": "round",
+   "trunk": "#6a4a2a",
+   "leaf": "#3f8a3a",
+   "leaf2": "#5aa84a",
+   "fruit": "#f08a20",
+   "item": "logs",
+   "label": "Pick",
+   "xp": 13,
+   "respawn": 60,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "mandarin",
+     "chance": 0.6
+    }
+   ],
+   "estateCrop": true
+  },
+  {
+   "id": "pear_tree",
+   "name": "Asian pear tree",
+   "zone": "warm",
+   "shape": "round",
+   "trunk": "#6a4a2a",
+   "leaf": "#6a9a4a",
+   "leaf2": "#8aba5a",
+   "fruit": "#d8d070",
+   "item": "logs",
+   "label": "Pick",
+   "xp": 13,
+   "respawn": 60,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "asian_pear",
+     "chance": 0.6
+    }
+   ],
+   "estateCrop": true
+  },
+  {
+   "id": "kiwi_arbor",
+   "name": "Kiwi arbor",
+   "zone": "warm",
+   "shape": "trellis",
+   "trunk": "#7a5a3a",
+   "leaf": "#4a7a3a",
+   "leaf2": "#6a9a4a",
+   "fruit": "#8a6a3a",
+   "item": "plant_fiber",
+   "label": "Pick",
+   "xp": 13,
+   "respawn": 60,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "kiwi",
+     "chance": 0.55
+    }
+   ],
+   "estateCrop": true
+  },
+  {
+   "id": "tea_bush",
+   "name": "Tea bush",
+   "zone": "warm",
+   "shape": "shrub",
+   "trunk": "#5a4a2a",
+   "leaf": "#2f7a3a",
+   "leaf2": "#5aa84a",
+   "fruit": null,
+   "item": "plant_fiber",
+   "label": "Pick",
+   "xp": 13,
+   "respawn": 60,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "green_tea",
+     "chance": 0.4
+    }
+   ],
+   "estateCrop": true
+  },
+  {
+   "id": "pineapple_plant",
+   "name": "Pineapple plant",
+   "zone": "warm",
+   "shape": "pineapple",
+   "trunk": "#5a4a2a",
+   "leaf": "#3a8a3a",
+   "leaf2": "#6ab84a",
+   "fruit": "#f0c030",
+   "item": "plant_fiber",
+   "label": "Pick",
+   "xp": 13,
+   "respawn": 60,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "pineapple",
+     "chance": 0.55
+    }
+   ],
+   "estateCrop": true
+  },
+  {
+   "id": "hibiscus_bush",
+   "name": "Hibiscus bush",
+   "zone": "warm",
+   "shape": "shrub",
+   "trunk": "#5a4a2a",
+   "leaf": "#3a8a3a",
+   "leaf2": "#5aa84a",
+   "fruit": "#d82a4a",
+   "item": "plant_fiber",
+   "label": "Pick",
+   "xp": 13,
+   "respawn": 60,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "hibiscus",
+     "chance": 0.6
+    }
+   ],
+   "estateCrop": true
+  },
+  {
+   "id": "passion_vine",
+   "name": "Passion fruit vine",
+   "zone": "warm",
+   "shape": "trellis",
+   "trunk": "#7a5a3a",
+   "leaf": "#3a7a3a",
+   "leaf2": "#5a9a4a",
+   "fruit": "#7a3a8a",
+   "item": "plant_fiber",
+   "label": "Pick",
+   "xp": 13,
+   "respawn": 60,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "passion_fruit",
+     "chance": 0.55
+    }
+   ],
+   "estateCrop": true
+  },
+  {
+   "id": "cabbage_patch",
+   "name": "Cabbage patch",
+   "zone": "warm",
+   "shape": "cabbage",
+   "trunk": "#5a4a2a",
+   "leaf": "#4a9a3a",
+   "leaf2": "#7aca5a",
+   "fruit": null,
+   "item": "plant_fiber",
+   "label": "Pick",
+   "xp": 13,
+   "respawn": 60,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "cabbage",
+     "chance": 0.6
+    }
+   ],
+   "estateCrop": true
+  },
+  {
+   "id": "bean_poles",
+   "name": "Bean poles",
+   "zone": "warm",
+   "shape": "trellis",
+   "trunk": "#8a6a3a",
+   "leaf": "#4a8a3a",
+   "leaf2": "#6aaa4a",
+   "fruit": "#5a9a3a",
+   "item": "plant_fiber",
+   "label": "Pick",
+   "xp": 13,
+   "respawn": 60,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "long_beans",
+     "chance": 0.55
+    }
+   ],
+   "estateCrop": true
+  },
+  {
+   "id": "soy_patch",
+   "name": "Soybean patch",
+   "zone": "warm",
+   "shape": "shrub",
+   "trunk": "#5a4a2a",
+   "leaf": "#6a8a3a",
+   "leaf2": "#8aaa4a",
+   "fruit": "#c8b060",
+   "item": "plant_fiber",
+   "label": "Pick",
+   "xp": 13,
+   "respawn": 60,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "soybeans",
+     "chance": 0.55
+    }
+   ],
+   "estateCrop": true
+  },
+  {
+   "id": "bee_hive",
+   "name": "Beehive",
+   "zone": "warm",
+   "shape": "hive",
+   "trunk": "#8a6a3a",
+   "leaf": "#e8c860",
+   "leaf2": "#f4e4b0",
+   "fruit": null,
+   "item": "plant_fiber",
+   "label": "Gather",
+   "xp": 13,
+   "respawn": 60,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "honey",
+     "chance": 0.6
+    },
+    {
+     "item": "beeswax",
+     "chance": 0.3
+    }
+   ],
+   "estateCrop": true
   }
  ],
  "items": [

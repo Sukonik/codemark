@@ -19,10 +19,10 @@ for (const s of sites.filter(s => s.kind === 'manor')) {
   const v = VN.find(v => v.id === s.id); assert.ok(v && v.deed.cost === s.price && v.deed.shop === 'mn_' + s.id && v.fieldHands === s.hands && v.fieldHands >= 2 && v.fieldHands <= 5 && v.choices.length >= 2);
   assert.ok(v.estDaily > 40 && s.price / v.estDaily < 90, s.id + ' pays back in a sane time');
   const shop = BZ.shops['mn_' + s.id]; assert.ok(shop.rooms.some(r => r.kind === 'night' && r.manaFull && r.freeWith === s.id) && shop.rooms.some(r => r.kind === 'rest'));
-  const owner = NJ.npcs.find(n => n.manor === s.id); assert.ok(owner && owner.proposed && owner.act && owner.retired.length === 3 && owner.sold.length === 3, 'owner');
+  const owner = NJ.npcs.find(n => n.manor === s.id); assert.ok(owner && owner.proposed && owner.doing?.length && !owner.act && owner.retired.length === 3 && owner.sold.length === 3, 'owner');
   assert.ok(seen.has(owner.x + ',' + owner.y), s.id + ' owner stands outside on reachable ground');
   const hands = NJ.npcs.filter(n => n.hand === s.id); assert.equal(hands.length, s.hands, 'one NPC per field hand');
-  for (const n of [owner, ...hands]) { assert.ok(n.proposed && n.act && !/—/.test(JSON.stringify(n)), n.id); assert.ok(seen.has(n.x + ',' + n.y), n.id + ' reachable'); }
+  for (const n of [owner, ...hands]) { assert.ok(n.proposed && n.doing?.length && !n.act && !/—/.test(JSON.stringify(n)), n.id); assert.ok(seen.has(n.x + ',' + n.y), n.id + ' reachable'); }
 }
 }
 assert.ok(rd('data/items.json').items.some(i => i.id === 'passion_fruit') && rd('data/items.json').items.some(i => i.id === 'hibiscus'));
