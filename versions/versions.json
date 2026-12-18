@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.39.8.1",
+   "name": "Living Wilds",
+   "date": "2026-12-18",
+   "commit": "8d9acbb",
+   "summary": "Sunmere Isle and the Jade mainland now have real hunting country: deer, rabbits, foxes, mink, skunks, gazelles and cockatoos in wild habitats away from towns, estates and fields.",
+   "highlights": [
+    "Sunmere Isle: 10 habitats, 50 animals",
+    "Jade mainland: 25 habitats, 125 animals",
+    "Wilderness only, never in towns, estates or fields",
+    "Animals appear as you walk near"
+   ],
+   "screenshots": [
+    "jade-wildlife.jpg",
+    "phone-jade-wildlife.jpg"
+   ]
+  },
+  {
    "version": "v0.39.8",
    "name": "The Eighth Signal: Roads to Jade",
    "date": "2026-12-18",
