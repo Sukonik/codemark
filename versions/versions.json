@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.39.8.2",
+   "name": "Living Estates II and open wilds",
+   "date": "2026-12-18",
+   "commit": "e8200db",
+   "summary": "Four times the wildlife on Sunmere and Jade, in open country with room to roam. Estates gain baskets, sorting tables, troughs, fences and a lime grove, and upgrades now show up in the fields.",
+   "highlights": [
+    "Sunmere about 200 animals, Jade 500",
+    "Habitats cleared of crowded trees, with walk-through shrubs",
+    "Trees spaced out across the countryside; fewer mangoes at Mandarin Coast",
+    "Baskets, sorting tables, troughs, fences, lime grove",
+    "Second hive yard, herd, cask room and harvest are visible",
+    "Hands work in silence"
+   ],
+   "screenshots": [
+    "wilds-jade.jpg",
+    "wilds-sunmere.jpg",
+    "ranch-fences-herd.jpg",
+    "orchard-limes-baskets.jpg",
+    "phone-wilds-sunmere.jpg",
+    "phone-ranch-fences-herd.jpg"
+   ]
+  },
+  {
    "version": "v0.39.8.1",
    "name": "Living Wilds",
    "date": "2026-12-18",

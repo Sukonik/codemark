@@ -79,6 +79,14 @@ export function makeTileset(scene) {
   });
 }
 
+export function makeEstateProps(scene) {   // v0.39.8.2 Living Estates II: farm furniture drawn in code (baskets, tables, troughs, fences, casks, crates)
+  canvas(scene, 'ep_basket', 28, 24, (ctx) => { ellipse(ctx, 14, 20, 10, 3, 'rgba(0,0,0,.22)'); ctx.fillStyle = '#b8863a'; ctx.beginPath(); ctx.moveTo(4, 10); ctx.lineTo(24, 10); ctx.lineTo(21, 20); ctx.lineTo(7, 20); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#8a5f24'; ctx.lineWidth = 1; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(5 + i * 5, 10); ctx.lineTo(8 + i * 4, 20); ctx.stroke(); } ellipse(ctx, 10, 9, 4, 3, '#e8a030'); ellipse(ctx, 17, 8, 4, 3, '#d98a24'); ellipse(ctx, 14, 7, 3.5, 3, '#f0c040'); });
+  canvas(scene, 'ep_sorting_table', 44, 32, (ctx) => { ellipse(ctx, 22, 28, 18, 3, 'rgba(0,0,0,.22)'); ctx.fillStyle = '#6a4a28'; ctx.fillRect(5, 14, 3, 14); ctx.fillRect(36, 14, 3, 14); ctx.fillStyle = '#a87a42'; ctx.fillRect(2, 10, 40, 6); ctx.fillStyle = '#c89a58'; ctx.fillRect(2, 10, 40, 2); for (const [x, c] of [[10, '#e8a030'], [17, '#d98a24'], [24, '#b6d84a'], [31, '#f0c040']]) ellipse(ctx, x, 8, 3.2, 2.6, c); });
+  canvas(scene, 'ep_trough', 40, 20, (ctx) => { ellipse(ctx, 20, 17, 16, 3, 'rgba(0,0,0,.2)'); ctx.fillStyle = '#7a5530'; ctx.fillRect(4, 8, 32, 8); ctx.fillStyle = '#4a7aa0'; ctx.fillRect(6, 9, 28, 3); ctx.fillStyle = '#5a3f22'; ctx.fillRect(4, 14, 3, 4); ctx.fillRect(33, 14, 3, 4); });
+  canvas(scene, 'ep_fence', 32, 24, (ctx) => { ctx.fillStyle = '#8a6a40'; ctx.fillRect(2, 8, 3, 14); ctx.fillRect(27, 8, 3, 14); ctx.fillStyle = '#a88450'; ctx.fillRect(0, 10, 32, 3); ctx.fillRect(0, 16, 32, 3); });
+  canvas(scene, 'ep_cask', 30, 32, (ctx) => { ellipse(ctx, 15, 28, 11, 3, 'rgba(0,0,0,.22)'); ctx.fillStyle = '#7a4a26'; ctx.beginPath(); ctx.ellipse(15, 17, 11, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#4a2c14'; ctx.lineWidth = 2; for (const y of [10, 17, 24]) { ctx.beginPath(); ctx.moveTo(5, y); ctx.lineTo(25, y); ctx.stroke(); } ellipse(ctx, 15, 17, 3, 3, '#c8a050'); });
+  canvas(scene, 'ep_crate', 28, 24, (ctx) => { ellipse(ctx, 14, 21, 11, 3, 'rgba(0,0,0,.22)'); ctx.fillStyle = '#a87a42'; ctx.fillRect(3, 8, 22, 13); ctx.strokeStyle = '#6a4a28'; ctx.lineWidth = 1.5; ctx.strokeRect(3, 8, 22, 13); ctx.beginPath(); ctx.moveTo(3, 14); ctx.lineTo(25, 14); ctx.stroke(); ellipse(ctx, 9, 8, 3, 2.4, '#e8a030'); ellipse(ctx, 15, 7, 3, 2.4, '#f0c040'); ellipse(ctx, 20, 8, 3, 2.4, '#b6d84a'); });
+}
 export function makeProps(scene) {
   canvas(scene, 'sign_island', 34, 44, (ctx) => {   // v0.22.4: a weathered driftwood post with a rope and a shell, no white markings
     ellipse(ctx, 17, 40, 9, 3, 'rgba(0,0,0,.25)');

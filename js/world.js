@@ -9,7 +9,7 @@ import { registerSprite } from '../sprite-studio/generator.js';
 import { registerPeople, registerPerson, ensureWalk, registerActor, registerMob, registerAnimal } from './v6people.js';
 import { UI, openTransporter, setAction, toast, subtitle, lumen, dialog, ask, choose, advanceDialog, openMenu, openShop, openForge, openGuild, openPlotHome, openBrewery, openHome, openPathChoice, openInvest, openDock, openBard, showBoatButton, setSeaChip, refreshHud, refreshClock, refreshMana, refreshQuest, refreshCompassGuide, offerLocate, setCompassRoute, compassTracked, setCompassHeading, tickCompassRibbon, closeSheet, hotkey, wheelOpen, wheelStep, wheelConfirm, wheelRelease } from './ui.js';
 import * as WM from './worldmap.js';
-import { makeTileset, makeFishPets, makeProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makeUpgradeArt, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
+import { makeTileset, makeFishPets, makeProps, makeEstateProps, makeWeapon, makeChest, makeCave, makeTroll, makeBuzz, makeSea, makeSeaMobs, makeUpgradeArt, makePerson, makeGoblinPerson, makeBuilding, makeBase, makeCamp, makeVehicles, makeJungle, makeBeasts, makePaperBoss, makeMarkShrine, PLANT_FRAMES, TILE_INDEX, SOLID, registerTreeChars, makeTrees } from './textures.js';
 import { crestDataURI } from './crest.js';
 import { tryCast } from './terminal.js';
 import * as C from './controls.js';
@@ -43,7 +43,7 @@ export class WorldScene extends Phaser.Scene {
     this.oy = NORTH.length; this.cols = W.width; this.rows = W.height + this.oy; const ALLROWS = [...NORTH, ...W.rows]; this.allRows = ALLROWS;
     this.cooldown = 0; this.minuteAcc = 0; this.saveAcc = 0; this.regenAcc = 0; this.spawnAcc = 0; this.lowHpAt = -1e9;
 
-    registerTreeChars(G.D.world.treeChars); makeTrees(this, G.D.trees?.trees); makeTileset(this); makeFishPets(this, G.D.pets?.fishes); makeVehicles(this); makeVehicleArt(this, G.D.vehicles?.models || []); makeUpgradeArt(this); makeProps(this); makeJungle(this); makeBeasts(this); makePaperBoss(this); makeMarkShrine(this);
+    registerTreeChars(G.D.world.treeChars); makeTrees(this, G.D.trees?.trees); makeTileset(this); makeFishPets(this, G.D.pets?.fishes); makeVehicles(this); makeVehicleArt(this, G.D.vehicles?.models || []); makeUpgradeArt(this); makeProps(this); makeEstateProps(this); makeJungle(this); makeBeasts(this); makePaperBoss(this); makeMarkShrine(this);
     makePerson(this, 'hero', { cloak: S.crest.c1, trim: S.crest.c2 === S.crest.c1 ? '#e8c15a' : S.crest.c2 });
     this.v6 = {};                                       // v0.26: people are drawn the first time you walk near them (see upgradeNpc), not all 260 at launch
     this.v6recipe = id => D.sprites.people?.[id] || D.sprites.outfits?.[id];
@@ -112,6 +112,7 @@ export class WorldScene extends Phaser.Scene {
     // land plots: stakes, work in progress, finished buildings
     this.plotObjs = []; this.plotDoors = []; this.braceUntil = 0; this.braceReduce = 0.5;
     this.drawPlots();
+    this.buildEstateProps();
     this.nudgePlayerOut();
 
     // buildings, lamps, shrine
@@ -460,7 +461,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.saveAcc > 20000) { this.saveAcc = 0; G.autosave(); }
 
     this.updateResources(time);
-    this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); updateDungeons(this, time, delta);
+    this.updateSlimes(dt, time, delta); this.updateFauna(time, delta); this.workBob(time); updateDungeons(this, time, delta);
     this.updateBarrier(time); this.updateGlobs(dt, time); this.bossBar(time);
     this.updateFollowers(time); this.updateHorse(time); this.updateVehicles(time); this.updateDog(time); this.updatePets(time); this.updateFish(time); this.updateStrays(time); this.updateHomeDogs(time);
     updateHomeArt(this); cacheArt(this); updateElemental(this, time); this.targetAcc = (this.targetAcc || 0) + delta; if (this.targetAcc > (G.S.prefs.batterySaver ? 160 : 80)) { this.targetAcc = 0; this.updateTarget(); }   // the Act label does not need 60 updates a second
@@ -476,13 +477,30 @@ export class WorldScene extends Phaser.Scene {
   }
   buildFauna() {   // v0.26: wild and farm animals appear the first time you come near their zone (they used to all spawn, and be drawn, at launch)
     const A = G.D.sprites?.animals, Z = G.D.world.fauna; if (!A || !Z) return;
-    this.faunaKeys ||= {}; this.faunaCount = {}; this.faunaZones = Z.filter(z => A[z.animal] && G.animalDef(z.animal)).map(z => ({ z, done: false }));
+    this.faunaKeys ||= {}; this.faunaCount = {}; this.faunaZones = [...Z, ...(G.D.estateprops?.herds || [])].filter(z => A[z.animal] && G.animalDef(z.animal)).map(z => ({ z, done: false }));
     this.spawnFaunaNear(true);
+  }
+  estateOwned(site, up) { return !!G.S.ventures?.[site]?.upgrades?.includes(up); }
+  buildEstateProps() {   // v0.39.8.2 Living Estates II: farm furniture (non-blocking) and the extras that appear when an estate upgrade is bought
+    this.estateProps = (G.D.estateprops?.props || []).map(p => {
+      const key = p.kind === 'hive' ? 'tree_bee_hive' : 'ep_' + p.kind; if (!this.textures.exists(key)) return null;
+      const s = this.add.image(p.x * T + 16, p.y * T + T - 2, key).setOrigin(0.5, p.kind === 'fence' ? 0.85 : 1).setDepth(p.y * T + T - 2);
+      return { p, s };
+    }).filter(Boolean); this.refreshEstateProps();
+  }
+  refreshEstateProps() { for (const e of this.estateProps || []) e.s.setVisible(!e.p.needs || this.estateOwned(e.p.site, e.p.needs)); }
+  workBob(time) {   // v0.39.8.2: estate hands work in silence: a slow lift and settle, no floating text
+    const S = G.S, r = 420;
+    for (const n of this.npcs) {
+      if (!n.hand || !n.s || Math.abs(n.s.x - S.pos.x) > r || Math.abs(n.s.y - S.pos.y) > r) continue;
+      if (n.bobFor !== n.s) { n.bobFor = n.s; n.bobY = n.s.y; n.bobPh = (n.x * 7 + n.y * 3) % 6; }
+      n.s.y = n.bobY + Math.sin(time / 420 + n.bobPh) * 1.6;
+    }
   }
   spawnFaunaNear(all) {
     if (!this.faunaZones) return; const A = G.D.sprites.animals, S = G.S, tx = S.pos.x / T, ty = S.pos.y / T, pad = 26; let budget = all ? 99 : 1;
     for (const f of this.faunaZones) {
-      if (f.done || budget <= 0) continue; const z = f.z;
+      if (f.done || budget <= 0) continue; const z = f.z; if (z.needs && !this.estateOwned(z.site, z.needs)) continue;
       if (tx < z.rect[0] - pad || tx > z.rect[2] + pad || ty < z.rect[1] - pad || ty > z.rect[3] + pad) continue;
       f.done = true; budget--;
       const spec = A[z.animal], def = G.animalDef(z.animal), k = this.faunaKeys[z.animal] ??= registerAnimal(this, z.animal, spec); if (!k) continue;
@@ -2568,6 +2586,7 @@ export class WorldScene extends Phaser.Scene {
   onEvent(type, info) {
     const S = G.S;
     if (type === 'land' || type === 'load') this.drawPlots();
+    if (type === 'ventures') { this.refreshEstateProps?.(); for (const f of this.faunaZones || []) if (f.z.needs && this.estateOwned(f.z.site, f.z.needs)) f.done = f.done && !!this.fauna.some(a => a.zone === f.z); }
     if (type === 'rescue' || type === 'crew') this.updateQuestNpcs();
     if (type === 'quest-step') refreshQuest();
     if (type === 'bases' && info?.name) toast(`${info.name} cleared: ${info.gold + info.bounty} gold${Object.keys(info.items).length ? ' and ' + Object.entries(info.items).map(([k, n]) => `${n} ${G.item(k)?.name || k}`).join(', ') : ''}`, 'gold big');
