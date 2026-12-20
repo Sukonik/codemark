@@ -23,7 +23,7 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 ## Current release
 
-<!--latest-->v0.39.8.1 · Living Wilds<!--/latest-->
+<!--latest-->v0.39.8.2 · Living Estates II and open wilds<!--/latest-->
 
 **[Play it](https://sukonik.github.io/codemark/)** · **[Phone](https://sukonik.github.io/codemark/m/)** · [Release notes](docs/RELEASES.md) · [Guide](docs/release-guides.md)
 

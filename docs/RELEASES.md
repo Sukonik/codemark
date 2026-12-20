@@ -39,6 +39,8 @@ One character definition powers Royal Anime (Profile and MarkBook), Royal Paperc
 
 ## What's new in the latest build
 
+**v0.39.8.2 Living Estates II and open wilds** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.39.8.2/) · [guide](release-guides.md#living-estates-ii-and-open-wilds-v03982)) 2026-12-18. v0.39.8.2: Living Estates II and open wilds.
+
 **v0.39.8.1 Living Wilds** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.39.8.1/) · [guide](release-guides.md#living-wilds-v03981)) 2026-12-18. v0.39.8.1: Living Wilds.
 
 **v0.39.8 The Eighth Signal: Roads to Jade** ([play](https://sukonik.github.io/codemark/) · [phone](https://sukonik.github.io/codemark/m/) · [archived copy](https://sukonik.github.io/codemark/versions/v0.39.8/) · [guide](release-guides.md#the-eighth-signal-roads-to-jade-v0398)) 2026-12-18. v0.39.8: The Eighth Signal.
@@ -564,7 +566,8 @@ your current house.
 
 | Version | Date | What's new | Play | Phone | Source |
 |---|---|---|---|---|---|
-| **Latest** | | Always the newest build (currently v0.39.8.1) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **Latest** | | Always the newest build (currently v0.39.8.2) | [Play](https://sukonik.github.io/codemark/) | [Phone](https://sukonik.github.io/codemark/m/) | [main](https://github.com/Sukonik/codemark) |
+| **v0.39.8.2** Living Estates II and open wilds | 2026-12-18 | 4x wildlife in open country, and estate props and upgrades you can see | [Play](https://sukonik.github.io/codemark/versions/v0.39.8.2/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.8.2/m/) | [source](https://github.com/Sukonik/codemark/commit/pending) |
 | **v0.39.8.1** Living Wilds | 2026-12-18 | Hunting habitats across Sunmere Isle and the Jade mainland | [Play](https://sukonik.github.io/codemark/versions/v0.39.8.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.8.1/m/) | [source](https://github.com/Sukonik/codemark/commit/8d9acbb) |
 | **v0.39.8** The Eighth Signal: Roads to Jade | 2026-12-18 | A second road to Kingdom 8 and a gold-marked guide to the Kingdom of Jade | [Play](https://sukonik.github.io/codemark/versions/v0.39.8/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.8/m/) | [source](https://github.com/Sukonik/codemark/commit/d005c57) |
 | **v0.39.7.4.1** Estate life: crops, hives and cattle | 2026-12-18 | Estate life: crops, hives and cattle in the fields, and chore talk on request | [Play](https://sukonik.github.io/codemark/versions/v0.39.7.4.1/) | [Phone](https://sukonik.github.io/codemark/versions/v0.39.7.4.1/m/) | [source](https://github.com/Sukonik/codemark/commit/a3fc7e1) |
