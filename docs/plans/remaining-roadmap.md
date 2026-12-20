@@ -44,3 +44,7 @@ The milestones EG-01 to EG-10 are not version numbers. A suggested mapping, to b
 | EG-06 to EG-10 | Third Sea, Jade Sea islands, Nanhai Island, Kingdom 8, the Unclaimed Fortune |
 
 | Adaptations | built | v0.36.3, see [v0.36.3-adaptations.md](v0.36.3-adaptations.md). Next: boss variants, a bestiary page that lists weaknesses |
+
+## Future expansion (unscheduled): The Twelve Sovereign Beasts
+
+[Full Cole handoff, art and PR ladder](twelve-sovereign-beasts.md) · [Tracking issue #340](https://github.com/Sukonik/codemark/issues/340). A twelve-boss collection with distinct dungeons and related-mob summoning, concentrated in K8/K9. Urulok remains unchanged; Grand Wardok is the proposed pilot. P1 summoning (#341), P2 Wardok (#343), P3–P6 regional rollout and collection (#342). This is not a numbered release or daily-build queue entry; coordinate with v0.40 and Real Battles III before scheduling.
