@@ -1107,6 +1107,72 @@
     }
    ],
    "estateCrop": true
+  },
+  {
+   "id": "wild_fern_bush",
+   "name": "Wild fern bush",
+   "zone": "warm",
+   "shape": "shrub",
+   "trunk": "#5a4a2a",
+   "leaf": "#2c6a34",
+   "leaf2": "#4f9a48",
+   "fruit": null,
+   "item": "plant_fiber",
+   "label": "Pick",
+   "xp": 4,
+   "respawn": 40,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "plant_fiber",
+     "chance": 0.3
+    }
+   ],
+   "wildShrub": true
+  },
+  {
+   "id": "beach_shrub",
+   "name": "Beach shrub",
+   "zone": "warm",
+   "shape": "shrub",
+   "trunk": "#5a4a2a",
+   "leaf": "#3f7a48",
+   "leaf2": "#7aa85a",
+   "fruit": null,
+   "item": "plant_fiber",
+   "label": "Pick",
+   "xp": 4,
+   "respawn": 40,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "plant_fiber",
+     "chance": 0.3
+    }
+   ],
+   "wildShrub": true
+  },
+  {
+   "id": "lime_tree",
+   "name": "Lime tree",
+   "zone": "warm",
+   "shape": "round",
+   "trunk": "#5a4630",
+   "leaf": "#3f8a3a",
+   "leaf2": "#6cb04a",
+   "fruit": "#b6d84a",
+   "item": "logs",
+   "label": "Chop",
+   "xp": 10,
+   "respawn": 60,
+   "chance": 0.5,
+   "drops": [
+    {
+     "item": "plant_fiber",
+     "chance": 0.3
+    }
+   ],
+   "estateCrop": true
   }
  ],
  "items": [
