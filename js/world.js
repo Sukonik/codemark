@@ -1,7 +1,7 @@
 import { combatLocked, tacticalPursuit } from './difficulty.js';
 import { updateMobIdentity } from './mob-identity.js';
 import { packSnapshot, cooperate } from './pack-tactics.js';
-import { elementalTick, cancelElemental } from './elemental-mob-combat.js';
+import { elementalTick, cancelElemental, clearElementalImpact, updateElementalEffects } from './elemental-mob-combat.js';
 import { drakePhaseLabel, drakePriority, weaponElements } from './boss.js';
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import { calmCamera } from './calm.js';
@@ -732,7 +732,7 @@ export class WorldScene extends Phaser.Scene {
   }
   updateSlimes(dt, time, delta) {
     const S = G.S, intel=G.intelligenceOn();
-    if (this.elementalCast && (!intel || !this.slimes.includes(this.elementalCast.owner) || this.elementalCast.owner.hp<=0 || this.elementalCast.owner.turnedUntil)) cancelElemental(this);
+    updateElementalEffects(this,time,intel);
     const packPeers = intel ? packSnapshot(this.slimes,S.pos.x,S.pos.y,time,G.nowMin()) : null;
     this.spawnAcc += delta;
     if (this.spawnAcc > 6000) { this.spawnAcc = 0; for (const sp of G.D.world.spawns) this.trySpawn(sp); this.spawnRescueCaptors(); this.spawnBaseGuards(); }
@@ -765,7 +765,7 @@ export class WorldScene extends Phaser.Scene {
         const [ex0,ey0,ex1,ey1]=sp.rect,er=sp.roam||0;
         const inBounds=sl.x>=(ex0-er)*T&&sl.x<=(ex1+er+1)*T&&sl.y>=(ey0-er)*T&&sl.y<=(ey1+er+1)*T;
         const eligible=inBounds && !stunned && !calm && !sl.hidden && !sl.leaving && !sl.minion && !cfg.boss && !cfg.neutral && !sl.windUntil && !(time<(sl.lungeUntil||0)) && !(time<(sl.spookUntil||0)) && (sl.kind!=='slime'||S.pos.x>37*T) && d<(cfg.aggro||140);
-        if (elementalTick(this,sl,time,S.pos,G.adaptConfig()?.visual_layers,eligible)) { sl.s.setPosition(sl.x,sl.y).setDepth(sl.y); continue; }
+        if (elementalTick(this,sl,time,S.pos,G.adaptConfig()?.visual_layers,eligible,!!(S.prefs.batterySaver||S.prefs.reducedMotion))) { sl.s.setPosition(sl.x,sl.y).setDepth(sl.y); continue; }
       }
       if (!stunned && !sl.leaving && !calm && (cfg.jungle || cfg.desert)) this.mobSkills(sl, cfg, d, time);
       let spd = cfg.speed * (sl.ad?.mutations.includes('evasive') ? G.adaptConfig().mutations.evasive.speed : 1) * (sl.enraged ? G.adaptConfig().unique.enraged.speed : 1);
@@ -1022,6 +1022,7 @@ export class WorldScene extends Phaser.Scene {
   }
   // Where you wake after being knocked out: the last place you slept (inn, bath house or your Hall), else your Hall.
   faint(cause) {
+    cancelElemental(this); clearElementalImpact(this);
     const S = G.S, home = G.D.world.buildings.find(x => x.id === 'home'), rs = S.respawn;
     const pct = cause === 'mermaid' ? 0.3 : 0.1, lost = Math.floor(S.gold * pct);
     S.gold -= lost; S.hp = S.maxHp;
