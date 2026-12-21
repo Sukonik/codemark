@@ -23,17 +23,17 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 ## Current release
 
-<!--latest-->v0.39.8.2 · Living Estates II and open wilds<!--/latest-->
+<!--latest-->v0.40 · Real Battles III: The Art of War ⚔️<!--/latest-->
 
 **[Play it](https://sukonik.github.io/codemark/)** · **[Phone](https://sukonik.github.io/codemark/m/)** · [Release notes](docs/RELEASES.md) · [Guide](docs/release-guides.md)
 
-- A second road to Kingdom 8 for players who took Alex's or Jon's reward (Whispers Beyond the Western Wall), working on old saves.
-- The Eighth Signal: a gold-marked guide quest through the gate, the landing, Nanhai and the Kingdom of Jade.
-- Estate life: orchards, vines, hives and cattle in the fields of Sunmere Isle and the Jade countryside.
+- Optional Enemy Intelligence AddOn 04 now gives land enemies six individual tactical personalities.
+- Ranged enemies pace themselves around their actual weapon range; wounded bandits retreat and wolves flank.
+- The Bestiary records tactical guidance for encountered enemies. Existing saves, difficulty settings, boss rules and rewards are preserved.
 
 | Desktop | Phone |
 |---|---|
-| ![The Eighth Signal begins at Wattle Hollow](docs/screenshots/v0.39.8/eighth-signal-starts.jpg) | <img src="docs/screenshots/v0.39.8/phone-eighth-signal.jpg" alt="The Eighth Signal on a phone" width="200"> |
+| ![Real Battles III in-game Bestiary](docs/screenshots/v0.40/bestiary-desktop.jpg) | <img src="docs/screenshots/v0.40/bestiary-phone.jpg" alt="Real Battles III Bestiary on a phone" width="200"> |
 
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
 

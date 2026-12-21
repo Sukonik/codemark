@@ -1,4 +1,4 @@
-import { combatLocked, pursuit } from './difficulty.js';
+import { combatLocked, tacticalPursuit } from './difficulty.js';
 import { drakePhaseLabel, drakePriority, weaponElements } from './boss.js';
 // The world scene: terrain, props, people, slimes, light, and the action button.
 import { calmCamera } from './calm.js';
@@ -776,15 +776,16 @@ export class WorldScene extends Phaser.Scene {
         else if (time < (sl.lungeUntil || 0)) { vx = sl.lx; vy = sl.ly; spd *= cfg.lunge.mult; }                     // the dash runs straight along its locked line
         else if (!calm && d < aggro && can && !out && cfg.spit) {                                         // archers keep their distance and strafe while they spit
           const tx = (S.pos.x - sl.x) / d, ty = (S.pos.y - sl.y) / d;
-          if(intel){[vx,vy]=pursuit(tx,ty,d,sl.packSide||1,sl.hp/(sl.maxHp||cfg.hp),true);}
+          if(intel){[vx,vy]=tacticalPursuit(tx,ty,d,sl.packSide||1,sl.hp/(sl.maxHp||cfg.hp),cfg);}
           else if (d < cfg.spit.keep) { vx = -tx; vy = -ty; } else if (d > cfg.spit.range * 0.9) { vx = tx; vy = ty; } else { vx = -ty * sl.packSide * 0.5; vy = tx * sl.packSide * 0.5; }
         }
         else if (!calm && d < aggro && can && !out && cfg.pack) {                                          // hounds circle, spread apart, then dash in
           const tx = (S.pos.x - sl.x) / d, ty = (S.pos.y - sl.y) / d, near = d < cfg.pack.keep + 50;
           vx = tx * (near ? 0.1 : 0.7) - ty * sl.packSide * 0.8; vy = ty * (near ? 0.1 : 0.7) + tx * sl.packSide * 0.8;
+          if(intel && cfg.tactics){[vx,vy]=tacticalPursuit(tx,ty,d,sl.packSide||1,sl.hp/(sl.maxHp||cfg.hp),cfg);}
           for (const o of this.slimes) if (o !== sl && o.kind === sl.kind) { const od = Math.hypot(o.x - sl.x, o.y - sl.y); if (od > 0 && od < cfg.pack.spread) { vx += (sl.x - o.x) / od * 1.4; vy += (sl.y - o.y) / od * 1.4; } }
         }
-        else if (!calm && d < aggro && can && !out) { vx = (S.pos.x - sl.x) / (d||1); vy = (S.pos.y - sl.y) / (d||1); if(intel){[vx,vy]=pursuit(vx,vy,d,sl.packSide||1,sl.hp/(sl.maxHp||cfg.hp));} if (cfg.erratic) { const a = time / 230 + sl.x * 0.37; vx += Math.cos(a) * cfg.erratic; vy += Math.sin(a * 1.3) * cfg.erratic; } }
+        else if (!calm && d < aggro && can && !out) { vx = (S.pos.x - sl.x) / (d||1); vy = (S.pos.y - sl.y) / (d||1); if(intel){[vx,vy]=tacticalPursuit(vx,vy,d,sl.packSide||1,sl.hp/(sl.maxHp||cfg.hp),cfg);} if (cfg.erratic) { const a = time / 230 + sl.x * 0.37; vx += Math.cos(a) * cfg.erratic; vy += Math.sin(a * 1.3) * cfg.erratic; } }
         else if (out) { const mx = (x0 + x1 + 1) * T / 2, my = (y0 + y1 + 1) * T / 2, dm = Math.hypot(mx - sl.x, my - sl.y) || 1; vx = (mx - sl.x) / dm * 0.6; vy = (my - sl.y) / dm * 0.6; }
         else {
           sl.turn -= delta;

@@ -1,4 +1,4 @@
-import { normalizeDifficulty, damageMultiplier } from './difficulty.js';
+import { normalizeDifficulty, damageMultiplier, TACTICAL_PROFILES } from './difficulty.js';
 import { questItemIds, questItemCount } from './inventory.js';
 // Game state + rules that don't depend on rendering.
 // The whole save is one plain object, which is also the Packet format.
@@ -1685,7 +1685,7 @@ export const enemyTierLabel = t => D.items.enemyTiers?.[t] || 'Common';
 export function mobTraits(e) {
   const t = []; if (e.poison) t.push('poisons'); if (e.lunge) t.push('lunges'); if (e.erratic) t.push('darts about'); if (e.pilfer) t.push('steals gold'); if (e.drain) t.push('drains mana'); if (e.thunder) t.push('crackles with thunder');
   if (e.howl) t.push('howls'); if (e.web) t.push('webs you'); if (e.cause === 'bear') t.push('takes your food'); if (e.stomp) t.push('stomps'); if (e.ambush) t.push('ambushes and roots'); if (e.pack) t.push('hunts in packs');
-  if (e.spit) t.push('spits globs'); if (e.regen) t.push('regenerates'); if (e.neutral) t.push('peaceful until hit'); if (e.hours) t.push('out at set hours'); return t;
+  if (e.spit) t.push('spits globs'); if (e.regen) t.push('regenerates'); if (e.neutral) t.push('peaceful until hit'); if (e.hours) t.push('out at set hours'); if (Object.hasOwn(TACTICAL_PROFILES,e.tactics)) t.push('With Enemy Intelligence: ' + TACTICAL_PROFILES[e.tactics]); return t;
 }
 // ---------- v0.13.1: ventures (data/ventures.json): bakery, pastry shop, cider mill, winery, cheese, produce, meats, seafood, general store ----------
 // v0.16.3: a business can have choices (the Silver Shop sells what you pick); the chosen recipe is merged in so the rest of the code sees plain needs and makes
