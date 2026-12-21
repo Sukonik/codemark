@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Record tracked checkout and archives
         run: |
+          set -euo pipefail
           python3 tools/report_pages_size.py --json "${RUNNER_TEMP}/pages-size.json" | tee "${RUNNER_TEMP}/pages-size.md"
           cat "${RUNNER_TEMP}/pages-size.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload full size report
