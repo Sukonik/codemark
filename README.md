@@ -40,6 +40,12 @@ Enemy Intelligence Phase V introduces three rare named elites with readable two-
 
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
 
+## Sprite Studio V10: Sovereign Foundry (planned)
+
+[Sprite Studio V9](https://sukonik.github.io/codemark/sprite-studio/versions/v9/) · [V10 design roadmap](docs/plans/sprite-studio-v10-sovereign-foundry.md) · [Sovereign artwork registry](docs/design/sovereign-beasts/README.md)
+
+Arkamor and Arka Morven establish three master art standards: layered Royal Papercraft for humanoid world sprites, Royal Anime for full-body character and dialogue artwork, and Royal Beast Papercraft for mobs, wildlife and bosses. The Hidden Seven each receive three bases; the Sovereign Five receive one Beast base each. Original Ark artwork has been supplied by the project owner and awaits binary import; V10 is not yet deployed.
+
 ## A look around
 
 | | |
