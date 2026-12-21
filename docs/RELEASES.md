@@ -4,6 +4,19 @@
 
 Newest first. Every release stays playable at its own link.
 
+## v0.40.3.2 · Follower Combat Orders
+
+Peaceful mobs are protected, with optional melee pursuit and explicit weapon choices for followers.
+
+- Mermaid and Harmony Dugong remain peaceful unless provoked.
+- Hold formation and automatic hostile combat stay the default.
+- Guard and Charge allow melee fighters to intercept or pursue enemies, then return.
+- Choose supported ranged or melee weapons in the Followers menu.
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.3.2/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.3.2/m/)
+
+![Gameplay](screenshots/v0.40.3.2/combat-orders-desktop.jpg)
+
 ## v0.40.3 · Real Battles V: Terrors of the Seas
 
 Optional naval intelligence gives sea creatures and pirate-associated encounters distinctive pursuit, fixed attack warnings and safe retreat.

@@ -713,7 +713,7 @@ function renderFollowers() {
     h += act ? `<button class="ghost" disabled>In your party</button>` : `<button class="primary" data-a="join" data-id="${def.id}" ${why ? 'disabled' : ''}>Join Party</button>`;
     h += `<select class="r-input" data-dest="${def.id}" aria-label="Property for ${esc(n.name)}" ${act ? '' : 'disabled'}>${dests.filter(x => !x.only || x.only === def.id).map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select><button class="ghost" data-a="send" data-id="${def.id}" ${act ? '' : 'disabled'}>Send to Property</button>`;
     if (def.id === 'annastasia') h += `<button class="ghost" data-a="outfit" data-id="${def.id}">Outfit: ${esc((G.annaOutfits().find(o => o.id === S.anna.outfit) || {}).name || 'Blue gown')}</button>`;
-    if ((def.weapons || []).length > 1) { const nw = G.followerWeapons(def.id).find(x => x.id !== G.followerWeapon(def.id).id); h += `<button class="ghost" data-a="wswitch" data-id="${def.id}" ${act ? '' : 'disabled'}>Switch to ${esc(nw?.name || 'other')}</button>`; }
+    if ((def.weapons || []).length > 1) { h += G.followerWeapons(def.id).map(w=>`<button class="${G.followerWeapon(def.id)?.id===w.id?'primary':'ghost'}" data-a="wchoose" data-id="${def.id}" data-weapon="${w.id}" aria-pressed="${G.followerWeapon(def.id)?.id===w.id}" ${act?'':'disabled'}>${w.ranged?'Ranged':'Melee'}: ${esc(w.name)}</button>`).join(''); }
     h += `<button class="ghost" data-a="talk" data-id="${def.id}" ${act && G.followerTalk() !== 'never' ? '' : 'disabled'}>Talk</button><button class="ghost" data-a="dance" data-id="${def.id}" ${act ? '' : 'disabled'}>Dance</button><button class="ghost" data-a="pack" data-id="${def.id}" ${act ? '' : 'disabled'}>Pack and trade</button><button class="ghost" data-a="book" data-id="${def.id}">MarkBook</button></div>`;
     if (!act && why) h += `<p class="note">${esc(why)}</p>`;
     // sealing and gifts (they must be with you)
@@ -743,7 +743,7 @@ function renderFollowers() {
   }).join('');
   const st = S.followers.settings || {}, opt = (list, cur, k) => list.map(o => `<button class="${o.id === cur ? 'primary' : 'ghost'}" data-fs="${k}" data-v="${o.id}" aria-pressed="${o.id === cur}">${esc(o.name)}</button>`).join('');
   const settings = `<h3 class="section">Follower settings</h3><div class="r-card fcard"><b>How far behind you</b><div class="btns">${opt(F.distances, st.distance, 'distance')}</div><small>${esc((F.distances.find(d => d.id === st.distance) || {}).text || '')}</small>
-    <p><b>How much they talk</b></p><div class="btns">${opt(F.talkModes, st.talk, 'talk')}</div><small>${esc((F.talkModes.find(d => d.id === st.talk) || {}).text || '')}</small></div>`;
+    <p><b>How much they talk</b></p><div class="btns">${opt(F.talkModes, st.talk, 'talk')}</div><small>${esc((F.talkModes.find(d => d.id === st.talk) || {}).text || '')}</small></div><div class="r-card fcard"><b>Combat orders</b><p><label><input type="checkbox" data-fauto ${st.autoAttack!==false?'checked':''}> Attack aggressive mobs</label></p><div class="btns">${opt([{id:'hold',name:'Hold formation'},{id:'guard',name:'Guard'},{id:'charge',name:'Charge'}],st.pattern||'hold','pattern')}</div><small>Hold stays in rank (default). Guard intercepts nearby foes; Charge pursues farther, then returns. Ranged fighters retain their weapon range. Peaceful mobs are protected in every mode.</small></div>`;
   const cap = G.followerCap(), progress = G.followerProgress(), expanded = G.entourageOn();
   const skill = (id, name, color) => {
     const xp = S.skills[id] || 0, lv = G.levelOf(xp), lo = G.xpFor(lv), hi = G.xpFor(lv + 1);
@@ -767,6 +767,7 @@ function renderFollowers() {
     ${settings}<h3 class="section">Your followers</h3><ul class="list fcards">${cards}</ul>`;
 }
 function bindFollowers(body) {
+  body.onchange=e=>{if(e.target.matches('[data-fauto]')){G.setFollowerSetting('autoAttack',e.target.checked);renderSheet();}};
   body.onclick = e => {
     const fs = e.target.closest('[data-fs]'); if (fs) { G.setFollowerSetting(fs.dataset.fs, fs.dataset.v); renderSheet(); return; }
     const b = e.target.closest('[data-a]'); if (!b) return;
@@ -779,6 +780,7 @@ function bindFollowers(body) {
     if (a === 'join') { if (G.joinParty(id)) toast(G.followerDef(id).join, 'good'); }
     else if (a === 'send') { const dest = body.querySelector(`[data-dest="${id}"]`).value; G.sendToProperty(id, dest); toast(`${name} will wait outside. Join Party when you are back.`); }
     else if (a === 'outfit') { const L = G.annaOutfits(), i = L.findIndex(o => o.id === G.S.anna.outfit); G.setAnnaOutfit(L[(i + 1) % L.length].id); toast(`Annastasia changes into the ${L[(i + 1) % L.length].name.toLowerCase()}.`, 'good'); renderSheet(); return; }
+    else if(a==='wchoose'){const w=G.chooseFollowerWeapon(id,b.dataset.weapon);if(w)toast(`${name} switches to the ${w.name}.`,'good');renderSheet();return;}
     else if (a === 'wswitch') { const w = G.switchFollowerWeapon(id); if (w) toast(`${name} switches to the ${w.name}.`, 'good'); renderSheet(); return; }
     else if (a === 'dance') { const why = UI.handlers.onDance(id); if (why) toast(why); else closeSheet(); }
     else if (a === 'talk') { const l = G.followerChat(id); toast(l ? `${name}: ${l}` : `${name} has nothing to say.`, ''); return; }

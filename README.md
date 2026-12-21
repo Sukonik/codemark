@@ -23,19 +23,20 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 ## Current release
 
-<!--latest-->v0.40.3 · Real Battles V: Terrors of the Seas<!--/latest-->
+<!--latest-->v0.40.3.2 · Follower Combat Orders<!--/latest-->
 
 **[Play it](https://sukonik.github.io/codemark/)** · **[Phone](https://sukonik.github.io/codemark/m/)** · [Release notes](docs/RELEASES.md) · [Guide](docs/release-guides.md)
 
-Optional naval intelligence gives sea creatures and pirate-associated encounters distinctive pursuit, fixed attack warnings and safe retreat.
+Peaceful mobs are protected, with optional melee pursuit and explicit weapon choices for followers.
 
-- Charge lanes, targeted strikes and defensive rings
-- Local pursuit limits, shoreline safety and landing cancellation
-- Existing boat speed, perks, sea damage, ferry travel and save behavior preserved
+- Mermaid and Harmony Dugong remain peaceful unless provoked.
+- Hold formation and automatic hostile combat stay the default.
+- Guard and Charge allow melee fighters to intercept or pursue enemies, then return.
+- Choose supported ranged or melee weapons in the Followers menu.
 
 | Desktop | Phone |
 |---|---|
-| ![Gameplay](docs/screenshots/v0.40.3/cinder_shark-desktop.jpg) | <img src="docs/screenshots/v0.40.3/cinder_shark-phone.jpg" alt="Phone gameplay" width="200"> |
+| ![Gameplay](docs/screenshots/v0.40.3.2/combat-orders-desktop.jpg) | <img src="docs/screenshots/v0.40.3.2/combat-orders-phone.jpg" alt="Phone gameplay" width="200"> |
 
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
 
