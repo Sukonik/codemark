@@ -14,9 +14,13 @@ Inside the copy it changes only three things:
      never overwrites the latest game's save,
   2. js/version.js (if present): ARCHIVE = true and VERSIONS_URL = '../',
   3. a small "Archived vX · Play latest" badge on index.html and m/index.html.
+New working-tree snapshots reuse exact immutable assets where safe; --full-copy
+keeps a self-contained copy. Historical --ref rebuilds always keep full copies.
 It also adds a stub entry to versions/versions.json for you to fill in.
 """
 import argparse, datetime, json, pathlib, re, shutil, subprocess, sys, tarfile, io
+
+from lean_archive import optimize_new_snapshot
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GAME_PATHS = ["index.html", "m", "css", "js", "data", "lib", "sprite-studio", "art"]
@@ -49,6 +53,7 @@ def main():
     ap.add_argument("version")
     ap.add_argument("--name", default="")
     ap.add_argument("--ref")
+    ap.add_argument("--full-copy", action="store_true", help="Do not reuse assets from prior archives")
     a = ap.parse_args()
     if not re.fullmatch(r"v\d+(\.\d+)*[a-z0-9-]*", a.version): sys.exit("version looks like v0.3")
     dest = ROOT / "versions" / a.version
@@ -73,6 +78,10 @@ def main():
         if page.exists():
             h = page.read_text()
             page.write_text(h.replace("</body>", badge(a.version) + "</body>", 1))
+
+    if not a.ref and not a.full_copy:
+        report = optimize_new_snapshot(dest, ROOT / "versions")
+        if report: print("immutable shared assets:", json.dumps(report))
 
     ref = a.ref or "HEAD"
     commit = sh("git", "rev-parse", "--short", ref).decode().strip()

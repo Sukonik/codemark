@@ -2,10 +2,14 @@
 
 Owner direction: Nate, 2026-12-21. This is an implementation roadmap, not a claim that future features have shipped.
 
+## Version direction (Nate, 2026-12-21)
+
+The next numbered production game release is **v0.40**, followed by v0.40.x and subsequent releases. The previously proposed v0.39.7.5 Real Battles III target is superseded, not a shipped release. Keep the entire existing pipeline: Real Battles III and Enemy Intelligence (#326–331), remaining Kingdom 8 work and Kingdom 9 Platinum / Heraldic Accord, Royal Papercraft V10, Sovereign Beasts (#340–343), and Legacies (#346–349). Stage these as separate tested slices rather than claim all are complete in the first release. The v0.40 release is not complete until the catalog, actual desktop/phone images, save verification and Pages deploy are green. Infrastructure-only PRs remain unnumbered.
+
 ## Operation Foundation
 
 - PR #353 / issue #352: discover every `tools/test_*.mjs`, run the save regression and quest audit, and keep failures visible. Historical Sprite Studio V5 must use the independently preserved 284-name roster extracted from its historical lore, not the expanding current lore. The last full art-studio update is [V9](https://sukonik.github.io/codemark/sprite-studio/versions/v9/); V10 is a future separate version.
-- Issue #351: establish Pages size measurements and a safe packaging strategy; do not modify frozen archives or break their URLs, isolated save keys or relative dependencies. The successful deployment run 50821563531 reported a stored Pages artifact size of 932,900,325 bytes; stored artifact size is not the same as uncompressed published size.
+- Issue #351: #354 established Pages size measurements. The next slice reuses byte-identical Phaser and, when not referenced directly by runtime game code, redirects new archive Studio HTML entry points to a byte-identical earlier frozen Studio tree. New snapshots retain complete copied assets if no exact match is found; --full-copy opts out and historical --ref builds always retain full copies. Existing archives are untouched. Validate real desktop/mobile archive boot and the shared-assets manifest before use; do not modify frozen archives or break their URLs, isolated save keys or relative dependencies. The successful deployment run 50821563531 reported a stored Pages artifact size of 932,900,325 bytes; stored artifact size is not the same as uncompressed published size.
 - PR #51 remains an archive investigation. The v0.12.7 title and creator load but the world crashes. No silent archive edits.
 - Establish frame-time checks for the approximately 700 wild animals and estates, including phones and tablets before performance claims. Explore distance-based pooling.
 - Document the K8 map build order and provide a repeatable wrapper; reconcile the stale Lands of Prosperity status table.
