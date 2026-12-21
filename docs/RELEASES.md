@@ -4,6 +4,17 @@
 
 Newest first. Every release stays playable at its own link.
 
+## v0.40 · Real Battles III: The Art of War ⚔️
+
+- Optional AddOn 04 enables six land enemy personalities: aggressive, defensive, cowardly, protective, territorial and tactical.
+- Ranged units honor their weapon range; existing packs retain separation and attack telegraphs. Bestiary entries explain the tactics of encountered creatures.
+- Existing difficulty levels, HP, damage, XP, loot, saves and Urulok rules remain unchanged.
+
+[Development issue #326](https://github.com/Sukonik/codemark/issues/326) · [Desktop](https://sukonik.github.io/codemark/versions/v0.40/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40/m/)
+
+![Enemy Intelligence AddOn](screenshots/v0.40/addons-desktop.jpg)
+
+
 ## v0.39.7.4 · The Entourage: Followers II 👑
 
 Expanded follower capacity, Kinship and Romance experience, and save-compatible retroactive progression.
@@ -14,9 +25,9 @@ Expanded follower capacity, Kinship and Romance experience, and save-compatible 
 
 [Release notes](plans/v0.39.7.4-entourage.md) · [Desktop](https://sukonik.github.io/codemark/versions/v0.39.7.4/) · [Mobile](https://sukonik.github.io/codemark/versions/v0.39.7.4/m/)
 
-### Next: v0.40 · Real Battles III: The Art of War ⚔️ (planned)
+### Next: Enemy Cooperation and further intelligence phases
 
-[Development issue #326](https://github.com/Sukonik/codemark/issues/326) · Optional enemy intelligence expansions; not yet released. The v0.40-forward pipeline retains all remaining Kingdom 8/9, Royal Papercraft V10 and Sovereign Beasts milestones; see [Operation Foundation](plans/ari-operation-foundation.md).
+[Development issue #328](https://github.com/Sukonik/codemark/issues/328) · Later v0.40.x slices retain Kingdom 8/9, Royal Papercraft V10 and Sovereign Beasts milestones; see [Operation Foundation](plans/ari-operation-foundation.md).
 
 ## v0.39.7.3 · Real Battles II: The World Bites Back
 
