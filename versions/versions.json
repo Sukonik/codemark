@@ -1,6 +1,29 @@
 {
  "versions": [
   {
+   "version": "v0.40.3",
+   "name": "Real Battles V: Terrors of the Seas",
+   "date": "2026-12-21",
+   "commit": "c237bba",
+   "summary": "Optional naval intelligence gives sea creatures and pirate-associated encounters distinctive pursuit, fixed attack warnings and safe retreat.",
+   "highlights": [
+    "Charge lanes, targeted strikes and defensive rings",
+    "Local pursuit limits, shoreline safety and landing cancellation",
+    "Existing boat speed, perks, sea damage, ferry travel and save behavior preserved"
+   ],
+   "screenshots": [
+    "cinder_shark-desktop.jpg",
+    "cinder_shark-phone.jpg",
+    "kraken-desktop.jpg",
+    "kraken-phone.jpg",
+    "vault_guardian-desktop.jpg",
+    "vault_guardian-phone.jpg",
+    "viper_skiff-desktop.jpg",
+    "viper_skiff-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.40.2",
    "name": "Real Battles IV: Intelligent Bosses",
    "date": "2026-12-21",
