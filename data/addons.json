@@ -37,9 +37,10 @@
   {
    "id": "enemy-intelligence",
    "number": 4,
-   "name": "Real Battles: Enemy Intelligence",
-   "description": "Optional tactical land enemies: flanking, ranged spacing, wounded retreats and adaptive Urulok attacks. Independent of difficulty. More boss intelligence will be added in later builds.",
-   "version": "0.39.7.3",
+   "name": "Real Battles III: Enemy Intelligence",
+   "description": "Optional land enemy personalities: aggressive, defensive, cowardly, protective, territorial and tactical. Ranged enemies use their own weapon range; existing Urulok tactics are retained. Independent of difficulty.",
+   "instructions": ["Turn ON outside combat to enable enemy personalities. Trolls charge, wounded bandits retreat, hirelings advance cautiously and wolves flank. Discover enemies to read their tactics in the Bestiary.", "Turn OFF to retain classic movement. Enemy health, damage, rewards and save progression are unchanged by this toggle."],
+   "version": "0.40",
    "defaultEnabled": false,
    "implemented": true,
    "dependencies": [],
