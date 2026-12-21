@@ -4,6 +4,18 @@
 
 Newest first. Every release stays playable at its own link.
 
+## v0.40.3 · Real Battles V: Terrors of the Seas
+
+Optional naval intelligence gives sea creatures and pirate-associated encounters distinctive pursuit, fixed attack warnings and safe retreat.
+
+- Charge lanes, targeted strikes and defensive rings
+- Local pursuit limits, shoreline safety and landing cancellation
+- Existing boat speed, perks, sea damage, ferry travel and save behavior preserved
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.3/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.3/m/)
+
+![Gameplay](screenshots/v0.40.3/cinder_shark-desktop.jpg)
+
 ## v0.40.2 · Real Battles IV: Intelligent Bosses
 
 Enemy Intelligence gives established bosses individual movement and attack priorities, with readable windups and preserved weak points.

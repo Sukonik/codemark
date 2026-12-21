@@ -23,19 +23,19 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 ## Current release
 
-<!--latest-->v0.40.2 · Real Battles IV: Intelligent Bosses<!--/latest-->
+<!--latest-->v0.40.3 · Real Battles V: Terrors of the Seas<!--/latest-->
 
 **[Play it](https://sukonik.github.io/codemark/)** · **[Phone](https://sukonik.github.io/codemark/m/)** · [Release notes](docs/RELEASES.md) · [Guide](docs/release-guides.md)
 
-Enemy Intelligence gives established bosses individual movement and attack priorities, with readable windups and preserved weak points.
+Optional naval intelligence gives sea creatures and pirate-associated encounters distinctive pursuit, fixed attack warnings and safe retreat.
 
-- Distinct approaches for duelists, giants and breath bosses
-- Locked breath sectors, slam boundaries and dash direction markers
-- Cerberus lunge priority and Zevi ranged counterplay; Urulok unchanged
+- Charge lanes, targeted strikes and defensive rings
+- Local pursuit limits, shoreline safety and landing cancellation
+- Existing boat speed, perks, sea damage, ferry travel and save behavior preserved
 
 | Desktop | Phone |
 |---|---|
-| ![Gameplay](docs/screenshots/v0.40.2/ash_golem-desktop.jpg) | <img src="docs/screenshots/v0.40.2/ash_golem-phone.jpg" alt="Phone gameplay" width="200"> |
+| ![Gameplay](docs/screenshots/v0.40.3/cinder_shark-desktop.jpg) | <img src="docs/screenshots/v0.40.3/cinder_shark-phone.jpg" alt="Phone gameplay" width="200"> |
 
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
 

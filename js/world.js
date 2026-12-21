@@ -1,3 +1,4 @@
+import {navalProfile, navalState, navalSteering, navalTick, waterLine, cancelNaval, updateNavalEffects} from './naval-intelligence.js';
 import { combatLocked, tacticalPursuit } from './difficulty.js';
 import { updateMobIdentity } from './mob-identity.js';
 import { packSnapshot, cooperate } from './pack-tactics.js';
@@ -274,7 +275,7 @@ export class WorldScene extends Phaser.Scene {
     UI.handlers.onOwned = id => { this.makeBanner(id); this.loadCrest(); this.tip('owned'); };
 
     this.off = G.on((type, info) => { if (type === 'prefs') this.applyPrefs(); if (type === 'road') this.paintLampPosts?.(); this.onEvent(type, info); });
-    this.events.once('shutdown', () => { cancelElemental(this); clearElementalImpact(this); this.off(); this.scale.off('resize', this.onResize, this); });
+    this.events.once('shutdown', () => { cancelElemental(this); clearElementalImpact(this); cancelNaval(this); this.off(); this.scale.off('resize', this.onResize, this); });
 
     this.applyPrefs();
     if (this.sailing) this.showBoat();
@@ -323,7 +324,7 @@ export class WorldScene extends Phaser.Scene {
     const to = r.to; this.cameras.main.fadeOut(250, 10, 30, 50);
     this.time.delayedCall(300, () => { G.S.pos.x = (to.rect[0] + 1) * T + 16; G.S.pos.y = (to.rect[1] + (to.rect[3] - to.rect[1]) / 2) * T + 16; this.trail.length = 0; this.cameras.main.fadeIn(350, 10, 30, 50); toast(`The ferry puts you off at ${to.name}. -${r.fare} gold`, 'good'); refreshHud(); });
   }
-  landBoat(silent = false) { G.S.boat.using = null; this.boatImg.setVisible(false); if (!silent) toast('You step ashore. The boat is back in your bag.', 'good'); }
+  landBoat(silent = false) { cancelNaval(this); G.S.boat.using = null; this.boatImg.setVisible(false); if (!silent) toast('You step ashore. The boat is back in your bag.', 'good'); }
   landSpot() {                                                  // a free land tile next to you, docks first
     const S = G.S, cx = Math.floor(S.pos.x / T), cy = Math.floor(S.pos.y / T); let best = null, bd = 99;
     for (let y = cy - 2; y <= cy + 2; y++) for (let x = cx - 2; x <= cx + 2; x++) {
@@ -733,6 +734,8 @@ export class WorldScene extends Phaser.Scene {
   updateSlimes(dt, time, delta) {
     const S = G.S, intel=G.intelligenceOn();
     updateElementalEffects(this,time,intel);
+    const navalMode=intel?(this.sailing?'boat':G.underwater()?'dive':null):null;
+    updateNavalEffects(this,intel,navalMode,time);
     const packPeers = intel ? packSnapshot(this.slimes,S.pos.x,S.pos.y,time,G.nowMin()) : null;
     this.spawnAcc += delta;
     if (this.spawnAcc > 6000) { this.spawnAcc = 0; for (const sp of G.D.world.spawns) this.trySpawn(sp); this.spawnRescueCaptors(); this.spawnBaseGuards(); }
@@ -756,7 +759,7 @@ export class WorldScene extends Phaser.Scene {
       if (sl.turnedUntil) { if (time < sl.turnedUntil) { this.turnedTick(sl, time, dt, d); continue; } sl.turnedUntil = 0; sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); }   // v0.20.2: Hollow Command wears off
       const stunned = time < sl.stunUntil, calm = G.nowMin() < (sl.calmUntil || 0) || (cfg.neutral && !sl.provoked) || (cfg.keyHunt && !(G.S.inv.coral_key > 0 || G.S.inv.scarlet_key > 0) && !sl.provoked) || (cfg.jungle && cfg.tier === 'common' && G.songBuff('calmJungle') > 0) || (!sl.provoked && !cfg.dboss && G.hasPerk('calm') && (G.RP().calm.tiers || []).includes(cfg.tier)), slow = time < (sl.slowUntil || 0) ? 0.4 : 1;
       if (sl.ad) this.adaptTick(sl, time, dt, d);   // v0.36.3
-      if (cfg.sea) { if (this.seaMob(sl, i, dt, time, delta, d, stunned, calm)) continue; else continue; }
+      if (cfg.sea) { if (this.seaMob(sl, i, dt, time, delta, d, stunned, calm,intel,navalMode)) continue; else continue; }
       if (sl.shock && time >= sl.shock.next) { sl.shock.next = time + sl.shock.every; sl.shock.n--; this.float(sl.x, sl.y - 36, '⚡', '#ffe46a'); this.hurtSlime(sl, sl.shock.dmg,0,0,'magic',['lightning']); if (sl.shock.n <= 0) sl.shock = null; if (sl.hp <= 0) continue; }
       if (cfg.regen && sl.hp < cfg.hp && time - (sl.hurtAt || 0) > cfg.regen.idleMs && time > (sl.regenAt || 0)) { sl.regenAt = time + cfg.regen.every; sl.hp = Math.min(cfg.hp, sl.hp + cfg.regen.amount); this.float(sl.x, sl.y - 70, `+${cfg.regen.amount}`, '#8fe05a'); }
       if (d < 280 && !sl.noted) { sl.noted = true; G.noteMob(sl.kind, 'seen'); }
@@ -931,7 +934,7 @@ export class WorldScene extends Phaser.Scene {
     }
     return dmg;
   }
-  removeMob(sl, i = this.slimes.indexOf(sl)) { if (i >= 0) this.slimes.splice(i, 1); this.tweens.killTweensOf(sl.s); sl.s.destroy(); }
+  removeMob(sl, i = this.slimes.indexOf(sl)) { if(this.navalCast?.owner===sl)cancelNaval(this); if (i >= 0) this.slimes.splice(i, 1); this.tweens.killTweensOf(sl.s); sl.s.destroy(); }
 
   // ---------- the sea: foamies, the sea serpent, mermaids and the Giant Kraken ----------
   trySeaSpawn(sp) {
@@ -958,7 +961,7 @@ export class WorldScene extends Phaser.Scene {
     }
   }
   // Returns true when handled. Sea monsters stay on water, and each keeps to its own hours and temper.
-  seaMob(sl, i, dt, time, delta, d, stunned, calm) {
+  seaMob(sl, i, dt, time, delta, d, stunned, calm,intel=false,mode=null) {
     const S = G.S, cfg = sl.cfg, sp = sl.sp, h = G.hourNow();
     if (cfg.hours && !G.inHours(h, cfg.hours) && !sl.provoked) { this.removeMob(sl, i); return true; }
     if (d > (cfg.big ? 1400 : 1000)) { this.removeMob(sl, i); return true; }
@@ -969,8 +972,16 @@ export class WorldScene extends Phaser.Scene {
     const hostile = !stunned && !calm && !kraken && (cfg.neutral ? sl.provoked : true);
     let vx = 0, vy = 0, k = 1;
     const aggro = Math.max(cfg.aggro || 0, sl.provoked ? 260 : 0);
-    if (stunned) { /* frozen */ }
-    else if (hostile && d < aggro && d > 14) { vx = (S.pos.x - sl.x) / d; vy = (S.pos.y - sl.y) / d; }
+    const reach=cfg.reach||(cfg.sprite==='serpent'?38:26);
+    const active=!!mode&&(mode==='dive'||this.freeWater(S.pos.x,S.pos.y));
+    const tactic=intel?navalState(sl,S.pos,active,hostile,aggro):null;
+    const eligible=intel&&tactic.engage&&d<aggro;
+    const clearPath=(x,y,px,py)=>mode==='dive'||waterLine((a,b)=>this.freeWater(a,b,2,2),x,y,px,py);
+    const winding=intel&&navalTick(this,sl,time,S.pos,reach,eligible,mode,clearPath,()=>this.seaStrike(sl,cfg));
+    if (winding || stunned) { /* committed warning or frozen */ }
+    else if (intel&&tactic.returning) { [vx,vy]=navalSteering(sl,S.pos,reach,tactic); if(kraken||calm)k=.35; }
+    else if (eligible&&d>14) { [vx,vy]=navalSteering(sl,S.pos,reach,tactic); }
+    else if (!intel && hostile && d < aggro && d > 14) { vx = (S.pos.x - sl.x) / d; vy = (S.pos.y - sl.y) / d; }
     else {
       const [x0, y0, x1, y1] = sp.rect, out = sl.x < x0 * T || sl.x > (x1 + 1) * T || sl.y < y0 * T || sl.y > (y1 + 1) * T;
       sl.turn -= delta;
@@ -983,15 +994,17 @@ export class WorldScene extends Phaser.Scene {
     sl.s.setPosition(sl.x, sl.y + bob).setDepth(sl.y);
     if (vx) sl.s.setFlipX(vx < 0);
     if (stunned) sl.s.setTint(0x8fb4ff); else if (calm) sl.s.setTint(0xbfe6ff); else if (sl.s.isTinted && !sl.provoked) sl.s.clearTint();
-    const reach = cfg.reach || (cfg.sprite === 'serpent' ? 38 : 26);
-    if (hostile && d < reach && time - sl.hitAt > (cfg.hitMs || 1300)) {
-      sl.hitAt = time;
+    if (!winding && hostile && (!intel||(eligible&&!navalProfile(sl.kind).shape&&clearPath(sl.x,sl.y,S.pos.x,S.pos.y))) && d < reach && time - sl.hitAt > (cfg.hitMs || 1300)) {
+      sl.hitAt = time; this.seaStrike(sl,cfg);
+    }
+    return true;
+  }
+  seaStrike(sl,cfg) {
+    const S=G.S;
       if (cfg.big) {                                                                    // tentacles: a long, visible reach
         for (let t = 1; t <= 3; t++) { const tx = sl.x + (S.pos.x - sl.x) * t / 3, ty = sl.y + (S.pos.y - sl.y) * t / 3, c = this.add.image(tx, ty, 'tentacle').setDepth(S.pos.y + 5).setAlpha(0.9); this.tweens.add({ targets: c, alpha: 0, scale: 1.6, duration: 380, onComplete: () => c.destroy() }); }
       }
       this.hitPlayer(sl, cfg);
-    }
-    return true;
   }
 
   // ---------- drops on the ground (one at a time, fading after a few minutes) ----------
@@ -1022,7 +1035,7 @@ export class WorldScene extends Phaser.Scene {
   }
   // Where you wake after being knocked out: the last place you slept (inn, bath house or your Hall), else your Hall.
   faint(cause) {
-    cancelElemental(this); clearElementalImpact(this);
+    cancelElemental(this); clearElementalImpact(this); cancelNaval(this);
     const S = G.S, home = G.D.world.buildings.find(x => x.id === 'home'), rs = S.respawn;
     const pct = cause === 'mermaid' ? 0.3 : 0.1, lost = Math.floor(S.gold * pct);
     S.gold -= lost; S.hp = S.maxHp;
@@ -1347,6 +1360,7 @@ export class WorldScene extends Phaser.Scene {
     if (kx || ky) this.moveBody(sl, kx, ky);
     sl.s.setTintFill(0xffffff); this.time.delayedCall(90, () => { if (sl.s.active) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); } });
     if (sl.hp <= 0) {
+      if(this.navalCast?.owner===sl)cancelNaval(this);
       const i = this.slimes.indexOf(sl); if (i >= 0) this.slimes.splice(i, 1);
       if (sl.identityVisual) { sl.identityVisual.ground.setVisible(false); sl.identityVisual.front.setVisible(false); }
       this.tweens.killTweensOf(sl.s);
