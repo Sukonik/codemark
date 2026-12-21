@@ -3,12 +3,12 @@
 export const FOLLOWER_PATTERNS=Object.freeze({hold:{name:'Hold formation',radius:0},guard:{name:'Guard',radius:120},charge:{name:'Charge',radius:200}});
 export const followerPattern=s=>Object.hasOwn(FOLLOWER_PATTERNS,s?.pattern)?s.pattern:'hold';
 export const followerAuto=s=>s?.autoAttack!==false;
-export function hostileTarget(m,{now=0,hour=0,mode='land'}={}){
+export function hostileTarget(m,{now=0,hour=0,mode='land',extra=null}={}){
  const c=m?.cfg;if(!c||m.hp<=0||m.hidden||m.leaving||m.turnedUntil||now<(m.calmUntil||0))return false;
  if((c.neutral||c.calmFrom&&((hour>=c.calmFrom)||hour<6))&&!m.provoked)return false;
  if(c.hours&&!m.provoked){const [a,b]=c.hours;if(!(a<=b?hour>=a&&hour<b:hour>=a||hour<b))return false;}
  if(mode==='boat'&&!c.sea)return false;if(mode==='land'&&c.sea)return false;
- return true;
+ return !extra||extra(m);
 }
 export function selectFollowerTarget(mobs,origin,player,range,ctx,leash=260){
  let best=null,bd=range;
