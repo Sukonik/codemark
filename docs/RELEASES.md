@@ -14,9 +14,9 @@ Expanded follower capacity, Kinship and Romance experience, and save-compatible 
 
 [Release notes](plans/v0.39.7.4-entourage.md) · [Desktop](https://sukonik.github.io/codemark/versions/v0.39.7.4/) · [Mobile](https://sukonik.github.io/codemark/versions/v0.39.7.4/m/)
 
-### Next: v0.39.7.5 · Real Battles III: The Art of War ⚔️ (planned)
+### Next: v0.40 · Real Battles III: The Art of War ⚔️ (planned)
 
-[Development issue #326](https://github.com/Sukonik/codemark/issues/326) · Optional enemy intelligence expansions; not yet released.
+[Development issue #326](https://github.com/Sukonik/codemark/issues/326) · Optional enemy intelligence expansions; not yet released. The v0.40-forward pipeline retains all remaining Kingdom 8/9, Royal Papercraft V10 and Sovereign Beasts milestones; see [Operation Foundation](plans/ari-operation-foundation.md).
 
 ## v0.39.7.3 · Real Battles II: The World Bites Back
 
