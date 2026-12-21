@@ -23,20 +23,20 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 ## Current release
 
-<!--latest-->v0.40.4 · Legendary Adversaries<!--/latest-->
+<!--latest-->v0.40.5 · Sovereign Beasts I: The Summoning Foundation<!--/latest-->
 
 **[Play it](https://sukonik.github.io/codemark/)** · **[Phone](https://sukonik.github.io/codemark/m/)** · [Release notes](docs/RELEASES.md) · [Guide](docs/release-guides.md)
 
-Enemy Intelligence Phase V introduces three rare named elites with readable two-stage attacks and Bestiary lore.
+Shared dungeon summoning engine for future Sovereign Beasts. Screenshots show an isolated QA fixture; existing bosses remain unchanged.
 
-- Ashen Fang, Rootcrown and Glassveil appear as rare natural elite variants.
-- Two-stage telegraphs and recovery windows reward movement and counterplay.
-- Ground-only identity markers; lore and defeat records in Bestiary.
-- Optional Enemy Intelligence; existing enemy stats and rewards preserved.
+- Data-driven HP phases, locked ground tells and encounter-owned waves.
+- Strict summon cap, finite lifespan, safe spawn locations and clean exit.
+- No summon loot, kill credit or direct attack XP; boss rewards stay separate.
+- Existing Urulok fight and all live dungeons unchanged. New Beast art and encounters follow.
 
 | Desktop | Phone |
 |---|---|
-| ![Gameplay](docs/screenshots/v0.40.4/dire_wolf-desktop.jpg) | <img src="docs/screenshots/v0.40.4/dire_wolf-phone.jpg" alt="Phone gameplay" width="200"> |
+| ![Gameplay](docs/screenshots/v0.40.5/summon-warning-desktop.jpg) | <img src="docs/screenshots/v0.40.5/summon-warning-phone.jpg" alt="Phone gameplay" width="200"> |
 
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
 
