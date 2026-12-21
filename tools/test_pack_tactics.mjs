@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import {packSnapshot,cooperate} from '../js/pack-tactics.js';
+const m=(x,y,kind='bandit',cfg={tactics:'tactical'})=>({kind,x,y,hp:20,cfg,sp:{base:'camp'}});
+const a=m(0,0),b=m(0,20),c=m(10,10,'bow',{spit:{keep:70}});
+assert.deepEqual(cooperate(1,0,a,packSnapshot([a],90,0),90,0),[1,0]);
+let p=packSnapshot([a,b,c],90,0);const v=cooperate(1,0,a,p,90,0);assert.ok(v[1]<0);assert.ok(Math.hypot(...v)<=1.25+1e-8);
+assert.ok(cooperate(-1,0,c,p,90,0)[0]<0);
+assert.equal(packSnapshot([a,{...b,hidden:true},{...b,minion:true},{...b,stunUntil:10}],90,0,1).length,1);
+assert.equal(packSnapshot(Array.from({length:60},()=>m(0,0)),90,0).length,32);
+assert.deepEqual(cooperate(1,0,a,[],90,0),[1,0]);
+console.log('PASS: bounded cooperation, separation, solo fallback, ranged retreat, exclusions');

@@ -1,6 +1,23 @@
 {
  "versions": [
   {
+   "version": "v0.40.1",
+   "name": "Real Battles IV: Enemy Cooperation",
+   "date": "2026-12-21",
+   "commit": "e5088da",
+   "summary": "Optional local pack cooperation adds spaced approach lanes, protective positioning and closer ranged support without changing enemy statistics or spawn counts.",
+   "highlights": [
+    "Coordinated approach and separation for eligible allied land mobs",
+    "Protective units position near ranged allies in the same encounter",
+    "Solo enemies and AddOn-off combat retain existing behavior"
+   ],
+   "screenshots": [
+    "desktop.jpg",
+    "phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.40",
    "name": "Real Battles III: The Art of War",
    "date": "2026-12-21",
