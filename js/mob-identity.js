@@ -54,7 +54,8 @@ export function updateMobIdentity(scene,sl,time,schema,lowMotion=false) {
     }
   }
   const active=t=>t.key!=='shielded'||sl.shield>0;
-  const traits=identityTraits(ad,schema).filter(active);
+  if(v.ad!==ad||v.schema!==schema){v.ad=ad;v.schema=schema;v.traits=identityTraits(ad,schema);}
+  const traits=v.traits.filter(active);
   const prim=traits.slice(0,schema.rules.max_primary_shapes);
   const accent=traits.slice(schema.rules.max_primary_shapes);
   for(const t of prim){
@@ -75,8 +76,8 @@ export function updateMobIdentity(scene,sl,time,schema,lowMotion=false) {
     }
   }
   // Overflow traits keep a tiny accent, never another full shell/ring.
-  accent.forEach((t,i)=>dot(f,hex(t.color),.82,w-2-i*5,-4,2));
+  accent.forEach((t,i)=>{const x=w-2-i*5,c=hex(t.color);if(i%2)f.fillStyle(c,.82).fillTriangle(x-2,-2,x+2,-2,x,-6);else f.lineStyle(1,c,.85).strokeRect(x-2,-6,4,4);});
   if(ad.absolute){line(g,0xf2d990,.85,-w*.65,3,w*.65,3,2);}
-  if(time<(sl.visualShieldBreakUntil||0)){line(f,0x9cecff,.85,-w-2,cy-4,-w+3,cy+3,2);line(f,0x9cecff,.85,w+2,cy-4,w-3,cy+3,2);}
+  if(time<(sl.visualShieldBreakUntil||0)){for(const i of [-1,1]){line(f,0x9cecff,.85,i*(w+2),cy-4,i*(w-3),cy+3,2);line(f,0x9cecff,.7,i*(w+1),cy+6,i*(w+5),cy+10,1.5);}}
   if(time<(sl.visualDrainUntil||0))ring(f,0xc83a4a,.65,0,cy,w*2+3,h*.8,1.3);
 }
