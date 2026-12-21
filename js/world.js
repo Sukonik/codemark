@@ -274,7 +274,7 @@ export class WorldScene extends Phaser.Scene {
     UI.handlers.onOwned = id => { this.makeBanner(id); this.loadCrest(); this.tip('owned'); };
 
     this.off = G.on((type, info) => { if (type === 'prefs') this.applyPrefs(); if (type === 'road') this.paintLampPosts?.(); this.onEvent(type, info); });
-    this.events.once('shutdown', () => { this.off(); this.scale.off('resize', this.onResize, this); });
+    this.events.once('shutdown', () => { cancelElemental(this); clearElementalImpact(this); this.off(); this.scale.off('resize', this.onResize, this); });
 
     this.applyPrefs();
     if (this.sailing) this.showBoat();
