@@ -2333,8 +2333,8 @@ export class WorldScene extends Phaser.Scene {
     }
     return tr[0] || { x: G.S.pos.x, y: G.S.pos.y };
   }
-  allyContext() { return {now:G.nowMin(),hour:G.hourNow(),mode:this.sailing?'boat':G.underwater()?'dive':'land'}; }
-  allyHostile(m,ctx=this.allyContext()) { return hostileTarget(m,ctx) && !(m.cfg.keyHunt&&!m.provoked&&!(G.S.inv.coral_key>0||G.S.inv.scarlet_key>0)); }
+  allyContext() { return {now:G.nowMin(),hour:G.hourNow(),mode:this.sailing?'boat':G.underwater()?'dive':'land',extra:m=>!(m.cfg.keyHunt&&!m.provoked&&!(G.S.inv.coral_key>0||G.S.inv.scarlet_key>0))&&!(m.cfg.jungle&&m.cfg.tier==='common'&&G.songBuff('calmJungle')>0)&&!(!m.provoked&&!m.cfg.dboss&&G.hasPerk('calm')&&(G.RP().calm.tiers||[]).includes(m.cfg.tier))}; }
+  allyHostile(m,ctx=this.allyContext()) { return hostileTarget(m,ctx); }
   updateFollowers(time) {
     const S = G.S, tr = this.trail, last = tr[tr.length - 1], dt = Math.min(0.05, (time - (this.lastFt || time)) / 1000); this.lastFt = time;
     if (!last || Math.hypot(S.pos.x - last.x, S.pos.y - last.y) >= 5) { tr.push({ x: S.pos.x, y: S.pos.y }); if (tr.length > 160) tr.shift(); }
@@ -2465,7 +2465,7 @@ export class WorldScene extends Phaser.Scene {
   }
   followerFight(n, def, time,ctx=this.allyContext()) {
     const S=G.S,settings=S.followers.settings;
-    if (!followerAuto(settings)||n.downUntil||!G.compShown(n.id)||time<(n.hitAt||0))return;
+    if (!followerAuto(settings)||n.downUntil||time<(n.hitAt||0))return;
     const fw=G.followerWeapon(n.id),pattern=followerPattern(settings),range=fw?.ranged?Math.min(190,fw.reach):pattern==='hold'||this.sailing?90:Math.max(36,Math.min(60,fw?.reach||44));
     const best=selectFollowerTarget(this.slimes,n.s,S.pos,range,ctx);if(!best||!this.allyHostile(best,ctx))return;
     if(!fw?.ranged&&pattern!=='hold'&&!this.sailing&&!this.free(best.x,best.y,2,2))return;
