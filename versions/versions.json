@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.40.1.3",
+   "name": "Elemental Combat: Read the Threat",
+   "date": "2026-12-21",
+   "commit": "eb91120",
+   "summary": "Optional elemental attacks turn adapted creature visuals into readable, dodgeable threats. Each attack locks its shape before resolving.",
+   "highlights": [
+    "Eight element profiles with distinct radial, lane and targeted attacks",
+    "300–600 ms visible telegraphs and bounded cooldowns",
+    "Only one active elemental windup at a time; no overlapping beams",
+    "AddOn-off and boss combat unchanged; ice briefly chills on hit"
+   ],
+   "screenshots": [
+    "fire-desktop.jpg",
+    "fire-phone.jpg",
+    "ice-desktop.jpg",
+    "ice-phone.jpg",
+    "light-desktop.jpg",
+    "light-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.40.1.2",
    "name": "Mob Identity: The Silent Bestiary",
    "date": "2026-12-21",
