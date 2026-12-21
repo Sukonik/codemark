@@ -1,0 +1,1143 @@
+{
+  "source_commit": "1d73938788ba85be1f18b2ab5a035976975892e3",
+  "source_path": "docs/lore/characters.json",
+  "source_blob": "e021260a930c26349dfd501765b04325c32931c4",
+  "rows": [
+    [
+      "Story characters",
+      "Jonathan \"Jon\" Saphir"
+    ],
+    [
+      "Story characters",
+      "Alexander \"Alex\""
+    ],
+    [
+      "Story characters",
+      "Georgy"
+    ],
+    [
+      "Story characters",
+      "Lumen"
+    ],
+    [
+      "Story characters",
+      "Oren"
+    ],
+    [
+      "Story characters",
+      "Bram"
+    ],
+    [
+      "Story characters",
+      "Mara"
+    ],
+    [
+      "Story characters",
+      "Hilde"
+    ],
+    [
+      "Story characters",
+      "Ace"
+    ],
+    [
+      "Story characters",
+      "Carl"
+    ],
+    [
+      "Story characters",
+      "Mason"
+    ],
+    [
+      "Story characters",
+      "Jake"
+    ],
+    [
+      "Story characters",
+      "Gia"
+    ],
+    [
+      "Story characters",
+      "Julie"
+    ],
+    [
+      "Story characters",
+      "Max"
+    ],
+    [
+      "Story characters",
+      "Ivan"
+    ],
+    [
+      "Kings",
+      "Aldric Valcrest"
+    ],
+    [
+      "Kings",
+      "Rasheed Sahrani"
+    ],
+    [
+      "Kings",
+      "Konrad Ehlert"
+    ],
+    [
+      "Kings",
+      "Haldor Yun"
+    ],
+    [
+      "Kings",
+      "Dorian Thalass"
+    ],
+    [
+      "Kings",
+      "Lucien Marais"
+    ],
+    [
+      "Kings",
+      "Aurel Vane"
+    ],
+    [
+      "Kings",
+      "Borin Deepstone"
+    ],
+    [
+      "Queens",
+      "Elinor Valcrest"
+    ],
+    [
+      "Queens",
+      "Ysolde Sahrani"
+    ],
+    [
+      "Queens",
+      "Mila Ehlert"
+    ],
+    [
+      "Queens",
+      "Mei Yun"
+    ],
+    [
+      "Queens",
+      "Nerissa Thalass"
+    ],
+    [
+      "Queens",
+      "Odile Marais"
+    ],
+    [
+      "Queens",
+      "Thessaly Vane"
+    ],
+    [
+      "Queens",
+      "Hildra Deepstone"
+    ],
+    [
+      "Princes",
+      "Cedric Valcrest"
+    ],
+    [
+      "Princes",
+      "Rowan Valcrest"
+    ],
+    [
+      "Princes",
+      "Garrick Valcrest"
+    ],
+    [
+      "Princes",
+      "Felix Valcrest"
+    ],
+    [
+      "Princes",
+      "Zahir Sahrani"
+    ],
+    [
+      "Princes",
+      "Idris Sahrani"
+    ],
+    [
+      "Princes",
+      "Lukas Ehlert"
+    ],
+    [
+      "Princes",
+      "Henrik Ehlert"
+    ],
+    [
+      "Princes",
+      "Jin Yun"
+    ],
+    [
+      "Princes",
+      "Kael Yun"
+    ],
+    [
+      "Princes",
+      "Marco Thalass"
+    ],
+    [
+      "Princes",
+      "Leandro Thalass"
+    ],
+    [
+      "Princes",
+      "Teo Thalass"
+    ],
+    [
+      "Princes",
+      "Remy Marais"
+    ],
+    [
+      "Princes",
+      "Bastien Marais"
+    ],
+    [
+      "Princes",
+      "Caius Vane"
+    ],
+    [
+      "Princes",
+      "Durik Deepstone"
+    ],
+    [
+      "Princes",
+      "Torvin Deepstone"
+    ],
+    [
+      "Princesses",
+      "Isolde Valcrest"
+    ],
+    [
+      "Princesses",
+      "Maren Valcrest"
+    ],
+    [
+      "Princesses",
+      "Clara Valcrest"
+    ],
+    [
+      "Princesses",
+      "Liesel Valcrest"
+    ],
+    [
+      "Princesses",
+      "Amira Sahrani"
+    ],
+    [
+      "Princesses",
+      "Leyla Sahrani"
+    ],
+    [
+      "Princesses",
+      "Nadia Sahrani"
+    ],
+    [
+      "Princesses",
+      "Greta Ehlert"
+    ],
+    [
+      "Princesses",
+      "Anja Ehlert"
+    ],
+    [
+      "Princesses",
+      "Hana Yun"
+    ],
+    [
+      "Princesses",
+      "Sora Yun"
+    ],
+    [
+      "Princesses",
+      "Coralie Thalass"
+    ],
+    [
+      "Princesses",
+      "Delphine Thalass"
+    ],
+    [
+      "Princesses",
+      "Celeste Marais"
+    ],
+    [
+      "Princesses",
+      "Noemie Marais"
+    ],
+    [
+      "Princesses",
+      "Lyra Vane"
+    ],
+    [
+      "Princesses",
+      "Gilda Deepstone"
+    ],
+    [
+      "Princesses",
+      "Ketta Deepstone"
+    ],
+    [
+      "Mages",
+      "Ignatia Cole"
+    ],
+    [
+      "Mages",
+      "Pell Marrow"
+    ],
+    [
+      "Mages",
+      "Gorran Flint"
+    ],
+    [
+      "Mages",
+      "Sabine Aure"
+    ],
+    [
+      "Mages",
+      "Theo Lark"
+    ],
+    [
+      "Mages",
+      "Magda Voss"
+    ],
+    [
+      "Mages",
+      "Oskar Brandt"
+    ],
+    [
+      "Mages",
+      "Selene Maro"
+    ],
+    [
+      "Mages",
+      "Agathe Bayard"
+    ],
+    [
+      "Mages",
+      "Nyx Calder"
+    ],
+    [
+      "Mages",
+      "Ansel Gray"
+    ],
+    [
+      "Mages",
+      "Farah Nouri"
+    ],
+    [
+      "Mages",
+      "Ilse Werner"
+    ],
+    [
+      "Mages",
+      "Ruo Lan"
+    ],
+    [
+      "Mages",
+      "Pearl Sandoval"
+    ],
+    [
+      "Mages",
+      "Juniper Hale"
+    ],
+    [
+      "Mages",
+      "Esme Dufresne"
+    ],
+    [
+      "Mages",
+      "Auguste Dufresne"
+    ],
+    [
+      "Mages",
+      "Varek Sorn"
+    ],
+    [
+      "Mages",
+      "Hollis Crane"
+    ],
+    [
+      "Knights",
+      "Galen Ashford"
+    ],
+    [
+      "Knights",
+      "Rosalind Hart"
+    ],
+    [
+      "Knights",
+      "Callum Reed"
+    ],
+    [
+      "Knights",
+      "Odette Laine"
+    ],
+    [
+      "Knights",
+      "Bastian Krol"
+    ],
+    [
+      "Knights",
+      "Ingrid Falk"
+    ],
+    [
+      "Knights",
+      "Kofi Mensah"
+    ],
+    [
+      "Knights",
+      "Samira Haddad"
+    ],
+    [
+      "Knights",
+      "Ragnar Holt"
+    ],
+    [
+      "Knights",
+      "Yuna Ishikawa"
+    ],
+    [
+      "Knights",
+      "Alonso Reyes"
+    ],
+    [
+      "Knights",
+      "Marina Costa"
+    ],
+    [
+      "Knights",
+      "Jacques Thibodeaux"
+    ],
+    [
+      "Knights",
+      "Lisette Boudreau"
+    ],
+    [
+      "Knights",
+      "Hugh Barrow"
+    ],
+    [
+      "Knights",
+      "Tamsin Wells"
+    ],
+    [
+      "Knights",
+      "Edric Stone"
+    ],
+    [
+      "Knights",
+      "Elodie March"
+    ],
+    [
+      "Knights",
+      "Darius Kane"
+    ],
+    [
+      "Knights",
+      "Aurelia Sol"
+    ],
+    [
+      "Lords",
+      "Edmund Ravelle"
+    ],
+    [
+      "Lords",
+      "Rupert Ravelle"
+    ],
+    [
+      "Lords",
+      "Silas Dunmore"
+    ],
+    [
+      "Lords",
+      "Ferris Dunmore"
+    ],
+    [
+      "Lords",
+      "Benedict Ashcombe"
+    ],
+    [
+      "Lords",
+      "Owen Ashcombe"
+    ],
+    [
+      "Lords",
+      "Corvin Morrow"
+    ],
+    [
+      "Lords",
+      "Quentin Morrow"
+    ],
+    [
+      "Lords",
+      "Magnus Caddell"
+    ],
+    [
+      "Lords",
+      "Hal Penhallow"
+    ],
+    [
+      "Lords",
+      "Tobias Penhallow"
+    ],
+    [
+      "Lords",
+      "Kasim Sareth"
+    ],
+    [
+      "Lords",
+      "Elias Ilmaren"
+    ],
+    [
+      "Lords",
+      "Viktor Kessler"
+    ],
+    [
+      "Lords",
+      "Aren Brannoch"
+    ],
+    [
+      "Lords",
+      "Cassian Velaris"
+    ],
+    [
+      "Lords",
+      "Rafael Velaris"
+    ],
+    [
+      "Lords",
+      "Armand Mirelle"
+    ],
+    [
+      "Lords",
+      "Gideon Tolland"
+    ],
+    [
+      "Lords",
+      "Septimus Corvane"
+    ],
+    [
+      "Ladies",
+      "Margery Ravelle"
+    ],
+    [
+      "Ladies",
+      "Celia Ravelle"
+    ],
+    [
+      "Ladies",
+      "Agnes Dunmore"
+    ],
+    [
+      "Ladies",
+      "Imogen Ashcombe"
+    ],
+    [
+      "Ladies",
+      "Bryony Ashcombe"
+    ],
+    [
+      "Ladies",
+      "Seraphine Morrow"
+    ],
+    [
+      "Ladies",
+      "Beatrix Caddell"
+    ],
+    [
+      "Ladies",
+      "Philippa Penhallow"
+    ],
+    [
+      "Ladies",
+      "Yasmin Sareth"
+    ],
+    [
+      "Ladies",
+      "Nadira Sareth"
+    ],
+    [
+      "Ladies",
+      "Thea Ilmaren"
+    ],
+    [
+      "Ladies",
+      "Helga Kessler"
+    ],
+    [
+      "Ladies",
+      "Saskia Kessler"
+    ],
+    [
+      "Ladies",
+      "Moira Brannoch"
+    ],
+    [
+      "Ladies",
+      "Ondine Velaris"
+    ],
+    [
+      "Ladies",
+      "Valentina Velaris"
+    ],
+    [
+      "Ladies",
+      "Rosalie Mirelle"
+    ],
+    [
+      "Ladies",
+      "Fiona Tolland"
+    ],
+    [
+      "Ladies",
+      "Livia Corvane"
+    ],
+    [
+      "Ladies",
+      "Octavia Corvane"
+    ],
+    [
+      "Unique nobles",
+      "Pip Tolland"
+    ],
+    [
+      "Unique nobles",
+      "Vesna Kray"
+    ],
+    [
+      "Unique nobles",
+      "Ambrose Halden"
+    ],
+    [
+      "Unique nobles",
+      "Lio Fenwick"
+    ],
+    [
+      "Unique nobles",
+      "Ama Owusu"
+    ],
+    [
+      "Unique nobles",
+      "Greer Locke"
+    ],
+    [
+      "Unique nobles",
+      "Matthias Rook"
+    ],
+    [
+      "Unique nobles",
+      "Juno Abara"
+    ],
+    [
+      "Unique nobles",
+      "Osric Blackwell"
+    ],
+    [
+      "Unique nobles",
+      "Ermengarde Pike"
+    ],
+    [
+      "Guild leaders",
+      "Saffi Morad"
+    ],
+    [
+      "Guild leaders",
+      "Brunna Halvek"
+    ],
+    [
+      "Guild leaders",
+      "Teodor Vass"
+    ],
+    [
+      "Guild leaders",
+      "Gwen Barleycote"
+    ],
+    [
+      "Guild leaders",
+      "Orrin Slate"
+    ],
+    [
+      "Guild leaders",
+      "Ines Calloway"
+    ],
+    [
+      "Guild leaders",
+      "Mirella Ondine"
+    ],
+    [
+      "Guild leaders",
+      "Tobin Marsh"
+    ],
+    [
+      "Guild leaders",
+      "Cassius Drey"
+    ],
+    [
+      "Guild leaders",
+      "Wren Halloway"
+    ],
+    [
+      "Unique NPCs",
+      "Tilly Burrows"
+    ],
+    [
+      "Unique NPCs",
+      "Barnaby Tuck"
+    ],
+    [
+      "Unique NPCs",
+      "Corbin Lowe"
+    ],
+    [
+      "Unique NPCs",
+      "Nell Harrow"
+    ],
+    [
+      "Unique NPCs",
+      "Nils Ottar"
+    ],
+    [
+      "Unique NPCs",
+      "Hamish Craig"
+    ],
+    [
+      "Unique NPCs",
+      "Mags Copperpot"
+    ],
+    [
+      "Unique NPCs",
+      "Bo Kettering"
+    ],
+    [
+      "Unique NPCs",
+      "Ezra Quill"
+    ],
+    [
+      "Unique NPCs",
+      "Sunny Abiola"
+    ],
+    [
+      "Unique NPCs",
+      "Kiran Basu"
+    ],
+    [
+      "Unique NPCs",
+      "Pim Sorrel"
+    ],
+    [
+      "Unique NPCs",
+      "Lark Whitlow"
+    ],
+    [
+      "Unique NPCs",
+      "Ottilie Fenn"
+    ],
+    [
+      "Unique NPCs",
+      "Mira Tal"
+    ],
+    [
+      "Unique NPCs",
+      "Odo Brisk"
+    ],
+    [
+      "Unique NPCs",
+      "Caspar Wynn"
+    ],
+    [
+      "Unique NPCs",
+      "Lin Sato"
+    ],
+    [
+      "Unique NPCs",
+      "Rosa Lindqvist"
+    ],
+    [
+      "Unique NPCs",
+      "Zara Okafor"
+    ],
+    [
+      "Unique NPCs",
+      "Yusuf Kaya"
+    ],
+    [
+      "Unique NPCs",
+      "Dot Pennywhistle"
+    ],
+    [
+      "Unique NPCs",
+      "Sully Brent"
+    ],
+    [
+      "Unique NPCs",
+      "Sable Thorne"
+    ],
+    [
+      "Unique NPCs",
+      "Wilhelmina Grout"
+    ],
+    [
+      "Unique NPCs",
+      "Moss Underbough"
+    ],
+    [
+      "Unique NPCs",
+      "Fen Ashby"
+    ],
+    [
+      "Unique NPCs",
+      "Abel Strand"
+    ],
+    [
+      "Unique NPCs",
+      "Rafa Dominguez"
+    ],
+    [
+      "Unique NPCs",
+      "Esperanza Luz"
+    ],
+    [
+      "Unique NPCs",
+      "Inez Montoya"
+    ],
+    [
+      "Unique NPCs",
+      "Jory Flynn"
+    ],
+    [
+      "Unique NPCs",
+      "Gus Ferro"
+    ],
+    [
+      "Unique NPCs",
+      "Ida Mbeki"
+    ],
+    [
+      "Unique NPCs",
+      "Petra Vance"
+    ],
+    [
+      "Unique NPCs",
+      "Isadora Kael"
+    ],
+    [
+      "Combat guild leaders",
+      "Valeria Stormcrest"
+    ],
+    [
+      "Combat guild leaders",
+      "Sigrun Bjorn"
+    ],
+    [
+      "Combat guild leaders",
+      "Kaia Marlowe"
+    ],
+    [
+      "Combat guild leaders",
+      "Zainab Qadir"
+    ],
+    [
+      "Combat guild leaders",
+      "Maeve Corrigan"
+    ],
+    [
+      "Combat guild leaders",
+      "Vera Lindt"
+    ],
+    [
+      "Combat guild leaders",
+      "Odessa Moreau"
+    ],
+    [
+      "Combat guild leaders",
+      "Tova Grimsdottir"
+    ],
+    [
+      "Combat guild leaders",
+      "Tariq Mansour"
+    ],
+    [
+      "Combat guild leaders",
+      "Brennan Oakes"
+    ],
+    [
+      "Combat guild leaders",
+      "Bolverk Stonefist"
+    ],
+    [
+      "Combat guild leaders",
+      "Nikos Andreou"
+    ],
+    [
+      "Independent vassals and landholders",
+      "Elowen Frostvale"
+    ],
+    [
+      "Independent vassals and landholders",
+      "Dorian Greyhaven"
+    ],
+    [
+      "Independent vassals and landholders",
+      "Sabira al-Najm"
+    ],
+    [
+      "Independent vassals and landholders",
+      "Elias Sableford"
+    ],
+    [
+      "Independent vassals and landholders",
+      "Marceline Vautrin"
+    ],
+    [
+      "Independent vassals and landholders",
+      "Tarek Vossan"
+    ],
+    [
+      "Independent vassals and landholders",
+      "Ayumi Takahara"
+    ],
+    [
+      "Independent vassals and landholders",
+      "Rolf Emberstone"
+    ],
+    [
+      "Independent vassals and landholders",
+      "Leona Virelli"
+    ],
+    [
+      "Independent vassals and landholders",
+      "Bastien Rochefort"
+    ],
+    [
+      "Independent vassals and landholders",
+      "Noura Kesri"
+    ],
+    [
+      "Independent vassals and landholders",
+      "Ilaria del Mare"
+    ],
+    [
+      "Independent merchants and hospitality",
+      "Anika Wrenford"
+    ],
+    [
+      "Independent merchants and hospitality",
+      "Silas Bellweather"
+    ],
+    [
+      "Independent merchants and hospitality",
+      "Mina Calderon"
+    ],
+    [
+      "Independent merchants and hospitality",
+      "Jarek Tidewell"
+    ],
+    [
+      "Independent merchants and hospitality",
+      "Nadia El-Amin"
+    ],
+    [
+      "Independent merchants and hospitality",
+      "Hassan Belqir"
+    ],
+    [
+      "Independent merchants and hospitality",
+      "Claudia Renn"
+    ],
+    [
+      "Independent merchants and hospitality",
+      "Marek Holtzen"
+    ],
+    [
+      "Independent merchants and hospitality",
+      "Bianca Orsini"
+    ],
+    [
+      "Independent merchants and hospitality",
+      "Jules Marceau"
+    ],
+    [
+      "Independent merchants and hospitality",
+      "Camila Reyes"
+    ],
+    [
+      "Independent merchants and hospitality",
+      "Mateo Solano"
+    ],
+    [
+      "Artisans and builders",
+      "Iris Fenlock"
+    ],
+    [
+      "Artisans and builders",
+      "Dane Mercer"
+    ],
+    [
+      "Artisans and builders",
+      "Sana Osei"
+    ],
+    [
+      "Artisans and builders",
+      "Freya Stahl"
+    ],
+    [
+      "Artisans and builders",
+      "Keiko Han"
+    ],
+    [
+      "Artisans and builders",
+      "Dagna Flintvein"
+    ],
+    [
+      "Artisans and builders",
+      "Nerio Bellacqua"
+    ],
+    [
+      "Artisans and builders",
+      "Adele Roux"
+    ],
+    [
+      "Artisans and builders",
+      "Marisol Vega"
+    ],
+    [
+      "Artisans and builders",
+      "Gunnar Slatehand"
+    ],
+    [
+      "Retirees and elders",
+      "Mabel Thornwick"
+    ],
+    [
+      "Retirees and elders",
+      "Ronan Blacktide"
+    ],
+    [
+      "Retirees and elders",
+      "Esther Flint"
+    ],
+    [
+      "Retirees and elders",
+      "Adil Rahman"
+    ],
+    [
+      "Retirees and elders",
+      "Helene Krantz"
+    ],
+    [
+      "Retirees and elders",
+      "Tomasz Ironwood"
+    ],
+    [
+      "Retirees and elders",
+      "Yrsa Flintbraid"
+    ],
+    [
+      "Retirees and elders",
+      "Alessandra Neri"
+    ],
+    [
+      "Retirees and elders",
+      "Emile Bisset"
+    ],
+    [
+      "Retirees and elders",
+      "Sonia Batista"
+    ],
+    [
+      "Wanderers and independent adventurers",
+      "Rhea Nightingale"
+    ],
+    [
+      "Wanderers and independent adventurers",
+      "Malik Stonepath"
+    ],
+    [
+      "Wanderers and independent adventurers",
+      "Nessa Windmere"
+    ],
+    [
+      "Wanderers and independent adventurers",
+      "Tobias Reedwalker"
+    ],
+    [
+      "Wanderers and independent adventurers",
+      "Aiko Sunward"
+    ],
+    [
+      "Wanderers and independent adventurers",
+      "Dante Corallin"
+    ],
+    [
+      "Wanderers and independent adventurers",
+      "Edda Northstar"
+    ],
+    [
+      "Wanderers and independent adventurers",
+      "Mikhail Dusk"
+    ],
+    [
+      "Wanderers and independent adventurers",
+      "Salma Iqbal"
+    ],
+    [
+      "Wanderers and independent adventurers",
+      "Oona Bramble"
+    ],
+    [
+      "Civic specialists and free stewards",
+      "Leif Mossman"
+    ],
+    [
+      "Civic specialists and free stewards",
+      "Safiya Darzi"
+    ],
+    [
+      "Civic specialists and free stewards",
+      "Elsa Kern"
+    ],
+    [
+      "Civic specialists and free stewards",
+      "Naomi Frost"
+    ],
+    [
+      "Civic specialists and free stewards",
+      "Pavel Deepwell"
+    ],
+    [
+      "Civic specialists and free stewards",
+      "Lina Verdant"
+    ],
+    [
+      "Civic specialists and free stewards",
+      "Tess Navarro"
+    ],
+    [
+      "Oriomark terminal instructors",
+      "Serin Aster"
+    ],
+    [
+      "Oriomark terminal instructors",
+      "Elara Vossmere"
+    ],
+    [
+      "Oriomark terminal instructors",
+      "Orin Valehart"
+    ],
+    [
+      "Gloomwild (proposed, v0.11)",
+      "Dr. Ignatius Brightwater"
+    ],
+    [
+      "Gloomwild (proposed, v0.11)",
+      "Calla Ferreira"
+    ],
+    [
+      "Gloomwild (proposed, v0.11)",
+      "Odessa Lowell"
+    ],
+    [
+      "Gloomwild (proposed, v0.11)",
+      "Fern Delacroix"
+    ]
+  ]
+}
