@@ -4,6 +4,18 @@
 
 Newest first. Every release stays playable at its own link.
 
+## v0.40.2 · Real Battles IV: Intelligent Bosses
+
+Enemy Intelligence gives established bosses individual movement and attack priorities, with readable windups and preserved weak points.
+
+- Distinct approaches for duelists, giants and breath bosses
+- Locked breath sectors, slam boundaries and dash direction markers
+- Cerberus lunge priority and Zevi ranged counterplay; Urulok unchanged
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.2/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.2/m/)
+
+![Gameplay](screenshots/v0.40.2/ash_golem-desktop.jpg)
+
 ## v0.40.1.4 · Elemental Combat IV: Clarity and Counterplay
 
 Refined non-text mob identity and readable elemental attack impacts.

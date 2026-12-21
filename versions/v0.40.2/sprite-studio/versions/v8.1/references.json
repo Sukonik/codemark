@@ -1,0 +1,67 @@
+{
+  "version": "8.1",
+  "purpose": "V8.2 data points and immutable source references",
+  "baselineCommit": "2482f7afbbbb41151fb306201f5cd44421716456",
+  "editions": [
+    {
+      "version": "6",
+      "page": "../v6/",
+      "files": [
+        "../v6/roster.json",
+        "../v6/roster-presets.json",
+        "../v6/roster-audit.json",
+        "../v6/lore.js",
+        "../v6/engine.js",
+        "../v6/art.js"
+      ],
+      "use": "Character identity, species/age metadata, canonical roster, motion and quality benchmark"
+    },
+    {
+      "version": "8",
+      "page": "../v8/",
+      "files": [
+        "../v8/engine.js",
+        "../v8/art.js",
+        "../v2/catalog.js",
+        "../v3/engine.js"
+      ],
+      "use": "Legacy source IDs, asset taxonomy, recipes and prior visual comparison"
+    },
+    {
+      "version": "8.1",
+      "page": "./",
+      "files": [
+        "catalog.json",
+        "art.js",
+        "studio.js",
+        "HANDOFF.md"
+      ],
+      "use": "New stable papercraft IDs and renderer"
+    }
+  ],
+  "tinySwords": {
+    "source": "https://pixelfrog-assets.itch.io/tiny-swords",
+    "archive": "Tiny Swords (Free Pack).zip",
+    "sha256": "764a511f6cd5d0b844d93dc02cf39f9ea3f5f3b9b0f19afbba2dfab6bd2a0464",
+    "counts": {
+      "units": 230,
+      "terrain": 72,
+      "buildings": 40,
+      "ui": 77,
+      "fx": 9
+    },
+    "note": "428 files include 18 editable masters and animation sheets, not 428 distinct designs. Reference only; no redistributed source files."
+  },
+  "next": {
+    "target": "428+ original catalog entries over staged expansion, not completed",
+    "dataPoints": [
+      "stable source ID mapping to V8 origin/category/variant and V6 preset_name where applicable",
+      "palette variants separate from unique shapes",
+      "asset-family template",
+      "animation rows and actual frame count",
+      "tile seam and pivot validation",
+      "browser and mobile performance",
+      "visual comparison with V6"
+    ]
+  }
+}
