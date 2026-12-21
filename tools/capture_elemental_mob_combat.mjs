@@ -1,5 +1,5 @@
 import {chromium} from 'playwright';import assert from 'node:assert/strict';import {mkdirSync} from 'node:fs';
-const dir='docs/screenshots/v0.40.1.3';mkdirSync(dir,{recursive:true});const browser=await chromium.launch({headless:true});
+const dir='docs/screenshots/'+(process.argv[2]||'v0.40.1.3');mkdirSync(dir,{recursive:true});const browser=await chromium.launch({headless:true});
 try{for(const phone of [false,true]){
  const ctx=await browser.newContext({viewport:phone?{width:390,height:844}:{width:1100,height:760},isMobile:phone,hasTouch:phone}),p=await ctx.newPage(),errors=[];
  p.on('pageerror',e=>errors.push(e.message));await p.goto('http://127.0.0.1:8765/'+(phone?'m/':''),{waitUntil:'domcontentloaded'});
@@ -13,6 +13,7 @@ try{for(const phone of [false,true]){
   await p.waitForFunction(e=>CODEMARK_GAME().scene.getScene('world').elementalCast?.profile.element===e,element,{timeout:8000,polling:'raf'});
   await p.screenshot({path:dir+'/'+element+'-'+(phone?'phone':'desktop')+'.jpg',type:'jpeg',quality:90});
   await p.waitForFunction(()=>!CODEMARK_GAME().scene.getScene('world').elementalCast,{timeout:5000});
+  if(process.argv[2]==='v0.40.1.4'&&element==='light'){await p.waitForFunction(()=>CODEMARK_GAME().scene.getScene('world').elementalImpact?.profile.element==='light',{timeout:2000});await p.screenshot({path:dir+'/impact-'+(phone?'phone':'desktop')+'.jpg',type:'jpeg',quality:90});}
  }
  assert.deepEqual(errors,[]);await ctx.close();
 }}finally{await browser.close();}
