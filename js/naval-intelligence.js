@@ -39,7 +39,7 @@ export function waterLine(free,x,y,px,py){
 }
 export function navalGeometry(p,sl,player,reach){
  const range=reach+12;
- return attackGeometry({shape:p.shape,range,width:Math.max(8,reach*.25),radius:p.shape==='self'?reach:Math.max(14,reach*.32)},sl.x,sl.y,player.x,player.y);
+ return attackGeometry({shape:p.shape,range,width:Math.max(8,reach*.25),radius:p.shape==='self'?reach:Math.max(19,reach*.32)},sl.x,sl.y,player.x,player.y);
 }
 export function cancelNaval(sc){const a=sc.navalCast;if(a){if(a.gfx?.scene)a.gfx.destroy();sc.navalCast=null;}}
 export function updateNavalEffects(sc,enabled,mode,time){
@@ -62,7 +62,7 @@ function draw(g,q,p){
 export function navalTick(sc,sl,time,player,reach,eligible,mode,clearPath,strike){
  const a=sc.navalCast,p=navalProfile(sl.kind);
  if(a?.owner===sl){
-  if(!eligible||mode!==a.mode||Math.hypot(player.x-sl.x,player.y-sl.y)>reach+90||Math.hypot(sl.x-a.x,sl.y-a.y)>8){cancelNaval(sc);return true;}
+  if(!eligible||mode!==a.mode||Math.hypot(player.x-sl.x,player.y-sl.y)>reach+90||Math.hypot(sl.x-a.x,sl.y-a.y)>8){cancelNaval(sc);sl.hitAt=time;return true;}
   if(time<a.end)return true;
   const hit=attackContains(a.geometry,player.x,player.y)&&clearPath(sl.x,sl.y,player.x,player.y);
   cancelNaval(sc);sc.navalNext=time+350;sl.hitAt=time;if(hit)strike();return true;
@@ -70,6 +70,6 @@ export function navalTick(sc,sl,time,player,reach,eligible,mode,clearPath,strike
  if(!eligible||!p.shape||a||time<(sc.navalNext||0)||time-sl.hitAt<=(sl.cfg.hitMs||1300))return false;
  const d=Math.hypot(player.x-sl.x,player.y-sl.y);
  if(d>reach||!clearPath(sl.x,sl.y,player.x,player.y))return false;
- const geometry=navalGeometry(p,sl,player,reach),gfx=sc.add.graphics().setDepth(sl.y-1);
+ const geometry=navalGeometry(p,sl,player,reach),gfx=sc.add.graphics().setDepth(Math.max(sl.y,player.y)+4);
  draw(gfx,geometry,p);sc.navalCast={owner:sl,geometry,gfx,end:time+p.ms,mode,x:sl.x,y:sl.y};return true;
 }
