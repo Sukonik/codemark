@@ -1,16 +1,18 @@
-# The Twelve Sovereign Beasts 👑
+# CODEMARK: The Twelve Sovereign Beasts 👑
 
-**Cole handoff | Future expansion | DRAFT, 2026-12-20**
+**Cole handoff, consolidated design revision | Future expansion | DRAFT lore, 2026-12-20**
 
-[Nate's tracking issue #340](https://github.com/Sukonik/codemark/issues/340) · [Summoning #341](https://github.com/Sukonik/codemark/issues/341) · [Wardok #343](https://github.com/Sukonik/codemark/issues/343) · [Roster and MarkBook #342](https://github.com/Sukonik/codemark/issues/342) · [Back to roadmap](remaining-roadmap.md)
+[Tracking #340](https://github.com/Sukonik/codemark/issues/340) · [Summoning #341](https://github.com/Sukonik/codemark/issues/341) · [Roster / Hidden Seven #342](https://github.com/Sukonik/codemark/issues/342) · [Wardok pilot #343](https://github.com/Sukonik/codemark/issues/343) · [Veyron #349](https://github.com/Sukonik/codemark/issues/349) · [Sunvar #347](https://github.com/Sukonik/codemark/issues/347) · [Tamer #348](https://github.com/Sukonik/codemark/issues/348) · [Boar Inn #346](https://github.com/Sukonik/codemark/issues/346) · [PR #344](https://github.com/Sukonik/codemark/pull/344) · [Roadmap](remaining-roadmap.md)
 
-## 1. Direction from Nate
+> **Spoilers:** this internal design document reveals all seven hidden identities and the four endgame unlocks. Keep the public README spoiler-light. All third-party character references are text-only; use original art, not reference screenshots or reproduced franchise assets.
 
-Build a collection of twelve original legendary beasts loosely inspired by the Chinese zodiac. Each rules its own discoverable dungeon and can summon related mobs from CodeMark during combat. Kingdoms 8 and 9 should host a larger share, drawing on the game's existing Asian-inspired regions, while earlier kingdoms retain compelling reasons to revisit. This is an original CodeMark mythology, not a literal portrayal of zodiac folklore.
+## 1. Direction from Nate (supersedes previous roster)
 
-Urulok, the Great Fire Drake, remains the Dragon and stays in his existing Kingdom 6 encounter. Grand Wardok is the Rooster candidate and the first proposed new Sovereign. The other names, regional sites, abilities, reward values and release order are provisional pending Nate's review.
+Twelve original zodiac-inspired legendary beasts, each with its own dungeon and individually designed combat. Seven have secret humanoid identities: **five adult female followers, two adult male followers, five pure monsters.** The seven special followers unlock ONLY by defeating their corresponding Sovereign monster form. All are introduced within K1–K5, with Fen and Rav in K2, Sery and Skar in K4. Ten bosses summon related combat-capable mobs; Urulok and Veyron explicitly do not. Urulok remains entirely unchanged in K6, including his existing poses and attacks. K8 Jade houses Veyron and Sunvar; K9 Platinum houses Grand Wardok and Borugath. The four late-game pure monsters each permanently unlock a distinct post-story gameplay system.
 
-**Do not schedule or implement this entire expansion as part of v0.40.** The current baseline is v0.39.8.1 Living Wilds; the Kingdom 9, Platinum Society and Heraldic Accord roadmap takes precedence. No numbered release assigned. This concept is not an automated daily-build queue entry.
+The side story is **The Covenant of the Hidden Seven**, expanding CodeMark's house, crest, follower, kinship and legacy themes. The five women retain Nate's requested names, complexion, hair, eye color and broad fashion directions; seven humanoid designs are original adult characters. Six additional independent companions are proposed, for thirteen potential new followers total. The exact sites, combat tuning, names of new mechanics, secondary character details and reward amounts remain draft unless explicitly approved.
+
+**Scheduling:** this is an unscheduled future plan, not a numbered v0.40 release or automatic daily-build job. Preserve existing K8/K9, Platinum Society, Heraldic Accord and Real Battles III work. No deploy, version bump or gameplay changes in planning PR.
 
 ## 2. Art reference: Grand Wardok
 
@@ -32,28 +34,75 @@ Nate supplied `wardock.webp` as the original art direction: red, orange and obsi
 
 Reuse the existing art in place rather than duplicating or changing it. Urulok's 547 x 350 *display* size (80 px NPC reference), bottom-center anchor, transparent right-facing art, pose-specific effect origins and fallback/base pose provide a useful precedent. Do not copy his exact hitboxes or mechanics for Wardok.
 
-## 4. Proposed full roster
+## 4. Definitive placement and design roster
 
-| Sign | Original Sovereign | Region (draft) | Dungeon (draft) | Summon family and encounter identity |
-| --- | --- | --- | --- | --- |
-| Rat | Skarvok, the Hollow King | K8 | Abandoned Granary | Rodents; swarming and tunnels |
-| Ox | Tauragon, the Iron Horn | K8 | Mountain Fortress | Bulls/armored allies; telegraphed charges |
-| Tiger | Ravash, the Golden Fang | K8 | Bamboo Temple | Tigers/wildcats; ambush and pounce |
-| Rabbit | Lunareth, the Moon Hare | K9 | Lunar Sanctuary | Hares/illusion creatures; magical decoys |
-| Dragon | Urulok, the Great Fire Drake | K6 | Urulok's Hoard (existing) | Existing fight unchanged; lesser drakes/fire mobs only in future optional retrofit |
-| Snake | Serynth, the Jade Serpent | K8 | Flooded Serpent Shrine | Snakes/venom creatures; poison zones |
-| Horse | Veyron, the Storm Stallion | K4 | Thunderpeak Ruins | Equine/spectral creatures; lightning and charges |
-| Goat | Arkamor, the Mountain Sovereign | K5 | Sacred Mountain Cavern | Mountain goats/stone creatures; defense and knockback |
-| Monkey | Sunvar, the Golden Trickster | K9 | Lost Jungle Palace | Monkeys; decoys and temporary buff disruption |
-| Rooster | Grand Wardok, the Sovereign of Embers | K9 | Volcanic Sky Temple | Predatory birds/firebirds; wing gusts and aerial dive |
-| Dog | Fenrath, the Eternal Guardian | K7 | Royal Sanctuary | Wolves/hounds; coordinated pursuit |
-| Pig | Borugath, the Earthbreaker | K9 | Buried Earthen Palace | Wild boars; tremors and earth attacks |
+| Kingdom | Sovereign | Sign | Dungeon (proposed) | Type / summons | Permanent unlock |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 Aldermark | Arkamor, the Mountain Sovereign | Goat | Forgotten Mountain Vault | Female, summons goats/stone guardians | Ark |
+| 2 Lyceria | Fenrath, the Eternal Guardian | Dog | Sanctuary of the Silver Fang | Female, summons wolves/hounds | Fen |
+| 2 Lyceria | Ravash, the Golden Fang | Tiger | Temple of the Golden Fang | Male, summons wildcats | Rav |
+| 3 Voltgard | Tauragon, the Iron Horn | Ox | The Ironworks Below | Female, summons bulls/forge guardians | Tau |
+| 4 Yuhold | Serynth, the Jade Serpent | Snake | Palace Beneath the Sand | Female, summons serpents | Sery |
+| 4 Yuhold | Skarvok, the Hollow King | Rat | Hidden Bandit Fortress | Male, summons rodents | Skar |
+| 5 Lienhoa | Lunareth, the Moon Hare | Rabbit | Moon Blossom Sanctuary | Female, summons enchanted hares/lunar spirits | Luna |
+| 6 Shademere | Urulok, the Great Fire Drake | Dragon | Urulok's Hoard (existing) | Pure monster, NO summons | Existing rewards unchanged |
+| 8 Jade | Veyron, the Storm Stallion | Horse | Thunderpeak Sanctuary | Pure monster, NO summons | Equestrian Life |
+| 8 Jade | Sunvar, the Golden Trickster | Monkey | Lost Jungle Palace | Pure monster, summons monkeys | Martial Legends |
+| 9 Platinum | Grand Wardok, the Sovereign of Embers | Rooster | Temple of the Burning Sky | Pure monster, summons predatory birds/firebirds | Tamer |
+| 9 Platinum | Borugath, the Earthbreaker | Pig | Buried Earthen Palace | Pure monster, summons boars | Culinary Kingdoms / Boar Inn |
 
-Distribution: K4, K5, K6, K7 one apiece; K8 and K9 four apiece. K8/K9 locations and regional aesthetic require world-map and story review. The names and exact dungeon sites are not canon. The summon families are design targets, NOT confirmed mob IDs. Audit current combat-capable mob definitions first; do not convert passive wildlife into hostile mobs indiscriminately. If no suitable existing mob exists, propose an original variant as a separate data/art slice.
+Distribution 1/2/1/2/1/1/0/2/2 = 12, 11 new dungeons. Summon families are design targets, NOT verified IDs; audit actual combat mob registry, don't convert passive wildlife indiscriminately. Proposed dungeon sites need map and story approval.
+
+### Boss-by-boss lore, appearance, combat and followers
+
+**Arkamor (K1).** Ancient guardian of Aldermark's architects, sealed sacred mountain resources away from rival houses. Huge ivory ram, curled bronze horns, gold/emerald armor. Mountain charge, horn sweep, stone wall, quake and mountain summons. **Arka Morven (Ark), Mountain Architect:** deeply tanned warm bronze skin, golden-blonde high ponytail with straight bangs, reddish amber eyes, athletic muscular build. Burgundy/gold combat attire with reinforced gloves and original heraldry; massive dark steel warhammer. Confident, cheeky, competitive, hardworking. Heavy melee, engineering, construction, smithing. Proposed Mountain's Foundation construction/property benefit, Master of Construction.
+
+**Fenrath (K2).** Former royal guardian betrayed by the court, distrusts claims of noble authority. Midnight wolf, silver plates, crimson accents, amber eyes. Crescent fang slash, shadow leap, defensive howl, coordinated wolf/hound packs. **Fenna Rathwyn (Fen), Oathkeeper:** fair skin, long dark plum-brown hair with straight bangs, golden-yellow eyes, canine ears, large brown tail, athletic curvy build. Red/white/navy eastern warrior outfit, original protective armor and decorative details; dual curved swords. Playful, proud, protective, mischievous. Swordsmanship, scouting, agility, defensive combat; Guardian's Oath, Captain of the Guard. Silver Fang Clan.
+
+**Ravash (K2).** Ancient rival guardian of the Golden Fang Clan, protects wilderness from encroaching settlements. Gold-orange/black/ivory/jade tiger with angular armor. Pounce, claw barrage, stalk/ambush, coordinated wildcats. **Ravan Toshin (Rav), Exiled Tiger Warrior:** adult tall muscular man, warm light tan, dark auburn hair with golden-orange accents, golden feline eyes, tiger ears and striped tail. Eastern warrior attire in burnt orange, ivory, black and bronze; curved sword and auxiliary blade. Proud, competitive, honorable; swordsmanship, hunting, agility, Golden Fang Assault proposed. Similar animal-featured/eastern style to Fen, separate clans and NOT relatives.
+
+**Tauragon (K3).** Guardian of artisans who retreated when rival guilds fought for the ironworks. Massive black ox with bronze/gold horns and forge-orange markings. Iron horn charge, stomp, molten armor, forge guardians, Fury of the Foundry. **Taura Gant (Tau), Iron Tactician:** fair warm skin, chestnut twin curled ponytails with straight bangs, emerald-green eyes, athletic curvy build. Charcoal-gray cropped adventurer jacket, white fitted top, red accents and adapted fantasy combat gear. Reinforced gauntlets or dual short blades. Witty, ambitious, outgoing, competitive. Close combat, endurance, commerce and estates; proposed Iron Resolve defensive benefit, Master of Resources.
+
+**Serynth (K4).** Former desert adviser entrusted with trade, healing plants and ancient diplomacy, vanished beneath a forgotten palace. Giant jade/turquoise/sapphire cobra with gold crown-like hood. Venom spray, serpent strike, sandstorm, royal hypnosis (readable counterplay), summoned serpents. **Seraya Nyth (Sery), Sapphire Envoy:** rich bronze skin, short straight deep sapphire-blue hair with bangs, bright turquoise eyes, elegant curvy build. Ivory/white royal attire with lapis blue and gold ornaments, Egyptian-inspired ceremonial aesthetic and original geometric serpent staff. Sophisticated, charismatic, affectionate, calculating. Sorcery, alchemy, diplomacy, trade; Serpent's Wisdom negotiation/poison resistance, Minister of Trade. Nyth clan; Skar's sister.
+
+**Skarvok (K4).** Formerly royal child separated from his sister, survived among treasure hunters and smugglers; amassed a hidden underground hoard. Charcoal/gray/purple/tarnished gold rat king, jagged armor and segmented tail. Rat swarms, tunnels, poison clouds, elite rodent guards. **Skara Nyth (Skar), Lost Prince of the Underworld:** adult lean athletic man, matching Sery's warm bronze complexion, sapphire-blue hair (longer/messier), turquoise eyes, subtle rat ears and tail. Indigo/black leather and tarnished gold bandit gear; curved daggers and throwing weapon. Resourceful, roguish, guarded; stealth, treasure hunting, reconnaissance, proposed Hollow King's Fortune. Nyth siblings separated as children, neither initially knows the other survived.
+
+**Lunareth (K5).** Guided travelers through night forests, trapped in her own dream sanctuary after covenant's collapse. Pearl-white/lavender/sapphire/silver hare, crescent markings. Lunar beam, leap, clones, enchanted hare/lunar spirit summons, Dreamfield. **Lunara Ethiel (Luna), Moonlight Scholar:** porcelain fair skin, long pale silver-lavender hair with bangs and loosely tied front sections, silver-violet eyes, long white rabbit ears, slender graceful adult. Azure floral eastern-inspired clothing with crimson sash and silver ornament, original crescent staff. Cheerful, affectionate, curious, eccentric. Healing, light magic, astronomy, exploration; Moonlit Journey nighttime recovery/exploration, Royal Scholar; special friendship and dialogue with Lumen.
+
+**Urulok (K6).** Ancient territorial fire drake prizes strength and gold; remains pure monster, no summons, no humanoid identity. Preserve existing fire breath, napalm/magma, gaze, gust, dive, claw, tail, heat mirages, recovery/defeat and all existing poses and rewards. Rivalry with Wardok is optional lore, no runtime rewrite.
+
+**Veyron (K8).** Obsidian, electric blue, silver and violet lightning stallion, legendary traveler between islands in storms. Thunder stomp, lightning charges, electrical hazards, speed, storm fury. Solo mobility specialist; NO summons. Unlock Equestrian Life.
+
+**Sunvar (K8).** Gold/rust/forest green/deep brown muscular primate, ornate ancient armor and long expressive tail. Treats adventurers as entertainment and loves outsmarting them. Acrobatic strikes, temporary decoys, monkey summons, bounded buff disruption and optional puzzles/treasures. Unlock World Martial Arts Tournament, new martial arts, Power Staff and later aerial travel.
+
+**Grand Wardok (K9).** Existing black/red/orange original firebird art. Proud territorial ruler of the volcanic sky temple, sees strength as right to sovereignty. Urulok's ancient rival in lore. Feather volley, infernal talons, wingstorm, dive, summoned firebirds/predatory birds, Sovereign's Fury. Unlock Tamer.
+
+**Borugath (K9).** Bronze/dark brown/crimson/stone gray armored boar with enormous tusks, once guardian of fertile earth and abundance, now hostile after exploitation. Charge, earth tremor, falling debris, boar summons, tusk sweep, rupture. Unlock culinary mastery and gifted Boar Inn.
+
+## 4A. The Covenant of the Hidden Seven (spoiler lore)
+
+Ancient guardians protected civilization and preserved knowledge before rival houses fractured the covenant. The seven humanoid Sovereigns manifested beast forms and withdrew. The player meets them in any accessible order and discovers the covenant rather than being required to follow a fixed quest chain.
+
+- K1 The Forgotten Covenant: Ark and the first seal.
+- K2 The Rival Fangs: Fen and Rav, separate Silver Fang and Golden Fang clans; optional reconciliation, friendly contests, paired dialogue and consensual alliance after both identities revealed.
+- K3 Forged in Fire: Tau reveals the history of the twelve crests.
+- K4 Two Heirs, One Blood: Sery raised among scholars/royal advisers, Skar survived among bandits. Discover either first; both revealed unlock family reunion, recover original family crest, optional ancestral estate restoration and joint commerce.
+- K5 The Moonlit Reunion: Luna remembers a lost meeting place; lore of seven restored.
+- K6 The Dragon's Warning: optional lore references existing Urulok victory without editing his fight.
+- K8 The Gathering Storm: Veyron and Sunvar.
+- K9 The Celestial Sovereigns: Wardok and Borugath.
+
+**Mandatory special recruit gate:** beat that specific boss monster form first; then reveal the adult humanoid, unlock a voluntary recruitment conversation, and permit normal Kinship/Romance. Beast form is defeated, not the person killed. No bypass by gifts, fees, dialogue, relationship or alternate quest. Declining must allow later return. No forced follower, loss of identity or capacity expansion. Save victory/reveal/recruitment as distinct stable flags; recognize prior completed encounters exactly once, keep roster separate from active party, obey Entourage capacity and ordinary relationship rules. Safe after exit, reload, full party, rejected recruitment and alternate discovery order. This special boss-unlock exception does not alter ordinary follower recruitment.
+
+### Six additional original companions (proposed)
+
+Alaric Veyne (Crest Knight, idealistic protector), Mirelle Caistor (Royal Strategist/mage, political alliances), Darian Holt (Shield Guardian, veteran redemption), Selene Marrow (economic reformer/adviser), Ren Akitsora (wandering scholar and historian), Isadora Bellmont (diplomat/treaty negotiator). Ordinary recruitment; no hidden boss identities. Optional Covenant Council assigns Ark construction, Fen guard, Tau resources, Sery trade, Luna scholar, Rav champion/hunting, Skar scouting/treasure, Alaric champion, Mirelle strategy, Darian defense, Selene finance, Ren history, Isadora diplomacy; resolve overlapping jobs by assignment rules and balance. Followers can contribute off-party without forced appointments. Keep it optional, tied to estates and Legacy; don't implement until gameplay design approved.
+
+Text-only narrative inspiration: [Record of Grancrest War](https://grancrest-senki.fandom.com/wiki/Record_of_Grancrest_War_Wiki) (heraldry and alliances), [The Rising of the Shield Hero](https://shield-hero.fandom.com/wiki/The_Rising_of_the_Shield_Hero_Wiki) (trust, complementing companions and redemption), [How a Realist Hero Rebuilt the Kingdom](https://genkoku.fandom.com/wiki/Genjitsu_Shugi_Yuusha_no_Oukoku_Saikenki_Wiki) (governance, economic reform, talent and trade). No imported character names, costumes, assets or storyline reproductions.
 
 ## 5. Unique signature mechanic: Sovereign Summoning
 
-A Sovereign can call existing related combat mobs into its arena during the actual fight. Summoned creatures must participate in combat, not merely be decorative targets. Prefer current factories, AI and combat logic instead of a parallel implementation.
+Ten Sovereigns can call existing related combat mobs into its arena during the actual fight. Summoned creatures must participate in combat, not merely be decorative targets. Prefer current factories, AI and combat logic instead of a parallel implementation. **Urulok and Veyron are explicit non-summoners.** Urulok's existing heat mirages are not summons; preserve all his attacks, pose behavior and balance.
 
 | Boss HP | Proposed phase | Behavior |
 | --- | --- | --- |
@@ -85,6 +134,8 @@ Extend existing boss definitions/generators only after inspecting `data/bosses.j
 4. Implement telegraphed wing gust, feather volley, aerial dive and claw attack; add the shared phase summon pool and bounded Fury. Keep effects separate from asset edges and maintain counterplay for ranged/melee/magic.
 5. Add repeat-attempt reset, one-time victory tracking and appropriate rewards with Nate's approval. Test desktop, touch, party sizes, difficulty and EI toggles. Capture screenshots.
 
+The Tamer entitlement is a distinct progression flag granted only on confirmed victory; implementation tracked in #348. Do not couple its full system to the boss pilot.
+
 ## 7. Royal Papercraft art pipeline
 
 All twelve original assets should share high-quality layered cut cardstock, angular feather/scales/fur shapes, tactile edge shading, restrained grain and distinct silhouettes. No recognizable franchise character, borrowed game art or branding. Urulok and Wardok are the starting visual references, not a template for every creature's anatomy.
@@ -95,25 +146,59 @@ All twelve original assets should share high-quality layered cut cardstock, angu
 - Later poses: idle/prowl, windup/attack, summon, fury, stagger and defeated/rest. Match scale and effect origins; start with base art and a minimal set, then improve. Avoid loading all boss poses at world startup.
 - Status: Dragon base and existing poses shipped; Wardok base concept supplied; ten remaining base artworks pending, pose packs optional and later. Nate can choose which one to generate next.
 
+Produce seven original Royal Anime adult portraits and seven Royal Papercraft humanoid sprites; six additional companion portrait/sprite pairs later; twelve original crests. Preserve requested hair/skin/eyes/palettes/general fashion; introduce own costume construction, accessories, silhouettes and heraldry. No third-party reference images in README or repo. The remaining ten Sovereign monster artworks are pending.
+
 ## 8. Optional progression: Sovereign Crest Collection
 
 After the pilot, propose a dedicated MarkBook bestiary/collection showing discovered vs defeated Sovereigns, region, crest and encounter history. Each beast might grant its own crest with a balanced distinct effect. Achievements at 3, 6, 9 and 12; completing all twelve might unlock the Celestial Sovereign Crest. Do not create twelve overpowered stacking buffs or lock basic world progression behind all bosses. Document relationships with the existing Crest Box, MarkBook, heraldic family seals, Legacy and existing achievements. Rewards and naming require Nate's approval.
 
 For existing saves, recognize Urulok's established `urulokSlain` flag for collection completion only; do not reset or force players to fight him again, duplicate old rewards, or fabricate completed quests. Test exactly-once retroactive recognition on old saves.
 
-## 9. PR roadmap (not release numbers)
+Also propose The Awakening (first), Guardian's Triumph (3), Covenant Restored (seven reveals, no forced recruitment), Sovereign Hunter (6), Master of Ancient Beasts (9), Celestial Sovereign (12).
 
-| PR tranche | Scope | Issue / gate |
+## 8A. The Four Sovereign Legacies (permanent post-victory gameplay)
+
+Each of the four pure monsters in K8/K9 unlocks a distinct permanent system that extends play after the main ending. Entitlement is earned independently when that boss is defeated; do not require all twelve, don't force boss replay after unlocking, and don't remove entitlement/progress/deeds/companions when an optional AddOn is temporarily disabled. A disabled gameplay feature may suspend its active effects, not erase its state. One-time rewards and replayable activities must remain distinct.
+
+### Veyron, Equestrian Life: Reins of the Realm (#349)
+
+Victory unlocks horses, replayable horse races and ranch/stable lifestyle. MVP rideable horses, care/training, naming and ownership using existing mounts/property mechanics as far as possible. Proposed starter Stormstride, a black/silver lightning-blue legendary stallion. Stats: speed, endurance, agility, temperament, loyalty and lineage. Unlock rare horses by discovery/purchase/competition; later breeding and raising with inherited colors/traits, training, ranches, sales/gifts and follower riding assignments. Regional tracks: Aldermark Derby, Voltgard Grand Circuit, Yuhold Desert Dash, Sunmere Coastal Cup, Jade Imperial Derby; Nine Kingdoms Grand Prix. Stable IDs, valid mount controls, checkpoints and bounded replay rewards. Keep breeding/training as modular future AddOn system.
+
+### Sunvar, Martial Legends: The World Tournament (#347)
+
+An original dedicated martial arts complex in K8, with repeatable melee/unarmed-only brackets and carefully approved new combat spells. No ordinary ranged weapons, active followers or summons; ring-out, knockout or surrender. Junior, regional, Grand Tournament (16 competitors), champions, Sovereign Invitational leagues proposed. Existing eligible NPCs/followers may be opponents, not party members in the same match. New techniques: Golden Palm, Thunder Fist, Spirit Burst, Phantom Step, Skybreaker, Sunflare, Ascension; original spell design and fair counterplay. Begin small bracket before full roster/AI.
+
+**Power Staff (legendary Sunreach)**: extending melee-class staff with bow-like reach, sweeps and possible pole-vault/mobility. Reconcile tournament melee-only rule using approved reach caps/technique whitelist, not ordinary ranged attacks. No franchise-specific asset or weapon name reproduction.
+
+**Skyveil / Spirit Flight**: floating magical mount and later trained flight, feels like sailing over land. Audit existing sailing/travel systems, separate terrain and movement constraints, no skipping story/dungeon gates or map boundaries, verify collision and dismount. Original aerial effects and designs; no imported Nimbus assets. Broad Dragon Ball martial-arts/tournament and cloud-travel inspiration only. Separate PRs for tournament, weapon/techniques and flight.
+
+### Grand Wardok, Tamer: Beasts of the Nine Kingdoms (#348)
+
+Unlock **Tamer** menu tab and **Tame** spell. Find allowed existing mobs, approach within range, cast with visible feedback, establish bond, name and register creature. Initial one active tamed companion in a separate slot from humanoid followers; keep Lumen and existing pets unchanged. Land animals walk like dogs, Air fly, Water swim with player/vessel, amphibious transition and magical creatures hover where appropriate. Name, bond/loyalty, feeding, training, levels, later cosmetic variants/combat assistance and send to owned properties. Starter Emberwing (original small firebird) proposed. Allowlist eligibility: no bosses, quest-critical NPCs, encounter-owned summons or indiscriminate passive wildlife conversion; distinguish wild IDs from owned instances to avoid duplication and eliminate hostility after successful tame. Persist ownership, bounded pathfinding and effects, safe transitions and no quest bypass. Creature-collection genre inspiration from Pokémon/Digimon only; original CodeMark mechanics, art and characters.
+
+### Borugath, Culinary Kingdoms: The Grand Boar Inn (#346)
+
+Unlock foodie quests, cooking mastery and one gifted large **Boar Inn**, with an ambition to become the most acclaimed chef/inn owner in all nine kingdoms. Choice of exactly one of four proposed sites (verify available parcels): Aldermark prestigious capital inn; Tirtana coastal seafood/tropical destination; Jade tea garden inn; K9 luxury inn with Platinum Society guests. Preview each, confirm selection, issue deed exactly once; other three remain unclaimed. Large furnished restaurant, tavern, commercial kitchen, guest bedrooms, private dining, terrace, pantry, owner's quarters, companion-friendly garden, employees/assigned followers, rest and income integrated with property systems.
+
+**Nine Kingdoms Feast:** travel for recipes/special ingredients, ties farming, fishing, hunting, trade and Living Estates to hospitality. Regional menus: K1 roasts/bread/stew; K2 pastries/cheese; K3 hearty mountain fare; K4 spices/flatbread; K5 noodles/seafood/tropical fruits; K6 island flavors; K7 grilled fare; K8 tea/rice/dumplings; K9 banquets/fusion. Guest orders and reputation from Travelers' Rest → Village Favorite → Renowned Kitchen → Royal Dining House → Grand Culinary Destination → Nine Kingdoms' Table. Guests from existing NPCs, Golden/Platinum societies, royals/merchants/adventurers, beastfolk and animal companions with owners; conversations and quest rumors. Seasonal menus, banquets and bounded income later. Original fantasy tavern, welcoming hospitality inspiration from [Boar Hat](https://nanatsu-no-taizai.fandom.com/wiki/Boar_Hat) and [Dinner at the Panda Palace](https://www.goodreads.com/book/show/182099.Dinner_at_the_Panda_Palace); no reproduced tavern architecture or book art.
+
+## 9. PR roadmap (tranches, NOT release numbers)
+
+| Tranche | Scope | Issue / gate |
 | --- | --- | --- |
-| P0 | Documentation, art reference, roadmap and issues only | #340; Nate/Cole review |
-| P1 | Data-driven reusable summoning engine and test fixture | #341; compatibility, cleanup, caps |
-| P2 | Wardok dungeon, art integration, real mob pool, combat and victory | #343; K9 accessible and P1 approved |
-| P3 | K8 regional slice(s): rat, ox, tiger, snake | #342; one or two beasts per PR, each separately tested and approved |
-| P4 | K9 expansion slice(s): rabbit, monkey, pig | #342; Wardok pilot stable |
-| P5 | K4/K5/K7 revisits: horse, goat, dog; optional separate Urulok retrofit | #342; no history/progression regression |
-| P6 | MarkBook, crests, collection milestones, balancing and polish | #342; approved rewards, saved progress, full integration |
+| P0 | Consolidated design, reference art, issue/roadmap update | #344, #340 |
+| P1 | Shared opt-in summoning engine, fixtures and tests | #341 |
+| P2 | Hidden identity/recruitment contract and first K1 Ark encounter | #342; art and early progression approval |
+| P3 | K2 Fen/Rav and Rival Fangs; K3 Tau; K4 Sery/Skar and reunion; K5 Luna | #342; one boss or related pair per approved PR, not one giant release |
+| P4 | K8 Veyron and Sunvar (separate boss PRs) | #342; individual Legacies #349/#347 |
+| P5 | K9 Wardok pilot and Borugath (separate); Wardok may serve as first experimental summon encounter if K9 ready | #343/#342; Tamer #348, Inn #346 |
+| P6 | MarkBook, all twelve crests, seven identity revelations, achievements, optional Council and six standard followers | #342; scope/benefit review |
+| L1 | Tamer MVP then training/collection improvements | #348; Wardok victory required |
+| L2 | Horse stable/races then breeding/raising/training | #349; Veyron victory required |
+| L3 | Boar Inn site choice/property then recipes, guests/reputation | #346; Borugath victory required |
+| L4 | Tournament and techniques; separate Power Staff and aerial travel | #347; Sunvar victory required |
 
-Each numbered tranche is a scope identifier only. Split regional batches into individual releasable PRs; assign actual versions with Cole after current roadmap review. No automated deployment of speculative releases. Any optional Urulok retrofit requires separate authorization and preserved existing combat behavior by default.
+This order is proposed, not a release promise; the art-ready Wardok can be used as early experimental pilot only after K9 is available, not a prerequisite that blocks earlier-kingdom content. No release number assigned. Separate implementation PRs from this docs-only PR. Keep existing snapshots intact and never retrofit Urulok with summons. 
 
 ### Acceptance checklist for every implementation PR
 
@@ -127,8 +212,9 @@ Each numbered tranche is a scope identifier only. Split regional batches into in
 - [ ] Desktop and 390px mobile gameplay, performance and alpha-art checks; screenshots and release proof.
 - [ ] Follow `CLAUDE.md`: one branch/PR per approved release, no edits to frozen historical versions, no bump/snapshot/deploy until authorized, record release notes, test and deploy result.
 
+
+Additional acceptance gates: exactly seven boss-gated humanoids (5F/2M), five pure monsters, ten summon-capable bosses and two non-summoners, correct regional counts; no premature reveal/recruitment or duplicate rewards. Test independent discovery order, returning after refusal/full party, optional kinship, sibling/clan quest dedupe, all four independent Legacy entitlements, AddOn off/on without loss, valid parcels, replay economy, movement restrictions, existing pets and save migration.
+
 ## 10. Cole's next action
 
-Read this plan and the current v0.40 roadmap; inventory the existing mob and dungeon systems, identify candidate IDs and any collision with Real Battles III, then report the smallest P1/P2 build scope and which asset or dungeon decisions need Nate. Do not begin a numbered release or make all twelve bosses in a single PR.
-
-Nate can request the remaining Sovereign artwork individually or as curated batches. Preserve the approved artwork and mark each unapproved concept as provisional.
+Review consolidated plan and current v0.40 roadmap with Nate; audit actual mobs, boss/dungeon, mount, property, pet, travel, tournament/combat and MarkBook systems. Identify smallest P1/P2 slice and asset dependencies. Generate remaining original monster art individually and review humanoid design text before artwork. Assign versions only after approval. Do not schedule/deploy from this documentation PR.

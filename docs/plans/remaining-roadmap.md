@@ -47,4 +47,17 @@ The milestones EG-01 to EG-10 are not version numbers. A suggested mapping, to b
 
 ## Future expansion (unscheduled): The Twelve Sovereign Beasts
 
-[Full Cole handoff, art and PR ladder](twelve-sovereign-beasts.md) · [Tracking issue #340](https://github.com/Sukonik/codemark/issues/340). A twelve-boss collection with distinct dungeons and related-mob summoning, concentrated in K8/K9. Urulok remains unchanged; Grand Wardok is the proposed pilot. P1 summoning (#341), P2 Wardok (#343), P3–P6 regional rollout and collection (#342). This is not a numbered release or daily-build queue entry; coordinate with v0.40 and Real Battles III before scheduling.
+[Consolidated Cole handoff, art, lore and PR ladder (spoilers)](twelve-sovereign-beasts.md) · [Tracking #340](https://github.com/Sukonik/codemark/issues/340) · [Draft planning PR #344](https://github.com/Sukonik/codemark/pull/344). Seven special recruitable Sovereigns in K1–5 (5 female, 2 male; boss victory required), Urulok unchanged in K6, Veyron and Sunvar in K8, Wardok and Borugath in K9. Five pure monsters; ten summoners, two solo bosses. PR order is proposed, with one or two approved encounters per release. No automatic daily-build or release number assignment.
+
+| Tranche | Development scope | Issue |
+| --- | --- | --- |
+| P1 | Shared opt-in summons and lifecycle | [#341](https://github.com/Sukonik/codemark/issues/341) |
+| P2–P3 | Shared secret reveal/recruitment; K1–5 encounters and clan/sibling arcs | [#342](https://github.com/Sukonik/codemark/issues/342) |
+| P4–P5 | Late K8/K9 boss encounters; Wardok pilot when reachable | [#342](https://github.com/Sukonik/codemark/issues/342), [#343](https://github.com/Sukonik/codemark/issues/343) |
+| P6 | Crests, MarkBook, optional Council and ordinary companions | [#342](https://github.com/Sukonik/codemark/issues/342) |
+| L1 | Wardok: Tamer | [#348](https://github.com/Sukonik/codemark/issues/348) |
+| L2 | Veyron: Equestrian Life | [#349](https://github.com/Sukonik/codemark/issues/349) |
+| L3 | Borugath: Culinary Kingdoms, exclusive Boar Inn site | [#346](https://github.com/Sukonik/codemark/issues/346) |
+| L4 | Sunvar: Martial Legends, tournament, staff and aerial travel | [#347](https://github.com/Sukonik/codemark/issues/347) |
+
+Each Legacy is independently earned by its own boss victory; retain entitlement and saved progress if optional AddOn disabled. Preserve Urulok unchanged, current v0.40 schedule, and archived releases. See the full plan for acceptance criteria and approval gates.
