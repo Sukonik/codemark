@@ -23,18 +23,19 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 ## Current release
 
-<!--latest-->v0.40.1.4 · Elemental Combat IV: Clarity and Counterplay<!--/latest-->
+<!--latest-->v0.40.2 · Real Battles IV: Intelligent Bosses<!--/latest-->
 
 **[Play it](https://sukonik.github.io/codemark/)** · **[Phone](https://sukonik.github.io/codemark/m/)** · [Release notes](docs/RELEASES.md) · [Guide](docs/release-guides.md)
 
-Refined non-text mob identity and readable elemental attack impacts.
+Enemy Intelligence gives established bosses individual movement and attack priorities, with readable windups and preserved weak points.
 
-- Fixed warning lanes and distinct impact patterns
-- Shape-based identity accents, quiet motion and safe effect cleanup
+- Distinct approaches for duelists, giants and breath bosses
+- Locked breath sectors, slam boundaries and dash direction markers
+- Cerberus lunge priority and Zevi ranged counterplay; Urulok unchanged
 
 | Desktop | Phone |
 |---|---|
-| ![Gameplay](docs/screenshots/v0.40.1.4/fire-desktop.jpg) | <img src="docs/screenshots/v0.40.1.4/fire-phone.jpg" alt="Phone gameplay" width="200"> |
+| ![Gameplay](docs/screenshots/v0.40.2/ash_golem-desktop.jpg) | <img src="docs/screenshots/v0.40.2/ash_golem-phone.jpg" alt="Phone gameplay" width="200"> |
 
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
 

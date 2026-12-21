@@ -16,6 +16,19 @@ export const live = (def, version) => !def.since || verGE(version, def.since);
 export function newBoss(def, now = 0) {
   return { hp: def.hp, phase: 'chase', phaseAt: now, openUntil: 0, kneelUntil: 0, eyeReadyAt: 0, stunUntil: 0, nextWave: now + 2500, nextDash: now + 4000, nextSlam: now + 5000, hitAt: 0, dashDir: [0, 0], did: {}, enraged: false };
 }
+// Opt-in steering profiles. Advance at medium range rather than orbiting forever.
+const BOSS_STEERING=Object.freeze({salt_knight:.24,tikbalang:.78,rock_giant:.08,geode_colossus:.28,kapre:.17,ash_golem:.34,bakunawa:.55,jon_saphir:.48});
+export function bossSteering(def,st,ctx,now,stop){
+ const {dist,ux,uy}=ctx;
+ if(!ctx.intelligent||def.drake||dist<=stop||dist>=180)return [ux,uy];
+ const flank=BOSS_STEERING[def.id]??.32,side=(Math.floor(now/2400)%2===0?1:-1);
+ const forward=Math.sqrt(1-flank*flank);
+ return [ux*forward-uy*side*flank,uy*forward+ux*side*flank];
+}
+export function breathSector(x,y,ux,uy,range){
+ const angle=Math.atan2(uy,ux),half=Math.acos(.55);
+ return [{x,y},...Array.from({length:25},(_,i)=>{const a=angle-half+i*2*half/24;return {x:x+Math.cos(a)*range,y:y+Math.sin(a)*range};})];
+}
 const setPhase = (st, p, now) => { st.phase = p; st.phaseAt = now; st.did = {}; };
 
 // Damage the boss takes. src is 'melee', 'ranged', 'magic' or 'other'. Returns { dmg, events: [...] }.
@@ -59,7 +72,7 @@ export function bossStep(def, st, ctx, now) {
   const { dist, ux, uy } = ctx, hpFrac = st.hp / def.hp;
   if (!st.enraged && hpFrac < 0.4) { st.enraged = true; if (def.duel && def.duel.healPct) st.hp = Math.min(def.hp, st.hp + def.hp * def.duel.healPct); out.acts.push({ t: 'enrage' }); }
   const rage = st.enraged ? 1.25 : 1;
-  const chase = (stop = 40) => { if (dist > stop) { out.vx = ux; out.vy = uy; out.mult = rage; } };
+  const chase = (stop = 40) => { if (dist > stop) { [out.vx,out.vy]=bossSteering(def,st,ctx,now,stop); out.mult = rage; } };
   const bite = (range, dmg) => { if (dist < range && now - st.hitAt >= def.hitMs / rage) { st.hitAt = now; out.acts.push({ t: 'melee', dmg }); } };
   const el = now - st.phaseAt;
 
@@ -68,14 +81,15 @@ export function bossStep(def, st, ctx, now) {
     if (st.phase === 'chase') {
       chase(42); bite(48, def.damage);
       if (d.shockEvery && dist < d.shockRadius + 20 && now >= (st.nextShock || (st.nextShock = now + d.shockEvery))) { st.nextShock = now + d.shockEvery / rage; out.acts.push({ t: 'shock', dmg: d.shockDmg, radius: d.shockRadius, ms: d.shockWindup }); }
-      if (dist < d.dashRange && dist > 70 && now >= st.nextDash) { st.dashDir = [ux, uy]; st.nextDash = now + d.dashEvery / rage; setPhase(st, 'windup', now); out.acts.push({ t: 'windup', ms: d.dashWindup }); }
+      const preferWave=ctx.intelligent&&def.id==='salt_knight'&&dist>145&&dist<d.waveRange&&now>=st.nextWave&&!st.tacticalWave;
+      if (dist < d.dashRange && dist > 70 && now >= st.nextDash && !preferWave) { st.tacticalWave=false; st.dashDir = [ux, uy]; st.nextDash = now + d.dashEvery / rage; setPhase(st, 'windup', now); out.acts.push({ t: 'windup', ms: d.dashWindup }); }
       else if (d.masonEvery && dist < d.waveRange && now >= (st.nextMason || (st.nextMason = now + d.masonEvery))) {   // Mason's Big Idea: usually nothing, every fourth is accidentally brilliant
         st.nextMason = now + d.masonEvery; st.masonN = (st.masonN || 0) + 1; const useful = st.masonN % 4 === 0;
         out.acts.push({ t: useful ? 'masonHit' : 'mason' }); if (useful) { st.openUntil = now + d.masonOpenMs; setPhase(st, 'open', now); }
       }
       else if (d.solarEvery && dist > 100 && dist < d.solarRange && now >= (st.nextSolar || (st.nextSolar = now + d.solarEvery))) { st.nextSolar = now + d.solarEvery / rage; out.acts.push({ t: 'solar', dmg: d.solarDmg, ux, uy, range: d.solarRange }); }
       else if ((st.enraged || d.stormAlways) && d.stormEvery && dist > 90 && dist < d.waveRange && now >= (st.nextStorm || 0)) { st.nextStorm = now + d.stormEvery; out.acts.push({ t: 'storm', dmg: d.stormDmg, ux, uy }); }
-      else if (dist > 110 && dist < d.waveRange && now >= st.nextWave) { st.nextWave = now + d.waveEvery / rage; out.acts.push({ t: 'wave', dmg: d.waveDmg, range: d.waveRange, ux, uy }); }
+      else if (dist > 110 && dist < d.waveRange && now >= st.nextWave) { if(preferWave)st.tacticalWave=true; st.nextWave = now + d.waveEvery / rage; out.acts.push({ t: 'wave', dmg: d.waveDmg, range: d.waveRange, ux, uy }); }
     } else if (st.phase === 'windup') {
       if (el >= d.dashWindup) setPhase(st, 'dash', now);
     } else if (st.phase === 'dash') {
@@ -135,9 +149,9 @@ export function bossStep(def, st, ctx, now) {
     const b = def.breath;
     if (st.phase === 'chase') {
       chase(46); bite(52, def.damage);
-      if (el >= b.prowlMs / rage) { setPhase(st, 'inhale', now); out.acts.push({ t: 'inhale', ms: b.inhaleMs }); }
+      if (el >= b.prowlMs / rage) { st.breathAim=ctx.intelligent?(dist>0?[ux,uy]:[1,0]):null;if(st.breathAim){out.vx=0;out.vy=0;} setPhase(st, 'inhale', now); out.acts.push({ t: 'inhale', ms: b.inhaleMs }); }
     } else if (st.phase === 'inhale') {
-      if (el >= b.inhaleMs) { setPhase(st, 'exhale', now); out.acts.push({ t: 'breath', range: b.coneRange, dmg: b.coneDmg, ux, uy }); }
+      if (el >= b.inhaleMs) { setPhase(st, 'exhale', now); out.acts.push({ t: 'breath', range: b.coneRange, dmg: b.coneDmg, ux: ctx.intelligent&&st.breathAim?st.breathAim[0]:ux, uy: ctx.intelligent&&st.breathAim?st.breathAim[1]:uy, locked:!!(ctx.intelligent&&st.breathAim) }); }
     } else if (st.phase === 'stunned') {
       if (now >= st.stunUntil) { setPhase(st, 'recover', now); out.acts.push({ t: 'recover' }); }
     } else if (st.phase === 'exhale') {
