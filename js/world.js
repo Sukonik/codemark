@@ -1,5 +1,6 @@
 import {FOLLOWER_PATTERNS, followerPattern, followerAuto, hostileTarget, selectFollowerTarget, meleeGoal} from './follower-tactics.js';
 import {navalProfile, navalState, navalSteering, navalTick, waterLine, cancelNaval, updateNavalEffects} from './naval-intelligence.js';
+import { chooseLegend, legendKey, legendTick, updateLegends, clearLegend, clearLegendMark } from './legendary-adversaries.js';
 import { combatLocked, tacticalPursuit } from './difficulty.js';
 import { updateMobIdentity } from './mob-identity.js';
 import { packSnapshot, cooperate } from './pack-tactics.js';
@@ -276,7 +277,7 @@ export class WorldScene extends Phaser.Scene {
     UI.handlers.onOwned = id => { this.makeBanner(id); this.loadCrest(); this.tip('owned'); };
 
     this.off = G.on((type, info) => { if (type === 'prefs') this.applyPrefs(); if (type === 'road') this.paintLampPosts?.(); this.onEvent(type, info); });
-    this.events.once('shutdown', () => { cancelElemental(this); clearElementalImpact(this); cancelNaval(this); this.off(); this.scale.off('resize', this.onResize, this); });
+    this.events.once('shutdown', () => { cancelElemental(this); clearElementalImpact(this); cancelNaval(this); clearLegend(this); clearLegendMark(this); this.off(); this.scale.off('resize', this.onResize, this); });
 
     this.applyPrefs();
     if (this.sailing) this.showBoat();
@@ -720,7 +721,9 @@ export class WorldScene extends Phaser.Scene {
         else { mv.s.destroy(); base = cfg.scale || 1; s = this.add.image(x, y, key).setOrigin(0.5, 0.9).setScale(base).setAlpha(0); }
         this.tweens.add({ targets: s, alpha: 1, duration: 500 });
         this.slimes.push({ kind: sp.enemy, cfg, sp, x, y, s, v6, face, hp: Math.round(cfg.hp * (sp.power || 1)), hitAt: 0, dir: Math.random() * 6.28, turn: 0, stunUntil: 0, tint: 0, base, hidden: !!cfg.ambush, packSide: Math.random() < 0.5 ? 1 : -1 });
-        this.applyAdapt(this.slimes[this.slimes.length - 1], sp);
+        const spawned=this.slimes[this.slimes.length-1];
+        this.applyAdapt(spawned, sp);
+        spawned.legend=chooseLegend(spawned,G.intelligenceOn(),this.slimes);
         if (cfg.ambush) s.setAlpha(0.5);
         if (cfg.pack) for (let k = 0; k < 2 && n + 1 + k < sp.max; k++) {                              // hounds arrive in packs of three
           const px = x + (k ? 26 : -26), py = y + 10; if (!this.free(px, py, 10, 8)) continue;
@@ -735,6 +738,8 @@ export class WorldScene extends Phaser.Scene {
   updateSlimes(dt, time, delta) {
     const S = G.S, intel=G.intelligenceOn();
     updateElementalEffects(this,time,intel);
+    const legendsOn=intel&&!this.sailing&&!G.underwater();
+    updateLegends(this,time,legendsOn,S.pos);
     const navalMode=intel?(this.sailing?'boat':G.underwater()?'dive':null):null;
     updateNavalEffects(this,intel,navalMode,time);
     const packPeers = intel ? packSnapshot(this.slimes,S.pos.x,S.pos.y,time,G.nowMin()) : null;
@@ -765,7 +770,14 @@ export class WorldScene extends Phaser.Scene {
       if (cfg.regen && sl.hp < cfg.hp && time - (sl.hurtAt || 0) > cfg.regen.idleMs && time > (sl.regenAt || 0)) { sl.regenAt = time + cfg.regen.every; sl.hp = Math.min(cfg.hp, sl.hp + cfg.regen.amount); this.float(sl.x, sl.y - 70, `+${cfg.regen.amount}`, '#8fe05a'); }
       if (d < 280 && !sl.noted) { sl.noted = true; G.noteMob(sl.kind, 'seen'); }
       if (sl.windUntil && time >= sl.windUntil) { sl.windUntil = 0; sl.lungeUntil = time + cfg.lunge.ms; }
-      if (intel && (sl.ad?.element || this.elementalCast?.owner===sl)) {
+      if(legendsOn&&sl.legend){
+        if(d<280)G.noteMob(legendKey(sl.legend),'seen');
+        const [lx0,ly0,lx1,ly1]=sp.rect,lr=sp.roam||0;
+        const inBounds=sl.x>=(lx0-lr)*T&&sl.x<=(lx1+lr+1)*T&&sl.y>=(ly0-lr)*T&&sl.y<=(ly1+lr+1)*T;
+        const eligible=inBounds&&!stunned&&!calm&&!sl.hidden&&!sl.leaving&&!sl.minion&&!sl.windUntil&&time>=(sl.lungeUntil||0)&&time>=(sl.spookUntil||0)&&d<260&&time>(sl.burstAt||0)-(cfg.burst?.every||0)+(cfg.burst?.warn||0)&&time>(sl.stompAt||0)-(cfg.stomp?.every||0)+(cfg.stomp?.warn||0);
+        if(legendTick(this,sl,time,S.pos,eligible,!!(S.prefs.batterySaver||S.prefs.reducedMotion))){sl.s.setPosition(sl.x,sl.y).setDepth(sl.y);continue;}
+      }
+      if (intel && !this.legendCast && (sl.ad?.element || this.elementalCast?.owner===sl)) {
         const [ex0,ey0,ex1,ey1]=sp.rect,er=sp.roam||0;
         const inBounds=sl.x>=(ex0-er)*T&&sl.x<=(ex1+er+1)*T&&sl.y>=(ey0-er)*T&&sl.y<=(ey1+er+1)*T;
         const eligible=inBounds && !stunned && !calm && !sl.hidden && !sl.leaving && !sl.minion && !cfg.boss && !cfg.neutral && !sl.windUntil && !(time<(sl.lungeUntil||0)) && !(time<(sl.spookUntil||0)) && (sl.kind!=='slime'||S.pos.x>37*T) && d<(cfg.aggro||140);
@@ -935,7 +947,7 @@ export class WorldScene extends Phaser.Scene {
     }
     return dmg;
   }
-  removeMob(sl, i = this.slimes.indexOf(sl)) { if(this.navalCast?.owner===sl)cancelNaval(this); if (i >= 0) this.slimes.splice(i, 1); this.tweens.killTweensOf(sl.s); sl.s.destroy(); }
+  removeMob(sl, i = this.slimes.indexOf(sl)) { if(this.navalCast?.owner===sl)cancelNaval(this); if(this.legendCast?.owner===sl)clearLegend(this); if (i >= 0) this.slimes.splice(i, 1); this.tweens.killTweensOf(sl.s); sl.s.destroy(); }
 
   // ---------- the sea: foamies, the sea serpent, mermaids and the Giant Kraken ----------
   trySeaSpawn(sp) {
@@ -1361,13 +1373,13 @@ export class WorldScene extends Phaser.Scene {
     if (kx || ky) this.moveBody(sl, kx, ky);
     sl.s.setTintFill(0xffffff); this.time.delayedCall(90, () => { if (sl.s.active) { sl.s.clearTint(); if (sl.tint) sl.s.setTint(sl.tint); } });
     if (sl.hp <= 0) {
-      if(this.navalCast?.owner===sl)cancelNaval(this);
+      if(this.navalCast?.owner===sl)cancelNaval(this); if(this.legendCast?.owner===sl)clearLegend(this);
       const i = this.slimes.indexOf(sl); if (i >= 0) this.slimes.splice(i, 1);
       if (sl.identityVisual) { sl.identityVisual.ground.setVisible(false); sl.identityVisual.front.setVisible(false); }
       this.tweens.killTweensOf(sl.s);
       this.tweens.add({ targets: sl.s, alpha: 0, scaleY: 0.2, duration: 220, onComplete: () => sl.s.destroy() });
       if (sl.covenant && this.time.now < sl.covenant) { const cv = G.covenantBind(sl.kind, sl.cfg); if (cv.ok) { toast(G.OR().covenant.bound.replace('{name}', cv.name), 'gold big'); } }   // v0.20.2: the Black Covenant
-      G.noteMob(sl.kind, 'kills'); G.countWeaponKill(sl.by); if (sl.cfg?.yield) toast(sl.cfg.yield, 'gold big');   // v0.25.4.1: Zevi yields, nobody dies
+      G.noteMob(sl.kind, 'kills'); if(sl.legend&&G.intelligenceOn())G.noteMob(legendKey(sl.legend),'kills'); G.countWeaponKill(sl.by); if (sl.cfg?.yield) toast(sl.cfg.yield, 'gold big');   // v0.25.4.1: Zevi yields, nobody dies
       if (sl.sp?.rescue) { G.rescueKill(sl.sp.rescue); if (G.rescueState(sl.sp.rescue)?.state === 'active' && !G.captorsLeft(sl.sp.rescue)) toast('The captors are down. Go and free the hostage.', 'gold big'); }
       { const bid = sl.sp?.base || G.rescueDef(sl.sp?.rescue || '')?.base;   // v0.20.3: base guards and hostage captors are the same men
         if (bid) { if (sl.sp?.base) for (const r of G.baseLinked(bid)) if (G.rescueState(r.id)?.state === 'active') { G.rescueKill(r.id); if (!G.captorsLeft(r.id)) toast('The captors are down. Go and free the hostage.', 'gold big'); } G.baseKill(bid); } }

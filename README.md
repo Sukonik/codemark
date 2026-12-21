@@ -23,20 +23,20 @@ Phaser 3, plain ES modules, no build step, static files only. Single player toda
 
 ## Current release
 
-<!--latest-->v0.40.3.2 · Follower Combat Orders<!--/latest-->
+<!--latest-->v0.40.4 · Legendary Adversaries<!--/latest-->
 
 **[Play it](https://sukonik.github.io/codemark/)** · **[Phone](https://sukonik.github.io/codemark/m/)** · [Release notes](docs/RELEASES.md) · [Guide](docs/release-guides.md)
 
-Peaceful mobs are protected, with optional melee pursuit and explicit weapon choices for followers.
+Enemy Intelligence Phase V introduces three rare named elites with readable two-stage attacks and Bestiary lore.
 
-- Mermaid and Harmony Dugong remain peaceful unless provoked.
-- Hold formation and automatic hostile combat stay the default.
-- Guard and Charge allow melee fighters to intercept or pursue enemies, then return.
-- Choose supported ranged or melee weapons in the Followers menu.
+- Ashen Fang, Rootcrown and Glassveil appear as rare natural elite variants.
+- Two-stage telegraphs and recovery windows reward movement and counterplay.
+- Ground-only identity markers; lore and defeat records in Bestiary.
+- Optional Enemy Intelligence; existing enemy stats and rewards preserved.
 
 | Desktop | Phone |
 |---|---|
-| ![Gameplay](docs/screenshots/v0.40.3.2/combat-orders-desktop.jpg) | <img src="docs/screenshots/v0.40.3.2/combat-orders-phone.jpg" alt="Phone gameplay" width="200"> |
+| ![Gameplay](docs/screenshots/v0.40.4/dire_wolf-desktop.jpg) | <img src="docs/screenshots/v0.40.4/dire_wolf-phone.jpg" alt="Phone gameplay" width="200"> |
 
 Every release stays playable at its own link and keeps its own save, so no version is ever erased. See [all versions](https://sukonik.github.io/codemark/versions/).
 

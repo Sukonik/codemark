@@ -1,3 +1,4 @@
+import { LEGENDS, legendKey } from './legendary-adversaries.js';
 import { CATS, inventoryGroups, questRequirements, itemTags } from './inventory.js';
 // DOM interface: title, crest creator, HUD, dialog, and sheet panels.
 // The Phaser scene only draws the world; anything with text lives here.
@@ -894,7 +895,8 @@ function renderBestiary() {
     const tr = G.mobTraits(e);
     return `<li class="row"><span class="grow"><b>${esc(e.name)}</b> <span class="r-badge">${esc(G.enemyTierLabel(e.tier))}</span><br><small>Health ${e.hp} · hits for ${e.damage} · beaten ${r.kills} time${r.kills === 1 ? '' : 's'}${tr.length ? '<br>' + esc(tr.join(', ')) : ''}${e.jungle ? '<br>Lives in the Gloomwild' : e.sea ? '<br>Lives at sea' + (e.pirate ? ', in the wake of the ' + esc(G.boatDef(e.pirate)?.name || '') : '') : ''}</small></span></li>`;
   }).join('');
-  return `<p>Everything you have met is written down here. Seen ${seen} of ${ids.length}.</p><ul class="list">${rows}</ul>`;
+  const legends=Object.values(LEGENDS).map(p=>{const r=B[legendKey(p)];return r?.seen?`<li class="row"><span class="grow"><b>${esc(p.name)}</b> <span class="r-badge">Legendary</span><br><small>${esc(p.lore)} · defeated ${r.kills} time(s)</small></span></li>`:'<li class="row"><span class="grow"><b>???</b><small>Rare elite, not seen yet</small></span></li>';}).join('');
+  return `<p>Everything you have met is written down here. Seen ${seen} of ${ids.length}.</p><h4>Legendary adversaries</h4><small>Rare encounters with Enemy Intelligence enabled.</small><ul class="list">${legends}</ul><h4>Known creatures</h4><ul class="list">${rows}</ul>`;
 }
 // v0.36.5: the Bestiary's field notes on Adaptations. A card shows the real facts once you have met it; until then, Lumen's guess.
 function renderAdaptations() {

@@ -1,6 +1,28 @@
 {
  "versions": [
   {
+   "version": "v0.40.4",
+   "name": "Legendary Adversaries",
+   "date": "2026-12-21",
+   "commit": "d7f3aac",
+   "summary": "Enemy Intelligence Phase V introduces three rare named elites with readable two-stage attacks and Bestiary lore.",
+   "highlights": [
+    "Ashen Fang, Rootcrown and Glassveil appear as rare natural elite variants.",
+    "Two-stage telegraphs and recovery windows reward movement and counterplay.",
+    "Ground-only identity markers; lore and defeat records in Bestiary.",
+    "Optional Enemy Intelligence; existing enemy stats and rewards preserved."
+   ],
+   "screenshots": [
+    "dire_wolf-desktop.jpg",
+    "dire_wolf-phone.jpg",
+    "dune_wraith-desktop.jpg",
+    "dune_wraith-phone.jpg",
+    "mossback_ogre-desktop.jpg",
+    "mossback_ogre-phone.jpg"
+   ],
+   "mobile": true
+  },
+  {
    "version": "v0.40.3.2",
    "name": "Follower Combat Orders",
    "date": "2026-12-21",
