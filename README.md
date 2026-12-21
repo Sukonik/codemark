@@ -86,6 +86,8 @@ Every release stays playable at its own link and keeps its own save, so no versi
 
 **Next: v0.40.** Kingdom 9, the Platinum Society (v0.40.0 to v0.40.12), then the Heraldic Accord (v0.40.10 to v0.40.14).
 
+**Future, unscheduled: The Twelve Sovereign Beasts.** Twelve legendary dungeon guardians, original Royal Papercraft art, a secret covenant and four replayable late-game Legacies: Equestrian Life, Martial Legends, Tamer and Culinary Kingdoms. [Cole handoff (story spoilers)](docs/plans/twelve-sovereign-beasts.md) · [Tracking issue #340](https://github.com/Sukonik/codemark/issues/340). [PR ladder](docs/plans/remaining-roadmap.md#future-expansion-unscheduled-the-twelve-sovereign-beasts). Not part of the v0.40 daily-build queue.
+
 **Later.** Bank Owner arc, small Workable Land, Country Living interiors, real sprite art, a shared systems library, then Godot 3D and a server.
 
 Plans live in [docs/plans](docs/plans/) and the [Road to v0.40 handoff](https://github.com/Sukonik/codemark/blob/plan/v39-8-v40-cole-handoff/docs/plans/v0.39.8-v0.40-cole-handoff.md). Lore I write is draft until Nate reviews it. Released content is always in [Release notes](docs/RELEASES.md); everything else on this page is planned.
