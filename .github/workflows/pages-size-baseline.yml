@@ -1,0 +1,36 @@
+name: Pages size baseline
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/report_pages_size.py'
+      - '.github/workflows/pages-size-baseline.yml'
+      - 'versions/**'
+      - 'docs/screenshots/**'
+      - 'art/**'
+      - 'sprite-studio/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record tracked checkout and archives
+        run: |
+          set -euo pipefail
+          python3 tools/report_pages_size.py --json "${RUNNER_TEMP}/pages-size.json" | tee "${RUNNER_TEMP}/pages-size.md"
+          cat "${RUNNER_TEMP}/pages-size.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload full size report
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-size-baseline
+          path: |
+            ${{ runner.temp }}/pages-size.json
+            ${{ runner.temp }}/pages-size.md
+          retention-days: 14
