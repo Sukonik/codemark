@@ -4,6 +4,19 @@
 
 Newest first. Every release stays playable at its own link.
 
+## v0.40.1.3 · Elemental Combat: Read the Threat
+
+Optional elemental attacks turn adapted creature visuals into readable, dodgeable threats. Each attack locks its shape before resolving.
+
+- Eight element profiles with distinct radial, lane and targeted attacks
+- 300–600 ms visible telegraphs and bounded cooldowns
+- Only one active elemental windup at a time; no overlapping beams
+- AddOn-off and boss combat unchanged; ice briefly chills on hit
+
+[Desktop](https://sukonik.github.io/codemark/versions/v0.40.1.3/) · [Phone](https://sukonik.github.io/codemark/versions/v0.40.1.3/m/)
+
+![Gameplay](screenshots/v0.40.1.3/fire-desktop.jpg)
+
 ## v0.40.1.2 · Mob Identity: The Silent Bestiary
 
 Adapted mobs display readable physical and elemental visual cues instead of permanent floating names. Original sprites and combat mechanics remain unchanged.
